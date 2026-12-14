@@ -8771,7 +8771,7 @@ game,script_op_signed_byte_adapter_6ae310,0x65eae0,32,version,src/SLPM_654.28/ga
 game,script_op_signed_byte_adapter_6ae390,0x65eb00,32,version,src/SLPM_654.28/game/b_scriptops.c,False,False,True
 game,script_op_condition_mapped_resource_type,0x65eb20,188,shared,src/shared/game/scriptops.c,False,False,True
 game,script_op_condition_mapped_resource_presence,0x65ebe0,192,version,src/SLPM_654.28/game/b_run11_batch4.c,False,False,True
-game,script_op_set_grid_object_pos,0x65eca0,252,version,src/SLPM_654.28/game/b_run12_batch1.c,False,False,True
+game,script_op_set_grid_object_pos,0x65eca0,252,shared,src/shared/game/roomgrid.c,False,False,True
 game,script_op_set_resource_flag10,0x65eda0,136,shared,src/shared/game/roomsets.c,False,False,True
 game,script_op_clear_resource_flag10,0x65ee30,140,version,src/SLPM_654.28/game/b_actor_ops2.c,False,False,True
 game,script_op_set_resource_flag20,0x65eec0,136,version,src/SLPM_654.28/game/b_actor_ops2.c,False,False,True
@@ -9281,11 +9281,11 @@ game,RoomObj_NewThing,0x67b6a0,248,shared,src/shared/game/doors.c,False,False,Tr
 game,RoomObj_MakeThing,0x67b7a0,228,shared,src/shared/game/doors.c,False,False,True
 game,RoomObj_GetAreaCorners,0x67b890,416,draft,src/shared/game/roomsets.c,False,True,True
 game,build_room_grid_object_pair_of_offset_quads_candidate,0x67ba30,544,draft,src/shared/game/doors.c,False,True,True
-game,build_grid_object_quad,0x67bc50,372,version,src/SLPM_654.28/game/b_run12_batch2.c,False,False,True
+game,build_grid_object_quad,0x67bc50,372,shared,src/shared/game/roomgrid.c,False,False,True
 game,RoomObj_MakeAreas,0x67bdd0,464,shared,src/shared/game/roomsets.c,False,False,True
 game,RoomObj_FindById,0x67bfa0,88,shared,src/shared/game/roomsets.c,False,False,True
-game,enable_room_grid_object_by_id_and_rebuild_collision_candidate,0x67c000,120,version,src/SLPM_654.28/game/b_run11_batch5.c,False,False,True
-game,disable_grid_object,0x67c080,284,version,src/SLPM_654.28/game/b_run12_batch2.c,False,False,True
+game,enable_room_grid_object_by_id_and_rebuild_collision_candidate,0x67c000,120,shared,src/shared/game/roomgrid.c,False,False,True
+game,disable_grid_object,0x67c080,284,shared,src/shared/game/roomgrid.c,False,False,True
 game,RoomObj_BuildGrid,0x67c1a0,296,shared,src/shared/game/roomsets.c,False,False,True
 game,rebuild_room_grid_combined_object_and_actor_occupancy_candidate,0x67c2d0,1032,draft,src/SLPM_654.28/game/b_run12_batch2.c,False,True,True
 game,RoomObj_BuildBlockedGrid,0x67c6e0,476,shared,src/shared/game/roomsets.c,False,False,True

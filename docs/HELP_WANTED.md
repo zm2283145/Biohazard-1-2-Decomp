@@ -8,7 +8,7 @@ This page lists the remaining work and explains how to take a piece.
 | | Functions | Matching | Left |
 |---|---|---|---|
 | File 1 (SLPM-65428) | 14,645 | 13,115 (90.5%) | 1,376 |
-| File 2 (SLPM-65692) | 15,619 | 13,146 (85.0%) | 2,318 |
+| File 2 (SLPM-65692) | 15,619 | 13,150 (85.0%) | 2,314 |
 
 [PROGRESS.md](../PROGRESS.md) explains the counts. The build uses the original assembly for functions
 that still need matching, so the executables already rebuild byte for byte.
@@ -19,7 +19,7 @@ Capcom's game code is most of it: gameplay, enemies, items, rooms and scenarios.
 
 | Part | What it is | File 1 left | File 2 left |
 |---|---|---|---|
-| game | gameplay: enemies, items, scenarios, rooms | 875 | 1,689 |
+| game | gameplay: enemies, items, scenarios, rooms | 875 | 1,685 |
 | main | engine, sound, video, system libraries | 217 | 324 |
 | netwk | the online lobby and networking | 211 | 189 |
 | demo | title and demo screens | 19 | 47 |

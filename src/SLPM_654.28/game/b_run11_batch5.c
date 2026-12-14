@@ -21,35 +21,15 @@ typedef struct {
 } GridObj3C;
 
 extern GridObj3C D_00395720[];
-extern u16 D_003065AC[];
 extern Vec3 D_006FB6B8;
 extern u16 D_0048AFEC[];
 extern u32 D_0048AD90[];
 
-GridObj3C *RoomObj_FindById(s8 id);
-void RoomObj_MakeThing(GridObj3C *o);
-void RoomObj_AddAllCollision(void);
 s32 is_session_submode_1_or_2(void);
 s32 test_near_script_position(Thing *t);
 f32 Char_GetDistance(Thing *o, f32 *pos);
 void queue_actor_control_publication_mode_candidate(Thing *t, u8 kind);
 void pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Thing *t, u8 kind);
-
-/* Marks the grid object with the given id as placed and, when it belongs to the current room and has no thing yet,
-   makes its thing; then rebuilds the collision. */
-void enable_room_grid_object_by_id_and_rebuild_collision_candidate(s8 id) {
-    GridObj3C *o;
-
-    o = RoomObj_FindById(id);
-    if (o == NULL || o->used == 0) {
-        return;
-    }
-    o->flags |= 1;
-    if (o->room == D_003065AC[0] && o->obj == NULL) {
-        RoomObj_MakeThing(o);
-    }
-    RoomObj_AddAllCollision();
-}
 
 /* Claims the object's secondary direction for the heading angle when the session mode allows it and the object is
    free (neither flag 0x10 nor 0x20): returns 1 when the claim is held. */

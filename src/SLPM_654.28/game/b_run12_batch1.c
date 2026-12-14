@@ -1,4 +1,4 @@
-/* GAME.BIN: script ops that turn the mapped actors' matrices and move the room's grid objects. */
+/* GAME.BIN: script op that turns a mapped actor's matrix. */
 
 #include "common.h"
 #include "ver.h"
@@ -40,54 +40,5 @@ s32 script_op_adjust_actor_matrix(u8 *args) {
     actorMat[12] += shift[0];
     actorMat[13] += shift[1];
     actorMat[14] += shift[2];
-    return 0;
-}
-
-typedef struct {
-    s8 used;
-    u8 pad1;
-    u8 id;
-    u8 slot;
-    u8 pad4[0x18 - 4];
-    u8 x;
-    u8 y;
-    u8 pad1A[0x3C - 0x1A];
-} GridObjectSlot;
-
-extern GridObjectSlot D_00395720[];
-extern s16 D_00395EAC[];
-extern s16 D_00395EAE[];
-
-void publish_room_grid_object_center(u8 slot);
-
-/* Script op: moves the grid object with the given id to a cell inside the room and republishes its center. */
-s32 script_op_set_grid_object_pos(u32 *args) {
-    s16 i;
-    u8 x;
-    GridObjectSlot *obj;
-    u8 id;
-    u8 y;
-
-    x = args[1];
-    y = args[2];
-    id = args[0];
-    if (id < 0 || id >= 0x20) {
-        return 0;
-    }
-    if (x < 0 || x >= D_00395EAC[0]) {
-        return 0;
-    }
-    if (y < 0 || y >= D_00395EAE[0]) {
-        return 0;
-    }
-    obj = D_00395720;
-    for (i = 0; i < 0x20; i++, obj++) {
-        if (obj->used != 0 && obj->id == id) {
-            obj->x = x;
-            obj->y = y;
-            publish_room_grid_object_center(obj->slot);
-            break;
-        }
-    }
     return 0;
 }

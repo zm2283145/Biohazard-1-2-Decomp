@@ -166,7 +166,8 @@ def input_digest():
         directory = ROOT / "config" / spec["elf"]
         files += list(directory.glob("*.txt"))
         files += [directory / (name + ".yaml") for name in ["main", *spec["overlays"]]]
-    for path in sorted(files):
+    # Windows sorts Path objects without regard to case. Use the same order as the Linux build.
+    for path in sorted(files, key=lambda p: p.parts):
         digest.update(path.relative_to(ROOT).as_posix().encode() + b"\0")
         digest.update(hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).digest())
     return digest.hexdigest()

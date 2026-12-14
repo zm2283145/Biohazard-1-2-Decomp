@@ -9140,7 +9140,7 @@ game,func_006700C0,0x6700c0,32,version,src/SLPM_656.92/game/own2.c,False,False,T
 game,func_006700E0,0x6700e0,32,version,src/SLPM_656.92/game/own2.c,False,False,True
 game,func_00670100,0x670100,184,version,src/SLPM_656.92/game/c_o_t39.c,False,False,True
 game,func_006701C0,0x6701c0,184,version,src/SLPM_656.92/game/c_o_t39.c,False,False,True
-game,script_op_set_grid_object_pos,0x670280,252,original,,False,False,True
+game,script_op_set_grid_object_pos,0x670280,252,shared,src/shared/game/roomgrid.c,False,False,True
 game,func_00670380,0x670380,136,version,src/SLPM_656.92/game/c_g_roomsets.c,False,False,True
 game,f2_func_00670410,0x670410,140,version,src/SLPM_656.92/game/c_g_b_actor_ops2.c,False,False,True
 game,func_006704A0,0x6704a0,136,version,src/SLPM_656.92/game/c_g_roomsets.c,False,False,True
@@ -9606,11 +9606,11 @@ game,func_00688EF0,0x688ef0,236,version,src/SLPM_656.92/game/f_easy1.c,False,Fal
 game,RoomObj_MakeThing,0x688fe0,244,version,src/SLPM_656.92/game/f_skip_actors.c,True,False,True
 game,RoomObj_GetAreaCorners,0x6890e0,416,draft,src/shared/game/roomsets.c,False,True,True
 game,build_room_grid_object_pair_of_offset_quads_candidate,0x689280,544,draft,src/SLPM_656.92/game/m_drafts1.c,False,True,True
-game,build_grid_object_quad,0x6894a0,372,original,,False,False,True
+game,build_grid_object_quad,0x6894a0,372,shared,src/shared/game/roomgrid.c,False,False,True
 game,func_00689620,0x689620,376,original,,False,False,True
 game,RoomObj_FindById,0x6897a0,88,version,src/SLPM_656.92/game/c_roomsets.c,True,False,True
-game,enable_room_grid_object_by_id_and_rebuild_collision_candidate,0x689800,120,original,,False,False,True
-game,disable_grid_object,0x689880,284,original,,False,False,True
+game,enable_room_grid_object_by_id_and_rebuild_collision_candidate,0x689800,120,shared,src/shared/game/roomgrid.c,False,False,True
+game,disable_grid_object,0x689880,284,shared,src/shared/game/roomgrid.c,False,False,True
 game,func_006899A0,0x6899a0,240,version,src/SLPM_656.92/game/f_small10.c,False,False,True
 game,func_00689A90,0x689a90,1016,original,,False,False,True
 game,RoomObj_BuildBlockedGrid,0x689e90,132,skipped,src/shared/game/roomsets.c,True,False,True
