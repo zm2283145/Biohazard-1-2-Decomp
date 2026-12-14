@@ -88,9 +88,15 @@ def get_compilers(ids):
     cdir = ROOT / "tools/compilers"
     cdir.mkdir(parents=True, exist_ok=True)
     for cc in ids:
-        if (cdir / cc).is_dir():
+        gcc = cc.startswith("ee-gcc")
+        driver = "bin/ee-gcc" if gcc else "mwccps2.exe"
+        if (cdir / cc / driver).is_file():
             continue
-        for ext in ("tar.gz", "tar.xz"):
+        # ee-gcc2.9-991111.tar.gz contains the Windows build. Linux needs the xz archive.
+        if gcc and (cdir / cc / "bin/ee-gcc.exe").exists():
+            # The Windows specs file would override the Linux driver's built-in settings.
+            (cdir / cc).rename(cdir / f"{cc}.windows")
+        for ext in (("tar.xz",) if gcc else ("tar.gz", "tar.xz")):
             arc = cdir / f"{cc}.{ext}"
             try:
                 fetch(COMPILERS_URL.format(cc, ext), arc)
