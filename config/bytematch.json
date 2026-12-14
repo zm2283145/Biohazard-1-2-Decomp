@@ -1,0 +1,180 @@
+{
+  "SLPM_654.28": {
+    "game": "f1",
+    "region": "JP",
+    "main_end": 892160,
+    "files": {
+      "PROG/DEMO.BIN": "542a708f1ab4fa8ed170bf1c2f1d610dc4457227",
+      "PROG/GAME.BIN": "933d47e5498f13dcbf37c6a4a8152f7ffd01d8b5",
+      "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b",
+      "PROG/NETDNAS.BIN": "50faf59942cbaa420aaba0afac72dc43d8cb9a59",
+      "PROG/NETHTTP.BIN": "baefe93072950788f3f2041d5215b30081e614b7",
+      "PROG/NETWK.BIN": "34b8d6d16485ed9291f446f57689188ded05eba0",
+      "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
+      "PROG/SUBMAIN.BIN": "c179236b018977a48552a622a606da610671f226",
+      "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b"
+    }
+  },
+  "SLPM_656.92": {
+    "game": "f2",
+    "region": "JP",
+    "main_end": 908672,
+    "files": {
+      "BIN/0.DAT": "9ecea17d4c3f23c7948bb76ad50a413bc338cd65",
+      "BIN/1.DAT": "633c2c267ee9a3bf7ab59ef5bccc9c5c2fcc9fd5",
+      "BIN/2.DAT": "627a407f3fb54445cd0fcef9ae60dafa2c8fcf37",
+      "BIN/3.DAT": "df0f9103b140812853989bad1cf89ed0abb1f450",
+      "BIN/4.DAT": "47f799624599c5fff22bac31b76516f23de91b15",
+      "BIN/5.DAT": "c16a49304c476265220cf06f998da2fa4a047fe6",
+      "BIN/6.DAT": "df9f84cc87167c9980a3ebdf9f747e51874ec647",
+      "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
+      "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea",
+      "SLPM_656.92": "5c82ff5cabe85ddea2a92fbd4e70cbe630dcaa9e"
+    }
+  },
+  "SLUS_207.65_v1.01": {
+    "game": "f1",
+    "region": "US",
+    "main_end": 1011328,
+    "files": {
+      "BIN/0.DAT": "d1674a95e717e8acb91b67ef0023703f9c704309",
+      "BIN/1.DAT": "79c4468566957cdef0fd1f932872fc23ecedbfdf",
+      "BIN/2.DAT": "8d9255a57924abf68afca77110a306d3a3274845",
+      "BIN/3.DAT": "568142eae4f6adae04038fdad4dd3662832a48b9",
+      "BIN/4.DAT": "7dfe698dfbf6c247a04b54b0b467b0d123a49d2c",
+      "BIN/5.DAT": "8e22ae14e884da91632cdc8f73e1695adda90d27",
+      "BIN/6.DAT": "18f80aa540c8465ac2687f7a85862220cb6a5b61",
+      "BIN/8.DAT": "901069ff0c1fd4d1ab228e75d1f3a6f2ac7ed398",
+      "BIN/9.DAT": "860d27b2dafcd395a22da88730d5a240046971fb",
+      "SLUS_207.65": "dcbbcbf936fa3acb48ce1e8861f315d702e929b3"
+    },
+    "sizes": {
+      "submain": [64704, 53248],
+      "demo": [99136, 48896],
+      "game": [1671872, 240384],
+      "netwk": [631104, 163968],
+      "netdnas": [462656, 196736],
+      "insdnas": [171200, 32256],
+      "nethttp": [346816, 44928],
+      "netaq": [18240, 3200],
+      "single": [100672, 12288],
+      "main": [1010816, 403328]
+    }
+  },
+  "SLUS_207.65_v2.00": {
+    "game": "f1",
+    "region": "US",
+    "main_end": 1013632,
+    "files": {
+      "BIN/0.DAT": "e33a3726548b830a5a9cd9120d8eb5e077fe2740",
+      "BIN/1.DAT": "706cc1f3fcb35032159f71292eb1e78c14d4ea1c",
+      "BIN/2.DAT": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
+      "BIN/3.DAT": "0170d0f1355bbfeef6474564b0ac19cf22522f5e",
+      "BIN/4.DAT": "121cf15d1b94775a63c6a617f355a85843a5fbee",
+      "BIN/5.DAT": "8e22ae14e884da91632cdc8f73e1695adda90d27",
+      "BIN/6.DAT": "40d92bc0025e72926d706b04b3f6561c948ce0f2",
+      "BIN/8.DAT": "eb73230264126367840f1ef1e4504ccafbb116a2",
+      "BIN/9.DAT": "afcc6c3e2c2227db3a41b4d398ab4397d2e511e0",
+      "SLUS_207.65": "db2b4916e6979b14b202dff529d4b8de85e95a90"
+    },
+    "sizes": {
+      "submain": [64832, 53248],
+      "demo": [99392, 48896],
+      "game": [1672512, 240512],
+      "netwk": [631104, 163968],
+      "netdnas": [462656, 196736],
+      "insdnas": [171200, 32256],
+      "nethttp": [346816, 44928],
+      "netaq": [18240, 3200],
+      "single": [100800, 12288],
+      "main": [1013120, 403456]
+    }
+  },
+  "SLES_515.89": {
+    "game": "f1",
+    "region": "PAL",
+    "main_end": 804992,
+    "files": {
+      "BIN/0.DAT": "4bae08a6ce8fce445c743190ec434f14be8b1c53",
+      "BIN/1.DAT": "f07ec4c1e749028889fb432efab0c37c1b130354",
+      "BIN/2.DAT": "64e079f19372374d0c8ee2a5d8883683848e07c5",
+      "BIN/4.DAT": "bcb514f9573c7ee13eb0507c8766fce14d0f42af",
+      "SLES_515.89": "a4bfdcf7a8a0c453d8f40f014475618aa60f0fa4"
+    },
+    "sizes": {
+      "submain": [62528, 53120],
+      "demo": [88896, 87040],
+      "game": [1653312, 233344],
+      "single": [100928, 12288],
+      "main": [804608, 455936]
+    }
+  },
+  "SLUS_209.84": {
+    "game": "f2",
+    "region": "US",
+    "main_end": 1044992,
+    "files": {
+      "BIN/0.DAT": "12513cdd6afb76948c3b16c9e935f772e2aa94e3",
+      "BIN/1.DAT": "95fa4a7ac5446bbc3ec5288202877e41159df4f4",
+      "BIN/2.DAT": "6dcc279332a97fa14184036c036a0f1051c38085",
+      "BIN/3.DAT": "eae187cf0bb2a2f6b82c6b218105954323d3b75e",
+      "BIN/4.DAT": "77c8661353d0eba43d37553776878c1f33f3468f",
+      "BIN/5.DAT": "9adb41edfc45536633e9e4a496b0810924850012",
+      "BIN/6.DAT": "4f0ce8c8f8ff7ee41eef0a436ea3a72c341f3fed",
+      "BIN/8.DAT": "e2123ad74e16ebccddf9d64b8279f788b653b7f3",
+      "BIN/9.DAT": "beff2f50a3043cf3b1114b8bd04b3e558eb453d4",
+      "SLUS_209.84": "9fff052fd75db07fbef93425cd43e437508f06af"
+    },
+    "sizes": {
+      "submain": [68160, 51584],
+      "demo": [140608, 34688],
+      "game": [1927104, 268160],
+      "netwk": [615488, 159488],
+      "netdnas": [462912, 196736],
+      "nethttp": [346688, 44928],
+      "insdnas": [171200, 32256],
+      "single": [115392, 18944],
+      "netaq": [20800, 1664],
+      "main": [1044480, 436608]
+    }
+  },
+  "SLES_533.19": {
+    "game": "f2",
+    "region": "PAL",
+    "main_end": 1012608,
+    "files": {
+      "BIN/0.DAT": "08dcfae214467fe3e9786bd1614c9a78e4b7db01",
+      "BIN/1.DAT": "e5f556fdcef7355ff7a2afc5eec2dd3157d454e8",
+      "BIN/10.DAT": "b46be9eb80cc7b7df81c13018da6ec4066651fcf",
+      "BIN/11.DAT": "38c59b077ebe968ef66dcc971bebb88b89625419",
+      "BIN/12.DAT": "8132929e0c955066dff9c8bac957a59f58f491bd",
+      "BIN/13.DAT": "fe31d68617b67f811c16d4a64e6149d37eea3783",
+      "BIN/14.DAT": "b44ba817cead55ad28b1db2ba6f5f680f2ae94bf",
+      "BIN/2.DAT": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
+      "BIN/3.DAT": "0265b6980f4b8c4c54dec58e811903773a761a06",
+      "BIN/4.DAT": "0645fc664ace021507ae01eb23ae586763f0e269",
+      "BIN/5.DAT": "b1db9251cffe76c991fa916dbf19c64b9bbf300c",
+      "BIN/6.DAT": "155db9c39ade8f840557c4162c7487bf5ef21cd9",
+      "BIN/8.DAT": "0cacc252b76695098367fc93c3edad973360c8d1",
+      "BIN/9.DAT": "98d20c8921bcf7c12b0465fbcaa6ce7bb7cfce2c",
+      "SLES_533.19": "a8b7399770877ee0e0606d5cb775ac424a2c926d"
+    },
+    "sizes": {
+      "submain": [68032, 51584],
+      "demo": [138816, 34304],
+      "english": [192, 25984],
+      "france": [192, 28416],
+      "german": [192, 27648],
+      "italia": [192, 25856],
+      "spain": [192, 28416],
+      "game": [1928128, 268672],
+      "netwk": [574528, 376704],
+      "netdnas": [462912, 196736],
+      "nethttp": [346688, 44928],
+      "insdnas": [171200, 32256],
+      "single": [115264, 19072],
+      "netaq": [16576, 1280],
+      "main": [1011968, 411392]
+    }
+  }
+}

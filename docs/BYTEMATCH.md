@@ -1,9 +1,29 @@
-# Japanese retail progress
+# Retail progress
 
-[File 1](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLPM_654.28) and
-[File 2](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLPM_656.92) have separate reports.
-One covers nine files and the other covers ten. They share C, but a function earns credit
-only in a target that linked it and rebuilt the full retail file byte for byte.
+| Title | Release | ByteMatch | Files |
+| --- | --- | --- | ---: |
+| Biohazard Outbreak | Japan 1.04 | [SLPM_654.28](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLPM_654.28) | 9 |
+| Resident Evil Outbreak | USA 1.01 | [SLUS_207.65_v1.01](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLUS_207.65_v1.01) | 10 |
+| Resident Evil Outbreak | USA 2.00 | [SLUS_207.65_v2.00](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLUS_207.65_v2.00) | 10 |
+| Resident Evil Outbreak | Europe / Australia 1.01 | [SLES_515.89](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLES_515.89) | 5 |
+| Biohazard Outbreak File #2 | Japan 1.03 | [SLPM_656.92](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLPM_656.92) | 10 |
+| Resident Evil Outbreak File #2 | USA 1.05 | [SLUS_209.84](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLUS_209.84) | 10 |
+| Resident Evil Outbreak File #2 | Europe 1.02 | [SLES_533.19](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLES_533.19) | 15 |
+
+The Japanese builds share C. A function earns credit only in a target that linked it and
+rebuilt the full retail file byte for byte.
+
+The US and PAL reports track the main executable and every program overlay on each disc.
+Both US revisions of the first game share a serial. Their version suffixes keep them separate.
+The PAL release of File #2 includes five language overlays. These five regional builds have
+no verified source link yet, so they start at zero matched and fully linked bytes. Function
+counts and source-based categories will follow once each version has a verified split.
+
+For these versions, the main executable's text ends at the first VU program. The rest of
+the file-backed load segment counts as data. Overlay sizes come from the MWo3 headers
+after decompression. The pairs in `config/bytematch.json` list code and data bytes in that order.
+Run `python -I tools/region_progress.py --verify` with the five discs' program files under
+`orig/<version>/` to check every SHA-1 and size against that inventory.
 
 ## Reading the bars
 
@@ -29,7 +49,7 @@ use the most common classification in the unit. These are estimates. The filters
 so adding their totals would double-count code. Shared and reused library filters show where
 the measured code comes from. The same library can occupy bytes in several different overlays.
 
-## Updating progress
+## Updating Japanese progress
 
 With the normal Linux build prerequisites and both Japanese games configured, run from the root
 of a clean build environment with the project virtual environment active.
@@ -54,8 +74,8 @@ scanning conditional blocks. It helps locate work and never awards credit. The s
 applies to the shared definition even when another source supplies the function.
 
 On a push to this fork's `main`, GitHub Actions checks the metadata against the inputs,
-regenerates the objdiff v2 JSON and compares both SHA-256 hashes with the local results.
-CI has no discs and cannot independently verify the retail link. It uploads only `report.json`
-in each of `SLPM_654.28_report` and `SLPM_656.92_report`, following the
+regenerates the Japanese objdiff v2 JSON and compares both SHA-256 hashes with the local results.
+CI has no discs and cannot independently verify the retail link. It generates the five regional reports from
+the checked-in inventory and uploads only `report.json` in each of seven `<version>_report` artifacts, following the
 [ByteMatch artifact format](https://bytematch.dev/docs/getting-started). A stale source digest,
 unexpected fields, overlapping functions or a changed report hash stop publication.

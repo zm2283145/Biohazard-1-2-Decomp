@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import bytematch
+from region_progress import baseline
 from outbreak_report import report, units_for
 
 
@@ -51,6 +52,18 @@ class ReportTests(unittest.TestCase):
                    subsegments=[[64, "asm"], [72, "data"], [76, "asm"], {"start": 96, "type": "bss"}])
         self.assertEqual(list(bytematch.segments({"segments": [seg]})),
                          [(4096, 8, "asm"), (4104, 4, "data"), (4108, 20, "asm")])
+
+    def test_region_without_link(self):
+        spec = dict(files={"elf": "", "overlay": ""}, sizes={"main": [64, 16], "english": [12, 80]})
+        doc = baseline(spec)
+        m = doc["measures"]
+        self.assertEqual((m["total_code"], m["total_data"]), ("76", "96"))
+        for field in ("matched_code", "matched_data", "complete_code", "complete_data", "total_functions"):
+            self.assertEqual(int(m[field]), 0)
+        self.assertIn("module_english", {c["id"] for c in doc["categories"]})
+        spec["sizes"].pop("english")
+        with self.assertRaises(ValueError):
+            baseline(spec)
 
     def test_reject_raw_columns(self):
         with TemporaryDirectory() as tmp:

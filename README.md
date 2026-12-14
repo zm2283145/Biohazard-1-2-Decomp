@@ -3,7 +3,9 @@
 [![File 1 matched code](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp.svg?version=SLPM_654.28&measure=matched_code_percent&label=File%201%20code)](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLPM_654.28)
 [![File 2 matched code](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp.svg?version=SLPM_656.92&measure=matched_code_percent&label=File%202%20code)](https://bytematch.dev/zm2283145/Biohazard-1-2-Decomp/SLPM_656.92)
 
-The badges measure [matched code bytes](docs/BYTEMATCH.md). The tables below count functions.
+The badges measure matched code bytes for the Japanese releases. The tables below count functions.
+[All seven retail reports](docs/BYTEMATCH.md) include the two US revisions of Resident Evil Outbreak,
+its PAL release and both US and PAL releases of Resident Evil Outbreak File #2.
 
 A matching decompilation of **Biohazard Outbreak** and **Biohazard Outbreak File 2** for the PlayStation 2. The
 source rebuilds both Japanese executables byte for byte, from one shared source tree.

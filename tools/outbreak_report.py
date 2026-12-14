@@ -6,6 +6,7 @@ from pathlib import Path
 MODULES = {
     "main": "Main executable", "game": "Gameplay overlay", "submain": "Engine helpers",
     "single": "Offline mode", "demo": "Title and demo", "netwk": "Network lobby",
+    "english": "English", "france": "French", "german": "German", "italia": "Italian", "spain": "Spanish",
     "netaq": "Session services", "nethttp": "HTTPS", "netdnas": "DNAS", "insdnas": "DNAS installer",
 }
 KINDS = {"game": "Game code", "sdk": "Sony SDK", "middleware": "Middleware",
