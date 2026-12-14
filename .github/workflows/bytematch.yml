@@ -1,0 +1,35 @@
+name: ByteMatch reports
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  reports:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.3
+      - run: python -I tools/firewall.py
+      - run: python -I tests/test_bytematch.py
+      - name: Reproduce both reports from verified metadata
+        run: python -I tools/bytematch.py ci
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: SLPM_654.28_report
+          path: build/bytematch/SLPM_654.28_report/report.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: SLPM_656.92_report
+          path: build/bytematch/SLPM_656.92_report/report.json
+          if-no-files-found: error

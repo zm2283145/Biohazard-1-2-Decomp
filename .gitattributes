@@ -1,0 +1,3 @@
+config/progress/*.csv text eol=lf
+config/progress/manifest.json text eol=lf
+tools/verify_retail.sh text eol=lf

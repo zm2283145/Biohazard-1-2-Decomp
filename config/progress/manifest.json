@@ -1,0 +1,34 @@
+{
+  "inputs": "1e915766afffe2b2ea0b44eeae4e78bd347902f3193a5c149bbe81f37dbfe4a6",
+  "SLPM_654.28": {
+    "retail": {
+      "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
+      "PROG/SUBMAIN.BIN": "c179236b018977a48552a622a606da610671f226",
+      "PROG/DEMO.BIN": "542a708f1ab4fa8ed170bf1c2f1d610dc4457227",
+      "PROG/GAME.BIN": "933d47e5498f13dcbf37c6a4a8152f7ffd01d8b5",
+      "PROG/NETWK.BIN": "34b8d6d16485ed9291f446f57689188ded05eba0",
+      "PROG/NETDNAS.BIN": "50faf59942cbaa420aaba0afac72dc43d8cb9a59",
+      "PROG/NETHTTP.BIN": "baefe93072950788f3f2041d5215b30081e614b7",
+      "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
+      "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
+    },
+    "report": "0544d701d2e228d181bc1c015ee94cd686f7c5c37d71e9d4f4741964f81c8a93",
+    "audit": "5b9170eb2a97114581b399a0d3d5140bef696bec33f185cb5c0b93d62af83d40"
+  },
+  "SLPM_656.92": {
+    "retail": {
+      "SLPM_656.92": "5c82ff5cabe85ddea2a92fbd4e70cbe630dcaa9e",
+      "BIN/0.DAT": "9ecea17d4c3f23c7948bb76ad50a413bc338cd65",
+      "BIN/1.DAT": "633c2c267ee9a3bf7ab59ef5bccc9c5c2fcc9fd5",
+      "BIN/2.DAT": "627a407f3fb54445cd0fcef9ae60dafa2c8fcf37",
+      "BIN/3.DAT": "df0f9103b140812853989bad1cf89ed0abb1f450",
+      "BIN/4.DAT": "47f799624599c5fff22bac31b76516f23de91b15",
+      "BIN/5.DAT": "c16a49304c476265220cf06f998da2fa4a047fe6",
+      "BIN/6.DAT": "df9f84cc87167c9980a3ebdf9f747e51874ec647",
+      "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
+      "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
+    },
+    "report": "2966482bbf546a935ea7274d4b7451351256916f4a45e0549267ddaf5702d3d6",
+    "audit": "5bf96e92649cafef85e1f0ef0573ec9e758b48ea9e94073228f9aa9d581f6418"
+  }
+}

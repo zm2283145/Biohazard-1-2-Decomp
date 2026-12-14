@@ -468,7 +468,7 @@ def assemble_sources(label, b):
     return out
 
 
-def compile_sources(label, o, b, library, texts):
+def compile_sources(label, o, b, library, texts, source_paths=None):
     """Compile src/<ELF>/<target>/**.c, src/shared/<target>/**.c and the lender's sources `library` lists. Returns
     {name: (obj, section, size)} of the functions to link."""
     key, _, target = label.partition(".")
@@ -542,6 +542,9 @@ def compile_sources(label, o, b, library, texts):
     srcs += assemble_sources(label, b)
     borrowed = {}
     for rel, obj, origin in srcs:
+        if source_paths is not None:
+            linked = obj.with_suffix(".linked.o") if origin == "library" else obj
+            source_paths[linked] = rel.as_posix()
         shared = origin == "shared"
         # sections after symbols, not C names (`__asm__("name")` labels, tools/both-games); a no-op once done, so an
         # object compiled by a run that stopped early still gets it
@@ -690,7 +693,7 @@ def assemble(src, b):
     return obj
 
 
-def build_target(label, cfgp, quiet=False):
+def build_target(label, cfgp, quiet=False, report=None):
     cfg = yaml.safe_load(cfgp.read_text())
     o = cfg["options"]
     orig, asm, b = ROOT / o["target_path"], ROOT / o["asm_path"], ROOT / o["build_path"]
@@ -713,7 +716,8 @@ def build_target(label, cfgp, quiet=False):
     SHARED_RODATA.clear()
     texts = text_files(loads)
     library = Library(label, texts)
-    cfuncs = compile_sources(label, o, b, library, texts)
+    source_paths = {} if report else None
+    cfuncs = compile_sources(label, o, b, library, texts, source_paths)
     abs_syms, n_c, c_bytes = [], 0, 0
     if cfuncs:
         new_loads = []
@@ -807,6 +811,8 @@ def build_target(label, cfgp, quiet=False):
 
     cnote = f"  ({n_c} functions from C, {c_bytes:,} bytes)" if n_c else ""
     if out == data:
+        if report:
+            report(label, texts, cfuncs, source_paths)
         if not quiet:
             print(f"[{label}] OK   {hashlib.sha1(out).hexdigest()}  {len(out):>9,} bytes{cnote}")
         return True
