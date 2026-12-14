@@ -245,19 +245,12 @@ s32 script_op_ed_condition_first_flag(u32 *args) {
     return 0;
 }
 
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#endif
 /* Op 0xEF online: if this player's second-set event flag args[0] is args[1] */
 s32 script_op_ef_condition_second_context(u32 *args) {
     u32 n = args[0];
     s32 v = args[1];
 
-#ifdef VERSION_F2
-    D_0048BE70.unk78[(u8)CUR]++;
-#else
     D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
-#endif
     if (v != 0) {
         if (query_second_context_selected_script(n) == 0) {
             Script_SkipFalseIf();

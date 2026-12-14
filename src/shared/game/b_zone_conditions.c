@@ -51,20 +51,13 @@ s32 script_op_condition_predicate_equals_one(u32 *args) {
     return 0;
 }
 
-#ifdef VERSION_F2
-#define SCRIPT_CUR (*(u8 *)0x491291)
-#endif
 /* Script condition: skips the following block unless a bit of a halfword mask is set (or clear, if negated);
    returns 2 when it skips. */
 s32 script_op_condition_halfword_mask(u32 *args) {
     u32 n = args[0];
     s32 v = args[1];
 
-#ifdef VERSION_F2
-    D_0048BE70.unk78[SCRIPT_CUR]++;
-#else
     D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
-#endif
     if (v != 0) {
         if ((D_0048BDE0[0] & (1 << n)) == 0) {
             Script_SkipFalseIf();

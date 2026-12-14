@@ -250,10 +250,7 @@ void texset_free_contained_handles(s16 *tex) {
     }
 }
 
-/* Loads a model's textures (up to 7 from its list file; from the archive in the release). */
-#pragma push
-#pragma opt_propagation off
-#ifdef NON_MATCHING   /* 2 words: the loop test n < 7 is compared into v1 (slti v1,s3,7) where the original uses at */
+/* Loads a model's textures from the archive or up to seven entries from its list file. */
 void load_model_textures(u8 group, u16 id, s16 *tex) {
     char dir[0x100];
     char path[0x100];
@@ -341,14 +338,12 @@ void load_model_textures(u8 group, u16 id, s16 *tex) {
         *tex = load_texture_file_by_id(path, base, 4);
         n++;
         tex++;
-    } while (n < 7);
+    } while (n <= 6);
 end:
     if (n < 7) {
         *tex = -1;
     }
 }
-#endif
-#pragma pop
 
 /* Model slots. */
 

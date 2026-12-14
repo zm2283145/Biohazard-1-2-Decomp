@@ -6,6 +6,11 @@
 #include "vu0.h"
 #include "gamedecl.h"
 
+#ifdef VERSION_F2   /* File 2 names the draw function by its code address. */
+extern u8 func_00341EB0[];
+#define D_00341EB0 func_00341EB0
+#endif
+
 typedef struct {
     u8 kind;            /* 0x00 */
     u8 flags;           /* 0x01: 1 ..., 2 ..., 4 ..., 8 a blink, 0x10 its own matrix */
@@ -160,11 +165,11 @@ void add_matrix_translation_xyz(f32 x, f32 y, f32 z, f32 *m);
 void flmatGetTrans(f32 *out, const f32 *m);
 f32 Key_Interpolate(LightKey *keys, s32 frame, s32 n);
 
-#ifdef NON_MATCHING /* 2 words: the original forms the address of the blink flag (addiu a1,s1,0x13A) in the branch delay slot and stores the 1 through it; ours stores it straight off s1 */
 /* Sets up the light effect for room light i. */
 void instantiate_scene_render_program_work(s32 i) {
     LightFx *p;
     RoomLight *l;
+    s8 *blink;
     s32 k;
 
     if (D_003639A0[0] == 0) {
@@ -206,13 +211,15 @@ void instantiate_scene_render_program_work(s32 i) {
     if (l->flags & 0x10) {
         p->unk23A = 0x10;
     }
-    p->blink = 0;
+    /* match: the original keeps the flag address across the two divisions. */
+    blink = &p->blink;
+    *blink = 0;
     if (l->flags & 8) {
         p->stepA = 1.0f / l->blink[0];
         p->stepB = 1.0f / l->blink[1];
         p->countA = l->blink[0];
         p->countB = l->blink[1];
-        p->blink = 1;
+        *blink = 1;
         p->delay = l->unk1C;
         p->timer = l->unk7;
         p->period = l->unk7;
@@ -229,7 +236,7 @@ void instantiate_scene_render_program_work(s32 i) {
     p->unk19C = l->unk20[1];
     p->light = l;
     if (!(p->unk23A & 0x10)) {
-        p->mtx = (Mat44 *)(*(u8 **)((u8 *)&D_00306590 + 0x68) + (p->mtxId << 6));
+        p->mtx = &((Mat44 *)D_00306590.unk68)[p->mtxId];
     } else {
         flmatInit((f32 *)&p->own);
         p->mtx = &p->own;
@@ -237,7 +244,6 @@ void instantiate_scene_render_program_work(s32 i) {
     }
     p->index = i;
 }
-#endif
 
 /* Creates a render work item for each texture animation record of the scene, and hooks up the texture of the first
    plain one. */

@@ -3,7 +3,6 @@
 # bigger struct); link: a symbol it uses has no File 1 name here; bytes: it links but differs.
 ObjAttach_FreeUnkept  # try.py: 87 of 94 instructions differ (67 here)
 build_character_choices  # try.py: 107 of 107 instructions differ (68 here)
-create_predefined_modal_text_callback  # link: multiple definition of `create_predefined_modal_text_callback'; build/SLPM_656.92/netwk/c/src_shared
 create_two_modal_choice_cursor_callbacks  # try.py: 52 of 63 instructions differ (50 here)
 draw_header_label  # try.py: 129 of 133 instructions differ (54 here)
 func_00540820  # try.py: 92 of 77 instructions differ (102 here)

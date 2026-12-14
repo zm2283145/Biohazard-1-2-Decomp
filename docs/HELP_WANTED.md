@@ -1,17 +1,17 @@
 # Help wanted: finishing the decomp
 
-About 90% of File 1 and 85% of File 2 now rebuild byte for byte from C. What is left is the hard part, and it is
-exactly the kind of work more people make faster. This page says what is left, where it is, and how to take a piece.
+About 90% of File 1's eligible functions and 85% of File 2's compile to the original bytes.
+This page lists the remaining work and explains how to take a piece.
 
 ## Where we are
 
 | | Functions | Matching | Left |
 |---|---|---|---|
-| File 1 (SLPM-65428) | 14,645 | 13,001 (89.7%) | 1,490 |
-| File 2 (SLPM-65692) | 15,619 | 13,102 (84.7%) | 2,362 |
+| File 1 (SLPM-65428) | 14,645 | 13,115 (90.5%) | 1,376 |
+| File 2 (SLPM-65692) | 15,619 | 13,146 (85.0%) | 2,318 |
 
-(The numbers are kept current in [PROGRESS.md](../PROGRESS.md).) Every function that is not C yet is still in the build as
-assembly, so the executables always rebuild byte for byte.
+[PROGRESS.md](../PROGRESS.md) explains the counts. The build uses the original assembly for functions
+that still need matching, so the executables already rebuild byte for byte.
 
 ## What is left, by part of the program
 
@@ -19,14 +19,14 @@ Capcom's game code is most of it: gameplay, enemies, items, rooms and scenarios.
 
 | Part | What it is | File 1 left | File 2 left |
 |---|---|---|---|
-| game | gameplay: enemies, items, scenarios, rooms | 970 | 1,701 |
-| main | engine, sound, video, system libraries | 222 | 348 |
-| netwk | the online lobby and networking | 225 | 196 |
+| game | gameplay: enemies, items, scenarios, rooms | 875 | 1,689 |
+| main | engine, sound, video, system libraries | 217 | 324 |
+| netwk | the online lobby and networking | 211 | 189 |
 | demo | title and demo screens | 19 | 47 |
 | single | offline mode | 13 | 22 |
 | submain | helper code | 17 | 20 |
 | nethttp | the HTTPS library | 20 | 20 |
-| netaq, netdnas, insdnas | network extras and Sony's DNAS | 4 | 8 |
+| netaq, netdnas, insdnas | network extras and Sony's DNAS | 4 | 7 |
 
 ## The jobs, in the order that helps most
 

@@ -47,8 +47,6 @@ Scr_IfDifficulty  # bytes: links, but differs
 Scr_IfKindInGame  # link: multiple definition of `Scr_IfKindInGame'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.
 Scr_IfOurKind  # link: multiple definition of `Scr_IfOurKind'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.tex
 Scr_Skip  # try.py: 18 of 4 instructions differ (22 here)
-Script_RunThread  # bytes: links, but differs
-Script_SkipElse  # bytes: links, but differs
 Script_SkipFalseIf  # try.py: 79 of 48 instructions differ (127 here)
 Script_Update  # try.py: 31 of 34 instructions differ (29 here)
 Talk_Update  # try.py: 180 of 203 instructions differ (140 here)
@@ -108,7 +106,6 @@ func_005B7E40  # try.py: 47 of 117 instructions differ (132 here)
 func_005BA9D0  # try.py: 99 of 121 instructions differ (104 here)
 func_005BF080  # try.py: 70 of 103 instructions differ (96 here)
 func_005CCF30  # try.py: 54 of 80 instructions differ (76 here)
-func_005CE900  # link: undefined reference to `count_nonempty_peer_roster_slots'
 func_005D74E0  # try.py: 5 of 88 instructions differ
 func_005ED1A0  # link: uses a discarded function
 func_005F3C90  # try.py: 147 of 258 instructions differ (247 here)
@@ -197,7 +194,6 @@ script_op_condition_flag_bank_4b9a80  # bytes: links, but differs
 script_op_condition_predicate_equals_one  # bytes: links, but differs
 script_op_condition_predicate_nonzero  # bytes: links, but differs
 script_op_e3_condition_first_context  # bytes: links, but differs
-script_op_ed_condition_first_flag  # bytes: links, but differs
 script_op_random_filtered_type_five  # try.py: 88 of 117 instructions differ (125 here)
 script_op_set_scaled_parameters  # try.py: 6 of 90 instructions differ
 select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate  # try.py: 66 of 60 instructions differ (67 here)

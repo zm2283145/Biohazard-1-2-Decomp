@@ -23,7 +23,6 @@ MWSFD_IsFrmDivField  # link: multiple definition of `MWSFD_IsFrmDivField'; build
 MWSFLSC_GetStmFname  # link: multiple definition of `MWSFLSC_GetStmFname'; build/SLPM_656.92/main/c/src_SLPM_656.92_main_lib_dw4_
 MWSFSFX_IsFrmCcs  # link: multiple definition of `MWSFSFX_IsFrmCcs'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_cri_mwsf
 MWSFSFX_SetColAdj  # link: first defined here
-McActConChk  # link: undefined reference to `D_00308D74'
 Newlib_OpenR  # link: uses a discarded function
 SFD_Finish  # link: uses a discarded function
 SFD_IsHnSize  # link: multiple definition of `SFD_IsHnSize'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_cri_sfdlib_s
@@ -42,20 +41,17 @@ alloc_clay_render_resource  # link: undefined reference to `U32Val'
 ascii2sjis_sce  # link: undefined reference to `D_00216C50'
 begin_filename_AFS_load_using_shared_aligned_scratch_mode_zero  # link: multiple definition of `begin_filename_AFS_load_using_shared_aligned_scratch_mode_zero'; build/SLPM_
 build_orthonormal_basis_from_yz_inputs_candidate  # try.py: 127 of 54 instructions differ (127 here)
-clr_item_work  # link: undefined reference to `screen_gfx_reset'
 draw_frame  # link: uses a discarded function
 draw_gated_ui_overlay_blocks  # link: uses a discarded function
 dvCiExecServer  # link: undefined reference to `dvci_update_handle_from_request_state'
 dvCiGetNumTr  # link: uses a discarded function
 dvCiGetStat  # link: multiple definition of `dvCiGetStat'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_cri_dvci.c.o:
 dvci_call_errfn  # link: multiple definition of `dvci_call_errfn'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_cri_dvci.
-enter_light_render_mode  # link: undefined reference to `func_00341B20'
 flAllocMemoryS  # link: multiple definition of `flAllocMemoryS'; build/SLPM_656.92/main/c/src_shared_main_memory.c.o:(.text.
 flPS2ReleaseSystemMemory  # link: uses a discarded function
 flPS2SinCosFast  # try.py: 68 of 43 instructions differ (73 here)
 flmatMakeViewport  # link: undefined reference to `D_0023BA48'
 func_001BC6C0  # try.py: 194 of 2 instructions differ (194 here)
-func_001CF7B0  # link: undefined reference to `func_00349E20'
 func_001D4E00  # try.py: 36 of 36 instructions differ (2 here)
 get_fp_from_fname  # link: uses a discarded function
 get_fstate  # link: uses a discarded function
@@ -67,22 +63,13 @@ htCiOpen  # link: uses a discarded function
 htci_get_finf  # link: uses a discarded function
 iDisableIntc  # link: undefined reference to `func_00114110'
 iEnableIntc  # link: multiple definition of `iEnableIntc'; build/SLPM_656.92/main/c/src_shared_main_lib_ico_sce_libkernl_
-init_slot4_and_request_primary  # link: undefined reference to `screen_gfx_reset'
-libsnap_send_op04_create_slot  # link: undefined reference to `D_00389750'
 load_enemy_motion_variant  # try.py: 1 of 50 instructions differ
-load_room_object_resources  # link: undefined reference to `D_00470090'
-load_single_mode_navigation_resource  # link: undefined reference to `D_008534C0'
 m2v_GetErrInf  # link: uses a discarded function
 m2v_SetErrFunc  # link: uses a discarded function
 mwPlyGetNumSkipDisp  # link: multiple definition of `mwPlyGetNumSkipDisp'; build/SLPM_656.92/main/c/src_SLPM_656.92_main_lib_dw4_
 mwPlyGetNumSkipEmptyB  # link: multiple definition of `mwPlyGetNumSkipEmptyB'; build/SLPM_656.92/main/c/src_SLPM_656.92_main_lib_dw
 precompute_root_matrix_caches  # try.py: 143 of 139 instructions differ (148 here)
-prepare_area_member_update_aux  # link: undefined reference to `D_003BB520'
-read_actor_resource_signed_byte7  # try.py: 1 of 11 instructions differ
-release_scene_motion_resources  # link: undefined reference to `D_0048D990'
 release_scene_motion_resources_when_special_mode_active_candidate  # link: undefined reference to `D_0048CD00'
-request_gated_bank1_actor_sound  # link: undefined reference to `func_584790'
-rescache_alloc_load_type4  # link: undefined reference to `func_0034A380'
 sceChdir  # link: multiple definition of `sceChdir'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_sony_libkernl_fi
 sceDeci2Close  # link: multiple definition of `sceDeci2Close'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_sony_libker
 sceDeci2GrpClose  # link: multiple definition of `sceDeci2GrpClose'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_sony_lib
@@ -115,7 +102,6 @@ sceSifSearchModuleByName  # link: uses a discarded function
 sceSifUnloadModule  # link: uses a discarded function
 sceUmount  # link: multiple definition of `sceUmount'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_sony_libkernl_f
 service_after_frame  # link: uses a discarded function
-service_resource_root_switch  # link: undefined reference to `func_00349E20'
 sfd_FinishModules  # link: uses a discarded function
 sfhds_GetHd  # link: uses a discarded function
 sfmps_GetHd  # link: uses a discarded function
@@ -123,7 +109,4 @@ sfmps_UpdateOther  # link: uses a discarded function
 sfvom_ChkPrepFlg  # link: uses a discarded function
 sfvom_ChkTermFlg  # link: multiple definition of `sfvom_ChkTermFlg'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_cri_sfdo
 sfxcnv_MakeTable  # link: undefined reference to `func_0017C500'
-test_actor_resource_byte6_nonzero  # try.py: 1 of 12 instructions differ
-test_actor_sound_selector_not_one  # link: undefined reference to `func_005445D0'
 test_related_actor_class_specific_flag_clear_candidate  # link: undefined reference to `func_631920'
-test_related_actor_flag_clear  # try.py: 1 of 48 instructions differ

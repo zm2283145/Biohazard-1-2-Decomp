@@ -140,8 +140,10 @@ extern u8 D_007123A0[];
 extern u8 D_007131A0[];
 extern PlaceKind D_00716000[];
 extern PlaceShape D_006EF480[];
-extern u32 D_00711080[96][3];   /* the room grid's taken cells */
-extern u8 D_0023BF50;
+extern u32 D_00711080[4][96][3];   /* per floor, 96 x 96 cells */
+extern s8 D_0023AE60[4];
+extern u8 D_003967B0[8][4];
+extern s8 D_0023BF50;
 extern RoomExtraSlot D_00395720[32];
 extern RoomExtra D_00395EA0;
 extern SlotDirs D_006E5800;     /* the corners' directions */
@@ -295,9 +297,7 @@ void RoomObj_LoadGrid(RoomExtraDef *d) {
     }
 }
 
-/* The cells (x0, y0, x1, y1) slot s takes for its turn. (Static: its callers keep values in
-   a/t registers across it, which only a static callee gives. doors.c's callers, from the same
-   original file, use their own copy.) */
+/* The cells (x0, y0, x1, y1) slot s takes for its turn. */
 static s8 *resolve_room_grid_object_rotated(RoomExtraSlot *s) {
     return D_006EF480[D_00716000[s->kind].shape].rect[s->dir & 3];
 }
@@ -503,6 +503,61 @@ void RoomObj_AddCollision(RoomExtraSlot *s) {
 }
 #endif
 
+/* Once a frame: the grid the room's solid objects block, per floor. */
+void RoomObj_BuildBlockedGrid(void) {
+    u32 (*grid)[3];
+    s32 k;
+    s8 *r;
+    s32 i;
+    s32 x;
+    s32 j;
+    u32 *row;
+    s32 x0;
+    s32 x1;
+    s32 y;
+    RoomExtraSlot *o;
+    s32 y1;
+    u8 (*e)[4];
+
+    if (D_0023BF50 == 0) {
+        return;
+    }
+    RoomObj_BuildGrid();
+    for (k = 1; k < 4; k++) {
+        grid = D_00711080[k];
+        memset(grid, 0xFF, sizeof(D_00711080[k]));
+        for (o = D_00395720, i = 0; i < 0x20; i++, o++) {
+            if (o->used == 0 || !(o->flags & 1) || o->room != D_00306590.unk1C ||
+                D_00716000[o->kind].unk1 <= 0 || o->d != D_0023AE60[k]) {
+                continue;
+            }
+            if (o->flags & 4) {
+                x0 = o->x;
+                y = o->y;
+                x1 = x0 + o->w;
+                y1 = y + o->h;
+            } else {
+                r = resolve_room_grid_object_rotated(o);
+                x0 = o->x + r[0];
+                x1 = o->x + r[2];
+                y = o->y + r[1];
+                y1 = o->y + r[3];
+            }
+            for (x = x0; x < x1; x++) {
+                row = grid[x];
+                for (j = y; j < y1; j++) {
+                    row[j >> 5] &= ~(1u << (j & 0x1F));
+                }
+            }
+        }
+    }
+    for (i = 0, e = D_003967B0; i < 8; i++, e++) {
+        if ((s8)(*e)[0] != 0) {
+            (*e)[3] = RoomObj_AtCell((*e)[1], (*e)[2]);
+        }
+    }
+}
+
 /* The room grid: the room's own cells (from the room data) plus what is placed. */
 void RoomObj_BuildGrid(void) {
     s32 i;
@@ -532,7 +587,7 @@ void RoomObj_BuildGrid(void) {
             }
             for (xi = x; xi < x1; xi++) {
                 for (y = y0; y < y1; y++) {
-                    D_00711080[xi][y >> 5] |= 1 << (y & 0x1F);
+                    D_00711080[0][xi][y >> 5] |= 1 << (y & 0x1F);
                 }
             }
         }

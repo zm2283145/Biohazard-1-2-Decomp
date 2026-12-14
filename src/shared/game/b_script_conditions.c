@@ -29,9 +29,6 @@ s32 script_op_condition_flag_bank_4b9a80(u32 *args) {
     return 0;
 }
 
-#ifdef VERSION_F2
-#define SCRIPT_CUR (*(u8 *)0x491291)
-#endif
 /* Script condition: skips the following block unless a bit of the flag bank is set (or clear, if negated); returns
    2 when it skips. */
 s32 script_op_condition_byte_index_flag_bank(u32 *args) {
@@ -40,11 +37,7 @@ s32 script_op_condition_byte_index_flag_bank(u32 *args) {
     s32 k;
     u32 *w;
 
-#ifdef VERSION_F2
-    D_0048BE70.unk78[SCRIPT_CUR]++;
-#else
     D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
-#endif
     if (v != 0) {
         k = n;
         w = (u32 *)((u8 *)D_0048ACD0 + (k >> 5) * 4);

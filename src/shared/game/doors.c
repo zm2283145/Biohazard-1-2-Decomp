@@ -96,7 +96,6 @@ extern RoomObjFns D_006E57F0;
 extern u8 D_00470930[];
 extern u8 D_00711080[4][0x480]; /* per floor: the walkable grid, 96 x 96 bits (0: blocked) */
 extern s8 D_0023AE60[4];        /* the floors */
-extern u8 D_003967B0[8][4];
 
 void *memset(void *p, s32 c, u32 n);
 void *memcpy(void *dst, const void *src, u32 n);
@@ -348,66 +347,6 @@ void RoomObj_SetUpRoom(void) {
             RoomObj_MakeThing(o);
             RoomObj_AddCollision(o);
             D_0023BF4C++;
-        }
-    }
-}
-
-/* (roomsets.c's resolve_room_grid_object_rotated is static there; this copy serves the drafts here) */
-static s8 *resolve_room_grid_object_rotated(RoomObj *o) {
-    return (s8 *)&D_006EF480[D_00716000[(u16)o->type].model] + ((u16)o->unk14 & 3) * 4;
-}
-
-/* Once a frame: the grid the room's solid objects block, per floor. */
-void RoomObj_BuildBlockedGrid(void) {
-    u32 *grid;
-    s32 k;
-    s8 *r;
-    s32 i;
-    s32 x;
-    s32 j;
-    u32 *row;
-    s32 x0;
-    s32 x1;
-    s32 y;
-    RoomObj *o;
-    s32 y1;
-    u8 *e;
-
-    if (D_0023BF50 == 0) {
-        return;
-    }
-    RoomObj_BuildGrid();
-    for (k = 1; k < 4; k++) {
-        grid = (u32 *)D_00711080[k];
-        memset(grid, 0xFF, 0x480);
-        for (o = D_00395720, i = 0; i < 0x20; i++, o++) {
-            if (o->active == 0 || !(o->flags & 1) || (u8)o->unk1 != D_00306590.unk1C ||
-                D_00716000[(u16)o->type].unk1 <= 0 || o->unk1F[1] != D_0023AE60[k]) {
-                continue;
-            }
-            if (o->flags & 4) {
-                x0 = o->unk18;
-                y = o->unk19;
-                x1 = x0 + o->unk1F[0];
-                y1 = y + o->unk1F[2];
-            } else {
-                r = resolve_room_grid_object_rotated(o);
-                x0 = o->unk18 + r[0];
-                x1 = o->unk18 + r[2];
-                y = o->unk19 + r[1];
-                y1 = o->unk19 + r[3];
-            }
-            for (x = x0; x < x1; x++) {
-                row = grid + x * 3;
-                for (j = y; j < y1; j++) {
-                    row[j >> 5] &= ~(1 << (j & 0x1F));
-                }
-            }
-        }
-    }
-    for (i = 0, e = D_003967B0[0]; i < 8; i++, e += 4) {
-        if ((s8)e[0] != 0) {
-            e[3] = RoomObj_AtCell(e[1], e[2]);
         }
     }
 }

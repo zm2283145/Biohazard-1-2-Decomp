@@ -16,51 +16,7 @@
 #include "zone.h"
 #include "gamedecl.h"
 
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
-#ifdef VERSION_F2
-#define CUR (*(u8 *)0x491291)
-#else
 #define CUR ((u8)D_0048BE70.cur)
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
-#endif
 #define BIT_TEST(a, n) ((1 << ((n) & 0x1F)) & (a)[(u32)(n) >> 5])
 #define BIT_SET(a, n) ((a)[(u32)(n) >> 5] |= 1 << ((n) & 0x1F))
 #define BIT_CLR(a, n) ((a)[(u32)(n) >> 5] &= ~(1 << ((n) & 0x1F)))

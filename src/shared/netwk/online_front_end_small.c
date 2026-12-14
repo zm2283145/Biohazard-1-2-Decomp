@@ -151,7 +151,7 @@ s32 select_avatar_walk_action(u8 *, s32);
 s32 select_avatar_turn_action(u8 *);
 void rotate_avatar_heading(u8 *);
 f32 distance_between_points_ignoring_y(f32 *, f32 *);
-void create_predefined_modal_text_callback();
+void create_predefined_modal_text_callback(s32);
 void create_two_modal_choice_cursor_callbacks(s32, s32, s32);
 void draw_header_label(u8 *);
 
@@ -5015,37 +5015,6 @@ extern s8 D_0062E66D[], D_0062E66E[];
 extern u8 D_0062E66F[];
 void func_005511B0(void);
 
-void create_predefined_modal_text_callback(kind)
-#ifdef VERSION_F2
-    s32 kind;
-#else
-    u8 kind;
-#endif
-{
-    u8 *t;
-
-    D_0062E66F[0] = 0;
-    D_0062E66D[0] = -1;
-    D_0062E66E[0] = 1;
-    t = allocate_first_free_overlay_callback();
-    if (t != 0) {
-        t[0] = 1;
-        *(s32 *)(t + 0x30) = 0;
-        *(s32 *)(t + 0x34) = -0x1A;
-        t[2] = kind;
-        *(void (**)(void))(t + 0xC) = func_005511B0;
-#ifdef VERSION_F2
-        if ((u8)(s8)kind == 0x86 || (u8)(s8)kind == 0xAF || (u8)(s8)kind == 0x88) {
-            *(s16 *)(t + 0x22) = 0x8E;
-        } else {
-            *(s16 *)(t + 0x22) = 0x8D;
-        }
-#else
-        *(s16 *)(t + 0x22) = 0x84;
-#endif
-    }
-}
-
 extern NetListLine *D_005DDBD0[];
 extern s8 D_0062DCBE[];
 extern s8 D_0062E673[];
@@ -5260,7 +5229,7 @@ void draw_choice_labels(s8 *w) {
 }
 
 void create_modal_with_choice_cursor(s32 a, void *b) {
-    create_predefined_modal_text_callback();
+    create_predefined_modal_text_callback(a);
 #ifdef VERSION_F2
     if ((u8)(s8)a == 0x86 || (u8)(s8)a == 0x88) {
         create_two_modal_choice_cursor_callbacks(1, a, (s32)b);
