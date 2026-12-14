@@ -570,39 +570,6 @@ void advance_actor_frame_request_and_select_completion_phase_b_candidate(FrameRe
 }
 #endif
 
-void func_00340210(s32 x, s32 y, s32 z, f32 *m);
-typedef struct {
-    f32 v[3];
-} V3F;
-
-/* Casts a ray of the given length from the actor along its yaw and the pitch offset; on a surface hit it writes the
-   hit point and the surface normal and returns 1. */
-s32 trace_actor_6c_pitch_yaw_offset_ray_for_surface_normal_and_point_candidate(Thing *t, Vec3 *point, Vec3 *normal, s16 pitch, f32 len) {
-    f32 m[16];
-    s32 kind;
-    V3F hit;
-    V3F dir;
-    Vec3 end;
-    s16 yaw = t->rot[0];
-    s16 tilt = t->rot[1] + pitch;
-
-    dir.v[2] = len;
-    dir.v[1] = 0.0f;
-    dir.v[0] = 0.0f;
-    flmatInit(m);
-    func_00340210(yaw, tilt, 0, m);
-    flvecApplyMat33(&end.x, dir.v, m);
-    func_003404F0(&end.x, &end.x, t->pos);
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(t->pos, &end.x, hit.v, dir.v, 0x20FFFF, 0, &kind) != 0) {
-        if ((kind & 0xFF) != 2 && (kind & 0x100000)) {
-            *(V3F *)point = dir;
-            *(V3F *)normal = hit;
-            return 1;
-        }
-    }
-    return 0;
-}
-
 typedef struct {
     u8 pad0[0x20C];
     f32 unk20C;

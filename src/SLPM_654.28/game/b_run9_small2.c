@@ -34,9 +34,6 @@ extern Row60 D_0071A071[];
 void clear_actor_c2b_and_publish_position_dependent_action_record_candidate(Thing *t, s32 a, s16 secs, s32 set);
 void select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(Thing *t, s32 motion, f32 start);
 void activate_actor_animation_track_banks(Thing *t);
-s32 Thing_PickTarget(Thing *t, s32 range);
-void choose_actor_6c_path_action(Thing *t);
-void save_actor_6c_state(Thing *t);
 extern u8 D_0071A074[];
 void save_actor_6c_state_and_initialize_requested_action_candidate(Thing *t, s32 a, s32 b);
 extern f32 D_00239E5C;
@@ -201,36 +198,6 @@ void func_00673430(Thing *t) {
             t->act[1] = 0xB;
             t->act[2] = 0;
             t->act[3] = 0;
-        }
-        break;
-    }
-}
-
-/* Three-step tick (act[2] 0 to 2): starts a motion, lowers the actor while its timer runs, then picks a target and
-   its next action when the animation ends. */
-void func_00694B70(Thing *t) {
-    switch (t->act[2]) {
-    case 0:
-        t->act[2]++;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0, 0.0f);
-        activate_actor_animation_track_banks(t);
-        break;
-    case 1:
-        t->pos[1] -= 10.0f;
-        tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (--t->unkE <= 0) {
-            if (Thing_PickTarget(t, 0xFA)) {
-                t->act[2]++;
-                select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0x17, 0.0f);
-            }
-        }
-    case 2:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            if (Thing_PickTarget(t, 0xFA)) {
-                choose_actor_6c_path_action(t);
-            } else {
-                save_actor_6c_state(t);
-            }
         }
         break;
     }

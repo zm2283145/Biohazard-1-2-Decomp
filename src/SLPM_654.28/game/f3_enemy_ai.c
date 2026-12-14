@@ -397,54 +397,7 @@ s32 is_motion_resource_node_layout_compatible_candidate(Thing *t, s64 slot) {
     return 0;
 }
 #endif
-u8 Char_IsFloorKind1Ahead(DrawObjFull *o, f32 *out);
-void Coll_PutOnFloor(const f32 *p, f32 *m, s32 want);
 void flvecApplyMat33(f32 *out, const f32 *v, const f32 *m);
-u32 flConvertRtoS(f32 rad);
-f32 atan2_float_tail_adapter(f32 y, f32 x);
-f32 flAbs(f32 x);
-extern f32 D_00239CE4;
-extern u16 D_0023A8E8[2];
-
-/* The slope of the floor ahead of the actor against its heading: 0xFF with no kind-1 floor ahead, else 2, 0 or 1 by the turn between them. */
-u8 classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate(DrawObjFull *o) {
-    f32 n[4];
-    f32 p[4];
-    f32 m[16];
-    f32 v[3];
-    u32 i;
-    s32 d;
-    u8 r = 0xFF;
-
-    if (Char_IsFloorKind1Ahead(o, p) == 1) {
-        Coll_PutOnFloor(p, m, 0xFF);
-        v[1] = 1.0f;
-        v[0] = 0.0f;
-        v[2] = 0.0f;
-        flvecApplyMat33(n, v, m);
-        if (n[0] == 0.0f) {
-            n[0] = D_00239CE4;
-        }
-        d = (s16)flAbs((s16)(o->unk92 - (s16)flConvertRtoS(atan2_float_tail_adapter(n[0], n[2])))) & 0xFFFF;
-        for (i = 0; i < 2; i++) {
-            if (d < D_0023A8E8[i]) {
-                break;
-            }
-        }
-        switch (i) {
-        case 0:
-            r = 2;
-            break;
-        case 1:
-            r = 0;
-            break;
-        case 2:
-            r = 1;
-            break;
-        }
-    }
-    return r;
-}
 
 typedef struct {
     s16 v[4];

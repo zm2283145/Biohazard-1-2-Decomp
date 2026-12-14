@@ -248,63 +248,6 @@ void release_room_gated_effect_resources_and_pool_slot_candidate_005B92F0(Obj250
     func_00620530(p);
 }
 
-typedef struct RenderEffect {
-    u8 pad0[0xE];
-    s16 unkE;           /* 0x00E */
-    u8 pad10[0x18 - 0x10];
-    void (*draw)(struct RenderEffect *e); /* 0x018 */
-    u8 pad1C[0x200 - 0x1C];
-    f32 unk200[3];      /* 0x200 */
-    u8 pad20C[0x23C - 0x20C];
-    u32 flags;          /* 0x23C */
-    u8 pad240;
-    u8 group;           /* 0x241 */
-} RenderEffect;
-
-typedef struct {
-    u8 pad0[0x18];
-    RenderEffect *effect; /* 0x18 */
-} RenderQueueEntry;
-
-extern Light D_3060D8;
-extern Vec3 D_006D5C00[];
-void *memcpy(void *dst, const void *src, u32 n);
-void flSetRenderState(s32 cmd, u32 arg);
-void publish_base_lighting_block(void);
-void select_top_two_eligible_lights(f32 *p, s32 group);
-
-/* Draws a queued effect with the lighting it needs: a white copy of the first light, or the lights nearest it. */
-void render_queued_resource_instance_with_position_state_candidate(RenderQueueEntry *q) {
-    Light l;
-    RenderEffect *e;
-
-    e = q->effect;
-    memcpy(&l, &D_3060D8, sizeof(Light));
-    l.w[3] = 1.0f;
-    l.w[2] = 1.0f;
-    l.w[1] = 1.0f;
-    l.w[11] = 1.0f;
-    l.w[10] = 1.0f;
-    l.w[9] = 1.0f;
-    if (e->flags & 0x20000) {
-        publish_base_lighting_block();
-        select_top_two_eligible_lights(e->unk200, e->group);
-        e->draw(e);
-        return;
-    }
-    if (e->flags & 0x1000) {
-        memcpy(&l.w[13], &D_006D5C00[e->unkE], sizeof(Vec3));
-        flSetRenderState(0x5A, (u32)&l);
-    } else {
-        publish_base_lighting_block();
-    }
-    select_top_two_eligible_lights(e->unk200, e->group);
-    e->draw(e);
-    if (e->flags & 0x1000) {
-        publish_base_lighting_block();
-    }
-}
-
 /* In step 1 counts its timer down; when it runs out, spawns the surface 0x81 effect 120 units ahead of the thing and
    moves on to step 2. */
 void func_0055F130(LandingFx *t) {
@@ -829,64 +772,6 @@ u16 lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(u8 *act
     return v;
 }
 #endif
-
-/* The scalar this update ramps, and the texture sheet it steps. */
-typedef struct {
-    u8 pad0[0x214];
-    f32 ramp;           /* 0x214 */
-} RampFx;
-
-typedef struct {
-    u8 pad0[0x10];
-    s8 cols;            /* 0x10 */
-    s8 rows;            /* 0x11 */
-    s16 delay;          /* 0x12 */
-    s16 interval;       /* 0x14 */
-} SheetGrid;
-
-extern u8 D_23A7FB[4];
-void advance_uv_grid(void *owner, void *grid);
-void initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(Obj250L *p, void *scratch);
-
-/* Update of a delayed effect: a scalar ramps from 0 to 1 over 60 frames after a variant-set delay, while a 2 by 4 texture sheet steps. Stage 2 ends the effect. */
-void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250L *p, SheetGrid *g) {
-    s16 age;
-    s16 life;
-
-    switch (p->unk8[0]) {
-    case 0:
-        initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(p, g);
-        p->flags |= 0x240;
-        p->unkE = p->unk4 * 200;
-        g->cols = 2;
-        g->rows = 4;
-        g->interval = 2;
-        g->delay = D_23A7FB[p->unk4];
-    case 1:
-        life = p->unkE;
-        age = p->unkC;
-        if (age <= life - 1) {
-            ((RampFx *)p)->ramp = 0.0f;
-        } else if (age <= life + 0x3C) {
-            ((RampFx *)p)->ramp = 256.0f * (f32)(age - life) / 60.0f / 256.0f;
-        } else {
-            ((RampFx *)p)->ramp = 1.0f;
-        }
-        if (p->unkC < 0x4B1) {
-            p->unkC++;
-        }
-        advance_uv_grid(p, g);
-        break;
-    case 2:
-        p->unk8[0]++;
-        p->unk1 = 0;
-        break;
-    case 3:
-    default:
-        func_00620530(p);
-        break;
-    }
-}
 
 /* Four angles copied as one value. */
 typedef struct {

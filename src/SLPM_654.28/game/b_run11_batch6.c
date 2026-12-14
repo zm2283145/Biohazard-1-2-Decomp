@@ -47,8 +47,6 @@ f32 func_00340100(s16 a);
 void func_00678E60(Thing *t, s32 motion, s8 mode);
 void activate_actor_animation_track_banks(Thing *t);
 void step_actor_five_units_toward_horizontal(Thing *t, f32 *goal, f32 threshold);
-void Thing_RotateVector(Thing *t, f32 *in, f32 *out, s32 flip);
-void emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate(f32 *pos, s16 *angles);
 
 /* Ticks the animation, then (unless the vertical/state admission and the height transition apply) turns toward the stored
    destination; within 50 units it routes to the category handler, else the direction byte 1 or -1 enters state 1 step
@@ -173,38 +171,6 @@ void tick_paired_probe_until_state_differs(Thing *t) {
         return;
     }
     step_actor_five_units_toward_horizontal(t, (f32 *)((u8 *)t + 0xC44), 10.0f);
-}
-
-/* Emits a type 1 visual effect at the translation of model node 0x15 (0xE when bit 0 of 0xB9B is set), moved ten units
-   forward along the actor's heading and facing opposite to it. */
-void emit_type_one_visual_effect(Thing *t) {
-    f32 pos[3];
-    f32 rotated[3];
-    f32 fwd[3];
-    s16 euler[3];
-    Mat44 m;
-    s32 flip;
-    u8 node;
-    s16 yaw;
-
-    flip = t->unkB9B & 1;
-    node = flip != 0 ? 0xE : 0x15;
-    m = **(Mat44 **)((node << 2) + (s32)FIELD(t, u8 *, 0x34) + 0x820);
-    pos[0] = m.m[3][0];
-    pos[1] = m.m[3][1];
-    pos[2] = m.m[3][2];
-    fwd[2] = 10.0f;
-    fwd[0] = 0.0f;
-    fwd[1] = 0.0f;
-    Thing_RotateVector(t, fwd, rotated, flip);
-    pos[0] += rotated[0];
-    pos[1] += rotated[1];
-    pos[2] += rotated[2];
-    euler[0] = 0;
-    yaw = t->rot[1] - 0x8000;
-    euler[2] = 0;
-    euler[1] = yaw;
-    emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate(pos, euler);
 }
 
 /* Turns toward the stored yaw and moves five units toward the stored point until it is within five units, then ticks the

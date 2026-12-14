@@ -243,41 +243,6 @@ void follow_linked_resource_pose_until_contact_loss_or_owner_stop_flag(LinkedPos
 
 
 
-s32 sample_child_transform_with_flags_and_actor_offsets_candidate(Obj250L *e, void *part, s32 id, s32 flags);
-
-/* Refreshes the matrix an effect follows, samples each of its parts into the part flags, then steps its two render
-   counters by 2; returns 1 when the countdown wraps. */
-s32 sample_joint_effect_children_and_advance_two_step_render_counters(Obj250L *e) {
-    f32 **nodes;
-    f32 *node;
-    u8 *base;
-    s32 i;
-
-    if (e->unk1 == 0) {
-        return -1;
-    }
-    nodes = (f32 **)((u8 *)((DrawObjFull *)e->target)->model + 0x820);
-    if (e->unk4 != 3) {
-        flmatCopy((f32 *)&e->unk50, nodes[e->unk5]);
-    } else {
-        flmatInit((f32 *)&e->unk50);
-        node = nodes[e->unk5];
-        *(Vec3 *)e->ofs = *(Vec3 *)&node[0xC];
-    }
-    base = (u8 *)e + 0x114;
-    for (i = 0; i < e->nparts; i++) {
-        e->unkF4[i] = sample_child_transform_with_flags_and_actor_offsets_candidate(e, *(void **)(base + i * 4 + 0x20), *(s16 *)(base + i * 2), e->unk23E);
-    }
-    e->unk10 += 2;
-    e->unkE -= 2;
-    if (e->unkE < 0) {
-        e->unkE = 0x3B;
-        e->unk10 = 0x1E;
-        return 1;
-    }
-    return 0;
-}
-
 /* A character's model: the joint matrices. */
 typedef struct JointModel {
     u8 pad00[0x820];

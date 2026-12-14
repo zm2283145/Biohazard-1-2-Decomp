@@ -1,9 +1,6 @@
 /* GAME.BIN: script op that turns a mapped actor's matrix. */
 
 #include "common.h"
-#include "ver.h"
-#include "thing.h"
-#include "object.h"
 
 typedef struct {
     f32 rot[3];

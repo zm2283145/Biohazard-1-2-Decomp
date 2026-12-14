@@ -6195,7 +6195,7 @@ game,func_005549B0,0x5546e0,776,original,,False,False,True
 game,advance_joint_effect_samples_and_enter_release_phase_on_nonzero_completion,0x5549f0,48,shared,src/shared/game/a_small.c,False,False,True
 game,release_room_gated_effect_resources,0x554a20,44,shared,src/shared/game/objcalls.c,False,False,True
 game,mark_joint_effect_for_thirty_count_fade_when_owner_status_or_identity_is_invalid,0x554a50,132,shared,src/shared/game/a_more11.c,False,False,True
-game,sample_joint_effect_children_and_advance_two_step_render_counters,0x554ae0,296,original,,False,False,True
+game,sample_joint_effect_children_and_advance_two_step_render_counters,0x554ae0,296,shared,src/shared/game/effectrender.c,False,False,True
 game,func_00554C10,0x554c10,8,version,src/SLPM_656.92/game/stubs.c,False,False,True
 game,func_00554C20,0x554c20,1156,original,,False,False,True
 game,refresh_resource_class_and_consume_primary_or_character_action_request,0x5550b0,232,shared,src/shared/game/a_more12.c,False,False,True
@@ -6339,7 +6339,7 @@ game,construct_secondary_follow_work_with_parent_variant_and_shared_render_callb
 game,dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers,0x560480,148,shared,src/shared/game/a_more12.c,False,False,True
 game,cache_parent_xyz_then_animate_two_by_four_uv_grid_after_twenty_two_count_delay,0x560520,424,original,,False,False,True
 game,initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch,0x5606d0,116,shared,src/shared/game/a_actions.c,False,False,True
-game,apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence,0x560750,364,original,,False,False,True
+game,apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence,0x560750,364,shared,src/shared/game/effectrender.c,False,False,True
 game,update_ramp_follow_effect,0x5608c0,524,shared,src/shared/game/a_more23.c,False,False,True
 game,animate_follow_variant_six_scalar_y_scale_and_two_looped_parameter_curves,0x560ad0,628,original,,False,False,True
 game,animate_follow_variant_seven_scalar_y_scale_and_shorter_first_curve_loop,0x560d50,596,original,,False,False,True
@@ -6398,7 +6398,7 @@ game,ItemObj_Alloc,0x564a30,232,shared,src/shared/game/roomitems.c,False,False,T
 game,ItemObj_Free,0x564b20,244,shared,src/shared/game/roomitems.c,False,False,True
 game,update_resource_instance_list_and_conditional_followup_candidate,0x564c20,120,shared,src/shared/game/frame.c,False,False,True
 game,f2_func_00564CA0,0x564ca0,488,original,,False,False,True
-game,render_queued_resource_instance_with_position_state_candidate,0x564e90,264,original,,False,False,True
+game,render_queued_resource_instance_with_position_state_candidate,0x564e90,264,shared,src/shared/game/effectrender.c,False,False,True
 game,ItemObj_New,0x564fa0,336,shared,src/shared/game/roomitems.c,False,False,True
 game,allocate_resource_instance_with_delayed_update_callback_candidate,0x5650f0,292,original,,False,False,True
 game,func_00565220,0x565220,292,version,src/SLPM_656.92/game/c_small8p.c,False,False,True
@@ -6517,7 +6517,7 @@ game,MotionEvents_005783B0,0x5783b0,376,version,src/SLPM_656.92/game/c_f2_events
 game,MotionEvents_00578530,0x578530,776,version,src/SLPM_656.92/game/c_f2_events.c,False,False,True
 game,func_00578840,0x578840,192,version,src/SLPM_656.92/game/c_g2_effect_pair.c,False,False,True
 game,func_00578900,0x578900,192,version,src/SLPM_656.92/game/c_g2_effect_pair.c,False,False,True
-game,MotionEvents_00570310,0x5789c0,548,version,src/SLPM_656.92/game/n_matched3.c,False,False,True
+game,MotionEvents_00570310,0x5789c0,548,shared,src/shared/game/motionevents_room.c,False,False,True
 game,motion_event_callback_5a0920_no_op,0x578bf0,8,shared,src/shared/game/a_stubs.c,False,False,True
 game,scenario_one_motion640_position_audio34,0x578c00,88,shared,src/shared/game/a_actions.c,False,False,True
 game,motion_event_callback_5a0990_no_op,0x578c60,8,shared,src/shared/game/a_stubs.c,False,False,True
@@ -7051,7 +7051,7 @@ game,solve_two_link_model_constraint,0x5a5a20,956,draft,src/shared/game/ik.c,Fal
 game,construct_two_link_constraint_frames,0x5a5de0,1116,draft,src/shared/game/ik.c,False,True,True
 game,func_005A5BA0,0x5a6240,1048,draft,src/shared/game/ik.c,False,True,True
 game,func_005A5FC0,0x5a6660,176,shared,src/shared/game/ik.c,False,False,True
-game,classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate,0x5a6710,332,original,,False,False,True
+game,classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate,0x5a6710,332,shared,src/shared/game/actorsurface.c,False,False,True
 game,Char_Breathe,0x5a6860,664,shared,src/shared/game/charmove.c,False,False,True
 game,interpolate_paired_model_node_y_offsets_when_actor_special_mode_is_enabled_candidate,0x5a6b00,456,original,,False,False,True
 game,set_head_node_height_by_mode,0x5a6cd0,228,shared,src/shared/game/a_more28.c,False,False,True
@@ -8429,7 +8429,7 @@ game,follow_parent_anchor,0x628650,196,version,src/SLPM_656.92/game/m_more2.c,Tr
 game,update_effect_with_random_yaw,0x628720,276,version,src/SLPM_656.92/game/c_effect_ticks.c,True,False,True
 game,func_00628840,0x628840,440,original,,False,False,True
 game,add_delta_clamped_to_channels,0x628a00,204,draft,src/SLPM_656.92/game/d_drafts.c,False,True,True
-game,EffectChild_Update,0x628ad0,400,version,src/SLPM_656.92/game/n_matched4.c,False,False,True
+game,EffectChild_Update,0x628ad0,400,shared,src/shared/game/effectrender.c,False,False,True
 game,func_00628C60,0x628c60,428,original,,False,False,True
 game,count_down_effect_callback_delay,0x628e10,68,shared,src/shared/game/a_more.c,False,False,True
 game,tick_owner_floor_effect,0x628e60,332,version,src/SLPM_656.92/game/m_more2.c,False,False,True
@@ -8946,7 +8946,7 @@ game,func_006564A0,0x667970,788,original,,False,False,True
 game,func_006567C0,0x667c90,88,shared,src/shared/game/thingmot.c,False,False,True
 game,func_00656820,0x667cf0,224,shared,src/shared/game/b_actor_states.c,False,False,True
 game,tick_wait_then_pick_pattern_b,0x667dd0,252,shared,src/shared/game/b_actor_states.c,False,False,True
-game,func_00656A00,0x667ed0,260,original,,False,False,True
+game,func_00656A00,0x667ed0,260,shared,src/shared/game/actorsteps.c,False,False,True
 game,test_frame_in_open_window,0x667fe0,364,shared,src/shared/game/b_run14_batch1.c,False,False,True
 game,func_00656C80,0x668150,32,shared,src/shared/game/b_phase_dispatchers.c,False,False,True
 game,func_00656CA0,0x668170,144,skipped,src/shared/game/b_phase_bodies4.c,True,False,True
@@ -8966,7 +8966,7 @@ game,func_00657DC0,0x6691c0,288,original,,False,False,True
 game,func_00657EE0,0x6692e0,224,original,,False,False,True
 game,f2_func_006693C0,0x6693c0,368,original,,False,False,True
 game,f2_func_00669530,0x669530,744,original,,False,False,True
-game,func_00658420,0x669820,248,original,,False,False,True
+game,func_00658420,0x669820,248,shared,src/shared/game/actorsteps.c,False,False,True
 game,func_00658520,0x669920,272,shared,src/shared/game/thingmot.c,False,False,True
 game,func_00658630,0x669a30,296,original,,False,False,True
 game,func_00658760,0x669b60,208,version,src/SLPM_656.92/game/f_skip_things2.c,True,False,True
@@ -9132,7 +9132,7 @@ game,func_0066FC50,0x66fc50,60,version,src/SLPM_656.92/game/own2.c,False,False,T
 game,func_0066FC90,0x66fc90,60,version,src/SLPM_656.92/game/own2.c,False,False,True
 game,func_0066FCD0,0x66fcd0,60,version,src/SLPM_656.92/game/own2.c,False,False,True
 game,func_0066FD10,0x66fd10,60,version,src/SLPM_656.92/game/own2.c,False,False,True
-game,script_op_adjust_actor_matrix,0x66fd50,260,original,,False,False,True
+game,script_op_adjust_actor_matrix,0x66fd50,260,shared,src/shared/game/scriptmatrix.c,False,False,True
 game,Scr_SetActorState,0x66fe60,188,shared,src/shared/game/scriptops.c,False,False,True
 game,script_op_condition_strided_halfword,0x66ff20,204,shared,src/shared/game/scriptops.c,False,False,True
 game,func_0066FFF0,0x66fff0,204,version,src/SLPM_656.92/game/c_l_c_i_scriptops.c,False,False,True
@@ -9370,7 +9370,7 @@ game,func_0067A200,0x67a200,104,version,src/SLPM_656.92/game/c_f2_small3.c,False
 game,func_0067A270,0x67a270,456,version,src/SLPM_656.92/game/f_chase2.c,False,False,True
 game,func_0067A440,0x67a440,220,version,src/SLPM_656.92/game/f_chase2.c,False,False,True
 game,func_0067A520,0x67a520,220,version,src/SLPM_656.92/game/c_g_b_actor_ticks.c,False,False,True
-game,emit_type_one_visual_effect,0x67a600,272,original,,False,False,True
+game,emit_type_one_visual_effect,0x67a600,272,shared,src/shared/game/effectrender.c,False,False,True
 game,func_0067A710,0x67a710,152,version,src/SLPM_656.92/game/c_o_t14.c,False,False,True
 game,func_0067A7B0,0x67a7b0,44,version,src/SLPM_656.92/game/own2.c,False,False,True
 game,func_0067A7E0,0x67a7e0,264,version,src/SLPM_656.92/game/f_chase2.c,False,False,True
@@ -9955,7 +9955,7 @@ game,rotate_actor_6c_yaw_by_signed_100,0x6a6d40,192,shared,src/shared/game/b_act
 game,wait_actor_6c_policy,0x6a6e00,272,shared,src/shared/game/b_run7_batch7.c,False,False,True
 game,play_actor_6c_motion_zero,0x6a6f10,164,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,func_006A6FC0,0x6a6fc0,800,original,,False,False,True
-game,func_00694B70,0x6a72e0,288,original,,False,False,True
+game,func_00694B70,0x6a72e0,288,shared,src/shared/game/actorsteps.c,False,False,True
 game,func_00694C90,0x6a7400,376,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,func_00694E10,0x6a7580,392,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,func_00694FA0,0x6a7710,1008,original,,False,False,True
@@ -9998,12 +9998,12 @@ game,variant_e_transition_field_reads,0x6aa260,40,version,src/SLPM_656.92/game/c
 game,initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate,0x6aa290,696,draft,src/SLPM_656.92/game/m_drafts1.c,False,True,True
 game,func_006AA550,0x6aa550,524,original,,False,False,True
 game,select_actor_6c_primary_three_special_alignment_reaction_candidate,0x6aa760,104,shared,src/shared/game/thingmot.c,False,False,True
-game,select_hit_reaction,0x6aa7d0,332,original,,False,False,True
+game,select_hit_reaction,0x6aa7d0,332,shared,src/shared/game/actorsteps.c,False,False,True
 game,select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate,0x6aa920,172,shared,src/shared/game/thingmot.c,False,False,True
 game,ensure_actor_6c_motion_without_blend,0x6aa9d0,72,shared,src/shared/game/b_actor_state_selectors.c,False,False,True
 game,transform_actor_6c_root_motion_by_alignment_and_apply_position_candidate,0x6aaa20,484,original,,False,False,True
 game,consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate,0x6aac10,284,original,,False,False,True
-game,trace_actor_6c_pitch_yaw_offset_ray_for_surface_normal_and_point_candidate,0x6aad30,328,original,,False,False,True
+game,trace_actor_6c_pitch_yaw_offset_ray_for_surface_normal_and_point_candidate,0x6aad30,328,shared,src/shared/game/actorsurface.c,False,False,True
 game,enter_actor_6c_primary_seven_on_forward_surface_contact_candidate,0x6aae80,576,original,,False,False,True
 game,resolve_actor_6c_aligned_surface_edges_or_restore_previous_position_candidate,0x6ab0c0,1636,original,,False,False,True
 game,steer_actor_6c_from_vertical_bounds_or_normal_flagged_surface_candidate,0x6ab730,680,original,,False,False,True

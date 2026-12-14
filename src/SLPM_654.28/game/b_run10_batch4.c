@@ -1,21 +1,9 @@
-/* GAME.BIN (File 1 only): a scripted relocation, two phase ticks of the state-one actors and the scenario flag writer (run 10, fourth batch) */
+/* GAME.BIN (File 1 only): a scripted relocation and the scenario flag writer. */
 
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
 
-typedef struct {
-    u8 pad[0x1E4];
-    f32 a;
-    f32 b;
-} CmpView;
-s32 func_00656B10(Thing *t);
-void func_00658760(Thing *t, s32 motion, s8 mode, f32 a, f32 b);
-void select_actor_state_one_pattern_with_health_weighted_rejection(Thing *t);
-void func_00658520(Thing *t);
-void func_006564A0(Thing *t);
-void select_actor_state_five_pattern_and_random_route_hold(void);
-void func_00657EE0(Thing *t);
 typedef struct {
     u8 pad[0xFB7];
     u8 held;
@@ -39,65 +27,6 @@ extern u8 D_0071A030[];
 extern s8 D_006E57D0[];
 extern s8 D_006E57E0[];
 void EvFlag_PutAsOurs(s32 id, s32 on);
-
-/* Phase 0 starts motion 8 once func_00656B10 reports a non-zero count (used as the blend); phase 1 sets bit 0 of
-   0x115 and picks the next pattern when 0x1E4 is not below 0x1E8; every other path resets the 0xC timer to 0x7FFF
-   and runs func_006564A0. */
-void func_00656A00(Thing *t) {
-    u32 n;
-
-    switch (t->act[3]) {
-    case 0:
-        n = func_00656B10(t) & 0xFF;
-        if (n != 0) {
-            t->act[3]++;
-            FIELD(t, s8, 0x115) = 0;
-            func_00658760(t, 8, 0, 0.0f, (f32)n);
-        }
-        break;
-    case 1:
-        if (!(((CmpView *)t)->a < ((CmpView *)t)->b)) {
-            t->parts[33] |= 1;
-            if (t->act[0] == 1) {
-                select_actor_state_one_pattern_with_health_weighted_rejection(t);
-                return;
-            }
-            func_00658520(t);
-            return;
-        }
-        break;
-    }
-    FIELD(t, s16, 0xC) = 0x7FFF;
-    func_006564A0(t);
-}
-
-/* Phase 0 (or 0xFF) starts motion 8 once the helper func_00656B10 reports a non-zero count, using that count as the
-   blend; phase 1 counts down 0xC and picks the next state-five pattern when it runs out and the two floats at 0x1E4
-   and 0x1E8 are not ordered; then runs func_00657EE0. */
-void func_00658420(Thing *t) {
-    u32 n;
-    s16 left;
-
-    switch (t->act[3]) {
-    case 0xFF:
-    case 0:
-        n = func_00656B10(t) & 0xFF;
-        if (n != 0) {
-            t->act[3]++;
-            FIELD(t, s8, 0x115) = 0;
-            func_00658760(t, 8, 0, 0.0f, (f32)n);
-        }
-        break;
-    case 1:
-        left = FIELD(t, s16, 0xC) - 1;
-        FIELD(t, s16, 0xC) = left;
-        if (left <= 0 && !(((CmpView *)t)->a < ((CmpView *)t)->b)) {
-            select_actor_state_five_pattern_and_random_route_hold();
-        }
-        break;
-    }
-    func_00657EE0(t);
-}
 
 /* Scripted relocation: phase 0 holds the actor (action bytes cleared) and starts its turn, phase 1 waits for the
    0xFCC flag to drop and hides it, phase 2 moves it to the fixed position D_006FBB68 with heading -0x4370 and
