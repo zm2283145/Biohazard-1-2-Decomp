@@ -4080,7 +4080,7 @@ address,size,name,source
 0x702210,144,select_actor_6d_classified_response_state_from_alignment_and_health_candidate,src/shared/game/thingmot.c
 0x7022a0,160,select_actor_6d_unclassified_response_state_with_health_fallback_candidate,src/shared/game/thingmot.c
 0x702340,448,,
-0x702500,256,,
+0x702500,252,consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90,src/shared/game/enemyresponse.c
 0x702600,640,,
 0x702880,1872,,
 0x702fd0,736,,

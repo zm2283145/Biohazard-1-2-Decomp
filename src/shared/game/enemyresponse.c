@@ -73,14 +73,18 @@ typedef struct {
     f32 delta[3];
     u8 padCC[4];
     f32 gravity;
-    u8 padD4[VER(0xC40, 0xC5C) - 0xD4];
+    u8 padD4[4];
+    f32 local[3];
+    f32 world[3];
+    u8 padF0[VER(0xC40, 0xC5C) - 0xF0];
     f32 dropHeight;
     u8 padC44[VER(0xD00, 0xD18) - VER(0xC44, 0xC60)];
     f32 refVec[3];
-    u8 padD0C[0xC];
+    Vec3 contact;
     f32 alignQuat[4];
     u8 padD28[4];
     f32 surfaceOfs;
+    s16 savedMotion;
 } SurfaceView;
 
 extern f32 D_00239D7C;
@@ -451,4 +455,115 @@ void apply_actor_6d_alignment_scaled_animation_root_to_position_candidate(Thing 
     t->pos[0] += v->delta[0];
     t->pos[1] = move_axis(t->pos[1], &v->delta[1]);
     t->pos[2] = move_axis(t->pos[2], &v->delta[2]);
+}
+
+/* Apply the local and world deltas once, then update the matrix with the new position. */
+void consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90(Thing *t) {
+    f32 w[3];
+    f32 q[16];
+    f32 *m = t->mtx;
+    SurfaceView *d = (SurfaceView *)t;
+
+#ifdef VERSION_F2
+    if (t->unk4) {
+        return;
+    }
+#endif
+
+    flmatInit(m);
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
+    if (t->unkBA3 != 0) {
+        flQuatCnv(d->alignQuat, q);
+        flmatMul33_2(m, q);
+    }
+    flvecApplyMat33(w, d->local, m);
+    t->pos[0] = t->pos[0] + (w[0] + d->world[0]);
+    t->pos[1] = t->pos[1] + (w[1] + d->world[1]);
+    t->pos[2] = t->pos[2] + (w[2] + d->world[2]);
+    d->local[2] = 0.0f;
+    d->local[1] = 0.0f;
+    d->local[0] = 0.0f;
+    d->world[2] = 0.0f;
+    d->world[1] = 0.0f;
+    d->world[0] = 0.0f;
+    m[12] = t->pos[0];
+    m[13] = t->pos[1];
+    m[14] = t->pos[2];
+}
+
+f32 flvecCalcLength(f32 *v);
+f32 flvecInnerProduct(const f32 *a, const f32 *b);
+s32 func_00346C50(const f32 *from, const f32 *to);
+s16 compute_actor_6d_target_heading(Thing *t, f32 *target);
+s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
+
+static inline void turn_onto_surface(Thing *t, const Vec3 *hit, const Vec3 *normal, const Vec3 *origin) {
+    SurfaceView *v = (SurfaceView *)t;
+    s32 reverse;
+
+    t->unkBE8[0] = t->act[0];
+    t->unkBE8[1] = t->act[1];
+    v->savedMotion = t->unk520;
+    t->act[3] = t->act[1];
+    t->act[1] = 7;
+    reverse = 0;
+    if (!t->unkBA3) {
+        t->act[2] = 2;
+    } else {
+        t->act[2] = 3;
+    }
+    if (t->unkBA3 == 2) {
+        if (flvecInnerProduct(v->refVec, &normal->x) == 0.0f) {
+            t->rot[1] = func_00346C50(&normal->x, &origin->x);
+            reverse = 1;
+        } else {
+            t->rot[1] = func_00346C50(&origin->x, &normal->x);
+        }
+    } else {
+        t->rot[1] = func_00346C50(&normal->x, &origin->x);
+    }
+    t->unk54A |= 1;
+    t->pos[0] = hit->x + 131.0f * normal->x;
+    t->pos[1] = hit->y + 131.0f * normal->y;
+    t->pos[2] = hit->z + 131.0f * normal->z;
+    consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90(t);
+    if (reverse) {
+        t->rot[1] += 0x8000;
+    }
+    t->unkC36 = 7;
+    v->contact = *hit;
+    *(Vec3 *)v->refVec = *normal;
+}
+
+/* Check for a surface straight ahead. Save the current action and motion before turning onto it. */
+void try_actor_6d_forward_surface_alignment_transition_candidate(Thing *t) {
+    SurfaceView *v = (SurfaceView *)t;
+    s32 kind;
+    Vec3 hit;
+    Vec3 normal;
+    Vec3 end;
+    Vec3 step;
+    Vec3 origin = {0};
+    f32 length;
+    s16 angle;
+
+#ifdef VERSION_F2
+    if (!t->unk4) {
+#else
+    if (!t->unkC39) {
+#endif
+        length = flvecCalcLength(v->delta);
+        if (length > 0.0f) {
+            func_003405D0(&step.x, v->delta, 130.0f / length);
+            func_003404F0(&end.x, &step.x, t->pos);
+            if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+                    t->pos, &end.x, &hit.x, &normal.x, -1, 0, &kind)) {
+                angle = compute_actor_6d_target_heading(t, &hit.x) - t->rot[1];
+                if ((kind & 1) && (kind & 0x100000) && angle > -0x1000 && angle < 0x1000) {
+                    turn_onto_surface(t, &hit, &normal, &origin);
+                }
+            }
+        }
+    }
 }

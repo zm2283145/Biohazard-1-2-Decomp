@@ -221,35 +221,6 @@ void consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candida
     m[14] = t->pos[2];
 }
 
-/* Same as the 0x64B0F0 variant: rebuilds the actor matrix, applies the local and world deltas to the position,
-   clears them and commits the position into the matrix. */
-void consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90(Thing *t) {
-    f32 w[3];
-    f32 q[16];
-    f32 *m = t->mtx;
-    DeltaView *d = (DeltaView *)t;
-
-    flmatInit(m);
-    func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
-    if (FIELD(t, u8, 0xBA3) != 0) {
-        flQuatCnv((f32 *)((u8 *)t + 0xD18), q);
-        flmatMul33_2(m, q);
-    }
-    flvecApplyMat33(w, d->local, m);
-    t->pos[0] = t->pos[0] + (w[0] + d->world[0]);
-    t->pos[1] = t->pos[1] + (w[1] + d->world[1]);
-    t->pos[2] = t->pos[2] + (w[2] + d->world[2]);
-    d->local[2] = 0.0f;
-    d->local[1] = 0.0f;
-    d->local[0] = 0.0f;
-    d->world[2] = 0.0f;
-    d->world[1] = 0.0f;
-    d->world[0] = 0.0f;
-    m[12] = t->pos[0];
-    m[13] = t->pos[1];
-    m[14] = t->pos[2];
-}
-
 /* Draws four opaque black 16-pixel border rectangles (top, bottom, left, right) around the 640x448 screen. */
 void draw_four_sixteen_pixel_ui_border_rectangles_candidate(void) {
     ScreenRect r;
