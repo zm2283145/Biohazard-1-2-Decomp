@@ -422,12 +422,12 @@ address,size,name,source
 0x591be0,104,ItemSlot_Free,src/shared/game/roomitems.c
 0x591c50,256,,
 0x591d50,496,,
-0x591f40,384,,
+0x591f40,376,Item_LoadPlacesOffline,src/shared/game/roomitems.c
 0x5920c0,272,,
 0x5921d0,416,Item_LoadTypes,src/shared/game/roomitems.c
 0x592370,304,Item_LoadSpots,src/shared/game/roomitems.c
 0x5924a0,60,copy_counted_resource_property_rows,src/shared/game/roomitems.c
-0x5924e0,224,,
+0x5924e0,224,Item_GiveNpcItems,src/shared/game/roomitems.c
 0x5925c0,432,ItemObj_UpdateGlint,src/shared/game/roomitems.c
 0x592770,128,,
 0x5927f0,264,ItemSlot_GetCorners,src/shared/game/roomitems.c
@@ -1283,7 +1283,7 @@ address,size,name,source
 0x5e4480,272,,
 0x5e4590,576,,
 0x5e47d0,84,hide_variant_e_actor,src/shared/game/a_actions.c
-0x5e4830,368,,
+0x5e4830,356,rotate_variant_e_followup_state_using_category_cycle_candidate,src/shared/game/thingmot.c
 0x5e49a0,180,choose_variant_e_state7_or_rotate_followup_candidate,src/shared/game/thingmot.c
 0x5e4a60,268,choose_variant_e_action,src/shared/game/a_more22.c
 0x5e4b70,80,,
@@ -1303,7 +1303,7 @@ address,size,name,source
 0x5e5690,32,,
 0x5e56b0,368,,
 0x5e5820,576,,
-0x5e5a60,176,,
+0x5e5a60,176,dispatch_variant_f_primary_one,src/shared/game/a_more5.c
 0x5e5b10,200,variant_f_motion0_boundary_count,src/shared/game/a_actions2.c
 0x5e5be0,200,variant_f_motion1_countdown,src/shared/game/a_actions2.c
 0x5e5cb0,292,tick_variant_f_turn_wait,src/shared/game/a_more30.c
@@ -1317,13 +1317,13 @@ address,size,name,source
 0x5e66f0,112,,
 0x5e6760,736,,
 0x5e6a40,1008,,
-0x5e6e30,128,,
+0x5e6e30,116,dispatch_variant_f_terminal_action_four,src/shared/game/a_more5.c
 0x5e6eb0,164,variant_f_motion_terminal_effect,src/shared/game/a_actions.c
 0x5e6f60,164,variant_f_motion_b_terminal_effect,src/shared/game/a_actions.c
 0x5e7010,672,,
 0x5e72b0,376,variant_f_counted_opacity_vertical_scale_fade_candidate,src/SLPM_654.28/game/objcalls.c
 0x5e7430,512,,
-0x5e7630,128,,
+0x5e7630,120,dispatch_variant_f_persistent_hidden,src/shared/game/a_more5.c
 0x5e76b0,228,variant_f_hide_until_room_class_gate,src/shared/game/a_actions2.c
 0x5e77a0,608,,
 0x5e7a00,228,variant_f_hide,src/shared/game/a_actions2.c
@@ -1561,7 +1561,7 @@ address,size,name,source
 0x5fa050,128,,
 0x5fa0d0,512,,
 0x5fa2d0,624,,
-0x5fa540,96,,
+0x5fa540,84,update_actor_5fa_primary_one_target_metric_and_secondary_dispatch_candidate,src/shared/game/a_small.c
 0x5fa5a0,400,,
 0x5fa730,192,,
 0x5fa7f0,1360,,
@@ -2475,7 +2475,7 @@ address,size,name,source
 0x65d6d0,128,,
 0x65d750,464,,
 0x65d920,208,,
-0x65d9f0,240,,
+0x65d9f0,240,heading_to_target_aligned,src/shared/game/e_mid5.c
 0x65dae0,112,,
 0x65db50,224,,
 0x65dc30,32,,
@@ -2857,7 +2857,7 @@ address,size,name,source
 0x68c140,180,func_0065A2B0,src/shared/game/script.c
 0x68c200,428,func_0065A370,src/shared/game/script.c
 0x68c3b0,256,,
-0x68c4b0,96,,
+0x68c4b0,96,Script_StartIdleThreads,src/shared/game/script.c
 0x68c510,228,Script_Load,src/shared/game/script.c
 0x68c600,336,,
 0x68c750,148,Script_UpdateDelayedFlags,src/shared/game/script.c
@@ -2865,7 +2865,7 @@ address,size,name,source
 0x68c830,56,Script_RunRoomRoutine1,src/shared/game/script.c
 0x68c870,116,Script_Update,src/shared/game/script.c
 0x68c8f0,64,Script_SkipInstructions,src/shared/game/script.c
-0x68c930,80,,
+0x68c930,80,Script_IsIfInstruction,src/shared/game/script.c
 0x68c980,508,Script_SkipFalseIf,src/shared/game/script.c
 0x68cb80,416,Script_SkipElse,src/shared/game/script.c
 0x68cd20,16,,
@@ -3660,14 +3660,14 @@ address,size,name,source
 0x6bc530,1264,,
 0x6bca20,128,,
 0x6bcaa0,32,,
-0x6bcac0,128,,
+0x6bcac0,124,Npc_IsNearSpot,src/shared/game/npcs.c
 0x6bcb40,460,Npc_FollowPlayer,src/shared/game/npcs.c
 0x6bcd10,88,test_script_position_or_global_flag8_without_flag20000_candidate,src/SLPM_654.28/game/b_run11_batch5.c
 0x6bcd70,16,,
 0x6bcd80,64,,
 0x6bcdc0,112,,
 0x6bce30,64,,
-0x6bce70,208,,
+0x6bce70,200,steer_actor_toward_indexed_fixed_script_position_candidate,src/SLPM_654.28/game/b_run10_batch3.c
 0x6bcf40,288,,
 0x6bd060,144,,
 0x6bd0f0,16,,
@@ -3691,7 +3691,7 @@ address,size,name,source
 0x6bdcb0,272,,
 0x6bddc0,32,,
 0x6bdde0,208,,
-0x6bdeb0,272,,
+0x6bdeb0,272,steer_motion_seven,src/SLPM_654.28/game/b_run11_batch2.c
 0x6bdfc0,304,,
 0x6be0f0,384,,
 0x6be270,240,,
@@ -3702,7 +3702,7 @@ address,size,name,source
 0x6bec50,32,,
 0x6bec70,480,func_0068C860,src/shared/game/b_run13_shared.c
 0x6bee50,436,func_0068CA30,src/shared/game/b_run13_shared.c
-0x6bf010,336,,
+0x6bf010,324,func_0068CBE0,src/shared/game/b_run13_shared.c
 0x6bf160,664,tick_primary_one_motion_two_three_and_retarget_tuple_five_candidate,src/shared/game/b_run13_shared.c
 0x6bf400,616,tick_primary_one_motion_seven_entry_and_priority_action_reselection_candidate,src/shared/game/b_run13_shared.c
 0x6bf670,16,,
@@ -3767,7 +3767,7 @@ address,size,name,source
 0x6c2df0,384,,
 0x6c2f70,144,,
 0x6c3000,208,,
-0x6c30d0,336,,
+0x6c30d0,324,rotate_then_relocate_actor,src/SLPM_654.28/game/b_run10_batch4.c
 0x6c3220,3168,,
 0x6c3e80,208,,
 0x6c3f50,176,,
@@ -3902,7 +3902,7 @@ address,size,name,source
 0x6cefd0,144,,
 0x6cf060,944,,
 0x6cf410,752,,
-0x6cf700,128,,
+0x6cf700,116,dispatch_actor_6cf0c0_primary_one_route,src/SLPM_654.28/game/b_run7_batch8.c
 0x6cf780,212,advance_actor_6cf0c0_idle_wait,src/shared/game/b_run7_batch3.c
 0x6cf860,372,func_0069D250,src/SLPM_654.28/game/b_run13_batch4.c
 0x6cf9e0,304,advance_actor_6cf0c0_random_direction,src/shared/game/b_run7_batch3.c
@@ -4011,9 +4011,10 @@ address,size,name,source
 0x6d7840,144,,
 0x6d78d0,140,tick_actor_6d75d0_active_resource_pair_visibility_candidate,src/SLPM_654.28/game/b_run6_records.c
 0x6d7960,96,admit_actor_6d75d0_resource_flag10,src/SLPM_654.28/game/b_actor_6d75d0_states.c
-0x6d79c0,368,,
-0x6d7b30,480,,
-0x6d7d10,400,,
+0x6d79c0,48,,
+0x6d79f0,312,func_006A5360,src/SLPM_654.28/game/b_phase_bodies6.c
+0x6d7b30,472,tick_variant_one_response,src/SLPM_654.28/game/b_run14_actors.c
+0x6d7d10,392,tick_variant_two_response,src/SLPM_654.28/game/b_run13_batch1.c
 0x6d7ea0,48,,
 0x6d7ed0,212,func_006A5840,src/SLPM_654.28/game/b_phase_bodies5.c
 0x6d7fb0,148,tick_actor_6d75d0_variant_one_terminal_resource_pair_candidate,src/SLPM_654.28/game/b_run6_records.c
@@ -4208,7 +4209,7 @@ address,size,name,source
 0x6ed9c0,64,,
 0x6eda00,288,,
 0x6edb20,352,dispatch_actor_6edec0_motion_timed_sounds_and_collision_events_candidate,src/SLPM_654.28/game/b_run10_batch2.c
-0x6edc80,368,,
+0x6edc80,360,tick_actor_6edec0_snapshot_response_primary_dispatch_and_joint_slots_candidate,src/shared/game/enemyresponse.c
 0x6eddf0,480,,
 0x6edfd0,112,,
 0x6ee040,64,,
@@ -4221,7 +4222,7 @@ address,size,name,source
 0x6ee2e0,36,func_006BB420,src/shared/game/b_phase_bodies.c
 0x6ee310,140,func_006BB450,src/shared/game/b_run6_idle.c
 0x6ee3a0,252,tick_actor_6edec0_link_response,src/SLPM_654.28/game/b_actor_waits.c
-0x6ee4a0,128,,
+0x6ee4a0,120,tick_actor_6edec0_link_interaction,src/SLPM_654.28/game/b_actor_state_selectors.c
 0x6ee520,60,begin_actor_6edec0_interaction_wait,src/shared/game/b_paired_banks.c
 0x6ee560,172,wait_actor_6edec0_link_state_b0,src/SLPM_654.28/game/b_actor_phases.c
 0x6ee610,204,tick_actor_6edec0_interaction_entry,src/shared/game/b_actor_phases.c
@@ -4290,7 +4291,8 @@ address,size,name,source
 0x6f54a0,112,,
 0x6f5510,928,,
 0x6f58b0,880,,
-0x6f5c20,1152,,
+0x6f5c20,32,,
+0x6f5c40,1108,func_006C2B40,src/SLPM_654.28/game/b_run9_glued.c
 0x6f60a0,592,,
 0x6f62f0,192,,
 0x6f63b0,544,,
@@ -4364,7 +4366,7 @@ address,size,name,source
 0x6ff760,160,,
 0x6ff800,112,,
 0x6ff870,496,,
-0x6ffa60,208,,
+0x6ffa60,204,tick_actor_6ffca0_saved_pose_primary,src/shared/game/b_actor_waits.c
 0x6ffb30,304,,
 0x6ffc60,32,,
 0x6ffc80,56,func_006CC9E0,src/shared/game/b_phase_bodies2.c
@@ -4439,7 +4441,7 @@ address,size,name,source
 0x704590,112,,
 0x704600,304,,
 0x704730,112,,
-0x7047a0,480,,
+0x7047a0,468,func_006D1360,src/SLPM_654.28/game/b_run9_small2.c
 0x704980,848,,
 0x704cd0,1904,,
 0x705440,304,,
@@ -4454,7 +4456,7 @@ address,size,name,source
 0x706a40,496,,
 0x706c30,288,,
 0x706d50,128,,
-0x706dd0,256,,
+0x706dd0,252,func_006D3880,src/shared/game/b_run13_shared.c
 0x706ed0,256,,
 0x706fd0,256,,
 0x7070d0,656,,

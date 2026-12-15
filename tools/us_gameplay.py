@@ -55,7 +55,7 @@ GAME_SYMBOL = re.compile(
 )
 EXCLUDED_SYMBOL = re.compile(
     r"(?:^|_)(?:session|menu|online|net|ui|keyboard|mouse|network|stick|buttons?|message|"
-    r"packet|serialize|screen|icon|map|render|display|controller|pad)(?:_|$)", re.I
+    r"packet|serialize|screen|icon|map|sprite|digit|render|display|controller|pad)(?:_|$)", re.I
 )
 
 
@@ -267,6 +267,64 @@ def drop_constants(literal, unique):
         yield "enemy6d_min_drop", address + 16
 
 
+def call_sequence(jp, us, anchors):
+    """Require identical call order and reuse, with at least four distinct independently known targets."""
+    def calls(code):
+        return [(i * 4, (w & 0x3ffffff) * 4)
+                for i, (w,) in enumerate(struct.iter_unpack("<I", code)) if w >> 26 == 3]
+
+    left, right = calls(jp), calls(us)
+    if len(left) != len(right):
+        return False
+    pairs = {}
+    shift = 0
+    for (i, src), (j, dst) in zip(left, right):
+        if not shift <= j - i <= len(us) - len(jp):
+            return False
+        shift = j - i
+        if pairs.setdefault(src, dst) != dst or anchors.get(src, dst) != dst:
+            return False
+    return len(set(pairs.values())) == len(pairs) and len(pairs.keys() & anchors.keys()) >= 4
+
+
+def action_targets(jp_starts, us_starts, anchors):
+    """Locate callbacks between known functions in short, order-preserving runs.
+    The US compiler can expand a small-data access and add one alignment unit.
+    """
+    jp, us = sorted(jp_starts), sorted(us_starts)
+    positions = {a: i for i, a in enumerate(us)}
+    pairs = [(i, positions[anchors[a]]) for i, a in enumerate(jp) if anchors.get(a) in positions]
+    result = {jp[i]: us[j] for i, j in pairs}
+    for (i, j), (end, stop) in zip(pairs, pairs[1:]):
+        n = end - i
+        if n != stop - j or not 2 <= n <= 8:
+            continue
+        shifts = [us[j + k] - jp[i + k] for k in range(n + 1)]
+        if set(shifts) <= {shifts[0], shifts[0] + 16} and shifts == sorted(shifts):
+            result.update(zip(jp[i + 1:end], us[j + 1:stop]))
+    return result
+
+
+def action_data(record, targets, text):
+    """Translate a complete action table or retain a distinctive block of static data."""
+    if len(record) != 64:
+        return b""
+    callbacks = []
+    for (word,) in struct.iter_unpack("<I", record):
+        if word not in text:
+            break
+        if word not in targets:
+            return b""
+        callbacks.append(targets[word])
+    else:
+        return b""  # The window ended before we saw the end of the table.
+    if len(set(callbacks)) >= 4:
+        return struct.pack(f"<{len(callbacks)}I", *callbacks)
+    if not callbacks and len(set(record)) >= 8:
+        return record
+    return b""
+
+
 def retail_evidence(game, overlay, load, size, uses):
     """Find independent addresses for unlinked calls and tables. No donor bytes enter the link."""
     spec = build.VERSIONS[game]
@@ -325,6 +383,60 @@ def retail_evidence(game, overlay, load, size, uses):
         pos = data.find(pattern)
         if pos >= 0 and data.rfind(pattern) == pos:
             return load + 64 + size + pos
+
+    # A long callee can change in the middle when US globals move out of GP
+    # range. Check both unique ends and all calls. This locates a fallback
+    # helper only, never awarding it source credit.
+    anchors = {functions[name]["address"]: addr for name, addr in known.items() if name in functions}
+    # A unique placement of a compiled body anchors a function even when
+    # some symbols in that body still need independent confirmation.
+    for name, seen in uses.items():
+        if name in functions and len(seen) == 1:
+            (addr, refs), = seen.items()
+            if addr in refs and addr in starts:
+                anchors[functions[name]["address"]] = addr
+    boundaries = sorted(starts | {load + 64 + size})
+    ends = dict(zip(boundaries, boundaries[1:]))
+    helpers = {}
+    for name, seen in uses.items():
+        if name not in functions or name in known or len(seen) != 1:
+            continue
+        addr, = seen
+        if addr not in ends:
+            continue
+        row = functions[name]
+        if row["address"] in anchors:
+            continue
+        j = row["address"] - jload - 64
+        u = addr - load - 64
+        n = row["size"]
+        if n < 384 or not n <= ends[addr] - addr <= n + 32:
+            continue
+        head, tail = jp_shape[j:j + 256], jp_shape[j + n - 64:j + n]
+        if not all(jp_shape.count(s) == us_shape.count(s) == 1 for s in (head, tail)):
+            continue
+        finish = us_shape.find(tail) + len(tail)
+        if (us_shape.startswith(head, u) and u + n <= finish <= u + n + 16
+                and ((finish + 15) & ~15) == ends[addr] - load - 64
+                and call_sequence(jp_text[j:j + n], us_text[u:finish], anchors)):
+            yield name, addr
+            helpers[row["address"]] = addr
+
+    text = range(jload + 64, jload + 64 + jsize)
+    targets = action_targets(game_starts(jload + 64, jp_text), starts, {**anchors, **helpers})
+    for name, seen in uses.items():
+        if not re.fullmatch(r"D_[0-9A-F]{6,8}", name) or len(seen) != 1 or name in known:
+            continue
+        src = symbols.get(name) if game == "f2" else int(name[2:], 16)
+        if src is None or not jload + 64 + jsize <= src <= jload + len(jp) - 64:
+            continue
+        record = jp[src - jload:src - jload + 64]
+        pattern = action_data(record, targets, text)
+        if pattern and jp.count(record[:len(pattern)]) == 1:
+            addr = unique(pattern)
+            # Only callback tables require word alignment. A static record can start with an s16.
+            if addr in seen and (len(pattern) == 64 or addr % 4 == 0):
+                yield name, addr
 
     yield from drop_constants(literal, unique)
 

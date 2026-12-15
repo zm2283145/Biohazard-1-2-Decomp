@@ -2564,7 +2564,7 @@ address,size,name,source
 0x682070,144,,
 0x682100,144,,
 0x682190,128,,
-0x682210,240,,
+0x682210,240,heading_to_target_aligned,src/shared/game/e_mid5.c
 0x682300,112,,
 0x682370,272,,
 0x682480,32,,
@@ -3054,7 +3054,7 @@ address,size,name,source
 0x6bd900,56,Script_RunRoomRoutine1,src/shared/game/script.c
 0x6bd940,144,,
 0x6bd9d0,64,Script_SkipInstructions,src/shared/game/script.c
-0x6bda10,80,,
+0x6bda10,80,Script_IsIfInstruction,src/shared/game/script.c
 0x6bda60,512,,
 0x6bdc60,416,Script_SkipElse,src/shared/game/script.c
 0x6bde00,16,,
@@ -3889,7 +3889,7 @@ address,size,name,source
 0x6f3660,32,,
 0x6f3680,480,func_0068C860,src/shared/game/b_run13_shared.c
 0x6f3860,436,func_0068CA30,src/shared/game/b_run13_shared.c
-0x6f3a20,336,,
+0x6f3a20,324,func_0068CBE0,src/shared/game/b_run13_shared.c
 0x6f3b70,664,tick_primary_one_motion_two_three_and_retarget_tuple_five_candidate,src/shared/game/b_run13_shared.c
 0x6f3e10,616,tick_primary_one_motion_seven_entry_and_priority_action_reselection_candidate,src/shared/game/b_run13_shared.c
 0x6f4080,16,,
@@ -4352,7 +4352,7 @@ address,size,name,source
 0x71d590,64,,
 0x71d5d0,720,,
 0x71d8a0,352,dispatch_actor_6edec0_motion_timed_sounds_and_collision_events_candidate,src/SLPM_656.92/game/i_run10_batch2.c
-0x71da00,368,,
+0x71da00,360,tick_actor_6edec0_snapshot_response_primary_dispatch_and_joint_slots_candidate,src/shared/game/enemyresponse.c
 0x71db70,480,,
 0x71dd50,96,,
 0x71ddb0,64,,
@@ -4565,7 +4565,7 @@ address,size,name,source
 0x730e50,576,,
 0x731090,336,,
 0x7311e0,128,,
-0x731260,256,,
+0x731260,252,func_006D3880,src/shared/game/b_run13_shared.c
 0x731360,272,,
 0x731470,256,,
 0x731570,656,,

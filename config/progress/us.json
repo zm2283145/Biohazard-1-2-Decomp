@@ -1,7 +1,7 @@
 {
   "inputs": "5eff4bd86f053eabde774b4fabe4b8e6a7b5718161f5eee49345fb9553d78c10",
   "tools": {
-    "us_gameplay.py": "82d4b7f68a0d689718ee8a75b3bba495ca1ae3e29abb4b1de552b3b1f934284c",
+    "us_gameplay.py": "e578f1ed0ba32fcbf4da12709863ea1654f830db6bb10fcf4e75dd276a4c5db9",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
     "region_progress.py": "ceeb0f270acee283486f5667d58371b73b0cd99fba409826a7c9dba526ea11ed"
   },
@@ -9,21 +9,21 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "4e8404ba83105b03d9dc4123f3e5c4de006303a670a6c349d354c44dd70ee4f2",
-    "report": "4ed62b165e23fa138200b00fbcd45b87f74b9f4eba12523f144fe7ca750578e6"
+    "audit": "675e4063a3e51ddd4c3f40a7964ac955d39b4ea48684e659746cf87791deb4cf",
+    "report": "c3e245c82d51d2a919349aa5abe3c96c8a685c5bd17ed0049716c1fe59122060"
   },
   "SLUS_207.65_v2.00": {
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "fbfafca75cbe6dc9b8e2325018c7f1fe56512aaa2bc2434efd8bc0b93664de5a",
-    "report": "292c4994c7400ff3a21e6a738bc7a34c603bfbc11fb1a2ae9664fd04b25f0039"
+    "audit": "dedfa650b99df324252facf94b69a8b97c12bc6ed3715b7a45fd4bd56eef2992",
+    "report": "bd46ef5c0b5d246888ba6ff5695ee1ce92a64e88ca260b7cc2347fa13f13e754"
   },
   "SLUS_209.84": {
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "b0c78fd6722e547ddbaaaf8fe96cad7189862bdfe69278c307ce2aea069ea84c",
-    "report": "6e48dc83ccef7da32b746cc1350085c004f0b736d50e0b561bdf0aec15d0f600"
+    "audit": "d34dd7b948e61a90902645148c29c5baed8ce79f10d858a91c1171e9efa97c5f",
+    "report": "27f753a7dd6cccd0c87caaa57d47085a9f3406a067606b6d3b7cdc04a7f36663"
   }
 }

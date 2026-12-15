@@ -67,6 +67,39 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             baseline(spec)
 
+    def test_us_call_sequence(self):
+        def code(*destinations):
+            words = [0x0c000000 | (a >> 2) if a else 0 for a in destinations]
+            return struct.pack(f"<{len(words)}I", *words)
+
+        anchors = {4: 40, 8: 80, 12: 120, 16: 160}
+        jp = code(4, 8, 12, 16, 20, 20)
+        us = code(40, 80, 0, 120, 160, 200, 200)
+        self.assertTrue(us_gameplay.call_sequence(jp, us, anchors))
+        self.assertFalse(us_gameplay.call_sequence(jp, us, {4: 40, 8: 80, 12: 120}))
+        for changed in (code(80, 40, 120, 160, 200, 200), code(40, 80, 120, 160, 200),
+                        code(40, 80, 120, 160, 200, 204), code(40, 80, 120, 160, 80, 80)):
+            self.assertFalse(us_gameplay.call_sequence(jp, changed, anchors))
+
+    def test_us_action_table(self):
+        jp = [0x1000, 0x1010, 0x1030, 0x1080, 0x10a0, 0x10b0]
+        us = [0x2000, 0x2020, 0x2040, 0x2090, 0x20b0, 0x20c0]
+        anchors = {jp[0]: us[0], jp[-1]: us[-1]}
+        targets = us_gameplay.action_targets(jp, us, anchors)
+        self.assertEqual(targets, dict(zip(jp, us)))
+        for changed in (us[:3] + us[4:], us[:2] + [0x2030] + us[3:]):
+            self.assertEqual(us_gameplay.action_targets(jp, changed, anchors), anchors)
+
+        text = range(0x1000, 0x1100)
+        record = struct.pack("<6I40x", *jp)
+        self.assertEqual(us_gameplay.action_data(record, targets, text), struct.pack("<6I", *us))
+        del targets[jp[-1]]  # Five valid entries cannot certify a six-entry table.
+        self.assertFalse(us_gameplay.action_data(record, targets, text))
+        block = bytes(range(64))
+        self.assertEqual(us_gameplay.action_data(block, targets, text), block)
+        for invalid in (block[:-1], bytes(64), struct.pack("<16I", *(jp[:4] * 4))):
+            self.assertFalse(us_gameplay.action_data(invalid, targets, text))
+
     def test_us_drop_constants(self):
         values = dict(D_00239E58=3.5, D_00239D7C=2.0, D_00239E14=0.5)
         block = struct.pack("<f4xf4xf4x", *values.values())
@@ -101,6 +134,8 @@ class ReportTests(unittest.TestCase):
         self.assertFalse(eligible("script_op_set_zone_value", "src/shared/game/netscript.c"))
         self.assertFalse(eligible("script_op_set_session_flag"))
         self.assertFalse(eligible("script_op_message"))
+        self.assertFalse(eligible("emit_timer_sprite", "src/shared/game/scriptops.c"))
+        self.assertFalse(eligible("emit_table_selected_timer_digit", "src/shared/game/scriptops.c"))
         self.assertFalse(eligible("tick_actor_6c_step", "src/shared/main/other.c"))
         self.assertFalse(eligible("tick_actor_6c_step", "src/shared/game/b_ui.c"))
         self.assertFalse(eligible("tick_actor_6c_step", status="skipped"))
