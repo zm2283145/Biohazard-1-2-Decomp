@@ -2820,7 +2820,7 @@ address,size,name,source
 0x688830,368,,
 0x6889a0,32,,
 0x6889c0,212,func_00656CA0,src/shared/game/b_phase_bodies4.c
-0x688aa0,236,func_00656D70,src/SLPM_654.28/game/b_run9_small2.c
+0x688aa0,236,func_00656D70,src/shared/game/enemyroute.c
 0x688b90,160,,
 0x688c30,384,,
 0x688db0,316,func_00657070,src/SLPM_654.28/game/b_run13_batch1.c
@@ -2930,7 +2930,7 @@ address,size,name,source
 0x68e850,112,,
 0x68e8c0,184,Scr_SetExamine,src/shared/game/scriptops.c
 0x68e980,144,,
-0x68ea10,188,script_op_restart_type_five_byte_parameter_candidate,src/SLPM_654.28/game/b_run11_batch4.c
+0x68ea10,188,script_op_restart_type_five_byte_parameter_candidate,src/shared/game/roomtriggers.c
 0x68ead0,192,,
 0x68eb90,176,,
 0x68ec40,32,,
@@ -3013,7 +3013,7 @@ address,size,name,source
 0x6916c0,216,Scr_IfKindInGame,src/shared/game/scriptops.c
 0x6917a0,192,,
 0x691860,268,Scr_IfFlagAB,src/shared/game/scriptops.c
-0x691970,268,script_op_condition_alternate_flag_transition_pair,src/SLPM_654.28/game/b_run11_batch4.c
+0x691970,268,script_op_condition_alternate_flag_transition_pair,src/shared/game/roomtriggers.c
 0x691a80,296,Scr_IfDifficulty,src/shared/game/scriptops.c
 0x691bb0,208,,
 0x691c80,32,,
@@ -3049,7 +3049,7 @@ address,size,name,source
 0x692b80,48,,
 0x692bb0,592,,
 0x692e00,224,,
-0x692ee0,212,func_00660F70,src/SLPM_654.28/game/b_run11_batch4.c
+0x692ee0,212,func_00660F70,src/shared/game/roomtriggers.c
 0x692fc0,528,,
 0x6931d0,160,script_op_restart_type_five_with_byte6e,src/shared/game/scriptops.c
 0x693270,48,,
@@ -3065,12 +3065,12 @@ address,size,name,source
 0x693ed0,448,,
 0x694090,200,script_op_disarm_type33_records,src/SLPM_654.28/game/b_run8_batch1.c
 0x694160,224,,
-0x694240,240,script_op_arm_type35_records,src/SLPM_654.28/game/b_run8_batch1.c
+0x694240,240,script_op_arm_type35_records,src/shared/game/roomrecords.c
 0x694330,64,,
 0x694370,160,,
 0x694410,44,script_op_three_byte_adapter_5a8f40,src/shared/game/scriptops.c
 0x694440,384,,
-0x6945c0,144,,
+0x6945c0,140,script_op_update_matching_scene_record_transform,src/shared/game/roomrecords.c
 0x694650,752,,
 0x694940,252,script_op_set_resource_quantity_with_cap_candidate,src/SLPM_654.28/game/b_run11_batch4.c
 0x694a40,48,,
@@ -3172,7 +3172,8 @@ address,size,name,source
 0x699f00,192,,
 0x699fc0,400,,
 0x69a150,256,,
-0x69a250,240,,
+0x69a250,32,,
+0x69a270,196,func_00668200,src/shared/game/enemyroute.c
 0x69a340,128,,
 0x69a3c0,112,,
 0x69a430,356,tick_motion_58_probe_state_and_move_five_units_toward_goal,src/SLPM_654.28/game/b_actors.c
@@ -3940,7 +3941,7 @@ address,size,name,source
 0x6d3090,640,,
 0x6d3310,208,,
 0x6d33e0,864,,
-0x6d3740,272,,
+0x6d3740,268,test_forward_trace_clear,src/SLPM_654.28/game/b_run13_batch1.c
 0x6d3850,304,,
 0x6d3980,136,select_actor_6d_base_motion,src/SLPM_654.28/game/b_actor_states.c
 0x6d3a10,128,,

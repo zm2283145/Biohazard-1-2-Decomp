@@ -64,36 +64,10 @@ void decelerate_motion_and_admit_action(Thing *t) {
     }
 }
 
-void initialize_actor_6c_command_phase(Thing *t);
 void func_00678E60(Thing *t, s32 motion, s8 mode);
 void activate_actor_animation_track_banks(Thing *t);
 void refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(Thing *t, s32 restart, s8 group);
 void turn_actor_toward_world_position_with_bounded_step_candidate(Thing *t, f32 *pos, s16 step);
-
-/* For a few scenarios, starts the actor's command phase. */
-void admit_actor_6c_command_sequence(Thing *t) {
-    u16 scenario;
-    u16 id;
-
-    scenario = *(u16 *)0x3065AA;
-    switch (scenario) {
-    case 1:
-        initialize_actor_6c_command_phase(t);
-        break;
-    case 2:
-        initialize_actor_6c_command_phase(t);
-        break;
-    case 28:
-        initialize_actor_6c_command_phase(t);
-        break;
-    case 35:
-        id = FIELD(t, u16, 0xBB4);
-        if (id == 0x84 || id == 0x26) {
-            initialize_actor_6c_command_phase(t);
-        }
-        break;
-    }
-}
 
 /* Turns the actor toward its route goal while the entry animation plays, then starts the next motion. */
 void tick_patrol_entry_then_motion_result(Thing *t) {

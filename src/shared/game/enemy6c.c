@@ -1,13 +1,15 @@
-/* GAME.BIN: class 6C ground strike and landing. */
+/* GAME.BIN: class 6C commands, ground strike and landing. */
 
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
 
+extern u16 D_003065AA[];
 extern f32 D_00239E18;
 extern Vec3 D_006FC240;
 extern u8 D_0071A074[];
 
+void initialize_actor_6c_command_phase(Thing *t);
 void activate_actor_animation_track_banks(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void flvecRotY(f32 *v, f32 angle);
@@ -21,6 +23,31 @@ void ensure_actor_6c_motion_without_blend(Thing *t, s32 m, f32 d);
 void select_actor_6c_primary_one_variant_default_four_or_e_candidate(Thing *t);
 s16 S16_ClampAbs(s16 v, s16 lim);
 void save_actor_6c_state_and_initialize_requested_action_candidate(Thing *t, s32 a, s32 b);
+
+/* Scenario 35 accepts only two actor IDs. */
+void admit_actor_6c_command_sequence(Thing *t) {
+    u16 scenario;
+    u16 id;
+
+    scenario = D_003065AA[0];
+    switch (scenario) {
+    case 1:
+        initialize_actor_6c_command_phase(t);
+        break;
+    case 2:
+        initialize_actor_6c_command_phase(t);
+        break;
+    case 28:
+        initialize_actor_6c_command_phase(t);
+        break;
+    case 35:
+        id = FIELD(t, u16, VER(0xBB4, 0xBC8));
+        if (id == 0x84 || id == 0x26) {
+            initialize_actor_6c_command_phase(t);
+        }
+        break;
+    }
+}
 
 /* Rise toward the target, strike along the new heading, then turn around after landing. */
 void func_00695660(Thing *t) {

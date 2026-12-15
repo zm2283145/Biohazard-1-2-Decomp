@@ -3009,7 +3009,7 @@ address,size,name,source
 0x6b9950,272,,
 0x6b9a60,368,,
 0x6b9bd0,256,,
-0x6b9cd0,240,,
+0x6b9cd0,236,func_00656D70,src/shared/game/enemyroute.c
 0x6b9dc0,160,,
 0x6b9e60,384,,
 0x6b9fe0,336,,
@@ -3067,7 +3067,7 @@ address,size,name,source
 0x6be050,200,Scr_IfEventFlag,src/shared/game/scriptops.c
 0x6be120,64,,
 0x6be160,192,Scr_FlagOp,src/shared/game/scriptops.c
-0x6be220,240,,
+0x6be220,228,Scr_SetFlag,src/shared/game/scriptops.c
 0x6be310,112,,
 0x6be380,52,Scr_CameraOn,src/shared/game/scriptops.c
 0x6be3c0,48,Scr_CameraOff,src/shared/game/scriptops.c
@@ -3120,7 +3120,7 @@ address,size,name,source
 0x6bfa70,112,,
 0x6bfae0,184,Scr_SetExamine,src/shared/game/scriptops.c
 0x6bfba0,144,,
-0x6bfc30,192,,
+0x6bfc30,188,script_op_restart_type_five_byte_parameter_candidate,src/shared/game/roomtriggers.c
 0x6bfcf0,192,,
 0x6bfdb0,176,,
 0x6bfe60,32,,
@@ -3210,7 +3210,7 @@ address,size,name,source
 0x6c2b50,208,,
 0x6c2c20,192,,
 0x6c2ce0,268,Scr_IfFlagAB,src/shared/game/scriptops.c
-0x6c2df0,272,,
+0x6c2df0,268,script_op_condition_alternate_flag_transition_pair,src/shared/game/roomtriggers.c
 0x6c2f00,304,,
 0x6c3030,208,,
 0x6c3100,32,,
@@ -3252,7 +3252,7 @@ address,size,name,source
 0x6c4210,48,,
 0x6c4240,592,,
 0x6c4490,224,,
-0x6c4570,224,,
+0x6c4570,212,func_00660F70,src/shared/game/roomtriggers.c
 0x6c4650,480,,
 0x6c4830,160,script_op_restart_type_five_with_byte6e,src/shared/game/scriptops.c
 0x6c48d0,48,,
@@ -3273,7 +3273,7 @@ address,size,name,source
 0x6c5880,48,,
 0x6c58b0,48,,
 0x6c58e0,384,,
-0x6c5a60,144,,
+0x6c5a60,140,script_op_update_matching_scene_record_transform,src/shared/game/roomrecords.c
 0x6c5af0,240,,
 0x6c5be0,48,,
 0x6c5c10,240,,
@@ -4524,7 +4524,7 @@ address,size,name,source
 0x72cb90,128,,
 0x72cc10,208,,
 0x72cce0,336,,
-0x72ce30,240,,
+0x72ce30,236,script_op_condition_flag_bank,src/shared/game/b_run13_shared.c
 0x72cf20,96,,
 0x72cf80,224,,
 0x72d060,272,,

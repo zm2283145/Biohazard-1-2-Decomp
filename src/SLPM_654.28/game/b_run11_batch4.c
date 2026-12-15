@@ -1,11 +1,10 @@
-/* GAME.BIN (File 1 only): small script ops, script conditions and actor helpers from 0x652820 to 0x662AC0 (run 11) */
+/* GAME.BIN (File 1 only): script conditions and actor helpers, run 11 */
 
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
 #include "object.h"
 #include "enemy.h"
-#include "zone.h"
 
 typedef struct {
     u8 kind;
@@ -85,14 +84,10 @@ extern ByteSlot4 D_003967B3[];
 extern Flags3C D_00395744[];
 extern u8 D_0048BF7D[];
 extern Pair D_0048BF00[];
-extern u32 D_0048ACD0[];
 extern DrawObjFull D_00476DD0[];
 extern s32 D_0023BE14;
-extern u8 D_0071A030[];
-extern u8 D_0048C01E[];
 extern u8 D_0048C026[];
 
-void reset_collision_proxy_type_five_contact_status_fields_candidate(Zone *z);
 void copy_actor_pose_to_snapshot(Thing *a, Thing *b);
 s32 func_006511E0(Thing *t);
 void Char_SaveStart(Thing *t);
@@ -198,39 +193,6 @@ s32 probe_disabled_target_pose_correction_admission(Thing *t) {
     return 0;
 }
 
-/* Script op: restarts every type 5 zone with the given id and sets its on flag and three parameters. */
-s32 script_op_restart_type_five_byte_parameter_candidate(u32 *args) {
-    Zone *z;
-    s32 id;
-    u8 b;
-    u16 w;
-    u16 v;
-
-    id = args[0];
-    v = args[1];
-    b = args[2];
-    w = args[3];
-    if (D_0023BD88 == 0x80) {
-        return 0;
-    }
-    z = D_0023BD90;
-    while (z != NULL) {
-        if (z->kind == 5) {
-            if (z->u.id == id) {
-                reset_collision_proxy_type_five_contact_status_fields_candidate(z);
-                z->on = 1;
-                z->unk50 = v;
-                FIELD(z, u8, 0x58) = b;
-                FIELD(z, u16, 0x56) = w;
-            }
-            z = z->next;
-        } else {
-            z = z->next;
-        }
-    }
-    return 0;
-}
-
 /* Script condition: tests whether the resource mapped to the given slot exists (second byte set) or is absent, and
    skips the false branch otherwise. */
 s32 script_op_condition_mapped_resource_presence(u8 *args) {
@@ -290,78 +252,6 @@ s32 script_op_condition_consume_session_counter(u32 *args) {
     return 0;
 }
 
-/* Script condition on a pair of flag banks (D_0048AC10 and D_0048ACD0): with the second word set both bits must be
-   set and clear respectively to continue, otherwise the first bit decides; skips the false branch otherwise. */
-s32 script_op_condition_alternate_flag_transition_pair(u32 *args) {
-    u32 n;
-    s32 v;
-    u32 w;
-
-    n = args[0];
-    v = args[1];
-    D_0048BEE8[D_0048BF51[0]]++;
-    if (v != 0) {
-        if ((1 << (n & 0x1F)) & ((u32 *)&D_0048AC10)[n >> 5]) {
-            w = D_0048ACD0[n >> 5];
-            if (w & (1 << (n & 0x1F))) {
-                Script_SkipFalseIf();
-                return 2;
-            }
-        } else {
-            Script_SkipFalseIf();
-            return 2;
-        }
-    } else {
-        if ((1 << (n & 0x1F)) & ((u32 *)&D_0048AC10)[n >> 5]) {
-            w = D_0048ACD0[n >> 5];
-            if ((w & (1 << (n & 0x1F))) == 0) {
-                Script_SkipFalseIf();
-                return 2;
-            }
-        }
-    }
-    return 0;
-}
-
-/* Script op: like script_op_restart_type_five_byte_parameter_candidate with the full parameter set. */
-s32 func_00660F70(u32 *args) {
-    Zone *z;
-    s32 id;
-    s32 x;
-    u16 w;
-    s16 h;
-    s32 c;
-    u16 t;
-
-    id = args[0];
-    x = args[1];
-    t = args[2];
-    w = args[3];
-    h = args[4];
-    if (D_0023BD88 == 0x80) {
-        return 0;
-    }
-    z = D_0023BD90;
-    c = t;
-    while (z != NULL) {
-        if (z->kind == 5) {
-            if (z->u.id == id) {
-                reset_collision_proxy_type_five_contact_status_fields_candidate(z);
-                z->on = 1;
-                z->unk50 = w;
-                FIELD(z, s16, 0x6A) = h;
-                FIELD(z, s16, 0x6C) = 0;
-                z->unk74 = x;
-                FIELD(z, s32, 0x70) = c;
-            }
-            z = z->next;
-        } else {
-            z = z->next;
-        }
-    }
-    return 0;
-}
-
 /* Script condition over the actors (D_00476DD0, D_0023BE14 of them): with the flag set it skips the false branch as
    soon as one is out of the game; with the flag clear it skips unless one is. */
 s32 script_op_condition_any_actor_excluded_predicate(s32 *args) {
@@ -386,38 +276,6 @@ s32 script_op_condition_any_actor_excluded_predicate(s32 *args) {
     }
     Script_SkipFalseIf();
     return 2;
-}
-
-/* Script op: rewrites the position and one word of the first scene record that matches the given two bytes. */
-s32 script_op_update_matching_scene_record_transform(u32 *args) {
-    u16 w;
-    s16 i;
-    u8 *r;
-    s32 x;
-    u8 m;
-    s32 y;
-    u8 k;
-    s32 z;
-
-    x = args[2];
-    y = args[3];
-    z = args[4];
-    w = args[5];
-    k = args[0];
-    m = args[1];
-    r = D_0071A030;
-    for (i = 0; i < D_0048C01E[0]; i++, r += 0x60) {
-        if (r[4] == k) {
-            if (r[0x2D] == m) {
-                FIELD(r, s32, 0x10) = x;
-                FIELD(r, s32, 0x14) = y;
-                FIELD(r, s32, 0x18) = z;
-                FIELD(r, s32, 0xC) = w;
-                break;
-            }
-        }
-    }
-    return 0;
 }
 
 /* Script op: sets the owned item's count, capped at its maximum; an item that cannot be kept at zero is taken from

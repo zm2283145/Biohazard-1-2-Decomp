@@ -8593,7 +8593,7 @@ game,func_00656A00,0x656a00,260,shared,src/shared/game/actorsteps.c,False,False,
 game,test_frame_in_open_window,0x656b10,364,shared,src/shared/game/b_run14_batch1.c,False,False,True
 game,func_00656C80,0x656c80,32,shared,src/shared/game/b_phase_dispatchers.c,False,False,True
 game,func_00656CA0,0x656ca0,208,shared,src/shared/game/b_phase_bodies4.c,False,False,True
-game,func_00656D70,0x656d70,232,version,src/SLPM_654.28/game/b_run9_small2.c,False,False,True
+game,func_00656D70,0x656d70,232,shared,src/shared/game/enemyroute.c,False,False,True
 game,func_00656E60,0x656e60,152,shared,src/shared/game/b_small5.c,False,False,True
 game,func_00656F00,0x656f00,92,version,src/SLPM_654.28/game/b_glued_dispatchers3.c,False,False,True
 game,func_00656F60,0x656f60,260,version,src/SLPM_654.28/game/b_run13_batch1.c,False,False,True
@@ -8617,7 +8617,7 @@ game,func_006594D0,0x6594d0,1016,original,,False,False,True
 game,test_reaction_substate_and_phase_for_alternate_death_route,0x6598d0,96,shared,src/shared/game/things.c,False,False,True
 game,select_actor_state_one_pattern_with_health_weighted_rejection,0x659930,284,draft,src/shared/game/things.c,False,True,True
 game,resolve_state_one_pattern_sentinel_and_update_literal_cursor,0x659a50,140,shared,src/shared/game/b_actor_route_states.c,False,False,True
-game,select_actor_state_five_pattern_and_random_route_hold,0x659ae0,268,version,src/SLPM_654.28/game/b_run8_batch1.c,False,False,True
+game,select_actor_state_five_pattern_and_random_route_hold,0x659ae0,268,shared,src/shared/game/enemyroute.c,False,False,True
 game,func_00659BF0,0x659bf0,96,shared,src/shared/game/things.c,False,False,True
 game,func_00659C50,0x659c50,452,original,,False,False,True
 game,func_00659E20,0x659e20,228,shared,src/shared/game/b_actor_states.c,False,False,True
@@ -8704,7 +8704,7 @@ game,func_0065C8F0,0x65c8f0,164,shared,src/shared/game/b_zone_ops3.c,False,False
 game,func_0065C9A0,0x65c9a0,100,shared,src/shared/game/b_zone_ops2.c,False,False,True
 game,Scr_SetExamine,0x65ca10,176,shared,src/shared/game/scriptops.c,False,False,True
 game,Scr_ResetExamine,0x65cac0,124,shared,src/shared/game/scriptops.c,False,False,True
-game,script_op_restart_type_five_byte_parameter_candidate,0x65cb40,180,version,src/SLPM_654.28/game/b_run11_batch4.c,False,False,True
+game,script_op_restart_type_five_byte_parameter_candidate,0x65cb40,180,shared,src/shared/game/roomtriggers.c,False,False,True
 game,script_op_enable_type_three_four_odd,0x65cc00,184,shared,src/shared/game/b_small5.c,False,False,True
 game,script_op_disable_type_three_four_odd,0x65ccc0,164,shared,src/shared/game/b_zone_ops3.c,False,False,True
 game,script_op_store_indexed_byte_4b9d20,0x65cd70,32,version,src/SLPM_654.28/game/b_scriptops.c,False,False,True
@@ -8787,7 +8787,7 @@ game,script_op_condition_consume_session_counter,0x65f680,236,version,src/SLPM_6
 game,Scr_IfKindInGame,0x65f770,212,shared,src/shared/game/scriptops.c,False,False,True
 game,script_op_set_flag_on_actor_pair_match,0x65f850,188,version,src/SLPM_654.28/game/b_run6_actor_flag.c,False,False,True
 game,Scr_IfFlagAB,0x65f910,268,shared,src/shared/game/scriptops.c,False,False,True
-game,script_op_condition_alternate_flag_transition_pair,0x65fa20,268,version,src/SLPM_654.28/game/b_run11_batch4.c,False,False,True
+game,script_op_condition_alternate_flag_transition_pair,0x65fa20,268,shared,src/shared/game/roomtriggers.c,False,False,True
 game,Scr_IfDifficulty,0x65fb30,296,shared,src/shared/game/scriptops.c,False,False,True
 game,script_op_condition_byte_index_flag_bank,0x65fc60,208,shared,src/shared/game/b_script_conditions.c,False,False,True
 game,script_op_word_adapter_5dcb60,0x65fd30,32,version,src/SLPM_654.28/game/b_scriptops.c,False,False,True
@@ -8823,7 +8823,7 @@ game,script_op_restart_type_five_three,0x660b40,200,shared,src/shared/game/scrip
 game,script_op_halfword_adapter_570120,0x660c10,40,shared,src/shared/game/b_ops2.c,False,False,True
 game,script_op_draw_eight_digit_tick_timer_candidate,0x660c40,584,original,,False,False,True
 game,emit_table_selected_timer_digit,0x660e90,216,shared,src/shared/game/scriptops.c,False,False,True
-game,func_00660F70,0x660f70,204,version,src/SLPM_654.28/game/b_run11_batch4.c,False,False,True
+game,func_00660F70,0x660f70,204,shared,src/shared/game/roomtriggers.c,False,False,True
 game,script_op_random_filtered_type_five,0x661040,516,shared,src/shared/game/scriptops.c,False,False,True
 game,script_op_restart_type_five_with_byte6e,0x661250,152,shared,src/shared/game/scriptops.c,False,False,True
 game,script_op_store_banked_halfword_4ba420,0x6612f0,48,shared,src/shared/game/b_ops2.c,False,False,True
@@ -8839,12 +8839,12 @@ game,script_op_condition_selected_actor,0x661e90,140,version,src/SLPM_654.28/gam
 game,script_op_arm_type33_records_in_two_pools,0x661f20,436,original,,False,False,True
 game,script_op_disarm_type33_records,0x6620e0,200,version,src/SLPM_654.28/game/b_run8_batch1.c,False,False,True
 game,script_op_set_armed_type33_toggle,0x6621b0,216,version,src/SLPM_654.28/game/b_run6_type33.c,False,False,True
-game,script_op_arm_type35_records,0x662290,240,version,src/SLPM_654.28/game/b_run8_batch1.c,False,False,True
+game,script_op_arm_type35_records,0x662290,240,shared,src/shared/game/roomrecords.c,False,False,True
 game,Scr_SetEnemyGroupGone,0x662380,56,shared,src/shared/game/scriptops.c,False,False,True
 game,script_op_clear_flag,0x6623c0,160,shared,src/shared/game/setup.c,False,False,True
 game,script_op_three_byte_adapter_5a8f40,0x662460,44,shared,src/shared/game/scriptops.c,False,False,True
 game,script_op_flag_from_type12_region_entity_scan_candidate,0x662490,372,original,,False,False,True
-game,script_op_update_matching_scene_record_transform,0x662610,140,version,src/SLPM_654.28/game/b_run11_batch4.c,False,False,True
+game,script_op_update_matching_scene_record_transform,0x662610,140,shared,src/shared/game/roomrecords.c,False,False,True
 game,script_op_scenario1c_reassign_type1b_room_candidate,0x6626a0,740,draft,src/SLPM_654.28/game/k_drafts5.c,False,True,True
 game,script_op_set_resource_quantity_with_cap_candidate,0x662990,252,version,src/SLPM_654.28/game/b_run11_batch4.c,False,False,True
 game,script_op_resource_signed_byte_adapter,0x662a90,40,version,src/SLPM_654.28/game/b_ops2.c,False,False,True
@@ -8956,7 +8956,7 @@ game,dispatch_destination_approach,0x667f60,28,shared,src/shared/game/b_phase_di
 game,func_00667F80,0x667f80,364,draft,src/SLPM_654.28/game/b_run6_destination_turns.c,False,True,True
 game,func_006680F0,0x6680f0,240,version,src/SLPM_654.28/game/b_run11_batch6.c,False,False,True
 game,dispatch_probe_interaction_alignment,0x6681e0,32,shared,src/shared/game/b_phase_dispatchers.c,False,False,True
-game,func_00668200,0x668200,196,version,src/SLPM_654.28/game/b_run9_small1.c,False,False,True
+game,func_00668200,0x668200,196,shared,src/shared/game/enemyroute.c,False,False,True
 game,turn_to_probe_heading,0x6682d0,120,shared,src/shared/game/b_thing_motion_ends.c,False,False,True
 game,advance_motion_57_to_58,0x668350,112,shared,src/shared/game/b_thing_motion_ends.c,False,False,True
 game,tick_motion_58_probe_state_and_move_five_units_toward_goal,0x6683c0,356,version,src/SLPM_654.28/game/b_actors.c,False,False,True
@@ -9236,7 +9236,7 @@ game,func_00679370,0x679370,184,shared,src/shared/game/thingmot.c,False,False,Tr
 game,func_00679430,0x679430,48,shared,src/shared/game/things.c,False,False,True
 game,func_00679460,0x679460,48,shared,src/shared/game/b_small2.c,False,False,True
 game,func_00679490,0x679490,120,version,src/SLPM_654.28/game/b_run8_batch1.c,False,False,True
-game,func_00679510,0x679510,176,version,src/SLPM_654.28/game/b_run8_batch1.c,False,False,True
+game,func_00679510,0x679510,176,shared,src/shared/game/enemyroute.c,False,False,True
 game,enter_hit_response_state,0x6795c0,316,version,src/SLPM_654.28/game/b_run13_batch1.c,False,False,True
 game,enter_actor_primary_three_alternate_response_from_type_and_byte140_candidate,0x679700,208,shared,src/shared/game/thingmot.c,False,False,True
 game,enter_actor_primary_four_response,0x6797d0,220,shared,src/shared/game/b_run6_primary_four.c,False,False,True
@@ -9593,7 +9593,7 @@ game,func_00692EF0,0x692ef0,8,version,src/SLPM_654.28/game/b_stubs.c,False,False
 game,func_00692F00,0x692f00,8,version,src/SLPM_654.28/game/b_stubs.c,False,False,True
 game,func_00692F10,0x692f10,8,version,src/SLPM_654.28/game/b_stubs.c,False,False,True
 game,gate_actor_6c_command_adapter,0x692f20,124,version,src/SLPM_654.28/game/b_command_admission.c,False,False,True
-game,admit_actor_6c_command_sequence,0x692fa0,156,version,src/SLPM_654.28/game/b_run7_batch11.c,False,False,True
+game,admit_actor_6c_command_sequence,0x692fa0,156,shared,src/shared/game/enemy6c.c,False,False,True
 game,initialize_actor_6c_command_phase,0x693040,304,version,src/SLPM_654.28/game/b_run7_batch7.c,False,False,True
 game,update_actor_6c_state_collision_alignment_and_motion_candidate,0x693170,752,original,,False,False,True
 game,initialize_actor_6c_shape_motion_alignment_and_record_restoration_candidate,0x693460,1140,original,,False,False,True

@@ -1,14 +1,9 @@
-/* GAME.BIN (File 1 only): actor ticks and helpers from 0x656D70 to 0x6D1360, run 9 */
+/* GAME.BIN (File 1 only): actor ticks and helpers, run 9 */
 
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
 
-extern f32 D_0023BF20;
-u8 Nav_NeighbourToward(u8 *route, f32 *pos, s8 from, s32 a, s8 group, s16 ang);
-void func_00658760(Thing *t, s32 motion, s8 mode, f32 a, f32 b);
-void select_actor_state_one_pattern_with_health_weighted_rejection(Thing *t);
-void func_00658520(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void func_006050D0(Thing *t);
 extern u8 D_0023BF7C;
@@ -33,33 +28,6 @@ extern Thing *D_0023C028;
 s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
 void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006D3980(Thing *t);
-
-/* Idle tick with route-node steering: at act[2] 0xFF it takes the node neighbour toward its target; at 1 it plays
-   the animation and hands over to the state-one pattern chooser or to func_00658520. */
-void func_00656D70(Thing *t) {
-    u8 *target = t->target;
-
-    switch (t->act[2]) {
-    case 0xFF:
-        t->unkC9B = Nav_NeighbourToward(target + 0x38, t->pos, t->unkC9A, 0, t->unkB9D, t->rot[1]);
-        t->unkC36 = 0x41;
-    case 0:
-        t->act[2] = 1;
-        t->parts[33] = 0;
-        func_00658760(t, 8, 0, 0.0f, 10.0f);
-        break;
-    case 1:
-        if (tick_actor_animation_tracks_candidate(t, D_0023BF20) > 0) {
-            t->parts[33] |= 1;
-            if (t->act[0] == 1) {
-                select_actor_state_one_pattern_with_health_weighted_rejection(t);
-            } else {
-                func_00658520(t);
-            }
-        }
-        break;
-    }
-}
 
 typedef struct {
     Vec3 pos;

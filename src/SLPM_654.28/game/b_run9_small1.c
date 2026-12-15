@@ -9,10 +9,6 @@ extern Thing *D_0023BE00;
 extern Thing *D_0023BE04;
 extern Thing *D_00386BA0[];
 s16 func_00346C50(const f32 *a, const f32 *b);
-void func_003405D0(f32 *out, const f32 *v, f32 s);
-void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-s32 query_actor_rotated_probe_and_dynamic_two_bit_state_candidate(Thing *t, Vec3 *a, s16 ang, Vec3 *c, Vec3 *b);
-void route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260(Thing *t);
 void func_00678E60(Thing *t, s32 motion, s8 mode);
 void activate_actor_animation_track_banks(Thing *t);
 extern u8 D_0023BF7C;
@@ -94,30 +90,6 @@ s32 func_006511E0(Thing *t) {
         t->kind = kind;
         return 1;
     }
-}
-
-/* Probes ahead of the actor; on a hit it records the target point and turns toward it, otherwise it routes to the
-   category's default state. */
-void func_00668200(Thing *t) {
-    Vec3 c;
-    Vec3 b;
-    Vec3 a;
-
-    t->act[2]++;
-    a.y = 110.0f;
-    a.z = 150.0f;
-    a.x = 0.0f;
-    if (query_actor_rotated_probe_and_dynamic_two_bit_state_candidate(t, &a, t->rot[1], &c, &b) == 1) {
-        func_003405D0(&b.x, &b.x, 20.0f);
-        func_003404F0((f32 *)&FIELD(t, f32, 0xC44), &c.x, &b.x);
-        FIELD(t, s16, 0x9A) = func_00346C50(t->pos, &c.x);
-    } else {
-        route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260(t);
-        return;
-    }
-    func_00678E60(t, 5, 0);
-    activate_actor_animation_track_banks(t);
-    t->unkC37 = 0;
 }
 
 /* Wait tick of a scene-interaction actor: runs its animation and, by the scene slot's interaction status, starts

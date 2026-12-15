@@ -28,15 +28,9 @@ typedef struct {
 typedef struct {
     u16 v[3];
 } List3;
-typedef struct {
-    u16 v[2];
-} List2;
 extern List3 D_0023AE48;
 extern List3 D_0023AE50;
-extern List2 D_0023AE58;
-extern List2 D_0023AE5C;
 s32 choose_random_predicate_admitted_u16_from_ffff_terminated_list_candidate(Thing *t, void *list);
-void request_spatial_actor_sound_bank12(Thing *t, s32 a, s32 b);
 
 typedef struct {
     u8 pad0[2];
@@ -103,16 +97,6 @@ typedef struct {
     s16 arg2;
     s16 arg3;
 } StreamView;
-
-typedef struct {
-    u8 pad0[0xD23];
-    u8 pattern;
-    u8 step;
-} PatternView;
-extern u8 D_006E0730[][6];
-extern u16 D_0070BF30[];
-u16 func_001ADEF0(s32 n);
-u8 Nav_NeighbourToward(u8 *route, f32 *pos, s8 from, s32 a, s8 group, s16 ang);
 
 void select_motion_nine(Thing *t);
 void steer_motion_seven(Thing *t, s32 index);
@@ -275,44 +259,6 @@ s32 script_op_disarm_type33_records(u8 *args) {
     return 0;
 }
 
-/* Script command: arms every type 0x35 slot and actor that belongs to the given owner id with a health and two
-   values; returns 0. */
-s32 script_op_arm_type35_records(s32 *args) {
-    u8 id;
-    s16 hp;
-    s32 b;
-    s32 a;
-    s32 i;
-    Slot60 *s;
-    Thing *t;
-
-    id = args[0];
-    b = args[1];
-    hp = args[2];
-    a = args[3];
-    if (id <= 0 || hp <= 0) {
-        return 0;
-    } else {
-        for (i = 0, s = D_0071A030; i < 0x100; i++, s++) {
-            if (s->owner == id && s->type == 0x35 && s->armed == 0) {
-                s->unk1C = hp;
-                s->armed = 1;
-                s->unk30 = a;
-                s->unk31 = b;
-            }
-        }
-        for (i = 0, t = D_003FFCA0; i < 0x32; i++, t++) {
-            if (t->active != 0 && t->unkC2B == id && t->kind == 0x35 && t->unkBAC[0] == 0) {
-                t->hp = hp;
-                t->unkBAC[0] = 1;
-                FIELD(t, s8, 0xBAD) = a;
-                FIELD(t, s8, 0xBAE) = b;
-            }
-        }
-    }
-    return 0;
-}
-
 /* Keeps the actor hidden until a global flag is set, then places it at its saved position, queues a request and
    moves the demo script on. */
 void wait_global4_then_resolve_target_enqueue(Thing *t) {
@@ -367,43 +313,6 @@ void advance_actor_animation(Thing *t) {
     }
 }
 
-/* Picks the actor's next substate at random from one of two lists and plays a sound. */
-void func_00679510(Thing *t) {
-    List2 a;
-    List2 b;
-    s32 r;
-    s32 d;
-    s32 v;
-
-    if (FIELD(t, u8, 0xB1F) == 0) {
-        a = D_0023AE58;
-        r = choose_random_predicate_admitted_u16_from_ffff_terminated_list_candidate(t, &a);
-    } else {
-        b = D_0023AE5C;
-        r = choose_random_predicate_admitted_u16_from_ffff_terminated_list_candidate(t, &b);
-    }
-    switch (r) {
-    case 0x140:
-        d = 4;
-        v = 0;
-        break;
-    case 0x141:
-        d = 4;
-        v = 1;
-        break;
-    default:
-        t->act[0] = 1;
-        d = 0;
-        v = 0;
-        break;
-    }
-    t->act[1] = d;
-    t->act[3] = v;
-    if (t->parts[74] == 0) {
-        request_spatial_actor_sound_bank12(t, 0xA, 0);
-    }
-}
-
 /* Reads the next script command and its arguments from a byte stream. */
 void func_00665240(StreamView *v) {
     v->op = *v->cursor++;
@@ -432,28 +341,6 @@ void func_00665240(StreamView *v) {
     default:
         return;
     }
-}
-
-/* Picks the actor's next substate from a pattern table (switching to a random pattern at its end), with a random
-   hold time and a route neighbour. */
-void select_actor_state_five_pattern_and_random_route_hold(Thing *t) {
-    PatternView *v = (PatternView *)t;
-
-    t->act[0] = 5;
-    t->act[1] = D_006E0730[v->pattern][v->step];
-    t->act[2] = 0xFF;
-    t->act[3] = 0;
-    if (t->act[1] == 0xFF) {
-        v->pattern = func_001ADEF0(1) & 3;
-        v->step = 0;
-        t->act[1] = D_006E0730[v->pattern][0];
-    }
-    v->step++;
-    if (v->step < 6) {
-        v->step = 0;
-    }
-    FIELD(t, u16, 0xC) = D_0070BF30[func_001ADEF0(1) & 7];
-    t->unkC9B = Nav_NeighbourToward((u8 *)t + 0xC44, t->pos, FIELD(t, s8, 0xC9A), 0, FIELD(t, s8, 0xB9D), t->rot[1]);
 }
 
 void dispatch_class64_script_phases(Thing *t) {
