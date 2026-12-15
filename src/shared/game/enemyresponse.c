@@ -1,4 +1,4 @@
-/* GAME.BIN: the 6EDEC0 actor update and the 6D actor's movement on and between surfaces. */
+/* GAME.BIN: the 6EDEC0 actor update and the 6C and 6D actors' movement on and between surfaces. */
 
 #include "common.h"
 #include "ver.h"
@@ -66,7 +66,7 @@ void tick_actor_6edec0_snapshot_response_primary_dispatch_and_joint_slots_candid
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->unkC36);
 }
 
-/* The 6D actor's movement, surface orientation and landing height. */
+/* Shared movement and surface orientation. The height limits and saved motion belong to 6D. */
 typedef struct {
     u8 pad0[0xC];
     s16 turnTimer;
@@ -426,28 +426,9 @@ static inline f32 move_axis(f32 position, const f32 *delta) {
     return position + *delta;
 }
 
-/* Use the current matrix during action 1/7. Otherwise rotate the motion into the surface frame. */
-#ifdef VERSION_F2
-void func_006AFCB0(Thing *t) {
-#else
-void apply_actor_6d_alignment_scaled_animation_root_to_position_candidate(Thing *t) {
-#endif
-    f32 m[16];
-    f32 q[16];
-    f32 scale[16];
+static inline void apply_root_motion(Thing *t, f32 *m, f32 *scale) {
     SurfaceView *v = (SurfaceView *)t;
-    s32 mode = t->unkBA3;
 
-    if (!mode) {
-        flmatInit(m);
-        func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
-    } else if (t->act[0] == 1 && t->act[1] == 7) {
-        flmatCopy(m, t->mtx);
-    } else if (mode == 1) {
-        surface_rotation(t, m, q);
-    } else if (mode == 2) {
-        surface_rotation(t, m, q);
-    }
     if (!(t->unk54A & 8)) {
         flmatMakeScale(t->scale[0], 1.0f, t->scale[2], scale);
         flmatMul33_2(m, scale);
@@ -460,6 +441,93 @@ void apply_actor_6d_alignment_scaled_animation_root_to_position_candidate(Thing 
     t->pos[0] += v->delta[0];
     t->pos[1] = move_axis(t->pos[1], &v->delta[1]);
     t->pos[2] = move_axis(t->pos[2], &v->delta[2]);
+}
+
+/* Keep the current alignment during the two turns. Mode 3 only uses yaw. */
+void transform_actor_6c_root_motion_by_alignment_and_apply_position_candidate(Thing *t) {
+    f32 m[16];
+    f32 scale[16];
+    f32 q[16];
+    s32 mode = t->unkBA3;
+
+    if (!mode) {
+        flmatInit(m);
+        func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
+    } else if (t->act[0] == 1 && (t->act[1] == 7 || t->act[1] == 6)) {
+        flmatCopy(m, t->mtx);
+    } else if (mode == 1) {
+        surface_rotation(t, m, q);
+    } else if (mode == 2) {
+        surface_rotation(t, m, q);
+    } else {
+        flmatInit(m);
+        func_00340310(0, t->rot[1], 0, m);
+    }
+    apply_root_motion(t, m, scale);
+}
+
+/* Use the current matrix during action 1/7. Otherwise rotate the motion into the surface frame. */
+#ifdef VERSION_F2
+void func_006AFCB0(Thing *t) {
+#else
+void apply_actor_6d_alignment_scaled_animation_root_to_position_candidate(Thing *t) {
+#endif
+    f32 m[16];
+    f32 q[16];
+    f32 scale[16];
+    s32 mode = t->unkBA3;
+
+    if (!mode) {
+        flmatInit(m);
+        func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
+    } else if (t->act[0] == 1 && t->act[1] == 7) {
+        flmatCopy(m, t->mtx);
+    } else if (mode == 1) {
+        surface_rotation(t, m, q);
+    } else if (mode == 2) {
+        surface_rotation(t, m, q);
+    }
+    apply_root_motion(t, m, scale);
+}
+
+static inline void apply_surface_deltas(Thing *t, f32 *m, f32 *w) {
+    SurfaceView *d = (SurfaceView *)t;
+
+    flvecApplyMat33(w, d->local, m);
+    t->pos[0] = t->pos[0] + (w[0] + d->world[0]);
+    t->pos[1] = t->pos[1] + (w[1] + d->world[1]);
+    t->pos[2] = t->pos[2] + (w[2] + d->world[2]);
+    d->local[2] = 0.0f;
+    d->local[1] = 0.0f;
+    d->local[0] = 0.0f;
+    d->world[2] = 0.0f;
+    d->world[1] = 0.0f;
+    d->world[0] = 0.0f;
+    m[12] = t->pos[0];
+    m[13] = t->pos[1];
+    m[14] = t->pos[2];
+}
+
+void build_variant_e_rotation_from_three_unsigned_turn_angles_candidate(s32 rx, s32 ry, s32 rz, f32 *m);
+
+/* Mode 3 uses its own rotation and ignores the surface quaternion. */
+void consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate(Thing *t) {
+    f32 w[3];
+    f32 q[16];
+    f32 *m = t->mtx;
+    SurfaceView *d = (SurfaceView *)t;
+
+    flmatInit(m);
+    if (t->unkBA3 == 3) {
+        build_variant_e_rotation_from_three_unsigned_turn_angles_candidate(t->rot[0], t->rot[1], t->rot[2], m);
+    } else {
+        func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
+        if (t->unkBA3 != 0) {
+            flQuatCnv(d->alignQuat, q);
+            flmatMul33_2(m, q);
+        }
+    }
+    apply_surface_deltas(t, m, w);
 }
 
 /* Apply the local and world deltas once, then update the matrix with the new position. */
@@ -481,19 +549,7 @@ void consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candida
         flQuatCnv(d->alignQuat, q);
         flmatMul33_2(m, q);
     }
-    flvecApplyMat33(w, d->local, m);
-    t->pos[0] = t->pos[0] + (w[0] + d->world[0]);
-    t->pos[1] = t->pos[1] + (w[1] + d->world[1]);
-    t->pos[2] = t->pos[2] + (w[2] + d->world[2]);
-    d->local[2] = 0.0f;
-    d->local[1] = 0.0f;
-    d->local[0] = 0.0f;
-    d->world[2] = 0.0f;
-    d->world[1] = 0.0f;
-    d->world[0] = 0.0f;
-    m[12] = t->pos[0];
-    m[13] = t->pos[1];
-    m[14] = t->pos[2];
+    apply_surface_deltas(t, m, w);
 }
 
 f32 flvecCalcLength(f32 *v);

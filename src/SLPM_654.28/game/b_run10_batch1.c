@@ -34,11 +34,6 @@ extern u8 D_0048BF7D[];
 void publish_actor_pending_interaction_code_candidate(DrawObjFull *o, u8 code);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void Job_Clear(void *j);
-void build_variant_e_rotation_from_three_unsigned_turn_angles_candidate(s32 rx, s32 ry, s32 rz, f32 *m);
-typedef struct {
-    u8 padBA3[0xBA3];
-    u8 mode;
-} ModeView;
 typedef struct {
     u8 padD8[0xD8];
     f32 local[3];
@@ -158,38 +153,6 @@ void close_selected_task_resource_and_clear_actor_session_state_candidate_006C9A
     publish_actor_pending_interaction_code_candidate(&D_00476DD0[D_0048BF7D[0]], 0);
     PlayerFlag_Put(FIELD(j, s32, 0x60), 0, FIELD(j, u8, 0x100));
     Job_Clear(j);
-}
-
-/* The 0x64B0F0 variant with a variant-E rotation builder when 0xBA3 is 3 (no quaternion step in that case). */
-void consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate(Thing *t) {
-    f32 w[3];
-    f32 q[16];
-    f32 *m = t->mtx;
-    DeltaView *d = (DeltaView *)t;
-
-    flmatInit(m);
-    if (((ModeView *)t)->mode == 3) {
-        build_variant_e_rotation_from_three_unsigned_turn_angles_candidate(t->rot[0], t->rot[1], t->rot[2], m);
-    } else {
-        func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
-        if (FIELD(t, u8, 0xBA3) != 0) {
-            flQuatCnv((f32 *)((u8 *)t + 0xD18), q);
-            flmatMul33_2(m, q);
-        }
-    }
-    flvecApplyMat33(w, d->local, m);
-    t->pos[0] = t->pos[0] + (w[0] + d->world[0]);
-    t->pos[1] = t->pos[1] + (w[1] + d->world[1]);
-    t->pos[2] = t->pos[2] + (w[2] + d->world[2]);
-    d->local[2] = 0.0f;
-    d->local[1] = 0.0f;
-    d->local[0] = 0.0f;
-    d->world[2] = 0.0f;
-    d->world[1] = 0.0f;
-    d->world[0] = 0.0f;
-    m[12] = t->pos[0];
-    m[13] = t->pos[1];
-    m[14] = t->pos[2];
 }
 
 /* Rebuilds the actor matrix from its rotation (times the quaternion at 0xD18 when 0xBA3 is set), moves the position

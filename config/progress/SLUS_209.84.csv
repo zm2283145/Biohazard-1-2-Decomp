@@ -4028,7 +4028,7 @@ address,size,name,source
 0x6fb980,64,,
 0x6fb9c0,344,func_00696AA0,src/shared/game/b_glued_bodies4.c
 0x6fbb20,128,func_006A94F0,src/SLPM_656.92/game/c_clone_b_actor_phases.c
-0x6fbba0,608,,
+0x6fbba0,608,fade_actor_6c_then_wait_for_record_relocation_and_restore_health_candidate,src/shared/game/enemytrigger.c
 0x6fbe00,80,,
 0x6fbe50,64,,
 0x6fbe90,276,func_00696F70,src/shared/game/b_run8_batch1.c
@@ -4051,10 +4051,10 @@ address,size,name,source
 0x6fce10,332,select_hit_reaction,src/shared/game/actorsteps.c
 0x6fcf60,172,select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate,src/shared/game/thingmot.c
 0x6fd010,72,ensure_actor_6c_motion_without_blend,src/shared/game/b_actor_state_selectors.c
-0x6fd060,496,,
-0x6fd250,288,,
+0x6fd060,484,transform_actor_6c_root_motion_by_alignment_and_apply_position_candidate,src/shared/game/enemyresponse.c
+0x6fd250,284,consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate,src/shared/game/enemyresponse.c
 0x6fd370,328,trace_actor_6c_pitch_yaw_offset_ray_for_surface_normal_and_point_candidate,src/shared/game/actorsurface.c
-0x6fd4c0,576,,
+0x6fd4c0,576,enter_actor_6c_primary_seven_on_forward_surface_contact_candidate,src/shared/game/enemywall.c
 0x6fd700,1648,,
 0x6fdd70,688,,
 0x6fe020,560,,
