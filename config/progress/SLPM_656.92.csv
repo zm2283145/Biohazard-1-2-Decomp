@@ -9873,7 +9873,7 @@ game,func_0068D5F0,0x6a1f60,504,shared,src/shared/game/b_run13_shared.c,False,Fa
 game,func_0068D7F0,0x6a2160,80,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,func_0068D840,0x6a21b0,192,shared,src/shared/game/b_glued_bodies_flag.c,False,False,True
 game,func_0068D900,0x6a2270,344,shared,src/shared/game/b_run7_batch7.c,False,False,True
-game,f2_func_006A23D0,0x6a23d0,1152,original,,False,False,True
+game,f2_func_006A23D0,0x6a23d0,1152,shared,src/shared/game/b_run13_shared.c,False,False,True
 game,func_0068DF20,0x6a2850,120,version,src/SLPM_656.92/game/f_skip_things.c,True,False,True
 game,func_0068DF90,0x6a28d0,340,skipped,src/shared/game/things.c,True,False,True
 game,func_006A2A30,0x6a2a30,248,version,src/SLPM_656.92/game/f_small10.c,False,False,True

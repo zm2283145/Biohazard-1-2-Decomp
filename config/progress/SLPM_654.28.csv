@@ -9504,7 +9504,7 @@ game,func_0068D5F0,0x68d5f0,504,shared,src/shared/game/b_run13_shared.c,False,Fa
 game,func_0068D7F0,0x68d7f0,80,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,func_0068D840,0x68d840,192,shared,src/shared/game/b_glued_bodies_flag.c,False,False,True
 game,func_0068D900,0x68d900,344,shared,src/shared/game/b_run7_batch7.c,False,False,True
-game,func_0068DA60,0x68da60,1204,original,,False,False,True
+game,func_0068DA60,0x68da60,1204,shared,src/shared/game/b_run13_shared.c,False,False,True
 game,func_0068DF20,0x68df20,100,shared,src/shared/game/things.c,False,False,True
 game,func_0068DF90,0x68df90,348,shared,src/shared/game/things.c,False,False,True
 game,func_0068E0F0,0x68e0f0,272,version,src/SLPM_654.28/game/b_run11_batch7.c,False,False,True

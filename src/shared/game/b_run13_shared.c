@@ -1059,6 +1059,150 @@ void forward_actor_6f18a0_transition_code_one(Thing *t);
 
 void func_0068EBF0(Thing *t, u8 index);
 
+#ifdef VERSION_F2
+#define func_0068DA60 f2_func_006A23D0
+#define D_00239D4C D_249198
+#define D_006FB8E0 D_0073C9C0
+#endif
+
+typedef struct {
+    s16 x, z;
+} EffectOffset;
+
+extern EffectOffset D_006FB8E0[];
+extern f32 D_00239D4C; /* 0.8f in both games */
+void dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(Thing *t, s32 kind);
+void func_005457D0(s32 kind, s32 flag);
+void unregister_matching_auxiliary_collision(s8 kind);
+void spawn_surface81_effect_at_query_height_with_optional_scale_candidate(f32 *pos, f32 *scale, s32 kind);
+s32 pulse_and_reset_actor_c39_counter_after_clock_scaled_threshold_candidate(Thing *t);
+
+/* Action 4 plays the two death motions. The second moves the enemy to its final position
+   and places pairs of effects around it between frames 160 and 340. */
+void func_0068DA60(Thing *t) {
+    f32 pos[3];
+    f32 scale[3];
+    u8 finished;
+    s32 sound;
+    s32 effect;
+
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x201;
+    D_0023BF88 = FIELD(t, DrawObjFull *, 0x11C);
+    switch (t->act[2]) {
+    case 0:
+        dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(t, t->kind);
+        Player_CountHit(D_0023BF88);
+        /* fall through */
+    case 0xFF:
+        if (t->act[2] == 0xFF) {
+            t->unkC36 = 0x46;
+        }
+        t->act[2] = 1;
+        t->act[3] = 0;
+        t->unkC39 = 0;
+#ifdef VERSION_F2
+        t->rot[1] = -0x8000;
+#endif
+        t->hp = -1;
+        D_0071A04C[t->set].hp = -1;
+        *(s16 *)t->unkC = 90 / D_0023BF7C;
+        t->unkC38 = func_001ADEF0(1) & 7;
+        t->unk12 = 1;
+#ifndef VERSION_F2
+        /* File 1 writes the set health again after the random choice. */
+        D_0071A04C[t->set].hp = -1;
+#endif
+        func_0068DF20(t, 13, 0, 0, 0.0f);
+        clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+        break;
+    case 1:
+        finished = 0;
+        if (--*(s16 *)t->unkC <= 0) {
+            finished = 1;
+        }
+        if (tick_actor_animation_tracks_candidate(t, D_00239D4C)) {
+            finished = 1;
+        }
+        if (finished) {
+            t->act[2]++;
+            func_0068DF20(t, 14, 10, 0, 0.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+#ifndef VERSION_F2
+            func_005457D0(0x13, 0);
+#endif
+            unregister_matching_auxiliary_collision(0);
+            t->act[3] = 1;
+            *(s16 *)t->unkC = 1;
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, D_00239D4C);
+        if (!(t->layers[0].unk0 < 334.0f)) {
+            t->act[2]++;
+            t->unk54A |= 7;
+        }
+        break;
+    case 3:
+        t->unk54A |= 7;
+        if (tick_actor_animation_tracks_candidate(t, D_00239D4C)) {
+            t->act[2] = 99;
+            t->visible = 0;
+#ifndef VERSION_F2
+            func_005457D0(0x13, 1);
+#endif
+            unregister_matching_auxiliary_collision(0);
+        }
+        break;
+    default:
+        t->unk54A |= 7;
+        break;
+    }
+    /* The timer at 0xC switches from the motion timeout to the delay before moving. */
+    switch (t->act[3]) {
+    case 0:
+        break;
+    case 1:
+        if (--*(s16 *)t->unkC < 0) {
+            t->act[3]++;
+            t->unk54A |= 7;
+            t->pos[0] = 5800.0f;
+            t->pos[1] = -950.0f;
+            t->pos[2] = 4525.0f;
+            *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
+        }
+        break;
+    default:
+        t->unk54A |= 7;
+        break;
+    }
+    if (D_006FBA74[14].frame == (u16)t->layers[0].frame) {
+        if (!(t->layers[0].unk0 < 160.0f) && t->layers[0].unk0 <= 340.0f && --t->unk12 <= 0) {
+            sound = 0;
+            t->unk12 = (func_001ADEF0(1) & 7) + 10;
+            scale[0] = 2.0f;
+            scale[1] = 2.0f;
+            scale[2] = 2.0f;
+            t->unkC38 &= 7;
+            effect = t->unkC38;
+            pos[0] = t->pos[0] + D_006FB8E0[effect].x;
+            pos[1] = 100.0f + t->pos[1];
+            pos[2] = t->pos[2] + D_006FB8E0[effect].z;
+            spawn_surface81_effect_at_query_height_with_optional_scale_candidate(pos, scale, 1);
+            spawn_surface81_effect_at_query_height_with_optional_scale_candidate(pos, scale, 4);
+            sound += func_001ADEF0(1) & 1;
+            request_spatial_actor_sound_bank12(t, sound, 0);
+            t->unkC38++;
+            if (t->unkC38 >= 7) {
+                t->unkC38 = func_001ADEF0(1) & 7;
+            }
+        }
+        if (pulse_and_reset_actor_c39_counter_after_clock_scaled_threshold_candidate(t)) {
+            t->unkC36 = 0x59;
+        }
+    }
+}
+
 /* Advance the current action and its sound delay, then pose the eight pairs of joints. */
 void func_0068C2A0(Thing *t) {
     WaitView *v = (WaitView *)t;
