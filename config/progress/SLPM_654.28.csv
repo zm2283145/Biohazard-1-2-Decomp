@@ -9565,7 +9565,7 @@ game,tick_actor_parity_primary_dispatch,0x691a70,168,shared,src/shared/game/b_ru
 game,initialize_actor_parity_idle_motion64,0x691b20,244,shared,src/shared/game/b_run7_batch2.c,False,False,True
 game,dispatch_idle_wander_secondary,0x691c20,28,shared,src/shared/game/b_phase_dispatchers2.c,False,False,True
 game,func_00691C40,0x691c40,324,shared,src/shared/game/b_phase_bodies3.c,False,False,True
-game,func_00691D90,0x691d90,540,original,,False,False,True
+game,func_00691D90,0x691d90,540,shared,src/shared/game/enemyturn.c,False,False,True
 game,blend_motion_when_requested_differs_but_write_current_id_to520_candidate,0x691fb0,80,shared,src/shared/game/thingmot.c,False,False,True
 game,dispatch_motion66_audio_with_520_duplicate_marker_candidate,0x692000,124,shared,src/shared/game/b_run7_batch8.c,False,False,True
 game,dispatch_6c45d0_eight_command_states_and_common_post_steps_candidate,0x692080,228,version,src/SLPM_654.28/game/b_command_dispatchers.c,False,False,True
@@ -9711,7 +9711,7 @@ game,advance_actor_6d_surface_transition_motion_and_restore_substate_candidate,0
 game,interpolate_actor_6d_to_cached_pose,0x69dd00,380,shared,src/shared/game/b_run7_batch5.c,False,False,True
 game,dispatch_actor_6d_primary_two,0x69de80,32,shared,src/shared/game/b_phase_dispatchers.c,False,False,True
 game,func_0069DEA0,0x69dea0,308,shared,src/shared/game/b_run7_batch3.c,False,False,True
-game,advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate,0x69dfe0,452,original,,False,False,True
+game,advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate,0x69dfe0,452,shared,src/shared/game/enemyresponse.c,False,False,True
 game,advance_actor_6d_descriptor_eleven,0x69e1b0,308,shared,src/shared/game/b_run7_batch3.c,False,False,True
 game,advance_actor_6d_descriptor_twelve,0x69e2f0,228,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,dispatch_actor_6d_primary_three,0x69e3e0,72,version,src/SLPM_654.28/game/b_glued_dispatchers3.c,False,False,True
@@ -10009,7 +10009,7 @@ game,tick_actor_6ed9c0_scenario_work,0x6baa90,124,version,src/SLPM_654.28/game/b
 game,tick_actor_6ed9c0_auxiliary_sequence,0x6bab10,56,version,src/SLPM_654.28/game/b_run7_batch8.c,False,False,True
 game,tick_actor_scenario_1c_repeated_numeric,0x6bab50,276,version,src/SLPM_654.28/game/b_run7_batch7.c,False,False,True
 game,dispatch_actor_6edec0_motion_timed_sounds_and_collision_events_candidate,0x6bac70,352,version,src/SLPM_654.28/game/b_run10_batch2.c,False,False,True
-game,tick_actor_6edec0_snapshot_response_primary_dispatch_and_joint_slots_candidate,0x6badd0,360,original,,False,False,True
+game,tick_actor_6edec0_snapshot_response_primary_dispatch_and_joint_slots_candidate,0x6badd0,360,shared,src/shared/game/enemyresponse.c,False,False,True
 game,func_006BAF40,0x6baf40,464,shared,src/shared/game/b_run13_shared.c,False,False,True
 game,tick_actor_6edec0_primary_one_tracking,0x6bb110,104,version,src/SLPM_654.28/game/b_small3.c,False,False,True
 game,tick_actor_6edec0_primary_one_secondary,0x6bb180,52,shared,src/shared/game/b_phase_dispatchers2.c,False,False,True

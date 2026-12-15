@@ -3954,7 +3954,7 @@ address,size,name,source
 0x6f7500,256,,
 0x6f7600,32,,
 0x6f7620,332,func_00691C40,src/shared/game/b_phase_bodies3.c
-0x6f7770,560,,
+0x6f7770,552,func_00691D90,src/shared/game/enemyturn.c
 0x6f79a0,80,,
 0x6f79f0,128,,
 0x6f7a70,240,,
@@ -4056,7 +4056,7 @@ address,size,name,source
 0x700260,640,,
 0x7004e0,380,interpolate_actor_6d_to_cached_pose,src/shared/game/b_run7_batch5.c
 0x700660,352,,
-0x7007c0,464,,
+0x7007c0,460,advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate,src/shared/game/enemyresponse.c
 0x700990,320,,
 0x700ad0,232,advance_actor_6d_descriptor_twelve,src/shared/game/b_actor_phases.c
 0x700bc0,96,,
