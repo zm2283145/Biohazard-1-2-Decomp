@@ -757,3 +757,146 @@ void choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(Thin
     init_action_wait_timers(t);
     t->unkC36 = 7;
 }
+
+extern f32 D_00239E30;
+extern f32 D_00239E18;
+
+void func_006050D0(DrawObjFull *o);
+void func_00340560(f32 *out, const f32 *a, const f32 *b);
+void build_direction_pair_quaternion_from_normalized_sum_candidate(f32 *a, f32 *b, f32 *q);
+f32 flArcSin(f32 x);
+
+static inline void start_surface_turn(Thing *t, s32 step) {
+    SurfaceView *v = (SurfaceView *)t;
+
+    t->unkBE8[0] = t->act[0];
+    t->unkBE8[1] = t->act[1];
+    v->savedMotion = t->unk520;
+    t->act[3] = t->act[1];
+    t->act[1] = 7;
+    t->act[2] = step;
+}
+
+/* Follow the surface around a corner, or return to the last supported position. */
+void resolve_actor_6d_projected_surface_edges_and_alignment_modes_candidate(Thing *t) {
+    SurfaceView *v = (SurfaceView *)t;
+    s32 kind;
+    Vec3 hit;
+    Vec3 normal;
+    Vec3 end;
+    Vec3 innerEnd;
+    Vec3 start;
+    Vec3 innerStart;
+    Vec3 step;
+    Vec3 origin = {0};
+    f32 matrix[16];
+    f32 q[4];
+    f32 length;
+    f32 radius = 131.0f;
+    f32 inset = 20.0f;
+    s16 angle;
+    u8 side;
+
+#ifdef VERSION_F2
+    if (t->unk4) {
+#else
+    if (t->unkC39) {
+#endif
+        return;
+    }
+    length = flvecCalcLength(v->delta);
+    if (length <= 0.0f) {
+        return;
+    }
+    end = *(Vec3 *)v->delta;
+    func_003405D0(&step.x, &end.x, 130.0f / length);
+    end.x += step.x + (t->pos[0] + v->refVec[0]);
+    end.y += step.y + (t->pos[1] + v->refVec[1]);
+    end.z += step.z + (t->pos[2] + v->refVec[2]);
+    if (end.y < v->surfaceOfs && !(t->pos[1] - end.y <= 125.0f)) {
+        start_surface_turn(t, 2);
+        t->rot[1] = func_00346C50(&origin.x, v->refVec);
+        t->pos[1] = v->surfaceOfs + radius;
+        consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90(t);
+        t->unkC36 = 7;
+        return;
+    }
+    if (!(end.y <= v->upperHeight) && !(end.y - t->pos[1] <= 125.0f)) {
+        start_surface_turn(t, 3);
+        t->rot[1] = func_00346C50(v->refVec, &origin.x);
+        t->pos[1] = v->upperHeight - radius;
+        consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90(t);
+        t->unkC36 = 7;
+        return;
+    }
+    innerEnd.x = end.x - v->refVec[0] * inset;
+    innerEnd.y = end.y - v->refVec[1] * inset;
+    innerEnd.z = end.z - v->refVec[2] * inset;
+    func_003404F0(&start.x, t->prevPos, v->refVec);
+    innerStart.x = start.x - v->refVec[0] * inset;
+    innerStart.y = start.y - v->refVec[1] * inset;
+    innerStart.z = start.z - v->refVec[2] * inset;
+
+    /* Trace the front edge, then across the surface and back along its inner edge. */
+    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+            &start.x, &end.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        angle = compute_actor_6d_target_heading(t, &hit.x) - t->rot[1];
+        if ((kind & 1) && (kind & 0x100000) && angle > -0x1000 && angle < 0x1000) {
+            start_surface_turn(t, 0);
+            side = 2;
+            goto align;
+        }
+    }
+    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+            &end.x, &innerEnd.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        angle = compute_actor_6d_target_heading(t, &hit.x) - t->rot[1];
+        if ((kind & 1) && (kind & 0x100000) && angle > -0x1000 && angle < 0x1000) {
+            side = 1;
+            goto align;
+        }
+    }
+    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+            &innerEnd.x, &innerStart.x, &hit.x, &normal.x, -1, 0, &kind)) {
+        angle = compute_actor_6d_target_heading(t, &hit.x) - t->rot[1];
+        if ((kind & 1) && (kind & 0x100000) && angle > -0x1000 && angle < 0x1000) {
+            start_surface_turn(t, 1);
+            side = 3;
+            goto align;
+        }
+    }
+    *(Vec3 *)t->pos = *(Vec3 *)t->prevPos;
+    func_006050D0((DrawObjFull *)t);
+    snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0(t);
+    save_actor_6d_state_and_initialize_requested_action_candidate(t, 1, 3);
+    return;
+
+align:
+    if (side == 1) {
+        func_00340560(&v->contact.x, &hit.x, &step.x);
+        *(Vec3 *)v->refVec = normal;
+        build_up_alignment_quaternion_for_one_or_two_modes_candidate(v->alignQuat, v->refVec, (s8)t->unkBA3);
+        return;
+    }
+    if (side == 2) {
+        t->rot[1] = func_00346C50(&normal.x, &origin.x);
+        t->pos[0] = hit.x + normal.x * radius;
+        t->pos[1] = hit.y + normal.y * radius;
+        t->pos[2] = hit.z + normal.z * radius;
+    } else if (side == 3) {
+        t->rot[1] = func_00346C50(&origin.x, &normal.x);
+        t->pos[0] = hit.x - (innerEnd.x - end.x) - normal.x * radius;
+        t->pos[1] = hit.y - (innerEnd.y - end.y) - normal.y * radius;
+        t->pos[2] = hit.z - (innerEnd.z - end.z) - normal.z * radius;
+    }
+    consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90(t);
+    build_direction_pair_quaternion_from_normalized_sum_candidate(v->refVec, &normal.x, q);
+    flQuatCnv(q, matrix);
+    if (matrix[8] == 1.0f) {
+        matrix[8] = D_00239E30;
+    }
+    angle = (s16)(0.5f + 65536.0f * flArcSin(matrix[8]) / D_00239E18);
+    t->rot[1] += (s16)(angle & 0xFFFF);
+    v->contact = hit;
+    *(Vec3 *)v->refVec = normal;
+    t->unkC36 = 7;
+}

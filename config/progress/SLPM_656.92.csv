@@ -10058,7 +10058,7 @@ game,select_actor_6d_unclassified_response_state_with_health_fallback_candidate,
 game,func_006AFCB0,0x6afcb0,440,shared,src/shared/game/enemyresponse.c,False,False,True
 game,consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90,0x6afe70,252,shared,src/shared/game/enemyresponse.c,False,False,True
 game,try_actor_6d_forward_surface_alignment_transition_candidate,0x6aff70,640,shared,src/shared/game/enemyresponse.c,False,False,True
-game,resolve_actor_6d_projected_surface_edges_and_alignment_modes_candidate,0x6b01f0,1868,original,,False,False,True
+game,resolve_actor_6d_projected_surface_edges_and_alignment_modes_candidate,0x6b01f0,1868,shared,src/shared/game/enemyresponse.c,False,False,True
 game,steer_actor_6d_away_from_projected_alignment_surface_candidate,0x6b0940,728,shared,src/shared/game/enemyresponse.c,False,False,True
 game,func_006B0C20,0x6b0c20,628,original,,False,False,True
 game,snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0,0x6b0ea0,220,version,src/SLPM_656.92/game/i_twins2.c,False,False,True

@@ -3940,7 +3940,7 @@ address,size,name,source
 0x6cfbb0,300,advance_actor_6cf0c0_target_locomotion_and_limited_yaw_candidate,src/SLPM_654.28/game/b_small4.c
 0x6cfce0,272,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,src/SLPM_654.28/game/b_small4.c
 0x6cfdf0,544,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,src/shared/game/enemyresponse.c
-0x6d0010,784,,
+0x6d0010,784,advance_actor_6d_surface_transition_motion_and_restore_substate_candidate,src/shared/game/enemyresponse.c
 0x6d0320,380,interpolate_actor_6d_to_cached_pose,src/shared/game/b_run7_batch5.c
 0x6d04a0,352,,
 0x6d0600,460,advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate,src/shared/game/enemyresponse.c
@@ -3965,12 +3965,12 @@ address,size,name,source
 0x6d1ff0,144,select_actor_6d_classified_response_state_from_alignment_and_health_candidate,src/shared/game/thingmot.c
 0x6d2080,160,select_actor_6d_unclassified_response_state_with_health_fallback_candidate,src/shared/game/thingmot.c
 0x6d2120,440,apply_actor_6d_alignment_scaled_animation_root_to_position_candidate,src/shared/game/enemyresponse.c
-0x6d22e0,256,,
-0x6d23e0,640,,
+0x6d22e0,244,consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90,src/shared/game/enemyresponse.c
+0x6d23e0,640,try_actor_6d_forward_surface_alignment_transition_candidate,src/shared/game/enemyresponse.c
 0x6d2660,1872,,
 0x6d2db0,728,steer_actor_6d_away_from_projected_alignment_surface_candidate,src/shared/game/enemyresponse.c
 0x6d3090,640,,
-0x6d3310,208,,
+0x6d3310,204,snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0,src/SLPM_654.28/game/b_run10_batch1.c
 0x6d33e0,864,,
 0x6d3740,268,test_forward_trace_clear,src/SLPM_654.28/game/b_run13_batch1.c
 0x6d3850,304,select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate,src/shared/game/thingmot.c
