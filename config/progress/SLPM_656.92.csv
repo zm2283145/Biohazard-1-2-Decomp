@@ -7692,9 +7692,9 @@ game,func_005DFD50,0x5dfd50,1916,original,,False,False,True
 game,func_005E04D0,0x5e04d0,208,version,src/SLPM_656.92/game/d_small4.c,False,False,True
 game,func_005E05A0,0x5e05a0,2684,version,src/SLPM_656.92/game/n_dispatch1.c,False,False,True
 game,update_actor_frame,0x5e1020,352,version,src/SLPM_656.92/game/d_more1.c,False,False,True
-game,initialize_actor_60bd20,0x5e1180,452,original,,False,False,True
+game,initialize_actor_60bd20,0x5e1180,452,shared,src/shared/game/enemyflight.c,False,False,True
 game,dispatch_actor_60bd20_primary_one_target,0x5e1350,144,shared,src/shared/game/a_more5.c,False,False,True
-game,tick_actor_60bd20_secondary_zero_ballistic_entry_and_health_reset_candidate,0x5e13e0,612,original,,False,False,True
+game,tick_actor_60bd20_secondary_zero_ballistic_entry_and_health_reset_candidate,0x5e13e0,612,shared,src/shared/game/enemyflight.c,False,False,True
 game,tick_actor_60bd20_secondary_one_motion0,0x5e1650,196,shared,src/shared/game/a_more5.c,False,False,True
 game,tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate,0x5e1720,264,shared,src/shared/game/a_more6.c,False,False,True
 game,tick_roam,0x5e1830,280,shared,src/shared/game/a_more20.c,False,False,True
@@ -7705,8 +7705,8 @@ game,func_005DB710,0x5e1c50,196,shared,src/shared/game/a_more5.c,False,False,Tru
 game,func_005E1D20,0x5e1d20,416,version,src/SLPM_656.92/game/c_l_a_more12.c,False,False,True
 game,func_005DCA20,0x5e1ec0,88,shared,src/shared/game/a_more5.c,False,False,True
 game,func_005DB9E0,0x5e1f20,1024,original,,False,False,True
-game,tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate,0x5e2320,1204,original,,False,False,True
-game,tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate,0x5e27e0,724,original,,False,False,True
+game,tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate,0x5e2320,1204,shared,src/shared/game/enemyflight.c,False,False,True
+game,tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate,0x5e27e0,724,shared,src/shared/game/enemyflight.c,False,False,True
 game,dispatch_actor_60bd20_primary_three,0x5e2ac0,128,shared,src/shared/game/a_more5.c,False,False,True
 game,tick_actor_60bd20_primary_three,0x5e2b40,128,shared,src/shared/game/a_more5.c,False,False,True
 game,tick_actor_60bd20_primary_three_recoil,0x5e2bc0,196,shared,src/shared/game/a_more5.c,False,False,True
@@ -7733,7 +7733,7 @@ game,switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate,0x5e3
 game,update_swinging_turn,0x5e4060,264,version,src/SLPM_656.92/game/d_more1.c,True,False,True
 game,derive_actor_60bd20_symmetric_ballistic_duration_and_vertical_step_candidate,0x5e4170,172,shared,src/shared/game/thingmot.c,False,False,True
 game,initialize_variant_f_vertical_flight_count_from_height_candidate_005DDCD0,0x5e4220,164,shared,src/shared/game/thingmot.c,False,False,True
-game,select_nearest_free_target_model_attachment_slot_candidate,0x5e42d0,632,original,,False,False,True
+game,select_nearest_free_target_model_attachment_slot_candidate,0x5e42d0,632,shared,src/shared/game/enemyflight.c,False,False,True
 game,func_005DDFB0,0x5e4550,916,original,,False,False,True
 game,func_005E48F0,0x5e48f0,108,version,src/SLPM_656.92/game/d_more1.c,False,False,True
 game,test_any_type1e_primary_five_record_in_fifty_slot_actor_pool_candidate,0x5e4960,100,shared,src/shared/game/a_more4.c,False,False,True

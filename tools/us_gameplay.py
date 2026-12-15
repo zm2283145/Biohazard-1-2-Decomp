@@ -51,6 +51,9 @@ def regional_flags(source):
     # beside the 6D actor's other constants.
     if source == "src/shared/game/enemyresponse.c":
         return " -DD_00239E14=enemy6d_min_drop -DD_00239D7C=enemy6d_turn_step"
+    # The 60BD20 actor has its own minimum drop and full turn on regional discs.
+    if source == "src/shared/game/enemyflight.c":
+        return " -DD_00239E14=flight_min_drop -DD_00239E18=flight_full_turn"
     return ""
 
 
@@ -281,6 +284,28 @@ def address_shape(text):
     return bytes(out)
 
 
+def flight_tables(game, jp, load, text_size, unique):
+    """Locate the ten attachment slots and the separate group of flight vectors."""
+    slots, vectors = ((0x6DAC10, 0x6DAD50) if game == "f1" else (0x71CA50, 0x71CB90))
+    slot_symbol = "D_006DAC10" if game == "f1" else "D_0071CA50"
+    # Entry and retry use identical velocities. Only the entire group distinguishes them.
+    for start, size, names in (
+        (slots, 10 * 16, [(slot_symbol, 0)]),
+        (vectors, 0x80, [("D_006DAD50", 0), ("D_006DADA0", 0x50),
+                         ("D_006DADB0", 0x60), ("D_006DADC0", 0x70)]),
+    ):
+        offset = start - load
+        if not 64 + text_size <= offset <= len(jp) - size:
+            continue
+        block = jp[offset:offset + size]
+        if jp.count(block) != 1:
+            continue
+        address = unique(block)
+        if address is not None and address % 8 == 0:
+            for symbol, delta in names:
+                yield symbol, address + delta
+
+
 def drop_constants(literal, unique):
     """Locate the 6D enemy's three floats together, including alignment padding."""
     names = ("D_00239E58", "D_00239D7C", "D_00239E14")
@@ -466,6 +491,7 @@ def retail_evidence(game, overlay, load, size, uses):
                 yield name, addr
 
     yield from drop_constants(literal, unique)
+    yield from flight_tables(game, jp, jload, jsize, unique)
 
     # The route motion IDs and two adjacent enemy action tables move out of
     # the main executable's small-data area into the regional gameplay overlay.

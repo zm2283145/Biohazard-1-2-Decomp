@@ -93,10 +93,6 @@ extern u8 D_0071A000[][0x60];
 extern s32 D_0023AC98[];
 extern s32 D_0023AC9C[];
 extern Vec4f *D_0023ACA0[];
-extern s32 D_0023AC38[];
-extern s32 D_0023AC3C[];
-extern u8 D_386310[];
-extern Vec4f *D_0023AC40[];
 extern s32 D_0023AB50[];
 extern s32 D_0023AB58[];
 extern Vec4f **D_006F4CA4[];
@@ -106,15 +102,11 @@ void clear_actor_upper_body_turn_interpolation_offsets_candidate(DrawObjFull *o)
 void clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(DrawObjFull *o);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(DrawObjFull *o, s32 a);
-void configure_all_animation_tracks_from_category_motion_descriptor_candidate(DrawObjFull *o, s16 motion, f32 start, f32 blend);
-void func_005DD730(DrawObjFull *o);
-void func_006050D0(DrawObjFull *o);
 void func_340310(s16 x, s16 y, s16 z, f32 *m);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 void initialize_actor_primary_four_motion_or_current_action_variant_candidate(DrawObjFull *o);
 void *memset(void *p, s32 c, u32 n);
 s32 probe_along_yaw_offset_solid(DrawObjFull *o, f32 *normalOut, f32 *hitOut, s16 yawOffset, f32 reach);
-f32 read_category_resource_float_at_bba_index(DrawObjFull *o);
 void reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate(DrawObjFull *o, f32 *v);
 void request_actor_5fa_motion_if_different_with_primary_dependent_blend_candidate(DrawObjFull *o, s32 motion);
 void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(DrawObjFull *t, s32 motion, f32 start);
@@ -217,57 +209,6 @@ void initialize_actor_6055e0(DrawObjFull *o) {
     }
     v->unkC36 = 1;
     initialize_actor_primary_four_motion_or_current_action_variant_candidate(o);
-}
-
-/* Sets up a 0x60BD20-family actor: builds its rotation matrix, resets its shadow, draw, collision and look state, takes its scale from its category and starts it in its saved state or the idle state. */
-void initialize_actor_60bd20(DrawObjFull *o) {
-    SetupView *v = (SetupView *)o;
-    f32 scale;
-
-    func_340310(o->unk90, o->unk92, o->unk94, (f32 *)o->unk50);
-    o->visible = 1;
-    v->unk553 = 1;
-    o->unkF0 = 1.0f;
-    o->unkC80[0] = 0;
-    o->unk520 = -1;
-    o->unk1A8 = D_0023AC38[0];
-    o->unk1D8 = D_0023AC3C[0];
-    v->unkC70 = *D_0023AC40[0];
-    *(Vec4f *)&o->unk1AC = v->unkC70;
-    *(Vec4f *)&o->unk1BC = *(Vec4f *)&o->unk1AC;
-    v->flags |= 0x201;
-    o->unk190 = 0x20FFFF;
-    *(s32 *)o->unk194 = 0;
-    v->unk551 = 3;
-    v->unk552 = 0xB;
-    v->unkCE8 = 0;
-    v->unkCFC = 0;
-    memset(v->look, 0, 4);
-    memset(&o->unkC, 0, 8);
-    ((u8 *)o)[0xD0C] = 0;
-    ((u8 *)o)[0xD0D] = 0;
-    D_386310[o->unkB98] = 0xFF;
-    scale = read_category_resource_float_at_bba_index(o);
-    o->unkB4[2] = scale;
-    o->unkB4[1] = scale;
-    o->unkB4[0] = scale;
-    ((u8 *)o)[0xC27] = 0;
-    if (v->unkC2B != 0) {
-        o->act[0] = 1;
-        o->act[1] = 1;
-        v->unkC2B = 1;
-    } else {
-        o->act[0] = 5;
-        o->act[1] = 0;
-        v->unkC2B = 0;
-        o->visible = 0;
-    }
-    configure_all_animation_tracks_from_category_motion_descriptor_candidate(o, 0, 0.0f, 0.0f);
-    o->act[2] = 0;
-    o->act[3] = 0;
-    func_006050D0(o);
-    func_005DD730(o);
-    v->unkC36 = 1;
 }
 
 /* Sets up a 0x5FA-family actor: builds its rotation matrix, resets its shadow, draw, collision and look state, and starts it in its hurt state or its idle state, placed 300 above the floor and moved onto a solid wall when one is within reach. */

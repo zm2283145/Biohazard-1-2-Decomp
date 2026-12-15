@@ -1781,7 +1781,7 @@ address,size,name,source
 0x631c50,352,,
 0x631db0,464,,
 0x631f80,144,dispatch_actor_60bd20_primary_one_target,src/shared/game/a_more5.c
-0x632010,624,,
+0x632010,616,tick_actor_60bd20_secondary_zero_ballistic_entry_and_health_reset_candidate,src/shared/game/enemyflight.c
 0x632280,196,tick_actor_60bd20_secondary_one_motion0,src/shared/game/a_more5.c
 0x632350,264,tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate,src/shared/game/a_more6.c
 0x632460,288,tick_roam,src/shared/game/a_more20.c
@@ -1793,7 +1793,7 @@ address,size,name,source
 0x632b10,96,,
 0x632b70,1040,,
 0x632f80,1216,,
-0x633440,736,,
+0x633440,728,tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate,src/shared/game/enemyflight.c
 0x633720,128,,
 0x6337a0,128,tick_actor_60bd20_primary_three,src/shared/game/a_more5.c
 0x633820,196,tick_actor_60bd20_primary_three_recoil,src/shared/game/a_more5.c
@@ -1819,8 +1819,8 @@ address,size,name,source
 0x634c70,156,switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate,src/SLPM_656.92/game/c_thingmot_b.c
 0x634d10,272,update_swinging_turn,src/SLPM_656.92/game/d_more1.c
 0x634e20,176,derive_actor_60bd20_symmetric_ballistic_duration_and_vertical_step_candidate,src/shared/game/thingmot.c
-0x634ed0,176,,
-0x634f80,640,,
+0x634ed0,168,initialize_variant_f_vertical_flight_count_from_height_candidate_005DDCD0,src/shared/game/thingmot.c
+0x634f80,636,select_nearest_free_target_model_attachment_slot_candidate,src/shared/game/enemyflight.c
 0x635200,944,,
 0x6355b0,112,,
 0x635620,100,test_any_type1e_primary_five_record_in_fifty_slot_actor_pool_candidate,src/shared/game/a_more4.c

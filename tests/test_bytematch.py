@@ -151,6 +151,27 @@ class ReportTests(unittest.TestCase):
         del values["D_00239E14"]
         self.assertEqual(check(block), {})
 
+    def test_flight_tables(self):
+        slots = bytes(range(160))
+        vectors = bytes(range(128, 256))
+        for game, start, name in (("f1", 0x6DAC10, "D_006DAC10"), ("f2", 0x71CA50, "D_0071CA50")):
+            jp = bytes(128) + slots + bytes(160) + vectors
+
+            def locate(data, source=jp):
+                def unique(pattern):
+                    pos = data.find(pattern)
+                    return 0x1000 + pos if pos >= 0 and pos == data.rfind(pattern) else None
+
+                return dict(us_gameplay.flight_tables(game, source, start - 128, 64, unique))
+
+            self.assertEqual(locate(vectors + slots), {
+                name: 0x1080, "D_006DAD50": 0x1000, "D_006DADA0": 0x1050,
+                "D_006DADB0": 0x1060, "D_006DADC0": 0x1070})
+            self.assertEqual(locate(slots + vectors * 2), {name: 0x1000})
+            self.assertEqual(locate(slots + vectors, jp + vectors), {name: 0x1000})
+            for invalid in (slots[:-1], vectors[:-1], b"x" + slots + vectors):
+                self.assertEqual(locate(invalid), {})
+
     def test_regional_gameplay_donors(self):
         row = dict(source="src/shared/game/players.c", status="shared", draft="False")
         self.assertTrue(us_gameplay.verified_source(row))
