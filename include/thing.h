@@ -122,7 +122,14 @@ typedef struct Thing {
     u8 pad555[0xAA8 - 0x555];
 #endif
     f32 unkAA8; /* 0xAA8: gravity */
-    u8 padAAC[0xAEC - 0xAAC];
+    u8 padAAC[0xAB8 - 0xAAC];
+    u8 interactionActive; /* 0xAB8 */
+    u8 interactionKind; /* 0xAB9 */
+    u8 padABA;
+    u8 interactionModel; /* 0xABB */
+    Vec3 interactionPos; /* 0xABC */
+    s32 interactionYaw; /* 0xAC8 */
+    u8 padACC[0xAEC - 0xACC];
     u8 unkAEC[4]; /* 0xAEC */
     u8 padAF0[0xB1D - 0xAF0];
 /* File 2 lays out the rest of a thing differently (offsets in the comments are File 1's). Its member offsets were measured from

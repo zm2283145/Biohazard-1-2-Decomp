@@ -9068,7 +9068,7 @@ game,dispatch_roster_paired_bank,0x66ca80,128,version,src/SLPM_654.28/game/b_run
 game,initialize_roster_paired_wait_timer,0x66cb00,44,version,src/SLPM_654.28/game/b_paired_banks.c,False,False,True
 game,func_0066CB30,0x66cb30,304,version,src/SLPM_654.28/game/b_run7_batch2.c,False,False,True
 game,func_0066CC60,0x66cc60,332,shared,src/shared/game/b_run8_batch1.c,False,False,True
-game,func_0066CDB0,0x66cdb0,496,original,,False,False,True
+game,func_0066CDB0,0x66cdb0,496,shared,src/shared/game/b_run8_batch1.c,False,False,True
 game,finish_roster_paired_transition,0x66cfa0,132,version,src/SLPM_654.28/game/b_run7_batch8.c,False,False,True
 game,step_back_four_units_then_finish,0x66d030,252,version,src/SLPM_654.28/game/b_actor_waits.c,False,False,True
 game,dispatch_motion_6d_half_turn_exit,0x66d130,32,version,src/SLPM_654.28/game/b_phase_dispatchers.c,False,False,True
@@ -9124,7 +9124,7 @@ game,dispatch_primary_five_secondary_state,0x66f600,72,shared,src/shared/game/en
 game,func_0066F650,0x66f650,8,version,src/SLPM_654.28/game/b_stubs.c,False,False,True
 game,choose_initial_motion,0x66f660,360,shared,src/shared/game/b_run6_recovery.c,False,False,True
 game,func_0066F7D0,0x66f7d0,480,shared,src/shared/game/enemytrigger.c,False,False,True
-game,func_0066F9B0,0x66f9b0,720,original,,False,False,True
+game,func_0066F9B0,0x66f9b0,720,shared,src/shared/game/enemytrigger.c,False,False,True
 game,hold_motion_33_until_roster_trigger,0x66fc80,348,shared,src/shared/game/b_actor_holds.c,False,False,True
 game,hold_motion_32_until_roster_trigger,0x66fde0,348,shared,src/shared/game/b_actor_holds.c,False,False,True
 game,hold_motion_38_until_roster_trigger,0x66ff40,348,shared,src/shared/game/enemyupd.c,False,False,True
@@ -9248,14 +9248,14 @@ game,advance_actor_route_and_publish_randomized_interaction_transition_candidate
 game,turn_actor_yaw_by_signed_error_with_bounded_step_candidate,0x679e60,112,shared,src/shared/game/thingmot.c,False,False,True
 game,turn_actor_toward_world_position_with_bounded_step_candidate,0x679ed0,88,shared,src/shared/game/thingmot.c,False,False,True
 game,test_actor_related_target_vertical_and_state_action_admission_candidate,0x679f30,224,shared,src/shared/game/thingmot.c,False,False,True
-game,select_actor_height_and_related_flag_action_transition_candidate,0x67a010,728,original,,False,False,True
+game,select_actor_height_and_related_flag_action_transition_candidate,0x67a010,728,shared,src/shared/game/enemyaction.c,False,False,True
 game,write_actor_roster_status_selected_scenario_flag_candidate,0x67a2f0,116,version,src/SLPM_654.28/game/b_run10_batch4.c,False,False,True
 game,publish_actor_category_dependent_c36_event_selector_candidate,0x67a370,388,draft,src/shared/game/thingmot.c,False,True,True
 game,clear_actor_c2b_and_publish_position_dependent_action_record_candidate,0x67a500,92,shared,src/shared/game/thingmot.c,False,False,True
 game,test_hit_response_below_limit,0x67a560,120,shared,src/shared/game/b_run14_batch1.c,False,False,True
 game,test_actor_primary_three_substates_two_three_four_six_eight_candidate,0x67a5e0,112,shared,src/shared/game/thingmot.c,False,False,True
 game,test_actor_primary_four_substates_zero,0x67a650,92,shared,src/shared/game/b_actor_substates.c,False,False,True
-game,test_actor_primary_four_motion_frame_transition_windows_candidate,0x67a6b0,376,original,,False,False,True
+game,test_actor_primary_four_motion_frame_transition_windows_candidate,0x67a6b0,376,shared,src/shared/game/enemyaction.c,False,False,True
 game,test_actor_nonpositive_health_and_roster_status_one_candidate,0x67a830,68,shared,src/shared/game/thingmot.c,False,False,True
 game,reset_actor_four_target_selection_bytes_to_ff_candidate_0067A880,0x67a880,24,shared,src/shared/game/thingmot.c,False,False,True
 game,test_actor_state_outside_specific_primary_three_four_actions_candidate,0x67a8a0,192,shared,src/shared/game/thingmot.c,False,False,True

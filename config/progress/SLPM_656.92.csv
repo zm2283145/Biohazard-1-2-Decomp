@@ -9399,7 +9399,7 @@ game,func_0067B5E0,0x67b5e0,160,version,src/SLPM_656.92/game/f_actions2.c,False,
 game,func_0067B680,0x67b680,44,version,src/SLPM_656.92/game/own2.c,False,False,True
 game,func_0067B6B0,0x67b6b0,320,version,src/SLPM_656.92/game/f_chase4.c,False,False,True
 game,func_0066CC60,0x67b7f0,332,shared,src/shared/game/b_run8_batch1.c,False,False,True
-game,func_0066CDB0,0x67b940,496,original,,False,False,True
+game,func_0066CDB0,0x67b940,496,shared,src/shared/game/b_run8_batch1.c,False,False,True
 game,func_0067BB30,0x67bb30,148,version,src/SLPM_656.92/game/f_easy1.c,False,False,True
 game,func_0067BBD0,0x67bbd0,268,version,src/SLPM_656.92/game/f_chase2.c,False,False,True
 game,func_0067BCE0,0x67bce0,32,version,src/SLPM_656.92/game/b_f2_phase_dispatchers.c,False,False,True
@@ -9455,7 +9455,7 @@ game,func_0067E520,0x67e520,72,version,src/SLPM_656.92/game/b_f2_ops2.c,False,Fa
 game,f2_func_0067E570,0x67e570,8,version,src/SLPM_656.92/game/c_f2_small.c,False,False,True
 game,choose_initial_motion,0x67e580,360,version,src/SLPM_656.92/game/c_h_b_run6_recovery.c,True,False,True
 game,func_0066F7D0,0x67e6f0,480,shared,src/shared/game/enemytrigger.c,False,False,True
-game,func_0067E8D0,0x67e8d0,744,original,,False,False,True
+game,func_0067E8D0,0x67e8d0,744,shared,src/shared/game/enemytrigger.c,False,False,True
 game,hold_motion_33_until_roster_trigger,0x67ebc0,348,shared,src/shared/game/b_actor_holds.c,False,False,True
 game,hold_motion_32_until_roster_trigger,0x67ed20,348,shared,src/shared/game/b_actor_holds.c,False,False,True
 game,hold_motion_38_until_roster_trigger,0x67ee80,348,shared,src/shared/game/enemyupd.c,False,False,True
@@ -9578,14 +9578,14 @@ game,func_00687210,0x687210,936,original,,False,False,True
 game,decay_two_actor_incline_response_halves_toward_zero_by_sign_mode_candidate,0x6875c0,140,shared,src/shared/game/thingmot.c,False,False,True
 game,func_00687650,0x687650,208,version,src/SLPM_656.92/game/f_actions2.c,False,False,True
 game,func_00687720,0x687720,204,version,src/SLPM_656.92/game/f_small9.c,False,False,True
-game,select_actor_height_and_related_flag_action_transition_candidate,0x6877f0,728,original,,False,False,True
+game,select_actor_height_and_related_flag_action_transition_candidate,0x6877f0,728,shared,src/shared/game/enemyaction.c,False,False,True
 game,f2_func_00687AD0,0x687ad0,64,original,,False,False,True
 game,publish_actor_category_dependent_c36_event_selector_candidate,0x687b10,388,draft,src/shared/game/thingmot.c,False,True,True
 game,clear_actor_c2b_and_publish_position_dependent_action_record_candidate,0x687ca0,124,shared,src/shared/game/thingmot.c,False,False,True
 game,func_00687D20,0x687d20,120,version,src/SLPM_656.92/game/f_actions5.c,False,False,True
 game,test_actor_primary_three_substates_two_three_four_six_eight_candidate,0x687da0,132,version,src/SLPM_656.92/game/f_skip_thingmot2.c,True,False,True
 game,test_actor_primary_four_substates_zero,0x687e30,92,shared,src/shared/game/b_actor_substates.c,False,False,True
-game,test_actor_primary_four_motion_frame_transition_windows_candidate,0x687e90,376,original,,False,False,True
+game,test_actor_primary_four_motion_frame_transition_windows_candidate,0x687e90,376,shared,src/shared/game/enemyaction.c,False,False,True
 game,f2_func_00688010,0x688010,68,version,src/SLPM_656.92/game/c_clone_own1.c,False,False,True
 game,reset_actor_four_target_selection_bytes_to_ff_candidate_00688060,0x688060,24,version,src/SLPM_656.92/game/own2.c,False,False,True
 game,test_actor_state_outside_specific_primary_three_four_actions_candidate,0x688080,192,version,src/SLPM_656.92/game/f_skip_thingmot2.c,True,False,True

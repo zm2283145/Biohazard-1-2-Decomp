@@ -50,6 +50,9 @@ extern Row60 D_0071A071[];
 extern Row60 D_0071A073[];
 extern Row60 D_0071A075[];
 
+struct DrawObjFull;
+void dispatch_interaction_update_mode_zero_through_five_adapter_candidate(u8 mode, s32 id, struct DrawObjFull *actor);
+void select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(void *actor, u8 model);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void flvecRotY(f32 *v, f32 angle);
 void func_006050D0(Thing *t);
@@ -224,6 +227,81 @@ void func_0066F7D0(Thing *t) {
                 t, 7, VER(6, 4));
         }
         break;
+    }
+}
+
+/* Step 3 in D_006E4B60 (D_007266B0 in File 2). Read the interaction pose again after the set's delay. */
+#ifdef VERSION_F2
+void func_0067E8D0(Thing *t) {
+#else
+void func_0066F9B0(Thing *t) {
+#endif
+    t->unk54A = 5;
+    t->unkBA5 = 1;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x201;
+    t->unkC94 |= 8;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->unkBA3 = 0;
+        dispatch_interaction_update_mode_zero_through_five_adapter_candidate(
+            1, D_0071A073[t->set].v, (struct DrawObjFull *)t);
+        t->rot[1] = t->interactionYaw;
+        *(Vec3 *)t->pos = t->interactionPos;
+        func_00678E60(t, VER(0x57, 0x32), 0);
+        activate_actor_animation_track_banks(t);
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (D_0071A05E[t->set].v != 0) {
+            t->act[2]++;
+            t->unkE = (s16)D_0071A071[t->set].v * 60 / D_0023BF7C;
+            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 1);
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->unkE > 0) {
+            return;
+        }
+        t->act[2]++;
+        t->interactionActive = 0;
+        t->interactionKind = 0;
+        dispatch_interaction_update_mode_zero_through_five_adapter_candidate(
+            1, D_0071A073[t->set].v, (struct DrawObjFull *)t);
+        t->rot[1] = t->interactionYaw;
+        *(Vec3 *)t->pos = t->interactionPos;
+        if (t->interactionActive == 0) {
+            return;
+        }
+        switch (t->interactionKind) {
+        case 1:
+        case 3:
+        case 5:
+#ifdef VERSION_F2
+            select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(t, t->interactionModel);
+#endif
+            func_00678E60(t, VER(0x5B, 0), 0);
+            activate_actor_animation_track_banks(t);
+            return;
+        case 2:
+        case 4:
+        case 6:
+#ifdef VERSION_F2
+            select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(t, t->interactionModel);
+#endif
+            func_00678E60(t, VER(0x5C, 0), 0);
+            activate_actor_animation_track_banks(t);
+            return;
+        }
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
+            t->unk32 = 0;
+            save_actor_prior_state_then_route_initial_authority_bank_candidate(t);
+        }
+        return;
     }
 }
 
