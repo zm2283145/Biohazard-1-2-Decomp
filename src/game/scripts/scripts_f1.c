@@ -1,0 +1,617 @@
+/* FILE 1 ONLY | game > scripts > scripts_f1.c */
+/* Scripts. */
+
+#include "common.h"
+#include "ver.h"
+#include "thing.h"
+#include "object.h"
+#include "gamedecl.h"
+#include "script.h"
+#include "job.h"
+
+typedef struct ResNode {
+    u8 pad0[0x28];
+    struct ResNode *next;
+    u8 pad2C[4];
+    u8 kind;
+    u8 pad31[0xF];
+    s32 recIdx;
+    s16 mode;
+    u16 a;
+    u16 b;
+    u16 c;
+} ResNode;
+
+typedef struct {
+    u8 pad0[3];
+    s8 live;
+    u16 key;
+    u16 id;
+    u8 pad8[0x34];
+} ResRecord;
+extern ResNode *D_0023BD90;
+extern ResRecord D_003967D0[];
+
+extern DrawObjFull D_00476DD0[];
+extern s8 D_0023BE14;
+void select_actor_attached_resource_candidate(DrawObjFull *o, u8 v);
+
+void set_bounded_byte_bank_flag(s32 id);
+void Map_ShowLevel(s32 n);
+void func_005479C0(s32 n);
+void func_00547A10(s32 n);
+void enable_room_grid_object_by_id_and_rebuild_collision_candidate(s32 id);
+void disable_grid_object(s32 id);
+void clear_indexed_upper_scene_render_mask_bit_candidate(s32 n);
+void set_indexed_upper_scene_render_mask_bit_candidate(s32 n);
+void invalidate_local_registry_ownership(void);
+
+extern u8 D_0048AE10[];
+
+/* A 12-byte record that starts with 16 flags. */
+typedef struct {
+    u16 bits;
+    u8 pad2[10];
+} BitRec;
+
+extern BitRec D_0048AFB4[];
+
+/* One of the room's extra object slots (D_00395720[32], 0x3C bytes each). */
+typedef struct {
+    s8 active;
+    u8 unk1;
+    u8 id;
+    u8 unk3[0x21];
+    s32 flags;
+    u8 unk28[0x14];
+} ExtraSlot;
+
+extern ExtraSlot D_00395720[32];
+extern u8 D_0048C019[];
+
+extern u16 D_00470928[];
+
+extern EnemySet D_0071A030[0x100];
+extern Thing D_003FFCA0[0x32];
+
+void *ItemPlace_SetNoGlint(s32 place, s32 on);
+extern u16 D_003065AC[];
+void Char_SaveStart(DrawObjFull *o);
+void Char_StartReaction(DrawObjFull *o);
+void set_single_actor_goal_and_clear_nested_state_candidate(DrawObjFull *o, u16 a);
+void set_single_actor_action_and_clear_substates(DrawObjFull *o, u16 a);
+
+void refresh_single_actor_active_room_transition_candidate(DrawObjFull *p, s32 a);
+void copy_single_room_node_xyz(f32 *out, s32 room, s32 place);
+s32 func_00829690(s32 room, s32 place);
+s32 func_00829830(DrawObjFull *o, s32 a);
+extern void (*D_0023B3A0[2])(Thing *t);
+extern Thing *D_0023C028;
+extern void (*D_00709240[])(Thing *t);
+s32 Thing_PickTarget(Thing *t, s32 range);
+void func_006D3980(void);
+s32 func_006D3B60(Thing *t);
+extern s16 D_0023C034;
+extern u8 D_0023C02C;
+extern s16 D_0023B3D0[4];
+extern u8 D_0023BF7C;
+extern u8 D_007092B0[][4];
+s32 func_006D4380(Thing *t);
+void func_006D3F80(Thing *t);
+
+/* Script command: for the player of character args[0], selects the attached resource of the first slot whose record id
+   equals args[2]; ids 400 to 420 are looked up in the extra item list, the others in the four-slot list. Returns 0. */
+s32 script_op_select_actor_type_resource_candidate(s8 *args) {
+    s8 who = args[0];
+    s16 id = *(s16 *)(args + 4);
+    s32 n;
+    DrawObjFull *obj;
+    u8 slot;
+    s32 i;
+
+    if (who < 0 || id < 0) {
+        return 0;
+    }
+    obj = D_00476DD0;
+    for (n = 0; n < D_0023BE14; n++, obj++) {
+        if (obj->active == 0 || obj->unkB98 != who) {
+            continue;
+        }
+        if (id >= 400 && id < 421) {
+            for (i = 0; i < 32; i++) {
+                slot = obj->unkC88[i];
+                if (slot != 0 && id == D_003967D0[slot].id) {
+                    select_actor_attached_resource_candidate(obj, slot);
+                    return 0;
+                }
+            }
+        } else {
+            for (i = 0; i < 4; i++) {
+                slot = obj->unkC84[i];
+                if (slot != 0 && id == D_003967D0[slot].id) {
+                    select_actor_attached_resource_candidate(obj, slot);
+                    break;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+/* Script command: finds the live kind 0x80 node with the given key and sets its mode to 1 with three values;
+   returns 0. */
+s32 script_op_set_matching_resource_triplet(u16 *args) {
+    ResRecord *rec;
+    u16 a;
+    u16 b;
+    u16 c;
+    ResNode *n;
+    u16 key;
+
+    if (D_0023BD88 == 0x80) {
+        return 0;
+    }
+    a = args[2];
+    b = args[4];
+    c = args[6];
+    key = args[0];
+    n = D_0023BD90;
+    while (n != NULL) {
+        rec = &D_003967D0[n->recIdx];
+        if (n->kind == 0x80 && rec->key == key && rec->live != 0) {
+            n->mode = 1;
+            n->a = a;
+            n->b = b;
+            n->c = c;
+            break;
+        }
+        n = n->next;
+    }
+    return 0;
+}
+
+/* Script command: finds the live kind 0x80 node with the given key and sets its mode to 2 with three values;
+   returns 0. */
+s32 script_op_set_matching_resource_two(u16 *args) {
+    ResRecord *rec;
+    u16 a;
+    u16 b;
+    u16 c;
+    ResNode *n;
+    u16 key;
+
+    if (D_0023BD88 == 0x80) {
+        return 0;
+    }
+    a = args[2];
+    b = args[4];
+    c = args[6];
+    key = args[0];
+    n = D_0023BD90;
+    while (n != NULL) {
+        rec = &D_003967D0[n->recIdx];
+        if (n->kind == 0x80 && rec->key == key && rec->live != 0) {
+            n->mode = 2;
+            n->a = a;
+            n->b = b;
+            n->c = c;
+            break;
+        }
+        n = n->next;
+    }
+    return 0;
+}
+
+/* Script command: sets a flag in the bounded byte bank. */
+s32 script_op_flag_value_adapter(u32 *args) {
+    set_bounded_byte_bank_flag(args[0]);
+    return 0;
+}
+
+/* Script condition: skips the following block unless a bit of the byte flag bank is set (or clear, if negated);
+   returns 2 when it skips. */
+s32 script_op_condition_byte_flag_bank(u32 *args) {
+    u32 n = args[0];
+    s32 v = args[1];
+
+    D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
+    if (v != 0) {
+        if ((D_0048AE10[n >> 3] & (1 << (n & 7))) == 0) {
+            Script_SkipFalseIf();
+            return 2;
+        }
+    } else {
+        if (D_0048AE10[n >> 3] & (1 << (n & 7))) {
+            Script_SkipFalseIf();
+            return 2;
+        }
+    }
+    return 0;
+}
+
+/* Script command: shows a map level. */
+s32 script_op_flag_value_adapter_5709e0(u32 *args) {
+    Map_ShowLevel(args[0]);
+    return 0;
+}
+
+/* Script command: stores a byte at an index in the session byte table. */
+s32 script_op_store_indexed_byte_4b9d20(u32 *args) {
+    D_0048AEB0[args[0]] = args[1];
+    return 0;
+}
+
+/* Script command: forces the player into its terminal state. */
+s32 script_op_actor_control_adapter_6671d0(u32 *args) {
+    force_player_terminal_state(args[0]);
+    return 0;
+}
+
+/* Script command: plays a sound with no position, at a character's position or at a given position; returns 0. */
+s32 script_op_sound_with_optional_position(s32 *args) {
+    Vec3 p;
+    s32 who;
+    s32 sound = args[0];
+
+    switch (args[1]) {
+    case 0:
+        request_bank2_sound_remapped(NULL, sound);
+        break;
+    case 1:
+        who = args[2];
+        if (who == 4) {
+            who = *(u8 *)0x48BF7D;
+        }
+        request_bank2_sound_remapped(D_00476DD0[who].unk38, sound);
+        break;
+    case 2:
+        p.x = args[2];
+        p.y = args[3];
+        p.z = args[4];
+        request_bank2_sound_remapped(&p.x, sound);
+        break;
+    }
+    return 0;
+}
+
+/* Script command: calls a scene routine with one parameter. */
+s32 script_op_call_scene_parameter_577ab0(u32 *args) {
+    func_005479C0(args[0]);
+    return 0;
+}
+
+/* Script command: calls a second scene routine with one parameter. */
+s32 script_op_call_scene_parameter_577b00(u32 *args) {
+    func_00547A10(args[0]);
+    return 0;
+}
+
+/* Script condition: skips the following block unless a bit of a table entry is set (or clear, if negated); returns
+   2 when it skips. */
+s32 script_op_condition_strided_plus4(u32 *args) {
+    s32 n = args[0];
+    s32 bit = args[1];
+    s32 v = args[2];
+    s32 bits;
+
+    D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
+    /* match: the flags are read into a local first, for the and's operand order. */
+    if (v != 0) {
+        bits = D_0048AFB4[n].bits;
+        if ((bits & (1 << bit)) == 0) {
+            Script_SkipFalseIf();
+            return 2;
+        }
+    } else {
+        bits = D_0048AFB4[n].bits;
+        if (bits & (1 << bit)) {
+            Script_SkipFalseIf();
+            return 2;
+        }
+    }
+    return 0;
+}
+
+/* Script command: enables a room grid object and rebuilds the room's collision. */
+s32 script_op_signed_byte_adapter_6ae310(s8 *args) {
+    enable_room_grid_object_by_id_and_rebuild_collision_candidate(args[0]);
+    return 0;
+}
+
+/* Script command: disables a room grid object. */
+s32 script_op_signed_byte_adapter_6ae390(s8 *args) {
+    disable_grid_object(args[0]);
+    return 0;
+}
+
+/* Script command: clears flag 0x10 on the active room slot with the given id. */
+s32 script_op_clear_resource_flag10(u32 *args) {
+    s16 i;
+    ExtraSlot *s;
+    s32 id = (u8)args[0];
+
+    if (id < 0 || id >= 0x20) {
+        return 0;
+    }
+    for (i = 0, s = D_00395720; i < 32; i++, s++) {
+        if (s->active != 0 && s->id == id) {
+            s->flags &= ~0x10;
+            break;
+        }
+    }
+    return 0;
+}
+
+/* Script command: sets flag 0x20 on the active room slot with the given id. */
+s32 script_op_set_resource_flag20(u32 *args) {
+    s16 i;
+    ExtraSlot *s;
+    s32 id = (u8)args[0];
+
+    if (id < 0 || id >= 0x20) {
+        return 0;
+    }
+    for (i = 0, s = D_00395720; i < 32; i++, s++) {
+        if (s->active != 0 && s->id == id) {
+            s->flags |= 0x20;
+            break;
+        }
+    }
+    return 0;
+}
+
+/* Script command: clears one bit of the upper scene render mask. */
+s32 script_op_word_adapter_5dcb60(u32 *args) {
+    clear_indexed_upper_scene_render_mask_bit_candidate(args[0]);
+    return 0;
+}
+
+/* Script command: sets one bit of the upper scene render mask. */
+s32 script_op_word_adapter_5dcb90(u32 *args) {
+    set_indexed_upper_scene_render_mask_bit_candidate(args[0]);
+    return 0;
+}
+
+/* Script command: stores its first argument in a global halfword; returns 0. */
+s32 script_op_store_global_halfword_49f788(u32 *args) {
+    D_00470928[0] = args[0];
+    return 0;
+}
+
+/* Script command: stores a byte in one actor's field at 0x54D. */
+s32 script_op_store_actor_byte54d(u32 *args) {
+    u8 v = args[1];
+
+    D_00476DD0[args[0]].unk54D = v;
+    return 0;
+}
+
+/* Script command: stores a target position and facing in an actor (4 means the selected one). */
+s32 script_op_set_actor_target_transform(u32 *args) {
+    s32 id;
+    DrawObjFull *o;
+
+    id = args[0];
+    if (id == 4) {
+        id = D_0048BF7D[0];
+    }
+    o = &D_00476DD0[id];
+    o->unkABC[0] = (f32)args[1];
+    o->unkABC[1] = (f32)args[2];
+    o->unkABC[2] = (f32)args[3];
+    o->unkAC8 = (s16)args[4];
+    return 0;
+}
+
+/* Script command: sets flag 0x400 on the selected actor and closes the gameplay interface. */
+s32 script_op_set_selected_actor_flag400(u32 *args) {
+    D_00476DD0[D_0048BF7D[0]].unkBA4 |= 0x400;
+    D_0048C019[0] |= 3;
+    clear_gameplay_ui_owner_gate_and_close_candidate();
+    return 0;
+}
+
+/* Script command: sets flag 0x80000 on one of the four player actors (4 means the selected one). */
+s32 script_op_set_bounded_actor_flag80000(u32 *args) {
+    u32 n = args[0];
+
+    if (n == 4) {
+        n = D_0048BF7D[0];
+    }
+    if (n < 4) {
+        D_00476DD0[n].unkBA4 |= 0x80000;
+    }
+    return 0;
+}
+
+/* Script condition: skips the false branch when the selected actor has flag 0x80 set. */
+s32 script_op_condition_selected_actor(u32 *args) {
+    s32 v = args[0];
+
+    D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
+    if (v == 0) {
+        if (D_00476DD0[D_0048BF7D[0]].unkBA0 & 0x80) {
+            Script_SkipFalseIf();
+            return 2;
+        }
+    }
+    return 0;
+}
+
+/* Script command: switches the armed type 0x33 enemies with the given id on or off, in the room's records and in the
+   things placed from them. */
+s32 script_op_set_armed_type33_toggle(u8 *args) {
+    u8 id;
+    Thing *t;
+    s32 i;
+    u8 on;
+    EnemySet *r;
+
+    id = args[0];
+    on = args[4] & 1;
+    r = D_0071A030;
+    for (i = 0; i < 256; i++, r++) {
+        if (r->unk2A == id && r->type == 0x33 && r->unk2F[0] != 0) {
+            if (on != 0) {
+                r->unk2F[3] = 1;
+            } else {
+                r->unk2F[3] = 0;
+            }
+        }
+    }
+    t = D_003FFCA0;
+    for (i = 0; i < 50; i++, t++) {
+        if (t->active != 0 && t->unkC2B == id && t->kind == 0x33 && t->unkBAC[0] != 0) {
+            if (on != 0) {
+                t->unkBAC[3] = 1;
+            } else {
+                t->unkBAC[3] = 0;
+            }
+        }
+    }
+    return 0;
+}
+
+/* Script command: sets or clears the glint on an item place. */
+s32 script_op_resource_signed_byte_adapter(s16 *args) {
+    ItemPlace_SetNoGlint(args[0], FIELD(args, s8, 4));
+    return 0;
+}
+
+/* Returns 0. */
+s32 script_op_secondary_noop_192(void) {
+    return 0;
+}
+
+/* Script command: clears the local player's ownership in the registry. */
+s32 script_op_call_681c70(u32 *args) {
+    invalidate_local_registry_ownership();
+    return 0;
+}
+
+/* Script op 0x1A2: moves a player character to a room and place, restarts its state and binds the route to it (or
+   refreshes its room transition). */
+s32 script_op_warp_partner_to_room(s32 *args) {
+    DrawObjFull *o;
+    s32 room;
+    s32 place;
+    s32 move;
+
+    room = args[1];
+    place = args[2];
+    o = &D_00476DD0[args[0]];
+    if (o->active == 0 || o->isNpc == 0) {
+        return 0;
+    }
+    o->unk1E2 = room;
+    o->unk100C = place;
+    copy_single_room_node_xyz(o->unk38, room, place);
+    set_single_actor_goal_and_clear_nested_state_candidate(o, 0);
+    set_single_actor_action_and_clear_substates(o, 0);
+    if (o->unk1E2 != D_003065AC[0]) {
+        o->visible = 0;
+        o->unkBA4 &= 0xFFFF3FFF;
+        o->unkCEC = 0;
+        o->unkCF0 = 0;
+        o->unkCE8 = -1;
+    }
+    o->unk54F = 0;
+    o->act[0] = 1;
+    o->act[1] = 0;
+    o->act[2] = 0;
+    o->act[3] = 0;
+    Char_SaveStart(o);
+    move = func_00829690(room, place);
+    if (move != -1) {
+        o->unk1054 = move;
+        o->unk100D = place;
+        o->unk1058 = room;
+        if (func_00829830(o, 1) == -1) {
+            return 0;
+        }
+    }
+    refresh_single_actor_active_room_transition_candidate(o, 1);
+    return 0;
+}
+
+/* Script op 0x1A3: sets a player character's scripted action and heading, restarts its state and, for another room's
+   character, plays the reaction when the action is 0x25. */
+s32 script_op_set_partner_action(s32 *args) {
+    DrawObjFull *o;
+    s32 who = args[0];
+    s32 reaction = args[1];
+    s16 heading = *(s16 *)&args[2];
+
+    o = &D_00476DD0[who];
+
+    if (o->active == 0 || o->isNpc == 0) {
+        return 0;
+    }
+    o->unkAD4 = 1;
+    o->unkAD5 = reaction;
+    o->unk92 = heading;
+    if (o->unk1E2 != D_003065AC[0]) {
+        o->visible = 0;
+        o->unkBA4 &= 0xFFFF3FFF;
+        o->unkCEC = 0;
+        o->unkCF0 = 0;
+        o->unkCE8 = -1;
+    }
+    o->unk54F = 0;
+    o->act[0] = 1;
+    o->act[1] = 0;
+    o->act[2] = 0;
+    o->act[3] = 0;
+    Char_SaveStart(o);
+    if (who != 0) {
+        if (D_003065AC[0] != o->unk1E2) {
+            switch (reaction) {
+            case 0x25:
+                Char_StartReaction(o);
+                break;
+            }
+        }
+    }
+    set_single_actor_goal_and_clear_nested_state_candidate(o, 0);
+    set_single_actor_action_and_clear_substates(o, 0);
+    return 0;
+}
+
+/* Picks the actor's target and, when found, runs func_006D3B60 on it; otherwise sets the stop bit and runs the handler
+   for the actor's substate. */
+void func_006D1150(Thing *t) {
+    if (Thing_PickTarget(t, 0xFA) != 0) {
+        func_006D3B60(t);
+        return;
+    }
+    t->parts[33] |= 1;
+    D_00709240[t->act[1]](t);
+}
+
+/* Copies the target's position into the actor's route and runs the handler for its substate; without a target runs
+   func_006D3980 instead. */
+void func_006D20F0(Thing *t) {
+    if ((D_0023C028 = t->target) == NULL) {
+        func_006D3980();
+        return;
+    }
+    *(Vec3 *)t->unkC44 = *(Vec3 *)D_0023C028->pos;
+    D_0023B3A0[t->act[1]](t);
+}
+
+/* Picks a new action for the 0x6D3A80 actor from the table row the dice choose, after the actor's own set-up, and
+   arms its wait. */
+void func_006D3A80(Thing *t) {
+    s32 i;
+
+    if (func_006D4380(t) == 0) {
+        func_006D3F80(t);
+        D_0023C02C = random_number(1) & 0xF;
+        for (D_0023C034 = 0; (i = D_0023C034) < 4; D_0023C034++) {
+            t->act[i] = D_007092B0[D_0023C02C][i];
+        }
+        t->act[2] = 0xFF;
+        t->unkE = D_0023B3D0[random_number(1) & 3];
+        t->unkE = t->unkE / D_0023BF7C;
+    }
+}

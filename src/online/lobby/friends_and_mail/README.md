@@ -1,0 +1,186 @@
+# Friends and mail
+
+**You are in:** [start](../../../README.md) > [src](../../..) > [online](../..) > [lobby](..) > **friends and mail**
+
+**This folder:** Friend lists and messages.
+
+Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
+
+## Files here
+
+### [add_friend_f2.c](add_friend_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Mailbox_StepAddSenderToFriends` | Adds the sender of the message being read to the friend list, one step a frame |
+
+### [friend_picker_f2.c](friend_picker_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `FriendPicker_DrawRows` | Widget task: draws seven rows of the friend list from the first row shown: each friend's id, name, row number, a count (at most 9999) and state; a list with no ... |
+
+### [friend_timers_f2.c](friend_timers_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `FriendTimers_Fill` | Starts a re-check timer for each friend: the status of a friend is asked again when the timer runs out |
+| `FriendTimers_Find` | The first of 50 entries of 12 bytes named name (8 bytes), or -1 |
+| `FriendTimers_CountDown` | Counts the friends' status re-check timers down |
+| `FriendCheck_SetNext` | Marks the next friend whose timer ran out as the one whose status is asked |
+| `FriendCheck_Reset` | Puts the friend status check back to its first step |
+
+### [lb_bz05.c](lb_bz05.c)
+
+| Function | What it does |
+|---|---|
+| `cpn_GetCNData` | Copies the friend list from the save data into the lobby's list and into a second copy to edit |
+
+### [mail_next.c](mail_next.c)
+
+Drafts that do not match the game yet: `MailScreen_NextAccount`.
+
+### [mailbox_f2.c](mailbox_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Mailbox_Open` | Opens the received mail screen from the floor menu, at its first step |
+| `Mailbox_Run` | Runs one frame of the received mail screen: the step it is on |
+| `Mailbox_Close` | Leaves the received mail screen for the floor menu |
+| `Mailbox_StepBuildList` | Puts the cursor on the first mail, or on the write mail row when there is none, and builds the list |
+| `Mailbox_StepBuildMessageMenu` | After a short wait, builds the menu for the mail picked |
+| `Mailbox_ClampCursor` | Keeps the cursor on a kept mail or a row below the list: up from there goes to the last mail, down past the last mail leaves the list |
+| `Mailbox_StepWriteMail` | Runs the write mail screen; when it ends, goes back to the menu of the mail picked |
+| `Mailbox_StepUserSearch` | Runs the user search screen; when it ends, goes back to the mail list |
+| `Mailbox_BuildWidgets` | Builds the widgets of the received mail screen from one of its two tables |
+| `Mailbox_DrawCursor` | Widget callback: the cursor beside the chosen row (8 is write mail, 9 is user search), with its scrolling shine |
+
+### [member_list.c](member_list.c)
+
+| Function | What it does |
+|---|---|
+| `func_005B98C0` | Fills the member list with everyone who has a line in the chat window, once each, leaving the player out, then draws its rows |
+
+### [message_dialogs_f2.c](message_dialogs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `FriendCheck_Run` | Asks the server where a friend is (the picker starts this for a shown row with no answer from the last 90 seconds) and marks the row with the result |
+| `FriendPage_Run` | Runs the friends page (unk1 9): its state picks the part to run (start, friend picker, menu, and four more), and a part that returns 1 closes it |
+| `MsgDialog_StepMenu` | Dialog part: shows the dialog's menu; confirm goes on to part 4 after 8 frames, cancel goes back to the start |
+| `MsgDialog_DrawList` | Widget task of the dialog's list: the first two widgets mark the chosen line (the second one scrolls), the others are the lines, hidden past the end of the ... |
+| `f2_func_005CFBF0` | Starts the user search: clears where the user was found and the kept results, reloads the friend list copy, builds the screen's widgets and moves on |
+| `UserSearch_StepAsk` | Target search step: asks the server which lobby the next of the three targets is in, then marks the target's row by the answer; with no target left it goes ... |
+| `UserSearch_StepKeepPlace` | Keeps the place the server found for the current target and goes on to the next target |
+| `func_005D05E0` | Takes the picked entry back as the chosen lobby with its target, and asks the yes/no question |
+
+### [message_lines_f2.c](message_lines_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `MsgPage_DrawShifted` | Draws message page id moved down by dy, for the pages listed |
+| `MsgLine_Draw` | Draws a message line |
+| `MsgPage_DrawCentred` |  |
+| `MsgPage_DrawCentredShifted` |  |
+| `MessageLine_SetDrawOrder` | Sets the second font's draw order by kind: 0 at -0x22, 1 at -0x12, 2 at -2 |
+
+### [message_targets_f2.c](message_targets_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `MsgTarget_StepFriendPicker` | Steps the friend picker of the message screen |
+| `func_005CF030` | Takes the name entry's result: updates the friend names of the targets, or fills the chosen one |
+| `MsgDialog_DrawLineFrame` | Widget task: places the frame on the chosen line of the dialog; the fourth line has a different, faint frame |
+| `func_005D0380` | Takes the name entry's result for the user search's ids, as func_005CF030 does for the message screen |
+| `name_entry_kbd_menu3` | Steps the yes or no question about the picked target's lobby, by pad or USB keyboard; yes waits 8 frames and shows its message |
+
+### [player_list_f2.c](player_list_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `PlayerList_Leave` | Leaves the screen: writes the changed flags back into the player list, by the player id |
+| `func_005A42B0` | Builds the shown player list: adds the players the player flagged, then the others that have been seen |
+| `func_005A43A0` | Steps the player list screen: up and down move the cursor, left or right flags or unflags the chosen player, and cancel leaves the screen (returns 1) |
+| `PlayerList_AddShown` | @bug: the loop never moves its pointers on, so e goes up by one place at most and the list is not fully sorted |
+| `PlayerList_DrawCaptions` | Widget task of the players page: two widgets at the cursor line's height, shown when a player is listed; the first also draws the page's captions, the second ... |
+| `PlayerList_ShowRowMark` | Widget task of a row on the players page: shows the row's mark from the first call on |
+| `PlayerList_Build` | Builds the players page's widgets: its frame, a line and a mark for each of up to 7 players, the two widgets at the cursor line's height and, with players ... |
+| `PlayerList_DrawCursorMark` | Widget task: a blinking mark beside the list's chosen line |
+| `PlayerList_DrawLine` | @bug: with nothing shown, the line's x position takes an unset value |
+| `SeenName` |  |
+| `PlayerList_MarkSeen` |  |
+| `PlayerList_Reset` | Puts the player list screen back to its first step and clears its state |
+| `playerlist_ui_dispatch` | Runs one frame of the player list screen: the step it is on |
+| `FriendPage_Open` | Makes the friends page the plaza screen's page |
+| `FriendPage_BuildRows` | Builds the friend list page's rows |
+| `FriendRows_Build` | Builds the widgets of a friend list or recipient list, under header 0 or 1 |
+
+### [user_search_f2.c](user_search_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `UserSearch_OpenFromMenu` | Opens the user search from the plaza menu: restarts it and makes it the screen's page |
+| `UserSearch_TakeResults` | Takes the server's answer to a search that comes without a message: keeps where the user is |
+| `UserSearch_RunInDialog` | Runs the user search inside another screen's dialog; when it ends, that dialog goes back to its first state |
+| `UserSearch_TakeAnswer` | Takes the server's answer to a user search: where the user is and their message, or the server's own message |
+| `UserSearch_Open` | Puts the user search back to its first step |
+| `UserSearch_Step` | Runs one frame of the user search: its menu, the search, and joining a found user |
+| `UserSearch_StepMenu` | The search menu, three ids and send: confirm edits an id or starts the search, cancel leaves, and on a found user in another lobby the join button (0x200) asks ... |
+| `UserSearch_IsJoinable` | Returns 1 when the chosen result was found in a lobby other than the current one, so the player can join them there |
+| `UserSearch_RunSearch` | Looks for the three ids one after another: the step the dialog is on |
+| `UserSearch_StepStartSearch` | Empties the results, shows the searching box and waits a moment |
+| `UserSearch_StepKeepFailure` | Keeps the server's failure text as the row of the id just searched, then goes to the next id |
+| `List_BuildSearchRows` | Makes the rows of the user search list, with its own heading |
+| `JoinFound_Run` | Goes to a found user: the step the dialog is at (question, check, enter) |
+| `JoinFound_StepCheckEntry` | After a short wait, checks what bars entry to the found user's plaza; enters when nothing does |
+
+### [user_search_request.c](user_search_request.c)
+
+| Function | What it does |
+|---|---|
+| `LobbyReq_SearchUser` | Asks the server to search for the user with the given id (server request 0x6703); done gets the reply |
+
+### [write_mail_f2.c](write_mail_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `WriteMail_RunInDialog` | Runs write mail inside another screen's dialog; when it ends, that dialog goes back to its first state |
+| `WriteMail_Open` | Puts write mail back to its first step |
+| `WriteMail_Step` | Runs one frame of the write mail screen: its menu, a recipient, the text, sending |
+| `WriteMail_StepMenu` | The write mail menu: rows 0 to 2 are the recipients, 3 the text, 4 send (refused with no recipient); cancel leaves, the 0x200 button opens more on a filled ... |
+| `WriteMail_TypeText` | Types the mail's text on the software keyboard |
+| `WriteMail_TakeSendAnswer` | Takes the server's answer to sending the mail: adds a sent or a failed line to the result message |
+| `List_BuildOwnedRows` | Builds the widgets of the write mail screen from one of its two tables |
+| `Footer_DrawMessages` | Widget callback: the two button hints at the bottom of the write mail screen |
+| `MsgTarget_AnySet` | 1 when any of the three message targets has an id |
+| `MsgTarget_Reset` | Puts the choice of a message target (Recipient_Pick) back to its first part and clears the target |
+| `Recipient_Pick` | Fills one recipient id: asks from the friend list or typed, then runs that way |
+| `Recipient_PickFriend` | @bug: r is not set when the step is neither 0 nor 1 |
+| `Recipient_StepOpenFriendList` | Builds the friend list rows and widgets for picking |
+| `Recipient_TypeId` | Types the recipient's id: opens the software keyboard, then follows it |
+| `MsgTarget_OpenKeyboard` | Opens the software keyboard on a message target's id and goes on a step |
+| `MsgTarget_TakeFriend` | Takes the friend picked from the list as the recipient |
+| `WriteMail_RunThenRestart` | The same as WriteMail_RunInDialog, for a second caller |
+| `WriteMail_StepSetup` | First step of write mail: clears the widgets and builds the screen's rows |
+
+Made by `tools/signs.py`.

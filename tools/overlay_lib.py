@@ -29,12 +29,18 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import folders  # noqa: E402
 import mwo_sections  # noqa: E402
 
 R_26, R_HI16, R_LO16, R_GPREL16, R_LITERAL = 4, 5, 6, 7, 8
 MASKS = {R_26: 0xFC000000, R_HI16: 0xFFFF0000, R_LO16: 0xFFFF0000, R_GPREL16: 0xFFFF0000, R_LITERAL: 0xFFFF0000}
 SHN_UNDEF, SHN_RESERVED, STB_LOCAL, STT_SECTION = 0, 0xFF00, 0, 3
 SYMBOL_LINE = re.compile(r"^\s*(\w+)\s*=\s*(0x[0-9A-Fa-f]+)\s*;")
+
+
+def object_name(src):
+    """What tools/build.py calls the object of a source file"""
+    return src.relative_to(ROOT).as_posix().replace("/", "_") + ".o"
 
 
 def s16(v):
@@ -119,9 +125,11 @@ class Overlay:
     def own_c(self):
         """The functions the target's own and shared C define, linked or held back, from the last build's objects"""
         out = set()
-        for prefix in (f"src_shared_{self.target}_", f"src_{self.elf}_{self.target}_"):
-            for obj in (self.build / "c").glob(prefix + "*.o"):
-                out.update(n[len(".text."):] for n, _ in mwo_sections.sections(obj) if n.startswith(".text."))
+        for owner in (folders.BOTH, self.elf):
+            for src in folders.sources(owner, self.target):
+                obj = self.build / "c" / object_name(src)
+                if obj.exists():
+                    out.update(n[len(".text."):] for n, _ in mwo_sections.sections(obj) if n.startswith(".text."))
         if not out:
             sys.exit(f"{self.build}: no compiled C: build {self.key}.{self.target} first")
         return out
@@ -212,7 +220,7 @@ def piece_names(ov, starts_list):
     """A function that gives the name the splitter uses, or will use, for a piece at an address."""
     pieces, taken = ov.pieces(), set(ov.listed(without=starts_list))
     if ov.key != "f1":      # File 1's address names mean File 1's functions in the shared C and lists
-        for src in (ROOT / "src/shared" / ov.target).rglob("*.c"):
+        for src in folders.sources(folders.BOTH, ov.target):
             taken.update(re.findall(r"\bfunc_[0-9A-F]{8}\b", src.read_text()))
 
     def name(address):
@@ -353,9 +361,8 @@ def main():
         sys.exit(__doc__)
     key, dest_name, lib_name = sys.argv[1:]
     dest, lib = Overlay(key, dest_name), Overlay(key, lib_name)
-    sources = {}
-    for src in (ROOT / "src").rglob("*.c"):
-        sources[src.relative_to(ROOT).as_posix().replace("/", "_") + ".o"] = src.relative_to(ROOT).as_posix()
+    sources = {object_name(src): src.relative_to(ROOT).as_posix() for owner in (folders.BOTH, lib.elf)
+               for src in folders.sources(owner, lib_name)}
     objs = {}
     funcs = []
     for obj, sec, addr in lib.linked_c():

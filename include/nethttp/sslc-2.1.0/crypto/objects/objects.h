@@ -675,7 +675,7 @@ extern "C" {
 #define LN_ns_sgc			"Netscape Server Gated Crypto"
 #define NID_ns_sgc          139
 
-#include "openbn/sslc-2.1.0/crypto/bio/bio.h"
+#include "ssl/crypto/bio/bio.h"
 #include "nethttp/sslc-2.1.0/crypto/asn1/asn1.h"
 
 #define     OBJ_create_and_add_object(a,b,c) OBJ_create(a,b,c)

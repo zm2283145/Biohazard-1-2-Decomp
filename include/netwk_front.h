@@ -37,7 +37,8 @@ typedef struct NetFrontWork {
     u8 unk42F;                      /* 0x42F: the name list's cursor (namelist_widget_update) */
     s8 unk430;                      /* 0x430: msgbox_task_yesno's step */
     u8 unk431[3];
-    s8 unk434;                      /* 0x434: counted down each frame */
+    s8 eatFrames;                   /* 0x434: while above 0 the system menu's button is ignored; counted down each
+                                       frame (Lb_eat_to_eat sets 4 when the keyboard closes) */
     u8 unk435;                      /* 0x435: msgbox_task_yesno's cursor */
     s16 unk436;                     /* 0x436: msgbox_task_yesno's wait */
     u8 unk438;                      /* 0x438: the name list is chosen */
@@ -102,7 +103,7 @@ typedef struct NetFrontWork {
     s8 unk966;                      /* 0x966 */
     u8 unk967;                      /* 0x967 */
     u8 unk968[0x970 - 0x968];
-    s32 unk970;                     /* 0x970: frames left for the quick entry (select_first_eligible_open_room_or_fallback_empty_slot) */
+    s32 unk970;                     /* 0x970: frames left for the quick entry (QuickEntry_PickRoom) */
     s32 unk974;                     /* 0x974: frames left for the room entry */
     u8 unk978;
     s8 unk979;                      /* 0x979 */
@@ -180,11 +181,11 @@ typedef struct NetListedView {
     u8 unk8D9[0x19DC - 0x8D9 + BY_GAME(0, 0x21F)];
     char own[0x10];                 /* 0x19DC: compared with the rooms' names to find ours (func_005B2C10) */
     u8 unk19EC[0x1AC0 - 0x19EC];
-    s16 unk1AC0;                    /* 0x1AC0: copied to the front work's unkC (func_005CF950) */
+    s16 unk1AC0;                    /* 0x1AC0: copied to the front work's unkC (take_match_characters) */
     s16 unk1AC2;                    /* 0x1AC2: to unk9 */
     s16 unk1AC4;                    /* 0x1AC4: to unk8 */
     u8 unk1AC6[0x1B04 - 0x1AC6];
-    NetRoomRec match[4];            /* 0x1B04: the rooms of cnLBS_Get_MatchInfomation's answer (func_005CFBF0) */
+    NetRoomRec match[4];            /* 0x1B04: the rooms of cnLBS_Get_MatchInfomation's answer (reread_match_info) */
     NetRoomRec rec[4];              /* 0x29A4 */
     NetRoomRec picked;              /* 0x3844 */
 } NetListedView;
@@ -227,7 +228,7 @@ typedef struct {
     u8 unk0[0x56];
     char name[0x41];                /* 0x56 */
     u8 count;                       /* 0x97 */
-    u8 unk98;                       /* 0x98: this row's value can be moved (arealist_cursor_move) */
+    u8 unk98;                       /* 0x98: this row's value can be moved (RoomSearch_StepChoice) */
     u8 unk99;
     u8 unk9A;                       /* 0x9A: the value picked, from unk9B to unk9C */
     u8 unk9B[0xBD - 0x9B];

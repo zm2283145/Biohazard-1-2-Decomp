@@ -63,15 +63,15 @@
 #include <string.h>
 #include <errno.h>
 
-#include "openbn/sslc-2.1.0/e_os.h"
+#include "ssl/e_os.h"
 
-#include "openbn/sslc-2.1.0/crypto/buffer/buffer.h"
-#include "openbn/sslc-2.1.0/crypto/bio/bio.h"
-#include "openbn/sslc-2.1.0/crypto/crypto.h"
+#include "ssl/crypto/buffer/buffer.h"
+#include "ssl/crypto/bio/bio.h"
+#include "ssl/crypto/crypto.h"
 #include "nethttp/sslc-2.1.0/crypto/evp/evp.h"
-#include "openbn/sslc-2.1.0/crypto/stack/stack.h"
+#include "ssl/crypto/stack/stack_2.h"
 #include "nethttp/sslc-2.1.0/crypto/x509/x509.h"
-#include "openbn/sslc-2.1.0/crypto/err/err.h"
+#include "ssl/crypto/err/err_2.h"
 #include "nethttp/sslc-2.1.0/ssl/ssl.h"
 
 /* SSL-C: the SSL layer calls the SSLCERT_* methods of RCOM, not the X509_*

@@ -1,7 +1,0 @@
-// cc: ee-gcc2.96 -O2 -G0
-/* insdnas: an empty function. */
-
-/* likely: __env_unlock (low; Syphon Filter's decomp names these bytes so; nothing here shows a use) */
-// src: SYPHON src/lib/libc/libc.c Newlib_EnvUnlock
-void func_006AF310(void) {
-}

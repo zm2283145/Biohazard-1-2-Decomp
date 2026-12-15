@@ -2,7 +2,7 @@
 #ifndef NETHTTP_SSLC_X509_OBJ_H
 #define NETHTTP_SSLC_X509_OBJ_H
 
-#include "pes6/types.h"
+#include "http/types_5.h"
 
 typedef struct {
     /* 0x00 */ char unk_00[0x14];

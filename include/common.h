@@ -25,6 +25,13 @@ typedef unsigned __int128 u128;
 /* A field not named in its struct yet (first drafts; grep for FIELD to name them). */
 #define FIELD(p, type, off) (*(type *)((u8 *)(p) + (off)))
 
+/* Stops the compiler when a shared struct no longer has its proven size. */
+#define SIZE_CHECK(type, size) typedef char type##_has_a_wrong_size[sizeof(type) == (size) ? 1 : -1]
+
+/* Stops the compiler when a member of a shared struct is no longer at its proven offset. */
+#define OFFSET_CHECK(type, member, offset) \
+    typedef char type##_##member##_has_a_wrong_offset[(u32)&((type *)0)->member == (offset) ? 1 : -1]
+
 #ifndef NULL
 #define NULL 0
 #endif

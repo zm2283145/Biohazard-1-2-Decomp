@@ -1,8 +1,8 @@
 // symbols that live in the netwk overlay
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
-// src: MH2 0x00364540
-ObjAttach_FreeUnkept = 0x00540390; // type:func
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
+// src: BEHAVIOUR the lobby's frame: reads the pad, then runs the current lobby screen (b20)
+Lobby_RunFrame = 0x00540390; // type:func guess
 // src: MH1 0x005C09B0
 cnLbc_CheckInFloorOrder = 0x00540B80; // type:func
 // src: MH2 0x007B18A0
@@ -13,11 +13,39 @@ cpn_GetCNData = 0x00542DE0; // type:func
 Lb_eat_to_eat = 0x005432B0; // type:func
 // src: MH1 0x005C1600
 CallBack_Event_RoomCapacity = 0x0054DDB0; // type:func
+// src: BEHAVIOUR takes the member cnLBS_Get_RoomLeaveUser names off the room's member list and, as the room's owner, sends the new member word
+Room_RemoveLeaver = 0x0054E220; // type:func guess
 // src: MH1 0x005C1180
+// src: MH1 0x0025FAB0 (same place in the soft keyboard code; it calls sk_init_mode)
+SoftKeyboard_set = 0x00553470; // type:func
+// src: MH1 0x0025FC60 (same place in the soft keyboard code, same steps)
+sk_init_mode = 0x00553610; // type:func
+// src: MH1 0x00260370 (same place in the soft keyboard code, same steps)
+sk_cursor_mv = 0x00553BB0; // type:func
+// src: MH1 0x00260720 (same place in the soft keyboard code, same steps)
+sk_moji_input = 0x00553F30; // type:func
+// src: MH1 0x00260B90 (same place in the soft keyboard code, same steps)
+sk_zen_han_chg = 0x005542C0; // type:func
+// src: MH1 0x00260C30 (same place in the soft keyboard code, same steps)
+sk_backspace = 0x00554360; // type:func
+// src: MH1 0x00260DD0 (same place in the soft keyboard code, same steps)
+sk_speaking = 0x005544F0; // type:func
+// src: MH1 0x00260E60 (same place in the soft keyboard code, same steps)
+sk_pltchange = 0x00554530; // type:func
+// src: MH1 0x00261430 (same place in the soft keyboard code, same steps)
+dakuten_ck = 0x00554AE0; // type:func
 // src: MH1 0x00261510
 Han2zen = 0x00554BB0; // type:func
-// src: MH2 0x00364100
-Obj_FreeUnkept = 0x00555EA0; // type:func
+// src: MH1 0x002615B0 (after dakuten_ck and Han2zen in MH1's order; draws a key's box like disp_keybase2)
+disp_keybase = 0x00554C40; // type:func
+// src: MH1 0x002624F0 (same place in the soft keyboard code, same steps)
+sk_daisyo_chg = 0x00555BC0; // type:func
+// src: MH1 0x002627B0 (same place in the soft keyboard code, same steps)
+kbd_free_set = 0x00555E50; // type:func
+// src: MH1 0x00262800 (same place, same step: clears softkeyboard's USB-read flag)
+kbdExecServer_flag_clear = 0x00555EA0; // type:func
+// src: MH1 0x00262810 (same place in the soft keyboard code, same steps)
+yn_mask_char_check = 0x00555EB0; // type:func
 // src: MH1 0x005AA590
 _cnet_RecvFromLbs_RequestConnectionPair = 0x00556420; // type:func
 // src: MH1 0x005AA5C0
@@ -26,10 +54,15 @@ _cnet_RecvFromLbs_RequestFirstData = 0x00556450; // type:func
 _cnet_RecvFromLbs_NoticeUserId = 0x00556520; // type:func
 // src: MH2 0x00707730
 LobbyNotify_LoginDone = 0x005566B0; // type:func
+// src: BEHAVIOUR handler of the server request 0x6105 during the login; fills CnetSys_w.warnmsg; MH1 naming of its kind
+_cnet_RecvFromLbs_RequestWarningMessage = 0x005566E0; // type:func guess
 // src: MH1 0x005AAAA0
-func_00556880 = 0x00556880; // type:func
+// src: MH1-SYM __cnet_SendAns_WarningMessage 0x005AAAA0 (answers 0x6105)
+__cnet_SendAns_WarningMessage = 0x00556880; // type:func
 // src: MH1 0x005AAC80
 __cnet_SendReq_TopInformation = 0x00556A60; // type:func
+// src: BEHAVIOUR handler of the answer 0x614C (bioserver: message of the day); fills CnetSys_w.topinfo, which cnLBS_Read_TopInformation clears before it asks
+_cnet_RecvFromLbs_AnswerTopInformation = 0x00556AB0; // type:func guess
 // src: MH1 0x005AADE0
 __cnet_Login_Return = 0x00556BC0; // type:func
 // src: MH1 0x005AB430
@@ -70,8 +103,8 @@ __cnet_SendSet_Logout = 0x00558490; // type:func
 LobbyReq_LobbyLeave = 0x00558540; // type:func
 // src: MH1 0x005AD970
 __cnet_SendSet_ShutDown = 0x005585B0; // type:func
-// src: MH1 0x005AD8A0
-_cnet_RecvFromLbs_AnswerLogOut = 0x00558600; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerShutDown 0x005AD9C0
+_cnet_RecvFromLbs_AnswerShutDown = 0x00558600; // type:func
 // src: MH1 0x005ADA50
 _cnet_RecvFromLbs_RequestLineCheck = 0x00558690; // type:func
 // src: MH1 0x005ADA80
@@ -98,8 +131,8 @@ GetRecvDataOption = 0x00558870; // type:func
 GetRecvDataOption3 = 0x005588B0; // type:func
 // src: MH1 0x005ADCE0
 __cnet_Recv_ServerMessage = 0x00558920; // type:func
-// src: MH2 0x00719240
-LobbyMsg_ReadU8U8Str = 0x00558AC0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_Recv_ByteByteString 0x005ADE90
+__cnet_Recv_ByteByteString = 0x00558AC0; // type:func
 // src: MH1 0x005ADEE0
 SetSendCommand = 0x00558B10; // type:func
 // src: MH1 0x005ADFE0
@@ -124,8 +157,8 @@ SetSendStringData2 = 0x00558DF0; // type:func
 SetSendEncodeStringData = 0x00558E90; // type:func
 // src: MH1 0x005AE300
 Write_Socket = 0x00558F30; // type:func
-// src: MH1 0x005ACB00
-__cnet_SendReq_MatchRejection = 0x00559070; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_PersonalDataChange 0x005A3470
+__cnet_SendReq_PersonalDataChange = 0x00559070; // type:func
 // src: MH1 0x005A34D0
 cnLBS_Send_PersonalData = 0x005590D0; // type:func
 // src: MH1 0x005A3570
@@ -146,22 +179,22 @@ __cnet_SendReq_PersonalDataRegisted = 0x005593F0; // type:func
 __cnet_KeepEntryFloorInfo = 0x005595D0; // type:func
 // src: MH1 0x005A3A30
 __cnet_ClearEntryFloorInfo = 0x00559620; // type:func
-// src: MH2 0x0070B7C0
-cnLBS_PlazaExit = 0x00559730; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_Read_PlazaCount 0x005A3B60
+cnLBS_Read_PlazaCount = 0x00559730; // type:func
 // src: MH2 0x0070C0F0
 LobbyReq_Level0Kind = 0x00559800; // type:func
 // src: MH1 0x005A3FF0
 cnLBS_Read_PlazaExplain = 0x00559BB0; // type:func
-// src: MH2 0x00703410
-LobbyReq_Level1Count = 0x00559E20; // type:func
-// src: MH2 0x007034E0
-LobbyReq_Level1Name = 0x00559EF0; // type:func
-// src: MH1 0x005A4930
-_cnet_RecvFromLbs_AnswerLobbyEntry = 0x0055A520; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_Read_LobbyCount 0x005A42F0
+cnLBS_Read_LobbyCount = 0x00559E20; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_Read_LobbyName 0x005A43C0
+cnLBS_Read_LobbyName = 0x00559EF0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerLobbyExit 0x005A49E0
+_cnet_RecvFromLbs_AnswerLobbyExit = 0x0055A520; // type:func
 // src: MH1 0x005A4A20
 cnLBS_Read_RoomAllocation = 0x0055A560; // type:func
-// src: MH2 0x00713970
-LobbyReq_Level2Count = 0x0055A5C0; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_Read_RoomCount 0x005A4A80
+cnLBS_Read_RoomCount = 0x0055A5C0; // type:func
 // src: MH2 0x00713CB0
 LobbyReq_Level2Name = 0x0055A690; // type:func
 // src: MH1 0x005A50F0
@@ -180,12 +213,12 @@ cnLBS_Read_RoomRuleAllocation = 0x0055B4C0; // type:func
 cnLBS_Read_RoomPasswordPermission = 0x0055B6C0; // type:func
 // src: MH2 0x00716A10
 __cnet_SendReq_RoomPasswordPermission = 0x0055B780; // type:func
-// src: MH1 0x005A5EE0
-__cnet_SendReq_RoomPasswordInfo = 0x0055BAA0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RoomMember 0x005A60E0
+__cnet_SendReq_RoomMember = 0x0055BAA0; // type:func
 // src: MH2 0x00704430
 LobbyReq_EnterLevels = 0x0055BB90; // type:func
-// src: MH2 0x007044F0
-LobbyPkt_EnterLevels = 0x0055BC90; // type:func
+// src: BEHAVIOUR sends the plaza, lobby and room cnLBS_AppointJump asks for
+__cnet_SendReq_AppointJump = 0x0055BC90; // type:func guess
 // src: MH1 0x005A6290
 _cnet_RecvFromLbs_AnswerTopPageJump = 0x0055BD30; // type:func
 // src: MH2 0x007067F0
@@ -196,8 +229,8 @@ LobbyReq_TownMsgTo = 0x0055BF80; // type:func
 cnetGet_Room_LastRecvNumber = 0x0055C0A0; // type:func
 // src: MH1 0x005A66D0
 _cnet_RecvFromLbs_BothGameJoin = 0x0055C100; // type:func
-// src: MH1 0x005A5320
-_cnet_RecvFromLbs_AnswerRoomCreate = 0x0055C5A0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_BothRoomExit 0x005A6CE0
+_cnet_RecvFromLbs_BothRoomExit = 0x0055C5A0; // type:func
 // src: MH1 0x005A6D20
 _cnet_RecvFromLbs_NoticePlazaRemove = 0x0055C5E0; // type:func
 // src: MH1 0x005A6D60
@@ -224,12 +257,12 @@ LobbyPkt_TownMsgTo = 0x0055E500; // type:func
 __cnet_Recv_GameJoin = 0x0055E640; // type:func
 // src: MH1 0x005A9130
 __cnet_Recv_RuleControl = 0x0055E760; // type:func
-// src: MH1 0x005A9F50
-__cnet_SendReq_TimingValue = 0x0055EAF0; // type:func
-// src: MH2 0x00705130
-LobbyReq_CurrentPlace = 0x0055EB50; // type:func
-// src: MH2 0x00705230
-LobbyPkt_CurrentPlace = 0x0055EBC0; // type:func
+// src: guess in Capcom's pattern: sends 0x6210, which _cnet_RecvFromLbs_AnswerAnnexEntry answers (MH1's __cnet_SendReq_TimingValue sends 0x6890)
+__cnet_SendReq_AnnexEntry = 0x0055EAF0; // type:func guess
+// src: weak: MH1's cnLBS_Read_CurrentPlace has this shape, but this one sends 0x6211, leaving the annex (MH1's sends 0x6891); the name waits for the callers' owner
+cnLBS_Read_CurrentPlace = 0x0055EB50; // type:func
+// src: guess in Capcom's pattern: sends 0x6211, which _cnet_RecvFromLbs_AnswerAnnexExit answers (MH1's __cnet_SendReq_CurrentPlace sends 0x6891)
+__cnet_SendReq_AnnexExit = 0x0055EBC0; // type:func guess
 // src: MH1 0x005A9520
 _cnet_RecvFromLbs_NoticeAnnexLeaver = 0x0055EF10; // type:func
 // src: MH1 0x005A9530
@@ -241,17 +274,19 @@ _cnet_RecvFromLbs_NoticeMailMessage = 0x0055F510; // type:func
 // src: MH1 0x005A2BF0
 __cnet_Recv_MailMessage = 0x0055F6E0; // type:func
 // src: MH2 0x00701C10
-LobbyReq_DlFileInfo = 0x0055F730; // type:func
-// src: MH1 0x005A6150
-_cnet_RecvFromLbs_AnswerRoomMember = 0x0055F7F0; // type:func
+LobbyReq_SearchUser = 0x0055F730; // type:func guess
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerSearchUser 0x005A2D10
+_cnet_RecvFromLbs_AnswerSearchUser = 0x0055F7F0; // type:func
 // src: MH1 0x005A6190
 __cnet_Recv_SearchUser = 0x0055F8A0; // type:func
-// src: MH2 0x0070AAD0
-LobbyPkt_PartyRoom = 0x0055F980; // type:func
+// src: MH1 src/lobby/cnet/cnlbs.c cnLBS_AnswerAdminMessage, the same code but for the command index (0x6706)
+cnLBS_AnswerAdminMessage = 0x0055F980; // type:func guess
+// src: BEHAVIOUR handler of the answers 0x6709 and 0x670A: a count, then each user id, handle name and mini data
+_cnet_RecvFromLbs_AnswerUserSearch = 0x0055F9C0; // type:func guess
 // src: MH1 0x005ABF80
 _cnet_RecvFromLbs_MatchStart = 0x0055FA70; // type:func
-// src: MH1 0x005A57C0
-__cnet_SendReq_SetRoomProperty = 0x0055FAF0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_MatchEntry 0x005AC010
+__cnet_SendReq_MatchEntry = 0x0055FAF0; // type:func
 // src: MH1 0x005ACC20
 _cnet_RecvFromLbs_NoticePatchStart = 0x00560690; // type:func
 // src: MH1 0x005ACCA0
@@ -461,7 +496,7 @@ set_TR_position = 0x00585CC0; // type:func
 // src: MH1 0x00605A40
 set_TH_TD_position = 0x00585F20; // type:func
 // src: MH1 0x00606000
-check_upTD_rowspan2 = 0x005864B0; // type:func
+Layout_CellAbove = 0x005864B0; // type:func
 // src: MH2 0x0074EDD0
 Layout_MergeColumns = 0x00587620; // type:func
 // src: MHG 0x002128D0
@@ -484,8 +519,7 @@ dialog_close_set = 0x00595300; // type:func
 mc_bs_chg = 0x00596180; // type:func
 // src: MH1 0x002702D0
 ncm_char_length = 0x00596210; // type:func
-// src: MH1 0x00100B10
-str_stop_all = 0x00598B30; // type:func
+step_card_check = 0x00598B30; // type:func guess
 // src: MH2 0x00741FD0
 Prim_Tri = 0x00599240; // type:func
 // src: MH2 0x00363D50
@@ -784,30 +818,147 @@ api_funcent = 0x005A4220; // type:func
 syn_2to3 = 0x005A4B50; // type:func
 // src: MH1 0x00249D60
 apis_dicname = 0x005A4B90; // type:func
-// src: MH2 0x00324230
-StageObj_FreeUnkept = 0x005A5030; // type:func
+// src: MH1 0x002640C0 (same place in the hard keyboard code, same steps: reads the USB key once a frame)
+kbdExecServer = 0x005A5030; // type:func
+hk_get_key_state = 0x005A50F0; // type:func guess
+// src: MH1 0x00264180 (same place in the hard keyboard code, same steps)
+HardKeyboard_move = 0x005A5140; // type:func
+// src: MH1 0x00264200 (same place in the hard keyboard code, same steps)
+hk_kbd_input = 0x005A51C0; // type:func
+// src: MH1 0x00264D70 (same place in the hard keyboard code, same steps)
+hk_alt_key_ck = 0x005A5B00; // type:func
+// src: MH1 0x00264D80 (same place in the hard keyboard code, same steps)
+hk_shift_key_ck = 0x005A5B10; // type:func
+// src: MH1 0x00264D90 (same place in the hard keyboard code, same steps)
+hk_ctrl_key_ck = 0x005A5B20; // type:func
+// src: MH1 0x00264DA0 (same place in the hard keyboard code, same steps)
+hk_kanainp_ck = 0x005A5B30; // type:func
+// src: MH1 0x00264DB0 (same place in the hard keyboard code, same steps)
+hk_kanainp_chg = 0x005A5B40; // type:func
+// src: MH1 0x00264DD0 (same place in the hard keyboard code, same steps)
+hk_kanainp_clr = 0x005A5B60; // type:func
+// src: MH1 0x00264DE0 (same place in the hard keyboard code, same steps)
+hk_key_esc = 0x005A5B70; // type:func
+// src: MH1 0x00264E90 (same place in the hard keyboard code, same steps)
+hk_key_space = 0x005A5C10; // type:func
+// src: MH1 0x00264F50 (same place in the hard keyboard code, same steps)
+hk_key_backspace = 0x005A5CA0; // type:func
+// src: MH1 0x00265000 (same place in the hard keyboard code, same steps)
+hk_key_dakuten = 0x005A5D40; // type:func
+// src: MH1 0x00265060 (same place in the hard keyboard code, same steps)
+hk_key_handakuten = 0x005A5D90; // type:func
+// src: MH1 0x002650C0 (same place in the hard keyboard code; hk_kbd_input sends it USB key 0x39)
+hk_key_eisuu = 0x005A5DE0; // type:func
+// src: MH1 0x002652B0 (same place in the hard keyboard code, same steps)
+hk_key_f1 = 0x005A5FC0; // type:func
+// src: MH1 0x00265300 (same place in the hard keyboard code, same steps)
+hk_key_f2 = 0x005A6000; // type:func
+// src: MH1 0x00265350 (same place in the hard keyboard code, same steps)
+hk_key_f3 = 0x005A6040; // type:func
+// src: MH1 0x002653F0 (same place in the hard keyboard code, same steps)
+hk_key_f4 = 0x005A60E0; // type:func
+// src: MH1 0x00265490 (same place; hk_kbd_input sends it USB key 0x3F, F6)
+hk_key_f6 = 0x005A6180; // type:func
+// src: MH1 0x00265670 (same place; hk_kbd_input sends it USB key 0x40, F7)
+hk_key_f7 = 0x005A6340; // type:func
+// src: MH1 0x00265790 (same place in the hard keyboard code, same steps)
+hk_key_home = 0x005A6450; // type:func
+// src: MH1 0x002657F0 (same place in the hard keyboard code, same steps)
+hk_key_delete = 0x005A6490; // type:func
+// src: MH1 0x002658D0 (same place; hk_kbd_input sends it USB key 0x4D, End)
+hk_key_end = 0x005A6570; // type:func
+// src: MH1 0x002659A0 (same place in the hard keyboard code, same steps)
+hk_cursor_mv = 0x005A65E0; // type:func
+// src: MH1 0x00265AD0 (same place in the hard keyboard code, same steps)
+hk_cursor_check = 0x005A66F0; // type:func
+// src: MH1 0x00265B50 (same place; hk_kbd_input sends it USB key 0x4F, Right)
+hk_key_r_cursor = 0x005A6760; // type:func
+// src: MH1 0x00265D30 (same place; hk_kbd_input sends it USB key 0x50, Left)
+hk_key_l_cursor = 0x005A6910; // type:func
+// src: MH1 0x00265EE0 (same place; hk_kbd_input sends it USB key 0x52, Up)
+hk_key_u_cursor = 0x005A6A90; // type:func
+// src: MH1 0x00265F50 (same place; hk_kbd_input sends it USB key 0x51, Down)
+hk_key_d_cursor = 0x005A6AF0; // type:func
+// src: MH1 0x00265FC0 (same place; hk_kbd_input sends it USB key 0x88, Katakana/Hiragana)
+hk_key_kata_hira = 0x005A6B50; // type:func
+// src: MH1 0x002660E0 (same place; hk_kbd_input sends it USB key 0x8A, Henkan)
+hk_key_henkan = 0x005A6C60; // type:func
+// src: MH1 0x002661E0 (same place; hk_kbd_input sends it USB key 0x8B, Muhenkan)
+hk_key_muhenkan = 0x005A6D40; // type:func
+// src: MH1 0x00266250 (same place in the hard keyboard code, same steps)
+cmd_delete = 0x005A6DB0; // type:func
+// src: MH1 0x002662F0 (same place; hk_kbd_input sends it USB key 0x35, Hankaku/Zenkaku)
+hk_key_han_zen = 0x005A6E50; // type:func
+// src: MH1 0x00266350 (same place in the hard keyboard code, same steps)
+roma_ck_sub = 0x005A6EB0; // type:func
+// src: MH1 0x00266680 (same place in the hard keyboard code, same steps)
+hk_roma_ck = 0x005A71B0; // type:func
 // src: MH1 0x002667E0
 hk_yn_hardkeyboard_check = 0x005A7300; // type:func
+// src: MH1 0x002668B0 (same place in the hard keyboard code, same steps)
+cmd_kakutei_all = 0x005A73C0; // type:func
 // src: MH1 0x002669B0
 kbd_insert = 0x005A74C0; // type:func
+// src: MH1 0x00266B20 (next in MH1's order after sk_set_yn_kigou_f; hk_kbd_input runs it on Enter in symbol mode)
+sk_yn_kigou_func = 0x005A7610; // type:func
 // src: MH1 0x00535240
 Lb_mix_init_member = 0x005A7C80; // type:func
 // src: MH1 0x00537BA0
 Lb_shop_tag_init = 0x005A8470; // type:func
+// src: BEHAVIOUR moves the character choice cursor back or on, passing over the characters other members hold
+CharChoice_MoveCursor = 0x005ADBB0; // type:func guess
+// src: BEHAVIOUR widget task: draws one numbered line of a list of users (8-byte id, 16-byte handle name, state caption)
+UserList_DrawLine = 0x005BA960; // type:func guess
 // src: MH1 0x005B53F0
 connect_ps2 = 0x005BB5F0; // type:func
+// src: MH1 0x00262A90 (same place in the soft keyboard code, same steps)
+sk_conv_init = 0x005BE140; // type:func
+// src: MH1 0x00262AD0 (same place in the soft keyboard code, same steps)
+kata_kouho_set = 0x005BE190; // type:func
+// src: MH1 0x00262BE0 (same place in the soft keyboard code, same steps)
+get_kouho_suu = 0x005BE2A0; // type:func
+// src: MH1 0x00262D10 (same place in the soft keyboard code, same steps)
+cmd_henkan = 0x005BE3D0; // type:func
+// src: MH1 0x00262E50 (same place in the soft keyboard code, same steps)
+cmd_muhenkan = 0x005BE500; // type:func
+// src: MH1 0x00262EF0 (same place in the soft keyboard code, same steps)
+sk_henkan_sub = 0x005BE590; // type:func
+// src: MH1 0x00262F70 (same place in the soft keyboard code, same steps)
+kbd_yn_kigou_kakutei = 0x005BE610; // type:func
 // src: MH1 0x00262FF0
 kouhogun_table_set = 0x005BE690; // type:func
 // src: MH1 0x00263090
 yn_kouho_work_set = 0x005BE730; // type:func
-// src: MH2 0x00315030
-Kbd_OpenConv = 0x005BF380; // type:func
-// src: MH2 0x00314E00
-Sjis_PrevCharSize = 0x005BF390; // type:func
-// src: MH2 0x00314EF0
-Sjis_CharSizeAt = 0x005BF430; // type:func
+// src: MH1 0x002630D0 (same place in the soft keyboard code, same steps)
+yn_kigou_inbuf_set = 0x005BE770; // type:func
+// src: MH1 0x00263140 (same place in the soft keyboard code, same steps)
+Set_KouhoTableSub = 0x005BE7E0; // type:func
+// src: MH1 0x002633A0 (same place in the soft keyboard code, same steps)
+Set_KouhoTable = 0x005BEA10; // type:func
+// src: MH1 0x00263560 (same place in the soft keyboard code, same steps)
+cmd_prev_kouho = 0x005BEBA0; // type:func
+// src: MH1 0x002636E0 (same place in the soft keyboard code, same steps)
+cmd_next_kouho = 0x005BED10; // type:func
+// src: MH1 0x00263830 (same place in the soft keyboard code, same steps)
+cmd_prev_bun = 0x005BEE50; // type:func
+// src: MH1 0x00263910 (same place in the soft keyboard code, same steps)
+cmd_next_bun = 0x005BEF30; // type:func
+// src: MH1 0x002639C0 (same place in the soft keyboard code, same steps)
+kbd_Disp_KouhoGun = 0x005BEFE0; // type:func
+// src: MH1 0x00263D20 (same place in the soft keyboard code, after kbd_Disp_KouhoGun: opens the dictionary)
+comkan_init = 0x005BF380; // type:func
+// src: MH1 0x00263D30 (same place in the soft keyboard code: the size of the letter before pos)
+sk_letlenB = 0x005BF390; // type:func
+// src: MH1 0x00263E20 (same place in the soft keyboard code: the size of the letter at pos)
+sk_letlenU = 0x005BF430; // type:func
+// src: MH1 0x00263F60 (same place in the soft keyboard code; hk_key_dakuten runs it)
+cmd_dakuten = 0x005BF540; // type:func
+// src: MH1 0x00263FF0 (same place in the soft keyboard code; hk_key_handakuten runs it)
+cmd_handakuten = 0x005BF5D0; // type:func
 // src: MH1 0x005AE320
 lbs_encode_ex = 0x005BF6A0; // type:func
+// src: BEHAVIOUR one frame of scrolling a list by the held pad directions, one row at a time or two with the shoulder buttons
+PagedList_Scroll = 0x005BF9E0; // type:func guess
 // src: MH2 0x00753B50
 inflate_blocks_reset = 0x005C10F0; // type:func
 // src: MH2 0x00753C10
@@ -874,14 +1025,14 @@ yn_netcnf_get_filename = 0x005C80E0; // type:func
 Yn_ParseAddress = 0x005C8110; // type:func
 // src: MH1 0x00534B90
 yn_netcnf_num_to_ip = 0x005C8170; // type:func
-// src: MH2 0x00AD0D60
-Yn_SjisToUtf8 = 0x005C84F0; // type:func
+// src: MH1-SYM yn yn_sjis_to_utf8
+yn_sjis_to_utf8 = 0x005C84F0; // type:func
 // src: MH1 0x00539140
 yn_adname_font_sub = 0x005CC160; // type:func
 // src: MH1 0x00539B60
 yn_dialog_font_ip_sub = 0x005CCB20; // type:func
-// src: MH2 0x00ACDA70
-Yn_Print = 0x005CCC90; // type:func
+// src: MH1-SYM yn yn_printf
+yn_printf = 0x005CCC90; // type:func
 // src: MH2 0x00ACDBF0
 Yn_CopyForPrint = 0x005CCDF0; // type:func
 // src: MH1 0x0053A100
@@ -907,9 +1058,11 @@ yn_mc_gmfile_save = 0x005D0DA0; // type:func
 // src: MH1 0x0053B1C0
 yn_mc_error_conv = 0x005D0DB0; // type:func
 // src: MH2 0x007018F0
-LobbyReq_DlData = 0x005D1100; // type:func
+// src: guess in Capcom's pattern: books a slot and sends 0x6882
+cnLBS_Read_DlData = 0x005D1100; // type:func guess
 // src: MH2 0x00701A20
-LobbyPkt_DlData = 0x005D1260; // type:func
+// src: guess in Capcom's pattern: sends 0x6882 with an offset and a length
+__cnet_SendReq_DlData = 0x005D1260; // type:func guess
 // src: MH2 0x007EEC10
 gErrorPageHead = 0x005E1A80;
 // src: MH2 0x007EED60
@@ -1050,8 +1203,8 @@ msgbox_task_yesno = 0x00547E80; // type:func guess
 net_action_if_link_ready = 0x00549810; // type:func guess
 // src: PAL-SERVER netwk 0x005B24E0 GUESS (confidence: high)
 lobby_menu_state_dispatch = 0x0054A910; // type:func guess
-// src: PAL-SERVER netwk 0x005B3B70 GUESS (confidence: high)
-can_enter_room_for_mode = 0x0054C0F0; // type:func guess
+// src: MH1-SYM check_top_information_level in MH1 lb_cli.c: the same switch on the level's low byte (b19-wanted)
+check_top_information_level = 0x0054C0F0; // type:func
 // src: PAL-SERVER netwk 0x005B47A0 GUESS (confidence: high)
 error_notice_timeout_widget = 0x0054CD20; // type:func guess
 // src: PAL-SERVER netwk 0x005B4860 GUESS (confidence: medium)
@@ -1112,8 +1265,8 @@ cnLBS_Get_TopInformation = 0x00556A20; // type:func guess
 _cnet_RecvFromLbs_RequestTelephoneNumber = 0x00556C10; // type:func
 // src: MH1-SYM lobby 0x005AAE40
 _cnet_RecvFromLbs_RequestPersonalDataRegist = 0x00556C20; // type:func
-// src: PAL-SERVER netwk 0x005BDD60 GUESS (confidence: medium)
-copy_39_dwords_to_0x6cc064 = 0x00556C30; // type:func guess
+// src: BEHAVIOUR keeps the record of the match just played for __cnet_SendAns_BattleResult
+cnLBS_Set_BattleResult = 0x00556C30; // type:func guess
 // src: MH1-SYM lobby 0x005AB600
 __cnet_SendReq_UserID = 0x00557A30; // type:func
 // src: MH1-SYM lobby 0x005AB8D0
@@ -1128,8 +1281,8 @@ __cnet_Recv_Byte = 0x00558960; // type:func
 __cnet_Recv_Word = 0x00558970; // type:func
 // src: MH1-SYM lobby 0x005ADD50
 __cnet_Recv_ByteByte = 0x005589C0; // type:func
-// src: MH1-SYM lobby 0x005ADD90
-func_00558A00 = 0x00558A00; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_Recv_WordByte 0x005ADDD0
+__cnet_Recv_WordByte = 0x00558A00; // type:func
 // src: PAL-SERVER netwk 0x005BEA90 GUESS (confidence: medium)
 cnLBS_RegistPersonalData = 0x00558F50; // type:func guess
 // src: MH1-SYM lobby 0x005A3840
@@ -1150,10 +1303,10 @@ __cnet_Recv_PieceName = 0x0055E660; // type:func
 __cnet_Recv_PieceStatus = 0x0055E6E0; // type:func
 // src: MH1-SYM lobby 0x005A90F0
 __cnet_Recv_PieceExplain = 0x0055E720; // type:func
-// src: PAL-SERVER netwk 0x005C27D0 GUESS (confidence: medium)
-menu_build_entry_0xda_ret = 0x0055EE40; // type:func guess
-// src: MH1-SYM lobby 0x005A5640
-__cnet_SendReq_RoomProperty = 0x0055F2F0; // type:func
+// src: BEHAVIOUR sends the request cnLBS_Read_AnnexMemberList makes; its answer is _cnet_RecvFromLbs_AnswerAnnexMember
+__cnet_SendReq_AnnexMember = 0x0055EE40; // type:func guess
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_MatchEntryUser 0x005A9A80
+__cnet_SendReq_MatchEntryUser = 0x0055F2F0; // type:func
 // src: PAL-SERVER netwk 0x005C3E80 GUESS (confidence: medium)
 cnLBS_Get_RecvMessage = 0x0055F5C0; // type:func guess
 // src: MH1-SYM lobby 0x005A2B40
@@ -1172,8 +1325,8 @@ _cnet_RecvFromLbs_RequestAdminMessage = 0x0055F930; // type:func
 cnLBS_MatchStart = 0x0055FB70; // type:func
 // src: MH1-SYM lobby 0x005ACB90
 cnLBS_Get_GameServerAddress = 0x00560600; // type:func
-// src: MH1-SYM lobby 0x005ACD60
-_cnet_RecvFromLbs_NoticeLoginOk = 0x005607B0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_NoticePatchData 0x005ACD60
+_cnet_RecvFromLbs_NoticePatchData = 0x005607B0; // type:func
 // src: MH1-SYM lobby 0x005ACEA0
 _cnet_RecvFromLbs_NoticePatchFooter = 0x005608F0; // type:func
 // src: MH1-SYM lobby 0x005ACF50
@@ -1223,7 +1376,7 @@ bs_route_current_page_status = 0x0056DE60; // type:func
 // src: MH1-SYM lobby 0x005E6D60
 BsRouteCurrent = 0x0056DF50; // type:func
 // src: PAL-SERVER netwk 0x005D7B60 GUESS (confidence: high)
-txn_apply_reply_status = 0x0056E730; // type:func guess
+BrowserReq_TakeHttpResult = 0x0056E730; // type:func guess
 // src: MH1-SYM lobby 0x005E0FE0
 Html_NewPage = 0x0056F4A0; // type:func
 // src: MH1-SYM lobby 0x005E10B0
@@ -1423,9 +1576,9 @@ get_tag_in_parameter3 = 0x005824F0; // type:func
 // src: MH1-SYM lobby 0x00601ED0
 get_numeric_parameter2 = 0x00582710; // type:func
 // src: PAL-SERVER netwk 0x005EC6D0 GUESS (confidence: high)
-get_numeric_parameter4 = 0x00582790; // type:func guess
+Html_ParseLength = 0x00582790; // type:func guess
 // src: MH1-SYM lobby 0x006021D0
-get_input_type = 0x005829E0; // type:func
+Html_LookupKeyword = 0x005829E0; // type:func
 // src: MH1-SYM lobby 0x00602900
 get_center_data = 0x00582F80; // type:func
 // src: MH1-SYM lobby 0x00602BC0
@@ -1469,7 +1622,7 @@ pullTableImage = 0x00585790; // type:func
 // src: MH1-SYM lobby 0x00605A80
 set_TH_TD_disp_data = 0x00585F60; // type:func
 // src: PAL-SERVER netwk 0x005F16B0 GUESS (confidence: high)
-ui_column_width_distribute = 0x00587250; // type:func guess
+Layout_SpreadColumns = 0x00587250; // type:func guess
 // src: MH1-SYM lobby 0x00607C20
 Disp_TABLE_Line = 0x00587D90; // type:func
 // src: MH1-SYM lobby 0x00607CA0
@@ -1484,58 +1637,56 @@ tagoutprintf_cr_t = 0x00589440; // type:func
 tagoutprintf4_t = 0x005895F0; // type:func
 // src: PAL-SERVER netwk 0x0061F9D0 GUESS (confidence: high)
 net_ready_flag_get = 0x00589900; // type:func guess
-// src: PAL-SERVER netwk 0x00620250 GUESS (confidence: medium)
-screen_sm_join = 0x0058B040; // type:func guess
+// src: BEHAVIOUR shows the yes/no dialog and returns the choice
+run_join_yes_no = 0x0058B040; // type:func
 // src: MH1-SYM 0x002687C0
 ms_net_patch_set_init = 0x0058BB40; // type:func
-// src: PAL-SERVER netwk 0x0061E750 GUESS (confidence: high)
-input_edge_flags_read = 0x0058D460; // type:func guess
-// src: PAL-SERVER netwk 0x0061E800 GUESS (confidence: high)
-input_bit200_check_act_v2 = 0x0058D540; // type:func guess
+read_pad_presses = 0x0058D460; // type:func guess
+// src: BEHAVIOUR calls net_shot_ng_ck
+is_cancel_pressed = 0x0058D540; // type:func
 // src: PAL-SERVER netwk 0x0061E810 GUESS (confidence: high)
 cursor_index_step = 0x0058D550; // type:func guess
-// src: PAL-SERVER netwk 0x0061E860 GUESS (confidence: high)
-menu_cursor_navigate = 0x0058D5A0; // type:func guess
-// src: PAL-SERVER netwk 0x0061E9C0 GUESS (confidence: medium)
-ui_gfx_page_setup = 0x0058D6E0; // type:func guess
-// src: MH1-SYM 0x0026C040
-Net_fade_kill = 0x0058D710; // type:func
+// src: MH1 net/netwk04.c net_yesno_operation_move
+net_yesno_operation_move = 0x0058D5A0; // type:func
+// src: BEHAVIOUR releases the scene, loads font 6, clears the item work
+load_text_page = 0x0058D6E0; // type:func
+// src: MH1 net/netwk04.c Net_all_reset
+Net_all_reset = 0x0058D710; // type:func
 // src: MH1-SYM 0x0026C0F0
 Net_demo_camera_set = 0x0058D770; // type:func
-// src: PAL-SERVER netwk 0x0061F0F0 GUESS (confidence: high)
-redraw_flags_hide_transition = 0x0058DAF0; // type:func guess
-// src: PAL-SERVER netwk 0x0061F1A0 GUESS (confidence: high)
-empty_stub_f1a0 = 0x0058DBA0; // type:func guess
+// src: MH1 net/netwk13.c Ncm_spr_kill
+Ncm_spr_kill = 0x0058DAF0; // type:func
+// src: MH1 net/netwk06.c Ncm_spr_BG_set
+Ncm_spr_BG_set = 0x0058DBA0; // type:func
 // src: PAL-SERVER netwk 0x0061F1D0 GUESS (confidence: high)
 Ncm_spr_set_diarog_b = 0x0058DBD0; // type:func guess
 // src: PAL-SERVER netwk 0x0061F1F0 GUESS (confidence: high)
 Ncm_spr_set_diarog_m = 0x0058DBF0; // type:func guess
 // src: PAL-SERVER netwk 0x0061F220 GUESS (confidence: high)
 Ncm_spr_set_diarog_s = 0x0058DC20; // type:func guess
-// src: PAL-SERVER netwk 0x0061F270 GUESS (confidence: high)
-element_config_show_A = 0x0058DC70; // type:func guess
-// src: PAL-SERVER netwk 0x0061F2D0 GUESS (confidence: high)
-element_config_show_B = 0x0058DD00; // type:func guess
+// src: MH1 net/netwk06.c Ncm_spr_MENU_SET
+Ncm_spr_MENU_SET = 0x0058DC70; // type:func
+// src: MH1 net/netwk06.c Ncm_spr_D_MENU_set
+Ncm_spr_D_MENU_set = 0x0058DD00; // type:func
 // src: MH1-SYM 0x0026C640
 Ncm_spr_CON_AN_set = 0x0058DD70; // type:func
-// src: PAL-SERVER netwk 0x0061F3B0 GUESS (confidence: high)
-redraw_flags_set_bit2000 = 0x0058DDC0; // type:func guess
-// src: PAL-SERVER netwk 0x0061F3D0 GUESS (confidence: high)
-text_field_reset_show_multi = 0x0058DDE0; // type:func guess
+// src: MH1 net/netwk06.c Ncm_spr_PRG_BAR_set
+Ncm_spr_PRG_BAR_set = 0x0058DDC0; // type:func
+// src: MH1 net/netwk06.c Ncm_spr_DNAS_set
+Ncm_spr_DNAS_set = 0x0058DDE0; // type:func
 // src: MH1-SYM 0x0026C920
 Ncm_err_mssage_disp_req = 0x0058DF90; // type:func
-// src: PAL-SERVER netwk 0x0061F680 GUESS (confidence: high)
-ui_menu_item_add_a = 0x0058E010; // type:func guess
-// src: PAL-SERVER netwk 0x0061F760 GUESS (confidence: high)
-ui_menu_item_add_b = 0x0058E0F0; // type:func guess
+// src: MH1 net/ncmreq01.c Ncm_menu_disp_req
+Ncm_menu_disp_req = 0x0058E010; // type:func
+queue_net_item_kind2 = 0x0058E0F0; // type:func guess
 // src: PAL-SERVER netwk 0x0061D6A0 GUESS (confidence: high)
 dnas_connect_state_machine = 0x00593740; // type:func guess
 // src: MH1-SYM 0x0028A110
 dialog_open_set = 0x005952C0; // type:func
-// src: PAL-SERVER netwk 0x0061E680 GUESS (confidence: low)
-ui_ctx_init_blob = 0x00598AD0; // type:func guess
-// src: PAL-SERVER netwk 0x006386F0 GUESS (confidence: low)
-halt_baddata_stub = 0x00599550; // type:func guess
+// src: BEHAVIOUR copies the network settings, fixes their flags and starts saving them
+save_net_settings = 0x00598AD0; // type:func
+// src: BEHAVIOUR opens the archive lobby.afs
+open_lobby_afs = 0x00599550; // type:func
 // src: PAL-SERVER netwk 0x005F4250 GUESS (confidence: high)
 load_single_resource = 0x005998C0; // type:func guess
 // src: MH1-SYM 0x0023F1A0
@@ -1592,12 +1743,12 @@ set_prompt_state = 0x005AC220; // type:func guess
 roomlist_page_router = 0x005AC300; // type:func guess
 // src: PAL-SERVER netwk 0x005F9150 GUESS (confidence: high)
 join_room_router = 0x005AC620; // type:func guess
-// src: PAL-SERVER netwk 0x005F9BB0 GUESS (confidence: high)
-next_valid_char_slot = 0x005AD0D0; // type:func guess
-// src: PAL-SERVER netwk 0x005F9D40 GUESS (confidence: high)
-arealist_recompute_cursor_bounds = 0x005AD260; // type:func guess
-// src: PAL-SERVER netwk 0x005F9E50 GUESS (confidence: high)
-arealist_cursor_move = 0x005AD370; // type:func guess
+// src: BEHAVIOUR steps the search screen's cursor (name field, password field, rows 2 to 7) past rows that cannot be chosen
+RoomSearch_SettleCursor = 0x005AD0D0; // type:func guess
+// src: BEHAVIOUR sets each search row's first and last choice from its length, then lets each row's choice narrow the rows it links to; run after every cursor move of the search screen (func_005ACA70)
+RoomSearch_UpdateRanges = 0x005AD260; // type:func guess
+// src: BEHAVIOUR moves one search row's choice left or right with wrap-around inside its range, then calls RoomSearch_UpdateRanges
+RoomSearch_StepChoice = 0x005AD370; // type:func guess
 // src: PAL-SERVER netwk 0x005FA820 GUESS (confidence: high)
 lookup_id_to_byte = 0x005ADD50; // type:func guess
 // src: PAL-SERVER netwk 0x005FAA30 GUESS (confidence: high)
@@ -1684,24 +1835,24 @@ _png_read_finish_row = 0x005C4CD0; // type:func
 png_decode_idat = 0x005C4D20; // type:func guess
 // src: PAL-SERVER netwk 0x0060DE60 GUESS (confidence: high)
 bmp_pixel_data_offset = 0x005C63E0; // type:func guess
-// src: PAL-SERVER netwk 0x0060E440 GUESS (confidence: medium)
-voice_params_to_descriptor = 0x005C74F0; // type:func guess
-// src: PAL-SERVER netwk 0x0060E9B0 GUESS (confidence: medium)
-voice_descriptor_equal = 0x005C7A70; // type:func guess
-// src: PAL-SERVER netwk 0x0060EBA0 GUESS (confidence: medium)
-sound_dma_transfer_wait = 0x005C7C60; // type:func guess
-// src: PAL-SERVER netwk 0x0060ED40 GUESS (confidence: high)
-roomlist_populate_and_send = 0x005C7E00; // type:func guess
-// src: PAL-SERVER netwk 0x0060EF20 GUESS (confidence: high)
-roomlist_query_open = 0x005C7F40; // type:func guess
-// src: PAL-SERVER netwk 0x0060F210 GUESS (confidence: high)
-roomtable_find_by_keys = 0x005C81D0; // type:func guess
-// src: PAL-SERVER netwk 0x0060F5E0 GUESS (confidence: medium)
-snap_socket_recv_blocking = 0x005C8640; // type:func guess
-// src: PAL-SERVER netwk 0x0060F680 GUESS (confidence: medium)
-snap_socket_send_retry = 0x005C86E0; // type:func guess
-// src: MH1-SYM 0x00100C70
-str_outmode = 0x005CCCD0; // type:func
+// src: MH1-SYM yn yn_netcnf_ifc_to_work
+yn_netcnf_ifc_to_work = 0x005C74F0; // type:func
+// src: MH1-SYM yn yn_netcnf_pastproxy_check
+yn_netcnf_pastproxy_check = 0x005C7A70; // type:func
+// src: MH1-SYM yn yn_netcnf_get_num
+yn_netcnf_get_num = 0x005C7C60; // type:func
+// src: MH1-SYM yn yn_netcnf_net_allload
+yn_netcnf_net_allload = 0x005C7E00; // type:func
+// src: MH1-SYM yn yn_netcnf_magicno_check
+yn_netcnf_magicno_check = 0x005C7F40; // type:func
+// src: BEHAVIOUR the slot of the device with this name and vendor, or -1
+find_device_slot = 0x005C81D0; // type:func
+// src: BEHAVIOUR stops and unloads an IOP module
+unload_iop_module = 0x005C8640; // type:func
+// src: BEHAVIOUR loads (and starts) an IOP module, retrying
+load_iop_module = 0x005C86E0; // type:func
+// src: MH1-SYM yn yn_set_pal
+yn_set_pal = 0x005CCCD0; // type:func
 // src: MH1-SYM yn 0x0053B2E8
 sceNetcnfifSetup = 0x005CDF00; // type:func
 // src: MH1-SYM yn 0x0053B390
@@ -1766,30 +1917,30 @@ sce_delete_sema = 0x005CF390; // type:func
 sce_call_rpc = 0x005CF3E8; // type:func
 // src: MH1-SYM yn 0x0053C860
 sce_sync = 0x005CF478; // type:func
-// src: PAL-SERVER netwk 0x00616C40 GUESS (confidence: high)
-room_scene_state_dispatch = 0x005CF5A0; // type:func guess
-// src: PAL-SERVER netwk 0x00617030 GUESS (confidence: high)
-room_phase01_intro_tick = 0x005CF870; // type:func guess
-// src: PAL-SERVER netwk 0x00617230 GUESS (confidence: high)
-room_phase03_wait_tick = 0x005CFA50; // type:func guess
-// src: PAL-SERVER netwk 0x006177D0 GUESS (confidence: high)
-modeB_scene_state_dispatch = 0x005CFEE0; // type:func guess
-// src: PAL-SERVER netwk 0x00617870 GUESS (confidence: high)
-modeB_state0_enter = 0x005CFF80; // type:func guess
-// src: PAL-SERVER netwk 0x00617910 GUESS (confidence: medium)
-modeB_state2_timeout_tick = 0x005D0020; // type:func guess
-// src: PAL-SERVER netwk 0x00617980 GUESS (confidence: high)
-modeB_state3_exit_tick = 0x005D0090; // type:func guess
-// src: PAL-SERVER netwk 0x006179E0 GUESS (confidence: high)
-mode8_object_init = 0x005D00F0; // type:func guess
-// src: PAL-SERVER netwk 0x00618210 GUESS (confidence: low)
-periph_async_state_reset = 0x005D08E0; // type:func guess
+// src: BEHAVIOUR runs the phases of the screen before the game starts
+run_game_start_screen = 0x005CF5A0; // type:func
+// src: BEHAVIOUR waits, closes the message, waits again
+close_intro_message = 0x005CF870; // type:func
+// src: BEHAVIOUR counts the timer down, then goes on with 150 frames
+wait_then_next_phase = 0x005CFA50; // type:func
+// src: BEHAVIOUR runs the member notice screen's steps
+run_member_notice = 0x005CFEE0; // type:func
+// src: BEHAVIOUR next step, stops channel 0, plays sound 1
+start_member_notice = 0x005CFF80; // type:func
+// src: BEHAVIOUR waits 300 frames, or a button after 76
+wait_member_notice = 0x005D0020; // type:func
+// src: BEHAVIOUR counts down, then clears the overlay callbacks
+end_member_notice = 0x005D0090; // type:func
+// src: BEHAVIOUR sets screen mode 8 (run_member_notice's screen) and which message it shows
+open_member_notice_screen = 0x005D00F0; // type:func
+// src: BEHAVIOUR puts a memory card screen's work back to its first step
+reset_card_screen = 0x005D08E0; // type:func
 // src: PAL-SERVER netwk 0x00618230 GUESS (confidence: low)
 periph_async_poll_sm = 0x005D0900; // type:func guess
 // src: PAL-SERVER netwk 0x00618460 GUESS (confidence: low)
 yn_mc_format = 0x005D0B30; // type:func guess
-// src: PAL-SERVER netwk 0x00618530 GUESS (confidence: high)
-net_endpoint_open_close_a = 0x005D0C00; // type:func guess
+// src: MH1-SYM yn yn_mc_ynfile_check
+yn_mc_ynfile_check = 0x005D0C00; // type:func
 // src: PAL-SERVER netwk 0x00618600 GUESS (confidence: high)
 yn_mc_gmfile_check = 0x005D0CD0; // type:func guess
 // src: MH1-SYM 0x0027CDB0
@@ -1858,8 +2009,8 @@ gcallback = 0x006BB840;
 gsd = 0x006BB850;
 // src: MH1-SYM yn 0x00587C98
 gqd = 0x006BB898;
-// src: MH1 0x005C1180
-CallBack_Event_PlazaName = 0x0054DD30; // type:func
+// src: MH1-SYM same job as MH1 CallBack_Event_RoomStatus 0x005C1530 (reads the named room's status)
+CallBack_Event_RoomStatus = 0x0054DD30; // type:func guess
 // src: MH1 0x0025F9C0
 sk_get_key_code = 0x00553390; // type:func
 // src: MH1 0x00260A40
@@ -1900,16 +2051,16 @@ _cnet_RecvFromLbs_AnswerPersonalRecordHeader = 0x005570A0; // type:func
 _cnet_RecvFromLbs_AnswerPersonalRecordData = 0x00557190; // type:func
 // src: MH1 0x005AB310
 _cnet_RecvFromLbs_AnswerPersonalRecordVide = 0x005573E0; // type:func
-// src: MH2 0x007188F0
-Lobby_DispatchCommand = 0x00558140; // type:func
-// src: MH2 0x00718AB0
-Lobby_HandleMessage = 0x005582E0; // type:func
+// src: MH1-SYM same job and place as MH1 __cnet_RecvFromLbs 0x005AD540
+__cnet_RecvFromLbs = 0x00558140; // type:func guess
+// src: MH1-SYM same code and place as MH1 __cnetSub_RecvThreeData 0x005AD700
+__cnetSub_RecvThreeData = 0x005582E0; // type:func
 // src: MH1 0x005ADE10
 __cnet_Recv_WordWord = 0x00558A40; // type:func
 // src: MH1 0x005ADE50
 __cnet_Recv_WordLong = 0x00558A80; // type:func
-// src: MH1 0x005A6E20
-__cnet_CallBack_Result_Plaza_NumOfPlaza = 0x00559450; // type:func guess
+// src: MH1-SYM same code and place as MH1 _cnet_CallBack_Result_PersonalDataChange 0x005A3850
+_cnet_CallBack_Result_PersonalDataChange = 0x00559450; // type:func
 // src: MH1 0x005A3890
 __cnet_bgProg_RegistPersonalData = 0x00559490; // type:func
 // src: MH1 0x005A3CF0
@@ -1960,18 +2111,18 @@ _cnet_RecvFromLbs_AnswerRuleListNow = 0x0055C290; // type:func
 _cnet_RecvFromLbs_AnswerRuleListNumOf = 0x0055C310; // type:func
 // src: MH1 0x005A6DE0
 _cnet_RecvFromLbs_AnswerRoomRestTime = 0x0055C780; // type:func
-// src: MH1 0x005A8B20
-__cnet_SendReq_PieceExit = 0x0055DCC0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_PieceCount 0x005A85D0
+__cnet_SendReq_PieceCount = 0x0055DCC0; // type:func
 // src: MHG 0x005AD120
 __cnet_SendReq_PieceStatus = 0x0055DEE0; // type:func
 // src: MH1 0x005A89C0
 __cnet_SendReq_PieceEntry = 0x0055E060; // type:func
-// src: MH1 0x005A85D0
-__cnet_SendReq_PieceCount = 0x0055E1B0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_PieceExit 0x005A8B20
+__cnet_SendReq_PieceExit = 0x0055E1B0; // type:func
 // src: MH1 0x005A9180
 __cnet_SendReq_RoomCreate = 0x0055E7B0; // type:func
-// src: MH1 0x005A93E0
-_cnet_RecvFromLbs = 0x0055EA10; // type:func guess
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerLobbyMatchEntryUser 0x005A93E0
+_cnet_RecvFromLbs_AnswerLobbyMatchEntryUser = 0x0055EA10; // type:func
 // src: MH1 0x005A9460
 _cnet_RecvFromLbs_BothAnnexJoinUser = 0x0055ED00; // type:func
 // src: MH1 0x005A9900
@@ -1998,8 +2149,8 @@ __cnet_SendReq_MatchJoin = 0x00560350; // type:func
 __cnet_SendReq_MatchPlSide = 0x005603A0; // type:func
 // src: MH1 0x005AC980
 __cnet_SendReq_MatchOpponentInfo = 0x00560400; // type:func
-// src: MH1 0x005AAAA0
-__cnet_SendAns_WarningMessage = 0x00560460; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_MatchOpponentStatus 0x005AC9E0
+__cnet_SendReq_MatchOpponentStatus = 0x00560460; // type:func
 // src: MH1 0x005ACB50
 cnLBS_Get_MatchInfomation = 0x005605D0; // type:func
 // src: MH1 0x005AB920
@@ -2008,8 +2159,8 @@ cnLBS_Get_ChatMessage = 0x00560B00; // type:func
 cnLBS_Get_ChatBinary = 0x00560C90; // type:func
 // src: MH1 0x005ABB70
 _cnet_RecvFromLbs_NoticeChatBinary = 0x00560CD0; // type:func
-// src: MH1 0x005A65D0
-cnLBS_Read_RoomRuleChoiceControl = 0x00560DF0; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_Send_ChatBinaryTU 0x005ABDE0
+cnLBS_Send_ChatBinaryTU = 0x00560DF0; // type:func
 // src: MH2 0x007330C0
 Page_New = 0x00561C10; // type:func
 // src: MH2 0x00732D60
@@ -2045,7 +2196,7 @@ BsRouteForward = 0x0056DC30; // type:func
 // src: MH1 0x005E6B30
 BsRouteForwardCheck = 0x0056DD10; // type:func
 // src: MH1 0x005E7270
-bs_cache_request_image_core = 0x0056E4B0; // type:func
+ImgCache_Get = 0x0056E4B0; // type:func
 // src: MH1 0x005E7940
 bs_request_set_task_image = 0x0056EB40; // type:func
 // src: MH1 0x005E8120
@@ -2450,8 +2601,7 @@ sk_yn_check = 0x005A7580; // type:func
 sk_set_yn_kigou_f = 0x005A75B0; // type:func
 // src: MH1-SYM lobby 0x005ED6E0
 zcalloc = 0x005C4620; // type:func
-// src: MH2 0x00182010
-Packet_SetMode0 = 0x005CD130; // type:func
+clear_keyboard_shown = 0x005CD130; // type:func guess
 // src: MH1
 moji_tbl_hira = 0x005DF890;
 // src: MH1
@@ -2495,13 +2645,13 @@ title = 0x005E7A40;
 // src: MH1
 lit_913_0034E410 = 0x005E9D60;
 // src: MH1
-lit_1405_00667348 = 0x005F4218;
+gStrBlack = 0x005F4218;
 // src: MH1
-lit_1406_00667350 = 0x005F4220;
+gStrBlue = 0x005F4220;
 // src: MH1
-lit_1407_00667358 = 0x005F4228;
+gStrWhite = 0x005F4228;
 // src: MH1
-lit_1408_00667360 = 0x005F4230;
+gStrNoBackground = 0x005F4230;
 // src: MH1
 lit_155_006676E0 = 0x005F4238;
 // src: MH1
@@ -2632,7 +2782,7 @@ _cnet_CallBack_Result_Rule_NumOfRule = 0x0055D410; // type:func
 _cnet_CallBack_Result_RoomSetFinish = 0x0055DB00; // type:func
 // src: MH1-SYM 0x005A8FD0
 __cnet_Recv_NumOfPiece = 0x0055E650; // type:func
-// src: MH1-SYM 0x005A9E70
+// src: weak: MH1's cnLBS_Read_TimingValue has this shape, but this one sends 0x6210, the annex entry (MH1's sends 0x6890); the name waits for the callers' owner
 cnLBS_Read_TimingValue = 0x0055EA80; // type:func
 // src: MH1-SYM 0x005A9870
 _cnet_RecvFromLbs_NoticeLobbyCommer = 0x0055F0D0; // type:func
@@ -2646,10 +2796,10 @@ BsPoster02_PostData2 = 0x00561820; // type:func
 BsPoster03_PostData3 = 0x00561840; // type:func
 // src: MH1-SYM 0x005F29A0
 BsPoster04_PostData4 = 0x00561860; // type:func
-// src: MMX-SYM exact
-b_camera_reset__Fv = 0x0056DC10; // type:func
-// src: MMX-SYM exact
-AdxVSyncCallBack__Fv = 0x00598B60; // type:func
+// src: BEHAVIOUR frees every picture of the image cache
+ImgCache_Clear = 0x0056DC10; // type:func
+// src: BEHAVIOUR starts formatting the card in slot 0
+start_card_format = 0x00598B60; // type:func
 func_005616D0 = 0x005616D0; // type:func
 func_00561740 = 0x00561740; // type:func
 func_005619D0 = 0x005619D0; // type:func
@@ -2699,8 +2849,8 @@ run_avatar_turn_action = 0x005448D0; // type:func guess
 run_avatar_half_turn = 0x00544950; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 run_avatar_direction_action = 0x005449E0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-run_lobby_avatar_interaction_text_sequence = 0x00544A40; // type:func guess
+// src: BEHAVIOUR shows an avatar's text lines one at a time for their frame counts (button 0x20 skips), then clears its action
+Avatar_ShowTextLines = 0x00544A40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 place_or_walk_avatar_to_entry_position_and_face_camera = 0x00544BE0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -2745,16 +2895,16 @@ bind_avatar_animation_track_and_prepare_root_blend = 0x00545BC0; // type:func gu
 advance_anim_track_frame = 0x00546060; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 advance_avatar_anim_track = 0x00546240; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-replace_lobby_avatar_five_track_animation_set = 0x00546410; // type:func guess
+// src: BEHAVIOUR puts the avatar's five motion tracks on one motion of its own table; called by change_avatar_anim and change_avatar_anim_default
+Avatar_SetMotion = 0x00546410; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 advance_avatar_tracks = 0x005465B0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 activate_actor_animation_track_banks = 0x00546640; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 animation_event_crosses_frame = 0x00546680; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-synthesize_direction_buttons_from_camera_relative_heading = 0x00546790; // type:func guess
+// src: BEHAVIOUR turns the stick's heading, relative to the camera, into forward plus left or right buttons in the avatar's controls
+Avatar_StickToButtons = 0x00546790; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 emit_avatar_step_event = 0x00546910; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -2763,10 +2913,10 @@ forward_avatar_event = 0x00546960; // type:func guess
 request_avatar_event_debounce = 0x005469F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 create_avatar_event_debounce_cb = 0x00546A10; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-run_avatar_event_hold_release = 0x00546A60; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-test_sphere_capsule_contact_and_return_surface_point = 0x00546C60; // type:func guess
+// src: BEHAVIOUR starts an avatar action on request and ends it 30 frames after the request last changed (forward_avatar_event 0 and 1)
+Avatar_HoldAction = 0x00546A60; // type:func guess
+// src: BEHAVIOUR 1 and the nearest point of the capsule's surface when a sphere touches it; MH2 0x003C0230 is the same code
+Capsule_TouchSphere = 0x00546C60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 open_system_menu_on_function_key = 0x00547950; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -2799,32 +2949,32 @@ bind_avatar_aux_record = 0x005489F0; // type:func guess
 load_lobby_scene_files = 0x00548A20; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 init_lobby_avatar_workspace = 0x00548AE0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-resolve_lobby_avatar_slot_without_bounds_check = 0x00548B90; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-load_eight_avatar_models_and_motion_tables_once_candidate = 0x00548BC0; // type:func guess
+// src: BEHAVIOUR returns avatar slot n of the eight at D_003065F4 (0x10E0 bytes each)
+Avatar_Get = 0x00548B90; // type:func guess
+// src: BEHAVIOUR once per visit loads the eight avatars' models and motion tables and stands them 100 units apart
+Avatar_LoadAll = 0x00548BC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 load_avatar_model_resources = 0x00548D30; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-load_custom_avatar_nbd_and_extract_textures_models = 0x00548E80; // type:func guess
+// src: BEHAVIOUR reads the avatar's NBD file (player or NPC model by its kind and costume), unpacks its textures and builds its model
+Avatar_LoadModelFile = 0x00548E80; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 load_mp80_motion_table = 0x00549110; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 run_camera_debug_controls = 0x00549280; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-update_debug_camera_from_raw_direction_modifier_input = 0x005493C0; // type:func guess
+// src: BEHAVIOUR moves the scene camera by the pad's raw buttons, faster with 0x400 held; reset on a button combination; caller run_camera_debug_controls
+AvatarScene_MoveDebugCamera = 0x005493C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 populate_lobby_keyboard_snapshot_adapter = 0x00549800; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 release_audio_channel_zero_adapter = 0x00549860; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 create_overlay_draw_item_26 = 0x00549870; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-load_scene_lights_and_populate_eight_record_pool = 0x005498B0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-load_scene_fog_and_apply_first_record = 0x00549A30; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-classify_grid_position = 0x0054A690; // type:func guess
+// src: BEHAVIOUR reads the scene's light records (type 4) from its file into the pool of eight lights
+AvatarScene_LoadLights = 0x005498B0; // type:func guess
+// src: BEHAVIOUR reads the scene's fog record (type 2) from its file and sets render state 0x5A from it
+AvatarScene_LoadFog = 0x00549A30; // type:func guess
+// src: BEHAVIOUR answers 2 outside the scene's grid, 1 on a blocked cell, 0 on a clear one
+AvatarGrid_CheckPosition = 0x0054A690; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 xz_to_grid_coords = 0x0054A750; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -2843,12 +2993,12 @@ enumerate_select_and_submit_configuration_identity_records_candidate = 0x0054B48
 show_timed_message = 0x0054B800; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 choose_connection_mode = 0x0054B920; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-request_session_text_and_display_when_priority_admitted = 0x0054BA30; // type:func guess
+// src: BEHAVIOUR reads the server's top information (cnLBS_Read_TopInformation), and when its level asks for it shows the text until the player presses a button
+TopInfo_StepNotice = 0x0054BA30; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 coordinate_profile_dictionary_and_avatar_scene_entry = 0x0054BBF0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-prepare_avatar_scene_with_audio_and_short_update_delays = 0x0054BF90; // type:func guess
+// src: BEHAVIOUR steps the avatar scene's start: sound ramp, two short waits, sprites, then Avatar_LoadAll
+AvatarScene_StepStart = 0x0054BF90; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 dispatch_config_selection_modes = 0x0054C1B0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -2866,7 +3016,8 @@ update_prefs_and_rebind_dictionary = 0x0054CFD0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 create_overlay_layout_lists = 0x0054D270; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-draw_lobby_layout_text_configuration_fields_and_status = 0x0054D3A0; // type:func guess
+// src: draws the ID and handle-name choice and confirm windows (read-09b F412)
+draw_id_and_handle_windows = 0x0054D3A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 capture_session_text_notice = 0x0054DB60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -2883,8 +3034,8 @@ copy_member_field_to_6cd4b8 = 0x0054DCF0; // type:func guess
 copy_member_field_to_6cd4a2 = 0x0054DD70; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 copy_member_field_to_6cd4af = 0x0054DE00; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-copy_selected_member_field_into_6cd4b4_record_candidate = 0x0054DE40; // type:func guess
+// src: MH1-SYM same code as MH1 CallBack_Event_RoomProperty 0x005C1570
+CallBack_Event_RoomProperty = 0x0054DE40; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 empty_registered_session_callback = 0x0054DE80; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -2962,19 +3113,20 @@ forward_low_halfword_text_style = 0x00552FD0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 set_text_cell_20 = 0x00553010; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-draw_offset_predefined_modal_text_pass = 0x00553020; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-copy_indexed_room_first_identity_string = 0x005562A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-copy_indexed_room_second_identity_string = 0x005562F0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-copy_indexed_room_f0_byte_payload = 0x00556340; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-copy_current_transport_f0_byte_payload = 0x005563F0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-resolve_local_room_password_storage = 0x00560AE0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-read_local_room_wait_duration_halfword = 0x00560AF0; // type:func guess
+// src: draws the text of a numbered message box (read-09b F415)
+draw_message_box_text = 0x00553020; // type:func guess
+// src: MH1-SYM same code and place as MH1 cnetGet_Login_UserID 0x005AA440
+cnetGet_Login_UserID = 0x005562A0; // type:func
+// src: MH1-SYM same code and place as MH1 cnetGet_Login_UserHandle 0x005AA490
+cnetGet_Login_UserHandle = 0x005562F0; // type:func
+// src: MH1-SYM same code and place as MH1 cnetGet_Login_UserMiniData 0x005AA4E0
+cnetGet_Login_UserMiniData = 0x00556340; // type:func
+// src: BEHAVIOUR copies out the mini data of the user who logs in, after cnetGet_Login_DecideUserHandle (MH1 has no such function)
+cnetGet_Login_DecideUserMiniData = 0x005563F0; // type:func guess
+// src: MH1-SYM same job and place as MH1 _cnet_RecvFromLbs_AnswerRegurationAgree 0x005AD130
+_cnet_RecvFromLbs_AnswerRegurationAgree = 0x00560AE0; // type:func guess
+// src: MH1-SYM same job and place as MH1 cnLBS_Send_ChatMessage 0x005AB900
+cnLBS_Send_ChatMessage = 0x00560AF0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 route_browser_dialog_reset_action = 0x00562ED0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -2984,11 +3136,11 @@ route_browser_dialog_confirm_to_5940c0 = 0x00562FC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 reset_browser_request_slot = 0x0056D330; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-reset_browser_cache_node = 0x0056D890; // type:func guess
+PageCache_Free = 0x0056D890; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 drain_used_browser_decoded_resource = 0x0056E5B0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-decode_browser_resource_payload_with_cache_eviction_retry = 0x0056E600; // type:func guess
+ImgCache_MakeTexture = 0x0056E600; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 find_free_browser_arena_desc = 0x00574BC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -3017,18 +3169,17 @@ draw_browser_dynamic_graphic_rectangle = 0x00577960; // type:func guess
 emit_scaled_browser_textured_sprite_packet_with_caller_depth = 0x00598DC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 emit_scaled_browser_solid_rectangle_packet_with_caller_depth = 0x00599040; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-dispatch_net_frontend_state8 = 0x00599570; // type:func guess
+// src: BEHAVIOUR the front end's task: set-up, then frames
+run_front_end_task = 0x00599570; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 dispatch_net_frontend_reentry = 0x00599730; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 init_net_frontend_reentry = 0x00599780; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-return_to_single_play_frontend = 0x00599AE0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-decode_xor_ff_string = 0x00599C10; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-lookup_obfuscated_record_label = 0x00599C80; // type:func guess
+start_game_from_lobby = 0x00599AE0; // type:func guess
+// src: BEHAVIOUR inverts every byte of a text up to its end (item_label.c and Map_FindLabel read inverted labels)
+Text_DecodeInverted = 0x00599C10; // type:func guess
+// src: BEHAVIOUR searches the records of the file room_change_3.c loads with Map_LoadFile and decodes one's text
+Map_FindLabel = 0x00599C80; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 lookup_grouped_obfuscated_item_label_or_scenario_item_literal = 0x00599D00; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -3059,16 +3210,16 @@ bs_check = 0x005A0470; // type:func guess
 insert_extended_by_length = 0x005A0770; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 merge_extended_chain = 0x005A07E0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-match_raw_prefix_against_owned_reverse_pattern_table = 0x005A0960; // type:func guess
+// src: MH1 0x00245700
+srch_pword = 0x005A0960; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 row_cell_to_two_byte_code = 0x005A2940; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 alloc_base_from_comp_pool = 0x005A2AB0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 alloc_temp_suffix_path = 0x005A2B10; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-adjust_transition_rank_for_modifier_classes_and_special_raw_codes = 0x005A3360; // type:func guess
+// src: MH1 0x00248420
+ktu_match = 0x005A3360; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 adjust_rank_midrange_class_pairs = 0x005A34B0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -3143,10 +3294,10 @@ place_room_config_field_frames = 0x005B0900; // type:func guess
 animate_pulsing_arrows_beside_active_room_configuration_value = 0x005B0B50; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 place_scenario_icon_in_summary = 0x005B1620; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-build_character_choices = 0x005B16C0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-init_joined_room_frontend = 0x005B1820; // type:func guess
+// src: BEHAVIOUR fills the character choice list (draft)
+CharChoice_Build = 0x005B16C0; // type:func guess
+// src: BEHAVIOUR enters screen 4, the room, and asks the server for the room's members, name and three more lists
+Room_EnterScreen = 0x005B1820; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 dispatch_joined_room_modes = 0x005B1920; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -3197,8 +3348,8 @@ init_saved_member_list = 0x005B6D20; // type:func guess
 navigate_saved_members = 0x005B6DB0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 apply_saved_member_selection = 0x005B6EB0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-confirm_compact_and_persist_saved_member_list_deletion = 0x005B6FD0; // type:func guess
+// src: BEHAVIOUR asks whether to delete the chosen saved member, closes the gap in tmp_friend_data, saves and moves the cursor back
+SavedMembers_StepDelete = 0x005B6FD0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 dispatch_member_name_keyboard = 0x005B74E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -3249,30 +3400,29 @@ copy_bmp_rows_bottom_up = 0x005C6030; // type:func guess
 upload_bmp_palette_to_clut = 0x005C6230; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 load_netcnf_modules = 0x005C70D0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-delete_netcnf_worker = 0x005C71F0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-match_compact_settings_to_enumerated_environment_identity_and_addresses = 0x005C78A0; // type:func guess
+// src: MH1-SYM yn yn_netcnf_exit
+yn_netcnf_exit = 0x005C71F0; // type:func
+// src: MH1-SYM yn yn_netcnf_pastdata_check
+yn_netcnf_pastdata_check = 0x005C78A0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 shutdown_net_interface = 0x005C8190; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-convert_three_byte_font_tokens_to_shifted_two_byte_codes = 0x005C83C0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-set_font_glyph_size_s16 = 0x005CCD00; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-forward_network_font_draw_order = 0x005CCD20; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-forward_net_font_scope = 0x005CCD30; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-net_font_scope_marker = 0x005CCD40; // type:func guess
+// src: MH1-SYM yn yn_utf8_to_sjis
+yn_utf8_to_sjis = 0x005C83C0; // type:func
+// src: MH1-SYM yn yn_set_size
+yn_set_size = 0x005CCD00; // type:func
+// src: MH1-SYM yn yn_set_z
+yn_set_z = 0x005CCD20; // type:func
+// src: MH1-SYM yn yn_set_halftype
+yn_set_halftype = 0x005CCD30; // type:func
+// src: MH1-SYM yn yn_get_halftype
+yn_get_halftype = 0x005CCD40; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 delete_netcnf_cb_worker = 0x005CDEE0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 open_member_notice_text = 0x005CFFB0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-forward_notice_phase4_reset = 0x005D00D0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-forward_notice_phase5_reset = 0x005D00E0; // type:func guess
+// src: BEHAVIOUR step 4 of run_member_notice: calls reset_to_frontend_mode_11
+leave_member_notice = 0x005D00D0; // type:func
+leave_member_notice_late = 0x005D00E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 reset_to_frontend_mode_11 = 0x005D0110; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -3299,8 +3449,8 @@ request_dir2_then_join_option = 0x005D1670; // type:func guess
 dispatch_auto_room_search = 0x005D1780; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 initialize_thirty_rooms_and_start_browse = 0x005D1830; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-select_first_eligible_open_room_or_fallback_empty_slot = 0x005D1920; // type:func guess
+// src: BEHAVIOUR picks a waiting room the player may join, else an open one; counts down the tries (NetFrontWork 0x970) without either
+QuickEntry_PickRoom = 0x005D1920; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 skip_joined_room_phase2 = 0x005D2620; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -3311,20 +3461,20 @@ init_auto_frontend_mode12 = 0x005D2740; // type:func guess
 init_auto_frontend_mode13 = 0x005D2780; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 enter_auto_frontend_mode13 = 0x005D27F0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-init_joined_room_live_counters = 0x005D2860; // type:func guess
+// src: BEHAVIOUR starts screen part 2 of the room and asks again for its members, name and two more lists
+Room_RequestLists = 0x005D2860; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 init_auto_room_exit = 0x005D2940; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 initialize_eight_character_selection_ui_and_sixty_sprite_records = 0x005D34D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 release_char_selection_assets = 0x005D3700; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-service_character_selection_movie_gate_then_input_controller = 0x005D3730; // type:func guess
+// src: BEHAVIOUR the character screen's frame: reads the pad, waits for the movie or its timeout, then runs the input step func_005D40A0
+CharSelect_Step = 0x005D3730; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 init_sprite_layout = 0x005D3880; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-stage_rotated_portrait_uvs = 0x005D3940; // type:func guess
+// src: BEHAVIOUR gives the eight portraits of the character screen the texture places of the characters in turn, from two before the first shown
+CharSelect_SetPortraits = 0x005D3940; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 init_char_carousel = 0x005D39D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -3352,3 +3502,630 @@ cinpc_buf = 0x0023C1A4;
 qinpc_buf = 0x0023C1A8;
 pinpc_buf = 0x0023C1AC;
 disp_keybase2 = 0x00554D10; // type:func
+yn_netcnf_menu_move = 0x005C94F0; // type:func guess
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RoomProperty 0x005A5640
+__cnet_SendReq_RoomProperty = 0x0055B130; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_SetRoomProperty 0x005A57C0
+__cnet_SendReq_SetRoomProperty = 0x0055B2A0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomMember 0x005A6150
+_cnet_RecvFromLbs_AnswerRoomMember = 0x0055BB10; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RoomPasswordInfo 0x005A5EE0
+__cnet_SendReq_RoomPasswordInfo = 0x0055B890; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomCreate 0x005A5320
+_cnet_RecvFromLbs_AnswerRoomCreate = 0x0055AE20; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerLobbyEntry 0x005A4930
+_cnet_RecvFromLbs_AnswerLobbyEntry = 0x0055A470; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_CallBack_Result_Plaza_NumOfPlaza 0x005A6E20
+__cnet_CallBack_Result_Plaza_NumOfPlaza = 0x0055C7E0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_MatchRejection 0x005ACB00
+__cnet_SendReq_MatchRejection = 0x00560580; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerLogOut 0x005AD8A0
+_cnet_RecvFromLbs_AnswerLogOut = 0x005584E0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_RequestBattleResult 0x005AAE50
+_cnet_RecvFromLbs_RequestBattleResult = 0x00556C60; // type:func
+// src: BEHAVIOUR starts burst job 8, which asks for entries of the player's record
+cnLBS_Read_PersonalRecord = 0x00556F20; // type:func guess
+// src: BEHAVIOUR sends the request for one entry of the player's record
+__cnet_SendReq_PersonalRecord = 0x00557020; // type:func guess
+// src: BEHAVIOUR burst job 8's steps, run by __cnetSub_Run_BgProcess like MH1's __cnet_bgProg_ functions
+__cnet_bgProg_ReadPersonalRecord = 0x00557740; // type:func guess
+// src: MH1-SYM same code and place as MH1 __cnet_Recv_ByteString 0x005ADD50
+__cnet_Recv_ByteString = 0x00558980; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_RequestPersonalDataChange 0x005A3400
+cnLBS_RequestPersonalDataChange = 0x00559000; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerPersonalDataChange 0x005A34C0
+_cnet_RecvFromLbs_AnswerPersonalDataChange = 0x005590C0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerPlazaNumOfPlaza 0x005A3BF0
+_cnet_RecvFromLbs_AnswerPlazaNumOfPlaza = 0x005597C0; // type:func
+// src: MH1-SYM same job and place as MH1 _cnet_RecvFromLbs_BothPlazaJoinUser 0x005A3E70
+_cnet_RecvFromLbs_BothPlazaJoinUser = 0x005599D0; // type:func guess
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerPlazaEntry 0x005A41A0
+_cnet_RecvFromLbs_AnswerPlazaEntry = 0x00559D40; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerPlazaExit 0x005A4250
+_cnet_RecvFromLbs_AnswerPlazaExit = 0x00559D80; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerLobbyNumOfLobby 0x005A4380
+_cnet_RecvFromLbs_AnswerLobbyNumOfLobby = 0x00559EB0; // type:func
+// src: MH1-SYM same job and place as MH1 _cnet_RecvFromLbs_BothLobbyJoinUser 0x005A4600
+_cnet_RecvFromLbs_BothLobbyJoinUser = 0x0055A0C0; // type:func guess
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomNumOfRoom 0x005A4B10
+_cnet_RecvFromLbs_AnswerRoomNumOfRoom = 0x0055A650; // type:func
+// src: MH1-SYM same job and place as MH1 _cnet_RecvFromLbs_BothRoomJoinUser 0x005A4C10
+_cnet_RecvFromLbs_BothRoomJoinUser = 0x0055A730; // type:func guess
+// src: MH1-SYM same code and place as MH1 cnLBS_Read_RoomStatus 0x005A4C50
+cnLBS_Read_RoomStatus = 0x0055A7D0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RoomJoinInfo 0x005A5170
+__cnet_SendReq_RoomJoinInfo = 0x0055AC80; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_BothRoomJoinInfo 0x005A51E0
+_cnet_RecvFromLbs_BothRoomJoinInfo = 0x0055ACF0; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_Set_RoomRuleFinish 0x005A53E0
+cnLBS_Set_RoomRuleFinish = 0x0055AEE0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomEntry 0x005A54E0
+_cnet_RecvFromLbs_AnswerRoomEntry = 0x0055AFE0; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_Read_RoomRuleCount 0x005A5B30
+cnLBS_Read_RoomRuleCount = 0x0055B520; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_Read_RoomNamePermission 0x005A5BB0
+cnLBS_Read_RoomNamePermission = 0x0055B590; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomNamePermission 0x005A5C30
+_cnet_RecvFromLbs_AnswerRoomNamePermission = 0x0055B600; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RoomNamePermission 0x005A5C80
+__cnet_SendReq_RoomNamePermission = 0x0055B650; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomPasswordPermission 0x005A5D70
+_cnet_RecvFromLbs_AnswerRoomPasswordPermission = 0x0055B730; // type:func
+// src: MH1-SYM same code and place as MH1 cnLBS_Read_RoomPasswordInfo 0x005A5E30
+cnLBS_Read_RoomPasswordInfo = 0x0055B7F0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_BothRoomPasswordInfo 0x005A5F50
+_cnet_RecvFromLbs_BothRoomPasswordInfo = 0x0055B900; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_Recv_RoomMember 0x005A6190
+__cnet_Recv_RoomMember = 0x0055BB50; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomNumOfRule 0x005A6710
+_cnet_RecvFromLbs_AnswerRoomNumOfRule = 0x0055C140; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRuleListHeadWord 0x005A6750
+_cnet_RecvFromLbs_AnswerRuleListHeadWord = 0x0055C180; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRuleListName 0x005A6920
+_cnet_RecvFromLbs_AnswerRuleListName = 0x0055C390; // type:func
+// src: MH1-SYM same job and place as MH1 _cnet_RecvFromLbs_AnswerRuleControl 0x005A69C0
+_cnet_RecvFromLbs_AnswerRuleControl = 0x0055C440; // type:func guess
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomSetName 0x005A6CB0
+_cnet_RecvFromLbs_AnswerRoomSetName = 0x0055C570; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomSetRule 0x005A6CC0
+_cnet_RecvFromLbs_AnswerRoomSetRule = 0x0055C580; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomSetFinish 0x005A6CD0
+_cnet_RecvFromLbs_AnswerRoomSetFinish = 0x0055C590; // type:func
+// src: BEHAVIOUR sends the request cnLBS_Read_RoomRestTime makes
+__cnet_SendReq_RoomRestTime = 0x0055C710; // type:func guess
+// src: MH1-SYM same code and place as MH1 __cnet_bgProg_ReadPlazaAllocation 0x005A6ED0
+__cnet_bgProg_ReadPlazaAllocation = 0x0055C880; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_bgProg_ReadLobbyAllocation 0x005A72F0
+__cnet_bgProg_ReadLobbyAllocation = 0x0055CC60; // type:func
+// src: MH1-SYM same job and place as MH1 __cnet_bgProg_RoomSetRule 0x005A83E0
+__cnet_bgProg_RoomSetRule = 0x0055DB40; // type:func guess
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_NumOfRule 0x005A8BD0
+__cnet_SendReq_NumOfRule = 0x0055E250; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RuleListHeadWord 0x005A8C40
+__cnet_SendReq_RuleListHeadWord = 0x0055E2C0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RuleNumOfChoice 0x005A8CD0
+__cnet_SendReq_RuleNumOfChoice = 0x0055E350; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RuleListNow 0x005A8D60
+__cnet_SendReq_RuleListNow = 0x0055E3E0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_Recv_PieceJoinUser 0x005A9020
+__cnet_Recv_PieceJoinUser = 0x0055E6A0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RoomSetName 0x005A91F0
+__cnet_SendReq_RoomSetName = 0x0055E820; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RoomSetPassword 0x005A9270
+__cnet_SendReq_RoomSetPassword = 0x0055E8A0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RoomSetRule 0x005A92F0
+__cnet_SendReq_RoomSetRule = 0x0055E920; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_RoomSetFinish 0x005A9380
+__cnet_SendReq_RoomSetFinish = 0x0055E9B0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerLobbyMatchEntry 0x005A93D0
+_cnet_RecvFromLbs_AnswerLobbyMatchEntry = 0x0055EA00; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerAnnexEntry 0x005A9440
+_cnet_RecvFromLbs_AnswerAnnexEntry = 0x0055EB40; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerAnnexExit 0x005A9450
+_cnet_RecvFromLbs_AnswerAnnexExit = 0x0055EC10; // type:func
+// src: BEHAVIOUR sends the request cnLBS_Read_AnnexJoinUser makes
+__cnet_SendReq_AnnexJoinUser = 0x0055ECB0; // type:func guess
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerAnnexMember 0x005A94A0
+_cnet_RecvFromLbs_AnswerAnnexMember = 0x0055EE90; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_Recv_AnnexMember 0x005A94E0
+__cnet_Recv_AnnexMember = 0x0055EED0; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerLobbyMember 0x005A96C0
+_cnet_RecvFromLbs_AnswerLobbyMember = 0x0055EF30; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_Recv_LobbyMember 0x005A9700
+__cnet_Recv_LobbyMember = 0x0055EF70; // type:func
+// src: MH1-SYM same job and place as MH1 __cnet_Recv_MemberSub 0x005A9740
+__cnet_Recv_MemberSub = 0x0055EFB0; // type:func guess
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_AnswerRoomMatchEntryTypeList 0x005A9AF0
+_cnet_RecvFromLbs_AnswerRoomMatchEntryTypeList = 0x0055F360; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_MatchEntry 0x005AC080
+_cnet_RecvFromLbs_MatchEntry = 0x0055FB60; // type:func
+// src: MH1-SYM same job and place as MH1 _cnet_RecvFromLbs_MatchOpponentInfo 0x005AC290
+_cnet_RecvFromLbs_MatchOpponentInfo = 0x0055FD50; // type:func guess
+// src: MH1-SYM same job and place as MH1 _cnet_RecvFromLbs_MatchOpponentStatus 0x005AC490
+_cnet_RecvFromLbs_MatchOpponentStatus = 0x0055FF40; // type:func guess
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_MatchBattleCode 0x005AC690
+_cnet_RecvFromLbs_MatchBattleCode = 0x00560130; // type:func
+// src: MH1-SYM same code and place as MH1 _cnet_RecvFromLbs_MatchGameRule 0x005AC720
+_cnet_RecvFromLbs_MatchGameRule = 0x005601C0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_MatchGameRule 0x005ACA40
+__cnet_SendReq_MatchGameRule = 0x005604C0; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_MatchBattleCode 0x005ACA80
+__cnet_SendReq_MatchBattleCode = 0x00560500; // type:func
+// src: MH1-SYM same code and place as MH1 __cnet_SendReq_MatchMcsIpAddr 0x005ACAC0
+__cnet_SendReq_MatchMcsIpAddr = 0x00560540; // type:func
+// src: BEHAVIOUR draws the countdown in two full-width digits
+Net_DrawCountdown = 0x00595320; // type:func
+// src: BEHAVIOUR the scaled sprite with a second packet header
+Sprite_DrawScaledAlt = 0x005D5520; // type:func
+// src: BEHAVIOUR undoes the XOR scrambling and checks the sum
+NetSettings_Unscramble = 0x005C6E40; // type:func
+// src: BEHAVIOUR unpacks the saved block into the settings
+NetSettings_Unpack = 0x005C6F00; // type:func
+// src: BEHAVIOUR empty third step of the dialog table
+Dialog_EmptyStep = 0x0056C780; // type:func
+// src: BEHAVIOUR loads overlay 4 or 5
+Net_LoadOverlay = 0x005897F0; // type:func
+// src: BEHAVIOUR starts leaving: cancels the request or quits
+Browser_StartLeaving = 0x00561390; // type:func
+// src: BEHAVIOUR waits for the post, then quits
+Page_WaitPostThenLeave = 0x005631A0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Browser_Timers does
+Browser_Timers = 0x00565AD0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Page_CreateFrame does
+Page_CreateFrame = 0x00565C00; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Browser_RunEnd does
+Browser_RunEnd = 0x00565C80; // type:func
+// src: BEHAVIOUR allocates the page objects
+Page_AllocObjs = 0x00561E10; // type:func
+// src: BEHAVIOUR gives the page objects back
+Page_FreeObjs = 0x00561F90; // type:func
+// src: BEHAVIOUR first start step: copies the start address
+Browser_TakeStartUrl = 0x00562020; // type:func
+// src: BEHAVIOUR second start step: shows the first page
+Browser_StartFirstPage = 0x00562100; // type:func
+// src: BEHAVIOUR page step 0: asks for the page
+Page_RequestStep = 0x005622C0; // type:func
+// src: BEHAVIOUR page step 2: starts the parse
+Page_ParseStep = 0x00562580; // type:func
+// src: BEHAVIOUR page step 5: the page on show
+Page_ShownStep = 0x00562C60; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Dialog_InputStep does
+Dialog_InputStep = 0x005667D0; // type:func
+// src: BEHAVIOUR closes the menu of three choices
+Dialog_CloseMenu = 0x005667F0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Dialog_ResetBoxState does
+Dialog_ResetBoxState = 0x00566BC0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Dialog_SaveLogin does
+Dialog_SaveLogin = 0x00567200; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Dialog_Register does
+Dialog_Register = 0x005675E0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Dialog_Ok does
+Dialog_Ok = 0x005676F0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Dialog_NoStep does
+Dialog_NoStep = 0x00567910; // type:func
+// src: BEHAVIOUR clears the keep-account flag
+Browser_ClearKeepAccount = 0x00567B60; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Dialog_RunStep does
+Dialog_RunStep = 0x00566020; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Dialog_Close does
+Dialog_Close = 0x0056CB00; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Form_SetLoginId does
+Form_SetLoginId = 0x00570E90; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Browser_OpenDialog does
+Browser_OpenDialog = 0x00570ED0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Page_SetKind does
+Page_SetKind = 0x00570F10; // type:func
+// src: MH2 DlgVScroll_Create, near match; the code and callers agree
+DlgVScroll_Create = 0x00571A60; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgVScroll_Update does
+DlgVScroll_Update = 0x00571B40; // type:func
+// src: MH2 DlgHScroll_Create, near match; the code and callers agree
+DlgHScroll_Create = 0x00571FD0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgHScroll_Update does
+DlgHScroll_Update = 0x005720B0; // type:func
+// src: MH2 DlgStatus_Create, near match; the code and callers agree
+DlgStatus_Create = 0x005723F0; // type:func
+// src: MH2 DlgStatus_Update, near match; the code and callers agree
+DlgStatus_Update = 0x005724E0; // type:func
+// src: MH2 DlgMenu_Create, near match; the code and callers agree
+DlgMenu_Create = 0x005727B0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgMenu_Update does
+DlgMenu_Update = 0x00572850; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Browser_OpenKeyboard does
+Browser_OpenKeyboard = 0x00572A80; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Browser_RunKeyboard does
+Browser_RunKeyboard = 0x00572B30; // type:func
+// src: MH2 DlgInput_Create, near match; the code and callers agree
+DlgInput_Create = 0x00572C30; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgInput_Update does
+DlgInput_Update = 0x00572CD0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgPointer_Create does
+DlgPointer_Create = 0x005732C0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgPointer_Update does
+DlgPointer_Update = 0x00573380; // type:func
+// src: MH2 DlgBox_Create, near match; the code and callers agree
+DlgBox_Create = 0x00573BC0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgBackImg_Update does
+DlgBackImg_Update = 0x00571310; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgBackImg_Draw does
+DlgBackImg_Draw = 0x00571510; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgPage_Draw does
+DlgPage_Draw = 0x00571880; // type:func
+// src: BEHAVIOUR sets up the first two text colours
+Browser_InitTextColors = 0x005633F0; // type:func
+// src: BEHAVIOUR clears an object and puts it on the free list
+PageObj_ReturnToPool = 0x00576110; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 PageObj_Alloc does
+PageObj_Alloc = 0x00576160; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 PageObj_Free does
+PageObj_Free = 0x00576240; // type:func
+// src: BEHAVIOUR lays out the link text at its end tag
+Html_TagEndA = 0x0057FDF0; // type:func
+// src: BEHAVIOUR stores one text of the account form
+AccountForm_SetText = 0x00570950; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 PageObj_Activate does
+PageObj_Activate = 0x00567920; // type:func
+// src: BEHAVIOUR moves the focus and scrolls to it
+Page_ScrollToItem = 0x00567210; // type:func
+// src: BEHAVIOUR finds what the pointer rests on
+Page_PointAt = 0x00569360; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Page_DrawFocus does
+Page_DrawFocus = 0x0057ABD0; // type:func
+// src: MH1 0x005B6B90 BsStrtblGet, the same code
+BsStrtblGet = 0x00574A10; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Browser_InitHeap does
+Browser_InitHeap = 0x00574AF0; // type:func
+// src: BEHAVIOUR decodes a picture into the next page texture
+PageTex_Add = 0x00576480; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Html_ReadQuotedText does
+Html_ReadQuotedText = 0x0057C680; // type:func
+// src: MH2 Html_GameStyle, near match; the code and callers agree
+Html_GameStyle = 0x0057C8E0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Html_Csv does
+Html_Csv = 0x0057CF70; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Html_Parse does
+Html_Parse = 0x0057E370; // type:func
+// src: MH2 Layout_Input, near match; the code and callers agree
+Layout_Input = 0x00583720; // type:func
+// src: MH2 Layout_CellInput, near match; the code and callers agree
+Layout_CellInput = 0x00588490; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Url_SpecialScheme does
+Url_SpecialScheme = 0x00575980; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 BrowserReq_Image does
+BrowserReq_Image = 0x0056E2A0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 BrowserReq_Reload does
+BrowserReq_Reload = 0x0056DE70; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 ImgCache_Free does
+ImgCache_Free = 0x0056D8E0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 PageCache_Get does
+PageCache_Get = 0x0056E340; // type:func
+gBrowserTopModes = 0x005E1920;
+gBrowserEndSteps = 0x005E19E0;
+gDialogRunSteps = 0x005E19F0;
+gDialogModeSteps = 0x005E1A00;
+gErrorPageHtml = 0x005E2510;
+gBrowserMenuLabels = 0x005E2578;
+gLoginDialogTexts = 0x005E2C30;
+gConnectionErrorTexts = 0x005E2E40;
+gRegisterDialogTexts = 0x005E2F40;
+gGameStyleKeywords = 0x005E3CF0;
+gPageCommentKeywords = 0x005E3D50;
+gParserCharClass = 0x005E3EA0;
+gParserToUpper = 0x005E3FA0;
+// src: BEHAVIOUR its only reader upper-cases the shape of an <AREA> (Html_TagAreaEnd)
+gAreaToUpper = 0x005E4130;
+gEntityNames = 0x005E4230;
+gHtmlColorNames = 0x005E4250;
+gAttrCharClass = 0x005E46F0;
+gHexDigitValues = 0x005E47F0;
+gAttrToUpper = 0x005E48F0;
+gSpritePacket = 0x005E6B70;
+gSpritePacketAlt = 0x005ED3C0;
+gLabelGroups = 0x005E6C50;
+gLabelGroupFirst = 0x005E6C78;
+gClutOrder = 0x005EB130;
+gPathKanjiDictionary = 0x005F2F40;
+gUrlDiscIndex = 0x005F2F88;
+gUrlLocalIndex = 0x005F2FA0;
+gUrlLocalIndexHtml = 0x005F2FD0;
+gStrEmpty = 0x005F3548;
+gStrHttpRoot = 0x005F3638;
+gStrParentDir = 0x005F3648;
+gHexDigits = 0x005F3650;
+gPathNowConnecting = 0x005F3670;
+gPathNowConnectingB = 0x005F36A0;
+gPathBrowserSkin = 0x005F36D0;
+gPathBrowserFocus = 0x005F3700;
+gPathBrowserFrame = 0x005F3730;
+gStrEquals = 0x005F4150;
+gStrOn = 0x005F4158;
+gStrSemicolon = 0x005F4160;
+gStrFlagPass = 0x005F41D0;
+gStrFlagPassEnd = 0x005F41E0;
+gStrCommentEnd = 0x005F41F8;
+gStrGameStyle = 0x005F4200;
+gStrCsv = 0x005F4210;
+gStrAmpersand = 0x005F42F0;
+gStrHash = 0x005F4B08;
+gStrScenarioItem = 0x005F8130;
+gMsgNotBmp = 0x005FB1E0;
+gMsgBmpDepth = 0x005FB220;
+gPageLoadSerial = 0x0068AD20;
+gDrawCallbacks = 0x0068AD30;
+gItemLabel = 0x0068C750;
+gImageHeapCells = 0x006B8270;
+gImageHeapEnd = 0x006B8564;
+// src: BEHAVIOUR decodes a PNG into a new texture; File 2's list has the name
+load_png_texture = 0x005C5AD0; // type:func guess
+// src: BEHAVIOUR makes a texture from a BMP picture; File 2's list has the name
+load_bmp_texture = 0x005C6420; // type:func guess
+// src: BEHAVIOUR the code and callers do what MH2 DlgBackImg_Create does
+DlgBackImg_Create = 0x00571270; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgPage_Create does
+DlgPage_Create = 0x00571790; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgPage_Update does
+DlgPage_Update = 0x00571830; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgVScroll_Draw does
+DlgVScroll_Draw = 0x00571C20; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgHScroll_Draw does
+DlgHScroll_Draw = 0x00572190; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgStatus_Draw does
+DlgStatus_Draw = 0x00572560; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgMenu_Draw does
+DlgMenu_Draw = 0x005728B0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgBox_Update does
+DlgBox_Update = 0x00573C60; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgBox_Draw does
+DlgBox_Draw = 0x00573E50; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgInput_Draw does
+DlgInput_Draw = 0x00572D30; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 DlgPointer_Draw does
+DlgPointer_Draw = 0x005733E0; // type:func
+// src: BEHAVIOUR finds or makes the palette slot of a text colour
+Browser_ColorSlot = 0x005634A0; // type:func
+// src: BEHAVIOUR acts when CpInetGetStatus reports that the network has failed
+Browser_CheckConnection = 0x00561430; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 BrowserReq_UpdateAll does
+BrowserReq_UpdateAll = 0x0056EC80; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Browser_ReadPad does
+Browser_ReadPad = 0x00574EA0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 BrowserCache_Init does
+BrowserCache_Init = 0x0056D940; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 BrowserReq_Page does
+BrowserReq_Page = 0x0056DF60; // type:func
+// src: BEHAVIOUR posts the user ID and connection ID to the page's address
+Browser_PostLogin = 0x0056C6C0; // type:func
+// src: BEHAVIOUR reloads the page if it may, else shows it as it is
+Page_ReloadOrShow = 0x00568570; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Page_DrawObj does
+Page_DrawObj = 0x005793F0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Page_DrawDropList does
+Page_DrawDropList = 0x00579EC0; // type:func
+// src: BEHAVIOUR the code and callers do what MH2 Page_DrawTextLine does
+Page_DrawTextLine = 0x005743A0; // type:func
+// src: BEHAVIOUR moves the cursor of a list of choices
+List_MoveCursor = 0x0056CB70; // type:func
+// src: guess in Capcom's pattern: the download job's callback for the file list (burst[11]) (read-09a F115)
+__cnet_CallBack_Result_DlFileList = 0x005D1300; // type:func guess
+// src: guess in Capcom's pattern: the download job's callback for each file part (burst[11]) (read-09a F116)
+__cnet_CallBack_Result_DlData = 0x005D1340; // type:func guess
+// src: guess in Capcom's pattern: the answer to 0x6882, one part of a file (read-09b F449)
+_cnet_RecvFromLbs_AnswerDlData = 0x005D1190; // type:func guess
+// src: MH1 0x0025F980 Softkey_free_0 (the same place in the soft keyboard code; kbd_free_set calls it)
+Softkey_free_0 = 0x00553370; // type:func
+// src: MH1 0x0025F990 Softkey_free_1 (next after Softkey_free_0, as in MH1)
+Softkey_free_1 = 0x00553380; // type:func
+// src: MH1 0x0025FE00 sk_key_repeat (the same place; SoftKeyboard_move calls it with the pad buttons)
+sk_key_repeat = 0x00553790; // type:func
+// src: MH1 0x00260680 sk_cmd_input (the same place, before sk_moji_input as in MH1)
+sk_cmd_input = 0x00553EA0; // type:func
+close_net_screens_when_ready = 0x005898A0; // type:func guess
+run_network_start_steps = 0x0058B960; // type:func guess
+is_fade_step_done = 0x0058D420; // type:func guess
+// src: BEHAVIOUR only requests the cursor sound
+play_cursor_sound = 0x0058D430; // type:func
+// src: BEHAVIOUR only requests the confirm sound
+play_confirm_sound = 0x0058D440; // type:func
+// src: MH1 net/netwk04.c net_shot_ok_ck
+net_shot_ok_ck = 0x0058D4B0; // type:func
+// src: MH1 net/netwk04.c net_shot_ng_ck
+net_shot_ng_ck = 0x0058D4F0; // type:func
+// src: BEHAVIOUR calls net_shot_ok_ck
+is_confirm_pressed = 0x0058D530; // type:func
+// src: MH1 net/netwk04.c Net_work_move
+Net_work_move = 0x0058D630; // type:func
+// src: MH1 net/netwk04.c Net_trans_set
+Net_trans_set = 0x0058D640; // type:func
+// src: MH1 net/netwk04.c Net_fade_check
+Net_fade_check = 0x0058D650; // type:func
+// src: MH1 net/netwk04.c Net_fade_kill
+Net_fade_kill = 0x0058D680; // type:func
+// src: MH1 net/netwk04.c Net_fade_execute
+Net_fade_execute = 0x0058D690; // type:func
+reset_net_screens = 0x0058D720; // type:func guess
+// src: MH1 net/netwk04.c Net_work_init_all
+Net_work_init_all = 0x0058D730; // type:func
+// src: MH1 net/netwk04.c Net_setBGcolor
+Net_setBGcolor = 0x0058D740; // type:func
+// src: MH1 net/netwk04.c Net_McWorkInit
+Net_McWorkInit = 0x0058D750; // type:func
+// src: BEHAVIOUR draws part 0x200 from the start of its opening
+open_first_window = 0x0058DCD0; // type:func
+// src: MH1 net/netwk06.c Ncm_spr_DNAS_ERR_set
+Ncm_spr_DNAS_ERR_set = 0x0058DE60; // type:func
+// src: MH1 net/netwk06.c Ncm_spr_SVAE_GAME_set
+Ncm_spr_SVAE_GAME_set = 0x0058DE80; // type:func
+set_unused_net_part = 0x0058DEA0; // type:func guess
+// src: MH1 net/ncmreq01.c Ncm_mssage_disp_req
+Ncm_mssage_disp_req = 0x0058DEC0; // type:func
+// src: BEHAVIOUR clears 0x1BEC bytes of the load buffer
+clear_settings_load_buffer = 0x0058E210; // type:func
+// src: BEHAVIOUR ends the fade state when is_fade_step_done says so
+end_net_fade = 0x0058E230; // type:func
+draw_net_screens = 0x0058E290; // type:func guess
+use_net_picture = 0x0058E7B0; // type:func guess
+// src: BEHAVIOUR runs the memory card screen of mode 4, kind 1: 1, -1 or 0
+run_card_screen = 0x00595220; // type:func
+// src: MH1 ncm/ncm01.c ncm_get_char_size_num
+ncm_get_char_size_num = 0x00596240; // type:func
+// src: MH1 ncm/ncm01.c ncm_center_x
+ncm_center_x = 0x005962B0; // type:func
+// src: BEHAVIOUR draws help page n's lines
+draw_help_page = 0x005966F0; // type:func
+// src: BEHAVIOUR the same for the short pages
+draw_short_help_page = 0x00596860; // type:func
+// src: BEHAVIOUR clears the screens' work and loads their pictures
+start_net_screens = 0x00596CA0; // type:func
+// src: BEHAVIOUR sets the screens up, runs them until done
+run_net_screens = 0x00596CE0; // type:func
+// src: BEHAVIOUR shows the connecting window, connects until up or failed
+connect_to_network = 0x005983D0; // type:func
+set_network_start_flags = 0x00598550; // type:func guess
+// src: BEHAVIOUR opens the portal's top page in the browser and runs it
+open_portal_page = 0x005985B0; // type:func
+// src: BEHAVIOUR waits, releases the pictures, starts the lobby and runs it
+go_to_lobby = 0x00598740; // type:func
+// src: BEHAVIOUR disconnects; 1 once done
+disconnect_from_network = 0x00598810; // type:func
+// src: BEHAVIOUR fade 7, stops the movie, ends the fade
+leave_net_menus = 0x00598970; // type:func
+// src: BEHAVIOUR sets the memory card work up
+init_card_work = 0x00598A70; // type:func
+// src: BEHAVIOUR starts McActSave0Set for slot 0
+start_card_save = 0x00598A80; // type:func
+// src: BEHAVIOUR runs the memory card job for a frame
+run_card_job = 0x00598A90; // type:func
+start_card_load = 0x00598AC0; // type:func guess
+// src: BEHAVIOUR starts the check of the memory card
+start_card_check = 0x00598B20; // type:func
+// src: BEHAVIOUR works out how much room the save needs
+measure_save_size = 0x00598B70; // type:func
+// src: BEHAVIOUR the task's set-up: fonts, textures, network, sounds, dictionary, browser
+init_front_end_task = 0x005995C0; // type:func
+// src: BEHAVIOUR reads the USB keyboard and runs the network screens
+run_front_end_frame = 0x005996A0; // type:func
+// src: BEHAVIOUR loads the fourteen pictures into the two caches
+load_net_pictures = 0x00599930; // type:func
+// src: BEHAVIOUR stops the small movie if it is on
+stop_frontend_movie = 0x00599EB0; // type:func
+// src: BEHAVIOUR stops the movie, leaves it marked on so it starts again
+pause_frontend_movie = 0x00599EE0; // type:func
+// src: BEHAVIOUR moves the mail screen on to the next stored account
+MailScreen_NextAccount = 0x005BCC70; // type:func guess
+check_option_flags = 0x005C7050; // type:func guess
+// src: MH1-SYM yn yn_netcnf_setup_devwork
+yn_netcnf_setup_devwork = 0x005C77C0; // type:func
+// src: MH1-SYM yn yn_hard_status_check
+yn_hard_status_check = 0x005C8280; // type:func
+// src: MH1-SYM yn yn_hard_type_check
+yn_hard_type_check = 0x005C8350; // type:func
+// src: BEHAVIOUR keeps value, clears the line count, makes font 1 active
+set_yn_font = 0x005C8890; // type:func
+run_settings_screens = 0x005C88C0; // type:func guess
+// src: BEHAVIOUR resets the font, deletes the netcnf worker
+end_settings_screens = 0x005C8F60; // type:func
+// src: BEHAVIOUR one frame of reading the settings list: card, files, entries
+read_settings_list = 0x005C8F90; // type:func
+// src: BEHAVIOUR first frame step: checks the stored settings and offers them
+offer_stored_settings = 0x005C92D0; // type:func
+// src: BEHAVIOUR keeps the screen it leaves, sets screen v, plays sound 1
+go_to_settings_screen = 0x005CA8E0; // type:func
+// src: BEHAVIOUR 1 when the chosen slot's card is no longer seen
+is_card_slot_lost = 0x005CA910; // type:func
+// src: BEHAVIOUR draws the parts the current screen number shows
+draw_settings_screen = 0x005CA990; // type:func
+draw_step_part = 0x005CB310; // type:func guess
+// src: MH1-SYM yn yn_button_font
+yn_button_font = 0x005CB390; // type:func
+// src: MH1-SYM yn yn_title_font
+yn_title_font = 0x005CB4A0; // type:func
+// src: MH1-SYM yn yn_message_font
+yn_message_font = 0x005CB510; // type:func
+// src: MH1-SYM yn yn_message_font_sub
+yn_message_font_sub = 0x005CB7B0; // type:func
+// src: MH1-SYM yn yn_connect_font_sub
+yn_connect_font_sub = 0x005CB870; // type:func
+// src: MH1-SYM yn yn_hard_font_sub
+yn_hard_font_sub = 0x005CBA80; // type:func
+// src: MH1-SYM yn yn_hard_more_font_sub
+yn_hard_more_font_sub = 0x005CBBA0; // type:func
+// src: MH1-SYM yn yn_memcard_font_sub
+yn_memcard_font_sub = 0x005CBC20; // type:func
+yn_userid_font_sub = 0x005CBCE0; // type:func guess
+// src: MH1-SYM yn yn_ipadrs_font_sub
+yn_ipadrs_font_sub = 0x005CBE00; // type:func
+// src: MH1-SYM yn yn_port_font_sub
+yn_port_font_sub = 0x005CBEF0; // type:func
+// src: MH1-SYM yn yn_prname_font_sub
+yn_prname_font_sub = 0x005CC080; // type:func
+// src: MH1-SYM yn yn_dialog_draw
+yn_dialog_draw = 0x005CC1D0; // type:func
+// src: MH1-SYM yn yn_dialog_font_sub
+yn_dialog_font_sub = 0x005CC2E0; // type:func
+// src: BEHAVIOUR prints the current message's lines
+print_message_lines = 0x005CC450; // type:func
+// src: MH1-SYM yn yn_dialog_font_without_yesno
+yn_dialog_font_without_yesno = 0x005CC510; // type:func
+// src: MH1-SYM yn yn_dialog_font_once
+yn_dialog_font_once = 0x005CC5D0; // type:func
+// src: MH1-SYM yn yn_dialog_font_memcard
+yn_dialog_font_memcard = 0x005CC640; // type:func
+// src: MH1-SYM yn yn_dialog_font_setting
+yn_dialog_font_setting = 0x005CC750; // type:func
+// src: MH1-SYM yn yn_help_font
+yn_help_font = 0x005CCBD0; // type:func
+// src: MH1-SYM yn yn_center_x
+yn_center_x = 0x005CCD50; // type:func
+yn_strlen = 0x005CCDE0; // type:func guess
+// src: MH1-SYM yn yn_port_init
+yn_port_init = 0x005CCF20; // type:func
+yn_keep_repeat = 0x005CCF50; // type:func guess
+// src: MH1-SYM yn yn_keyboard_init
+yn_keyboard_init = 0x005CCF60; // type:func
+// src: BEHAVIOUR one frame of the soft keyboard; on confirm writes the text back half-width
+run_soft_keyboard = 0x005CD070; // type:func
+// src: BEHAVIOUR turns full-width symbols, digits and letters into half-width
+to_half_width = 0x005CD140; // type:func
+// src: BEHAVIOUR draws the backdrop, parts, buttons and dialog
+draw_screen_pictures = 0x005CD260; // type:func
+// src: BEHAVIOUR sets the work's state
+set_yn_state = 0x005CD350; // type:func
+// src: MH1-SYM yn yn_sprite_draw_sub
+yn_sprite_draw_sub = 0x005CD380; // type:func
+// src: BEHAVIOUR draws count sprites moved by x and y in one colour
+draw_sprites = 0x005CD550; // type:func
+// src: MH1-SYM yn yn_setup_allwork
+yn_setup_allwork = 0x005CD7C0; // type:func
+// src: MH1-SYM yn yn_backup_allwork
+yn_backup_allwork = 0x005CDA50; // type:func
+// src: MH1-SYM yn yn_proxy_wk_load
+yn_proxy_wk_load = 0x005CDAD0; // type:func
+// src: MH1-SYM yn yn_proxy_wk_save
+yn_proxy_wk_save = 0x005CDB10; // type:func
+// src: MH1-SYM yn yn_scecom_reboot
+yn_scecom_reboot = 0x005CDB50; // type:func
+// src: BEHAVIOUR sets screen mode 5 and the first phase (0, or 0xA when the flag is clear)
+start_game_start_screen = 0x005CF510; // type:func
+// src: BEHAVIOUR shows a message, reads the match information and takes it
+read_match_info = 0x005CF690; // type:func
+take_match_characters = 0x005CF950; // type:func guess
+// src: BEHAVIOUR fades the sound, closes the windows, logs out of the lobby server, then starts the game
+leave_lobby_for_game = 0x005CFA90; // type:func
+// src: BEHAVIOUR reads the match information again
+reread_match_info = 0x005CFBF0; // type:func
+// src: BEHAVIOUR the same as leave_lobby_for_game, run after reread_match_info; File 1 also clears the lobby's player pictures
+leave_lobby_after_reread = 0x005CFD90; // type:func
+// src: BEHAVIOUR screen 11: enters the lobby's levels, fades out
+enter_lobby_levels = 0x005D0180; // type:func
+// src: BEHAVIOUR allocates the widgets listed in D_005ECB80
+spawn_screen_widgets = 0x005D02E0; // type:func
+// src: BEHAVIOUR draws s scaled by 1.25, optionally centred
+draw_big_text = 0x005D06C0; // type:func
+// src: BEHAVIOUR callback passed to cnLBS_Read_MatchInfomation: next step on success, else reads the server's message
+on_match_info_answer = 0x005D07A0; // type:func
+// src: BEHAVIOUR the log-out request's callback
+on_logout_answer = 0x005D0820; // type:func
+// src: BEHAVIOUR the callback of entering the lobby's levels
+on_enter_levels_answer = 0x005D0870; // type:func
+// src: BEHAVIOUR the answer to request 0x6881: each file's size
+read_file_sizes_answer = 0x005D0FF0; // type:func

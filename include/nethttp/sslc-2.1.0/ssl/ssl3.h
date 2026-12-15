@@ -59,7 +59,7 @@
 #ifndef HEADER_SSL3_H
 #define HEADER_SSL3_H
 
-#include "openbn/sslc-2.1.0/crypto/buffer/buffer.h"
+#include "ssl/crypto/buffer/buffer.h"
 
 #ifdef  __cplusplus
 extern "C" {

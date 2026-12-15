@@ -1,0 +1,77 @@
+/* BOTH GAMES | engine > files and disc > iop_modules.c */
+/* Loading the I/O processor's driver modules (IRX files) from the disc, retrying until each loads.
+   set_up_hdd_driver_stack loads the hard disk drivers in order: DEV9, ATAD, HDD, PFS. */
+#include "sce.h"
+#include "kernel.h"
+
+extern char gCantLoadModuleMsg[];   /* "Can't load module %s" */
+
+#ifdef VERSION_F2   /* File 2's names for the module paths and arguments */
+extern u8 D_0024ADD0;       /* File 2: the argument of its second hdd0: control */
+#endif
+
+extern s32 gHddStatus;      /* the HDD's status: 0 ready, 1 not formatted, 2 unusable, 3 none */
+extern s32 gHddPartitionState;      /* the game's partition: 0 none, 1 ready, 2 out of date (a file differs) */
+extern char gDev9Name[];   /* "dev9" */
+extern char gDev9IrxPath[];   /* "cdrom0:\IOP\MODULES\DEV9.IRX;1" */
+extern char gAtadIrxPath[];   /* "...ATAD.IRX;1" */
+extern char gHddIrxPath[];   /* "...HDD.IRX;1" */
+extern char gPfsIrxPath[];   /* "...PFS.IRX;1" */
+extern char gHddDevice[];   /* "hdd0:" */
+extern char gHddIrxArgs[];   /* HDD.IRX args: "-o" "2" "-n" "3" */
+extern char gPfsIrxArgs[];   /* PFS.IRX args: "-m" "2" "-n" "24" "-o" "8" */
+void ps2HddPowerOffSet(void);
+void check_game_file_sizes(void);
+
+/* Load an IOP module from disc, retrying `tries` times (0: once, report failure). */
+void flPS2IopModuleLoad(char *path, s32 argLen, char *args, s32 tries) {
+    s32 i;
+
+    if (tries == 0) {
+        if (sceSifLoadModule(path, argLen, args) < 0) {
+            printf(gCantLoadModuleMsg, path);
+        }
+    } else {
+        for (i = 0; i < tries; i++) {
+            if (sceSifLoadModule(path, argLen, args) > 0) {
+                return;
+            }
+        }
+        printf(gCantLoadModuleMsg, path);
+    }
+}
+
+/* HDD setup: load the HDD driver stack and check for the game's data on the HDD. */
+void set_up_hdd_driver_stack(void) {
+    gHddStatus = 3;
+    gHddPartitionState = 0;
+    if (sceSifSearchModuleByName(gDev9Name) < 0) {
+        if (load_and_start_iop_module(gDev9IrxPath, 0, NULL) < 0) {
+            return;
+        }
+    }
+    if (load_and_start_iop_module(gAtadIrxPath, 0, NULL) < 0) {
+        return;
+    }
+    if (load_and_start_iop_module(gHddIrxPath, 10, gHddIrxArgs) < 0) {
+        return;
+    }
+    if (load_and_start_iop_module(gPfsIrxPath, 16, gPfsIrxArgs) < 0) {
+        return;
+    }
+    ps2HddPowerOffSet();
+    gHddStatus = sceDevctl(gHddDevice, 0x4807, NULL, 0, NULL, 0);
+#ifdef VERSION_F2
+    sceDevctl(gHddDevice, 0x4803, &D_0024ADD0, 1, NULL, 0);
+#endif
+    check_game_file_sizes();
+}
+
+/* Load and start an IOP module; -1 when the module ends right away (its device isn't there). */
+s32 load_and_start_iop_module(char *path, s32 argLen, char *args) {
+    s32 result;
+
+    while (sceSifLoadStartModule(path, argLen, args, &result) < 0) {
+    }
+    return -(result == 1);
+}

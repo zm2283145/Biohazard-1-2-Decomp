@@ -1,6 +1,6 @@
 // symbols that live in the submain overlay
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1 0x00120A00
 NormalClipCheckF3 = 0x00340AE0; // type:func
 // src: MH1-SYM 0x001207E0

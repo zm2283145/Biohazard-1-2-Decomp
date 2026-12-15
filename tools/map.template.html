@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map of the Outbreak code</title>
+<style>
+:root { --bg: #ffffff; --panel: #f5f5f4; --ink: #191919; --soft: #666666; --line: #dddddb;
+        --f1: #257de0; --f2: #b45309; --both: #666666; --track: #dddddb; --sign: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #191919; --panel: #242424; --ink: #efefef; --soft: #a3a3a3; --line: #3a3a3a;
+          --f1: #338ced; --f2: #d97706; --both: #a3a3a3; --track: #3a3a3a; --sign: #111111; }
+}
+body { --game: var(--both); }
+body.f1 { --game: var(--f1); }
+body.f2 { --game: var(--f2); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
+#sign { background: var(--game); color: var(--sign); font-weight: 700; }
+#sign div { max-width: 1100px; margin: 0 auto; padding: 8px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+#sign button { font: inherit; font-size: 14px; min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid currentColor;
+               background: none; color: inherit; cursor: pointer; }
+nav, main { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-top: 8px; padding-bottom: 8px; }
+nav a, nav b { display: inline-block; padding: 6px 0; }
+nav span { color: var(--soft); }
+#find { flex: 1 1 240px; margin-left: auto; max-width: 420px; font: inherit; color: inherit; min-height: 44px; padding: 0 14px;
+        border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+main { padding-bottom: 64px; }
+h1 { font-size: 26px; margin: 24px 0 4px; }
+p { margin: 0 0 16px; max-width: 70ch; }
+.soft, small { color: var(--soft); }
+.go { display: grid; grid-template-columns: minmax(0, 1fr) 130px 110px 16px; gap: 12px; align-items: center; padding: 10px 14px;
+      min-height: 56px; margin: 8px 0; border: 1px solid var(--line); border-left: 4px solid var(--game); border-radius: 8px;
+      background: var(--panel); color: inherit; text-decoration: none; }
+.go:hover { border-color: var(--game); }
+.go b, .go small { display: block; overflow-wrap: anywhere; }
+.go small { font-size: 14px; }
+.go::after { content: "\203A"; color: var(--soft); font-size: 22px; }
+.go.pick { grid-template-columns: minmax(0, 1fr) 16px; padding: 24px 20px; border-left-width: 12px; }
+.go.pick b { font-size: 24px; }
+.bar { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--game); }
+.count { font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 600; }
+th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+code { font-family: ui-monospace, monospace; font-size: 13px; }
+td.at { white-space: nowrap; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 0 6px; border: 1px solid; border-radius: 4px; white-space: nowrap; }
+details { font-size: 14px; } details button.name { font: 13px ui-monospace, monospace; color: var(--game); background: none;
+  border: 0; padding: 2px 6px 2px 0; cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.tag.f1 { color: var(--f1); } .tag.f2 { color: var(--f2); } .tag.both { color: var(--both); }
+a { color: var(--game); }
+body:not(.f1):not(.f2) nav a, body:not(.f1):not(.f2) td a { color: inherit; }
+:focus-visible { outline: 2px solid var(--game); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .go { grid-template-columns: minmax(0, 1fr) 84px 12px; } .go .bar { display: none; }
+  #find { flex-basis: 100%; max-width: none; }
+  tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); } td { display: block; border: 0; padding: 2px 0; } thead { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div id="sign"><div><span id="which" aria-live="polite"></span><button id="swap" hidden></button></div></div>
+  <nav><span id="trail"></span><input id="find" type="search"></nav>
+</header>
+<main id="page"></main>
+<script>
+const D = /*DATA*/null;
+const LIMIT = 200;
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const spoken = id => { const s = id.replace(/\.c$/, "").replaceAll("_", " "); return s[0].toUpperCase() + s.slice(1); };
+const other = g => g === "f1" ? "f2" : "f1";
+const all = node => node.funcs || (node.parts || node.categories || node.programs).flatMap(all);
+const path = (...ids) => "#" + ids.join("/");
+
+// the place the address bar names: [game, program, category, part], as far as each exists
+function place(hash) {
+  const ids = hash.slice(1).split("/").filter(Boolean), game = D.games[ids[0]];
+  if (!game) return [];
+  const out = [{id: ids[0], name: game.name, node: game}];
+  for (const [n, list] of ["programs", "categories", "parts"].entries()) {
+    const node = out[n].node[list].find(x => x.id === ids[n + 1]);
+    if (!node) break;
+    out.push({id: node.id, name: spoken(node.id), node});
+  }
+  return out;
+}
+
+function owner(file) {
+  const whose = /_(f[12])\.\w+$/.exec(file);
+  return !whose ? ["both", "BOTH GAMES"] : whose[1] === "f1" ? ["f1", "FILE 1 ONLY"] : ["f2", "FILE 2 ONLY"];
+}
+
+// for each game: where each function is, and who calls it. A function is [address, name, file, line, readable, calls]
+const links = {};
+function linksOf(game) {
+  if (links[game]) return links[game];
+  const at = new Map(), program = new Map(), callers = new Map();
+  for (const p of D.games[game].programs) for (const f of all(p)) { at.set(p.id + ":" + f[0].replace(/^0+/, ""), f); program.set(f, p.id); }
+  const callee = (f, a) => at.get(program.get(f) + ":" + a) || at.get("engine:" + a);
+  for (const f of at.values()) for (const a of f[5] || []) {
+    const g = callee(f, a);
+    if (g) callers.set(g, [...(callers.get(g) || []), f]);
+  }
+  return links[game] = {calls: f => (f[5] || []).map(a => callee(f, a)).filter(Boolean), callers: f => callers.get(f) || []};
+}
+
+function users(f, game) {
+  const {calls, callers} = linksOf(game), down = calls(f), up = callers(f);
+  const box = el("details"), names = list => list.length ? list.map(g => {
+    const b = el("button", g[1], "name");
+    b.onclick = () => { $("find").value = g[1]; draw(); };
+    return b;
+  }) : [el("span", "nothing directly (a table of functions may)", "soft")];
+  box.append(el("summary", `calls ${down.length}, called by ${up.length}`),
+    el("small", "Called by: "), ...names(up), el("br"), el("small", "Calls: "), ...names(down));
+  return box;
+}
+
+function table(rows, withGame) {
+  const t = el("table"), head = t.createTHead().insertRow();
+  for (const h of [...(withGame ? ["Game"] : []), "Address", "Function", "Where its code is"]) head.append(el("th", h));
+  const body = t.createTBody();
+  for (const [f, game, trail] of rows) {
+    const [at, name, file, line] = f;
+    const tr = body.insertRow();
+    if (withGame) tr.insertCell().append(el("span", D.games[game].name.toUpperCase(), "tag " + game));
+    const address = tr.insertCell();
+    address.className = "at";
+    address.append(el("code", at));
+    const cell = tr.insertCell();
+    cell.append(el("code", name), users(f, game));
+    if (trail) { const a = el("a", trail.map(spoken).join(" > ")); a.href = path(game, ...trail); cell.append(el("br"), a); }
+    const where = tr.insertCell();
+    if (file < 0) { where.append(el("span", "not decompiled yet", "soft")); continue; }
+    const [cls, words] = owner(D.files[file]), a = el("a", D.files[file].split("/").slice(1).join("/"));
+    a.href = D.repo + D.files[file] + "#L" + line;
+    where.append(el("span", words, "tag " + cls), " ", a);
+  }
+  return t;
+}
+
+function card(href, node, name, about) {
+  const a = el("a", "", "go"), words = el("div"), funcs = all(node), done = funcs.filter(f => f[2] >= 0).length;
+  a.href = href;
+  words.append(el("b", name), el("small", about));
+  const bar = el("div", "", "bar"), fill = el("i");
+  fill.style.width = 100 * done / funcs.length + "%";
+  bar.append(fill);
+  const judged = funcs.filter(f => f[4] >= 0).length, readable = funcs.filter(f => f[4] > 0).length;
+  const count = el("span", `${done.toLocaleString()} of ${funcs.length.toLocaleString()}`, "count");
+  if (judged) count.append(el("small", `${Math.round(100 * readable / judged)}% readable`));
+  a.append(words, bar, count);
+  return a;
+}
+
+function start(page) {
+  page.append(el("h1", "Which game do you want to look at?"),
+    el("p", "Pick one. The strip at the top of the page always says which game you are in."));
+  for (const [id, g] of Object.entries(D.games)) {
+    const a = el("a", "", "go pick"), words = el("div");
+    a.href = path(id);
+    a.style.setProperty("--game", `var(--${id})`);
+    words.append(el("b", g.name), el("small", g.title));
+    a.append(words);
+    page.append(a);
+  }
+  page.append(el("p", "Looking for one function? Type its name or address in the box above: it searches both games.", "soft"));
+}
+
+function search(page, q, games) {
+  const plain = q.replace(/^0x/, ""), rows = [], places = [];
+  for (const g of games) for (const p of D.games[g].programs) for (const c of p.categories) for (const t of c.parts) {
+    if ((t.title + " " + spoken(t.id)).toLowerCase().includes(q)) places.push([g, p, c, t]);
+    for (const f of t.funcs) if (f[0].toLowerCase().includes(plain) || f[1].toLowerCase().includes(q)) rows.push([f, g, [p.id, c.id, t.id]]);
+  }
+  page.append(el("h1", `"${q}" in ${games.length > 1 ? "both games" : D.games[games[0]].name}`));
+  if (!rows.length && !places.length) page.append(el("p", "Nothing matches. Try part of a name, or an address such as 5C99C0."));
+  for (const [g, p, c, t] of places.slice(0, 20)) {
+    const a = card(path(g, p.id, c.id, t.id), t, t.title || spoken(t.id), [D.games[g].name, p.id, c.id].map(spoken).join(" > "));
+    a.style.setProperty("--game", `var(--${g})`);
+    page.append(a);
+  }
+  if (rows.length > LIMIT) page.append(el("p", `${rows.length.toLocaleString()} functions match. These are the first ${LIMIT}.`, "soft"));
+  if (rows.length) page.append(table(rows.slice(0, LIMIT), true));
+}
+
+function draw() {
+  const at = place(location.hash), game = at[0]?.id, page = $("page"), q = $("find").value.trim().toLowerCase();
+  document.body.className = game || "";
+  $("which").textContent = game ? `YOU ARE IN ${at[0].name.toUpperCase()}: ${at[0].node.title}` : "MAP OF THE OUTBREAK CODE: no game picked yet";
+  $("swap").hidden = !game;
+  if (game) $("swap").textContent = `Go to ${D.games[other(game)].name}`;
+  $("find").placeholder = game ? `Find a function in ${at[0].name}` : "Find a function in either game";
+  $("find").setAttribute("aria-label", $("find").placeholder);
+  const trail = $("trail");
+  trail.replaceChildren();
+  [{name: "Start", id: ""}, ...at].forEach((step, n) => {
+    if (n) trail.append(el("span", " > "));
+    if (n === at.length && !q) { trail.append(el("b", step.name)); return; }
+    const a = el("a", step.name);
+    a.href = n ? path(...at.slice(0, n).map(s => s.id)) : "#";
+    a.onclick = () => { $("find").value = ""; if (a.href === location.href) draw(); };
+    trail.append(a);
+  });
+  page.replaceChildren();
+  document.title = (game ? at.map(s => s.name).reverse().join(" < ") + " | " : "") + "Map of the Outbreak code";
+  if (q) return search(page, q, game ? [game] : Object.keys(D.games));
+  if (!game) return start(page);
+  const here = at.at(-1), node = here.node, ids = at.map(s => s.id);
+  page.append(el("h1", at.length === 1 ? `${here.name}: ${node.title}` : here.name));
+  if (node.funcs) {
+    if (node.title) page.append(el("p", node.title + "."));
+    page.append(el("p", `${all(node).filter(f => f[2] >= 0).length} of ${node.funcs.length} functions are C. They are in the game's own order.`, "soft"),
+      table(node.funcs.map(f => [f, game]), false));
+    return;
+  }
+  page.append(el("p", at.length === 1 ? "Pick what you want to look at. For the game itself, take the first one." : node.about + "."),
+    el("p", "The numbers: how many of the functions are C so far, and how much of that C a person can read.", "soft"));
+  for (const child of node.programs || node.categories || node.parts)
+    page.append(card(path(...ids, child.id), child, spoken(child.id), child.about || child.title || ""));
+}
+
+// the same place in the other game, or as near to it as that game has
+$("swap").onclick = () => {
+  const ids = place(location.hash).map(s => s.id), there = place(path(other(ids[0]), ...ids.slice(1)));
+  location.hash = path(...there.map(s => s.id));
+};
+let timer;
+$("find").oninput = () => { clearTimeout(timer); timer = setTimeout(draw, 150); };
+window.onhashchange = () => { $("find").value = ""; draw(); window.scrollTo(0, 0); };
+draw();
+</script>
+</body>
+</html>

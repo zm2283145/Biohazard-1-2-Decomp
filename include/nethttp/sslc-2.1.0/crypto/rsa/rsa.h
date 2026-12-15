@@ -64,7 +64,7 @@ extern "C" {
 #endif
 
 #include "nethttp/sslc-2.1.0/crypto/bn/bn.h"
-#include "openbn/sslc-2.1.0/crypto/crypto.h"
+#include "ssl/crypto/crypto.h"
 
 typedef struct rsa_meth_st
     {

@@ -1,0 +1,148 @@
+/* FILE 1 ONLY | game > player > push and scripted > push_and_scripted_f1.c */
+/* GAME.BIN (File 1): actor turn, approach, roam, glide, fade and relocation states. */
+
+#include "common.h"
+#include "ver.h"
+#include "object.h"
+
+/* The members of an actor that object.h does not name yet. */
+typedef struct {
+    u8 pad0[0xCB0];
+    u8 unkCB0;
+} ObjectView;
+extern u32 D_0023BE14;
+extern DrawObjFull D_00476DD0[];
+
+void activate_actor_animation_track_banks(DrawObjFull *o);
+void Char_SaveStart(DrawObjFull *o);
+void Char_StartMotion(DrawObjFull *o, s16 id, f32 a, f32 b);
+
+s8 classify_actor_room_grid_object_direction_interaction_candidate(u8 id, DrawObjFull *o);
+
+/* Starts action 1 with the given step. */
+static inline void StartObjectAction(DrawObjFull *o, u8 step) {
+    o->act[0] = 1;
+    o->act[1] = step;
+    o->act[2] = 0;
+    o->act[3] = 0;
+    Char_SaveStart(o);
+}
+
+/* Settles who owns a room object several players push: an actor without an object restarts action 1 in motion 0x2050; one next to another pusher of the same object follows that actor's step, or (at step 3) takes the object itself. Returns 1 when it started an action. */
+s32 route_shared_room_object_flag_owner_and_phase3_direction_candidate(DrawObjFull *o) {
+    u8 i;
+    u8 id = ((ObjectView *)o)->unkCB0;
+
+    if (id == 0) {
+        o->unk54F = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return 1;
+    }
+    for (i = 0; i < D_0023BE14; i++) {
+        if (o->kind != i) {
+            if ((D_00476DD0[i].unkBA0 & 0x04000000) && id == ((ObjectView *)&D_00476DD0[i])->unkCB0) {
+                switch (classify_actor_room_grid_object_direction_interaction_candidate(id, o)) {
+                case 0:
+                    break;
+                case 1:
+                    StartObjectAction(o, 0xB1);
+                    return 1;
+                case 2:
+                    StartObjectAction(o, 0xB1);
+                    return 1;
+                case 3:
+                    StartObjectAction(o, 0xB1);
+                    return 1;
+                case 4:
+                    break;
+                }
+                {
+                    /* match: the other actor's step byte as an array of its own, so it is re-read after the store */
+                    u8 (*steps)[0x10E0] = (u8 (*)[0x10E0])((u8 *)D_00476DD0 + 9);
+
+                    switch (steps[i][0]) {
+                    case 0xB2:
+                        o->act[0] = 1;
+                        o->act[1] = steps[i][0];
+                        o->act[2] = 0;
+                        o->act[3] = 0;
+                        Char_SaveStart(o);
+                        return 1;
+                    }
+                }
+                if (D_00476DD0[i].unk54F != 8) {
+                    StartObjectAction(o, 0xB1);
+                    return 1;
+                }
+                return 0;
+            }
+        }
+    }
+    if (o->act[2] == 3) {
+        switch (classify_actor_room_grid_object_direction_interaction_candidate(id, o)) {
+        case 0:
+            o->unkBA0 |= 0x04000000;
+            StartObjectAction(o, 0xB2);
+            return 1;
+        case 1:
+            StartObjectAction(o, 0xB0);
+            return 1;
+        case 2:
+            StartObjectAction(o, 0xB1);
+            return 1;
+        case 3:
+            StartObjectAction(o, 0xB1);
+            return 1;
+        case 4:
+            StartObjectAction(o, 0xB1);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* Gives up a shared room object when another player holding the same one has a lower player number: an actor without an object restarts action 1 in motion 0x2050; one that lost the arbitration ends step 3 by starting action 1/0xB4. Returns 1 when it started an action. */
+s32 arbitrate_shared_object(DrawObjFull *o) {
+    u8 i;
+    DrawObjFull *other;
+    ObjectView *v = (ObjectView *)o;
+
+    if (v->unkCB0 == 0) {
+        o->unk54F = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return 1;
+    }
+    if (o->unkBA0 & 0x04000000) {
+        for (i = 0; i < D_0023BE14; i++) {
+            if (o->kind != i) {
+                other = &D_00476DD0[i];
+                if ((other->unkBA0 & 0x04000000) && v->unkCB0 == ((ObjectView *)other)->unkCB0 && other->kind < o->kind) {
+                    o->unkBA0 &= ~0x04000000;
+                }
+            }
+        }
+    }
+    if (o->act[2] == 3) {
+        o->act[0] = 1;
+        o->act[1] = 0xB4;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    return 0;
+}

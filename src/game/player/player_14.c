@@ -1,0 +1,72 @@
+// cc: mwcps2-3.0b52-030722 -O4,s -str readonly
+/* BOTH GAMES | game > player > player_14.c */
+/* GAME.BIN: the game's object pools. Most are an array of objects, a table of pointers to them and
+   three counters (in use, free, and a third) that start empty. */
+
+#include "common.h"
+#include "options.h"
+#include "game.h"
+#include "object.h"
+#include "effect.h"
+#include "gamedecl.h"
+
+typedef struct {
+    u8 unk0[3];
+    u8 id;
+    u8 unk4[0x1170 - 4];
+} Obj1170;
+
+#ifdef VERSION_F2
+extern u8 D_00476DD0[0x8800];
+#else
+extern u8 D_00476DD0[0x8700];
+#endif
+extern Obj1170 D_003E8230[10];
+extern Obj1170 *D_00386BA0[10];
+extern s32 D_0023BE00;
+extern s32 D_0023BE04;
+extern s32 D_0023BDF8;
+extern u8 D_003614F0[0x1E00];
+extern s32 D_003614C0[10];
+
+/* Clears the table of the eight primary actors. */
+void clear_all_eight_primary_actor_slots_8700_bytes_candidate(void) {
+    memset(D_00476DD0, 0, sizeof(D_00476DD0));
+}
+
+/* NOT USED BY FILE 2: its own is in game/player/player_26_f2.c. */
+/* Clears a pool of ten records and lists each one in its free table. */
+void func_00651040(void) {
+    u8 i;
+    Obj1170 *p;
+
+    memset(D_003E8230, 0, sizeof(D_003E8230));
+    D_0023BE00 = 0;
+    D_0023BDFC = 10;
+    D_0023BE04 = 0;
+    for (i = 0; i < 10; i++) {
+        p = &D_003E8230[i];
+        D_00386BA0[i] = p;
+        p->id = i;
+    }
+    memset(&D_0023BDF8, 0, 4);
+}
+
+/* Clears the 64 persistent descriptors of the auxiliary actors. */
+void clear_sixty_four_auxiliary_actor_persistent_descriptors(void) {
+    memset(D_003614F0, 0, sizeof(D_003614F0));
+}
+
+/* Clears one entry of a table, or the whole table when the index is 0xFF. */
+void func_00651E10(u8 i) {
+    if (i == 0xFF) {
+        memset(D_003614C0, 0, sizeof(D_003614C0));
+    } else {
+        memset(&D_003614C0[i], 0, sizeof(D_003614C0[i]));
+    }
+}
+
+/* Clears the registry of the room's entities and its pending message buffers. */
+void clear_room_owned_entity_registry_and_pending_message_buffers(void) {
+    memset(D_0070F8B0, 0, sizeof(D_0070F8B0));
+}

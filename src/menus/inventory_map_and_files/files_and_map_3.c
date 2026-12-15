@@ -1,0 +1,1338 @@
+/* BOTH GAMES | menus > inventory map and files > files_and_map_3.c */
+/* The file, map, message and inventory screens. */
+
+#include "common.h"
+#include "ver.h"
+#include "sce.h"
+#include "options.h"
+#include "ctrl.h"
+#include "object.h"
+#include "game.h"
+#include "gamedecl.h"
+
+/* An entry of the map table (0x5C bytes). */
+typedef struct {
+    u8 unk0[0x48];
+    s16 scale;   /* 0x48 */
+    s16 originX; /* 0x4A: (-1 in all three: none) */
+    s16 unk4C;   /* 0x4C */
+    s16 originZ; /* 0x4E */
+    u8 unk50[0x5C - 0x50];
+} MapInfo;
+
+/* The map screen's state: its map table. */
+typedef struct {
+    u8 unk0[0x78];
+    MapInfo *maps; /* 0x78 */
+} MapScreen;
+
+/* The map view: the map it shows, that map's scale and the zoom. */
+typedef struct {
+    u8 unk0[0x14];
+    u8 map;    /* 0x14 */
+    u8 unk15[0x1C - 0x15];
+    f32 scale; /* 0x1C */
+    f32 zoom;  /* 0x20 */
+} MapView;
+
+extern s32 D_00720B18[];
+extern MapScreen D_00720AA0;
+
+/* One marker entry (8 bytes); the map screen shows it once marked. */
+typedef struct {
+    u8 pad0[6];
+    u8 marked; /* 0x06 */
+    u8 pad7;
+} MarkerEntry;
+
+/* A group of marker entries: the number of entries and then the entries themselves. */
+typedef struct {
+    s32 count;
+    MarkerEntry entries[1];
+} MarkerGroup;
+
+/* The loaded marker records: where the groups start and end. */
+typedef struct {
+    s32 loaded;
+    MarkerGroup *end;    /* 0x04 */
+    MarkerGroup *groups; /* 0x08 */
+    u8 padC[0x0C];
+    u8 *admitted;        /* 0x18 */
+} MarkerTable;
+
+extern MarkerTable D_00720990[];
+extern void func_006AB4B0(void);
+extern void func_006A7BE0(s32 room, s32 *groups);
+
+/* Admits the map room and marks every entry of the marker groups its door records point to. */
+s32 admit_map_room_and_mark_its_door_record_groups_candidate(s32 room);
+
+/* The subtitle window: how long it is still shown, the glyph buffers of its two lines and their texts. */
+typedef struct {
+    s32 active;         /* 0x00 */
+    u8 pad4[4];
+    s32 timer;          /* 0x08 */
+    u8 padC[0x20 - 0xC];
+    s32 speakerGlyphs;  /* 0x20 */
+    s32 textGlyphs;     /* 0x24 */
+    char speaker[0x40]; /* 0x28 */
+    char text[0x80];    /* 0x68 */
+} TextWindowState;
+
+extern TextWindowState D_007209B0;
+
+char *strchr(const char *s, s32 c);
+void timed_message_expiry_cleanup_original(void);
+void set_active_font_draw_order_word78(s32 order);
+void set_font_line_and_advance_size(s32 size);
+void set_active_font_palette_index_word(s32 index);
+void set_active_font_packed_rgba(u32 rgba);
+void set_active_font_cursor_xy(s32 x, s32 y);
+s32 append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(char *text, s32 buf,
+                                                                                       s32 vertical);
+
+/* One cell of the extra storage panel (stride 0x98). */
+typedef struct {
+    u8 flags;           /* 0x00: bit 0 filled, bit 7 marked */
+    u8 pad1[0x48 - 1];
+    u32 info;           /* 0x48 */
+    u8 itemId;          /* 0x4C */
+    u8 pad4D;
+    s8 unk4E;
+    s8 unk4F;
+    u8 pad50[0x94 - 0x50];
+    u8 *mark;           /* 0x94: bit 0 of its third byte marks the cell */
+} StorageCell;
+
+/* The actor whose extra storage the panel shows. */
+typedef struct {
+    u8 pad0[3];
+    u8 player;          /* 0x03 */
+    u8 pad4[VER(0xC7C, 0xC8C) - 4];
+    u8 selected;        /* the selected item id */
+    u8 padNext[11];
+    u8 items[32];       /* the item ids of the thirty-two cells */
+} StorageOwner;
+
+typedef struct {
+    u8 pad0[0x304C];
+    u16 cursor[4];      /* 0x304C: the selected item per player */
+} StoragePanel;
+
+typedef struct {
+    s32 word0;
+    u8 pad4[0xC - 4];
+    s8 unk0C;
+    u8 pad0D[3];
+    s8 unk10;
+} ItemInfo;
+
+/* One entry of an inventory list: used flag, content id and a flag word. */
+typedef struct {
+    u8 used;            /* 0x00 */
+    u8 pad1;
+    u16 id;             /* 0x02 */
+    u8 pad4[0x48 - 4];
+    u32 flags;          /* 0x48 */
+} InvEntry;
+
+/* A record of the 64-entry position pool at D_00724030: the first halfword holds the type (bit 7 set while the record
+   is in use) and the id, then three coordinates. */
+typedef struct {
+    s16 head;
+    s16 x;
+    s16 y;
+    s16 z;
+} PosRecord;
+
+/* The same record seen as bytes. */
+typedef struct {
+    u8 type;
+    u8 id;
+    u8 pad[6];
+} PosRecordBytes;
+
+extern PosRecord D_00724030[];
+void deactivate_first_position_record(s32 id);
+extern u8 D_003967D0[];
+
+ItemInfo *ItemSlot_GetInfo(u8 id);
+void func_006ADE30(u8 *a, StorageCell *out);
+
+/* One 2D UI sprite (12 bytes): a picture of the UI atlas, or (kind not 0) a plain box. */
+typedef struct {
+    s16 id; /* 0x0: in the UI atlas; negative ends a list */
+    s8 kind; /* 0x2: 0 a picture, else a box */
+    s8 flip; /* 0x3: mirrored */
+    s16 x;
+    s16 y;
+    s16 w;
+    s16 h;
+} UiSprite;
+
+/* The options screen's state at D_00720BE0. */
+typedef struct {
+    u8 step;            /* 0x0: 0 set-up, 1 running */
+    u8 row;             /* 0x1: 0 to 7 settings, 8 reset to defaults, 9 the quit question, 10 leave, 11 closing */
+    u8 phase;           /* 0x2: 0 browsing, 1 answering the quit question, else the closing countdown */
+    u8 choice;          /* 0x3: the quit answer under the cursor, 0 leave and 1 stay */
+} OptionsMenu;
+
+/* An array so that the compiler addresses it as ordinary data, not as small data. */
+extern OptionsMenu D_00720BE0[];
+extern Ctrl D_003063E0;
+extern s32 D_0048C020[];   /* button bits (0x20: confirm) */
+extern u8 D_00306659[];
+extern DrawObjFull D_00476DD0[];
+
+void reset_ui_aux_flags_and_callback(void);
+void enable_shared_ui_render_callback_once(void);
+void request_bank_zero_sound_event_zero(void);
+void request_bank_zero_sound_event_one(void);
+void request_bank_zero_sound_event_two(void);
+s32 get_session_mode_byte(void);
+void func_006AE930(void);
+#ifdef VERSION_F2
+void func_0063DA40(void *player);
+s32 func_1B3820(s32 a);
+#else
+void func_00637ED0(void *player);
+#endif
+void copy_saved_settings(void);
+void apply_stereo_mono_option(s32 sound);
+void apply_se_volume(s32 vol);
+void apply_bgm_volume(s32 vol);
+void tail_adapter_to_198C60(s32 x, s32 y);
+void draw_text_at_cursor(char *text);
+void draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(UiSprite *list, s32 count, u32 color);
+void draw_four_sixteen_pixel_ui_border_rectangles_candidate(void);
+void flSetRenderState(s32 cmd, u32 arg);
+
+#ifdef VERSION_F2
+extern UiSprite D_00740000[]; /* the screen's frame sprites */
+extern UiSprite D_00740160[]; /* the same frame in the layout used when the session mode is 1 */
+extern s16 D_007402C0[][2]; /* where each of the seven row labels is drawn */
+extern s16 D_007402E0[]; /* positions of the controller layout lines and the vibration value */
+extern s16 D_007402E2[]; /* its second entry */
+extern s16 D_00740300[]; /* positions of the values of the other rows */
+extern s16 D_00740302[]; /* its second entry */
+extern u8 D_00740320[][3]; /* the three button names of each controller layout */
+extern char D_0070DDB0[];
+extern char D_00755260[]; /* a plain number */
+extern char D_00755268[]; /* brightness at its default */
+extern char D_00755270[]; /* brightness above the default */
+extern char D_00755278[]; /* screen X offset at zero */
+extern char D_00755280[]; /* screen X offset to the right */
+extern char D_00755288[]; /* screen X offset to the left */
+extern char D_00755290[]; /* screen Y offset at zero */
+extern char D_00755298[]; /* screen Y offset down */
+extern char D_007552A0[]; /* screen Y offset up */
+char **func_1C1D40(void); /* the quit question's lines */
+char **func_1C1D60(void); /* the button names */
+char **func_1C1D80(void); /* the row labels and setting names */
+char *get_plain_yes_no_label_unchecked(s32 n);
+#else
+extern UiSprite D_006FF1F0[]; /* the screen's frame sprites */
+extern UiSprite D_006FF350[]; /* the same frame in the layout used when the session mode is 1 */
+extern s16 D_006FF4B0[][2]; /* where each of the seven row labels is drawn */
+extern char *D_006FF4D0[]; /* the row labels */
+extern s16 D_006FF4F0[]; /* positions of the controller layout lines and the vibration value */
+extern s16 D_006FF4F2[]; /* its second entry */
+extern s16 D_006FF510[]; /* positions of the values of the other rows */
+extern s16 D_006FF512[]; /* its second entry */
+extern char *D_006FF530[]; /* the button names */
+extern u8 D_006FF540[][3]; /* the three button names of each controller layout */
+extern char *D_006FFE90[]; /* the five lines of the quit question */
+extern char D_0070DEA0[]; /* the layout line, its letter filled in at index 5 */
+extern char D_0070DEA8[]; /* the vibration label */
+extern char D_0070DEB8[]; /* vibration on */
+extern char D_0070DEC0[]; /* vibration off */
+extern char D_0070DEC8[]; /* sound: stereo */
+extern char D_0070DED0[]; /* sound: mono */
+extern char D_0070DEE0[]; /* the music volume label */
+extern char D_0070DEF0[]; /* a plain number */
+extern char D_0070DEF8[]; /* the sound effects volume label */
+extern char D_0070DF08[]; /* brightness at its default */
+extern char D_0070DF10[]; /* brightness above the default */
+extern char D_0070DF18[]; /* screen X offset at zero */
+extern char D_0070DF20[]; /* screen X offset to the right */
+extern char D_0070DF28[]; /* screen X offset to the left */
+extern char D_0070DF30[]; /* screen Y offset at zero */
+extern char D_0070DF38[]; /* screen Y offset down */
+extern char D_0070DF40[]; /* screen Y offset up */
+#endif
+
+/* Turns a world position into the map view's units, from the scale and origin of the map it shows; returns 0 when the
+   map screen is off or that map has no origin. */
+s32 project_integer_world_xz(MapView *view, s32 x, s32 z, f32 *out) {
+    MapScreen *screen = &D_00720AA0;
+    MapInfo *map;
+    s16 originX;
+    u8 i;
+
+    if (D_00720B18[0] == 0) {
+        return 0;
+    }
+    i = view->map;
+    map = screen->maps;
+    map += i;
+    view->scale = (f32)map->scale;
+    originX = map->originX;
+    if (originX == -1 && map->unk4C == -1 && map->originZ == -1) {
+        return 0;
+    }
+    out[0] = view->zoom * (view->scale * (((f32)x - (f32)originX) / 100.0f));
+    out[1] = view->zoom * (view->scale * (((f32)z - (f32)map->originZ) / 100.0f));
+    return 1;
+}
+
+/* Writes the drawing packet of an item message sprite from its geometry and returns the end of the packet. */
+void *append_item_message_sprite_geometry(u8 *p, s32 *s, void **uv) {
+    ((u64 *)p)[0] = 0x8001 | ((u64)0x64000000 << 32);
+    ((u64 *)p)[1] = 0x535310;
+    ((u64 *)p)[2] = 0x156;
+    ((u64 *)p)[3] = (u32)s[9];
+    if (uv != NULL) {
+        *uv = p + 0x20;
+    }
+    ((u64 *)p)[4] = (s64)(s[4] + 8) | ((s64)(s[5] + 8) << 16);
+    ((u64 *)p)[5] = ((u64)(u32)s[8] << 32) | (s[0] | ((s64)s[1] << 16));
+    ((u64 *)p)[6] = (s64)(s[6] + 8) | ((s64)(s[7] + 8) << 16);
+    ((u64 *)p)[7] = ((u64)(u32)s[8] << 32) | (s[2] | ((s64)s[3] << 16));
+    return p + 0x40;
+}
+
+/* Finds the index-th marker group. With countOut it returns the group's entries and stores how many there are;
+   without, it marks every entry of the group and returns NULL. */
+void *select_marker_group(s32 index, s32 *countOut) {
+    s32 count;
+    s32 i;
+    MarkerTable *tab = D_00720990;
+    MarkerGroup *g;
+    MarkerEntry *e;
+    s32 j;
+
+    if (countOut != NULL) {
+        *countOut = 0;
+    }
+    if (tab->loaded == 0) {
+        return NULL;
+    }
+    g = tab->groups;
+    for (i = 0; i < index; i++) {
+        e = g->entries;
+        g = (MarkerGroup *)(e + g->count);
+    }
+    if (g >= tab->end) {
+        return NULL;
+    }
+    count = g->count;
+    e = g->entries;
+    if (e == NULL) {
+        return NULL;
+    }
+    if (countOut != NULL) {
+        *countOut = count;
+        return e;
+    }
+    for (j = 0; j < count; j++) {
+        e->marked = 1;
+        e++;
+    }
+    return NULL;
+}
+#ifdef NON_MATCHING   /* same 89 instructions; 52 words differ only in register choice: the loop counters and temporaries sit in other registers (a0/v0 instead of a1/v1) and the zero of the count starts in another slot */
+
+s32 admit_map_room_and_mark_its_door_record_groups_candidate(s32 room) {
+    s32 groups[16];
+    s32 i;
+    s32 used;
+    s32 j;
+    s32 idx;
+    MarkerGroup *g;
+    MarkerEntry *e;
+    s32 k;
+    MarkerTable *tab;
+
+    func_006AB4B0();
+    tab = D_00720990;
+    used = 0;
+    if (D_00720990[0].loaded != 0) {
+        tab->admitted[room] = 1;
+        for (i = 15; i >= 0; i--) {
+            groups[i] = -1;
+        }
+        func_006A7BE0(room, groups);
+        for (i = 0; i < 16; i++) {
+            if (groups[i] != -1) {
+                used++;
+            }
+        }
+        for (k = 0; k < 16; k++) {
+            idx = groups[k];
+            if (idx != -1) {
+                g = tab->groups;
+                for (j = 0; j < idx; j++) {
+                    g = (MarkerGroup *)(g->entries + g->count);
+                }
+                if (g < tab->end) {
+                    e = g->entries;
+                    if (e != NULL && *(s16 *)e != -1) {
+                        for (j = 0; j < g->count; j++) {
+                            e->marked = 1;
+                            e++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return used;
+}
+#endif
+
+/* Draws the current message as subtitles: one or two centred lines at the bottom, the second text in vertical
+   layout on the right, fading out in the last 20 frames. */
+void draw_message_subtitle(void) {
+    char line[0x100];
+    TextWindowState *w;
+    char *eol;
+    s32 next;
+    s32 width;
+    s32 len;
+
+    w = &D_007209B0;
+    if (w->active != 0) {
+        if (w->timer == 0) {
+            timed_message_expiry_cleanup_original();
+            D_00306590.unk2A = 0;
+            D_00306590.unk3E = 0;
+            return;
+        }
+        w->timer--;
+        if (D_00306590.unk2A == 0) {
+            w->timer = 0;
+            return;
+        }
+        set_active_font_draw_order_word78(-2);
+        set_font_line_and_advance_size(0x18);
+        set_active_font_palette_index_word(0);
+        if (w->timer >= 0x15) {
+            set_active_font_packed_rgba(0x80808080);
+        } else {
+            set_active_font_packed_rgba(((u8)(w->timer * 6) << 24) | 0x808080);
+        }
+        set_active_font_cursor_xy(0x40, 0x154);
+        strcpy(line, w->speaker);
+        eol = strchr(line, 0xA);
+        if (eol != NULL) {
+            *eol = 0;
+            len = strlen(line);
+            width = 0x280 - len * 0xC;
+            set_active_font_cursor_xy(width / 2, 0x150);
+            next = append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(
+                    line, w->speakerGlyphs, 0);
+            strcpy(line, strchr(w->speaker, 0xA) + 1);
+            len = strlen(line);
+            width = 0x280 - len * 0xC;
+            set_active_font_cursor_xy(width / 2, 0x168);
+            append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(line, next, 0);
+        } else {
+            len = strlen(w->speaker);
+            width = 0x280 - len * 0xC;
+            set_active_font_cursor_xy(width / 2, 0x150);
+            append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(
+                    w->speaker, w->speakerGlyphs, 0);
+        }
+        set_active_font_cursor_xy(0x228, 0x40);
+        append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(w->text, w->textGlyphs, 1);
+    }
+}
+
+/* Copies the local player's thirty-two storage items into the panel's cells, with their item information. */
+void snapshot_local_actor_thirty_two_storage(StorageOwner *owner) {
+    StorageCell *cell;
+    s32 i;
+    ItemInfo *info;
+    s32 mark;
+
+    if (owner->player == D_0048BF7D[0]) {
+        cell = (StorageCell *)(D_0023BFBC + 0x1D38);
+        for (i = 0; i < 32; i++, cell++) {
+            cell->flags = owner->items[i] != 0;
+            if (cell->flags != 0) {
+                cell->itemId = owner->items[i];
+                func_006ADE30(D_003967D0 + cell->itemId * 0x3C, cell);
+                info = ItemSlot_GetInfo(cell->itemId);
+                if (info == NULL) {
+                    cell->flags = 0;
+                } else {
+                    cell->info = info->word0;
+                    cell->unk4F = info->unk0C;
+                    cell->unk4E = info->unk10;
+                    if (cell->mark != NULL) {
+                        mark = cell->mark[2];
+                    } else {
+                        mark = 0;
+                    }
+                    cell->flags |= (u8)(((u8)mark & 1) << 7);
+                    if (cell->itemId == owner->selected) {
+                        ((StoragePanel *)D_0023BFBC)->cursor[owner->player] = owner->selected;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* Tells whether the two inventory entries hold the same content in a way that lets them stack or pair up. */
+s32 test_same_content_inventory_pair(InvEntry *a, InvEntry *b) {
+    s32 id;
+
+    if (b->used == 0) {
+        return 0;
+    }
+    if ((a->flags & 2) && b->used != 0 && (b->flags & 2) && a->id == b->id) {
+        return 1;
+    }
+    id = a->id;
+    if (id == 0x136 || id == 0x137 || (id >= 0x13A && id < 0x13E)) {
+        if (id == b->id) {
+            return 1;
+        }
+    }
+    if (id >= VER(0x9C, 0x9B) && id < 0xA0) {
+        if (id == b->id) {
+            return 1;
+        }
+    }
+    if (id == 0x72) {
+        if (id == b->id) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* How many sprites there are in the list (it ends with a negative id). Static and defined before its caller:
+   the original keeps the caller's sprite list in a2 across the call. */
+static s32 count_cbyte_ui_descriptors(UiSprite *s) {
+    s32 n = 0;
+
+    while (s->id >= 0) {
+        n++;
+        s++;
+    }
+    return n;
+}
+
+#ifdef VERSION_F2
+/* Draws the options screen: the frame, the row labels and each setting's value, the row under the cursor in
+   bright colours. While the quit question is up (or the screen is closing) it draws the question's lines instead. */
+void draw_options_screen(void) {
+    char text[0x88];
+    char letter[8]; /* match: the buffer's size sets where it sits in the frame */
+    u8 *buttons;
+    s32 line;
+    s32 label;
+    s32 x;
+    s32 y;
+    s32 lit;
+    s16 *labelPos;
+    s16 *layoutPos;
+    s16 *valuePos;
+    s32 row;
+    UiSprite *frame;
+    s32 value;
+
+    set_active_font_draw_order_word78(-2);
+    set_font_line_and_advance_size(0x14);
+    set_active_font_palette_index_word(0);
+    if ((D_00720BE0->row == 9 && D_00720BE0->phase != 0) || D_00720BE0->row == 0xB) {
+        if (get_session_mode_byte() == 1) {
+            frame = D_00740160;
+        } else {
+            frame = D_00740000;
+        }
+        draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(frame, count_cbyte_ui_descriptors(frame) - 3, -1);
+        draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+        set_active_font_packed_rgba(0x80808080);
+        y = 0xB4;
+        /* match: the loop counter is set before the loop, not in its head */
+        line = 0;
+        for (; line < 5; line++) {
+            if (line == 0 && get_session_mode_byte() == 1) {
+                continue;
+            }
+            if (line == 1 && get_session_mode_byte() == 0) {
+                continue;
+            }
+            if (line >= 3 && D_00306590.scenario == 0x14) {
+                y += 0x14;
+                continue;
+            }
+            if (line == 2) {
+                set_active_font_cursor_xy(0x136, y);
+                if (D_00720BE0->choice != 0) {
+                    set_active_font_packed_rgba(0x80808080);
+                    draw_text_at_cursor(get_plain_yes_no_label_unchecked(0));
+                    draw_text_at_cursor(D_0070DDB0);
+                    set_active_font_packed_rgba(0x80000080);
+                    draw_text_at_cursor(get_plain_yes_no_label_unchecked(1));
+                } else {
+                    set_active_font_packed_rgba(0x80000080);
+                    draw_text_at_cursor(get_plain_yes_no_label_unchecked(0));
+                    set_active_font_packed_rgba(0x80808080);
+                    draw_text_at_cursor(D_0070DDB0);
+                    draw_text_at_cursor(get_plain_yes_no_label_unchecked(1));
+                }
+            } else {
+                if (line >= 3) {
+                    set_active_font_packed_rgba(0x80008080);
+                }
+                set_active_font_cursor_xy(0x96, y);
+                draw_text_at_cursor(func_1C1D40()[line]);
+                set_active_font_packed_rgba(0x80808080);
+            }
+            y += 0x14;
+        }
+        return;
+    }
+    if (get_session_mode_byte() == 1) {
+        frame = D_00740160;
+    } else {
+        frame = D_00740000;
+    }
+    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(frame, count_cbyte_ui_descriptors(frame), -1);
+    draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+    labelPos = D_007402C0[0];
+    /* match: the row counter is set before the label index, outside the loop head, and the position goes through x and
+       y */
+    row = 0;
+    label = 0;
+    for (; row < 7; row++) {
+        x = labelPos[0];
+        y = labelPos[1];
+        labelPos += 2;
+        set_active_font_cursor_xy(x, y);
+        lit = 0;
+        switch (row) {
+        case 0:
+            if (D_00720BE0->row < 2) {
+                lit = 1;
+            }
+            break;
+        case 1:
+            if (D_00720BE0->row >= 2 && D_00720BE0->row < 5) {
+                lit = 1;
+            }
+            break;
+        case 2:
+            if (D_00720BE0->row == 5) {
+                lit = 1;
+            }
+            break;
+        case 3:
+            if (D_00720BE0->row >= 6 && D_00720BE0->row < 8) {
+                lit = 1;
+            }
+            break;
+        case 4:
+            if (D_00720BE0->row == 8) {
+                lit = 1;
+            }
+            break;
+        case 5:
+            if (D_00720BE0->row == 9) {
+                lit = 1;
+            }
+            if (get_session_mode_byte() == 1) {
+                label++;
+            }
+            break;
+        case 6:
+            label = 7;
+            if (D_00720BE0->row == 0xA) {
+                lit = 1;
+            }
+            break;
+        }
+        if (lit == 1) {
+            set_active_font_packed_rgba(0x80008000);
+        } else {
+            set_active_font_packed_rgba(0x80404040);
+        }
+        draw_text_at_cursor(func_1C1D80()[label]);
+        label++;
+    }
+    layoutPos = D_007402E0;
+    set_active_font_cursor_xy(D_007402E0[0], D_007402E2[0]);
+    if (D_00720BE0->row == 0) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    strcpy(text, func_1C1D80()[8]);
+    letter[0] = ' ';
+    letter[2] = 0;
+    letter[1] = (s8)D_00306590.unk2C + 'A';
+    draw_text_at_cursor(text);
+    draw_text_at_cursor(letter);
+    buttons = D_00740320[D_00306590.unk2C];
+    set_active_font_cursor_xy(layoutPos[2], layoutPos[3]);
+    draw_text_at_cursor(func_1C1D60()[buttons[0]]);
+    set_active_font_cursor_xy(layoutPos[4], layoutPos[5]);
+    draw_text_at_cursor(func_1C1D60()[buttons[1]]);
+    set_active_font_cursor_xy(layoutPos[6], layoutPos[7]);
+    draw_text_at_cursor(func_1C1D60()[buttons[2]]);
+    set_active_font_cursor_xy(layoutPos[8], layoutPos[9]);
+    if (D_00720BE0->row == 1) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    draw_text_at_cursor(func_1C1D80()[15]);
+    set_active_font_cursor_xy(layoutPos[10], layoutPos[11]);
+    if (D_00306590.vibration != 0) {
+        draw_text_at_cursor(func_1C1D80()[9]);
+    } else {
+        draw_text_at_cursor(func_1C1D80()[10]);
+    }
+    valuePos = D_00740300;
+    set_active_font_cursor_xy(D_00740300[0], D_00740302[0]);
+    if (D_00720BE0->row == 3) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    draw_text_at_cursor(func_1C1D80()[13]);
+    set_active_font_cursor_xy(valuePos[2], valuePos[3]);
+    sprintf(text, D_00755260, D_00306590.bgmVol);
+    draw_text_at_cursor(text);
+    set_active_font_cursor_xy(valuePos[4], valuePos[5]);
+    if (D_00720BE0->row == 4) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    draw_text_at_cursor(func_1C1D80()[14]);
+    set_active_font_cursor_xy(valuePos[6], valuePos[7]);
+    sprintf(text, D_00755260, D_00306590.seVol);
+    draw_text_at_cursor(text);
+    if (D_00720BE0->row == 5) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    set_active_font_cursor_xy(valuePos[8], valuePos[9]);
+    value = D_00306590.brightness - 0x80;
+    if (value == 0) {
+        sprintf(text, D_00755268, value);
+    } else if (value > 0) {
+        sprintf(text, D_00755270, value);
+    } else {
+        sprintf(text, D_00755260, value / 2);
+    }
+    draw_text_at_cursor(text);
+    if (D_00720BE0->row == 6) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    set_active_font_cursor_xy(valuePos[10], valuePos[11]);
+    if (D_00306590.adjustX == 0) {
+        sprintf(text, D_00755278, D_00306590.adjustX);
+    } else if (D_00306590.adjustX > 0) {
+        sprintf(text, D_00755280, D_00306590.adjustX);
+    } else {
+        sprintf(text, D_00755288, D_00306590.adjustX);
+    }
+    draw_text_at_cursor(text);
+    if (D_00720BE0->row == 7) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    set_active_font_cursor_xy(valuePos[12], valuePos[13]);
+    value = D_00306590.adjustY / 2;
+    if (value == 0) {
+        sprintf(text, D_00755290, value);
+    } else if (value > 0) {
+        sprintf(text, D_00755298, value);
+    } else {
+        sprintf(text, D_007552A0, value);
+    }
+    draw_text_at_cursor(text);
+    flSetRenderState(0x6C, 1);
+    publish_combined_render_mode(4, 5);
+}
+#else
+/* Draws the options screen: the frame, the row labels and each setting's value, the row under the cursor in
+   bright colours. While the quit question is up (or the screen is closing) it draws the question's lines instead. */
+void draw_options_screen(void) {
+    /* match: the order of the locals' declarations decides the saved registers */
+    char text[0x80];
+    u8 *buttons;
+    s32 line;
+    s32 label;
+    s32 x;
+    s32 y;
+    char *split5;
+    char *split4;
+    s32 lit;
+    s16 *labelPos;
+    s16 *layoutPos;
+    s16 *valuePos;
+    s32 row;
+    UiSprite *frame;
+    s32 value;
+
+    set_active_font_draw_order_word78(-2);
+    set_font_line_and_advance_size(0x14);
+    set_active_font_palette_index_word(0);
+    if ((D_00720BE0->row == 9 && D_00720BE0->phase != 0) || D_00720BE0->row == 0xB) {
+        if (get_session_mode_byte() == 1) {
+            frame = D_006FF350;
+        } else {
+            frame = D_006FF1F0;
+        }
+        draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(frame, count_cbyte_ui_descriptors(frame) - 3, -1);
+        draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+        set_active_font_packed_rgba(0x80808080);
+        x = 0x96;
+        y = 0xB4;
+        /* match: the cut points are held in registers across the loop, set up after the loop counter */
+        line = 0;
+        split5 = &text[5];
+        split4 = &text[4];
+        for (; line < 5; line++) {
+            if (line == 1 && get_session_mode_byte() == 1) {
+                continue;
+            }
+            if (line == 2 && get_session_mode_byte() == 0) {
+                continue;
+            }
+            if (line == 4) {
+                x += 0xA0;
+                set_active_font_cursor_xy(x, y);
+                if (D_00720BE0->choice != 0) {
+                    set_active_font_packed_rgba(0x80808080);
+                    strcpy(text, D_006FFE90[line]);
+                    *split5 = 0;
+                    draw_text_at_cursor(text);
+                    set_active_font_packed_rgba(0x80000080);
+                    strcpy(text, D_006FFE90[line] + 5);
+                    draw_text_at_cursor(text);
+                } else {
+                    set_active_font_packed_rgba(0x80000080);
+                    strcpy(text, D_006FFE90[line]);
+                    *split4 = 0;
+                    draw_text_at_cursor(text);
+                    set_active_font_packed_rgba(0x80808080);
+                    strcpy(text, D_006FFE90[line] + 4);
+                    draw_text_at_cursor(text);
+                }
+            } else {
+                set_active_font_cursor_xy(x, y);
+                draw_text_at_cursor(D_006FFE90[line]);
+            }
+            y += 0x14;
+        }
+        return;
+    }
+    if (get_session_mode_byte() == 1) {
+        frame = D_006FF350;
+    } else {
+        frame = D_006FF1F0;
+    }
+    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(frame, count_cbyte_ui_descriptors(frame), -1);
+    draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+    labelPos = D_006FF4B0[0];
+    /* match: the row counter is set before the label index, outside the loop head, and the position goes through x and
+       y */
+    row = 0;
+    label = 0;
+    for (; row < 7; row++) {
+        x = labelPos[0];
+        y = labelPos[1];
+        labelPos += 2;
+        set_active_font_cursor_xy(x, y);
+        lit = 0;
+        switch (row) {
+        case 0:
+            if (D_00720BE0->row < 2) {
+                lit = 1;
+            }
+            break;
+        case 1:
+            if (D_00720BE0->row >= 2 && D_00720BE0->row < 5) {
+                lit = 1;
+            }
+            break;
+        case 2:
+            if (D_00720BE0->row == 5) {
+                lit = 1;
+            }
+            break;
+        case 3:
+            if (D_00720BE0->row >= 6 && D_00720BE0->row < 8) {
+                lit = 1;
+            }
+            break;
+        case 4:
+            if (D_00720BE0->row == 8) {
+                lit = 1;
+            }
+            break;
+        case 5:
+            if (D_00720BE0->row == 9) {
+                lit = 1;
+            }
+            if (get_session_mode_byte() == 1) {
+                label++;
+            }
+            break;
+        case 6:
+            label = 7;
+            if (D_00720BE0->row == 0xA) {
+                lit = 1;
+            }
+            break;
+        }
+        if (lit == 1) {
+            set_active_font_packed_rgba(0x80008000);
+        } else {
+            set_active_font_packed_rgba(0x80404040);
+        }
+        draw_text_at_cursor(D_006FF4D0[label]);
+        label++;
+    }
+    layoutPos = D_006FF4F0;
+    set_active_font_cursor_xy(D_006FF4F0[0], D_006FF4F2[0]);
+    if (D_00720BE0->row == 0) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    strcpy(text, D_0070DEA0);
+    text[6] = 0;
+    text[5] = (s8)D_00306590.unk2C + 'A';
+    draw_text_at_cursor(text);
+    buttons = D_006FF540[D_00306590.unk2C];
+    set_active_font_cursor_xy(layoutPos[2], layoutPos[3]);
+    draw_text_at_cursor(D_006FF530[buttons[0]]);
+    set_active_font_cursor_xy(layoutPos[4], layoutPos[5]);
+    draw_text_at_cursor(D_006FF530[buttons[1]]);
+    set_active_font_cursor_xy(layoutPos[6], layoutPos[7]);
+    draw_text_at_cursor(D_006FF530[buttons[2]]);
+    set_active_font_cursor_xy(layoutPos[8], layoutPos[9]);
+    if (D_00720BE0->row == 1) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    draw_text_at_cursor(D_0070DEA8);
+    set_active_font_cursor_xy(layoutPos[10], layoutPos[11]);
+    if (D_00306590.vibration != 0) {
+        draw_text_at_cursor(D_0070DEB8);
+    } else {
+        draw_text_at_cursor(D_0070DEC0);
+    }
+    valuePos = D_006FF510;
+    set_active_font_cursor_xy(D_006FF510[0], D_006FF512[0]);
+    if (D_00720BE0->row == 2) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    if (D_00306590.sound == 0) {
+        draw_text_at_cursor(D_0070DEC8);
+    } else {
+        draw_text_at_cursor(D_0070DED0);
+    }
+    set_active_font_cursor_xy(valuePos[2], valuePos[3]);
+    if (D_00720BE0->row == 3) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    draw_text_at_cursor(D_0070DEE0);
+    set_active_font_cursor_xy(valuePos[4], valuePos[5]);
+    sprintf(text, D_0070DEF0, D_00306590.bgmVol);
+    draw_text_at_cursor(text);
+    set_active_font_cursor_xy(valuePos[6], valuePos[7]);
+    if (D_00720BE0->row == 4) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    draw_text_at_cursor(D_0070DEF8);
+    set_active_font_cursor_xy(valuePos[8], valuePos[9]);
+    sprintf(text, D_0070DEF0, D_00306590.seVol);
+    draw_text_at_cursor(text);
+    if (D_00720BE0->row == 5) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    set_active_font_cursor_xy(valuePos[10], valuePos[11]);
+    value = D_00306590.brightness - 0x80;
+    if (value == 0) {
+        sprintf(text, D_0070DF08, value);
+    } else if (value > 0) {
+        sprintf(text, D_0070DF10, value);
+    } else {
+        sprintf(text, D_0070DEF0, value / 2);
+    }
+    draw_text_at_cursor(text);
+    if (D_00720BE0->row == 6) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    set_active_font_cursor_xy(valuePos[12], valuePos[13]);
+    if (D_00306590.adjustX == 0) {
+        sprintf(text, D_0070DF18, D_00306590.adjustX);
+    } else if (D_00306590.adjustX > 0) {
+        sprintf(text, D_0070DF20, D_00306590.adjustX);
+    } else {
+        sprintf(text, D_0070DF28, D_00306590.adjustX);
+    }
+    draw_text_at_cursor(text);
+    if (D_00720BE0->row == 7) {
+        set_active_font_packed_rgba(0x80808080);
+    } else {
+        set_active_font_packed_rgba(0x80404040);
+    }
+    set_active_font_cursor_xy(valuePos[14], valuePos[15]);
+    value = D_00306590.adjustY / 2;
+    if (value == 0) {
+        sprintf(text, D_0070DF30, value);
+    } else if (value > 0) {
+        sprintf(text, D_0070DF38, value);
+    } else {
+        sprintf(text, D_0070DF40, value);
+    }
+    draw_text_at_cursor(text);
+    flSetRenderState(0x6C, 1);
+    publish_combined_render_mode(4, 5);
+}
+#endif
+
+/* Frees every type-four record, then packs the pool so that the used records come first. */
+void deactivate_type_four_position_records(void) {
+    PosRecord *src;
+    PosRecord *dst;
+    PosRecordBytes *entry;
+    s32 j;
+    s32 i;
+    PosRecord *slot;
+
+    entry = (PosRecordBytes *)D_00724030;
+    for (i = 0; i < 64; i++, entry++) {
+        if ((entry->type & 0x80) && (entry->type & 0x7F) == 4) {
+            deactivate_first_position_record(entry->id);
+        }
+    }
+    slot = D_00724030;
+    for (i = 0; i < 64; i++, slot++) {
+        dst = slot;
+        if (!(((PosRecordBytes *)slot)->type & 0x80)) {
+            src = slot + 1;
+            for (j = i; j < 63; j++) {
+                *dst++ = *src++;
+            }
+            ((PosRecordBytes *)dst)->type = 0;
+        }
+    }
+}
+
+/* Runs one frame of the options screen: moves between rows, changes the selected setting, resets all
+   settings to their defaults, and handles the quit question and the closing countdown. */
+void tick_original_options_edit_defaults_quit(void) {
+    OptionsMenu *menu;
+    u16 pressed;
+    u16 buttons;
+    u16 action;
+    s32 fromDefault;
+    s32 value;
+    s32 phase;
+    s32 before;
+
+    menu = D_00720BE0;
+    /* match: buttons is built before pressed is read into its own variable. */
+    buttons = (u16)D_003063E0.repeat | (u16)D_003063E0.pressed;
+    pressed = D_003063E0.pressed;
+    action = D_0048C020[0];
+    switch (D_00720BE0->step) {
+    case 0:
+        reset_ui_aux_flags_and_callback();
+        menu->step++;
+        menu->row = 10;
+        menu->phase = 0;
+        enable_shared_ui_render_callback_once();
+        break;
+    case 1:
+        if (get_session_mode_byte() == 1 && (pressed & 0x4000)) {
+            func_006AE930();
+            D_0048BF60.unkC4 = 0;
+            func_006AB4E0(0);
+            return;
+        }
+        phase = menu->phase;
+        if (phase == 0) {
+            if (buttons & 1) {
+                if (menu->row == 0) {
+                    menu->row = 10;
+                } else {
+                    menu->row--;
+                }
+#ifdef VERSION_F2
+                if (menu->row == 2) {
+                    menu->row = 1;
+                }
+#endif
+                request_bank_zero_sound_event_two();
+                return;
+            }
+            if (buttons & 2) {
+                if (menu->row == 10) {
+                    menu->row = 0;
+                } else {
+                    menu->row++;
+                }
+#ifdef VERSION_F2
+                if (menu->row == 2) {
+                    menu->row = 3;
+                }
+#endif
+                request_bank_zero_sound_event_two();
+                return;
+            }
+        }
+        switch (menu->row) {
+        case 0:
+            if (buttons & 8) {
+                if (D_00306590.unk2C == 5) {
+                    D_00306590.unk2C = 0;
+                } else {
+                    D_00306590.unk2C++;
+                }
+                request_bank_zero_sound_event_two();
+            } else if (buttons & 4) {
+                if (D_00306590.unk2C == 0) {
+                    D_00306590.unk2C = 5;
+                } else {
+                    D_00306590.unk2C--;
+                }
+                request_bank_zero_sound_event_two();
+            }
+            break;
+        case 1:
+            before = D_00306590.vibration;
+            if (buttons & 8) {
+                D_00306590.vibration = (before + 1) & 1;
+                request_bank_zero_sound_event_two();
+            } else if (buttons & 4) {
+                D_00306590.vibration = (before - 1) & 1;
+                request_bank_zero_sound_event_two();
+            }
+            if (before != D_00306590.vibration && D_00306590.vibration == 1) {
+                request_port0_vibration_gated(2);
+            }
+            break;
+        case 2:
+            if (buttons & 8) {
+                D_00306590.sound = (D_00306590.sound + 1) & 1;
+                apply_stereo_mono_option(D_00306590.sound);
+                request_bank_zero_sound_event_two();
+            } else if (buttons & 4) {
+                D_00306590.sound = (D_00306590.sound - 1) & 1;
+                apply_stereo_mono_option(D_00306590.sound);
+                request_bank_zero_sound_event_two();
+            }
+            break;
+        case 3:
+            if ((buttons & 8) && D_00306590.bgmVol != 7) {
+                D_00306590.bgmVol++;
+                apply_bgm_volume(D_00306590.bgmVol);
+                request_bank_zero_sound_event_two();
+            } else if ((buttons & 4) && D_00306590.bgmVol != 0) {
+                D_00306590.bgmVol--;
+                apply_bgm_volume(D_00306590.bgmVol);
+                request_bank_zero_sound_event_two();
+            }
+            break;
+        case 4:
+            if ((buttons & 8) && D_00306590.seVol != 7) {
+                D_00306590.seVol++;
+                apply_se_volume(D_00306590.seVol);
+                request_bank_zero_sound_event_two();
+            } else if ((buttons & 4) && D_00306590.seVol != 0) {
+                D_00306590.seVol--;
+                apply_se_volume(D_00306590.seVol);
+                request_bank_zero_sound_event_two();
+            }
+            break;
+        case 5:
+            if (buttons & 8) {
+                value = D_00306590.brightness;
+                fromDefault = value - 0x80;
+                if (fromDefault == 0) {
+                    value++;
+                    D_00306590.brightness = value;
+                } else if (fromDefault > 0) {
+                    value++;
+                    if (value < 0xA4) {
+                        D_00306590.brightness = value;
+                    }
+                } else {
+                    value += 2;
+                    if (value < 0xA4) {
+                        D_00306590.brightness = value;
+                    }
+                }
+                if (fromDefault != D_00306590.brightness - 0x80) {
+                    request_bank_zero_sound_event_two();
+                }
+            } else if (buttons & 4) {
+                value = D_00306590.brightness;
+                fromDefault = value - 0x80;
+                if (fromDefault == 0) {
+                    value -= 2;
+                    D_00306590.brightness = value;
+                } else if (fromDefault > 0) {
+                    value--;
+                    if (value > 0x38) {
+                        D_00306590.brightness = value;
+                    }
+                } else {
+                    value -= 2;
+                    if (value > 0x38) {
+                        D_00306590.brightness = value;
+                    }
+                }
+                if (fromDefault != D_00306590.brightness - 0x80) {
+                    request_bank_zero_sound_event_two();
+                }
+            }
+            break;
+        case 6:
+            if ((buttons & 8) && D_00306590.adjustX < 10) {
+                D_00306590.adjustX++;
+                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+                request_bank_zero_sound_event_two();
+            } else if ((buttons & 4) && D_00306590.adjustX > -10) {
+                D_00306590.adjustX--;
+                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+                request_bank_zero_sound_event_two();
+            }
+            break;
+        case 7:
+            if ((buttons & 8) && D_00306590.adjustY < 10) {
+                D_00306590.adjustY += 2;
+                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+                request_bank_zero_sound_event_two();
+            } else if ((buttons & 4) && D_00306590.adjustY > -10) {
+                D_00306590.adjustY -= 2;
+                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+                request_bank_zero_sound_event_two();
+            }
+            break;
+        case 8:
+            if (action & 0x20) {
+                D_00306590.unk2C = 0;
+                D_00306590.vibration = 1;
+                D_00306590.sound = 0;
+                D_00306590.bgmVol = 7;
+                D_00306590.brightness = 0x80;
+                D_00306590.seVol = 7;
+                D_00306590.adjustX = 0;
+                D_00306590.adjustY = 0;
+                apply_stereo_mono_option(D_00306590.sound);
+                apply_bgm_volume(D_00306590.bgmVol);
+                apply_se_volume(D_00306590.seVol);
+                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+                request_bank_zero_sound_event_zero();
+            }
+            break;
+        case 9:
+            switch ((u8)phase) {
+            case 0:
+                if (action & 0x20) {
+                    D_0048C020[0] &= ~0x20;
+                    request_bank_zero_sound_event_zero();
+                    menu->phase++;
+                    menu->choice = 1;
+                }
+                break;
+            case 1:
+                if (buttons & 8) {
+                    if (menu->choice == 0) {
+                        menu->choice = 1;
+                        request_bank_zero_sound_event_two();
+                    }
+                } else if (buttons & 4) {
+                    if (menu->choice == 1) {
+                        menu->choice = 0;
+                        request_bank_zero_sound_event_two();
+                    }
+                } else if (action & 0x20) {
+                    D_0048C020[0] &= ~0x20;
+                    request_bank_zero_sound_event_zero();
+                    if (menu->choice == 0) {
+                        menu->phase = 10;
+                        menu->row = 11;
+                    } else {
+                        menu->phase = 0;
+                    }
+                } else if (buttons & 0x10) {
+                    request_bank_zero_sound_event_one();
+                    menu->phase = 0;
+                }
+                break;
+            }
+            break;
+        case 10:
+            if (action & 0x20) {
+                D_0048C020[0] &= ~0x20;
+                request_bank_zero_sound_event_zero();
+                func_006AE930();
+                D_0048BF60.unkC4 = 0;
+                func_006AB4E0(0);
+            }
+            break;
+        case 11:
+            if (--menu->phase == 0) {
+#ifdef VERSION_F2
+                func_0063DA40(&D_00476DD0[D_0048BF60.unk1D]);
+#else
+                func_00637ED0(&D_00476DD0[D_0048BF60.unk1D]);
+#endif
+                D_0048BF60.unkA7 = 1;
+                D_0048BF60.unkA6 = 1;
+#ifdef VERSION_F2
+                D_0048BF60.unk2A = 1;
+#endif
+                func_006AE930();
+                if (get_session_mode_byte() == 0) {
+                    D_00306659[0] = 1;
+                }
+            }
+            break;
+#ifdef VERSION_F2
+        case 12:
+            if ((u8)phase == 0) {
+                if (action & 0x20) {
+                    menu->phase = 1;
+                }
+            } else if (func_1B3820(menu->phase) != 0) {
+                menu->phase = 0;
+            }
+            break;
+#endif
+        }
+        copy_saved_settings();
+        break;
+    }
+}

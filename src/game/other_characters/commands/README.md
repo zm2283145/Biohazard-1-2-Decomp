@@ -1,0 +1,114 @@
+# Commands
+
+**You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [other characters](..) > **commands**
+
+**This folder:** Command states of computer-run characters.
+
+Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
+
+## Files here
+
+### [commands.c](commands.c)
+
+| Function | What it does |
+|---|---|
+| `advance_room_route_script_phase_and_clear_local_subphase_state_candidate` | Clears o's unkFD0, unkFD2 and unkFD3 and counts unk1150 up |
+| `initialize_idle_and_immediately_advance_scenario29_phase_candidate` | Phase 0 of the scenario 29 actor: when unkBA0 does not say otherwise, drops what it held (its action, unkFB7 and unkFB8) and shows it; then, as phase 1, ... |
+
+### [commands_f1.c](commands_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `dispatch_6c20b0_eight_command_states_and_common_post_steps_candidate` | Runs the handler for the NPC's current command state, then its common updates |
+| `initialize_room_route_command_state_one` | Clears the NPC's way and step bytes, puts it in action 0 and state 1 and, unless flag 0x80000 is set, shows it |
+| `enter_room_route_command_two_enable` | Sets the NPC's command state to 2, shows it and runs its related record retry sequence |
+| `func_0068FD00` | Calls tick_actor_saved_transform_restore_sequence_candidate with its arguments |
+| `func_0068FD10` | Calls tick_actor_route_endpoint_and_room_transfer_sequence_candidate with its arguments |
+| `func_0068FD20` | Calls poll_actor_command_transition_and_route_primary_state_candidate with its arguments |
+| `func_0068FD30` | Runs the NPC's related record retry sequence |
+| `func_0068FD40` | (empty) |
+| `dispatch_room_one_two_script` | Runs the room 1 or room 2 script routine selected by the actor's id (0x1E2) and phase (0x1150) |
+| `wait_global400_then_advance` | Waits for a global flag and then moves the room script on; resets the actor while its flag is clear |
+| `dispatch_6c2bb0_eight_command_states_and_common_post_steps_candidate` | Runs the handler for the NPC's current command state, then its common updates |
+| `initialize_room_route_command_reset` | Clears the NPC's way and step bytes, puts it in action 0 and state 1 and, unless flag 0x80000 is set, shows it |
+| `enter_scenario29_command_two_enable` | Sets the NPC's command state to 2, shows it and runs its related record retry sequence |
+| `func_00690800` | Calls tick_actor_saved_transform_restore_sequence_candidate with its arguments |
+| `func_00690810` | Calls tick_actor_route_endpoint_and_room_transfer_sequence_candidate with its arguments |
+| `func_00690820` | Calls poll_actor_command_transition_and_route_primary_state_candidate with its arguments |
+| `func_00690830` | Runs the NPC's related record retry sequence |
+| `func_00690840` | (empty) |
+| `tick_room_script_only_when_scenario_3243da_equals29` | Runs the NPC's room script when the scenario is 0x29 |
+| `dispatch_scenario29_room50_phases_or_room4c_fcc_motion_eight_candidate` | Scenario 0x29: in room 0x50 runs the handler for the NPC's script phase (0x1150); in room 0x4C keeps it at request 0x64D (way 8), asking again each time it ends |
+
+### [commands_f2.c](commands_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_006A44C0` | Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it |
+| `func_006A45B0` | Clears the NPC's counters and command bytes, puts it in action 0 and shows it |
+| `func_006A4630` | Shows the actor, sets its state to 2 and steps its retry sequence |
+| `func_006A46A0` | State 2 of an NPC: runs its commands and its retry sequence while it lives; dying, it goes to state 3, dead, to state 4 with no health |
+| `func_006A4820` | Walks the NPC to a fixed goal and, once it is within 20 units, moves the room script on |
+| `func_006A4A10` | Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it |
+| `func_006A4B00` | Clears the NPC's counters and command bytes, puts it in action 0 and shows it |
+| `func_006A4B80` | Shows the actor, sets its state to 2 and steps its retry sequence |
+| `func_006A4BD0` | Steps the actor's retry sequence |
+| `func_006A4BF0` | State 2 of an NPC: runs its commands and its retry sequence while it lives; dying, it goes to state 3, dead, to state 4 with no health |
+| `func_006A4D80` | Walks the NPC to a fixed goal and, once it is within 20 units, moves the room script on |
+| `func_006A4E50` | In step 0 hides the NPC, marks its record as not placed (bit 0 of byte 7) and moves to the next step |
+
+### [commands_2_f1.c](commands_2_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `classify_command_admission_or_tick_room` | Runs the room's script while the NPC lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
+| `idle_until_global_4b9c04_bit_one_then_advance_room_route_phase_candidate` | Phase 0 clears the actor's held action bytes (when held) and makes it visible, then both phases wait for bit 0 of D_0048AD94 and advance the room route script ... |
+| `save_actor_6d6de0_transform` | Saves the actor's position, facing, room and phase into its slot of the saved record table |
+| `classify_command_admission_or_tick` | Runs the room script while the NPC lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
+
+Drafts that do not match the game yet: `tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate`.
+
+### [commands_3_f1.c](commands_3_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `approach_fixed_exit_then_deactivate` | Walks the NPC to a fixed exit and, once it is within 50 units, hides it, moves it away and moves the room script on |
+| `place_room_two_actor_then_approach_wait_point_or_skip_on_global400_candidate` | Puts the NPC at its entry point and walks it to the wait point, moving the script on to state 1 once it is within 50 units; global flag 0x400 skips straight to ... |
+| `rotate_then_relocate_actor` | Scripted relocation: phase 0 holds the actor (action bytes cleared) and starts its turn, phase 1 waits for the 0xFCC flag to drop and hides it, phase 2 moves ... |
+
+### [commands_4_f1.c](commands_4_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `approach_scenario29_fixed_position` | Walks the NPC to a fixed position and, once it is within 50 units, moves the room script on |
+
+### [commands_5_f2.c](commands_5_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_006A4650` | State 5 of an NPC: steps its return to the saved place |
+| `func_006A4660` | State 6 of an NPC: steps its walk to the end of its route and into the next room |
+| `func_006A4670` | State 3 of an NPC (dying): looks for a change of its command |
+| `f2_func_006A4680` | Steps the actor's retry sequence |
+| `func_006A4690` | Empty function |
+| `func_006A4720` | Runs the handler for the NPC's current phase (three phases) |
+| `func_006A4BA0` | State 5 of an NPC: steps its return to the saved place |
+| `func_006A4BB0` | State 6 of an NPC: steps its walk to the end of its route and into the next room |
+| `func_006A4BC0` | State 3 of an NPC (dying): looks for a change of its command |
+| `func_006A4BE0` | Empty function |
+| `f2_func_006A4C70` | Runs the handler for the NPC's current phase (three phases) |
+| `func_006A4CE0` | Step 0 enters state 0 and moves on to step 1 when the button bit 0x4000 is set; step 1 advances the route script phase |
+
+Made by `tools/signs.py`.

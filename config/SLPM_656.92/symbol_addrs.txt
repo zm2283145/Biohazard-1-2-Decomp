@@ -1,6 +1,6 @@
 _start = 0x00100008; // type:func
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1-SYM 0x00196390
 sceCdCallback = 0x00100250; // type:func
 // src: PAL-SERVER 0x001AE3E0 GUESS (confidence: low)
@@ -65,7 +65,7 @@ skg_prim_tbl = 0x00221BE0;
 mpvlib_mpvobj = 0x0025644C;
 
 // File 1's names for File 2 twins the shape match can't pair (syscall stubs differ only in their number), read off
-// the shared functions that use them (hab3x-donors)
+// the shared functions that use them
 _EnableIntc = 0x00114020; // type:func
 _DisableIntc = 0x00114030; // type:func
 _EnableDmac = 0x00114040; // type:func
@@ -545,7 +545,7 @@ srd_get_request_state_signed_byte = 0x001372C8; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 dvci_update_handle_from_request_state = 0x00139390; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-compare_filename_bytes_after_case_and_slash_folding_candidate = 0x00139FE8; // type:func
+dvci_charicmp = 0x00139FE8; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 compare_equal_length_filenames_with_ASCII_case_and_slash_equivalence_candidate = 0x0013A040; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -567,9 +567,9 @@ append_network_cursor_byte_tail_adapter = 0x001CE810; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 read_network_cursor_halfword_tail_adapter = 0x001CE820; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-set_net_supervisor_config_word = 0x001D0560; // type:func guess
+CpInetSetLocalIpAddr = 0x001D0560; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-net_supervisor_ready_stub_001D0990 = 0x001D0990; // type:func guess
+InetConnectStart = 0x001D0990; // type:func
 boot_sequence_step = 0x001BC2A0; // type:func
 load_event_list_to_addr = 0x001D6FA0; // type:func guess
 sound_driver_buffer_append = 0x001A7DD0; // type:func guess
@@ -603,13 +603,14 @@ release_system_block = 0x001A0A20; // type:func guess
 reset_front_end_counters = 0x001DD9A0; // type:func guess
 reset_snapshot_buffer_pointers = 0x001C69D0; // type:func guess
 set_frame_wait = 0x001A0980; // type:func guess
-shut_down_online_network = 0x001CF870; // type:func guess
+// src: TWIN File 2 twin of CngExitSession_online (cng06.c maps one to the other)
+CngExitSession_online = 0x001CF870; // type:func
 signal_semaphore_from_interrupt = 0x001A7960; // type:func guess
 tick_sync_counter = 0x001A8960; // type:func guess
 verify_and_restore_save_sections = 0x001C6DC0; // type:func guess
 build_snapshot_buffers_once = 0x001BC1B0; // type:func guess
 clear_extra_save_block = 0x001C6940; // type:func guess
-open_memory_card_sockets = 0x001BEF00; // type:func guess
+MemcardInit = 0x001BEF00; // type:func
 release_room_resources = 0x001AEC20; // type:func guess
 restore_flag_sets_from_save = 0x001C6EF0; // type:func guess
 set_alpha_render_state_two = 0x001A09A0; // type:func guess
@@ -656,3 +657,64 @@ card_confirm_msg38_twin = 0x001C5F10; // type:func guess
 start_card_job_two = 0x001BFDA0; // type:func guess
 card_confirm_msg47_with_list = 0x001C60C0; // type:func guess
 get_language_text = 0x001C16E0; // type:func guess
+htci_charicmp = 0x0013BC70; // type:func
+htci_stricmp = 0x0013BCC8; // type:func
+SRD_GetFilesystem64 = 0x00137F38; // type:func
+SRD_GetLockHost = 0x00137FA0; // type:func
+mpvhook_Finish = 0x0014FF58; // type:func
+mpvhook_Destroy = 0x0014FFB0; // type:func
+mpvhook_SetCond = 0x00150000; // type:func
+mpvhook_SetErrFunc = 0x00150028; // type:func
+mpvhook_GetErrInf = 0x00150050; // type:func
+mpvhook_DecodeFrm = 0x00150078; // type:func
+mpvhook_SkipFrm = 0x001500A0; // type:func
+cvFsReqWr = 0x00135AF0; // type:func
+cvFsGetSctLen = 0x00135FA8; // type:func
+cvFsGetNumTr = 0x00136068; // type:func
+cvFsOptFn1 = 0x00136768; // type:func
+cvFsOptFn2 = 0x001367D0; // type:func
+ADXSTM_GetCurSct = 0x00130A88; // type:func
+ADXSTM_GetFsizeByte = 0x00130BB0; // type:func
+dvCiOptFn1 = 0x00139E40; // type:func
+htCiOptFn1 = 0x0013B9B0; // type:func
+invoke_installed_M2V_default_noop_hook_or_zero_candidate = 0x0014FFD8; // type:func
+gCardMessagesByLanguage = 0x0021EC80;
+gHddMessagesByLanguage = 0x0021ECA0;
+gSaveScreenWorkF2 = 0x0024AE14;
+gCardSocketBufsF2 = 0x00315EC0;
+gCardOpenClock = 0x0024ADE8;
+gTagTimeF2 = 0x00243828;
+gNetbio01PathFmt = 0x0022A9C0;
+gNetbio00Partition = 0x002A4F80;
+gNetbio01Partition = 0x002A4E50;
+gRoomParts = 0x002A4E00;
+gDev9Name = 0x0023DF08;
+gDev9IrxPath = 0x0023DF10;
+gAtadIrxPath = 0x0023DF30;
+gHddIrxPath = 0x0023DF50;
+gPfsIrxPath = 0x0023DF70;
+gHddIrxArgs = 0x0021CC58;
+gPfsIrxArgs = 0x0021CC70;
+gOverlayLow = 0x002493B0;
+gOverlayHigh = 0x002493B4;
+gOverlayMid = 0x002493B8;
+gOverlayAddrs = 0x00217740;
+mc_act_read_or_check_room = 0x001C0090; // type:func guess
+save_screen_overwrite = 0x001C3D20; // type:func guess
+save_screen_load_take_over = 0x001C44C0; // type:func guess
+save_screen_load_flags = 0x001C5630; // type:func guess
+save_screen_rewrite = 0x001C5800; // type:func guess
+draw_card_screen_message = 0x001C6200; // type:func guess
+draw_save_summary_panel = 0x001C65F0; // type:func guess
+save_screen_checked_save = 0x001C50B0; // type:func guess
+save_screen_check_memory_card = 0x001C32D0; // type:func guess
+save_screen_loading = 0x001C3870; // type:func guess
+mc_act_save = 0x001C03D0; // type:func guess
+gOptionsUnsaved = 0x0031387C;
+gSaveJustLoaded = 0x00313878;
+get_save_screen_text = 0x001C1980; // type:func guess
+get_character_names = 0x001C1D00; // type:func guess
+get_extra_names = 0x001C1D20; // type:func guess
+gCurrentUpdatePatch = 0x00313890;
+gCurrentUpdatePatchWork = 0x00313894;
+gCurrentUpdatePatchInfo = 0x00313898;

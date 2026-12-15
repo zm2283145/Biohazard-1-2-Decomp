@@ -1,13 +1,13 @@
 // symbols that live in the netdnas overlay
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1-SYM dnas_net 0x00A769B0
 InetDNAS2ConnectGetError = 0x006AF080; // type:func
 // src: MH1-SYM dnas_net 0x00A769C0
 InetDNAS2ConnectNetStart = 0x006AF090; // type:func
 // src: MH1-SYM dnas_net 0x00A769D0
 InetDNAS2ConnectInstall = 0x006AF0A0; // type:func
-// Function starts and ends the DNAS overlay's C needs (other decomps' matches; tools/porter2/dnas_symbols.py)
+// Function starts and ends the DNAS overlay's C needs (other decomps' matches)
 func_006FC6F0 = 0x006FC6F0; // type:func
 func_006D98B8 = 0x006D98B8; // type:func
 func_006D99A8 = 0x006D99A8; // type:func
@@ -41,5 +41,5 @@ func_006EDF28 = 0x006EDF28; // type:func
 func_006BEF68 = 0x006BEF68; // type:func
 func_006FF7FC = 0x006FF7FC; // type:func
 f2_func_006E7938 = 0x006E7938; // type:func
-// DNAS run 7: File 2 functions and data whose address names File 1's new C also uses
+// DNAS: File 2 functions and data whose address names File 1's new C also uses
 f2_func_0071D500 = 0x0071d500; // type:func

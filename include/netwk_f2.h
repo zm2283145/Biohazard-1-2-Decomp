@@ -23,7 +23,7 @@ typedef struct {
     char name[0x28];                /* 0x8 */
 } NetF2Friend; /* 0x30 */
 
-/* three levels of a lobby and its kind and name, as File 2's lists keep them (func_005D01E0) */
+/* three levels of a lobby and its kind and name, as File 2's lists keep them (UserSearch_StepKeepPlace) */
 typedef struct {
     u16 cls;                        /* 0x0: compared with ClassInfo_by39 */
     u16 area;                       /* 0x2: with D_0062DCBC */
@@ -151,13 +151,13 @@ typedef struct {
     u8 unkE[2];
     union {
         s16 choice;                 /* 0x10 */
-        s8 mark[4];                 /* 0x10: the file fetch's result per entry */
+        s8 mark[4];                 /* 0x10: the user search's result per id */
     } u;
     u8 unk14;                       /* 0x14 */
     u8 unk15[3];
 } NetF2Dialog; /* 0x18 */
 
-/* The choosing state of the lobby screens: 0x20 bytes at D_0062EB00, cleared whole by memset (own3.c).
+/* The choosing state of the lobby screens: 0x20 bytes at D_0062EB00, cleared whole by memset.
    match: .b is the same bytes again; widgets that reread .m.unk7 as .b[7] would otherwise reuse the first read. */
 typedef union {
     struct {

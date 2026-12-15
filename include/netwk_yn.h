@@ -55,7 +55,7 @@ typedef struct ObYnWork {
     u16 *numTarget;     /* 0x44: the number being edited */
     u16 numStep;        /* 0x48: the digit being changed */
     s8 unk4A;           /* 0x4A: which screen's parts are drawn */
-    s8 unk4B;           /* 0x4B: which set of buttons the screen shows */
+    s8 buttonSet;           /* 0x4B: which set of buttons the screen shows */
     u8 unk4C;
     s8 unk4D;           /* 0x4D: which screen's fields are drawn */
     s8 unk4E;           /* 0x4E: the message or dialog on screen */
@@ -87,7 +87,7 @@ typedef struct ObYnWork {
 
 extern ObYnWork *D_0023C224;
 
-/* One line of a settings screen's text: x = -1 centres it (func_005CCD50 gives the x). */
+/* One line of a settings screen's text: x = -1 centres it (yn_center_x gives the x). */
 typedef struct YnLine {
     s16 x;
     s16 y;

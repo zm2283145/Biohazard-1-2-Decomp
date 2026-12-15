@@ -1,0 +1,102 @@
+# Severed arms
+
+**You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **severed arms**
+
+**This folder:** Pair of severed arms (type 59).
+
+Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
+
+## Files here
+
+### [severed_arms.c](severed_arms.c)
+
+| Function | What it does |
+|---|---|
+| `tick_actor_6edec0_primary_one_secondary` | Hides the actor, sets its flags and byte 0x32 to 0xFF, then runs the handler for its current phase |
+| `func_006BB1C0` | Moves to the next phase, sets a 30-frame wait and starts a random motion from 0 to 2 |
+| `tick_actor_6edec0_idle_timer_sound` | Plays a random sound on a timer and starts the actor's reaction when a target comes within 500 units |
+| `tick_actor_6edec0_primary_one_states` | Hides the actor, sets its flags and byte 0x32 to 0xFF, then runs the handler for its current phase |
+| `func_006BB330` | Moves to the next phase |
+| `tick_actor_6edec0_delayed_near_link` | Counts down the actor's wait and, once it is over and a target is within 500 units, puts the actor in action 2 |
+| `dispatch_actor_6edec0_primary_two_only` | Runs the handler for the actor's current substate when it has a target |
+| `func_006BB400` | Runs the handler for the actor's current phase |
+| `func_006BB420` | Moves to the next phase, shows the actor and starts its response |
+| `func_006BB450` | When the animation ends, moves to the next phase, clears the actor's link and stop bit and starts a random motion from 0 to 2 |
+| `begin_actor_6edec0_interaction_wait` | Moves to the next phase, sets a one-second wait and sets the actor's stop bit |
+| `tick_actor_6edec0_interaction_entry` | Plays the actor's entry motion to its end and starts the next one; an actor whose 0xB1E is 6 goes straight to step 5 |
+| `tick_actor_6edec0_interaction_repeat` | Starts the actor's motion by its link state and moves it on when its animation and wait end |
+| `func_006BB970` | Sets bit 4 of byte 0x45 of the actor's enemy set and runs the handler for its current substate |
+| `func_006BB9C0` | Starts motion 0xA and a flag, then moves the actor to action 4 or action 1 by a flag in its record when the animation ends |
+| `func_006BBAA0` | Runs the handler for the actor's current substate |
+| `func_006BBAC0` | Hides the actor and puts 0xFF in its byte 0x32 |
+| `func_006BBAD0` | Runs the handler for the actor's current substate |
+| `func_006BBAF0` | Hides the actor and starts motion 0, then puts it in action 1 |
+
+### [severed_arms_f1.c](severed_arms_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `tick_actor_6edec0_primary_one_tracking` | Action 1: keeps track of its target and runs the function of its current step |
+| `tick_actor_6edec0_link_response` | Plays its motion until it touches someone, whom it then grabs (action 2, step 1) |
+| `tick_actor_6edec0_link_interaction` | Action 2, the grab: runs the function of its current sub-step, and gives up (action 3) when its target leaves motion 0xB0, being held, during sub-steps 2 to 4 |
+| `wait_actor_6edec0_link_state_b0` | Waits for its target to start motion 0xB0, being held, then starts its own motion 4 or 7 by the side it grabbed from |
+| `func_006BBBD0` | Sets how long the step it is starting waits: at random for action 1 step 0, 90 frames for step 1 |
+
+### [severed_arms_f2.c](severed_arms_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_006CB3E0` | Runs the handler for the current phase of the action |
+| `func_006CB4C0` | When the actor's target is in state 0xB0, moves the actor two action steps on with a 3 frame wait and starts its animation banks; otherwise counts down and, at ... |
+| `func_006CB9F0` | Does nothing for this kind except read the target and action bytes |
+| `func_006CBA10` | Same counter set-up as func_006F1D20, ending in func_006CB9F0 |
+| `enter_actor_6edec0_primary_three_and_classify_byte140_candidate` | Puts the actor in action 3 and returns 1 |
+
+### [severed_arms_2.c](severed_arms_2.c)
+
+| Function | What it does |
+|---|---|
+| `func_006BBB60` | Starts action act at step step, keeping the old pair in unkBE8, with that step's wait, and tells the others (unkC36 1) |
+| `enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate` | Starts action 4, step 0 |
+| `enter_actor_6edec0_primary_three_and_classify_byte140_candidate` | Starts action 3 after a hit, at step 0 when the hit was of kind 0 to 2 (byte 0x140); then it returns 1 |
+
+### [severed_arms_2_f2.c](severed_arms_2_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_006CB750` | Sets the actor's byte 0x32 to 0xFF and, when the animation ends, puts it in action 3 and clears flag 0x2000 |
+| `func_006BBB60` | Saves the actor's action and moves it to the given action and substate with fresh counters |
+
+### [severed_arms_3.c](severed_arms_3.c)
+
+| Function | What it does |
+|---|---|
+| `func_006BAF40` | Sets up an enemy when its room is entered: rebuilds its matrix, clears its fields and enters the state its record and the room's scenario select |
+
+### [severed_arms_4.c](severed_arms_4.c)
+
+| Function | What it does |
+|---|---|
+| `func_006BBF30` | Starts the given motion (with a blend unless the actor is in action 0) or ticks it when it is already playing |
+
+### [severed_arms_5_f1.c](severed_arms_5_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `finish_actor_6edec0_interaction` | Steps the interaction animation and, when it ends, puts the actor in action 3 |
+
+### [update.c](update.c)
+
+| Function | What it does |
+|---|---|
+| `tick_actor_6edec0_snapshot_response_primary_dispatch_and_joint_slots_candidate` | Save the previous pose, handle a hit, then run the current action and update the joints |
+
+Made by `tools/signs.py`.

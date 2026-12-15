@@ -1,0 +1,637 @@
+/* FILE 1 ONLY | menus > inventory map and files > files_and_map_f1.c */
+/* The file, map, message and inventory screens. */
+
+#include "common.h"
+#include "thing.h"
+#include "object.h"
+#include "ver.h"
+#include "uiscreen.h"
+#include "sce.h"
+#include "game.h"
+
+extern u8 D_003065D5[16];
+extern s32 D_00306620[16];
+extern u16 D_003065E6[16];
+extern u8 D_0048C00C[];
+extern char D_0070D9E0[];
+extern char D_0070DA10[];
+void func_003478F0(void);
+s32 gfx_decode_image_dispatch(char *name, void *buf, s32 flags, s32 size);
+s32 func_006A5A30(void);
+s32 setup_image_packet_buffers(s32 a, s32 buf, s32 count, u16 tbp);
+s32 setup_file_image_packet_buffers(s32 a, s32 buf, s32 b, s32 tbp);
+extern u8 D_00720AA0[];
+
+u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 psm, s32 dx, s32 dy, s32 w, s32 h);
+
+extern DrawObjFull D_00476DD0[];
+extern u8 D_0048BF7D[];
+extern u8 D_00389740[];
+extern u8 D_00389741[];
+extern u8 D_00389743[];
+extern u8 D_00389745[];
+extern u8 D_0030659C[];
+extern u8 D_00720B8C[];
+extern u16 D_00723EA0[];
+
+void func_006AE930(void);
+void func_006AEA40(s32 a, u8 *b, u8 c, s32 d, s32 e);
+void request_bank_zero_sound_event_two(void);
+void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(DrawObjFull *o, s32 a, u8 b);
+void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
+s32 func_006AFA90(DrawObjFull *o, s32 a);
+s32 move_bounded_byte_cursor(UiScreen *s, u8 *cur, s32 limit);
+
+typedef struct {
+    u8 unk0;
+    u8 item;
+    u16 id;
+} Choice;
+
+/* The records of a table with a 0x3C stride; the first byte tells whether one is in use. */
+typedef struct {
+    s8 used;
+    u8 pad[0x3B];
+} Slot3C;
+
+/* A saved snapshot to copy back into D_00720990's table, the 0x80-byte table at D_007209A8 and the position records. */
+typedef struct {
+    u32 len;
+    void *src0;
+    void *src1;
+    void *src2;
+} Restore;
+
+extern s8 D_00723F94[];
+extern Slot3C D_003967D0[];
+extern u8 D_00389744[];
+extern void *D_00720990[];
+extern void *D_007209A8[];
+extern u8 D_00724030[];
+extern u32 D_007209A4[];
+void route_or_apply_selected_actor_resource_notification_and_peer_cache();
+void request_bank_zero_sound_event_zero(void);
+void request_bank_zero_sound_event_one(void);
+void clear_scene_text_counter_and_first_byte_candidate(void);
+void func_006AD3A0(void *p, s32 a);
+void configure_actor_ui_text(void *p);
+
+/* Returns v. */
+static inline u32 U8Val(u8 v) {
+    return v;
+}
+
+/* Clears a 0x800-byte record and fills it with a snapshot of the three inventory menu data blocks, the first capped
+   at 0x5C0 bytes. */
+void func_006AB010(void *buf);
+
+/* The files screen background's sparks: position and velocity per spark. */
+typedef struct {
+    f32 x;
+    f32 y;
+} SparkVec;
+
+typedef struct {
+    u8 pad0[0x12C];
+    SparkVec vel[32];   /* 0x12C */
+    u8 pad22C[0x32C - 0x22C];
+    SparkVec pos[32];   /* 0x32C */
+} SparkBg;
+
+extern SparkBg *D_0023BFD4;
+
+/* Keeps a spark inside the box x 522..580, y 334..392 and flips its velocity on the side it hit. */
+void func_006AAA50(s32 i);
+
+/* A text window of the message screen: the speaker line and the text line. */
+typedef struct {
+    u8 pad0[0x28];
+    char speaker[0x40]; /* 0x28 */
+    char text[0x80];    /* 0x68 */
+} TextWindow;
+
+extern u8 D_0048BBE0[];
+extern s32 D_00360010[];
+extern char D_0070DBA8[];   /* "same time" */
+extern char D_0070DBB8[];   /* the same marker in Japanese */
+extern char D_0070DBC8[];   /* a bar before the text */
+
+char *strchr(const char *s, s32 c);
+void func_006AB960(char *src, char *dst);
+
+extern u8 D_00720BE4[];
+void func_006AB4E0(s32);
+void func_006AA980(void);
+void DemoCameraRequest(s32, s32);
+void register_unique_render_callback_up(void *);
+void func_006B7020(void);
+typedef struct {
+    u8 v;
+    u8 pad[0x10DF];
+} Byte10E0;
+extern Byte10E0 D_0047731F[];
+extern u8 *D_00720B84[];
+extern u8 D_006FFD00[];
+extern u8 D_006FFD68[];
+extern u8 D_006FFDD0[];
+void flSetRenderState(s32 state, void *value);
+void emit_full_viewport_color_packet(s32 a, s32 b);
+void func_00345800(void);
+void func_00345740(void);
+void func_006B6CA0(u8 *out, u8 *src, s32 flag, s32 c);
+void func_003424B0(u8 *p);
+
+/* Decodes the map screen's two pictures into the memory at D_00306620 the first time, sets up their image packets and
+   builds the files screen's textures; returns 0 while that memory is not ready. */
+s32 func_006A5BA0(void) {
+    s32 buf;
+
+    func_003478F0();
+    if (D_003065D5[0] != 1) {
+        return 0;
+    }
+    if (D_00306620[0] == 0) {
+        return 0;
+    }
+    buf = (D_00306620[0] + 0x3F) / 64 * 64;
+    memset(D_00720AA0, 0, 0xD4);
+    if (D_0048C00C[0] == 0) {
+        gfx_decode_image_dispatch(D_0070D9E0, (void *)buf, 1, 0);
+    }
+    buf = setup_image_packet_buffers(0, buf, 0x28, D_003065E6[0]);
+    if (D_0048C00C[0] == 0) {
+        gfx_decode_image_dispatch(D_0070DA10, (void *)buf, 1, 0);
+    }
+    setup_file_image_packet_buffers(0, buf, 1, D_003065E6[0] + 0x600);
+    D_0048C00C[0] = 1;
+    return func_006A5A30();
+}
+
+/* Appends upload packets for an item icon's palettes, one 16 by 16 block each, and returns the next packet. */
+u32 *append_item_icon_clut_upload_reference(u8 *o, u32 *p) {
+    u32 i = 0;
+    s32 dbp = *(s32 *)(o + 0x3C);
+
+    for (; i < *(u32 *)(o + 0x14); i++) {
+        p = append_gs_image_upload_dma_packet(p, *(u32 *)(o + 0x1C) + (i << 10), dbp, 1, 0, 0, 0, 16, 16);
+        dbp += 4;
+    }
+    return p;
+}
+
+/* Appends upload packets for a file's palettes, one 16 by 16 block each, and returns the next packet. */
+u32 *append_file_clut_upload_reference(u8 *o, u32 *p) {
+    u32 i = 0;
+    s32 dbp = *(s32 *)(o + 0xC8);
+
+    for (; i < *(u32 *)(o + 0xA0); i++) {
+        p = append_gs_image_upload_dma_packet(p, *(u32 *)(o + 0xA8) + (i << 10), dbp, 1, 0, 0, 0, 16, 16);
+        dbp += 4;
+    }
+    return p;
+}
+
+/* Sets the alpha blend for the item message: mode selects the clamp/test setup, blend (0 to 5) the ALPHA register
+   value. */
+u64 *append_item_message_alpha_mode_state(u64 *p, u32 blend, s32 mode) {
+    switch (mode) {
+    case 0:
+        ((u32 *)p)[0] = 0x10000004;
+        ((u32 *)p)[1] = 0;
+        ((u32 *)p)[2] = 0;
+        ((u32 *)p)[3] = 0x51000004;
+        p[2] = 3 | ((u64)0x10000000 << 32);
+        p[3] = 0xE;
+        p[4] = 0x3000F;
+        p[5] = 0x47;
+        p += 6;
+        break;
+    case 1:
+        ((u32 *)p)[0] = 0x10000002;
+        ((u32 *)p)[1] = 0;
+        ((u32 *)p)[2] = 0;
+        ((u32 *)p)[3] = 0x51000002;
+        p[2] = 1 | ((u64)0x10000000 << 32);
+        p[3] = 0xE;
+        p += 4;
+        break;
+    case 2:
+        ((u32 *)p)[0] = 0x10000003;
+        ((u32 *)p)[1] = 0;
+        ((u32 *)p)[2] = 0;
+        ((u32 *)p)[3] = 0x51000003;
+        p[2] = 2 | ((u64)0x10000000 << 32);
+        p[3] = 0xE;
+        p[4] = 0x3400F;
+        p[5] = 0x47;
+        p += 6;
+        break;
+    case 3:
+        ((u32 *)p)[0] = 0x10000003;
+        ((u32 *)p)[1] = 0;
+        ((u32 *)p)[2] = 0;
+        ((u32 *)p)[3] = 0x51000003;
+        p[2] = 2 | ((u64)0x10000000 << 32);
+        p[3] = 0xE;
+        p[4] = 0x3000F;
+        p[5] = 0x47;
+        p += 6;
+        break;
+    }
+    switch (blend) {
+    case 0:
+        p[0] = 0xA1 | ((u64)0x80 << 32);
+        p++;
+        break;
+    case 1:
+        p[0] = 0x68 | ((u64)0x80 << 32);
+        p++;
+        break;
+    case 2:
+        p[0] = 0x58;
+        p++;
+        break;
+    case 3:
+        p[0] = 0x44;
+        p++;
+        break;
+    case 4:
+        p[0] = 0x54;
+        p++;
+        break;
+    case 5:
+        p[0] = 0x54;
+        p++;
+        break;
+    }
+    p[0] = 0x42;
+    p++;
+    if (mode == 0) {
+        p[0] = 0;
+        p[1] = 8;
+        p += 2;
+    }
+    return p;
+}
+
+/* Writes the TEX0 and TEX1 registers for a picture of width w and height h at texture base tbp, with its
+   palette at cbp, optionally preceded by a texture flush; the log2 sizes are worked out from w and h. */
+u64 *append_item_message_texture(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flush, s32 filter) {
+    s32 tw;
+    s32 th;
+    s32 tbw;
+
+    th = 0;
+    tw = 0;
+    if (w > 0x200) {
+        tw = 10;
+    } else {
+        s32 t = w;
+        for (;;) {
+            t = t >> 1;
+            if (t <= 1) {
+                break;
+            }
+            tw++;
+        }
+        tw++;
+    }
+    for (;;) {
+        h = h >> 1;
+        if (h <= 1) {
+            break;
+        }
+        th++;
+    }
+    if (flush == 1) {
+        p[0] = 3 | ((u64)0x10000000 << 32);
+        p[1] = 0xE;
+        p[2] = 0;
+        p[3] = 0x3F;
+        p += 4;
+    } else {
+        p[0] = 2 | ((u64)0x10000000 << 32);
+        p[1] = 0xE;
+        p += 2;
+    }
+    tbw = w / 64;
+    p[0] = ((u64)cbp << 37) | (((u64)(th + 1) << 30) | (((u64)tw << 26) | (((u64)tbp | ((u64)tbw << 14)) | 0x1400000)) | ((u64)4 << 32)) | ((u64)0x20000000 << 32);
+    p[1] = 6;
+    p[2] = ((u64)filter << 5) | ((u64)filter << 6);
+    p[3] = 0x14;
+    return p + 4;
+}
+
+/* match: only optimisation level 4 gives the original's instructions for this function. */
+#pragma push
+#pragma optimization_level 4
+void func_006AAA50(s32 i) {
+    SparkBg *bg = D_0023BFD4;
+
+    if (bg->pos[i].x <= 522.0f) {
+        bg->pos[i].x = 522.0f;
+        bg->vel[i].x *= -1.0f;
+    }
+    if (bg->pos[i].y <= 334.0f) {
+        bg->pos[i].y = 334.0f;
+        bg->vel[i].y *= -1.0f;
+    }
+    if (!(bg->pos[i].x < 580.0f)) {
+        bg->pos[i].x = 580.0f;
+        bg->vel[i].x *= -1.0f;
+    }
+    if (!(bg->pos[i].y < 392.0f)) {
+        bg->pos[i].y = 392.0f;
+        bg->vel[i].y *= -1.0f;
+    }
+}
+#pragma pop
+
+void func_006AB010(void *buf) {
+    void **blocks;
+    Restore *r;
+
+    r = buf; /* match: assigned as its own statement, which keeps the original's register order */
+    memset(r, 0, 0x800);
+    blocks = D_00720990;
+    r->len = D_007209A4[0] + 0x80;
+    if (r->len >= 0x5C0) {
+        r->len = 0x5C0;
+    }
+    r->src0 = (u8 *)r + 0x40;
+    r->src1 = (u8 *)r + 0x600;
+    r->src2 = (u8 *)r + 0x680;
+    memcpy(r->src0, blocks[0], r->len);
+    memcpy(r->src1, blocks[6], 0x80);
+    memcpy(r->src2, D_00724030, 0x200);
+}
+
+/* Copies three blocks of inventory menu data from a record into their work areas. */
+void func_006AB0C0(Restore *r) {
+    memcpy(D_00720990[0], r->src0, r->len);
+    memcpy(D_007209A8[0], r->src1, 0x80);
+    memcpy(D_00724030, r->src2, 0x200);
+}
+
+/* Puts the message text into the speaker line. When the local player is the speaker and the first line says
+   "same time", only the text after that line is kept. */
+void set_window_text_en(TextWindow *window, char *id) {
+    char text[0x40];
+    char line[0x40];
+    char *eol;
+
+    func_006AB960(id, text);
+    if (D_0048BBE0[D_00360010[0]] == D_0048BF7D[0] + 1) {
+        strcpy(line, text);
+        eol = strchr(line, 0xA);
+        if (eol != NULL) {
+            *eol = 0;
+            if (strcmp(line, D_0070DBA8) == 0) {
+                strcpy(window->speaker, strchr(text, 0xA) + 1);
+                return;
+            }
+        }
+    }
+    strcpy(window->speaker, text);
+}
+
+/* Like set_window_text_en for the Japanese text: the text after the marker line gets a bar in front of it. */
+void set_window_text_jp(TextWindow *window, char *id) {
+    char text[0x80];
+    char line[0x80];
+    char *eol;
+    char *rest;
+
+    func_006AB960(id, text);
+    if (D_0048BBE0[D_00360010[0]] == D_0048BF7D[0] + 1) {
+        strcpy(line, text);
+        eol = strchr(line, 0xA);
+        if (eol != NULL) {
+            *eol = 0;
+            if (strcmp(line, D_0070DBB8) == 0) {
+                rest = strchr(text, 0xA) + 1;
+                sprintf(window->text, D_0070DBC8, rest);
+                return;
+            }
+        }
+    }
+    strcpy(window->text, text);
+}
+
+/* Starts the stat notification for the local player or extends its time to 300 frames. */
+void start_or_extend_actor_stat_notification_candidate(void) {
+    GameState *g = &D_0048BF60;
+
+    if (*(u8 *)0x3065A2 == 0 && g->unkBD == 0 && D_00720BE4[0] == 0) {
+        func_006AB4E0(0);
+        if (g->unkB0 != 0) {
+            g->unkB2 = 0x12C;
+        } else {
+            g->unkB0 = 1;
+            g->unkB1 = 1;
+            g->unkB2 = 0x12C;
+            if (!(D_00476DD0[g->unk1D].unkBA0 & 8)) {
+                DemoCameraRequest(9, 0);
+            }
+        }
+        func_006AA980();
+        register_unique_render_callback_up(&func_006B7020);
+    }
+}
+
+/* Handles the item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0 on
+   cancel and 1 otherwise. */
+s32 handle_inventory_item_confirm_or_cancel(UiScreen *scr, Choice *c) {
+    D_00723F94[0] = 1;
+    if (scr->pad & 0x20) {
+        if (D_003967D0[c->item].used != 0) {
+            route_or_apply_selected_actor_resource_notification_and_peer_cache(D_0048BF7D[0], D_0023BFBC->sel, c->id, c->item, 0);
+            request_bank_zero_sound_event_zero();
+        } else {
+            request_bank_zero_sound_event_one();
+        }
+        D_00389744[0]--;
+        clear_scene_text_counter_and_first_byte_candidate();
+        if (D_003967D0[c->item].used != 0) {
+            func_006AD3A0(&D_00476DD0[D_0023BFBC->sel], 0);
+            configure_actor_ui_text(&D_00476DD0[D_0048BF7D[0]]);
+        }
+        func_006AE930();
+    }
+    if (scr->pad & 0x10) {
+        request_bank_zero_sound_event_one();
+        D_00389744[0]--;
+        clear_scene_text_counter_and_first_byte_candidate();
+        return 0;
+    }
+    return 1;
+}
+
+/* Handles the second item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0
+   on cancel and 1 otherwise. */
+s32 handle_inventory_alternate_confirm(UiScreen *scr, Choice *c) {
+    D_00723F94[0] = 1;
+    if (scr->pad & 0x20) {
+        if (D_003967D0[c->item].used != 0) {
+            route_or_apply_selected_actor_resource_notification_and_peer_cache(D_0048BF7D[0], D_0023BFBC->sel, c->id, c->item, 1);
+            request_bank_zero_sound_event_zero();
+        } else {
+            request_bank_zero_sound_event_one();
+        }
+        D_00389744[0]--;
+        clear_scene_text_counter_and_first_byte_candidate();
+        if (D_003967D0[c->item].used != 0) {
+            func_006AD3A0(&D_00476DD0[D_0023BFBC->sel], 1);
+        }
+        func_006AE930();
+    }
+    if (scr->pad & 0x10) {
+        request_bank_zero_sound_event_one();
+        D_00389744[0]--;
+        clear_scene_text_counter_and_first_byte_candidate();
+        return 0;
+    }
+    return 1;
+}
+
+s32 func_006AF7A0(UiScreen *scr, Choice *c) {
+    DrawObjFull *o = &D_00476DD0[D_0048BF7D[0]];
+
+    switch (D_00389745[0]) {
+    case 0:
+        o->unkC7A = c->item;
+        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 1, o->unkC7A);
+        D_0023BFBC->unk310D = 1;
+        o->unkC = D_0030659C[0] ? 0x258 : 0x4B0;
+        D_00389741[0] = D_0023BFBC->sel;
+        D_00389745[0]++;
+        D_00389743[0] = 0;
+        break;
+    case 1:
+        D_00389741[0] = D_0023BFBC->sel;
+        if (o->unkB34 != 0 && o->unkB35 != o->unkDA7) {
+            o->unkB34 = 0;
+        }
+        if (o->unkB34 == 1) {
+            D_00389745[0]++;
+        }
+        if (--o->unkC != 0) {
+            if (o->unkB34 != 2) {
+                break;
+            }
+        }
+        return 0;
+    case 2:
+        D_00389741[0] = D_0023BFBC->sel;
+        if (func_006AFA90(o, 0) == 1) {
+            clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->unkC7A);
+            D_0023BFBC->unk310D = 0;
+            return 0;
+        }
+        D_00389743[0] = D_00389740[0];
+        if (D_00723EA0[0] & 0x20) {
+            D_0023BFBC->sel = D_0048BF7D[0];
+            D_0023BFBC->cursor = 0;
+            D_00389740[0] = 0;
+            D_00720B8C[0] = 0;
+            D_00389745[0]++;
+        }
+        break;
+    case 3:
+        if (move_bounded_byte_cursor(scr, &D_0023BFBC->cursor, D_0023BFBC->unk3109[D_0023BFBC->sel]) == 1) {
+            request_bank_zero_sound_event_two();
+        }
+        /* match: the original reads the player number before the cursor; the inline makes the call load it first. */
+        func_006AEA40(D_0023BFBC->cursor, &D_0023BFBC->cursor, U8Val(D_0023BFBC->sel), 0, 0);
+        D_00720B8C[0] = D_0023BFBC->cursor;
+        D_00389740[0] = D_0023BFBC->cursor;
+        if (D_00723EA0[0] & 0x20) {
+            func_006AFA90(o, 1);
+            D_0023BFBC->unk310D = 0;
+            if (o->unkD92 != 0) {
+                serialize_actor_state_message_candidate(o, 7);
+                o->unkD92 = 0;
+            }
+            return 0;
+        }
+        if (D_00723EA0[0] & 0x10) {
+            clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->unkC7A);
+            D_0023BFBC->unk310D = 0;
+            return 0;
+        }
+        break;
+    }
+    return 1;
+}
+
+/* Returns the next player in the menu's player list (forward when button bit 3 is held, else backward, skipping
+   empty entries) after the selected one, or -1 when there is none. */
+s32 func_006B3200(u16 buttons) {
+    u8 *selp;
+    s32 me;
+    UiScreen *s;
+    s32 k;
+    s32 n;
+
+    s = D_0023BFBC;
+    selp = &s->sel;
+    for (me = 0; me < 4; me++) {
+        if (s->players[me] == *selp) {
+            break;
+        }
+    }
+    k = me;
+    if (buttons & 8) {
+        for (n = 0; n < 4; n++) {
+            k = (k + 1) & 3;
+            if (k == me) {
+                break;
+            }
+            if (s->players[k] != 0xFF) {
+                return s->players[k];
+            }
+        }
+    } else {
+        for (n = 0; n < 4; n++) {
+            k = (k - 1) & 3;
+            if (k == me) {
+                break;
+            }
+            if (s->players[k] != 0xFF) {
+                return s->players[k];
+            }
+        }
+    }
+    return -1;
+}
+
+/* When byte 0 of the menu state is 0: picks the record at 0x1CA0 of the menu state (or D_00720B84 when the local
+   player's byte 0x54F is not 9), and if its first byte is set draws it with the shared render states and packet
+   helpers. */
+void func_006B6F00(void) {
+    u8 buf[0x250];
+    UiScreen *ui = D_0023BFBC;
+    u8 *sel;
+
+    if (ui->unk0[0] == 0) {
+        if (D_0047731F[D_0048BF7D[0]].v == 9) {
+            sel = (u8 *)ui + 0x1CA0;
+        } else {
+            sel = D_00720B84[0];
+        }
+        if (sel[0] != 0) {
+            flSetRenderState(0x6C, (void *)1);
+            emit_full_viewport_color_packet(0, 0);
+            func_00345800();
+            flSetRenderState(0x63, 0);
+            flSetRenderState(0x67, (void *)-1);
+            flSetRenderState(0xE, (void *)-1);
+            flSetRenderState(0x5A, D_006FFD00);
+            flSetRenderState(0x5B, D_006FFD68);
+            flSetRenderState(0x5C, D_006FFDD0);
+            func_006B6CA0(buf, sel, sel[0x4D] != 0, 0);
+            func_003424B0(buf);
+            func_00345740();
+        }
+    }
+}

@@ -153,12 +153,12 @@ extern s32 D_0023BA60;           /* VRAM blocks in use */
 extern s32 D_0023BA68;           /* texture entries in use */
 extern VramBlock D_0027E2C0[6];
 
-/* memory.c */
+/* engine/memory/ */
 s32 fmsInitialize(LinearHeap *heap, u32 mem, u32 size, s32 align);
-void Mem_Fill(void *dst, u8 value, s32 size);
+void flMemset(void *dst, u8 value, s32 size);
 u32 flAllocMemory(u32 size);
 u32 flAllocMemoryS(u32 size);
-s32 Mem_Alloc(u32 size, s32 unused);
+s32 flPS2GetSystemMemoryHandle(u32 size, s32 unused);
 u32 flPS2GetSystemBuffAdrs(s32 handle);
 void flPS2SystemTmpBuffFlush(void);
 

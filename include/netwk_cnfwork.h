@@ -4,7 +4,7 @@
 #include "common.h"
 
 /* File 2's work pointed to by gp 0x24B4E4: net_common_w (func_005C97B0 sets it), 0x194 bytes cleared by
-   func_005C9770. Likely the network settings screen's: it copies the settings file in and out. */
+   start_net_screens. Likely the network settings screen's: it copies the settings file in and out. */
 typedef struct {
     u8 mode;                    /* 0x000 */
     u8 step;                    /* 0x001 */
@@ -18,7 +18,7 @@ typedef struct {
     u8 unkD;                    /* 0x00D */
     u8 unkE;                    /* 0x00E: bit 1 stops func_005C99A0's call */
     u8 unkF;
-    u8 unk10;                   /* 0x010: passed to func_005C8890 */
+    u8 unk10;                   /* 0x010: passed to set_yn_font */
     u8 unk11;                   /* 0x011 */
     u8 unk12;                   /* 0x012 */
     u8 unk13[2];
@@ -32,7 +32,8 @@ typedef struct {
     s32 unk108;                 /* 0x108: func_005C97B0's step */
     u8 unk10C[4];
     s32 tex;                    /* 0x110: the background's texture */
-    u8 unk114[0x158 - 0x114];
+    u8 unk114[0x150 - 0x114];
+    s32 tex2[2];                /* 0x150: the textures of the last two pictures */
     s32 unk158;                 /* 0x158 */
     u8 unk15C[4];
     u8 unk160;                  /* 0x160: 0x160 to 0x167 cleared by func_005CAC90 */

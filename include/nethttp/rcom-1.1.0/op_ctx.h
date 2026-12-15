@@ -9,7 +9,7 @@
 
 #include "nethttp/rcom-1.1.0/ber_item.h"
 
-#include "openbn/rcom-1.1.0/r_com.h"
+#include "rcom/r_com.h"
 
 typedef struct OpCtx OpCtx;
 

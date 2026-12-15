@@ -1,0 +1,114 @@
+/* FILE 2 ONLY | menus > title screen > own2_f2.c */
+/* DEMO.BIN, File 2 only: two draw callbacks for the picture under key 9, and the 2D code's filled rectangle. */
+#include "common.h"
+#include "system.h"
+#include "ps2mem.h"
+#include "sprite2d.h"
+
+extern f32 D_0024B098;
+extern f32 D_0024B09C;
+extern s32 D_00568710[];
+
+void flSetRenderState(s32 state, u32 value);
+void admit_texture_palette_residency(s32 n, s32 *tex);
+void initialize_render_state_if_flag_clear(void);
+void publish_combined_render_mode(s32 a, s32 b);
+void func_0054E6B0(f32 a, s32 *b);
+s32 rescache_lookup_current(s32 id);
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2[2];
+    u16 unk4;
+} PageWork;
+
+extern PageWork *D_0023BE40;    /* the demo screen's work (lists_f2.c) */
+
+/* Draws two sprites of the picture loaded under key 9. */
+void func_005442B0(void) {
+    s32 tex;
+
+    tex = rescache_lookup_current(9);
+    if (tex != 0) {
+        initialize_render_state_if_flag_clear();
+        flSetRenderState(0xD, 0);
+        flSetRenderState(0x5F, 5);
+        flSetRenderState(0x60, 0);
+        flSetRenderState(0x63, 0);
+        flSetRenderState(0x6C, 0);
+        admit_texture_palette_residency(1, &tex);
+        flSetRenderState(4, tex);
+        publish_combined_render_mode(4, 5);
+        func_0054E6B0(D_0024B098, D_00568710);
+        func_0054E6B0(D_0024B09C, D_00568710);
+    }
+}
+
+/* The same as func_005442B0, not on page 5 steps 2 and 3. */
+void func_00564340(void) {
+    s32 tex;
+
+    if (D_0023BE40->unk1 == 5) {
+        if (D_0023BE40->unk4 == 2 || D_0023BE40->unk4 == 3) {
+            return;
+        }
+    }
+    tex = rescache_lookup_current(9);
+    if (tex != 0) {
+        initialize_render_state_if_flag_clear();
+        flSetRenderState(0xD, 0);
+        flSetRenderState(0x5F, 5);
+        flSetRenderState(0x60, 0);
+        flSetRenderState(0x63, 0);
+        flSetRenderState(0x6C, 0);
+        admit_texture_palette_residency(1, &tex);
+        flSetRenderState(4, tex);
+        publish_combined_render_mode(4, 5);
+        func_0054E6B0(D_0024B098, D_00568710);
+        func_0054E6B0(D_0024B09C, D_00568710);
+    }
+}
+
+void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n);
+s32 flPS2psAddQueue(u32 *pkt);
+u32 convert_color_to_half_intensity(u32 c, s32 alphaOnly);
+extern u32 D_005688C0[];        /* the filled rectangle's packet */
+
+/* A filled rectangle at depth z (0 is the far plane, negative wraps to the near end), x scaled to the screen's
+   width; as func_00548EB0 without a texture. */
+void func_0054E4B0(Rect2D *r, s32 z) {
+    s32 ox;
+    s32 oy;
+    s32 x0;
+    s32 y0;
+    s32 x1;
+    s32 y1;
+    f32 sx;
+    u32 c;
+
+    if (flPs2State.unk3F4 == 0) {
+        ox = (0x1000 - flPs2State.width) / 2 * 16;
+        oy = (0x1000 - flPs2State.dispHeight) / 2 * 16;
+        sx = flPs2State.width / 640.0f;
+        x0 = 16.0f * (r->x0 * sx);
+        y0 = r->y0 * 16;
+        x1 = 16.0f * (r->x1 * sx);
+        y1 = r->y1 * 16;
+        if (flPs2State.field == 0) {
+            y0 >>= 1;
+            y1 >>= 1;
+        }
+        x0 += ox;
+        x1 += ox;
+        y0 += oy;
+        y1 += oy;
+        flPS2_Mem_move16_16A((u128 *)D_005688C0, (u128 *)PS2_SPR(0x70000000), 3);
+        c = convert_color_to_half_intensity(r->color, 1);
+        *(u64 *)PS2_SPR(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
+                                       ((u64)(c & 0xFF) << 16) | ((u64)((c >> 24) & 0xFF) << 24)) | ((u64)1 << 32);
+        *(u64 *)PS2_SPR(0x70000030) = ((u64)(u32)z << 32) | ((s64)x0 | ((s64)y0 << 16));
+        *(u64 *)PS2_SPR(0x70000038) = ((u64)(u32)z << 32) | ((s64)x1 | ((s64)y1 << 16));
+        flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
+    }
+}

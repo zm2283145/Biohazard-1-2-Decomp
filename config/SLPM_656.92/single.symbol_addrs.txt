@@ -1,6 +1,6 @@
 // symbols that live in the single overlay
 
-// File 1's names for File 2's twins that the twins step doesn't pair (partner.c names them)
+// File 1's names for File 2's twins that the twins step doesn't pair (the partners' AI names them)
 jtbl_00839C10 = 0x007EF930;
 jtbl_00839C70 = 0x007EF990;
 jtbl_00839CA0 = 0x007EF9C0;
@@ -37,3 +37,5 @@ has_single_script = 0x007D5ED0; // type:func guess
 run_results_screen_f2 = 0x007D4240; // type:func guess
 update_partner_frame = 0x007E99D0; // type:func guess
 check_yaw_opposite_heading = 0x0063ABF0; // type:func
+// this console's player byte (item_request.c)
+D_0048BF7D = 0x004912BD;

@@ -23,6 +23,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build
+import folders
 import bytematch
 import mwo_sections
 from outbreak_regions import VERSIONS, unpack
@@ -36,23 +37,21 @@ def verified_source(row):
     """Reuse only existing C linked in the Japanese GAME.BIN, without editing its source."""
     path = Path(row["source"])
     return (row["status"] in ("shared", "version") and row["draft"] == "False"
-            and path.parent.name == "game" and path.suffix == ".c")
+            and path.suffix == ".c" and row["source"].startswith("src/")
+            and folders.program_of(row["source"]) == "game")
 
 
 def regional_flags(source):
     # The JP record buffer and the array of 0x60-byte actor records share
     # one label. On the regional discs their bases differ by 16 bytes.
-    if Path(source).name in {
-        "a_more20.c", "e_mid1.c", "e_mid_drafts2.c", "e_mid_f1b.c", "e_mid_f1e.c",
-        "e_mid_f1i.c", "e_mid_f1k.c", "objcalls.c",
-    }:
+    if source == "src/game/player/player_5.c":
         return " -DD_0071A000=actor_records"
     # JP pools these two floats. The regional overlay keeps private copies
     # beside the 6D actor's other constants.
-    if source == "src/shared/game/enemyresponse.c":
+    if source == "src/game/enemies/giant_spider/surface.c":
         return " -DD_00239E14=enemy6d_min_drop -DD_00239D7C=enemy6d_turn_step"
     # The 60BD20 actor has its own minimum drop and full turn on regional discs.
-    if source == "src/shared/game/enemyflight.c":
+    if source == "src/game/enemies/type_30/flight.c":
         return " -DD_00239E14=flight_min_drop -DD_00239E18=flight_full_turn"
     return ""
 
@@ -101,7 +100,7 @@ def compile_gameplay(game, manifest):
         sections = dict(mwo_sections.sections(obj))
         # Like build.compile_sources, let the version-specific function take
         # precedence over an unselected definition from the shared file.
-        if source.startswith("src/shared/"):
+        if folders.owner(source) == folders.BOTH:
             unused = [s[6:] for s in sections if s.startswith(".text.") and s[6:] not in names]
             if unused:
                 build.run([build.CROSS + "objcopy", *(f"--weaken-symbol={n}" for n in unused), obj])

@@ -1,0 +1,327 @@
+# The parts of this program in the game's order. A part runs to the start of the next. tools/map.py and tools/where.py read it.
+# Carried over from File 1 (config/SLPM_654.28/game.parts.tsv) through the functions both games share.
+# Parts without a file name (-) were sorted by the names and comments of their functions: a first estimate.
+# first address	folder	file	what it is
+00543040	not_sorted_yet	-	Not looked at yet
+00543080	game_flow	flags_and_messages	Event flags, and asking for a line of text
+005432F0	rooms	-	Sorted by what its functions say they do
+00543370	game_flow	flags_and_messages	Event flags, and asking for a line of text
+00543A60	not_sorted_yet	-	Not looked at yet
+00543DC0	game_flow	flags_and_messages	Event flags, and asking for a line of text
+00543FD0	player	-	Sorted by what its functions say they do
+00544020	game_flow	-	Sorted by what its functions say they do
+005440F0	not_sorted_yet	-	Not looked at yet
+005441E0	keeping_players_in_step	-	Sorted by what its functions say they do
+00544250	player	-	Sorted by what its functions say they do
+00544990	not_sorted_yet	-	Not looked at yet
+00554330	effects	-	Sorted by what its functions say they do
+00554C10	player	-	Sorted by what its functions say they do
+00557F30	sound	-	Sorted by what its functions say they do
+005580F0	not_sorted_yet	-	Not looked at yet
+00558140	game_flow	-	Sorted by what its functions say they do
+00558190	player	-	Sorted by what its functions say they do
+00559620	other_characters	-	Sorted by what its functions say they do
+005596B0	rooms	-	Sorted by what its functions say they do
+00559740	not_sorted_yet	-	Not looked at yet
+0055B250	rooms	-	Sorted by what its functions say they do
+0055B2F0	player	-	Sorted by what its functions say they do
+0055B680	not_sorted_yet	-	Not looked at yet
+0055B810	game_flow	-	Sorted by what its functions say they do
+0055B8B0	player	-	Sorted by what its functions say they do
+0055BCC0	not_sorted_yet	-	Not looked at yet
+0055BED0	player	-	Sorted by what its functions say they do
+0055BF00	not_sorted_yet	-	Not looked at yet
+0055C520	player	-	Sorted by what its functions say they do
+0055CD70	not_sorted_yet	-	Not looked at yet
+0055D260	player	-	Sorted by what its functions say they do
+0055D540	not_sorted_yet	-	Not looked at yet
+0055D830	player	-	Sorted by what its functions say they do
+0055D930	not_sorted_yet	-	Not looked at yet
+0055DF20	player	-	Sorted by what its functions say they do
+0055FB50	not_sorted_yet	-	Not looked at yet
+0055FCE0	effects	-	Sorted by what its functions say they do
+0055FE30	player	-	Sorted by what its functions say they do
+00561750	not_sorted_yet	-	Not looked at yet
+00561940	player	-	Sorted by what its functions say they do
+00562980	enemies	rusted_rods	Cluster of rusted steel rods (type 56)
+00563430	not_sorted_yet	-	Not looked at yet
+00563450	effects	-	Sorted by what its functions say they do
+00563720	not_sorted_yet	-	Not looked at yet
+005638F0	effects	-	Sorted by what its functions say they do
+00563A60	not_sorted_yet	-	Not looked at yet
+00563C50	effects	-	Sorted by what its functions say they do
+00563C90	not_sorted_yet	-	Not looked at yet
+00563D20	effects	-	Sorted by what its functions say they do
+005649B0	items	-	Sorted by what its functions say they do
+00564C20	items	room_items	Items lying in the room: setting them up, placing and drawing them
+00567830	player	struggle	Breaking free of a grab (button mashing)
+00569650	player	-	Sorted by what its functions say they do
+0056A7F0	player	motion_events	Sounds, attacks and effects that go with each character motion
+00578F40	menus	-	Sorted by what its functions say they do
+00579330	rooms	-	Sorted by what its functions say they do
+00579560	player	-	Sorted by what its functions say they do
+0057A850	sound	-	Sorted by what its functions say they do
+0057A8E0	combat	-	Sorted by what its functions say they do
+0057B050	player	-	Sorted by what its functions say they do
+0057B350	keeping_players_in_step	-	Sorted by what its functions say they do
+0057B3C0	not_sorted_yet	-	Not looked at yet
+0057B870	rooms	-	Sorted by what its functions say they do
+0057B9F0	keeping_players_in_step	-	Sorted by what its functions say they do
+0057BB60	not_sorted_yet	-	Not looked at yet
+0057BCF0	keeping_players_in_step	-	Sorted by what its functions say they do
+0057BD80	enemies	-	Sorted by what its functions say they do
+0057BEC0	not_sorted_yet	-	Not looked at yet
+0057C230	rooms	-	Sorted by what its functions say they do
+0057C2B0	doors	-	Sorted by what its functions say they do
+0057C6C0	keeping_players_in_step	-	Sorted by what its functions say they do
+0057C7A0	not_sorted_yet	-	Not looked at yet
+0057C900	enemies	-	Sorted by what its functions say they do
+0057C980	not_sorted_yet	-	Not looked at yet
+0057CAF0	player	-	Sorted by what its functions say they do
+0057CE40	items	-	Sorted by what its functions say they do
+0057D270	not_sorted_yet	-	Not looked at yet
+0057D400	enemies	-	Sorted by what its functions say they do
+0057D4E0	not_sorted_yet	-	Not looked at yet
+0057D660	player	-	Sorted by what its functions say they do
+0057D6F0	rooms	-	Sorted by what its functions say they do
+0057D760	enemies	common	What enemies share: distances, picking a target, getting up again
+0057E600	player	-	Sorted by what its functions say they do
+0057E660	enemies	common	What enemies share: distances, picking a target, getting up again
+0057E6D0	not_sorted_yet	-	Not looked at yet
+0057E750	enemies	gamma_hunter	Gamma hunter (type 23)
+00583A20	game_flow	-	Sorted by what its functions say they do
+00583B00	not_sorted_yet	-	Not looked at yet
+00583B20	enemies	regis_licker	Regis Licker (type 20)
+00585B80	items	-	Sorted by what its functions say they do
+00585D30	items	inventory	Carried items: picking up, swapping, using up, sending to other players
+0058B600	player	-	Sorted by what its functions say they do
+0058DCB0	game_flow	-	Sorted by what its functions say they do
+0058DD90	not_sorted_yet	-	Not looked at yet
+005BE900	game_flow	game_setup	Starting a game, loading and releasing models, messages
+005C5680	not_sorted_yet	-	Not looked at yet
+005C57A0	player	-	Sorted by what its functions say they do
+005C58F0	not_sorted_yet	-	Not looked at yet
+005C5A20	items	item_actions	Giving, taking and swapping items between characters and the room
+005CA990	player	-	Sorted by what its functions say they do
+005CAB40	talk	conditions	Conditions that decide which line or event is allowed
+005CDDC0	rooms	-	Sorted by what its functions say they do
+005CE240	enemies	zombie	Zombie (type 1)
+005CE690	game_flow	room_change	Changing rooms, and the results screen
+005D4500	not_sorted_yet	-	Not looked at yet
+005D4510	menus	-	Sorted by what its functions say they do
+005D4540	player	-	Sorted by what its functions say they do
+005DA9C0	game_flow	-	Sorted by what its functions say they do
+005DAA80	not_sorted_yet	-	Not looked at yet
+005DAAA0	sound	-	Sorted by what its functions say they do
+005DABA0	enemies	dog	Cerberus, the zombie dog (type 2)
+005DFC50	game_flow	-	Sorted by what its functions say they do
+005DFD30	not_sorted_yet	-	Not looked at yet
+005DFD50	sound	-	Sorted by what its functions say they do
+005E1020	enemies	type_30	Enemy type 30, not identified
+005E4960	enemies	g_mutant	G-Mutant (type 29)
+005E4A60	game_flow	-	Sorted by what its functions say they do
+005E4B40	not_sorted_yet	-	Not looked at yet
+005E4B60	enemies	zombie	Zombie (type 1)
+005EA0E0	enemies	alpha_hunter	Alpha hunter, MA-124 (type 22)
+005F1E20	rooms	-	Sorted by what its functions say they do
+005F2360	rooms	collision	Floor heights, walls and triangles of the room
+005F5690	not_sorted_yet	-	Not looked at yet
+005F62B0	player	-	Sorted by what its functions say they do
+005F8070	enemies	licker	Licker (type 0)
+005FFAD0	keeping_players_in_step	-	Sorted by what its functions say they do
+005FFBC0	not_sorted_yet	-	Not looked at yet
+005FFBE0	sound	-	Sorted by what its functions say they do
+005FFDF0	player	commands	Starting, refusing and cancelling a character's actions
+00601050	sound	-	Sorted by what its functions say they do
+006013C0	player	commands	Starting, refusing and cancelling a character's actions
+00601460	game_flow	-	Sorted by what its functions say they do
+00601500	player	commands	Starting, refusing and cancelling a character's actions
+006015C0	not_sorted_yet	-	Not looked at yet
+006016B0	player	commands	Starting, refusing and cancelling a character's actions
+00601730	game_flow	-	Sorted by what its functions say they do
+006017A0	player	commands	Starting, refusing and cancelling a character's actions
+006017F0	game_flow	-	Sorted by what its functions say they do
+00601810	player	commands	Starting, refusing and cancelling a character's actions
+00601860	game_flow	-	Sorted by what its functions say they do
+006018B0	player	commands	Starting, refusing and cancelling a character's actions
+00601940	game_flow	-	Sorted by what its functions say they do
+00601A00	not_sorted_yet	-	Not looked at yet
+00601A10	player	commands	Starting, refusing and cancelling a character's actions
+00601B90	not_sorted_yet	-	Not looked at yet
+00601BB0	player	-	Sorted by what its functions say they do
+00601C10	game_flow	-	Sorted by what its functions say they do
+00601C60	keeping_players_in_step	-	Sorted by what its functions say they do
+00601CC0	game_flow	-	Sorted by what its functions say they do
+00601D10	not_sorted_yet	-	Not looked at yet
+00601D60	player	-	Sorted by what its functions say they do
+00601D80	other_characters	-	Sorted by what its functions say they do
+00601E60	player	-	Sorted by what its functions say they do
+00601EB0	player	commands	Starting, refusing and cancelling a character's actions
+00602590	player	-	Sorted by what its functions say they do
+00602610	not_sorted_yet	-	Not looked at yet
+00602810	player	-	Sorted by what its functions say they do
+006029A0	rooms	-	Sorted by what its functions say they do
+00602AC0	player	-	Sorted by what its functions say they do
+00602AD0	not_sorted_yet	-	Not looked at yet
+00603C10	player	push_and_scripted	Pushing objects, holding and releasing others, scripted walking
+0060F840	sound	-	Sorted by what its functions say they do
+0060FB40	not_sorted_yet	-	Not looked at yet
+0060FFA0	player	-	Sorted by what its functions say they do
+00610030	rooms	-	Sorted by what its functions say they do
+00611000	enemies	targeting	Angles, distances and choosing who to attack
+006140B0	enemies	common_update	Turning, timers and which machine runs an enemy online
+00614D00	enemies	zombie	Zombie (type 1)
+00614DD0	enemies	common_update	Turning, timers and which machine runs an enemy online
+0061FF40	player	-	Sorted by what its functions say they do
+0061FFC0	items	-	Sorted by what its functions say they do
+006200B0	not_sorted_yet	-	Not looked at yet
+00620110	player	-	Sorted by what its functions say they do
+00620120	rooms	-	Sorted by what its functions say they do
+00620160	player	-	Sorted by what its functions say they do
+00620210	player	movement	Standing, walking, running, turning and aiming from the controls
+006252F0	keeping_players_in_step	-	Sorted by what its functions say they do
+00625420	not_sorted_yet	-	Not looked at yet
+00625620	sound	-	Sorted by what its functions say they do
+00626500	effects	pool	Creating, linking and updating effects
+00627980	effects	-	Sorted by what its functions say they do
+00628840	not_sorted_yet	-	Not looked at yet
+00628A00	effects	-	Sorted by what its functions say they do
+00628C60	not_sorted_yet	-	Not looked at yet
+00628E10	effects	-	Sorted by what its functions say they do
+00628E60	player	-	Sorted by what its functions say they do
+00650860	not_sorted_yet	-	Not looked at yet
+00651290	player	-	Sorted by what its functions say they do
+006516C0	not_sorted_yet	-	Not looked at yet
+00652700	player	-	Sorted by what its functions say they do
+006643E0	not_sorted_yet	-	Not looked at yet
+00666FE0	enemies	g_mutant	G-Mutant (type 29)
+0066B670	scripts	-	Sorted by what its functions say they do
+006709C0	keeping_players_in_step	-	Sorted by what its functions say they do
+006709F0	scripts	-	Sorted by what its functions say they do
+006731A0	player	-	Sorted by what its functions say they do
+006734C0	scripts	-	Sorted by what its functions say they do
+00673C30	not_sorted_yet	-	Not looked at yet
+00673D20	scripts	-	Sorted by what its functions say they do
+00673FC0	not_sorted_yet	-	Not looked at yet
+00674160	scripts	-	Sorted by what its functions say they do
+006743A0	player	-	Sorted by what its functions say they do
+00674C50	not_sorted_yet	-	Not looked at yet
+00675710	enemies	zombie	Zombie (type 1)
+006757D0	not_sorted_yet	-	Not looked at yet
+006757F0	player	-	Sorted by what its functions say they do
+00675870	enemies	zombie	Zombie (type 1)
+00675A60	not_sorted_yet	-	Not looked at yet
+00675B50	rooms	-	Sorted by what its functions say they do
+00675BE0	enemies	zombie	Zombie (type 1)
+00675C80	not_sorted_yet	-	Not looked at yet
+00675CC0	enemies	zombie	Zombie (type 1)
+00677C70	player	-	Sorted by what its functions say they do
+00677D00	enemies	zombie	Zombie (type 1)
+006783D0	not_sorted_yet	-	Not looked at yet
+006783F0	player	-	Sorted by what its functions say they do
+00678430	not_sorted_yet	-	Not looked at yet
+006784D0	enemies	zombie	Zombie (type 1)
+00678580	player	-	Sorted by what its functions say they do
+00678720	doors	-	Sorted by what its functions say they do
+00678820	enemies	zombie	Zombie (type 1)
+00678A10	player	-	Sorted by what its functions say they do
+00678B10	not_sorted_yet	-	Not looked at yet
+00678DD0	enemies	zombie	Zombie (type 1)
+00678E60	player	-	Sorted by what its functions say they do
+00679160	not_sorted_yet	-	Not looked at yet
+00679180	player	-	Sorted by what its functions say they do
+006791C0	enemies	zombie	Zombie (type 1)
+00679230	player	-	Sorted by what its functions say they do
+006793E0	not_sorted_yet	-	Not looked at yet
+00679440	enemies	-	Sorted by what its functions say they do
+006794E0	not_sorted_yet	-	Not looked at yet
+00679520	player	-	Sorted by what its functions say they do
+00679B60	enemies	zombie	Zombie (type 1)
+00688440	not_sorted_yet	-	Not looked at yet
+00688840	rooms	objects	Objects in the room, the grid they stand on, and pushing them
+0068C650	not_sorted_yet	-	Not looked at yet
+0068C820	rooms	lights	Room lighting and fog
+0068FCB0	effects	-	Sorted by what its functions say they do
+0068FF20	items	-	Sorted by what its functions say they do
+00690670	not_sorted_yet	-	Not looked at yet
+00690680	rooms	-	Sorted by what its functions say they do
+00692020	scripts	-	Sorted by what its functions say they do
+00692370	talk	speech	Choosing, saying and showing spoken lines
+00695750	enemies	placement	Placing the room's enemies, and running them every frame
+00697BA0	player	-	Sorted by what its functions say they do
+006985B0	enemies	caterpillar	Giant caterpillar (type 10)
+006A07D0	other_characters	-	Sorted by what its functions say they do
+006A0C10	enemies	queen_leech	Queen leech (type 19)
+006A39E0	player	-	Sorted by what its functions say they do
+006A3EF0	game_flow	-	Sorted by what its functions say they do
+006A3F90	player	-	Sorted by what its functions say they do
+006A3FA0	not_sorted_yet	-	Not looked at yet
+006A44A0	other_characters	commands	Command states of computer-run characters
+006A4EB0	enemies	rat	Rat (type 4)
+006A4F60	player	-	Sorted by what its functions say they do
+006A5440	sound	-	Sorted by what its functions say they do
+006A54C0	other_characters	command_steps	Steps of the commands of computer-run characters
+006A58C0	enemies	giant_bee	Giant bee (type 6)
+006AC260	sound	-	Sorted by what its functions say they do
+006ACB10	enemies	giant_spider	Giant spider (type 7)
+006B17E0	not_sorted_yet	-	Not looked at yet
+006B18D0	sound	-	Sorted by what its functions say they do
+006B1F60	rooms	-	Sorted by what its functions say they do
+006B2E80	not_sorted_yet	-	Not looked at yet
+006B3800	player	-	Sorted by what its functions say they do
+006B43B0	game_flow	-	Sorted by what its functions say they do
+006B49C0	menus	files_and_map	The file, map, message and inventory screens
+006CA520	game_flow	-	Sorted by what its functions say they do
+006CAA70	sound	-	Sorted by what its functions say they do
+006CABD0	enemies	severed_arms	Pair of severed arms (type 59)
+006CBE40	combat	hit_shapes	Hit shapes: overlaps and pushing apart
+006CE5B0	scripts	-	Sorted by what its functions say they do
+006E6310	effects	-	Sorted by what its functions say they do
+006E63C0	not_sorted_yet	-	Not looked at yet
+006E65C0	menus	-	Sorted by what its functions say they do
+006E6AA0	not_sorted_yet	-	Not looked at yet
+006E7130	effects	-	Sorted by what its functions say they do
+006E71D0	items	-	Sorted by what its functions say they do
+006E7250	effects	-	Sorted by what its functions say they do
+006E72F0	not_sorted_yet	-	Not looked at yet
+006E7510	effects	-	Sorted by what its functions say they do
+006E75A0	not_sorted_yet	-	Not looked at yet
+006E7BD0	player	-	Sorted by what its functions say they do
+006E7C90	enemies	common_update	Turning, timers and which machine runs an enemy online
+006F08A0	sound	-	Sorted by what its functions say they do
+006F0950	not_sorted_yet	-	Not looked at yet
+006F2010	player	-	Sorted by what its functions say they do
+006F2270	not_sorted_yet	-	Not looked at yet
+006F2810	sound	-	Sorted by what its functions say they do
+006F2B70	player	-	Sorted by what its functions say they do
+006F7A10	not_sorted_yet	-	Not looked at yet
+006F80B0	other_characters	scripted_jobs	Scripted jobs of computer-run characters
+006F9E30	not_sorted_yet	-	Not looked at yet
+006FA250	player	-	Sorted by what its functions say they do
+006FDD90	not_sorted_yet	-	Not looked at yet
+006FDE40	player	-	Sorted by what its functions say they do
+00709610	not_sorted_yet	-	Not looked at yet
+00709660	player	-	Sorted by what its functions say they do
+00709FE0	not_sorted_yet	-	Not looked at yet
+0070AD40	rooms	-	Sorted by what its functions say they do
+0070AE60	not_sorted_yet	-	Not looked at yet
+0070B4E0	player	-	Sorted by what its functions say they do
+00710EB0	not_sorted_yet	-	Not looked at yet
+00711470	menus	-	Sorted by what its functions say they do
+007119D0	not_sorted_yet	-	Not looked at yet
+00712D10	other_characters	-	Sorted by what its functions say they do
+007136C0	rooms	-	Sorted by what its functions say they do
+00713770	not_sorted_yet	-	Not looked at yet
+00713A40	sound	-	Sorted by what its functions say they do
+00713AC0	other_characters	-	Sorted by what its functions say they do
+00713EC0	not_sorted_yet	-	Not looked at yet
+00713FD0	enemies	-	Sorted by what its functions say they do
+00714160	other_characters	-	Sorted by what its functions say they do
+00714200	not_sorted_yet	-	Not looked at yet
+00714310	keeping_players_in_step	-	Sorted by what its functions say they do
+00714370	rooms	-	Sorted by what its functions say they do
+00714410	not_sorted_yet	-	Not looked at yet
+00714760	player	-	Sorted by what its functions say they do
+007147F0	not_sorted_yet	-	Not looked at yet
+00714B80	sound	-	Sorted by what its functions say they do
+007159C0	not_sorted_yet	-	Not looked at yet

@@ -1,0 +1,128 @@
+/* FILE 1 ONLY | online > lobby > web pages > input and focus > list_cursor_and_entries_f1.c */
+/* NETWK.BIN: the cursor of a list of choices, and the entries of the list. File 1's own; those that both games share
+   are in src/.
+
+   From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox
+   contributors; LICENSES/borrowed-mh1.txt): src/lobby/f/lb_z68.c. */
+#include "capcom/lobby_f.h"
+#include "web_pages.h"
+
+extern u8 *D_0023C08C;
+extern u8 *D_0023C050;
+void play_cursor_sound(void);
+
+typedef struct ListName {
+    char name[0xD];
+    char text[0xF7];
+} ListName;
+
+typedef struct ListState {
+    s32 state;
+    u8 _pad04[0x100];
+} ListState;
+
+extern ListName D_0068BA70[];
+extern ListState D_0068BB70[];
+extern u8 gParserCharClass[];
+
+/* Moves the cursor at D_0023C094[2] up or down from the pad or the keyboard, keeps it in 1..arg0 and calls
+   play_cursor_sound when it changed. */
+void List_MoveCursor(u8 arg0) {
+    u32 pad;
+    int key;
+    u8 *cur;
+    u8 flag;
+    u8 old;
+    u8 *base;
+
+    base = D_0023C08C;
+    pad = *(u16 *)(base + 0x4F8A4);
+    cur = D_0023C094 + 2;
+    old = *cur;
+
+    if ((pad & 4) || (pad & 1) || ((flag = base[0x4F8AA]) && base[0x4F8A9] >= 8 && base[0x4F8A9] <= 15) ||
+        (key = D_0023C050[0x65C]) == 0x50 || key == 0x52) {
+        (*cur)--;
+    } else if ((pad & 8) || (pad & 2) || (flag && base[0x4F8A9] > 0 && base[0x4F8A9] <= 7) || key == 0x4F ||
+               key == 0x51) {
+        (*cur)++;
+    }
+    cur = D_0023C094 + 2;
+    if (*cur <= 0) {
+        *cur = 1;
+    } else if (arg0 < *cur) {
+        *cur = arg0;
+    }
+    if (old != D_0023C094[2]) {
+        play_cursor_sound();
+    }
+}
+
+/* Reads a list entry's name and text from a comma-separated record, and sets the entry's state from the digit after them. */
+void parse_list_entry_fields(u8 n, u8 *src) {
+    int i;
+    ListName *e;
+    ListState *st;
+    ListName *out;
+    int j;
+    u8 c;
+
+    st = (ListState *)((u8 *)D_0068BB70 + n * 0x104);
+    st->state = 0;
+    i = 0;
+    e = (ListName *)((u8 *)D_0068BA70 + n * 0x104);
+    while (i < 0xC) {
+        c = src[i];
+        if (c == ',') {
+            break;
+        }
+        if (c == 0) {
+            return;
+        }
+        e->name[i] = c;
+        i++;
+    }
+    if (src[i] != ',') {
+        while (i < 0x100) {
+            c = src[i];
+            if (c == ',') {
+                break;
+            }
+            if (c == 0) {
+                return;
+            }
+            i++;
+        }
+    }
+    i++;
+    j = 0;
+    out = e; /* match: the two halves of a pair are stored through different copies of the pointer */
+    while (i < 0x100 && j < 0xF4) {
+        c = src[i];
+        if (gParserCharClass[c] & 1) {
+            out->text[j] = c;
+            e->text[j + 1] = src[i + 1];
+            i += 2;
+            j += 2;
+        } else if (c == 0) {
+            return;
+        } else if (c == ',') {
+            break;
+        } else {
+            e->text[j] = c;
+            i++;
+            j++;
+        }
+    }
+    i++;
+    c = src[i];
+    if (c == '0') {
+        st->state = 3;
+    } else if (c == '1') {
+        st->state = 1;
+    } else if (c == '2') {
+        st->state = 2;
+    } else {
+        st->state = 0;
+    }
+}

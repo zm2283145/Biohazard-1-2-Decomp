@@ -1,7 +1,7 @@
 # What's in the executables
 
-Facts about the Japanese discs, from `tools/survey.py` and splat (2026-10-11). Function counts are
-splat's first pass and will change as boundaries are refined.
+Facts about the Japanese discs, from `tools/survey.py` and splat (2026-10-11). Function counts here are
+from that first pass; current counts are in PROGRESS.md.
 
 ## Main executable + Metrowerks overlays
 
@@ -58,20 +58,42 @@ kernel-mode block (`mfc0`/`mtc0`, addresses 0x8007xxxx) ending at 0x1ed8a8 (F1),
 
 ## Source layout: one decomp for both games
 
-About half of File 2's code is File 1's code, so the C for it is written once and built for both games.
+About half of File 2's code is File 1's code, so the C for it is written once and built for both games. There is one tree,
+sorted by subject first; which game a file is for is in its name.
 
-| Folder | What's in it | Built for |
-|---|---|---|
-| `src/shared/<target>/` | Files with a function both games have (most of the C) | Both games |
-| `src/SLPM_654.28/<target>/` | Files only File 1 has | File 1 |
-| `src/SLPM_656.92/<target>/` | Files only File 2 has | File 2 |
+| Folder | What's in it |
+|---|---|
+| `src/game/` | Playing the game: enemies, characters, items, rooms |
+| `src/engine/` | Drawing, sound, files, memory, controllers, movies |
+| `src/menus/` | The screens a player sees: title, collection, character select, inventory, map and files, in game, results |
+| `src/online/` | Lobby, game session, connection, secure web, disc check |
+| `src/offline_mode/` | Playing offline |
+| `libraries/<company>/<library>/` | Other companies' code |
+
+| File name | Built for |
+|---|---|
+| `movie.c` | Both games (most of the C) |
+| `moth_f1.c` | File 1 |
+| `movie_f2.c` | File 2 |
+
+The files of the disc check installer have no ending, but only File 2 has that program, so they are File 2's.
+
+A folder says which program its files are built into: `SRC_PROGRAMS` and `LIBRARY_PROGRAMS` in `tools/folders.py` are the
+one list. Most of the engine is in the main executable, `src/game/` is `GAME.BIN`, the lobby is `NETWK.BIN`, and so on.
+Where one folder holds files of two programs, the list names the file: `game/partner_ai`, the partners' AI, is part of
+`SINGLE.BIN`. A library's files are built into its usual program; a copy built into another one is in a folder named
+`copy_in_` and the program (`copy_in_netdnas/` is the disc check's). `asm/`, `config/` and the build's targets keep the
+disc's names.
+
+The game code is sorted by `config/<ELF>/game.parts.tsv`, which gives every stretch of `GAME.BIN` a category and a part.
+[src/README.md](../src/README.md) is the way in.
 
 - **One name in both games.** A function or variable both games have carries the same name in both games' asm: its
   real name where one is known (`config/<ELF>/symbol_addrs.txt`, each under a `// src:` line saying where the name
   comes from), otherwise `func_<File 1 address>` / `D_<File 1 address>`, in File 2 too. File 2's lists of those names,
   `config/SLPM_656.92/*shared.symbol_addrs.txt`, are generated from the two games' asm. File 2's own symbols keep
   their File 2 addresses (`func_00543040`), with the prefix `f2_` when File 1 uses the same name for something else.
-- **What each game links from `src/shared/`:** every function whose name is in that game's asm, less those in
+- **What each game links:** of the files for both games, every function whose name is in that game's asm, less those in
   `config/<ELF>/<target>.shared_skip.txt` (each with the reason it doesn't match there yet). A file can hold
   functions only one game has; the other game leaves them out.
 - **Where File 2 differs** (its structs are often bigger), the shared headers and C use `#ifdef VERSION_F2`.

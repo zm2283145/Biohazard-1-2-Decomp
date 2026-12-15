@@ -16,7 +16,7 @@ for tool in as ld objcopy; do
     command -v "${CROSS:-mips-linux-gnu-}$tool" || { echo "Install binutils-mips-linux-gnu"; exit 1; }
 done
 test -e /lib/ld-linux.so.2 || { echo "Install the i386 runtime for ee-gcc (libc6-i386 on Ubuntu)"; exit 1; }
-cp -r "$src"/{src,include,config,configure.py,requirements.txt} .
+cp -r "$src"/{src,libraries,include,config,configure.py,requirements.txt} .
 mkdir orig
 cp -r "$src"/orig/{SLPM_654.28,SLPM_656.92} orig/
 mkdir tools

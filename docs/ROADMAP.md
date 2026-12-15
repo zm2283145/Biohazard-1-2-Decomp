@@ -8,7 +8,11 @@ players, and supports the English fan translation.
 Why Japanese: Obsrv only emulates the Japanese online service (KDDI + DNAS). Nobody captured the US/EU
 service (SNAP), so US/EU builds cannot reach Obsrv. See [NETWORK.md](NETWORK.md).
 
-Each phase ends with a check that a machine can run. "Done" means the check passes.
+Each phase ends with a check that a machine can run. "Done" means the check passes. The dated notes under a phase are
+its history, not the current state: for that, see PROGRESS.md.
+
+The project does not stop when every function matches. After that come names and descriptions for the code, a PC game
+built from it, and the other releases of both games (Phase 8).
 
 ## Phase 0: Project setup ✅
 
@@ -132,7 +136,7 @@ Steps:
    room files compared per version), and names carried over from the community's US-version projects (trackers,
    cheats, Recompiled) through the version maps.
 2. **Each version as a byte-identical target**, sharing C with the Japanese games the way File 1 and File 2 share
-   `src/shared/` (`VERSION_` macros for what differs). Order: USA v2.00 and File 2 USA, then Europe, then the rest.
+   `src/` (`VERSION_` macros for what differs). Order: USA v2.00 and File 2 USA, then Europe, then the rest.
 3. **Decompile the version-only functions**, starting from the Japanese C they vary.
 4. **One PC build plays any version's disc**, with that version's text, sound and languages (all five European
    languages included).

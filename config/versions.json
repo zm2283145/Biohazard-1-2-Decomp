@@ -27,7 +27,7 @@
     "serial": "SLPM-65692",
     "title": "Biohazard Outbreak File 2 (Japan)",
     "system_cnf_ver": "1.03",
-    "compiler": {"cc": "mwcps2-3.0b52-030722", "flags": "-O3 -str readonly", "note": "tested 2026-12-01: File 1's matching C on 134 File 2 twins (tools in the hab3x workspace: f2_from_f1.py) matches 71 with 3.0b38, b50 and b52 alike and only 19-26 with every 3.0.1 build (b74-b103), so File 2 is the 3.0 line like File 1; the others differ in struct offsets (File 2's structs are larger), not the compiler"},
+    "compiler": {"cc": "mwcps2-3.0b52-030722", "flags": "-O3 -str readonly", "note": "tested 2026-12-01: File 1's matching C on 134 File 2 twins (compared by a script that is not part of this repository) matches 71 with 3.0b38, b50 and b52 alike and only 19-26 with every 3.0.1 build (b74-b103), so File 2 is the 3.0 line like File 1; the others differ in struct offsets (File 2's structs are larger), not the compiler"},
     "overlays": {
       "submain": "BIN/0.DAT",
       "demo": "BIN/1.DAT",

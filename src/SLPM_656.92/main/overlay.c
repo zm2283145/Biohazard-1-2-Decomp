@@ -1,8 +1,0 @@
-/* File 2's own functions (no File 1 twin) that compile from the C of File 1 functions in src/shared/main/overlay.c,
-   renamed and pointed at File 2's own callees and data. The declarations and notes below are that file's. */
-#include "cri.h"
-#include "sce.h"
-#include "ps2mem.h"
-extern u8 D_0030665A[];     /* (Options) overlay to come back to */
-
-void load_overlay(u32 ovl);

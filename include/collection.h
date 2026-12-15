@@ -6,7 +6,7 @@
 /* DEMO.BIN, File 2 only: the Collection menu's work block (D_0024B074) and the point shop's screen's
    (D_0024B078). */
 
-struct DrawObjFull;
+struct Character;
 
 /* File 2's menu items: 0xE bytes (File 1's 0xC with a word after the flip), drawn by func_0054BDB0 and
    func_0054C050. */
@@ -98,7 +98,7 @@ typedef struct {
     f32 unk98;              /* 0x0098 */
     s32 unk9C;              /* 0x009C */
     s32 unkA0;              /* 0x00A0 */
-    u8 unkA4[4];
+    u32 tint;               /* 0x00A4: the picture's colour while it fades */
     u8 unkA8;               /* 0x00A8 */
     u8 unkA9[3];
     u8 unkAC[8];            /* 0x00AC: the entry's four bytes per item */
@@ -131,7 +131,7 @@ typedef struct {
     u8 unkEC[0x16C - 0xEC];
     u8 unk16C[0x20B4 - 0x16C];  /* 0x016C: the models' motion memory */
     ModelSlot *slots;       /* 0x20B4: eight of them */
-    struct DrawObjFull *objs;   /* 0x20B8: eight characters */
+    struct Character *objs;   /* 0x20B8: eight characters */
     s32 unk20BC;            /* 0x20BC: the draw pass */
     s32 unk20C0;            /* 0x20C0 */
     s32 unk20C4;            /* 0x20C4: a draw buffer */
@@ -201,7 +201,7 @@ typedef struct {
     s16 rows[0x92];         /* 0x004: their D_00567F00 entries */
 } ShopGroup;                /* 0x128 */
 
-/* An unlocked item listed (func_0054E2C0). */
+/* An unlocked item listed (RoomScreen_DrawCaption). */
 typedef struct {
     s16 id;
     s16 unk2;               /* its picked setting */

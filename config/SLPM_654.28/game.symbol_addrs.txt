@@ -2,7 +2,7 @@
 
 // functions reached only through tables of function pointers, right after a tail call
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1 0x001009B0
 str_play_vol = 0x00574D20; // type:func
 // src: MH1 0x00100A20
@@ -3006,7 +3006,7 @@ remove_actor_inventory_reference_and_detach_selected_instances_candidate = 0x005
 // src: COMMUNITY unverified community label (high)
 count_category_special_bank_capacity_for_active_resource_content_candidate = 0x005C1CD0; // type:func
 // src: COMMUNITY unverified community label (high)
-route_selected_resource_pickup_or_replacement_through_capacity_and_transfer_helpers_candidate = 0x005C1E20; // type:func
+Item_TakeConfirmed = 0x005C1E20; // type:func guess
 // src: COMMUNITY unverified community label (high)
 build_selected_resource_eight_byte = 0x005C2250; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -3125,47 +3125,47 @@ condition_compare_unbounded_byte_bank = 0x005C9270; // type:func guess
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (confirmed)
-update_actor_5fa_primary_one_target_metric_and_secondary_dispatch_candidate = 0x005C97D0; // type:func
+Moth_Move = 0x005C97D0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
-dispatch_actor_5fa_primary_three_and_run_embedded_directional_recoil_handler_candidate = 0x005CABC0; // type:func
+Moth_Hurt = 0x005CABC0; // type:func guess
 // src: COMMUNITY unverified community label (high)
-sequence_actor_5fa_primary_three_motion_a_c_vertical_recoil_and_recovery_candidate = 0x005CAE00; // type:func
+Moth_KnockedOffWall = 0x005CAE00; // type:func guess
 // src: COMMUNITY unverified community label (high)
-sequence_actor_5fa_primary_three_motion_b_c_faster_vertical_recoil_candidate = 0x005CB000; // type:func
+Moth_KnockedOffWallFast = 0x005CB000; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-sequence_actor_5fa_directional_reaction_motion_then_terminal_or_primary_one_return_candidate_005CB200 = 0x005CB200; // type:func
+Moth_HurtInAir = 0x005CB200; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-sequence_actor_5fa_directional_reaction_motion_then_terminal_or_primary_one_return_candidate_005CB2D0 = 0x005CB2D0; // type:func
+Moth_HurtInAir2 = 0x005CB2D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-sequence_actor_5fa_directional_reaction_motion_then_terminal_or_primary_one_return_candidate_005CB3A0 = 0x005CB3A0; // type:func
+Moth_HurtInAir3 = 0x005CB3A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-save_actor_5fa_state_then_select_primary_one_secondary_from_previous_zero_candidate = 0x005CBEC0; // type:func
+Moth_ChangeAction = 0x005CBEC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-tail_select_actor_5fa_primary_one_from_saved_secondary_candidate = 0x005CBF30; // type:func
+Moth_FinishIdle = 0x005CBF30; // type:func guess
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (confirmed)
-save_actor_5fa_state_install_explicit_primary_secondary_and_reset_timing_candidate = 0x005CC140; // type:func
+Moth_SetAction = 0x005CC140; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-variant_e_transition_field_reads_without_state_mutation_candidate_005CC190 = 0x005CC190; // type:func
+Moth_Unused = 0x005CC190; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-reset_actor_5fa_state_counters_and_seed_primary_one_wait_candidate = 0x005CC1C0; // type:func
+Moth_StartTimers = 0x005CC1C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-select_actor_5fa_primary_three_reaction_from_140_and_ba3_candidate = 0x005CC520; // type:func
+Moth_ChooseHurtStep = 0x005CC520; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-select_actor_5fa_primary_three_terminal_reaction_six_or_seven_candidate = 0x005CC5C0; // type:func
+Moth_ChooseDeathStep = 0x005CC5C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-request_actor_5fa_motion_if_different_with_primary_dependent_blend_candidate = 0x005CC610; // type:func
+Moth_SetMotion = 0x005CC610; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-request_actor_motion_without_blend_or_advance_when_already_current_candidate_005CC6A0 = 0x005CC6A0; // type:func
+Moth_KeepMotion = 0x005CC6A0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (high)
-resolve_actor_motion_crossing_three_fixed_quads_in_scene_twenty_three_eighteen_candidate = 0x005CCA50; // type:func
+Moth_StayOutsideWalls = 0x005CCA50; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_actor_5fa_state_dependent_effect_timer_and_emit_model_channel_candidate = 0x005CCD60; // type:func
+Moth_TickEffect = 0x005CCD60; // type:func guess
 // src: COMMUNITY unverified community label (high)
 lookup_direct_or_recursive_route_neighbor_and_edge_candidate = 0x005CCE40; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -4331,7 +4331,7 @@ build_rotated_actor_displacement_candidate_0062CA30 = 0x0062CA30; // type:func
 enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate = 0x0062CC50; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (probable)
-select_first_sorted_target_with_height_yaw_and_cached_admission_candidate = 0x0062D3B0; // type:func
+Char_FindAimTarget = 0x0062D3B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 refresh_actor_b9b_class_from_flags_and_percentage_candidate = 0x0062E0F0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -4572,29 +4572,29 @@ actor_action_one_state3a_contact_bounded_root_compensation_candidate = 0x0064615
 // src: COMMUNITY unverified community label (probable)
 actor_action_two_secondary_resource_animation_candidate = 0x00646570; // type:func
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state1_directional_resource_pose_candidate = 0x00646AE0; // type:func
+Char_StepAim = 0x00646AE0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_states3_0e_event_driven_resource_motion_candidate = 0x006474A0; // type:func
+Char_StepStyleShot = 0x006474A0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state4_resource_motion = 0x00647C10; // type:func guess
+Char_StepUseItem = 0x00647C10; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state5_turn_negative = 0x00647EB0; // type:func guess
+Char_StepAimTurnNeg = 0x00647EB0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state6_turn_positive = 0x006480C0; // type:func guess
+Char_StepAimTurnPos = 0x006480C0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state7_resource_return_motion_and_secondary_track_candidate = 0x006482D0; // type:func
+Char_StepShotEnd = 0x006482D0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state8_directional_resource_return_candidate = 0x00648630; // type:func
+Char_StepAimMotion = 0x00648630; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state9_directional_pose_transition_candidate = 0x006488C0; // type:func
+Char_StepAimBlend = 0x006488C0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state0a_turn_toward_selected_target_candidate = 0x00648B00; // type:func
+Char_StepAimAtTarget = 0x00648B00; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state0b_directional_followup_sequence_candidate = 0x00648FE0; // type:func
+Char_StepShotFollowUp = 0x00648FE0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state0c_two_step_resource_operation_candidate = 0x006493D0; // type:func
+Char_StepBurstFire = 0x006493D0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_action_two_state0d_directional_multi_followup_candidate = 0x00649730; // type:func
+Char_StepMultiShot = 0x00649730; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 actor_action_two_states0f_10_event_followup_descriptor_candidate = 0x00649C90; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -6792,7 +6792,7 @@ func_0059DA00 = 0x0059DA00; // type:func
 func_0059DC50 = 0x0059DC50; // type:func
 func_005B2FE0 = 0x005B2FE0; // type:func
 init_room_gated_effect_matrix = 0x005B9130; // type:func guess
-func_005CAC10 = 0x005CAC10; // type:func
+Moth_HurtOnWall = 0x005CAC10; // type:func guess
 func_00626CF0 = 0x00626CF0; // type:func
 func_00627B10 = 0x00627B10; // type:func
 func_00542D20 = 0x00542D20; // type:func
@@ -6903,7 +6903,7 @@ func_005426D0 = 0x005426D0; // type:func
 func_00547A70 = 0x00547A70; // type:func
 func_005717F0 = 0x005717F0; // type:func
 func_0059E5A0 = 0x0059E5A0; // type:func
-func_005CBE80 = 0x005CBE80; // type:func
+Moth_Hide = 0x005CBE80; // type:func guess
 func_005E1AC0 = 0x005E1AC0; // type:func
 func_00664D90 = 0x00664D90; // type:func
 func_006657C0 = 0x006657C0; // type:func
@@ -6938,7 +6938,7 @@ tick_motion_chain = 0x005B3090; // type:func guess
 choose_variant_e_action = 0x005B4030; // type:func guess
 set_variant_e_flags = 0x005B46E0; // type:func guess
 apply_root_translation = 0x005B47F0; // type:func guess
-tick_lateral_turn = 0x005C99C0; // type:func guess
+Moth_LeaveWall = 0x005C99C0; // type:func guess
 tick_position_sounds = 0x005D3EA0; // type:func guess
 tick_get_up = 0x005D6F30; // type:func guess
 tick_shrink_timer = 0x005DCDA0; // type:func guess
@@ -7082,13 +7082,13 @@ mark_player_has_item = 0x005C0CF0; // type:func guess
 configure_scene_actor = 0x005C0720; // type:func guess
 remap_item_content = 0x005C5D10; // type:func guess
 report_item_transfer = 0x005C5E20; // type:func guess
-update_actor_5fa = 0x005C9360; // type:func guess
-initialize_actor_5fa = 0x005C9560; // type:func guess
-tick_idle_5fa = 0x005C9830; // type:func guess
-select_next_action_5fa = 0x005CBF40; // type:func guess
-choose_reaction_motion = 0x005CC6F0; // type:func guess
-choose_side_step = 0x005CC7E0; // type:func guess
-probe_along_yaw_offset_solid = 0x005CC930; // type:func guess
+Moth_Update = 0x005C9360; // type:func guess
+Moth_Init = 0x005C9560; // type:func guess
+Moth_Idle = 0x005C9830; // type:func guess
+Moth_ChooseAction = 0x005CBF40; // type:func guess
+Moth_HurtMotion = 0x005CC6F0; // type:func guess
+Moth_SideStep = 0x005CC7E0; // type:func guess
+Moth_ProbeWall = 0x005CC930; // type:func guess
 run_room_transition_step = 0x005CE080; // type:func guess
 repeat_npc_sound = 0x005D36F0; // type:func guess
 emit_random_sound_below_height = 0x005D3810; // type:func guess
@@ -7166,7 +7166,7 @@ initialize_custom_actor = 0x00637D30; // type:func guess
 publish_terminal_state = 0x006382B0; // type:func guess
 advance_item_use_phase_a = 0x00642420; // type:func guess
 tick_motion_08_short = 0x00628770; // type:func guess
-tick_glide_to_target = 0x005CA710; // type:func guess
+Moth_Glide = 0x005CA710; // type:func guess
 tick_hit_reaction_start = 0x005EC8B0; // type:func guess
 tick_offset_start = 0x005DCA80; // type:func guess
 get_oriented_heading = 0x005F36F0; // type:func guess
@@ -7178,7 +7178,7 @@ tick_idle_wander = 0x005ED5F0; // type:func guess
 tick_scaled_drop = 0x005ECA30; // type:func guess
 accumulate_aligned_root_translation = 0x00629920; // type:func guess
 tick_height_drop = 0x005EF880; // type:func guess
-tick_sink_and_turn_5fa = 0x005CBC80; // type:func guess
+Moth_DieOnWall = 0x005CBC80; // type:func guess
 update_aligned_actor = 0x00623D20; // type:func guess
 select_variant_for_step = 0x00629130; // type:func guess
 tick_surface_leap = 0x005EE5B0; // type:func guess
@@ -7196,3 +7196,7 @@ Scr_SetFlagByZone = 0x0065F3C0; // type:func guess
 Scr_IfPlayerTest = 0x00661930; // type:func guess
 Scr_SetFlagWhenInZone = 0x00661C30; // type:func guess
 load_loading_message = 0x006ABA70; // type:func guess
+count_nonempty_peer_roster_slots = 0x008219A0; // type:func
+Char_StepFire = 0x00647010; // type:func guess
+Moth_Attack = 0x005CA890; // type:func guess
+Moth_Gone = 0x005CBE60; // type:func guess

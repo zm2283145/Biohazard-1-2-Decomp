@@ -3,7 +3,7 @@
 
     python configure.py f1 f2          # both games (or: all)
     python configure.py f2 --compilers # also fetch the candidate compilers + wibo
-    python configure.py --tools-only   # compilers only (CI, no game files)
+    python configure.py --compilers    # compilers only, no game files needed (same as --tools-only)
 
 For each game (each step is skipped once done):
   1. Find the executable and its Metrowerks overlays (f1: PROG/*.BIN,
@@ -23,6 +23,7 @@ the games is ever committed; tools/firewall.py enforces that in CI.
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -33,7 +34,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 COMPILERS_URL = "https://github.com/decompme/compilers/releases/download/compilers/{}.{}"
-WIBO_URL = "https://github.com/decompals/wibo/releases/download/1.2.0/wibo-i686"
+WIBO_URL = ("https://github.com/decompals/wibo/releases/download/1.2.0/wibo-"
+            + ("macos" if sys.platform == "darwin" else "i686"))
 
 
 def step(msg):
@@ -87,24 +89,24 @@ def fetch(url, dest):
 def get_compilers(ids):
     cdir = ROOT / "tools/compilers"
     cdir.mkdir(parents=True, exist_ok=True)
+    missing = []
     for cc in ids:
-        gcc = cc.startswith("ee-gcc")
-        driver = "bin/ee-gcc" if gcc else "mwccps2.exe"
-        if (cdir / cc / driver).is_file():
-            continue
-        # ee-gcc2.9-991111.tar.gz contains the Windows build. Linux needs the xz archive.
-        if gcc and (cdir / cc / "bin/ee-gcc.exe").exists():
-            # The Windows specs file would override the Linux driver's built-in settings.
-            (cdir / cc).rename(cdir / f"{cc}.windows")
-        for ext in (("tar.xz",) if gcc else ("tar.gz", "tar.xz")):
+        linux_gcc = cc.startswith("ee-gcc")
+        if (cdir / cc).is_dir():
+            if not linux_gcc or (cdir / cc / "bin/ee-gcc").exists():
+                continue
+            shutil.rmtree(cdir / cc)   # the Windows build, which an earlier version of this script fetched
+        # ee-gcc2.9-991111 is published twice: the .tar.gz is its Windows build, the .tar.xz the Linux one we run
+        for ext in ("tar.xz", "tar.gz") if linux_gcc else ("tar.gz", "tar.xz"):
             arc = cdir / f"{cc}.{ext}"
             try:
                 fetch(COMPILERS_URL.format(cc, ext), arc)
                 break
-            except Exception:
+            except Exception as e:
                 arc.unlink(missing_ok=True)
+                why = e
         else:
-            print(f"    (no download for {cc}; skipped)")
+            missing.append(f"    {cc}: {why}")
             continue
         with tarfile.open(arc) as t:
             t.extractall(cdir / cc, filter="data")
@@ -113,6 +115,9 @@ def get_compilers(ids):
     if not wibo.exists():
         fetch(WIBO_URL, wibo)
         wibo.chmod(0o755)
+    if missing:
+        sys.exit("these compilers could not be downloaded, so the build will not work yet:\n" + "\n".join(missing))
+    print(f"==> compilers ready: {len(ids)} in {cdir.relative_to(ROOT)}")
 
 
 def configure(key, ver):
@@ -127,14 +132,22 @@ def configure(key, ver):
         subprocess.run([sys.executable, "-I", "tools/survey.py", str(d / elfname), "--write", key],
                        cwd=ROOT, check=True)
     for target in ["main", *ver.get("overlays", {})]:
-        if not (ROOT / "asm" / elfname / target).exists():
+        out = ROOT / "asm" / elfname / target
+        if is_stale(out, cdir):
             step(f"[{key}] disassembling {target} with splat")
             r = subprocess.run([sys.executable, "-m", "splat", "split", f"config/{elfname}/{target}.yaml"],
                                cwd=ROOT, capture_output=True, text=True)
             if r.returncode:
                 sys.stderr.write(r.stdout[-3000:] + r.stderr[-3000:])
                 sys.exit(f"splat failed on {target}")
+            os.utime(out)
     step(f"[{key}] ready:  python -I tools/build.py {key}")
+
+
+def is_stale(out, cdir):
+    """Whether a part must be disassembled (again): it never was, or a symbol list or splat config changed since."""
+    return not out.exists() or any(f.stat().st_mtime > out.stat().st_mtime
+                                   for f in cdir.iterdir() if f.name.endswith(("symbol_addrs.txt", ".yaml")))
 
 
 def target_of(ver, path):
@@ -205,7 +218,7 @@ def main():
     if a.compilers or a.tools_only:
         cands = json.loads((ROOT / "tools/compilers.json").read_text())
         get_compilers(sorted({c for v in cands["candidates"].values() for c in v}))
-    if a.tools_only:
+    if a.tools_only or (a.compilers and not a.versions):
         return
     keys = list(versions) if (not a.versions or "all" in a.versions) else a.versions
     for k in keys:

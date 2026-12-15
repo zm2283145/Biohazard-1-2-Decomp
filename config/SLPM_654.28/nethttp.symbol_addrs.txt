@@ -1,6 +1,6 @@
 // symbols that live in the nethttp overlay
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1 0x0053E9B0
 sceHTTPCreate = 0x006C0498; // type:func
 // src: MH1 0x00541570
@@ -3502,3 +3502,5 @@ interrupt_to_c4_on_roster_c3_phase_two_else_consume_twenty_metric_units = 0x0055
 clear_browser_base_url_scratch_buffer = 0x00575190; // type:func
 // called here, defined in netwk
 euc_string_to_sjis_in_place = 0x00575FC0; // type:func guess
+// src: BEHAVIOUR the netwk function this program calls (netwk.symbol_addrs.txt)
+Browser_InitHeap = 0x00574AF0; // type:func

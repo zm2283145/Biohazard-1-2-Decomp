@@ -1,6 +1,6 @@
 // symbols that live in the single overlay
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1 0x0022D740
 set_other_data = 0x00820E70; // type:func
 // src: MH1 0x0022D810
@@ -729,3 +729,4 @@ draw_single_sprites_one_picture = 0x00838490; // type:func guess
 find_single_picture_index = 0x008386B0; // type:func guess
 get_single_cursor_frame = 0x00838710; // type:func guess
 run_results_screen = 0x00837040; // type:func guess
+Player_RoomStartOwn = 0x006391E0; // type:func

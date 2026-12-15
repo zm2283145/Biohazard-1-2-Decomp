@@ -1,0 +1,157 @@
+# The parts of this program in the game's order. A part runs to the start of the next. tools/map.py and tools/where.py read it.
+# Enemies: the game's own tables D_006D7040 and D_006D7110, up to the last function their code leads to.
+# Parts without a file name (-) were sorted by the names and comments of their functions: a first estimate.
+# first address	folder	file	what it is
+00540040	game_flow	flags_and_messages	Event flags, and asking for a line of text
+00540F40	game_flow	-	Sorted by what its functions say they do
+00541010	keeping_players_in_step	-	Sorted by what its functions say they do
+00541080	player	-	Sorted by what its functions say they do
+005419D0	not_sorted_yet	-	Not looked at yet
+00556AE0	effects	-	Sorted by what its functions say they do
+00556E40	enemies	cocoon	Moth cocoon holding a victim (type 38)
+005573E0	player	-	Sorted by what its functions say they do
+0055E400	not_sorted_yet	-	Not looked at yet
+0055EAB0	enemies	rusted_rods	Cluster of rusted steel rods (type 56)
+0055F470	enemies	-	Sorted by what its functions say they do
+0055F500	player	-	Sorted by what its functions say they do
+0055F560	not_sorted_yet	-	Not looked at yet
+0055F580	effects	-	Sorted by what its functions say they do
+0055FB60	not_sorted_yet	-	Not looked at yet
+0055FBF0	effects	-	Sorted by what its functions say they do
+00560880	items	-	Sorted by what its functions say they do
+00560AF0	player	-	Sorted by what its functions say they do
+00560B60	items	room_items	Items lying in the room: setting them up, placing and drawing them
+00563260	player	struggle	Breaking free of a grab (button mashing)
+005654D0	player	motion_events	Sounds, attacks and effects that go with each character motion
+005707C0	not_sorted_yet	-	Not looked at yet
+00575130	enemies	type_52	Enemy type 52, not identified
+00575180	not_sorted_yet	-	Not looked at yet
+00578B30	enemies	common	What enemies share: distances, picking a target, getting up again
+00579CB0	enemies	gamma_hunter	Gamma hunter (type 23)
+0057ED50	game_flow	-	Sorted by what its functions say they do
+0057EE30	sound	-	Sorted by what its functions say they do
+0057EFA0	enemies	regis_licker	Regis Licker (type 20)
+005810A0	items	-	Sorted by what its functions say they do
+00581230	items	inventory	Carried items: picking up, swapping, using up, sending to other players
+00586440	not_sorted_yet	-	Not looked at yet
+005961F0	player	hurt	Falling, getting up, being shoved and dying
+0059B090	enemies	leechman	Leechman (type 27)
+005A04C0	not_sorted_yet	-	Not looked at yet
+005A0570	enemies	leechman	Leechman (type 27)
+005A0640	player	-	Sorted by what its functions say they do
+005A0700	not_sorted_yet	-	Not looked at yet
+005A0720	rooms	-	Sorted by what its functions say they do
+005A1550	player	-	Sorted by what its functions say they do
+005A1BC0	enemies	caterpillar	Giant caterpillar (type 10)
+005A3A70	not_sorted_yet	-	Not looked at yet
+005AFDF0	rooms	-	Sorted by what its functions say they do
+005AFE80	enemies	crow	Crow (type 5)
+005B4B90	game_flow	-	Sorted by what its functions say they do
+005B4C60	enemies	tentacle_tip	Severed tentacle tip (type 55)
+005B8ED0	game_flow	-	Sorted by what its functions say they do
+005B8FB0	effects	-	Sorted by what its functions say they do
+005BA2B0	game_flow	game_setup	Starting a game, loading and releasing models, messages
+005C0E20	not_sorted_yet	-	Not looked at yet
+005C1060	player	-	Sorted by what its functions say they do
+005C1150	items	item_actions	Giving, taking and swapping items between characters and the room
+005C6170	player	-	Sorted by what its functions say they do
+005C6480	talk	conditions	Conditions that decide which line or event is allowed
+005C9360	enemies	moth	Giant moth (type 9)
+005CCE40	rooms	-	Sorted by what its functions say they do
+005CD130	enemies	zombie	Zombie (type 1)
+005CD580	game_flow	room_change	Changing rooms, and the results screen
+005D3160	not_sorted_yet	-	Not looked at yet
+005D3170	menus	-	Sorted by what its functions say they do
+005D31A0	sound	-	Sorted by what its functions say they do
+005D4430	enemies	dog	Cerberus, the zombie dog (type 2)
+005DA2E0	player	-	Sorted by what its functions say they do
+005DA3A0	not_sorted_yet	-	Not looked at yet
+005DA3C0	sound	-	Sorted by what its functions say they do
+005DAAE0	enemies	type_30	Enemy type 30, not identified
+005DE250	enemies	g_mutant	G-Mutant (type 29)
+005DE350	player	-	Sorted by what its functions say they do
+005DE410	not_sorted_yet	-	Not looked at yet
+005DE430	enemies	alpha_hunter	Alpha hunter, MA-124 (type 22)
+005E4800	not_sorted_yet	-	Not looked at yet
+005E4850	sound	-	Sorted by what its functions say they do
+005E4E00	rooms	-	Sorted by what its functions say they do
+005E5340	rooms	collision	Floor heights, walls and triangles of the room
+005E8600	not_sorted_yet	-	Not looked at yet
+005E8620	player	-	Sorted by what its functions say they do
+005EAF10	enemies	licker	Licker (type 0)
+005F37D0	not_sorted_yet	-	Not looked at yet
+005F3840	keeping_players_in_step	-	Sorted by what its functions say they do
+005F3950	sound	-	Sorted by what its functions say they do
+005F3B60	player	commands	Starting, refusing and cancelling a character's actions
+005F6FA0	player	push_and_scripted	Pushing objects, holding and releasing others, scripted walking
+00601A10	sound	-	Sorted by what its functions say they do
+00601D10	enemies	typewriter	Save typewriter (type 61)
+00601ED0	enemies	default_enemy	Fallback for every type without its own code
+00601F60	rooms	-	Sorted by what its functions say they do
+00602F10	enemies	targeting	Angles, distances and choosing who to attack
+006057B0	enemies	common_update	Turning, timers and which machine runs an enemy online
+006196E0	player	-	Sorted by what its functions say they do
+00619760	rooms	-	Sorted by what its functions say they do
+006197E0	player	-	Sorted by what its functions say they do
+00619830	not_sorted_yet	-	Not looked at yet
+00619880	player	-	Sorted by what its functions say they do
+006198F0	player	movement	Standing, walking, running, turning and aiming from the controls
+0061EF30	keeping_players_in_step	-	Sorted by what its functions say they do
+0061F060	not_sorted_yet	-	Not looked at yet
+0061F210	sound	-	Sorted by what its functions say they do
+006200C0	effects	pool	Creating, linking and updating effects
+006215A0	effects	-	Sorted by what its functions say they do
+00623D20	enemies	scissortail	Scissortail (type 36)
+0062DAE0	player	-	Sorted by what its functions say they do
+00655B10	enemies	g_mutant	G-Mutant (type 29)
+0065A2B0	scripts	-	Sorted by what its functions say they do
+00662EB0	enemies	crowd	Flat zombies that fill out crowds (type 17)
+006632D0	enemies	low_detail_zombie	Low-detail zombie (type 37)
+00663350	not_sorted_yet	-	Not looked at yet
+00663760	enemies	low_detail_zombie	Low-detail zombie (type 37)
+00664290	enemies	zombie	Zombie (type 1)
+0067A960	not_sorted_yet	-	Not looked at yet
+0067ACB0	rooms	objects	Objects in the room, the grid they stand on, and pushing them
+0067ED70	rooms	lights	Room lighting and fog
+00682090	items	-	Sorted by what its functions say they do
+00682800	not_sorted_yet	-	Not looked at yet
+00682810	rooms	-	Sorted by what its functions say they do
+006844F0	talk	speech	Choosing, saying and showing spoken lines
+00687DC0	enemies	placement	Placing the room's enemies, and running them every frame
+00689E50	other_characters	scripted_jobs	Scripted jobs of computer-run characters
+0068B630	player	-	Sorted by what its functions say they do
+0068C2A0	enemies	queen_leech	Queen leech (type 19)
+0068F0D0	player	-	Sorted by what its functions say they do
+0068F5E0	game_flow	-	Sorted by what its functions say they do
+0068FB70	other_characters	commands	Command states of computer-run characters
+00690D40	sound	-	Sorted by what its functions say they do
+00691A70	enemies	rat	Rat (type 4)
+00691B20	player	-	Sorted by what its functions say they do
+00692000	sound	-	Sorted by what its functions say they do
+00692080	other_characters	command_steps	Steps of the commands of computer-run characters
+00693170	enemies	giant_bee	Giant bee (type 6)
+006999A0	sound	-	Sorted by what its functions say they do
+0069A200	enemies	neptune_shark	Mutant shark Neptune (type 26)
+0069BDC0	sound	-	Sorted by what its functions say they do
+0069C3F0	player	-	Sorted by what its functions say they do
+0069CA50	enemies	giant_spider	Giant spider (type 7)
+006A1660	not_sorted_yet	-	Not looked at yet
+006A16D0	player	-	Sorted by what its functions say they do
+006A1790	not_sorted_yet	-	Not looked at yet
+006A17B0	sound	-	Sorted by what its functions say they do
+006A1E40	rooms	-	Sorted by what its functions say they do
+006A3B60	player	-	Sorted by what its functions say they do
+006A4700	game_flow	-	Sorted by what its functions say they do
+006A4D10	menus	screens	Menu screens: files, item messages, map; also music loading
+006A4EF0	enemies	type_58	Enemy type 58, not identified
+006A5A00	menus	files_and_map	The file, map, message and inventory screens
+006BA8D0	game_flow	-	Sorted by what its functions say they do
+006BAC70	sound	-	Sorted by what its functions say they do
+006BADD0	enemies	severed_arms	Pair of severed arms (type 59)
+006BC030	combat	hit_shapes	Hit shapes: overlaps and pushing apart
+006BE760	enemies	thanatos	Thanatos Tyrant (type 43)
+006C5480	player	-	Sorted by what its functions say they do
+006C5950	not_sorted_yet	-	Not looked at yet
+006CC7C0	enemies	type_60	Enemy type 60, not identified
+006CCD20	scripts	-	Sorted by what its functions say they do
+006D4A80	player	-	Sorted by what its functions say they do

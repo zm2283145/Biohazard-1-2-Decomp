@@ -1,6 +1,6 @@
 // symbols that live in the netaq overlay
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1 0x0022D740
 set_other_data = 0x00820560; // type:func
 // src: MH1 0x0022D810
@@ -85,7 +85,7 @@ claim_room_grid_object_secondary_direction_when_input_gate_allows_candidate = 0x
 // called here, defined in game
 clear_room_grid_object_secondary = 0x0067E290; // type:func guess
 // called here, defined in netwk
-lookup_obfuscated_record_label = 0x00599C80; // type:func guess
+Map_FindLabel = 0x00599C80; // type:func guess
 poll_session_up = 0x00822330; // type:func guess
 copy_item_table = 0x008223D0; // type:func guess
 set_session_time_clamped = 0x00822D60; // type:func guess

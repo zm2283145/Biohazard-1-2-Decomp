@@ -63,7 +63,7 @@
 extern "C" {
 #endif
 
-#include "openbn/sslc-2.1.0/crypto/stack/stack.h"
+#include "ssl/crypto/stack/stack_2.h"
 #include "nethttp/sslc-2.1.0/crypto/asn1/asn1.h"
 
 #ifndef NO_RSA
@@ -79,7 +79,7 @@ extern "C" {
 #endif
 
 #ifndef NO_DH
-#include "openbn/sslc-2.1.0/crypto/dh/dh.h"
+#include "ssl/crypto/dh/dh.h"
 #else
 #define DH  long
 #endif
@@ -335,7 +335,7 @@ typedef struct CBCParameter_st
     unsigned char iv[8];
     } CBC_PARAM;
 
-#include "openbn/sslc-2.1.0/crypto/x509/x509_vfy.h"
+#include "ssl/crypto/x509/x509_vfy.h"
 #include "nethttp/sslc-2.1.0/crypto/pkcs7/pkcs7.h"
 
 #ifdef SSLEAY_MACROS

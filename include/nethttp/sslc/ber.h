@@ -2,7 +2,7 @@
 #ifndef NETHTTP_SSLC_BER_H
 #define NETHTTP_SSLC_BER_H
 
-#include "pes6/types.h"
+#include "http/types_5.h"
 
 typedef struct sslc_ber_item_st {
     /* 0x00 */ s64 unk_00;      /* BER_ITEM_set_prefix_byte adds one for the byte */

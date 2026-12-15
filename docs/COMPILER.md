@@ -10,7 +10,7 @@ prove it ourselves.
   can't match: they emit MMI register moves (`padduw`-style) where the games use `daddu`.
 - The main ELF's `.comment` `MW MIPS C Compiler (2.4.1.01)` (decomp.me's `mwcps2-2.4-001213` writes exactly
   this) comes from some object linked into the ELF, probably a runtime/library object, not the game code.
-- `-O4,p` (DMC3's setting) **rules out 3.0b38, 3.0b50 and 3.0b52** for File 1: they schedule `actor_update.c`
+- `-O4,p` (DMC3's setting) **rules out 3.0b38, 3.0b50 and 3.0b52** for File 1: they schedule `actor_update.c` (a file name of that time)
   differently. `-O3` and `-O4,s` match with all of them, so flags aren't pinned yet either.
 - **Then the main ELF's disc helper `get_file_length` ruled out every 3.0.1 build:** only 3.0b38, 3.0b50 and
   3.0b52 compile it correctly, with `-O3`, `-O3,s` or `-O4,s`.
@@ -23,9 +23,9 @@ prove it ourselves.
   use `addiu`. The game has both, and b38 and b52 also schedule and allocate differently elsewhere (two
   `scriptops.c` functions match only with b52). So the files whose functions all still match with b38 and
   where some draft matches only with it start with `// cc: mwcps2-3.0b38-030307 -O3 -str readonly`:
-  `title.c`, `roomitems.c`, `hits.c`, `charmove.c`, `scene.c`, `script.c`, `collision.c`; also `partner.c`, whose
-  two route drafts come within one operand order of matching with b38 (58 instructions off with b52). The workspace's
-  `tools/drafts/ccscore.py <cc> <file.c> [f1|f2]` compares a file under two compilers.
+  `title.c`, `roomitems.c`, `hits.c`, `charmove.c`, `scene_f2.c`, `script.c`, `collision.c` (file names of that time); also the partners' AI
+     (`game/partner_ai/`), whose
+  two route drafts come within one operand order of matching with b38 (58 instructions off with b52).
 
 ## Step 1: read the fingerprints
 
@@ -53,7 +53,7 @@ prove it ourselves.
 | Game | Range | Compiler | Flags | Evidence |
 |---|---|---|---|---|
 | f1 | game code (main ELF + `game` overlay) | MW 3.0b38/b50/b52, using `mwcps2-3.0b52-030722` | `-O3` (or `-O3,s`/`-O4,s`) | 10 functions match |
-| f1 | Sony SDK 2.8 | Sony ee-gcc 2.9-991111-01, assembled with ee-gcc 2.96's ee-as 2.10 (`ee-gcc2.9-991111-01+as210`); a few objects with 2.9's own assembler; libc/newlib-style objects ee-gcc 2.96 | `-O2 -G0` | Digimon World 4's and DMC3's SDK C match byte for byte (`map/libs-matches.md` in the workspace) |
+| f1 | Sony SDK 2.8 | Sony ee-gcc 2.9-991111-01, assembled with ee-gcc 2.96's ee-as 2.10 (`ee-gcc2.9-991111-01+as210`); a few objects with 2.9's own assembler; libc/newlib-style objects ee-gcc 2.96 | `-O2 -G0` | Digimon World 4's and DMC3's SDK C match byte for byte |
 | f1 | CRI ADX, Sofdec | Sony ee-gcc 2.96 (`ee-gcc2.96`) | `-O2 -G0` | 938 CRI functions match only with 2.96 |
 | f2 | game code | ? | ? | |
 | f2 | libraries | the same as File 1's | | the same library code, at File 2's addresses |

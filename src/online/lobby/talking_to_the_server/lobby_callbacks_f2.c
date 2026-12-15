@@ -1,0 +1,64 @@
+/* FILE 2 ONLY | online > lobby > talking to the server > lobby_callbacks_f2.c */
+/* NETWK.BIN, File 2: lobby request callbacks of its room screen (screen 0xE). */
+#include "common.h"
+#include "capcom/types_4.h"
+#include "netwk_front.h"
+
+extern s8 D_0062E230[], D_0062E23E[], D_0062E23F[], D_0062E240[];
+extern u8 D_0062E65B[], D_0062DCC0[], D_00630BD4[];
+extern NetPlazaInfo PlazaInfo[];
+void *memset(void *, int, unsigned int);
+void request_modal_close_by_id_or_all_marker(s32);
+void reset_to_frontend_mode_11(NetFrontWork *);
+void func_0055BA20(u16, char *, char *, u8 *);
+void func_0055A700(u16, u8 *);
+
+/* The answer to entering a lobby: on success the lobby screen goes on to its next part, else it closes message 0x4C
+   and returns to front-end screen 11. */
+void func_005D1B80(NetResult res) {
+    if (D_0062E230[0] != 6 && D_0062E65B[0] == 5) {
+        D_0062E65B[0] = 0;
+        if (res.val == 0) {
+            D_0062E23F[0] = 0;
+            D_0062E240[0] = 0;
+            D_0062E23E[0]++;
+        } else {
+            request_modal_close_by_id_or_all_marker(0x4C);
+            reset_to_frontend_mode_11((NetFrontWork *)D_0062E230);
+        }
+    }
+}
+
+/* The answer to the room's member list: clears the four member slots, then fills each with a member's id, handle and
+   details. */
+void func_005D3530(NetResult res) {
+    s32 i;
+
+    if (D_0062E230[0] != 6 && D_0062E230[0] == 0xE) {
+        D_0062E240[0]++;
+        memset(D_00630BD4, 0, 0xEA0);
+        if (res.val == 0) {
+            for (i = 0; i < 4; i++) {
+                u8 *r = (u8 *)D_0062E230 + i * 0x3A8;
+
+                func_0055BA20(i, (char *)r + 0x2E6C, (char *)r + 0x2E74, r + 0x2E88);
+            }
+        }
+    }
+}
+
+/* The answer to asking how many players are in a room: stores the count in that room's PlazaInfo entry, or 0 when it
+   failed. */
+void func_005D35E0(NetResult res) {
+    if (D_0062E230[0] != 6 && D_0062E230[0] == 0xE) {
+        s32 n;
+
+        D_0062E240[0]++;
+        n = D_0062DCC0[0];
+        if (res.val == 0) {
+            func_0055A700(n, (u8 *)&PlazaInfo[n - 1].unk2);
+        } else {
+            PlazaInfo[n - 1].unk2 = 0;
+        }
+    }
+}

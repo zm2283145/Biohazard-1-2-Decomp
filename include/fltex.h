@@ -29,7 +29,10 @@ typedef struct {
     s16 w;              /* 0x1A */
     s16 h;              /* 0x1C */
     s16 pad1E;
-    s32 psm;            /* 0x20 */
+    union {
+        s32 psm;        /* 0x20 */
+        u32 format;     /* the same word, unsigned: the original reads it that way in places */
+    };
     s32 mem;            /* 0x24: main-memory handle of the pixels */
     s16 sw;             /* 0x28: size when swizzled to PSMCT32 */
     s16 sh;             /* 0x2A */

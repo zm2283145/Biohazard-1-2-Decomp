@@ -2,6 +2,7 @@
 #define SCRIPT_H
 
 #include "common.h"
+#include "ver.h"
 
 /* The room script interpreter's state (0x48BE70; the script is r%03d.evb, at Options.script). */
 typedef struct {
@@ -18,12 +19,9 @@ typedef struct {
     s32 unkCC;
     s32 unkD0;
     s32 unkD4;
-    u8 unkD8[8];        /* 0xD8 */
-#ifdef VERSION_F2
-    u8 padE0[0x10];
-#endif
+    u8 unkD8[VER(8, 0x18)]; /* 0xD8: File 2 has 16 more bytes before cur */
     u8 unkE0;
-    s8 cur;             /* 0xE1 (File 2: 0xF1), the thread running */
+    s8 cur;             /* 0xE1 (File 2: 0xF1): the thread running */
     u8 unkE2[0xE];
 } ScriptVM;             /* 0xF0 (File 2: 0x100) */
 

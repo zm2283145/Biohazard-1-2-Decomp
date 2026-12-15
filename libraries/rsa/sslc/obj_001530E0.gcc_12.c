@@ -1,0 +1,11 @@
+// cc: ee-gcc2.96 -O2 -G0
+/* BOTH GAMES | libraries > rsa > sslc > obj_001530E0.gcc_12.c */
+/* NETHTTP.BIN: SSL-C's MD2_options: returns its table.
+   From Devil May Cry 3's decomp (dmc3-decomp, CC0): src/lib/cri/cvfs/obj_001530E0.gcc.c. */
+
+extern char D_0071C240[];
+
+// src: DMC3 src/lib/cri/cvfs/obj_001530E0.gcc.c func_001530E0
+void *MD2_options(void) {
+    return D_0071C240;
+}

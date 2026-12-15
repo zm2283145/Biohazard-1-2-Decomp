@@ -36,7 +36,7 @@ T_realloc = 0x006c8de8; // type:func size:0x70
 // src: OPENBN open-bn rcom-1.1.0/bsafe_t.c: same zero-length wrapper (verified in disassembly); File 2 insdnas copy of netdnas func_007284D8
 T_strcmp = 0x006C8EB0; // type:func
 
-// Names from open-bn's RCOM 1.1.0 (ref/rcom-1.1.0) for functions whose bytes equal this overlay's; the C is in src/shared/insdnas/lib/openbn/
+// Names from open-bn's RCOM 1.1.0 (ref/rcom-1.1.0) for functions whose bytes equal this overlay's; the C is in libraries/rsa/rcom/copy_in_insdnas/
 AHFeedbackCipherConstructor = 0x006b2b98; // type:func size:0xec
 AHFeedbackCipherDestructor = 0x006b2c88; // type:func size:0x60
 AHFeedbackCipherReInitIV = 0x006b3568; // type:func size:0x54
@@ -340,7 +340,7 @@ KIT_RSAPublic = 0x006da5b8;
 keyinfo_ber_PublicKeyInfoTemplate = 0x006da5c0;
 keyinfo_ber_PrivateKeyInfoTemplate = 0x006da650;
 keyinfo_ber_PrivateKeyInfoVersion = 0x006da718;
-// DNAS run 7: functions in C (src/SLPM_656.92/insdnas) and the starts after them
+// DNAS: functions in C (src/online/disc_check) and the starts after them
 func_006B10B0 = 0x006b10b0; // type:func size:0x44
 func_006B10F8 = 0x006b10f8; // type:func
 func_006B4608 = 0x006b4608; // type:func size:0x60
@@ -475,9 +475,9 @@ func_006D6A30 = 0x006d6a30; // type:func
 func_006D6A78 = 0x006d6a78; // type:func size:0x64
 func_006D6AE0 = 0x006d6ae0; // type:func
 func_006D7AB8 = 0x006d7ab8; // type:func
-// DNAS run 7: functions in C (src/SLPM_656.92/insdnas) and the starts after them
+// DNAS: functions in C (src/online/disc_check) and the starts after them
 func_006C5A40 = 0x006c5a40; // type:func
-// DNAS run 7: functions in C (src/SLPM_656.92/insdnas) and the starts after them
+// DNAS: functions in C (src/online/disc_check) and the starts after them
 func_006B2CF8 = 0x006b2cf8; // type:func size:0xf8
 func_006B2DF0 = 0x006b2df0; // type:func
 func_006B4A98 = 0x006b4a98; // type:func

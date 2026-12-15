@@ -39,14 +39,14 @@ typedef struct CNGP2P {
     CNGMSG rxm;         /* 0x04 */
     CNGMSG txm;         /* 0x18 */
     CNGMSG usrm;        /* 0x2C */
-    s32 id;             /* 0x40 own connect id */
-    s8 host;            /* 0x44 */
+    s32 me;             /* 0x40 own player number, also the connect id (-1 before the session starts) */
+    s8 isHost;          /* 0x44 1 when we are player 0, the host */
     u8 pad45[3];
-    s32 count;          /* 0x48 */
-    s32 ids[8];         /* 0x4C */
-    f32 t0;             /* 0x6C */
-    f32 t1;             /* 0x70 */
-    f32 t2;             /* 0x74 */
+    s32 num;            /* 0x48 players */
+    s32 order[8];       /* 0x4C the players in order: order[i] = i */
+    f32 start;          /* 0x6C the network time the session started */
+    f32 elapsed;        /* 0x70 seconds since then, as of the last poll */
+    f32 delta;          /* 0x74 seconds between the last two polls */
     u8 pad78[4];
     char ip[0x100];     /* 0x7C host ip */
     s32 x17C;
@@ -70,9 +70,9 @@ typedef struct CNGAQ {
     u8 pad1C5[3];
     s32 bytes;          /* 0x1C8 bytes queued */
     s16 x1CC;           /* 0x1CC */
-    u8 x1CE;            /* 0x1CE disconnect user id */
+    u8 dropUserId;      /* 0x1CE the player who last disconnected */
     u8 pad1CF[0x1E0 - 0x1CF];
-    u16 x1E0;           /* 0x1E0 frames since the last send */
+    u16 dropPolls;      /* 0x1E0 polls since the last send made while the traffic allowed it (see drop) */
     u8 pad1E2[6];
     u16 drop;           /* 0x1E8 drop-out count */
     u8 pad1EA[6];

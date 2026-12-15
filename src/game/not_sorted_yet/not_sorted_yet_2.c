@@ -1,0 +1,2116 @@
+/* BOTH GAMES | game > not sorted yet > not_sorted_yet_2.c */
+/* Not sorted yet. */
+
+#include "common.h"
+#include "ver.h"
+#include "object.h"
+#include "item.h"
+#include "talkcond.h"
+#include "game.h"
+#include "effect.h"
+#include "thing.h"
+#include "zone.h"
+#include "job.h"
+#include "options.h"
+#include "gamedecl.h"
+#include "model.h"
+#include "doormot.h"
+#include "vu0.h"
+
+typedef struct {
+    u32 v[8];
+} Tbl8;
+
+/* The task that speaks for a character giving an item away. */
+typedef struct {
+    u8 unk0[8];
+    u8 step;            /* 0x08 */
+    u8 unk9[0x28 - 9];
+    DrawObjFull *who;   /* 0x28 */
+    u8 unk2C[0x80 - 0x2C];
+    u8 slot;            /* 0x80: the item slot */
+} ItemVoiceTask;
+extern u32 D_0048AD90[];
+extern u8 D_00363950[];
+extern u8 func_00341EB0[];
+extern Tbl8 D_006D79D0;
+extern Thing D_003FFCA0[50];
+
+s32 initialize_record_route_work_phase_from_flags_candidate(void *a, void *b);
+s32 advance_record_route_work_phase_and_select_next_segment_candidate(void *a, void *b);
+Obj250L *create_render_work_for_resolved_resource_candidate(s16 id);
+void follow_parent_and_emit_effect10(Obj250L *e);
+void Job_Clear(void *j);
+void start_item_action_nine(s32 slot);
+void request_mode2_spk_text_with_sixty_lifetime_and_priority_one(s32 text);
+s32 request_actor_voice_stream(DrawObjFull *who, s32 a, s32 b);
+void ItemSlot_RemoveObj(u8 i);
+s32 Zone_Contains(Zone *z, f32 *p);
+void EvFlag_PutAsOurs(s32 id, s32 on);
+
+#ifdef VERSION_F2
+typedef struct Updatable {
+    u8 pad0[0x14];
+    void (*update)(struct Updatable *o);
+    u8 pad18[4];
+    struct Updatable *next;
+} Updatable;
+#else
+typedef struct Updatable {
+    s8 active;          /* 0x00 */
+    u8 unk1[0x14 - 1];
+    void (*update)(struct Updatable *o); /* 0x14 */
+    u8 unk18[4];
+    struct Updatable *next; /* 0x1C */
+} Updatable;
+#endif
+
+/* Per player, ten timed jobs (offline: players 1 and 2's too, each as "us"). */
+
+typedef struct {
+    s8 active;          /* 0x000 */
+    u8 unk1[0x14 - 1];
+    void (*update)(void *o); /* 0x014 */
+    u8 unk18[0x1F0 - 0x18];
+} Obj1F0;
+
+/* The room's switches (16 of 0x60 bytes at D_00470090 + 0x4730), each worked by a zone of
+   kind 0 or 2 with its number. */
+typedef struct {
+    u8 unk0;
+    u8 unk1;            /* 0x01: (D_006ED780) */
+    u8 unk2;
+    u8 state;           /* 0x03: 2 running */
+    u8 unk4;            /* 0x04 */
+    u8 unk5;
+    u8 model;           /* 0x06: its room model */
+    u8 anim;            /* 0x07: D_006ED840 entry */
+    u8 step;            /* 0x08: in the anim */
+    u8 unk9;            /* 0x09 */
+    u8 unkA;            /* 0x0A */
+    u8 unkB;            /* 0x0B */
+    s16 frame;          /* 0x0C */
+    s16 key;            /* 0x0E: in D_006ED8D0[unk9] */
+    s16 ev;             /* 0x10: in D_006EDD70[unk9] (-1 done) */
+    u8 unk12[0x20 - 0x12];
+    Mat44 mtx;          /* 0x20 */
+} RoomSwitch;
+
+/* D_00470090 seen as the switches and the players' pending flags. */
+typedef struct {
+    u8 unk0[0x4730];
+    RoomSwitch sw[0x10];        /* 0x4730 */
+    u8 unk4D30[0x6D35 - 0x4D30];
+    u8 pend[8];                 /* 0x6D35: per player, func_00540750 to run */
+} RoomSw;
+
+#define ROOMSW ((RoomSw *)D_00470090)
+
+/* A task (create_callback_task's, kind 5 in D_0023BDE8's list) that makes a kind-5 zone's effect
+   at its point until event flag (or flag, bit 15) unk52 is set. */
+
+typedef struct {
+    s8 active;          /* 0x00 */
+    u8 unk1;
+    u8 kind;            /* 0x02 */
+    u8 unk3[5];
+    u8 state;           /* 0x08 */
+    u8 unk9[3];
+    s16 timer;          /* 0x0C */
+    s16 unkE;           /* 0x0E: (spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate's) the next wait, low 12 bits */
+    u8 unk10[4];
+    void (*update)(void *t); /* 0x14 */
+    s32 unk18;          /* 0x18 */
+    u8 unk1C[0x28 - 0x1C];
+    void *owner;        /* 0x28 */
+    u8 unk2C[0x70 - 0x2C];
+    f32 pos[3];         /* 0x70 */
+} ZoneTask;
+
+typedef struct {
+    f32 v[3];
+} F3;
+
+/* An item glint: a sparkle effect (one of three) at pos, and the next wait: wait's top bits
+   count 0..2, its low 12 the frames. */
+
+typedef struct {
+    f32 v[3];
+} GlintVec;
+
+extern DrawObjFull D_00476DD0[];
+extern Npc *D_0023BE04;
+extern DrawObjFull *D_0023BDF4;
+extern Updatable *D_0023BDAC;
+extern Updatable *D_0023BDE8;
+extern Obj1F0 D_003939E0[4];
+
+/* The room's animated textures and such (D_00470090). */
+extern u8 D_00470090[0x6D40];
+
+extern u32 D_003938E8[];
+
+/* (In D_00470090) the room object models' matrices: model k's is copied to m, and m is
+   remembered (with a bit) as where k is drawn from. */
+extern u32 D_00472D00[];
+
+extern Mat44 *D_00472D10[];
+extern Mat44 D_00470BB0[];
+extern u16 D_0048AFB4[][6];      /* (D_0048AFB0 column 2: the room's switches) */
+extern u8 *D_006ED840[];        /* the switch animations */
+extern u8 D_006ED780[][2];
+extern u16 D_0048AFB6[][6];      /* (column 3) */
+extern u8 D_004747C0[][0x60];
+extern u32 D_0023BE14;          /* players */
+
+extern f32 D_00239DCC;
+
+void reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate(void *o);
+void transform_terminated_model_joint_collision_points_into_world_xyz_candidate(void *o);
+void transform_terminated_collision_points_by_actor_matrix50_candidate(void *o);
+void Char_StepMove(void *o);
+void walk_secondary_actor_list_apply_collision_and_surface_state_candidate(void);
+void func_00663560(void);
+void choose_scene_slot_program_from_resource_type_and_room_variant_candidate(u8 i);
+void service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate(void);
+void *Zone_FindDoor(u8 id);
+void *find_linked_interaction_proxy_kind_one_by_id_candidate(u8 id);
+void func_00540750(DrawObjFull *o);
+void tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate(u8 i);
+s32 test_byte_bank_flag_unbounded(u16 id);
+void Zone_RunPeriodicEffect(ZoneTask *t);
+#ifdef VERSION_F2
+extern Vec4f D_00719910;
+void func_005AFE00(f32 *pos, s16 *cycle, f32 *tint);
+#endif
+
+Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
+
+void tick_child_rotation_effect(Obj250L *e);
+void update_effect_with_random_yaw(Obj250L *e);
+void func_00550220(s32 a, u8 b, s32 c);
+void func_005508A0(u8 a, s32 b);
+void restart_current_scene_program_curve_group_at_existing_cursor_candidate(u8 i);
+void restart_scene_slot_curve_from_direct_remap_selector_candidate(u8 v, u8 i);
+
+#ifdef VERSION_F2
+void func_005B0640(DrawObjFull *o, s32 b, f32 a);
+#endif
+extern u8 D_006D54B0[];
+extern u8 D_006D54B8[];
+
+s32 Char_CheckZonesAndIdle(DrawObjFull *o);
+f32 Char_GetDistance(DrawObjFull *o, f32 *p);
+void Char_RunKindStep(DrawObjFull *o);
+void Char_SaveStart(DrawObjFull *o);
+void Char_StartMotionRef(DrawObjFull *o, void *ref, f32 start, f32 blend);
+s32 Char_TakeMotionChange(DrawObjFull *o);
+void activate_actor_animation_track_banks(void *o);   /* a DrawObjFull or a Thing */
+s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(DrawObjFull *o);
+s32 enter_character_specific_secondary_action_fourteen_to_twentyseven(DrawObjFull *o);
+void or_primary_animation_track_flags_82(DrawObjFull *o);
+s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
+u8 Char_FindItemSlot(void *o, s32 id);      /* inventory.c takes a u16; this caller passes id on as it is */
+void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed);
+void MotEvent_Footstep(s32 frame, DrawObjFull *o, s32 se, f32 speed);
+void MotEvent_Sound(s32 frame, DrawObjFull *o, s32 n, s32 base, f32 speed);
+void create_class_two_actor_callback(s32 frame, DrawObjFull *o, f32 speed);
+s32 Char_DoZoneAction(DrawObjFull *o, u8 b);
+void dispatch_actor_secondary_action_immediately_candidate(DrawObjFull *o);
+
+void select_resource_use_action_from_quantity_class_template_and_character_flags(DrawObjFull *o);
+
+s32 classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(DrawObjFull *o, s16 ang, s16 w);
+
+u8 Char_GetStepToward(DrawObjFull *o, f32 *to, s16 tol);
+f32 Char_GetFloorDistance(DrawObjFull *o, f32 *to);
+void Char_TurnToward(DrawObjFull *o, s32 a);
+
+s32 Char_PickAimTarget(DrawObjFull *o);
+#ifdef VERSION_F2
+DrawObjFull *func_0063E0D0(u8 id);
+void func_34A0E0(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang);
+s32 func_00346C50(const f32 *a, const f32 *b);
+
+/* The character o aims at, or NULL. */
+static inline DrawObjFull *Char_GetAimTarget(DrawObjFull *o) {
+    DrawObjFull *target = NULL;
+
+    if (o->unkCDC != 0xFF) {
+        target = func_0063E0D0(o->unkCDC);
+    }
+    return target;
+}
+
+/* Turns the character's gun elevation toward its aim target, within +-0x2000. */
+static inline void Char_LeanToAim(DrawObjFull *o) {
+    s16 ang[4];
+    DrawObjFull *target;
+
+    if (o->unkCDC != 0xFF) {
+        target = Char_GetAimTarget(o);
+        if (target != NULL) {
+            func_34A0E0(o, 0xB, target, target->unk550[1], ang);
+            o->unkBC8 = ang[0];
+            if (o->unkBC8 > 0x2000) {
+                o->unkBC8 = 0x2000;
+            }
+            if (o->unkBC8 < -0x2000) {
+                o->unkBC8 = -0x2000;
+            }
+        }
+    }
+}
+#endif
+
+/* The world matrix of a bone: scale, then the bone's position moved by the scale's translation. */
+#define BONE_MATRIX(out, b)                                                         \
+    flvecApplyMat33(p, (f32 *)((b) + 0xF4), m);                                       \
+    p[0] += m[12];                                                                  \
+    p[1] += m[13];                                                                  \
+    p[2] += m[14];                                                                  \
+    flmatSetTrans(m, p[0], p[1], p[2]);                                             \
+    flmatCopy(out, m)
+
+typedef struct {
+    u8 unk0[8];
+    f32 scale;          /* 0x08 */
+    u8 unkC[8];
+} IkNpcModel;           /* 0x14 */
+
+/* The character's two arm chains (obj + 0x560 and + 0x620), when its skeleton is loaded. */
+extern f32 D_00239E00;
+
+extern f32 D_00239E04;
+extern f32 D_006D7560[];        /* per character: its feet's height above the floor */
+extern f32 D_006D7580[];        /* (in danger) */
+extern f32 D_0023BE78;          /* the feet's height this frame */
+extern f32 D_0023BE74;
+extern s8 D_0048BF88[];
+extern IkNpcModel D_006E2490[];     /* per NPC model (from 1) */
+extern Vec3 D_006D7550;         /* (1, 1, 1) */
+
+void compose_model_node_matrix(u8 *bone, f32 *parent, f32 *scale, f32 px, f32 py, f32 pz);
+void update_model_hierarchy(void *root, f32 *m);
+void func_005A5370(IkChain *ik, u8 *bone, f32 *parent);
+void solve_two_link_model_constraint(IkChain *ik, u8 *bone, f32 *parent);
+void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *b0, u8 *b1, u8 *b2, f32 *scale, f32 x, f32 y, f32 z);
+void func_00346B30(DrawObjFull *o);
+f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, u8 want); /* match: the floor kind is passed without a widening */
+void func_005A5BA0(DrawObjFull *o);
+void walk_model_node_child(u8 *bone, f32 *parent, f32 sx, f32 sy, f32 sz);
+
+/* Runs the route of a record of kind 0: y 0 starts it, y 1 moves it on. Other kinds return 0. */
+s32 dispatch_optional_pair_handler_candidate_00543300(void *a, void *b, u8 x, u8 y) {
+    s32 r = 0;
+
+    if (y == 0) {
+        switch (x) {
+        case 0:
+            r = initialize_record_route_work_phase_from_flags_candidate(a, b);
+            break;
+        }
+    }
+    if (y == 1) {
+        switch (x) {
+        case 0:
+            r = advance_record_route_work_phase_and_select_next_segment_candidate(a, b);
+            break;
+        }
+    }
+    return r;
+}
+
+void func_005437C0(void) {
+    Updatable *o;
+
+    for (o = D_0023BDE8; o != NULL; o = o->next) {
+        o->update(o);
+    }
+}
+
+void run_four_active_large_callbacks(void) {
+    Obj1F0 *o;
+    s32 i;
+
+    for (o = D_003939E0, i = 0; i < 4; i++, o++) {
+        if (o->active != 0) {
+            o->update(o);
+        }
+    }
+}
+
+/* Plays the motion D_006D54B0 of action 0x25 and stays in it. */
+void actor_phase_sequence_motion02fc(DrawObjFull *o) {
+    o->unk54A |= 0x1F;
+    o->unk553 = 0;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->unk54F = 0x25;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->act[2]++;
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, D_006D54B0, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+        break;
+    }
+}
+
+/* Plays the motion D_006D54B8 of action 0x25 and stays in it. */
+void actor_phase_sequence_motion02fd(DrawObjFull *o) {
+    o->unk54A |= 0x1F;
+    o->unk553 = 0;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->unk54F = 0x25;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->act[2]++;
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+    case 1:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, D_006D54B8, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+        break;
+    }
+}
+
+/* Switch id's zone (ids from 0x10 are pooled objects, find_linked_interaction_proxy_kind_one_by_id_candidate): *kind, *room and *bit as the
+   switch flags take them; 0 when there is none. */
+s32 unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(u8 id, u8 *kind, u8 *room, u8 *bit) {
+    u8 *z;
+
+    if (id >= 0x10) {
+        if ((z = find_linked_interaction_proxy_kind_one_by_id_candidate(id - 0x10)) == NULL) {
+            return 0;
+        }
+    } else {
+        if ((z = Zone_FindDoor(id)) == NULL) {
+            return 0;
+        }
+    }
+    switch (z[0x30]) {
+    case 0:
+        *kind = 1;
+        *room = FIELD(z, s32, 0x44);
+        *bit = FIELD(z, s32, 0x48);
+        return 1;
+    case 2:
+        *kind = 0;
+        return 1;
+    case 1:
+        *kind = 1;
+        *room = FIELD(z, s32, 0x44);
+        *bit = FIELD(z, s32, 0x48) + 0x10;
+        return 1;
+    }
+    return 0;
+}
+
+/* func_00550220 for a below 0x10, func_005508A0 for the rest (from 0). */
+void route_encoded_interaction_id_to_kind0_or_kind1_actor_placement(u8 a, s32 b) {
+    if (a >= 0x10) {
+        func_005508A0(a - 0x10, b);
+    } else {
+        func_00550220(0, a, b);
+    }
+}
+
+/* Whether bit of row's word 3 is set. */
+s32 test_route_edge_bit_in_node_halfword_offset_six_candidate(u16 row, u8 bit) {
+    u16 w = D_0048AFB0[row][3];
+
+    return (w & (1 << bit)) != 0;
+}
+
+/* Whether bit of row's word 0 is set. */
+s32 test_route_edge_bit_in_node_halfword_offset_zero_candidate(u16 row, u8 bit) {
+    u16 w = D_0048AFB0[row][0];
+
+    return (w & (1 << bit)) != 0;
+}
+
+/* The state of the room's switch id: 1 / 2 / 3 by its flags (columns 2, 0, 3 of the room's row);
+   else by its kind (4-6), 0 if the room has no such switch. */
+s32 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(s32 id) {
+    s32 bit = 1 << (u16)id;
+    u16 room = D_00306590.unk1C;
+    u16 *w;
+
+    w = &D_0048AFB4[room][0];
+    if (*w & bit) {
+        return 1;
+    }
+    w = &D_0048AFB0[room][0];
+    if (*w & bit) {
+        return 2;
+    }
+    w = &D_0048AFB6[room][0];
+    if (*w & bit) {
+        return 3;
+    }
+    if (Zone_FindDoor(id) == NULL) {
+        return 0;
+    }
+    switch (D_004747C0[(u16)id][1]) {
+    case 0:
+        return 4;
+    case 1:
+        return 5;
+    case 2:
+        return 6;
+    }
+    return 0;
+}
+
+void func_00551FF0(void) {
+    Updatable *o;
+
+    for (o = D_0023BDAC; o != NULL; o = o->next) {
+        o->update(o);
+    }
+}
+
+/* Breaks off the actor's action: for a zone, for a pressed 0x20 or 0x10, and (to action 2, substate 9) once control 8
+   or both controls of 0x440 are let go; returns 1 when it did. */
+s32 interrupt_direction_eight_state_on_control_loss_primary_request_or_target_reset(DrawObjFull *o) {
+    u32 f;
+
+    if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
+        return 1;
+    }
+    if (!(o->ctrl.cur & 0x440)) {
+        o->act[0] = 2;
+        o->act[1] = 9;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    f = o->ctrl.pressed;
+    if (f & 0x20) {
+        apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(o);
+        return 1;
+    }
+    if (f & 0x10) {
+        if (enter_character_specific_secondary_action_fourteen_to_twentyseven(o)) {
+            return 1;
+        }
+    }
+    o->unkCDC = 0xFF;
+    if (!(o->ctrl.cur & 8)) {
+        o->act[0] = 2;
+        o->act[1] = 9;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    return 0;
+}
+
+/* As interrupt_direction_eight_state_on_control_loss_primary_request_or_target_reset, with control 4. */
+s32 interrupt_direction_four_state_on_control_loss_primary_request_or_target_reset(DrawObjFull *o) {
+    u32 f;
+
+    if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
+        return 1;
+    }
+    if (!(o->ctrl.cur & 0x440)) {
+        o->act[0] = 2;
+        o->act[1] = 9;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    f = o->ctrl.pressed;
+    if (f & 0x20) {
+        apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(o);
+        return 1;
+    }
+    if (f & 0x10) {
+        if (enter_character_specific_secondary_action_fourteen_to_twentyseven(o)) {
+            return 1;
+        }
+    }
+    o->unkCDC = 0xFF;
+    if (!(o->ctrl.cur & 4)) {
+        o->act[0] = 2;
+        o->act[1] = 9;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        return 1;
+    }
+    return 0;
+}
+
+/* The heading (0x10000 a turn) that matrix m turns the y axis to, seen from above. */
+u16 calculate_turn16_xz_bearing_transformed(f32 *m) {
+    f32 v[3];
+    f32 out[3];
+
+    v[1] = 1.0f;
+    v[0] = 0.0f;
+    v[2] = 0.0f;
+    flvecApplyMat33(out, v, m);
+    return flConvertRtoS(flArcTan2(out[2], out[0]));
+}
+
+/* Event job: sets its event flag when an enemy of kind 1 stands in the zone (kind 3) with the flag's id, then ends. */
+void consume_position_trigger_task_after_fifty_entity_scan_candidate(Job *job) {
+    Zone *z;
+    Zone *found;
+    Thing *t;
+    s32 i;
+    s32 hit;
+
+    if (D_0023BD88 != 0x80) {
+        found = NULL;
+        z = D_0023BD90;
+        while (z != NULL) {
+            if (z->kind == 3) {
+                if (z->u.id == job->args[1]) {
+                    found = z;
+                    break;
+                }
+                z = z->next;
+            } else {
+                z = z->next;
+            }
+        }
+        if (found != NULL) {
+            hit = 0;
+            t = D_003FFCA0;
+            for (i = 0; i < 50; i++, t++) {
+                if (t->active != 0 && t->kind == 1 && Zone_Contains(found, t->pos) != 0) {
+                    hit = 1;
+                }
+            }
+            if (hit != 0) {
+                EvFlag_PutAsOurs(job->args[1], 1);
+            }
+            Job_Clear(job);
+        }
+    }
+}
+
+/* Event job: once its event flag is set, one time in 16 plays sound 0x85 or 0x86 and sets player flag 0x32 or 0x33
+   (by args[4]). */
+void consume_session_flag_with_one_in_sixteen_audio_response_candidate(Job *job) {
+    s8 step = job->step;
+    u32 n;
+    s16 r;
+
+    switch (step) {
+    case 0:
+        job->step = step + 1;
+        break;
+    case 1:
+        n = job->args[1];
+        if ((1 << (n & 0x1F)) & ((u32 *)&D_0048AC10)[n >> 5]) {
+            r = random_number(1) % 16;
+            if (r == 1) {
+                job->step++;
+                if (job->args[4] == 8) {
+                    request_bank2_sound_remapped(NULL, 0x85 + (random_number(1) & 1));
+                    PlayerFlag_Put(0x32, 1, job->player);
+                }
+                if (job->args[4] == 0x12) {
+                    request_bank2_sound_remapped(NULL, 0x85 + (random_number(1) & 1));
+                    PlayerFlag_Put(0x33, 1, job->player);
+                }
+            } else {
+                job->step++;
+            }
+        }
+        break;
+    case 2:
+        Job_Clear(job);
+        break;
+    }
+}
+
+/* Event job: once event flag 0x2000 of word 3 is set, plays sound 0x35 and 20 frames later 0x36. */
+void sequence_audio35_36_after_flag2000_with_twenty_tick_gap_candidate(Job *job) {
+    s8 step = job->step;
+
+    switch (step) {
+    case 0:
+        if (D_0048AD90[3] & 0x2000) {
+            job->step = step + 1;
+        }
+        break;
+    case 1:
+        job->step = step + 1;
+        job->unk5 = 0x14;
+        request_bank2_sound_remapped(NULL, 0x35);
+        break;
+    case 2:
+        if (--*(s8 *)&job->unk5 <= 0) {
+            job->step++;
+            request_bank2_sound_remapped(NULL, 0x36);
+        }
+        break;
+    case 3:
+        Job_Clear(job);
+        break;
+    }
+}
+
+/* Moves an action on to step 1 with its speeds and its timer cleared. */
+void initialize_sliding_wait_phase(DrawObjFull *o) {
+    o->act[1] = 1;
+    o->unkC0[0] = 0.0f;
+    o->unkCC[0] = 0.0f;
+    o->unkF0 = 0.0f;
+    o->unkD8[0] = 0.0f;
+    o->unkC = 0;
+}
+
+/* Whether o holds item id (Char_FindItemSlot finds a slot). */
+s32 test_inventory_resource_ID_low_byte(void *o, s32 id) {
+    return Char_FindItemSlot(o, id) != 0;
+}
+
+void dispatch_active_callback_bank_zero_and_session_mode_extra_banks_candidate(void) {
+    Job *j;
+    s32 i;
+    s32 k;
+
+    for (i = 0; i < 10; i++) {
+        j = &D_00387670[0][i];
+        if (j->active != 0) {
+            j->fn(j);
+        }
+    }
+    if (is_idle() == 1) {
+        for (i = 1; i < 3; i++) {
+            D_0048BF60.unk1D = i;
+            for (k = 0; k < 10; k++) {
+                j = &D_00387670[i][k];
+                if (j->active != 0) {
+                    j->fn(j);
+                }
+            }
+        }
+        D_0048BF60.unk1D = 0;
+    }
+}
+
+/* Start job `slot` of the given kind for `player` (offline) or for us. */
+void install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(u8 slot, u8 kind, void (*fn)(Job *j), u8 player) {
+    u8 me;
+    s32 p;
+
+    if (fn != NULL) {
+        if (is_idle() == 1) {
+            me = player;
+            p = me;
+        } else {
+            p = 0;
+            me = D_0048BF60.unk1D;
+        }
+        D_00387670[p][slot].active = 1;
+        D_00387670[p][slot].slot = slot;
+        D_00387670[p][slot].fn = fn;
+        D_00387670[p][slot].kind = kind;
+        D_00387670[p][slot].player = me;
+    }
+}
+
+/* The same as dispatch_optional_pair_handler_candidate_00543300, for another caller. */
+s32 dispatch_optional_pair_handler_candidate_0058A9E0(void *a, void *b, u8 x, u8 y) {
+    s32 r = 0;
+
+    if (y == 0) {
+        switch (x) {
+        case 0:
+            r = initialize_record_route_work_phase_from_flags_candidate(a, b);
+            break;
+        }
+    }
+    if (y == 1) {
+        switch (x) {
+        case 0:
+            r = advance_record_route_work_phase_and_select_next_segment_candidate(a, b);
+            break;
+        }
+    }
+    return r;
+}
+#ifndef VERSION_F2 /* File 2 has its own copy of this function */
+
+/* Plays the footsteps, sounds and effects of seven motions of a character's second layer as their listed frames pass;
+   motion 0x125 also makes a class two callback on its first frame. */
+void dispatch_ce_four_motion_indexed_surface(DrawObjFull *o, f32 speed) {
+    switch (o->unk212) {
+    case 0x65:
+        MotEvent_Footstep(0x22, o, 0, speed);
+        MotEvent_Footstep(0x4C, o, 0, speed);
+        MotEvent_Effect(0x22, o, 6, 0x81, 0, speed);
+        MotEvent_Effect(0x4C, o, 6, 0x82, 0, speed);
+        break;
+    case 0x66:
+        MotEvent_Footstep(0x1C, o, 0, speed);
+        MotEvent_Footstep(0x46, o, 0, speed);
+        MotEvent_Footstep(0x72, o, 0, speed);
+        MotEvent_Footstep(0xA0, o, 0, speed);
+        MotEvent_Effect(0x1C, o, 6, 0x41, 0, speed);
+        MotEvent_Effect(0x46, o, 6, 0x42, 0, speed);
+        MotEvent_Effect(0x72, o, 6, 0x41, 0, speed);
+        MotEvent_Effect(0xA0, o, 6, 0x42, 0, speed);
+        break;
+    case 0x67:
+        MotEvent_Footstep(0x14, o, 1, speed);
+        MotEvent_Footstep(0x2A, o, 1, speed);
+        MotEvent_Sound(0x36, o, 2, 8, speed);
+        MotEvent_Effect(0x14, o, 6, 0x81, 0, speed);
+        MotEvent_Effect(0x2A, o, 6, 0x82, 0, speed);
+        break;
+    case 0x68:
+        MotEvent_Footstep(8, o, 0, speed);
+        MotEvent_Footstep(0x18, o, 0, speed);
+        break;
+    case 0x125:
+        create_class_two_actor_callback(0, o, speed);
+        MotEvent_Sound(0x5E, o, 0, 0x10, speed);
+        MotEvent_Sound(0xB6, o, 0, 0x11, speed);
+        break;
+    case 0x12C:
+        MotEvent_Sound(0, o, 0, 0x12, speed);
+        MotEvent_Footstep(0x20, o, 2, speed);
+        break;
+    case 0x12D:
+        MotEvent_Footstep(0x28, o, 0, speed);
+        break;
+    case 0x6B:
+    case 0x122:
+    case 0x123:
+    case 0x124:
+        break;
+    }
+}
+#endif
+
+/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
+void tick_FB7_two_point_approach_using_substate_six_candidate(DrawObjFull *o) {
+    u8 before = o->act[1];
+
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        o->act[0] = 1;
+        o->act[1] = Char_GetStepToward(o, o->unkFDC, 0x600);
+        switch (o->act[1]) {
+        case 3:
+            o->wayStep = 4;
+            o->act[1] = 6;
+            break;
+        case 1:
+            o->wayStep = 2;
+            break;
+        case 2:
+            o->wayStep = 2;
+            break;
+        case 0x15:
+            o->wayStep = 3;
+            break;
+        }
+        if (o->act[1] != before) {
+            o->act[3] = 0;
+            o->act[2] = 0;
+            Char_RunKindStep(o);
+        }
+        break;
+    case 2:
+        Char_RunKindStep(o);
+        o->act[0] = 1;
+        o->act[1] = Char_GetStepToward(o, o->unkFDC, 0x600);
+        if (o->act[1] == 3) {
+            o->act[1] = 6;
+        }
+        if (o->act[1] == 6) {
+            o->wayStep = 4;
+            o->act[3] = 0;
+            o->act[2] = 0;
+        }
+        break;
+    case 3:
+        Char_RunKindStep(o);
+        if (o->act[1] != 0x15) {
+            o->wayStep = 4;
+            o->act[0] = 1;
+            o->act[1] = 6;
+            o->act[3] = 0;
+            o->act[2] = 0;
+        }
+        break;
+    case 4:
+        if (Char_GetFloorDistance(o, o->unkFDC) < 20.0f) {
+            o->unkFCC = 0;
+        }
+        Char_TurnToward(o, 1);
+        Char_RunKindStep(o);
+        break;
+    }
+}
+
+/* Steps the actor toward its goal in substate 0xF until it is within 50 units, then holds. */
+void tick_FB7_four_substate_F_approach_until_full_distance_below_fifty_candidate(DrawObjFull *o) {
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        if (o->act[1] == 0xF) {
+            break;
+        }
+        o->act[0] = 1;
+        o->act[1] = 0xF;
+        o->act[3] = 0;
+        o->act[2] = 0;
+    case 2:
+        Char_RunKindStep(o);
+        if (Char_GetDistance(o, (f32 *)((u8 *)o + VER(0xFDC, 0xFFC))) < 50.0f) {
+            o->unkFCC = 0;
+            o->wayStep++;
+        }
+        break;
+    case 3:
+        Char_RunKindStep(o);
+        break;
+    }
+}
+
+/* Steps the actor toward its goal in substate 0x10 until it is within 50 units, then holds. */
+void tick_FB7_five_substate_10_approach_until_full_distance_below_fifty_candidate(DrawObjFull *o) {
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        if (o->act[1] == 0x10) {
+            break;
+        }
+        o->act[0] = 1;
+        o->act[1] = 0x10;
+        o->act[3] = 0;
+        o->act[2] = 0;
+    case 2:
+        Char_RunKindStep(o);
+        if (Char_GetDistance(o, (f32 *)((u8 *)o + VER(0xFDC, 0xFFC))) < 50.0f) {
+            o->unkFCC = 0;
+            o->wayStep++;
+        }
+        break;
+    case 3:
+        Char_RunKindStep(o);
+        break;
+    }
+}
+
+/* Starts a zone action for the actor, then runs its step until the actor reaches substate 0 or 0x34. */
+void tick_FB7_six_interaction_request_and_substate_completion_candidate(DrawObjFull *o) {
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        Char_DoZoneAction(o, 1);
+        Char_RunKindStep(o);
+    case 2:
+        Char_RunKindStep(o);
+        switch (o->act[1]) {
+        case 0:
+        case 0x34:
+            o->wayStep++;
+            o->unkFCC = 0;
+            break;
+        }
+        break;
+    case 3:
+        Char_RunKindStep(o);
+        break;
+    }
+}
+
+/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
+void tick_FB7_seven_reverse_point_approach_then_face_away_candidate(DrawObjFull *o) {
+    u8 before = o->act[1];
+
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        o->act[0] = 1;
+        o->act[1] = Char_GetStepToward(o, o->unkFDC, 0x600);
+        switch (o->act[1]) {
+        case 3:
+            o->wayStep = 3;
+            o->act[1] = 0x15;
+            break;
+        case 1:
+            o->wayStep = 2;
+            o->act[1] = 2;
+            break;
+        case 2:
+            o->wayStep = 2;
+            o->act[1] = 1;
+            break;
+        case 0x15:
+            o->wayStep = 4;
+            o->act[1] = 9;
+            break;
+        }
+        if (o->act[1] != before) {
+            o->act[3] = 0;
+            o->act[2] = 0;
+            Char_RunKindStep(o);
+        }
+        break;
+    case 2:
+        Char_RunKindStep(o);
+        o->act[0] = 1;
+        o->act[1] = Char_GetStepToward(o, o->unkFDC, 0x600);
+        switch (o->act[1]) {
+        case 3:
+            o->act[1] = 0x15;
+            break;
+        case 1:
+            o->act[1] = 2;
+            break;
+        case 2:
+            o->act[1] = 1;
+            break;
+        case 0x15:
+            o->act[1] = 9;
+            o->act[3] = 0;
+            o->act[2] = 0;
+            o->wayStep = 4;
+            break;
+        }
+        break;
+    case 3:
+        Char_RunKindStep(o);
+        if (o->act[1] != 0x15) {
+            o->wayStep = 4;
+            o->act[0] = 1;
+            o->act[1] = 9;
+            o->act[3] = 0;
+            o->act[2] = 0;
+        }
+        break;
+    case 4:
+        if (Char_GetFloorDistance(o, o->unkFDC) < 20.0f) {
+            o->unkFCC = 0;
+        }
+        Char_TurnToward(o, 2);
+        Char_RunKindStep(o);
+        break;
+    }
+}
+
+/* Puts the actor in action 1, substate 0x48 or 0x49 by a flag, then runs its secondary action. */
+void tick_FB7_eight_action_one_48_or_49_with_command_halfword_candidate(DrawObjFull *o) {
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+#ifdef VERSION_F2
+        if (FIELD(o, s8, 0x1167) == 0) {
+#else
+        FIELD(o, s16, 0x522) = FIELD(o, s16, 0xFD4);
+        if (FIELD(o, s8, 0x1155) == 0) {
+#endif
+            o->act[0] = 1;
+            o->act[1] = 0x48;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        } else {
+            o->act[0] = 1;
+            o->act[1] = 0x49;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        }
+    case 2:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+        break;
+    case 3:
+        o->unkFCC = 0;
+        break;
+    }
+}
+
+/* Moves the actor from action 1 to action 2 and then runs its secondary action once. */
+void tick_FB7_nine_enter_action_two_and_acknowledge_dispatch_phase_candidate(DrawObjFull *o) {
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        if (o->act[0] != 2) {
+            if (o->act[0] == 1) {
+                o->act[0] = 2;
+                o->act[1] = 0;
+                o->act[2] = 0;
+                o->act[3] = 0;
+                Char_SaveStart(o);
+            } else {
+                o->wayStep = 3;
+            }
+        }
+        break;
+    case 2:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+    case 3:
+        o->unkFCC = 0;
+        break;
+    }
+}
+
+void tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate(DrawObjFull *o) {
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        if (o->act[0] == 2) {
+            select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+            o->wayStep = 3;
+        } else if (o->act[0] == 1) {
+            o->act[0] = 2;
+            o->act[1] = 0;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        } else {
+            o->wayStep = 5;
+        }
+        break;
+    case 2:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+        if (o->act[1] == 1) {
+            select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+            o->wayStep++;
+        }
+        break;
+    case 3:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+        if (o->act[1] == 1) {
+            o->wayStep++;
+        }
+        break;
+    case 4:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+    case 5:
+        o->unkFCC = 0;
+        break;
+    }
+}
+
+/* Puts an actor in action 2 into substate 7 and runs it until it is back in action 1. */
+void tick_FB7_eleven_action_two_substate_seven_until_return_to_action_one_candidate(DrawObjFull *o) {
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        if (o->act[0] == 2) {
+            o->act[0] = 2;
+            o->act[1] = 7;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        } else {
+            o->wayStep = 4;
+        }
+        break;
+    case 2:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+        if (o->act[0] == 1) {
+            o->wayStep++;
+        }
+        break;
+    case 3:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+    case 4:
+        o->unkFCC = 0;
+        break;
+    }
+}
+
+/* Repeats the aimed action on its target: File 2 also keeps the gun turned toward the target. */
+void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(DrawObjFull *o) {
+#ifdef VERSION_F2
+    DrawObjFull *target;
+
+#endif
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        if (o->act[0] == 2) {
+            o->unk24 = Char_PickAimTarget(o);
+            if (o->act[1] == 1) {
+                select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+                o->wayStep = 3;
+            } else {
+                o->act[0] = 2;
+                o->act[1] = 0;
+                o->act[2] = 0;
+                o->act[3] = 0;
+                Char_SaveStart(o);
+            }
+        } else if (o->act[0] == 1) {
+            o->act[0] = 2;
+            o->act[1] = 0;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        } else {
+            o->wayStep = 7;
+        }
+        break;
+    case 2:
+#ifdef VERSION_F2
+        Char_LeanToAim(o);
+        target = func_0063E0D0(o->unkCDC);
+        if (target != NULL) {
+            o->unk92 = func_00346C50(o->unk38, target->unk38);
+        }
+#endif
+        dispatch_actor_secondary_action_immediately_candidate(o);
+        if (o->act[1] == 1) {
+            select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+            o->wayStep++;
+        }
+        break;
+    case 3:
+#ifdef VERSION_F2
+        Char_LeanToAim(o);
+#endif
+        dispatch_actor_secondary_action_immediately_candidate(o);
+        if (o->act[1] == 1) {
+            o->wayStep++;
+        }
+        if (o->act[0] == 1) {
+            if (o->act[1] == 0x3F) {
+                o->wayStep = 8;
+            }
+        }
+        break;
+    case 4:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+        if (--((Npc *)o)->unk113C != 0) {
+            select_resource_use_action_from_quantity_class_template_and_character_flags(o);
+            o->wayStep = 3;
+            o->unk24 = Char_PickAimTarget(o);
+#ifdef VERSION_F2
+            Char_LeanToAim(o);
+#endif
+        } else {
+            o->wayStep++;
+            o->act[0] = 2;
+            o->act[1] = 7;
+            o->act[2] = 0;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+        }
+        break;
+    case 5:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+        if (o->act[0] == 1) {
+            o->wayStep++;
+        }
+        break;
+    case 6:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+    case 7:
+        o->unkFCC = 0;
+        break;
+    case 8:
+        dispatch_actor_secondary_action_immediately_candidate(o);
+        if (o->act[1] != 0x3F) {
+            o->wayStep = 0;
+        }
+        break;
+    }
+}
+
+/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
+void tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_candidate(DrawObjFull *o) {
+    u8 before = o->act[1];
+
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        o->act[0] = 1;
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)o->unkFF4, 0x400);
+        switch (o->act[1]) {
+        case 3:
+            o->wayStep = 4;
+            break;
+        case 1:
+            o->wayStep = 2;
+            break;
+        case 2:
+            o->wayStep = 2;
+            break;
+        case 0x15:
+            o->wayStep = 3;
+            break;
+        }
+        if (o->act[1] != before) {
+            o->act[3] = 0;
+            o->act[2] = 0;
+            Char_RunKindStep(o);
+        }
+        break;
+    case 2:
+        Char_RunKindStep(o);
+        o->act[0] = 1;
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)o->unkFF4, 0x400);
+        if (o->act[1] == 3) {
+            o->wayStep = 4;
+            o->act[3] = 0;
+            o->act[2] = 0;
+        }
+        break;
+    case 3:
+        Char_RunKindStep(o);
+        if (o->act[1] != 0x15) {
+            o->wayStep = 4;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[3] = 0;
+            o->act[2] = 0;
+        }
+        break;
+    case 4:
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[3] = 0;
+        o->act[2] = 0;
+        o->unkFCC = 0;
+        break;
+    }
+}
+
+/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
+void tick_FB7_fifteen_classify_command_yaw_then_point_steer_substate_six_candidate(DrawObjFull *o) {
+    u8 before = o->act[1];
+
+    switch (o->wayStep) {
+    case 0:
+        o->wayStep++;
+    case 1:
+        o->wayStep++;
+        o->act[0] = 1;
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)o->unkFF4, 0x600);
+        switch (o->act[1]) {
+        case 3:
+            o->wayStep = 4;
+            o->act[1] = 6;
+            break;
+        case 1:
+            o->wayStep = 2;
+            break;
+        case 2:
+            o->wayStep = 2;
+            break;
+        case 0x15:
+            o->wayStep = 3;
+            break;
+        }
+        if (o->act[1] != before) {
+            o->act[3] = 0;
+            o->act[2] = 0;
+            Char_RunKindStep(o);
+        }
+        break;
+    case 2:
+        Char_RunKindStep(o);
+        o->act[0] = 1;
+        o->act[1] = classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(o, (s16)o->unkFF4, 0x600);
+        if (o->act[1] == 3) {
+            o->act[1] = 6;
+        }
+        if (o->act[1] == 6) {
+            o->wayStep = 4;
+            o->act[3] = 0;
+            o->act[2] = 0;
+        }
+        break;
+    case 3:
+        Char_RunKindStep(o);
+        if (o->act[1] != 0x15) {
+            o->wayStep = 4;
+            o->act[0] = 1;
+            o->act[1] = 6;
+            o->act[3] = 0;
+            o->act[2] = 0;
+        }
+        break;
+    case 4:
+        Char_TurnToward(o, 1);
+        Char_RunKindStep(o);
+        break;
+    }
+}
+
+/* A bone's world matrix from its parent's (whose scale px, py, pz it takes back out): its own
+   scale (0x104, also into scale for its children), turn (0x40) and place (0x70). */
+void compose_model_node_matrix(u8 *bone, f32 *parent, f32 *scale, f32 px, f32 py, f32 pz) {
+    f32 m110[16];
+    f32 mD0[16];
+    f32 m90[16];
+    f32 m50[16];
+
+    flmatInit(m110);
+    scale[0] = *(f32 *)(bone + 0x104);
+    scale[1] = *(f32 *)(bone + 0x108);
+    scale[2] = *(f32 *)(bone + 0x10C);
+    flmatMakeScale(m110, scale[0], scale[1], scale[2]);
+    flmatInit(mD0);
+    mD0[0] = 1.0f / px;
+    mD0[5] = 1.0f / py;
+    mD0[10] = 1.0f / pz;
+    mD0[12] = *(f32 *)(bone + 0x70);
+    mD0[13] = *(f32 *)(bone + 0x74);
+    mD0[14] = *(f32 *)(bone + 0x78);
+    flmatInit(m90);
+    flmatMul33(m90, m110, (f32 *)(bone + 0x40));
+    flmatMul(m50, m90, mD0);
+    flmatMul((f32 *)bone, m50, parent);
+}
+
+/* Updates the skeleton from its root bone under the world matrix m. */
+void update_model_hierarchy(void *root, f32 *m) {
+    walk_model_node_child(root, m, 1.0f, 1.0f, 1.0f);
+}
+
+/* Updates bone and its children and siblings from parent: each with an IK chain on it runs its
+   callback (0x178; compose_model_node_matrix also gets the scale and may change it for the children). */
+void walk_model_node_child(u8 *bone, f32 *parent, f32 sx, f32 sy, f32 sz) {
+    IkChain *ik;
+    void (*cb)();
+    f32 *pz;
+    f32 *py;
+    f32 s[3];
+
+    py = &s[1];
+    pz = &s[2];
+    s[0] = sx;
+    *py = sy;
+    *pz = sz;
+    ik = *(IkChain **)(bone + 0x17C);
+    if (ik != NULL && ik->on) {
+        cb = *(void (**)())(bone + 0x178);
+        if (cb == (void (*)())compose_model_node_matrix) {
+            compose_model_node_matrix(bone, parent, s, sx, sy, sz);
+        } else {
+            cb(ik, bone, parent);
+        }
+    }
+    if (*(u8 **)(bone + 0xD0) != NULL) {
+        walk_model_node_child(*(u8 **)(bone + 0xD0), (f32 *)bone, s[0], *py, *pz);
+    }
+    if (*(u8 **)(bone + 0xCC) != NULL) {
+        walk_model_node_child(*(u8 **)(bone + 0xCC), parent, sx, sy, sz);
+    }
+}
+
+/* The chain's middle bone: posed with its first (solve_two_link_model_constraint). */
+void func_005A5370(IkChain *ik, u8 *bone, f32 *parent) {
+}
+
+/* The chain's first bone: aims the two bones at the target (0xAC), bending at the middle by
+   the cosine rule, or straight when it is out of reach; the up vector by mode (0 none, 1 in
+   the parent's frame, 2 a point). */
+#ifdef NON_MATCHING   /* register allocation and scheduling differ; logic follows the asm */
+void solve_two_link_model_constraint(IkChain *ik, u8 *bone, f32 *parent) {
+    f32 m70[16];
+    f32 mB0[16];
+    f32 mF0[16];
+    f32 m130[16];
+    f32 m170[16];
+    f32 m1B0[16];
+    f32 m1F0[16];
+    f32 m230[16];
+    Vec3 sc;
+    f32 d[3];
+    f32 u[3];
+    f32 *dy;
+    f32 *dz;
+    f32 *r1;
+    f32 *r4;
+    f32 *r5;
+    f32 len0;
+    f32 len1;
+    f32 l2;
+    f32 a2;
+    f32 b2;
+    f32 c;
+    f32 sn;
+
+    flmatInit(m70);
+    flmatRotX33(m70, ik->unkBC);
+    sc = D_006D7550;
+    compose_model_node_matrix(bone, parent, &sc.x, *(f32 *)(*(u8 **)(bone + 0xC8) + 0x104), *(f32 *)(*(u8 **)(bone + 0xC8) + 0x108),
+                  *(f32 *)(*(u8 **)(bone + 0xC8) + 0x10C));
+    flmatCopy(m1F0, (f32 *)bone);
+    dy = &d[1];
+    dz = &d[2];
+    d[0] = ik->tgt[0] - m1F0[12];
+    *dy = ik->tgt[1] - m1F0[13];
+    *dz = ik->tgt[2] - m1F0[14];
+    switch (ik->mode) {
+    case 2:
+        u[0] = ik->up[0] - m1F0[12];
+        u[1] = ik->up[1] - m1F0[13];
+        u[2] = ik->up[2] - m1F0[14];
+        break;
+    case 1:
+        flvecApplyMat33(u, ik->up, parent);
+        break;
+    case 0:
+        break;
+    }
+    build_orthonormal_basis_from_xy_inputs_candidate(m1F0, d, u);
+    flmatInit(m1B0);
+    flmatRotX33(m1B0, ik->angle);
+    flmatMul2(m1B0, m1F0);
+    flmatCopy(m1F0, m1B0);
+    len0 = ik->len0;
+    len1 = ik->len1;
+    l2 = d[0] * d[0] + *dy * *dy + *dz * *dz;
+    a2 = len0 * len0;
+    b2 = len1 * len1;
+    c = func_00341860(l2);
+    if (!(c < len0 + len1)) {
+        flmatMul(m1B0, m70, m1F0);
+        flmatCopy(m1F0, m1B0);
+        flmatMul((f32 *)ik->b0, ik->m0, m1F0);
+        flmatMul((f32 *)ik->b1, ik->m1, m1F0);
+        *(f32 *)(ik->b1 + 0x30) += m1F0[0] * len0;
+        *(f32 *)(ik->b1 + 0x34) += m1F0[1] * len0;
+        *(f32 *)(ik->b1 + 0x38) += m1F0[2] * len0;
+        return;
+    }
+    flmatInit(m230);
+    c = (a2 + l2 - b2) / (2.0f * c * len0);
+    if (c == 1.0f) {
+        sn = 0.0f;
+    } else {
+        sn = func_00341860(1.0f - c * c);
+    }
+    m230[0] = c;
+    r1 = &m230[1];
+    *r1 = sn;
+    r4 = &m230[4];
+    *r4 = -sn;
+    r5 = &m230[5];
+    *r5 = c;
+    flmatMul(m170, m230, m1F0);
+    flmatMul(mF0, m70, m170);
+    flmatMul((f32 *)ik->b0, ik->m0, mF0);
+    c = (b2 + a2 - l2) / (2.0f * len0 * len1);
+    if (c == 1.0f) {
+        sn = 0.0f;
+    } else {
+        sn = func_00341860(1.0f - c * c);
+    }
+    m230[0] = -c;
+    *r1 = -sn;
+    *r4 = sn;
+    *r5 = -c;
+    m230[12] = ik->len0;
+    m230[13] = 0.0f;
+    m230[14] = 0.0f;
+    flmatMul(m130, m230, m170);
+    flmatMul(mB0, m70, m130);
+    flmatMul((f32 *)ik->b1, ik->m1, mB0);
+}
+#endif
+
+/* (angle goes in f12 wherever it is listed; listed third, callers load it first, as the original does) */
+#ifdef NON_MATCHING /* first draft; 254 instructions differ (original: 279) */
+void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *b0, u8 *b1, u8 *b2, f32 *scale, f32 x, f32 y, f32 z) {
+    f32 m[16];
+    f32 r[16];
+    f32 w0[16];
+    f32 w1[16];
+    f32 w2[16];
+    f32 t[16];
+    f32 inv[16];
+    f32 sc[3];
+    f32 up[3];
+    f32 d[3];
+    f32 p[3];
+    f32 n[3];
+    f32 len0;
+    f32 len1;
+
+    sc[0] = scale[0];
+    sc[1] = scale[1];
+    sc[2] = scale[2];
+    up[0] = x;
+    up[1] = y;
+    up[2] = z;
+    flmatMakeScale(m, sc[0], sc[1], sc[2]);
+    BONE_MATRIX(w0, b0);
+    BONE_MATRIX(w1, b1);
+    BONE_MATRIX(w2, b2);
+    d[0] = w2[12] - w0[12];
+    d[1] = w2[13] - w0[13];
+    d[2] = w2[14] - w0[14];
+    build_orthonormal_basis_from_xy_inputs_candidate(m, d, up);
+    flmatInit(r);
+    flmatRotX33(r, -angle);
+    flmatMul(m, r, m);
+    n[0] = m[8];
+    n[1] = m[9];
+    n[2] = m[10];
+    d[0] = w1[12] - w0[12];
+    d[1] = w1[13] - w0[13];
+    d[2] = w1[14] - w0[14];
+    len0 = func_00341860(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+    flmatCopy(t, w0);
+    build_orthonormal_basis_from_xz_inputs_candidate(t, d, n);
+    flmatInvert(inv, t);
+    flmatMul(ik->m0, w0, inv);
+    d[0] = w2[12] - w1[12];
+    d[1] = w2[13] - w1[13];
+    d[2] = w2[14] - w1[14];
+    len1 = func_00341860(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
+    flmatCopy(t, w1);
+    build_orthonormal_basis_from_xz_inputs_candidate(t, d, n);
+    flmatInvert(inv, t);
+    flmatMul(ik->m1, w1, inv);
+    ik->mode = mode;
+    ik->on = 1;
+    ik->up[0] = x;
+    ik->up[1] = y;
+    ik->up[2] = z;
+    ik->angle = angle;
+    ik->b0 = b0;
+    ik->b1 = b1;
+    ik->len0 = len0;
+    ik->len1 = len1;
+    ik->unkBC = 0.0f;
+    *(void **)(b0 + 0x178) = solve_two_link_model_constraint;
+    *(void **)(b0 + 0x17C) = ik;
+    *(void **)(b1 + 0x178) = func_005A5370;
+    *(void **)(b1 + 0x17C) = ik;
+    *(void **)(b2 + 0x178) = compose_model_node_matrix;
+    *(void **)(b2 + 0x17C) = ik;
+}
+#endif
+
+/* The feet on the floor: with any chain on, each leg's chain (0x560, 0x620) aims at its foot
+   and lifts it to the floor under it (0xAA0, 0xAA4), then the skeleton is posed again when
+   one moved. */
+void func_005A5BA0(DrawObjFull *o) {
+    f32 m110[16];
+    f32 mD0[16];
+    f32 m90[16];
+    f32 m50[16];
+    f32 p[3];
+    u8 k;
+    u8 *bones = (u8 *)o->model + 0x820;
+    u32 i;
+    u8 n;
+    u8 want; /* match: a byte, so the floor kind loads with daddiu */
+    u8 r;
+    f32 *py;
+
+    if (D_0048BF88[0]) {
+        func_00346B30(o);
+        return;
+    }
+    n = 0;
+    for (i = 0; i < 7; i++) {
+        n += o->ik[i].on != 0;
+    }
+    if (!n) {
+        func_00346B30(o);
+        return;
+    }
+    switch (o->type) {
+    case 0:
+    case 1:
+        D_0023BE78 = o->unkB9B == 3 ? D_006D7580[o->unkB98] : D_006D7560[o->unkB98];
+        D_0023BE78 +=
+            o->unkAA8 * (o->unkB4[1] / (o->unkBB4 ? D_006E2490[o->unkBB4 - 1].scale : D_006E6CB0[o->unkB98][0]));
+        D_0023BE74 = 0.0f;
+        break;
+    default:
+        D_0023BE78 = 10.0f;
+        D_0023BE78 += o->unkAA8;
+        D_0023BE74 = 0.0f;
+        break;
+    }
+    func_00346B30(o);
+    if (!(o->ik[0].on | o->ik[1].on)) {
+        return;
+    }
+    flmatCopy(m90, *(f32 **)(bones + 0x1C));
+    flmatCopy(m110, *(f32 **)(bones + 0x24));
+    flmatCopy(m50, *(f32 **)(bones + 0x10));
+    flmatCopy(mD0, *(f32 **)(bones + 0x18));
+    flmatGetTrans(o->ik[0].tgt, m110);
+    o->ik[0].up[0] = m90[12] - 50.0f * m90[0];
+    o->ik[0].up[1] = m90[13] - 50.0f * m90[1];
+    o->ik[0].up[2] = m90[14] - 50.0f * m90[2];
+    flmatGetTrans(o->ik[1].tgt, mD0);
+    o->ik[1].up[0] = m50[12] + 50.0f * m50[0];
+    o->ik[1].up[1] = m50[13] + 50.0f * m50[1];
+    o->ik[1].up[2] = m50[14] + 50.0f * m50[2];
+    switch (o->type) {
+    case 0:
+        /* match: both arms give 0xFF, and the original keeps the two branches */
+        switch (o->unk54F) {
+        case 0:
+            want = 0xFF;
+            break;
+        default:
+            want = 0xFF;
+            break;
+        }
+        break;
+    case 1:
+        want = 0xFF;
+        break;
+    case 2:
+        want = 0xFF;
+        break;
+    }
+    py = &p[1];
+    *(Vec3 *)p = *(Vec3 *)o->ik[0].tgt;
+    *py = o->unk38[1];
+    if (o->unk174 == 1) {
+        o->unkAA0 = Coll_GetFloorHeight(p, &k, want);
+        o->unkAA0 += D_0023BE78 + D_0023BE74;
+    } else {
+        o->unkAA0 = Coll_GetFloorHeight(p, &k, 0xFF);
+        o->unkAA0 += D_0023BE78;
+    }
+    *(Vec3 *)p = *(Vec3 *)o->ik[1].tgt;
+    *py = o->unk38[1];
+    if (o->unk174 == 1) {
+        o->unkAA4 = Coll_GetFloorHeight(p, &k, want);
+        o->unkAA4 += D_0023BE78 + D_0023BE74;
+    } else {
+        o->unkAA4 = Coll_GetFloorHeight(p, &k, 0xFF);
+        o->unkAA4 += D_0023BE78;
+    }
+    r = 0;
+    if (o->ik[0].tgt[1] < o->unkAA0) {
+        o->ik[0].tgt[1] = o->unkAA0;
+        r = 1;
+    }
+    if (o->ik[1].tgt[1] < o->unkAA4) {
+        r |= 2;
+        o->ik[1].tgt[1] = o->unkAA4;
+    }
+    if (r) {
+        update_model_hierarchy(*(void **)bones, (f32 *)((u8 *)o + 0x50));
+    }
+}
+
+/* Fits two-link constraint frames to the actor's model bones. */
+void func_005A5FC0(DrawObjFull *obj) {
+    u8 *bones;
+
+    if (D_0048BF60.unk28 != 0) {
+        return;
+    }
+    bones = (u8 *)obj->model + 0x820;
+    if (*(s32 *)bones != 0 && bones != NULL) {
+        construct_two_link_constraint_frames((IkChain *)((u8 *)obj + 0x560), 2, D_00239E00, *(u8 **)(bones + 0x1C), *(u8 **)(bones + 0x20),
+                      *(u8 **)(bones + 0x24), obj->unkB4, 1.0f, 0.0f, 0.0f);
+        construct_two_link_constraint_frames((IkChain *)((u8 *)obj + 0x620), 2, D_00239E04, *(u8 **)(bones + 0x10), *(u8 **)(bones + 0x14),
+                      *(u8 **)(bones + 0x18), obj->unkB4, -1.0f, 0.0f, 0.0f);
+    }
+}
+
+/* Clears byte 2 of the room's 16 texture animations (0x60 each at 0x4730). */
+void clear_active_byte_in_sixteen_interaction_records(void) {
+    s32 i;
+
+    for (i = 15; i >= 0; i--) {
+        (D_00470090 + VER(0x4730, 0x4F40) + i * 0x60)[2] = 0;
+    }
+}
+
+/* Each frame: the players' pending func_00540750, then the switches' animations. */
+#pragma push
+
+#pragma optimization_level 4
+
+void service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate(void) {
+    s32 i;
+    u8 p;
+    u8 *a;
+    u8 *c;
+
+    if (is_idle() == 1) {
+        for (i = 0; i < D_0023BE14; i++) {
+            if (ROOMSW->pend[i] != 0 && D_00476DD0[i].unk54F != 0x32) {
+                ROOMSW->pend[i] = 0;
+                func_00540750(&D_00476DD0[i]);
+            }
+        }
+    } else {
+        p = D_0048BF60.unk1D;
+        a = ROOMSW->pend;
+        if (a[p] != 0 && D_00476DD0[p].unk54F != 0x32) {
+            a[p] = 0;
+            func_00540750(&D_00476DD0[p]);
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate(i);
+        if (ROOMSW->sw[i].state != 2) {
+            continue;
+        }
+        a = D_006ED840[ROOMSW->sw[i].anim];
+        if (ROOMSW->sw[i].unk2 != 0 && ROOMSW->sw[i].unk1 == 2) {
+            c = a + ROOMSW->sw[i].step;
+            if ((a + ROOMSW->sw[i].step)[1] != 0xFF) {
+                if (D_006ED780[c[1]][0] != 2) {
+                    ROOMSW->sw[i].state = 1;
+                    restart_scene_slot_curve_from_direct_remap_selector_candidate(a[ROOMSW->sw[i].step], i);
+                }
+            } else {
+                ROOMSW->sw[i].unk1 = D_006ED780[c[-1]][1];
+                ROOMSW->sw[i].state = 0;
+            }
+        } else {
+            ROOMSW->sw[i].step++;
+            c = a + ROOMSW->sw[i].step;
+            if (*c != 0xFF) {
+                ROOMSW->sw[i].unk1 = D_006ED780[*c][0];
+                ROOMSW->sw[i].state = 1;
+                restart_current_scene_program_curve_group_at_existing_cursor_candidate(i);
+            } else {
+                ROOMSW->sw[i].unk1 = D_006ED780[c[-1]][1];
+                ROOMSW->sw[i].state = 0;
+            }
+        }
+    }
+}
+
+#pragma pop
+
+/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_41_f2.c. */
+void apply_model_style_override_and_advance_interaction_records_candidate(void) {
+    s32 i;
+    u8 *g;
+    u8 *f;
+    u8 *e;
+
+    g = D_00470090;
+    if (FIELD(D_00470090, s32, 0x894) != -1) {
+        for (i = 0; i < 128; i++) {
+            *(s32 *)(g + i * 4 + 0x920) = FIELD(g, s32, 0x894);
+        }
+    }
+    if (disabled_feature_query_zero(0x64) != 0 && D_00306590.scenario == 1 && D_00306590.unk1C == 0x19) {
+        func_00663560();
+    }
+    for (i = 0; i < 16; i++) {
+        e = g + i * 0x60;
+        if (*(f = e + 0x473B) != 0 && e[0x4733] == 0) {
+            choose_scene_slot_program_from_resource_type_and_room_variant_candidate(i);
+            *f = 0;
+        }
+    }
+    service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate();
+    for (i = 23; i >= 0; i--) {
+        *(s16 *)(D_00470090 + i * 2 + 0x4700) = 0;
+    }
+}
+
+void bind_model_slot_to_external_pose_and_copy_current_pose(u8 k, Mat44 *m) {
+    D_00472D00[k >> 5] |= 1 << (k & 0x1F);
+    D_00472D10[k] = m;
+    *m = D_00470BB0[k];
+}
+
+/* Sets the room's 0x80 words at 0x920 to -1. */
+void reset_all_128_model_slot_style_words_to_minus_one(void) {
+    s32 i;
+
+    for (i = 127; i >= 0; i--) {
+        *(s32 *)(D_00470090 + i * 4 + 0x920) = -1;
+    }
+}
+
+/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_41_f2.c. */
+/* Task of a character handing over an item (action 1 step 0x24): makes the item, says the character's line when it
+   is not our player, and removes the item when the action ends. */
+void start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate(
+    ItemVoiceTask *task) {
+    DrawObjFull *p = task->who;
+    Tbl8 voices = D_006D79D0;
+
+    if (p->act[0] != 1 || p->act[1] != 0x24) {
+        task->step = 0xFF;
+    }
+    switch (task->step) {
+    case 0:
+        task->step++;
+        task->slot = p->unkC7F;
+        start_item_action_nine(task->slot);
+        if (is_idle() == 1) {
+            if (p->kind != 0) {
+                request_mode2_spk_text_with_sixty_lifetime_and_priority_one(0);
+                request_actor_voice_stream(p, 0, voices.v[p->unkB98]);
+            }
+        } else if (p->kind != D_0048BF60.unk1D) {
+            request_mode2_spk_text_with_sixty_lifetime_and_priority_one(0);
+            request_actor_voice_stream(p, 0, voices.v[p->unkB98]);
+        }
+        break;
+    case 1:
+        break;
+    default:
+        if (task->slot != 0) {
+            ItemSlot_RemoveObj(task->slot);
+        }
+        func_005436F0(task);
+        break;
+    }
+}
+
+void create_flag_gated_periodic_effect_task_at_source_payload_xyz_candidate(Zone *z) {
+    ZoneTask *t = create_callback_task(z, Zone_RunPeriodicEffect);
+
+    if (t != NULL) {
+        *(F3 *)t->pos = *(F3 *)&z->unk44;
+    }
+}
+
+/* Spawns a random effect at the zone's point at a steady interval until the flag the zone names is set. */
+void Zone_RunPeriodicEffect(ZoneTask *t) {
+    Zone *z = t->owner;
+#ifdef VERSION_F2
+    Vec4f tint = D_00719910;
+#endif
+    u16 f = z->unk52;
+
+    if (f & 0x8000) {
+        if (Map_IsLevelShown(f & VER(0x3FFF, 0x1FFF))) {
+            t->state = 3;
+        }
+#ifdef VERSION_F2
+    } else if (f & 0x4000) {
+        s32 i;
+
+        for (i = 0; i < *(u8 *)&D_0048AEA9; i++) { /* match: read through the address, so the count is reloaded each pass */
+            if (*(u16 *)((u8 *)&D_0048AC10 + 0x12F6 + i * 2) == (z->unk52 & 0x1FFF)) {
+                t->state = 3;
+            }
+        }
+#endif
+    } else {
+        if (test_byte_bank_flag_unbounded(f)) {
+            t->state = 3;
+        }
+    }
+    switch (t->state) {
+    case 0:
+        t->state++;
+        t->timer = 0;
+        t->unkE = 0;
+    case 1:
+        if (--t->timer < 0) {
+#ifdef VERSION_F2
+            if (z->unk52 & 0x4000) {
+                func_005AFE00(t->pos, &t->unkE, tint.v);
+            } else
+#endif
+            {
+                spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate(t->pos, &t->unkE);
+            }
+            t->state++;
+            t->timer = 0;
+        }
+        break;
+    case 2:
+        t->timer++;
+        if (t->timer >= 4) {
+            t->timer = t->unkE & 0xFFF;
+            t->state = 1;
+        }
+        break;
+    default:
+        func_005436F0(t);
+        break;
+    }
+}
+
+/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
+void func_005A9D20(void) {
+    Npc *n;
+    u32 i;
+
+    D_0023BF48 = 1;
+    for (i = 0; i < 8; i++) {
+        Char_StepMove(&D_00476DD0[i]);
+    }
+    for (n = D_0023BE04; n != NULL; n = n->next) {
+        Char_StepMove(n);
+    }
+    D_0023BF48 = 0;
+    walk_secondary_actor_list_apply_collision_and_surface_state_candidate();
+}
+
+void reset_and_transform_collision_points_for_eight_active_primary_actors_candidate(void) {
+    DrawObjFull *p;
+    u8 i;
+
+    for (i = 0; i < 8; i++) {
+        p = &D_00476DD0[i];
+        if (p->active != 0) {
+            reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate(p);
+            transform_terminated_model_joint_collision_points_into_world_xyz_candidate(p);
+        }
+    }
+}
+
+void func_005ABB40(void) {
+    Npc *n;
+
+    for (n = D_0023BE04; n != NULL; n = n->next) {
+        reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate(n);
+        transform_terminated_model_joint_collision_points_into_world_xyz_candidate(n);
+    }
+}
+
+void func_005ABB80(void) {
+    DrawObjFull *t;
+
+    for (t = D_0023BDF4; t != NULL; t = t->next) {
+        reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate(t);
+        if (FIELD(t, s32, VER(0xC94, 0xCB0)) & 2) {
+            transform_terminated_collision_points_by_actor_matrix50_candidate(t);
+        } else {
+            transform_terminated_model_joint_collision_points_into_world_xyz_candidate(t);
+        }
+    }
+}
+
+/* Clears bit n + 28 of D_003938E8. */
+void clear_indexed_upper_scene_render_mask_bit_candidate(s32 n) {
+    D_003938E8[0] &= ~(0x1000 << (n + 0x10));
+}
+
+/* Sets bit n + 28 of D_003938E8. */
+void set_indexed_upper_scene_render_mask_bit_candidate(s32 n) {
+    D_003938E8[0] |= 0x1000 << (n + 0x10);
+}
+
+void spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate(f32 *pos, s16 *wait) {
+    Obj250L *e;
+    s16 n;
+    s16 t;
+
+    e = create_child_render_work_and_optional_parent_matrix_candidate(NULL, pos, 0, (random_number(1) & 0xFFFF) % 3 + 0x24, 0, 0x1A193, tick_child_rotation_effect);
+    if (e == NULL) {
+        return;
+    }
+    *(GlintVec *)&e->pos = *(GlintVec *)pos;
+    e->unkC = 0;
+    e->unkF0 = 30.0f;
+    n = *wait >> 12;
+    t = (n == 2) ? 0 : n + 1;
+    *wait = t << 12;
+    if (t == 0) {
+        n = e->unkE / 2 + t * 30 - 4;
+    } else {
+        n = e->unkE / 2 + (t + 1) * 30 - 4;
+    }
+    if (n < 0) {
+        n = 0;
+    }
+    *wait |= n;
+}
+
+/* A splash effect (0x41) at t's model's point 0x848 (x, z) and t's height. */
+#ifdef VERSION_F2
+void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o) {
+    func_005B0640(o, 10, 1.0f);
+#else
+void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(u8 *t) {
+    f32 v[3];
+    Obj250L *e;
+    u8 *m = FIELD(t, u8 *, 0x34);
+
+    v[0] = FIELD(FIELD(m, u8 *, 0x848), f32, 0x30);
+    v[1] = FIELD(t, f32, 0x3C);
+    v[2] = FIELD(FIELD(m, u8 *, 0x848), f32, 0x38);
+    e = create_child_render_work_and_optional_parent_matrix_candidate(NULL, v, -1, 0x41, 0, 0x1A193, update_effect_with_random_yaw);
+    if (e != NULL) {
+        e->unk23E = 0x100;
+        FIELD(e, f32, 0xA8) = D_00239DCC;
+#endif
+    }
+#ifndef VERSION_F2
+}
+#endif
+
+/* Makes a hidden effect of kind 0x1A that starts at o's matrix and follows o, adding effect 0x10 as it goes. */
+void construct_type1a_effect_copying_parent_matrix_candidate(DrawObjFull *o) {
+    Obj250L *p;
+
+    if ((p = create_render_work_for_resolved_resource_candidate(0x12)) != NULL) {
+        p->unk0 = 1;
+        p->unk2 = 6;
+        p->unk1 = 0;
+        p->unk30 = 0;
+        p->id = 0x12;
+        p->unk1F4 = D_00363950;
+        p->kind = 0x1A;
+        p->update = follow_parent_and_emit_effect10;
+        p->unk4 = 0;
+        p->draw = VER(D_00341EB0, func_00341EB0);
+        p->target = o;
+        p->unk50 = *(Mat44 *)o->unk50;
+        p->mtx = &p->unk50;
+        p->flags = 0x8193;
+    }
+}

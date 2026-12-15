@@ -64,40 +64,40 @@ extern "C" {
 #endif
 
 #ifndef NO_MD2
-#include "openbn/sslc-2.1.0/crypto/md2/md2.h"
+#include "ssl/crypto/md2/md2.h"
 #endif
 #ifndef NO_MD5
-#include "openbn/sslc-2.1.0/crypto/md5/md5.h"
+#include "ssl/crypto/md5/md5.h"
 #endif
 #if !defined(NO_SHA) || !defined(NO_SHA1)
-#include "openbn/sslc-2.1.0/crypto/sha/sha.h"
+#include "ssl/crypto/sha/sha.h"
 #endif
 #ifndef NO_RIPEMD
-#include "openbn/sslc-2.1.0/crypto/ripemd/ripemd.h"
+#include "ssl/crypto/ripemd/ripemd.h"
 #endif
 #ifndef NO_DES
-#include "openbn/sslc-2.1.0/crypto/des/des.h"
+#include "ssl/crypto/des/des.h"
 #endif
 #ifndef NO_RC4
-#include "openbn/sslc-2.1.0/crypto/rc4/rc4.h"
+#include "ssl/crypto/rc4/rc4.h"
 #endif
 #ifndef NO_RC2
 #include "nethttp/sslc-2.1.0/crypto/rc2/rc2.h"
 #endif
 #ifndef NO_RC5
-#include "openbn/sslc-2.1.0/crypto/rc5/rc5.h"
+#include "ssl/crypto/rc5/rc5.h"
 #endif
 #ifndef NO_BLOWFISH
-#include "openbn/sslc-2.1.0/crypto/bf/blowfish.h"
+#include "ssl/crypto/bf/blowfish.h"
 #endif
 #ifndef NO_CAST
-#include "openbn/sslc-2.1.0/crypto/cast/cast.h"
+#include "ssl/crypto/cast/cast.h"
 #endif
 #ifndef NO_IDEA
-#include "openbn/sslc-2.1.0/crypto/idea/idea.h"
+#include "ssl/crypto/idea/idea.h"
 #endif
 #ifndef NO_MDC2
-#include "openbn/sslc-2.1.0/crypto/mdc2/mdc2.h"
+#include "ssl/crypto/mdc2/mdc2.h"
 #endif
 
 #define EVP_RC2_KEY_SIZE        16
@@ -126,7 +126,7 @@ extern "C" {
 #endif
 
 #ifndef NO_DH
-#include "openbn/sslc-2.1.0/crypto/dh/dh.h"
+#include "ssl/crypto/dh/dh.h"
 #else
 #define DH  long
 #endif

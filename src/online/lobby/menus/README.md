@@ -1,0 +1,570 @@
+# Menus
+
+**You are in:** [start](../../../README.md) > [src](../../..) > [online](../..) > [lobby](..) > **menus**
+
+**This folder:** The lobby's menus and options.
+
+Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
+
+## Files here
+
+### [afs_files.c](afs_files.c)
+
+| Function | What it does |
+|---|---|
+| `Stream_Server` | Runs clr_eft_work |
+| `load_single_resource` | Loads the picture named at D_005F80F0 as texture 0x4100, unless that one is already there |
+
+### [boottask_f2.c](boottask_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_00594050` | A network task: runs func_005940A0, then NetTask_Frame |
+| `func_00594220` | The task func_001B7A10 puts in slot 4: connects (func_00594270), then runs Obj_FreeAll |
+| `func_00594270` | The task's first step: sets the network up, connects, then keeps the result in D_0031F868 and goes on |
+| `NetTask_Frame` | Step 1 of the boot task's network task, every frame: reads the USB keyboard (kbdExecServer_flag_clear lets kbdExecServer read it again), then runs the network ... |
+
+### [cng01.c](cng01.c)
+
+| Function | What it does |
+|---|---|
+| `request_modal_close_by_id_or_all_marker` | Asks for the modal box with this id to be closed (-1: none) |
+
+### [config_name_entry.c](config_name_entry.c)
+
+| Function | What it does |
+|---|---|
+| `run_configuration_name_editor_then_two_update_finish_delay` | Runs the name editor for one configuration: builds its page, shows the keyboard, stores the accepted name after censoring it, and returns 1 two frames later |
+| `run_named_configuration_confirmation_and_name_edit_candidate` | Asks to confirm a configuration (yes or back), then opens its name editor when it can be renamed |
+| `run_default_configuration_name_and_confirmation_candidate` | Names a new configuration from scratch: name it, choose to keep or retype it, and on cancel ask what to do with the ones already saved |
+
+### [countdown_and_sprites.c](countdown_and_sprites.c)
+
+| Function | What it does |
+|---|---|
+| `Net_DrawCountdown` | Draws the countdown (seconds left, two digits at most) centred on the lower screen |
+| `emit_scaled_sprite` | A textured rectangle at depth z (0 is the far plane, negative wraps to the near end), x scaled to the screen's width, sent with the given packet header |
+| `emit_scaled_browser_textured_sprite_packet_with_caller_depth` | Draws a scaled browser sprite at the depth the caller gives, with the browser's own sprite settings |
+| `Sprite_DrawScaledAlt` | The same rectangle with the second packet header; only File 1 has this copy |
+
+### [end_of_netwk_short.c](end_of_netwk_short.c)
+
+| Function | What it does |
+|---|---|
+| `func_005D1AE0` | Step 2 of the quick entry (screen 13): sends our short record, enters the chosen room (up to 0x708 frames for the answer in unk979), asks for func_0055B020's ... |
+| `func_005D20C0` |  |
+| `init_auto_frontend_mode13` |  |
+| `enter_auto_frontend_mode13` |  |
+| `init_auto_room_exit` |  |
+| `func_005D2AF0` |  |
+| `func_005D2B60` | As consume_room_browse_results, for the plaza list shown with a wait: done or failed, it goes on to the next screen step (D_0062E23F) with D_0062EBA0 at 0x708 |
+| `func_005D2D10` | As func_005D2B60, reading less of each plaza's entry, and clearing D_0062E241 too |
+| `func_005D2E90` |  |
+| `func_005D2F00` |  |
+| `func_005D2F90` |  |
+| `func_005D3010` |  |
+| `func_005D30D0` |  |
+| `func_005D3170` |  |
+| `func_005D31C0` |  |
+| `func_005D3210` |  |
+| `func_005D32A0` |  |
+| `func_005D3380` |  |
+| `func_005D33E0` |  |
+| `func_005D3450` |  |
+| `release_char_selection_assets` |  |
+| `init_sprite_layout` | Sets the mark's shown flag (w + 2) and place (w + 0x3C) for row n; rows 23 and 24 only set its size |
+| `init_char_carousel` | Starts the carousel's slide by one slot: each room's old and new x (D_005ED2C0) and its speed for 8 frames; the one going round the end also crosses its own ... |
+| `advance_char_carousel` | One frame of the carousel's slide: moves each room by its speed times the sine of its swing, wrapping the end one round the screen, and stops each at its new ... |
+| `restore_char_carousel` |  |
+| `func_005D3E30` | Pictures 0x17 and 0x18 glow in a sine: up to full, held for 16 frames, down to nothing, and again |
+| `func_005D4060` |  |
+| `func_005D4A10` |  |
+| `StartFadeOut` |  |
+| `func_005D4A70` | A screen's steps: waits for its menu (unless skipped) to choose 5, plays out for 0x78 frames and returns 1 |
+| `func_005D4BD0` | The same code as func_005415E0, other symbols |
+| `func_005D57A0` | Sets up the new account fields from the typed ones for the page chosen (unk68E7A); page 0x52 clears them all |
+| `func_005D5960` | Writes the changed account into the save file (at 0x960 and 0x96B), keeping the old fields to put back if the save (func_00595B30) fails |
+| `func_005D5B30` |  |
+| `upsert_pending_contact_rows` |  |
+| `collect_contact_identities` | Takes in the four players of the match: their comment into the friend list (counting the meeting), or, for a new one that func_00824140 allows, a row of the ... |
+| `presence_list_net_tick` | Waits for func_00595450 and closes the window as it answered; 1 once done |
+| `presence_list_delay_sfx` | Plays a sound, waits a second, plays another and moves on |
+| `func_005D29E0` | The lobby list's reply: asks for each lobby's status, name and explanation, or shows the server's message |
+| `request_dir2_then_join_option` | The lobby list screen: asks for the lobbies, waits, then enters the chosen one |
+| `initialize_thirty_rooms_and_start_browse` | Opens the plaza list: clears the 30 entries, numbers them and asks the server for them |
+
+Drafts that do not match the game yet: `func_005D22C0`.
+
+### [end_of_netwk_small.c](end_of_netwk_small.c)
+
+| Function | What it does |
+|---|---|
+| `skip_joined_room_phase2` | Does nothing in the released game |
+| `init_auto_frontend_mode12` | Starts the front end's screen 12 at its first step |
+| `request_lobby_cleanup_phase_ninety_nine` | Does nothing in the released game |
+| `dispatch_contact_reconcile` | The friend list: runs the step held in its work (D_0062E230) |
+| `presence_list_reset` | The friend list's first step: removes the old widgets, darkens the screen and starts the sound |
+| `leave_joined_room_after_fade` | Waits for the sound, asks the server to let the player leave the room (func_0055B020), then goes back to the front end's step 1 |
+
+### [front_end_setup_f2.c](front_end_setup_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `screen_gfx_reset` | Resets the screen's graphics and turns the font back on |
+| `menu_state3_step` | Runs the connecting screen |
+| `FrontEnd_ClearFlags` | Clears the online front end's two state flags |
+| `FrontEnd_Setup` | Sets the online front end up from scratch: clears its work, sets up sound, palette, avatars and overlay callbacks, and installs draw_overlay_pool_and_avatars ... |
+| `FrontEnd_Restart` | Sets the online front end up again without reloading the lobby connection's data |
+| `FrontEnd_LoadAssets` | Loads the front end's picture, font and conversion dictionary, a step a frame |
+| `Lobby_RunFrontEnd` | Runs one frame of the lobby front end |
+| `FrontEnd_OpenGameStart` | Frees the lobby's pictures and effects and goes to the game start screen |
+| `read_boot_state_byte` | Returns the low byte of the main program's boot state |
+| `bind_front_end_picture` | Looks the front end's picture up and makes it the current texture |
+| `unused_empty_step` | Does nothing |
+| `draw_two_overlay_chains` | Updates and draws the two overlay chains |
+| `get_boot_state` | Returns the main program's boot state |
+| `Effect_ClearWork` | Clears the effect work |
+| `LobbyPage_RequestReload` | Goes to the screen that reloads the lobby page, at its first step |
+| `ImageHeap_Init` | Initializes the image heap |
+| `gs_free_texture_handle` | Frees a texture: both its halves when it has two |
+
+### [front_subscreen_f1.c](front_subscreen_f1.c)
+
+**File 1 only.**
+
+### [item_label.c](item_label.c)
+
+Drafts that do not match the game yet: `lookup_grouped_obfuscated_item_label_or_scenario_item_literal`.
+
+### [menu_cursor_f2.c](menu_cursor_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_00546CA0` | Widget task: the cursor beside the chosen row; widget 0 scrolls it |
+| `widget_cb_row_highlight` | Widget task: a row's highlight, bright while it is the chosen row |
+| `widget_alpha_fade_out` | Once the row is left, fades the highlight out over 16 frames |
+| `widget_alpha_fade_in` | Once the row is chosen, fades the highlight in over 16 frames |
+| `func_00547640` | Widget task: the backdrop, scrolled up one line every frame |
+| `func_005491C0` | Sets up File 2's two backdrop widgets at D_006357F0 |
+| `func_005499C0` | Widget task: scrolls its texture by D_0024A630 for its row each frame, back to 0 past 0x200 |
+
+### [menu_input_f2.c](menu_input_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `test_requested_held_menu_input_mask` | 1 when a pad bit of mask is held (D_0062DCD0), or the key that stands for the button is down: D_0062DCEA holds a key code that reads as a USB keyboard usage ... |
+
+### [menu_page_lines.c](menu_page_lines.c)
+
+Drafts that do not match the game yet: `func_005969D0`.
+
+### [menu_screens_f2.c](menu_screens_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_005AF620` | Builds the menu screen from D_005E8520 with its cursor (rows 0xE or 0xD when unk976) |
+| `func_005AF780` | Builds the menu screen from D_005E8610 with its cursor (rows 0x1E or 0x1D when unk976) |
+| `func_005B00C0` | Builds the menu screen from D_005E8760, with the cursor at the first row |
+| `func_005BF880` | Starts a list screen: sets its list widget up and makes the widgets of its first list |
+| `MenuScreen_Open` | Goes to screen 10, at its first step |
+
+### [menu_sounds.c](menu_sounds.c)
+
+| Function | What it does |
+|---|---|
+| `request_net_menu_sound_2a` | Plays sound 2 of bank 0 |
+| `request_net_menu_sound_2b` | Plays sound 2 of bank 0 |
+| `request_net_menu_sound_0a` | Plays sound 0 of bank 0 |
+| `request_network_menu_sound_event_three` | Plays sound 3 of bank 0 |
+| `request_network_menu_sound_event_one` | Plays sound 1 of bank 0 |
+| `eft26_e` | Plays sound 0 of bank 0 |
+| `skip_net_frontend_audio_init` | Empty |
+
+### [message_boxes.c](message_boxes.c)
+
+| Function | What it does |
+|---|---|
+| `create_predefined_modal_text_callback` | Starts the message widget with message n |
+
+### [message_markup.c](message_markup.c)
+
+| Function | What it does |
+|---|---|
+| `is_kanji_lead` | a lead byte of a two-byte Shift-JIS character |
+| `extract_bounded_angle_bracket_markup_token_or_end_error` | Copies the text up to the next closing angle bracket into D_0064A9E0 and steps past the bracket; with no bracket within 0x19 bytes or at a two-byte character ... |
+| `markup_tag_apply_attrs` | Finds which tag the text in D_0064A9E0 is and records it in run: its flag bit and its colour, size or line count |
+
+### [message_tags_f2.c](message_tags_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `text_tag_substitute` | Copies src to dst, replacing the tags it knows (D_005EBE50): tags 2 to 4 and unknown ones are kept, tag 8 ends the text |
+| `copy_tag_until_gt` | Copies the tag at src into D_006AE3C0, through its closing bracket, and returns the character after it |
+
+### [obj_pools.c](obj_pools.c)
+
+| Function | What it does |
+|---|---|
+| `Obj_FreeAll` | The front end task's frame once it is set up: clears D_0064AFCB, reads the USB keyboard and runs the lobby |
+
+### [online_front_end_short.c](online_front_end_short.c)
+
+| Function | What it does |
+|---|---|
+| `func_00540240` | Loads what the lobby needs: the font, its textures and the dictionary for the soft keyboard (File 2 loads an image in place of the font) |
+| `func_005402C0` | The front end's first screen: loads the font, then the dictionary for the soft keyboard, and goes on to screen 1 with its countdown set |
+| `Lobby_RunFrame` | The lobby's frame: takes the pad words, then runs the screen D_0062E64A names (0 to 9) |
+| `func_005404B0` | Releases the scene and the widgets and goes to screen 5 |
+| `mark_mode_five_session_notice_state_one` | Sets D_0062EB91 while the front end is in screen 5 of its work |
+| `progress_gauge_advance` | Moves the progress bar on by its step, up to 100 |
+| `func_0054E7A0` | The download list's reply: keeps its rows and the file they describe |
+
+### [online_front_end_small.c](online_front_end_small.c)
+
+| Function | What it does |
+|---|---|
+| `func_00540080` |  |
+| `set_top_menu_state_4` |  |
+| `func_005400D0` |  |
+| `func_00540190` |  |
+| `func_005404A0` |  |
+| `func_00540500` | The online front end's frame: waits on the network (func_005429B0), runs the screen's task (w->unk0) or, while a dialog is up (unk42C), the dialog's, and ... |
+| `func_005407B0` |  |
+| `func_005407D0` |  |
+| `func_005407E0` |  |
+| `func_005407F0` |  |
+| `func_00540820` | The plaza list's task: clears the plaza info, asks for the list (func_005409C0) and then enters the plaza the floor order gives (func_00540AD0) |
+| `func_005409C0` |  |
+| `func_00540AD0` |  |
+| `screen_obj_init_kind7` |  |
+| `func_00540CB0` |  |
+| `func_00540CC0` | The personal data screen: saves a copy of the data, runs its steps (func_00540FA0) and, if the data changed, sends it to the server; then shows message 0x14 ... |
+| `func_00540F30` |  |
+| `func_00540FA0` | Runs the step byte 0x963 of o selects |
+| `func_00541050` |  |
+| `func_00541080` |  |
+| `func_005410D0` |  |
+| `func_00541130` |  |
+| `func_00541180` | File 2's own routine here, not func_00561350 |
+| `func_005411F0` |  |
+| `func_00541210` |  |
+| `func_00541270` | Runs the step byte 0xe of o selects |
+| `func_00541340` |  |
+| `func_00541380` | The front end's top menu: step 0 opens its four-entry list (at 0x8D0); step 1 waits for func_00541D60 and goes to screen 2 or 6, func_005C10D0 or ... |
+| `func_005414B0` |  |
+| `func_00541560` | A front end screen's task: opens CharSelect_Step's dialog; when it is accepted, remembers the room's settings and goes on through func_005D4A70's, when ... |
+| `func_00541B30` | A front end screen's task: asks yes or no (message -0x61); yes goes back to the room's settings and on through func_005D4A70, no and cancel leave for the first ... |
+| `func_00541D60` |  |
+| `func_00541D90` |  |
+| `func_00541ED0` | The four-line screen's widgets: for each line its mark (type 0x11) and two blinking marks (0x10, 0x19) over w->unk8D0, then the frame and its task |
+| `func_00542070` |  |
+| `func_00542140` |  |
+| `func_005421F0` |  |
+| `func_00542270` | Draws a friend row's name (w->0x10 byte 7 picks the id): the name resolve_profile_record_name gives or a blank, then the count ... |
+| `func_005423E0` |  |
+| `func_00542540` | The overlay dialog's countdown: opens it (create_modal_for_tagged_text on the text at 0xB58E), waits for the flag 0xB897, then counts 300 frames down on screen ... |
+| `func_005426D0` |  |
+| `func_00542800` |  |
+| `func_00542840` |  |
+| `func_00542890` |  |
+| `func_005429B0` | Counts down the screen's two timers while it waits on the network: leaves for another screen mode (returning 1) once one runs out, the connection drops or ... |
+| `func_00542B70` |  |
+| `func_00542BF0` |  |
+| `func_00542CB0` |  |
+| `ui_draw_set_color` |  |
+| `ui_draw_set_size` |  |
+| `ui_sound_play_a` |  |
+| `ui_sound_play_b` |  |
+| `ui_sound_is_idle` |  |
+| `func_00542DD0` |  |
+| `func_00542E30` |  |
+| `func_00542E50` |  |
+| `func_00542E70` |  |
+| `func_00542E90` |  |
+| `func_00542EB0` |  |
+| `func_00542F10` |  |
+| `func_00542F40` | Screen 15: two arrows, a list over w->unk8D0 and a frame, with the screen's text; func_005431D0 finishes it and keeps the choice in D_008B90A3 |
+| `func_005431D0` |  |
+| `func_00543260` |  |
+| `func_005432A0` |  |
+| `Lb_eat_to_eat` | Keeps the lobby's system menu shut for 4 frames, so the button press that closed the keyboard does not open it too (it "eats" the press; Capcom's name, from ... |
+| `func_005432C0` |  |
+| `cursor_nav_byte` | Moves the cursor of a list of entries 0 to max with the pad (axis 0 and 2: up and down, else left and right; the key codes of D_0062DCEA too): axis 0 and 1 ... |
+| `cursor_nav_short` | cursor_nav_byte for a halfword cursor |
+| `func_00543610` | cursor_nav_byte with auto repeat: a fresh press waits 0x14 frames, a held one steps every 10 (D_0023C038 counts the up and down axis, D_0023C03A the other) |
+| `func_00543840` |  |
+| `func_00543AC0` |  |
+| `input_pressed_L` |  |
+| `input_pressed_R` |  |
+| `input_pressed` | 1 when one of the pad bits in mask was pressed, or the keyboard key that stands for the first of them |
+| `test_requested_held_menu_input_mask` | NOT USED BY FILE 2: its own is in online/lobby/menus/menu_input_f2.c |
+| `test_text_entry_key_edge` | 1 when a typed key is a character: not a control key (below 4), not a function or editing key, or on the pad's 0x200 |
+| `clear_lobby_avatar_slots` |  |
+| `activate_lobby_avatar_slot` |  |
+| `init_lobby_avatar` |  |
+| `clear_lobby_avatar` |  |
+| `update_lobby_avatars` | Runs the lobby's up to 8 characters: moves each, lets the walls push it back (not while step 7 of act 1), and prints its position while the debug flag 0x76 is ... |
+| `publish_avatar_scale_and_root` |  |
+| `dispatch_avatar_init_or_action` |  |
+| `init_avatar_idle` |  |
+| `dispatch_avatar_action` |  |
+| `dispatch_eight_lobby_avatar_action_modes` | Runs the step byte 0x54f of o selects |
+| `run_avatar_idle_action` |  |
+| `run_avatar_walk_action` |  |
+| `run_avatar_turn_action` |  |
+| `run_avatar_half_turn` |  |
+| `run_avatar_direction_action` |  |
+| `select_avatar_walk_action` |  |
+| `select_avatar_turn_action` |  |
+| `select_avatar_half_turn` |  |
+| `select_avatar_interaction` |  |
+| `find_nearby_interaction_trigger` | the distance between a and b in the horizontal plane (y ignored) |
+| `distance_between_points_ignoring_y` | the distance between a and b in the horizontal plane (y ignored) |
+| `rotate_avatar_heading` |  |
+| `change_avatar_anim_default` |  |
+| `change_avatar_anim` |  |
+| `update_avatar_anim_and_motion` |  |
+| `latch_anim_target_frame_cross` |  |
+| `build_rotated_actor_displacement` | The same code as GAME.BIN's build_rotated_actor_displacement_candidate_0062CA30: moves the lobby character by its root travel turned into the world |
+| `commit_avatar_displacement` | Moves the lobby character by its pending moves: unkD8 turned by its rotation and unkE4 as it is; then rebuilds its matrix and its forward vector (unkA8) |
+| `consume_model_root_translation_delta` | The same code as consume_model_root_translation_delta, other symbols |
+| `copy_track_node_transforms` |  |
+| `advance_anim_track_frame` | The same code as advance_animation_track_frame_and_boundary_flags, other symbols |
+| `Value` |  |
+| `advance_avatar_anim_track` | The same code as GAME.BIN's advance_actor_animation_track_and_extract_motion_candidate: steps layer's motion by speed and, on layer 0, adds the root's travel |
+| `advance_avatar_tracks` |  |
+| `activate_actor_animation_track_banks` |  |
+| `animation_event_crosses_frame` | The same code as GAME.BIN's animation_event_crosses_frame_candidate_00543460: whether layer's motion passes frame in this step |
+| `emit_avatar_step_event` |  |
+| `forward_avatar_event` |  |
+| `func_005469A0` | The same code as func_00340140, other symbols |
+| `request_avatar_event_debounce` |  |
+| `create_avatar_event_debounce_cb` |  |
+| `run_menu_task_if_active` |  |
+| `namelist_widget_update` | The name list's cursor widget (w->unk10 the front work): steps 1 and 2 let it move over the page's names (select_system_menu_definition: their count, then each ... |
+| `clear_task_busy_flag` |  |
+| `select_system_menu_definition` |  |
+| `func_00547D10` |  |
+| `msgbox_task_yesno` | A yes/no box over the screen (message 0x21, cursor unk435, 1 first): waits 4 frames, then circle answers (unk43F) and cross cancels; with 0 (yes) chosen it ... |
+| `clear_overlay_callback_pool` |  |
+| `allocate_first_free_overlay_callback` |  |
+| `release_overlay_callback_record` |  |
+| `invoke_overlay_callbacks` |  |
+| `draw_overlay_pool_and_avatars` |  |
+| `draw_overlay_definition_chain_as_textured_or_solid_rectangles` | Draws the entries of an overlay's list as textured sprites or solid rectangles |
+| `draw_black_overlay_chain` | Draws the black boxes of the list D_005DA054 |
+| `submit_visible_lobby_avatars` |  |
+| `load_lobby_dictionary_into_workspace` | Reads the lobby dictionary's image file into the workspace (File 1: +0x47640, File 2: +0x32100) |
+| `bind_avatar_aux_record` |  |
+| `load_lobby_scene_files` |  |
+| `init_lobby_avatar_workspace` |  |
+| `func_00548CD0` |  |
+| `load_avatar_model_resources` | Sets up the model slot of a lobby character (w[3] the slot, w[0xB98] the kind) and starts loading it |
+| `load_mp80_motion_table` |  |
+| `func_00549200` |  |
+| `run_camera_debug_controls` | Debug display 0x2B: the camera's values on lines 0x30 to 0x33 |
+| `populate_lobby_keyboard_snapshot_adapter` |  |
+| `net_action_if_link_ready` |  |
+| `release_audio_channel_zero_adapter` |  |
+| `create_overlay_draw_item_26` |  |
+| `func_00549B30` |  |
+| `func_00549BA0` |  |
+| `func_00549C10` | The same code as evaluate_cosine_radial_light_weight, other symbols |
+| `xz_to_grid_coords` |  |
+| `load_scene_grid_header_and_fixed_bitmap` |  |
+| `lobby_menu_state_dispatch` | Runs the step byte 0xe of o selects |
+| `show_placeholder_terms` |  |
+| `test_notice_priority` |  |
+| `show_timed_message` |  |
+| `choose_connection_mode` |  |
+| `dispatch_config_selection_modes` |  |
+| `init_config_chooser` |  |
+| `choose_config_and_route` |  |
+| `error_notice_timeout_widget` |  |
+| `create_select_confirm_widget` | A box of count buttons over the front end (cursor unk43C): circle confirms (unk43F), cross by kind: 0 closes the box at once, 1 moves the cursor to the last ... |
+| `create_overlay_layout_lists` |  |
+| `func_0054D8D0` |  |
+| `func_0054D940` |  |
+| `func_0054D9A0` |  |
+| `func_0054D9E0` |  |
+| `capture_session_text_notice` |  |
+| `mark_mode5_notice_state2` |  |
+| `request_session_event2` |  |
+| `room_entry_field_commit` |  |
+| `copy_member_field_to_6cfd72` |  |
+| `copy_member_field_to_6cd4b8` |  |
+| `copy_member_field_to_6cd4a2` |  |
+| `copy_member_field_to_6cd4af` |  |
+| `empty_registered_session_callback` |  |
+| `latch_mode3_event` |  |
+| `latch_mode_3_4_13_event` |  |
+| `func_0054E470` |  |
+| `func_0054E4C0` |  |
+| `func_0054E750` |  |
+| `func_0054E8D0` |  |
+| `func_0054E8E0` | A lobby callback: someone else left the room |
+| `func_0054EBE0` |  |
+| `func_0054EC70` |  |
+| `timeout_counter_reset` |  |
+| `timeout_counter_tick` |  |
+| `func_0054EFD0` | Which kinds the accounts (D_0068BA70, 0x104 bytes each, D_0023C0C0 of them) have: 1 for state 1 or 3, 2 for state 2 or 3 |
+| `func_0054F080` |  |
+| `func_0054F0E0` |  |
+| `func_0054F110` | Draws the picture a2 of table a0 at the place a1 of D_005DE510, while D_0062E680 is set |
+| `IsSjisLead` | a Shift-JIS lead byte |
+| `draw_tagged_text_default_font` | Draws up to 26 pieces of text from (x, y), if it starts with a single-byte character (not a Shift-JIS lead) |
+| `draw_tagged_text_custom_font` | draw_tagged_text_default_font with the drawer's two offsets given |
+| `spawn_menu_widgets_from_table` | Opens list page id's widgets from its two tables, each watching obj, until the widget pool runs out |
+| `alloc_menu_widget_obj` |  |
+| `draw_choice_row` | A line of a list page (w->unk2 the page, w->unk3 the line), lit while the page has chosen it; page 8 only has D_0062DCBE lines |
+| `draw_scrolled_choice_row` |  |
+| `widget_cb_icon_anim` | The animated icon beside a list page's lines: lit while the page has chosen its line, its frame moving back by unk3A each frame |
+| `draw_choice_labels` |  |
+| `create_modal_with_choice_cursor` |  |
+| `create_modal_with_payload` |  |
+| `create_two_modal_choice_cursor_callbacks` | NOT USED BY FILE 2: its own is in online/lobby/menus/screen_widgets_f2.c |
+| `create_modal_for_tagged_text` |  |
+| `widget_channel_matches` |  |
+| `draw_tagged_text_modal` | A widget showing the page at w->unk10 (w->unk2 == 1: with the received handle above it) until the page's channel changes |
+| `draw_displaylist_loop` |  |
+| `draw_displaylist_entry` |  |
+| `spawn_room_header_widget` |  |
+| `draw_header_label` | NOT USED BY FILE 2: its own is in online/lobby/rooms_and_floors/room_header_f2.c |
+| `enable_special_black_overlay_pass` |  |
+| `create_progress_overlay` |  |
+| `progress_gauge_dismiss` |  |
+| `func_00552880` | The bar and percentage shown while D_0062EB9C counts up to 200: widget 0 the frame, widget 1 the bar, its width D_00239EB4 per unit, and the number in full ... |
+| `resolve_session_profile_blob_workspace` |  |
+| `resolve_profile_record_name` |  |
+| `resolve_profile_record_resource` |  |
+| `read_profile_record_byte_two_when_valid` |  |
+| `read_profile_record_byte_one_when_valid` |  |
+| `resolve_profile_label_record` |  |
+| `read_profile_blob_signed_mode_byte` |  |
+| `read_session_selection_count` |  |
+| `resolve_current_selection_entry` | The chosen entry of slot i's list; with none chosen, 4 if the list is not empty and -1 if it is |
+| `read_first_selection_entry_signed_byte` |  |
+| `forward_low_halfword_text_style` |  |
+| `set_text_cell_20` |  |
+| `Softkey_free_0` |  |
+| `Softkey_free_1` | File 2's Softkey_free_1 is its own copy, in soft_keyboard_steps_f2.c |
+| `func_00553450` |  |
+| `sk_key_repeat` | Key repeat for the on-screen keyboard: the buttons newly pressed (trig), or, after 10 frames and then every 3 (File 2: 2), those of them still held |
+| `sk_cmd_input` | Types a key: while the pad has the keyboard (skbActive 1), the on-screen key goes to the symbol list's own input (symbolMode), or to sk_moji_input while ... |
+| `sk_reibun_input` | File 2 sounds 5 for an empty example |
+| `widget_tick_cursor_enable` | The cursor of a list widget: sets up, then lights it while the page it watches is the current one |
+| `open_system_menu_on_function_key` | Puts up the two scroll arrows beside a list when the pad is on it |
+| `set_avatar_action` | Chooses the message box's shape for its kind |
+| `func_00547650` |  |
+| `msgbox_task_notice` | A message that waits, takes a button and closes |
+| `update_modal_choice_cursor` | A marker beside a list widget: lights up and scrolls its shine until the page closes |
+| `classify_member_field` | The fewest of the n players' three flags set against the entry that mode picks, at most 3 |
+| `draw_system_menu_and_help` | Draws the list of the page's items, the chosen one highlighted, and item n's two lines of help |
+| `apply_rich_text_layout_flags_and_draw_at_most_thirty_segments` | Draws the parsed segments (up to 30): applies each one's layout flags (alignment, size, colour, line breaks), then the text |
+
+Drafts that do not match the game yet: `parse_rich_text_chunk_into_bounded_twelve_byte_segments`.
+
+### [option_screen_f2.c](option_screen_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `draw_cb_pick_position_by_sel` | Widget task: the colour of the chosen area (D_005E89A0) |
+| `apply_option_flags` | Copies the option screen's choices into the game's options and sends netaq the last two |
+| `func_005B8CF0` | Widget task: a scroll bar, its length the share of the lines shown and its top at the first line |
+| `func_005B8E60` | Widget task: prints the area number at the top right |
+
+### [options_f2.c](options_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_005561F0` |  |
+| `func_00556270` |  |
+| `cnLBS_Answer_PatchFinish` | The server's end of patch command: answers it |
+| `func_00580810` |  |
+| `func_00580F80` |  |
+
+### [overlay_dialogs_f2.c](overlay_dialogs_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `NoticeDialog_Run` | Runs the server notice box when one is waiting and the screen allows it |
+| `Dialog_ClearSteps` | Closes the notice box: clears its request flag and its steps |
+| `DownloadDialog_Run` | Runs the file download box when one is waiting and the screen allows it |
+| `Dialog_EndToFrontEnd` | Ends the dialogs over the screen and goes back to the front end's lobby state |
+| `tick_minute_flag` | While on, counts 1800 frames (a minute at 30 a second), then raises a flag and starts again |
+
+### [quit_input.c](quit_input.c)
+
+Drafts that do not match the game yet: `func_00566820`.
+
+### [screen_widgets_f2.c](screen_widgets_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `TextLine_Draw` | Widget callback: the plaza list's title, "AREA select" (Japanese on screen) |
+| `ServerMessageBox_Run` | Shows the server's message, or a fixed one when there is none, until a button closes it |
+| `PlazaSettings_TakeChanged` | Takes the server's answer: when the plaza settings changed, raises a flag and fetches the server's message |
+| `draw_yes_no_cursor` | Widget callback: the cursor of a yes/no box, beside the answer chosen |
+| `spawn_clock_widget` | Starts the clock widget |
+| `clock_widget_cb` | Draws the time at the bottom of the screen |
+| `ListWidget_Setup` | Sets a list widget up for its kind of list: which rows it shows and how far it can scroll |
+| `Screen_BuildWidgets` | Makes a screen's widgets from its list, with its heading |
+| `Widget_DrawTitle` | Widget callback: the "NO RECORD" line above the widget |
+| `Widget_SetOffset` | Moves the widget up a little from where it would be drawn |
+| `Widget_DrawDisplayList` | Draws the picture of the widget's number |
+| `ui_alloc_render_record` | Starts a widget that draws a picture for the target on the given channel |
+| `ui_task_anim_reset` | Resets the widget's animation: how fast it moves back, its colour and its visibility |
+| `create_two_modal_choice_cursor_callbacks` | Makes the two cursor widgets of a yes/no box; owner 2 uses the other pair of pictures |
+| `spawn_message_widget_with_data` | Makes a message box widget with its yes/no cursor; ids 0x86, 0x88 and 0xAF use other pictures or cursors |
+| `frames_to_clock_time` | Splits a play time in frames, at 30 a second, into hours (99 at most), minutes and seconds |
+
+### [scroll_bar_f1.c](scroll_bar_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `func_005C0ED0` | Widget task: a scroll bar, its length the share of the lines shown and its top at the first line |
+| `func_005BFD40` |  |
+
+Drafts that do not match the game yet: `func_005BCE30`.
+
+### [sebank_f2.c](sebank_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_0058AD50` | Asks for stream 10 on channel 0 |
+
+### [title_wait_f2.c](title_wait_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `func_005940A0` | Waits 30 frames, then starts the online side: task, screens, assets, NETAQ (once), buffers and the memory area at D_00306590.unk4C + 0x2FF000 |
+
+Drafts that do not match the game yet: `load_resource_set`.
+
+Made by `tools/signs.py`.

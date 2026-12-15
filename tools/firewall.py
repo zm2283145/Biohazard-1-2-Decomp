@@ -2,7 +2,7 @@
 """Refuse to let game data into the repository.
 
     python -I tools/firewall.py            # check every tracked + staged file
-    python -I tools/firewall.py --install  # also run it as a git pre-commit hook
+    python -I tools/firewall.py --install  # and from now on run it, with the other checks, before every commit
 
 Fails on: ELF/IRX executables, disc images, splat output (asm/, assets/),
 files whose sha1 matches a supported executable, large binaries, and asm that
@@ -57,10 +57,15 @@ def check(path, hashes):
 
 
 def install_hook():
-    hook = ROOT / ".git/hooks/pre-commit"
-    hook.write_text("#!/bin/sh\nexec python3 -I tools/firewall.py\n")
+    where = subprocess.run(["git", "rev-parse", "--git-path", "hooks/pre-commit"], cwd=ROOT, capture_output=True, text=True,
+                           check=True)
+    hook = ROOT / where.stdout.strip()                       # a worktree keeps its hooks with the main checkout
+    hook.parent.mkdir(exist_ok=True)
+    # every checkout of the repository runs this hook, also one of a branch from before tools/checks.py
+    hook.write_text("#!/bin/sh\nif [ -f tools/checks.py ]; then exec python3 -I tools/checks.py; fi\n"
+                    "exec python3 -I tools/firewall.py\n")
     hook.chmod(0o755)
-    print(f"installed {hook.relative_to(ROOT)}")
+    print(f"installed {hook}")
 
 
 def main():

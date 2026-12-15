@@ -63,9 +63,9 @@ Only the Japanese games work online. US/EU used a different service (SNAP) that 
 ## The lobby client in the decomp
 
 `netwk`'s lobby client is Capcom's, shared with Monster Hunter 1 and 2; most of it now comes from MH1's C
-(`src/SLPM_654.28/netwk/cnlbs*.c`). Two things there are Outbreak's own:
+(`src/online/lobby/talking_to_the_server/`). Two things there are Outbreak's own:
 
-- **The client's work area**, `CnetSys_w` at 0x64B6B0, is laid out differently from MH1's: `include/online/cnet_f1.h`
+- **The client's work area**, `CnetSys_w` at 0x64B6B0, is laid out differently from MH1's: `include/online/cnet_outbreak.h`
   (users carry 0xF0 bytes of mini data, member lists hold 4 users, the tables hold 2 plazas, 20 areas and 30 rooms).
 - **The command table.** A request is sent by its index: `SetSendCommand(&send_work, index)` (0x558B10) reads the
   command's high byte, low byte and category from three tables at 0x5E1140, 0x5E1240 and 0x5E1440; 0x5E1540 holds the

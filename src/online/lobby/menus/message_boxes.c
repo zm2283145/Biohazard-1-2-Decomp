@@ -1,0 +1,39 @@
+/* BOTH GAMES | online > lobby > menus > message_boxes.c */
+/* NETWK.BIN: the lobby's predefined message boxes. */
+#include "common.h"
+#include "capcom/types_4.h"
+#include "netwk_front.h"
+#include "netwk_ver.h"
+#include "netwk_widget.h"
+#include "netwk_message_boxes.h"
+
+extern s8 D_0062E66D[];
+extern u8 D_0062E66E[], D_0062E66F[];
+NetWidget *allocate_first_free_overlay_callback(void);
+void func_005511B0(NetWidget *);
+
+/* Starts the message widget with message n. */
+void create_predefined_modal_text_callback(s32 n) {
+    NetWidget *w;
+
+    D_0062E66F[0] = 0;
+    D_0062E66D[0] = -1;
+    D_0062E66E[0] = 1;
+    w = allocate_first_free_overlay_callback();
+    if (w != 0) {
+        w->unk0 = 1;
+        w->unk30 = 0;
+        w->unk34 = -0x1A;
+        w->unk2 = n;
+        w->unkC = func_005511B0;
+#ifdef VERSION_F2
+        if ((u8)(s8)n == 0x86 || (u8)(s8)n == 0xAF || (u8)(s8)n == 0x88) {
+            w->unk22 = 0x8E;
+        } else {
+            w->unk22 = 0x8D;
+        }
+#else
+        w->unk22 = 0x84;
+#endif
+    }
+}

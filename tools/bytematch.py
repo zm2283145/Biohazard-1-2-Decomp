@@ -14,6 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build
+import folders
 from outbreak_report import CREDIT, report, units_for
 
 OUT = ROOT / "build/bytematch"
@@ -30,36 +31,35 @@ def source_index(label):
     definitions = defaultdict(list)
     assembly = set()
     drafts = set()
-    for folder, _ in build.source_dirs(label):
-        for path in sorted(folder.rglob("*.c")):
-            source = path.relative_to(ROOT).as_posix()
-            text = path.read_text(errors="replace")
-            aliases = dict(re.findall(r"^#define\s+(\w+)[ \t]+(\w+)$", text, re.M))
-            for name in re.findall(r"^(?:static )?asm \w+ (\w+)\(", text, re.M):
-                assembly.add((source, aliases.get(name, name)))
-            # Track nested conditional blocks so ordinary version guards aren't treated as drafts.
-            guards = []
-            guarded = set()
-            for number, line in enumerate(text.splitlines(), 1):
-                directive = re.match(r"\s*#\s*(ifn?def|if|else|endif)\b(.*)", line)
-                if directive:
-                    op, expr = directive.groups()
-                    if op.startswith("if"):
-                        flag = None
-                        if "NON_MATCHING" in expr:
-                            flag = op != "ifndef" and "!" not in expr
-                        guards.append(flag)
-                    elif op == "endif" and guards:
-                        guards.pop()
-                    elif op == "else" and guards and guards[-1] is not None:
-                        guards[-1] = not guards[-1]
-                if True in guards:
-                    guarded.add(number)
-            for match in DEFINITION.finditer(text):
-                name = aliases.get(match[1], match[1])
-                definitions[name].append(source)
-                if guarded and text.count("\n", 0, match.start()) + 1 in guarded:
-                    drafts.add((source, name))
+    for path, _ in build.sources(label):
+        source = path.relative_to(ROOT).as_posix()
+        text = path.read_text(errors="replace")
+        aliases = dict(re.findall(r"^#define\s+(\w+)[ \t]+(\w+)$", text, re.M))
+        for name in re.findall(r"^(?:static )?asm \w+ (\w+)\(", text, re.M):
+            assembly.add((source, aliases.get(name, name)))
+        # Track nested conditional blocks so ordinary version guards aren't treated as drafts.
+        guards = []
+        guarded = set()
+        for number, line in enumerate(text.splitlines(), 1):
+            directive = re.match(r"\s*#\s*(ifn?def|if|else|endif)\b(.*)", line)
+            if directive:
+                op, expr = directive.groups()
+                if op.startswith("if"):
+                    flag = None
+                    if "NON_MATCHING" in expr:
+                        flag = op != "ifndef" and "!" not in expr
+                    guards.append(flag)
+                elif op == "endif" and guards:
+                    guards.pop()
+                elif op == "else" and guards and guards[-1] is not None:
+                    guards[-1] = not guards[-1]
+            if True in guards:
+                guarded.add(number)
+        for match in DEFINITION.finditer(text):
+            name = aliases.get(match[1], match[1])
+            definitions[name].append(source)
+            if guarded and text.count("\n", 0, match.start()) + 1 in guarded:
+                drafts.add((source, name))
     return definitions, assembly, drafts
 
 
@@ -75,6 +75,10 @@ def segments(cfg):
             if end < start or kind not in ("asm", "data", "rodata", "sdata"):
                 raise ValueError("invalid load range")
             yield seg["vram"] + start - seg["start"], end - start, kind
+
+
+def partial_sources(label, rows):
+    return {r["source"] for r in rows if r["name"] in build.ASM_GAME_TABLES.get(label, ())}
 
 
 def inventory(label, texts, linked, cfg, tables):
@@ -103,7 +107,7 @@ def inventory(label, texts, linked, cfg, tables):
                     status = "handwritten"
                 elif library:
                     status = "library"
-                elif source.startswith("src/shared/"):
+                elif folders.owner(source) == folders.BOTH:
                     if name in skipped:
                         raise ValueError(f"{label}: skipped shared function linked: {name}")
                     status = "shared"
@@ -128,6 +132,7 @@ def inventory(label, texts, linked, cfg, tables):
     if linked.keys() - seen:
         raise ValueError(f"{label}: missing linked functions")
     return rows, units_for(module, rows, sum(b - a for a, b in code), data,
+                           incomplete=partial_sources(label, rows),
                            tables=tables if module == "game" else None, data_start=code[-1][1]), tables
 
 
@@ -159,8 +164,8 @@ def input_digest():
     digest = hashlib.sha256()
     files = [ROOT / "config/versions.json", ROOT / "tools/compilers.json", ROOT / "configure.py"]
     files.extend(ROOT / "tools" / (name + ".py") for name in
-                 ("build", "bytematch", "outbreak_report", "eegcc", "mwo_sections"))
-    for directory, patterns in [("src", ("*.c", "*.s")), ("include", ("*.h",))]:
+                 ("build", "bytematch", "outbreak_report", "eegcc", "mwo_sections", "folders"))
+    for directory, patterns in [("src", ("*.c", "*.s")), ("libraries", ("*.c", "*.s")), ("include", ("*.h",))]:
         for pattern in patterns:
             files.extend((ROOT / directory).rglob(pattern))
     for spec in VERSIONS.values():
@@ -210,7 +215,7 @@ def validate(doc, *, incomplete=()):
     for unit in doc["units"]:
         meta, m = unit["metadata"], unit["measures"]
         path = meta.get("source_path")
-        if path and (not path.startswith("src/") or ".." in path or not (ROOT / path).is_file()):
+        if path and (not path.startswith(("src/", "libraries/")) or ".." in path or not (ROOT / path).is_file()):
             raise ValueError(f"invalid source: {path}")
         functions = unit["functions"]
         matches = [f for f in functions if f["fuzzy_match_percent"] == 100]
@@ -246,7 +251,7 @@ def verify():
                 or from_metadata(game, audit, info["tables"]) != json.loads(path.read_text())):
             raise ValueError(f"{elf}: stale or modified report")
         doc = json.loads(path.read_text())
-        validate(doc)
+        validate(doc, incomplete=partial_sources(game + ".game", staged_rows(audit, game)["game"]))
         m = doc["measures"]
         print(f"{elf}: {m['matched_code']}/{m['total_code']} code, {m['matched_data']}/{m['total_data']} data, "
               f"{m['complete_code_percent']:.2f}% fully linked, {m['matched_functions']}/{m['total_functions']} functions")
@@ -263,11 +268,11 @@ def staged_rows(path, game):
             status, source = row["status"], row["source"]
             if (None in row or not re.fullmatch(r"[a-zA-Z_.$][\w.$]{0,255}", row["name"])
                     or status not in CREDIT | {"handwritten", "original", "skipped", "draft"}
-                    or (source and (not re.fullmatch(r"src/[\w./-]+\.[cs]", source)
+                    or (source and (not re.fullmatch(r"(?:src|libraries)/[\w./-]+\.[cs]", source)
                                     or ".." in source or not (ROOT / source).is_file()))
                     or (status in CREDIT and not source.endswith(".c"))
-                    or (status == "shared" and (row["shared_skip"] != "False" or not source.startswith("src/shared/")))
-                    or (status == "version" and not source.startswith("src/" + VERSIONS[game]["elf"] + "/"))
+                    or (status == "shared" and (row["shared_skip"] != "False" or folders.owner(source) != folders.BOTH))
+                    or (status == "version" and folders.owner(source) != game)
                     or (status == "library" and row["module"] not in build.LIBRARY_SHARING)
                     or any(row[key] not in ("True", "False") for key in fields[-3:])):
                 raise ValueError(f"{path.name}: bad metadata on row {reader.line_num}")
@@ -298,6 +303,7 @@ def from_metadata(game, path, tables):
             seen.add(row["name"])
             end = a + n
         units.extend(units_for(module, groups[module], sum(hi - lo for lo, hi in code), data,
+                               incomplete=partial_sources(game + "." + module, groups[module]),
                                tables=tables if module == "game" else None, data_start=code[-1][1]))
     return report(units)
 
@@ -313,7 +319,7 @@ def prepare(directory):
         if sha256(audit) != manifest[elf]["audit"] or reference_hashes(game) != manifest[elf]["retail"]:
             raise ValueError(f"{elf}: metadata or reference digest changed")
         doc = from_metadata(game, audit, manifest[elf]["tables"])
-        validate(doc)
+        validate(doc, incomplete=partial_sources(game + ".game", staged_rows(audit, game)["game"]))
         payload = (json.dumps(doc, separators=(",", ":")) + "\n").encode()
         if hashlib.sha256(payload).hexdigest() != manifest[elf]["report"]:
             raise ValueError(f"{elf}: JSON differs from verified build")

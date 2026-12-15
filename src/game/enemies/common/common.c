@@ -1,0 +1,220 @@
+/* BOTH GAMES | game > enemies > common > common.c */
+/* What enemies share: distances, picking a target, getting up again. */
+
+#include "common.h"
+#include "thing.h"
+#include "object.h"
+#include "gamedecl.h"
+#include "ver.h"
+#include "effect.h"
+#include "item.h"
+#include "talkcond.h"
+#include "game.h"
+
+typedef struct {
+    f32 dist;           /* 0x0 */
+    u16 angle;          /* 0x4 */
+    s8 hidden;          /* 0x6 */
+    s8 unk7;            /* 0x7 */
+} Relation;
+
+/* The start every character shares. */
+typedef struct {
+    s8 active;
+    s8 visible;
+    u8 type;            /* 0x2: 0 a player, 1 an NPC */
+    s8 index;           /* 0x3: in its pool */
+} ObjHead;
+
+extern Relation D_00385490[8][50];      /* players to things */
+extern Relation D_003844F0[10][50];     /* NPCs to things */
+extern DrawObjFull D_00476DD0[];        /* the players */
+extern Npc D_003E8230[];                /* the NPCs */
+extern u16 D_3844F4[][200];
+
+/* How far player p is from t. */
+f32 Thing_GetPlayerDistance(Thing *t, s8 p) {
+    if (t == NULL) {
+        return 0.0f;
+    }
+    return D_00385490[p & 3][t->index].dist;
+}
+
+/* How far player p is from t: measured afresh when t's flag 0x40 is set and the player is not
+   at t's height, else from the relation table. */
+f32 Thing_MeasurePlayerDistance(Thing *t, s8 p) {
+    f32 dx;
+    f32 dz;
+
+    if (t == NULL) {
+        return 0.0f;
+    }
+    if ((t->unkC94 & 0x40) && t->pos[1] != D_00476DD0[p].unk38[1]) {
+        dx = D_00476DD0[p].unk38[0] - t->pos[0];
+        dz = D_00476DD0[p].unk38[2] - t->pos[2];
+        return func_00341860(dx * dx + dz * dz);
+    }
+    return D_00385490[p & 3][t->index].dist;
+}
+
+/* Which way player p is from t, from t's facing away. */
+u16 Thing_GetPlayerBackAngle(Thing *t, s8 p) {
+    if (t == NULL) {
+        return 0;
+    }
+    return D_00385490[p & 3][t->index].angle + 0x8000;
+}
+
+/* Which way player p is from t, relative to its heading. */
+u16 Thing_GetPlayerAngle(Thing *t, s8 p) {
+    if (t == NULL) {
+        return 0;
+    }
+    return D_00385490[p & 3][t->index].angle + 0x8000 - t->rot[1];
+}
+
+/* Player p's direction from t, as the relation table has it. */
+u16 Thing_GetPlayerDirection(Thing *t, s8 p) {
+    if (t == NULL) {
+        return 0;
+    }
+    return D_00385490[p & 3][t->index].angle;
+}
+
+/* Whether player p is hidden from t. */
+u8 Thing_IsPlayerHidden(Thing *t, s8 p) {
+    if (t == NULL) {
+        return 0;
+    }
+    return D_00385490[p & 3][t->index].hidden;
+}
+
+/* How far NPC n is from t. */
+f32 Thing_GetNpcDistance(Thing *t, s8 n) {
+    if (t == NULL) {
+        return 0.0f;
+    }
+    return D_003844F0[n][t->index].dist;
+}
+
+/* The same for NPC n. */
+f32 Thing_MeasureNpcDistance(Thing *t, s8 n) {
+    f32 dx;
+    f32 dz;
+
+    if (t == NULL) {
+        return 0.0f;
+    }
+    if ((t->unkC94 & 0x40) && t->pos[1] != D_003E8230[n].unk38[1]) {
+        dx = D_003E8230[n].unk38[0] - t->pos[0];
+        dz = D_003E8230[n].unk38[2] - t->pos[2];
+        return func_00341860(dx * dx + dz * dz);
+    }
+    return D_003844F0[n][t->index].dist;
+}
+
+/* Which way NPC n is from t, relative to its heading. */
+u16 Thing_GetNpcAngle(Thing *t, s8 n) {
+    if (t == NULL) {
+        return 0;
+    }
+    return D_003844F0[n][t->index].angle + 0x8000 - t->rot[1];
+}
+
+/* Returns the direction of player k from the thing, relative to its heading and turned half a circle, from the table of
+   directions; its own target direction while flag 0x80 is set, 0 for no thing. */
+u16 read_secondary_relative_bearing_or_actor_override_candidate(Thing *o, s8 k) {
+    if (o == NULL) {
+        return 0;
+    }
+    if ((o->unkC94 & 0x80) != 0) {
+        return o->unkBD8;
+    }
+    return D_3844F4[k][o->index * 4] + 0x8000 - o->rot[1];
+}
+
+/* Updates t's distance (keeping last frame's) and direction to target. */
+void Thing_UpdateTargetRelation(Thing *t, ObjHead *target) {
+    if (target != NULL) {
+        t->unkC3C = t->unkBD4;
+        if (target->type == 0) {
+            t->unkBD4 = Thing_GetPlayerDistance(t, target->index);
+            t->unkBD8 = Thing_GetPlayerAngle(t, target->index);
+        } else if (target->type == 1) {
+            t->unkBD4 = Thing_GetNpcDistance(t, target->index);
+            t->unkBD8 = Thing_GetNpcAngle(t, target->index);
+        }
+    }
+}
+
+/* t's distance to target, measured (Thing_MeasurePlayerDistance / Thing_MeasureNpcDistance); keeps last frame's. */
+f32 Thing_UpdateTargetDistance(Thing *t, ObjHead *target) {
+    f32 d = t->unkBD4;
+
+    if (target == NULL) {
+        return d;
+    }
+    t->unkC3C = d;
+    if (target->type == 0) {
+        d = Thing_MeasurePlayerDistance(t, target->index);
+    } else if (target->type == 1) {
+        d = Thing_MeasureNpcDistance(t, target->index);
+    }
+    return d;
+}
+
+/* target's direction relative to t's heading. */
+s16 Thing_GetTargetAngle(Thing *t, ObjHead *target) {
+    s16 a = t->unkBD8;
+
+    if (target == NULL) {
+        return a;
+    }
+    if (target->type == 0) {
+        a = Thing_GetPlayerAngle(t, target->index);
+    } else if (target->type == 1) {
+        a = Thing_GetNpcAngle(t, target->index);
+    }
+    return a;
+}
+
+/* Takes t's candidate target (unkB24) when it is a player or an NPC (its number in unkB1D);
+   otherwise clears unkB1E. Returns whether it did. */
+s32 Thing_TakeCandidateTarget(Thing *t) {
+    ObjHead *p = t->unkB24;
+    s32 ok = 0;
+
+    if (p != NULL) {
+        if (p->type == 0 || p->type == 1) {
+            ok = 1;
+        }
+    }
+    if (ok) {
+        t->unkC26 = t->unkB1D;
+        t->target = p;
+    } else {
+        t->unkB1E = 0;
+    }
+    return ok;
+}
+
+/* Whether t and its target both stand on floors whose id has bit 0 clear; File 2 also wants the target's status bit
+   0x2000 clear. */
+s8 test_actor_and_related_flag176_bit_zero_candidate(Thing *t) {
+    DrawObjFull *target = t->target;
+
+    if (t == NULL || target == NULL) {
+        return 0;
+    }
+    if (FIELD(t, u16, 0x176) & 1) {
+        return 0;
+    }
+#ifdef VERSION_F2
+    if (target->unk176 & 1) {
+        return 0;
+    }
+    return !(target->unkBA0 & 0x2000);
+#else
+    return !(target->unk176 & 1);
+#endif
+}

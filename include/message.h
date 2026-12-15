@@ -47,7 +47,7 @@ typedef struct {
     s8 ended;           /* 0x25: a bit per move list ended; 3 both */
     u8 unk26[2];
     u8 room2[3];        /* 0x28: the room it plays in */
-    u8 room[3];         /* 0x2B: the room it's shown in (Options.unk1A, unk1C, unk1E) */
+    u8 room[3];         /* 0x2B: the room it's shown in (Options.scenario, unk1C, unk1E) */
     s8 unk2E;           /* 0x2E */
     u8 kind;            /* 0x2F */
     u8 a;               /* 0x30: the text */

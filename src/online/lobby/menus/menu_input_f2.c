@@ -1,0 +1,67 @@
+/* FILE 2 ONLY | online > lobby > menus > menu_input_f2.c */
+/* NETWK.BIN, File 2: whether a menu button is held, on the pad or on the keyboard (File 1's
+   test_requested_held_menu_input_mask only reads the pad). */
+#include "common.h"
+#include "capcom/types_4.h"
+
+extern s32 D_0062DCD0[];
+extern u8 D_0062DCEA[];
+
+/* 1 when a pad bit of mask is held (D_0062DCD0), or the key that stands for the button is down: D_0062DCEA holds a key
+   code that reads as a USB keyboard usage code (0x28 Return, 0x29 Escape, 0x4F to 0x52 the arrows). Only the first
+   button of mask in the order below is tried against the key. */
+s32 test_requested_held_menu_input_mask(s32 mask) {
+    if (D_0062DCD0[0] & mask) {
+        return 1;
+    }
+    if (mask & 0x20) {
+        if (D_0062DCEA[0] == 0x28) {
+            return 1;
+        }
+    } else if (mask & 0x10) {
+        if (D_0062DCEA[0] == 0x29) {
+            return 1;
+        }
+    } else if (mask & 0x40004) {
+        if (D_0062DCEA[0] == 0x50) {
+            return 1;
+        }
+    } else if (mask & 0x80008) {
+        if (D_0062DCEA[0] == 0x4F) {
+            return 1;
+        }
+    } else if (mask & 0x10001) {
+        if (D_0062DCEA[0] == 0x52) {
+            return 1;
+        }
+    } else if (mask & 0x20002) {
+        if (D_0062DCEA[0] == 0x51) {
+            return 1;
+        }
+    } else if (mask & 0x800) {
+        if (D_0062DCEA[0] == 0x4E) {
+            return 1;
+        }
+    } else if (mask & 0x400) {
+        if (D_0062DCEA[0] == 0x4B) {
+            return 1;
+        }
+    } else if (mask & 0x80) {
+        if (D_0062DCEA[0] == 0x4D) {
+            return 1;
+        }
+    } else if (mask & 0x40) {
+        if (D_0062DCEA[0] == 0x4A) {
+            return 1;
+        }
+    } else if (mask & 0x8000) {
+        if (D_0062DCEA[0] == 0x3A) {
+            return 1;
+        }
+    } else if (mask & 0x100) {
+        if (D_0062DCEA[0] == 0x3B) {
+            return 1;
+        }
+    }
+    return 0;
+}

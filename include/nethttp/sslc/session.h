@@ -2,7 +2,7 @@
 #ifndef NETHTTP_SSLC_SESSION_H
 #define NETHTTP_SSLC_SESSION_H
 
-#include "pes6/types.h"
+#include "http/types_5.h"
 
 typedef struct sslc_session_st {
     /* 0x00 */ char unk_00[0x44];

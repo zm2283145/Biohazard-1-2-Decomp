@@ -1,0 +1,140 @@
+/* FILE 1 ONLY | game > enemies > cocoon > cocoon_f1.c */
+/* Moth cocoon holding a victim (type 38). */
+
+#include "common.h"
+#include "ver.h"
+#include "object.h"
+#include "effect.h"
+#include "camera.h"
+#include "job.h"
+#include "talkcond.h"
+#include "thing.h"
+#include "zone.h"
+#include "item.h"
+#include "game.h"
+#include "options.h"
+#include "gamedecl.h"
+#include "enemy.h"
+#include "room.h"
+#include "savedtarget.h"
+
+typedef struct {
+    void (*fn[5])(DrawObjFull *o);
+} StateTable;
+extern StateTable D_006D57B0;
+void configure_all_animation_tracks_from_category_motion_descriptor_candidate(void *t, s16 motion, f32 start,
+                                                                              f32 blend);
+void follow_linked_sequence_actor(DrawObjFull *o);
+void advance_fallback_sequence_and_enable_selected_parts_after_signed_timer(DrawObjFull *o);
+
+extern s16 D_0023A7E8;
+extern u32 D_0048AD90[];
+extern EnemySet D_0071A030[];
+void tick_fade_linked_sequence(DrawObjFull *o);
+void set_seven_sequence_part_visibility_bytes_from_mask_38(DrawObjFull *o);
+extern s16 D_0023A7EC;
+s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
+
+/* Runs the actor's action from a table of five. */
+void dispatch_five_linked_actor_visibility_sequence_states(DrawObjFull *o) {
+    StateTable states = D_006D57B0;
+
+    states.fn[o->act[0]](o);
+}
+
+/* Sets up an enemy that waits for a sequence, hidden and in action 4 when its enemy set says the sequence has
+   already run. */
+void initialize_linked_sequence_actor_flags_timers_and_saved_completion_state(Thing *t) {
+    t->act[0] = 1;
+    t->visible = 1;
+    t->unk54A = 0x13;
+    t->unkBA5 = 1;
+    t->unkC94 |= 0x1301;
+    t->unk1D8 = NULL;
+    *(s16 *)t->unkC = 0x1E;
+    t->unkE = D_0023A7E8;
+    t->unk12 = 0x2328;
+    if (D_0048AD90[0] & 0x10000000) {
+        D_0071A030[t->set].unk20 = 1;
+    }
+    if (D_0071A030[t->set].unk20 == 1) {
+        t->visible = 0;
+        t->act[0] = 4;
+    }
+}
+
+/* A linked sequence actor: follows its actor in step 0, else fades out by itself. */
+void dispatch_linked_sequence_or_timed_fallback_by_secondary_byte(DrawObjFull *o) {
+    if (o->act[1] == 0) {
+        follow_linked_sequence_actor(o);
+    } else {
+        advance_fallback_sequence_and_enable_selected_parts_after_signed_timer(o);
+    }
+}
+
+/* Fades a linked sequence and, when its timer runs out, shows the parts a mask chooses. */
+void advance_fallback_sequence_and_enable_selected_parts_after_signed_timer(DrawObjFull *o) {
+    tick_fade_linked_sequence(o);
+    if (o->act[2] == 0) {
+        if (--FIELD(o, s16, 0x10) < 0) {
+            set_seven_sequence_part_visibility_bytes_from_mask_38(o);
+            o->act[2] = 1;
+        }
+    }
+}
+
+/* Advances a linked sequence's animation and ends the actor's action when it finishes; after the frame threshold the
+   colour fades out evenly and the actor hides once its alpha runs out. */
+void tick_fade_linked_sequence(DrawObjFull *o) {
+    s32 step;
+    u8 alpha;
+
+    if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+        o->act[0] = 3;
+    }
+    if (o->unk1E4 > (f32)o->unkE) {
+        step = 0xFF / ((D_0023A7EC - D_0023A7E8) / 2);
+        if (o->color[3] < step) {
+            o->visible = 0;
+            return;
+        }
+        o->color[3] -= step;
+        alpha = o->color[3];
+        o->color[2] = alpha;
+        o->color[1] = alpha;
+        o->color[0] = alpha;
+    }
+}
+
+/* Lowers the object's colour by a fixed step each call and, once it is dark, hides the object and moves it on. */
+void fade_linked_sequence_rgba(DrawObjFull *o) {
+    s32 step = (D_0023A7EC - D_0023A7E8) / 2;
+    s32 v = 0xFF / step;
+
+    if (o->color[3] < v) {
+        o->visible = 0;
+        o->act[0] = 4;
+    } else {
+        o->color[3] = o->color[3] - (u8)v;
+        o->color[0] = o->color[1] = o->color[2] = o->color[3];
+    }
+}
+
+/* Hides the actor. */
+void func_00557380(DrawObjFull *o) {
+    o->visible = 0;
+}
+
+/* Starts a motion on all layers without a blend. */
+void select_linked_sequence_motion_with_signed_selector_and_zero_blend_arguments(void *t, s32 motion) {
+    configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, motion, 0.0f, 0.0f);
+}
+
+/* Shows parts 3 to 5 of the model and hides 0, 1, 2 and 6. */
+void set_seven_sequence_part_visibility_bytes_from_mask_38(DrawObjFull *o) {
+    s32 i;
+
+    for (i = 0; i < 7; i++) {
+        o->unkF4[i] = ((1 << i) & 0x38) != 0;
+    }
+}

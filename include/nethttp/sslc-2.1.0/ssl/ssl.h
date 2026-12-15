@@ -139,10 +139,10 @@ extern "C" {
 #define SSL_SENT_SHUTDOWN   1
 #define SSL_RECEIVED_SHUTDOWN   2
 
-#include "openbn/sslc-2.1.0/crypto/crypto.h"
+#include "ssl/crypto/crypto.h"
 #include "nethttp/sslc-2.1.0/crypto/lhash/lhash.h"
-#include "openbn/sslc-2.1.0/crypto/buffer/buffer.h"
-#include "openbn/sslc-2.1.0/crypto/bio/bio.h"
+#include "ssl/crypto/buffer/buffer.h"
+#include "ssl/crypto/bio/bio.h"
 #include "nethttp/sslc-2.1.0/crypto/x509/x509.h"
 
 #define SSL_FILETYPE_ASN1   X509_FILETYPE_ASN1
@@ -589,10 +589,10 @@ struct ssl_rw_st
     EVP_CIPHER_CTX *enc_ctx;    /* +8  : enc_read_ctx / enc_write_ctx */
     };
 
-#include "openbn/sslc-2.1.0/ssl/ssl2.h"
+#include "ssl/ssl/ssl2.h"
 #include "nethttp/sslc-2.1.0/ssl/ssl3.h"
-#include "openbn/sslc-2.1.0/ssl/tls1.h" /* This is mostly sslv3 with a few tweaks */
-#include "openbn/sslc-2.1.0/ssl/ssl23.h"
+#include "ssl/ssl/tls1.h" /* This is mostly sslv3 with a few tweaks */
+#include "ssl/ssl/ssl23.h"
 
 /* compatablity */
 #define SSL_set_app_data(s,arg)     (SSL_set_ex_data(s,0,(char *)arg))

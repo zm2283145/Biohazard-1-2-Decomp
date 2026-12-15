@@ -115,7 +115,7 @@ typedef struct NetBrowserWork {
     s32 pageTex[0x80];                      /* 0x607C0: PageTex_Get */
     s8 pageTexCount;                        /* 0x609C0 */
     u8 unk609C1[0x60DC4 - 0x609C1];
-    u8 unk60DC4;                            /* 0x60DC4: cleared when the account page window is put up (File 2's func_00565BA0) */
+    u8 unk60DC4;                            /* 0x60DC4: cleared when the account page window is put up (File 2's Browser_OpenAccount) */
     u8 unk60DC5;                            /* 0x60DC5: set while the page keeps its address pairs */
     u8 unk60DC6[0x60DCA - 0x60DC6];
     u8 unk60DCA;                            /* 0x60DCA */
@@ -133,7 +133,7 @@ typedef struct NetBrowserWork {
     s8 unk68E7A;                            /* 0x68E7A: which account fields the page edits (func_005D57A0) */
     s8 unk68E7B;                            /* 0x68E7B: func_005D5960's step */
     u8 unk68E7C[0x68E7E - 0x68E7C];
-    u8 unk68E7E;                            /* 0x68E7E: this and the bytes after it: the state of the window drawn on layer 0, 1, ... */
+    u8 unk68E7E;                            /* 0x68E7E: this and the bytes after it: a state per dialog object */
     u8 unk68E7F;                            /* 0x68E7F */
     u8 unk68E80;
     u8 unk68E81;
@@ -146,7 +146,7 @@ typedef struct NetBrowserWork {
     u8 unk68E88;
     char kbdText[0x100];                    /* 0x68E89: the software keyboard's text (as MH2's BrowserWork.kbdText) */
     u8 unk68F89[0x68F94 - 0x68F89];
-    NetBsColor colors[16];                  /* 0x68F94: the text colours in palettes 0xD on (func_005634A0) */
+    NetBsColor colors[16];                  /* 0x68F94: the text colours in palettes 0xD on (Browser_ColorSlot) */
     s32 unk69014;                           /* 0x69014 */
     s32 unk69018;                           /* 0x69018 */
     u8 unk6901C[0x6A000 - 0x6901C];

@@ -13,7 +13,11 @@ extern f32 D_00239D30;   /* 2 pi */
 extern f32 D_00239E18;   /* 2 pi */
 extern f32 D_00239E88;   /* how close to the axis counts as on it */
 extern u8 D_0023A8F0[];   /* per door type: its first message */
+#ifdef D_0023AE88_IS_ARRAY
+extern s32 D_0023AE88[];    /* match: the original reads it here by its full address */
+#else
 extern s32 D_0023AE88;
+#endif
 extern s16 D_0023BB94;
 extern s16 D_0023BB98;
 extern s16 D_0023BD78;   /* (pools.c) a queue's read and write positions */
@@ -75,16 +79,16 @@ extern u8 D_0071A074[];
 extern u8 D_0071A075[];
 
 /* Functions, by address. */
-s32 read_disc_file_bytes_uppercase_path(const char *name, void *buf, s32 size);
-f32 turn65536_units_to_radians_single_wrap(u32 a);
-f32 atan2_float_tail_adapter(f32 y, f32 x);
-f32 cosine_vu0_tail_adapter(f32 x);
+s32 flFileRead(const char *name, void *buf, s32 size);
+f32 flConvertStoR(u32 a);
+f32 flArcTan2(f32 y, f32 x);
+f32 flCos(f32 x);
 void find_and_clear_animation_track_links(void *anim, u16 layer);
 void admit_texture_palette_residency(s32 n, u32 *tex);
-s32 load_current_scenario_member_by_name(const char *name, void *buf);
+s32 read_room_file(const char *name, void *buf);
 void stop_three_stream_channels(void);
 void prepare_stream_channel_afs_start(s32 n, s32 byId, s32 file, s32 ptid);
-u16 func_001ADEF0(s32 n);
+u16 random_number(s32 n);
 void publish_combined_render_mode(s32 a, s32 b);
 void route_session_op_810AC0_or_812B80(void);
 s32 is_session_up(void);
@@ -107,7 +111,6 @@ void load_single_mode_navigation_resource(void);
 void load_scenario_dm_event_file(s32 mode);
 void decode_npc_set_file_to_spawns(void);
 void func_00340210(s32 rx, s32 ry, s32 rz, f32 *m);
-void func_003405D0(f32 *out, const f32 *v, f32 s);
 void func_00340FC0(f32 s, const f32 *dir, const f32 *p, f32 *out);
 f32 func_00341860(f32 x);   /* square root */
 void func_00341B20(void);
@@ -151,7 +154,11 @@ void reset_runtime_route_point_records_and_count_candidate(void);   /* (pools.c)
 void force_player_terminal_state(s32 a);
 void Players_Update(void);
 void postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate(void);
+#ifdef ROOM_ENTITY_ID_IS_INT
+void register_unique_room_entity_kind_and_id_in_first_free_slot(u8 type, s32 id);     /* match: the id goes unextended */
+#else
 void register_unique_room_entity_kind_and_id_in_first_free_slot(u8 type, s16 id);
+#endif
 void service_room_entity_owner_changes_and_flush_queued_payloads(void);
 void reset_room_entity_payload_and_owner_change_queue_counts(void);
 void invalidate_registry_owner(u8 player);
@@ -183,23 +190,11 @@ void start_or_extend_actor_stat_notification_candidate(void);
 void func_006AE420(s32 mode, u8 player);
 void AdxDelete__Fv(void);
 void CpSnd_pause_on(void);
-void Mtx_Mul(f32 *out, const f32 *a, const f32 *b);
-s32 file_size_query(const char *name);
-f32 flAbs(f32 x);
+s32 flFileLength(const char *name);
 void flCompact(void);
 s8 flGetMotionSetLoopInfo(s32 motion, f32 *out);
 f32 flGetMotionSetTime(s32 motion);
 void flSndAllStop(void);
-void flmatInvert(f32 *out, const f32 *m);
-void flmatMul33(f32 *out, const f32 *a, const f32 *b);
-void flmatSetTrans(f32 x, f32 y, f32 z, f32 *m);
-void flvecApplyMat33_2(f32 *v, const f32 *m);
-f32 flvecCalcDistance(const f32 *a, const f32 *b);
-f32 flvecCalcLength(const f32 *v);
-void flvecCopy(f32 *dst, const f32 *src);
-f32 flvecInnerProduct(const f32 *a, const f32 *b);
-void flvecOuterProduct(f32 *out, const f32 *a, const f32 *b);
-void flvecRotY(f32 *v, f32 angle);
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
 s32 is_idle(void);
 void load_asset_with_callback(void);

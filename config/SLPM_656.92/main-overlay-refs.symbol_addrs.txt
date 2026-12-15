@@ -51,7 +51,7 @@ func_0065A2B0 = 0x0066B670;
 D_0048D990 = 0x00492CF0;
 // the game overlay (build_second_draw_list calls the second list's filler; File 2's twin calls 0x006BB7E0)
 func_6AC010 = 0x006BB7E0;
-func_001B43C0 = 0x001B5090; // type:func (identical code to File 1's)
+draw_text_at_cursor = 0x001B5090; // type:func (identical code to File 1's)
 func_006AC490 = 0x006BBC50;         // game (create_text_message_unless_suppressed)
 func_006AE930 = 0x006BE350;         // game (advance_queued_text_lifetimes)
 D_00476DD0 = 0x0047BD30;            // the game overlay's table of actors (func_001AFBB0)
@@ -64,19 +64,44 @@ func_00821C30 = 0x007D3C50;         // single (test_first_room_owner_by_session_
 func_008214A0 = 0x007D34C0;         // netaq (the same test)
 func_00821C80 = 0x007D3CA0;         // single (test_any_room_owner_by_session_mode)
 func_008214F0 = 0x007D3560;         // netaq (the same test)
-func_00341B20 = 0x00344C40;         // submain (enter_light_render_mode)
-func_00349E20 = 0x0034D560;         // submain (service_resource_root_switch, func_001CF7B0)
-func_0034A380 = 0x0034DAC0;         // submain (rescache_alloc_load_type4)
-D_00389750 = 0x0038AE40;            // submain (libsnap_send_op04_create_slot)
-D_003BB520 = 0x003BF590;            // submain (prepare_area_member_update_aux)
-D_00470090 = 0x004747E0;            // submain (load_room_object_resources)
-func_005445D0 = 0x00546420;         // game (test_actor_sound_selector_not_one)
-func_631920 = 0x006372C0;           // game (Char_Get)
+func_638C00 = 0x0063F420;           // game (initialize_or_restore_actor_slot_models, load_actor_nbd_textures_and_model)
+D_003BB520 = 0x003BF590;            // submain (load_actor_nbd_textures_and_model)
+func_00584790 = 0x005895C0;            // game (request_actor_sound_or_class1_remap)
+D_00389750 = 0x0038AE40;            // room motion work area (build_root_palette_index_lists)
+D_00470090 = 0x004747E0;            // the room record (load_room_nbd_bundle)
+D_0023BAF0 = 0x0024ACF8;            // sound driver connected flag
+func_00349E20 = 0x0034D560;            // submain (func_001CF7B0)
+func_0034A380 = 0x0034DAC0;            // submain (rescache_alloc_load_type4)
+func_005445D0 = 0x00546420;            // game (test_actor_sound_selector_not_one)
 D_008534C0 = 0x0080AA80;            // single (load_single_mode_navigation_resource)
-func_008263B0 = 0x007D62D0;         // single (load_single_mode_navigation_resource)
-func_00825E30 = 0x007D5D30;         // single (load_single_mode_navigation_resource)
-D_0048CD00 = 0x00492060;            // submain (release_scene_motion_resources)
-D_003559A0 = 0x00356B00;            // submain (prepare_area_member_update_aux)
-screen_gfx_reset = 0x00543080;      // netwk (clr_item_work, init_slot4_and_request_primary)
-func_584790 = 0x005895C0;           // game (request_gated_bank1_actor_sound)
-func_634380 = 0x00639AF0;           // game (Char_GetDistance)
+func_008263B0 = 0x007D62D0;            // single (load_single_mode_navigation_resource)
+func_00825E30 = 0x007D5D30;            // single (load_single_mode_navigation_resource)
+D_002170A0 = 0x0021C970;            // request_gated_bank1_actor_sound
+D_00217098 = 0x0021C968;            // request_gated_bank1_actor_sound
+func_634380 = 0x00639AF0;            // game (request_gated_bank1_actor_sound)
+D_003559A0 = 0x00356B00;            // prepare_area_member_update_aux
+// the game overlay's room lighting (load_model_motion_pair)
+func_67FB70 = 0x0068D6B0;
+func_680090 = 0x0068DBB0;
+func_6814A0 = 0x0068F100;
+// submain: what each held item is (send_member_op3_aux); game: a demo motion set (load_demo_motion_triple)
+D_00355A40 = 0x00356BA0;
+D_0048CD00 = 0x00492060;
+// main sdata: -pi, which File 2 keeps once (flPS2SinCosFast)
+// src: BEHAVIOUR float read from the ELF: -3.1415927; flPS2SinCosFast's lower bound
+gSinCosMinusPi = 0x00249124;
+// the overlays' and main data the released functions use: netwk screen_gfx_reset (clr_item_work), game
+// func_00341B20 (enter_light_render_mode) and func_631920 (test_related_actor_flag_clear), ascii2sjis_sce's table,
+// TSNDGET_DEV and TSNDDRV_DEV (SdrInit)
+screen_gfx_reset = 0x00543080;
+func_00341B20 = 0x00344C40;
+func_631920 = 0x006372C0;
+D_00216C50 = 0x0021C520;
+D_00292F40 = 0x002A1100;
+D_00292F70 = 0x002A1130;
+// the font file names (func_001B4750)
+D_0021C4E0 = 0x0021C4E0;
+// the stage kinds that group rooms (func_001B2E80)
+D_490C10 = 0x00490C10;
+// the keyboard start-up step run into func_001DBDC0 (UsbKb_StepNext, usbkb.c)
+func_001DBDF0 = 0x001DBDF0; // type:func

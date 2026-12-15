@@ -1,0 +1,1213 @@
+/* BOTH GAMES | engine > memory cards > card_jobs.c */
+/* Memory card jobs: check, load, save, format, delete and list. A job runs one step a frame from the table mc_act_jmp;
+   each step calls one card command (mc_check_card, mc_write_file...) that waits for the card. McActMain runs the job,
+   McActResult gives its result (MC_NO_CARD and the others in mcjob.h). Start with McActMain. */
+#include "common.h"
+#include "options.h"
+#include "cri.h"
+#include "sce.h"
+#include "mcjob.h"
+#include "src/engine/memory_cards/card_jobs.h"
+#include "src/engine/memory_cards/save_work.h"
+
+s32 mc_format(McJob *mc);
+s32 mc_unformat(McJob *mc);
+s32 mc_delete_dir(McJob *mc);
+void mc_act_return(McJob *mc);
+
+#ifdef VERSION_F2
+#define SAVE_KB 1152
+#else
+#define SAVE_KB 1024
+#endif
+
+#ifdef VERSION_F2   /* File 2 keeps the save's directory name in the job */
+#define SAVE_DIR_NAME mc->f2_unk50
+#else
+#define SAVE_DIR_NAME d->files[0].name
+#endif
+
+/* 0 when the last memory card command has finished, -1 while it runs. */
+s32 mc_sync(McJob *mc) {
+    return -(sceMc2CheckAsync(&mc->mcCmd, &mc->mcResult) == 0);
+}
+
+/* Is there a card in the port? Returns -1 while checking, else the card state: 0 none, 1 there, 2 just put in,
+   3 not formatted (then it counts the card as empty, 8000 clusters). */
+s32 mc_check_card(McJob *mc) {
+    s32 st;
+
+    /* match: the gotos are blocks the cases share, as in the original. Not tried here without them; mc_mkdir,
+       written out, grew from 81 to 87 instructions. */
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub++;
+        mc->retries = 3;
+    case 1:
+        if (sceMc2GetInfoAsync(gCardSockets[mc->port], &gCardInfo) < 0) {
+            if (--mc->retries > 0) {
+                break;
+            }
+        none:
+            mc->sub = 0;
+            mc->card[mc->port] = 0;
+            mc->free[mc->port] = 0;
+            return 0;
+        }
+        mc->sub++;
+        break;
+    case 2:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        switch ((u16)mc->mcResult) {
+        case 0:
+            st = 1;
+        found:
+            if (gCardInfo.type != 2) {
+                goto none;
+            }
+            if (gCardInfo.formatted == 0) {
+                goto retry;
+            }
+            mc->card[mc->port] = st;
+            mc->free[mc->port] = gCardInfo.freeClusters;
+            goto done;
+        case MC2_NEW_CARD:
+            mc->newCards |= 1 << mc->port;
+            st = 2;
+            goto found;
+        case MC2_UNFORMATTED:
+        retry:
+            if (--mc->retries > 0) {
+            again:
+                mc->sub = 1;
+                return -1;
+            }
+            mc->card[mc->port] = 3;
+            mc->free[mc->port] = MC2_CARD_CLUSTERS;
+            goto done;
+        default:
+            if (--mc->retries > 0) {
+                goto again;
+            }
+            goto none;
+        }
+    done:
+        mc->sub = 0;
+        return mc->card[mc->port];
+    }
+    return -1;
+}
+
+/* Looks for the save's file: 0 found, 1 not there, 3 no save directory, 2 error. */
+s32 mc_check_file(McJob *mc) {
+    s32 r;
+
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (sceMc2SearchFileAsync(gCardSockets[mc->port], mc->path, &gCardDirEntry) < 0) {
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 1:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub = 0;
+        switch ((u16)mc->mcResult) {
+        case 0:
+            r = 0;
+            break;
+        case MC2_NO_ENTRY:
+            r = 1;
+            break;
+        case MC2_NO_DIR:
+            r = 3;
+            break;
+        default:
+            r = 2;
+            break;
+        }
+        return r;
+    }
+    return -1;
+}
+
+/* Reads the save's file into mc->buf: 0 done, 1 error. */
+s32 mc_read_file(McJob *mc) {
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (sceMc2ReadFileAsync(gCardSockets[mc->port], mc->path, (void *)mc->buf, 0, (u32)mc->size) < 0) {
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 1:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub = 0;
+        return mc->mcResult < 0;
+    }
+    return -1;
+}
+
+/* Makes the save directory (an existing one is fine), then sets its attributes when the save's layout asks for it
+   (McJob.setAttributes). */
+s32 mc_mkdir(McJob *mc) {
+    /* match: the gotos are blocks the cases share, as in the original; written out again the function grows
+       (tried: 87 instructions instead of 81) */
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (sceMc2MkdirAsync(gCardSockets[mc->port], mc->path) < 0) {
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 1:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if ((u16)mc->mcResult == MC2_EXISTS) {
+            mc->mcResult = 0;
+        ok:
+            mc->sub = 0;
+            return 0;
+        }
+        if (mc->mcResult < 0) {
+        fail:
+            mc->sub = 0;
+            return 1;
+        }
+        if (mc->setAttributes == 0) {
+            goto ok;
+        }
+        if (sceMc2ChmodAsync(gCardSockets[mc->port], mc->path, 0xF) < 0) {
+            goto fail;
+        }
+        mc->sub++;
+        break;
+    case 2:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub = 0;
+        return mc->mcResult < 0;
+    }
+    return -1;
+}
+
+/* Creates the file mc->path: 0 done, 1 failed, -1 while busy. */
+s32 mc_create_file(McJob *mc) {
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (sceMc2CreateFileAsync(gCardSockets[mc->port], mc->path) < 0) {
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 1:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub = 0;
+        return mc->mcResult < 0;
+    }
+    return -1;
+}
+
+/* Writes mc->size bytes at mc->buf to the file mc->path. */
+s32 mc_write_file(McJob *mc) {
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (sceMc2WriteFileAsync(gCardSockets[mc->port], mc->path, (void *)mc->buf, 0, (u32)mc->size) < 0) {
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 1:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub = 0;
+        return mc->mcResult < 0;
+    }
+    return -1;
+}
+
+/* Deletes the file mc->path. */
+s32 mc_delete_file(McJob *mc) {
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (sceMc2DeleteAsync(gCardSockets[mc->port], mc->path) < 0) {
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 1:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub = 0;
+        return mc->mcResult < 0;
+    }
+    return -1;
+}
+
+/* Formats the card: 0 done, 1 failed, -1 while busy. The other one-command jobs below answer the same way. */
+s32 mc_format(McJob *mc) {
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (sceMc2FormatAsync(gCardSockets[mc->port]) < 0) {
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 1:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub = 0;
+        return mc->mcResult < 0;
+    }
+    return -1;
+}
+
+/* Unformats the card. */
+s32 mc_unformat(McJob *mc) {
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (sceMc2UnformatAsync(gCardSockets[mc->port]) < 0) {
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 1:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub = 0;
+        return mc->mcResult < 0;
+    }
+    return -1;
+}
+
+/* Deletes the save directory: its files one at a time (while deleteFiles is set), then the directory. */
+s32 mc_delete_dir(McJob *mc) {
+    /* match: the gotos are blocks the cases share, as in the original. Not tried here without them; mc_mkdir,
+       written out, grew from 81 to 87 instructions. */
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (mc->deleteFiles == 0) {
+            goto dir;
+        }
+    list:
+        sprintf(gCardDirPattern, gCardDirPatternFmt, mc->path);
+        mc->sub++;
+    case 1:
+        if (sceMc2GetDirAsync(gCardSockets[mc->port], gCardDirPattern, 0, 1, &gCardDirEntry, &mc->count) < 0) {
+        fail:
+            mc->sub = 0;
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 2:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (mc->mcResult < 0) {
+            goto fail;
+        }
+        if (mc->count > 0) {
+            sprintf(gCardDirPattern, gCardPathFmt, mc->path, gCardDirEntry.name);
+            mc->flags = 0;
+        } else {
+        dir:
+            sprintf(gCardDirPattern, gStringFmt, mc->path);
+            mc->flags = 1;
+        }
+        if (sceMc2DeleteAsync(gCardSockets[mc->port], gCardDirPattern) < 0) {
+            goto fail;
+        }
+        mc->sub = 3;
+        break;
+    case 3:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        if (mc->mcResult < 0) {
+            goto fail;
+        }
+        mc->sub = 0;
+        if (mc->flags == 0) {
+            goto list;
+        }
+        return 0;
+    }
+    return -1;
+}
+
+/* Lists the directory mc->path into mc->buf: 0 done, 1 the call or the command failed, -1 while busy. */
+s32 mc_get_dir(McJob *mc) {
+    switch (mc->sub) {
+    case 0:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->count = 0;
+        if (sceMc2GetDirAsync(gCardSockets[mc->port], mc->path, 0, 0x100, (McDirEntry *)mc->buf, &mc->count) < 0) {
+            return 1;
+        }
+        mc->sub++;
+        break;
+    case 1:
+        if (mc_sync(mc) < 0) {
+            break;
+        }
+        mc->sub = 0;
+        return mc->mcResult < 0;
+    }
+    return -1;
+}
+
+#ifdef VERSION_F2
+/* File 2 also keeps the layout's fifth file's name (the directory it works in). */
+void McActInit(s32 layout) {
+    MemcardWork.step = 0;
+    MemcardWork.sub = 0;
+    MemcardWork.job = 0;
+    MemcardWork.layout = layout;
+    MemcardWork.unkA4 = 0;
+    strcpy((char *)MemcardWork.f2_unk50, mc_file_tbl[layout]->files[4].name);
+}
+#else
+/* Prepares the memory card work for the given save layout, with no job running. */
+void McActInit(s32 layout) {
+    MemcardWork.layout = layout;
+    MemcardWork.step = 0;
+    MemcardWork.sub = 0;
+    MemcardWork.job = 0;
+}
+#endif
+
+/* Runs one step of the current memory card job. */
+void McActMain(void) {
+    adxm_lock_counted();
+    mc_act_jmp[MemcardWork.job](&MemcardWork);
+    adxm_unlock_counted();
+}
+
+/* Ends the current memory card job. */
+// src: MH1-SYM 0x0027FEA0
+void McActStopSet(s32 result) {
+    MemcardWork.job = 0;
+    MemcardWork.writing = 0;
+}
+
+/* Job 0: idle. */
+// src: MH1-SYM 0x0027FEC0
+void mc_act_stop(McJob *mc) {
+}
+
+/* Ends the memory card job once its result is set (a result of -1 means still running). */
+// src: MH1 0x0027FED0
+void mc_act_return(McJob *mc) {
+    if (mc->result != -1) {
+        McActStopSet(mc->result);
+    }
+}
+
+/* Starts job 1 (check the card in port 0). */
+void McActCheckSet(void) {
+    MemcardWork.step = 0;
+    MemcardWork.sub = 0;
+    MemcardWork.job = 1;
+    MemcardWork.result = -1;
+    MemcardWork.port = 0;
+}
+
+/* Job 1: checks the card in each port in turn. It never ends. */
+// src: MH2 0x003DF6E0
+// src: MH1-SYM 0x0027FF40
+void mc_act_check(McJob *mc) {
+    if (mc_check_card(mc) >= 0) {
+        if (++mc->port >= mc->ports) {
+            mc->port = 0;
+        }
+    }
+}
+
+/* Starts job 2: load the save from the card in port into buf. */
+void McActLoadSet(s32 port, s32 buf) {
+    SaveDesc *d = mc_file_tbl[MemcardWork.layout];
+
+    MemcardWork.job = 2;
+    MemcardWork.result = -1;
+    MemcardWork.step = 0;
+    MemcardWork.sub = 0;
+    MemcardWork.port = port;
+    MemcardWork.buf = buf;
+    sprintf(MemcardWork.path, gCardPathFmt, d->files[0].name, d->files[0].name);
+    MemcardWork.size = d->files[0].size;
+}
+
+/* Job: checks that the save file is there with the right size and reads it. */
+void mc_act_load(McJob *mc) {
+    switch (mc->step) {
+    case 0:
+        switch (mc_check_card(mc)) {
+        case 0:
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->result = MC_UNFORMATTED;
+            break;
+        case 1:
+        case 2:
+            mc->step++;
+            break;
+        }
+        break;
+    case 1:
+        switch (mc_check_file(mc)) {
+        case 0:
+            if (gCardDirEntry.size != mc->size) {
+                mc->step = 0;
+                mc->result = MC_BAD_SAVE;
+            }
+            else {
+                mc->step++;
+            }
+            break;
+        case 1:
+            mc->step = 0;
+            mc->result = MC_NO_SAVE;
+            break;
+        case 2:
+            mc->step = 0;
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    case 2:
+        switch (mc_read_file(mc)) {
+        case 0:
+            mc->step = 0;
+            mc->result = 0;
+            break;
+        case 1:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    }
+    mc_act_return(mc);
+}
+
+#ifdef VERSION_F2
+/* Starts job 3: check for the save and read it into buf. */
+// src: MH1-SYM 0x00280180
+void McActSave0Set(s32 port, s32 buf, s32 flags) {
+    SaveDesc *d = mc_file_tbl[MemcardWork.layout];
+
+    MemcardWork.job = 3;
+    MemcardWork.result = -1;
+    MemcardWork.step = 0;
+    MemcardWork.sub = 0;
+    MemcardWork.port = port;
+    MemcardWork.buf = buf;
+    MemcardWork.flags = flags;
+    sprintf(MemcardWork.path, gCardPathFmt, (char *)MemcardWork.f2_unk50, (char *)MemcardWork.f2_unk50);
+    MemcardWork.size = d->files[4].size;
+    memset((void *)MemcardWork.buf, 0, MemcardWork.size);
+}
+#else
+/* Starts job 3: check for the save and read it into buf. */
+// src: MH1-SYM 0x00280180
+void McActSave0Set(s32 port, s32 buf, s32 flags) {
+    SaveDesc *d = mc_file_tbl[MemcardWork.layout];
+
+    MemcardWork.job = 3;
+    MemcardWork.result = -1;
+    MemcardWork.step = 0;
+    MemcardWork.sub = 0;
+    MemcardWork.port = port;
+    MemcardWork.buf = buf;
+    MemcardWork.flags = flags;
+    sprintf(MemcardWork.path, gCardPathFmt, d->files[0].name, d->files[0].name);
+    MemcardWork.size = d->files[0].size;
+}
+#endif
+
+#ifdef VERSION_F2
+/* Job (File 2): reads the save file if there is one, and if not, checks that the card has room to make it. */
+void mc_act_read_or_check_room(McJob *mc) {
+    SaveDesc *d = mc_file_tbl[mc->layout];
+
+    switch (mc->step) {
+    case 0:
+        switch (mc_check_card(mc)) {
+        case 0:
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->result = MC_UNFORMATTED;
+            break;
+        case 1:
+        case 2:
+            mc->step++;
+            break;
+        }
+        break;
+    case 1:
+        switch (mc_check_file(mc)) {
+        case 0:
+            if (gCardDirEntry.size != mc->size) {
+                mc->step = 0;
+                mc->result = MC_BAD_SAVE;
+            }
+            else if (mc->flags == 0) {
+                mc->step = 0;
+                mc->result = 0;
+            }
+            else {
+                mc->step++;
+            }
+            break;
+        case 1:
+            mc->step += 2;
+            strcpy(mc->path, (char *)mc->f2_unk50);
+            mc->size = 0;
+            break;
+        case 2:
+            mc->step = 0;
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    case 2:
+        switch (mc_read_file(mc)) {
+        case 0:
+            mc->step = 0;
+            if (mc->mcResult == mc->size) {
+                mc->result = 0;
+            } else {
+                mc->result = MC_BROKEN;
+            }
+            break;
+        case 1:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    case 3:
+        switch (mc_check_file(mc)) {
+        case 0:
+            mc->step = 0;
+            mc->result = 0;
+            break;
+        case 1:
+            mc->step = 0;
+            if (mc->free[mc->port] >= d->blocks) {
+                mc->result = MC_NO_SAVE;
+            } else {
+                mc->result = MC_NO_ROOM;
+            }
+            break;
+        case 2:
+            mc->step = 0;
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    }
+    mc_act_return(mc);
+}
+#endif
+
+/* Job 3: load the save (with flags 0 only check it's there). */
+void mc_act_save0(McJob *mc) {
+    SaveDesc *d = mc_file_tbl[mc->layout];
+
+    switch (mc->step) {
+    case 0:
+        switch (mc_check_card(mc)) {
+        case 0:
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->result = MC_UNFORMATTED;
+            break;
+        case 1:
+        case 2:
+            mc->step++;
+            break;
+        }
+        break;
+    case 1:
+        switch (mc_check_file(mc)) {
+        case 0:
+            if (gCardDirEntry.size != mc->size) {
+                mc->step = 0;
+                mc->result = MC_BAD_SAVE;
+            } else if (mc->flags == 0) {
+                mc->step = 0;
+                mc->result = 0;
+            } else {
+                mc->step++;
+            }
+            break;
+        case 1:
+            mc->step = 0;
+            if (mc->free[mc->port] >= d->blocks) {
+                mc->result = MC_NO_SAVE;
+            } else {
+                mc->result = MC_NO_ROOM;
+            }
+            break;
+        case 2:
+            mc->step = 0;
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    case 2:
+        switch (mc_read_file(mc)) {
+        case 0:
+            mc->step = 0;
+            if (mc->mcResult == mc->size) {
+                mc->result = 0;
+            } else {
+                mc->result = MC_BROKEN;
+            }
+            break;
+        case 1:
+            mc->step = 0;
+            switch ((u16)mc->mcResult) {
+            case 0x13:
+                mc->result = MC_NO_CARD;
+                break;
+            default:
+                mc->result = MC_BROKEN;
+                break;
+            }
+            break;
+        }
+        break;
+    }
+    mc_act_return(mc);
+}
+
+#ifdef VERSION_F2
+/* Starts job 4, which writes each used file of the save layout to the card (mc_act_save). In File 2, buf holds
+   files 4 to 6 one after another.
+   match: the loop and the last store go through a pointer, the first stores through the name. */
+void McActSaveSet(s32 port, s32 buf) {
+    s32 i;
+    McJob *mc = &MemcardWork;
+    SaveDesc *d = mc_file_tbl[MemcardWork.layout];
+
+    MemcardWork.result = -1;
+    MemcardWork.port = port;
+    MemcardWork.job = 4;
+    MemcardWork.step = 0;
+    MemcardWork.sub = 0;
+    MemcardWork.file = 0;
+    MemcardWork.f2_unkE4 = 0;
+    for (i = 4; i < SAVE_FILES; i++) {
+        d->files[i].data = buf;
+        buf += d->files[i].size;
+        if (i != 4) {
+            mc->f2_unkE4 |= 1 << i;
+        }
+    }
+    mc->writing = 1;
+}
+#else
+/* Starts job 4, which writes each used file of the save layout to the card (mc_act_save). In File 1, file 0 is
+   written from buf. */
+void McActSaveSet(s32 port, s32 buf) {
+    SaveDesc *d = mc_file_tbl[MemcardWork.layout];
+
+    MemcardWork.job = 4;
+    MemcardWork.result = -1;
+    MemcardWork.step = 0;
+    MemcardWork.sub = 0;
+    MemcardWork.file = 0;
+    MemcardWork.port = port;
+    MemcardWork.buf = buf;
+    sprintf(MemcardWork.path, gCardPathFmt, d->files[0].name, d->files[0].name);
+    MemcardWork.size = d->files[0].size;
+    MemcardWork.writing = 1;
+}
+#endif
+
+/* Job 4: writes the save: the directory, then each of the layout's files (replacing one of the wrong size). */
+void mc_act_save(McJob *mc) {
+    /* match: the loop over the files is goto file / goto next, and the gotos are blocks the cases share, as in the
+       original. Not tried here without them; mc_mkdir, written out, grew from 81 to 87 instructions. */
+    SaveDesc *d = mc_file_tbl[mc->layout];
+
+    switch (mc->step) {
+    case 0:
+        switch (mc_check_card(mc)) {
+        case 0:
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->result = MC_UNFORMATTED;
+            break;
+        case 1:
+        case 2:
+            mc->step++;
+            fill_card_icon_sys(mc);
+            sprintf(mc->path, gStringFmt, SAVE_DIR_NAME);
+            mc->setAttributes = d->setAttributes;
+            break;
+        }
+        break;
+    case 1:
+        switch (mc_mkdir(mc)) {
+        case 0:
+            mc->step++;
+            mc->file = 0;
+            break;
+        case 1:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    case 2:
+    file:
+        if ((mc->used = d->files[mc->file].used) == 0) {
+            goto next;
+        }
+        sprintf(mc->path, gCardPathFmt, SAVE_DIR_NAME, d->files[mc->file].name);
+#ifdef VERSION_F2
+        mc->buf = d->files[mc->file].data;
+#else
+        if (mc->file > 0) {     /* file 0 is written from the buf McActSaveSet gave */
+            mc->buf = d->files[mc->file].data;
+        }
+#endif
+        mc->size = d->files[mc->file].size;
+        mc->step++;
+    case 3:
+        switch (mc_check_file(mc)) {
+        case 0:
+#ifdef VERSION_F2
+            if (mc->f2_unkE4 & (1 << mc->file)) {
+                goto next;
+            }
+#endif
+            if (gCardDirEntry.size != mc->size) {
+                mc->step++;
+            } else {
+                if (mc->used == 1) {
+                    goto next;
+                }
+                mc->step += 3;
+            }
+            break;
+        case 1:
+            mc->step += 2;
+            break;
+        case 2:
+            mc->step = 0;
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    case 4:
+        switch (mc_delete_file(mc)) {
+        case 0:
+            mc->step++;
+            break;
+        case 1:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    case 5:
+        switch (mc_create_file(mc)) {
+        case 0:
+            mc->step++;
+            break;
+        case 1:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    case 6:
+        switch (mc_write_file(mc)) {
+        case 0:
+        next:
+            if (++mc->file < SAVE_FILES) {
+                mc->step = 2;
+                goto file;
+            } else {
+                mc->step = 0;
+                mc->result = 0;
+            }
+            break;
+        case 1:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    }
+    mc_act_return(mc);
+}
+
+/* Starts job 5: format the card in port. */
+void McActFormatSet(s32 port) {
+    MemcardWork.port = port;
+    MemcardWork.step = 0;
+    MemcardWork.job = 5;
+    MemcardWork.result = -1;
+    MemcardWork.writing = 1;
+    MemcardWork.sub = 0;
+}
+
+/* Job 5: formats the card; the result is 0 when done, MC_BROKEN when it failed. */
+void mc_act_format(McJob *mc) {
+    switch (mc->step) {
+    case 0:
+        switch (mc_format(mc)) {
+        case 0:
+            mc->result = 0;
+            break;
+        case 1:
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    }
+    mc_act_return(mc);
+}
+
+/* Job 6: unformats the card; the result is 0 when done, MC_BROKEN when it failed. */
+void mc_act_unformat(McJob *mc) {
+    switch (mc->step) {
+    case 0:
+        switch (mc_unformat(mc)) {
+        case 0:
+            mc->result = 0;
+            break;
+        case 1:
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    }
+    mc_act_return(mc);
+}
+
+/* Job 7: deletes a save: checks the card, finds the save's file and deletes its directory. Nothing starts it. */
+// src: MH2 0x003E0370
+void mc_act_delete(McJob *mc) {
+    switch (mc->step) {
+    case 0:
+        switch (mc_check_card(mc)) {
+        case 0:
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->result = MC_UNFORMATTED;
+            break;
+        case 1:
+        case 2:
+            mc->step++;
+            break;
+        }
+        break;
+    case 1:
+        switch (mc_check_file(mc)) {
+        case 0:
+            mc->step++;
+            break;
+        case 1:
+            mc->step = 0;
+            mc->result = MC_NO_SAVE;
+            break;
+        case 2:
+            mc->step = 0;
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    case 2:
+        switch (mc_delete_dir(mc)) {
+        case 0:
+            mc->step = 0;
+            mc->result = 0;
+            break;
+        case 1:
+            mc->step = 0;
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    }
+    mc_act_return(mc);
+}
+
+/* Memory card job that deletes the save directory and reports success or failure. */
+void mc_act_remove(McJob *mc) {
+    switch (mc->step) {
+    case 0:
+        switch (mc_delete_dir(mc)) {
+        case 0:
+            mc->result = 0;
+            break;
+        case 1:
+            mc->result = MC_BROKEN;
+            break;
+        }
+        break;
+    }
+    mc_act_return(mc);
+}
+
+/* Starts job 9: list the directory dir of the card in port into buf. */
+void McActListSet(s32 port, char *dir, s32 buf) {
+    MemcardWork.step = 0;
+    MemcardWork.sub = 0;
+    MemcardWork.port = port;
+    MemcardWork.job = 9;
+    MemcardWork.result = -1;
+    sprintf(MemcardWork.path, gCardDirPatternFmt, dir);
+    MemcardWork.buf = buf;
+}
+
+/* Job step: lists the directory once the card is there; the result is the number of entries. */
+void mc_act_list(McJob *mc) {
+    switch (mc->step) {
+    case 0:
+        switch (mc_check_card(mc)) {
+        case 0:
+            mc->result = MC_NO_CARD;
+            break;
+        case 3:
+            mc->result = MC_UNFORMATTED;
+            break;
+        case 1:
+        case 2:
+            mc->step++;
+            break;
+        }
+        break;
+    case 1:
+        switch (mc_get_dir(mc)) {
+        case 0:
+            mc->step = 0;
+            mc->result = mc->count;
+            break;
+        case 1:
+            mc->step = 0;
+            switch ((u16)mc->mcResult) {
+            case 0x13:
+                mc->result = MC_NO_CARD;
+                break;
+            case MC2_NO_ENTRY:
+                mc->result = MC_NO_SAVE;
+                break;
+            case MC2_NO_DIR:
+                mc->result = MC_BAD_SAVE;
+                break;
+            default:
+                mc->result = MC_BROKEN;
+                break;
+            }
+            break;
+        }
+        break;
+    }
+    mc_act_return(mc);
+}
+
+/* Returns the result code of the current memory card job. */
+// src: MH1-SYM 0x00280CF0
+s32 McActResult(void) {
+    return MemcardWork.result;
+}
+
+/* The state of the card in a port: 0 none, 1 ok, 2 just put in, 3 unformatted. */
+// src: MH1-SYM 0x00280D00
+s32 McActConChk(s32 port) {
+    return MemcardWork.card[port];
+}
+
+/* Forgets which ports had a card put in. */
+// src: MH1-SYM 0x00280D20
+void McActNewClr(void) {
+    MemcardWork.newCards = 0;
+}
+
+/* Nonzero when the card in a port was changed since McActNewClr. */
+// src: MH2 0x003E0720
+// src: MH1-SYM 0x00280D30
+s32 McActNewChk(s32 port) {
+    return MemcardWork.newCards & (1 << port);
+}
+
+/* Takes the file offsets and sizes from a packed file (a count, then {offset, size} pairs) into the current layout's
+   files 1-4 (File 2: 0-3) and returns the save's size in clusters. */
+s32 compute_card_clusters_needed(s32 *pack) {
+    s32 blocks;
+    s32 base;
+    s32 i;
+    s32 n;
+    SaveDesc *d = mc_file_tbl[MemcardWork.layout];
+
+    if (pack != NULL) {
+        n = pack[1];
+        base = (s32)pack;
+        pack += 2;
+#ifdef VERSION_F2   /* File 2 places save files 0 to 3 from the pack, File 1 files 1 to 4 */
+        for (i = 0; i < 4; i++) {
+            if (n <= 0) {
+                break;
+            }
+            if (d->files[i].used) {
+                n--;
+                d->files[i].data = pack[0];
+                d->files[i].data += base;
+                d->files[i].size = pack[1];
+                pack += 2;
+            }
+        }
+#else
+        for (i = 1; i <= 4; i++) {
+            if (n <= 0) {
+                break;
+            }
+            if (d->files[i].used) {
+                n--;
+                d->files[i].data = pack[0];
+                d->files[i].data += base;
+                d->files[i].size = pack[1];
+                pack += 2;
+            }
+        }
+#endif
+    }
+    n = 0;
+    blocks = 0;
+    for (i = 0; i < SAVE_FILES; i++) {
+        if (d->files[i].used) {
+            blocks += (d->files[i].size + 1023) / 1024;
+            n++;
+        }
+    }
+    blocks += (n + 1) / 2;
+    return d->blocks = blocks + 2;
+}
+
+/* When the layout uses file 4, fills in the save's icon.sys (file 4 in File 1, file 0 in File 2): title, icon file
+   names, background and lights. */
+void fill_card_icon_sys(McJob *mc) {
+    McIconSys *icon;
+    SaveDesc *d = mc_file_tbl[mc->layout];
+
+    if (d->files[4].used != 0) {
+#ifdef VERSION_F2
+        icon = (McIconSys *)d->files[0].data;
+#else
+        icon = (McIconSys *)d->files[4].data;
+#endif
+        icon->nlOffset = strlen(d->title);
+        sprintf(icon->title, gTwoTextsFmt, d->title, d->title2);
+        strcpy(icon->view, d->files[1].name);
+        strcpy(icon->copy, d->files[2].name);
+        strcpy(icon->del, d->files[3].name);
+        switch (mc->layout) {
+        case 0:
+            memcpy(icon->lightDir, gIconLightDirs, sizeof(icon->lightDir));
+            memcpy(icon->lightColor, gIconLightColours, sizeof(icon->lightColor));
+            memcpy(icon->lightAmbient, gIconAmbient, sizeof(icon->lightAmbient));
+            break;
+        case 1:
+            icon->trans = 0x40;
+            memcpy(icon->bgColor, gIconBgColours2, sizeof(icon->bgColor));
+            memcpy(icon->lightDir, gIconLightDirs2, sizeof(icon->lightDir));
+            memcpy(icon->lightColor, gIconLightColours2, sizeof(icon->lightColor));
+            memcpy(icon->lightAmbient, gIconAmbient2, sizeof(icon->lightAmbient));
+            break;
+        }
+    }
+}
+
+/* Deletes each port's sceMc2 socket and ends the library. */
+void close_card_sockets(void) {
+    McJob *mc = &MemcardWork;
+    s32 i;
+
+    for (i = 0; i < mc->ports; i++) {
+        sceMc2DeleteSocket(gCardSockets[i]);
+    }
+    sceMc2End();
+}

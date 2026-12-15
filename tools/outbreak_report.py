@@ -3,6 +3,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+import folders
+
 MODULES = {
     "main": "Main executable", "game": "Gameplay overlay", "submain": "Engine helpers",
     "single": "Offline mode", "demo": "Title and demo", "netwk": "Network lobby",
@@ -24,13 +26,23 @@ SUBSYSTEMS = {
     "network": ("Network services", r"^(?:net|aqcmd|cninet|cng|cnlbs|cnmsg|cpinet|online)"),
     "system": ("System and memory", r"^(?:boot|memory|task|blockmem|f_mc|mcact|card_task|kernel)"),
 }
+SUBJECTS = {
+    "game/enemies": "actors", "game/player": "actors", "game/partner_ai": "actors",
+    "game/other_characters": "actors", "game/rooms": "rooms", "game/doors": "rooms",
+    "game/items": "items", "game/scripts": "script", "game/game_flow": "script",
+    "game/effects": "graphics", "game/camera": "graphics", "game/sound": "audio",
+    "engine/sound": "audio", "engine/drawing": "graphics", "engine/models_and_animation": "graphics",
+    "engine/pictures_and_textures": "graphics", "engine/controllers_and_keyboard": "input",
+    "engine/files_and_disc": "resources", "engine/memory": "system", "engine/starting_up": "system",
+    "engine/memory_cards": "system",
+}
 CRI = re.compile(r"^(?:cri|adx|ahx|aix|adxt|sofdec|sfd|sfm|mwsf|mps|mpv|sjuni|sjrng|stmci|htci|sfxcnv)", re.I)
 SDK = re.compile(r"^(?:sce[A-Z_]|_?Sif[A-Z]|i?SetAlarm|ResetEE|Gs_|_?FlushCache|i?EnableIntc|i?DisableIntc)")
 CREDIT = {"shared", "version", "library"}
 CATEGORIES = {**KINDS, **{k: v[0] for k, v in SUBSYSTEMS.items()},
               **{"module_" + k: v for k, v in MODULES.items()},
               "cri": "CRI ADX and Sofdec", "https": "HTTPS and crypto", "dnas": "Sony DNAS",
-              "reuse": "Library code reused by another overlay", "hand": "Handwritten assembly",
+              "items": "Items", "reuse": "Library code reused by another overlay", "hand": "Handwritten assembly",
               "shared": "Shared source", "overlays": "All overlays"}
 
 
@@ -48,8 +60,18 @@ def classify(module, path, name):
         return "sdk", ""
     if "cri/" in lower or CRI.match(name) or CRI.match(stem):
         return "middleware", "cri"
-    if "/lib/" in lower:
+    if lower.startswith(("libraries/access/", "libraries/rsa/", "libraries/open_source/")):
+        return "middleware", ""
+    if lower.startswith("libraries/") or "/lib/" in lower:
         return "unknown", ""
+    if path.startswith("src/"):
+        subject = folders.subject(path)
+        if subject in SUBJECTS:
+            return "game", SUBJECTS[subject]
+        if subject.startswith("online/"):
+            return "game", "network"
+        if subject.startswith("menus/"):
+            return "game", "ui"
     for key in dict.fromkeys(("resources", "graphics", *SUBSYSTEMS)):
         pattern = SUBSYSTEMS[key][1]
         if re.match(pattern, stem, re.I) or (not path and re.match(pattern, name, re.I)):
@@ -140,7 +162,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         tags = {"module_" + module}
         if module != "main":
             tags.add("overlays")
-        if source.startswith("src/shared/"):
+        if source and folders.owner(source) == folders.BOTH:
             tags.add("shared")
         if any(r["status"] == "library" for r in members):
             tags.add("reuse")

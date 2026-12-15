@@ -1,0 +1,508 @@
+/* FILE 2 ONLY | game > player > player_f2.c */
+/* Player. */
+
+#include "common.h"
+#include "object.h"
+#include "thing.h"
+#include "game.h"
+#include "item.h"
+#include "gamedecl.h"
+#include "options.h"
+#include "actor_f2.h"
+#include "effect.h"
+#include "job.h"
+#include "model.h"
+#include "enemy.h"
+
+extern u8 D_00472F10[];
+extern u8 *D_006FC680[];
+s32 Thing_PickTarget(Thing *t, s32 a);
+extern EnemySet D_0071A030[];
+
+void tick_actor_saved_transform_restore_sequence_candidate(Npc *n);
+void func_00600A70(Npc *n);
+void poll_actor_command_transition_and_route_primary_state_candidate(Npc *n);
+s32 test_actor_room_owner_authority_when_session_submode_requires_it_candidate(Thing *t);
+void advance_face_motion_weights_and_apply_node_matrices_candidate(void);
+s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
+void func_005D9DB0(DrawObjFull *o, s32 motion, f32 start);
+void func_005D8CF0(DrawObjFull *o);
+s32 Char_CheckZonesAndIdle(DrawObjFull *o);
+s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(DrawObjFull *o);
+s32 configure_actor_animation_track_candidate(DrawObjFull *o, void *ms, s32 motion, u16 layer, f32 start, f32 blend);
+
+#define ENTER_ACTION_ONE(o, kind) \
+    (o)->act[0] = 1; \
+    (o)->act[1] = (kind); \
+    (o)->act[2] = 0; \
+    (o)->act[3] = 0
+
+void Char_SaveStart(DrawObjFull *o);
+
+typedef struct {
+    s16 v[16];
+} TurnTable;
+
+extern TurnTable D_00717620;
+
+Thing *func_0063E0D0(u8 id);
+void func_0057CC60(DrawObjFull *o, s16 motion, f32 start, f32 blend);
+void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(DrawObjFull *o, s32 motion, f32 start,
+    f32 blend);
+
+extern s16 D_0024B0B0;
+void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
+
+/* Returns b combined with the byte the current scene's table gives for entry D_00472F10[a]. */
+u32 func_00543FD0(u8 a, u8 b) {
+    return b | D_006FC680[D_00306590.scenario][D_00472F10[a]];
+}
+
+/* Returns 0. */
+s32 func_00554C10(void) {
+    return 0;
+}
+
+/* Tells whether the actor may break off its action: when the zone and idle checks start another one, or
+   when a control in mask 0xB3F is held and its policy allows it. */
+s32 func_00555A60(DrawObjFull *o) {
+    if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
+        return 1;
+    }
+    if (o->unkCE2 & 0x80) {
+        if (o->ctrl.cur & 0xB3F) {
+            if (apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(o)) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+s32 f2_func_00555F80(DrawObjFull *o) {
+    if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
+        return 1;
+    }
+    return 0;
+}
+
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+s32 func_00556370(DrawObjFull *o) {
+    if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
+        return 1;
+    }
+    return 0;
+}
+
+/* Tells whether the actor may break off its action: when the zone and idle checks start another one, or
+   when a control in mask 0xB3F is held and its policy allows it. */
+s32 func_00556590(DrawObjFull *o) {
+    if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
+        return 1;
+    }
+    if (o->unkCE2 & 0x80) {
+        if (o->ctrl.cur & 0xB3F) {
+            if (apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(o)) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+/* The heading the held direction buttons give a character: the stick's when none is held (or with status 0x800000),
+   otherwise its own plus the turn D_00717620 gives for the buttons. */
+s16 func_00557E10(DrawObjFull *o) {
+    TurnTable turn = D_00717620;
+    s32 held = 0;
+
+    if (o->unkBA0 & 0x800000) {
+        return o->unkBCE;
+    }
+    if (o->ctrl.cur & 1) {
+        held |= 1;
+    }
+    if (o->ctrl.cur & 4) {
+        held |= 2;
+    }
+    if (o->ctrl.cur & 2) {
+        held |= 4;
+    }
+    if (o->ctrl.cur & 8) {
+        held |= 8;
+    }
+    if (held == 0) {
+        return o->unkBCE;
+    }
+    return o->unk92 + turn.v[held];
+}
+
+/* Tells whether the character's aim target (0xCE4) is gone: no longer there, or an enemy with flag 1. */
+s32 f2_func_00557EC0(Thing *t) {
+    Thing *p = func_0063E0D0(t->color[0]);
+
+    if (p == NULL) {
+        return 1;
+    }
+    if (p->active == 0) {
+        return 1;
+    }
+    if (p->type != 2) {
+        return 0;
+    }
+    return (p->unkC94 & 1) != 0;
+}
+
+/* When control bit 8 is released, puts the actor in action 1, substate 0xCD, and returns 1. */
+s32 func_005582B0(DrawObjFull *o) {
+    if (o->ctrl.released & 8) {
+        ENTER_ACTION_ONE(o, 0xCD);
+        Char_SaveStart(o);
+        return 1;
+    }
+    return 0;
+}
+
+/* When control bit 4 is released, puts the actor in action 1, substate 0xCD, and returns 1. */
+s32 func_00558300(DrawObjFull *o) {
+    if (o->ctrl.released & 4) {
+        ENTER_ACTION_ONE(o, 0xCD);
+        Char_SaveStart(o);
+        return 1;
+    }
+    return 0;
+}
+
+/* Sets an enemy up: turns its matrix to its angles, then starts it in action 1 with 1 health and its four timers at 0,
+   or leaves it hidden in action 4 when it has no health. */
+void func_0055B2F0(Thing *t) {
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
+    if (t->hp <= 0) {
+        t->act[0] = 4;
+        t->visible = 0;
+    } else {
+        t->hp = 1;
+        t->act[0] = 1;
+        t->visible = 1;
+        for (D_0024B0B0 = 0; D_0024B0B0 < 4; D_0024B0B0++) {
+            *(s16 *)((u8 *)t + 0xC + D_0024B0B0 * 2) = 0;
+        }
+        t->unk1D8 = *(void **)0x249708;
+    }
+}
+
+/* Returns 0. */
+s32 func_0055BA30(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_0055BA40(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_0055BA50(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_0055BA60(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_0055BB50(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_0055BCA0(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_0055BCB0(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_0055BED0(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_0055BEE0(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_0055BEF0(void) {
+    return 0;
+}
+
+/* Sets an animation track of the actor from its resource and records the chosen motion on that layer. */
+void func_0055E5E0(DrawObjFull *o, s32 motion, u16 layer, f32 start, f32 blend) {
+    configure_actor_animation_track_candidate(o, o->motions[1], motion, layer, start, blend);
+    /* match: the layer's offset is added first; layers[layer].frame adds it last. */
+    FIELD((u8 *)(layer << 5) + (s32)o, s16, 0x1F2) = motion;
+}
+
+/* Sets an animation track of the actor from its second resource and records the chosen motion on that layer. */
+void func_0055E640(DrawObjFull *o, s32 motion, u16 layer, f32 start, f32 blend) {
+    configure_actor_animation_track_candidate(o, o->motions[2], motion, layer, start, blend);
+    /* match: the layer's offset is added first; layers[layer].frame adds it last. */
+    FIELD((u8 *)(layer << 5) + (s32)o, s16, 0x1F2) = motion;
+}
+
+/* Keeps motion id playing on o: advances it when it is already the second motion of a character in state 1, otherwise
+   starts it (with a slower blend for 0x15F). */
+void func_0056A560(DrawObjFull *o, s32 id) {
+    f32 blend = 20.0f;
+
+    if (o->act[0] != 1 || o->unk1F2 != id) {
+        if (id == 0x15F) {
+            blend = -26.0f;
+        }
+        select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(o, id, 0.0f, blend);
+    } else {
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+    }
+}
+
+/* Starts motion id on o unless it is already the current one, which it then just advances. The blend is 0, but 20 in
+   action 1 unless motion 5 or 6 was playing, and 10 for motion 0xB in action 2. */
+void func_0058D9D0(DrawObjFull *o, s32 id, f32 start) {
+    f32 blend = 0.0f;
+
+    if (o->unk520 != id) {
+        if (o->act[0] == 1) {
+            if (o->unk520 != 5 && o->unk520 != 6) {
+                blend = 20.0f;
+            }
+        } else if (o->act[0] == 2) {
+            if (id == 0xB) {
+                blend = 10.0f;
+            }
+        }
+        func_0057CC60(o, id, start, blend);
+    } else {
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+    }
+}
+
+/* Starts motion 2, then runs the actor's next step when the animation ends. */
+void func_005D5510(DrawObjFull *o) {
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        func_005D9DB0(o, 0x2, 0.0f);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
+            func_005D8CF0(o);
+        }
+        break;
+    }
+}
+
+/* Returns 0. */
+s32 func_00601D60(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00601D70(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00601E60(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00601E70(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00601E80(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00601E90(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00601EA0(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00602590(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_006025A0(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_006025B0(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00602600(void) {
+    return 0;
+}
+
+/* When control bit 8 is released, puts the actor in action 1, substate 0x81, and returns 1. */
+s32 func_00602810(DrawObjFull *o) {
+    if (o->ctrl.released & 8) {
+        ENTER_ACTION_ONE(o, 0x81);
+        Char_SaveStart(o);
+        return 1;
+    }
+    return 0;
+}
+
+/* When control bit 4 is released, puts the actor in action 1, substate 0x81, and returns 1. */
+s32 func_00602860(DrawObjFull *o) {
+    if (o->ctrl.released & 4) {
+        ENTER_ACTION_ONE(o, 0x81);
+        Char_SaveStart(o);
+        return 1;
+    }
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_006028B0(void) {
+    return 0;
+}
+
+/* While control bit 1 is not held, puts the actor in action 1, substate 0x8A, and returns 1. */
+s32 func_006028C0(DrawObjFull *o) {
+    if (!(o->ctrl.cur & 1)) {
+        ENTER_ACTION_ONE(o, 0x8A);
+        Char_SaveStart(o);
+        return 1;
+    }
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00602910(void) {
+    return 0;
+}
+
+/* While control bit 1 is not held, puts the actor in action 1, substate 0x8A, and returns 1. */
+s32 func_00602920(DrawObjFull *o) {
+    if (!(o->ctrl.cur & 1)) {
+        ENTER_ACTION_ONE(o, 0x8A);
+        Char_SaveStart(o);
+        return 1;
+    }
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00602970(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00602980(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00602990(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00602AC0(void) {
+    return 0;
+}
+
+/* Returns 0. */
+s32 func_00620110(void) {
+    return 0;
+}
+
+/* Looks for a target for the enemy, unless byte unk39 of its enemy set is on; returns 0 when there is none. */
+s32 func_00630940(Thing *t) {
+    if (D_0071A030[t->set].unk39 != 0) {
+        return 0;
+    }
+    return Thing_PickTarget(t, 0xFA);
+}
+
+/* Sets the actor a push to pos that lasts frames frames (at least 1), with no step or turn of its own yet. */
+void func_00638950(DrawObjFull *o, f32 *pos, s32 frames) {
+    s32 n = 1;
+
+    if (frames != 0) {
+        n = (u16)frames;
+    }
+    o->unkD90 = n;
+    *(Vec3 *)o->unkD74 = *(Vec3 *)pos;
+    o->unkD80[0] = 0.0f;
+    o->unkD80[1] = 0.0f;
+    o->unkD80[2] = 0.0f;
+    o->unkD8E = 0;
+}
+
+/* Empty function. */
+void func_00640860(void) {
+}
+
+/* Empty function. */
+void func_006448A0(void) {
+}
+
+/* Empty function. */
+void func_00652CA0(void) {
+}
+
+/* Calls advance_face_motion_weights_and_apply_node_matrices_candidate. */
+void func_00652D20(void) {
+    advance_face_motion_weights_and_apply_node_matrices_candidate();
+}
+
+/* Returns 0. */
+s32 func_006A3F90(void) {
+    return 0;
+}
+
+/* Whether this player owns the actor's room, where the session asks for an owner. */
+s32 func_00701F00(Thing *t) {
+    return test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t);
+}
+
+/* State 5 of an NPC: steps its return to the saved place. */
+void func_007036F0(Npc *n) {
+    tick_actor_saved_transform_restore_sequence_candidate(n);
+}
+
+/* State 6 of an NPC: steps its walk to the end of its route and into the next room. */
+void func_00703700(Npc *n) {
+    func_00600A70(n);
+}
+
+/* State 3 of an NPC (dying): looks for a change of its command. */
+void func_00703710(Npc *n) {
+    poll_actor_command_transition_and_route_primary_state_candidate(n);
+}
+
+/* Whether this player owns the actor's room, where the session asks for an owner. */
+s32 func_00708350(Thing *t) {
+    return test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t);
+}

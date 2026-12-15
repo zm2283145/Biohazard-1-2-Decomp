@@ -1,0 +1,107 @@
+# Targeting
+
+**You are in:** [start](../../../README.md) > [src](../../..) > [game](../..) > [enemies](..) > **targeting**
+
+**This folder:** Angles, distances and choosing who to attack.
+
+Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
+
+## Files here
+
+### [targeting.c](targeting.c)
+
+| Function | What it does |
+|---|---|
+| `S16_ClampAbs` | v limited to -lim..lim |
+| `Thing_Notices` | Whether t notices player or NPC p: within far, inside t's view of width range and not hidden (unless it is within 300 and has status 0x20000000) |
+| `Thing_RotateVector` | Turns v by t's angles into out |
+| `Thing_PickTarget` | Picks t's target among those it knows well enough (unkBF8 above range): a player (unkBA4 0), a player before an NPC (1) or an NPC before a player (2) |
+| `func_006050D0` | Makes t forget everyone it knows about (unkBF8, and unkC30) |
+| `Thing_IsInView` | Whether the point to is inside t's view, range wide (0x10000: all round) |
+| `periodically_recompute_target_heading_and_return_limited_turn_step_candidate` | How far t turns towards pos now: every `frames` calls, or at once when pos is out of its view (unkC83) or byte 0x16C is set, a step that is smaller the further ... |
+| `gate_related_actor_admission_by_room_owner_authority_candidate` | Whether t notices p, when t is ours to run; 0 otherwise |
+| `flip_cached_target_bearing_half_turn_and_return_signed16_candidate` | The direction from player target to t: the relation table's, turned round |
+| `func_00603420` | One of D_006F78C0's waits at random, in game frames (at least 1) |
+| `func_00605490` | Whether entry i of D_0023AC78 has any of mask's bits |
+| `write_length10_yaw_forward_xz_leaving_y_unchanged_candidate` | Writes a step of 10 units in direction ang to out's x and z; y stays as it was |
+
+### [targeting_f1.c](targeting_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `compute_signed_horizontal_bearing_to_float_target_via_normalized_dot_candidate` | The angle, seen from above, from the enemy's heading to the direction of (x, z): positive one way round, negative the other |
+| `func_00604520` | Looks through the ten NPCs for the nearest one that t knows well enough (unkBF8 above range) and keeps it as the best target |
+
+Drafts that do not match the game yet: `decay_group_slot_score_by_divisor_selected_step_candidate`.
+
+### [targeting_f2.c](targeting_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `compute_signed_horizontal_bearing_to_float_target_via_normalized_dot_candidate` | The angle, seen from above, from the enemy's heading to the direction of (x, z): positive one way round, negative the other |
+| `func_00611600` | How far to turn from one angle towards another this time: step, or a single unit once less than step is left; 0 when they are equal |
+| `gate_related_actor_admission_by_room_owner_authority_candidate` | Whether t notices p, when t is ours to run; 0 otherwise |
+| `func_00612140` | Empty function |
+| `update_nearest_npc_choice` | Looks through the ten NPCs for the nearest one that a knows well enough (0xC14 above limit) and keeps it as the best target (its number in D_24B148, its ... |
+| `func_00612870` | Takes another enemy as the best target when a knows it well enough (0xC28 above limit): kind 2 and the enemy of set 0xC43 |
+| `func_006128C0` | Whether enemy a can pick player slot: 1 when they are in the same room and the player is in the game, without status 8 or flag 0x10000, not in motion 10 or (as ... |
+| `func_00613330` | Lists the enemies in use: the numbers of the first ten at D_00766730, and 0xFF in the rest of its 40 bytes |
+| `func_00613CA0` | Whether the direction from a to the point, plus half of range, is within range: a view range wide round heading 0 (a's own heading is left out) |
+
+Drafts that do not match the game yet: `func_00613B60`, `func_00613D80`.
+
+### [targeting_2.c](targeting_2.c)
+
+| Function | What it does |
+|---|---|
+| `enqueue_work_pointer_with_tags2_7` | Queues the enemy for this frame's later work (request 2, 7), unless bit 2 of 0x54A says not |
+| `rotate_xyz_by_three_packed_signed16_angles_candidate` | Turns the vector v by three angles into out |
+| `return_geometric_target_bearing_relative` | The direction from o to t, measured now, counted from a quarter turn before o's heading: under 0x8000 is in front of it |
+| `return_cached_target_bearing_relative` | The direction of player t from o, by the relation table, counted from an eighth of a turn before o's heading: under 0x4000 is within 45 degrees of it |
+| `emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate` | Starts contact effect 0 at pos, turned by three angles |
+| `func_00603FF0` | Empty function |
+| `func_00604690` | Whether enemy a can pick player idx: 1 when they are in the same room and the player is in the game, without status 8 and not in motion 10 or (as character 2) ... |
+| `derive_positive_counter` | How far to turn at once towards something at distance base: half of angle, less factor times a fifth of the distance (kept between 10 and 1000), at least 1 |
+
+Drafts that do not match the game yet: `draw_signed_byte_row_value_divide_clock`, `choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate`.
+
+### [targeting_3.c](targeting_3.c)
+
+| Function | What it does |
+|---|---|
+| `func_00604750` | Runs func_00604870, which works out how well t knows each player (unkBF8) |
+| `sample_factor_scaled_actor_timer_from_eight_value_row_candidate` | One of kind's eight frame counts (D_006F7840) at random, in game frames (at least 1) |
+| `func_00603480` | One of D_006F78D0's frame counts at random, in game frames (at least 1) |
+| `initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate` | Starts motion from frame start on every layer of t that isn't held (byte 0x1B of the layer), blending by blend |
+
+Drafts that do not match the game yet: `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate`.
+
+### [targeting_4_f2.c](targeting_4_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `step_actor_heading_to_point` | Counts the actor's timer down; when it runs out measures the distance to the point, takes the heading to it and returns the given heading turned toward that by ... |
+
+### [targeting_5_f2.c](targeting_5_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate` | Sets up every animation layer that has no mark yet from the enemy type's motion record |
+
+### [targeting_6_f2.c](targeting_6_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Thing_Notices` | Tells whether thing t notices character o: o must be within farLimit and in t's view, and then either a close, flagged player or one the cached target check or ... |
+
+Made by `tools/signs.py`.

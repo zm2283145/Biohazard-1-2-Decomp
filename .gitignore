@@ -16,7 +16,6 @@ SLPM_*
 !config/SLPM_*/
 !config/progress/SLPM_654.28.csv
 !config/progress/SLPM_656.92.csv
-!src/SLPM_*/
 SLPS_*
 SLUS_*
 !config/progress/SLUS_207.65_v1.01.csv

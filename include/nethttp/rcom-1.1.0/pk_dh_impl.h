@@ -7,9 +7,9 @@
 
 #include <stdio.h>
 #include "nethttp/sslc-2.1.0/crypto/bn/bn.h"
-#include "openbn/rcom-1.1.0/pk_int.h"
+#include "rcom/pk_int.h"
 
-#include "openbn/rcom-1.1.0/r_com.h"
+#include "rcom/r_com.h"
 extern int pk_dh_sslc_cleanup(PK_CTX *ctxArg);
 
 /* PK_CTX.impl of the DH method. */
@@ -28,9 +28,9 @@ typedef struct DhImpl {
 
 #include <string.h>
 
-#include "openbn/rcom-1.1.0/r_eitems.h"
+#include "rcom/r_eitems.h"
 
-#include "openbn/rcom-1.1.0/bn_me.h"
+#include "rcom/bn_me.h"
 
 /* pk_dh_compute.c */
 int pk_dh_sslc_compute_key(PK_CTX *ctxArg, int op, void *outBuf, int *outLenPtr, unsigned int bufCap,

@@ -1,0 +1,32 @@
+// cc: ee-gcc2.96 -O2 -G0
+/* FILE 2 ONLY | libraries > cri > adx > adxps2_f2.c */
+/* CRI ADX on the PS2: the thread that runs at each vertical sync.
+   From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/adxps2.c. */
+#define _StartThread StartThread
+#define adxm_main_init_prio adxm_main_prio_def
+#define adxm_tprm adxm_save_tprm
+#define adxm_vsync_stack adxm_stack_vsync
+#include "sdk/libkernl/eekernel.h"
+#include "cri/adx_ps2.h"
+
+extern AdxmThreadPrmEx adxm_tprm;
+extern volatile int adxm_vsync_thid;
+extern char adxm_vsync_stack[];
+extern int adxm_main_init_prio;
+
+void adxm_vsync_proc(void *arg);
+
+/* Creates the vertical sync thread with a 0x1000-byte stack, starts it and gives it its own priority. */
+// src: DW4 src/cri/adxps2.c adxm_SetupVsyncThrd
+void adxm_SetupVsyncThrd(void) {
+    struct ThreadParam param;
+    param.entry = adxm_vsync_proc;
+    param.stack = adxm_vsync_stack;
+    param.stackSize = 4096;
+    param.initPriority = adxm_main_init_prio;
+    param.gpReg = _gp;
+    adxm_vsync_thid = CreateThread(&param);
+    adxm_vsync_thid; /* match: the game reads the thread id once more here and does not use it */
+    _StartThread(adxm_vsync_thid, 0);
+    ChangeThreadPriority(adxm_vsync_thid, adxm_tprm.vsyncPrio);
+}

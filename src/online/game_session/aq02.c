@@ -1,0 +1,54 @@
+/* BOTH GAMES | online > game session > aq02.c */
+/* NETAQ.BIN: setting up the AQ session's queues of received commands.
+   From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox
+   contributors; LICENSES/borrowed-mh1.txt): src/main/aq/aq02.c. */
+#include "capcom/types_4.h"
+
+/* One sender's received commands (main's AQUNIT, packet_queue_commands.c): two command lists with the same layout. */
+typedef struct AQU {
+    s32 x00;            /* 0x00 */
+    s16 pl;             /* 0x04 */
+    s16 x06;            /* 0x06 */
+    s32 x08;            /* 0x08 the first list: head and tail */
+    s32 x0C;            /* 0x0C */
+    s8 x10;             /* 0x10 commands queued */
+    u8 x11;             /* 0x11 the most it holds */
+    u8 x12;             /* 0x12 a node's size less 8 */
+    s32 x14;            /* 0x14 its nodes */
+    s32 x18;            /* 0x18 the second list, the same */
+    s32 x1C;            /* 0x1C */
+    s8 x20;             /* 0x20 */
+    u8 x21;             /* 0x21 */
+    u8 x22;             /* 0x22 */
+    s32 x24;            /* 0x24 */
+} AQU;                  /* 0x28 */
+
+extern AQU aqwork[10];
+extern s32 aq_max_size[11];
+extern s32 recv_buf_adrs[11];
+extern s32 recv_buf_one[11];
+
+/* Empties the two command lists of sender n (1 and up) and gives them their nodes. */
+// src: MH1 0x0022CD60
+void init_AQWork(int n) {
+    AQU *p;
+
+    if (n != 0) {
+        p = &aqwork[n - 1];
+        p->x00 = 0;
+        p->pl = n;
+        p->x06 = 0;
+        p->x08 = 0;
+        p->x0C = 0;
+        p->x10 = 0;
+        p->x11 = 0xE6;
+        p->x12 = aq_max_size[n];
+        p->x14 = recv_buf_adrs[n];
+        p->x18 = 0;
+        p->x1C = 0;
+        p->x20 = 0;
+        p->x21 = 0xE6;
+        p->x22 = aq_max_size[n];
+        p->x24 = p->x14 + recv_buf_one[n];
+    }
+}

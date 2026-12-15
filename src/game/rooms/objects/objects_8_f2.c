@@ -1,0 +1,39 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
+/* FILE 2 ONLY | game > rooms > objects > objects_8_f2.c */
+/* GAME.BIN, File 2: item use, two target-following steps and the room object grid lookup. */
+#include "common.h"
+#include "game.h"
+#include "item.h"
+#include "options.h"
+#include "actor_f2.h"
+#include "gamedecl.h"
+extern s8 D_24B1A8;
+extern f32 D_00397210[];
+extern f32 D_00397218[];
+extern s16 D_0039721C[];
+extern s16 D_0039721E[];
+
+/* Turns a world position into a cell of the grid (50 units wide, from the origin D_00397210, D_00397218), stores
+   the cell in out when given, and returns 1 when the cell lies inside the grid; 0 when there is no position, no grid
+   or the cell is outside. */
+s32 world_position_to_grid_cell(s32 *out, f32 *pos) {
+    f32 col;
+    f32 row;
+
+    if (pos == NULL) {
+        return 0;
+    }
+    if (D_24B1A8 == 0) {
+        return 0;
+    }
+    col = (pos[0] - D_00397210[0]) / 50.0f;
+    row = (pos[2] - D_00397218[0]) / 50.0f;
+    if (out != NULL) {
+        out[0] = col;
+        out[1] = row;
+    }
+    if (col < 0.0f || col >= D_0039721C[0] || row < 0.0f || row >= D_0039721E[0]) {
+        return 0;
+    }
+    return 1;
+}

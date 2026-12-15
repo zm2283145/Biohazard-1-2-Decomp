@@ -2,7 +2,7 @@
 #ifndef NETHTTP_SSLC_SSL_OBJ_H
 #define NETHTTP_SSLC_SSL_OBJ_H
 
-#include "pes6/types.h"
+#include "http/types_5.h"
 
 /* a protocol's method table */
 typedef struct {

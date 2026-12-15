@@ -1,63 +1,72 @@
 // symbols that live in the netwk overlay
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: PAL-SERVER netwk 0x005AC380 GUESS (confidence: medium)
 screen_gfx_reset = 0x00543080; // type:func
 // src: PAL-SERVER netwk 0x005AC400 GUESS (confidence: high)
 menu_state3_step = 0x00543100; // type:func
-// src: PAL-SERVER netwk 0x005ACA50 GUESS (confidence: high)
-menu_state4_enter = 0x00543650; // type:func
-// src: PAL-SERVER netwk 0x005AD530 GUESS (confidence: medium)
-screen_substate2_sm = 0x005444F0; // type:func
-// src: PAL-SERVER netwk 0x005ADDB0 GUESS (confidence: high)
-enter_screen2 = 0x00544D10; // type:func
-// src: PAL-SERVER netwk 0x005AE3E0 GUESS (confidence: medium)
-overlay_dialog_dispatch_54b4 = 0x00545350; // type:func
-// src: PAL-SERVER netwk 0x005AE770 GUESS (confidence: medium)
-overlay_dialog_dispatch_5197 = 0x005456A0; // type:func
-// src: PAL-SERVER netwk 0x00637F40 GUESS (confidence: medium)
-alloc_and_register_4100_buffer = 0x005465D0; // type:func
-// src: PAL-SERVER netwk 0x005AF840 GUESS (confidence: high)
-screen_build_score_list = 0x00546660; // type:func
-// src: PAL-SERVER netwk 0x005AFA40 GUESS (confidence: high)
-widget_cb_selection_marquee = 0x00546860; // type:func
-// src: PAL-SERVER netwk 0x005B0210 GUESS (confidence: high)
-widget_cb_cursor_slide = 0x00547010; // type:func
+FrontEnd_OpenGameStart = 0x00543650; // type:func guess
+PlazaList_StepChoose = 0x00543BC0; // type:func guess
+PlazaList_CheckEntry = 0x00543EE0; // type:func guess
+// src: BEHAVIOUR asks one of two yes/no questions before entering a floor (pad or keyboard), then runs begin_resource_root_switch and shows its result
+FloorEntry_AskQuestion = 0x005441A0; // type:func guess
+// src: BEHAVIOUR screen step: enters the lobby (cnLBS_LobbyEntry with the floor order's lobby), shows its message and waits for a button
+Lobby_StepEnter = 0x005444F0; // type:func guess
+PlazaList_StepEnterChosen = 0x00544640; // type:func guess
+PlazaScreen_Open = 0x00544D10; // type:func guess
+NoticeDialog_Run = 0x00545350; // type:func guess
+// src: BEHAVIOUR notice step: shows message 1 and counts down ten seconds
+Notice_StepCountdown = 0x00545480; // type:func guess
+// src: BEHAVIOUR notice step: waits for the circle button, then answers the server's message
+Notice_StepConfirm = 0x005455A0; // type:func guess
+DownloadDialog_Run = 0x005456A0; // type:func guess
+// src: BEHAVIOUR download step: asks for the files (Download_KeepFiles keeps them) and goes on when they may be read
+Download_StepFiles = 0x005457D0; // type:func guess
+// src: BEHAVIOUR notice step: shows a message and waits for the circle button
+Notice_StepMessage = 0x005458E0; // type:func guess
+// src: BEHAVIOUR copies the downloaded files into the script buffer, 0x40 aligned, and keeps their addresses
+Download_KeepFiles = 0x00545A10; // type:func guess
+bind_front_end_picture = 0x005465D0; // type:func guess
+PlazaList_Build = 0x00546660; // type:func guess
+PlazaList_DrawBar = 0x00546860; // type:func guess
+PlazaList_DrawRow = 0x00546DD0; // type:func guess
+PlazaList_DrawCursorLine = 0x00547010; // type:func guess
 // src: PAL-SERVER netwk 0x005B0550 GUESS (confidence: high)
 widget_cb_row_highlight = 0x00547350; // type:func
 // src: PAL-SERVER netwk 0x005B0660 GUESS (confidence: high)
 widget_alpha_fade_out = 0x00547460; // type:func
 // src: PAL-SERVER netwk 0x005B0750 GUESS (confidence: high)
 widget_alpha_fade_in = 0x00547550; // type:func
-// src: PAL-SERVER netwk 0x005B0950 GUESS (confidence: high)
-score_fetch_clamped = 0x00547750; // type:func
-// src: PAL-SERVER netwk 0x005B5F60 GUESS (confidence: medium)
-room_sel_apply_2u16_to_screen = 0x0054D480; // type:func
+PlazaList_ReadPlayerCounts = 0x00547750; // type:func guess
+RoomScreen_AskJoinCount = 0x0054D480; // type:func guess
 // src: PAL-SERVER netwk 0x005B8E40 GUESS (confidence: high)
 spawn_message_widget_with_data = 0x005502D0; // type:func
-// src: PAL-SERVER netwk 0x005B8F60 GUESS (confidence: high)
-// src: PAL-SERVER netwk 0x005BA190 GUESS (confidence: high)
-deco_widget_cb = 0x00551530; // type:func
+draw_yes_no_cursor = 0x00551530; // type:func guess
 // src: PAL-SERVER netwk 0x005BA7C0 GUESS (confidence: high)
 spawn_clock_widget = 0x00551B50; // type:func
 // src: PAL-SERVER netwk 0x005BA8D0 GUESS (confidence: high)
 clock_widget_cb = 0x00551C50; // type:func
-// src: PAL-SERVER netwk 0x005BAC60 GUESS (confidence: high)
-get_record_table_base = 0x00551FD0; // type:func
-// src: PAL-SERVER netwk 0x005BACF0 GUESS (confidence: low)
-return_zero_stub_f0 = 0x00552070; // type:func
+PlazaTable_Get = 0x00551FD0; // type:func guess
+unused_return_zero = 0x00552070; // type:func guess
 // src: PAL-SERVER netwk 0x005BB1F0 GUESS (confidence: medium)
-set_line_draw_params = 0x00552680; // type:func
+MsgLine_SetColour = 0x00552680; // type:func guess
 // src: PAL-SERVER netwk 0x005BB270 GUESS (confidence: medium)
-draw_message_line = 0x00552700; // type:func
+MsgLine_Draw = 0x00552700; // type:func guess
+// src: BEHAVIOUR 1 when the soft keyboard may not type key e (empty, refused by the palette, or by the board's mode)
+SoftKeyboard_IsKeyRefused = 0x005557B0; // type:func guess
+// src: BEHAVIOUR a handler that reads two 32-bit times in sixtieths of a second into two time limits (b10-wanted)
+_cnet_RecvFromLbs_AnswerTimeLimits = 0x005577B0; // type:func guess
+// src: BEHAVIOUR draws a text line, replacing a mark in it by a word from the game's data
+MsgText_DrawLine = 0x005758E0; // type:func guess
+// src: BEHAVIOUR draws a NULL-ended list of lines centred, 20 pixels apart
+MsgText_DrawCentred = 0x005759F0; // type:func guess
 // src: PAL-SERVER netwk 0x005E82C0 GUESS (confidence: high)
 text_token_expand = 0x0057FC90; // type:func
-// src: PAL-SERVER netwk 0x0061F8D0 GUESS (confidence: high)
-net_conn_start_stop = 0x0058AD70; // type:func
+net_screens_start_stop = 0x0058AD70; // type:func guess
 // src: PAL-SERVER netwk 0x0061F840 GUESS (confidence: high)
 stub_return_zero = 0x0058E050; // type:func
 // src: MH1-SYM 0x0010CAE0
-em_erase = 0x005941E0; // type:func
+NetTask_Frame = 0x005941E0; // type:func
 // src: PAL-SERVER netwk 0x005F42C0 GUESS (confidence: high)
 load_resource_set = 0x00594410; // type:func
 // src: PAL-SERVER netwk 0x005F4B80 GUESS (confidence: high)
@@ -67,17 +76,27 @@ chatlog_spawn_line_objs = 0x005A3AD0; // type:func
 // src: PAL-SERVER netwk 0x005F5F80 GUESS (confidence: high)
 playerlist_ui_dispatch = 0x005A4250; // type:func
 // src: PAL-SERVER netwk 0x005F62E0 GUESS (confidence: high)
-build_roster_display_list = 0x005A45C0; // type:func
-// src: PAL-SERVER netwk 0x005F7690 GUESS (confidence: medium)
-goto_dialog_screen = 0x005A5930; // type:func
-// src: PAL-SERVER netwk 0x005F8060 GUESS (confidence: medium)
-func_00540820 = 0x005A62B0; // type:func
-// src: PAL-SERVER netwk 0x005F8220 GUESS (confidence: medium)
-room_leave_confirm_send = 0x005A6460; // type:func
-// src: PAL-SERVER netwk 0x005F8340 GUESS (confidence: high)
-build_room_detail_display = 0x005A6570; // type:func
-// src: PAL-SERVER netwk 0x005F8B50 GUESS (confidence: high)
-enter_roomlist_screen = 0x005A6D70; // type:func
+// src: BEHAVIOUR builds the player list screen's widgets
+PlayerList_Build = 0x005A45C0; // type:func guess
+PlayerList_DrawCaptions = 0x005A48F0; // type:func guess
+PlazaMenu_Return = 0x005A5930; // type:func guess
+PlazaMenu_TakeChoice = 0x005A6170; // type:func guess
+// src: BEHAVIOUR shows the dialog's message, sends LobbyReq_EnterLevels(0, 0, 0) and on the answer restarts the front end or enters screen mode 4
+Lobby_StepEnterLevels = 0x005A62B0; // type:func guess
+PlazaMenu_StepEnterFirstLobby = 0x005A6460; // type:func guess
+PlazaMenu_Build = 0x005A6570; // type:func guess
+PlazaMenu_DrawLobbyTab = 0x005A6810; // type:func guess
+LobbyList_DrawCursor = 0x005A6B90; // type:func guess
+// src: BEHAVIOUR enters the room list screen at a page
+RoomList_Enter = 0x005A6D70; // type:func guess
+// src: BEHAVIOUR 1 when every entry of the character list is held by one of the room's members
+CharChoice_AllTaken = 0x005A88F0; // type:func guess
+// src: BEHAVIOUR 1 when one of the room's four members has chosen the character of entry idx
+CharChoice_IsTaken = 0x005A8A80; // type:func guess
+// src: BEHAVIOUR fills the scenario pick list with the scenarios the records and the lobby allow
+ScenarioPick_Fill = 0x005AC450; // type:func guess
+// src: TWIN File 1's Room_EnterScreen (0x5B1820): the same steps with File 2's work
+Room_EnterScreen = 0x005AC770; // type:func guess
 // src: PAL-SERVER netwk 0x005F8D40 GUESS (confidence: high)
 // src: PAL-SERVER netwk 0x005FB010 GUESS (confidence: high)
 // src: PAL-SERVER netwk 0x005FB860 GUESS (confidence: high)
@@ -86,12 +105,15 @@ enter_roomlist_screen = 0x005A6D70; // type:func
 lobby_page_dispatcher = 0x005ADB20; // type:func
 // src: PAL-SERVER netwk 0x005FF9F0 GUESS (confidence: high)
 room_subpage_dispatcher = 0x005ADBC0; // type:func
-// src: PAL-SERVER netwk 0x005FFB20 GUESS (confidence: high)
-room_subpage_enter_timed = 0x005ADD00; // type:func
+RoomPage_StepAskMembers = 0x005ADD00; // type:func guess
+// src: BEHAVIOUR moves the room shown to the next or previous one with the shoulder buttons; 1 when it changed
+RoomList_ShiftShown = 0x005AEB90; // type:func guess
 // src: PAL-SERVER netwk 0x00607FE0 GUESS (confidence: medium)
 draw_cb_pick_position_by_sel = 0x005B5D90; // type:func
 // src: PAL-SERVER netwk 0x00608760 GUESS (confidence: medium)
 apply_option_flags = 0x005B64E0; // type:func
+// src: BEHAVIOUR screen 10: reloads the lobby's web page and goes on when it has loaded
+LobbyPage_Reload = 0x005B6640; // type:func guess
 // src: PAL-SERVER netwk 0x0060D4A0 GUESS (confidence: high)
 gs_free_texture_handle = 0x005BD930; // type:func
 // src: PAL-SERVER netwk 0x0060D4F0 GUESS (confidence: high)
@@ -100,40 +122,33 @@ load_png_texture = 0x005BD980; // type:func
 load_bmp_texture = 0x005BE310; // type:func
 // src: PAL-SERVER netwk 0x00617A00 GUESS (confidence: high)
 reset_to_frontend_mode_11 = 0x005C79F0; // type:func guess
-// src: PAL-SERVER netwk 0x00627760 GUESS (confidence: high)
-msg_task_init_state2 = 0x005CB8B0; // type:func
-// src: PAL-SERVER netwk 0x00627A80 GUESS (confidence: high)
-roster_set_selected_local = 0x005CBBF0; // type:func
+UserSearch_OpenFromMenu = 0x005CB8B0; // type:func guess
+// src: BEHAVIOUR moves the friend marks to their friend's new place in the list and gives new friends a mark
+FriendMarks_Update = 0x005CBA20; // type:func guess
+FriendCheck_SetNext = 0x005CBBF0; // type:func guess
 // src: PAL-SERVER netwk 0x00627B00 GUESS (confidence: high)
-roster_selection_confirm_sm = 0x005CBC70; // type:func
-// src: PAL-SERVER netwk 0x00627D40 GUESS (confidence: high)
-msg_task_init_state9 = 0x005CBE90; // type:func
+FriendCheck_Run = 0x005CBC70; // type:func
+FriendPage_Open = 0x005CBE90; // type:func guess
 // src: PAL-SERVER netwk 0x00627D60 GUESS (confidence: high)
-member_op23_task_dispatch = 0x005CBEB0; // type:func
-// src: PAL-SERVER netwk 0x00627EA0 GUESS (confidence: high)
-member_list_send_init = 0x005CBFF0; // type:func
-// src: PAL-SERVER netwk 0x00628E10 GUESS (confidence: high)
-charsel_room_task_dispatch = 0x005CCF50; // type:func
-// src: PAL-SERVER netwk 0x00628EE0 GUESS (confidence: high)
-charsel_task_reset = 0x005CD020; // type:func
-// src: PAL-SERVER netwk 0x00628F00 GUESS (confidence: high)
-charsel_task_init = 0x005CD040; // type:func
-// src: PAL-SERVER netwk 0x006290E0 GUESS (confidence: high)
-charsel_register_send_step = 0x005CD210; // type:func
-// src: PAL-SERVER netwk 0x00629160 GUESS (confidence: high)
-charsel_clamp_index = 0x005CD290; // type:func
-// src: PAL-SERVER netwk 0x00629330 GUESS (confidence: high)
-charsel_step_wait_dispatch_to2 = 0x005CD460; // type:func
-// src: PAL-SERVER netwk 0x006293F0 GUESS (confidence: high)
-room_password_entry_sm = 0x005CD520; // type:func
-// src: PAL-SERVER netwk 0x006296A0 GUESS (confidence: high)
-room_join_by_name_sm = 0x005CD7D0; // type:func
-// src: PAL-SERVER netwk 0x00629A40 GUESS (confidence: high)
-ui_menu_list_build_charsel = 0x005CDB70; // type:func
+// src: BEHAVIOUR runs the member list's message dialog parts
+FriendPage_Run = 0x005CBEB0; // type:func guess
+FriendPage_BuildRows = 0x005CBFF0; // type:func guess
+// src: BEHAVIOUR widget task: the two captions under the kept message lines
+MsgDialog_DrawCaptions = 0x005CCE70; // type:func guess
+Mailbox_Run = 0x005CCF50; // type:func guess
+Mailbox_Close = 0x005CD020; // type:func guess
+Mailbox_StepBuildList = 0x005CD040; // type:func guess
+Mailbox_StepList = 0x005CD0B0; // type:func guess
+Mailbox_StepBuildMessageMenu = 0x005CD210; // type:func guess
+Mailbox_ClampCursor = 0x005CD290; // type:func guess
+Mailbox_StepMessageMenu = 0x005CD330; // type:func guess
+Mailbox_StepWriteMail = 0x005CD460; // type:func guess
+Mailbox_StepBlockSender = 0x005CD520; // type:func guess
+Mailbox_StepAddSenderToFriends = 0x005CD7D0; // type:func guess
+Mailbox_BuildWidgets = 0x005CDB70; // type:func guess
 // src: PAL-SERVER netwk 0x00629D00 GUESS (confidence: high)
 ui_alloc_render_record = 0x005CDE20; // type:func
-// src: PAL-SERVER netwk 0x0062A680 GUESS (confidence: high)
-menu_enter_state0 = 0x005CE800; // type:func
+WriteMail_StepSetup = 0x005CE800; // type:func guess
 // src: PAL-SERVER netwk 0x0062A8C0 GUESS (confidence: medium)
 name_entry_kbd_menu = 0x005CEA40; // type:func
 // src: PAL-SERVER netwk 0x0062B020 GUESS (confidence: medium)
@@ -142,46 +157,272 @@ name_entry_kbd_menu2 = 0x005CF1E0; // type:func
 text_tag_substitute = 0x005CF670; // type:func
 // src: PAL-SERVER netwk 0x0062B620 GUESS (confidence: high)
 copy_tag_until_gt = 0x005CF790; // type:func
-// src: PAL-SERVER netwk 0x0062BDA0 GUESS (confidence: high)
-roster_download_dispatch = 0x005CFF50; // type:func
-// src: PAL-SERVER netwk 0x0062BE30 GUESS (confidence: high)
-roster_fetch_init = 0x005CFFE0; // type:func
-// src: PAL-SERVER netwk 0x0062C350 GUESS (confidence: high)
-room_action_dispatch = 0x005D0540; // type:func
+UserSearch_RunSearch = 0x005CFF50; // type:func guess
+UserSearch_StepStartSearch = 0x005CFFE0; // type:func guess
+JoinFound_Run = 0x005D0540; // type:func guess
 // src: PAL-SERVER netwk 0x0062C580 GUESS (confidence: medium)
 name_entry_kbd_menu3 = 0x005D0770; // type:func
-// src: PAL-SERVER netwk 0x0062C750 GUESS (confidence: high)
-room_action_validate_step = 0x005D0940; // type:func
-// src: PAL-SERVER netwk 0x0062C7B0 GUESS (confidence: medium)
-dialog_result_branch = 0x005D09A0; // type:func
-// src: PAL-SERVER netwk 0x0062C870 GUESS (confidence: medium)
-dialog_anim_seq = 0x005D0A60; // type:func
-// src: PAL-SERVER netwk 0x0062CF50 GUESS (confidence: medium)
-enter_submachine_dispatch = 0x005D11D0; // type:func
-// src: PAL-SERVER netwk 0x0062CFD0 GUESS (confidence: medium)
-confirm_dialog_member_gate = 0x005D1250; // type:func
-// src: PAL-SERVER netwk 0x0062D0F0 GUESS (confidence: high)
-enter_step_dispatch = 0x005D1370; // type:func
-// src: PAL-SERVER netwk 0x0062D140 GUESS (confidence: medium)
-enter_request_init = 0x005D13C0; // type:func
-// src: PAL-SERVER netwk 0x0062D380 GUESS (confidence: medium)
-enter_step2_dispatch = 0x005D15F0; // type:func
-// src: PAL-SERVER netwk 0x0062D4E0 GUESS (confidence: high)
-lobby_state_reset_enter = 0x005D17C0; // type:func
-// src: PAL-SERVER netwk 0x0062D730 GUESS (confidence: medium)
-lobby_state0_area_select = 0x005D1A00; // type:func
-// src: PAL-SERVER netwk 0x0062D950 GUESS (confidence: high)
-lobby_state2_dispatch = 0x005D1C10; // type:func
-// src: PAL-SERVER netwk 0x0062DAE0 GUESS (confidence: high)
-roomlist_select_scan = 0x005D1DA0; // type:func
+JoinFound_StepCheckEntry = 0x005D0940; // type:func guess
+// src: BEHAVIOUR once the request's result is in, picks the dialog's next step and sound
+MsgDialog_TakeResult = 0x005D09A0; // type:func guess
+// src: BEHAVIOUR shows the result's message for 136 frames, then leaves
+MsgDialog_ShowResult = 0x005D0A60; // type:func guess
+// src: BEHAVIOUR returns what stops the player entering the chosen lobby: 0 nothing, 1 to 4 a reason
+Lobby_FindBlocker = 0x005D0BE0; // type:func guess
+// src: BEHAVIOUR widget task: places the frame around the chosen message line; a second widget scrolls it
+MsgDialog_PlaceFrame = 0x005D0FC0; // type:func guess
+// src: BEHAVIOUR widget task: the two button captions at the foot of the message screen
+MsgDialog_DrawButtons = 0x005D10D0; // type:func guess
+Recipient_Pick = 0x005D11D0; // type:func guess
+// src: BEHAVIOUR steps the yes/no question about the friend list (tmp_friend_data, up to 50 friends)
+FriendList_StepQuestion = 0x005D1250; // type:func guess
+Recipient_PickFriend = 0x005D1370; // type:func guess
+Recipient_StepOpenFriendList = 0x005D13C0; // type:func guess
+// src: BEHAVIOUR steps the friend picker: cursor, then copies the chosen friend's id and name
+FriendPicker_Step = 0x005D1430; // type:func guess
+Recipient_TypeId = 0x005D15F0; // type:func guess
+// src: BEHAVIOUR handles the name entry for a message's target, filling the name from the friend list
+MsgTarget_StepNameEntry = 0x005D16A0; // type:func guess
+LobbyListScreen_Open = 0x005D17C0; // type:func guess
+LobbyList_StepChoose = 0x005D1A00; // type:func guess
+RoomEntry_Run = 0x005D1C10; // type:func guess
+// src: TWIN File 1's QuickEntry_PickRoom: picks a waiting room the player may join, else an open one
+QuickEntry_PickRoom = 0x005D1DA0; // type:func guess
+// src: BEHAVIOUR screen step: reads the chosen room's members and name, then restarts the countdown
+Room_StepReadMembers = 0x005D2710; // type:func guess
+// src: BEHAVIOUR screen step: the room's yes/no choice; yes goes on, start sends the match start
+Room_StepStartChoice = 0x005D2880; // type:func guess
+// src: BEHAVIOUR asks the server to let the player leave the room (func_0055B020, MH1's cnLBS_RoomExit shape), then starts the next part with a one-minute countdown
+Room_StepLeave = 0x005D2AC0; // type:func guess
+// src: TWIN File 1's Room_RequestLists: asks for the room's members, name and two more lists
+Room_RequestLists = 0x005D2BA0; // type:func guess
 // src: PAL-SERVER netwk 0x0062E2A0 GUESS (confidence: high)
 // src: PAL-SERVER netwk 0x0062F500 GUESS (confidence: high)
 room_ui_build_tasks = 0x005D37E0; // type:func
-// src: PAL-SERVER netwk 0x0062F990 GUESS (confidence: high)
-roster_ui_slot_task = 0x005D3C70; // type:func
-// src: PAL-SERVER netwk 0x0062FA80 GUESS (confidence: high)
-roster_ui_count_draw = 0x005D3D60; // type:func
+// src: BEHAVIOUR widget task: the heading and the chosen member's name with its title
+RoomSlots_DrawMember = 0x005D3890; // type:func guess
+// src: BEHAVIOUR widget task: a mark that blinks along a sine wave (the same code as RoomSlots_Blink)
+RoomSlots_DrawBlinkMark = 0x005D39F0; // type:func guess
+// src: BEHAVIOUR opens the room screen's three slot widgets and two count widgets, once
+RoomSlots_Build = 0x005D3B70; // type:func guess
+// src: BEHAVIOUR widget task: one of the room screen's three slots; slot 2 blinks at the chosen row
+RoomSlots_DrawSlot = 0x005D3C70; // type:func guess
+// src: BEHAVIOUR widget task: the next free place mark, or the number of members
+RoomSlots_DrawCount = 0x005D3D60; // type:func guess
 // src: PAL-SERVER netwk 0x0062FC20 GUESS (confidence: high)
 ui_task_anim_reset = 0x005D3F00; // type:func
 // src: PAL-SERVER netwk 0x005AF4D0 GUESS (confidence: medium)
 // src: MH1-SYM lobby 0x005A9020
+f2_D_0024B324 = 0x0024B324;
+gLabelFile = 0x0031386C;
+// src: BEHAVIOUR moves a widget's alpha along a sine, from the top again on request
+RoomSlots_Blink = 0x005D3F20; // type:func guess
+FrontEnd_ClearFlags = 0x005431C0; // type:func guess
+FrontEnd_Setup = 0x005431E0; // type:func guess
+FrontEnd_Restart = 0x005432B0; // type:func guess
+FrontEnd_LoadAssets = 0x005433F0; // type:func guess
+Lobby_RunFrontEnd = 0x00543640; // type:func guess
+PlazaList_Open = 0x00543980; // type:func guess
+PlazaList_RunStep = 0x005439B0; // type:func guess
+PlazaList_Step = 0x005439C0; // type:func guess
+PlazaList_StepRequest = 0x00543A40; // type:func guess
+PlazaList_TakeAnswer = 0x00544850; // type:func guess
+PlazaList_TakeEntryAnswer = 0x00544990; // type:func guess
+LobbyList_TakeAnswerTexts = 0x00544A20; // type:func guess
+PersonalData_Open = 0x00544CF0; // type:func guess
+Dialog_ClearSteps = 0x00545680; // type:func guess
+Dialog_EndToFrontEnd = 0x005459E0; // type:func guess
+tick_minute_flag = 0x00545F60; // type:func guess
+read_boot_state_byte = 0x00546100; // type:func guess
+unused_empty_step = 0x00546610; // type:func guess
+TextLine_Draw = 0x005476F0; // type:func guess
+ServerMessageBox_Run = 0x00548EC0; // type:func guess
+draw_two_overlay_chains = 0x00549970; // type:func guess
+UsbKbd_Poll = 0x00549B20; // type:func guess
+RoomScreen_NoteUpdate = 0x0054C970; // type:func guess
+PlazaRecord_ReadPlayerCount = 0x0054CD20; // type:func guess
+LobbyRecord_ReadPlayerCount = 0x0054CD60; // type:func guess
+RoomRecord_ReadName = 0x0054CDA0; // type:func guess
+RoomRecord_ReadStatus = 0x0054CDE0; // type:func guess
+RoomRecord_ReadPlayerCount = 0x0054CE20; // type:func guess
+RoomRecord_ReadPasswordInfo = 0x0054CEB0; // type:func guess
+PlazaScreen_TakeNotice = 0x0054CF30; // type:func guess
+PlazaSettings_TakeChanged = 0x0054D550; // type:func guess
+Download_TakeFiles = 0x0054D890; // type:func guess
+copy_lobby_halfword = 0x0054DA10; // type:func guess
+Panel_StartRow = 0x0054E230; // type:func guess
+RoomScreen_DrawCaption = 0x0054E2C0; // type:func guess
+frames_to_clock_time = 0x00551B90; // type:func guess
+PlazaTable_GetKind = 0x005521B0; // type:func guess
+PlazaTable_GetScenarioMask = 0x005521F0; // type:func guess
+PlazaTable_GetScenarioMask2 = 0x00552230; // type:func guess
+PlazaTable_GetCharacterMask = 0x00552270; // type:func guess
+PlazaTable_GetNpcMask = 0x005522B0; // type:func guess
+PlazaTable_GetEntryBar = 0x005522F0; // type:func guess
+PlazaTable_GetByte2 = 0x00552330; // type:func guess
+PlazaTable_GetName = 0x00552370; // type:func guess
+PlazaTable_GetTrailingByte = 0x005523B0; // type:func guess
+PlazaTable_IsChanged = 0x005523D0; // type:func guess
+PlazaTable_IsEntryChanged = 0x00552470; // type:func guess
+// src: BEHAVIOUR draws a message page moved down
+MsgPage_DrawShifted = 0x005525A0; // type:func guess
+// src: BEHAVIOUR draws a message page centred
+MsgPage_DrawCentred = 0x00552810; // type:func guess
+MessageLine_SetDrawOrder = 0x005528D0; // type:func guess
+// src: BEHAVIOUR draws a message page centred and moved down
+MsgPage_DrawCentredShifted = 0x00552920; // type:func guess
+// src: TWIN File 1 Html_AttrInputChecked, the same code
+Html_AttrInputChecked = 0x00580F60; // type:func
+// src: BEHAVIOUR File 2's copy of File 1's upload_bmp_palette_to_clut
+upload_bmp_palette_to_clut = 0x005BE110; // type:func guess
+// File 2's own addresses for data the two games' shared browser files use
+gDialogModeSteps = 0x005E0920;
+gEntityNames = 0x005E2CF0;
+gEntityChars = 0x005E2D18;
+gSpritePacket = 0x005E5610;
+gStrAmpersand = 0x005F3230;
+// src: File 2's hk_kbd_input calls it for a free key, where File 1's calls Softkey_free_1 (MH1 0x0025F990)
+Softkey_free_1 = 0x00552A00;
+softkbd_char_refused = 0x005556C0; // type:func guess
+softkbd_stub_check_zero = 0x005558D0; // type:func guess
+Cnet_SendConnPair = 0x00555DA0; // type:func guess
+Cnet_TakeEcho = 0x00555E20; // type:func guess
+Cnet_SendPhone = 0x005565A0; // type:func guess
+Lbs_SendMatchRecord = 0x005565F0; // type:func guess
+Record_ReadPersonal = 0x00556B30; // type:func guess
+Record_ReadPersonalText = 0x00556D70; // type:func guess
+Notice_Read = 0x005576C0; // type:func guess
+Lbs_RecvServerMsg = 0x00558240; // type:func guess
+Cnet_GetPlazaName = 0x005593B0; // type:func guess
+Cnet_GetPlazaPlayerCounts = 0x00559550; // type:func guess
+Cnet_GetPlazaExplanation = 0x00559810; // type:func guess
+Lbs_GetLobbyCount = 0x00559AC0; // type:func guess
+Cnet_GetLobbyName = 0x00559B90; // type:func guess
+Cnet_GetLobbyStatus = 0x00559E60; // type:func guess
+Cnet_GetLobbyExplanation = 0x00559FA0; // type:func guess
+Cnet_RecvLobbyCount = 0x0055A2E0; // type:func guess
+UserSearch_GetPlace = 0x0055F490; // type:func guess
+UserSearch_Send = 0x0055F620; // type:func guess
+UserSearch_CopyPlace = 0x0055F690; // type:func guess
+UserSearch_ReadPlace = 0x0055F780; // type:func guess
+Patch_Recv = 0x00560660; // type:func guess
+Chat_Send = 0x005609A0; // type:func guess
+// src: BEHAVIOUR sends chat data as a lobby request (command 0xF7), like LobbyReq_TownMsgTo
+LobbyReq_ChatData = 0x00560CA0; // type:func guess
+Browser_Leave = 0x00561890; // type:func guess
+Browser_AddressAction = 0x00562E80; // type:func guess
+Browser_OpenAccount = 0x00565BA0; // type:func guess
+Browser_LeaveRetry = 0x00565ED0; // type:func guess
+Browser_SetupDialog = 0x00565FA0; // type:func guess
+Browser_IsDialogIdle = 0x005660D0; // type:func guess
+Browser_ClearMode = 0x00567D50; // type:func guess
+tagAct_ignore = 0x0057FD80; // type:func guess
+tagAct_alt_expand = 0x005807A0; // type:func guess
+tagAct_alt_keep = 0x00580B00; // type:func guess
+tagAct_end_nothing = 0x005812E0; // type:func guess
+tagAct_color_keep = 0x00581560; // type:func guess
+count_held_button = 0x0058BA30; // type:func guess
+Net_work_move = 0x0058D550; // type:func
+Net_trans_set = 0x0058D560; // type:func
+get_boot_state = 0x0058D5B0; // type:func guess
+Ncm_spr_PRG_BAR_set = 0x0058DC60; // type:func
+Ncm_spr_DNAS_ERR_set = 0x0058DD00; // type:func
+Ncm_spr_SVAE_GAME_set = 0x0058DD20; // type:func
+draw_net_screens = 0x0058E0C0; // type:func guess
+use_net_picture = 0x0058E5D0; // type:func guess
+Effect_ClearWork = 0x00594390; // type:func guess
+softkbd_stub_minus_one = 0x0059FD50; // type:func guess
+softkbd_key_space = 0x005A0BB0; // type:func guess
+softkbd_key_home = 0x005A1410; // type:func guess
+// src: File 2's hk_kbd_input calls it for the End key (USB 0x4D), where File 1's calls hk_key_end
+hk_key_end = 0x005A1540;
+softkbd_switch_width = 0x005A1E70; // type:func guess
+// src: BEHAVIOUR marks a player in the player list as seen
+PlayerList_MarkSeen = 0x005A3F20; // type:func guess
+PlayerList_Reset = 0x005A4160; // type:func guess
+// src: BEHAVIOUR leaves the player list screen, writing the changed flags back into the player list
+PlayerList_Leave = 0x005A4180; // type:func guess
+// src: BEHAVIOUR adds a player to the shown player list
+PlayerList_AddShown = 0x005A44A0; // type:func guess
+// src: BEHAVIOUR widget task: the blinking mark beside the chosen player line
+PlayerList_DrawCursorMark = 0x005A4790; // type:func guess
+PlayerList_ShowRowMark = 0x005A4A20; // type:func guess
+// src: BEHAVIOUR widget task: one line of the shown player list
+PlayerList_DrawLine = 0x005A4A60; // type:func guess
+PlazaList_Restart = 0x005A57D0; // type:func guess
+PlazaMenu_Run = 0x005A5AA0; // type:func guess
+unused_screen_check = 0x005A5D70; // type:func guess
+Levels_TakeEnterAnswer = 0x005A63F0; // type:func guess
+PlazaMenu_TakeLobbyEntryAnswer = 0x005A64E0; // type:func guess
+Panel_Setup = 0x005A6CD0; // type:func guess
+Match_TakeEntryAnswer = 0x005AAA40; // type:func guess
+RoomSlots_TakePlayers = 0x005AF490; // type:func guess
+RoomSlots_DrawMark = 0x005B1710; // type:func guess
+RoomIcon_SetLabel = 0x005B1930; // type:func guess
+MemberPage_Open = 0x005B1A30; // type:func guess
+MemberPage_Run = 0x005B1B40; // type:func guess
+use_one_try = 0x005B65C0; // type:func guess
+LobbyPage_RequestReload = 0x005B6620; // type:func guess
+ListWidget_Setup = 0x005B7F90; // type:func guess
+Screen_BuildWidgets = 0x005B82D0; // type:func guess
+Widget_DrawTitle = 0x005B8C90; // type:func guess
+MenuScreen_Open = 0x005B8F30; // type:func guess
+ImageHeap_Init = 0x005BC6E0; // type:func guess
+yn_print_slot_line = 0x005C42D0; // type:func guess
+yn_copy_shortened = 0x005C4650; // type:func guess
+start_game_start_screen = 0x005C6D00; // type:func
+yn_mc_gmfile_current_set = 0x005C85B0; // type:func
+yn_mc_gmfile_save = 0x005C8690; // type:func
+request_net_menu_sound_2a = 0x005C8750; // type:func guess
+request_network_menu_sound_event_three = 0x005C8780; // type:func guess
+Lbs_RecvServerMsgCb = 0x005C8EA0; // type:func guess
+start_net_screens = 0x005C9770; // type:func
+FriendTimers_Fill = 0x005CB8F0; // type:func guess
+FriendTimers_Find = 0x005CB9A0; // type:func guess
+FriendTimers_CountDown = 0x005CBB90; // type:func guess
+FriendCheck_Reset = 0x005CBC50; // type:func guess
+// src: BEHAVIOUR steps the message screen's friend picker
+MsgTarget_StepFriendPicker = 0x005CC070; // type:func guess
+// src: BEHAVIOUR message dialog part: steps its menu
+MsgDialog_StepMenu = 0x005CC250; // type:func guess
+MsgTarget_TakeFriend = 0x005CC7E0; // type:func guess
+UserSearch_RunInDialog = 0x005CC8A0; // type:func guess
+WriteMail_RunThenRestart = 0x005CC8E0; // type:func guess
+FriendRows_Build = 0x005CC920; // type:func guess
+// src: BEHAVIOUR widget task: the friend picker's seven rows
+FriendPicker_DrawRows = 0x005CCA20; // type:func guess
+Mailbox_Open = 0x005CCF30; // type:func guess
+Mailbox_StepUserSearch = 0x005CD4A0; // type:func guess
+WriteMail_RunInDialog = 0x005CD4E0; // type:func guess
+Widget_SetOffset = 0x005CDC50; // type:func guess
+Mailbox_DrawCursor = 0x005CDC60; // type:func guess
+Widget_DrawDisplayList = 0x005CDD50; // type:func guess
+WriteMail_Open = 0x005CE740; // type:func guess
+WriteMail_Step = 0x005CE760; // type:func guess
+WriteMail_StepMenu = 0x005CE850; // type:func guess
+WriteMail_TypeText = 0x005CEF30; // type:func guess
+WriteMail_TakeSendAnswer = 0x005CF480; // type:func guess
+List_BuildOwnedRows = 0x005CF7E0; // type:func guess
+// src: BEHAVIOUR widget task: the frame of the chosen dialog line
+MsgDialog_DrawLineFrame = 0x005CF8B0; // type:func guess
+Footer_DrawMessages = 0x005CFA10; // type:func guess
+UserSearch_Open = 0x005CFAB0; // type:func guess
+UserSearch_Close = 0x005CFAD0; // type:func guess
+UserSearch_Step = 0x005CFB40; // type:func guess
+UserSearch_StepMenu = 0x005CFC90; // type:func guess
+MsgTarget_AnySet = 0x005CFE80; // type:func guess
+UserSearch_IsJoinable = 0x005CFED0; // type:func guess
+UserSearch_StepAsk = 0x005D0090; // type:func guess
+UserSearch_StepKeepPlace = 0x005D01E0; // type:func guess
+UserSearch_StepKeepFailure = 0x005D0310; // type:func guess
+Lobby_LeaveForChosen = 0x005D0B60; // type:func guess
+Lobby_EnterChosenClass = 0x005D0CF0; // type:func guess
+Lobby_TakeEnterAnswer = 0x005D0D90; // type:func guess
+UserSearch_TakeAnswer = 0x005D0E40; // type:func guess
+List_BuildSearchRows = 0x005D0EF0; // type:func guess
+MsgTarget_OpenKeyboard = 0x005D1640; // type:func guess
+RoomEntry_Restart = 0x005D1840; // type:func guess
+RoomList_Open = 0x005D1CB0; // type:func guess
+Room_StepMakeAndEnter = 0x005D1F00; // type:func guess
+Room_RunWaiting = 0x005D2680; // type:func guess
+Room_TakeEnterLevelsAnswer = 0x005D3770; // type:func guess

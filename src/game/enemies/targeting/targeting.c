@@ -1,0 +1,260 @@
+// cc: mwcps2-3.0b52-030722 -O4,s -str readonly
+/* BOTH GAMES | game > enemies > targeting > targeting.c */
+/* Angles, distances and choosing who to attack. */
+
+#include "common.h"
+#include "ver.h"
+#include "thing.h"
+#include "object.h"
+#include "gamedecl.h"
+#include "vu0.h"
+
+typedef struct {
+    f32 v[3];
+} ThingVec;
+
+typedef struct {
+    f32 v[3];
+} SeePos;
+
+extern u8 D_003E8230[][0x1170];     /* the NPCs */
+extern u8 D_00476DD0[][0x10E0];     /* the players */
+extern s8 D_0023BF7C;
+/* The best target found so far: kind (0 a player, 1 an NPC), index (0x7F none) and distance. */
+extern u8 D_0023BEEC;
+extern u8 D_0023BEF0;
+extern f32 D_0023BEE0;
+extern s16 D_006F78C0[8];       /* waits to pick from, in 60ths */
+extern u8 D_0023AC78[8];
+
+void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
+s32 Char_IsOutOfGame(DrawObjFull *o, s32 a);
+s32 test_actor_category_two_substate_forty_one_candidate(DrawObjFull *o);
+u8 read_cached_target_auxiliary_byte_unless_actor_flag10_candidate(Thing *t, s8 p);
+f32 Thing_MeasurePlayerDistance(Thing *t, s8 p);
+f32 Thing_MeasureNpcDistance(Thing *t, s8 n);
+s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
+void func_00604220(Thing *t, s32 range);
+void func_00604520(Thing *t, s32 range);
+s16 read_relative_target_bearing_or_actor_override_candidate(Thing *t, s8 p);
+s16 read_secondary_relative_bearing_or_actor_override_candidate(Thing *t, s8 n);
+void func_00346CD0(s16 *ang, const f32 *from, const f32 *to);
+s16 derive_positive_counter(f32 dist, f32 rate, s32 a);
+s32 choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate(s16 from, s16 to, s16 step);
+s32 test_actor_room_owner_authority_when_session_submode_requires_it_candidate(Thing *t);
+s8 Thing_Notices(Thing *t, void *p, s32 a, s32 b, f32 c);
+u16 Thing_GetPlayerDirection(Thing *t, s8 p);
+f32 func_003400C0(s32 a);
+f32 func_00340100(s32 a);
+
+/* v limited to -lim..lim. */
+s16 S16_ClampAbs(s16 v, s16 lim) {
+    if (v >= 0) {
+        return (v <= lim) ? v : lim;
+    } else {
+        s16 n = -lim;
+        return (v >= n) ? v : n;
+    }
+}
+
+/* NOT USED BY FILE 2: its own is in game/enemies/targeting/targeting_6_f2.c. */
+/* Whether t notices player or NPC p: within far, inside t's view of width range and not hidden (unless it is within 300
+   and has status 0x20000000). Never one out of the game, with status 8 or, as character 2, in motion 0x41. */
+s8 Thing_Notices(Thing *t, void *p, s32 range, s32 b, f32 far) {
+    DrawObjFull *o = p;
+    f32 d;
+
+    if (Char_IsOutOfGame(o, 0)) {
+        return 0;
+    }
+    if (o->unkBA0 & 8) {
+        return 0;
+    }
+    if (test_actor_category_two_substate_forty_one_candidate(o)) {
+        return 0;
+    }
+    if (range == 0) {
+        return 0;
+    }
+    switch (o->type) {
+    case 0:
+        d = Thing_MeasurePlayerDistance(t, o->kind);
+        break;
+    case 1:
+        d = Thing_MeasureNpcDistance(t, o->kind);
+        break;
+    }
+    if (!(far < d)) {
+        if (Thing_IsInView(t, o->unk38, range)) {
+            if (!(300.0f < d) && (o->unkBA0 & 0x20000000)) {
+                return 1;
+            }
+            if (read_cached_target_auxiliary_byte_unless_actor_flag10_candidate(t, o->kind) == 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+/* Turns v by t's angles into out. */
+void Thing_RotateVector(Thing *t, f32 *v, f32 *out) {
+    f32 m[16];
+    ThingVec a;
+    ThingVec r;
+
+    a = *(ThingVec *)v;
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
+    flvecApplyMat33(r.v, a.v, m);
+    *(ThingVec *)out = r;
+}
+
+/* NOT USED BY FILE 2: its own is not finished yet. */
+/* Picks t's target among those it knows well enough (unkBF8 above range): a player (unkBA4 0), a player before an NPC
+   (1) or an NPC before a player (2). Keeps its direction and distance; returns 0 when there is none. */
+s32 Thing_PickTarget(Thing *t, s32 range) {
+    if (t->unkB9C == 1) {
+        return 0;
+    }
+    D_0023BEEC = 0;
+    D_0023BEE0 = 99999904;
+    D_0023BEF0 = 0x7F;
+    switch (t->unkBA4) {
+    case 0:
+        func_00604220(t, range);
+        break;
+    case 1:
+        func_00604220(t, range);
+        if (D_0023BEF0 == 0x7F) {
+            func_00604520(t, range);
+        }
+        break;
+    case 2:
+        func_00604520(t, range);
+        if (D_0023BEF0 == 0x7F) {
+            func_00604220(t, range);
+        }
+        break;
+    }
+    if (D_0023BEF0 == 0x7F) {
+        return 0;
+    }
+    t->unkC25 = D_0023BEEC;
+    t->unkC26 = D_0023BEF0;
+    if (D_0023BEEC == 0) {
+        t->target = D_00476DD0[D_0023BEF0];
+        t->unkBD8 = read_relative_target_bearing_or_actor_override_candidate(t, D_00476DD0[D_0023BEF0][3]);
+        t->unkBD4 = Thing_MeasurePlayerDistance(t, D_00476DD0[D_0023BEF0][3]);
+    } else {
+        t->target = D_003E8230[D_0023BEF0];
+        t->unkBD8 = read_secondary_relative_bearing_or_actor_override_candidate(t, D_003E8230[D_0023BEF0][3]);
+        t->unkBD4 = Thing_MeasureNpcDistance(t, D_003E8230[D_0023BEF0][3]);
+    }
+    t->unkC94 |= 0x800;
+    return 1;
+}
+
+/* Makes t forget everyone it knows about (unkBF8, and unkC30). */
+void func_006050D0(Thing *t) {
+    s16 i;
+    s16 j;
+
+    for (i = 0; i < VER(2, 3); i++) {
+        for (j = 0; j < 10; j++) {
+            t->unkBF8[i][j] = 0;
+        }
+    }
+    t->unkC30 = 0;
+}
+
+/* NOT USED BY FILE 2: its own is not finished yet. */
+/* Whether the point to is inside t's view, range wide (0x10000: all round). */
+s32 Thing_IsInView(Thing *t, f32 *to, u32 range) {
+    s16 ang[4];
+    u32 d;
+
+    if (range == 0x10000) {
+        return 1;
+    }
+    func_00346CD0(ang, t->pos, to);
+    if ((u32)(u16)t->rot[1] < (u16)ang[1]) {
+        d = (u16)ang[1] - (u16)t->rot[1];
+        if (d > 0x8000) {
+            d = 0x10000 - (u16)ang[1];
+        }
+    } else {
+        d = (u16)t->rot[1] - (u16)ang[1];
+        if (d > 0x8000) {
+            d = 0x10000 - (u16)t->rot[1];
+        }
+    }
+    return d <= range >> 1;
+}
+
+/* How far t turns towards pos now: every `frames` calls, or at once when pos is out of its view (unkC83) or byte
+   0x16C is set, a step that is smaller the further away pos is; 0 in between. */
+s32 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(Thing *t, SeePos *pos, s32 a,
+                                                                                 u16 view, s8 frames) {
+    SeePos p = *pos;
+    s16 ang[4];
+    s16 step;
+    f32 dx;
+    f32 dz;
+    f32 d;
+
+    t->unkC83 = 0;
+    if (!Thing_IsInView(t, p.v, view)) {
+        t->unkC83 = 1;
+        t->unk12 = 1;
+    }
+    if (t->parts2[0x16C - 0x140]) {
+        t->unk12 = 1;
+    }
+    if (--t->unk12 <= 0) {
+        dx = p.v[0] - t->pos[0];
+        dz = p.v[2] - t->pos[2];
+        d = func_00341860(dx * dx + dz * dz);
+        t->unk12 = frames;
+        step = derive_positive_counter(d, D_00239CD0, a);
+        func_00346CD0(ang, t->pos, p.v);
+        t->unkBD8 = ang[1];
+        return choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate(t->rot[1], t->unkBD8, step);
+    }
+    return 0;
+}
+
+/* NOT USED BY FILE 2: its own is in game/enemies/targeting/targeting_f2.c. */
+/* Whether t notices p, when t is ours to run; 0 otherwise. */
+s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void *p, s32 a, s32 b, f32 c) {
+    if ((u8)test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t) == 0) {
+        return 0;
+    }
+    return Thing_Notices(t, p, a, b, c);
+}
+
+/* The direction from player target to t: the relation table's, turned round. */
+s16 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t, Thing *target) {
+    return (s16)Thing_GetPlayerDirection(t, (s8)target->kind) ^ -0x8000;
+}
+
+/* One of D_006F78C0's waits at random, in game frames (at least 1). */
+s16 func_00603420(void) {
+    s16 n = D_006F78C0[random_number(1) & 7];
+
+    n /= (u8)D_0023BF7C;
+    if (n == 0) {
+        n = 1;
+    }
+    return n;
+}
+
+/* Whether entry i of D_0023AC78 has any of mask's bits. */
+s32 func_00605490(u8 i, u8 mask) {
+    return (D_0023AC78[i] & mask) != 0;
+}
+
+/* Writes a step of 10 units in direction ang to out's x and z; y stays as it was. */
+void write_length10_yaw_forward_xz_leaving_y_unchanged_candidate(f32 *out, s32 unused1, s32 unused2, s32 ang) {
+    out[0] = 10.0f * func_003400C0(ang);
+    out[2] = 10.0f * func_00340100(ang);
+}

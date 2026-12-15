@@ -1,6 +1,6 @@
 // symbols that live in the netdnas overlay
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1-SYM dnas_net 0x00A06398
 _sce_dnas2_symbol15 = 0x006C0198; // type:func
 // src: MH1-SYM dnas_net 0x00A06738
@@ -35,7 +35,7 @@ sceDNAS2AuthRecordData = 0x006C2660; // type:func
 sceDNAS2AuthNetStart = 0x006C2820; // type:func
 // src: MH1-SYM dnas_net 0x00A771B0
 _sce_dnas2_symbol110 = 0x00744130;
-// Function starts and ends the DNAS overlay's C needs (other decomps' matches; tools/porter2/dnas_symbols.py)
+// Function starts and ends the DNAS overlay's C needs (other decomps' matches)
 func_0070CE98 = 0x0070CE98; // type:func
 func_0070CFB8 = 0x0070CFB8; // type:func
 func_006EA090 = 0x006EA090; // type:func
@@ -199,7 +199,7 @@ T_strcmp = 0x007284D8; // type:func
 func_006C07A8 = 0x006C07A8; // type:func size:0x98
 func_006C0840 = 0x006C0840; // type:func size:0x820
 func_006C1F38 = 0x006C1F38; // type:func size:0x1C0
-// DNAS socket layer (src/shared/netdnas/dnasnet.c, dnasmsg.c, pagealloc.c)
+// DNAS socket layer (libraries/sony/dnas/dnasnet.c, dnasmsg.c, pagealloc.c)
 func_006CA308 = 0x006ca308; // type:func size:0x34
 func_006CA340 = 0x006ca340; // type:func size:0x74
 func_006CA3B8 = 0x006ca3b8; // type:func size:0x40
@@ -222,7 +222,7 @@ func_006C55F0 = 0x006c55f0; // type:func
 func_006C7B70 = 0x006c7b70; // type:func size:0x78
 func_006C7BE8 = 0x006c7be8; // type:func size:0x20c
 func_006C7DF8 = 0x006c7df8; // type:func
-// DNAS run 7: functions in C (src/shared/netdnas, src/SLPM_654.28/netdnas) and the starts after them
+// DNAS: functions in C (src/online/disc_check, src/online/disc_check) and the starts after them
 func_006C6D80 = 0x006c6d80; // type:func size:0xd0
 func_006C6E50 = 0x006c6e50; // type:func size:0x84
 func_006C6ED8 = 0x006c6ed8; // type:func
@@ -400,11 +400,11 @@ func_00741860 = 0x00741860; // type:func
 func_007418C0 = 0x007418c0; // type:func size:0x1c
 func_007418E0 = 0x007418e0; // type:func
 func_00742968 = 0x00742968; // type:func
-// DNAS run 7: functions in C (src/shared/netdnas, src/SLPM_654.28/netdnas) and the starts after them
+// DNAS: functions in C (src/online/disc_check, src/online/disc_check) and the starts after them
 func_00725068 = 0x00725068; // type:func
-// DNAS run 7: functions in C (src/shared/netdnas, src/SLPM_654.28/netdnas) and the starts after them
+// DNAS: functions in C (src/online/disc_check, src/online/disc_check) and the starts after them
 func_0071E4F0 = 0x0071e4f0; // type:func size:0xe0
-// DNAS run 7: functions in C (src/shared/netdnas, src/SLPM_654.28/netdnas) and the starts after them
+// DNAS: functions in C (src/online/disc_check, src/online/disc_check) and the starts after them
 func_00712320 = 0x00712320; // type:func size:0xf8
 func_00712418 = 0x00712418; // type:func
 func_007228A8 = 0x007228a8; // type:func size:0xd4

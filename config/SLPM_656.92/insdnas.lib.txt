@@ -4,5 +4,5 @@
 #   <address here> <function> <source file>
 #   = <symbol the C uses> <its address here>
 #   jt <function> <address of its read-only data here> <source file>
-0x006b5a50 ConvertAlgaeError src/shared/nethttp/lib/openbn/rcom-1.1.0/netdnas/alga.c
-jt ConvertAlgaeError 0x006e02c0 src/shared/nethttp/lib/openbn/rcom-1.1.0/netdnas/alga.c
+0x006b5a50 ConvertAlgaeError libraries/rsa/rcom/lent_to_disc_check/alga.c
+jt ConvertAlgaeError 0x006e02c0 libraries/rsa/rcom/lent_to_disc_check/alga.c

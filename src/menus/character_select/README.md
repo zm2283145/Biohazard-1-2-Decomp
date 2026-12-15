@@ -1,0 +1,46 @@
+# Character select
+
+**You are in:** [start](../../README.md) > [src](../..) > [menus](..) > **character select**
+
+**This folder:** Character select: the lookups behind the select screen and the record pages.
+
+Built into SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
+
+See also:
+
+- [src/menus/title_screen](../title_screen): the offline select screen is in title.c
+- [src/online/lobby/rooms_and_floors](../../online/lobby/rooms_and_floors): choosing a character online
+
+## Files here
+
+### [charsel.c](charsel.c)
+
+| Function | What it does |
+|---|---|
+| `func_0034B080` | Finds the pair in D_00358EE8 whose second byte is x and returns its first byte; -1 when there is none |
+| `func_0034B0C0` | Finds the pair in D_00358EE8 whose first byte is x and returns its second byte; -1 when there is none |
+| `func_0034CA70` | 0 only while D_00389696 is set, record 4 is chosen and file 1's second count for it is 1 |
+| `func_0034CAD0` | The other score: calc_scenario_score's sum scaled by D_00359B50, D_00359B70, the flags, the time factor of k, and D_00239CF0 while D_0048BF60.unkC6 bit 0, ... |
+| `calc_scenario_score` | The scenario's score: points, 10 a fact (and 500 while D_00389696), scaled by D_00359B60, the time factor of k and a bonus, rounded |
+| `get_slot_share_percents` | Each slot's share of D_00389650.unk18 in percent into out[1..7]; out[0] gets what is left of 100 |
+| `func_0034CF90` | How many players are in play (none unless D_00389696 is set) |
+| `func_0034D020` | Save file n's ratio of its 48 records' second counts to their first ones, in percent |
+| `can_show_player` | Whether player p may be shown: not while Char_IsOutOfGame or status bit 0x80 (File 2: 0x20) holds, unless flag 0x20000000 is set |
+| `Plays` | The sum of file n's records' first counts |
+| `func_0034D120` | File n's eight unk1C88 tallies as percentages into out[1..7]; out[0] gets what is left of 100 |
+| `func_0034D2B0` | File n's nine unk1CD0 counts, each in percent of the sum of its records' first counts |
+| `func_0034D3C0` | File n's four unk1CAC tallies as percentages of their sum |
+| `func_0034D4C0` | File n's unk1CA8 over the sum of its records' first counts, at most 100 |
+| `func_0034D570` | The percent of the scenario's item kinds found (D_00389650.found); 100 when it has none |
+| `func_0034D610` | How much of scenario n's item list is found, in percent |
+| `are_all_items_found` | Whether every item of every scenario (five) is found |
+| `get_play_time_factor` | The factor of the time played (frames) for mode and k: the band is the first whose time it reaches |
+| `func_0034DFD0` | Finds the documents the items got show, flags in D_003896A8 the ones new to the system save, and adds them to it |
+| `func_0034E9E0` | Takes the first three players and the scene flags back from the saved game state |
+| `func_0034EBC0` | Takes the rest of the saved game state back: the flags, the room's things, enemies, items, doors and the three players' unk3A |
+| `func_0034F050` |  |
+| `copy_record_log` | Copies the record log into D_008B4C40 (D_0023C28C entries); of its entries with id 0x26 only the last, put at the end |
+
+Drafts that do not match the game yet: `capture_game_state`.
+
+Made by `tools/signs.py`.

@@ -1,0 +1,619 @@
+/* BOTH GAMES | online > lobby > network settings > network_front_end.c */
+/* NETWK.BIN: the network front end's tasks: connecting to and disconnecting from the
+   network, the portal page, going on to the lobby, saving the settings to the memory card, loading the screens'
+   pictures, and the small movie that plays behind the menus. */
+#include "common.h"
+#include "capcom/types_4.h"
+#include "netwk_ver.h"
+#include "task.h"
+
+int Ncm_spr_kill_all();
+void Ncm_spr_set_diarog_b(void);
+extern u8 D_0068C5F1[], D_0068C5F2[];
+extern s16 D_0031F866[], D_0031F868[];
+void InetConnectInitialize(void);
+void Ncm_spr_CON_AN_set(s32 unused);
+extern s16 D_0068C5F4[];
+extern s16 D_003063E8[];
+s32 InetConnectAll(void);
+extern u8 D_0031F86D[];
+s32 func_00598B80(void);
+extern u8 D_0035E270[];
+extern u8 D_0068C5FC[], D_0068C600[], D_0068C602[];
+extern s32 D_0023C0B0;
+typedef struct { u8 unk0[0xC7E]; s8 unkC7E; } NetSaveFlag;
+void Net_fade_kill(void);
+extern s32 D_003065DC[];
+void *memset(void *, int, int);
+void func_005749A0(u32);
+extern char D_0068C4A0[];
+extern char D_005F80B0[];
+extern s8 D_0023BD3C;
+extern s8 D_0023C0C8;
+void func_00560F90(s32);
+s32 func_005615F0(void);
+extern u8 *D_0023C090;
+void func_00561350(void);
+char *strcpy(char *, const char *);
+void empty_adjacent_archive_startup_hook(void);
+void clr_set_work(void);
+void func_00540190(void);
+s32 Lobby_RunFrame(void);
+void cancel_profile_fade_clear_fullscreen(void);
+void func_001BA7A0(s32);
+extern s16 D_0068C5F6[];
+void stop_frontend_movie(void);
+void func_005BC160();
+s32 func_005BC170();
+int McActInit();
+int McActSave0Set();
+int McActMain();
+int McActResult();
+void McActLoadSet(s32 port, s32 buf);
+void *memcpy(void *, const void *, int);
+void check_sum_set_cn_file(void *);
+void McActSaveSet(int, void *);
+int McActCheckSet();
+s32 McActConChk(s32 port);
+int McActFormatSet();
+int compute_card_clusters_needed();
+extern u8 D_005F80E0[], D_0035C580[];
+void load_nested_archive_partition(u8 *, u8 *, s32, s32);
+void run_front_end_frame();
+void init_front_end_task(); /* the task */
+void set_session_byte_3243CD(void);
+void set_callback_slot_cleanup(s32, u8 *);
+void load_font_and_start_text_list(s32);
+void reset_default_font_state(void);
+void load_named_assets_pair(void);
+void configure_network_backend_mode_1_11(void);
+void func_00553450(void);
+void func_00540080(void);
+void load_lobby_dictionary_into_workspace(void);
+extern u8 Stream_Server[];
+extern s32 D_0023C270;
+extern u8 D_0068BA70[];
+extern u8 D_00306659[];
+extern s32 D_0023C0EC;
+extern s32 D_0023C0E8;
+void pause_frontend_movie(void);
+void restart_frontend_movie(void);
+void kbdExecServer_flag_clear(void);
+void kbdExecServer(void);
+void run_net_screens(void *);
+void init_net_frontend_reentry(); /* the task */
+void Obj_FreeAll(Task *t);
+void func_8229F0(void);
+s32 internet_connect_minimum_cleanup(void);
+extern u16 D_003065AA[];
+extern char D_005F8110[];
+s32 gfx_decode_image_dispatch(char *, s32, s32, s32);
+void lz_decompress_halfwords();
+s32 rescache_lookup_current(s32);
+void rescache_alloc_load_variantA();
+void load_single_resource();
+int flCompact();
+int release_assets_by_key_range();
+s32 LobbyDialog_GetGrow(void);
+s32 func_0034B0C0(s32);
+s32 get_selected_room_field(s32);
+s32 func_005BE100(void);
+s32 func_005BE130(void);
+void clr_eft_work(void);
+void replace_slot4_5FE360_select_secondary(void);
+extern u8 D_002F88B0[];
+extern u8 D_002F88B2[], D_002F88B3[], D_002F88B6[], D_002F88B8[], D_002F88BC[];
+extern s16 D_002F88C0[];
+extern u8 D_003065C2[];
+extern s16 D_0023BB98;
+int func_0034AA60();
+int func_00349E20();
+
+/* Always 1. */
+s32 func_00596D80(void) {
+    return 1;
+}
+
+/* Brings the network up: shows the connecting window, then connects until it is up or has failed. */
+s32 connect_to_network(void) {
+    s32 result = 0;
+    s32 state;
+
+    switch (D_0068C5F1[0]) {
+    case 0:
+        InetConnectInitialize();
+        Ncm_spr_CON_AN_set(0);
+        Ncm_spr_PRG_BAR_set();
+        Ncm_spr_set_diarog_b();
+        D_0068C5F4[0] = 0;
+        D_0068C5F1[0]++;
+        break;
+    case 1:
+        if (*(u32 *)D_003063E8 & 0x8000) {
+            D_0031F866[0] += 2;
+        } else {
+            D_0031F866[0] = 0;
+        }
+        state = InetConnectAll();
+        D_0068C5F4[0] = D_0031F86D[0];
+        switch (state) {
+        case 2:
+            D_0068C5F1[0]++;
+            break;
+        case 4:
+            D_0068C5F2[0] = 0;
+            D_0068C5F1[0] = 3;
+            break;
+        }
+        result = 0;
+        break;
+    case 2:
+        Ncm_spr_kill_all();
+        result = 1;
+        break;
+    case 3:
+        if (func_00598B80() != 0) {
+            D_0068C5F1[0]++;
+        }
+        break;
+    case 4:
+        Ncm_spr_kill_all();
+        result = -1;
+        break;
+    }
+    return result;
+}
+
+/* Sets the network screens' start-up flags from the saved network byte, and returns it. 1 there means the network
+   has been brought up (network_screens.c); 2 is a second state, not yet known, that clears two of the flags and sets
+   a third. The settings screens then start in mode 1. File 2 has its own copy in cnf_work_f2.c,
+   on its byte. */
+s32 set_network_start_flags(void) {
+    NetSaveFlag *p = (NetSaveFlag *)D_0035E270;
+
+    if (((NetSaveFlag *)D_0035E270)->unkC7E == 2) {
+        D_0068C5FC[0] = 0;
+        D_0023C0B0 = 0;
+        D_0068C602[0] = 1;
+    } else {
+        D_0068C5FC[0] = 1;
+        D_0023C0B0 = 1;
+    }
+    D_0068C600[0] = 1;
+    return p->unkC7E;
+}
+
+/* Opens the portal's top page in the browser and runs the browser until it ends: 1 or 2 when it was left with or
+   without a reason in page, -1 when it failed. */
+s32 open_portal_page(void) {
+    s32 result = 0;
+
+    switch (D_0068C5F1[0]) {
+    case 0:
+        D_0068C5F1[0]++;
+        D_0068C5F4[0] = 0xA;
+    case 1:
+        if (--D_0068C5F4[0] == 0) {
+            Net_fade_kill();
+            D_0068C5F1[0]++;
+        }
+        break;
+    case 2:
+        func_005749A0(D_003065DC[0] + 0x2FF000);
+        memset(D_0068C4A0, 0, 0x100);
+        strcpy(D_0068C4A0, D_005F80B0);
+        D_0023BD3C = 0;
+        D_0023C0C8 = 0;
+        func_00560F90(0);
+        D_0068C5F1[0]++;
+        break;
+    case 3:
+        switch (func_005615F0()) {
+        case 0:
+            break;
+        case 1:
+            if (D_0023C090[0x2E] == 0) {
+                D_0023BD3C = 0;
+                func_00561350();
+                result = 2;
+            } else {
+                D_0023BD3C = 1;
+                func_00561350();
+                result = 1;
+            }
+            break;
+        case -1:
+            D_0023BD3C = 0;
+            func_00561350();
+            result = -1;
+            break;
+        }
+        break;
+    }
+    return result;
+}
+
+/* Goes on to the lobby: after the wait its caller set, in frames, releases the network screens' pictures and starts
+   the lobby, then runs the lobby's frame each call and returns what that returns. */
+s32 go_to_lobby(void) {
+    s32 r = 0;
+
+    switch (D_0068C5F1[0]) {
+    case 0:
+        D_0068C5F1[0]++;
+        empty_adjacent_archive_startup_hook();
+        break;
+    case 1:
+        if (--D_0068C5F2[0] == 0) {
+            clr_set_work();
+            D_0068C5F1[0]++;
+            func_00540190();
+        }
+        break;
+    case 2:
+        r = Lobby_RunFrame();
+        break;
+    }
+    return r;
+}
+
+/* Always 1. */
+s32 func_00598800(void) {
+    return 1;
+}
+
+/* Leaves the menus (a fade, the small movie behind them stopped), then disconnects from the network; 1 once the
+   disconnection has finished. */
+s32 disconnect_from_network(void) {
+    s32 result = 0;
+
+    switch (D_0068C5F1[0]) {
+    case 0:
+        func_001BA7A0(7);
+        D_0068C5F6[0] = 0x14;
+        D_0068C5F1[0]++;
+        break;
+    case 1:
+        if (--D_0068C5F6[0] == 0) {
+            stop_frontend_movie();
+            D_0068C5F6[0] = 0xA;
+            D_0068C5F1[0]++;
+        }
+        break;
+    case 2:
+        if (--D_0068C5F6[0] == 0) {
+            cancel_profile_fade_clear_fullscreen();
+            Net_work_init_all();
+            func_005BC160();
+            D_0068C5F1[0]++;
+        }
+        break;
+    case 3:
+        if (func_005BC170() == 1) {
+            D_0068C5F1[0]++;
+        }
+        break;
+    case 4:
+        result = 1;
+        break;
+    }
+    return result;
+}
+
+/* Leaves the menus: starts fade 7, stops the small movie after 20 frames and ends the fade 10 frames later; 1 once
+   done. */
+s32 leave_net_menus(void) {
+    s32 result = 0;
+
+    switch (D_0068C5F1[0]) {
+    case 0:
+        func_001BA7A0(7);
+        D_0068C5F6[0] = 0x14;
+        D_0068C5F1[0]++;
+        break;
+    case 1:
+        if (--D_0068C5F6[0] == 0) {
+            stop_frontend_movie();
+            D_0068C5F6[0] = 0xA;
+            D_0068C5F1[0]++;
+        }
+        break;
+    case 2:
+        if (--D_0068C5F6[0] == 0) {
+            cancel_profile_fade_clear_fullscreen();
+            result = 1;
+        }
+        break;
+    }
+    return result;
+}
+
+/* Sets the memory card work up, with 1. */
+void init_card_work(void) {
+    McActInit(1);
+}
+
+/* Starts saving `data` to the memory card in slot 1, as a new save (libmc's McActSave0Set). */
+void start_card_save(int data) {
+    McActSave0Set(0, data, 0);
+}
+
+/* Runs the memory card job for a frame. */
+void run_card_job(void) {
+    McActMain();
+    McActResult();
+}
+
+/* Starts loading from the memory card in slot 1 into `data` (McActLoadSet). */
+void start_card_load(s32 data) {
+    McActLoadSet(0, data);
+}
+
+/* Copies the network settings to dst, puts their flags right and starts saving them. */
+void save_net_settings(void *dst) {
+    memcpy(dst, D_0035E270, 0x1BEC);
+    check_sum_set_cn_file(dst);
+    McActSaveSet(0, dst);
+}
+
+/* Starts the check of the memory card. */
+void start_card_check(void) {
+    McActCheckSet();
+}
+
+/* Runs one step of the memory card job and returns the card check's result for slot 1. */
+s32 step_card_check(void) {
+    McActMain();
+    return McActConChk(0);
+}
+
+/* Starts formatting the memory card in slot 1. */
+void start_card_format(void) {
+    McActFormatSet(0);
+}
+
+/* Works out how much room the save needs. */
+void measure_save_size(void) {
+    compute_card_clusters_needed();
+}
+
+/* Opens the archive lobby.afs. */
+void open_lobby_afs(void) {
+    load_nested_archive_partition(D_005F80E0, D_0035C580, 2, 1);
+}
+
+/* The front end's task: its set-up, then its frames. */
+void run_front_end_task(Task *t) {
+    switch (t->step) {
+    case 0:
+        init_front_end_task(t);
+        break;
+    case 1:
+        run_front_end_frame(t);
+        break;
+    }
+}
+
+/* The front end task's set-up: fonts, textures, network, sound archive, dictionary and the browser's work, with the
+   network settings cleared. */
+void init_front_end_task(Task *t) {
+    set_session_byte_3243CD();
+    t->step++;
+    set_callback_slot_cleanup(4, Stream_Server);
+    load_font_and_start_text_list(7);
+    reset_default_font_state();
+    load_named_assets_pair();
+    if (D_0023C270 == 0) {
+        configure_network_backend_mode_1_11();
+        D_0023C270 = 1;
+    }
+    open_lobby_afs();
+    func_00553450();
+    func_00540080();
+    load_lobby_dictionary_into_workspace();
+    memset(D_0068BA70, 0, 0xA28);
+    memset(D_0035E270, 0, 0x1BEC);
+    func_005749A0(D_003065DC[0] + 0x2FF000);
+    D_00306659[0] = 1;
+}
+
+/* The front end task's frame: reads the USB keyboard and runs the network screens. The small movie behind them is
+   paused after 108000 frames (half an hour) and started again ten frames later. */
+void run_front_end_frame(void *a) {
+    if (D_0023C0EC == 1) {
+        D_0023C0E8++;
+        if (D_0023C0E8 == 108000) {
+            pause_frontend_movie();
+        }
+        if (D_0023C0E8 == 108000 + 10) {
+            restart_frontend_movie();
+        }
+    }
+    kbdExecServer_flag_clear();
+    kbdExecServer();
+    run_net_screens(a);
+}
+
+/* The task for coming back to the front end: its set-up, then its frames. */
+void dispatch_net_frontend_reentry(Task *t) {
+    switch (t->step) {
+    case 0:
+        init_net_frontend_reentry(t);
+        break;
+    case 1:
+        Obj_FreeAll(t);
+        break;
+    }
+}
+
+/* The set-up of coming back to the front end: loads what it needs, closes the connection, then starts the lobby. */
+void init_net_frontend_reentry(Task *t) {
+    s32 r;
+
+    switch (t->sub) {
+    case 0:
+        t->sub++;
+        D_003065AA[0] = 0xFFFF;
+        memset(D_0068BA70, 0, 0xA28);
+    case 1:
+        set_callback_slot_cleanup(4, Stream_Server);
+        load_font_and_start_text_list(7);
+        if (D_0023C270 == 0) {
+            configure_network_backend_mode_1_11();
+            D_0023C270 = 1;
+        }
+        open_lobby_afs();
+        func_8229F0();
+        t->sub++;
+        break;
+    case 2:
+        if ((r = internet_connect_minimum_cleanup()) != 0) {
+            t->step++;
+            t->sub = 0;
+            D_0031F866[0] = 0x64;
+            D_0031F868[0] = r;
+            func_00540190();
+        }
+        break;
+    }
+}
+
+/* Loads the eight pictures of the network screens from one packed file, six into the first cache and two into the
+   second, reusing any already cached. */
+void load_net_pictures(s32 *first, s32 *second) {
+    char path[0x100];
+    s32 id;
+    s32 i;
+    u16 saved;
+    s32 handle;
+    s32 base;
+    s32 packed;
+
+    base = D_003065DC[0];
+    id = 0x4000;
+    packed = base + 0x100000;
+    saved = D_003065AA[0];
+    D_003065AA[0] = 0xFFFF;
+    strcpy(path, D_005F8110);
+    if (gfx_decode_image_dispatch(path, base, 0x10001, 0) == 0) {
+        D_003065AA[0] = saved;
+        return;
+    }
+    lz_decompress_halfwords(base, packed);
+    for (i = 0; i < 6; i++, packed += 0x10500, id++) {
+        handle = rescache_lookup_current(id);
+        if (handle != 0) {
+            *first++ = handle;
+        } else {
+            rescache_alloc_load_variantA(id, packed);
+            *first++ = rescache_lookup_current(id);
+        }
+    }
+    for (; i < 8; id++, i++, packed += 0x10500) {
+        handle = rescache_lookup_current(id);
+        if (handle != 0) {
+            *second++ = handle;
+        } else {
+            rescache_alloc_load_variantA(id, packed);
+            *second++ = rescache_lookup_current(id);
+        }
+    }
+    load_single_resource();
+}
+
+/* Releases the network screens' pictures. */
+void clr_set_work(void) {
+    release_assets_by_key_range(0x4000, BY_GAME(8, 9));
+    release_assets_by_key_range(0x4100, 1);
+    flCompact();
+}
+
+/* Goes from the lobby back to the offline game's front end, keeping what the room's fields say
+   for it. File 2's record is longer, and it applies the option flags itself. */
+#ifdef VERSION_F2
+s32 func_34E4F0(s32);
+void apply_option_flags(void);
+void use_one_try(void);
+/* Starts the game from the online lobby: copies the room's scenario and settings into the start-up cache the offline
+   game reads, releases the lobby's pictures and effects, and switches to the game's task. File 2's record is longer,
+   and it applies the option flags itself. */
+void start_game_from_lobby(void) {
+    cancel_profile_fade_clear_fullscreen();
+    memset(D_002F88B0, 0, 0x36);
+    D_002F88B6[0] = LobbyDialog_GetGrow();
+    D_002F88B3[0] = func_34E4F0(LobbyDialog_GetGrow());
+    D_002F88B8[0] = get_selected_room_field(0);
+    D_002F88C0[0] = get_selected_room_field(1);
+    D_002F88BC[0] = get_selected_room_field(2);
+    D_002F88B2[0] = func_005BE100();
+    apply_option_flags();
+    use_one_try();
+    clr_set_work();
+    clr_eft_work();
+    D_003065C2[0] = 1;
+    D_0023BB98 = 0;
+    replace_slot4_5FE360_select_secondary();
+}
+#else
+/* Starts the game from the online lobby: copies the room's scenario and settings into the start-up cache the offline
+   game reads, releases the lobby's pictures and effects, and switches to the game's task. File 2's record is longer,
+   and it applies the option flags itself. */
+void start_game_from_lobby(void) {
+    u8 *p;
+
+    cancel_profile_fade_clear_fullscreen();
+    p = D_002F88B0;
+    memset(p, 0, 0x30);
+    D_002F88B6[0] = LobbyDialog_GetGrow();
+    D_002F88B3[0] = func_0034B0C0(LobbyDialog_GetGrow());
+    D_002F88B8[0] = get_selected_room_field(0);
+    D_002F88C0[0] = get_selected_room_field(1);
+    D_002F88BC[0] = get_selected_room_field(2);
+    D_002F88B2[0] = func_005BE100();
+    if (func_005BE130() != 0) {
+        p[1] |= 2;
+    } else {
+        p[1] &= ~2;
+    }
+    clr_set_work();
+    clr_eft_work();
+    D_003065C2[0] = 1;
+    D_0023BB98 = 0;
+    replace_slot4_5FE360_select_secondary();
+}
+#endif
+
+/* Starts the small movie behind the menus, unless it is on. */
+void start_frontend_movie(void) {
+    if (D_0023C0EC == 0) {
+        func_0034AA60();
+        D_0023C0EC = 1;
+        D_0023C0E8 = 1;
+    }
+}
+
+/* Starts the small movie behind the menus and its frame count. */
+void restart_frontend_movie(void) {
+    func_0034AA60();
+    D_0023C0EC = 1;
+    D_0023C0E8 = 1;
+}
+
+/* Stops the small movie, if it is on. */
+void stop_frontend_movie(void) {
+    if (D_0023C0EC != 0) {
+        func_00349E20();
+        D_0023C0EC = 0;
+        D_0023C0E8 = 0;
+    }
+}
+
+/* Stops the small movie but leaves it marked as on, so that run_front_end_frame starts it again; with none on,
+   clears its frame count. */
+void pause_frontend_movie(void) {
+    if (D_0023C0EC == 0) {
+        D_0023C0E8 = 0;
+        return;
+    }
+    func_00349E20();
+}

@@ -14,7 +14,7 @@ class RegionalObjects(unittest.TestCase):
     def setUp(self):
         self.base = base = 0x100000
         self.spec = dict(region="US", files={"disc": "hash"}, sizes={"main": [128, 32]})
-        self.link = dict(name="first", address=base + 8, source="src/shared/main/math.c", size=32)
+        self.link = dict(name="first", address=base + 8, source="src/engine/maths/math.c", size=32)
         self.rows = [dict(self.link, name=name, status="shared", draft="False", shared_skip="False")
                      for name in ("first", "second")]
         self.module = dict(address=base, text_sha256=objects.digest(bytes(128)), matches=[self.link])

@@ -34,16 +34,16 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import eegcc  # noqa: E402
+import folders  # noqa: E402
 import mwo_sections  # noqa: E402
 CROSS = os.environ.get("CROSS", "mips-linux-gnu-")
-SHARED = ROOT / "src" / "shared"   # C built for both games: src/shared/<target>/ (docs/LAYOUT.md)
 SHARED_NAMES = "f1"                # the game whose names shared C uses (File 2's twins are renamed to match)
 ADDR_NAME = re.compile(r"(func|D)_([0-9A-F]{6,8})")
 AS_FLAGS = ["-EL", "-march=r5900", "-mabi=eabi", "-G0", "-no-pad-sections", "-Iinclude"]
 
 
 NATIVE_B52 = Path(os.environ.get("MWCC_NATIVE_B52", Path.home() / "Developer/outbreak-decomp/native-mwcc/b52/mwccps2"))
-NATIVE_WIBO_ONLY = ("src/shared/main/sdr.c",)   # compiles natively but picks different registers (checked 2026-12-08)
+NATIVE_WIBO_ONLY = ("src/engine/sound/sdr.c",)   # compiles natively but picks different registers (checked 2026-12-08)
 
 
 def mwcc_command(cdir, cc, exe):
@@ -201,10 +201,11 @@ def base_key(key):
     return key[:-2] if key.endswith("en") else key
 
 
-def source_dirs(label):
-    """(directory, shared) pairs a target compiles: the game's own src/<ELF>/<target>/ and src/shared/<target>/."""
+def sources(label, pattern="*.c"):
+    """(file, shared) pairs a target is built from: the game's own (names ending in _f1 or _f2), then those of both games."""
     key, _, target = label.partition(".")
-    return [(ROOT / "src" / VERSIONS[base_key(key)]["elf"] / target, False), (SHARED / target, True)]
+    return [(src, shared) for owner, shared in ((VERSIONS[base_key(key)]["elf"], False), (folders.BOTH, True))
+            for src in folders.sources(owner, target, pattern)]
 
 
 def text_files(loads):
@@ -214,7 +215,7 @@ def text_files(loads):
 
 
 def shared_links(label, texts):
-    """The functions of src/shared/<target>/ this game links: those its asm (`texts`, text_files) has (by name; File
+    """The functions of the files of both games this game links: those its asm (`texts`, text_files) has (by name; File
     2's twins carry File 1's names, config/<ELF>/*.shared.symbol_addrs.txt), less config/<ELF>/<target>.shared_skip.txt
     (twins whose shared C doesn't build this game's bytes yet, each with its reason)."""
     key, _, target = label.partition(".")
@@ -233,19 +234,18 @@ def c_addr_syms(label):
     key, _, target = label.partition(".")
     known = symbol_lists(label)
     out = []
-    for sdir, shared in source_dirs(label):
-        for src in sorted(sdir.rglob("*.c")):
-            text = src.read_text()
-            for w in sorted(set(re.findall(r"\b[A-Za-z_]\w*\b", text))):
-                if (m := ADDR_NAME.fullmatch(w)) and w not in known:
-                    w8 = f"{m.group(1)}_{int(m.group(2), 16):08X}"   # an overlay's func_1AF000 is func_001AF000
-                    if w8 in known:
-                        out.append(f"PROVIDE({w} = {known[w8]:#x});")
-                        continue
-                if w in known:
-                    out.append(f"PROVIDE({w} = {known[w]:#x});")
-                elif (m := ADDR_NAME.fullmatch(w)) and (not shared or base_key(key) == SHARED_NAMES):
-                    out.append(f"PROVIDE({w} = 0x{m.group(2)});")
+    for src, shared in sources(label):
+        text = src.read_text()
+        for w in sorted(set(re.findall(r"\b[A-Za-z_]\w*\b", text))):
+            if (m := ADDR_NAME.fullmatch(w)) and w not in known:
+                w8 = f"{m.group(1)}_{int(m.group(2), 16):08X}"   # an overlay's func_1AF000 is func_001AF000
+                if w8 in known:
+                    out.append(f"PROVIDE({w} = {known[w8]:#x});")
+                    continue
+            if w in known:
+                out.append(f"PROVIDE({w} = {known[w]:#x});")
+            elif (m := ADDR_NAME.fullmatch(w)) and (not shared or base_key(key) == SHARED_NAMES):
+                out.append(f"PROVIDE({w} = 0x{m.group(2)});")
     return sorted(set(out))
 
 
@@ -392,7 +392,7 @@ class Library:
         if target not in LIBRARY_SHARING or not self.path.exists():
             return
         lender = LIBRARY_SHARING[target]
-        allowed = (f"src/shared/{lender}/", f"src/{elf}/{lender}/")
+        allowed = {src.relative_to(ROOT).as_posix() for o in (folders.BOTH, elf) for src in folders.sources(o, lender)}
         for line in self.path.read_text().splitlines():
             if not line.strip() or line.startswith("#"):
                 continue
@@ -401,7 +401,7 @@ class Library:
                 self.symbols[f[1]] = int(f[2], 16)
             elif f[0] == "jt":
                 self.jumps[f[3], f[1]] = int(f[2], 16)
-            elif not f[2].startswith(allowed):
+            elif f[2] not in allowed:
                 sys.exit(f"{self.path.relative_to(ROOT)}: {f[2]} isn't one of {lender}'s sources")
             else:
                 self.funcs.setdefault(f[2], {})[f[1]] = int(f[0], 16)
@@ -451,27 +451,36 @@ class Library:
         return [f"PROVIDE({self.PREFIX}{n} = {a:#x});" for n, a in sorted(self.symbols.items())]
 
 
+def run_as(src, obj):
+    """Assemble src to obj. Newer binutils (2.45 on) read `-mabi=eabi` with the 64-bit register names, where $t0-$t3
+    are other registers and $t4-$t7 do not exist, so the temporaries are given to it as numbers ($t0 = $8)."""
+    text = src.read_text(errors="surrogateescape")
+    numbered = obj.with_suffix(".numbered.s")
+    numbered.write_text(re.sub(r"\$t([0-7])\b", lambda m: f"${8 + int(m[1])}", text), errors="surrogateescape")
+    run([f"{CROSS}as", *AS_FLAGS, "-o", obj, numbered])
+    numbered.unlink()
+
+
 def assemble_sources(label, b):
-    """Assemble src/<ELF>/<target>/**.s: code that was written in assembly (Sony's kernel call stubs, exception
+    """Assemble a game's own .s files: code that was written in assembly (Sony's kernel call stubs, exception
     handlers, the start code). Each function sits in its own `.text.<name>` section, as the C functions do, so it is
     placed at its address the same way. Returns [(rel, obj, "own")]."""
     out = []
-    for sdir, shared in source_dirs(label):
-        if shared or not sdir.exists():
+    for src, shared in sources(label, "*.s"):
+        if shared:
             continue
-        for src in sorted(sdir.rglob("*.s")):
-            rel = src.relative_to(ROOT)
-            obj = b / "c" / (rel.as_posix().replace("/", "_") + ".o")
-            obj.parent.mkdir(parents=True, exist_ok=True)
-            if not obj.exists() or obj.stat().st_mtime < src.stat().st_mtime:
-                run([f"{CROSS}as", *AS_FLAGS, "-o", obj, src])
-            out.append((rel, obj, "own"))
+        rel = src.relative_to(ROOT)
+        obj = b / "c" / (rel.as_posix().replace("/", "_") + ".o")
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        if not obj.exists() or obj.stat().st_mtime < src.stat().st_mtime:
+            run_as(src, obj)
+        out.append((rel, obj, "own"))
     return out
 
 
 def compile_sources(label, o, b, library, texts, source_paths=None):
-    """Compile src/<ELF>/<target>/**.c, src/shared/<target>/**.c and the lender's sources `library` lists. Returns
-    {name: (obj, section, size)} of the functions to link."""
+    """Compile the target's C (`sources`) and the lender's sources `library` lists. Returns {name: (obj, section, size)}
+    of the functions to link."""
     key, _, target = label.partition(".")
     english = key.endswith("en")
     vkey = base_key(key)
@@ -480,10 +489,9 @@ def compile_sources(label, o, b, library, texts, source_paths=None):
     defines = [f"-DVERSION_{vkey.upper()}", *(["-DENGLISH"] if english else [])]
     links = None
     srcs, gcc_jobs, made = [], [], []
-    sources = [(src, "shared" if shared else "own") for sdir, shared in source_dirs(label)
-               for src in sorted(sdir.rglob("*.c"))]
-    sources += [(ROOT / path, "library") for path in sorted(library.funcs)]
-    for src, origin in sources:
+    files = [(src, "shared" if shared else "own") for src, shared in sources(label)]
+    files += [(ROOT / path, "library") for path in sorted(library.funcs)]
+    for src, origin in files:
         shared = origin == "shared"
         if shared and links is None:
             links = shared_links(label, texts)
@@ -547,7 +555,7 @@ def compile_sources(label, o, b, library, texts, source_paths=None):
             linked = obj.with_suffix(".linked.o") if origin == "library" else obj
             source_paths[linked] = rel.as_posix()
         shared = origin == "shared"
-        # sections after symbols, not C names (`__asm__("name")` labels, tools/both-games); a no-op once done, so an
+        # sections after symbols, not C names (`__asm__("name")` labels); a no-op once done, so an
         # object compiled by a run that stopped early still gets it
         mwo_sections.rename_to_symbols(obj)
         name_gnu_rodata(obj, rel, label)
@@ -598,7 +606,7 @@ def split_text(text_s):
 
 def hi_lo_addresses(text):
     """{symbol: address} from the %hi/%lo pairs' encoded immediates. File 2's asm names its twins of File 1's data
-    after File 1's addresses (tools/both-games), so a `D_<address>` name isn't always where the symbol is."""
+    after File 1's addresses, so a `D_<address>` name isn't always where the symbol is."""
     hi, lo = {}, {}
     for word, sym in re.findall(r"/\* [0-9A-F]+ [0-9A-F]{8} ([0-9A-F]{8}) \*/\s+lui\s+\$\w+, %hi\(([\w.]+)\)", text):
         hi.setdefault(sym, int.from_bytes(bytes.fromhex(word), "little") & 0xFFFF)
@@ -690,8 +698,17 @@ def assemble(src, b):
         obj = b / "obj" / "data" / src.name.replace(".s", ".o")
     obj.parent.mkdir(parents=True, exist_ok=True)
     if not obj.exists() or obj.stat().st_mtime < src.stat().st_mtime:
-        run([f"{CROSS}as", *AS_FLAGS, "-o", obj, src])
+        run_as(src, obj)
     return obj
+
+
+# These switches compile to the right instructions, but their table entries
+# point at different labels. Retain their assembly tables and omit data credit.
+ASM_GAME_TABLES = {
+    "f1.game": {"Player_RoomStartOther", "classify_actor_action_A2",
+                "place_actor_from_last_matching_category_one_scene_record_candidate"},
+    "f2.game": {"func_005E4A60", "update_saved_target_band"},
+}
 
 
 def game_tables(tables):
@@ -772,7 +789,7 @@ def build_target(label, cfgp, quiet=False, report=None):
     missing = [s for s in srcs if not s.exists()]
     if missing:
         sys.exit(f"[{label}] splat did not produce {missing[0].relative_to(ROOT)}")
-    # Phase 2: C functions from src/<ELF>/<target>/ replace their asm, pinned at the same address
+    # Phase 2: C functions replace their asm, pinned at the same address
     JUMP_TABLES.clear()
     JT_PLACED.clear()
     DISCARDED.clear()
@@ -822,7 +839,10 @@ def build_target(label, cfgp, quiet=False, report=None):
                 objmap[s_] = s_
 
     if label in ("f1.game", "f2.game"):
-        live, noload = JT_PLACED, []
+        live, noload = [], []
+        for table in JT_PLACED:
+            name = table[1].removeprefix(".rodata.")
+            (noload if name in ASM_GAME_TABLES[label] else live).append(table)
     else:
         live, noload = [], JT_PLACED
     tables = game_tables(live)

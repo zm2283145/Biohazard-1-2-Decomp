@@ -118,3 +118,11 @@ draw_collection_animated_modal_frame = 0x00557790; // type:func guess
 // src: COMMUNITY unverified community label (verified)
 draw_collection_layout_sprites = 0x005578F0; // type:func guess
 step_options_menu = 0x00549B00; // type:func guess
+step_pad_settings_screen = 0x0054A770; // type:func guess
+step_sound_settings_screen = 0x0054ADF0; // type:func guess
+step_brightness_screen = 0x0054A100; // type:func guess
+step_position_screen = 0x0054B3A0; // type:func guess
+step_save_data_screen = 0x0054B7E0; // type:func guess
+step_disc_source_screen = 0x0054BCE0; // type:func guess
+D_0055A230 = 0x0055A230; // size:0x1C
+D_0055B1C0 = 0x0055B1C0; // size:0x1C

@@ -5,7 +5,7 @@
 #ifndef RCOM_TIME_MI_H
 #define RCOM_TIME_MI_H
 
-#include "openbn/rcom-1.1.0/r_com.h"
+#include "rcom/r_com.h"
 
 /* A time (R_time_size() == 12): seconds since the epoch as a signed 64-bit pair, and nanoseconds. */
 /* match: 32-bit words, as Outbreak's long is 64 bits */

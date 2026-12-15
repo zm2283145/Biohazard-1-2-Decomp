@@ -25,10 +25,10 @@ typedef struct {
     u8 unk10[5];
     u8 unk15;           /* 0x15: 1 runs SUBMAIN's func_349EC0 each frame */
     u8 unk16;           /* 0x16 */
-    s8 unk17;           /* 0x17: 1 (always, set in init_dvd_fs_movie_error_callback): files come from the AFS archives by name; 0: loose files under data/rom (development) */
+    s8 unk17;           /* 0x17: 1 (always, set in set_up_files_and_sound): files come from the AFS archives by name; 0: loose files under data/rom (development) */
     u8 unk18;
     u8 unk19;
-    u16 unk1A;          /* 0x1A: the room (r%03d files) */
+    u16 scenario;       /* 0x1A: the scenario (r%03d files; numbers in scenarios.h) */
     u16 unk1C;          /* 0x1C: the scenario's room variant (r%03d%02d%02d) */
     u16 unk1E;
     u16 unk20;
@@ -86,7 +86,7 @@ typedef struct {
 #endif
     u8 *mapBuf;         /* 0x90: the room map file (Map_LoadFile) */
     u8 unk94[0x98 - 0x94];
-    u8 *door;           /* 0x98: the room's door%03d.dat (0x4000 bytes) */
+    u8 *door;           /* 0x98: the scenario's door%03d.dat (0x4000 bytes) */
     u8 unk9C[0xA0 - 0x9C];
     u8 *fontBuf;        /* 0xA0: where the font file is loaded */
     u8 *rtp;            /* 0xA4: the room's r%02d.rtp */
@@ -96,6 +96,8 @@ typedef struct {
     u8 unkB4;
     u8 unkB5;
 } Options;
+
+OFFSET_CHECK(Options, scenario, 0x1A);
 
 extern Options D_00306590;
 

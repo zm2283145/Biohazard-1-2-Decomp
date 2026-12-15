@@ -16,7 +16,9 @@ typedef struct NetWidget {
     s8 unkB;                    /* 0x0B */
     void *unkC;                 /* 0x0C: its task */
     void *unk10;                /* 0x10: depends on the widget; list widgets: the chosen line of the watched page */
-    u8 unk14[0x22 - 0x14];
+    s16 unk14;                  /* 0x14 */
+    s16 unk16;                  /* 0x16 */
+    u8 unk18[0x22 - 0x18];
     s16 unk22;                  /* 0x22 */
     u16 unk24;                  /* 0x24: flags */
     s16 unk26;                  /* 0x26 */

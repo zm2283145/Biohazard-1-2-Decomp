@@ -1,5 +1,5 @@
 {
-  "inputs": "16f2c13c5136c026b55651c4856889e5a9575b9b6a4f19b53a1e4a59c63b8a6a",
+  "inputs": "9a6030f953ef7b9758fbbcf72c0f2bf202e1920315f66d662071aab502e26682",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "66daca6b89cc8fe71631b87bb8af82127ffe16ea52447ff867005ade9a454d79",
-    "audit": "429a61bdea74f8868944397008a30ed31166a2bb49dd57d25dc4ce17f61531da",
+    "report": "4e0f2697f80040cc8a2980e95c16a6ac2a7f83a3f1d4df4d9340c0635f72da09",
+    "audit": "2edec6e72e39c369052fd6f276cd4a7db4173365913dd1d5f4630ab1b26ff0c1",
     "tables": [
       {
         "name": "coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_cancel_flag_candidate",
@@ -86,6 +86,16 @@
         "size": 28
       },
       {
+        "name": "advance_sixteen_bit_grid_toggle_interaction_task_candidate",
+        "address": 7379488,
+        "size": 56
+      },
+      {
+        "name": "advance_three_digit_rotary_input_interaction_task_candidate",
+        "address": 7379552,
+        "size": 40
+      },
+      {
         "name": "prepare_short_saved_transform_reentry_delta_candidate",
         "address": 7379680,
         "size": 32
@@ -134,6 +144,11 @@
         "name": "schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action_candidate",
         "address": 7380416,
         "size": 60
+      },
+      {
+        "name": "RoomCam_SetUp",
+        "address": 7380480,
+        "size": 40
       },
       {
         "name": "RoomCam_SetRail",
@@ -336,6 +351,11 @@
         "size": 64
       },
       {
+        "name": "run_room_transition_step",
+        "address": 7382848,
+        "size": 32
+      },
+      {
         "name": "sequence_six_phase_scenario_shutdown_restore_and_actor_reload_candidate",
         "address": 7382880,
         "size": 24
@@ -353,6 +373,11 @@
       {
         "name": "func_005D25D0",
         "address": 7384208,
+        "size": 40
+      },
+      {
+        "name": "func_005D2A90",
+        "address": 7384832,
         "size": 40
       },
       {
@@ -441,9 +466,9 @@
         "size": 24
       },
       {
-        "name": "Player_RoomStartOther",
-        "address": 7386992,
-        "size": 32
+        "name": "Char_StartWalkMotion",
+        "address": 7387024,
+        "size": 24
       },
       {
         "name": "Char_StepWalk",
@@ -476,11 +501,6 @@
         "size": 28
       },
       {
-        "name": "classify_actor_action_A2",
-        "address": 7387776,
-        "size": 88
-      },
-      {
         "name": "pack_actor_transition_selector_message_and_update_local_record_mirror_candidate",
         "address": 7387904,
         "size": 32
@@ -498,6 +518,11 @@
       {
         "name": "Scr_IfDifficulty",
         "address": 7388016,
+        "size": 24
+      },
+      {
+        "name": "script_op_condition_counter_four_unsigned_compare",
+        "address": 7388048,
         "size": 24
       },
       {
@@ -670,8 +695,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "9cc835cba8ff8afbb55ebe29568f7a6df19e5cf7b6e6e2b7a1610c26fdfff846",
-    "audit": "378ed0c5eed1ec9eafcab45d967d0615b747fb9eee4b1883154af89af3b14ca6",
+    "report": "ba3c46e2c01a37cc9bb93eaccc969950f70af57d7d3431662b904202d1474fd1",
+    "audit": "765fba0dd1f9e84aa1075e7a2fd47a5fb9adc1525ccc5f17054306b0631a1b69",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -714,6 +739,16 @@
         "size": 104
       },
       {
+        "name": "func_00587840",
+        "address": 7673648,
+        "size": 52
+      },
+      {
+        "name": "func_0058A200",
+        "address": 7673744,
+        "size": 32
+      },
+      {
         "name": "func_0058DCB0",
         "address": 7673872,
         "size": 28
@@ -729,6 +764,11 @@
         "size": 24
       },
       {
+        "name": "tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate",
+        "address": 7674432,
+        "size": 36
+      },
+      {
         "name": "schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action_candidate",
         "address": 7674480,
         "size": 44
@@ -737,6 +777,11 @@
         "name": "schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action_candidate",
         "address": 7674528,
         "size": 48
+      },
+      {
+        "name": "RoomCam_SetUp",
+        "address": 7674576,
+        "size": 40
       },
       {
         "name": "RoomCam_SetRail",
@@ -779,6 +824,11 @@
         "size": 28
       },
       {
+        "name": "apply_seven_cutscene_actor_command_kinds_candidate",
+        "address": 7675648,
+        "size": 28
+      },
+      {
         "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
         "address": 7675888,
         "size": 36
@@ -801,6 +851,11 @@
       {
         "name": "condition_compare_indexed_actor_d18",
         "address": 7676032,
+        "size": 24
+      },
+      {
+        "name": "func_005CB690",
+        "address": 7676064,
         "size": 24
       },
       {
@@ -919,9 +974,9 @@
         "size": 32
       },
       {
-        "name": "func_005E4A60",
-        "address": 7678192,
-        "size": 32
+        "name": "func_005E9B10",
+        "address": 7678272,
+        "size": 24
       },
       {
         "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
@@ -954,9 +1009,24 @@
         "size": 24
       },
       {
+        "name": "func_00630ED0",
+        "address": 7680592,
+        "size": 36
+      },
+      {
         "name": "restore_actor_by_mode",
         "address": 7680640,
         "size": 40
+      },
+      {
+        "name": "request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate",
+        "address": 7680816,
+        "size": 24
+      },
+      {
+        "name": "Char_StartWalkMotion",
+        "address": 7680960,
+        "size": 24
       },
       {
         "name": "actor_action_one_states21_22_motion",
@@ -981,6 +1051,11 @@
       {
         "name": "Scr_IfItemCount",
         "address": 7682272,
+        "size": 24
+      },
+      {
+        "name": "script_op_condition_counter_four_unsigned_compare",
+        "address": 7682336,
         "size": 24
       },
       {
@@ -1024,11 +1099,6 @@
         "size": 28
       },
       {
-        "name": "update_saved_target_band",
-        "address": 7682784,
-        "size": 88
-      },
-      {
         "name": "func_006A07D0",
         "address": 7683264,
         "size": 32
@@ -1047,6 +1117,11 @@
         "name": "func_006A54C0",
         "address": 7683392,
         "size": 32
+      },
+      {
+        "name": "play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate",
+        "address": 7683424,
+        "size": 28
       },
       {
         "name": "func_006A8750",

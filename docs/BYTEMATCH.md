@@ -28,6 +28,17 @@ after decompression. The pairs in `config/bytematch.json` list code and data byt
 Run `python -I tools/region_progress.py --verify` with the five discs' program files under
 `orig/<version>/` to check every SHA-1 and size against that inventory.
 
+## Reading the reorganized tree
+
+The report follows the same folders and filename suffixes as the build. A file ending in
+`_f1.c` or `_f2.c` belongs to that game. The shared category includes files built for both.
+Source links use `src/` and `libraries/`. A move or split can change which files are fully
+linked even when the same functions still match.
+
+Five Japanese switches in `tools/build.py` use the original tables because their compiled
+entries differ. The matching instructions count as code. Those tables receive no data
+credit and their source files remain incomplete.
+
 ## Reading the bars
 
 * **Code** covers every byte of the configured text ranges. Linked C earns its actual section

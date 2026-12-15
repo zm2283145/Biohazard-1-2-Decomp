@@ -63,7 +63,7 @@
 extern "C" {
 #endif
 
-#include "openbn/sslc-2.1.0/crypto/bio/bio.h"
+#include "ssl/crypto/bio/bio.h"
 #include "nethttp/sslc-2.1.0/crypto/x509/x509.h"
 
 /*

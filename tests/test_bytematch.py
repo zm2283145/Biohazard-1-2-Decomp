@@ -9,15 +9,39 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import bytematch
 import us_gameplay
 from region_progress import baseline, digest, game_rows, inventory, gameplay_tools, verified_inventory
-from outbreak_report import report, units_for
+from outbreak_report import classify, report, units_for
 
 
 def function(name, status, size=16):
     return dict(name=name, status=status, size=size, address=0x100000,
-                source="src/shared/main/enemyload.c")
+                source="src/engine/files_and_disc/archive_files.c")
 
 
 class ReportTests(unittest.TestCase):
+    def test_unlinked_switch_prevents_file_completion(self):
+        rows = [function("Player_RoomStartOther", "shared")]
+        partial = bytematch.partial_sources("f1.game", rows)
+        self.assertEqual(partial, {rows[0]["source"]})
+        self.assertFalse(bytematch.partial_sources("f2.game", rows))
+        doc = report(units_for("game", rows, 16, 32, incomplete=partial))
+        bytematch.validate(doc, incomplete=partial)
+        m = doc["measures"]
+        self.assertEqual((m["matched_code"], m["matched_data"], m["complete_code"]), ("16", "0", "0"))
+
+    def test_subject_folders_and_libraries(self):
+        for source, expected in [
+            ("src/game/enemies/type_30/flight.c", ("game", "actors")),
+            ("src/game/items/room_items/room_items.c", ("game", "items")),
+            ("src/engine/controllers_and_keyboard/pad.c", ("game", "input")),
+            ("libraries/sony/libmc/file.c", ("sdk", "")),
+            ("libraries/cri/adx/sound.c", ("middleware", "cri")),
+            ("libraries/open_source/newlib/io.c", ("runtime", "")),
+        ]:
+            self.assertEqual(classify("main", source, "func_00100040"), expected)
+        rows = [dict(function("one", "version"), source="src/game/enemies/zombie/effect_f2.c")]
+        doc = report(units_for("game", rows, 16, 0))
+        self.assertNotIn("shared", {c["id"] for c in doc["categories"]})
+
     def test_live_switch_tables(self):
         rows = [function("dispatch", "shared")]
         tables = [dict(name="dispatch", address=0x2000, size=12),
@@ -173,11 +197,11 @@ class ReportTests(unittest.TestCase):
                 self.assertEqual(locate(invalid), {})
 
     def test_regional_gameplay_donors(self):
-        row = dict(source="src/shared/game/players.c", status="shared", draft="False")
+        row = dict(source="src/game/player/player.c", status="shared", draft="False")
         self.assertTrue(us_gameplay.verified_source(row))
-        self.assertTrue(us_gameplay.verified_source(dict(row, source="src/SLPM_656.92/game/f_chase1.c",
+        self.assertTrue(us_gameplay.verified_source(dict(row, source="src/game/enemies/zombie/effect_f2.c",
                                                          status="version")))
-        for change in (dict(source="src/shared/main/other.c"), dict(source="src/shared/game/a.s"),
+        for change in (dict(source="src/engine/drawing/other.c"), dict(source="src/game/enemies/a.s"),
                        dict(status="skipped"), dict(status="original"), dict(status="handwritten"),
                        dict(draft="True")):
             self.assertFalse(us_gameplay.verified_source(row | change))
@@ -266,7 +290,7 @@ class ReportTests(unittest.TestCase):
     def test_us_partial_source_and_padding(self):
         # A return, its delay slot and two padding words before the next function.
         text = struct.pack("<8I", 0x03E00008, 0, 0, 0, 0x03E00008, 0, 0, 0)
-        first = dict(name="one", source="src/shared/game/b_run13_shared.c", address=0x1000,
+        first = dict(name="one", source="src/game/enemies/queen_leech/actions.c", address=0x1000,
                      size=8, status="shared")
         second = dict(first, name="two", address=0x1010)
         spec = dict(files={"elf": "", "overlay": ""}, sizes={"main": [64, 16], "game": [32, 16]})
@@ -291,7 +315,7 @@ class ReportTests(unittest.TestCase):
 
     def test_pal_links_are_release_specific(self):
         text = struct.pack("<8I", 0x03E00008, 0, 0, 0, 0x03E00008, 0, 0, 0)
-        donor = dict(name="one", source="src/shared/game/enemyresponse.c", address=0x1000,
+        donor = dict(name="one", source="src/game/enemies/giant_spider/surface.c", address=0x1000,
                      size=8, status="shared")
         evidence = dict(version="SLES_515.89", module="game", inputs="build", tools=gameplay_tools(),
                         address=0x1000, overlay_sha256="overlay", text_sha256=digest(text), tables=[], matches=[{k: v for k, v in donor.items() if k != "status"}])
@@ -304,7 +328,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(rows[1]["name"], "pal_func_00001010")
 
     def test_reject_invalid_us_link(self):
-        match = dict(name="one", source="src/shared/game/b_run13_shared.c", address=0x1000,
+        match = dict(name="one", source="src/game/enemies/queen_leech/actions.c", address=0x1000,
                      size=24, status="shared")
         for matches in ([match, match], [dict(match, address=0x1004)], [dict(match, size=36)],
                         [match, dict(match, address=0x1010, size=12)]):

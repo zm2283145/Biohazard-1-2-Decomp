@@ -1,7 +1,7 @@
 _start = 0x00100008; // type:func
 sceCdCallback = 0x00100230; // type:func
 
-// Sony libc (identified by behaviour; see src/SLPM_654.28/main/cdfile.c)
+// Sony libc (identified by behaviour; see src/engine/cdfile.c)
 sprintf = 0x0010A570; // type:func
 strcat = 0x0010A8F8; // type:func
 strcpy = 0x0010AD00; // type:func
@@ -237,7 +237,7 @@ D_00239CB8 = 0x00239CB8; // size:0x4
 D_0023A438 = 0x0023A438; // size:0x4
 D_0023A440 = 0x0023A440; // size:0x8
 
-// Names from other decomps' C for the same code (tools/both-games, names.py)
+// Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1 0x001997E8
 atoi = 0x00103820; // type:func
 // src: MH1 0x0019DC20
@@ -257,15 +257,15 @@ flPS2CreateClay = 0x00189920; // type:func
 // src: MH1 0x0016B110
 flPS2GetMLCLAY = 0x001899D0; // type:func
 // src: MH2 0x002E8A10
-Model_SetupEntry = 0x00189A40; // type:func
+flPS2GetClaySize = 0x00189A40; // type:func
 // src: MH2 0x002E8D60
-Model_BuildVifPackets = 0x00189D60; // type:func
+flPS2ConvClayData = 0x00189D60; // type:func
 // src: MH1 0x0016C690
 flPS2HalfColorSub = 0x0018ADB0; // type:func
 // src: MH2 0x002EA030
 Model_BuildPartPackets = 0x0018AEA0; // type:func
 // src: MH2 0x002EA130
-Model_BuildPartPacket = 0x0018AF90; // type:func
+flPS2SetMaterialData = 0x0018AF90; // type:func
 // src: MH1 0x0016CEC0
 flPS2RetouchMaterialTexData = 0x0018B590; // type:func
 // src: MH1 0x0016D0A0
@@ -311,7 +311,7 @@ flFileWrite = 0x0018D380; // type:func
 // src: MH1 0x0016F440
 flFileAppend = 0x0018D450; // type:func
 // src: MH2 0x0017FE20
-Mem_Fill = 0x0018D600; // type:func
+flMemset = 0x0018D600; // type:func
 // src: MH1 0x0016F770
 flAllocMemory = 0x0018D660; // type:func
 // src: MH1 0x0016F790
@@ -319,7 +319,7 @@ flGetFrame = 0x0018D680; // type:func
 // src: MH1 0x0016F7C0
 flAllocMemoryS = 0x0018D6B0; // type:func
 // src: MH2 0x00180010
-Mem_Alloc = 0x0018D6D0; // type:func
+flPS2GetSystemMemoryHandle = 0x0018D6D0; // type:func
 // src: MH1 0x0016F900
 flPS2SystemTmpBuffFlush = 0x0018D7C0; // type:func
 // src: MH2 0x00180210
@@ -389,7 +389,7 @@ flmatSetZYX33 = 0x00190210; // type:func
 // src: MH1 0x001724E0
 flmatRotXYZ33 = 0x001903E0; // type:func
 // src: MH2 0x002ED6F0
-Mtx_RotateXZY = 0x00190570; // type:func
+flmatRotXZY33 = 0x00190570; // type:func
 // src: MH1 0x00172670
 flmatRotZXY33 = 0x001908A0; // type:func
 // src: MH1 0x00172810
@@ -397,7 +397,7 @@ flmatMakeLookAt = 0x00190A40; // type:func
 // src: MH1 0x001729E0
 flmatTranspose33 = 0x00190BA0; // type:func
 // src: MH2 0x002EDD70
-Mtx_Mul = 0x00190C50; // type:func
+flmatMul = 0x00190C50; // type:func
 // src: MH1 0x00172AB0
 flmatMul2 = 0x00190CD0; // type:func
 // src: MH1 0x00172B30
@@ -421,7 +421,7 @@ flvecRotX = 0x00191510; // type:func
 // src: MH1 0x00173070
 flvecRotY = 0x00191590; // type:func
 // src: MH2 0x002EE4B0
-Vec_RotateZ = 0x00191610; // type:func
+flvecRotZ = 0x00191610; // type:func
 // src: MH1 0x001730F0
 flvecCalcLength = 0x00191690; // type:func
 // src: MH1 0x00173140
@@ -581,7 +581,7 @@ plmemRegister = 0x001A03C0; // type:func
 // src: MH1 0x0018D9D0
 plmemRegisterAlign = 0x001A03D0; // type:func
 // src: MH2 0x001828C0
-Heap_Alloc = 0x001A0520; // type:func
+plmemRegisterS = 0x001A0520; // type:func
 // src: MH1 0x0018DE50
 plmemTemporaryUse = 0x001A0820; // type:func
 // src: MH1 0x0018DF10
@@ -589,15 +589,15 @@ plmemRetrieve = 0x001A08E0; // type:func
 // src: MH1 0x0018DF50
 plmemRelease = 0x001A0920; // type:func
 // src: MH2 0x00182D70
-Heap_Compact = 0x001A09A0; // type:func
+plmemCompact = 0x001A09A0; // type:func
 // src: MH1 0x0018E1B0
 plmemGetFreeSpace = 0x001A0B60; // type:func
 // src: MH2 0x00182F90
-Heap_NewRecord = 0x001A0BB0; // type:func
+plmemPullHandle = 0x001A0BB0; // type:func
 // src: MH2 0x00183010
-Heap_Link = 0x001A0C20; // type:func
+plmemAppendBlockList = 0x001A0C20; // type:func
 // src: MH2 0x00183140
-Heap_Unlink = 0x001A0D50; // type:func
+plmemDeleteBlockList = 0x001A0D50; // type:func
 // src: MH1 0x0018E430
 flpad_ram_clear = 0x001A0DD0; // type:func
 // src: MH1 0x0018E5E0
@@ -699,7 +699,7 @@ InputTim2AlignRegulation = 0x001A4D70; // type:func
 // src: MH1 0x00193EF0
 plReport = 0x001A4FC0; // type:func
 // src: MH2 0x001833E0
-Heap_Move = 0x001A5060; // type:func
+plMemmove = 0x001A5060; // type:func
 // src: MH1 0x00194890
 plplInit = 0x001A50F0; // type:func
 // src: MH1 0x00194990
@@ -753,11 +753,11 @@ clr_item_work = 0x001B6820; // type:func
 // src: MH1 0x00221B80
 DemoCameraRequest = 0x001B6E80; // type:func
 // src: MH2 0x003DE880
-Card_GetInfo = 0x001BDBB0; // type:func
+mc_check_card = 0x001BDBB0; // type:func
 // src: MH2 0x003DEAC0
-Card_GetDirEntry = 0x001BDDB0; // type:func
+mc_check_file = 0x001BDDB0; // type:func
 // src: MH2 0x003DF2F0
-Card_DeleteDir = 0x001BE430; // type:func
+mc_delete_dir = 0x001BE430; // type:func
 // src: MH1 0x0027FDF0
 McActInit = 0x001BE6C0; // type:func
 // src: MH1 0x00100910
@@ -767,7 +767,7 @@ mc_act_return = 0x001BE770; // type:func
 // src: MH1 0x0027FF40
 mc_act_check = 0x001BE7E0; // type:func
 // src: MH2 0x003E0370
-CardTask_DeleteSaveStep = 0x001BF230; // type:func
+mc_act_delete = 0x001BF230; // type:func
 // src: MH1 0x00280D00
 McActConChk = 0x001BF5C0; // type:func
 // src: MH1 0x00280D30
@@ -922,8 +922,8 @@ CpInetPppGetStatus = 0x001C6220; // type:func
 CpInetNdgSetConfig = 0x001C64C0; // type:func
 // src: MH1 0x00236440
 CpInetNdgStart = 0x001C6500; // type:func
-// src: MH1 0x00236110
-CpInetPppIfUp = 0x001C6570; // type:func
+// src: MH1 CpInetNdgIfUp: same body, and the same place between CpInetNdgPolling and CpInetNdgIfDown
+CpInetNdgIfUp = 0x001C6570; // type:func
 // src: MH1 0x002364E0
 CpInetNdgIfDown = 0x001C65A0; // type:func
 // src: MH1 0x00236520
@@ -1210,6 +1210,12 @@ _decide_dialtype = 0x001CD540; // type:func
 _reset_recognize = 0x001CD550; // type:func
 // src: MH1 0x00238110
 InetConnectAllCore = 0x001CD5D0; // type:func
+// src: MH1 prot_00: the first of the connection handlers (gNetMsgHandlers[0]), as in MH1; it runs the PPP
+// connection (calls CpInetPppStart and CpInetPppIfUp)
+prot_00 = 0x001CD6B0; // type:func
+// src: MH1 prot_01: gNetMsgHandlers[1], as in MH1; it runs the Ethernet connection (calls CpInetNdgStart and
+// CpInetNdgIfUp)
+prot_01 = 0x001CE100; // type:func
 // src: MH1 0x002399A0
 prot_02 = 0x001CED40; // type:func
 // src: MH1 0x00239AB0
@@ -1255,21 +1261,26 @@ Sce_device_list = 0x002187A0;
 // src: MH2 0x004054C0
 gNetMsgHandlers = 0x002187D8;
 // src: MH1
-lit_269_0035BE00 = 0x002238E8;
+gFlDiscDevice = 0x002238E8;
 // src: MH1
-lit_270_0035BE08 = 0x002238F0;
+gFlDiscFileVersion = 0x002238F0;
 // src: MH1
 lit_401_0035BEB0 = 0x00223980;
 // src: MH1
 lit_402_0035BEF0 = 0x002239C0;
+// src: STRING the string reads "This is not BMP image. @plCreateContextFromBMPImage"
+gNotBmpImageMessage = 0x00223B70; // "This is not BMP image. @plCreateContextFromBMPImage"
 // src: MH2 0x00405380
 gModemChatDefault = 0x00234BB0;
 // src: MH2 0x0046A560
-D_0046A560 = 0x00234D10;
+// src: MH1 MH1 symbol lit_295_0036CD70: the same string "Capcom_AVE_TCP_Wrapper", same size, same use
+lit_295_0036CD70 = 0x00234D10;
 // src: MH2 0x0046A580
-D_0046A580 = 0x00234D30;
+// src: MH1 MH1 symbol lit_296_0036CD90: the same string "INET_LANEGG_driver", same size, same use
+lit_296_0036CD90 = 0x00234D30;
 // src: MH2 0x0046A5A0
-D_0046A5A0 = 0x00234D50;
+// src: MH1 MH1 symbol lit_297_0036CDB0: the same string "INET_SMAP_driver", same size, same use
+lit_297_0036CDB0 = 0x00234D50;
 // src: MH1
 lit_317_0036CDD0 = 0x00234D70;
 // src: MH1
@@ -1281,7 +1292,8 @@ lit_347_0036CE08 = 0x00234DA8;
 // src: MH1
 lit_456_0036CE10 = 0x00234DB0;
 // src: MH2 0x0046A860
-D_0046A860 = 0x00234DE0;
+// src: MH1 MH1 symbol lit_365_0036CF10: the same string "%03x NETR:%02d %02d %02d  ERR:%d", same size, same use
+lit_365_0036CF10 = 0x00234DE0;
 // src: MH1
 filter_mode_265 = 0x00239F60;
 // src: MH1
@@ -1317,7 +1329,7 @@ INET_MINIJPS2_LOCATION = 0x0023B9F4;
 // src: MH1
 INET_SMAP_LOCATION = 0x0023B9F8;
 // src: MH2 0x001E8B78
-gModelCount = 0x0023BA28;
+flClayNum = 0x0023BA28;
 // src: MH2 0x00215180
 gPalCount = 0x0023BA64;
 // src: MH1
@@ -1390,6 +1402,8 @@ Inet_rpc_non_blocking_call_enable = 0x00309040;
 Ave_wrap_sif = 0x00309050;
 // src: MH1
 SifRpcWork = 0x00309080;
+SifRpcWork_arg1 = 0x00309084; // SifRpcWork.arg[1], a symbol of its own in the original (Ave_TcpSend)
+SifRpcWork_payload = 0x0030909C; // SifRpcWork.data
 // src: MH1
 Inet_device_change_flag = 0x00309480;
 // src: MH1
@@ -1432,10 +1446,17 @@ app_send_que = 0x00316930;
 tcp_send_buff = 0x00317990;
 // src: MH1
 mcsls_w = 0x003181D0;
+mcsls_byte_send_time = 0x00239C8C; // the float 1/600 that mcsls_init copies into mcsls_w.byteTime
 // src: MH1
 SifRpcWork_buf = 0x00318340;
 // src: MH1
 Search_sif = 0x00318380;
+// src: MH1-SYM 0x004E5130
+aRecvUserBuff = 0x003183B0;
+// src: MH1-SYM 0x004E7130
+aSendBuff = 0x0031A3B0;
+// src: MH1-SYM 0x004E9130
+aRecvBuff = 0x0031C3B0;
 // src: MH1
 cng_net_lib_w = 0x0031E3B0;
 // src: MH1
@@ -4744,13 +4765,13 @@ mpvhook_GetVersionStr = 0x0014FF80; // type:func
 // src: MH1-SYM 0x001C4CB8
 // src: MH1-SYM 0x001C4CE0
 // src: MH1-SYM 0x001C4D08
-M2V_SetErrFunc = 0x001500A8; // type:func
+mpvhook_SetErrFunc = 0x001500A8; // type:func
 // src: MH1-SYM 0x001C4D30
-M2V_GetErrInf = 0x001500D0; // type:func
+mpvhook_GetErrInf = 0x001500D0; // type:func
 // src: MH1-SYM 0x001C4D58
-M2V_DecodeFrm = 0x001500F8; // type:func
+mpvhook_DecodeFrm = 0x001500F8; // type:func
 // src: MH1-SYM 0x001C4D80
-M2V_SkipFrm = 0x00150120; // type:func
+mpvhook_SkipFrm = 0x00150120; // type:func
 // src: MH1-SYM 0x001C4DA8
 M2V_SetUsrSj = 0x00150148; // type:func
 // src: MH1-SYM 0x001C4DD0
@@ -7661,8 +7682,8 @@ sceVibSetActParam = 0x00189388; // type:func
 fmsInitialize = 0x00189480; // type:func
 // src: MH1-SYM 0x0016E150
 flPS2VIF1MakeEndLoadImage = 0x0018C7C0; // type:func
-// src: PAL-SERVER 0x00183FD0 GUESS (confidence: medium)
-file_size_query = 0x0018D530; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flFileLength = 0x0018D530; // type:func
 // src: MH1-SYM 0x0016F680
 flMemcpy = 0x0018D630; // type:func
 // src: MH1-SYM 0x0016F7B0
@@ -7695,13 +7716,13 @@ flSinCos = 0x00191B80; // type:func
 flFloor = 0x00191BC0; // type:func
 // src: MH1-SYM 0x001736B0
 flQuatCnv = 0x00191C20; // type:func
-clone_motion_data = 0x00191ED0; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place in the same order, with the same size
+flCreateMotionSetHandle = 0x00191ED0; // type:func
 // src: MH1-SYM 0x00173B90
 flReleaseInitMotionSetHandle = 0x00191F50; // type:func
 // src: MH1-SYM 0x00173BB0
 flReleaseMotionSetHandle = 0x00191F70; // type:func
-// src: PAL-SERVER 0x00189530 GUESS (confidence: medium)
-record_get_count16 = 0x001929B0; // type:func
+get_skeleton_bone_count = 0x001929B0; // type:func guess
 // src: MH1-SYM 0x00174A00
 flInitPostureHierarchySI = 0x00193110; // type:func
 // src: MH1-SYM 0x00174B40
@@ -7767,7 +7788,7 @@ cb_sifRpc = 0x001A7430; // type:func
 // src: MH1-SYM 0x0022FDD0
 main = 0x001A87F0; // type:func
 // src: PAL-SERVER 0x001A1750 GUESS (confidence: medium)
-asset_load_named_or_indexed = 0x001A9DA0; // type:func
+load_nbd_bundle_by_name = 0x001A9DA0; // type:func guess
 // src: PAL-SERVER 0x001A4CD0 GUESS (confidence: medium)
 rpc_call_sync_2arg = 0x001AB9E0; // type:func
 // src: PAL-SERVER 0x001A5440 GUESS (confidence: medium)
@@ -7881,8 +7902,8 @@ CpInetDnsReleaseTicket = 0x001C5BE0; // type:func
 CpInetPppInitialize = 0x001C5CB0; // type:func
 // src: MH1-SYM 0x00235E40
 CpInetPppStart = 0x001C5F00; // type:func
-// src: PAL-SERVER 0x001EEB00 GUESS (confidence: high)
-snap_state_enter_3_a = 0x001C61D0; // type:func
+// src: MH1 CpInetPppIfUp: same body, and the same place just before CpInetPppIfDown
+CpInetPppIfUp = 0x001C61D0; // type:func
 // src: MH1-SYM 0x00236370
 CpInetPppFinish = 0x001C6430; // type:func
 // src: MH1-SYM 0x002363A0
@@ -8830,7 +8851,7 @@ mpvhook_fn_GetVersionStr = 0x0020FD8C;
 // src: MH1-SYM 0x0030BC80
 m2vapi_Init = 0x0020FD90;
 // src: MH1-SYM 0x0030BC84
-mpvhook_fn_Init = 0x0020FD94;
+m2vapi_Finish = 0x0020FD94;
 // src: MH1-SYM 0x0030BC88
 m2vapi_Create = 0x0020FD98;
 // src: MH1-SYM 0x0030BC8C
@@ -8838,7 +8859,7 @@ m2vapi_Destroy = 0x0020FD9C;
 // src: MH1-SYM 0x0030BC90
 m2vapi_SetCond = 0x0020FDA0;
 // src: MH1-SYM 0x0030BC94
-mpvhook_fn_Destroy = 0x0020FDA4;
+m2vapi_MbCbFn = 0x0020FDA4;
 // src: MH1-SYM 0x0030BC98
 m2vapi_SetErrFunc = 0x0020FDA8;
 // src: MH1-SYM 0x0030BC9C
@@ -10665,7 +10686,8 @@ flSndControll = 0x001AB9C0; // type:func
 // src: MH1 only calls SdrAllStop, as mh1-xbox flsnd00.c flSndAllStop
 flSndAllStop = 0x001AC210; // type:func
 // the power-off callback, inside the thread's code before splat split it
-power_off_callback = 0x001BB6E0; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place in the same order, with the same size
+PowerOffHandler = 0x001BB6E0; // type:func
 // src: DW4
 cvFsGetFileSize_1_illegal_file_name = 0x0021D770;
 // src: DW4
@@ -10863,17 +10885,17 @@ empty_original_split_plane_auxiliary_output_hook_candidate = 0x00148FC8; // type
 // src: COMMUNITY unverified community label (confirmed)
 empty_original_second_partition_conversion_hook_candidate = 0x00148FF0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-initialize_installed_M2V_backend_pool_or_zero_candidate = 0x0014FFB0; // type:func
+mpvhook_Init = 0x0014FFB0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-invoke_installed_M2V_shutdown_noop_or_zero_candidate = 0x0014FFD8; // type:func
+mpvhook_Finish = 0x0014FFD8; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-create_installed_M2V_pooled_handle_or_zero_candidate = 0x00150000; // type:func
+mpvhook_Create = 0x00150000; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-release_installed_M2V_handle_or_zero_candidate = 0x00150030; // type:func
+mpvhook_Destroy = 0x00150030; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-invoke_installed_M2V_default_noop_hook_or_zero_candidate = 0x00150058; // type:func
+mpvhook_MbCbFn = 0x00150058; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-set_installed_M2V_hook_slot_or_zero_candidate = 0x00150080; // type:func
+mpvhook_SetCond = 0x00150080; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 copy_M2V_public_metadata_record_after_handle_validation_candidate = 0x001504F8; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -11008,58 +11030,57 @@ wait_libmc2_shared_work_dispatch_semaphore = 0x00188388; // type:func
 signal_shared_libmc2_work_dispatch_semaphore_candidate = 0x001883A8; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 wait_libmc2_shared_work_dispatch_semaphore_second_entry = 0x001883C8; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Mem_move = 0x00189598; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Mem_move16 = 0x001895B8; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Mem_move16_8A = 0x001895F0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Mem_move16_16A = 0x00189618; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Mem_move32 = 0x00189638; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Mem_move32_8A = 0x00189690; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Mem_move32_16A = 0x001896C8; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Mem_move64 = 0x001896F0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Clear_Mem = 0x00189728; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Clear_Mem16_16A = 0x00189740; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Fill_Mem = 0x00189758; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2_Fill_Mem16_16A = 0x00189770; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flCreateClayHandle = 0x00189790; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2ClayRetouchMaterialTag = 0x0018BAE0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2ClayRetouchMaterialTag_sub = 0x0018BB50; // type:func
+set_clay_texture = 0x0018C030; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-copy_positive_count_of_words_forward = 0x00189598; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-copy_positive_count_of_16_byte_blocks_using_four_word_loads = 0x001895B8; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-copy_positive_count_of_16_byte_blocks_using_two_doubleword_loads = 0x001895F0; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-copy_quadwords_forward_nonzero_count = 0x00189618; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-copy_positive_count_of_32_byte_blocks_using_eight_word_loads = 0x00189638; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-copy_positive_count_of_32_byte_blocks_using_four_doubleword_loads = 0x00189690; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-copy_positive_count_of_two_quadword_blocks_forward = 0x001896C8; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-copy_positive_count_of_aligned_64byte_blocks = 0x001896F0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-zero_positive_count_of_words_forward = 0x00189728; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-zero_positive_count_of_aligned_quadwords = 0x00189740; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-fill_positive_count_of_words_with_supplied_low32_value = 0x00189758; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-fill_positive_count_of_quadwords_with_supplied_full_gpr_pattern = 0x00189770; // type:func
-// src: COMMUNITY unverified community label (probable)
-alloc_clay_render_resource = 0x00189790; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-refresh_render_resource_dma = 0x0018BAE0; // type:func guess
-// src: COMMUNITY unverified community label (verified)
-repatch_resource_dma_chain = 0x0018BB50; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-set_render_resource_binding = 0x0018C030; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-empty_hook_before_module_load = 0x0018D1E0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-load_iop_module_with_retry = 0x0018D1F0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-read_disc_file_bytes_uppercase_path = 0x0018D2A0; // type:func guess
+empty_hook_before_file_open = 0x0018D1E0; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2IopModuleLoad = 0x0018D1F0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flFileRead = 0x0018D2A0; // type:func
 // src: COMMUNITY unverified community label (probable)
 create_texture_from_bm_24bit = 0x0018DCB0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 scale_all_matrix_components_in_place = 0x0018F930; // type:func
 // src: COMMUNITY unverified community label (probable)
-compose_basis_diagonal_scale_from_vector = 0x0018F9F0; // type:func guess
+flmatScaleVector33 = 0x0018F9F0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 add_matrix_translation_xyz = 0x0018FA40; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-build_matrix_basis_xzy_rotation_candidate = 0x0018FE70; // type:func
+flmatSetXZY33 = 0x0018FE70; // type:func
 // src: COMMUNITY unverified community label (probable)
-build_matrix_basis_yxz_rotation_candidate = 0x00190040; // type:func
+flmatSetYXZ33 = 0x00190040; // type:func
 // src: COMMUNITY unverified community label (probable)
-compose_matrix_basis_zyx_rotation_candidate = 0x00190700; // type:func
+flmatRotZYX33 = 0x00190700; // type:func
 // src: COMMUNITY unverified community label (probable)
 invert_rigid_transform = 0x00190BF0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11071,21 +11092,21 @@ build_orthonormal_basis_from_yz_inputs_candidate = 0x00191110; // type:func
 // src: COMMUNITY unverified community label (probable)
 build_orthonormal_basis_from_zy_inputs_candidate = 0x001911F0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
-turn65536_units_to_radians_single_wrap = 0x00191950; // type:func
+flConvertStoR = 0x00191950; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 copy_scratchpad_matrix_slot = 0x001919D0; // type:func
 // src: COMMUNITY unverified community label (probable)
-atan2_float_tail_adapter = 0x00191B50; // type:func guess
+flArcTan2 = 0x00191B50; // type:func
 // src: COMMUNITY unverified community label (probable)
-cosine_vu0_tail_adapter = 0x00191B70; // type:func guess
+flCos = 0x00191B70; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
-fractional_part = 0x00191BD0; // type:func guess
+flFraction = 0x00191BD0; // type:func
 // src: COMMUNITY unverified community label (probable)
-quaternion_xyzw_multiply = 0x00191D30; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-build_node_matrix_palette = 0x00192210; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-gather_palette_matrices = 0x00192350; // type:func guess
+flQuatMul = 0x00191D30; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flSetSkinTrans = 0x00192210; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flSetMatrixList = 0x00192350; // type:func
 // src: COMMUNITY unverified community label (verified)
 bind_motion_offsets_to_nodes = 0x001923D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -11098,12 +11119,11 @@ find_and_clear_animation_track_links = 0x00192500; // type:func
 clear_anim_links_in_subtree = 0x00192540; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 sample_whole_node_tree_tail_adapter = 0x00192BC0; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-rebuild_node_matrices_unit_scale = 0x00192BE0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-rebuild_node_matrices_scale_comp = 0x00192C00; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-resolve_node_child_sibling_links = 0x00193070; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flCalcTransSI = 0x00192BE0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flCalcTransSISub = 0x00192C00; // type:func
+link_bone_list = 0x00193070; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 test_offset_xy_in_gs_range = 0x00193860; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11130,20 +11150,17 @@ project_textured_triangle_packet = 0x001952C0; // type:func guess
 convert_color_to_half_intensity = 0x001982C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 store_two_gs_words = 0x001983C0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-multiply_matrix4_to_output = 0x00198AE0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-copy_first_light_clamped = 0x00199380; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-copy_scratchpad_render_vectors = 0x00199430; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-copy_masked_scratchpad_matrices = 0x00199460; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-build_c0_matrix_param_chain = 0x001994B0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-build_160_light_param_chain = 0x001995D0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-build_f0_matrix_param_chain = 0x001997A0; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+flPS2matMul = 0x00198AE0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+PS2SHADER_ADD_LIGHTCOL1 = 0x00199380; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+PS2SHADER_ADD_UVSCROLL = 0x00199430; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+PS2SHADER_FLMATRIX_COPY = 0x00199460; // type:func
+Vu1Pkt_Plain = 0x001994B0; // type:func guess
+Vu1Pkt_Dir3Scroll = 0x001995D0; // type:func guess
+Vu1Pkt_Scroll = 0x001997A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 release_palette_index = 0x0019CCB0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11161,9 +11178,9 @@ tick_24_saturating_raw_button_hold_bytes = 0x001A1220; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 test_port_status_and_device_id = 0x001A12B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-decode_bm_magic_24bit_image_descriptor_candidate = 0x001A41A0; // type:func
+read_bmp_header = 0x001A41A0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-rebuild_orthonormal_basis = 0x001A4570; // type:func guess
+plmatMakeLookDir = 0x001A4570; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 validate_single_picture_tim2_header = 0x001A4CD0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11172,8 +11189,8 @@ walk_tim2_picture_records = 0x001A4DE0; // type:func guess
 locate_tim2_first_mip_payload = 0x001A4E60; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 locate_tim2_first_palette = 0x001A4F40; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-fill_signed_count_bytes_with_low_byte = 0x001A5030; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+plMemset = 0x001A5030; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 convert_raw_stick_axis_deadzone = 0x001A5550; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -11203,13 +11220,13 @@ find_audio_archive_member = 0x001A8EF0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 find_movie_archive_member = 0x001A8FD0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-load_default_data_archive = 0x001A90B0; // type:func guess
+load_room_part_partition = 0x001A90B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 find_archive_member_index_by_name = 0x001A90C0; // type:func
 // src: COMMUNITY unverified community label (probable)
-load_current_scenario_member_by_name = 0x001A96E0; // type:func
+read_room_file = 0x001A96E0; // type:func
 // src: COMMUNITY unverified community label (probable)
-load_current_scenario_member_by_index = 0x001A9730; // type:func
+read_room_file_by_number = 0x001A9730; // type:func
 // src: COMMUNITY unverified community label (probable)
 read_default_archive_member = 0x001A9780; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11251,7 +11268,7 @@ emit_textured_triangle_three_uv = 0x001AB4F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 read_vblank_counter = 0x001AB8E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-init_dvd_fs_movie_error_callback = 0x001AB900; // type:func guess
+set_up_files_and_sound = 0x001AB900; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 init_sdr_audio_control = 0x001AB980; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11805,71 +11822,70 @@ forward_frontend_transition_task = 0x001BAE10; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 begin_transition_completion_service_pair = 0x001BAE20; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-init_hdd_install_context = 0x001BBB60; // type:func guess
+init_hdd_install_job = 0x001BBB60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-service_hdd_install_phase = 0x001BBCC0; // type:func guess
+run_hdd_install_step = 0x001BBCC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 latch_hdd_install_error = 0x001BBD30; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-advance_hdd_install_after_probe = 0x001BBD60; // type:func guess
+install_delete_old_partition = 0x001BBD60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 format_and_mount_hdd_partition = 0x001BC130; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-create_install_dir_and_descriptors = 0x001BC1E0; // type:func guess
+install_write_resource_files = 0x001BC1E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 copy_disc_files_to_hdd = 0x001BC2F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 complete_hdd_install = 0x001BC510; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-abort_hdd_install_and_reprobe = 0x001BC530; // type:func guess
+abort_hdd_install = 0x001BC530; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-clear_hdd_install_state = 0x001BC5A0; // type:func guess
+delete_hdd_partition = 0x001BC5A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-probe_hdd_partition_path = 0x001BC6F0; // type:func guess
+delete_game_partition = 0x001BC6F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 mount_hdd_partition_pfs0 = 0x001BC720; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 unmount_pfs0 = 0x001BC770; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-format_disc_resource_path = 0x001BC780; // type:func guess
+build_disc_path = 0x001BC780; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-format_pfs_zero_resource_path = 0x001BC7C0; // type:func
+build_hdd_file_path = 0x001BC7C0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-format_hdd_partition_path = 0x001BC7D0; // type:func guess
+build_partition_name = 0x001BC7D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 begin_resource_root_switch = 0x001BC8C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 service_resource_root_switch = 0x001BC8F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 merge_sound_bank_metadata = 0x001BCA40; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-init_card_work_context = 0x001BD8F0; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+MemcardInit = 0x001BD8F0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 pack_card_timestamp = 0x001BD9D0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-create_card_profile_dir = 0x001BDF60; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-create_card_profile_file = 0x001BE0B0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-write_card_profile_file = 0x001BE160; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-delete_card_profile_path_and_poll = 0x001BE220; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-queue_card_command_3 = 0x001BE2D0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-queue_card_command_4 = 0x001BE380; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-service_profile_read = 0x001BE8D0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-service_profile_save = 0x001BEDD0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-service_card_command_3_task = 0x001BF150; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-service_card_command_4_task = 0x001BF1C0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-service_profile_dir_removal = 0x001BF3A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-service_card_dir_listing = 0x001BF480; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_mkdir = 0x001BDF60; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_create_file = 0x001BE0B0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_write_file = 0x001BE160; // type:func
+mc_delete_file = 0x001BE220; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_format = 0x001BE2D0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_unformat = 0x001BE380; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_act_load = 0x001BE8D0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_act_save = 0x001BEDD0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_act_format = 0x001BF150; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_act_unformat = 0x001BF1C0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_act_remove = 0x001BF3A0; // type:func
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
+mc_act_list = 0x001BF480; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 compute_card_clusters_needed = 0x001BF610; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11925,17 +11941,17 @@ copy_three_digit_glyphs = 0x001C0720; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 draw_message_line_list = 0x001C07C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-capture_snapshot_tail_sections = 0x001C35D0; // type:func guess
+write_update_patch_to_save = 0x001C35D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-capture_and_encode_save_container = 0x001C3630; // type:func guess
+build_save_image = 0x001C3630; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-restore_snapshot_settings = 0x001C36A0; // type:func guess
+read_options_from_save = 0x001C36A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-restore_live_snapshot_section = 0x001C3700; // type:func guess
+read_game_records_from_save = 0x001C3700; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-encode_save_payload = 0x001C38E0; // type:func guess
+scramble_save_image = 0x001C38E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-decode_profile_container = 0x001C39A0; // type:func guess
+unscramble_save_image = 0x001C39A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 load_network_card_icon_asset = 0x001C3A60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11943,15 +11959,16 @@ read_card_icon_asset = 0x001C3B00; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 request_card_confirm_sound = 0x001C3BB0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-compare_channel_desc_bytes = 0x001C7A10; // type:func guess
+AQListHasRoom = 0x001C7A10; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-find_free_net_channel_slot = 0x001C7A50; // type:func guess
+AQGetFreeNode = 0x001C7A50; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
-copy_packet_into_fixed_slot_send_queue = 0x001C7FB0; // type:func
+CngNetAQDataPut = 0x001C7FB0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
-clear_network_service_request_byte = 0x001C8840; // type:func
+// src: MH1 mcsls_run_game_move: same body (clears the session's hold-start byte) and the same place
+mcsls_run_game_move = 0x001C8840; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-net_supervisor_ready_stub_001CCE30 = 0x001CCE30; // type:func guess
+InetConnectStart = 0x001CCE30; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 build_movie_ipu_ref_dma_chain = 0x001CFA00; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11959,7 +11976,7 @@ start_movie_ipu_input_chain = 0x001CFAA0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 start_movie_ipu_output_dma = 0x001CFAC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-peek_effect_movie_control_byte_then_consume_eight_ipu_bits = 0x001CFAF0; // type:func
+peek_movie_ipu_byte = 0x001CFAF0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 copy_effect_movie_output_to_texture_then_toggle_descriptor_flag = 0x001CFB60; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -12107,7 +12124,7 @@ expand_glyph_2bit_to_4bit = 0x001B4A60; // type:func guess
 expand_glyph_pictures = 0x001B4600; // type:func guess
 run_system_frame_step = 0x001B9070; // type:func guess
 printf_at_in_color = 0x001B26D0; // type:func guess
-load_scenario_file_list = 0x001A8140; // type:func guess
+load_numbered_file_list = 0x001A8140; // type:func guess
 reset_host_file_system = 0x001A7F90; // type:func guess
 take_stack_block_190 = 0x001B0330; // type:func guess
 return_stack_block_190 = 0x001B03B0; // type:func guess
@@ -12117,25 +12134,27 @@ check_game_file_sizes = 0x001BB6F0; // type:func guess
 count_hdd_partitions_by_size = 0x001BB800; // type:func guess
 install_load_two_disc_files = 0x001BBE80; // type:func guess
 install_create_game_partition = 0x001BBFC0; // type:func guess
-clear_hdd_caches_for_modes_0_1 = 0x001C3860; // type:func guess
+clear_suspended_game_from_menus = 0x001C3860; // type:func guess
 fill_save_header = 0x001C34C0; // type:func guess
 save_screen_check_memory_card = 0x001C0FD0; // type:func guess
-list_memory_card_directory = 0x001BE600; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place in the same order, with the same size
+mc_get_dir = 0x001BE600; // type:func
 save_screen_loading = 0x001C1400; // type:func guess
 save_screen_load_and_rewrite = 0x001C1840; // type:func guess
 save_screen_load_from_select = 0x001C1BF0; // type:func guess
 save_screen_saving = 0x001C1F00; // type:func guess
 save_screen_confirmed_save = 0x001C25F0; // type:func guess
 save_screen_automatic_save = 0x001C2BC0; // type:func guess
-save_screen_ask_retry = 0x001C2EE0; // type:func guess
-save_screen_ask_retry_message_38 = 0x001C3020; // type:func guess
+save_screen_ask_quit_unsaved = 0x001C2EE0; // type:func guess
+save_screen_ask_quit_unloaded = 0x001C3020; // type:func guess
 decide_button_pressed = 0x001C1EB0; // type:func guess
 draw_yes_no_choice = 0x001C33F0; // type:func guess
-read_hdd_caches_from_save = 0x001C3720; // type:func guess
-write_hdd_caches_to_save = 0x001C3550; // type:func guess
+read_suspended_game_from_save = 0x001C3720; // type:func guess
+write_suspended_game_to_save = 0x001C3550; // type:func guess
 load_and_start_iop_module = 0x001BB500; // type:func guess
 set_up_hdd_driver_stack = 0x001BB420; // type:func guess
-start_power_off_thread = 0x001BB570; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place in the same order, with the same size
+ps2HddPowerOffSet = 0x001BB570; // type:func
 decode_movie_next_picture = 0x001CF890; // type:func guess
 is_overlay_loaded = 0x001A8AD0; // type:func guess
 read_whole_file = 0x001A9270; // type:func guess
@@ -12153,16 +12172,18 @@ load_front_end_sound_bank = 0x001D6D10; // type:func guess
 clamp_saved_options = 0x001AE0A0; // type:func guess
 reset_saved_settings = 0x001ADFC0; // type:func guess
 set_up_file_systems = 0x001A7DF0; // type:func guess
-load_host_file_list = 0x001A80C0; // type:func guess
-load_dvd_file_list = 0x001A8100; // type:func guess
-load_audio_partitions = 0x001A8BD0; // type:func guess
-build_lit_packet_header = 0x0019B550; // type:func guess
-build_lit_packet_header_no_fog = 0x0019B760; // type:func guess
-build_skinned_lit_packet_header = 0x0019B290; // type:func guess
-build_unlit_packet_header = 0x0019BDE0; // type:func guess
-free_packet_group = 0x0018BF70; // type:func guess
-build_skeleton_bones = 0x00192F30; // type:func guess
-build_bone_run = 0x00192D30; // type:func guess
+unload_host_file_list = 0x001A80C0; // type:func guess
+unload_dvd_file_list = 0x001A8100; // type:func guess
+load_netbio_partitions = 0x001A8BD0; // type:func guess
+Vu1Pkt_PointFadeFogScrollView = 0x0019B550; // type:func guess
+Vu1Pkt_PointFadeScrollView = 0x0019B760; // type:func guess
+Vu1Pkt_LitFadeFogScrollBones = 0x0019B290; // type:func guess
+Vu1Pkt_FadeScrollView = 0x0019BDE0; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place in the same order, with the same size
+flReleaseClayHandle = 0x0018BF70; // type:func
+build_bone_list = 0x00192F30; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place in the same order, with the same size
+flGetHierarchy3 = 0x00192D30; // type:func
 mcsls_r0_pingpong = 0x001C8D60; // type:func
 mcsls_send_size_get = 0x001CA540; // type:func
 mcsls_app_que_send = 0x001C9320; // type:func
@@ -12211,32 +12232,346 @@ add_text_without_shadow = 0x001B47A0; // type:func guess
 adx_error_callback = 0x001AB8F0; // type:func guess
 apply_saved_options = 0x001B9410; // type:func guess
 clear_enemy_sound_state = 0x001B6A40; // type:func guess
-draw_packet_group = 0x0018BC50; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place in the same order, with the same size
+flExecuteClay = 0x0018BC50; // type:func
 get_frame_seconds = 0x001A8570; // type:func guess
 glyph_in_draw_list = 0x001B5440; // type:func guess
-init_network_device_module = 0x001CCB50; // type:func guess
+// src: MH1 0x0022E1B0
+CngNetPS2ModuleBootInitialize = 0x001CCB50; // type:func
 load_demo_common_texture = 0x001D5170; // type:func guess
 load_enemy_model_and_textures = 0x001D2260; // type:func guess
 load_enemy_sounds_step = 0x001B6A50; // type:func guess
 load_font_and_start_text_list = 0x001B39B0; // type:func guess
 load_model_by_file_name = 0x001D1310; // type:func guess
-load_overlay_4_and_record = 0x001A8B40; // type:func guess
+load_netdnas_overlay = 0x001A8B40; // type:func guess
 load_overlay_5_and_record = 0x001A8B70; // type:func guess
 load_room_geometry_files = 0x001D5110; // type:func guess
 load_texture_list_file = 0x001D1010; // type:func guess
-mcsls_run_frame = 0x001C8A60; // type:func guess
-mcsls_session_init = 0x001C8850; // type:func guess
+// src: MHG Capcom symbol mcsls_move (mh1-xbox MHG symbol list); body ported from it
+mcsls_move = 0x001C8A60; // type:func
+// src: MHG Capcom symbol mcsls_init (mh1-xbox MHG symbol list); body ported from it
+mcsls_init = 0x001C8850; // type:func
 pick_hdd_install_layout = 0x001BBDC0; // type:func guess
 poll_cd_clock = 0x001B9720; // type:func guess
-power_off_thread_body = 0x001BB610; // type:func guess
+// src: MH1-SYM the Monster Hunter symbol list has this name at the same place in the same order, with the same size
+PowerOffThread = 0x001BB610; // type:func
 read_pad_port0 = 0x001A5420; // type:func guess
 release_vram_block = 0x0019C020; // type:func guess
-resolve_host_name_step = 0x001CD0D0; // type:func guess
-restore_save_from_hdd_work = 0x001C37F0; // type:func guess
+// src: MH1 0x00237BA0
+InetDnsGetIPAddress = 0x001CD0D0; // type:func
+unscramble_and_read_save_image = 0x001C37F0; // type:func guess
 run_hdd_check_screen = 0x001BB210; // type:func guess
-send_queued_app_data_on_timer = 0x001C9150; // type:func guess
+// src: MH1 MH1 symbol mcsls_r0_game_move, exact code match (mcsls_r02.c)
+mcsls_r0_game_move = 0x001C9150; // type:func
 service_after_frame = 0x001B91A0; // type:func guess
 service_online_file_load = 0x001AEF20; // type:func guess
 set_clear_color = 0x00196C00; // type:func guess
 set_object_pad = 0x001AFB90; // type:func guess
 start_front_end_transition = 0x001BACB0; // type:func guess
+_sceMcFatFormat = 0x001832D8; // type:func
+_sceMcFatCreateFile = 0x00184CC8; // type:func
+_sceMcFatWriteFile = 0x00185490; // type:func
+// src: MH1 MH1 symbol CngNetTimeGet, exact code match (cnmsg01.c)
+CngNetTimeGet = 0x001CC130; // type:func
+// src: BEHAVIOUR MH1 CCnNetMsg_CnShareMSGDAT: memcpy of 0x14, called by CCnNetMsg_Construct as here
+CCnNetMsg_CnShareMSGDAT = 0x001CAB60; // type:func
+// src: BEHAVIOUR MH1 CCnNetMsg_Construct: only calls CCnNetMsg_CnShareMSGDAT, as here
+CCnNetMsg_Construct = 0x001CAB50; // type:func
+// src: BEHAVIOUR MH1 mcsls_get_error_code returns crit + 0x64 or code; MH1 adds one test
+mcsls_get_error_code = 0x001CAAE0; // type:func
+// src: MH1 MH1 symbol CnInetNetworkAveTcpEnvSet, exact code match (cng01.c)
+CnInetNetworkAveTcpEnvSet = 0x001CCA10; // type:func
+// src: MH1 MH1 symbol ave_env (size 0x10), used by CnInetNetworkAveTcpEnvSet/Poll as in MH1
+ave_env = 0x0031E7E0;
+// src: MH1 MH1 symbol; CngNetTimeGet's first-call flag
+m_bTimerInitialized = 0x0023BBF8;
+// src: MH1 MH1 symbol; CngNetTimeGet's last timer count
+old_time = 0x0023BBFC;
+// src: MH1 MH1 symbol; CngNetTimeGet's seconds total
+total_time = 0x0023BC00;
+// src: MH1 MH1 symbol send_health_ans; the mcsls files already call it that through a define
+send_health_ans = 0x0023BBE4;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+tcp_recv_buff = 0x003181B0;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+_tcp_recv_buff = 0x003179B0;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+_tcp_send_buff = 0x00317190;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+udp_send_buff = 0x00317170;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+_udp_send_buff = 0x00316D70;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+rudp_send_buff = 0x00316D50;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+_rudp_send_buff = 0x00316950;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+_app_send_que = 0x00316130;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+_app_recv_que = 0x00312110;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+mcs_recv_que = 0x003120B0;
+// src: MH1 MH1 symbol; mcsls_init clears the same buffers in the same order and sizes, and the layout matches MH1's
+_mcs_recv_que = 0x0030E0B0;
+// src: MH1 MH1 symbol; mcsls_move calls _jump_tbl[mcsls_w.state] as here
+_jump_tbl = 0x002186A0;
+// src: TWIN File 2 twin: mcsls_move calls it at the same point
+mcsls_recv = 0x001C9D60; // type:func
+flLIGHT = 0x00276660;
+flPS2VIEWPROJ = 0x002771A0;
+flPS2FadeColor = 0x002772A0;
+flPS2Ambient = 0x002772B0;
+flFogEnd = 0x0023BA84;
+flFogStart = 0x0023BA88;
+flSystemRenderState = 0x0023BA90;
+flTextureStage = 0x0023BA50;
+gClays = 0x0023BA2C;
+gVu1ProgLayouts = 0x002122E0;
+gVu1GifInfos = 0x00212340;
+gMeshSizeMismatchMsg = 0x00223800;
+gVu1ProgInfo00 = 0x00212760;
+gVu1ProgInfo01 = 0x00212790;
+gVu1ProgInfo02 = 0x002127D0;
+gVu1ProgInfo03 = 0x00212800;
+gVu1ProgInfo04 = 0x00212830;
+gVu1ProgInfo05 = 0x00212860;
+gVu1ProgInfo06 = 0x00212890;
+gVu1ProgInfo07 = 0x002128C0;
+gVu1ProgInfo08 = 0x002128F0;
+gVu1ProgInfo09 = 0x00212920;
+gVu1ProgInfo0A = 0x00212950;
+gVu1ProgInfo0B = 0x00212980;
+gVu1ProgInfo0C = 0x002129C0;
+gVu1ProgInfo0D = 0x002129F0;
+gVu1ProgInfo0E = 0x00212A20;
+gVu1ProgInfo0F = 0x00212A50;
+gVu1ProgInfo10 = 0x00212A90;
+gVu1ProgInfo11 = 0x00212AD0;
+gVu1ProgInfo12 = 0x00212B00;
+gVu1ProgInfo13 = 0x00212B40;
+gVu1ProgInfo14 = 0x00212B70;
+gVu1ProgInfo15 = 0x00212BB0;
+gVu1ProgInfo16 = 0x00212BE0;
+gVu1ProgInfo17 = 0x00212C20;
+gVu1ProgInfo18 = 0x00212C50;
+gVu1ProgInfo19 = 0x00212C80;
+gVu1ProgInfo1A = 0x00212CB0;
+gMotionBase = 0x0023BA14;
+gFixedAngleToRadian = 0x00239D34;
+gNetbio00Names = 0x00214760;
+gNetbio01Names = 0x002147A0;
+gNetbio02Names = 0x002147D0;
+gRoomPartNames = 0x002147F0;
+gHddLayoutPartitions = 0x002173B0;
+gHddLayoutExtents = 0x002173E0;
+gHddResFileNames = 0x00217408;
+gIconLightDirs = 0x002175A0;
+gIconLightColours = 0x002175D0;
+gIconAmbient = 0x00217600;
+gIconBgColours2 = 0x00217610;
+gIconLightDirs2 = 0x00217650;
+gIconLightColours2 = 0x00217680;
+gIconAmbient2 = 0x002176B0;
+gCardMessages = 0x00217E40;
+gHddStatusMessages = 0x00218050;
+gHddInstallMessages = 0x002180B0;
+gTagColours = 0x00218480;
+gFullWidthDigits = 0x00217E20;
+gCantLoadModuleMsg = 0x002238D0;
+gSetupHostMsg = 0x002241D0;
+gSetupDvdMsg = 0x00224200;
+gHostPrefix = 0x002241F0;
+gEmptyText = 0x00224218;
+gHddFileListPath = 0x00224220;
+gFileListName = 0x00224238;
+gRoomFileListPathFmt = 0x00224248;
+gRoomFileListNameFmt = 0x00224258;
+gDiscPrefix = 0x00224268;
+gDiscFileVersion = 0x00224270;
+gNetbio00PathFmt = 0x00224520;
+gNetbio01PathFmt = 0x00224530;
+gNetbio02PathFmt = 0x00224540;
+gRomdataAfsName = 0x0022ECD0;
+gRfffAfsPath = 0x0022ECE0;
+gRoomAfsPathFmt = 0x0022ECF0;
+gScenarioFolder = 0x0022ED08;
+gRfffHeaderName = 0x0022ED18;
+gRoomHeaderNameFmt = 0x0022ED28;
+gRoomNbdNameFmt = 0x0022ED40;
+gPlayerHpNbdFmt = 0x0022ED60;
+gCommonFolder = 0x0022ED70;
+gNpcNbdFmt = 0x0022ED80;
+gNpcNbdShortFmt = 0x0022ED90;
+gPlayerNbdFmt = 0x0022EDA0;
+gPlayerExtraNbdFmt = 0x0022EDC0;
+gNbdExtension = 0x0022EDD8;
+gNbdNameFmt = 0x0022EDE0;
+gNbdPathFmt = 0x0022EDE8;
+gAdxsndAfsName = 0x002319C0;
+gDev9Name = 0x002320F0;
+gDev9IrxPath = 0x00232100;
+gAtadIrxPath = 0x00232120;
+gHddIrxPath = 0x00232140;
+gPfsIrxPath = 0x00232160;
+gHddDevice = 0x00232180;
+gPfsDevice = 0x00232188;
+gDev9xDevice = 0x00232190;
+gDiscDevice = 0x00232198;
+gGigabytesFmt = 0x002321A0;
+gMegabytesFmt = 0x002321A8;
+gGamePartitionName = 0x002321B0;
+gPartitionArgsFmt = 0x002321C8;
+gResFolderPath = 0x002321D8;
+gHostPrefix2 = 0x002321E8;
+gHostPfsPrefix = 0x002321F8;
+gPfsMountPoint = 0x00232208;
+gDiscPathFmt = 0x00232210;
+gPfsPathFmt = 0x00232220;
+gHddPathFmt = 0x00232228;
+gCardDirPatternFmt = 0x00232368;
+gCardPathFmt = 0x00232370;
+gTwoTextsFmt = 0x002323A0;
+gTagSaveSize = 0x00234A88;
+gNumberFmt = 0x00234A98;
+gTagRetry = 0x00234AA8;
+gTagColour2 = 0x00234A90;
+gTagColour7 = 0x00234AA0;
+gSaveIconPackName = 0x00234B68;
+gPatchKey = 0x00239B98;
+gBackslash = 0x00231AE0;
+gFileListBufs = 0x00239F20;
+gFileListBufSizes = 0x00239F28;
+gSoundArchiveNames = 0x00239F40;
+gSoundArchiveCounts = 0x00239F48;
+gHddrcName = 0x00239FD8;
+gGcresName = 0x00239FDC;
+gPowerOffSema = 0x00239FE4;
+gPowerOffThread = 0x00239FE8;
+gDiscLockOn = 0x0023BAF4;
+gFileSystem = 0x0023BAF8;
+gRoomPartition = 0x0023BAFC;
+gRoomArchive = 0x0023BB00;
+gReadingFile = 0x0023BB04;
+gHddPartitionState = 0x0023BBB4;
+gFilesFromHdd = 0x0023BBB8;
+gHddJob = 0x0023BBBC;
+gHddLargestPartition = 0x0023BBC4;
+gHddLayout = 0x0023BBC8;
+gHddSizesCounted = 0x0023BBCC;
+gPowerOffStatus = 0x0023BBC0;
+gCardSockets = 0x0023BBD8;
+gSaveScreenWork = 0x0023BBE0;
+gFileRoot = 0x00293200;
+gSoundPrefix = 0x00293300;
+gRoomPrefix = 0x00293310;
+gHostListParams = 0x00293320;
+gHostFsParams = 0x00293330;
+gDiscListParams = 0x00293340;
+gDiscFsParams = 0x00293350;
+gLoadedFileList = 0x00293370;
+gFsRoots = 0x00293390;
+gSoundPartitions = 0x002939D0;
+gAdxsndPartition = 0x00294E20;
+gRoomParts = 0x002955D0;
+gNetbio02Partition = 0x00295620;
+gNetbio01Partition = 0x00295760;
+gNetbio00Partition = 0x002958B0;
+gHddPartSizes = 0x00306690;
+gPowerOffStack = 0x003069D0;
+gCardDirEntry = 0x00308BF0;
+gCardInfo = 0x00308C28;
+gCardDirPattern = 0x00308C40;
+gCardSocketBufs = 0x00308C80;
+mc_act_jmp = 0x00217570;
+gHddInstallSteps = 0x00217420;
+gHddInstallFiles = 0x00217390;
+gHddIrxArgs = 0x00217368;
+gPfsIrxArgs = 0x00217380;
+gOverlayPaths = 0x002136C0;
+gOverlayAddrs = 0x002136F0;
+gHighLoaderPath = 0x0023B9D4;
+gPowerOffModes = 0x00239FF0;
+gOverlayLow = 0x00239F30;
+gOverlayHigh = 0x00239F34;
+gOverlayMid = 0x00239F38;
+build_bone_run_maya = 0x00192D20; // type:func guess
+build_bone_list_maya = 0x00192F20; // type:func guess
+Vu1Pkt_Dir3ScrollFog = 0x001998C0; // type:func guess
+Vu1Pkt_Fade = 0x00199AC0; // type:func guess
+Vu1Pkt_FadeScroll = 0x00199C10; // type:func guess
+Vu1Pkt_FadeScrollFog = 0x00199D60; // type:func guess
+Vu1Pkt_FadeScrollFogView = 0x00199EE0; // type:func guess
+Vu1Pkt_FadeView = 0x0019A090; // type:func guess
+Vu1Pkt_LitFog = 0x0019A210; // type:func guess
+Vu1Pkt_LitFogBones = 0x0019A410; // type:func guess
+Vu1Pkt_LitFogView = 0x0019A690; // type:func guess
+Vu1Pkt_LitFogViewBones = 0x0019A8C0; // type:func guess
+Vu1Pkt_LitFadeFog = 0x0019AB70; // type:func guess
+Vu1Pkt_LitFadeFogBones = 0x0019ADA0; // type:func guess
+Vu1Pkt_LitFadeFogScroll = 0x0019B050; // type:func guess
+Vu1Pkt_Dir3ScrollFogBones = 0x0019B950; // type:func guess
+Vu1Pkt_LitFogScrollBones = 0x0019BB50; // type:func guess
+empty_room_archive_hook = 0x001A96D0; // type:func guess
+load_room_nbd_bundle = 0x001A97A0; // type:func guess
+draw_card_message = 0x001C3150; // type:func guess
+reset_save_image = 0x001C3510; // type:func guess
+// src: BEHAVIOUR float read from the ELF: 3.1415927 (pi)
+gPi = 0x00239C94;
+// src: BEHAVIOUR float read from the ELF: -6.2831855 (-2 pi)
+gMinusTwoPi = 0x00239C98;
+// src: BEHAVIOUR float read from the ELF: -3.1415927; flPS2SinCosFast's lower bound
+gSinCosMinusPi = 0x00239C9C;
+// src: BEHAVIOUR float read from the ELF: 3.1415927; flPS2SinCosFast's upper bound (ctrl.c reads it too)
+gSinCosPi = 0x00239CA0;
+// src: BEHAVIOUR floats read from the ELF: 1/pi, pi, 0, 0; flPS2SinCosFast folds the angle with them
+gSinCosFold = 0x002123A0;
+// src: BEHAVIOUR floats read from the ELF: the sine polynomial's coefficients
+gSinCosSeries = 0x002123B0;
+// src: MH1-SYM main seq_no
+seq_no = 0x0023C054;
+// src: MH1 C, same code: pl_infoget_ctr
+pl_infoget_ctr = 0x0023C058;
+// src: MH1 C, same code: encrypt_str
+encrypt_str = 0x0023B810;
+BcRoute_cur = 0x0023C060;
+ParseCk_ret = 0x0023C084;
+ParseReq = 0x0023C088;
+gDrawCallbackSpare = 0x0023C0A0;
+gDrawCallbackCount = 0x0023C0A4;
+gHtmlParseStep = 0x0023C0AC;
+gPersonalDataEdit = 0x0023C09C;
+gBrowserStartSteps = 0x0023B5B0;
+gHtmlLabelInit = 0x0023B600;
+gEntityChars = 0x0023B608;
+gHeadingSizes = 0x0023B610;
+gCountdownDigits = 0x0023B628;
+gStatusBarLabels = 0x0023B5C0;
+gNetErrorDialogTexts = 0x0023B5F0;
+gAccountTexts = 0x008B5BB0;
+gLabelFile = 0x0030664C;
+gDictionaryBuffer = 0x00306630;
+gDefaultLoginId = 0x0035EBD0;
+gDefaultPassword = 0x0035EBDB;
+// src: MH1 MH1 symbol Modem_device_list: the same place before Ether_device_list, same size (0x70), modem entries
+Modem_device_list = 0x002186D0;
+// src: MH1 MH1 symbol Ether_device_list: right after Modem_device_list, same size (0x54), Ethernet entries
+Ether_device_list = 0x00218740;
+read_update_patch_from_save = 0x001C3790; // type:func guess
+gAutosaveOn = 0x00306646;
+gUnsavedChanges = 0x0030665C;
+gCardOpenClock = 0x0023BBD0;
+gStringFmt = 0x00232378;
+gFileSourceWanted = 0x00306678;
+gHddStatus = 0x00239FE0;
+gBackslashText = 0x002321F0;
+gFileSourceSwitch = 0x00306670;
+gLastNetOverlay = 0x0030665A;
+gFilesFromHddOption = 0x00306647;
+draw_text_at_cursor = 0x001B43C0; // type:func guess
+gUpdatePatch = 0x00324580;
+gUpdatePatchWork = 0x0032C580;
+gUpdatePatchInfo = 0x00334580;
+gSuspendedGame = 0x002FAD60;
+gHasSuspendedGame = 0x00306658;
+gLoadedSuspendedGame = 0x002F88D2;
+random_number = 0x001ADEF0; // type:func guess

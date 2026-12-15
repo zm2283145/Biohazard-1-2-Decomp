@@ -1,0 +1,361 @@
+/* BOTH GAMES | game > player > hurt > hurt_2.c */
+/* GAME.BIN: the players' action states that play set motions (at doors, at room objects, with the weapon in hand, when
+   hit), an enemy's motion variants, item slots and two game state steps. */
+
+#include "common.h"
+#include "ver.h"
+#include "object.h"
+#include "item.h"
+#include "talkcond.h"
+#include "game.h"
+#include "effect.h"
+#include "thing.h"
+#include "zone.h"
+#include "options.h"
+#include "gamedecl.h"
+#include "vu0.h"
+#include "task.h"
+extern u8 D_006D5818[];
+extern u8 D_006D6E30[];
+extern u8 D_006D6E40[];
+extern u8 D_006D6E00[];
+extern u8 D_006D6EB0[];
+void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
+s32 Char_TakeMotionChange(DrawObjFull *o);
+void Char_SaveStart(DrawObjFull *o);
+void Char_StartMotionRef(DrawObjFull *o, f32 start, f32 blend, void *ref);
+void activate_actor_animation_track_banks(DrawObjFull *o);
+s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
+void Char_StartMotion(DrawObjFull *o, s16 id, f32 start, f32 blend);
+void or_primary_animation_track_flags_82(DrawObjFull *o);
+s32 is_locally_controlled_actor(DrawObjFull *o);
+void request_class0_actor_sound(DrawObjFull *o, s32 a);
+void clear_active_byte_zero_for_both_actor_animation_track_banks(DrawObjFull *o);
+void request_random_actor_sound_variant(DrawObjFull *o);
+DrawObjFull *Char_Get(u8 type, u8 n);
+s32 func_00346C50(const f32 *a, const f32 *b);
+void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(DrawObjFull *o);
+void Char_DropHeldItems(DrawObjFull *o, s32 a);
+
+/* Sets up an actor whose health is gone, then ticks its animation with its root movement cleared. */
+void enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate(DrawObjFull *o) {
+    o->unk54A |= 0x1F;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        o->unk54F = 0xA0;
+        o->unkBA0 |= VER(0x120, 0x140);
+        o->unkD10[0] = 1;
+        o->unk544 = 0;
+        Char_SaveStart(o);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        if (o->type == 0) {
+            request_room_owner_by_session_mode(o->kind);
+        }
+        if (is_locally_controlled_actor(o) == 1) {
+            D_0048BF60.unkA7 = 1;
+            request_class0_actor_sound(o, 0);
+        }
+        clear_active_byte_zero_for_both_actor_animation_track_banks(o);
+    case 1:
+        tick_actor_animation_tracks_candidate(o, 1.0f);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        break;
+    }
+}
+
+/* Cries out, plays motion D_006D5818 and goes on to step 0x81. */
+void tick_secondary_three_motion_30C(DrawObjFull *o) {
+    o->unk54A |= 0x1F;
+    o->unkBA0 |= 0x800000;
+    o->unkBA4 |= 0x40;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        request_random_actor_sound_variant(o);
+    case 1:
+        o->act[2]++;
+        o->unk54F = 0x27;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+    case 2:
+        o->act[2]++;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 10.0f, D_006D5818);
+        activate_actor_animation_track_banks(o);
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
+            o->act[2]++;
+        }
+        break;
+    case 4:
+        o->act[0] = 1;
+        o->act[1] = 0x81;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        break;
+    }
+}
+
+/* Hit by the character 0x148 and 0x149 name: turns its back to it and plays the reaction of its motion set, then
+   goes on to step 0x4A. Without such a character it stands. */
+void tick_related_actor_148_149_reverse(DrawObjFull *o) {
+    DrawObjFull *p;
+
+    o->unk54A |= 0x1F;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        o->unk54F = 0x90;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        p = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        if (p == NULL) {
+            o->unk54F = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        } else {
+            o->unk92 = (s16)func_00346C50(o->unk38, p->unk38) + 0x8000;
+            Char_StartMotionRef(o, 0.0f, 20.0f, D_006D6E30 + (u8)o->unkB99 * 8);
+            request_random_actor_sound_variant(o);
+            emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(o);
+        }
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+            o->act[2] = 0xFF;
+        }
+        break;
+    case 0xFF:
+        o->unk31[1] = D_00306590.unkC ? 0x1EU : 0x3CU;
+        o->act[0] = 1;
+        o->act[1] = 0x4A;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        or_primary_animation_track_flags_82(o);
+        break;
+    }
+}
+
+/* Killed by the character 0x148 and 0x149 name: turns to face it or its back to it, whichever is nearer, plays that
+   reaction, drops what it holds and dies (action 4 step 4). */
+/* match: the yaw index is computed before the yaw store in the near branch and after it in the far branch, as in the
+   original; the +0x8000 stays a plain add. */
+void tick_related_actor_facing_motion(DrawObjFull *o) {
+    DrawObjFull *p;
+    s16 yaw;
+    s16 idx;
+
+    o->unk54A |= 8;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        o->unk54F = 0x90;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        p = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        if (p == NULL) {
+            o->unk54F = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        } else {
+            yaw = func_00346C50(o->unk38, p->unk38);
+            if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
+                idx = (u8)o->unkB99 * 2;
+                o->unk92 = yaw;
+            } else {
+                idx = (u8)o->unkB99 * 2 + 1;
+                o->unk92 = yaw + 0x8000;
+            }
+            Char_StartMotionRef(o, 0.0f, 10.0f, D_006D6E40 + idx * 8);
+            request_random_actor_sound_variant(o);
+            emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(o);
+        }
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+            o->act[2]++;
+        }
+        break;
+    case 2:
+        o->unkBA0 |= 0x120;
+        o->unk544 = 0;
+        Char_DropHeldItems(o, 0);
+        o->unk54F = 0xA0;
+        o->act[0] = 4;
+        o->act[1] = 4;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        serialize_actor_state_message_candidate(o, 1);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        break;
+    }
+}
+
+/* As tick_related_actor_facing_motion for the character 0x14A and 0x14B name, with other motions, and o stands up
+   again. */
+void tick_related_actor_14A_14B_facing(DrawObjFull *o) {
+    DrawObjFull *p;
+    s16 yaw;
+    s16 idx;
+
+    o->unk54A |= 8;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        o->unk54F = 0x90;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        p = Char_Get(FIELD(o, u8, 0x14A), FIELD(o, u8, 0x14B));
+        if (p == NULL) {
+            o->unk54F = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        } else {
+            yaw = func_00346C50(o->unk38, p->unk38);
+            if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
+                idx = (u8)o->unkB99 * 3 + 1;
+                o->unk92 = yaw;
+            } else {
+                idx = (u8)o->unkB99 * 3 + 2;
+                o->unk92 = yaw + 0x8000;
+            }
+            Char_StartMotionRef(o, 0.0f, 20.0f, D_006D6E00 + idx * 8);
+            request_random_actor_sound_variant(o);
+            emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(o);
+        }
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+            o->act[2]++;
+        }
+        break;
+    case 2:
+        o->unk54F = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    }
+}
+
+/* As tick_related_actor_facing_motion, with the motions of D_006D6EB0. */
+void tick_related_actor_facing_alternate(DrawObjFull *o) {
+    DrawObjFull *p;
+    s16 yaw;
+    s16 idx;
+
+    o->unk54A |= 8;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->act[2] = 0;
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        o->unk54F = 0x90;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        p = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        if (p == NULL) {
+            o->unk54F = 0;
+            o->unk548 &= ~1;
+            o->act[0] = 1;
+            o->act[1] = 0;
+            o->act[2] = 1;
+            o->act[3] = 0;
+            Char_SaveStart(o);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+        } else {
+            yaw = func_00346C50(o->unk38, p->unk38);
+            if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
+                idx = (u8)o->unkB99 * 2;
+                o->unk92 = yaw;
+            } else {
+                idx = (u8)o->unkB99 * 2 + 1;
+                o->unk92 = yaw + 0x8000;
+            }
+            Char_StartMotionRef(o, 0.0f, 10.0f, D_006D6EB0 + idx * 8);
+            request_random_actor_sound_variant(o);
+            emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(o);
+        }
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
+            o->act[2]++;
+        }
+        break;
+    case 2:
+        o->unkBA0 |= 0x120;
+        o->unk544 = 0;
+        Char_DropHeldItems(o, 0);
+        o->unk54F = 0xA0;
+        o->act[0] = 4;
+        o->act[1] = 4;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        serialize_actor_state_message_candidate(o, 1);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        break;
+    }
+}

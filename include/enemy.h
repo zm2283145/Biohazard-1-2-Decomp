@@ -1,8 +1,7 @@
 #ifndef ENEMY_H
 #define ENEMY_H
 
-#include "common.h"
-#include "model.h"
+#include "actor.h"
 
 /* The models, textures and motions loaded for the room's enemies (and NPCs): 16 model slots,
    16 texture slots and 4 motion buffers, shared by every object of a kind and counted. A slot's
@@ -30,14 +29,6 @@ typedef struct {
     u8 unk11;
     u16 id;             /* 0x12 */
 } EnemyTex;             /* 0x14 */
-
-typedef struct {
-    u8 count;           /* 0x0 */
-    u8 per;             /* 0x1 */
-    u8 unk2;
-    u8 unk3;
-    u16 anims[0x640];   /* 0x4 */
-} EnemyMotions;         /* 0xC84 */
 
 typedef struct {
     u8 used;            /* 0x0 */
@@ -86,60 +77,81 @@ typedef struct {
     s32 prevModels[2][32]; /* 0x300 */
 } RoomEnemyKinds;
 
+/* A place an enemy can appear at, and what is remembered about that enemy while it is not in the room. The scenario's
+   256 rows are D_0071A030; an Enemy points back at its row with Enemy.set. Online, every player keeps the same rows. */
 typedef struct {
-    u8 index;           /* 0x00 */
-    u8 obj;             /* 0x01: its thing (0xFF: none) */
+    u8 index;           /* 0x00: its row */
+    u8 obj;             /* 0x01: its enemy now (0xFF: none) */
     u8 type;            /* 0x02: the enemy type */
-    u8 variant;         /* 0x03 */
+    u8 variant;         /* 0x03: which of the type's variants (ThingKind.defs) */
     u8 flag;            /* 0x04: the scene flag it needs */
     u8 unk5;
-    u8 unk6;            /* 0x06 */
-    u8 unk7;            /* 0x07: 0x80 its target is an enemy; & 0xF which */
+    u8 unk6;
+    union { u8 target; u8 unk7; };  /* 0x07: who it goes for: & 0xF the number, 0x80 an NPC */
     s32 rot[2];         /* 0x08 */
     s32 pos[3];         /* 0x10 */
-    s16 hp;             /* 0x1C */
+    s16 hp;             /* 0x1C: -1 dead */
     s16 maxHp;          /* 0x1E */
-    u8 unk20;
+    union { u8 posture; u8 unk20; };  /* 0x20: Enemy.posture */
     s8 unk21;
     u8 room;            /* 0x22 */
-    u8 unk23[3];
+    union {
+        struct {
+            u8 unk23a;
+            u8 place;   /* 0x24: which of the room's places it comes in at */
+            u8 unk25;
+        };
+        u8 unk23[3];
+    };
     u8 always;          /* 0x26: placed whatever the scenario */
     u8 unk27[2];
     u8 unk29;
-    u8 unk2A;
-    u8 unk2B;
+    u8 unk2A;           /* 0x2A: (hidden enemies) the step of action 5 + 1; 0 not hidden. Told to the other players */
+    union { u8 scripted; u8 unk2B; };  /* 0x2B: Enemy.scripted */
     u8 unk2C;
-    u8 unk2D;
-    u8 unk2E;
-    u8 unk2F[10];       /* 0x2F: (unk2F[0] 0xFF: not for types 0xA, 0x13, 0x1D, 0x29) */
+    union { u8 groupNumber; u8 unk2D; };  /* 0x2D: its number among the rows that share flag */
+    union { u8 released; u8 unk2E; };  /* 0x2E: a waiting enemy may start */
+    union { u8 params[10]; u8 unk2F[10]; };  /* 0x2F: Enemy.params */
     u8 unk39;
-    u8 unk3A;
-    u8 unk3B[0x41 - 0x3B];
-    u8 unk41;           /* 0x41: (seconds) */
+    union { s8 routeGroup; u8 unk3A; };  /* 0x3A: Enemy.routeGroup */
+    union {
+        struct {
+            u8 unk3Ba[5];    /* (0x3C and 0x3E: two s16 a message carries) */
+            u8 routeNode; /* 0x40: the route node it was at (0xFF: off its route) */
+        };
+        u8 unk3B[0x41 - 0x3B];
+    };
+    union { u8 startDelay; u8 unk41; };  /* 0x41: seconds it waits once released */
     u8 unk42;           /* 0x42: D_006FB4E0 row */
-    u8 unk43[2];
-    u8 unk45;           /* 0x45 */
-    u8 unk46;
-    u8 unk47;
+    union {
+        struct {
+            u8 unk43a;
+            u8 staysDead; /* 0x44: 1: once dead it stays dead */
+        };
+        u8 unk43[2];
+    };
+    union { u8 dead; u8 unk45; };  /* 0x45: 1 dead, so not placed again (& 0x10 while its timer runs) */
+    u8 unk46;           /* 0x46: Enemy.unk4 */
+    u8 unk47;           /* 0x47: Enemy.unk5 */
     u8 unk48;
     u8 unk49;
-    u8 unk4A;
-    u8 unk4B;
-    u8 unk4C;
-    u8 unk4D;
+    union { u8 sightRangeRow; u8 unk4A; };  /* 0x4A: rows of D_006F6E80 (distances) */
+    u8 unk4B;           /* 0x4B: (the same) Enemy.unkBD0 */
+    union { u8 sightAngleRow; u8 unk4C; };  /* 0x4C: row of D_006F6E40 (angles) */
+    u8 unk4D;           /* 0x4D: row of D_006F6E60 (angles): Enemy.unkC90 */
     u8 unk4E;
     u8 unk4F;
-    u8 unk50;
+    union { u8 waitRow; u8 unk50; };  /* 0x50: Enemy.waitRow */
     u8 unk51;
     u8 unk52;
-    u8 unk53;
-    u8 unk54;
+    union { u8 speedRow; u8 unk53; };  /* 0x53: Enemy.speedRow */
+    union { u8 turnRow; u8 unk54; };  /* 0x54: row of D_006F78E0 and D_006F7960 (Enemy.turnSpeed, turnSpeed2) */
     u8 unk55;
     u8 unk56;
     u8 scale[3];        /* 0x57: % (0: the type's) */
-    u8 unk5A;
+    union { u8 targetChoice; u8 unk5A; };  /* 0x5A: Enemy.targetChoice */
     u8 unk5B[0x60 - 0x5B];
-} EnemySet;
+} EnemySet;             /* 0x60 */
 
 typedef struct {
     u8 unk0[0x2A0];
@@ -173,5 +185,214 @@ extern NpcModel D_0048A010[][4];    /* per scenario */
 
 extern RoomEnemyKinds D_0048A810;
 extern SceneEnemies D_0048AC10;
+
+/* A push on an enemy. */
+#pragma pack(2)
+typedef struct {
+    s16 v;              /* 0x00 */
+    u8 unk2[4];
+    f32 unk6;           /* 0x06 */
+    u8 unkA[7];
+    u8 arg;             /* 0x11 */
+} ThingPush;            /* 0x12 */
+#pragma pack()
+
+/* An enemy in the room, set up from its row of D_0071A030. The pool is D_003FFCA0. From 0xCD8 (0xCF0) on each enemy
+   type uses the bytes its own way, so a member there may mean something else for another type. */
+#define ACTOR Enemy
+/* <old names> */
+/* </old names> */
+typedef struct Enemy {
+#define ACTOR_MODEL Slot1468
+    union {
+        struct {
+#include "actor_fields.h"
+    u8 unk_B1C[VER(0x1, 0x19)];
+    u8 foundIndex;                   /* 0xB1D / 0xB35: a target it was offered this frame: number */
+    u8 grabAnswer;                   /* 0xB1E / 0xB36: (holding a player) how the player's struggle goes */
+    u8 hitWhere;                     /* 0xB1F / 0xB37: 8: where the hit landed (the name is a guess) */
+    u8 unkB20[0x4];
+    void *found;                     /* 0xB24 / 0xB3C: the target it was offered */
+    f32 carryMove[3];                /* 0xB28 / 0xB40: moved by this while moveFlags has 0x20 */
+    u8 unkB34[0x64];
+    u8 set;                          /* 0xB98 / 0xBB0: its row of D_0071A030 */
+    u8 unkB99;                       /* 0xB99 / 0xBB1: second key of its .epp respawn point (params[9] the first) */
+    u8 always;                       /* 0xB9A / 0xBB2: placed whatever the room's owner; from its set */
+    u8 unkB9B;                       /* 0xB9B / 0xBB3 */
+    u8 scripted;                     /* 0xB9C / 0xBB4: 1: it picks no target and tells nobody online */
+    s8 routeGroup;                   /* 0xB9D / 0xBB5: which routes it walks */
+    u8 unkB9E;                       /* 0xB9E / 0xBB6 */
+    s8 unkB9F;                       /* 0xB9F / 0xBB7 */
+    u8 nextStep;                     /* 0xBA0 / 0xBB8: the step its wait leads to */
+    u8 speedRow;                     /* 0xBA1 / 0xBB9: row of its speeds (D_006F4DC0) */
+    u8 unkBA2;
+    /* 0xBA3 / 0xBBB: how it is lined up: 0 on the floor; 1, 2, 3 on walls and ceilings, climbing ... */
+    u8 posture;
+    u8 targetChoice;                 /* 0xBA4 / 0xBBC: 0 players only, 1 players first, 2 NPCs first */
+    u8 noFloor;                      /* 0xBA5 / 0xBBD: do not put it on the floor */
+    s8 unkBA6;                       /* 0xBA6 / 0xBBE */
+    u8 unkBA7;                       /* 0xBA7 / 0xBBF */
+    u8 unkBA8;                       /* 0xBA8 / 0xBC0 */
+    u8 sceneFlag;                    /* 0xBA9 / 0xBC1: the scene flag it raises */
+    u8 unkBAA;                       /* 0xBAA / 0xBC2 */
+    u8 unkBAB;
+    u8 params[10];                   /* 0xBAC / 0xBC4: from its set (unk2F): each type reads its own meaning */
+    u8 unkBB6[4];                    /* 0xBB6 / 0xBCE */
+    u16 def;                         /* 0xBBA / 0xBD2: its D_00357500[kind].defs entry */
+    f32 chaseRange;                  /* 0xBBC / 0xBD4: the distance at which it stops chasing */
+    u8 unkBC0[0xC];
+    f32 sightRange;                  /* 0xBCC / 0xBE4: from its set's unk4A (D_006F6E80) */
+    f32 unkBD0;                      /* 0xBD0 / 0xBE8: a second range (its set's unk4B), passed beside it */
+    f32 targetDist;                  /* 0xBD4 / 0xBEC */
+#ifdef VERSION_F2
+    u8 f2_unkBF0[0x4];
+#endif
+    s16 targetAngle;                 /* 0xBD8 / 0xBF4: its target's direction from its heading */
+    s16 turnSpeed;                   /* 0xBDA / 0xBF6 */
+    s16 turnSpeed2;                  /* 0xBDC / 0xBF8: while running away or on a route */
+    u8 unkBDE[VER(0xA, 0x2)];
+    u8 prevAct[4];                   /* 0xBE8 / 0xBFC: act before this action */
+#ifdef VERSION_F1
+    u8 unkBEC[0xC];
+#endif
+    s16 interest[2][10];             /* 0xBF8 / 0xC00: per player ([0]) and NPC ([1]): how much it wants them */
+#ifdef VERSION_F2
+    u8 f2_unkC28[0x15];
+#endif
+    s8 unkC20;                       /* 0xC20 / 0xC3D */
+    s8 unkC21;                       /* 0xC21 / 0xC3E */
+    s8 unkC22;                       /* 0xC22 / 0xC3F */
+    s8 unkC23;                       /* 0xC23 / 0xC40 */
+    u8 unkC24;                       /* 0xC24 / 0xC41 */
+    u8 targetIsNpc;                  /* 0xC25 / 0xC42 */
+    u8 targetIndex;                  /* 0xC26 / 0xC43 */
+    u8 unkC27;                       /* 0xC27 / 0xC44 */
+    u8 unkC28;                       /* 0xC28 / 0xC45 */
+    u8 unkC29;                       /* 0xC29 / 0xC46 */
+    u8 unkC2A;                       /* 0xC2A / 0xC47 */
+    u8 unkC2B;                       /* 0xC2B / 0xC48 */
+#ifdef VERSION_F2
+    /* 0xC49 (File 2 only): send_once_actor_event_from_four_scenario_tables_candidate has told the others */
+    u8 unkC49;
+#endif
+    u8 toldOthers;                   /* 0xC2C / 0xC4A: (online) */
+    u8 unkC2D;
+    s16 knockDown;                   /* 0xC2E / 0xC4C: builds up with hits; 1000 knocks it down */
+    s16 unkC30;                      /* 0xC30 / 0xC4E */
+#ifdef VERSION_F1
+    s16 unkC32;                      /* 0xC32 (File 1 only) */
+#else
+    f32 wayLeft;                     /* 0xC50 (File 2 only): the distance left, where File 1 counts down unkC40 */
+#endif
+#ifdef VERSION_F1
+    u8 unkC34[0x2];
+#endif
+    s8 tellOthers;                   /* 0xC36 / 0xC54: event code to send (online; -1 none) */
+    u8 unkC37;                       /* 0xC37 / 0xC55 */
+    u8 pickup;                       /* 0xC38 / 0xC56: the pickup it is heading for */
+    u8 hasGoal;                      /* 0xC39 / 0xC57: goalPos is set */
+#ifdef VERSION_F1
+    u8 unkC3A[0x2];
+#endif
+    f32 prevTargetDist;              /* 0xC3C / 0xC58: targetDist last frame */
+    f32 unkC40;                      /* 0xC40 / 0xC5C: the start frame of the next motion 0x1A */
+    f32 goalPos[3];                  /* 0xC44 / 0xC60: where its route leads next (Nav_GetNodePos) */
+    u8 unkC50[0x20];
+    ThingVec4 unkC70;                /* 0xC70 / 0xC8C: a quaternion: how posture turns it */
+    u8 unkC80;                       /* 0xC80 / 0xC9C */
+    u8 unkC81;
+    u8 unkC82;                       /* 0xC82 / 0xC9E: 1 each frame it is hidden and out of play */
+    u8 targetHidden;                 /* 0xC83 / 0xC9F: its target is out of view */
+    s8 unkC84;                       /* 0xC84 / 0xCA0 */
+    u8 unkC85;                       /* 0xC85 / 0xCA1 */
+    u8 waitRow;                      /* 0xC86 / 0xCA2: row of its random waits (D_006F7840) */
+    u8 unkC87;                       /* 0xC87 / 0xCA3 */
+    u8 unkC88;                       /* 0xC88 / 0xCA4 */
+    u8 unkC89;                       /* 0xC89 / 0xCA5 */
+    u8 unkC8A;                       /* 0xC8A / 0xCA6 */
+    u8 unkC8B;                       /* 0xC8B / 0xCA7 */
+    s32 sightAngle;                  /* 0xC8C / 0xCA8: half the angle it sees (its set's unk4C, D_006F6E40) */
+    s32 unkC90;                      /* 0xC90 / 0xCAC: a second angle (its set's unk4D) */
+    /* 0xC94 / 0xCB0: 0x800 it has a target, 0x400 it makes no sound, 0x200 partners ignore it, 0x40 measures
+       distance directly */
+    s32 enemyFlags;
+    s8 unkC98;                       /* 0xC98 / 0xCB4 */
+    u8 unkC99;
+    u8 node;                         /* 0xC9A / 0xCB6: the route node it is at */
+    u8 nextNode;                     /* 0xC9B / 0xCB7: and goes to (0xFF none) */
+    u8 unkC9C;                       /* 0xC9C / 0xCB8 */
+    s8 lookTimer;                    /* 0xC9D / 0xCB9: frames to the next look at its target */
+#ifdef VERSION_F1
+    u8 unkC9E[0x2];
+#endif
+    s8 unk_CA0;                      /* 0xCA0 / 0xCBA */
+    u8 unk_CA1;                      /* 0xCA1 / 0xCBB: an opacity that some types fade */
+#ifdef VERSION_F1
+    u8 unkCA2[0x2];
+#endif
+    f32 slideEnd[3];                 /* 0xCA4 / 0xCBC: pos to restore when the slide ends */
+    f32 slideStep[3];                /* 0xCB0 / 0xCC8: per frame */
+    s16 slideTime;                   /* 0xCBC / 0xCD4: frames left */
+    s16 slideHeading;                /* 0xCBE / 0xCD6: the heading to restore */
+    s16 slideTurn;                   /* 0xCC0 / 0xCD8: per frame */
+    u8 slideAct[4];                  /* 0xCC2 / 0xCDA: act to restore */
+    s16 unkCC6;                      /* 0xCC6 / 0xCDE */
+    s16 unkCC8;                      /* 0xCC8 / 0xCE0 */
+    u8 unkCCA[0x2];
+    u8 color[4];                     /* 0xCCC / 0xCE4: r, g, b, opacity */
+    u8 unkCD0[0x8];
+    u8 unkCD8[0xE];                  /* 0xCD8 / 0xCF0 */
+    u8 unkCE6;                       /* 0xCE6 / 0xCFE */
+    u8 unkCE7[0x11];
+    ThingPush pushA;                 /* 0xCF8 / 0xD10 */
+    ThingPush pushB;                 /* 0xD0A / 0xD22 */
+    u8 unkD1C[0x10];                 /* 0xD1C / 0xD34 */
+    u8 unkD2C;                       /* 0xD2C / 0xD44 */
+    u8 unkD2D[0x13];
+    u8 unkD40;                       /* 0xD40 / 0xD58 */
+    u8 unkD41[0x4];
+    s8 unkD45;                       /* 0xD45 / 0xD5D */
+    u8 unkD46[0x2];
+    s16 unkD48;                      /* 0xD48 / 0xD60 */
+    u8 unkD4A[0x4];
+    s16 staggerHp;                   /* 0xD4E / 0xD66: hp at which it staggers next */
+    u8 unkD50[0x5];
+    u8 unkD55;                       /* 0xD55 / 0xD6D */
+    u8 unkD56[0x2];
+    s8 unkD58;                       /* 0xD58 / 0xD70 */
+    u8 unkD59[0x2];
+    s8 unkD5B;                       /* 0xD5B / 0xD73 */
+    u8 unkD5C[VER(0x9, 0xD)];
+    u8 unkD65;                       /* 0xD65 / 0xD81 */
+    u8 unkD66[0x2];
+    u8 unkD68;                       /* 0xD68 / 0xD84 */
+#ifdef VERSION_F1
+    u8 unkD69[0xF];
+    u8 unkD78;                       /* 0xD78 (File 1 only) */
+#endif
+    u8 unkD79[VER(0x2, 0xE)];
+    u8 unkD7B;                       /* 0xD7B / 0xD93: (func_006651B0) tries */
+#ifdef VERSION_F2
+    u8 unkD78;                       /* 0xD94 (File 2 only) */
+#else
+    u8 unkD7C;
+#endif
+    u8 unkD7D;                       /* 0xD7D / 0xD95: it stands in water (floor kind 0x81) */
+    u8 unkD7E[VER(0x12, 0x1A)];
+        };
+        /* <old names>: the old struct, until no file uses its names (old_names/thing.h) */
+        struct {
+#include "old_names/thing.h"
+        };
+        /* </old names> */
+    };
+} Enemy;                /* 0xD90 / 0xDB0 */
+#undef ACTOR
+#undef ACTOR_MODEL
+/* <old names> */
+/* </old names> */
+
+SIZE_CHECK(EnemySet, 0x60);
+SIZE_CHECK(Enemy, VER(0xD90, 0xDB0));
 
 #endif

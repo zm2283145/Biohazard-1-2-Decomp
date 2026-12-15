@@ -65,7 +65,7 @@ extern "C" {
 
 #include <time.h>
 #include "nethttp/sslc-2.1.0/crypto/bn/bn.h"
-#include "openbn/sslc-2.1.0/crypto/stack/stack.h"
+#include "ssl/crypto/stack/stack_2.h"
 
 #define V_ASN1_UNIVERSAL        0x00
 #define V_ASN1_APPLICATION      0x40
