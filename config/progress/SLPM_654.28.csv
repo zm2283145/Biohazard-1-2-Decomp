@@ -9707,7 +9707,7 @@ game,advance_actor_6cf0c0_descriptor_zero,0x69d4f0,148,version,src/SLPM_654.28/g
 game,advance_actor_6cf0c0_target_locomotion_and_limited_yaw_candidate,0x69d590,300,version,src/SLPM_654.28/game/b_small4.c,False,False,True
 game,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,0x69d6c0,268,version,src/SLPM_654.28/game/b_small4.c,False,False,True
 game,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,0x69d7d0,536,shared,src/shared/game/enemyresponse.c,False,False,True
-game,advance_actor_6d_surface_transition_motion_and_restore_substate_candidate,0x69d9f0,784,original,,False,False,True
+game,advance_actor_6d_surface_transition_motion_and_restore_substate_candidate,0x69d9f0,784,shared,src/shared/game/enemyresponse.c,False,False,True
 game,interpolate_actor_6d_to_cached_pose,0x69dd00,380,shared,src/shared/game/b_run7_batch5.c,False,False,True
 game,dispatch_actor_6d_primary_two,0x69de80,32,shared,src/shared/game/b_phase_dispatchers.c,False,False,True
 game,func_0069DEA0,0x69dea0,308,shared,src/shared/game/b_run7_batch3.c,False,False,True
@@ -9733,7 +9733,7 @@ game,init_action_wait_timers,0x69f5c0,308,shared,src/shared/game/b_run13_shared.
 game,func_0069F700,0x69f700,668,original,,False,False,True
 game,select_actor_6d_classified_response_state_from_alignment_and_health_candidate,0x69f9a0,144,shared,src/shared/game/thingmot.c,False,False,True
 game,select_actor_6d_unclassified_response_state_with_health_fallback_candidate,0x69fa30,160,shared,src/shared/game/thingmot.c,False,False,True
-game,apply_actor_6d_alignment_scaled_animation_root_to_position_candidate,0x69fad0,440,original,,False,False,True
+game,apply_actor_6d_alignment_scaled_animation_root_to_position_candidate,0x69fad0,440,shared,src/shared/game/enemyresponse.c,False,False,True
 game,consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90,0x69fc90,244,version,src/SLPM_654.28/game/b_run10_batch1.c,False,False,True
 game,try_actor_6d_forward_surface_alignment_transition_candidate,0x69fd90,640,original,,False,False,True
 game,resolve_actor_6d_projected_surface_edges_and_alignment_modes_candidate,0x6a0010,1868,original,,False,False,True

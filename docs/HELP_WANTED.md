@@ -7,8 +7,8 @@ This page lists the remaining work and explains how to take a piece.
 
 | | Functions | Matching | Left |
 |---|---|---|---|
-| File 1 (SLPM-65428) | 14,645 | 13,146 (90.7%) | 1,345 |
-| File 2 (SLPM-65692) | 15,621 | 13,219 (85.5%) | 2,247 |
+| File 1 (SLPM-65428) | 14,645 | 13,148 (90.7%) | 1,343 |
+| File 2 (SLPM-65692) | 15,621 | 13,221 (85.5%) | 2,245 |
 
 [PROGRESS.md](../PROGRESS.md) explains the counts. The build uses the original assembly for functions
 that still need matching, so the executables already rebuild byte for byte.
@@ -19,7 +19,7 @@ Capcom's game code is most of it: gameplay, enemies, items, rooms and scenarios.
 
 | Part | What it is | File 1 left | File 2 left |
 |---|---|---|---|
-| game | gameplay: enemies, items, scenarios, rooms | 844 | 1,618 |
+| game | gameplay: enemies, items, scenarios, rooms | 842 | 1,616 |
 | main | engine, sound, video, system libraries | 217 | 324 |
 | netwk | the online lobby and networking | 211 | 189 |
 | demo | title and demo screens | 19 | 47 |
@@ -38,7 +38,7 @@ Capcom's game code is most of it: gameplay, enemies, items, rooms and scenarios.
 2. **163 library matches from other PS2 decomps** (72 for File 1, 91 for File 2) that are not brought in yet: the
    same Sony or CRI library function is already matched in another public decomp, so it needs porting and checking, not
    writing from scratch. `tools/xmatch.py` finds functions that are the same code in both games.
-3. **File 2's game code.** File 2 has 1,618 functions left in `game`, and many are the same code as a File 1 function that
+3. **File 2's game code.** File 2 has 1,616 functions left in `game`, and many are the same code as a File 1 function that
    is already matched (`python -I tools/xmatch.py --list`). Move the matching C into the shared tree and check that File 2
    rebuilds too.
 4. **The unmatched Capcom game code in both games.** Enemies' AI, items, scenarios, rooms, the status screens. Start

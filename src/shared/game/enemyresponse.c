@@ -1,4 +1,4 @@
-/* GAME.BIN: the 6EDEC0 actor update and the 6D actor's falls and landings. */
+/* GAME.BIN: the 6EDEC0 actor update and the 6D actor's movement on and between surfaces. */
 
 #include "common.h"
 #include "ver.h"
@@ -63,13 +63,15 @@ void tick_actor_6edec0_snapshot_response_primary_dispatch_and_joint_slots_candid
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->unkC36);
 }
 
-/* The 6D actor's fall and the surface it is dropping to. */
+/* The 6D actor's movement, surface orientation and landing height. */
 typedef struct {
     u8 pad0[0xC];
     s16 turnTimer;
     u8 padE[0xA8 - 0xE];
     f32 velocity[3];
-    u8 padB4[0xD0 - 0xB4];
+    u8 padB4[0xC0 - 0xB4];
+    f32 delta[3];
+    u8 padCC[4];
     f32 gravity;
     u8 padD4[VER(0xC40, 0xC5C) - 0xD4];
     f32 dropHeight;
@@ -79,7 +81,7 @@ typedef struct {
     f32 alignQuat[4];
     u8 padD28[4];
     f32 surfaceOfs;
-} FallView;
+} SurfaceView;
 
 extern f32 D_00239D7C;
 extern f32 D_00239E14;
@@ -96,7 +98,7 @@ void save_actor_6d_state_and_initialize_requested_action_candidate(Thing *t, s32
 
 /* Play motions 4 through 6 as the actor drops, turns and lands. */
 void advance_actor_6d_descriptor_four_fall_to_lower_height_candidate(Thing *t) {
-    FallView *v = (FallView *)t;
+    SurfaceView *v = (SurfaceView *)t;
     f32 height;
 
     switch (t->act[2]) {
@@ -147,7 +149,7 @@ void advance_actor_6d_descriptor_four_fall_to_lower_height_candidate(Thing *t) {
 
 /* Motion 10 keeps playing during the fall. Settle on the floor when it finishes. */
 void advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate(Thing *t) {
-    FallView *v = (FallView *)t;
+    SurfaceView *v = (SurfaceView *)t;
     f32 floor = t->unk170;
 
     if (!t->target) {
@@ -192,7 +194,7 @@ void advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate(Thi
 }
 
 static inline void prepare_drop(Thing *t) {
-    FallView *v = (FallView *)t;
+    SurfaceView *v = (SurfaceView *)t;
     f32 height;
 
     t->act[2]++;
@@ -208,7 +210,7 @@ static inline void prepare_drop(Thing *t) {
 
 /* The two drops start differently, but both run the falling motion until the timer expires. */
 static inline void tick_drop(Thing *t, s32 landingMotion) {
-    FallView *v = (FallView *)t;
+    SurfaceView *v = (SurfaceView *)t;
 
     t->unkBA5 = 1;
     v->velocity[1] -= v->gravity;
@@ -234,7 +236,7 @@ static inline void finish_drop(Thing *t) {
 
 /* Turn away from the surface during motion 25, then keep the current vertical speed. */
 void func_0069E560(Thing *t) {
-    FallView *v = (FallView *)t;
+    SurfaceView *v = (SurfaceView *)t;
 
     switch (t->act[2]) {
     case 0:
@@ -276,7 +278,7 @@ void func_0069E560(Thing *t) {
 
 /* Motion 22 starts the same drop with a fixed downward speed. */
 void func_0069E870(Thing *t) {
-    FallView *v = (FallView *)t;
+    SurfaceView *v = (SurfaceView *)t;
 
     switch (t->act[2]) {
     case 0:
@@ -298,4 +300,155 @@ void func_0069E870(Thing *t) {
         finish_drop(t);
         break;
     }
+}
+
+#ifdef VERSION_F1
+extern u16 D_003065AA[];
+extern u16 D_003065AC[];
+#endif
+
+void select_actor_6d_descriptor_one_for_modes_one_or_four_candidate(Thing *t, s8 mode);
+void snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0(Thing *t);
+
+static inline void restore_surface_action(Thing *t) {
+    t->unkC82 = 1;
+    t->unkBE8[0] = t->act[0];
+    t->unkBE8[1] = t->act[1];
+    t->act[1] = t->act[3];
+    t->act[2] = 1;
+    t->act[3] = 0;
+#ifdef VERSION_F1
+    if (D_003065AA[0] == 0x29 && D_003065AC[0] == 0x25) {
+        t->unkE &= 0xF;
+    }
+#endif
+    select_actor_6d_descriptor_one_for_modes_one_or_four_candidate(t, (s8)t->act[1]);
+}
+
+/* Resume the saved action once the actor has turned onto the new surface. */
+#ifdef VERSION_F2
+void func_006ADC00(Thing *t) {
+#else
+void advance_actor_6d_surface_transition_motion_and_restore_substate_candidate(Thing *t) {
+#endif
+    SurfaceView *v = (SurfaceView *)t;
+
+    t->unkBA5 = 1;
+    t->unk54A |= 0xD;
+    t->unk32 = 0xFF;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 2, 0.0f);
+        break;
+    case 1:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 3, 0.0f);
+        break;
+    case 2:
+        t->act[2] = 5;
+        t->unkC82 = 1;
+        select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 2, 0.0f);
+        break;
+    case 3:
+        t->act[2] = 6;
+        t->unkC82 = 1;
+        select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 2, 0.0f);
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            restore_surface_action(t);
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(v->alignQuat, v->refVec, (s8)t->unkBA3);
+            snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0(t);
+            t->unkC36 = 7;
+        }
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            restore_surface_action(t);
+            if (t->unkBA3 == 1) {
+                t->unkBA3 = 0;
+            } else {
+                t->unkBA3 = 1;
+            }
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(v->alignQuat, v->refVec, (s8)t->unkBA3);
+            t->unkC36 = 7;
+        }
+        break;
+    case 6:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            restore_surface_action(t);
+            if (t->unkBA3 == 1) {
+                t->unkBA3 = 2;
+            } else {
+                t->unkBA3 = 1;
+            }
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(v->alignQuat, v->refVec, (s8)t->unkBA3);
+            t->unkC36 = 7;
+        }
+        break;
+    }
+    t->mtx[12] = t->pos[0];
+    t->mtx[13] = t->pos[1];
+    t->mtx[14] = t->pos[2];
+}
+
+void flmatInit(f32 *m);
+void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
+void flmatCopy(f32 *dst, const f32 *src);
+void flQuatCnv(f32 *q, f32 *m);
+void flmatMul33_2(f32 *a, const f32 *b);
+void flmatMakeScale(f32 x, f32 y, f32 z, f32 *m);
+void flvecApplyMat33(f32 *out, const f32 *v, const f32 *m);
+
+static inline void surface_rotation(Thing *t, f32 *m, f32 *q) {
+    SurfaceView *v = (SurfaceView *)t;
+
+    flmatInit(m);
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
+    flQuatCnv(v->alignQuat, q);
+    flmatMul33_2(m, q);
+}
+
+/* The Y and Z steps load the position before the displacement. */
+static inline f32 move_axis(f32 position, const f32 *delta) {
+    return position + *delta;
+}
+
+/* Use the current matrix during action 1/7. Otherwise rotate the motion into the surface frame. */
+#ifdef VERSION_F2
+void func_006AFCB0(Thing *t) {
+#else
+void apply_actor_6d_alignment_scaled_animation_root_to_position_candidate(Thing *t) {
+#endif
+    f32 m[16];
+    f32 q[16];
+    f32 scale[16];
+    SurfaceView *v = (SurfaceView *)t;
+    s32 mode = t->unkBA3;
+
+    if (!mode) {
+        flmatInit(m);
+        func_00340310(t->rot[0], t->rot[1], t->rot[2], m);
+    } else if (t->act[0] == 1 && t->act[1] == 7) {
+        flmatCopy(m, t->mtx);
+    } else if (mode == 1) {
+        surface_rotation(t, m, q);
+    } else if (mode == 2) {
+        surface_rotation(t, m, q);
+    }
+    if (!(t->unk54A & 8)) {
+        flmatMakeScale(t->scale[0], 1.0f, t->scale[2], scale);
+        flmatMul33_2(m, scale);
+    }
+    t->unk54A &= ~8;
+    flvecApplyMat33(v->delta, t->unk4E4, m);
+    v->delta[0] *= t->unkF0;
+    v->delta[1] *= t->unkF0;
+    v->delta[2] *= t->unkF0;
+    t->pos[0] += v->delta[0];
+    t->pos[1] = move_axis(t->pos[1], &v->delta[1]);
+    t->pos[2] = move_axis(t->pos[2], &v->delta[2]);
 }

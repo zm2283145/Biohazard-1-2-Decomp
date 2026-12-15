@@ -4054,7 +4054,7 @@ address,size,name,source
 0x6ffd90,416,func_006AD730,src/SLPM_656.92/game/f_chase1.c
 0x6fff30,272,,
 0x700040,544,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,src/shared/game/enemyresponse.c
-0x700260,640,,
+0x700260,640,func_006ADC00,src/shared/game/enemyresponse.c
 0x7004e0,380,interpolate_actor_6d_to_cached_pose,src/shared/game/b_run7_batch5.c
 0x700660,352,,
 0x7007c0,460,advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate,src/shared/game/enemyresponse.c
