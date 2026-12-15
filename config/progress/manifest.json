@@ -1,5 +1,5 @@
 {
-  "inputs": "d482a9c4e091a699562871463f5f597848d46060063beec52020cd473053a5b3",
+  "inputs": "785d5ae0777d104c715e0e2e2d2f43638b156f6280c8bfbc905a5b824115c48d",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "b7d4befb0ab65d687f04b620951ce57977d0a215b058df1cebeac11c28c793dd",
+    "report": "2990e79bbc24bc3bc863404e290501cb8a4681cbaf73a4510405cf36be0b42c3",
     "audit": "fae3e53f734136e824420400f464e3db55bb97c106e19c92074859d9d7705e3c",
     "tables": [
       {
@@ -441,6 +441,11 @@
         "size": 24
       },
       {
+        "name": "Player_RoomStartOther",
+        "address": 7386992,
+        "size": 32
+      },
+      {
         "name": "Char_StepWalk",
         "address": 7387056,
         "size": 24
@@ -469,6 +474,11 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7387744,
         "size": 28
+      },
+      {
+        "name": "classify_actor_action_A2",
+        "address": 7387776,
+        "size": 88
       },
       {
         "name": "pack_actor_transition_selector_message_and_update_local_record_mirror_candidate",
@@ -655,7 +665,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "e8013ebc6ad44bfb9b409d43be80aff33c63fe6f9e10bbe7fb28c6516b8f40b2",
+    "report": "359f1f7d80631047718f117a63c8a1a22e1821b2bf398e9e371e6d8d4d797def",
     "audit": "4d5e8e7a3bf1d019705d524b89fc7241ed0b4030c311325fa0740337298cd85d",
     "tables": [
       {
@@ -904,6 +914,11 @@
         "size": 32
       },
       {
+        "name": "func_005E4A60",
+        "address": 7678192,
+        "size": 32
+      },
+      {
         "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
         "address": 7678528,
         "size": 24
@@ -1002,6 +1017,11 @@
         "name": "func_00683340",
         "address": 7682720,
         "size": 28
+      },
+      {
+        "name": "update_saved_target_band",
+        "address": 7682784,
+        "size": 88
       },
       {
         "name": "func_006A07D0",

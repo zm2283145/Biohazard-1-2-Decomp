@@ -224,8 +224,7 @@ void Player_RoomStartOther(DrawObjFull *p) {
             p->unkBA4 |= 4;
             return;
         }
-    }
-    if (p->unkBA0 & 0x40) {
+    } else if (p->unkBA0 & 0x40) {
         p->unkBA4 &= ~1;
     } else {
         p->unkBA4 &= ~0x81;

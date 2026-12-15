@@ -37,7 +37,7 @@ def object_tools():
 
 def eligible(row):
     return (row["status"] in CREDIT and row["source"].endswith(".c")
-            and row["draft"] == "False" and row["shared_skip"] == "False" and row["size"] >= 32)
+            and row["draft"] == "False" and row["shared_skip"] == "False" and row["size"] >= 8)
 
 
 def validated_rows(version, evidence, inputs, donors, retail=None):
@@ -137,7 +137,7 @@ def compiled_functions(elf, module, rows, base, text):
 
 def placements(functions, base, text):
     """GCC and MWCC use different alignments. Require a direct call or a return boundary."""
-    from us_gameplay import references, shape
+    from us_gameplay import called_placements, references, shape
 
     starts = {base}
     calls = set()
@@ -154,7 +154,7 @@ def placements(functions, base, text):
     starts.update(calls)
     calls = sorted(calls)
     keys = shape(text)
-    index = {shape(f.code[:32]): [] for f in functions}
+    index = {shape(f.code[:32]): [] for f in functions if len(f.code) >= 32}
     for i in range(0, len(text) - 31, 4):
         key = keys[i:i + 32]
         if key in index:
@@ -162,6 +162,8 @@ def placements(functions, base, text):
     found = defaultdict(list)
     for f in functions:
         n = len(f.code)
+        if n < 32:
+            continue
         choices = []
         for off in index[shape(f.code[:32])]:
             if off + n > len(text):
@@ -176,13 +178,16 @@ def placements(functions, base, text):
         if address in starts and (k == len(calls) or calls[k] >= address + n):
             found[address].append((f, symbols))
     end = 0
+    placed = []
     addresses = sorted(found)
     for address, limit in zip(addresses, addresses[1:] + [base + len(text)]):
         items = found[address]
         last = address + max(len(f.code) for f, _ in items)
         if len(items) == 1 and end <= address and last <= limit:
-            yield address, *items[0]
+            placed.append((address, *items[0]))
         end = max(end, last)
+    extra = called_placements(functions, placed, base, text, calls, 4)
+    yield from sorted(placed + list(extra), key=lambda p: p[0])
 
 
 def relink(directory, functions, base, text):

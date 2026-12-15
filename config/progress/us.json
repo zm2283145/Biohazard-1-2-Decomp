@@ -1,7 +1,7 @@
 {
-  "inputs": "d482a9c4e091a699562871463f5f597848d46060063beec52020cd473053a5b3",
+  "inputs": "785d5ae0777d104c715e0e2e2d2f43638b156f6280c8bfbc905a5b824115c48d",
   "tools": {
-    "us_gameplay.py": "b6baaf5f7cc353d32006eab196465abbacdbb09db0163a5fdbfc329979dea0c7",
+    "us_gameplay.py": "b6a0efe98d994f1966c6a8cbfb48de0b07e15b2684902830804a2b9010387c99",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
     "region_progress.py": "a34b47dfab7d27643afac2ff9052e83be12d97f8155414ca1845de95830b5704"
   },
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "033ef9e208da6c28ac89e35b94ed1176fb6274f5be420ca6e1eb18152cfb3f90",
-    "objects": "14d37fd6059bb62ba160c1b4b35d21c2ef8a86c3a707be88bf12942230959661",
-    "report": "0187bd17ae38cd95b29de6f1d945a5fe6e0b25c94c188726b7ba3631d80a85df",
+    "audit": "a966c3bb203fd7b915f15c7e02ca6cd3fed6ff9b7b630fac135ca6fa1a54c509",
+    "objects": "098932f5786b2242a3a3b00ebbb6ece0904d4d7bed0a956f77d2c8e263078d4c",
+    "report": "bf3e6633183d68d8759164ad06fc5ae84ef5883ed525dd762b09a18eebe46651",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -259,6 +259,11 @@
         "size": 40
       },
       {
+        "name": "Player_RoomStartOther",
+        "address": 7602576,
+        "size": 32
+      },
+      {
         "name": "actor_action_one_states21_22_motion",
         "address": 7602736,
         "size": 24
@@ -277,6 +282,11 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7603344,
         "size": 28
+      },
+      {
+        "name": "classify_actor_action_A2",
+        "address": 7603376,
+        "size": 88
       },
       {
         "name": "Scr_IfItemCount",
@@ -369,9 +379,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "83fafe6fb9c7faab222b3c4276a85ad4640d71c26ce5ed8be64e11b5f32d4951",
-    "objects": "a91ce65cda8e727060e5665d146d1d31d7fa78fe96a8cec57cab7c327a0573dd",
-    "report": "0eac5b663d729160c98db5613ed7acc623ae96271810089c5fb1ae742c3a9cea",
+    "audit": "68a4c6b1b5645b075b6498694210afb6543cbe0dae60f032055c33ec3c1ad02c",
+    "objects": "e9ccb8baf25261f669e4fa58e195740a5cc3fafa7c253d9d29fec7482c2f1c4f",
+    "report": "b9ecde3cb75d80b15a3759f03d5c4cf04f582737e7c8881c4a48b49697e56ece",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -619,6 +629,11 @@
         "size": 40
       },
       {
+        "name": "Player_RoomStartOther",
+        "address": 7603344,
+        "size": 32
+      },
+      {
         "name": "actor_action_one_states21_22_motion",
         "address": 7603504,
         "size": 24
@@ -637,6 +652,11 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7604112,
         "size": 28
+      },
+      {
+        "name": "classify_actor_action_A2",
+        "address": 7604144,
+        "size": 88
       },
       {
         "name": "Scr_IfItemCount",
@@ -729,9 +749,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "6e6d2c26c6a75eb19b4f92ad1b29a2f3487675de5f52592b3c9c06ebc225df80",
-    "objects": "37553d42049bcb6804cfa3913548343dc6530841797636878fe48294f0264148",
-    "report": "78da4d8a08346962a0c50f4a9d774b3e5d60a1c0897eb2615dea31ef8e257de5",
+    "audit": "7401e8fa918f6542901d1317faaff275b317f357c8a543447cd8d4744e28b1be",
+    "objects": "d181881d76de7260fbd63c6ede568c7fe52d2d80fa114811bc1f2fc9fa8d59eb",
+    "report": "0f6118401c37d2217f2ec1f86fb7dcce68c62ce478c833bb087183ec8cdb1606",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -884,6 +904,16 @@
         "size": 32
       },
       {
+        "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
+        "address": 8002656,
+        "size": 24
+      },
+      {
+        "name": "prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate",
+        "address": 8002736,
+        "size": 44
+      },
+      {
         "name": "align_state64_play_two_descriptors_turn",
         "address": 8004080,
         "size": 28
@@ -957,6 +987,11 @@
         "name": "func_00683340",
         "address": 8007440,
         "size": 28
+      },
+      {
+        "name": "update_saved_target_band",
+        "address": 8007504,
+        "size": 88
       },
       {
         "name": "func_006ADC00",

@@ -12,6 +12,7 @@ import os
 import re
 import struct
 import sys
+from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass
 from functools import partial
@@ -179,6 +180,48 @@ def table_matches(f, start, refs, overlay, base, size):
         if delta % 4 or delta >= len(f.code) or struct.unpack_from("<I", overlay, offset + 4 * i)[0] != start + delta:
             return False
     return True
+
+
+def called_placements(functions, placed, base, text, starts, alignment):
+    """Resolve small or repeated bodies from direct calls in uniquely placed functions."""
+    calls = defaultdict(lambda: defaultdict(set))
+    names = defaultdict(set)
+    occupied = {f.name for _, f, _ in placed}
+    ends = {a: a + len(f.code) for a, f, _ in placed}
+    entries = sorted(ends)
+    for start, caller, refs in placed:
+        for offset, kind, name in caller.relocations:
+            # A JAL with a nonzero addend can call an internal label.
+            if kind != "R_MIPS_26" or struct.unpack_from("<I", caller.code, offset)[0] != 0x0c000000:
+                continue
+            address = refs[name]
+            calls[name][address].add(start)
+            names[address].add(name)
+
+    boundaries = sorted(set(starts) | set(entries) | set(names) | {base + len(text)})
+    for f in functions:
+        if f.name in occupied or f.name not in calls or len(calls[f.name]) != 1 or f.table:
+            continue
+        (address, callers), = calls[f.name].items()
+        n = len(f.code)
+        if (n < 8 or address % alignment or len(names[address]) != 1
+                or not base <= address < base + len(text)
+                or address + n > boundaries[bisect_right(boundaries, address)]):
+            continue
+        # An internal call can target a suffix of an already placed body.
+        i = bisect_right(entries, address)
+        if i and ends[entries[i - 1]] > address:
+            continue
+        offset = address - base
+        block = text[offset:offset + n]
+        refs = references(f, block)
+        if refs is None or any(name.startswith("@") for name in refs):
+            continue
+        # A single caller can identify an exact, unique leaf. Repeated stubs
+        # and functions with relocations require two different calling bodies.
+        if len(callers) < 2 and (refs or text.find(block) != text.rfind(block)):
+            continue
+        yield address, f, refs
 
 
 def locate(functions, overlay, base, size):
@@ -615,6 +658,9 @@ def verify(version, functions, inputs):
         raise ValueError(f"{version}: unsupported gameplay overlay")
     base = load + 64
     placements = list(locate(functions, overlay, base, size))
+    text = overlay[64:64 + size]
+    extra = called_placements(functions, placements, base, text, game_starts(base, text), 16)
+    placements = sorted(placements + list(extra), key=lambda p: p[0])
     evidence = partial(retail_evidence, spec["game"], overlay, load, size)
     selected = list(corroborate(placements, evidence))
     # A static helper cannot resolve to a linker-script symbol. If a helper

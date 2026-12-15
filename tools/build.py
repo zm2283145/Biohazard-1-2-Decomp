@@ -250,12 +250,6 @@ def c_addr_syms(label):
 
 
 # C functions' jump tables: {func: (obj, section, size)}. The JP gameplay builds link them live.
-# These four functions match in .text but their switches still target different case labels.
-# Keep the table bytes from assembly until the C case layout matches as well.
-GAME_TABLE_FALLBACK = {
-    "f1.game": {"Player_RoomStartOther", "classify_actor_action_A2"},
-    "f2.game": {"func_005E4A60", "update_saved_target_band"},
-}
 JUMP_TABLES = {}
 JT_PLACED = []
 # (object, section, address, size) from a verified game overlay. No alignment padding.
@@ -827,12 +821,10 @@ def build_target(label, cfgp, quiet=False, report=None):
             if sec.startswith(".text."):
                 objmap[s_] = s_
 
-    live, noload = [], []
-    for entry in JT_PLACED:
-        if label in GAME_TABLE_FALLBACK and entry[1][8:] not in GAME_TABLE_FALLBACK[label]:
-            live.append(entry)
-        else:
-            noload.append(entry)
+    if label in ("f1.game", "f2.game"):
+        live, noload = JT_PLACED, []
+    else:
+        live, noload = [], JT_PLACED
     tables = game_tables(live)
     ld = ["SECTIONS", "{"]
     if o.get("gp_value") is not None:

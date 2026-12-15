@@ -167,8 +167,7 @@ s32 func_005DFC50(Thing *t) {
     return r;
 }
 
-/* For an actor of kind 1 in certain substates, works out its distance and turn to its target and which of two
-   ranges it is in; returns 1 when the target is between 10 and 500 units away. */
+/* Only substates 1 through 7 track this target. Substate 0 leaves the turn and band alone. */
 s32 func_005E4A60(Thing *t) {
     NearView *v = (NearView *)t;
     s32 r = 0;
@@ -176,7 +175,6 @@ s32 func_005E4A60(Thing *t) {
 
     if (KIND(t) == 1) {
         switch (SUB(t)) {
-        case 0:
         case 1:
         case 2:
         case 3:

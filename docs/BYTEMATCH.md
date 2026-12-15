@@ -41,9 +41,8 @@ Run `python -I tools/region_progress.py --verify` with the five discs' program f
   some unsplit VU microcode. GAME.BIN earns credit for compiler-generated switch tables that
   appear in the loaded data at the correct address and survive the full file comparison. The
   source that owns the switch gets those bytes. They count as fully linked data only when all
-  known functions in that source also match. Alignment gaps, original assembly, constants
-  checked in NOLOAD sections and the four Japanese tables listed in `GAME_TABLE_FALLBACK`
-  earn no data credit. Headers, ELF tails and BSS are outside both bars.
+  known functions in that source also match. Alignment gaps, original assembly and constants
+  checked in NOLOAD sections earn no data credit. Headers, ELF tails and BSS are outside both bars.
 * **Functions** includes sized retail labels and additional functions with a verified linked
   section, especially reused HTTPS code in DNAS. The [upstream tables](../PROGRESS.md) count
   sized labels only, exclude the original handwritten routines and treat 37 assembly routines
@@ -108,7 +107,11 @@ python -I tools/region_progress.py --verify
 The first command builds C for GAME.BIN. It checks switch destinations, external references
 and the final linked bytes. The second reuses the object sections in the Japanese link maps
 for the other modules. An address inferred from a reference does not give the referenced
-function any credit. Ambiguous, overlapping and unsupported placements stay uncredited.
+function any credit. For short or repeated functions,
+the verifier also checks direct calls from uniquely placed routines. One caller suffices for
+an exact body with no relocations that occurs only once. Repeated bodies or bodies with
+relocations need two distinct callers for this check. Conflicting names, overlapping ranges
+and unsupported relocations stay uncredited.
 Both tools accept individual release IDs. Without arguments, `us_gameplay.py` builds the
 three US versions and `region_objects.py` checks all five regional versions.
 

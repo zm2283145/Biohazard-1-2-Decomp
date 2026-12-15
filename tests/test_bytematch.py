@@ -175,6 +175,36 @@ class ReportTests(unittest.TestCase):
         self.assertFalse(matches(overlay, 0x1010))
         self.assertFalse(matches(overlay, 0x1024))
 
+    def test_called_small_function(self):
+        base = 0x100000
+        body = struct.pack("<II", 0x03e00008, 0x24020005)
+        leaf = us_gameplay.Function("leaf", "", Path(), body, [], b"", set())
+
+        def call(start, target, name="leaf", instruction=0x0c000000):
+            code = struct.pack("<I", instruction) + bytes(28)
+            f = us_gameplay.Function(str(start), "", Path(), code, [(0, "R_MIPS_26", name)], b"", set())
+            return start, f, {name: target}
+
+        def find(calls, text, starts=()):
+            return list(us_gameplay.called_placements([leaf], calls, base, text, starts, 4))
+
+        first = call(base, base + 64)
+        second = call(base + 32, base + 64)
+        unique = bytes(64) + body
+        repeated = unique + body
+        match = [(base + 64, leaf, {})]
+        self.assertEqual(find([first], unique), match)
+        self.assertEqual(find([first, second], repeated), match)
+        self.assertFalse(find([first], repeated))
+        self.assertFalse(find([first, first], repeated))
+        self.assertFalse(find([first, call(base + 32, base + 72)], repeated))
+        self.assertFalse(find([first, call(base + 32, base + 64, "alias")], unique))
+        self.assertFalse(find([call(base, base + 64, instruction=0x0c000001)], unique))
+        self.assertFalse(find([first], unique, {base + 68}))
+        self.assertFalse(find([first], unique[:-1]))
+        self.assertFalse(find([first], unique[:-1] + b"x"))
+        self.assertFalse(find([call(base, base + 24)], bytes(24) + body))
+
     def test_us_external_symbols_require_independent_evidence(self):
         first, second = (us_gameplay.Function(n, "", Path(), b"", [], b"", set()) for n in ("a", "b"))
         call = (0x1000, first, {"b": 0x2000})
