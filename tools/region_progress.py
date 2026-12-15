@@ -26,7 +26,7 @@ REGIONS = {
 FIELDS = ("address", "size", "name", "source")
 
 
-def baseline(spec, gameplay=(), incomplete=(), objects=None):
+def baseline(spec, gameplay=(), incomplete=(), objects=None, tables=None, base=None):
     """Use measured sizes for every module, including the ones without a source link."""
     sizes = spec["sizes"]
     if "main" not in sizes or len(sizes) != len(spec["files"]):
@@ -37,7 +37,9 @@ def baseline(spec, gameplay=(), incomplete=(), objects=None):
                 or any(type(n) is not int or n <= 0 or n % 4 for n in pair)):
             raise ValueError(f"invalid section sizes for {name}")
         rows = gameplay if name == "game" else (objects or {}).get(name, [])
-        units.extend(units_for(name, rows, *pair, incomplete=incomplete))
+        units.extend(units_for(name, rows, *pair, incomplete=incomplete,
+                               tables=tables if name == "game" else None,
+                               data_start=base + pair[0] if base is not None else None))
     doc = report(units)
     validate(doc, incomplete=incomplete)
     return doc
@@ -132,7 +134,7 @@ def gameplay_tools():
 def verified_inventory(version, inputs, base, text, overlay, evidence):
     expected = dict(version=version, module="game", inputs=inputs, tools=gameplay_tools(), address=base,
                     overlay_sha256=overlay, text_sha256=digest(text))
-    if set(evidence) != set(expected) | {"matches"} or any(evidence.get(k) != v for k, v in expected.items()):
+    if set(evidence) != set(expected) | {"matches", "tables"} or any(evidence.get(k) != v for k, v in expected.items()):
         raise ValueError(f"{version}: stale or incorrect regional gameplay link")
     if any(set(m) != set(FIELDS) for m in evidence["matches"]):
         raise ValueError(f"{version}: unexpected gameplay metadata")
@@ -159,8 +161,10 @@ def regional_reports(region, stage, discs, inputs):
             evidence = json.loads((ROOT / "build" / region.lower() / version / "matches.json").read_text())
             payload = verified_inventory(version, inputs, base, text, overlay, evidence)
             pending[audit] = payload
+            tables = evidence["tables"]
         else:
             payload = audit.read_bytes()
+            tables = old[version]["tables"]
             if version not in discs:
                 base, overlay = old[version]["address"], old[version]["overlay_sha256"]
         game = spec["game"]
@@ -177,10 +181,13 @@ def regional_reports(region, stage, discs, inputs):
         metadata = encode(evidence)
         if stage:
             pending[target] = metadata
-        doc = baseline(spec, rows, incomplete | partial, objects)
+        if not isinstance(tables, list):
+            raise ValueError(f"{version}: missing gameplay table records")
+        doc = baseline(spec, rows, incomplete | partial, objects, tables, base)
         reports[version] = doc
         manifest[version] = dict(address=base, overlay_sha256=overlay, retail=spec["files"]["BIN/2.DAT"],
-                                 audit=digest(payload), objects=digest(metadata), report=digest(encode(doc)))
+                                 audit=digest(payload), objects=digest(metadata), report=digest(encode(doc)),
+                                 tables=tables)
         if not stage and old[version] != manifest[version]:
             raise ValueError(f"{version}: verification metadata or report changed")
     if stage:

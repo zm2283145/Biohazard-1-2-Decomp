@@ -38,9 +38,12 @@ Run `python -I tools/region_progress.py --verify` with the five discs' program f
   credit for its matching functions but no fully linked bytes. Source files approximate the
   original compilation units. Unknown functions without a source stay in separate units.
 * **Data** covers initialized, file-backed data ranges in the split configurations. These include
-  some unsplit VU microcode. The current linker takes those sections from retail, so both matched
-  and fully linked data are zero. Checking the addresses of jump tables or comparing individual
-  constants in NOLOAD sections earns no data credit. Headers, ELF tails and BSS are outside both bars.
+  some unsplit VU microcode. GAME.BIN earns credit for compiler-generated switch tables that
+  appear in the loaded data at the correct address and survive the full file comparison. The
+  source that owns the switch gets those bytes. They count as fully linked data only when all
+  known functions in that source also match. Alignment gaps, original assembly, constants
+  checked in NOLOAD sections and the four Japanese tables listed in `GAME_TABLE_FALLBACK`
+  earn no data credit. Headers, ELF tails and BSS are outside both bars.
 * **Functions** includes sized retail labels and additional functions with a verified linked
   section, especially reused HTTPS code in DNAS. The [upstream tables](../PROGRESS.md) count
   sized labels only, exclude the original handwritten routines and treat 37 assembly routines
@@ -53,8 +56,9 @@ Unidentified code still contributes to the total code bytes. Use the byte bars f
 comparisons. The number of functions remaining outside Japan is unknown.
 
 A regional source file earns fully linked credit only when every known function in the
-corresponding Japanese unit links in that release. The linker checks the targets of jump
-tables separately. These checks and the identification of constants do not earn data credit.
+corresponding Japanese unit links in that release. The regional linker also verifies each
+switch destination against the disc before placing the table in the output. Identifying the
+address of a constant alone earns no data credit.
 
 Choose an executable or overlay to see its code and data together. Game code, Sony SDK,
 middleware, runtime and subsystem filters use source paths and symbol families. Mixed files
@@ -74,6 +78,7 @@ python -I tools/bytematch.py stage
 python -I tools/bytematch.py ci
 python -I tests/test_bytematch.py
 python -I tests/test_region_objects.py
+python -I tests/test_game_tables.py
 python -I tools/firewall.py
 ```
 
@@ -109,9 +114,11 @@ three US versions and `region_objects.py` checks all five regional versions.
 
 The private evidence is under `build/us/`, `build/pal/` and `build/regions/`. Staging reads
 the corresponding discs and evidence. It writes function metadata and hashes to the regional
-CSVs, `*.objects.json`, `us.json` and `pal.json` under `config/progress/`. The two staging flags
-can run separately. Rebuild both regions whenever the shared inputs change. To reproduce the
-five reports without discs, run `python -I tools/region_progress.py`.
+CSVs, `*.objects.json`, `us.json` and `pal.json` under `config/progress/`. The Japanese and
+regional manifests record each linked switch table by function, address and size. A function
+can own more than one table. The verifier checks the bounds and excludes overlaps.
+The two staging flags can run separately. Rebuild both regions whenever the shared inputs
+change. To reproduce the five reports without discs, run `python -I tools/region_progress.py`.
 
 For a fresh Linux build from a Windows checkout in WSL, run
 `bash tools/verify_retail.sh --all-regions`. It copies the private evidence back to the checkout.

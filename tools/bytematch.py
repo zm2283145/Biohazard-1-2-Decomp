@@ -77,7 +77,7 @@ def segments(cfg):
             yield seg["vram"] + start - seg["start"], end - start, kind
 
 
-def inventory(label, texts, linked, cfg):
+def inventory(label, texts, linked, cfg, tables):
     game, module = label.split(".")
     elf = VERSIONS[game]["elf"]
     skip = ROOT / "config" / elf / f"{module}.shared_skip.txt"
@@ -127,7 +127,8 @@ def inventory(label, texts, linked, cfg):
                              sized=bool(sized)))
     if linked.keys() - seen:
         raise ValueError(f"{label}: missing linked functions")
-    return rows, units_for(module, rows, sum(b - a for a, b in code), data)
+    return rows, units_for(module, rows, sum(b - a for a, b in code), data,
+                           tables=tables if module == "game" else None, data_start=code[-1][1]), tables
 
 
 def reference_hashes(game):
@@ -179,9 +180,11 @@ def write_reports(results):
     for game, spec in VERSIONS.items():
         elf = spec["elf"]
         hashes = references(game)
-        rows, units = [], []
+        rows, units, gameplay_tables = [], [], []
         for module in ["main", *spec["overlays"]]:
-            records, parts = results[game + "." + module]
+            records, parts, tables = results[game + "." + module]
+            if module == "game":
+                gameplay_tables = tables
             rows.extend(records)
             units.extend(parts)
         doc = report(units)
@@ -195,7 +198,7 @@ def write_reports(results):
             writer.writeheader()
             for row in rows:
                 writer.writerow({**row, "address": hex(row["address"])})
-        manifest[elf] = dict(retail=hashes, report=sha256(dest), audit=sha256(audit))
+        manifest[elf] = dict(retail=hashes, report=sha256(dest), audit=sha256(audit), tables=gameplay_tables)
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
@@ -213,15 +216,19 @@ def validate(doc, *, incomplete=()):
         matches = [f for f in functions if f["fuzzy_match_percent"] == 100]
         size = sum(int(f["size"]) for f in functions)
         code, data = int(m["total_code"]), int(m["total_data"])
+        linked_data = sum(int(section["size"]) for section in unit["sections"]
+                          if section["name"] == ".rodata" and section["fuzzy_match_percent"] == 100)
         if (len(matches) != m["matched_functions"] or len(functions) != m["total_functions"]
                 or sum(int(f["size"]) for f in matches) != int(m["matched_code"])
-                or (functions and size != code) or int(m["matched_data"])
+                or (functions and size != code) or int(m["matched_data"]) != linked_data
+                or (linked_data and (not matches or linked_data != data or meta["module_name"] != "game"))
                 or sum(int(s["size"]) for s in unit["sections"]) != code + data
                 or meta["complete"] != bool(path and path not in incomplete
                                              and (meta["module_name"], path) not in assembly
                                              and functions and len(matches) == len(functions))
                 or int(m["complete_code"]) != (code if meta["complete"] else 0)
-                or int(m["complete_data"]) or m["complete_units"] != int(meta["complete"])):
+                or int(m["complete_data"]) != (linked_data if meta["complete"] else 0)
+                or m["complete_units"] != int(meta["complete"])):
             raise ValueError("inconsistent unit: " + unit["name"])
 
 
@@ -232,7 +239,11 @@ def verify():
     for game, spec in VERSIONS.items():
         elf = spec["elf"]
         path = OUT / (elf + "_report") / "report.json"
-        if manifest[elf] != dict(retail=references(game), report=sha256(path), audit=sha256(OUT / (elf + ".csv"))):
+        info = manifest[elf]
+        audit = OUT / (elf + ".csv")
+        if (set(info) != {"retail", "audit", "report", "tables"} or info["retail"] != references(game)
+                or info["report"] != sha256(path) or info["audit"] != sha256(audit)
+                or from_metadata(game, audit, info["tables"]) != json.loads(path.read_text())):
             raise ValueError(f"{elf}: stale or modified report")
         doc = json.loads(path.read_text())
         validate(doc)
@@ -266,7 +277,7 @@ def staged_rows(path, game):
     return groups
 
 
-def from_metadata(game, path):
+def from_metadata(game, path, tables):
     groups = staged_rows(path, game)
     spec = VERSIONS[game]
     modules = ["main", *spec["overlays"]]
@@ -286,7 +297,8 @@ def from_metadata(game, path):
                 raise ValueError(f"{module}: duplicate, overlapping or out-of-range function")
             seen.add(row["name"])
             end = a + n
-        units.extend(units_for(module, groups[module], sum(hi - lo for lo, hi in code), data))
+        units.extend(units_for(module, groups[module], sum(hi - lo for lo, hi in code), data,
+                               tables=tables if module == "game" else None, data_start=code[-1][1]))
     return report(units)
 
 
@@ -300,7 +312,7 @@ def prepare(directory):
         audit = directory / (elf + ".csv")
         if sha256(audit) != manifest[elf]["audit"] or reference_hashes(game) != manifest[elf]["retail"]:
             raise ValueError(f"{elf}: metadata or reference digest changed")
-        doc = from_metadata(game, audit)
+        doc = from_metadata(game, audit, manifest[elf]["tables"])
         validate(doc)
         payload = (json.dumps(doc, separators=(",", ":")) + "\n").encode()
         if hashlib.sha256(payload).hexdigest() != manifest[elf]["report"]:
@@ -327,7 +339,14 @@ def generate():
         # build_target calls this only after the complete binary passes comparison.
         linked = {n: (sources[obj], size, obj.name.endswith(".linked.o"))
                   for n, (obj, _, size) in functions.items()}
-        results[label] = inventory(label, texts, linked, yaml.safe_load(config.read_text()))
+        tables = []
+        for obj, section, address, size in build.LINKED_RODATA:
+            name = section.removeprefix(".rodata.")
+            if not section.startswith(".rodata.") or name not in functions or functions[name][0] != obj:
+                raise ValueError(f"{label}: switch table without its owning function: {section}")
+            tables.append(dict(name=name, address=address, size=size))
+        tables.sort(key=lambda entry: entry["address"])
+        results[label] = inventory(label, texts, linked, yaml.safe_load(config.read_text()), tables)
 
     for label, config in build.targets(VERSIONS, ["f1", "f2"]):
         if not build.build_target(label, config, report=capture):

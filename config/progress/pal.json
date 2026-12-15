@@ -1,24 +1,308 @@
 {
-  "inputs": "de2010185b592310679dab5b71fafc8b2908c6d8045c085605a5a4597d2299fa",
+  "inputs": "d482a9c4e091a699562871463f5f597848d46060063beec52020cd473053a5b3",
   "tools": {
-    "us_gameplay.py": "c3d7f51199bf55eb2004858a29fc4d24232e75b448f7729bcb708a9d9dde1527",
+    "us_gameplay.py": "b6baaf5f7cc353d32006eab196465abbacdbb09db0163a5fdbfc329979dea0c7",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
-    "region_progress.py": "0d52a029cd636072475b92b0bbf4b89ad765e2a9ab4b14690f055f3a6ad7414f"
+    "region_progress.py": "a34b47dfab7d27643afac2ff9052e83be12d97f8155414ca1845de95830b5704"
   },
   "SLES_515.89": {
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "08b05aca709824eaac0f143f22112270ea65d941250465790646ef388cd4c9c5",
-    "objects": "7e03a81003fb58af58bd3c2812c5ebc4c906edc2655432360e4a146ba6030e69",
-    "report": "af6ef8c01fc7f5efe1d524f311663b09b3f95f79d9a9b32b747596eeed710874"
+    "objects": "b2a66849ed60581cdad0633d2d74b1ca5ffc7c6277749189d072865afc78530f",
+    "report": "9e75f989c4b44adc2a5e50f6e574cf993422dbd423526539b1f27e6037011907",
+    "tables": [
+      {
+        "name": "TalkCond_Random",
+        "address": 7295248,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin800",
+        "address": 7295280,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin",
+        "address": 7295312,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_Health",
+        "address": 7295344,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_global_byte_four_b_ae",
+        "address": 7295600,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_active_enabled_linked",
+        "address": 7295728,
+        "size": 24
+      },
+      {
+        "name": "Scr_IfItemCount",
+        "address": 7300480,
+        "size": 24
+      },
+      {
+        "name": "Scr_IfDifficulty",
+        "address": 7300512,
+        "size": 24
+      },
+      {
+        "name": "probe_forward_proxy_guard",
+        "address": 7301056,
+        "size": 32
+      },
+      {
+        "name": "append_item_message_alpha_mode_state",
+        "address": 7308928,
+        "size": 24
+      }
+    ]
   },
   "SLES_533.19": {
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "b3d2d060b39cf739344d7de65c90d3899ac216bff0e1fb3c3bbdfb52ffbc4b02",
-    "objects": "a4c82f65784e5468ba97971229a69cfa3b33b98820edfa1408b94b39c52926a2",
-    "report": "fafde5b33505d74ec232722dd6450394431782b303c7ea2b31c9563a389cd866"
+    "objects": "2ab475e3889acb4f9d543c5526ed105f9e418937003f9cef65a0edaf35e10936",
+    "report": "37a76ebb7af5ee489cd112a5f06b70b383baaf18c5632ad1686ad65b81b5f930",
+    "tables": [
+      {
+        "name": "func_007100D0",
+        "address": 8132544,
+        "size": 32
+      },
+      {
+        "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
+        "address": 8133760,
+        "size": 32
+      },
+      {
+        "name": "dispatch_actor_ce_effect",
+        "address": 8134272,
+        "size": 44
+      },
+      {
+        "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
+        "address": 8134368,
+        "size": 24
+      },
+      {
+        "name": "Npc_StepWay",
+        "address": 8135344,
+        "size": 68
+      },
+      {
+        "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
+        "address": 8135456,
+        "size": 24
+      },
+      {
+        "name": "Char_NoteMotionSource",
+        "address": 8136080,
+        "size": 60
+      },
+      {
+        "name": "Char_GetMotionSet",
+        "address": 8136144,
+        "size": 60
+      },
+      {
+        "name": "func_005B7E40",
+        "address": 8136832,
+        "size": 28
+      },
+      {
+        "name": "func_005CB440",
+        "address": 8137120,
+        "size": 24
+      },
+      {
+        "name": "func_005CB4F0",
+        "address": 8137152,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_d18",
+        "address": 8137184,
+        "size": 24
+      },
+      {
+        "name": "func_005CB7D0",
+        "address": 8137248,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_Random",
+        "address": 8137280,
+        "size": 24
+      },
+      {
+        "name": "check_health_percent_condition",
+        "address": 8137376,
+        "size": 24
+      },
+      {
+        "name": "check_target_health_condition",
+        "address": 8137408,
+        "size": 24
+      },
+      {
+        "name": "func_005CC6C0",
+        "address": 8137568,
+        "size": 24
+      },
+      {
+        "name": "func_005CC760",
+        "address": 8137600,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_global_byte_four_b_ae",
+        "address": 8137632,
+        "size": 24
+      },
+      {
+        "name": "func_005CC9D0",
+        "address": 8137664,
+        "size": 24
+      },
+      {
+        "name": "func_005CCA80",
+        "address": 8137696,
+        "size": 24
+      },
+      {
+        "name": "func_005CCC30",
+        "address": 8137728,
+        "size": 24
+      },
+      {
+        "name": "check_visible_actor_count_condition",
+        "address": 8137760,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_fb0_byte",
+        "address": 8137792,
+        "size": 24
+      },
+      {
+        "name": "func_005CCFD0",
+        "address": 8137824,
+        "size": 24
+      },
+      {
+        "name": "func_005CD0C0",
+        "address": 8137856,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_signed_dcc_word",
+        "address": 8137888,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_CharacterNear",
+        "address": 8137920,
+        "size": 24
+      },
+      {
+        "name": "func_005DA9C0",
+        "address": 8138576,
+        "size": 72
+      },
+      {
+        "name": "func_005DD730",
+        "address": 8138944,
+        "size": 32
+      },
+      {
+        "name": "align_state64_play_two_descriptors_turn",
+        "address": 8140112,
+        "size": 28
+      },
+      {
+        "name": "play_visual36_descriptors125_126",
+        "address": 8140144,
+        "size": 24
+      },
+      {
+        "name": "restore_actor_by_mode",
+        "address": 8141088,
+        "size": 40
+      },
+      {
+        "name": "actor_action_one_states21_22_motion",
+        "address": 8141600,
+        "size": 24
+      },
+      {
+        "name": "actor_action_one_state5a_halfturn",
+        "address": 8141744,
+        "size": 24
+      },
+      {
+        "name": "func_0065B580",
+        "address": 8142048,
+        "size": 56
+      },
+      {
+        "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
+        "address": 8142400,
+        "size": 28
+      },
+      {
+        "name": "func_0067E8D0",
+        "address": 8142912,
+        "size": 28
+      },
+      {
+        "name": "func_006707D0",
+        "address": 8142944,
+        "size": 28
+      },
+      {
+        "name": "run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit",
+        "address": 8142976,
+        "size": 28
+      },
+      {
+        "name": "func_00681470",
+        "address": 8143008,
+        "size": 24
+      },
+      {
+        "name": "func_00672D00",
+        "address": 8143040,
+        "size": 32
+      },
+      {
+        "name": "func_00673030",
+        "address": 8143072,
+        "size": 24
+      },
+      {
+        "name": "func_00683340",
+        "address": 8143104,
+        "size": 28
+      },
+      {
+        "name": "func_006ADC00",
+        "address": 8143872,
+        "size": 28
+      },
+      {
+        "name": "init_action_wait_timers",
+        "address": 8143904,
+        "size": 24
+      }
+    ]
   }
 }

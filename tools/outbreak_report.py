@@ -10,7 +10,7 @@ MODULES = {
     "netaq": "Session services", "nethttp": "HTTPS", "netdnas": "DNAS", "insdnas": "DNAS installer",
 }
 KINDS = {"game": "Game code", "sdk": "Sony SDK", "middleware": "Middleware",
-         "runtime": "C and compiler runtime", "unknown": "Unclassified", "data": "Initialized data"}
+         "runtime": "C and compiler runtime", "unknown": "Unclassified", "data": "Unassigned data"}
 # Prefer the linked file. A symbol prefix is only a fallback for assembly with no source.
 SUBSYSTEMS = {
     "actors": ("Characters and AI", r"^(?:b_actor|char|actor|player|enemy|em[0-9a-f]{2}|partner|npc)"),
@@ -59,11 +59,11 @@ def classify(module, path, name):
     return "unknown", ""
 
 
-def measures(code=0, matched=0, data=0, functions=0, matches=0, complete=False):
+def measures(code=0, matched=0, data=0, functions=0, matches=0, complete=False, linked_data=0):
     # Assembly-backed data and NOLOAD constants never earn linked data credit.
-    return dict(total_code=code, matched_code=matched, total_data=data, matched_data=0,
+    return dict(total_code=code, matched_code=matched, total_data=data, matched_data=linked_data,
                 total_functions=functions, matched_functions=matches, complete_units=int(complete),
-                total_units=1, complete_code=code if complete else 0, complete_data=0)
+                total_units=1, complete_code=code if complete else 0, complete_data=linked_data if complete else 0)
 
 
 def summarize(items):
@@ -89,10 +89,33 @@ def report(units):
     return dict(version=2, measures=summarize([u["measures"] for u in units]), categories=categories, units=units)
 
 
-def units_for(module, rows, text_size, data_size, *, incomplete=()):
+def table_sizes(rows, tables, start, size):
+    """Each live gameplay switch table belongs to exactly one matching C function."""
+    sources = {r["name"]: r["source"] for r in rows if r["status"] in CREDIT}
+    sizes = defaultdict(int)
+    end = start
+    if not isinstance(tables, list):
+        raise ValueError("expected a list of switch tables")
+    for table in tables:
+        if not isinstance(table, dict) or set(table) != {"name", "address", "size"}:
+            raise ValueError("unexpected switch table metadata")
+        name, address, length = table["name"], table["address"], table["size"]
+        if (not isinstance(name, str) or not sources.get(name)
+                or type(address) is not int or type(length) is not int or address % 4 or length % 4
+                or not end <= address < address + length <= start + size):
+            raise ValueError("invalid or overlapping gameplay switch table")
+        sizes[sources[name]] += length
+        end = address + length
+    return sizes
+
+
+def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None, data_start=None):
     """Keep all of a source's functions together, including omitted functions with known definitions."""
     groups = defaultdict(list)
     partial = set(incomplete)
+    if tables is not None and (module != "game" or data_start is None):
+        raise ValueError("switch tables need the gameplay data range")
+    linked = table_sizes(rows, tables, data_start, data_size) if tables is not None else {}
     remaining = text_size
     for row in rows:
         remaining -= row["size"]
@@ -108,7 +131,8 @@ def units_for(module, rows, text_size, data_size, *, incomplete=()):
         raise ValueError(f"{module}: function bytes exceed text")
     if remaining:
         groups["unassigned/text"] = []
-    if data_size:
+    unassigned = data_size - sum(linked.values())
+    if unassigned:
         groups["unassigned/data"] = []
     units = []
     for key, members in sorted(groups.items()):
@@ -142,16 +166,20 @@ def units_for(module, rows, text_size, data_size, *, incomplete=()):
                                   fuzzy_match_percent=100.0 if ok else 0.0,
                                   metadata={"virtual_address": address}))
         code = remaining if key == "unassigned/text" else sum(r["size"] for r in members)
-        data = data_size if key == "unassigned/data" else 0
+        linked_data = linked.get(key, 0)
+        data = unassigned if key == "unassigned/data" else linked_data
         complete = bool(source and source not in partial and members and matches == len(members))
         metadata = dict(complete=complete, module_name=module, progress_categories=sorted(tags))
         if source:
             metadata["source_path"] = source
         else:
             metadata["auto_generated"] = True
-        count = measures(code, matched, data, len(members), matches, complete)
-        section = dict(name=".data" if data else ".text", size=str(data or code),
+        count = measures(code, matched, data, len(members), matches, complete, linked_data)
+        section = dict(name=".text" if code else ".data", size=str(code or data),
                        fuzzy_match_percent=100 * matched / code if code else 0.0, metadata={})
+        sections = [section]
+        if linked_data:
+            sections.append(dict(name=".rodata", size=str(linked_data), fuzzy_match_percent=100.0, metadata={}))
         units.append(dict(name=f"{module}/{key}", metadata=metadata, measures=summarize([count]),
-                          sections=[section], functions=functions))
+                          sections=sections, functions=functions))
     return units

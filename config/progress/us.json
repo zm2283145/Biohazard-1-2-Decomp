@@ -1,32 +1,988 @@
 {
-  "inputs": "de2010185b592310679dab5b71fafc8b2908c6d8045c085605a5a4597d2299fa",
+  "inputs": "d482a9c4e091a699562871463f5f597848d46060063beec52020cd473053a5b3",
   "tools": {
-    "us_gameplay.py": "c3d7f51199bf55eb2004858a29fc4d24232e75b448f7729bcb708a9d9dde1527",
+    "us_gameplay.py": "b6baaf5f7cc353d32006eab196465abbacdbb09db0163a5fdbfc329979dea0c7",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
-    "region_progress.py": "0d52a029cd636072475b92b0bbf4b89ad765e2a9ab4b14690f055f3a6ad7414f"
+    "region_progress.py": "a34b47dfab7d27643afac2ff9052e83be12d97f8155414ca1845de95830b5704"
   },
   "SLUS_207.65_v1.01": {
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "033ef9e208da6c28ac89e35b94ed1176fb6274f5be420ca6e1eb18152cfb3f90",
-    "objects": "361072c3bdd47c2146f4c3e8eca9544860927f9080a9fe49bfcf11856d6999a6",
-    "report": "1118266ff59ad5c66af85789832448260d417a924ca281d1c15641bb356e04f9"
+    "objects": "14d37fd6059bb62ba160c1b4b35d21c2ef8a86c3a707be88bf12942230959661",
+    "report": "0187bd17ae38cd95b29de6f1d945a5fe6e0b25c94c188726b7ba3631d80a85df",
+    "tables": [
+      {
+        "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
+        "address": 7593232,
+        "size": 32
+      },
+      {
+        "name": "dispatch_actor_ce_effect",
+        "address": 7593856,
+        "size": 44
+      },
+      {
+        "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
+        "address": 7593936,
+        "size": 24
+      },
+      {
+        "name": "Item_Combine",
+        "address": 7594480,
+        "size": 96
+      },
+      {
+        "name": "dispatch_routed_resource_operation",
+        "address": 7594608,
+        "size": 24
+      },
+      {
+        "name": "tick_four_decimal_digit_code_menu",
+        "address": 7594672,
+        "size": 28
+      },
+      {
+        "name": "Npc_StepWay",
+        "address": 7594880,
+        "size": 68
+      },
+      {
+        "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
+        "address": 7594992,
+        "size": 24
+      },
+      {
+        "name": "admit_cached_steering_target_inside_five_hundred_and_update_distance_band",
+        "address": 7595728,
+        "size": 56
+      },
+      {
+        "name": "Char_NoteMotionSource",
+        "address": 7595872,
+        "size": 60
+      },
+      {
+        "name": "Char_GetMotionSet",
+        "address": 7595936,
+        "size": 60
+      },
+      {
+        "name": "func_005B7E40",
+        "address": 7596464,
+        "size": 36
+      },
+      {
+        "name": "prepare_variant_f_saved_transform_interpolation_if_near_candidate",
+        "address": 7596512,
+        "size": 36
+      },
+      {
+        "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
+        "address": 7596832,
+        "size": 48
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d14",
+        "address": 7596992,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d16",
+        "address": 7597024,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_d18",
+        "address": 7597056,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_enabled_other_actor_count_in_local_actor_room_candidate",
+        "address": 7597088,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_active_other_actor",
+        "address": 7597120,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_Random",
+        "address": 7597152,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin800",
+        "address": 7597184,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin",
+        "address": 7597216,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_Health",
+        "address": 7597248,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_PartnerHealth",
+        "address": 7597280,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d28",
+        "address": 7597440,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d2c",
+        "address": 7597472,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_global_byte_four_b_ae",
+        "address": 7597504,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d30",
+        "address": 7597536,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_any_other_enabled_same_room_actor_distance_against_eight_hundred_candidate",
+        "address": 7597568,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_any_other_enabled_same_room_actor_distance_against_two_hundred_candidate",
+        "address": 7597600,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_active_enabled_linked",
+        "address": 7597632,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_fb0_byte",
+        "address": 7597664,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_d34",
+        "address": 7597696,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_d54",
+        "address": 7597728,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_signed_dcc_word",
+        "address": 7597760,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_CharacterNear",
+        "address": 7597792,
+        "size": 24
+      },
+      {
+        "name": "clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate",
+        "address": 7600032,
+        "size": 52
+      },
+      {
+        "name": "admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate",
+        "address": 7600096,
+        "size": 60
+      },
+      {
+        "name": "func_005DD730",
+        "address": 7600224,
+        "size": 32
+      },
+      {
+        "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
+        "address": 7600496,
+        "size": 24
+      },
+      {
+        "name": "func_005F0900",
+        "address": 7600528,
+        "size": 80
+      },
+      {
+        "name": "prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate",
+        "address": 7600608,
+        "size": 84
+      },
+      {
+        "name": "func_005F3C90",
+        "address": 7600752,
+        "size": 44
+      },
+      {
+        "name": "route_related_actor_release",
+        "address": 7600848,
+        "size": 36
+      },
+      {
+        "name": "align_state64_play_two_descriptors_turn",
+        "address": 7601088,
+        "size": 28
+      },
+      {
+        "name": "play_visual36_descriptors125_126",
+        "address": 7601120,
+        "size": 24
+      },
+      {
+        "name": "func_00629340",
+        "address": 7602016,
+        "size": 76
+      },
+      {
+        "name": "admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag",
+        "address": 7602096,
+        "size": 48
+      },
+      {
+        "name": "Char_Recover",
+        "address": 7602240,
+        "size": 40
+      },
+      {
+        "name": "actor_action_one_states21_22_motion",
+        "address": 7602736,
+        "size": 24
+      },
+      {
+        "name": "actor_action_one_state36_align",
+        "address": 7602832,
+        "size": 28
+      },
+      {
+        "name": "actor_action_one_state5a_halfturn",
+        "address": 7602912,
+        "size": 24
+      },
+      {
+        "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
+        "address": 7603344,
+        "size": 28
+      },
+      {
+        "name": "Scr_IfItemCount",
+        "address": 7603600,
+        "size": 24
+      },
+      {
+        "name": "Scr_IfDifficulty",
+        "address": 7603632,
+        "size": 24
+      },
+      {
+        "name": "Scr_IfPlayerTest",
+        "address": 7603696,
+        "size": 32
+      },
+      {
+        "name": "func_00665240",
+        "address": 7603824,
+        "size": 32
+      },
+      {
+        "name": "func_0066E160",
+        "address": 7603888,
+        "size": 28
+      },
+      {
+        "name": "tick_recover_to_state_4_3",
+        "address": 7603920,
+        "size": 28
+      },
+      {
+        "name": "func_0066F9B0",
+        "address": 7603952,
+        "size": 28
+      },
+      {
+        "name": "func_006707D0",
+        "address": 7603984,
+        "size": 28
+      },
+      {
+        "name": "run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit",
+        "address": 7604048,
+        "size": 28
+      },
+      {
+        "name": "func_00672D00",
+        "address": 7604080,
+        "size": 32
+      },
+      {
+        "name": "func_00673030",
+        "address": 7604112,
+        "size": 24
+      },
+      {
+        "name": "tick_motion_zero_and_reenter_bound_wait",
+        "address": 7604144,
+        "size": 28
+      },
+      {
+        "name": "probe_forward_proxy_guard",
+        "address": 7604176,
+        "size": 32
+      },
+      {
+        "name": "advance_actor_animation",
+        "address": 7604208,
+        "size": 28
+      },
+      {
+        "name": "update_saved_target_band",
+        "address": 7604288,
+        "size": 92
+      },
+      {
+        "name": "test_actor_6d_cached_target_class_one_within_500_candidate",
+        "address": 7605600,
+        "size": 24
+      },
+      {
+        "name": "append_item_message_alpha_mode_state",
+        "address": 7611792,
+        "size": 24
+      }
+    ]
   },
   "SLUS_207.65_v2.00": {
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "83fafe6fb9c7faab222b3c4276a85ad4640d71c26ce5ed8be64e11b5f32d4951",
-    "objects": "68cd119fe88c462096abd18d44a8d860f899979dbdaff96f0cbf73dc0efa3d5f",
-    "report": "c2441b77149adc75adec19e39a1ff9094d28fad67abcfa8cca76fcee48ef6bee"
+    "objects": "a91ce65cda8e727060e5665d146d1d31d7fa78fe96a8cec57cab7c327a0573dd",
+    "report": "0eac5b663d729160c98db5613ed7acc623ae96271810089c5fb1ae742c3a9cea",
+    "tables": [
+      {
+        "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
+        "address": 7594000,
+        "size": 32
+      },
+      {
+        "name": "dispatch_actor_ce_effect",
+        "address": 7594624,
+        "size": 44
+      },
+      {
+        "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
+        "address": 7594704,
+        "size": 24
+      },
+      {
+        "name": "Item_Combine",
+        "address": 7595248,
+        "size": 96
+      },
+      {
+        "name": "dispatch_routed_resource_operation",
+        "address": 7595376,
+        "size": 24
+      },
+      {
+        "name": "tick_four_decimal_digit_code_menu",
+        "address": 7595440,
+        "size": 28
+      },
+      {
+        "name": "Npc_StepWay",
+        "address": 7595648,
+        "size": 68
+      },
+      {
+        "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
+        "address": 7595760,
+        "size": 24
+      },
+      {
+        "name": "admit_cached_steering_target_inside_five_hundred_and_update_distance_band",
+        "address": 7596496,
+        "size": 56
+      },
+      {
+        "name": "Char_NoteMotionSource",
+        "address": 7596640,
+        "size": 60
+      },
+      {
+        "name": "Char_GetMotionSet",
+        "address": 7596704,
+        "size": 60
+      },
+      {
+        "name": "func_005B7E40",
+        "address": 7597232,
+        "size": 36
+      },
+      {
+        "name": "prepare_variant_f_saved_transform_interpolation_if_near_candidate",
+        "address": 7597280,
+        "size": 36
+      },
+      {
+        "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
+        "address": 7597600,
+        "size": 48
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d14",
+        "address": 7597760,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d16",
+        "address": 7597792,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_d18",
+        "address": 7597824,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_enabled_other_actor_count_in_local_actor_room_candidate",
+        "address": 7597856,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_active_other_actor",
+        "address": 7597888,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_Random",
+        "address": 7597920,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin800",
+        "address": 7597952,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin",
+        "address": 7597984,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_Health",
+        "address": 7598016,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_PartnerHealth",
+        "address": 7598048,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d28",
+        "address": 7598208,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d2c",
+        "address": 7598240,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_global_byte_four_b_ae",
+        "address": 7598272,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d30",
+        "address": 7598304,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_any_other_enabled_same_room_actor_distance_against_eight_hundred_candidate",
+        "address": 7598336,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_any_other_enabled_same_room_actor_distance_against_two_hundred_candidate",
+        "address": 7598368,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_active_enabled_linked",
+        "address": 7598400,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_fb0_byte",
+        "address": 7598432,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_d34",
+        "address": 7598464,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_d54",
+        "address": 7598496,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_signed_dcc_word",
+        "address": 7598528,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_CharacterNear",
+        "address": 7598560,
+        "size": 24
+      },
+      {
+        "name": "clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate",
+        "address": 7600800,
+        "size": 52
+      },
+      {
+        "name": "admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate",
+        "address": 7600864,
+        "size": 60
+      },
+      {
+        "name": "func_005DD730",
+        "address": 7600992,
+        "size": 32
+      },
+      {
+        "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
+        "address": 7601264,
+        "size": 24
+      },
+      {
+        "name": "func_005F0900",
+        "address": 7601296,
+        "size": 80
+      },
+      {
+        "name": "prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate",
+        "address": 7601376,
+        "size": 84
+      },
+      {
+        "name": "func_005F3C90",
+        "address": 7601520,
+        "size": 44
+      },
+      {
+        "name": "route_related_actor_release",
+        "address": 7601616,
+        "size": 36
+      },
+      {
+        "name": "align_state64_play_two_descriptors_turn",
+        "address": 7601856,
+        "size": 28
+      },
+      {
+        "name": "play_visual36_descriptors125_126",
+        "address": 7601888,
+        "size": 24
+      },
+      {
+        "name": "func_00629340",
+        "address": 7602784,
+        "size": 76
+      },
+      {
+        "name": "admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag",
+        "address": 7602864,
+        "size": 48
+      },
+      {
+        "name": "Char_Recover",
+        "address": 7603008,
+        "size": 40
+      },
+      {
+        "name": "actor_action_one_states21_22_motion",
+        "address": 7603504,
+        "size": 24
+      },
+      {
+        "name": "actor_action_one_state36_align",
+        "address": 7603600,
+        "size": 28
+      },
+      {
+        "name": "actor_action_one_state5a_halfturn",
+        "address": 7603680,
+        "size": 24
+      },
+      {
+        "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
+        "address": 7604112,
+        "size": 28
+      },
+      {
+        "name": "Scr_IfItemCount",
+        "address": 7604368,
+        "size": 24
+      },
+      {
+        "name": "Scr_IfDifficulty",
+        "address": 7604400,
+        "size": 24
+      },
+      {
+        "name": "Scr_IfPlayerTest",
+        "address": 7604464,
+        "size": 32
+      },
+      {
+        "name": "func_00665240",
+        "address": 7604592,
+        "size": 32
+      },
+      {
+        "name": "func_0066E160",
+        "address": 7604656,
+        "size": 28
+      },
+      {
+        "name": "tick_recover_to_state_4_3",
+        "address": 7604688,
+        "size": 28
+      },
+      {
+        "name": "func_0066F9B0",
+        "address": 7604720,
+        "size": 28
+      },
+      {
+        "name": "func_006707D0",
+        "address": 7604752,
+        "size": 28
+      },
+      {
+        "name": "run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit",
+        "address": 7604816,
+        "size": 28
+      },
+      {
+        "name": "func_00672D00",
+        "address": 7604848,
+        "size": 32
+      },
+      {
+        "name": "func_00673030",
+        "address": 7604880,
+        "size": 24
+      },
+      {
+        "name": "tick_motion_zero_and_reenter_bound_wait",
+        "address": 7604912,
+        "size": 28
+      },
+      {
+        "name": "probe_forward_proxy_guard",
+        "address": 7604944,
+        "size": 32
+      },
+      {
+        "name": "advance_actor_animation",
+        "address": 7604976,
+        "size": 28
+      },
+      {
+        "name": "update_saved_target_band",
+        "address": 7605056,
+        "size": 92
+      },
+      {
+        "name": "test_actor_6d_cached_target_class_one_within_500_candidate",
+        "address": 7606368,
+        "size": 24
+      },
+      {
+        "name": "append_item_message_alpha_mode_state",
+        "address": 7612560,
+        "size": 24
+      }
+    ]
   },
   "SLUS_209.84": {
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "6e6d2c26c6a75eb19b4f92ad1b29a2f3487675de5f52592b3c9c06ebc225df80",
-    "objects": "56e765f74aaca360233d0de9739e8a5c08656e29b714ddfdce7cedf0db34b8ba",
-    "report": "4f29c4e6c827a1289b63c9086db6a7281f6eacf1081031e93da52513ab3d78ba"
+    "objects": "37553d42049bcb6804cfa3913548343dc6530841797636878fe48294f0264148",
+    "report": "78da4d8a08346962a0c50f4a9d774b3e5d60a1c0897eb2615dea31ef8e257de5",
+    "tables": [
+      {
+        "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
+        "address": 7996144,
+        "size": 32
+      },
+      {
+        "name": "dispatch_actor_ce_effect",
+        "address": 7996784,
+        "size": 44
+      },
+      {
+        "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
+        "address": 7996880,
+        "size": 24
+      },
+      {
+        "name": "Item_Combine",
+        "address": 7997152,
+        "size": 104
+      },
+      {
+        "name": "Npc_StepWay",
+        "address": 7997920,
+        "size": 68
+      },
+      {
+        "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
+        "address": 7998032,
+        "size": 24
+      },
+      {
+        "name": "Char_NoteMotionSource",
+        "address": 7998656,
+        "size": 60
+      },
+      {
+        "name": "Char_GetMotionSet",
+        "address": 7998720,
+        "size": 60
+      },
+      {
+        "name": "func_005B7E40",
+        "address": 7999408,
+        "size": 28
+      },
+      {
+        "name": "func_005CB440",
+        "address": 7999936,
+        "size": 24
+      },
+      {
+        "name": "func_005CB4F0",
+        "address": 7999968,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_d18",
+        "address": 8000000,
+        "size": 24
+      },
+      {
+        "name": "func_005CB7D0",
+        "address": 8000064,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_Random",
+        "address": 8000096,
+        "size": 24
+      },
+      {
+        "name": "check_health_percent_condition",
+        "address": 8000192,
+        "size": 24
+      },
+      {
+        "name": "check_target_health_condition",
+        "address": 8000224,
+        "size": 24
+      },
+      {
+        "name": "func_005CC6C0",
+        "address": 8000384,
+        "size": 24
+      },
+      {
+        "name": "func_005CC760",
+        "address": 8000416,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_global_byte_four_b_ae",
+        "address": 8000448,
+        "size": 24
+      },
+      {
+        "name": "func_005CC9D0",
+        "address": 8000480,
+        "size": 24
+      },
+      {
+        "name": "func_005CCA80",
+        "address": 8000512,
+        "size": 24
+      },
+      {
+        "name": "func_005CCC30",
+        "address": 8000544,
+        "size": 24
+      },
+      {
+        "name": "check_visible_actor_count_condition",
+        "address": 8000576,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_indexed_actor_fb0_byte",
+        "address": 8000608,
+        "size": 24
+      },
+      {
+        "name": "func_005CCFD0",
+        "address": 8000640,
+        "size": 24
+      },
+      {
+        "name": "func_005CD0C0",
+        "address": 8000672,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_signed_dcc_word",
+        "address": 8000704,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_CharacterNear",
+        "address": 8000736,
+        "size": 24
+      },
+      {
+        "name": "func_005DA9C0",
+        "address": 8001840,
+        "size": 72
+      },
+      {
+        "name": "func_005DD730",
+        "address": 8002208,
+        "size": 32
+      },
+      {
+        "name": "align_state64_play_two_descriptors_turn",
+        "address": 8004080,
+        "size": 28
+      },
+      {
+        "name": "play_visual36_descriptors125_126",
+        "address": 8004112,
+        "size": 24
+      },
+      {
+        "name": "restore_actor_by_mode",
+        "address": 8005088,
+        "size": 40
+      },
+      {
+        "name": "actor_action_one_states21_22_motion",
+        "address": 8005648,
+        "size": 24
+      },
+      {
+        "name": "actor_action_one_state5a_halfturn",
+        "address": 8005792,
+        "size": 24
+      },
+      {
+        "name": "func_0065B580",
+        "address": 8006256,
+        "size": 56
+      },
+      {
+        "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
+        "address": 8006688,
+        "size": 28
+      },
+      {
+        "name": "Scr_IfItemCount",
+        "address": 8006992,
+        "size": 24
+      },
+      {
+        "name": "func_0067E8D0",
+        "address": 8007248,
+        "size": 28
+      },
+      {
+        "name": "func_006707D0",
+        "address": 8007280,
+        "size": 28
+      },
+      {
+        "name": "run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit",
+        "address": 8007312,
+        "size": 28
+      },
+      {
+        "name": "func_00681470",
+        "address": 8007344,
+        "size": 24
+      },
+      {
+        "name": "func_00672D00",
+        "address": 8007376,
+        "size": 32
+      },
+      {
+        "name": "func_00673030",
+        "address": 8007408,
+        "size": 24
+      },
+      {
+        "name": "func_00683340",
+        "address": 8007440,
+        "size": 28
+      },
+      {
+        "name": "func_006ADC00",
+        "address": 8008448,
+        "size": 28
+      },
+      {
+        "name": "init_action_wait_timers",
+        "address": 8008480,
+        "size": 24
+      },
+      {
+        "name": "append_item_message_alpha_mode_state",
+        "address": 8013152,
+        "size": 24
+      },
+      {
+        "name": "func_007100D0",
+        "address": 8014752,
+        "size": 32
+      },
+      {
+        "name": "MotionEvents_007102B0",
+        "address": 8014864,
+        "size": 128
+      }
+    ]
   }
 }

@@ -3,7 +3,7 @@
 
 Run python -I tools/us_gameplay.py --all-regions after staging the Japanese builds.
 The JP gameplay overlay and main executable supply extra evidence for single-caller symbols.
-Only a verified linker section earns credit. Gaps and data still come from the disc.
+Only a verified linker section earns credit. The disc supplies all gaps between code and switch tables.
 """
 import argparse
 import hashlib
@@ -630,7 +630,10 @@ def verify(version, functions, inputs):
         raise ValueError(f"{version}: no gameplay matches")
     link(directory, overlay, load, size, selected)
     matches = [dict(name=f.name, source=f.source, address=start, size=len(f.code)) for start, f, _, _ in selected]
-    doc = dict(version=version, module="game", address=base, inputs=inputs, tools=gameplay_tools(),
+    tables = [dict(name=f.name, address=table, size=len(f.table))
+              for _, f, _, table in selected if table is not None]
+    tables.sort(key=lambda entry: entry["address"])
+    doc = dict(version=version, module="game", address=base, inputs=inputs, tools=gameplay_tools(), tables=tables,
                text_sha256=hashlib.sha256(overlay[64:64 + size]).hexdigest(),
                overlay_sha256=hashlib.sha256(overlay).hexdigest(), matches=matches)
     inventory(base, overlay[64:64 + size], matches)

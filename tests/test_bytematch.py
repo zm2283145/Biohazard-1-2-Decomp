@@ -18,6 +18,35 @@ def function(name, status, size=16):
 
 
 class ReportTests(unittest.TestCase):
+    def test_live_switch_tables(self):
+        rows = [function("dispatch", "shared")]
+        tables = [dict(name="dispatch", address=0x2000, size=12),
+                  dict(name="dispatch", address=0x2010, size=16)]
+        for complete in (True, False):
+            if not complete:
+                rows.append(function("missing", "draft"))
+            doc = report(units_for("game", rows, 48, 64, tables=tables, data_start=0x2000))
+            bytematch.validate(doc)
+            m = doc["measures"]
+            self.assertEqual((m["total_data"], m["matched_data"]), ("64", "28"))
+            self.assertEqual(m["complete_data"], "28" if complete else "0")
+            self.assertEqual(m["matched_code"], "16")
+        unit = next(u for u in doc["units"] if u["functions"])
+        unit["measures"]["matched_data"] = "32"
+        with self.assertRaises(ValueError):
+            bytematch.validate(report(doc["units"]))
+
+    def test_reject_unsupported_tables(self):
+        rows = [function("one", "shared"), function("two", "draft")]
+        table = dict(name="one", address=0x2000, size=16)
+        for tables in ([table, table], [dict(table, address=0x1ffc)], [dict(table, size=36)],
+                       [dict(table, size=3)], [dict(table, size=0)], [dict(table, name="two")],
+                       [dict(table, name="unknown")], [dict(table, data="bytes")], {}):
+            with self.assertRaises(ValueError):
+                units_for("game", rows, 32, 32, tables=tables, data_start=0x2000)
+        with self.assertRaises(ValueError):
+            units_for("main", rows, 32, 32, tables=[table], data_start=0x2000)
+
     def test_partial_file(self):
         rows = [function("one", "shared"), function("two", "draft"), function("three", "skipped")]
         doc = report(units_for("main", rows, 64, 32))
@@ -201,7 +230,7 @@ class ReportTests(unittest.TestCase):
         text = bytes(32)
         evidence = dict(version="SLUS_207.65_v1.01", module="game", inputs="build", tools=gameplay_tools(),
                         address=0x1000,
-                        overlay_sha256="overlay", text_sha256=digest(text), matches=[])
+                        overlay_sha256="overlay", text_sha256=digest(text), tables=[], matches=[])
         self.assertIn(b"address,size,name,source", verified_inventory(
             "SLUS_207.65_v1.01", "build", 0x1000, text, "overlay", evidence))
         for change in (dict(version="SLUS_207.65_v2.00"), dict(inputs="old"), dict(tools={}),
@@ -214,7 +243,7 @@ class ReportTests(unittest.TestCase):
         donor = dict(name="one", source="src/shared/game/enemyresponse.c", address=0x1000,
                      size=8, status="shared")
         evidence = dict(version="SLES_515.89", module="game", inputs="build", tools=gameplay_tools(),
-                        address=0x1000, overlay_sha256="overlay", text_sha256=digest(text), matches=[{k: v for k, v in donor.items() if k != "status"}])
+                        address=0x1000, overlay_sha256="overlay", text_sha256=digest(text), tables=[], matches=[{k: v for k, v in donor.items() if k != "status"}])
         for other in ("SLES_533.19", "SLUS_207.65_v1.01"):
             with self.assertRaises(ValueError):
                 verified_inventory(other, "build", 0x1000, text, "overlay", evidence)

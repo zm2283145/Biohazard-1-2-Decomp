@@ -249,10 +249,17 @@ def c_addr_syms(label):
     return sorted(set(out))
 
 
-# C functions' jump tables: {func: (obj, section, size)}. Each is linked at the address of the original
-# function's table (which the data asm still holds, with the same values) so the code refers to it there.
+# C functions' jump tables: {func: (obj, section, size)}. The JP gameplay builds link them live.
+# These four functions match in .text but their switches still target different case labels.
+# Keep the table bytes from assembly until the C case layout matches as well.
+GAME_TABLE_FALLBACK = {
+    "f1.game": {"Player_RoomStartOther", "classify_actor_action_A2"},
+    "f2.game": {"func_005E4A60", "update_saved_target_band"},
+}
 JUMP_TABLES = {}
 JT_PLACED = []
+# (object, section, address, size) from a verified game overlay. No alignment padding.
+LINKED_RODATA = []
 # Sections of shared sources' functions this game doesn't link (shared_links): discarded at link
 DISCARDED = []
 # C float and double constants (Metrowerks `.lit.L<n>` sections): {(object, section): address}. Like jump tables they
@@ -693,7 +700,72 @@ def assemble(src, b):
     return obj
 
 
+def game_tables(tables):
+    """Expand MW's per-function rodata. A function may have two identically named switch tables."""
+    result = []
+    for obj, sec, address in sorted(tables, key=lambda t: t[2]):
+        sizes = [size for section, size in mwo_sections.sections(obj) if section == sec]
+        if not sizes or address % 16:
+            sys.exit(f"{obj}: invalid game table {sec} at {address:#x}")
+        for size in sizes:
+            if size <= 0 or size % 4 or (result and address < result[-1][2] + result[-1][3]):
+                sys.exit(f"{obj}: invalid or overlapping game table {sec} at {address:#x}")
+            result.append((obj, sec, address, size))
+            address = (address + size + 15) & ~15
+    return result
+
+
+def splice_game_data(src, live, tables, b, vram, off, abs_syms):
+    """Keep the original data assembly around live switch tables, including trailing strings."""
+    wanted = {addr: (obj, sec, size) for obj, sec, addr, size in tables}
+    chunks = [(".data", off)]
+    pattern = r"^nonmatching (jtbl_\w+)\n\ndlabel \1\n((?:[ \t]+/\* [^\n]+ \*/ \.word 0x\w+\n)+)enddlabel \1$"
+
+    def replace(m):
+        # File 2's symbols can use File 1's names. Use the actual address from splat.
+        addr = int(m[2].split()[2], 16)
+        if addr not in wanted:
+            return m[0]
+        obj, sec, size = wanted.pop(addr)
+        words = m[2].splitlines(keepends=True)
+        if size > len(words) * 4:
+            sys.exit(f"{src}: {sec} exceeds {m[1]}")
+        abs_syms.append((m[1], addr))
+        end = addr + size
+        tail = "".join(words[size // 4:])
+        # GNU ld gathers every input section with the same name in one step.
+        # Only the alignment fill between two such sections can be omitted.
+        following = wanted.get((end + 15) & ~15)
+        if following and following[:2] == (obj, sec):
+            if any(not w.rstrip().endswith(" 0x00000000") for w in tail.splitlines()):
+                sys.exit(f"{src}: nonzero alignment after {m[1]}")
+            return ""
+        chunk = f".game_data_{end:x}"
+        chunks.append((chunk, end - vram))
+        return f'.section {chunk}, "aw"\n' + tail
+
+    body = re.sub(pattern, replace, src.read_text(), flags=re.M)
+    if wanted:
+        sys.exit(f"{src}: no switch table at {min(wanted):#x}")
+    split = b / "chunks" / "game_data.s"
+    split.write_text(body)
+    obj = assemble(split, b)
+    pieces = [(obj, section, offset) for section, offset in chunks]
+    pieces += [(obj, sec, addr - vram) for obj, sec, addr in live]
+    return sorted(pieces, key=lambda p: p[2])
+
+
+def verify_game_tables(link_map, tables):
+    """Require every table in the live load section with its own object, address and size."""
+    text = link_map.read_text().split("\n.load0 ", 1)[1].split("\n.load0_bss", 1)[0]
+    entries = re.findall(r"^ (\.rodata\.\S+)\s+(0x\w+)\s+(0x\w+) (\S+)$", text, re.M)
+    actual = [(ROOT / obj, sec, int(a, 16), int(n, 16)) for sec, a, n, obj in entries]
+    if actual != tables:
+        sys.exit(f"{link_map}: linked game tables differ from the expected input sections")
+
+
 def build_target(label, cfgp, quiet=False, report=None):
+    LINKED_RODATA.clear()
     cfg = yaml.safe_load(cfgp.read_text())
     o = cfg["options"]
     orig, asm, b = ROOT / o["target_path"], ROOT / o["asm_path"], ROOT / o["build_path"]
@@ -755,21 +827,34 @@ def build_target(label, cfgp, quiet=False, report=None):
             if sec.startswith(".text."):
                 objmap[s_] = s_
 
+    live, noload = [], []
+    for entry in JT_PLACED:
+        if label in GAME_TABLE_FALLBACK and entry[1][8:] not in GAME_TABLE_FALLBACK[label]:
+            live.append(entry)
+        else:
+            noload.append(entry)
+    tables = game_tables(live)
     ld = ["SECTIONS", "{"]
     if o.get("gp_value") is not None:
         ld.append(f"    _gp = {o['gp_value']:#x};")
     for name, vram, _, objs, bss in loads:
         # SUBALIGN(1): every piece is pinned to its original offset, so the 16-byte
         # section alignment gas gives MIPS objects must not move it
-        ld.append(f"    .{name} {vram:#x} : SUBALIGN(1) {{")
+        # The game overlay preserves MW's 16-byte alignment between same-name tables.
+        align = "" if tables else " SUBALIGN(1)"
+        ld.append(f"    .{name} {vram:#x} :{align} {{")
         for s, sec, off in objs:
-            ld.append(f"        . = {off:#x};")
-            ld.append(f"        {objmap[s].relative_to(ROOT)}({sec});")
+            pieces = [(objmap[s], sec, off)]
+            if tables and sec == ".data":
+                pieces = splice_game_data(s, live, tables, b, vram, off, abs_syms)
+            for obj, section, offset in pieces:
+                ld.append(f"        . = {offset:#x};")
+                ld.append(f"        {obj.relative_to(ROOT)}({section});")
         ld.append("    }")
         for s, sec, bvram in bss:
             at = f"{bvram:#x} " if bvram is not None else ""
             ld.append(f"    .{name}_bss {at}(NOLOAD) : {{ {objmap[s].relative_to(ROOT)}({sec}); }}")
-    for jobj, jsec, ja in JT_PLACED:
+    for jobj, jsec, ja in noload:
         ld.append(f"    .jt{jsec.replace('.', '_')} {ja:#x} (NOLOAD) : {{ {jobj.relative_to(ROOT)}({jsec}); }}")
     for n, ((lobj, lsec), la) in enumerate(sorted(LIT_PLACED.items(), key=lambda kv: kv[1])):
         ld.append(f"    .lit{n} {la:#x} (NOLOAD) : SUBALIGN(1) {{ {lobj.relative_to(ROOT)}({lsec}); }}")
@@ -811,6 +896,9 @@ def build_target(label, cfgp, quiet=False, report=None):
 
     cnote = f"  ({n_c} functions from C, {c_bytes:,} bytes)" if n_c else ""
     if out == data:
+        if tables:
+            verify_game_tables(b / "link.map", tables)
+            LINKED_RODATA.extend(tables)
         if report:
             report(label, texts, cfuncs, source_paths)
         if not quiet:
