@@ -3108,7 +3108,7 @@ game	006612F0	12	script_op_store_banked_halfword_4ba420	C
 game	00661320	73	Scr_IfPlayerInRoom	C	634640 65AAF0
 game	00661450	89	Scr_IfAllPlayersInRoom	C	634640 65AAF0
 game	006615C0	65	script_op_condition_any_actor_excluded_predicate	C	634640 65AAF0
-game	006616D0	95	func_006616D0	left	634640 65AAF0
+game	006616D0	95	Scr_IfPlayerCountInRoom	C	634640 65AAF0
 game	00661850	54	Scr_IfOurKind	C	65AAF0
 game	00661930	191	Scr_IfPlayerTest	C	634640 65AAF0
 game	00661C30	107	Scr_SetFlagWhenInZone	C	634640 5AC010 5403E0
@@ -3121,7 +3121,7 @@ game	00662290	60	script_op_arm_type35_records	C
 game	00662380	14	Scr_SetEnemyGroupGone	C	
 game	006623C0	40	script_op_clear_flag	C	64F710
 game	00662460	11	script_op_three_byte_adapter_5a8f40	C	578AA0
-game	00662490	93	script_op_flag_from_type12_region_entity_scan_candidate	left	5AC010 5403E0
+game	00662490	93	Scr_SetFlagWhenEnemiesInZone	C	5AC010 5403E0
 game	00662610	35	script_op_update_matching_scene_record_transform	C	
 game	006626A0	185	script_op_scenario1c_reassign_type1b_room_candidate	left	634640
 game	00662990	63	script_op_set_resource_quantity_with_cap_candidate	C	584500 583E30 583EA0 5628C0

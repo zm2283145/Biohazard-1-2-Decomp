@@ -319,6 +319,66 @@ s32 script_op_condition_any_actor_excluded_predicate(s32 *args) {
     return 2;
 }
 
+/* Op 0x153 checks the number of characters in room args[0]. For args[1] above 6, subtract
+   6 and count those out of the game. 5 means any, 6 means everyone. Room -1 tests the
+   total number of characters directly. */
+s32 Scr_IfPlayerCountInRoom(u32 *args) {
+    u32 room;
+    s32 condition;
+    u32 expected;
+    u32 count;
+    u32 i;
+    s32 inGame;
+    s32 outOfGame;
+    DrawObjFull *p;
+    s32 result;
+
+    room = args[0];
+    expected = args[1];
+    condition = args[2];
+    count = 0;
+    inGame = 1;
+    outOfGame = 0;
+    D_0048BEE8[D_0048BF51[0]]++;
+    if (room == -1) {
+        if (expected == D_0023BE14) {
+            count = 1;
+        }
+    } else {
+        if (expected > 6) {
+            expected -= 6;
+            inGame = 0;
+            outOfGame = 1;
+        }
+        if (expected == 6) {
+            expected = D_0023BE14;
+        }
+        for (i = 0; i < D_0023BE14; i++) {
+            p = &D_00476DD0[i];
+            if (room == p->room) {
+                if ((u8)Char_IsOutOfGame(p, 0) == 0) {
+                    count += inGame;
+                } else {
+                    count += outOfGame;
+                }
+            }
+        }
+        if (expected != 5) {
+            if (expected != count) {
+                count = 0;
+            } else {
+                count = 1;
+            }
+        }
+    }
+    result = 0;
+    if ((condition == 1 && count == 0) || (condition == 0 && count != 0)) {
+        Script_SkipFalseIf();
+        result = 2;
+    }
+    return result;
+}
+
 /* Script op: rewrites the position and one word of the first scene record that matches the given two bytes. */
 s32 script_op_update_matching_scene_record_transform(u32 *args) {
     u16 w;

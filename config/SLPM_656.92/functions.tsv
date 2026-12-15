@@ -3256,8 +3256,7 @@ game	00673A60	14	func_00673A60	C
 game	00673AA0	40	script_op_clear_flag	C	660640
 game	00673B40	11	func_00673B40	C	57D660
 game	00673B70	11	func_00673B70	C	57D6F0
-game	00673BA0	36	script_op_flag_from_type12_region_entity_scan_candidate	left	
-game	00673C30	57	f2_func_00673C30	left	5AE910 5433F0
+game	00673BA0	93	Scr_SetFlagWhenEnemiesInZone	C	5AE910 5433F0
 game	00673D20	35	script_op_update_matching_scene_record_transform	C	
 game	00673DB0	60	f2_func_00673DB0	C	5892E0 588CC0 588D30 566AF0
 game	00673EA0	10	func_00673EA0	C	566C30

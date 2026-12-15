@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,790 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,788 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1324,7 +1324,6 @@ The scripts that run a room's events.
 | `func_0066E770` | `game` 0066E770 | 33 | [draft](../../src/game/scripts/scripts_f2.c#L468) | Script op: for each player whose byte at 0xBB0 equals the op's byte at +0, records the op's bytes at +4 and +8 in that player's row and, when the player's kind equals the local player, sets a flag |
 | `Script_Update` | `game` 0066BD40 | 34 | [the other game's C](../../src/game/scripts/scripts_4.c#L235) | Each frame: the delayed flags, thread 0, clear\_active\_byte\_in\_sixteen\_interaction\_records, thread 1, then the zones of kind 11 |
 | `func_006D2500` | `game` 006D2500 | 35 | [scripts_21_f2.c](../../src/game/scripts/scripts_21_f2.c) | Called by func\_006D16C0, func\_006D1C90. Calls Char\_IsOutOfGame |
-| `script_op_flag_from_type12_region_entity_scan_candidate` | `game` 00673BA0 | 36 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Its name says: script op flag from type12 region entity scan |
 | `func_0066EF90` | `game` 0066EF90 | 38 | [draft](../../src/game/scripts/scripts_f2.c#L529) | Script op: finds the room entity table entry whose id equals the op's first word (remapped through D\_0048BE80 from 200 up) and unregisters it |
 | `func_006D2460` | `game` 006D2460 | 38 | [scripts_21_f2.c](../../src/game/scripts/scripts_21_f2.c) | Called by func\_006D16C0, func\_006D1C90. Calls Char\_IsOutOfGame |
 | `func_00671450` | `game` 00671450 | 44 | [draft](../../src/game/scripts/scripts_f2.c#L684) | Script op: copies one halfword into the table at D\_004776E0, taken from the table at D\_007253B0 for values below 100 or from the scenario block otherwise; always returns 0 |
@@ -1332,7 +1331,6 @@ The scripts that run a room's events.
 | `func_006D4A40` | `game` 006D4A40 | 54 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006C4410. Calls func\_006D4B20, func\_006D4F90 |
 | `func_006E4F50` | `game` 006E4F50 | 54 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls PlayerFlag\_Put, Job\_Clear |
 | `func_006D9680` | `game` 006D9680 | 55 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Nothing known yet |
-| `f2_func_00673C30` | `game` 00673C30 | 57 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Calls Zone\_Contains, EvFlag\_PutAsOurs |
 | `func_006E4390` | `game` 006E4390 | 59 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls spawn\_yaw\_effect5c\_then\_selector5\_directional\_burst\_candidate, Job\_Clear, func\_005B10D0 |
 | `func_006D4BC0` | `game` 006D4BC0 | 60 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006CF660, func\_006D09B0. Calls func\_006D4B20 |
 | `func_006E4290` | `game` 006E4290 | 63 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls spawn\_effect\_by\_id\_palette\_with\_optional\_vector\_and\_counter\_candidate, Job\_Clear, func\_005B1210 |

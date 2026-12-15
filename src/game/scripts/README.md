@@ -8,6 +8,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [enemy_zone.c](enemy_zone.c)
+
+| Function | What it does |
+|---|---|
+| `Scr_SetFlagWhenEnemiesInZone` | Op 0x167 raises the event or scene flag for enemies with scene flag args[3] |
+
 ### [scripts.c](scripts.c)
 
 | Function | What it does |
@@ -506,6 +512,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `script_op_condition_alternate_flag_transition_pair` | Script condition on a pair of flag banks (D_0048AC10 and D_0048ACD0): with the second word set both bits must be set and clear respectively to continue, ... |
 | `func_00660F70` | Script op: like script_op_restart_type_five_byte_parameter_candidate with the full parameter set |
 | `script_op_condition_any_actor_excluded_predicate` | Script condition over the actors (D_00476DD0, D_0023BE14 of them): with the flag set it skips the false branch as soon as one is out of the game; with the flag ... |
+| `Scr_IfPlayerCountInRoom` | Op 0x153 checks the number of characters in room args[0] |
 | `script_op_update_matching_scene_record_transform` | Script op: rewrites the position and one word of the first scene record that matches the given two bytes |
 | `script_op_set_resource_quantity_with_cap_candidate` | Script op: sets the owned item's count, capped at its maximum; an item that cannot be kept at zero is taken from its holder instead |
 | `script_op_set_session_flag_from_actor_resource_test` | Script op: sets or clears a bit of the session flag words according to Char_FindItemSlot on the local player |

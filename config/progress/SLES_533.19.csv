@@ -829,7 +829,7 @@ address,size,name,source
 0x5f45a0,132,construct_secondary_follow_work_with_parent_variant_and_shared_render_callback,src/game/player/player_17.c
 0x5f4630,160,,
 0x5f46d0,432,,
-0x5f4880,128,,
+0x5f4880,116,initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch,src/game/player/player_7.c
 0x5f4900,368,,
 0x5f4a70,528,,
 0x5f4c80,640,,
@@ -2092,7 +2092,7 @@ address,size,name,source
 0x66cf60,304,,
 0x66d090,80,,
 0x66d0e0,320,hold_actor_hidden_until_scene_ready,src/game/player/player_36_f2.c
-0x66d220,368,,
+0x66d220,356,func_005D7F70,src/game/player/player_20_f2.c
 0x66d390,656,,
 0x66d620,704,,
 0x66d8e0,928,,
@@ -3019,7 +3019,7 @@ address,size,name,source
 0x6c8fd0,608,,
 0x6c9230,344,func_0062D980,src/game/player/player_20_f2.c
 0x6c9390,244,reroll_actor_step,src/game/player/player_30_f2.c
-0x6c9490,448,,
+0x6c9490,448,select_actor_target_response_then_adjust_approach_turn_and_restore_phase,src/game/player/player_45_f2.c
 0x6c9650,624,,
 0x6c98c0,348,choose_response_action,src/game/player/player_30_f2.c
 0x6c9a20,88,func_0062E170,src/game/player/player_30_f2.c
@@ -3175,7 +3175,7 @@ address,size,name,source
 0x6d9100,76,start_nearby_related_actor_request_and_clear_interaction_bytes_candidate,src/game/player/player_3.c
 0x6d9150,100,func_0063D680,src/game/player/player_30_f2.c
 0x6d91c0,80,,
-0x6d9210,64,,
+0x6d9210,60,set_actor_flag_10000_and_local_status_byte_on_authority_candidate,src/game/player/player.c
 0x6d9250,212,Player_StepHeldStill,src/game/player/player.c
 0x6d9330,480,,
 0x6d9510,1024,,
@@ -3962,7 +3962,7 @@ address,size,name,source
 0x719a50,164,play_motion_38_in_pose_mode_zero,src/game/enemies/zombie/zombie_2.c
 0x719b00,168,play_motion_3a_plus_variant,src/game/enemies/zombie/zombie_2.c
 0x719bb0,448,,
-0x719d70,432,,
+0x719d70,428,func_0066EE30,src/game/enemies/zombie/zombie_24_f2.c
 0x719f20,396,func_0066EFE0,src/game/enemies/zombie/zombie_24_f2.c
 0x71a0b0,112,,
 0x71a120,104,func_0067E100,src/game/enemies/zombie/fade_f2.c
@@ -4004,7 +4004,7 @@ address,size,name,source
 0x71ce80,400,f2_func_00680E20,src/game/enemies/zombie/trigger.c
 0x71d010,800,,
 0x71d330,428,func_006812C0,src/game/enemies/zombie/zombie_16_f2.c
-0x71d4e0,624,,
+0x71d4e0,616,func_00681470,src/game/enemies/zombie/effect_f2.c
 0x71d750,820,func_00672D00,src/game/enemies/zombie/trigger.c
 0x71da90,696,func_00673030,src/game/enemies/zombie/zombie_16_f2.c
 0x71dd50,340,func_006732E0,src/game/enemies/zombie/zombie_2.c
@@ -4105,7 +4105,7 @@ address,size,name,source
 0x723f40,132,test_actor_primary_three_substates_two_three_four_six_eight_candidate,src/game/enemies/zombie/zombie_11_f2.c
 0x723fd0,92,test_actor_primary_four_substates_zero,src/game/enemies/zombie/zombie_2.c
 0x724030,376,test_actor_primary_four_motion_frame_transition_windows_candidate,src/game/enemies/zombie/action_checks.c
-0x7241b0,80,,
+0x7241b0,68,f2_func_00688010,src/game/enemies/zombie/zombie_11_f2.c
 0x724200,24,reset_actor_four_target_selection_bytes_to_ff_candidate_00688060,src/game/enemies/zombie/zombie_11_f2.c
 0x724220,192,test_actor_state_outside_specific_primary_three_four_actions_candidate,src/game/enemies/zombie/zombie_11_f2.c
 0x7242e0,432,,

@@ -813,6 +813,8 @@ Scr_TimerOff = 0x00660A00; // type:func
 Scr_IfPlayerInRoom = 0x00661320; // type:func
 // src: BEHAVIOUR script op 0x151: if all or none of the players still in the game are in room args[0] (descriptive name)
 Scr_IfAllPlayersInRoom = 0x00661450; // type:func
+// src: BEHAVIOUR script op 0x153: tests a room's player count (descriptive name)
+Scr_IfPlayerCountInRoom = 0x006616D0; // type:func guess
 // src: BEHAVIOUR script op 0x155: if our character is or is not kind args[0] (descriptive name)
 Scr_IfOurKind = 0x00661850; // type:func
 // src: BEHAVIOUR script op 0x164: marks enemy group args[0] gone (descriptive name)
@@ -5014,8 +5016,8 @@ script_op_arm_type35_records = 0x00662290; // type:func guess
 script_op_clear_flag = 0x006623C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 script_op_three_byte_adapter_5a8f40 = 0x00662460; // type:func
-// src: COMMUNITY unverified community label (probable)
-script_op_flag_from_type12_region_entity_scan_candidate = 0x00662490; // type:func
+// src: BEHAVIOUR script op 0x167: checks enemies in a kind 12 zone and sets a flag (descriptive name)
+Scr_SetFlagWhenEnemiesInZone = 0x00662490; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 script_op_update_matching_scene_record_transform = 0x00662610; // type:func
 // src: COMMUNITY unverified community label (probable)

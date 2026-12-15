@@ -123,6 +123,20 @@ the verifier also checks direct calls from uniquely placed routines. One caller 
 an exact body with no relocations that occurs only once. Repeated bodies or bodies with
 relocations need two distinct callers for this check. Conflicting names, overlapping ranges
 and unsupported relocations stay uncredited.
+
+For a field with only one caller, the verifier checks selected offsets in the enemy, options,
+game state and scene flag records. The record base and a second member must each have one
+address supported by at least two other callers. Their spacing and the field offset must
+agree with the Japanese layout for that game, including File #2’s larger options record.
+This check can verify a relocation in code. It earns no data credit.
+
+File 1 PAL uses a later layout for some actors. For example, the zone check reads the
+enemy scene flag at offset 0xBC1 instead of 0xBA9. For shared gameplay files the verifier
+also tests the same functions compiled with File #2’s layout. It uses one object per file
+and keeps the later layout only when it adds a placement and preserves every previous
+placement, size and reference in that file. Every credited function must already match
+Japanese File 1 and pass the final PAL link.
+
 Both tools accept individual release IDs. Without arguments, `us_gameplay.py` builds the
 three US versions and `region_objects.py` checks all five regional versions.
 

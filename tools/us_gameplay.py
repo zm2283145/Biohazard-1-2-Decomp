@@ -376,6 +376,47 @@ def action_data(record, targets, text):
     return b""
 
 
+def field_addresses(game, uses, symbols):
+    """Check a lone field reference against two independently placed members of its record."""
+    # EnemySet (enemy.h), Options (options.h), GameState (game.h) and the scene bit arrays
+    # (scripts.c). File 2 inserts 16 bytes into Options and names some fields by its own address.
+    f2 = game == "f2"
+    layouts = [
+        ("D_0071A030", "D_0071A075", 0x45,
+         {"D_0071A044": 0x14, "D_0071A069": 0x39, "D_0071A074": 0x44}),
+        ("D_00306590", "D_003065AA", 0x1A,
+         {"D_003065A8": 0x18, "D_003065B2": 0x22, "D_003065F8": 0x78 if f2 else 0x68}),
+        ("D_0048BF60", "D_0048C01A", 0xBA,
+         {"D_0048BF9A": 0x3A, "D_0048C007": 0xA7, ("D_0049135E" if f2 else "D_0048C01E"): 0xBE}),
+        ("D_0048AC10", "D_0048AD90", 0x180,
+         {"D_0048FE74": 4, "D_0048FFFC": 0x18C} if f2 else {"D_0048AC14": 4, "D_0048AD9C": 0x18C}),
+    ]
+
+    def japanese(name):
+        if f2 and name not in {"D_0049135E", "D_0048FE74", "D_0048FFFC"}:
+            return symbols.get(name)
+        return int(name[2:], 16)
+
+    for base, anchor, offset, fields in layouts:
+        jp = japanese(base)
+        if jp is None or japanese(anchor) != jp + offset:
+            continue
+        if len(uses.get(base, {})) != 1 or len(uses.get(anchor, {})) != 1:
+            continue
+        (start, callers), = uses[base].items()
+        (other, witnesses), = uses[anchor].items()
+        if start % 4 or other != start + offset:
+            continue
+        for name, delta in fields.items():
+            seen = uses.get(name, {})
+            target = start + delta
+            if japanese(name) != jp + delta or len(seen) != 1 or target not in seen:
+                continue
+            refs = seen[target]
+            if len(refs) == 1 and len(callers - refs) >= 2 and len(witnesses - refs) >= 2:
+                yield name, target
+
+
 def retail_evidence(game, overlay, load, size, uses):
     """Find independent addresses for unlinked calls and tables. No donor bytes enter the link."""
     spec = build.VERSIONS[game]
@@ -416,6 +457,7 @@ def retail_evidence(game, overlay, load, size, uses):
 
     data = overlay[64 + size:]
     symbols = build.symbol_lists(game + ".game")
+    yield from field_addresses(game, uses, symbols)
     cfg = yaml.safe_load((ROOT / "config" / elf / "game.yaml").read_text())
     gp = cfg["options"].get("gp_value")
     phoff, = struct.unpack_from("<I", main, 28)
@@ -668,7 +710,38 @@ def link(directory, overlay, load, size, selected):
             raise ValueError(f"missing linked section: {section}")
 
 
-def verify(version, functions, inputs):
+def find_placements(functions, overlay, base, size):
+    text = overlay[64:64 + size]
+    found = list(locate(functions, overlay, base, size))
+    extra = called_placements(functions, found, base, text, game_starts(base, text), 16)
+    return sorted(found + list(extra), key=lambda p: p[0])
+
+
+def pal_layouts(early, late):
+    """Choose one layout per source file. Keep every existing placement and its references."""
+    def index(rows):
+        return {(f.source, f.name): (start, len(f.code), refs) for start, f, refs in rows}
+
+    before, after = index(early), index(late)
+    added = {source for source, name in after.keys() - before.keys()}
+    conflicts = {key[0] for key, value in before.items() if after.get(key) != value}
+    return added - conflicts
+
+
+def file1_pal(functions, later, overlay, base, size):
+    # SLES_515.89 uses the later layout in parts of GAME.BIN (e.g. Enemy.sceneFlag at 0xBC1).
+    # Try only the very same C functions already verified in File 1. Never mix objects within
+    # a file. Recheck all placements together before corroborating relocations and linking.
+    paths = ("src/game/enemies/", "src/game/scripts/", "src/game/rooms/", "src/game/items/",
+               "src/game/scenarios/")
+    eligible = {(f.source, f.name) for f in functions if f.source.startswith(paths)}
+    shared = [f for f in later if (f.source, f.name) in eligible]
+    chosen = pal_layouts(find_placements(functions, overlay, base, size), find_placements(shared, overlay, base, size))
+    return ([f for f in functions if f.source not in chosen] +
+            [f for f in shared if f.source in chosen])
+
+
+def verify(version, functions, inputs, later=()):
     spec = VERSIONS[version]
     directory = ROOT / "build" / spec["region"].lower() / version
     directory.mkdir(parents=True, exist_ok=True)
@@ -682,10 +755,9 @@ def verify(version, functions, inputs):
     if [size, data] != spec["sizes"]["game"] or len(overlay) != 64 + size + data:
         raise ValueError(f"{version}: unsupported gameplay overlay")
     base = load + 64
-    placements = list(locate(functions, overlay, base, size))
-    text = overlay[64:64 + size]
-    extra = called_placements(functions, placements, base, text, game_starts(base, text), 16)
-    placements = sorted(placements + list(extra), key=lambda p: p[0])
+    if version == "SLES_515.89":
+        functions = file1_pal(functions, later, overlay, base, size)
+    placements = find_placements(functions, overlay, base, size)
     evidence = partial(retail_evidence, spec["game"], overlay, load, size)
     selected = list(corroborate(placements, evidence))
     # A static helper cannot resolve to a linker-script symbol. If a helper
@@ -727,11 +799,12 @@ def main():
     manifest = json.loads((ROOT / "config/progress/manifest.json").read_text())
     if manifest["inputs"] != inputs:
         raise ValueError("stale JP progress, stage the Japanese builds first")
-    for game in sorted({VERSIONS[v]["game"] for v in versions}):
-        functions = list(compile_gameplay(game, manifest))
-        for version in versions:
-            if VERSIONS[version]["game"] == game:
-                verify(version, functions, inputs)
+    games = {VERSIONS[v]["game"] for v in versions}
+    if "SLES_515.89" in versions:
+        games.add("f2")  # alternate layout of shared File 1 gameplay sources
+    compiled = {game: list(compile_gameplay(game, manifest)) for game in sorted(games)}
+    for version in versions:
+        verify(version, compiled[VERSIONS[version]["game"]], inputs, compiled.get("f2", []))
 
 
 if __name__ == "__main__":

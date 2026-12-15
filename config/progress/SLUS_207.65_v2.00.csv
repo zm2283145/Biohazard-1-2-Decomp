@@ -369,7 +369,7 @@ address,size,name,source
 0x58da20,132,construct_secondary_follow_work_with_parent_variant_and_shared_render_callback,src/game/player/player_17.c
 0x58dab0,160,,
 0x58db50,432,,
-0x58dd00,128,,
+0x58dd00,116,initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch,src/game/player/player_7.c
 0x58dd80,368,,
 0x58def0,528,,
 0x58e100,640,,
@@ -556,7 +556,7 @@ address,size,name,source
 0x5a24d0,416,,
 0x5a2670,92,finish_pose_request_clear_two_session_flags_and_recycle_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5a26d0,164,route_matching_kind_c_event_record_to_pose_request_cleanup_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
-0x5a2780,160,,
+0x5a2780,152,resume_pose_request_or_clear_two_session_flags_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5a2820,656,,
 0x5a2ab0,768,,
 0x5a2db0,96,,
@@ -2596,7 +2596,7 @@ address,size,name,source
 0x666ea0,168,check_yaw_opposite_heading,src/game/player/player_3.c
 0x666f50,268,prepare_contact_alignment,src/game/player/player_25_f1.c
 0x667060,368,,
-0x6671d0,416,,
+0x6671d0,412,force_player_terminal_state,src/game/player/player_3.c
 0x667370,36,Char_SaveStart,src/game/player/player.c
 0x6673a0,20,Char_ClearStart,src/game/player/player.c
 0x6673c0,84,Char_TakeMotionChange,src/game/player/player.c
@@ -2627,7 +2627,7 @@ address,size,name,source
 0x6694c0,340,admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate,src/game/player/player_3.c
 0x669620,76,start_nearby_related_actor_request_and_clear_interaction_bytes_candidate,src/game/player/player_3.c
 0x669670,80,tick_actor_persistent_response_gauge_auxiliary_and_terminal_flags_candidate,src/game/player/player.c
-0x6696c0,64,,
+0x6696c0,60,set_actor_flag_10000_and_local_status_byte_on_authority_candidate,src/game/player/player.c
 0x669700,132,set_actor_xyz_and_clear_delta,src/game/player/player_3.c
 0x669790,200,Player_StepHeldStill,src/game/player/player.c
 0x669860,416,,
@@ -3087,7 +3087,7 @@ address,size,name,source
 0x693300,292,Scr_IfPlayerInRoom,src/game/scripts/scripts.c
 0x693430,364,Scr_IfAllPlayersInRoom,src/game/scripts/scripts.c
 0x6935a0,268,script_op_condition_any_actor_excluded_predicate,src/game/scripts/scripts_12_f1.c
-0x6936b0,400,,
+0x6936b0,392,Scr_IfPlayerCountInRoom,src/game/scripts/scripts_12_f1.c
 0x693840,216,Scr_IfOurKind,src/game/scripts/scripts.c
 0x693920,772,Scr_IfPlayerTest,src/game/scripts/scripts.c
 0x693c30,436,Scr_SetFlagWhenInZone,src/game/scripts/scripts.c
@@ -3100,8 +3100,8 @@ address,size,name,source
 0x694390,64,,
 0x6943d0,160,,
 0x694470,44,script_op_three_byte_adapter_5a8f40,src/game/scripts/scripts.c
-0x6944a0,384,,
-0x694620,144,,
+0x6944a0,384,Scr_SetFlagWhenEnemiesInZone,src/game/scripts/enemy_zone.c
+0x694620,140,script_op_update_matching_scene_record_transform,src/game/scripts/scripts_12_f1.c
 0x6946b0,752,,
 0x6949a0,252,script_op_set_resource_quantity_with_cap_candidate,src/game/scripts/scripts_12_f1.c
 0x694aa0,48,,
@@ -3353,7 +3353,7 @@ address,size,name,source
 0x6a0c60,164,play_motion_38_in_pose_mode_zero,src/game/enemies/zombie/zombie_2.c
 0x6a0d10,168,play_motion_3a_plus_variant,src/game/enemies/zombie/zombie_2.c
 0x6a0dc0,432,,
-0x6a0f70,432,,
+0x6a0f70,428,func_0066EE30,src/game/enemies/zombie/zombie_15_f1.c
 0x6a1120,396,func_0066EFE0,src/game/enemies/zombie/zombie_15_f1.c
 0x6a12b0,112,,
 0x6a1320,104,func_0066F1E0,src/game/enemies/zombie/zombie_f1.c
@@ -3621,7 +3621,7 @@ address,size,name,source
 0x6b60e0,64,,
 0x6b6120,1040,,
 0x6b6530,848,,
-0x6b6880,272,,
+0x6b6880,268,tick_spk_text_task,src/game/talk/speech/speech_2.c
 0x6b6990,816,,
 0x6b6cc0,828,tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate,src/game/talk/speech/speech_f1.c
 0x6b7000,848,tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate,src/game/talk/speech/speech_5_f1.c
@@ -4028,7 +4028,7 @@ address,size,name,source
 0x6d6fe0,128,,
 0x6d7060,268,dispatch_actor_6d6de0_scenario16,src/game/game_flow/game_flow_f1.c
 0x6d7170,28,advance_actor_6d6de0_scenario_sequence_clear_substates,src/game/game_flow/game_flow_2.c
-0x6d7190,160,,
+0x6d7190,160,tick_actor_6d6de0_scenario16_wait_for_flag_candidate,src/game/game_flow/game_flow_5_f1.c
 0x6d7230,288,,
 0x6d7350,80,,
 0x6d73a0,80,,

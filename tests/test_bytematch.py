@@ -4,6 +4,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import bytematch
@@ -195,6 +196,53 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(locate(slots + vectors, jp + vectors), {name: 0x1000})
             for invalid in (slots[:-1], vectors[:-1], b"x" + slots + vectors):
                 self.assertEqual(locate(invalid), {})
+
+    def test_record_fields_need_independent_references(self):
+        base, anchor, field = "D_0071A030", "D_0071A075", "D_0071A044"
+        refs = {base: {0x4000: {1, 2}}, anchor: {0x4045: {3, 4}}, field: {0x4014: {5}}}
+
+        def evidence(changes):
+            return dict(us_gameplay.field_addresses("f1", refs | changes, {}))
+
+        self.assertEqual(evidence({}), {field: 0x4014})
+        for bad in ({base: {}}, {base: {0x4000: {1, 5}}}, {anchor: {0x4045: {3}}},
+                    {anchor: {0x4046: {3, 4}}}, {anchor: {0x4045: {3, 4}, 0x4046: {6}}},
+                    {field: {0x4018: {5}}}, {field: {0x4014: {5}, 0x4018: {6}}}):
+            self.assertEqual(evidence(bad), {})
+
+    def test_options_layout_depends_on_game(self):
+        base, anchor, field = "D_00306590", "D_003065AA", "D_003065F8"
+        refs = {base: {0x5000: {1, 2}}, anchor: {0x501A: {3, 4}}, field: {0x5078: {5}}}
+        symbols = {base: 0x6000, anchor: 0x601A, field: 0x6078}
+        self.assertEqual(dict(us_gameplay.field_addresses("f2", refs, symbols)), {field: 0x5078})
+        self.assertEqual(list(us_gameplay.field_addresses("f1", refs, symbols)), [])
+        for bad in ({}, symbols | {field: 0x6068}, symbols | {anchor: 0x601C}):
+            self.assertEqual(list(us_gameplay.field_addresses("f2", refs, bad)), [])
+
+    def test_retail_assembly_uses_project_classification(self):
+        cfg = {"segments": [{"type": "code", "start": 0, "vram": 0x100000,
+                             "subsegments": [[0, "asm"], [8, "bss"]]}]}
+        with TemporaryDirectory() as d, patch.object(bytematch, "source_index", return_value=(
+                {"kernel_call": [], "unknown": []}, set(), set())):
+            text = Path(d) / "text.s"
+            text.write_text("nonmatching kernel_call, 0x4\n/* 0 00100000 00000000 */ syscall\n"
+                            "nonmatching unknown, 0x4\n/* 4 00100004 00000000 */ nop\n")
+            rows, _, _ = bytematch.inventory("f2.main", [text], {}, cfg, [])
+        self.assertEqual([r["status"] for r in rows], ["handwritten", "original"])
+
+    def test_file1_pal_keeps_a_single_layout_per_source(self):
+        def entry(source, name, start, target):
+            fn = us_gameplay.Function(name, source, Path(), bytes(32), [], b"", set())
+            return start, fn, {"field": target}
+
+        one = entry("enemy.c", "one", 0x1000, 0x4000)
+        two = entry("enemy.c", "two", 0x1020, 0x4004)
+        room = entry("room.c", "check", 0x1040, 0x5000)
+        self.assertEqual(us_gameplay.pal_layouts([one], [one]), set())
+        self.assertEqual(us_gameplay.pal_layouts([one], [one, two]), {"enemy.c"})
+        self.assertEqual(us_gameplay.pal_layouts([one], [two, room]), {"room.c"})
+        for change in (entry("enemy.c", "one", 0x1100, 0x4000), entry("enemy.c", "one", 0x1000, 0x4008)):
+            self.assertEqual(us_gameplay.pal_layouts([one], [change, two]), set())
 
     def test_regional_gameplay_donors(self):
         row = dict(source="src/game/player/player.c", status="shared", draft="False")

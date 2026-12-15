@@ -92,7 +92,6 @@ f2_func_00669530 = 0x00669530; // type:func
 f2_func_0066BF20 = 0x0066BF20; // type:func
 f2_func_0066C2C0 = 0x0066C2C0; // type:func
 f2_func_0066D3C0 = 0x0066D3C0; // type:func
-f2_func_00673C30 = 0x00673C30; // type:func
 f2_func_0068C860 = 0x0068C860; // type:func
 f2_func_0068D260 = 0x0068D260; // type:func
 f2_func_0069DEA0 = 0x0069DEA0; // type:func

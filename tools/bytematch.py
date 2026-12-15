@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build
 import folders
+import functions
 from outbreak_report import CREDIT, report, units_for
 
 OUT = ROOT / "build/bytematch"
@@ -117,7 +118,8 @@ def inventory(label, texts, linked, cfg, tables):
                 size = int(sized[1], 16)
                 source = next(iter(definitions[name]), "")
                 status = "original"
-                if label == "f1.main" and name in {"_start", "func_0011D040"}:
+                instructions = [(op, args) for _, op, args in functions.INSTRUCTION.findall(body)]
+                if instructions and functions.never_c(name, instructions):
                     status = "handwritten"
                 elif name in skipped:
                     status = "skipped"
@@ -164,7 +166,7 @@ def input_digest():
     digest = hashlib.sha256()
     files = [ROOT / "config/versions.json", ROOT / "tools/compilers.json", ROOT / "configure.py"]
     files.extend(ROOT / "tools" / (name + ".py") for name in
-                 ("build", "bytematch", "outbreak_report", "eegcc", "mwo_sections", "folders"))
+                 ("build", "bytematch", "outbreak_report", "eegcc", "mwo_sections", "folders", "functions"))
     for directory, patterns in [("src", ("*.c", "*.s")), ("libraries", ("*.c", "*.s")), ("include", ("*.h",))]:
         for pattern in patterns:
             files.extend((ROOT / directory).rglob(pattern))

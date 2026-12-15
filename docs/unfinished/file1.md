@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-987 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+985 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -717,8 +717,6 @@ The scripts that run a room's events.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `script_op_flag_from_type12_region_entity_scan_candidate` | `game` 00662490 | 93 | [scripts.c](../../src/game/scripts/scripts.c) | Its name says: script op flag from type12 region entity scan |
-| `func_006616D0` | `game` 006616D0 | 95 | [scripts_12_f1.c](../../src/game/scripts/scripts_12_f1.c) | Calls Char\_IsOutOfGame, Script\_SkipFalseIf |
 | `func_006D3DD0` | `game` 006D3DD0 | 106 | [scripts_f1.c](../../src/game/scripts/scripts_f1.c) | Called by func\_006D2160. Calls func\_006D4380 |
 | `script_op_arm_type33_records_in_two_pools` | `game` 00661F20 | 109 | [scripts_f1.c](../../src/game/scripts/scripts_f1.c) | Its name says: script op arm type33 records in two pools |
 | `script_op_remap_absent_actor_and_object_ids_candidate` | `game` 0065DC70 | 110 | [scripts.c](../../src/game/scripts/scripts.c) | Its name says: script op remap absent actor and object ids |
