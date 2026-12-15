@@ -9478,10 +9478,10 @@ game,animate_random_start_flag_wait,0x6807e0,716,draft,src/shared/game/enemyupd.
 game,f2_func_00680AB0,0x680ab0,464,version,src/SLPM_656.92/game/f_easy4.c,False,False,True
 game,wait_hidden_for_trigger,0x680c80,408,shared,src/shared/game/enemytrigger.c,False,False,True
 game,f2_func_00680E20,0x680e20,392,shared,src/shared/game/enemytrigger.c,False,False,True
-game,func_00672850,0x680fb0,784,original,,False,False,True
+game,func_00672850,0x680fb0,784,shared,src/shared/game/enemytrigger.c,False,False,True
 game,func_006812C0,0x6812c0,420,version,src/SLPM_656.92/game/f_easy4.c,False,False,True
-game,func_00681470,0x681470,616,original,,False,False,True
-game,func_00672D00,0x6816e0,816,original,,False,False,True
+game,func_00681470,0x681470,616,version,src/SLPM_656.92/game/f_easy4.c,False,False,True
+game,func_00672D00,0x6816e0,816,shared,src/shared/game/enemytrigger.c,False,False,True
 game,func_00673030,0x681a10,688,shared,src/shared/game/enemytrigger.c,False,False,True
 game,func_006732E0,0x681cc0,336,shared,src/shared/game/b_run13_shared.c,False,False,True
 game,func_00673430,0x681e10,304,shared,src/shared/game/enemytrigger.c,False,False,True

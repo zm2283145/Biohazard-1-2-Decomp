@@ -26,11 +26,15 @@ typedef struct {
     u8 id[4];
 } RouteMotions;
 
+extern f32 D_00239E18;
+extern f32 D_00239E70;
+extern f32 D_00239E74;
 extern RouteMotions D_0023AE18; /* The four motion IDs selected by the route action. */
 extern u8 D_0023BF7C;
 extern u8 D_00386310[];
 extern u32 D_0048AD90[];
 extern u8 D_0048AEB0[];
+extern Vec3 D_006E5680;
 extern Row60 D_0071A054[];
 extern Row60 D_0071A05E[];
 extern Row60S D_0071A06E[];
@@ -38,6 +42,8 @@ extern Row60 D_0071A071[];
 extern Row60 D_0071A073[];
 extern Row60 D_0071A075[];
 
+f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
+void flvecRotY(f32 *v, f32 angle);
 void func_00679370(Thing *t, s32 motion, s8 mode);
 void save_actor_prior_state_then_route_initial_authority_bank_candidate(Thing *t);
 void Nav_GetNodePos(f32 *out, s32 node);
@@ -316,6 +322,150 @@ void wait_hidden_then_approach_route_point_with_four_clip_choices_and_hide(Thing
         }
         break;
     case 2:
+        t->visible = 0;
+        break;
+    }
+}
+
+/* The trigger makes the enemy appear. The event flag starts its fall, unless it was already set on entry. */
+void func_00672850(Thing *t) {
+    Vec3 step = D_006E5680;
+
+    t->unk54A = 5;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x201;
+    t->unkBA5 = 1;
+    t->unkC94 |= 8;
+    switch (t->act[2]) {
+    case 0:
+        t->visible = 0;
+        if (EvFlagIsSet(t->unkBAC[5])) {
+            t->act[2] = 4;
+            break;
+        }
+        if (D_0071A05E[t->set].v != 0) {
+            t->act[2]++;
+            t->visible = 1;
+            func_00678E60(t, VER(0x58, 0x33), 0);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (EvFlagIsSet(t->unkBAC[5])) {
+            t->act[2]++;
+            func_00678E60(t, VER(0x68, 0x37), 0);
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 2.5f);
+        if (!(t->layers[0].unk0 < 54.0f)) {
+            t->act[2]++;
+            t->unkE = t->unkBAC[VER(6, 7)] * 60 / D_0023BF7C;
+            t->unkD0 = -8.0f;
+        }
+        break;
+    case 3:
+        t->pos[1] += t->unkD0;
+        if (t->pos[1] <= (f32)-10000) {
+            t->pos[1] = (f32)-10000;
+        }
+        t->unkD0 -= D_00239E70;
+        if (t->unkD0 <= -300.0f) {
+            t->unkD0 = -300.0f;
+        }
+        flvecRotY(&step.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+        t->pos[0] += step.x;
+        t->pos[2] += step.z;
+        if (t->layers[0].unk0 < 90.0f) {
+            tick_actor_animation_tracks_candidate(t, D_00239E74);
+        }
+        if (--t->unkE <= 0) {
+            t->act[2]++;
+            t->visible = 0;
+        }
+        break;
+    case 4:
+        t->visible = 0;
+        break;
+    }
+}
+
+/* Wait for the event flag and the delay, then drop to the floor and play the landing motion. */
+void func_00672D00(Thing *t) {
+    f32 floor;
+    u8 kind;
+
+    t->unk54A = 5;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x201;
+    t->unkC94 |= 8;
+    switch (t->act[2]) {
+    case 0:
+        t->visible = 0;
+        if (EvFlagIsSet(t->unkBAC[5])) {
+            t->act[2] = 7;
+            break;
+        }
+        if (D_0071A05E[t->set].v != 0) {
+            t->act[2]++;
+            t->visible = 1;
+            func_00678E60(t, 0, 0);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (EvFlagIsSet(t->unkBAC[5])) {
+            t->act[2]++;
+            t->unkE = t->unkBAC[6] * 60 / D_0023BF7C;
+            func_00678E60(t, VER(8, 3), 0);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->unkE <= 0) {
+            t->act[2]++;
+            func_00678E60(t, VER(0x24, 0x35), 0);
+        }
+        break;
+    case 3:
+        t->unkBA5 = 1;
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (!(t->layers[0].unk0 < 40.0f)) {
+            t->act[2]++;
+            t->unkD0 = -12.0f;
+        }
+        break;
+    case 4:
+        t->unkBA5 = 1;
+        if (t->layers[0].unk0 < 50.0f) {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        floor = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
+        t->pos[1] += t->unkD0;
+        if (t->pos[1] <= floor) {
+            t->act[2]++;
+            t->pos[1] = floor;
+        }
+        t->unkD0 -= 4.5f;
+        if (t->unkD0 <= -300.0f) {
+            t->unkD0 = -300.0f;
+        }
+        break;
+    case 5:
+        t->unkBA5 = 0;
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            func_00678E60(t, VER(0x33, 0x13), 0);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 6:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+    case 7:
         t->visible = 0;
         break;
     }
