@@ -22,57 +22,6 @@ typedef struct {
     s8 flag1155;
 } ScenarioView;
 
-void initialize_actor_6c_command_phase(Thing *t) {
-    ScenarioView *v = (ScenarioView *)t;
-    u8 phase;
-
-    phase = v->phase;
-    switch (phase) {
-    case 0:
-        v->request = 0x64D;
-        v->flag1155 = 1;
-        v->fcc = 1;
-        v->mode = 0xFF;
-        if (!(v->bits & 0x80000)) {
-            if (v->mode != 8) {
-                t->act[0] = 0;
-                t->act[1] = 0;
-                t->act[2] = 0;
-                t->act[3] = 0;
-                v->sub = 0;
-            }
-            v->mode = 8;
-            t->visible = 1;
-        }
-        v->phase = v->phase + 1;
-        break;
-    case 1:
-        if (*(u16 *)0x3065AA != 1 && v->unkBB4 == 0x79 && (*(s32 *)0x48AD94 & 0x100)) {
-            v->phase = phase + 1;
-        }
-        if (v->fcc == 0) {
-            v->request = 0x64D;
-            v->flag1155 = 1;
-            v->fcc = 1;
-            v->mode = 0xFF;
-            if (!(v->bits & 0x80000)) {
-                if (v->mode != 8) {
-                    t->act[0] = 0;
-                    t->act[1] = 0;
-                    t->act[2] = 0;
-                    t->act[3] = 0;
-                    v->sub = 0;
-                }
-                v->mode = 8;
-                t->visible = 1;
-            }
-        }
-        break;
-    case 2:
-        break;
-    }
-}
-
 void tick_actor_scenario_1c_repeated_numeric(Thing *t) {
     ScenarioView *v = (ScenarioView *)t;
     u8 phase;

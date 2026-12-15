@@ -3832,8 +3832,8 @@ address,size,name,source
 0x6c5420,16,,
 0x6c5430,16,,
 0x6c5440,128,,
-0x6c54c0,160,,
-0x6c5560,304,,
+0x6c54c0,156,admit_actor_6c_command_sequence,src/shared/game/enemy6c.c
+0x6c5560,304,initialize_actor_6c_command_phase,src/shared/game/enemy6c.c
 0x6c5690,752,,
 0x6c5980,1152,,
 0x6c5e00,96,,
@@ -3841,7 +3841,7 @@ address,size,name,source
 0x6c5fa0,216,walk_actor_6c_until_timer_route_policy,src/shared/game/b_actor_phases.c
 0x6c6080,156,play_actor_6c_motion_two_to_frame_48,src/shared/game/b_actor_phases.c
 0x6c6120,204,play_actor_6c_mode_three_motion,src/shared/game/b_actor_phases.c
-0x6c61f0,752,,
+0x6c61f0,740,pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate,src/shared/game/enemywall.c
 0x6c64e0,528,,
 0x6c66f0,384,,
 0x6c6870,640,,
@@ -3879,7 +3879,7 @@ address,size,name,source
 0x6c9990,64,,
 0x6c99d0,172,func_00697430,src/shared/game/b_glued_dispatchers3.c
 0x6c9a80,68,choose_actor_6c_primary_one_secondary_e,src/shared/game/b_actor_state_selectors.c
-0x6c9ad0,192,choose_actor_6c_path_action,src/SLPM_654.28/game/b_run8_batch1.c
+0x6c9ad0,192,choose_actor_6c_path_action,src/shared/game/enemy6c.c
 0x6c9b90,96,,
 0x6c9bf0,384,,
 0x6c9d70,340,select_actor_6c_variant_contact_action_after_peer_policy_gate_candidate,src/SLPM_654.28/game/b_run12_batch2.c

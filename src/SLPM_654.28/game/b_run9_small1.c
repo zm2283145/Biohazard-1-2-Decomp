@@ -20,12 +20,6 @@ typedef struct {
     u8 pad0[0xAD0];
     u8 link;
 } LinkViewX;
-extern f32 D_0023B088[2];
-extern s16 D_0023B080[4];
-typedef struct {
-    u8 pad0[0xD44];
-    s16 timer;
-} BounceView;
 extern u8 *D_0023BFBC;
 extern s8 D_00723F98[];
 u8 *ItemSlot_GetInfo(u8 id, void *base);
@@ -119,65 +113,6 @@ void func_00674260(Thing *t) {
         break;
     case 5:
         break;
-    }
-}
-
-/* Returns v. */
-static inline f32 F32Val(f32 v) {
-    return v;
-}
-
-extern Vec3 D_006FC1F8;
-extern f32 D_00239E18;
-f32 func_00341860(f32 x);
-s16 S16_ClampAbs(s16 v, s16 limit);
-void flvecRotY(f32 angle, f32 *dst, f32 *src);
-
-/* Turns the actor's heading speed toward the target when it is far enough away and the angle is large, then moves
-   it horizontally along the heading. */
-void advance_actor_6c_horizontal_heading_parameter_toward_target_candidate(Thing *t, s16 ang, Vec3 *target) {
-    Vec3 off;
-    f32 dx = target->x - t->pos[0];
-    f32 dz = target->z - t->pos[2];
-    f32 dist = func_00341860(dx * dx + dz * dz);
-    f32 lim = (f32)(t->unkBAC[0] * 10);
-
-    if (lim < 50.0f) {
-        lim = 50.0f;
-    }
-    if (!(dist < lim) && (ang >= 0x38F || ang < -0x38E)) {
-        t->unk9A += S16_ClampAbs(ang, 0x3D7);
-    }
-    off = D_006FC1F8;
-    flvecRotY(D_00239E18 * (f32)(s32)(u16)t->unk9A / 65536.0f, &off.x, &D_006FC1F8.x);
-    t->pos[0] += off.x;
-    t->pos[2] += off.z;
-}
-
-/* Bounce motion (+0xD3C velocity, +0xD40 acceleration, +0xD44 timer): mode 0 starts it from the tables D_0023B088
-   and D_0023B080, other modes fall under it, rest on the floor and flip the acceleration when the timer ends. */
-void func_006998C0(Thing *t, s8 mode, s8 idx) {
-    f32 vel;
-    BounceView *b = (BounceView *)t;
-
-    if (mode == 0) {
-        FIELD(t, f32, 0xD3C) = 0.0f;
-        FIELD(t, f32, 0xD40) = D_0023B088[idx];
-        b->timer = D_0023B080[idx] / 2;
-        return;
-    }
-    /* match: F32Val makes the D40 load come first, as in the original */
-    vel = FIELD(t, f32, 0xD3C) + F32Val(FIELD(t, f32, 0xD40));
-    FIELD(t, f32, 0xD3C) = vel;
-    t->pos[1] += vel;
-    if (t->unk174 != 0xFF) {
-        if (t->pos[1] < FIELD(t, f32, 0xD28)) {
-            t->pos[1] = FIELD(t, f32, 0xD28);
-        }
-    }
-    if (--b->timer <= 0) {
-        b->timer = D_0023B080[idx];
-        FIELD(t, f32, 0xD40) = -FIELD(t, f32, 0xD40);
     }
 }
 

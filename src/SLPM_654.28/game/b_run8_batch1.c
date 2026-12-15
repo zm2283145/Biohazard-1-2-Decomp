@@ -4,16 +4,6 @@
 #include "ver.h"
 #include "thing.h"
 
-typedef struct {
-    u8 pad0[0xBA0];
-    u8 sel;
-    u8 padBA1[0xBF8 - 0xBA1];
-    s16 tab[1][10];
-} RouteTabView;
-
-void save_actor_6c_state(Thing *t);
-void initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate(Thing *t);
-
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 s32 unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(u8 id, u8 *bank, u8 *out, u8 *unused);
 void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(Thing *t, s32 act, s32 step);
@@ -156,32 +146,6 @@ s32 test_actor_related_target_vertical_and_state_action_admission_candidate(Thin
 s32 select_actor_height_and_related_flag_action_transition_candidate(Thing *t);
 
 extern u8 D_0023BF7C;
-
-/* When the actor has a target, picks its next action from a route table: saves its state when the route entry is a
-   plain one, otherwise moves it to action 1. */
-void choose_actor_6c_path_action(Thing *t) {
-    RouteTabView *v = (RouteTabView *)t;
-
-    if (t->target != NULL) {
-        FIELD(t, u8, 0xBE8) = t->act[0];
-        FIELD(t, u8, 0xBE9) = t->act[1];
-        if (v->tab[FIELD(t, u8, 0xC25)][t->unkC26] < 0xFA) {
-            save_actor_6c_state(t);
-            return;
-        }
-        if (t->unkBA3 == 1) {
-            v->sel = 3;
-        } else {
-            v->sel = 2;
-        }
-        t->act[0] = 1;
-        t->act[1] = v->sel;
-        t->act[2] = 0;
-        t->act[3] = 0;
-        initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate(t);
-        t->unkC36 = 1;
-    }
-}
 
 /* Ticks the actor's animation and, when its wait runs out, sends it on to a route handler or to action 7, by the
    endpoint of its linked proxy. */

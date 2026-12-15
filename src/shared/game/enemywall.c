@@ -1,4 +1,4 @@
-/* GAME.BIN: how the 6C actor turns and follows the edges of a surface. */
+/* GAME.BIN: how the 6C actor pursues its target and follows the edges of a surface. */
 
 #include "common.h"
 #include "ver.h"
@@ -20,8 +20,13 @@ typedef struct {
     f32 alignQuat[4];
     f32 lowerHeight;
     f32 upperHeight;
-    u8 padD30[0x16];
+    u8 padD30[0xC];
+    f32 velocity;
+    f32 acceleration;
+    s16 bounceTimer;
     s16 savedMotion;
+    u8 padD48[0x10];
+    s16 wobbleTimer;
 } WallView;
 
 s16 S16_ClampAbs(s16 v, s16 limit);
@@ -393,6 +398,127 @@ void descend_actor_6c_with_forward_root_motion_until_ground_or_surface_candidate
             t->unk4E4[2] = t->unkD4;
         }
         descend_to_floor(t, v);
+        break;
+    }
+}
+
+extern f32 D_0023B088[2];
+extern s16 D_0023B080[4];
+extern Vec3 D_006FC1F8;
+f32 func_00341860(f32 x);
+void flvecRotY(f32 angle, f32 *dst, f32 *src);
+
+/* Turn toward a distant target if the angle is large enough, then advance along the new heading. */
+void advance_actor_6c_horizontal_heading_parameter_toward_target_candidate(Thing *t, s16 ang, Vec3 *target) {
+    Vec3 off;
+    f32 dx = target->x - t->pos[0];
+    f32 dz = target->z - t->pos[2];
+    f32 dist = func_00341860(dx * dx + dz * dz);
+    f32 lim = (f32)(t->unkBAC[0] * 10);
+
+    if (lim < 50.0f) {
+        lim = 50.0f;
+    }
+    if (!(dist < lim) && (ang >= 0x38F || ang < -0x38E)) {
+        t->unk9A += S16_ClampAbs(ang, 0x3D7);
+    }
+    off = D_006FC1F8;
+    flvecRotY(D_00239E18 * (f32)(s32)(u16)t->unk9A / 65536.0f, &off.x, &D_006FC1F8.x);
+    t->pos[0] += off.x;
+    t->pos[2] += off.z;
+}
+
+/* As in File 1, load acceleration first while keeping velocity on the left of the addition. */
+static inline f32 F32Val(f32 v) {
+    return v;
+}
+
+/* Reverse acceleration when the timer expires. Start with half a period. */
+void func_006998C0(Thing *t, s8 mode, s8 idx) {
+    f32 vel;
+    WallView *b = (WallView *)t;
+
+    if (mode == 0) {
+        b->velocity = 0.0f;
+        b->acceleration = D_0023B088[idx];
+        b->bounceTimer = D_0023B080[idx] / 2;
+        return;
+    }
+    vel = b->velocity + F32Val(b->acceleration);
+    b->velocity = vel;
+    t->pos[1] += vel;
+    if (t->unk174 != 0xFF) {
+        if (t->pos[1] < b->lowerHeight) {
+            t->pos[1] = b->lowerHeight;
+        }
+    }
+    if (--b->bounceTimer <= 0) {
+        b->bounceTimer = D_0023B080[idx];
+        b->acceleration = -b->acceleration;
+    }
+}
+
+void add_actor_6c_yaw_delta_clamped_ccd_outside_deadband_candidate(Thing *t, s16 angle);
+s32 Thing_PickTarget(Thing *t, s32 range);
+void save_actor_6c_state_and_dispatch_variant_contact_action_candidate(Thing *t);
+
+static inline void adjust_pursuit_height(Thing *t, Thing *target) {
+    WallView *v = (WallView *)t;
+
+    if (t->unkBA7) {
+        if (!(v->upperHeight - 100.0f <= t->pos[1])) {
+            t->pos[1] += 10.0f;
+        } else if (v->upperHeight - 20.0f < t->pos[1]) {
+            t->pos[1] -= 10.0f;
+        }
+    } else if (t->unk174 != 0xFF) {
+        f32 height = target == NULL ? v->lowerHeight : target->pos[1];
+
+        if (!(150.0f + v->lowerHeight <= t->pos[1]) || !(200.0f + height < t->pos[1])) {
+            t->pos[1] += 5.0f;
+        } else if (250.0f + v->lowerHeight <= t->pos[1]) {
+            t->pos[1] -= 5.0f;
+        }
+    } else if (target) {
+        if (!(200.0f + target->pos[1] < t->pos[1])) {
+            t->pos[1] += 5.0f;
+        } else if (300.0f + target->pos[1] <= t->pos[1]) {
+            t->pos[1] -= 5.0f;
+        }
+    }
+}
+
+/* Steer toward the target while bobbing between the floor and the ceiling. */
+void pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate(Thing *t) {
+    Thing *target = t->target;
+    s16 turn;
+
+    t->unkBA5 = 1;
+    t->unkBA3 = 3;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->unk9A = FIELD(t, s16, 0xC);
+        func_006998C0(t, 0, (s8)t->unk4);
+        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 2, 48.0f);
+        activate_actor_animation_track_banks(t);
+        if (t->unkBE8[0] != 1 || t->unkBE8[1] != 4) {
+            FIELD(t, s16, 0x9C) = 0;
+            ((WallView *)t)->wobbleTimer = 0;
+        }
+        /* fall through */
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        add_actor_6c_yaw_delta_clamped_ccd_outside_deadband_candidate(t, t->unkBD8);
+        turn = (s16)func_00346C50(t->pos, target->pos) - t->unk9A;
+        advance_actor_6c_horizontal_heading_parameter_toward_target_candidate(t, turn, (Vec3 *)target->pos);
+        func_006998C0(t, 1, (s8)t->unk4);
+        adjust_pursuit_height(t, target);
+        if (!Thing_PickTarget(t, 250)) {
+            save_actor_6c_state_and_initialize_requested_action_candidate(t, 1, 0x10);
+        } else if (--t->unkE <= 0) {
+            save_actor_6c_state_and_dispatch_variant_contact_action_candidate(t);
+        }
         break;
     }
 }

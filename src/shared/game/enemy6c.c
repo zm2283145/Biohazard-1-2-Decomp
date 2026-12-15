@@ -9,7 +9,6 @@ extern f32 D_00239E18;
 extern Vec3 D_006FC240;
 extern u8 D_0071A074[];
 
-void initialize_actor_6c_command_phase(Thing *t);
 void activate_actor_animation_track_banks(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void flvecRotY(f32 *v, f32 angle);
@@ -23,6 +22,75 @@ void ensure_actor_6c_motion_without_blend(Thing *t, s32 m, f32 d);
 void select_actor_6c_primary_one_variant_default_four_or_e_candidate(Thing *t);
 s16 S16_ClampAbs(s16 v, s16 lim);
 void save_actor_6c_state_and_initialize_requested_action_candidate(Thing *t, s32 a, s32 b);
+
+#ifdef VERSION_F2
+#define D_0048AD94 D_0048FFF4
+#endif
+
+extern u32 D_0048AD94[];
+
+typedef struct {
+    u8 pad0[VER(0xFB7, 0xFD3)];
+    u8 mode;
+    s8 sub;
+    u8 padFB9[0xFCC - 0xFB9];
+    s8 pending;
+    u8 padFCD[0xFD2 - 0xFCD];
+    u8 phase;
+    u8 padFD3;
+    s16 request;
+#ifdef VERSION_F2
+    s16 extra;
+    u8 padFF4[0x1167 - 0xFF4];
+#else
+    u8 padFD6[0x1155 - 0xFD6];
+#endif
+    s8 flag1155;
+} CommandView;
+
+static inline void request_6c_command(Thing *t, CommandView *v) {
+    v->request = 0x64D;
+#ifdef VERSION_F2
+    v->extra = 0;
+#endif
+    v->flag1155 = 1;
+    v->pending = 1;
+    v->mode = 0xFF;
+    if (!(FIELD(t, u32, VER(0xBA0, 0xBB8)) & VER(0x80000, 0x8000000))) {
+        if (v->mode != 8) {
+            t->act[0] = 0;
+            t->act[1] = 0;
+            t->act[2] = 0;
+            t->act[3] = 0;
+            v->sub = 0;
+        }
+        v->mode = 8;
+        t->visible = 1;
+    }
+}
+
+/* Repeat the request until the scenario flag advances actor 0x79 to phase 2. */
+void initialize_actor_6c_command_phase(Thing *t) {
+    CommandView *v = (CommandView *)t;
+    u8 phase = v->phase;
+
+    switch (phase) {
+    case 0:
+        request_6c_command(t, v);
+        v->phase++;
+        break;
+    case 1:
+        if (D_003065AA[0] != 1 && FIELD(t, u16, VER(0xBB4, 0xBC8)) == 0x79 && (D_0048AD94[0] & 0x100)) {
+            v->phase = phase + 1;
+        }
+        if (!v->pending) {
+            request_6c_command(t, v);
+        }
+        break;
+    case 2:
+        break;
+    }
+}
 
 /* Scenario 35 accepts only two actor IDs. */
 void admit_actor_6c_command_sequence(Thing *t) {
@@ -155,5 +223,65 @@ void func_00696620(Thing *t) {
             save_actor_6c_state_and_initialize_requested_action_candidate(t, 4, 0);
         }
         break;
+    }
+}
+
+void save_actor_6c_state(Thing *t);
+void initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate(Thing *t);
+
+/* When the actor has a target, picks its next action from a route table: saves its state when the route entry is a
+   plain one, otherwise moves it to action 1. */
+void choose_actor_6c_path_action(Thing *t) {
+    if (t->target != NULL) {
+        t->unkBE8[0] = t->act[0];
+        t->unkBE8[1] = t->act[1];
+        if (t->unkBF8[(u8)t->unkC25][t->unkC26] < 0xFA) {
+            save_actor_6c_state(t);
+            return;
+        }
+        if (t->unkBA3 == 1) {
+            t->unkBA0 = 3;
+        } else {
+            t->unkBA0 = 2;
+        }
+        t->act[0] = 1;
+        t->act[1] = t->unkBA0;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate(t);
+        t->unkC36 = 1;
+    }
+}
+
+typedef struct {
+    u8 pad0[VER(0xD28, 0xD40)];
+    f32 floorY;
+    f32 ceilingY;
+    Vec3 localOfs;
+    u8 padD3C[0xD58 - 0xD3C];
+    s16 wobbleTimer;
+} OffsetView;
+
+/* Advances the local offset (sideways wobble that flips every 12 ticks, capped lift), turns it by the yaw and adds it to the position. */
+void integrate_actor_6c_rotated_oscillating_local_displacement_candidate(Thing *t) {
+    OffsetView *a = (OffsetView *)t;
+    Vec3 d;
+
+    a->localOfs.y += t->unkD0;
+    if (--a->wobbleTimer <= 0) {
+        a->wobbleTimer = 12;
+        t->unkD0 = -t->unkD0;
+    }
+    a->localOfs.z += t->unkD4;
+    if (!(a->localOfs.z < 40.0f)) {
+        a->localOfs.z = 40.0f;
+    }
+    d = a->localOfs;
+    flvecRotY(&d.x, D_00239E18 * (f32)(s32)(u16)t->unk9A / 65536.0f);
+    t->pos[0] += d.x;
+    t->pos[1] += d.y;
+    t->pos[2] += d.z;
+    if (t->unk174 != 0xFF && t->pos[1] < a->floorY) {
+        t->pos[1] = a->floorY;
     }
 }

@@ -9941,7 +9941,7 @@ game,func_006A5640,0x6a5640,8,version,src/SLPM_656.92/game/b_f2_small.c,False,Fa
 game,func_006A5650,0x6a5650,8,version,src/SLPM_656.92/game/stubs.c,False,False,True
 game,func_006A5660,0x6a5660,124,version,src/SLPM_656.92/game/own3.c,False,False,True
 game,admit_actor_6c_command_sequence,0x6a56e0,156,shared,src/shared/game/enemy6c.c,False,False,True
-game,initialize_actor_6c_command_phase,0x6a5780,312,original,,False,False,True
+game,initialize_actor_6c_command_phase,0x6a5780,312,shared,src/shared/game/enemy6c.c,False,False,True
 game,func_006A58C0,0x6a58c0,884,original,,False,False,True
 game,func_006A5C40,0x6a5c40,1040,original,,False,False,True
 game,func_006A6050,0x6a6050,84,version,src/SLPM_656.92/game/c_g_a_small.c,False,False,True
@@ -9949,7 +9949,7 @@ game,wait_actor_6c_motion_zero_cycles,0x6a60b0,316,shared,src/shared/game/b_run7
 game,walk_actor_6c_until_timer_route_policy,0x6a61f0,216,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,play_actor_6c_motion_two_to_frame_48,0x6a62d0,156,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,play_actor_6c_mode_three_motion,0x6a6370,204,shared,src/shared/game/b_actor_phases.c,False,False,True
-game,pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate,0x6a6440,740,original,,False,False,True
+game,pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate,0x6a6440,740,shared,src/shared/game/enemywall.c,False,False,True
 game,descend_actor_6c_with_forward_root_motion_until_ground_or_surface_candidate,0x6a6730,520,shared,src/shared/game/enemywall.c,False,False,True
 game,play_actor_6c_alternate_shape_motion_then_enter_alignment_one_candidate,0x6a6940,372,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate,0x6a6ac0,636,draft,src/SLPM_656.92/game/m_drafts1.c,False,True,True
@@ -9991,7 +9991,7 @@ game,func_00697380,0x6a9c80,112,shared,src/shared/game/b_phase_bodies2.c,False,F
 game,save_actor_6c_state,0x6a9cf0,52,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,func_00697430,0x6a9d30,172,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,choose_actor_6c_primary_one_secondary_e,0x6a9de0,68,shared,src/shared/game/b_actor_state_selectors.c,False,False,True
-game,choose_actor_6c_path_action,0x6a9e30,192,original,,False,False,True
+game,choose_actor_6c_path_action,0x6a9e30,192,shared,src/shared/game/enemy6c.c,False,False,True
 game,save_actor_6c_state_and_dispatch_variant_contact_action_candidate,0x6a9ef0,84,shared,src/shared/game/thingmot.c,False,False,True
 game,func_006A9F50,0x6a9f50,352,original,,False,False,True
 game,func_006AA0B0,0x6aa0b0,312,original,,False,False,True
@@ -10015,9 +10015,9 @@ game,func_006ABD90,0x6abd90,108,version,src/SLPM_656.92/game/own2.c,False,False,
 game,select_actor_6c_primary_one_variant_default_four_or_e_candidate,0x6abe00,60,shared,src/shared/game/thingmot.c,False,False,True
 game,add_actor_6c_yaw_delta_clamped_ccd_outside_deadband_candidate,0x6abe40,84,shared,src/shared/game/thingmot.c,False,False,True
 game,turn_actor_6c_toward_fixed_point_for_variant_one_or_cached_bearing_candidate,0x6abea0,108,shared,src/shared/game/thingmot.c,False,False,True
-game,integrate_actor_6c_rotated_oscillating_local_displacement_candidate,0x6abf10,300,original,,False,False,True
-game,advance_actor_6c_horizontal_heading_parameter_toward_target_candidate,0x6ac040,308,original,,False,False,True
-game,func_006998C0,0x6ac180,224,original,,False,False,True
+game,integrate_actor_6c_rotated_oscillating_local_displacement_candidate,0x6abf10,300,shared,src/shared/game/enemy6c.c,False,False,True
+game,advance_actor_6c_horizontal_heading_parameter_toward_target_candidate,0x6ac040,308,shared,src/shared/game/enemywall.c,False,False,True
+game,func_006998C0,0x6ac180,224,shared,src/shared/game/enemywall.c,False,False,True
 game,func_006AC260,0x6ac260,2216,version,src/SLPM_656.92/game/n_dispatch2.c,False,False,True
 game,func_006ACB10,0x6acb10,944,original,,False,False,True
 game,func_006ACEC0,0x6acec0,804,original,,False,False,True

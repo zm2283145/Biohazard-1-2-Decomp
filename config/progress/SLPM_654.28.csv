@@ -9594,7 +9594,7 @@ game,func_00692F00,0x692f00,8,version,src/SLPM_654.28/game/b_stubs.c,False,False
 game,func_00692F10,0x692f10,8,version,src/SLPM_654.28/game/b_stubs.c,False,False,True
 game,gate_actor_6c_command_adapter,0x692f20,124,version,src/SLPM_654.28/game/b_command_admission.c,False,False,True
 game,admit_actor_6c_command_sequence,0x692fa0,156,shared,src/shared/game/enemy6c.c,False,False,True
-game,initialize_actor_6c_command_phase,0x693040,304,version,src/SLPM_654.28/game/b_run7_batch7.c,False,False,True
+game,initialize_actor_6c_command_phase,0x693040,304,shared,src/shared/game/enemy6c.c,False,False,True
 game,update_actor_6c_state_collision_alignment_and_motion_candidate,0x693170,752,original,,False,False,True
 game,initialize_actor_6c_shape_motion_alignment_and_record_restoration_candidate,0x693460,1140,original,,False,False,True
 game,evaluate_actor_6c_primary_one_policy,0x6938e0,84,version,src/SLPM_654.28/game/b_small8.c,False,False,True
@@ -9602,7 +9602,7 @@ game,wait_actor_6c_motion_zero_cycles,0x693940,316,shared,src/shared/game/b_run7
 game,walk_actor_6c_until_timer_route_policy,0x693a80,216,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,play_actor_6c_motion_two_to_frame_48,0x693b60,156,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,play_actor_6c_mode_three_motion,0x693c00,204,shared,src/shared/game/b_actor_phases.c,False,False,True
-game,pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate,0x693cd0,740,original,,False,False,True
+game,pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate,0x693cd0,740,shared,src/shared/game/enemywall.c,False,False,True
 game,descend_actor_6c_with_forward_root_motion_until_ground_or_surface_candidate,0x693fc0,520,shared,src/shared/game/enemywall.c,False,False,True
 game,play_actor_6c_alternate_shape_motion_then_enter_alignment_one_candidate,0x6941d0,372,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate,0x694350,636,original,,False,False,True
@@ -9642,7 +9642,7 @@ game,func_00697380,0x697380,112,shared,src/shared/game/b_phase_bodies2.c,False,F
 game,save_actor_6c_state,0x6973f0,52,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,func_00697430,0x697430,172,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,choose_actor_6c_primary_one_secondary_e,0x6974e0,68,shared,src/shared/game/b_actor_state_selectors.c,False,False,True
-game,choose_actor_6c_path_action,0x697530,192,version,src/SLPM_654.28/game/b_run8_batch1.c,False,False,True
+game,choose_actor_6c_path_action,0x697530,192,shared,src/shared/game/enemy6c.c,False,False,True
 game,save_actor_6c_state_and_dispatch_variant_contact_action_candidate,0x6975f0,84,shared,src/shared/game/thingmot.c,False,False,True
 game,select_actor_6c_contact_action_from_route_and_response_policy_candidate,0x697650,376,original,,False,False,True
 game,select_actor_6c_variant_contact_action_after_peer_policy_gate_candidate,0x6977d0,340,version,src/SLPM_654.28/game/b_run12_batch2.c,False,False,True
@@ -9666,9 +9666,9 @@ game,refresh_actor_6c_alignment_quaternion_and_commit_movement_candidate,0x6994d
 game,select_actor_6c_primary_one_variant_default_four_or_e_candidate,0x699540,60,shared,src/shared/game/thingmot.c,False,False,True
 game,add_actor_6c_yaw_delta_clamped_ccd_outside_deadband_candidate,0x699580,84,shared,src/shared/game/thingmot.c,False,False,True
 game,turn_actor_6c_toward_fixed_point_for_variant_one_or_cached_bearing_candidate,0x6995e0,108,shared,src/shared/game/thingmot.c,False,False,True
-game,integrate_actor_6c_rotated_oscillating_local_displacement_candidate,0x699650,300,version,src/SLPM_654.28/game/actor_update.c,False,False,True
-game,advance_actor_6c_horizontal_heading_parameter_toward_target_candidate,0x699780,308,version,src/SLPM_654.28/game/b_run9_small1.c,False,False,True
-game,func_006998C0,0x6998c0,224,version,src/SLPM_654.28/game/b_run9_small1.c,False,False,True
+game,integrate_actor_6c_rotated_oscillating_local_displacement_candidate,0x699650,300,shared,src/shared/game/enemy6c.c,False,False,True
+game,advance_actor_6c_horizontal_heading_parameter_toward_target_candidate,0x699780,308,shared,src/shared/game/enemywall.c,False,False,True
+game,func_006998C0,0x6998c0,224,shared,src/shared/game/enemywall.c,False,False,True
 game,func_006999A0,0x6999a0,2136,shared,src/shared/game/k_dispatch.c,False,False,True
 game,func_0069A200,0x69a200,456,version,src/SLPM_654.28/game/b_run8_batch1.c,False,False,True
 game,func_0069A3D0,0x69a3d0,588,original,,False,False,True
