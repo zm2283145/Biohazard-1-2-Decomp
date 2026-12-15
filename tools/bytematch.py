@@ -199,7 +199,7 @@ def write_reports(results):
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
-def validate(doc):
+def validate(doc, *, incomplete=()):
     if doc["version"] != 2 or report(doc["units"]) != doc:
         raise ValueError("invalid version, totals or categories")
     assembly = {(u["metadata"]["module_name"], u["metadata"].get("source_path")) for u in doc["units"]
@@ -217,7 +217,8 @@ def validate(doc):
                 or sum(int(f["size"]) for f in matches) != int(m["matched_code"])
                 or (functions and size != code) or int(m["matched_data"])
                 or sum(int(s["size"]) for s in unit["sections"]) != code + data
-                or meta["complete"] != bool(path and (meta["module_name"], path) not in assembly
+                or meta["complete"] != bool(path and path not in incomplete
+                                             and (meta["module_name"], path) not in assembly
                                              and functions and len(matches) == len(functions))
                 or int(m["complete_code"]) != (code if meta["complete"] else 0)
                 or int(m["complete_data"]) or m["complete_units"] != int(meta["complete"])):

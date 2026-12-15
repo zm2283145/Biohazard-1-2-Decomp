@@ -1,0 +1,29 @@
+{
+  "inputs": "d540d67b9d07fd4b579ccdf3fbfe6cb8c0d1b13ef3a19878b577690c5f5a1d59",
+  "tools": {
+    "us_gameplay.py": "6ecc4762f2dc425e4994e75a3c80f062815a626a52d2126418c0b952dda33856",
+    "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
+    "region_progress.py": "2a3b0b0f4fd072a6c5788ecef69957d473ae530bedf11fdd92b33440e97eb8d3"
+  },
+  "SLUS_207.65_v1.01": {
+    "address": 5701696,
+    "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
+    "retail": "8d9255a57924abf68afca77110a306d3a3274845",
+    "audit": "ef1a80bfced045e54b0135925c455cef926cdebbb9e787c9b4711ea9d09a6f6e",
+    "report": "849dc63b7299194bfdd5793eeaa2d2cf86bc377634a4db0be6c32dbc7afec8bf"
+  },
+  "SLUS_207.65_v2.00": {
+    "address": 5701696,
+    "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
+    "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
+    "audit": "15c77b75e7953650150afec4dccf125f9e76663b585fc1213d496665c499d229",
+    "report": "6d621cedccc03272a6603fb9622d77e49d1425e2c94e2bb873be6944be659310"
+  },
+  "SLUS_209.84": {
+    "address": 5820480,
+    "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
+    "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
+    "audit": "485f439033ca210e568eb925dc0d72d38418c6f197f2238d666f796ccfc9c63a",
+    "report": "665df8e480f10fac481bdff1a845b9110bae6c8309193a424cd9c5ee86211cf7"
+  }
+}

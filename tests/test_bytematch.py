@@ -1,4 +1,5 @@
 """Small synthetic examples. No discs, compilers or generated assembly required."""
+import struct
 import sys
 import unittest
 from pathlib import Path
@@ -6,7 +7,8 @@ from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import bytematch
-from region_progress import baseline
+import us_gameplay
+from region_progress import baseline, digest, game_rows, inventory, verified_inventory
 from outbreak_report import report, units_for
 
 
@@ -64,6 +66,58 @@ class ReportTests(unittest.TestCase):
         spec["sizes"].pop("english")
         with self.assertRaises(ValueError):
             baseline(spec)
+
+    def test_us_external_symbols_require_independent_evidence(self):
+        first, second = (us_gameplay.Function(n, "", Path(), b"", [], b"", set()) for n in ("a", "b"))
+        call = (0x1000, first, {"b": 0x2000})
+        target = (0x2000, second, {})
+        self.assertEqual(list(us_gameplay.corroborate([call])), [])
+        self.assertEqual(len(list(us_gameplay.corroborate([call, target]))), 2)
+        conflict = (0x1000, first, {"b": 0x3000})
+        self.assertEqual(list(us_gameplay.corroborate([conflict, target])), [(*target, None)])
+
+    def test_us_relocation_does_not_mask_instruction_changes(self):
+        code = struct.pack("<II", 0x0C000000, 0x24020002)
+        call = us_gameplay.Function("a", "", Path(), code, [(0, "R_MIPS_26", "b")], b"", set())
+        self.assertEqual(us_gameplay.references(call, struct.pack("<II", 0x0C040000, 0x24020002)),
+                         {"b": 0x100000})
+        for words in ((0x08040000, 0x24020002), (0x0C040000, 0x24020003)):
+            self.assertIsNone(us_gameplay.references(call, struct.pack("<II", *words)))
+
+    def test_us_partial_source_and_padding(self):
+        # A return, its delay slot and two padding words before the next function.
+        text = struct.pack("<8I", 0x03E00008, 0, 0, 0, 0x03E00008, 0, 0, 0)
+        first = dict(name="one", source="src/shared/game/b_run13_shared.c", address=0x1000,
+                     size=8, status="shared")
+        second = dict(first, name="two", address=0x1010)
+        spec = dict(files={"elf": "", "overlay": ""}, sizes={"main": [64, 16], "game": [32, 16]})
+        for matches, expected in [([first], ("8", "0")), ([first, second], ("16", "16"))]:
+            payload = inventory(0x1000, text, matches)
+            rows, partial = game_rows(payload, 0x1000, len(text), [first, second])
+            m = baseline(spec, rows, partial)["measures"]
+            self.assertEqual((m["matched_code"], m["complete_code"]), expected)
+            self.assertEqual((m["total_code"], m["matched_data"], m["total_functions"]), ("96", "0", 2))
+
+    def test_reject_cross_revision_credit(self):
+        text = bytes(32)
+        evidence = dict(version="SLUS_207.65_v1.01", module="game", inputs="build", address=0x1000,
+                        overlay_sha256="overlay", text_sha256=digest(text), matches=[])
+        for change in (dict(version="SLUS_207.65_v2.00"), dict(inputs="old"),
+                       dict(overlay_sha256="different"), dict(text_sha256="different")):
+            with self.assertRaises(ValueError):
+                verified_inventory("SLUS_207.65_v1.01", "build", 0x1000, text, "overlay", evidence | change)
+
+    def test_reject_invalid_us_link(self):
+        match = dict(name="one", source="src/shared/game/b_run13_shared.c", address=0x1000,
+                     size=24, status="shared")
+        for matches in ([match, match], [dict(match, address=0x1004)], [dict(match, size=36)],
+                        [match, dict(match, address=0x1010, size=12)]):
+            with self.assertRaises(ValueError):
+                inventory(0x1000, bytes(32), matches)
+        payload = inventory(0x1000, bytes(32), [match])
+        for donor in (dict(match, status="draft"), dict(match, name="other"), dict(match, source="")):
+            with self.assertRaises(ValueError):
+                game_rows(payload, 0x1000, 32, [donor])
 
     def test_reject_raw_columns(self):
         with TemporaryDirectory() as tmp:

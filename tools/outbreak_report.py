@@ -89,10 +89,10 @@ def report(units):
     return dict(version=2, measures=summarize([u["measures"] for u in units]), categories=categories, units=units)
 
 
-def units_for(module, rows, text_size, data_size):
+def units_for(module, rows, text_size, data_size, *, incomplete=()):
     """Keep all of a source's functions together, including omitted functions with known definitions."""
     groups = defaultdict(list)
-    mixed_asm = set()
+    partial = set(incomplete)
     remaining = text_size
     for row in rows:
         remaining -= row["size"]
@@ -101,7 +101,7 @@ def units_for(module, rows, text_size, data_size):
         key = source or "unresolved/" + (subsystem or kind)
         if row["status"] == "handwritten":
             if source.endswith(".c"):
-                mixed_asm.add(source)
+                partial.add(source)
             key = "assembly/" + (source or "startup")
         groups[key].append(row)
     if remaining < 0:
@@ -143,7 +143,7 @@ def units_for(module, rows, text_size, data_size):
                                   metadata={"virtual_address": address}))
         code = remaining if key == "unassigned/text" else sum(r["size"] for r in members)
         data = data_size if key == "unassigned/data" else 0
-        complete = bool(source and source not in mixed_asm and members and matches == len(members))
+        complete = bool(source and source not in partial and members and matches == len(members))
         metadata = dict(complete=complete, module_name=module, progress_categories=sorted(tags))
         if source:
             metadata["source_path"] = source

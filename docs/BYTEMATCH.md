@@ -15,9 +15,11 @@ rebuilt the full retail file byte for byte.
 
 The US and PAL reports track the main executable and every program overlay on each disc.
 Both US revisions of the first game share a serial. Their version suffixes keep them separate.
-The PAL release of File #2 includes five language overlays. These five regional builds have
-no verified source link yet, so they start at zero matched and fully linked bytes. Function
-counts and source-based categories will follow once each version has a verified split.
+The US gameplay links use existing matching C. A function earns its own code size only after
+linking at its US address and passing a comparison of the complete unpacked gameplay overlay.
+The original disc files are checked separately. Bytes carried over from retail earn no credit.
+Both PAL releases still show measured sizes only. The PAL release of File #2 includes five
+language overlays.
 
 For these versions, the main executable's text ends at the first VU program. The rest of
 the file-backed load segment counts as data. Overlay sizes come from the MWo3 headers
@@ -42,6 +44,13 @@ Run `python -I tools/region_progress.py --verify` with the five discs' program f
   section, especially reused HTTPS code in DNAS. The [upstream tables](../PROGRESS.md) count
   sized labels only, exclude the original handwritten routines and treat 37 assembly routines
   in C files in each main executable as C. ByteMatch leaves those routines out of the C numerator.
+
+The US function inventory covers the gameplay overlay only. It uses direct jump and call
+targets, aligned starts after returns and tail calls, and verified link addresses. Unnamed
+ranges may include padding or more than one function. Treat those counts as provisional.
+The code and data bars still cover all modules. A US source file earns fully linked credit
+only if every known gameplay function in its Japanese source inventory also links in the US
+revision. Data and unlinked instructions always stay outside that credit.
 
 Choose an executable or overlay to see its code and data together. Game code, Sony SDK,
 middleware, runtime and subsystem filters use source paths and symbol families. Mixed files
@@ -73,9 +82,34 @@ function names, addresses, sizes, source paths, flags and hashes. The draft flag
 scanning conditional blocks. It helps locate work and never awards credit. The skip flag
 applies to the shared definition even when another source supplies the function.
 
+## Updating US gameplay
+
+After staging Japanese progress, place each US program file under its own version in
+`orig/`. Use the same Linux environment and compiler installation as the Japanese build.
+
+```sh
+python -I tools/us_gameplay.py
+python -I tools/region_progress.py --stage-us
+python -I tools/region_progress.py
+```
+
+The first command builds each gameplay overlay and writes private results under
+`build/us/<version>/`. Staging verifies the US discs and records only function metadata
+and hashes in the three US CSVs and `config/progress/us.json`. Review these with the
+source changes. Run the last command without discs to reproduce the three US and two
+PAL reports from the metadata. Use `--verify` to check the five discs as well.
+
+For a fresh WSL build of both Japanese games and all three US gameplay overlays, use
+`bash tools/verify_retail.sh --us`. It copies the private reports back to the checkout.
+Run `python tools/bytematch.py stage` followed by `python tools/region_progress.py --stage-us`
+there to refresh both sets of progress files.
+
+## Continuous integration
+
 On a push to this fork's `main`, GitHub Actions checks the metadata against the inputs,
 regenerates the Japanese objdiff v2 JSON and compares both SHA-256 hashes with the local results.
-CI has no discs and cannot independently verify the retail link. It generates the five regional reports from
-the checked-in inventory and uploads only `report.json` in each of seven `<version>_report` artifacts, following the
+CI has no discs and cannot independently verify the retail link. It checks the three US reports
+against their hashes, generates the two PAL reports from their inventories and uploads only
+`report.json` in each of seven `<version>_report` artifacts, following the
 [ByteMatch artifact format](https://bytematch.dev/docs/getting-started). A stale source digest,
 unexpected fields, overlapping functions or a changed report hash stop publication.

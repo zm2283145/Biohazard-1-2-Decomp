@@ -19,6 +19,9 @@ SLPM_*
 !src/SLPM_*/
 SLPS_*
 SLUS_*
+!config/progress/SLUS_207.65_v1.01.csv
+!config/progress/SLUS_207.65_v2.00.csv
+!config/progress/SLUS_209.84.csv
 SLES_*
 *.IRX
 *.irx

@@ -1,19 +1,29 @@
 #!/usr/bin/env python3
-"""Publish module sizes for retail versions that do not have their own link yet."""
+"""Generate regional ByteMatch reports and stage verified US gameplay metadata."""
 import argparse
+import csv
+import hashlib
+import io
 import json
 import re
+import struct
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import bytematch
 from bytematch import OUT, validate
-from outbreak_regions import VERSIONS, sections
-from outbreak_report import MODULES, report, units_for
+from outbreak_regions import VERSIONS, sections, unpack
+from outbreak_report import CREDIT, MODULES, report, units_for
+
+PROGRESS = ROOT / "config/progress"
+US = [v for v, spec in VERSIONS.items() if spec["region"] == "US"]
+FIELDS = ("address", "size", "name", "source")
 
 
-def baseline(spec):
-    """Use the measured sizes only. No source, symbol or match is inferred from another disc."""
+def baseline(spec, gameplay=(), incomplete=()):
+    """Use measured sizes for every module, including the ones without a source link."""
     sizes = spec["sizes"]
     if "main" not in sizes or len(sizes) != len(spec["files"]):
         raise ValueError("incomplete module inventory")
@@ -22,31 +32,179 @@ def baseline(spec):
         if (name not in MODULES or len(pair) != 2
                 or any(type(n) is not int or n <= 0 or n % 4 for n in pair)):
             raise ValueError(f"invalid section sizes for {name}")
-        units.extend(units_for(name, [], *pair))
+        rows = gameplay if name == "game" else []
+        units.extend(units_for(name, rows, *pair, incomplete=incomplete))
     doc = report(units)
-    validate(doc)
+    validate(doc, incomplete=incomplete)
     return doc
 
 
-def generate(verify):
+def game_starts(base, text):
+    """Estimate aligned starts for the US overlay. These labels earn no match credit."""
+    words = [word for word, in struct.iter_unpack("<I", text)]
+    starts = {base}
+    for i, word in enumerate(words):
+        # Direct jumps and calls can point outside the overlay.
+        if word >> 26 in (2, 3):
+            target = (word & 0x03ffffff) << 2
+            if base <= target < base + len(text) and target % 16 == 0:
+                starts.add(target)
+        # Skip the delay slot and alignment padding after jr ra or a direct tail call.
+        # Other indirect jumps can lead into the middle of a switch.
+        if word == 0x03e00008 or word >> 26 == 2:
+            j = (i + 2 + 3) & ~3
+            if j < len(words) and words[j] and not any(words[i + 2:j]):
+                starts.add(base + 4 * j)
+    return starts
+
+
+def inventory(base, text, matches):
+    """Fill gaps between linked functions with provisional ranges from the US text."""
+    linked = {}
+    for match in matches:
+        start, size = match["address"], match["size"]
+        if (type(start) is not int or type(size) is not int or start in linked or size <= 0
+                or start % 16 or size % 4 or not base <= start < start + size <= base + len(text)):
+            raise ValueError("invalid US link range")
+        linked[start] = match
+    starts = sorted(game_starts(base, text) | linked.keys())
+    stream = io.StringIO()
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerow(FIELDS)
+    for start, end in zip(starts, starts[1:] + [base + len(text)]):
+        if start in linked:
+            m = linked[start]
+            if start + m["size"] > end:
+                raise ValueError(f"US link crosses a function boundary at {end:#x}")
+            writer.writerow((hex(start), m["size"], m["name"], m["source"]))
+        else:
+            writer.writerow((hex(start), end - start, "", ""))
+    return stream.getvalue().encode()
+
+
+def game_rows(payload, base, size, donors):
+    """Only verified US ranges with a matching donor name and source can earn credit."""
+    reader = csv.DictReader(io.StringIO(payload.decode()))
+    if reader.fieldnames != list(FIELDS):
+        raise ValueError("invalid US progress columns")
+    eligible = {(d["source"], d["name"]): d["status"] for d in donors if d["status"] in CREDIT}
+    rows, names, linked = [], set(), set()
+    end = base
+    for row in reader:
+        start, length = int(row["address"], 16), int(row["size"])
+        name, source = row["name"], row["source"]
+        if (None in row or source is None or name is None or start % 16 or length <= 0 or length % 4
+                or start < end or start + length > base + size):
+            raise ValueError(f"bad US progress range on line {reader.line_num}")
+        end = start + length
+        status = "original"
+        if name or source:
+            if (source, name) not in eligible:
+                raise ValueError(f"invalid US gameplay source on line {reader.line_num}")
+            status = eligible[source, name]
+            linked.add((source, name))
+        else:
+            name = f"us_func_{start:08X}"
+        if name in names:
+            raise ValueError(f"duplicate US function {name}")
+        names.add(name)
+        rows.append(dict(address=start, size=length, name=name, source=source, status=status))
+    if not linked:
+        raise ValueError("no verified US matches")
+    # A partial link cannot prove a unit complete if other known functions are missing.
+    incomplete = {d["source"] for d in donors if d["source"] and (d["source"], d["name"]) not in linked}
+    return rows, incomplete
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def verified_inventory(version, inputs, base, text, overlay, evidence):
+    expected = dict(version=version, module="game", inputs=inputs, address=base,
+                    overlay_sha256=overlay, text_sha256=digest(text))
+    if any(evidence.get(k) != v for k, v in expected.items()):
+        raise ValueError(f"{version}: stale or incorrect US gameplay link")
+    return inventory(base, text, evidence["matches"])
+
+
+def us_reports(stage, overlays):
+    """CI reproduces the reports from metadata. Only a local build can stage new matches."""
+    path = PROGRESS / "us.json"
+    inputs = bytematch.input_digest()
+    tools = {name: digest((ROOT / "tools" / name).read_bytes().replace(b"\r\n", b"\n"))
+             for name in ("us_gameplay.py", "outbreak_regions.py", "region_progress.py")}
+    manifest = dict(inputs=inputs, tools=tools)
+    old = {} if stage else json.loads(path.read_text())
+    if not stage and (set(old) != set(manifest) | set(US) or any(old[k] != v for k, v in manifest.items())):
+        raise ValueError("US inputs changed, rebuild gameplay and stage progress")
+    pending, reports = {}, {}
+    for version in US:
+        spec = VERSIONS[version]
+        audit = PROGRESS / (version + ".csv")
+        if version in overlays:
+            base, text, overlay = overlays[version]
+        if stage:
+            evidence = json.loads((ROOT / "build/us" / version / "matches.json").read_text())
+            payload = verified_inventory(version, inputs, base, text, overlay, evidence)
+            pending[audit] = payload
+        else:
+            payload = audit.read_bytes()
+            if version not in overlays:
+                base, overlay = old[version]["address"], old[version]["overlay_sha256"]
+        game = spec["game"]
+        donor = PROGRESS / (bytematch.VERSIONS[game]["elf"] + ".csv")
+        donors = bytematch.staged_rows(donor, game)["game"]
+        rows, incomplete = game_rows(payload, base, spec["sizes"]["game"][0], donors)
+        doc = baseline(spec, rows, incomplete)
+        reports[version] = doc
+        manifest[version] = dict(address=base, overlay_sha256=overlay, retail=spec["files"]["BIN/2.DAT"],
+                                 audit=digest(payload), report=digest(encode(doc)))
+        if not stage and old[version] != manifest[version]:
+            raise ValueError(f"{version}: US verification metadata or report changed")
+    if stage:
+        for audit, payload in pending.items():
+            audit.write_bytes(payload)
+        path.write_bytes((json.dumps(manifest, indent=2) + "\n").encode())
+    return reports
+
+
+def encode(doc):
+    return (json.dumps(doc, separators=(",", ":")) + "\n").encode()
+
+
+def generate(verify=False, stage=False):
+    overlays = {}
     for version, spec in VERSIONS.items():
         if spec["region"] == "JP":
             continue
         if not re.fullmatch(r"SL(?:US|ES)_\d{3}\.\d{2}(?:_v\d\.\d{2})?", version):
             raise ValueError(f"invalid retail version {version}")
-        if verify:
-            sizes = {name: [len(text), data] for name, (_, text, data) in sections(version).items()}
+        if verify or (stage and version in US):
+            retail = sections(version)
+            sizes = {name: [len(text), data] for name, (_, text, data) in retail.items()}
             if sizes != spec["sizes"]:
                 raise ValueError(f"{version}: section sizes differ from the disc")
-        doc = baseline(spec)
+            if version in US:
+                base, text, _ = retail["game"]
+                raw = unpack((ROOT / "orig" / version / "BIN/2.DAT").read_bytes())
+                overlays[version] = base, text, digest(raw)
+    reports = us_reports(stage, overlays)
+    for version, spec in VERSIONS.items():
+        if spec["region"] == "JP":
+            continue
+        doc = reports[version] if version in reports else baseline(spec)
         dest = OUT / (version + "_report") / "report.json"
         dest.parent.mkdir(exist_ok=True, parents=True)
-        dest.write_bytes((json.dumps(doc, separators=(",", ":")) + "\n").encode())
+        dest.write_bytes(encode(doc))
         m = doc["measures"]
-        print(f"{version}: {m['total_code']} code bytes, {m['total_data']} data bytes")
+        print(f"{version}: {m['matched_code']}/{m['total_code']} code, {m['matched_data']}/{m['total_data']} data, "
+              f"{m['complete_code']} fully linked bytes, {m['matched_functions']} matched functions")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="check all regional files in orig/ first")
-    generate(parser.parse_args().verify)
+    parser.add_argument("--stage-us", action="store_true", help="stage verified US gameplay links from build/us")
+    args = parser.parse_args()
+    generate(args.verify, args.stage_us)

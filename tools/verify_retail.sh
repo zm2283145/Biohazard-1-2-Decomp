@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Verify a private local copy on a Linux filesystem, including when launched from WSL.
 set -euo pipefail
+if (( $# > 1 )) || [[ ${1:-} != "" && $1 != "--us" ]]; then
+    echo "Usage: bash tools/verify_retail.sh [--us]" >&2
+    exit 2
+fi
 src=$(cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d "${TMPDIR:-/tmp}/outbreak.XXXXXXXX")
 echo "Linux build directory: $work"
@@ -38,4 +42,17 @@ for v in json.loads(Path("config/versions.json").read_text()).values():
 PY
 python -I tools/bytematch.py verify
 cp -r build/bytematch "$src/build/"
+if [[ ${1:-} == "--us" ]]; then
+    versions=(SLUS_207.65_v1.01 SLUS_207.65_v2.00 SLUS_209.84)
+    for version in "${versions[@]}"; do
+        cp -r "$src/orig/$version" orig/
+    done
+    python -I tools/bytematch.py stage
+    python -I tools/us_gameplay.py
+    python -I tools/region_progress.py --stage-us
+    for version in "${versions[@]}"; do
+        mkdir -p "$src/build/us/$version"
+        cp "build/us/$version/matches.json" "$src/build/us/$version/"
+    done
+fi
 echo "Done. The temporary Linux build is at $work."
