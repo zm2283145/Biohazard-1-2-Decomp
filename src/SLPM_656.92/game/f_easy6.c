@@ -6,14 +6,12 @@
 #define D_003137BC (*(u16 *)0x3137BC)
 #define D_003137BA (*(u16 *)0x3137BA)
 #define D_0048FFF4 (*(s32 *)0x48FFF4)
-#define D_003137BE (*(u16 *)0x3137BE)
 
 extern u8 D_0071A05A[];
 extern u8 D_0071A075[];
 extern u8 D_24B1D0;
 extern u8 D_0071A05E[];
 extern u8 D_0071A071[];
-extern u32 D_0048AD90[];
 extern u8 D_004912BD[];
 s32 tick_actor_animation_tracks_candidate(ActorF2 *a, f32 speed);
 void func_00659EA0(ActorF2 *a, s32 motion, f32 start);
@@ -24,15 +22,9 @@ void func_0069E9E0(ActorF2 *a, s32 x);
 void func_0069F480(ActorF2 *a, s32 motion, u8 set, f32 start, f32 blend);
 s32 func_0069F7A0(ActorF2 *a, f32 range);
 void EvFlag_PutAsOurs();
-void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(ActorF2 *a, s32 act, s32 step);
-void func_00678E60(ActorF2 *a, s32 motion, s32 mode);
 void or_primary_animation_track_flags_82(ActorF2 *a);
-void func_00679280(ActorF2 *a, s32 motion, s8 mode, f32 frame);
 s32 Char_TakeMotionChange(ActorF2 *a);
 void Char_SaveStart(ActorF2 *a);
-void clear_actor_c2b_and_publish_position_dependent_action_record_candidate();
-void func_00679370(ActorF2 *a, s32 motion, s32 mode);
-void save_actor_prior_state_then_route_initial_authority_bank_candidate(ActorF2 *a);
 /* match: no prototype, the callers pass two or three of its arguments. */
 s32 conditionally_encode_actor_action_and_flush_changed_record_candidate();
 s32 flGetHierarchySI(const f32 *pos, s8 group);
@@ -89,136 +81,6 @@ void func_00657D70(ActorF2 *a) {
         }
         func_00659EA0(a, 0x16, 350.0f);
         activate_actor_animation_track_banks(a);
-        break;
-    }
-}
-
-/* Action handler: step 0 hides the actor and, once its row flag is set, takes the delay from the row and publishes the action record; step 1 counts the delay down, then shows the actor and either jumps to step 3 (stage values all 1) or starts motion 3 with a time from the byte at 0xBC9; steps 2 to 5 run the animation and chain motion 3, motion 0x37 and the return to action 4 step 0xC. */
-void func_00673030(ActorF2 *a) {
-    s16 left;
-    u8 who;
-    s16 delay;
-
-    a->unk546 = 5;
-    a->unkBBD = 1;
-    a->unk32 = 0xFF;
-    a->unkCB0 |= 0x201;
-    a->unkCB0 |= 8;
-    switch (a->act[2]) {
-    case 0:
-        a->visible = 0;
-        if (D_0071A05E[a->unkBB0 * 0x60] != 0) {
-            a->act[2]++;
-            who = a->unkBB0;
-            delay = D_0071A071[who * 0x60];
-            a->unkE = delay * 0x3C / D_24B1D0;
-            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(a, 1, delay, who);
-        }
-        break;
-    case 1:
-        left = a->unkE - 1;
-        a->unkE = left;
-        if (left <= 0) {
-            a->visible = 1;
-            if (D_003137BA == 1 && D_003137BC == 1 && D_003137BE == 1) {
-                a->act[2] = 3;
-                func_00678E60(a, 0x14, 0);
-            } else {
-                a->act[2]++;
-                a->unkE = ((ActorAltF2 *)a)->unkBC9 * 0x3C / D_24B1D0;
-                func_00679370(a, 3, 0);
-                activate_actor_animation_track_banks(a);
-            }
-        }
-        break;
-    case 2:
-        tick_actor_animation_tracks_candidate(a, 1.0f);
-        left = a->unkE - 1;
-        a->unkE = left;
-        if (left <= 0) {
-            save_actor_prior_state_then_route_initial_authority_bank_candidate(a);
-        }
-        break;
-    case 3:
-        if ((s8)tick_actor_animation_tracks_candidate(a, 1.0f) > 0) {
-            a->act[2]++;
-            func_00678E60(a, 3, 0);
-        }
-        break;
-    case 4:
-        if ((s8)tick_actor_animation_tracks_candidate(a, 1.0f) > 0) {
-            a->act[2]++;
-            func_00678E60(a, 0x37, 0);
-        }
-        break;
-    case 5:
-        if ((s8)tick_actor_animation_tracks_candidate(a, 1.0f) > 0) {
-            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(a, 4, 0xC);
-        }
-        break;
-    }
-}
-
-static inline s32 EvFlagIsSet(s32 id) {
-    u8 b = id;
-    u32 word = D_0048AD90[b >> 5];
-    return (word & (1 << (b & 0x1F))) != 0;
-}
-
-/* Action handler: step 0 shows the actor, jumps to step 3 when its event flag is already set, otherwise starts motion 0x33 at a random frame; step 1 waits for the row flag, then sets the timer from the row; step 2 counts the timer down, raises the event flag and starts motion 0x34; step 3 waits for the animation, then enters state 1. */
-void func_00673560(ActorF2 *a) {
-    s16 left;
-    u8 flag;
-    s32 id;
-
-    a->unk546 = 0xD;
-    a->unkBBD = 1;
-    a->unk32 = 0xFF;
-    a->unkCB0 |= 0x201;
-    a->unkCB0 |= 8;
-    switch (a->act[2]) {
-    case 0:
-        a->act[2]++;
-        a->visible = 1;
-        if (((ActorAltF2 *)a)->unkBC9 != 0) {
-            if (EvFlagIsSet(((ActorAltF2 *)a)->unkBC9)) {
-                a->act[2] = 3;
-                func_00678E60(a, 0, 0);
-                clear_actor_c2b_and_publish_position_dependent_action_record_candidate(a, 1);
-                break;
-            }
-        }
-        func_00679280(a, 0x33, 0, (f32)(s32)(func_001ADEF0(1) % 0x50));
-        activate_actor_animation_track_banks(a);
-        break;
-    case 1:
-        tick_actor_animation_tracks_candidate(a, 1.0f);
-        if (D_0071A05E[a->unkBB0 * 0x60] != 0) {
-            a->act[2]++;
-            a->unkE = (s16)D_0071A071[a->unkBB0 * 0x60] * 0x3C / D_24B1D0;
-        }
-        break;
-    case 2:
-        tick_actor_animation_tracks_candidate(a, 1.0f);
-        left = a->unkE - 1;
-        a->unkE = left;
-        if (left <= 0) {
-            a->act[2]++;
-            id = ((ActorAltF2 *)a)->unkBC9;
-            if (id != 0) {
-                flag = id;
-                if (!EvFlagIsSet(flag)) {
-                    EvFlag_PutAsOurs(flag, 1);
-                }
-            }
-            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(a, 1);
-            func_00678E60(a, 0x34, 0);
-        }
-        break;
-    case 3:
-        if ((s8)tick_actor_animation_tracks_candidate(a, 1.0f) > 0) {
-            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(a, 1, 1);
-        }
         break;
     }
 }

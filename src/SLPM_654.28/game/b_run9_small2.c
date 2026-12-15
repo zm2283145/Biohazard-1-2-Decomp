@@ -25,13 +25,6 @@ void save_previous_actor_state_enter_requested_state_and_initialize_parameters_c
 s32 test_actor_room_owner_authority_when_session_submode_requires_it_candidate(Thing *t);
 void reset_actor_four_target_selection_bytes_to_ff_candidate_0067A880(void);
 extern u8 D_0023BF7C;
-typedef struct {
-    u8 v;
-    u8 pad[0x5F];
-} Row60;
-extern Row60 D_0071A05E[];
-extern Row60 D_0071A071[];
-void clear_actor_c2b_and_publish_position_dependent_action_record_candidate(Thing *t, s32 a, s16 secs, s32 set);
 void select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(Thing *t, s32 motion, f32 start);
 void activate_actor_animation_track_banks(Thing *t);
 extern u8 D_0071A074[];
@@ -162,43 +155,6 @@ void func_0066EFE0(Thing *t) {
         t->act[2] = 3;
         t->visible = 0;
         func_00678E60(t, 0x33, 0);
-        break;
-    }
-}
-
-/* Wait step (act[2] 0 to 2): keeps the actor hidden until its record row is set, waits the row's number of seconds,
-   then enters state 2/0xB. */
-void func_00673430(Thing *t) {
-    s16 secs;
-    u8 set;
-
-    t->unk54A = 0xD;
-    t->unkBA5 = 1;
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x209;
-    switch (t->act[2]) {
-    default:
-        return;
-    case 0:
-        t->act[2]++;
-    case 1:
-        t->visible = 0;
-        if (D_0071A05E[t->set].v != 0) {
-            t->act[2]++;
-            set = t->set;
-            secs = D_0071A071[set].v;
-            t->unkE = secs * 0x3C / D_0023BF7C;
-            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 1, secs, set);
-        }
-        break;
-    case 2:
-        if (--t->unkE <= 0) {
-            t->visible = 1;
-            t->act[0] = 2;
-            t->act[1] = 0xB;
-            t->act[2] = 0;
-            t->act[3] = 0;
-        }
         break;
     }
 }

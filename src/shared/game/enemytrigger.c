@@ -3,6 +3,7 @@
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
+#include "options.h"
 
 typedef struct {
     u8 state; /* 0x00 */
@@ -21,6 +22,11 @@ typedef struct {
     u8 pad[0x5E];
 } Row60S;
 
+typedef struct {
+    u8 id[4];
+} RouteMotions;
+
+extern RouteMotions D_0023AE18; /* The four motion IDs selected by the route action. */
 extern u8 D_0023BF7C;
 extern u8 D_00386310[];
 extern u32 D_0048AD90[];
@@ -32,6 +38,15 @@ extern Row60 D_0071A071[];
 extern Row60 D_0071A073[];
 extern Row60 D_0071A075[];
 
+void func_00679370(Thing *t, s32 motion, s8 mode);
+void save_actor_prior_state_then_route_initial_authority_bank_candidate(Thing *t);
+void Nav_GetNodePos(f32 *out, s32 node);
+void turn_actor_toward_world_position_with_bounded_step_candidate(Thing *t, f32 *pos, s16 step);
+#ifdef VERSION_F2
+s32 func_00615C30(f32 *a, f32 *b, f32 dist);
+#else
+f32 func_00341860(f32 x);
+#endif
 u16 func_001ADEF0(s32 n);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 RelocRecord *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(u16 room, u16 variant, u16 slot);
@@ -245,6 +260,205 @@ void wait_hidden_for_trigger(Thing *t) {
             t->act[1] = 0xC;
             t->act[2] = 0;
             t->act[3] = 0;
+        }
+        break;
+    }
+}
+
+static inline s32 EvFlagIsSet(s32 id) {
+    u8 flag = id;
+    u32 word = D_0048AD90[flag >> 5];
+
+    return (word & (1U << (flag & 0x1F))) != 0;
+}
+
+/* An existing event flag skips the approach. Otherwise the set triggers a walk to the chosen route node. */
+#ifdef VERSION_F2
+void f2_func_00680E20(Thing *t) {
+#else
+void wait_hidden_then_approach_route_point_with_four_clip_choices_and_hide(Thing *t) {
+    f32 dx;
+    f32 dz;
+#endif
+    RouteMotions motions = D_0023AE18;
+
+    t->unk54A = 5;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x201;
+    t->unkBA5 = 1;
+    t->unkC94 |= 8;
+    switch (t->act[2]) {
+    case 0:
+        t->visible = 0;
+        if (t->unkBAC[5] != 0 && EvFlagIsSet(t->unkBAC[5])) {
+            t->act[2] = 2;
+            break;
+        }
+        if (D_0071A05E[t->set].v != 0) {
+            t->act[2]++;
+            t->visible = 1;
+            Nav_GetNodePos((f32 *)t->unkC44, t->unkBAC[6]);
+            func_00678E60(t, motions.id[t->unkBAC[7] & 3], 0);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 1:
+        turn_actor_toward_world_position_with_bounded_step_candidate(t, (f32 *)t->unkC44, t->unkBDA);
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+#ifdef VERSION_F2
+        if (func_00615C30((f32 *)t->unkC44, t->pos, 50.0f) != 0) {
+#else
+        dx = ((f32 *)t->unkC44)[0] - t->pos[0];
+        dz = ((f32 *)t->unkC44)[2] - t->pos[2];
+        if (func_00341860(dx * dx + dz * dz) <= 50.0f) {
+#endif
+            t->act[2]++;
+        }
+        break;
+    case 2:
+        t->visible = 0;
+        break;
+    }
+}
+
+/* The room settings select either a three-motion entrance or a timed wait after the enemy appears. */
+void func_00673030(Thing *t) {
+    t->unk54A = 5;
+    t->unkBA5 = 1;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x201;
+    t->unkC94 |= 8;
+    switch (t->act[2]) {
+    case 0:
+        t->visible = 0;
+        if (D_0071A05E[t->set].v != 0) {
+            t->act[2]++;
+            t->unkE = (s16)D_0071A071[t->set].v * 60 / D_0023BF7C;
+            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 1);
+        }
+        break;
+    case 1:
+        if (--t->unkE <= 0) {
+            t->visible = 1;
+            if (D_00306590.unk1A == 1 && D_00306590.unk1C == 1 && D_00306590.unk1E == 1) {
+                t->act[2] = 3;
+                func_00678E60(t, VER(0x36, 0x14), 0);
+            } else {
+                t->act[2]++;
+                t->unkE = t->unkBAC[5] * 60 / D_0023BF7C;
+                func_00679370(t, VER(8, 3), 0);
+                activate_actor_animation_track_banks(t);
+            }
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->unkE <= 0) {
+            save_actor_prior_state_then_route_initial_authority_bank_candidate(t);
+        }
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            func_00678E60(t, VER(8, 3), 0);
+        }
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            func_00678E60(t, VER(0x68, 0x37), 0);
+        }
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(
+                t, 4, 0xC);
+        }
+        break;
+    }
+}
+
+/* The trigger can already be set on entry. Start the delay on that same frame. */
+void func_00673430(Thing *t) {
+    t->unk54A = 0xD;
+    t->unkBA5 = 1;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x209;
+    switch (t->act[2]) {
+    default:
+        return;
+    case 0:
+        t->act[2]++;
+        /* fall through */
+    case 1:
+        t->visible = 0;
+        if (D_0071A05E[t->set].v != 0) {
+            t->act[2]++;
+            t->unkE = (s16)D_0071A071[t->set].v * 60 / D_0023BF7C;
+            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 1);
+        }
+        break;
+    case 2:
+        if (--t->unkE <= 0) {
+            t->visible = 1;
+            t->act[0] = 2;
+            t->act[1] = 0xB;
+            t->act[2] = 0;
+            t->act[3] = 0;
+        }
+        break;
+    }
+}
+
+/* Skip the initial wait if this enemy's event has already happened. */
+void func_00673560(Thing *t) {
+    u8 flag;
+    s32 id;
+
+    t->unk54A = 0xD;
+    t->unkBA5 = 1;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x201;
+    t->unkC94 |= 8;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        if (t->unkBAC[5] != 0 && EvFlagIsSet(t->unkBAC[5])) {
+            t->act[2] = 3;
+            func_00678E60(t, 0, 0);
+            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 1);
+            break;
+        }
+        func_00679280(t, VER(0x58, 0x33), 0, (f32)(func_001ADEF0(1) % 0x50));
+        activate_actor_animation_track_banks(t);
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (D_0071A05E[t->set].v != 0) {
+            t->act[2]++;
+            t->unkE = (s16)D_0071A071[t->set].v * 60 / D_0023BF7C;
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->unkE <= 0) {
+            t->act[2]++;
+            id = t->unkBAC[5];
+            if (id != 0) {
+                flag = id;
+                if (!EvFlagIsSet(flag)) {
+                    EvFlag_PutAsOurs(flag, 1);
+                }
+            }
+            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 1);
+            func_00678E60(t, VER(0x59, 0x34), 0);
+        }
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(
+                t, 1, 1);
         }
         break;
     }

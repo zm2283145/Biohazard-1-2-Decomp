@@ -4,6 +4,7 @@
 func_005A9080 = 0x005AA6C0; // type:func
 Player_SetStickButtons = 0x00636040; // type:func
 // File 1's names for File 2 data the shared C uses that tools/both-games doesn't pair.
+D_0023AE18 = 0x00249DD8; // Four motion IDs read by f2_func_00680E20.
 D_006D7A60 = 0x00719940;
 D_006D7A90 = 0x007199A0;
 D_006D7AC0 = 0x007199D0;

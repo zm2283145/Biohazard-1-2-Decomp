@@ -194,8 +194,8 @@ typedef struct Thing {
     u8 unkC38; /* 0xC56 in File 2 (tick_enemy_with_animated_move) */
     u8 unkC39; /* 0xC39: its route point (unkC44) is set */
     f32 unkC3C; /* 0xC3C: unkBD4 last frame */
-    u8 unkC44[0xC70 - 0xC44]; /* 0xC44: (its route, Nav_GetNodePos) */
-    u8 f2padC88[0x4];
+    u8 f2padC5C[4];
+    u8 unkC44[0xC8C - 0xC60]; /* File 2 route at 0xC60 (Nav_GetNodePos) */
     Vec4f unkC70; /* 0xC70 */
     u8 unkC80; /* 0xC80 */
     u8 f2padC9D[0x1];

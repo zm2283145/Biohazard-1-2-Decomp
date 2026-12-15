@@ -118,11 +118,12 @@ s32 func_005F3370(u32 flags) {
 }
 
 /* Tells whether the point is within `range` of the actor on the ground plane (X and Z). */
-s8 func_00615C30(f32 *a, f32 *b, f32 range) {
+s32 func_00615C30(f32 *a, f32 *b, f32 range) {
     f32 dx = a[0] - b[0];
     f32 dz = a[2] - b[2];
 
-    return func_00341860(dx * dx + dz * dz) <= range;
+    /* match: the callee sign-extends the byte result. Callers test the returned word directly. */
+    return (s8)(func_00341860(dx * dx + dz * dz) <= range);
 }
 
 /* Runs the actor's per-step handler (the table entry for its second action byte) unless flag 4 of its status is set. */
