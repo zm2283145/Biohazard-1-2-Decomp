@@ -10007,8 +10007,8 @@ game,transform_actor_6c_root_motion_by_alignment_and_apply_position_candidate,0x
 game,consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate,0x6aac10,284,original,,False,False,True
 game,trace_actor_6c_pitch_yaw_offset_ray_for_surface_normal_and_point_candidate,0x6aad30,328,shared,src/shared/game/actorsurface.c,False,False,True
 game,enter_actor_6c_primary_seven_on_forward_surface_contact_candidate,0x6aae80,576,original,,False,False,True
-game,resolve_actor_6c_aligned_surface_edges_or_restore_previous_position_candidate,0x6ab0c0,1636,original,,False,False,True
-game,steer_actor_6c_from_vertical_bounds_or_normal_flagged_surface_candidate,0x6ab730,680,original,,False,False,True
+game,resolve_actor_6c_aligned_surface_edges_or_restore_previous_position_candidate,0x6ab0c0,1636,shared,src/shared/game/enemywall.c,False,False,True
+game,steer_actor_6c_from_vertical_bounds_or_normal_flagged_surface_candidate,0x6ab730,680,shared,src/shared/game/enemywall.c,False,False,True
 game,find_actor_6c_nearest_horizontal_flagged_surface_heading_delta_candidate,0x6ab9e0,560,original,,False,False,True
 game,calculate_actor_6c_target_heading,0x6abc10,376,shared,src/shared/game/b_run7_batch6.c,False,False,True
 game,func_006ABD90,0x6abd90,108,version,src/SLPM_656.92/game/own2.c,False,False,True

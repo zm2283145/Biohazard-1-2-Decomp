@@ -3996,7 +3996,7 @@ address,size,name,source
 0x6f81f0,1056,,
 0x6f8610,96,,
 0x6f8670,316,wait_actor_6c_motion_zero_cycles,src/shared/game/b_run7_batch7.c
-0x6f87b0,224,,
+0x6f87b0,216,walk_actor_6c_until_timer_route_policy,src/shared/game/b_actor_phases.c
 0x6f8890,156,play_actor_6c_motion_two_to_frame_48,src/shared/game/b_actor_phases.c
 0x6f8930,204,play_actor_6c_mode_three_motion,src/shared/game/b_actor_phases.c
 0x6f8a00,752,,

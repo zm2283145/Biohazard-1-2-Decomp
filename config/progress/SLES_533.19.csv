@@ -4453,7 +4453,7 @@ address,size,name,source
 0x742000,1056,,
 0x742420,96,,
 0x742480,316,wait_actor_6c_motion_zero_cycles,src/shared/game/b_run7_batch7.c
-0x7425c0,224,,
+0x7425c0,216,walk_actor_6c_until_timer_route_policy,src/shared/game/b_actor_phases.c
 0x7426a0,156,play_actor_6c_motion_two_to_frame_48,src/shared/game/b_actor_phases.c
 0x742740,204,play_actor_6c_mode_three_motion,src/shared/game/b_actor_phases.c
 0x742810,752,,

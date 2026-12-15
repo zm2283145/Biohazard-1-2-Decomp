@@ -3838,7 +3838,7 @@ address,size,name,source
 0x6c5920,1152,,
 0x6c5da0,96,,
 0x6c5e00,316,wait_actor_6c_motion_zero_cycles,src/shared/game/b_run7_batch7.c
-0x6c5f40,224,,
+0x6c5f40,216,walk_actor_6c_until_timer_route_policy,src/shared/game/b_actor_phases.c
 0x6c6020,156,play_actor_6c_motion_two_to_frame_48,src/shared/game/b_actor_phases.c
 0x6c60c0,204,play_actor_6c_mode_three_motion,src/shared/game/b_actor_phases.c
 0x6c6190,752,,
