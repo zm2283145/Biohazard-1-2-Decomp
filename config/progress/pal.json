@@ -1,7 +1,7 @@
 {
-  "inputs": "8451ceb23dfd002c5118382a9ecba56d998fae13054e1feda5d92ca1242df412",
+  "inputs": "16bb39f3ce276fe9d408417c17f2775978f9241d5e8e998346e723c6705557a6",
   "tools": {
-    "us_gameplay.py": "668db063b941a60ffc721e4b87c2650a191e8e77e8ce0d88f7ccb60e6cdfc8ac",
+    "us_gameplay.py": "ee7b21facc3dfa2fd858d62030571c3c08651ab8884a76945d4bb5999d8ec26a",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
     "region_progress.py": "a34b47dfab7d27643afac2ff9052e83be12d97f8155414ca1845de95830b5704"
   },
@@ -9,13 +9,18 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "71a61ad53cc560ba75fe6612fbde395708b6d74a0e23e9734202fced24f9169e",
-    "objects": "5f01b598ff58e27f36d19fff5143fb7bac65f6e851e465d6a29bc2d490d1ab1b",
-    "report": "9478dc519e03d1b4528b63f382353e5476d5d7310e982088b91c7a75b68e211b",
+    "audit": "dadb377a0df037d6b3148a0f4a2839bd487f43780e2b1adc49fbdabf6d1ffd57",
+    "objects": "c2e2a54633bf81c21039dada582d5591c20166cd8bb36d799dff4f1b5e96ef7f",
+    "report": "b99160bd7d856442941ba15650dc1c6d47838bd113a1cc9d4800d6475f0ff01c",
     "tables": [
       {
         "name": "func_005802C0",
         "address": 7292480,
+        "size": 24
+      },
+      {
+        "name": "dispatch_routed_resource_operation",
+        "address": 7292656,
         "size": 24
       },
       {
@@ -69,6 +74,11 @@
         "size": 24
       },
       {
+        "name": "Scr_IfPlayerTest",
+        "address": 7300576,
+        "size": 32
+      },
+      {
         "name": "probe_forward_proxy_guard",
         "address": 7301056,
         "size": 32
@@ -85,7 +95,7 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "c2a1d74d61b93fc5cc13bac6a36667898c153e59ab612cd3e7083a6edb1e3925",
-    "objects": "44a7ce35f8d5c663784eed41102f81dd99369a70d339e85a4675021147977e41",
+    "objects": "653db4369b9718fff6563118a89f11d2d10878eed92cca437875a58885e5c500",
     "report": "662d4f3e31e6966fbe804b85f3931fdf1f63ee56b6e55a971c9ad536d34d45f6",
     "tables": [
       {

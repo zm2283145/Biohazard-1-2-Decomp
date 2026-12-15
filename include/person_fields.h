@@ -1,5 +1,9 @@
 /* What Character and Npc share after actor_fields.h (0xB1C to 0xDA1). Included inside those two structs only. */
+#ifdef PAL_CHARACTER
+    u8 unk_B1C[0x30];
+#else
     u8 unk_B1C[VER(0x18, 0x30)];
+#endif
     u8 serverAnswer;                 /* 0xB34 / 0xB4C: (online) to its request: 1 yes, 2 no */
     u8 serverAnswerTo;               /* 0xB35 / 0xB4D: (online) which request */
     u8 unkB36[0xA];
@@ -57,7 +61,11 @@
     s16 headAngle[2];                /* 0xBD8 / 0xBF0: the head's angles (x, y) */
     s16 headAngleSet[2];             /* 0xBDC / 0xBF4: the same, as last set */
     struct Character *lookAt;        /* 0xBE0 / 0xBF8: who it looks at */
+#ifdef PAL_CHARACTER
+    u8 unkBE4[4];
+#else
     u8 unkBE4[VER(0xC, 0x4)];
+#endif
     f32 headMtx[16];                 /* 0xBF0 / 0xC00: the head bone's matrix */
     s16 lookWait;                    /* 0xC30 / 0xC40: frames before it looks for someone else */
     u8 unkC32[0x2];

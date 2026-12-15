@@ -11,7 +11,11 @@ typedef struct Character {
     union {
         struct {
 #include "actor_fields.h"
+#ifdef VERSION_F1_PAL
+#define PAL_CHARACTER
+#endif
 #include "person_fields.h"
+#undef PAL_CHARACTER
     u8 itemA;                        /* 0xDA2 / 0xDA6: the item of itemEvents */
     u8 itemB;                        /* 0xDA3 / 0xDA7: the other one, or its holder */
     u8 itemHolder;                   /* 0xDA4 / 0xDA8 */
@@ -183,6 +187,19 @@ typedef struct Character {
 #undef ACTOR
 #undef ACTOR_MODEL
 
+#ifdef VERSION_F1_PAL
+/* SLES_515.89 indexes D_00476DD0 by 0x10F0 in Scr_IfPlayerCountInRoom. The room
+   stays at 0x1E2. Scr_IfOurKind reads the character at 0xBB0 and func_00682750
+   reads the item in hand at 0xC8C. The NPC array is separate. */
+SIZE_CHECK(Character, 0x10F0);
+OFFSET_CHECK(Character, room, 0x1E2);
+OFFSET_CHECK(Character, character, 0xBB0);
+OFFSET_CHECK(Character, unkB98, 0xBB0);
+OFFSET_CHECK(Character, unkBA0, 0xBB8);
+OFFSET_CHECK(Character, handItem, 0xC8C);
+OFFSET_CHECK(Character, unkC7C, 0xC8C);
+#else
 SIZE_CHECK(Character, VER(0x10E0, 0x1100));
+#endif
 
 #endif

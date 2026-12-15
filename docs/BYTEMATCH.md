@@ -137,6 +137,12 @@ and keeps the later layout only when it adds a placement and preserves every pre
 placement, size and reference in that file. Every credited function must already match
 Japanese File 1 and pass the final PAL link.
 
+File 1 PAL also has a distinct player array. The room count script advances 0x10F0 bytes
+per character. Relative to Japan, the character ID and status move by 0x18 and the item in
+hand by 0x10. The verifier tries this layout on File 1 gameplay files that refer to the
+array. Both views of the player structure have compile-time offset checks. The same
+whole-file placement rules apply, and the NPC layout stays unchanged.
+
 Both tools accept individual release IDs. Without arguments, `us_gameplay.py` builds the
 three US versions and `region_objects.py` checks all five regional versions.
 

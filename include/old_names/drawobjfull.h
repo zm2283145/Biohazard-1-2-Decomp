@@ -1,5 +1,9 @@
 #include "old_names/obj_fields.h"
+#ifdef VERSION_F1_PAL
+    OBJ_FIELDS_LAYOUT(Character, u8 palB1C[0x18];, 4)
+#else
     OBJ_FIELDS(Character)
+#endif
     u8 unkDA2;          /* 0xDA2: the item (unkD92) */
     u8 unkDA3;          /* 0xDA3: the other one, or its holder */
     u8 unkDA4;          /* 0xDA4: the holder */

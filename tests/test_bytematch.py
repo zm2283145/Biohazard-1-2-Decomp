@@ -244,6 +244,23 @@ class ReportTests(unittest.TestCase):
         for change in (entry("enemy.c", "one", 0x1100, 0x4000), entry("enemy.c", "one", 0x1000, 0x4008)):
             self.assertEqual(us_gameplay.pal_layouts([one], [change, two]), set())
 
+    def test_file1_pal_character_variant(self):
+        def variant(name, obj):
+            return us_gameplay.Function(name, "src/game/scripts/room.c", Path(obj), bytes(32), [], b"", set())
+
+        early = variant("room", "early.o")
+        pal = variant("room", "pal.o")
+        extra = variant("unverified", "pal.o")
+
+        def placed(functions, *args):
+            return [(0x1000, f, {}) for f in functions if f.obj.name == "pal.o"]
+
+        with patch.object(us_gameplay, "find_placements", placed):
+            selected = us_gameplay.file1_pal([early], [], [pal, extra], b"", 0, 0)
+        self.assertEqual(selected, [pal])
+        with self.assertRaises(ValueError):
+            list(us_gameplay.compile_gameplay("f2", {}, pal_characters=True))
+
     def test_regional_gameplay_donors(self):
         row = dict(source="src/game/player/player.c", status="shared", draft="False")
         self.assertTrue(us_gameplay.verified_source(row))

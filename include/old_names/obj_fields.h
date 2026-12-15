@@ -71,7 +71,8 @@
 #endif
 
 /* The fields every character shares (up to 0xDA2); T is the struct's own tag. */
-#define OBJ_FIELDS(T) \
+#define OBJ_FIELDS(T) OBJ_FIELDS_LAYOUT(T, OBJ_F2_B1C, OBJ_PAD_BE4)
+#define OBJ_FIELDS_LAYOUT(T, extra, pad) \
     s8 o_active;          /* 0x000 */ \
     s8 o_visible; \
     u8 o_type;            /* 0x002 */ \
@@ -198,7 +199,7 @@
     u8 unkAD5;          /* 0xAD5: which (D_006DDA80) */ \
     u8 o_unkAD6[0xAEC - 0xAD6]; \
     u8 unkAEC[0xB1C - 0xAEC]; \
-    OBJ_F2_B1C \
+    extra \
     u8 unkB1C[0xB34 - 0xB1C]; \
     u8 unkB34;          /* 0xB34: (online) the server's answer to picking up (1 yes, 2 no) */ \
     u8 unkB35;          /* 0xB35: (online) for which request (cf. 0xDA7) */ \
@@ -226,7 +227,7 @@
     s16 unkBD8[2];      /* 0xBD8: the head's angles (x, y; 0x10000 a turn) */ \
     s16 unkBDC[2];      /* 0xBDC: the same, as last set */ \
     struct Character *unkBE0; /* 0xBE0: who it looks at */ \
-    u8 o_unkBE4[OBJ_PAD_BE4]; \
+    u8 o_unkBE4[pad]; \
     f32 unkBF0[16];     /* 0xBF0: the head bone's matrix */ \
     s16 unkC30;         /* 0xC30: frames before it looks for someone else */ \
     u8 o_unkC32[2]; \

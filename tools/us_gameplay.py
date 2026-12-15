@@ -31,6 +31,8 @@ from region_progress import REGIONS, game_starts, gameplay_tools, inventory
 
 OUT = ROOT / "build/us"
 US = REGIONS["US"]
+PAL_GAMEPLAY = ("src/game/enemies/", "src/game/scripts/", "src/game/rooms/", "src/game/items/",
+                "src/game/scenarios/")
 
 
 def verified_source(row):
@@ -67,7 +69,9 @@ class Function:
     local: set
 
 
-def compile_gameplay(game, manifest):
+def compile_gameplay(game, manifest, *, pal_characters=False):
+    if pal_characters and game != "f1":
+        raise ValueError("the PAL character layout is specific to File 1")
     elf = build.VERSIONS[game]["elf"]
     path = ROOT / "config/progress" / (elf + ".csv")
     if bytematch.sha256(path) != manifest[elf]["audit"]:
@@ -79,15 +83,20 @@ def compile_gameplay(game, manifest):
             files[row["source"]].add(row["name"])
 
     compilers = ROOT / "tools/compilers"
-    output = OUT / game
+    output = ROOT / "build/pal/f1" if pal_characters else OUT / game
     output.mkdir(parents=True, exist_ok=True)
     for source, names in sorted(files.items()):
+        if pal_characters and (not source.startswith(PAL_GAMEPLAY) or
+                               "D_00476DD0" not in (ROOT / source).read_text()):
+            continue
         cc, flags = build.compiler_for(ROOT / source, game)
         # The regional overlays use absolute loads for small globals that the JP
         # compiler addresses through GP, including the enemy route motion IDs.
         if "-sdatathreshold" not in flags:
             flags += " -sdatathreshold 0"
         flags += regional_flags(source)
+        if pal_characters:
+            flags += " -DVERSION_F1_PAL"
         exe = compilers / cc / "mwccps2.exe"
         obj = output / (source.replace("/", "_") + ".o")
         raw = obj.with_suffix(".raw.o")
@@ -728,20 +737,21 @@ def pal_layouts(early, late):
     return added - conflicts
 
 
-def file1_pal(functions, later, overlay, base, size):
+def file1_pal(functions, later, characters, overlay, base, size):
     # SLES_515.89 uses the later layout in parts of GAME.BIN (e.g. Enemy.sceneFlag at 0xBC1).
     # Try only the very same C functions already verified in File 1. Never mix objects within
     # a file. Recheck all placements together before corroborating relocations and linking.
-    paths = ("src/game/enemies/", "src/game/scripts/", "src/game/rooms/", "src/game/items/",
-               "src/game/scenarios/")
-    eligible = {(f.source, f.name) for f in functions if f.source.startswith(paths)}
-    shared = [f for f in later if (f.source, f.name) in eligible]
-    chosen = pal_layouts(find_placements(functions, overlay, base, size), find_placements(shared, overlay, base, size))
-    return ([f for f in functions if f.source not in chosen] +
-            [f for f in shared if f.source in chosen])
+    eligible = {(f.source, f.name) for f in functions if f.source.startswith(PAL_GAMEPLAY)}
+    for variants in (later, characters):
+        shared = [f for f in variants if (f.source, f.name) in eligible]
+        chosen = pal_layouts(find_placements(functions, overlay, base, size),
+                             find_placements(shared, overlay, base, size))
+        functions = ([f for f in functions if f.source not in chosen] +
+                     [f for f in shared if f.source in chosen])
+    return functions
 
 
-def verify(version, functions, inputs, later=()):
+def verify(version, functions, inputs, later=(), characters=()):
     spec = VERSIONS[version]
     directory = ROOT / "build" / spec["region"].lower() / version
     directory.mkdir(parents=True, exist_ok=True)
@@ -756,7 +766,7 @@ def verify(version, functions, inputs, later=()):
         raise ValueError(f"{version}: unsupported gameplay overlay")
     base = load + 64
     if version == "SLES_515.89":
-        functions = file1_pal(functions, later, overlay, base, size)
+        functions = file1_pal(functions, later, characters, overlay, base, size)
     placements = find_placements(functions, overlay, base, size)
     evidence = partial(retail_evidence, spec["game"], overlay, load, size)
     selected = list(corroborate(placements, evidence))
@@ -804,7 +814,12 @@ def main():
         games.add("f2")  # alternate layout of shared File 1 gameplay sources
     compiled = {game: list(compile_gameplay(game, manifest)) for game in sorted(games)}
     for version in versions:
-        verify(version, compiled[VERSIONS[version]["game"]], inputs, compiled.get("f2", []))
+        functions = compiled[VERSIONS[version]["game"]]
+        if version == "SLES_515.89":
+            characters = list(compile_gameplay("f1", manifest, pal_characters=True))
+            verify(version, functions, inputs, compiled["f2"], characters)
+        else:
+            verify(version, functions, inputs)
 
 
 if __name__ == "__main__":
