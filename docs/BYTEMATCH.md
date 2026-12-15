@@ -93,6 +93,12 @@ python -I tools/region_progress.py --stage-us
 python -I tools/region_progress.py
 ```
 
+Keep the Japanese gameplay overlay and main executable under `orig/` as well. The verifier
+checks their hashes and uses them to identify US call destinations and tables when a single
+caller supplies an address. Without those files, functions that need this evidence stay
+uncredited. The verifier checks the linked US bytes and the source object for every credited
+function. Identifying a call destination or a table awards no credit by itself.
+
 The first command builds each gameplay overlay and writes private results under
 `build/us/<version>/`. Staging verifies the US discs and records only function metadata
 and hashes in the three US CSVs and `config/progress/us.json`. Review these with the

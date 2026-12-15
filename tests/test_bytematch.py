@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import bytematch
 import us_gameplay
-from region_progress import baseline, digest, game_rows, inventory, verified_inventory
+from region_progress import baseline, digest, game_rows, inventory, us_tools, verified_inventory
 from outbreak_report import report, units_for
 
 
@@ -84,6 +84,26 @@ class ReportTests(unittest.TestCase):
         for words in ((0x08040000, 0x24020002), (0x0C040000, 0x24020003)):
             self.assertIsNone(us_gameplay.references(call, struct.pack("<II", *words)))
 
+    def test_us_reference_evidence(self):
+        first = us_gameplay.Function("a", "", Path(), b"", [], b"", set())
+        call = (0x1000, first, {"b": 0x2000})
+        self.assertEqual(list(us_gameplay.corroborate([call], lambda uses: [("b", 0x2000)])), [(*call, None)])
+        self.assertEqual(list(us_gameplay.corroborate([call], lambda uses: [("b", 0x3000)])), [])
+
+    def test_us_quantity_load_and_branches(self):
+        jp = bytearray(0x100)
+        struct.pack_into("<II", jp, 0x10, 0x1000FFFE, 0x14000036)
+        struct.pack_into("<I", jp, 0xec, 0x8f820010)
+        us = jp[:0xe8] + struct.pack("<I", 0x3c010000) + jp[0xe8:]
+        struct.pack_into("<I", us, 0xf0, 0x8c220000)
+        self.assertFalse(us_gameplay.quantity_handler(jp, us))
+        us[0x14] += 1
+        self.assertTrue(us_gameplay.quantity_handler(jp, us))
+        for offset in (0x10, 0x14, 0xe8, 0xf0, 0xfc):
+            damaged = us.copy()
+            damaged[offset] ^= 1
+            self.assertFalse(us_gameplay.quantity_handler(jp, damaged))
+
     def test_us_partial_source_and_padding(self):
         # A return, its delay slot and two padding words before the next function.
         text = struct.pack("<8I", 0x03E00008, 0, 0, 0, 0x03E00008, 0, 0, 0)
@@ -100,9 +120,12 @@ class ReportTests(unittest.TestCase):
 
     def test_reject_cross_revision_credit(self):
         text = bytes(32)
-        evidence = dict(version="SLUS_207.65_v1.01", module="game", inputs="build", address=0x1000,
+        evidence = dict(version="SLUS_207.65_v1.01", module="game", inputs="build", tools=us_tools(),
+                        address=0x1000,
                         overlay_sha256="overlay", text_sha256=digest(text), matches=[])
-        for change in (dict(version="SLUS_207.65_v2.00"), dict(inputs="old"),
+        self.assertIn(b"address,size,name,source", verified_inventory(
+            "SLUS_207.65_v1.01", "build", 0x1000, text, "overlay", evidence))
+        for change in (dict(version="SLUS_207.65_v2.00"), dict(inputs="old"), dict(tools={}),
                        dict(overlay_sha256="different"), dict(text_sha256="different")):
             with self.assertRaises(ValueError):
                 verified_inventory("SLUS_207.65_v1.01", "build", 0x1000, text, "overlay", evidence | change)

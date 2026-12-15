@@ -2,6 +2,7 @@
 """Compile existing gameplay C for the three US discs and link it into each loaded GAME.BIN.
 
 Run python -I tools/us_gameplay.py with the compilers installed and JP progress staged.
+The JP gameplay overlay and main executable supply extra evidence for single-caller symbols.
 Only a verified linker section earns credit. Gaps and data still come from the disc.
 """
 import argparse
@@ -13,7 +14,10 @@ import struct
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -21,7 +25,7 @@ import build
 import bytematch
 import mwo_sections
 from outbreak_regions import VERSIONS, unpack
-from region_progress import game_starts, inventory
+from region_progress import game_starts, inventory, us_tools
 
 OUT = ROOT / "build/us"
 US = [name for name, spec in VERSIONS.items() if spec["region"] == "US"]
@@ -54,11 +58,18 @@ def compile_gameplay(game, manifest):
     if bytematch.sha256(path) != manifest[elf]["audit"]:
         raise ValueError(f"{elf}: JP progress digest changed")
     rows = bytematch.staged_rows(path, game)["game"]
+    # These recipe and item-slot helpers are scattered across files that also
+    # contain unrelated code. Select only the verified item block in each game.
+    positions = {r["name"]: r["address"] for r in rows}
+    item_start = positions.get("Item_Combine", 0)
+    item_end = positions.get("Item_TypeOfId", 0)
     files = defaultdict(set)
     for row in rows:
         if (row["status"] in ("shared", "version") and row["draft"] == "False"
+                and "draft" not in row["source"]
                 and not re.search(r"(?:^|_)(?:session|menu|online|net|ui|keyboard|mouse)(?:_|$)", row["name"], re.I)
-                and GAMEPLAY.fullmatch(Path(row["source"]).stem)):
+                and (GAMEPLAY.fullmatch(Path(row["source"]).stem)
+                     or item_start and item_start <= row["address"] <= item_end)):
             files[row["source"]].add(row["name"])
 
     compilers = ROOT / "tools/compilers"
@@ -80,6 +91,12 @@ def compile_gameplay(game, manifest):
         mwo_sections.rename(raw, obj)
         mwo_sections.rename_to_symbols(obj)
         sections = dict(mwo_sections.sections(obj))
+        # Like build.compile_sources, let the version-specific function take
+        # precedence over an unselected definition from the shared file.
+        if source.startswith("src/shared/"):
+            unused = [s[6:] for s in sections if s.startswith(".text.") and s[6:] not in names]
+            if unused:
+                build.run([build.CROSS + "objcopy", *(f"--weaken-symbol={n}" for n in unused), obj])
         rels = defaultdict(list)
         for line in build.run([build.CROSS + "readelf", "-Wr", obj]).splitlines():
             if line.startswith("Relocation section "):
@@ -181,14 +198,189 @@ def locate(functions, overlay, base, size):
         end = max(last, end)
 
 
-def corroborate(placements):
-    """Each external address must have another witness, either a body or a distinct caller."""
+def address_shape(text):
+    """Retain constants and field offsets. Ignore only jumps and paired address loads."""
+    out = bytearray(text)
+    high = {}
+    for i, (word,) in enumerate(struct.iter_unpack("<I", text)):
+        op = word >> 26
+        if op in (2, 3):
+            struct.pack_into("<I", out, i * 4, word & 0xfc000000)
+        elif op == 15 and 0x10 <= word & 0xffff <= 0x200:  # LUI for a PS2 RAM address
+            high[(word >> 16) & 31] = i
+        elif op in (8, 9, 24, 25, 30, 31) or op >= 32:
+            at = high.pop((word >> 21) & 31, None)
+            if at is not None and i - at <= 8:
+                struct.pack_into("<H", out, at * 4, 0)
+                struct.pack_into("<H", out, i * 4, 0)
+    return bytes(out)
+
+
+def retail_evidence(game, overlay, load, size, uses):
+    """Find independent addresses for unlinked calls and tables. No donor bytes enter the link."""
+    spec = build.VERSIONS[game]
+    elf = spec["elf"]
+    rows = bytematch.staged_rows(ROOT / "config/progress" / (elf + ".csv"), game)["game"]
+    functions = {r["name"]: r for r in rows}
+    paths = [spec["overlays"]["game"], elf]
+    if any(not (ROOT / "orig" / elf / path).is_file() for path in paths):
+        return
+    original = [(ROOT / "orig" / elf / path).read_bytes() for path in paths]
+    for path, raw in zip(paths, original):
+        if hashlib.sha1(raw).hexdigest() != VERSIONS[elf]["files"][path]:
+            raise ValueError(f"{elf}: bad reference {path}")
+    jp, main = original
+    jload, jsize = struct.unpack_from("<II", jp, 8)
+    jp_text, us_text = jp[64:64 + jsize], overlay[64:64 + size]
+    jp_shape, us_shape = address_shape(jp_text), address_shape(us_text)
+    starts = game_starts(load + 64, us_text)
+    # The Japanese overlay's labels and whole function shapes also locate
+    # unported callees. Never infer a match for the callee itself this way.
+    known = {name: a for name, seen in uses.items() for a, refs in seen.items()
+             if len(seen) == 1 and len(refs) > 1}
+    for name, seen in uses.items():
+        if name not in functions or len(seen) != 1:
+            continue
+        (target, refs), = seen.items()
+        if len(refs) != 1 or target in refs or target not in starts:
+            continue
+        row = functions[name]
+        n = row["size"]
+        j = row["address"] - jload - 64
+        u = target - load - 64
+        signature = jp_shape[j:j + n]
+        if (n >= 24 and len(signature) == n and signature == us_shape[u:u + n]
+                and jp_shape.count(signature) == us_shape.count(signature) == 1):
+            known[name] = target
+            yield name, target
+
+    data = overlay[64 + size:]
+    symbols = build.symbol_lists(game + ".game")
+    cfg = yaml.safe_load((ROOT / "config" / elf / "game.yaml").read_text())
+    gp = cfg["options"].get("gp_value")
+    phoff, = struct.unpack_from("<I", main, 28)
+    offset, vram, _, length = struct.unpack_from("<4I", main, phoff + 4)
+
+    def literal(symbol, n):
+        addr = int(symbol[2:], 16) if game == "f1" else symbols.get(symbol)
+        if addr is None or not vram <= addr <= vram + length - n:
+            return b""
+        i = offset + addr - vram
+        return main[i:i + n]
+
+    def unique(pattern):
+        if not pattern:
+            return None
+        pos = data.find(pattern)
+        if pos >= 0 and data.rfind(pattern) == pos:
+            return load + 64 + size + pos
+
+    # The route motion IDs and two adjacent enemy action tables move out of
+    # the main executable's small-data area into the US gameplay overlay.
+    if addr := unique(literal("D_0023AE18", 8)):
+        yield "D_0023AE18", addr
+    if addr := unique(literal("D_0023AFD8", 16)):
+        yield "D_0023AFD8", addr
+        yield "D_0023AFE0", addr + 8
+    # The eight pairs of signed effect offsets remain in the overlay in both regions.
+    effects = "D_006FB8E0" if game == "f1" else "D_0073C9C0"
+    pos = int(effects[2:], 16) - jload
+    if addr := unique(jp[pos:pos + 32]):
+        yield effects, addr
+
+    # The death speed follows the six-way joint oscillator switch. The float
+    # alone occurs repeatedly, so require the whole table and its adjacent 2pi.
+    speed = "D_00239D4C" if game == "f1" else "D_249198"
+    floats = literal("D_00239D4C", 4) + bytes(4) + literal("D_00239E18", 4)
+    switches = uses.get("func_0068EBF0", {})
+    if len(switches) == 1 and len(floats) == 12:
+        oscillator = next(iter(switches))
+        branches = (0x44, 0x70, 0xe0, 0x160, 0x1c4, 0x220)
+        table = struct.pack("<6I", *(oscillator + case for case in branches))
+        if oscillator in starts and (addr := unique(table + floats)):
+            yield speed, addr + len(table)
+
+    # One File 1 room event tests IDs 0x13, 0x1c and 0x21. The US routine
+    # materializes its flag-pair address in the prologue instead of using GP.
+    if gp is None:
+        return
+    if game == "f1" and "func_005457D0" in functions:
+        name = "func_005457D0"
+        row = functions[name]
+        j = row["address"] - jload - 64
+        tail = jp_shape[j + 20:j + row["size"]]
+        u = us_shape.find(tail) - 28
+        if (u >= 0 and len(tail) == 92 and us_shape.count(tail) == 1 and u + load + 64 in starts
+                and gp + struct.unpack_from("<h", jp_text, j + 16)[0] == 0x23a7b4):
+            ids = literal("D_0023A7B4", 4)
+            if (us_text[u:u + 4] == jp_text[j:j + 4] and us_text[u + 24:u + 28] == jp_text[j + 4:j + 8]
+                    and pair_address(us_text, u + 4, u + 12) == unique(ids)
+                    and pair_address(us_text, u + 36, u + 44) - 0x1a == known.get("D_00306590")
+                    and pair_address(us_text, u + 52, u + 60) - 0x1c == known.get("D_00306590")
+                    and call_address(us_text, u + 100) == known.get("EvFlag_PutAsOurs")):
+                yield name, load + 64 + u
+    elif game == "f2" and "func_00587840" in functions and "func_005877E0" in functions:
+        # File 2's item-quantity handler has one additional LUI before
+        # the player-count load. Check the same global and all branches
+        # that cross this instruction, as well as both neighboring handlers.
+        name = "func_00587840"
+        row = functions[name]
+        j = row["address"] - jload - 64
+        u = us_text.find(jp_text[j:j + 52])
+        if u >= 0 and row["size"] == 524 and us_text.count(jp_text[j:j + 52]) == 1:
+            target = load + 64 + u
+            n = row["size"]
+            prior = functions["func_005877E0"]["address"]
+            if (target in starts and target - (row["address"] - prior) == known.get("func_005877E0")
+                    and target + n + 4 == known.get("func_00587A50")
+                    and gp + struct.unpack_from("<h", jp_text, j + 0xec)[0] == symbols.get("D_0023BE14")
+                    and pair_address(us_text, u + 0xe8, u + 0xf0) == known.get("D_0023BE14")
+                    and quantity_handler(jp_shape[j:j + n], us_shape[u:u + n + 4])):
+                yield name, target
+
+
+def pair_address(code, hi, lo):
+    return (struct.unpack_from("<H", code, hi)[0] << 16) + struct.unpack_from("<h", code, lo)[0]
+
+
+def call_address(code, offset):
+    return (struct.unpack_from("<I", code, offset)[0] & 0x3ffffff) * 4
+
+
+def quantity_handler(jp, us):
+    """Confirm the only structural change is the longer absolute address load."""
+    if len(us) != len(jp) + 4 or len(jp) < 0xf0 or len(jp) % 4:
+        return False
+    extra, = struct.unpack_from("<I", us, 0xe8)
+    if extra != 0x3c010000:
+        return False
+    for offset in range(0, len(jp), 4):
+        src, = struct.unpack_from("<I", jp, offset)
+        dst, = struct.unpack_from("<I", us, offset + (4 if offset >= 0xe8 else 0))
+        if offset == 0xec:
+            if src >> 16 != 0x8f82 or dst != 0x8c220000:
+                return False
+        elif offset < 0xe8 and src >> 26 in (4, 5):
+            displacement, = struct.unpack_from("<h", jp, offset)
+            target = offset + 4 * (1 + displacement)
+            if dst != src + int(target >= 0xe8):
+                return False
+        elif src != dst:
+            return False
+    return True
+
+
+def corroborate(placements, evidence=None):
+    """Every external address needs a second caller, a known body or independent retail evidence."""
     uses = defaultdict(lambda: defaultdict(set))
     for start, f, symbols in placements:
         uses[f.name][start].add(start)
         for name, address in symbols.items():
             if not name.startswith("@"):
                 uses[name][address].add(start)
+    if evidence is not None:
+        for name, a in list(evidence(uses)):
+            uses[name][a].add("retail")
     confirmed = {name: a for name, seen in uses.items() for a, sources in seen.items()
                  if len(seen) == 1 and len(sources) >= 2}
     for start, f, symbols in placements:
@@ -214,7 +406,9 @@ def link(directory, overlay, load, size, selected):
                 raise ValueError(f"{f.name}: table outside initialized data")
             sections.append((table, f.obj, ".rodata." + f.name, len(f.table)))
     for start, f, _, _ in selected:
-        if externs.pop(f.name, start) != start:
+        # Other source files may call a helper that this file keeps static.
+        # Supply its verified entry address to those outside callers as well.
+        if f.name not in f.local and externs.pop(f.name, start) != start:
             raise ValueError(f"{f.name}: inconsistent target")
 
     fallback = directory / "fallback.o"
@@ -272,7 +466,8 @@ def verify(version, functions, inputs):
         raise ValueError(f"{version}: unsupported gameplay overlay")
     base = load + 64
     placements = list(locate(functions, overlay, base, size))
-    selected = list(corroborate(placements))
+    evidence = partial(retail_evidence, spec["game"], overlay, load, size)
+    selected = list(corroborate(placements, evidence))
     # A static helper cannot resolve to a linker-script symbol. If a helper
     # remains in retail, retain the callers that require its original object too.
     while selected:
@@ -286,7 +481,7 @@ def verify(version, functions, inputs):
         raise ValueError(f"{version}: no gameplay matches")
     link(directory, overlay, load, size, selected)
     matches = [dict(name=f.name, source=f.source, address=start, size=len(f.code)) for start, f, _, _ in selected]
-    doc = dict(version=version, module="game", address=base, inputs=inputs,
+    doc = dict(version=version, module="game", address=base, inputs=inputs, tools=us_tools(),
                text_sha256=hashlib.sha256(overlay[64:64 + size]).hexdigest(),
                overlay_sha256=hashlib.sha256(overlay).hexdigest(), matches=matches)
     inventory(base, overlay[64:64 + size], matches)

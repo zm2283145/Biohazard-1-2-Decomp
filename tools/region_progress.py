@@ -120,8 +120,13 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def us_tools():
+    return {name: digest((ROOT / "tools" / name).read_bytes().replace(b"\r\n", b"\n"))
+             for name in ("us_gameplay.py", "outbreak_regions.py", "region_progress.py")}
+
+
 def verified_inventory(version, inputs, base, text, overlay, evidence):
-    expected = dict(version=version, module="game", inputs=inputs, address=base,
+    expected = dict(version=version, module="game", inputs=inputs, tools=us_tools(), address=base,
                     overlay_sha256=overlay, text_sha256=digest(text))
     if any(evidence.get(k) != v for k, v in expected.items()):
         raise ValueError(f"{version}: stale or incorrect US gameplay link")
@@ -132,8 +137,7 @@ def us_reports(stage, overlays):
     """CI reproduces the reports from metadata. Only a local build can stage new matches."""
     path = PROGRESS / "us.json"
     inputs = bytematch.input_digest()
-    tools = {name: digest((ROOT / "tools" / name).read_bytes().replace(b"\r\n", b"\n"))
-             for name in ("us_gameplay.py", "outbreak_regions.py", "region_progress.py")}
+    tools = us_tools()
     manifest = dict(inputs=inputs, tools=tools)
     old = {} if stage else json.loads(path.read_text())
     if not stage and (set(old) != set(manifest) | set(US) or any(old[k] != v for k, v in manifest.items())):
