@@ -96,16 +96,19 @@ typedef struct {
     u16 pad[2];
 } MotionRow;
 
-/* Action timers shared by the two tables jtbl_006FB890 and jtbl_006FB8B0. */
+/* The two action tables jtbl_006FB890 and jtbl_006FB8B0 share the sound delay and step timers. */
 typedef struct {
-    u8 pad0[VER(0xCE8, 0xD00)];
-    s32 waitMode; /* 0xCE8 in File 1, 0xD00 in File 2 */
-    s16 waitTimer; /* 0xCEC in File 1, 0xD04 in File 2 */
+    u8 pad0[VER(0xCD8, 0xCF0)];
+    f32 floorHeight; /* 0xCD8 in File 1, 0xCF0 in File 2 */
+    u8 padCDC[0xCE8 - 0xCDC];
+    s32 soundId; /* 0xCE8 in File 1, 0xD00 in File 2 */
+    s16 soundTimer; /* 0xCEC in File 1, 0xD04 in File 2 */
     s16 step0Timer; /* 0xCEE in File 1, 0xD06 in File 2 */
     s16 step2Timer; /* 0xCF0 in File 1, 0xD08 in File 2 */
     u8 effectCount; /* 0xCF2 in File 1, 0xD0A in File 2 */
     s8 step3Phase; /* 0xCF3 in File 1, 0xD0B in File 2 */
     u8 response; /* 0xCF4 in File 1, 0xD0C in File 2 */
+    u8 unkCF5; /* 0xCF5 in File 1, 0xD0D in File 2 */
 } WaitView;
 
 typedef struct {
@@ -379,8 +382,8 @@ void func_0068C860(Thing *t) {
         t->unkC36 = 0x3D;
     case 0:
         t->act[2] = 1;
-        v->waitMode = 3;
-        v->waitTimer = 10 / D_0023BF7C;
+        v->soundId = 3;
+        v->soundTimer = 10 / D_0023BF7C;
         motion = D_0023AFD8[t->act[1]];
         t->unkE = D_0023AFF0[func_001ADEF0(1) & 3];
         t->unkE /= D_0023BF7C;
@@ -454,8 +457,8 @@ void func_0068CBE0(Thing *t) {
         t->unkC36 = 0x40;
     case 0:
         t->act[2] = 1;
-        v->waitMode = 3;
-        v->waitTimer = 0xA / D_0023BF7C;
+        v->soundId = 3;
+        v->soundTimer = 0xA / D_0023BF7C;
         if (D_006FBA98[0] != (u16)t->layers[0].frame) {
             func_0068DF20(t, 6, 0xA, 0, 0.0f);
         }
@@ -600,6 +603,86 @@ void func_0068E200(Thing *t) {
     t->act[1] = D_006FB900[row][D_0023BF90];
     t->act[2] = 0xFF;
     t->act[3] = 0;
+}
+
+#ifdef VERSION_F2
+#define func_0068C5D0 func_006A0F40
+#define find_first_active_player_index_from_actor_bb6_slot_list_candidate func_00615170
+#define D_006F4CCC D_0073508C
+#endif
+
+extern s16 D_0023BF94;
+extern Thing *D_0023BF98;
+extern void *D_0023AFF8[];
+extern void *D_0023B000[];
+extern Vec4f **D_006F4CCC[];
+void register_auxiliary_collision_boundary(s8 kind, Thing **actor);
+u8 find_first_active_player_index_from_actor_bb6_slot_list_candidate(DrawObjFull *o);
+f32 Coll_GetFloorHeight(const f32 *pos, u8 *kind, s32 want);
+void init_joint_oscillators(Thing *t);
+void construct_actor_attached_type32_effect_unless_definition_excludes_candidate(Thing *t, s8 n);
+
+/* Pick the first active target and set up the enemy's pose and colours, 20 units above the floor. */
+void func_0068C5D0(Thing *t) {
+    WaitView *v = (WaitView *)t;
+    u8 kind;
+    Thing *actor;
+    u8 player;
+
+    if (t->hp <= 0) {
+        t->visible = 0;
+        t->act[0] = 4;
+        t->act[1] = 0;
+        /* Both stores go to the same substep in each game. */
+        t->act[2] = 99;
+        t->act[2] = 99;
+        return;
+    }
+    actor = t;
+    register_auxiliary_collision_boundary(0, &actor);
+    player = find_first_active_player_index_from_actor_bb6_slot_list_candidate((DrawObjFull *)t);
+    t->target = D_0023BF8C = &D_00476DD0[player];
+    t->unkC26 = D_0023BF8C->kind;
+    t->unkBD4 = (f32)99999999;
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], t->mtx);
+    func_0068E200(t);
+    t->visible = 1;
+    t->shadow = 0;
+    t->unkC94 |= 0x201;
+    func_0068DF20(t, 0, 0, 0, 0.0f);
+    t->unkF0 = 1.0f;
+    t->unkC80 = 0;
+    t->unkC82 = 0;
+    v->unkCF5 = 0;
+    t->unkC2E = 0;
+    t->unkC94 = 0;
+#ifdef VERSION_F2
+    v->step0Timer = 0;
+    v->step2Timer = 0;
+#endif
+    t->unkC9B = 0;
+    t->unkC9A = 0;
+    t->maxHp = t->hp;
+    v->floorHeight = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
+    t->pos[1] = 20.0f + v->floorHeight;
+    for (D_0023BF94 = 0; D_0023BF94 < t->anims->per; D_0023BF94++) {
+        t->layers[D_0023BF94].unk10[0xB] = 0;
+    }
+    t->unk1A8 = D_0023AFF8[0];
+    t->unk1D8 = D_0023B000[0];
+    t->unkC70 = **D_006F4CCC[0];
+    t->unk1AC = t->unkC70;
+    t->unk1BC = t->unk1AC;
+    t->unk190 = 0x20FFFF;
+    t->unk194 = 0;
+    t->unk551 = 12;
+    t->unk552 = 0;
+    D_0023BF98 = t;
+    v->effectCount = func_001ADEF0(0) & 0x7F;
+    init_joint_oscillators(t);
+    construct_actor_attached_type32_effect_unless_definition_excludes_candidate(t, 0);
+    memset(t->unkBE8, 0, 4);
+    memset(t->unkC, 0, 8);
 }
 
 /* Step 4 continues motion 2 or 3 if it is already playing. A player in range takes the actor to step 5. */
@@ -753,8 +836,8 @@ void func_0068D260(Thing *t) {
         if ((s8)t->layers[0].unk4[9] & 0x40) {
             t->act[2]++;
             func_0068DF20(t, D_0023AFE8[t->act[1]], 10, 0, 0.0f);
-            v->waitMode = 2;
-            v->waitTimer = 10 / D_0023BF7C;
+            v->soundId = 2;
+            v->soundTimer = 10 / D_0023BF7C;
             clear_active_byte_zero_for_both_actor_animation_track_banks(t);
             t->unkC37 = func_001ADEF0(1) & 7;
         }
@@ -797,8 +880,8 @@ void func_0068D430(Thing *t) {
         } else {
             func_0068DF20(t, motion, 0xA, 0, 0.0f);
         }
-        v->waitMode = 2;
-        v->waitTimer = 0xA / D_0023BF7C;
+        v->soundId = 2;
+        v->soundTimer = 0xA / D_0023BF7C;
         t->unkC37 = func_001ADEF0(1) & 7;
         break;
     case 1:
@@ -939,6 +1022,111 @@ s32 func_0068E760(Thing *t) {
         break;
     }
     return 1;
+}
+
+#ifdef VERSION_F2
+#define func_0068C2A0 func_006A0C10
+#define D_006FB870 D_0073C950
+#endif
+
+typedef struct {
+    s16 v[4];
+} Rot4;
+
+typedef struct {
+    u8 phase;
+    s8 delay;
+    Rot4 angles;
+    Rot4 speed;
+    Rot4 acceleration;
+    u8 bone;
+    u8 pad1B;
+} JointSwing;
+
+extern JointSwing D_00720130[16];
+extern void (*D_006FB870[])(Thing *);
+void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
+void decrement_actor_c2e_timer(Thing *t);
+void func_00658630(Thing *t);
+void request_spatial_actor_sound_bank12(Thing *t, s32 sound, s32 a);
+void enqueue_work_pointer_with_tags2_7(Thing *t);
+void apply_three_signed_angles_to_selected_model_node_matrix40(Thing *t, u8 node, s16 *ang);
+#ifdef VERSION_F2
+void func_006A33C0(void *arg);
+#else
+void forward_actor_6f18a0_transition_code_one(Thing *t);
+#endif
+
+void func_0068EBF0(Thing *t, u8 index);
+
+/* Advance the current action and its sound delay, then pose the eight pairs of joints. */
+void func_0068C2A0(Thing *t) {
+    WaitView *v = (WaitView *)t;
+    JointSwing *joint;
+
+    t->unk54A = 0x10;
+    t->unkC36 = 0;
+    t->unkC94 &= ~1;
+    v->step3Phase = 0;
+    t->unkBA5 = 1;
+    t->unkC82 = 0;
+    t->unk32 = 0;
+    *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
+    *(Rot4 *)t->prevRot = *(Rot4 *)t->rot;
+    t->unk4E4[0] = t->unk4E4[1] = t->unk4E4[2] = 0.0f;
+    if ((D_0023BF8C = t->target) != NULL) {
+        t->unkBD4 = Thing_GetPlayerDistance(t, (s8)D_0023BF8C->kind);
+    }
+    func_00604750(t, t->unkBCC, t->unkC8C, t->unkBD0, 0);
+    if (t->act[0] != 0 && t->act[0] != 4 && t->unk13F) {
+        func_0068E760(t);
+    }
+    if (v->step0Timer > 0) {
+        v->step0Timer--;
+    }
+    if (v->step2Timer > 0) {
+        v->step2Timer--;
+    }
+    decrement_actor_c2e_timer(t);
+    D_006FB870[t->act[0]](t);
+    if (t->unkC82 == 0) {
+        func_00658630(t);
+    } else {
+        memset(t->pad0C0, 0, 12);
+    }
+    if (v->soundTimer != 0 && --v->soundTimer <= 0) {
+        request_spatial_actor_sound_bank12(t, v->soundId, 0);
+        v->soundTimer = 0;
+    }
+    enqueue_work_pointer_with_tags2_7(t);
+    /* The odd joints swing independently. The preceding even joint mirrors each one. */
+    if (t->act[0] != 4 && t->active) {
+        for (D_0023BF94 = 1; D_0023BF94 < 16; D_0023BF94 += 2) {
+            func_0068EBF0(t, D_0023BF94);
+        }
+        for (D_0023BF94 = 1; D_0023BF94 < 16; D_0023BF94 += 2) {
+            joint = &D_00720130[D_0023BF94];
+            apply_three_signed_angles_to_selected_model_node_matrix40(t, joint->bone, joint->angles.v);
+        }
+        for (D_0023BF94 = 0; D_0023BF94 < 16; D_0023BF94 += 2) {
+            joint = &D_00720130[D_0023BF94];
+            joint->angles = joint[1].angles;
+            joint->angles.v[0] = -joint->angles.v[0];
+            joint->angles.v[1] = -joint->angles.v[1];
+            joint->angles.v[2] = -joint->angles.v[2];
+            apply_three_signed_angles_to_selected_model_node_matrix40(t, joint->bone, joint->angles.v);
+        }
+    }
+#ifdef VERSION_F2
+    t->unkBAC[8] = *(u8 *)&t->unkC36;
+    func_006A33C0(t);
+#else
+    forward_actor_6f18a0_transition_code_one(t);
+#endif
+    if (t->act[0] != 4) {
+        t->pos[1] = 20.0f + v->floorHeight;
+    }
+    D_0071A04C[t->set].hp = t->hp;
 }
 
 /* Resets the roster actor 0x6BAF40 when the room admits it: rebuilds its matrix, clears its fields and enters the

@@ -9488,8 +9488,8 @@ game,repeat_motion_c_variant_one_after_nearby_target_fcc_completion_candidate,0x
 game,steer_motion_two,0x68beb0,228,version,src/SLPM_654.28/game/b_run11_batch7.c,False,False,True
 game,recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate,0x68bfa0,436,original,,False,False,True
 game,start_motion_eight_when_114c_enabled_then_idle_after_fcc_completion_candidate,0x68c160,316,original,,False,False,True
-game,func_0068C2A0,0x68c2a0,804,original,,False,False,True
-game,func_0068C5D0,0x68c5d0,620,original,,False,False,True
+game,func_0068C2A0,0x68c2a0,804,shared,src/shared/game/b_run13_shared.c,False,False,True
+game,func_0068C5D0,0x68c5d0,620,shared,src/shared/game/b_run13_shared.c,False,False,True
 game,func_0068C840,0x68c840,32,shared,src/shared/game/b_phase_dispatchers.c,False,False,True
 game,func_0068C860,0x68c860,464,shared,src/shared/game/b_run13_shared.c,False,False,True
 game,func_0068CA30,0x68ca30,432,shared,src/shared/game/b_run13_shared.c,False,False,True

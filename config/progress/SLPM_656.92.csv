@@ -9857,8 +9857,8 @@ game,func_006A0A00,0x6a0a00,8,version,src/SLPM_656.92/game/stubs.c,False,False,T
 game,func_006A0A10,0x6a0a10,124,version,src/SLPM_656.92/game/own3.c,False,False,True
 game,func_006A0A90,0x6a0a90,20,version,src/SLPM_656.92/game/b_f2_small.c,False,False,True
 game,func_006A0AB0,0x6a0ab0,348,draft,src/SLPM_656.92/game/f_drafts3.c,False,True,True
-game,func_006A0C10,0x6a0c10,808,original,,False,False,True
-game,func_006A0F40,0x6a0f40,620,original,,False,False,True
+game,func_006A0C10,0x6a0c10,808,shared,src/shared/game/b_run13_shared.c,False,False,True
+game,func_006A0F40,0x6a0f40,620,shared,src/shared/game/b_run13_shared.c,False,False,True
 game,func_0068C840,0x6a11b0,32,shared,src/shared/game/b_phase_dispatchers.c,False,False,True
 game,func_0068C860,0x6a11d0,464,shared,src/shared/game/b_run13_shared.c,False,False,True
 game,func_0068CA30,0x6a13a0,432,shared,src/shared/game/b_run13_shared.c,False,False,True
