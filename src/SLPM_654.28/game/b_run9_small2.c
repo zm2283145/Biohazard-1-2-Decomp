@@ -10,20 +10,7 @@ void func_00658760(Thing *t, s32 motion, s8 mode, f32 a, f32 b);
 void select_actor_state_one_pattern_with_health_weighted_rejection(Thing *t);
 void func_00658520(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-extern u8 D_0071A075[];
-extern u8 D_00386310[];
-typedef struct {
-    s32 v;
-    u8 pad[0x5C];
-} Row60W;
-extern Row60W D_0071A040[];
-extern Row60W D_0071A044[];
-extern Row60W D_0071A048[];
 void func_006050D0(Thing *t);
-void func_00678E60(Thing *t, s32 motion, s8 mode);
-void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(Thing *t, s32 act, s32 step);
-s32 test_actor_room_owner_authority_when_session_submode_requires_it_candidate(Thing *t);
-void reset_actor_four_target_selection_bytes_to_ff_candidate_0067A880(void);
 extern u8 D_0023BF7C;
 void select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(Thing *t, s32 motion, f32 start);
 void activate_actor_animation_track_banks(Thing *t);
@@ -74,87 +61,112 @@ void func_00656D70(Thing *t) {
     }
 }
 
-/* Reappearance tick (act[2] 0, 1, 5): parks the actor at its row's stored position, then, when the room owner
-   allows and the slot is free, refills hp, shows it and enters state 1 with the saved action 0x18. */
-void func_0066EE30(Thing *t) {
-    t->unkC94 |= 0x201;
-    t->unk32 = 0xFF;
+typedef struct {
+    Vec3 pos;
+    u8 pad[4];
+} SpawnSpot;
+
+extern SpawnSpot D_006E3F30[];
+extern f32 D_00239E78;
+extern f32 D_00239CCC;
+extern u8 D_0071A075[];
+extern u8 D_0071A05E[];
+extern u8 D_0071A071[];
+u16 func_001ADEF0(s32 n);
+f32 read_category_resource_float_at_bba_index(Thing *t);
+void func_00678E60(Thing *t, s32 motion, s8 mode);
+void func_00679370(Thing *t, s32 motion, s8 mode);
+void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(
+    Thing *t, s32 act, s32 step);
+void clear_actor_c2b_and_publish_position_dependent_action_record_candidate(Thing *t, s32 flag);
+void save_actor_prior_state_then_route_initial_authority_bank_candidate(Thing *t);
+
+/* Shrink out of sight, then restore the enemy at one of four positions before showing it again. */
+void func_0066EC90(Thing *t) {
+    f32 scale;
+    SpawnSpot *spot;
+
     D_0071A075[t->set * 0x60] &= 0xF7;
+    t->unkC94 |= 0x201;
     switch (t->act[2]) {
     case 0:
-        t->act[2]++;
-        t->unkBA3 = 0;
-        t->visible = 0;
+        t->act[2] = 5;
+        func_00678E60(t, 0x32, 0);
+        activate_actor_animation_track_banks(t);
         func_006050D0(t);
-        func_00678E60(t, 0, 0);
-        t->pos[0] = D_0071A040[t->set].v;
-        t->pos[1] = D_0071A044[t->set].v;
-        t->pos[2] = D_0071A048[t->set].v;
         break;
     case 1:
-        tick_actor_animation_tracks_candidate(t, 0.0f);
-        if (test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t)) {
-            if (D_00386310[t->set] == 0xFF) {
-                D_0071A075[t->set * 0x60] = 0;
-                t->hp = t->maxHp;
-                t->visible = 1;
-                t->unkC2E = 0;
-                save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(t, 1, 0x18);
-            }
-        }
+        t->act[2] = 5;
+        func_00678E60(t, 0x33, 0);
+        activate_actor_animation_track_banks(t);
+        func_006050D0(t);
         break;
     case 5:
-        t->act[2] = 1;
-        t->visible = 0;
+        t->scale[1] -= D_00239E78;
+        if (t->scale[1] <= D_00239CCC) {
+            t->act[2]++;
+            t->visible = 0;
+            t->hp = t->maxHp;
+            scale = read_category_resource_float_at_bba_index(t);
+            t->scale[2] = scale;
+            t->scale[1] = scale;
+            t->scale[0] = scale;
+            spot = &D_006E3F30[func_001ADEF0(1) & 3];
+            *(Vec3 *)t->pos = spot->pos;
+            FIELD(t, s16, 0xC) = 2;
+        }
+        tick_actor_animation_tracks_candidate(t, 0.0f);
+        break;
+    case 6:
+        if (--FIELD(t, s16, 0xC) < 0) {
+            t->visible = 1;
+            t->unkBA3 = 0;
+            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(
+                t, 1, 0);
+        }
         break;
     }
 }
 
-/* Fade-out tick (act[2] 0 to 3 and 5): starts motion 0x33, counts 20 frames, then lowers the colour bytes by 8 per
-   frame until zero and hides the actor. */
-void func_0066EFE0(Thing *t) {
-    u8 c;
-
-    t->unk54A = 4;
-    t->unkC94 |= 0x201;
+/* Hold the first frame until the set's delay runs out, then finish the motion and turn around. */
+void func_00670230(Thing *t) {
+    t->unk54A = 5;
+    t->unkBA5 = 1;
     t->unk32 = 0xFF;
+    t->unkC94 |= 0x209;
+    /* File 1 repeats the setup before testing the step. */
+    t->unk54A = 5;
+    t->unkBA5 = 1;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x201;
     t->unkC94 |= 8;
-    D_0071A075[t->set * 0x60] &= 0xF7;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkE = 0x14;
-        func_006050D0(t);
-        func_00678E60(t, 0x33, 0);
+        t->unkBA3 = 4;
+        func_00678E60(t, 0x3B, 0);
         break;
     case 1:
+        tick_actor_animation_tracks_candidate(t, 0.0f);
+        if (D_0071A05E[t->set * 0x60] != 0) {
+            t->act[2]++;
+            t->unkE = (s16)D_0071A071[t->set * 0x60] * 60 / D_0023BF7C;
+            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 0);
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 0.0f);
         if (--t->unkE <= 0) {
             t->act[2]++;
         }
-        tick_actor_animation_tracks_candidate(t, 0.0f);
-        break;
-    case 2:
-        if (t->color[0] < 8) {
-            t->color[0] = 0;
-            t->act[2]++;
-            t->visible = 0;
-            reset_actor_four_target_selection_bytes_to_ff_candidate_0067A880();
-        } else {
-            t->color[0] -= 8;
-        }
-        c = t->color[0];
-        t->color[2] = c;
-        t->color[1] = c;
-        t->color[3] = c;
-        tick_actor_animation_tracks_candidate(t, 0.0f);
         break;
     case 3:
-        t->visible = 0;
-        break;
-    case 5:
-        t->act[2] = 3;
-        t->visible = 0;
-        func_00678E60(t, 0x33, 0);
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            t->rot[1] += -0x8000;
+            func_00679370(t, 0, 0);
+            save_actor_prior_state_then_route_initial_authority_bank_candidate(t);
+        }
         break;
     }
 }

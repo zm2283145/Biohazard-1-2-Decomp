@@ -9108,9 +9108,9 @@ game,play_motion_36_with_initial_held_tick,0x66e9a0,240,version,src/SLPM_654.28/
 game,play_motion_52_clear_owner_binding,0x66ea90,156,shared,src/shared/game/b_thing_motion_phases.c,False,False,True
 game,play_motion_38_in_pose_mode_zero,0x66eb30,164,shared,src/shared/game/b_thing_motion_phases.c,False,False,True
 game,play_motion_3a_plus_variant,0x66ebe0,168,shared,src/shared/game/b_thing_motion_phases.c,False,False,True
-game,func_0066EC90,0x66ec90,412,original,,False,False,True
-game,func_0066EE30,0x66ee30,428,version,src/SLPM_654.28/game/b_run9_small2.c,False,False,True
-game,func_0066EFE0,0x66efe0,396,version,src/SLPM_654.28/game/b_run9_small2.c,False,False,True
+game,func_0066EC90,0x66ec90,412,version,src/SLPM_654.28/game/b_run9_small2.c,False,False,True
+game,func_0066EE30,0x66ee30,428,shared,src/shared/game/enemytrigger.c,False,False,True
+game,func_0066EFE0,0x66efe0,396,shared,src/shared/game/enemytrigger.c,False,False,True
 game,func_0066F170,0x66f170,112,version,src/SLPM_654.28/game/b_run6_hidden_dispatch.c,False,False,True
 game,func_0066F1E0,0x66f1e0,104,version,src/SLPM_654.28/game/b_run6_hidden_dispatch.c,False,False,True
 game,func_0066F250,0x66f250,56,shared,src/shared/game/b_misc.c,False,False,True
@@ -9129,10 +9129,10 @@ game,hold_motion_33_until_roster_trigger,0x66fc80,348,shared,src/shared/game/b_a
 game,hold_motion_32_until_roster_trigger,0x66fde0,348,shared,src/shared/game/b_actor_holds.c,False,False,True
 game,hold_motion_38_until_roster_trigger,0x66ff40,348,shared,src/shared/game/enemyupd.c,False,False,True
 game,hold_variant_motion_3a_or_3b,0x6700a0,388,shared,src/shared/game/b_run6_variant_hold.c,False,False,True
-game,func_00670230,0x670230,480,original,,False,False,True
+game,func_00670230,0x670230,480,version,src/SLPM_654.28/game/b_run9_small2.c,False,False,True
 game,func_00670410,0x670410,408,shared,src/shared/game/enemyupd.c,False,False,True
 game,func_006705B0,0x6705b0,544,version,src/SLPM_654.28/game/b_run9_small3.c,False,False,True
-game,func_006707D0,0x6707d0,816,original,,False,False,True
+game,func_006707D0,0x6707d0,816,shared,src/shared/game/enemytrigger.c,False,False,True
 game,hold_motion_32,0x670b00,356,shared,src/shared/game/b_actor_holds.c,False,False,True
 game,select_motion_33_then_directly_handoff,0x670c70,376,shared,src/shared/game/b_run6_motion_33.c,False,False,True
 game,hide_motion_one_until_triggered_delay,0x670df0,436,version,src/SLPM_654.28/game/b_run9_small3.c,False,False,True

@@ -1,4 +1,4 @@
-/* GAME.BIN: enemies that wait for their set's trigger before appearing in the room. */
+/* GAME.BIN: enemy appearances and actions triggered by the room's enemy sets. */
 
 #include "common.h"
 #include "ver.h"
@@ -23,6 +23,11 @@ typedef struct {
 } Row60S;
 
 typedef struct {
+    s32 v;
+    u8 pad[0x5C];
+} Row60W;
+
+typedef struct {
     u8 id[4];
 } RouteMotions;
 
@@ -35,6 +40,9 @@ extern u8 D_00386310[];
 extern u32 D_0048AD90[];
 extern u8 D_0048AEB0[];
 extern Vec3 D_006E5680;
+extern Row60W D_0071A040[];
+extern Row60W D_0071A044[];
+extern Row60W D_0071A048[];
 extern Row60 D_0071A054[];
 extern Row60 D_0071A05E[];
 extern Row60S D_0071A06E[];
@@ -44,6 +52,13 @@ extern Row60 D_0071A075[];
 
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void flvecRotY(f32 *v, f32 angle);
+void func_006050D0(Thing *t);
+s32 test_actor_room_owner_authority_when_session_submode_requires_it_candidate(Thing *t);
+#ifdef VERSION_F2
+void reset_actor_four_target_selection_bytes_to_ff_candidate_00688060(void *t);
+#else
+void reset_actor_four_target_selection_bytes_to_ff_candidate_0067A880(Thing *t);
+#endif
 void func_00679370(Thing *t, s32 motion, s8 mode);
 void save_actor_prior_state_then_route_initial_authority_bank_candidate(Thing *t);
 void Nav_GetNodePos(f32 *out, s32 node);
@@ -63,6 +78,94 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void clear_actor_c2b_and_publish_position_dependent_action_record_candidate(Thing *t, s32 flag);
 void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(
     Thing *t, s32 act, s32 step);
+
+/* Restore the set's position while the enemy is hidden. Wait until its slot is free to refill its health. */
+void func_0066EE30(Thing *t) {
+    t->unkC94 |= 0x201;
+    t->unk32 = 0xFF;
+    D_0071A075[t->set].v &= 0xF7;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->unkBA3 = 0;
+        t->visible = 0;
+        func_006050D0(t);
+        func_00678E60(t, 0, 0);
+        t->pos[0] = D_0071A040[t->set].v;
+        t->pos[1] = D_0071A044[t->set].v;
+        t->pos[2] = D_0071A048[t->set].v;
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 0.0f);
+        if (test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t)) {
+            if (D_00386310[t->set] == 0xFF) {
+                D_0071A075[t->set].v = 0;
+                t->hp = t->maxHp;
+                t->visible = 1;
+                t->unkC2E = 0;
+                save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(
+                    t, 1, 0x18);
+            }
+        }
+        break;
+    case 5:
+        t->act[2] = 1;
+        t->visible = 0;
+        break;
+    }
+}
+
+/* Hold the first frame for 20 ticks, then fade all four colour channels together. */
+void func_0066EFE0(Thing *t) {
+    u8 shade;
+
+    t->unk54A = 4;
+    t->unkC94 |= 0x201;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 8;
+    D_0071A075[t->set].v &= 0xF7;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->unkE = 0x14;
+        func_006050D0(t);
+        func_00678E60(t, VER(0x33, 0x13), 0);
+        break;
+    case 1:
+        if (--t->unkE <= 0) {
+            t->act[2]++;
+        }
+        tick_actor_animation_tracks_candidate(t, 0.0f);
+        break;
+    case 2:
+        if (t->color[0] < 8) {
+            t->color[0] = 0;
+            t->act[2]++;
+            t->visible = 0;
+#ifdef VERSION_F2
+            reset_actor_four_target_selection_bytes_to_ff_candidate_00688060(t);
+#else
+            reset_actor_four_target_selection_bytes_to_ff_candidate_0067A880(t);
+#endif
+        } else {
+            t->color[0] -= 8;
+        }
+        shade = t->color[0];
+        t->color[2] = shade;
+        t->color[1] = shade;
+        t->color[3] = shade;
+        tick_actor_animation_tracks_candidate(t, 0.0f);
+        break;
+    case 3:
+        t->visible = 0;
+        break;
+    case 5:
+        t->act[2] = 3;
+        t->visible = 0;
+        func_00678E60(t, VER(0x33, 0x13), 0);
+        break;
+    }
+}
 
 /* An unowned enemy can return at the position and heading saved for this room variant. */
 void lookup_room_relocation(Thing *t) {
@@ -276,6 +379,72 @@ static inline s32 EvFlagIsSet(s32 id) {
     u32 word = D_0048AD90[flag >> 5];
 
     return (word & (1U << (flag & 0x1F))) != 0;
+}
+
+/* Step 11 in D_006E4B60 (D_007266B0 in File 2). The set starts the countdown.
+   Keep the motion at the configured speed until the delay expires. */
+void func_006707D0(Thing *t) {
+    s32 id;
+    u8 flag;
+
+    t->unk54A = 5;
+    t->unkBA5 = 1;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x209;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        func_00678E60(t, VER(0x57, 0x32), 0);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            func_00678E60(t, VER(0x58, 0x33), 0);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, (u32)t->unkBAC[7] / 10.0f);
+        if (D_0071A05E[t->set].v != 0) {
+            t->act[2]++;
+            t->unkE = (s16)D_0071A071[t->set].v * 60 / D_0023BF7C;
+            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 1);
+        }
+        break;
+    case 3:
+        t->unkC94 &= ~8;
+        tick_actor_animation_tracks_candidate(t, (u32)t->unkBAC[7] / 10.0f);
+        if (--t->unkE <= 0) {
+            t->act[2]++;
+            id = t->unkBAC[5];
+            if (id != 0) {
+                flag = id;
+                if (!EvFlagIsSet(flag)) {
+                    EvFlag_PutAsOurs(flag, 1);
+                }
+            }
+            func_00678E60(t, VER(0x68, 0x37), 0);
+        }
+        break;
+    case 4:
+        t->act[2]++;
+        /* fall through */
+    case 5:
+        t->unkC94 &= ~8;
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(
+                t, 4, 0xC);
+        }
+        break;
+    case 6:
+        t->unkC94 &= ~8;
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(
+                t, 4, 0xC);
+        }
+        break;
+    }
 }
 
 /* An existing event flag skips the approach. Otherwise the set triggers a walk to the chosen route node. */

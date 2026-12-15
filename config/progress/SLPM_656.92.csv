@@ -9440,8 +9440,8 @@ game,play_motion_52_clear_owner_binding,0x67d9a0,156,shared,src/shared/game/b_th
 game,play_motion_38_in_pose_mode_zero,0x67da40,164,shared,src/shared/game/b_thing_motion_phases.c,False,False,True
 game,play_motion_3a_plus_variant,0x67daf0,168,shared,src/shared/game/b_thing_motion_phases.c,False,False,True
 game,func_0067DBA0,0x67dba0,432,version,src/SLPM_656.92/game/f_easy5.c,False,False,True
-game,func_0066EE30,0x67dd50,428,original,,False,False,True
-game,func_0066EFE0,0x67df00,396,original,,False,False,True
+game,func_0066EE30,0x67dd50,428,shared,src/shared/game/enemytrigger.c,False,False,True
+game,func_0066EFE0,0x67df00,396,shared,src/shared/game/enemytrigger.c,False,False,True
 game,func_0067E090,0x67e090,216,original,,False,False,True
 game,func_0066F250,0x67e170,56,shared,src/shared/game/b_misc.c,False,False,True
 game,func_0066F290,0x67e1b0,112,version,src/SLPM_656.92/game/f_skip_small.c,True,False,True
@@ -9461,7 +9461,7 @@ game,hold_variant_motion_3a_or_3b,0x67efe0,388,version,src/SLPM_656.92/game/c_h_
 game,func_0067F170,0x67f170,444,version,src/SLPM_656.92/game/f_easy4.c,False,False,True
 game,func_0067F330,0x67f330,420,version,src/SLPM_656.92/game/f_easy4.c,False,False,True
 game,func_0067F4E0,0x67f4e0,420,version,src/SLPM_656.92/game/f_easy4.c,False,False,True
-game,func_006707D0,0x67f690,816,original,,False,False,True
+game,func_006707D0,0x67f690,816,shared,src/shared/game/enemytrigger.c,False,False,True
 game,hold_motion_32,0x67f9c0,356,shared,src/shared/game/b_actor_holds.c,False,False,True
 game,select_motion_33_then_directly_handoff,0x67fb30,376,version,src/SLPM_656.92/game/c_h_b_run6_motion_33.c,True,False,True
 game,func_0067FCB0,0x67fcb0,452,version,src/SLPM_656.92/game/f_easy4.c,False,False,True
