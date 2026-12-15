@@ -79,7 +79,7 @@ void func_00577AE0(Thing *t) {
 
 /* Changes an item slot into the given item (setting its count to 5 for item 0x72); returns 1 when the item is
    valid. */
-s32 func_005877E0(ItemSlot *it, s32 unused, s32 id) {
+s32 func_005877E0(ItemSlot *it, ItemSlot *unused, s32 id) {
     s16 v = id;
     s32 r = 0;
 

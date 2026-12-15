@@ -1367,18 +1367,36 @@ s16 Item_GetCombineKind(u8 ia, u8 ib) {
     return Item_FindCombine(a, b, &arg);
 }
 
-/* Combines item slots ia and ib (both carried): Item_FindCombine says how, each way its function;
-   0 nothing, 2 ia used up, 3 ib used up (as the combining functions say it). */
-#ifndef VERSION_F2   /* File 2 still lacks names for three of the functions it calls */
+#ifdef VERSION_F2
+/* File 2 uses its own handlers for these recipes. The jump table in Item_Combine gives their order. */
+s32 func_005877E0(ItemSlot *a, ItemSlot *b, s32 id);
+s32 func_00587840(ItemSlot *a, ItemSlot *b, s32 item);
+s32 func_00587A50(void *a, void *b);
+s32 func_00587B30(ItemSlot *a, ItemSlot *b, s16 item);
+s32 func_00587C20(ItemSlot *a, ItemSlot *b, s32 item);
+s32 func_00587DC0(ItemSlot *a, ItemSlot *b, s32 item);
+void func_0058B360(s16 kind, s16 arg, s16 x, DrawObjFull *o);
+
+#define Combine_ChangeKeep func_005877E0
+#define replace_first_content_and_redistribute_pair_quantities_candidate func_00587840
+#define swap_pair_quantities func_00587A50
+#define replace_target_content func_00587B30
+#define apply_owner_bank199_recipe_and_destroy_second_candidate func_00587C20
+#define consume_type19a_quantity func_00587DC0
+#define record_local_actor_resource_recipe func_0058B360
+#endif
+
+/* Combine two carried items. A result of 2 means ia was used up, 3 means ib was used up.
+   Reversed recipes report the consumed slot in the caller's original order. */
 s8 Item_Combine(u8 ia, u8 ib) {
     s8 r = 0;
     s16 kind;
-    s16 x = 0;
+    s16 previousId = 0;
     s16 arg;
     ItemSlot *a = &D_003967D0[ia];
     ItemSlot *b = &D_003967D0[ib];
 
-    if (*(s8 *)a == 0 || *(s8 *)b == 0) {
+    if (a->active == 0 || b->active == 0) {
         return 0;
     }
     if (a->owner != 0 && b->owner != 0) {
@@ -1439,11 +1457,11 @@ s8 Item_Combine(u8 ia, u8 ib) {
             }
             break;
         case 15:
-            x = b->unk6;
+            previousId = b->unk6;
             r = replace_target_content(a, b, arg);
             break;
         case 16:
-            x = a->unk6;
+            previousId = a->unk6;
             r = replace_target_content(b, a, arg);
             break;
         case 17:
@@ -1470,19 +1488,63 @@ s8 Item_Combine(u8 ia, u8 ib) {
                 r = 2;
             }
             break;
+#ifdef VERSION_F2
+        case 24:
+            r = func_00587F40(a, b);
+            break;
+        case 25:
+            r = func_00587F40(b, a);
+            if (r == 3) {
+                r = 2;
+            }
+            break;
+#endif
         }
         if (r != 0) {
             DrawObjFull *o;
 
-            if (*(s8 *)a != 0) {
+            if (a->active != 0) {
                 o = &D_00476DD0[a->owner - 1];
             } else {
                 o = &D_00476DD0[b->owner - 1];
             }
-            record_local_actor_resource_recipe(kind, arg, x, o);
+            record_local_actor_resource_recipe(kind, arg, previousId, o);
         }
     }
     return r;
+}
+
+#ifdef VERSION_F2
+/* Combination kinds 15 and 16. Item 0x195 changes the other slot and sets the count for certain results. */
+s32 func_00587B30(ItemSlot *a, ItemSlot *b, s16 item) {
+    s32 result = 0;
+
+    if (a->unk6 != 0x195) {
+        return result;
+    }
+    if (item == 0x13B) {
+        item = 0x136;
+        b->unk24 = 3;
+    } else if (item == 0x13D) {
+        item = 0x13C;
+        b->unk24 = 3;
+    } else if (b->unk6 == 0x133) {
+        b->unk24 = 2;
+    } else if (b->unk6 == 0x12F) {
+        item = 0x13A;
+        b->unk24 = 2;
+    } else if (b->unk6 == 0x130) {
+        item = 0x13A;
+        b->unk24 = 3;
+    } else if (b->unk6 == 0x131) {
+        item = 0x13A;
+        b->unk24 = 3;
+    }
+    if (item >= 0) {
+        ItemSlot_SetItem(b, item);
+        result = 1;
+    }
+    return result;
 }
 #endif
 

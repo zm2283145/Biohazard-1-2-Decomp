@@ -7416,7 +7416,7 @@ game,animate_x_rotation_child_and_clear_two_parent_signal_halfwords_candidate,0x
 game,tick_position_sounds,0x5d3ea0,164,shared,src/shared/game/a_more19.c,False,False,True
 game,animate_z_rotation_child_using_split_curve_and_time_tables_candidate,0x5d3f50,636,shared,src/shared/game/frame.c,False,False,True
 game,animate_y_translation_child_and_set_selector_scenario_flag_candidate,0x5d41d0,600,draft,src/SLPM_654.28/game/e_mid_f1c.c,False,True,True
-game,tick_enemy_with_animated_move,0x5d4430,392,version,src/SLPM_654.28/game/e_mid_f1c.c,False,False,True
+game,tick_enemy_with_animated_move,0x5d4430,392,shared,src/shared/game/enemymove.c,False,False,True
 game,initialize_actor_6055e0,0x5d45c0,484,version,src/SLPM_654.28/game/e_mid_f1i.c,False,False,True
 game,dispatch_actor_6055e0_primary_one_cached,0x5d47b0,180,shared,src/shared/game/a_more5.c,False,False,True
 game,tick_actor_6055e0_secondary_zero_wait_and_alternate_motion_candidate,0x5d4870,292,shared,src/shared/game/a_more6.c,False,False,True
@@ -9115,7 +9115,7 @@ game,func_0066F170,0x66f170,112,version,src/SLPM_654.28/game/b_run6_hidden_dispa
 game,func_0066F1E0,0x66f1e0,104,version,src/SLPM_654.28/game/b_run6_hidden_dispatch.c,False,False,True
 game,func_0066F250,0x66f250,56,shared,src/shared/game/b_misc.c,False,False,True
 game,func_0066F290,0x66f290,112,shared,src/shared/game/b_run6_small.c,False,False,True
-game,lookup_room_relocation,0x66f300,264,version,src/SLPM_654.28/game/b_run10_batch2.c,False,False,True
+game,lookup_room_relocation,0x66f300,264,shared,src/shared/game/enemytrigger.c,False,False,True
 game,set_hidden_phase_two_and_tail_select_motion_32,0x66f410,24,shared,src/shared/game/b_stubs.c,False,False,True
 game,dispatch_motion_33_hidden_relocation,0x66f430,112,version,src/SLPM_654.28/game/b_run6_hidden_dispatch.c,False,False,True
 game,func_0066F4A0,0x66f4a0,104,version,src/SLPM_654.28/game/b_run6_hidden_dispatch.c,False,False,True
@@ -9123,7 +9123,7 @@ game,play_motion_36_with_zero_start_blend,0x66f510,240,version,src/SLPM_654.28/g
 game,dispatch_primary_five_secondary_state,0x66f600,72,shared,src/shared/game/enemyupd.c,False,False,True
 game,func_0066F650,0x66f650,8,version,src/SLPM_654.28/game/b_stubs.c,False,False,True
 game,choose_initial_motion,0x66f660,360,shared,src/shared/game/b_run6_recovery.c,False,False,True
-game,func_0066F7D0,0x66f7d0,480,version,src/SLPM_654.28/game/b_run9_small3.c,False,False,True
+game,func_0066F7D0,0x66f7d0,480,shared,src/shared/game/enemytrigger.c,False,False,True
 game,func_0066F9B0,0x66f9b0,720,original,,False,False,True
 game,hold_motion_33_until_roster_trigger,0x66fc80,348,shared,src/shared/game/b_actor_holds.c,False,False,True
 game,hold_motion_32_until_roster_trigger,0x66fde0,348,shared,src/shared/game/b_actor_holds.c,False,False,True
@@ -9141,13 +9141,13 @@ game,delay_hidden_interaction_restore_then_replay_directional_walk_until_duratio
 game,Enemy_StepHidden,0x671730,56,shared,src/shared/game/enemyupd.c,False,False,True
 game,hide_until_roster_trigger_delay,0x671770,404,version,src/SLPM_654.28/game/b_run9_small3.c,False,False,True
 game,force_hidden_actor_until_triggered_delay,0x671910,276,version,src/SLPM_654.28/game/b_run9_small3.c,False,False,True
-game,hide_for_triggered_delay_then_motion_36,0x671a30,472,version,src/SLPM_654.28/game/b_run9_small3.c,False,False,True
-game,run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit,0x671c10,820,original,,False,False,True
+game,hide_for_triggered_delay_then_motion_36,0x671a30,472,shared,src/shared/game/enemytrigger.c,False,False,True
+game,run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit,0x671c10,820,shared,src/shared/game/enemytrigger.c,False,False,True
 game,publish_action_request,0x671f50,100,shared,src/shared/game/b_thing_motion_phases.c,False,False,True
 game,show_motion_eight,0x671fc0,160,shared,src/shared/game/b_run6_turn_routes.c,False,False,True
 game,animate_random_start_flag_wait,0x672060,716,draft,src/shared/game/enemyupd.c,False,True,True
 game,hide_motion_zero_until_trigger_delay,0x672330,452,version,src/SLPM_654.28/game/b_run9_small3.c,False,False,True
-game,wait_hidden_for_trigger,0x672500,408,version,src/SLPM_654.28/game/b_run9_variants.c,False,False,True
+game,wait_hidden_for_trigger,0x672500,408,shared,src/shared/game/enemytrigger.c,False,False,True
 game,wait_hidden_then_approach_route_point_with_four_clip_choices_and_hide,0x6726a0,424,original,,False,False,True
 game,func_00672850,0x672850,784,original,,False,False,True
 game,func_00672B60,0x672b60,408,version,src/SLPM_654.28/game/b_run13_batch1.c,False,False,True

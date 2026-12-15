@@ -9,13 +9,6 @@ typedef struct {
     u8 v;
     u8 pad[0x5F];
 } Row60;
-typedef struct {
-    s16 v;
-    u8 pad[0x5E];
-} Row60S;
-extern Row60 D_0071A054[];
-extern Row60 D_0071A073[];
-extern Row60S D_0071A06E[];
 extern Row60 D_0071A071[];
 extern Row60 D_0071A05E[];
 void func_00678E60(Thing *t, s32 motion, s8 mode);
@@ -28,46 +21,6 @@ void save_actor_prior_state_then_route_initial_authority_bank_candidate(Thing *t
 extern u8 D_0071A074[];
 void select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(Thing *t, s32 motion, f32 start);
 void save_actor_6c_state_and_initialize_requested_action_candidate(Thing *t, s32 a, s32 b);
-
-/* Hidden-actor wait (act[2] 0 to 2): copies the record's row values, keeps the actor hidden until its row is set,
-   waits the row's seconds, then saves the state and enters state 7/6. */
-void func_0066F7D0(Thing *t) {
-    s16 secs;
-    u8 set;
-
-    t->unk54A = 5;
-    t->unkBA5 = 1;
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x201;
-    t->unkC94 |= 8;
-    switch (t->act[2]) {
-    case 0:
-        t->act[2]++;
-        t->unkBA3 = 0;
-        t->visible = 0;
-        D_0071A054[t->set].v = D_0071A073[t->set].v;
-        D_0071A06E[t->set].v = D_0071A071[t->set].v % 8;
-        func_00678E60(t, 0, 0);
-        activate_actor_animation_track_banks(t);
-        break;
-    case 1:
-        t->visible = 0;
-        if (D_0071A05E[t->set].v != 0) {
-            t->act[2]++;
-            set = t->set;
-            secs = D_0071A071[set].v;
-            t->unkE = secs * 0x3C / D_0023BF7C;
-            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 1, secs, set);
-        }
-        break;
-    case 2:
-        tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (--t->unkE <= 0) {
-            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(t, 7, 6);
-        }
-        break;
-    }
-}
 
 /* Hidden-actor wait (act[2] 0 to 4): waits for its record row and the row's seconds, then plays motions 0x56 and
    0x24 with the hidden flag cleared and enters state 4/0xC. */
@@ -230,51 +183,6 @@ void force_hidden_actor_until_triggered_delay(Thing *t) {
         if (--t->unkE <= 0) {
             t->visible = 1;
             save_actor_prior_state_then_route_initial_authority_bank_candidate(t);
-        }
-        break;
-    }
-}
-
-/* Hides the actor until its record row is set and the row's seconds pass, then plays motion 0x36 and motion 0x68
-   and enters state 4/0xC. */
-void hide_for_triggered_delay_then_motion_36(Thing *t) {
-    s16 secs;
-    u8 set;
-
-    t->unk54A = 5;
-    t->unkBA5 = 1;
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x201;
-    t->unkC94 |= 8;
-    switch (t->act[2]) {
-    case 0:
-        t->visible = 0;
-        if (D_0071A05E[t->set].v != 0) {
-            t->act[2]++;
-            set = t->set;
-            secs = D_0071A071[set].v;
-            t->unkE = secs * 0x3C / D_0023BF7C;
-            clear_actor_c2b_and_publish_position_dependent_action_record_candidate(t, 1, secs, set);
-        }
-        break;
-    case 1:
-        if (--t->unkE <= 0) {
-            t->act[2]++;
-            t->visible = 1;
-            func_00678E60(t, 0x36, 0);
-            activate_actor_animation_track_banks(t);
-        }
-        break;
-    case 2:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
-            t->act[2]++;
-            func_00678E60(t, 0x68, 0);
-            activate_actor_animation_track_banks(t);
-        }
-        break;
-    case 3:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
-            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(t, 4, 0xC);
         }
         break;
     }

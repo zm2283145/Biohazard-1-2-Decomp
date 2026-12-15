@@ -74,26 +74,6 @@ void func_00345800(void);
 void func_00345740(void);
 void func_006B6CA0(u8 *out, u8 *src, s32 flag, s32 c);
 void func_003424B0(u8 *p);
-typedef struct {
-    u8 v;
-    u8 pad[0x5F];
-} Row60;
-typedef struct {
-    u8 state;
-    u8 unk1;
-    u16 yaw;
-    s32 pos[3];
-} RelocRecord;
-typedef struct {
-    u8 pad[0xB98];
-    u8 row;
-} RowView;
-extern u8 D_00386310[];
-extern u8 D_0048AEB0[];
-extern Row60 D_0071A073[];
-extern Row60 D_0071A075[];
-RelocRecord *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(u16 a, u16 b, u16 n);
-void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(Thing *t, s32 act, s32 step);
 void initialize_actor_6d6de0_command_fields(void);
 void start_actor_6d6de0_related_record_retry(void);
 void tick_actor_6d6de0_normal(void);
@@ -339,31 +319,6 @@ void func_006B6F00(void) {
             func_006B6CA0(buf, sel, sel[0x4D] != 0, 0);
             func_003424B0(buf);
             func_00345740();
-        }
-    }
-}
-
-/* Flags the actor as relocating and hides it; when its roster row has no owner (0xFF) it looks up the room
-   relocation record, restores position, heading and health from it and enters action 0xA with the record's state. */
-void lookup_room_relocation(Thing *t) {
-    RowView *v = (RowView *)t;
-    RelocRecord *r;
-
-    t->unk54A |= 1;
-    t->visible = 0;
-    if (D_00386310[v->row] == 0xFF) {
-        r = lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(t->scenario, D_0048AEB0[t->scenario], FIELD(t, u8, 0xBB5));
-        if (r != NULL) {
-            D_0071A075[v->row].v = 0;
-            D_0071A073[v->row].v = r->unk1;
-            t->pos[0] = r->pos[0];
-            t->pos[1] = r->pos[1];
-            t->pos[2] = r->pos[2];
-            t->rot[1] = r->yaw;
-            t->hp = t->maxHp;
-            FIELD(t, s8, 0xD7B) = 0;
-            FIELD(t, s8, 0xBA5) = 1;
-            save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(t, 0xA, r->state);
         }
     }
 }

@@ -191,7 +191,7 @@ typedef struct Thing {
     f32 unkC40; /* 0xC40: the start frame of the next motion 0x1A */
     s8 unkC36; /* 0xC36 */
     u8 unkC37; /* 0xC37 */
-    u8 f2padC56[0x1];
+    u8 unkC38; /* 0xC56 in File 2 (tick_enemy_with_animated_move) */
     u8 unkC39; /* 0xC39: its route point (unkC44) is set */
     f32 unkC3C; /* 0xC3C: unkBD4 last frame */
     u8 unkC44[0xC70 - 0xC44]; /* 0xC44: (its route, Nav_GetNodePos) */
@@ -244,11 +244,10 @@ typedef struct Thing {
     u8 unkD65; /* 0xD65 */
     u8 f2padD82[0x2];
     u8 unkD68; /* 0xD68 */
-    u8 f2padD85[0xf];
+    u8 f2padD85[0xD93 - 0xD85];
+    u8 unkD7B; /* 0xD93 in File 2 (lookup_room_relocation, saved in EnemySet.unk39) */
     u8 unkD78; /* 0xD78 */
-    u8 f2padD95[0x2];
-    u8 unkD7B; /* 0xD7B: (func_006651B0) tries */
-    u8 f2padD98[0x1];
+    u8 f2padD95[0xD99 - 0xD95];
     u8 unkD7D; /* 0xD7D: standing on a kind-0x81 floor */
     u8 f2padD9A[0x12];
 #else
