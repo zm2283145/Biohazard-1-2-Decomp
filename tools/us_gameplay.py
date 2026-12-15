@@ -52,6 +52,9 @@ def regional_flags(source):
     # beside the 6D actor's other constants.
     if source == "src/game/enemies/giant_spider/surface.c":
         return " -DD_00239E14=enemy6d_min_drop -DD_00239D7C=enemy6d_turn_step"
+    # Both Leechman grabs share the same local copy of 2 pi on each regional disc.
+    if source == "src/game/enemies/leechman/leechman_6_f1.c":
+        return " -DD_00239E18=leechman_full_turn"
     # The 60BD20 actor has its own minimum drop and full turn on regional discs.
     if source == "src/game/enemies/type_30/flight.c":
         return " -DD_00239E14=flight_min_drop -DD_00239E18=flight_full_turn"
@@ -69,9 +72,9 @@ class Function:
     local: set
 
 
-def compile_gameplay(game, manifest, *, pal_characters=False):
-    if pal_characters and game != "f1":
-        raise ValueError("the PAL character layout is specific to File 1")
+def compile_gameplay(game, manifest, *, pal_actors=False):
+    if pal_actors and game != "f1":
+        raise ValueError("the PAL actor layout is specific to File 1")
     elf = build.VERSIONS[game]["elf"]
     path = ROOT / "config/progress" / (elf + ".csv")
     if bytematch.sha256(path) != manifest[elf]["audit"]:
@@ -83,19 +86,21 @@ def compile_gameplay(game, manifest, *, pal_characters=False):
             files[row["source"]].add(row["name"])
 
     compilers = ROOT / "tools/compilers"
-    output = ROOT / "build/pal/f1" if pal_characters else OUT / game
+    output = ROOT / "build/pal/f1" if pal_actors else OUT / game
     output.mkdir(parents=True, exist_ok=True)
     for source, names in sorted(files.items()):
-        if pal_characters and (not source.startswith(PAL_GAMEPLAY) or
-                               "D_00476DD0" not in (ROOT / source).read_text()):
-            continue
+        if pal_actors:
+            if not source.startswith(PAL_GAMEPLAY):
+                continue
+            if source != "src/game/enemies/leechman/leechman_6_f1.c" and "D_00476DD0" not in (ROOT / source).read_text():
+                continue
         cc, flags = build.compiler_for(ROOT / source, game)
         # The regional overlays use absolute loads for small globals that the JP
         # compiler addresses through GP, including the enemy route motion IDs.
         if "-sdatathreshold" not in flags:
             flags += " -sdatathreshold 0"
         flags += regional_flags(source)
-        if pal_characters:
+        if pal_actors:
             flags += " -DVERSION_F1_PAL"
         exe = compilers / cc / "mwccps2.exe"
         obj = output / (source.replace("/", "_") + ".o")
@@ -385,6 +390,20 @@ def action_data(record, targets, text):
     return b""
 
 
+def leechman_offsets(jp, load, size, unique):
+    """Two equal Vec3 offsets occur together only once. Neither one is unique alone."""
+    start = 0x006D6FE8 - load
+    if start < 64 + size or start + 28 > len(jp):
+        return
+    pair = jp[start:start + 28]
+    if pair[:12] != pair[16:] or not any(pair[:12]) or jp.count(pair) != 1:
+        return
+    address = unique(pair)
+    if address is not None and address % 4 == 0:
+        yield "D_006D6FE8", address
+        yield "D_006D6FF8", address + 16
+
+
 def field_addresses(game, uses, symbols):
     """Check a lone field reference against two independently placed members of its record."""
     # EnemySet (enemy.h), Options (options.h), GameState (game.h) and the scene bit arrays
@@ -540,6 +559,8 @@ def retail_evidence(game, overlay, load, size, uses):
             if addr in seen and (len(pattern) == 64 or addr % 4 == 0):
                 yield name, addr
 
+    if game == "f1":
+        yield from leechman_offsets(jp, jload, jsize, unique)
     yield from drop_constants(literal, unique)
     yield from flight_tables(game, jp, jload, jsize, unique)
 
@@ -737,12 +758,12 @@ def pal_layouts(early, late):
     return added - conflicts
 
 
-def file1_pal(functions, later, characters, overlay, base, size):
+def file1_pal(functions, later, actors, overlay, base, size):
     # SLES_515.89 uses the later layout in parts of GAME.BIN (e.g. Enemy.sceneFlag at 0xBC1).
     # Try only the very same C functions already verified in File 1. Never mix objects within
     # a file. Recheck all placements together before corroborating relocations and linking.
     eligible = {(f.source, f.name) for f in functions if f.source.startswith(PAL_GAMEPLAY)}
-    for variants in (later, characters):
+    for variants in (later, actors):
         shared = [f for f in variants if (f.source, f.name) in eligible]
         chosen = pal_layouts(find_placements(functions, overlay, base, size),
                              find_placements(shared, overlay, base, size))
@@ -751,7 +772,7 @@ def file1_pal(functions, later, characters, overlay, base, size):
     return functions
 
 
-def verify(version, functions, inputs, later=(), characters=()):
+def verify(version, functions, inputs, later=(), actors=()):
     spec = VERSIONS[version]
     directory = ROOT / "build" / spec["region"].lower() / version
     directory.mkdir(parents=True, exist_ok=True)
@@ -766,7 +787,7 @@ def verify(version, functions, inputs, later=(), characters=()):
         raise ValueError(f"{version}: unsupported gameplay overlay")
     base = load + 64
     if version == "SLES_515.89":
-        functions = file1_pal(functions, later, characters, overlay, base, size)
+        functions = file1_pal(functions, later, actors, overlay, base, size)
     placements = find_placements(functions, overlay, base, size)
     evidence = partial(retail_evidence, spec["game"], overlay, load, size)
     selected = list(corroborate(placements, evidence))
@@ -816,8 +837,8 @@ def main():
     for version in versions:
         functions = compiled[VERSIONS[version]["game"]]
         if version == "SLES_515.89":
-            characters = list(compile_gameplay("f1", manifest, pal_characters=True))
-            verify(version, functions, inputs, compiled["f2"], characters)
+            actors = list(compile_gameplay("f1", manifest, pal_actors=True))
+            verify(version, functions, inputs, compiled["f2"], actors)
         else:
             verify(version, functions, inputs)
 

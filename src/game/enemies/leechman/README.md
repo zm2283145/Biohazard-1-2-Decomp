@@ -102,6 +102,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `reject_room_1b_or_nonvariant_two_room20` | Whether the leechman may not come out in a room |
+| `Leechman_Grab` | It moves into place over five frames, alternates two motions four times, then lets go |
+| `Leechman_GrabMotion15` | The grab that starts at motion 15 |
+| `Leechman_GrabMotion19` | The grab that starts at motion 19 |
+| `Leechman_ReactToHit` | Leechman plays a hit reaction, then takes the recovery step for that same hit |
 
 ### [leechman_7_f1.c](leechman_7_f1.c)
 

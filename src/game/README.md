@@ -14,7 +14,7 @@ Built into GAME.BIN, SINGLE.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or
 | [combat/](combat) | Hit shapes and damage | 18 |
 | [doors/](doors) | Doors. Not yet: File 2's doors_f2.c holds one step of an enemy following its target (func_00678720), not door code, and stays here for now | 1 |
 | [effects/](effects) | Smoke, sparks, blood and other effects | 101 |
-| [enemies/](enemies) | One folder or file per enemy, and what they share | 1,914 |
+| [enemies/](enemies) | One folder or file per enemy, and what they share | 1,918 |
 | [game_flow/](game_flow) | Starting a game, changing rooms, event flags, record points, the results | 270 |
 | [items/](items) | Items in the room and in the inventory | 229 |
 | [not_sorted_yet/](not_sorted_yet) | Code whose place nobody has worked out yet | 785 |

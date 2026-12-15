@@ -1050,11 +1050,11 @@ game	0059CEB0	106	func_0059CEB0	C	59F6D0 55C4E0 55C030
 game	0059D060	14	func_0059D060	C	
 game	0059D0A0	112	func_0059D0A0	left	59F6D0 5A9960 6034E0 55C030 59EE40 5780F0
 game	0059D260	77	tick_secondary_attack_turn_state	C	59F6D0 5A9960 6034E0 55C030 59EE40 579C10 59F150
-game	0059D3A0	192	func_0059D3A0	left	59F6D0 55C030 579C60 59EE40
-game	0059D6A0	192	func_0059D6A0	left	59F6D0 55C030 579C60 59EE40
+game	0059D3A0	192	Leechman_GrabMotion15	C	59F6D0 55C030 579C60 59EE40
+game	0059D6A0	192	Leechman_GrabMotion19	C	59F6D0 55C030 579C60 59EE40
 game	0059D9A0	23	dispatch_secondary_actor_reactions_and_tick_low_bit_selected_motion_seventeen_candidate	C	
 game	0059DA00	39	func_0059DA00	C	59F6D0 55C4E0 55C030 59F150
-game	0059DAA0	90	select_reaction_motion_from_two_bits_then_enter_matching_recovery_substate_candidate	left	59F6D0 55C030 59F150
+game	0059DAA0	90	Leechman_ReactToHit	C	59F6D0 55C030 59F150
 game	0059DC10	13	dispatch_secondary_actor_recovery_and_pause_resume_motion_one_f_by_random_timer_candidate	C	
 game	0059DC50	132	func_0059DC50	C	59F6D0 55C4E0 6050D0 577BC0 59F150 55C030
 game	0059DE60	57	restore_secondary_actor_health_slot	C	59F6D0 55C030 59F150

@@ -6772,11 +6772,11 @@ game,func_0059CEB0,0x59ceb0,424,version,src/game/enemies/leechman/leechman_3_f1.
 game,func_0059D060,0x59d060,56,shared,src/game/enemies/leechman/leechman.c,False,False,True
 game,func_0059D0A0,0x59d0a0,448,original,,False,False,True
 game,tick_secondary_attack_turn_state,0x59d260,308,version,src/game/enemies/leechman/leechman_4_f1.c,False,False,True
-game,func_0059D3A0,0x59d3a0,768,original,,False,False,True
-game,func_0059D6A0,0x59d6a0,768,original,,False,False,True
+game,Leechman_GrabMotion15,0x59d3a0,768,version,src/game/enemies/leechman/leechman_6_f1.c,False,False,True
+game,Leechman_GrabMotion19,0x59d6a0,768,version,src/game/enemies/leechman/leechman_6_f1.c,False,False,True
 game,dispatch_secondary_actor_reactions_and_tick_low_bit_selected_motion_seventeen_candidate,0x59d9a0,92,shared,src/game/enemies/leechman/leechman.c,False,False,True
 game,func_0059DA00,0x59da00,156,shared,src/game/enemies/leechman/leechman.c,False,False,True
-game,select_reaction_motion_from_two_bits_then_enter_matching_recovery_substate_candidate,0x59daa0,360,original,,False,False,True
+game,Leechman_ReactToHit,0x59daa0,360,version,src/game/enemies/leechman/leechman_6_f1.c,False,False,True
 game,dispatch_secondary_actor_recovery_and_pause_resume_motion_one_f_by_random_timer_candidate,0x59dc10,52,shared,src/game/enemies/leechman/leechman.c,False,False,True
 game,func_0059DC50,0x59dc50,528,shared,src/game/enemies/leechman/leechman.c,False,False,True
 game,restore_secondary_actor_health_slot,0x59de60,228,version,src/game/enemies/leechman/leechman_2_f1.c,False,False,True

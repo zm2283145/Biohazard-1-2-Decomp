@@ -1040,10 +1040,10 @@ address,size,name,source
 0x5895f0,432,,
 0x5897a0,528,,
 0x5899b0,320,,
-0x589af0,784,,
-0x589e00,784,,
+0x589af0,772,Leechman_GrabMotion15,src/game/enemies/leechman/leechman_6_f1.c
+0x589e00,772,Leechman_GrabMotion19,src/game/enemies/leechman/leechman_6_f1.c
 0x58a110,256,,
-0x58a210,368,,
+0x58a210,360,Leechman_ReactToHit,src/game/enemies/leechman/leechman_6_f1.c
 0x58a380,592,,
 0x58a5d0,240,,
 0x58a6c0,544,,

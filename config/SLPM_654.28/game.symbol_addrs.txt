@@ -2446,8 +2446,12 @@ tick_idle_motion_nine = 0x0059C050; // type:func guess
 pursue_selected_type3200_resource_through_route_goal_until_close_or_timeout_candidate = 0x0059C0D0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_secondary_actor_reactions_and_tick_low_bit_selected_motion_seventeen_candidate = 0x0059D9A0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-select_reaction_motion_from_two_bits_then_enter_matching_recovery_substate_candidate = 0x0059DAA0; // type:func
+// src: BEHAVIOUR Leechman grab that plays motions 15 to 18 (descriptive name)
+Leechman_GrabMotion15 = 0x0059D3A0; // type:func guess
+// src: BEHAVIOUR Leechman grab that plays motions 19 to 22 (descriptive name)
+Leechman_GrabMotion19 = 0x0059D6A0; // type:func guess
+// src: BEHAVIOUR Leechman hit reaction and recovery selected by hitWhere (descriptive name)
+Leechman_ReactToHit = 0x0059DAA0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_secondary_actor_recovery_and_pause_resume_motion_one_f_by_random_timer_candidate = 0x0059DC10; // type:func
 // src: COMMUNITY unverified community label (confirmed)

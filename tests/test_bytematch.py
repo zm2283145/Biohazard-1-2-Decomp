@@ -197,6 +197,21 @@ class ReportTests(unittest.TestCase):
             for invalid in (slots[:-1], vectors[:-1], b"x" + slots + vectors):
                 self.assertEqual(locate(invalid), {})
 
+    def test_leechman_offsets_require_a_unique_pair(self):
+        load = 0x006D6FE8 - 128
+        vector = struct.pack("<3f", 0, 0, -1)
+        pair = vector + bytes(4) + vector
+
+        def find(data, addr=0x2000):
+            return dict(us_gameplay.leechman_offsets(bytes(128) + data, load, 64,
+                                                     lambda key: addr if key == pair else None))
+
+        self.assertEqual(find(pair), {"D_006D6FE8": 0x2000, "D_006D6FF8": 0x2010})
+        for bad in (vector, bytes(28), pair + pair, pair[:-1] + bytes(1)):
+            self.assertEqual(find(bad), {})
+        self.assertEqual(find(pair, None), {})
+        self.assertEqual(find(pair, 0x2001), {})
+
     def test_record_fields_need_independent_references(self):
         base, anchor, field = "D_0071A030", "D_0071A075", "D_0071A044"
         refs = {base: {0x4000: {1, 2}}, anchor: {0x4045: {3, 4}}, field: {0x4014: {5}}}
@@ -259,7 +274,7 @@ class ReportTests(unittest.TestCase):
             selected = us_gameplay.file1_pal([early], [], [pal, extra], b"", 0, 0)
         self.assertEqual(selected, [pal])
         with self.assertRaises(ValueError):
-            list(us_gameplay.compile_gameplay("f2", {}, pal_characters=True))
+            list(us_gameplay.compile_gameplay("f2", {}, pal_actors=True))
 
     def test_regional_gameplay_donors(self):
         row = dict(source="src/game/player/player.c", status="shared", draft="False")

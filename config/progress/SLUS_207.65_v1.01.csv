@@ -1041,11 +1041,11 @@ address,size,name,source
 0x5cd540,424,func_0059CEB0,src/game/enemies/leechman/leechman_3_f1.c
 0x5cd6f0,528,,
 0x5cd900,308,tick_secondary_attack_turn_state,src/game/enemies/leechman/leechman_4_f1.c
-0x5cda40,784,,
-0x5cdd50,784,,
+0x5cda40,772,Leechman_GrabMotion15,src/game/enemies/leechman/leechman_6_f1.c
+0x5cdd50,772,Leechman_GrabMotion19,src/game/enemies/leechman/leechman_6_f1.c
 0x5ce060,96,,
 0x5ce0c0,156,func_0059DA00,src/game/enemies/leechman/leechman.c
-0x5ce160,368,,
+0x5ce160,360,Leechman_ReactToHit,src/game/enemies/leechman/leechman_6_f1.c
 0x5ce2d0,64,,
 0x5ce310,528,func_0059DC50,src/game/enemies/leechman/leechman.c
 0x5ce520,228,restore_secondary_actor_health_slot,src/game/enemies/leechman/leechman_2_f1.c

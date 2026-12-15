@@ -1,7 +1,7 @@
 {
-  "inputs": "16bb39f3ce276fe9d408417c17f2775978f9241d5e8e998346e723c6705557a6",
+  "inputs": "c599010c86c17aa7a85be4fadc0e66bb323a1d73b62ce3381b5c328de9cfe39d",
   "tools": {
-    "us_gameplay.py": "ee7b21facc3dfa2fd858d62030571c3c08651ab8884a76945d4bb5999d8ec26a",
+    "us_gameplay.py": "e1e36e84dd5df56b543369ac25963fddda1c00e954d1ad4e3a8bb6c8bc6b84e8",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
     "region_progress.py": "a34b47dfab7d27643afac2ff9052e83be12d97f8155414ca1845de95830b5704"
   },
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "9c78b158cf86477f47db672cff3bc9e02a42b7b647717ef5a4ca81bea730ad9a",
-    "objects": "5abb3078098767eae23bb95de50f8c2032f924cfb27e380f1570693ce77816ce",
-    "report": "2bb82e78c7f6b0743cd1f807fd7ee4845c9591a364446d558ea6d41d9010a4eb",
+    "audit": "9134b31c3e276e86d6518dbef9a8e04aa8f08e3228f6c3d0efb5d6147bc02150",
+    "objects": "e6b395016052af6f0b8082f346792a4f37d66fef9b611c6cb27cdad566503775",
+    "report": "f86d036fb6dbe8619aa21483d3fc34d980763376853c551ef8128a295497d25a",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -77,6 +77,16 @@
         "name": "RoomCam_SetUp",
         "address": 7595184,
         "size": 40
+      },
+      {
+        "name": "Leechman_GrabMotion15",
+        "address": 7595632,
+        "size": 24
+      },
+      {
+        "name": "Leechman_GrabMotion19",
+        "address": 7595664,
+        "size": 24
       },
       {
         "name": "admit_cached_steering_target_inside_five_hundred_and_update_distance_band",
@@ -414,9 +424,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "0d324ac42d76a9fb97b055b6e95685973a37fe16568071ec0bee8b3ccbcb3fab",
-    "objects": "f064b15c4594b5a161fbc15462b7c1548fd6ebfc03343dd49a4ef32e4b5ea0cb",
-    "report": "102366dee8fab72bd2e2b0f2426c620337b4397bb700dca516192616d25324cc",
+    "audit": "2a1931bcfe6c534d226f448b6fec92bdd80304e9cf8303cf4221250b8e1a618d",
+    "objects": "b2fe3eb3b9ef692850ba79c7b6392fb1d7d1bc0ddd1025e562a9f50263df0365",
+    "report": "4f2d2844f2b9f3229cd427c04f3d2b66ba101b3951ce5cd492ef997f05d4d7da",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -482,6 +492,16 @@
         "name": "RoomCam_SetUp",
         "address": 7595952,
         "size": 40
+      },
+      {
+        "name": "Leechman_GrabMotion15",
+        "address": 7596400,
+        "size": 24
+      },
+      {
+        "name": "Leechman_GrabMotion19",
+        "address": 7596432,
+        "size": 24
       },
       {
         "name": "admit_cached_steering_target_inside_five_hundred_and_update_distance_band",
@@ -820,7 +840,7 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "145e151566060d2dff701f8b783c904a45e4854cd25501839b8e80694654a4d7",
-    "objects": "8fdb59f6f627fbc2b9570d2a88de693a87cd0a2b5e32dbc76ed4c5be9f5a3cef",
+    "objects": "67d82285335d23470ebca85505fdadbbf4fbeb526f722a989f091885920e0886",
     "report": "c29f39aa5cdc75975e6ca517bafed6980c6693de5464145626d3241caab9788a",
     "tables": [
       {

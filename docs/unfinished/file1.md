@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-985 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+982 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -64,7 +64,6 @@ One folder or file per enemy, and what they share.
 | `select_actor_state_one_pattern_with_health_weighted_rejection` | `game` 00659930 | 71 | [draft](../../src/game/enemies/g_mutant/g_mutant_2.c#L55) | Starts action 1 at the next step of its pattern, with a random wait and the next route point in the direction it faces |
 | `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate` | `game` 00603260 | 77 | [draft](../../src/game/enemies/targeting/targeting_3.c#L67) | One of kind's eight waits at random, by the difficulty (D\_006F7740, in seconds), scaled by the percentage the weapon that hit t has in D\_006F79E0, in game frames (at least 1) |
 | `func_006C0BE0` | `game` 006C0BE0 | 89 | [draft](../../src/game/enemies/thanatos/thanatos_6_f1.c#L138) | Compares where it stands with the door it is heading for, by func\_006C4850's number for a place in the room |
-| `select_reaction_motion_from_two_bits_then_enter_matching_recovery_substate_candidate` | `game` 0059DAA0 | 90 | [leechman.c](../../src/game/enemies/leechman/leechman.c) | Its name says: select reaction motion from two bits then enter matching recovery substate |
 | `func_005B1780` | `game` 005B1780 | 94 | [crow.c](../../src/game/enemies/crow/crow.c) | Calls activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate, set\_variant\_e\_action\_and\_initialize\_transition\_candidate |
 | `primary_one_state0_alternate_descriptor_on_animation_cycle_candidate` | `game` 0057A0F0 | 95 | [gamma_hunter.c](../../src/game/enemies/gamma_hunter/gamma_hunter.c) | Its name says: primary one state0 alternate descriptor on animation cycle |
 | `choose_related_actor_followup_from_counter_and_target_geometry_candidate` | `game` 005805D0 | 96 | [regis_licker_3_f1.c](../../src/game/enemies/regis_licker/regis_licker_3_f1.c) | Its name says: choose related actor followup from counter and target geometry |
@@ -209,8 +208,6 @@ One folder or file per enemy, and what they share.
 | `variant_f_resource_facing_motion5_6_exact_frame_reentry_candidate` | `game` 005B7370 | 191 | [tentacle_tip_f1.c](../../src/game/enemies/tentacle_tip/tentacle_tip_f1.c) | Its name says: variant f resource facing motion5 6 exact frame reentry |
 | `tick_surface_leap` | `game` 005EE5B0 | 191 | [draft](../../src/game/enemies/licker/licker_f1.c#L329) | Action 3, step 3 |
 | `tick_actor_incline_wait_from_record_kind_and_reenter_initial_authority_bank_candidate` | `game` 00676380 | 191 | [zombie_17_f1.c](../../src/game/enemies/zombie/zombie_17_f1.c) | Its name says: tick actor incline wait from record kind and reenter initial authority bank |
-| `func_0059D3A0` | `game` 0059D3A0 | 192 | [leechman_4_f1.c](../../src/game/enemies/leechman/leechman_4_f1.c) | Calls switch\_secondary\_actor\_motion\_with\_blend\_policy\_or\_tick\_existing\_motion\_candidate, tick\_actor\_animation\_tracks\_candidate, test\_actor\_and\_related\_flag176\_bit\_zero\_candidate |
-| `func_0059D6A0` | `game` 0059D6A0 | 192 | [leechman_4_f1.c](../../src/game/enemies/leechman/leechman_4_f1.c) | Calls switch\_secondary\_actor\_motion\_with\_blend\_policy\_or\_tick\_existing\_motion\_candidate, tick\_actor\_animation\_tracks\_candidate, test\_actor\_and\_related\_flag176\_bit\_zero\_candidate |
 | `func_005D9380` | `game` 005D9380 | 192 | [dog_f1.c](../../src/game/enemies/dog/dog_f1.c) | Called by tick\_enemy\_with\_animated\_move. Calls Coll\_GetFloorHeight |
 | `func_0062A8A0` | `game` 0062A8A0 | 192 | [scissortail_4.c](../../src/game/enemies/scissortail/scissortail_4.c) | Called by run\_heading\_selected\_route\_motion8\_with\_timer\_target\_and\_obstacle\_steering, chase\_target\_using\_motion8\_route\_goal, chase\_target\_using\_motion9\_route\_goal. Calls ... |
 | `delay_hidden_interaction_restore_then_replay_directional_walk_until_duration_expiry` | `game` 00671430 | 192 | [zombie_15_f1.c](../../src/game/enemies/zombie/zombie_15_f1.c) | Its name says: delay hidden interaction restore then replay directional walk until duration expiry |
