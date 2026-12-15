@@ -1,5 +1,5 @@
 {
-  "inputs": "8132b71271b9705d15a7a7417273427c8feb12e516e8c93b30aee4391916183d",
+  "inputs": "07fdba27e849919e1bd530cfae08ee4ee3c8169b64ab7c46fada16384100bc28",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "c263f485e3962ae50d89223f060cafc44f66eb1b1527eca8447cc9e589387612",
-    "audit": "f1b0ebdd792f0fc03f364487055a5a1c0286414c3cc4e143883208b004d9527b",
+    "report": "982ba4b8efcdaba50c61181409608b4a22215973381a5f7453ccd18ed9948ace",
+    "audit": "87749327faf13c4e13a822e4a7f924b7236843d71bb5b7e836de85678aa68967",
     "tables": [
       {
         "name": "coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_cancel_flag_candidate",
@@ -606,6 +606,11 @@
         "size": 32
       },
       {
+        "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
+        "address": 7389648,
+        "size": 24
+      },
+      {
         "name": "advance_actor_6d_surface_transition_motion_and_restore_substate_candidate",
         "address": 7389712,
         "size": 28
@@ -665,8 +670,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "33ab36bc9686d47117aaecc537cf388846cbf3619bf3754aece961697785c43f",
-    "audit": "559830224e638e9874cf28b089e2b7822aa54e9818fe16553666adfb58025524",
+    "report": "93b2cd55d01f577e4e33fa9a85f871b1a0194747a764c9892ca6c9b56ad239f0",
+    "audit": "94cc0661e4664c2d641dae0557814592d657d1a60f62dbc29e279d1d316c2525",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1042,6 +1047,11 @@
         "name": "func_006A54C0",
         "address": 7683392,
         "size": 32
+      },
+      {
+        "name": "func_006A8750",
+        "address": 7683456,
+        "size": 24
       },
       {
         "name": "func_006ADC00",

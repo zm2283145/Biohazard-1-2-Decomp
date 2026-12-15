@@ -1968,7 +1968,7 @@ address,size,name,source
 0x6211c0,268,select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate,src/shared/game/thingmot.c
 0x6212d0,736,,
 0x6215b0,512,,
-0x6217b0,392,select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate,src/SLPM_654.28/game/e_mid_f1i.c
+0x6217b0,392,select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate,src/shared/game/enemyturn.c
 0x621940,400,choose_actor_61c3e0_descriptor_action_with_near_bearing_interposition_candidate,src/shared/game/thingmot.c
 0x621ad0,116,route_actor_61c3e0_health_or_motion_completion_candidate,src/shared/game/thingmot.c
 0x621b50,136,route_actor_61c3e0_secondary_zero_or_four_by_health_candidate,src/shared/game/a_more5.c
@@ -3859,9 +3859,9 @@ address,size,name,source
 0x6c81c0,320,,
 0x6c8300,240,,
 0x6c83f0,228,play_actor_6c_motion_e_with_floor_clamp,src/shared/game/b_actor_phases.c
-0x6c84e0,512,,
+0x6c84e0,512,run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate,src/shared/game/enemy6c.c
 0x6c86e0,144,play_actor_6c_motion_15_and_return,src/shared/game/b_small4.c
-0x6c8770,496,,
+0x6c8770,484,func_00696270,src/SLPM_654.28/game/b_run9_small2.c
 0x6c8960,452,func_00696450,src/SLPM_654.28/game/b_run9_small2.c
 0x6c8b30,428,func_00696620,src/shared/game/enemy6c.c
 0x6c8ce0,672,,
@@ -3881,7 +3881,7 @@ address,size,name,source
 0x6c9a20,68,choose_actor_6c_primary_one_secondary_e,src/shared/game/b_actor_state_selectors.c
 0x6c9a70,192,choose_actor_6c_path_action,src/shared/game/enemy6c.c
 0x6c9b30,96,,
-0x6c9b90,384,,
+0x6c9b90,376,select_actor_6c_contact_action_from_route_and_response_policy_candidate,src/shared/game/enemy6c.c
 0x6c9d10,340,select_actor_6c_variant_contact_action_after_peer_policy_gate_candidate,src/SLPM_654.28/game/b_run12_batch2.c
 0x6c9e70,112,save_actor_6c_state_and_initialize_requested_action_candidate,src/shared/game/thingmot.c
 0x6c9ee0,48,,
@@ -3938,7 +3938,7 @@ address,size,name,source
 0x6cf9e0,304,advance_actor_6cf0c0_random_direction,src/shared/game/b_run7_batch3.c
 0x6cfb10,160,,
 0x6cfbb0,300,advance_actor_6cf0c0_target_locomotion_and_limited_yaw_candidate,src/SLPM_654.28/game/b_small4.c
-0x6cfce0,272,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,src/SLPM_654.28/game/b_small4.c
+0x6cfce0,272,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,src/shared/game/enemyturn.c
 0x6cfdf0,544,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,src/shared/game/enemyresponse.c
 0x6d0010,784,advance_actor_6d_surface_transition_motion_and_restore_substate_candidate,src/shared/game/enemyresponse.c
 0x6d0320,380,interpolate_actor_6d_to_cached_pose,src/shared/game/b_run7_batch5.c

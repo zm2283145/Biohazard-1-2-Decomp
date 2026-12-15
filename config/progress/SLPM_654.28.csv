@@ -7708,7 +7708,7 @@ game,hide_actor_with_flags,0x5efca0,32,shared,src/shared/game/a_small.c,False,Fa
 game,select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate,0x5efcc0,268,shared,src/shared/game/thingmot.c,False,False,True
 game,select_actor_61c3e0_close_target_action_by_surface_and_vertical_gap_candidate,0x5efdd0,724,original,,False,False,True
 game,pick_response_action,0x5f00b0,500,draft,src/SLPM_654.28/game/e_mid_drafts2.c,False,True,True
-game,select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate,0x5f02b0,392,version,src/SLPM_654.28/game/e_mid_f1i.c,False,False,True
+game,select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate,0x5f02b0,392,shared,src/shared/game/enemyturn.c,False,False,True
 game,choose_actor_61c3e0_descriptor_action_with_near_bearing_interposition_candidate,0x5f0440,400,shared,src/shared/game/thingmot.c,False,False,True
 game,route_actor_61c3e0_health_or_motion_completion_candidate,0x5f05d0,116,shared,src/shared/game/thingmot.c,False,False,True
 game,route_actor_61c3e0_secondary_zero_or_four_by_health_candidate,0x5f0650,136,shared,src/shared/game/a_more5.c,False,False,True
@@ -9622,7 +9622,7 @@ game,mark_actor_6c_record_reaction_bit,0x695cc0,72,shared,src/shared/game/b_glue
 game,func_00695D10,0x695d10,236,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,play_actor_6c_motions_12_13,0x695e00,236,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,play_actor_6c_motion_e_with_floor_clamp,0x695ef0,228,shared,src/shared/game/b_actor_phases.c,False,False,True
-game,run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate,0x695fe0,504,original,,False,False,True
+game,run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate,0x695fe0,504,shared,src/shared/game/enemy6c.c,False,False,True
 game,play_actor_6c_motion_15_and_return,0x6961e0,144,shared,src/shared/game/b_small4.c,False,False,True
 game,func_00696270,0x696270,476,version,src/SLPM_654.28/game/b_run9_small2.c,False,False,True
 game,func_00696450,0x696450,452,version,src/SLPM_654.28/game/b_run9_small2.c,False,False,True
@@ -9644,7 +9644,7 @@ game,func_00697430,0x697430,172,shared,src/shared/game/b_glued_dispatchers3.c,Fa
 game,choose_actor_6c_primary_one_secondary_e,0x6974e0,68,shared,src/shared/game/b_actor_state_selectors.c,False,False,True
 game,choose_actor_6c_path_action,0x697530,192,shared,src/shared/game/enemy6c.c,False,False,True
 game,save_actor_6c_state_and_dispatch_variant_contact_action_candidate,0x6975f0,84,shared,src/shared/game/thingmot.c,False,False,True
-game,select_actor_6c_contact_action_from_route_and_response_policy_candidate,0x697650,376,original,,False,False,True
+game,select_actor_6c_contact_action_from_route_and_response_policy_candidate,0x697650,376,shared,src/shared/game/enemy6c.c,False,False,True
 game,select_actor_6c_variant_contact_action_after_peer_policy_gate_candidate,0x6977d0,340,version,src/SLPM_654.28/game/b_run12_batch2.c,False,False,True
 game,save_actor_6c_state_and_initialize_requested_action_candidate,0x697930,112,shared,src/shared/game/thingmot.c,False,False,True
 game,variant_e_transition_field_reads,0x6979a0,40,version,src/SLPM_654.28/game/b_run12_batch2.c,False,False,True
@@ -9705,7 +9705,7 @@ game,func_0069D250,0x69d250,368,version,src/SLPM_654.28/game/b_run13_batch4.c,Fa
 game,advance_actor_6cf0c0_random_direction,0x69d3c0,300,shared,src/shared/game/b_run7_batch3.c,False,False,True
 game,advance_actor_6cf0c0_descriptor_zero,0x69d4f0,148,version,src/SLPM_654.28/game/b_small4.c,False,False,True
 game,advance_actor_6cf0c0_target_locomotion_and_limited_yaw_candidate,0x69d590,300,version,src/SLPM_654.28/game/b_small4.c,False,False,True
-game,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,0x69d6c0,268,version,src/SLPM_654.28/game/b_small4.c,False,False,True
+game,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,0x69d6c0,268,shared,src/shared/game/enemyturn.c,False,False,True
 game,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,0x69d7d0,536,shared,src/shared/game/enemyresponse.c,False,False,True
 game,advance_actor_6d_surface_transition_motion_and_restore_substate_candidate,0x69d9f0,784,shared,src/shared/game/enemyresponse.c,False,False,True
 game,interpolate_actor_6d_to_cached_pose,0x69dd00,380,shared,src/shared/game/b_run7_batch5.c,False,False,True

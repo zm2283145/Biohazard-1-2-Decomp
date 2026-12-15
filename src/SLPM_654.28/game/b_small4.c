@@ -78,28 +78,3 @@ s32 func_006C45B0(Thing *t) {
     }
     return 0;
 }
-
-/* Turns the actor toward its peer at a fixed speed until the bearing is nearly ahead or its timer ends. */
-void turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate(Thing *t) {
-    t->unkC82 = 1;
-    switch (t->act[2]) {
-    case 0:
-        t->act[2]++;
-        if (t->unkBD8 < 0) {
-            select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 7, 0.0f);
-        } else {
-            select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 8, 0.0f);
-        }
-        t->unk9A = D_0023BF7C * 0xCC;
-        activate_actor_animation_track_banks(t);
-        break;
-    case 1:
-        if (--t->unkE < 0 || (t->unkBD8 < 0x800 && t->unkBD8 > -0x800)) {
-            choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(t);
-        } else {
-            t->rot[1] += S16_ClampAbs(t->unkBD8, t->unk9A);
-        }
-        tick_actor_animation_tracks_candidate(t, 1.0f);
-        break;
-    }
-}

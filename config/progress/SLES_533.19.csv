@@ -2533,7 +2533,7 @@ address,size,name,source
 0x6974e0,240,select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate,src/SLPM_656.92/game/c_f2_skip6.c
 0x6975d0,720,,
 0x6978a0,464,,
-0x697a70,384,,
+0x697a70,376,select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate,src/shared/game/enemyturn.c
 0x697bf0,384,,
 0x697d70,116,route_actor_61c3e0_health_or_motion_completion_candidate,src/SLPM_656.92/game/c_i_thingmot.c
 0x697df0,76,transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950,src/SLPM_656.92/game/own1.c
@@ -4474,11 +4474,11 @@ address,size,name,source
 0x744840,320,,
 0x744980,240,,
 0x744a70,228,play_actor_6c_motion_e_with_floor_clamp,src/shared/game/b_actor_phases.c
-0x744b60,544,,
+0x744b60,532,func_006A8750,src/shared/game/enemy6c.c
 0x744d80,124,func_006A8960,src/SLPM_656.92/game/f_small3.c
 0x744e00,72,func_006A89E0,src/SLPM_656.92/game/f_small1.c
 0x744e50,144,play_actor_6c_motion_15_and_return,src/shared/game/b_small4.c
-0x744ee0,512,,
+0x744ee0,504,func_006A8AC0,src/SLPM_656.92/game/f_chase1.c
 0x7450e0,472,func_006A8CB0,src/SLPM_656.92/game/f_chase1.c
 0x7452c0,428,func_00696620,src/shared/game/enemy6c.c
 0x745470,800,,
@@ -4498,7 +4498,7 @@ address,size,name,source
 0x746230,68,choose_actor_6c_primary_one_secondary_e,src/shared/game/b_actor_state_selectors.c
 0x746280,192,choose_actor_6c_path_action,src/shared/game/enemy6c.c
 0x746340,96,,
-0x7463a0,352,,
+0x7463a0,352,func_006A9F50,src/shared/game/enemy6c.c
 0x746500,320,,
 0x746640,112,save_actor_6c_state_and_initialize_requested_action_candidate,src/shared/game/thingmot.c
 0x7466b0,48,,
@@ -4532,7 +4532,7 @@ address,size,name,source
 0x7499d0,304,advance_actor_6cf0c0_random_direction,src/shared/game/b_run7_batch3.c
 0x749b00,160,,
 0x749ba0,416,func_006AD730,src/SLPM_656.92/game/f_chase1.c
-0x749d40,272,,
+0x749d40,272,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,src/shared/game/enemyturn.c
 0x749e50,544,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,src/shared/game/enemyresponse.c
 0x74a070,640,func_006ADC00,src/shared/game/enemyresponse.c
 0x74a2f0,380,interpolate_actor_6d_to_cached_pose,src/shared/game/b_run7_batch5.c

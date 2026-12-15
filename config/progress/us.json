@@ -1,5 +1,5 @@
 {
-  "inputs": "8132b71271b9705d15a7a7417273427c8feb12e516e8c93b30aee4391916183d",
+  "inputs": "07fdba27e849919e1bd530cfae08ee4ee3c8169b64ab7c46fada16384100bc28",
   "tools": {
     "us_gameplay.py": "b6a0efe98d994f1966c6a8cbfb48de0b07e15b2684902830804a2b9010387c99",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "f134871b03f6d45c7686ca70a6f0b1850b0cada06a7cd76e9dfeb01540e72c72",
-    "objects": "4015f8d08edca81ae3a00677120bfa6b709d4c21d9a117b7a15f7effda8c531c",
-    "report": "a919fb0cc433c45feea717be828d55d6f3f82035cf4d2c5c78fc22e8a1543425",
+    "audit": "044035abeb87561fc02d630674cb2ef1432a6634078e98233673e53f372f4e87",
+    "objects": "1d9a17e87292697cdb69182270d5cdcba66ffd0adbd0ccdfbf065927bba1b46d",
+    "report": "0cad5f23a8610805f5fd0900ae4a1086f38c313fb3f4baccfebd7f5c0aab7fd7",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -364,6 +364,11 @@
         "size": 92
       },
       {
+        "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
+        "address": 7605392,
+        "size": 24
+      },
+      {
         "name": "advance_actor_6d_surface_transition_motion_and_restore_substate_candidate",
         "address": 7605536,
         "size": 28
@@ -384,9 +389,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "ae4322357cfa22bfefa4e9f8da9d42b39069a0fa05def6bac28250b207a98135",
-    "objects": "00d8e674e90e26ab41eee1c0c35066394d4da40b6e9b539816c0a12195239a9f",
-    "report": "0e31beaf43d1188b740ec47d7df9fa2a6a175f45e820d94097cf00cdf7fbf295",
+    "audit": "e598a35f8ed38b55de7c61fd8f1ae2e234ccdca42ead00fad720f8f1edae55fd",
+    "objects": "0c969a531236338502071cd52d4ced837016b3dbda5edc7945cd1a4fb4e81b7a",
+    "report": "23764a224bc484c80ee2515fe74b315fe0d374e6a0b22d61495d7807803c1629",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -739,6 +744,11 @@
         "size": 92
       },
       {
+        "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
+        "address": 7606160,
+        "size": 24
+      },
+      {
         "name": "advance_actor_6d_surface_transition_motion_and_restore_substate_candidate",
         "address": 7606304,
         "size": 28
@@ -759,9 +769,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "4b4c35258af0279b45d5ffaf27ed378ff32e2cf9afd4ed5769736bec38c56151",
-    "objects": "757cfab4b126230f0682c504c5118a520d92bf12beeffaf686c12ae07c81f0e3",
-    "report": "759e02dbb50e517706a0f9c8a44347f050a34cfbb148946942fca858aafac701",
+    "audit": "de83f19e7cc12f3ccd021f626956cc365ab398a535330d03f3801331d676f721",
+    "objects": "8eb3956292e81a4a003978ba794974d1c9e4604922eea7acdc8073c6838855b3",
+    "report": "6a553f1a1bccdf773669f532893ddba3676682e86f6011bb6c576838984429be",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -1002,6 +1012,11 @@
         "name": "update_saved_target_band",
         "address": 8007504,
         "size": 88
+      },
+      {
+        "name": "func_006A8750",
+        "address": 8008320,
+        "size": 24
       },
       {
         "name": "func_006ADC00",

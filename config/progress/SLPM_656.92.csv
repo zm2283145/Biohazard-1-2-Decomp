@@ -7992,7 +7992,7 @@ game,hide_actor_with_flags,0x5fc020,32,version,src/SLPM_656.92/game/m_more4.c,Tr
 game,select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate,0x5fc040,240,version,src/SLPM_656.92/game/c_f2_skip6.c,True,False,True
 game,func_005FC130,0x5fc130,720,original,,False,False,True
 game,func_005FC400,0x5fc400,464,original,,False,False,True
-game,select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate,0x5fc5d0,376,original,,False,False,True
+game,select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate,0x5fc5d0,376,shared,src/shared/game/enemyturn.c,False,False,True
 game,choose_actor_61c3e0_descriptor_action_with_near_bearing_interposition_candidate,0x5fc750,384,skipped,src/shared/game/thingmot.c,True,False,True
 game,route_actor_61c3e0_health_or_motion_completion_candidate,0x5fc8d0,116,version,src/SLPM_656.92/game/c_i_thingmot.c,True,False,True
 game,transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950,0x5fc950,76,version,src/SLPM_656.92/game/own1.c,False,False,True
@@ -9969,7 +9969,7 @@ game,mark_actor_6c_record_reaction_bit,0x6a8430,72,shared,src/shared/game/b_glue
 game,func_00695D10,0x6a8480,236,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,play_actor_6c_motions_12_13,0x6a8570,236,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,play_actor_6c_motion_e_with_floor_clamp,0x6a8660,228,shared,src/shared/game/b_actor_phases.c,False,False,True
-game,func_006A8750,0x6a8750,524,original,,False,False,True
+game,func_006A8750,0x6a8750,524,shared,src/shared/game/enemy6c.c,False,False,True
 game,func_006A8960,0x6a8960,124,version,src/SLPM_656.92/game/f_small3.c,False,False,True
 game,func_006A89E0,0x6a89e0,72,version,src/SLPM_656.92/game/f_small1.c,False,False,True
 game,play_actor_6c_motion_15_and_return,0x6a8a30,144,shared,src/shared/game/b_small4.c,False,False,True
@@ -9993,7 +9993,7 @@ game,func_00697430,0x6a9d30,172,shared,src/shared/game/b_glued_dispatchers3.c,Fa
 game,choose_actor_6c_primary_one_secondary_e,0x6a9de0,68,shared,src/shared/game/b_actor_state_selectors.c,False,False,True
 game,choose_actor_6c_path_action,0x6a9e30,192,shared,src/shared/game/enemy6c.c,False,False,True
 game,save_actor_6c_state_and_dispatch_variant_contact_action_candidate,0x6a9ef0,84,shared,src/shared/game/thingmot.c,False,False,True
-game,func_006A9F50,0x6a9f50,352,original,,False,False,True
+game,func_006A9F50,0x6a9f50,352,shared,src/shared/game/enemy6c.c,False,False,True
 game,func_006AA0B0,0x6aa0b0,312,original,,False,False,True
 game,save_actor_6c_state_and_initialize_requested_action_candidate,0x6aa1f0,112,shared,src/shared/game/thingmot.c,False,False,True
 game,variant_e_transition_field_reads,0x6aa260,40,version,src/SLPM_656.92/game/c_l_a_more14.c,False,False,True
@@ -10027,7 +10027,7 @@ game,func_006AD350,0x6ad350,524,version,src/SLPM_656.92/game/f_chase1.c,False,Fa
 game,advance_actor_6cf0c0_random_direction,0x6ad560,300,shared,src/shared/game/b_run7_batch3.c,False,False,True
 game,f2_func_006AD690,0x6ad690,148,version,src/SLPM_656.92/game/c_clone_b_small4.c,False,False,True
 game,func_006AD730,0x6ad730,412,version,src/SLPM_656.92/game/f_chase1.c,False,False,True
-game,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,0x6ad8d0,268,original,,False,False,True
+game,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,0x6ad8d0,268,shared,src/shared/game/enemyturn.c,False,False,True
 game,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,0x6ad9e0,536,shared,src/shared/game/enemyresponse.c,False,False,True
 game,func_006ADC00,0x6adc00,640,shared,src/shared/game/enemyresponse.c,False,False,True
 game,interpolate_actor_6d_to_cached_pose,0x6ade80,380,shared,src/shared/game/b_run7_batch5.c,False,False,True
