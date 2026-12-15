@@ -47,8 +47,6 @@ void advance_class64_script_phase(Thing *t);
 s32 Char_IsOutOfGame(DrawObjFull *o, s32 a);
 f32 Thing_MeasurePlayerDistance(s32 who, s8 p);
 s32 test_actor_category_two_substate_forty_one_candidate(DrawObjFull *o);
-s32 test_actor_room_owner_authority_when_session_submode_requires_it_candidate(Thing *t);
-f32 Thing_GetPlayerDistance(Thing *t, s8 p);
 void idle_until_global_4b9c04_bit_one_then_advance_room_route_phase_candidate(Thing *t);
 void approach_fixed_exit_then_deactivate(Thing *t);
 void place_room_two_actor_then_approach_wait_point_or_skip_on_global400_candidate(Thing *t);
@@ -158,25 +156,6 @@ u8 func_0068E0F0(s32 who) {
         }
     }
     return best;
-}
-
-/* Returns 0xFF when the room owner test fails, otherwise the 1-based index of the first player in the game, passing the
-   substate test, whose distance to the actor is under limit (0: none). */
-s32 func_0068E5C0(Thing *t, f32 limit) {
-    s16 i;
-    DrawObjFull *o;
-
-    if (!(test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t) & 0xFF)) {
-        return 0xFF;
-    }
-    for (i = 0; i < 4; i++) {
-        o = &D_00476DD0[i];
-        if (Char_IsOutOfGame(o, 0) == 0 && !(FIELD(o, u32, 0xBA0) & 8) && test_actor_category_two_substate_forty_one_candidate(o) == 0 &&
-            Thing_GetPlayerDistance(t, (s8)i) < limit) {
-            return (i + 1) & 0xFF;
-        }
-    }
-    return 0;
 }
 
 /* Runs the room 1 or room 2 script routine selected by the actor's id (0x1E2) and phase (0x1150). */
