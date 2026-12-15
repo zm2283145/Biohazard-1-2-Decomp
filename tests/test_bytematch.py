@@ -67,6 +67,23 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             baseline(spec)
 
+    def test_us_gameplay_donors(self):
+        def eligible(name, source="src/shared/game/a_more5.c", status="shared", draft="False"):
+            row = dict(name=name, source=source, status=status, draft=draft, address=0x2000)
+            return us_gameplay.gameplay_source(row, 0, 0)
+
+        self.assertTrue(eligible("tick_actor_60bd20_primary_three"))
+        self.assertTrue(eligible("script_op_set_zone_value"))
+        self.assertTrue(eligible("func_00654B50", "src/SLPM_656.92/game/f_chase1.c", "version"))
+        self.assertFalse(eligible("tick_actor_60bd20a_primary_three"))
+        self.assertFalse(eligible("script_op_set_zone_value", "src/shared/game/netscript.c"))
+        self.assertFalse(eligible("script_op_set_session_flag"))
+        self.assertFalse(eligible("script_op_message"))
+        self.assertFalse(eligible("tick_actor_6c_step", "src/shared/main/other.c"))
+        self.assertFalse(eligible("tick_actor_6c_step", "src/shared/game/b_ui.c"))
+        self.assertFalse(eligible("tick_actor_6c_step", status="skipped"))
+        self.assertFalse(eligible("tick_actor_6c_step", draft="True"))
+
     def test_us_external_symbols_require_independent_evidence(self):
         first, second = (us_gameplay.Function(n, "", Path(), b"", [], b"", set()) for n in ("a", "b"))
         call = (0x1000, first, {"b": 0x2000})

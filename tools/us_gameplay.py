@@ -37,8 +37,46 @@ GAMEPLAY = re.compile(
     r"b_glued_\w+|b_phase_\w+|b_run6_(?:chase\w*|actor_ticks|motion_\w+|turn_routes|idle|recovery|"
     r"patrols|hidden_dispatch|variant_hold|reactions|home|routes)|b_run8_batch1|b_run9_(?:glued|small[234])|"
     r"b_run10_batch[345]|b_run11_batch[245678]|b_run12_batch2|b_run13_(?:shared|batch[1-4])|"
-    r"b_run14_(?:actors|switches)|b_run15_actors|f_easy4|f3_enemy_ai|(?:c_\w+_)?enemyupd"
+    r"b_run14_(?:actors|switches)|b_run15_actors|f3_enemy_ai|(?:c_\w+_)?enemyupd|"
+    # Enemy behavior, actor state changes and scenario zone commands.
+    r"b_actor_(?:6d75d0_states|flip_ticks|ops[23]?|phases|requests|ticks)|"
+    r"b_run6_(?:actor_flag|align|category_six|destination_turns|rate_decay|rearm|script_floats|type33)|"
+    r"b_thing_motion_(?:ends|phases)|b_script(?:ops|_ops3|_conditions)|b_zone_(?:conditions|ops[23]?)|"
+    r"e_mid(?:[2567]|10|_f1[b-fij]?)|f_actions[13456]|f_chase[1-5]|f_easy[1-6]|"
+    r"b_f2_(?:phase_dispatchers|ops2|records)|h_f2_npc_(?:703|713d?)|i_run10_batch3|"
+    r"f_skip_(?:actors|more13|more16|npcs)|c_(?:clone_|g_)?b_(?:actor_\w+|phase_\w+|thing_motion_\w+)"
 )
+
+# Match named actor families even when an individual action shares a source
+# file with other systems. Keep the boundary at a complete family token.
+GAME_SYMBOL = re.compile(
+    r"(?:^|_)(?:actor_(?:5fa|6055e0|60bd20|60f710|61c3e0|6c|6ce|6cf0c0|6d|6d6de0|6d75d0|"
+    r"6ed9c0|6edec0|6f18a0)|variant_[ef])(?:_|$)|^(?:Npc|Item|RoomObj|Room|script_op|Scr)_"
+)
+EXCLUDED_SYMBOL = re.compile(
+    r"(?:^|_)(?:session|menu|online|net|ui|keyboard|mouse|network|stick|buttons?|message|"
+    r"packet|serialize|screen|icon|map|render|display|controller|pad)(?:_|$)", re.I
+)
+
+
+def gameplay_source(row, item_start, item_end):
+    """Choose eligible Japanese donors. The US link still has to prove each match."""
+    path = Path(row["source"])
+    source = path.stem
+    name = row["name"]
+    if row["status"] not in ("shared", "version") or row["draft"] != "False":
+        return False
+    if path.parent.name != "game" or path.suffix != ".c" or "draft" in row["source"]:
+        return False
+    if re.search(r"netscript|b_run14_zones", source) or EXCLUDED_SYMBOL.search(source):
+        return False
+    if EXCLUDED_SYMBOL.search(name):
+        return False
+    if name in ("ready_held_item_use", "func_0065C9F0"):  # controller input and an animation sound cue
+        return False
+    if GAMEPLAY.fullmatch(source) or GAME_SYMBOL.search(name):
+        return True
+    return 0 < item_start <= row["address"] <= item_end
 
 
 @dataclass
@@ -65,11 +103,7 @@ def compile_gameplay(game, manifest):
     item_end = positions.get("Item_TypeOfId", 0)
     files = defaultdict(set)
     for row in rows:
-        if (row["status"] in ("shared", "version") and row["draft"] == "False"
-                and "draft" not in row["source"]
-                and not re.search(r"(?:^|_)(?:session|menu|online|net|ui|keyboard|mouse)(?:_|$)", row["name"], re.I)
-                and (GAMEPLAY.fullmatch(Path(row["source"]).stem)
-                     or item_start and item_start <= row["address"] <= item_end)):
+        if gameplay_source(row, item_start, item_end):
             files[row["source"]].add(row["name"])
 
     compilers = ROOT / "tools/compilers"
