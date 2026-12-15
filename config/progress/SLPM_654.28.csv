@@ -9706,7 +9706,7 @@ game,advance_actor_6cf0c0_random_direction,0x69d3c0,300,shared,src/shared/game/b
 game,advance_actor_6cf0c0_descriptor_zero,0x69d4f0,148,version,src/SLPM_654.28/game/b_small4.c,False,False,True
 game,advance_actor_6cf0c0_target_locomotion_and_limited_yaw_candidate,0x69d590,300,version,src/SLPM_654.28/game/b_small4.c,False,False,True
 game,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,0x69d6c0,268,version,src/SLPM_654.28/game/b_small4.c,False,False,True
-game,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,0x69d7d0,536,original,,False,False,True
+game,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,0x69d7d0,536,shared,src/shared/game/enemyresponse.c,False,False,True
 game,advance_actor_6d_surface_transition_motion_and_restore_substate_candidate,0x69d9f0,784,original,,False,False,True
 game,interpolate_actor_6d_to_cached_pose,0x69dd00,380,shared,src/shared/game/b_run7_batch5.c,False,False,True
 game,dispatch_actor_6d_primary_two,0x69de80,32,shared,src/shared/game/b_phase_dispatchers.c,False,False,True
@@ -9716,8 +9716,8 @@ game,advance_actor_6d_descriptor_eleven,0x69e1b0,308,shared,src/shared/game/b_ru
 game,advance_actor_6d_descriptor_twelve,0x69e2f0,228,shared,src/shared/game/b_actor_phases.c,False,False,True
 game,dispatch_actor_6d_primary_three,0x69e3e0,72,version,src/SLPM_654.28/game/b_glued_dispatchers3.c,False,False,True
 game,func_0069E430,0x69e430,292,version,src/SLPM_654.28/game/b_glued_bodies4.c,False,False,True
-game,func_0069E560,0x69e560,780,original,,False,False,True
-game,func_0069E870,0x69e870,476,original,,False,False,True
+game,func_0069E560,0x69e560,780,shared,src/shared/game/enemyresponse.c,False,False,True
+game,func_0069E870,0x69e870,476,shared,src/shared/game/enemyresponse.c,False,False,True
 game,dispatch_actor_6d_primary_four_and_descriptor_fifteen_response_candidate,0x69ea50,48,version,src/SLPM_654.28/game/b_phase_bodies.c,False,False,True
 game,func_0069EA80,0x69ea80,192,version,src/SLPM_654.28/game/b_phase_bodies.c,False,False,True
 game,advance_actor_6d_descriptor_seventeen,0x69eb40,240,version,src/SLPM_654.28/game/b_actor_phases.c,False,False,True

@@ -3341,7 +3341,8 @@ address,size,name,source
 0x6c8f20,16,,
 0x6c8f30,400,,
 0x6c90c0,192,,
-0x6c9180,240,,
+0x6c9180,32,,
+0x6c91a0,196,func_00668200,src/shared/game/enemyroute.c
 0x6c9270,120,turn_to_probe_heading,src/shared/game/b_thing_motion_ends.c
 0x6c92f0,112,advance_motion_57_to_58,src/shared/game/b_thing_motion_ends.c
 0x6c9360,220,func_006775C0,src/SLPM_656.92/game/f_chase2.c
@@ -4052,7 +4053,7 @@ address,size,name,source
 0x6ffcf0,160,,
 0x6ffd90,416,func_006AD730,src/SLPM_656.92/game/f_chase1.c
 0x6fff30,272,,
-0x700040,544,,
+0x700040,544,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,src/shared/game/enemyresponse.c
 0x700260,640,,
 0x7004e0,380,interpolate_actor_6d_to_cached_pose,src/shared/game/b_run7_batch5.c
 0x700660,352,,
@@ -4061,8 +4062,8 @@ address,size,name,source
 0x700ad0,232,advance_actor_6d_descriptor_twelve,src/shared/game/b_actor_phases.c
 0x700bc0,96,,
 0x700c20,292,func_006AE5C0,src/SLPM_656.92/game/f_chase1.c
-0x700d50,800,,
-0x701070,496,,
+0x700d50,796,func_0069E560,src/shared/game/enemyresponse.c
+0x701070,484,func_0069E870,src/shared/game/enemyresponse.c
 0x701260,64,,
 0x7012a0,192,func_006AEC20,src/SLPM_656.92/game/c_g_b_phase_bodies.c
 0x701360,208,,

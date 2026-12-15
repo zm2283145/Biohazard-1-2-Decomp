@@ -67,6 +67,28 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             baseline(spec)
 
+    def test_us_drop_constants(self):
+        values = dict(D_00239E58=3.5, D_00239D7C=2.0, D_00239E14=0.5)
+        block = struct.pack("<f4xf4xf4x", *values.values())
+
+        def check(data):
+            def unique(pattern):
+                pos = data.find(pattern)
+                return 0x1000 + pos if pos >= 0 and data.rfind(pattern) == pos else None
+
+            def literal(name, n):
+                return struct.pack("<f", values[name])[:n] if name in values else b""
+
+            return dict(us_gameplay.drop_constants(literal, unique))
+
+        # A second copy of the last float is allowed outside the group.
+        self.assertEqual(check(block + block[-8:]), {
+            "D_00239E58": 0x1000, "D_00239D7C": 0x1008, "enemy6d_min_drop": 0x1010})
+        for data in (block * 2, block[:-1], b"x" + block, block[:4] + b"x" + block[5:]):
+            self.assertEqual(check(data), {})
+        del values["D_00239E14"]
+        self.assertEqual(check(block), {})
+
     def test_us_gameplay_donors(self):
         def eligible(name, source="src/shared/game/a_more5.c", status="shared", draft="False"):
             row = dict(name=name, source=source, status=status, draft=draft, address=0x2000)

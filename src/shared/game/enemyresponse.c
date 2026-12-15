@@ -1,6 +1,7 @@
-/* GAME.BIN: the 6EDEC0 actor update and the 6D actor's landing response. */
+/* GAME.BIN: the 6EDEC0 actor update and the 6D actor's falls and landings. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 
 #ifdef VERSION_F2
@@ -62,10 +63,92 @@ void tick_actor_6edec0_snapshot_response_primary_dispatch_and_joint_slots_candid
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->unkC36);
 }
 
+/* The 6D actor's fall and the surface it is dropping to. */
+typedef struct {
+    u8 pad0[0xC];
+    s16 turnTimer;
+    u8 padE[0xA8 - 0xE];
+    f32 velocity[3];
+    u8 padB4[0xD0 - 0xB4];
+    f32 gravity;
+    u8 padD4[VER(0xC40, 0xC5C) - 0xD4];
+    f32 dropHeight;
+    u8 padC44[VER(0xD00, 0xD18) - VER(0xC44, 0xC60)];
+    f32 refVec[3];
+    u8 padD0C[0xC];
+    f32 alignQuat[4];
+    u8 padD28[4];
+    f32 surfaceOfs;
+} FallView;
+
+extern f32 D_00239D7C;
+extern f32 D_00239E14;
+extern f32 D_00239E58;
+
+void func_003405D0(f32 *out, const f32 *v, f32 scale);
+void func_003404F0(f32 *out, const f32 *a, const f32 *b);
+void flvecNormalize(f32 *v);
+void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s8 mode);
+void activate_actor_animation_track_banks(Thing *t);
+void derive_actor_6d_ballistic_timer(Thing *t, f32 height, f32 speed);
+void reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate(Thing *t, f32 *v);
+void save_actor_6d_state_and_initialize_requested_action_candidate(Thing *t, s32 act, s32 step);
+
+/* Play motions 4 through 6 as the actor drops, turns and lands. */
+void advance_actor_6d_descriptor_four_fall_to_lower_height_candidate(Thing *t) {
+    FallView *v = (FallView *)t;
+    f32 height;
+
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 4, 0.0f);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+            t->unkBA5 = 1;
+            height = t->pos[1] - (166.0f + v->surfaceOfs);
+            v->dropHeight = height;
+            if (height == 0.0f) {
+                v->dropHeight = D_00239E14;
+            }
+            derive_actor_6d_ballistic_timer(t, v->dropHeight, -10.0f);
+            t->unkE *= D_0023BF7C;
+            select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 5, 0.0f);
+        }
+        break;
+    case 2:
+        t->unkBA5 = 1;
+        v->velocity[1] -= v->gravity;
+        t->pos[1] += v->velocity[1];
+        if (tick_actor_animation_tracks_candidate(t, 20.0f / t->unkE) > 0 ||
+            t->pos[1] < 166.0f + v->surfaceOfs) {
+            t->act[2]++;
+            t->unkBA5 = 0;
+            t->unkBA3 = 0;
+            reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate(t, v->refVec);
+            t->pos[1] = v->surfaceOfs;
+            select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 6, 0.0f);
+            t->unkC36 = 7;
+        }
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            if (t->hp > 0) {
+                choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(t);
+            } else {
+                save_actor_6d_state_and_initialize_requested_action_candidate(t, 4, 5);
+            }
+        }
+        break;
+    }
+}
+
 /* Motion 10 keeps playing during the fall. Settle on the floor when it finishes. */
 void advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate(Thing *t) {
+    FallView *v = (FallView *)t;
     f32 floor = t->unk170;
-    f32 velocity;
 
     if (!t->target) {
         return;
@@ -80,8 +163,8 @@ void advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate(Thi
         attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x51, 1);
         break;
     case 2:
-        velocity = (FIELD(t, f32, 0xAC) -= t->unkD0);
-        t->pos[1] += velocity;
+        v->velocity[1] -= v->gravity;
+        t->pos[1] += v->velocity[1];
         if (t->pos[1] < floor) {
             t->act[2] = 1;
         }
@@ -100,10 +183,119 @@ void advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate(Thi
             }
             if (t->act[2] == 1 && t->pos[1] > floor + 50.0f) {
                 t->act[2]++;
-                FIELD(t, f32, 0xAC) = 0.0f;
-                t->unkD0 = D_0023BF7C;
+                v->velocity[1] = 0.0f;
+                v->gravity = D_0023BF7C;
             }
         }
+        break;
+    }
+}
+
+static inline void prepare_drop(Thing *t) {
+    FallView *v = (FallView *)t;
+    f32 height;
+
+    t->act[2]++;
+    t->unkBA5 = 1;
+    height = t->pos[1] - (D_00239E58 + v->surfaceOfs);
+    v->dropHeight = height;
+    if (height == 0.0f) {
+        v->dropHeight = D_00239E14;
+    }
+    t->unkBA3 = 0;
+    reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate(t, v->refVec);
+}
+
+/* The two drops start differently, but both run the falling motion until the timer expires. */
+static inline void tick_drop(Thing *t, s32 landingMotion) {
+    FallView *v = (FallView *)t;
+
+    t->unkBA5 = 1;
+    v->velocity[1] -= v->gravity;
+    t->pos[1] += v->velocity[1];
+    if (--t->unkE < 0) {
+        t->act[2]++;
+        t->unkBA5 = 0;
+        t->pos[1] = v->surfaceOfs;
+        select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, landingMotion, 0.0f);
+    }
+    tick_actor_animation_tracks_candidate(t, 1.0f);
+}
+
+static inline void finish_drop(Thing *t) {
+    if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+        if (t->hp > 0) {
+            save_actor_6d_state_and_initialize_requested_action_candidate(t, 4, 1);
+        } else {
+            save_actor_6d_state_and_initialize_requested_action_candidate(t, 4, 2);
+        }
+    }
+}
+
+/* Turn away from the surface during motion 25, then keep the current vertical speed. */
+void func_0069E560(Thing *t) {
+    FallView *v = (FallView *)t;
+
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 25, 0.0f);
+        v->turnTimer = 20 / D_0023BF7C;
+        func_003405D0(v->velocity, v->refVec, 5.0f * D_0023BF7C);
+        v->velocity[1] = 0.0f;
+        v->gravity = D_0023BF7C;
+        break;
+    case 1:
+        v->velocity[1] -= v->gravity;
+        func_003404F0(t->pos, t->pos, v->velocity);
+        if (--v->turnTimer > 0) {
+            v->refVec[1] -= D_00239D7C;
+            flvecNormalize(v->refVec);
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(v->alignQuat, v->refVec, 1);
+        } else if (v->turnTimer == 0) {
+            v->velocity[0] = v->velocity[2] = 0.0f;
+            v->refVec[1] = -2.0f;
+            flvecNormalize(v->refVec);
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(v->alignQuat, v->refVec, 1);
+        }
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            prepare_drop(t);
+            derive_actor_6d_ballistic_timer(t, v->dropHeight, v->velocity[1]);
+            select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 26, 0.0f);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 2:
+        tick_drop(t, 27);
+        break;
+    case 3:
+        finish_drop(t);
+        break;
+    }
+}
+
+/* Motion 22 starts the same drop with a fixed downward speed. */
+void func_0069E870(Thing *t) {
+    FallView *v = (FallView *)t;
+
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 22, 0.0f);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            prepare_drop(t);
+            derive_actor_6d_ballistic_timer(t, v->dropHeight, -10.0f);
+            select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate(t, 23, 0.0f);
+            activate_actor_animation_track_banks(t);
+        }
+        break;
+    case 2:
+        tick_drop(t, 24);
+        break;
+    case 3:
+        finish_drop(t);
         break;
     }
 }

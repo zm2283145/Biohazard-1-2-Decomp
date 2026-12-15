@@ -3909,7 +3909,7 @@ address,size,name,source
 0x6cfb70,160,,
 0x6cfc10,300,advance_actor_6cf0c0_target_locomotion_and_limited_yaw_candidate,src/SLPM_654.28/game/b_small4.c
 0x6cfd40,272,turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate,src/SLPM_654.28/game/b_small4.c
-0x6cfe50,544,,
+0x6cfe50,544,advance_actor_6d_descriptor_four_fall_to_lower_height_candidate,src/shared/game/enemyresponse.c
 0x6d0070,784,,
 0x6d0380,380,interpolate_actor_6d_to_cached_pose,src/shared/game/b_run7_batch5.c
 0x6d0500,352,,
@@ -3917,8 +3917,8 @@ address,size,name,source
 0x6d0830,320,,
 0x6d0970,232,advance_actor_6d_descriptor_twelve,src/shared/game/b_actor_phases.c
 0x6d0a60,384,,
-0x6d0be0,800,,
-0x6d0f00,496,,
+0x6d0be0,796,func_0069E560,src/shared/game/enemyresponse.c
+0x6d0f00,484,func_0069E870,src/shared/game/enemyresponse.c
 0x6d10f0,48,,
 0x6d1120,192,func_0069EA80,src/SLPM_654.28/game/b_phase_bodies.c
 0x6d11e0,240,advance_actor_6d_descriptor_seventeen,src/SLPM_654.28/game/b_actor_phases.c

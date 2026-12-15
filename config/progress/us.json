@@ -1,7 +1,7 @@
 {
-  "inputs": "689d7b90836bc5b126901cb2e4d6f41dc1f0936b4a72a67de96a73a17588ec11",
+  "inputs": "52abe7b33c6f8dc7ebdaf4ca00080583e845940ea6f5c9cb3936a4d2f9434b11",
   "tools": {
-    "us_gameplay.py": "78ae571ad96cc5ca5d358a8c3251a18c0d972cd113a67f1e4ad43d88a4367960",
+    "us_gameplay.py": "82d4b7f68a0d689718ee8a75b3bba495ca1ae3e29abb4b1de552b3b1f934284c",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
     "region_progress.py": "ceeb0f270acee283486f5667d58371b73b0cd99fba409826a7c9dba526ea11ed"
   },
@@ -9,21 +9,21 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "da858e4cfddbe62c8bb5ebd0c0d18fa8152c2d54bf42213be4f8dce66512ff59",
-    "report": "ee40b1d71d7be2d2d6376d4c7839d60134fbfcbf929bc40c2a0a05f9e2183662"
+    "audit": "4e8404ba83105b03d9dc4123f3e5c4de006303a670a6c349d354c44dd70ee4f2",
+    "report": "4ed62b165e23fa138200b00fbcd45b87f74b9f4eba12523f144fe7ca750578e6"
   },
   "SLUS_207.65_v2.00": {
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "7e1296b07e445120463d11465f7ec57d4be2d0e36bb2ddc6100956ec922f3144",
-    "report": "7012eaf07ad103adcf586e6e9a5a70ae17e9a510fa7cace34daae19c329b4726"
+    "audit": "fbfafca75cbe6dc9b8e2325018c7f1fe56512aaa2bc2434efd8bc0b93664de5a",
+    "report": "292c4994c7400ff3a21e6a738bc7a34c603bfbc11fb1a2ae9664fd04b25f0039"
   },
   "SLUS_209.84": {
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "7c614547a6dd52984cc4ecd5f680fec58a4563faf046f406200d9130307b13a7",
-    "report": "abd5ae6c9c95ba9d375fb505417d2d08eee5558ff57324d63bf8ca3a5091f2ef"
+    "audit": "63775f88429b0aa3c65855fa2de33fbdc5d5b37af0d43a137bd4390fe0579db1",
+    "report": "3a6c143fbeb64fe767e3a17b360d82eeb0b93f10d6fdff23227ad1d507708348"
   }
 }

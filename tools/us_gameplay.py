@@ -115,6 +115,10 @@ def compile_gameplay(game, manifest):
         # compiler addresses through GP, including the enemy route motion IDs.
         if "-sdatathreshold" not in flags:
             flags += " -sdatathreshold 0"
+        # The US games keep a separate copy of 0.001f for the 6D enemy.
+        # The Japanese games share D_00239E14 with the height-drop action.
+        if source == "src/shared/game/enemyresponse.c":
+            flags += " -DD_00239E14=enemy6d_min_drop"
         exe = compilers / cc / "mwccps2.exe"
         obj = output / (source.replace("/", "_") + ".o")
         raw = obj.with_suffix(".raw.o")
@@ -250,6 +254,19 @@ def address_shape(text):
     return bytes(out)
 
 
+def drop_constants(literal, unique):
+    """Locate the 6D enemy's three floats together, including the US alignment padding."""
+    names = ("D_00239E58", "D_00239D7C", "D_00239E14")
+    values = [literal(name, 4) for name in names]
+    if not all(len(value) == 4 for value in values):
+        return
+    address = unique(b"".join(value + bytes(4) for value in values))
+    if address is not None and address % 8 == 0:
+        yield "D_00239E58", address
+        yield "D_00239D7C", address + 8
+        yield "enemy6d_min_drop", address + 16
+
+
 def retail_evidence(game, overlay, load, size, uses):
     """Find independent addresses for unlinked calls and tables. No donor bytes enter the link."""
     spec = build.VERSIONS[game]
@@ -308,6 +325,8 @@ def retail_evidence(game, overlay, load, size, uses):
         pos = data.find(pattern)
         if pos >= 0 and data.rfind(pattern) == pos:
             return load + 64 + size + pos
+
+    yield from drop_constants(literal, unique)
 
     # The route motion IDs and two adjacent enemy action tables move out of
     # the main executable's small-data area into the US gameplay overlay.
