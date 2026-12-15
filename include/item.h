@@ -11,7 +11,10 @@ typedef struct {
     s8 unk3;            /* 0x03 */
     u16 place;          /* 0x04 */
     u16 unk6;           /* 0x06: the item id */
-    f32 pos[3];         /* 0x08 */
+    union {
+        f32 pos[3];     /* 0x08 */
+        Vec3 posVec;
+    };
     u16 unk14;          /* 0x14 */
     u16 unk16;          /* 0x16 */
     s32 flags;          /* 0x18 */

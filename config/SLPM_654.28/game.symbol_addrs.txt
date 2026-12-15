@@ -2427,6 +2427,8 @@ enter_zero_health_terminal_actor_and_request_authority_sound_zero_second_variant
 update_secondary_actor = 0x0059B090; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 initialize_secondary_actor_5cb710_material_motion_defaults_and_room_restore_candidate = 0x0059B280; // type:func
+// src: BEHAVIOUR D_006D6F20[1]: updates target awareness, checks room departure, and runs D_006D6F40[act[1]]
+Leechman_RunAction1 = 0x0059B5A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 tick_idle_motion_zero_with_boundary_timer_and_target_refresh_candidate = 0x0059B810; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2436,14 +2438,24 @@ tick_idle_motion_one_then_choose_next = 0x0059B990; // type:func guess
 follow_heading_route_goal_with_limited_turn_and_timed_behavior_refresh_candidate = 0x0059BB50; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_idle_wait = 0x0059BCD0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-approach_target_route_goal_with_distance_timeout_and_late_frame_turn_candidate = 0x0059BDD0; // type:func
+// src: BEHAVIOUR D_006D6F40[5]: chases its target along route nodes in motion 2 or 3
+Leechman_ChaseTarget = 0x0059BDD0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 rotate_idle_motion_four = 0x0059BFA0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 tick_idle_motion_nine = 0x0059C050; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-pursue_selected_type3200_resource_through_route_goal_until_close_or_timeout_candidate = 0x0059C0D0; // type:func
+// src: BEHAVIOUR D_006D6F40[8]: runs along route nodes toward the nearest floor item until within 100 or timeout
+Leechman_ChaseItem = 0x0059C0D0; // type:func guess
+// src: BEHAVIOUR D_006D6F40[9]: turns toward the nearest floor item in motion 35 and holds motion 36 before step 10
+Leechman_ReachItem = 0x0059C3B0; // type:func guess
+// src: BEHAVIOUR D_006D6F40[11]: walks along route nodes to the nearest room point and enters step 12 within 10 units
+Leechman_WalkToPoint = 0x0059C620; // type:func guess
+// src: BEHAVIOUR D_006D6F40[13]: slides to standPos with doorAction 0x29 in scenario 0x1C room 0x20, then waits
+Leechman_UseDoorAction29 = 0x0059C970; // type:func guess
+// src: BEHAVIOUR D_006D6F40[14]: aligns facing a door in probe state 2 and alternates motions 12 and 13 against it
+Leechman_StrikeDoor = 0x0059CBC0; // type:func guess
+// src: BEHAVIOUR jtbl_006D6F80[0]: swings with motion 12 or 13 by targetAngle and sets timer0 when done
+Leechman_SwipeTarget = 0x0059D0A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_secondary_actor_reactions_and_tick_low_bit_selected_motion_seventeen_candidate = 0x0059D9A0; // type:func
 // src: BEHAVIOUR Leechman grab that plays motions 15 to 18 (descriptive name)
@@ -2470,6 +2482,8 @@ reverse_quarter_turn = 0x0059E3E0; // type:func guess
 tick_motion_twenty_two = 0x0059E4D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_secondary_actor_hidden_states_and_clear_root_delta_on_initial_hidden_phase_candidate = 0x0059E560; // type:func
+// src: BEHAVIOUR jtbl_006D6FB0[1]: waits hidden above EnemySet.place, then enters with motion 5 and idles
+Leechman_EnterAtPlace = 0x0059E5E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 wait_hidden_for_room_authority_slot = 0x0059E860; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -2486,6 +2500,8 @@ choose_secondary_actor_attack_approach_or_wait_policy_from_current_target_candid
 save_actor_primary_state_replace_it_and_initialize_new_state_timer = 0x0059F150; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 randomize_actor_6d_phase_b_for_state_one_two_candidate_0059F1A0 = 0x0059F1A0; // type:func
+// src: BEHAVIOUR applies hit damage to a leechman, releases or flinches during grabs, and starts action 3
+Leechman_TakeHit = 0x0059F390; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 switch_secondary_actor_motion_with_blend_policy_or_tick_existing_motion_candidate = 0x0059F6D0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -6814,7 +6830,6 @@ func_005E30B0 = 0x005E30B0; // type:func
 func_005D5C20 = 0x005D5C20; // type:func
 func_005B39C0 = 0x005B39C0; // type:func
 func_005B3A80 = 0x005B3A80; // type:func
-func_0059D0A0 = 0x0059D0A0; // type:func
 func_00575180 = 0x00575180; // type:func
 func_005802C0 = 0x005802C0; // type:func
 // bodies glued behind the jump-table dispatchers before them (the table's entry 0)

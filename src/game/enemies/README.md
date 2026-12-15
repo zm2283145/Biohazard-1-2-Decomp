@@ -23,7 +23,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [giant_bee/](giant_bee) | Giant bee (type 6) | 94 |
 | [giant_moth/](giant_moth) | Giant moth (type 9) | 30 |
 | [giant_spider/](giant_spider) | Giant spider (type 7) | 78 |
-| [leechman/](leechman) | Leechman (type 27) | 53 |
+| [leechman/](leechman) | Leechman (type 27) | 63 |
 | [licker/](licker) | Licker (type 0) | 110 |
 | [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 17 |
 | [placement/](placement) | Placing the room's enemies, and running them every frame | 17 |

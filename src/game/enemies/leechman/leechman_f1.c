@@ -9,6 +9,7 @@
 #include "thing.h"
 #include "enemy.h"
 #include "game.h"
+#include "leechman.h"
 #include "object.h"
 #include "options.h"
 #include "vu0.h"
@@ -27,22 +28,13 @@ typedef struct {
     s8 unkCFC;               /* 0xCFC */
     u8 padCFD[0xD2C - 0xCFD];
     s16 wait;                /* 0xD2C: frames before it leaves its room */
-    u8 padD2E[0xD32 - 0xD2E];
+    s16 chaseTime;           /* 0xD2E: frames spent waiting or chasing in this room */
+    u8 padD30[0xD32 - 0xD30];
     s8 unkD32;               /* 0xD32: the player it remembers (-1: none) */
     u8 unkD33;               /* 0xD33 */
 } Leechman;
 
-typedef struct {
-    f32 speed;
-    u8 pad4[8];
-} SpeedRow;
-
-typedef struct {
-    s16 frames[3];
-} ReenterDelays;
-
 extern f32 D_00239E18; /* 2 pi */
-extern ReenterDelays D_0023A8A8; /* the waits, picked by what the point check returns */
 extern void *D_0023B00C[];
 extern void *D_0023B010[];
 extern Vec4f *D_0023B014[];
@@ -53,19 +45,12 @@ extern void (*D_006D6F20[])(Thing *t); /* its actions */
 extern u8 D_006D6FC8[];
 extern Vec3 D_006D7030;
 extern f32 D_006E6D10[];
-extern SpeedRow D_006F4DC0[];
 extern s8 D_006FC010[]; /* per room: how many points it has for a leechman to come out at */
 extern u8 D_006FC02B[];
 extern s32 D_006FC0AC[];
-extern EnemySet D_0071A030[];
 
-void activate_actor_animation_track_banks(void *o);
-s8 admit_room_pair_policy_once_and_spawn_scene_matrix_text_work_candidate(s8 room, s8 point);
 void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
 s32 Char_IsOutOfGame(DrawObjFull *o, s32 a);
-void choose_secondary_actor_idle_substate_from_cached_route_and_random_nibble_candidate(void *o);
-void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
-s32 copy_room_position_candidate_when_signed_index_in_range_candidate(f32 *out, u8 room, s8 index);
 void *create_callback_task(void *owner, void *fn);
 void decrement_actor_c2e_timer(Thing *t);
 void enqueue_work_pointer_with_tags2_7(void *t);
@@ -73,28 +58,21 @@ u8 find_unowned_flagged_resource_id_by_group_and_content_candidate(u8 group, s32
 void func_340310(s16 x, s16 y, s16 z, f32 *m);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s16 func_346C50(f32 *from, f32 *to);
-void func_00542390(Thing *t);
 void func_00577870(Thing *t, void *defs, void *slots);
 void func_0059F200(Thing *t);
-s32 func_0059F390(Thing *t);
 s32 get_first_room_owner(u16 room);
 s32 is_idle(void);
 s32 is_session_submode_1_or_2(void);
 void *memset(void *p, s32 c, u32 n);
-s32 probe_forward_interaction_for_numeric_scenario_28_room_32_and_resource_one(DrawObjFull *o);
 void refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(Thing *t, s32 restart, s8 group);
 s32 refresh_related_target_and_resource_choice_then_return_either_success_candidate(void *o);
 s8 reject_room_1b_or_nonvariant_two_room20(u8 group, u16 room);
 s32 resolve_resource_byte_id_table16_00551650(u8 id);
 s8 return_cached_actor_slot_plus_one(Thing *t);
-s16 S16_ClampAbs(s16 v, s16 limit);
-void save_actor_primary_state_replace_it_and_initialize_new_state_timer(Thing *t, s32 act, s32 step);
 void select_secondary_actor_initial_motion(Thing *t);
 void send_once_actor_event_from_four_scenario_tables_candidate(Thing *t, s32 a);
-void switch_secondary_actor_motion_with_blend_policy_or_tick_existing_motion_candidate(void *o, s32 motion, f32 start);
 void switch_secondary_actor_to_target_policy_or_substate_seven_candidate(void *o);
 void Thing_UpdateTargetRelation(Thing *t, void *target);
-s8 tick_actor_animation_tracks_candidate(void *o, f32 speed); /* > 0: the motion has ended */
 void update_actor_peer_flag_mask_and_last_new_flagged_slot(Thing *t);
 void update_phase_fractions(DrawObjFull *o);
 void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 kind);
@@ -108,7 +86,7 @@ void follow_heading_route_goal_with_limited_turn_and_timed_behavior_refresh_cand
     case 0:
         t->act[2]++;
         switch_secondary_actor_motion_with_blend_policy_or_tick_existing_motion_candidate(t, 2, 0.0f);
-        activate_actor_animation_track_banks(t);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
         if (t->unkBE8[0] != 1 || t->unkBE8[1] != 3) {
             refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(t, 0, t->unkB9D);
         } else {
@@ -127,7 +105,7 @@ void follow_heading_route_goal_with_limited_turn_and_timed_behavior_refresh_cand
         } else if (probe_forward_interaction_for_numeric_scenario_28_room_32_and_resource_one((DrawObjFull *)t) != 0) {
             save_actor_primary_state_replace_it_and_initialize_new_state_timer(t, 1, 0xD);
         }
-        tick_actor_animation_tracks_candidate(t, D_006F4DC0[t->unkBA1].speed);
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, D_006F4DC0[t->unkBA1].speed);
         break;
     }
 }
@@ -153,7 +131,7 @@ void update_secondary_actor(Thing *t) {
         (*(s16 *)t->unkC)--;
     }
     if (t->unk13F != 0) {
-        r = func_0059F390(t) & 0xFF;
+        r = Leechman_TakeHit(t) & 0xFF;
         if (r != 0) {
             if (r == 1) {
                 func_0059F200(t);
@@ -298,7 +276,7 @@ void reenter_secondary_actor_from_cached_room_point_selector_after_policy_delay_
         }
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
             t->unkC2B = 0;
             D_0071A030[t->set].unk2A = 0;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
@@ -397,6 +375,57 @@ void initialize_secondary_actor_5cb710_material_motion_defaults_and_room_restore
     }
 }
 
+/* Action 1. Updates target awareness, checks whether it should leave the room, and runs its movement step. */
+void Leechman_RunAction1(Thing *t) {
+    Leechman *leech = (Leechman *)t;
+
+    func_00604750(t, t->sightRange, t->sightAngle, t->unkBD0, 0x15);
+    if (t->always != 0 && t->act[1] >= 0 && t->act[1] < 4) {
+        leech->wait--;
+    } else if (t->act[1] >= 4 && t->act[1] < 7) {
+        DrawObjFull *target = t->target;
+        u8 found = refresh_related_target_and_resource_choice_then_return_either_success_candidate(t);
+
+        if (t->always != 0 && D_0048BF60.unk1D == get_first_room_owner(t->room) && t->act[2] != 0 && target != NULL) {
+            if ((target->status & 2) && (target->flags & 0x10000) && t->room != 0x20) {
+                s32 i;
+                s32 count = 0;
+
+                /* match: Leechman_RunAction1 loads the 4-byte player count word with lw; line 213 reads s8. */
+                for (i = 0; i < *(s32 *)&D_0023BE14; i++) {
+                    DrawObjFull *p = &D_00476DD0[i];
+
+                    if (Char_IsOutOfGame(p, 0) == 0 && p->isNpc != 0 && p != target && t->room == p->room) {
+                        count++;
+                    }
+                }
+                if (count > 0) {
+                    save_actor_primary_state_replace_it_and_initialize_new_state_timer(t, 1, 11);
+                    return;
+                }
+            } else {
+                if (found == 0 && return_cached_actor_slot_plus_one(t) != 0) {
+                    save_actor_primary_state_replace_it_and_initialize_new_state_timer(t, 1, 11);
+                    return;
+                }
+                if (leech->chaseTime > 7200 / D_0023BF7C) {
+                    save_actor_primary_state_replace_it_and_initialize_new_state_timer(t, 1, 11);
+                    return;
+                }
+            }
+        }
+    }
+    if (t->act[1] == 10) {
+        t->unkC37 = 0;
+    } else {
+        t->unkC37 = 1;
+    }
+    if (t->act[2] == 0) {
+        t->visible = 1;
+    }
+    D_006D6F40[t->act[1]](t);
+}
+
 /* Action 1, step 0. Stands still (motion 0) until its wait is over or it finds a target or an item to go for. From
    act[2] 5 or 10 it plays motion 10 or 11 first. */
 void tick_idle_motion_zero_with_boundary_timer_and_target_refresh_candidate(Thing *t) {
@@ -404,10 +433,10 @@ void tick_idle_motion_zero_with_boundary_timer_and_target_refresh_candidate(Thin
     case 0:
         t->act[2]++;
         switch_secondary_actor_motion_with_blend_policy_or_tick_existing_motion_candidate(t, 0, 0.0f);
-        activate_actor_animation_track_banks(t);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
         break;
     case 1:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) == 2) {
             if (--t->unkE <= 0) {
                 choose_secondary_actor_idle_substate_from_cached_route_and_random_nibble_candidate(t);
             }
@@ -420,7 +449,7 @@ void tick_idle_motion_zero_with_boundary_timer_and_target_refresh_candidate(Thin
         switch_secondary_actor_motion_with_blend_policy_or_tick_existing_motion_candidate(t, 10, 0.0f);
         break;
     case 6:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
             t->act[2] = 0;
         }
         break;
@@ -429,7 +458,7 @@ void tick_idle_motion_zero_with_boundary_timer_and_target_refresh_candidate(Thin
         switch_secondary_actor_motion_with_blend_policy_or_tick_existing_motion_candidate(t, 11, 0.0f);
         break;
     case 11:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
             t->act[2] = 0;
         }
         break;

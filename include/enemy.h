@@ -98,7 +98,7 @@ typedef struct {
     union {
         struct {
             u8 unk23a;
-            u8 place;   /* 0x24: which of the room's places it comes in at */
+            s8 place;   /* 0x24: which of the room's places it comes in at */
             u8 unk25;
         };
         u8 unk23[3];
@@ -296,7 +296,10 @@ typedef struct Enemy {
 #endif
     f32 prevTargetDist;              /* 0xC3C / 0xC58: targetDist last frame */
     f32 unkC40;                      /* 0xC40 / 0xC5C: the start frame of the next motion 0x1A */
-    f32 goalPos[3];                  /* 0xC44 / 0xC60: where its route leads next (Nav_GetNodePos) */
+    union {
+        f32 goalPos[3];              /* 0xC44 / 0xC60: where its route leads next (Nav_GetNodePos) */
+        Vec3 goalPosVec;
+    };
     u8 unkC50[0x20];
     ThingVec4 unkC70;                /* 0xC70 / 0xC8C: a quaternion: how posture turns it */
     u8 unkC80;                       /* 0xC80 / 0xC9C */

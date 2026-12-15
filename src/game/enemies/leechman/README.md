@@ -14,10 +14,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `tick_idle_motion_one_then_choose_next` | Starts idle motion 1, then chooses the actor's next idle substate when the animation ends or a related target appears |
 | `tick_idle_wait` | Counts its calls, waits in idle, and reselects the attack, approach or wait policy when the timer ends |
+| `Leechman_ChaseTarget` | Action 1, step 5 |
 | `rotate_idle_motion_four` | Starts motion 4 and turns the actor 273 (1.5 degrees) per 60th of a second, then chooses its next move when the animation ends |
 | `tick_idle_motion_nine` | Starts idle motion 9, then chooses the actor's next attack, approach or wait when the animation ends |
+| `Leechman_ChaseItem` | Action 1, step 8 |
+| `Leechman_ReachItem` | Action 1, step 9 |
 | `func_0059C560` | Starts motion 0x25 and takes the nearest pickup away, then chooses an idle substate when the animation ends |
+| `Leechman_WalkToPoint` | Action 1, step 11 |
 | `func_0059D060` | Sets the actor's 0xC37 byte, shows it on the first step and runs the handler for its sub-action from jtbl_006D6F80 |
+| `Leechman_SwipeTarget` | Action 2, step 0 |
 | `dispatch_secondary_actor_reactions_and_tick_low_bit_selected_motion_seventeen_candidate` | Sets bit 0x10 of the actor's set record and its 0xC37 byte, shows it on the first step and runs the reaction handler for its sub-action |
 | `func_0059DA00` | Plays motion 0x17 or 0x18 (by the low bit of 0xB1F), then moves the actor to action 1, sub-action 4, step 0xA |
 | `dispatch_secondary_actor_recovery_and_pause_resume_motion_one_f_by_random_timer_candidate` | Clears the actor's 0xC37 byte, shows it on the first step and runs the recovery handler for its sub-action |
@@ -25,6 +30,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `tick_pause_recovery` | Lies in motion 0x20 until the state's own timer ends (then action 4, substate 3): the motion is held for half a second to a second, runs through once, and is ... |
 | `dispatch_secondary_actor_hidden_states_and_clear_root_delta_on_initial_hidden_phase_candidate` | Sets the flags of an enemy out of play and runs its step from jtbl_006D6FB0 |
 | `func_0059E5A0` | Hides the enemy, and on its first frame stops its movement |
+| `Leechman_EnterAtPlace` | Action 5, step 1 |
 | `switch_secondary_actor_to_target_policy_or_substate_seven_candidate` | Goes for the actor's target, or starts action 1, step 7 when the target has status 2; nothing in step 8 or without a target |
 | `randomize_actor_6d_phase_b_for_state_one_two_candidate_0059F1A0` | In action 1, substate 2, sets the actor's phase byte to a random 0 or 1 |
 | `select_secondary_actor_initial_motion` | Starts the secondary actor's first motion for its current action and substate |
@@ -44,6 +50,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `decide_room_resource_action_from_owner_peer_presence_and_candidate_rooms` | Whether it should leave its room (action 1, step 11); only the machine that runs the room decides |
 | `reenter_secondary_actor_from_cached_room_point_selector_after_policy_delay_candidate` | Action 5, step 3 |
 | `initialize_secondary_actor_5cb710_material_motion_defaults_and_room_restore_candidate` | Action 0 |
+| `Leechman_RunAction1` | Action 1 |
 | `tick_idle_motion_zero_with_boundary_timer_and_target_refresh_candidate` | Action 1, step 0 |
 
 ### [leechman_2_f1.c](leechman_2_f1.c)
@@ -80,8 +87,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `tick_secondary_idle_turn_wait` | A secondary actor turning on the spot while idle: it starts turn motion 7 or 8 (by act[3]) and turns 273 (1.5 degrees) per 60th of a second until its wait runs ... |
 | `tick_actor_enter_and_leave_room_point` | An actor that arrives at the room point nearest to it, plays its motion and then leaves: step 0 starts motion 6, finds the nearest point and moves the actor ... |
+| `Leechman_UseDoorAction29` | Action 1, step 13 |
+| `Leechman_StrikeDoor` | Action 1, step 14 |
 | `tick_secondary_attack_turn_state` | A secondary actor's attack turn: it starts motion 14 and turns toward its target by the clamped step while it plays; at the end it picks its next approach or ... |
 | `func_0059F200` | Sets the timers an enemy starts its action and step with: action 1 by step (step 0 from D_006D7020), action 4's even steps below 8 by the difficulty; then ... |
+| `Leechman_TakeHit` | Applies hit damage to a leechman, releases or interrupts a grab, and starts its stagger or knockdown reaction |
 | `find_nearest_room_point` | Finds the point of the current room's point table that is nearest to an actor, within 10000 units, copies it to `out` and returns its number; returns -1 for a ... |
 
 ### [leechman_5_f1.c](leechman_5_f1.c)
