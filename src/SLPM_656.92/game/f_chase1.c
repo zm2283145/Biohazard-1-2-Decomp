@@ -43,7 +43,7 @@ void select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candi
 void choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(ActorF2 *a);
 void save_actor_6d_state_and_initialize_requested_action_candidate(ActorF2 *a, s32 act, s32 step);
 void select_actor_6d_classified_response_state_from_alignment_and_health_candidate(ActorF2 *a);
-s8 steer_actor_6d_away_from_projected_alignment_surface_candidate(ActorF2 *a);
+s32 steer_actor_6d_away_from_projected_alignment_surface_candidate(ActorF2 *a);
 void choose_actor_6d_random_primary_one_substate_candidate(ActorF2 *a);
 void select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(ActorF2 *a, s32 motion, f32 start);
 void save_actor_6c_state_and_initialize_requested_action_candidate(ActorF2 *a, s32 act, s32 step);
@@ -548,7 +548,7 @@ void func_006AD350(ActorF2 *a) {
         } else if (a->unk12 == 0 && Thing_PickTarget(a, 0xFA) != 0) {
             choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(a);
         } else if (D_24B128 > 0) {
-            if (steer_actor_6d_away_from_projected_alignment_surface_candidate(a) == 0) {
+            if ((s8)steer_actor_6d_away_from_projected_alignment_surface_candidate(a) == 0) {
                 refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(a, 1, a->unkBB5);
                 a->rot[1] += S16_ClampAbs((s16)func_00346C50(a->pos, a->unkC60) - a->rot[1], 0x16C);
             }
@@ -586,7 +586,7 @@ void func_006AD730(ActorF2 *a) {
             choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(a);
         } else if (a->unkBEC < a->unkBD4) {
             choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(a);
-        } else if (steer_actor_6d_away_from_projected_alignment_surface_candidate(a) == 0) {
+        } else if ((s8)steer_actor_6d_away_from_projected_alignment_surface_candidate(a) == 0) {
             if (D_24B128 > 0) {
                 a->rot[1] += S16_ClampAbs((s16)func_00346C50(a->pos, a->unkC60) - a->rot[1], 0x16C);
                 maintain_target_chase_goal_with_periodic_proxy_and_ray_admission_candidate(a, 1);

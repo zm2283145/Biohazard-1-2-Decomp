@@ -3968,7 +3968,7 @@ address,size,name,source
 0x6d2340,256,,
 0x6d2440,640,,
 0x6d26c0,1872,,
-0x6d2e10,736,,
+0x6d2e10,728,steer_actor_6d_away_from_projected_alignment_surface_candidate,src/shared/game/enemyresponse.c
 0x6d30f0,640,,
 0x6d3370,208,,
 0x6d3440,864,,

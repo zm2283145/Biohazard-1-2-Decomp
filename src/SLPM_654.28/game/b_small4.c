@@ -16,7 +16,7 @@ void choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(Thin
 u16 func_001ADEF0(s32 n);
 s32 test_forward_trace_clear(Thing *t);
 void save_actor_6d_state_and_initialize_requested_action_candidate(Thing *t, s32 act, s32 step);
-s64 steer_actor_6d_away_from_projected_alignment_surface_candidate(Thing *t);
+s32 steer_actor_6d_away_from_projected_alignment_surface_candidate(Thing *t);
 typedef struct {
     f32 speed;
     u8 unk4[8];

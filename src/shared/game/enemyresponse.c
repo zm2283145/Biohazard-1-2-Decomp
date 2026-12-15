@@ -3,9 +3,11 @@
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
+#include "object.h"
 
 #ifdef VERSION_F2
 #define func_006BBBD0 func_006CBA10
+#define D_006FD178 D_0073E0E8
 #endif
 
 typedef struct {
@@ -14,6 +16,7 @@ typedef struct {
 
 extern u8 D_0023BF7C;
 extern f32 D_006F4DC8[][3];
+extern Vec3 D_006FD178;
 extern void (*D_006FFED0[])(Thing *);
 extern u8 D_006FFEE8[];
 
@@ -76,13 +79,15 @@ typedef struct {
     u8 padD4[4];
     f32 local[3];
     f32 world[3];
-    u8 padF0[VER(0xC40, 0xC5C) - 0xF0];
+    u8 padF0[VER(0xBBC, 0xBD4) - 0xF0];
+    f32 chaseDistance;
+    u8 padBC0[VER(0xC40, 0xC5C) - VER(0xBC0, 0xBD8)];
     f32 dropHeight;
     u8 padC44[VER(0xD00, 0xD18) - VER(0xC44, 0xC60)];
     f32 refVec[3];
     Vec3 contact;
     f32 alignQuat[4];
-    u8 padD28[4];
+    f32 upperHeight;
     f32 surfaceOfs;
     s16 savedMotion;
 } SurfaceView;
@@ -566,4 +571,189 @@ void try_actor_6d_forward_surface_alignment_transition_candidate(Thing *t) {
             }
         }
     }
+}
+
+s16 S16_ClampAbs(s16 v, s16 limit);
+
+/* Look ahead along the surface and turn away from a height limit or a blocking face. */
+s32 steer_actor_6d_away_from_projected_alignment_surface_candidate(Thing *t) {
+    SurfaceView *v = (SurfaceView *)t;
+    s32 kind;
+    Vec3 target;
+    Vec3 hit;
+    Vec3 normal;
+    Vec3 from;
+    Vec3 to;
+    f32 length;
+    f32 reach = 262.0f;
+    f32 offset = 20.0f;
+    s16 turn = 0;
+
+#ifdef VERSION_F2
+    if (t->unk4) {
+#else
+    if (t->unkC39) {
+#endif
+        return 0;
+    }
+    length = flvecCalcLength(v->delta);
+    if (length <= 0.0f) {
+        return 0;
+    }
+    func_003405D0(&target.x, v->delta, reach / length);
+    func_003404F0(&target.x, &target.x, t->pos);
+
+    from.x = t->pos[0] - v->refVec[0] * offset;
+    from.y = t->pos[1];
+    from.z = t->pos[2] - v->refVec[2] * offset;
+    to.x = target.x - v->refVec[0] * offset;
+    to.y = target.y;
+    to.z = target.z - v->refVec[2] * offset;
+    if (t->unkBA3 == 1 && target.y < v->surfaceOfs) {
+        target = *(Vec3 *)t->pos;
+        target.y -= reach;
+        turn = 1;
+    } else if (t->unkBA3 == 1 && !(target.y <= v->upperHeight)) {
+        target = *(Vec3 *)t->pos;
+        target.y += reach;
+        turn = 1;
+    } else if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+                   t->pos, &target.x, &hit.x, &normal.x, -1, 0, &kind) && (kind & 1) && (kind & 0x100000)) {
+        func_003405D0(&target.x, &normal.x, -reach);
+        func_003404F0(&target.x, &target.x, t->pos);
+        turn = 1;
+    } else if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+                   &to.x, &from.x, &hit.x, &normal.x, -1, 0, &kind) && (kind & 1) && (kind & 0x100000)) {
+        func_003405D0(&target.x, &normal.x, reach);
+        func_003404F0(&target.x, &target.x, t->pos);
+        turn = 1;
+    }
+    if (turn) {
+        t->rot[1] += S16_ClampAbs(compute_actor_6d_target_heading(t, &target.x) - t->rot[1], 0x800);
+    }
+    return (s8)turn;
+}
+
+s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(Thing *t, s32 range, s32 a, f32 far);
+void choose_actor_6d_random_primary_one_substate_candidate(Thing *t);
+void init_action_wait_timers(Thing *t);
+void flvecApplyMat33_2(f32 *v, f32 *m);
+u16 func_001ADEF0(s32 n);
+
+/* Pick the next action from the target's direction and distance on the current surface. */
+void choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(Thing *t) {
+    DrawObjFull *target = t->target;
+    SurfaceView *v = (SurfaceView *)t;
+    s32 angle;
+
+    if (target == NULL) {
+        return;
+    }
+    t->unkBE8[0] = t->act[0];
+    t->unkBE8[1] = t->act[1];
+    t->act[2] = 0;
+    t->act[3] = 0;
+    if (t->unkBF8[(u8)t->unkC25][t->unkC26] < 250 || t->unk12 > 0) {
+        choose_actor_6d_random_primary_one_substate_candidate(t);
+        return;
+    }
+    /* Surface modes 0 through 2 each have their own reach. */
+    switch (t->unkBA3) {
+    case 0:
+        angle = 0x3FFC;
+        v->chaseDistance = 600.0f;
+        break;
+    case 1:
+        angle = 0x3FFC;
+        v->chaseDistance = 250.0f;
+        break;
+    case 2:
+        angle = 0x10000;
+        v->chaseDistance = 100.0f;
+        break;
+    }
+    switch ((s8)select_interaction_response_code_from_actor_policy_and_contact_candidate(t, angle, 3, v->chaseDistance)) {
+    case 1:
+        t->act[0] = 1;
+        t->act[1] = 4;
+        break;
+    case 2:
+        t->act[0] = 1;
+        t->act[1] = 3;
+        break;
+    case 3:
+        if (t->unkBA3 == 0 && t->unkBD4 < 200.0f && (t->unkBD8 >= 0x4000 || t->unkBD8 <= -0x4000) &&
+            !(target->unkBA0 & VER(0x2000000, 0x8DC8)) && t->unkBE8[0] != 2) {
+            t->act[0] = 2;
+            t->act[1] = 3;
+        } else if (t->unkBD4 < v->chaseDistance) {
+            t->act[0] = 1;
+            t->act[1] = 3;
+        } else if (t->unkBA3 == 2 && t->unkBD4 < 200.0f && !(func_001ADEF0(1) & 3)) {
+            t->act[0] = 1;
+            t->act[1] = 6;
+        } else {
+            t->act[0] = 1;
+            t->act[1] = 4;
+        }
+        break;
+    case 4:
+        if (!(target->unkBA0 & VER(0x2000000, 0x8DC8))) {
+            switch (t->unkBA3) {
+            case 0:
+                if (t->unkBD4 < 250.0f) {
+                    t->act[0] = 2;
+                    t->act[1] = 0;
+                } else if (t->unkBD4 < 600.0f) {
+                    t->act[0] = 2;
+                    t->act[1] = 1;
+                } else {
+                    t->act[0] = 1;
+                    t->act[1] = 4;
+                }
+                break;
+            case 1:
+                if (t->unkBD4 < 250.0f) {
+                    Vec3 forward = D_006FD178;
+
+                    flvecApplyMat33_2(&forward.x, t->mtx);
+                    if (forward.y <= 0.5f) {
+                        t->act[0] = 2;
+                        t->act[1] = 0;
+                    } else {
+                        t->act[0] = 1;
+                        t->act[1] = 3;
+                    }
+                } else {
+                    t->act[0] = 1;
+                    t->act[1] = 4;
+                }
+                break;
+            case 2:
+                if (t->unkBD4 < 100.0f) {
+                    t->act[0] = 2;
+                    t->act[1] = 2;
+                } else {
+                    t->act[0] = 1;
+                    t->act[1] = 4;
+                }
+                break;
+            }
+        } else {
+            t->act[0] = 1;
+            t->act[1] = 3;
+        }
+        break;
+    default:
+        t->act[0] = 1;
+        t->act[1] = 3;
+        break;
+    }
+    if (t->act[0] == 1 && (t->unkBD8 > 0x2000 || t->unkBD8 < -0x2000)) {
+        t->act[3] = t->act[1];
+        t->act[0] = 1;
+        t->act[1] = 5;
+    }
+    init_action_wait_timers(t);
+    t->unkC36 = 7;
 }

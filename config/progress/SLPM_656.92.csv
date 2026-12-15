@@ -10048,7 +10048,7 @@ game,advance_actor_6d_descriptor_fourteen,0x6aeee0,192,shared,src/shared/game/b_
 game,func_006AEFA0,0x6aefa0,196,version,src/SLPM_656.92/game/c_j_tmpl2.c,False,False,True
 game,func_006AF070,0x6af070,304,version,src/SLPM_656.92/game/f_chase2.c,False,False,True
 game,choose_actor_6d_random_primary_one_substate_candidate,0x6af1a0,168,version,src/SLPM_656.92/game/f_skip_actors.c,True,False,True
-game,choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate,0x6af250,1000,original,,False,False,True
+game,choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate,0x6af250,1000,shared,src/shared/game/enemyresponse.c,False,False,True
 game,save_actor_6d_state_and_initialize_requested_action_candidate,0x6af640,76,shared,src/shared/game/thingmot.c,False,False,True
 game,randomize_actor_6d_phase_b,0x6af690,92,version,src/SLPM_656.92/game/c_clone_a_actions.c,True,False,True
 game,init_action_wait_timers,0x6af6f0,308,shared,src/shared/game/b_run13_shared.c,False,False,True
@@ -10059,7 +10059,7 @@ game,func_006AFCB0,0x6afcb0,440,shared,src/shared/game/enemyresponse.c,False,Fal
 game,consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90,0x6afe70,252,shared,src/shared/game/enemyresponse.c,False,False,True
 game,try_actor_6d_forward_surface_alignment_transition_candidate,0x6aff70,640,shared,src/shared/game/enemyresponse.c,False,False,True
 game,resolve_actor_6d_projected_surface_edges_and_alignment_modes_candidate,0x6b01f0,1868,original,,False,False,True
-game,steer_actor_6d_away_from_projected_alignment_surface_candidate,0x6b0940,728,original,,False,False,True
+game,steer_actor_6d_away_from_projected_alignment_surface_candidate,0x6b0940,728,shared,src/shared/game/enemyresponse.c,False,False,True
 game,func_006B0C20,0x6b0c20,628,original,,False,False,True
 game,snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0,0x6b0ea0,220,version,src/SLPM_656.92/game/i_twins2.c,False,False,True
 game,func_006B0F80,0x6b0f80,868,original,,False,False,True

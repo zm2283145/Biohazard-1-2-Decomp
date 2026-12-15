@@ -57,7 +57,7 @@ void select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candi
 void save_actor_6d_state_and_initialize_requested_action_candidate(Thing *t, s32 act, s32 step);
 void choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate(Thing *t);
 void choose_actor_6d_random_primary_one_substate_candidate(Thing *t);
-void steer_actor_6d_away_from_projected_alignment_surface_candidate(Thing *t);
+s32 steer_actor_6d_away_from_projected_alignment_surface_candidate(Thing *t);
 s32 test_forward_trace_clear(Thing *t);
 extern u8 D_0023BF7C;
 extern u8 D_003065D5[16];
