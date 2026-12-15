@@ -3316,7 +3316,7 @@ address,size,name,source
 0x6c8070,16,,
 0x6c8080,32,,
 0x6c80a0,72,func_00666B20,src/shared/game/b_phase_bodies2.c
-0x6c80f0,176,,
+0x6c80f0,176,face_target_or_enter_state_two_five,src/shared/game/b_run6_turn_routes.c
 0x6c81a0,288,,
 0x6c82c0,144,,
 0x6c8350,160,,
@@ -3334,7 +3334,8 @@ address,size,name,source
 0x6c8af0,384,,
 0x6c8c70,80,,
 0x6c8cc0,192,,
-0x6c8d80,288,,
+0x6c8d80,32,,
+0x6c8da0,244,func_00667980,src/shared/game/b_phase_bodies3.c
 0x6c8ea0,112,,
 0x6c8f10,16,,
 0x6c8f20,16,,
@@ -3442,7 +3443,8 @@ address,size,name,source
 0x6cdbe0,112,,
 0x6cdc50,96,,
 0x6cdcb0,80,,
-0x6cdd00,176,,
+0x6cdd00,64,,
+0x6cdd40,100,func_0066D3C0,src/shared/game/b_phase_bodies.c
 0x6cddb0,160,,
 0x6cde50,80,,
 0x6cdea0,48,,
@@ -3992,7 +3994,8 @@ address,size,name,source
 0x6fb2d0,480,,
 0x6fb4b0,432,,
 0x6fb660,800,,
-0x6fb980,416,,
+0x6fb980,64,,
+0x6fb9c0,344,func_00696AA0,src/shared/game/b_glued_bodies4.c
 0x6fbb20,128,,
 0x6fbba0,608,,
 0x6fbe00,80,,

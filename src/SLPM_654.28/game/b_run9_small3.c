@@ -1,4 +1,4 @@
-/* GAME.BIN (File 1 only): hidden-actor and landing sequences from 0x66F7D0 to 0x696620, run 9 */
+/* GAME.BIN (File 1 only): hidden actors waiting for triggers and timers. */
 
 #include "common.h"
 #include "ver.h"
@@ -18,9 +18,6 @@ void clear_actor_c2b_and_publish_position_dependent_action_record_candidate(Thin
 void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(Thing *t, s32 act, s32 step);
 void route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260(Thing *t);
 void save_actor_prior_state_then_route_initial_authority_bank_candidate(Thing *t);
-extern u8 D_0071A074[];
-void select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(Thing *t, s32 motion, f32 start);
-void save_actor_6c_state_and_initialize_requested_action_candidate(Thing *t, s32 a, s32 b);
 
 /* Hidden-actor wait (act[2] 0 to 4): waits for its record row and the row's seconds, then plays motions 0x56 and
    0x24 with the hidden flag cleared and enters state 4/0xC. */
@@ -230,45 +227,6 @@ void hide_motion_zero_until_trigger_delay(Thing *t) {
         tick_actor_animation_tracks_candidate(t, 1.0f);
         if (--t->unkE <= 0) {
             save_actor_prior_state_then_route_initial_authority_bank_candidate(t);
-        }
-        break;
-    }
-}
-
-/* Four-step motion sequence (act[2] 0 to 3): plays motions 0x12, 0x13 and 0x16 in turn, then saves the state and
-   re-enters state 4 by the slot flag. */
-void func_00696620(Thing *t) {
-    t->unk54A |= 4;
-    t->unk32 = 0xFF;
-    t->unkC94 |= 1;
-    t->unkC82 = 1;
-    switch (t->act[2]) {
-    case 0:
-        t->act[2]++;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0x12, 0.0f);
-        activate_actor_animation_track_banks(t);
-        break;
-    case 1:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
-            t->act[2]++;
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0x13, 0.0f);
-            activate_actor_animation_track_banks(t);
-        }
-        break;
-    case 2:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
-            t->act[2]++;
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0x16, 0.0f);
-            activate_actor_animation_track_banks(t);
-        }
-        break;
-    case 3:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
-            if (D_0071A074[t->set * 0x60] == 1) {
-                save_actor_6c_state_and_initialize_requested_action_candidate(t, 4, 2);
-                break;
-            }
-            save_actor_6c_state_and_initialize_requested_action_candidate(t, 4, 0);
         }
         break;
     }

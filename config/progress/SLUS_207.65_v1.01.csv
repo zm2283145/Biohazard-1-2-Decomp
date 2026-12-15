@@ -3398,7 +3398,7 @@ address,size,name,source
 0x6a7630,296,route_actor_interaction_status,src/SLPM_654.28/game/b_run6_routes.c
 0x6a7760,208,,
 0x6a7830,96,,
-0x6a7890,392,tick_interaction_pose_hold,src/SLPM_654.28/game/b_run12_batch2.c
+0x6a7890,392,tick_interaction_pose_hold,src/shared/game/b_run6_actor_ticks.c
 0x6a7a20,88,advance_actor_completion_to_next_phase,src/SLPM_654.28/game/b_actors.c
 0x6a7a80,244,advance_actor_animation,src/SLPM_654.28/game/b_run8_batch1.c
 0x6a7b80,64,,
@@ -3830,7 +3830,7 @@ address,size,name,source
 0x6c86e0,144,,
 0x6c8770,496,,
 0x6c8960,464,,
-0x6c8b30,428,func_00696620,src/SLPM_654.28/game/b_run9_small3.c
+0x6c8b30,428,func_00696620,src/shared/game/enemy6c.c
 0x6c8ce0,672,,
 0x6c8f80,64,,
 0x6c8fc0,344,func_00696AA0,src/shared/game/b_glued_bodies4.c

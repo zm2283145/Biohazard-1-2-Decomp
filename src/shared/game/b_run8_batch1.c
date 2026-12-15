@@ -104,6 +104,12 @@ void flvecRotY(f32 *v, f32 angle);
 void func_00678E60(Thing *t, s32 motion, s8 mode);
 void activate_actor_animation_track_banks(Thing *t);
 
+extern s16 D_006E5330[];
+extern s8 D_006E5230[];
+s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
+s8 Nav_NextPoint(Vec3 *out, Vec3 *a, Vec3 *b);
+s32 func_00346C50(f32 *from, f32 *to);
+
 /* Starts a record on its route: finds its node in the route list, picks its first point and publishes its
    position. */
 void initialize_record_route_from_integer_xyz(u8 *rec, RouteEdgeWork *w) {
@@ -322,4 +328,47 @@ void func_0066CDB0(Thing *t) {
             func_00678E60(t, VER(0x70, 0x3C), 0);
         }
     }
+}
+
+/* When the direct path is blocked, turn toward the next route point instead. */
+void func_00667370(Thing *t) {
+    Vec3 from;
+    Vec3 to;
+    s32 hit;
+    Thing *target;
+    s32 heading;
+    s16 diff;
+    s32 col;
+    s32 row;
+
+    target = t->target;
+    t->act[2]++;
+    FIELD(t, f32, VER(0xC40, 0xC5C)) = 1.5f;
+    from = *(Vec3 *)t->pos;
+    to = *(Vec3 *)target->pos;
+    from.y += 20.0f;
+    to.y += 20.0f;
+    if (Coll_IsBlockedOnGrid0(&from.x, &to.x, 0x20FFFF, 0, &hit) == 1) {
+        t->unkC39 = 1;
+        t->unkC9B = Nav_NextPoint((Vec3 *)t->unkC44, (Vec3 *)target->pos, (Vec3 *)t->pos);
+        heading = func_00346C50(t->pos, (f32 *)t->unkC44);
+    } else {
+        t->unkC39 = 0;
+        heading = t->unkBD8 + t->rot[1] + D_006E5330[FIELD(t, s16, 0xC)];
+    }
+    FIELD(t, s16, 0x10) = heading;
+    diff = FIELD(t, s16, 0x10) - t->rot[1];
+    if (diff >= 0x4000 || diff < -0x3FFF) {
+        func_00678E60(t, VER(5, 2), 0);
+        activate_actor_animation_track_banks(t);
+        t->unkC37 = 0;
+    } else {
+        func_00678E60(t, VER(8, 3), 0);
+        activate_actor_animation_track_banks(t);
+        t->unkC37 = 1;
+    }
+    col = (t->unkE >> 8) & 7;
+    row = t->unkBA7;
+    FIELD(t, s16, 0xC) = D_006E5230[col + row * 8];
+    t->unkE = (u8)t->unkE;
 }

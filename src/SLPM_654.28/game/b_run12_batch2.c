@@ -1,80 +1,9 @@
-/* GAME.BIN: interaction poses and the roster actors' wait timers. */
+/* GAME.BIN: roster wait timers, contact actions and room occupancy. */
 
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
 #include "object.h"
-
-typedef struct {
-    u8 pad0[0x10];
-    s16 publishTimer;
-    u8 pad12[0x115 - 0x12];
-    u8 unk115;
-    u8 pad116[0xAB8 - 0x116];
-    u8 unkAB8;
-    u8 unkAB9;
-    u8 padABA[0xAC8 - 0xABA];
-    s32 heading;
-    u8 padACC[0xB98 - 0xACC];
-    u8 slot;
-    u8 padB99[0xC82 - 0xB99];
-    s8 unkC82;
-    u8 padC83[0xD48 - 0xC83];
-    f32 anchor[3];
-} PoseActor;
-
-typedef struct {
-    u8 pad[0x60];
-} PlayerRow;
-
-extern PlayerRow D_0071A054[];
-
-s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-void dispatch_interaction_update_mode_zero_through_five_adapter_candidate(u8 a, s32 b, Thing *t);
-void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
-s32 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(s32 id);
-void func_00678E60(Thing *t, s32 motion, s8 mode);
-
-/* Holds the interaction pose, republishes the record every 60 frames and moves on when the interaction ends. */
-void tick_interaction_pose_hold(Thing *t) {
-    PoseActor *actor = (PoseActor *)t;
-    s32 status;
-    s16 left;
-
-    actor->unkC82 = 1;
-    tick_actor_animation_tracks_candidate(t, 1.0f);
-    actor->unkAB8 = 0;
-    actor->unkAB9 = 0;
-    dispatch_interaction_update_mode_zero_through_five_adapter_candidate(1, *(u8 *)&D_0071A054[actor->slot], t);
-    t->rot[1] = actor->heading;
-    *(Vec3 *)t->pos = *(Vec3 *)actor->anchor;
-    if (actor->publishTimer >= 0x3D) {
-        actor->publishTimer = 0x3C;
-    }
-    left = actor->publishTimer - 1;
-    actor->publishTimer = left;
-    if (left <= 0) {
-        actor->publishTimer = 0x3C;
-        conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x22);
-    }
-    status = classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(
-        *(u8 *)&D_0071A054[actor->slot]);
-    if (status == 1 || status == 6 || status == 5) {
-        t->act[2]++;
-        actor->unk115 |= 1;
-        func_00678E60(t, 0x59, 0);
-        return;
-    }
-    if (actor->unkAB8 != 0) {
-        switch (actor->unkAB9) {
-        case 7:
-            t->act[2]++;
-            actor->unk115 |= 1;
-            func_00678E60(t, 0x59, 0);
-            break;
-        }
-    }
-}
 
 typedef struct {
     u8 pad0[0xBAC];

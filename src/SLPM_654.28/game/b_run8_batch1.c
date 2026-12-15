@@ -145,16 +145,6 @@ void enqueue_work_pointer_with_tags2_7(Thing *t);
 void forward_actor_6f18a0_transition_one(Thing *t);
 
 typedef struct {
-    u8 pad0[0xC44];
-    Vec3 nav;
-} NavView;
-extern s16 D_006E5330[];
-extern s8 D_006E5230[];
-s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
-s8 Nav_NextPoint(Vec3 *out, Vec3 *a, Vec3 *b);
-s32 func_00346C50(f32 *from, f32 *to);
-
-typedef struct {
     u8 pad[0xBA0];
     u32 flags;
     u8 padBA4[0xFB7 - 0xBA4];
@@ -558,48 +548,6 @@ void func_0069A200(Thing *t) {
     }
     enqueue_work_pointer_with_tags2_7(t);
     forward_actor_6f18a0_transition_one(t);
-}
-
-void func_00667370(Thing *t) {
-    Vec3 from;
-    Vec3 to;
-    s32 hit;
-    Thing *p;
-    s32 d;
-    s16 diff;
-    s32 col;
-    s32 row;
-
-    p = t->target;
-    t->act[2]++;
-    t->unkC40 = 1.5f;
-    from = *(Vec3 *)t->pos;
-    to = *(Vec3 *)p->pos;
-    from.y += 20.0f;
-    to.y += 20.0f;
-    if (Coll_IsBlockedOnGrid0(&from.x, &to.x, 0x20FFFF, 0, &hit) == 1) {
-        FIELD(t, s8, 0xC39) = 1;
-        FIELD(t, s8, 0xC9B) = Nav_NextPoint(&((NavView *)t)->nav, (Vec3 *)p->pos, (Vec3 *)t->pos);
-        d = func_00346C50(t->pos, (f32 *)((u8 *)t + 0xC44));
-    } else {
-        FIELD(t, s8, 0xC39) = 0;
-        d = t->unkBD8 + t->rot[1] + D_006E5330[FIELD(t, s16, 0xC)];
-    }
-    FIELD(t, s16, 0x10) = d;
-    diff = FIELD(t, s16, 0x10) - t->rot[1];
-    if (diff >= 0x4000 || diff < -0x3FFF) {
-        func_00678E60(t, 5, 0);
-        activate_actor_animation_track_banks(t);
-        FIELD(t, s8, 0xC37) = 0;
-    } else {
-        func_00678E60(t, 8, 0);
-        activate_actor_animation_track_banks(t);
-        FIELD(t, s8, 0xC37) = 1;
-    }
-    col = (t->unkE >> 8) & 7;
-    row = t->unkBA7;
-    FIELD(t, s16, 0xC) = D_006E5230[col + row * 8];
-    t->unkE = (u8)t->unkE;
 }
 
 /* Walks the NPC to a fixed exit and, once it is within 50 units, hides it, moves it away and moves the room script

@@ -8958,17 +8958,17 @@ game,func_00668430,0x668430,268,version,src/SLPM_656.92/game/f_actions1.c,False,
 game,func_00668540,0x668540,304,version,src/SLPM_656.92/game/f_actions1.c,False,False,True
 game,func_00668670,0x668670,924,original,,False,False,True
 game,func_00657550,0x668a10,844,original,,False,False,True
-game,func_006578A0,0x668d60,416,original,,False,False,True
+game,func_006578A0,0x668d60,416,shared,src/shared/game/enemyheld.c,False,False,True
 game,func_00657A40,0x668f00,120,shared,src/shared/game/b_actor_route_states.c,False,False,True
 game,func_00668F80,0x668f80,328,version,src/SLPM_656.92/game/f_actions1.c,False,False,True
 game,func_006690D0,0x6690d0,240,version,src/SLPM_656.92/game/f_actions1.c,False,False,True
-game,func_00657DC0,0x6691c0,288,original,,False,False,True
+game,func_00657DC0,0x6691c0,288,shared,src/shared/game/enemyheld.c,False,False,True
 game,func_00657EE0,0x6692e0,224,original,,False,False,True
 game,f2_func_006693C0,0x6693c0,368,original,,False,False,True
 game,f2_func_00669530,0x669530,744,original,,False,False,True
 game,func_00658420,0x669820,248,shared,src/shared/game/actorsteps.c,False,False,True
 game,func_00658520,0x669920,272,shared,src/shared/game/thingmot.c,False,False,True
-game,func_00658630,0x669a30,296,original,,False,False,True
+game,func_00658630,0x669a30,296,shared,src/shared/game/b_run10_batch5.c,False,False,True
 game,func_00658760,0x669b60,208,version,src/SLPM_656.92/game/f_skip_things2.c,True,False,True
 game,func_00658830,0x669c30,2060,original,,False,False,True
 game,func_00659040,0x66a440,972,original,,False,False,True
@@ -9285,7 +9285,7 @@ game,func_006671B0,0x676910,132,shared,src/shared/game/b_phase_bodies3.c,False,F
 game,tick_motion_61_duration,0x6769a0,132,shared,src/shared/game/b_thing_motion_ends.c,False,False,True
 game,tick_motion_61_recheck,0x676a30,116,shared,src/shared/game/b_thing_motion_ends.c,False,False,True
 game,dispatch_target_heading_detour,0x676ab0,32,shared,src/shared/game/b_phase_dispatchers.c,False,False,True
-game,func_00667370,0x676ad0,436,original,,False,False,True
+game,func_00667370,0x676ad0,436,shared,src/shared/game/b_run8_batch1.c,False,False,True
 game,func_00676C90,0x676c90,184,version,src/SLPM_656.92/game/f_small8.c,False,False,True
 game,func_00676D50,0x676d50,372,version,src/SLPM_656.92/game/f_chase5.c,False,False,True
 game,enter_three_cycle_motion_five,0x676ed0,80,shared,src/shared/game/b_thing_motion_ends.c,False,False,True
@@ -9528,7 +9528,7 @@ game,func_00683DB0,0x683db0,92,version,src/SLPM_656.92/game/c_f2_small6.c,False,
 game,func_00683E10,0x683e10,76,version,src/SLPM_656.92/game/b_f2_ops2.c,False,False,True
 game,func_00683E60,0x683e60,24,version,src/SLPM_656.92/game/b_f2_small.c,False,False,True
 game,enter_actor_interaction_motion58,0x683e80,92,shared,src/shared/game/b_thing_motion_phases.c,False,False,True
-game,tick_interaction_pose_hold,0x683ee0,392,original,,False,False,True
+game,tick_interaction_pose_hold,0x683ee0,392,shared,src/shared/game/b_run6_actor_ticks.c,False,False,True
 game,func_00684070,0x684070,212,original,,False,False,True
 game,func_00684150,0x684150,200,version,src/SLPM_656.92/game/f_chase2.c,False,False,True
 game,func_00684220,0x684220,304,original,,False,False,True
@@ -9963,7 +9963,7 @@ game,func_00694E10,0x6a7580,392,shared,src/shared/game/b_actor_phases.c,False,Fa
 game,func_00694FA0,0x6a7710,1008,original,,False,False,True
 game,func_00695390,0x6a7b00,688,original,,False,False,True
 game,func_00695640,0x6a7db0,28,shared,src/shared/game/b_phase_dispatchers2.c,False,False,True
-game,func_00695660,0x6a7dd0,836,original,,False,False,True
+game,func_00695660,0x6a7dd0,836,shared,src/shared/game/enemy6c.c,False,False,True
 game,func_006959B0,0x6a8120,780,original,,False,False,True
 game,mark_actor_6c_record_reaction_bit,0x6a8430,72,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,func_00695D10,0x6a8480,236,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
@@ -9975,7 +9975,7 @@ game,func_006A89E0,0x6a89e0,72,version,src/SLPM_656.92/game/f_small1.c,False,Fal
 game,play_actor_6c_motion_15_and_return,0x6a8a30,144,shared,src/shared/game/b_small4.c,False,False,True
 game,func_006A8AC0,0x6a8ac0,496,version,src/SLPM_656.92/game/f_chase1.c,False,False,True
 game,func_006A8CB0,0x6a8cb0,472,version,src/SLPM_656.92/game/f_chase1.c,False,False,True
-game,func_00696620,0x6a8e90,428,original,,False,False,True
+game,func_00696620,0x6a8e90,428,shared,src/shared/game/enemy6c.c,False,False,True
 game,func_006A9040,0x6a9040,780,original,,False,False,True
 game,dispatch_actor_6c_fade_secondary,0x6a9350,64,shared,src/shared/game/b_glued_dispatchers3.c,False,False,True
 game,func_00696AA0,0x6a9390,344,shared,src/shared/game/b_glued_bodies4.c,False,False,True
