@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compile existing gameplay C for the three US discs and link it into each loaded GAME.BIN.
+"""Compile existing gameplay C for US and PAL discs and link it into each loaded GAME.BIN.
 
-Run python -I tools/us_gameplay.py with the compilers installed and JP progress staged.
+Run python -I tools/us_gameplay.py --all-regions after staging the Japanese builds.
 The JP gameplay overlay and main executable supply extra evidence for single-caller symbols.
 Only a verified linker section earns credit. Gaps and data still come from the disc.
 """
@@ -25,58 +25,32 @@ import build
 import bytematch
 import mwo_sections
 from outbreak_regions import VERSIONS, unpack
-from region_progress import game_starts, inventory, us_tools
+from region_progress import REGIONS, game_starts, gameplay_tools, inventory
 
 OUT = ROOT / "build/us"
-US = [name for name, spec in VERSIONS.items() if spec["region"] == "US"]
-# Limit transfers to the gameplay work already reviewed in Japanese. Some actor
-# batches also contain UI or network code, so leave mixed batches out.
-GAMEPLAY = re.compile(
-    r"enemy\w+|room\w+|items|doors|aots|npcs|script(?:ops|matrix)?|b_grid_objects\w*|"
-    r"b_actor(?:_holds|_states|_substates|_state_selectors|_route_states|_waits|_wait_timers|s2?)|"
-    r"b_glued_\w+|b_phase_\w+|b_run6_(?:chase\w*|actor_ticks|motion_\w+|turn_routes|idle|recovery|"
-    r"patrols|hidden_dispatch|variant_hold|reactions|home|routes)|b_run8_batch1|b_run9_(?:glued|small[234])|"
-    r"b_run10_batch[345]|b_run11_batch[245678]|b_run12_batch2|b_run13_(?:shared|batch[1-4])|"
-    r"b_run14_(?:actors|switches)|b_run15_actors|f3_enemy_ai|(?:c_\w+_)?enemyupd|"
-    # Enemy behavior, actor state changes and scenario zone commands.
-    r"b_actor_(?:6d75d0_states|flip_ticks|ops[23]?|phases|requests|ticks)|"
-    r"b_run6_(?:actor_flag|align|category_six|destination_turns|rate_decay|rearm|script_floats|type33)|"
-    r"b_thing_motion_(?:ends|phases)|b_script(?:ops|_ops3|_conditions)|b_zone_(?:conditions|ops[23]?)|"
-    r"e_mid(?:[2567]|10|_f1[b-fij]?)|f_actions[13456]|f_chase[1-5]|f_easy[1-6]|"
-    r"b_f2_(?:phase_dispatchers|ops2|records)|h_f2_npc_(?:703|713d?)|i_run10_batch3|"
-    r"f_skip_(?:actors|more13|more16|npcs)|c_(?:clone_|g_)?b_(?:actor_\w+|phase_\w+|thing_motion_\w+)"
-)
-
-# Match named actor families even when an individual action shares a source
-# file with other systems. Keep the boundary at a complete family token.
-GAME_SYMBOL = re.compile(
-    r"(?:^|_)(?:actor_(?:5fa|6055e0|60bd20|60f710|61c3e0|6c|6ce|6cf0c0|6d|6d6de0|6d75d0|"
-    r"6ed9c0|6edec0|6f18a0)|variant_[ef])(?:_|$)|^(?:Npc|Item|RoomObj|Room|script_op|Scr)_"
-)
-EXCLUDED_SYMBOL = re.compile(
-    r"(?:^|_)(?:session|menu|online|net|ui|keyboard|mouse|network|stick|buttons?|message|"
-    r"packet|serialize|screen|icon|map|sprite|digit|render|display|controller|pad)(?:_|$)", re.I
-)
+US = REGIONS["US"]
 
 
-def gameplay_source(row, item_start, item_end):
-    """Choose eligible Japanese donors. The US link still has to prove each match."""
+def verified_source(row):
+    """Reuse only existing C linked in the Japanese GAME.BIN, without editing its source."""
     path = Path(row["source"])
-    source = path.stem
-    name = row["name"]
-    if row["status"] not in ("shared", "version") or row["draft"] != "False":
-        return False
-    if path.parent.name != "game" or path.suffix != ".c" or "draft" in row["source"]:
-        return False
-    if re.search(r"netscript|b_run14_zones", source) or EXCLUDED_SYMBOL.search(source):
-        return False
-    if EXCLUDED_SYMBOL.search(name):
-        return False
-    if name in ("ready_held_item_use", "func_0065C9F0"):  # controller input and an animation sound cue
-        return False
-    if GAMEPLAY.fullmatch(source) or GAME_SYMBOL.search(name):
-        return True
-    return 0 < item_start <= row["address"] <= item_end
+    return (row["status"] in ("shared", "version") and row["draft"] == "False"
+            and path.parent.name == "game" and path.suffix == ".c")
+
+
+def regional_flags(source):
+    # The JP record buffer and the array of 0x60-byte actor records share
+    # one label. On the regional discs their bases differ by 16 bytes.
+    if Path(source).name in {
+        "a_more20.c", "e_mid1.c", "e_mid_drafts2.c", "e_mid_f1b.c", "e_mid_f1e.c",
+        "e_mid_f1i.c", "e_mid_f1k.c", "objcalls.c",
+    }:
+        return " -DD_0071A000=actor_records"
+    # JP pools these two floats. The regional overlay keeps private copies
+    # beside the 6D actor's other constants.
+    if source == "src/shared/game/enemyresponse.c":
+        return " -DD_00239E14=enemy6d_min_drop -DD_00239D7C=enemy6d_turn_step"
+    return ""
 
 
 @dataclass
@@ -96,14 +70,9 @@ def compile_gameplay(game, manifest):
     if bytematch.sha256(path) != manifest[elf]["audit"]:
         raise ValueError(f"{elf}: JP progress digest changed")
     rows = bytematch.staged_rows(path, game)["game"]
-    # These recipe and item-slot helpers are scattered across files that also
-    # contain unrelated code. Select only the verified item block in each game.
-    positions = {r["name"]: r["address"] for r in rows}
-    item_start = positions.get("Item_Combine", 0)
-    item_end = positions.get("Item_TypeOfId", 0)
     files = defaultdict(set)
     for row in rows:
-        if gameplay_source(row, item_start, item_end):
+        if verified_source(row):
             files[row["source"]].add(row["name"])
 
     compilers = ROOT / "tools/compilers"
@@ -111,14 +80,11 @@ def compile_gameplay(game, manifest):
     output.mkdir(parents=True, exist_ok=True)
     for source, names in sorted(files.items()):
         cc, flags = build.compiler_for(ROOT / source, game)
-        # The US overlays use absolute loads for small globals that the JP
+        # The regional overlays use absolute loads for small globals that the JP
         # compiler addresses through GP, including the enemy route motion IDs.
         if "-sdatathreshold" not in flags:
             flags += " -sdatathreshold 0"
-        # The US games keep a separate copy of 0.001f for the 6D enemy.
-        # The Japanese games share D_00239E14 with the height-drop action.
-        if source == "src/shared/game/enemyresponse.c":
-            flags += " -DD_00239E14=enemy6d_min_drop"
+        flags += regional_flags(source)
         exe = compilers / cc / "mwccps2.exe"
         obj = output / (source.replace("/", "_") + ".o")
         raw = obj.with_suffix(".raw.o")
@@ -149,6 +115,8 @@ def compile_gameplay(game, manifest):
             table = ".rodata." + name
             code = mwo_sections.section_bytes(obj, text)
             data = mwo_sections.section_bytes(obj, table) if table in sections else b""
+            if data and sorted(rels[table]) != [(i, "R_MIPS_32", name) for i in range(0, len(data), 4)]:
+                continue
             yield Function(name, source, obj, code, rels[text], data, local)
 
 
@@ -197,6 +165,22 @@ def references(function, block):
         return symbols
 
 
+def table_matches(f, start, refs, overlay, base, size):
+    """Check every relocated case against the disc before using a switch as evidence."""
+    tables = [a for name, a in refs.items() if name.startswith("@")]
+    if not f.table:
+        return not tables
+    if len(tables) != 1 or len(f.table) % 4:
+        return False
+    offset = tables[0] - base + 64
+    if not 64 + size <= offset <= len(overlay) - len(f.table):
+        return False
+    for i, (delta,) in enumerate(struct.iter_unpack("<I", f.table)):
+        if delta % 4 or delta >= len(f.code) or struct.unpack_from("<I", overlay, offset + 4 * i)[0] != start + delta:
+            return False
+    return True
+
+
 def locate(functions, overlay, base, size):
     """Accept only distinct whole functions at aligned entry points in the retail text."""
     code = overlay[64:64 + size]
@@ -221,7 +205,7 @@ def locate(functions, overlay, base, size):
                 places.append((base + offset, refs))
         if len(places) == 1:
             address, refs = places[0]
-            if address in pointers:
+            if address in pointers and table_matches(f, address, refs, overlay, base, size):
                 candidates[address].append((f, refs))
     # Exclude aliases and internal entry points before using any of them as evidence.
     starts = sorted(candidates)
@@ -255,7 +239,7 @@ def address_shape(text):
 
 
 def drop_constants(literal, unique):
-    """Locate the 6D enemy's three floats together, including the US alignment padding."""
+    """Locate the 6D enemy's three floats together, including alignment padding."""
     names = ("D_00239E58", "D_00239D7C", "D_00239E14")
     values = [literal(name, 4) for name in names]
     if not all(len(value) == 4 for value in values):
@@ -263,7 +247,7 @@ def drop_constants(literal, unique):
     address = unique(b"".join(value + bytes(4) for value in values))
     if address is not None and address % 8 == 0:
         yield "D_00239E58", address
-        yield "D_00239D7C", address + 8
+        yield "enemy6d_turn_step", address + 8
         yield "enemy6d_min_drop", address + 16
 
 
@@ -289,7 +273,7 @@ def call_sequence(jp, us, anchors):
 
 def action_targets(jp_starts, us_starts, anchors):
     """Locate callbacks between known functions in short, order-preserving runs.
-    The US compiler can expand a small-data access and add one alignment unit.
+    The regional compiler can expand a small-data access and add one alignment unit.
     """
     jp, us = sorted(jp_starts), sorted(us_starts)
     positions = {a: i for i, a in enumerate(us)}
@@ -384,7 +368,7 @@ def retail_evidence(game, overlay, load, size, uses):
         if pos >= 0 and data.rfind(pattern) == pos:
             return load + 64 + size + pos
 
-    # A long callee can change in the middle when US globals move out of GP
+    # A long callee can change in the middle when globals move out of GP
     # range. Check both unique ends and all calls. This locates a fallback
     # helper only, never awarding it source credit.
     anchors = {functions[name]["address"]: addr for name, addr in known.items() if name in functions}
@@ -441,7 +425,7 @@ def retail_evidence(game, overlay, load, size, uses):
     yield from drop_constants(literal, unique)
 
     # The route motion IDs and two adjacent enemy action tables move out of
-    # the main executable's small-data area into the US gameplay overlay.
+    # the main executable's small-data area into the regional gameplay overlay.
     if addr := unique(literal("D_0023AE18", 8)):
         yield "D_0023AE18", addr
     if addr := unique(literal("D_0023AFD8", 16)):
@@ -465,7 +449,7 @@ def retail_evidence(game, overlay, load, size, uses):
         if oscillator in starts and (addr := unique(table + floats)):
             yield speed, addr + len(table)
 
-    # One File 1 room event tests IDs 0x13, 0x1c and 0x21. The US routine
+    # One File 1 room event tests IDs 0x13, 0x1c and 0x21. The regional routine
     # materializes its flag-pair address in the prologue instead of using GP.
     if gp is None:
         return
@@ -618,7 +602,7 @@ def link(directory, overlay, load, size, selected):
 
 def verify(version, functions, inputs):
     spec = VERSIONS[version]
-    directory = OUT / version
+    directory = ROOT / "build" / spec["region"].lower() / version
     directory.mkdir(parents=True, exist_ok=True)
     report = directory / "matches.json"
     report.unlink(missing_ok=True)
@@ -646,7 +630,7 @@ def verify(version, functions, inputs):
         raise ValueError(f"{version}: no gameplay matches")
     link(directory, overlay, load, size, selected)
     matches = [dict(name=f.name, source=f.source, address=start, size=len(f.code)) for start, f, _, _ in selected]
-    doc = dict(version=version, module="game", address=base, inputs=inputs, tools=us_tools(),
+    doc = dict(version=version, module="game", address=base, inputs=inputs, tools=gameplay_tools(),
                text_sha256=hashlib.sha256(overlay[64:64 + size]).hexdigest(),
                overlay_sha256=hashlib.sha256(overlay).hexdigest(), matches=matches)
     inventory(base, overlay[64:64 + size], matches)
@@ -656,11 +640,15 @@ def verify(version, functions, inputs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("versions", nargs="*", help="US versions from config/bytematch.json (default all)")
+    parser.add_argument("--all-regions", action="store_true", help="link all three US and both PAL builds")
+    parser.add_argument("versions", nargs="*", help="US or PAL version IDs (default all US versions)")
     args = parser.parse_args()
-    versions = args.versions or US
-    if not set(versions) <= set(US):
-        parser.error("expected a US version from config/bytematch.json")
+    supported = US + REGIONS["PAL"]
+    if args.all_regions and args.versions:
+        parser.error("choose --all-regions or individual versions")
+    versions = supported if args.all_regions else (args.versions or US)
+    if not set(versions) <= set(supported):
+        parser.error("expected a US or PAL version from config/bytematch.json")
     inputs = bytematch.input_digest()
     manifest = json.loads((ROOT / "config/progress/manifest.json").read_text())
     if manifest["inputs"] != inputs:

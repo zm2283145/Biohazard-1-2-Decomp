@@ -1,29 +1,32 @@
 {
   "inputs": "de2010185b592310679dab5b71fafc8b2908c6d8045c085605a5a4597d2299fa",
   "tools": {
-    "us_gameplay.py": "e578f1ed0ba32fcbf4da12709863ea1654f830db6bb10fcf4e75dd276a4c5db9",
+    "us_gameplay.py": "c3d7f51199bf55eb2004858a29fc4d24232e75b448f7729bcb708a9d9dde1527",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
-    "region_progress.py": "ceeb0f270acee283486f5667d58371b73b0cd99fba409826a7c9dba526ea11ed"
+    "region_progress.py": "0d52a029cd636072475b92b0bbf4b89ad765e2a9ab4b14690f055f3a6ad7414f"
   },
   "SLUS_207.65_v1.01": {
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "675e4063a3e51ddd4c3f40a7964ac955d39b4ea48684e659746cf87791deb4cf",
-    "report": "c3e245c82d51d2a919349aa5abe3c96c8a685c5bd17ed0049716c1fe59122060"
+    "audit": "033ef9e208da6c28ac89e35b94ed1176fb6274f5be420ca6e1eb18152cfb3f90",
+    "objects": "361072c3bdd47c2146f4c3e8eca9544860927f9080a9fe49bfcf11856d6999a6",
+    "report": "1118266ff59ad5c66af85789832448260d417a924ca281d1c15641bb356e04f9"
   },
   "SLUS_207.65_v2.00": {
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "dedfa650b99df324252facf94b69a8b97c12bc6ed3715b7a45fd4bd56eef2992",
-    "report": "bd46ef5c0b5d246888ba6ff5695ee1ce92a64e88ca260b7cc2347fa13f13e754"
+    "audit": "83fafe6fb9c7faab222b3c4276a85ad4640d71c26ce5ed8be64e11b5f32d4951",
+    "objects": "68cd119fe88c462096abd18d44a8d860f899979dbdaff96f0cbf73dc0efa3d5f",
+    "report": "c2441b77149adc75adec19e39a1ff9094d28fad67abcfa8cca76fcee48ef6bee"
   },
   "SLUS_209.84": {
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "80b8bbce0199f7ae2ee105ae32bd50578df09a702b515408c6f7625613347610",
-    "report": "b8ebf6d146d673300ce4472af16850fd566f9a6a1e26fef626b3a0496808f557"
+    "audit": "6e6d2c26c6a75eb19b4f92ad1b29a2f3487675de5f52592b3c9c06ebc225df80",
+    "objects": "56e765f74aaca360233d0de9739e8a5c08656e29b714ddfdce7cedf0db34b8ba",
+    "report": "4f29c4e6c827a1289b63c9086db6a7281f6eacf1081031e93da52513ab3d78ba"
   }
 }

@@ -22,7 +22,14 @@ SLUS_*
 !config/progress/SLUS_207.65_v1.01.csv
 !config/progress/SLUS_207.65_v2.00.csv
 !config/progress/SLUS_209.84.csv
+!config/progress/SLUS_207.65_v1.01.objects.json
+!config/progress/SLUS_207.65_v2.00.objects.json
+!config/progress/SLUS_209.84.objects.json
 SLES_*
+!config/progress/SLES_515.89.csv
+!config/progress/SLES_533.19.csv
+!config/progress/SLES_515.89.objects.json
+!config/progress/SLES_533.19.objects.json
 *.IRX
 *.irx
 *.AFS

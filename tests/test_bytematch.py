@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import bytematch
 import us_gameplay
-from region_progress import baseline, digest, game_rows, inventory, us_tools, verified_inventory
+from region_progress import baseline, digest, game_rows, inventory, gameplay_tools, verified_inventory
 from outbreak_report import report, units_for
 
 
@@ -116,30 +116,35 @@ class ReportTests(unittest.TestCase):
 
         # A second copy of the last float is allowed outside the group.
         self.assertEqual(check(block + block[-8:]), {
-            "D_00239E58": 0x1000, "D_00239D7C": 0x1008, "enemy6d_min_drop": 0x1010})
+            "D_00239E58": 0x1000, "enemy6d_turn_step": 0x1008, "enemy6d_min_drop": 0x1010})
         for data in (block * 2, block[:-1], b"x" + block, block[:4] + b"x" + block[5:]):
             self.assertEqual(check(data), {})
         del values["D_00239E14"]
         self.assertEqual(check(block), {})
 
-    def test_us_gameplay_donors(self):
-        def eligible(name, source="src/shared/game/a_more5.c", status="shared", draft="False"):
-            row = dict(name=name, source=source, status=status, draft=draft, address=0x2000)
-            return us_gameplay.gameplay_source(row, 0, 0)
+    def test_regional_gameplay_donors(self):
+        row = dict(source="src/shared/game/players.c", status="shared", draft="False")
+        self.assertTrue(us_gameplay.verified_source(row))
+        self.assertTrue(us_gameplay.verified_source(dict(row, source="src/SLPM_656.92/game/f_chase1.c",
+                                                         status="version")))
+        for change in (dict(source="src/shared/main/other.c"), dict(source="src/shared/game/a.s"),
+                       dict(status="skipped"), dict(status="original"), dict(status="handwritten"),
+                       dict(draft="True")):
+            self.assertFalse(us_gameplay.verified_source(row | change))
 
-        self.assertTrue(eligible("tick_actor_60bd20_primary_three"))
-        self.assertTrue(eligible("script_op_set_zone_value"))
-        self.assertTrue(eligible("func_00654B50", "src/SLPM_656.92/game/f_chase1.c", "version"))
-        self.assertFalse(eligible("tick_actor_60bd20a_primary_three"))
-        self.assertFalse(eligible("script_op_set_zone_value", "src/shared/game/netscript.c"))
-        self.assertFalse(eligible("script_op_set_session_flag"))
-        self.assertFalse(eligible("script_op_message"))
-        self.assertFalse(eligible("emit_timer_sprite", "src/shared/game/scriptops.c"))
-        self.assertFalse(eligible("emit_table_selected_timer_digit", "src/shared/game/scriptops.c"))
-        self.assertFalse(eligible("tick_actor_6c_step", "src/shared/main/other.c"))
-        self.assertFalse(eligible("tick_actor_6c_step", "src/shared/game/b_ui.c"))
-        self.assertFalse(eligible("tick_actor_6c_step", status="skipped"))
-        self.assertFalse(eligible("tick_actor_6c_step", draft="True"))
+    def test_regional_switch_targets(self):
+        table = struct.pack("<II", 0, 16)
+        f = us_gameplay.Function("action", "", Path(), bytes(32), [], table, set())
+        overlay = bytes(96) + struct.pack("<II", 0x1000, 0x1010)
+
+        def matches(data, ref=0x1020):
+            return us_gameplay.table_matches(f, 0x1000, {"@cases": ref}, data, 0x1000, 32)
+
+        self.assertTrue(matches(overlay))
+        self.assertFalse(matches(overlay[:-4]))
+        self.assertFalse(matches(overlay[:-4] + struct.pack("<I", 0x100c)))
+        self.assertFalse(matches(overlay, 0x1010))
+        self.assertFalse(matches(overlay, 0x1024))
 
     def test_us_external_symbols_require_independent_evidence(self):
         first, second = (us_gameplay.Function(n, "", Path(), b"", [], b"", set()) for n in ("a", "b"))
@@ -194,7 +199,7 @@ class ReportTests(unittest.TestCase):
 
     def test_reject_cross_revision_credit(self):
         text = bytes(32)
-        evidence = dict(version="SLUS_207.65_v1.01", module="game", inputs="build", tools=us_tools(),
+        evidence = dict(version="SLUS_207.65_v1.01", module="game", inputs="build", tools=gameplay_tools(),
                         address=0x1000,
                         overlay_sha256="overlay", text_sha256=digest(text), matches=[])
         self.assertIn(b"address,size,name,source", verified_inventory(
@@ -203,6 +208,20 @@ class ReportTests(unittest.TestCase):
                        dict(overlay_sha256="different"), dict(text_sha256="different")):
             with self.assertRaises(ValueError):
                 verified_inventory("SLUS_207.65_v1.01", "build", 0x1000, text, "overlay", evidence | change)
+
+    def test_pal_links_are_release_specific(self):
+        text = struct.pack("<8I", 0x03E00008, 0, 0, 0, 0x03E00008, 0, 0, 0)
+        donor = dict(name="one", source="src/shared/game/enemyresponse.c", address=0x1000,
+                     size=8, status="shared")
+        evidence = dict(version="SLES_515.89", module="game", inputs="build", tools=gameplay_tools(),
+                        address=0x1000, overlay_sha256="overlay", text_sha256=digest(text), matches=[{k: v for k, v in donor.items() if k != "status"}])
+        for other in ("SLES_533.19", "SLUS_207.65_v1.01"):
+            with self.assertRaises(ValueError):
+                verified_inventory(other, "build", 0x1000, text, "overlay", evidence)
+        payload = verified_inventory("SLES_515.89", "build", 0x1000, text, "overlay", evidence)
+        rows, _ = game_rows(payload, 0x1000, len(text), [donor], "PAL")
+        self.assertEqual([r["status"] for r in rows], ["shared", "original"])
+        self.assertEqual(rows[1]["name"], "pal_func_00001010")
 
     def test_reject_invalid_us_link(self):
         match = dict(name="one", source="src/shared/game/b_run13_shared.c", address=0x1000,

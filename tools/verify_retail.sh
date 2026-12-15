@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Verify a private local copy on a Linux filesystem, including when launched from WSL.
 set -euo pipefail
-if (( $# > 1 )) || [[ ${1:-} != "" && $1 != "--us" ]]; then
-    echo "Usage: bash tools/verify_retail.sh [--us]" >&2
+if (( $# > 1 )) || [[ ${1:-} != "" && $1 != "--us" && $1 != "--all-regions" ]]; then
+    echo "Usage: bash tools/verify_retail.sh [--us|--all-regions]" >&2
     exit 2
 fi
 src=$(cd "$(dirname "$0")/.." && pwd)
@@ -42,17 +42,26 @@ for v in json.loads(Path("config/versions.json").read_text()).values():
 PY
 python -I tools/bytematch.py verify
 cp -r build/bytematch "$src/build/"
-if [[ ${1:-} == "--us" ]]; then
+if [[ ${1:-} == "--us" || ${1:-} == "--all-regions" ]]; then
     versions=(SLUS_207.65_v1.01 SLUS_207.65_v2.00 SLUS_209.84)
+    stage=(--stage-us)
+    if [[ $1 == "--all-regions" ]]; then
+        versions+=(SLES_515.89 SLES_533.19)
+        stage+=(--stage-pal)
+    fi
     for version in "${versions[@]}"; do
         cp -r "$src/orig/$version" orig/
     done
     python -I tools/bytematch.py stage
-    python -I tools/us_gameplay.py
-    python -I tools/region_progress.py --stage-us
+    python -I tools/us_gameplay.py "${versions[@]}"
+    python -I tools/region_objects.py "${versions[@]}"
+    python -I tools/region_progress.py "${stage[@]}"
     for version in "${versions[@]}"; do
-        mkdir -p "$src/build/us/$version"
-        cp "build/us/$version/matches.json" "$src/build/us/$version/"
+        region=us
+        if [[ $version == SLES_* ]]; then region=pal; fi
+        mkdir -p "$src/build/$region/$version" "$src/build/regions/$version"
+        cp "build/$region/$version/matches.json" "$src/build/$region/$version/"
+        cp "build/regions/$version/objects.json" "$src/build/regions/$version/"
     done
 fi
 echo "Done. The temporary Linux build is at $work."

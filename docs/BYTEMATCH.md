@@ -15,11 +15,12 @@ rebuilt the full retail file byte for byte.
 
 The US and PAL reports track the main executable and every program overlay on each disc.
 Both US revisions of the first game share a serial. Their version suffixes keep them separate.
-The US gameplay links use existing matching C. A function earns its own code size only after
-linking at its US address and passing a comparison of the complete unpacked gameplay overlay.
-The original disc files are checked separately. Bytes carried over from retail earn no credit.
-Both PAL releases still show measured sizes only. The PAL release of File #2 includes five
-language overlays.
+Each regional build reuses Japanese C where the linked bytes match at the regional address.
+The verifier checks the entire unpacked gameplay overlay, the main executable's text and each
+other linked overlay's text. A link can include bytes from the original disc to fill gaps.
+Only live C sections with matching addresses and sizes earn credit. The PAL release of File #2
+also includes five language overlays. Files without a verified link retain their measured size
+and zero credit.
 
 For these versions, the main executable's text ends at the first VU program. The rest of
 the file-backed load segment counts as data. Overlay sizes come from the MWo3 headers
@@ -45,12 +46,15 @@ Run `python -I tools/region_progress.py --verify` with the five discs' program f
   sized labels only, exclude the original handwritten routines and treat 37 assembly routines
   in C files in each main executable as C. ByteMatch leaves those routines out of the C numerator.
 
-The US function inventory covers the gameplay overlay only. It uses direct jump and call
-targets, aligned starts after returns and tail calls, and verified link addresses. Unnamed
-ranges may include padding or more than one function. Treat those counts as provisional.
-The code and data bars still cover all modules. A US source file earns fully linked credit
-only if every known gameplay function in its Japanese source inventory also links in the US
-revision. Data and unlinked instructions always stay outside that credit.
+The US and PAL gameplay inventories use direct jump and call targets, aligned starts after
+returns and tail calls, and verified link addresses. An unnamed range may include padding or
+more than one function. Outside GAME.BIN the regional reports list verified functions only.
+Unidentified code still contributes to the total code bytes. Use the byte bars for regional
+comparisons. The number of functions remaining outside Japan is unknown.
+
+A regional source file earns fully linked credit only when every known function in the
+corresponding Japanese unit links in that release. The linker checks the targets of jump
+tables separately. These checks and the identification of constants do not earn data credit.
 
 Choose an executable or overlay to see its code and data together. Game code, Sony SDK,
 middleware, runtime and subsystem filters use source paths and symbol families. Mixed files
@@ -69,6 +73,7 @@ python -I tools/bytematch.py build
 python -I tools/bytematch.py stage
 python -I tools/bytematch.py ci
 python -I tests/test_bytematch.py
+python -I tests/test_region_objects.py
 python -I tools/firewall.py
 ```
 
@@ -82,40 +87,44 @@ function names, addresses, sizes, source paths, flags and hashes. The draft flag
 scanning conditional blocks. It helps locate work and never awards credit. The skip flag
 applies to the shared definition even when another source supplies the function.
 
-## Updating US gameplay
+## Updating US and PAL progress
 
-After staging Japanese progress, place each US program file under its own version in
-`orig/`. Use the same Linux environment and compiler installation as the Japanese build.
+First build both Japanese versions and stage their progress in the same Linux checkout.
+Keep the Japanese link maps, objects and original files in place. Put each regional disc's
+program files under its own `orig/<version>/` directory, then run the following commands.
 
 ```sh
-python -I tools/us_gameplay.py
-python -I tools/region_progress.py --stage-us
-python -I tools/region_progress.py
+python -I tools/us_gameplay.py --all-regions
+python -I tools/region_objects.py
+python -I tools/region_progress.py --stage-us --stage-pal
+python -I tools/region_progress.py --verify
 ```
 
-Keep the Japanese gameplay overlay and main executable under `orig/` as well. The verifier
-checks their hashes and uses them to identify US call destinations and tables when a single
-caller supplies an address. Without those files, functions that need this evidence stay
-uncredited. The verifier checks the linked US bytes and the source object for every credited
-function. Identifying a call destination or a table awards no credit by itself.
+The first command builds C for GAME.BIN. It checks switch destinations, external references
+and the final linked bytes. The second reuses the object sections in the Japanese link maps
+for the other modules. An address inferred from a reference does not give the referenced
+function any credit. Ambiguous, overlapping and unsupported placements stay uncredited.
+Both tools accept individual release IDs. Without arguments, `us_gameplay.py` builds the
+three US versions and `region_objects.py` checks all five regional versions.
 
-The first command builds each gameplay overlay and writes private results under
-`build/us/<version>/`. Staging verifies the US discs and records only function metadata
-and hashes in the three US CSVs and `config/progress/us.json`. Review these with the
-source changes. Run the last command without discs to reproduce the three US and two
-PAL reports from the metadata. Use `--verify` to check the five discs as well.
+The private evidence is under `build/us/`, `build/pal/` and `build/regions/`. Staging reads
+the corresponding discs and evidence. It writes function metadata and hashes to the regional
+CSVs, `*.objects.json`, `us.json` and `pal.json` under `config/progress/`. The two staging flags
+can run separately. Rebuild both regions whenever the shared inputs change. To reproduce the
+five reports without discs, run `python -I tools/region_progress.py`.
 
-For a fresh WSL build of both Japanese games and all three US gameplay overlays, use
-`bash tools/verify_retail.sh --us`. It copies the private reports back to the checkout.
-Run `python tools/bytematch.py stage` followed by `python tools/region_progress.py --stage-us`
-there to refresh both sets of progress files.
+For a fresh Linux build from a Windows checkout in WSL, run
+`bash tools/verify_retail.sh --all-regions`. It copies the private evidence back to the checkout.
+There, run `python tools/bytematch.py stage` followed by
+`python tools/region_progress.py --stage-us --stage-pal`. The older `--us` option still
+checks just the Japanese and US releases.
 
 ## Continuous integration
 
 On a push to this fork's `main`, GitHub Actions checks the metadata against the inputs,
 regenerates the Japanese objdiff v2 JSON and compares both SHA-256 hashes with the local results.
-CI has no discs and cannot independently verify the retail link. It checks the three US reports
-against their hashes, generates the two PAL reports from their inventories and uploads only
+CI has no discs and cannot independently verify the retail link. It checks all three US and both
+PAL reports against their hashes and uploads only
 `report.json` in each of seven `<version>_report` artifacts, following the
 [ByteMatch artifact format](https://bytematch.dev/docs/getting-started). A stale source digest,
 unexpected fields, overlapping functions or a changed report hash stop publication.
