@@ -9442,12 +9442,14 @@ game,play_motion_3a_plus_variant,0x67daf0,168,shared,src/shared/game/b_thing_mot
 game,func_0067DBA0,0x67dba0,432,version,src/SLPM_656.92/game/f_easy5.c,False,False,True
 game,func_0066EE30,0x67dd50,428,shared,src/shared/game/enemytrigger.c,False,False,True
 game,func_0066EFE0,0x67df00,396,shared,src/shared/game/enemytrigger.c,False,False,True
-game,func_0067E090,0x67e090,216,original,,False,False,True
+game,func_0067E090,0x67e090,112,version,src/SLPM_656.92/game/enemyfade.c,False,False,True
+game,func_0067E100,0x67e100,104,version,src/SLPM_656.92/game/enemyfade.c,False,False,True
 game,func_0066F250,0x67e170,56,shared,src/shared/game/b_misc.c,False,False,True
 game,func_0066F290,0x67e1b0,112,version,src/SLPM_656.92/game/f_skip_small.c,True,False,True
 game,lookup_room_relocation,0x67e220,264,shared,src/shared/game/enemytrigger.c,False,False,True
 game,set_hidden_phase_two_and_tail_select_motion_32,0x67e330,24,shared,src/shared/game/b_stubs.c,False,False,True
-game,func_0067E350,0x67e350,216,original,,False,False,True
+game,func_0067E350,0x67e350,112,version,src/SLPM_656.92/game/enemyfade.c,False,False,True
+game,func_0067E3C0,0x67e3c0,104,version,src/SLPM_656.92/game/enemyfade.c,False,False,True
 game,func_0067E430,0x67e430,240,version,src/SLPM_656.92/game/c_g_b_actor_ticks.c,False,False,True
 game,func_0067E520,0x67e520,72,version,src/SLPM_656.92/game/b_f2_ops2.c,False,False,True
 game,f2_func_0067E570,0x67e570,8,version,src/SLPM_656.92/game/c_f2_small.c,False,False,True

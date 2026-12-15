@@ -255,3 +255,8 @@ RoomObj_LoadPlacementsF2 = 0x00688BC0; // type:func guess
 load_scene_text_packs = 0x006BA8C0; // type:func guess
 load_door_recordsF2 = 0x006BAD50; // type:func guess
 load_loading_messageF2 = 0x006BB200; // type:func guess
+
+// File 2 enemy fades. Steps 0 and 4 of each table call the function just after its dispatcher.
+// These entry points correspond to func_0066F1E0 and func_0066F4A0 in File 1.
+func_0067E100 = 0x0067E100; // type:func
+func_0067E3C0 = 0x0067E3C0; // type:func
