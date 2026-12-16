@@ -65,15 +65,6 @@ typedef struct {
     s32 unk530[3];      /* 0x530: per entry (2: does not count) */
 } Work23BEA4;
 
-/* What func_005D1D50 draws a picture at. */
-typedef struct {
-    s32 unk0;
-    s16 unk4;
-    s16 unk6;
-    s16 w;
-    s16 h;
-} SpriteAt;
-
 extern u8 D_00306659[];         /* (Options) how the title is entered next */
 extern s32 D_0023BE98;
 extern u32 D_0023BE14;          /* players */
@@ -176,7 +167,6 @@ void release_motion_family0(void);
 void reload_current_room_resources_and_publish_room_group_under_loading_gate_candidate(void);
 void rescache_alloc_load_variantA(s32 id, void *buf);
 void initialize_render_state_if_flag_clear(void);
-void func_005D1D50(void *pic, SpriteAt *at, s32 n, u32 color, s32 a);
 void func_001CFC50(void);
 void func_005BA2B0(void);
 
@@ -579,6 +569,67 @@ test:
     }
 }
 
+/* Draws n sprites in color using an explicit picture UV rectangle (or solid boxes when kind is nonzero). */
+void RoomChange_DrawSprites(Sprite2 *s, SpritePicW *d, s32 n, u32 color, s32 opaque) {
+    /* match: kept in the optimize_for_size off block and written with gotos to match the original loop. */
+    u32 tex;
+    SpriteBox b;
+    SpriteQuad q;
+    SpriteQuad *qp;
+    s32 i;
+
+    i = 0;
+    goto test;
+loop: {
+    if (s->kind == 0) {
+        tex = D_0023BEA4[d->tex + 3];
+        qp = &q;
+        if (tex != 0) {
+            if (opaque == 0) {
+                publish_combined_render_mode(4, 5);
+            } else {
+                publish_combined_render_mode(4, 1);
+            }
+            flSetRenderState(0x63, 0x10000);
+            flSetRenderState(0x6C, 0);
+            admit_texture_palette_residency(1, &tex);
+            flSetRenderState(4, tex);
+            qp->x = s->x;
+            qp->y = s->y;
+            qp->w = s->w;
+            qp->h = s->h;
+            qp->color = color;
+            if (s->flip) {
+                qp->u0 = d->u + d->w - 1;
+                qp->u1 = d->u;
+                qp->v0 = d->v;
+                qp->v1 = d->v + d->h - 1;
+            } else {
+                qp->u0 = d->u;
+                qp->u1 = d->u + d->w - 1;
+                qp->v0 = d->v;
+                qp->v1 = d->v + d->h - 1;
+            }
+            emit_textured_sprite_from_desc(qp);
+        }
+    } else {
+        publish_combined_render_mode(4, 5);
+        b.x0 = s->x;
+        b.y0 = s->y;
+        b.x1 = b.x0 + s->w;
+        b.y1 = b.y0 + s->h;
+        b.color = color;
+        net_flps0004(&b);
+    }
+    i++;
+    s++;
+}
+test:
+    if (i < n) {
+        goto loop;
+    }
+}
+
 #pragma pop
 
 /* Kevin (character 1) is playing. */
@@ -890,28 +941,28 @@ void func_005CEBF0(void) {
 /* Draws the picture D_006D9A78 (0x20 by 0x19) and the two sprites of D_006D9A60, and steps the
    work's unk31C. */
 void func_005D2050(void) {
-    SpriteAt at;
+    SpritePicW at;
 
-    at.unk0 = 5;
-    at.unk4 = ((Work23BEA4 *)D_0023BEA4)->unk31C;
+    at.tex = 5;
+    at.u = ((Work23BEA4 *)D_0023BEA4)->unk31C;
     at.w = 0x20;
     at.h = 0x19;
-    at.unk6 = 0;
-    func_005D1D50(D_006D9A78, &at, 1, 0xFF804000, 0);
+    at.v = 0;
+    RoomChange_DrawSprites((Sprite2 *)D_006D9A78, &at, 1, 0xFF804000, 0);
     func_005D1B20(D_006D9A60, 2, -1, 0);
     ((Work23BEA4 *)D_0023BEA4)->unk31C = (((Work23BEA4 *)D_0023BEA4)->unk31C + 1) & 0x1F;
 }
 
 /* Draws picture n + 5 of D_006D98F0 (0x20 square) and steps the work's unk31C. */
 void func_005D20E0(u16 n) {
-    SpriteAt at;
+    SpritePicW at;
 
-    at.unk0 = 5;
-    at.unk4 = ((Work23BEA4 *)D_0023BEA4)->unk31C;
+    at.tex = 5;
+    at.u = ((Work23BEA4 *)D_0023BEA4)->unk31C;
     at.w = 0x20;
     at.h = 0x20;
-    at.unk6 = 0;
-    func_005D1D50(&D_006D98F0[n + 5], &at, 1, 0xFF804000, 0);
+    at.v = 0;
+    RoomChange_DrawSprites((Sprite2 *)&D_006D98F0[n + 5], &at, 1, 0xFF804000, 0);
     ((Work23BEA4 *)D_0023BEA4)->unk31C = (((Work23BEA4 *)D_0023BEA4)->unk31C + 1) & 0x1F;
 }
 

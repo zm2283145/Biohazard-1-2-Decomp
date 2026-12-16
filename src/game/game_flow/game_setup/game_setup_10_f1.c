@@ -221,7 +221,7 @@ extern char D_0070A230[];
 s32 sprintf(char *buf, const char *fmt, ...);
 void func_005A5FC0(void *o);
 void start_named_AFS_member(s32 n, const char *name);
-void claim_and_bind_face_motion_instance_candidate(void *o, u16 a, u8 b, u16 c);
+void Char_BindFaceMotionSlot(void *owner, u16 kind, u16 group, u16 id);
 
 /* Applies one cutscene command to an actor: 0 places and turns it, 1 sets its animation and size, 2 its aim, 3
    binds a face motion by file name, 4 whether it casts a shadow, 5 and 6 two more timed values. */
@@ -297,7 +297,7 @@ void apply_seven_cutscene_actor_command_kinds_candidate(CueActor *o, CueCommand 
     case 3:
         sprintf(name, D_0070A230, D_003065AA[0], D_0035FFD0.a, c->w[0].h.hi, (s8)(o->variant == 0 ? o->character + 1 : 0));
         start_named_AFS_member(2, name);
-        claim_and_bind_face_motion_instance_candidate(o, c->w[1].h.lo, D_0035FFD0.a, c->w[0].h.hi);
+        Char_BindFaceMotionSlot(o, c->w[1].h.lo, D_0035FFD0.a, c->w[0].h.hi);
         break;
     case 4:
         o->castsShadow = c->w[4].i;

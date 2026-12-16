@@ -153,8 +153,8 @@ game	0054DF80	91	func_0054DF80	left	63B190 63B140 639430 55EFF0 5A4FF0 55EFB0 55
 game	0054E0F0	104	func_0054E0F0	left	63B190 63B140 642CF0 55EFF0 5A4FF0 55EFB0 55EB00 5A4BF0
 game	0054E290	355	func_0054E290	left	63B190 63B140 5A4BF0 55EFB0 642CF0 55EB00 55EFF0 5A4FF0 639B90 639E50 543620
 game	0054E820	66	request_actor_bone_offset_child_resource64_with_callback580230_candidate	C	627180
-game	0054E930	98	construct_actor_bone_offset_resource65_with_callback57fd50_candidate	left	626F40 6279E0 564530 627020
-game	0054EAC0	72	emit_child_resources66_67_from_work_matrix_and_surface_height_candidate	left	627170 5F2BE0
+game	0054E930	98	Eff_SpawnBoneFollow65	C	626F40 6279E0 564530 627020
+game	0054EAC0	72	Eff_StepBoneFollow65Children	C	627170 5F2BE0
 game	0054EBE0	312	update_child_resource65_delay_follow_and_detach_work_candidate	left	627920 626970 5641B0 564560 54EAC0 6278A0
 game	0054F0C0	82	update_camera_adjusted_effect	C	627920 626970 6272B0 6278A0
 game	0054F210	439	func_00550220	left	543730 597380
@@ -321,7 +321,7 @@ game	0055BF00	390	func_0055BF00	left	63B190 63B140 5A4BF0 55EFB0 642CF0 55EFF0 5
 game	0055C520	111	f2_func_0055C520	C	63B190 63B140 5A4BF0 55EFB0 55EFF0 5A4FF0 55EB00 590380
 game	0055C6E0	97	play_hidden_flag_action30	C	63B190 63B140 5A4BF0 55EFB0 55EFF0 5A4FF0 55EB00
 game	0055C870	111	func_0055C870	C	63B190 63B140 5A4BF0 55EFB0 55EFF0 5A4FF0 55EB00 590380
-game	0055CA30	205	align_action30_pose_to_saved_goal_plus_motion_delta_then_complete_event	C	63B190 63B140 5A4BF0 55EFB0 55EFF0 5A4FF0 639B90 639E50 55EB00 590380
+game	0055CA30	205	Char_AlignAction30ToGoal	C	63B190 63B140 5A4BF0 55EFB0 55EFF0 5A4FF0 639B90 639E50 55EB00 590380
 game	0055CD70	314	func_0055CD70	left	63B190 63B140 5A4BF0 55EFB0 642CF0 55EFF0 639B90 639E50 55EB00 5A4FF0
 game	0055D260	117	delay_action3d_motion	C	63B190 63B140 55EFF0 5A4FF0 55EB00 590380 5A4BF0 55EFB0
 game	0055D440	64	func_0055D440	C	63B190 63B140 55EFF0 5A4FF0 55EFB0 55EB00
@@ -1118,7 +1118,7 @@ game	005A94C0	116	func_005A7F90	left	545800
 game	005A9690	14	set_three_model_instance_scale_fields	C	
 game	005A96D0	48	expire_resource_visual_task_when_timer_or_owner_action_gate_fails_candidate	C	5A9790 564B20 545800
 game	005A9790	91	resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate	C	588B20 588BF0 564FA0 5A9900
-game	005A9900	111	follow_resource_instance_from_normalized_actor_joint_basis_and_scaled_offset_candidate	left	
+game	005A9900	111	Item_FollowBoneBasis	left	
 game	005A9AC0	170	func_005A8590	left	564FA0 5B3B70 564B20 545800
 game	005A9D70	98	emit_periodic_random_resource_effect_at_owner_joint_during_motion_d0_candidate	left	5AFCA0 545800
 game	005A9F00	109	start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate	C	588650 543080 585E20 545800
@@ -1576,7 +1576,7 @@ game	005D1D60	620	func_005D1D60	left	5D1BA0 5D2D80 5D3340 5D32B0 5D3250
 game	005D2710	274	func_005D2710	left	5D1BA0 5D2D80 5D32B0 63BD60
 game	005D2B60	136	func_005D2B60	left	5D1BA0 5D2D80 5D32B0 5D31D0
 game	005D2D80	140	func_005D1B20	C	
-game	005D2FB0	134	func_005D1D50	left	
+game	005D2FB0	134	RoomChange_DrawSprites	C	
 game	005D31D0	32	func_005D1F70	C	
 game	005D3250	23	func_005D1FF0	C	
 game	005D32B0	34	func_005D2050	C	5D2FB0 5D2D80
@@ -2793,7 +2793,7 @@ game	00652CA0	2	func_00652CA0	C
 game	00652CB0	27	func_0064A670	C	
 game	00652D20	2	func_00652D20	C	653100
 game	00652D30	161	func_0064A6F0	left	
-game	00652FC0	77	claim_and_bind_face_motion_instance_candidate	left	
+game	00652FC0	77	Char_BindFaceMotionSlot	C	
 game	00653100	173	advance_face_motion_weights_and_apply_node_matrices_candidate	left	6533C0
 game	006533C0	217	blend_six_face_matrix_banks_and_rebuild_basis_candidate	left	
 game	00653730	27	func_00653730	C	653E70
@@ -3234,7 +3234,7 @@ game	00672240	56	func_00672240	C	66BE60
 game	00672320	49	script_op_set_type_five_indexed_halfword	C	59A7C0
 game	006723F0	63	func_006723F0	C	5AA360 59A7C0
 game	006724F0	10	script_op_halfword_adapter_570120	C	543120
-game	00672520	146	script_op_draw_eight_digit_tick_timer_candidate	left	672770
+game	00672520	146	ScriptOp_DrawTickTimer	C	672770
 game	00672770	54	emit_table_selected_timer_digit	C	
 game	00672850	51	func_00660F70	C	59A7C0
 game	00672920	117	script_op_random_filtered_type_five	C	5AA360 59A7C0

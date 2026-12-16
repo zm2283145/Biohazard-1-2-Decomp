@@ -99,8 +99,10 @@ enter_actor_action_one_d7 = 0x0054D560; // type:func guess
 tick_actor_cdd_metric_and_enter_d8 = 0x0054D740; // type:func guess
 tick_actor_cdd_metric_and_enter_d9 = 0x0054D7D0; // type:func guess
 request_actor_bone_offset_child_resource64_with_callback580230_candidate = 0x0054E820; // type:func
-construct_actor_bone_offset_resource65_with_callback57fd50_candidate = 0x0054E930; // type:func
-emit_child_resources66_67_from_work_matrix_and_surface_height_candidate = 0x0054EAC0; // type:func
+// src: BEHAVIOUR spawns child effect 0x65 at the target enemy bone offset
+Eff_SpawnBoneFollow65 = 0x0054E930; // type:func
+// src: BEHAVIOUR emits child effects 0x66 and floor-snapped 0x67 from effect 0x65
+Eff_StepBoneFollow65Children = 0x0054EAC0; // type:func
 update_child_resource65_delay_follow_and_detach_work_candidate = 0x0054EBE0; // type:func
 update_camera_adjusted_effect = 0x0054F0C0; // type:func guess
 func_00550220 = 0x0054F210; // type:func
@@ -178,7 +180,8 @@ f2_func_00559DB0 = 0x00559DB0; // type:func
 choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window = 0x0055B8B0; // type:func
 f2_func_0055C520 = 0x0055C520; // type:func
 play_hidden_flag_action30 = 0x0055C6E0; // type:func guess
-align_action30_pose_to_saved_goal_plus_motion_delta_then_complete_event = 0x0055CA30; // type:func
+// src: BEHAVIOUR eases action 0x30 character pose to saved goal plus motion travel
+Char_AlignAction30ToGoal = 0x0055CA30; // type:func
 delay_action3d_motion = 0x0055D260; // type:func guess
 f2_func_0055D6D0 = 0x0055D6D0; // type:func
 play_paired_related_actor_motion = 0x0055DF20; // type:func guess
@@ -628,7 +631,8 @@ func_005A7F90 = 0x005A94C0; // type:func
 set_three_model_instance_scale_fields = 0x005A9690; // type:func guess
 expire_resource_visual_task_when_timer_or_owner_action_gate_fails_candidate = 0x005A96D0; // type:func
 resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate = 0x005A9790; // type:func
-follow_resource_instance_from_normalized_actor_joint_basis_and_scaled_offset_candidate = 0x005A9900; // type:func
+// src: BEHAVIOUR aligns an attached item matrix and offset to a normalized character bone
+Item_FollowBoneBasis = 0x005A9900; // type:func
 func_005A8590 = 0x005A9AC0; // type:func
 emit_periodic_random_resource_effect_at_owner_joint_during_motion_d0_candidate = 0x005A9D70; // type:func
 start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate = 0x005A9F00; // type:func
@@ -863,7 +867,8 @@ func_005CE900 = 0x005CFC50; // type:func
 func_005CEB60 = 0x005CFEB0; // type:func
 func_005CEBF0 = 0x005CFF40; // type:func
 func_005D1B20 = 0x005D2D80; // type:func
-func_005D1D50 = 0x005D2FB0; // type:func
+// src: BEHAVIOUR draws a sprite list using an explicit picture UV rectangle
+RoomChange_DrawSprites = 0x005D2FB0; // type:func
 func_005D1F70 = 0x005D31D0; // type:func
 func_005D1FF0 = 0x005D3250; // type:func
 func_005D2050 = 0x005D32B0; // type:func
@@ -1352,7 +1357,8 @@ initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion =
 func_0064A530 = 0x00652B70; // type:func
 func_0064A670 = 0x00652CB0; // type:func
 func_0064A6F0 = 0x00652D30; // type:func
-claim_and_bind_face_motion_instance_candidate = 0x00652FC0; // type:func
+// src: BEHAVIOUR claims a free face-motion slot and binds its target and five tracks
+Char_BindFaceMotionSlot = 0x00652FC0; // type:func
 advance_face_motion_weights_and_apply_node_matrices_candidate = 0x00653100; // type:func
 blend_six_face_matrix_banks_and_rebuild_basis_candidate = 0x006533C0; // type:func
 f2_func_006567C0 = 0x006567C0; // type:func
@@ -1577,7 +1583,8 @@ Scr_TimerOff = 0x006721D0; // type:func
 script_op_change_global_byte = 0x00672200; // type:func guess
 script_op_set_type_five_indexed_halfword = 0x00672320; // type:func
 script_op_halfword_adapter_570120 = 0x006724F0; // type:func
-script_op_draw_eight_digit_tick_timer_candidate = 0x00672520; // type:func
+// src: BEHAVIOUR draws the eight-digit MM:SS:CC countdown timer for a script op
+ScriptOp_DrawTickTimer = 0x00672520; // type:func
 emit_table_selected_timer_digit = 0x00672770; // type:func guess
 func_00660F70 = 0x00672850; // type:func
 script_op_restart_type_five_with_byte6e = 0x00672B00; // type:func

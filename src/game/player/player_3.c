@@ -13,6 +13,7 @@
 #include "zone.h"
 #include "options.h"
 #include "gamedecl.h"
+#include "actor_step.h"
 #include "vu0.h"
 #include "task.h"
 #include "camera.h"
@@ -210,9 +211,9 @@ void service_scripted_motion_callback_only_for_secondary23(DrawObjFull *o);
 
 extern s32 D_0023BF1C;
 extern s32 D_0023BF18;
-extern u8 D_0070F7B0[];
-extern u8 D_0070F770[];
-extern s32 D_0070F670[];
+extern FaceMotionSlot D_0070F7B0[];
+extern FaceMotionTarget D_0070F770[];
+extern FaceMotionBank D_0070F670[];
 
 int is_session_submode_1_or_2(void);
 void mark_player_has_item(u8 a, u8 *b);
@@ -1564,8 +1565,43 @@ void func_0064A670(void) {
     memset(D_0070F7B0, 0, 0x100);
     memset(D_0070F770, 0, 0x40);
     memset(D_0070F670, 0, 0x100);
-    D_0070F670[0] = *(s32 *)&D_00306590.unk70[4] + 0x6000;
+    D_0070F670[0].offsets = (s32 *)(*(s32 *)&D_00306590.unk70[4] + 0x6000);
 }
+
+/* Claims a free face-motion slot for owner and binds its target index and five track pointers from the bank. */
+/* match: optimization_level 4 keeps the scaled slot offset live across the inner target and bank loops. */
+#pragma push
+#pragma optimization_level 4
+void Char_BindFaceMotionSlot(void *owner, u16 kind, u16 group, u16 id) {
+    s32 i;
+    s32 j;
+    s32 k;
+
+    for (i = 0; i < 8; i++) {
+        if (D_0070F7B0[i].active == 0) {
+            for (j = 0; j < D_0023BF1C; j++) {
+                if (D_0070F770[j].owner == owner && D_0070F770[j].kind == kind) {
+                    D_0070F7B0[i].targetIdx = j;
+                    break;
+                }
+            }
+            for (j = 0; j < D_0023BF18; j++) {
+                if (D_0070F670[j].group == group && D_0070F670[j].id == id) {
+                    s32 *base = D_0070F670[j].offsets;
+                    for (k = 0; k < 5; k++) {
+                        D_0070F7B0[i].tracks[k] = (u8 *)base + base[k];
+                    }
+                    break;
+                }
+            }
+            D_0070F7B0[i].active = 1;
+            D_0070F7B0[i].frame = 0;
+            D_0070F7B0[i].owner = owner;
+            break;
+        }
+    }
+}
+#pragma pop
 
 /* Plays the sounds, variant sounds and collision events of the 67ce70 actor's motions as their listed frames pass. */
 void dispatch_actor_67ce70_primary_motion_sound_variant_and_collision_crossings_candidate(Thing *t, f32 speed) {

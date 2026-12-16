@@ -171,7 +171,7 @@ address,size,name,source
 0x57f490,1280,,
 0x57f990,264,request_actor_bone_offset_child_resource64_with_callback580230_candidate,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
 0x57faa0,400,,
-0x57fc30,288,,
+0x57fc30,288,Eff_StepBoneFollow65Children,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
 0x57fd50,1248,,
 0x580230,328,update_camera_adjusted_effect,src/game/not_sorted_yet/not_sorted_yet.c
 0x580380,1680,,
@@ -974,7 +974,7 @@ address,size,name,source
 0x5c57d0,16,,
 0x5c57e0,80,collision_proxy_set_or_clear_auxiliary_bit_and_optionally_deactivate_candidate,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x5c5830,16,,
-0x5c5840,384,,
+0x5c5840,376,Zone_StepShutterHit,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x5c59c0,60,Zone_ItemAllows,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x5c5a00,288,,
 0x5c5b20,128,,
@@ -1146,7 +1146,7 @@ address,size,name,source
 0x5d50b0,12,Char_StartMotionRef,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x5d50c0,1168,,
 0x5d5550,336,select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
-0x5d56a0,256,,
+0x5d56a0,244,Char_BlendTwoMotions,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5d57a0,372,advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5d5920,64,or_packed_low_and_high_nibbles_into_two_primary_animation_channel_flags_candidate,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x5d5960,8,return_one_actor_action_admission_stub,src/game/not_sorted_yet/not_sorted_yet_5.c
@@ -1184,7 +1184,7 @@ address,size,name,source
 0x5d8820,480,,
 0x5d8a00,56,set_three_model_instance_scale_fields,src/game/not_sorted_yet/not_sorted_yet.c
 0x5d8a40,192,expire_resource_visual_task_when_timer_or_owner_action_gate_fails_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
-0x5d8b00,368,,
+0x5d8b00,364,resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x5d8c70,448,,
 0x5d8e30,688,,
 0x5d90e0,400,,
@@ -1239,7 +1239,7 @@ address,size,name,source
 0x5de7f0,976,,
 0x5debc0,72,spawn_effect62_at_position_with_flag80_candidate,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x5dec10,128,spawn_yaw_effect5c_then_selector5_directional_burst_candidate,src/game/not_sorted_yet/not_sorted_yet_16.c
-0x5dec90,352,,
+0x5dec90,352,Eff_SpawnTurned5cPairs,src/game/not_sorted_yet/not_sorted_yet_16.c
 0x5dedf0,368,,
 0x5def60,188,construct_type1a_effect_copying_parent_matrix_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5df020,256,,
@@ -1654,7 +1654,7 @@ address,size,name,source
 0x602650,896,,
 0x6029d0,496,,
 0x602bc0,576,,
-0x602e00,544,,
+0x602e00,540,RoomChange_DrawSprites,src/game/game_flow/room_change/room_change.c
 0x603020,136,func_005D1F70,src/game/game_flow/room_change/room_change_2.c
 0x6030b0,92,func_005D1FF0,src/game/game_flow/room_change/room_change.c
 0x603110,144,func_005D2050,src/game/game_flow/room_change/room_change.c
@@ -2010,7 +2010,7 @@ address,size,name,source
 0x6255d0,60,Npc_GetLifeState,src/game/player/commands/commands_3.c
 0x625610,304,poll_actor_command_transition_and_route_primary_state_candidate,src/game/player/commands/commands.c
 0x625740,388,tick_actor_related_record_retry_sequence_candidate,src/game/player/commands/commands_3.c
-0x6258d0,800,,
+0x6258d0,788,tick_actor_saved_transform_restore_sequence_candidate,src/game/player/commands/commands_3.c
 0x625bf0,1168,,
 0x626080,60,publish_zero_actor_transition_payload_candidate,src/game/player/commands/commands_3.c
 0x6260c0,60,publish_actor_transition_pair_payload_candidate,src/game/player/commands/commands_3.c
@@ -2746,10 +2746,10 @@ address,size,name,source
 0x67bf90,268,initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion,src/game/player/player_f1.c
 0x67c0a0,320,,
 0x67c1e0,16,,
-0x67c1f0,128,,
+0x67c1f0,116,func_0064A670,src/game/player/player_3.c
 0x67c270,16,,
 0x67c280,688,,
-0x67c530,320,,
+0x67c530,312,Char_BindFaceMotionSlot,src/game/player/player_3.c
 0x67c670,704,,
 0x67c930,880,,
 0x67cca0,256,,
@@ -3022,7 +3022,7 @@ address,size,name,source
 0x6905e0,64,,
 0x690620,64,,
 0x690660,64,,
-0x6906a0,272,,
+0x6906a0,260,script_op_adjust_actor_matrix,src/game/scripts/scripts_11_f1.c
 0x6907b0,208,,
 0x690880,208,,
 0x690950,208,,
@@ -3711,7 +3711,7 @@ address,size,name,source
 0x6bd460,136,clear_script_roster_selector_on_room_mismatch_and_return_one_candidate,src/game/other_characters/scripted_jobs/scripted_jobs.c
 0x6bd4f0,24,test_unsigned_target_byte_54f_against_unreachable_mask_and_return_one,src/game/other_characters/scripted_jobs/scripted_jobs.c
 0x6bd510,84,Npc_StopFollowing,src/game/other_characters/scripted_jobs/scripted_jobs.c
-0x6bd570,816,,
+0x6bd570,804,Npc_FollowThroughDoor,src/game/other_characters/scripted_jobs/scripted_jobs.c
 0x6bd8a0,328,refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate,src/game/other_characters/scripted_jobs/scripted_jobs.c
 0x6bd9f0,240,,
 0x6bdae0,220,initialize_command_state_one,src/game/player/player_f1.c
@@ -3730,7 +3730,7 @@ address,size,name,source
 0x6be0f0,376,repeat_motion_c_variant_one_after_nearby_target_fcc_completion_candidate,src/game/player/player_33_f1.c
 0x6be270,240,,
 0x6be360,448,,
-0x6be520,320,,
+0x6be520,316,Npc_StepMotionEightIdle,src/game/player/player_f1.c
 0x6be660,864,,
 0x6be9c0,648,func_0068C5D0,src/game/enemies/queen_leech/actions.c
 0x6bec50,32,,

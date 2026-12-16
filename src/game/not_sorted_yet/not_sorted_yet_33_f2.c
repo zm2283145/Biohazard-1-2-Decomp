@@ -6,6 +6,7 @@
 #include "game.h"
 #include "thing.h"
 #include "effect.h"
+#include "actor_step.h"
 
 extern u8 D_00717390[];
 extern u8 D_00717398[];
@@ -358,4 +359,68 @@ void func_00714200(Thing *t, Thing *other) {
     t->index = 0;
     t->kind = 3;
     publish_actor_pending_interaction_code_candidate(other, 5);
+}
+
+Obj250L *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
+
+void flmatSetTrans(void *lpmat, f32 x, f32 y, f32 z);
+void initialize_render_work_child_matrix_records_candidate(Obj250L *p, void *def, void *parts, s32 mask);
+
+/* Spawns child effect 0x65 at the target enemy's bone offset (bone 14 or 21) and binds its matrix records. */
+void Eff_SpawnBoneFollow65(void *o) {
+    Vec3 off = D_006D5508;
+    f32 pos[3];
+    void *grp[2];
+    f32 rot[16];
+    Thing *t;
+    Obj250L *c;
+    s32 bone;
+
+    t = ((Obj250L *)o)->target;
+    if (t != 0) {
+        ThingDef *defs = D_00357500[t->kind].defs;
+        flmatInit(rot, &off, &D_006D5508);
+        func_00340210(0, t->rot[1], 0, rot);
+        bone = defs[t->def].unk5 != 1 ? 21 : 14;
+        flvecApplyMat33((f32 *)&off, (f32 *)&off, *(f32 **)&t->model->unk820[bone * 4]);
+        flmatGetTrans(pos, *(f32 **)&t->model->unk820[bone * 4]);
+        func_003404F0(pos, pos, (f32 *)&off);
+        if ((c = create_render_work_for_resolved_resource_candidate(0x65)) != NULL) {
+            select_render_work_resource_variant_candidate(c, 0x65, 0);
+            resolve_global_scene_track_header_and_relative_group_pointer((s32)c, grp, (u16)c->unk206);
+            c->update = update_child_resource65_delay_follow_and_detach_work_candidate;
+            c->unk4 = 0;
+            c->draw = func_00343030;
+            c->kind = 5;
+            c->ofs[0] = pos[0];
+            c->ofs[1] = 0.0f;
+            c->ofs[2] = pos[2];
+            flmatCopy((f32 *)&c->unk50, rot);
+            c->mtx = &c->unk50;
+            c->flags = 0x1A193;
+            initialize_render_work_child_matrix_records_candidate(c, grp[0], grp[1], -1);
+            c->target = o;
+        }
+    }
+}
+
+/* Emits child effects 0x66 at the work matrix offset and 0x67 snapped onto the floor beneath it. */
+void Eff_StepBoneFollow65Children(Obj250L *e) {
+    Mat44 m;
+    Vec3 pos;
+    Thing *owner = e->target;
+
+    flmatCopy(&m, &e->unk50);
+    flmatGetTrans(&pos, &m);
+    flmatSetTrans(&m, 0.0f, 0.0f, 0.0f);
+    pos.x += e->pos.x;
+    pos.y += owner->pos[1];
+    pos.z += e->pos.z;
+    create_child_render_work_with_default_callback_tail_adapter_candidate(&m, &pos.x, 0, 0x66, 0, 0x1A193);
+    flmatInit((f32 *)&m);
+    Coll_PutOnFloor(&pos.x, (f32 *)&m, 0xFF);
+    flmatGetTrans(&pos, &m);
+    pos.y += 3.0f;
+    flmatSetTrans(&m, 0.0f, 0.0f, 0.0f);
+    create_child_render_work_with_default_callback_tail_adapter_candidate(&m, &pos.x, 0xFFFF, 0x67, 0, 0x1A193);
 }

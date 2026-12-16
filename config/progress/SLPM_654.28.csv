@@ -5896,8 +5896,8 @@ game,actor_motion02f8_zero_blend_phase,0x54f060,340,shared,src/game/not_sorted_y
 game,func_0054F1C0,0x54f1c0,384,shared,src/game/not_sorted_yet/not_sorted_yet_4.c,False,False,True
 game,func_0054F340,0x54f340,1264,original,,False,False,True
 game,request_actor_bone_offset_child_resource64_with_callback580230_candidate,0x54f830,264,version,src/game/not_sorted_yet/not_sorted_yet_31_f1.c,False,False,True
-game,construct_actor_bone_offset_resource65_with_callback57fd50_candidate,0x54f940,392,original,,False,False,True
-game,emit_child_resources66_67_from_work_matrix_and_surface_height_candidate,0x54fad0,288,original,,False,False,True
+game,Eff_SpawnBoneFollow65,0x54f940,392,version,src/game/not_sorted_yet/not_sorted_yet_31_f1.c,False,False,True
+game,Eff_StepBoneFollow65Children,0x54fad0,288,version,src/game/not_sorted_yet/not_sorted_yet_31_f1.c,False,False,True
 game,update_child_resource65_delay_follow_and_detach_work_candidate,0x54fbf0,1248,original,,False,False,True
 game,update_camera_adjusted_effect,0x5500d0,328,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,func_00550220,0x550220,1664,version,src/game/not_sorted_yet/not_sorted_yet_f1.c,False,False,True
@@ -6047,7 +6047,7 @@ game,func_005595F0,0x5595f0,1532,original,,False,False,True
 game,play_action30_descriptor709288,0x559bf0,444,shared,src/game/player/player_6.c,False,False,True
 game,play_hidden_flag_action30,0x559db0,388,shared,src/game/player/player_2.c,False,False,True
 game,play_action30_descriptor709298,0x559f40,444,shared,src/game/player/player_6.c,False,False,True
-game,align_action30_pose_to_saved_goal_plus_motion_delta_then_complete_event,0x55a100,820,original,,False,False,True
+game,Char_AlignAction30ToGoal,0x55a100,820,shared,src/game/player/player_6.c,False,False,True
 game,align_action30_offset_goal_wait_with_timeout_then_play_two_stage_exit_motion,0x55a440,1228,original,,False,False,True
 game,delay_action3d_motion,0x55a910,468,shared,src/game/player/player_2.c,False,False,True
 game,hold_action30_descriptor7092c8,0x55aaf0,256,shared,src/game/player/player_6.c,False,False,True
@@ -6704,7 +6704,7 @@ game,play_proxy_center_sound,0x595110,208,shared,src/game/not_sorted_yet/not_sor
 game,collision_proxy_type_ten_empty_original,0x5951e0,8,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,collision_proxy_set_or_clear_auxiliary_bit_and_optionally_deactivate_candidate,0x5951f0,80,shared,src/game/not_sorted_yet/not_sorted_yet_4.c,False,False,True
 game,deactivate_linked_collision_proxy_return_adapter,0x595240,8,shared,src/game/not_sorted_yet/not_sorted_yet_4.c,False,False,True
-game,collision_proxy_reduce_contact_counter_and_publish_actor_phase_candidate,0x595250,376,original,,False,False,True
+game,Zone_StepShutterHit,0x595250,376,shared,src/game/not_sorted_yet/not_sorted_yet_4.c,False,False,True
 game,Zone_ItemAllows,0x5953d0,60,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
 game,collision_proxy_publish_room_grid_contact_after_facing_admission_candidate,0x595410,276,original,,False,False,True
 game,collision_proxy_publish_grid_object,0x595530,128,draft,src/game/not_sorted_yet/not_sorted_yet_19.c,False,True,True
@@ -6877,7 +6877,7 @@ game,Char_StartMotion,0x5a4490,996,shared,src/game/not_sorted_yet/not_sorted_yet
 game,Char_StartMotionRef,0x5a4880,12,shared,src/game/not_sorted_yet/not_sorted_yet_6.c,False,False,True
 game,Char_ApplyMotionRef,0x5a4890,1156,draft,src/game/not_sorted_yet/not_sorted_yet_6.c,False,True,True
 game,select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate,0x5a4d20,336,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
-game,apply_primary_and_secondary_descriptors_then_blend_both_node_channels_candidate,0x5a4e70,244,original,,False,False,True
+game,Char_BlendTwoMotions,0x5a4e70,244,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate,0x5a4f70,372,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,or_packed_low_and_high_nibbles_into_two_primary_animation_channel_flags_candidate,0x5a50f0,64,shared,src/game/not_sorted_yet/not_sorted_yet_4.c,False,False,True
 game,return_one_actor_action_admission_stub,0x5a5130,8,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
@@ -6916,7 +6916,7 @@ game,func_005A7F90,0x5a7f90,464,original,,False,False,True
 game,set_three_model_instance_scale_fields,0x5a8160,56,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,expire_resource_visual_task_when_timer_or_owner_action_gate_fails_candidate,0x5a81a0,192,shared,src/game/not_sorted_yet/not_sorted_yet_3.c,False,False,True
 game,resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate,0x5a8260,364,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
-game,follow_resource_instance_from_normalized_actor_joint_basis_and_scaled_offset_candidate,0x5a83d0,444,original,,False,False,True
+game,Item_FollowBoneBasis,0x5a83d0,444,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,func_005A8590,0x5a8590,668,original,,False,False,True
 game,emit_periodic_random_resource_effect_at_owner_joint_during_motion_d0_candidate,0x5a8830,392,original,,False,False,True
 game,start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate,0x5a89c0,324,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
@@ -6963,14 +6963,14 @@ game,spawn_table_selected_actor_effect_and_position_notification_candidate,0x5ad
 game,spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate,0x5ad2d0,348,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,spawn_actor_effect82_with_mode_selected_multiplicity_candidate,0x5ad430,384,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,spawn_actor_effect_c6_with_random_mode_count_candidate,0x5ad5b0,724,original,,False,False,True
-game,tick_signed_byte_counter_and_emit_actor_node_effect69_candidate,0x5ad890,424,original,,False,False,True
+game,tick_signed_byte_counter_and_emit_actor_node_effect69_candidate,0x5ad890,424,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,spawn_scaled_effect_by_table,0x5ada40,216,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
 game,spawn_effect41_at_actor_node_xz_and_actor_height_candidate,0x5adb20,116,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,func_005ADBA0,0x5adba0,712,original,,False,False,True
 game,spawn_table_counted_directional_type19_effect_burst_candidate,0x5ade70,964,original,,False,False,True
 game,spawn_effect62_at_position_with_flag80_candidate,0x5ae240,72,shared,src/game/not_sorted_yet/not_sorted_yet_4.c,False,False,True
 game,spawn_yaw_effect5c_then_selector5_directional_burst_candidate,0x5ae290,128,shared,src/game/not_sorted_yet/not_sorted_yet_16.c,False,False,True
-game,spawn_yaw_effect5c_and_three_pairs_at_rotated_offsets_candidate,0x5ae310,352,original,,False,False,True
+game,Eff_SpawnTurned5cPairs,0x5ae310,352,shared,src/game/not_sorted_yet/not_sorted_yet_16.c,False,False,True
 game,spawn_yaw_pair_and_surface_adjusted_effect3e_candidate,0x5ae470,360,version,src/game/not_sorted_yet/not_sorted_yet_27_f1.c,False,False,True
 game,construct_type1a_effect_copying_parent_matrix_candidate,0x5ae5e0,188,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
 game,spawn_yaw_effects_72_73_74,0x5ae6a0,252,shared,src/game/not_sorted_yet/not_sorted_yet_14.c,False,False,True
@@ -7389,7 +7389,7 @@ game,func_005D0D10,0x5d0d10,2212,original,,False,False,True
 game,func_005D15C0,0x5d15c0,888,original,,False,False,True
 game,draw_item_list,0x5d1940,480,version,src/game/game_flow/room_change/room_change_f1.c,False,False,True
 game,func_005D1B20,0x5d1b20,560,shared,src/game/game_flow/room_change/room_change.c,False,False,True
-game,func_005D1D50,0x5d1d50,536,original,,False,False,True
+game,RoomChange_DrawSprites,0x5d1d50,536,shared,src/game/game_flow/room_change/room_change.c,False,False,True
 game,func_005D1F70,0x5d1f70,128,shared,src/game/game_flow/room_change/room_change_2.c,False,False,True
 game,func_005D1FF0,0x5d1ff0,92,shared,src/game/game_flow/room_change/room_change.c,False,False,True
 game,func_005D2050,0x5d2050,136,shared,src/game/game_flow/room_change/room_change.c,False,False,True
@@ -7748,7 +7748,7 @@ game,func_005F3C90,0x5f3c90,996,shared,src/game/player/commands/commands_3.c,Fal
 game,Npc_GetLifeState,0x5f4080,60,shared,src/game/player/commands/commands_3.c,False,False,True
 game,poll_actor_command_transition_and_route_primary_state_candidate,0x5f40c0,304,shared,src/game/player/commands/commands.c,False,False,True
 game,tick_actor_related_record_retry_sequence_candidate,0x5f41f0,388,shared,src/game/player/commands/commands_3.c,False,False,True
-game,tick_actor_saved_transform_restore_sequence_candidate,0x5f4380,788,original,,False,False,True
+game,tick_actor_saved_transform_restore_sequence_candidate,0x5f4380,788,shared,src/game/player/commands/commands_3.c,False,False,True
 game,tick_actor_route_endpoint_and_room_transfer_sequence_candidate,0x5f46a0,1168,draft,src/game/player/commands/commands_f1.c,False,True,True
 game,publish_zero_actor_transition_payload_candidate,0x5f4b30,60,shared,src/game/player/commands/commands_3.c,False,False,True
 game,publish_actor_transition_pair_payload_candidate,0x5f4b70,60,shared,src/game/player/commands/commands_3.c,False,False,True
@@ -8490,7 +8490,7 @@ game,func_0064A660,0x64a660,8,version,src/game/player/player_f1.c,False,False,Tr
 game,func_0064A670,0x64a670,108,shared,src/game/player/player_3.c,False,False,True
 game,func_0064A6E0,0x64a6e0,8,version,src/game/player/player_f1.c,False,False,True
 game,func_0064A6F0,0x64a6f0,644,original,,False,False,True
-game,claim_and_bind_face_motion_instance_candidate,0x64a980,308,original,,False,False,True
+game,Char_BindFaceMotionSlot,0x64a980,308,shared,src/game/player/player_3.c,False,False,True
 game,advance_face_motion_weights_and_apply_node_matrices_candidate,0x64aac0,692,original,,False,False,True
 game,blend_six_face_matrix_banks_and_rebuild_basis_candidate,0x64ad80,868,original,,False,False,True
 game,consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0064B0F0,0x64b0f0,244,version,src/game/player/player_27_f1.c,False,False,True
@@ -8821,7 +8821,7 @@ game,script_op_change_global_byte,0x660a30,52,shared,src/game/scripts/scripts.c,
 game,script_op_set_type_five_indexed_halfword,0x660a70,196,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_restart_type_five_three,0x660b40,200,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_halfword_adapter_570120,0x660c10,40,shared,src/game/scripts/scripts_2.c,False,False,True
-game,script_op_draw_eight_digit_tick_timer_candidate,0x660c40,584,original,,False,False,True
+game,ScriptOp_DrawTickTimer,0x660c40,584,shared,src/game/scripts/scripts_2.c,False,False,True
 game,emit_table_selected_timer_digit,0x660e90,216,shared,src/game/scripts/scripts.c,False,False,True
 game,func_00660F70,0x660f70,204,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,script_op_random_filtered_type_five,0x661040,516,shared,src/game/scripts/scripts.c,False,False,True
@@ -9487,7 +9487,7 @@ game,start_random_motion_c_variant,0x68bc00,304,version,src/game/player/player_3
 game,repeat_motion_c_variant_one_after_nearby_target_fcc_completion_candidate,0x68bd30,376,version,src/game/player/player_33_f1.c,False,False,True
 game,steer_motion_two,0x68beb0,228,version,src/game/player/player_f1.c,False,False,True
 game,recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate,0x68bfa0,436,original,,False,False,True
-game,start_motion_eight_when_114c_enabled_then_idle_after_fcc_completion_candidate,0x68c160,316,original,,False,False,True
+game,Npc_StepMotionEightIdle,0x68c160,316,version,src/game/player/player_f1.c,False,False,True
 game,func_0068C2A0,0x68c2a0,804,shared,src/game/enemies/queen_leech/actions.c,False,False,True
 game,func_0068C5D0,0x68c5d0,620,shared,src/game/enemies/queen_leech/actions.c,False,False,True
 game,func_0068C840,0x68c840,32,shared,src/game/enemies/queen_leech/queen_leech.c,False,False,True

@@ -9,6 +9,8 @@ str_play_vol = 0x00574D20; // type:func
 str_play_sub = 0x00574DD0; // type:func
 // src: MH1 0x001207D0
 SetVector = 0x005B47E0; // type:func
+// src: BEHAVIOUR draws a sprite list using an explicit picture UV rectangle
+RoomChange_DrawSprites = 0x005D1D50; // type:func
 // src: MH1 0x00117BA0
 NormalClipFace = 0x005E57F0; // type:func
 // src: MH1 0x00174800
@@ -1174,9 +1176,11 @@ actor_motion02f8_zero_blend_phase = 0x0054F060; // type:func guess
 // src: COMMUNITY unverified community label (high)
 request_actor_bone_offset_child_resource64_with_callback580230_candidate = 0x0054F830; // type:func
 // src: COMMUNITY unverified community label (high)
-construct_actor_bone_offset_resource65_with_callback57fd50_candidate = 0x0054F940; // type:func
+// src: BEHAVIOUR spawns child effect 0x65 at the target enemy bone offset
+Eff_SpawnBoneFollow65 = 0x0054F940; // type:func
 // src: COMMUNITY unverified community label (high)
-emit_child_resources66_67_from_work_matrix_and_surface_height_candidate = 0x0054FAD0; // type:func
+// src: BEHAVIOUR emits child effects 0x66 and floor-snapped 0x67 from effect 0x65
+Eff_StepBoneFollow65Children = 0x0054FAD0; // type:func
 // src: COMMUNITY unverified community label (high)
 update_child_resource65_delay_follow_and_detach_work_candidate = 0x0054FBF0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -1377,7 +1381,8 @@ play_hidden_flag_action30 = 0x00559DB0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 play_action30_descriptor709298 = 0x00559F40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-align_action30_pose_to_saved_goal_plus_motion_delta_then_complete_event = 0x0055A100; // type:func
+// src: BEHAVIOUR eases action 0x30 character pose to saved goal plus motion travel
+Char_AlignAction30ToGoal = 0x0055A100; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 align_action30_offset_goal_wait_with_timeout_then_play_two_stage_exit_motion = 0x0055A440; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2347,7 +2352,8 @@ collision_proxy_set_or_clear_auxiliary_bit_and_optionally_deactivate_candidate =
 // src: COMMUNITY unverified community label (high)
 deactivate_linked_collision_proxy_return_adapter = 0x00595240; // type:func
 // src: COMMUNITY unverified community label (high)
-collision_proxy_reduce_contact_counter_and_publish_actor_phase_candidate = 0x00595250; // type:func
+// src: BEHAVIOUR steps shutter or lock zone durability and character door pose
+Zone_StepShutterHit = 0x00595250; // type:func
 // src: COMMUNITY unverified community label (high)
 collision_proxy_publish_room_grid_contact_after_facing_admission_candidate = 0x00595410; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -2606,7 +2612,8 @@ override_actor_motion_for_flag80_candidate = 0x005A4390; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 select_primary_motion_and_secondary_motion_id_then_blend_both_channels_candidate = 0x005A4D20; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-apply_primary_and_secondary_descriptors_then_blend_both_node_channels_candidate = 0x005A4E70; // type:func
+// src: BEHAVIOUR applies primary and secondary motion refs and blends both channels
+Char_BlendTwoMotions = 0x005A4E70; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate = 0x005A4F70; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2661,7 +2668,8 @@ expire_resource_visual_task_when_timer_or_owner_action_gate_fails_candidate = 0x
 // src: COMMUNITY unverified community label (confirmed)
 resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate = 0x005A8260; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-follow_resource_instance_from_normalized_actor_joint_basis_and_scaled_offset_candidate = 0x005A83D0; // type:func
+// src: BEHAVIOUR aligns an attached item matrix and offset to a normalized character bone
+Item_FollowBoneBasis = 0x005A83D0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 emit_periodic_random_resource_effect_at_owner_joint_during_motion_d0_candidate = 0x005A8830; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2737,7 +2745,8 @@ spawn_effect62_at_position_with_flag80_candidate = 0x005AE240; // type:func
 // src: COMMUNITY unverified community label (probable)
 spawn_yaw_effect5c_then_selector5_directional_burst_candidate = 0x005AE290; // type:func
 // src: COMMUNITY unverified community label (probable)
-spawn_yaw_effect5c_and_three_pairs_at_rotated_offsets_candidate = 0x005AE310; // type:func
+// src: BEHAVIOUR spawns yaw-turned effect 0x5C and three rotated 0x3C/0x3D pairs
+Eff_SpawnTurned5cPairs = 0x005AE310; // type:func
 // src: COMMUNITY unverified community label (probable)
 spawn_yaw_pair_and_surface_adjusted_effect3e_candidate = 0x005AE470; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -4662,7 +4671,8 @@ select_scripted_blend_duration_factor_one_or_two_from_b40 = 0x0064A3F0; // type:
 // src: COMMUNITY unverified community label (confirmed)
 initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion = 0x0064A420; // type:func
 // src: COMMUNITY unverified community label (probable)
-claim_and_bind_face_motion_instance_candidate = 0x0064A980; // type:func
+// src: BEHAVIOUR claims a free face-motion slot and binds its target and five tracks
+Char_BindFaceMotionSlot = 0x0064A980; // type:func
 // src: COMMUNITY unverified community label (probable)
 advance_face_motion_weights_and_apply_node_matrices_candidate = 0x0064AAC0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -5037,7 +5047,8 @@ script_op_restart_type_five_three = 0x00660B40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 script_op_halfword_adapter_570120 = 0x00660C10; // type:func
 // src: COMMUNITY unverified community label (probable)
-script_op_draw_eight_digit_tick_timer_candidate = 0x00660C40; // type:func
+// src: BEHAVIOUR draws the eight-digit MM:SS:CC countdown timer for a script op
+ScriptOp_DrawTickTimer = 0x00660C40; // type:func
 // src: COMMUNITY unverified community label (high)
 emit_table_selected_timer_digit = 0x00660E90; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -5934,7 +5945,8 @@ steer_motion_two = 0x0068BEB0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 recompute_near_fixed_position_motion_e_state_and_stage_second_point_candidate = 0x0068BFA0; // type:func
 // src: COMMUNITY unverified community label (high)
-start_motion_eight_when_114c_enabled_then_idle_after_fcc_completion_candidate = 0x0068C160; // type:func
+// src: BEHAVIOUR starts NPC movement way 8 when 0x114C is set and returns to idle
+Npc_StepMotionEightIdle = 0x0068C160; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_primary_one_motion_two_three_and_retarget_tuple_five_candidate = 0x0068CD20; // type:func
 // src: COMMUNITY unverified community label (high)

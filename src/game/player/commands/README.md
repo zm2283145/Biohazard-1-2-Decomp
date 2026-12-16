@@ -115,6 +115,7 @@ Drafts that do not match the game yet: `tick_actor_route_endpoint_and_room_trans
 | `actor_command_post_update_original_noop` | Empty (a debug hook) |
 | `flush_queued_actor_control_publication_candidate` | Plays the NPC's queued pack_actor_transition_selector_message_and_update_local_record_mirror_candidate request (0x1139), once |
 | `publish_actor_transition_pair_payload_candidate` | Queues message 1 for id with the bytes 1, 1, b, c for our player |
+| `tick_actor_saved_transform_restore_sequence_candidate` | Restores an NPC to its saved stand position and heading, waits five frames, and walks it back onto the floor |
 
 ### [commands_4.c](commands_4.c)
 

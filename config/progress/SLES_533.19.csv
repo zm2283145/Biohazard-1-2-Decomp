@@ -606,7 +606,7 @@ address,size,name,source
 0x5e20c0,1424,,
 0x5e2650,272,,
 0x5e2760,400,,
-0x5e28f0,288,,
+0x5e28f0,288,Eff_StepBoneFollow65Children,src/game/not_sorted_yet/not_sorted_yet_33_f2.c
 0x5e2a10,1184,,
 0x5e2eb0,328,update_camera_adjusted_effect,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
 0x5e3000,1776,,
@@ -3297,10 +3297,10 @@ address,size,name,source
 0x6ee2c0,272,,
 0x6ee3d0,320,,
 0x6ee510,16,,
-0x6ee520,128,,
+0x6ee520,116,func_0064A670,src/game/player/player_3.c
 0x6ee5a0,16,,
 0x6ee5b0,688,,
-0x6ee860,320,,
+0x6ee860,312,Char_BindFaceMotionSlot,src/game/player/player_3.c
 0x6ee9a0,656,,
 0x6eec30,880,,
 0x6eefa0,112,,

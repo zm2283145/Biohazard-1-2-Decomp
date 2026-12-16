@@ -223,7 +223,7 @@ extern u8 D_0030659C[];
 s32 lookup_resource_compatibility_type_and_extra_halfword_candidate(void *slot, s16 id, s16 *out);
 s8 Item_TypeOfId(s16 id);
 s32 ItemObj_New(u16 id, s32 a);
-void follow_resource_instance_from_normalized_actor_joint_basis_and_scaled_offset_candidate(DrawObjFull *o, void *fx, s32 joint);
+void Item_FollowBoneBasis(DrawObjFull *o, void *fx, s32 bone);
 void resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate(OwnerItemFx *fx);
 
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
@@ -743,7 +743,7 @@ void resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_
             fx->step++;
             fx->obj = ItemObj_New(fx->item, 0);
     case 2:
-            follow_resource_instance_from_normalized_actor_joint_basis_and_scaled_offset_candidate(owner, fx, 0xF);
+            Item_FollowBoneBasis(owner, fx, 0xF);
         }
     }
 }

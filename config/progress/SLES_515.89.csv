@@ -171,7 +171,7 @@ address,size,name,source
 0x53b4b0,1280,,
 0x53b9b0,272,,
 0x53bac0,400,,
-0x53bc50,288,,
+0x53bc50,288,Eff_StepBoneFollow65Children,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
 0x53bd70,1248,,
 0x53c250,328,update_camera_adjusted_effect,src/game/not_sorted_yet/not_sorted_yet.c
 0x53c3a0,1680,,
@@ -1234,7 +1234,7 @@ address,size,name,source
 0x59a8a0,976,,
 0x59ac70,72,spawn_effect62_at_position_with_flag80_candidate,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x59acc0,128,spawn_yaw_effect5c_then_selector5_directional_burst_candidate,src/game/not_sorted_yet/not_sorted_yet_16.c
-0x59ad40,352,,
+0x59ad40,352,Eff_SpawnTurned5cPairs,src/game/not_sorted_yet/not_sorted_yet_16.c
 0x59aea0,368,,
 0x59b010,188,construct_type1a_effect_copying_parent_matrix_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x59b0d0,256,,
@@ -2700,10 +2700,10 @@ address,size,name,source
 0x6348b0,272,,
 0x6349c0,320,,
 0x634b00,16,,
-0x634b10,128,,
+0x634b10,116,func_0064A670,src/game/player/player_3.c
 0x634b90,16,,
 0x634ba0,688,,
-0x634e50,320,,
+0x634e50,312,Char_BindFaceMotionSlot,src/game/player/player_3.c
 0x634f90,704,,
 0x635250,880,,
 0x6355c0,256,,
@@ -2969,7 +2969,7 @@ address,size,name,source
 0x647b50,64,,
 0x647b90,64,,
 0x647bd0,64,,
-0x647c10,272,,
+0x647c10,260,script_op_adjust_actor_matrix,src/game/scripts/scripts_11_f1.c
 0x647d20,208,,
 0x647df0,208,,
 0x647ec0,208,,
@@ -4350,7 +4350,7 @@ address,size,name,source
 0x6b7d10,880,,
 0x6b8080,784,,
 0x6b8390,2768,,
-0x6b8e60,288,,
+0x6b8e60,288,func_006B42E0,src/menus/inventory_map_and_files/files_and_map_12_f1.c
 0x6b8f80,112,,
 0x6b8ff0,1280,,
 0x6b94f0,96,,

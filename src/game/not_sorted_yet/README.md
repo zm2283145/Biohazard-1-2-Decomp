@@ -381,6 +381,7 @@ Drafts that do not match the game yet: `Map_AddTileSprite`, `copy_packed_three_s
 | `func_005E8600` | Empties the list of the objects' triangles |
 | `Enemy_Wither` | While its enemy set is flagged (0x8) to wither: a thing standing (action 1, or 2 at step 7) loses 5 hp a frame and, when that would kill it (and ... |
 | `func_00682800` | (empty) |
+| `Zone_StepShutterHit` | Steps a shutter or breakable lock zone hit by a player, updating its lock durability, flags, and stand pose |
 
 Drafts that do not match the game yet: `tick_camera_override_modes_effect_tasks`.
 
@@ -637,6 +638,7 @@ Drafts that do not match the game yet: `select_admitted_response_motion_avoiding
 | `clear_matching_notification_and_reset_selected_player_request_candidate` | Stops camera n when it is the one in use and takes back our player's pending interaction |
 | `func_00590AE0` | The full angle of view for x (0 counts as 1): twice the arc tangent of D_00239EA4 / (D_00239EA0 \* x), times D_00239EA8 |
 | `spawn_yaw_effect5c_then_selector5_directional_burst_candidate` | Puts effect 0x5C at pos, turned to yaw, and a burst of effect 0x19 the same way |
+| `Eff_SpawnTurned5cPairs` | Spawns effect 0x5C at pos turned by yaw, three rotated pairs of effects 0x3C and 0x3D, and optional sound sfx |
 
 ### [not_sorted_yet_17.c](not_sorted_yet_17.c)
 
@@ -916,6 +918,8 @@ Drafts that do not match the game yet: `load_relative_collision_proxy_records_an
 | `func_005524F0` | Creates a shot of weapon `item` for an actor in the current room, flying by the given matrix, position and angles for 180 frames |
 | `create_secondary_follow_work_then_walk_pose_on_floor_with_fixed_offset` | Per-frame task: the first step makes the secondary follow work (or frees the effect when none can be made) and sets its timer; then it moves by the fixed ... |
 | `construct_room_local_pose_work_from_preset_without_initial_descriptor_attachment` | Creates a shot of weapon `item` in the owner's current room, from a position, matrix and four turn angles, with a kind and a second byte of its own; no contact ... |
+| `Eff_SpawnBoneFollow65` | Spawns child effect 0x65 at the target enemy's bone offset (bone 14 or 21) and binds its matrix records |
+| `Eff_StepBoneFollow65Children` | Emits child effects 0x66 at the work matrix offset and 0x67 snapped onto the floor beneath it |
 
 ### [not_sorted_yet_31_f2.c](not_sorted_yet_31_f2.c)
 
@@ -965,6 +969,9 @@ Drafts that do not match the game yet: `func_0059BF30`.
 | `spawn_actor_effect82_with_mode_selected_multiplicity_candidate` | Makes an effect at an actor; with mode 2 it makes two more, each a random height above it, at half size |
 | `func_006C7740` | Runs the handler for the actor's type: the idle handler when the game is idle and the actor has a part set, the normal one otherwise |
 | `func_006CC440` | Spawns an effect for each of a job's five arguments that is set, plays a sound and ends the job |
+| `Char_BlendTwoMotions` | Applies motion ref1 on the primary channel, unpacks ref2 across the secondary channels, and blends both by w |
+| `Item_FollowBoneBasis` | Aligns an attached item's matrix and position to a normalized bone basis and scaled offset on character o |
+| `tick_signed_byte_counter_and_emit_actor_node_effect69_candidate` | Counts down a signed byte timer on enemy o and spawns blood-drip effect 0x69 on one of its bones when negative |
 
 ### [not_sorted_yet_33_f2.c](not_sorted_yet_33_f2.c)
 
@@ -982,6 +989,8 @@ Drafts that do not match the game yet: `func_0059BF30`.
 | `func_005BD5C0` | When the actor's saved action is 1 and its step one of the first seven, works out the way and the turn back to the saved position and which of two ranges it is ... |
 | `func_00709610` | Sets the actor's flags (unk54A to 0x17, 0x309 in unkC94) and its byte 0x32 to 0xFF, then runs the handler for its current action |
 | `func_00714200` | Resets the actor to kind 3 and tells the other actor to wait for an interaction (code 5) |
+| `Eff_SpawnBoneFollow65` | Spawns child effect 0x65 at the target enemy's bone offset (bone 14 or 21) and binds its matrix records |
+| `Eff_StepBoneFollow65Children` | Emits child effects 0x66 at the work matrix offset and 0x67 snapped onto the floor beneath it |
 
 ### [not_sorted_yet_34_f1.c](not_sorted_yet_34_f1.c)
 

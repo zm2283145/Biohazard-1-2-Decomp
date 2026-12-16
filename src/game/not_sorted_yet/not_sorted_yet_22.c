@@ -67,7 +67,7 @@ typedef struct {
     u8 b[12];
 } EffectRow;
 extern EffectRow D_00708450[];
-void spawn_yaw_effect5c_and_three_pairs_at_rotated_offsets_candidate(void *pos, s32 a, s32 b);
+void Eff_SpawnTurned5cPairs(void *pos, s32 yaw, s32 sfx);
 void Job_Clear(Job *j);
 
 /* Spawns the table effect for each of the job's five selected entries, then clears the job. */
@@ -80,7 +80,7 @@ void spawn_job_effects(Job *job) {
         id = job->args[i];
         if (id != 0) {
             k = id - 1;
-            spawn_yaw_effect5c_and_three_pairs_at_rotated_offsets_candidate(&D_00708450[k], D_0023B380[k],
+            Eff_SpawnTurned5cPairs(&D_00708450[k], D_0023B380[k],
                                                                             D_0023B388[k]);
         }
     }

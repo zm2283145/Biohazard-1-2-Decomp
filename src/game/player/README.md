@@ -10,7 +10,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [commands/](commands) | Starting, refusing and cancelling a character's actions | 77 |
+| [commands/](commands) | Starting, refusing and cancelling a character's actions | 78 |
 | [hurt/](hurt) | Falling, getting up, being shoved and dying | 24 |
 | [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 84 |
 | [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 77 |
@@ -122,6 +122,7 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 | `steer_motion_seven` | Walks to one of five fixed script positions chosen by idx; when within 100 units, publishes the transition message and advances the class 64 script phase |
 | `steer_motion_two` | Walks to the fixed script position (D_006FB840); within 100 units it publishes the transition message and advances the class 64 script phase |
 | `return_zero_o2_terminal_adapter` | Returns 0 |
+| `Npc_StepMotionEightIdle` | Starts movement way 8 with request 0x640 when the NPC's 0x114C flag is set, then returns to way 0 once done |
 
 ### [player_f2.c](player_f2.c)
 
@@ -304,6 +305,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `func_0063FC40` | Goes through a door from where it stands: plays motion 0x205D (step 0x44) or 0x205E for the frames the door type's row gives, then fades out and changes room |
 | `actor_action_six_secondary_initialize_and_tick` | Runs action 6, a scripted motion: clears the movement and the motion layers at step 0, shows the actor at step 1, then plays the script's motion and its ... |
 | `func_0064A670` | Empties the tables at 0x70F670, 0x70F770 and 0x70F7B0 and sets the first word of 0x70F670 to the options' word at 0x74 plus 0x6000 |
+| `Char_BindFaceMotionSlot` |  |
 | `dispatch_actor_67ce70_primary_motion_sound_variant_and_collision_crossings_candidate` | Plays the sounds, variant sounds and collision events of the 67ce70 actor's motions as their listed frames pass |
 | `apply_received_scene_ack_tuple_for_packet_sender_candidate` | A player told us it got an item (byte 2 who, byte 4 on which): marks it, online only |
 | `unregister_first_room_entity_matching` | Removes the first room entity with the given kind and id from the registry |
@@ -417,6 +419,7 @@ Drafts that do not match the game yet: `Net_RecvFlagMsg`.
 | `clear_actor_action_latches_and_send_compact_sequenced_event_candidate` | About item: online, our player tells the server (kinds 1, 3, 5 are new requests, answered in unkB34); offline those are granted at once |
 | `set_actor_room_object_reply_code` | The server's answer r (1 yes, 2 no) to player to's (1-based) item request req |
 | `classify_timed_claim_slot_with_explicit_owner_fallback` | Tells who holds a timed claim slot: 0 the owner (online: us, with its two values at 0x48AE50 and 0x48AE70 equal), 1 nobody (its value at 0x48AE30 is 0), 2 ... |
+| `Char_AlignAction30ToGoal` | Action 0x30: eases the character to its saved goal plus motion root travel, plays out the motion, and finishes |
 
 Drafts that do not match the game yet: `serialize_actor_state_message_candidate`.
 

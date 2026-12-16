@@ -17,6 +17,8 @@
 #include "vu0.h"
 #include "task.h"
 #include "shot.h"
+#include "actor_step.h"
+s32 is_locally_controlled_actor(Character *o);
 
 #define ENTER_ACTION_ONE(o, kind) \
     (o)->act[0] = 1; \
@@ -1111,3 +1113,50 @@ void Enemy_Wither(Thing *t) {
 /* (empty) */
 void func_00682800(void) {
 }
+
+#ifndef VERSION_F2
+/* Steps a shutter or breakable lock zone hit by a player, updating its lock durability, flags, and stand pose. */
+void Zone_StepShutterHit(ShutterZone *z) {
+    DrawObjFull *o = z->who;
+
+    if (o->type != 0) {
+        return;
+    }
+    switch (z->kind) {
+    case 2:
+        o->doorAction = 0x2A;
+        z->lock = 200;
+        clear_gameplay_ui_owner_gate_and_close_candidate();
+        o->doorPending = 1;
+        break;
+    case 6:
+        if (z->lock != 0) {
+            z->lock -= (s16)random_content_value_by_difficulty(z->power, o->usedSlot);
+            if (z->lock <= 0) {
+                o->doorAction = 0x2C;
+                if (is_locally_controlled_actor(o) != 0) {
+                    request_mode2_spk_text(2, 0x28, 0x3C);
+                }
+                if (z->flagScope == 0) {
+                    EvFlag_PutAsOurs(z->flagId, 1);
+                } else if (z->flagScope == 1) {
+                    if (is_idle() == 1) {
+                        PlayerFlag_Put(z->flagId, 1, o->kind);
+                    } else {
+                        PlayerFlag_Put(z->flagId, 1, 0);
+                    }
+                }
+                o->doorPending = 1;
+            } else {
+                o->doorAction = 0x2B;
+                o->doorPending = 0;
+                request_bank1_sound_no_owner(&z->standPos.x, 0xD);
+            }
+        }
+        break;
+    }
+    o->standHeading = z->standHeading;
+    *(ShutterStandPos *)o->standPos = z->standPos;
+    o->doorPending = 1;
+}
+#endif

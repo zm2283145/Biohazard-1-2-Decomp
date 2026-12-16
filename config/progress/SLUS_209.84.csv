@@ -152,7 +152,7 @@ address,size,name,source
 0x5983f0,1424,,
 0x598980,272,,
 0x598a90,400,,
-0x598c20,288,,
+0x598c20,288,Eff_StepBoneFollow65Children,src/game/not_sorted_yet/not_sorted_yet_33_f2.c
 0x598d40,1248,,
 0x599220,328,update_camera_adjusted_effect,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
 0x599370,1776,,
@@ -1575,7 +1575,7 @@ address,size,name,source
 0x61d2f0,1136,,
 0x61d760,560,,
 0x61d990,576,,
-0x61dbd0,544,,
+0x61dbd0,540,RoomChange_DrawSprites,src/game/game_flow/room_change/room_change.c
 0x61ddf0,136,func_005D1F70,src/game/game_flow/room_change/room_change_2.c
 0x61de80,92,func_005D1FF0,src/game/game_flow/room_change/room_change.c
 0x61dee0,144,func_005D2050,src/game/game_flow/room_change/room_change.c
@@ -2837,10 +2837,10 @@ address,size,name,source
 0x6a4130,272,,
 0x6a4240,320,,
 0x6a4380,16,,
-0x6a4390,128,,
+0x6a4390,116,func_0064A670,src/game/player/player_3.c
 0x6a4410,16,,
 0x6a4420,688,,
-0x6a46d0,320,,
+0x6a46d0,312,Char_BindFaceMotionSlot,src/game/player/player_3.c
 0x6a4810,704,,
 0x6a4ad0,880,,
 0x6a4e40,112,,

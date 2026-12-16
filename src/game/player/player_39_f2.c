@@ -257,7 +257,7 @@ s32 choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input
    over 10 or 20 frames, then plays out the motion and returns it to the idle action. A motion change in between ends it
    at once. */
 /* match: the goal is moved on through x, y, z members, which gives the original's operand order. */
-void align_action30_pose_to_saved_goal_plus_motion_delta_then_complete_event(ActorAlign *a) {
+void Char_AlignAction30ToGoal(ActorAlign *a) {
     f32 delta[3];
     f32 total;
     s32 i;

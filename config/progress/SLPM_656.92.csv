@@ -6115,8 +6115,8 @@ game,func_0054DF80,0x54df80,364,original,,False,False,True
 game,func_0054E0F0,0x54e0f0,416,original,,False,False,True
 game,func_0054E290,0x54e290,1420,original,,False,False,True
 game,request_actor_bone_offset_child_resource64_with_callback580230_candidate,0x54e820,264,version,src/game/not_sorted_yet/not_sorted_yet_33_f2.c,False,False,True
-game,construct_actor_bone_offset_resource65_with_callback57fd50_candidate,0x54e930,392,original,,False,False,True
-game,emit_child_resources66_67_from_work_matrix_and_surface_height_candidate,0x54eac0,288,original,,False,False,True
+game,Eff_SpawnBoneFollow65,0x54e930,392,version,src/game/not_sorted_yet/not_sorted_yet_33_f2.c,False,False,True
+game,Eff_StepBoneFollow65Children,0x54eac0,288,version,src/game/not_sorted_yet/not_sorted_yet_33_f2.c,False,False,True
 game,update_child_resource65_delay_follow_and_detach_work_candidate,0x54ebe0,1248,original,,False,False,True
 game,update_camera_adjusted_effect,0x54f0c0,328,version,src/game/not_sorted_yet/not_sorted_yet_31_f2.c,True,False,True
 game,func_00550220,0x54f210,1756,original,,False,False,True
@@ -6283,7 +6283,7 @@ game,func_0055BF00,0x55bf00,1560,original,,False,False,True
 game,f2_func_0055C520,0x55c520,444,version,src/game/player/player_26_f2.c,False,False,True
 game,play_hidden_flag_action30,0x55c6e0,388,shared,src/game/player/player_2.c,False,False,True
 game,func_0055C870,0x55c870,444,version,src/game/player/player_26_f2.c,False,False,True
-game,align_action30_pose_to_saved_goal_plus_motion_delta_then_complete_event,0x55ca30,820,version,src/game/player/player_39_f2.c,False,False,True
+game,Char_AlignAction30ToGoal,0x55ca30,820,version,src/game/player/player_39_f2.c,False,False,True
 game,func_0055CD70,0x55cd70,1256,original,,False,False,True
 game,delay_action3d_motion,0x55d260,468,shared,src/game/player/player_2.c,False,False,True
 game,func_0055D440,0x55d440,256,version,src/game/player/player_26_f2.c,False,False,True
@@ -7080,7 +7080,7 @@ game,func_005A7F90,0x5a94c0,464,original,,False,False,True
 game,set_three_model_instance_scale_fields,0x5a9690,56,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,expire_resource_visual_task_when_timer_or_owner_action_gate_fails_candidate,0x5a96d0,192,shared,src/game/not_sorted_yet/not_sorted_yet_3.c,False,False,True
 game,resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate,0x5a9790,364,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
-game,follow_resource_instance_from_normalized_actor_joint_basis_and_scaled_offset_candidate,0x5a9900,444,original,,False,False,True
+game,Item_FollowBoneBasis,0x5a9900,444,original,,False,False,True
 game,func_005A8590,0x5a9ac0,680,original,,False,False,True
 game,emit_periodic_random_resource_effect_at_owner_joint_during_motion_d0_candidate,0x5a9d70,392,original,,False,False,True
 game,start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate,0x5a9f00,436,version,src/game/not_sorted_yet/not_sorted_yet_41_f2.c,True,False,True
@@ -7538,7 +7538,7 @@ game,func_005D1D60,0x5d1d60,2480,original,,False,False,True
 game,func_005D2710,0x5d2710,1096,original,,False,False,True
 game,func_005D2B60,0x5d2b60,544,original,,False,False,True
 game,func_005D1B20,0x5d2d80,560,shared,src/game/game_flow/room_change/room_change.c,False,False,True
-game,func_005D1D50,0x5d2fb0,536,original,,False,False,True
+game,RoomChange_DrawSprites,0x5d2fb0,536,shared,src/game/game_flow/room_change/room_change.c,False,False,True
 game,func_005D1F70,0x5d31d0,128,shared,src/game/game_flow/room_change/room_change_2.c,False,False,True
 game,func_005D1FF0,0x5d3250,92,shared,src/game/game_flow/room_change/room_change.c,False,False,True
 game,func_005D2050,0x5d32b0,136,shared,src/game/game_flow/room_change/room_change.c,False,False,True
@@ -8755,7 +8755,7 @@ game,func_00652CA0,0x652ca0,8,version,src/game/player/player_f2.c,False,False,Tr
 game,func_0064A670,0x652cb0,108,shared,src/game/player/player_3.c,False,False,True
 game,func_00652D20,0x652d20,8,version,src/game/player/player_f2.c,False,False,True
 game,func_0064A6F0,0x652d30,644,original,,False,False,True
-game,claim_and_bind_face_motion_instance_candidate,0x652fc0,308,original,,False,False,True
+game,Char_BindFaceMotionSlot,0x652fc0,308,shared,src/game/player/player_3.c,False,False,True
 game,advance_face_motion_weights_and_apply_node_matrices_candidate,0x653100,692,original,,False,False,True
 game,blend_six_face_matrix_banks_and_rebuild_basis_candidate,0x6533c0,868,original,,False,False,True
 game,func_00653730,0x653730,108,version,src/game/player/player_42_f2.c,False,False,True
@@ -9196,7 +9196,7 @@ game,func_00672240,0x672240,224,version,src/game/scripts/scripts_f2.c,False,Fals
 game,script_op_set_type_five_indexed_halfword,0x672320,196,shared,src/game/scripts/scripts.c,False,False,True
 game,func_006723F0,0x6723f0,252,version,src/game/scripts/scripts_f2.c,False,False,True
 game,script_op_halfword_adapter_570120,0x6724f0,40,shared,src/game/scripts/scripts_2.c,False,False,True
-game,script_op_draw_eight_digit_tick_timer_candidate,0x672520,584,original,,False,False,True
+game,ScriptOp_DrawTickTimer,0x672520,584,shared,src/game/scripts/scripts_2.c,False,False,True
 game,emit_table_selected_timer_digit,0x672770,216,shared,src/game/scripts/scripts.c,False,False,True
 game,func_00660F70,0x672850,204,version,src/game/scripts/scripts_f2.c,False,False,True
 game,script_op_random_filtered_type_five,0x672920,468,version,src/game/scripts/scripts_14_f2.c,True,False,True

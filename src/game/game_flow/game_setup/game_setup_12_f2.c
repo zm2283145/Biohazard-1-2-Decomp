@@ -100,7 +100,7 @@ extern u8 D_00361810[];
 s32 sprintf(char *buf, const char *fmt, ...);
 void func_005A5FC0(void *o);
 void start_named_AFS_member(s32 n, const char *name);
-void claim_and_bind_face_motion_instance_candidate(void *o, u16 a, u8 b, u16 c);
+void Char_BindFaceMotionSlot(void *owner, u16 kind, u16 group, u16 id);
 
 /* The ids of D_0035FFD0's message sets, one every 0x8C bytes. */
 typedef struct SetId {
@@ -184,7 +184,7 @@ void apply_seven_cutscene_actor_command_kinds_candidate(CueActor *o, CueCommand 
     case 3:
         sprintf(name, D_00751EE0, *(u16 *)0x3137BA, D_00361810[0], c->w[0].h.hi, (s8)(o->variant == 0 ? o->character + 1 : 0));
         start_named_AFS_member(1, name);
-        claim_and_bind_face_motion_instance_candidate(o, c->w[1].h.lo, D_00361810[0], c->w[0].h.hi);
+        Char_BindFaceMotionSlot(o, c->w[1].h.lo, D_00361810[0], c->w[0].h.hi);
         break;
     case 4:
         o->castsShadow = c->w[4].i;

@@ -19,6 +19,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `sequence_scenario_initial_primary_zero_mode_and_restore_admission_candidate` | State 0: the game starts |
 | `func_005D2A90` | State 14: an event (a movie with the game paused behind it), then on to state 1 |
 | `func_005D1B20` | Draws n sprites in color (blend mode 5, or 1 when opaque); the original's loop jumps to its test first, as pools.c's ... |
+| `RoomChange_DrawSprites` | Draws n sprites in color using an explicit picture UV rectangle (or solid boxes when kind is nonzero) |
 | `func_005D2860` | Kevin (character 1) is playing |
 | `func_005D2920` | The music for the rooms that start with some (the event's arg is unused) |
 | `refresh_room_selection_and_four_actor_room_ids_candidate` |  |

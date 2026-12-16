@@ -11,6 +11,7 @@
 #include "game.h"
 #include "talkcond.h"
 #include "vu0.h"
+#include "actor_step.h"
 
 #define OUR_ACTOR (&D_00476DD0[D_0048BF60.unk1D])
 
@@ -175,3 +176,36 @@ void spawn_yaw_effect5c_then_selector5_directional_burst_candidate(f32 *pos, s32
     create_child_render_work_with_default_callback_tail_adapter_candidate(&m, pos, D_006DE4DC[0], 0x5C, 0, 0x1A193);
     spawn_table_counted_directional_type19_effect_burst_candidate(pos, yaw, 5);
 }
+
+#ifndef VERSION_F2
+void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(
+    Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
+
+/* Spawns effect 0x5C at pos turned by yaw, three rotated pairs of effects 0x3C and 0x3D, and optional sound sfx. */
+void Eff_SpawnTurned5cPairs(void *pos, s32 yaw, s32 sfx) {
+    Vec3 world;
+    Mat44 m;
+    ThreeOffsetVecs offsets = D_006D7D70;
+    Obj250L *e;
+    s32 i;
+
+    flmatInit((f32 *)&m);
+    func_00340310(0, (s16)yaw, 0, &m);
+    e = create_child_render_work_and_optional_parent_matrix_candidate(
+        &m, pos, D_006DE4DC[0], 0x5C, 0, 0x1A193, update_effect_with_random_yaw);
+    if (e != NULL) {
+        e->unk23E = 0x100;
+        e->scale = 0.5f;
+    }
+    for (i = 0; i < 3; i++) {
+        flvecApplyMat33(&world.x, &offsets.v[i].x, (f32 *)&m);
+        func_003404F0(&world.x, pos, &world.x);
+        create_child_render_work_with_default_callback_tail_adapter_candidate(&m, &world.x, -1, 0x3C, 1, 0x1A193);
+        create_child_render_work_with_default_callback_tail_adapter_candidate(&m, &world.x, -1, 0x3D, 1, 0x1A193);
+    }
+    if (sfx != -1) {
+        request_bank2_sound_remapped(pos, sfx);
+    }
+}
+#endif

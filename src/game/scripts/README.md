@@ -279,6 +279,7 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | `func_006D4330` | Picks a random value for a session variable and puts the actor in action 2, substate 3 |
 | `func_006D4410` | Returns 2 while the actor plays the second of two motions between frames 110 and 240, 1 in the rest of it or in the first motion, else 0 |
 | `dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate` | Plays the sounds and applies the collision and descriptor changes of the 703300 actor's motions as their listed frames pass |
+| `ScriptOp_DrawTickTimer` | Draws the eight-digit MM:SS:CC countdown timer for the selected timer slot using texture 0x2500 |
 
 ### [scripts_3.c](scripts_3.c)
 
