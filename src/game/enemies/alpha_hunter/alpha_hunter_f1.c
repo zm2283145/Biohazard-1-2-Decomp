@@ -54,7 +54,7 @@ void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing 
 void func_005AF150(Thing *t);
 void func_005E3A90(Thing *t);
 void func_005E3AF0(Thing *t, s32 aim);
-s32 func_005E43C0(Thing *t);
+s32 AlphaHunter_TryStartAttack(Thing *t);
 void func_006050D0(Thing *t);
 RelocRecord *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(u16 a, u16 b, u16 slot);
 void maintain_target_chase_goal_with_periodic_proxy_and_ray_admission_candidate(Thing *t, s32 a);
@@ -153,7 +153,7 @@ void tick_approach_by_distance(Thing *t) {
             if ((s16)frames <= 0) {
                 *(s16 *)t->unkC = 0;
             }
-        } else if (func_005E43C0(t) != 0) {
+        } else if (AlphaHunter_TryStartAttack(t) != 0) {
             func_005E3A90(t);
             break;
         }
@@ -214,7 +214,7 @@ void tick_close_approach(Thing *t) {
             if ((s16)frames <= 0) {
                 *(s16 *)t->unkC = 0;
             }
-        } else if (func_005E43C0(t) != 0) {
+        } else if (AlphaHunter_TryStartAttack(t) != 0) {
             func_005E3A90(t);
             break;
         }

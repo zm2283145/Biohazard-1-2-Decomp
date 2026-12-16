@@ -32,8 +32,8 @@ extern void (*jtbl_006E0530[])(Thing *); /* the steps of action 3 */
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s8 n);
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 s32 func_00656B10(Thing *t);
-void func_006564A0(Thing *t);
-void func_00657EE0(Thing *t);
+void GMutant_WalkAlongRoute(Thing *t);
+void GMutant_ChaseAlongRoute(Thing *t);
 void func_00658520(Thing *t);
 void func_00658760(Thing *t, s32 motion, s8 set, f32 start, f32 blend);
 int is_session_submode_1_or_2(void);
@@ -75,7 +75,7 @@ void func_00656A00(Thing *t) {
         break;
     }
     *(s16 *)t->unkC = 0x7FFF;
-    func_006564A0(t);
+    GMutant_WalkAlongRoute(t);
 }
 
 /* Action 2, step 1. Plays motion 8, then picks the next action. Coming in with act[2] 0xFF it picks the route point
@@ -134,7 +134,7 @@ void func_00658420(Thing *t) {
         }
         break;
     }
-    func_00657EE0(t);
+    GMutant_ChaseAlongRoute(t);
 }
 
 /* Moves the enemy by its motion's movement this frame, turned and scaled as the enemy is. */

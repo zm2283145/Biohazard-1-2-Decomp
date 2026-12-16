@@ -8,6 +8,20 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [actor_alloc_f1.c](actor_alloc_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Enemy_AllocModelNode` | Allocates an enemy node for a cutscene or scripted prop, loads its textures and model, shows all of its parts, and starts the phase-fraction task for kind 0x1B |
+
+### [cutscene_actor.c](cutscene_actor.c)
+
+| Function | What it does |
+|---|---|
+| `tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate` | Runs an actor owned by a cutscene: shows it on step 1, switches to action 0x23 when flagged, steps its scripted translation and yaw over moveFrames, and ... |
+
 ### [placement.c](placement.c)
 
 | Function | What it does |

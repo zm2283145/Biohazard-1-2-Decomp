@@ -8,6 +8,19 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [actions_f1.c](actions_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `GMutant_Init` | Initializes a G-Mutant instance: picks an active player target, builds its initial matrix and collision capsules, clears its work buffers, and starts action 4 ... |
+| `GMutant_HeavyHitSequence` | Plays the heavy-hit motion sequence from D_006E0650 or D_006E065E (by hit side) until sentinel 0x7FFF, clearing accumulated stun on recovery |
+| `GMutant_DeathSequence` | Records the kill, sets scenario 0x23 flag 28, zeroes hit points, and plays the two-part death motion sequence from D_006E0680 or D_006E0688 |
+| `GMutant_ChaseAlongRoute` | Follows its target along route waypoints, pivoting in place with motion 4 or 5 when the waypoint lies outside its forward cone and switching to action 2 when ... |
+| `GMutant_TakeHit` | Applies an incoming hit: determines the hit side, doubles weak-point damage, updates enemy set health, and selects death (action 4), flinch/stagger (action 3), ... |
+| `GMutant_RunPendingCues` | Services pending cue bits in cueMask: bit 0 spawns room-local pose work, bit 1 starts the next reaction motion from D_0023ACD8 or D_0023ACE0, and bit 2 ... |
+
 ### [g_mutant.c](g_mutant.c)
 
 | Function | What it does |
@@ -131,5 +144,12 @@ Drafts that do not match the game yet: `select_actor_state_one_pattern_with_heal
 | Function | What it does |
 |---|---|
 | `func_00658760` | Starts the motion on the actor with the given blend, or only advances it if it already plays that motion |
+
+### [shared_actions.c](shared_actions.c)
+
+| Function | What it does |
+|---|---|
+| `GMutant_WalkAlongRoute` | Walks along its route nodes, advancing to the next node within 40 units and turning toward its current waypoint until the pattern timer expires |
+| `GMutant_StaggerSequence` | Steps through the stagger motion pairs in D_006E0670 until sentinel 0x7FFF, holding on step 2 for a difficulty-scaled timer before resuming |
 
 Made by `tools/signs.py`.

@@ -5810,7 +5810,8 @@ set_or_clear_auxiliary_spk_bit = 0x00687E60; // type:func guess
 // src: COMMUNITY unverified community label (high)
 walk_actor_list_tail_to_head = 0x00688010; // type:func guess
 // src: COMMUNITY unverified community label (high)
-allocate_actor_model_node_and_initialize_descriptor_selected_resources_candidate = 0x006881C0; // type:func
+// src: BEHAVIOUR allocates enemy model node and loads descriptor resources
+Enemy_AllocModelNode = 0x006881C0; // type:func
 // src: COMMUNITY unverified community label (high)
 load_descriptor_selected_actor_texture_model_and_sound_resources_candidate = 0x00688390; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -7328,3 +7329,27 @@ gRoom11PatrolStops = 0x0023B048; // size:0x3
 gRoom8DemoLineFrames = 0x006FC0E0; // size:0xC
 gRoom8DemoExitPos = 0x006FC0F0; // size:0xC
 gRoom11PatrolPoints = 0x006FC100; // size:0x24
+// src: BEHAVIOUR backward hop away from target along facing direction
+AlphaHunter_BackHop = 0x005DF5A0; // type:func
+// src: BEHAVIOUR turns toward target then leaps forward into pounce
+AlphaHunter_TurnAndPounce = 0x005E02B0; // type:func
+// src: BEHAVIOUR rises while hidden after set delay then drops to floor
+AlphaHunter_RiseAndDropIn = 0x005E1FD0; // type:func
+// src: BEHAVIOUR chooses close slash cooldown slash or pounce on target
+AlphaHunter_TryStartAttack = 0x005E43C0; // type:func
+// src: BEHAVIOUR initializes G-Mutant fields collision pose and starting action
+GMutant_Init = 0x00656090; // type:func
+// src: BEHAVIOUR walks along route nodes turning toward next waypoint
+GMutant_WalkAlongRoute = 0x006564A0; // type:func
+// src: BEHAVIOUR plays multi-step heavy hit motion sequence and timer
+GMutant_HeavyHitSequence = 0x006571A0; // type:func
+// src: BEHAVIOUR plays multi-step stagger motion sequence and recovery
+GMutant_StaggerSequence = 0x00657550; // type:func
+// src: BEHAVIOUR clears hit points counts kill and plays death motions
+GMutant_DeathSequence = 0x00657AC0; // type:func
+// src: BEHAVIOUR chases target along route pivoting when off-bearing
+GMutant_ChaseAlongRoute = 0x00657EE0; // type:func
+// src: BEHAVIOUR applies incoming hit damage side and reaction selection
+GMutant_TakeHit = 0x006594D0; // type:func
+// src: BEHAVIOUR processes pending pose motion and appendage cue bits
+GMutant_RunPendingCues = 0x00659C50; // type:func

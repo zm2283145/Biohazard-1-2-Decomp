@@ -10,7 +10,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [alpha_hunter/](alpha_hunter) | Alpha hunter, MA-124 (type 22) | 106 |
+| [alpha_hunter/](alpha_hunter) | Alpha hunter, MA-124 (type 22) | 110 |
 | [caterpillar/](caterpillar) | Giant caterpillar (type 10) | 70 |
 | [cocoon/](cocoon) | Moth cocoon holding a victim (type 38) | 9 |
 | [common/](common) | What enemies share: distances, picking a target, getting up again | 34 |
@@ -18,7 +18,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [crow/](crow) | Crow (type 5) | 33 |
 | [crowd/](crowd) | Flat zombies that fill out crowds (type 17) | 3 |
 | [dog/](dog) | Cerberus, the zombie dog (type 2) | 81 |
-| [g_mutant/](g_mutant) | G-Mutant (type 29) | 58 |
+| [g_mutant/](g_mutant) | G-Mutant (type 29) | 66 |
 | [gamma_hunter/](gamma_hunter) | Gamma hunter (type 23) | 35 |
 | [giant_bee/](giant_bee) | Giant bee (type 6) | 100 |
 | [giant_moth/](giant_moth) | Giant moth (type 9) | 35 |
@@ -26,7 +26,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [leechman/](leechman) | Leechman (type 27) | 63 |
 | [licker/](licker) | Licker (type 0) | 110 |
 | [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 21 |
-| [placement/](placement) | Placing the room's enemies, and running them every frame | 17 |
+| [placement/](placement) | Placing the room's enemies, and running them every frame | 19 |
 | [queen_leech/](queen_leech) | Queen leech (type 19) | 41 |
 | [regis_licker/](regis_licker) | Regis Licker (type 20) | 35 |
 | [rusted_rods/](rusted_rods) | Cluster of rusted steel rods (type 56) | 13 |

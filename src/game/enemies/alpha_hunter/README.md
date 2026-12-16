@@ -56,7 +56,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `func_005EA840` | Roaming step handler: step 0 starts motion 1 and picks a route goal |
 | `func_005EA9D0` | The same idle step handler for the kind that uses the func_005F0C30 motions; it picks its next target action when the timer runs out |
-| `glide_actor_with_received_transform` | Glides the actor to a stored point over 20 steps with a motion, then restores the action bytes saved in the actor |
 | `dispatch_step_5EB9D0` | Sets the actor's 0xC4A byte to 1 and runs the handler for its current step |
 | `turn_to_heading_then_play_motion` | Turn-and-play action: step 0 picks the heading to the target and starts motion 0x12, step 1 turns toward it between frames 6 and 15, step 2 waits for the ... |
 | `func_005EBB50` | Step handler that turns during motion 0x13: step 0 picks the heading (measured to the target when byte 0xC42 is 2, otherwise from the stored bearing) and ... |
@@ -81,7 +80,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate` | Starts action 1 at step 1 (roam) or, one time in four, step 0 (idle), and tells the other players |
-| `choose_actor_60f710_next_target_action_or_secondary_three_candidate` | With a target: idles or roams when its count for the target (unkBF8) is under 250; else, unless func_005E43C0 starts something, goes for it (action 1, step 3) |
+| `choose_actor_60f710_next_target_action_or_secondary_three_candidate` | With a target: idles or roams when its count for the target (unkBF8) is under 250; else, unless AlphaHunter_TryStartAttack starts something, goes for it ... |
 | `switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0` | Starts motion: blend 10 (0 when idle, 5 for action 1) per game frame; the same motion just runs on |
 | `save_actor_60f710_state_transition_and_select_event_code_candidate` | Starts action act at step, keeps the old pair in unkBE8 and tells the other players (event 0x20 for action 10, else 1) |
 | `request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0` | Starts motion with no blend; the same motion just runs on |
@@ -180,5 +179,29 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `request_actor_motion_without_blend_or_advance_when_already_current_candidate_005F0D10` | Starts the motion without blending, or steps the animation when the actor is already in it |
+
+### [glide.c](glide.c)
+
+| Function | What it does |
+|---|---|
+| `glide_actor_with_received_transform` | Glides the actor to its stored position and yaw over 20 frames with motion 1 or 3, then restores its saved action and timers |
+
+### [hops_f1.c](hops_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_BackHop` | Hops backward (action 1, step 7) at frame 18 with speed 20 opposite its facing direction and 32 upward, falls to the floor, plays landing motion 5, and chooses ... |
+| `AlphaHunter_TurnAndPounce` | Turns toward its target during motion 0x16, leaps forward at frame 18, lands once the jump arc and motion finish, plays recovery motion 0x17, and picks its ... |
+| `AlphaHunter_RiseAndDropIn` | Waits for its enemy set to trigger and its start delay to expire, rises upward while playing motion 4, leaps forward along its facing direction, and lands with ... |
+
+### [target_attack_f1.c](target_attack_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_TryStartAttack` | Checks whether the hunter owns the room and can attack its target, choosing a close slash (fatal when the target is at a quarter health or below), a mid-range ... |
 
 Made by `tools/signs.py`.

@@ -1920,7 +1920,7 @@ address,size,name,source
 0x63c320,240,,
 0x63c410,148,tick_actor_60f710_secondary_nine_motion6,src/game/enemies/alpha_hunter/alpha_hunter_3.c
 0x63c4b0,124,tick_actor_60f710_secondary_ten_motion18,src/game/enemies/alpha_hunter/alpha_hunter_3.c
-0x63c530,416,glide_actor_with_received_transform,src/game/enemies/alpha_hunter/alpha_hunter_f2.c
+0x63c530,416,glide_actor_with_received_transform,src/game/enemies/alpha_hunter/glide.c
 0x63c6d0,80,func_005EB980,src/game/enemies/alpha_hunter/alpha_hunter_2_f2.c
 0x63c720,48,,
 0x63c750,328,turn_to_heading_then_play_motion,src/game/enemies/alpha_hunter/alpha_hunter_f2.c
@@ -3027,7 +3027,7 @@ address,size,name,source
 0x6b96d0,88,func_006567C0,src/game/enemies/g_mutant/g_mutant_3.c
 0x6b9730,248,func_00656820,src/game/enemies/g_mutant/g_mutant.c
 0x6b9830,276,tick_wait_then_pick_pattern_b,src/game/enemies/g_mutant/g_mutant.c
-0x6b9950,272,,
+0x6b9950,260,func_00656A00,src/game/enemies/g_mutant/g_mutant_f2.c
 0x6b9a60,364,test_frame_in_open_window,src/game/enemies/g_mutant/g_mutant.c
 0x6b9bd0,256,,
 0x6b9cd0,236,func_00656D70,src/game/enemies/g_mutant/g_mutant_f2.c

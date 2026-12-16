@@ -35,7 +35,6 @@ s32 Thing_PickTarget(ActorD *a, s32 range);
 s16 sample_factor_scaled_actor_timer_from_eight_value_row_candidate(u8 row);
 void func_005E3AF0(ActorD *a, s32 x);
 s32 func_005F1230(ActorD *a);
-void func_003404F0(f32 *out, f32 *a, f32 *b);
 extern u8 D_0071A06E[];
 extern u8 D_0071A071[];
 extern void (*jtbl_0071CEE0[])(ActorD *a);
@@ -44,7 +43,7 @@ extern void (*jtbl_0071CF70[])(ActorD *a);
 extern void (*jtbl_249B48[2])(ActorD *a);
 s32 flGetHierarchySI(const f32 *pos, s8 group);
 void Nav_GetNodePos(u8 *route, u8 node);
-void conditionally_encode_actor_action_and_flush_changed_record_candidate(ActorD *a, s32 action);
+s32 conditionally_encode_actor_action_and_flush_changed_record_candidate();
 extern u8 D_24B1D0;
 void func_005F1950(ActorD *a, s32 flag);
 
@@ -126,44 +125,6 @@ void func_005EA9D0(ActorD *a) {
         a->unkE = left;
         if (left <= 0) {
             choose_actor_60f710_next_target_action_or_secondary_three_candidate(a);
-        }
-        break;
-    }
-}
-
-/* Glides the actor to a stored point over 20 steps with a motion, then restores the action bytes saved in the actor. */
-void glide_actor_with_received_transform(ActorD *a) {
-    a->unk546 = 5;
-    a->unkC9E = 1;
-    switch (a->act[2]) {
-    case 0:
-        a->act[2]++;
-        a->unkCD4 = 20;
-        a->unkCC8[0] /= a->unkCD4;
-        a->unkCC8[1] /= a->unkCD4;
-        a->unkCC8[2] /= a->unkCD4;
-        a->unkCD8 /= a->unkCD4;
-        if (a->unkCE2 != 0) {
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005F0C30(a, 3);
-            activate_actor_animation_track_banks(a);
-        } else {
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005F0C30(a, 1);
-            activate_actor_animation_track_banks(a);
-        }
-        break;
-    case 1:
-        tick_actor_animation_tracks_candidate(a, 1.0f);
-        func_003404F0(a->pos, a->unkCC8, a->pos);
-        a->rot[1] += a->unkCD8;
-        if (--a->unkCD4 <= 0) {
-            *(Vec3 *)a->pos = *(Vec3 *)((SavedTargetThing *)a)->savedPos;
-            a->rot[1] = a->unkCD6;
-            a->act[0] = a->unkCDA;
-            a->act[1] = a->unkCDB;
-            a->act[2] = a->unkCDC;
-            a->act[3] = a->unkCDD;
-            a->unkC = a->unkCDE;
-            a->unkE = a->unkCE0;
         }
         break;
     }

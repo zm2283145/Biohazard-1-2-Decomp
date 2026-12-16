@@ -16,11 +16,6 @@ typedef struct {
     u8 unk0[0xDB0];
 } PoolEntry;
 
-/* A point, moved member by member. */
-typedef struct {
-    f32 x, y, z;
-} VecXyz;
-
 #define D_00491192 (*(u8 *)0x491192)
 
 extern s16 D_24AFA4; /* how many things are free */
@@ -30,12 +25,8 @@ extern PoolEntry *D_388250[50]; /* the free ones */
 extern PoolEntry D_003FFCA0[50];
 extern EnemySet D_0071A030[];
 
-void build_rotated_actor_displacement_candidate_0062CA30(ActorScript *a);
-void Char_UpdateMatrix(ActorScript *a);
-void func_00340310(s16 rx, s16 ry, s16 rz, f32 *m);
 void func_00613330(void);
 void func_00696610(void);
-void initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion(ActorScript *a);
 void *memset(void *p, s32 c, u32 n);
 
 /* Empties the pool of things: all 50 are free. */
@@ -48,67 +39,6 @@ void func_00687E90(void) {
     D_24AFAC = 0;
     for (i = 0; i < 50; i++) {
         D_388250[i] = &D_003FFCA0[i];
-    }
-}
-
-/* Runs a thing that a cutscene plays with: shows it, starts action 6 step 0x23 when the cutscene asks for it, moves and
-   turns it for as many frames as it says, and plays its motion. */
-/* match: the position is moved on through x, y, z members and the step is cleared by one chain from the yaw word. */
-void tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate(ActorScript *a) {
-    f32 mat[16];
-    f32 moved[3];
-    f32 step[3];
-
-    if (*(s8 *)0x4912C8 == 0) {
-        return;
-    }
-    switch (a->act[0]) {
-    case 0:
-        break;
-    case 6:
-        switch (a->unkB50) {
-        case 0:
-            break;
-        case 1:
-            a->visible = 1;
-            a->unkB50++;
-        case 2:
-            if (a->unkB54 & 2) {
-                a->act[1] = 0x23;
-                a->unkB54 &= ~2;
-                a->unkB5A = 0;
-                a->act[3] = 0;
-                a->act[2] = 0;
-            }
-            if (a->unkB59 == 0) {
-                a->unk546 |= 8;
-            }
-            if (a->unkB90 != 0) {
-                flmatInit(mat);
-                func_00340310(a->unkB84, a->unkB86, 0, mat);
-                step[0] = 0.0f;
-                step[1] = 0.0f;
-                step[2] = a->unkB88;
-                flvecApplyMat33(moved, step, mat);
-                ((VecXyz *)a->pos)->x += ((VecXyz *)moved)->x;
-                ((VecXyz *)a->pos)->y += ((VecXyz *)moved)->y;
-                ((VecXyz *)a->pos)->z += ((VecXyz *)moved)->z;
-                a->yaw += (s16)a->unkB8C;
-                a->unkB90--;
-                if (a->unkB90 == 0) {
-                    a->unkB88 = a->unkB84 = a->unkB86 = *(s32 *)&a->unkB8C = 0;
-                }
-            }
-            switch (a->act[1]) {
-            case 0x23:
-                initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion(a);
-                build_rotated_actor_displacement_candidate_0062CA30(a);
-                Char_UpdateMatrix(a);
-                break;
-            }
-            break;
-        }
-        break;
     }
 }
 

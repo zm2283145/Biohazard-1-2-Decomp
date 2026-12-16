@@ -1418,18 +1418,21 @@ func_00655FD0 = 0x006674A0; // type:func
 func_00656040 = 0x00667510; // type:func
 func_00656330 = 0x00667800; // type:func
 func_006563B0 = 0x00667880; // type:func
-func_006564A0 = 0x00667970; // type:func
+// src: BEHAVIOUR walks along route nodes turning toward next waypoint
+GMutant_WalkAlongRoute = 0x00667970; // type:func
 func_006567C0 = 0x00667C90; // type:func
 func_00656820 = 0x00667CF0; // type:func
 func_00656A00 = 0x00667ED0; // type:func
 func_00656C80 = 0x00668150; // type:func
 func_00656D70 = 0x00668240; // type:func
 func_00656E60 = 0x00668330; // type:func
-func_00657550 = 0x00668A10; // type:func
+// src: BEHAVIOUR plays multi-step stagger motion sequence and recovery
+GMutant_StaggerSequence = 0x00668A10; // type:func
 func_006578A0 = 0x00668D60; // type:func
 func_00657A40 = 0x00668F00; // type:func
 func_00657DC0 = 0x006691C0; // type:func
-func_00657EE0 = 0x006692E0; // type:func
+// src: BEHAVIOUR chases target along route pivoting when off-bearing
+GMutant_ChaseAlongRoute = 0x006692E0; // type:func
 func_00658420 = 0x00669820; // type:func
 func_00658520 = 0x00669920; // type:func
 func_00658630 = 0x00669A30; // type:func
@@ -1808,7 +1811,8 @@ apply_eight_text_bank_auxiliary_bit_commands_except_selector_two_candidate = 0x0
 set_or_clear_auxiliary_spk_bit = 0x006957F0; // type:func guess
 func_00687E90 = 0x00695820; // type:func
 Enemy_SaveRoomToSets = 0x00695A50; // type:func
-allocate_actor_model_node_and_initialize_descriptor_selected_resources_candidate = 0x00695B50; // type:func
+// src: BEHAVIOUR allocates enemy model node and loads descriptor resources
+Enemy_AllocModelNode = 0x00695B50; // type:func
 load_descriptor_selected_actor_texture_model_and_sound_resources_candidate = 0x00695D00; // type:func
 tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate = 0x00695DF0; // type:func
 load_scenario_emd_records_and_expand_selected_spawn_group_candidate = 0x00695FB0; // type:func

@@ -7831,7 +7831,7 @@ game,func_005EB2D0,0x5eb2d0,756,original,,False,False,True
 game,tick_actor_60f710_secondary_eight_backstep_toward_required_target_candidate,0x5eb5d0,236,version,src/game/enemies/alpha_hunter/alpha_hunter_2_f2.c,True,False,True
 game,tick_actor_60f710_secondary_nine_motion6,0x5eb6c0,148,shared,src/game/enemies/alpha_hunter/alpha_hunter_3.c,False,False,True
 game,tick_actor_60f710_secondary_ten_motion18,0x5eb760,124,shared,src/game/enemies/alpha_hunter/alpha_hunter_3.c,False,False,True
-game,glide_actor_with_received_transform,0x5eb7e0,416,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
+game,glide_actor_with_received_transform,0x5eb7e0,416,shared,src/game/enemies/alpha_hunter/glide.c,False,False,True
 game,func_005EB980,0x5eb980,80,version,src/game/enemies/alpha_hunter/alpha_hunter_2_f2.c,False,False,True
 game,dispatch_step_5EB9D0,0x5eb9d0,40,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,turn_to_heading_then_play_motion,0x5eba00,328,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
@@ -8940,7 +8940,7 @@ game,func_00656040,0x667510,76,shared,src/game/enemies/g_mutant/g_mutant.c,False
 game,func_00667560,0x667560,664,original,,False,False,True
 game,func_00656330,0x667800,120,shared,src/game/enemies/g_mutant/g_mutant.c,False,False,True
 game,func_006563B0,0x667880,228,shared,src/game/enemies/g_mutant/g_mutant.c,False,False,True
-game,func_006564A0,0x667970,788,original,,False,False,True
+game,GMutant_WalkAlongRoute,0x667970,788,shared,src/game/enemies/g_mutant/shared_actions.c,False,False,True
 game,func_006567C0,0x667c90,88,shared,src/game/enemies/g_mutant/g_mutant_3.c,False,False,True
 game,func_00656820,0x667cf0,224,shared,src/game/enemies/g_mutant/g_mutant.c,False,False,True
 game,tick_wait_then_pick_pattern_b,0x667dd0,252,shared,src/game/enemies/g_mutant/g_mutant.c,False,False,True
@@ -8955,13 +8955,13 @@ game,func_006683D0,0x6683d0,92,version,src/game/enemies/g_mutant/g_mutant_f2.c,F
 game,func_00668430,0x668430,268,version,src/game/enemies/g_mutant/g_mutant_5_f2.c,False,False,True
 game,func_00668540,0x668540,304,version,src/game/enemies/g_mutant/g_mutant_5_f2.c,False,False,True
 game,func_00668670,0x668670,924,original,,False,False,True
-game,func_00657550,0x668a10,844,original,,False,False,True
+game,GMutant_StaggerSequence,0x668a10,844,shared,src/game/enemies/g_mutant/shared_actions.c,False,False,True
 game,func_006578A0,0x668d60,416,version,src/game/enemies/g_mutant/g_mutant_f2.c,False,False,True
 game,func_00657A40,0x668f00,120,shared,src/game/enemies/g_mutant/g_mutant.c,False,False,True
 game,func_00668F80,0x668f80,328,version,src/game/enemies/g_mutant/g_mutant_5_f2.c,False,False,True
 game,func_006690D0,0x6690d0,240,version,src/game/enemies/g_mutant/g_mutant_5_f2.c,False,False,True
 game,func_00657DC0,0x6691c0,288,version,src/game/enemies/g_mutant/g_mutant_f2.c,False,False,True
-game,func_00657EE0,0x6692e0,224,original,,False,False,True
+game,GMutant_ChaseAlongRoute,0x6692e0,224,original,,False,False,True
 game,f2_func_006693C0,0x6693c0,368,original,,False,False,True
 game,f2_func_00669530,0x669530,744,original,,False,False,True
 game,func_00658420,0x669820,248,version,src/game/enemies/g_mutant/g_mutant_f2.c,False,False,True
@@ -9763,9 +9763,9 @@ game,func_00687E90,0x695820,124,version,src/game/enemies/placement/placement_f2.
 game,func_006958A0,0x6958a0,232,version,src/game/enemies/placement/placement_7_f2.c,False,False,True
 game,func_00695990,0x695990,180,version,src/game/enemies/placement/placement_8_f2.c,False,False,True
 game,Enemy_SaveRoomToSets,0x695a50,248,shared,src/game/enemies/placement/placement_6.c,False,False,True
-game,allocate_actor_model_node_and_initialize_descriptor_selected_resources_candidate,0x695b50,424,original,,False,False,True
+game,Enemy_AllocModelNode,0x695b50,424,original,,False,False,True
 game,load_descriptor_selected_actor_texture_model_and_sound_resources_candidate,0x695d00,228,shared,src/game/enemies/placement/placement.c,False,False,True
-game,tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate,0x695df0,440,version,src/game/enemies/placement/placement_f2.c,False,False,True
+game,tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate,0x695df0,440,shared,src/game/enemies/placement/cutscene_actor.c,False,False,True
 game,load_scenario_emd_records_and_expand_selected_spawn_group_candidate,0x695fb0,1532,draft,src/game/enemies/placement/placement_3.c,False,True,True
 game,test_current_session_mode_equals_one_candidate,0x6965b0,36,shared,src/game/enemies/placement/placement.c,False,False,True
 game,func_006965E0,0x6965e0,36,version,src/game/enemies/placement/placement_f2.c,False,False,True

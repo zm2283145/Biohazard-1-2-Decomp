@@ -14,7 +14,7 @@ extern void (*D_006DAE50[])(Thing *t);  /* the steps of action 1 */
 void activate_actor_animation_track_banks(Thing *t);
 void choose_actor_60f710_next_target_action_or_secondary_three_candidate(Thing *t);
 void func_005E3AF0(Thing *t, s32 aim);
-s32 func_005E43C0(Thing *t);
+s32 AlphaHunter_TryStartAttack(Thing *t);
 s16 func_00603480(void);
 void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
 f32 func_3400C0(s32 angle);
@@ -33,7 +33,7 @@ void dispatch_actor_60f710_primary_one_cached_target_and_thirteen_states_candida
 }
 
 /* Action 1, step 2. Stands and aims its body at the target until its timer runs out, then chooses what to do next. Once
-   its wait is over, func_005E43C0 can start something else first. */
+   its wait is over, AlphaHunter_TryStartAttack can start something else first. */
 void tick_standing_aim(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -47,7 +47,7 @@ void tick_standing_aim(Thing *t) {
             if (--*(s16 *)t->unkC <= 0) {
                 *(s16 *)t->unkC = 0;
             }
-        } else if (func_005E43C0(t)) {
+        } else if (AlphaHunter_TryStartAttack(t)) {
             func_005E3AF0(t, 0);
             break;
         }

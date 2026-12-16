@@ -25,7 +25,7 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);   /* > 0: the mot
 #define clear_actor_60f710_timers_and_seed_primary_one_secondary_countdowns_candidate func_005F0DD0
 #endif
 void clear_actor_60f710_timers_and_seed_primary_one_secondary_countdowns_candidate(Thing *t);
-s32 func_005E43C0(Thing *t);
+s32 AlphaHunter_TryStartAttack(Thing *t);
 s16 func_00346C50(const f32 *from, const f32 *to);
 void func_005E3C10(Thing *t, s16 *v);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
@@ -58,8 +58,8 @@ void choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(Thing *t) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/enemies/alpha_hunter/alpha_hunter_7_f2.c. */
-/* With a target: idles or roams when its count for the target (unkBF8) is under 250; else, unless func_005E43C0 starts
-   something, goes for it (action 1, step 3). */
+/* With a target: idles or roams when its count for the target (unkBF8) is under 250; else, unless
+   AlphaHunter_TryStartAttack starts something, goes for it (action 1, step 3). */
 void choose_actor_60f710_next_target_action_or_secondary_three_candidate(Thing *t) {
     if (t->target == NULL) {
         return;
@@ -72,7 +72,7 @@ void choose_actor_60f710_next_target_action_or_secondary_three_candidate(Thing *
         choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(t);
         return;
     }
-    if (func_005E43C0(t) == 0) {
+    if (AlphaHunter_TryStartAttack(t) == 0) {
         t->act[0] = 1;
         t->act[1] = 3;
         clear_actor_60f710_timers_and_seed_primary_one_secondary_countdowns_candidate(t);

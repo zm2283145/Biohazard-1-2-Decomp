@@ -12604,3 +12604,4 @@ gCardColorWhite = 0x00234B40;
 gCardTagClusters = 0x00234B48;
 gCardDecimalFmt = 0x00234B50;
 gCardTagPressButton = 0x00234B58;
+D_0023AB4C = 0x0023AB4C; // size:0x4
