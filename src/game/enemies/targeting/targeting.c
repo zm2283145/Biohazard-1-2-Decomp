@@ -31,7 +31,8 @@ u8 read_cached_target_auxiliary_byte_unless_actor_flag10_candidate(Thing *t, s8 
 f32 Thing_MeasurePlayerDistance(Thing *t, s8 p);
 f32 Thing_MeasureNpcDistance(Thing *t, s8 n);
 s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
-void func_00604220(Thing *t, s32 range);
+/* match: declared s32 here so Thing_PickTarget passes range without sign-extending to 16 bits. */
+void Enemy_PickBestPlayer(Thing *t, s32 range);
 void func_00604520(Thing *t, s32 range);
 s16 read_relative_target_bearing_or_actor_override_candidate(Thing *t, s8 p);
 s16 read_secondary_relative_bearing_or_actor_override_candidate(Thing *t, s8 n);
@@ -118,10 +119,10 @@ s32 Thing_PickTarget(Thing *t, s32 range) {
     D_0023BEF0 = 0x7F;
     switch (t->unkBA4) {
     case 0:
-        func_00604220(t, range);
+        Enemy_PickBestPlayer(t, range);
         break;
     case 1:
-        func_00604220(t, range);
+        Enemy_PickBestPlayer(t, range);
         if (D_0023BEF0 == 0x7F) {
             func_00604520(t, range);
         }
@@ -129,7 +130,7 @@ s32 Thing_PickTarget(Thing *t, s32 range) {
     case 2:
         func_00604520(t, range);
         if (D_0023BEF0 == 0x7F) {
-            func_00604220(t, range);
+            Enemy_PickBestPlayer(t, range);
         }
         break;
     }

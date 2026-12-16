@@ -6050,7 +6050,8 @@ descend_actor_6c_with_forward_root_motion_until_ground_or_surface_candidate = 0x
 // src: COMMUNITY unverified community label (high)
 play_actor_6c_alternate_shape_motion_then_enter_alignment_one_candidate = 0x006941D0; // type:func
 // src: COMMUNITY unverified community label (high)
-play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate = 0x00694350; // type:func
+// src: BEHAVIOUR GiantBee_TurnOnSurface (giant bee action 1 step 7 surface transition)
+GiantBee_TurnOnSurface = 0x00694350; // type:func
 // src: COMMUNITY unverified community label (high)
 rotate_actor_6c_yaw_by_signed_100 = 0x006945D0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6844,7 +6845,8 @@ func_0055F890 = 0x0055F890; // type:func
 func_0057B040 = 0x0057B040; // type:func
 func_005A2900 = 0x005A2900; // type:func
 func_005B2020 = 0x005B2020; // type:func
-func_005CA8B0 = 0x005CA8B0; // type:func
+// src: BEHAVIOUR Moth_DiveAttack (giant moth action 2 step 0 diving attack)
+Moth_DiveAttack = 0x005CA8B0; // type:func
 func_005E30B0 = 0x005E30B0; // type:func
 func_005D5C20 = 0x005D5C20; // type:func
 func_005B39C0 = 0x005B39C0; // type:func
@@ -7269,3 +7271,41 @@ Caterpillar_FlinchBack = 0x005A2C10; // type:func
 Caterpillar_TakeHit = 0x005A3550; // type:func
 // src: BEHAVIOUR callback task turning a bound room model slot around Y along D_0023AAF0 keyframes
 ModelSlot_TurnYByCurve = 0x005D3990; // type:func
+
+// src: BEHAVIOUR Moth_FlyAndPerch (giant moth action 1 step 2 flight and wall perch)
+Moth_FlyAndPerch = 0x005C9A80; // type:func
+
+// src: BEHAVIOUR Moth_SwoopAcrossPit (giant moth action 1 step 3 pit crossing swoop)
+Moth_SwoopAcrossPit = 0x005C9FC0; // type:func
+
+// src: BEHAVIOUR Moth_DieInAir (giant moth action 3 step 6 airborne death fall)
+Moth_DieInAir = 0x005CB470; // type:func
+
+// src: BEHAVIOUR Moth_TakeHit (giant moth hit damage and reaction selector)
+Moth_TakeHit = 0x005CC280; // type:func
+
+// src: BEHAVIOUR Enemy_PickBestPlayer (enemy player target selection by proximity and interest)
+Enemy_PickBestPlayer = 0x00604220; // type:func
+
+// src: BEHAVIOUR Enemy_ScoreTargetInView (enemy sight cone interest scoring and hp tracking)
+Enemy_ScoreTargetInView = 0x00604D40; // type:func
+
+// src: BEHAVIOUR GiantBee_WanderInAir (giant bee action 1 step 9 airborne wander and wall probe)
+GiantBee_WanderInAir = 0x00694850; // type:func
+
+// src: BEHAVIOUR GiantBee_SwoopAndBob (giant bee action 1 step 11 swoop and hover bob)
+GiantBee_SwoopAndBob = 0x00694FA0; // type:func
+
+// src: BEHAVIOUR GiantBee_GlideStopAndGo (giant bee action 1 step 15 decelerate wait and resume)
+GiantBee_GlideStopAndGo = 0x00695390; // type:func
+
+// src: BEHAVIOUR GiantBee_StingDive (giant bee action 2 step 1 diving sting attack)
+GiantBee_StingDive = 0x006959B0; // type:func
+
+// src: BEHAVIOUR GiantBee_DieInAir (giant bee action 3 step 10 airborne death descent)
+GiantBee_DieInAir = 0x006967D0; // type:func
+
+// src: BEHAVIOUR GiantBee_TakeHit (giant bee hit damage and reaction selector)
+GiantBee_TakeHit = 0x00697C90; // type:func
+
+D_006D8BA0 = 0x006D8BA0; // size:0x60

@@ -9949,7 +9949,7 @@ game,play_actor_6c_mode_three_motion,0x6a6370,204,shared,src/game/enemies/giant_
 game,pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate,0x6a6440,740,shared,src/game/enemies/giant_bee/wall.c,False,False,True
 game,descend_actor_6c_with_forward_root_motion_until_ground_or_surface_candidate,0x6a6730,520,shared,src/game/enemies/giant_bee/wall.c,False,False,True
 game,play_actor_6c_alternate_shape_motion_then_enter_alignment_one_candidate,0x6a6940,372,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
-game,play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate,0x6a6ac0,636,version,src/game/enemies/giant_bee/giant_bee_2_f2.c,False,False,True
+game,GiantBee_TurnOnSurface,0x6a6ac0,636,shared,src/game/enemies/giant_bee/turn_surface.c,False,False,True
 game,rotate_actor_6c_yaw_by_signed_100,0x6a6d40,192,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,wait_actor_6c_policy,0x6a6e00,272,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,play_actor_6c_motion_zero,0x6a6f10,164,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
@@ -9957,11 +9957,11 @@ game,func_006A6FC0,0x6a6fc0,800,original,,False,False,True
 game,func_00694B70,0x6a72e0,288,version,src/game/enemies/giant_bee/giant_bee_f2.c,False,False,True
 game,func_00694C90,0x6a7400,376,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,func_00694E10,0x6a7580,392,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
-game,func_00694FA0,0x6a7710,1008,original,,False,False,True
-game,func_00695390,0x6a7b00,688,original,,False,False,True
+game,GiantBee_SwoopAndBob,0x6a7710,1008,shared,src/game/enemies/giant_bee/flight.c,False,False,True
+game,GiantBee_GlideStopAndGo,0x6a7b00,688,shared,src/game/enemies/giant_bee/flight.c,False,False,True
 game,func_00695640,0x6a7db0,28,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,func_00695660,0x6a7dd0,836,version,src/game/enemies/giant_bee/giant_bee_4_f2.c,False,False,True
-game,func_006959B0,0x6a8120,780,original,,False,False,True
+game,GiantBee_StingDive,0x6a8120,780,shared,src/game/enemies/giant_bee/flight.c,False,False,True
 game,mark_actor_6c_record_reaction_bit,0x6a8430,72,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,func_00695D10,0x6a8480,236,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,play_actor_6c_motions_12_13,0x6a8570,236,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True

@@ -1,5 +1,5 @@
 {
-  "inputs": "3902b9e3b9b464d9b4a483016ba4f42739e8e19b6af0633b5a743c6d79037e79",
+  "inputs": "964566e23ac7bc3ac38bf06d88d97f7d03f5d80283951a28d8801bab8dee5ac9",
   "tools": {
     "us_gameplay.py": "32860384cce121f557c25265800f79d92756bf39145c59ae21f9b437866cf410",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "f86f32b8b3534f6f8ea80055b0d6e136ae37327999c3bcbc6c1d1d5d6ef32501",
-    "objects": "1d162d7fc433b5a5b4ff3c2ac2a47d6b43c29a1c2449302158b155cdf361f561",
-    "report": "b42f07235fb62a14341ecc509e131c9d8f49ebbe26bc454abfac822e72318469",
+    "audit": "9343a38cc153a6fb52b06ea118a974953ecab7af889d31ca847873bf9fdea616",
+    "objects": "c7fe36958e329821422b9c494fd89af9ab6d8dde1e77bfb13a02d791ac3fb91b",
+    "report": "336f49cfb34f410a3754b9ae22829b4f066f677b3f66a095a83ef825c1e39887",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -404,8 +404,18 @@
         "size": 24
       },
       {
+        "name": "GiantBee_TurnOnSurface",
+        "address": 7605360,
+        "size": 28
+      },
+      {
         "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
         "address": 7605392,
+        "size": 24
+      },
+      {
+        "name": "GiantBee_DieInAir",
+        "address": 7605424,
         "size": 24
       },
       {
@@ -434,9 +444,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "66d524da472da7d415d3d9f5f2415452f578a8311755acf622562b45427abca0",
-    "objects": "2e40e5a2e44ec158bb23a1b48af09d27c43044286c9faf78f35d6ed01a23e056",
-    "report": "bba4b99d7c512c52f0cbb4b5af7e0af48c4b437357b7a039f6a1fbf37984793c",
+    "audit": "e86ba66149ea9336e4bd323ed62c32cf4ea2009872690a49f2847e38cd4ff4cc",
+    "objects": "265a2fee9d35110006d911dd3e28b9bd8d53518fd95e54c206baec1736e4f36a",
+    "report": "82fd93cbde6379629efecb09ab6c0ded9f1ee90b9be80400eedf75e3f31cca1c",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -829,8 +839,18 @@
         "size": 24
       },
       {
+        "name": "GiantBee_TurnOnSurface",
+        "address": 7606128,
+        "size": 28
+      },
+      {
         "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
         "address": 7606160,
+        "size": 24
+      },
+      {
+        "name": "GiantBee_DieInAir",
+        "address": 7606192,
         "size": 24
       },
       {
@@ -859,9 +879,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "15f2205c86a8bd6a6fe7cb829febe80b45621e0574e97b24d9b6e4f43c6170e5",
-    "objects": "6499011a13738748af6d0ada05fbf7d30b3a3fe42134d42bc5c7ede334be5ed1",
-    "report": "0e4f0e03680f16562f420f5e4e229d47cf8cc14653b70adaaf630a5699cd65f9",
+    "audit": "05a6e29050b83a5a688bdb936ca14f37b0125b6b807a16641a9a0e76319bba01",
+    "objects": "97e15ee706f207f6360aba6451b932724e2ae70ab18b1c16bc05ea915a3b4c0e",
+    "report": "cf8725c6cd491491bdda25d02cd07fa19ddbc8c7e70c5de9798e09b5af183afb",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -1134,7 +1154,7 @@
         "size": 24
       },
       {
-        "name": "play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate",
+        "name": "GiantBee_TurnOnSurface",
         "address": 8008288,
         "size": 28
       },

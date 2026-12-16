@@ -1862,17 +1862,21 @@ play_actor_6c_mode_three_motion = 0x006A6370; // type:func guess
 pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate = 0x006A6440; // type:func
 descend_actor_6c_with_forward_root_motion_until_ground_or_surface_candidate = 0x006A6730; // type:func
 play_actor_6c_alternate_shape_motion_then_enter_alignment_one_candidate = 0x006A6940; // type:func
-play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate = 0x006A6AC0; // type:func
+// src: BEHAVIOUR GiantBee_TurnOnSurface (giant bee action 1 step 7 surface transition)
+GiantBee_TurnOnSurface = 0x006A6AC0; // type:func
 rotate_actor_6c_yaw_by_signed_100 = 0x006A6D40; // type:func guess
 wait_actor_6c_policy = 0x006A6E00; // type:func guess
 play_actor_6c_motion_zero = 0x006A6F10; // type:func guess
 func_00694B70 = 0x006A72E0; // type:func
 func_00694C90 = 0x006A7400; // type:func
 func_00694E10 = 0x006A7580; // type:func
-func_00694FA0 = 0x006A7710; // type:func
-func_00695390 = 0x006A7B00; // type:func
+// src: BEHAVIOUR GiantBee_SwoopAndBob (giant bee action 1 step 11 swoop and hover bob)
+GiantBee_SwoopAndBob = 0x006A7710; // type:func
+// src: BEHAVIOUR GiantBee_GlideStopAndGo (giant bee action 1 step 15 decelerate wait and resume)
+GiantBee_GlideStopAndGo = 0x006A7B00; // type:func
 func_00695640 = 0x006A7DB0; // type:func
-func_006959B0 = 0x006A8120; // type:func
+// src: BEHAVIOUR GiantBee_StingDive (giant bee action 2 step 1 diving sting attack)
+GiantBee_StingDive = 0x006A8120; // type:func
 mark_actor_6c_record_reaction_bit = 0x006A8430; // type:func guess
 play_actor_6c_motions_12_13 = 0x006A8570; // type:func guess
 play_actor_6c_motion_e_with_floor_clamp = 0x006A8660; // type:func guess

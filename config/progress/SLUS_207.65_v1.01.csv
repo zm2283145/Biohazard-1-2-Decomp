@@ -1574,7 +1574,7 @@ address,size,name,source
 0x5f9fe0,108,condition_compare_unbounded_byte_bank,src/game/talk/conditions/conditions.c
 0x5fa050,116,TalkCond_CommandTarget,src/game/talk/conditions/conditions_2.c
 0x5fa0d0,512,,
-0x5fa2d0,624,,
+0x5fa2d0,624,Moth_Init,src/game/enemies/giant_moth/moth_f1.c
 0x5fa540,84,Moth_Move,src/game/enemies/giant_moth/moth_f1.c
 0x5fa5a0,400,,
 0x5fa730,188,Moth_LeaveWall,src/game/enemies/giant_moth/moth_f1.c
@@ -1741,7 +1741,7 @@ address,size,name,source
 0x60a190,416,count_obstacle_turn_steps,src/game/enemies/dog/dog_f1.c
 0x60a330,496,start_wall_turn_motion,src/game/enemies/dog/dog_f1.c
 0x60a520,784,,
-0x60a830,288,,
+0x60a830,280,classify_floor_ahead,src/game/enemies/dog/dog_8_f1.c
 0x60a950,280,test_floor_drops_toward_target,src/game/enemies/dog/dog_8_f1.c
 0x60aa70,28,clear_actor_upper_body_turn_interpolation_offsets_candidate,src/game/enemies/dog/dog_3.c
 0x60aa90,1440,,
@@ -1805,7 +1805,7 @@ address,size,name,source
 0x60fbf0,96,,
 0x60fc50,148,initialize_actor_60f710_idle_motion,src/game/enemies/alpha_hunter/alpha_hunter_3.c
 0x60fcf0,264,tick_actor_60f710_idle_animation_and_delayed_target_reaction_candidate,src/game/enemies/alpha_hunter/alpha_hunter.c
-0x60fe00,384,,
+0x60fe00,384,tick_roam_along_route,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x60ff80,244,tick_standing_aim,src/game/enemies/alpha_hunter/alpha_hunter_4.c
 0x610080,584,tick_approach_by_distance,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x6102d0,520,tick_close_approach,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
@@ -2206,7 +2206,7 @@ address,size,name,source
 0x634fb0,1472,,
 0x635570,92,emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate,src/game/enemies/targeting/targeting_2.c
 0x6355d0,16,,
-0x6355e0,592,,
+0x6355e0,592,Thing_PickTarget,src/game/enemies/targeting/targeting.c
 0x635830,800,,
 0x635b50,432,,
 0x635d00,192,func_00604690,src/game/enemies/targeting/targeting_2.c
@@ -2229,7 +2229,7 @@ address,size,name,source
 0x637800,364,update_surface_and_probe_signed_offset_state_candidate,src/game/enemies/common_update/common_update_3.c
 0x637970,368,,
 0x637ae0,112,Thing_TurnBy,src/game/enemies/common_update/common_update_3.c
-0x637b50,96,,
+0x637b50,88,turn_actor_toward_xyz_via_signed_heading_error_and_bounded_step_candidate,src/game/enemies/common_update/common_update.c
 0x637bb0,12192,,
 0x63ab50,236,publish_shared_record_message,src/online/game_session/keeping_players_in_step/enemy_message_send_f1.c
 0x63ac40,16608,,
@@ -3847,7 +3847,7 @@ address,size,name,source
 0x6c6190,740,pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate,src/game/enemies/giant_bee/wall.c
 0x6c6480,528,,
 0x6c6690,384,,
-0x6c6810,640,,
+0x6c6810,636,GiantBee_TurnOnSurface,src/game/enemies/giant_bee/turn_surface.c
 0x6c6a90,192,rotate_actor_6c_yaw_by_signed_100,src/game/enemies/giant_bee/giant_bee.c
 0x6c6b50,272,wait_actor_6c_policy,src/game/enemies/giant_bee/giant_bee.c
 0x6c6c60,164,play_actor_6c_motion_zero,src/game/enemies/giant_bee/giant_bee.c
@@ -3867,7 +3867,7 @@ address,size,name,source
 0x6c8770,484,func_00696270,src/game/enemies/giant_bee/giant_bee_f1.c
 0x6c8960,452,func_00696450,src/game/enemies/giant_bee/giant_bee_f1.c
 0x6c8b30,428,func_00696620,src/game/enemies/giant_bee/giant_bee_f1.c
-0x6c8ce0,672,,
+0x6c8ce0,660,GiantBee_DieInAir,src/game/enemies/giant_bee/actions_f1.c
 0x6c8f80,64,,
 0x6c8fc0,344,func_00696AA0,src/game/enemies/giant_bee/giant_bee.c
 0x6c9120,128,play_actor_6c_motion_15,src/game/enemies/giant_bee/giant_bee_f1.c

@@ -20,8 +20,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [dog/](dog) | Cerberus, the zombie dog (type 2) | 81 |
 | [g_mutant/](g_mutant) | G-Mutant (type 29) | 58 |
 | [gamma_hunter/](gamma_hunter) | Gamma hunter (type 23) | 35 |
-| [giant_bee/](giant_bee) | Giant bee (type 6) | 94 |
-| [giant_moth/](giant_moth) | Giant moth (type 9) | 30 |
+| [giant_bee/](giant_bee) | Giant bee (type 6) | 100 |
+| [giant_moth/](giant_moth) | Giant moth (type 9) | 35 |
 | [giant_spider/](giant_spider) | Giant spider (type 7) | 81 |
 | [leechman/](leechman) | Leechman (type 27) | 63 |
 | [licker/](licker) | Licker (type 0) | 110 |
@@ -32,7 +32,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [rusted_rods/](rusted_rods) | Cluster of rusted steel rods (type 56) | 13 |
 | [scissortail/](scissortail) | Scissortail (type 36) | 63 |
 | [severed_arms/](severed_arms) | Pair of severed arms (type 59) | 39 |
-| [targeting/](targeting) | Angles, distances and choosing who to attack | 38 |
+| [targeting/](targeting) | Angles, distances and choosing who to attack | 40 |
 | [tentacle_tip/](tentacle_tip) | Severed tentacle tip (type 55) | 36 |
 | [thanatos/](thanatos) | Thanatos Tyrant (type 43) | 46 |
 | [type_30/](type_30) | Enemy type 30, not identified | 63 |

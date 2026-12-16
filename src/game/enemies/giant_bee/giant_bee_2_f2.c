@@ -26,8 +26,6 @@ typedef struct {
 extern u8 D_0023BF7C; /* frames per game frame */
 extern void (*D_0073CC00[])(Thing *t); /* the steps of action 1 */
 
-void activate_actor_animation_track_banks(Thing *t);
-void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s8 mode);
 void build_variant_e_rotation_from_three_unsigned_turn_angles_candidate(s32 rx, s32 ry, s32 rz, f32 *m);
 u16 random_number(s32 n);
 void func_00340210(s32 x, s32 y, s32 z, f32 *m);
@@ -35,102 +33,14 @@ void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 s16 func_00603480(void);
 void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
-void select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(Thing *t, s32 motion, f32 start);
 s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
-s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 void variant_e_transition_field_reads(Thing *t);
 
 /* Action 1. Looks at the players and the enemies and runs the step. */
 void func_006A6050(Thing *t) {
     func_00604750(t, t->unkBCC, t->unkC8C, t->unkBD0, 0x18);
     D_0073CC00[t->act[1]](t);
-}
-
-/* Action 1, step 7. Changes to another surface: act[2] 0 to 3 start the motion, 4 to 6 wait for it to end and go back
-   to the step in act[3] and the motion it had. After 5 it holds on to the floor when it was on a wall, else to a wall;
-   after 6 to the ceiling when it was on a wall, else to a wall. */
-void play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate(Thing *t) {
-    GiantBee *bee = (GiantBee *)t;
-
-    t->unkBA5 = 1;
-    switch (t->act[2]) {
-    case 0:
-        t->act[2] = 4;
-        t->unkC82 = 1;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 9, 0.0f);
-        break;
-    case 1:
-        t->act[2] = 4;
-        t->unkC82 = 1;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0xA, 0.0f);
-        break;
-    case 2:
-        t->act[2] = 5;
-        t->unkC82 = 1;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 9, 0.0f);
-        break;
-    case 3:
-        t->act[2] = 6;
-        t->unkC82 = 1;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 9, 0.0f);
-        break;
-    case 4:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            t->unkC82 = 1;
-            t->unkBE8[0] = t->act[0];
-            t->unkBE8[1] = t->act[1];
-            t->act[1] = t->act[3];
-            t->act[2] = 1;
-            t->act[3] = 0;
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, bee->oldMotion, 0.0f);
-            activate_actor_animation_track_banks(t);
-            build_up_alignment_quaternion_for_one_or_two_modes_candidate(bee->tilt, bee->normal, (s8)t->unkBA3);
-            t->unkC36 = 7;
-        }
-        break;
-    case 5:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            t->unkC82 = 1;
-            t->unkBE8[0] = t->act[0];
-            t->unkBE8[1] = t->act[1];
-            t->act[1] = t->act[3];
-            t->act[2] = 1;
-            t->act[3] = 0;
-            if (t->unkBA3 == 1) {
-                t->unkBA3 = 0;
-            } else {
-                t->unkBA3 = 1;
-            }
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, bee->oldMotion, 0.0f);
-            activate_actor_animation_track_banks(t);
-            build_up_alignment_quaternion_for_one_or_two_modes_candidate(bee->tilt, bee->normal, (s8)t->unkBA3);
-            t->unkC36 = 7;
-        }
-        break;
-    case 6:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            t->unkC82 = 1;
-            t->unkBE8[0] = t->act[0];
-            t->unkBE8[1] = t->act[1];
-            t->act[1] = t->act[3];
-            t->act[2] = 1;
-            t->act[3] = 0;
-            if (t->unkBA3 == 1) {
-                t->unkBA3 = 2;
-            } else {
-                t->unkBA3 = 1;
-            }
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, bee->oldMotion, 0.0f);
-            activate_actor_animation_track_banks(t);
-            build_up_alignment_quaternion_for_one_or_two_modes_candidate(bee->tilt, bee->normal, (s8)t->unkBA3);
-            t->unkC36 = 7;
-        }
-        break;
-    }
-    t->mtx[12] = t->pos[0];
-    t->mtx[13] = t->pos[1];
-    t->mtx[14] = t->pos[2];
 }
 
 /* Sets the wait (unkE) and the heading to keep (unkC) that a step of action 1 starts with. */

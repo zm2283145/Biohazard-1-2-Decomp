@@ -8,6 +8,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [actions_f1.c](actions_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `GiantBee_WanderInAir` | Action 1, step 9 |
+| `GiantBee_DieInAir` | Action 3, step 10 |
+| `GiantBee_TakeHit` | Answers a hit, starts the hurt or death reaction, and marks its enemy set dead when killed |
+
 ### [contact.c](contact.c)
 
 | Function | What it does |
@@ -16,6 +26,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `select_actor_6c_contact_action_from_route_and_response_policy_candidate` |  |
 | `func_006A8750` |  |
 | `run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate` |  |
+
+### [flight.c](flight.c)
+
+| Function | What it does |
+|---|---|
+| `GiantBee_SwoopAndBob` | Action 1, step 11 |
+| `GiantBee_GlideStopAndGo` | Action 1, step 15 |
+| `GiantBee_StingDive` | Action 2, step 1 |
 
 ### [giant_bee.c](giant_bee.c)
 
@@ -107,7 +125,6 @@ Drafts that do not match the game yet: `initialize_actor_6c_action_timers_and_sa
 | Function | What it does |
 |---|---|
 | `func_006A6050` | Action 1 |
-| `play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate` | Action 1, step 7 |
 | `consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate` | Turns its matrix as the enemy is turned (with the wall or ceiling it holds on to, when it does), moves it by its own and the outside movement stored for this ... |
 | `trace_actor_6c_pitch_yaw_offset_ray_for_surface_normal_and_point_candidate` | Looks for a wall within len of the enemy, at an angle to its heading |
 
@@ -177,6 +194,12 @@ Drafts that do not match the game yet: `initialize_actor_6c_action_timers_and_sa
 | Function | What it does |
 |---|---|
 | `fade_actor_6c_then_wait_for_record_relocation_and_restore_health_candidate` | Fade out, then wait for the room's relocation record before restoring health and resuming the action |
+
+### [turn_surface.c](turn_surface.c)
+
+| Function | What it does |
+|---|---|
+| `GiantBee_TurnOnSurface` | Action 1, step 7 |
 
 ### [wall.c](wall.c)
 

@@ -1,5 +1,5 @@
 {
-  "inputs": "3902b9e3b9b464d9b4a483016ba4f42739e8e19b6af0633b5a743c6d79037e79",
+  "inputs": "964566e23ac7bc3ac38bf06d88d97f7d03f5d80283951a28d8801bab8dee5ac9",
   "tools": {
     "us_gameplay.py": "32860384cce121f557c25265800f79d92756bf39145c59ae21f9b437866cf410",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,7 +10,7 @@
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "1106780ac992a95b2bfdd3ffe9a24a86a3f1640579b8aabe6c1a53b971e298fb",
-    "objects": "3bbeaa924865cac4c30abc702c7fcec386fd9e64f1c4375ec96c9be4646ab561",
+    "objects": "c0cecce8851cf6e704198a6ffc7a325f0bbe62f12f05ead3271b597c947066e4",
     "report": "81c351dcefa4f559d33dbc7a8062cc5e861e6a1f13fc2a5517a79474f7e340d1",
     "tables": [
       {
@@ -114,9 +114,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "6e956c3ca76d7a72788b0abf4814a51d9dff20d452ad8cb639565025b0105084",
-    "objects": "4b03ff0c4577a8d9c2740edef227da3eb5605c76eaf5dcf767d4056253e0f9b5",
-    "report": "91df5f59d00fe472c8b887e44878a3afaf4df98d46b50e63554760b8cdcbaedd",
+    "audit": "0269e29a721be7d896d24072cd9bbecfeb426f423ff2c459da1354eb555b9bb5",
+    "objects": "7f9903a818b87a150015565caae2ddc5554324506f660814cf5451533bb89842",
+    "report": "6db361baec27a0c27876ab0a60ab7ac1c2d423c5b6e6a68f85319f96da4c3828",
     "tables": [
       {
         "name": "func_007100D0",
@@ -369,7 +369,7 @@
         "size": 24
       },
       {
-        "name": "play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate",
+        "name": "GiantBee_TurnOnSurface",
         "address": 8143712,
         "size": 28
       },

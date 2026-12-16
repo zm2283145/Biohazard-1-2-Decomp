@@ -1,5 +1,5 @@
 {
-  "inputs": "3902b9e3b9b464d9b4a483016ba4f42739e8e19b6af0633b5a743c6d79037e79",
+  "inputs": "964566e23ac7bc3ac38bf06d88d97f7d03f5d80283951a28d8801bab8dee5ac9",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "1ca612b3962d5a25bc350ac9d8497482fe67f92bfdce15bf8ef54c4e8259398b",
-    "audit": "70de726ce44dd4c5056e28b0c8b2391cd9a7210581f5a30f7e8a4e4a70a93491",
+    "report": "c9969d4b995a72124d1fd5fc4387489bb617d5ba9df6b66f2da442d4110f201a",
+    "audit": "fec59fccfcc76133062e33d6971f45113c8a27482699fbc8fcc5633aed6d384c",
     "tables": {
       "main": [
         {
@@ -1015,6 +1015,16 @@
           "size": 24
         },
         {
+          "name": "Moth_SwoopAcrossPit",
+          "address": 7382720,
+          "size": 24
+        },
+        {
+          "name": "Moth_DieInAir",
+          "address": 7382752,
+          "size": 24
+        },
+        {
           "name": "dispatch_scenario_phase",
           "address": 7382784,
           "size": 64
@@ -1310,8 +1320,18 @@
           "size": 32
         },
         {
+          "name": "GiantBee_TurnOnSurface",
+          "address": 7389616,
+          "size": 28
+        },
+        {
           "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
           "address": 7389648,
+          "size": 24
+        },
+        {
+          "name": "GiantBee_DieInAir",
+          "address": 7389680,
           "size": 24
         },
         {
@@ -2350,8 +2370,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "fab2cdc05b2c3efa41ead719c4923253994d9a5d62c97e6e345cc1939b5a36e1",
-    "audit": "51647f8dddf9066ea6ae78dbb16f6bce770e2b4593046e0cb7f902fd891063ab",
+    "report": "da9c0e3e4106b04b9a89ef5c2e6c5b083fc9c817293bf210febfa638c928855c",
+    "audit": "4aa870fbbbc8049efb2558a66fe26fe1cc9e37b8a9b48b7e924b4366cb9d95d3",
     "tables": {
       "main": [
         {
@@ -3493,7 +3513,7 @@
           "size": 32
         },
         {
-          "name": "play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate",
+          "name": "GiantBee_TurnOnSurface",
           "address": 7683424,
           "size": 28
         },

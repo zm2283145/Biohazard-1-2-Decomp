@@ -4463,7 +4463,7 @@ address,size,name,source
 0x742810,740,pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate,src/game/enemies/giant_bee/wall.c
 0x742b00,528,,
 0x742d10,384,,
-0x742e90,636,play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate,src/game/enemies/giant_bee/giant_bee_2_f2.c
+0x742e90,636,GiantBee_TurnOnSurface,src/game/enemies/giant_bee/turn_surface.c
 0x743110,192,rotate_actor_6c_yaw_by_signed_100,src/game/enemies/giant_bee/giant_bee.c
 0x7431d0,272,wait_actor_6c_policy,src/game/enemies/giant_bee/giant_bee.c
 0x7432e0,164,play_actor_6c_motion_zero,src/game/enemies/giant_bee/giant_bee.c
