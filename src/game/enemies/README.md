@@ -11,7 +11,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [alpha_hunter/](alpha_hunter) | Alpha hunter, MA-124 (type 22) | 106 |
-| [caterpillar/](caterpillar) | Giant caterpillar (type 10) | 65 |
+| [caterpillar/](caterpillar) | Giant caterpillar (type 10) | 70 |
 | [cocoon/](cocoon) | Moth cocoon holding a victim (type 38) | 9 |
 | [common/](common) | What enemies share: distances, picking a target, getting up again | 34 |
 | [common_update/](common_update) | Turning, timers and which machine runs an enemy online | 111 |
@@ -28,7 +28,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 21 |
 | [placement/](placement) | Placing the room's enemies, and running them every frame | 17 |
 | [queen_leech/](queen_leech) | Queen leech (type 19) | 41 |
-| [regis_licker/](regis_licker) | Regis Licker (type 20) | 27 |
+| [regis_licker/](regis_licker) | Regis Licker (type 20) | 35 |
 | [rusted_rods/](rusted_rods) | Cluster of rusted steel rods (type 56) | 13 |
 | [scissortail/](scissortail) | Scissortail (type 36) | 63 |
 | [severed_arms/](severed_arms) | Pair of severed arms (type 59) | 39 |

@@ -723,16 +723,16 @@ game	0057ED50	48	prepare_short_saved_transform_reentry_delta_candidate	C
 game	0057EE10	7	enter_actor_family_saved_transform_interpolation_state	C	
 game	0057EE30	90	request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate	C	578DB0 578E40
 game	0057EFA0	97	service_related_actor_damage_admission_primary_state_and_pose_response_candidate	C	579AD0 579B30 5808B0 5807F0 576690 580F00 62CA30 6031B0 577870
-game	0057F130	169	initialize_related_actor_model_collision_style_and_saved_health_state_candidate	left	5807F0 580B70
+game	0057F130	169	RegisLicker_Init	C	5807F0 580B70
 game	0057F3E0	8	dispatch_related_actor_idle_turn_and_timed_wait_with_embedded_idle_policy_candidate	C	
 game	0057F400	50	func_0057F400	C	580B00 55C4E0 55C030 604000 5765B0 5807A0
 game	0057F4D0	57	turn_to_heading	C	580B00 55C4E0 5805D0 6034E0 55C030
 game	0057F5C0	39	suppress_contact_queue	C	580B00 55C4E0 5807A0 55C030
 game	0057F660	8	dispatch_related_actor_attack_and_apply_pitch_blended_joint_scale_candidate	C	
 game	0057F680	87	func_0057F680	C	580BE0 5A9960 55C030 5807A0 580E50
-game	0057F7E0	251	func_0057F7E0	left	580B00 55C4E0 5A9960 55C030 5805D0 579C10 5807A0 577D80
-game	0057FBD0	187	related_actor_three_phase_motion_and_node_scale_sequence_candidate	left	580B00 55C4E0 6034E0 55C030 543800 5805D0 5807A0
-game	0057FEC0	123	related_actor_six_phase_motion_eight_nine_a_sequence_candidate	left	580B00 55C4E0 55C030 5A9960 5805D0
+game	0057F7E0	251	RegisLicker_TongueSnare	C	580B00 55C4E0 5A9960 55C030 5805D0 579C10 5807A0 577D80
+game	0057FBD0	187	RegisLicker_PullHeldVictim	C	580B00 55C4E0 6034E0 55C030 543800 5805D0 5807A0
+game	0057FEC0	123	RegisLicker_TripleSlash	C	580B00 55C4E0 55C030 5A9960 5805D0
 game	005800B0	18	related_actor_variant_motion_dispatch_with_class_flag_candidate	C	
 game	00580100	33	func_00580100	C	580B00 55C030 580750
 game	00580190	32	related_actor_motion_e	C	580B00 55C030 580750
@@ -741,16 +741,16 @@ game	00580290	12	func_00580290	C
 game	005802C0	92	func_005802C0	C	580B00 5403E0 55C030 5807A0
 game	00580430	76	related_actor_motion14_then11_and_scenario_bit_publish_candidate	C	580B00 55C030 55C4E0 5403E0
 game	00580560	28	reset_related_actor_action	C	5807F0
-game	005805D0	96	choose_related_actor_followup_from_counter_and_target_geometry_candidate	left	580560 5807F0
+game	005805D0	96	RegisLicker_ChooseNextAction	C	580560 5807F0
 game	00580750	17	finish_related_actor_reaction_by_health_candidate	C	5807A0 5805D0
 game	005807A0	19	set_related_actor_action_and_initialize_transition_candidate	C	5807F0
 game	005807F0	46	initialize_related_actor_transition_counter_or_random_variant_candidate	C	
-game	005808B0	146	apply_related_actor_damage_and_choose_reaction_action_candidate	left	605D80 6352F0 60F0C0 635610 5777B0
+game	005808B0	146	RegisLicker_TakeHit	C	605D80 6352F0 60F0C0 635610 5777B0
 game	00580B00	28	select_related_actor_motion_or_tick_when_already_selected_candidate	C	578150 55C030
 game	00580B70	25	initialize_related_actor_default_or_action_four_motion_candidate	C	578150 55C4E0
-game	00580BE0	153	choose_related_actor_pitch_blend_from_node_direction_candidate	left	578150 55CB70 55CB30
+game	00580BE0	153	RegisLicker_AimTongueSlash	C	578150 55CB70 55CB30
 game	00580E50	41	tick_related_actor_blended_motion_and_consume_root_delta_candidate_00580E50	C	543410 55CE10 55BE60 55CB30 55C3D0
-game	00580F00	102	try_related_actor_interaction_after_vertical_and_action_admission_candidate	left	604750 604000 5765B0 5807A0 55C030
+game	00580F00	102	RegisLicker_TryCloseSnare	C	604750 604000 5765B0 5807A0 55C030
 game	005810A0	14	ItemSlot_Reserve	C	
 game	005810E0	21	ItemSlot_Release	C	
 game	00581140	22	ItemSlot_IsReservedByOther	C	
@@ -1119,21 +1119,21 @@ game	005A2000	26	select_targeted_category_nine_behavior	C	604000 5A3390
 game	005A2070	47	service_category_nine_idle_motion	C	5A3160 5A3200 55C030
 game	005A2130	62	service_category_nine_ce7_selected	C	5A3160 5A2230 5A3200
 game	005A2230	28	tick_animation_and_report_timer_expiry	C	55C030
-game	005A22A0	124	func_005A22A0	left	602480 5A3200 5A3160 55C030 605690
-game	005A2490	167	func_005A2490	left	602480 5A3160 55C030 5A2730 605690 5A3200
+game	005A22A0	124	Caterpillar_CrawlAlongRoute	C	602480 5A3200 5A3160 55C030 605690
+game	005A2490	167	Caterpillar_WaitCrawlAndRest	C	602480 5A3160 55C030 5A2730 605690 5A3200
 game	005A2730	36	func_005A2730	C	5A3160
 game	005A27C0	69	func_005A27C0	C	5A3160 5524F0 55C030 5A3200
 game	005A28E0	7	func_005A28E0	C	
 game	005A2900	86	func_005A2900	C	604000 5A3200 5A3160 55C030 6035C0 5A3470 605690
-game	005A2A60	106	func_005A2A60	left	55C030 5A3160 55C4B0 5A3200
-game	005A2C10	118	func_005A2C10	left	60DE90 5A3160 5A3730 55C030 5A3200
+game	005A2A60	106	Caterpillar_WaitAndDropIn	C	55C030 5A3160 55C4B0 5A3200
+game	005A2C10	118	Caterpillar_FlinchBack	C	60DE90 5A3160 5A3730 55C030 5A3200
 game	005A2DF0	218	func_005A2DF0	left	60DE90 6352B0 5A3160 55C4E0 5AE6A0 5A3730 55C030 5A3200
 game	005A3160	40	func_005A3160	C	6030A0 55C4E0
 game	005A3200	41	func_005A3200	C	5A32B0
 game	005A32B0	55	func_005A32B0	C	5A36E0
 game	005A3390	56	func_005A3390	C	5A36E0
 game	005A3470	56	func_005A3470	C	5A36E0
-game	005A3550	100	func_005A3550	left	60EF30 605D80 603940 603990 6352F0 6352B0
+game	005A3550	100	Caterpillar_TakeHit	C	60EF30 605D80 603940 603990 6352F0 6352B0
 game	005A36E0	19	force_category_nine_idle_state_when_room_authority_is_denied	C	60EF30
 game	005A3730	31	rotate_local_cD8_displacement	C	
 game	005A37B0	15	forward_actor_6f18a0_transition_code_in_session_mode_one_candidate_005A37B0	C	576690

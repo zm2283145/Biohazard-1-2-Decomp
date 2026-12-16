@@ -4,6 +4,7 @@
 #include "common.h"
 #include "thing.h"
 #include "item.h"
+#include "caterpillar.h"
 
 /* Four angles, copied at once. */
 typedef struct {
@@ -15,11 +16,10 @@ extern void (*D_006D7470[])(Thing *t);  /* its actions */
 
 f32 Thing_GetPlayerDistance(Thing *t, s8 p);
 void activate_actor_animation_track_banks(void *t);
-void enqueue_work_pointer_with_tags2_7(void *t);
+void enqueue_work_pointer_with_tags2_7(Thing *t);
 void forward_actor_6f18a0_transition_code_in_session_mode_one_candidate_005A37B0(Thing *t);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 void func_005A3160(Thing *t, f32 start, f32 blend, s32 motion, s32 unused);
-void func_005A3550(Thing *t);
 void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
 void func_00658630(Thing *t);
 void *memset(void *p, int c, int n);
@@ -45,7 +45,7 @@ void update_category_nine_actor(Thing *t) {
         func_00604750(t, t->unkBCC, t->unkC8C, t->unkBD0, 0);
     }
     if (t->unk13F != 0) {
-        func_005A3550(t);
+        Caterpillar_TakeHit(t);
     }
     D_006D7470[t->act[0]](t);
     if (t->unkC82 == 0) {

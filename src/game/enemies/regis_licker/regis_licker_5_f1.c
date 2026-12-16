@@ -2,9 +2,7 @@
 /* Regis Licker (type 20). */
 
 #include "common.h"
-#include "gamedecl.h"
-
-#ifdef NON_MATCHING   /* 167 instructions against 169, 69 differ, most of them in registers */
+#include "regis_licker.h"
 
 typedef struct {
     f32 x, y, z, w;
@@ -62,22 +60,19 @@ typedef struct {
     u8 padCE9[0xCFC - 0xCE9];
     s8 unkCFC;              /* 0xCFC */
     u8 padCFD[0xD00 - 0xCFD];
-} RelatedActorInit;
+} RegisInitView;
 
 extern s32 D_0023AC20[];        /* the blob shadow's first value */
 extern s32 D_0023AC24[];
 extern Vec4 *D_0023AC28[];
-extern u8 D_0023BF7C;           /* frames per game frame */
 extern u8 D_0071A071[];         /* per enemy set (0x60 bytes each): seconds it waits first */
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
-void *memset(void *p, s32 c, u32 n);
-void initialize_related_actor_transition_counter_or_random_variant_candidate(void *o);
 void initialize_related_actor_default_or_action_four_motion_candidate(void *o);
 
 /* Sets the Regis Licker up: its matrix, shadow and draw flags, then its first action: lying dead, waiting as long as
    its set says, or standing. In room 0x23 of scenario 2 it also gets a fixed height. */
-void initialize_related_actor_model_collision_style_and_saved_health_state_candidate(RelatedActorInit *o) {
-    s32 seconds;
+void RegisLicker_Init(RegisInitView *o) {
+    u8 seconds;
 
     func_00340310(o->angleX, o->angleY, o->angleZ, o->rot);
     o->visible = 1;
@@ -111,7 +106,7 @@ void initialize_related_actor_model_collision_style_and_saved_health_state_candi
     } else {
         seconds = D_0071A071[o->set * 0x60];
         if (seconds > 0) {
-            o->timerE = seconds * 60 / D_0023BF7C;
+            o->timerE = (s16)seconds * 60 / D_0023BF7C;
             o->act[0] = 1;
             o->act[1] = 2;
             o->act[2] = 0;
@@ -122,7 +117,7 @@ void initialize_related_actor_model_collision_style_and_saved_health_state_candi
             o->act[1] = 0;
             o->act[2] = 0;
             o->act[3] = 0;
-            initialize_related_actor_transition_counter_or_random_variant_candidate(o);
+            initialize_related_actor_transition_counter_or_random_variant_candidate((Thing *)o);
             o->unkC36 = 1;
         }
     }
@@ -137,4 +132,3 @@ void initialize_related_actor_model_collision_style_and_saved_health_state_candi
     o->posBefore = o->pos;
     initialize_related_actor_default_or_action_four_motion_candidate(o);
 }
-#endif

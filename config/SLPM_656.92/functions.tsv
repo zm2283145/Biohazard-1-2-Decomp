@@ -728,7 +728,7 @@ game	005841C0	8	dispatch_related_actor_attack_and_apply_pitch_blended_joint_scal
 game	005841E0	87	func_0057F680	C	5856D0 5ABDA0 55EB00 585290 585940
 game	00584340	255	func_00584340	left	5855F0 55EFB0 5ABDA0 55EB00 5850C0 57E600 585290 57C7A0
 game	00584740	189	f2_func_00584740	left	5855F0 55EFB0 6115B0 55EB00 545910 5850C0 585290
-game	00584A40	123	related_actor_six_phase_motion_eight_nine_a_sequence_candidate	left	5855F0 55EFB0 55EB00 5ABDA0 5850C0
+game	00584A40	123	RegisLicker_TripleSlash	left	5855F0 55EFB0 55EB00 5ABDA0 5850C0
 game	00584C30	18	related_actor_variant_motion_dispatch_with_class_flag_candidate	C	
 game	00584C80	33	func_00580100	C	5855F0 55EB00 585240
 game	00584D10	32	func_00584D10	C	5855F0 55EB00 585240
@@ -736,14 +736,14 @@ game	00584D90	32	func_00584D90	C	5855F0 55EB00 585240
 game	00584E10	92	func_00584E10	left	5855F0 55EB00 585290
 game	00584F80	52	func_00584F80	C	5855F0 55EB00 55EFB0
 game	00585050	27	func_00585050	C	5852E0
-game	005850C0	95	choose_related_actor_followup_from_counter_and_target_geometry_candidate	left	585050 5852E0
+game	005850C0	95	RegisLicker_ChooseNextAction	left	585050 5852E0
 game	00585240	17	finish_related_actor_reaction_by_health_candidate	C	585290 5850C0
 game	00585290	19	set_related_actor_action_and_initialize_transition_candidate	C	5852E0
 game	005852E0	46	initialize_related_actor_transition_counter_or_random_variant_candidate	C	
-game	005853A0	146	apply_related_actor_damage_and_choose_reaction_action_candidate	left	614680 63AA90 615A40 63ADB0 57C2B0
+game	005853A0	146	RegisLicker_TakeHit	C	614680 63AA90 615A40 63ADB0 57C2B0
 game	005855F0	28	select_related_actor_motion_or_tick_when_already_selected_candidate	C	57CC60 55EB00
 game	00585660	25	initialize_related_actor_default_or_action_four_motion_candidate	C	57CC60 55EFB0
-game	005856D0	153	choose_related_actor_pitch_blend_from_node_direction_candidate	left	57CC60 55F640 55F600
+game	005856D0	153	RegisLicker_AimTongueSlash	C	57CC60 55F640 55F600
 game	00585940	41	tick_related_actor_blended_motion_and_consume_root_delta_candidate_00580E50	C	545530 55F8F0 55E930 55F600 55EEA0
 game	005859F0	100	func_005859F0	left	6129C0 612150 57B050 585290 55EB00
 game	00585B80	24	func_00585B80	C	

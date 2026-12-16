@@ -1,5 +1,5 @@
 {
-  "inputs": "3e2339cc2eb61ff94e41eaf3ee312328e1d3c6195e8d85fc589f87cb6cd44d5a",
+  "inputs": "1406762ab28071e27c91bb27b89bae1a10dae8c01f4ec7a807d66fd813791861",
   "tools": {
     "us_gameplay.py": "e1e36e84dd5df56b543369ac25963fddda1c00e954d1ad4e3a8bb6c8bc6b84e8",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "2ada058ce20f8f4ea024583229435dc5393554124ff5693c7d36a805107dd800",
-    "objects": "2118689dba8c0a11da57e89c823fdbe60b865d0a09541860b59d4eb2a38e673b",
-    "report": "132ade36db0e2f2cbcf30bfc920d0bcd4d298d92a914bd903da696c11d8d090c",
+    "audit": "4acd06744ece6e6cdd903dc5bc5ea086353c4d2551d47519dc38fb51fc4ac673",
+    "objects": "7543efb10767a3db8f38831dda4e157a6a89bf59b25db28e982b3d26655af1d3",
+    "report": "8d4436296169bae781f339e0d2aa18e49f307f6567e933de7ba245984edc665d",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -37,6 +37,11 @@
         "name": "advance_three_digit_rotary_input_interaction_task_candidate",
         "address": 7594176,
         "size": 40
+      },
+      {
+        "name": "RegisLicker_TripleSlash",
+        "address": 7594400,
+        "size": 24
       },
       {
         "name": "func_005802C0",
@@ -429,9 +434,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "e19d3e00c81374b10edb7f033d21f183d7e1192e4c7ee743a801b702cb9e87f5",
-    "objects": "44d4b7e52f0e16b9aceb36d5aea014e1f62c8e5e657ddf6ba67afcc64d35d9df",
-    "report": "be65075c676eaafdd9aabc23a7c899d72a27437a36e7bb2bbfbba404bd4bdc10",
+    "audit": "6b5be28099e43ee9f4b1a066a93d986a431c5b90bfeb7256cc4c635d484f3237",
+    "objects": "cf557bfd6844a129e4f049b0e8a6c2302699e2d28dc51bfb95dac95b9f1c180e",
+    "report": "d97d5469b66a799044b36c49ce51798e934546b62b9931c2902825c30e53690a",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -457,6 +462,11 @@
         "name": "advance_three_digit_rotary_input_interaction_task_candidate",
         "address": 7594944,
         "size": 40
+      },
+      {
+        "name": "RegisLicker_TripleSlash",
+        "address": 7595168,
+        "size": 24
       },
       {
         "name": "func_005802C0",
@@ -850,7 +860,7 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "15f2205c86a8bd6a6fe7cb829febe80b45621e0574e97b24d9b6e4f43c6170e5",
-    "objects": "76a2fbb6336e596a877b49791ba8cf04744159a7425f1e8e558905454c1a88dc",
+    "objects": "1f0432b44b6b26f1f5524147d0102a029809add35f25154de86ab44edc13ccd3",
     "report": "fe617991f78472acdea69511407ae23e6fa95584248bf8d48ea0f5978bacf7ba",
     "tables": [
       {

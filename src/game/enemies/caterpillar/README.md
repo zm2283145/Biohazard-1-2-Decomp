@@ -28,6 +28,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `forward_actor_6f18a0_transition_code_in_session_mode_one_candidate_005A37B0` | Passes the enemy's event (0xC36) on to the others in an online session |
 | `test_cached_primary_state_is_one_or_five_candidate` | Whether the action kept at 0xCC2 (the one last sent to the other players) is 1 or 5 |
 | `enter_actor_primary_seven_cached_pose_interpolation_with_cleared_subphases_candidate` | Starts action 7 from its first step |
+| `Caterpillar_WaitAndDropIn` | Action 6: hangs hidden until its set triggers, waits out timer0, drops to the floor and plays landing motion 15 |
+| `Caterpillar_FlinchBack` | Action 3: flinches with motion 6 and slides backward along its hit direction for 6 game frames, then resumes idle |
+| `Caterpillar_TakeHit` | Applies incoming hit damage when owned locally, records the hit quarter-turn side and enters action 4 |
+| `Caterpillar_WaitCrawlAndRest` | Action 1, step 3: idles for a random timer, crawls along its route until close to the target, then rests again |
 
 ### [caterpillar_f1.c](caterpillar_f1.c)
 
@@ -87,6 +91,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `tick_animation_and_report_timer_expiry` | Ticks the actor's animation; returns whether it ended, or for motion 3 whether the actor's wait ran out |
 | `prepare_pose_interpolation_delta` | Works out how far the actor is from the place its target was last seen and how far its heading is off the saved one; returns 0 when hasSaved is not 1 or 5 or ... |
+| `Caterpillar_CrawlAlongRoute` | Action 1, step 2: picks the next route node and crawls toward it with motion 4 until within 30 units of its target |
 
 ### [caterpillar_3_f1.c](caterpillar_3_f1.c)
 

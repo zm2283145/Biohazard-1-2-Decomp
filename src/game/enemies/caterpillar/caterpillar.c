@@ -17,11 +17,9 @@
 #include "object.h"
 #include "vu0.h"
 #include "gamedecl.h"
+#include "caterpillar.h"
 
 extern void (*D_006D7490[])(Thing *t);
-extern u8 D_0023BF7C;
-extern s16 D_0023A8D8[4];
-extern s16 D_006D6434[];
 s32 Thing_PickTarget(Thing *t, s32 a);
 void func_005A3390(Thing *t);
 /* match: one more (unused) integer parameter than the callee's definition, so the call leaves a2 = 0 as the original
@@ -39,17 +37,13 @@ extern u8 D_006D7503[];
 s32 force_category_nine_idle_state_when_room_authority_is_denied(Thing *t);
 extern u8 D_006D74A0[];
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-void func_005A3200(Thing *t);
 s32 tick_animation_and_report_timer_expiry(Thing *t);
 
 void func_005524F0(Thing *t, f32 *m, f32 *pos, s16 *rot, s32 a, s32 b);
 
-extern s16 D_006D644C[];
 extern void *D_0023BE64;
 s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void *p, s32 a, s32 b, f32 c);
 void func_005A3470(Thing *t);
-s32 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(Thing *t, void *pos, s32 a, u16 view,
-    s8 frames);
 extern void (*jtbl_23A8C8)(Thing *t);
 
 #define ENTER_ACTION_ONE(o, kind) \
@@ -201,12 +195,12 @@ void func_005A2900(Thing *t) {
         break;
     }
     if (t->unkC83 != 0) {
-        r = periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, t->unkC44, t->unkBDC,
-            0xE38, 0);
+        r = periodically_recompute_target_heading_and_return_limited_turn_step_candidate(
+            t, (SeePos *)t->unkC44, t->unkBDC, 0xE38, 0);
         t->rot[1] = t->rot[1] + r;
     } else {
-        r = periodically_recompute_target_heading_and_return_limited_turn_step_candidate(t, t->unkC44, t->unkBDA,
-            0x6AA4, t->unkC84);
+        r = periodically_recompute_target_heading_and_return_limited_turn_step_candidate(
+            t, (SeePos *)t->unkC44, t->unkBDA, 0x6AA4, t->unkC84);
         t->rot[1] = t->rot[1] + r;
     }
 }
@@ -302,3 +296,197 @@ void enter_actor_primary_seven_cached_pose_interpolation_with_cleared_subphases_
     o->act[2] = 0;
     o->act[3] = 0;
 }
+
+#ifdef VERSION_F1
+/* Action 6: hangs hidden until its set triggers, waits out timer0, drops to the floor and plays landing motion 15. */
+void Caterpillar_WaitAndDropIn(Thing *t) {
+    CatView *v = (CatView *)t;
+
+    t->moveFlags = 7;
+    t->noFloor = 1;
+    t->noHitTimer = 0xFF;
+    switch (t->act[2]) {
+    case 0:
+        if (D_0071A030[t->set].unk2E != 0) {
+            t->act[2]++;
+            D_0071A030[t->set].unk2A = 0;
+            t->unkC2B = 0;
+            t->tellOthers = 0x32;
+            return;
+        }
+        break;
+    case 1:
+        if (--t->timer0 <= 0) {
+            t->act[2]++;
+            v->slip[1] = -10.0f;
+            t->accel[1] = -0.5f;
+            return;
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        t->pos[1] += v->slip[1];
+        v->slip[1] += t->accel[1];
+        if (t->pos[1] < t->floorY) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+            func_005A3160(t, 15, 0, 0.0f, 0.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks((DrawObjFull *)t);
+            return;
+        }
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (t->motionTracks[0].event & 0x40) {
+            func_005A3200(t);
+        }
+        break;
+    }
+}
+
+/* Action 3: flinches with motion 6 and slides backward along its hit direction for 6 game frames, then resumes idle. */
+void Caterpillar_FlinchBack(Thing *t) {
+    CatView *v = (CatView *)t;
+
+    D_0071A030[t->set].dead |= 0x10;
+    D_0023BE60 = t->attacker;
+    switch (t->act[2]) {
+    case 0:
+        dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(t, t->kind);
+        /* fall through */
+    case 0xFF:
+        if (t->act[2] == 0xFF) {
+            t->tellOthers = 0x1D;
+        }
+        t->act[2] = 1;
+        t->timer2 = 2 / D_0023BF7C;
+        v->slip[0] = 0.0f;
+        v->slip[1] = 0.0f;
+        v->slip[2] = 5.0f;
+        t->accel[0] = 0.0f;
+        t->accel[1] = 0.0f;
+        t->accel[2] = D_00239D50;
+        func_005A3160(t, 6, 0, 0.0f, 10.0f);
+        break;
+    case 1:
+        if (--t->timer2 <= 0) {
+            t->act[2]++;
+            t->timer2 = 6 / D_0023BF7C;
+        }
+        break;
+    case 2:
+        if (--t->timer2 > 0) {
+            rotate_local_cD8_displacement((DrawObjFull *)t);
+            v->slip[2] += t->accel[2];
+        } else {
+            t->act[2]++;
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            func_005A3200(t);
+        }
+        break;
+    }
+}
+
+/* Applies incoming hit damage when owned locally, records the hit quarter-turn side and enters action 4. */
+s32 Caterpillar_TakeHit(Thing *t) {
+    CatView *v = (CatView *)t;
+    u8 *sidePtr;
+
+    if (!(u8)test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t)) {
+        return 0;
+    }
+    D_0023BE60 = Thing_GetHeldObject(t);
+    t->attacker = D_0023BE60;
+    sidePtr = &D_006D7542[
+        (u16)((u32)(u16)(return_cached_target_bearing_relative((DrawObjFull *)t, D_0023BE60) & 0xC000) >> 14) * 3];
+    t->unkB1F = *sidePtr;
+    v->hitAngle = flip_cached_target_bearing_half_turn_and_return_signed16_candidate(t, D_0023BE60);
+    t->contactFlags |= 1;
+    t->noHitTimer = 0xFF;
+    t->act[0] = 4;
+    t->act[1] = 0;
+    t->act[2] = 0xFF;
+    t->act[3] = 0;
+    if (t->hp != 0x7FFF) {
+        t->hp -= t->damage;
+    }
+    D_006F74F0[t->parts2[1]](t, 10);
+    clear_class_zero_actor_d2c_word_candidate(D_0023BE60);
+    switch (t->parts2[0]) {
+    case 0:
+        t->hp = -1;
+        t->hitShape = D_0023A840[1];
+        v->deathRow = D_006D7540[4].side;
+        Player_CountHit(D_0023BE60);
+        break;
+    case 1:
+    case 2:
+        t->hp = -2;
+        v->deathRow = *sidePtr;
+        t->hitShape = D_0023A840[1];
+        Player_CountHit(D_0023BE60);
+        break;
+    }
+    return 1;
+}
+/* Action 1, step 3: idles for a random timer, crawls along its route until close to the target, then rests again. */
+void Caterpillar_WaitCrawlAndRest(Thing *t) {
+    switch (t->act[2]) {
+    case 0xFF:
+        t->timer1 = D_0023A8D8[random_number(1) & 3];
+        t->timer1 /= D_0023BF7C;
+        t->nextNode = Nav_NeighbourToward(t->goalPos, t->pos, t->node, 0, t->routeGroup, t->rot[1]);
+        t->tellOthers = 0x3B;
+        /* fall through */
+    case 0:
+        t->act[2] = 1;
+        if (D_006D6434[0] != t->motionTracks[0].motion) {
+            func_005A3160(t, 0, 0, 0.0f, 10.0f);
+        } else {
+            tick_actor_animation_tracks_candidate(t, 1.0f);
+        }
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer1 <= 0) {
+            t->act[2]++;
+            if (D_006D644C[0] != t->motionTracks[0].motion) {
+                func_005A3160(t, 4, 0, 0.0f, 10.0f);
+            }
+        }
+        break;
+    case 2:
+        if (t->act[3] == 0) {
+            D_0023BE6C = tick_actor_animation_tracks_candidate(t, 1.0f);
+            if (t->targetDist <= 30.0f) {
+                if (D_0023BE6C != 0) {
+                    t->act[2]++;
+                    func_005A2730(t);
+                } else {
+                    t->act[3] = 1;
+                }
+            }
+            if (t->targetHidden != 0) {
+                t->rot[1] = t->rot[1] + periodically_recompute_target_heading_and_return_limited_turn_step_candidate(
+                                            t, (SeePos *)t->goalPos, t->turnSpeed, 0xE38, 0);
+            } else {
+                t->rot[1] = t->rot[1] + periodically_recompute_target_heading_and_return_limited_turn_step_candidate(
+                                            t, (SeePos *)t->goalPos, t->turnSpeed, 0x6AA4, t->unkC84);
+            }
+        } else if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[2]++;
+            func_005A2730(t);
+        }
+        break;
+    case 3:
+        if (--t->timer1 <= 0) {
+            func_005A3200(t);
+        }
+        break;
+    }
+}
+#endif

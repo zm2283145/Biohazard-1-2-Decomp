@@ -8,6 +8,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [hit_and_aim.c](hit_and_aim.c)
+
+| Function | What it does |
+|---|---|
+| `RegisLicker_TakeHit` | Applies hit damage to the Regis Licker, frees any grabbed victim, triggers knockback or flinch and marks 500-HP thresholds in timer0 |
+| `RegisLicker_AimTongueSlash` | Aims the Regis Licker's tongue slash by pitch toward the target's bone, blending motions 4 and 250 for mid-angles and setting its reach scale at 0xC40 |
+
 ### [regis_licker.c](regis_licker.c)
 
 | Function | What it does |
@@ -20,6 +27,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `related_actor_variant_motion_dispatch_with_class_flag_candidate` | Sets bit 0x10 of the actor's set record and runs the handler for its sub-action from jtbl_006D64D0 |
 | `func_00580100` | Plays a reaction motion (0xB + act[3]), then picks the next action by health |
 | `func_00580290` | Sets the actor's 0x301 flags and runs the handler for its sub-action from jtbl_23A850 |
+| `RegisLicker_TongueSnare` | Action 2, step 1: shoots its tongue toward the target's bone with motion 5, rotates the head bone toward the goal and switches to step 2 if the target is snared |
+| `RegisLicker_PullHeldVictim` | Action 2, step 2: holds the snared victim in motion 6 while scaling its tongue, then finishes the pull in motion 7 |
+| `RegisLicker_TripleSlash` | Action 2, step 3: chains motions 8, 9 and 10 with paired hit descriptors (0x58/0x84, then 0x59/0x85) |
 
 ### [regis_licker_f1.c](regis_licker_f1.c)
 
@@ -70,6 +80,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `related_actor_motion_e` | Starts the related actor's motion 0xE, then finishes its reaction by its health when the animation ends |
 | `related_actor_motion_f` | Starts the related actor's motion 0xF, then finishes its reaction by its health when the animation ends |
 | `reset_related_actor_action` | Saves the related actor's action and moves it to action 2 or to action 1, substate 0, as its wait says |
+| `RegisLicker_ChooseNextAction` | Chooses the Regis Licker's next action from its damage threshold counter, target height, facing angle and range |
 
 ### [regis_licker_4.c](regis_licker_4.c)
 
@@ -77,11 +88,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `turn_to_heading` | Turns towards its target, 273 angle units a frame, until it nearly faces it, then picks what to do next |
 | `tick_related_actor_blended_motion_and_consume_root_delta_candidate_00580E50` | A frame of o's motion with two layers at speed: both layers advance, layer 0 is mixed in by its blend position and the model's root movement is used up |
+| `RegisLicker_TryCloseSnare` | Checks whether a target below the Regis Licker is within 100 units and starts the tongue snare (action 2, step 1) |
 
 ### [regis_licker_5_f1.c](regis_licker_5_f1.c)
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `initialize_related_actor_model_collision_style_and_saved_health_state_candidate`.
+| Function | What it does |
+|---|---|
+| `RegisLicker_Init` | Sets the Regis Licker up: its matrix, shadow and draw flags, then its first action: lying dead, waiting as long as its set says, or standing |
 
 Made by `tools/signs.py`.

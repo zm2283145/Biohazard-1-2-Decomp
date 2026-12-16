@@ -1980,7 +1980,8 @@ request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate = 0
 // src: COMMUNITY unverified community label (confirmed)
 service_related_actor_damage_admission_primary_state_and_pose_response_candidate = 0x0057EFA0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-initialize_related_actor_model_collision_style_and_saved_health_state_candidate = 0x0057F130; // type:func
+// src: BEHAVIOUR D_006D6490[0] Regis Licker action 0 setup handler
+RegisLicker_Init = 0x0057F130; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_related_actor_idle_turn_and_timed_wait_with_embedded_idle_policy_candidate = 0x0057F3E0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -1988,10 +1989,10 @@ dispatch_related_actor_idle_turn_and_timed_wait_with_embedded_idle_policy_candid
 suppress_contact_queue = 0x0057F5C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_related_actor_attack_and_apply_pitch_blended_joint_scale_candidate = 0x0057F660; // type:func
-// src: COMMUNITY unverified community label (probable)
-related_actor_three_phase_motion_and_node_scale_sequence_candidate = 0x0057FBD0; // type:func
-// src: COMMUNITY unverified community label (probable)
-related_actor_six_phase_motion_eight_nine_a_sequence_candidate = 0x0057FEC0; // type:func
+// src: BEHAVIOUR jtbl_006D64C0[2] Regis Licker held victim tongue pull
+RegisLicker_PullHeldVictim = 0x0057FBD0; // type:func
+// src: BEHAVIOUR jtbl_006D64C0[3] Regis Licker motions 8-10 combo attack
+RegisLicker_TripleSlash = 0x0057FEC0; // type:func
 // src: COMMUNITY unverified community label (probable)
 related_actor_variant_motion_dispatch_with_class_flag_candidate = 0x005800B0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -2002,26 +2003,26 @@ related_actor_motion_f = 0x00580210; // type:func guess
 related_actor_motion14_then11_and_scenario_bit_publish_candidate = 0x00580430; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 reset_related_actor_action = 0x00580560; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-choose_related_actor_followup_from_counter_and_target_geometry_candidate = 0x005805D0; // type:func
+// src: BEHAVIOUR Regis Licker post-action target range and angle selector
+RegisLicker_ChooseNextAction = 0x005805D0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 finish_related_actor_reaction_by_health_candidate = 0x00580750; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 set_related_actor_action_and_initialize_transition_candidate = 0x005807A0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 initialize_related_actor_transition_counter_or_random_variant_candidate = 0x005807F0; // type:func
-// src: COMMUNITY unverified community label (probable)
-apply_related_actor_damage_and_choose_reaction_action_candidate = 0x005808B0; // type:func
+// src: BEHAVIOUR Regis Licker hit damage, release and reaction handler
+RegisLicker_TakeHit = 0x005808B0; // type:func
 // src: COMMUNITY unverified community label (probable)
 select_related_actor_motion_or_tick_when_already_selected_candidate = 0x00580B00; // type:func
 // src: COMMUNITY unverified community label (probable)
 initialize_related_actor_default_or_action_four_motion_candidate = 0x00580B70; // type:func
-// src: COMMUNITY unverified community label (probable)
-choose_related_actor_pitch_blend_from_node_direction_candidate = 0x00580BE0; // type:func
+// src: BEHAVIOUR Regis Licker tongue slash pitch blend and reach setup
+RegisLicker_AimTongueSlash = 0x00580BE0; // type:func
 // src: COMMUNITY unverified community label (probable)
 tick_related_actor_blended_motion_and_consume_root_delta_candidate_00580E50 = 0x00580E50; // type:func
-// src: COMMUNITY unverified community label (probable)
-try_related_actor_interaction_after_vertical_and_action_admission_candidate = 0x00580F00; // type:func
+// src: BEHAVIOUR Regis Licker close-range target check to start tongue snare
+RegisLicker_TryCloseSnare = 0x00580F00; // type:func
 // src: COMMUNITY unverified community label (probable)
 recreate_resource_instance = 0x005814A0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -7253,3 +7254,16 @@ Neptune_Init = 0x0069A3D0; // type:func
 Neptune_LungeAndBite = 0x0069B050; // type:func
 // src: BEHAVIOUR D_006FC480[4]/D_006FC4A0[4] Neptune shark action 4 death and surface float
 Neptune_DieAndFloat = 0x0069B820; // type:func
+
+// src: BEHAVIOUR jtbl_006D64C0[1] Regis Licker tongue snare attack
+RegisLicker_TongueSnare = 0x0057F7E0; // type:func
+// src: BEHAVIOUR D_006D7490[2] caterpillar action 1 step 2 route crawl
+Caterpillar_CrawlAlongRoute = 0x005A22A0; // type:func
+// src: BEHAVIOUR D_006D7490[3] caterpillar action 1 step 3 wait, crawl and rest
+Caterpillar_WaitCrawlAndRest = 0x005A2490; // type:func
+// src: BEHAVIOUR D_006D7470[6] caterpillar action 6 ceiling wait and drop
+Caterpillar_WaitAndDropIn = 0x005A2A60; // type:func
+// src: BEHAVIOUR D_006D7470[3] caterpillar action 3 hit flinch and slide
+Caterpillar_FlinchBack = 0x005A2C10; // type:func
+// src: BEHAVIOUR caterpillar hit damage and death side handler
+Caterpillar_TakeHit = 0x005A3550; // type:func

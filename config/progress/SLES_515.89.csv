@@ -722,7 +722,7 @@ address,size,name,source
 0x56bb00,384,,
 0x56bc80,1024,,
 0x56c080,752,,
-0x56c370,496,,
+0x56c370,492,RegisLicker_TripleSlash,src/game/enemies/regis_licker/regis_licker.c
 0x56c560,80,,
 0x56c5b0,132,func_00580100,src/game/enemies/regis_licker/regis_licker.c
 0x56c640,128,related_actor_motion_e,src/game/enemies/regis_licker/regis_licker_3_f1.c
@@ -732,7 +732,7 @@ address,size,name,source
 0x56c8f0,304,,
 0x56ca20,112,,
 0x56ca90,384,,
-0x56cc10,80,,
+0x56cc10,68,finish_related_actor_reaction_by_health_candidate,src/game/enemies/regis_licker/regis_licker_2.c
 0x56cc60,80,,
 0x56ccb0,192,,
 0x56cd70,592,,

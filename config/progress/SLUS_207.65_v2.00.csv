@@ -723,8 +723,8 @@ address,size,name,source
 0x5afad0,156,suppress_contact_queue,src/game/enemies/regis_licker/regis_licker.c
 0x5afb70,384,,
 0x5afcf0,1024,,
-0x5b00f0,752,,
-0x5b03e0,496,,
+0x5b00f0,748,RegisLicker_PullHeldVictim,src/game/enemies/regis_licker/regis_licker.c
+0x5b03e0,492,RegisLicker_TripleSlash,src/game/enemies/regis_licker/regis_licker.c
 0x5b05d0,80,,
 0x5b0620,132,func_00580100,src/game/enemies/regis_licker/regis_licker.c
 0x5b06b0,128,related_actor_motion_e,src/game/enemies/regis_licker/regis_licker_3_f1.c
@@ -733,7 +733,7 @@ address,size,name,source
 0x5b07f0,368,func_005802C0,src/game/enemies/regis_licker/regis_licker_f1.c
 0x5b0960,304,related_actor_motion14_then11_and_scenario_bit_publish_candidate,src/game/enemies/regis_licker/regis_licker_f1.c
 0x5b0a90,112,reset_related_actor_action,src/game/enemies/regis_licker/regis_licker_3_f1.c
-0x5b0b00,384,,
+0x5b0b00,384,RegisLicker_ChooseNextAction,src/game/enemies/regis_licker/regis_licker_3_f1.c
 0x5b0c80,68,finish_related_actor_reaction_by_health_candidate,src/game/enemies/regis_licker/regis_licker_2.c
 0x5b0cd0,76,set_related_actor_action_and_initialize_transition_candidate,src/game/enemies/regis_licker/regis_licker_2.c
 0x5b0d20,184,initialize_related_actor_transition_counter_or_random_variant_candidate,src/game/enemies/regis_licker/regis_licker_2.c
@@ -742,7 +742,7 @@ address,size,name,source
 0x5b10a0,100,initialize_related_actor_default_or_action_four_motion_candidate,src/game/enemies/regis_licker/regis_licker_2.c
 0x5b1110,624,,
 0x5b1380,176,,
-0x5b1430,416,,
+0x5b1430,408,RegisLicker_TryCloseSnare,src/game/enemies/regis_licker/regis_licker_4.c
 0x5b15d0,56,ItemSlot_Reserve,src/game/items/items.c
 0x5b1610,84,ItemSlot_Release,src/game/items/items.c
 0x5b1670,88,ItemSlot_IsReservedByOther,src/game/items/items.c
@@ -1112,11 +1112,11 @@ address,size,name,source
 0x5d28c0,256,,
 0x5d29c0,112,tick_animation_and_report_timer_expiry,src/game/enemies/caterpillar/caterpillar_2_f1.c
 0x5d2a30,512,,
-0x5d2c30,688,,
+0x5d2c30,680,Caterpillar_WaitCrawlAndRest,src/game/enemies/caterpillar/caterpillar.c
 0x5d2ee0,152,func_005A2730,src/game/enemies/caterpillar/caterpillar.c
 0x5d2f80,276,func_005A27C0,src/game/enemies/caterpillar/caterpillar.c
 0x5d30a0,384,,
-0x5d3220,432,,
+0x5d3220,424,Caterpillar_WaitAndDropIn,src/game/enemies/caterpillar/caterpillar.c
 0x5d33d0,496,,
 0x5d35c0,896,,
 0x5d3940,176,,

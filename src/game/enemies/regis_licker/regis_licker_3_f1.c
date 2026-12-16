@@ -9,8 +9,7 @@
 #include "effect.h"
 #include "item.h"
 #include "job.h"
-void finish_related_actor_reaction_by_health_candidate(DrawObjFull *o);
-void initialize_related_actor_transition_counter_or_random_variant_candidate(Thing *o);
+#include "regis_licker.h"
 void select_related_actor_motion_or_tick_when_already_selected_candidate(DrawObjFull *o, s32 motion, f32 start);
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
 
@@ -23,7 +22,7 @@ void related_actor_motion_e(DrawObjFull *o) {
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
-            finish_related_actor_reaction_by_health_candidate(o);
+            finish_related_actor_reaction_by_health_candidate((Thing *)o);
         }
         break;
     }
@@ -38,7 +37,7 @@ void related_actor_motion_f(DrawObjFull *o) {
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
-            finish_related_actor_reaction_by_health_candidate(o);
+            finish_related_actor_reaction_by_health_candidate((Thing *)o);
         }
         break;
     }
@@ -60,4 +59,46 @@ void reset_related_actor_action(Thing *o) {
         initialize_related_actor_transition_counter_or_random_variant_candidate(o);
     }
     o->unkC36 = 1;
+}
+
+/* Chooses the Regis Licker's next action from its damage threshold counter, target height, facing angle and range. */
+void RegisLicker_ChooseNextAction(Thing *t) {
+    DrawObjFull *target = t->target;
+
+    if (target == NULL) {
+        return;
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    t->act[2] = 0;
+    t->act[3] = 0;
+    t->contactFlags |= 1;
+    if (t->unkBF8[(u8)t->unkC25][t->targetIndex] < 250) {
+        reset_related_actor_action(t);
+        return;
+    }
+    if (t->timer0 != 0) {
+        t->act[0] = 2;
+        t->act[1] = 3;
+    } else if ((target->unkBA0 & 0x02000000) ||
+               ((RegisBones *)t->model)->headBone->world[3][1] < target->unk38[1]) {
+        t->act[0] = 1;
+        t->act[1] = 0;
+    } else if (t->targetAngle < 0x2000 && t->targetAngle > -0x2000) {
+        if (t->targetDist <= 100.0f) {
+            t->act[0] = 2;
+            t->act[1] = 1;
+        } else if (t->targetDist <= 400.0f) {
+            t->act[0] = 2;
+            t->act[1] = 0;
+        } else {
+            t->act[0] = 1;
+            t->act[1] = 0;
+        }
+    } else {
+        t->act[0] = 1;
+        t->act[1] = 1;
+    }
+    initialize_related_actor_transition_counter_or_random_variant_candidate(t);
+    t->tellOthers = 1;
 }

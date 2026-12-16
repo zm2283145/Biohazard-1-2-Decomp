@@ -3,16 +3,10 @@
 
 #include "common.h"
 #include "thing.h"
-#include "gamedecl.h"
+#include "regis_licker.h"
 
-extern u8 D_0023BF7C;           /* frames per game frame (1, or 2 at 30 fps) */
-
-void initialize_related_actor_transition_counter_or_random_variant_candidate(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);   /* > 0: the motion has ended */
-void activate_actor_animation_track_banks(Thing *t);
-void choose_related_actor_followup_from_counter_and_target_geometry_candidate(Thing *t);
-void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
-                                                                              f32 blend);
+void activate_actor_animation_track_banks(DrawObjFull *o);
 
 /* Starts action act at step step, keeping the old pair in unkBE8, and tells the others (unkC36 1). */
 void set_related_actor_action_and_initialize_transition_candidate(Thing *t, s32 act, s32 step) {
@@ -64,7 +58,7 @@ void finish_related_actor_reaction_by_health_candidate(Thing *t) {
         }
         set_related_actor_action_and_initialize_transition_candidate(t, 4, 0);
     } else {
-        choose_related_actor_followup_from_counter_and_target_geometry_candidate(t);
+        RegisLicker_ChooseNextAction(t);
     }
 }
 
@@ -73,9 +67,9 @@ void finish_related_actor_reaction_by_health_candidate(Thing *t) {
 void initialize_related_actor_default_or_action_four_motion_candidate(Thing *t) {
     if (t->act[0] == 4) {
         configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, 0x11, 0.0f, 0.0f);
-        activate_actor_animation_track_banks(t);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
     } else {
         configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, 0, 0.0f, 0.0f);
-        activate_actor_animation_track_banks(t);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
     }
 }

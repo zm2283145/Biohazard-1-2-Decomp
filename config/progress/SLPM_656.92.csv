@@ -6690,7 +6690,7 @@ game,dispatch_related_actor_attack_and_apply_pitch_blended_joint_scale_candidate
 game,func_0057F680,0x5841e0,348,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,func_00584340,0x584340,1020,original,,False,False,True
 game,f2_func_00584740,0x584740,756,original,,False,False,True
-game,related_actor_six_phase_motion_eight_nine_a_sequence_candidate,0x584a40,492,original,,False,False,True
+game,RegisLicker_TripleSlash,0x584a40,492,original,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,related_actor_variant_motion_dispatch_with_class_flag_candidate,0x584c30,72,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,func_00580100,0x584c80,132,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,func_00584D10,0x584d10,128,version,src/game/enemies/regis_licker/regis_licker_f2.c,False,False,True
@@ -6698,14 +6698,14 @@ game,func_00584D90,0x584d90,128,version,src/game/enemies/regis_licker/regis_lick
 game,func_00584E10,0x584e10,368,original,,False,False,True
 game,func_00584F80,0x584f80,208,version,src/game/enemies/regis_licker/regis_licker_2_f2.c,False,False,True
 game,func_00585050,0x585050,108,version,src/game/enemies/regis_licker/regis_licker_f2.c,False,False,True
-game,choose_related_actor_followup_from_counter_and_target_geometry_candidate,0x5850c0,380,original,,False,False,True
+game,RegisLicker_ChooseNextAction,0x5850c0,380,original,,False,False,True
 game,finish_related_actor_reaction_by_health_candidate,0x585240,68,shared,src/game/enemies/regis_licker/regis_licker_2.c,False,False,True
 game,set_related_actor_action_and_initialize_transition_candidate,0x585290,76,shared,src/game/enemies/regis_licker/regis_licker_2.c,False,False,True
 game,initialize_related_actor_transition_counter_or_random_variant_candidate,0x5852e0,184,shared,src/game/enemies/regis_licker/regis_licker_2.c,False,False,True
-game,apply_related_actor_damage_and_choose_reaction_action_candidate,0x5853a0,584,original,,False,False,True
+game,RegisLicker_TakeHit,0x5853a0,584,shared,src/game/enemies/regis_licker/hit_and_aim.c,False,False,True
 game,select_related_actor_motion_or_tick_when_already_selected_candidate,0x5855f0,112,version,src/game/enemies/regis_licker/regis_licker_2_f2.c,True,False,True
 game,initialize_related_actor_default_or_action_four_motion_candidate,0x585660,100,version,src/game/enemies/regis_licker/regis_licker_2_f2.c,True,False,True
-game,choose_related_actor_pitch_blend_from_node_direction_candidate,0x5856d0,612,original,,False,False,True
+game,RegisLicker_AimTongueSlash,0x5856d0,612,shared,src/game/enemies/regis_licker/hit_and_aim.c,False,False,True
 game,tick_related_actor_blended_motion_and_consume_root_delta_candidate_00580E50,0x585940,164,shared,src/game/enemies/regis_licker/regis_licker_4.c,False,False,True
 game,func_005859F0,0x5859f0,400,original,,False,False,True
 game,func_00585B80,0x585b80,96,version,src/game/items/items_4_f2.c,False,False,True

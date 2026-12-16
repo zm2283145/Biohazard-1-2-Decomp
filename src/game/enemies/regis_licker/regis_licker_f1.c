@@ -4,6 +4,7 @@
 #include "common.h"
 #include "gamedecl.h"
 #include "thing.h"
+#include "regis_licker.h"
 
 /* An actor's three angles and the halfword after them, copied as one. */
 typedef struct {
@@ -22,13 +23,9 @@ s32 tick_actor_animation_tracks_candidate(void *t, f32 speed);
 void select_related_actor_motion_or_tick_when_already_selected_candidate(void *t, s32 motion, f32 start);
 f32 Thing_UpdateTargetDistance(Thing *t, void *target);
 s16 Thing_GetTargetAngle(Thing *t, void *target);
-u8 apply_related_actor_damage_and_choose_reaction_action_candidate(Thing *t);
-void initialize_related_actor_transition_counter_or_random_variant_candidate(Thing *t);
-s32 try_related_actor_interaction_after_vertical_and_action_admission_candidate(Thing *t);
 void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 void func_00577870(Thing *t, u8 *a, u8 *b);
-void set_related_actor_action_and_initialize_transition_candidate(Thing *t, s32 act, s32 step);
 
 /* match: the AND through a helper loads the table word and the bit in the original's order. */
 static inline u32 MaskedBits(u32 set, u32 mask) {
@@ -83,7 +80,7 @@ void service_related_actor_damage_admission_primary_state_and_pose_response_cand
         t->unkBD8 = Thing_GetTargetAngle(t, target);
     }
     if (t->unk13F != 0) {
-        r = apply_related_actor_damage_and_choose_reaction_action_candidate(t);
+        r = RegisLicker_TakeHit(t);
         if (r != 0) {
             if (r == 1) {
                 initialize_related_actor_transition_counter_or_random_variant_candidate(t);
@@ -97,7 +94,7 @@ void service_related_actor_damage_admission_primary_state_and_pose_response_cand
         t->unkC94 &= ~0x301;
     }
     t->unkC29 = t->unkBA3;
-    if (try_related_actor_interaction_after_vertical_and_action_admission_candidate(t) == 0) {
+    if (RegisLicker_TryCloseSnare(t) == 0) {
         D_006D6490[t->act[0]](t);
     }
     if (t->unkC82 == 0) {

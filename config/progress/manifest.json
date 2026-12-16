@@ -1,5 +1,5 @@
 {
-  "inputs": "3e2339cc2eb61ff94e41eaf3ee312328e1d3c6195e8d85fc589f87cb6cd44d5a",
+  "inputs": "1406762ab28071e27c91bb27b89bae1a10dae8c01f4ec7a807d66fd813791861",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "70e6be2b8478e609db11a5ae99d1cc860bb42ae976a1fe74c92e97cae00843fd",
-    "audit": "f19cdc323455eabab5b12046f469b3abd71ab1e700a2cf4e8f8848fda0ca5140",
+    "report": "e07c4d09fd2621bd4575f7024ebdd4b7d995a08338e3f0753cc8220ec5243618",
+    "audit": "dd39471f20a7e6e0655a4d628d0b4c8639fbd2c36edd5e4569ba7f5ea0029c38",
     "tables": [
       {
         "name": "coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_cancel_flag_candidate",
@@ -99,6 +99,11 @@
         "name": "prepare_short_saved_transform_reentry_delta_candidate",
         "address": 7379680,
         "size": 32
+      },
+      {
+        "name": "RegisLicker_TripleSlash",
+        "address": 7379712,
+        "size": 24
       },
       {
         "name": "func_005802C0",
@@ -715,8 +720,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "833541840b6d4e2eded9d1514cb7fb5cf577c4da8ae3e50f246752198060b771",
-    "audit": "0d3f56c681018ff19d43cae16e60d20d945d50a67041a16bf2e118ddaac19f24",
+    "report": "4b96055f4b9c97cdbd6f3919e53d245e4497a3091d951c6a41bbe4a187cc0e12",
+    "audit": "0e045f3626a53f6a146875d0ce1e75cb74a6d0adb9c83d4dd57dac4b0f99987a",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
