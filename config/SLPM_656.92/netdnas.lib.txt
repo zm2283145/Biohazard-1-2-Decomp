@@ -2801,3 +2801,5 @@ jt tls1_change_cipher_state 0x0074f710 libraries/rsa/sslc/ssl/t1_enc_change_ciph
 jt tls1_enc 0x0074f758 libraries/rsa/sslc/ssl/t1_enc_enc.c
 jt tls1_generate_key_block 0x0074f700 libraries/rsa/sslc/ssl/t1_enc_key_block.c
 jt tls1_generate_master_secret 0x0074f768 libraries/rsa/sslc/ssl/t1_enc_master_secret.c
+jt des_set_key 0x0074e310 libraries/rsa/sslc/func_00BD4F90.c
+jt RC2_set_key 0x0074d7e0 libraries/rsa/sslc/crypto/rc2/rc2_skey_bn.c

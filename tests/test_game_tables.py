@@ -113,5 +113,34 @@ fn:
             self.assertIn("first_tbl", mwo_sections.non_rodata_symbols(obj))
 
 
+    def test_mwcc_pointer_table_rodata_pool_attachment(self):
+        asm = """.section .rodata, "a"
+Lstr1:
+    .asciz "alpha"
+.section .pool_data, "aw"
+.global gPoolNames
+.type gPoolNames, @object
+gPoolNames:
+    .word Lstr1
+.section .text, "ax"
+.global use_pool
+.type use_pool, @function
+use_pool:
+    jr $31
+    nop
+"""
+        with TemporaryDirectory() as tmp:
+            raw = Path(tmp) / "raw.o"
+            out = Path(tmp) / "out.o"
+            Path(tmp, "raw.s").write_text(asm)
+            build.run_as(Path(tmp, "raw.s"), raw)
+            build.run([f"{build.CROSS}objcopy", "--redefine-sym=Lstr1=@1", "--rename-section=.pool_data=.data", raw])
+            mwo_sections.rename(raw, out)
+            secs = [n for n, _ in mwo_sections.sections(out)]
+            self.assertIn(".rodata.gPoolNames", secs)
+            self.assertIn(".data.gPoolNames", secs)
+            self.assertEqual(mwo_sections.data_rodata_offset(out, ".data.gPoolNames", ".rodata.gPoolNames"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

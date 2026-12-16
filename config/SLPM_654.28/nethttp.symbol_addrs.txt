@@ -3504,3 +3504,4 @@ clear_browser_base_url_scratch_buffer = 0x00575190; // type:func
 euc_string_to_sjis_in_place = 0x00575FC0; // type:func guess
 // src: BEHAVIOUR the netwk function this program calls (netwk.symbol_addrs.txt)
 Browser_InitHeap = 0x00574AF0; // type:func
+D_0071D670 = 0x0071D670;

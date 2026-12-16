@@ -15,9 +15,9 @@
 
 extern AdxmThreadPrmEx adxm_tprm;
 extern volatile int adxm_mwidle_thid;
-extern char adxm_mwidle_stack[];
+char adxm_mwidle_stack[8192] = {0};
 extern int adxm_main_init_prio;
-extern char adxm_stack_usridle[];
+char adxm_stack_usridle[8192] = {0};
 extern volatile int adxm_id_usridle;
 
 int adxm_SuspendThread(int threadId);

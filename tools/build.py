@@ -501,7 +501,19 @@ def assemble_sources(label, b):
     return out
 
 
-def compile_sources(label, o, b, library, texts, source_paths=None):
+def orig_word_at(orig_bytes, loads, vram_addr):
+    for _, seg_vram, seg_start, objs, _ in loads:
+        for _, sec, off in objs:
+            if sec == ".text":
+                continue
+            if vram_addr >= seg_vram + off:
+                pos = seg_start + (vram_addr - seg_vram)
+                if 0 <= pos <= len(orig_bytes) - 4:
+                    return struct.unpack_from("<I", orig_bytes, pos)[0]
+    return None
+
+
+def compile_sources(label, o, b, library, texts, source_paths=None, orig_bytes=None, loads=None):
     """Compile the target's C (`sources`) and the lender's sources `library` lists. Returns {name: (obj, section, size)}
     of the functions to link."""
     key, _, target = label.partition(".")
@@ -618,6 +630,18 @@ def compile_sources(label, o, b, library, texts, source_paths=None):
                     JUMP_TABLES[name[8:]] = (obj, name, size)
             elif name.startswith((".rodata.", ".data.", ".sdata.")) and size:
                 kind, _, sym = name[1:].partition(".")
+                if "." in sym and sym.rsplit(".", 1)[1].isdigit():
+                    continue
+                if kind == "rodata" and not mwo_sections.defined_objects(obj, name):
+                    sec_set = {n for n, _ in all_secs}
+                    parent_sec = f".data.{sym}" if f".data.{sym}" in sec_set else (f".sdata.{sym}" if f".sdata.{sym}" in sec_set else None)
+                    parent_addr = resolve_data_sym(sym, known, shared, vkey) if parent_sec else None
+                    r_off = mwo_sections.data_rodata_offset(obj, parent_sec, name) if parent_addr is not None else None
+                    addr = orig_word_at(orig_bytes, loads, parent_addr + r_off) if (r_off is not None and orig_bytes is not None) else None
+                    if not addr:
+                        sys.exit(f"[{label}] {rel}: cannot locate string pool {name} for {parent_sec}")
+                    DATA_PLACED.append((obj, name, addr))
+                    continue
                 addr = resolve_data_sym(sym, known, shared, vkey)
                 if addr is None:
                     sys.exit(f"[{label}] {rel}: unknown address for C data section {name}")
@@ -667,22 +691,34 @@ def shared_rodata(obj):
     return SHARED_RODATA[obj]
 
 
-def rodata_address(name, jobj, t, a, jsec=None, known=None, vkey=None):
+def rodata_address(name, jobj, t, a, jsec=None, known=None, vkey=None, data_bounds=()):
     """Where the original keeps the read-only data (switch jump tables, string literals, or const tables) of C function
     `name`, whose asm is `t` at `a`."""
-    named = mwo_sections.undefined_symbols(jobj)
+    undef = mwo_sections.undefined_symbols(jobj)
+    excluded_syms = undef | mwo_sections.non_rodata_symbols(jobj)
     at = hi_lo_addresses(t)
     obj_syms = {sym for _, sym in mwo_sections.defined_objects(jobj, jsec)} if jsec else set()
-    refs = sorted({at[s] for s in obj_syms if s in at} |
+    def in_data(addr):
+        return not data_bounds or any(lo <= addr < hi for lo, hi in data_bounds)
+
+    refs = sorted(addr for addr in ({at[s] for s in obj_syms if s in at} |
                   {at.get(s_, int(a_, 16)) for s_, a_ in
-                   re.findall(r"%hi\(((?:jtbl|D)_([0-9A-F]{8}))\)", t) if s_ not in named})
+                   re.findall(r"%hi\(((?:jtbl|D)_([0-9A-F]{8}))\)", t) if s_ not in excluded_syms})
+                  if in_data(addr))
+    if not refs:
+        excluded_addrs = {addr for sym in excluded_syms if known is not None
+                          for addr in (resolve_data_sym(sym, known, False, vkey) or resolve_data_sym(sym, known, True, vkey),)
+                          if addr is not None}
+        refs = sorted(addr for sym, addr in at.items()
+                      if sym not in excluded_syms and addr not in excluded_addrs and addr % 4 == 0
+                      and (not data_bounds or any(lo <= addr < hi for lo, hi in data_bounds)))
     if not refs:
         sys.exit(f"{name}: its C has read-only data (jump tables or strings) but I can't "
                  f"tell where the original's is")
     return refs[0]
 
 
-def splice(text_s, vram, cfuncs, b, gp=None, known=None, vkey=None):
+def splice(text_s, vram, cfuncs, b, gp=None, known=None, vkey=None, data_bounds=()):
     """Replace C-provided functions in one asm text file. Returns ([(file, section, offset)], abs_syms)."""
     header, pieces = split_text(text_s)
     by_name = {n: a for a, n, _ in pieces}
@@ -706,9 +742,9 @@ def splice(text_s, vram, cfuncs, b, gp=None, known=None, vkey=None):
             if name in JUMP_TABLES:
                 jobj, jsec, _ = JUMP_TABLES[name]
                 # a section several functions read starts before the first one's data
-                JT_PLACED.append((jobj, jsec, rodata_address(name, jobj, t, a, jsec, known, vkey) - (sh[1][name] if sh else 0)))
+                JT_PLACED.append((jobj, jsec, rodata_address(name, jobj, t, a, jsec, known, vkey, data_bounds) - (sh[1][name] if sh else 0)))
             elif sh and name in sh[1]:
-                RODATA_CHECKS.append((obj, f".rodata.{sh[0]}", name, sh[1][name], rodata_address(name, obj, t, a, f".rodata.{sh[0]}", known, vkey)))
+                RODATA_CHECKS.append((obj, f".rodata.{sh[0]}", name, sh[1][name], rodata_address(name, obj, t, a, f".rodata.{sh[0]}", known, vkey, data_bounds)))
             for lab, la in re.findall(r"(?m)^[jgd]label (\w+)\n(?:.*\n)*?\s*/\* [0-9A-F]+ ([0-9A-F]{8})", t):
                 if lab != name:
                     abs_syms.append((lab, int(la, 16)))
@@ -822,7 +858,8 @@ def build_target(label, cfgp, quiet=False, report=None):
     texts = text_files(loads)
     library = Library(label, texts)
     source_paths = {} if report else None
-    cfuncs = compile_sources(label, o, b, library, texts, source_paths)
+    orig_bytes = orig.read_bytes()
+    cfuncs = compile_sources(label, o, b, library, texts, source_paths, orig_bytes, loads)
     abs_syms, n_c, c_bytes = [], 0, 0
     if cfuncs:
         new_loads = []
@@ -831,7 +868,10 @@ def build_target(label, cfgp, quiet=False, report=None):
             for s_, sec, off in objs:
                 files = None
                 if sec == ".text":
-                    files, syms = splice(s_, vram + off, cfuncs, b, o.get("gp_value"), symbol_lists(label), base_key(label.partition(".")[0]))
+                    seg_end = bss[0][2] if bss and bss[0][2] else vram + len(orig_bytes) - start
+                    dbounds = [(vram + o_, vram + objs[idx + 1][2] if idx + 1 < len(objs) else seg_end)
+                               for idx, (_, sec_, o_) in enumerate(objs) if sec_ != ".text"]
+                    files, syms = splice(s_, vram + off, cfuncs, b, o.get("gp_value"), symbol_lists(label), base_key(label.partition(".")[0]), dbounds)
                     abs_syms += syms
                 if files is None:
                     new_objs.append((s_, sec, off))
@@ -863,6 +903,8 @@ def build_target(label, cfgp, quiet=False, report=None):
     known_syms = symbol_lists(label)
     vkey_bt = base_key(label.partition(".")[0])
     for jobj, jsec, ja in JT_PLACED:
+        if jobj.name.endswith(".linked.o"):
+            continue
         for st_val, sym in mwo_sections.defined_objects(jobj, jsec):
             sym_addr = resolve_data_sym(sym, known_syms, True, vkey_bt) or resolve_data_sym(sym, known_syms, False, vkey_bt)
             if sym_addr is not None and sym_addr != ja + st_val:
@@ -938,7 +980,7 @@ def build_target(label, cfgp, quiet=False, report=None):
     run([f"{CROSS}ld", "-EL", *extra, "-T", script.relative_to(ROOT), "-Map", b / "link.map",
          "--no-check-sections", "-o", linked])
 
-    data = orig.read_bytes()
+    data = orig_bytes
     out = bytearray(data)          # header and non-loaded tail stay as in the original
     first = min(start for _, _, start, _, _ in loads)
     tail = next((s["start"] for s in cfg["segments"] if isinstance(s, dict) and s.get("name") == "elf_tail"),

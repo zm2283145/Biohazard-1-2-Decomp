@@ -11,7 +11,7 @@
 
 extern AdxmThreadPrmEx adxm_tprm;
 extern volatile int adxm_safe_thid;
-extern char adxm_safe_stack[];
+char adxm_safe_stack[2048] = {0};
 extern int adxm_main_init_prio;
 
 int adxm_SuspendThread(int threadId);

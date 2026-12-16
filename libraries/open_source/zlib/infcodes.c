@@ -14,9 +14,6 @@
 #define Assert(c, m)
 #endif
 
-extern char D_005FAC80[];   /* "invalid literal/length code" */
-extern char D_005FACA0[];   /* "invalid distance code" */
-
 // src: zlib-1.1.4 infcodes.c
 int inflate_codes(inflate_blocks_statef *s, z_streamp z, int r) {
   uInt j;               /* temporary storage */
@@ -89,7 +86,7 @@ int inflate_codes(inflate_blocks_statef *s, z_streamp z, int r) {
         break;
       }
       c->mode = BADCODE;        /* invalid code */
-      z->msg = D_005FAC80;
+      z->msg = "invalid literal/length code";
       r = Z_DATA_ERROR;
       LEAVE
     case LENEXT:        /* i: getting length extra (have base) */
@@ -121,7 +118,7 @@ int inflate_codes(inflate_blocks_statef *s, z_streamp z, int r) {
         break;
       }
       c->mode = BADCODE;        /* invalid code */
-      z->msg = D_005FACA0;
+      z->msg = "invalid distance code";
       r = Z_DATA_ERROR;
       LEAVE
     case DISTEXT:       /* i: getting distance extra */

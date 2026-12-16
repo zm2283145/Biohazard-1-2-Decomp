@@ -6,7 +6,7 @@
 #define func_00173FF8 MWSFLIB_GetLibWorkPtr
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern MwsfdWork D_0053D7D0;
+MwsfdWork D_0053D7D0 = {0};
 
 /* The library's work area: its settings and the 8 players. */
 // src: DMC3 src/lib/cri/sofdec/obj_00173C60.gcc.c func_00173FF8

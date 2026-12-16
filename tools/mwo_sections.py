@@ -52,15 +52,17 @@ def rename(src, dst):
                 if d[off] >> 4 == 13:
                     d[off] = (2 << 4) | (d[off] & 0xF)
 
-    # a function's .rodata (its switch jump tables) comes right before its .text, and its
-    # string literals (.data) right before that; named global objects stay in data_owner
+    # a function's .rodata/.data comes right before its .text, and an initialized global pointer
+    # array's string literals (.rodata) come right before its .data or .sdata section
     for i, s in enumerate(shdrs):
         n = name(s[0])
         if n in (".rodata", ".data") and i not in data_owner:
             j = i + 1
             while j < e_shnum and name(shdrs[j][0]) in (".rodata", ".rel.rodata", ".rel.data") and j not in data_owner:
                 j += 1
-            if j < e_shnum and name(shdrs[j][0]) == ".text" and j in owner:
+            if j < e_shnum and j in data_owner:
+                owner[i] = data_owner[j]
+            elif j < e_shnum and name(shdrs[j][0]) == ".text" and j in owner:
                 owner[i] = owner[j]
     owner.update(data_owner)
     new = bytearray(names)
@@ -550,3 +552,30 @@ def rename_gnu_data(path, kind):
         struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
     Path(path).write_bytes(d)
     return f"{kind}.{first}"
+
+
+def data_rodata_offset(path, data_sec, ro_sec):
+    """Byte offset in `data_sec` of the R_MIPS_32 relocation targeting `ro_sec`'s `@<n>` literal."""
+    d = Path(path).read_bytes()
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
+    so = sh[e_shstrndx][4]
+    sec_names = [d[so + s[0]:d.index(b"\0", so + s[0])].decode() for s in sh]
+    rel_name = ".rel" + data_sec
+    if ro_sec not in sec_names or rel_name not in sec_names or ".symtab" not in sec_names:
+        return None
+    ro_idx = sec_names.index(ro_sec)
+    sym_sh = sh[sec_names.index(".symtab")]
+    rel_sh = sh[sec_names.index(rel_name)]
+    ro_syms = set()
+    for k in range(sym_sh[5] // 16):
+        _, st_val, _, _, _, st_shndx = struct.unpack_from("<IIIBBH", d, sym_sh[4] + k * 16)
+        if st_shndx == ro_idx and st_val == 0:
+            ro_syms.add(k)
+    offsets = []
+    for k in range(rel_sh[5] // 8):
+        r_off, r_info = struct.unpack_from("<II", d, rel_sh[4] + k * 8)
+        if (r_info & 0xFF) == 2 and (r_info >> 8) in ro_syms:
+            offsets.append(r_off)
+    return min(offsets) if offsets else None

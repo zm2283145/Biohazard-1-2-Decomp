@@ -12,7 +12,7 @@
 
 extern AdxmThreadPrmEx adxm_tprm;
 extern volatile int adxm_fs_thid;
-extern char adxm_fs_stack[];
+char adxm_fs_stack[4096] = {0};
 extern int adxm_main_init_prio;
 
 void adxm_fs_proc(void *arg);

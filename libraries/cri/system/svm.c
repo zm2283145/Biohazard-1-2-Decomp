@@ -69,23 +69,14 @@ extern SvmErrCb svm_cberr;
 
 extern SvmTasFunc svm_tas_func;
 
-extern char svm_unlock_type_miss_match[];
 
-extern char svm_itoa_separator[];
 
-extern char SVM_SetCbSvr_too_many_server_function[];
 
-extern char SVM_DelCbSvr_illegal_id[];
 
-extern char SVM_SetCbSvrId_illegal_id[];
 
-extern char SVM_SetCbSvrId_illegal_svtype[];
 
-extern char SVM_SetCbSvrId_over_write_callback_function[];
 
-extern char SVM_ExecSvrFuncId_illegal_id[];
 
-extern char SVM_ExecSvrFuncId_illegal_svtype[];
 
 void svm_reset_variable(void);
 
@@ -106,7 +97,7 @@ void svm_unlock(int type)  {
         svm_lock_level--;
         if (svm_lock_level == 0) {
             if (svm_lock_type != type) {
-                SVM_CallErr(svm_unlock_type_miss_match, svm_lock_type, type);
+                SVM_CallErr("2103102:SVM:svm_unlock:lock type miss match.(type org=%d, type now=%d)", svm_lock_type, type);
             }
             svm_lock_type = SVM_LOCK_NONE;
         }
@@ -196,7 +187,7 @@ void SVM_ItoA2(long value1, long value2, char *buf, long size)  {
     char *end;
 
     SVM_ItoA(value1, buf, size);
-    strncat(buf, svm_itoa_separator, (int)size - strlen(buf) - 1);
+    strncat(buf, " ", (int)size - strlen(buf) - 1);
     end = buf + strlen(buf);
     SVM_ItoA(value2, end, 4 - strlen(buf));
 }
@@ -217,7 +208,7 @@ int SVM_SetCbSvr(int svtype, SvmSvrFunc func, void *obj)  {
         }
     }
     if (id == SVM_SVR_NUM) {
-        SVM_CallErr1(SVM_SetCbSvr_too_many_server_function);
+        SVM_CallErr1("1051001:SVM_SetCbSvr:too many server function");
     }
     SVM_Unlock();
     return id == SVM_SVR_NUM ? -1 : id;
@@ -226,7 +217,7 @@ int SVM_SetCbSvr(int svtype, SvmSvrFunc func, void *obj)  {
 // src: DW4 src/cri/svm.c SVM_DelCbSvr
 void SVM_DelCbSvr(int svtype, unsigned int id)  {
     if (id >= SVM_SVR_NUM) {
-        SVM_CallErr1(SVM_DelCbSvr_illegal_id);
+        SVM_CallErr1("1051002:SVM_DelCbSvr:illegal id");
     }
     SVM_Lock();
     svm_svr[svtype][id].func = 0;
@@ -239,16 +230,16 @@ void SVM_SetCbSvrId(int svtype, unsigned int id, SvmSvrFunc func, void *obj)  {
     SvmSvr *svr;
 
     if (id >= SVM_SVR_NUM) {
-        SVM_CallErr1(SVM_SetCbSvrId_illegal_id);
+        SVM_CallErr1("1071201:SVM_SetCbSvrId:illegal id");
     }
     /* the svtype check tests id */
     if (svtype < 0 || (int)id >= SVM_SVTYPE_NUM) {
-        SVM_CallErr1(SVM_SetCbSvrId_illegal_svtype);
+        SVM_CallErr1("1071202:SVM_SetCbSvrId:illegal svtype");
     }
     SVM_Lock();
     svr = &svm_svr[svtype][id];
     if (svr->func != 0) {
-        SVM_CallErr1(SVM_SetCbSvrId_over_write_callback_function);
+        SVM_CallErr1("2100801:SVM_SetCbSvrId:over write callback function.");
     }
     svr->func = func;
     svr->obj = obj;
@@ -318,11 +309,11 @@ int SVM_ExecSvrFuncId(int svtype, unsigned int id)  {
 
     busy = 0;
     if (id >= SVM_SVR_NUM) {
-        SVM_CallErr1(SVM_ExecSvrFuncId_illegal_id);
+        SVM_CallErr1("1071301:SVM_ExecSvrFuncId:illegal id");
     }
     /* the svtype check tests id */
     if (svtype < 0 || (int)id >= SVM_SVTYPE_NUM) {
-        SVM_CallErr1(SVM_ExecSvrFuncId_illegal_svtype);
+        SVM_CallErr1("1071302:SVM_ExecSvrFuncId:illegal svtype");
     }
     svr = &svm_svr[svtype][id];
     if (svr->func != 0) {
