@@ -26,11 +26,33 @@ extern s32 Inet_device_change_num;
 
 extern u8 Inet_device_change_flag;
 
-extern char _ConexScriptBase[256];
+char _ConexScriptBase[256] =
+    "send \"ATZ\\r\"\n"
+    "wait \"OK\\r\\n\",3\n"
+    "send \"AT&F;+GCI=00;-STE=0\\r\"\n"
+    "wait \"OK\\r\\n\",3\n"
+    "send \"ATE0M0L0W2X3&C1&D2%E0S10=50\\r\"\n"
+    "wait \"OK\\r\\n\",3\n"
+    "send \"AT%C3\\\\N3\\r\"\n"
+    "wait \"OK\\r\\n\",3\n"
+    "send \"AT+MS=V34,0,14400,33600,14400,33600\\r\"\n"
+    "wait \"OK\\r\\n\",3\n";
 
-extern char _SuntacScriptBase[256];
+char _SuntacScriptBase[256] =
+    "send \"ATZ&F\\r\"\n"
+    "wait \"OK\\r\\n\",3\n"
+    "send \"AT*Y162K=8181\\r\"\n"
+    "wait \"OK\\r\\n\",3\n"
+    "send \"ATE0M0X3&C1&D2%E0S10=50\\r\"\n"
+    "wait \"OK\\r\\n\",3\n"
+    "send \"AT\\\\N3\\r\"\n"
+    "wait \"OK\\r\\n\",3\n"
+    "send \"AT&H3&G17\\r\"\n"
+    "wait \"OK\\r\\n\",3\n";
 
-extern char gModemChatDefault[33];
+const char gModemChatDefault[33] =
+    "send \"error!\\r\"\n"
+    "wait \"OK\\r\\n\",3\n";
 
 char *strcat(char *dst, char *src);
 
@@ -284,7 +306,7 @@ s32 CpInetPppGetATScript(s32 devType, s32 driver, s32 unused2, s32 unused3, char
             strcat(PppAtScript0, _SuntacScriptBase);
             break;
         default:
-            sprintf(PppAtScript0, gModemChatDefault);
+            sprintf(PppAtScript0, (char *)gModemChatDefault);
             break;
         }
         PppAtScript1[0] = 0;

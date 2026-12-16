@@ -49,9 +49,9 @@ credit and their source files remain incomplete.
   credit for its matching functions but no fully linked bytes. Source files approximate the
   original compilation units. Unknown functions without a source stay in separate units.
 * **Data** covers initialized, file-backed data ranges in the split configurations. These include
-  some unsplit VU microcode. Each executable and overlay earns credit for live read-only data
-  sections (switch tables, lookup tables and string literals) linked into `.load0` at the retail
-  address that survive the full file comparison. The source that owns the section gets those
+  some unsplit VU microcode. Each executable and overlay earns credit for live C `.rodata`,
+  `.data` and `.sdata` sections (switch tables, lookup tables, string literals and initialized
+  globals) linked into `.load0` at the retail address that survive the full file comparison. The source that owns the section gets those
   bytes. They count as fully linked data only when all known functions in that source also match.
   Alignment gaps, original assembly and constants checked in NOLOAD sections earn no data credit.
   Headers, ELF tails and BSS are outside both bars.

@@ -87,5 +87,31 @@ D_00200028:
                 build.splice_game_data(bad, self.live, self.tables, folder, 0x200000, 0, [])
 
 
+    def test_gnu_and_mwcc_global_data_renaming(self):
+        asm = """.section .data, "aw"
+.global first_tbl
+.type first_tbl, @object
+first_tbl:
+    .word 1, 2
+.global second_tbl
+.type second_tbl, @object
+second_tbl:
+    .word 3, 4
+.section .text.fn, "ax"
+.global fn
+.type fn, @function
+fn:
+    jr $31
+    nop
+"""
+        with TemporaryDirectory() as tmp:
+            obj = Path(tmp) / "gnu.o"
+            build.run_as(Path(tmp, "gnu.s"), obj) if Path(tmp, "gnu.s").write_text(asm) else None
+            self.assertEqual(mwo_sections.rename_gnu_data(obj, ".data"), ".data.first_tbl")
+            self.assertEqual(mwo_sections.defined_objects(obj, ".data.first_tbl"),
+                             [(0, "first_tbl"), (8, "second_tbl")])
+            self.assertIn("first_tbl", mwo_sections.non_rodata_symbols(obj))
+
+
 if __name__ == "__main__":
     unittest.main()

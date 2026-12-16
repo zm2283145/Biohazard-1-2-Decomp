@@ -81,6 +81,36 @@ class ReportTests(unittest.TestCase):
             units_for("netdnas", rows, 32, 32, tables=[dict(name="one", address=0x1ff8, size=16)],
                       data_ranges=[(0x1ff8, 0x1ffc), (0x2000, 0x201c)])
 
+    def test_live_object_data_and_sdata_sections(self):
+        src = "src/engine/files_and_disc/archive_files.c"
+        rows = [function("dispatch", "shared")]
+        tables = [
+            dict(source=src, section=".data", address=0x2000, size=32),
+            dict(name="dispatch", address=0x2020, size=12),
+            dict(source=src, section=".sdata", address=0x2030, size=8),
+        ]
+        for complete in (True, False):
+            cur_rows = list(rows) + ([] if complete else [function("other", "draft")])
+            doc = report(units_for("main", cur_rows, 32, 64, tables=tables, data_start=0x2000))
+            bytematch.validate(doc)
+            m = doc["measures"]
+            self.assertEqual((m["total_data"], m["matched_data"]), ("64", "52"))
+            self.assertEqual(m["complete_data"], "52" if complete else "0")
+            unit = next(u for u in doc["units"] if u["functions"])
+            self.assertEqual([(s["name"], s["size"]) for s in unit["sections"]],
+                             [(".text", str(len(cur_rows) * 16)), (".rodata", "12"),
+                              (".data", "32"), (".sdata", "8")])
+
+        # Reject .bss, uncredited TUs, and overlaps between function .rodata and TU .data
+        for bad in (
+            [dict(source=src, section=".bss", address=0x2000, size=16)],
+            [dict(source="src/engine/starting_up/boot.c", section=".data", address=0x2000, size=16)],
+            [dict(source=src, section=".data", address=0x2000, size=24),
+             dict(name="dispatch", address=0x2010, size=12)],
+        ):
+            with self.assertRaises(ValueError):
+                units_for("main", rows, 32, 64, tables=bad, data_start=0x2000)
+
     def test_partial_file(self):
         rows = [function("one", "shared"), function("two", "draft"), function("three", "skipped")]
         doc = report(units_for("main", rows, 64, 32))

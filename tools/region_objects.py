@@ -111,9 +111,9 @@ def validated_rows(version, evidence, inputs, donors, retail=None):
 
 def rodata_matches(f, start, symbols, data, data_base):
     """Verify relocated switch destinations and literal bytes against the disc's initialized data."""
-    from us_gameplay import LOCAL_RODATA
+    from us_gameplay import own_rodata
 
-    tables = [a for name, a in symbols.items() if name.startswith(LOCAL_RODATA)]
+    tables = [a for name, a in symbols.items() if own_rodata(f, name)]
     if not f.table:
         return not tables
     if len(tables) != 1 or tables[0] % 4:
@@ -156,7 +156,8 @@ def compiled_functions(elf, module, rows, base, text, data=b""):
 
     for obj, members in files.items():
         sh_names = [nm for nm, _ in mwo_sections.sections(obj)]
-        shared_ro = build.shared_rodata(obj) is not None
+        sh_info = build.shared_rodata(obj)
+        shared_owner = sh_info[0] if sh_info else None
         listing = build.run([build.CROSS + "readelf", "-Wrs", obj])
         local = {line.split()[-1] for line in listing.splitlines() if re.search(r"FUNC\s+LOCAL", line)}
         at_shndx = {}
@@ -178,18 +179,23 @@ def compiled_functions(elf, module, rows, base, text, data=b""):
             ro_section = ".rodata." + name
             refs = rels[section]
             ro_subs = [nm for nm in sh_names if nm == ro_section or nm.startswith(ro_section + ".")]
-            has_single_ro = len(ro_subs) == 1 and ro_subs[0] == ro_section and not shared_ro
+            has_single_ro = len(ro_subs) == 1 and ro_subs[0] == ro_section and shared_owner in (None, name)
             ro_idx = str(sh_names.index(ro_section)) if has_single_ro else None
+            peer_ro = (".rodata." + shared_owner) if shared_owner and shared_owner != name else None
 
             table = b""
             ro_rels = ()
             allowed = True
             need_ro = False
+            fn_local = set(local)
             for _, _, symbol in refs:
                 if re.fullmatch(r"[a-zA-Z_]\w*", symbol):
                     continue
                 if has_single_ro and (symbol == ro_section or (symbol.startswith("@") and at_shndx.get(symbol) == ro_idx)):
                     need_ro = True
+                    continue
+                if peer_ro and symbol == peer_ro and any(m[0] == shared_owner and m[2] == obj for m in mapped_ro):
+                    fn_local.add(shared_owner)
                     continue
                 allowed = False
                 break
@@ -208,7 +214,7 @@ def compiled_functions(elf, module, rows, base, text, data=b""):
             start = row["address"] - base
             if len(code) != row["size"] or not 0 <= start <= len(text) - len(code):
                 raise ValueError(f"{elf}.{module}: wrong JP size for {name}")
-            f = Function(name, row["source"], obj, code, refs, table, local, ro_rels)
+            f = Function(name, row["source"], obj, code, refs, table, fn_local, ro_rels)
             jp_refs = references(f, text[start:start + len(code)])
             if jp_refs is not None and rodata_matches(f, row["address"], jp_refs, data, base + len(text)):
                 yield f
@@ -291,7 +297,10 @@ def relink(directory, functions, base, text, data=b""):
     selected = exclude_overlapping_tables(list(corroborate(list(placements(functions, base, text, data)))))
     while selected:
         included = {f.name for _, f, _, _ in selected}
-        closed = [(a, f, refs, table) for a, f, refs, table in selected if f.local & refs.keys() <= included]
+        ro_included = {".rodata." + f.name for _, f, _, t in selected if t is not None}
+        closed = [(a, f, refs, table) for a, f, refs, table in selected
+                  if f.local & refs.keys() <= included
+                  and {r for r in refs if r.startswith(".")} <= ro_included]
         if len(closed) == len(selected):
             break
         selected = closed

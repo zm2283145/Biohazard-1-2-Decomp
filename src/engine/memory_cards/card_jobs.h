@@ -22,8 +22,9 @@ extern char gCardDirPatternFmt[];       /* the pattern: "%s", a slash and a star
 extern char gCardDirPattern[];          /* a file name being deleted */
 extern char gStringFmt[];               /* "%s" */
 extern char gTwoTextsFmt[];             /* "%s%s" */
-extern u8 gIconLightDirs[], gIconLightColours[], gIconAmbient[];        /* icon.sys lights, layout 0 */
-extern u8 gIconBgColours2[], gIconLightDirs2[], gIconLightColours2[], gIconAmbient2[];  /* layout 1 */
+extern f32 gIconLightDirs[3][4], gIconLightColours[3][4], gIconAmbient[4];      /* icon.sys lights, layout 0 */
+extern s32 gIconBgColours2[4][4];
+extern f32 gIconLightDirs2[3][4], gIconLightColours2[3][4], gIconAmbient2[4];   /* layout 1 */
 
 /* The low 16 bits of a memory card command's result (McJob.mcResult). The first two are the C library's error numbers
    (ENOENT and EEXIST); the other three are named for what the code does with them (guesses). */

@@ -1,5 +1,5 @@
 {
-  "inputs": "5cfe7319daacc158b5da58027b8f9387efd6a7a0571719e4cc2146f8c2299391",
+  "inputs": "82f08bdf724b79a008997b452861263a9d48c292d67d1d6d922f5be7a3cc0d6b",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,10 +12,226 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "59c70d5cc80b65e6603b943201e8d43a8ad14a7a5cfc5aebbf6f898fc6e984a8",
+    "report": "1b0c210bcf59e2545c379d321c17011689852dd7224cfa978839b1e900685fb7",
     "audit": "dd39471f20a7e6e0655a4d628d0b4c8639fbd2c36edd5e4569ba7f5ea0029c38",
     "tables": {
       "main": [
+        {
+          "source": "libraries/cri/stream_joint/sjutl.c",
+          "section": ".data",
+          "address": 2145816,
+          "size": 472
+        },
+        {
+          "source": "libraries/sony/libmpeg/sequence.c",
+          "section": ".data",
+          "address": 2149632,
+          "size": 128
+        },
+        {
+          "source": "libraries/cri/sofdec/cft.c",
+          "section": ".data",
+          "address": 2149760,
+          "size": 12296
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2171840,
+          "size": 64
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2171904,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2171984,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2172064,
+          "size": 96
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2172160,
+          "size": 64
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2172224,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2172304,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2172384,
+          "size": 64
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2172448,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2172528,
+          "size": 112
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2174208,
+          "size": 128
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2174336,
+          "size": 128
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2174464,
+          "size": 128
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2174592,
+          "size": 128
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2174720,
+          "size": 512
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2175232,
+          "size": 512
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2175744,
+          "size": 16
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2176288,
+          "size": 128
+        },
+        {
+          "source": "src/engine/starting_up/boot.c",
+          "section": ".data",
+          "address": 2176800,
+          "size": 64
+        },
+        {
+          "source": "src/engine/starting_up/boot.c",
+          "section": ".data",
+          "address": 2176864,
+          "size": 4096
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188304,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188384,
+          "size": 64
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188448,
+          "size": 112
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188560,
+          "size": 96
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2192800,
+          "size": 48
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2192848,
+          "size": 48
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2192896,
+          "size": 16
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2192912,
+          "size": 64
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2192976,
+          "size": 48
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2193024,
+          "size": 48
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2193072,
+          "size": 16
+        },
+        {
+          "source": "src/online/connection/net_interface_ave.c",
+          "section": ".data",
+          "address": 2196640,
+          "size": 256
+        },
+        {
+          "source": "src/online/connection/net_interface_ave.c",
+          "section": ".data",
+          "address": 2196896,
+          "size": 256
+        },
         {
           "name": "conditionally_set_VU0_control_request_from_priority_status_candidate",
           "address": 2200384,
@@ -87,9 +303,19 @@
           "size": 136
         },
         {
+          "name": "__ieee754_rem_pio2f",
+          "address": 2206312,
+          "size": 960
+        },
+        {
           "name": "atan",
           "address": 2207352,
           "size": 176
+        },
+        {
+          "name": "ADX_DecodeMonoFloat",
+          "address": 2212264,
+          "size": 2048
         },
         {
           "name": "pflt_calc_gain",
@@ -137,6 +363,16 @@
           "size": 20
         },
         {
+          "name": "_sequenceHeader",
+          "address": 2227656,
+          "size": 275
+        },
+        {
+          "name": "CFT_Init",
+          "address": 2227936,
+          "size": 52
+        },
+        {
           "name": "parseEsc",
           "address": 2228480,
           "size": 40
@@ -155,6 +391,11 @@
           "name": "mwSfdExecDecSvrHndl",
           "address": 2236848,
           "size": 20
+        },
+        {
+          "name": "sfcre_AnalyMpv",
+          "address": 2237112,
+          "size": 344
         },
         {
           "name": "sfply_ExecOne",
@@ -282,6 +523,12 @@
           "size": 48
         },
         {
+          "source": "src/online/connection/net_interface_ave.c",
+          "section": ".rodata",
+          "address": 2313136,
+          "size": 33
+        },
+        {
           "name": "CpInetPppStart",
           "address": 2313184,
           "size": 28
@@ -305,6 +552,11 @@
           "name": "load_demo_common_texture",
           "address": 2327744,
           "size": 36
+        },
+        {
+          "name": "sceUsbKbCnvRawCode",
+          "address": 2330320,
+          "size": 3096
         }
       ],
       "submain": [
@@ -2098,10 +2350,226 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "d514f67b9c0ff1ec3e01d717f0756a309e79196dcb065177609fc72672ef9f07",
+    "report": "26db9d3c17bd1cfda663a3c785ed2d763e02f60c76221261bbe90b4166b6531b",
     "audit": "0e045f3626a53f6a146875d0ce1e75cb74a6d0adb9c83d4dd57dac4b0f99987a",
     "tables": {
       "main": [
+        {
+          "source": "libraries/cri/stream_joint/sjutl.c",
+          "section": ".data",
+          "address": 2162328,
+          "size": 472
+        },
+        {
+          "source": "libraries/sony/libmpeg/sequence.c",
+          "section": ".data",
+          "address": 2166144,
+          "size": 128
+        },
+        {
+          "source": "libraries/cri/sofdec/cft.c",
+          "section": ".data",
+          "address": 2166272,
+          "size": 12296
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188352,
+          "size": 64
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188416,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188496,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188576,
+          "size": 96
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188672,
+          "size": 64
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188736,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188816,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188896,
+          "size": 64
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2188960,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2189040,
+          "size": 112
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2190720,
+          "size": 128
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2190848,
+          "size": 128
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2190976,
+          "size": 128
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2191104,
+          "size": 128
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2191232,
+          "size": 512
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2191744,
+          "size": 512
+        },
+        {
+          "source": "src/engine/pictures_and_textures/texconv.c",
+          "section": ".data",
+          "address": 2192256,
+          "size": 16
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2192800,
+          "size": 128
+        },
+        {
+          "source": "src/engine/starting_up/boot.c",
+          "section": ".data",
+          "address": 2193264,
+          "size": 64
+        },
+        {
+          "source": "src/engine/starting_up/boot.c",
+          "section": ".data",
+          "address": 2193328,
+          "size": 4096
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2210720,
+          "size": 80
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2210800,
+          "size": 64
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2210864,
+          "size": 112
+        },
+        {
+          "source": "src/engine/drawing/sprite2d.c",
+          "section": ".data",
+          "address": 2210976,
+          "size": 96
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2215776,
+          "size": 48
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2215824,
+          "size": 48
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2215872,
+          "size": 16
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2215888,
+          "size": 64
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2215952,
+          "size": 48
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2216000,
+          "size": 48
+        },
+        {
+          "source": "src/engine/memory_cards/card_jobs.c",
+          "section": ".data",
+          "address": 2216048,
+          "size": 16
+        },
+        {
+          "source": "src/online/connection/net_interface_ave.c",
+          "section": ".data",
+          "address": 2224336,
+          "size": 256
+        },
+        {
+          "source": "src/online/connection/net_interface_ave.c",
+          "section": ".data",
+          "address": 2224592,
+          "size": 256
+        },
         {
           "name": "conditionally_set_VU0_control_request_from_priority_status_candidate",
           "address": 2228032,
@@ -2173,9 +2641,19 @@
           "size": 136
         },
         {
+          "name": "__ieee754_rem_pio2f",
+          "address": 2233960,
+          "size": 960
+        },
+        {
           "name": "atan",
           "address": 2235000,
           "size": 176
+        },
+        {
+          "name": "ADX_DecodeMonoFloat",
+          "address": 2239912,
+          "size": 2048
         },
         {
           "name": "pflt_calc_gain",
@@ -2223,6 +2701,16 @@
           "size": 20
         },
         {
+          "name": "_sequenceHeader",
+          "address": 2255304,
+          "size": 275
+        },
+        {
+          "name": "CFT_Init",
+          "address": 2255584,
+          "size": 52
+        },
+        {
           "name": "parseEsc",
           "address": 2256128,
           "size": 40
@@ -2241,6 +2729,11 @@
           "name": "mwSfdExecDecSvrHndl",
           "address": 2264496,
           "size": 20
+        },
+        {
+          "name": "sfcre_AnalyMpv",
+          "address": 2264760,
+          "size": 344
         },
         {
           "name": "sfply_ExecOne",
@@ -2368,6 +2861,12 @@
           "size": 48
         },
         {
+          "source": "src/online/connection/net_interface_ave.c",
+          "section": ".rodata",
+          "address": 2373776,
+          "size": 33
+        },
+        {
           "name": "CpInetPppStart",
           "address": 2373824,
           "size": 28
@@ -2386,6 +2885,11 @@
           "name": "CnInetNetworkAveTcpPoll",
           "address": 2374336,
           "size": 24
+        },
+        {
+          "name": "sceUsbKbCnvRawCode",
+          "address": 2392912,
+          "size": 3096
         }
       ],
       "submain": [

@@ -1,7 +1,7 @@
 {
-  "inputs": "5cfe7319daacc158b5da58027b8f9387efd6a7a0571719e4cc2146f8c2299391",
+  "inputs": "82f08bdf724b79a008997b452861263a9d48c292d67d1d6d922f5be7a3cc0d6b",
   "tools": {
-    "us_gameplay.py": "80349324b4c6488d57cff56ab28dd11cd0475d1616b651b853abc05e208ee34d",
+    "us_gameplay.py": "32860384cce121f557c25265800f79d92756bf39145c59ae21f9b437866cf410",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -10,8 +10,8 @@
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "4acd06744ece6e6cdd903dc5bc5ea086353c4d2551d47519dc38fb51fc4ac673",
-    "objects": "3db8a43b100f9d2ff1dea6787e8e99f6ce1fa46111f1375e6b6509ba7d155b9b",
-    "report": "3765482edda8881af1391b9d7c0aabef8e8b0ee9d72ef40c2fea875ba20ad06b",
+    "objects": "008462116ca79cb348618ed2ef2e89d0e01a2683d1b47d213cb1231ee05fd8a4",
+    "report": "a84c0343f9ae2976f84f1878fd0c499114adb1e9b52bc7751005cc3d7dc650c1",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -435,8 +435,8 @@
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "6b5be28099e43ee9f4b1a066a93d986a431c5b90bfeb7256cc4c635d484f3237",
-    "objects": "c95c65e3b86c938e44a6d6543a333f65f852956815030be1b1c9adaacd47131d",
-    "report": "453ead12b7909e9e46a5950ab2ba0dba8aed4f4510873783243e8249b16229bc",
+    "objects": "e59164df55da073b5ce0fa2885fca71af7a671467cdfc243ca9479cd596b0ec9",
+    "report": "7facd43a721f23fc159dbc87bbf58fac6b193965dc4857bcadc0755a17d0ce24",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -860,8 +860,8 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "15f2205c86a8bd6a6fe7cb829febe80b45621e0574e97b24d9b6e4f43c6170e5",
-    "objects": "9461f05c68a2fe6475a158ac0ca0dc687a6b24ad2413a2a1fc764834579cb873",
-    "report": "66bf009a4861f6c8749548b7bd8feb3672e7d10825d487025255cdc27a5f806f",
+    "objects": "f81318ad2e4b3bdb3cae12ab25b57d0acdfcb742d12bff240173d1846569697f",
+    "report": "c5beede01766a0f0e84ad27d5348910d07ecc4f8841b8b0efaac2ba2c2e145f0",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",

@@ -21,9 +21,27 @@ void _loadQuantMatrix(_sceMpegDecoder *dec, unsigned int command, unsigned char 
 #define IPU_SETIQ_INTRA 0x50000000
 #define IPU_SETIQ_NON_INTRA 0x58000000
 
-extern unsigned char _defaultIntraMatrix[64];
+unsigned char _defaultIntraMatrix[64] = {
+    8, 16, 16, 19, 16, 19, 22, 22,
+    22, 22, 22, 22, 26, 24, 26, 27,
+    27, 27, 26, 26, 26, 26, 27, 27,
+    27, 29, 29, 29, 34, 34, 34, 29,
+    29, 29, 27, 27, 29, 29, 32, 32,
+    34, 34, 37, 38, 37, 35, 35, 34,
+    35, 38, 38, 40, 40, 40, 48, 48,
+    46, 46, 56, 56, 58, 69, 69, 83,
+};
 
-extern unsigned char _defaultNonIntraMatrix[64];
+unsigned char _defaultNonIntraMatrix[64] = {
+    16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16,
+    16, 16, 16, 16, 16, 16, 16, 16,
+};
 
 // src: DW4 src/sony/libmpeg/sequence.c _setPictureSize
 int _setPictureSize(_sceMpegPicture *picture, int width, int height)  {
@@ -36,8 +54,6 @@ int _setPictureSize(_sceMpegPicture *picture, int width, int height)  {
 
 /* sequence_header(): the sizes and rates, and the quantiser matrices loaded into the IPU from the
  * stream or from the defaults. */
-extern char D_0021FDC8[];
-
 // src: DW4 src/sony/libmpeg/sequence.c _sequenceHeader
 void _sequenceHeader(_sceMpegDecoder *dec)  {
     unsigned int bits;
@@ -46,7 +62,7 @@ void _sequenceHeader(_sceMpegDecoder *dec)  {
     bits = _ipuGetBits(dec, 32);
     dec->h_size = bits >> 20;
     dec->v_size = (bits >> 8) & 0xfff;
-    if (dec->v_size > 2800) _sceMpegError(dec, D_0021FDC8 /* "vertical size > 2800" */);
+    if (dec->v_size > 2800) _sceMpegError(dec, "vertical size > 2800");
     bits = _ipuGetBits(dec, 30);
     dec->bit_rate = bits >> 12;
     dec->vbv_buffer_size = (bits >> 1) & 0x3ff;
@@ -142,10 +158,6 @@ void _loadQuantMatrix(_sceMpegDecoder *dec, unsigned int command, unsigned char 
 
 /* sequence_extension(): the stream is MPEG-2, so the IPU leaves MPEG-1 mode and the sizes and
  * rates gain their high bits. */
-extern char D_0021FDE0[];
-
-extern char D_0021FE08[];
-
 // src: DW4 src/sony/libmpeg/sequence.c _sequenceExtension
 void _sequenceExtension(_sceMpegDecoder *dec)  {
     unsigned int bits;
@@ -158,12 +170,12 @@ void _sequenceExtension(_sceMpegDecoder *dec)  {
     dec->chroma_format = (bits >> 17) & 3;
     vSizeExt = (bits >> 13) & 3;
     hSizeExt = (bits >> 15) & 3;
-    if (dec->chroma_format != 1) _sceMpegError(dec, D_0021FDE0 /* "_chroma_format needs to be 1: 420" */);
+    if (dec->chroma_format != 1) _sceMpegError(dec, "_chroma_format needs to be 1: 420");
     dec->progressive_sequence = (bits >> 19) & 1;
     profileLevel = bits >> 20;
     vbvExt = _ipuGetBits(dec, 16) >> 8;
     if (profileLevel != 0x48 && profileLevel != 0x58 && profileLevel != 0x44) {
-        _sceMpegError(dec, D_0021FE08 /* "Unsupported profile/level" */);
+        _sceMpegError(dec, "Unsupported profile/level");
     }
     dec->h_size = (hSizeExt << 12) | (dec->h_size & 0xfff);
     dec->v_size = (vSizeExt << 12) | (dec->v_size & 0xfff);
@@ -184,32 +196,24 @@ void _sequenceDisplayExtension(_sceMpegDecoder *dec)  {
     dec->display_v_size = _ipuGetBits(dec, 14);
 }
 
-extern char D_0021FE28[];
-
 // src: DW4 src/sony/libmpeg/sequence.c _sequenceScalableExtension
 void _sequenceScalableExtension(_sceMpegDecoder *dec)  {
-    _sceMpegError(dec, D_0021FE28 /* "_sequenceScalableExtension() is not implemented" */);
+    _sceMpegError(dec, "_sequenceScalableExtension() is not implemented");
 }
-
-extern char D_0021FE58[];
 
 // src: DW4 src/sony/libmpeg/sequence.c _unknownExtension
 void _unknownExtension(_sceMpegDecoder *dec)  {
-    _sceMpegError(dec, D_0021FE58 /* "Unknown Extension" */);
+    _sceMpegError(dec, "Unknown Extension");
 }
-
-extern char D_0021FE70[];
 
 // src: DW4 src/sony/libmpeg/sequence.c _pictureSpatialScalableExtension
 void _pictureSpatialScalableExtension(_sceMpegDecoder *dec)  {
-    _sceMpegError(dec, D_0021FE70 /* "_pictureSpatialScalableExtension is not supported" */);
+    _sceMpegError(dec, "_pictureSpatialScalableExtension is not supported");
 }
-
-extern char D_0021FEA8[];
 
 // src: DW4 src/sony/libmpeg/sequence.c _pictureTemporalScalableExtension
 void _pictureTemporalScalableExtension(_sceMpegDecoder *dec)  {
-    _sceMpegError(dec, D_0021FEA8 /* "_pictureTemporalScalableExtension is not supported" */);
+    _sceMpegError(dec, "_pictureTemporalScalableExtension is not supported");
 }
 
 /* The default DMA callbacks: stop and restart the IPU with the state at *(mp + 0x40) + 0x68. */

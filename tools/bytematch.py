@@ -228,7 +228,7 @@ def validate(doc, *, incomplete=()):
         size = sum(int(f["size"]) for f in functions)
         code, data = int(m["total_code"]), int(m["total_data"])
         linked_data = sum(int(section["size"]) for section in unit["sections"]
-                          if section["name"] == ".rodata" and section["fuzzy_match_percent"] == 100)
+                          if section["name"] in (".rodata", ".data", ".sdata") and section["fuzzy_match_percent"] == 100)
         if (len(matches) != m["matched_functions"] or len(functions) != m["total_functions"]
                 or sum(int(f["size"]) for f in matches) != int(m["matched_code"])
                 or (functions and size != code) or int(m["matched_data"]) != linked_data
@@ -353,14 +353,17 @@ def generate():
         # build_target calls this only after the complete binary passes comparison.
         linked = {n: (sources[obj], size, obj.name.endswith(".linked.o"))
                   for n, (obj, _, size) in functions.items()}
+        func_objs = {f_obj for f_obj, _, _ in functions.values()}
         tables = []
         for obj, section, address, size in build.LINKED_RODATA:
-            name = section.removeprefix(".rodata.")
-            if name not in functions and "." in name and name.rsplit(".", 1)[1].isdigit():
-                name = name.rsplit(".", 1)[0]
-            if not section.startswith(".rodata.") or name not in functions or functions[name][0] != obj:
-                raise ValueError(f"{label}: live rodata section without its owning function: {section}")
-            tables.append(dict(name=name, address=address, size=size))
+            kind, _, tail = section[1:].partition(".")
+            name = tail.rsplit(".", 1)[0] if tail not in functions and "." in tail and tail.rsplit(".", 1)[1].isdigit() else tail
+            if kind == "rodata" and name in functions and functions[name][0] == obj:
+                tables.append(dict(name=name, address=address, size=size))
+            elif kind in ("rodata", "data", "sdata") and obj in func_objs and obj in sources:
+                tables.append(dict(source=sources[obj], section="." + kind, address=address, size=size))
+            else:
+                raise ValueError(f"{label}: live data section without an owning C unit: {section}")
         tables.sort(key=lambda entry: entry["address"])
         results[label] = inventory(label, texts, linked, yaml.safe_load(config.read_text()), tables)
 

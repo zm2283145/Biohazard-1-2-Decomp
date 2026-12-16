@@ -64,6 +64,10 @@ def regional_flags(source):
 LOCAL_RODATA = ("@", ".rodata.")
 
 
+def own_rodata(f, symbol):
+    return symbol.startswith("@") or symbol == ".rodata." + f.name
+
+
 @dataclass
 class Function:
     name: str
@@ -669,7 +673,7 @@ def corroborate(placements, evidence=None):
     for start, f, symbols in placements:
         uses[f.name][start].add(start)
         for name, address in symbols.items():
-            if not name.startswith(LOCAL_RODATA):
+            if not own_rodata(f, name) or name.startswith(".rodata."):
                 uses[name][address].add(start)
     if evidence is not None:
         for name, a in list(evidence(uses)):
@@ -677,10 +681,10 @@ def corroborate(placements, evidence=None):
     confirmed = {name: a for name, seen in uses.items() for a, sources in seen.items()
                  if len(seen) == 1 and len(sources) >= 2}
     for start, f, symbols in placements:
-        tables = [address for name, address in symbols.items() if name.startswith(LOCAL_RODATA)]
+        tables = [address for name, address in symbols.items() if own_rodata(f, name)]
         if len(tables) != (1 if f.table else 0):
             continue
-        external = {name: a for name, a in symbols.items() if not name.startswith(LOCAL_RODATA)}
+        external = {name: a for name, a in symbols.items() if not own_rodata(f, name)}
         if all(confirmed.get(name) == a for name, a in external.items()):
             yield start, f, external, tables[0] if tables else None
 
@@ -698,11 +702,15 @@ def link(directory, overlay, load, size, selected, header=64):
             if not load + header + size <= table <= load + len(overlay) - len(f.table):
                 raise ValueError(f"{f.name}: table outside initialized data")
             sections.append((table, f.obj, ".rodata." + f.name, len(f.table)))
-    for start, f, _, _ in selected:
+    for start, f, _, table in selected:
         # Other source files may call a helper that this file keeps static.
         # Supply its verified entry address to those outside callers as well.
         if f.name not in f.local and externs.pop(f.name, start) != start:
             raise ValueError(f"{f.name}: inconsistent target")
+        if table is not None and externs.pop(".rodata." + f.name, table) != table:
+            raise ValueError(f"{f.name}: inconsistent shared rodata target")
+    if any(name.startswith(".") for name in externs):
+        raise ValueError("unplaced section symbol in regional link")
 
     fallback = directory / "fallback.o"
     asm = []

@@ -24,13 +24,18 @@ typedef struct SfdMpaHdr {
 
 extern char sfmps_handler[];
 extern char sfmpv_handler[];
-extern int sfana_frame_rates[];
-extern int sfana_mpa_sfreqs[4];
-extern int sfana_mpa_bitrates[4][16];
-extern int sfana_mpa_frame_samples[4];
+const int sfana_frame_rates[10] = { 0, 23976, 24000, 25000, 29970, 30000, 50000, 59940, 60000, 0 };
+const int sfcre_aau_ch[4] = { 2, 2, 2, 1 };
+const int sfana_mpa_sfreqs[4] = { 44100, 48000, 32000, 0 };
+const int sfana_mpa_bitrates[4][16] = {
+    { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 },
+    { -1, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, -1 },
+    { -1, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, -1 },
+    { -1, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, -1 },
+};
+const int sfana_mpa_frame_samples[4] = { -1, 1152, 1152, 384 };
 extern unsigned char sfana_adx_buf[2048];
 extern SfdHdrInf sfcre_fhd;
-extern int sfcre_aau_ch[];     /* channels by the MPEG audio header's mode */
 extern SfdMpaHdr sfcre_aauhdr; /* the last header found */
 
 int sfcre_AnalyPackSiz(unsigned char *buf, int size, int *muxRate);

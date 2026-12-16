@@ -9,8 +9,16 @@
 #include "cri/sj.h"
 #include "cri/string_2.h"
 
-extern char sj_hex_digit[];
-extern int sj_hex_value[112];
+char sj_hex_digit[] = "0123456789abcdef";
+int sj_hex_value[112] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 0, 0, 0, 0,
+    0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
 
 /* Splits a chunk: head gets its first nbyte bytes (all if it is shorter), rest what is left, with no data pointer
    when that is nothing. */

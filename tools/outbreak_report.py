@@ -111,23 +111,38 @@ def report(units):
     return dict(version=2, measures=summarize([u["measures"] for u in units]), categories=categories, units=units)
 
 
-def table_sizes(rows, tables, data_ranges):
-    """Each live read-only data section belongs to one matching C function within initialized data."""
-    sources = {r["name"]: r["source"] for r in rows if r["status"] in CREDIT}
-    sizes = defaultdict(int)
+DATA_SECTIONS = (".rodata", ".data", ".sdata")
+
+
+def section_sizes(rows, tables, data_ranges):
+    """Map each C source to its verified live {.rodata, .data, .sdata} byte counts."""
+    func_sources = {r["name"]: r["source"] for r in rows if r["status"] in CREDIT and r["source"]}
+    matched_sources = set(func_sources.values())
+    sizes = defaultdict(lambda: defaultdict(int))
     if not isinstance(tables, list):
         raise ValueError("expected a list of live data sections")
     end = data_ranges[0][0] if data_ranges else 0
     for table in tables:
-        if not isinstance(table, dict) or set(table) != {"name", "address", "size"}:
+        if not isinstance(table, dict):
             raise ValueError("unexpected live data section metadata")
-        name, address, length = table["name"], table["address"], table["size"]
-        if (not isinstance(name, str) or not sources.get(name)
-                or type(address) is not int or type(length) is not int or address % 4 or length <= 0
+        keys = set(table)
+        if keys == {"name", "address", "size"}:
+            name = table["name"]
+            if not isinstance(name, str) or name not in func_sources:
+                raise ValueError("invalid live rodata owner")
+            source, kind = func_sources[name], ".rodata"
+        elif keys == {"source", "section", "address", "size"}:
+            source, kind = table["source"], table["section"]
+            if not isinstance(source, str) or source not in matched_sources or kind not in DATA_SECTIONS:
+                raise ValueError("invalid live data section owner or kind")
+        else:
+            raise ValueError("unexpected live data section metadata")
+        address, length = table["address"], table["size"]
+        if (type(address) is not int or type(length) is not int or address % 4 or length <= 0
                 or address < end
                 or not any(lo <= address < address + length <= hi for lo, hi in data_ranges)):
             raise ValueError("invalid or overlapping live data section")
-        sizes[sources[name]] += length
+        sizes[source][kind] += length
         end = address + length
     return sizes
 
@@ -145,7 +160,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
             data_ranges = [(data_start, data_start + data_size)] if data_size else []
         if sum(hi - lo for lo, hi in data_ranges) != data_size:
             raise ValueError("data ranges disagree with total data size")
-    linked = table_sizes(rows, tables, data_ranges) if tables is not None else {}
+    linked = section_sizes(rows, tables, data_ranges) if tables is not None else {}
     remaining = text_size
     for row in rows:
         remaining -= row["size"]
@@ -161,7 +176,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         raise ValueError(f"{module}: function bytes exceed text")
     if remaining:
         groups["unassigned/text"] = []
-    unassigned = data_size - sum(linked.values())
+    unassigned = data_size - sum(sum(sec.values()) for sec in linked.values())
     if unassigned < 0:
         raise ValueError(f"{module}: linked data exceeds initialized data")
     if unassigned:
@@ -198,7 +213,8 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
                                   fuzzy_match_percent=100.0 if ok else 0.0,
                                   metadata={"virtual_address": address}))
         code = remaining if key == "unassigned/text" else sum(r["size"] for r in members)
-        linked_data = linked.get(key, 0)
+        by_sec = linked.get(key, {})
+        linked_data = sum(by_sec.values())
         data = unassigned if key == "unassigned/data" else linked_data
         complete = bool(source and source not in partial and (module, source) not in partial
                         and members and matches == len(members))
@@ -211,8 +227,9 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         section = dict(name=".text" if code else ".data", size=str(code or data),
                        fuzzy_match_percent=100 * matched / code if code else 0.0, metadata={})
         sections = [section]
-        if linked_data:
-            sections.append(dict(name=".rodata", size=str(linked_data), fuzzy_match_percent=100.0, metadata={}))
+        for sec_kind in DATA_SECTIONS:
+            if by_sec.get(sec_kind):
+                sections.append(dict(name=sec_kind, size=str(by_sec[sec_kind]), fuzzy_match_percent=100.0, metadata={}))
         units.append(dict(name=f"{module}/{key}", metadata=metadata, measures=summarize([count]),
                           sections=sections, functions=functions))
     return units
