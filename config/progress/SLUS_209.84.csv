@@ -692,7 +692,7 @@ address,size,name,source
 0x5cb230,160,primary_two_state7_descriptor10_contact,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5cb2d0,272,,
 0x5cb3e0,224,tick_four_way_response,src/game/enemies/gamma_hunter/gamma_hunter.c
-0x5cb4c0,448,,
+0x5cb4c0,440,GammaHunter_FinishFall,src/game/enemies/gamma_hunter/shared_actions.c
 0x5cb680,1168,,
 0x5cbb10,336,,
 0x5cbc60,312,Thing_RunReviveTurn,src/game/enemies/gamma_hunter/gamma_hunter_7_f2.c

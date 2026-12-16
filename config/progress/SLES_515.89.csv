@@ -669,7 +669,7 @@ address,size,name,source
 0x5664d0,96,,
 0x566530,384,,
 0x5666b0,528,,
-0x5668c0,368,,
+0x5668c0,368,primary_one_state2_signed_fixed_yaw_step_with_timeout_candidate,src/game/enemies/gamma_hunter/gamma_hunter_f1.c
 0x566a30,172,primary_one_state3_select_idle,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x566ae0,544,,
 0x566d00,352,,

@@ -1904,16 +1904,16 @@ GammaHunter_Update = 0x00579CB0; // type:func
 GammaHunter_Init = 0x00579E80; // type:func
 // src: COMMUNITY unverified community label (probable)
 dispatch_nine_primary_one_states_after_contact_motion_update_candidate = 0x0057A090; // type:func
-// src: COMMUNITY unverified community label (probable)
-primary_one_state0_alternate_descriptor_on_animation_cycle_candidate = 0x0057A0F0; // type:func
-// src: COMMUNITY unverified community label (probable)
-primary_one_state1_target_motion_with_countdown_and_bounded_turn_candidate = 0x0057A270; // type:func
+// src: BEHAVIOUR alternates base and paired idle motions until loop count or target
+GammaHunter_IdleCycle = 0x0057A0F0; // type:func
+// src: BEHAVIOUR walks or swims along route nodes until timer target or wall
+GammaHunter_WalkRoute = 0x0057A270; // type:func
 // src: COMMUNITY unverified community label (probable)
 primary_one_state2_signed_fixed_yaw_step_with_timeout_candidate = 0x0057A480; // type:func
 // src: COMMUNITY unverified community label (probable)
 primary_one_state3_select_idle = 0x0057A5F0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-primary_one_state4_target_approach_with_distance_and_timer_exit_candidate = 0x0057A6A0; // type:func
+// src: BEHAVIOUR chases target along route in land or water motion
+GammaHunter_ChaseTarget = 0x0057A6A0; // type:func
 // src: COMMUNITY unverified community label (probable)
 primary_two_state2_two_trace_alignment_and_timed_recovery_candidate = 0x0057B4E0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -1930,8 +1930,8 @@ primary_two_state7_descriptor10_contact = 0x0057BF50; // type:func guess
 dispatch_primary_three_and_state0_paired_response_descriptor_candidate = 0x0057BFF0; // type:func
 // src: COMMUNITY unverified community label (probable)
 tick_four_way_response = 0x0057C0F0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-primary_three_state2_route_finished_response_by_health_and_variants_candidate = 0x0057C1D0; // type:func
+// src: BEHAVIOUR finishes knockdown motion and picks down action by health and water
+GammaHunter_FinishFall = 0x0057C1D0; // type:func
 // src: COMMUNITY unverified community label (probable)
 primary_three_state3_ballistic_response_away_from_bound_entity_candidate = 0x0057C390; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -1969,8 +1969,8 @@ select_actor_family_motion_descriptor_with_transition_specific_blend_candidate =
 query_actor_ground_and_upper_surface_then_select_collision_profile_candidate = 0x0057E1E0; // type:func
 // src: COMMUNITY unverified community label (probable)
 select_actor_surface_variant_transition_from_target_geometry_candidate = 0x0057E3E0; // type:func
-// src: COMMUNITY unverified community label (probable)
-redirect_target_motion_when_surface_variant_changes_ahead_candidate = 0x0057EB60; // type:func
+// src: BEHAVIOUR switches route walk to water-crossing step when floor ahead changes
+GammaHunter_CheckWaterEdge = 0x0057EB60; // type:func
 // src: COMMUNITY unverified community label (probable)
 prepare_short_saved_transform_reentry_delta_candidate = 0x0057ED50; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -2782,8 +2782,8 @@ variant_e_motion2_boundary = 0x005B0740; // type:func guess
 variant_e_motion3_boundary = 0x005B0890; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 variant_e_motion4_boundary = 0x005B09F0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-variant_e_random_motion5_or1b_contact_wait_candidate = 0x005B0B50; // type:func
+// src: BEHAVIOUR plays motion 5 or 0x1B once or waits out target reaction timer
+Crow_IdlePeckOrLook = 0x005B0B50; // type:func
 // src: COMMUNITY unverified community label (probable)
 variant_e_motion6 = 0x005B0CE0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -2831,8 +2831,8 @@ dispatch_variant_f_primary_one = 0x005B5010; // type:func guess
 variant_f_motion0_boundary_count = 0x005B50C0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 variant_f_motion1_countdown = 0x005B5190; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-variant_f_seek_nearest_special_resource_then_enter_use_candidate = 0x005B5730; // type:func
+// src: BEHAVIOUR crawls toward nearest room item and enters step 8 within 20 units
+TentacleTip_SeekItem = 0x005B5730; // type:func
 // src: COMMUNITY unverified community label (probable)
 variant_f_wait_resource_selection_change_and_emit_frame14_event_candidate = 0x005B5950; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -2895,8 +2895,8 @@ select_nearest_same_room_flagged_actor_priority_target_candidate = 0x005B84A0; /
 initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0 = 0x005B85F0; // type:func
 // src: COMMUNITY unverified community label (probable)
 select_variant_f_unoccupied_related_node_attachment_candidate = 0x005B86A0; // type:func
-// src: COMMUNITY unverified community label (probable)
-adjust_variant_f_surface81_height_in_scenario1c_rooms1d21_candidate = 0x005B8BF0; // type:func
+// src: BEHAVIOUR keeps tentacle tip on kind 0x81 pool surface in scenario 0x1C rooms
+TentacleTip_CheckPoolFloor = 0x005B8BF0; // type:func
 // src: COMMUNITY unverified community label (probable)
 hide_variant_f_actor_on_scenario1c_room21_phase6_candidate = 0x005B8DA0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -4270,8 +4270,8 @@ dispatch_actor_655d40_substates = 0x006244F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
 run_actor_motion7 = 0x006246B0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-run_heading_selected_route_motion8_with_timer_target_and_obstacle_steering = 0x00624780; // type:func
+// src: BEHAVIOUR walks along route in motion 8 steering around walls until timer or target
+Scissortail_WalkRoute = 0x00624780; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
@@ -4290,8 +4290,8 @@ retreat_with_motion9_opposite_target = 0x00625470; // type:func guess
 run_alignment_transition_motion_then_restore_secondary_and_toggle_alignment_mode_when_selected = 0x00625790; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 initialize_surface_alignment_from_cardinal_probe_then_run_timed_motion8_and_reselect_target = 0x00625A50; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-approach_selected_scene_endpoint_with_wrapped_index_turning_and_motion8 = 0x00625BD0; // type:func
+// src: BEHAVIOUR walks in motion 8 to selected probe point and picks target response
+Scissortail_GoToProbePoint = 0x00625BD0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple = 0x00625DA0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -4315,8 +4315,8 @@ dispatch_surface_reentry_table7125a0_and_run_internal_motion29_attachment_sequen
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
-// src: COMMUNITY unverified community label (confirmed)
-wait_for_owned_target_then_descend_to_floor_and_play_motion15 = 0x00628060; // type:func
+// src: BEHAVIOUR waits hidden for room owner and target then drops in with motion 0x15
+Scissortail_DropInOnTarget = 0x00628060; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
@@ -6032,10 +6032,10 @@ gate_actor_6c_command_adapter = 0x00692F20; // type:func guess
 admit_actor_6c_command_sequence = 0x00692FA0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 initialize_actor_6c_command_phase = 0x00693040; // type:func guess
-// src: COMMUNITY unverified community label (high)
-update_actor_6c_state_collision_alignment_and_motion_candidate = 0x00693170; // type:func
-// src: COMMUNITY unverified community label (high)
-initialize_actor_6c_shape_motion_alignment_and_record_restoration_candidate = 0x00693460; // type:func
+// src: BEHAVIOUR per-frame giant bee target hit action surface bounds and matrix update
+GiantBee_Update = 0x00693170; // type:func
+// src: BEHAVIOUR initializes giant bee collision posture bounds and starting action
+GiantBee_Init = 0x00693460; // type:func
 // src: COMMUNITY unverified community label (high)
 evaluate_actor_6c_primary_one_policy = 0x006938E0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -7353,3 +7353,13 @@ GMutant_ChaseAlongRoute = 0x00657EE0; // type:func
 GMutant_TakeHit = 0x006594D0; // type:func
 // src: BEHAVIOUR processes pending pose motion and appendage cue bits
 GMutant_RunPendingCues = 0x00659C50; // type:func
+// src: BEHAVIOUR levels roll and descends to floor in landing motion 8
+Crow_DescendAndLand = 0x005B1470; // type:func
+// src: BEHAVIOUR drops to floor during motion 0x1A then takes off in motion 7
+Crow_DropAndTakeOff = 0x005B1780; // type:func
+// src: BEHAVIOUR slides back and forth in hurt motion 0x12 then flies off in motion 7
+Crow_RecoilAndFlyOff = 0x005B31D0; // type:func
+// src: BEHAVIOUR waits hidden for set release and delay then sets flag and takes off
+Crow_WaitReleaseTakeOff = 0x005B3B70; // type:func
+// src: BEHAVIOUR plays motion 6 then turns away from target before retreating
+Scissortail_TurnAway = 0x006251D0; // type:func

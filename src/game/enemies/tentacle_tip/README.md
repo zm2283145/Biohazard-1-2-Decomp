@@ -8,6 +8,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [actions_f1.c](actions_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `TentacleTip_SeekItem` | Crawls in motion 2 toward the nearest room item, updating its target item if a closer one appears, and enters step 8 once within 20 units (or falls back to ... |
+| `TentacleTip_CheckPoolFloor` | In scenario 0x1C, rooms 0x1D and 0x21, keeps the tentacle tip riding 3 units below a kind 0x81 water surface without a shadow, or restores its floor height and ... |
+
 ### [tentacle_tip.c](tentacle_tip.c)
 
 | Function | What it does |

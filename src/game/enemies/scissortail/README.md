@@ -8,6 +8,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [actions_f1.c](actions_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Scissortail_WalkRoute` | Walks along the scissortail's route in motion 8, steering toward the next route node or switching to step 3 on a wall when routes are absent, until its timer ... |
+| `Scissortail_TurnAway` | Plays motion 6, then turns away from its target in motion 0x10 or 0x11 until its timer ends or it faces within 0x1000 of the opposite direction, before ... |
+| `Scissortail_GoToProbePoint` | Walks in motion 8 toward the probe point in D_006DE6C0 selected by its step and probeIndex, then picks its target response once within 100 units |
+| `Scissortail_DropInOnTarget` | Waits hidden until this machine owns the room and selects a target, then drops to the floor in motion 0x2C, plays landing motion 0x15, and chooses its next ... |
+
 ### [scissortail.c](scissortail.c)
 
 | Function | What it does |

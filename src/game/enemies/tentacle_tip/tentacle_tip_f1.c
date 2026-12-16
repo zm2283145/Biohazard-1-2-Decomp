@@ -51,7 +51,7 @@ s16 Thing_GetTargetAngle(Thing *t, void *target);
 f32 Thing_UpdateTargetDistance(Thing *t, void *target);
 s32 apply_variant_f_damage_and_choose_terminal_state_candidate(Thing *t);
 void func_005B7E40(Thing *t);
-void adjust_variant_f_surface81_height_in_scenario1c_rooms1d21_candidate(Thing *t);
+void TentacleTip_CheckPoolFloor(Thing *t);
 void hide_variant_f_actor_on_scenario1c_room21_phase6_candidate(Thing *t);
 void apply_variant_f_action_scaled_rotation_root_translation_candidate(Thing *t);
 s32 is_session_submode_1_or_2(void);
@@ -164,7 +164,7 @@ void tick_variant_f_actor_dispatch_and_root_motion_candidate(Thing *t) {
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
         }
     }
-    adjust_variant_f_surface81_height_in_scenario1c_rooms1d21_candidate(t);
+    TentacleTip_CheckPoolFloor(t);
     hide_variant_f_actor_on_scenario1c_room21_phase6_candidate(t);
     D_006D80E0[t->act[0]](t);
     if (t->unkC82 == 0) {

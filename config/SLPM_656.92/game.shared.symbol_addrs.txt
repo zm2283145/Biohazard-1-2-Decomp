@@ -380,16 +380,19 @@ Thing_UpdateTargetDistance = 0x0057E4C0; // type:func
 Thing_GetTargetAngle = 0x0057E520; // type:func
 initialize_descriptor64_then_tick_animation_in_two_phases_candidate = 0x0057E580; // type:func
 test_actor_and_related_flag176_bit_zero_candidate = 0x0057E660; // type:func
-primary_one_state0_alternate_descriptor_on_animation_cycle_candidate = 0x0057EC00; // type:func
+// src: BEHAVIOUR alternates base and paired idle motions until loop count or target
+GammaHunter_IdleCycle = 0x0057EC00; // type:func
 primary_one_state2_signed_fixed_yaw_step_with_timeout_candidate = 0x0057EF90; // type:func
 primary_one_state3_select_idle = 0x0057F100; // type:func guess
-primary_one_state4_target_approach_with_distance_and_timer_exit_candidate = 0x0057F1B0; // type:func
+// src: BEHAVIOUR chases target along route in land or water motion
+GammaHunter_ChaseTarget = 0x0057F1B0; // type:func
 func_0057AA10 = 0x0057F520; // type:func
 func_0057ADB0 = 0x0057F8C0; // type:func
 func_0057B020 = 0x0057FB30; // type:func
 primary_two_state7_descriptor10_contact = 0x00580AC0; // type:func guess
 tick_four_way_response = 0x00580C70; // type:func guess
-primary_three_state2_route_finished_response_by_health_and_variants_candidate = 0x00580D50; // type:func
+// src: BEHAVIOUR finishes knockdown motion and picks down action by health and water
+GammaHunter_FinishFall = 0x00580D50; // type:func
 primary_three_state3_ballistic_response_away_from_bound_entity_candidate = 0x00580F10; // type:func
 f2_func_005813A0 = 0x005813A0; // type:func
 f2_func_00581A00 = 0x00581A00; // type:func
@@ -400,7 +403,8 @@ randomize_actor_family_secondary_variant_for_selected_states_candidate = 0x00582
 func_0057D780 = 0x00582430; // type:func
 select_actor_family_motion_descriptor_with_transition_specific_blend_candidate = 0x00582BF0; // type:func
 func_0057E760 = 0x00583460; // type:func
-redirect_target_motion_when_surface_variant_changes_ahead_candidate = 0x00583880; // type:func
+// src: BEHAVIOUR switches route walk to water-crossing step when floor ahead changes
+GammaHunter_CheckWaterEdge = 0x00583880; // type:func
 dispatch_related_actor_idle_turn_and_timed_wait_with_embedded_idle_policy_candidate = 0x00583F40; // type:func
 turn_to_heading = 0x00584030; // type:func guess
 suppress_contact_queue = 0x00584120; // type:func guess

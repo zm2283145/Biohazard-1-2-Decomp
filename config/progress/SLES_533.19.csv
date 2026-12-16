@@ -1151,7 +1151,7 @@ address,size,name,source
 0x615160,160,primary_two_state7_descriptor10_contact,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x615200,272,,
 0x615310,224,tick_four_way_response,src/game/enemies/gamma_hunter/gamma_hunter.c
-0x6153f0,448,,
+0x6153f0,440,GammaHunter_FinishFall,src/game/enemies/gamma_hunter/shared_actions.c
 0x6155b0,1168,,
 0x615a40,336,,
 0x615b90,312,Thing_RunReviveTurn,src/game/enemies/gamma_hunter/gamma_hunter_7_f2.c

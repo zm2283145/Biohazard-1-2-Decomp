@@ -674,11 +674,11 @@ game	00579C60	20	test_actor_and_related_flag176_bit_zero_candidate	C
 game	00579CB0	115	GammaHunter_Update	C	579AD0 579B30 60EB00 57D920 57D780 576690 57E1E0 57DC60 6031B0 577870
 game	00579E80	131	GammaHunter_Init	C	57D780 57E0C0 5AF010
 game	0057A090	21	dispatch_nine_primary_one_states_after_contact_motion_update_candidate	C	604750
-game	0057A0F0	95	primary_one_state0_alternate_descriptor_on_animation_cycle_candidate	left	57DE60 55C4E0 55C030 57D240 604000 57D340
-game	0057A270	129	primary_one_state1_target_motion_with_countdown_and_bounded_turn_candidate	left	57DE60 55C4E0 60E190 57D240 604000 57D340 6034E0 57EB60 57D650 55C030
+game	0057A0F0	95	GammaHunter_IdleCycle	C	57DE60 55C4E0 55C030 57D240 604000 57D340
+game	0057A270	129	GammaHunter_WalkRoute	C	57DE60 55C4E0 60E190 57D240 604000 57D340 6034E0 57EB60 57D650 55C030
 game	0057A480	90	primary_one_state2_signed_fixed_yaw_step_with_timeout_candidate	C	57DE60 55C4E0 57D240 604000 57D340 55C030
 game	0057A5F0	43	primary_one_state3_select_idle	C	57DE60 55C4E0 55C030 57D340
-game	0057A6A0	134	primary_one_state4_target_approach_with_distance_and_timer_exit_candidate	left	57DE60 55C4E0 60E2D0 57D340 6034E0 57EB60 55C030
+game	0057A6A0	134	GammaHunter_ChaseTarget	C	57DE60 55C4E0 60E2D0 57D340 6034E0 57EB60 55C030
 game	0057A8C0	83	tick_family_side_step_turn	C	57DE60 55C4E0 57D650 6034E0 55C030
 game	0057AA10	230	func_0057AA10	left	57DE60 55C030 55C4E0 5E5B40 57D340
 game	0057ADB0	156	func_0057ADB0	left	57DE60 55C4E0 55C030
@@ -694,7 +694,7 @@ game	0057BF50	40	primary_two_state7_descriptor10_contact	C	57DE60 5A9960 55C030 
 game	0057BFF0	18	dispatch_primary_three_and_state0_paired_response_descriptor_candidate	C	
 game	0057C040	44	func_0057C040	C	57DE60 55C030 57D340
 game	0057C0F0	56	tick_four_way_response	C	57DE60 55C030 57D340
-game	0057C1D0	110	primary_three_state2_route_finished_response_by_health_and_variants_candidate	left	57DE60 55C030 57D650 57E760
+game	0057C1D0	110	GammaHunter_FinishFall	C	57DE60 55C030 57D650 57E760
 game	0057C390	290	primary_three_state3_ballistic_response_away_from_bound_entity_candidate	left	579590 57DE60 55C4E0 55C030 57D650 57E760
 game	0057C820	8	dispatch_primary_four_and_state0_descriptor2c_countdown_candidate	C	
 game	0057C840	103	func_0057C840	C	57DE60 55C4E0 6050D0 577BC0 57D650 55C030 57E760
@@ -718,7 +718,7 @@ game	0057E0C0	72	select_actor_resume_motion	C	578150 55C4E0
 game	0057E1E0	126	query_actor_ground_and_upper_surface_then_select_collision_profile_candidate	left	5E5B40
 game	0057E3E0	224	select_actor_surface_variant_transition_from_target_geometry_candidate	left	57D650 549860
 game	0057E760	255	func_0057E760	left	5E5B40
-game	0057EB60	123	redirect_target_motion_when_surface_variant_changes_ahead_candidate	left	5E5B40 57D650
+game	0057EB60	123	GammaHunter_CheckWaterEdge	C	5E5B40 57D650
 game	0057ED50	48	prepare_short_saved_transform_reentry_delta_candidate	C	
 game	0057EE10	7	enter_actor_family_saved_transform_interpolation_state	C	
 game	0057EE30	90	request_related_actor_animation_crossing_sounds_for_six_motion_ids_candidate	C	578DB0 578E40
@@ -1279,13 +1279,13 @@ game	005B05F0	84	variant_e_motion1_boundary	C	5B4600 55C4E0 5B3F70 55C030 5B3E00
 game	005B0740	84	variant_e_motion2_boundary	C	5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033A0
 game	005B0890	85	variant_e_motion3_boundary	C	5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033A0
 game	005B09F0	85	variant_e_motion4_boundary	C	5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033A0
-game	005B0B50	99	variant_e_random_motion5_or1b_contact_wait_candidate	left	5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033A0
+game	005B0B50	99	Crow_IdlePeckOrLook	C	5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033A0
 game	005B0CE0	95	variant_e_motion6	C	603480 5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033A0
 game	005B0E60	40	variant_e_motion7_frame20_pause	C	5B4600 55C4E0 55C030 5B4140
 game	005B0F00	347	func_005B0F00	left	55C030 604000 5B4600 55C4E0 5B47F0 5B4A70 6034E0 5AD5B0 5B4030
-game	005B1470	100	func_005B1470	left	5B47E0 55C030 5E5B40 5B4600 55C4B0 5B4140
+game	005B1470	100	Crow_DescendAndLand	C	5B47E0 55C030 5E5B40 5B4600 55C4B0 5B4140
 game	005B1600	95	func_005B1600	C	5B47F0 55C030
-game	005B1780	94	func_005B1780	left	5B4600 55C4E0 55C030 5B4140
+game	005B1780	94	Crow_DropAndTakeOff	C	5B4600 55C4E0 55C030 5B4140
 game	005B1900	345	func_005B1900	left	5B4600 55C4E0 6022A0 602480 5B47F0 5B4A70 6034E0 55C030 5AD5B0 604000 5B4140
 game	005B1E70	97	func_005B1E70	C	5B4600 55C4E0 55C030
 game	005B2000	8	func_005B2000	C	
@@ -1297,7 +1297,7 @@ game	005B2EF0	39	resolve_variant_e_contact_actor	C
 game	005B2F90	18	dispatch_variant_e_reaction_state_and_embedded_motion10_candidate	C	
 game	005B2FE0	41	func_005B2FE0	C	5B4600 55C030 55C4E0 5B4140
 game	005B3090	80	tick_motion_chain	C	5B4600 55C030 55C4E0 5B4140
-game	005B31D0	100	func_005B31D0	left	5B4600 55C030 55C4E0 5B4140
+game	005B31D0	100	Crow_RecoilAndFlyOff	C	5B4600 55C030 55C4E0 5B4140
 game	005B3360	160	func_005B3360	left	5B4600 55C4E0 55C030 5B47E0 5B4140
 game	005B35E0	72	tick_variant_e_stand_sequence	C	5B4600 55C030 5B4140
 game	005B3700	159	func_005B3700	left	5B4600 55C4E0 55C030 5B47E0 54D4F0 5B4140
@@ -1305,7 +1305,7 @@ game	005B3980	15	func_005B3980	C
 game	005B39C0	40	func_005B39C0	C	5B4600 55C4E0 55C030
 game	005B3A60	8	func_005B3A60	C	
 game	005B3A80	57	func_005B3A80	C	5B4600 55C4E0 55C030
-game	005B3B70	140	func_005B3B70	left	5B4600 55C030 5403E0 55C4E0 6022A0 602250 576690 5B4140
+game	005B3B70	140	Crow_WaitReleaseTakeOff	C	5B4600 55C030 5403E0 55C4E0 6022A0 602250 576690 5B4140
 game	005B3DA0	21	hide_variant_e_actor	C	
 game	005B3E00	89	rotate_variant_e_followup_state_using_category_cycle_candidate	C	5B41C0
 game	005B3F70	45	choose_variant_e_state7_or_rotate_followup_candidate	C	5B3E00 5B41C0
@@ -1335,7 +1335,7 @@ game	005B5380	37	func_005B5380	C	5B8390 55C4E0 5B7B70 55C030
 game	005B5420	64	tick_variant_f_turn	C	5B8390 55C4E0 5B7B70 6034E0 55C030
 game	005B5520	65	tick_variant_f_turn_2	C	5B8390 55C4E0 5B7B70 6034E0 55C030
 game	005B5630	64	tick_variant_f_turn_3	C	5B8390 55C4E0 5B7D60 6034E0 55C030
-game	005B5730	135	variant_f_seek_nearest_special_resource_then_enter_use_candidate	left	5B8390 55C4E0 585620 5B7D60 6034E0 55C030 5B7B70
+game	005B5730	135	TentacleTip_SeekItem	C	5B8390 55C4E0 585620 5B7D60 6034E0 55C030 5B7B70
 game	005B5950	91	variant_f_wait_resource_selection_change_and_emit_frame14_event_candidate	C	5B8390 55C4E0 585620 55C030 5B7B70 5B7D60
 game	005B5AC0	106	variant_f_twenty_update_saved_transform_interpolation_candidate	C	5B8390 55C4E0 55C030
 game	005B5C70	27	dispatch_variant_f_primary_two	C	578820
@@ -1372,7 +1372,7 @@ game	005B84A0	83	select_nearest_same_room_flagged_actor_priority_target_candidat
 game	005B85F0	41	initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0	C	
 game	005B86A0	166	select_variant_f_unoccupied_related_node_attachment_candidate	left	579C60
 game	005B8940	172	func_005B8940	left	579590
-game	005B8BF0	105	adjust_variant_f_surface81_height_in_scenario1c_rooms1d21_candidate	left	5E5B40
+game	005B8BF0	105	TentacleTip_CheckPoolFloor	C	5E5B40
 game	005B8DA0	49	hide_variant_f_actor_on_scenario1c_room21_phase6_candidate	C	576690 5B7D60
 game	005B8E70	23	enter_variant_f_resource_seek	C	585620 5B7D60
 game	005B8ED0	48	prepare_variant_f_saved_transform_interpolation_if_near_candidate	C	
@@ -2450,21 +2450,21 @@ game	00624070	287	initialize_actor_655560_variant_resources_bounds_support_and_e
 game	006244F0	44	dispatch_actor_655d40_substates	C	604750 604000 62BE40
 game	006245A0	66	tick_motion_variant_loop	C	62BAA0 55C4E0 55C030 628880 604000 6289C0 62BDC0
 game	006246B0	50	run_actor_motion7	C	62BAA0 55C4E0 55C030 628880 604000 6289C0 62BDC0
-game	00624780	115	run_heading_selected_route_motion8_with_timer_target_and_obstacle_steering	left	62BAA0 55C4E0 60E190 628880 604000 6289C0 6034E0 6290E0 62A8A0 55C030 62BDC0
+game	00624780	115	Scissortail_WalkRoute	C	62BAA0 55C4E0 60E190 628880 604000 6289C0 6034E0 6290E0 62A8A0 55C030 62BDC0
 game	00624950	75	tick_timed_turn	C	62BAA0 55C4E0 628880 604000 6289C0 55C030 62BDC0
 game	00624A80	74	tick_motion_hold_reselect	C	62BAA0 55C4E0 6289C0 55C030 62BDC0
 game	00624BB0	94	tick_variant_motion_hold	C	62BAA0 55C4E0 6289C0 55C030
 game	00624D30	109	chase_target_using_motion8_route_goal	C	62BAA0 55C4E0 60E2D0 6289C0 6034E0 62A8A0 55C030 62BDC0
 game	00624EF0	109	chase_target_using_motion9_route_goal	C	62BAA0 55C4E0 60E2D0 6289C0 6034E0 62A8A0 55C030 62BDC0
 game	006250B0	71	tick_motion_turn_10	C	62BAA0 55C4E0 6290E0 6034E0 55C030 62BDC0
-game	006251D0	104	func_006251D0	left	62BAA0 55C030 55C4E0 6290E0 6034E0
+game	006251D0	104	Scissortail_TurnAway	C	62BAA0 55C030 55C4E0 6290E0 6034E0
 game	00625370	62	retreat_with_motion8_opposite_target	C	62BAA0 55C4E0 6289C0 6034E0 62A8A0 55C030
 game	00625470	62	retreat_with_motion9_opposite_target	C	62BAA0 55C4E0 6289C0 6034E0 62A8A0 55C030
 game	00625570	74	tick_motion_2f	C	62BAA0 6050D0 55C030 6290E0
 game	006256A0	57	tick_motion_2e	C	62BAA0 55C030 628880
 game	00625790	174	run_alignment_transition_motion_then_restore_secondary_and_toggle_alignment_mode_when_selected	left	62BAA0 55C030 62BD10 577E00 62B880
 game	00625A50	93	initialize_surface_alignment_from_cardinal_probe_then_run_timed_motion8_and_reselect_target	C	62ABA0 577E00 62BAA0 55C4E0 604000 6289C0 628880 55C030
-game	00625BD0	114	approach_selected_scene_endpoint_with_wrapped_index_turning_and_motion8	left	62BAA0 55C4E0 62C0E0 6034E0 6289C0 55C030
+game	00625BD0	114	Scissortail_GoToProbePoint	C	62BAA0 55C4E0 62C0E0 6034E0 6289C0 55C030
 game	00625DA0	104	interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple	C	62BAA0 55C4E0 55C030
 game	00625F40	17	dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback	C	
 game	00625F90	46	play_target_motion_then_respond	C	62BAA0 5A9960 55C030 6289C0
@@ -2489,7 +2489,7 @@ game	00627B10	110	func_00627B10	C	62BAA0 55C4E0 62B950 62B180 6050D0 55C030 5766
 game	00627CD0	64	tick_motion_2a	C	62B950 6050D0 62BAA0 576690 55C030 6290E0
 game	00627DD0	87	tick_motion_2b	C	62BAA0 55C4E0 62B950 6050D0 55C030 576690 604000 6289C0 628880
 game	00627F30	75	tick_motion_2d	C	62B950 6050D0 62BAA0 576690 55C030 604000 6289C0 628880
-game	00628060	121	wait_for_owned_target_then_descend_to_floor_and_play_motion15	left	62B950 6050D0 62BAA0 55C4E0 62B9F0 576690 55C030 604000 6289C0 628880
+game	00628060	121	Scissortail_DropInOnTarget	C	62B950 6050D0 62BAA0 55C4E0 62B9F0 576690 55C030 604000 6289C0 628880
 game	00628250	79	tick_motion_08	C	62B950 6050D0 62BAA0 55C4E0 576690 604000 6289C0 628880 55C030
 game	00628390	114	relocate_actor_to_room_slot	C	577BC0 602EA0 6290E0 576690
 game	00628560	131	func_00628560	left	62BAA0 6050D0 55C030 6289C0 576690
@@ -3873,8 +3873,8 @@ game	00692F10	2	func_00692F10	C
 game	00692F20	31	gate_actor_6c_command_adapter	C	5F4080 692FA0 5F41F0 5F4B30 652B50
 game	00692FA0	39	admit_actor_6c_command_sequence	C	693040
 game	00693040	76	initialize_actor_6c_command_phase	C	
-game	00693170	188	update_actor_6c_state_collision_alignment_and_motion_candidate	left	579A40 60EB00 697C90 6979D0 576690 698160 6031B0 577870 6985C0 698800 698350
-game	00693460	285	initialize_actor_6c_shape_motion_alignment_and_record_restoration_candidate	left	5E5AF0 5E5B40 698060 699120 577E00 55C4E0 6979D0
+game	00693170	188	GiantBee_Update	C	579A40 60EB00 697C90 6979D0 576690 698160 6031B0 577870 6985C0 698800 698350
+game	00693460	285	GiantBee_Init	C	5E5AF0 5E5B40 698060 699120 577E00 55C4E0 6979D0
 game	006938E0	21	evaluate_actor_6c_primary_one_policy	C	604750
 game	00693940	79	wait_actor_6c_motion_zero_cycles	C	698060 55C4E0 55C030 6973F0 604000 6033A0 697530
 game	00693A80	54	walk_actor_6c_until_timer_route_policy	C	698060 55C4E0 6973F0 604000 697530 698E70 55C030

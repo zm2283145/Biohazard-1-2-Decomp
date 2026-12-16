@@ -201,6 +201,15 @@ Drafts that do not match the game yet: `initialize_actor_6c_action_timers_and_sa
 |---|---|
 | `GiantBee_TurnOnSurface` | Action 1, step 7 |
 
+### [update_f1.c](update_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `GiantBee_Update` | Runs one frame of the giant bee: updates target tracking, answers pending hits, dispatches the current action, clamps wall and ceiling height limits, commits ... |
+| `GiantBee_Init` | Places the giant bee in the room: sets its collision sphere, floor and ceiling bounds, posture alignment on walls or ceilings, or dead/hidden state from its ... |
+
 ### [wall.c](wall.c)
 
 | Function | What it does |
