@@ -51,12 +51,12 @@ void expire_resource_visual_task_when_timer_or_owner_action_gate_fails_candidate
 void emit_model_node_audio_selected_by_kind_and_surface_table_candidate(DrawObjFull *o, s32 a);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, u8 a, s32 b);
 void Shot_Fire(DrawObjFull *o, Mat44 *m, f32 *pos, u8 item);
-void select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate(DrawObjFull *o, s32 a);
+void Weapon_SelectMotionSet(DrawObjFull *o, s32 which);
 void dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate(s32 a, Mat44 *m, f32 *pos, s32 b);
 void create_random_surface_mark(DrawObjFull *o);
 void Player_PutAwayHandItem(DrawObjFull *o);
 void allocate_room_gated_owner_effect_type10_variant_candidate(DrawObjFull *o, s32 b);
-void spawn_actor_surface_height_effects_by_mode_candidate(DrawObjFull *o, s32 b);
+void Eff_SpawnWaterSplash(DrawObjFull *o, s32 which);
 void create_room24_effect22(f32 *pos);
 void construct_type7_local_flight_effect_from_mapped_style_and_matrix_y_axis_bearing(DrawObjFull *o, void *mtx, s32 n);
 void *create_child_render_work_and_optional_parent_matrix_candidate(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
@@ -198,7 +198,7 @@ void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed) 
             }
             break;
         case 3:
-            spawn_actor_surface_height_effects_by_mode_candidate(o, (u16)b);
+            Eff_SpawnWaterSplash(o, (u16)b);
             break;
         case 2:
             create_room24_effect22(o->unk38);
@@ -225,7 +225,7 @@ void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed) 
 }
 #endif
 
-/* Motion event: select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate with 1-3 for what 2-4; what 5 runs it with 0 once, for flag 0x100000. */
+/* Motion event: Weapon_SelectMotionSet with 1-3 for what 2-4; what 5 runs it with 0 once, for flag 0x100000. */
 void dispatch_actor_6b4420_control_on_frame_crossing_candidate(s32 frame, DrawObjFull *o, s32 what, f32 speed) {
     if (animation_event_crosses_frame_candidate_00543460(o, 1, frame, speed)) {
         switch ((u16)what) {
@@ -234,18 +234,18 @@ void dispatch_actor_6b4420_control_on_frame_crossing_candidate(s32 frame, DrawOb
             break;
         case 5:
             if (o->unkBA4 & 0x100000) {
-                select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate(o, 0);
+                Weapon_SelectMotionSet(o, 0);
                 o->unkBA4 &= ~0x100000;
             }
             break;
         case 2:
-            select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate(o, 1);
+            Weapon_SelectMotionSet(o, 1);
             break;
         case 3:
-            select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate(o, 2);
+            Weapon_SelectMotionSet(o, 2);
             break;
         case 4:
-            select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate(o, 3);
+            Weapon_SelectMotionSet(o, 3);
             break;
         }
     }

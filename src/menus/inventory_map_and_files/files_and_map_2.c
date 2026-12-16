@@ -9,6 +9,7 @@
 #include "options.h"
 #include "game.h"
 #include "item.h"
+#include "item_msg_bg.h"
 
 extern s32 D_00720AA0[];
 extern s32 D_00720AB8[];
@@ -553,5 +554,75 @@ void remove_first_position_record_id(s32 id) {
     }
     for (src = dst + 1; i < 63; i++, src++, dst++) {
         *dst = *src;
+    }
+}
+
+/* Scrolls and draws the item-message or file-screen background packet, submits it to VIF1, and flips its buffer. */
+void ItemMsg_StepBackground(s32 onlySpark) {
+    ItemMsgBgDraw *bg = (ItemMsgBgDraw *)D_0023BFD4;
+    s32 i;
+    u8 (*spr)[36];
+    u64 *uv;
+    s32 v0;
+    s32 v1;
+    u32 *p;
+
+    if (bg != NULL) {
+        if (D_003065D5[0] != 1) {
+            D_00720AA0[0] = 0;
+        } else {
+            if (D_00720AA0[0] != 0) {
+                if (onlySpark == 1) {
+                    return;
+                }
+            }
+            if (onlySpark == 1) {
+                func_006AAE20();
+            } else {
+                bg->scroll -= 2;
+                if (bg->scroll < 0) {
+                    bg->scroll += 0x800;
+                }
+                for (i = 0, spr = D_006FF860; i < 4; i++, spr++) {
+                    func_006A9E20((FileBgSprite *)spr);
+                }
+                uv = bg->uv[bg->side];
+                if (uv != NULL) {
+                    v0 = bg->scroll;
+                    v1 = v0 + 0x1800;
+                    if (D_00281DB4[0] == 0) {
+                        v0 >>= 1;
+                        v1 >>= 1;
+                    }
+                    uv[0] = (s64)v0 << 16;
+                    uv[2] = ((s64)v1 << 16) | 0x1800;
+                }
+                if (D_00720BE4[0] == 1) {
+                    switch (D_00723F9E[0]) {
+                    case 0:
+                        func_006AA210(onlySpark);
+                        func_006AAE20();
+                        break;
+                    case 1:
+                    case 2:
+                        break;
+                    }
+                    func_006AA100();
+                    advance_item_message_background_uv((ItemMsgBg *)bg);
+                }
+            }
+            if (bg->count != 0) {
+                func_006A9E20((FileBgSprite *)D_006FFB40);
+                p = bg->cur;
+                p[0] = 0xF0000000;
+                p[1] = 0;
+                p[2] = 0;
+                p[3] = 0;
+                flPS2DmaAddQueue(bg->tag[bg->side] & 0x0FFFFFFF, (DmaQueue *)flPs2VIF1Control);
+            }
+        }
+        bg->side ^= 1;
+        bg->cur = bg->buf[bg->side];
+        bg->count = 0;
     }
 }

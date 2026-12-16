@@ -32,7 +32,7 @@ void func_006B72D0(s32 a, u8 b);
 void draw_options_screen(void);
 void draw_four_sixteen_pixel_ui_border_rectangles_candidate(void);
 void emit_full_viewport_color_packet(s32 a, s32 b);
-void tick_item_message_background_and_enqueue_selected_packet_candidate(u8 *w);
+void ItemMsg_StepBackground(s32 onlySpark);
 void Loading_Request(void);
 
 /* Draws the interface's sprites and solid rectangles from a table and sets the render mode for what follows. */
@@ -70,7 +70,7 @@ static void func_006B9390(void) {
     flSetRenderState(0x5F, 5);
     flSetRenderState(0x60, 0);
     flSetRenderState(0x6C, 0);
-    tick_item_message_background_and_enqueue_selected_packet_candidate(D_0023BFBC);
+    ItemMsg_StepBackground((s32)D_0023BFBC);
     flSetRenderState(0x6C, 1);
     Loading_Request();
     flSetRenderState(0x5F, 5);

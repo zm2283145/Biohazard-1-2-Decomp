@@ -240,7 +240,8 @@ copy_packed_three_span_scene_parameter = 0x00563C90; // type:func guess
 interpolate_one_eighteen_work_parameters = 0x00563D20; // type:func guess
 sample_scene_track_group_into_piece_scale_translation_and_angle_channels = 0x005641B0; // type:func
 resolve_global_scene_track_header_and_relative_group_pointer = 0x00564530; // type:func
-sample_piece_type_eleven_channels_as_one_minus_value_over_sixteen = 0x00564560; // type:func
+// src: BEHAVIOUR Eff_SamplePieceChannels (samples type-11 channels of a piece as 1 - key / 16 into its scale array)
+Eff_SamplePieceChannels = 0x00564560; // type:func
 sample_and_scale_piece_type_eleven_channels_by_supplied_float = 0x00564680; // type:func
 sample_texture_offsets = 0x005647B0; // type:func guess
 Key_Interpolate = 0x005648E0; // type:func
@@ -703,7 +704,8 @@ select_variant_f_unoccupied_related_node_attachment_candidate = 0x005BCF40; // t
 func_005B8940 = 0x005BD210; // type:func
 advance_room_gated_effect_channels_and_countdown_by_two_candidate = 0x005BD910; // type:func
 save_actor_height_in_four_slot_bookmark_candidate = 0x005BD9E0; // type:func
-spawn_actor_surface_height_effects_by_mode_candidate = 0x005BDA10; // type:func
+// src: BEHAVIOUR Eff_SpawnWaterSplash (spawns scaled water-entry or wading surface effects at the actor's water height)
+Eff_SpawnWaterSplash = 0x005BDA10; // type:func
 spawn_surface81_effect_at_query_height_with_optional_scale_candidate = 0x005BDC00; // type:func
 spawn_node_surface_effect = 0x005BDCB0; // type:func guess
 allocate_actor_owned_surface_effect_from_mode_table_candidate = 0x005BDE10; // type:func
@@ -1197,7 +1199,8 @@ initialize_render_work_child_matrix_records_candidate = 0x00627020; // type:func
 create_child_render_work_with_default_callback_tail_adapter_candidate = 0x00627170; // type:func
 create_child_render_work_and_optional_parent_matrix_candidate = 0x00627180; // type:func
 sample_child_transform_into_matrix_work_candidate = 0x006272B0; // type:func
-sample_child_transform_with_flags_and_actor_offsets_candidate = 0x00627430; // type:func
+// src: BEHAVIOUR Eff_SampleChildTrack (samples a child part's tracks and applies the effect's offset, angle, scale, and camera flags)
+Eff_SampleChildTrack = 0x00627430; // type:func
 compose_child_matrix_from_parent_camera_flags_and_pose_candidate = 0x00627750; // type:func
 adjust_child_position_relative_to_camera_candidate = 0x006278A0; // type:func
 release_render_work_child_matrix_records_candidate = 0x00627920; // type:func
@@ -1210,7 +1213,8 @@ sample_parent_bound_effect_then_hold_fade_and_emit_type1e_parent_particles = 0x0
 update_effect_with_random_yaw = 0x00628720; // type:func guess
 count_down_effect_callback_delay = 0x00628E10; // type:func guess
 request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present = 0x006296B0; // type:func
-func_00623A10 = 0x00629700; // type:func
+// src: BEHAVIOUR Eff_StepFacingParts (samples an effect's child parts and turns each part's yaw by the camera-to-effect angle)
+Eff_StepFacingParts = 0x00629700; // type:func
 tick_motion_hold_reselect = 0x0062A800; // type:func guess
 tick_motion_turn_10 = 0x0062AE30; // type:func guess
 run_alignment_transition_motion_then_restore_secondary_and_toggle_alignment_mode_when_selected = 0x0062B330; // type:func
@@ -1779,7 +1783,8 @@ clear_thirty_two_cutscene_light_start_end_record_pairs = 0x0068F1A0; // type:fun
 bind_cutscene_light_key_record_and_initialize_normalized_color_core_candidate = 0x0068F1D0; // type:func
 sample_position_sector = 0x0068FBB0; // type:func guess
 publish_global_light_parameter_blocks = 0x0068FBF0; // type:func guess
-select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate = 0x0068FF20; // type:func
+// src: BEHAVIOUR Weapon_SelectMotionSet (selects the held weapon's motion channel table from the player's bank and resets its frame)
+Weapon_SelectMotionSet = 0x0068FF20; // type:func
 evaluate_float_time_pairs_linear_and_mark_end_candidate = 0x00690520; // type:func
 func_00682800 = 0x00690670; // type:func
 tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate = 0x00690680; // type:func
@@ -1992,7 +1997,8 @@ copy_up_to_sixteen_map_view_identifier = 0x006B8270; // type:func guess
 read_selected_map_view_float_scale = 0x006B82C0; // type:func guess
 write_item_message_background_uv_scroll = 0x006B8300; // type:func guess
 advance_item_message_background_uv = 0x006B8360; // type:func guess
-tick_item_message_background_and_enqueue_selected_packet_candidate = 0x006B8390; // type:func
+// src: BEHAVIOUR ItemMsg_StepBackground (scrolls and draws the item-message or file-screen background packet and flips its buffer)
+ItemMsg_StepBackground = 0x006B8390; // type:func
 enqueue_item_icon_map_packets = 0x006B8590; // type:func guess
 enqueue_file_icon_packet = 0x006B8690; // type:func guess
 append_item_icon_texture_upload_and_textured_sprite_packet_candidate = 0x006B88A0; // type:func
@@ -3367,6 +3373,7 @@ D_00389696 = 0x0038AE16;
 D_0048AEA9 = 0x00490109;
 D_0048C026 = 0x00491366;
 D_00239DC8 = 0x00249248;
+D_00239D30 = 0x0024928C;
 D_0023BF44 = 0x0024B1A0;
 D_003B2290 = 0x003B6500;
 D_003937A0 = 0x00394E90;

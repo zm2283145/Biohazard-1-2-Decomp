@@ -46,7 +46,7 @@ s16 Char_GetTurnSpeed(DrawObjFull *o);
 
 void save_actor_height_in_four_slot_bookmark_candidate(DrawObjFull *o);
 void request_actor_surface_sound(DrawObjFull *o, s32 a);
-void spawn_actor_surface_height_effects_by_mode_candidate(DrawObjFull *o, s32 a);
+void Eff_SpawnWaterSplash(DrawObjFull *o, s32 which);
 
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, s32 layer, f32 frame, f32 speed);
 void select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(DrawObjFull *o, u8 model);
@@ -1164,7 +1164,7 @@ void actor_action_one_state58_vertical(DrawObjFull *o) {
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, 0x1019, 0.0f, 20.0f);
         activate_actor_animation_track_banks(o);
-        spawn_actor_surface_height_effects_by_mode_candidate(o, 1);
+        Eff_SpawnWaterSplash(o, 1);
         break;
     case 5:
         if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {

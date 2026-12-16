@@ -7,6 +7,7 @@
 #include "game.h"
 #include "object.h"
 #include "effect.h"
+#include "effect_parts.h"
 #include "gamedecl.h"
 #include "vu0.h"
 
@@ -21,7 +22,6 @@ extern u8 D_00343330[];         /* (SUBMAIN.BIN) draws one effect */
 void func_006201F0(u8 list);
 void add_matrix_translation_xyz(Mat44 *m, f32 x, f32 y, f32 z);
 void enqueue_callback_work_by_explicit_order(void *fn, void *a, void *b);
-void enqueue_enabled_render_work_subparts_candidate(Obj250L *o);
 s32 func_00346F60(Vec3 *pos);
 void func_00345D00(Obj250L *o);
 
@@ -126,7 +126,7 @@ void enqueue_render_work_bank_zero(void) {
         }
         if (o->flags & 0x8000) {
             if (o->flags & 0x2000) {
-                enqueue_enabled_render_work_subparts_candidate(o);
+                Eff_QueueParts(o);
             } else {
                 if (o->mtx != NULL) {
                     flmatCopy(&m, o->mtx);

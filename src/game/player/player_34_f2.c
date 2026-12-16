@@ -38,7 +38,7 @@ void Char_StartColorFade(ActorF2 *a, s32 a1, s32 b);
 void set_actor_flag_10000_and_local_status_byte_on_authority_candidate(ActorF2 *a);
 void execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(ActorF2 *a);
 void save_actor_height_in_four_slot_bookmark_candidate(ActorF2 *a);
-void spawn_actor_surface_height_effects_by_mode_candidate(ActorF2 *a, s32 mode);
+void Eff_SpawnWaterSplash(DrawObjFull *o, s32 which);
 void Char_StartMotionRef(ActorF2 *a, f32 start, f32 blend, void *ref);
 
 /* The door spot and heading a player keeps at 0xC44 while walking there (ActorF2 has other members here). */
@@ -714,7 +714,7 @@ void func_0064C4F0(ActorF2 *a) {
         or_primary_animation_track_flags_82(a);
         Char_StartMotion(a, 0x1019, 0.0f, 20.0f);
         activate_actor_animation_track_banks(a);
-        spawn_actor_surface_height_effects_by_mode_candidate(a, 1);
+        Eff_SpawnWaterSplash((DrawObjFull *)a, 1);
         break;
     case 5:
         if ((s8)tick_actor_animation_tracks_candidate(a, a->unkBC0) == 1) {

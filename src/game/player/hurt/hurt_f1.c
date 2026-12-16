@@ -23,7 +23,7 @@ void request_random_actor_sound_variant(DrawObjFull *o);
 void save_actor_height_in_four_slot_bookmark_candidate(DrawObjFull *o);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
 void request_actor_surface_sound(DrawObjFull *o, s32 a);
-void spawn_actor_surface_height_effects_by_mode_candidate(DrawObjFull *o, s32 a);
+void Eff_SpawnWaterSplash(DrawObjFull *o, s32 which);
 void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
 
 /* The model's root part, whose offset the sinking sequence moves. */
@@ -128,7 +128,7 @@ void tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_cand
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, 0x1019, 0.0f, 20.0f);
         activate_actor_animation_track_banks(o);
-        spawn_actor_surface_height_effects_by_mode_candidate(o, 1);
+        Eff_SpawnWaterSplash(o, 1);
         return;
     case 0xE:
         if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {

@@ -31,6 +31,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `publish_base_lighting_block` | Restores the renderer's first light (mode 2's, moved by unk304) |
 | `route_global_light_publication` | Publishes the global light settings, or picks the best of sixty-four auxiliary lights when the caller does not own the lights |
 | `allocate_lighting_auxiliary_record` | A new entry from func_00680880 with src's 0x34 bytes (when given) copied in at 4 and b at 1 |
+| `Weapon_SelectMotionSet` | Selects the held weapon's motion channel table from the player's bank and resets its frame and flags |
 
 Drafts that do not match the game yet: `func_0067ED70`, `select_top_two_eligible_lights`.
 

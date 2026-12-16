@@ -425,7 +425,7 @@ game	00563C90	35	copy_packed_three_span_scene_parameter	left
 game	00563D20	291	interpolate_one_eighteen_work_parameters	C	5648E0
 game	005641B0	223	sample_scene_track_group_into_piece_scale_translation_and_angle_channels	left	5648E0
 game	00564530	11	resolve_global_scene_track_header_and_relative_group_pointer	C	
-game	00564560	71	sample_piece_type_eleven_channels_as_one_minus_value_over_sixteen	left	5648E0
+game	00564560	71	Eff_SamplePieceChannels	C	5648E0
 game	00564680	74	sample_and_scale_piece_type_eleven_channels_by_supplied_float	left	5648E0
 game	005647B0	75	sample_texture_offsets	C	5648E0
 game	005648E0	50	Key_Interpolate	C	
@@ -1323,7 +1323,7 @@ game	005BD7D0	79	func_005BD7D0	left	627980 5BD910
 game	005BD910	40	advance_room_gated_effect_channels_and_countdown_by_two_candidate	C	627430
 game	005BD9B0	11	func_005BD9B0	C	627920 626970
 game	005BD9E0	12	save_actor_height_in_four_slot_bookmark_candidate	C	
-game	005BDA10	121	spawn_actor_surface_height_effects_by_mode_candidate	left	5BDED0 5BDE10
+game	005BDA10	121	Eff_SpawnWaterSplash	C	5BDED0 5BDE10
 game	005BDC00	43	spawn_surface81_effect_at_query_height_with_optional_scale_candidate	C	5F2B60 5BDE10
 game	005BDCB0	85	spawn_node_surface_effect	C	5F2B60 5BDE10
 game	005BDE10	46	allocate_actor_owned_surface_effect_from_mode_table_candidate	C	627180 5BE8A0
@@ -2446,7 +2446,7 @@ game	00627020	82	initialize_render_work_child_matrix_records_candidate	C	626A50
 game	00627170	3	create_child_render_work_with_default_callback_tail_adapter_candidate	C	627180
 game	00627180	75	create_child_render_work_and_optional_parent_matrix_candidate	C	626F40 6279E0 564530 627020 626970
 game	006272B0	96	sample_child_transform_into_matrix_work_candidate	left	5641B0 564560
-game	00627430	200	sample_child_transform_with_flags_and_actor_offsets_candidate	left	5641B0 564680 564560 6278A0
+game	00627430	200	Eff_SampleChildTrack	left	5641B0 564680 564560 6278A0
 game	00627750	83	compose_child_matrix_from_parent_camera_flags_and_pose_candidate	C	
 game	006278A0	30	adjust_child_position_relative_to_camera_candidate	C	
 game	00627920	24	release_render_work_child_matrix_records_candidate	C	626AB0
@@ -2471,7 +2471,7 @@ game	00628E10	17	count_down_effect_callback_delay	C	628720
 game	00628E60	83	tick_owner_floor_effect	C	633B30 627180 627920 626970
 game	00628FB0	446	func_00628FB0	left	68E100 68DE70 627430 627920 626970 628A00
 game	006296B0	18	request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present	C	
-game	00629700	130	func_00623A10	left	627920 626970 6272B0
+game	00629700	130	Eff_StepFacingParts	C	627920 626970 6272B0
 game	00629910	90	update_pose_following_effect	C	627920 626970 627430
 game	00629A80	208	func_00629A80	left	57E4C0 630D70 615980 62E6E0 62E560 57B350 62EA90 62FFD0 630260 611280 57C370 62EDA0 62F100 62ECA0
 game	00629DC0	298	func_00629DC0	left	62FD50 57C820 5F2B60 62E560 630BD0
@@ -3735,7 +3735,7 @@ game	0068FBB0	14	sample_position_sector	C	5F2BA0 68EB50
 game	0068FBF0	46	publish_global_light_parameter_blocks	C	68EFA0
 game	0068FCB0	49	func_0068FCB0	C	545910
 game	0068FD80	104	func_0068FD80	left	
-game	0068FF20	103	select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate	left	
+game	0068FF20	103	Weapon_SelectMotionSet	C	
 game	006900C0	279	func_006900C0	left	567520 690520
 game	00690520	42	evaluate_float_time_pairs_linear_and_mark_end_candidate	C	
 game	006905D0	39	func_00682750	C	
@@ -4199,7 +4199,7 @@ game	006B8270	19	copy_up_to_sixteen_map_view_identifier	C
 game	006B82C0	13	read_selected_map_view_float_scale	C	
 game	006B8300	24	write_item_message_background_uv_scroll	C	
 game	006B8360	11	advance_item_message_background_uv	C	
-game	006B8390	127	tick_item_message_background_and_enqueue_selected_packet_candidate	left	6BA710 6B9720 6B9B10 6B9A00 6B8360
+game	006B8390	127	ItemMsg_StepBackground	C	6BA710 6B9720 6B9B10 6B9A00 6B8360
 game	006B8590	62	enqueue_item_icon_map_packets	C	
 game	006B8690	57	enqueue_file_icon_packet	C	
 game	006B8780	34	func_006B8780	C	

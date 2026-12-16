@@ -336,7 +336,8 @@ void create_text_message_unless_suppressed(s32 a, s32 b, s32 c, s32 d, s32 e, ch
 void request_mode2_spk_text_with_explicit_lifetime_priority_and_zero_delay(s32 text, s32 life, s32 prio);
 extern u8 D_006D7E00[];
 void *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id, s32 variant, s32 flags);
-void func_00623A10(void);
+typedef struct Obj250L Obj250L;
+void Eff_StepFacingParts(Obj250L *e);
 void *create_child_render_work_and_optional_parent_matrix_candidate(void *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void rewrite_code_line(CodeEntryTask *task);
@@ -1526,7 +1527,7 @@ void spawn_effect54_with_local_vector(void *m, f32 *ofs) {
     if (ofs != NULL) {
         *(Vec3 *)v = *(Vec3 *)ofs;
     }
-    create_child_render_work_and_optional_parent_matrix_candidate(m, v, 0, 0x54, 0, 0x1A193, func_00623A10);
+    create_child_render_work_and_optional_parent_matrix_candidate(m, v, 0, 0x54, 0, 0x1A193, Eff_StepFacingParts);
 }
 
 /* Every 5 or 6 calls, creates effect 0x80 within 25 units of one of ten of the actor's model parts, picked at

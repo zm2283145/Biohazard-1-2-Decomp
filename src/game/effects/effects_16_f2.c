@@ -52,7 +52,8 @@ typedef struct {
 s16 random_number(s32 n);
 void func_00620530(Obj250L *e);
 void release_render_work_child_matrix_records_candidate(Obj250L *e);
-s8 sample_child_transform_with_flags_and_actor_offsets_candidate(Obj250L *e, void *part, s16 id, s16 flags);
+typedef struct ChildTrackPart ChildTrackPart;
+s32 Eff_SampleChildTrack(Obj250L *e, ChildTrackPart *p, s32 id, s32 flags);
 
 /* Starts an effect on its first frame (copies its offset to its position and picks a random yaw when its flag 0x80 is
    set), then samples all its children each frame until its signed lifetime in unkE runs out and its render work is
@@ -82,7 +83,7 @@ void update_effect_with_random_yaw(Obj250L *e) {
     for (i = 0; i < e->nparts; i++) {
         s32 id = list->id[i];
 
-        e->unkF4[i] = sample_child_transform_with_flags_and_actor_offsets_candidate(e, list->part[i], id, e->unk23E);
+        e->unkF4[i] = Eff_SampleChildTrack(e, (ChildTrackPart *)list->part[i], id, e->unk23E);
     }
     e->unkE -= 2;
     e->unk10 += 2;
@@ -137,7 +138,7 @@ void update_spinning_fall_effect(DropFx *e) {
         for (i = 0; i < e->nparts; i++) {
             s32 id = list->id[i];
 
-            e->sampled[i] = sample_child_transform_with_flags_and_actor_offsets_candidate((Obj250L *)e, list->part[i], id, 0xA);
+            e->sampled[i] = Eff_SampleChildTrack((Obj250L *)e, (ChildTrackPart *)list->part[i], id, 0xA);
         }
         e->life -= 2;
         e->age += 2;

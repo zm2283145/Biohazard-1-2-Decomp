@@ -6130,7 +6130,7 @@ game,copy_packed_three_span_scene_parameter,0x55fb60,140,draft,src/game/not_sort
 game,interpolate_one_eighteen_work_parameters,0x55fbf0,1164,shared,src/game/effects/effects_2.c,False,False,True
 game,sample_scene_track_group_into_piece_scale_translation_and_angle_channels,0x560080,892,draft,src/game/effects/effects_6_f1.c,False,True,True
 game,resolve_global_scene_track_header_and_relative_group_pointer,0x560400,44,shared,src/game/effects/effects.c,False,False,True
-game,sample_piece_type_eleven_channels_as_one_minus_value_over_sixteen,0x560430,284,original,,False,False,True
+game,Eff_SamplePieceChannels,0x560430,284,shared,src/game/effects/effects.c,False,False,True
 game,sample_and_scale_piece_type_eleven_channels_by_supplied_float,0x560550,296,version,src/game/effects/effects_f1.c,False,False,True
 game,sample_texture_offsets,0x560680,300,shared,src/game/effects/effects_3.c,False,False,True
 game,Key_Interpolate,0x5607b0,200,shared,src/game/effects/effects_2.c,False,False,True
@@ -7106,7 +7106,7 @@ game,advance_room_gated_effect_channels_and_countdown_by_two_candidate,0x5b9250,
 game,release_room_gated_effect_resources_and_pool_slot_candidate_005B92F0,0x5b92f0,44,version,src/game/effects/effects_f1.c,False,False,True
 game,set_room_gated_effect_visibility,0x5b9320,124,shared,src/game/effects/effects_2.c,False,False,True
 game,save_actor_height_in_four_slot_bookmark_candidate,0x5b93a0,48,shared,src/game/effects/effects_5.c,False,False,True
-game,spawn_actor_surface_height_effects_by_mode_candidate,0x5b93d0,484,original,,False,False,True
+game,Eff_SpawnWaterSplash,0x5b93d0,484,shared,src/game/effects/effects_5.c,False,False,True
 game,spawn_surface81_effect_at_query_height_with_optional_scale_candidate,0x5b95c0,164,shared,src/game/effects/effects_5.c,False,False,True
 game,spawn_node_surface_effect,0x5b9670,340,shared,src/game/effects/effects_3.c,False,False,True
 game,allocate_actor_owned_surface_effect_from_mode_table_candidate,0x5b97d0,192,shared,src/game/effects/effects_2.c,False,False,True
@@ -8129,7 +8129,7 @@ game,func_00620670,0x620670,80,shared,src/game/effects/pool/pool_3.c,False,False
 game,CpSnd_pause_on,0x6206c0,36,shared,src/game/effects/pool/pool_3.c,False,False,True
 game,func_006206F0,0x6206f0,80,shared,src/game/effects/pool/pool.c,False,False,True
 game,enqueue_both_render_work_banks,0x620740,36,shared,src/game/effects/pool/pool_2.c,False,False,True
-game,enqueue_enabled_render_work_subparts_candidate,0x620770,320,original,,False,False,True
+game,Eff_QueueParts,0x620770,320,version,src/game/effects/pool/pool_f1.c,False,False,True
 game,enqueue_render_work_bank_zero,0x6208b0,372,shared,src/game/effects/pool/pool_2.c,False,False,True
 game,queue_render_works_bank_one,0x620a30,312,shared,src/game/effects/pool/pool_2.c,False,False,True
 game,create_render_work_for_resolved_resource_candidate,0x620b70,112,shared,src/game/effects/pool/pool.c,False,False,True
@@ -8138,7 +8138,7 @@ game,initialize_render_work_child_matrix_records_candidate,0x620c50,328,shared,s
 game,create_child_render_work_with_default_callback_tail_adapter_candidate,0x620da0,12,shared,src/game/effects/pool/pool.c,False,False,True
 game,create_child_render_work_and_optional_parent_matrix_candidate,0x620db0,276,shared,src/game/effects/pool/pool.c,False,False,True
 game,sample_child_transform_into_matrix_work_candidate,0x620ed0,392,version,src/game/effects/pool/pool_f1.c,False,False,True
-game,sample_child_transform_with_flags_and_actor_offsets_candidate,0x621060,776,original,,False,False,True
+game,Eff_SampleChildTrack,0x621060,776,version,src/game/effects/pool/pool_f1.c,False,False,True
 game,compose_child_matrix_from_parent_camera_flags_and_pose_candidate,0x621370,332,version,src/game/effects/pool/pool_f1.c,False,False,True
 game,adjust_child_position_relative_to_camera_candidate,0x6214c0,120,shared,src/game/effects/pool/pool.c,False,False,True
 game,release_render_work_child_matrix_records_candidate,0x621540,96,shared,src/game/effects/pool/pool.c,False,False,True
@@ -8165,7 +8165,7 @@ game,tick_owner_floor_effect,0x622dd0,296,version,src/game/effects/effects_9_f1.
 game,update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate,0x622f00,1560,original,,False,False,True
 game,request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present,0x623520,72,shared,src/game/effects/effects.c,False,False,True
 game,func_00623570,0x623570,1184,original,,False,False,True
-game,func_00623A10,0x623a10,520,original,,False,False,True
+game,Eff_StepFacingParts,0x623a10,520,shared,src/game/effects/effects.c,False,False,True
 game,tick_flag_fade_effect,0x623c20,252,shared,src/game/effects/effects_3.c,False,False,True
 game,update_aligned_actor,0x623d20,844,version,src/game/enemies/scissortail/scissortail_f1.c,False,False,True
 game,initialize_actor_655560_variant_resources_bounds_support_and_entry_state_candidate,0x624070,1148,original,,False,False,True
@@ -9361,7 +9361,7 @@ game,bind_cutscene_light_key_record_and_initialize_normalized_color_core_candida
 game,interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate,0x681820,1892,draft,src/game/rooms/lights/lights_5_f1.c,False,True,True
 game,sample_position_sector,0x681f90,56,shared,src/game/rooms/lights/lights_2.c,False,False,True
 game,publish_global_light_parameter_blocks,0x681fd0,184,shared,src/game/rooms/lights/lights.c,False,False,True
-game,select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate,0x682090,412,original,,False,False,True
+game,Weapon_SelectMotionSet,0x682090,412,shared,src/game/rooms/lights/lights.c,False,False,True
 game,tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate,0x682230,1124,draft,src/game/items/items_2.c,False,True,True
 game,evaluate_float_time_pairs_linear_and_mark_end_candidate,0x6826a0,168,version,src/game/items/items_f1.c,False,False,True
 game,func_00682750,0x682750,164,shared,src/game/items/items_2.c,False,False,True
@@ -9849,7 +9849,7 @@ game,copy_up_to_sixteen_map_view_identifier,0x6a8970,76,shared,src/menus/invento
 game,read_selected_map_view_float_scale,0x6a89c0,52,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,write_item_message_background_uv_scroll,0x6a8a00,96,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,advance_item_message_background_uv,0x6a8a60,44,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
-game,tick_item_message_background_and_enqueue_selected_packet_candidate,0x6a8a90,508,original,,False,False,True
+game,ItemMsg_StepBackground,0x6a8a90,508,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,enqueue_item_icon_map_packets,0x6a8c90,248,shared,src/menus/inventory_map_and_files/files_and_map_5.c,False,False,True
 game,enqueue_file_icon_packet,0x6a8d90,228,shared,src/menus/inventory_map_and_files/files_and_map_5.c,False,False,True
 game,append_item_icon_clut_upload_reference,0x6a8e80,136,version,src/menus/inventory_map_and_files/files_and_map_f1.c,False,False,True

@@ -60,7 +60,8 @@ typedef struct TextureOffsets {
 
 void func_00620530(Obj250L *p);
 void release_render_work_child_matrix_records_candidate(Obj250L *e);
-u8 sample_child_transform_with_flags_and_actor_offsets_candidate(Obj250L *p, void *part, s16 id, s16 a);
+typedef struct ChildTrackPart ChildTrackPart;
+s32 Eff_SampleChildTrack(Obj250L *e, ChildTrackPart *p, s32 id, s32 flags);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 Obj250L *allocate_actor_owned_surface_effect_from_mode_table_candidate(s32 owner, s32 kind, f32 *pos);
 f32 flFraction(f32 x);
@@ -195,7 +196,7 @@ void update_spinning_fall_effect(Obj250L *p) {
         for (i = 0; i < p->nparts; i++) {
             id = table->ids[i];
             part = table->parts[i];
-            p->unkF4[i] = sample_child_transform_with_flags_and_actor_offsets_candidate(p, part, id, 0xA);
+            p->unkF4[i] = Eff_SampleChildTrack(p, (ChildTrackPart *)part, id, 0xA);
         }
         p->unkE -= 2;
         p->unk10 += 2;
@@ -263,7 +264,7 @@ void update_effect_with_random_yaw(Obj250L *p) {
     for (i = 0; i < p->nparts; i++) {
         id = table->ids[i];
         part = table->parts[i];
-        p->unkF4[i] = sample_child_transform_with_flags_and_actor_offsets_candidate(p, part, id, p->unk23E);
+        p->unkF4[i] = Eff_SampleChildTrack(p, (ChildTrackPart *)part, id, p->unk23E);
     }
     p->unkE -= 2;
     p->unk10 += 2;

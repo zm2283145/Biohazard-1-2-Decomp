@@ -208,7 +208,8 @@ void follow_linked_resource_pose_until_contact_loss_or_owner_stop_flag(LinkedPos
     }
 }
 
-s32 sample_child_transform_with_flags_and_actor_offsets_candidate(Obj250L *e, void *part, s32 id, s32 flags);
+typedef struct ChildTrackPart ChildTrackPart;
+s32 Eff_SampleChildTrack(Obj250L *e, ChildTrackPart *p, s32 id, s32 flags);
 
 /* Refreshes the matrix an effect follows, samples each of its parts into the part flags, then steps its two render
    counters by 2; returns 1 when the countdown wraps. */
@@ -231,7 +232,7 @@ s32 sample_joint_effect_children_and_advance_two_step_render_counters(Obj250L *e
     }
     base = (u8 *)e + 0x114;
     for (i = 0; i < e->nparts; i++) {
-        e->unkF4[i] = sample_child_transform_with_flags_and_actor_offsets_candidate(e, *(void **)(base + i * 4 + 0x20), *(s16 *)(base + i * 2), e->unk23E);
+        e->unkF4[i] = Eff_SampleChildTrack(e, *(ChildTrackPart **)(base + i * 4 + 0x20), *(s16 *)(base + i * 2), e->unk23E);
     }
     e->unk10 += 2;
     e->unkE -= 2;

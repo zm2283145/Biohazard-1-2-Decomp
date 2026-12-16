@@ -62,7 +62,8 @@ f32 func_3400C0(s32 angle);
 void func_340310(s32 x, s32 y, s32 z, f32 *m);
 void release_render_work_child_matrix_records_candidate(Obj250L *e);
 s32 sample_child_transform_into_matrix_work_candidate(Obj250L *e, void *part, s32 id);
-s32 sample_child_transform_with_flags_and_actor_offsets_candidate(Obj250L *e, void *part, s32 id, s32 flags);
+typedef struct ChildTrackPart ChildTrackPart;
+s32 Eff_SampleChildTrack(Obj250L *e, ChildTrackPart *p, s32 id, s32 flags);
 
 extern f32 D_00239CCC;
 s32 admit_owner_periodic_effect_for_flagged_motion_states_except_substate34(DrawObjFull *o);
@@ -278,7 +279,7 @@ void update_sampled_effect_fade_out(Obj250L *e) {
             break;
         }
         for (i = 0; i < e->nparts; i++) {
-            e->unkF4[i] = sample_child_transform_with_flags_and_actor_offsets_candidate(e, tab->parts[i], tab->ids[i],
+            e->unkF4[i] = Eff_SampleChildTrack(e, (ChildTrackPart *)tab->parts[i], tab->ids[i],
                 e->unk23E);
         }
         e->unkE -= 2;

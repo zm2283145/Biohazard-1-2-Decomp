@@ -23,7 +23,8 @@
 /* match: declared with more arguments, as not_sorted_yet_5.c needs; this file keeps its own declaration. */
 void flmatInit(f32 *m, ...);
 
-s32 sample_child_transform_with_flags_and_actor_offsets_candidate(Obj250L *e, void *part, s32 id, s32 flags);
+typedef struct ChildTrackPart ChildTrackPart;
+s32 Eff_SampleChildTrack(Obj250L *e, ChildTrackPart *p, s32 id, s32 flags);
 
 /* An effect's partIds and parts as one table. */
 typedef struct {
@@ -60,7 +61,7 @@ s32 sample_joint_effect_children_and_advance_two_step_render_counters(Obj250L *e
     }
     tab = (EffectPartTab *)e->partIds;
     for (i = 0; i < e->nparts; i++) {
-        e->unkF4[i] = sample_child_transform_with_flags_and_actor_offsets_candidate(e, tab->parts[i], tab->ids[i],
+        e->unkF4[i] = Eff_SampleChildTrack(e, (ChildTrackPart *)tab->parts[i], tab->ids[i],
             e->unk23E);
     }
     e->unk10 += 2;

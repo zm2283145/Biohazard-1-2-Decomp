@@ -27,7 +27,8 @@ extern void (*jtbl_0071F6F0[])(ActorD *a);
 s32 func_00620530(RenderWork *p);
 s32 get_first_room_owner(u16 slot);
 s8 tick_actor_animation_tracks_candidate(ActorD *a, f32 speed);
-u8 sample_child_transform_with_flags_and_actor_offsets_candidate(RenderWork *p, RenderChild *part, s16 id, s16 a);
+typedef struct ChildTrackPart ChildTrackPart;
+s32 Eff_SampleChildTrack(Obj250L *e, ChildTrackPart *p, s32 id, s32 flags);
 void activate_actor_animation_track_banks(ActorD *a);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(ActorD *a, s32 action);
 void func_005D9860(ActorD *a, s32 x, s32 y);
@@ -212,7 +213,7 @@ void update_pose_following_effect(RenderWork *rw) {
     for (i = 0; i < rw->count; i++) {
         s32 id = *((s16 *)list + i);
 
-        rw->unkF4[i] = sample_child_transform_with_flags_and_actor_offsets_candidate(rw, list[i + 8], id, 4);
+        rw->unkF4[i] = Eff_SampleChildTrack((Obj250L *)rw, (ChildTrackPart *)list[i + 8], id, 4);
     }
     rw->unkE -= 2;
     rw->unk10 += 2;

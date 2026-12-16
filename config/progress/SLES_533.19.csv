@@ -879,7 +879,7 @@ address,size,name,source
 0x5f7fc0,1168,,
 0x5f8450,896,,
 0x5f87d0,48,,
-0x5f8800,288,,
+0x5f8800,284,Eff_SamplePieceChannels,src/game/effects/effects.c
 0x5f8920,304,,
 0x5f8a50,300,sample_texture_offsets,src/game/effects/effects_3.c
 0x5f8b80,200,Key_Interpolate,src/game/effects/effects_2.c
@@ -1654,7 +1654,7 @@ address,size,name,source
 0x646840,288,,
 0x646960,160,,
 0x646a00,160,,
-0x646aa0,144,,
+0x646aa0,132,spawn_effect54_with_local_vector,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x646b30,380,periodically_spawn_effect80_near_random_actor_node_candidate,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x646cb0,1072,,
 0x6470e0,148,test_actor_below_surface_type81_query,src/game/not_sorted_yet/not_sorted_yet_6.c
@@ -1780,8 +1780,8 @@ address,size,name,source
 0x6521b0,320,,
 0x6522f0,160,advance_room_gated_effect_channels_and_countdown_by_two_candidate,src/game/effects/effects.c
 0x652390,48,,
-0x6523c0,48,,
-0x6523f0,496,,
+0x6523c0,48,save_actor_height_in_four_slot_bookmark_candidate,src/game/effects/effects_5.c
+0x6523f0,484,Eff_SpawnWaterSplash,src/game/effects/effects_5.c
 0x6525e0,172,spawn_surface81_effect_at_query_height_with_optional_scale_candidate,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x652690,340,spawn_node_surface_effect,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
 0x6527f0,192,,
@@ -4217,7 +4217,7 @@ address,size,name,source
 0x72bde0,184,publish_global_light_parameter_blocks,src/game/rooms/lights/lights.c
 0x72bea0,208,,
 0x72bf70,416,,
-0x72c110,416,,
+0x72c110,412,Weapon_SelectMotionSet,src/game/rooms/lights/lights.c
 0x72c2b0,1088,,
 0x72c6f0,168,evaluate_float_time_pairs_linear_and_mark_end_candidate,src/game/items/items_f2.c
 0x72c7a0,160,,

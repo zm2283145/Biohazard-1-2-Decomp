@@ -35,6 +35,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `sample_child_transform_into_matrix_work_candidate` | Samples one child part's scale, translation and angles from the effect's scene track and places them in the part's transform; returns 1, or 0 when there is no ... |
 | `compose_child_matrix_from_parent_camera_flags_and_pose_candidate` | Builds the matrix of an effect's child part from its scale, angles and position, turned by its parent's matrix or the camera's, and moved by the parent's ... |
+| `Eff_QueueParts` | Queues each active child part of a multi-part effect for camera-sorted drawing |
+| `Eff_SampleChildTrack` | Samples a child part's tracks and applies the parent effect's offset, angle, scale, and camera-offset flags |
 
 ### [pool_f2.c](pool_f2.c)
 

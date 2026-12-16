@@ -10,7 +10,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [pool/](pool) | Creating, linking and updating effects | 31 |
+| [pool/](pool) | Creating, linking and updating effects | 33 |
 
 ## Files here
 
@@ -28,6 +28,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present` | Plays sound a of bank 0xC at position b, for an owner whose unk554 or variant is set |
 | `rotate_vector_by_low16_turn_angle_about_y_candidate` | Turns the vector v round the y axis by ang (0x10000 a turn) |
 | `advance_room_gated_effect_channels_and_countdown_by_two_candidate` | An effect's update: samples every part's transform (unkF4 keeps the results), moves unk10 up and unkE down by 2, and goes to step 2 once unkE is below 0 |
+| `Eff_SamplePieceChannels` | Samples every type-11 channel of a piece's track list at the effect's frame as 1 - value / 16 into scale |
+| `Eff_StepFacingParts` | Frees a facing effect when its lifetime ends, otherwise samples its parts and offsets their yaw by camera angle |
 
 Drafts that do not match the game yet: `func_005B99B0`.
 
@@ -100,6 +102,7 @@ Drafts that do not match the game yet: `offset_effect_position_from_actor_or_mod
 |---|---|
 | `spawn_surface81_effect_at_query_height_with_optional_scale_candidate` | Makes effect kind on the floor under pos when that floor is of kind 0x81; scale (when given) becomes its velocity, with flag 4 |
 | `save_actor_height_in_four_slot_bookmark_candidate` | Keeps the height of a thing of kind 0 to 3 in D_0070E4C0 |
+| `Eff_SpawnWaterSplash` | Spawns scaled water-entry or wading surface effects at an actor's water height; match: built at -O3 |
 
 ### [effects_6_f1.c](effects_6_f1.c)
 

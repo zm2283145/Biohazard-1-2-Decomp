@@ -39,7 +39,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006B5440` | Draws a 40 by 16 sprite at the position the table gives for entry n |
 | `format_inventory_item_use_confirmation_in_shared_buffer_candidate` | The text for D_0023BFBC's unk3040 (formatted from its string at 8, or D_0070DDE8 when there is none) in D_007204E0; clears unk3073 |
 | `func_006B6C00` | Takes the count from D_0023BFB4's first byte into the map work's unk3078 and counts how many of that many flags are set (all of them while flag 0x5B is) |
-| `func_006B9390` | Draws the map work (tick_item_message_background_and_enqueue_selected_packet_candidate) and the loading request with their render states |
+| `func_006B9390` | Draws the map work (ItemMsg_StepBackground) and the loading request with their render states |
 
 Drafts that do not match the game yet: `func_006A5A30`, `func_006A6140`, `initialize_map_texture_three_palettes`, `find_map_view_containing_room_with_height_layer_admission_candidate`, `admit_map_room_and_mark_its_door_record_groups_candidate`, `func_006AB4E0`, `gameplay_ui_update_dispatch`.
 
@@ -131,6 +131,7 @@ Drafts that do not match the game yet: `func_006A5A30`, `func_006A6140`, `initia
 | `func_006B9300` | Draws the inventory page the screen is on and its border rectangles |
 | `disable_shared_ui_render_callback_when_registered_flag_one_candidate` | Removes the interface page's draw callback when it is registered and clears the flag |
 | `remove_first_position_record_id` | Removes the first position record with the given id from the list of 64 and shifts the rest up |
+| `ItemMsg_StepBackground` | Scrolls and draws the item-message or file-screen background packet, submits it to VIF1, and flips its buffer |
 
 ### [files_and_map_3.c](files_and_map_3.c)
 

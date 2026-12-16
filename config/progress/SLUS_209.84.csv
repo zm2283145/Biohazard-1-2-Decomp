@@ -425,7 +425,7 @@ address,size,name,source
 0x5ae320,1168,,
 0x5ae7b0,896,,
 0x5aeb30,48,,
-0x5aeb60,288,,
+0x5aeb60,284,Eff_SamplePieceChannels,src/game/effects/effects.c
 0x5aec80,304,,
 0x5aedb0,300,sample_texture_offsets,src/game/effects/effects_3.c
 0x5aeee0,200,Key_Interpolate,src/game/effects/effects_2.c
@@ -1195,7 +1195,7 @@ address,size,name,source
 0x5fc900,288,,
 0x5fca20,160,construct_actor_attached_type32_effect_unless_definition_excludes_candidate,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x5fcac0,152,construct_type17_effect_for_each_fixed_actor_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
-0x5fcb60,144,,
+0x5fcb60,132,spawn_effect54_with_local_vector,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x5fcbf0,380,periodically_spawn_effect80_near_random_actor_node_candidate,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x5fcd70,1120,,
 0x5fd1d0,148,test_actor_below_surface_type81_query,src/game/not_sorted_yet/not_sorted_yet_6.c
@@ -1321,8 +1321,8 @@ address,size,name,source
 0x6082e0,320,,
 0x608420,160,advance_room_gated_effect_channels_and_countdown_by_two_candidate,src/game/effects/effects.c
 0x6084c0,48,,
-0x6084f0,48,,
-0x608520,496,,
+0x6084f0,48,save_actor_height_in_four_slot_bookmark_candidate,src/game/effects/effects_5.c
+0x608520,484,Eff_SpawnWaterSplash,src/game/effects/effects_5.c
 0x608710,172,spawn_surface81_effect_at_query_height_with_optional_scale_candidate,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x6087c0,340,spawn_node_surface_effect,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
 0x608920,192,,
@@ -3757,10 +3757,10 @@ address,size,name,source
 0x6e1c60,184,publish_global_light_parameter_blocks,src/game/rooms/lights/lights.c
 0x6e1d20,208,,
 0x6e1df0,416,,
-0x6e1f90,416,,
+0x6e1f90,412,Weapon_SelectMotionSet,src/game/rooms/lights/lights.c
 0x6e2130,1120,,
 0x6e2590,168,evaluate_float_time_pairs_linear_and_mark_end_candidate,src/game/items/items_f2.c
-0x6e2640,160,,
+0x6e2640,156,func_00682750,src/game/items/items_2.c
 0x6e26e0,16,,
 0x6e26f0,1200,,
 0x6e2ba0,768,,
@@ -4260,7 +4260,7 @@ address,size,name,source
 0x70e2a0,80,,
 0x70e2f0,208,,
 0x70e3c0,84,func_006AC490,src/menus/inventory_map_and_files/files_and_map.c
-0x70e420,96,,
+0x70e420,96,func_006BBCB0,src/menus/inventory_map_and_files/files_and_map_f2.c
 0x70e480,144,,
 0x70e510,32,,
 0x70e530,768,,

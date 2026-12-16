@@ -4,11 +4,12 @@
 #include "common.h"
 #include "thing.h"
 #include "effect.h"
+#include "effect_parts.h"
 #include "gamedecl.h"
 
 extern f32 D_0070E4C0[4];
 
-Obj250L *allocate_actor_owned_surface_effect_from_mode_table_candidate(Thing *t, s32 kind, f32 *pos);
+Obj250L *allocate_actor_owned_surface_effect_from_mode_table_candidate(DrawObjFull *owner, s32 kind, f32 *ofs);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
@@ -36,3 +37,52 @@ void save_actor_height_in_four_slot_bookmark_candidate(Thing *t) {
         D_0070E4C0[t->kind] = t->pos[1];
     }
 }
+
+#pragma push
+#pragma optimization_level 3
+/* Spawns scaled water-entry or wading surface effects at an actor's water height; match: built at -O3. */
+void Eff_SpawnWaterSplash(DrawObjFull *o, s32 which) {
+    Vec3 p;
+    f32 s;
+    Obj250L *e;
+
+    if (o == NULL || o->active == 0 || o->visible == 0) {
+        return;
+    }
+    switch (which) {
+    case 1:
+        p.x = o->unk38[0];
+        p.y = s = o->waterY;
+        p.z = o->unk38[2];
+        offset_effect_position_from_actor_or_model_node_candidate(&p.x, o, 0xFF, 0.0f, 0.0f);
+        request_bank2_sound_remapped(&p.x, 0x23);
+        s = (D_0070E4C0[o->kind] - s) / 100.0f;
+        if (s < 1.0f) {
+            s = 1.0f;
+        } else if (s > 2.0f) {
+            s = 2.0f;
+        }
+        e = allocate_actor_owned_surface_effect_from_mode_table_candidate(o, which, &p.x);
+        if (e != NULL) {
+            e->unk23E |= 4;
+            e->unkB4[0] = e->unkB4[1] = e->unkB4[2] = s;
+        }
+        e = allocate_actor_owned_surface_effect_from_mode_table_candidate(o, 4, &p.x);
+        if (e != NULL) {
+            e->unk23E |= 4;
+            e->unkB4[0] = e->unkB4[1] = e->unkB4[2] = s;
+        }
+        break;
+    case 0x12:
+        if (o->inWater == 1) {
+            p.x = o->unk38[0];
+            p.y = o->waterY;
+            p.z = o->unk38[2];
+            offset_effect_position_from_actor_or_model_node_candidate(&p.x, o, 0xFF, 0.0f, 110.0f);
+            allocate_actor_owned_surface_effect_from_mode_table_candidate(o, 3, &p.x);
+            allocate_actor_owned_surface_effect_from_mode_table_candidate(o, 1, &p.x);
+        }
+        break;
+    }
+}
+#pragma pop

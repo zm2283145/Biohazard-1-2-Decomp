@@ -402,7 +402,7 @@ address,size,name,source
 0x58ff50,1168,,
 0x5903e0,896,,
 0x590760,48,,
-0x590790,288,,
+0x590790,284,Eff_SamplePieceChannels,src/game/effects/effects.c
 0x5908b0,296,sample_and_scale_piece_type_eleven_channels_by_supplied_float,src/game/effects/effects_f1.c
 0x5909e0,300,sample_texture_offsets,src/game/effects/effects_3.c
 0x590b10,200,Key_Interpolate,src/game/effects/effects_2.c
@@ -1255,7 +1255,7 @@ address,size,name,source
 0x5dfb00,592,,
 0x5dfd50,528,,
 0x5dff60,224,spawn_fade_effect51,src/game/not_sorted_yet/not_sorted_yet_14.c
-0x5e0040,144,,
+0x5e0040,132,spawn_effect54_with_local_vector,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x5e00d0,380,periodically_spawn_effect80_near_random_actor_node_candidate,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x5e0250,1024,,
 0x5e0650,52,func_005AFC90,src/game/not_sorted_yet/not_sorted_yet_4.c
@@ -1372,8 +1372,8 @@ address,size,name,source
 0x5e9d30,160,advance_room_gated_effect_channels_and_countdown_by_two_candidate,src/game/effects/effects.c
 0x5e9dd0,48,,
 0x5e9e00,124,set_room_gated_effect_visibility,src/game/effects/effects_2.c
-0x5e9e80,48,,
-0x5e9eb0,496,,
+0x5e9e80,48,save_actor_height_in_four_slot_bookmark_candidate,src/game/effects/effects_5.c
+0x5e9eb0,484,Eff_SpawnWaterSplash,src/game/effects/effects_5.c
 0x5ea0a0,164,spawn_surface81_effect_at_query_height_with_optional_scale_candidate,src/game/effects/effects_5.c
 0x5ea150,340,spawn_node_surface_effect,src/game/effects/effects_3.c
 0x5ea2b0,192,,
@@ -2388,7 +2388,7 @@ address,size,name,source
 0x651e70,36,CpSnd_pause_on,src/game/effects/pool/pool_3.c
 0x651ea0,84,func_006206F0,src/game/effects/pool/pool.c
 0x651f00,48,,
-0x651f30,320,,
+0x651f30,320,Eff_QueueParts,src/game/effects/pool/pool_f1.c
 0x652070,384,,
 0x6521f0,320,,
 0x652330,112,create_render_work_for_resolved_resource_candidate,src/game/effects/pool/pool.c
@@ -2397,7 +2397,7 @@ address,size,name,source
 0x652560,12,create_child_render_work_with_default_callback_tail_adapter_candidate,src/game/effects/pool/pool.c
 0x652570,276,create_child_render_work_and_optional_parent_matrix_candidate,src/game/effects/pool/pool.c
 0x652690,392,sample_child_transform_into_matrix_work_candidate,src/game/effects/pool/pool_f1.c
-0x652820,784,,
+0x652820,776,Eff_SampleChildTrack,src/game/effects/pool/pool_f1.c
 0x652b30,336,,
 0x652c80,128,,
 0x652d00,96,release_render_work_child_matrix_records_candidate,src/game/effects/pool/pool.c
@@ -3603,10 +3603,10 @@ address,size,name,source
 0x6b3b50,1904,,
 0x6b42c0,56,sample_position_sector,src/game/rooms/lights/lights_2.c
 0x6b4300,184,publish_global_light_parameter_blocks,src/game/rooms/lights/lights.c
-0x6b43c0,416,,
+0x6b43c0,412,Weapon_SelectMotionSet,src/game/rooms/lights/lights.c
 0x6b4560,1136,,
 0x6b49d0,168,evaluate_float_time_pairs_linear_and_mark_end_candidate,src/game/items/items_f1.c
-0x6b4a80,176,,
+0x6b4a80,164,func_00682750,src/game/items/items_2.c
 0x6b4b30,16,,
 0x6b4b40,1200,,
 0x6b4ff0,768,,

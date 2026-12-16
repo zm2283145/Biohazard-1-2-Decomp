@@ -934,7 +934,9 @@ typedef struct {
 } EffectPiece;
 
 void sample_scene_track_group_into_piece_scale_translation_and_angle_channels(JointProgram *p, PieceChannels *out, u16 group, s32 index);
-void sample_piece_type_eleven_channels_as_one_minus_value_over_sixteen(JointProgram *p, EffectPiece *piece);
+typedef struct Obj250L Obj250L;
+typedef struct PieceScalePart PieceScalePart;
+void Eff_SamplePieceChannels(Obj250L *e, PieceScalePart *st);
 void sample_texture_offsets(JointProgram *p, EffectPiece *piece, u16 group, s32 index);
 void adjust_child_position_relative_to_camera_candidate(JointProgram *p, EffectPiece *piece, f32 distance);
 /* Fills a piece of a joint effect from the effect's scene track at `index` (counted from 1): its position (with the
@@ -957,7 +959,7 @@ s32 apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_ca
         ch.angle[i] = 0;
     }
     sample_scene_track_group_into_piece_scale_translation_and_angle_channels(p, &ch, p->trackGroup, index - 1);
-    sample_piece_type_eleven_channels_as_one_minus_value_over_sixteen(p, piece);
+    Eff_SamplePieceChannels((Obj250L *)p, (PieceScalePart *)piece);
     sample_texture_offsets(p, piece, p->trackGroup, index - 1);
     if (!(p->matrix != NULL)) {
         offset[0] = ch.translation[0];

@@ -1509,8 +1509,8 @@ interpolate_one_eighteen_work_parameters = 0x0055FBF0; // type:func guess
 sample_scene_track_group_into_piece_scale_translation_and_angle_channels = 0x00560080; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 resolve_global_scene_track_header_and_relative_group_pointer = 0x00560400; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-sample_piece_type_eleven_channels_as_one_minus_value_over_sixteen = 0x00560430; // type:func
+// src: BEHAVIOUR Eff_SamplePieceChannels (samples type-11 channels of a piece as 1 - key / 16 into its scale array)
+Eff_SamplePieceChannels = 0x00560430; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 sample_and_scale_piece_type_eleven_channels_by_supplied_float = 0x00560550; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2917,8 +2917,8 @@ release_room_gated_effect_resources_and_pool_slot_candidate_005B92F0 = 0x005B92F
 set_room_gated_effect_visibility = 0x005B9320; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 save_actor_height_in_four_slot_bookmark_candidate = 0x005B93A0; // type:func
-// src: COMMUNITY unverified community label (probable)
-spawn_actor_surface_height_effects_by_mode_candidate = 0x005B93D0; // type:func
+// src: BEHAVIOUR Eff_SpawnWaterSplash (spawns scaled water-entry or wading surface effects at the actor's water height)
+Eff_SpawnWaterSplash = 0x005B93D0; // type:func
 // src: COMMUNITY unverified community label (probable)
 spawn_surface81_effect_at_query_height_with_optional_scale_candidate = 0x005B95C0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -4205,8 +4205,8 @@ insert_render_work_after_anchor = 0x00620490; // type:func
 insert_render_work_before_anchor = 0x006204E0; // type:func
 // src: COMMUNITY unverified community label (probable)
 enqueue_both_render_work_banks = 0x00620740; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-enqueue_enabled_render_work_subparts_candidate = 0x00620770; // type:func
+// src: BEHAVIOUR Eff_QueueParts (queues each active child part of a multi-part effect for camera-sorted drawing)
+Eff_QueueParts = 0x00620770; // type:func
 // src: COMMUNITY unverified community label (probable)
 enqueue_render_work_bank_zero = 0x006208B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -4222,8 +4222,8 @@ create_child_render_work_with_default_callback_tail_adapter_candidate = 0x00620D
 create_child_render_work_and_optional_parent_matrix_candidate = 0x00620DB0; // type:func
 // src: COMMUNITY unverified community label (probable)
 sample_child_transform_into_matrix_work_candidate = 0x00620ED0; // type:func
-// src: COMMUNITY unverified community label (probable)
-sample_child_transform_with_flags_and_actor_offsets_candidate = 0x00621060; // type:func
+// src: BEHAVIOUR Eff_SampleChildTrack (samples a child part's tracks and applies the effect's offset, angle, scale, and camera flags)
+Eff_SampleChildTrack = 0x00621060; // type:func
 // src: COMMUNITY unverified community label (probable)
 compose_child_matrix_from_parent_camera_flags_and_pose_candidate = 0x00621370; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -4263,6 +4263,8 @@ count_down_effect_callback_delay = 0x00622D80; // type:func guess
 update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate = 0x00622F00; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present = 0x00623520; // type:func
+// src: BEHAVIOUR Eff_StepFacingParts (samples an effect's child parts and turns each part's yaw by the camera-to-effect angle)
+Eff_StepFacingParts = 0x00623A10; // type:func
 // src: COMMUNITY unverified community label (high)
 initialize_actor_655560_variant_resources_bounds_support_and_entry_state_candidate = 0x00624070; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -5734,8 +5736,8 @@ interpolate_cutscene_light_position_colors_radius_and_mirror_kind_two_candidate 
 sample_position_sector = 0x00681F90; // type:func guess
 // src: COMMUNITY unverified community label (high)
 publish_global_light_parameter_blocks = 0x00681FD0; // type:func guess
-// src: COMMUNITY unverified community label (high)
-select_actor_weapon_wmd_channel_set_and_reset_curve_completion_candidate = 0x00682090; // type:func
+// src: BEHAVIOUR Weapon_SelectMotionSet (selects the held weapon's motion channel table from the player's bank and resets its frame)
+Weapon_SelectMotionSet = 0x00682090; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate = 0x00682230; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -6415,8 +6417,8 @@ read_selected_map_view_float_scale = 0x006A89C0; // type:func guess
 write_item_message_background_uv_scroll = 0x006A8A00; // type:func guess
 // src: COMMUNITY unverified community label (high)
 advance_item_message_background_uv = 0x006A8A60; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-tick_item_message_background_and_enqueue_selected_packet_candidate = 0x006A8A90; // type:func
+// src: BEHAVIOUR ItemMsg_StepBackground (scrolls and draws the item-message or file-screen background packet and flips its buffer)
+ItemMsg_StepBackground = 0x006A8A90; // type:func
 // src: COMMUNITY unverified community label (probable)
 enqueue_item_icon_map_packets = 0x006A8C90; // type:func guess
 // src: COMMUNITY unverified community label (probable)

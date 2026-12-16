@@ -69,7 +69,7 @@ s32 disabled_feature_query_zero(s32 id);
 s32 test_byte_bank_flag_unbounded(u32 n);
 void flSetRenderState(s32 cmd, u32 arg);
 void publish_combined_render_mode(s32 a, s32 b);
-void tick_item_message_background_and_enqueue_selected_packet_candidate(s32 n);
+void ItemMsg_StepBackground(s32 onlySpark);
 s32 rescache_lookup_current(s32 id);
 f32 Player_GetVirusPercent(void);
 s32 fptodp(f32 v);
@@ -175,7 +175,7 @@ void func_006B7020(void) {
     if (D_00491364[0] == 0 && !(D_00476DD0[D_0048BF7D[0]].unkBA4 & 0x1000)) {
         flSetRenderState(0x6C, 1);
         if (D_00723F95[0] == 0) {
-            tick_item_message_background_and_enqueue_selected_packet_candidate(1);
+            ItemMsg_StepBackground(1);
         }
         flSetRenderState(0x6C, 0);
         publish_combined_render_mode(4, 5);
