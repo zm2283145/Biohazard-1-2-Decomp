@@ -61,6 +61,9 @@ def regional_flags(source):
     return ""
 
 
+LOCAL_RODATA = ("@", ".rodata.")
+
+
 @dataclass
 class Function:
     name: str
@@ -70,6 +73,7 @@ class Function:
     relocations: list
     table: bytes
     local: set
+    table_relocations: tuple = ()
 
 
 def compile_gameplay(game, manifest, *, pal_actors=False):
@@ -231,7 +235,7 @@ def called_placements(functions, placed, base, text, starts, alignment):
         offset = address - base
         block = text[offset:offset + n]
         refs = references(f, block)
-        if refs is None or any(name.startswith("@") for name in refs):
+        if refs is None or any(name.startswith(LOCAL_RODATA) for name in refs):
             continue
         # A single caller can identify an exact, unique leaf. Repeated stubs
         # and functions with relocations require two different calling bodies.
@@ -665,7 +669,7 @@ def corroborate(placements, evidence=None):
     for start, f, symbols in placements:
         uses[f.name][start].add(start)
         for name, address in symbols.items():
-            if not name.startswith("@"):
+            if not name.startswith(LOCAL_RODATA):
                 uses[name][address].add(start)
     if evidence is not None:
         for name, a in list(evidence(uses)):
@@ -673,15 +677,15 @@ def corroborate(placements, evidence=None):
     confirmed = {name: a for name, seen in uses.items() for a, sources in seen.items()
                  if len(seen) == 1 and len(sources) >= 2}
     for start, f, symbols in placements:
-        tables = [address for name, address in symbols.items() if name.startswith("@")]
+        tables = [address for name, address in symbols.items() if name.startswith(LOCAL_RODATA)]
         if len(tables) != (1 if f.table else 0):
             continue
-        external = {name: a for name, a in symbols.items() if not name.startswith("@")}
+        external = {name: a for name, a in symbols.items() if not name.startswith(LOCAL_RODATA)}
         if all(confirmed.get(name) == a for name, a in external.items()):
             yield start, f, external, tables[0] if tables else None
 
 
-def link(directory, overlay, load, size, selected):
+def link(directory, overlay, load, size, selected, header=64):
     """Link only the selected sections. Fill every other range with uncredited original bytes."""
     retail = directory / "retail.bin"
     retail.write_bytes(overlay)
@@ -691,7 +695,7 @@ def link(directory, overlay, load, size, selected):
         sections.append((start, f.obj, ".text." + f.name, len(f.code)))
         externs.update(symbols)
         if table is not None:
-            if not load + 64 + size <= table < load + len(overlay):
+            if not load + header + size <= table <= load + len(overlay) - len(f.table):
                 raise ValueError(f"{f.name}: table outside initialized data")
             sections.append((table, f.obj, ".rodata." + f.name, len(f.table)))
     for start, f, _, _ in selected:

@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """Rename the per-function sections of a Metrowerks PS2 object so GNU ld can place
 functions individually: `.text` -> `.text.<func>` (and `.rel.text` -> `.rel.text.<func>`), and a
@@ -103,7 +104,7 @@ def rename_to_symbols(path):
     """In a GNU object built with -ffunction-sections, rename each `.text.<C name>` (and its `.rel.text.<C name>`) to
     `.text.<symbol>` after the function symbol at its start. GCC names the section after the C name, so a function
     given another symbol name with `__asm__("name")` would otherwise be placed by the wrong name. Returns the count."""
-    d = bytearray(open(path, "rb").read())
+    d = bytearray(Path(path).read_bytes())
     e_shoff, = struct.unpack_from("<I", d, 0x20)
     e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
     shdrs = [list(struct.unpack_from("<10I", d, e_shoff + i * e_shentsize)) for i in range(e_shnum)]
@@ -153,7 +154,7 @@ def name_literals(path):
     """Metrowerks emits each float or double constant as its own `.lit4` / `.lit8` section, named only by a local
     symbol `@<n>` in that section. Rename each to `.lit.L<n>` so the linker can place one by name. A no-op once done.
     Returns the number renamed."""
-    d = bytearray(open(path, "rb").read())
+    d = bytearray(Path(path).read_bytes())
     e_shoff, = struct.unpack_from("<I", d, 0x20)
     e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
     shdrs = [list(struct.unpack_from("<10I", d, e_shoff + i * e_shentsize)) for i in range(e_shnum)]
@@ -228,3 +229,241 @@ def rodata_offsets(path):
             at = st_value + (imm - 0x10000 if imm & 0x8000 else imm)
             out[func] = min(out.get(func, at), at)
     return out
+
+
+def number_rodata(path):
+    """Give duplicate `.rodata.<func>` sections in an ELF32 LE object distinct `.1`, `.2`, ... suffixes so a
+    `SUBALIGN(1)` linker script can pin each table at its own aligned address. Idempotent."""
+    d = bytearray(Path(path).read_bytes())
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    shdrs = [list(struct.unpack_from("<10I", d, e_shoff + i * e_shentsize)) for i in range(e_shnum)]
+    names = bytes(d[shdrs[e_shstrndx][4]:shdrs[e_shstrndx][4] + shdrs[e_shstrndx][5]])
+
+    def name(off):
+        return names[off:names.index(b"\0", off)].decode()
+
+    counts = {}
+    renames = {}
+    for i, s in enumerate(shdrs):
+        n = name(s[0])
+        if n.startswith(".rodata.") and "." not in n[8:]:
+            idx = counts.get(n, 0)
+            counts[n] = idx + 1
+            if idx:
+                renames[i] = f"{n}.{idx}"
+    if not renames:
+        return 0
+    new = bytearray(names)
+    for i, s in enumerate(shdrs):
+        n = name(s[0])
+        if i in renames:
+            s[0] = len(new)
+            new += renames[i].encode() + b"\0"
+        elif s[1] == SHT_REL and n.startswith(".rel.rodata.") and s[7] in renames:
+            s[0] = len(new)
+            new += (".rel" + renames[s[7]]).encode() + b"\0"
+    shdrs[e_shstrndx][4], shdrs[e_shstrndx][5] = len(d), len(new)
+    d += new
+    for i, s in enumerate(shdrs):
+        struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
+    Path(path).write_bytes(d)
+    return len(renames)
+
+
+def section_alignments(path):
+    """{name: sh_addralign} for an existing ELF32 LE object, or {} when mocked in unit tests."""
+    p = Path(path)
+    if not p.is_file():
+        return {}
+    d = p.read_bytes()
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
+    so = sh[e_shstrndx][4]
+    out = {}
+    for s in sh:
+        nm = d[so + s[0]:d.index(b"\0", so + s[0])].decode()
+        out[nm] = max(out.get(nm, 1), s[8] or 1)
+    return out
+
+
+def has_relocations(path, wanted):
+    """Whether ELF32 LE object `path` has a non-empty `.rel<wanted>` section."""
+    return any(n == ".rel" + wanted and sz > 0 for n, sz in sections(path))
+
+
+def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs_syms):
+    """Carve live C intervals `tables` = [(c_obj, c_sec, addr, size), ...] out of `section_name` in `base_obj`,
+    writing remaining assembly byte ranges and their R_MIPS_32 relocations to `out_obj`."""
+    from bisect import bisect_right
+
+    d = Path(base_obj).read_bytes()
+    assert d[:4] == b"\x7fELF" and d[4] == 1 and d[5] == 1, "ELF32 LE only"
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    shdrs = [list(struct.unpack_from("<10I", d, e_shoff + i * e_shentsize)) for i in range(e_shnum)]
+    so = shdrs[e_shstrndx][4]
+    names = [d[so + s[0]:d.index(b"\0", so + s[0])].decode() for s in shdrs]
+    if section_name not in names:
+        raise SystemExit(f"{base_obj}: missing section {section_name}")
+    data_idx = names.index(section_name)
+    data_sh = shdrs[data_idx]
+    raw = d[data_sh[4]:data_sh[4] + data_sh[5]]
+    total = len(raw)
+
+    cuts = []
+    live_pieces = []
+    for idx, (c_obj, c_sec, addr, size) in enumerate(tables):
+        start = addr - sub_vram
+        end = start + size
+        if start < 0 or end > total or size <= 0 or (cuts and start < cuts[-1][1]):
+            raise SystemExit(f"{base_obj}: invalid or overlapping data slice {c_sec} at {addr:#x}")
+        if idx > 0:
+            prev_obj, prev_sec, prev_addr, prev_size = tables[idx - 1]
+            prev_end = prev_addr + prev_size - sub_vram
+            if prev_obj == c_obj and prev_sec.split(".")[:3] == c_sec.split(".")[:3]:
+                if any(raw[prev_end:start]):
+                    raise SystemExit(f"{base_obj}: nonzero alignment after {prev_sec} at {prev_addr:#x}")
+                if prev_sec == c_sec:
+                    cuts[-1] = (cuts[-1][0], end)
+                    continue
+        cuts.append((start, end))
+        live_pieces.append((c_obj, c_sec, addr - vram))
+
+    gaps = []
+    cursor = 0
+    for start, end in cuts:
+        if cursor < start:
+            gaps.append((cursor, start))
+        cursor = end
+    if cursor < total:
+        gaps.append((cursor, total))
+
+    rels = []
+    rel_name = ".rel" + section_name
+    if rel_name in names:
+        rel_sh = shdrs[names.index(rel_name)]
+        for k in range(rel_sh[5] // 8):
+            rels.append(struct.unpack_from("<II", d, rel_sh[4] + k * 8))
+
+    gap_starts = [g[0] for g in gaps]
+    cut_starts = [c[0] for c in cuts]
+    gap_rels = [[] for _ in gaps]
+    for r_off, r_info in rels:
+        if (r_info & 0xFF) != 2:
+            raise SystemExit(f"{base_obj}: unsupported data relocation type {r_info & 0xFF} at {sub_vram + r_off:#x}")
+        gi = bisect_right(gap_starts, r_off) - 1
+        if gi >= 0 and gaps[gi][0] <= r_off and r_off + 4 <= gaps[gi][1]:
+            gap_rels[gi].append((r_off - gaps[gi][0], r_info))
+            continue
+        ci = bisect_right(cut_starts, r_off) - 1
+        if ci >= 0 and cuts[ci][0] <= r_off and r_off + 4 <= cuts[ci][1]:
+            continue
+        raise SystemExit(f"{base_obj}: relocation at {sub_vram + r_off:#x} crosses a C data boundary")
+
+    sym_idx = names.index(".symtab")
+    str_idx = names.index(".strtab")
+    sym_sh = shdrs[sym_idx]
+    str_sh = shdrs[str_idx]
+    symtab = bytearray(d[sym_sh[4]:sym_sh[4] + sym_sh[5]])
+    strtab = d[str_sh[4]:str_sh[4] + str_sh[5]]
+
+    # Build new ELF32 LE object: null, preserved MIPS metadata sections, gap sections (+ rels), symtab, strtab, shstrtab.
+    out = bytearray(d[:52])
+    new_shdrs = [[0] * 10]
+    shstr = bytearray(b"\0")
+    old_to_new = {}
+
+    def add_name(nm):
+        off = len(shstr)
+        shstr.extend(nm.encode() + b"\0")
+        return off
+
+    def pad4():
+        if len(out) % 4:
+            out.extend(b"\0" * (4 - len(out) % 4))
+
+    for old_i, (s, nm) in enumerate(zip(shdrs, names)):
+        if nm in (".reginfo", ".MIPS.abiflags", ".gnu.attributes"):
+            pad4()
+            foff = len(out)
+            out.extend(d[s[4]:s[4] + s[5]])
+            old_to_new[old_i] = len(new_shdrs)
+            new_shdrs.append([add_name(nm), s[1], s[2], 0, foff, s[5], 0, 0, s[8] or 4, s[9]])
+
+    gap_shndx = []
+    rel_Fixups = []
+    pieces = list(live_pieces)
+    for gi, (g_start, g_end) in enumerate(gaps):
+        g_name = f".gap_{sub_vram + g_start:x}"
+        foff = len(out)
+        out.extend(raw[g_start:g_end])
+        g_sh = len(new_shdrs)
+        gap_shndx.append(g_sh)
+        new_shdrs.append([add_name(g_name), 1, data_sh[2], 0, foff, g_end - g_start, 0, 0, 1, 0])
+        pieces.append((Path(out_obj), g_name, (sub_vram - vram) + g_start))
+        if gap_rels[gi]:
+            pad4()
+            r_foff = len(out)
+            for ro, ri in gap_rels[gi]:
+                out.extend(struct.pack("<II", ro, ri))
+            rel_Fixups.append(len(new_shdrs))
+            new_shdrs.append([add_name(".rel" + g_name), SHT_REL, 0, 0, r_foff, len(gap_rels[gi]) * 8, 0, g_sh, 4, 8])
+
+    for k in range(1, len(symtab) // 16):
+        st_name, st_val, st_sz, st_info, st_other, st_shndx = struct.unpack_from("<IIIBBH", symtab, k * 16)
+        bind, stype = st_info >> 4, st_info & 0xF
+        if st_shndx == data_idx:
+            if bind == 0:
+                st_info = 0
+                st_shndx = 0
+                st_val = 0
+            else:
+                gi = bisect_right(gap_starts, st_val) - 1
+                if gi >= 0 and (gaps[gi][0] <= st_val < gaps[gi][1] or (st_val == total and gaps[gi][1] == total)):
+                    st_shndx = gap_shndx[gi]
+                    st_val = st_val - gaps[gi][0]
+                else:
+                    nm = strtab[st_name:strtab.index(b"\0", st_name)].decode()
+                    abs_syms.append((nm, sub_vram + st_val))
+                    st_shndx = 0
+                    st_val = 0
+                    st_sz = 0
+        elif st_shndx in old_to_new:
+            st_shndx = old_to_new[st_shndx]
+        elif st_shndx < e_shnum and st_shndx != 0:
+            st_shndx = 0
+            st_val = 0
+        struct.pack_into("<IIIBBH", symtab, k * 16, st_name, st_val, st_sz, st_info, st_other, st_shndx)
+
+    pad4()
+    sym_foff = len(out)
+    out.extend(symtab)
+    new_sym_idx = len(new_shdrs)
+    new_shdrs.append([add_name(".symtab"), SHT_SYMTAB, 0, 0, sym_foff, len(symtab), 0, sym_sh[7], 4, 16])
+
+    str_foff = len(out)
+    out.extend(strtab)
+    new_str_idx = len(new_shdrs)
+    new_shdrs[new_sym_idx][6] = new_str_idx
+    new_shdrs.append([add_name(".strtab"), 3, 0, 0, str_foff, len(strtab), 0, 0, 1, 0])
+
+    for r_idx in rel_Fixups:
+        new_shdrs[r_idx][6] = new_sym_idx
+
+    shstr_name_off = add_name(".shstrtab")
+    shstr_foff = len(out)
+    out.extend(shstr)
+    new_shstr_idx = len(new_shdrs)
+    new_shdrs.append([shstr_name_off, 3, 0, 0, shstr_foff, len(shstr), 0, 0, 1, 0])
+
+    pad4()
+    new_shoff = len(out)
+    for s in new_shdrs:
+        out.extend(struct.pack("<10I", *s))
+    struct.pack_into("<I", out, 0x20, new_shoff)
+    struct.pack_into("<HHH", out, 0x2E, 40, len(new_shdrs), new_shstr_idx)
+    Path(out_obj).parent.mkdir(parents=True, exist_ok=True)
+    Path(out_obj).write_bytes(out)
+    return sorted(pieces, key=lambda p: p[2])

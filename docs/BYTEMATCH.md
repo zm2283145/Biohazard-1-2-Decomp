@@ -16,8 +16,8 @@ rebuilt the full retail file byte for byte.
 The US and PAL reports track the main executable and every program overlay on each disc.
 Both US revisions of the first game share a serial. Their version suffixes keep them separate.
 Each regional build reuses Japanese C where the linked bytes match at the regional address.
-The verifier checks the entire unpacked gameplay overlay, the main executable's text and each
-other linked overlay's text. A link can include bytes from the original disc to fill gaps.
+The verifier checks the entire unpacked gameplay overlay and the loaded text and initialized data
+of the main executable and each other linked overlay. A link can include bytes from the original disc to fill gaps.
 Only live C sections with matching addresses and sizes earn credit. The PAL release of File #2
 also includes five language overlays. Files without a verified link retain their measured size
 and zero credit.
@@ -35,7 +35,7 @@ The report follows the same folders and filename suffixes as the build. A file e
 Source links use `src/` and `libraries/`. A move or split can change which files are fully
 linked even when the same functions still match.
 
-Five Japanese switches in `tools/build.py` use the original tables because their compiled
+Seven Japanese switches in `tools/build.py` use the original tables because their compiled
 entries differ. The matching instructions count as code. Those tables receive no data
 credit and their source files remain incomplete.
 
@@ -49,11 +49,12 @@ credit and their source files remain incomplete.
   credit for its matching functions but no fully linked bytes. Source files approximate the
   original compilation units. Unknown functions without a source stay in separate units.
 * **Data** covers initialized, file-backed data ranges in the split configurations. These include
-  some unsplit VU microcode. GAME.BIN earns credit for compiler-generated switch tables that
-  appear in the loaded data at the correct address and survive the full file comparison. The
-  source that owns the switch gets those bytes. They count as fully linked data only when all
-  known functions in that source also match. Alignment gaps, original assembly and constants
-  checked in NOLOAD sections earn no data credit. Headers, ELF tails and BSS are outside both bars.
+  some unsplit VU microcode. Each executable and overlay earns credit for live read-only data
+  sections (switch tables, lookup tables and string literals) linked into `.load0` at the retail
+  address that survive the full file comparison. The source that owns the section gets those
+  bytes. They count as fully linked data only when all known functions in that source also match.
+  Alignment gaps, original assembly and constants checked in NOLOAD sections earn no data credit.
+  Headers, ELF tails and BSS are outside both bars.
 * **Functions** includes sized retail labels and additional functions with a verified linked
   section, especially reused HTTPS code in DNAS. The [upstream tables](../PROGRESS.md) count
   sized labels only, exclude the original handwritten routines and treat 37 assembly routines
@@ -66,8 +67,9 @@ Unidentified code still contributes to the total code bytes. Use the byte bars f
 comparisons. The number of functions remaining outside Japan is unknown.
 
 A regional source file earns fully linked credit only when every known function in the
-corresponding Japanese unit links in that release. The regional linker also verifies each
-switch destination against the disc before placing the table in the output. Identifying the
+corresponding Japanese unit links in that release. The regional linkers also verify each
+relocated switch destination and read-only literal against the disc before placing the section in
+the output. Identifying the
 address of a constant alone earns no data credit.
 
 Choose an executable or overlay to see its code and data together. Game code, Sony SDK,

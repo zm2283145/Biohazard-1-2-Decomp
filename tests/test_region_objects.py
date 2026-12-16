@@ -83,5 +83,48 @@ class RegionalObjects(unittest.TestCase):
         self.assertFalse(list(corroborate(placed)))
 
 
+    def test_live_rodata_validation_and_bounds(self):
+        from region_progress import baseline
+
+        source = "src/engine/maths/geom.c"
+        data_bytes = bytes(range(32))
+        table = dict(name="first", address=self.base + 128, size=12)
+        mod = dict(self.module, matches=[dict(self.link, source=source)], data_sha256=objects.digest(data_bytes), tables=[table])
+        doc = dict(self.doc, modules={"main": mod})
+        with patch.dict(self.rows[0], source=source), patch.dict(self.rows[1], source=source):
+            rows, incomplete = self.validate(doc, retail={"main": (self.base, bytes(128), data_bytes)})
+        report_doc = baseline(self.spec, incomplete=incomplete, objects=rows,
+                              object_tables={"main": (self.base, mod["tables"])})
+        self.assertEqual((report_doc["measures"]["matched_data"], report_doc["measures"]["complete_data"]), ("12", "0"))
+
+        with patch.dict(self.rows[0], source=source), self.assertRaises(ValueError):
+            self.validate(doc, retail={"main": (self.base, bytes(128), bytes(32))})
+        for bad_table in (dict(name="second", address=self.base + 128, size=8),
+                          dict(name="first", address=self.base + 124, size=8),
+                          dict(name="first", address=self.base + 130, size=8),
+                          dict(name="first", address=self.base + 156, size=8),
+                          dict(name="first", address=self.base + 128, size=0)):
+            with patch.dict(self.rows[0], source=source), self.assertRaises(ValueError):
+                self.validate(dict(self.doc, modules={"main": dict(mod, tables=[bad_table])}))
+        with patch.dict(self.rows[0], source=source), self.assertRaises(ValueError):
+            self.validate(dict(self.doc, modules={"main": dict(mod, tables=[table, table])}))
+
+    def test_rodata_matches_and_overlap_exclusion(self):
+        code = bytes(32)
+        raw_table = struct.pack("<II", 0, 16) + b"ok\x00\x00"
+        f_gcc = Function("fn", "", Path(), code, [], raw_table, set(),
+                         ((0, "R_MIPS_32", ".text.fn"), (4, "R_MIPS_32", ".text.fn")))
+        data = bytes(8) + struct.pack("<II", self.base + 0x40, self.base + 0x50) + b"ok\x00\x00"
+        self.assertTrue(objects.rodata_matches(f_gcc, self.base + 0x40, {".rodata.fn": 0x200008}, data, 0x200000))
+        self.assertFalse(objects.rodata_matches(f_gcc, self.base + 0x44, {".rodata.fn": 0x200008}, data, 0x200000))
+        self.assertFalse(objects.rodata_matches(f_gcc, self.base + 0x40, {".rodata.fn": 0x200004}, data, 0x200000))
+
+        f2 = Function("other", "", Path(), code, [], b"ok\x00\x00", set())
+        selected = [(self.base, f_gcc, {}, 0x200008), (self.base + 32, f2, {}, 0x200010)]
+        self.assertEqual(objects.exclude_overlapping_tables(selected), [])
+        disjoint = [(self.base, f_gcc, {}, 0x200008), (self.base + 32, f2, {}, 0x200014)]
+        self.assertEqual(objects.exclude_overlapping_tables(disjoint), disjoint)
+
+
 if __name__ == "__main__":
     unittest.main()

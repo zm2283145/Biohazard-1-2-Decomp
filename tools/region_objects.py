@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build
 import bytematch
 import mwo_sections
-from outbreak_regions import VERSIONS, sections
+from outbreak_regions import VERSIONS, loaded_sections
 from outbreak_report import CREDIT
 
 OUT = ROOT / "build/regions"
@@ -53,22 +53,31 @@ def validated_rows(version, evidence, inputs, donors, retail=None):
     for name, group in evidence["modules"].items():
         if name == "game" or name not in donors or name not in spec["sizes"]:
             raise ValueError(f"{version}: invalid object module {name}")
-        size = spec["sizes"][name][0]
-        if (not isinstance(group, dict) or set(group) != {"address", "text_sha256", "matches"}
+        size, data_size = spec["sizes"][name]
+        base_keys = {"address", "text_sha256", "matches"}
+        has_tables = isinstance(group, dict) and ("tables" in group or "data_sha256" in group)
+        want_keys = base_keys | ({"data_sha256", "tables"} if has_tables else set())
+        if (not isinstance(group, dict) or set(group) != want_keys
                 or not group["matches"] or not isinstance(group["text_sha256"], str)
-                or not isinstance(group["matches"], list) or not re.fullmatch("[0-9a-f]{64}", group["text_sha256"])):
+                or not isinstance(group["matches"], list) or not re.fullmatch("[0-9a-f]{64}", group["text_sha256"])
+                or (has_tables and (not isinstance(group["data_sha256"], str)
+                                    or not re.fullmatch("[0-9a-f]{64}", group["data_sha256"])
+                                    or not isinstance(group["tables"], list)))):
             raise ValueError(f"{version}: invalid object evidence for {name}")
         base = group["address"]
-        if type(base) is not int or base % 4 or not 0x100000 <= base < base + size <= 0x2000000:
+        if type(base) is not int or base % 4 or not 0x100000 <= base < base + size + data_size <= 0x2000000:
             raise ValueError(f"{version}: invalid load address for {name}")
         # All retail main ELFs load their first segment at 0x100000. Their
         # file offsets vary, but sections() already strips the headers.
         if name == "main" and base != 0x100000:
             raise ValueError(f"{version}: wrong main load address")
         if retail is not None:
-            addr, text, data = retail[name]
-            if addr != base or [len(text), data] != spec["sizes"][name] or digest(text) != group["text_sha256"]:
+            addr, text, data_item = retail[name]
+            actual_data_size = data_item if isinstance(data_item, int) else len(data_item)
+            if addr != base or [len(text), actual_data_size] != spec["sizes"][name] or digest(text) != group["text_sha256"]:
                 raise ValueError(f"{version}: mismatched retail text for {name}")
+            if has_tables and isinstance(data_item, (bytes, bytearray)) and digest(data_item) != group["data_sha256"]:
+                raise ValueError(f"{version}: mismatched retail data for {name}")
         approved = {r["name"]: r for r in donors[name] if eligible(r)}
         rows, seen, end = [], set(), base
         for match in group["matches"]:
@@ -84,19 +93,56 @@ def validated_rows(version, evidence, inputs, donors, retail=None):
             rows.append(dict(match, status=row["status"]))
             seen.add(symbol)
             end = start + length
+        data_end = base + size
+        for table in group.get("tables", ()):
+            if not isinstance(table, dict) or set(table) != {"name", "address", "size"}:
+                raise ValueError(f"{version}: invalid regional table fields for {name}")
+            tname, tstart, tlen = table["name"], table["address"], table["size"]
+            if (tname not in seen or type(tstart) is not int or type(tlen) is not int
+                    or tstart % 4 or tlen <= 0
+                    or not data_end <= tstart < tstart + tlen <= base + size + data_size):
+                raise ValueError(f"{version}: invalid {name} table {tname}")
+            data_end = tstart + tlen
         used = {r["source"] for r in rows}
         incomplete.update(r["source"] for r in donors[name] if r["source"] in used and r["name"] not in seen)
         result[name] = rows
     return result, incomplete
 
 
-def compiled_functions(elf, module, rows, base, text):
+def rodata_matches(f, start, symbols, data, data_base):
+    """Verify relocated switch destinations and literal bytes against the disc's initialized data."""
+    from us_gameplay import LOCAL_RODATA
+
+    tables = [a for name, a in symbols.items() if name.startswith(LOCAL_RODATA)]
+    if not f.table:
+        return not tables
+    if len(tables) != 1 or tables[0] % 4:
+        return False
+    offset = tables[0] - data_base
+    if not 0 <= offset <= len(data) - len(f.table):
+        return False
+    expected = bytearray(f.table)
+    for r_off, kind, sym in f.table_relocations:
+        if (kind != "R_MIPS_32" or sym not in (f.name, ".text." + f.name)
+                or r_off % 4 or not 0 <= r_off <= len(expected) - 4):
+            return False
+        delta, = struct.unpack_from("<I", expected, r_off)
+        if delta % 4 or delta >= len(f.code):
+            return False
+        struct.pack_into("<I", expected, r_off, start + delta)
+    return data[offset:offset + len(expected)] == expected
+
+
+def compiled_functions(elf, module, rows, base, text, data=b""):
     """Check the live JP map and each donor's unlinked object, including lender paths."""
     from us_gameplay import Function, references
 
     folder = ROOT / "build" / elf / module
-    entries = re.findall(r"^ \.text\.(\S+)\s+(0x\w+)\s+(0x\w+) (\S+)$", (folder / "link.map").read_text(), re.M)
+    map_load0 = (folder / "link.map").read_text().split("\n.load0 ", 1)[1].split("\n.load0_bss", 1)[0]
+    entries = re.findall(r"^ \.text\.(\S+)\s+(0x\w+)\s+(0x\w+) (\S+)$", map_load0, re.M)
     mapped = {(name, int(a, 16), int(n, 16), ROOT / obj) for name, a, n, obj in entries}
+    ro_entries = re.findall(r"^ \.rodata\.(\S+)\s+(0x\w+)\s+(0x\w+) (\S+)$", map_load0, re.M)
+    mapped_ro = {(name, int(n, 16), ROOT / obj) for name, _, n, obj in ro_entries}
     files = defaultdict(list)
     for row in rows:
         if not eligible(row):
@@ -109,33 +155,66 @@ def compiled_functions(elf, module, rows, base, text):
         files[obj].append(row)
 
     for obj, members in files.items():
+        sh_names = [nm for nm, _ in mwo_sections.sections(obj)]
+        shared_ro = build.shared_rodata(obj) is not None
         listing = build.run([build.CROSS + "readelf", "-Wrs", obj])
         local = {line.split()[-1] for line in listing.splitlines() if re.search(r"FUNC\s+LOCAL", line)}
+        at_shndx = {}
         rels = defaultdict(list)
         section = ""
         for line in listing.splitlines():
             if line.startswith("Relocation section "):
                 section = line.split("'")[1].removeprefix(".rel")
-            elif section.startswith(".text.") and re.match(r"^[0-9a-fA-F]{8} ", line):
+            elif (section.startswith(".text.") or section.startswith(".rodata.")) and re.match(r"^[0-9a-fA-F]{8} ", line):
                 offset, _, kind, _, *names = line.split()
                 rels[section].append((int(offset, 16), kind, names[0] if len(names) == 1 else ""))
+            else:
+                parts = line.split()
+                if len(parts) >= 8 and parts[0].endswith(":") and parts[7].startswith("@"):
+                    at_shndx[parts[7]] = parts[6]
         for row in members:
-            section = ".text." + row["name"]
+            name = row["name"]
+            section = ".text." + name
+            ro_section = ".rodata." + name
             refs = rels[section]
-            # Tables, local constants and section-relative relocations require
-            # separate placements. Do not turn them into absolute symbols.
-            if any(not re.fullmatch(r"[a-zA-Z_]\w*", symbol) for _, _, symbol in refs):
+            ro_subs = [nm for nm in sh_names if nm == ro_section or nm.startswith(ro_section + ".")]
+            has_single_ro = len(ro_subs) == 1 and ro_subs[0] == ro_section and not shared_ro
+            ro_idx = str(sh_names.index(ro_section)) if has_single_ro else None
+
+            table = b""
+            ro_rels = ()
+            allowed = True
+            need_ro = False
+            for _, _, symbol in refs:
+                if re.fullmatch(r"[a-zA-Z_]\w*", symbol):
+                    continue
+                if has_single_ro and (symbol == ro_section or (symbol.startswith("@") and at_shndx.get(symbol) == ro_idx)):
+                    need_ro = True
+                    continue
+                allowed = False
+                break
+            if not allowed:
                 continue
+            if need_ro or has_single_ro:
+                if not data or not has_single_ro:
+                    continue
+                table = mwo_sections.section_bytes(obj, ro_section)
+                if (name, len(table), obj) not in mapped_ro:
+                    continue
+                ro_rels = tuple(rels[ro_section])
+                if any(k != "R_MIPS_32" or s not in (name, section) for _, k, s in ro_rels):
+                    continue
             code = mwo_sections.section_bytes(obj, section)
             start = row["address"] - base
             if len(code) != row["size"] or not 0 <= start <= len(text) - len(code):
-                raise ValueError(f"{elf}.{module}: wrong JP size for {row['name']}")
-            f = Function(row["name"], row["source"], obj, code, refs, b"", local)
-            if references(f, text[start:start + len(code)]) is not None:
+                raise ValueError(f"{elf}.{module}: wrong JP size for {name}")
+            f = Function(name, row["source"], obj, code, refs, table, local, ro_rels)
+            jp_refs = references(f, text[start:start + len(code)])
+            if jp_refs is not None and rodata_matches(f, row["address"], jp_refs, data, base + len(text)):
                 yield f
 
 
-def placements(functions, base, text):
+def placements(functions, base, text, data=b""):
     """GCC and MWCC use different alignments. Require a direct call or a return boundary."""
     from us_gameplay import called_placements, references, shape
 
@@ -160,6 +239,7 @@ def placements(functions, base, text):
         if key in index:
             index[key].append(i)
     found = defaultdict(list)
+    data_base = base + len(text)
     for f in functions:
         n = len(f.code)
         if n < 32:
@@ -169,7 +249,7 @@ def placements(functions, base, text):
             if off + n > len(text):
                 continue
             symbols = references(f, text[off:off + n])
-            if symbols is not None:
+            if symbols is not None and rodata_matches(f, base + off, symbols, data, data_base):
                 choices.append((base + off, symbols))
         if len(choices) != 1:
             continue
@@ -190,11 +270,25 @@ def placements(functions, base, text):
     yield from sorted(placed + list(extra), key=lambda p: p[0])
 
 
-def relink(directory, functions, base, text):
-    """Require corroborated relocation targets and an exact GNU ld link for the whole text."""
+def exclude_overlapping_tables(selected):
+    """Drop all functions involved in an overlapping read-only data claim."""
+    with_tables = sorted((t, t + len(f.table), f.name) for _, f, _, t in selected if t is not None)
+    conflicts = set()
+    for i, (s1, e1, n1) in enumerate(with_tables):
+        for s2, e2, n2 in with_tables[i + 1:]:
+            if s2 >= e1:
+                break
+            conflicts.update((n1, n2))
+    if not conflicts:
+        return selected
+    return [entry for entry in selected if entry[1].name not in conflicts]
+
+
+def relink(directory, functions, base, text, data=b""):
+    """Require corroborated relocation targets and an exact GNU ld link for text and live rodata."""
     from us_gameplay import corroborate, link
 
-    selected = list(corroborate(list(placements(functions, base, text))))
+    selected = exclude_overlapping_tables(list(corroborate(list(placements(functions, base, text, data)))))
     while selected:
         included = {f.name for _, f, _, _ in selected}
         closed = [(a, f, refs, table) for a, f, refs, table in selected if f.local & refs.keys() <= included]
@@ -204,10 +298,16 @@ def relink(directory, functions, base, text):
     if not selected:
         return
     directory.mkdir(parents=True, exist_ok=True)
-    link(directory, text, base, len(text), selected)
+    link(directory, text + data, base, len(text), selected, header=0)
     (directory / "GAME.BIN").replace(directory / "linked.text")
     matches = [dict(name=f.name, source=f.source, address=a, size=len(f.code)) for a, f, _, _ in selected]
-    return dict(address=base, text_sha256=digest(text), matches=matches)
+    tables = sorted([dict(name=f.name, address=t, size=len(f.table))
+                     for _, f, _, t in selected if t is not None], key=lambda e: e["address"])
+    result = dict(address=base, text_sha256=digest(text), matches=matches)
+    if data or tables:
+        result["data_sha256"] = digest(data)
+        result["tables"] = tables
+    return result
 
 
 def main(versions):
@@ -225,27 +325,28 @@ def main(versions):
         if bytematch.sha256(path) != manifest[elf]["audit"] or bytematch.references(game) != manifest[elf]["retail"]:
             raise ValueError(f"{elf}: stale JP audit or rebuild")
         donors = bytematch.staged_rows(path, game)
-        jp = sections(elf)
-        functions = {name: list(compiled_functions(elf, name, rows, *jp[name][:2]))
+        jp = loaded_sections(elf)
+        functions = {name: list(compiled_functions(elf, name, rows, *jp[name]))
                      for name, rows in donors.items() if name != "game"}
         for version in targets:
             spec = VERSIONS[version]
-            retail = sections(version)
+            retail = loaded_sections(version)
             directory = OUT / version
             (directory / "objects.json").unlink(missing_ok=True)
             modules = {}
-            for name, (base, text, _) in retail.items():
+            for name, (base, text, data) in retail.items():
                 if name not in functions:
                     continue
-                group = relink(directory / name, functions[name], base, text)
+                group = relink(directory / name, functions[name], base, text, data)
                 if group:
                     modules[name] = group
             doc = dict(version=version, inputs=inputs, tools=object_tools(), retail=spec["files"], modules=modules)
             rows, _ = validated_rows(version, doc, inputs, donors, retail)
             total = sum(len(group) for group in rows.values())
             count = sum(r["size"] for group in rows.values() for r in group)
+            ro_bytes = sum(t["size"] for group in modules.values() for t in group.get("tables", ()))
             (directory / "objects.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
-            print(f"{version}: {total} additional verified functions, {count:,} code bytes")
+            print(f"{version}: {total} additional verified functions, {count:,} code bytes, {ro_bytes:,} rodata bytes")
 
 
 if __name__ == "__main__":

@@ -37,8 +37,8 @@ def unpack(data):
     raise ValueError("missing overlay terminator")
 
 
-def sections(version):
-    """Read each executable's loaded text and initialized data, excluding header, BSS and tail."""
+def loaded_sections(version):
+    """Read each executable's loaded text and initialized data bytes, excluding header, BSS and tail."""
     spec = VERSIONS[version]
     result = {}
     for path, digest in spec["files"].items():
@@ -51,19 +51,24 @@ def sections(version):
             end = spec["main_end"]
             if kind != 1 or not offset < end < offset + size <= len(raw):
                 raise ValueError(f"{version}: invalid load segment")
-            name, text = "main", raw[offset:end]
-            data = offset + size - end
+            name, text, data = "main", raw[offset:end], raw[end:offset + size]
         else:
             raw = unpack(raw)
-            load, size, data = struct.unpack_from("<III", raw, 8)
-            if len(raw) != 64 + size + data:
+            load, size, data_len = struct.unpack_from("<III", raw, 8)
+            if len(raw) != 64 + size + data_len:
                 raise ValueError(f"{path}: header disagrees with overlay length")
             address, text = load + 64, raw[64:64 + size]
+            data = raw[64 + size:64 + size + data_len]
             name = raw[32:64].split(b"\0")[0].decode("ascii").lower().removesuffix(".bin")
         if not name or name in result or len(text) % 4:
             raise ValueError(f"{version}: invalid module {name!r}")
         result[name] = (address, text, data)
     return result
+
+
+def sections(version):
+    """Read each executable's loaded text and initialized data byte count."""
+    return {name: (address, text, len(data)) for name, (address, text, data) in loaded_sections(version).items()}
 
 
 def modules(version):

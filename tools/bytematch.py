@@ -82,6 +82,10 @@ def partial_sources(label, rows):
     return {r["source"] for r in rows if r["name"] in build.ASM_GAME_TABLES.get(label, ())}
 
 
+def partial_pairs(game, groups):
+    return {(module, s) for module, rows in groups.items() for s in partial_sources(f"{game}.{module}", rows)}
+
+
 def inventory(label, texts, linked, cfg, tables):
     game, module = label.split(".")
     elf = VERSIONS[game]["elf"]
@@ -90,7 +94,8 @@ def inventory(label, texts, linked, cfg, tables):
     definitions, assembly, drafts = source_index(label)
     ranges = list(segments(cfg))
     code = [(a, a + size) for a, size, kind in ranges if kind == "asm"]
-    data = sum(size for _, size, kind in ranges if kind != "asm")
+    data_ranges = [(a, a + size) for a, size, kind in ranges if kind != "asm"]
+    data = sum(b - a for a, b in data_ranges)
     rows = []
     seen = set()
     end = 0
@@ -135,7 +140,7 @@ def inventory(label, texts, linked, cfg, tables):
         raise ValueError(f"{label}: missing linked functions")
     return rows, units_for(module, rows, sum(b - a for a, b in code), data,
                            incomplete=partial_sources(label, rows),
-                           tables=tables if module == "game" else None, data_start=code[-1][1]), tables
+                           tables=tables, data_ranges=data_ranges), tables
 
 
 def reference_hashes(game):
@@ -187,11 +192,10 @@ def write_reports(results):
     for game, spec in VERSIONS.items():
         elf = spec["elf"]
         hashes = references(game)
-        rows, units, gameplay_tables = [], [], []
+        rows, units, module_tables = [], [], {}
         for module in ["main", *spec["overlays"]]:
             records, parts, tables = results[game + "." + module]
-            if module == "game":
-                gameplay_tables = tables
+            module_tables[module] = tables
             rows.extend(records)
             units.extend(parts)
         doc = report(units)
@@ -205,7 +209,7 @@ def write_reports(results):
             writer.writeheader()
             for row in rows:
                 writer.writerow({**row, "address": hex(row["address"])})
-        manifest[elf] = dict(retail=hashes, report=sha256(dest), audit=sha256(audit), tables=gameplay_tables)
+        manifest[elf] = dict(retail=hashes, report=sha256(dest), audit=sha256(audit), tables=module_tables)
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
@@ -228,9 +232,10 @@ def validate(doc, *, incomplete=()):
         if (len(matches) != m["matched_functions"] or len(functions) != m["total_functions"]
                 or sum(int(f["size"]) for f in matches) != int(m["matched_code"])
                 or (functions and size != code) or int(m["matched_data"]) != linked_data
-                or (linked_data and (not matches or linked_data != data or meta["module_name"] != "game"))
+                or (linked_data and (not matches or linked_data != data))
                 or sum(int(s["size"]) for s in unit["sections"]) != code + data
                 or meta["complete"] != bool(path and path not in incomplete
+                                             and (meta["module_name"], path) not in incomplete
                                              and (meta["module_name"], path) not in assembly
                                              and functions and len(matches) == len(functions))
                 or int(m["complete_code"]) != (code if meta["complete"] else 0)
@@ -253,7 +258,7 @@ def verify():
                 or from_metadata(game, audit, info["tables"]) != json.loads(path.read_text())):
             raise ValueError(f"{elf}: stale or modified report")
         doc = json.loads(path.read_text())
-        validate(doc, incomplete=partial_sources(game + ".game", staged_rows(audit, game)["game"]))
+        validate(doc, incomplete=partial_pairs(game, staged_rows(audit, game)))
         m = doc["measures"]
         print(f"{elf}: {m['matched_code']}/{m['total_code']} code, {m['matched_data']}/{m['total_data']} data, "
               f"{m['complete_code_percent']:.2f}% fully linked, {m['matched_functions']}/{m['total_functions']} functions")
@@ -288,14 +293,15 @@ def from_metadata(game, path, tables):
     groups = staged_rows(path, game)
     spec = VERSIONS[game]
     modules = ["main", *spec["overlays"]]
-    if set(groups) != set(modules):
+    if set(groups) != set(modules) or not isinstance(tables, dict) or set(tables) != set(modules):
         raise ValueError(f"{game}: wrong target inventory")
     units = []
     for module in modules:
         cfg = ROOT / "config" / spec["elf"] / (module + ".yaml")
         ranges = list(segments(yaml.safe_load(cfg.read_text())))
         code = [(a, a + n) for a, n, kind in ranges if kind == "asm"]
-        data = sum(n for _, n, kind in ranges if kind != "asm")
+        data_ranges = [(a, a + n) for a, n, kind in ranges if kind != "asm"]
+        data = sum(hi - lo for lo, hi in data_ranges)
         end, seen = 0, set()
         for row in groups[module]:
             a, n = row["address"], row["size"]
@@ -306,7 +312,7 @@ def from_metadata(game, path, tables):
             end = a + n
         units.extend(units_for(module, groups[module], sum(hi - lo for lo, hi in code), data,
                                incomplete=partial_sources(game + "." + module, groups[module]),
-                               tables=tables if module == "game" else None, data_start=code[-1][1]))
+                               tables=tables[module], data_ranges=data_ranges))
     return report(units)
 
 
@@ -321,7 +327,7 @@ def prepare(directory):
         if sha256(audit) != manifest[elf]["audit"] or reference_hashes(game) != manifest[elf]["retail"]:
             raise ValueError(f"{elf}: metadata or reference digest changed")
         doc = from_metadata(game, audit, manifest[elf]["tables"])
-        validate(doc, incomplete=partial_sources(game + ".game", staged_rows(audit, game)["game"]))
+        validate(doc, incomplete=partial_pairs(game, staged_rows(audit, game)))
         payload = (json.dumps(doc, separators=(",", ":")) + "\n").encode()
         if hashlib.sha256(payload).hexdigest() != manifest[elf]["report"]:
             raise ValueError(f"{elf}: JSON differs from verified build")
@@ -350,8 +356,10 @@ def generate():
         tables = []
         for obj, section, address, size in build.LINKED_RODATA:
             name = section.removeprefix(".rodata.")
+            if name not in functions and "." in name and name.rsplit(".", 1)[1].isdigit():
+                name = name.rsplit(".", 1)[0]
             if not section.startswith(".rodata.") or name not in functions or functions[name][0] != obj:
-                raise ValueError(f"{label}: switch table without its owning function: {section}")
+                raise ValueError(f"{label}: live rodata section without its owning function: {section}")
             tables.append(dict(name=name, address=address, size=size))
         tables.sort(key=lambda entry: entry["address"])
         results[label] = inventory(label, texts, linked, yaml.safe_load(config.read_text()), tables)

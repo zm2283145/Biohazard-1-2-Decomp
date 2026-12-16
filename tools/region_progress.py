@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import bytematch
 import region_objects
 from bytematch import OUT, validate
-from outbreak_regions import VERSIONS, sections, unpack
+from outbreak_regions import VERSIONS, loaded_sections, unpack
 from outbreak_report import CREDIT, MODULES, report, units_for
 
 PROGRESS = ROOT / "config/progress"
@@ -26,7 +26,7 @@ REGIONS = {
 FIELDS = ("address", "size", "name", "source")
 
 
-def baseline(spec, gameplay=(), incomplete=(), objects=None, tables=None, base=None):
+def baseline(spec, gameplay=(), incomplete=(), objects=None, tables=None, base=None, object_tables=None):
     """Use measured sizes for every module, including the ones without a source link."""
     sizes = spec["sizes"]
     if "main" not in sizes or len(sizes) != len(spec["files"]):
@@ -37,9 +37,16 @@ def baseline(spec, gameplay=(), incomplete=(), objects=None, tables=None, base=N
                 or any(type(n) is not int or n <= 0 or n % 4 for n in pair)):
             raise ValueError(f"invalid section sizes for {name}")
         rows = gameplay if name == "game" else (objects or {}).get(name, [])
+        if name == "game":
+            mod_tables = tables
+            data_start = base + pair[0] if base is not None else None
+        elif object_tables and name in object_tables:
+            mod_base, mod_tables = object_tables[name]
+            data_start = mod_base + pair[0]
+        else:
+            mod_tables, data_start = None, None
         units.extend(units_for(name, rows, *pair, incomplete=incomplete,
-                               tables=tables if name == "game" else None,
-                               data_start=base + pair[0] if base is not None else None))
+                               tables=mod_tables, data_start=data_start))
     doc = report(units)
     validate(doc, incomplete=incomplete)
     return doc
@@ -178,12 +185,14 @@ def regional_reports(region, stage, discs, inputs):
         source = ROOT / "build/regions" / version / "objects.json" if stage else target
         evidence = json.loads(source.read_text())
         objects, partial = region_objects.validated_rows(version, evidence, inputs, donors, discs.get(version))
+        object_tables = {name: (group["address"], group.get("tables", []))
+                         for name, group in evidence["modules"].items()}
         metadata = encode(evidence)
         if stage:
             pending[target] = metadata
         if not isinstance(tables, list):
             raise ValueError(f"{version}: missing gameplay table records")
-        doc = baseline(spec, rows, incomplete | partial, objects, tables, base)
+        doc = baseline(spec, rows, incomplete | partial, objects, tables, base, object_tables)
         reports[version] = doc
         manifest[version] = dict(address=base, overlay_sha256=overlay, retail=spec["files"]["BIN/2.DAT"],
                                  audit=digest(payload), objects=digest(metadata), report=digest(encode(doc)),
@@ -213,8 +222,8 @@ def generate(verify=False, stage=()):
             if not re.fullmatch(r"SL(?:US|ES)_\d{3}\.\d{2}(?:_v\d\.\d{2})?", version):
                 raise ValueError(f"invalid retail version {version}")
             if verify or stage:
-                retail = sections(version)
-                sizes = {name: [len(text), data] for name, (_, text, data) in retail.items()}
+                retail = loaded_sections(version)
+                sizes = {name: [len(text), len(data)] for name, (_, text, data) in retail.items()}
                 if sizes != VERSIONS[version]["sizes"]:
                     raise ValueError(f"{version}: section sizes differ from the disc")
                 discs[version] = retail

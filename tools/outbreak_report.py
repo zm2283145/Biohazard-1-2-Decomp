@@ -111,33 +111,41 @@ def report(units):
     return dict(version=2, measures=summarize([u["measures"] for u in units]), categories=categories, units=units)
 
 
-def table_sizes(rows, tables, start, size):
-    """Each live gameplay switch table belongs to exactly one matching C function."""
+def table_sizes(rows, tables, data_ranges):
+    """Each live read-only data section belongs to one matching C function within initialized data."""
     sources = {r["name"]: r["source"] for r in rows if r["status"] in CREDIT}
     sizes = defaultdict(int)
-    end = start
     if not isinstance(tables, list):
-        raise ValueError("expected a list of switch tables")
+        raise ValueError("expected a list of live data sections")
+    end = data_ranges[0][0] if data_ranges else 0
     for table in tables:
         if not isinstance(table, dict) or set(table) != {"name", "address", "size"}:
-            raise ValueError("unexpected switch table metadata")
+            raise ValueError("unexpected live data section metadata")
         name, address, length = table["name"], table["address"], table["size"]
         if (not isinstance(name, str) or not sources.get(name)
-                or type(address) is not int or type(length) is not int or address % 4 or length % 4
-                or not end <= address < address + length <= start + size):
-            raise ValueError("invalid or overlapping gameplay switch table")
+                or type(address) is not int or type(length) is not int or address % 4 or length <= 0
+                or address < end
+                or not any(lo <= address < address + length <= hi for lo, hi in data_ranges)):
+            raise ValueError("invalid or overlapping live data section")
         sizes[sources[name]] += length
         end = address + length
     return sizes
 
 
-def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None, data_start=None):
+def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None, data_start=None, data_ranges=None):
     """Keep all of a source's functions together, including omitted functions with known definitions."""
+    if module not in MODULES:
+        raise ValueError(f"unknown module: {module}")
     groups = defaultdict(list)
     partial = set(incomplete)
-    if tables is not None and (module != "game" or data_start is None):
-        raise ValueError("switch tables need the gameplay data range")
-    linked = table_sizes(rows, tables, data_start, data_size) if tables is not None else {}
+    if tables is not None:
+        if data_ranges is None:
+            if data_start is None:
+                raise ValueError("live data sections need initialized data bounds")
+            data_ranges = [(data_start, data_start + data_size)] if data_size else []
+        if sum(hi - lo for lo, hi in data_ranges) != data_size:
+            raise ValueError("data ranges disagree with total data size")
+    linked = table_sizes(rows, tables, data_ranges) if tables is not None else {}
     remaining = text_size
     for row in rows:
         remaining -= row["size"]
@@ -154,6 +162,8 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
     if remaining:
         groups["unassigned/text"] = []
     unassigned = data_size - sum(linked.values())
+    if unassigned < 0:
+        raise ValueError(f"{module}: linked data exceeds initialized data")
     if unassigned:
         groups["unassigned/data"] = []
     units = []
@@ -190,7 +200,8 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         code = remaining if key == "unassigned/text" else sum(r["size"] for r in members)
         linked_data = linked.get(key, 0)
         data = unassigned if key == "unassigned/data" else linked_data
-        complete = bool(source and source not in partial and members and matches == len(members))
+        complete = bool(source and source not in partial and (module, source) not in partial
+                        and members and matches == len(members))
         metadata = dict(complete=complete, module_name=module, progress_categories=sorted(tags))
         if source:
             metadata["source_path"] = source

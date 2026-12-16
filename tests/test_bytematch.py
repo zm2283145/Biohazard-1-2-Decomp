@@ -24,8 +24,11 @@ class ReportTests(unittest.TestCase):
         partial = bytematch.partial_sources("f1.game", rows)
         self.assertEqual(partial, {rows[0]["source"]})
         self.assertFalse(bytematch.partial_sources("f2.game", rows))
-        doc = report(units_for("game", rows, 16, 32, incomplete=partial))
-        bytematch.validate(doc, incomplete=partial)
+        net_rows = [function("TopInfo_StepNotice", "version")]
+        pairs = bytematch.partial_pairs("f1", {"game": rows, "netwk": net_rows})
+        self.assertEqual(pairs, {("game", rows[0]["source"]), ("netwk", net_rows[0]["source"])})
+        doc = report(units_for("game", rows, 16, 32, incomplete=pairs))
+        bytematch.validate(doc, incomplete=pairs)
         m = doc["measures"]
         self.assertEqual((m["matched_code"], m["matched_data"], m["complete_code"]), ("16", "0", "0"))
 
@@ -44,18 +47,19 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn("shared", {c["id"] for c in doc["categories"]})
 
     def test_live_switch_tables(self):
-        rows = [function("dispatch", "shared")]
-        tables = [dict(name="dispatch", address=0x2000, size=12),
-                  dict(name="dispatch", address=0x2010, size=16)]
-        for complete in (True, False):
-            if not complete:
-                rows.append(function("missing", "draft"))
-            doc = report(units_for("game", rows, 48, 64, tables=tables, data_start=0x2000))
-            bytematch.validate(doc)
-            m = doc["measures"]
-            self.assertEqual((m["total_data"], m["matched_data"]), ("64", "28"))
-            self.assertEqual(m["complete_data"], "28" if complete else "0")
-            self.assertEqual(m["matched_code"], "16")
+        for module in ("game", "main"):
+            rows = [function("dispatch", "shared")]
+            tables = [dict(name="dispatch", address=0x2000, size=12),
+                      dict(name="dispatch", address=0x2010, size=17)]
+            for complete in (True, False):
+                if not complete:
+                    rows.append(function("missing", "draft"))
+                doc = report(units_for(module, rows, 48, 64, tables=tables, data_start=0x2000))
+                bytematch.validate(doc)
+                m = doc["measures"]
+                self.assertEqual((m["total_data"], m["matched_data"]), ("64", "29"))
+                self.assertEqual(m["complete_data"], "29" if complete else "0")
+                self.assertEqual(m["matched_code"], "16")
         unit = next(u for u in doc["units"] if u["functions"])
         unit["measures"]["matched_data"] = "32"
         with self.assertRaises(ValueError):
@@ -64,13 +68,18 @@ class ReportTests(unittest.TestCase):
     def test_reject_unsupported_tables(self):
         rows = [function("one", "shared"), function("two", "draft")]
         table = dict(name="one", address=0x2000, size=16)
-        for tables in ([table, table], [dict(table, address=0x1ffc)], [dict(table, size=36)],
-                       [dict(table, size=3)], [dict(table, size=0)], [dict(table, name="two")],
-                       [dict(table, name="unknown")], [dict(table, data="bytes")], {}):
+        for tables in ([table, table], [dict(table, address=0x1ffc)], [dict(table, address=0x2002)],
+                       [dict(table, size=36)], [dict(table, size=0)], [dict(table, size=-4)],
+                       [dict(table, name="two")], [dict(table, name="unknown")],
+                       [dict(table, data="bytes")], {}):
             with self.assertRaises(ValueError):
-                units_for("game", rows, 32, 32, tables=tables, data_start=0x2000)
+                units_for("main", rows, 32, 32, tables=tables, data_start=0x2000)
         with self.assertRaises(ValueError):
-            units_for("main", rows, 32, 32, tables=[table], data_start=0x2000)
+            units_for("main", rows, 32, 32, tables=[table])
+        # Disjoint data ranges must reject a section crossing the gap between them.
+        with self.assertRaises(ValueError):
+            units_for("netdnas", rows, 32, 32, tables=[dict(name="one", address=0x1ff8, size=16)],
+                      data_ranges=[(0x1ff8, 0x1ffc), (0x2000, 0x201c)])
 
     def test_partial_file(self):
         rows = [function("one", "shared"), function("two", "draft"), function("three", "skipped")]

@@ -424,23 +424,29 @@ class Library:
         renames.write_text("".join(f"{old} {new}\n" for old, new in
                                    sorted([(n, self.PREFIX + n) for n in used] +
                                           [(f, n) for f, n in names.items() if f != n])))
-        sections = {n for n, _ in mwo_sections.sections(obj)}
+        mwo_sections.number_rodata(obj)
+        sections = [n for n, _ in mwo_sections.sections(obj)]
+        ro_renames = [f"--rename-section={sec}=.rodata.{n}{sec[len('.rodata.' + f):]}"
+                      for f, n in names.items() if f != n
+                      for sec in sections if sec == f".rodata.{f}" or sec.startswith(f".rodata.{f}.")]
         linked = obj.with_suffix(".linked.o")
         run([f"{CROSS}objcopy", f"--redefine-syms={renames}",
              *(f"--weaken-symbol={n}" for n in text if n not in mine),
-             *(f"--rename-section={kind}.{f}={kind}.{n}" for f, n in names.items() if f != n
-               for kind in (".text", ".rodata") if f"{kind}.{f}" in sections), obj, linked])
+             *(f"--rename-section=.text.{f}=.text.{n}" for f, n in names.items() if f != n and f".text.{f}" in sections),
+             *ro_renames, obj, linked])
         out, drop = {}, []
         for name, size in mwo_sections.sections(linked):
             kind, _, func = name[1:].partition(".")
+            base_func = func.split(".", 1)[0]
             if kind == "text" and func in names.values():
                 out[func] = (linked, name, size)
             elif kind in ("text", "rodata") and func:
-                own = next((f for f, n in names.items() if n == func), None)
+                own = next((f for f, n in names.items() if n == base_func), None)
                 if kind == "rodata" and own and size:
-                    if (src, own) not in self.jumps:
-                        sys.exit(f"{self.path.relative_to(ROOT)}: no address for the read-only data of {own} ({src})")
-                    JT_PLACED.append((linked, name, self.jumps[src, own]))
+                    if "." not in func:
+                        if (src, own) not in self.jumps:
+                            sys.exit(f"{self.path.relative_to(ROOT)}: no address for the read-only data of {own} ({src})")
+                        JT_PLACED.append((linked, name, self.jumps[src, own]))
                 else:
                     drop.append((linked, name))
             elif name in (".data", ".rodata", ".sdata", ".bss", ".sbss") and size:
@@ -578,13 +584,15 @@ def compile_sources(label, o, b, library, texts, source_paths=None):
                 run([f"{CROSS}objcopy", *(f"--weaken-symbol={n}" for n in unlinked), obj])
             weak.write_text(want)
         mwo_sections.name_literals(obj)
+        mwo_sections.number_rodata(obj)
         for name, size in mwo_sections.sections(obj):
-            if name.startswith((".text.", ".rodata.")) and shared and name.split(".", 2)[2] not in links:
+            if name.startswith((".text.", ".rodata.")) and shared and name.split(".")[2] not in links:
                 DISCARDED.append((obj, name))  # not linked here: ld would otherwise place it as an orphan
             elif name.startswith(".text."):
                 out[name[6:]] = (obj, name, size)
             elif name.startswith(".rodata."):
-                JUMP_TABLES[name[8:]] = (obj, name, size)
+                if "." not in name[8:]:
+                    JUMP_TABLES[name[8:]] = (obj, name, size)
             elif name in (".data", ".rodata", ".sdata", ".bss", ".sbss") and size:
                 sys.exit(f"[{label}] {rel}: C data ({name}) isn't supported yet; keep data in asm")
     if both := set(out) & set(borrowed):
@@ -707,69 +715,48 @@ def assemble(src, b):
 ASM_GAME_TABLES = {
     "f1.game": {"Player_RoomStartOther", "classify_actor_action_A2",
                 "place_actor_from_last_matching_category_one_scene_record_candidate"},
+    "f1.netwk": {"TopInfo_StepNotice"},
     "f2.game": {"func_005E4A60", "update_saved_target_band"},
+    "f2.netwk": {"func_005A9690"},
 }
 
 
 def game_tables(tables):
-    """Expand MW's per-function rodata. A function may have two identically named switch tables."""
+    """Expand per-function rodata. A function may own multiple aligned switch or literal sections."""
     result = []
     for obj, sec, address in sorted(tables, key=lambda t: t[2]):
-        sizes = [size for section, size in mwo_sections.sections(obj) if section == sec]
-        if not sizes or address % 16:
+        aligns = mwo_sections.section_alignments(obj)
+        matches = [(s, size) for s, size in mwo_sections.sections(obj)
+                   if s == sec or s.startswith(sec + ".")]
+        if not matches:
             sys.exit(f"{obj}: invalid game table {sec} at {address:#x}")
-        for size in sizes:
-            if size <= 0 or size % 4 or (result and address < result[-1][2] + result[-1][3]):
-                sys.exit(f"{obj}: invalid or overlapping game table {sec} at {address:#x}")
-            result.append((obj, sec, address, size))
-            address = (address + size + 15) & ~15
+        for idx, (s, size) in enumerate(matches):
+            align = max(aligns.get(s, 16), 4)
+            if idx:
+                address = (address + align - 1) & ~(align - 1)
+            if size <= 0 or address % align or (result and address < result[-1][2] + result[-1][3]):
+                sys.exit(f"{obj}: invalid or overlapping game table {s} at {address:#x}")
+            result.append((obj, s, address, size))
+            address += size
     return result
 
 
-def splice_game_data(src, live, tables, b, vram, off, abs_syms):
-    """Keep the original data assembly around live switch tables, including trailing strings."""
-    wanted = {addr: (obj, sec, size) for obj, sec, addr, size in tables}
-    chunks = [(".data", off)]
-    pattern = r"^nonmatching (jtbl_\w+)\n\ndlabel \1\n((?:[ \t]+/\* [^\n]+ \*/ \.word 0x\w+\n)+)enddlabel \1$"
-
-    def replace(m):
-        # File 2's symbols can use File 1's names. Use the actual address from splat.
-        addr = int(m[2].split()[2], 16)
-        if addr not in wanted:
-            return m[0]
-        obj, sec, size = wanted.pop(addr)
-        words = m[2].splitlines(keepends=True)
-        if size > len(words) * 4:
-            sys.exit(f"{src}: {sec} exceeds {m[1]}")
-        abs_syms.append((m[1], addr))
-        end = addr + size
-        tail = "".join(words[size // 4:])
-        # GNU ld gathers every input section with the same name in one step.
-        # Only the alignment fill between two such sections can be omitted.
-        following = wanted.get((end + 15) & ~15)
-        if following and following[:2] == (obj, sec):
-            if any(not w.rstrip().endswith(" 0x00000000") for w in tail.splitlines()):
-                sys.exit(f"{src}: nonzero alignment after {m[1]}")
-            return ""
-        chunk = f".game_data_{end:x}"
-        chunks.append((chunk, end - vram))
-        return f'.section {chunk}, "aw"\n' + tail
-
-    body = re.sub(pattern, replace, src.read_text(), flags=re.M)
-    if wanted:
-        sys.exit(f"{src}: no switch table at {min(wanted):#x}")
-    split = b / "chunks" / "game_data.s"
-    split.write_text(body)
-    obj = assemble(split, b)
-    pieces = [(obj, section, offset) for section, offset in chunks]
-    pieces += [(obj, sec, addr - vram) for obj, sec, addr in live]
-    return sorted(pieces, key=lambda p: p[2])
+def splice_game_data(src, live, tables, b, vram, off, abs_syms, section=".data"):
+    """Keep the original data object's bytes and relocations around live C data sections."""
+    base_obj = assemble(src, b)
+    sub_vram = vram + off
+    sub_size = dict(mwo_sections.sections(base_obj))[section]
+    sub_tables = [t for t in tables if sub_vram <= t[2] < sub_vram + sub_size]
+    if not sub_tables:
+        return [(base_obj, section, off)]
+    out_obj = b / "chunks" / f"{src.stem}_spliced.o"
+    return mwo_sections.splice_data_elf(base_obj, section, sub_tables, out_obj, sub_vram, vram, abs_syms)
 
 
 def verify_game_tables(link_map, tables):
-    """Require every table in the live load section with its own object, address and size."""
+    """Require every live C data section in .load0 with its exact object, address and size."""
     text = link_map.read_text().split("\n.load0 ", 1)[1].split("\n.load0_bss", 1)[0]
-    entries = re.findall(r"^ (\.rodata\.\S+)\s+(0x\w+)\s+(0x\w+) (\S+)$", text, re.M)
+    entries = re.findall(r"^ (\.(?:rodata|data|sdata)\.\S+)\s+(0x\w+)\s+(0x\w+) (\S+)$", text, re.M)
     actual = [(ROOT / obj, sec, int(a, 16), int(n, 16)) for sec, a, n, obj in entries]
     if actual != tables:
         sys.exit(f"{link_map}: linked game tables differ from the expected input sections")
@@ -838,27 +825,49 @@ def build_target(label, cfgp, quiet=False, report=None):
             if sec.startswith(".text."):
                 objmap[s_] = s_
 
-    if label in ("f1.game", "f2.game"):
+    if not label.partition(".")[0].endswith("en"):
         live, noload = [], []
-        for table in JT_PLACED:
-            name = table[1].removeprefix(".rodata.")
-            (noload if name in ASM_GAME_TABLES[label] else live).append(table)
+        by_addr = {}
+        fallback = ASM_GAME_TABLES.get(label, ())
+        for obj, sec, addr in sorted(JT_PLACED, key=lambda t: (t[2], str(t[0]), t[1])):
+            name = sec.removeprefix(".rodata.")
+            if name in fallback:
+                noload.append((obj, sec, addr))
+                continue
+            # Split files from one retail TU can emit identical pooled string literals at the same address.
+            if addr in by_addr:
+                prev_obj, prev_sec = by_addr[addr]
+                prev_subs = [s for s, _ in mwo_sections.sections(prev_obj) if s == prev_sec or s.startswith(prev_sec + ".")]
+                cur_subs = [s for s, _ in mwo_sections.sections(obj) if s == sec or s.startswith(sec + ".")]
+                if (len(prev_subs) == len(cur_subs) == 1
+                        and not mwo_sections.has_relocations(prev_obj, prev_sec)
+                        and not mwo_sections.has_relocations(obj, sec)
+                        and mwo_sections.section_bytes(prev_obj, prev_sec) == mwo_sections.section_bytes(obj, sec)):
+                    noload.append((obj, sec, addr))
+                    continue
+            by_addr[addr] = (obj, sec)
+            live.append((obj, sec, addr))
     else:
         live, noload = [], JT_PLACED
     tables = game_tables(live)
+    noload_tables = [sub for entry in noload for sub in game_tables([entry])]
+    spliced_tables = 0
     ld = ["SECTIONS", "{"]
     if o.get("gp_value") is not None:
         ld.append(f"    _gp = {o['gp_value']:#x};")
     for name, vram, _, objs, bss in loads:
         # SUBALIGN(1): every piece is pinned to its original offset, so the 16-byte
         # section alignment gas gives MIPS objects must not move it
-        # The game overlay preserves MW's 16-byte alignment between same-name tables.
-        align = "" if tables else " SUBALIGN(1)"
-        ld.append(f"    .{name} {vram:#x} :{align} {{")
+        ld.append(f"    .{name} {vram:#x} : SUBALIGN(1) {{")
         for s, sec, off in objs:
             pieces = [(objmap[s], sec, off)]
-            if tables and sec == ".data":
-                pieces = splice_game_data(s, live, tables, b, vram, off, abs_syms)
+            if tables and sec in (".data", ".rodata", ".sdata"):
+                sub_vram = vram + off
+                sub_size = dict(mwo_sections.sections(objmap[s]))[sec]
+                sub_tables = [t for t in tables if sub_vram <= t[2] < sub_vram + sub_size]
+                if sub_tables:
+                    spliced_tables += len(sub_tables)
+                    pieces = splice_game_data(s, live, sub_tables, b, vram, off, abs_syms, sec)
             for obj, section, offset in pieces:
                 ld.append(f"        . = {offset:#x};")
                 ld.append(f"        {obj.relative_to(ROOT)}({section});")
@@ -866,15 +875,17 @@ def build_target(label, cfgp, quiet=False, report=None):
         for s, sec, bvram in bss:
             at = f"{bvram:#x} " if bvram is not None else ""
             ld.append(f"    .{name}_bss {at}(NOLOAD) : {{ {objmap[s].relative_to(ROOT)}({sec}); }}")
-    for jobj, jsec, ja in noload:
-        ld.append(f"    .jt{jsec.replace('.', '_')} {ja:#x} (NOLOAD) : {{ {jobj.relative_to(ROOT)}({jsec}); }}")
+    if spliced_tables != len(tables):
+        sys.exit(f"[{label}] {len(tables) - spliced_tables} live data section(s) fell outside data subsegments")
+    for idx, (jobj, jsec, ja, _) in enumerate(noload_tables):
+        ld.append(f"    .jt{idx}_{jsec.replace('.', '_')} {ja:#x} (NOLOAD) : SUBALIGN(1) {{ {jobj.relative_to(ROOT)}({jsec}); }}")
     for n, ((lobj, lsec), la) in enumerate(sorted(LIT_PLACED.items(), key=lambda kv: kv[1])):
         ld.append(f"    .lit{n} {la:#x} (NOLOAD) : SUBALIGN(1) {{ {lobj.relative_to(ROOT)}({lsec}); }}")
     ld += [f"    /DISCARD/ : {{ {obj.relative_to(ROOT)}({sec}) }}" for obj, sec in DISCARDED]
     # .discard.*: code a library file needs only to compile to the game's bytes (a donor's same-TU stubs)
     ld += ["    /DISCARD/ : { *(.reginfo) *(.MIPS.abiflags) *(.pdr) *(.gnu.attributes) *(.comment) *(.mdebug*)"
            " *(.mwcats*) *(.rel.mwcats*) *(.rel.pdr) *(.note*) *(.discard.*) *(.lit.*) }",
-           "}"] + [f"{lab} = {la:#x};" for lab, la in abs_syms] + c_addr_syms(label) + library.provides() + [""]
+           "}"] + [f"PROVIDE({lab} = {la:#x});" for lab, la in abs_syms] + c_addr_syms(label) + library.provides() + [""]
     script = b / "link.ld"
     script.write_text("\n".join(ld))
     extra = []
