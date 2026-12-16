@@ -357,7 +357,7 @@ address,size,name,source
 0x5491e0,352,,
 0x549340,16,,
 0x549350,16,,
-0x549360,224,,
+0x549360,224,evaluate_curve_matrix,src/game/player/player_3.c
 0x549440,84,initialize_scene_record_request,src/game/player/player_19.c
 0x5494a0,180,initialize_auxiliary_descriptor_route,src/game/player/player_4.c
 0x549560,180,initialize_compact_resource_record_route,src/game/player/player_4.c

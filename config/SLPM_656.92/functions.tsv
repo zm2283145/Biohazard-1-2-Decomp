@@ -645,7 +645,7 @@ game	0057D760	18	dispatch_twenty_three_active_entity_category_callbacks_candidat
 game	0057D7B0	36	request_actor_sound_on_primary_animation_frame_crossing_candidate	C	545580
 game	0057D840	48	crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate	C	545580
 game	0057D900	40	crossing_gated_actor_audio_by_predicate_and_global_bit_candidate	C	545580
-game	0057D9A0	116	func_00578FA0	left	545580 5B1DB0 5BDC00 5BDCB0
+game	0057D9A0	116	Actor_SpawnFloorSplashOnFrame	C	545580 5B1DB0 5BDC00 5BDCB0
 game	0057DB70	50	crossing_gated_spawn_from_actor_pose_and_fixed_local_offset_candidate	C	545580 551EA0
 game	0057DC40	41	crossing_gated_collision_flag_and_descriptor_update_candidate	C	545580 5ABDA0
 game	0057DCF0	19	crossing_gated_actor_action_from_saved_abb_byte_candidate	C	545580 543260
@@ -3270,9 +3270,9 @@ game	006742B0	41	script_op_condition_session_mode_zero	C	66BE60
 game	00674360	8	func_00674360	C	
 game	00674380	8	func_00674380	C	
 game	006743A0	34	func_006631B0	C	
-game	00674430	130	func_00663350	left	68F0A0
+game	00674430	130	CrowdProp_DrawSwayGroup	C	68F0A0
 game	00674640	125	func_00663560	left	
-game	00674840	258	evaluate_six_node_rotation_translation_curves_and_queue_each_instance	left	
+game	00674840	258	LowZombie_DrawCrowd	C	
 game	00674C50	197	func_00674C50	left	57E430 615980 685F50 685AF0 57B350 5F2B60 688140 5507D0 688440 6318E0 611280 57C370 6871A0 674F70
 game	00674F70	20	func_00674F70	C	57B7B0
 game	00674FC0	435	func_00674FC0	left	687160 5B1F90 686C00 686670 554330 6855F0 685AF0 687B10

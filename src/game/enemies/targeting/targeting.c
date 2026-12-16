@@ -8,14 +8,11 @@
 #include "object.h"
 #include "gamedecl.h"
 #include "vu0.h"
+#include "enemy_angles.h"
 
 typedef struct {
     f32 v[3];
 } ThingVec;
-
-typedef struct {
-    f32 v[3];
-} SeePos;
 
 extern u8 D_003E8230[][0x1170];     /* the NPCs */
 extern u8 D_00476DD0[][0x10E0];     /* the players */

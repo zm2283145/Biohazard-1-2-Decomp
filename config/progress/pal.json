@@ -1,5 +1,5 @@
 {
-  "inputs": "47b7e984324894485b493cd5a4c7812d76cf485c4ab68e883851da526fbf639e",
+  "inputs": "3e2339cc2eb61ff94e41eaf3ee312328e1d3c6195e8d85fc589f87cb6cd44d5a",
   "tools": {
     "us_gameplay.py": "e1e36e84dd5df56b543369ac25963fddda1c00e954d1ad4e3a8bb6c8bc6b84e8",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "6a8a26f88b6f75e858d320b032d3b0e77770d9413fe3b32de9db0c2a7818fe33",
-    "objects": "afb7d868ef11320307b5a8576d0bb1b1a867472abc85821bb4a5d55857d3ebd6",
-    "report": "bc003644829cef03a2eab16acabdb0f9e05a2f4f67c67b63092625a53ae3bcd8",
+    "audit": "3ada2b8b6d71981d063fc629be9d5241034225520814440d9270feebc6da822c",
+    "objects": "09f2e37267865b39dfc47cbc59f6c6a5b24fb84e29ef747081acb254a3bcd2f8",
+    "report": "539cc8880f04525dae4d4dcb4d60ef25e802c280a445a2be6f4e49d83bad3eec",
     "tables": [
       {
         "name": "func_005802C0",
@@ -109,9 +109,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "d3ae91d79d7a419326f00b286fe3aab4af7a99526f29fb3d0d59fbf90cab7e0d",
-    "objects": "b0778436ac06511fe578bec5fa0b093d62c5aaaa3514a68691b07738113438fe",
-    "report": "a37f7ab7e0f96ba65dd9c9e2eebf0684f2d4f4d8e3f66dbf36a66b5a01f02cca",
+    "audit": "6e956c3ca76d7a72788b0abf4814a51d9dff20d452ad8cb639565025b0105084",
+    "objects": "7ca7808846ba3f8864183d510b791e7c9efe48fd4eb01787be77e1635946540a",
+    "report": "114f25da73d9c457d7fa258d521a7f7355eeee51e1e22ee127424753acf3d1e3",
     "tables": [
       {
         "name": "func_007100D0",

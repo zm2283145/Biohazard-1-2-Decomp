@@ -5,6 +5,7 @@
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
+#include "enemy_splash.h"
 #include "game.h"
 #include "gamedecl.h"
 #include "vu0.h"
@@ -49,7 +50,6 @@ void select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidat
 void spawn_surface_effect89(u8 *at);
 void spawn_surface81_effect_at_query_height_with_optional_scale_candidate(u8 *at, f32 *size, s32 a);
 void spawn_node_surface_effect(Thing *t, s32 part, s32 a, f32 *size, s32 b, s32 c);
-void func_00578FA0(s32 frame, Thing *t, s32 kind, s32 unused, s32 part, f32 speed);
 s32 test_actor_sound_selector_not_one(Thing *t);
 
 /* NOT USED BY FILE 2: its own is in game/enemies/common/common_f2.c. */
@@ -173,27 +173,28 @@ PLAYED_T crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(
 }
 
 /* Makes a splash or another floor effect under part of the enemy's model, by kind, when the motion passes frame. */
-#ifdef NON_MATCHING   /* 51 words: registers; the original works part << 2 out again in each case */
-void func_00578FA0(s32 frame, Thing *t, s32 kind, s32 unused, s32 part, f32 speed) {
+void Actor_SpawnFloorSplashOnFrame(s32 frame, Thing *t, s32 kind, s32 unused, s32 part, f32 speed) {
     f32 size[3];
-    u8 *b;
+    FlBone *b;
 
     if (animation_event_crosses_frame_candidate_00543460(t, 0, frame, speed)) {
         switch (kind) {
         case 0:
-            spawn_surface_effect89(((u8 **)t->model->unk820)[part] + 0x30);
+            spawn_surface_effect89((u8 *)((FlBone **)t->model->unk820)[part]->world[3]);
             break;
         case 1:
+            b = ((FlBone **)t->model->unk820)[part];
             size[0] = 3.0f;
             size[1] = 3.0f;
             size[2] = 3.0f;
-            spawn_surface81_effect_at_query_height_with_optional_scale_candidate(((u8 **)t->model->unk820)[part] + 0x30, size, 0);
+            spawn_surface81_effect_at_query_height_with_optional_scale_candidate((u8 *)b->world[3], size, 0);
             break;
         case 2:
+            b = ((FlBone **)t->model->unk820)[part];
             size[0] = 3.0f;
             size[1] = 3.0f;
             size[2] = 3.0f;
-            spawn_surface81_effect_at_query_height_with_optional_scale_candidate(((u8 **)t->model->unk820)[part] + 0x30, size, 1);
+            spawn_surface81_effect_at_query_height_with_optional_scale_candidate((u8 *)b->world[3], size, 1);
             break;
         case 3:
             size[0] = 3.0f;
@@ -202,20 +203,19 @@ void func_00578FA0(s32 frame, Thing *t, s32 kind, s32 unused, s32 part, f32 spee
             spawn_node_surface_effect(t, part, 0, size, 0, 1);
             break;
         case 4:
+            b = ((FlBone **)t->model->unk820)[part];
             size[0] = 2.0f;
             size[1] = 2.0f;
             size[2] = 2.0f;
             t->unkC37 &= 7;
-            b = ((u8 **)t->model->unk820)[part];
-            *(f32 *)(b + 0x30) = t->pos[0] + D_0023A828[t->unkC37];
-            spawn_surface81_effect_at_query_height_with_optional_scale_candidate(b + 0x30, size, 1);
+            b->world[3][0] = t->pos[0] + D_0023A828[t->unkC37];
+            spawn_surface81_effect_at_query_height_with_optional_scale_candidate((u8 *)b->world[3], size, 1);
             t->unkC37++;
             t->unkC37 &= 7;
             break;
         }
     }
 }
-#endif
 
 /* Plays one of two sounds when the motion passes frame: sound2 when test_actor_sound_selector_not_one says so, else
    sound. With alt, the one after it every other two frames. */

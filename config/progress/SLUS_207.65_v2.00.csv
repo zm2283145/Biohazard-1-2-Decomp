@@ -1083,7 +1083,7 @@ address,size,name,source
 0x5d0980,120,reject_room_1b_or_nonvariant_two_room20,src/game/enemies/leechman/leechman_6_f1.c
 0x5d0a00,304,,
 0x5d0b30,172,update_actor_peer_flag_mask_and_last_new_flagged_slot,src/game/enemies/leechman/leechman.c
-0x5d0be0,176,,
+0x5d0be0,168,set_phase_translation,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5d0c90,204,update_phase_fractions,src/game/enemies/leechman/leechman.c
 0x5d0d60,192,admit_cached_steering_target_inside_five_hundred_and_update_distance_band,src/game/player/player_10.c
 0x5d0e20,32,,
@@ -3917,12 +3917,14 @@ address,size,name,source
 0x6ccd90,288,,
 0x6cceb0,832,,
 0x6cd1f0,160,func_0069ABF0,src/game/enemies/neptune_shark/neptune_shark_4_f1.c
-0x6cd290,960,,
-0x6cd650,928,,
-0x6cd9f0,768,,
+0x6cd290,64,,
+0x6cd2d0,892,func_0069ACD0,src/game/enemies/neptune_shark/neptune_shark_f1.c
+0x6cd650,920,Neptune_LungeAndBite,src/game/enemies/neptune_shark/neptune_shark_f1.c
+0x6cd9f0,64,,
+0x6cda30,692,Neptune_SwimAndSpotTarget,src/game/enemies/neptune_shark/neptune_shark_f1.c
 0x6cdcf0,352,,
 0x6cde50,512,,
-0x6ce050,112,,
+0x6ce050,112,set_actor_6ce_descriptor_after_track_count_scan_candidate,src/game/enemies/neptune_shark/neptune_shark_2_f1.c
 0x6ce0c0,192,,
 0x6ce180,68,select_actor_6ce_primary_one_variant,src/game/enemies/neptune_shark/neptune_shark_5_f1.c
 0x6ce1d0,72,select_actor_6ce_variant_primary_one,src/game/enemies/neptune_shark/neptune_shark_5_f1.c

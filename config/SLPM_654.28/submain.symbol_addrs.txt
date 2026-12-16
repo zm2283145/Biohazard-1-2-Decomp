@@ -34,7 +34,11 @@ copy_entire_room_entity_registry_state = 0x00650000; // type:func guess
 // called here, defined in game
 draw_visible_auxiliary_actor_callbacks = 0x00651720; // type:func guess
 // called here, defined in game
-evaluate_six_node_rotation_translation_curves_and_queue_each_instance = 0x00663DC0; // type:func
+// src: BEHAVIOUR ingame.c kind 0x11 swaying crowd prop group renderer
+CrowdProp_DrawSwayGroup = 0x00663350; // type:func
+// called here, defined in game
+// src: BEHAVIOUR ingame.c kind 0x25 low-detail zombie crowd curve and skin renderer
+LowZombie_DrawCrowd = 0x00663DC0; // type:func
 // called here, defined in game
 select_cached_render_pipeline_mode = 0x0067F290; // type:func guess
 // called here, defined in game

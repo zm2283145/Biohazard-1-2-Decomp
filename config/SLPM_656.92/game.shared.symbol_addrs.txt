@@ -356,7 +356,8 @@ dispatch_twenty_three_active_entity_category_callbacks_candidate = 0x0057D760; /
 request_actor_sound_on_primary_animation_frame_crossing_candidate = 0x0057D7B0; // type:func
 crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate = 0x0057D840; // type:func
 crossing_gated_actor_audio_by_predicate_and_global_bit_candidate = 0x0057D900; // type:func
-func_00578FA0 = 0x0057D9A0; // type:func
+// src: BEHAVIOUR spawns floor or water splash under model bone when motion 0 crosses frame
+Actor_SpawnFloorSplashOnFrame = 0x0057D9A0; // type:func
 crossing_gated_spawn_from_actor_pose_and_fixed_local_offset_candidate = 0x0057DB70; // type:func
 crossing_gated_collision_flag_and_descriptor_update_candidate = 0x0057DC40; // type:func
 crossing_gated_actor_action_from_saved_abb_byte_candidate = 0x0057DCF0; // type:func
@@ -1572,9 +1573,11 @@ script_op_resource_two_halfword_adapter = 0x00674160; // type:func guess
 f2_func_00674260 = 0x00674260; // type:func
 script_op_condition_session_mode_zero = 0x006742B0; // type:func guess
 func_006631B0 = 0x006743A0; // type:func
-func_00663350 = 0x00674430; // type:func
+// src: BEHAVIOUR ingame.c kind 0x11 swaying crowd prop group renderer
+CrowdProp_DrawSwayGroup = 0x00674430; // type:func
 func_00663560 = 0x00674640; // type:func
-evaluate_six_node_rotation_translation_curves_and_queue_each_instance = 0x00674840; // type:func
+// src: BEHAVIOUR ingame.c kind 0x25 low-detail zombie crowd curve and skin renderer
+LowZombie_DrawCrowd = 0x00674840; // type:func
 func_006657A0 = 0x00675710; // type:func
 func_00665910 = 0x00675870; // type:func
 func_006659B0 = 0x00675910; // type:func

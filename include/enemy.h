@@ -344,7 +344,15 @@ typedef struct Enemy {
     u8 unkCCA[0x2];
     u8 color[4];                     /* 0xCCC / 0xCE4: r, g, b, opacity */
     u8 unkCD0[0x8];
-    u8 unkCD8[0xE];                  /* 0xCD8 / 0xCF0 */
+    union {
+        u8 unkCD8[0xE];              /* 0xCD8 / 0xCF0 */
+        struct {
+            s8 crowdFirst;           /* 0xCD8 / 0xCF0 */
+            s8 crowdCount;           /* 0xCD9 / 0xCF1 */
+            u8 padCDA[0xA];
+            s16 unkCE4;              /* 0xCE4 / 0xCFC */
+        };
+    };
     u8 unkCE6;                       /* 0xCE6 / 0xCFE */
     u8 unkCE7[0x11];
     ThingPush pushA;                 /* 0xCF8 / 0xD10 */

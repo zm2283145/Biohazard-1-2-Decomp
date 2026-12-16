@@ -13,7 +13,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [alpha_hunter/](alpha_hunter) | Alpha hunter, MA-124 (type 22) | 106 |
 | [caterpillar/](caterpillar) | Giant caterpillar (type 10) | 65 |
 | [cocoon/](cocoon) | Moth cocoon holding a victim (type 38) | 9 |
-| [common/](common) | What enemies share: distances, picking a target, getting up again | 31 |
+| [common/](common) | What enemies share: distances, picking a target, getting up again | 34 |
 | [common_update/](common_update) | Turning, timers and which machine runs an enemy online | 111 |
 | [crow/](crow) | Crow (type 5) | 33 |
 | [crowd/](crowd) | Flat zombies that fill out crowds (type 17) | 3 |
@@ -25,7 +25,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [giant_spider/](giant_spider) | Giant spider (type 7) | 81 |
 | [leechman/](leechman) | Leechman (type 27) | 63 |
 | [licker/](licker) | Licker (type 0) | 110 |
-| [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 17 |
+| [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 21 |
 | [placement/](placement) | Placing the room's enemies, and running them every frame | 17 |
 | [queen_leech/](queen_leech) | Queen leech (type 19) | 41 |
 | [regis_licker/](regis_licker) | Regis Licker (type 20) | 27 |
@@ -67,6 +67,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_00679440` | Runs the D_00726A60 handler for the enemy's current step while its target stays in state 0xB0; when the target leaves that state during steps 2 to 5, gives up ... |
 | `func_007140B0` | Tells whether byte 2 of an enemy set (the enemy type) is one of the eleven kinds listed |
 
+### [low_detail_zombie.c](low_detail_zombie.c)
+
+Low-detail zombie (type 37).
+
+| Function | What it does |
+|---|---|
+| `CrowdProp_DrawSwayGroup` | Draws the swaying props belonging to t's crowd slice under a fixed directional light |
+| `LowZombie_DrawCrowd` | Evaluates the six bone rotation and translation curves for each low-detail zombie in t's slice and draws it |
+
 ### [low_detail_zombie_f1.c](low_detail_zombie_f1.c)
 
 **File 1 only.** Low-detail zombie (type 37).
@@ -75,5 +84,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `func_006632D0` | Takes the next of the crowd's 32 records, clears it and puts an id in it |
 | `generate_random_radius_heading_offset_with_uninitialized_local_y` | Sets out to a random distance, 0.3 to 0.99 of radius, in the direction heading |
+| `LowZombie_UpdateCrowd` | Allocates and places the group's low-detail zombies on its first frame, then steps their curves and wandering |
 
 Made by `tools/signs.py`.

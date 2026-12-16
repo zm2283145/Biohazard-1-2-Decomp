@@ -6,12 +6,7 @@
 #include "gamedecl.h"
 #include "object.h"
 #include "vu0.h"
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Angles16;
+#include "enemy_angles.h"
 
 extern s8 D_006F7700[][8];
 extern u8 D_0023BF7C;

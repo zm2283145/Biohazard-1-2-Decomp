@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "thing.h"
+#include "enemy_splash.h"
 #include "object.h"
 #include "game.h"
 #include "gamedecl.h"
@@ -21,7 +22,6 @@ s32 crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(s32 f
     f32 speed);
 s32 crossing_gated_collision_flag_and_descriptor_update_candidate(s32 frame, Thing *t, s8 mode, s32 sound, f32 speed);
 void crossing_gated_surface_audio_and_bank_one_variant_candidate(s32 frame, Thing *t, s32 kind, f32 speed);
-void func_00578FA0(s32 frame, Thing *t, s32 kind, s32 unused, s32 part, f32 speed);
 void request_actor_sound_on_primary_animation_frame_crossing_candidate(s32 frame, Thing *t, s32 sound, s32 range,
     f32 speed);
 void request_spatial_actor_sound_bank12(Thing *t, s32 sound, s32 a);
@@ -715,13 +715,13 @@ void dispatch_actor_6ce_motion_sound_surface_and_event_crossings_candidate(Thing
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0xAA, t, 4, 2, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0xD8, t, 0xB, 0, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x60, t, 0, 0x55, speed);
-        func_00578FA0(0x6E, t, 3, 0, 4, speed);
-        func_00578FA0(0x8C, t, 3, 0, 4, speed);
-        func_00578FA0(0xB4, t, 3, 0, 4, speed);
+        Actor_SpawnFloorSplashOnFrame(0x6E, t, 3, 0, 4, speed);
+        Actor_SpawnFloorSplashOnFrame(0x8C, t, 3, 0, 4, speed);
+        Actor_SpawnFloorSplashOnFrame(0xB4, t, 3, 0, 4, speed);
         break;
     case 0xD2:
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0xA, t, 3, 0, speed);
-        func_00578FA0(0, t, 2, 0, 0xE, speed);
+        Actor_SpawnFloorSplashOnFrame(0, t, 2, 0, 0xE, speed);
         break;
     case 0xD3:
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1A, t, 3, 0, speed);
@@ -738,17 +738,17 @@ void dispatch_actor_6ce_motion_sound_surface_and_event_crossings_candidate(Thing
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x4C, t, 9, 0, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x6E, t, 9, 0, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x90, t, 0xB, 0, speed);
-        func_00578FA0(0x1E, t, 2, 0, 0xE, speed);
-        func_00578FA0(0x3C, t, 2, 0, 0xE, speed);
-        func_00578FA0(0x96, t, 2, 0, 0xE, speed);
+        Actor_SpawnFloorSplashOnFrame(0x1E, t, 2, 0, 0xE, speed);
+        Actor_SpawnFloorSplashOnFrame(0x3C, t, 2, 0, 0xE, speed);
+        Actor_SpawnFloorSplashOnFrame(0x96, t, 2, 0, 0xE, speed);
         break;
     case 0xD5:
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1E, t, 3, 0, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x3C, t, 0xB, 0, speed);
         break;
     case 0xD6:
-        func_00578FA0(0x1E, t, 2, 0, 0xE, speed);
-        func_00578FA0(0x5A, t, 2, 0, 0xE, speed);
+        Actor_SpawnFloorSplashOnFrame(0x1E, t, 2, 0, 0xE, speed);
+        Actor_SpawnFloorSplashOnFrame(0x5A, t, 2, 0, 0xE, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x58, t, 0, 0x6B, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x22, t, 3, 0, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x30, t, 4, 2, speed);
@@ -766,14 +766,14 @@ void dispatch_actor_6ce_motion_sound_surface_and_event_crossings_candidate(Thing
     case 0x136:
         request_actor_sound_on_primary_animation_frame_crossing_candidate(4, t, 7, 0, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1E, t, 0xB, 0, speed);
-        func_00578FA0(4, t, 2, 0, 0xE, speed);
-        func_00578FA0(6, t, 2, 0, 4, speed);
-        func_00578FA0(0x1E, t, 2, 0, 3, speed);
-        func_00578FA0(0x1E, t, 2, 0, 4, speed);
-        func_00578FA0(0x1E, t, 2, 0, 0x1A, speed);
-        func_00578FA0(0x3C, t, 1, 0, 3, speed);
-        func_00578FA0(0x3C, t, 1, 0, 4, speed);
-        func_00578FA0(0x3C, t, 1, 0, 0x1A, speed);
+        Actor_SpawnFloorSplashOnFrame(4, t, 2, 0, 0xE, speed);
+        Actor_SpawnFloorSplashOnFrame(6, t, 2, 0, 4, speed);
+        Actor_SpawnFloorSplashOnFrame(0x1E, t, 2, 0, 3, speed);
+        Actor_SpawnFloorSplashOnFrame(0x1E, t, 2, 0, 4, speed);
+        Actor_SpawnFloorSplashOnFrame(0x1E, t, 2, 0, 0x1A, speed);
+        Actor_SpawnFloorSplashOnFrame(0x3C, t, 1, 0, 3, speed);
+        Actor_SpawnFloorSplashOnFrame(0x3C, t, 1, 0, 4, speed);
+        Actor_SpawnFloorSplashOnFrame(0x3C, t, 1, 0, 0x1A, speed);
         break;
     }
 }

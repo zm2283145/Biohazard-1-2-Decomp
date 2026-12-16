@@ -4,6 +4,7 @@
 #include "common.h"
 #include "thing.h"
 #include "enemy.h"
+#include "neptune_shark.h"
 
 /* Neptune's own fields, which thing.h does not have yet. */
 typedef struct {
@@ -14,7 +15,6 @@ typedef struct {
 extern s16 D_0023B0B0[4]; /* by the side it was hit on: how fast it turns */
 extern u8 D_0023BF7C; /* frames per game frame */
 extern void *D_0023BFA8; /* who hit it */
-extern Thing *D_0023BFAC;
 extern void (*D_006F74F0[])(Thing *, s32); /* the effects of the kinds of hits */
 extern EnemySet D_0071A030[];
 
@@ -25,7 +25,6 @@ void dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_ca
 u16 random_number(s32 n);
 int is_session_submode_1_or_2(void);
 void Player_CountHit(void *o);
-void reset_actor_6ce_route_shape(Thing *t);
 u16 return_cached_target_bearing_relative(Thing *t, void *o);
 void set_actor_6ce_descriptor_after_track_count_scan_candidate(Thing *t, s32 motion, s32 a, s32 b, f32 start);
 void *Thing_GetHeldObject(Thing *t);
@@ -158,5 +157,63 @@ s32 func_0069BBE0(Thing *t) {
 void forward_actor_6f18a0_transition_one(Thing *t) {
     if (is_session_submode_1_or_2() == 1) {
         conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->unkC36);
+    }
+}
+
+/* Action 4: plays its death motion (14 then 15), counts a kill for the target and floats up 20 units after 50
+   frames. */
+void Neptune_DieAndFloat(Thing *t) {
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
+    switch (t->act[2]) {
+    case 0:
+        dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(t, t->kind);
+        Player_CountHit(D_0023BFAC);
+        /* fall through */
+    case 0xFF:
+        if (t->act[2] == 0xFF) {
+            t->tellOthers = 0x46;
+        }
+        t->act[2] = 1;
+        t->act[3] = 1;
+        t->hp = -1;
+        D_0071A030[t->set].hp = -1;
+        t->timer0 = 50;
+        t->shadowDef = NULL;
+        set_actor_6ce_descriptor_after_track_count_scan_candidate(t, 14, 10, 0, 0.0f);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, D_00239D14) != 0) {
+            t->act[2] = 99;
+            set_actor_6ce_descriptor_after_track_count_scan_candidate(t, 15, 10, 0, 0.0f);
+        }
+        break;
+    default:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+    }
+    switch (t->act[3]) {
+    case 0:
+        break;
+    case 1:
+        if (--t->timer0 <= 0) {
+            t->act[3]++;
+            t->accel[0] = D_00239CF0;
+            t->accel[1] = D_00239E38;
+            t->accel[2] = 20.0f + t->pos[1];
+        }
+        break;
+    case 2:
+        t->noFloor = 1;
+        t->pos[1] += t->accel[0];
+        t->vel[1] += t->accel[1];
+        if (t->accel[2] <= t->pos[1]) {
+            t->act[3]++;
+            t->pos[1] = t->accel[2];
+        }
+        break;
+    default:
+        t->noFloor = 1;
+        break;
     }
 }

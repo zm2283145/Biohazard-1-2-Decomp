@@ -13,6 +13,7 @@
 #include "job.h"
 #include "actor_f2.h"
 #include "enemy.h"
+#include "enemy_splash.h"
 #include "actord.h"
 #include "vu0.h"
 #include "motionm.h"
@@ -104,7 +105,6 @@ void func_0065C9F0(s32 frame, void *t, s32 base, s32 count, f32 speed);
 void func_0065CA90(s32 frame, void *t, f32 scale, f32 speed);
 s32 animation_event_crosses_frame_candidate_00543460(void *a, u8 layer, f32 frame, f32 speed);
 void func_00595390(s32 a, s32 b, s32 c, s32 d, f32 e);
-void func_00578FA0(s32 frame, void *t, s32 kind, s32 unused, s32 part, f32 speed);
 
 s32 func_00638BB0(DrawObjFull *t);
 
@@ -1620,7 +1620,7 @@ void dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate(Moti
     switch ((u16)t->layers[0].frame) {
     case 0x66:
         if (t->unk9 == 6) {
-            func_00578FA0(0x4E, t, 4, 0, 0x10, speed);
+            Actor_SpawnFloorSplashOnFrame(0x4E, (Enemy *)t, 4, 0, 0x10, speed);
         }
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(8, t, 0, 1, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x52, t, 4, 0, speed);
@@ -1641,9 +1641,9 @@ void dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate(Moti
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x30, t, 0, 1, speed);
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x40, t, 9, 0, speed);
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x4C, t, 0, 1, speed);
-        func_00578FA0(0x42, t, 4, 0, 0x10, speed);
-        func_00578FA0(0x48, t, 4, 0, 0x10, speed);
-        func_00578FA0(0x4E, t, 4, 0, 0x10, speed);
+        Actor_SpawnFloorSplashOnFrame(0x42, (Enemy *)t, 4, 0, 0x10, speed);
+        Actor_SpawnFloorSplashOnFrame(0x48, (Enemy *)t, 4, 0, 0x10, speed);
+        Actor_SpawnFloorSplashOnFrame(0x4E, (Enemy *)t, 4, 0, 0x10, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x44, t, 0, 0x46, speed);
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x72, t, 0, 1, speed);
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x86, t, 0, 1, speed);
@@ -1652,7 +1652,7 @@ void dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate(Moti
     case 0xC9:
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x12, t, 0, 0x8A, speed);
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x14, t, 0, 1, speed);
-        func_00578FA0(0x14, t, 1, 0, 0x11, speed);
+        Actor_SpawnFloorSplashOnFrame(0x14, (Enemy *)t, 1, 0, 0x11, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1E, t, 2, 0, speed);
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x54, t, 0, 1, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x4A, t, 0, 0x47, speed);
@@ -1684,7 +1684,7 @@ void dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate(Moti
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x11C, t, 0, 1, speed);
         crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x152, t, 0, 1, speed);
         request_actor_sound_on_primary_animation_frame_crossing_candidate(0x172, t, 0xF, 0, speed);
-        func_00578FA0(0x172, t, 0, 0, 0x11, speed);
+        Actor_SpawnFloorSplashOnFrame(0x172, (Enemy *)t, 0, 0, 0x11, speed);
         break;
     }
 }

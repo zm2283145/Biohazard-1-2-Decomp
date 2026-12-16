@@ -27,6 +27,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_0069B3E0` | Copies the player's position into the actor and runs the handler for its substate |
 | `func_0069B6D0` | Flags the actor's slot and runs the handler for its substate |
 | `reset_actor_6ce_route_shape` | Resets the actor's shape and colour fields to the defaults of its variant and puts it in its first action |
+| `Neptune_Init` | Sets up Neptune's target, collision spheres, shadow, water height (-1280) and turn speeds, or its floating corpse pose when already dead |
+| `Neptune_LungeAndBite` | Action 2, steps 1 and 2: dives with motion 6, surfaces 400 units from its target to lunge with motion 7, and either bites the grabbed victim (motion 8) or ... |
+| `Neptune_SwimAndSpotTarget` | Action 5, step 1: swims toward its goal, turning around when the goal is behind it, and switches to attack when it spots the target within 500 units |
 
 ### [neptune_shark_2_f1.c](neptune_shark_2_f1.c)
 
@@ -64,6 +67,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `select_actor_6ce_variant_primary_one` | Starts action 1 at step 0, or action 2 at step 1 when unk4 is not 0 |
 | `func_0069BBE0` | Takes a hit: remembers the attacker and the side it came from (unkB1F, in quarter turns), takes the damage off and starts action 3 at the step for how hard it ... |
 | `forward_actor_6f18a0_transition_one` | In an online session, tells the other players about the shark's new action |
+| `Neptune_DieAndFloat` | Action 4: plays its death motion (14 then 15), counts a kill for the target and floats up 20 units after 50 frames |
 
 Drafts that do not match the game yet: `set_start_position`.
 

@@ -3945,7 +3945,7 @@ address,size,name,source
 0x6f5d80,16,,
 0x6f5d90,32,,
 0x6f5db0,436,interpolate_twenty_actor_steps,src/game/enemies/queen_leech/queen_leech_3.c
-0x6f5f70,1296,,
+0x6f5f70,1296,dispatch_motion66_68_6e_6f_c8_c9_ca_d2_d3_d4_crossing_events_candidate,src/game/player/player_26_f2.c
 0x6f6480,72,func_006A3EF0,src/game/game_flow/game_flow_7_f2.c
 0x6f64d0,72,func_006A3F40,src/game/game_flow/game_flow_7_f2.c
 0x6f6520,16,,

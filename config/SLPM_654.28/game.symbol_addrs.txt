@@ -1898,10 +1898,10 @@ read_secondary_relative_bearing_or_actor_override_candidate = 0x005799C0; // typ
 initialize_descriptor64_then_tick_animation_in_two_phases_candidate = 0x00579B90; // type:func
 // src: COMMUNITY unverified community label (probable)
 test_actor_and_related_flag176_bit_zero_candidate = 0x00579C60; // type:func
-// src: COMMUNITY unverified community label (probable)
-tick_actor_family_5aa160_state_animation_and_contact_pipeline_candidate = 0x00579CB0; // type:func
-// src: COMMUNITY unverified community label (probable)
-initialize_actor_family_5aa160_resources_and_resume_state_candidate = 0x00579E80; // type:func
+// src: BEHAVIOUR D_006D70EC[0x17] gamma hunter (type 23) per-frame update handler
+GammaHunter_Update = 0x00579CB0; // type:func
+// src: BEHAVIOUR D_006D6230[0] gamma hunter (type 23) action 0 setup handler
+GammaHunter_Init = 0x00579E80; // type:func
 // src: COMMUNITY unverified community label (probable)
 dispatch_nine_primary_one_states_after_contact_motion_update_candidate = 0x0057A090; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -5078,8 +5078,8 @@ tick_table_sway_actor = 0x00662EB0; // type:func guess
 tick_simple_component_sinusoidal_x_displacements = 0x00663060; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_six_node_curve_phases_and_random_heading_wander = 0x00663A40; // type:func
-// src: COMMUNITY unverified community label (high)
-evaluate_six_node_rotation_translation_curves_and_queue_each_instance = 0x00663DC0; // type:func
+// src: BEHAVIOUR ingame.c kind 0x25 low-detail zombie crowd curve and skin renderer
+LowZombie_DrawCrowd = 0x00663DC0; // type:func
 // src: COMMUNITY unverified community label (high)
 generate_random_radius_heading_offset_with_uninitialized_local_y = 0x006641D0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -6932,7 +6932,8 @@ func_0068D840 = 0x0068D840; // type:func
 func_00695D10 = 0x00695D10; // type:func
 func_00696AA0 = 0x00696AA0; // type:func
 func_00697430 = 0x00697430; // type:func
-func_0069B420 = 0x0069B420; // type:func
+// src: BEHAVIOUR D_0023B0A0[1] Neptune shark action 5 route swim and target spotter
+Neptune_SwimAndSpotTarget = 0x0069B420; // type:func
 func_0069B720 = 0x0069B720; // type:func
 func_0069E430 = 0x0069E430; // type:func
 func_006BB9C0 = 0x006BB9C0; // type:func
@@ -7239,3 +7240,16 @@ count_nonempty_peer_roster_slots = 0x008219A0; // type:func
 Char_StepFire = 0x00647010; // type:func guess
 Moth_Attack = 0x005CA890; // type:func guess
 Moth_Gone = 0x005CBE60; // type:func guess
+
+// src: BEHAVIOUR spawns floor or water splash under model bone when motion 0 crosses frame
+Actor_SpawnFloorSplashOnFrame = 0x00578FA0; // type:func
+// src: BEHAVIOUR ingame.c kind 0x11 swaying crowd prop group renderer
+CrowdProp_DrawSwayGroup = 0x00663350; // type:func
+// src: BEHAVIOUR D_006D70EC[0x25] low-detail zombie crowd placement and per-frame update
+LowZombie_UpdateCrowd = 0x00663760; // type:func
+// src: BEHAVIOUR D_006FC480[0]/D_006FC4A0[0] Neptune shark action 0 setup handler
+Neptune_Init = 0x0069A3D0; // type:func
+// src: BEHAVIOUR jtbl_006FC4D0[1..2] Neptune shark action 2 dive, lunge and bite handler
+Neptune_LungeAndBite = 0x0069B050; // type:func
+// src: BEHAVIOUR D_006FC480[4]/D_006FC4A0[4] Neptune shark action 4 death and surface float
+Neptune_DieAndFloat = 0x0069B820; // type:func

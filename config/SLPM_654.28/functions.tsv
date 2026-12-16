@@ -647,7 +647,7 @@ game	00578B30	158	dispatch_twenty_three_active_entity_category_callbacks_candida
 game	00578DB0	36	request_actor_sound_on_primary_animation_frame_crossing_candidate	C	543460
 game	00578E40	45	crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate	C	543460
 game	00578F00	40	crossing_gated_actor_audio_by_predicate_and_global_bit_candidate	C	543460
-game	00578FA0	116	func_00578FA0	left	543460 5AEE40 5B95C0 5B9670
+game	00578FA0	116	Actor_SpawnFloorSplashOnFrame	C	543460 5AEE40 5B95C0 5B9670
 game	00579170	50	crossing_gated_spawn_from_actor_pose_and_fixed_local_offset_candidate	C	543460 5524F0
 game	00579240	41	crossing_gated_collision_flag_and_descriptor_update_candidate	C	543460 5A9960
 game	005792F0	19	crossing_gated_actor_action_from_saved_abb_byte_candidate	C	543460 540260
@@ -671,8 +671,8 @@ game	00579B30	23	Thing_GetTargetAngle	C	5795F0 579960
 game	00579B90	29	initialize_descriptor64_then_tick_animation_in_two_phases_candidate	C	55BC70 55C4E0 55C030
 game	00579C10	18	Thing_TakeCandidateTarget	C	
 game	00579C60	20	test_actor_and_related_flag176_bit_zero_candidate	C	
-game	00579CB0	115	tick_actor_family_5aa160_state_animation_and_contact_pipeline_candidate	left	579AD0 579B30 60EB00 57D920 57D780 576690 57E1E0 57DC60 6031B0 577870
-game	00579E80	131	initialize_actor_family_5aa160_resources_and_resume_state_candidate	left	57D780 57E0C0 5AF010
+game	00579CB0	115	GammaHunter_Update	C	579AD0 579B30 60EB00 57D920 57D780 576690 57E1E0 57DC60 6031B0 577870
+game	00579E80	131	GammaHunter_Init	C	57D780 57E0C0 5AF010
 game	0057A090	21	dispatch_nine_primary_one_states_after_contact_motion_update_candidate	C	604750
 game	0057A0F0	95	primary_one_state0_alternate_descriptor_on_animation_cycle_candidate	left	57DE60 55C4E0 55C030 57D240 604000 57D340
 game	0057A270	129	primary_one_state1_target_motion_with_countdown_and_bounded_turn_candidate	left	57DE60 55C4E0 60E190 57D240 604000 57D340 6034E0 57EB60 57D650 55C030
@@ -3139,11 +3139,11 @@ game	00663060	81	tick_simple_component_sinusoidal_x_displacements	C
 game	006631B0	34	func_006631B0	C	
 game	00663240	33	func_00663240	C	
 game	006632D0	29	func_006632D0	C	
-game	00663350	130	func_00663350	left	681440
+game	00663350	130	CrowdProp_DrawSwayGroup	C	681440
 game	00663560	125	func_00663560	left	
-game	00663760	184	func_00663760	left	6632D0 6641D0 663A40
+game	00663760	184	LowZombie_UpdateCrowd	C	6632D0 6641D0 663A40
 game	00663A40	224	tick_six_node_curve_phases_and_random_heading_wander	left	6641D0 6034E0
-game	00663DC0	258	evaluate_six_node_rotation_translation_curves_and_queue_each_instance	left	
+game	00663DC0	258	LowZombie_DrawCrowd	C	
 game	006641D0	45	generate_random_radius_heading_offset_with_uninitialized_local_y	C	
 game	00664290	183	tick_actor_696300_pose_contact_state	C	579A40 60EB00 678750 6782F0 576690 5E5B40 67A960 5516D0 62CA30 6031B0 577870 6798F0 664570
 game	00664570	36	func_00664570	C	576A70
@@ -3949,7 +3949,7 @@ game	00699780	77	advance_actor_6c_horizontal_heading_parameter_toward_target_can
 game	006998C0	56	func_006998C0	C	
 game	006999A0	534	func_006999A0	C	578DB0
 game	0069A200	114	func_0069A200	C	579440 604750 69BBE0 658630 69BDA0 6031B0 69BD60
-game	0069A3D0	147	func_0069A3D0	left	60DFA0 69BB40 69BA10 5AF010
+game	0069A3D0	147	Neptune_Init	C	60DFA0 69BB40 69BA10 5AF010
 game	0069A620	8	func_0069A620	C	
 game	0069A640	40	tick_wait_for_gate	C	69A7B0 69A6E0
 game	0069A6E0	52	set_start_position	left	
@@ -3958,12 +3958,12 @@ game	0069A8C0	202	func_0069A8C0	left	69ABF0 55C030 602480 69BA10 6055F0 55C4B0 6
 game	0069ABF0	39	func_0069ABF0	C	6374C0
 game	0069AC90	13	func_0069AC90	C	
 game	0069ACD0	222	func_0069ACD0	C	5AF010 69BA10 55C030 55C4B0 69BA80
-game	0069B050	226	func_0069B050	left	69BA10 55C030 603830 55C4B0 69BA80 579C10
+game	0069B050	226	Neptune_LungeAndBite	C	69BA10 55C030 603830 55C4B0 69BA80 579C10
 game	0069B3E0	14	func_0069B3E0	C	
-game	0069B420	172	func_0069B420	left	69ABF0 69BA80 6055F0 69BA10 55C4B0 55C030 60EF30 603640 69BB90 605690
+game	0069B420	172	Neptune_SwimAndSpotTarget	C	69ABF0 69BA80 6055F0 69BA10 55C4B0 55C030 60EF30 603640 69BB90 605690
 game	0069B6D0	18	func_0069B6D0	C	
 game	0069B720	64	func_0069B720	C	60DE90 69BA10 55C030 69BA80
-game	0069B820	123	func_0069B820	left	60DE90 6352B0 69BA10 55C030
+game	0069B820	123	Neptune_DieAndFloat	C	60DE90 6352B0 69BA10 55C030
 game	0069BA10	25	set_actor_6ce_descriptor_after_track_count_scan_candidate	C	6030A0 55C4E0
 game	0069BA80	47	reset_actor_6ce_route_shape	C	6050D0 69BB40
 game	0069BB40	17	select_actor_6ce_primary_one_variant	C	

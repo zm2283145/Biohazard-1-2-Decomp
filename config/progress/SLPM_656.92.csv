@@ -6607,7 +6607,7 @@ game,dispatch_twenty_three_active_entity_category_callbacks_candidate,0x57d760,7
 game,request_actor_sound_on_primary_animation_frame_crossing_candidate,0x57d7b0,144,shared,src/game/enemies/common/common_2.c,False,False,True
 game,crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate,0x57d840,192,shared,src/game/enemies/common/common_2.c,False,False,True
 game,crossing_gated_actor_audio_by_predicate_and_global_bit_candidate,0x57d900,160,shared,src/game/enemies/common/common_2.c,False,False,True
-game,func_00578FA0,0x57d9a0,464,draft,src/game/enemies/common/common_2.c,False,True,True
+game,Actor_SpawnFloorSplashOnFrame,0x57d9a0,464,shared,src/game/enemies/common/common_2.c,False,False,True
 game,crossing_gated_spawn_from_actor_pose_and_fixed_local_offset_candidate,0x57db70,200,shared,src/game/enemies/common/common_2.c,False,False,True
 game,crossing_gated_collision_flag_and_descriptor_update_candidate,0x57dc40,164,shared,src/game/enemies/common/common_2.c,False,False,True
 game,crossing_gated_actor_action_from_saved_abb_byte_candidate,0x57dcf0,76,shared,src/game/enemies/common/common_2.c,False,False,True
@@ -9232,9 +9232,9 @@ game,script_op_condition_session_mode_zero,0x6742b0,164,shared,src/game/scripts/
 game,func_00674360,0x674360,32,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_00674380,0x674380,32,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_006631B0,0x6743a0,136,shared,src/game/enemies/crowd/crowd.c,False,False,True
-game,func_00663350,0x674430,520,original,,False,False,True
+game,CrowdProp_DrawSwayGroup,0x674430,520,shared,src/game/enemies/low_detail_zombie.c,False,False,True
 game,func_00663560,0x674640,500,original,,False,False,True
-game,evaluate_six_node_rotation_translation_curves_and_queue_each_instance,0x674840,1032,original,,False,False,True
+game,LowZombie_DrawCrowd,0x674840,1032,shared,src/game/enemies/low_detail_zombie.c,False,False,True
 game,func_00674C50,0x674c50,788,original,,False,False,True
 game,func_00674F70,0x674f70,80,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
 game,func_00674FC0,0x674fc0,1740,original,,False,False,True

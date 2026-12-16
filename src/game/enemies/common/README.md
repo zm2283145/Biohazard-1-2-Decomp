@@ -35,6 +35,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Thing_GetTargetAngle` | target's direction relative to t's heading |
 | `Thing_TakeCandidateTarget` | Takes t's candidate target (unkB24) when it is a player or an NPC (its number in unkB1D); otherwise clears unkB1E. Returns whether it did |
 | `test_actor_and_related_flag176_bit_zero_candidate` | Whether t and its target both stand on floors whose id has bit 0 clear; File 2 also wants the target's status bit 0x2000 clear |
+| `GammaHunter_Update` | Runs a gamma hunter (type 23) for one frame: refreshes target distance and angle, reacts to hits, steps its action, applies root movement, queues it for ... |
+| `GammaHunter_Init` | Sets up a gamma hunter's collision spheres, shadow, turn speeds and initial or dead pose |
 
 ### [common_f2.c](common_f2.c)
 
@@ -52,14 +54,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `dispatch_twenty_three_active_entity_category_callbacks_candidate` | Does what the enemy's type has for the frames its motion passes in this step of speed; nothing while it is hidden |
 | `request_actor_sound_on_primary_animation_frame_crossing_candidate` | Plays sound, or one of the range sounds from it on at random, when the motion passes frame |
 | `crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate` | Plays sound or a variation of it when the motion passes frame: vary 1 takes turns between two by the frame count, more picks one of vary at random |
+| `Actor_SpawnFloorSplashOnFrame` | Makes a splash or another floor effect under part of the enemy's model, by kind, when the motion passes frame |
 | `crossing_gated_actor_audio_by_predicate_and_global_bit_candidate` | Plays one of two sounds when the motion passes frame: sound2 when test_actor_sound_selector_not_one says so, else sound |
 | `crossing_gated_spawn_from_actor_pose_and_fixed_local_offset_candidate` | Makes effect 0 (func_005524F0) at the point D_006F4D80 of the enemy's own space when the motion passes frame |
 | `crossing_gated_collision_flag_and_descriptor_update_candidate` | When the motion passes frame: mode 2 sets bit 0 of the byte at 0x115; mode 0 clears that byte, attaches contact descriptor `sound` to the enemy and returns 1 |
 | `crossing_gated_actor_action_from_saved_abb_byte_candidate` | Passes the byte at 0xABB to select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate when the motion passes frame |
 | `crossing_gated_descriptor_update_excluding_actions3_and4_candidate` | Attaches contact descriptor `sound` to the enemy when the motion passes frame, unless it is hurt or down (action 3 or 4) |
 | `crossing_gated_position_audio_with_optional_random_range_candidate` | Plays sound at pos, or one of the range sounds from it on at random, when the motion passes frame |
-
-Drafts that do not match the game yet: `func_00578FA0`.
 
 ### [common_3.c](common_3.c)
 

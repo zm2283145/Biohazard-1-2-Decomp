@@ -367,8 +367,7 @@ extern u8 D_005A04C0[];         /* (GAME.BIN) */
 void select_top_two_eligible_lights(f32 *p, s32 group);
 void draw_actor_node_axes(void *obj);
 void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, s32), u32 color);
-void func_00663350(void *obj, u16 i, AnimEntry *anim);
-void evaluate_six_node_rotation_translation_curves_and_queue_each_instance(void *obj, u16 i, AnimEntry *anim);
+#include "crowd_draw.h"
 void draw_room_parts(void *obj);
 void draw_object(void *obj);
 void func_003424B0(void *obj);
@@ -680,7 +679,7 @@ void func_00341EB0(void *obj) {
         anim = &tbl[o->unkBBA];
         switch (o->kind) {
         case 0x11:
-            func_00663350(o, o->unkBBA, anim);
+            CrowdProp_DrawSwayGroup((struct Enemy *)o, o->unkBBA, anim);
             break;
         case 0x16:
             func_003435F0(o, o->unkF4, anim, (void (*)(void *, s32))D_005E4800, OBJ_COLOR(o));
@@ -689,7 +688,7 @@ void func_00341EB0(void *obj) {
             func_003435F0(o, o->unkF4, anim, (void (*)(void *, s32))D_005A04C0, OBJ_COLOR(o));
             break;
         case 0x25:
-            evaluate_six_node_rotation_translation_curves_and_queue_each_instance(o, o->unkBBA, anim);
+            LowZombie_DrawCrowd((struct Enemy *)o, o->unkBBA, anim);
             break;
         default:
             func_003435F0(o, o->unkF4, anim, NULL, OBJ_COLOR(o));
