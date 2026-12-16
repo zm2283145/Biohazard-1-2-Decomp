@@ -10,6 +10,7 @@
 #include "game.h"
 #include "savedtarget.h"
 #include "gamedecl.h"
+#include "npc_script_f1.h"
 
 s32 Npc_GetLifeState(Npc *n);
 void tick_room_script_only_when_scenario_3243da_equals29(Npc *n);
@@ -62,8 +63,6 @@ typedef struct {
 
 extern RouteWaypoints D_006FBB30;   /* the route's two waypoints */
 extern RouteSpot D_006FBB48;        /* where the route starts */
-void Npc_WalkTo(RouteNpc *n, f32 *to);
-f32 Char_GetDistance(RouteNpc *n, f32 *p);
 
 /* Switches the character to motion `m` (unless its flags forbid it), restarting the motion's steps when it changes. */
 #define ROUTE_SET_MOTION(n, m) \
@@ -80,19 +79,6 @@ f32 Char_GetDistance(RouteNpc *n, f32 *p);
             (n)->visible = 1; \
         } \
     } while (0)
-
-typedef struct {
-    u8 pad0;
-    s8 room;
-    u8 pad2[6];
-    Vec3 pos;
-    s16 yaw;
-    u8 pad16[0x28 - 0x16];
-    s32 phase;
-    u8 pad2C[0x78 - 0x2C];
-} SavedRec;
-
-extern SavedRec D_003614F0[];
 
 /* Runs the room's script while the NPC lives; when it is hurt or dead, sets its state, zeroes its health and sends
    the change. */
@@ -143,8 +129,7 @@ void idle_until_global_4b9c04_bit_one_then_advance_room_route_phase_candidate(Th
 
 /* Runs a six-stage route: it appears at the start, walks to each of two waypoints (the next stage begins within 50 units
    of the point), then turns, ends the walk motion and finally stands. */
-#ifdef NON_MATCHING /* 164 against 165 instructions: the jump table and every stage now match except the stage 0 position copy, where the original reloads the start address (sp+0x40) into a register after the motion switch and reads the three floats through it, while this reads them straight from the stack; the code after that point is one word off */
-void tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate(RouteNpc *n) {
+void Npc_StepRoom2Route(RouteNpc *n) {
     RouteWaypoints waypoints = D_006FBB30;
     RouteSpot start = D_006FBB48;
 
@@ -152,9 +137,7 @@ void tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate(Rou
     case 0:
         ROUTE_SET_MOTION(n, 1);
         n->stage++;
-        n->pos[0] = start.v[0];
-        n->pos[1] = start.v[1];
-        n->pos[2] = start.v[2];
+        *(RouteSpot *)n->pos = start;
         n->yaw = -0x4000;
         break;
     case 1:
@@ -162,9 +145,9 @@ void tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate(Rou
         n->target[0] = waypoints.spot[n->stage - 1].v[0];
         n->target[1] = waypoints.spot[n->stage - 1].v[1];
         n->target[2] = waypoints.spot[n->stage - 1].v[2];
-        Npc_WalkTo(n, waypoints.spot[n->stage - 1].v);
+        Npc_WalkTo((Npc *)n, waypoints.spot[n->stage - 1].v);
         ROUTE_SET_MOTION(n, 1);
-        if (Char_GetDistance(n, n->target) < 50.0f) {
+        if (50.0f > Char_GetDistance((DrawObjFull *)n, n->target)) {
             n->stage++;
         }
         break;
@@ -184,7 +167,6 @@ void tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate(Rou
         break;
     }
 }
-#endif
 
 /* Saves the actor's position, facing, room and phase into its slot of the saved record table. */
 void save_actor_6d6de0_transform(Thing *t) {

@@ -21,6 +21,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Npc_StopFollowing` | Stops following (telling the others if it's ours) and isn't held any more |
 | `Npc_WalkToPlayer` | Walking up to player p: aims at where they stand (or, past a wall or with the 0x78th part flag, Nav_NextPoint's way round), and stops within 100 or blocked |
 | `Npc_WalkTo` | Walking to `to`: as Npc_WalkToPlayer, stopping within 50 |
+| `Npc_FollowThroughDoor` |  |
 | `Npc_FollowPlayer` | Following its player (0x1020): stays put near (100), walks up (Npc_WalkToPlayer) further away, and gives up past 300 |
 | `tick_actor_sixteen_phase_fixed_position_command_script_candidate` | An NPC's scripted job (0x1150): each step calls advance_actor_phase_1150_and_clear_fd0_fd2_fd3 once it's done |
 | `dispatch_actor_eight_command_states_and_run_common_post_steps_candidate` |  |

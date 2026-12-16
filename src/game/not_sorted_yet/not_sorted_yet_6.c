@@ -344,7 +344,7 @@ void clear_actor_contact_registration_count_and_sixty_four_pointer_slots_candida
 
 /* Where character o stands, and which way it faces, for pose id: from 0x10 on a fixed pose
    (find_fixed_interaction_pose), below that func_005510C0's. Returns 0 when there is none. */
-s32 resolve_interaction_pose_through_two_id_banks_candidate(u8 id, DrawObjFull *o, f32 *pos, s32 *angle) {
+s32 resolve_interaction_pose_through_two_id_banks_candidate(u8 id, Character *o, f32 *pos, s32 *angle, s32 flag) {
     if (id >= 0x10) {
         return find_fixed_interaction_pose(id - 0x10, o, pos, angle);
     }

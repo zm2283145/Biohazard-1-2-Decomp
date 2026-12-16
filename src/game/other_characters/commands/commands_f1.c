@@ -40,7 +40,7 @@ void idle_until_global_4b9c04_bit_one_then_advance_room_route_phase_candidate(Np
 void approach_fixed_exit_then_deactivate(Npc *n);
 void place_room_two_actor_then_approach_wait_point_or_skip_on_global400_candidate(Npc *n);
 void wait_global400_then_advance(Npc *n);
-void tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate(Npc *n);
+void Npc_StepRoom2Route(Npc *n);
 
 void advance_room_route_script_phase_and_clear_local_subphase_state_candidate(Npc *n);
 void save_actor_6d6de0_transform(void);
@@ -193,7 +193,7 @@ void dispatch_room_one_two_script(Npc *n) {
             wait_global400_then_advance(n);
             break;
         case 2:
-            tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate(n);
+            Npc_StepRoom2Route(n);
             break;
         }
     }

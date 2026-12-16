@@ -20,7 +20,10 @@ typedef struct Npc {
     u8 unkFB6;                       /* 0xFB6 / 0xFD2 */
     u8 way;                          /* 0xFB7 / 0xFD3: how it moves */
     s8 wayStep[4];                   /* 0xFB8 / 0xFD4 */
-    u8 unkFBC[0xE];
+    u8 unkFBC[8];
+    s16 demoTimer;                   /* 0xFC4 / 0xFE0 */
+    s16 demoStep;                    /* 0xFC6 / 0xFE2 */
+    s16 demoCount;                   /* 0xFC8 / 0xFE4 */
     s16 lookWait2;                   /* 0xFCA / 0xFE6: frames before it looks for a player again */
     s8 scriptKind;                   /* 0xFCC / 0xFE8 (the name is a guess) */
     s8 findKind;                     /* 0xFCD / 0xFE9: how it looks for a player */
@@ -37,7 +40,10 @@ typedef struct Npc {
     u8 findWho;                      /* 0xFF6 / 0x1012: who it looks for (a player number, character, NPC model...) */
     u8 unkFF7[0x28];
     u8 unk101F;                      /* 0x101F / 0x103B */
-    u8 unk1020;                      /* 0x1020 / 0x103C */
+    union {
+        u8 followedPlayer;           /* 0x1020 / 0x103C: 1-based player index */
+        u8 unk1020;
+    };
     u8 unk1021[0x3];
     struct Character *found;         /* 0x1024 / 0x1040: the player it found */
     u8 unk1028[0x4];
@@ -57,8 +63,17 @@ typedef struct Npc {
     u8 unk_113D[0x12];
     s8 unk114F;                      /* 0x114F / 0x1167 */
     s32 unk1150;                     /* 0x1150 / 0x1168 */
-    u8 unk1154;                      /* 0x1154 / 0x116C */
-    u8 unk1155[0xD];
+    union {
+        u8 doorTarget;               /* 0x1154 / 0x116C: tracked door or pose id */
+        u8 unk1154;
+    };
+    union {
+        struct {
+            u8 demoQueued;           /* 0x1155 / 0x116D */
+            u8 unk1156[12];
+        };
+        u8 unk1155[0xD];
+    };
     s8 unk1162;                      /* 0x1162 / 0x117A */
     u8 unk1163[VER(0xD, 0x5)];
         };

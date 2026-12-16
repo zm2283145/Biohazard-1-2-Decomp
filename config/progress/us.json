@@ -1,5 +1,5 @@
 {
-  "inputs": "bf5eacbf95f093bc95241be86c7c30e36a3935fed0fc47246e792be1400b3ea1",
+  "inputs": "02aaaccfe5d59cc0aec81a49715754d8d7dd8004b046c3e865cb68987bc4bd21",
   "tools": {
     "us_gameplay.py": "32860384cce121f557c25265800f79d92756bf39145c59ae21f9b437866cf410",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "9343a38cc153a6fb52b06ea118a974953ecab7af889d31ca847873bf9fdea616",
-    "objects": "2bbcd1449c06e3dd2f13e13e84cc9d4bb01a583baec7fac926d1b0ea3659dbde",
-    "report": "7d37534ec1880f220aac3e84782c5bfca85cffd52d73445320cc2e6df2e7dd25",
+    "audit": "d0c3cc3e2fbbb89aeb5672094dffd995f27daab30cfe776c5194b8e55a3ff468",
+    "objects": "1141c63d69fd65e2e4e22cee52094cf1cdbad2368642f8079528b28b6166d109",
+    "report": "18d11610822af7f99d0b833eb82dedfa71268eeb87be30b23ccf5a447375bcf4",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -404,6 +404,11 @@
         "size": 24
       },
       {
+        "name": "Npc_StepRoom2Route",
+        "address": 7605216,
+        "size": 24
+      },
+      {
         "name": "GiantBee_TurnOnSurface",
         "address": 7605360,
         "size": 28
@@ -444,9 +449,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "e86ba66149ea9336e4bd323ed62c32cf4ea2009872690a49f2847e38cd4ff4cc",
-    "objects": "77c6daeccba89953972bae20be21b99e33f60e5a56b973f1027bb1a0e4c85fc3",
-    "report": "96b507ca34808273724c0f5a3abb9e0d38104005ecfb35486f909f36279b926a",
+    "audit": "295da57944888022d1eca530cafd0c7e9c17aab00c4f545791ae35ac865d7d89",
+    "objects": "67d2161f3c38fa8362f7f74ebe36c6dc5d85a888743851ca8ca20377e778f190",
+    "report": "8afeccc09ad9641bc246d420a0a75bb5eaef2716a2d9f08bd397c3889a0488b2",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -839,6 +844,11 @@
         "size": 24
       },
       {
+        "name": "Npc_StepRoom2Route",
+        "address": 7605984,
+        "size": 24
+      },
+      {
         "name": "GiantBee_TurnOnSurface",
         "address": 7606128,
         "size": 28
@@ -880,7 +890,7 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "05a6e29050b83a5a688bdb936ca14f37b0125b6b807a16641a9a0e76319bba01",
-    "objects": "de44127b8d9035cd4aced83d5c2758f7fce7060bf152f1270a3ef7f1c791fe0e",
+    "objects": "2cfd7cfa78aef61d9bade54a1c7f91d71615db75a4fd2359449118021a73e9b4",
     "report": "e60e69dd26c22e9fe15bbfcdabd0f5025687fd20883413809b75f2c728ba0ed5",
     "tables": [
       {

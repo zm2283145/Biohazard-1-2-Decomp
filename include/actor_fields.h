@@ -153,7 +153,10 @@
     s32 standHeading;                /* 0xAC8 */
     f32 walkOn;                      /* 0xACC: how far to walk on from there */
     s8 doorId;                       /* 0xAD0 */
-    u8 unkAD1;                       /* 0xAD1 */
+    union {
+        u8 doorSide;                 /* 0xAD1: door or pose side id */
+        u8 unkAD1;
+    };
     u8 unkAD2[0x2];
     u8 reactionPending;              /* 0xAD4 */
     u8 reaction;                     /* 0xAD5: which (D_006DDA80) */

@@ -30,6 +30,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_00692250` | (empty) |
 | `advance_demo_room_script_phase` | Moves a demo room script to its next phase and clears its sub-phase state |
 | `start_motion_six_then_wait_fcc` | Starts mode 6 and a notification, then waits for a sound bank and moves the demo script on |
+| `Npc_StepRoom8DemoTalk` | Plays room 8 demo phase 2 gestures, timed SPK speech lines and notices, then advances the demo phase |
+| `Npc_StepRoom8DemoExit` | Turns and walks the room 8 demo NPC out, sets event flag 3, and saves its record in room 11 |
+| `Npc_StepRoom11Patrol` | Walks the room 11 NPC back and forth across three patrol points, pausing 90 frames at flagged stops |
 | `dispatch_6c52a0_eight_command_states_and_common_post_steps_candidate` | Runs the handler for the NPC's current command state, then its common updates |
 | `enter_related_command_two_enable` | Sets the NPC's command state to 2, shows it and runs its related record retry sequence |
 | `func_00692ED0` | Calls tick_actor_saved_transform_restore_sequence_candidate with its arguments |

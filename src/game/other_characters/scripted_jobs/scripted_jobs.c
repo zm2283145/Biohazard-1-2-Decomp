@@ -14,6 +14,9 @@
 #include "item.h"
 #include "gamedecl.h"
 #include "thing.h"
+#ifndef VERSION_F2
+#include "npc_door_f1.h"
+#endif
 
 typedef struct {
     u8 active;          /* 0x00 */
@@ -100,7 +103,6 @@ void tail_follow_script_roster_target_6bcba0(Npc *n);
 s32 complete_script_phase_near_fixed_position_or_publish_when_bit8_clear_candidate(Npc *n);
 s32 test_active_roster_record_id_one_in_same_room_without_ba0_1f0_candidate(Npc *n);
 void EvFlag_PutAsOurs(s32 a, s32 b);
-s32 admit_script_target_portal_or_stage_transition_points_candidate(Npc *n);
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 
 /* The next point on the way from b to a through the room's route nodes (navnodes.c). */
@@ -280,6 +282,75 @@ void Npc_WalkTo(Npc *n, f32 *to) {
     }
 }
 
+/* Follows the tracked player into a door or room transition, or walks to the nearer side of the doorway. */
+#ifndef VERSION_F2
+s32 Npc_FollowThroughDoor(Npc *n) {
+    u8 kind;
+    u8 room;
+    u8 bit;
+    s32 angle1;
+    s32 angle2;
+    Vec3 p1;
+    Vec3 p2;
+    Character *p;
+
+    kind = 0;
+    p = &D_00476DD0[n->followedPlayer - 1];
+    n->doorTarget = *(u8 *)&p->doorId;
+    if (unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(n->doorTarget, &kind, &room, &bit) == 1) {
+        if (kind != 0) {
+            if (func_00652AC0(n->slot, room) >= 0 &&
+                test_scene_route_node_edges_for_signed_byte_neighbor_candidate((s8)n->room, (s8)n->doorTarget) == 1) {
+                n->state = 6;
+                n->noHitTimer = 0xFF;
+                *(Vec3 *)n->walkGoal = *(Vec3 *)p->pos;
+                resolve_interaction_pose_through_two_id_banks_candidate(n->doorTarget, (Character *)n, n->walkGoal,
+                    &angle1, 0);
+                n->walkHeading = angle1;
+                if (kind != 0) {
+                    publish_actor_transition_pair_payload_candidate((s32)n->slot, room, 0);
+                }
+                if (n->way != 1) {
+                    NPC_MODE(n, 1);
+                    queue_actor_control_publication_mode_candidate(n, 1);
+                }
+                n->status &= ~0x80000;
+                return 1;
+            }
+        } else {
+            /* match: integer field address keeps doorSide in a saved register across the two pose lookups. */
+            *(Vec3 *)n->walkGoal = *(Vec3 *)p->pos;
+            resolve_interaction_pose_through_two_id_banks_candidate((s32)n->doorTarget, (Character *)n, n->walkGoal,
+                &angle2, *(u8 *)((s32)p + (s32)&((Character *)0)->doorSide));
+            n->walkHeading = angle2;
+            p1 = *(Vec3 *)p->pos;
+            resolve_interaction_pose_through_two_id_banks_candidate((s32)n->doorTarget, (Character *)n, &p1.x, &angle2,
+                *(u8 *)((s32)p + (s32)&((Character *)0)->doorSide));
+            p2 = p1;
+            func_00347240(160.0f, &p2.x, n->walkHeading);
+            if (Char_GetDistance(n, &p1.x) < Char_GetDistance(n, &p2.x)) {
+                *(Vec3 *)n->walkGoal = p1;
+                n->walkHeading = angle2;
+            } else {
+                queue_actor_control_publication_mode_candidate(n, 1);
+                n->state = 6;
+                n->lookWait2 = 0;
+                n->status &= ~0x1000000;
+                n->noHitTimer = 0xFF;
+                return 1;
+            }
+            if (n->way != 1) {
+                NPC_MODE(n, 1);
+                queue_actor_control_publication_mode_candidate(n, 1);
+            }
+            n->status &= ~0x80000;
+            return 1;
+        }
+    }
+    return 0;
+}
+#endif
+
 /* Following its player (0x1020): stays put near (100), walks up (Npc_WalkToPlayer) further away,
    and gives up past 300. */
 void Npc_FollowPlayer(Npc *n) {
@@ -294,7 +365,7 @@ void Npc_FollowPlayer(Npc *n) {
             if (d > 300.0f) {
                 Npc_StopFollowing(n);
                 NPC_WAKE(n);
-            } else if (!(p->unkBA0 & 0x10000) || !admit_script_target_portal_or_stage_transition_points_candidate(n)) {
+            } else if (!(p->unkBA0 & 0x10000) || !Npc_FollowThroughDoor(n)) {
                 if (d > 100.0f) {
                     NPC_MODE(n, 1);
                     Npc_WalkToPlayer(n, p);

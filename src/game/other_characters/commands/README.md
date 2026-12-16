@@ -69,10 +69,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `classify_command_admission_or_tick_room` | Runs the room's script while the NPC lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
 | `idle_until_global_4b9c04_bit_one_then_advance_room_route_phase_candidate` | Phase 0 clears the actor's held action bytes (when held) and makes it visible, then both phases wait for bit 0 of D_0048AD94 and advance the room route script ... |
+| `Npc_StepRoom2Route` | Runs a six-stage route: it appears at the start, walks to each of two waypoints (the next stage begins within 50 units of the point), then turns, ends the walk ... |
 | `save_actor_6d6de0_transform` | Saves the actor's position, facing, room and phase into its slot of the saved record table |
 | `classify_command_admission_or_tick` | Runs the room script while the NPC lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
-
-Drafts that do not match the game yet: `tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate`.
 
 ### [commands_3_f1.c](commands_3_f1.c)
 

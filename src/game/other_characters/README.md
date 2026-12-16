@@ -10,9 +10,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [command_steps/](command_steps) | Steps of the commands of computer-run characters | 34 |
-| [commands/](commands) | Command states of computer-run characters | 54 |
-| [scripted_jobs/](scripted_jobs) | Scripted jobs of computer-run characters | 52 |
+| [command_steps/](command_steps) | Steps of the commands of computer-run characters | 37 |
+| [commands/](commands) | Command states of computer-run characters | 55 |
+| [scripted_jobs/](scripted_jobs) | Scripted jobs of computer-run characters | 53 |
 
 ## Files here
 

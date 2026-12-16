@@ -3746,7 +3746,7 @@ game	0068AF60	80	Npc_GetFollowedPlayer	C	68B4E0
 game	0068B0A0	34	clear_script_roster_selector_on_room_mismatch_and_return_one_candidate	C	
 game	0068B130	6	test_unsigned_target_byte_54f_against_unreachable_mask_and_return_one	C	
 game	0068B150	21	Npc_StopFollowing	C	64FD50 652B50
-game	0068B1B0	201	admit_script_target_portal_or_stage_transition_points_candidate	left	5519C0 652AC0 5CD0B0 551550 5F4B70 5F4BD0 634380
+game	0068B1B0	201	Npc_FollowThroughDoor	C	5519C0 652AC0 5CD0B0 551550 5F4B70 5F4BD0 634380
 game	0068B4E0	82	refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate	C	64FD50 5F3C90 5F4BD0
 game	0068B630	57	dispatch_actor_6bda50_eight_command_states_and_common_post_steps_candidate	C	68B720 68B800 68B870 68B840 68B820 68B830 68B850 68B860 639CE0 5F4BE0 58DD50 5F4C10
 game	0068B720	55	initialize_command_state_one	C	
@@ -3821,7 +3821,7 @@ game	0068FF00	39	idle_until_global_4b9c04_bit_one_then_advance_room_route_phase_
 game	0068FFA0	84	approach_fixed_exit_then_deactivate	C	68AE50 634380 68FEE0 690620
 game	006900F0	129	place_room_two_actor_then_approach_wait_point_or_skip_on_global400_candidate	C	690620 68AE50 634380
 game	00690300	32	wait_global400_then_advance	C	68FEE0 690620
-game	00690380	165	tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate	left	68AE50 634380
+game	00690380	165	Npc_StepRoom2Route	C	68AE50 634380
 game	00690620	20	save_actor_6d6de0_transform	C	
 game	00690670	57	dispatch_6c2bb0_eight_command_states_and_common_post_steps_candidate	C	690760 6907E0 690850 690820 690800 690810 690830 690840 639CE0 5F4BE0 58DD50 5F4C10
 game	00690760	30	initialize_room_route_command_reset	C	
@@ -3859,9 +3859,9 @@ game	006922E0	42	dispatch_room8_four_demo_phases	C	6923B0 692480 692560 692820 6
 game	00692390	7	advance_demo_room_script_phase	C	
 game	006923B0	49	wait_global4_then_resolve_target_enqueue	C	551AB0 692390
 game	00692480	53	start_motion_six_then_wait_fcc	C	58EB70 652B50 692390
-game	00692560	175	func_00692560	left	652B50 692390 5400E0 58EB70
-game	00692820	125	func_00692820	left	58EBC0 540370
-game	00692A20	216	func_00692A20	left	68AE50 634380
+game	00692560	175	Npc_StepRoom8DemoTalk	C	652B50 692390 5400E0 58EB70
+game	00692820	125	Npc_StepRoom8DemoExit	C	58EBC0 540370
+game	00692A20	216	Npc_StepRoom11Patrol	C	68AE50 634380
 game	00692D80	57	dispatch_6c52a0_eight_command_states_and_common_post_steps_candidate	C	692E70 692EB0 692F20 692EF0 692ED0 692EE0 692F00 692F10 639CE0 5F4BE0 58DD50 5F4C10
 game	00692E70	13	initialize_command_state_one_without_activation_or_phase_reset_candidate	C	
 game	00692EB0	6	enter_related_command_two_enable	C	5F41F0

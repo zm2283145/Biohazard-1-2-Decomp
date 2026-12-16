@@ -5872,7 +5872,8 @@ clear_script_roster_selector_on_room_mismatch_and_return_one_candidate = 0x0068B
 // src: COMMUNITY unverified community label (high)
 test_unsigned_target_byte_54f_against_unreachable_mask_and_return_one = 0x0068B130; // type:func
 // src: COMMUNITY unverified community label (high)
-admit_script_target_portal_or_stage_transition_points_candidate = 0x0068B1B0; // type:func
+// src: BEHAVIOUR Npc_FollowThroughDoor (follows tracked player through a door or room transition)
+Npc_FollowThroughDoor = 0x0068B1B0; // type:func
 // src: COMMUNITY unverified community label (high)
 refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate = 0x0068B4E0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -5966,7 +5967,8 @@ place_room_two_actor_then_approach_wait_point_or_skip_on_global400_candidate = 0
 // src: COMMUNITY unverified community label (high)
 wait_global400_then_advance = 0x00690300; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate = 0x00690380; // type:func
+// src: BEHAVIOUR Npc_StepRoom2Route (runs six-step room 2 two-waypoint NPC route)
+Npc_StepRoom2Route = 0x00690380; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 save_actor_6d6de0_transform = 0x00690620; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -7309,3 +7311,20 @@ GiantBee_DieInAir = 0x006967D0; // type:func
 GiantBee_TakeHit = 0x00697C90; // type:func
 
 D_006D8BA0 = 0x006D8BA0; // size:0x60
+
+// src: BEHAVIOUR Npc_StepRoom8DemoTalk (room 8 demo phase 2 gestures, speech and notices)
+Npc_StepRoom8DemoTalk = 0x00692560; // type:func
+
+// src: BEHAVIOUR Npc_StepRoom8DemoExit (room 8 demo phase 3 exit and transfer to room 11)
+Npc_StepRoom8DemoExit = 0x00692820; // type:func
+
+// src: BEHAVIOUR Npc_StepRoom11Patrol (room 11 back-and-forth three-waypoint NPC patrol)
+Npc_StepRoom11Patrol = 0x00692A20; // type:func
+
+gRoom8DemoSpkIds = 0x0023B030; // size:0x6
+gRoom8DemoNoticeIds = 0x0023B038; // size:0x6
+gRoom11PatrolHeadings = 0x0023B040; // size:0x6
+gRoom11PatrolStops = 0x0023B048; // size:0x3
+gRoom8DemoLineFrames = 0x006FC0E0; // size:0xC
+gRoom8DemoExitPos = 0x006FC0F0; // size:0xC
+gRoom11PatrolPoints = 0x006FC100; // size:0x24

@@ -9468,7 +9468,7 @@ game,Npc_GetFollowedPlayer,0x68af60,320,shared,src/game/other_characters/scripte
 game,clear_script_roster_selector_on_room_mismatch_and_return_one_candidate,0x68b0a0,136,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,test_unsigned_target_byte_54f_against_unreachable_mask_and_return_one,0x68b130,24,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,Npc_StopFollowing,0x68b150,84,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
-game,admit_script_target_portal_or_stage_transition_points_candidate,0x68b1b0,804,original,,False,False,True
+game,Npc_FollowThroughDoor,0x68b1b0,804,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate,0x68b4e0,328,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,dispatch_actor_6bda50_eight_command_states_and_common_post_steps_candidate,0x68b630,228,version,src/game/player/player_25_f1.c,False,False,True
 game,initialize_command_state_one,0x68b720,220,version,src/game/player/player_f1.c,False,False,True
@@ -9543,7 +9543,7 @@ game,idle_until_global_4b9c04_bit_one_then_advance_room_route_phase_candidate,0x
 game,approach_fixed_exit_then_deactivate,0x68ffa0,336,version,src/game/other_characters/commands/commands_3_f1.c,False,False,True
 game,place_room_two_actor_then_approach_wait_point_or_skip_on_global400_candidate,0x6900f0,516,version,src/game/other_characters/commands/commands_3_f1.c,False,False,True
 game,wait_global400_then_advance,0x690300,128,version,src/game/other_characters/commands/commands_f1.c,False,False,True
-game,tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate,0x690380,660,draft,src/game/other_characters/commands/commands_2_f1.c,False,True,True
+game,Npc_StepRoom2Route,0x690380,660,version,src/game/other_characters/commands/commands_2_f1.c,False,False,True
 game,save_actor_6d6de0_transform,0x690620,80,version,src/game/other_characters/commands/commands_2_f1.c,False,False,True
 game,dispatch_6c2bb0_eight_command_states_and_common_post_steps_candidate,0x690670,228,version,src/game/other_characters/commands/commands_f1.c,False,False,True
 game,initialize_room_route_command_reset,0x690760,120,version,src/game/other_characters/commands/commands_f1.c,False,False,True
@@ -9581,9 +9581,9 @@ game,dispatch_room8_four_demo_phases,0x6922e0,168,version,src/game/other_charact
 game,advance_demo_room_script_phase,0x692390,28,version,src/game/other_characters/command_steps/command_steps_f1.c,False,False,True
 game,wait_global4_then_resolve_target_enqueue,0x6923b0,196,version,src/game/other_characters/command_steps/command_steps_3_f1.c,False,False,True
 game,start_motion_six_then_wait_fcc,0x692480,212,version,src/game/other_characters/command_steps/command_steps_f1.c,False,False,True
-game,func_00692560,0x692560,700,original,,False,False,True
-game,func_00692820,0x692820,500,original,,False,False,True
-game,func_00692A20,0x692a20,864,original,,False,False,True
+game,Npc_StepRoom8DemoTalk,0x692560,700,version,src/game/other_characters/command_steps/command_steps_f1.c,False,False,True
+game,Npc_StepRoom8DemoExit,0x692820,500,version,src/game/other_characters/command_steps/command_steps_f1.c,False,False,True
+game,Npc_StepRoom11Patrol,0x692a20,864,version,src/game/other_characters/command_steps/command_steps_f1.c,False,False,True
 game,dispatch_6c52a0_eight_command_states_and_common_post_steps_candidate,0x692d80,228,version,src/game/other_characters/command_steps/command_steps_f1.c,False,False,True
 game,initialize_command_state_one_without_activation_or_phase_reset_candidate,0x692e70,52,shared,src/game/other_characters/command_steps/command_steps.c,False,False,True
 game,enter_related_command_two_enable,0x692eb0,24,version,src/game/other_characters/command_steps/command_steps_f1.c,False,False,True

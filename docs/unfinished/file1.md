@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-914 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+909 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -475,12 +475,7 @@ Characters the computer plays.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `func_00692820` | `game` 00692820 | 125 | [command_steps_f1.c](../../src/game/other_characters/command_steps/command_steps_f1.c) | Called by dispatch\_room8\_four\_demo\_phases. Calls clear\_current\_notification\_and\_refresh\_camera\_view\_dispatch\_candidate, EvFlag\_Set |
-| `tick_six_substate_room_two_two_waypoint_and_motion_d_sequence_candidate` | `game` 00690380 | 165 | [draft](../../src/game/other_characters/commands/commands_2_f1.c#L147) | Runs a six-stage route: it appears at the start, walks to each of two waypoints (the next stage begins within 50 units of the point), then turns, ends the walk motion and finally stands |
-| `func_00692560` | `game` 00692560 | 175 | [command_steps_f1.c](../../src/game/other_characters/command_steps/command_steps_f1.c) | Called by dispatch\_room8\_four\_demo\_phases. Calls pack\_actor\_transition\_selector\_message\_and\_update\_local\_record\_mirror\_candidate, advance\_demo\_room\_script\_phase, ... |
 | `update_actor_6c_state_collision_alignment_and_motion_candidate` | `game` 00693170 | 188 | [start_command.c](../../src/game/other_characters/command_steps/start_command.c) | Its name says: update actor 6c state collision alignment and motion |
-| `admit_script_target_portal_or_stage_transition_points_candidate` | `game` 0068B1B0 | 201 | [scripted_jobs.c](../../src/game/other_characters/scripted_jobs/scripted_jobs.c) | Its name says: admit script target portal or stage transition points |
-| `func_00692A20` | `game` 00692A20 | 216 | [command_steps_f1.c](../../src/game/other_characters/command_steps/command_steps_f1.c) | Called by dispatch\_room8\_four\_demo\_phases. Calls Npc\_WalkTo, Char\_GetDistance |
 | `initialize_actor_6c_shape_motion_alignment_and_record_restoration_candidate` | `game` 00693460 | 285 | [start_command.c](../../src/game/other_characters/command_steps/start_command.c) | Its name says: initialize actor 6c shape motion alignment and record restoration |
 
 ## Game: partner ai

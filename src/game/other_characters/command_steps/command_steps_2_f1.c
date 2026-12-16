@@ -6,6 +6,7 @@
 #include "ver.h"
 #include "thing.h"
 #include "uiscreen.h"
+#include "npc_script_f1.h"
 
 s32 Npc_GetLifeState(Npc *n);
 void admit_actor_6c_command_sequence(Npc *n);
@@ -15,9 +16,6 @@ s32 publish_zero_actor_transition_payload_candidate(u8 id);
 s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, s32 a);
 void wait_global4_then_resolve_target_enqueue(Npc *n);
 void start_motion_six_then_wait_fcc(Npc *n);
-void func_00692560(Npc *n);
-void func_00692820(Npc *n);
-void func_00692A20(Npc *n);
 
 typedef struct {
     u8 pad[0xBA0];
@@ -73,14 +71,14 @@ void dispatch_room8_four_demo_phases(Npc *n) {
             start_motion_six_then_wait_fcc(n);
             return;
         case 2:
-            func_00692560(n);
+            Npc_StepRoom8DemoTalk(n);
             return;
         case 3:
-            func_00692820(n);
+            Npc_StepRoom8DemoExit(n);
             return;
         }
     } else if (room == 11) {
-        func_00692A20(n);
+        Npc_StepRoom11Patrol(n);
     }
 }
 

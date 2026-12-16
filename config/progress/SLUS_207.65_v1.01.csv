@@ -3785,7 +3785,7 @@ address,size,name,source
 0x6c2480,336,approach_fixed_exit_then_deactivate,src/game/other_characters/commands/commands_3_f1.c
 0x6c25d0,516,place_room_two_actor_then_approach_wait_point_or_skip_on_global400_candidate,src/game/other_characters/commands/commands_3_f1.c
 0x6c27e0,128,,
-0x6c2860,672,,
+0x6c2860,660,Npc_StepRoom2Route,src/game/other_characters/commands/commands_2_f1.c
 0x6c2b00,80,save_actor_6d6de0_transform,src/game/other_characters/commands/commands_2_f1.c
 0x6c2b50,240,,
 0x6c2c40,128,,
