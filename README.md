@@ -15,7 +15,7 @@ A matching decompilation of **Biohazard Outbreak** and **Biohazard Outbreak File
 source rebuilds both Japanese executables byte for byte, from one shared source tree.
 
 * Games: Biohazard Outbreak (SLPM-65428), Biohazard Outbreak File 2 (SLPM-65692)
-* Progress: File 1 93.5%, File 2 88.5% of functions ([PROGRESS.md](PROGRESS.md))
+* Progress: File 1 93.6%, File 2 88.6% of functions ([PROGRESS.md](PROGRESS.md))
 * PC port: [OpenOutbreak](https://github.com/HAB3X/OpenOutbreak) (macOS, Windows, Linux)
 * License: CC0 1.0 ([LICENSE](LICENSE)); see [Credits and licences](#credits-and-licences)
 
@@ -39,8 +39,8 @@ About a tenth of File 1 and a seventh of File 2 is left, and it is the hard part
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,645 | 156 | 13,551 (93.5%) | 938 |
-| File 2 | 15,618 | 159 | 13,684 (88.5%) | 1,775 |
+| File 1 | 14,645 | 156 | 13,561 (93.6%) | 928 |
+| File 2 | 15,618 | 159 | 13,693 (88.6%) | 1,766 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
@@ -49,8 +49,8 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Part | Contents | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|---|
-| main | engine, sound, video, system libraries | 5,108 / 5,204 (98.2%) | 96 | 5,170 / 5,300 (97.5%) | 130 | 156 / 159 |
-| game | gameplay: enemies, items, scenarios | 3,925 / 4,559 (86.1%) | 634 | 3,842 / 5,247 (73.2%) | 1,405 | 0 / 0 |
+| main | engine, sound, video, system libraries | 5,113 / 5,204 (98.3%) | 91 | 5,175 / 5,300 (97.6%) | 125 | 156 / 159 |
+| game | gameplay: enemies, items, scenarios | 3,930 / 4,559 (86.2%) | 629 | 3,846 / 5,247 (73.3%) | 1,401 | 0 / 0 |
 | netwk | online lobby and networking | 2,237 / 2,386 (93.8%) | 149 | 2,250 / 2,395 (93.9%) | 145 | 0 / 0 |
 | nethttp | HTTPS library | 1,534 / 1,552 (98.8%) | 18 | 1,534 / 1,552 (98.8%) | 18 | 0 / 0 |
 | single | offline mode | 319 / 329 (97.0%) | 10 | 330 / 348 (94.8%) | 18 | 0 / 0 |
@@ -64,7 +64,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Kind | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|
-| Capcom game code | 8,448 / 9,320 (90.6%) | 872 | 8,511 / 10,195 (83.5%) | 1,684 | 2 / 4 |
+| Capcom game code | 8,458 / 9,320 (90.8%) | 862 | 8,520 / 10,195 (83.6%) | 1,675 | 2 / 4 |
 | CRI ADX and Sofdec | 2,857 / 2,892 (98.8%) | 35 | 2,859 / 2,895 (98.8%) | 36 | 0 / 0 |
 | HTTPS library | 1,534 / 1,552 (98.8%) | 18 | 1,534 / 1,552 (98.8%) | 18 | 0 / 0 |
 | Sony runtime libraries | 649 / 661 (98.2%) | 12 | 636 / 663 (95.9%) | 27 | 154 / 155 |

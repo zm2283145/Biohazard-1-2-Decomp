@@ -3022,10 +3022,14 @@ flmatMul33_2 = 0x00191190; // type:func
 flmatInvert = 0x001911E0; // type:func
 flmatCopy = 0x001912B0; // type:func
 flmatCopy33 = 0x001912E0; // type:func
-build_orthonormal_basis_from_xy_inputs_candidate = 0x00191330; // type:func
-build_orthonormal_basis_from_xz_inputs_candidate = 0x00191410; // type:func
-build_orthonormal_basis_from_yz_inputs_candidate = 0x001914F0; // type:func
-build_orthonormal_basis_from_zy_inputs_candidate = 0x001915D0; // type:func
+// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from X and Y input vectors on VU0
+Mat_BuildBasisXY = 0x00191330; // type:func
+// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from X and Z input vectors on VU0
+Mat_BuildBasisXZ = 0x00191410; // type:func
+// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from Y and Z input vectors on VU0
+Mat_BuildBasisYZ = 0x001914F0; // type:func
+// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from Z and Y input vectors on VU0
+Mat_BuildBasisZY = 0x001915D0; // type:func
 flmatBlend = 0x001916B0; // type:func
 flvecApplyMat33 = 0x00191780; // type:func
 flvecApplyMat33_2 = 0x001917F0; // type:func
@@ -9304,3 +9308,12 @@ _local_ip_address = 0x0024AE38;
 npio2_hw = 0x00221980;
 gSwizzle4NibblesEven = 0x00216F80;
 gSwizzle4NibblesOdd = 0x00217180;
+
+// src: DATA card screen message tag and colour strings in save_screens.c
+gCardTagSlot = 0x002437F0;
+gCardColorRed = 0x002437F8;
+gCardFullWidthOne = 0x00243800;
+gCardColorWhite = 0x00243808;
+gCardTagClusters = 0x00243810;
+gCardDecimalFmt = 0x00243818;
+gCardTagPressButton = 0x00243820;

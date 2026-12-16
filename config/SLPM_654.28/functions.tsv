@@ -1688,9 +1688,9 @@ game	005D3170	10	clear_control_gates_and_tail_cleanup_candidate	C	6AB4E0
 game	005D31A0	158	animate_z_translation_child_through_three_parent_acknowledgements_candidate	left	5A79E0 5A7A60 5436F0
 game	005D3420	178	animate_x_rotation_child_with_terminal_ack_flag_candidate	left	5A79E0 5A7A60 5436F0
 game	005D36F0	70	repeat_npc_sound	C	5436F0
-game	005D3810	93	emit_random_sound_below_height	left	5436F0
-game	005D3990	160	func_005D3990	left	5A79E0 5A7A60 5436F0
-game	005D3C10	161	animate_x_rotation_child_and_clear_two_parent_signal_halfwords_candidate	left	5A79E0 5A7A60 5436F0
+game	005D3810	93	emit_random_sound_below_height	C	5436F0
+game	005D3990	160	ModelSlot_TurnYByCurve	C	5A79E0 5A7A60 5436F0
+game	005D3C10	161	ModelSlot_TurnXByCurve	C	5A79E0 5A7A60 5436F0
 game	005D3EA0	41	tick_position_sounds	C	5436F0
 game	005D3F50	159	animate_z_rotation_child_using_split_curve_and_time_tables_candidate	C	5A79E0 5A7A60 5436F0
 game	005D41D0	150	animate_y_translation_child_and_set_selector_scenario_flag_candidate	C	5A79E0 5403E0 5A7A60 5436F0
@@ -2180,7 +2180,7 @@ game	006012C0	153	compose_related_actor_pair_node0d_pose_correction_from_timer_c
 game	00601530	275	func_00601530	left	6350A0
 game	00601980	34	count_other_visual_state8_actors_sharing_room_object_id_candidate	C	
 game	00601A10	189	request_sound_crossings_for_fourteen_primary_clip_ids_candidate	C	578DB0
-game	00601D10	109	initialize_static_model_work_quad_and_enqueue_tagged_followup_candidate	left	595FF0 6031B0
+game	00601D10	109	StaticProp_InitZoneAndQueue	C	595FF0 6031B0
 game	00601ED0	35	initialize_model_work_bank_motion64_then_advance_unit_step_candidate	C	55BC70 55C4E0 55C030
 game	00601F60	30	reset_runtime_route_point_records_and_count_candidate	C	
 game	00601FE0	21	Nav_SetUp	C	601F60 602040
@@ -2753,7 +2753,7 @@ game	00648630	161	Char_StepAimMotion	C	635970 635920 5A4490 55C4E0 5A69B0 5A6E30
 game	006488C0	143	Char_StepAimBlend	C	635970 635920 5A4490 55C4E0 55C520 55C030
 game	00648B00	309	Char_StepAimAtTarget	C	635970 635920 5A4490 55C4E0 55C030
 game	00648FE0	249	Char_StepShotFollowUp	C	635970 635920 5A4490 55C4E0 55C030 62CDA0
-game	006493D0	214	Char_StepBurstFire	left	635970 635920 5A4490 55C4E0 5A69B0 62CDA0 5A6E30
+game	006493D0	214	Char_StepBurstFire	C	635970 635920 5A4490 55C4E0 5A69B0 62CDA0 5A6E30
 game	00649730	341	Char_StepMultiShot	C	635970 635920 5A4490 55C4E0 5A4880 55C030 556A00 64C620
 game	00649C90	158	actor_action_two_states0f_10_event_followup_descriptor_candidate	C	635970 635920 5A4490 55C4E0 55C520 5A4880 55C030
 game	00649F10	107	actor_action_two_state11	C	635970 635920 5A4490 55C4E0 55C520 5A4880 55C030
@@ -8406,10 +8406,10 @@ main	00190DB0	20	flmatMul33_2	C
 main	00190E00	50	flmatInvert	C	
 main	00190ED0	9	flmatCopy	C	
 main	00190F00	19	flmatCopy33	C	
-main	00190F50	54	build_orthonormal_basis_from_xy_inputs_candidate	left	
-main	00191030	54	build_orthonormal_basis_from_xz_inputs_candidate	left	
-main	00191110	54	build_orthonormal_basis_from_yz_inputs_candidate	left	
-main	001911F0	54	build_orthonormal_basis_from_zy_inputs_candidate	left	
+main	00190F50	54	Mat_BuildBasisXY	C	
+main	00191030	54	Mat_BuildBasisXZ	C	
+main	00191110	54	Mat_BuildBasisYZ	C	
+main	001911F0	54	Mat_BuildBasisZY	C	
 main	001912D0	49	flmatBlend	C	
 main	001913A0	25	flvecApplyMat33	C	
 main	00191410	25	flvecApplyMat33_2	C	
@@ -9384,7 +9384,7 @@ main	001C25F0	369	save_screen_confirmed_save	C	1BEA60 1BE7A0 1BF5C0 1C3BB0 1C386
 main	001C2BC0	200	save_screen_automatic_save	C	1BEA60 1BF5B0 1BF5F0 1C3630 1BED20 1C3BB0 1C3150 1C33F0
 main	001C2EE0	79	save_screen_ask_quit_unsaved	C	1C3BB0 1C0940 1C3BC0 1C3150 1C33F0
 main	001C3020	74	save_screen_ask_quit_unloaded	C	1C3BB0 1C0940 1C3BC0 1C3150 1C33F0
-main	001C3150	168	draw_card_message	left	1C01E0 1B4300 1B4380 10AD00 10B548 10A8F8 1C0720 10A570 1C0460 1C0340
+main	001C3150	168	draw_card_message	C	1C01E0 1B4300 1B4380 10AD00 10B548 10A8F8 1C0720 10A570 1C0460 1C0340
 main	001C33F0	52	draw_yes_no_choice	C	1C01E0 1B4300 1B43C0 1B4380
 main	001C34C0	17	fill_save_header	C	107B50
 main	001C3510	16	reset_save_image	C	107D08 107B50

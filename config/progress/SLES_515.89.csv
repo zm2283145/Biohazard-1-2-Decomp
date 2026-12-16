@@ -535,7 +535,7 @@ address,size,name,source
 0x55cc50,272,,
 0x55cd60,800,,
 0x55d080,868,update_pose_watch_task,src/game/not_sorted_yet/not_sorted_yet_6.c
-0x55d3f0,528,,
+0x55d3f0,528,update_halfword_watch_task,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x55d600,736,,
 0x55d8e0,656,,
 0x55db70,240,,

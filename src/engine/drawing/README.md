@@ -258,13 +258,15 @@ Drafts that do not match the game yet: `func_00345480`, `func_00341B80`, `func_0
 | `flmatSetTrans` | Sets the translation row |
 | `flmatGetTrans` | A matrix's translation row |
 | `flmatCopy33` | Copies a matrix's 3x3 part |
+| `Mat_BuildBasisXY` | Builds an orthonormal 4x4 basis matrix: row 0 is a normalised, row 2 is a x b normalised, and row 1 completes the basis |
+| `Mat_BuildBasisXZ` | Builds an orthonormal 4x4 basis matrix: row 0 is a normalised, row 1 is b x a normalised, and row 2 completes the basis |
+| `Mat_BuildBasisYZ` | Builds an orthonormal 4x4 basis matrix: row 1 is a normalised, row 0 is a x b normalised, and row 2 completes the basis |
+| `Mat_BuildBasisZY` | Builds an orthonormal 4x4 basis matrix: row 2 is dir normalised, row 0 is up x dir normalised, and row 1 completes the basis |
 | `scale_all_matrix_components_in_place` | Every component of the 4x4 matrix m times s (VU0) |
 | `flmatScale33` | The 3x3 part of m times s (VU0) |
 | `flmatScaleFactor33` | Scales m by (x, y, z) |
 | `flvecrRotTransPers` | v on screen: through the world-to-view (scratchpad 0x3700), view-to-screen (0x3F40) and D_002771E0 matrices |
 | `copy_scratchpad_matrix_slot` | Copies scratchpad matrix n (at 0x70003700) to dst |
-
-Drafts that do not match the game yet: `build_orthonormal_basis_from_xy_inputs_candidate`, `build_orthonormal_basis_from_zy_inputs_candidate`, `build_orthonormal_basis_from_yz_inputs_candidate`.
 
 ### [sprite2d.c](sprite2d.c)
 

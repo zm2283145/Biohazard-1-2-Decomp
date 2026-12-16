@@ -3256,8 +3256,8 @@ animate_z_translation_child_through_three_parent_acknowledgements_candidate = 0x
 animate_x_rotation_child_with_terminal_ack_flag_candidate = 0x005D3420; // type:func
 // src: COMMUNITY unverified community label (probable)
 // src: COMMUNITY unverified community label (probable)
-// src: COMMUNITY unverified community label (probable)
-animate_x_rotation_child_and_clear_two_parent_signal_halfwords_candidate = 0x005D3C10; // type:func
+// src: BEHAVIOUR callback task turning a bound room model slot around X along D_0023AAF8 keyframes
+ModelSlot_TurnXByCurve = 0x005D3C10; // type:func
 // src: COMMUNITY unverified community label (probable)
 // src: COMMUNITY unverified community label (probable)
 animate_z_rotation_child_using_split_curve_and_time_tables_candidate = 0x005D3F50; // type:func
@@ -3916,8 +3916,8 @@ compose_related_actor_pair_node0d_pose_correction_from_timer_candidate = 0x00601
 // src: COMMUNITY unverified community label (high)
 count_other_visual_state8_actors_sharing_room_object_id_candidate = 0x00601980; // type:func
 // src: COMMUNITY unverified community label (high)
-// src: COMMUNITY unverified community label (high)
-initialize_static_model_work_quad_and_enqueue_tagged_followup_candidate = 0x00601D10; // type:func
+// src: BEHAVIOUR D_006D7110[29] static room prop handler creating a type-0x86 quad zone and queueing work
+StaticProp_InitZoneAndQueue = 0x00601D10; // type:func
 // src: COMMUNITY unverified community label (high)
 initialize_model_work_bank_motion64_then_advance_unit_step_candidate = 0x00601ED0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -7267,3 +7267,5 @@ Caterpillar_WaitAndDropIn = 0x005A2A60; // type:func
 Caterpillar_FlinchBack = 0x005A2C10; // type:func
 // src: BEHAVIOUR caterpillar hit damage and death side handler
 Caterpillar_TakeHit = 0x005A3550; // type:func
+// src: BEHAVIOUR callback task turning a bound room model slot around Y along D_0023AAF0 keyframes
+ModelSlot_TurnYByCurve = 0x005D3990; // type:func

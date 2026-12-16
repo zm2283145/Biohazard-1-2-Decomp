@@ -1,3 +1,4 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | engine > memory cards > save_screens.c */
 /* The save screens: the card check at boot, loading, saving and automatic saving. Each screen is a step function run
    once a frame; it starts card jobs (card_jobs.c) and shows a card message (CARD_MSG_* in mcjob.h, with each text in
@@ -1686,7 +1687,7 @@ s32 save_screen_rewrite(SaveScreenWork *w) {
 }
 #endif
 
-#if defined(VERSION_F2) && defined(NON_MATCHING)   /* 3 words differ, as in draw_card_message */
+#ifdef VERSION_F2
 
 /* File 2's form of draw_card_message, for the card screen on show: it also takes the %t mark, and draws every line
    of the text that follows. */
@@ -1721,13 +1722,13 @@ void draw_card_screen_message(void) {
         out[0] = 0;
         strcpy(p, text);
         for (;;) {
-            if ((q = strstr(p, "%s")) != NULL) {
+            if ((q = strstr(p, gCardTagSlot)) != NULL) {
                 *q = 0;
                 strcat(out, p);
-                strcat(out, "<C2>");
+                strcat(out, gCardColorRed);
                 p = q + 2;
                 if (opt->unk3D == 0) {
-                    strcpy(num, "\x82\x50");     /* a full-width "1" */
+                    strcpy(num, gCardFullWidthOne);
                     *glyphEnd = 0;
                 } else {
                     num[0] = '1';
@@ -1735,22 +1736,22 @@ void draw_card_screen_message(void) {
                     *end = 0;
                 }
                 strcat(out, num);
-                strcat(out, "<C7>");
-            } else if ((q = strstr(p, "%a")) != NULL) {
+                strcat(out, gCardColorWhite);
+            } else if ((q = strstr(p, gCardTagClusters)) != NULL) {
                 *q = 0;
                 strcat(out, p);
-                strcat(out, "<C2>");
+                strcat(out, gCardColorRed);
                 p = q + 2;
                 if (opt->unk3D == 0) {
                     copy_three_digit_glyphs(num, w->saveClusters);
                     end = num + 6;
                     *end = 0;
                 } else {
-                    sprintf(num, "%d", w->saveClusters);
+                    sprintf(num, gCardDecimalFmt, w->saveClusters);
                 }
                 strcat(out, num);
-                strcat(out, "<C7>");
-            } else if ((q = strstr(p, "%r")) != NULL) {
+                strcat(out, gCardColorWhite);
+            } else if ((q = strstr(p, gCardTagPressButton)) != NULL) {
                 *q = 0;
                 more = 1;
             } else if ((q = strstr(p, gTagTimeF2)) != NULL) {
@@ -1947,7 +1948,6 @@ s32 save_screen_ask_quit_unloaded(SaveScreenWork *w) {
     return 1;
 }
 
-#ifdef NON_MATCHING   /* 3 words differ: the original takes &num[1] into v0 after it stores the digit */
 /* Draws the current message. "%s" becomes slot 1, "%a" the save's size in clusters, and "%r"
    ends the line with a "press a button" line after the message. */
 void draw_card_message(SaveScreenWork *w) {
@@ -1980,13 +1980,13 @@ void draw_card_message(SaveScreenWork *w) {
         out[0] = 0;
         strcpy(p, text);
         for (;;) {
-            if ((q = strstr(p, "%s")) != NULL) {
+            if ((q = strstr(p, gCardTagSlot)) != NULL) {
                 *q = 0;
                 strcat(out, p);
-                strcat(out, "<C2>");
+                strcat(out, gCardColorRed);
                 p = q + 2;
                 if (opt->unk3 == 0) {
-                    strcpy(num, "\x82\x50");     /* a full-width "1" */
+                    strcpy(num, gCardFullWidthOne);
                     *glyphEnd = 0;
                 } else {
                     num[0] = '1';
@@ -1994,22 +1994,22 @@ void draw_card_message(SaveScreenWork *w) {
                     *end = 0;
                 }
                 strcat(out, num);
-                strcat(out, "<C7>");
-            } else if ((q = strstr(p, "%a")) != NULL) {
+                strcat(out, gCardColorWhite);
+            } else if ((q = strstr(p, gCardTagClusters)) != NULL) {
                 *q = 0;
                 strcat(out, p);
-                strcat(out, "<C2>");
+                strcat(out, gCardColorRed);
                 p = q + 2;
                 if (opt->unk3 == 0) {
                     copy_three_digit_glyphs(num, w->saveClusters);
                     end = num + 6;
                     *end = 0;
                 } else {
-                    sprintf(num, "%d", w->saveClusters);
+                    sprintf(num, gCardDecimalFmt, w->saveClusters);
                 }
                 strcat(out, num);
-                strcat(out, "<C7>");
-            } else if ((q = strstr(p, "%r")) != NULL) {
+                strcat(out, gCardColorWhite);
+            } else if ((q = strstr(p, gCardTagPressButton)) != NULL) {
                 *q = 0;
                 more = 1;
             } else {
@@ -2033,7 +2033,6 @@ void draw_card_message(SaveScreenWork *w) {
         }
     }
 }
-#endif
 
 /* Draws the yes/no choice, the chosen one in red. */
 void draw_yes_no_choice(SaveScreenWork *w) {

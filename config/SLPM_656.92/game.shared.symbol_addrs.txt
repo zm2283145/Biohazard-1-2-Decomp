@@ -2200,7 +2200,8 @@ func_006D4410 = 0x006DE8A0; // type:func
 func_006D4480 = 0x006DE910; // type:func
 dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate = 0x006DEAD0; // type:func
 edit_selected_halfword_digit_with_wrapping_and_four_column_cursor_candidate = 0x006DFD40; // type:func
-func_005D3990 = 0x006E5E70; // type:func
+// src: BEHAVIOUR callback task turning a bound room model slot around Y along D_0023AAF0 keyframes
+ModelSlot_TurnYByCurve = 0x006E5E70; // type:func
 construct_actor_state_message_by_opcode_and_update_snapshot_candidate = 0x006E7E20; // type:func
 append_low_order_integer_bits = 0x006EFF90; // type:func guess
 read_low_order_integer_bits = 0x006F00C0; // type:func guess
@@ -2213,7 +2214,8 @@ Npc_StopFollowing = 0x006F9960; // type:func
 refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate = 0x006F9CE0; // type:func
 func_005719B0 = 0x006FC1D0; // type:func
 test_inventory_resource_ID_low_byte = 0x006FD230; // type:func guess
-animate_x_rotation_child_and_clear_two_parent_signal_halfwords_candidate = 0x007154D0; // type:func
+// src: BEHAVIOUR callback task turning a bound room model slot around X along D_0023AAF8 keyframes
+ModelSlot_TurnXByCurve = 0x007154D0; // type:func
 jtbl_006D53B8 = 0x00715B90;
 jtbl_006D53C8 = 0x00715BA0;
 D_006D53E0 = 0x00715BB0;
@@ -3565,3 +3567,6 @@ func_0034A0E0 = 0x0034A0E0; // type:func
 D_0023AC38 = 0x00249C28;
 D_0023AC3C = 0x00249C2C;
 D_0023AC40 = 0x00249C30;
+
+// src: BEHAVIOUR File 2 twin of StaticProp_InitZoneAndQueue creating a type-0x86 quad zone and queueing work
+StaticProp_InitZoneAndQueue = 0x0060FDE0; // type:func

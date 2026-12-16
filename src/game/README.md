@@ -23,7 +23,7 @@ Built into GAME.BIN, SINGLE.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or
 | [player/](player) | The players' characters: moving, getting hurt, struggling free, pushing things | 1,305 |
 | [rooms/](rooms) | Collision, room objects and lighting | 260 |
 | [scripts/](scripts) | The scripts that run a room's events | 479 |
-| [sound/](sound) | Sound effects | 35 |
+| [sound/](sound) | Sound effects | 39 |
 | [talk/](talk) | Spoken lines and when they are said | 139 |
 | [weapons/](weapons) | Weapons and ammunition: a character aiming, firing, firing again and putting the weapon away | 19 |
 

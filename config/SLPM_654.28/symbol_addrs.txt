@@ -11083,14 +11083,14 @@ flmatSetYXZ33 = 0x00190040; // type:func
 flmatRotZYX33 = 0x00190700; // type:func
 // src: COMMUNITY unverified community label (probable)
 invert_rigid_transform = 0x00190BF0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-build_orthonormal_basis_from_xy_inputs_candidate = 0x00190F50; // type:func
-// src: COMMUNITY unverified community label (probable)
-build_orthonormal_basis_from_xz_inputs_candidate = 0x00191030; // type:func
-// src: COMMUNITY unverified community label (probable)
-build_orthonormal_basis_from_yz_inputs_candidate = 0x00191110; // type:func
-// src: COMMUNITY unverified community label (probable)
-build_orthonormal_basis_from_zy_inputs_candidate = 0x001911F0; // type:func
+// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from X and Y input vectors on VU0
+Mat_BuildBasisXY = 0x00190F50; // type:func
+// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from X and Z input vectors on VU0
+Mat_BuildBasisXZ = 0x00191030; // type:func
+// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from Y and Z input vectors on VU0
+Mat_BuildBasisYZ = 0x00191110; // type:func
+// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from Z and Y input vectors on VU0
+Mat_BuildBasisZY = 0x001911F0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 flConvertStoR = 0x00191950; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -12595,3 +12595,12 @@ gGsPktDirectTexSpr = 0x00216410;
 gGsPktDirectSpr = 0x00216460;
 gGsPktFourColorQuad = 0x002164A0;
 gGsPktDirectTexTri = 0x00216510;
+
+// src: DATA card screen message tag and colour strings in save_screens.c
+gCardTagSlot = 0x00234B28;
+gCardColorRed = 0x00234B30;
+gCardFullWidthOne = 0x00234B38;
+gCardColorWhite = 0x00234B40;
+gCardTagClusters = 0x00234B48;
+gCardDecimalFmt = 0x00234B50;
+gCardTagPressButton = 0x00234B58;

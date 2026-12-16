@@ -2297,7 +2297,7 @@ s32 Char_TiltToGround(DrawObjFull *o) {
     if (flAbs(pa.y - pc.y) <= 80.0f && flAbs(pa.y - pb.y) <= 80.0f) {
         up = D_006DEC58;
         if (flvecInnerProduct((f32 *)((u8 *)o + 0x178), &up.x) <= func_00340100(0x100)) {
-            build_orthonormal_basis_from_yz_inputs_candidate(m, &n.x, (f32 *)&o->unkA8);
+            Mat_BuildBasisYZ(m, &n.x, (f32 *)&o->unkA8);
             flmatCopy(m2, (f32 *)((u8 *)o + 0x50));
             m[14] = 0.0f;
             m[13] = 0.0f;

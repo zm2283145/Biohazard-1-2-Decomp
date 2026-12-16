@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,713 functions are unfinished: 938 in File 1 and 1,775 in File 2.** 590 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,694 functions are unfinished: 928 in File 1 and 1,766 in File 2.** 579 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -23,22 +23,22 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: partner ai | [8](unfinished/file1.md#game-partner-ai) | [16](unfinished/file2.md#game-partner-ai) | 23 | 290 | 16% |
 | Game: player | [117](unfinished/file1.md#game-player) | [481](unfinished/file2.md#game-player) | 70 | 1,327 | 6% |
 | Game: rooms | [21](unfinished/file1.md#game-rooms) | [56](unfinished/file2.md#game-rooms) | 34 | 264 | 8% |
-| Game: scripts | [20](unfinished/file1.md#game-scripts) | [95](unfinished/file2.md#game-scripts) | 15 | 485 | 10% |
-| Game: sound | [4](unfinished/file1.md#game-sound) | [17](unfinished/file2.md#game-sound) | 1 | 35 | 6% |
+| Game: scripts | [20](unfinished/file1.md#game-scripts) | [94](unfinished/file2.md#game-scripts) | 15 | 485 | 10% |
+| Game: sound | 0 | [15](unfinished/file2.md#game-sound) | 0 | 39 | 5% |
 | Game: talk | [2](unfinished/file1.md#game-talk) | [14](unfinished/file2.md#game-talk) | 5 | 147 | 15% |
-| Game: weapons | [1](unfinished/file1.md#game-weapons) | [4](unfinished/file2.md#game-weapons) | 2 | 20 | 0% |
+| Game: weapons | 0 | [3](unfinished/file2.md#game-weapons) | 0 | 20 | 0% |
 | Engine: controllers and keyboard | [4](unfinished/file1.md#engine-controllers-and-keyboard) | [4](unfinished/file2.md#engine-controllers-and-keyboard) | 8 | 53 | 32% |
-| Engine: drawing | [16](unfinished/file1.md#engine-drawing) | [13](unfinished/file2.md#engine-drawing) | 21 | 167 | 28% |
+| Engine: drawing | [12](unfinished/file1.md#engine-drawing) | [9](unfinished/file2.md#engine-drawing) | 15 | 171 | 27% |
 | Engine: files and disc | [1](unfinished/file1.md#engine-files-and-disc) | [2](unfinished/file2.md#engine-files-and-disc) | 2 | 84 | 74% |
 | Engine: maths | [1](unfinished/file1.md#engine-maths) | [4](unfinished/file2.md#engine-maths) | 2 | 113 | 42% |
 | Engine: memory | 0 | [1](unfinished/file2.md#engine-memory) | 1 | 50 | 74% |
-| Engine: memory cards | [1](unfinished/file1.md#engine-memory-cards) | [3](unfinished/file2.md#engine-memory-cards) | 2 | 82 | 82% |
+| Engine: memory cards | 0 | [2](unfinished/file2.md#engine-memory-cards) | 0 | 84 | 80% |
 | Engine: models and animation | [13](unfinished/file1.md#engine-models-and-animation) | [16](unfinished/file2.md#engine-models-and-animation) | 29 | 273 | 55% |
 | Engine: movies | [1](unfinished/file1.md#engine-movies) | [2](unfinished/file2.md#engine-movies) | 3 | 47 | 4% |
 | Engine: not sorted yet | [1](unfinished/file1.md#engine-not-sorted-yet) | [12](unfinished/file2.md#engine-not-sorted-yet) | 6 | 193 | 10% |
 | Engine: pictures and textures | [2](unfinished/file1.md#engine-pictures-and-textures) | [2](unfinished/file2.md#engine-pictures-and-textures) | 4 | 78 | 76% |
 | Engine: sound | [6](unfinished/file1.md#engine-sound) | [7](unfinished/file2.md#engine-sound) | 11 | 106 | 31% |
-| Engine: starting up | [6](unfinished/file1.md#engine-starting-up) | [5](unfinished/file2.md#engine-starting-up) | 11 | 324 | 20% |
+| Engine: starting up | [6](unfinished/file1.md#engine-starting-up) | [5](unfinished/file2.md#engine-starting-up) | 11 | 324 | 21% |
 | Engine: text | [3](unfinished/file1.md#engine-text) | [4](unfinished/file2.md#engine-text) | 7 | 115 | 24% |
 | Menus: character select | [2](unfinished/file1.md#menus-character-select) | 0 | 1 | 24 | 0% |
 | Menus: collection | [3](unfinished/file1.md#menus-collection) | [25](unfinished/file2.md#menus-collection) | 12 | 244 | 11% |
@@ -65,7 +65,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 2,324 of the games' own 11,529 finished functions are readable (20.2%).
+Over the whole game: 2,326 of the games' own 11,539 finished functions are readable (20.2%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 

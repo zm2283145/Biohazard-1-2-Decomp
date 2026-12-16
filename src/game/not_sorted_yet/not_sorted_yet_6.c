@@ -13,6 +13,7 @@
 #include "room.h"
 #include "thing.h"
 #include "vu0.h"
+#include "model_slot_curve.h"
 
 extern u8 D_00386650[0x100];
 
@@ -311,7 +312,6 @@ s32 resolve_resource_byte_id_table32(u8 id);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void Job_Clear(void *j);
-void animate_x_rotation_child_and_clear_two_parent_signal_halfwords_candidate(void);
 void animate_x_rotation_child_with_terminal_ack_flag_candidate(void);
 void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);
 void animate_z_translation_child_through_three_parent_acknowledgements_candidate(void);
@@ -762,7 +762,7 @@ void update_halfword_watch_task(WatchTask *task) {
         d->unk29 = 0;
         d->last = D_00472F90[d->row][d->col];
         if ((child = create_callback_task(
-                 task, animate_x_rotation_child_and_clear_two_parent_signal_halfwords_candidate)) != NULL) {
+                 task, ModelSlot_TurnXByCurve)) != NULL) {
             child->slot = resolve_resource_byte_id_table32(d->childId);
             child->unk4 = 0;
             d->child = child;

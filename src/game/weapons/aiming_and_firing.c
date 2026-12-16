@@ -1134,8 +1134,6 @@ void Char_StepShotFollowUp(DrawObjFull *o) {
     }
 }
 
-/* NOT USED BY FILE 1: its own is not finished yet. */
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Fires a weapon that keeps going while loaded: up to three volleys, then back to aiming. */
 void Char_StepBurstFire(DrawObjFull *o) {
     s32 pitch;

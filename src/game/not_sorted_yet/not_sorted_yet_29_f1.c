@@ -13,6 +13,7 @@
 #include "ver.h"
 #include "effect.h"
 #include "vu0.h"
+#include "model_slot_curve.h"
 
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
@@ -291,7 +292,6 @@ typedef struct {
     s16 target[0x80][0x18];     /* 0x2F00: per room and counter, the value the room's file expects */
 } CounterTargets;
 u8 resolve_resource_byte_id_table32(u8 id);
-void func_005D3990(void *t);
 void func_006782F0(Thing *t);
 
 extern u32 D_0048AD90[];
@@ -505,7 +505,7 @@ void track_room_counter_in_two_callback604b30_children_candidate(CounterJob *job
         d->started = 0;
         d->last = D_00472F90[d->row][d->col];
         for (i = 0; i < 2; i++) {
-            if ((child = create_callback_task(job, func_005D3990)) != NULL) {
+            if ((child = create_callback_task(job, ModelSlot_TurnYByCurve)) != NULL) {
                 child->resource = resolve_resource_byte_id_table32(d->firstResource + i);
                 child->kind = kinds.v[i];
                 d->child[i] = child;

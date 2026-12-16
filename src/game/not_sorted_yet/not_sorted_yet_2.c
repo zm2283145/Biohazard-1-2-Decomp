@@ -1508,7 +1508,7 @@ void solve_two_link_model_constraint(IkChain *ik, u8 *bone, f32 *parent) {
     case 0:
         break;
     }
-    build_orthonormal_basis_from_xy_inputs_candidate(m1F0, d, u);
+    Mat_BuildBasisXY(m1F0, d, u);
     flmatInit(m1B0);
     flmatRotX33(m1B0, ik->angle);
     flmatMul2(m1B0, m1F0);
@@ -1596,7 +1596,7 @@ void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *
     d[0] = w2[12] - w0[12];
     d[1] = w2[13] - w0[13];
     d[2] = w2[14] - w0[14];
-    build_orthonormal_basis_from_xy_inputs_candidate(m, d, up);
+    Mat_BuildBasisXY(m, d, up);
     flmatInit(r);
     flmatRotX33(r, -angle);
     flmatMul(m, r, m);
@@ -1608,7 +1608,7 @@ void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *
     d[2] = w1[14] - w0[14];
     len0 = func_00341860(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
     flmatCopy(t, w0);
-    build_orthonormal_basis_from_xz_inputs_candidate(t, d, n);
+    Mat_BuildBasisXZ(t, d, n);
     flmatInvert(inv, t);
     flmatMul(ik->m0, w0, inv);
     d[0] = w2[12] - w1[12];
@@ -1616,7 +1616,7 @@ void construct_two_link_constraint_frames(IkChain *ik, s32 mode, f32 angle, u8 *
     d[2] = w2[14] - w1[14];
     len1 = func_00341860(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]);
     flmatCopy(t, w1);
-    build_orthonormal_basis_from_xz_inputs_candidate(t, d, n);
+    Mat_BuildBasisXZ(t, d, n);
     flmatInvert(inv, t);
     flmatMul(ik->m1, w1, inv);
     ik->mode = mode;

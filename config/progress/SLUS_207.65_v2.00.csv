@@ -535,7 +535,7 @@ address,size,name,source
 0x5a0c30,272,consume_position_trigger_task_after_fifty_entity_scan_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5a0d40,800,,
 0x5a1060,868,update_pose_watch_task,src/game/not_sorted_yet/not_sorted_yet_6.c
-0x5a13d0,528,,
+0x5a13d0,528,update_halfword_watch_task,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x5a15e0,736,,
 0x5a18c0,656,,
 0x5a1b50,240,,

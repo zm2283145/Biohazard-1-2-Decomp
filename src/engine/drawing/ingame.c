@@ -110,7 +110,7 @@ void build_view_matrix(void) {
     dir.x = -(D_00306320.target.x - D_00306320.pos.x);
     dir.y = -(D_00306320.target.y - D_00306320.pos.y);
     dir.z = -(D_00306320.target.z - D_00306320.pos.z);
-    build_orthonormal_basis_from_zy_inputs_candidate(&look, &dir, &D_00306320.up);
+    Mat_BuildBasisZY(&look, &dir, &D_00306320.up);
     look.m[3][3] = 1.0f;
     look.m[3][0] = D_00306320.pos.x;
     look.m[3][1] = D_00306320.pos.y;

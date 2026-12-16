@@ -109,11 +109,10 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `draw_save_summary_panel` | Draws the panel about the save being asked about: who, what it holds, three comment lines and the play time |
 | `save_screen_ask_quit_unsaved` | File 1's screen 8: asks whether to leave without saving |
 | `save_screen_ask_quit_unloaded` | File 1's screen 9: asks whether to leave without loading |
+| `draw_card_message` | Draws the current message |
 | `draw_yes_no_choice` | Draws the yes/no choice, the chosen one in red |
 | `load_network_card_icon_asset` | Reads the save pack (gSaveIconPackName) into buf, waiting for it, and takes the save's files from it |
 | `read_card_icon_asset` | Loads file name into buf through ADXF, waiting for it, then takes the save's files from it |
-
-Drafts that do not match the game yet: `draw_card_message`.
 
 ### [save_screens_saving.c](save_screens_saving.c)
 

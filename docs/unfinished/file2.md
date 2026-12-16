@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,775 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,766 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1365,7 +1365,6 @@ The scripts that run a room's events.
 | `func_006E5780` | `game` 006E5780 | 154 | [scripts_16_f2.c](../../src/game/scripts/scripts_16_f2.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose, unbind\_model\_slot\_and\_clear\_external\_pose\_pointer, func\_005436F0 |
 | `func_006D3B60` | `game` 006DE090 | 155 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Called by func\_006DA660, func\_006DB4C0. Calls or\_primary\_animation\_track\_flags\_82, func\_006D4380, func\_006D2B30 |
 | `func_006E1230` | `game` 006E1230 | 159 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate, publish\_actor\_pending\_interaction\_code\_candidate, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate |
-| `func_005D3990` | `game` 006E5E70 | 160 | [scripts_16_f2.c](../../src/game/scripts/scripts_16_f2.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose, unbind\_model\_slot\_and\_clear\_external\_pose\_pointer, func\_005436F0 |
 | `func_006D54B0` | `game` 006D54B0 | 164 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006CF660, func\_006D0A70, func\_006D16C0. Calls flGetHierarchySI, Nav\_GetNodePos, func\_006D4BB0 |
 | `func_006DA2D0` | `game` 006DA2D0 | 169 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Calls func\_00615170, func\_006D36F0 |
 | `func_006CCEE0` | `game` 006D6FE0 | 177 | [draft](../../src/game/scripts/scripts_3.c#L145) | Called by Script\_RunThread. Calls interpret\_context\_filtered\_room\_script |
@@ -1409,12 +1408,10 @@ Sound effects.
 |---|---|---|---|---|
 | `func_006F0C50` | `game` 006F0C50 | 66 | [sound_6_f2.c](../../src/game/sound/sound_6_f2.c) | Calls attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, test\_entity\_reference\_descriptor\_resolves\_to\_object\_candidate |
 | `func_006F0950` | `game` 006F0950 | 76 | [sound_6_f2.c](../../src/game/sound/sound_6_f2.c) | Calls Thing\_UpdateTargetRelation, decrement\_actor\_c2e\_timer, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate |
-| `func_007159C0` | `game` 007159C0 | 84 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls resolve\_resource\_byte\_id\_table32, bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose |
+| `func_007159C0` | `game` 007159C0 | 84 | [sound.c](../../src/game/sound/sound.c) | Calls resolve\_resource\_byte\_id\_table32, bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose |
 | `func_006F2B70` | `game` 006F2B70 | 104 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls Thing\_UpdateTargetRelation, decrement\_actor\_c2e\_timer, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate |
-| `func_0060FDE0` | `game` 0060FDE0 | 110 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls allocate\_type86\_quad\_record, enqueue\_work\_pointer\_with\_tags2\_7 |
 | `func_006F0A80` | `game` 006F0A80 | 115 | [sound_6_f2.c](../../src/game/sound/sound_6_f2.c) | Calls activate\_actor\_animation\_track\_banks, func\_006F1F50, func\_00615C30 |
-| `func_00715760` | `game` 00715760 | 150 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose, PlayerFlag\_Put, unbind\_model\_slot\_and\_clear\_external\_pose\_pointer |
-| `animate_x_rotation_child_and_clear_two_parent_signal_halfwords_candidate` | `game` 007154D0 | 161 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Its name says: animate x rotation child and clear two parent signal halfwords |
+| `func_00715760` | `game` 00715760 | 150 | [sound.c](../../src/game/sound/sound.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose, PlayerFlag\_Put, unbind\_model\_slot\_and\_clear\_external\_pose\_pointer |
 | `func_0060FB40` | `game` 0060FB40 | 166 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls initialize\_animation\_channel, blend\_actor\_primary\_and\_secondary\_channel\_nodes\_candidate, activate\_actor\_animation\_track\_banks |
 | `func_006F0D60` | `game` 006F0D60 | 173 | [sound_6_f2.c](../../src/game/sound/sound_6_f2.c) | Calls activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate, func\_006F1F50 |
 | `func_006F2D10` | `game` 006F2D10 | 193 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls Char\_FindFloor, Coll\_GetFloorHeight, activate\_actor\_animation\_track\_banks |
@@ -1452,7 +1449,6 @@ Weapons and ammunition: a character aiming, firing, firing again and putting the
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `Char_StepBurstFire` | `game` 00650860 | 198 | [the other game's C](../../src/game/weapons/aiming_and_firing.c#L1140) | Fires a weapon that keeps going while loaded: up to three volleys, then back to aiming |
 | `func_006502D0` | `game` 006502D0 | 353 | [aiming_and_firing.c](../../src/game/weapons/aiming_and_firing.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `func_00650B80` | `game` 00650B80 | 450 | [aiming_and_firing.c](../../src/game/weapons/aiming_and_firing.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `func_0064E5B0` | `game` 0064E5B0 | 602 | [aiming_and_firing.c](../../src/game/weapons/aiming_and_firing.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
@@ -1474,10 +1470,6 @@ Setting up the screen and sending things to be drawn, the in-game scene among th
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `build_orthonormal_basis_from_xy_inputs_candidate` | `main` 00191330 | 54 | [draft](../../src/engine/drawing/projection.c#L288) | Row 0 is a normalised, row 2 the normalised cross product of a and b, row 1 completes the basis |
-| `build_orthonormal_basis_from_xz_inputs_candidate` | `main` 00191410 | 54 | [projection.c](../../src/engine/drawing/projection.c) | Its name says: build orthonormal basis from xz inputs |
-| `build_orthonormal_basis_from_yz_inputs_candidate` | `main` 001914F0 | 54 | [draft](../../src/engine/drawing/projection.c#L384) | Row 1 is a normalised, row 0 the normalised cross product of a and b, row 2 completes the basis |
-| `build_orthonormal_basis_from_zy_inputs_candidate` | `main` 001915D0 | 54 | [draft](../../src/engine/drawing/projection.c#L335) | Row 2 is b normalised, row 0 the normalised cross product of a and b, row 1 completes the basis |
 | `func_00345480` | `submain` 00348800 | 103 | [draft](../../src/engine/drawing/ingame.c#L140) | The camera's defaults |
 | `func_00343340` | `submain` 003466C0 | 169 | [draft](../../src/engine/drawing/ingame.c#L1481) | Calls flmatInit, flmatScaleFactor33, reset\_world\_matrix |
 | `flPS2DmaInterrupt` | `main` 0018CFF0 | 191 | [draft](../../src/engine/drawing/dmaq.c#L205) | Handles the DMA channel's interrupt and starts the next queued list |
@@ -1522,7 +1514,6 @@ Saving to and loading from memory cards.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `draw_card_screen_message` | `main` 001C6200 | 186 | [draft](../../src/engine/memory_cards/save_screens.c#L1693) | File 2's form of draw\_card\_message, for the card screen on show: it also takes the %t mark, and draws every line of the text that follows |
 | `func_001C2E20` | `main` 001C2E20 | 300 | [save_screens.c](../../src/engine/memory_cards/save_screens.c) | Called by boot\_sequence\_step. Calls read\_card\_icon\_asset, register\_unique\_render\_callback\_up, save\_screen\_check\_memory\_card |
 | `func_001C4810` | `main` 001C4810 | 545 | [save_screens.c](../../src/engine/memory_cards/save_screens.c) | Called by func\_001C2E20. Calls get\_session\_mode\_byte, McActSave0Set, start\_save\_of\_file\_n |
 
@@ -1571,7 +1562,7 @@ Code whose place nobody has worked out yet.
 | `encode_profile_container` | `main` 001C7050 | 71 | [draft](../../src/engine/not_sorted_yet/own4_f2.c#L492) | Encodes a profile container in place (the decoder is func\_001C7230): 16 random bytes, the header halfwords, then each halfword of the rest is added to the checksum at 4 and xored with a running key ... |
 | `load_archive_pictures_to_memory` | `main` 001D6FE0 | 83 | [draft](../../src/engine/not_sorted_yet/own4_f2.c#L589) | Loads the last picture of one archive and the fourth of the language's own archive into the memory at dst (the second one 0x40-aligned after the first); the total size |
 | `CngNetMcsP2PPoll` | `main` 001CF880 | 94 | [own1_f2.c](../../src/engine/not_sorted_yet/own1_f2.c) | As in the other game: Runs the peer-to-peer session each frame: waits for the network, sets the player order, then keeps it up |
-| `func_00193270` | `main` 00193270 | 97 | [own2_f2.c](../../src/engine/not_sorted_yet/own2_f2.c) | Called by blend\_layer\_motion. Calls build\_orthonormal\_basis\_from\_xy\_inputs\_candidate |
+| `func_00193270` | `main` 00193270 | 97 | [own2_f2.c](../../src/engine/not_sorted_yet/own2_f2.c) | Called by blend\_layer\_motion. Calls Mat\_BuildBasisXY |
 | `func_001B85B0` | `main` 001B85B0 | 128 | [draft](../../src/engine/not_sorted_yet/own2_f2.c#L373) | Plays the actor's sound of one kind at the actor or at one of its bones, on a second channel too when the place asks for one |
 | `f2_func_001B2B50` | `main` 001B2B50 | 203 | [own1_f2.c](../../src/engine/not_sorted_yet/own1_f2.c) | Called by func\_001B2B20 |
 | `func_003512D0` | `submain` 003512D0 | 545 | [helpers_own1_f2.c](../../src/engine/not_sorted_yet/helpers_own1_f2.c) | Called by func\_0034F0B0 |

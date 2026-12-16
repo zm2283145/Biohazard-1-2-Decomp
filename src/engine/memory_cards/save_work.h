@@ -131,6 +131,13 @@ extern s32 D_003063E8[];            /* the pad: buttons held */
 extern s32 D_003063F8[];            /* the pad: more buttons, added to the pressed ones as the trigger */
 extern u32 D_48C020[];
 extern char gSaveIconPackName[];    /* the save pack's name */
+extern char gCardTagSlot[];         /* "%s" */
+extern char gCardColorRed[];        /* "<C2>" */
+extern char gCardFullWidthOne[];    /* full-width "1" */
+extern char gCardColorWhite[];      /* "<C7>" */
+extern char gCardTagClusters[];     /* "%a" */
+extern char gCardDecimalFmt[];      /* "%d" */
+extern char gCardTagPressButton[];  /* "%r" */
 void apply_saved_options(void);
 u16 random_number(s32 which);       /* a random number */
 void set_active_font_packed_rgba(u32 color);

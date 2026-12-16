@@ -588,7 +588,7 @@ void dispatch_class_zero_owner_contact_effect_basis_by_scene_event_candidate(Eff
         up[0] = 0.0f;
         up[1] = 1.0f;
         up[2] = 0.0f;
-        build_orthonormal_basis_from_zy_inputs_candidate(m, dir, up);
+        Mat_BuildBasisZY(m, dir, up);
         m[12] = 0.0f;
         m[13] = 0.0f;
         m[14] = 0.0f;

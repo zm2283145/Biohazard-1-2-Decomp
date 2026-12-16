@@ -94,9 +94,8 @@ void repeat_npc_sound(Obj250L *e) {
         break;
     }
 }
-#ifdef NON_MATCHING   /* 21 words (the original fills the delay slot of the no-target test with the load of the finished state); next: try a goto from the loop */
-
-/* Follows an actor of the effect's kind and, every 30 frames while the actor is below height -199, plays one of two sounds at its position; ends when no such actor exists. */
+/* Follows an actor of the effect's kind and, every 30 frames while the actor is below height -199, plays one of two
+   sounds at its position; ends when no such actor exists. */
 void emit_random_sound_below_height(Obj250L *e) {
     Obj250L *target;
     f32 at[3];
@@ -110,7 +109,7 @@ void emit_random_sound_below_height(Obj250L *e) {
         }
         if (target == NULL) {
             e->unk8[0] = 2;
-            return;
+            break;
         }
         e->target = target;
         e->unkC = 0;
@@ -128,19 +127,17 @@ void emit_random_sound_below_height(Obj250L *e) {
                 } else {
                     request_bank2_sound_remapped(at, 0x2F);
                 }
-                e->unkC = 0x1E;
-                return;
+                e->unkC = 30;
             }
-            return;
+        } else {
+            e->unkC--;
         }
-        e->unkC--;
-        return;
+        break;
     case 2:
         func_005436F0(e);
         break;
     }
 }
-#endif
 
 /* Lowers a bound model slot along the keyed heights while the task is awake; at the last key it raises its event flag
    and sounds 0x82, a step later it writes the matrix back and ends. */

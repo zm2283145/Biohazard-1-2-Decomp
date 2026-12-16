@@ -3847,10 +3847,10 @@ main,flmatMul33_2,0x190db0,80,shared,src/engine/maths/engine_math.c,False,False,
 main,flmatInvert,0x190e00,200,handwritten,src/engine/maths/engine_math.c,False,False,True
 main,flmatCopy,0x190ed0,36,handwritten,src/engine/maths/engine_math.c,False,False,True
 main,flmatCopy33,0x190f00,76,shared,src/engine/drawing/projection.c,False,False,True
-main,build_orthonormal_basis_from_xy_inputs_candidate,0x190f50,216,draft,src/engine/drawing/projection.c,False,True,True
-main,build_orthonormal_basis_from_xz_inputs_candidate,0x191030,216,original,,False,False,True
-main,build_orthonormal_basis_from_yz_inputs_candidate,0x191110,216,skipped,src/engine/drawing/projection.c,True,True,True
-main,build_orthonormal_basis_from_zy_inputs_candidate,0x1911f0,216,draft,src/engine/drawing/projection.c,False,True,True
+main,Mat_BuildBasisXY,0x190f50,216,shared,src/engine/drawing/projection.c,False,False,True
+main,Mat_BuildBasisXZ,0x191030,216,shared,src/engine/drawing/projection.c,False,False,True
+main,Mat_BuildBasisYZ,0x191110,216,shared,src/engine/drawing/projection.c,False,False,True
+main,Mat_BuildBasisZY,0x1911f0,216,shared,src/engine/drawing/projection.c,False,False,True
 main,flmatBlend,0x1912d0,196,handwritten,src/engine/maths/engine_math.c,False,False,True
 main,flvecApplyMat33,0x1913a0,100,handwritten,src/engine/maths/engine_math.c,False,False,True
 main,flvecApplyMat33_2,0x191410,100,handwritten,src/engine/maths/engine_math.c,False,False,True
@@ -4825,7 +4825,7 @@ main,save_screen_confirmed_save,0x1c25f0,1476,shared,src/engine/memory_cards/sav
 main,save_screen_automatic_save,0x1c2bc0,800,shared,src/engine/memory_cards/save_screens_saving.c,False,False,True
 main,save_screen_ask_quit_unsaved,0x1c2ee0,316,shared,src/engine/memory_cards/save_screens.c,False,False,True
 main,save_screen_ask_quit_unloaded,0x1c3020,296,shared,src/engine/memory_cards/save_screens.c,False,False,True
-main,draw_card_message,0x1c3150,672,draft,src/engine/memory_cards/save_screens.c,False,True,True
+main,draw_card_message,0x1c3150,672,shared,src/engine/memory_cards/save_screens.c,False,False,True
 main,draw_yes_no_choice,0x1c33f0,208,shared,src/engine/memory_cards/save_screens.c,False,False,True
 main,fill_save_header,0x1c34c0,68,shared,src/engine/memory_cards/save_data.c,False,False,True
 main,reset_save_image,0x1c3510,64,shared,src/engine/memory_cards/save_data.c,False,False,True
@@ -7410,9 +7410,9 @@ game,clear_control_gates_and_tail_cleanup_candidate,0x5d3170,40,shared,src/game/
 game,animate_z_translation_child_through_three_parent_acknowledgements_candidate,0x5d31a0,632,original,,False,False,True
 game,animate_x_rotation_child_with_terminal_ack_flag_candidate,0x5d3420,712,original,,False,False,True
 game,repeat_npc_sound,0x5d36f0,280,version,src/game/sound/sound_f1.c,False,False,True
-game,emit_random_sound_below_height,0x5d3810,372,draft,src/game/sound/sound_f1.c,False,True,True
-game,func_005D3990,0x5d3990,640,original,,False,False,True
-game,animate_x_rotation_child_and_clear_two_parent_signal_halfwords_candidate,0x5d3c10,644,original,,False,False,True
+game,emit_random_sound_below_height,0x5d3810,372,version,src/game/sound/sound_f1.c,False,False,True
+game,ModelSlot_TurnYByCurve,0x5d3990,640,shared,src/game/sound/sound.c,False,False,True
+game,ModelSlot_TurnXByCurve,0x5d3c10,644,shared,src/game/sound/sound.c,False,False,True
 game,tick_position_sounds,0x5d3ea0,164,version,src/game/sound/sound_2_f1.c,False,False,True
 game,animate_z_rotation_child_using_split_curve_and_time_tables_candidate,0x5d3f50,636,shared,src/game/sound/sound.c,False,False,True
 game,animate_y_translation_child_and_set_selector_scenario_flag_candidate,0x5d41d0,600,version,src/game/sound/sound_f1.c,False,False,True
@@ -7902,7 +7902,7 @@ game,compose_related_actor_pair_node0d_pose_correction_from_timer_candidate,0x60
 game,func_00601530,0x601530,1100,original,,False,False,True
 game,count_other_visual_state8_actors_sharing_room_object_id_candidate,0x601980,136,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,request_sound_crossings_for_fourteen_primary_clip_ids_candidate,0x601a10,756,shared,src/game/sound/sound.c,False,False,True
-game,initialize_static_model_work_quad_and_enqueue_tagged_followup_candidate,0x601d10,436,original,,False,False,True
+game,StaticProp_InitZoneAndQueue,0x601d10,436,shared,src/game/sound/sound.c,False,False,True
 game,initialize_model_work_bank_motion64_then_advance_unit_step_candidate,0x601ed0,140,version,src/game/enemies/default_enemy_f1.c,False,False,True
 game,reset_runtime_route_point_records_and_count_candidate,0x601f60,120,shared,src/game/rooms/rooms_7.c,False,False,True
 game,Nav_SetUp,0x601fe0,84,shared,src/game/rooms/rooms.c,False,False,True
@@ -8475,7 +8475,7 @@ game,Char_StepAimMotion,0x648630,644,shared,src/game/weapons/aiming_and_firing.c
 game,Char_StepAimBlend,0x6488c0,572,shared,src/game/weapons/aiming_and_firing.c,False,False,True
 game,Char_StepAimAtTarget,0x648b00,1236,shared,src/game/weapons/aiming_and_firing.c,False,False,True
 game,Char_StepShotFollowUp,0x648fe0,996,shared,src/game/weapons/aiming_and_firing.c,False,False,True
-game,Char_StepBurstFire,0x6493d0,856,skipped,src/game/weapons/aiming_and_firing.c,True,False,True
+game,Char_StepBurstFire,0x6493d0,856,shared,src/game/weapons/aiming_and_firing.c,False,False,True
 game,Char_StepMultiShot,0x649730,1364,shared,src/game/weapons/aiming_and_firing.c,False,False,True
 game,actor_action_two_states0f_10_event_followup_descriptor_candidate,0x649c90,632,shared,src/game/player/player_11.c,False,False,True
 game,actor_action_two_state11,0x649f10,428,shared,src/game/player/player_2.c,False,False,True

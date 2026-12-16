@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-938 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+928 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -691,17 +691,6 @@ The scripts that run a room's events.
 | `func_006D2C90` | `game` 006D2C90 | 417 | [scripts_2.c](../../src/game/scripts/scripts_2.c) | Calls tick\_actor\_animation\_tracks\_candidate, crossing\_gated\_actor\_audio\_variant\_with\_global\_parity\_or\_rng\_candidate, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks |
 | `func_006D1880` | `game` 006D1880 | 464 | [scripts_12_f1.c](../../src/game/scripts/scripts_12_f1.c) | Calls tick\_actor\_animation\_tracks\_candidate, crossing\_gated\_actor\_audio\_variant\_with\_global\_parity\_or\_rng\_candidate, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks |
 
-## Game: sound
-
-Sound effects.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `emit_random_sound_below_height` | `game` 005D3810 | 93 | [draft](../../src/game/sound/sound_f1.c#L100) | Follows an actor of the effect's kind and, every 30 frames while the actor is below height -199, plays one of two sounds at its position; ends when no such actor exists |
-| `initialize_static_model_work_quad_and_enqueue_tagged_followup_candidate` | `game` 00601D10 | 109 | [sound.c](../../src/game/sound/sound.c) | Its name says: initialize static model work quad and enqueue tagged followup |
-| `func_005D3990` | `game` 005D3990 | 160 | [sound_f1.c](../../src/game/sound/sound_f1.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose, unbind\_model\_slot\_and\_clear\_external\_pose\_pointer, func\_005436F0 |
-| `animate_x_rotation_child_and_clear_two_parent_signal_halfwords_candidate` | `game` 005D3C10 | 161 | [sound_f1.c](../../src/game/sound/sound_f1.c) | Its name says: animate x rotation child and clear two parent signal halfwords |
-
 ## Game: talk
 
 Spoken lines and when they are said.
@@ -710,14 +699,6 @@ Spoken lines and when they are said.
 |---|---|---|---|---|
 | `tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate` | `game` 00684600 | 201 | [draft](../../src/game/talk/speech/speech_5_f1.c#L201) | Its name says: tick four mode axis rotation curve task with packed sound and commit |
 | `Speech_Update` | `game` 00687420 | 405 | [draft](../../src/game/talk/speech/speech.c#L1027) | Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out, and ... |
-
-## Game: weapons
-
-Weapons and ammunition: a character aiming, firing, firing again and putting the weapon away.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `Char_StepBurstFire` | `game` 006493D0 | 214 | [the other game's C](../../src/game/weapons/aiming_and_firing.c#L1140) | Fires a weapon that keeps going while loaded: up to three volleys, then back to aiming |
 
 ## Engine: controllers and keyboard
 
@@ -736,10 +717,6 @@ Setting up the screen and sending things to be drawn, the in-game scene among th
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `build_orthonormal_basis_from_xy_inputs_candidate` | `main` 00190F50 | 54 | [draft](../../src/engine/drawing/projection.c#L288) | Row 0 is a normalised, row 2 the normalised cross product of a and b, row 1 completes the basis |
-| `build_orthonormal_basis_from_xz_inputs_candidate` | `main` 00191030 | 54 | [projection.c](../../src/engine/drawing/projection.c) | Its name says: build orthonormal basis from xz inputs |
-| `build_orthonormal_basis_from_yz_inputs_candidate` | `main` 00191110 | 54 | [draft](../../src/engine/drawing/projection.c#L384) | Row 1 is a normalised, row 0 the normalised cross product of a and b, row 2 completes the basis |
-| `build_orthonormal_basis_from_zy_inputs_candidate` | `main` 001911F0 | 54 | [draft](../../src/engine/drawing/projection.c#L335) | Row 2 is b normalised, row 0 the normalised cross product of a and b, row 1 completes the basis |
 | `func_00345480` | `submain` 00345480 | 103 | [draft](../../src/engine/drawing/ingame.c#L140) | The camera's defaults |
 | `func_003424B0` | `submain` 003424B0 | 140 | [draft](../../src/engine/drawing/ingame.c#L383) | Draws an item thing: its bones (into world matrices from the room's object model's poses), then its model part |
 | `func_00343340` | `submain` 00343340 | 169 | [draft](../../src/engine/drawing/ingame.c#L1481) | Calls flmatInit, flmatScaleFactor33, reset\_world\_matrix |
@@ -768,14 +745,6 @@ Angles, vectors and matrices.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00346CD0` | `submain` 00346CD0 | 65 | [draft](../../src/engine/maths/geom.c#L50) | Called by func\_00346DE0, func\_00346E40. Calls flArcTan2, flConvertRtoS, func\_00341860 |
-
-## Engine: memory cards
-
-Saving to and loading from memory cards.
-
-| Function | Address | Instructions | Goes in | What it seems to do |
-|---|---|---|---|---|
-| `draw_card_message` | `main` 001C3150 | 168 | [draft](../../src/engine/memory_cards/save_screens.c#L1953) | Draws the current message |
 
 ## Engine: models and animation
 

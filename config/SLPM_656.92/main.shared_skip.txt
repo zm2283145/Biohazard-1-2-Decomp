@@ -29,7 +29,6 @@ _lf_version  # link: undefined reference to `D_001EC2A0'
 _lseek_r  # link: uses a discarded function
 _sceSifLoadElfPart  # link: uses a discarded function
 begin_filename_AFS_load_using_shared_aligned_scratch_mode_zero  # link: multiple definition of `begin_filename_AFS_load_using_shared_aligned_scratch_mode_zero'; build/SLPM_
-build_orthonormal_basis_from_yz_inputs_candidate  # try.py: 127 of 54 instructions differ (127 here)
 build_texture_file_name  # try.py: 357 of 573 instructions differ (397 here)
 dvCiExecServer  # link: undefined reference to `dvci_update_handle_from_request_state'
 dvCiGetNumTr  # link: uses a discarded function
