@@ -4,8 +4,8 @@
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/htci.c. */
 #include "cri/string_2.h"
 
-extern char htci_root_dir[264];
-extern char htci_prefix[40];
+char htci_root_dir[264] = {0};
+char htci_prefix[40] = {0};
 int htci_is_inc_colon(const char *path);
 extern char D_0021EDC8[];
 

@@ -29,7 +29,13 @@ extern char D_00231A70[];        /* "cdrom0:\IOP\MODULES\DRIVE.DAT;1" (packed IO
 extern char D_00231A90[];        /* "cdrom0:\IOP\MODULES\USBD.IRX;1" */
 extern char D_00231AB0[];        /* "cdrom0:\IOP\MODULES\USBKB.IRX;1" */
 extern char D_00231AD0[];        /* "keybd=1" */
-extern ModuleEntry D_00216380[]; /* which modules of DRIVE.DAT to start, -1 terminated */
+ModuleEntry D_00216380[12] = {
+    { 0, 0, 0 }, { 1, 0, 0 }, { 2, 0, 0 }, { 3, 0, 0 },
+    { 4, 0, 0 }, { 5, 0, 0 }, { 6, 0, 0 }, { 7, 0, 0 },
+    { 8, 0, 0 }, { 10, 0, 0 },
+    { 9, 28, "thpri=39" },
+    { -1, 0, 0 },
+};
 
 extern DriveEntry D_01000008[]; /* DRIVE.DAT's entries once it is loaded at 0x01000000 */
 

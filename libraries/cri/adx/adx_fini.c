@@ -17,13 +17,13 @@ extern Char8* volatile adxf_build;
 extern Sint32 adxf_init_cnt;
 ADX_FS adxf_obj[ADXF_OBJ_MAX] = {0};
 ADXF_PTINFO* adxf_ptinfo[ADXF_PART_MAX] = {0};
-extern Sint32 adxf_ocbi_fg;
-extern ADXF_CMD_HSTRY adxf_cmd_hstry[ADXF_CMD_HSTRY_MAX];
-extern Sint16 adxf_cmd_ncall[ADXF_CMD_NUM_MAX];
-extern Sint32 adxf_hstry_no;
-extern Sint32 adxf_flno;
-extern ADXF adxf_ldptnw_hn;
-extern Sint32 adxf_ldptnw_ptid;
+Sint32 adxf_ocbi_fg = 0;
+ADXF_CMD_HSTRY adxf_cmd_hstry[ADXF_CMD_HSTRY_MAX] = {0};
+Sint16 adxf_cmd_ncall[ADXF_CMD_NUM_MAX] = {0};
+Sint32 adxf_hstry_no = 0;
+Sint32 adxf_flno = 0;
+ADXF adxf_ldptnw_hn = 0;
+Sint32 adxf_ldptnw_ptid = 0;
 
 
 // src: SF3 src/anniversary/cri/libadxe/adx_fini.c ADXF_Init

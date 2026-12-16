@@ -55,8 +55,8 @@ typedef struct _sif_queue_data {
 
 extern volatile int dtx_proc_init_flag;
 extern int dtx_rpc_id;
-extern sceSifServeData dtx_sd;
-extern unsigned int dtx_svrbuf[64];
+sceSifServeData dtx_sd = {0};
+unsigned int dtx_svrbuf[64] = {0};
 
 extern int GetThreadId(void);
 extern void sceSifRegisterRpc(sceSifServeData *, unsigned int, sceSifRpcFunc, void *, sceSifRpcFunc, void *,

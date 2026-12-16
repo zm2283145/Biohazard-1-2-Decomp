@@ -28,16 +28,20 @@ extern int ps2rna_nste;
 extern int ps2rna_nmono;
 extern Ps2RnaPsj ps2rna_psj[PS2RNA_MAX_PSJ];
 char ps2rna_psj_buf[PS2RNA_MAX_PSJ][PS2RNA_UNI_WKSIZE] = {0};
-extern char PS2RNA_SetupVoice_Illigal_parameter_nste_d[];
-extern char PS2RNA_SetupVoice_Illigal_parameter_nmono_d[];
-extern char PS2RNA_SetupVoice_The_set_up_value_exceeded_maximum_MAX_d[];
-extern char PS2RNA_E01112903_Failed_sceSifAllocIopHeap_in_ps2rna_init_psj[];
-extern char PS2RNA_sceSifAllocIopHeap_d_ret_0x_08x[];
-extern char E0110101_ps2rna_init_psj_wk_size_error[];
-extern char E0110102_ps2rna_init_psj_can_t_creat_SJUNI_CreaetRmt[];
-extern char E0110103_ps2rna_init_psj_wk_size_error[];
-extern char E0110104_ps2rna_init_psj_can_t_creat_SJUNI_Creaet[];
-extern char E0110105_ps2rna_init_psj_can_t_creat_SJX_Create[];
+const char PS2RNA_SetupVoice_Illigal_parameter_nste_d[] = "PS2RNA_SetupVoice:Illigal parameter(nste=%d).";
+const char PS2RNA_SetupVoice_Illigal_parameter_nmono_d[] = "PS2RNA_SetupVoice:Illigal parameter(nmono=%d).";
+const char PS2RNA_SetupVoice_The_set_up_value_exceeded_maximum_MAX_d[] =
+    "PS2RNA_SetupVoice:The set-up value exceeded maximum(MAX=%d).";
+const char PS2RNA_E01112903_Failed_sceSifAllocIopHeap_in_ps2rna_init_psj[] =
+    "PS2RNA: E01112903: Failed, sceSifAllocIopHeap(%d) in ps2rna_init_psj\n";
+const char PS2RNA_sceSifAllocIopHeap_d_ret_0x_08x[] = "PS2RNA: sceSifAllocIopHeap(%d) ret=0x%08x\n";
+const char E0110101_ps2rna_init_psj_wk_size_error[] = "E0110101: ps2rna_init_psj wk size error\n";
+const char E0110102_ps2rna_init_psj_can_t_creat_SJUNI_CreaetRmt[] =
+    "E0110102: ps2rna_init_psj: can't creat SJUNI_CreaetRmt\n";
+const char E0110103_ps2rna_init_psj_wk_size_error[] = "E0110103: ps2rna_init_psj: wk size error\n";
+const char E0110104_ps2rna_init_psj_can_t_creat_SJUNI_Creaet[] =
+    "E0110104: ps2rna_init_psj: can't creat SJUNI_Creaet\n";
+const char E0110105_ps2rna_init_psj_can_t_creat_SJX_Create[] = "E0110105: ps2rna_init_psj: can't creat SJX_Create\n";
 
 /* Sets how many stereo and mono voices the renderer makes when it starts, instead of 16 in all; reports a negative
    count or more than 32 voices. */

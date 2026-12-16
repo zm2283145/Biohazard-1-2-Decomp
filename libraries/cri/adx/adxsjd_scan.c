@@ -8,7 +8,7 @@
 #include "cri/string_2.h"
 #include "cri/adxcrs.h"
 
-extern AdxSjdObj adxsjd_objs[ADXSJD_MAX_OBJ];
+AdxSjdObj adxsjd_objs[ADXSJD_MAX_OBJ] = {0};
 
 short *adxsjd_get_wr(void *obj, int *offset, int *room, int *until_trap);
 void adxsjd_clear(AdxSjdObj *sjd);

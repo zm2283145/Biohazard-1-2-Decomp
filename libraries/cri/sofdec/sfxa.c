@@ -10,7 +10,7 @@ typedef struct SfxaLib {
     SfxaHn hn[8];
 } SfxaLib;
 
-extern SfxaLib sfxa_lib;
+SfxaLib sfxa_lib = {0};
 SfxaHn *sfxalp_SearchFreeHn(void);
 void sfxalp_InitHn(SfxaHn *hn);
 void sfxalp_InitLibWork(void);

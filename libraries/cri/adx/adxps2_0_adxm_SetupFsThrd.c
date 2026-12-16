@@ -14,7 +14,7 @@
 
 extern AdxmThreadPrmEx adxm_tprm;
 extern volatile int adxm_usrvsync_thid;
-extern char adxm_stack_usrvsync[];
+char adxm_stack_usrvsync[4096] = {0};
 extern int adxm_main_init_prio;
 
 void adxm_usrvsync_proc(void *arg);

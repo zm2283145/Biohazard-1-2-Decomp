@@ -1,5 +1,5 @@
 {
-  "inputs": "06b3d820b71714483b87f25281a163019dbf961bd40bafd5f4cfa7cb1fded697",
+  "inputs": "80c417424d92e6ae5f98430ab579eb8e02e14f6aa75ac587fbf57bb34616e1e9",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,21 +12,27 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "baa0790be399b25d58c3b617d764b843d3d2a69a7d6af0228a5dee722680bd02",
+    "report": "28711a3f2634be2b30312af1b98c477b45b087a02e0910bbc29396ea33074781",
     "audit": "ef38691aa0ab9a6e03cc35b8ca389a76497d703f0b74515568f825c5ca8e7048",
     "tables": {
       "main": [
         {
           "source": "libraries/sony/libcdvd/cdvd000.c",
           "section": ".data",
-          "address": 2006912,
-          "size": 4096
+          "address": 2006784,
+          "size": 4224
         },
         {
           "source": "libraries/sony/libcdvd/cdvd000_scan.c",
           "section": ".data",
           "address": 2011264,
-          "size": 1056
+          "size": 2432
+        },
+        {
+          "source": "libraries/sony/libkernl/func_001A6CE0.c",
+          "section": ".data",
+          "address": 2016136,
+          "size": 816
         },
         {
           "source": "libraries/sony/libkernl/libkernl_116508.c",
@@ -68,7 +74,7 @@
           "source": "libraries/cri/adx/adx_fini.c",
           "section": ".data",
           "address": 2027072,
-          "size": 2112
+          "size": 2424
         },
         {
           "source": "libraries/cri/adx/adx_inis_0_ADXT_Init.c",
@@ -89,6 +95,12 @@
           "size": 2048
         },
         {
+          "source": "libraries/cri/adx/adxps2_0_adxm_SetupFsThrd.c",
+          "section": ".data",
+          "address": 2044656,
+          "size": 4096
+        },
+        {
           "source": "libraries/cri/adx/adxps2_0_adxm_SetupVsyncThrd.c",
           "section": ".data",
           "address": 2048752,
@@ -107,10 +119,22 @@
           "size": 16384
         },
         {
+          "source": "libraries/cri/adx/adxsjd_scan.c",
+          "section": ".data",
+          "address": 2073352,
+          "size": 2496
+        },
+        {
           "source": "libraries/cri/adx/adxenc.c",
           "section": ".data",
           "address": 2075872,
           "size": 6016
+        },
+        {
+          "source": "libraries/cri/adx/adxenc_0_iirflt_create.c",
+          "section": ".data",
+          "address": 2081888,
+          "size": 192
         },
         {
           "source": "libraries/cri/adx/adxenc_0_pflt_create.c",
@@ -143,6 +167,12 @@
           "size": 544
         },
         {
+          "source": "libraries/cri/system/dtx_svr_proc_f1.c",
+          "section": ".data",
+          "address": 2092568,
+          "size": 328
+        },
+        {
           "source": "libraries/cri/system/dtx.c",
           "section": ".data",
           "address": 2092896,
@@ -153,6 +183,18 @@
           "section": ".data",
           "address": 2093536,
           "size": 3177
+        },
+        {
+          "source": "libraries/cri/files/dvci.c",
+          "section": ".data",
+          "address": 2096752,
+          "size": 264
+        },
+        {
+          "source": "libraries/cri/files/htci_0_htci_conv_fname.c",
+          "section": ".data",
+          "address": 2098216,
+          "size": 304
         },
         {
           "source": "libraries/cri/adx/lsc.c",
@@ -233,10 +275,22 @@
           "size": 12296
         },
         {
+          "source": "libraries/cri/mpeg_video/mpv.c",
+          "section": ".data",
+          "address": 2162280,
+          "size": 1024
+        },
+        {
           "source": "libraries/cri/not_identified/obj_00173C60.gcc.c",
           "section": ".data",
           "address": 2163672,
           "size": 4328
+        },
+        {
+          "source": "libraries/cri/sofdec/sfxa.c",
+          "section": ".data",
+          "address": 2168688,
+          "size": 168
         },
         {
           "source": "src/engine/drawing/sprite2d.c",
@@ -383,6 +437,12 @@
           "size": 5376
         },
         {
+          "source": "src/engine/starting_up/sys.c",
+          "section": ".data",
+          "address": 2188160,
+          "size": 144
+        },
+        {
           "source": "src/engine/drawing/sprite2d.c",
           "section": ".data",
           "address": 2188304,
@@ -405,6 +465,12 @@
           "section": ".data",
           "address": 2188560,
           "size": 96
+        },
+        {
+          "source": "src/engine/starting_up/options.c",
+          "section": ".data",
+          "address": 2188656,
+          "size": 512
         },
         {
           "source": "src/engine/memory_cards/card_jobs.c",
@@ -459,6 +525,54 @@
           "section": ".data",
           "address": 2196896,
           "size": 256
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2197488,
+          "size": 576
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2198064,
+          "size": 128
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2198192,
+          "size": 624
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2198816,
+          "size": 128
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2199136,
+          "size": 12
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2199152,
+          "size": 12
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2199168,
+          "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2199200,
+          "size": 24
         },
         {
           "name": "conditionally_set_VU0_control_request_from_priority_status_candidate",
@@ -584,6 +698,11 @@
           "name": "htci_conv_fname",
           "address": 2223568,
           "size": 2
+        },
+        {
+          "name": "PS2RNA_SetupVoice",
+          "address": 2224480,
+          "size": 539
         },
         {
           "name": "SJRBF_Create",
@@ -8975,9 +9094,21 @@
           "size": 12
         },
         {
+          "source": "src/engine/starting_up/sys.c",
+          "section": ".rodata",
+          "address": 2300448,
+          "size": 9
+        },
+        {
           "name": "service_sound_bank_load_phases",
           "address": 2300672,
           "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/options.c",
+          "section": ".data",
+          "address": 2300720,
+          "size": 16
         },
         {
           "name": "request_bank12_random_actor_sound",
@@ -9066,6 +9197,2148 @@
           "size": 24
         },
         {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2313856,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2313888,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2313920,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2313952,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2313984,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314016,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314048,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314080,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314112,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314144,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314176,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314208,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314240,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314272,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314304,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314336,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314368,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314400,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314432,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314464,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314496,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314528,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314560,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314592,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314624,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314656,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314688,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314720,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314752,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314784,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314816,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314848,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314880,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314912,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314944,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2314976,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315008,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315040,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315072,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315104,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315136,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315168,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315200,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315232,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315264,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315296,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315328,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315360,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315392,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315424,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315456,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315488,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315520,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315552,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315584,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315616,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315648,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315680,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315712,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315744,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315776,
+          "size": 30
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315808,
+          "size": 30
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315840,
+          "size": 30
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315872,
+          "size": 30
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315904,
+          "size": 30
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315936,
+          "size": 30
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2315968,
+          "size": 30
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316000,
+          "size": 30
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316032,
+          "size": 29
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316064,
+          "size": 29
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316096,
+          "size": 29
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316128,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316160,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316192,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316224,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316256,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316288,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316320,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316352,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316384,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316416,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316448,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316480,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316512,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316544,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316576,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316608,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316640,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316672,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316704,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316736,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316768,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316800,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316832,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316864,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316896,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316928,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316960,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2316992,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317024,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317056,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317088,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317120,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317152,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317184,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317216,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317248,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317280,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317312,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317344,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317376,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317408,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317440,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317472,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317504,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317536,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317568,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317600,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317632,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317664,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317696,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317728,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317760,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317792,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317824,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317856,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317888,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317920,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317952,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2317984,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318016,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318048,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318080,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318112,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318144,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318176,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318208,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318240,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318272,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318304,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318336,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318368,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318400,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318432,
+          "size": 31
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318464,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318512,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318560,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318608,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318656,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318704,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318752,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318800,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318848,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318896,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318944,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2318992,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319040,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319088,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319136,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319184,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319232,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319280,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319328,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319376,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319424,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319472,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319520,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319568,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319616,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319664,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319712,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319760,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319808,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2319856,
+          "size": 33
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320208,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320240,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320272,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320304,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320336,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320368,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320400,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320432,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320464,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320496,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320528,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320560,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320592,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320624,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320656,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320688,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320720,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320752,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320784,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320816,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320848,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320880,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320912,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320944,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2320976,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321008,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321040,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321072,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321104,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321136,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321168,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321200,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321232,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321264,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321296,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321328,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321360,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321392,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321424,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321456,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321488,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321520,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321552,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321584,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321616,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321648,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321680,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321712,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321744,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321776,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321808,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321840,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321872,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321904,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321936,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2321968,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322000,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322032,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322064,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322096,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322128,
+          "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322160,
+          "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322192,
+          "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322224,
+          "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322256,
+          "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322288,
+          "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322320,
+          "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322352,
+          "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322384,
+          "size": 23
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322416,
+          "size": 23
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322448,
+          "size": 23
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322480,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322512,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322544,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322576,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322608,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322640,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322672,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322704,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322736,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322768,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322800,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322832,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322864,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322896,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322928,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322960,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2322992,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323024,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323056,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323088,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323120,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323152,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323184,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323216,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323248,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323280,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323312,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323344,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323376,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323408,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323440,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323472,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323504,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323536,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323568,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323600,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323632,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323664,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323696,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323728,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323760,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323792,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323824,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323856,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323888,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323920,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323952,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2323984,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324016,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324048,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324080,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324112,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324144,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324176,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324208,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324240,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324272,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324304,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324336,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324368,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324400,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324432,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324464,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324496,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324528,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324560,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324592,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324624,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324656,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324688,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324720,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324752,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324784,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324816,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324848,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324880,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324912,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324944,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2324976,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325008,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325040,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325072,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325104,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325136,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325168,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325200,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325232,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325264,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325296,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325328,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325360,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325392,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325424,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325456,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325488,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325520,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325552,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325584,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325616,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325648,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325680,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325712,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325744,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325776,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325808,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325840,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325872,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325904,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325936,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2325968,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2326000,
+          "size": 26
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".rodata",
+          "address": 2326032,
+          "size": 26
+        },
+        {
           "name": "load_demo_common_texture",
           "address": 2327744,
           "size": 36
@@ -9090,12 +11363,144 @@
       ],
       "submain": [
         {
+          "source": "src/engine/models_and_animation/chardata.c",
+          "section": ".data",
+          "address": 3509176,
+          "size": 12
+        },
+        {
           "name": "test_event_condition",
           "address": 3521648,
           "size": 64
         }
       ],
       "demo": [
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5603744,
+          "size": 272
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5604400,
+          "size": 100
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5605824,
+          "size": 360
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5607712,
+          "size": 100
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5607824,
+          "size": 540
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5608368,
+          "size": 70
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5608448,
+          "size": 70
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5608528,
+          "size": 70
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5608608,
+          "size": 70
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5608768,
+          "size": 108
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5609104,
+          "size": 696
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5610208,
+          "size": 624
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5616144,
+          "size": 224
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5616384,
+          "size": 1240
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5619440,
+          "size": 320
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5620752,
+          "size": 320
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5622400,
+          "size": 888
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5627040,
+          "size": 744
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5627792,
+          "size": 744
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5628544,
+          "size": 384
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5628928,
+          "size": 384
+        },
         {
           "name": "func_00540450",
           "address": 5635072,
@@ -9125,6 +11530,414 @@
           "name": "func_00542020",
           "address": 5635280,
           "size": 32
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635312,
+          "size": 12
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635328,
+          "size": 12
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635344,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635360,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635376,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635392,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635408,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635424,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635440,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635456,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635472,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635488,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635504,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635520,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635536,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635552,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635568,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635584,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635600,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635616,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635632,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635648,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635664,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635680,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635696,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635712,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635728,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635744,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635760,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635776,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635792,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635808,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635824,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635840,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635856,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635872,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635888,
+          "size": 12
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635904,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635920,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635936,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635952,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635968,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5635984,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636000,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636016,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636032,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636048,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636064,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636080,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636096,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636112,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636128,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636144,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636160,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636176,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636192,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636208,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636224,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636240,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636256,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636272,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636288,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636304,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636320,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636336,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636352,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636368,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".rodata",
+          "address": 5636384,
+          "size": 14
         },
         {
           "name": "func_00544620",
@@ -10126,6 +12939,48 @@
           "size": 128
         },
         {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6188992,
+          "size": 512
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6189728,
+          "size": 180
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6189920,
+          "size": 992
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6190912,
+          "size": 456
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6191376,
+          "size": 256
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/ime_nm.c",
+          "section": ".data",
+          "address": 6191728,
+          "size": 243
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/ime_nm.c",
+          "section": ".data",
+          "address": 6191984,
+          "size": 1536
+        },
+        {
           "source": "libraries/access/ask_kana_kanji/imeu.c",
           "section": ".data",
           "address": 6193760,
@@ -10160,6 +13015,30 @@
           "section": ".data",
           "address": 6205744,
           "size": 32
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6205920,
+          "size": 416
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6206336,
+          "size": 2316
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6212336,
+          "size": 120
+        },
+        {
+          "source": "src/online/lobby/rooms_and_floors/character_portrait_f1.c",
+          "section": ".data",
+          "address": 6213072,
+          "size": 360
         },
         {
           "name": "Lobby_RunFrame",
@@ -12115,6 +14994,12 @@
           "size": 256
         },
         {
+          "source": "libraries/sony/libhttp/httpmd5.c",
+          "section": ".data",
+          "address": 7426472,
+          "size": 64
+        },
+        {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
           "section": ".data",
           "address": 7426608,
@@ -12131,6 +15016,36 @@
           "section": ".data",
           "address": 7432576,
           "size": 128
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_6.c",
+          "section": ".data",
+          "address": 7432712,
+          "size": 72
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_7.c",
+          "section": ".data",
+          "address": 7432784,
+          "size": 72
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_8.c",
+          "section": ".data",
+          "address": 7432856,
+          "size": 72
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_9.c",
+          "section": ".data",
+          "address": 7432928,
+          "size": 72
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_10.c",
+          "section": ".data",
+          "address": 7433000,
+          "size": 72
         },
         {
           "source": "libraries/rsa/sslc/func_00BB6AA8.c",
@@ -12432,6 +15347,72 @@
       ],
       "single": [
         {
+          "source": "src/game/partner_ai/choosing_a_goal.c",
+          "section": ".data",
+          "address": 8620128,
+          "size": 1120
+        },
+        {
+          "source": "src/game/partner_ai/choosing_a_goal.c",
+          "section": ".data",
+          "address": 8621248,
+          "size": 16
+        },
+        {
+          "source": "src/game/partner_ai/choosing_a_goal.c",
+          "section": ".data",
+          "address": 8621264,
+          "size": 144
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8625488,
+          "size": 156
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8625648,
+          "size": 210
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8625872,
+          "size": 252
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8626128,
+          "size": 72
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8626208,
+          "size": 120
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8626336,
+          "size": 222
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8626560,
+          "size": 48
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8626832,
+          "size": 16
+        },
+        {
           "source": "src/menus/results/sgltext.c",
           "section": ".data",
           "address": 8626848,
@@ -12446,8 +15427,38 @@
         {
           "source": "src/menus/results/sgltext.c",
           "section": ".data",
+          "address": 8628400,
+          "size": 264
+        },
+        {
+          "source": "src/menus/results/results_f1.c",
+          "section": ".data",
+          "address": 8628672,
+          "size": 96
+        },
+        {
+          "source": "src/menus/results/results_f1.c",
+          "section": ".data",
+          "address": 8628768,
+          "size": 288
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8629392,
+          "size": 528
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
           "address": 8630016,
           "size": 12
+        },
+        {
+          "source": "src/menus/results/results_f1.c",
+          "section": ".data",
+          "address": 8630320,
+          "size": 80
         },
         {
           "name": "dispatch_single_gameplay_message",
@@ -12611,21 +15622,27 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "61eeed214db4cd04884c6f487600032c9898fe19e7558623f648e561a82e7c46",
+    "report": "c32b69e45b2d6b14a1d47314fcdd3f38dc795d7a421bfa1b80ba3706dd52c1d7",
     "audit": "e87e92b407b29aa3b8cd3d59737557bed85595acc25494b6b77010244555b9b9",
     "tables": {
       "main": [
         {
           "source": "libraries/sony/libcdvd/cdvd000.c",
           "section": ".data",
-          "address": 2023424,
-          "size": 4096
+          "address": 2023296,
+          "size": 4224
         },
         {
           "source": "libraries/sony/libcdvd/cdvd000_scan.c",
           "section": ".data",
           "address": 2027776,
-          "size": 1056
+          "size": 2432
+        },
+        {
+          "source": "libraries/sony/libkernl/func_001A6CE0.c",
+          "section": ".data",
+          "address": 2032648,
+          "size": 816
         },
         {
           "source": "libraries/sony/libkernl/libkernl_116508.c",
@@ -12667,7 +15684,7 @@
           "source": "libraries/cri/adx/adx_fini.c",
           "section": ".data",
           "address": 2043584,
-          "size": 2112
+          "size": 2424
         },
         {
           "source": "libraries/cri/adx/adx_inis_0_ADXT_Init.c",
@@ -12688,6 +15705,12 @@
           "size": 2048
         },
         {
+          "source": "libraries/cri/adx/adxps2_0_adxm_SetupFsThrd.c",
+          "section": ".data",
+          "address": 2061168,
+          "size": 4096
+        },
+        {
           "source": "libraries/cri/adx/adxps2_0_adxm_SetupVsyncThrd.c",
           "section": ".data",
           "address": 2065264,
@@ -12706,10 +15729,22 @@
           "size": 16384
         },
         {
+          "source": "libraries/cri/adx/adxsjd_scan.c",
+          "section": ".data",
+          "address": 2089864,
+          "size": 2496
+        },
+        {
           "source": "libraries/cri/adx/adxenc.c",
           "section": ".data",
           "address": 2092384,
           "size": 6016
+        },
+        {
+          "source": "libraries/cri/adx/adxenc_0_iirflt_create.c",
+          "section": ".data",
+          "address": 2098400,
+          "size": 192
         },
         {
           "source": "libraries/cri/adx/adxenc_0_pflt_create.c",
@@ -12752,6 +15787,18 @@
           "section": ".data",
           "address": 2110048,
           "size": 3177
+        },
+        {
+          "source": "libraries/cri/files/dvci.c",
+          "section": ".data",
+          "address": 2113264,
+          "size": 264
+        },
+        {
+          "source": "libraries/cri/files/htci_0_htci_conv_fname.c",
+          "section": ".data",
+          "address": 2114728,
+          "size": 304
         },
         {
           "source": "libraries/cri/adx/lsc.c",
@@ -12832,10 +15879,22 @@
           "size": 12296
         },
         {
+          "source": "libraries/cri/mpeg_video/mpv.c",
+          "section": ".data",
+          "address": 2178792,
+          "size": 1024
+        },
+        {
           "source": "libraries/cri/not_identified/obj_00173C60.gcc.c",
           "section": ".data",
           "address": 2180184,
           "size": 4328
+        },
+        {
+          "source": "libraries/cri/sofdec/sfxa.c",
+          "section": ".data",
+          "address": 2185200,
+          "size": 168
         },
         {
           "source": "src/engine/drawing/sprite2d.c",
@@ -12976,6 +16035,12 @@
           "size": 5588
         },
         {
+          "source": "src/engine/starting_up/sys.c",
+          "section": ".data",
+          "address": 2210576,
+          "size": 144
+        },
+        {
           "source": "src/engine/drawing/sprite2d.c",
           "section": ".data",
           "address": 2210720,
@@ -12998,6 +16063,12 @@
           "section": ".data",
           "address": 2210976,
           "size": 96
+        },
+        {
+          "source": "src/engine/starting_up/options.c",
+          "section": ".data",
+          "address": 2211072,
+          "size": 512
         },
         {
           "source": "src/engine/memory_cards/card_jobs.c",
@@ -13177,6 +16248,11 @@
           "name": "htci_conv_fname",
           "address": 2251216,
           "size": 2
+        },
+        {
+          "name": "PS2RNA_SetupVoice",
+          "address": 2252128,
+          "size": 539
         },
         {
           "name": "SJRBF_Create",
@@ -21903,6 +24979,18 @@
           "size": 12
         },
         {
+          "source": "src/engine/starting_up/sys.c",
+          "section": ".rodata",
+          "address": 2349664,
+          "size": 9
+        },
+        {
+          "source": "src/engine/starting_up/options.c",
+          "section": ".data",
+          "address": 2349952,
+          "size": 16
+        },
+        {
           "name": "copy_sound_source_position",
           "address": 2350400,
           "size": 60
@@ -22002,6 +25090,12 @@
         }
       ],
       "submain": [
+        {
+          "source": "src/engine/models_and_animation/chardata.c",
+          "section": ".data",
+          "address": 3513640,
+          "size": 12
+        },
         {
           "name": "test_event_condition",
           "address": 3537264,
@@ -22905,6 +25999,48 @@
           "size": 128
         },
         {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6183632,
+          "size": 512
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6184368,
+          "size": 180
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6184560,
+          "size": 992
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6185552,
+          "size": 456
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imef.c",
+          "section": ".data",
+          "address": 6186016,
+          "size": 256
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/ime_nm.c",
+          "section": ".data",
+          "address": 6186368,
+          "size": 243
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/ime_nm.c",
+          "section": ".data",
+          "address": 6186624,
+          "size": 1536
+        },
+        {
           "source": "libraries/access/ask_kana_kanji/imeu.c",
           "section": ".data",
           "address": 6188400,
@@ -22939,6 +26075,24 @@
           "section": ".data",
           "address": 6200640,
           "size": 32
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6200816,
+          "size": 416
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6201232,
+          "size": 2316
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6207376,
+          "size": 120
         },
         {
           "name": "func_00540500",
@@ -24913,6 +28067,12 @@
           "size": 256
         },
         {
+          "source": "libraries/sony/libhttp/httpmd5.c",
+          "section": ".data",
+          "address": 7356840,
+          "size": 64
+        },
+        {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
           "section": ".data",
           "address": 7356976,
@@ -24929,6 +28089,36 @@
           "section": ".data",
           "address": 7362944,
           "size": 128
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_6.c",
+          "section": ".data",
+          "address": 7363080,
+          "size": 72
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_7.c",
+          "section": ".data",
+          "address": 7363152,
+          "size": 72
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_8.c",
+          "section": ".data",
+          "address": 7363224,
+          "size": 72
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_9.c",
+          "section": ".data",
+          "address": 7363296,
+          "size": 72
+        },
+        {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_10.c",
+          "section": ".data",
+          "address": 7363368,
+          "size": 72
         },
         {
           "source": "libraries/rsa/sslc/func_00BB6AA8.c",
@@ -25253,6 +28443,60 @@
           "section": ".data",
           "address": 8318592,
           "size": 12
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8321648,
+          "size": 150
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8321808,
+          "size": 210
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8322032,
+          "size": 192
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8322224,
+          "size": 132
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8322368,
+          "size": 108
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8322480,
+          "size": 228
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8322720,
+          "size": 78
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8323024,
+          "size": 16
+        },
+        {
+          "source": "src/game/partner_ai/choosing_a_goal.c",
+          "section": ".data",
+          "address": 8327952,
+          "size": 16
         },
         {
           "name": "dispatch_single_gameplay_message",

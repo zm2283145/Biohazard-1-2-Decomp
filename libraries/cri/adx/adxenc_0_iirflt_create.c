@@ -13,7 +13,7 @@ typedef struct IirFilt {
     short d1;           /* 0x0a */
 } IirFilt;
 
-extern IirFilt adxsje_iirflt_obj[16];
+IirFilt adxsje_iirflt_obj[16] = {0};
 
 /* The first free filter entry of 16, or 0. */
 // src: DW4 src/cri/adxenc.c iirflt_create

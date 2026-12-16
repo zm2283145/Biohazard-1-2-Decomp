@@ -58,7 +58,7 @@ extern DvCiTable dvci_dir_table;
 extern sceCdRMode dvci_rdmode;
 extern int dvci_rd_sync;
 extern int dvci_option;
-extern char dvci_root_dir[264];
+char dvci_root_dir[264] = {0};
 int dvci_get_fstate(const char *name, sceCdlFILE *fp);
 
 /* The device's function table for cvFsAddDev; also sets the root directory to the disc's. */

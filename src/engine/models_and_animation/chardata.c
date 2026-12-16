@@ -25,7 +25,7 @@ extern f32 D_00239E18;          /* pi * 2 (gp) */
 extern f32 D_00306338[3];       /* the camera */
 extern f32 D_00306344[3];       /* what it looks at */
 extern char **D_00358310[];
-extern Vec3 D_00358BB8;
+Vec3 D_00358BB8 = { 0.0f, 0.0f, 1.0f };
 
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
 void flMemcpy(void *dst, const void *src, s32 n);

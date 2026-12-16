@@ -27,7 +27,7 @@ extern MpvHn *mpv_cur_hn;
 
 extern char mpv_lower_work[];
 
-extern unsigned char mpv_clamp_table[1024];
+unsigned char mpv_clamp_table[1024] = {0};
 
 extern unsigned char *mpv_clamp;
 
