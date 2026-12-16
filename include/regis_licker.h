@@ -81,12 +81,9 @@ void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
 s32 Thing_PickTarget(Thing *t, s32 range);
 #ifdef VERSION_F2
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
-#define REGIS_SET_MOTION(t, m, s, b) func_0057CC60(t, m, s, b)
 #else
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
                                                                               f32 blend);
-#define REGIS_SET_MOTION(t, m, s, b) \
-    configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, m, s, b)
 #endif
 void initialize_related_actor_transition_counter_or_random_variant_candidate(Thing *t);
 void set_related_actor_action_and_initialize_transition_candidate(Thing *t, s32 act, s32 step);

@@ -20,7 +20,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate` | Runs an actor owned by a cutscene: shows it on step 1, switches to action 0x23 when flagged, steps its scripted translation and yaw over moveFrames, and ... |
+| `CutsceneActor_Update` | Runs an actor owned by a cutscene: shows it on step 1, switches to action 0x23 when flagged, steps its scripted translation and yaw over moveFrames, and ... |
 
 ### [placement.c](placement.c)
 

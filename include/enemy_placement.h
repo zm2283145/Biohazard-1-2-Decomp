@@ -55,13 +55,14 @@ void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *a);
 void Char_UpdateMatrix(DrawObjFull *a);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 Thing *Thing_Alloc(s32 type);
+/* match: ee-gcc masks u8 args before calling func_001D5100. */
 void func_001D5100(u8 n, u8 slot, u8 type, u8 def);
 void construct_room_descriptor_model(u8 n, u8 slot, u8 type, u8 def, s32 shared);
 s32 func_00347340(DrawObjFull *t, s8 a, s32 b);
 void func_00347580();
 void update_phase_fractions(DrawObjFull *t);
 
-void tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate(CutsceneActor *a);
+void CutsceneActor_Update(CutsceneActor *a);
 Thing *Enemy_AllocModelNode(u8 slot, u8 kind, s32 def, u8 form);
 
 #endif

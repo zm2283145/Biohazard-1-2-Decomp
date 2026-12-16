@@ -562,7 +562,7 @@ void Moth_DiveAttack(Thing *t) {
             func_346CD0(ang, t->pos, &dir.x);
             t->rot[1] = ang[1];
             t->contactFlags &= ~1;
-            attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x13, 1);
+            attach_contact_descriptor_from_three_banks_to_owner_packet((SndOwner *)t, 0x13, 1);
             Moth_SetMotion(t, 7);
             activate_actor_animation_track_banks((DrawObjFull *)t);
         }
@@ -1232,7 +1232,7 @@ s32 Moth_TakeHit(Thing *t) {
         }
     }
     if ((u8)res == 1) {
-        refresh_actor_control_and_store_explicit_substate_candidate((DrawObjFull *)t, 0);
+        refresh_actor_control_and_store_explicit_substate_candidate((Thing *)t, 0);
         D_0071A030[t->set].dead = 1;
         EvFlag_PutAsOurs(0x4F, 1);
     }

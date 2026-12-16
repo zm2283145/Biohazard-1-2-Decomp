@@ -170,7 +170,7 @@ void GiantBee_StingDive(Thing *t) {
             t->timer1 = bee->swoopTimer / 2;
             t->timer2 = bee->swoopTimer / 4;
             t->contactFlags &= ~1;
-            attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x81, 1);
+            attach_contact_descriptor_from_three_banks_to_owner_packet((SndOwner *)t, 0x81, 1);
             select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0x18, 0.0f);
             activate_actor_animation_track_banks((DrawObjFull *)t);
         }

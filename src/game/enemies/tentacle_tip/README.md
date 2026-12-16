@@ -16,6 +16,20 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `TentacleTip_SeekItem` | Crawls in motion 2 toward the nearest room item, updating its target item if a closer one appears, and enters step 8 once within 20 units (or falls back to ... |
 | `TentacleTip_CheckPoolFloor` | In scenario 0x1C, rooms 0x1D and 0x21, keeps the tentacle tip riding 3 units below a kind 0x81 water surface without a shadow, or restores its floor height and ... |
+| `TentacleTip_FallDead` | Launches the killed tentacle tip along +x in motion 0xC until it hits the floor, plays splash effects and sound 0xC in motion 0xD, and enters action 4, step 3 ... |
+| `TentacleTip_ClimbOutAndDrop` | Plays climb-out motion 0xE, drops in motion 0xF to the floor, lands in motion 0x10, clears its set's respawn byte, and enters a random idle step of action 1 |
+| `TentacleTip_DropFromCeiling` | Plays ceiling-entry motion 6 until frame 50, drops to the floor if still above it, finishes motion 6, and enters action 1, step 0 |
+| `TentacleTip_DropAndEnterRoom` | Restores full health, drops into the room in motion 0xF, lands in motion 0x10, clears its set's respawn byte, and enters a random idle step of action 1 |
+
+### [init_f1.c](init_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `TentacleTip_F32Val` | Identity helper that keeps t->pos[1] and t->pos[2] as the left add.s operand like g_mutant_f1.c |
+| `TentacleTip_Init` | Sets up the tentacle tip's matrix, collision spheres, scale, visibility, and starting action (hidden in action 5 or active in action 1) |
+| `TentacleTip_ApplyRootMotion` | Rotates and scales the current animation frame's root displacement for attacks, climbs, or normal movement and adds it to t->pos |
 
 ### [tentacle_tip.c](tentacle_tip.c)
 

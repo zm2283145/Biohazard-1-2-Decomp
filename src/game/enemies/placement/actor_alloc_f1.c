@@ -19,7 +19,7 @@ Thing *Enemy_AllocModelNode(u8 slot, u8 kind, s32 def, u8 form) {
     t->modelSlot = slot;
     t->def = def & 0xFF;
     t->form = form;
-    t->update = tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate;
+    t->update = CutsceneActor_Update;
     t->draw = (void (*)(Enemy *))D_00341EB0;
     t->model = &D_0042A2C0[slot];
     t->moveScale = 1.0f;

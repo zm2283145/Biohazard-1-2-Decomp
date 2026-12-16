@@ -5,7 +5,6 @@
 #include "common.h"
 #include "enemy_targeting_f1.h"
 
-#define TARGET_PLAYERS ((DrawObjFull *)D_00476DD0)
 
 /* Picks a player target in t->unkBB6 order, or locks onto a close unflagged player when unkC32 is 0. */
 void Enemy_PickBestPlayer(Thing *t, s16 range) {
@@ -21,7 +20,7 @@ void Enemy_PickBestPlayer(Thing *t, s16 range) {
     if (t->unkC32 == 0) {
         for (i = 0; i < 4; i++) {
             ok[i] = func_00604690((DrawObjFull *)t, t->unkBB6[i]);
-            player = &TARGET_PLAYERS[t->unkBB6[i]];
+            player = &((DrawObjFull *)D_00476DD0)[t->unkBB6[i]];
             if (ok[i] == 1) {
                 dist = Thing_MeasurePlayerDistance(t, t->unkBB6[i]);
                 dist -= (f32)(u32)D_006FB590[t->kind];
@@ -50,7 +49,7 @@ void Enemy_PickBestPlayer(Thing *t, s16 range) {
                 /* fallthrough */
             case 1:
             default:
-                player = &TARGET_PLAYERS[t->unkBB6[i]];
+                player = &((DrawObjFull *)D_00476DD0)[t->unkBB6[i]];
                 if (range < t->interest[0][t->unkBB6[i]]) {
                     D_0023BEE8 = player->unk38[1] - t->pos[1];
                     if (D_0023BEE8 < 0.0f) {

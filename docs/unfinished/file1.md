@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-869 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+854 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -58,47 +58,32 @@ One folder or file per enemy, and what they share.
 | `select_actor_state_one_pattern_with_health_weighted_rejection` | `game` 00659930 | 71 | [draft](../../src/game/enemies/g_mutant/g_mutant_2.c#L55) | Starts action 1 at the next step of its pattern, with a random wait and the next route point in the direction it faces |
 | `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate` | `game` 00603260 | 77 | [draft](../../src/game/enemies/targeting/targeting_3.c#L67) | One of kind's eight waits at random, by the difficulty (D\_006F7740, in seconds), scaled by the percentage the weapon that hit t has in D\_006F79E0, in game frames (at least 1) |
 | `func_006C0BE0` | `game` 006C0BE0 | 89 | [draft](../../src/game/enemies/thanatos/thanatos_6_f1.c#L138) | Compares where it stands with the door it is heading for, by func\_006C4850's number for a place in the room |
-| `maintain_roster_relative_pose_with_periodic_random_sound_and_related_target_transition` | `game` 0066C8F0 | 97 | [zombie_4.c](../../src/game/enemies/zombie/zombie_4.c) | Its name says: maintain roster relative pose with periodic random sound and related target transition |
-| `play_pose_mode_recovery_25_or_26_then_branch_on_health_roster_and_incline` | `game` 0066DCD0 | 100 | [zombie_12_f1.c](../../src/game/enemies/zombie/zombie_12_f1.c) | Its name says: play pose mode recovery 25 or 26 then branch on health roster and incline |
 | `func_00575180` | `game` 00575180 | 103 | [action_dispatch_f1.c](../../src/game/enemies/common/action_dispatch_f1.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose |
-| `advance_actor_interaction_wait_with_incline_dependent_motion_switches_candidate` | `game` 00675B60 | 103 | [zombie_17_f1.c](../../src/game/enemies/zombie/zombie_17_f1.c) | Its name says: advance actor interaction wait with incline dependent motion switches |
 | `tick_table_sway_actor` | `game` 00662EB0 | 105 | [draft](../../src/game/enemies/crowd/crowd_2_f1.c#L36) | Runs the enemy for a frame: the first time it takes a figure for each place in its row of D\_006E3F30 and starts them at random points of their sway; after that it only sways them |
 | `choose_actor_home_radius_or_related_target_action_after_reset_candidate` | `game` 00677D40 | 107 | [zombie_4.c](../../src/game/enemies/zombie/zombie_4.c) | Its name says: choose actor home radius or related target action after reset |
 | `func_006C4850` | `game` 006C4850 | 107 | [thanatos_7_f1.c](../../src/game/enemies/thanatos/thanatos_7_f1.c) | Called by func\_006BF7D0, func\_006C0BE0, func\_006C4DB0 |
-| `apply_variant_f_action_scaled_rotation_root_translation_candidate` | `game` 005B81D0 | 112 | [tentacle_tip_f1.c](../../src/game/enemies/tentacle_tip/tentacle_tip_f1.c) | Its name says: apply variant f action scaled rotation root translation |
-| `tick_detoured_target_approach_until_close_timeout_or_direction_change` | `game` 00667630 | 112 | [zombie_f1.c](../../src/game/enemies/zombie/zombie_f1.c) | Its name says: tick detoured target approach until close timeout or direction change |
 | `refresh_scene1_room12_forward_proxy_selection_and_latched_scenario_bit_admission` | `game` 0062BE40 | 113 | [scissortail_4.c](../../src/game/enemies/scissortail/scissortail_4.c) | Its name says: refresh scene1 room12 forward proxy selection and latched scenario bit admission |
 | `func_00605BB0` | `game` 00605BB0 | 116 | [common_update_3.c](../../src/game/enemies/common_update/common_update_3.c) | Called by route\_actor\_target\_gate\_to\_controlled\_reset\_or\_category\_idle\_candidate. Calls test\_actor\_room\_owner\_authority\_when\_session\_submode\_requires\_it\_candidate, Thing\_Notices, func\_006050D0 |
-| `run_contact_source_knockback_with_nine_horizontal_steps_then_vertical_landing` | `game` 006270E0 | 117 | [scissortail_6.c](../../src/game/enemies/scissortail/scissortail_6.c) | Its name says: run contact source knockback with nine horizontal steps then vertical landing |
 | `func_006897A0` | `game` 006897A0 | 117 | [draft](../../src/game/enemies/placement/placement.c#L477) | Once a frame: the enemy sets' timers (a tick every 5 seconds of play), then each thing's update |
 | `tick_actor_61c3e0_primary_three_source_relative_horizontal_recoil_and_fall_candidate` | `game` 005EEA50 | 118 | [licker_11.c](../../src/game/enemies/licker/licker_11.c) | Its name says: tick actor 61c3e0 primary three source relative horizontal recoil and fall |
 | `func_006C1350` | `game` 006C1350 | 118 | [thanatos_7_f1.c](../../src/game/enemies/thanatos/thanatos_7_f1.c) | Calls tick\_actor\_animation\_tracks\_candidate, Thing\_IsInView, func\_006C4300 |
-| `variant_f_motion6_exact_frame50_descent_then_idle_reentry_candidate` | `game` 005B7050 | 123 | [tentacle_tip_2.c](../../src/game/enemies/tentacle_tip/tentacle_tip_2.c) | Its name says: variant f motion6 exact frame50 descent then idle reentry |
 | `func_00663560` | `game` 00663560 | 125 | [low_detail_zombie.c](../../src/game/enemies/low_detail_zombie.c) | Called by apply\_model\_style\_override\_and\_advance\_interaction\_records\_candidate |
 | `apply_actor_family_root_delta_through_state_specific_scale_and_rotation_candidate` | `game` 0057DC60 | 126 | [gamma_hunter.c](../../src/game/enemies/gamma_hunter/gamma_hunter.c) | Its name says: apply actor family root delta through state specific scale and rotation |
 | `query_actor_ground_and_upper_surface_then_select_collision_profile_candidate` | `game` 0057E1E0 | 126 | [gamma_hunter_4.c](../../src/game/enemies/gamma_hunter/gamma_hunter_4.c) | Its name says: query actor ground and upper surface then select collision profile |
-| `variant_f_positive_x_terminal_fall_and_effect_candidate` | `game` 005B69A0 | 126 | [tentacle_tip_f1.c](../../src/game/enemies/tentacle_tip/tentacle_tip_f1.c) | Its name says: variant f positive x terminal fall and effect |
-| `attach_primary5_state0_actor_to_forward_surface_and_cache_hit_pose` | `game` 0062B180 | 127 | [scissortail_5_f1.c](../../src/game/enemies/scissortail/scissortail_5_f1.c) | Its name says: attach primary5 state0 actor to forward surface and cache hit pose |
 | `tick_chase_loop_and_enforce_variant_home_radius` | `game` 00668820 | 127 | [zombie_4.c](../../src/game/enemies/zombie/zombie_4.c) | Its name says: tick chase loop and enforce variant home radius |
 | `func_006C4BA0` | `game` 006C4BA0 | 127 | [thanatos.c](../../src/game/enemies/thanatos/thanatos.c) | Called by func\_006BE760. Calls sample\_difficulty\_selector\_timer\_scale\_by\_actor\_parameter\_and\_global\_factor\_candidate, Thing\_GetHeldObject, ... |
 | `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CD380 | 128 | [zombie.c](../../src/game/enemies/zombie/zombie.c) | Its name says: find nearest route point index for neighbor filters |
 | `func_005ECFA0` | `game` 005ECFA0 | 128 | [licker_9.c](../../src/game/enemies/licker/licker_9.c) | Calls probe\_four\_cardinal\_surfaces\_and\_return\_selected\_yaw\_difference\_candidate, request\_actor\_61c3e0\_motion\_with\_transition\_blend\_or\_advance\_candidate\_005F2810, activate\_actor\_animation\_track\_banks |
 | `func_006C3270` | `game` 006C3270 | 129 | [thanatos_7_f1.c](../../src/game/enemies/thanatos/thanatos_7_f1.c) | Called by func\_006C0220, func\_006C2F60 |
-| `func_00628560` | `game` 00628560 | 131 | [scissortail_f1.c](../../src/game/enemies/scissortail/scissortail_f1.c) | Calls select\_category\_motion\_with\_previous\_state\_blend\_and\_special\_initial\_frame\_policy, tick\_actor\_animation\_tracks\_candidate, select\_actor\_target\_response\_then\_adjust\_approach\_turn\_and\_restore\_phase |
-| `func_005B7730` | `game` 005B7730 | 132 | [tentacle_tip.c](../../src/game/enemies/tentacle_tip/tentacle_tip.c) | Calls select\_variant\_f\_motion\_or\_tick\_when\_already\_selected\_candidate\_005B8390, initialize\_variant\_f\_vertical\_flight\_count\_from\_height\_candidate\_005B85F0, tick\_actor\_animation\_tracks\_candidate |
 | `tick_directional_wait_and_expire_through_offset_endpoint_descriptor` | `game` 00674B20 | 132 | [zombie_11_f1.c](../../src/game/enemies/zombie/zombie_11_f1.c) | Its name says: tick directional wait and expire through offset endpoint descriptor |
-| `func_006272C0` | `game` 006272C0 | 135 | [scissortail_6.c](../../src/game/enemies/scissortail/scissortail_6.c) | Calls Thing\_GetPlayerBackAngle, derive\_actor\_ballistic\_duration\_from\_global\_acceleration\_height\_and\_initial\_velocity, select\_category\_motion\_with\_previous\_state\_blend\_and\_special\_initial\_frame\_policy |
 | `func_005F3350` | `game` 005F3350 | 136 | [licker_3.c](../../src/game/enemies/licker/licker_3.c) | Called by tick\_actor\_61c3e0\_two\_axis\_random\_tracking\_and\_return\_cycle\_candidate |
 | `choose_actor_category_zero_control_from_relation_surface_probe_and_distance_candidate` | `game` 00677320 | 139 | [zombie_3.c](../../src/game/enemies/zombie/zombie_3.c) | Its name says: choose actor category zero control from relation surface probe and distance |
 | `func_00665360` | `game` 00665360 | 140 | [zombie_11_f1.c](../../src/game/enemies/zombie/zombie_11_f1.c) | Called by func\_006651B0. Calls resolve\_interaction\_pose\_through\_two\_id\_banks\_candidate, func\_006651B0 |
 | `tick_actor_6f18a0_primary_three_staged_response_and_hold_candidate` | `game` 006C4000 | 141 | [thanatos_3.c](../../src/game/enemies/thanatos/thanatos_3.c) | Its name says: tick actor 6f18a0 primary three staged response and hold |
-| `initialize_variant_f_motion_scale_visibility_and_state_candidate` | `game` 005B4DD0 | 143 | [tentacle_tip_f1.c](../../src/game/enemies/tentacle_tip/tentacle_tip_f1.c) | Its name says: initialize variant f motion scale visibility and state |
 | `hold_motion_58_probe_status_and_step_toward_offset_goal` | `game` 00674490 | 144 | [zombie_2.c](../../src/game/enemies/zombie/zombie_2.c) | Its name says: hold motion 58 probe status and step toward offset goal |
 | `tick_actor_primary_three_secondary_four_reference_relative_ballistic_recoil_candidate` | `game` 005D6770 | 145 | [dog.c](../../src/game/enemies/dog/dog.c) | Its name says: tick actor primary three secondary four reference relative ballistic recoil |
-| `func_005B6D10` | `game` 005B6D10 | 147 | [tentacle_tip_2.c](../../src/game/enemies/tentacle_tip/tentacle_tip_2.c) | Calls select\_variant\_f\_motion\_or\_tick\_when\_already\_selected\_candidate\_005B8390, tick\_actor\_animation\_tracks\_candidate, initialize\_variant\_f\_vertical\_flight\_count\_from\_height\_candidate\_005B85F0 |
 | `func_006C2F60` | `game` 006C2F60 | 147 | [thanatos_f1.c](../../src/game/enemies/thanatos/thanatos_f1.c) | Calls classify\_interaction\_status\_from\_room\_masks\_and\_scene\_slot\_state\_candidate, choose\_scene\_program\_from\_resource\_type\_and\_descriptor\_first\_byte\_candidate, tick\_actor\_animation\_tracks\_candidate |
 | `adjust_actor_61c3e0_pitch_from_forward_surface_height_candidate` | `game` 005F23E0 | 153 | [licker.c](../../src/game/enemies/licker/licker.c) | Its name says: adjust actor 61c3e0 pitch from forward surface height |
-| `run_normal_directed_reaction_launch_then_convert_to_vertical_landing_motion23` | `game` 00626E70 | 153 | [scissortail_6.c](../../src/game/enemies/scissortail/scissortail_6.c) | Its name says: run normal directed reaction launch then convert to vertical landing motion23 |
 | `primary_two_state4_five_phase_related_contact_sequence_candidate` | `game` 0057B950 | 155 | [gamma_hunter_5_f1.c](../../src/game/enemies/gamma_hunter/gamma_hunter_5_f1.c) | Its name says: primary two state4 five phase related contact sequence |
 | `primary_two_state6_alternate_five_phase_contact_sequence_candidate` | `game` 0057BCE0 | 155 | [gamma_hunter_5_f1.c](../../src/game/enemies/gamma_hunter/gamma_hunter_5_f1.c) | Its name says: primary two state6 alternate five phase contact sequence |
 | `func_0062AE20` | `game` 0062AE20 | 155 | [scissortail_4.c](../../src/game/enemies/scissortail/scissortail_4.c) | Called by update\_aligned\_actor. Calls Coll\_GetFloorHeight |
@@ -769,7 +754,7 @@ Character select: the lookups behind the select screen and the record pages.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_0034D9C0` | `submain` 0034D9C0 | 385 | [charsel.c](../../src/menus/character_select/charsel.c) | Called by func\_0034BBC0. Calls memset, are\_all\_items\_found, func\_0034DFD0 |
-| `capture_game_state` | `submain` 0034E1C0 | 518 | [draft](../../src/menus/character_select/charsel.c#L1153) | Puts the whole game state into gSuspendedGame: the flags, the rooms' entry states and timers, the records, the first three players, the room's things, the enemies, the items, the doors and ... |
+| `capture_game_state` | `submain` 0034E1C0 | 518 | [draft](../../src/menus/character_select/charsel.c#L1186) | Puts the whole game state into gSuspendedGame: the flags, the rooms' entry states and timers, the records, the first three players, the room's things, the enemies, the items, the doors and ... |
 
 ## Menus: collection
 
@@ -777,9 +762,9 @@ The Collection menu, its list screens and unlock flags.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L4254) | Its name says: build purchased movie groups |
-| `step_brightness_screen` | `demo` 0054A100 | 322 | [draft](../../src/menus/collection/collection_f1.c#L1362) | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80 |
-| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L4364) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
+| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L5060) | Its name says: build purchased movie groups |
+| `step_brightness_screen` | `demo` 0054A100 | 322 | [draft](../../src/menus/collection/collection_f1.c#L1751) | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80 |
+| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5350) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
 
 ## Menus: inventory map and files
 
@@ -827,13 +812,13 @@ The title screen, the menus before a game, the demos.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00540040` | `demo` 00540040 | 2 | a new file | Nothing known yet |
-| `func_00545350` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L3749) | Starts a turn of the character wheel (sub 0: to the right) |
+| `func_00545350` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L3914) | Starts a turn of the character wheel (sub 0: to the right) |
 | `func_00552840` | `demo` 00552840 | 205 | [title.c](../../src/menus/title_screen/title.c) | Called by func\_00551F80. Calls set\_active\_font\_draw\_order\_word78, set\_font\_line\_and\_advance\_size, set\_active\_font\_palette\_index\_word |
-| `func_00546D40` | `demo` 00546D40 | 340 | [draft](../../src/menus/title_screen/title.c#L4543) | Called by func\_00547340. Calls set\_active\_font\_draw\_order\_word78, set\_active\_font\_palette\_index\_word, set\_font\_line\_and\_advance\_size |
-| `func_00547CF0` | `demo` 00547CF0 | 382 | [draft](../../src/menus/title_screen/title.c#L4628) | Draws the scenario screen |
-| `func_00546500` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L3816) | Draws the character screen (or the item list, sel 6) |
-| `func_00547340` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4014) | Called by func\_00543050. Calls disabled\_feature\_query\_zero, set\_active\_font\_draw\_order\_word78, set\_active\_font\_palette\_index\_word |
-| `func_00543050` | `demo` 00543050 | 636 | [draft](../../src/menus/title_screen/title.c#L1903) | The select screen: first the save data question, then the screens of the select itself |
+| `func_00546D40` | `demo` 00546D40 | 340 | [draft](../../src/menus/title_screen/title.c#L4708) | Called by func\_00547340. Calls set\_active\_font\_draw\_order\_word78, set\_active\_font\_palette\_index\_word, set\_font\_line\_and\_advance\_size |
+| `func_00547CF0` | `demo` 00547CF0 | 382 | [draft](../../src/menus/title_screen/title.c#L4793) | Draws the scenario screen |
+| `func_00546500` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L3981) | Draws the character screen (or the item list, sel 6) |
+| `func_00547340` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4179) | Called by func\_00543050. Calls disabled\_feature\_query\_zero, set\_active\_font\_draw\_order\_word78, set\_active\_font\_palette\_index\_word |
+| `func_00543050` | `demo` 00543050 | 636 | [draft](../../src/menus/title_screen/title.c#L1953) | The select screen: first the save data question, then the screens of the select itself |
 
 ## Online: connection
 
@@ -882,7 +867,7 @@ Accounts, players' records and results.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `mask_dictionary_terms` | `netwk` 005A8BF0 | 117 | [draft](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c#L8687) | Its name says: mask dictionary terms |
+| `mask_dictionary_terms` | `netwk` 005A8BF0 | 117 | [draft](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c#L8704) | Its name says: mask dictionary terms |
 | `func_005BD010` | `netwk` 005BD010 | 182 | [online_results_and_rankings_small.c](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c) | Called by roomlist\_screen\_tick. Calls ui\_sound\_play\_b, ui\_sound\_is\_idle, release\_audio\_channel\_zero\_adapter |
 | `func_005B2D90` | `netwk` 005B2D90 | 195 | [online_results_and_rankings_small.c](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c) | Called by dispatch\_handoff\_frontend. Calls strcmp, timeout\_counter\_reset, memcpy |
 | `animate_pulsing_arrows_beside_active_room_configuration_value` | `netwk` 005B0B50 | 199 | [online_results_and_rankings_small.c](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c) | Its name says: animate pulsing arrows beside active room configuration value |
@@ -969,7 +954,7 @@ Setting up the network connection.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `offer_stored_settings` | `netwk` 005C92D0 | 134 | [draft](../../src/online/lobby/network_settings/settings_list.c#L99) | Looks on the memory card for the settings used last time and, when found, applies them without asking and waits for confirm; returns 1 then |
-| `draw_sprites` | `netwk` 005CD550 | 156 | [draft](../../src/online/lobby/network_settings/settings_drawing.c#L1207) | Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks |
+| `draw_sprites` | `netwk` 005CD550 | 156 | [draft](../../src/online/lobby/network_settings/settings_drawing.c#L1437) | Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks |
 | `func_0058D780` | `netwk` 0058D780 | 209 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls memset, sprintf, copy\_multibyte\_font\_pairs |
 | `func_0058A860` | `netwk` 0058A860 | 214 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Calls close\_net\_screens\_when\_ready, Net\_fade\_kill, Net\_setBGcolor |
 | `func_00596360` | `netwk` 00596360 | 226 | [network_text.c](../../src/online/lobby/network_settings/network_text.c) | Called by draw\_help\_page, draw\_short\_help\_page. Calls strchr, memset, ncm\_char\_length |
@@ -1141,12 +1126,12 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `sceNetcnfifDataInit` | `netwk` 005CF028 | 29 | [draft](../../libraries/sony/netgui/func_002DAC60_f1.c#L10) | Its name says: sceNetcnfifDataInit |
-| `shift_temp` | `netwk` 0059F360 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1156) | Moves a record out of the temporary page that is being replaced into the new page's free space |
+| `shift_temp` | `netwk` 0059F360 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1270) | Moves a record out of the temporary page that is being replaced into the new page's free space |
 | `set_synref` | `netwk` 0059C160 | 71 | [draft](../../libraries/access/ask_kana_kanji/synref.c#L21) | Collects the dictionary record's entries into the reference list, without repeats and at most 32, keeping the longest reading length in \*longest |
-| `srch_pword` | `netwk` 005A0960 | 74 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L643) | Finds the word of the prefix table that the typed kana start with, searching the entries for the first kana from the last; \*hit gets the longest part that matched |
+| `srch_pword` | `netwk` 005A0960 | 74 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L757) | Finds the word of the prefix table that the typed kana start with, searching the entries for the first kana from the last; \*hit gets the longest part that matched |
 | `func_005A4990` | `netwk` 005A4990 | 109 | [draft](../../libraries/access/ask_kana_kanji/ime_word.c#L32) | Call 0x1E adds and 0x1F deletes the word in a: a[0] the mode, a[1] the reading in Shift-JIS, a[2] the word, a[3] the part of speech, a[-1] the call number |
 | `func_0059BD30` | `netwk` 0059BD30 | 124 | [draft](../../libraries/access/ask_kana_kanji/synonym.c#L54) | Fills result with the synonyms of the first len bytes of key: 1 when there are some, 0 when there are none, 2 on a read error and -3 with no dictionary |
-| `setu_end` | `netwk` 0059B9C0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L489) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
+| `setu_end` | `netwk` 0059B9C0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L635) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
 | `inflate_trees_dynamic` | `netwk` 005C4090 | 133 | [draft](../../libraries/open_source/zlib/inflate.c#L736) | inflate\_trees\_dynamic: the literal/length and distance trees of a dynamic block |
 | `func_0059A980` | `netwk` 0059A980 | 182 | [draft](../../libraries/access/ask_kana_kanji/kana_reset.c#L90) | Clears the engine's state, work buffers and dictionary tables before it is set up |
 | `huft_build` | `netwk` 005C3A50 | 329 | [inflate.c](../../libraries/open_source/zlib/inflate.c) | Its name says: huft build |

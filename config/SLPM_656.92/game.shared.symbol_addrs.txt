@@ -1219,9 +1219,12 @@ tick_motion_hold_reselect = 0x0062A800; // type:func guess
 tick_motion_turn_10 = 0x0062AE30; // type:func guess
 run_alignment_transition_motion_then_restore_secondary_and_toggle_alignment_mode_when_selected = 0x0062B330; // type:func
 dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback = 0x0062B790; // type:func
-run_normal_directed_reaction_launch_then_convert_to_vertical_landing_motion23 = 0x0062C8B0; // type:func
-run_contact_source_knockback_with_nine_horizontal_steps_then_vertical_landing = 0x0062CB20; // type:func
-func_006272C0 = 0x0062CD00; // type:func
+// src: BEHAVIOUR type 36 wall-hit launch: flies along surfaceNormal in motion 0x22, transitions to 0x23 fall onto floorY
+Scissortail_LaunchOffWall = 0x0062C8B0; // type:func
+// src: BEHAVIOUR type 36 knockback: steps away from partner for 9 frames in motion 0x24, then falls to floorY
+Scissortail_KnockbackAndFall = 0x0062CB20; // type:func
+// src: BEHAVIOUR type 36 knockback: offsets by D_006DE710, arcs 150 units away in motion 0x24 onto floorY
+Scissortail_StepBackAndFall = 0x0062CD00; // type:func
 select_actor_target_response_then_adjust_approach_turn_and_restore_phase = 0x0062DBE0; // type:func
 func_006290E0 = 0x0062E320; // type:func
 probe_oriented_lateral_segment_and_admit_turn_on_height_or_missing_contact_candidate = 0x006304E0; // type:func
@@ -1823,7 +1826,8 @@ Enemy_SaveRoomToSets = 0x00695A50; // type:func
 // src: BEHAVIOUR allocates enemy model node and loads descriptor resources
 Enemy_AllocModelNode = 0x00695B50; // type:func
 load_descriptor_selected_actor_texture_model_and_sound_resources_candidate = 0x00695D00; // type:func
-tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate = 0x00695DF0; // type:func
+// src: BEHAVIOUR t->update callback assigned by Enemy_AllocModelNode; steps cutscene-owned actor motion and pose
+CutsceneActor_Update = 0x00695DF0; // type:func
 load_scenario_emd_records_and_expand_selected_spawn_group_candidate = 0x00695FB0; // type:func
 test_current_session_mode_equals_one_candidate = 0x006965B0; // type:func
 func_006897A0 = 0x006973F0; // type:func

@@ -58,7 +58,8 @@ extern void (*D_006FC210[])(Thing *t);
 extern EnemySet D_0071A030[];
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
-void attach_contact_descriptor_from_three_banks_to_owner_packet(void *owner, s32 id, u8 table);
+typedef struct SndOwner SndOwner;
+void attach_contact_descriptor_from_three_banks_to_owner_packet(SndOwner *owner, s32 id, u8 table);
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s8 mode);
 void Char_FindFloor(DrawObjFull *o, f32 *p, s32 want);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
@@ -68,6 +69,7 @@ void decrement_actor_c2e_timer(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 void enter_actor_6c_primary_seven_on_forward_surface_contact_candidate(Enemy *t);
 s32 find_actor_6c_nearest_horizontal_flagged_surface_heading_delta_candidate(Enemy *t, Vec3 *normal, Vec3 *point);
+/* match: s16 truncates summed angles to 16 bits before calling func_003400C0. */
 f32 func_003400C0(s16 angle);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *mtx);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
@@ -78,7 +80,7 @@ void initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate(Thing *
 void integrate_actor_6c_rotated_oscillating_local_displacement_candidate(Thing *t);
 void *memset(void *p, s32 c, u32 n);
 u16 random_number(s32 n);
-void refresh_actor_control_and_store_explicit_substate_candidate(DrawObjFull *o, s32 sub);
+void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, s32 sub);
 void resolve_actor_6c_aligned_surface_edges_or_restore_previous_position_candidate(Enemy *t);
 s16 S16_ClampAbs(s16 v, s16 lim);
 void save_actor_6c_state_and_initialize_requested_action_candidate(Thing *t, s32 act, s32 step);
@@ -86,7 +88,7 @@ void select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candi
 void select_actor_6c_primary_one_variant_default_four_or_e_candidate(Thing *t);
 void select_actor_6c_primary_three_special_alignment_reaction_candidate(Thing *t);
 /* match: GiantBee_TakeHit passes t->hitStrength in a1 even though select_hit_reaction reads parts2[0] from t. */
-void select_hit_reaction(Thing *t, u8 strength);
+void select_hit_reaction();
 s32 Thing_PickTarget(Thing *t, s32 range);
 void Thing_UpdateTargetRelation();
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);

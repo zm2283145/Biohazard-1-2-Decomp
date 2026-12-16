@@ -88,3 +88,220 @@ void TentacleTip_CheckPoolFloor(Thing *t) {
         t->castsShadow = 1;
     }
 }
+
+/* Launches the killed tentacle tip along +x in motion 0xC until it hits the floor, plays splash effects and sound 0xC
+   in motion 0xD, and enters action 4, step 3 to fade out. */
+void TentacleTip_FallDead(Thing *t) {
+    TentacleTipActor *tt = (TentacleTipActor *)t;
+    f32 h;
+
+    if (t->partner == NULL) {
+        return;
+    }
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->noFloor = 1;
+        if (t->room == 0x1A) {
+            t->rot[1] = -0x4000;
+        }
+        select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0xC, 0.0f);
+        tt->fallVel[0] = 5.0f;
+        tt->fallVel[2] = 0.0f;
+        h = t->pos[1] - t->floorY;
+        if (h <= 0.001f) {
+            h = 0.001f;
+        }
+        initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(t, h, 4.0f);
+        if (t->timer1 > 0) {
+            t->unkC40 = t->motionTracks[0].endFrame / (f32)t->timer1;
+        } else {
+            t->unkC40 = 1.0f;
+        }
+        func_006050D0(t);
+        t->hp = 0;
+        break;
+    case 1:
+        t->noFloor = 1;
+        tt->fallVel[1] -= t->accel[1];
+        func_003404F0(t->pos, t->pos, tt->fallVel);
+        if (--t->timer1 < 0) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+        } else if (t->pos[1] < t->floorY) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+        }
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, t->unkC40);
+        break;
+    case 2:
+        t->act[2]++;
+        select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0xD, 0.0f);
+        spawn_linked_effects_72_73_74((DrawObjFull *)t);
+        request_spatial_actor_sound_bank12((DrawObjFull *)t, 0xC, 0);
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            set_variant_f_action_state_and_initialize_counters_candidate(t, 4, 3);
+        }
+        break;
+    }
+}
+
+/* Plays climb-out motion 0xE, drops in motion 0xF to the floor, lands in motion 0x10, clears its set's respawn byte,
+   and enters a random idle step of action 1. */
+void TentacleTip_ClimbOutAndDrop(Thing *t) {
+    TentacleTipActor *tt = (TentacleTipActor *)t;
+    f32 h;
+
+    t->noFloor = 1;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0xE, 0.0f);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->act[2]++;
+        }
+        break;
+    case 2:
+        t->act[2]++;
+        select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0xF, 0.0f);
+        tt->fallVel[2] = 0.0f;
+        tt->fallVel[0] = 0.0f;
+        h = t->pos[1] - (14.8f + t->floorY);
+        if (h <= 0.001f) {
+            h = 0.001f;
+        }
+        initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(t, h, 1.0f);
+        if (t->timer1 > 0) {
+            f32 r = 16.0f;
+
+            r /= (u32)D_0023BF7C;
+            t->unkC40 = r / t->timer1;
+        } else {
+            t->unkC40 = 1.0f;
+        }
+        break;
+    case 3:
+        tt->fallVel[1] -= t->accel[1];
+        func_003404F0(t->pos, t->pos, tt->fallVel);
+        if (--t->timer1 < 0) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+            select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0x10, 0.0f);
+        } else {
+            tick_actor_animation_tracks_candidate((DrawObjFull *)t, t->unkC40);
+        }
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->unkC2B = 0;
+            D_0071A030[t->set].unk2A = 0;
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
+            choose_variant_f_random_primary_one_state_zero_to_two_candidate(t);
+        }
+        break;
+    }
+}
+
+/* Plays ceiling-entry motion 6 until frame 50, drops to the floor if still above it, finishes motion 6, and enters
+   action 1, step 0. */
+void TentacleTip_DropFromCeiling(Thing *t) {
+    TentacleTipActor *tt = (TentacleTipActor *)t;
+
+    t->moveFlags |= 1;
+    t->noFloor = 1;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 6, 0.0f);
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        if (t->motionTracks[0].frame == 50.0f) {
+            if (t->pos[1] - t->floorY > 1.0f) {
+                t->act[2] = 2;
+                tt->fallVel[0] = t->vel[0];
+                tt->fallVel[2] = t->vel[2];
+                initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(
+                    t, (t->pos[1] - t->floorY <= 0.001f) ? 0.001f : (t->pos[1] - t->floorY), t->rootMove[1]);
+            } else {
+                t->act[2] = 3;
+            }
+        }
+        break;
+    case 2:
+        tt->fallVel[1] -= t->accel[1];
+        func_003404F0(t->pos, t->pos, tt->fallVel);
+        if (--t->timer1 < 0) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+        }
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 0.0f);
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->unkC2B = 0;
+            D_0071A030[t->set].unk2A = 0;
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
+            set_variant_f_action_state_and_initialize_counters_candidate(t, 1, 0);
+        }
+        break;
+    }
+}
+
+/* Restores full health, drops into the room in motion 0xF, lands in motion 0x10, clears its set's respawn byte, and
+   enters a random idle step of action 1. */
+void TentacleTip_DropAndEnterRoom(Thing *t) {
+    TentacleTipActor *tt = (TentacleTipActor *)t;
+    f32 h;
+
+    t->noFloor = 1;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        t->hp = t->maxHp;
+        D_0071A030[t->set].unk45 = 0;
+        select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0xF, 0.0f);
+        tt->fallVel[2] = 0.0f;
+        tt->fallVel[0] = 0.0f;
+        h = t->pos[1] - (14.8f + t->floorY);
+        if (h <= 0.001f) {
+            h = 0.001f;
+        }
+        initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(t, h, 1.0f);
+        if (t->timer1 > 0) {
+            f32 r = 16.0f;
+
+            r /= (u32)D_0023BF7C;
+            t->unkC40 = r / t->timer1;
+        } else {
+            t->unkC40 = 1.0f;
+        }
+        break;
+    case 1:
+        tt->fallVel[1] -= t->accel[1];
+        func_003404F0(t->pos, t->pos, tt->fallVel);
+        if (--t->timer1 < 0) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+            select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0x10, 0.0f);
+        } else {
+            tick_actor_animation_tracks_candidate((DrawObjFull *)t, t->unkC40);
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->unkC2B = 0;
+            D_0071A030[t->set].unk2A = 0;
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
+            choose_variant_f_random_primary_one_state_zero_to_two_candidate(t);
+        }
+        break;
+    }
+}

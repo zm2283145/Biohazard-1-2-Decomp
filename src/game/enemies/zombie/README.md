@@ -15,6 +15,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `select_actor_height_and_related_flag_action_transition_candidate` | Choose an action from the target's height relative to the enemy |
 | `test_actor_primary_four_motion_frame_transition_windows_candidate` | Only the motion belonging to the current step can pass the frame 90 check |
 
+### [actions_f1.c](actions_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Zombie_ApproachDetourGoal` | Steps along its detour goal until facing a close target, timing out, arriving within 50 units, losing target lock, or switching to a slope step (7 or 8) |
+| `Zombie_HoldSetOffset` | Holds the zombie at its enemy set's rotated D_006E5548 offset with periodic groans, and enters action 2, step 8 when grabAnswer 1 claims a candidate target |
+| `Zombie_StandUp` | Plays recovery motion 0x25 (unkBA3 == 2) or 0x26, adjusts slope posture past frame 100, and routes to the matching step of action 4 by health and enemy-set ... |
+| `Zombie_SwitchIdleByIncline` | Counts down t->timer1 before entering action 1, step 1, switching between flat (8), uphill (0xC), and downhill (0xE) idle motions as t->unkD45 changes |
+
 ### [effect_f2.c](effect_f2.c)
 
 **File 2 only.**

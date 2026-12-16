@@ -132,6 +132,7 @@ s32 func_006567C0(Thing *t, s32 a);
 void func_00658520(Thing *t);
 void func_00658760(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_00659BF0(Thing *t);
+/* match: declared s32 so G-Mutant checks v0 without an 8-bit sign-extension. */
 s32 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void *p, s32 a, s32 b, f32 c);
 void initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(u8 *tbl, Knock *slots);
 s16 mark_actor_contact_flag(Thing *t);
@@ -140,6 +141,7 @@ s8 Nav_NeighbourToward(f32 *route, f32 *pos, s8 from, s32 limit, s8 group, s16 a
 s32 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(
     Thing *t, SeePos *goal, s32 step, u16 a, s8 b);
 void Player_CountHit(DrawObjFull *o);
+/* match: declared u32 so G-Mutant comparisons use sltu without a 16-bit mask. */
 u32 return_cached_target_bearing_relative_to_source_yaw_minus4000_candidate();
 u32 return_geometric_target_bearing_relative();
 s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 a);

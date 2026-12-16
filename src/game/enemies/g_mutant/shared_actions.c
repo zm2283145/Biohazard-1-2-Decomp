@@ -3,13 +3,6 @@
 
 #include "g_mutant.h"
 
-#ifdef VERSION_F2
-#define WALK_WAIT_TABLE D_249D38
-#define G_MUTANT_TURN_STEP func_00613E30
-#else
-#define WALK_WAIT_TABLE D_0023AD00
-#define G_MUTANT_TURN_STEP periodically_recompute_target_heading_and_return_limited_turn_step_candidate
-#endif
 
 /* Walks along its route nodes, advancing to the next node within 40 units and turning toward
    its current waypoint until the pattern timer expires. */
@@ -25,7 +18,11 @@ void GMutant_WalkAlongRoute(Thing *t) {
             func_00658520(t);
             return;
         }
-        t->unkE = WALK_WAIT_TABLE[random_number(1) & 3];
+#ifdef VERSION_F2
+        t->unkE = D_249D38[random_number(1) & 3];
+#else
+        t->unkE = D_0023AD00[random_number(1) & 3];
+#endif
         t->unkE /= D_0023BF7C;
         t->unkC36 = 0xE;
     case 0:
@@ -70,13 +67,21 @@ void GMutant_WalkAlongRoute(Thing *t) {
                 t->unkC36 = 0x44;
             }
         }
+#ifdef VERSION_F2
         if (g->narrowTurn != 0) {
-            t->rot[1] = t->rot[1] + G_MUTANT_TURN_STEP(
+            t->rot[1] = t->rot[1] + func_00613E30(t, (SeePos *)t->unkC44, t->unkBDA, 0xE38, 0);
+        } else {
+            t->rot[1] = t->rot[1] + func_00613E30(t, (SeePos *)t->unkC44, t->unkBDA, 0x6AA4, g->turnSide);
+        }
+#else
+        if (g->narrowTurn != 0) {
+            t->rot[1] = t->rot[1] + periodically_recompute_target_heading_and_return_limited_turn_step_candidate(
                 t, (SeePos *)t->unkC44, t->unkBDA, 0xE38, 0);
         } else {
-            t->rot[1] = t->rot[1] + G_MUTANT_TURN_STEP(
+            t->rot[1] = t->rot[1] + periodically_recompute_target_heading_and_return_limited_turn_step_candidate(
                 t, (SeePos *)t->unkC44, t->unkBDA, 0x6AA4, g->turnSide);
         }
+#endif
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, D_0023BF20);
         break;
     }

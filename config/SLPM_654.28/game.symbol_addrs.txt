@@ -2824,7 +2824,8 @@ enter_variant_e_saved_state_interpolation_without_initializer_candidate = 0x005B
 // src: COMMUNITY unverified community label (probable)
 tick_variant_f_actor_dispatch_and_root_motion_candidate = 0x005B4C60; // type:func
 // src: COMMUNITY unverified community label (probable)
-initialize_variant_f_motion_scale_visibility_and_state_candidate = 0x005B4DD0; // type:func
+// src: BEHAVIOUR type 55 init callback: builds matrix, spheres, scale, and starting action 1 or hidden action 5
+TentacleTip_Init = 0x005B4DD0; // type:func
 // src: COMMUNITY unverified community label (probable)
 dispatch_variant_f_primary_one = 0x005B5010; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -2852,7 +2853,10 @@ variant_f_motion_b_terminal_effect = 0x005B64E0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 variant_f_counted_opacity_vertical_scale_fade_candidate = 0x005B6820; // type:func
 // src: COMMUNITY unverified community label (probable)
-variant_f_positive_x_terminal_fall_and_effect_candidate = 0x005B69A0; // type:func
+// src: BEHAVIOUR type 55 death fall: launches along +x in motion 0xC, spawns splash effects in 0xD, enters action 4 step 3
+TentacleTip_FallDead = 0x005B69A0; // type:func
+// src: BEHAVIOUR type 55 respawn action: climbs out in motion 0xE, drops in 0xF, lands in 0x10, enters idle
+TentacleTip_ClimbOutAndDrop = 0x005B6D10; // type:func
 // src: COMMUNITY unverified community label (probable)
 dispatch_variant_f_persistent_hidden = 0x005B6BA0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -2860,7 +2864,10 @@ variant_f_hide_until_room_class_gate = 0x005B6C20; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 variant_f_hide = 0x005B6F60; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-variant_f_motion6_exact_frame50_descent_then_idle_reentry_candidate = 0x005B7050; // type:func
+// src: BEHAVIOUR type 55 ceiling entry: plays motion 6 to frame 50, drops to floorY, enters action 1 step 0
+TentacleTip_DropFromCeiling = 0x005B7050; // type:func
+// src: BEHAVIOUR type 55 room drop: restores maxHp, drops in motion 0xF, lands in 0x10, enters random idle
+TentacleTip_DropAndEnterRoom = 0x005B7730; // type:func
 // src: COMMUNITY unverified community label (probable)
 variant_f_visible_idle_wait_for_resource_then_reentry_seek_candidate = 0x005B7240; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -2882,7 +2889,8 @@ initialize_variant_f_turn_or_effect_nibble_phase_byte_candidate = 0x005B7DB0; //
 // src: COMMUNITY unverified community label (probable)
 apply_variant_f_damage_and_choose_terminal_state_candidate = 0x005B8050; // type:func
 // src: COMMUNITY unverified community label (probable)
-apply_variant_f_action_scaled_rotation_root_translation_candidate = 0x005B81D0; // type:func
+// src: BEHAVIOUR type 55 root-motion helper: scales rotation matrix by action and adds rootMove * moveScale to pos
+TentacleTip_ApplyRootMotion = 0x005B81D0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390 = 0x005B8390; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -4304,9 +4312,15 @@ mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_
 play_reaction_motion20_until_completion_then_select_health_dependent_recovery = 0x00626D70; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
-run_normal_directed_reaction_launch_then_convert_to_vertical_landing_motion23 = 0x00626E70; // type:func
+// src: BEHAVIOUR type 36 wall-hit launch: flies along surfaceNormal in motion 0x22, transitions to 0x23 fall onto floorY
+Scissortail_LaunchOffWall = 0x00626E70; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-run_contact_source_knockback_with_nine_horizontal_steps_then_vertical_landing = 0x006270E0; // type:func
+// src: BEHAVIOUR type 36 knockback: steps away from partner for 9 frames in motion 0x24, then falls to floorY
+Scissortail_KnockbackAndFall = 0x006270E0; // type:func
+// src: BEHAVIOUR type 36 knockback: offsets by D_006DE710, arcs 150 units away in motion 0x24 onto floorY
+Scissortail_StepBackAndFall = 0x006272C0; // type:func
+// src: BEHAVIOUR type 36 room entry: leaps forward in motion 0x14 at full hp, lands on floorY in motion 0x15
+Scissortail_LeapInAndLand = 0x00628560; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_recovery_table712580_and_run_internal_motion25_hold_or_completion_path = 0x006274E0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -4333,7 +4347,8 @@ choose_postreaction_state_from_health_and_secondary_or_stochastic_recovery_polic
 // src: COMMUNITY unverified community label (high)
 hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate = 0x0062B090; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-attach_primary5_state0_actor_to_forward_surface_and_cache_hit_pose = 0x0062B180; // type:func
+// src: BEHAVIOUR type 36 action 5 step 0 probe: traces forward for a 0x100001 wall and aligns pose to its normal
+Scissortail_ClingToWall = 0x0062B180; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 probe_oriented_lateral_segment_and_admit_turn_on_height_or_missing_contact_candidate = 0x0062B4F0; // type:func
@@ -5162,7 +5177,8 @@ dispatch_target_heading_detour = 0x00667350; // type:func guess
 // src: COMMUNITY unverified community label (high)
 align_to_stored_heading = 0x00667530; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_detoured_target_approach_until_close_timeout_or_direction_change = 0x00667630; // type:func
+// src: BEHAVIOUR zombie detour walk: advances animation toward goalPos until close, timed out, or on a slope
+Zombie_ApproachDetourGoal = 0x00667630; // type:func
 // src: COMMUNITY unverified community label (high)
 enter_three_cycle_motion_five = 0x006677F0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -5352,7 +5368,8 @@ finish_half_turn_reaction = 0x0066C540; // type:func guess
 // src: COMMUNITY unverified community label (high)
 step_roster_approach = 0x0066C790; // type:func guess
 // src: COMMUNITY unverified community label (high)
-maintain_roster_relative_pose_with_periodic_random_sound_and_related_target_transition = 0x0066C8F0; // type:func
+// src: BEHAVIOUR zombie enemy-set hold: keeps D_006E5548 offset from set pos with periodic groans until grabAnswer 1
+Zombie_HoldSetOffset = 0x0066C8F0; // type:func
 // src: COMMUNITY unverified community label (high)
 dispatch_roster_paired_bank = 0x0066CA80; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -5400,7 +5417,8 @@ start_recovery_motion_29 = 0x0066DA20; // type:func guess
 // src: COMMUNITY unverified community label (high)
 play_directional_reaction = 0x0066DB40; // type:func guess
 // src: COMMUNITY unverified community label (high)
-play_pose_mode_recovery_25_or_26_then_branch_on_health_roster_and_incline = 0x0066DCD0; // type:func
+// src: BEHAVIOUR zombie stand-up recovery: plays motion 0x25 or 0x26 by unkBA3 and routes to action 4
+Zombie_StandUp = 0x0066DCD0; // type:func
 // src: COMMUNITY unverified community label (high)
 force_control_override_play_motion_1b = 0x0066DE60; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -5517,7 +5535,8 @@ advance_actor_animation = 0x006758B0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 dispatch_two_phase_actor_interaction = 0x006759B0; // type:func guess
 // src: COMMUNITY unverified community label (high)
-advance_actor_interaction_wait_with_incline_dependent_motion_switches_candidate = 0x00675B60; // type:func
+// src: BEHAVIOUR zombie timed idle: switches between motions 8, 0xC, and 0xE by unkD45 slope until timer1 expires
+Zombie_SwitchIdleByIncline = 0x00675B60; // type:func
 // src: COMMUNITY unverified community label (high)
 dispatch_actor_eight_phase_interaction = 0x00675D00; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -5817,7 +5836,8 @@ Enemy_AllocModelNode = 0x006881C0; // type:func
 // src: COMMUNITY unverified community label (high)
 load_descriptor_selected_actor_texture_model_and_sound_resources_candidate = 0x00688390; // type:func
 // src: COMMUNITY unverified community label (high)
-tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate = 0x00688480; // type:func
+// src: BEHAVIOUR t->update callback assigned by Enemy_AllocModelNode; steps cutscene-owned actor motion and pose
+CutsceneActor_Update = 0x00688480; // type:func
 // src: COMMUNITY unverified community label (high)
 load_scenario_emd_records_and_expand_selected_spawn_group_candidate = 0x00688640; // type:func
 // src: COMMUNITY unverified community label (high)

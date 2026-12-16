@@ -103,7 +103,11 @@ void RegisLicker_AimTongueSlash(Thing *t) {
     if (ang[0] < 0x4000 && ang[0] > 0x2000) {
         f32 w = 1.0f - (f32)(0x4000 - ang[0]) / 8192.0f;
 
-        REGIS_SET_MOTION(t, 4, 0.0f, 0.0f);
+#ifdef VERSION_F2
+        func_0057CC60(t, 4, 0.0f, 0.0f);
+#else
+        configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, 4, 0.0f, 0.0f);
+#endif
         for (i = 0; i < (u8)t->unk524; i++) {
             RegisTrack *tr = (RegisTrack *)&t->motionTracks[i];
 
@@ -119,9 +123,17 @@ void RegisLicker_AimTongueSlash(Thing *t) {
         t->act[2] = 2;
     } else {
         if (ang[0] <= 0x2000) {
-            REGIS_SET_MOTION(t, 3, 0.0f, 0.0f);
+#ifdef VERSION_F2
+            func_0057CC60(t, 3, 0.0f, 0.0f);
+#else
+            configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, 3, 0.0f, 0.0f);
+#endif
         } else {
-            REGIS_SET_MOTION(t, 4, 0.0f, 0.0f);
+#ifdef VERSION_F2
+            func_0057CC60(t, 4, 0.0f, 0.0f);
+#else
+            configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, 4, 0.0f, 0.0f);
+#endif
         }
         t->unkC40 = 1.0f;
     }

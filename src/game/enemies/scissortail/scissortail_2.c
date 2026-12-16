@@ -43,7 +43,7 @@ void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 a,
 void func_006050D0(Thing *t);
 
 s32 admit_room_owned_actor_record_flag_then_select_related_target_by_score(Thing *t);
-s32 attach_primary5_state0_actor_to_forward_surface_and_cache_hit_pose(Thing *t);
+s32 Scissortail_ClingToWall(Thing *t);
 void func_006290E0(Thing *t, s32 act, s32 step);
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s32 mode);
 void *memset(void *p, s32 c, u32 n);
@@ -217,7 +217,7 @@ void func_00627B10(Thing *t) {
         break;
     case 1:
         if (admit_room_owned_actor_record_flag_then_select_related_target_by_score(t) &&
-            (s8)attach_primary5_state0_actor_to_forward_surface_and_cache_hit_pose(t)) {
+            (s8)Scissortail_ClingToWall(t)) {
             t->act[2]++;
             func_006050D0(t);
             t->unkC36 = 7;

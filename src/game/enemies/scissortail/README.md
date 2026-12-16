@@ -18,6 +18,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_TurnAway` | Plays motion 6, then turns away from its target in motion 0x10 or 0x11 until its timer ends or it faces within 0x1000 of the opposite direction, before ... |
 | `Scissortail_GoToProbePoint` | Walks in motion 8 toward the probe point in D_006DE6C0 selected by its step and probeIndex, then picks its target response once within 100 units |
 | `Scissortail_DropInOnTarget` | Waits hidden until this machine owns the room and selects a target, then drops to the floor in motion 0x2C, plays landing motion 0x15, and chooses its next ... |
+| `Scissortail_LeapInAndLand` | Enters at full health in motion 0x14 while advancing forward, snaps to floorY for landing motion 0x15, clears its set's respawn byte, and picks a target ... |
+| `Scissortail_ClingToWall` | In action 5, step 0, probes forward for a climbable wall (flag 0x100001), aligns the scissortail's pose and quaternion to that surface, caches the hit point ... |
+
+### [reactions.c](reactions.c)
+
+| Function | What it does |
+|---|---|
+| `Scissortail_LaunchOffWall` | Launches off its wall normal in motion 0x22, tilts downward into motion 0x23, and falls vertically onto floorY before entering action 4 |
+| `Scissortail_KnockbackAndFall` | Knocked away from t->partner in motion 0x24: steps horizontally at 10 units per frame for 9 frames, then drops straight to floorY and enters action 4 |
+| `Scissortail_StepBackAndFall` | Offsets the scissortail from t->partner along D_006DE710, travels 150 units away over its fall duration in motion 0x24, and enters action 4 on landing |
 
 ### [scissortail.c](scissortail.c)
 

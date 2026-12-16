@@ -406,7 +406,8 @@ void func_0059DA00(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_secondary_actor_motion_with_blend_policy_or_tick_existing_motion_candidate(t, (FIELD(t, u8, 0xB1F) & 1) + 0x17, 0.0f);
+        switch_secondary_actor_motion_with_blend_policy_or_tick_existing_motion_candidate(
+            t, (FIELD(t, u8, 0xB1F) & 1) + 0x17, 0.0f);
         activate_actor_animation_track_banks((DrawObjFull *)t);
         break;
     case 1:

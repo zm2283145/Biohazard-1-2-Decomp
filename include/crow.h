@@ -29,8 +29,9 @@ f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 s8 flGetHierarchySI(f32 *pos, s8 prev);
-f32 func_003400C0(s16 angle);
-f32 func_00340100(s16 angle);
+/* match: empty parameter list preserves C89 s16 sign-extension while agreeing with geom.c. */
+f32 func_003400C0();
+f32 func_00340100();
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 void func_005B4600(Thing *t, s32 motion, f32 start);
 void Nav_GetNodePos(f32 *out, s32 node);

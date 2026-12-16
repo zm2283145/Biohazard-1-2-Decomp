@@ -1354,7 +1354,7 @@ address,size,name,source
 0x5e8890,144,initialize_variant_f_turn_or_effect_nibble_phase_byte_candidate,src/game/enemies/tentacle_tip/tentacle_tip.c
 0x5e8920,548,func_005B7E40,src/game/enemies/tentacle_tip/tentacle_tip.c
 0x5e8b50,380,apply_variant_f_damage_and_choose_terminal_state_candidate,src/game/enemies/tentacle_tip/tentacle_tip_f1.c
-0x5e8cd0,448,,
+0x5e8cd0,448,TentacleTip_ApplyRootMotion,src/game/enemies/tentacle_tip/init_f1.c
 0x5e8e90,88,select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390,src/game/enemies/tentacle_tip/tentacle_tip_3.c
 0x5e8ef0,96,reset_variant_f_base_motion_with_action4_special_case_candidate,src/game/enemies/tentacle_tip/tentacle_tip_3.c
 0x5e8f50,76,refresh_variant_f_contact_and_priority_target_returning_boolean_candidate,src/game/enemies/tentacle_tip/tentacle_tip_3.c
@@ -2465,7 +2465,8 @@ address,size,name,source
 0x659000,232,tick_motion_26,src/game/enemies/scissortail/scissortail.c
 0x6590f0,332,tick_motion_27,src/game/enemies/scissortail/scissortail.c
 0x659240,308,fade_actor_out_with_sound,src/game/enemies/scissortail/scissortail_f1.c
-0x659380,544,,
+0x659380,96,,
+0x6593e0,440,func_00627B10,src/game/enemies/scissortail/scissortail_2.c
 0x6595a0,256,tick_motion_2a,src/game/enemies/scissortail/scissortail.c
 0x6596a0,348,tick_motion_2b,src/game/enemies/scissortail/scissortail.c
 0x659800,300,tick_motion_2d,src/game/enemies/scissortail/scissortail.c
@@ -2485,7 +2486,7 @@ address,size,name,source
 0x65ac40,648,func_00629340,src/game/enemies/scissortail/scissortail_2.c
 0x65aed0,896,,
 0x65b250,516,accumulate_aligned_root_translation,src/game/enemies/scissortail/scissortail_8.c
-0x65b460,256,,
+0x65b460,244,func_00629B30,src/game/enemies/scissortail/scissortail_4.c
 0x65b560,848,,
 0x65b8b0,2384,,
 0x65c200,768,,
@@ -3189,7 +3190,7 @@ address,size,name,source
 0x699390,116,tick_motion_61_recheck,src/game/enemies/zombie/zombie.c
 0x699410,480,,
 0x6995f0,248,align_to_stored_heading,src/game/enemies/zombie/zombie_f1.c
-0x6996f0,448,,
+0x6996f0,448,Zombie_ApproachDetourGoal,src/game/enemies/zombie/actions_f1.c
 0x6998b0,80,,
 0x699900,200,decelerate_motion_and_admit_action,src/game/enemies/zombie/zombie_11_f1.c
 0x6999d0,80,,
@@ -3340,7 +3341,7 @@ address,size,name,source
 0x69fa90,172,initialize_directional_reaction_21_or_22,src/game/enemies/zombie/zombie_2.c
 0x69fb40,288,start_recovery_motion_29,src/game/enemies/zombie/zombie_12_f1.c
 0x69fc60,392,play_directional_reaction,src/game/enemies/zombie/zombie_12_f1.c
-0x69fdf0,400,,
+0x69fdf0,400,Zombie_StandUp,src/game/enemies/zombie/actions_f1.c
 0x69ff80,144,force_control_override_play_motion_1b,src/game/enemies/zombie/zombie_11_f1.c
 0x6a0010,212,force_recovery_flags_play_motion_25,src/game/enemies/zombie/zombie_2.c
 0x6a00f0,152,play_motion_33_for_ten_service_updates,src/game/enemies/zombie/zombie_5.c
@@ -3437,7 +3438,7 @@ address,size,name,source
 0x6a7ae0,244,advance_actor_animation,src/game/enemies/zombie/zombie_11_f1.c
 0x6a7be0,64,,
 0x6a7c20,356,func_006759F0,src/game/enemies/zombie/zombie_17_f1.c
-0x6a7d90,416,,
+0x6a7d90,412,Zombie_SwitchIdleByIncline,src/game/enemies/zombie/actions_f1.c
 0x6a7f30,1232,,
 0x6a8400,32,,
 0x6a8420,392,func_006761F0,src/game/enemies/zombie/zombie_17_f1.c
@@ -3673,7 +3674,7 @@ address,size,name,source
 0x6ba4c0,248,Enemy_SaveRoomToSets,src/game/enemies/placement/placement_6.c
 0x6ba5c0,460,Enemy_AllocModelNode,src/game/enemies/placement/actor_alloc_f1.c
 0x6ba790,240,,
-0x6ba880,440,tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate,src/game/enemies/placement/cutscene_actor.c
+0x6ba880,440,CutsceneActor_Update,src/game/enemies/placement/cutscene_actor.c
 0x6baa40,1488,,
 0x6bb010,36,test_current_session_mode_equals_one_candidate,src/game/enemies/placement/placement.c
 0x6bb040,2480,,

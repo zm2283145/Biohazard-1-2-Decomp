@@ -32,7 +32,7 @@ f32 Thing_MeasurePlayerDistance(Thing *t, s8 p);
 f32 Thing_MeasureNpcDistance(Thing *t, s8 n);
 s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
 /* match: declared s32 here so Thing_PickTarget passes range without sign-extending to 16 bits. */
-void Enemy_PickBestPlayer(Thing *t, s32 range);
+void Enemy_PickBestPlayer();
 void func_00604520(Thing *t, s32 range);
 s16 read_relative_target_bearing_or_actor_override_candidate(Thing *t, s8 p);
 s16 read_secondary_relative_bearing_or_actor_override_candidate(Thing *t, s8 n);

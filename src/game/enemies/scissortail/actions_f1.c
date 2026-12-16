@@ -105,7 +105,8 @@ void Scissortail_GoToProbePoint(Thing *t) {
         break;
     case 1:
         idx = ((t->act[1] - 0x11) + (scis->probeIndex << 1)) & 3;
-        t->rot[1] += S16_ClampAbs(heading_to_target_aligned(t, &D_006DE6C0[idx].x) - t->rot[1], t->turnSpeed);
+        t->rot[1] += S16_ClampAbs(
+                heading_to_target_aligned((HeadingView *)t, &D_006DE6C0[idx].x) - t->rot[1], t->turnSpeed);
         dx = D_006DE6C0[idx].x - t->pos[0];
         dz = D_006DE6C0[idx].z - t->pos[2];
         if (func_00341860(dx * dx + dz * dz) < 100.0f) {
@@ -167,4 +168,92 @@ void Scissortail_DropInOnTarget(Thing *t) {
         }
         break;
     }
+}
+
+#pragma opt_propagation off /* match: loads 21.875f into $f1 before the u32-to-f32 conversion. */
+/* Enters at full health in motion 0x14 while advancing forward, snaps to floorY for landing motion 0x15, clears its
+   set's respawn byte, and picks a target response. */
+void Scissortail_LeapInAndLand(Thing *t) {
+    ScissortailWork *scis = (ScissortailWork *)t;
+
+    t->noFloor = 1;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x14);
+        {
+            Vec3 step = {0.0f, 0.0f, 0.0f};
+            f32 k = 21.875f;
+
+            step.z = k * (u32)D_0023BF7C;
+            flvecRotY(&step.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+            *(Vec3 *)t->forward = step;
+        }
+        t->unkC40 = 1.0f;
+        t->hp = t->maxHp;
+        func_006050D0(t);
+        break;
+    case 1:
+        t->pos[0] += t->forward[0];
+        t->pos[2] += t->forward[2];
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->act[2]++;
+        }
+        break;
+    case 2:
+        t->act[2]++;
+        t->pos[1] = scis->floorY;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x15);
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            select_actor_target_response_then_adjust_approach_turn_and_restore_phase(t);
+            t->unkC2B = 0;
+            D_0071A030[t->set].unk2A = 0;
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
+        }
+        break;
+    }
+}
+#pragma opt_propagation reset
+
+/* In action 5, step 0, probes forward for a climbable wall (flag 0x100001), aligns the scissortail's pose and
+   quaternion to that surface, caches the hit point and normal, and returns 1. */
+s32 Scissortail_ClingToWall(Thing *t) {
+    ScissortailWork *scis = (ScissortailWork *)t;
+    s32 kind;
+    Vec3 hit;
+    Vec3 normal;
+    Vec3 end;
+    Vec3 dir;
+    Vec3 base = D_006DE7A0;
+    s32 ok = 0;
+    Vec3 zero = {0.0f, 0.0f, 0.0f};
+    f32 reach;
+
+    if (t->act[0] != 5 || t->act[1] != 0) {
+        return 0;
+    }
+    reach = 101.0f * t->scale[2];
+    func_003405D0(&dir.x, &base.x, t->scale[2]);
+    flvecRotY(&dir.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+    func_003404F0(&end.x, &dir.x, t->pos);
+    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+            t->pos, &end.x, &hit.x, &normal.x, -1, 0, &kind) != 0) {
+        if ((kind & 1) && (kind & 0x100000)) {
+            t->rot[1] = func_00346C50(&normal.x, &zero.x);
+            t->rot[1] += -0x8000;
+            t->pos[0] = hit.x + normal.x * reach;
+            t->pos[1] = hit.y + normal.y * reach;
+            t->pos[2] = hit.z + normal.z * reach;
+            t->unkBA3 = 2;
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(scis->alignment, &normal.x, 2);
+            func_00629B30(t);
+            *(Vec3 *)scis->surfacePoint = hit;
+            *(Vec3 *)scis->surfaceNormal = normal;
+            ok = 1;
+        }
+    }
+    return ok;
 }

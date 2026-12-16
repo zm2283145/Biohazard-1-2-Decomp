@@ -195,7 +195,7 @@ s32 GiantBee_TakeHit(Thing *t) {
         } else {
             sub = 0;
         }
-        refresh_actor_control_and_store_explicit_substate_candidate((DrawObjFull *)t, sub);
+        refresh_actor_control_and_store_explicit_substate_candidate((Thing *)t, sub);
         D_0071A030[t->set].dead = 1;
     }
     return 1;

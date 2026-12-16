@@ -8460,9 +8460,9 @@ game,dispatch_step_62C6B0,0x62c6b0,124,version,src/game/player/player_36_f2.c,Fa
 game,play_category_motion_then_follow_up,0x62c730,128,version,src/game/player/player_36_f2.c,False,False,True
 game,play_reaction_motion20_until_completion_then_select_health_dependent_recovery,0x62c7b0,124,version,src/game/player/player_32_f2.c,True,False,True
 game,play_reaction_then_enter_action_4,0x62c830,128,version,src/game/player/player_36_f2.c,True,False,True
-game,run_normal_directed_reaction_launch_then_convert_to_vertical_landing_motion23,0x62c8b0,612,original,,False,False,True
-game,run_contact_source_knockback_with_nine_horizontal_steps_then_vertical_landing,0x62cb20,468,original,,False,False,True
-game,func_006272C0,0x62cd00,540,original,,False,False,True
+game,Scissortail_LaunchOffWall,0x62c8b0,612,shared,src/game/enemies/scissortail/reactions.c,False,False,True
+game,Scissortail_KnockbackAndFall,0x62cb20,468,shared,src/game/enemies/scissortail/reactions.c,False,False,True
+game,Scissortail_StepBackAndFall,0x62cd00,540,shared,src/game/enemies/scissortail/reactions.c,False,False,True
 game,dispatch_step_62CF20,0x62cf20,88,version,src/game/player/player_36_f2.c,False,False,True
 game,run_reaction_motion_steps,0x62cf80,288,version,src/game/player/player_36_f2.c,False,False,True
 game,func_0062D0A0,0x62d0a0,212,version,src/game/player/player_28_f2.c,False,False,True
@@ -9765,7 +9765,7 @@ game,func_00695990,0x695990,180,version,src/game/enemies/placement/placement_8_f
 game,Enemy_SaveRoomToSets,0x695a50,248,shared,src/game/enemies/placement/placement_6.c,False,False,True
 game,Enemy_AllocModelNode,0x695b50,424,original,,False,False,True
 game,load_descriptor_selected_actor_texture_model_and_sound_resources_candidate,0x695d00,228,shared,src/game/enemies/placement/placement.c,False,False,True
-game,tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate,0x695df0,440,shared,src/game/enemies/placement/cutscene_actor.c,False,False,True
+game,CutsceneActor_Update,0x695df0,440,shared,src/game/enemies/placement/cutscene_actor.c,False,False,True
 game,load_scenario_emd_records_and_expand_selected_spawn_group_candidate,0x695fb0,1532,draft,src/game/enemies/placement/placement_3.c,False,True,True
 game,test_current_session_mode_equals_one_candidate,0x6965b0,36,shared,src/game/enemies/placement/placement.c,False,False,True
 game,func_006965E0,0x6965e0,36,version,src/game/enemies/placement/placement_f2.c,False,False,True

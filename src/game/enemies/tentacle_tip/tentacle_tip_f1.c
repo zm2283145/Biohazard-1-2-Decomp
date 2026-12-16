@@ -53,7 +53,7 @@ s32 apply_variant_f_damage_and_choose_terminal_state_candidate(Thing *t);
 void func_005B7E40(Thing *t);
 void TentacleTip_CheckPoolFloor(Thing *t);
 void hide_variant_f_actor_on_scenario1c_room21_phase6_candidate(Thing *t);
-void apply_variant_f_action_scaled_rotation_root_translation_candidate(Thing *t);
+void TentacleTip_ApplyRootMotion(Thing *t);
 s32 is_session_submode_1_or_2(void);
 void *memset(void *p, s32 c, u32 n);
 s32 Char_IsOutOfGame(DrawObjFull *p, s32 a);
@@ -168,7 +168,7 @@ void tick_variant_f_actor_dispatch_and_root_motion_candidate(Thing *t) {
     hide_variant_f_actor_on_scenario1c_room21_phase6_candidate(t);
     D_006D80E0[t->act[0]](t);
     if (t->unkC82 == 0) {
-        apply_variant_f_action_scaled_rotation_root_translation_candidate(t);
+        TentacleTip_ApplyRootMotion(t);
     } else {
         memset(t->pad0C0, 0, 0xC);
     }

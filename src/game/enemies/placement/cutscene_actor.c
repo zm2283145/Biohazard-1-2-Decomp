@@ -5,20 +5,20 @@
 
 /* Runs an actor owned by a cutscene: shows it on step 1, switches to action 0x23 when flagged, steps its scripted
    translation and yaw over moveFrames, and advances its motion matrix. */
-void tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate(CutsceneActor *a) {
+void CutsceneActor_Update(CutsceneActor *a) {
     f32 mat[16];
     f32 moved[3];
     f32 step[3];
 
-    if (
 #ifdef VERSION_F2
-        *(s8 *)0x4912C8 == 0
-#else
-        (s8)D_0048BF60.unk28 == 0
-#endif
-    ) {
+    if (*(s8 *)0x4912C8 == 0) {
         return;
     }
+#else
+    if ((s8)D_0048BF60.unk28 == 0) {
+        return;
+    }
+#endif
     switch (a->act[0]) {
     case 0:
         break;

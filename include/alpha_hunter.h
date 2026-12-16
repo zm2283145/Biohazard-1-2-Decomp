@@ -81,7 +81,7 @@ extern EnemySet D_0071A030[];
 void activate_actor_animation_track_banks(DrawObjFull *t);
 void choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(Thing *t);
 void choose_actor_60f710_next_target_action_or_secondary_three_candidate(Thing *t);
-s32 conditionally_encode_actor_action_and_flush_changed_record_candidate();
+void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void func_005E3A90();
 void func_005E3AF0(Thing *t, s32 aim);
 void request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(Thing *t, s32 motion);

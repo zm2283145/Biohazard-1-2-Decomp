@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,753 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,750 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -722,7 +722,7 @@ The partners the computer plays offline: choosing a goal, walking, fighting, usi
 | `classify_single_node_reverse_edge_action` | `single` 007D9630 | 101 | [draft](../../src/game/partner_ai/going_to_other_rooms.c#L306) | What the way into place of room is: 4, 5, 8, 9 or 11 from the ways of the places it leads to, else by its switch; -1 when nothing |
 | `classify_item_capacity_or_combine` | `single` 007E3DD0 | 130 | [draft](../../src/game/partner_ai/picking_up_items.c#L39) | Its name says: classify item capacity or combine |
 | `find_nearest_kind7_zone` | `single` 007E37F0 | 138 | [draft](../../src/game/partner_ai/fighting_plans_f2.c#L57) | Its name says: find nearest kind7 zone |
-| `find_compatible_partner_id` | `single` 007E7F40 | 146 | [the other game's C](../../src/game/partner_ai/weapons.c#L248) | File 2: 23 instructions differ (saved registers), so File 2 still links its assembly |
+| `find_compatible_partner_id` | `single` 007E7F40 | 146 | [the other game's C](../../src/game/partner_ai/weapons.c#L653) | File 2: 23 instructions differ (saved registers), so File 2 still links its assembly |
 | `collect_matching_region_objects` | `single` 007D9CF0 | 147 | [draft](../../src/game/partner_ai/places_and_zones.c#L513) | The zones (on, and not unk3D) at pos (kind 0x85: at the partner; 0x80/0x81 within r) whose top is near pos's height, into out by priority (unk32); how many |
 | `estimate_actor_travel_units` | `single` 007DA3E0 | 155 | [draft](../../src/game/partner_ai/places_and_zones.c#L380) | How many frames motion takes the partner from `from` to `to`, by its speed for the motion's row (rows 0-6 also by unkB9B); half as many while D\_0030659C. |
 | `queue_single_actor_reaction_from_policy` | `single` 007EA6F0 | 167 | [the other game's C](../../src/game/partner_ai/talking.c#L27) | Queues a remark (what, 0-12) for the partner, by chance: 0x109A frames on, it says 0x1099 |
@@ -732,7 +732,7 @@ The partners the computer plays offline: choosing a goal, walking, fighting, usi
 | `service_inventory_event_mask` | `single` 007EB0C0 | 283 | [the other game's C](../../src/game/partner_ai/picking_up_items.c#L774) | The partner's requests (0x1096: 1 pick up an item, 2 ..., 4, 8 items), each taken once: 1 when one starts its thinking step (7, 8, 9); none while test\_single\_actor\_busy\_state |
 | `pick_partner_item_for_request` | `single` 007E8BA0 | 293 | [draft](../../src/game/partner_ai/helping_the_player_f2.c#L124) | For a lead's request item (0x136, 0x137, 0x13A, 0x13C), picks the partner's item among its 0xF-0x12 (the one asked for first, an empty one at once) into \*out; 1 when the item picked isn't needed |
 | `combine_char_specific_items` | `single` 007E55A0 | 304 | [draft](../../src/game/partner_ai/using_items.c#L202) | The partner combines items its character knows how to: character 3's 0x195 (with D\_0083A248's, some only hurt or ...), character 4's 0x19A and pairs Item\_GetCombineKind rates, character 7's 0x12C ... |
-| `reevaluate_goal_from_weights` | `single` 007EAA30 | 418 | [the other game's C](../../src/game/partner_ai/choosing_a_goal.c#L72) | The partner picks what to think about (set\_single\_actor\_goal\_and\_clear\_nested\_state\_candidate's step) when it may: the urgent cases first, then its strongest wish (unk10C8) |
+| `reevaluate_goal_from_weights` | `single` 007EAA30 | 418 | [the other game's C](../../src/game/partner_ai/choosing_a_goal.c#L177) | The partner picks what to think about (set\_single\_actor\_goal\_and\_clear\_nested\_state\_candidate's step) when it may: the urgent cases first, then its strongest wish (unk10C8) |
 | `func_007E74C0` | `single` 007E74C0 | 419 | [helping_the_player_f2.c](../../src/game/partner_ai/helping_the_player_f2.c) | Called by service\_inventory\_event\_mask. Calls flatten\_single\_actor\_carried\_item\_ids, combine\_inventory\_pair, pick\_partner\_item\_for\_request |
 
 ## Game: player
@@ -909,7 +909,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_00569770` | `game` 00569770 | 117 | [struggle_f2.c](../../src/game/player/struggle/struggle_f2.c) | Calls Coll\_GetFloorHeight, select\_all\_track\_motion\_from\_actor\_bank51c\_adapter\_candidate\_0055E740, activate\_actor\_animation\_track\_banks |
 | `func_005D5590` | `game` 005D5590 | 117 | [player_f2.c](../../src/game/player/player_f2.c) | Calls Nav\_NextPoint, tick\_actor\_animation\_tracks\_candidate, S16\_ClampAbs |
 | `func_005D95D0` | `game` 005D95D0 | 117 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Called by func\_005D8C20, func\_005D8CF0. Calls func\_005D9860 |
-| `run_contact_source_knockback_with_nine_horizontal_steps_then_vertical_landing` | `game` 0062CB20 | 117 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Its name says: run contact source knockback with nine horizontal steps then vertical landing |
 | `func_0063D2F0` | `game` 0063D2F0 | 117 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Calls Char\_SaveStart, func\_005C5680 |
 | `func_005563B0` | `game` 005563B0 | 118 | [player_f2.c](../../src/game/player/player_f2.c) | Called by func\_00554C20. Calls Char\_CheckZonesAndIdle, apply\_ordered\_action\_two\_control\_resource\_target\_and\_repeat\_timing\_policy |
 | `Char_GetStepTo` | `game` 00637970 | 118 | [draft](../../src/game/player/player.c#L1557) | Its name says: Char GetStepTo |
@@ -958,7 +957,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_006FABB0` | `game` 006FABB0 | 134 | [player_39_f2.c](../../src/game/player/player_39_f2.c) | Calls publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate, publish\_actor\_pending\_interaction\_code\_candidate, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate |
 | `func_0056A5D0` | `game` 0056A5D0 | 135 | [player_f2.c](../../src/game/player/player_f2.c) | Called by func\_00569B70, func\_00569C70, func\_00569EB0. Calls build\_direction\_pair\_quaternion\_from\_normalized\_sum\_candidate |
 | `Char_DoZoneAction` | `game` 00623C40 | 135 | [draft](../../src/game/player/movement/movement.c#L511) | A zone's action for the player (0xAB8 asked, 0xAB9 which): the step D\_006DD9B0 gives (while busy only some), or with b 0 and not walking, ... |
-| `func_006272C0` | `game` 0062CD00 | 135 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Calls Thing\_GetPlayerBackAngle, derive\_actor\_ballistic\_duration\_from\_global\_acceleration\_height\_and\_initial\_velocity, select\_category\_motion\_with\_previous\_state\_blend\_and\_special\_initial\_frame\_policy |
 | `f2_func_0065B2C0` | `game` 0065B2C0 | 135 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Called by f2\_func\_00656CA0. Calls Coll\_GetFloorHeight |
 | `func_00638990` | `game` 00638990 | 136 | [player_f2.c](../../src/game/player/player_f2.c) | Called by Players\_Update. Calls Char\_SetUpPush, func\_00638BB0, func\_00637BE0 |
 | `func_0065B0A0` | `game` 0065B0A0 | 136 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Called by func\_00654D70, func\_00655070, func\_006555E0. Calls Coll\_GetFloorHeight |
@@ -997,7 +995,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0060EAF0` | `game` 0060EAF0 | 152 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StepToDoorSpot |
 | `func_00654D70` | `game` 00654D70 | 152 | [player_9_f2.c](../../src/game/player/player_9_f2.c) | Calls activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate, func\_00659EA0 |
 | `compose_related_actor_pair_node0d_pose_correction_from_timer_candidate` | `game` 0060F090 | 153 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Its name says: compose related actor pair node0d pose correction from timer |
-| `run_normal_directed_reaction_launch_then_convert_to_vertical_landing_motion23` | `game` 0062C8B0 | 153 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Its name says: run normal directed reaction launch then convert to vertical landing motion23 |
 | `func_0060B070` | `game` 0060B070 | 155 | [push_and_scripted.c](../../src/game/player/push_and_scripted/push_and_scripted.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `func_0062DDA0` | `game` 0062DDA0 | 155 | [player_45_f2.c](../../src/game/player/player_45_f2.c) | Called by choose\_response\_action. Calls heading\_to\_target\_aligned |
 | `func_0055B390` | `game` 0055B390 | 157 | [player_f2.c](../../src/game/player/player_f2.c) | Calls test\_actor\_room\_owner\_authority\_when\_session\_submode\_requires\_it\_candidate, Thing\_MeasurePlayerDistance, func\_00611B60 |
@@ -1589,7 +1586,7 @@ Starting the game, the options and running each frame.
 | `flPS2DrawPreparation` | `main` 001A05C0 | 103 | [draft](../../src/engine/starting_up/frame.c#L310) | Start the next frame: clear it (a full-screen sprite in the clear colour) and set the GS state |
 | `decode_npc_set_file_to_spawns` | `main` 001DB780 | 170 | [draft](../../src/engine/starting_up/scenario.c#L324) | The room's NPC placements (r%03d.npc) |
 | `refresh_spk_spm_resource_tables` | `main` 001DB2E0 | 263 | [draft](../../src/engine/starting_up/scenario.c#L582) | The room's speech data for the scene variant lookup\_scene\_auxiliary\_resource\_index picks: per character (and a shared one, slot 4) sp%02d%02d%02d.bin and spm...bin |
-| `build_texture_file_name` | `main` 001D4140 | 573 | [the other game's C](../../src/engine/starting_up/bootinit.c#L838) | The file name for texture id (kind 0) or model (kind 1); arg is the id's argument (low 16 bits a number, high 16 bits a sub-number) |
+| `build_texture_file_name` | `main` 001D4140 | 573 | [the other game's C](../../src/engine/starting_up/bootinit.c#L1058) | The file name for texture id (kind 0) or model (kind 1); arg is the id's argument (low 16 bits a number, high 16 bits a sub-number) |
 
 ## Engine: text
 
@@ -1720,7 +1717,7 @@ The title screen, the menus before a game, the demos.
 | `func_00543040` | `demo` 00543040 | 2 | a new file | Nothing known yet |
 | `func_00549290` | `demo` 00549290 | 123 | [draft](../../src/menus/title_screen/objmot_f2.c#L981) | Steps the viewer's motion by d (100 steps become one) to the next one o has; past either end twice, the motion is cleared |
 | `func_0054E6B0` | `demo` 0054E6B0 | 205 | [own2_f2.c](../../src/menus/title_screen/own2_f2.c) | Called by func\_005442B0, func\_00564340. Calls flPS2\_Mem\_move16\_16A, convert\_color\_to\_half\_intensity, flPS2psAddQueue |
-| `func_005412A0` | `demo` 0054FB00 | 214 | [the other game's C](../../src/menus/title_screen/title.c#L618) | Sub 1: attract mode, the two demo movies in turn (each with its own sound) |
+| `func_005412A0` | `demo` 0054FB00 | 214 | [the other game's C](../../src/menus/title_screen/title.c#L637) | Sub 1: attract mode, the two demo movies in turn (each with its own sound) |
 | `func_00549650` | `demo` 00549650 | 222 | [objmot_f2.c](../../src/menus/title_screen/objmot_f2.c) | Called by func\_00547C50. Calls flSetRenderState, memset |
 | `func_00563450` | `demo` 00563450 | 273 | [title.c](../../src/menus/title_screen/title.c) | Called by func\_005638A0. Calls set\_active\_font\_draw\_order\_word78, set\_active\_font\_palette\_index\_word, set\_active\_font\_packed\_rgba |
 | `func_00552660` | `demo` 00552660 | 316 | [title.c](../../src/menus/title_screen/title.c) | Called by func\_00550C20. Calls request\_bank\_twelve\_sound\_by\_event, cancel\_profile\_fade\_clear\_fullscreen, load\_event\_list\_to\_addr |
@@ -1789,7 +1786,7 @@ Accounts, players' records and results.
 |---|---|---|---|---|
 | `func_005BCE30` | `netwk` 005B52F0 | 81 | [online_results_and_rankings_small.c](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c) | Called by roomlist\_screen\_tick. Calls CpInetGetStatus, set\_substate5\_with\_val, txn\_substate\_dispatch |
 | `CharChoice_Build` | `netwk` 005AC570 | 107 | [the other game's C](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c#L3029) | Its name says: CharChoice Build |
-| `mask_dictionary_terms` | `netwk` 005A3C50 | 117 | [draft](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c#L8687) | Its name says: mask dictionary terms |
+| `mask_dictionary_terms` | `netwk` 005A3C50 | 117 | [draft](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c#L8704) | Its name says: mask dictionary terms |
 | `func_005A31F0` | `netwk` 005A31F0 | 171 | [online_results_and_rankings_small.c](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c) | Called by func\_0054C9F0. Calls PlayerList\_MarkSeen, strcpy, strlen |
 | `func_005BD010` | `netwk` 005B54C0 | 173 | [online_results_and_rankings_small.c](../../src/online/lobby/accounts_and_records/online_results_and_rankings_small.c) | Called by roomlist\_screen\_tick. Calls ui\_sound\_play\_b, ui\_sound\_is\_idle, release\_audio\_channel\_zero\_adapter |
 | `func_005AC750` | `netwk` 005A7490 | 179 | [online_results_and_rankings_short.c](../../src/online/lobby/accounts_and_records/online_results_and_rankings_short.c) | Called by join\_room\_router. Calls cnLbc\_CheckInFloorOrder, create\_predefined\_modal\_text\_callback, timeout\_counter\_reset |
@@ -1877,7 +1874,7 @@ Setting up the network connection.
 |---|---|---|---|---|
 | `func_00591AE0` | `netwk` 00591540 | 72 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by func\_0058E630. Calls emit\_textured\_sprite\_from\_desc |
 | `offer_stored_settings` | `netwk` 005C0750 | 134 | [draft](../../src/online/lobby/network_settings/settings_list.c#L99) | Looks on the memory card for the settings used last time and, when found, applies them without asking and waits for confirm; returns 1 then |
-| `draw_sprites` | `netwk` 005C4D40 | 156 | [draft](../../src/online/lobby/network_settings/settings_drawing.c#L1207) | Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks |
+| `draw_sprites` | `netwk` 005C4D40 | 156 | [draft](../../src/online/lobby/network_settings/settings_drawing.c#L1437) | Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks |
 | `func_0058D6A0` | `netwk` 0058D6A0 | 190 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by draw\_net\_screens. Calls memset, sprintf, copy\_multibyte\_font\_pairs |
 | `func_0058A860` | `netwk` 0058AE90 | 214 | [network_screens.c](../../src/online/lobby/network_settings/network_screens.c) | Called by func\_005C99F0. Calls close\_net\_screens\_when\_ready, Net\_fade\_kill, Net\_setBGcolor |
 | `func_00596360` | `netwk` 00592EE0 | 258 | [network_text.c](../../src/online/lobby/network_settings/network_text.c) | Called by draw\_help\_page, draw\_short\_help\_page. Calls strchr, memset, ncm\_char\_length |
@@ -2072,12 +2069,12 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `sceNetcnfifDataInit` | `netwk` 005C6818 | 29 | [func_001A7420.c](../../libraries/sony/libkernl/copy_in_netwk/func_001A7420.c) | Its name says: sceNetcnfifDataInit |
-| `shift_temp` | `netwk` 0059A090 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1156) | Moves a record out of the temporary page that is being replaced into the new page's free space |
+| `shift_temp` | `netwk` 0059A090 | 68 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L1270) | Moves a record out of the temporary page that is being replaced into the new page's free space |
 | `set_synref` | `netwk` 00596E90 | 71 | [draft](../../libraries/access/ask_kana_kanji/synref.c#L21) | Collects the dictionary record's entries into the reference list, without repeats and at most 32, keeping the longest reading length in \*longest |
-| `srch_pword` | `netwk` 0059B690 | 74 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L643) | Finds the word of the prefix table that the typed kana start with, searching the entries for the first kana from the last; \*hit gets the longest part that matched |
+| `srch_pword` | `netwk` 0059B690 | 74 | [draft](../../libraries/access/ask_kana_kanji/ime_nm.c#L757) | Finds the word of the prefix table that the typed kana start with, searching the entries for the first kana from the last; \*hit gets the longest part that matched |
 | `func_005A4990` | `netwk` 0059F6C0 | 109 | [draft](../../libraries/access/ask_kana_kanji/ime_word.c#L32) | Call 0x1E adds and 0x1F deletes the word in a: a[0] the mode, a[1] the reading in Shift-JIS, a[2] the word, a[3] the part of speech, a[-1] the call number |
 | `func_0059BD30` | `netwk` 00596A60 | 124 | [draft](../../libraries/access/ask_kana_kanji/synonym.c#L54) | Fills result with the synonyms of the first len bytes of key: 1 when there are some, 0 when there are none, 2 on a read error and -3 with no dictionary |
-| `setu_end` | `netwk` 005966F0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L489) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
+| `setu_end` | `netwk` 005966F0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L635) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
 | `inflate_trees_dynamic` | `netwk` 005BBEF0 | 133 | [draft](../../libraries/open_source/zlib/inflate.c#L736) | inflate\_trees\_dynamic: the literal/length and distance trees of a dynamic block |
 | `func_0059A980` | `netwk` 005956B0 | 182 | [draft](../../libraries/access/ask_kana_kanji/kana_reset.c#L90) | Clears the engine's state, work buffers and dictionary tables before it is set up |
 | `huft_build` | `netwk` 005BB8B0 | 329 | [inflate.c](../../libraries/open_source/zlib/inflate.c) | Its name says: huft build |

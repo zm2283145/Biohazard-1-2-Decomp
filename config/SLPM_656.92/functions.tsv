@@ -2498,9 +2498,9 @@ game	0062C6B0	31	dispatch_step_62C6B0	C
 game	0062C730	32	play_category_motion_then_follow_up	C	630A40 55EB00 62E170
 game	0062C7B0	31	play_reaction_motion20_until_completion_then_select_health_dependent_recovery	C	630A40 55EB00 62E170
 game	0062C830	32	play_reaction_then_enter_action_4	C	630A40 55EB00 62E320
-game	0062C8B0	153	run_normal_directed_reaction_launch_then_convert_to_vertical_landing_motion23	left	630A40 57C820 55EB00 55EFB0 57C980 630990 62E320
-game	0062CB20	117	run_contact_source_knockback_with_nine_horizontal_steps_then_vertical_landing	left	57DF80 630990 630A40 55EFB0 62E320 55EB00
-game	0062CD00	135	func_006272C0	left	57DF80 630990 630A40 55EFB0 62E320 55EB00
+game	0062C8B0	153	Scissortail_LaunchOffWall	C	630A40 57C820 55EB00 55EFB0 57C980 630990 62E320
+game	0062CB20	117	Scissortail_KnockbackAndFall	C	57DF80 630990 630A40 55EFB0 62E320 55EB00
+game	0062CD00	135	Scissortail_StepBackAndFall	C	57DF80 630990 630A40 55EFB0 62E320 55EB00
 game	0062CF20	22	dispatch_step_62CF20	C	
 game	0062CF80	72	run_reaction_motion_steps	C	630A40 55EFB0 62E320 55EB00
 game	0062D0A0	53	func_0062D0A0	C	630A40 55EB00 62E1D0 62E320
@@ -3803,7 +3803,7 @@ game	00695990	45	func_00695990	C	596B10
 game	00695A50	62	Enemy_SaveRoomToSets	C	
 game	00695B50	106	Enemy_AllocModelNode	left	6958A0
 game	00695D00	57	load_descriptor_selected_actor_texture_model_and_sound_resources_candidate	C	
-game	00695DF0	110	tick_cutscene_owned_actor_script_motion_and_action_23_callbacks_candidate	C	652A60 6318E0 6319E0
+game	00695DF0	110	CutsceneActor_Update	C	652A60 6318E0 6319E0
 game	00695FB0	383	load_scenario_emd_records_and_expand_selected_spawn_group_candidate	left	697B70 6965B0 6605C0 697B10
 game	006965B0	9	test_current_session_mode_equals_one_candidate	C	
 game	006965E0	9	func_006965E0	C	696610 613330
