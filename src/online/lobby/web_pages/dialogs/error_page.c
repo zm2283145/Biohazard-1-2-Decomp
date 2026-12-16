@@ -7,10 +7,21 @@
 
 void *memcpy(void *dst, const void *src, u32 n);
 u32 strlen(const char *s);
-extern char gErrorPageHead[];
-extern char gErrorPageEnd[];
-extern char gErrorPageEndBack[];
-extern char gErrorPageCodeLabel[];
+char gErrorPageHead[332] =
+    "<html><head><title>\203G\203\211\201[\211\346\226\312</title></head><body text=\""
+    "#000000\" bgcolor=\"#ffffff\"><br><center><table BORDER=\"3\""
+    " WIDTH=\"540\" BGCOLOR=\"#FF6600\" ><tr><td><center><font co"
+    "lor=\"#FFFFFF\" size=\"5\"><b>\203Q\201[\203\200\212J\216n\217\341\212Q</b></font></cen"
+    "ter></td></tr></table></center><br><br><center><table ce"
+    "llspacing=\"5\" cellpadding=\"5\" WIDTH=\"560\" ><tr><td>";
+
+char gErrorPageEnd[50] = "<br><br></td></tr></table></center></body></html>";
+
+char gErrorPageEndBack[105] =
+    "<br><br></td></tr></table></center><center><A HREF=\"mmbb"
+    "://BACK_TO_MENU\">\226\337\202\351</A></center></body></html>";
+
+char gErrorPageCodeLabel[24] = "<br><br>\203G\203\211\201[\216\257\225\312\224\324\215\206:";
 
 /* Copies n bytes to *cursor and moves *cursor to the copy's last byte (a
  * string's terminator, which the next piece overwrites). Returns memcpy's

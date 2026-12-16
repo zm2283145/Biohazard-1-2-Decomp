@@ -27,7 +27,7 @@ extern signed char ps2rna_iop_alloced;
 extern int ps2rna_nste;
 extern int ps2rna_nmono;
 extern Ps2RnaPsj ps2rna_psj[PS2RNA_MAX_PSJ];
-extern char ps2rna_psj_buf[PS2RNA_MAX_PSJ][PS2RNA_UNI_WKSIZE];
+char ps2rna_psj_buf[PS2RNA_MAX_PSJ][PS2RNA_UNI_WKSIZE] = {0};
 extern char PS2RNA_SetupVoice_Illigal_parameter_nste_d[];
 extern char PS2RNA_SetupVoice_Illigal_parameter_nmono_d[];
 extern char PS2RNA_SetupVoice_The_set_up_value_exceeded_maximum_MAX_d[];

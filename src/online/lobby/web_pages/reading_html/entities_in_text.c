@@ -16,9 +16,14 @@ u32 strlen(const void *s);
 s32 strncmp(const char *, const char *, s32);
 
 extern char gStrAmpersand[];                   /* "&" */
-extern char *gEntityNames[ENTITY_COUNT];      /* the text after each "&" */
+char *gEntityNames[ENTITY_COUNT] = {
+    "lt;", "gt;", "quot;", "amp;", "nbsp;",
 #ifdef VERSION_F2
-extern char gEntityChars[];                   /* the character for each entry above */
+    "#034;", "#34;", "#039;", "#39;",
+#endif
+};
+#ifdef VERSION_F2
+char gEntityChars[9] = { 0x3C, 0x3E, 0x22, 0x26, 0x20, 0x22, 0x22, 0x27, 0x27 };
 #else
 extern char gEntityChars[5];
 #endif

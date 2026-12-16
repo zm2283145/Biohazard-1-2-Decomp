@@ -4129,3 +4129,4 @@ on_logout_answer = 0x005D0820; // type:func
 on_enter_levels_answer = 0x005D0870; // type:func
 // src: BEHAVIOUR the answer to request 0x6881: each file's size
 read_file_sizes_answer = 0x005D0FF0; // type:func
+rmtbl = 0x005E6C90;

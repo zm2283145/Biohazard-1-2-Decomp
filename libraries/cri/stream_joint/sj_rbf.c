@@ -56,15 +56,43 @@ Sint32 SJRBF_IsGetChunk(SJRBF sjrbf, Sint32 id, Sint32 nbyte, Sint32* rbyte);
 
 void SJRBF_EntryErrFunc(SJRBF sjrbf, void (*func)(void* obj, Sint32 ecode), void* obj);
 
-extern Char8* volatile sj_build;
+#ifdef VERSION_F2
+#define SJRBF_BUILD_STR D_002262A8
+UUID* func_0013F698(SJRBF sjrbf);
+void func_0013F6A0(SJRBF sjrbf, void (*func)(void* obj, Sint32 ecode), void* obj);
+#define SJRBF_VTBL_GET_UUID func_0013F698
+#define SJRBF_VTBL_ERR_FUNC func_0013F6A0
+#else
+#define SJRBF_BUILD_STR D_0021F6A8
+#define SJRBF_VTBL_GET_UUID SJRBF_GetUuid
+#define SJRBF_VTBL_ERR_FUNC SJRBF_EntryErrFunc
+#endif
+extern Char8 SJRBF_BUILD_STR[];
 
-extern SJ_IF sjrbf_vtbl;
+Char8* volatile sj_build = SJRBF_BUILD_STR;
 
-extern Sint32 sjrbf_init_cnt;
+SJ_IF sjrbf_vtbl = {
+    NULL,
+    NULL,
+    NULL,
+    (void *)SJRBF_Destroy,
+    (void *)SJRBF_VTBL_GET_UUID,
+    (void *)SJRBF_Reset,
+    (void *)SJRBF_GetChunk,
+    (void *)SJRBF_UngetChunk,
+    (void *)SJRBF_PutChunk,
+    (void *)SJRBF_GetNumData,
+    (void *)SJRBF_IsGetChunk,
+    (void *)SJRBF_VTBL_ERR_FUNC
+};
 
-extern SJRBF_OBJ sjrbf_obj[SJRBF_MAX_OBJ];
+Sint32 sjrbf_init_cnt = 0;
 
-extern const UUID sjrbf_uuid;
+SJRBF_OBJ sjrbf_obj[SJRBF_MAX_OBJ] = {0};
+
+const UUID sjrbf_uuid = {
+    0x3B9A9E81, 0x0DBB, 0x11D2, { 0xA6, 0xBF, 0x44, 0x45, 0x53, 0x54, 0x00, 0x00 }
+};
 
 void SJRBF_Error(void* obj, Sint32 ecode);
 

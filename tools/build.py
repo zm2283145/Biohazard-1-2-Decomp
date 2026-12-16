@@ -38,7 +38,7 @@ import folders  # noqa: E402
 import mwo_sections  # noqa: E402
 CROSS = os.environ.get("CROSS", "mips-linux-gnu-")
 SHARED_NAMES = "f1"                # the game whose names shared C uses (File 2's twins are renamed to match)
-ADDR_NAME = re.compile(r"(func|D)_([0-9A-F]{6,8})")
+ADDR_NAME = re.compile(r"(func|D|jtbl)_([0-9A-F]{6,8})")
 AS_FLAGS = ["-EL", "-march=r5900", "-mabi=eabi", "-G0", "-no-pad-sections", "-Iinclude"]
 
 
@@ -405,7 +405,7 @@ class Library:
         key, _, target = label.partition(".")
         elf = VERSIONS[base_key(key)]["elf"]
         self.path = ROOT / "config" / elf / f"{target}.lib.txt"
-        self.funcs, self.symbols, self.jumps, self.pieces = {}, {}, {}, {}
+        self.funcs, self.symbols, self.jumps, self.pieces, self.dropped_syms = {}, {}, {}, {}, set()
         if target not in LIBRARY_SHARING or not self.path.exists():
             return
         lender = LIBRARY_SHARING[target]
@@ -437,25 +437,51 @@ class Library:
         if gone := set(mine) - set(text):
             sys.exit(f"{self.path.relative_to(ROOT)}: {src} doesn't define {', '.join(sorted(gone))}")
         names = {f: self.pieces[a] for f, a in mine.items()}
-        renames = obj.with_suffix(".renames")
-        renames.write_text("".join(f"{old} {new}\n" for old, new in
-                                   sorted([(n, self.PREFIX + n) for n in used] +
-                                          [(f, n) for f, n in names.items() if f != n])))
         mwo_sections.number_rodata(obj)
-        sections = [n for n, _ in mwo_sections.sections(obj)]
+        sec_sizes = dict(mwo_sections.sections(obj))
+        sections = list(sec_sizes)
+        data_secs, data_defs = {}, {}
+        for sec, sz in sec_sizes.items():
+            if not sz or not sec.startswith((".data.", ".sdata.", ".rodata.")):
+                continue
+            kind, _, tail = sec[1:].partition(".")
+            if kind == "rodata" and tail.split(".", 1)[0] in text:
+                continue
+            defs = mwo_sections.defined_objects(obj, sec)
+            data_defs[sec] = [nm for _, nm in defs]
+            first = defs[0][1] if defs and defs[0][0] == 0 else None
+            attached_ro = kind in ("data", "sdata") and f".rodata.{tail}" in sec_sizes
+            rel_syms = mwo_sections.relocation_symbols(obj, sec)
+            known = set(mine) | set(self.symbols) | set(data_defs[sec]) | {sec} | {f'.rodata.{f}' for f in mine}
+            if first and first in self.symbols and not attached_ro and rel_syms <= known:
+                data_secs[sec] = (f".{kind}.{self.PREFIX}{first}", self.symbols[first])
+            else:
+                data_secs[sec] = None
+                self.dropped_syms.update(data_defs[sec])
+        sym_pairs = [(n, self.PREFIX + n) for n in used | {nm for ds in data_defs.values() for nm in ds}]
+        sym_pairs.extend((f, n) for f, n in names.items() if f != n)
+        renames = obj.with_suffix(".renames")
+        renames.write_text("".join(f"{old} {new}\n" for old, new in sorted(set(sym_pairs))))
         ro_renames = [f"--rename-section={sec}=.rodata.{n}{sec[len('.rodata.' + f):]}"
                       for f, n in names.items() if f != n
                       for sec in sections if sec == f".rodata.{f}" or sec.startswith(f".rodata.{f}.")]
+        data_renames = [f"--rename-section={sec}={info[0]}" for sec, info in data_secs.items() if info]
         linked = obj.with_suffix(".linked.o")
         run([f"{CROSS}objcopy", f"--redefine-syms={renames}",
              *(f"--weaken-symbol={n}" for n in text if n not in mine),
              *(f"--rename-section=.text.{f}=.text.{n}" for f, n in names.items() if f != n and f".text.{f}" in sections),
-             *ro_renames, obj, linked])
+             *ro_renames, *data_renames, obj, linked])
+        live_data = {info[0]: info[1] for info in data_secs.values() if info}
+        dropped_data = {sec for sec, info in data_secs.items() if not info}
         out, drop = {}, []
         for name, size in mwo_sections.sections(linked):
             kind, _, func = name[1:].partition(".")
             base_func = func.split(".", 1)[0]
-            if kind == "text" and func in names.values():
+            if name in live_data:
+                DATA_PLACED.append((linked, name, live_data[name]))
+            elif name in dropped_data:
+                drop.append((linked, name))
+            elif kind == "text" and func in names.values():
                 out[func] = (linked, name, size)
             elif kind in ("text", "rodata") and func:
                 own = next((f for f, n in names.items() if n == base_func), None)
@@ -471,7 +497,8 @@ class Library:
         return out, drop
 
     def provides(self):
-        return [f"PROVIDE({self.PREFIX}{n} = {a:#x});" for n, a in sorted(self.symbols.items())]
+        return [(f"{self.PREFIX}{n} = {a:#x};" if n in self.dropped_syms else f"PROVIDE({self.PREFIX}{n} = {a:#x});")
+                for n, a in sorted(self.symbols.items())]
 
 
 def run_as(src, obj):
@@ -630,17 +657,19 @@ def compile_sources(label, o, b, library, texts, source_paths=None, orig_bytes=N
                     JUMP_TABLES[name[8:]] = (obj, name, size)
             elif name.startswith((".rodata.", ".data.", ".sdata.")) and size:
                 kind, _, sym = name[1:].partition(".")
-                if "." in sym and sym.rsplit(".", 1)[1].isdigit():
-                    continue
+                base_sym = sym.rsplit(".", 1)[0] if "." in sym and sym.rsplit(".", 1)[1].isdigit() else sym
                 if kind == "rodata" and not mwo_sections.defined_objects(obj, name):
                     sec_set = {n for n, _ in all_secs}
-                    parent_sec = f".data.{sym}" if f".data.{sym}" in sec_set else (f".sdata.{sym}" if f".sdata.{sym}" in sec_set else None)
-                    parent_addr = resolve_data_sym(sym, known, shared, vkey) if parent_sec else None
+                    parent_sec = next((f"{k}.{base_sym}" for k in (".data", ".sdata")
+                                       if f"{k}.{base_sym}" in sec_set), None)
+                    parent_addr = resolve_data_sym(base_sym, known, shared, vkey) if parent_sec else None
                     r_off = mwo_sections.data_rodata_offset(obj, parent_sec, name) if parent_addr is not None else None
                     addr = orig_word_at(orig_bytes, loads, parent_addr + r_off) if (r_off is not None and orig_bytes is not None) else None
                     if not addr:
                         sys.exit(f"[{label}] {rel}: cannot locate string pool {name} for {parent_sec}")
                     DATA_PLACED.append((obj, name, addr))
+                    continue
+                if base_sym != sym:
                     continue
                 addr = resolve_data_sym(sym, known, shared, vkey)
                 if addr is None:
@@ -793,21 +822,26 @@ ASM_GAME_TABLES = {
 
 def game_tables(tables):
     """Expand per-function rodata. A function may own multiple aligned switch or literal sections."""
-    result = []
+    exact = {(obj, sec) for obj, sec, _ in tables}
+    expanded = []
     for obj, sec, address in sorted(tables, key=lambda t: t[2]):
         aligns = mwo_sections.section_alignments(obj)
         matches = [(s, size) for s, size in mwo_sections.sections(obj)
-                   if s == sec or s.startswith(sec + ".")]
+                   if s == sec or (s.startswith(sec + ".") and (obj, s) not in exact)]
         if not matches:
             sys.exit(f"{obj}: invalid game table {sec} at {address:#x}")
         for idx, (s, size) in enumerate(matches):
             align = max(aligns.get(s, 16), 4)
             if idx:
                 address = (address + align - 1) & ~(align - 1)
-            if size <= 0 or address % align or (result and address < result[-1][2] + result[-1][3]):
+            if size <= 0 or address % align:
                 sys.exit(f"{obj}: invalid or overlapping game table {s} at {address:#x}")
-            result.append((obj, s, address, size))
+            expanded.append((obj, s, address, size))
             address += size
+    result = sorted(expanded, key=lambda t: t[2])
+    for prev, cur in zip(result, result[1:]):
+        if cur[2] < prev[2] + prev[3]:
+            sys.exit(f"{cur[0]}: invalid or overlapping game table {cur[1]} at {cur[2]:#x}")
     return result
 
 
@@ -820,7 +854,8 @@ def splice_game_data(src, live, tables, b, vram, off, abs_syms, section=".data")
     if not sub_tables:
         return [(base_obj, section, off)]
     out_obj = b / "chunks" / f"{src.stem}_spliced.o"
-    return mwo_sections.splice_data_elf(base_obj, section, sub_tables, out_obj, sub_vram, vram, abs_syms)
+    exact = {(obj, sec) for obj, sec, _ in live}
+    return mwo_sections.splice_data_elf(base_obj, section, sub_tables, out_obj, sub_vram, vram, abs_syms, exact=exact)
 
 
 def verify_game_tables(link_map, tables):
@@ -910,19 +945,22 @@ def build_target(label, cfgp, quiet=False, report=None):
             if sym_addr is not None and sym_addr != ja + st_val:
                 sys.exit(f"[{label}] {sym} at +{st_val:#x} in {jsec} ({ja + st_val:#x}) disagrees with {sym_addr:#x}")
     if not label.partition(".")[0].endswith("en"):
-        live, noload = list(DATA_PLACED), []
-        by_addr = {addr: (obj, sec) for obj, sec, addr in DATA_PLACED}
+        live, noload, by_addr = [], [], {}
         fallback = ASM_GAME_TABLES.get(label, ())
-        for obj, sec, addr in sorted(JT_PLACED, key=lambda t: (t[2], str(t[0]), t[1])):
+        ordered_jt = sorted(JT_PLACED, key=lambda t: (t[2], str(t[0]), t[1]))
+        for is_jt, (obj, sec, addr) in [(False, x) for x in DATA_PLACED] + [(True, x) for x in ordered_jt]:
             name = sec.removeprefix(".rodata.")
-            if name in fallback:
+            if is_jt and name in fallback:
                 noload.append((obj, sec, addr))
                 continue
             # Split files from one retail TU can emit identical pooled string literals at the same address.
             if addr in by_addr:
                 prev_obj, prev_sec = by_addr[addr]
-                prev_subs = [s for s, _ in mwo_sections.sections(prev_obj) if s == prev_sec or s.startswith(prev_sec + ".")]
-                cur_subs = [s for s, _ in mwo_sections.sections(obj) if s == sec or s.startswith(sec + ".")]
+                exact_set = {(o, s) for o, s, _ in DATA_PLACED}
+                prev_subs = [s for s, _ in mwo_sections.sections(prev_obj)
+                             if s == prev_sec or (s.startswith(prev_sec + ".") and (prev_obj, s) not in exact_set)]
+                cur_subs = [s for s, _ in mwo_sections.sections(obj)
+                            if s == sec or (s.startswith(sec + ".") and (obj, s) not in exact_set)]
                 if (len(prev_subs) == len(cur_subs) == 1
                         and not mwo_sections.has_relocations(prev_obj, prev_sec)
                         and not mwo_sections.has_relocations(obj, sec)

@@ -13,7 +13,7 @@
 
 extern AdxmThreadPrmEx adxm_tprm;
 extern volatile int adxm_vsync_thid;
-extern char adxm_vsync_stack[];
+char adxm_vsync_stack[4096] = {0};
 extern int adxm_main_init_prio;
 
 void adxm_vsync_proc(void *arg);

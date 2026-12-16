@@ -29,8 +29,8 @@ struct AdxAmpObj {
     int nfrm;                       /* 0x2c: frames measured */
 };
 
-extern int adxamp_init_cnt;
-extern AdxAmpObj adxamp_obj[ADXAMP_MAX_OBJ];
+int adxamp_init_cnt = 0;
+AdxAmpObj adxamp_obj[ADXAMP_MAX_OBJ] = {0};
 
 void adxamp_extract(AdxAmpObj *amp);
 

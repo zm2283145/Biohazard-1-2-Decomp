@@ -142,5 +142,37 @@ use_pool:
             self.assertEqual(mwo_sections.data_rodata_offset(out, ".data.gPoolNames", ".rodata.gPoolNames"), 0)
 
 
+
+    def test_gnu_data_repoints_text_relocations_and_attaches_rodata_pool(self):
+        asm = """.section .rodata, "a"
+Lpool:
+    .asciz "RC4"
+    .align 3
+    .asciz "ALL"
+.section .data, "aw"
+.global gAliases
+.type gAliases, @object
+gAliases:
+    .word Lpool + 8
+    .word Lpool
+.section .text.get_alias, "ax"
+.global get_alias
+.type get_alias, @function
+get_alias:
+    lui $2, %hi(gAliases)
+    addiu $2, $2, %lo(gAliases)
+    jr $31
+    nop
+"""
+        with TemporaryDirectory() as tmp:
+            obj = Path(tmp) / "gnu_pool.o"
+            Path(tmp, "gnu_pool.s").write_text(asm)
+            build.run_as(Path(tmp, "gnu_pool.s"), obj)
+            self.assertEqual(mwo_sections.rename_gnu_data(obj, ".data"), ".data.gAliases")
+            self.assertEqual(mwo_sections.rename_gnu_data(obj, ".rodata"), ".rodata.gAliases")
+            self.assertEqual(mwo_sections.relocation_symbols(obj, ".text.get_alias"), {"gAliases"})
+            self.assertEqual(mwo_sections.data_rodata_offset(obj, ".data.gAliases", ".rodata.gAliases"), 4)
+
+
 if __name__ == "__main__":
     unittest.main()

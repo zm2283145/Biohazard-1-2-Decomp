@@ -426,3 +426,4 @@ RoomList_Open = 0x005D1CB0; // type:func guess
 Room_StepMakeAndEnter = 0x005D1F00; // type:func guess
 Room_RunWaiting = 0x005D2680; // type:func guess
 Room_TakeEnterLevelsAnswer = 0x005D3770; // type:func guess
+rmtbl = 0x005E57A0;

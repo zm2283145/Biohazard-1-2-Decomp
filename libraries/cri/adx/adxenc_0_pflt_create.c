@@ -28,7 +28,7 @@ typedef struct PredictFilt {
     char pad140[4];
 } PredictFilt;
 
-extern PredictFilt adxsje_prdflt_obj[16];
+PredictFilt adxsje_prdflt_obj[16] = {0};
 
 IirFilt *iirflt_create(void);
 

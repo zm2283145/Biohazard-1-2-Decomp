@@ -1,5 +1,5 @@
 {
-  "inputs": "45a94f44ab02a9836f5b32e21795bfd9105331ac55d360f8e0dc8c9dcfe3cf96",
+  "inputs": "bf5eacbf95f093bc95241be86c7c30e36a3935fed0fc47246e792be1400b3ea1",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,15 +12,33 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "01cd1ca648b98196abc059fb5e85079c6cfc8d316456e735915362dd30a9b96d",
+    "report": "05e20f594682d8264200b6a164149ba2940cacdf259483b16710293be596d798",
     "audit": "fec59fccfcc76133062e33d6971f45113c8a27482699fbc8fcc5633aed6d384c",
     "tables": {
       "main": [
+        {
+          "source": "libraries/cri/adx/adxamp.c",
+          "section": ".data",
+          "address": 2021776,
+          "size": 776
+        },
+        {
+          "source": "libraries/cri/adx/adxtinit.c",
+          "section": ".data",
+          "address": 2041224,
+          "size": 1088
+        },
         {
           "source": "libraries/cri/adx/adxps2_0_adxm_SetupSafeThrd.c",
           "section": ".data",
           "address": 2042608,
           "size": 2048
+        },
+        {
+          "source": "libraries/cri/adx/adxps2_0_adxm_SetupVsyncThrd.c",
+          "section": ".data",
+          "address": 2048752,
+          "size": 4096
         },
         {
           "source": "libraries/cri/adx/adxps2_1.c",
@@ -33,6 +51,36 @@
           "section": ".data",
           "address": 2056944,
           "size": 16384
+        },
+        {
+          "source": "libraries/cri/adx/adxenc_0_pflt_create.c",
+          "section": ".data",
+          "address": 2082080,
+          "size": 2304
+        },
+        {
+          "source": "libraries/cri/adx/ps2rna.c",
+          "section": ".data",
+          "address": 2112768,
+          "size": 8192
+        },
+        {
+          "source": "libraries/cri/adx/PS2RNA_Init.c",
+          "section": ".data",
+          "address": 2122752,
+          "size": 2264
+        },
+        {
+          "source": "libraries/cri/stream_joint/sj_rbf.c",
+          "section": ".data",
+          "address": 2126240,
+          "size": 16448
+        },
+        {
+          "source": "libraries/cri/stream_joint/sj_uni.c",
+          "section": ".data",
+          "address": 2142688,
+          "size": 3128
         },
         {
           "source": "libraries/cri/stream_joint/sjutl.c",
@@ -296,6 +344,11 @@
           "size": 88
         },
         {
+          "name": "_mprec_log10",
+          "address": 2201000,
+          "size": 280
+        },
+        {
           "name": "_strtod_r",
           "address": 2201296,
           "size": 208
@@ -399,6 +452,16 @@
           "name": "htci_conv_fname",
           "address": 2223568,
           "size": 2
+        },
+        {
+          "name": "SJRBF_Create",
+          "address": 2225880,
+          "size": 16
+        },
+        {
+          "name": "SJUNI_Create",
+          "address": 2225912,
+          "size": 16
         },
         {
           "name": "svm_unlock",
@@ -9716,6 +9779,222 @@
       ],
       "netwk": [
         {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6158480,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6158768,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6159056,
+          "size": 576
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6159632,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6159920,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6160208,
+          "size": 576
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6160784,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6161072,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6161360,
+          "size": 576
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6161936,
+          "size": 96
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6162032,
+          "size": 96
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6162128,
+          "size": 864
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6162992,
+          "size": 864
+        },
+        {
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
+          "section": ".data",
+          "address": 6164800,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
+          "section": ".data",
+          "address": 6165056,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
+          "section": ".data",
+          "address": 6165312,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
+          "section": ".data",
+          "address": 6165568,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/dialogs/error_page.c",
+          "section": ".data",
+          "address": 6167168,
+          "size": 332
+        },
+        {
+          "source": "src/online/lobby/web_pages/dialogs/error_page.c",
+          "section": ".data",
+          "address": 6167504,
+          "size": 50
+        },
+        {
+          "source": "src/online/lobby/web_pages/dialogs/error_page.c",
+          "section": ".data",
+          "address": 6167568,
+          "size": 105
+        },
+        {
+          "source": "src/online/lobby/web_pages/dialogs/error_page.c",
+          "section": ".data",
+          "address": 6167680,
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".data",
+          "address": 6175984,
+          "size": 96
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".data",
+          "address": 6176080,
+          "size": 336
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".data",
+          "address": 6176416,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".data",
+          "address": 6176672,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".data",
+          "address": 6177328,
+          "size": 20
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".data",
+          "address": 6177360,
+          "size": 1184
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".data",
+          "address": 6178544,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".data",
+          "address": 6178800,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".data",
+          "address": 6179056,
+          "size": 256
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imev.c",
+          "section": ".data",
+          "address": 6188176,
+          "size": 517
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imev.c",
+          "section": ".data",
+          "address": 6188704,
+          "size": 112
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imev.c",
+          "section": ".data",
+          "address": 6188816,
+          "size": 39
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imey.c",
+          "section": ".data",
+          "address": 6188864,
+          "size": 128
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imeu.c",
+          "section": ".data",
+          "address": 6193760,
+          "size": 256
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imey.c",
+          "section": ".data",
+          "address": 6194272,
+          "size": 30
+        },
+        {
           "source": "libraries/open_source/zlib/inftrees.c",
           "section": ".data",
           "address": 6201312,
@@ -9913,9 +10192,1239 @@
           "size": 2
         },
         {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241576,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241584,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241592,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241600,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241608,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241616,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241624,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241632,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241640,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241648,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241664,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241672,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241688,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241704,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241720,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241736,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241752,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241768,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241784,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241800,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241816,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241832,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241848,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241864,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241880,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241904,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241928,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241944,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241952,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6241968,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242000,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242032,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242064,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242096,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242128,
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242160,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242192,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242224,
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242256,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242288,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242320,
+          "size": 26
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242352,
+          "size": 25
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242384,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242400,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242416,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242432,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242448,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242464,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242496,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242528,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242560,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242584,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6242608,
+          "size": 27
+        },
+        {
           "name": "Html_GameStyle",
           "address": 6242672,
           "size": 48
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6243016,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6243024,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6243032,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6243040,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6243048,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243112,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243128,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243144,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243152,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243168,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243176,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243184,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243192,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243200,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243216,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243224,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243240,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243248,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243256,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243272,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243288,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243304,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243320,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243336,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243344,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243352,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243368,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243384,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243400,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243408,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243416,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243432,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243448,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243464,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243480,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243496,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243512,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243528,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243544,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243560,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243576,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243592,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243600,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243616,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243632,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243648,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243664,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243680,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243696,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243712,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243728,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243736,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243752,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243768,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243784,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243800,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243816,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243824,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243840,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243856,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243864,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243880,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243888,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243896,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243912,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243928,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243936,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243952,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243960,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243968,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243976,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6243992,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244008,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244024,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244040,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244056,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244072,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244096,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244120,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244136,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244152,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244168,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244184,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244200,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244216,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244232,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244248,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244264,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244272,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244288,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244296,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244304,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244320,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244344,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244360,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244376,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244392,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244408,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244432,
+          "size": 18
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244464,
+          "size": 16
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244480,
+          "size": 16
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244496,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244512,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244528,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244544,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244560,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244576,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244584,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244592,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244600,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244616,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244624,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244640,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244648,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244664,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244680,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244696,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244712,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244728,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244744,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244752,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244760,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244768,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244784,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244792,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244800,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244816,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244832,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244848,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244864,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244872,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244888,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244904,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244920,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244928,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244936,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244944,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244960,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244976,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6244984,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245000,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245016,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245024,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245032,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245040,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245048,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245064,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245072,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245080,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245088,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245104,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6245112,
+          "size": 12
         },
         {
           "name": "Layout_Input",
@@ -10220,6 +11729,36 @@
       ],
       "netdnas": [
         {
+          "source": "libraries/rsa/sslc/func_00B9CF68.c",
+          "section": ".data",
+          "address": 7686448,
+          "size": 256
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB6AA8.c",
+          "section": ".data",
+          "address": 7692944,
+          "size": 1024
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB84B0.c",
+          "section": ".data",
+          "address": 7697992,
+          "size": 400
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB8428.c",
+          "section": ".data",
+          "address": 7698392,
+          "size": 508
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB8398.c",
+          "section": ".data",
+          "address": 7698904,
+          "size": 404
+        },
+        {
           "name": "_sce_dnas2_symbol15",
           "address": 7818496,
           "size": 120
@@ -10398,6 +11937,54 @@
           "size": 256
         },
         {
+          "source": "libraries/sony/libhttp/scehttp.c",
+          "section": ".data",
+          "address": 7425784,
+          "size": 256
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00B9CF68.c",
+          "section": ".data",
+          "address": 7426608,
+          "size": 256
+        },
+        {
+          "source": "libraries/rsa/sslc/crypto_access.c",
+          "section": ".data",
+          "address": 7427368,
+          "size": 4696
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB6AA8.c",
+          "section": ".data",
+          "address": 7433152,
+          "size": 1024
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB84B0.c",
+          "section": ".data",
+          "address": 7438200,
+          "size": 400
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB8428.c",
+          "section": ".data",
+          "address": 7438600,
+          "size": 508
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB8398.c",
+          "section": ".data",
+          "address": 7439112,
+          "size": 404
+        },
+        {
+          "source": "src/online/secure_web/cp_http.c",
+          "section": ".rodata",
+          "address": 7445232,
+          "size": 1024
+        },
+        {
           "name": "must_without_content",
           "address": 7447040,
           "size": 96
@@ -10466,6 +12053,12 @@
           "name": "SSLCERT_OID_to_string",
           "address": 7454176,
           "size": 508
+        },
+        {
+          "source": "libraries/rsa/sslc/crypto_access.c",
+          "section": ".rodata",
+          "address": 7454688,
+          "size": 161
         },
         {
           "name": "des_ncbc_encrypt",
@@ -10757,15 +12350,33 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "757f6dadf5b775027cf936ad157075d76b124c3f91f033cb6bd1513fd718fed9",
+    "report": "1a3a4efe91542712a10e065bbee70b46320cc1bb48ec0a9f8dc16f5907b2924b",
     "audit": "4aa870fbbbc8049efb2558a66fe26fe1cc9e37b8a9b48b7e924b4366cb9d95d3",
     "tables": {
       "main": [
+        {
+          "source": "libraries/cri/adx/adxamp.c",
+          "section": ".data",
+          "address": 2038288,
+          "size": 776
+        },
+        {
+          "source": "libraries/cri/adx/adxtinit.c",
+          "section": ".data",
+          "address": 2057736,
+          "size": 1088
+        },
         {
           "source": "libraries/cri/adx/adxps2_0_adxm_SetupSafeThrd.c",
           "section": ".data",
           "address": 2059120,
           "size": 2048
+        },
+        {
+          "source": "libraries/cri/adx/adxps2_0_adxm_SetupVsyncThrd.c",
+          "section": ".data",
+          "address": 2065264,
+          "size": 4096
         },
         {
           "source": "libraries/cri/adx/adxps2_1.c",
@@ -10778,6 +12389,36 @@
           "section": ".data",
           "address": 2073456,
           "size": 16384
+        },
+        {
+          "source": "libraries/cri/adx/adxenc_0_pflt_create.c",
+          "section": ".data",
+          "address": 2098592,
+          "size": 2304
+        },
+        {
+          "source": "libraries/cri/adx/ps2rna.c",
+          "section": ".data",
+          "address": 2129280,
+          "size": 8192
+        },
+        {
+          "source": "libraries/cri/adx/PS2RNA_Init.c",
+          "section": ".data",
+          "address": 2139264,
+          "size": 2264
+        },
+        {
+          "source": "libraries/cri/stream_joint/sj_rbf.c",
+          "section": ".data",
+          "address": 2142752,
+          "size": 16448
+        },
+        {
+          "source": "libraries/cri/stream_joint/sj_uni.c",
+          "section": ".data",
+          "address": 2159200,
+          "size": 3128
         },
         {
           "source": "libraries/cri/stream_joint/sjutl.c",
@@ -11035,6 +12676,11 @@
           "size": 88
         },
         {
+          "name": "_mprec_log10",
+          "address": 2228648,
+          "size": 280
+        },
+        {
           "name": "_strtod_r",
           "address": 2228944,
           "size": 208
@@ -11138,6 +12784,16 @@
           "name": "htci_conv_fname",
           "address": 2251216,
           "size": 2
+        },
+        {
+          "name": "SJRBF_Create",
+          "address": 2253528,
+          "size": 16
+        },
+        {
+          "name": "SJUNI_Create",
+          "address": 2253560,
+          "size": 16
         },
         {
           "name": "svm_unlock",
@@ -20640,6 +22296,228 @@
       ],
       "netwk": [
         {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6154112,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6154400,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6154688,
+          "size": 576
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6155264,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6155552,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6155840,
+          "size": 576
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6156416,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6156704,
+          "size": 288
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6156992,
+          "size": 576
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6157568,
+          "size": 96
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6157664,
+          "size": 96
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6157760,
+          "size": 864
+        },
+        {
+          "source": "src/online/lobby/keyboard/f_sk_p.c",
+          "section": ".data",
+          "address": 6158624,
+          "size": 864
+        },
+        {
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
+          "section": ".data",
+          "address": 6160432,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
+          "section": ".data",
+          "address": 6160688,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
+          "section": ".data",
+          "address": 6160944,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/talking_to_the_server/lobby_net.c",
+          "section": ".data",
+          "address": 6161200,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/dialogs/error_page.c",
+          "section": ".data",
+          "address": 6162848,
+          "size": 332
+        },
+        {
+          "source": "src/online/lobby/web_pages/dialogs/error_page.c",
+          "section": ".data",
+          "address": 6163184,
+          "size": 50
+        },
+        {
+          "source": "src/online/lobby/web_pages/dialogs/error_page.c",
+          "section": ".data",
+          "address": 6163248,
+          "size": 105
+        },
+        {
+          "source": "src/online/lobby/web_pages/dialogs/error_page.c",
+          "section": ".data",
+          "address": 6163360,
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".data",
+          "address": 6170544,
+          "size": 96
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".data",
+          "address": 6170640,
+          "size": 336
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".data",
+          "address": 6170976,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".data",
+          "address": 6171232,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".data",
+          "address": 6171888,
+          "size": 36
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".data",
+          "address": 6171928,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".data",
+          "address": 6171952,
+          "size": 1184
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".data",
+          "address": 6173136,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".data",
+          "address": 6173392,
+          "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".data",
+          "address": 6173648,
+          "size": 256
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imev.c",
+          "section": ".data",
+          "address": 6182816,
+          "size": 517
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imev.c",
+          "section": ".data",
+          "address": 6183344,
+          "size": 112
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imev.c",
+          "section": ".data",
+          "address": 6183456,
+          "size": 39
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imey.c",
+          "section": ".data",
+          "address": 6183504,
+          "size": 128
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imeu.c",
+          "section": ".data",
+          "address": 6188400,
+          "size": 256
+        },
+        {
+          "source": "libraries/access/ask_kana_kanji/imey.c",
+          "section": ".data",
+          "address": 6188912,
+          "size": 30
+        },
+        {
           "source": "libraries/open_source/zlib/inftrees.c",
           "section": ".data",
           "address": 6196208,
@@ -20822,9 +22700,1263 @@
           "size": 2
         },
         {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237256,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237264,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237272,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237280,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237288,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237296,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237304,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237312,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237320,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237328,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237344,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237352,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237368,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237384,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237400,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237416,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237432,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237448,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237464,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237480,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237496,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237512,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237528,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237544,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237560,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237584,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237608,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237624,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237632,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237648,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237680,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237712,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237744,
+          "size": 27
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237776,
+          "size": 29
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237808,
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237840,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237872,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237904,
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237936,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6237968,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238000,
+          "size": 26
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238032,
+          "size": 25
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238064,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238080,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238096,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238112,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238128,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238144,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238176,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238208,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238240,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238264,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/parser.c",
+          "section": ".rodata",
+          "address": 6238288,
+          "size": 27
+        },
+        {
           "name": "Html_GameStyle",
           "address": 6238352,
           "size": 48
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6238696,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6238704,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6238712,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6238720,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6238728,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6238736,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6238744,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6238752,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/entities_in_text.c",
+          "section": ".rodata",
+          "address": 6238760,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238824,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238840,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238856,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238864,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238880,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238888,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238896,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238904,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238912,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238928,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238936,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238952,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238960,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238968,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6238984,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239000,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239016,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239032,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239048,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239056,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239064,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239080,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239096,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239112,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239120,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239128,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239144,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239160,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239176,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239192,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239208,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239224,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239240,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239256,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239272,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239288,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239304,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239312,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239328,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239344,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239360,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239376,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239392,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239408,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239424,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239440,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239448,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239464,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239480,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239496,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239512,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239528,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239536,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239552,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239568,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239576,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239592,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239600,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239608,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239624,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239640,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239648,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239664,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239672,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239680,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239688,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239704,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239720,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239736,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239752,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239768,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239784,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239808,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239832,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239848,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239864,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239880,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239896,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239912,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239928,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239944,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239960,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239976,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6239984,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240000,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240008,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240016,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240032,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240056,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240072,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240088,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240104,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240120,
+          "size": 15
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240144,
+          "size": 18
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240176,
+          "size": 16
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240192,
+          "size": 16
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240208,
+          "size": 13
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240224,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240240,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240256,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240272,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240288,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240296,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240304,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240312,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240328,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240336,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240352,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240360,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240376,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240392,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240408,
+          "size": 14
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240424,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240440,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240456,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240464,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240472,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240480,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240496,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240504,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240512,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240528,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240544,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240560,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240576,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240584,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240600,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240616,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240632,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240640,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240648,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240656,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240672,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240688,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240696,
+          "size": 12
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240712,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240728,
+          "size": 4
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240736,
+          "size": 5
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240744,
+          "size": 8
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240752,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240760,
+          "size": 10
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240776,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240784,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240792,
+          "size": 6
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240800,
+          "size": 11
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240816,
+          "size": 7
+        },
+        {
+          "source": "src/online/lobby/web_pages/reading_html/tag_attributes.c",
+          "section": ".rodata",
+          "address": 6240824,
+          "size": 12
         },
         {
           "name": "Layout_Input",
@@ -21139,6 +24271,36 @@
       ],
       "netdnas": [
         {
+          "source": "libraries/rsa/sslc/func_00B9CF68.c",
+          "section": ".data",
+          "address": 7604016,
+          "size": 256
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB6AA8.c",
+          "section": ".data",
+          "address": 7610512,
+          "size": 1024
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB84B0.c",
+          "section": ".data",
+          "address": 7615560,
+          "size": 400
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB8428.c",
+          "section": ".data",
+          "address": 7615960,
+          "size": 508
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB8398.c",
+          "section": ".data",
+          "address": 7616472,
+          "size": 404
+        },
+        {
           "name": "_sce_dnas2_symbol15",
           "address": 7647232,
           "size": 120
@@ -21317,6 +24479,54 @@
           "size": 256
         },
         {
+          "source": "libraries/sony/libhttp/scehttp.c",
+          "section": ".data",
+          "address": 7356152,
+          "size": 256
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00B9CF68.c",
+          "section": ".data",
+          "address": 7356976,
+          "size": 256
+        },
+        {
+          "source": "libraries/rsa/sslc/crypto_access.c",
+          "section": ".data",
+          "address": 7357736,
+          "size": 4696
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB6AA8.c",
+          "section": ".data",
+          "address": 7363520,
+          "size": 1024
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB84B0.c",
+          "section": ".data",
+          "address": 7368568,
+          "size": 400
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB8428.c",
+          "section": ".data",
+          "address": 7368968,
+          "size": 508
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB8398.c",
+          "section": ".data",
+          "address": 7369480,
+          "size": 404
+        },
+        {
+          "source": "src/online/secure_web/cp_http.c",
+          "section": ".rodata",
+          "address": 7375600,
+          "size": 1024
+        },
+        {
           "name": "must_without_content",
           "address": 7377408,
           "size": 96
@@ -21385,6 +24595,12 @@
           "name": "SSLCERT_OID_to_string",
           "address": 7384544,
           "size": 508
+        },
+        {
+          "source": "libraries/rsa/sslc/crypto_access.c",
+          "section": ".rodata",
+          "address": 7385056,
+          "size": 161
         },
         {
           "name": "des_ncbc_encrypt",

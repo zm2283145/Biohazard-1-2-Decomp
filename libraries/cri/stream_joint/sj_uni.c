@@ -47,12 +47,27 @@ Sint32 SJUNI_GetNumData(SJUNI sjuni, Sint32 id);
 Sint32 SJUNI_IsGetChunk(SJUNI sjuni, Sint32 id, Sint32 nbyte, Sint32* rbyte);
 void SJUNI_EntryErrFunc(SJUNI sjuni, void (*func)(void* obj, Sint32 ecode), void* obj);
 
-extern SJ_IF sjuni_vtbl;
+SJ_IF sjuni_vtbl = {
+    NULL,
+    NULL,
+    NULL,
+    (void *)SJUNI_Destroy,
+    (void *)SJUNI_GetUuid,
+    (void *)SJUNI_Reset,
+    (void *)SJUNI_GetChunk,
+    (void *)SJUNI_UngetChunk,
+    (void *)SJUNI_PutChunk,
+    (void *)SJUNI_GetNumData,
+    (void *)SJUNI_IsGetChunk,
+    (void *)SJUNI_EntryErrFunc
+};
 
-extern Sint32 sjuni_init_cnt;
-extern SJUNI_OBJ sjuni_obj[SJUNI_MAX_OBJ];
+Sint32 sjuni_init_cnt = 0;
+SJUNI_OBJ sjuni_obj[SJUNI_MAX_OBJ] = {0};
 
-extern const UUID sjuni_uuid;
+const UUID sjuni_uuid = {
+    0x2E534FA3, 0xAF97, 0x11D2, { 0xA5, 0x27, 0x00, 0x60, 0x08, 0x94, 0x48, 0xBC }
+};
 
 void SJUNI_Error(void* obj, Sint32 ecode);
 

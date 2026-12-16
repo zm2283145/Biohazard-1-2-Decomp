@@ -8,8 +8,8 @@
 #include "cri/adxenc.h"
 
 extern int adxt_vsync_cnt;
-extern char adxt_enc_ibuf[1024];
-extern char adxt_enc_obuf[64];
+char adxt_enc_ibuf[1024] = {0};
+char adxt_enc_obuf[64] = {0};
 
 /* Passes an error of the output library on to the ADX error function. */
 // src: DW4 src/cri/adxtinit.c adxini_rnaerr_cbfn

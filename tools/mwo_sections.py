@@ -304,7 +304,31 @@ def has_relocations(path, wanted):
     return any(n == ".rel" + wanted and sz > 0 for n, sz in sections(path))
 
 
-def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs_syms):
+def relocation_symbols(path, wanted):
+    """Symbol names referenced by `.rel<wanted>` in ELF32 LE object `path`."""
+    d = Path(path).read_bytes()
+    e_shoff, = struct.unpack_from("<I", d, 0x20)
+    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
+    sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
+    so = sh[e_shstrndx][4]
+    sec_names = [d[so + s[0]:d.index(b"\0", so + s[0])].decode() for s in sh]
+    if ".rel" + wanted not in sec_names:
+        return set()
+    rel_sh = sh[sec_names.index(".rel" + wanted)]
+    sym_sh = sh[rel_sh[6]]
+    str_so = sh[sym_sh[6]][4]
+    out = set()
+    for k in range(rel_sh[5] // 8):
+        _, r_info = struct.unpack_from("<II", d, rel_sh[4] + k * 8)
+        st_name, _, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", d, sym_sh[4] + (r_info >> 8) * 16)
+        if st_name:
+            out.add(d[str_so + st_name:d.index(b"\0", str_so + st_name)].decode())
+        elif (st_info & 0xF) == 3 and 0 < st_shndx < e_shnum:
+            out.add(sec_names[st_shndx])
+    return out
+
+
+def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs_syms, exact=()):
     """Carve live C intervals `tables` = [(c_obj, c_sec, addr, size), ...] out of `section_name` in `base_obj`,
     writing remaining assembly byte ranges and their R_MIPS_32 relocations to `out_obj`."""
     from bisect import bisect_right
@@ -333,7 +357,7 @@ def splice_data_elf(base_obj, section_name, tables, out_obj, sub_vram, vram, abs
         if idx > 0:
             prev_obj, prev_sec, prev_addr, prev_size = tables[idx - 1]
             prev_end = prev_addr + prev_size - sub_vram
-            if prev_obj == c_obj and prev_sec.split(".")[:3] == c_sec.split(".")[:3]:
+            if prev_obj == c_obj and prev_sec.split(".")[:3] == c_sec.split(".")[:3] and (c_obj, c_sec) not in exact:
                 if any(raw[prev_end:start]):
                     raise SystemExit(f"{base_obj}: nonzero alignment after {prev_sec} at {prev_addr:#x}")
                 if prev_sec == c_sec:
@@ -528,9 +552,16 @@ def non_rodata_symbols(path):
 def rename_gnu_data(path, kind):
     """Rename GNU section `kind` (.data, .sdata, or unreferenced .rodata) to `<kind>.<first_symbol>`."""
     objs = defined_objects(path, kind)
-    if not objs or objs[0][0] != 0:
+    if objs and objs[0][0] == 0:
+        first = objs[0][1]
+    elif kind == ".rodata":
+        owners = [nm.split(".", 2)[2] for nm, sz in sections(path)
+                  if sz and nm.startswith((".data.", ".sdata.")) and ".rodata" in relocation_symbols(path, nm)]
+        if len(owners) != 1:
+            return None
+        first = owners[0]
+    else:
         return None
-    first = objs[0][1]
     d = bytearray(Path(path).read_bytes())
     e_shoff, = struct.unpack_from("<I", d, 0x20)
     e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
@@ -539,6 +570,28 @@ def rename_gnu_data(path, kind):
 
     def name(off):
         return names[off:names.index(b"\0", off)].decode()
+
+    sec_names = [name(s[0]) for s in shdrs]
+    if kind in (".data", ".sdata") and kind in sec_names and ".symtab" in sec_names:
+        target_idx = sec_names.index(kind)
+        sym_sh = shdrs[sec_names.index(".symtab")]
+        str_so = shdrs[sym_sh[6]][4]
+        sec_sym = obj_sym = None
+        for k in range(sym_sh[5] // 16):
+            st_name, st_val, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", d, sym_sh[4] + k * 16)
+            if st_shndx == target_idx and st_val == 0:
+                if (st_info & 0xF) == 3:
+                    sec_sym = k
+                elif (st_info & 0xF) == STT_OBJECT and (st_info >> 4) != 0:
+                    if d[str_so + st_name:d.index(b"\0", str_so + st_name)].decode() == first:
+                        obj_sym = k
+        if sec_sym is not None and obj_sym is not None:
+            for i, s in enumerate(shdrs):
+                if s[1] == SHT_REL and sec_names[i].startswith(".rel.text."):
+                    for k in range(s[5] // 8):
+                        r_off, r_info = struct.unpack_from("<II", d, s[4] + k * 8)
+                        if (r_info >> 8) == sec_sym:
+                            struct.pack_into("<II", d, s[4] + k * 8, r_off, (obj_sym << 8) | (r_info & 0xFF))
 
     new = bytearray(names)
     for s in shdrs:
@@ -566,6 +619,7 @@ def data_rodata_offset(path, data_sec, ro_sec):
     if ro_sec not in sec_names or rel_name not in sec_names or ".symtab" not in sec_names:
         return None
     ro_idx = sec_names.index(ro_sec)
+    data_sh = sh[sec_names.index(data_sec)]
     sym_sh = sh[sec_names.index(".symtab")]
     rel_sh = sh[sec_names.index(rel_name)]
     ro_syms = set()
@@ -577,5 +631,6 @@ def data_rodata_offset(path, data_sec, ro_sec):
     for k in range(rel_sh[5] // 8):
         r_off, r_info = struct.unpack_from("<II", d, rel_sh[4] + k * 8)
         if (r_info & 0xFF) == 2 and (r_info >> 8) in ro_syms:
-            offsets.append(r_off)
+            if struct.unpack_from("<I", d, data_sh[4] + r_off)[0] == 0:
+                offsets.append(r_off)
     return min(offsets) if offsets else None
