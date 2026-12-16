@@ -97,8 +97,8 @@ void DTX_Destroy(DtxObj *dtx) {
 }
 
 typedef void (*DtxUrpcFn)(void *obj, int *data, int nwords);
-extern DtxUrpcFn dtx_urpc_fn[];
-extern int dtx_urpc_obj[];
+DtxUrpcFn dtx_urpc_fn[64] = {0};
+int dtx_urpc_obj[64] = {0};
 void SJCRS_Lock(void);
 void SJCRS_Unlock(void);
 

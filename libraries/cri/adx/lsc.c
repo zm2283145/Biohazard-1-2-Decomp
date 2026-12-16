@@ -254,7 +254,7 @@ extern void *lsc_stat_obj;
 extern void *lsc_stat_usr;
 extern LscErrFunc lsc_err_func;
 extern void *lsc_err_obj;
-extern char lsc_err_msg[256];
+char lsc_err_msg[256] = {0};
 
 /* Registers the function called when a list has run out of files, with its two arguments; 0 takes it out. */
 // src: DW4 src/cri/lsc.c LSC_EntryChgStatFunc

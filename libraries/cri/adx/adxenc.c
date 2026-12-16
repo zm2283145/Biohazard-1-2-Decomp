@@ -63,7 +63,7 @@ struct AdxEnc {
     short outpan[2];        /* 0x2EA */
 }; /* size 0x2F0 */
 
-extern AdxEnc adxsje_obj[8];
+AdxEnc adxsje_obj[8] = {0};
 
 int ADXKEY_Finish(void);
 PredictFilt *pflt_create(int nsmpl);

@@ -24,7 +24,12 @@ int strlen();
 void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n);
 s32 flPS2psAddQueue(u32 *pkt);
 u32 convert_color_to_half_intensity(u32 c, s32 alphaOnly);
-extern u32 gSpritePacket[];        /* textured sprite packet */
+u32 gSpritePacket[20] = {
+    0x70000004, 0x00000000, 0x00000000, 0x00000000, 0x00008001,
+    0x64000000, 0x00535310, 0x00000000, 0x00000156, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
 #ifndef VERSION_F2
 extern u32 gSpritePacketAlt[];        /* a second one */
 #endif
@@ -66,7 +71,7 @@ void Net_DrawCountdown(void) {
     set_active_font_draw_order_second_entry(-2);
 }
 
-extern u32 gSpritePacket[];        /* textured sprite packet */
+
 #ifndef VERSION_F2
 extern u32 gSpritePacketAlt[];        /* a second one */
 #endif

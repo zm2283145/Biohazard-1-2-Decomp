@@ -26,7 +26,7 @@ struct DtrObj {
 };
 
 extern int dtr_init_cnt;
-extern DtrObj dtr_obj[32];
+DtrObj dtr_obj[32] = {0};
 
 /* The handle's state: 1 while it is copying, 0 when stopped. */
 // src: DW4 src/cri/dtr.c DTR_GetStat

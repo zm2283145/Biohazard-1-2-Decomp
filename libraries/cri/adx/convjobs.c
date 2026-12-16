@@ -7,7 +7,7 @@
 #include "cri/adxdcd.h"
 
 extern int adxpd_odd_block_error;
-extern AdxPdObj adxpd_obj[ADXPD_MAX_OBJ];
+AdxPdObj adxpd_obj[ADXPD_MAX_OBJ] = {0};
 
 /* Clears all decode jobs. */
 // src: DW4 src/cri/convjobs.c ADXPD_Init

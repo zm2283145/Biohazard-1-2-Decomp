@@ -8,7 +8,7 @@
 
 extern AdxErrFunc adxerr_func;
 extern void *adxerr_obj;
-extern char adxerr_msg[256];
+char adxerr_msg[256] = {0};
 extern char adxerr_digits[32];
 extern char D_0021B8A8[];
 

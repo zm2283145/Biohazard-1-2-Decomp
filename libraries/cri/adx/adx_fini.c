@@ -15,8 +15,8 @@
 
 extern Char8* volatile adxf_build;
 extern Sint32 adxf_init_cnt;
-extern ADX_FS adxf_obj[ADXF_OBJ_MAX];
-extern ADXF_PTINFO* adxf_ptinfo[ADXF_PART_MAX];
+ADX_FS adxf_obj[ADXF_OBJ_MAX] = {0};
+ADXF_PTINFO* adxf_ptinfo[ADXF_PART_MAX] = {0};
 extern Sint32 adxf_ocbi_fg;
 extern ADXF_CMD_HSTRY adxf_cmd_hstry[ADXF_CMD_HSTRY_MAX];
 extern Sint16 adxf_cmd_ncall[ADXF_CMD_NUM_MAX];

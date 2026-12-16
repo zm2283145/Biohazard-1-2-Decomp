@@ -185,6 +185,7 @@ def compiled_functions(elf, module, rows, base, text, data=b""):
 
             table = b""
             ro_rels = ()
+            ro_syms = ()
             allowed = True
             need_ro = False
             fn_local = set(local)
@@ -210,11 +211,12 @@ def compiled_functions(elf, module, rows, base, text, data=b""):
                 ro_rels = tuple(rels[ro_section])
                 if any(k != "R_MIPS_32" or s not in (name, section) for _, k, s in ro_rels):
                     continue
+                ro_syms = tuple(mwo_sections.defined_objects(obj, ro_section))
             code = mwo_sections.section_bytes(obj, section)
             start = row["address"] - base
             if len(code) != row["size"] or not 0 <= start <= len(text) - len(code):
                 raise ValueError(f"{elf}.{module}: wrong JP size for {name}")
-            f = Function(name, row["source"], obj, code, refs, table, fn_local, ro_rels)
+            f = Function(name, row["source"], obj, code, refs, table, fn_local, ro_rels, ro_syms)
             jp_refs = references(f, text[start:start + len(code)])
             if jp_refs is not None and rodata_matches(f, row["address"], jp_refs, data, base + len(text)):
                 yield f

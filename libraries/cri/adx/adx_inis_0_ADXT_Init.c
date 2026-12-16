@@ -35,7 +35,7 @@ extern Sint32 adxt_svr_fs_id;
 
 extern Sint32 volatile adxt_vsync_cnt;
 
-extern ADX_TALK adxt_obj[ADXT_MAX_OBJ];
+ADX_TALK adxt_obj[ADXT_MAX_OBJ] = {0};
 
 Sint32 adxt_exec_tsvr(void* object);
 

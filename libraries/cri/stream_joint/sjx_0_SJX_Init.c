@@ -24,7 +24,7 @@ extern int sjx_iopheap;
 extern unsigned int sjx_iopwk;
 extern DtxObj *sjx_dtx;
 extern int sjx_wklen;
-extern char sjx_eewkbuf[SJX_EEWK_SIZE];
+char sjx_eewkbuf[SJX_EEWK_SIZE] = {0};
 void sjx_rcvcbf(void *obj, void *buf, int size);
 void sjx_sndcbf(void *obj, void *buf, int size);
 

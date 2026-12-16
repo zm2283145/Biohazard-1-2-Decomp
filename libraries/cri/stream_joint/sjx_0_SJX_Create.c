@@ -23,7 +23,7 @@ struct SjxObj {
     int iopsjx;
 };
 
-extern SjxObj sjx_obj[SJX_MAX_OBJ];
+SjxObj sjx_obj[SJX_MAX_OBJ] = {0};
 extern char D_0021F7D0[];
 
 /* Links a line of a joint on the EE with a joint on the IOP, so that its data goes over; 0 when all 32 links are

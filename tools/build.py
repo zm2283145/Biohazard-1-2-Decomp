@@ -458,7 +458,10 @@ class Library:
             else:
                 data_secs[sec] = None
                 self.dropped_syms.update(data_defs[sec])
-        sym_pairs = [(n, self.PREFIX + n) for n in used | {nm for ds in data_defs.values() for nm in ds}]
+        ro_defs = {nm for f in mine if f'.rodata.{f}' in sec_sizes
+                   for _, nm in mwo_sections.defined_objects(obj, f'.rodata.{f}')}
+        sym_pairs = [(n, self.PREFIX + n)
+                     for n in used | ro_defs | {nm for ds in data_defs.values() for nm in ds}]
         sym_pairs.extend((f, n) for f, n in names.items() if f != n)
         renames = obj.with_suffix(".renames")
         renames.write_text("".join(f"{old} {new}\n" for old, new in sorted(set(sym_pairs))))

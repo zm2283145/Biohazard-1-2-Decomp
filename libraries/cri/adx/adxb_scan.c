@@ -11,7 +11,7 @@
 #include "cri/string_2.h"
 
 extern void (*adxb_ahx_setextfunc)(void *ahx, unsigned short *keys);
-extern AdxbObj adxb_obj[16];
+AdxbObj adxb_obj[16] = {0};
 extern char D_0021B7E8[];
 extern char D_0021B808[];
 

@@ -37,9 +37,9 @@ Sint32 dvCiGetStat(DVG_CI handl);
 
 Sint32 dvCiIsExistFile(const Char8* fname);
 
-extern DVG_CI_OBJ dvg_ci_obj[DVG_CI_MAX_OBJ];
+DVG_CI_OBJ dvg_ci_obj[DVG_CI_MAX_OBJ] = {0};
 
-extern Char8 dvg_ci_fname[297];
+Char8 dvg_ci_fname[297] = {0};
 
 void dvci_call_errfn(void* obj, const Char8* msg);
 

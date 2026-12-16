@@ -78,6 +78,7 @@ class Function:
     table: bytes
     local: set
     table_relocations: tuple = ()
+    ro_symbols: tuple = ()
 
 
 def compile_gameplay(game, manifest, *, pal_actors=False):
@@ -672,6 +673,10 @@ def corroborate(placements, evidence=None):
     uses = defaultdict(lambda: defaultdict(set))
     for start, f, symbols in placements:
         uses[f.name][start].add(start)
+        own_tables = [address for name, address in symbols.items() if own_rodata(f, name)]
+        if f.table and len(own_tables) == 1:
+            for st_val, ro_sym in f.ro_symbols:
+                uses[ro_sym][own_tables[0] + st_val].add(start)
         for name, address in symbols.items():
             if not own_rodata(f, name) or name.startswith(".rodata."):
                 uses[name][address].add(start)
@@ -709,6 +714,10 @@ def link(directory, overlay, load, size, selected, header=64):
             raise ValueError(f"{f.name}: inconsistent target")
         if table is not None and externs.pop(".rodata." + f.name, table) != table:
             raise ValueError(f"{f.name}: inconsistent shared rodata target")
+        if table is not None:
+            for st_val, ro_sym in f.ro_symbols:
+                if externs.pop(ro_sym, table + st_val) != table + st_val:
+                    raise ValueError(f"{f.name}: inconsistent rodata symbol {ro_sym}")
     if any(name.startswith(".") for name in externs):
         raise ValueError("unplaced section symbol in regional link")
 

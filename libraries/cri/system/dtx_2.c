@@ -27,7 +27,7 @@ extern intptr_t dtx_rpc_snd_buf[64];
 
 void DTX_ExecServer();
 
-extern DTX_OBJ dtx_clnt[DTX_MAX_OBJ];
+DTX_OBJ dtx_clnt[DTX_MAX_OBJ] = {0};
 
 extern sceSifClientData dtx_cd;
 
@@ -220,6 +220,6 @@ void DTX_ExecServer()  {
 
 extern Sint32 dtx_init_cnt;
 
-extern DTX_OBJ dtx_clnt[DTX_MAX_OBJ];
+
 
 extern sceSifClientData dtx_cd;

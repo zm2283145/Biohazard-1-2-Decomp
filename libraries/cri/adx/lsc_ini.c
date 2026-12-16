@@ -19,7 +19,7 @@ extern Char8* volatile lsc_build;
 
 extern Sint32 lsc_init_cnt;
 
-extern LSC_OBJ lsc_obj[LSC_MAX_OBJ];
+LSC_OBJ lsc_obj[LSC_MAX_OBJ] = {0};
 
 void lsc_EntrySvrInt();
 

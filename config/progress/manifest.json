@@ -1,5 +1,5 @@
 {
-  "inputs": "5857e0d9c36ebb494864cb99afa0934733556d775702ef18397bbabfd00b7128",
+  "inputs": "73e5a19af3ebdf2c4132a881087abbc7fdec85e1e141b5d6a263699794c50b41",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,15 +12,69 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "1f528260eaa4bc1158edd44fe7bd5dc1b5cd95069f64ed230255e89180f5e8c2",
+    "report": "d4aca711592edd3c5ceae0f3c5314f8e060543b156e906ca256d6cb219536211",
     "audit": "6a1c354dbb1d22949a0811e6ae28f5739f92c0d8d25ee5c6e824ad7455566d0b",
     "tables": {
       "main": [
+        {
+          "source": "libraries/sony/libcdvd/cdvd000.c",
+          "section": ".data",
+          "address": 2006912,
+          "size": 4096
+        },
+        {
+          "source": "libraries/sony/libcdvd/cdvd000_scan.c",
+          "section": ".data",
+          "address": 2011264,
+          "size": 1056
+        },
+        {
+          "source": "libraries/sony/libkernl/libkernl_116508.c",
+          "section": ".data",
+          "address": 2017784,
+          "size": 1960
+        },
+        {
+          "source": "libraries/sony/libkernl/libkernl_116928.c",
+          "section": ".data",
+          "address": 2019776,
+          "size": 1896
+        },
         {
           "source": "libraries/cri/adx/adxamp.c",
           "section": ".data",
           "address": 2021776,
           "size": 776
+        },
+        {
+          "source": "libraries/cri/adx/adxau.c",
+          "section": ".data",
+          "address": 2022584,
+          "size": 512
+        },
+        {
+          "source": "libraries/cri/adx/adxb_scan.c",
+          "section": ".data",
+          "address": 2023128,
+          "size": 3648
+        },
+        {
+          "source": "libraries/cri/adx/adxerrs.c",
+          "section": ".data",
+          "address": 2026808,
+          "size": 256
+        },
+        {
+          "source": "libraries/cri/adx/adx_fini.c",
+          "section": ".data",
+          "address": 2027072,
+          "size": 2112
+        },
+        {
+          "source": "libraries/cri/adx/adx_inis_0_ADXT_Init.c",
+          "section": ".data",
+          "address": 2038088,
+          "size": 3136
         },
         {
           "source": "libraries/cri/adx/adxtinit.c",
@@ -53,10 +107,64 @@
           "size": 16384
         },
         {
+          "source": "libraries/cri/adx/adxenc.c",
+          "section": ".data",
+          "address": 2075872,
+          "size": 6016
+        },
+        {
           "source": "libraries/cri/adx/adxenc_0_pflt_create.c",
           "section": ".data",
           "address": 2082080,
           "size": 2304
+        },
+        {
+          "source": "libraries/cri/adx/adxstm_scan.c",
+          "section": ".data",
+          "address": 2084416,
+          "size": 3680
+        },
+        {
+          "source": "libraries/cri/adx/convjobs.c",
+          "section": ".data",
+          "address": 2088248,
+          "size": 960
+        },
+        {
+          "source": "libraries/cri/system/dtr.c",
+          "section": ".data",
+          "address": 2089352,
+          "size": 2048
+        },
+        {
+          "source": "libraries/cri/system/dtx_2.c",
+          "section": ".data",
+          "address": 2091440,
+          "size": 544
+        },
+        {
+          "source": "libraries/cri/system/dtx.c",
+          "section": ".data",
+          "address": 2092896,
+          "size": 512
+        },
+        {
+          "source": "libraries/cri/files/dvci_2.c",
+          "section": ".data",
+          "address": 2093536,
+          "size": 3177
+        },
+        {
+          "source": "libraries/cri/adx/lsc.c",
+          "section": ".data",
+          "address": 2098544,
+          "size": 256
+        },
+        {
+          "source": "libraries/cri/adx/lsc_ini.c",
+          "section": ".data",
+          "address": 2098832,
+          "size": 9088
         },
         {
           "source": "libraries/cri/adx/ps2rna.c",
@@ -65,10 +173,22 @@
           "size": 8192
         },
         {
+          "source": "libraries/cri/adx/ps2_rna_scan.c",
+          "section": ".data",
+          "address": 2121216,
+          "size": 1536
+        },
+        {
           "source": "libraries/cri/adx/PS2RNA_Init.c",
           "section": ".data",
           "address": 2122752,
           "size": 2264
+        },
+        {
+          "source": "libraries/cri/stream_joint/sj_mem_0_SJMEM_Init.c",
+          "section": ".data",
+          "address": 2125088,
+          "size": 1152
         },
         {
           "source": "libraries/cri/stream_joint/sj_rbf.c",
@@ -87,6 +207,18 @@
           "section": ".data",
           "address": 2145816,
           "size": 472
+        },
+        {
+          "source": "libraries/cri/stream_joint/sjx_0_SJX_Create.c",
+          "section": ".data",
+          "address": 2146320,
+          "size": 640
+        },
+        {
+          "source": "libraries/cri/stream_joint/sjx_0_SJX_Init.c",
+          "section": ".data",
+          "address": 2146968,
+          "size": 2256
         },
         {
           "source": "libraries/sony/libmpeg/sequence.c",
@@ -9964,6 +10096,12 @@
           "size": 256
         },
         {
+          "source": "src/online/lobby/menus/countdown_and_sprites.c",
+          "section": ".data",
+          "address": 6187888,
+          "size": 80
+        },
+        {
           "source": "libraries/access/ask_kana_kanji/imev.c",
           "section": ".data",
           "address": 6188176,
@@ -10000,6 +10138,12 @@
           "size": 30
         },
         {
+          "source": "src/online/lobby/keyboard/f_hk.c",
+          "section": ".data",
+          "address": 6198224,
+          "size": 528
+        },
+        {
           "source": "libraries/open_source/zlib/inftrees.c",
           "section": ".data",
           "address": 6201312,
@@ -10010,6 +10154,12 @@
           "section": ".data",
           "address": 6205408,
           "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".data",
+          "address": 6205744,
+          "size": 32
         },
         {
           "name": "Lobby_RunFrame",
@@ -11764,6 +11914,12 @@
           "size": 404
         },
         {
+          "source": "libraries/rsa/rcom/obj_0015A2E0.gcc.c",
+          "section": ".data",
+          "address": 7700032,
+          "size": 504
+        },
+        {
           "name": "_sce_dnas2_symbol15",
           "address": 7818496,
           "size": 120
@@ -11889,6 +12045,11 @@
           "size": 4096
         },
         {
+          "name": "func_00704AB8",
+          "address": 7835664,
+          "size": 256
+        },
+        {
           "name": "func_007071C0",
           "address": 7836320,
           "size": 58
@@ -11948,6 +12109,12 @@
           "size": 256
         },
         {
+          "source": "libraries/sony/libhttp/http_vectors.c",
+          "section": ".data",
+          "address": 7426048,
+          "size": 256
+        },
+        {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
           "section": ".data",
           "address": 7426608,
@@ -11958,6 +12125,12 @@
           "section": ".data",
           "address": 7427368,
           "size": 4696
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB2E68.c",
+          "section": ".data",
+          "address": 7432576,
+          "size": 128
         },
         {
           "source": "libraries/rsa/sslc/func_00BB6AA8.c",
@@ -11982,6 +12155,30 @@
           "section": ".data",
           "address": 7439112,
           "size": 404
+        },
+        {
+          "source": "libraries/rsa/rcom/obj_0015A2E0.gcc.c",
+          "section": ".data",
+          "address": 7440176,
+          "size": 504
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCA090.c",
+          "section": ".data",
+          "address": 7440928,
+          "size": 320
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCC150.c",
+          "section": ".data",
+          "address": 7441464,
+          "size": 1400
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BD4F20.c",
+          "section": ".data",
+          "address": 7443072,
+          "size": 128
         },
         {
           "source": "src/online/secure_web/cp_http.c",
@@ -12126,6 +12323,12 @@
           "size": 39
         },
         {
+          "source": "libraries/rsa/sslc/func_00BCA090.c",
+          "section": ".rodata",
+          "address": 7461008,
+          "size": 116
+        },
+        {
           "name": "ssl_verify_alarm_type",
           "address": 7461136,
           "size": 196
@@ -12134,6 +12337,12 @@
           "name": "ssl3_alert_code",
           "address": 7461376,
           "size": 404
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCC150.c",
+          "section": ".rodata",
+          "address": 7461832,
+          "size": 665
         },
         {
           "name": "ssl3_ctrl",
@@ -12164,6 +12373,11 @@
           "name": "des_set_key",
           "address": 7463328,
           "size": 4096
+        },
+        {
+          "name": "des_set_odd_parity",
+          "address": 7467424,
+          "size": 256
         },
         {
           "name": "ssl_create_cipher_list",
@@ -12217,6 +12431,24 @@
         }
       ],
       "single": [
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8626848,
+          "size": 1416
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8628352,
+          "size": 24
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8630016,
+          "size": 12
+        },
         {
           "name": "dispatch_single_gameplay_message",
           "address": 8630480,
@@ -12330,6 +12562,30 @@
       ],
       "netaq": [
         {
+          "source": "src/online/game_session/aq02.c",
+          "section": ".data",
+          "address": 8537520,
+          "size": 44
+        },
+        {
+          "source": "src/online/game_session/aq02.c",
+          "section": ".data",
+          "address": 8537568,
+          "size": 44
+        },
+        {
+          "source": "src/online/game_session/aq02.c",
+          "section": ".data",
+          "address": 8537616,
+          "size": 44
+        },
+        {
+          "source": "src/online/game_session/aq_leaf.c",
+          "section": ".data",
+          "address": 8537664,
+          "size": 64
+        },
+        {
           "name": "dispatch_received_control_channel",
           "address": 8537936,
           "size": 36
@@ -12355,15 +12611,69 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "bbb5e6ed8b29cc5603bbd95e3f1821475d3dfcf48405698623155dbff41d5c39",
+    "report": "df36ead942f6c9d9f34142a7b8e784a2c41c3e1552bca081145c7b3bf9df64ed",
     "audit": "e61e3a9a244f0a4a62da0fe4c67298729b14cabfe1fc3c0f448a723e769d46b0",
     "tables": {
       "main": [
+        {
+          "source": "libraries/sony/libcdvd/cdvd000.c",
+          "section": ".data",
+          "address": 2023424,
+          "size": 4096
+        },
+        {
+          "source": "libraries/sony/libcdvd/cdvd000_scan.c",
+          "section": ".data",
+          "address": 2027776,
+          "size": 1056
+        },
+        {
+          "source": "libraries/sony/libkernl/libkernl_116508.c",
+          "section": ".data",
+          "address": 2034296,
+          "size": 1960
+        },
+        {
+          "source": "libraries/sony/libkernl/libkernl_116928.c",
+          "section": ".data",
+          "address": 2036288,
+          "size": 1896
+        },
         {
           "source": "libraries/cri/adx/adxamp.c",
           "section": ".data",
           "address": 2038288,
           "size": 776
+        },
+        {
+          "source": "libraries/cri/adx/adxau.c",
+          "section": ".data",
+          "address": 2039096,
+          "size": 512
+        },
+        {
+          "source": "libraries/cri/adx/adxb_scan.c",
+          "section": ".data",
+          "address": 2039640,
+          "size": 3648
+        },
+        {
+          "source": "libraries/cri/adx/adxerrs.c",
+          "section": ".data",
+          "address": 2043320,
+          "size": 256
+        },
+        {
+          "source": "libraries/cri/adx/adx_fini.c",
+          "section": ".data",
+          "address": 2043584,
+          "size": 2112
+        },
+        {
+          "source": "libraries/cri/adx/adx_inis_0_ADXT_Init.c",
+          "section": ".data",
+          "address": 2054600,
+          "size": 3136
         },
         {
           "source": "libraries/cri/adx/adxtinit.c",
@@ -12396,10 +12706,64 @@
           "size": 16384
         },
         {
+          "source": "libraries/cri/adx/adxenc.c",
+          "section": ".data",
+          "address": 2092384,
+          "size": 6016
+        },
+        {
           "source": "libraries/cri/adx/adxenc_0_pflt_create.c",
           "section": ".data",
           "address": 2098592,
           "size": 2304
+        },
+        {
+          "source": "libraries/cri/adx/adxstm_scan.c",
+          "section": ".data",
+          "address": 2100928,
+          "size": 3680
+        },
+        {
+          "source": "libraries/cri/adx/convjobs.c",
+          "section": ".data",
+          "address": 2104760,
+          "size": 960
+        },
+        {
+          "source": "libraries/cri/system/dtr.c",
+          "section": ".data",
+          "address": 2105864,
+          "size": 2048
+        },
+        {
+          "source": "libraries/cri/system/dtx_2.c",
+          "section": ".data",
+          "address": 2107952,
+          "size": 544
+        },
+        {
+          "source": "libraries/cri/system/dtx.c",
+          "section": ".data",
+          "address": 2109408,
+          "size": 512
+        },
+        {
+          "source": "libraries/cri/files/dvci_2.c",
+          "section": ".data",
+          "address": 2110048,
+          "size": 3177
+        },
+        {
+          "source": "libraries/cri/adx/lsc.c",
+          "section": ".data",
+          "address": 2115056,
+          "size": 256
+        },
+        {
+          "source": "libraries/cri/adx/lsc_ini.c",
+          "section": ".data",
+          "address": 2115344,
+          "size": 9088
         },
         {
           "source": "libraries/cri/adx/ps2rna.c",
@@ -12408,10 +12772,22 @@
           "size": 8192
         },
         {
+          "source": "libraries/cri/adx/ps2_rna_scan.c",
+          "section": ".data",
+          "address": 2137728,
+          "size": 1536
+        },
+        {
           "source": "libraries/cri/adx/PS2RNA_Init.c",
           "section": ".data",
           "address": 2139264,
           "size": 2264
+        },
+        {
+          "source": "libraries/cri/stream_joint/sj_mem_0_SJMEM_Init.c",
+          "section": ".data",
+          "address": 2141600,
+          "size": 1152
         },
         {
           "source": "libraries/cri/stream_joint/sj_rbf.c",
@@ -12430,6 +12806,18 @@
           "section": ".data",
           "address": 2162328,
           "size": 472
+        },
+        {
+          "source": "libraries/cri/stream_joint/sjx_0_SJX_Create.c",
+          "section": ".data",
+          "address": 2162832,
+          "size": 640
+        },
+        {
+          "source": "libraries/cri/stream_joint/sjx_0_SJX_Init.c",
+          "section": ".data",
+          "address": 2163480,
+          "size": 2256
         },
         {
           "source": "libraries/sony/libmpeg/sequence.c",
@@ -22487,6 +22875,12 @@
           "size": 256
         },
         {
+          "source": "src/online/lobby/menus/countdown_and_sprites.c",
+          "section": ".data",
+          "address": 6182416,
+          "size": 80
+        },
+        {
           "source": "libraries/access/ask_kana_kanji/imev.c",
           "section": ".data",
           "address": 6182816,
@@ -22523,6 +22917,12 @@
           "size": 30
         },
         {
+          "source": "src/online/lobby/keyboard/f_hk.c",
+          "section": ".data",
+          "address": 6192896,
+          "size": 528
+        },
+        {
           "source": "libraries/open_source/zlib/inftrees.c",
           "section": ".data",
           "address": 6196208,
@@ -22533,6 +22933,12 @@
           "section": ".data",
           "address": 6200304,
           "size": 256
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".data",
+          "address": 6200640,
+          "size": 32
         },
         {
           "name": "func_00540500",
@@ -24306,6 +24712,12 @@
           "size": 404
         },
         {
+          "source": "libraries/rsa/rcom/obj_0015A2E0.gcc.c",
+          "section": ".data",
+          "address": 7617600,
+          "size": 504
+        },
+        {
           "name": "_sce_dnas2_symbol15",
           "address": 7647232,
           "size": 120
@@ -24431,6 +24843,11 @@
           "size": 4096
         },
         {
+          "name": "func_006F41F0",
+          "address": 7664400,
+          "size": 256
+        },
+        {
           "name": "func_006F68F8",
           "address": 7665056,
           "size": 58
@@ -24490,6 +24907,12 @@
           "size": 256
         },
         {
+          "source": "libraries/sony/libhttp/http_vectors.c",
+          "section": ".data",
+          "address": 7356416,
+          "size": 256
+        },
+        {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
           "section": ".data",
           "address": 7356976,
@@ -24500,6 +24923,12 @@
           "section": ".data",
           "address": 7357736,
           "size": 4696
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BB2E68.c",
+          "section": ".data",
+          "address": 7362944,
+          "size": 128
         },
         {
           "source": "libraries/rsa/sslc/func_00BB6AA8.c",
@@ -24524,6 +24953,30 @@
           "section": ".data",
           "address": 7369480,
           "size": 404
+        },
+        {
+          "source": "libraries/rsa/rcom/obj_0015A2E0.gcc.c",
+          "section": ".data",
+          "address": 7370544,
+          "size": 504
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCA090.c",
+          "section": ".data",
+          "address": 7371296,
+          "size": 320
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCC150.c",
+          "section": ".data",
+          "address": 7371832,
+          "size": 1400
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BD4F20.c",
+          "section": ".data",
+          "address": 7373440,
+          "size": 128
         },
         {
           "source": "src/online/secure_web/cp_http.c",
@@ -24668,6 +25121,12 @@
           "size": 39
         },
         {
+          "source": "libraries/rsa/sslc/func_00BCA090.c",
+          "section": ".rodata",
+          "address": 7391376,
+          "size": 116
+        },
+        {
           "name": "ssl_verify_alarm_type",
           "address": 7391504,
           "size": 196
@@ -24676,6 +25135,12 @@
           "name": "ssl3_alert_code",
           "address": 7391744,
           "size": 404
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCC150.c",
+          "section": ".rodata",
+          "address": 7392200,
+          "size": 665
         },
         {
           "name": "ssl3_ctrl",
@@ -24706,6 +25171,11 @@
           "name": "des_set_key",
           "address": 7393696,
           "size": 4096
+        },
+        {
+          "name": "des_set_odd_parity",
+          "address": 7397792,
+          "size": 256
         },
         {
           "name": "ssl_create_cipher_list",
@@ -24766,6 +25236,24 @@
         }
       ],
       "single": [
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8315488,
+          "size": 1416
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8316928,
+          "size": 24
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8318592,
+          "size": 12
+        },
         {
           "name": "dispatch_single_gameplay_message",
           "address": 8332624,
@@ -24873,6 +25361,30 @@
         }
       ],
       "netaq": [
+        {
+          "source": "src/online/game_session/aq02.c",
+          "section": ".data",
+          "address": 8220464,
+          "size": 44
+        },
+        {
+          "source": "src/online/game_session/aq02.c",
+          "section": ".data",
+          "address": 8220512,
+          "size": 44
+        },
+        {
+          "source": "src/online/game_session/aq02.c",
+          "section": ".data",
+          "address": 8220560,
+          "size": 44
+        },
+        {
+          "source": "src/online/game_session/aq_leaf.c",
+          "section": ".data",
+          "address": 8220608,
+          "size": 64
+        },
         {
           "name": "dispatch_received_control_channel",
           "address": 8220880,

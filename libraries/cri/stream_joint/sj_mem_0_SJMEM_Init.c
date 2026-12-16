@@ -28,7 +28,7 @@ typedef struct {
 
 extern Sint32 sjmem_init_cnt;
 
-extern SJMEM_OBJ sjmem_obj[SJMEM_MAX_OBJ];
+SJMEM_OBJ sjmem_obj[SJMEM_MAX_OBJ] = {0};
 
 // src: SF3 src/anniversary/cri/libadxe/sj_mem.c SJMEM_Init
 void SJMEM_Init()  {

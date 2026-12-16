@@ -126,5 +126,21 @@ class RegionalObjects(unittest.TestCase):
         self.assertEqual(objects.exclude_overlapping_tables(disjoint), disjoint)
 
 
+
+    def test_live_rodata_object_symbol_corroborates_external_caller(self):
+        from us_gameplay import Function, corroborate
+
+        owner = Function("set_parity", "src/a.c", Path("a.o"), b"\0" * 32, [], b"\x01" * 16,
+                         set(), (), ((0, "odd_parity"),))
+        caller = Function("check_parity", "src/b.c", Path("b.o"), b"\0" * 32, [], b"", set())
+        placed = [
+            (0x100000, owner, {".rodata.set_parity": 0x200000}),
+            (0x100040, caller, {"odd_parity": 0x200000}),
+        ]
+        got = {f.name: (ext, tbl) for _, f, ext, tbl in corroborate(placed)}
+        self.assertEqual(got["set_parity"], ({}, 0x200000))
+        self.assertEqual(got["check_parity"], ({"odd_parity": 0x200000}, None))
+
+
 if __name__ == "__main__":
     unittest.main()

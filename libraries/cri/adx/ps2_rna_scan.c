@@ -22,7 +22,7 @@
 #include "cri/string_5.h"
 #define PS2RNA_MAX_OBJ 16
 
-extern ADXRNA_OBJ ps2rna_obj[PS2RNA_MAX_OBJ];
+ADXRNA_OBJ ps2rna_obj[PS2RNA_MAX_OBJ] = {0};
 
 extern ;
 
@@ -191,7 +191,7 @@ int PS2RNA_GetSjRmt(char *rna, int n) {
 }
 
 #define PS2RNA_MAX_OBJ 16
-extern ADXRNA_OBJ ps2rna_obj[PS2RNA_MAX_OBJ];
+
 extern char D_0021F430[], D_0021F458[], D_0021F480[]; /* the three error messages */
 
 /* Takes a free renderer for up to maxnch channels: an IOP stream per channel, the renderer on the IOP and the

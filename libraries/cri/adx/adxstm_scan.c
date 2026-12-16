@@ -10,7 +10,7 @@
 #include "cri/adxcrs.h"
 
 extern volatile int adxstmf_svr_busy;
-extern AdxStmObj adxstmf_obj[ADXSTM_MAX_OBJ];
+AdxStmObj adxstmf_obj[ADXSTM_MAX_OBJ] = {0};
 
 void adxstm_start_sub(AdxStmObj *stm);
 void ADXSTMF_ExecHndl(AdxStmObj *stm);

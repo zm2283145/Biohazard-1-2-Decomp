@@ -192,7 +192,7 @@ extern volatile int sceCdCbfunc_number;
 
 extern int _sceCd_ncmdrdata[24];
 
-extern int _sceCd_ncmdsdata[1024];
+int _sceCd_ncmdsdata[1024] __attribute__((aligned(64))) = {0};
 
 extern sceSifClientData _sceCd_cd_ncmd;
 

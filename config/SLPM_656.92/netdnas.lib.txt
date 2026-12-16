@@ -2584,7 +2584,7 @@
 = obj_cmp 0x006d7c58
 = obj_name_cmp 0x006d6f80
 = obj_name_hash 0x006d6ff8
-= odd_parity 0x0074f310
+jt des_set_odd_parity 0x0074f310 libraries/rsa/sslc/func_00BD4EA0.c
 = op_pop 0x006d9598
 = op_push 0x006d94a8
 = passwd_read_pw_string 0x006cecd0
@@ -2803,3 +2803,4 @@ jt tls1_generate_key_block 0x0074f700 libraries/rsa/sslc/ssl/t1_enc_key_block.c
 jt tls1_generate_master_secret 0x0074f768 libraries/rsa/sslc/ssl/t1_enc_master_secret.c
 jt des_set_key 0x0074e310 libraries/rsa/sslc/func_00BD4F90.c
 jt RC2_set_key 0x0074d7e0 libraries/rsa/sslc/crypto/rc2/rc2_skey_bn.c
+= D_00719280 0x00744790
