@@ -32,7 +32,6 @@ extern f32 *D_006FC040[];
 void update_actor_record_state_and_optional_type33_payload_candidate(DrawObjFull *o, s32 a, s32 b);
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, s32 layer, f32 frame, f32 speed);
 s32 Thing_TakeCandidateTarget(DrawObjFull *o);
-void request_spatial_actor_sound_bank12(DrawObjFull *o, s32 a, s32 b);
 s32 refresh_related_target_and_resource_choice_then_return_either_success_candidate(DrawObjFull *o);
 void switch_secondary_actor_to_target_policy_or_substate_seven_candidate(DrawObjFull *o);
 s32 reject_room_1b_or_nonvariant_two_room20(u8 a, u16 room);

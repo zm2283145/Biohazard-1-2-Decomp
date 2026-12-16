@@ -381,13 +381,13 @@ address,size,name,source
 0x54ada0,208,,
 0x54ae70,272,,
 0x54af80,96,,
-0x54afe0,432,,
+0x54afe0,428,RustedRods_SyncMotion,src/game/enemies/rusted_rods/rusted_rods.c
 0x54b190,160,,
 0x54b230,16,,
 0x54b240,96,,
 0x54b2a0,464,,
 0x54b470,240,,
-0x54b560,544,,
+0x54b560,544,RustedRods_StartDropAhead,src/game/enemies/rusted_rods/rusted_rods_3.c
 0x54b780,64,,
 0x54b7c0,160,,
 0x54b860,100,func_0055F500,src/game/player/player_13.c
@@ -3664,8 +3664,8 @@ address,size,name,source
 0x6783a0,144,,
 0x678430,68,clear_reaction_selector140,src/game/enemies/queen_leech/queen_leech.c
 0x678480,64,,
-0x6784c0,256,,
-0x6785c0,608,,
+0x6784c0,256,init_joint_oscillators,src/game/enemies/queen_leech/queen_leech_2.c
+0x6785c0,600,QueenLeech_StepJointSwing,src/game/enemies/queen_leech/queen_leech_2.c
 0x678820,160,,
 0x6788c0,16,,
 0x6788d0,32,,

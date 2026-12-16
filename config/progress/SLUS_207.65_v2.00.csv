@@ -381,13 +381,13 @@ address,size,name,source
 0x58ed80,208,,
 0x58ee50,272,,
 0x58ef60,96,,
-0x58efc0,432,,
+0x58efc0,428,RustedRods_SyncMotion,src/game/enemies/rusted_rods/rusted_rods.c
 0x58f170,156,func_0055EE70,src/game/not_sorted_yet/show_or_break_free.c
 0x58f210,16,,
 0x58f220,96,,
-0x58f280,464,,
+0x58f280,460,RustedRods_FallAndStrike,src/game/enemies/rusted_rods/rusted_rods.c
 0x58f450,240,func_0055F130,src/game/enemies/rusted_rods/rusted_rods_f1.c
-0x58f540,544,,
+0x58f540,544,RustedRods_StartDropAhead,src/game/enemies/rusted_rods/rusted_rods_3.c
 0x58f760,64,,
 0x58f7a0,148,func_0055F470,src/game/enemies/enemies.c
 0x58f840,100,func_0055F500,src/game/player/player_13.c
@@ -3731,7 +3731,7 @@ address,size,name,source
 0x6be3c0,448,,
 0x6be580,320,,
 0x6be6c0,864,,
-0x6bea20,656,,
+0x6bea20,648,func_0068C5D0,src/game/enemies/queen_leech/actions.c
 0x6becb0,32,,
 0x6becd0,480,func_0068C860,src/game/enemies/queen_leech/actions.c
 0x6beeb0,436,func_0068CA30,src/game/enemies/queen_leech/queen_leech.c
@@ -3746,7 +3746,7 @@ address,size,name,source
 0x6bfcb0,96,,
 0x6bfd10,192,func_0068D840,src/game/enemies/queen_leech/queen_leech_4.c
 0x6bfdd0,344,func_0068D900,src/game/enemies/queen_leech/queen_leech_3.c
-0x6bff30,1228,func_0068DA60,src/game/enemies/queen_leech/actions.c
+0x6bff30,1232,,
 0x6c0400,112,func_0068DF20,src/game/enemies/queen_leech/queen_leech_2.c
 0x6c0470,352,func_0068DF90,src/game/enemies/queen_leech/queen_leech_2.c
 0x6c05d0,304,func_0068E0F0,src/game/enemies/queen_leech/queen_leech_f1.c
@@ -3759,8 +3759,8 @@ address,size,name,source
 0x6c0f00,144,enter_idle_action_with_random_timer_when_global_640640_disallows_candidate,src/game/enemies/queen_leech/queen_leech.c
 0x6c0f90,68,clear_reaction_selector140,src/game/enemies/queen_leech/queen_leech.c
 0x6c0fe0,64,,
-0x6c1020,256,,
-0x6c1120,608,,
+0x6c1020,256,init_joint_oscillators,src/game/enemies/queen_leech/queen_leech_2.c
+0x6c1120,600,QueenLeech_StepJointSwing,src/game/enemies/queen_leech/queen_leech_2.c
 0x6c1380,160,,
 0x6c1420,16,,
 0x6c1430,32,,
@@ -4273,7 +4273,7 @@ address,size,name,source
 0x6eed80,704,,
 0x6ef040,148,func_006BBF30,src/game/enemies/severed_arms/severed_arms_4.c
 0x6ef0e0,72,enter_actor_6edec0_primary_three_and_classify_byte140_candidate,src/game/enemies/severed_arms/severed_arms_2.c
-0x6ef130,32,,
+0x6ef130,20,enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate,src/game/enemies/severed_arms/severed_arms_2.c
 0x6ef150,288,,
 0x6ef270,1200,,
 0x6ef720,976,apply_actor_pair_horizontal_separation,src/game/combat/hit_shapes/hit_shapes.c

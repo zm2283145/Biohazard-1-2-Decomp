@@ -31,6 +31,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006BBAC0` | Hides the actor and puts 0xFF in its byte 0x32 |
 | `func_006BBAD0` | Runs the handler for the actor's current substate |
 | `func_006BBAF0` | Hides the actor and starts motion 0, then puts it in action 1 |
+| `SeveredArms_TakeHit` | Resolves hit damage on the severed arms, interrupts any active grab, plays a hit sound, and starts the reaction or knockdown |
 
 ### [severed_arms_f1.c](severed_arms_f1.c)
 

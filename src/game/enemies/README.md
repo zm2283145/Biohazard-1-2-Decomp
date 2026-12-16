@@ -22,20 +22,20 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [gamma_hunter/](gamma_hunter) | Gamma hunter (type 23) | 35 |
 | [giant_bee/](giant_bee) | Giant bee (type 6) | 94 |
 | [giant_moth/](giant_moth) | Giant moth (type 9) | 30 |
-| [giant_spider/](giant_spider) | Giant spider (type 7) | 78 |
+| [giant_spider/](giant_spider) | Giant spider (type 7) | 81 |
 | [leechman/](leechman) | Leechman (type 27) | 63 |
 | [licker/](licker) | Licker (type 0) | 110 |
 | [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 17 |
 | [placement/](placement) | Placing the room's enemies, and running them every frame | 17 |
-| [queen_leech/](queen_leech) | Queen leech (type 19) | 39 |
+| [queen_leech/](queen_leech) | Queen leech (type 19) | 41 |
 | [regis_licker/](regis_licker) | Regis Licker (type 20) | 27 |
-| [rusted_rods/](rusted_rods) | Cluster of rusted steel rods (type 56) | 10 |
+| [rusted_rods/](rusted_rods) | Cluster of rusted steel rods (type 56) | 13 |
 | [scissortail/](scissortail) | Scissortail (type 36) | 63 |
-| [severed_arms/](severed_arms) | Pair of severed arms (type 59) | 38 |
+| [severed_arms/](severed_arms) | Pair of severed arms (type 59) | 39 |
 | [targeting/](targeting) | Angles, distances and choosing who to attack | 38 |
 | [tentacle_tip/](tentacle_tip) | Severed tentacle tip (type 55) | 36 |
 | [thanatos/](thanatos) | Thanatos Tyrant (type 43) | 46 |
-| [type_30/](type_30) | Enemy type 30, not identified | 61 |
+| [type_30/](type_30) | Enemy type 30, not identified | 63 |
 | [type_58/](type_58) | Enemy type 58, not identified | 17 |
 | [type_60/](type_60) | Enemy type 60, not identified | 12 |
 | [zombie/](zombie) | Zombie (type 1) | 592 |

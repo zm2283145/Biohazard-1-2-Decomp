@@ -74,58 +74,6 @@ void forward_actor_6f18a0_transition_code_one(Thing *t) {
     }
 }
 
-#ifdef NON_MATCHING   /* 8 of 63 instructions differ: the last loop's registers */
-/* How one joint sways. */
-typedef struct {
-    s8 unk0;
-    s8 unk1;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-    u8 pad8[6];
-    s16 unkE;
-    u8 pad10[6];
-    s16 unk16;
-    u8 pad18[2];
-    u8 unk1A;
-    u8 pad1B;
-} Joint1C;              /* 0x1C */
-
-extern Joint1C D_00720130[16];
-extern u8 D_006FB960[16];
-extern u8 D_0023BF7C;
-
-/* Sets the sixteen joints' sway to its start: the speeds by the frame rate, and one phase for each pair of joints. */
-void init_joint_oscillators(void) {
-    u8 count = D_0023BF7C;
-    s8 step = 2;
-    s16 i;
-    s16 k;
-    s16 scale = count;
-
-    for (i = 0; i < 16; i++) {
-        Joint1C *j = &D_00720130[i];
-
-        j->unk0 = 0;
-        j->unk1A = D_006FB960[i];
-        j->unk2 = 0;
-        j->unk4 = 0;
-        j->unk6 = 0x666;
-        j->unkE = 0x18A;
-        j->unkE = j->unkE * scale;
-        j->unk16 = 0;
-        j->unk16 = j->unk16 * scale;
-    }
-    for (k = 0; k < 16; k += 2) {
-        s32 q = step / count;
-
-        step += 12;
-        D_00720130[k].unk1 = q;
-        D_00720130[k + 1].unk1 = q;
-    }
-}
-#endif
-
 /* Starts action 5, step 0. */
 void enter_primary_five_saved_state(Thing *t) {
     t->act[0] = 5;

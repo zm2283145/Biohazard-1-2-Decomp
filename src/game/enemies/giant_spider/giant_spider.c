@@ -7,6 +7,7 @@
 #include "object.h"
 #include "script.h"
 #include "vu0.h"
+#include "giant_spider.h"
 
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
@@ -307,3 +308,76 @@ s16 compute_actor_6d_target_heading(AlignView *v, f32 *target) {
     }
     return r;
 }
+
+#ifdef VERSION_F1
+/* Resolves hit damage on the giant spider, releases an active grab, plays sound 6, updates the enemy-set status, and
+   picks the reaction or knockdown. */
+s32 Spider_TakeHit(Thing *t) {
+    DrawObjFull *attacker;
+    s8 death;
+
+    attacker = Thing_GetHeldObject(t);
+    t->partner = attacker;
+    if (t->grabAnswer == 1) {
+        t->grabAnswer = 0;
+        ((Thing *)attacker)->grabAnswer = 6;
+    }
+    t->hitWhere = (((Thing_GetPlayerAngle(t, attacker->kind) + 0x4000) & 0xFFFFU) >> 15);
+    D_006F74F0[t->hitKind](t, 7);
+    request_spatial_actor_sound_bank12(t, 6, 0);
+    if (t->damage > 0) {
+        clear_class_zero_actor_d2c_word_candidate(attacker);
+    }
+    death = apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(t, attacker, 1000);
+    if (death == 1) {
+        D_0071A075[t->set * 0x60] = 1;
+    } else if (death == 2) {
+        D_0071A075[t->set * 0x60] = 2;
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    if (t->act[0] == 2) {
+        t->contactFlags |= 1;
+        if (t->act[1] == 1) {
+            t->act[0] = 4;
+            t->act[1] = 0;
+        } else if (death != 0) {
+            select_actor_6d_classified_response_state_from_alignment_and_health_candidate(t);
+        } else {
+            select_actor_6d_unclassified_response_state_with_health_fallback_candidate(t);
+        }
+    } else if (t->act[0] == 3) {
+        if (death != 0 && t->act[1] == 0) {
+            select_actor_6d_classified_response_state_from_alignment_and_health_candidate(t);
+        } else {
+            initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(
+                D_0023B0E0, (Knock *)((SpiderKnocks *)t)->hitSlots);
+            return 2;
+        }
+    } else if (t->act[0] == 4) {
+        if (death == 1 && (t->act[1] == 0 || t->act[1] == 3)) {
+            t->act[0] = 4;
+            t->act[1] += 2;
+        } else {
+            initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(
+                D_0023B0E0, (Knock *)((SpiderKnocks *)t)->hitSlots);
+            return 2;
+        }
+    } else if (t->act[1] == 7) {
+        initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(
+            D_0023B0E0, (Knock *)((SpiderKnocks *)t)->hitSlots);
+        return 2;
+    } else if (t->act[1] == 6) {
+        initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(
+            D_0023B0E0, (Knock *)((SpiderKnocks *)t)->hitSlots);
+        return 2;
+    } else if (death != 0) {
+        select_actor_6d_classified_response_state_from_alignment_and_health_candidate(t);
+    } else {
+        select_actor_6d_unclassified_response_state_with_health_fallback_candidate(t);
+    }
+    t->act[2] = 0;
+    t->act[3] = 0;
+    return 1;
+}
+#endif

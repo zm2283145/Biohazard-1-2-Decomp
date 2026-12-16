@@ -1,5 +1,5 @@
 {
-  "inputs": "fbd3c2317d2b2c0abc7fdc813bd23d0a4d2f0627383ab2f9a478b00975d4dcf8",
+  "inputs": "47b7e984324894485b493cd5a4c7812d76cf485c4ab68e883851da526fbf639e",
   "tools": {
     "us_gameplay.py": "e1e36e84dd5df56b543369ac25963fddda1c00e954d1ad4e3a8bb6c8bc6b84e8",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "966f267d87b86be937f7c73c0f7891c90afc82bab0a332289cf075564d5b49b9",
-    "objects": "defd1a42abf458b1d86e8df85909a637ed1f1ffacec23f84f4acbfa0b0ac7ccb",
-    "report": "31a83b461a6f9091fb5db4c4246cbff0131b49c3d51485330fea490b674e4fb9",
+    "audit": "4fa0c6ae7a3c64e2070ee98939082e9fe2ab9d8fb74f87d3ec58c8f19199a2ba",
+    "objects": "ce5384720477d777e6fdd8c887ae167955bf47aa163fa60b8bd83a6e996055a3",
+    "report": "ad87d710b969f21d2400d4fa34cf716833e13d2339ab30df5cbabd6d70fbfae9",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -394,6 +394,11 @@
         "size": 92
       },
       {
+        "name": "QueenLeech_StepJointSwing",
+        "address": 7605136,
+        "size": 24
+      },
+      {
         "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
         "address": 7605392,
         "size": 24
@@ -424,9 +429,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "760236eaff4386b5b3f882fc90cebabcca8bd2850567e2a0177dfbdeb80dc96c",
-    "objects": "f070446ccde3ef147c697c9e0eef2e0be9a85b2ba3ff34b71154ddd1b77af33e",
-    "report": "56b3ddb302884ed28c42696b85b837e29cf6e9b3257eb9a1dc953376cfecef31",
+    "audit": "88f5b97f8bb510d1371f92237ecae0d25f191a92e13827e84449ad7c578f5f7e",
+    "objects": "4eff23563cdbc4f36a3d72a348d928bd5ff41fd3b57360227d14721aaeff81e3",
+    "report": "dc5a3d61c20804c0e873469eeb83dd6e50d40df65223249a2725a6d9796c1919",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -809,6 +814,11 @@
         "size": 92
       },
       {
+        "name": "QueenLeech_StepJointSwing",
+        "address": 7605904,
+        "size": 24
+      },
+      {
         "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
         "address": 7606160,
         "size": 24
@@ -839,9 +849,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "145e151566060d2dff701f8b783c904a45e4854cd25501839b8e80694654a4d7",
-    "objects": "43ce5e76d327db152aa4e83d3878fafa32e936c403e7a612e43ef69f6959fae2",
-    "report": "c29f39aa5cdc75975e6ca517bafed6980c6693de5464145626d3241caab9788a",
+    "audit": "be16dd7e881932f6e765b3fea5fa4cec3097982e2d65d3ed0ac503f147ab2dc0",
+    "objects": "412e2c9a6f47a815f8b4d6557da015cd5b146a28915df68a0701a863a7eb7162",
+    "report": "1468ea6a9f1681c9f15b416272129d481a374eb751b4acb984a61064f2cedc6a",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -1107,6 +1117,11 @@
         "name": "func_00683340",
         "address": 8007440,
         "size": 28
+      },
+      {
+        "name": "QueenLeech_StepJointSwing",
+        "address": 8008144,
+        "size": 24
       },
       {
         "name": "play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate",

@@ -2,12 +2,12 @@
 #define LEECHMAN_H
 
 #include "common.h"
+#include "enemy_hit.h"
 #include "item.h"
 #include "object.h"
 #include "thing.h"
 
 typedef struct SndOwner SndOwner;
-typedef struct Knock Knock;
 
 typedef struct {
 #if defined(VERSION_F2) || defined(VERSION_F1_PAL)
@@ -49,8 +49,6 @@ extern Vec3 D_006D6FD8;
 extern Vec3 D_006D6FE8;
 extern Vec3 D_006D6FF8;
 extern LeechmanSpeed D_006F4DC0[];
-extern void (*D_006F74F0[])(Thing *t, u8 enemyType);
-extern EnemySet D_0071A030[];
 
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void activate_actor_animation_track_banks(DrawObjFull *o);
@@ -73,13 +71,7 @@ void func_00542390(Thing *t);
 s32 copy_room_position_candidate_when_signed_index_in_range_candidate(f32 *out, u8 room, s8 index);
 void select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(void *o, u8 model);
 u16 Thing_GetPlayerBackAngle(Thing *t, s8 p);
-u16 Thing_GetPlayerAngle(Thing *t, s8 p);
-void *Thing_GetHeldObject(Thing *t);
-void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
-s32 apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(Thing *t, void *p, s16 lim);
 u8 select_actor_collision_numeric_mask_by_category_and_session_mode_candidate(DrawObjFull *obj);
-void Net_ReportHit(DrawObjFull *o);
-void initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(u8 *args, Knock *ks);
 
 void Leechman_RunAction1(Thing *t);
 void Leechman_ChaseTarget(Thing *t);

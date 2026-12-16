@@ -4,6 +4,7 @@
 #include "common.h"
 #include "ver.h"
 #include "enemy.h"
+#include "enemy_type30.h"
 
 #ifdef VERSION_F2
 #define configure_all_animation_tracks_from_category_motion_descriptor_candidate func_0057CC60
@@ -541,4 +542,155 @@ s32 func_005DD8A0(Enemy *t) {
     t->act[2] = 0;
     t->act[3] = 0;
     return 1;
+}
+
+/* Action 2, step 0: leaps toward its target, attaches in mid-air when a target bone slot opens, or lands into action 1
+   step 4. */
+void Type30_LeapAtTarget(Enemy *t) {
+    FlightView *v = (FlightView *)t;
+    Vec3 dists = D_006DAD70;
+    Vec3 heights = D_006DAD80;
+    Vec3 dir = { 0.0f };
+    Vec3 off = D_006DAD90;
+    f32 floorY;
+
+    if (t->target == NULL) {
+        return;
+    }
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(t, 5);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->act[2]++;
+        }
+        break;
+    case 2: {
+        f32 dur;
+
+        t->act[2]++;
+        t->noFloor = 1;
+        t->timer3 = 0;
+        dur = derive_actor_60bd20_symmetric_ballistic_duration_and_vertical_step_candidate(t, (&heights.x)[t->act[3]],
+                                                                                           7.0f);
+        dir.z = (&dists.x)[t->act[3]] / dur;
+        flvecRotY(&dir.x, D_00239E18 * (f32)(s32)(u16)t->rot[1] / 65536.0f);
+        v->velocity.x = dir.x;
+        v->velocity.z = dir.z;
+        v->rate = 28.0f / D_0023BF7C / dur;
+        switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(t, 6);
+        flvecRotY(&off.x, D_00239E18 * (f32)(s32)(u16)t->rot[1] / 65536.0f);
+        func_003404F0(t->pos, t->pos, &off.x);
+        break;
+    }
+    case 3:
+        t->noFloor = 1;
+        func_003404F0(t->pos, t->pos, &v->velocity.x);
+        v->velocity.y -= t->accel[1];
+        floorY = t->floorY;
+        if (tick_actor_animation_tracks_candidate(t, v->rate) > 0) {
+            t->act[2]++;
+        } else if (t->motionTracks[0].frame >= 14.0f) {
+            if (t->timer3 == 0) {
+                t->timer3 = 1;
+                t->contactFlags &= ~1;
+                attach_contact_descriptor_from_three_banks_to_owner_packet(t, 21, 1);
+            } else {
+                if ((s8)test_entity_reference_descriptor_resolves_to_object_candidate(t) != 0 &&
+                    (s8)select_nearest_free_target_model_attachment_slot_candidate(t) != 0) {
+                    t->contactFlags |= 1;
+                    save_actor_60bd20_previous_state_and_reset_seed_transition_candidate(t, 2, 1);
+                    return;
+                }
+                if (25.0f + floorY >= t->pos[1]) {
+                    t->act[2]++;
+                }
+            }
+        }
+        break;
+    case 4:
+        t->act[2]++;
+        t->pos[1] = t->floorY;
+        t->contactFlags |= 1;
+        switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(t, 7);
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            save_actor_60bd20_previous_state_and_reset_seed_transition_candidate(t, 1, 4);
+        }
+        break;
+    }
+}
+
+/* Action 3, step 2: falls backward from the held partner to the floor with motion 13, then enters action 4 at step 0 or
+   step 3 by health. */
+void Type30_FallFromTarget(Enemy *t) {
+    FlightView *v = (FlightView *)t;
+    Enemy *partner = t->partner;
+    Vec3 diff;
+    Vec3 dir;
+    f32 h;
+
+    switch (t->act[2]) {
+    case 10:
+        t->hp = 0;
+        t->act[2] = 0;
+        /* fall through */
+    case 0:
+        t->act[2]++;
+        t->noFloor = 1;
+        if (partner != NULL) {
+            t->rot[1] = Thing_GetPlayerBackAngle(t, partner->kind);
+            func_00340410(&diff.x, t->pos, partner->pos);
+            {
+                f32 len = flvecCalcLength(&diff.x);
+
+                if (len > 0.0f) {
+                    func_003405D0(&v->velocity.x, &diff.x, 10.0f / len);
+                } else {
+                    v->velocity.z = 0.0f;
+                    v->velocity.y = 0.0f;
+                    v->velocity.x = 0.0f;
+                }
+            }
+        } else {
+            dir = D_006DADD0;
+            flvecRotY(&dir.x, D_00239E18 * (f32)(s32)(u16)t->rot[1] / 65536.0f);
+            v->velocity = dir;
+        }
+        h = t->pos[1] - t->floorY;
+        v->rate = h;
+        if (h <= D_00239E14) {
+            v->rate = D_00239E14;
+        }
+        initialize_variant_f_vertical_flight_count_from_height_candidate_005DDCD0(t, v->rate, 0.0f);
+        if (t->timer1 > 0) {
+            v->rate = 20.0f / D_0023BF7C / t->timer1;
+        } else {
+            v->rate = 1.0f;
+        }
+        switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(t, 13);
+        break;
+    case 1:
+        t->noFloor = 1;
+        v->velocity.y -= t->accel[1];
+        func_003404F0(t->pos, t->pos, &v->velocity.x);
+        if (--t->timer1 < 0) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+        }
+        tick_actor_animation_tracks_candidate(t, v->rate);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            if (t->hp > 0) {
+                save_actor_60bd20_previous_state_and_reset_seed_transition_candidate(t, 4, 0);
+            } else {
+                save_actor_60bd20_previous_state_and_reset_seed_transition_candidate(t, 4, 3);
+            }
+        }
+        break;
+    }
 }

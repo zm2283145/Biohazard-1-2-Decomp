@@ -2,35 +2,17 @@
 /* Pair of severed arms (type 59). */
 
 #include "common.h"
-#include "thing.h"
+#include "severed_arms.h"
 #include "ver.h"
 
-extern void (*D_0023B270[2])(Thing *t);
-extern void (*D_0023B278[2])(Thing *t);
-extern void (*D_0023B254[2])(Thing *t);
-extern void (*D_0023B258[2])(Thing *t);
-void activate_actor_animation_track_banks(Thing *t);
-void func_006BBF30(Thing *t, s32 motion);
-u16 random_number(s32 n);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-s32 Thing_PickTarget(Thing *t, s32 range);
+s16 func_00346C50(const f32 *a, const f32 *b);
+void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, s32 step);
 
 typedef struct {
     u8 pad[0x10];
     s16 timer;
 } TimerView;
-
-void request_spatial_actor_sound_bank12(Thing *t, s32 sound, s32 a);
-void func_006BBB60(Thing *t, s32 a, s32 b);
-
-extern u8 D_0023BF7C;
-/* match: declared with 2 entries (8 bytes) so that it is addressed through gp, as in the original; its real length is
-   not known. */
-extern void (*D_0023B248[2])(Thing *);
-extern void (*jtbl_006FFFB8[])(Thing *t);
-
-extern EnemySet D_0071A030[];
-extern void (*D_0023B250[2])(Thing *);
 
 /* Hides the actor, sets its flags and byte 0x32 to 0xFF, then runs the handler for its current phase. */
 void tick_actor_6edec0_primary_one_secondary(Thing *t) {
@@ -243,4 +225,82 @@ void func_006BBAF0(Thing *t) {
         t->act[3] = 0;
         break;
     }
+}
+
+/* Resolves hit damage on the severed arms, interrupts any active grab, plays a hit sound, and starts the reaction or
+   knockdown. */
+s32 SeveredArms_TakeHit(Thing *t, s32 unused) {
+    DrawObjFull *attacker;
+    u8 death;
+
+    attacker = Thing_GetHeldObject(t);
+    t->partner = attacker;
+    if (t->grabAnswer == 1) {
+        t->grabAnswer = 0;
+        if (attacker != NULL && (attacker->type == 0 || attacker->type == 1)) {
+            ((Thing *)attacker)->grabAnswer = 6;
+        }
+    }
+    if (attacker != NULL) {
+        t->hitWhere = (((func_00346C50(t->pos, attacker->pos) - t->rot[1]) & 0xFFFFU) + 0x4000 & 0xFFFFU) >> 15;
+    } else {
+        t->hitWhere = 0;
+    }
+    D_006F74F0[t->hitKind](t, 0x3B);
+    if (t->damage > 0) {
+        clear_class_zero_actor_d2c_word_candidate(attacker);
+    }
+    death = apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(t, attacker, 1000);
+    if (death == 2) {
+        death = 0;
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    request_spatial_actor_sound_bank12(t, (s32)random_number(1) % 2 + 48, 0);
+    if (t->act[0] == 2) {
+        t->contactFlags |= 1;
+        switch (t->act[1]) {
+        case 1:
+            if (t->act[2] < 5) {
+                if (t->found != NULL) {
+                    ((Thing *)t->found)->grabAnswer = 6;
+                    t->grabAnswer = 6;
+                }
+                Net_ReportHit((DrawObjFull *)t);
+                if (death) {
+                    enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate(t);
+                } else {
+                    enter_actor_6edec0_primary_three_and_classify_byte140_candidate(t);
+                }
+            } else if (death) {
+                enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate(t);
+            } else {
+                initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(
+                    D_0023B260, (Knock *)((SeveredArmsKnocks *)t)->hitSlots);
+            }
+            break;
+        default:
+            if (death) {
+                enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate(t);
+            } else {
+                enter_actor_6edec0_primary_three_and_classify_byte140_candidate(t);
+            }
+            break;
+        }
+    } else if (t->act[0] == 3) {
+        initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(
+            D_0023B260, (Knock *)((SeveredArmsKnocks *)t)->hitSlots);
+    } else if (t->act[0] == 4) {
+        initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(
+            D_0023B260, (Knock *)((SeveredArmsKnocks *)t)->hitSlots);
+    } else if (death) {
+        enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate(t);
+    } else {
+        enter_actor_6edec0_primary_three_and_classify_byte140_candidate(t);
+    }
+    if (death == 1) {
+        refresh_actor_control_and_store_explicit_substate_candidate(t, 0);
+        D_0071A075[t->set * 0x60] = 1;
+    }
+    return 1;
 }

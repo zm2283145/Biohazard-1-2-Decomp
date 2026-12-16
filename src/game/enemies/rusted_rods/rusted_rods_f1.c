@@ -4,7 +4,7 @@
 #include "common.h"
 
 /* The rods as this function sees them. */
-typedef struct {
+typedef struct LandingFx {
     u8 pad0[0x38];
     f32 pos[3];         /* 0x38 */
     u8 pad44[0xCE4 - 0x44];

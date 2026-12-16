@@ -22,6 +22,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `randomize_actor_6d_phase_b` | In action 1, substate 2, sets the actor's phase byte to a random 0 or 1 |
 | `init_action_wait_timers` | Clears the action timers of a 6D actor and arms the wait of state 1 (a random time by its step), then rolls the second phase |
 | `compute_actor_6d_target_heading` | The same for the other kind of enemy, with its own two axes |
+| `Spider_TakeHit` | Resolves hit damage on the giant spider, releases an active grab, plays sound 6, updates the enemy-set status, and picks the reaction or knockdown |
 
 ### [giant_spider_f1.c](giant_spider_f1.c)
 
@@ -43,6 +44,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `test_forward_trace_clear` | Scenario 0x29 only: whether a spider on the ceiling that has no route point comes, within 130 units, to a surface with bit 0 of its kind set but not bit 20 |
 | `select_actor_6d_base_motion` | Starts the motion of a spider that has just been set up: 0x15 in action 4, step 2, 0x14 in its other steps, else 0 |
 | `derive_actor_6d_ballistic_timer` | Starts a jump: keeps its speed and gravity and sets unkE to how many frames it takes to come down h below |
+| `Spider_TiltToFloor` | Probes floor height at two points along the spider's heading while on the floor and sets its pitch from the slope |
 
 ### [giant_spider_f2.c](giant_spider_f2.c)
 
@@ -140,5 +142,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate` | Pick the next action from the target's direction and distance on the current surface |
 | `start_surface_turn` |  |
 | `resolve_actor_6d_projected_surface_edges_and_alignment_modes_candidate` | Follow the surface around a corner, or return to the last supported position |
+| `Spider_TraceNearestWall` | Traces four horizontal axes around the spider for the nearest climbable wall (bits 0 and 20 of kind), writes the wall normal and hit point when requested, and ... |
 
 Made by `tools/signs.py`.

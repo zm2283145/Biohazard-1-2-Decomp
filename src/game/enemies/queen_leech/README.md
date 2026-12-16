@@ -51,8 +51,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `forward_actor_6f18a0_transition_code_one` | Online, tells the others about this frame's event (unkC36) |
 | `enter_primary_five_saved_state` | Starts action 5, step 0 |
 
-Drafts that do not match the game yet: `init_joint_oscillators`.
-
 ### [queen_leech_f2.c](queen_leech_f2.c)
 
 **File 2 only.**
@@ -71,6 +69,8 @@ Drafts that do not match the game yet: `init_joint_oscillators`.
 |---|---|
 | `func_0068DF90` | Sets the queen leech up: player unkC26 becomes its target (set to 0 when the closest player is player 0 or there is none, left as it was for players 1 to 3), ... |
 | `func_0068E6C0` | Starts one of D_006FB920's 16 actions at random (sub-step 0xFF, byte 0xCF5 set), unless it has just been made to wait because it is not ours to run |
+| `init_joint_oscillators` | Sets the 16 joint oscillators to their starting angle and frame-rate-scaled speed, with paired start delays |
+| `QueenLeech_StepJointSwing` | Steps one joint oscillator through its initial delay, outward swing, deceleration, reversal, and return |
 
 ### [queen_leech_3.c](queen_leech_3.c)
 

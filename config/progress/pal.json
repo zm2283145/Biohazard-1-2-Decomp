@@ -1,5 +1,5 @@
 {
-  "inputs": "fbd3c2317d2b2c0abc7fdc813bd23d0a4d2f0627383ab2f9a478b00975d4dcf8",
+  "inputs": "47b7e984324894485b493cd5a4c7812d76cf485c4ab68e883851da526fbf639e",
   "tools": {
     "us_gameplay.py": "e1e36e84dd5df56b543369ac25963fddda1c00e954d1ad4e3a8bb6c8bc6b84e8",
     "outbreak_regions.py": "f3c376b86cb51cf0ec0698c93ee9398f39b0f3972f083e367ff9dfc7b9e8ba0d",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "d45d6ac3900ecce67be779f651999ab0cc4c32f7e4074f6645fd3fc255c65feb",
-    "objects": "01dc2387b6f1d85b826062300c30bd39eb23be39b91076199e07a7d1ffcfcbe7",
-    "report": "eb95206aaf6a04edcfbd63ef0ec5acddca6e0962e60659123df4e1f2a1dae066",
+    "audit": "6a8a26f88b6f75e858d320b032d3b0e77770d9413fe3b32de9db0c2a7818fe33",
+    "objects": "afb7d868ef11320307b5a8576d0bb1b1a867472abc85821bb4a5d55857d3ebd6",
+    "report": "bc003644829cef03a2eab16acabdb0f9e05a2f4f67c67b63092625a53ae3bcd8",
     "tables": [
       {
         "name": "func_005802C0",
@@ -94,6 +94,11 @@
         "size": 32
       },
       {
+        "name": "QueenLeech_StepJointSwing",
+        "address": 7302016,
+        "size": 24
+      },
+      {
         "name": "append_item_message_alpha_mode_state",
         "address": 7308928,
         "size": 24
@@ -104,9 +109,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "c2a1d74d61b93fc5cc13bac6a36667898c153e59ab612cd3e7083a6edb1e3925",
-    "objects": "1535d9ed2225af3158fab9103720c9edf356ccaf292f4d918b53fec85bbed8b9",
-    "report": "662d4f3e31e6966fbe804b85f3931fdf1f63ee56b6e55a971c9ad536d34d45f6",
+    "audit": "d3ae91d79d7a419326f00b286fe3aab4af7a99526f29fb3d0d59fbf90cab7e0d",
+    "objects": "b0778436ac06511fe578bec5fa0b093d62c5aaaa3514a68691b07738113438fe",
+    "report": "a37f7ab7e0f96ba65dd9c9e2eebf0684f2d4f4d8e3f66dbf36a66b5a01f02cca",
     "tables": [
       {
         "name": "func_007100D0",
@@ -352,6 +357,11 @@
         "name": "func_00683340",
         "address": 8143104,
         "size": 28
+      },
+      {
+        "name": "QueenLeech_StepJointSwing",
+        "address": 8143568,
+        "size": 24
       },
       {
         "name": "play_actor_6c_surface_transition_then_restore_saved_secondary_and_motion_candidate",

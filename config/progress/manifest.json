@@ -1,5 +1,5 @@
 {
-  "inputs": "fbd3c2317d2b2c0abc7fdc813bd23d0a4d2f0627383ab2f9a478b00975d4dcf8",
+  "inputs": "47b7e984324894485b493cd5a4c7812d76cf485c4ab68e883851da526fbf639e",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "67299cbe46f8a9677f19ad23d38e7e2713d6319fe00e6f72245a0b60d82fba1a",
-    "audit": "e854d9aac76a29ba3cb7610e3f5f36c0b973c602f9a043fea694f2eed0dd57f6",
+    "report": "68ca14d760b3555f2ef681723929e734394aff37cfb98988134cfa3f0ba884b4",
+    "audit": "6d7a533ab5b333af94b5b6fbe3e3fdefce5518273b9ae0e076d78f114887d78b",
     "tables": [
       {
         "name": "coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_cancel_flag_candidate",
@@ -401,6 +401,11 @@
         "size": 60
       },
       {
+        "name": "Type30_LeapAtTarget",
+        "address": 7385088,
+        "size": 24
+      },
+      {
         "name": "func_005DD730",
         "address": 7385120,
         "size": 32
@@ -621,6 +626,11 @@
         "size": 88
       },
       {
+        "name": "QueenLeech_StepJointSwing",
+        "address": 7389408,
+        "size": 24
+      },
+      {
         "name": "dispatch_6c20b0_eight_command_states_and_common_post_steps_candidate",
         "address": 7389440,
         "size": 32
@@ -705,8 +715,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "4038f7791247207174422b9d31ab280c8ba903883823f74b0876b01d14371c8f",
-    "audit": "d035edccbe9b2ab6e089132fe4b4219eee55569552ebec1abf1f023d5a560cd0",
+    "report": "942fb5b04bcc2c2d7943b8b33e256abfe43d7d93269a2dd95312da384b38cbb8",
+    "audit": "1ede9ed6d82eb1227a840d0e3007ce401f02ecc232a0574ceeee118572a2e1b6",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -979,6 +989,11 @@
         "size": 32
       },
       {
+        "name": "Type30_LeapAtTarget",
+        "address": 7678128,
+        "size": 24
+      },
+      {
         "name": "func_005DD730",
         "address": 7678160,
         "size": 32
@@ -1112,6 +1127,11 @@
         "name": "func_006A07D0",
         "address": 7683264,
         "size": 32
+      },
+      {
+        "name": "QueenLeech_StepJointSwing",
+        "address": 7683296,
+        "size": 24
       },
       {
         "name": "func_006A44C0",

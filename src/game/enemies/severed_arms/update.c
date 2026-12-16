@@ -5,6 +5,7 @@
 #include "ver.h"
 #include "enemy.h"
 #include "object.h"
+#include "severed_arms.h"
 
 #ifdef VERSION_F2
 #define func_006BBBD0 func_006CBA10
@@ -21,7 +22,6 @@ extern u8 D_006FFEE8[];
 
 void Thing_UpdateTargetRelation(Enemy *t, void *target);
 void decrement_actor_c2e_timer(Enemy *t);
-s32 func_006BBC80(Enemy *t, s32 a);
 void func_006BBBD0(Enemy *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Enemy *t, s32 code);
 void build_rotated_actor_displacement_candidate_0062CA30(Enemy *t);
@@ -39,7 +39,7 @@ void tick_actor_6edec0_snapshot_response_primary_dispatch_and_joint_slots_candid
     t->unkC36 = 0;
     Thing_UpdateTargetRelation(t, t->target);
     decrement_actor_c2e_timer(t);
-    if (t->unk13F && func_006BBC80(t, 0)) {
+    if (t->unk13F && SeveredArms_TakeHit(t, 0)) {
         func_006BBBD0(t);
         conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
     }

@@ -10,6 +10,7 @@
 #define func_006BBBD0 func_006CBA10
 #endif
 #include "object.h"
+#include "queen_leech.h"
 
 typedef struct {
     u8 v;
@@ -194,7 +195,6 @@ extern ThingVec4 **D_006F4CCC[];
 void register_auxiliary_collision_boundary(s8 kind, Enemy **actor);
 u8 find_first_active_player_index_from_actor_bb6_slot_list_candidate(DrawObjFull *o);
 f32 Coll_GetFloorHeight(const f32 *pos, u8 *kind, s32 want);
-void init_joint_oscillators(Enemy *t);
 void construct_actor_attached_type32_effect_unless_definition_excludes_candidate(Enemy *t, s8 n);
 
 /* Pick the first active target and set up the enemy's pose and colours, 20 units above the floor. */
@@ -566,17 +566,6 @@ typedef struct {
     s16 v[4];
 } Rot4;
 
-typedef struct {
-    u8 phase;
-    s8 delay;
-    Rot4 angles;
-    Rot4 speed;
-    Rot4 acceleration;
-    u8 bone;
-    u8 pad1B;
-} JointSwing;
-
-extern JointSwing D_00720130[16];
 extern void (*D_006FB870[])(Enemy *);
 void func_00604750(Enemy *t, f32 c, s32 a, f32 d, s32 b);
 void decrement_actor_c2e_timer(Enemy *t);
@@ -589,8 +578,6 @@ void func_006A33C0(void *arg);
 #else
 void forward_actor_6f18a0_transition_code_one(Enemy *t);
 #endif
-
-void func_0068EBF0(Enemy *t, u8 index);
 
 #ifdef VERSION_F2
 #define func_0068DA60 f2_func_006A23D0
@@ -779,7 +766,7 @@ void func_0068C2A0(Enemy *t) {
     /* The odd joints swing independently. The preceding even joint mirrors each one. */
     if (t->act[0] != 4 && t->active) {
         for (D_0023BF94 = 1; D_0023BF94 < 16; D_0023BF94 += 2) {
-            func_0068EBF0(t, D_0023BF94);
+            QueenLeech_StepJointSwing(t, D_0023BF94);
         }
         for (D_0023BF94 = 1; D_0023BF94 < 16; D_0023BF94 += 2) {
             joint = &D_00720130[D_0023BF94];

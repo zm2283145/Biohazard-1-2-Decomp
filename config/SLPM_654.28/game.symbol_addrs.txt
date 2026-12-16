@@ -1489,6 +1489,12 @@ construct_type7_local_flight_effect_from_mapped_style_and_matrix_y_axis_bearing 
 integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound = 0x0055E580; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 calculate_turn16_xz_bearing_transformed = 0x0055EA60; // type:func guess
+// src: BEHAVIOUR D_0023A808[0]: enters action 4 with Queen Leech or switches to and advances the rod motion
+RustedRods_SyncMotion = 0x0055ECC0; // type:func guess
+// src: BEHAVIOUR D_0023A80C[0]: counts down and drops a rod cluster with hit collision 0x48 and landing sound
+RustedRods_FallAndStrike = 0x0055EF70; // type:func guess
+// src: BEHAVIOUR D_006D5B70[3]: places the rod cluster ahead of Queen Leech in phase 2 and starts action 2
+RustedRods_StartDropAhead = 0x0055F220; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 integrate_saved_origin_effect_and_delayed_fade_without_matrix_rebuild_candidate = 0x0055F9B0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -3369,6 +3375,8 @@ tick_actor_60bd20_secondary_one_motion0 = 0x005DB110; // type:func guess
 tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate = 0x005DB1E0; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_roam = 0x005DB2F0; // type:func guess
+// src: BEHAVIOUR D_006DACF8[0]: leaps toward the target, attaches in mid-air when a slot opens, or lands
+Type30_LeapAtTarget = 0x005DB9E0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate = 0x005DBDE0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -3379,6 +3387,8 @@ dispatch_actor_60bd20_primary_three = 0x005DC580; // type:func guess
 tick_actor_60bd20_primary_three = 0x005DC600; // type:func guess
 // src: COMMUNITY unverified community label (high)
 tick_actor_60bd20_primary_three_recoil = 0x005DC680; // type:func guess
+// src: BEHAVIOUR D_006DAD08[2]: falls backward from the held partner to the floor with motion 13 into action 4
+Type30_FallFromTarget = 0x005DC750; // type:func guess
 // src: COMMUNITY unverified community label (high)
 tick_actor_60bd20_primary_four_flags = 0x005DCC30; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -5914,8 +5924,10 @@ enter_idle_action_with_random_timer_when_global_640640_disallows_candidate = 0x0
 clear_reaction_selector140 = 0x0068EA60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 forward_actor_6f18a0_transition_code_one = 0x0068EAB0; // type:func guess
-// src: COMMUNITY unverified community label (high)
+// src: BEHAVIOUR initialises the 16 JointSwing entries with frame-rate-scaled speeds and paired start delays
 init_joint_oscillators = 0x0068EAF0; // type:func guess
+// src: BEHAVIOUR steps one JointSwing entry through its delay, outward swing, reversal, and return
+QueenLeech_StepJointSwing = 0x0068EBF0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 prepare_saved_state_displacement = 0x0068EE40; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6190,6 +6202,8 @@ save_actor_6d_state_and_initialize_requested_action_candidate = 0x0069F510; // t
 randomize_actor_6d_phase_b = 0x0069F560; // type:func guess
 // src: COMMUNITY unverified community label (high)
 init_action_wait_timers = 0x0069F5C0; // type:func guess
+// src: BEHAVIOUR resolves hit damage, grab release, sound 6, enemy-set status, and reaction for Giant Spider
+Spider_TakeHit = 0x0069F700; // type:func guess
 // src: COMMUNITY unverified community label (high)
 select_actor_6d_classified_response_state_from_alignment_and_health_candidate = 0x0069F9A0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -6204,10 +6218,12 @@ try_actor_6d_forward_surface_alignment_transition_candidate = 0x0069FD90; // typ
 resolve_actor_6d_projected_surface_edges_and_alignment_modes_candidate = 0x006A0010; // type:func
 // src: COMMUNITY unverified community label (high)
 steer_actor_6d_away_from_projected_alignment_surface_candidate = 0x006A0760; // type:func
-// src: COMMUNITY unverified community label (high)
-query_nearest_of_four_axis_surface_traces_and_heading_delta_candidate = 0x006A0A40; // type:func
+// src: BEHAVIOUR traces four horizontal axes for the nearest climbable wall and returns the heading turn to it
+Spider_TraceNearestWall = 0x006A0A40; // type:func guess
 // src: COMMUNITY unverified community label (high)
 snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0 = 0x006A0CC0; // type:func
+// src: BEHAVIOUR probes floor height at two points along the spider's heading and sets its pitch from the slope
+Spider_TiltToFloor = 0x006A0D90; // type:func guess
 // src: COMMUNITY unverified community label (high)
 test_forward_trace_clear = 0x006A10D0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6577,6 +6593,8 @@ tick_actor_6edec0_interaction_entry = 0x006BB750; // type:func guess
 tick_actor_6edec0_interaction_repeat = 0x006BB820; // type:func guess
 // src: COMMUNITY unverified community label (high)
 finish_actor_6edec0_interaction = 0x006BB920; // type:func guess
+// src: BEHAVIOUR resolves hit damage, grab release, hit sound, and reaction or knockdown for Severed Arms
+SeveredArms_TakeHit = 0x006BBC80; // type:func guess
 // src: COMMUNITY unverified community label (high)
 enter_actor_6edec0_primary_three_and_classify_byte140_candidate = 0x006BBFC0; // type:func
 // src: COMMUNITY unverified community label (high)

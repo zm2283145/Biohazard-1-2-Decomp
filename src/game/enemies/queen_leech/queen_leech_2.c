@@ -6,6 +6,7 @@
 #include "ver.h"
 #include "thing.h"
 #include "gamedecl.h"
+#include "queen_leech.h"
 
 typedef struct {
     f32 speed;
@@ -85,5 +86,84 @@ void func_0068E6C0(Thing *t) {
             t->act[0] = 2;
             t->act[1] = 0;
         }
+    }
+}
+
+/* Sets the 16 joint oscillators to their starting angle and frame-rate-scaled speed, with paired start delays. */
+void init_joint_oscillators(Enemy *t) {
+    u8 rate = D_0023BF7C;
+    s8 delay = 2;
+    s16 i;
+    s16 scale = rate;
+
+    for (i = 0; i < 16; i++) {
+        JointSwing *j = &D_00720130[i];
+
+        j->phase = 0;
+        j->bone = D_006FB960[i];
+        j->angles.v[0] = 0;
+        j->angles.v[1] = 0;
+        j->angles.v[2] = 0x666;
+        j->speed.v[2] = 0x18A;
+        j->speed.v[2] *= scale;
+        j->acceleration.v[2] = 0;
+        j->acceleration.v[2] *= scale;
+    }
+    for (i = 0; i < 16; i += 2) {
+        JointSwing *j = &D_00720130[i];
+
+        j[0].delay = delay / rate;
+        j[1].delay = delay / rate;
+        delay += 12;
+    }
+}
+
+/* Steps one joint oscillator through its initial delay, outward swing, deceleration, reversal, and return. */
+void QueenLeech_StepJointSwing(Enemy *t, u8 index) {
+    switch (D_00720130[index].phase) {
+    case 0:
+        if (--D_00720130[index].delay > 0) {
+            break;
+        }
+        D_00720130[index].phase = 1;
+        /* fall through */
+    case 1:
+        D_00720130[index].angles.v[2] += D_00720130[index].speed.v[2];
+        if (D_00720130[index].angles.v[2] > 0x71C) {
+            D_00720130[index].phase++;
+            D_00720130[index].acceleration.v[2] = -20;
+            D_00720130[index].acceleration.v[2] *= D_0023BF7C;
+        }
+        break;
+    case 2:
+        D_00720130[index].angles.v[2] += D_00720130[index].speed.v[2];
+        D_00720130[index].speed.v[2] += D_00720130[index].acceleration.v[2];
+        if (D_00720130[index].angles.v[2] > 0x18E2) {
+            D_00720130[index].phase++;
+            D_00720130[index].speed.v[2] = -D_00720130[index].speed.v[2];
+            D_00720130[index].acceleration.v[2] = -D_00720130[index].acceleration.v[2];
+            D_00720130[index].acceleration.v[2] = 0;
+        }
+        break;
+    case 3:
+        D_00720130[index].angles.v[2] += D_00720130[index].speed.v[2];
+        D_00720130[index].speed.v[2] += D_00720130[index].acceleration.v[2];
+        if (D_00720130[index].angles.v[2] < 0x9F4) {
+            D_00720130[index].phase++;
+        }
+        break;
+    case 4:
+        D_00720130[index].angles.v[2] += D_00720130[index].speed.v[2];
+        if (D_00720130[index].angles.v[2] < 0x666) {
+            D_00720130[index].phase = 1;
+            D_00720130[index].speed.v[2] = 0x18A;
+            D_00720130[index].speed.v[2] *= D_0023BF7C;
+        }
+        break;
+    case 5:
+        if (--D_00720130[index].delay <= 0) {
+            D_00720130[index].phase = 1;
+        }
+        break;
     }
 }

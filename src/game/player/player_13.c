@@ -630,7 +630,7 @@ void blend_motion_when_requested_differs_but_write_current_id_to520_candidate(Th
 
 /* A number for the motion D_0023BE58's first layer holds: 3, 4, 2 (0xD2 to 0xD4), 5 (0xCA),
    else 0. */
-s32 func_0055F500(void) {
+s32 func_0055F500(DrawObjFull *o) {
     s32 r;
 
     switch ((u16)D_0023BE58->layers[0].frame) {

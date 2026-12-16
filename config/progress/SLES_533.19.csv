@@ -857,13 +857,13 @@ address,size,name,source
 0x5f6b90,208,,
 0x5f6c60,264,init_actor_variant_placement,src/game/enemies/rusted_rods/rusted_rods.c
 0x5f6d70,96,,
-0x5f6dd0,432,,
+0x5f6dd0,428,RustedRods_SyncMotion,src/game/enemies/rusted_rods/rusted_rods.c
 0x5f6f80,156,func_0055EE70,src/game/not_sorted_yet/show_or_break_free.c
 0x5f7020,16,,
 0x5f7030,96,,
-0x5f7090,464,,
+0x5f7090,460,RustedRods_FallAndStrike,src/game/enemies/rusted_rods/rusted_rods.c
 0x5f7260,240,func_0055F130,src/game/effects/landing_effects_f2.c
-0x5f7350,544,,
+0x5f7350,544,RustedRods_StartDropAhead,src/game/enemies/rusted_rods/rusted_rods_3.c
 0x5f7570,64,,
 0x5f75b0,148,func_0055F470,src/game/enemies/enemies.c
 0x5f7650,100,func_0055F500,src/game/player/player_13.c
@@ -4384,7 +4384,7 @@ address,size,name,source
 0x73e470,96,,
 0x73e4d0,192,func_0068D840,src/game/enemies/queen_leech/queen_leech_4.c
 0x73e590,344,func_0068D900,src/game/enemies/queen_leech/queen_leech_3.c
-0x73e6f0,1176,f2_func_006A23D0,src/game/enemies/queen_leech/actions.c
+0x73e6f0,1184,,
 0x73eb90,120,func_0068DF20,src/game/enemies/queen_leech/queen_leech_f2.c
 0x73ec10,352,,
 0x73ed70,288,,
@@ -4397,8 +4397,8 @@ address,size,name,source
 0x73f670,144,enter_idle_action_with_random_timer_when_global_640640_disallows_candidate,src/game/enemies/queen_leech/queen_leech.c
 0x73f700,68,clear_reaction_selector140,src/game/enemies/queen_leech/queen_leech.c
 0x73f750,64,,
-0x73f790,256,,
-0x73f890,608,,
+0x73f790,256,init_joint_oscillators,src/game/enemies/queen_leech/queen_leech_2.c
+0x73f890,600,QueenLeech_StepJointSwing,src/game/enemies/queen_leech/queen_leech_2.c
 0x73faf0,160,,
 0x73fb90,16,,
 0x73fba0,32,,
@@ -4865,8 +4865,8 @@ address,size,name,source
 0x768a60,176,,
 0x768b10,704,,
 0x768dd0,148,func_006BBF30,src/game/enemies/severed_arms/severed_arms_4.c
-0x768e70,32,,
-0x768e90,32,,
+0x768e70,28,enter_actor_6edec0_primary_three_and_classify_byte140_candidate,src/game/enemies/severed_arms/severed_arms_f2.c
+0x768e90,20,enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate,src/game/enemies/severed_arms/severed_arms_2.c
 0x768eb0,368,,
 0x769020,1136,,
 0x769490,992,,

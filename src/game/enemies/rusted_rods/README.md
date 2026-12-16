@@ -15,8 +15,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_0055EAB0` | When the current actor (D_0023BF98) is a thing of kind 0x13, sets the flags of t, runs the handler for its current action and passes its event on to the other ... |
 | `init_actor_variant_placement` | Sets up an actor spawned from another one (D_0023BE58): when its first byte is 0 it shows with the shared motion setup; otherwise it is hidden, turned to its ... |
 | `func_0055EC70` | Runs the actor's step from D_0023A808 while the actor D_0023BE58 is shown; otherwise hides it and starts action 5 |
+| `RustedRods_SyncMotion` | Enters action 4 when Queen Leech does, or switches to and advances the rod motion matching Queen Leech's frame |
 | `func_0055EF10` | Hides the actor |
 | `func_0055EF20` | The same with the steps in D_0023A80C |
+| `RustedRods_FallAndStrike` | Counts down, drops a visible rod cluster with hit collision 0x48 and landing sound while Queen Leech stays in phase 1, then hides it again in action 3 |
 
 ### [rusted_rods_f1.c](rusted_rods_f1.c)
 
@@ -40,6 +42,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `RustedRods_StartDropAhead` | Places a waiting rod cluster ahead of Queen Leech during phase 2, spawns surface effect 89 and sound 15, and starts action 2 |
 | `func_0055F430` | Online, tells the others about this frame's event (unkC36) |
 
 Made by `tools/signs.py`.

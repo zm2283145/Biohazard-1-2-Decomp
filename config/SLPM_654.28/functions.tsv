@@ -385,13 +385,13 @@ game	0055EA60	19	calculate_turn16_xz_bearing_transformed	C
 game	0055EAB0	47	func_0055EAB0	C	55F430
 game	0055EB70	63	init_actor_variant_placement	C	6030A0 55C4E0
 game	0055EC70	19	func_0055EC70	C	
-game	0055ECC0	106	func_0055ECC0	left	55F500 6030A0 55C4E0 55C030
+game	0055ECC0	106	RustedRods_SyncMotion	C	55F500 6030A0 55C4E0 55C030
 game	0055EE70	38	func_0055EE70	C	6030A0 55C4E0 55C030
 game	0055EF10	2	func_0055EF10	C	
 game	0055EF20	19	func_0055EF20	C	
-game	0055EF70	112	func_0055EF70	left	6030A0 55C030 579240 578E40 55F130
+game	0055EF70	112	RustedRods_FallAndStrike	C	6030A0 55C030 579240 578E40 55F130
 game	0055F130	60	func_0055F130	C	6037B0 5B95C0
-game	0055F220	130	func_0055F220	left	6037B0 5AEE40
+game	0055F220	130	RustedRods_StartDropAhead	C	6037B0 5AEE40
 game	0055F430	15	func_0055F430	C	576690
 game	0055F470	34	func_0055F470	C	
 game	0055F500	24	func_0055F500	C	
@@ -1779,13 +1779,13 @@ game	005DB610	64	tick_chase_turn	C	5DDA70 55C4E0 5DD320 5DDB10 55C030
 game	005DB710	49	func_005DB710	C	5DDA70 55C4E0 5DD320 6034E0 55C030
 game	005DB7E0	104	func_005DB7E0	C	5DDA70 55C4E0 55C030
 game	005DB980	22	func_005DB980	C	578820
-game	005DB9E0	256	func_005DB9E0	left	5DDA70 55C030 5DDC20 5A9960 5780F0 5DDD80 5DD5C0
+game	005DB9E0	256	Type30_LeapAtTarget	C	5DDA70 55C030 5DDC20 5A9960 5780F0 5DDD80 5DD5C0
 game	005DBDE0	301	tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate	C	5DDA70 55C4E0 5DDFB0 636E80 5DD5C0 55C030 5A9960 630FC0 5DDCD0
 game	005DC2A0	181	tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate	C	5DDA70 5A9960 5DDCD0 578820 576690 5780F0 5DDD80 5DD5C0 55C030
 game	005DC580	32	dispatch_actor_60bd20_primary_three	C	578820
 game	005DC600	32	tick_actor_60bd20_primary_three	C	5DDA70 55C030 5DD4B0
 game	005DC680	49	tick_actor_60bd20_primary_three_recoil	C	5DDA70 579590 55C030 5DD5C0
-game	005DC750	180	func_005DC750	left	579590 5DDCD0 5DDA70 55C030 5DD5C0
+game	005DC750	180	Type30_FallFromTarget	C	579590 5DDCD0 5DDA70 55C030 5DD5C0
 game	005DCA20	22	func_005DCA20	C	578820
 game	005DCA80	107	tick_offset_start	C	5DDA70 55C4E0 55C030 5DD530
 game	005DCC30	49	tick_actor_60bd20_primary_four_flags	C	5DDA70 55C030 5DD5C0
@@ -3795,8 +3795,8 @@ game	0068E760	154	func_0068E760	C	605D80 636E20 60F0C0 6352F0 6352B0 68EA60 60EA
 game	0068E9D0	34	enter_idle_action_with_random_timer_when_global_640640_disallows_candidate	C	60EF30
 game	0068EA60	17	clear_reaction_selector140	C	
 game	0068EAB0	15	forward_actor_6f18a0_transition_code_one	C	576690
-game	0068EAF0	63	init_joint_oscillators	left	
-game	0068EBF0	148	func_0068EBF0	left	
+game	0068EAF0	63	init_joint_oscillators	C	
+game	0068EBF0	148	QueenLeech_StepJointSwing	C	
 game	0068EE40	38	prepare_saved_state_displacement	C	68EEE0
 game	0068EEE0	4	test_saved_primary_cc2_equals_one	C	
 game	0068EEF0	6	enter_primary_five_saved_state	C	
@@ -4008,7 +4008,7 @@ game	0069F120	252	choose_actor_6d_peer_interaction_state_from_alignment_policy_c
 game	0069F510	19	save_actor_6d_state_and_initialize_requested_action_candidate	C	69F5C0
 game	0069F560	23	randomize_actor_6d_phase_b	C	
 game	0069F5C0	77	init_action_wait_timers	C	603480 69F560
-game	0069F700	167	func_0069F700	left	605D80 5795F0 6352F0 60F0C0 69F9A0 69FA30 5777B0
+game	0069F700	167	Spider_TakeHit	C	605D80 5795F0 6352F0 60F0C0 69F9A0 69FA30 5777B0
 game	0069F9A0	36	select_actor_6d_classified_response_state_from_alignment_and_health_candidate	C	
 game	0069FA30	40	select_actor_6d_unclassified_response_state_with_health_fallback_candidate	C	69F9A0
 game	0069FAD0	110	apply_actor_6d_alignment_scaled_animation_root_to_position_candidate	C	
@@ -4016,9 +4016,9 @@ game	0069FC90	61	consume_actor_6d_alignment_local_and_world_deltas_and_commit_ma
 game	0069FD90	160	try_actor_6d_forward_surface_alignment_transition_candidate	C	5494C0 6A1420 69FC90
 game	006A0010	467	resolve_actor_6d_projected_surface_edges_and_alignment_modes_candidate	C	69FC90 5494C0 6A1420 6050D0 6A0CC0 69F510 577E00 577D80
 game	006A0760	182	steer_actor_6d_away_from_projected_alignment_surface_candidate	C	5494C0 6A1420 6034E0
-game	006A0A40	157	query_nearest_of_four_axis_surface_traces_and_heading_delta_candidate	left	5494C0
+game	006A0A40	157	Spider_TraceNearestWall	C	5494C0
 game	006A0CC0	51	snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0	C	5494C0
-game	006A0D90	208	func_006A0D90	left	5E5B40
+game	006A0D90	208	Spider_TiltToFloor	C	5E5B40
 game	006A10D0	67	test_forward_trace_clear	C	5494C0
 game	006A11E0	76	select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate	C	578150 55C030
 game	006A1310	34	select_actor_6d_base_motion	C	578150 55C4E0
@@ -4316,7 +4316,7 @@ game	006BBAF0	27	func_006BBAF0	C	6BBF30
 game	006BBB60	19	func_006BBB60	C	6BBBD0
 game	006BBBB0	6	func_006BBBB0	C	
 game	006BBBD0	41	func_006BBBD0	C	603480 6BBBB0
-game	006BBC80	172	func_006BBC80	left	605D80 6352F0 60F0C0 635610 6BC010 6BBFC0 5777B0 577CA0
+game	006BBC80	172	SeveredArms_TakeHit	C	605D80 6352F0 60F0C0 635610 6BC010 6BBFC0 5777B0 577CA0
 game	006BBF30	36	func_006BBF30	C	578150 55C030
 game	006BBFC0	18	enter_actor_6edec0_primary_three_and_classify_byte140_candidate	C	
 game	006BC010	5	enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate	C	
