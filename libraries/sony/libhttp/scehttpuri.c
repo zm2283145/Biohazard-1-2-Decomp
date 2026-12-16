@@ -10,11 +10,11 @@
 #include <ctype.h>
 #include "http/scehttp_2.h"
 
-extern char D_0071A2F8[];
+const char D_0071A2F8[] = "//";
 
-extern char D_0071A300[];
+const char D_0071A300[] = "https";
 
-extern char D_0071A308[];
+const char D_0071A308[] = "/";
 
 /*
  * Parses "<scheme>://[user[:password]@]host[:port]" followed by the query
@@ -141,15 +141,15 @@ fail:
 /* Rebuilds the URI string: scheme "://" user [":" password] "@" host ":"
  * port path ["?" query]. The port is written only with a host. Returns 0 on
  * failure. */
-extern char D_0071A310[];
+const char D_0071A310[] = "://";
 
-extern char D_0071A318[];
+const char D_0071A318[] = ":";
 
-extern char D_0071A320[];
+const char D_0071A320[] = "@";
 
-extern char D_0071A328[];
+const char D_0071A328[] = "%d";
 
-extern char D_0071A330[];
+const char D_0071A330[] = "?";
 
 // src: OPENBN src/http/scehttpuri.c sceHTTPUnparseURI
 char *sceHTTPUnparseURI(struct sceHTTPParsedURI *uri) {
@@ -245,7 +245,7 @@ fail:
  * and host come from base, and the path is uri itself if it starts with '/',
  * else uri appended to the directory of the path of base.
  */
-extern char D_0071A338[];
+const char D_0071A338[] = "http";
 
 // src: OPENBN src/http/scehttpuri.c sceHTTPFindAbsoluteURI
 char *sceHTTPFindAbsoluteURI(char *uri, char *base) {

@@ -104,9 +104,9 @@ extern int EIntr(void);
 
 void func_001BEF28(void *);
 
-extern char D_00238D98[];
+const char D_00238D98[] = "libusbkb.a : RemoveIntcHandler() --> error\n";
 
-extern char D_00238DC8[];
+const char D_00238DC8[] = "libusbkb.a : DeleteSema() --> error\n";
 
 // src: SOCOM2 src/lib/sdk/libusbkb.c sceUsbKbEnd
 int sceUsbKbEnd(void)  {
@@ -135,7 +135,7 @@ int sceUsbKbEnd(void)  {
 	return 0;
 }
 
-extern char D_00238DF0[];
+const char D_00238DF0[] = "sceUsbKbGetInfo: sceSifCallRpc -> %d\n";
 
 // src: SOCOM2 src/lib/sdk/libusbkb.c sceUsbKbGetInfo
 int sceUsbKbGetInfo(UsbKbInfo *info)  {
@@ -154,7 +154,7 @@ int sceUsbKbGetInfo(UsbKbInfo *info)  {
 	return 0;
 }
 
-extern char D_00238E18[];
+const char D_00238E18[] = "sceUsbKbRead: sceSifCallRpc -> %d\n";
 
 // src: SOCOM2 src/lib/sdk/libusbkb.c sceUsbKbRead
 int sceUsbKbRead(u_int no, void *data)  {
@@ -177,7 +177,7 @@ int sceUsbKbRead(u_int no, void *data)  {
 	return 0;
 }
 
-extern char D_00238E40[];
+const char D_00238E40[] = "sceUsbKbGetLocation: sceSifCallRpc -> %d\n";
 
 // src: SOCOM2 src/lib/sdk/libusbkb.c sceUsbKbGetLocation
 int sceUsbKbGetLocation(int no, void *location)  {
@@ -200,7 +200,7 @@ int sceUsbKbGetLocation(int no, void *location)  {
 	return 0;
 }
 
-extern char D_00238E70[];
+const char D_00238E70[] = "sceUsbKbSetLEDStatus: sceSifCallRpc -> %d\n";
 
 // src: SOCOM2 src/lib/sdk/libusbkb.c sceUsbKbSetLEDStatus
 int sceUsbKbSetLEDStatus(int no, u_char led)  {
@@ -224,7 +224,7 @@ int sceUsbKbSetLEDStatus(int no, u_char led)  {
 	return 0;
 }
 
-extern char D_00238EA0[];
+const char D_00238EA0[] = "sceUsbKbSetLEDMode: sceSifCallRpc -> %d\n";
 
 // src: SOCOM2 src/lib/sdk/libusbkb.c sceUsbKbSetLEDMode
 int sceUsbKbSetLEDMode(int no, u_int mode)  {

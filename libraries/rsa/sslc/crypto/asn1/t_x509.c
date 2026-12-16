@@ -76,11 +76,11 @@
 /* a static of ASN1_UTCTIME_print in the donor; it stays in the game's data */
 extern char *D_00719A80[12];
 
-extern char D_0071F830[];
+const char D_0071F830[] = "%s %2d %02d:%02d:%02d %d GMT";
 
-extern char D_0071F850[];
+const char D_0071F850[] = "%c%02d:%02d";
 
-extern char D_0071F860[];
+const char D_0071F860[] = "Bad time value";
 
 /* SSL-C 2.1.0 build: of this file only ASN1_UTCTIME_print is compiled.
  * X509_print_fp, X509_print, ASN1_STRING_print and X509_NAME_print are not

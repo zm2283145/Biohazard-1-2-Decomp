@@ -13,8 +13,8 @@ extern u8 D_0071A075[];         /* (GAME.BIN) per character, 0x60 bytes of flags
 #define PARTNER_STATUS_200 0x200
 #endif
 
-extern s32 D_00839AF0[];
-extern s32 D_00839B00[];
+s32 D_00839AF0[4] = { 50, 30, 0, -30 };
+s32 D_00839B00[4] = { 10, 0, -10, -20 };
 extern s32 D_00839B10[];
 extern s32 D_00839B14[];
 extern u32 D_00839B20[][4];

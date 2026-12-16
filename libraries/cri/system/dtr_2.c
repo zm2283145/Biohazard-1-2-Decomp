@@ -20,17 +20,17 @@
 
 extern DTR_OBJ dtr_obj[DTR_MAX_OBJ];
 
-extern char D_0021E470[];
+const char D_0021E470[] = "DTR_ExecHndl: Internal Error\n";
 
-extern char D_0021E490[];
+const char D_0021E490[] = "DTR_ExecHndl: Internal Error len\n";
 
-extern char D_0021E4B8[];
+const char D_0021E4B8[] = "cks.data=%08x, ckd.data=%08x, cks.len=%d\n";
 
-extern char D_0021E4E8[];
+const char D_0021E4E8[] = "DTR_ExecHndl: Internal Error cks.data\n";
 
-extern char D_0021E510[];
+const char D_0021E510[] = "DTR_ExecHndl: Internal Error ckd.data\n";
 
-extern char D_0021E538[];
+const char D_0021E538[] = "E0101701 DTR_ExecHndl: can't use DMA\n";
 
 // src: SF3 src/anniversary/cri/libadxe/dtr.c DTR_ExecHndl
 void DTR_ExecHndl(DTR dtr)  {

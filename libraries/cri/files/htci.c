@@ -81,13 +81,13 @@ extern int htci_lock;
 
 extern CvFsVtbl htci_vtbl;
 
-extern HtCiFile htci_files[13];
+HtCiFile htci_files[13] = {0};
 
-extern char htci_path[304];
+char htci_path[304] = {0};
 
-extern HtCiTable htci_dir_table;
+HtCiTable htci_dir_table = {0};
 
-extern int htci_open_mode;
+int htci_open_mode = 0x8001;
 
 extern char htci_root_dir[264];
 

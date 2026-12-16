@@ -5,8 +5,10 @@
 #include "cri/sfdply_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char E02120501_Internal_Error_mwsfcre_AttachPicUsrBuf[];
-extern char E02120502_mwsfcre_AttachPicUsrBuf_usrdatbuf_is_short[];
+const char E02120501_Internal_Error_mwsfcre_AttachPicUsrBuf[] =
+    "E02120501: Internal Error: mwsfcre_AttachPicUsrBuf().";
+const char E02120502_mwsfcre_AttachPicUsrBuf_usrdatbuf_is_short[] =
+    "E02120502: mwsfcre_AttachPicUsrBuf(): usrdatbuf is short.";
 
 /* Gives the player a picture user buffer of its own: the first unit bytes of buf as its work, the rest as the
    buffer. */

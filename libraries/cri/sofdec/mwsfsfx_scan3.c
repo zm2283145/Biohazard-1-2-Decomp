@@ -5,9 +5,9 @@
 #include "cri/sfx_ob.h" /* Outbreak's layout */
 #include "cri/cri_mwsfd_ob.h" /* Outbreak's layout */
 
-extern char D_002218A0[];
-extern char D_002218D8[];
-extern char D_00221920[];
+const char D_002218A0[] = "E201214: mwPlyFxSetCompoMode: handle is invalid.";
+const char D_002218D8[] = "E204011: mwPlyFxSetCompoMode: COMPO_Z needs setting in MWPLY Creation.";
+const char D_00221920[] = "E204012: mwPlyFxSetCompoMode: COMPO_AUTO needs setting in MWPLY Creation.";
 
 void *MWSFSFX_GetSfxHn(MwsfdPly *ply);
 

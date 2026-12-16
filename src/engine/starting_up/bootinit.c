@@ -40,7 +40,24 @@ extern u8 D_003065D2[];
 extern u8 D_003065D3[];
 
 /* Background colour presets (r, g, b). */
-extern u8 D_00216850[][3];
+u8 D_00216850[16][3] = {
+    { 0, 0, 0 },
+    { 192, 0, 0 },
+    { 0, 192, 0 },
+    { 0, 0, 192 },
+    { 192, 192, 0 },
+    { 0, 192, 192 },
+    { 192, 0, 192 },
+    { 192, 192, 192 },
+    { 64, 0, 0 },
+    { 0, 64, 0 },
+    { 0, 0, 64 },
+    { 0, 64, 32 },
+    { 64, 64, 64 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+};
 
 extern u8 D_0030627C[];
 
@@ -106,13 +123,13 @@ extern u8 *D_0023BC80;
 extern char *D_0023A0C8[2];
 
 extern char D_00320A50[];   /* the name */
-extern char D_00237F50[];   /* "%s%s%02d" */
-extern char D_00237F60[];   /* "%s%s%03d" */
-extern char D_00237F70[];   /* ".TEX" */
-extern char D_00237F78[];   /* "%s%s%02d_%02d" */
-extern char D_00237F88[];   /* "%s%s%03d_%02d" */
-extern char D_00237FA0[];   /* "%sST\R%03d\R%03d%02d%02d" */
-extern char D_00237FC0[];   /* "%sST\R%03d\E%03d%02d%02d" */
+char D_00237F50[] = "%s%s%02d";
+char D_00237F60[] = "%s%s%03d";
+extern char D_00237F70[];
+char D_00237F78[] = "%s%s%02d_%02d";
+char D_00237F88[] = "%s%s%03d_%02d";
+char D_00237FA0[] = "%sST\\R%03d\\R%03d%02d%02d";
+char D_00237FC0[] = "%sST\\R%03d\\E%03d%02d%02d";
 extern char D_00237FE0[];   /* "%sEFFECT\ef%02d" */
 extern char D_00237FF0[];   /* "%sEFFECT\def%02d" */
 extern char D_00238008[];   /* "NPC\LOW\N" */
@@ -340,9 +357,9 @@ char *D_00218D20[32] = {
 #endif
 extern char D_00320B50[][0x40];
 extern char D_00320F50[][0x40];
-extern char D_00238070[];   /* "MOVIE64.TM2" */
-extern char D_00238080[];   /* "MOVIE128.TM2" */
-extern char D_00238090[];   /* ".tm2" */
+char D_00238070[] = "MOVIE64.TM2";
+char D_00238080[] = "MOVIE128.TM2";
+extern char D_00238090[];
 
 /* Default render state: fog from 500 to 10000 etc. With keep set only the last few. */
 void init_cached_render_mode(s32 keep) {

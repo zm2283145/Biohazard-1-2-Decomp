@@ -66,9 +66,9 @@
 #include "nethttp/sslc-2.1.0/crypto/asn1/asn1.h"
 #include "nethttp/sslc-2.1.0/crypto/objects/objects.h"
 
-extern char D_0071B2D8[];
+const char D_0071B2D8[] = "%d.%ld";
 
-extern char D_0071B2E0[];
+const char D_0071B2E0[] = ".%ld";
 
 /* ASN1err(ASN1_F_ASN1_OBJECT_NEW,ASN1_R_EXPECTING_AN_OBJECT);
  * ASN1err(ASN1_F_D2I_ASN1_OBJECT,ASN1_R_BAD_OBJECT_HEADER);

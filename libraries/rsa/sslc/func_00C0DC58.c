@@ -13,9 +13,9 @@
 
 extern s32 strcmp(const char *left, const char *right);
 
-extern char D_0071AFE8[];
+const char D_0071AFE8[] = "<UNKNOWN>";
 
-extern char D_0071AFF8[];
+const char D_0071AFF8[] = "commonName";
 
 /* @bug: the name is compared with strcmp, ignoring its stored length, so a name with an embedded zero byte matches
    its prefix. */

@@ -26,11 +26,11 @@ extern ADXF gReadingFile;     /* file being read */
 #define ONLINE_CHECK 7
 #endif
 
-extern char gRfffAfsPath[];   /* "rfff/rfff.afs" */
-extern char gRoomAfsPathFmt[];   /* "%sr%03d/r%03d.afs" */
-extern char gScenarioFolder[];   /* "scenario/" */
-extern char gRfffHeaderName[];   /* "RFFF_H.BIN" */
-extern char gRoomHeaderNameFmt[];   /* "R%03d_H.BIN" */
+char gRfffAfsPath[] = "rfff/rfff.afs";
+char gRoomAfsPathFmt[] = "%sr%03d/r%03d.afs";
+char gScenarioFolder[] = "scenario/";
+char gRfffHeaderName[] = "RFFF_H.BIN";
+char gRoomHeaderNameFmt[] = "R%03d_H.BIN";
 
 
 /* A file's number in a partition, or -1. */

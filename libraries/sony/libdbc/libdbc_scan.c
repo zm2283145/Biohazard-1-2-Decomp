@@ -49,13 +49,13 @@ void DPRINT(const char *fmt, ...);
 
 int sceDbcGetModVersion(void);
 
-extern char D_002234F8[];
+const char D_002234F8[] = "libdbc: bind failed\n";
 
-extern char D_00223510[];
+const char D_00223510[] = "libdbc: Module version mismatch ";
 
-extern char D_00223538[];
+const char D_00223538[] = "[libdbc.a = %d.%d, dbcman.irx = %d.%d]\n";
 
-extern char D_00223560[];
+const char D_00223560[] = "libdbc: SifDmaAddr %08x\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcInit
 int sceDbcInit(void)  {

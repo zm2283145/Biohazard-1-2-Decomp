@@ -75,11 +75,38 @@ void _copyAddRefImage(unsigned char *dst, short *src, short *pred);
 
 void _copyRefImage(unsigned char *dst, short *src);
 
-extern _sceMpegMcKernel _rix[8];
+void _rix_000();
+void _rix_001();
+void _rix_010();
+void _rix_011();
+void _rix_100();
+void _rix_101();
+void _rix_110();
+void _rix_111();
+void _ri0_000();
+void _ri0_001();
+void _ri0_010();
+void _ri0_011();
+void _ri0_100();
+void _ri0_101();
+void _ri0_110();
+void _ri0_111();
 
-extern _sceMpegMcKernel _ri0[8];
+_sceMpegMcKernel _rix[8] = {
+    (_sceMpegMcKernel)_rix_000, (_sceMpegMcKernel)_rix_001,
+    (_sceMpegMcKernel)_rix_010, (_sceMpegMcKernel)_rix_011,
+    (_sceMpegMcKernel)_rix_100, (_sceMpegMcKernel)_rix_101,
+    (_sceMpegMcKernel)_rix_110, (_sceMpegMcKernel)_rix_111,
+};
 
-extern int _invalidatesBits[10];
+_sceMpegMcKernel _ri0[8] = {
+    (_sceMpegMcKernel)_ri0_000, (_sceMpegMcKernel)_ri0_001,
+    (_sceMpegMcKernel)_ri0_010, (_sceMpegMcKernel)_ri0_011,
+    (_sceMpegMcKernel)_ri0_100, (_sceMpegMcKernel)_ri0_101,
+    (_sceMpegMcKernel)_ri0_110, (_sceMpegMcKernel)_ri0_111,
+};
+
+int _invalidatesBits[10] = { 1, 1, 0, 0, 0, 1, 1, 1, 1, 1 };
 
 #define ABORT_IPU()                                         \
     {                                                       \

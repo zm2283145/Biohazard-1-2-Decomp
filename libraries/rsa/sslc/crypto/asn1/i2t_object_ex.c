@@ -8,9 +8,9 @@
 #include "ssl/crypto/buffer/buffer.h"
 #include "ssl/crypto/x509/x509_2.h"
 
-extern char D_0071B2E8[];
+const char D_0071B2E8[] = "%d.%ld";
 
-extern char D_0071B2F0[];
+const char D_0071B2F0[] = ".%ld";
 
 // src: OPENBN ref/sslc-2.1.0/crypto/asn1/i2t_object_ex.c i2t_ASN1_OBJECT_ex
 int i2t_ASN1_OBJECT_ex(buf, buf_len, a)

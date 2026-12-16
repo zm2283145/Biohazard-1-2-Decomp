@@ -7,12 +7,12 @@
 #include "cri/sfx_ob.h" /* Outbreak's layout */
 #include "cri/string_2.h"
 
-extern char D_00221B00[];
-extern char D_00221B30[];
-extern char D_00221B38[];
-extern char D_00221B40[];
-extern char D_00221B78[];
-extern char D_00221B80[];
+const char D_00221B00[] = "E201211 mwPlyCreate: can't create AddInfSJ";
+const char D_00221B30[] = "CRITAGS";
+const char D_00221B38[] = "CRITAGE";
+const char D_00221B40[] = "W2121001 : mwPlyAttachAddInfBuf(): bufsize is short.";
+const char D_00221B78[] = "SFXINFS";
+const char D_00221B80[] = "SFXINFE";
 
 void mwsftag_GetAinfFromSj(MwsfdPly *ply);
 void mwsftag_GetSFXinfFromAinf(MwsfdPly *ply);

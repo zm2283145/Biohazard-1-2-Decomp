@@ -73,10 +73,10 @@ typedef struct CvFsOptPrm {
 } CvFsOptPrm;
 typedef unsigned int size_t;
 extern void *memset(void *, int, size_t);
-extern char D_0021DE40[];
-extern char D_0021DE68[];
-extern char D_0021DE90[];
-extern char D_0021DEB8[];
+const char D_0021DE40[] = "cvFsAddVolumeEx #1:illegal device name";
+const char D_0021DE68[] = "cvFsAddVolumeEx #2:illegal volume name";
+const char D_0021DE90[] = "cvFsAddVolumeEx #3:illegal image handle";
+const char D_0021DEB8[] = "cvFsAddVolumeEx #3:device not found";
 extern void func_0016A550(const char *msg);
 extern CvFsVtbl *func_0016A8B0(const char *devname);
 

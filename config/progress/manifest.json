@@ -1,5 +1,5 @@
 {
-  "inputs": "80c417424d92e6ae5f98430ab579eb8e02e14f6aa75ac587fbf57bb34616e1e9",
+  "inputs": "20410dfad3fae25d74e006282d6350721ac846f3c57a2736f9f50851842935fc",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "28711a3f2634be2b30312af1b98c477b45b087a02e0910bbc29396ea33074781",
+    "report": "2e11d484cc072fcd43fbccf5b4c52f14a8eca019adf771acadf9c47c321cecdf",
     "audit": "ef38691aa0ab9a6e03cc35b8ca389a76497d703f0b74515568f825c5ca8e7048",
     "tables": {
       "main": [
@@ -191,6 +191,12 @@
           "size": 264
         },
         {
+          "source": "libraries/cri/files/htci.c",
+          "section": ".data",
+          "address": 2097264,
+          "size": 948
+        },
+        {
           "source": "libraries/cri/files/htci_0_htci_conv_fname.c",
           "section": ".data",
           "address": 2098216,
@@ -261,6 +267,12 @@
           "section": ".data",
           "address": 2146968,
           "size": 2256
+        },
+        {
+          "source": "libraries/sony/libmpeg/mpc.c",
+          "section": ".data",
+          "address": 2149432,
+          "size": 104
         },
         {
           "source": "libraries/sony/libmpeg/sequence.c",
@@ -473,6 +485,12 @@
           "size": 512
         },
         {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2189392,
+          "size": 48
+        },
+        {
           "source": "src/engine/memory_cards/card_jobs.c",
           "section": ".data",
           "address": 2192800,
@@ -660,6 +678,16 @@
           "size": 176
         },
         {
+          "name": "ADXF_ReadSj32",
+          "address": 2210672,
+          "size": 125
+        },
+        {
+          "name": "ADXF_ReadNw32",
+          "address": 2210800,
+          "size": 171
+        },
+        {
           "name": "ADX_DecodeMonoFloat",
           "address": 2212264,
           "size": 2048
@@ -675,6 +703,21 @@
           "size": 20
         },
         {
+          "name": "cvFsAddDev",
+          "address": 2217008,
+          "size": 116
+        },
+        {
+          "name": "cvFsAddVolumeEx",
+          "address": 2219584,
+          "size": 156
+        },
+        {
+          "name": "cvFsGetVolumeInfo",
+          "address": 2219864,
+          "size": 134
+        },
+        {
           "name": "srd_exec_dvd",
           "address": 2220528,
           "size": 40
@@ -685,9 +728,24 @@
           "size": 40
         },
         {
+          "name": "DTR_ExecHndl",
+          "address": 2221168,
+          "size": 238
+        },
+        {
+          "name": "DTX_Create",
+          "address": 2221544,
+          "size": 182
+        },
+        {
           "name": "dvCiExecHndl",
           "address": 2221792,
           "size": 40
+        },
+        {
+          "name": "load_flist",
+          "address": 2222336,
+          "size": 124
         },
         {
           "name": "htCiExecHndl",
@@ -750,9 +808,29 @@
           "size": 28
         },
         {
+          "name": "mwsfcre_AttachPicUsrBuf",
+          "address": 2229392,
+          "size": 114
+        },
+        {
           "name": "MWSFPLY_SetFlowLimit",
           "address": 2232024,
           "size": 8
+        },
+        {
+          "name": "mwPlyFxSetCompoMode",
+          "address": 2234528,
+          "size": 202
+        },
+        {
+          "name": "MWSFTAG_CreateAinfSj",
+          "address": 2235136,
+          "size": 136
+        },
+        {
+          "name": "MWSST_Create",
+          "address": 2236568,
+          "size": 132
         },
         {
           "name": "mwSfdExecDecSvrHndl",
@@ -783,6 +861,11 @@
           "name": "basic_thread",
           "address": 2241184,
           "size": 396
+        },
+        {
+          "name": "sceDbcInit",
+          "address": 2241784,
+          "size": 129
         },
         {
           "name": "flPS2RetouchMaterialTexData",
@@ -9077,6 +9160,36 @@
           "size": 12
         },
         {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2288864,
+          "size": 14
+        },
+        {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2288880,
+          "size": 18
+        },
+        {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2288904,
+          "size": 10
+        },
+        {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2288920,
+          "size": 11
+        },
+        {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2288936,
+          "size": 12
+        },
+        {
           "name": "initialize_adxsnd_archive_descriptor",
           "address": 2300352,
           "size": 11
@@ -11339,9 +11452,98 @@
           "size": 26
         },
         {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2326352,
+          "size": 9
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2326368,
+          "size": 9
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2326392,
+          "size": 14
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2326408,
+          "size": 14
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2326432,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2326464,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2326640,
+          "size": 12
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2326656,
+          "size": 13
+        },
+        {
           "name": "load_demo_common_texture",
           "address": 2327744,
           "size": 36
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2327952,
+          "size": 21
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2327976,
+          "size": 9
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2328000,
+          "size": 18
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2328360,
+          "size": 14
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2328376,
+          "size": 14
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2328392,
+          "size": 11
+        },
+        {
+          "name": "sceUsbKbEnd",
+          "address": 2330008,
+          "size": 305
         },
         {
           "name": "sceUsbKbCnvRawCode",
@@ -11369,12 +11571,48 @@
           "size": 12
         },
         {
+          "source": "src/menus/character_select/charsel.c",
+          "section": ".data",
+          "address": 3513152,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/charsel.c",
+          "section": ".data",
+          "address": 3513168,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/charsel.c",
+          "section": ".data",
+          "address": 3513184,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/charsel.c",
+          "section": ".data",
+          "address": 3513200,
+          "size": 20
+        },
+        {
+          "source": "src/menus/character_select/charsel.c",
+          "section": ".data",
+          "address": 3514816,
+          "size": 179
+        },
+        {
           "name": "test_event_condition",
           "address": 3521648,
           "size": 64
         }
       ],
       "demo": [
+        {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5603456,
+          "size": 280
+        },
         {
           "source": "src/menus/title_screen/title.c",
           "section": ".data",
@@ -11436,6 +11674,12 @@
           "size": 108
         },
         {
+          "source": "src/menus/title_screen/title.c",
+          "section": ".data",
+          "address": 5609024,
+          "size": 80
+        },
+        {
           "source": "src/menus/collection/collection_f1.c",
           "section": ".data",
           "address": 5609104,
@@ -11446,6 +11690,66 @@
           "section": ".data",
           "address": 5610208,
           "size": 624
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5611136,
+          "size": 264
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5611424,
+          "size": 264
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5611888,
+          "size": 192
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5612112,
+          "size": 192
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5612304,
+          "size": 192
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5612496,
+          "size": 48
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5613040,
+          "size": 108
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5615728,
+          "size": 32
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5616096,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5616128,
+          "size": 16
         },
         {
           "source": "src/menus/title_screen/title.c",
@@ -11480,6 +11784,18 @@
         {
           "source": "src/menus/collection/collection_f1.c",
           "section": ".data",
+          "address": 5623296,
+          "size": 1512
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5624864,
+          "size": 2148
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
           "address": 5627040,
           "size": 744
         },
@@ -11500,6 +11816,18 @@
           "section": ".data",
           "address": 5628928,
           "size": 384
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5634320,
+          "size": 32
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5634640,
+          "size": 72
         },
         {
           "name": "func_00540450",
@@ -11955,6 +12283,96 @@
           "size": 52
         },
         {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5638848,
+          "size": 8
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5638864,
+          "size": 20
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5638888,
+          "size": 15
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5638912,
+          "size": 18
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5638936,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5638952,
+          "size": 10
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5638968,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5638984,
+          "size": 5
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5639184,
+          "size": 6
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5639488,
+          "size": 8
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5639496,
+          "size": 4
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5639672,
+          "size": 7
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5639680,
+          "size": 9
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5639696,
+          "size": 7
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5639704,
+          "size": 12
+        },
+        {
           "name": "step_options_menu",
           "address": 5639728,
           "size": 28
@@ -11983,6 +12401,636 @@
           "name": "step_save_data_screen",
           "address": 5640000,
           "size": 40
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640096,
+          "size": 29
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640128,
+          "size": 23
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640152,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640176,
+          "size": 29
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640208,
+          "size": 12
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640224,
+          "size": 31
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640256,
+          "size": 51
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640320,
+          "size": 51
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640384,
+          "size": 51
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640448,
+          "size": 21
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640480,
+          "size": 19
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640512,
+          "size": 21
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640536,
+          "size": 15
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640552,
+          "size": 15
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640568,
+          "size": 15
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640584,
+          "size": 15
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640600,
+          "size": 15
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640624,
+          "size": 37
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640672,
+          "size": 33
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640720,
+          "size": 35
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640768,
+          "size": 18
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640800,
+          "size": 47
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640848,
+          "size": 17
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640880,
+          "size": 51
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5640944,
+          "size": 51
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641008,
+          "size": 51
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641072,
+          "size": 29
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641104,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641136,
+          "size": 35
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641184,
+          "size": 33
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641232,
+          "size": 37
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641272,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641288,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641304,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641320,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641344,
+          "size": 45
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641392,
+          "size": 43
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641440,
+          "size": 25
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641472,
+          "size": 24
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641504,
+          "size": 24
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641536,
+          "size": 41
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641584,
+          "size": 29
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641616,
+          "size": 43
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641680,
+          "size": 45
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641728,
+          "size": 35
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641776,
+          "size": 25
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641808,
+          "size": 37
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641856,
+          "size": 35
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641904,
+          "size": 40
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5641952,
+          "size": 39
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642000,
+          "size": 19
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642032,
+          "size": 41
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642080,
+          "size": 39
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642128,
+          "size": 44
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642176,
+          "size": 37
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642224,
+          "size": 41
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642272,
+          "size": 43
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642320,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642336,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642352,
+          "size": 12
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642368,
+          "size": 15
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642384,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642400,
+          "size": 15
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642416,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642432,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642448,
+          "size": 48
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642496,
+          "size": 50
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642560,
+          "size": 48
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642608,
+          "size": 53
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642672,
+          "size": 50
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642736,
+          "size": 52
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642800,
+          "size": 50
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642864,
+          "size": 55
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642928,
+          "size": 52
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5642992,
+          "size": 54
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5643056,
+          "size": 52
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5643120,
+          "size": 57
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5643184,
+          "size": 54
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5643248,
+          "size": 56
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5643312,
+          "size": 54
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5643376,
+          "size": 59
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5650544,
+          "size": 17
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5650568,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5650584,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5650600,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5650616,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5650632,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5650648,
+          "size": 15
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651376,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651392,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651408,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651424,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651440,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651456,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651472,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651488,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651504,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651520,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651536,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651552,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651568,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651584,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651600,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651616,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".rodata",
+          "address": 5651632,
+          "size": 16
         },
         {
           "name": "run_collection_costume_information_modal",
@@ -12999,6 +14047,12 @@
           "size": 528
         },
         {
+          "source": "src/online/lobby/accounts_and_records/online_results_and_rankings_small.c",
+          "section": ".data",
+          "address": 6200016,
+          "size": 272
+        },
+        {
           "source": "libraries/open_source/zlib/inftrees.c",
           "section": ".data",
           "address": 6201312,
@@ -13091,9 +14145,33 @@
           "size": 52
         },
         {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6215680,
+          "size": 26
+        },
+        {
           "name": "lobby_menu_state_dispatch",
           "address": 6236208,
           "size": 40
+        },
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6236256,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6236288,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6236320,
+          "size": 23
         },
         {
           "name": "run_named_configuration_confirmation_and_name_edit_candidate",
@@ -14686,6 +15764,42 @@
           "size": 56
         },
         {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6271680,
+          "size": 42
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6271728,
+          "size": 42
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6271776,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6271808,
+          "size": 18
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6271856,
+          "size": 20
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6271880,
+          "size": 12
+        },
+        {
           "name": "run_settings_screens",
           "address": 6281952,
           "size": 28
@@ -15102,6 +16216,11 @@
           "size": 1024
         },
         {
+          "name": "assemble_request",
+          "address": 7446928,
+          "size": 59
+        },
+        {
           "name": "must_without_content",
           "address": 7447040,
           "size": 96
@@ -15110,6 +16229,11 @@
           "name": "check_state",
           "address": 7447216,
           "size": 20
+        },
+        {
+          "name": "sceHTTPParseURI",
+          "address": 7447288,
+          "size": 69
         },
         {
           "name": "sceHTTPSetOption",
@@ -15137,6 +16261,21 @@
           "size": 76
         },
         {
+          "name": "rfc_date2time",
+          "address": 7448320,
+          "size": 43
+        },
+        {
+          "name": "sceHTTPSetBasicAuth",
+          "address": 7448368,
+          "size": 54
+        },
+        {
+          "name": "sceHTTPSInit",
+          "address": 7449056,
+          "size": 242
+        },
+        {
           "name": "sceHTTPSOpen",
           "address": 7449680,
           "size": 32
@@ -15145,6 +16284,26 @@
           "name": "ssl_alert_cb",
           "address": 7449776,
           "size": 820
+        },
+        {
+          "name": "verify_subject_name",
+          "address": 7450600,
+          "size": 27
+        },
+        {
+          "name": "ssl_verify_cb",
+          "address": 7450808,
+          "size": 251
+        },
+        {
+          "name": "i2t_ASN1_OBJECT",
+          "address": 7451352,
+          "size": 13
+        },
+        {
+          "name": "i2t_ASN1_OBJECT_ex",
+          "address": 7451368,
+          "size": 13
         },
         {
           "name": "d2i_ASN1_TYPE",
@@ -15186,6 +16345,11 @@
           "name": "des_ede3_cbc_encrypt",
           "address": 7454928,
           "size": 64
+        },
+        {
+          "name": "i2a_ASN1_INTEGER",
+          "address": 7455224,
+          "size": 11
         },
         {
           "name": "op_mark",
@@ -15330,6 +16494,11 @@
           "size": 404
         },
         {
+          "name": "ASN1_UTCTIME_print",
+          "address": 7469104,
+          "size": 63
+        },
+        {
           "name": "time_mi_import",
           "address": 7469280,
           "size": 120
@@ -15363,6 +16532,18 @@
           "section": ".data",
           "address": 8621264,
           "size": 144
+        },
+        {
+          "source": "src/game/partner_ai/fighting_plans.c",
+          "section": ".data",
+          "address": 8624880,
+          "size": 16
+        },
+        {
+          "source": "src/game/partner_ai/fighting_plans.c",
+          "section": ".data",
+          "address": 8624896,
+          "size": 16
         },
         {
           "source": "src/game/partner_ai/weapons.c",
@@ -15421,6 +16602,12 @@
         {
           "source": "src/menus/results/sgltext.c",
           "section": ".data",
+          "address": 8628288,
+          "size": 60
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
           "address": 8628352,
           "size": 24
         },
@@ -15443,6 +16630,18 @@
           "size": 288
         },
         {
+          "source": "src/menus/results/results_f1.c",
+          "section": ".data",
+          "address": 8629200,
+          "size": 48
+        },
+        {
+          "source": "src/menus/results/results_f1.c",
+          "section": ".data",
+          "address": 8629248,
+          "size": 48
+        },
+        {
           "source": "src/menus/results/sgltext.c",
           "section": ".data",
           "address": 8629392,
@@ -15453,6 +16652,12 @@
           "section": ".data",
           "address": 8630016,
           "size": 12
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8630288,
+          "size": 32
         },
         {
           "source": "src/menus/results/results_f1.c",
@@ -15566,9 +16771,63 @@
           "size": 24
         },
         {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8631808,
+          "size": 34
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8631856,
+          "size": 36
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8631904,
+          "size": 35
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8631952,
+          "size": 36
+        },
+        {
+          "source": "src/menus/results/results_f1.c",
+          "section": ".data",
+          "address": 8632016,
+          "size": 24
+        },
+        {
+          "source": "src/menus/results/results_f1.c",
+          "section": ".data",
+          "address": 8632040,
+          "size": 11
+        },
+        {
+          "source": "src/menus/results/results_f1.c",
+          "section": ".data",
+          "address": 8632064,
+          "size": 10
+        },
+        {
+          "source": "src/menus/results/results_f1.c",
+          "section": ".data",
+          "address": 8632088,
+          "size": 9
+        },
+        {
           "name": "draw_single_stats_page",
           "address": 8632112,
           "size": 36
+        },
+        {
+          "source": "src/menus/results/sgltext.c",
+          "section": ".data",
+          "address": 8632160,
+          "size": 16
         }
       ],
       "netaq": [
@@ -15622,7 +16881,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "c32b69e45b2d6b14a1d47314fcdd3f38dc795d7a421bfa1b80ba3706dd52c1d7",
+    "report": "c5a674c2c8a06af49092d04877e3859465bb9a849f3ab3d7ea58ec2d3f402633",
     "audit": "e87e92b407b29aa3b8cd3d59737557bed85595acc25494b6b77010244555b9b9",
     "tables": {
       "main": [
@@ -15795,6 +17054,12 @@
           "size": 264
         },
         {
+          "source": "libraries/cri/files/htci.c",
+          "section": ".data",
+          "address": 2113776,
+          "size": 948
+        },
+        {
           "source": "libraries/cri/files/htci_0_htci_conv_fname.c",
           "section": ".data",
           "address": 2114728,
@@ -15865,6 +17130,12 @@
           "section": ".data",
           "address": 2163480,
           "size": 2256
+        },
+        {
+          "source": "libraries/sony/libmpeg/mpc.c",
+          "section": ".data",
+          "address": 2165944,
+          "size": 104
         },
         {
           "source": "libraries/sony/libmpeg/sequence.c",
@@ -16071,6 +17342,12 @@
           "size": 512
         },
         {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2211696,
+          "size": 48
+        },
+        {
           "source": "src/engine/memory_cards/card_jobs.c",
           "section": ".data",
           "address": 2215776,
@@ -16210,6 +17487,16 @@
           "size": 176
         },
         {
+          "name": "ADXF_ReadSj32",
+          "address": 2238320,
+          "size": 125
+        },
+        {
+          "name": "ADXF_ReadNw32",
+          "address": 2238448,
+          "size": 171
+        },
+        {
           "name": "ADX_DecodeMonoFloat",
           "address": 2239912,
           "size": 2048
@@ -16225,6 +17512,21 @@
           "size": 20
         },
         {
+          "name": "cvFsAddDev",
+          "address": 2244656,
+          "size": 116
+        },
+        {
+          "name": "cvFsAddVolumeEx",
+          "address": 2247232,
+          "size": 156
+        },
+        {
+          "name": "cvFsGetVolumeInfo",
+          "address": 2247512,
+          "size": 134
+        },
+        {
           "name": "srd_exec_dvd",
           "address": 2248176,
           "size": 40
@@ -16235,9 +17537,24 @@
           "size": 40
         },
         {
+          "name": "DTR_ExecHndl",
+          "address": 2248816,
+          "size": 238
+        },
+        {
+          "name": "DTX_Create",
+          "address": 2249192,
+          "size": 182
+        },
+        {
           "name": "dvci_update_handle_from_request_state",
           "address": 2249440,
           "size": 40
+        },
+        {
+          "name": "load_flist",
+          "address": 2249984,
+          "size": 124
         },
         {
           "name": "htCiExecHndl",
@@ -16300,9 +17617,29 @@
           "size": 28
         },
         {
+          "name": "mwsfcre_AttachPicUsrBuf",
+          "address": 2257040,
+          "size": 114
+        },
+        {
           "name": "MWSFPLY_SetFlowLimit",
           "address": 2259672,
           "size": 8
+        },
+        {
+          "name": "mwPlyFxSetCompoMode",
+          "address": 2262176,
+          "size": 202
+        },
+        {
+          "name": "MWSFTAG_CreateAinfSj",
+          "address": 2262784,
+          "size": 136
+        },
+        {
+          "name": "MWSST_Create",
+          "address": 2264216,
+          "size": 132
         },
         {
           "name": "mwSfdExecDecSvrHndl",
@@ -16343,6 +17680,11 @@
           "name": "func_00188138",
           "address": 2269184,
           "size": 41
+        },
+        {
+          "name": "sceDbcInit",
+          "address": 2269248,
+          "size": 129
         },
         {
           "name": "flPS2RetouchMaterialTexData",
@@ -24962,6 +26304,36 @@
           "size": 12
         },
         {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2316272,
+          "size": 14
+        },
+        {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2316288,
+          "size": 18
+        },
+        {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2316312,
+          "size": 10
+        },
+        {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2316328,
+          "size": 11
+        },
+        {
+          "source": "src/engine/files_and_disc/archive_files.c",
+          "section": ".data",
+          "address": 2316344,
+          "size": 12
+        },
+        {
           "name": "initialize_adxsnd_archive_descriptor",
           "address": 2349576,
           "size": 11
@@ -25070,6 +26442,95 @@
           "name": "CnInetNetworkAveTcpPoll",
           "address": 2374336,
           "size": 24
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2388528,
+          "size": 9
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2388544,
+          "size": 9
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2388568,
+          "size": 14
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2388584,
+          "size": 14
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2388608,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2388640,
+          "size": 25
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2388816,
+          "size": 12
+        },
+        {
+          "source": "src/engine/starting_up/bootinit.c",
+          "section": ".data",
+          "address": 2388832,
+          "size": 13
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2390272,
+          "size": 21
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2390296,
+          "size": 9
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2390320,
+          "size": 18
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2390744,
+          "size": 14
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2390760,
+          "size": 14
+        },
+        {
+          "source": "src/engine/starting_up/roomdata.c",
+          "section": ".data",
+          "address": 2390776,
+          "size": 11
+        },
+        {
+          "name": "sceUsbKbEnd",
+          "address": 2392600,
+          "size": 305
         },
         {
           "name": "sceUsbKbCnvRawCode",
@@ -26135,9 +27596,33 @@
           "size": 52
         },
         {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6210112,
+          "size": 26
+        },
+        {
           "name": "lobby_menu_state_dispatch",
           "address": 6230160,
           "size": 40
+        },
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6230208,
+          "size": 21
+        },
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6230240,
+          "size": 22
+        },
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6230272,
+          "size": 23
         },
         {
           "name": "run_named_configuration_confirmation_and_name_edit_candidate",
@@ -27709,6 +29194,42 @@
           "size": 56
         },
         {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6265856,
+          "size": 42
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6265904,
+          "size": 42
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6265952,
+          "size": 17
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6265984,
+          "size": 18
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6266032,
+          "size": 20
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_files.c",
+          "section": ".data",
+          "address": 6266056,
+          "size": 12
+        },
+        {
           "name": "run_settings_screens",
           "address": 6276000,
           "size": 28
@@ -28175,6 +29696,11 @@
           "size": 1024
         },
         {
+          "name": "assemble_request",
+          "address": 7377296,
+          "size": 59
+        },
+        {
           "name": "must_without_content",
           "address": 7377408,
           "size": 96
@@ -28183,6 +29709,11 @@
           "name": "check_state",
           "address": 7377584,
           "size": 20
+        },
+        {
+          "name": "sceHTTPParseURI",
+          "address": 7377656,
+          "size": 69
         },
         {
           "name": "sceHTTPSetOption",
@@ -28210,6 +29741,21 @@
           "size": 76
         },
         {
+          "name": "rfc_date2time",
+          "address": 7378688,
+          "size": 43
+        },
+        {
+          "name": "sceHTTPSetBasicAuth",
+          "address": 7378736,
+          "size": 54
+        },
+        {
+          "name": "sceHTTPSInit",
+          "address": 7379424,
+          "size": 242
+        },
+        {
           "name": "sceHTTPSOpen",
           "address": 7380048,
           "size": 32
@@ -28218,6 +29764,26 @@
           "name": "ssl_alert_cb",
           "address": 7380144,
           "size": 820
+        },
+        {
+          "name": "verify_subject_name",
+          "address": 7380968,
+          "size": 27
+        },
+        {
+          "name": "ssl_verify_cb",
+          "address": 7381176,
+          "size": 251
+        },
+        {
+          "name": "i2t_ASN1_OBJECT",
+          "address": 7381720,
+          "size": 13
+        },
+        {
+          "name": "i2t_ASN1_OBJECT_ex",
+          "address": 7381736,
+          "size": 13
         },
         {
           "name": "d2i_ASN1_TYPE",
@@ -28259,6 +29825,11 @@
           "name": "des_ede3_cbc_encrypt",
           "address": 7385296,
           "size": 64
+        },
+        {
+          "name": "i2a_ASN1_INTEGER",
+          "address": 7385592,
+          "size": 11
         },
         {
           "name": "op_mark",
@@ -28403,6 +29974,11 @@
           "size": 404
         },
         {
+          "name": "ASN1_UTCTIME_print",
+          "address": 7399472,
+          "size": 63
+        },
+        {
           "name": "time_mi_import",
           "address": 7399648,
           "size": 120
@@ -28443,6 +30019,18 @@
           "section": ".data",
           "address": 8318592,
           "size": 12
+        },
+        {
+          "source": "src/game/partner_ai/fighting_plans.c",
+          "section": ".data",
+          "address": 8321040,
+          "size": 16
+        },
+        {
+          "source": "src/game/partner_ai/fighting_plans.c",
+          "section": ".data",
+          "address": 8321056,
+          "size": 16
         },
         {
           "source": "src/game/partner_ai/weapons.c",

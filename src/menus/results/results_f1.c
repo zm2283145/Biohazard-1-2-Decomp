@@ -62,16 +62,22 @@ extern SglSprite D_0083AB58[];
 extern SglSprite D_0083AB9C[];
 extern SglSprite D_0083ABA8[];
 extern SglSprite D_0083ABB8[];
-extern SglPos D_0083ABD0[];             /* the headings' places */
-extern SglPos D_0083AC00[];             /* the values' places */
+SglPos D_0083ABD0[12] = {
+    { 80, 138 }, { 80, 162 }, { 80, 186 }, { 80, 210 }, { 80, 234 }, { 80, 258 },
+    { 86, 282 }, { 288, 282 }, { 200, 332 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
+};
+SglPos D_0083AC00[12] = {
+    { 464, 138 }, { 464, 162 }, { 464, 186 }, { 464, 210 }, { 474, 234 }, { 424, 235 },
+    { 464, 234 }, { 464, 258 }, { 348, 332 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
+};
 extern char D_0083B6B8[];
 extern char D_0083B6C0[];
-extern char D_0083B6D0[];
-extern char D_0083B6E8[];
+char D_0083B6D0[] = "RANK %c  %02d:%02d:%02d";
+char D_0083B6E8[] = "%1d       ";
 extern char D_0083B6F8[];
-extern char D_0083B700[];
+char D_0083B700[] = "    %1d\220l";
 extern char D_0083B710[];
-extern char D_0083B718[];
+char D_0083B718[] = "%8d pts.";
 extern s8 D_0048C007[];
 extern u8 D_0048C01A[];
 extern u8 D_0048AEA9[];

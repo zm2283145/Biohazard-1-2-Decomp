@@ -48,15 +48,15 @@ int https_ssl_setup(int mode);
 /* Initializes the HTTPS layer: the SSL method, the CA certificates from the
    NULL-terminated list of PEM files, and the paths of the client
    certificate and key. Returns 0, or -1 (and terminates the layer). */
-extern char D_0071A9E0[];
+const char D_0071A9E0[] = "malloc failed.\n";
 
-extern char D_0071A9F0[];
+const char D_0071A9F0[] = "BIO_read_filename() failed!!\n";
 
-extern char D_0071AA10[];
+const char D_0071AA10[] = "CERTIFICATE";
 
-extern char D_0071AA20[];
+const char D_0071AA20[] = "PEM_read_bio_X509() failed. err = 0x%x\n";
 
-extern char D_0071AA48[];
+const char D_0071AA48[] = "file path too long.\n";
 
 // src: OPENBN src/http/scehttps.c sceHTTPSInit
 #line 116
@@ -134,19 +134,19 @@ done:
 
 /* Like sceHTTPSInit, with the certificate chain, the CA certificate and the
    private key given as PEM data in memory. */
-extern char D_0071A9E0[];
 
-extern char D_0071AA10[];
 
-extern char D_0071AA60[];
 
-extern char D_0071AA78[];
 
-extern char D_0071AA80[];
+const char D_0071AA60[] = "BIO_new_mem() failed.\n";
 
-extern char D_0071AAA0[];
+const char D_0071AA78[] = "%c";
 
-extern char D_0071AAB0[];
+const char D_0071AA80[] = "PEM_read_bio_X509() failed\n";
+
+const char D_0071AAA0[] = "PRIVATE KEY";
+
+const char D_0071AAB0[] = "PEM_read_bio_PrivateKey() failed\n";
 
 // src: OPENBN src/http/scehttps.c sceHTTPSInitCertFromMemory
 int sceHTTPSInitCertFromMemory(int mode, int ncert, HttpsMemCert *certs, HttpsMemCert *ca, HttpsMemCert *key) {

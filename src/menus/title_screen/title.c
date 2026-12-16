@@ -316,7 +316,26 @@ extern u8 D_00558070[];
 extern u8 D_00558071;
 extern u8 D_00558072;
 extern u8 D_00558073[];
-extern Sprite2D D_00558080[14];     /* the menu pictures (0: the logo; 13: "PRESS START") */
+#ifdef VERSION_F2
+extern Sprite2D D_00558080[14];
+#else
+Sprite2D D_00558080[14] = {
+    { 50, 96, 540, 256, 0xFFFFFFFF, 0, 0, 512, 256 },
+    { 0, 48, 640, 352, 0xFFFFFFFF, 0, 0, 512, 352 },
+    { 80, 96, 479, 160, 0xFFFFFFFF, 0, 352, 479, 512 },
+    { 156, 400, 336, 16, 0xFFFFFFFF, 0, 384, 336, 400 },
+    { 256, 256, 128, 20, 0xFFFFFFFF, 0, 432, 128, 452 },
+    { 244, 280, 152, 20, 0xFFFFFFFF, 0, 452, 152, 472 },
+    { 252, 304, 136, 20, 0xFFFFFFFF, 256, 456, 392, 476 },
+    { 236, 328, 168, 20, 0xFFFFFFFF, 256, 384, 424, 404 },
+    { 278, 352, 84, 20, 0xFFFFFFFF, 156, 452, 240, 472 },
+    { 256, 376, 128, 20, 0xFFFFFFFF, 128, 432, 256, 452 },
+    { 270, 280, 108, 20, 0xFFFFFFFF, 256, 476, 364, 496 },
+    { 280, 304, 88, 20, 0xFFFFFFFF, 364, 476, 452, 496 },
+    { 292, 304, 56, 20, 0xFFFFFFFF, 452, 476, 508, 496 },
+    { 212, 320, 220, 20, 0xFFFFFFFF, 0, 492, 220, 511 },
+};
+#endif
 
 /* Draws picture tex with sprite src (copied into s) in the given colour. (Copying from a table
    entry that isn't 16-byte aligned makes MW copy word by word, as the original does.) */
@@ -3030,7 +3049,16 @@ typedef struct {
 void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n);
 s32 flPS2psAddQueue(u32 *pkt);
 u32 convert_color_to_half_intensity(u32 c, s32 alphaOnly);
-extern u32 D_00559640[];    /* textured sprite packet */
+#ifdef VERSION_F2
+extern u32 D_00559640[];
+#else
+u32 D_00559640[20] = {
+    0x70000004, 0x00000000, 0x00000000, 0x00000000, 0x00008001,
+    0x64000000, 0x00535310, 0x00000000, 0x00000156, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+};
+#endif
 
 /* A textured rectangle at depth z (0 is the far plane, negative wraps to the near end), as main's
    emit_textured_sprite_from_desc with its depth passed in. */

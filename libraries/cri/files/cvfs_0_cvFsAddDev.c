@@ -4,9 +4,9 @@
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/cvfs.c. */
 #include "cri/cri_cvfs.h"
 
-extern char cvFsAddDev_1_illegal_device_name[];
-extern char cvFsAddDev_2_illegal_I_F_func_name[];
-extern char cvFsAddDev_3_failed_added_a_device[];
+const char cvFsAddDev_1_illegal_device_name[] = "cvFsAddDev #1:illegal device name";
+const char cvFsAddDev_2_illegal_I_F_func_name[] = "cvFsAddDev #2:illegal I/F func name";
+const char cvFsAddDev_3_failed_added_a_device[] = "cvFsAddDev #3:failed added a device";
 
 /* Adds a device by name with the function that gives its table, and passes its errors on to the user's error
    function. */

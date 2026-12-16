@@ -114,7 +114,7 @@ typedef struct { f32 x, y, z; } NetCamVec;
 extern NetCamVec D_00306338[], D_00306344[];
 typedef struct MenuTask { s8 active; s8 unk1; u8 pad2[0xA]; void (*fn)(struct MenuTask *); u8 pad10[0x1C]; s32 unk2C; u8 pad30[4]; s32 unk34; u8 pad38[BY_GAME(0x14, 0x1C)]; } MenuTask;
 extern MenuTask D_00639AF0[];
-extern char D_005ED800[];
+char D_005ED800[] = "data/rom/netwk/biodic.dic";
 extern u8 D_0063ADF0[][0x1F44];
 extern s8 D_0062E230[], D_0062E681[], D_0062E776[];
 s32 sprintf(char *, const char *, ...);
@@ -4205,9 +4205,9 @@ s32 run_default_configuration_name_and_confirmation_candidate(u8 *, s8 *);
 
 extern u8 D_008B90A5[];
 
-extern char D_005F2860[];
-extern char D_005F2880[];
-extern char D_005F28A0[];
+char D_005F2860[] = "\215\305\220V\227\230\227p\213K\226\361\202\314\202\302\202\340\202\350";
+char D_005F2880[] = "\202\305\202\340DOD\202\252\202\310\202\242\202\314\202\305\202\310\202\265";
+char D_005F28A0[] = "\201\233\203{\203^\203\223\202\360\211\237\202\265\202\304\211\272\202\263\202\242";
 
 /* Steps a three-line notice widget: waits for button 0x20, drawing the lines at 0x104, 0x11B and 0x132. */
 typedef struct { u8 unk_0x0[0xE]; s8 unk_0xE; s8 step; } NoticeWidget;

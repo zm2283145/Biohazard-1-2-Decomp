@@ -278,23 +278,53 @@ extern Entry358F00 D_00358F00[];        /* ends with id 999 */
 extern u8 *D_003065DC[];            /* (Options) work buffer */
 extern SglText *D_003065F4[];       /* (Options) work memory */
 extern u8 *D_003065FC[];            /* (Options) work memory */
-extern s32 D_0083B010[];            /* where each picture is in result.tex */
+#ifdef VERSION_F2
+extern s32 D_0083B010[];
+#else
+s32 D_0083B010[8] = { 0x0, 0x10500, 0x20a00, 0x30f00, 0x35400, 0x45900, 0x0, 0x0 };
+#endif
 extern u8 D_0048BF88[];
 extern u8 D_0048C00C[];
 extern u8 D_0048C00D[];
 extern u8 D_0048C00E[];
 extern u8 D_0048C02A[];
-extern char D_0083B600[];           /* "data\rom\scene\pit_tex\result.tex" */
-extern char D_0083B630[];           /* "data\rom\scene\item_msg\evelist.dat" */
-extern char D_0083B660[];           /* "data\rom\scene\item_msg\spitem.dat" */
-extern char D_0083B690[];           /* "data\rom\scene\item_msg\newfact.dat" */
+#ifdef VERSION_F2
+extern char D_0083B600[];
+#else
+char D_0083B600[] = "data\\rom\\scene\\pit_tex\\result.tex";
+#endif
+#ifdef VERSION_F2
+extern char D_0083B630[];
+#else
+char D_0083B630[] = "data\\rom\\scene\\item_msg\\evelist.dat";
+#endif
+#ifdef VERSION_F2
+extern char D_0083B660[];
+#else
+char D_0083B660[] = "data\\rom\\scene\\item_msg\\spitem.dat";
+#endif
+#ifdef VERSION_F2
+extern char D_0083B690[];
+#else
+char D_0083B690[] = "data\\rom\\scene\\item_msg\\newfact.dat";
+#endif
 extern SglSprite D_0083ABB8[];
 SglSprite D_0083AF00[1] = {
     { 104, 0, 0, 216, 128, 208, 176 },
 };
 extern SglSprite D_0083AF0C[];
 
-extern SglSprite D_0083A840[];          /* per chapter, its title */
+#ifdef VERSION_F2
+extern SglSprite D_0083A840[];
+#else
+SglSprite D_0083A840[5] = {
+    { 0, 0, 0, 88, 24, 200, 24 },
+    { 1, 0, 0, 88, 24, 320, 24 },
+    { 2, 0, 0, 88, 24, 200, 24 },
+    { 3, 0, 0, 88, 24, 200, 24 },
+    { 4, 0, 0, 88, 24, 320, 24 },
+};
+#endif
 #ifdef VERSION_F2
 extern SglSprite D_0083A8B0[];
 #else
@@ -382,7 +412,11 @@ extern u32 D_0023B9A0;
 extern u32 D_0023B9A4;
 extern u8 D_0048AEA9[];                 /* facts collected */
 extern u16 D_0048AC10[];
-extern char D_0083B760[];               /* the item share's format */
+#ifdef VERSION_F2
+extern char D_0083B760[];
+#else
+char D_0083B760[] = "\222B\220\254\227\246\201@  %3d\201\223";
+#endif
 
 u32 strlen(const char *s);
 void publish_combined_render_mode(s32 a, s32 b);

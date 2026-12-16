@@ -32,10 +32,10 @@ struct AdxfHandle {
 };
 
 extern int adxf_dcache_sw;
-extern char D_0021BBF0[];
-extern char D_0021BC18[];
-extern char D_0021BC48[];
-extern char D_0021BC70[];
+const char D_0021BBF0[] = "E9040816:'adxf' is NULL.(ADXF_ReadNw32)";
+const char D_0021BC18[] = "E9040817:'nsct' is negative.(ADXF_ReadNw32)";
+const char D_0021BC48[] = "E9040818:'buf' is NULL.(ADXF_ReadNw32)";
+const char D_0021BC70[] = "E9040821:'sj' must be NULL.(ADXF_ReadNw32)";
 
 void adxf_SetCmdHstry(int id, int kind, int prm0, int prm1, int prm2);
 int adxf_read_sj32(AdxfHandle *adxf, int nsct, SfdSj *sj);

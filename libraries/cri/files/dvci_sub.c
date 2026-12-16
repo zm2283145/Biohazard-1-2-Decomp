@@ -36,7 +36,7 @@ Sint32 dvci_stricmp(const Char8* a, const Char8* b);
 #else
 #endif
 
-extern char D_0021E900[];
+const char D_0021E900[] = "HST:";
 
 // src: SF3 src/anniversary/cri/libadxe/dvci_sub.c load_flist
 Sint32 load_flist(Char8* flist, Sint8* buf)  {
@@ -96,13 +96,13 @@ Sint32 load_flist(Char8* flist, Sint8* buf)  {
     return 1;
 }
 
-extern char D_0021E908[];
+const char D_0021E908[] = "DVCI: \"%s\" found.\n";
 
-extern char D_0021E920[];
+const char D_0021E920[] = "DVCI: \"%s\" Not found.\n";
 
-extern char D_0021E938[];
+const char D_0021E938[] = "DVCI: Total %d files.\n";
 
-extern char D_0021E950[];
+const char D_0021E950[] = "DVCI: Warning, Can't load all cache file.%c";
 
 // src: SF3 src/anniversary/cri/libadxe/dvci_sub.c search_fstate
 Sint32 search_fstate(Sint8* arg0, Sint32 arg1)  {

@@ -29,9 +29,9 @@ struct AdxfHandle {
     int stm_nsct;
 };
 
-extern char D_0021BB70[];
-extern char D_0021BB98[];
-extern char D_0021BBC8[];
+const char D_0021BB70[] = "E9040811:'adxf' is NULL.(ADXF_ReadSj32)";
+const char D_0021BB98[] = "E9040812:'nsct'is negative.(ADXF_ReadSj32)";
+const char D_0021BBC8[] = "E9040813:'sj'is NULL.(ADXF_ReadSj32)";
 
 int adxf_read_sj32(AdxfHandle *adxf, int nsct, SfdSj *sj);
 

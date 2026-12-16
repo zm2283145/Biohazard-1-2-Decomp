@@ -26,21 +26,21 @@ int verify_cert_expiration(X509 **certs, int ncert, int flags, int *err);
 
 int verify_subject_name(const char *host, X509 *cert);
 
-extern char D_0071B0B8[];
+const char D_0071B0B8[] = "No Certificate!!\n";
 
-extern char D_0071B0D0[];
+const char D_0071B0D0[] = "recved cert %d:\n";
 
-extern char D_0071B0E8[];
+const char D_0071B0E8[] = "\n";
 
-extern char D_0071B0F0[];
+const char D_0071B0F0[] = "expiration check failed.\n";
 
-extern char D_0071B110[];
+const char D_0071B110[] = "ssl_errnum = %d\n";
 
-extern char D_0071B128[];
+const char D_0071B128[] = "Could not match client certificate to Server CA!!\n";
 
-extern char D_0071B160[];
+const char D_0071B160[] = "Could not match cert's commonName to it's hostname.\n";
 
-extern char D_0071B198[];
+const char D_0071B198[] = "X509 verification failed.\n";
 
 int ssl_verify_cb(void *unused, X509 **certs, int ncert, struct sceHTTPClient *conn, long *out) {
     int err = 0;

@@ -39,7 +39,7 @@ long long http_make_time(int year, int month, int day, int hour, int min, int se
 /* Parses "Wdy, DD Mon YYYY HH:MM:SS GMT" (RFC 1123), or the RFC 850 form
    with the full weekday name and '-' between the date fields. Returns 0, or
    -1 on error. */
-extern char D_0071A700[];
+const char D_0071A700[] = " GMT";
 
 // src: OPENBN src/http/scehttpdate.c http_parse_date_fmt2
 long long rfc_date2time(const char *str, int len, long long *out) {
@@ -254,7 +254,7 @@ gotleap:
 
 /* Formats t (seconds since the epoch, UTC) as an RFC 1123 date in a new
    32-byte buffer. */
-extern char D_0071A708[];
+const char D_0071A708[] = "%s, %02d %s %4d %02d:%02d:%02d GMT";
 
 // src: OPENBN src/http/scehttpdate.c sceHTTPLibTimeToDate
 char *sceHTTPLibTimeToDate(long long when) {

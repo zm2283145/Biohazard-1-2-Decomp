@@ -9,9 +9,9 @@ s32 sprintf(char *dst, const char *fmt, ...);
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
 s32 read_room_file(const char *name, void *buf);
 void flMemcpy(void *dst, const void *src, s32 n);
-extern char D_00238590[];   /* "%s/r%03d%02d%02d.rdt" */
-extern char D_002385A8[];   /* "data/rdt" */
-extern char D_002385C0[];   /* "r%03d%02d%02d.rdt" */
+char D_00238590[] = "%s/r%03d%02d%02d.rdt";
+char D_002385A8[] = "data/rdt";
+char D_002385C0[] = "r%03d%02d%02d.rdt";
 
 typedef struct {
     void (*fn)();       /* 0x0 */
@@ -22,9 +22,9 @@ typedef struct {
 
 extern RoomPart D_00218F20[];
 void load_relocate_dispatch_room_sections(void);
-extern char D_00238728[]; /* "%s/dm%03d.bin" */
-extern char D_00238738[]; /* "data/edit/eve" */
-extern char D_00238748[]; /* "dm%03d.bin" */
+char D_00238728[] = "%s/dm%03d.bin";
+char D_00238738[] = "data/edit/eve";
+char D_00238748[] = "dm%03d.bin";
 s32 sprintf(char *s, const char *fmt, ...);
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 size);
 

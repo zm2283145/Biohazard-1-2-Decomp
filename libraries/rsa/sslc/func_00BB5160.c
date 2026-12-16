@@ -17,9 +17,9 @@ typedef struct asn1_string_st {
     unsigned char reserved_0c[12];
 } ASN1_STRING;
 
-extern char D_0071C1F8[];
+const char D_0071C1F8[] = "00";
 
-extern char D_0071C200[];
+const char D_0071C200[] = "\\\n";
 
 // src: PES6 src/overlays/https/func_00BB5160.c func_00BB5160
 int i2a_ASN1_INTEGER(BIO *bp, ASN1_STRING *a) {

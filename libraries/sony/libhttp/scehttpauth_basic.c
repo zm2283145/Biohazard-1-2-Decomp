@@ -10,13 +10,13 @@
 #include "http/scebase64.h"
 #define HTTP_SET_ERR(c, e) do { (c)->client_error = (e); } while (0)
 
-extern char D_0071A730[];
+const char D_0071A730[] = ":";
 
-extern char D_0071A738[];
+const char D_0071A738[] = "Basic ";
 
-extern char D_0071A740[];
+const char D_0071A740[] = "Proxy-Authorization";
 
-extern char D_0071A758[];
+const char D_0071A758[] = "Authorization";
 
 /* Appends an "Authorization: Basic <base64(user:pass)>" header (or
    Proxy-Authorization) to the request headers. Returns 0, or -1 with

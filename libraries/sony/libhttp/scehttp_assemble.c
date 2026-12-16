@@ -12,14 +12,14 @@ struct HttpMethod {
 
 extern struct HttpMethod D_00714E40[15]; /* the request methods */
 extern const char crlf[3];
-extern char D_0071A190[]; /* "HTTPS" */
-extern char D_0071A198[]; /* "?" */
-extern char D_0071A1A0[]; /* " " */
-extern char D_0071A1A8[]; /* "HTTPS/" */
-extern char D_0071A1B0[]; /* "HTTP/" */
-extern char D_0071A1B8[]; /* "1.1" */
-extern char D_0071A1C0[]; /* "1.0" */
-extern char D_0071A1C8[]; /* ": " */
+const char D_0071A190[] = "HTTPS";
+const char D_0071A198[] = "?";
+const char D_0071A1A0[] = " ";
+const char D_0071A1A8[] = "HTTPS/";
+const char D_0071A1B0[] = "HTTP/";
+const char D_0071A1B8[] = "1.1";
+const char D_0071A1C0[] = "1.0";
+const char D_0071A1C8[] = ": ";
 
 /* Returns the request as a string the caller frees, or null with the client's error set. */
 // src: OPENBN src/http/scehttp.c assemble_request

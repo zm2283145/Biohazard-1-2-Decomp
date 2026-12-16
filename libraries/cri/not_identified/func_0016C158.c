@@ -73,9 +73,9 @@ typedef struct CvFsOptPrm {
 } CvFsOptPrm;
 typedef unsigned int size_t;
 extern void *memset(void *, int, size_t);
-extern char D_0021DF58[];
-extern char D_0021DF88[];
-extern char D_0021DFB8[];
+const char D_0021DF58[] = "cvFsGetVolumeInfo #1:illegal device name";
+const char D_0021DF88[] = "cvFsGetVolumeInfo #2:illegal volume name";
+const char D_0021DFB8[] = "cvFsGetVolumeInfo #3:device not found";
 extern void func_0016A550(const char *msg);
 extern CvFsVtbl *func_0016A8B0(const char *devname);
 

@@ -39,15 +39,15 @@ void dtx_def_rcvcbf(void* arg0, void* arg1, Sint32 arg2);
 
 void dtx_def_sndcbf(void* arg0, void* arg1, Sint32 arg2);
 
-extern char D_0021E5E8[];
+const char D_0021E5E8[] = "eewk is not alignment 64 byte\n";
 
-extern char D_0021E608[];
+const char D_0021E608[] = "iopwk is not alignment 32 byte\n";
 
-extern char D_0021E628[];
+const char D_0021E628[] = "wklen=%d is not 64*N\n";
 
-extern char D_0021E640[];
+const char D_0021E640[] = "illeagal ID (%d) \n";
 
-extern char D_0021E658[];
+const char D_0021E658[] = "DTX_Create: can't create DTX of server\n";
 
 // src: SF3 src/anniversary/cri/libadxe/dtx.c DTX_Create
 DTX DTX_Create(Sint32 id, void* eewk, void* iopwk, Sint32 wklen)  {
@@ -122,7 +122,7 @@ void DTX_SetSndCbf(DTX dtx, SndCbf func, void* object)  {
 
 void DTX_ExecHndl(DTX dtx);
 
-extern char D_0021E680[];
+const char D_0021E680[] = "E0092101: DTX_Init bind errr\n";
 
 // src: SF3 src/anniversary/cri/libadxe/dtx.c DTX_Init
 void DTX_Init()  {
