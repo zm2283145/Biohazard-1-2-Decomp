@@ -56,8 +56,8 @@ extern DEVW DeviceWork[35];
 extern char D_005FDD78[];   /* two strings joined: a device's vendor and product */
 extern char *D_005EBD50[];      /* the kinds of connection */
 extern char *D_005EBD18[];      /* the devices: the PlayStation BB Unit and the two memory card slots */
-extern char D_005FDD80[];   /* shown when no user ID is set */
-extern char D_005FDDA0[];   /* shown when no password is set */
+char D_005FDD80[] = "[ ----- USER ID ------ ]";   /* shown when no user ID is set */
+char D_005FDDA0[] = "[ ----- PASSWORD ----- ]";   /* shown when no password is set */
 void sceNetcnfifConvAuthname(char *src, char *dst, s32 len);
 extern char D_005FDDC0[];   /* "%d" */
 extern char D_005FDDC8[];       /* shown for an entry without a name: "not set" */
@@ -95,7 +95,7 @@ void set_active_font_draw_order_second_entry(s32 z);
 int func_001B5F00();
 s32 strlen(char *s);
 typedef struct { u8 unk00[0x18]; s32 unk18; } ObUnk18;
-extern char D_005FE0E8[];       /* "%d : %s" */
+char D_005FE0E8[] = "%d : %s\n";       /* "%d : %s" */
 void *memset();
 int printf();
 void SoftKeyboard_pos_set(f32 x, s16 y);
@@ -417,7 +417,7 @@ extern NetYnProxy2 D_0035EBE4[];
 extern s32 flPs2VIF1Control[];        /* the DMA channel's handler record */
 extern s32 D_0023BA70;          /* the GS handler's ID */
 extern char *D_0023B8E0[2];     /* the next program's arguments */
-extern char D_005FE140[];       /* "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1" */
+char D_005FE140[] = "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1";       /* "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1" */
 void stop_three_stream_channels(void);
 void func_001A83F0(void);
 void flPS2DmaWait(void);

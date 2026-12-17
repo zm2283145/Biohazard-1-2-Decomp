@@ -405,7 +405,7 @@ class Library:
         key, _, target = label.partition(".")
         elf = VERSIONS[base_key(key)]["elf"]
         self.path = ROOT / "config" / elf / f"{target}.lib.txt"
-        self.funcs, self.symbols, self.jumps, self.pieces, self.dropped_syms = {}, {}, {}, {}, set()
+        self.funcs, self.func_addrs, self.symbols, self.jumps, self.pieces, self.dropped_syms = {}, {}, {}, {}, {}, set()
         if target not in LIBRARY_SHARING or not self.path.exists():
             return
         lender = LIBRARY_SHARING[target]
@@ -423,8 +423,9 @@ class Library:
             else:
                 self.funcs.setdefault(f[2], {})[f[1]] = int(f[0], 16)
         self.pieces = {a: n for t in texts for a, n, _ in split_text(t)[1]}
+        self.func_addrs = {fn: a for m in self.funcs.values() for fn, a in m.items()}
 
-    def adapt(self, src, obj):
+    def adapt(self, src, obj, orig_bytes=None, loads=None):
         """The object to link for one of the lender's sources, compiled as `obj`: the listed functions renamed after
         this target's pieces at their addresses, the symbols it takes from elsewhere prefixed, the other functions
         made weak. Returns ({piece name: (object, section, size)}, [sections to discard])."""
@@ -440,28 +441,54 @@ class Library:
         mwo_sections.number_rodata(obj)
         sec_sizes = dict(mwo_sections.sections(obj))
         sections = list(sec_sizes)
-        data_secs, data_defs = {}, {}
+        data_secs, data_defs, data_rel_syms = {}, {}, set()
         for sec, sz in sec_sizes.items():
-            if not sz or not sec.startswith((".data.", ".sdata.", ".rodata.")):
+            if not sz or not sec.startswith((".data.", ".sdata.")):
                 continue
             kind, _, tail = sec[1:].partition(".")
-            if kind == "rodata" and tail.split(".", 1)[0] in text:
+            defs = mwo_sections.defined_objects(obj, sec)
+            data_defs[sec] = [nm for _, nm in defs]
+            first = defs[0][1] if defs and defs[0][0] == 0 else None
+            ro_sec = f".rodata.{tail}" if f".rodata.{tail}" in sec_sizes and not mwo_sections.defined_objects(obj, f".rodata.{tail}") else None
+            ro_addr = None
+            if ro_sec and first in self.symbols and orig_bytes is not None and loads is not None:
+                r_off = mwo_sections.data_rodata_offset(obj, sec, ro_sec)
+                if r_off is not None:
+                    ro_addr = orig_word_at(orig_bytes, loads, self.symbols[first] + r_off)
+            rel_syms = mwo_sections.relocation_symbols(obj, sec)
+            known = (set(self.func_addrs) | set(self.symbols) | set(data_defs[sec])
+                     | {sec} | ({ro_sec} if ro_addr else set()) | {f'.rodata.{f}' for f in mine})
+            if first and first in self.symbols and (not ro_sec or ro_addr) and rel_syms <= known:
+                data_secs[sec] = (f".{kind}.{self.PREFIX}{first}", self.symbols[first])
+                data_rel_syms.update(s for s in rel_syms if not s.startswith(".") and s not in mine)
+                if ro_sec:
+                    data_secs[ro_sec] = (f".rodata.{self.PREFIX}{first}", ro_addr)
+            else:
+                data_secs[sec] = None
+                if ro_sec:
+                    data_secs[ro_sec] = None
+                self.dropped_syms.update(data_defs[sec])
+        for sec, sz in sec_sizes.items():
+            if not sz or not sec.startswith(".rodata.") or sec in data_secs:
+                continue
+            _, _, tail = sec[1:].partition(".")
+            if tail.split(".", 1)[0] in text:
                 continue
             defs = mwo_sections.defined_objects(obj, sec)
             data_defs[sec] = [nm for _, nm in defs]
             first = defs[0][1] if defs and defs[0][0] == 0 else None
-            attached_ro = kind in ("data", "sdata") and f".rodata.{tail}" in sec_sizes
             rel_syms = mwo_sections.relocation_symbols(obj, sec)
-            known = set(mine) | set(self.symbols) | set(data_defs[sec]) | {sec} | {f'.rodata.{f}' for f in mine}
-            if first and first in self.symbols and not attached_ro and rel_syms <= known:
-                data_secs[sec] = (f".{kind}.{self.PREFIX}{first}", self.symbols[first])
+            known = set(self.func_addrs) | set(self.symbols) | set(data_defs[sec]) | {sec} | {f'.rodata.{f}' for f in mine}
+            if first and first in self.symbols and rel_syms <= known:
+                data_secs[sec] = (f".rodata.{self.PREFIX}{first}", self.symbols[first])
+                data_rel_syms.update(s for s in rel_syms if not s.startswith(".") and s not in mine)
             else:
                 data_secs[sec] = None
                 self.dropped_syms.update(data_defs[sec])
         ro_defs = {nm for f in mine if f'.rodata.{f}' in sec_sizes
                    for _, nm in mwo_sections.defined_objects(obj, f'.rodata.{f}')}
         sym_pairs = [(n, self.PREFIX + n)
-                     for n in used | ro_defs | {nm for ds in data_defs.values() for nm in ds}]
+                     for n in used | ro_defs | data_rel_syms | {nm for ds in data_defs.values() for nm in ds}]
         sym_pairs.extend((f, n) for f, n in names.items() if f != n)
         renames = obj.with_suffix(".renames")
         renames.write_text("".join(f"{old} {new}\n" for old, new in sorted(set(sym_pairs))))
@@ -500,8 +527,9 @@ class Library:
         return out, drop
 
     def provides(self):
+        merged = {**self.func_addrs, **self.symbols}
         return [(f"{self.PREFIX}{n} = {a:#x};" if n in self.dropped_syms else f"PROVIDE({self.PREFIX}{n} = {a:#x});")
-                for n, a in sorted(self.symbols.items())]
+                for n, a in sorted(merged.items())]
 
 
 def run_as(src, obj):
@@ -626,7 +654,7 @@ def compile_sources(label, o, b, library, texts, source_paths=None, orig_bytes=N
         mwo_sections.rename_to_symbols(obj)
         name_gnu_rodata(obj, rel, label)
         if origin == "library":
-            funcs, drop = library.adapt(rel.as_posix(), obj)
+            funcs, drop = library.adapt(rel.as_posix(), obj, orig_bytes=orig_bytes, loads=loads)
             borrowed.update(funcs)
             DISCARDED.extend(drop)
             continue

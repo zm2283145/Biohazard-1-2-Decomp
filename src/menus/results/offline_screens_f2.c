@@ -13,7 +13,7 @@ typedef struct {
 } PackPair;
 
 extern s32 D_003137FC[];
-extern char D_007F2650[];
+char D_007F2650[] = "data\\rom\\scene\\pit_tex\\result.tex";
 char *strcpy(char *d, const char *s);
 s32 gfx_decode_image_dispatch(char *name, void *buf, s32 flags, s32 unused);
 void lz_decompress_halfwords(void *src, void *dst);
@@ -24,8 +24,8 @@ void func_006BA8C0(void);
 void func_006AB4E0(s32 a);
 extern s32 D_00313814[];
 extern s32 D_0031381C[];
-extern char D_007F2680[];
-extern char D_007F26B0[];
+char D_007F2680[] = "data\\rom\\scene\\item_msg\\evelist.dat";
+char D_007F26B0[] = "data\\rom\\scene\\item_msg\\newfact.dat";
 void func_001DAC80(void);
 s32 func_006BA8B0(void);
 void func_0034F0B0(s32 a);

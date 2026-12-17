@@ -37,8 +37,8 @@ typedef struct BmpHeader {
     u16 bitCount;   /* 0x1C: 8 or 24 */
 } BmpHeader;
 
-extern char gMsgNotBmp[];
-extern char gMsgBmpDepth[];
+char gMsgNotBmp[] = "This is not BMP image. @plBMPSetContextFromImage";
+char gMsgBmpDepth[] = "Not support except 8bit or 24bit. @plCreateContextFromBMPImage";
 void *flPS2GetSystemMemoryHandle(u32 size, s32 flag);
 void *Mem_GetAddr(void *handle);
 void Mem_Free(void *handle);

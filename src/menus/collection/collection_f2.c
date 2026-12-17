@@ -10,16 +10,16 @@
 
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
 extern ShopWork *D_0024B078;
-extern char D_0056C030[];       /* a path format */
+char D_0056C030[] = "%sdm%03d.bin";       /* a path format */
 extern char D_0056C040[];
 extern u16 D_003137BA[];
 extern s32 D_003137FC[];        /* File 2's D_00306590 (Options) at 0x5C; include/options.h lacks File 2's layout */
 extern s32 D_00311D34[];
 extern volatile s16 D_003064FC[];   /* the left stick (File 1's D_003064FC) */
 extern volatile s16 D_003064FE[];
-extern char D_0056B9C8[];       /* "COLLECTION" */
-extern char D_0056BC60[];       /* "COLLECTION MENU" */
-extern char D_0056BC70[];       /* "DATA CONVERT" */
+char D_0056B9C8[] = "COLLECTION";       /* "COLLECTION" */
+char D_0056BC60[] = "COLLECTION MENU";       /* "COLLECTION MENU" */
+char D_0056BC70[] = "DATA CONVERT";       /* "DATA CONVERT" */
 
 s32 Vram_AllocBlock(u32 size);
 void set_font_line_and_advance_size(s32 a);
@@ -136,7 +136,7 @@ SpriteBox D_00568AE0[15] = {
     { 100, 312, 440, 32, 0xFFFFFFFFU, 24, 192, 16, 32 },
     { 100, 376, 440, 32, 0xFFFFFFFFU, 24, 256, 16, 32 },
 };
-extern char D_0056C050[];       /* the subtitle file's path format */
+char D_0056C050[] = "dm%02d%02d%c.bin";       /* the subtitle file's path format */
 extern u8 D_003137AC[];         /* 1: 30 frames a second */
 extern s32 *D_002496A0[2];
 s32 func_0054EE50(u8 *file, PackTable *t);
@@ -183,7 +183,7 @@ void ADXF_Close(void *adxf);
 void *memcpy(void *dst, const void *src, u32 n);
 void func_005485F0(s32 a);
 
-extern char D_0056BC50[];
+char D_0056BC50[] = "GALLERY.DAT";
 void *flPS2GetSystemMemoryHandle(u32 size, s32 mode);
 u32 flPS2GetSystemBuffAdrs(void *handle);
 void func_005447E0(void);

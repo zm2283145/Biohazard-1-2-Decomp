@@ -1,5 +1,5 @@
 {
-  "inputs": "6301a0e35aa5ce983c334684b67c2240cae59f8c033bbcd0ca55e6b1073b2210",
+  "inputs": "c264e54cab4aa7feb9805536b3713097a720ce2a7adeb972cba34868d391bf79",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "6dc3c4f55b8be2a461dfd6d812e40e0691e187dde70c068851ae2c16d2882959",
+    "report": "bf5611e8ad80bb0e18c7c25bbeb510d14d0d007cccbdc89c83abb9cf0371e5ee",
     "audit": "6abeb0886d54e5dc7d1e3088afc5172f11892ae393adbc320d7d487f0e957192",
     "tables": {
       "main": [
@@ -914,6 +914,12 @@
           "name": "sfply_ExecOne",
           "address": 2238288,
           "size": 28
+        },
+        {
+          "source": "libraries/cri/sofdec/sfdtst.c",
+          "section": ".data",
+          "address": 2238432,
+          "size": 274
         },
         {
           "name": "getPicRate",
@@ -13896,6 +13902,18 @@
       ],
       "netwk": [
         {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6119936,
+          "size": 225
+        },
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6156432,
+          "size": 252
+        },
+        {
           "source": "src/online/lobby/keyboard/f_sk_p.c",
           "section": ".data",
           "address": 6158480,
@@ -15833,6 +15851,12 @@
           "size": 24
         },
         {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6269808,
+          "size": 76
+        },
+        {
           "name": "inflate_blocks",
           "address": 6269888,
           "size": 19
@@ -15873,14 +15897,80 @@
           "size": 40
         },
         {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270192,
+          "size": 22
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270224,
+          "size": 28
+        },
+        {
           "name": "inflateInit2_",
           "address": 6270256,
           "size": 6
         },
         {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270272,
+          "size": 27
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270304,
+          "size": 20
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270336,
+          "size": 23
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270368,
+          "size": 16
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270384,
+          "size": 21
+        },
+        {
           "name": "inflate_blocks_statemachine",
           "address": 6270416,
           "size": 56
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270992,
+          "size": 40
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6271040,
+          "size": 36
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".data",
+          "address": 6271456,
+          "size": 49
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".data",
+          "address": 6271520,
+          "size": 63
         },
         {
           "source": "src/online/lobby/network_settings/settings_files.c",
@@ -15954,6 +16044,18 @@
           "size": 100
         },
         {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6282624,
+          "size": 25
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6282656,
+          "size": 25
+        },
+        {
           "name": "yn_dialog_draw",
           "address": 6282704,
           "size": 228
@@ -15962,6 +16064,18 @@
           "name": "yn_dialog_font_sub",
           "address": 6282944,
           "size": 228
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6283496,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6283584,
+          "size": 30
         },
         {
           "name": "sceNetcnfifDataDump",
@@ -16008,6 +16122,12 @@
           "size": 256
         },
         {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_7.c",
+          "section": ".data",
+          "address": 7692576,
+          "size": 72
+        },
+        {
           "source": "libraries/rsa/sslc/func_00BB6AA8.c",
           "section": ".data",
           "address": 7692944,
@@ -16036,6 +16156,18 @@
           "section": ".data",
           "address": 7700032,
           "size": 504
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCA090.c",
+          "section": ".data",
+          "address": 7700784,
+          "size": 320
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCC150.c",
+          "section": ".data",
+          "address": 7701320,
+          "size": 1400
         },
         {
           "name": "_sce_dnas2_symbol15",
@@ -16123,6 +16255,12 @@
           "size": 39
         },
         {
+          "source": "libraries/rsa/sslc/func_00BCA090.c",
+          "section": ".rodata",
+          "address": 7829248,
+          "size": 116
+        },
+        {
           "name": "func_006FAF78",
           "address": 7829376,
           "size": 196
@@ -16131,6 +16269,12 @@
           "name": "func_006FBFA0",
           "address": 7829616,
           "size": 404
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCC150.c",
+          "section": ".rodata",
+          "address": 7830072,
+          "size": 665
         },
         {
           "name": "func_006FC478",
@@ -16211,6 +16355,12 @@
           "name": "ConvertAlgaeError",
           "address": 7838128,
           "size": 84
+        },
+        {
+          "source": "libraries/rsa/rcom/copy_in_netdnas/rcom_extra_dirstr.c",
+          "section": ".data",
+          "address": 7838256,
+          "size": 58
         }
       ],
       "nethttp": [
@@ -16803,6 +16953,24 @@
           "size": 80
         },
         {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8630400,
+          "size": 14
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8630416,
+          "size": 23
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8630440,
+          "size": 12
+        },
+        {
           "name": "dispatch_single_gameplay_message",
           "address": 8630480,
           "size": 28
@@ -16816,6 +16984,24 @@
           "name": "dispatch_single_control_channel",
           "address": 8630560,
           "size": 36
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8630608,
+          "size": 18
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8630640,
+          "size": 24
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8630672,
+          "size": 22
         },
         {
           "name": "func_00821D60",
@@ -16998,9 +17184,75 @@
           "size": 36
         },
         {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8537984,
+          "size": 18
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538016,
+          "size": 24
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538048,
+          "size": 22
+        },
+        {
           "name": "dispatch_authority_checked_peer_action",
           "address": 8538080,
           "size": 28
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538112,
+          "size": 17
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538136,
+          "size": 14
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538160,
+          "size": 18
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538192,
+          "size": 23
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538216,
+          "size": 12
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538240,
+          "size": 15
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538256,
+          "size": 19
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8538288,
+          "size": 16
         }
       ]
     }
@@ -17018,7 +17270,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "18f7453706538c76a883da63f4368bc92995c382fc025de547d5c571c9d3b465",
+    "report": "032ad8f0aaa8b573096f7c8b110d1e95d462b803a7cb1de1ccd7445ffd2af6e9",
     "audit": "4e9c21a94167d4b9febada314e7df6829a58aa9e32477012c6560ceead6740ec",
     "tables": {
       "main": [
@@ -17866,6 +18118,12 @@
           "name": "sfply_ExecOne",
           "address": 2265936,
           "size": 28
+        },
+        {
+          "source": "libraries/cri/sofdec/sfdtst.c",
+          "section": ".data",
+          "address": 2266080,
+          "size": 274
         },
         {
           "name": "getPicRate",
@@ -26780,6 +27038,30 @@
           "size": 1128
         },
         {
+          "source": "src/engine/not_sorted_yet/helpers_own1_f2.c",
+          "section": ".data",
+          "address": 3520256,
+          "size": 32
+        },
+        {
+          "source": "src/engine/not_sorted_yet/helpers_own1_f2.c",
+          "section": ".data",
+          "address": 3520288,
+          "size": 32
+        },
+        {
+          "source": "src/engine/not_sorted_yet/helpers_own1_f2.c",
+          "section": ".data",
+          "address": 3536928,
+          "size": 18
+        },
+        {
+          "source": "src/engine/not_sorted_yet/helpers_own1_f2.c",
+          "section": ".data",
+          "address": 3536960,
+          "size": 16
+        },
+        {
           "name": "test_event_condition",
           "address": 3537264,
           "size": 68
@@ -26852,6 +27134,12 @@
           "size": 300
         },
         {
+          "source": "src/menus/title_screen/own2_f2.c",
+          "section": ".data",
+          "address": 5670672,
+          "size": 32
+        },
+        {
           "source": "src/menus/title_screen/objmot_f2.c",
           "section": ".data",
           "address": 5670816,
@@ -26862,6 +27150,12 @@
           "section": ".data",
           "address": 5670928,
           "size": 96
+        },
+        {
+          "source": "src/menus/title_screen/own2_f2.c",
+          "section": ".data",
+          "address": 5671104,
+          "size": 64
         },
         {
           "source": "src/menus/collection/collection_f2.c",
@@ -26892,6 +27186,30 @@
           "section": ".data",
           "address": 5675824,
           "size": 40
+        },
+        {
+          "source": "src/menus/title_screen/title_f2.c",
+          "section": ".data",
+          "address": 5676592,
+          "size": 70
+        },
+        {
+          "source": "src/menus/title_screen/title_f2.c",
+          "section": ".data",
+          "address": 5676672,
+          "size": 70
+        },
+        {
+          "source": "src/menus/title_screen/title_f2.c",
+          "section": ".data",
+          "address": 5676752,
+          "size": 70
+        },
+        {
+          "source": "src/menus/title_screen/title_f2.c",
+          "section": ".data",
+          "address": 5676832,
+          "size": 70
         },
         {
           "source": "src/menus/collection/lists_f2.c",
@@ -26958,6 +27276,12 @@
           "size": 24
         },
         {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5683656,
+          "size": 11
+        },
+        {
           "name": "f2_func_00544370",
           "address": 5684224,
           "size": 28
@@ -26966,6 +27290,78 @@
           "name": "func_005446C0",
           "address": 5684256,
           "size": 28
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5684304,
+          "size": 12
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5684320,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5684336,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5684368,
+          "size": 30
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5684400,
+          "size": 42
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5684448,
+          "size": 35
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5684496,
+          "size": 34
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5684544,
+          "size": 35
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5684592,
+          "size": 42
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5684640,
+          "size": 35
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5684688,
+          "size": 36
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5684736,
+          "size": 37
         },
         {
           "name": "func_00547F40",
@@ -27028,6 +27424,18 @@
           "size": 44
         },
         {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5685296,
+          "size": 13
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5685328,
+          "size": 17
+        },
+        {
           "name": "func_00540F30",
           "address": 5685392,
           "size": 28
@@ -27056,6 +27464,30 @@
           "name": "step_main_menu_list",
           "address": 5686208,
           "size": 52
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5686432,
+          "size": 17
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5686464,
+          "size": 19
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5686496,
+          "size": 18
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5686528,
+          "size": 18
         },
         {
           "name": "step_options_menu",
@@ -27096,6 +27528,72 @@
           "name": "func_0055EB50",
           "address": 5686928,
           "size": 44
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687024,
+          "size": 30
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687512,
+          "size": 14
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687536,
+          "size": 16
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687552,
+          "size": 41
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687600,
+          "size": 41
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687648,
+          "size": 37
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687696,
+          "size": 20
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687720,
+          "size": 10
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687736,
+          "size": 9
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687760,
+          "size": 26
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5687792,
+          "size": 26
         },
         {
           "name": "func_00562550",
@@ -27626,6 +28124,24 @@
         }
       ],
       "netwk": [
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6111776,
+          "size": 240
+        },
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6112016,
+          "size": 240
+        },
+        {
+          "source": "src/online/lobby/menus/online_front_end_small.c",
+          "section": ".data",
+          "address": 6152000,
+          "size": 304
+        },
         {
           "source": "src/online/lobby/keyboard/f_sk_p.c",
           "section": ".data",
@@ -29527,6 +30043,12 @@
           "size": 24
         },
         {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264016,
+          "size": 76
+        },
+        {
           "name": "inflate_blocks",
           "address": 6264096,
           "size": 19
@@ -29567,14 +30089,80 @@
           "size": 40
         },
         {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264400,
+          "size": 22
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264432,
+          "size": 28
+        },
+        {
           "name": "inflateInit2_",
           "address": 6264464,
           "size": 6
         },
         {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264480,
+          "size": 27
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264512,
+          "size": 20
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264544,
+          "size": 23
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264576,
+          "size": 16
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264592,
+          "size": 21
+        },
+        {
           "name": "inflate_blocks_statemachine",
           "address": 6264624,
           "size": 56
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6265200,
+          "size": 40
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6265248,
+          "size": 36
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".data",
+          "address": 6265664,
+          "size": 49
+        },
+        {
+          "source": "src/online/lobby/web_pages/pictures/png_and_bmp.c",
+          "section": ".data",
+          "address": 6265728,
+          "size": 63
         },
         {
           "source": "src/online/lobby/network_settings/settings_files.c",
@@ -29648,6 +30236,18 @@
           "size": 100
         },
         {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6276672,
+          "size": 25
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6276704,
+          "size": 25
+        },
+        {
           "name": "yn_dialog_draw",
           "address": 6276752,
           "size": 228
@@ -29656,6 +30256,18 @@
           "name": "yn_dialog_font_sub",
           "address": 6276992,
           "size": 228
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6277568,
+          "size": 9
+        },
+        {
+          "source": "src/online/lobby/network_settings/settings_drawing.c",
+          "section": ".data",
+          "address": 6277648,
+          "size": 30
         },
         {
           "name": "sceNetcnfifDataDump",
@@ -29752,6 +30364,12 @@
           "size": 256
         },
         {
+          "source": "libraries/rsa/sslc/obj_001530E0.gcc_7.c",
+          "section": ".data",
+          "address": 7610144,
+          "size": 72
+        },
+        {
           "source": "libraries/rsa/sslc/func_00BB6AA8.c",
           "section": ".data",
           "address": 7610512,
@@ -29780,6 +30398,18 @@
           "section": ".data",
           "address": 7617600,
           "size": 504
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCA090.c",
+          "section": ".data",
+          "address": 7618352,
+          "size": 320
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCC150.c",
+          "section": ".data",
+          "address": 7618888,
+          "size": 1400
         },
         {
           "name": "_sce_dnas2_symbol15",
@@ -29867,6 +30497,12 @@
           "size": 39
         },
         {
+          "source": "libraries/rsa/sslc/func_00BCA090.c",
+          "section": ".rodata",
+          "address": 7657984,
+          "size": 116
+        },
+        {
           "name": "func_006FAF78",
           "address": 7658112,
           "size": 196
@@ -29875,6 +30511,12 @@
           "name": "func_006EB6D8",
           "address": 7658352,
           "size": 404
+        },
+        {
+          "source": "libraries/rsa/sslc/func_00BCC150.c",
+          "section": ".rodata",
+          "address": 7658808,
+          "size": 665
         },
         {
           "name": "func_006EBBB0",
@@ -29955,6 +30597,12 @@
           "name": "ConvertAlgaeError",
           "address": 7666864,
           "size": 84
+        },
+        {
+          "source": "libraries/rsa/rcom/copy_in_netdnas/rcom_extra_dirstr.c",
+          "section": ".data",
+          "address": 7666992,
+          "size": 58
         }
       ],
       "nethttp": [
@@ -30391,9 +31039,21 @@
       ],
       "insdnas": [
         {
+          "source": "libraries/rsa/rcom/copy_in_insdnas/keyinfo_ber.c",
+          "section": ".data",
+          "address": 7185856,
+          "size": 346
+        },
+        {
           "name": "ConvertAlgaeError",
           "address": 7209664,
           "size": 84
+        },
+        {
+          "source": "libraries/rsa/rcom/copy_in_insdnas/rcom_extra_dirstr_f2.c",
+          "section": ".data",
+          "address": 7209792,
+          "size": 58
         }
       ],
       "single": [
@@ -30512,10 +31172,52 @@
           "size": 16
         },
         {
+          "source": "src/game/partner_ai/talking_f2.c",
+          "section": ".data",
+          "address": 8327968,
+          "size": 72
+        },
+        {
+          "source": "src/game/partner_ai/talking_f2.c",
+          "section": ".data",
+          "address": 8328048,
+          "size": 576
+        },
+        {
+          "source": "src/game/partner_ai/talking_f2.c",
+          "section": ".data",
+          "address": 8328672,
+          "size": 96
+        },
+        {
+          "source": "src/game/partner_ai/talking_f2.c",
+          "section": ".data",
+          "address": 8328768,
+          "size": 700
+        },
+        {
           "source": "src/game/partner_ai/choosing_a_goal_f2.c",
           "section": ".data",
           "address": 8330864,
           "size": 64
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8332544,
+          "size": 14
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8332560,
+          "size": 23
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8332584,
+          "size": 12
         },
         {
           "name": "dispatch_single_gameplay_message",
@@ -30533,9 +31235,45 @@
           "size": 36
         },
         {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8332752,
+          "size": 18
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8332784,
+          "size": 24
+        },
+        {
+          "source": "src/offline_mode/single.c",
+          "section": ".data",
+          "address": 8332816,
+          "size": 22
+        },
+        {
           "name": "func_00821D60",
           "address": 8332848,
           "size": 28
+        },
+        {
+          "source": "src/menus/results/offline_screens_f2.c",
+          "section": ".data",
+          "address": 8332880,
+          "size": 34
+        },
+        {
+          "source": "src/menus/results/offline_screens_f2.c",
+          "section": ".data",
+          "address": 8332928,
+          "size": 36
+        },
+        {
+          "source": "src/menus/results/offline_screens_f2.c",
+          "section": ".data",
+          "address": 8332976,
+          "size": 36
         },
         {
           "name": "draw_single_stats_page_f2",
@@ -30654,9 +31392,75 @@
           "size": 36
         },
         {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8220928,
+          "size": 18
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8220960,
+          "size": 24
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8220992,
+          "size": 22
+        },
+        {
           "name": "dispatch_authority_checked_peer_action",
           "address": 8221024,
           "size": 28
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8221056,
+          "size": 17
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8221080,
+          "size": 14
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8221104,
+          "size": 18
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8221136,
+          "size": 23
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8221160,
+          "size": 12
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8221184,
+          "size": 15
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8221200,
+          "size": 19
+        },
+        {
+          "source": "src/online/game_session/aq_msg.c",
+          "section": ".data",
+          "address": 8221232,
+          "size": 16
         }
       ]
     }

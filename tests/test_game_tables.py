@@ -174,5 +174,58 @@ get_alias:
             self.assertEqual(mwo_sections.data_rodata_offset(obj, ".data.gAliases", ".rodata.gAliases"), 4)
 
 
+
+
+    def test_library_adapt_places_attached_rodata_and_borrowed_func_relocs(self):
+        asm = """.section .rodata, "a"
+Lpool:
+    .asciz "DES"
+    .align 3
+    .asciz "ALL"
+.section .data, "aw"
+.global gSuites
+.type gSuites, @object
+gSuites:
+    .word Lpool + 8
+    .word Lpool
+    .word other_borrowed_fn
+.section .text.own_fn, "ax"
+.global own_fn
+.type own_fn, @function
+own_fn:
+    jr $31
+    nop
+"""
+        import struct
+        with TemporaryDirectory() as tmp:
+            obj = Path(tmp) / "lib_obj.o"
+            Path(tmp, "lib_obj.s").write_text(asm)
+            build.run_as(Path(tmp, "lib_obj.s"), obj)
+            mwo_sections.rename_gnu_data(obj, ".data")
+            mwo_sections.rename_gnu_data(obj, ".rodata")
+            lib = build.Library.__new__(build.Library)
+            lib.path = Path(tmp) / "netdnas.lib.txt"
+            lib.funcs = {"lib.c": {"own_fn": 0x700000}, "other.c": {"other_borrowed_fn": 0x700100}}
+            lib.func_addrs = {"own_fn": 0x700000, "other_borrowed_fn": 0x700100}
+            lib.symbols = {"gSuites": 0x750000}
+            lib.jumps = {}
+            lib.pieces = {0x700000: "func_00700000", 0x700100: "func_00700100"}
+            lib.dropped_syms = set()
+            orig = bytearray(0x60000)
+            struct.pack_into("<III", orig, 0x50000, 0x751008, 0x751000, 0x700100)
+            loads = [("data", 0x750000, 0x50000, [(None, ".data", 0)], 0x10000)]
+            saved_placed = list(build.DATA_PLACED)
+            try:
+                build.DATA_PLACED.clear()
+                out, drop = lib.adapt("lib.c", obj, orig_bytes=bytes(orig), loads=loads)
+                placed = {(sec, addr) for _, sec, addr in build.DATA_PLACED}
+            finally:
+                build.DATA_PLACED[:] = saved_placed
+            self.assertEqual(drop, [])
+            self.assertIn((".data.lib__gSuites", 0x750000), placed)
+            self.assertIn((".rodata.lib__gSuites", 0x751000), placed)
+            self.assertIn("PROVIDE(lib__other_borrowed_fn = 0x700100);", lib.provides())
+
+
 if __name__ == "__main__":
     unittest.main()

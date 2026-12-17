@@ -7,7 +7,7 @@
 
 extern f32 D_0024B098;
 extern f32 D_0024B09C;
-extern s32 D_00568710[];
+s32 D_00568710[8] = { 0, 29360768, -1, 0, 29360640, 0, 0, 0 };
 
 void flSetRenderState(s32 state, u32 value);
 void admit_texture_palette_residency(s32 n, s32 *tex);
@@ -73,7 +73,11 @@ void func_00564340(void) {
 void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n);
 s32 flPS2psAddQueue(u32 *pkt);
 u32 convert_color_to_half_intensity(u32 c, s32 alphaOnly);
-extern u32 D_005688C0[];        /* the filled rectangle's packet */
+u32 D_005688C0[16] = {
+    0x70000003U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00008001U, 0x44000000U,
+    0x00005510U, 0x00000000U, 0x00000046U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+};
 
 /* A filled rectangle at depth z (0 is the far plane, negative wraps to the near end), x scaled to the screen's
    width; as func_00548EB0 without a texture. */

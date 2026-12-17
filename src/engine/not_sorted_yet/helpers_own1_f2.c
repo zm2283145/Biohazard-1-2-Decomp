@@ -24,8 +24,8 @@ typedef struct {
 
 extern StageNames f2_D_00359CD0[];
 extern u16 D_003137BA[];
-extern char D_0035F820[];
-extern char D_0035F840[];
+char D_0035F820[] = "demo\\s062600a.adx";
+char D_0035F840[] = "%ss062500%s.adx";
 extern char D_0035F850[];
 extern u8 D_0030A530[];
 void *memset(void *p, s32 c, u32 n);
@@ -628,8 +628,8 @@ extern u8 gFilesFromHddOption[];
 extern s32 *f2_D_0035BD00[];        /* per D_0048BF60.unkBA % 4: rows of six band times (mode 1) */
 extern s32 *D_0035C2D0[];           /* (the other modes) */
 extern s32 *D_0035C8A0[];           /* (the other modes, while gFilesFromHddOption) */
-extern f32 f2_D_0035B700[];         /* per band, mode 1 */
-extern f32 f2_D_0035B720[];
+f32 f2_D_0035B700[8] = { 1.0f, 1.5f, 1.70000005f, 1.79999995f, 2.0f, 2.20000005f, 2.5f, 0.0f };
+f32 f2_D_0035B720[8] = { 1.0f, 2.5f, 2.79999995f, 3.0f, 3.5f, 4.5f, 6.0f, 0.0f };
 
 /* The factor of the time played (frames) for mode and k, File 2's way: k picks a row of band times
    (rows 12-14, 0x18 bytes each, instead for k 2, 3 and 5 after some events); the band is the first whose time the frames

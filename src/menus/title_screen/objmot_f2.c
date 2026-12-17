@@ -351,15 +351,15 @@ void func_00549180(DrawObjFull *o);
 void func_00549480(void);
 void func_00549610(DrawObjFull *o);
 
-extern char D_0056BC90[];       /* the model files' path formats */
-extern char D_0056BCB0[];
-extern char D_0056BCE0[];
-extern char D_0056BD10[];
-extern char D_0056BD40[];
-extern char D_0056BD70[];
-extern char D_0056BDA0[];
-extern char D_0056BDD0[];
-extern char D_0056BE00[];
+char D_0056BC90[] = "data/edit/test/mp%03d_tbl.bin";       /* the model files' path formats */
+char D_0056BCB0[] = "data/rom/motion/player/pl%02d_pc_%03d.bin";
+char D_0056BCE0[] = "data/rom/motion/player/pc_%03d.bin";
+char D_0056BD10[] = "data/edit/test/pl%02d_pc_%03d.bin";
+char D_0056BD40[] = "data/rom/motion/player/sm_%03d.bin";
+char D_0056BD70[] = "data/rom/motion/player/pl%02d_sm_%03d.bin";
+char D_0056BDA0[] = "data/rom/motion/npc/rn%02d_tbl.bin";
+char D_0056BDD0[] = "data/edit/test/e%02d/mp%03d_tbl.bin";
+char D_0056BE00[] = "data/rom/motion/enemy/e%02d_%03d.bin";
 extern u8 D_0047BD30[];         /* eight viewer characters */
 int sprintf(char *s, const char *fmt, ...);
 s32 gfx_decode_image_dispatch(char *name, void *buf, s32 flags, s32 unused);

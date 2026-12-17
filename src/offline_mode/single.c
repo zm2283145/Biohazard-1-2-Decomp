@@ -135,9 +135,9 @@ void func_008201D0(void) {
 
 extern s32 D_0023C25C;
 extern f32 D_0023C260;
-extern char D_0083B080[];
-extern char D_0083B090[];
-extern char D_0083B0A8[];
+char D_0083B080[] = "S=%3d / R=%3d";
+char D_0083B090[] = "FLAG %d , SIZE %d (%d)";
+char D_0083B0A8[] = "%d %d %d %d";
 
 s32 disabled_feature_query_zero(s32 slot);
 void draw_debug_text_at_cursor(s32 x, s32 line, const char *fmt, ...);
@@ -366,7 +366,7 @@ typedef struct {
 } Msg;
 
 void wrap_and_append_single_outgoing_message(s32 to, Msg *m, s32 kind, s32 a3);
-extern char D_0083B150[];
+char D_0083B150[] = "AQ buff full (%d)";
 extern char D_0083B188[];
 
 /* Sends what the four outgoing buffers hold. */
@@ -942,8 +942,8 @@ s32 func_00821C80(s32 p) {
     return 0;
 }
 
-extern char D_0083B170[];
-extern char D_0083B190[];
+char D_0083B170[] = "!!Send data full (%d)!!";
+char D_0083B190[] = "!!PL DATA full (%d)!!";
 void coalesce_single_outgoing_peer_message(s32 to, Msg *m, s32 kind);
 
 /* Sends message m to 'to' (1-9; 10: 8): to players 1-4 (kind 0) it's queued, else sent now

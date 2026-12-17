@@ -2128,7 +2128,7 @@ void func_0055F4C0(void *unused, u16 pad) {
 extern s32 D_0028FCB0[];            /* the DMA channel and handler to remove */
 extern s32 D_0028FCB8[];
 extern s32 D_0024AC78;              /* the interrupt handler to remove */
-extern char D_0056C6F0[];           /* the program to load */
+char D_0056C6F0[] = "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1";           /* the program to load */
 extern char *D_002496D0;
 void func_001A83F0(void);
 void flPS2DmaWait(void);
@@ -2981,10 +2981,10 @@ void func_0055BB20(void) {
 
 extern u8 D_003137DC[];         /* movie kind (File 1's D_003065CC) */
 extern void *D_0029B0B8[];      /* ADXT handles */
-extern char D_0056C4A0[];       /* the music's file names */
-extern char D_0056C4C0[];
-extern char D_0056C4E0[];
-extern char D_0056C500[];
+char D_0056C4A0[] = "demo/opening.adx";       /* the music's file names */
+char D_0056C4C0[] = "demo/Staffroll.adx";
+char D_0056C4E0[] = "demo\\s400000a.adx";
+char D_0056C500[] = "demo\\s060103a.adx";
 void prepare_stream_channel_afs_start(s32 stream, s32 a, s32 name, s32 b);
 void func_0034E310(void);
 void func_0034DC50(s32 n);
@@ -3393,16 +3393,16 @@ extern char D_0056CB90[];           /* line 1 */
 extern char D_0056CC90[];           /* line 2 */
 extern char D_0056C8C8[];           /* formats */
 extern char D_0056C8D0[];
-extern char D_0056C8D8[];
-extern char D_0056C8F0[];
-extern char D_0056C900[];
-extern char D_0056C930[];
-extern char D_0056C960[];
-extern char D_0056C990[];
-extern char D_0056C9A8[];
-extern char D_0056C9B8[];
-extern char D_0056C9D0[];
-extern char D_0056C9F0[];
+char D_0056C8D8[] = "<c3>%s %s<c0>";
+char D_0056C8F0[] = "    %4d%s/%4d%s";
+char D_0056C900[] = "KEVIN =%4d%s  MARK  =%4d%s  JIM   =%4d%s";
+char D_0056C930[] = "GEORGE=%4d%s  DAVID =%4d%s  ALYSSA=%4d%s";
+char D_0056C960[] = "YOKO  =%4d%s  CINDY =%4d%s  %s=%4d%s";
+char D_0056C990[] = "    %4d%s%2d%s%2d%s";
+char D_0056C9A8[] = "    %7d%s";
+char D_0056C9B8[] = "    %d%s";
+char D_0056C9D0[] = "<c3>%s %s<c0>\x81@\x81@\x81@\x81@%d\x81\x93";
+char D_0056C9F0[] = "<c3>%s %s<c0>        %d%%";
 extern char D_0056CA10[];
 extern char D_0056CA18[];
 extern char D_0056CA20[];

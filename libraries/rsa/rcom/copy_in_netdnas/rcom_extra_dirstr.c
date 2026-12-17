@@ -18,10 +18,10 @@
 #include "rcom/asn.h"
 #include "rcom/berder.h"
 
-extern char D_00779A30[]; /* "universalString" */
-extern char D_00779A40[]; /* "bmpString" */
-extern char D_00779A50[]; /* "printableString" */
-extern char D_00779A60[]; /* "t61String" */
+char D_00779A30[] = "universalString";
+char D_00779A40[] = "bmpString";
+char D_00779A50[] = "printableString";
+char D_00779A60[] = "t61String";
 
 /* {tag, count, data}: count is in code units, not bytes */
 typedef struct DerStringIn {

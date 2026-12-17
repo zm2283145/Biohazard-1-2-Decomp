@@ -14,7 +14,9 @@
 #pragma optimization_level 4
 
 /* The order the bit length code lengths come in (zlib's border[]). */
-extern const uInt D_005FAB70[];
+uInt D_005FAB70[19] = {
+    16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15
+};
 #define border D_005FAB70
 
 /* inflate_blocks_new: allocates the block state, its huft space and the
@@ -318,8 +320,8 @@ void inflate_codes_free(inflate_codes_statef *c, z_streamp z) {
 
 /* inflate_fast: the fast loop of inflate_codes, while at least 258 bytes
  * of window and 10 bytes of input are left. */
-extern char D_005FACF0[];
-extern char D_005FAD10[];
+char D_005FACF0[] = "invalid distance code";
+char D_005FAD10[] = "invalid literal/length code";
 // src: MH2 0x00755810
 int inflate_fast(uInt bl, uInt bd, inflate_huft *tl, inflate_huft *td, inflate_blocks_statef *s,
                   z_streamp z) {
@@ -570,11 +572,11 @@ int inflateInit_(z_streamp z, const char *version, int stream_size) {
  * Copyright (C) 1995-2002 Mark Adler. For conditions of distribution and use, see the zlib licence in zlib.h
  * (https://zlib.net/zlib_license.html). Altered: ANSI parameter list, the messages named by their data symbols,
  * and the types and mode names (I_DONE, I_BAD) of include/capcom/zlib.h. */
-extern char D_005FAD40[];
-extern char D_005FAD60[];
-extern char D_005FAD80[];
-extern char D_005FADA0[];
-extern char D_005FADB0[];
+char D_005FAD40[] = "unknown compression method";
+char D_005FAD60[] = "invalid window size";
+char D_005FAD80[] = "incorrect header check";
+char D_005FADA0[] = "need dictionary";
+char D_005FADB0[] = "incorrect data check";
 
 // src: zlib-1.1.4 inflate.c
 int inflate_blocks_statemachine(z_streamp z, int f) {
@@ -703,8 +705,8 @@ int huft_build(uIntf *b, uInt n, uInt s, const uIntf *d, const uIntf *e,
                         inflate_huft **t, uIntf *m, inflate_huft *hp, uInt *hn, uIntf *v);
 
 /* inflate_trees_bits: the tree of the 19 code-length codes. */
-extern char D_005FB010[];
-extern char D_005FB040[];
+char D_005FB010[] = "oversubscribed dynamic bit lengths tree";
+char D_005FB040[] = "incomplete dynamic bit lengths tree";
 // src: MH2 0x00756C90
 int inflate_trees_bits(uIntf *c, uIntf *bb, inflate_huft **tb, inflate_huft *hp, z_streamp z) {
     int r;
@@ -728,8 +730,31 @@ int inflate_trees_bits(uIntf *c, uIntf *bb, inflate_huft **tb, inflate_huft *hp,
 
 #ifdef NON_MATCHING   /* one instruction more: the second huft_build call sets its arguments in another order */
 /* The length and distance tables of RFC 1951 (zlib's cplens, cplext, cpdist, cpdext). */
-extern const uInt D_005FAE10[], D_005FAE90[], D_005FAF10[], D_005FAF90[];
-extern char D_005FB070[], D_005FB0A0[], D_005FB0C0[], D_005FB0E0[], D_005FB100[];
+uInt D_005FAE10[31] = {
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15,
+    17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83,
+    99, 115, 131, 163, 195, 227, 258, 0, 0,
+};
+uInt D_005FAE90[31] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1,
+    1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4,
+    4, 4, 5, 5, 5, 5, 0, 112, 112,
+};
+uInt D_005FAF10[30] = {
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33,
+    49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537,
+    2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577,
+};
+uInt D_005FAF90[30] = {
+    0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4,
+    4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9,
+    10, 10, 11, 11, 12, 12, 13, 13,
+};
+char D_005FB070[] = "oversubscribed literal/length tree";
+char D_005FB0A0[] = "incomplete literal/length tree";
+char D_005FB0C0[] = "oversubscribed distance tree";
+char D_005FB0E0[] = "incomplete distance tree";
+char D_005FB100[] = "empty distance tree with lengths";
 // src: MH2 0x00756DA0 (zlib inftrees.c)
 /* inflate_trees_dynamic: the literal/length and distance trees of a
  * dynamic block. */

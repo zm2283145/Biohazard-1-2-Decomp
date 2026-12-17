@@ -14,7 +14,12 @@ extern int sftst_debout_siz;
 extern char *sftst_debout_buf;
 extern char *sftst_debout_write;
 extern char *sftst_debout_round;
-extern SftstColumns D_002227E0;
+SftstColumns D_002227E0 = {
+    "tst, help_time_sec, help_time_msec, help_time_64, help_time, mt_max, master_time, out_time"
+    ",  mt_ot, mtmax_ot,  diff_l_max, diff_l_min, diff_a_max, tst->diff_a_min, pastat, adjmode,"
+    " resethist, excesserr, adj_limit, adj_front, adj_rear,  movave_1st, movave_2nd,  adxt_stat"
+    " \n\n"
+};
 extern SfdTst *sftst_last;
 
 void sftst_ResetHist(SfdTst *tst);
