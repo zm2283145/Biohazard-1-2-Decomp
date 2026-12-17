@@ -3,6 +3,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+import csource
 import folders
 
 MODULES = {
@@ -114,8 +115,18 @@ def report(units):
 DATA_SECTIONS = (".rodata", ".data", ".sdata")
 
 
-def section_sizes(rows, tables, data_ranges):
+def is_data_only_source(module, source, code_sources):
+    if (not isinstance(source, str) or source in code_sources or ".." in source
+            or not source.startswith(("src/", "libraries/")) or not source.endswith(".c")):
+        return False
+    p = folders.ROOT / source
+    return (p.is_file() and folders.program_of(source) == module
+            and not csource.parse(source, p.read_text(errors='replace')).functions)
+
+
+def section_sizes(module, rows, tables, data_ranges):
     """Map each C source to its verified live {.rodata, .data, .sdata} byte counts."""
+    code_sources = {r["source"] for r in rows if r["source"]}
     func_sources = {r["name"]: r["source"] for r in rows if r["status"] in CREDIT and r["source"]}
     matched_sources = set(func_sources.values())
     sizes = defaultdict(lambda: defaultdict(int))
@@ -133,7 +144,8 @@ def section_sizes(rows, tables, data_ranges):
             source, kind = func_sources[name], ".rodata"
         elif keys == {"source", "section", "address", "size"}:
             source, kind = table["source"], table["section"]
-            if not isinstance(source, str) or source not in matched_sources or kind not in DATA_SECTIONS:
+            if (not isinstance(source, str) or kind not in DATA_SECTIONS
+                    or (source not in matched_sources and not is_data_only_source(module, source, code_sources))):
                 raise ValueError("invalid live data section owner or kind")
         else:
             raise ValueError("unexpected live data section metadata")
@@ -160,7 +172,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
             data_ranges = [(data_start, data_start + data_size)] if data_size else []
         if sum(hi - lo for lo, hi in data_ranges) != data_size:
             raise ValueError("data ranges disagree with total data size")
-    linked = section_sizes(rows, tables, data_ranges) if tables is not None else {}
+    linked = section_sizes(module, rows, tables, data_ranges) if tables is not None else {}
     remaining = text_size
     for row in rows:
         remaining -= row["size"]
@@ -174,6 +186,8 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         groups[key].append(row)
     if remaining < 0:
         raise ValueError(f"{module}: function bytes exceed text")
+    for data_src in linked:
+        groups.setdefault(data_src, [])
     if remaining:
         groups["unassigned/text"] = []
     unassigned = data_size - sum(sum(sec.values()) for sec in linked.values())
@@ -183,7 +197,8 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         groups["unassigned/data"] = []
     units = []
     for key, members in sorted(groups.items()):
-        source = members[0]["source"] if members else ""
+        data_only = bool(not members and key in linked and linked[key])
+        source = key if data_only else (members[0]["source"] if members else "")
         tags = {"module_" + module}
         if module != "main":
             tags.add("overlays")
@@ -194,7 +209,7 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         if members and all(r["status"] == "handwritten" for r in members):
             tags.add("hand")
         # Classify whole translation units so partial files never get promoted by a category split.
-        kinds = [classify(module, source, r["name"]) for r in members]
+        kinds = [classify(module, source, "")] if data_only else [classify(module, source, r["name"]) for r in members]
         if kinds:
             kind, subsystem = max(sorted(set(kinds)), key=kinds.count)
             tags.add(kind)
@@ -224,9 +239,10 @@ def units_for(module, rows, text_size, data_size, *, incomplete=(), tables=None,
         else:
             metadata["auto_generated"] = True
         count = measures(code, matched, data, len(members), matches, complete, linked_data)
-        section = dict(name=".text" if code else ".data", size=str(code or data),
-                       fuzzy_match_percent=100 * matched / code if code else 0.0, metadata={})
-        sections = [section]
+        sections = []
+        if not data_only:
+            sections.append(dict(name=".text" if code else ".data", size=str(code or data),
+                                 fuzzy_match_percent=100 * matched / code if code else 0.0, metadata={}))
         for sec_kind in DATA_SECTIONS:
             if by_sec.get(sec_kind):
                 sections.append(dict(name=sec_kind, size=str(by_sec[sec_kind]), fuzzy_match_percent=100.0, metadata={}))

@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build
 import folders
 import functions
-from outbreak_report import CREDIT, report, units_for
+from outbreak_report import CREDIT, is_data_only_source, report, units_for
 
 OUT = ROOT / "build/bytematch"
 VERSIONS = {g: build.VERSIONS[g] for g in ("f1", "f2")}
@@ -232,7 +232,7 @@ def validate(doc, *, incomplete=()):
         if (len(matches) != m["matched_functions"] or len(functions) != m["total_functions"]
                 or sum(int(f["size"]) for f in matches) != int(m["matched_code"])
                 or (functions and size != code) or int(m["matched_data"]) != linked_data
-                or (linked_data and (not matches or linked_data != data))
+                or (linked_data and ((functions and not matches) or linked_data != data))
                 or sum(int(s["size"]) for s in unit["sections"]) != code + data
                 or meta["complete"] != bool(path and path not in incomplete
                                              and (meta["module_name"], path) not in incomplete
@@ -353,14 +353,17 @@ def generate():
         # build_target calls this only after the complete binary passes comparison.
         linked = {n: (sources[obj], size, obj.name.endswith(".linked.o"))
                   for n, (obj, _, size) in functions.items()}
+        module = label.split(".", 1)[1]
         func_objs = {f_obj for f_obj, _, _ in functions.values()}
+        code_sources = {sources[o] for o in func_objs if o in sources}
         tables = []
         for obj, section, address, size in build.LINKED_RODATA:
             kind, _, tail = section[1:].partition(".")
             name = tail.rsplit(".", 1)[0] if tail not in functions and "." in tail and tail.rsplit(".", 1)[1].isdigit() else tail
             if kind == "rodata" and name in functions and functions[name][0] == obj:
                 tables.append(dict(name=name, address=address, size=size))
-            elif kind in ("rodata", "data", "sdata") and obj in func_objs and obj in sources:
+            elif kind in ("rodata", "data", "sdata") and obj in sources and (
+                    obj in func_objs or is_data_only_source(module, sources[obj], code_sources)):
                 tables.append(dict(source=sources[obj], section="." + kind, address=address, size=size))
             else:
                 raise ValueError(f"{label}: live data section without an owning C unit: {section}")

@@ -1,5 +1,5 @@
 {
-  "inputs": "c264e54cab4aa7feb9805536b3713097a720ce2a7adeb972cba34868d391bf79",
+  "inputs": "dedd3cc52801045a00a8fe7b298f2d6d2a46eef815a3422e0a045450e5fe6397",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "bf5611e8ad80bb0e18c7c25bbeb510d14d0d007cccbdc89c83abb9cf0371e5ee",
+    "report": "373e9d59943cba2f9f0f6ffaa572de9b5d29a0b9747a5f975df42c553f04532a",
     "audit": "6abeb0886d54e5dc7d1e3088afc5172f11892ae393adbc320d7d487f0e957192",
     "tables": {
       "main": [
@@ -11644,6 +11644,966 @@
       ],
       "submain": [
         {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3471376,
+          "size": 464
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3471840,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3471968,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3472096,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3472224,
+          "size": 352
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3472576,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3472704,
+          "size": 464
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3473168,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3473296,
+          "size": 448
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3473744,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3473872,
+          "size": 320
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3474192,
+          "size": 400
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3474592,
+          "size": 192
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3474784,
+          "size": 288
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3475072,
+          "size": 416
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3475488,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3475616,
+          "size": 208
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3475824,
+          "size": 144
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3475968,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3476000,
+          "size": 192
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3476192,
+          "size": 384
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3476576,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3476704,
+          "size": 240
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3476944,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3477072,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3477200,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3477328,
+          "size": 320
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3477648,
+          "size": 224
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3477872,
+          "size": 224
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3478096,
+          "size": 320
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3478416,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3478544,
+          "size": 384
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3478928,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3479056,
+          "size": 256
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3479312,
+          "size": 240
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3479552,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3479680,
+          "size": 80
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3479760,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3479888,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3480016,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3480144,
+          "size": 480
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3480624,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3480752,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3480912,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3481040,
+          "size": 96
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3481136,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3481264,
+          "size": 96
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3481360,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3481488,
+          "size": 496
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3481984,
+          "size": 256
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3482240,
+          "size": 208
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3482448,
+          "size": 256
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3482704,
+          "size": 512
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3483216,
+          "size": 176
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3483392,
+          "size": 256
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3483648,
+          "size": 192
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3483840,
+          "size": 416
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3484256,
+          "size": 224
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3484480,
+          "size": 192
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3484672,
+          "size": 208
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3484880,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3485008,
+          "size": 176
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3485184,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3485312,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3485440,
+          "size": 432
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3485872,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3486000,
+          "size": 432
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3486432,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3486560,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3486688,
+          "size": 80
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3486768,
+          "size": 64
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3486832,
+          "size": 112
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3486944,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3487072,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3487232,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3487392,
+          "size": 96
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3487488,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3487616,
+          "size": 336
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3487952,
+          "size": 224
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3488176,
+          "size": 272
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3488448,
+          "size": 208
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3488656,
+          "size": 192
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3488848,
+          "size": 384
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3489232,
+          "size": 400
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3489632,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3489760,
+          "size": 320
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3490080,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3490208,
+          "size": 480
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3490688,
+          "size": 80
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3490768,
+          "size": 432
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3491200,
+          "size": 368
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3491568,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3491696,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3491824,
+          "size": 192
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3492016,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3492176,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3492224,
+          "size": 224
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3492448,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3496352,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f1.c",
+          "section": ".data",
+          "address": 3496512,
+          "size": 2200
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3500320,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3500352,
+          "size": 1600
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3501952,
+          "size": 80
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502032,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502064,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502080,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502096,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502112,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502128,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502144,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502160,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502176,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502192,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502208,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502224,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502240,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502272,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502320,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502368,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502384,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502400,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502416,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502448,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502464,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502480,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502496,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502512,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502672,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502688,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502720,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502736,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502752,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502768,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502800,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502816,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502832,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502880,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502912,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502928,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502944,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502960,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502976,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3502992,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503024,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503040,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503088,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503120,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503136,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503152,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503168,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503184,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503200,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503216,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503232,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503248,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503264,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503296,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503312,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503328,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f1.c",
+          "section": ".data",
+          "address": 3503360,
+          "size": 496
+        },
+        {
           "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3509176,
@@ -13174,6 +14134,54 @@
         }
       ],
       "game": [
+        {
+          "source": "src/menus/in_game/sprite_tables.c",
+          "section": ".data",
+          "address": 7180160,
+          "size": 1440
+        },
+        {
+          "source": "src/game/weapons/weapon_tables.c",
+          "section": ".data",
+          "address": 7231808,
+          "size": 4420
+        },
+        {
+          "source": "src/game/sound/sound_tables.c",
+          "section": ".data",
+          "address": 7240848,
+          "size": 16384
+        },
+        {
+          "source": "src/game/motion_tables.c",
+          "section": ".data",
+          "address": 7284608,
+          "size": 9200
+        },
+        {
+          "source": "src/game/weapons/damage_tables_f1.c",
+          "section": ".data",
+          "address": 7294784,
+          "size": 3968
+        },
+        {
+          "source": "src/game/weapons/damage_tables_f1.c",
+          "section": ".data",
+          "address": 7298752,
+          "size": 3968
+        },
+        {
+          "source": "src/game/weapons/damage_tables_f1.c",
+          "section": ".data",
+          "address": 7314400,
+          "size": 3072
+        },
+        {
+          "source": "src/game/weapons/damage_tables_f1.c",
+          "section": ".data",
+          "address": 7317472,
+          "size": 3072
+        },
         {
           "name": "coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_cancel_flag_candidate",
           "address": 7378464,
@@ -17270,7 +18278,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "032ad8f0aaa8b573096f7c8b110d1e95d462b803a7cb1de1ccd7445ffd2af6e9",
+    "report": "1df57988fe71f5256e0fec03e744f9261247910d53ef3bef570f0c1809d840cd",
     "audit": "4e9c21a94167d4b9febada314e7df6829a58aa9e32477012c6560ceead6740ec",
     "tables": {
       "main": [
@@ -27026,6 +28034,780 @@
       ],
       "submain": [
         {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3487264,
+          "size": 464
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3487728,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3487856,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3487984,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3488112,
+          "size": 352
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3488464,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3488592,
+          "size": 464
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3489056,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3489184,
+          "size": 448
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3489632,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3489760,
+          "size": 320
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3490080,
+          "size": 400
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3490480,
+          "size": 192
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3490672,
+          "size": 288
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3490960,
+          "size": 208
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3491168,
+          "size": 144
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3491312,
+          "size": 240
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3491552,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3491680,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3491808,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3491936,
+          "size": 320
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3492256,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3492384,
+          "size": 384
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3492768,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3492896,
+          "size": 304
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3493200,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3493360,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3493520,
+          "size": 96
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3493616,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3493744,
+          "size": 336
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3494080,
+          "size": 224
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3494304,
+          "size": 272
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3494576,
+          "size": 320
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3494896,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3495024,
+          "size": 480
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3495504,
+          "size": 80
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3495584,
+          "size": 432
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3496016,
+          "size": 368
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3496384,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3496512,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3496640,
+          "size": 192
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3496832,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3496992,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3497040,
+          "size": 224
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3497264,
+          "size": 128
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3500800,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/held_curve_tables_f2.c",
+          "section": ".data",
+          "address": 3500960,
+          "size": 2220
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3504688,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3504720,
+          "size": 1600
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506320,
+          "size": 80
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506400,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506432,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506448,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506464,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506480,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506496,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506512,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506528,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506544,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506560,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506576,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506592,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506608,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506624,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506656,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506704,
+          "size": 64
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506768,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506784,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506800,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506816,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506864,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506880,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506896,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506912,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3506928,
+          "size": 160
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507088,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507104,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507136,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507152,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507168,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507184,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507216,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507232,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507248,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507296,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507328,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507344,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507360,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507376,
+          "size": 64
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507440,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507456,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507488,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507504,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507520,
+          "size": 48
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507568,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507600,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507616,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507632,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507648,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507664,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507680,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507696,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507712,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507728,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507744,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507760,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507792,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507808,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507824,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507856,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507872,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507888,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507904,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3507920,
+          "size": 528
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3508448,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3508480,
+          "size": 1600
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510080,
+          "size": 64
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510144,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510160,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510176,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510192,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510208,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510256,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510272,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510288,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510304,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510320,
+          "size": 32
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510352,
+          "size": 16
+        },
+        {
+          "source": "src/menus/character_select/enemy_type_tables_f2.c",
+          "section": ".data",
+          "address": 3510384,
+          "size": 528
+        },
+        {
           "source": "src/engine/models_and_animation/chardata.c",
           "section": ".data",
           "address": 3513640,
@@ -27602,6 +29384,54 @@
         }
       ],
       "game": [
+        {
+          "source": "src/menus/in_game/sprite_tables.c",
+          "section": ".data",
+          "address": 7450832,
+          "size": 1440
+        },
+        {
+          "source": "src/game/weapons/weapon_tables.c",
+          "section": ".data",
+          "address": 7499664,
+          "size": 4896
+        },
+        {
+          "source": "src/game/sound/sound_tables.c",
+          "section": ".data",
+          "address": 7509136,
+          "size": 16384
+        },
+        {
+          "source": "src/game/motion_tables.c",
+          "section": ".data",
+          "address": 7550592,
+          "size": 6304
+        },
+        {
+          "source": "src/game/weapons/damage_tables_f2.c",
+          "section": ".data",
+          "address": 7557904,
+          "size": 4224
+        },
+        {
+          "source": "src/game/weapons/damage_tables_f2.c",
+          "section": ".data",
+          "address": 7562128,
+          "size": 4224
+        },
+        {
+          "source": "src/game/weapons/damage_tables_f2.c",
+          "section": ".data",
+          "address": 7579408,
+          "size": 3328
+        },
+        {
+          "source": "src/game/weapons/damage_tables_f2.c",
+          "section": ".data",
+          "address": 7582736,
+          "size": 3328
+        },
         {
           "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
           "address": 7672480,

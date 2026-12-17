@@ -111,6 +111,28 @@ class ReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 units_for("main", rows, 32, 64, tables=bad, data_start=0x2000)
 
+    def test_dedicated_data_only_unit_and_rejections(self):
+        rows = [function("dispatch", "shared")]
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            good = root / "src/game/weapons/weapon_tables.c"
+            good.parent.mkdir(parents=True)
+            good.write_text("/* data only */\n")
+            with patch("folders.ROOT", root), patch("bytematch.ROOT", root):
+                (root / rows[0]["source"]).parent.mkdir(parents=True, exist_ok=True)
+                (root / rows[0]["source"]).write_text("/* code */\n")
+                tables = [dict(source="src/game/weapons/weapon_tables.c", section=".data", address=0x2000, size=48)]
+                doc = report(units_for("game", rows, 16, 64, tables=tables, data_start=0x2000))
+                bytematch.validate(doc)
+                m = doc["measures"]
+                self.assertEqual((m["matched_data"], m["complete_data"], m["complete_units"]), ("48", "0", 1))
+                du = next(u for u in doc["units"] if u["metadata"].get("source_path") == "src/game/weapons/weapon_tables.c")
+                self.assertFalse(du["metadata"]["complete"])
+                self.assertEqual(du["measures"]["matched_data"], "48")
+                self.assertEqual(du["measures"]["complete_data"], "0")
+                with self.assertRaises(ValueError):
+                    units_for("main", rows, 16, 64, tables=tables, data_start=0x2000)
+
     def test_partial_file(self):
         rows = [function("one", "shared"), function("two", "draft"), function("three", "skipped")]
         doc = report(units_for("main", rows, 64, 32))

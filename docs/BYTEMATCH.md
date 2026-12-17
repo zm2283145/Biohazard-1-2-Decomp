@@ -52,7 +52,8 @@ credit and their source files remain incomplete.
   some unsplit VU microcode. Each executable and overlay earns credit for live C `.rodata`,
   `.data` and `.sdata` sections (switch tables, lookup tables, string literals and initialized
   globals) linked into `.load0` at the retail address that survive the full file comparison. The source that owns the section gets those
-  bytes. They count as fully linked data only when all known functions in that source also match.
+  bytes. They count as fully linked data only when that source also has matched functions and all of its
+  known functions match; standalone data-only units earn matched data without counting as complete units.
   Alignment gaps, original assembly and constants checked in NOLOAD sections earn no data credit.
   Headers, ELF tails and BSS are outside both bars.
 * **Functions** includes sized retail labels and additional functions with a verified linked
