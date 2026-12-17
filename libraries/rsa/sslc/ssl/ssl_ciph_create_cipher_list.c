@@ -77,13 +77,11 @@
 #define SSL_ENC_eFZA_IDX    5
 #define SSL_ENC_NUM_IDX     7
 
-extern EVP_CIPHER *ssl_cipher_methods[SSL_ENC_NUM_IDX];
 
 #define SSL_MD_MD5_IDX  0
 #define SSL_MD_SHA1_IDX 1
 #define SSL_MD_NUM_IDX  2
 
-extern EVP_MD *ssl_digest_methods[SSL_MD_NUM_IDX];
 
 #define CIPHER_ADD  1
 #define CIPHER_KILL 2
@@ -106,9 +104,113 @@ typedef struct cipher_order_st {
     struct cipher_order_st *next, *prev;
 } CIPHER_ORDER;
 
-extern SSL_CIPHER cipher_aliases[37];
+#ifdef VERSION_F2
+#define D_0071F3F8 D_0070E3F8
+#define D_0071F3F0 D_0070E3F0
+#define D_0071F3E8 D_0070E3E8
+#define D_0071F3E0 D_0070E3E0
+#define D_0071F3D8 D_0070E3D8
+#define D_0071F3D0 D_0070E3D0
+#define D_0071F3C0 D_0070E3C0
+#define D_0071F3B8 D_0070E3B8
+#define D_0071F3B0 D_0070E3B0
+#define D_0071F3A8 D_0070E3A8
+#define D_0071F3A0 D_0070E3A0
+#define D_0071F398 D_0070E398
+#define D_0071F360 D_0070E360
+#define D_0071F358 D_0070E358
+#define D_0071F340 D_0070E340
+#define D_0071F338 D_0070E338
+#define D_0071F328 D_0070E328
+#define D_0071F320 D_0070E320
+#define D_0071F318 D_0070E318
+#define D_0071F310 D_0070E310
+#define D_0071F2F8 D_0070E2F8
+#define D_0071F2F0 D_0070E2F0
+#define D_0071F2E8 D_0070E2E8
+#define D_0071F2E0 D_0070E2E0
+#define D_0071F2D0 D_0070E2D0
+#endif
+extern char D_0071F3F8[];
+extern char D_0071F3F0[];
+extern char D_0071F3E8[];
+extern char D_0071F3E0[];
+extern char D_0071F3D8[];
+extern char D_0071F3D0[];
+extern char D_0071F3C8[];
+extern char D_0071F3C0[];
+extern char D_0071F3B8[];
+extern char D_0071F3B0[];
+extern char D_0071F3A8[];
+extern char D_0071F3A0[];
+extern char D_0071F398[];
+extern char D_0071F390[];
+extern char D_0071F388[];
+extern char D_0071F380[];
+extern char D_0071F378[];
+extern char D_0071F370[];
+extern char D_0071F368[];
+extern char D_0071F360[];
+extern char D_0071F358[];
+extern char D_0071F350[];
+extern char D_0071F348[];
+extern char D_0071F340[];
+extern char D_0071F338[];
+extern char D_0071F330[];
+extern char D_0071F328[];
+extern char D_0071F320[];
+extern char D_0071F318[];
+extern char D_0071F310[];
+extern char D_0071F308[];
+extern char D_0071F300[];
+extern char D_0071F2F8[];
+extern char D_0071F2F0[];
+extern char D_0071F2E8[];
+extern char D_0071F2E0[];
+extern char D_0071F2D0[];
 
-extern int init_ciphers;
+EVP_CIPHER *ssl_cipher_methods[SSL_ENC_NUM_IDX] = {0};
+EVP_MD *ssl_digest_methods[SSL_MD_NUM_IDX] = {0};
+SSL_CIPHER cipher_aliases[37] = {
+    { 0, D_0071F3F8, 0x0UL, 0xFFFFFFFFUL, 0x0UL, 0xFFFFFFFFUL },
+    { 0, D_0071F3F0, 0x0UL, 0x1UL, 0x0UL, 0x1FUL },
+    { 0, D_0071F3E8, 0x0UL, 0x2UL, 0x0UL, 0x1FUL },
+    { 0, D_0071F3E0, 0x0UL, 0x4UL, 0x0UL, 0x1FUL },
+    { 0, D_0071F3D8, 0x0UL, 0x10UL, 0x0UL, 0x1FUL },
+    { 0, D_0071F3D0, 0x0UL, 0x8UL, 0x0UL, 0x1FUL },
+    { 0, D_0071F3C8, 0x0UL, 0x16UL, 0x0UL, 0x1FUL },
+    { 0, D_0071F3C0, 0x0UL, 0x2F0UL, 0x0UL, 0x3FFUL },
+    { 0, D_0071F3B8, 0x0UL, 0x20UL, 0x0UL, 0x3E0UL },
+    { 0, D_0071F3B0, 0x0UL, 0x40UL, 0x0UL, 0x3E0UL },
+    { 0, D_0071F3A8, 0x0UL, 0x80UL, 0x0UL, 0x3E0UL },
+    { 0, D_0071F3A0, 0x0UL, 0x100UL, 0x0UL, 0x3E0UL },
+    { 0, D_0071F398, 0x0UL, 0x200UL, 0x0UL, 0x3E0UL },
+    { 0, D_0071F390, 0x0UL, 0x40UL, 0x0UL, 0x3E0UL },
+    { 0, D_0071F388, 0x0UL, 0x400UL, 0x0UL, 0x1FC00UL },
+    { 0, D_0071F380, 0x0UL, 0x800UL, 0x0UL, 0x1FC00UL },
+    { 0, D_0071F378, 0x0UL, 0x1000UL, 0x0UL, 0x1FC00UL },
+    { 0, D_0071F370, 0x0UL, 0x2000UL, 0x0UL, 0x1FC00UL },
+    { 0, D_0071F368, 0x0UL, 0x4000UL, 0x0UL, 0x1FC00UL },
+    { 0, D_0071F360, 0x0UL, 0x10000UL, 0x0UL, 0x1FC00UL },
+    { 0, D_0071F358, 0x0UL, 0x8000UL, 0x0UL, 0x1FC00UL },
+    { 0, D_0071F350, 0x0UL, 0x20000UL, 0x0UL, 0x60000UL },
+    { 0, D_0071F348, 0x0UL, 0x40000UL, 0x0UL, 0x60000UL },
+    { 0, D_0071F340, 0x0UL, 0x40000UL, 0x0UL, 0x60000UL },
+    { 0, D_0071F338, 0x0UL, 0x10000UL, 0x0UL, 0x1FC00UL },
+    { 0, D_0071F330, 0x0UL, 0x21UL, 0x0UL, 0x3FFUL },
+    { 0, D_0071F328, 0x0UL, 0x110UL, 0x0UL, 0x3FFUL },
+    { 0, D_0071F320, 0x0UL, 0x8088UL, 0x0UL, 0x1FFFFUL },
+    { 0, D_0071F318, 0x0UL, 0x100000UL, 0x0UL, 0x300000UL },
+    { 0, D_0071F310, 0x0UL, 0x100000UL, 0x0UL, 0x300000UL },
+    { 0, D_0071F308, 0x0UL, 0x400000UL, 0x0UL, 0xC00000UL },
+    { 0, D_0071F300, 0x0UL, 0x800000UL, 0x0UL, 0xC00000UL },
+    { 0, D_0071F2F8, 0x0UL, 0x800000UL, 0x0UL, 0xC00000UL },
+    { 0, D_0071F2F0, 0x0UL, 0x1000000UL, 0x0UL, 0x7000000UL },
+    { 0, D_0071F2E8, 0x0UL, 0x2000000UL, 0x0UL, 0x7000000UL },
+    { 0, D_0071F2E0, 0x0UL, 0x4000000UL, 0x0UL, 0x7000000UL },
+    { 0, D_0071F2D0, 0x0UL, 0x1521021UL, 0x408UL, 0x37FFFFUL },
+};
+int init_ciphers = 1;
 
 void load_ciphers();
 

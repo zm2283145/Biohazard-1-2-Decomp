@@ -59,7 +59,11 @@ void adxf_CloseLdptnwHn()  {
     adxf_ldpt_rdsct = 0;
 }
 
-extern char D_0021BA08[], D_0021BA40[], D_0021BA48[], D_0021BA80[], D_0021BAB8[];
+const char D_0021BA08[] = "E0041303:illigal parameter 'ptid'.(ADXF_GetPtStat)";
+const char D_0021BA40[] = "AFS";
+const char D_0021BA48[] = "E0040701:Illigal format(not AFS).(ADXF_GetPtStat)";
+const char D_0021BA80[] = "E0040702:Illigal number of file.(ADXF_GetPtStat)";
+const char D_0021BAB8[] = "E2122501:AFS file has 128MB or more of inside file.(ADXF_GetPtStat)";
 
 #define READ_BUF_INT32(i)                                                                                              \
     ((((Uint8 *)adxf_ldpt_buf)[((i) * 4) + 0] << 0) | (((Uint8 *)adxf_ldpt_buf)[((i) * 4) + 1] << 8) |                 \
@@ -184,7 +188,7 @@ Sint32 ADXF_GetPtStatEx(Sint32 ptid);
 
 ADXF adxf_AllocAdxFs();
 
-extern char D_0021BB00[];
+const char D_0021BB00[] = "E02111001:can't create stm handle (adxf_CreateAdxFs)";
 
 // src: SF3 src/anniversary/cri/libadxe/adx_fs.c adxf_CreateAdxFs
 ADXF adxf_CreateAdxFs()  {

@@ -40,11 +40,11 @@ typedef DVG_CI_OBJ *DVG_CI;
 
 extern Sint32 dvg_ci_dbg_out_lv;
 extern s8 dvg_ci_fname[297];
-extern char D_0021E7B8[];
-extern char D_0021E810[];
-extern char D_0021E790[];
-extern char D_0021E7E0[];
-extern char D_0021E838[];
+const char D_0021E790[] = "E0092908:fname is null.(dvCiOpen)";
+const char D_0021E7B8[] = "E0092909:rw is illigal.(dvCiOpen)";
+const char D_0021E7E0[] = "E0092910:not enough handle resource.(dvCiOpen)";
+const char D_0021E810[] = "DVCI: File cache was not hit. \"%s\"\n";
+const char D_0021E838[] = "E0092911:sceCdSearchFile fail.(dvCiOpen)";
 
 void SRD_SetHistory(Sint32 arg0);
 int sceCdSync(int mode);

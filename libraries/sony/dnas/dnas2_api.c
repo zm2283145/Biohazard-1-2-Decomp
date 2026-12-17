@@ -14,6 +14,7 @@
 #define func_0072B378 D_0072B378
 #endif
 
+DnasWork _sce_dnas2_symbol110 = {0};
 extern DnasStatus D_00754830; /* _sce_dnas2_symbol110.unk10700 */
 
 s32 _sce_dnas2_symbol20(void);

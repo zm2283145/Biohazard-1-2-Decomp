@@ -4,6 +4,15 @@
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfdply.c. */
 #include "cri/sfdply_ob.h" /* Outbreak's layout */
 
+int SFPLY_cond_dfl[73] = {
+    1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0,
+    1, 1, 0, 1, 0, 1, -3, 1, -4, 1, 0, 3,
+    4096, 0, 1, 60, 1, -1, -1, 0, 0, 0, 0, 0,
+    0, 0, 1, 1, -30000, -14000, 8000, 59940, 4000, 4000, 41, 0,
+    0, 0, 0, 5, 0, 5, 35820000, 0, 0, 0, 2147483647, 0,
+    0, 1, 10, 16683, 200000, 0, 0, 1, 66732, 133464, 512000, 1,
+    1,
+};
 extern int SFPLY_cond_dfl_guard[];
 
 /* Reports an error when the mark after the table of default conditions is not where it should be. */

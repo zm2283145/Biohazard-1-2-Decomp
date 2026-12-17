@@ -16,14 +16,15 @@
 #include "cri/string_2.h"
 
 extern MwsfdPlyVtbl mwply_vtbl;
-extern char E1122612_mwPlyCreateSofdec_cprm_is_NULL[];
-extern char W2000_mwPlyCreateSofdec_cant_create_handle[];
-extern char E2053006_mwPlyCreateSofdec_Didnt_set_malloc_free[];
-extern char E2012_mwPlyCreate_cant_create_SFD[];
-extern char E2013_mwPlyCreate_cant_create_SJ[];
-extern char E2020_mwPlyCreate_cant_create_SJ[];
-extern char E201185_cant_create_SfxHn[];
-extern char E201212_mwPlyCreate_cant_set_AddInfSJ[];
+const char E1122612_mwPlyCreateSofdec_cprm_is_NULL[] = "E1122612 mwPlyCreateSofdec : cprm is NULL.";
+const char W2000_mwPlyCreateSofdec_cant_create_handle[] = "W2000 mwPlyCreateSofdec:can't create handle";
+const char E2053006_mwPlyCreateSofdec_Didnt_set_malloc_free[] =
+    "E2053006 mwPlyCreateSofdec: Didn't set malloc/free func.";
+const char E2012_mwPlyCreate_cant_create_SFD[] = "E2012 mwPlyCreate:can't create SFD";
+const char E2013_mwPlyCreate_cant_create_SJ[] = "E2013 mwPlyCreate:can't create SJ";
+const char E2020_mwPlyCreate_cant_create_SJ[] = "E2020 mwPlyCreate:can't create SJ";
+const char E201185_cant_create_SfxHn[] = "E201185: can't create SfxHn";
+const char E201212_mwPlyCreate_cant_set_AddInfSJ[] = "E201212 mwPlyCreate: can't set AddInfSJ";
 int mwsfcre_CheckCprm(MwsfdCreInf *cprm);
 int mwsfcre_IsOkUsrMalloc(MwsfdCreInf *cprm);
 void mwsfcre_InitMemMng(MwsfdPly *ply, MwsfdCreInf *cprm);

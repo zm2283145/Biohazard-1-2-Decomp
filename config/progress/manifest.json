@@ -1,5 +1,5 @@
 {
-  "inputs": "ff7b78dcc8ca9a9537d1617396237f4263331485d5d5dbda650bce7e46f6de01",
+  "inputs": "5c5c7445eb870497aba22a5e79941ed4f7be2e6c2e1095bc29ae22607f2035e4",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "4b6413ef089425a00f4fb416d2b55dc4a942f525f5b3ee3dab04e2c94d607f99",
+    "report": "3f4d95ef1753facbe4f94069669ea28379121c5c2645eac66c44b5b4a6123ab8",
     "audit": "3006c3dceb381b17fc646945eae8ff7bd998204bf909bc146e9c65503060b8da",
     "tables": {
       "main": [
@@ -217,8 +217,8 @@
         {
           "source": "libraries/cri/adx/ps2rna.c",
           "section": ".data",
-          "address": 2112768,
-          "size": 8192
+          "address": 2112000,
+          "size": 8960
         },
         {
           "source": "libraries/cri/adx/ps2_rna_scan.c",
@@ -299,10 +299,22 @@
           "size": 4328
         },
         {
+          "source": "libraries/cri/sofdec/sfdlib.c",
+          "section": ".data",
+          "address": 2168064,
+          "size": 556
+        },
+        {
           "source": "libraries/cri/sofdec/sfxa.c",
           "section": ".data",
           "address": 2168688,
           "size": 168
+        },
+        {
+          "source": "libraries/sony/libdbc/libdbc.c",
+          "section": ".data",
+          "address": 2171576,
+          "size": 4
         },
         {
           "source": "src/engine/drawing/sprite2d.c",
@@ -628,6 +640,21 @@
           "size": 1084
         },
         {
+          "name": "__divdi3",
+          "address": 2203168,
+          "size": 256
+        },
+        {
+          "name": "__moddi3",
+          "address": 2203424,
+          "size": 256
+        },
+        {
+          "name": "__udivdi3",
+          "address": 2203680,
+          "size": 256
+        },
+        {
           "name": "__umoddi3",
           "address": 2203936,
           "size": 256
@@ -676,6 +703,16 @@
           "name": "atan",
           "address": 2207352,
           "size": 176
+        },
+        {
+          "name": "SKG_GenerateKey",
+          "address": 2207712,
+          "size": 2048
+        },
+        {
+          "name": "ADXF_GetPtStatEx",
+          "address": 2210312,
+          "size": 301
         },
         {
           "name": "ADXF_ReadSj32",
@@ -743,9 +780,19 @@
           "size": 40
         },
         {
+          "name": "dvCiOpen",
+          "address": 2221968,
+          "size": 209
+        },
+        {
           "name": "load_flist",
           "address": 2222336,
           "size": 124
+        },
+        {
+          "name": "dvCiLoadFcache",
+          "address": 2222512,
+          "size": 183
         },
         {
           "name": "htCiExecHndl",
@@ -778,6 +825,11 @@
           "size": 377
         },
         {
+          "name": "_motionCompensation",
+          "address": 2226600,
+          "size": 464
+        },
+        {
           "name": "_extensionAndUserData",
           "address": 2227064,
           "size": 44
@@ -808,9 +860,19 @@
           "size": 28
         },
         {
+          "name": "mwsfcre_CreateSfd",
+          "address": 2229272,
+          "size": 120
+        },
+        {
           "name": "mwsfcre_AttachPicUsrBuf",
           "address": 2229392,
           "size": 114
+        },
+        {
+          "name": "mwPlyCreateSofdec",
+          "address": 2229712,
+          "size": 352
         },
         {
           "name": "MWSFPLY_SetFlowLimit",
@@ -843,6 +905,12 @@
           "size": 344
         },
         {
+          "source": "libraries/cri/sofdec/sfdply_0_sfply_ChkCondDfl.c",
+          "section": ".data",
+          "address": 2237872,
+          "size": 292
+        },
+        {
           "name": "sfply_ExecOne",
           "address": 2238288,
           "size": 28
@@ -866,6 +934,11 @@
           "name": "sceDbcInit",
           "address": 2241784,
           "size": 129
+        },
+        {
+          "name": "sceDbcSetWorkAddr",
+          "address": 2241920,
+          "size": 510
         },
         {
           "name": "flPS2RetouchMaterialTexData",
@@ -11688,6 +11761,30 @@
         {
           "source": "src/menus/collection/collection_f1.c",
           "section": ".data",
+          "address": 5609808,
+          "size": 72
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5609904,
+          "size": 48
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5609984,
+          "size": 64
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5610080,
+          "size": 126
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
           "address": 5610208,
           "size": 624
         },
@@ -11702,6 +11799,18 @@
           "section": ".data",
           "address": 5611424,
           "size": 264
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5611696,
+          "size": 48
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5611744,
+          "size": 72
         },
         {
           "source": "src/menus/collection/collection_f1.c",
@@ -15877,6 +15986,12 @@
       ],
       "netdnas": [
         {
+          "source": "libraries/sony/dnas/dnas2_api.c",
+          "section": ".data",
+          "address": 7618864,
+          "size": 67392
+        },
+        {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
           "section": ".data",
           "address": 7686448,
@@ -16210,6 +16325,12 @@
           "size": 128
         },
         {
+          "source": "libraries/rsa/sslc/ssl/ssl_ciph_create_cipher_list.c",
+          "section": ".data",
+          "address": 7443280,
+          "size": 1524
+        },
+        {
           "source": "src/online/secure_web/cp_http.c",
           "section": ".rodata",
           "address": 7445232,
@@ -16532,6 +16653,12 @@
           "section": ".data",
           "address": 8621264,
           "size": 144
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8623360,
+          "size": 1456
         },
         {
           "source": "src/game/partner_ai/fighting_plans.c",
@@ -16881,7 +17008,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "08d38ef5b6cb0d21a38f07a0ccd5567c6ef6a9cfd05fa2fc571ca56fad0b4760",
+    "report": "f69f684f562f199e2602e42ec461dad4e9d8b5d923ab6c85cdaa2e42c84286d0",
     "audit": "77e74717838371f78b5101287a3e6cf88ddaaf484d025d1b93b0b14fa30908b3",
     "tables": {
       "main": [
@@ -17080,8 +17207,8 @@
         {
           "source": "libraries/cri/adx/ps2rna.c",
           "section": ".data",
-          "address": 2129280,
-          "size": 8192
+          "address": 2128512,
+          "size": 8960
         },
         {
           "source": "libraries/cri/adx/ps2_rna_scan.c",
@@ -17162,10 +17289,28 @@
           "size": 4328
         },
         {
+          "source": "libraries/cri/sofdec/sfdlib.c",
+          "section": ".data",
+          "address": 2184576,
+          "size": 556
+        },
+        {
           "source": "libraries/cri/sofdec/sfxa.c",
           "section": ".data",
           "address": 2185200,
           "size": 168
+        },
+        {
+          "source": "libraries/sony/libmc2/libmc2_own_f2.c",
+          "section": ".data",
+          "address": 2187288,
+          "size": 776
+        },
+        {
+          "source": "libraries/sony/libdbc/libdbc.c",
+          "section": ".data",
+          "address": 2188088,
+          "size": 4
         },
         {
           "source": "src/engine/drawing/sprite2d.c",
@@ -17437,6 +17582,21 @@
           "size": 1084
         },
         {
+          "name": "__divdi3",
+          "address": 2230816,
+          "size": 256
+        },
+        {
+          "name": "__moddi3",
+          "address": 2231072,
+          "size": 256
+        },
+        {
+          "name": "__udivdi3",
+          "address": 2231328,
+          "size": 256
+        },
+        {
           "name": "__umoddi3",
           "address": 2231584,
           "size": 256
@@ -17485,6 +17645,16 @@
           "name": "atan",
           "address": 2235000,
           "size": 176
+        },
+        {
+          "name": "SKG_GenerateKey",
+          "address": 2235360,
+          "size": 2048
+        },
+        {
+          "name": "ADXF_GetPtStatEx",
+          "address": 2237960,
+          "size": 301
         },
         {
           "name": "ADXF_ReadSj32",
@@ -17552,9 +17722,19 @@
           "size": 40
         },
         {
+          "name": "dvCiOpen",
+          "address": 2249616,
+          "size": 209
+        },
+        {
           "name": "load_flist",
           "address": 2249984,
           "size": 124
+        },
+        {
+          "name": "dvCiLoadFcache",
+          "address": 2250160,
+          "size": 183
         },
         {
           "name": "htCiExecHndl",
@@ -17587,6 +17767,11 @@
           "size": 377
         },
         {
+          "name": "_motionCompensation",
+          "address": 2254248,
+          "size": 464
+        },
+        {
           "name": "_extensionAndUserData",
           "address": 2254712,
           "size": 44
@@ -17617,9 +17802,19 @@
           "size": 28
         },
         {
+          "name": "mwsfcre_CreateSfd",
+          "address": 2256920,
+          "size": 120
+        },
+        {
           "name": "mwsfcre_AttachPicUsrBuf",
           "address": 2257040,
           "size": 114
+        },
+        {
+          "name": "mwPlyCreateSofdec",
+          "address": 2257360,
+          "size": 352
         },
         {
           "name": "MWSFPLY_SetFlowLimit",
@@ -17650,6 +17845,12 @@
           "name": "sfcre_AnalyMpv",
           "address": 2264760,
           "size": 344
+        },
+        {
+          "source": "libraries/cri/sofdec/sfdply_0_sfply_ChkCondDfl.c",
+          "section": ".data",
+          "address": 2265520,
+          "size": 292
         },
         {
           "name": "sfply_ExecOne",
@@ -17685,6 +17886,11 @@
           "name": "sceDbcInit",
           "address": 2269248,
           "size": 129
+        },
+        {
+          "name": "sceDbcSetWorkAddr",
+          "address": 2269384,
+          "size": 510
         },
         {
           "name": "flPS2RetouchMaterialTexData",
@@ -26558,6 +26764,12 @@
           "size": 12
         },
         {
+          "source": "src/engine/not_sorted_yet/helpers_own1_f2.c",
+          "section": ".data",
+          "address": 3514496,
+          "size": 1128
+        },
+        {
           "name": "test_event_condition",
           "address": 3537264,
           "size": 68
@@ -26569,6 +26781,162 @@
         }
       ],
       "demo": [
+        {
+          "source": "src/menus/collection/listscreen_f2.c",
+          "section": ".data",
+          "address": 5656512,
+          "size": 1168
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5657680,
+          "size": 112
+        },
+        {
+          "source": "src/menus/title_screen/own1_f2.c",
+          "section": ".data",
+          "address": 5657920,
+          "size": 888
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5665696,
+          "size": 112
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5665808,
+          "size": 112
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5665920,
+          "size": 56
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5665984,
+          "size": 2520
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5668512,
+          "size": 96
+        },
+        {
+          "source": "src/menus/collection/listscreen_f2.c",
+          "section": ".data",
+          "address": 5668608,
+          "size": 735
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5670368,
+          "size": 300
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5670816,
+          "size": 100
+        },
+        {
+          "source": "src/menus/title_screen/objmot_f2.c",
+          "section": ".data",
+          "address": 5670928,
+          "size": 96
+        },
+        {
+          "source": "src/menus/collection/collection_f2.c",
+          "section": ".data",
+          "address": 5671648,
+          "size": 300
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5672048,
+          "size": 260
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5673632,
+          "size": 180
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5675712,
+          "size": 100
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5675824,
+          "size": 40
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5677104,
+          "size": 300
+        },
+        {
+          "source": "src/menus/title_screen/own1_f2.c",
+          "section": ".data",
+          "address": 5677408,
+          "size": 864
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5678368,
+          "size": 64
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5678448,
+          "size": 64
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5679600,
+          "size": 264
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5680576,
+          "size": 192
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5680768,
+          "size": 192
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5680960,
+          "size": 48
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5681520,
+          "size": 108
+        },
         {
           "name": "func_00540450",
           "address": 5683584,
@@ -29357,6 +29725,12 @@
       ],
       "netdnas": [
         {
+          "source": "libraries/sony/dnas/dnas2_api.c",
+          "section": ".data",
+          "address": 7536432,
+          "size": 67392
+        },
+        {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
           "section": ".data",
           "address": 7604016,
@@ -29690,6 +30064,12 @@
           "size": 128
         },
         {
+          "source": "libraries/rsa/sslc/ssl/ssl_ciph_create_cipher_list.c",
+          "section": ".data",
+          "address": 7373648,
+          "size": 1524
+        },
+        {
           "source": "src/online/secure_web/cp_http.c",
           "section": ".rodata",
           "address": 7375600,
@@ -30015,10 +30395,34 @@
           "size": 24
         },
         {
+          "source": "src/menus/results/results_f2.c",
+          "section": ".data",
+          "address": 8317776,
+          "size": 48
+        },
+        {
+          "source": "src/menus/results/results_f2.c",
+          "section": ".data",
+          "address": 8317824,
+          "size": 48
+        },
+        {
+          "source": "src/menus/results/results_f2.c",
+          "section": ".data",
+          "address": 8317968,
+          "size": 528
+        },
+        {
           "source": "src/menus/results/sgltext.c",
           "section": ".data",
           "address": 8318592,
           "size": 12
+        },
+        {
+          "source": "src/game/partner_ai/weapons.c",
+          "section": ".data",
+          "address": 8319504,
+          "size": 1456
         },
         {
           "source": "src/game/partner_ai/fighting_plans.c",
@@ -30081,10 +30485,22 @@
           "size": 16
         },
         {
+          "source": "src/game/partner_ai/choosing_a_goal_f2.c",
+          "section": ".data",
+          "address": 8323072,
+          "size": 4872
+        },
+        {
           "source": "src/game/partner_ai/choosing_a_goal.c",
           "section": ".data",
           "address": 8327952,
           "size": 16
+        },
+        {
+          "source": "src/game/partner_ai/choosing_a_goal_f2.c",
+          "section": ".data",
+          "address": 8330864,
+          "size": 64
         },
         {
           "name": "dispatch_single_gameplay_message",

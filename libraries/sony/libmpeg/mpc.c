@@ -136,7 +136,7 @@ int _invalidatesBits[10] = { 1, 1, 0, 0, 0, 1, 1, 1, 1, 1 };
 
 /* Places the decoded macroblock: starts motion compensation for a predicted one and points its buffer at
    its spot in the picture being decoded. */
-extern char D_0021F9A8[];
+const char D_0021F9A8[] = "Invalid modion type -- ignored(%d)";
 
 // src: DW4 src/sony/libmpeg/mpc.c _motionCompensation
 int _motionCompensation(_sceMpegDecoder *dec, int MBA, int MBAinc, int macroblock_type, int motion_type,
@@ -181,11 +181,11 @@ int _motionCompensation(_sceMpegDecoder *dec, int MBA, int MBAinc, int macrobloc
 }
 
 /* Fetches the reference blocks a predicted macroblock is built from: forward, then backward averaged with it. */
-extern char D_0021F9D0[];
+const char D_0021F9D0[] = "(a) invalid motion_type(%d)-0";
 
-extern char D_0021F9F0[];
+const char D_0021F9F0[] = "(b) invalid motion_type(%d)-1";
 
-extern char D_0021FA10[];
+const char D_0021FA10[] = "(c) invalid motion_type(%d)-2";
 
 // src: DW4 src/sony/libmpeg/mpc.c _getAllRefs
 void _getAllRefs(_sceMpegDecoder *dec, int x, int y, int macroblock_type, int motion_type, int PMV[2][2][2],
@@ -394,7 +394,7 @@ void _getRef0(_sceMpegDecoder *dec, _sceMpegPicture *ref, int refParity, int dst
 }
 
 /* Runs the prediction kernels of a decoded macroblock and adds the coefficients into its picture. */
-extern char D_0021FA30[];
+const char D_0021FA30[] = "intra && skip MB";
 
 // src: DW4 src/sony/libmpeg/mpc.c _doMC
 void _doMC(_sceMpegDecoder *dec, int buffer)  {
@@ -430,7 +430,7 @@ void _ipuSetMpeg1(int mpeg1)  {
 
 /* Waits for the IPU to finish BDEC on the macroblock, feeding it when its input runs dry, and resets it when
    it reports an error. Returns 0 when the stream is aborted or the macroblock is in error. */
-extern char D_0021FA48[];
+const char D_0021FA48[] = "Error code detected(BDEC)";
 
 // src: DW4 src/sony/libmpeg/mpc.c _waitBdec
 int _waitBdec(_sceMpegDecoder *dec)  {
@@ -509,7 +509,7 @@ void _dualPrimeVector(_sceMpegDecoder *dec, int DMV[][2], int *dmvector, int mvx
     }
 }
 
-extern char D_0021FA68[];
+const char D_0021FA68[] = "Invalid macroblock_address_increment code(0x%08x)";
 
 // src: DW4 src/sony/libmpeg/mpc.c _getMacroblockAddressIncrement
 int _getMacroblockAddressIncrement(_sceMpegDecoder *dec)  {
@@ -550,7 +550,7 @@ int _getMacroblockAddressIncrement(_sceMpegDecoder *dec)  {
 int _slice0(_sceMpegDecoder *dec, int MBAmax);
 
 /* Decodes the picture's slices. 1: decoded; 0 with the reason in the log otherwise; 4: aborted. */
-extern char D_0021FAA0[];
+const char D_0021FAA0[] = "= Skip to the next picture =";
 
 // src: DW4 src/sony/libmpeg/mpc.c _pictureData
 int _pictureData(_sceMpegDecoder *dec)  {
@@ -585,9 +585,9 @@ int _pictureData(_sceMpegDecoder *dec)  {
 }
 
 /* The slice header up to the first macroblock: its address and a cleared set of motion predictors. */
-extern char D_0021FAC0[];
+const char D_0021FAC0[] = "slice_start_code(0x%08x) out of range";
 
-extern char D_0021FAE8[];
+const char D_0021FAE8[] = "_sliceA0(): error happens";
 
 // src: DW4 src/sony/libmpeg/mpc.c _sliceA0
 int _sliceA0(_sceMpegDecoder *dec, int MBAmax, int *MBA, int *MBAinc, int PMV[2][2][2])  {
@@ -631,7 +631,7 @@ int _decMB0(_sceMpegDecoder *dec, int *macroblock_type, int *motion_type, int *d
 
 /* One slice. 0: picture complete; 1: resynchronise at the next slice; 2: give up on the picture;
    3: the slice ended early; 4: aborted. */
-extern char D_0021FB08[];
+const char D_0021FB08[] = "Too many macroblocks in picture";
 
 // src: DW4 src/sony/libmpeg/mpc.c _slice0
 int _slice0(_sceMpegDecoder *dec, int MBAmax)  {
@@ -700,7 +700,7 @@ fail:
 }
 
 /* A skipped macroblock: no coefficients, and the prediction carries over (reset in P pictures). */
-extern char D_0021FB28[];
+const char D_0021FB28[] = "skiped macroblock in I picure is not allowed";
 
 // src: DW4 src/sony/libmpeg/mpc.c _skipMB0
 int _skipMB0(_sceMpegDecoder *dec, int PMV[2][2][2], int *motion_type, int mv_field_sel[2][2], int *macroblock_type)  {
@@ -732,7 +732,7 @@ void _motionVectors(_sceMpegDecoder *dec, int PMV[2][2][2], int *dmvector, int m
                     int motion_vector_count, int mv_format, int h_r_size, int v_r_size, int dmv, int mvscale);
 
 /* The macroblock modes and motion vectors, then the IPU's BDEC of its coefficients. */
-extern char D_0021FB58[];
+const char D_0021FB58[] = "Invalid macroblock_type code: 0";
 
 // src: DW4 src/sony/libmpeg/mpc.c _decMB0
 int _decMB0(_sceMpegDecoder *dec, int *pmacroblock_type, int *pmotion_type, int *pdct_type, int PMV[2][2][2],

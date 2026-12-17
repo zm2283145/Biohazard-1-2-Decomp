@@ -11,7 +11,8 @@
 
 extern char cri_sfd_version[];
 extern int SFPLY_cond_dfl[100];
-extern SfdPly *sfd_cur_hn;
+SfdPly *sfd_cur_hn = 0;
+SfdLibInf sfd_lib = {0};
 
 void sfd_ClearSvrCnt(SfdLibInf *lib);
 void sfd_InitErr(SfdErrInf *err);

@@ -15,6 +15,10 @@
 #define D_004FBAC0 sif_dma_buf
 #define D_004FBB40 link_state_table
 #define D_004FBB80 sema_id
+#ifdef VERSION_F2
+#define D_00223600 D_0022A148
+#define D_00223620 D_0022A168
+#endif
 #include "sdk/libdbc/ee_kernel_types.h"
 #include "sdk/libdbc/sif_rpc_types.h"
 #define DBC_RPC_SIZE     0x280
@@ -41,7 +45,7 @@ typedef struct { int x0, x4, x8; unsigned char data[0x200]; int x20C; } DbcRD;
 
 typedef struct { unsigned char b[64]; } Blk64;
 
-extern int D_002122B8;
+int D_002122B8 = 0;
 
 extern SifRpcClientData D_004F85C8;
 
@@ -93,7 +97,7 @@ int sceDbcEnd(void)  {
     return 1;
 }
 
-extern char D_00223580[];
+const char D_00223580[] = "sceDbcSetWorkAddr: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcSetWorkAddr
 int sceDbcSetWorkAddr(int addr)  {
@@ -105,7 +109,7 @@ int sceDbcSetWorkAddr(int addr)  {
     return D_004F8640[0];
 }
 
-extern char D_002235A0[];
+const char D_002235A0[] = "sceDbcCreateSocket: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcCreateSocket
 int sceDbcCreateSocket(DbcSock *s, int a, int b)  {
@@ -128,7 +132,7 @@ int sceDbcCreateSocket(DbcSock *s, int a, int b)  {
     return p->ret;
 }
 
-extern char D_002235C0[];
+const char D_002235C0[] = "sceDbcDeleteSocket: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcDeleteSocket
 int sceDbcDeleteSocket(int a)  {
@@ -141,7 +145,7 @@ int sceDbcDeleteSocket(int a)  {
     return D_004F8640[1];
 }
 
-extern char D_002235E0[];
+const char D_002235E0[] = "sceDbcGetDepNumber: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcGetDepNumber
 int sceDbcGetDepNumber(int sock)  {
@@ -168,7 +172,7 @@ int sceDbcGetConnection(int sock)  {
     return ((int *)&D_004FBB40)[sock] == 1 ? 1 : 3;
 }
 
-extern char D_00223600[];
+const char D_00223600[] = "sceDbcInitSocket: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcInitSocket
 int sceDbcInitSocket(int a)  {
@@ -180,7 +184,7 @@ int sceDbcInitSocket(int a)  {
     return D_004F8640[1];
 }
 
-extern char D_00223620[];
+const char D_00223620[] = "sceDbcResetSocket: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcResetSocket
 int sceDbcResetSocket(int a)  {
@@ -193,7 +197,7 @@ int sceDbcResetSocket(int a)  {
 }
 
 /* sceDbcGetDeviceStatus (by its message) */
-extern char D_00223640[];
+const char D_00223640[] = "sceDbcGetDeviceStatus: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcGetDeviceStatus
 int sceDbcGetDeviceStatus(int a)  {
@@ -206,7 +210,6 @@ int sceDbcGetDeviceStatus(int a)  {
 }
 
 /* RPC 0x1D; reuses the GetDeviceStatus error message. */
-extern char D_00223640[];
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcSearchPortSpecific
 int sceDbcSearchPortSpecific(int *p)  {
@@ -220,7 +223,7 @@ int sceDbcSearchPortSpecific(int *p)  {
     return D_004F8640[1];
 }
 
-extern char D_00223668[];
+const char D_00223668[] = "sceDbcSRData: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcSRData
 int sceDbcSRData(int a, int b, int *slen, unsigned char *sdata, int *rlen, unsigned char *rdata)  {
@@ -243,7 +246,7 @@ int sceDbcSRData(int a, int b, int *slen, unsigned char *sdata, int *rlen, unsig
     return p->x410;
 }
 
-extern char D_00223688[];
+const char D_00223688[] = "sceDbcSendData: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcSendData
 int sceDbcSendData(int a, int b, int *len, unsigned char *in)  {
@@ -265,11 +268,11 @@ int sceDbcSendData(int a, int b, int *len, unsigned char *in)  {
     return p->x20C;
 }
 
-extern char D_002236A8[];
+const char D_002236A8[] = "libdbc: SendData2 data length too long [%d]\n";
 
-extern char D_002236D8[];
+const char D_002236D8[] = "dbcman : SendData2 BUSY\n";
 
-extern char D_002236F8[];
+const char D_002236F8[] = "sceDbcSendData2: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcSendData2
 int sceDbcSendData2(int a, int b, int *len, unsigned char *in)  {
@@ -299,9 +302,9 @@ int sceDbcSendData2(int a, int b, int *len, unsigned char *in)  {
     return 1;
 }
 
-extern char D_00223718[];
+const char D_00223718[] = "libdbc: SendData3 data length too long\n";
 
-extern char D_00223740[];
+const char D_00223740[] = "dbcman : SendData3 BUSY\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcSendData3
 int sceDbcSendData3(int a, int b, int *len, unsigned char *in, void *endf)  {
@@ -330,7 +333,7 @@ int sceDbcSendData3(int a, int b, int *len, unsigned char *in, void *endf)  {
     return 1;
 }
 
-extern char D_00223760[];
+const char D_00223760[] = "sceDbcReceiveData: rpc error\n";
 
 // src: SYPHON src/lib/libdbc/libdbc.c sceDbcReceiveData
 int sceDbcReceiveData(int a, int b, int *len, unsigned char *out)  {

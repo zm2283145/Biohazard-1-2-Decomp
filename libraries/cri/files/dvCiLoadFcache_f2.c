@@ -22,10 +22,10 @@ typedef struct {
 extern s8 D_006BE100[0x1000];
 extern Sint32 dvg_ci_dbg_out_lv;
 extern DVG_FLIST_TBL dvg_flist_tbl;
-extern char D_0021EA38[];
-extern char D_0021E9E0[];
-extern char D_0021E9B0[];
-extern char D_0021EA10[];
+const char D_0021E9B0[] = "DVCI: Invalidate filelist buffer pointer.\r\n";
+const char D_0021E9E0[] = "DVCI: Invalidate filelist buffer size.\r\n";
+const char D_0021EA10[] = "DVCI: Can't read filelist file.(%s)\n";
+const char D_0021EA38[] = "E0111501:can't read filelist.(dvCiLoadDirInfo)";
 
 void dvci_call_errfn(void* arg0, Char8* arg1);
 void scePrintf(const char *fmt, ...);

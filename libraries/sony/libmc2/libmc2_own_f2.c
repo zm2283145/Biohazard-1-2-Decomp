@@ -93,7 +93,7 @@ typedef struct Mc2Port {
     char unk174[0x10];
 } Mc2Port;
 
-extern Mc2Port D_00216018[];
+Mc2Port D_00216018[2] = {0};
 
 /* func_00188118 and func_00188138 are called here before their definitions, so as functions returning int. */
 s32 func_00186DC8(s32 port, s32 a1, s32 a2, s32 a3) {

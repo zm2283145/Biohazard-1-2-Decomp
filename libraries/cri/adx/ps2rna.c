@@ -26,7 +26,7 @@ extern int ps2rna_iop_work;
 extern signed char ps2rna_iop_alloced;
 extern int ps2rna_nste;
 extern int ps2rna_nmono;
-extern Ps2RnaPsj ps2rna_psj[PS2RNA_MAX_PSJ];
+Ps2RnaPsj ps2rna_psj[PS2RNA_MAX_PSJ] = {0};
 char ps2rna_psj_buf[PS2RNA_MAX_PSJ][PS2RNA_UNI_WKSIZE] = {0};
 const char PS2RNA_SetupVoice_Illigal_parameter_nste_d[] = "PS2RNA_SetupVoice:Illigal parameter(nste=%d).";
 const char PS2RNA_SetupVoice_Illigal_parameter_nmono_d[] = "PS2RNA_SetupVoice:Illigal parameter(nmono=%d).";
