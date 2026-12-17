@@ -15,7 +15,7 @@ A matching decompilation of **Biohazard Outbreak** and **Biohazard Outbreak File
 source rebuilds both Japanese executables byte for byte, from one shared source tree.
 
 * Games: Biohazard Outbreak (SLPM-65428), Biohazard Outbreak File 2 (SLPM-65692)
-* Progress: File 1 94.6%, File 2 88.9% of functions ([PROGRESS.md](PROGRESS.md))
+* Progress: File 1 94.5%, File 2 88.8% of functions ([PROGRESS.md](PROGRESS.md))
 * PC port: [OpenOutbreak](https://github.com/HAB3X/OpenOutbreak) (macOS, Windows, Linux)
 * License: CC0 1.0 ([LICENSE](LICENSE)); see [Credits and licences](#credits-and-licences)
 
@@ -39,8 +39,8 @@ About a tenth of File 1 and a seventh of File 2 is left, and it is the hard part
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,646 | 0 | 13,850 (94.6%) | 796 |
-| File 2 | 15,619 | 0 | 13,893 (88.9%) | 1,726 |
+| File 1 | 14,645 | 154 | 13,695 (94.5%) | 796 |
+| File 2 | 15,618 | 155 | 13,737 (88.8%) | 1,726 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.

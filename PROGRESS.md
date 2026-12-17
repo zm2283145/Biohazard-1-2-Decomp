@@ -8,8 +8,8 @@ partly decompiled; its code is reproduced as it is, with nothing bypassed or cha
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,646 | 0 | 13,850 (94.6%) | 796 |
-| File 2 | 15,619 | 0 | 13,893 (88.9%) | 1,726 |
+| File 1 | 14,645 | 154 | 13,695 (94.5%) | 796 |
+| File 2 | 15,618 | 155 | 13,737 (88.8%) | 1,726 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
