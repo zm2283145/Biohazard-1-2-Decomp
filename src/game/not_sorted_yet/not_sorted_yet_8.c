@@ -13,6 +13,7 @@
 #include "job.h"
 #include "gamedecl.h"
 #include "vu0.h"
+#include "lift_zone.h"
 
 #ifdef VERSION_F2
 typedef struct Aot {
@@ -1178,4 +1179,60 @@ Aot *allocate_type86_quad_record(void *src, s32 b, s32 c) {
     memset((u8 *)a + 0x40, 0, 0x80);
     FIELD(a, u8, 0x3C) = 1;
     return a;
+}
+
+/* Places character actor on the room's matching type-6 lift zone (sub-kind 4 for low bit, 5 for high bit of arg). */
+/* @bug: called in not_sorted_yet_6.c with an unmasked s32 while taking u8 arg here (K&R promotion). */
+void Zone_PlaceActorAtLift(arg, actor)
+    u8 arg;
+    void *actor;
+{
+    LiftActor *o = (LiftActor *)actor;
+    f32 trans[3];
+    f32 off[3];
+    Mat44 rot;
+    Aot *z;
+    Aot *found;
+    s32 id;
+    s32 hi;
+    s32 kind;
+
+    if (D_0023BD88 == 0x80) {
+        return;
+    }
+    z = D_0023BD90;
+    id = arg & 0x7F;
+    hi = arg & 0x80;
+    found = NULL;
+    while (z != NULL) {
+        if (z->type != 6) {
+            z = z->prev;
+        } else {
+            kind = z->p.w[3];
+            if (!(kind == 4 || kind == 5)) {
+                z = z->prev;
+            } else if (z->p.w[5] != id) {
+                z = z->prev;
+            } else if (kind == 4 && hi != 0) {
+                z = z->prev;
+            } else if (kind == 5 && hi == 0) {
+                z = z->prev;
+            } else {
+                found = z;
+                z = z->prev;
+            }
+        }
+    }
+    if (found != NULL) {
+        func_00340310(0, found->p.w[2], 0, (f32 *)&rot);
+        flvecApplyMat33(off, &D_006D77F0[(u8)o->motionGroup].x, &rot);
+        flmatGetTrans(trans, D_00470090.mats[found->p.w[8]]);
+        func_003404F0(o->pos, off, trans);
+        o->pos[1] = (f32)found->unk20[0];
+        *(LiftStandVec *)o->standPos = *(LiftStandVec *)o->pos;
+        o->rot[1] = o->standHeading = found->p.w[2];
+        o->unkACC = 200.0f;
+        o->unkABB = found->p.w[8];
+        o->doorPending = 1;
+    }
 }

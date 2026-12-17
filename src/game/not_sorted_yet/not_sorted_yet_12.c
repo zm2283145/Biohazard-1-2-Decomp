@@ -11,6 +11,7 @@
 #include "options.h"
 #include "thing.h"
 #include "vu0.h"
+#include "shot_pose.h"
 
 /* File 2's names for the same functions and data. */
 #ifdef VERSION_F2
@@ -536,4 +537,42 @@ void init_model_bound_effect(Obj250L *e) {
     e->unkC = 0xF;
     e->draw = D_00343030;
     e->owner = parent;
+}
+
+/* Launches a shot's pose effect by its owner's action, steps its velocity, and frees it once it drops below floor. */
+void Shot_StepDropBelowFloor(LaunchPoseWork *e) {
+    Enemy *o = e->owner;
+    u8 floorKind;
+
+    switch (e->step) {
+    case 0:
+        e->step++;
+        if (o->act[0] == 2 && o->act[1] == 0) {
+            Vec3 local = D_006D5628;
+            flvecApplyMat33(e->vel, &local, &o->mtx);
+        } else if (o->act[0] == 2 && o->act[1] == 2) {
+            e->vel[2] = 0.0f;
+            e->vel[1] = 0.0f;
+            e->vel[0] = 0.0f;
+        } else {
+            e->step = 0xFF;
+            e->flags115 |= 1;
+            e->timer3 = 1;
+            return;
+        }
+        e->acc[1] = D_0030659C[0] != 0 ? -1.0f : -0.5f;
+        func_00548520((s32)o, e, 0, 0, 0);
+        func_00548520((s32)o, e, 1, 0, 0);
+    case 1:
+        func_003404F0(e->pos, e->pos, e->vel);
+        e->vel[1] += e->acc[1];
+        e->floorY = Coll_GetFloorHeight(e->pos, &floorKind, 0xFF);
+        if (e->pos[1] < e->floorY) {
+            request_spatial_actor_sound_bank12(o, 9, 0);
+            e->step++;
+            e->flags115 |= 1;
+            clear_pose_work_active_and_render_flags_then_return_pool_record(e);
+        }
+        break;
+    }
 }

@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-79 bugs are marked so far.
+83 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -14,6 +14,7 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`engine/models_and_animation/mesh_packets.c:881`](../src/engine/models_and_animation/mesh_packets.c#L881) | `flPS2SetMaterialData_sub_mult` | both | with a second texture, its mipmap addresses go to context 1's registers (0x34, 0x36) instead of context 2's (0x35, 0x37), so they replace the first texture's. |
 | [`engine/not_sorted_yet/helpers_own1_f2.c:562`](../src/engine/not_sorted_yet/helpers_own1_f2.c#L562) | `get_count_percents` | File 2 | meant to find the largest share, it keeps the last one larger than its neighbour before it. |
 | [`engine/pictures_and_textures/vram.c:101`](../src/engine/pictures_and_textures/vram.c#L101) | `release_vram_block` | both | the search runs over 0x200 entries of the 6-entry table and only index 6 counts as "not found", so an address with no match clears memory past the table; and the signed halfword read never matches an address with bit 15 set. |
+| [`game/combat/hit_shapes/hit_shapes.c:782`](../src/game/combat/hit_shapes/hit_shapes.c#L782) | `Hit_RecordActorPair` | both | checks tp->kind == 2, then records atk's set/id and kind instead of tp's. |
 | [`game/effects/effects_15_f1.c:53`](../src/game/effects/effects_15_f1.c#L53) | `func_0055F890` | File 1 | the random drift along z is overwritten at once. |
 | [`game/effects/pool/pool_2.c:57`](../src/game/effects/pool/pool_2.c#L57) | `func_006200C0` | both | 256 parts are counted as free, but the loop clears only as many as there are effects. |
 | [`game/enemies/caterpillar/caterpillar_f2.c:752`](../src/game/enemies/caterpillar/caterpillar_f2.c#L752) | `func_0069EFE0` | File 2 | the flag comes from the other table (D_0073C890) instead of this move's row. |
@@ -36,9 +37,11 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/enemies/thanatos/thanatos_7_f1.c:52`](../src/game/enemies/thanatos/thanatos_7_f1.c#L52) | `func_006C1270` | File 1 | turning back takes 0x10000 - d, not d - 0x8000, so the count is right only for a quarter turn. |
 | [`game/enemies/zombie/zombie_11_f1.c:380`](../src/game/enemies/zombie/zombie_11_f1.c#L380) | `tick_motion_57_then_select_motion_58` | File 1 | keeps bit 0 and clears the rest; the same step elsewhere (advance_motion_57_to_58) clears bit 0. |
 | [`game/not_sorted_yet/not_sorted_yet_13.c:184`](../src/game/not_sorted_yet/not_sorted_yet_13.c#L184) | `select_actor_inventory_slot_compatible_with_resource_candidate` | both | mode is not set for any other kind. |
+| [`game/not_sorted_yet/not_sorted_yet_22.c:132`](../src/game/not_sorted_yet/not_sorted_yet_22.c#L132) | `Job_StepPairVerticalCurve` | both | increments w->count for each spawned task, then overwrites w->count with 30. |
 | [`game/not_sorted_yet/not_sorted_yet_28_f2.c:790`](../src/game/not_sorted_yet/not_sorted_yet_28_f2.c#L790) | `func_005AB650` | File 2 | `at` is never set, so the sound plays wherever the stack says. |
 | [`game/not_sorted_yet/not_sorted_yet_3.c:438`](../src/game/not_sorted_yet/not_sorted_yet_3.c#L438) | `func_00547530` | both | overwrites the time just taken from the table, which is then never used. |
 | [`game/not_sorted_yet/not_sorted_yet_3.c:588`](../src/game/not_sorted_yet/not_sorted_yet_3.c#L588) | `mark_joint_effect_for_thirty_count_fade_when_owner_status_or_identity_is_invalid` | both | the owner's set is read before the test that there is an owner. |
+| [`game/not_sorted_yet/not_sorted_yet_8.c:1185`](../src/game/not_sorted_yet/not_sorted_yet_8.c#L1185) | `Zone_PlaceActorAtLift` | both | called in not_sorted_yet_6.c with an unmasked s32 while taking u8 arg here (K&R promotion). |
 | [`game/other_characters/commands/commands_3_f1.c:82`](../src/game/other_characters/commands/commands_3_f1.c#L82) | `approach_fixed_exit_then_deactivate` | File 1 | called without the actor it takes. |
 | [`game/other_characters/scripted_jobs/scripted_jobs_f2.c:236`](../src/game/other_characters/scripted_jobs/scripted_jobs_f2.c#L236) | `func_006F9940` | File 2 | it tests bit 0x800 of a byte, which is never set. |
 | [`game/partner_ai/finding_the_way.c:16`](../src/game/partner_ai/finding_the_way.c#L16) | `collect_sorted_room_links` | both | collect_sorted_room_links writes u16s; File 1 reads them back as bytes |
@@ -51,6 +54,7 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/rooms/objects/objects_2.c:166`](../src/game/rooms/objects/objects_2.c#L166) | `RoomObj_New` | both | it returns nothing when the loop finds no free one. |
 | [`game/rooms/objects/objects_f1.c:260`](../src/game/rooms/objects/objects_f1.c#L260) | `derive_room_grid_object_exit_half_height_and_conditionally_uncount_candidate` | File 1 | id is unsigned, so this never catches the 0xFF of "no object found"; entry 0x1F is used instead. |
 | [`game/rooms/objects/objects_f2.c:80`](../src/game/rooms/objects/objects_f2.c#L80) | `func_00688890` | File 2 | nothing is returned when the count is below 15 but no record is free. |
+| [`game/rooms/rooms_3.c:633`](../src/game/rooms/rooms_3.c#L633) | `Door_InitSlotProgram` | both | leaves model and var uninitialized unless z->kind is 0 or 2, and s->prog unchanged for var 2. |
 | [`game/scripts/scripts_11_f2.c:642`](../src/game/scripts/scripts_11_f2.c#L642) | `func_006C21E0` | File 2 | the mask 0x7E drops bit 7, so frame 0x8C is never seen and frames 0x9A, 0xB0, 0xBE and 0xEC count as 0x1A, 0x30, 0x3E and 0x6C. |
 | [`game/scripts/scripts_12_f2.c:714`](../src/game/scripts/scripts_12_f2.c#L714) | `func_006E4480` | File 2 | the copy holds one position, so any value but 0 reads past it. |
 | [`game/scripts/scripts_6.c:98`](../src/game/scripts/scripts_6.c#L98) | `func_006D1FC0` | both | \|\| takes unused waypoints, and for -1 reads the flag before the first waypoint; && would skip both. |

@@ -368,7 +368,9 @@ Drafts that do not match the game yet: `flAdjustScreen`, `set_item_message_packe
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `func_006B92B0`, `func_006B9300`, `func_006B9390`, `registered_ui_render_callback_acquire`.
+| Function | What it does |
+|---|---|
+| `registered_ui_render_callback_acquire` | Draws the current item-window page once its four resources are loaded |
 
 ### [files_and_map_22_f2.c](files_and_map_22_f2.c)
 

@@ -109,6 +109,8 @@ Drafts that do not match the game yet: `admit_actor_scene_slot_and_choose_intera
 | `choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate` | Sets switch n up as its zone (kind 0 or 2) says, in state 1: its animation by type, its model and first key |
 | `restart_current_scene_program_curve_group_at_existing_cursor_candidate` | Starts switch n (when the room has it) as its zone says |
 | `restart_scene_slot_curve_from_direct_remap_selector_candidate` |  |
+| `Npc_SendRouteArrivePacket` | Samples an enemy set's arrival point, sends packet 0x3A to other players, and refreshes its active enemy |
+| `Door_InitSlotProgram` | Chooses a room door slot's program sequence from its door zone, binds its pose, and primes step 1 |
 
 Drafts that do not match the game yet: `tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate`, `commit_admitted_scene_program_terminal_first_segment_matrix_candidate`.
 
@@ -189,7 +191,7 @@ Drafts that do not match the game yet: `tick_actor_variant_local_z_curve_matrix_
 
 **File 2 only.**
 
-Drafts that do not match the game yet: `tick_actor_variant_yaw_curve_matrix_task_with_owner_and_binding_cleanup_candidate`, `choose_scene_slot_program_from_resource_type_and_room_variant_candidate`.
+Drafts that do not match the game yet: `tick_actor_variant_yaw_curve_matrix_task_with_owner_and_binding_cleanup_candidate`.
 
 ### [rooms_11_f1.c](rooms_11_f1.c)
 

@@ -14,6 +14,8 @@
 #include "options.h"
 #include "job.h"
 #include "vu0.h"
+#include "ver.h"
+#include "actor_step.h"
 
 extern DrawObjFull D_00476DD0[];
 
@@ -21,7 +23,6 @@ s32 Char_CheckZonesAndIdle(DrawObjFull *o);
 void Char_SaveStart(DrawObjFull *o);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFull *o);
-void cache_parent_xyz_then_animate_two_by_four_uv_grid_after_twenty_two_count_delay(Obj250L *p);
 void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250L *p, f32 *v);
 void update_ramp_follow_effect(Obj250L *p, f32 *v);
 void animate_follow_variant_six_scalar_y_scale_and_two_looped_parameter_curves(Obj250L *p, f32 *v);
@@ -280,7 +281,7 @@ s32 admit_owner_periodic_effect_for_flagged_motion_states_except_substate34(Draw
 void dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers(Obj250L *p) {
     switch (p->unk4) {
     case 0:
-        cache_parent_xyz_then_animate_two_by_four_uv_grid_after_twenty_two_count_delay(p);
+        Eff_StepParentDelayedUvGrid(p);
         break;
     case 1:
     case 2:
@@ -413,4 +414,68 @@ s32 admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate(Save
         }
     }
     return r;
+}
+
+/* Caches a follow effect's parent position and steps its 2x4 UV grid every two frames after a 22-frame delay. */
+void Eff_StepParentDelayedUvGrid(Obj250L *p) {
+    UvGridEffect *e = (UvGridEffect *)p;
+    Obj250L *parent = e->parent;
+
+    if (parent == NULL) {
+        e->step = 3;
+    }
+    switch (e->step) {
+    case 0:
+        e->flags = 0x2C2C3;
+        e->pos = parent->pos;
+        e->scaleZ = 1.0f;
+        e->scaleY = 1.0f;
+        e->scaleX = 1.0f;
+        e->colB = 1.0f;
+        e->colG = 1.0f;
+        e->colR = 1.0f;
+        e->colA = 0.75f;
+        e->visible = 1;
+        e->step++;
+        e->stepU = 0.5f;
+        e->stepV = 0.25f;
+        e->row = 0;
+        e->col = 0;
+        e->wait = 2;
+        e->delay = 22;
+        e->uvZero1 = 0.0f;
+        e->uvZero0 = 0.0f;
+        e->uvScaleU = 1.0f;
+        e->uvScaleV = 1.0f;
+    case 1:
+        if (e->delay != 0) {
+            e->delay--;
+            return;
+        }
+        if (e->wait <= 0) {
+            e->wait = 2;
+            if (++e->col >= 2) {
+                e->u = 0.0f;
+                e->col = 0;
+                if (++e->row >= 4) {
+                    e->v = 0.0f;
+                    e->row = 0;
+                } else {
+                    e->v += e->stepV;
+                }
+            } else {
+                e->u += e->stepU;
+            }
+        }
+        e->wait--;
+        break;
+    case 2:
+        e->step++;
+        e->visible = 0;
+        break;
+    case 3:
+    default:
+        func_00620530(p);
+        break;
+    }
 }

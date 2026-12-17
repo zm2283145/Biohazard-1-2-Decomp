@@ -84,13 +84,13 @@ extern u8 D_00491366;
 s8 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 kind, s32 a, s32 *which);
 s32 func_0054B2B0(HitPacket *p, ContactTarget *t);
 f32 func_0054C600(ContactTarget *t, HitPacket *p, u8 *kind);
-s32 find_segment_contact_point_against_sphere_radius_candidate(f32 r, const f32 *from, const f32 *to, const f32 *center, f32 *out);
+s32 Hit_TestSegmentSphere(f32 radius, const f32 *a, const f32 *b, const f32 *center, f32 *out);
 s32 find_segment_sphere_boundary_point_with_additional_admission_margin_candidate(f32 r, const f32 *from, const f32 *to, const f32 *center, f32 *out, f32 margin);
 s32 get_session_mode_byte();
 void func_00340410(f32 *out, const f32 *a, const f32 *b);
 void func_00544990(f32 *out, const f32 *dir);
 void probabilistically_set_contact_response(ContactTarget *t, HitPacket *p);
-void record_contact_actor_identity_pairs_and_increment_related_response_serial_candidate(ContactTarget *t, HitPacket *p);
+void Hit_RecordActorPair(void *target, void *packet);
 void convert_response_code_three_to_nine(ContactTarget *t);
 
 /* Writes the contact into the target: the attack's power, kind and ids, the hit point and the direction of the sweep.
@@ -117,7 +117,7 @@ static void record_hit_on_target(ContactTarget *t, HitPacket *p, const f32 *hit,
             t->unk11C = p->unk8;
             t->unk144 = p->unk2C;
         }
-        record_contact_actor_identity_pairs_and_increment_related_response_serial_candidate(t, p);
+        Hit_RecordActorPair(t, p);
         t->point[0] = hit[0];
         t->point[1] = hit[1];
         t->point[2] = hit[2];
@@ -173,7 +173,7 @@ s32 func_0054A040(HitPacket *p, const f32 *from, const f32 *to, f32 *outPoint, f
                 if (radius > 0.0f) {
                     hitFound = find_segment_sphere_boundary_point_with_additional_admission_margin_candidate(*(f32 *)(shapeData + 0xC), from, to, (f32 *)pos, hit, radius);
                 } else {
-                    hitFound = find_segment_contact_point_against_sphere_radius_candidate(*(f32 *)(shapeData + 0xC), from, to, (f32 *)pos, hit);
+                    hitFound = Hit_TestSegmentSphere(*(f32 *)(shapeData + 0xC), from, to, (f32 *)pos, hit);
                 }
                 if (hitFound == 0) {
                     continue;
@@ -274,7 +274,7 @@ static void record_volume_hit(ContactTarget *t, HitPacket *p, const f32 *hit, co
         }
         t->unk11C = p->unk8;
         t->unk144 = p->unk2C;
-        record_contact_actor_identity_pairs_and_increment_related_response_serial_candidate(t, p);
+        Hit_RecordActorPair(t, p);
         t->point[0] = hit[0];
         t->point[1] = hit[1];
         t->point[2] = hit[2];

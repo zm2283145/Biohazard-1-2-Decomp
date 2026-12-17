@@ -2,6 +2,7 @@
 /* Not sorted yet. */
 
 #include "common.h"
+#include "contact_basis.h"
 #include "ver.h"
 #include "object.h"
 #include "item.h"
@@ -43,7 +44,6 @@ static inline f32 IdF32(f32 v) { return v; }
 s32 func_0054AB30(f32 r, ContactRec *rec, f32 *prev, f32 *cur);
 s32 query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate(f32 r, f32 *prev, f32 *cur, f32 *hit, f32 *nrm, u32 mask, s32 b, u32 *flags);
 s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d, u8 *kind);
-void dispatch_class_zero_owner_contact_effect_basis_by_scene_event_candidate(ContactRec *rec, f32 *a, f32 *b, f32 *c, s32 kind);
 extern u8 D_004747C1[];
 
 /* Each frame of the owner's motion 0x15F / 0x160 windows (the owner's byte 0xF6 is set while this task runs): copies the target's
@@ -590,7 +590,7 @@ s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidat
         }
         if (rec->hit != 0) {
             if (!(rec->info[22] & (1 << rec->hit))) {
-                dispatch_class_zero_owner_contact_effect_basis_by_scene_event_candidate(rec, pa, nrm, pb, kind);
+                Eff_SpawnPlayerHitByFloor((ContactBasisHit *)rec, pa, nrm, pb, kind);
             }
         }
     } else {

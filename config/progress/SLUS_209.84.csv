@@ -100,7 +100,7 @@ address,size,name,source
 0x592fa0,148,func_00548E80,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x593040,104,probabilistically_set_contact_response,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x5930b0,76,convert_response_code_three_to_nine,src/game/not_sorted_yet/not_sorted_yet_5.c
-0x593100,384,,
+0x593100,380,Hit_RecordActorPair,src/game/combat/hit_shapes/hit_shapes.c
 0x593280,92,restore_packet_response_serial,src/game/not_sorted_yet/not_sorted_yet_19.c
 0x5932e0,436,count_filtered_segment_polygon_hits,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x5934a0,736,,
@@ -108,7 +108,7 @@ address,size,name,source
 0x5938d0,580,Coll_Grid0CellsOnSegment,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x593b20,208,Coll_IsBlockedOnGrid0,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x593bf0,232,test_first_filtered_polygon_segment_hit,src/game/not_sorted_yet/not_sorted_yet_5.c
-0x593ce0,400,,
+0x593ce0,400,Hit_TestSegmentSphere,src/game/combat/hit_shapes/hit_shapes_2.c
 0x593e70,752,,
 0x594160,1808,,
 0x594870,260,func_0054A750,src/game/not_sorted_yet/not_sorted_yet_f2.c
@@ -164,7 +164,7 @@ address,size,name,source
 0x59a3b0,1104,,
 0x59a800,260,find_fixed_interaction_pose,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x59a910,64,,
-0x59a950,112,,
+0x59a950,108,dispatch_interaction_update_mode_zero_through_five_adapter_candidate,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x59a9c0,224,,
 0x59aaa0,80,find_first_byte_id,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x59aaf0,64,,
@@ -374,7 +374,7 @@ address,size,name,source
 0x5aa890,124,spawn_seven_parentless_follow_work_variants_in_scenario1_room14,src/game/player/player_17.c
 0x5aa910,132,construct_secondary_follow_work_with_parent_variant_and_shared_render_callback,src/game/player/player_17.c
 0x5aa9a0,160,,
-0x5aaa40,432,,
+0x5aaa40,424,Eff_StepParentDelayedUvGrid,src/game/player/player_10.c
 0x5aabf0,116,initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch,src/game/player/player_7.c
 0x5aac70,368,,
 0x5aade0,528,,
@@ -615,7 +615,7 @@ address,size,name,source
 0x5c5f90,376,send_type33_record_position_event_and_refresh_linked_entity_candidate,src/game/rooms/rooms_f2.c
 0x5c6110,220,write_record_position,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5c61f0,140,write_record40_and_optionally_send_type39_event_candidate,src/game/not_sorted_yet/not_sorted_yet.c
-0x5c6280,400,,
+0x5c6280,400,Npc_SendRouteArrivePacket,src/game/rooms/rooms_3.c
 0x5c6410,132,send_type49_record_event_with_ff_payload_candidate,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x5c64a0,320,write_record_pose_dirty,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5c65e0,288,write_record_pose,src/game/not_sorted_yet/not_sorted_yet_3.c
@@ -1162,7 +1162,7 @@ address,size,name,source
 0x5f9430,200,dispatch_first_proxy_outside_polygon,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x5f9500,40,clear_indexed_upper_scene_render_mask_bit_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5f9530,36,set_indexed_upper_scene_render_mask_bit_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
-0x5f9560,432,,
+0x5f9560,420,trace_contact_surface,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5f9710,1072,,
 0x5f9b40,240,create_random_surface_mark,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5f9c30,240,,
@@ -1326,7 +1326,7 @@ address,size,name,source
 0x608710,172,spawn_surface81_effect_at_query_height_with_optional_scale_candidate,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x6087c0,340,spawn_node_surface_effect,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
 0x608920,192,,
-0x6089e0,288,,
+0x6089e0,280,Eff_OffsetFromActorOrJoint,src/game/effects/effects_5.c
 0x608b00,1200,,
 0x608fb0,1024,,
 0x6093b0,84,func_005BA250,src/game/effects/effects.c
@@ -3765,7 +3765,7 @@ address,size,name,source
 0x6e26f0,1200,,
 0x6e2ba0,768,,
 0x6e2ea0,1072,,
-0x6e32d0,448,,
+0x6e32d0,436,Door_InitSlotProgram,src/game/rooms/rooms_3.c
 0x6e3490,400,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,src/game/rooms/rooms_3.c
 0x6e3620,428,start_switch_anim_c,src/game/rooms/rooms_2.c
 0x6e37d0,428,start_switch_anim_1d,src/game/rooms/rooms_2.c

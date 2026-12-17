@@ -103,6 +103,9 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `collision_proxy_request_class_zero_actor` | For a collision proxy of a locally controlled class 0 actor, queues the actor's callback record and stores the proxy's value |
 | `set_three_model_instance_scale_fields` | Sets the three floats at 4 of o's model's D_004BEEF0 entry |
 | `create_delayed_sample_effect` | Creates the effect of resource 1 at pos, following a copy of the matrix when one is given, with a variant number, and starts its parts |
+| `Eff_SpawnPlayerHitByFloor` | Builds a basis or look-at matrix for a player owner's contact hit and spawns its floor-dependent hit effect |
+| `Eff_StepSpinShrinkFade` | Counts down a particle's delay, then jitters its base position, randomizes its spin, and starts it |
+| `Eff_SpawnAtItemSlotOffset` | Spawns effect resId at room item slot's table offset rotated into world space |
 
 ### [not_sorted_yet_f1.c](not_sorted_yet_f1.c)
 
@@ -419,7 +422,7 @@ Drafts that do not match the game yet: `tick_camera_override_modes_effect_tasks`
 | `Char_MoveCollSphere` | Moves o's collision sphere (0x1AC: its offset and radius) with it, from where it was (its last position plus the offset then, 0x1CC) to where it is, and pushes ... |
 | `append_work_pointer_and_halfword_tags_to_bounded32_queue_candidate` | Queues request (a, b) for o |
 | `Zone_Contains` | Whether p stands in zone z: inside its outline (func_00340940) and between its bottom and up to 200 below its top |
-| `func_005AE8E0` | func_005AE980 for the room objects with ids 0x6E (0, 0xBF), 0x6A and 0x6F (1, 0xC0) and 0x74 (2, 0x5A and 3, 0x5B) |
+| `func_005AE8E0` | Eff_SpawnAtItemSlotOffset for the room objects with ids 0x6E (0, 0xBF), 0x6A and 0x6F (1, 0xC0) and 0x74 (2, 0x5A and 3, 0x5B) |
 | `actor_action_one_primary_zero_stub` | Never |
 | `actor_category_zero_transition_predicate` | The same check as actor_action_one_primary_state16_control_transition_adapter (another action's) |
 
@@ -430,7 +433,7 @@ Drafts that do not match the game yet: `constrain_xz_movement_by_room_grid_footp
 | Function | What it does |
 |---|---|
 | `resolve_interaction_pose_through_two_id_banks_candidate` | Where character o stands, and which way it faces, for pose id: from 0x10 on a fixed pose (find_fixed_interaction_pose), below that func_005510C0's |
-| `dispatch_interaction_update_mode_zero_through_five_adapter_candidate` | Starts character o on door or pose id, the way mode says: 1 and 5 walk through the door (func_00550220), 2 is func_005508A0 and 4 func_00550CF0; 0 and 3 do ... |
+| `dispatch_interaction_update_mode_zero_through_five_adapter_candidate` | Starts character o on door or pose id, the way mode says: 1 and 5 walk through the door (func_00550220), 2 is func_005508A0 and 4 Zone_PlaceActorAtLift; 0 and ... |
 | `find_first_byte_id` | Where v is in the 16 bytes that the room script's pointer at 0x8000 gives; 0xFF when it is not there |
 | `Shot_Fire` | Character o fires item (a weapon in hand): a shot from its muzzle matrix m and pos (or the item thing's own for weapons with flag 0x1000000 or 0x10400), with ... |
 | `Shot_Update` |  |
@@ -574,6 +577,7 @@ Drafts that do not match the game yet: `func_00577870`.
 | `create_pose_shot` | Creates a shot of weapon `item` for an owner at a position, with the matrix it flies by and no end of life: its kind, one byte at 0x30 and the contact ... |
 | `create_shot` | Creates a shot of the given kind and weapon item for an owner, with the optional position and matrix to start from and a life in frames, and attaches its ... |
 | `IdS32` |  |
+| `Shot_StepDropBelowFloor` | Launches a shot's pose effect by its owner's action, steps its velocity, and frees it once it drops below floor |
 
 ### [not_sorted_yet_13.c](not_sorted_yet_13.c)
 
@@ -695,6 +699,7 @@ Drafts that do not match the game yet: `collision_proxy_publish_grid_object`.
 | `update_saved_target_band` | Updates the turn error toward the saved target and whether it is in the near band (within 200) or the far band (within 500); tells whether the target is within ... |
 | `spawn_job_effects` | Spawns the table effect for each of the job's five selected entries, then clears the job |
 | `signal_category_nine_variant` | Sets one of four completion flags of the job's player by a random pick, then the common flag, and ends the job |
+| `Job_StepPairVerticalCurve` | Spawns two vertical-curve slot tasks once flag 0x2000 in D_0048AD90[5] is set, waits 30 frames, and sets flag 0x83 |
 
 ### [not_sorted_yet_23_f1.c](not_sorted_yet_23_f1.c)
 
@@ -900,7 +905,7 @@ Drafts that do not match the game yet: `emit_position_bursts_when_room_counter_c
 | `func_006FDD90` | Calls func_005B1210 with the 0x10-byte entry of D_0074FEE0 that byte 4 of its task picks, then ends with func_005436F0 |
 | `func_0070AB70` | Hides the actor |
 
-Drafts that do not match the game yet: `load_relative_collision_proxy_records_and_type_specific_room_state_candidate`, `collision_proxy_publish_room_grid_contact_after_facing_admission_candidate`, `dispatch_class_zero_owner_contact_effect_basis_by_scene_event_candidate`.
+Drafts that do not match the game yet: `load_relative_collision_proxy_records_and_type_specific_room_state_candidate`, `collision_proxy_publish_room_grid_contact_after_facing_admission_candidate`.
 
 ### [not_sorted_yet_31_f1.c](not_sorted_yet_31_f1.c)
 

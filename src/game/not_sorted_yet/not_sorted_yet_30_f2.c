@@ -182,23 +182,12 @@ void reset_collision_proxy_type_five_contact_status_fields_candidate(ProxyRec *p
 void reproject_only_proxy_corners_one(ProxyRec *p);
 
 /* The effect source of a class-zero owner (File 2 layout), named by offset. */
-typedef struct EffectSource {
-    u8 pad00[0xD];
-    u8 unkD; /* 0x0D */
-    u8 pad0E[0x1B - 0xE];
-    u8 unk1B; /* 0x1B: which basis to build */
-    f32 pos[3]; /* 0x1C */
-    u8 pad28[0x2C - 0x28];
-    struct EffectOwner *owner; /* 0x2C */
-} EffectSource;
-
 typedef struct EffectOwner {
     u8 pad00[2];
     u8 type; /* 0x02 */
 } EffectOwner;
 
 void spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(EffectOwner *o, f32 *m, f32 *pos, s32 a);
-void spawn_table_selected_actor_effect_and_position_notification_candidate(EffectOwner *o, s32 a, f32 *pos, s32 b);
 
 void func_00340310(s16 rx, s16 ry, s16 rz, f32 *m);
 #endif
@@ -569,53 +558,6 @@ void func_0059C0B0(ZoneTouch *z) {
         *(s32 *)0x3896D4 = z->unk40;
     }
 }
-#ifdef NON_MATCHING
-
-/* REWRITE | 59 words off (91 vs 90) | confidence high | next: the original stores the up vector and the cleared matrix translation as raw words (sw $zero); set them through s32 views.
-   Spawns the contact effect of an owner of class zero with the orientation its source asks for: kind 1 builds the basis from the given direction
-   and an up vector, kind 2 looks from the summed point at the contact point and, with both flag bits 0x81, spawns the table effect one unit above it. */
-void dispatch_class_zero_owner_contact_effect_basis_by_scene_event_candidate(EffectSource *src, f32 *contact, f32 *dir, f32 *offset, u32 flags) {
-    f32 m[16];
-    f32 up[3];
-    f32 eye[3];
-    f32 point[3];
-
-    if (src->owner == NULL || src->owner->type != 0) {
-        return;
-    }
-    switch (src->unk1B) {
-    case 1:
-        up[0] = 0.0f;
-        up[1] = 1.0f;
-        up[2] = 0.0f;
-        Mat_BuildBasisZY(m, dir, up);
-        m[12] = 0.0f;
-        m[13] = 0.0f;
-        m[14] = 0.0f;
-        spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(src->owner, m, src->pos, src->unkD);
-        break;
-    case 2:
-        func_003404F0(eye, contact, offset);
-        up[0] = 0.0f;
-        up[1] = 0.0f;
-        up[2] = 1.0f;
-        flmatMakeLookAt(m, eye, contact, up);
-        m[12] = 0.0f;
-        m[13] = 0.0f;
-        m[14] = 0.0f;
-        if ((flags & 0xFF & 0x81) == 0x81) {
-            point[0] = contact[0];
-            point[1] = contact[1];
-            point[2] = contact[2];
-            point[1] += 1.0f;
-            spawn_table_selected_actor_effect_and_position_notification_candidate(src->owner, 0, point, src->unkD);
-        } else {
-            spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(src->owner, m, contact, src->unkD);
-        }
-        break;
-    }
-}
-#endif
 
 /* Starts the effect func_005B2910 makes and, when `scale` is not 1, gives it that scale. */
 void func_005B27F0(void *owner, s32 a, f32 *pos, s32 b, f32 scale) {

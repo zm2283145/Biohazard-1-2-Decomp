@@ -108,4 +108,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `dispatch_actor_6edec0_motion_timed_sounds_and_collision_events_candidate` | For motions 0x64-0x66, 0x6F/0x72 and 0x70/0x73 requests the frame-crossing sounds and collision events with the given playback speed |
 
+### [sound_tables.c](sound_tables.c)
+
 Made by `tools/signs.py`.

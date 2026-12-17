@@ -92,7 +92,8 @@ void release_render_work_child_matrix_records_candidate(Obj250L *p);
 s32 sample_child_transform_into_matrix_work_candidate(Obj250L *e, void *part, s32 id);
 void sample_and_scale_piece_type_eleven_channels_by_supplied_float(PieceOwner *e, PieceState *part, f32 s);
 void adjust_child_position_relative_to_camera_candidate(Obj250L *o, EffectPart *part, f32 s);
-void offset_effect_position_from_actor_or_model_node_candidate(f32 *out, DrawObjFull *actor, s32 node, f32 x, f32 z);
+void rotate_vector_by_low16_turn_angle_about_y_candidate(f32 *v, s32 angle);
+void Eff_OffsetFromActorOrJoint(f32 *out, Character *actor, s32 node, f32 x, f32 z);
 void request_bank2_sound_remapped(f32 *pos, s32 id);
 
 void Eff_SamplePieceChannels(Obj250L *e, PieceScalePart *st);

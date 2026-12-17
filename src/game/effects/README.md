@@ -46,8 +46,6 @@ Drafts that do not match the game yet: `func_005B99B0`.
 | `sample_and_scale_piece_type_eleven_channels_by_supplied_float` | Samples each type-11 channel of a piece and stores one minus its value over 16, times scale |
 | `allocate_room_gated_owner_effect_type10_variant_candidate` | Starts effect 0x23 on an owner, unless flag 0x40000 is set or the current room has no height for it |
 
-Drafts that do not match the game yet: `offset_effect_position_from_actor_or_model_node_candidate`.
-
 ### [effects_f2.c](effects_f2.c)
 
 **File 2 only.**
@@ -103,6 +101,7 @@ Drafts that do not match the game yet: `offset_effect_position_from_actor_or_mod
 | `spawn_surface81_effect_at_query_height_with_optional_scale_candidate` | Makes effect kind on the floor under pos when that floor is of kind 0x81; scale (when given) becomes its velocity, with flag 4 |
 | `save_actor_height_in_four_slot_bookmark_candidate` | Keeps the height of a thing of kind 0 to 3 in D_0070E4C0 |
 | `Eff_SpawnWaterSplash` | Spawns scaled water-entry or wading surface effects at an actor's water height; match: built at -O3 |
+| `Eff_OffsetFromActorOrJoint` | Places an effect at a character's position, or at one of its model's joints, plus the offset turned by the character's heading and raised by 3 |
 
 ### [effects_6_f1.c](effects_6_f1.c)
 

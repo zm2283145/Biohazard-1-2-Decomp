@@ -20,7 +20,7 @@ s8 lookup_direct_or_recursive_route_neighbor_and_edge_candidate(s8 from, s32 to,
 s8 find_nearest_route_point_index_for_neighbor_filters_candidate(f32 *pos, s32 to, s8 a, s8 b);
 s8 sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(f32 *pos, s32 to, s8 a, s8 b, s32 c);
 void seed_record_route_work_timer(u8 *rec, void *place);
-void send_type3a_record_state_auxiliary_position_event_candidate(void *e, s32 to, s32 edge, s16 r);
+void Npc_SendRouteArrivePacket(EnemySet *rec, s32 node, s32 place, s16 aux);
 void write_record40_and_optionally_send_type39_event_candidate(u8 *rec, u8 value);
 
 extern Vec3 D_006FD788;
@@ -54,7 +54,7 @@ s32 advance_record_route_segment(u8 *rec, PlaceView *place, s32 to, s8 *seq) {
         place->unk16 = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(pos, to, a, from, (s8)place->unk10);
     }
     seed_record_route_work_timer(rec, place);
-    send_type3a_record_state_auxiliary_position_event_candidate(rec, (u8)to, edge, random_number(1) & 7);
+    Npc_SendRouteArrivePacket((EnemySet *)rec, (u8)to, edge, random_number(1) & 7);
     write_record40_and_optionally_send_type39_event_candidate(rec, rec[0x40]);
     return 1;
 }

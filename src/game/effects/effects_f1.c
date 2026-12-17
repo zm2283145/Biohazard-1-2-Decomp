@@ -101,7 +101,6 @@ s32 func_00620530(Obj250L *p);
 void initialize_render_work_child_matrix_records_candidate(Obj250L *p, void *def, void *parts, s32 mask);
 void release_render_work_child_matrix_records_candidate(Obj250L *p);
 void resolve_global_scene_track_header_and_relative_group_pointer(Obj250L *p, void **out, u16 n);
-void rotate_vector_by_low16_turn_angle_about_y_candidate(f32 *v, s32 ang);
 void select_render_work_resource_variant_candidate(Obj250L *p, u16 id, s16 variant);
 
 /* Sets up a spinning particle: random spin speeds, a delay of 5, and a random drift direction and push. */
@@ -163,32 +162,6 @@ void release_room_gated_effect_resources_and_pool_slot_candidate_005B92F0(Obj250
     release_render_work_child_matrix_records_candidate(p);
     func_00620530(p);
 }
-
-/* Places an effect at an actor's position, or at one of its model's joints, plus the offset turned by the actor's
-   heading and raised by 3. */
-#ifdef NON_MATCHING   /* 1 word: the add of the joint index and the model pointer has its two operands swapped */
-void offset_effect_position_from_actor_or_model_node_candidate(f32 *out, DrawObjFull *actor, s32 node, f32 x, f32 z) {
-    Vec3 off = {0};
-    u8 n;
-
-    if (x != 0.0f || z != 0.0f) {
-        off.x = x;
-        off.y = 0.0f;
-        off.z = z;
-        rotate_vector_by_low16_turn_angle_about_y_candidate(&off.x, actor->unk92);
-    }
-    n = node & 0xFF;
-    if (n != 0xFF) {
-        u8 *joints = (u8 *)(n * 4 + (s32)actor->model);
-        out[0] = off.x + (*(Mat44 **)(joints + 0x820))->m[3][0];
-        out[2] = off.z + (*(Mat44 **)(joints + 0x820))->m[3][2];
-    } else {
-        out[0] = actor->unk38[0] + off.x;
-        out[2] = actor->unk38[2] + off.z;
-    }
-    out[1] += 3.0f;
-}
-#endif
 
 /* Samples each type-11 channel of a piece and stores one minus its value over 16, times scale. */
 void sample_and_scale_piece_type_eleven_channels_by_supplied_float(PieceOwner *o, PieceState *st, f32 scale) {

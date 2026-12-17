@@ -43,4 +43,20 @@ See also:
 
 Drafts that do not match the game yet: `capture_game_state`.
 
+### [enemy_type_tables_f1.c](enemy_type_tables_f1.c)
+
+**File 1 only.**
+
+### [enemy_type_tables_f2.c](enemy_type_tables_f2.c)
+
+**File 2 only.**
+
+### [held_curve_tables_f1.c](held_curve_tables_f1.c)
+
+**File 1 only.**
+
+### [held_curve_tables_f2.c](held_curve_tables_f2.c)
+
+**File 2 only.**
+
 Made by `tools/signs.py`.

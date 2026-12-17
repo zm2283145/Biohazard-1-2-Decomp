@@ -201,7 +201,6 @@ typedef struct {
 extern u8 D_4747C1[];
 s32 func_00549EA0(f32 z, SegHit *h, f32 *a, f32 *b, f32 *out);
 void func_341250(f32 *a, f32 *b);
-void dispatch_class_zero_owner_contact_effect_basis_by_scene_event_candidate(SegHit *h, f32 *a, f32 *b, f32 *c, u8 kind);
 s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(f32 *from, f32 *to, f32 *hit, f32 *normal, s32 a, s32 b, u8 *kind);
 s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 s32 disabled_feature_query_zero(s32 flag);
@@ -526,7 +525,7 @@ s32 query_owner_bound_segment_against_scene_and_actor_regions_with_contact_effec
         *done = 1;
         to = stop;
     } else if (h->result != 0 && !(h->def->blockMask & (1 << h->result))) {
-        dispatch_class_zero_owner_contact_effect_basis_by_scene_event_candidate(h, &hitPoint.x, &point.x, &normal.x, kind2);
+        Eff_SpawnPlayerHitByFloor((ContactBasisHit *)h, &hitPoint.x, &point.x, &normal.x, kind2);
     }
     if (disabled_feature_query_zero(0x3D) != 0) {
         flmatInit(mat);

@@ -9,6 +9,7 @@
 #include "ver.h"
 #include "vu0.h"
 #include "gamedecl.h"
+#include "actor_step.h"
 #include "doormot.h"
 #include "options.h"
 #include "game.h"
@@ -221,7 +222,6 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
 void tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_candidate(DrawObjFull *o);
 void tick_FB7_fifteen_classify_command_yaw_then_point_steer_substate_six_candidate(DrawObjFull *o);
 u8 Char_GetStepToward(DrawObjFull *o, f32 *to, s16 tol);
-f32 Char_GetFloorDistance(DrawObjFull *o, f32 *to);
 void Char_TurnToward(DrawObjFull *o, s32 a);
 void Char_RunKindStep(DrawObjFull *o);
 s16 func_346C50(f32 *from, f32 *to);
@@ -242,7 +242,6 @@ extern PhaseMap *D_00719F00[4][4]; /* danger */
 
 f32 Char_GetMotionEndFrame(DrawObjFull *o, u16 id, s32 c);
 #endif
-void func_005AE980(ItemObj *o, s32 a, s32 b);
 s32 Coll_Grid0CellsOnSegment(const f32 *from, const f32 *to, s32 **out);
 s32 test_first_filtered_polygon_segment_hit(CollTri **list, const f32 *from, const f32 *to, u32 kind, u32 a, s32 *which);
 
@@ -1698,20 +1697,20 @@ s32 Zone_Contains(Zone *z, f32 *p) {
     return hit;
 }
 
-/* func_005AE980 for the room objects with ids 0x6E (0, 0xBF), 0x6A and 0x6F (1, 0xC0) and
+/* Eff_SpawnAtItemSlotOffset for the room objects with ids 0x6E (0, 0xBF), 0x6A and 0x6F (1, 0xC0) and
    0x74 (2, 0x5A and 3, 0x5B). */
 void func_005AE8E0(ItemObj *o) {
     switch (o->id) {
     case 0x6E:
-        func_005AE980(o, 0, 0xBF);
+        Eff_SpawnAtItemSlotOffset(o, 0, 0xBF);
         break;
     case 0x6F:
     case 0x6A:
-        func_005AE980(o, 1, 0xC0);
+        Eff_SpawnAtItemSlotOffset(o, 1, 0xC0);
         break;
     case 0x74:
-        func_005AE980(o, 2, 0x5A);
-        func_005AE980(o, 3, 0x5B);
+        Eff_SpawnAtItemSlotOffset(o, 2, 0x5A);
+        Eff_SpawnAtItemSlotOffset(o, 3, 0x5B);
         break;
     }
 }
@@ -1728,3 +1727,4 @@ s32 actor_category_zero_transition_predicate(DrawObjFull *o) {
     }
     return 0;
 }
+

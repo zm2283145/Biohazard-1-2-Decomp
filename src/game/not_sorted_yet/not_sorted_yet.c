@@ -13,6 +13,7 @@
 #include "job.h"
 #include "options.h"
 #include "gamedecl.h"
+#include "actor_step.h"
 #include "vu0.h"
 #include "task.h"
 #include "camera.h"
@@ -64,10 +65,6 @@ extern u8 D_006D5FC8[];
 extern void (*D_006D65A0[])(DrawObjFull *o);
 extern void (*D_006D6600[])(DrawObjFull *o);
 extern s32 D_006D67C4[];
-extern u8 D_0071A000[];
-extern u8 D_0071A001[];
-extern u8 D_0071A003[];
-extern u8 D_0071A004[];
 #ifdef VERSION_F2
 extern void (*D_0074DE40[])(DrawObjFull *o);
 extern void (*D_0074DEA0[])(DrawObjFull *o);
@@ -83,7 +80,6 @@ s32 Char_TakeOutItem(DrawObjFull *o, u8 slot);
 void Char_TidyItems(DrawObjFull *o);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void Job_Clear(Job *j);
-void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(DrawObjFull *o);
 void apply_x_displacement_to_bound_pose_and_linked_entity_candidate(DrawObjFull *o);
@@ -94,7 +90,6 @@ void install_callback_record_in_mode_selected_bank_without_clearing_payload_cand
                                                                                       u8 player);
 void integrate_slider_velocity(DrawObjFull *o);
 s32 is_locally_controlled_actor(DrawObjFull *o);
-s32 is_session_submode_1_or_2(void);
 void or_primary_animation_track_flags_82(DrawObjFull *o);
 s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFull *o);
 void release_render_work_child_matrix_records_candidate(Obj250L *p);
@@ -159,9 +154,6 @@ extern u16 D_0023A798[4];
 extern u8 D_00343030[];
 u8 sample_child_transform_into_matrix_work_candidate(Obj250L *p, void *part, s32 id);
 void adjust_child_position_relative_to_camera_candidate(Obj250L *p, void *part, f32 dist);
-Obj250L *create_render_work_for_resolved_resource_candidate(s16 id);
-void select_render_work_resource_variant_candidate(Obj250L *p, u16 id, s16 variant);
-void resolve_global_scene_track_header_and_relative_group_pointer(s32 unused, void **out, s32 n);
 void initialize_render_work_child_matrix_records_candidate(Obj250L *p, void *def, void *parts, s32 mask);
 void update_sampled_effect(Obj250L *p);
 
@@ -326,7 +318,6 @@ void interpolate_one_eighteen_work_parameters(LightFx *p, LightDef *d, s32 ch, s
 void func_00347040(f32 x, f32 y, f32 *v, f32 *a, f32 *b);
 f32 camera_halfspace_ramp(f32 near, f32 far, f32 *pos);
 void add_matrix_translation_xyz(f32 x, f32 y, f32 z, f32 *m);
-extern u8 func_00341EB0[];      /* the things' draw function (File 2 has it at another address) */
 
 /* i read through this goes second in first + i (as in the original). */
 static inline s32 S32Val(s32 v) {
@@ -1610,3 +1601,99 @@ void create_delayed_sample_effect(Mat44 *basis, f32 *pos, u8 variant) {
         initialize_render_work_child_matrix_records_candidate(p, def, parts, -0xF);
     }
 }
+
+/* Builds a basis or look-at matrix for a player owner's contact hit and spawns its floor-dependent hit effect. */
+void Eff_SpawnPlayerHitByFloor(ContactBasisHit *h, f32 *pos, f32 *nrm, f32 *vel, u8 floorKind) {
+    f32 up[3];
+    f32 eye[3];
+    Mat44 m;
+
+    if (h->owner != NULL && h->owner->kind == 0) {
+        switch (h->basisKind) {
+        case 1:
+            up[0] = 0.0f;
+            up[1] = 1.0f;
+            up[2] = 0.0f;
+            Mat_BuildBasisZY(&m, nrm, up);
+            m.m[3][2] = 0.0f;
+            m.m[3][1] = 0.0f;
+            m.m[3][0] = 0.0f;
+            spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(
+                (Character *)h->owner, (f32 *)&m, &h->pos, h->effectKind);
+            break;
+        case 2:
+            func_003404F0(eye, pos, vel);
+            up[0] = 0.0f;
+            up[1] = 0.0f;
+            up[2] = 1.0f;
+            flmatMakeLookAt(&m, eye, pos, up);
+            m.m[3][2] = 0.0f;
+            m.m[3][1] = 0.0f;
+            m.m[3][0] = 0.0f;
+            if ((floorKind & 0x81) == 0x81) {
+                *(Vec3 *)up = *(Vec3 *)pos;
+                up[1] += 1.0f;
+                spawn_table_selected_actor_effect_and_position_notification_candidate(
+                    h->owner, 0, up, h->effectKind);
+            } else {
+                spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(
+                    (Character *)h->owner, (f32 *)&m, (Vec3 *)pos, h->effectKind);
+            }
+            break;
+        }
+    }
+}
+
+/* Counts down a particle's delay, then jitters its base position, randomizes its spin, and starts it. */
+void Eff_StepSpinShrinkFade(Obj250L *p) {
+    SpinFadeEffect *e = (SpinFadeEffect *)p;
+
+    if (--e->timer <= 0) {
+        e->visible = 1;
+        e->step = 1;
+        e->pos.x = (e->base.x + (f32)(random_number(1) & 0xF)) - 7.0f;
+        e->pos.y = (e->base.y + (f32)(random_number(1) & 0xF)) - 7.0f;
+        e->pos.z = (e->base.z + (f32)(random_number(1) & 0xF)) - 7.0f;
+        e->base = e->pos;
+        e->rot[0] = e->spinX = random_number(1);
+        e->rot[1] = e->spinY = random_number(1);
+        e->rot[2] = e->spinZ = random_number(1);
+        build_render_work_matrix_from_short_angles_and_position_candidate((Enemy *)e);
+        e->vel[0] = 0.0f;
+        e->vel[1] = 5.0f + (f32)(random_number(1) & 0xF);
+        e->vel[2] = (f32)(random_number(1) & 0x7F) / 10.0f;
+        e->seed = random_number(1);
+        e->acc[0] = 0.0f;
+        e->acc[1] = D_00239D20;
+        e->acc[2] = 0.0f;
+        e->timer = 3;
+        e->fade = D_00239D24;
+    }
+}
+
+#ifndef VERSION_F2
+/* Spawns effect resId at room item slot's table offset rotated into world space. */
+void Eff_SpawnAtItemSlotOffset(ItemObj *item, s32 slot, s32 resId) {
+    f32 world[3];
+    Obj250L *e;
+
+    if ((e = create_render_work_for_resolved_resource_candidate(resId)) != NULL) {
+        select_render_work_resource_variant_candidate(e, resId, 0);
+        e->unk0 = 1;
+        e->unk1 = 0;
+        e->update = func_0055F870;
+        e->draw = func_00341EB0;
+        e->kind = 0x1B;
+        e->unk4 = slot;
+        e->unk30 = 0;
+        flmatInit(&e->unk50);
+        flmatCopy33(&e->unk50, item->mat);
+        flmatGetTrans(&e->unkC0[0x18], item->mat);
+        flvecApplyMat33(world, &D_006D7DB0[slot].x, item->mat);
+        func_003404F0((f32 *)&e->unkC0[0x18], (f32 *)&e->unkC0[0x18], world);
+        e->mtx = &e->unk50;
+        e->flags = 0x8193;
+        e->unk1F4 = D_00363950;
+    }
+}
+#endif

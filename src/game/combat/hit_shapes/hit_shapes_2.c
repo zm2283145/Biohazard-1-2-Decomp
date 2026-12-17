@@ -5,6 +5,8 @@
 #include "object.h"
 #include "gamedecl.h"
 #include "vu0.h"
+#include "ver.h"
+#include "actor_step.h"
 
 /* The things held to be hit this frame. */
 typedef struct {
@@ -99,5 +101,42 @@ void register_auxiliary_collision_boundary(s8 kind, DrawObjFull **obj) {
         w->kind = kind;
         w->obj = *obj;
         break;
+    }
+}
+
+/* Finds the entry contact point of segment (a, b) against the sphere at center of given radius; returns 1 on hit. */
+s32 Hit_TestSegmentSphere(f32 radius, const f32 *a, const f32 *b, const f32 *center, f32 *out) {
+    f32 dirA[4];
+    f32 dirB[4];
+    f32 proj[4];
+    f32 d;
+
+    if (flvecCalcDistance((f32 *)center, (f32 *)a) < radius) {
+        out[0] = a[0];
+        out[1] = a[1];
+        out[2] = a[2];
+        return 1;
+    }
+    func_00340410(dirA, center, a);
+    func_00340410(dirB, center, b);
+    func_00341140(a, b, center, proj);
+    if (flvecInnerProduct(dirA, dirB) < 0.0f) {
+        d = flvecCalcDistance((f32 *)center, proj);
+        if (d > radius) {
+            return 0;
+        }
+        radius = func_00341860(radius * radius - d * d);
+        func_00340410(dirA, a, proj);
+        func_00340FC0(radius, dirA, proj, out);
+        return 1;
+    } else {
+        if (flvecCalcDistance((f32 *)center, (f32 *)b) > radius) {
+            return 0;
+        }
+        d = flvecCalcDistance((f32 *)center, proj);
+        radius = func_00341860(radius * radius - d * d);
+        func_00340410(dirA, a, b);
+        func_00340FC0(radius, dirA, proj, out);
+        return 1;
     }
 }

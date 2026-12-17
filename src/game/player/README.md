@@ -506,6 +506,7 @@ Drafts that do not match the game yet: `serialize_actor_state_message_candidate`
 | `admit_cached_steering_target_inside_five_hundred_and_update_distance_band` | Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0 to 9 and 11 to 13), less than 500 away |
 | `admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate` | Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0, 1 and 3 to 14), less than 500 away |
 | `admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate` | Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (1 to 7), less than 500 away |
+| `Eff_StepParentDelayedUvGrid` | Caches a follow effect's parent position and steps its 2x4 UV grid every two frames after a 22-frame delay |
 
 ### [player_11.c](player_11.c)
 

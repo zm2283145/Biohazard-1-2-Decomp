@@ -125,7 +125,7 @@ address,size,name,source
 0x578e70,48,,
 0x578ea0,104,probabilistically_set_contact_response,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x578f10,76,convert_response_code_three_to_nine,src/game/not_sorted_yet/not_sorted_yet_5.c
-0x578f60,384,,
+0x578f60,380,Hit_RecordActorPair,src/game/combat/hit_shapes/hit_shapes.c
 0x5790e0,92,restore_packet_response_serial,src/game/not_sorted_yet/not_sorted_yet_19.c
 0x579140,436,count_filtered_segment_polygon_hits,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x579300,736,,
@@ -133,7 +133,7 @@ address,size,name,source
 0x579730,580,Coll_Grid0CellsOnSegment,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x579980,208,Coll_IsBlockedOnGrid0,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x579a50,232,test_first_filtered_polygon_segment_hit,src/game/not_sorted_yet/not_sorted_yet_5.c
-0x579b40,400,,
+0x579b40,400,Hit_TestSegmentSphere,src/game/combat/hit_shapes/hit_shapes_2.c
 0x579cd0,752,,
 0x579fc0,2992,,
 0x57ab70,236,step_toward_point,src/game/not_sorted_yet/not_sorted_yet_12.c
@@ -182,7 +182,7 @@ address,size,name,source
 0x581250,928,,
 0x5815f0,248,find_fixed_interaction_pose,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x5816f0,64,,
-0x581730,112,,
+0x581730,108,dispatch_interaction_update_mode_zero_through_five_adapter_candidate,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x5817a0,80,find_first_byte_id,src/game/not_sorted_yet/not_sorted_yet_6.c
 0x5817f0,56,resolve_resource_byte_id_table16_00551650,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x581830,56,resolve_resource_byte_id_table32,src/game/not_sorted_yet/not_sorted_yet_5.c
@@ -224,7 +224,7 @@ address,size,name,source
 0x5840f0,104,func_00553E80,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x584160,240,,
 0x584250,688,,
-0x584500,448,,
+0x584500,436,Shot_StepDropBelowFloor,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x5846c0,160,spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x584760,288,,
 0x584880,336,,
@@ -368,7 +368,7 @@ address,size,name,source
 0x58d9a0,124,spawn_seven_parentless_follow_work_variants_in_scenario1_room14,src/game/player/player_17.c
 0x58da20,132,construct_secondary_follow_work_with_parent_variant_and_shared_render_callback,src/game/player/player_17.c
 0x58dab0,160,,
-0x58db50,432,,
+0x58db50,424,Eff_StepParentDelayedUvGrid,src/game/player/player_10.c
 0x58dd00,116,initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch,src/game/player/player_7.c
 0x58dd80,368,,
 0x58def0,528,,
@@ -610,14 +610,14 @@ address,size,name,source
 0x5a7120,220,write_record_position,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5a7200,140,write_record40_and_optionally_send_type39_event_candidate,src/game/not_sorted_yet/not_sorted_yet.c
 0x5a7290,140,write_record39_and_optionally_send,src/game/not_sorted_yet/not_sorted_yet.c
-0x5a7320,416,,
+0x5a7320,412,Npc_SendRouteArrivePacket,src/game/rooms/rooms_3.c
 0x5a74c0,132,send_type49_record_event_with_ff_payload_candidate,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x5a7550,140,write_record2a_and_optionally_send,src/game/not_sorted_yet/not_sorted_yet.c
 0x5a75e0,240,write_record_position_flag,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5a76d0,320,write_record_pose_dirty,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5a7810,288,write_record_pose,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5a7930,264,write_record_position_flags,src/game/not_sorted_yet/not_sorted_yet_3.c
-0x5a7a40,336,,
+0x5a7a40,324,send_explicit_xyz_record_event,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5a7b90,128,,
 0x5a7c10,192,initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate,src/game/not_sorted_yet/not_sorted_yet_9.c
 0x5a7cd0,864,,
@@ -1221,7 +1221,7 @@ address,size,name,source
 0x5dca60,200,dispatch_first_proxy_outside_polygon,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x5dcb30,40,clear_indexed_upper_scene_render_mask_bit_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
 0x5dcb60,36,set_indexed_upper_scene_render_mask_bit_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
-0x5dcb90,432,,
+0x5dcb90,420,trace_contact_surface,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5dcd40,784,,
 0x5dd050,240,create_random_surface_mark,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5dd140,256,create_delayed_sample_effect,src/game/not_sorted_yet/not_sorted_yet.c
@@ -1377,7 +1377,7 @@ address,size,name,source
 0x5ea0a0,164,spawn_surface81_effect_at_query_height_with_optional_scale_candidate,src/game/effects/effects_5.c
 0x5ea150,340,spawn_node_surface_effect,src/game/effects/effects_3.c
 0x5ea2b0,192,,
-0x5ea370,288,,
+0x5ea370,280,Eff_OffsetFromActorOrJoint,src/game/effects/effects_5.c
 0x5ea490,1200,,
 0x5ea940,1024,,
 0x5ead40,84,func_005BA250,src/game/effects/effects.c
@@ -2399,7 +2399,7 @@ address,size,name,source
 0x652690,392,sample_child_transform_into_matrix_work_candidate,src/game/effects/pool/pool_f1.c
 0x652820,776,Eff_SampleChildTrack,src/game/effects/pool/pool_f1.c
 0x652b30,336,,
-0x652c80,128,,
+0x652c80,120,adjust_child_position_relative_to_camera_candidate,src/game/effects/pool/pool.c
 0x652d00,96,release_render_work_child_matrix_records_candidate,src/game/effects/pool/pool.c
 0x652d60,84,rotate_vector_by_low16_turn_angle_about_y_candidate,src/game/effects/effects.c
 0x652dc0,224,,
@@ -3612,7 +3612,7 @@ address,size,name,source
 0x6b4b40,1200,,
 0x6b4ff0,768,,
 0x6b52f0,1040,,
-0x6b5700,448,,
+0x6b5700,436,Door_InitSlotProgram,src/game/rooms/rooms_3.c
 0x6b58c0,400,choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate,src/game/rooms/rooms_3.c
 0x6b5a50,428,start_switch_anim_c,src/game/rooms/rooms_2.c
 0x6b5c00,428,start_switch_anim_1d,src/game/rooms/rooms_2.c
@@ -4392,7 +4392,7 @@ address,size,name,source
 0x6fcd60,192,,
 0x6fce20,212,signal_category_nine_variant,src/game/not_sorted_yet/not_sorted_yet_22.c
 0x6fcf00,2976,,
-0x6fdaa0,288,,
+0x6fdaa0,288,Job_StepPairVerticalCurve,src/game/not_sorted_yet/not_sorted_yet_22.c
 0x6fdbc0,2784,,
 0x6fe6a0,1536,,
 0x6feca0,240,,

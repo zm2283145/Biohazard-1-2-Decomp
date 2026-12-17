@@ -20,7 +20,7 @@ extern u8 D_00386650[0x100];
 void *memset(void *p, s32 c, u32 n);
 void func_00550220(u8 opener, s32 doorId, DrawObjFull *o);
 void func_005508A0(s32 id, DrawObjFull *o);
-void func_00550CF0(s32 id, DrawObjFull *o);
+void Zone_PlaceActorAtLift(s32 id, DrawObjFull *o);
 s32 func_005510C0(u8 id, DrawObjFull *o, f32 *pos, s32 *angle);
 s32 find_fixed_interaction_pose(u8 id, DrawObjFull *o, f32 *pos, s32 *angle);
 #ifdef VERSION_F2
@@ -146,7 +146,7 @@ void func_005539F0(Shot *s);
 void func_00553E80(Shot *s);
 void tick_rising_pose_work(Shot *s);
 void advance_fifty_unit_pose_projectile_then_select_contact_replacement_and_release(Shot *s);
-void launch_owner_state_dependent_pose_work_then_release_below_floor(Shot *s);
+void Shot_StepDropBelowFloor(Shot *s);
 void spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work(Shot *s);
 void create_secondary_follow_work_then_walk_pose_on_floor_with_fixed_offset(Shot *s);
 
@@ -353,7 +353,7 @@ s32 resolve_interaction_pose_through_two_id_banks_candidate(u8 id, Character *o,
 }
 
 /* Starts character o on door or pose id, the way mode says: 1 and 5 walk through the door (func_00550220), 2 is
-   func_005508A0 and 4 func_00550CF0; 0 and 3 do nothing. */
+   func_005508A0 and 4 Zone_PlaceActorAtLift; 0 and 3 do nothing. */
 void dispatch_interaction_update_mode_zero_through_five_adapter_candidate(u8 mode, s32 id, DrawObjFull *o) {
     switch (mode) {
     case 0:
@@ -367,7 +367,7 @@ void dispatch_interaction_update_mode_zero_through_five_adapter_candidate(u8 mod
         func_005508A0(id, o);
         break;
     case 4:
-        func_00550CF0(id, o);
+        Zone_PlaceActorAtLift(id, o);
         break;
     }
 }
@@ -529,7 +529,7 @@ void Shot_Update(Shot *s) {
         func_005534E0(s);
         break;
     case 18:
-        launch_owner_state_dependent_pose_work_then_release_below_floor(s);
+        Shot_StepDropBelowFloor(s);
         break;
     case 19:
         func_00553990(s);
@@ -655,7 +655,7 @@ void Shot_Update(Shot *s) {
         break;
 
     case 18:
-        launch_owner_state_dependent_pose_work_then_release_below_floor(s);
+        Shot_StepDropBelowFloor(s);
 
         break;
 

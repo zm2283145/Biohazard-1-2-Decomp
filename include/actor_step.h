@@ -4,10 +4,12 @@
 /* Shared types and declarations for actor, shutter-zone, face-motion, and effect step routines. */
 
 #include "common.h"
+#include "contact_basis.h"
 #include "actor.h"
 #include "character.h"
 #include "enemy.h"
 #include "npc.h"
+#include "item.h"
 #include "effect.h"
 
 typedef struct {
@@ -102,5 +104,91 @@ void Eff_SpawnTurned5cPairs(void *pos, s32 yaw, s32 sfx);
 void Zone_StepShutterHit(ShutterZone *z);
 void Item_FollowBoneBasis(Character *o, void *fx, s32 bone);
 void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Enemy *o, u8 *counter);
+
+typedef struct { u8 unk0[24]; void *tasks[2]; u8 unk20[8]; u8 count; } CurveJobWork;
+extern u32 D_0048AD90[];
+typedef struct { u8 unk0[2]; u8 serial; u8 tgtKind; u8 tgtId; u8 tgtParentKind; u8 tgtParentId; } HitSendLog;
+typedef struct {
+    u8 unk0[44]; u8 atkKind; u8 atkId;
+    u8 atkParentKind; u8 atkParentId; u8 unk30[4]; u8 hitGroup;
+} HitRecvLog;
+typedef struct HitPairActor {
+    u8 unk0[2]; u8 kind; u8 unk3[3]; u8 id; u8 unk7[33];
+    struct HitPairActor *parent;
+    u8 unk2C[232]; HitSendLog send; u8 unk11B; HitRecvLog recv;
+    u8 unk151[VER(0xB98, 0xBB0) - 0x151]; u8 set;
+} HitPairActor;
+typedef struct { u8 unk0[8]; HitPairActor *owner; u8 unkC[30]; u8 group; } HitPairPacket;
+typedef struct {
+    u8 unk0; s8 visible; u8 unk2[6]; u8 step; u8 unk9[3];
+    s16 col; s16 row; s16 wait; s16 delay;
+    u8 unk14[16]; Obj250L *parent; u8 unk28[16]; Vec3 pos;
+    u8 unk44[112]; f32 scaleX; f32 scaleY; f32 scaleZ;
+    u8 unkC0[12]; f32 stepU; f32 stepV;
+    u8 unkD4[300]; u32 flags; u8 unk204[4];
+    f32 colR; f32 colG; f32 colB; f32 colA;
+    f32 uvZero0; f32 uvZero1; f32 uvScaleU; f32 uvScaleV;
+    f32 u; f32 v;
+} UvGridEffect;
+typedef struct {
+    u8 unk0; u8 visible; u8 unk2[6]; u8 step; u8 unk9[3]; s16 timer;
+    u8 unkE[42]; Vec3 pos; Vec3 base; u8 unk50[64];
+    s16 rot[3]; u8 unk96[2]; s16 spinZ; s16 spinX; s16 spinY;
+    u8 unk9E[34]; f32 vel[3]; f32 acc[3]; u8 unkD8[24];
+    f32 fade; u8 unkF4[320]; u32 seed;
+} SpinFadeEffect;
+typedef struct {
+    u8 unk0[8]; u8 step; u8 unk9[9]; s16 timer3; u8 unk14[20];
+    Enemy *owner; u8 unk2C[12]; f32 pos[3]; u8 unk44[12];
+    Mat44 mtx; u8 unk90[48]; f32 vel[3]; f32 acc[3];
+    u8 unkD8[61]; u8 flags115; u8 unk116[90]; f32 floorY;
+} LaunchPoseWork;
+extern Vec3 D_006D5628;
+typedef struct {
+    u8 unk0; u8 model; u8 unk2; u8 active; u8 visible; u8 unk5;
+    u8 doorModel; u8 prog; u8 step; u8 flags9; u8 motion;
+    u8 unkB[21]; Mat44 pose;
+} DoorSlotEntry;
+typedef struct { u8 unk0[VER(0x4730, 0x4F40)]; DoorSlotEntry entries[16]; } DoorSlotWork;
+typedef struct {
+    u8 unk0[48]; u8 kind; u8 unk31[19]; u8 model2;
+    u8 unk45[7]; u8 model0; u8 unk4D[11]; u8 var2; u8 unk59[7]; u8 var0;
+} DoorRec;
+
+extern Vec3 D_006D7DB0[];
+extern u8 func_00341EB0[];
+extern u8 D_00363950[];
+extern f32 D_00239D20;
+extern f32 D_00239D24;
+void build_render_work_matrix_from_short_angles_and_position_candidate(Enemy *t);
+extern u8 D_0071A000[];
+extern u8 D_0071A001[];
+extern u8 D_0071A003[];
+extern u8 D_0071A004[];
+extern u8 D_0071A008[];
+
+void func_0055F870(Enemy *e);
+void *create_callback_task(void *owner, void *fn);
+u8 resolve_resource_byte_id_table32(u8 id);
+void tick_bound_model_slot_fixed_vertical_curve_with_audio_aa_candidate(void *t);
+void Mat_BuildBasisZY(void *m, const void *dir, const void *up);
+void flmatMakeLookAt(void *m, const void *eye, const void *at, const void *up);
+void spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(
+    Character *owner, f32 *m, Vec3 *pos, s32 kind);
+void spawn_table_selected_actor_effect_and_position_notification_candidate(
+    void *owner, s32 arg1, void *pos, s32 kind);
+s32 is_session_submode_1_or_2(void);
+u8 *encode_float_xyz(f32 *pos, u8 *out, s8 unused, s8 *flag);
+void func_00578910(void);
+
+void Eff_SpawnAtItemSlotOffset(ItemObj *item, s32 slot, s32 resId);
+void Job_StepPairVerticalCurve(void *job);
+s32 Hit_TestSegmentSphere(f32 radius, const f32 *a, const f32 *b, const f32 *center, f32 *out);
+void Hit_RecordActorPair(void *target, void *packet);
+void Npc_SendRouteArrivePacket(void *rec, s32 node, s32 place, s32 aux);
+void Eff_StepParentDelayedUvGrid(Obj250L *p);
+void Eff_StepSpinShrinkFade(Obj250L *p);
+void Shot_StepDropBelowFloor(LaunchPoseWork *e);
+void Door_InitSlotProgram(u8 slot);
 
 #endif

@@ -16,7 +16,7 @@ void func_0056AB70(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
 void MotEvent_Sound(s32 frame, DrawObjFull *o, s32 n, s32 base, f32 speed);
 void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed);
 void func_00663560(void);
-void choose_scene_slot_program_from_resource_type_and_room_variant_candidate(u8 i);
+void Door_InitSlotProgram(u8 slot);
 void func_005A8A90(void);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void func_0057CB50(Thing *t, s16 id, f32 start, f32 blend);
@@ -144,7 +144,7 @@ void apply_model_style_override_and_advance_interaction_records_candidate(void) 
     for (i = 0; i < 16; i++) {
         rec = records + i * 0x60;
         if (*(pending = rec + 0x4F4B) != 0 && rec[0x4F43] == 0) {
-            choose_scene_slot_program_from_resource_type_and_room_variant_candidate(i);
+            Door_InitSlotProgram(i);
             *pending = 0;
             state = rec + 0x4F55;
             if (*state == 0x80 || *state == 0) {

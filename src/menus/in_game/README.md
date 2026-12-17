@@ -26,4 +26,6 @@ Menu screens: files, item messages, map; also music loading.
 | `prepare_current_scene_adx_stream_from_scenario_name_table_candidate` | Looks up the current scene's music file name and starts preparing its stream |
 | `lookup_scene_adx_basename_by_scenario` | The demo stream for key in this room (NULL: none) |
 
+### [sprite_tables.c](sprite_tables.c)
+
 Made by `tools/signs.py`.

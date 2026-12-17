@@ -1,0 +1,21 @@
+#ifndef LIFT_ZONE_H
+#define LIFT_ZONE_H
+
+/* Shared types and declarations for lift trigger zone placement. */
+
+#include "common.h"
+#include "object.h"
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} LiftStandVec;
+
+typedef DrawObjFull LiftActor;
+
+extern Vec3 D_006D77F0[];
+
+void Zone_PlaceActorAtLift(s32 arg, void *actor);
+
+#endif

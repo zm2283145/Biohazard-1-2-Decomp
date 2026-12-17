@@ -81,7 +81,7 @@ game	00547460	208	func_00547AA0	left	5641B0 564560 5477D0
 game	005477A0	11	func_005477A0	C	627920 626970
 game	005477D0	71	func_00547E10	C	6296B0 54BAB0 627170
 game	005478F0	8	func_00547F30	C	
-game	00547910	112	func_00547F50	left	627B00
+game	00547910	112	Eff_StepSpinShrinkFade	C	627B00
 game	00547AD0	88	Effect_UpdateSpinParticle	C	627B00
 game	00547C30	11	func_00547C30	C	627920 626970
 game	00547C60	113	emit_bounded_jittered_effect7b_burst_with_mode_selected_delay_candidate	left	627180
@@ -102,7 +102,7 @@ game	00548E30	18	func_00548E30	C	55E740 55EB00
 game	00548E80	37	func_00548E80	C	57D7B0
 game	00548F20	26	probabilistically_set_contact_response	C	
 game	00548F90	19	convert_response_code_three_to_nine	C	
-game	00548FE0	95	record_contact_actor_identity_pairs_and_increment_related_response_serial_candidate	left	
+game	00548FE0	95	Hit_RecordActorPair	C	
 game	00549160	23	restore_packet_response_serial	C	
 game	005491C0	109	count_filtered_segment_polygon_hits	C	5F3070 549380 5F31F0
 game	00549380	183	Coll_SegmentCrossTriangle	C	5F2900
@@ -110,7 +110,7 @@ game	00549660	81	shorten_segment_endpoint_across_grid_lists_and_global_list_copy
 game	005497B0	145	Coll_Grid0CellsOnSegment	C	
 game	00549A00	52	Coll_IsBlockedOnGrid0	C	5497B0 549AD0
 game	00549AD0	58	test_first_filtered_polygon_segment_hit	C	5F3070 549380 5F31F0
-game	00549BC0	100	find_segment_contact_point_against_sphere_radius_candidate	left	
+game	00549BC0	100	Hit_TestSegmentSphere	C	
 game	00549D50	186	find_segment_sphere_boundary_point_with_additional_admission_margin_candidate	left	
 game	0054A040	449	func_0054A040	left	54B2B0 549A00 549D50 549BC0 54C600 548F20 548FE0 548F90 544990
 game	0054A750	65	func_0054A750	C	
@@ -159,7 +159,7 @@ game	0054EBE0	312	update_child_resource65_delay_follow_and_detach_work_candidate
 game	0054F0C0	82	update_camera_adjusted_effect	C	627920 626970 6272B0 6278A0
 game	0054F210	439	func_00550220	left	543730 597380
 game	0054F8F0	276	func_005508A0	left	543DC0
-game	0054FD40	103	func_00550CF0	left	
+game	0054FD40	103	Zone_PlaceActorAtLift	C	
 game	0054FEE0	32	func_00550E90	C	
 game	0054FF60	105	func_00550F10	left	54FEE0
 game	00550110	272	func_005510C0	left	
@@ -215,7 +215,7 @@ game	00553400	24	func_00553990	C
 game	00553460	314	func_00553460	left	5F2B60 551A30 68DF60 5ABDA0
 game	00553950	54	tick_rising_pose_work	C	5525F0
 game	00553A30	170	advance_fifty_unit_pose_projectile_then_select_contact_replacement_and_release	left	5B1500 5ABDA0 68DD90 5525F0
-game	00553CE0	109	launch_owner_state_dependent_pose_work_then_release_below_floor	left	547EE0 5F2B60 5525F0
+game	00553CE0	109	Shot_StepDropBelowFloor	C	547EE0 5F2B60 5525F0
 game	00553EA0	40	spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work	C	627170 68DE70 5525F0
 game	00553F40	39	func_00553F40	left	5B3E00 5525F0
 game	00553FE0	60	func_00553FE0	C	5B3640 5F2B60 5525F0
@@ -373,7 +373,7 @@ game	005602D0	40	dispatch_scene_record_operation	C	545410 70AD40 70ADD0 5454A0 6
 game	00560370	30	spawn_seven_parentless_follow_work_variants_in_scenario1_room14	C	5603F0
 game	005603F0	33	construct_secondary_follow_work_with_parent_variant_and_shared_render_callback	C	6266C0
 game	00560480	37	dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers	C	560520 560750 5608C0 560AD0 560D50 626970
-game	00560520	106	cache_parent_xyz_then_animate_two_by_four_uv_grid_after_twenty_two_count_delay	left	626970
+game	00560520	106	Eff_StepParentDelayedUvGrid	C	626970
 game	005606D0	29	initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch	C	
 game	00560750	91	apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence	C	5606D0 560FB0 626970
 game	005608C0	131	update_ramp_follow_effect	C	5606D0 5648E0 626970
@@ -615,7 +615,7 @@ game	0057B7B0	45	send_once_actor_event_from_four_scenario_tables_candidate	C	660
 game	0057B870	94	send_type33_record_position_event_and_refresh_linked_entity_candidate	C	5CE480 6F01D0 57D4E0
 game	0057B9F0	55	write_record_position	C	6F01D0
 game	0057BAD0	35	write_record40_and_optionally_send_type39_event_candidate	C	
-game	0057BB60	100	send_type3a_record_state_auxiliary_position_event_candidate	left	5CE480 6F01D0 57D4E0
+game	0057BB60	100	Npc_SendRouteArrivePacket	C	5CE480 6F01D0 57D4E0
 game	0057BCF0	33	send_type49_record_event_with_ff_payload_candidate	C	
 game	0057BD80	80	write_record_pose_dirty	C	6F01D0
 game	0057BEC0	72	write_record_pose	C	6F01D0
@@ -1168,7 +1168,7 @@ game	005AECD0	265	dispatch_actor_contact_effect_type_to_bounded_emission_helpers
 game	005AF100	60	create_random_surface_mark	C	5B2740 626F40
 game	005AF1F0	58	func_005AF1F0	left	626F40 6279E0 564530 627020
 game	005AF2E0	138	func_005AF2E0	left	544E90 627170 627B60
-game	005AF510	90	dispatch_class_zero_owner_contact_effect_basis_by_scene_event_candidate	left	5AF680 5AFA00
+game	005AF510	90	Eff_SpawnPlayerHitByFloor	C	5AF680 5AFA00
 game	005AF680	221	spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate	left	627170 627180 627B60
 game	005AFA00	167	spawn_table_selected_actor_effect_and_position_notification_candidate	left	627180 627170 5BE8A0
 game	005AFCA0	87	spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate	C	627180
@@ -1189,7 +1189,7 @@ game	005B14E0	5	func_005B14E0	C	5B1210
 game	005B1500	47	construct_type1a_effect_copying_parent_matrix_candidate	C	626F40
 game	005B15C0	79	spawn_linked_effects_72_73_74	C	627180 627B60 627170
 game	005B1700	39	func_005AE8E0	C	5B17A0
-game	005B17A0	89	func_005AE980	left	626F40 6279E0
+game	005B17A0	89	Eff_SpawnAtItemSlotOffset	left	626F40 6279E0
 game	005B1910	259	func_005B1910	left	627180
 game	005B1D20	36	construct_context_attached_type15_effect_with_random_counter_candidate	C	626F40 6279E0
 game	005B1DB0	50	spawn_surface_effect89	C	5F2B60 627180 5BE8A0
@@ -1327,7 +1327,7 @@ game	005BDA10	121	Eff_SpawnWaterSplash	C	5BDED0 5BDE10
 game	005BDC00	43	spawn_surface81_effect_at_query_height_with_optional_scale_candidate	C	5F2B60 5BDE10
 game	005BDCB0	85	spawn_node_surface_effect	C	5F2B60 5BDE10
 game	005BDE10	46	allocate_actor_owned_surface_effect_from_mode_table_candidate	C	627180 5BE8A0
-game	005BDED0	70	offset_effect_position_from_actor_or_model_node_candidate	left	627980
+game	005BDED0	70	Eff_OffsetFromActorOrJoint	C	627980
 game	005BDFF0	298	func_005B99B0	left	626970 5F2B60 627180 5BE8A0
 game	005BE4A0	254	func_005B9E50	left	626970 5F2B60 627180 5BE8A0
 game	005BE8A0	21	func_005BA250	C	627B60
@@ -3743,7 +3743,7 @@ game	00690670	2	func_00682800	C
 game	00690680	297	tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate	left	691BD0
 game	00690B30	192	evaluate_scene_slot_first_curve_segment_into_matrix_without_advancement_candidate	left	
 game	00690E30	266	func_00690E30	left	550700 5A8E50
-game	00691260	109	choose_scene_slot_program_from_resource_type_and_room_variant_candidate	left	550920 5A8E50
+game	00691260	109	Door_InitSlotProgram	C	550920 5A8E50
 game	00691420	100	choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate	C	550920 5A8E50
 game	006915B0	107	start_switch_anim_c	C	550920 5A8E50
 game	00691760	107	start_switch_anim_1d	C	550920 5A8E50

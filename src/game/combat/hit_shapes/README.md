@@ -21,6 +21,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `tick_active_numeric_kind_zero_auxiliary_collision_boundary_candidate` | Keeps the players behind the registered wall while it is on |
 | `rebuild_actor_horizontal_collision` | Moves o's shadow under it straight from its shadow def, without building its hit shape |
 | `unregister_matching_auxiliary_collision` | Turns the registered wall off when it is of the given kind |
+| `Hit_RecordActorPair` | Records the attacker and target actor identities on a hit, increments the attacker's hit serial, and mirrors the log to a projectile's owner when present |
 
 Drafts that do not match the game yet: `func_006BD1F0`, `select_deepest_admitted_actor_overlap_resolve_shape_pair_and_apply_candidate`, `clamp_admitted_actor_z_behind_registered`.
 
@@ -46,6 +47,7 @@ Drafts that do not match the game yet: `resolve_capsule_against_sphere_center_us
 | `tick_registered_actor_collision_shapes_and_auxiliary_boundary_candidate` | The hit shapes' work for a frame: gives every held character with a shadow def of some size its hit shape and shadow, pushes the ones that overlap apart, keeps ... |
 | `resolve_sphere_overlap` | Tests two spheres (radii `ra` and `rb`, centres `ca` and `cb`) for overlap; when they overlap, `push` gets the vector that moves the first out of the second ... |
 | `register_auxiliary_collision_boundary` | Turns on a wall of the given kind where \*obj stands |
+| `Hit_TestSegmentSphere` | Finds the entry contact point of segment (a, b) against the sphere at center of given radius; returns 1 on hit |
 
 ### [hit_shapes_3.c](hit_shapes_3.c)
 

@@ -1,5 +1,5 @@
 {
-  "inputs": "b1cc9113aee216bbf4a59e31f767353500dbcc05c70322b3066925e70cb6693c",
+  "inputs": "a41367de584c474b50889a1462277f911080e75fa15824812a6e024e5f6a6684",
   "tools": {
     "us_gameplay.py": "ca8380a4a2e3d5771f9689e078eecf743bce71f303f694c894d7b549e0a07157",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "024882259437bfe286657276261c208bb218ab02d7c96b3fe547ffe0a61d3272",
-    "objects": "fdcbef3c2837d8653429a02819eb7962661edbeda9b6b91c0e2e68abd9c262de",
-    "report": "48d9d5c3a390f703356d0c8465458ed7d48df8291448012796c4d682fa3bd646",
+    "audit": "0596b562ab86bee538efe07a4e46142c7a8aec90b144df505350e66b2404b8b5",
+    "objects": "26b5d4fc3f068da1ae0224f8154e9977a1fe123b688549c9ebaafc21bdbe60be",
+    "report": "393610b2a6c099a91c770d25c34c72af48363eb07ddcfddf36ec30b8185a53e2",
     "tables": [
       {
         "name": "RegisLicker_TripleSlash",
@@ -114,14 +114,19 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "5ad568b30450ce80a98f9d60bcfafbcd755b196f76f7ec3d0b7e402804e7a831",
-    "objects": "b77257ad970dfcfa6dcb95aa2aaefc3affcf51a05bfdc0476651ddc7f4032445",
-    "report": "af9d31e3b25bd4382e5cee9067583b7acf9c74d10c4b3439e43abdb8ec453201",
+    "audit": "1dea1e3467df7266fd4544c6ea23f7ef2093072ee5d9bbce59e2480211542d42",
+    "objects": "c8a6bd192bc0f9acc99dafebd9486bed2a05105a4acbbe50e124bf1cc726f219",
+    "report": "c4a6548aaf46585dcfb7a377ee31a04235adabbf5e8b952153a686d227407d37",
     "tables": [
       {
         "name": "func_007100D0",
         "address": 8132544,
         "size": 32
+      },
+      {
+        "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
+        "address": 8133424,
+        "size": 24
       },
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",

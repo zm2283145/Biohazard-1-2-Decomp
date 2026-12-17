@@ -171,7 +171,7 @@ void transform_terminated_collision_points_by_actor_matrix50_candidate(void *o);
 void Char_StepMove(void *o);
 void walk_secondary_actor_list_apply_collision_and_surface_state_candidate(void);
 void func_00663560(void);
-void choose_scene_slot_program_from_resource_type_and_room_variant_candidate(u8 i);
+void Door_InitSlotProgram(u8 slot);
 void service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate(void);
 void *Zone_FindDoor(u8 id);
 void *find_linked_interaction_proxy_kind_one_by_id_candidate(u8 id);
@@ -1854,7 +1854,7 @@ void apply_model_style_override_and_advance_interaction_records_candidate(void) 
     for (i = 0; i < 16; i++) {
         e = g + i * 0x60;
         if (*(f = e + 0x473B) != 0 && e[0x4733] == 0) {
-            choose_scene_slot_program_from_resource_type_and_room_variant_candidate(i);
+            Door_InitSlotProgram(i);
             *f = 0;
         }
     }
