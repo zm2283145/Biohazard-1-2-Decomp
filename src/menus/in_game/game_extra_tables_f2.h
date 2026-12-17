@@ -1,0 +1,81 @@
+/* FILE 2 ONLY | menus > in game > game_extra_tables_f2.h */
+/* External symbol declarations for game_extra_tables_f2.c. */
+#ifndef GAME_EXTRA_TABLES_F2_H
+#define GAME_EXTRA_TABLES_F2_H
+
+#include "common.h"
+
+extern u8 Job_Clear[];
+extern u8 clear_actor_transient_command_and_restore_saved_word_candidate[];
+extern u8 clear_actor_transient_command_then_set_secondary6f_and_snapshot_candidate[];
+extern u8 conditionally_set_actor_secondary_e0_from_type2b_and_state6d_candidate[];
+extern u8 enter_actor_action_one_d7[];
+extern u8 func_005477A0[];
+extern u8 func_00547A70[];
+extern u8 func_00547AA0[];
+extern u8 func_00548710[];
+extern u8 func_005488D0[];
+extern u8 func_00548970[];
+extern u8 func_005489B0[];
+extern u8 func_0054D5C0[];
+extern u8 func_0054D5E0[];
+extern u8 func_0054D630[];
+extern u8 func_0054D650[];
+extern u8 func_0054D6A0[];
+extern u8 func_0054D6F0[];
+extern u8 func_005580F0[];
+extern u8 func_00558140[];
+extern u8 func_0055B7C0[];
+extern u8 func_0055B810[];
+extern u8 func_0055B860[];
+extern u8 func_005F3C90[];
+extern u8 func_00601460[];
+extern u8 func_006014B0[];
+extern u8 func_006015C0[];
+extern u8 func_00601610[];
+extern u8 func_00601660[];
+extern u8 func_00601730[];
+extern u8 func_00601780[];
+extern u8 func_006017F0[];
+extern u8 func_00601860[];
+extern u8 func_00601940[];
+extern u8 func_00601990[];
+extern u8 func_006019E0[];
+extern u8 func_00601A00[];
+extern u8 func_00601B90[];
+extern u8 func_00601BB0[];
+extern u8 func_00601C10[];
+extern u8 func_00601C60[];
+extern u8 func_006A3EF0[];
+extern u8 func_006A3F40[];
+extern u8 func_006DEF10[];
+extern u8 func_006E6180[];
+extern u8 func_006E6310[];
+extern u8 func_006E63C0[];
+extern u8 func_006E65C0[];
+extern u8 func_006E6AA0[];
+extern u8 func_006E6C00[];
+extern u8 func_006E6D20[];
+extern u8 func_006E6F10[];
+extern u8 func_006E6F20[];
+extern u8 func_006E7130[];
+extern u8 func_006E71D0[];
+extern u8 func_006E7250[];
+extern u8 func_006E72F0[];
+extern u8 func_006E7510[];
+extern u8 func_006E75A0[];
+extern u8 func_006E78B0[];
+extern u8 func_006E7AA0[];
+extern u8 func_006E7BD0[];
+extern u8 func_00712A00[];
+extern u8 initialize_actor_zero_health_flags[];
+extern u8 restore_actor_saved_transform[];
+extern u8 set_actor_action_one_secondary_0[];
+extern u8 set_actor_action_one_secondary_0_snapshot_and_publish_selector_1_005F4C70[];
+extern u8 set_actor_action_one_secondary_2e_variant_0_and_snapshot[];
+extern u8 set_actor_action_one_secondary_2e_variant_1_and_snapshot[];
+extern u8 set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate[];
+extern u8 set_actor_command_pending_flag_and_global_notification_byte[];
+extern u8 set_actor_secondary8c_or8d[];
+
+#endif

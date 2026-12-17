@@ -1,5 +1,5 @@
 {
-  "inputs": "23806d0001a1ae1271adc274561c23fdd57a18a6457cef9dfad31f03f727152b",
+  "inputs": "03b0e6932b223625f4e3f28ea1e73dc70d00c6dc6c2143e4e3977a316c292cd6",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,15 +12,93 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "bdbf8889fa792fce877801363686fdef7a14162db74689287ed0a69ffb17d2d4",
+    "report": "233f248c0e27311d5c726396d3d0266e5360917c5212d52acde15408d0754429",
     "audit": "7387ecbdbbc853184189d3bced4394d456140b3c3fcec8f27c80f0eaada5a42a",
     "tables": {
       "main": [
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006672,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006680,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006688,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006696,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006704,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006712,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006720,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006728,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006736,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2006744,
+          "size": 40
+        },
         {
           "source": "libraries/sony/libcdvd/cdvd000.c",
           "section": ".data",
           "address": 2006784,
           "size": 4224
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2011008,
+          "size": 192
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2011200,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2011216,
+          "size": 48
         },
         {
           "source": "libraries/sony/libcdvd/cdvd000_scan.c",
@@ -29,10 +107,1024 @@
           "size": 2432
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2013696,
+          "size": 40
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2013736,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2013744,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2013768,
+          "size": 40
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2013808,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2013816,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2013824,
+          "size": 752
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014576,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014584,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014592,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014600,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014608,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014616,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014624,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014632,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014640,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014648,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014656,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014664,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014672,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014680,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014688,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014696,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014704,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014712,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014720,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014728,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014736,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014744,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014752,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014760,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014768,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014776,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014784,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014792,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014800,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014808,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014816,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014824,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014832,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014840,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014848,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014856,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014864,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014872,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014880,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014888,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014896,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014904,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014912,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014920,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014928,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014936,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014944,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014952,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014960,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014968,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014976,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014984,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2014992,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015000,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015008,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015016,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015024,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015032,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015040,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015048,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015056,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015064,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015072,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015080,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015088,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015096,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015104,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015112,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015120,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015128,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015136,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015144,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015152,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015160,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015168,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015176,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015184,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015192,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015200,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015208,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015216,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015224,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015232,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015240,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015248,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015256,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015264,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015272,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015280,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015288,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015296,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015304,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015312,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015320,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015328,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015336,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015344,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015352,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015360,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015368,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015376,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015384,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015392,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015400,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015408,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015416,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015424,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015432,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015440,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015448,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015456,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015464,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015472,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015480,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015488,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015496,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015504,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015512,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015520,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015528,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015536,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015544,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015552,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015560,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015568,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015576,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015584,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015592,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015600,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015608,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015624,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015632,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015640,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015648,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015656,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015664,
+          "size": 40
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015704,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015744,
+          "size": 48
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015792,
+          "size": 80
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015872,
+          "size": 48
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015920,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015928,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015944,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015952,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2015960,
+          "size": 128
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2016088,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2016096,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2016104,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2016112,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2016120,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2016128,
+          "size": 8
+        },
+        {
           "source": "libraries/sony/libkernl/func_001A6CE0.c",
           "section": ".data",
           "address": 2016136,
           "size": 816
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2016952,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2016960,
+          "size": 64
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2017024,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2017032,
+          "size": 64
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2017096,
+          "size": 208
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2017304,
+          "size": 288
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2017592,
+          "size": 128
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2017720,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2017752,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2017760,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2017776,
+          "size": 8
         },
         {
           "source": "libraries/sony/libkernl/libkernl_116508.c",
@@ -41,10 +1133,52 @@
           "size": 1960
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2019744,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2019768,
+          "size": 8
+        },
+        {
           "source": "libraries/sony/libkernl/libkernl_116928.c",
           "section": ".data",
           "address": 2019776,
           "size": 1896
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2021672,
+          "size": 64
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2021736,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2021744,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2021760,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2021768,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/adxamp.c",
@@ -53,10 +1187,52 @@
           "size": 776
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2022552,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2022560,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2022568,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2022576,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/adxau.c",
           "section": ".data",
           "address": 2022584,
           "size": 512
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2023104,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2023112,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2023120,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/adxb_scan.c",
@@ -65,16 +1241,94 @@
           "size": 3648
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2026776,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2026784,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2026792,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2026800,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/adxerrs.c",
           "section": ".data",
           "address": 2026808,
           "size": 256
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2027064,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/adx_fini.c",
           "section": ".data",
           "address": 2027072,
           "size": 2424
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2029496,
+          "size": 152
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2029648,
+          "size": 2480
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2032128,
+          "size": 5904
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2038032,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2038040,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2038064,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2038072,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2038080,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/adx_inis_0_ADXT_Init.c",
@@ -87,6 +1341,216 @@
           "section": ".data",
           "address": 2041224,
           "size": 1088
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042320,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042328,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042336,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042344,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042352,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042360,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042368,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042376,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042384,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042392,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042400,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042408,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042416,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042424,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042432,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042440,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042448,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042456,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042464,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042472,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042480,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042488,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042496,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042504,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042512,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042520,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042528,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042536,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042544,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042552,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042560,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042568,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042576,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042584,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2042592,
+          "size": 16
         },
         {
           "source": "libraries/cri/adx/adxps2_0_adxm_SetupSafeThrd.c",
@@ -119,10 +1583,34 @@
           "size": 16384
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2073328,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2073336,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2073344,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/adxsjd_scan.c",
           "section": ".data",
           "address": 2073352,
           "size": 2496
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2075848,
+          "size": 8
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
@@ -185,10 +1673,52 @@
           "size": 32
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2088144,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2088152,
+          "size": 8
+        },
+        {
           "source": "src/engine/starting_up/engine_table_data_f1.c",
           "section": ".data",
           "address": 2088160,
           "size": 48
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2088208,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2088216,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2088224,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2088232,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2088240,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/convjobs.c",
@@ -203,9 +1733,27 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2089216,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2089224,
+          "size": 56
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
           "section": ".data",
           "address": 2089280,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2089288,
           "size": 8
         },
         {
@@ -213,6 +1761,24 @@
           "section": ".data",
           "address": 2089296,
           "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2089312,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2089320,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2089328,
+          "size": 8
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
@@ -233,10 +1799,28 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2091424,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2091432,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/system/dtx_2.c",
           "section": ".data",
           "address": 2091440,
           "size": 544
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2092528,
+          "size": 40
         },
         {
           "source": "libraries/cri/system/dtx_svr_proc_f1.c",
@@ -257,10 +1841,46 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2093416,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2093424,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2093432,
+          "size": 104
+        },
+        {
           "source": "libraries/cri/files/dvci_2.c",
           "section": ".data",
           "address": 2093536,
           "size": 3177
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2096720,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2096736,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2096744,
+          "size": 8
         },
         {
           "source": "libraries/cri/files/dvci.c",
@@ -269,9 +1889,21 @@
           "size": 264
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2097016,
+          "size": 128
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
           "section": ".data",
           "address": 2097144,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2097152,
           "size": 8
         },
         {
@@ -279,6 +1911,12 @@
           "section": ".data",
           "address": 2097160,
           "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2097168,
+          "size": 24
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
@@ -299,6 +1937,24 @@
           "size": 304
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2098520,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2098528,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2098536,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/lsc.c",
           "section": ".data",
           "address": 2098544,
@@ -309,6 +1965,12 @@
           "section": ".data",
           "address": 2098800,
           "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2098824,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/lsc_ini.c",
@@ -329,6 +1991,60 @@
           "size": 4000
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2111928,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2111936,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2111944,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2111952,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2111960,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2111968,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2111976,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2111984,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2111992,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/ps2rna.c",
           "section": ".data",
           "address": 2112000,
@@ -345,6 +2061,30 @@
           "section": ".data",
           "address": 2122752,
           "size": 2264
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2125016,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2125024,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2125032,
+          "size": 48
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2125080,
+          "size": 8
         },
         {
           "source": "libraries/cri/stream_joint/sj_mem_0_SJMEM_Init.c",
@@ -377,16 +2117,58 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2146304,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2146312,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/stream_joint/sjx_0_SJX_Create.c",
           "section": ".data",
           "address": 2146320,
           "size": 640
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2146960,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/stream_joint/sjx_0_SJX_Init.c",
           "section": ".data",
           "address": 2146968,
           "size": 2256
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2149232,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2149240,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2149272,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2149304,
+          "size": 128
         },
         {
           "source": "libraries/sony/libmpeg/mpc.c",
@@ -413,10 +2195,82 @@
           "size": 12296
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162056,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162064,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162072,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162080,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162088,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162096,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162104,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162112,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162120,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162128,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162136,
+          "size": 24
+        },
+        {
           "source": "src/engine/starting_up/engine_table_data_f1.c",
           "section": ".data",
           "address": 2162160,
           "size": 80
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2162240,
+          "size": 40
         },
         {
           "source": "libraries/cri/mpeg_video/mpv.c",
@@ -461,10 +2315,58 @@
           "size": 28
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2163664,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/not_identified/obj_00173C60.gcc.c",
           "section": ".data",
           "address": 2163672,
           "size": 4328
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168000,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168008,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168016,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168024,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168032,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168040,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168048,
+          "size": 16
         },
         {
           "source": "libraries/cri/sofdec/sfdlib.c",
@@ -473,16 +2375,88 @@
           "size": 556
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168620,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168624,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168632,
+          "size": 8
+        },
+        {
           "source": "src/engine/starting_up/engine_table_data_f1.c",
           "section": ".data",
           "address": 2168640,
           "size": 16
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168656,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168664,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168672,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168680,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/sofdec/sfxa.c",
           "section": ".data",
           "address": 2168688,
           "size": 168
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168856,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168864,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2168872,
+          "size": 1184
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2170056,
+          "size": 560
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2170616,
+          "size": 8
         },
         {
           "source": "src/engine/starting_up/engine_table_data_f1.c",
@@ -503,10 +2477,34 @@
           "size": 48
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2170720,
+          "size": 16
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
           "section": ".data",
           "address": 2170736,
           "size": 32
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2170768,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2170776,
+          "size": 208
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2170984,
+          "size": 568
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
@@ -5531,6 +7529,12 @@
           "size": 80
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2237536,
+          "size": 56
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
           "section": ".data",
           "address": 2237592,
@@ -6332,6 +8336,12 @@
           "section": ".data",
           "address": 2245120,
           "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2245144,
+          "size": 8
         },
         {
           "source": "src/engine/starting_up/engine_param_tables_f1.c",
@@ -20303,6 +22313,12 @@
           "size": 33
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f1.c",
+          "section": ".data",
+          "address": 2313736,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
           "section": ".data",
           "address": 2313744,
@@ -25048,6 +27064,150 @@
           "size": 12
         },
         {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509240,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509256,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509272,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509288,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509304,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509320,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509336,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509352,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509368,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509384,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509400,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509416,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509432,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509448,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509464,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509480,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509496,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509512,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509528,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509544,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509560,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509576,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509592,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509608,
+          "size": 12
+        },
+        {
           "source": "src/menus/character_select/submain_ptr_tables_f1.c",
           "section": ".data",
           "address": 3509632,
@@ -25064,6 +27224,12 @@
           "section": ".data",
           "address": 3509920,
           "size": 72
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f1.c",
+          "section": ".data",
+          "address": 3509992,
+          "size": 12
         },
         {
           "source": "src/menus/character_select/custom_actor_tables_f1.c",
@@ -33389,6 +35555,18 @@
           "size": 144
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7164624,
+          "size": 48
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7164672,
+          "size": 48
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f1.c",
           "section": ".data",
           "address": 7164720,
@@ -33407,6 +35585,12 @@
           "size": 16
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7164816,
+          "size": 80
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f1.c",
           "section": ".data",
           "address": 7164896,
@@ -33423,6 +35607,12 @@
           "section": ".data",
           "address": 7165024,
           "size": 32
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7165056,
+          "size": 16
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -33737,6 +35927,12 @@
           "size": 96
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7167280,
+          "size": 96
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f1.c",
           "section": ".data",
           "address": 7167376,
@@ -33891,6 +36087,18 @@
           "section": ".data",
           "address": 7169392,
           "size": 48
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7169440,
+          "size": 96
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7169536,
+          "size": 96
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -34745,6 +36953,12 @@
           "size": 64
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7178864,
+          "size": 64
+        },
+        {
           "source": "src/menus/in_game/game_const_tables_f1.c",
           "section": ".data",
           "address": 7178928,
@@ -35561,6 +37775,12 @@
           "size": 208
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7199360,
+          "size": 176
+        },
+        {
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
           "section": ".data",
           "address": 7199536,
@@ -35667,6 +37887,12 @@
           "section": ".data",
           "address": 7203984,
           "size": 64
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7204112,
+          "size": 912
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -38843,6 +41069,12 @@
           "size": 9200
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".rodata",
+          "address": 7294100,
+          "size": 4
+        },
+        {
           "source": "src/game/weapons/damage_tables_f1.c",
           "section": ".data",
           "address": 7294784,
@@ -39821,6 +42053,12 @@
           "size": 1536
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7371592,
+          "size": 12
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f1.c",
           "section": ".data",
           "address": 7371888,
@@ -39873,6 +42111,18 @@
           "section": ".data",
           "address": 7373344,
           "size": 16
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7373360,
+          "size": 96
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7373456,
+          "size": 96
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -39993,6 +42243,12 @@
           "section": ".data",
           "address": 7378160,
           "size": 16
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".rodata",
+          "address": 7378204,
+          "size": 4
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
@@ -44351,6 +46607,24 @@
           "section": ".rodata",
           "address": 7395416,
           "size": 9
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7395432,
+          "size": 12
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7395448,
+          "size": 12
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7395464,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_const_tables_f1.c",
@@ -66531,6 +68805,12 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7687152,
+          "size": 5424
+        },
+        {
           "source": "libraries/rsa/sslc/obj_001530E0.gcc_7.c",
           "section": ".data",
           "address": 7692576,
@@ -67383,6 +69663,12 @@
           "size": 48
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7697968,
+          "size": 24
+        },
+        {
           "source": "libraries/rsa/sslc/func_00BB84B0.c",
           "section": ".data",
           "address": 7697992,
@@ -67413,6 +69699,12 @@
           "size": 304
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7699928,
+          "size": 104
+        },
+        {
           "source": "libraries/rsa/rcom/obj_0015A2E0.gcc.c",
           "section": ".data",
           "address": 7700032,
@@ -67435,6 +69727,12 @@
           "section": ".data",
           "address": 7702720,
           "size": 2072
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7704792,
+          "size": 376
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f1.c",
@@ -67987,6 +70285,12 @@
           "size": 24
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7820768,
+          "size": 16
+        },
+        {
           "name": "func_006D9D90",
           "address": 7820784,
           "size": 608
@@ -68002,6 +70306,12 @@
           "section": ".data",
           "address": 7822096,
           "size": 112
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7822208,
+          "size": 32
         },
         {
           "name": "func_006DC000",
@@ -68078,6 +70388,12 @@
           "section": ".data",
           "address": 7823128,
           "size": 8
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7823136,
+          "size": 32
         },
         {
           "name": "func_006E0E00",
@@ -69452,6 +71768,12 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7827496,
+          "size": 8
+        },
+        {
           "name": "func_006E9288",
           "address": 7827504,
           "size": 44
@@ -69633,6 +71955,12 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7828464,
+          "size": 24
+        },
+        {
           "name": "func_006F0600",
           "address": 7828488,
           "size": 33
@@ -69691,6 +72019,12 @@
           "section": ".data",
           "address": 7829592,
           "size": 8
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7829600,
+          "size": 16
         },
         {
           "name": "func_006FBFA0",
@@ -69967,9 +72301,21 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7836264,
+          "size": 56
+        },
+        {
           "name": "func_007071C0",
           "address": 7836320,
           "size": 58
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7836384,
+          "size": 144
         },
         {
           "name": "func_00707E48",
@@ -70000,6 +72346,12 @@
           "name": "func_0070AE98",
           "address": 7836800,
           "size": 404
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7837208,
+          "size": 152
         },
         {
           "name": "func_0070B918",
@@ -70042,6 +72394,12 @@
           "section": ".data",
           "address": 7425784,
           "size": 256
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7426040,
+          "size": 8
         },
         {
           "source": "libraries/sony/libhttp/http_vectors.c",
@@ -70116,10 +72474,34 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7426560,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7426568,
+          "size": 8
+        },
+        {
           "source": "src/online/secure_web/nethttp_table_data_f1.c",
           "section": ".data",
           "address": 7426576,
           "size": 16
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7426592,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7426600,
+          "size": 8
         },
         {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
@@ -70140,10 +72522,28 @@
           "size": 32
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7426928,
+          "size": 8
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7426936,
           "size": 40
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7426976,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7426984,
+          "size": 8
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
@@ -71178,6 +73578,24 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7439864,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7439872,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7439880,
+          "size": 8
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7439888,
@@ -71208,6 +73626,18 @@
           "size": 24
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7440048,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7440056,
+          "size": 8
+        },
+        {
           "source": "src/online/secure_web/nethttp_table_data_f1.c",
           "section": ".data",
           "address": 7440064,
@@ -71223,6 +73653,18 @@
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7440152,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7440160,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7440168,
           "size": 8
         },
         {
@@ -71250,6 +73692,12 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7440816,
+          "size": 96
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7440912,
@@ -71260,6 +73708,12 @@
           "section": ".data",
           "address": 7440928,
           "size": 320
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7441248,
+          "size": 96
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f1.c",
@@ -71284,6 +73738,12 @@
           "section": ".data",
           "address": 7442864,
           "size": 88
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7442952,
+          "size": 96
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
@@ -71322,6 +73782,12 @@
           "size": 1524
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7444808,
+          "size": 8
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f1.c",
           "section": ".data",
           "address": 7444816,
@@ -71340,10 +73806,34 @@
           "size": 88
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7445024,
+          "size": 96
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7445168,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7445176,
+          "size": 8
+        },
+        {
           "source": "src/online/secure_web/nethttp_table_data_f1.c",
           "section": ".data",
           "address": 7445184,
           "size": 32
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7445216,
+          "size": 16
         },
         {
           "source": "src/online/secure_web/cp_http.c",
@@ -71428,6 +73918,12 @@
           "section": ".data",
           "address": 7446664,
           "size": 16
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7446680,
+          "size": 8
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f1.c",
@@ -72140,6 +74636,12 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7451344,
+          "size": 8
+        },
+        {
           "name": "i2t_ASN1_OBJECT",
           "address": 7451352,
           "size": 13
@@ -72243,6 +74745,12 @@
           "section": ".data",
           "address": 7451896,
           "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7451904,
+          "size": 16
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f1.c",
@@ -73311,6 +75819,12 @@
           "section": ".data",
           "address": 7460224,
           "size": 16
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f1.c",
+          "section": ".data",
+          "address": 7460240,
+          "size": 8
         },
         {
           "name": "R_lock_get_name",
@@ -75017,15 +77531,93 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "dfcf51b375c0b1bbe6540db186d51c0f302ad845ec35f984212d8f0ce90ad830",
+    "report": "4f70e3006e7c4cbfad01a00c345da49beb08d4772bc2ce3560fe0152a80e4a70",
     "audit": "0e4f30baecb2f1638133a8c78b40135c6fae9d91c00f57402e1a7880066bb4b8",
     "tables": {
       "main": [
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023184,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023192,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023200,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023208,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023216,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023224,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023232,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023240,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023248,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2023256,
+          "size": 40
+        },
         {
           "source": "libraries/sony/libcdvd/cdvd000.c",
           "section": ".data",
           "address": 2023296,
           "size": 4224
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2027520,
+          "size": 192
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2027712,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2027728,
+          "size": 48
         },
         {
           "source": "libraries/sony/libcdvd/cdvd000_scan.c",
@@ -75034,10 +77626,1030 @@
           "size": 2432
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2030208,
+          "size": 40
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2030248,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2030256,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2030280,
+          "size": 40
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2030320,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2030328,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2030336,
+          "size": 752
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031088,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031096,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031104,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031112,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031120,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031128,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031136,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031144,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031152,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031160,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031168,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031176,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031184,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031192,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031200,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031208,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031216,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031224,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031232,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031240,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031248,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031256,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031264,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031272,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031280,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031288,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031296,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031304,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031312,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031320,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031328,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031336,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031344,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031352,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031360,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031368,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031376,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031384,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031392,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031400,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031408,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031416,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031424,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031432,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031440,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031448,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031456,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031464,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031472,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031480,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031488,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031496,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031504,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031512,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031520,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031528,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031536,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031544,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031552,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031560,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031568,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031576,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031584,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031592,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031600,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031608,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031616,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031624,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031632,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031640,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031648,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031656,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031664,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031672,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031680,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031688,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031696,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031704,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031712,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031720,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031728,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031736,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031744,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031752,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031760,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031768,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031776,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031784,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031792,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031800,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031808,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031816,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031824,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031832,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031840,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031848,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031856,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031864,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031872,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031880,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031888,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031896,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031904,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031912,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031920,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031928,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031936,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031944,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031952,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031960,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031968,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031976,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031984,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2031992,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032000,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032008,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032016,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032024,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032032,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032040,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032048,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032056,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032064,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032072,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032080,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032088,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032096,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032104,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032112,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032120,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032128,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032136,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032144,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032152,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032160,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032168,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032176,
+          "size": 40
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032216,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032256,
+          "size": 48
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032304,
+          "size": 80
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032384,
+          "size": 48
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032432,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032440,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032456,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032464,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032472,
+          "size": 128
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032600,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032608,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032616,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032624,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032632,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2032640,
+          "size": 8
+        },
+        {
           "source": "libraries/sony/libkernl/func_001A6CE0.c",
           "section": ".data",
           "address": 2032648,
           "size": 816
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2033464,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2033472,
+          "size": 64
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2033536,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2033544,
+          "size": 64
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2033608,
+          "size": 208
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2033816,
+          "size": 288
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2034104,
+          "size": 128
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2034232,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2034264,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2034272,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2034288,
+          "size": 8
         },
         {
           "source": "libraries/sony/libkernl/libkernl_116508.c",
@@ -75046,10 +78658,52 @@
           "size": 1960
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2036256,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2036280,
+          "size": 8
+        },
+        {
           "source": "libraries/sony/libkernl/libkernl_116928.c",
           "section": ".data",
           "address": 2036288,
           "size": 1896
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2038184,
+          "size": 64
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2038248,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2038256,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2038272,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2038280,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/adxamp.c",
@@ -75058,10 +78712,52 @@
           "size": 776
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2039064,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2039072,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2039080,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2039088,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/adxau.c",
           "section": ".data",
           "address": 2039096,
           "size": 512
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2039616,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2039624,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2039632,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/adxb_scan.c",
@@ -75070,16 +78766,88 @@
           "size": 3648
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2043288,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2043296,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2043304,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2043312,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/adxerrs.c",
           "section": ".data",
           "address": 2043320,
           "size": 256
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2043576,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/adx_fini.c",
           "section": ".data",
           "address": 2043584,
           "size": 2424
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2046008,
+          "size": 152
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2046160,
+          "size": 8384
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2054544,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2054552,
+          "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2054576,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2054584,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2054592,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/adx_inis_0_ADXT_Init.c",
@@ -75092,6 +78860,216 @@
           "section": ".data",
           "address": 2057736,
           "size": 1088
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058832,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058840,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058848,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058856,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058864,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058872,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058880,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058888,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058896,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058904,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058912,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058920,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058928,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058936,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058944,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058952,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058960,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058968,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058976,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058984,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2058992,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059000,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059008,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059016,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059024,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059032,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059040,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059048,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059056,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059064,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059072,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059080,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059088,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059096,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2059104,
+          "size": 16
         },
         {
           "source": "libraries/cri/adx/adxps2_0_adxm_SetupSafeThrd.c",
@@ -75124,10 +79102,34 @@
           "size": 16384
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2089840,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2089848,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2089856,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/adxsjd_scan.c",
           "section": ".data",
           "address": 2089864,
           "size": 2496
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2092360,
+          "size": 8
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
@@ -75190,10 +79192,52 @@
           "size": 32
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2104656,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2104664,
+          "size": 8
+        },
+        {
           "source": "src/engine/starting_up/engine_table_data_f2.c",
           "section": ".data",
           "address": 2104672,
           "size": 48
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2104720,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2104728,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2104736,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2104744,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2104752,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/convjobs.c",
@@ -75208,9 +79252,27 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2105728,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2105736,
+          "size": 56
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
           "section": ".data",
           "address": 2105792,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2105800,
           "size": 8
         },
         {
@@ -75218,6 +79280,24 @@
           "section": ".data",
           "address": 2105808,
           "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2105824,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2105832,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2105840,
+          "size": 8
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
@@ -75238,10 +79318,40 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2107936,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2107944,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/system/dtx_2.c",
           "section": ".data",
           "address": 2107952,
           "size": 544
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2109040,
+          "size": 40
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2109080,
+          "size": 72
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2109152,
+          "size": 256
         },
         {
           "source": "libraries/cri/system/dtx.c",
@@ -75256,10 +79366,46 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2109928,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2109936,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2109944,
+          "size": 104
+        },
+        {
           "source": "libraries/cri/files/dvci_2.c",
           "section": ".data",
           "address": 2110048,
           "size": 3177
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2113232,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2113248,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2113256,
+          "size": 8
         },
         {
           "source": "libraries/cri/files/dvci.c",
@@ -75268,10 +79414,28 @@
           "size": 264
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2113528,
+          "size": 128
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
           "section": ".data",
           "address": 2113656,
           "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2113664,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2113672,
+          "size": 104
         },
         {
           "source": "libraries/cri/files/htci.c",
@@ -75286,6 +79450,24 @@
           "size": 304
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2115032,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2115040,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2115048,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/lsc.c",
           "section": ".data",
           "address": 2115056,
@@ -75296,6 +79478,12 @@
           "section": ".data",
           "address": 2115312,
           "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2115336,
+          "size": 8
         },
         {
           "source": "libraries/cri/adx/lsc_ini.c",
@@ -75316,6 +79504,60 @@
           "size": 4000
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2128440,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2128448,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2128456,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2128464,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2128472,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2128480,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2128488,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2128496,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2128504,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/adx/ps2rna.c",
           "section": ".data",
           "address": 2128512,
@@ -75332,6 +79574,30 @@
           "section": ".data",
           "address": 2139264,
           "size": 2264
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2141528,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2141536,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2141544,
+          "size": 48
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2141592,
+          "size": 8
         },
         {
           "source": "libraries/cri/stream_joint/sj_mem_0_SJMEM_Init.c",
@@ -75364,16 +79630,58 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2162816,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2162824,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/stream_joint/sjx_0_SJX_Create.c",
           "section": ".data",
           "address": 2162832,
           "size": 640
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2163472,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/stream_joint/sjx_0_SJX_Init.c",
           "section": ".data",
           "address": 2163480,
           "size": 2256
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2165744,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2165752,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2165784,
+          "size": 32
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2165816,
+          "size": 128
         },
         {
           "source": "libraries/sony/libmpeg/mpc.c",
@@ -75400,10 +79708,82 @@
           "size": 12296
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178568,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178576,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178584,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178592,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178600,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178608,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178616,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178624,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178632,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178640,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178648,
+          "size": 24
+        },
+        {
           "source": "src/engine/starting_up/engine_table_data_f2.c",
           "section": ".data",
           "address": 2178672,
           "size": 80
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2178752,
+          "size": 40
         },
         {
           "source": "libraries/cri/mpeg_video/mpv.c",
@@ -75448,10 +79828,58 @@
           "size": 28
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2180176,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/not_identified/obj_00173C60.gcc.c",
           "section": ".data",
           "address": 2180184,
           "size": 4328
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2184512,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2184520,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2184528,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2184536,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2184544,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2184552,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2184560,
+          "size": 16
         },
         {
           "source": "libraries/cri/sofdec/sfdlib.c",
@@ -75460,16 +79888,88 @@
           "size": 556
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185132,
+          "size": 4
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185136,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185144,
+          "size": 8
+        },
+        {
           "source": "src/engine/starting_up/engine_table_data_f2.c",
           "section": ".data",
           "address": 2185152,
           "size": 16
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185168,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185176,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185184,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185192,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/sofdec/sfxa.c",
           "section": ".data",
           "address": 2185200,
           "size": 168
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185368,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185376,
+          "size": 8
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2185384,
+          "size": 1184
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2186568,
+          "size": 560
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2187128,
+          "size": 8
         },
         {
           "source": "src/engine/starting_up/engine_table_data_f2.c",
@@ -75490,10 +79990,22 @@
           "size": 48
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2187232,
+          "size": 16
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
           "section": ".data",
           "address": 2187248,
           "size": 32
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2187280,
+          "size": 8
         },
         {
           "source": "libraries/sony/libmc2/libmc2_own_f2.c",
@@ -81659,6 +86171,12 @@
           "section": ".data",
           "address": 2271008,
           "size": 24
+        },
+        {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2271032,
+          "size": 8
         },
         {
           "source": "src/engine/starting_up/engine_param_tables_f2.c",
@@ -107207,6 +111725,12 @@
           "size": 33
         },
         {
+          "source": "libraries/sony/sdk_runtime_tables_f2.c",
+          "section": ".data",
+          "address": 2374408,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
           "section": ".data",
           "address": 2374416,
@@ -112589,6 +117113,150 @@
           "size": 12
         },
         {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513704,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513720,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513736,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513752,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513768,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513784,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513800,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513816,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513832,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513848,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513864,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513880,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513896,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513912,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513928,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513944,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513960,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513976,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3513992,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3514008,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3514024,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3514040,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3514056,
+          "size": 12
+        },
+        {
+          "source": "src/menus/character_select/submain_extra_tables_f2.c",
+          "section": ".data",
+          "address": 3514072,
+          "size": 12
+        },
+        {
           "source": "src/menus/character_select/submain_ptr_tables_f2.c",
           "section": ".data",
           "address": 3514096,
@@ -117216,6 +121884,12 @@
           "size": 16
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7429008,
+          "size": 16
+        },
+        {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
           "section": ".data",
           "address": 7429024,
@@ -117238,6 +121912,12 @@
           "section": ".data",
           "address": 7429168,
           "size": 32
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7429200,
+          "size": 16
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -117459,6 +122139,12 @@
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
           "section": ".data",
           "address": 7436336,
+          "size": 64
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7436400,
           "size": 64
         },
         {
@@ -117814,6 +122500,12 @@
           "section": ".data",
           "address": 7440128,
           "size": 24
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7440184,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -118890,6 +123582,12 @@
           "size": 80
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7453360,
+          "size": 320
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7453680,
@@ -119490,6 +124188,12 @@
           "size": 224
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7466096,
+          "size": 192
+        },
+        {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
           "section": ".data",
           "address": 7466288,
@@ -119530,6 +124234,24 @@
           "section": ".data",
           "address": 7468784,
           "size": 56
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7468872,
+          "size": 12
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7468888,
+          "size": 12
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7468920,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -123840,6 +128562,12 @@
           "size": 32
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7603008,
+          "size": 272
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7603280,
@@ -124362,6 +129090,12 @@
           "size": 96
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7659168,
+          "size": 96
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7659264,
@@ -124426,6 +129160,18 @@
           "section": ".data",
           "address": 7659776,
           "size": 592
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7660368,
+          "size": 80
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7660448,
+          "size": 240
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
@@ -125052,6 +129798,12 @@
           "size": 16
         },
         {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7667120,
+          "size": 16
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7667232,
@@ -125451,6 +130203,12 @@
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
           "section": ".data",
           "address": 7670512,
+          "size": 64
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7670576,
           "size": 64
         },
         {
@@ -129211,6 +133969,24 @@
           "section": ".rodata",
           "address": 7688088,
           "size": 9
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7688104,
+          "size": 12
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7688120,
+          "size": 12
+        },
+        {
+          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7688136,
+          "size": 12
         },
         {
           "name": "append_item_message_alpha_mode_state",
@@ -151668,6 +156444,12 @@
           "size": 72
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7609944,
+          "size": 200
+        },
+        {
           "source": "libraries/rsa/sslc/obj_001530E0.gcc_7.c",
           "section": ".data",
           "address": 7610144,
@@ -152520,6 +157302,12 @@
           "size": 48
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7615536,
+          "size": 24
+        },
+        {
           "source": "libraries/rsa/sslc/func_00BB84B0.c",
           "section": ".data",
           "address": 7615560,
@@ -152556,6 +157344,12 @@
           "size": 304
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7617496,
+          "size": 104
+        },
+        {
           "source": "libraries/rsa/rcom/obj_0015A2E0.gcc.c",
           "section": ".data",
           "address": 7617600,
@@ -152584,6 +157378,12 @@
           "section": ".data",
           "address": 7620496,
           "size": 208
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7620704,
+          "size": 32
         },
         {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
@@ -152928,6 +157728,12 @@
           "size": 48
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7623864,
+          "size": 8
+        },
+        {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7623872,
@@ -153054,6 +157860,12 @@
           "size": 32
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7628704,
+          "size": 8
+        },
+        {
           "source": "libraries/sony/dnas/dnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7628712,
@@ -153130,6 +157942,12 @@
           "size": 24
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7649504,
+          "size": 16
+        },
+        {
           "name": "func_006C94C8",
           "address": 7649520,
           "size": 608
@@ -153145,6 +157963,12 @@
           "section": ".data",
           "address": 7650832,
           "size": 112
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7650944,
+          "size": 32
         },
         {
           "name": "func_006CB738",
@@ -153221,6 +158045,12 @@
           "section": ".data",
           "address": 7651864,
           "size": 8
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7651872,
+          "size": 32
         },
         {
           "name": "func_006D0538",
@@ -154565,6 +159395,12 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7656232,
+          "size": 8
+        },
+        {
           "name": "func_006D89C0",
           "address": 7656240,
           "size": 44
@@ -154583,6 +159419,12 @@
           "name": "func_006D92F0",
           "address": 7656384,
           "size": 32
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7656416,
+          "size": 368
         },
         {
           "name": "func_006DDE00",
@@ -154746,6 +159588,12 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7657200,
+          "size": 24
+        },
+        {
           "name": "func_006DFD38",
           "address": 7657224,
           "size": 33
@@ -154764,6 +159612,12 @@
           "name": "func_006E5348",
           "address": 7657440,
           "size": 256
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7657752,
+          "size": 96
         },
         {
           "name": "func_006E6770",
@@ -154806,6 +159660,12 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7658336,
+          "size": 16
+        },
+        {
           "name": "func_006EB6D8",
           "address": 7658352,
           "size": 404
@@ -154833,6 +159693,12 @@
           "size": 64
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7659688,
+          "size": 72
+        },
+        {
           "name": "func_006ED4F8",
           "address": 7659760,
           "size": 96
@@ -154846,6 +159712,12 @@
           "name": "func_006EDB40",
           "address": 7660000,
           "size": 105
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7660112,
+          "size": 192
         },
         {
           "name": "func_006F42E0",
@@ -155050,14 +159922,32 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7665000,
+          "size": 56
+        },
+        {
           "name": "func_006F68F8",
           "address": 7665056,
           "size": 58
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7665120,
+          "size": 144
+        },
+        {
           "name": "func_006F7580",
           "address": 7665264,
           "size": 64
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7665352,
+          "size": 56
         },
         {
           "name": "func_006F9838",
@@ -155083,6 +159973,12 @@
           "name": "func_006FA5D0",
           "address": 7665536,
           "size": 404
+        },
+        {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7665944,
+          "size": 152
         },
         {
           "name": "func_006FB050",
@@ -155216,6 +160112,12 @@
           "size": 8
         },
         {
+          "source": "libraries/sony/dnas/dnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7666848,
+          "size": 16
+        },
+        {
           "name": "ConvertAlgaeError",
           "address": 7666864,
           "size": 84
@@ -155263,6 +160165,12 @@
           "section": ".data",
           "address": 7356152,
           "size": 256
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7356408,
+          "size": 8
         },
         {
           "source": "libraries/sony/libhttp/http_vectors.c",
@@ -155337,10 +160245,34 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7356928,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7356936,
+          "size": 8
+        },
+        {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
           "section": ".data",
           "address": 7356944,
           "size": 16
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7356960,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7356968,
+          "size": 8
         },
         {
           "source": "libraries/rsa/sslc/func_00B9CF68.c",
@@ -155361,10 +160293,28 @@
           "size": 32
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7357296,
+          "size": 8
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7357304,
           "size": 40
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7357344,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7357352,
+          "size": 8
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -156471,6 +161421,24 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7370232,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7370240,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7370248,
+          "size": 8
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7370256,
@@ -156501,6 +161469,12 @@
           "size": 24
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7370424,
+          "size": 8
+        },
+        {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
           "section": ".data",
           "address": 7370432,
@@ -156516,6 +161490,18 @@
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7370520,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7370528,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7370536,
           "size": 8
         },
         {
@@ -156543,6 +161529,12 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7371184,
+          "size": 96
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7371280,
@@ -156553,6 +161545,12 @@
           "section": ".data",
           "address": 7371296,
           "size": 320
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7371616,
+          "size": 96
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
@@ -156583,6 +161581,12 @@
           "section": ".data",
           "address": 7373232,
           "size": 88
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7373320,
+          "size": 96
         },
         {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
@@ -156621,6 +161625,12 @@
           "size": 1524
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7375176,
+          "size": 8
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7375184,
@@ -156639,16 +161649,40 @@
           "size": 88
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7375392,
+          "size": 96
+        },
+        {
           "source": "libraries/rsa/sslc/sslc_lib_tables_f2.c",
           "section": ".data",
           "address": 7375488,
           "size": 48
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7375536,
+          "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7375544,
+          "size": 8
+        },
+        {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
           "section": ".data",
           "address": 7375552,
           "size": 32
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7375584,
+          "size": 16
         },
         {
           "source": "src/online/secure_web/cp_http.c",
@@ -156727,6 +161761,12 @@
           "section": ".data",
           "address": 7377032,
           "size": 16
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7377048,
+          "size": 8
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
@@ -157397,6 +162437,12 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7381712,
+          "size": 8
+        },
+        {
           "name": "i2t_ASN1_OBJECT",
           "address": 7381720,
           "size": 13
@@ -157500,6 +162546,12 @@
           "section": ".data",
           "address": 7382264,
           "size": 8
+        },
+        {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7382272,
+          "size": 16
         },
         {
           "source": "src/online/secure_web/nethttp_table_data_f2.c",
@@ -158582,6 +163634,12 @@
           "size": 16
         },
         {
+          "source": "libraries/rsa/sslc/sslc_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7390608,
+          "size": 8
+        },
+        {
           "name": "R_lock_get_name",
           "address": 7390616,
           "size": 33
@@ -159231,6 +164289,12 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7179632,
+          "size": 16
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7179648,
@@ -159411,6 +164475,12 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7180216,
+          "size": 32
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7180248,
@@ -159420,6 +164490,12 @@
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7180264,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7180280,
           "size": 16
         },
         {
@@ -159438,6 +164514,12 @@
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7180328,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7180344,
           "size": 16
         },
         {
@@ -159567,6 +164649,18 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7180712,
+          "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7180728,
+          "size": 8
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7180736,
@@ -159591,10 +164685,22 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7180832,
+          "size": 32
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7180864,
           "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7180880,
+          "size": 32
         },
         {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
@@ -159603,10 +164709,22 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7180928,
+          "size": 32
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7180960,
           "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7180976,
+          "size": 32
         },
         {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
@@ -159639,16 +164757,34 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7181120,
+          "size": 32
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7181152,
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7181168,
+          "size": 32
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7181200,
           "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7181216,
+          "size": 32
         },
         {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
@@ -159669,6 +164805,12 @@
           "size": 16
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7181304,
+          "size": 8
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7181312,
@@ -159687,10 +164829,22 @@
           "size": 128
         },
         {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7185632,
+          "size": 16
+        },
+        {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
           "section": ".data",
           "address": 7185648,
           "size": 16
+        },
+        {
+          "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_extra_tables_f2.c",
+          "section": ".data",
+          "address": 7185664,
+          "size": 8
         },
         {
           "source": "libraries/sony/dnas/copy_in_insdnas/insdnas_rsa_tables_f2.c",
