@@ -8,6 +8,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [hud_param_tables_f1.c](hud_param_tables_f1.c)
+
+**File 1 only.**
+
+### [hud_param_tables_f2.c](hud_param_tables_f2.c)
+
+**File 2 only.**
+
+### [item_name_tables_f1.c](item_name_tables_f1.c)
+
+**File 1 only.**
+
+### [item_name_tables_f2.c](item_name_tables_f2.c)
+
+**File 2 only.**
+
 ### [menus_f2.c](menus_f2.c)
 
 **File 2 only.**
@@ -16,6 +32,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `func_006E6A20` | Builds the three entries of a menu table: a mark that shows the selected one and a glyph for each |
 | `func_00711910` | Builds the four entries of the code menu's table: a mark that shows the selected one and a glyph for each digit |
+
+### [npc_item_tables_f1.c](npc_item_tables_f1.c)
+
+**File 1 only.**
+
+### [npc_item_tables_f2.c](npc_item_tables_f2.c)
+
+**File 2 only.**
 
 ### [screens.c](screens.c)
 

@@ -14,6 +14,7 @@
 #include "options.h"
 #include "gamedecl.h"
 #include "actor_step.h"
+#include "actor_motion_step.h"
 #include "vu0.h"
 #include "task.h"
 #include "camera.h"
@@ -1671,6 +1672,36 @@ void Eff_StepSpinShrinkFade(Obj250L *p) {
     }
 }
 
+/* Interpolates chest breath bone y-offsets 24 and 26 toward, at, or back from the first keyframe over breathTimer. */
+void Char_LerpBreathNodes(Character *o, s32 step, u8 phase) {
+    BreathKey *k;
+    BreathJointMat **joints;
+    u32 dur;
+
+    if (o->form == 0 && D_0048BF88[0] != 0) {
+        if ((u8)o->motionGroup != 0) {
+            k = D_006D75D0;
+        } else {
+            k = D_006D75A0;
+        }
+        joints = ((BreathModelView *)o->model)->joints;
+        switch (phase) {
+        case 0:
+            dur = o->breathTimer;
+            joints[24]->y = k[0].val + ((k[1].val - k[0].val) / (f32)dur) * ((f32)dur - (f32)step);
+            break;
+        case 1:
+            joints[24]->y = k[1].val;
+            break;
+        case 2:
+            dur = o->breathTimer;
+            joints[24]->y = k[1].val + ((k[0].val - k[1].val) / (f32)dur) * ((f32)dur - (f32)step);
+            break;
+        }
+        joints[26]->y = joints[24]->y;
+    }
+}
+
 #ifndef VERSION_F2
 /* Spawns effect resId at room item slot's table offset rotated into world space. */
 void Eff_SpawnAtItemSlotOffset(ItemObj *item, s32 slot, s32 resId) {
@@ -1694,6 +1725,45 @@ void Eff_SpawnAtItemSlotOffset(ItemObj *item, s32 slot, s32 resId) {
         e->mtx = &e->unk50;
         e->flags = 0x8193;
         e->unk1F4 = D_00363950;
+    }
+}
+
+/* Sets one of four fixed stand positions, headings, and walk radii from job args[0] (0x30..0x34) once. */
+void Job_InitFourTargetPoses(Job *j, Character *o) {
+    if ((s8)j->unk5 == 0) {
+        j->unk5 = 1;
+        if (j->args[0] == 0x30) {
+            o->standPos[0] = 10100;
+            o->standPos[1] = 1100;
+            o->standPos[2] = 10720;
+            o->standHeading = 0x8000;
+            o->walkOn = 200.0f;
+            publish_actor_pending_interaction_code_candidate((DrawObjFull *)o, 0x18);
+        }
+        if (j->args[0] == 0x31) {
+            o->standPos[0] = 10100;
+            o->standPos[1] = 1100;
+            o->standPos[2] = 10500;
+            o->standHeading = 0;
+            o->walkOn = 200.0f;
+            publish_actor_pending_interaction_code_candidate((DrawObjFull *)o, 0x18);
+        }
+        if (j->args[0] == 0x33) {
+            o->standPos[0] = 9416;
+            o->standPos[1] = 300.0f;
+            o->standPos[2] = 9469;
+            o->standHeading = 0xB798;
+            o->walkOn = 210.0f;
+            publish_actor_pending_interaction_code_candidate((DrawObjFull *)o, 0x18);
+        }
+        if (j->args[0] == 0x34) {
+            o->standPos[0] = 9228;
+            o->standPos[1] = 300.0f;
+            o->standPos[2] = 9432;
+            o->standHeading = 0x391C;
+            o->walkOn = 200.0f;
+            publish_actor_pending_interaction_code_candidate((DrawObjFull *)o, 0x18);
+        }
     }
 }
 #endif

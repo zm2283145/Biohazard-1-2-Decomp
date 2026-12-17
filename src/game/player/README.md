@@ -11,7 +11,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [commands/](commands) | Starting, refusing and cancelling a character's actions | 78 |
-| [hurt/](hurt) | Falling, getting up, being shoved and dying | 24 |
+| [hurt/](hurt) | Falling, getting up, being shoved and dying | 25 |
 | [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 84 |
 | [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 77 |
 | [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 99 |
@@ -92,6 +92,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepTurnRound` | Action 1, step 0x15 (?): turning round on the spot (motion 0x200A, then 0x200B), then standing |
 | `Char_StepRun` |  |
 | `Char_StepWalkLayer` | Steps an extra motion layer along with the main one (twice as fast with D_30659C set) |
+| `OffsetValF32` | Preserves float expression evaluation order before accumulating into pos |
+| `OffsetValS16` | Preserves short expression evaluation order before accumulating into rot |
+| `Char_StepScriptedOffset` | Steps a scripted motion's pending 0x23 request, chest bone interpolation, and local displacement vector |
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
 
 Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`, `Coll_SphereCapsule`, `Char_UpdateHangingBones`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepPickUp`, `Char_StepDoor`, `Char_StepToDoorSpot`, `Char_SlideToDoorSpot`.
@@ -282,6 +285,8 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `lookup_actor_current_descriptor_motion_variant_entry_candidate` | lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate with o's motion set (0x518) |
 | `evaluate_curve_matrix` | Sets the owner's matrix from six curves at a time (translation x y z, then rotation x y z); returns 1 once a curve has run out of keys |
 | `update_ramp_follow_effect` | Update of a follow effect: for its first 600 frames a scalar rises from 0 to 75/256, then it eases to 128/256 over 200 frames and stays at 0.5; two other ... |
+| `Eff_StepFollowCurveSix` | Ramps a follow effect's opacity and y-scale over 300 frames while stepping two looped key curves |
+| `Eff_StepFollowCurveSeven` | Ramps a follow effect's opacity and y-scale up to 1.5 over 400 frames while stepping two looped key curves |
 | `advance_uv_grid` | Steps a texture sheet by one frame: after an initial delay it moves one cell every interval frames, a column along u and a row along v, and starts again from ... |
 | `func_005C1060` | Whether player p may open the map now (in one of its plain standing or moving actions): 0 no, 1 yes, 2 yes but hurt (status 0x480) |
 | `dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate` | Plays the sounds of the 61c3e0 actor's primary motions as their listed frames pass |
@@ -462,6 +467,7 @@ Drafts that do not match the game yet: `serialize_actor_state_message_candidate`
 | `set_inactive_auxiliary_descriptor_room_position_and_heading` | Where an unplaced NPC of a model will be: its scenario, position and heading |
 | `Npc_UnplaceModel` | The NPC of a model is no longer placed |
 | `func_00651300` | The NPC with model id (0xBB4), or NULL |
+| `Npc_DispatchCommandStep` | @bug: case 0 lacks a break and falls into case 1, and case 2's hurt/dead branch falls into case 3 |
 
 ### [player_9_f2.c](player_9_f2.c)
 
@@ -1257,6 +1263,14 @@ Drafts that do not match the game yet: `func_00661020`.
 | `func_00703840` | Clears the actor's transition bytes and counts one more transition |
 | `func_00703860` | Raises flag 0x4000, resets the step and shows the actor when flag 0x8000000 is clear, and runs the two follow-up steps when bit 0x400 of the global flags is set |
 | `func_007038F0` | Sets the actor up for the pose 0x65B in state 8 and runs the two follow-up steps |
+
+### [player_param_tables_f1.c](player_param_tables_f1.c)
+
+**File 1 only.**
+
+### [player_param_tables_f2.c](player_param_tables_f2.c)
+
+**File 2 only.**
 
 ### [turn_timer.c](turn_timer.c)
 

@@ -10,6 +10,7 @@
 #include "vu0.h"
 #include "gamedecl.h"
 #include "actor_step.h"
+#include "actor_motion_step.h"
 #include "doormot.h"
 #include "options.h"
 #include "game.h"
@@ -120,11 +121,6 @@ typedef struct {
     DrawObjFull *o;     /* 0x4 */
 } CharRequest;
 
-/* The breathing curve: (value, time) keys, ended by a time of -1. */
-typedef struct {
-    f32 val;
-    f32 t;
-} BreathKey;
 
 /* The model's animation and two of its bones (0x60, 0x68). */
 typedef struct {
@@ -182,8 +178,6 @@ typedef struct {
 extern s8 D_0048BF88[];
 extern u8 D_00470090[0x6D40];
 extern CharRequest D_00386650[32];
-extern BreathKey D_006D75A0[];  /* the own models' */
-extern BreathKey D_006D75D0[];  /* the shared models' */
 extern NpcModelScale D_006E2490[];  /* per NPC model (from 1) */
 extern f32 D_00239E8C;
 extern f32 D_00239E90;
@@ -1728,3 +1722,43 @@ s32 actor_category_zero_transition_predicate(DrawObjFull *o) {
     return 0;
 }
 
+
+/* Steps a keyframed RGB color fade into D_00470924 across 4-short entries in D_0023A908[bank]. */
+void Task_StepColorFade(void *task) {
+    ColorFadeTask *t = (ColorFadeTask *)task;
+    s16 *k;
+
+    switch (t->step) {
+    case 0:
+        t->step++;
+        t->keyIdx = 0;
+        t->frame = 0;
+        t->keys = D_0023A908[t->bank];
+        if (t->keys == NULL) {
+            t->step = 2;
+        } else {
+            D_00470924[0] = (t->keys[1] << 16) | 0xFF000000 | (t->keys[2] << 8) | t->keys[3];
+        }
+        break;
+    case 1:
+        t->frame++;
+        k = &t->keys[t->keyIdx];
+        if (t->frame >= k[4]) {
+            if (k[8] < 0) {
+                t->step++;
+            } else {
+                t->keyIdx += 4;
+                t->frame = 0;
+            }
+            D_00470924[0] = (k[5] << 16) | 0xFF000000 | (k[6] << 8) | k[7];
+        } else {
+            D_00470924[0] = (((s16)(k[1] + ((k[5] - k[1]) * t->frame) / k[4])) << 16) | 0xFF000000 |
+                            (((s16)(k[2] + ((k[6] - k[2]) * t->frame) / k[4])) << 8) |
+                            ((s16)(k[3] + ((k[7] - k[3]) * t->frame) / k[4]));
+        }
+        break;
+    case 2:
+        func_005436F0(t);
+        break;
+    }
+}

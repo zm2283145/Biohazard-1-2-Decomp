@@ -16,6 +16,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [room_switch_tables_f1.c](room_switch_tables_f1.c)
+
+**File 1 only.**
+
+### [room_switch_tables_f2.c](room_switch_tables_f2.c)
+
+**File 2 only.**
+
 ### [rooms.c](rooms.c)
 
 | Function | What it does |
@@ -217,5 +225,13 @@ Drafts that do not match the game yet: `tick_actor_variant_yaw_curve_matrix_task
 **File 2 only.**
 
 Drafts that do not match the game yet: `evaluate_scene_slot_first_curve_segment_into_matrix_without_advancement_candidate`.
+
+### [variant_yaw_tables_f1.c](variant_yaw_tables_f1.c)
+
+**File 1 only.**
+
+### [variant_yaw_tables_f2.c](variant_yaw_tables_f2.c)
+
+**File 2 only.**
 
 Made by `tools/signs.py`.

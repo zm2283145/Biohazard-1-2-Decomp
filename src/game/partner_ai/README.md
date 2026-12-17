@@ -270,6 +270,14 @@ Drafts that do not match the game yet: `classify_single_node_reverse_edge_action
 
 Drafts that do not match the game yet: `pick_partner_item_for_request`.
 
+### [partner_zone_tables_f1.c](partner_zone_tables_f1.c)
+
+**File 1 only.**
+
+### [partner_zone_tables_f2.c](partner_zone_tables_f2.c)
+
+**File 2 only.**
+
 ### [picking_up_items.c](picking_up_items.c)
 
 | Function | What it does |

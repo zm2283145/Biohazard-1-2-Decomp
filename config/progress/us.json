@@ -1,5 +1,5 @@
 {
-  "inputs": "92f671f02b4a7e0cade303c8cf04fecb9114fc614375368f4350d53f559dda84",
+  "inputs": "d756708284a02bd8687181ecf2cfad9e353e1dc66b38837fc684e7642b1878a2",
   "tools": {
     "us_gameplay.py": "ca8380a4a2e3d5771f9689e078eecf743bce71f303f694c894d7b549e0a07157",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "653f9eefc709c60e2269bc0906cf9af133a05ebfaeb63af2217005b4e2e5cf0d",
-    "objects": "132eff55d1b0a1ffb0dc51441d169644dec890b05606848386cbdd7186369711",
-    "report": "514198dfc4836a93934b90c9768fde620edfc807d75fb1763585765cd5fecbfd",
+    "audit": "3b717c52a2410347000eb7b2c748d4c696c2874a2ad387bb22bbde9500709644",
+    "objects": "77325c904ed84b3af5ebe8c41baeddedad8132680eec52591d56d9d35d453515",
+    "report": "9ad068954bbd6a9fe94d3828ad85349964f98e5a16cfb7039d4b63e3680cdbf3",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -21,6 +21,11 @@
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
         "address": 7593232,
+        "size": 32
+      },
+      {
+        "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
+        "address": 7593328,
         "size": 32
       },
       {
@@ -454,9 +459,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "16a39e3d5b25331c1f6a48247cf470ab7e43223501c9eeaedaf30bb7cf2e3fef",
-    "objects": "def08f8efd82933fc4a907afe626e3fabe364af52cebded00a623d0e27fcc4e2",
-    "report": "f364295f00cc3297f5e7eab0e2981f6ce20cce1634cf0e8e89692a051a4cef77",
+    "audit": "9289cf183bdb55392da70a6250504a964349112e900369222d4c5a4dd3329187",
+    "objects": "9679e968050d4d7b194f8d69e5bdf9959f3c05c09583c4062b2463ffe334fdf4",
+    "report": "65abe096298e1e49db7742da47c4cd79da3b23fd493809547d00c07796894ecb",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -466,6 +471,11 @@
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
         "address": 7594000,
+        "size": 32
+      },
+      {
+        "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
+        "address": 7594096,
         "size": 32
       },
       {
@@ -899,9 +909,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "0fcc3bc0ca131482d4b293cf1cc1603b5befc87b42af6afcbce29e8a713a49a3",
-    "objects": "bf8cce6c15c3356f7af1b9efc54360630d6aaaf7112350b9fb7ab08afd10f0f5",
-    "report": "af6b25e649655c4e532bdcc9829a547b9cb9e8ad757905f1e7a5643e81ba017f",
+    "audit": "2361021f3717dcbff221f07c89cde34b7b3b45a3837f78bba38a97284ef0f59a",
+    "objects": "8257abd4902a9a7947add2b14a7c089fd1468bd81dca755314b0b246227e2cb7",
+    "report": "5f08e571dd3b61f782f5cb67e43ef3c3b973d7e71412e06697ede1550d0418b9",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -911,6 +921,11 @@
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
         "address": 7996144,
+        "size": 32
+      },
+      {
+        "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
+        "address": 7996320,
         "size": 32
       },
       {

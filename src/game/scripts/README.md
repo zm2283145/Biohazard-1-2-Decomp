@@ -401,6 +401,8 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | Function | What it does |
 |---|---|
 | `func_006D36F0` | func_006C4300 for another kind: func_006D3800, the banks from D_007092A0[set], then func_006D3880 and activate_actor_animation_track_banks |
+| `Scr_PickRangeAction` | Picks a near or far (>120) action triple from D_007093F0 and sets a random wait from D_0023B3D0 |
+| `Scr_RemapAbsentChars` | Records absent playable character indices in D_0048BE70.unkD8 and remaps placeholder NPC and spawn models |
 
 ### [scripts_11_f1.c](scripts_11_f1.c)
 

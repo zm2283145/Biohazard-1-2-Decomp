@@ -496,6 +496,14 @@ Drafts that do not match the game yet: `draw_id_and_handle_windows`.
 | `func_0054D2D0` | A player left: drops them from the four member slots, moves the others up and clears the last |
 | `func_0054E9D0` | A member leaving the room (screen 0xC): removes it from the room's member list and from the 0x820-byte records at 0xC3048 of the data D_003065F4 points to, ... |
 
+### [lobby_modal_tables_f1.c](lobby_modal_tables_f1.c)
+
+**File 1 only.**
+
+### [lobby_modal_tables_f2.c](lobby_modal_tables_f2.c)
+
+**File 2 only.**
+
 ### [lobby_net.c](lobby_net.c)
 
 | Function | What it does |

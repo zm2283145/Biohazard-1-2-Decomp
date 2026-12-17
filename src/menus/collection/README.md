@@ -167,6 +167,10 @@ Drafts that do not match the game yet: `MarkerTravel`, `step_brightness_screen`,
 
 Drafts that do not match the game yet: `func_00544EB0`.
 
+### [costume_caption_tables_f1.c](costume_caption_tables_f1.c)
+
+**File 1 only.**
+
 ### [flags_f2.c](flags_f2.c)
 
 **File 2 only.**
@@ -181,6 +185,10 @@ Drafts that do not match the game yet: `func_00544EB0`.
 | `func_00551740` | Returns a halfword from a flag record, picked by row, block, entry and index |
 | `func_00551780` | Returns a value from a flag record, picked by row, block and index |
 | `func_005517C0` | Returns bit n of a flag array |
+
+### [gallery_caption_tables_f1.c](gallery_caption_tables_f1.c)
+
+**File 1 only.**
 
 ### [lists_f2.c](lists_f2.c)
 
@@ -294,5 +302,13 @@ Drafts that do not match the game yet: `func_00554870`, `Travel`, `func_0055D0C0
 | `func_0054DCE0` |  |
 
 Drafts that do not match the game yet: `func_0054BC60`, `func_0054C2F0`.
+
+### [record_tables_f1.c](record_tables_f1.c)
+
+**File 1 only.**
+
+### [record_tables_f2.c](record_tables_f2.c)
+
+**File 2 only.**
 
 Made by `tools/signs.py`.

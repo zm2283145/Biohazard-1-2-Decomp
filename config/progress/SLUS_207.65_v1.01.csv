@@ -176,7 +176,7 @@ address,size,name,source
 0x580230,328,update_camera_adjusted_effect,src/game/not_sorted_yet/not_sorted_yet.c
 0x580380,1680,,
 0x580a10,1120,,
-0x580e70,416,,
+0x580e70,416,Zone_PlaceActorAtLift,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x581010,136,func_00550E90,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x5810a0,432,,
 0x581250,928,,
@@ -367,7 +367,7 @@ address,size,name,source
 0x58d8c0,224,,
 0x58d9a0,124,spawn_seven_parentless_follow_work_variants_in_scenario1_room14,src/game/player/player_17.c
 0x58da20,132,construct_secondary_follow_work_with_parent_variant_and_shared_render_callback,src/game/player/player_17.c
-0x58dab0,160,,
+0x58dab0,148,dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers,src/game/player/player_10.c
 0x58db50,424,Eff_StepParentDelayedUvGrid,src/game/player/player_10.c
 0x58dd00,116,initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch,src/game/player/player_7.c
 0x58dd80,368,,
@@ -553,7 +553,7 @@ address,size,name,source
 0x5a2390,112,activate_first_linked_entity_kind6a_then_recycle_task_candidate,src/game/not_sorted_yet/not_sorted_yet_16.c
 0x5a2400,156,dispatch_actor_pose_request_task,src/game/not_sorted_yet/not_sorted_yet_4.c
 0x5a24a0,36,initialize_actor_pose_request_task_and_action5_candidate,src/game/not_sorted_yet/not_sorted_yet_4.c
-0x5a24d0,416,,
+0x5a24d0,416,Job_InitFourTargetPoses,src/game/not_sorted_yet/not_sorted_yet.c
 0x5a2670,92,finish_pose_request_clear_two_session_flags_and_recycle_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5a26d0,164,route_matching_kind_c_event_record_to_pose_request_cleanup_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x5a2780,152,resume_pose_request_or_clear_two_session_flags_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
@@ -831,7 +831,7 @@ address,size,name,source
 0x5b5db0,56,remove_type3200_and_route_operation_four_candidate,src/game/items/inventory/inventory.c
 0x5b5df0,92,release_and_destroy_resource,src/game/items/inventory/inventory.c
 0x5b5e50,136,find_unowned_flagged_resource_id_by_group_and_content_candidate,src/game/items/inventory/inventory.c
-0x5b5ee0,624,,
+0x5b5ee0,612,Item_AppendOwnedToBank,src/game/items/inventory/carried_items_and_combining.c
 0x5b6150,384,remove_resource_id_and_regroup_auxiliary_list_candidate,src/game/items/inventory/carried_items_and_combining.c
 0x5b62d0,336,regroup_active_auxiliary_resource_list_and_return_count_candidate,src/game/items/inventory/carried_items_and_combining.c
 0x5b6420,436,tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate,src/game/items/inventory/inventory_3.c
@@ -879,7 +879,7 @@ address,size,name,source
 0x5ba0c0,172,set_callback_cancel_phase,src/game/not_sorted_yet/not_sorted_yet_11.c
 0x5ba170,112,test_selected_player_BA0_mask20000,src/game/not_sorted_yet/not_sorted_yet_11.c
 0x5ba1e0,88,test_selected_control_lock_byte_or_player_BA0_mask80000_candidate,src/game/not_sorted_yet/not_sorted_yet_11.c
-0x5ba240,512,,
+0x5ba240,508,Job_StepPromptWait,src/game/not_sorted_yet/not_sorted_yet_11.c
 0x5ba440,192,admit_flag68_timer_callback,src/game/not_sorted_yet/not_sorted_yet_11.c
 0x5ba500,928,,
 0x5ba8a0,212,emit_timer_sprite,src/game/not_sorted_yet/not_sorted_yet_11.c
@@ -1009,7 +1009,7 @@ address,size,name,source
 0x5c9f20,576,,
 0x5ca160,624,,
 0x5ca3d0,1408,,
-0x5ca950,464,,
+0x5ca950,464,Char_StepTerminalMotion,src/game/player/hurt/hurt_5.c
 0x5cab20,228,enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate,src/game/player/hurt/hurt_5.c
 0x5cac10,772,Char_StepDeathFall,src/game/player/hurt/hurt.c
 0x5caf20,260,enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate,src/game/player/hurt/hurt_2.c
@@ -1160,7 +1160,7 @@ address,size,name,source
 0x5d6820,192,,
 0x5d68e0,336,,
 0x5d6a30,664,Char_Breathe,src/game/not_sorted_yet/not_sorted_yet_5.c
-0x5d6cd0,464,,
+0x5d6cd0,456,Char_LerpBreathNodes,src/game/not_sorted_yet/not_sorted_yet.c
 0x5d6ea0,228,set_head_node_height_by_mode,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5d6f90,288,,
 0x5d70b0,368,,
@@ -2738,7 +2738,7 @@ address,size,name,source
 0x67b2a0,1376,,
 0x67b800,640,,
 0x67ba80,432,,
-0x67bc30,464,,
+0x67bc30,464,Char_StepScriptedOffset,src/game/player/player.c
 0x67be00,44,service_scripted_motion_callback_only_for_secondary23,src/game/player/player_2.c
 0x67be30,244,actor_action_six_secondary_initialize_and_tick,src/game/player/player_3.c
 0x67bf30,40,select_scripted_animation_tick_factor_one_or_half_from_b40,src/game/player/player_2.c
@@ -2999,11 +2999,11 @@ address,size,name,source
 0x68fac0,84,script_op_object_flags_40000008,src/game/scripts/scripts.c
 0x68fb20,96,script_op_object_flags_select_high_bit,src/game/scripts/scripts.c
 0x68fb80,32,,
-0x68fba0,448,,
+0x68fba0,444,Scr_RemapAbsentChars,src/game/scripts/scripts_10.c
 0x68fd60,116,script_op_insert_object_halfword_pair,src/game/scripts/scripts.c
 0x68fde0,100,script_op_remove_object_pairs_all_rows,src/game/scripts/scripts_2.c
 0x68fe50,84,script_op_remove_object_pairs_row,src/game/scripts/scripts_2.c
-0x68feb0,80,,
+0x68feb0,68,script_op_create_callback_task_5d8850,src/game/scripts/scripts_2.c
 0x68ff00,32,,
 0x68ff20,112,,
 0x68ff90,168,script_op_create_resource_callback_task_6b7000,src/game/scripts/scripts_12_f1.c
@@ -4364,7 +4364,7 @@ address,size,name,source
 0x6f86c0,1228,MotionEvents_006C5480,src/game/player/player_3.c
 0x6f8b90,736,,
 0x6f8e70,912,,
-0x6f9200,448,,
+0x6f9200,448,Zone_PlaceActorAtSide,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x6f93c0,208,,
 0x6f9490,784,,
 0x6f97a0,672,,
@@ -4502,7 +4502,7 @@ address,size,name,source
 0x707530,208,,
 0x707600,40,func_006D4040,src/game/scripts/scripts_7.c
 0x707630,736,,
-0x707910,80,,
+0x707910,80,func_006D4330,src/game/scripts/scripts_2.c
 0x707960,160,,
 0x707a00,112,func_006D4410,src/game/scripts/scripts_2.c
 0x707a70,480,,

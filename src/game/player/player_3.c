@@ -14,6 +14,7 @@
 #include "options.h"
 #include "gamedecl.h"
 #include "actor_step.h"
+#include "actor_motion_step.h"
 #include "vu0.h"
 #include "task.h"
 #include "camera.h"
@@ -206,7 +207,6 @@ void func_00346DE0(DrawObjFull *o, DrawObjFull *p, s16 *ang);
 s32 apply_owned_resource_effect_by_exact_template_mask_candidate(s32 slot, DrawObjFull *p);
 void remove_actor_inventory_reference_and_detach_selected_instances_candidate(DrawObjFull *o, s32 slot);
 void Char_TidyItems(DrawObjFull *o);
-void consume_scripted_motion_request_sequence_node_offsets_and_apply_counted_local_displacement(DrawObjFull *o);
 void service_scripted_motion_callback_only_for_secondary23(DrawObjFull *o);
 
 extern s32 D_0023BF1C;
@@ -946,6 +946,114 @@ void update_ramp_follow_effect(Obj250L *p, FollowClocks *clocks) {
     }
 }
 
+/* Ramps a follow effect's opacity and y-scale over 300 frames while stepping two looped key curves. */
+void Eff_StepFollowCurveSix(Obj250L *p, void *clocksIn) {
+    FollowFxScalars *fx = (FollowFxScalars *)p;
+    FollowClocks *clocks = (FollowClocks *)clocksIn;
+    s16 age;
+    s16 life;
+
+    switch (p->unk8[0]) {
+    case 0:
+        initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(p, clocks);
+        p->flags |= 0x240;
+        p->unkE = 300;
+    case 1:
+        life = p->unkE;
+        age = p->unkC;
+        if (age <= life - 1) {
+            fx->unk214 = (32.0f + 32.0f * ((f32)age / (f32)(life - 1))) / 256.0f;
+        } else if (age <= life * 2) {
+            fx->unk214 = (64.0f + 191.0f * ((f32)(age - life) / (f32)life)) / 256.0f;
+        } else {
+            fx->unk214 = 1.0f;
+        }
+        life = p->unkE;
+        age = p->unkC;
+        if (age <= life / 3) {
+            ((FollowFxScaleY *)p)->scaleY = D_00239D80 + D_00239CF0 * ((f32)age / ((f32)life / 3.0f));
+        } else {
+            ((FollowFxScaleY *)p)->scaleY = 1.0f;
+        }
+        if (p->unkC < 1201) {
+            p->unkC++;
+        }
+        fx->unk21C = Key_Interpolate(D_006D5A50, clocks->frameA, 4) / 100.0f;
+        clocks->frameA++;
+        if (clocks->frameA >= 55) {
+            clocks->frameA = 0;
+        }
+        fx->unk230 = D_00239D44 * (Key_Interpolate(D_006D5A60, clocks->frameB, 5) / 100.0f);
+        clocks->frameB++;
+        if (clocks->frameB >= 181) {
+            clocks->frameB = 0;
+        }
+        break;
+    case 2:
+        p->unk8[0]++;
+        p->unk1 = 0;
+        break;
+    case 3:
+    default:
+        func_00620530(p);
+        break;
+    }
+}
+
+/* Ramps a follow effect's opacity and y-scale up to 1.5 over 400 frames while stepping two looped key curves. */
+void Eff_StepFollowCurveSeven(Obj250L *p, void *clocksIn) {
+    FollowFxScalars *fx = (FollowFxScalars *)p;
+    FollowClocks *clocks = (FollowClocks *)clocksIn;
+    s16 age;
+    s16 life;
+
+    switch (p->unk8[0]) {
+    case 0:
+        initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(p, clocks);
+        p->flags |= 0x240;
+        p->unkE = 400;
+    case 1:
+        life = p->unkE;
+        age = p->unkC;
+        if (age <= life - 1) {
+            fx->unk214 = 64.0f * ((f32)age / (f32)(life - 1)) / 256.0f;
+        } else if (age <= life * 2) {
+            fx->unk214 = (64.0f + 191.0f * ((f32)(age - life) / (f32)life)) / 256.0f;
+        } else {
+            fx->unk214 = 1.0f;
+        }
+        life = p->unkE;
+        age = p->unkC;
+        if (age <= life) {
+            ((FollowFxScaleY *)p)->scaleY = D_00239CE4 + 1.5f * ((f32)age / (f32)life);
+        } else {
+            ((FollowFxScaleY *)p)->scaleY = 1.5f;
+        }
+        if (p->unkC < 1201) {
+            p->unkC++;
+        }
+        fx->unk21C = Key_Interpolate(D_0023A800, clocks->frameA, 2) / 100.0f;
+        clocks->frameA++;
+        if (clocks->frameA >= 40) {
+            clocks->frameA = 0;
+        }
+        fx->unk230 = D_00239D44 * (Key_Interpolate(D_006D5A80, clocks->frameB, 5) / 100.0f);
+        clocks->frameB++;
+        if (clocks->frameB >= 181) {
+            clocks->frameB = 0;
+        }
+        break;
+    case 2:
+        p->unk8[0]++;
+        p->unk1 = 0;
+        break;
+    case 3:
+    default:
+        func_00620530(p);
+        break;
+    }
+}
+
 /* Steps a texture sheet by one frame: after an initial delay it moves one cell every interval frames, a column along
    u and a row along v, and starts again from the first cell. */
 void advance_uv_grid(UvOwner *owner, UvGrid *grid) {
@@ -1548,7 +1656,7 @@ void actor_action_six_secondary_initialize_and_tick(DrawObjFull *o) {
         o->act[2] = 0;
         o->act[3] = 0;
     case 2:
-        consume_scripted_motion_request_sequence_node_offsets_and_apply_counted_local_displacement(o);
+        Char_StepScriptedOffset((Character *)o);
         service_scripted_motion_callback_only_for_secondary23(o);
         break;
     }

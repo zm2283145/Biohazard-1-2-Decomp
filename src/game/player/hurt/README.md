@@ -66,5 +66,6 @@ Drafts that do not match the game yet: `tick_secondary_three_surface_selected_fa
 |---|---|
 | `enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate` | A player dying without a motion: health 0, leaves the room, and our own player makes sound 0 |
 | `actor_action_four_secondary_dispatch` | Runs a character's action 4 (dying) by its step: puts the item in hand away and drops what it carries first |
+| `Char_StepTerminalMotion` | Starts terminal death motion 0x1043 or 0x1044 from torso orientation (or sub-step 1..2) and ticks its tracks |
 
 Made by `tools/signs.py`.

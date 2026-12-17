@@ -99,6 +99,8 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 | [adx_rnaa_3.c](adx_rnaa_3.c) | Both games | `CFT_Ycc420plnToYcc422pix2UserTable` |
 | [cft.c](cft.c) | Both games | `CFT_Init`, `CFT_Finish`, `CFT_GetVersionStr`, `CFT_SetMaxAlpha`, `CFT_GetMaxAlpha` and 16 more |
 | [cft_f2.c](cft_f2.c) | File 2 only | `CFT_GetVersionStr`, `CFT_GetMaxAlpha` |
+| [cri_msg_tables_f1.c](cri_msg_tables_f1.c) | File 1 only |  |
+| [cri_msg_tables_f2.c](cri_msg_tables_f2.c) | File 2 only |  |
 | [func_00BF4F48_f2.c](func_00BF4F48_f2.c) | File 2 only | `mwPlyFxSetOutBufPitchHeight` |
 | [func_00BF4F48_1_f2.c](func_00BF4F48_1_f2.c) | File 2 only | `mwPlyFxSetOutBufSize` |
 | [func_0015D4E0_f2.c](func_0015D4E0_f2.c) | File 2 only | `mwPlyGetFrmSync` |

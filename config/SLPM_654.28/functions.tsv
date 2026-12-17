@@ -376,8 +376,8 @@ game	0055D880	106	Eff_StepParentDelayedUvGrid	C	620530
 game	0055DA30	29	initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch	C	
 game	0055DAB0	91	apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence	C	55DA30 55E310 620530
 game	0055DC20	131	update_ramp_follow_effect	C	55DA30 5607B0 620530
-game	0055DE30	157	animate_follow_variant_six_scalar_y_scale_and_two_looped_parameter_curves	left	55DA30 5607B0 620530
-game	0055E0B0	149	animate_follow_variant_seven_scalar_y_scale_and_shorter_first_curve_loop	left	55DA30 5607B0 620530
+game	0055DE30	157	Eff_StepFollowCurveSix	C	55DA30 5607B0 620530
+game	0055E0B0	149	Eff_StepFollowCurveSeven	C	55DA30 5607B0 620530
 game	0055E310	58	advance_uv_grid	C	
 game	0055E400	95	construct_type7_local_flight_effect_from_mapped_style_and_matrix_y_axis_bearing	C	620B70 55EA60
 game	0055E580	309	integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound	left	5494C0 54D420 620530
@@ -559,7 +559,7 @@ game	00571EB0	38	emit_up_to_five_table_selected_yaw_pair_effects_candidate	C	5AE
 game	00571F50	27	activate_first_linked_entity_kind6a_then_recycle_task_candidate	C	5F3C20 588E30
 game	00571FC0	39	dispatch_actor_pose_request_task	C	589C90
 game	00572060	9	initialize_actor_pose_request_task_and_action5_candidate	C	540CC0
-game	00572090	104	initialize_four_id_selected_actor_target_poses_candidate	left	540CC0
+game	00572090	104	Job_InitFourTargetPoses	C	540CC0
 game	00572230	23	finish_pose_request_clear_two_session_flags_and_recycle_candidate	C	540CC0 5405F0 588E30
 game	00572290	41	route_matching_kind_c_event_record_to_pose_request_cleanup_candidate	C	572230
 game	00572340	38	resume_pose_request_or_clear_two_session_flags_candidate	C	5405F0 588E30
@@ -839,7 +839,7 @@ game	00585750	76	convert_item_3201_to_3200	C	584740 560E80 5E5B80
 game	00585880	14	remove_type3200_and_route_operation_four_candidate	C	5858C0 585370
 game	005858C0	23	release_and_destroy_resource	C	581320 561810
 game	00585920	34	find_unowned_flagged_resource_id_by_group_and_content_candidate	C	
-game	005859B0	153	append_eligible_owned_resources_and_regroup_auxiliary_list_candidate	left	583DD0 583EA0
+game	005859B0	153	Item_AppendOwnedToBank	C	583DD0 583EA0
 game	00585C20	96	remove_resource_id_and_regroup_auxiliary_list_candidate	C	583DD0
 game	00585DA0	84	regroup_active_auxiliary_resource_list_and_return_count_candidate	C	583DD0
 game	00585EF0	109	tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate	C	584440 585370
@@ -887,7 +887,7 @@ game	00589A80	57	set_first_matching_selected_owner_callback_phase_by_category_an
 game	00589B70	43	set_callback_cancel_phase	C	589C90 540CC0
 game	00589C20	28	test_selected_player_BA0_mask20000	C	589C90
 game	00589C90	22	test_selected_control_lock_byte_or_player_BA0_mask80000_candidate	C	
-game	00589CF0	127	tick_resource_transition_wait_restore_and_callback_cleanup_candidate	left	589B70 58EB70 574ED0 574C10 574C00 574F30 5405F0 588E30
+game	00589CF0	127	Job_StepPromptWait	C	589B70 58EB70 574ED0 574C10 574C00 574F30 5405F0 588E30
 game	00589EF0	48	admit_flag68_timer_callback	C	588E30 58A880
 game	00589FB0	232	render_registered_timer_digits_or_pulsing_status_glyph_candidate	left	58A350
 game	0058A350	53	emit_timer_sprite	C	
@@ -1017,7 +1017,7 @@ game	005990B0	517	tick_secondary_three_ballistic_response_using_parameter_rows_t
 game	005998D0	142	tick_related_actor_facing_alternate	C	635970 635920 631920 5A4490 55C4E0 5A4880 6319F0 55C030 5C5A90 64C620
 game	00599B10	153	tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate	C	635970 635920 631920 5A4490 55C4E0 5A4880 6319F0 55C030 636AD0
 game	00599D80	350	tick_action_four_zero_health_motion_then_gauge_dependent_recovery_or_terminal_state_candidate	left	635970 635920 5A6630 634260 55C520 5A4490 55C030 55C4E0 636540 5C5A90 64C620 62E2F0
-game	0059A300	116	initialize_and_tick_action_four_terminal_motion_1043_or_1044_candidate	left	635920 55C520 5A4490 55C4E0 55C030
+game	0059A300	116	Char_StepTerminalMotion	C	635920 55C520 5A4490 55C4E0 55C030
 game	0059A4D0	57	enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate	C	635970 635920
 game	0059A5C0	193	Char_StepDeathFall	C	635970 635920 55C520 5A4490 55C030 5A6630 55C4E0
 game	0059A8D0	65	enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate	C	635970 635920 55C4B0 55C030
@@ -1169,7 +1169,7 @@ game	005A5BA0	262	func_005A5BA0	C	5E5B40 5A5250
 game	005A5FC0	44	func_005A5FC0	C	5A5740
 game	005A6070	83	classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate	C	635160 5E5BC0
 game	005A61C0	166	Char_Breathe	C	
-game	005A6460	114	interpolate_paired_model_node_y_offsets_when_actor_special_mode_is_enabled_candidate	left	
+game	005A6460	114	Char_LerpBreathNodes	C	
 game	005A6630	57	set_head_node_height_by_mode	C	
 game	005A6720	70	adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate	C	
 game	005A6840	89	select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class	left	55D060
@@ -1190,7 +1190,7 @@ game	005A7B30	125	func_005A7B30	left	680CA0 6808F0 5436F0
 game	005A7D30	15	func_005A7D30	C	5A7D80
 game	005A7D70	2	func_005A7D70	C	5A7D80
 game	005A7D80	132	func_005A7D80	left	680CA0 5436F0
-game	005A7F90	116	func_005A7F90	left	5436F0
+game	005A7F90	116	Task_StepColorFade	C	5436F0
 game	005A8160	14	set_three_model_instance_scale_fields	C	
 game	005A81A0	48	expire_resource_visual_task_when_timer_or_owner_action_gate_fails_candidate	C	5A8260 5609F0 5436F0
 game	005A8260	91	resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate	C	583C90 583D60 560E80 5A83D0
@@ -2757,7 +2757,7 @@ game	006493D0	214	Char_StepBurstFire	C	635970 635920 5A4490 55C4E0 5A69B0 62CDA0
 game	00649730	341	Char_StepMultiShot	C	635970 635920 5A4490 55C4E0 5A4880 55C030 556A00 64C620
 game	00649C90	158	actor_action_two_states0f_10_event_followup_descriptor_candidate	C	635970 635920 5A4490 55C4E0 55C520 5A4880 55C030
 game	00649F10	107	actor_action_two_state11	C	635970 635920 5A4490 55C4E0 55C520 5A4880 55C030
-game	0064A0C0	116	consume_scripted_motion_request_sequence_node_offsets_and_apply_counted_local_displacement	left	5A6460
+game	0064A0C0	116	Char_StepScriptedOffset	C	5A6460
 game	0064A290	11	service_scripted_motion_callback_only_for_secondary23	C	64A420
 game	0064A2C0	61	actor_action_six_secondary_initialize_and_tick	C	64A0C0 64A290
 game	0064A3C0	10	select_scripted_animation_tick_factor_one_or_half_from_b40	C	
@@ -2849,7 +2849,7 @@ game	00652540	49	set_inactive_auxiliary_descriptor_room_position_and_heading	C
 game	00652610	102	Npc_FindRecord	C	
 game	006527B0	25	Npc_UnplaceModel	C	
 game	00652820	60	func_00652820	C	60DBC0 6511E0 635920
-game	00652910	107	func_00652910	left	5F41F0 5F4080 5F3B60 5F4B30 652B50 5F40C0 5F4380 639CE0 58DD50 5F4C10
+game	00652910	107	Npc_DispatchCommandStep	C	5F41F0 5F4080 5F3B60 5F4B30 652B50 5F40C0 5F4380 639CE0 58DD50 5F4C10
 game	00652AC0	26	func_00652AC0	C	
 game	00652B30	8	func_00652B30	C	
 game	00652B50	333	pack_actor_transition_selector_message_and_update_local_record_mirror_candidate	C	64FD50
@@ -3018,7 +3018,7 @@ game	0065DB30	22	script_op_object_flags_40000000	C	652610
 game	0065DB90	21	script_op_object_flags_40000008	C	652610
 game	0065DBF0	24	script_op_object_flags_select_high_bit	C	652610
 game	0065DC50	8	script_op_store_indexed_byte_4b9da0	C	
-game	0065DC70	110	script_op_remap_absent_actor_and_object_ids_candidate	left	
+game	0065DC70	110	Scr_RemapAbsentChars	C	
 game	0065DE30	29	script_op_insert_object_halfword_pair	C	
 game	0065DEB0	25	script_op_remove_object_pairs_all_rows	C	
 game	0065DF20	21	script_op_remove_object_pairs_row	C	
@@ -4411,7 +4411,7 @@ game	006C52C0	111	tick_actor_6f18a0_primary_four	C	6C4300 55C4E0 55C030
 game	006C5480	307	MotionEvents_006C5480	C	6D4640 579240 578E40
 game	006C5950	180	func_006C5950	left	
 game	006C5C20	227	place_actor_from_last_matching_category_one_scene_record_candidate	C	5403E0 540CC0
-game	006C5FB0	111	place_actor_from_category_six_record_selected_by_id_and_side_bit_candidate	left	
+game	006C5FB0	111	Zone_PlaceActorAtSide	C	
 game	006C6170	52	initialize_actor_room_and_dispatch_matching_scene_placement_candidate	C	6C5950 6C5C20 6C5FB0
 game	006C6240	194	tick_bound_model_slot_horizontal_keyframe_task_and_parent_completion_candidate	C	5A79E0 5A7A60 5436F0
 game	006C6550	166	tick_bound_model_slot_rounded_yaw_task_and_commit_pose_candidate	C	5A79E0 5A7A60 5436F0
@@ -4421,7 +4421,7 @@ game	006C6C50	159	tick_bound_model_slot_radian_yaw_curve_with_scene_flag_candida
 game	006C6ED0	137	tick_slot_x_curve	C	5A79E0 5A7A60 5436F0
 game	006C7100	140	func_006C7100	left	5A79E0 5A7A60 5436F0
 game	006C7330	86	tick_slot_turn_task	C	5A79E0 5A7A60 5436F0
-game	006C7490	101	func_006C7490	left	5436F0
+game	006C7490	101	Eff_PlaySoundCrossHeight	C	5436F0
 game	006C7630	67	tick_thing_sound_task	C	5436F0
 game	006C7740	33	func_006C7740	C	
 game	006C77D0	215	func_006C77D0	left	543800 551690 5405F0 5AC1F0 5AC1C0 588E30
@@ -4546,7 +4546,7 @@ game	006D3880	63	func_006D3880	C	55B6D0
 game	006D3980	61	func_006D3980	C	6D3A80
 game	006D3A80	53	func_006D3A80	C	6D4380 6D3F80
 game	006D3B60	155	func_006D3B60	left	6D4380 6D2B30 55C520 6D36F0
-game	006D3DD0	106	func_006D3DD0	left	6D4380
+game	006D3DD0	106	Scr_PickRangeAction	C	6D4380
 game	006D3F80	45	func_006D3F80	C	6035C0
 game	006D4040	10	func_006D4040	C	579740
 game	006D4070	174	func_006D4070	left	60EF30 603260 605D80 6352F0 6057B0 60F0C0 6D4410 5777B0 6352B0 5403E0 6D4330

@@ -13,6 +13,7 @@
 #include "game.h"
 #include "item.h"
 #include "actor_step.h"
+#include "actor_motion_step.h"
 
 extern s16 D_0048B5B0[][0x80];
 
@@ -56,7 +57,6 @@ typedef struct {
     f32 z;
 } CallbackTask;
 extern u8 D_0048BE80[];
-void func_005A7F90(void);
 
 /* An entry of D_003614F0 (0x78 bytes), the NPCs' records. */
 typedef struct {
@@ -708,7 +708,7 @@ s32 script_op_remove_object_pairs_row(u32 *args) {
 
 /* Script command: creates a callback task and gives it the first argument. */
 s32 script_op_create_callback_task_5d8850(u32 *args) {
-    u8 *task = create_callback_task(NULL, func_005A7F90);
+    u8 *task = create_callback_task(NULL, Task_StepColorFade);
 
     if (task != NULL) {
         task[3] = args[0];

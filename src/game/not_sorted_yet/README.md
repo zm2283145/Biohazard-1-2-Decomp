@@ -105,7 +105,9 @@ Drafts that do not match the game yet: `Char_FindThingInView`.
 | `create_delayed_sample_effect` | Creates the effect of resource 1 at pos, following a copy of the matrix when one is given, with a variant number, and starts its parts |
 | `Eff_SpawnPlayerHitByFloor` | Builds a basis or look-at matrix for a player owner's contact hit and spawns its floor-dependent hit effect |
 | `Eff_StepSpinShrinkFade` | Counts down a particle's delay, then jitters its base position, randomizes its spin, and starts it |
+| `Char_LerpBreathNodes` | Interpolates chest breath bone y-offsets 24 and 26 toward, at, or back from the first keyframe over breathTimer |
 | `Eff_SpawnAtItemSlotOffset` | Spawns effect resId at room item slot's table offset rotated into world space |
+| `Job_InitFourTargetPoses` | Sets one of four fixed stand positions, headings, and walk radii from job args[0] (0x30..0x34) once |
 
 ### [not_sorted_yet_f1.c](not_sorted_yet_f1.c)
 
@@ -425,6 +427,7 @@ Drafts that do not match the game yet: `tick_camera_override_modes_effect_tasks`
 | `func_005AE8E0` | Eff_SpawnAtItemSlotOffset for the room objects with ids 0x6E (0, 0xBF), 0x6A and 0x6F (1, 0xC0) and 0x74 (2, 0x5A and 3, 0x5B) |
 | `actor_action_one_primary_zero_stub` | Never |
 | `actor_category_zero_transition_predicate` | The same check as actor_action_one_primary_state16_control_transition_adapter (another action's) |
+| `Task_StepColorFade` | Steps a keyframed RGB color fade into D_00470924 across 4-short entries in D_0023A908[bank] |
 
 Drafts that do not match the game yet: `constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate`, `Npc_WayStand`, `Char_GetStrideFrame`, `Zone_Trigger`.
 
@@ -509,6 +512,7 @@ Drafts that do not match the game yet: `test_point_plus_y10_against_six_authored
 | `dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate` | Runs the zone's per-type function |
 | `func_00550E90` | The state (2 or 6) of the first type-6 area whose unk54 is id that is in one of those states; -1 when there is none (or all 0x80 areas are in use) |
 | `allocate_type86_quad_record` | A new area of type 0x86 from func_00590BF0: src's 0x20 bytes at its start, b and c at 0x20 and 0x24, 0x80 bytes cleared from 0x40, unk3C set |
+| `Zone_PlaceActorAtSide` | @bug: called in not_sorted_yet_3.c with a pointer argument while taking u8 side here |
 
 Drafts that do not match the game yet: `func_00590D90`, `create_type84_proxy`, `collision_proxy_set_policy_selected_flag`, `collision_proxy_request_conditional`, `collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate`.
 
@@ -559,6 +563,7 @@ Drafts that do not match the game yet: `func_00577870`.
 | `Job_Clear` | Clears a job, unhooking it first |
 | `Job_Hook` | Registers a job's draw callback in its hook slot |
 | `Job_Unhook` | Removes a hook slot's draw callback and clears the slot |
+| `Job_StepPromptWait` | @bug: calls display_indexed_task_message_without_extra_parameter_candidate without its second color argument |
 
 ### [not_sorted_yet_12.c](not_sorted_yet_12.c)
 

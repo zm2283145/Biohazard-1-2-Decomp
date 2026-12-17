@@ -16,6 +16,7 @@
 #include "vu0.h"
 #include "ver.h"
 #include "actor_step.h"
+#include "actor_motion_step.h"
 
 extern DrawObjFull D_00476DD0[];
 
@@ -25,8 +26,6 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFull *o);
 void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250L *p, f32 *v);
 void update_ramp_follow_effect(Obj250L *p, f32 *v);
-void animate_follow_variant_six_scalar_y_scale_and_two_looped_parameter_curves(Obj250L *p, f32 *v);
-void animate_follow_variant_seven_scalar_y_scale_and_shorter_first_curve_loop(Obj250L *p, f32 *v);
 s32 func_00620530(Obj250L *p);
 void func_340560(f32 *a, f32 *b, f32 *c);
 s32 is_idle(void);
@@ -293,10 +292,10 @@ void dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers
         update_ramp_follow_effect(p, &p->unkF0);
         break;
     case 6:
-        animate_follow_variant_six_scalar_y_scale_and_two_looped_parameter_curves(p, &p->unkF0);
+        Eff_StepFollowCurveSix(p, &p->unkF0);
         break;
     case 7:
-        animate_follow_variant_seven_scalar_y_scale_and_shorter_first_curve_loop(p, &p->unkF0);
+        Eff_StepFollowCurveSeven(p, &p->unkF0);
         break;
     default:
         func_00620530(p);

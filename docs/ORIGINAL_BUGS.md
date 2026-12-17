@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-83 bugs are marked so far.
+86 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -36,12 +36,14 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/enemies/tentacle_tip/actions_f1.c:399`](../src/game/enemies/tentacle_tip/actions_f1.c#L399) | `TentacleTip_PickAttachNode` | File 1 | checks t->act[1] == 1 instead of other->act[1] == 1 when scanning other tentacle tips. |
 | [`game/enemies/thanatos/thanatos_7_f1.c:52`](../src/game/enemies/thanatos/thanatos_7_f1.c#L52) | `func_006C1270` | File 1 | turning back takes 0x10000 - d, not d - 0x8000, so the count is right only for a quarter turn. |
 | [`game/enemies/zombie/zombie_11_f1.c:380`](../src/game/enemies/zombie/zombie_11_f1.c#L380) | `tick_motion_57_then_select_motion_58` | File 1 | keeps bit 0 and clears the rest; the same step elsewhere (advance_motion_57_to_58) clears bit 0. |
+| [`game/not_sorted_yet/not_sorted_yet_11.c:325`](../src/game/not_sorted_yet/not_sorted_yet_11.c#L325) | `Job_StepPromptWait` | both | calls display_indexed_task_message_without_extra_parameter_candidate without its second color argument. |
 | [`game/not_sorted_yet/not_sorted_yet_13.c:184`](../src/game/not_sorted_yet/not_sorted_yet_13.c#L184) | `select_actor_inventory_slot_compatible_with_resource_candidate` | both | mode is not set for any other kind. |
 | [`game/not_sorted_yet/not_sorted_yet_22.c:132`](../src/game/not_sorted_yet/not_sorted_yet_22.c#L132) | `Job_StepPairVerticalCurve` | both | increments w->count for each spawned task, then overwrites w->count with 30. |
 | [`game/not_sorted_yet/not_sorted_yet_28_f2.c:790`](../src/game/not_sorted_yet/not_sorted_yet_28_f2.c#L790) | `func_005AB650` | File 2 | `at` is never set, so the sound plays wherever the stack says. |
 | [`game/not_sorted_yet/not_sorted_yet_3.c:438`](../src/game/not_sorted_yet/not_sorted_yet_3.c#L438) | `func_00547530` | both | overwrites the time just taken from the table, which is then never used. |
 | [`game/not_sorted_yet/not_sorted_yet_3.c:588`](../src/game/not_sorted_yet/not_sorted_yet_3.c#L588) | `mark_joint_effect_for_thirty_count_fade_when_owner_status_or_identity_is_invalid` | both | the owner's set is read before the test that there is an owner. |
 | [`game/not_sorted_yet/not_sorted_yet_8.c:1185`](../src/game/not_sorted_yet/not_sorted_yet_8.c#L1185) | `Zone_PlaceActorAtLift` | both | called in not_sorted_yet_6.c with an unmasked s32 while taking u8 arg here (K&R promotion). |
+| [`game/not_sorted_yet/not_sorted_yet_8.c:1241`](../src/game/not_sorted_yet/not_sorted_yet_8.c#L1241) | `Zone_PlaceActorAtSide` | both | called in not_sorted_yet_3.c with a pointer argument while taking u8 side here. |
 | [`game/other_characters/commands/commands_3_f1.c:82`](../src/game/other_characters/commands/commands_3_f1.c#L82) | `approach_fixed_exit_then_deactivate` | File 1 | called without the actor it takes. |
 | [`game/other_characters/scripted_jobs/scripted_jobs_f2.c:236`](../src/game/other_characters/scripted_jobs/scripted_jobs_f2.c#L236) | `func_006F9940` | File 2 | it tests bit 0x800 of a byte, which is never set. |
 | [`game/partner_ai/finding_the_way.c:16`](../src/game/partner_ai/finding_the_way.c#L16) | `collect_sorted_room_links` | both | collect_sorted_room_links writes u16s; File 1 reads them back as bytes |
@@ -51,6 +53,7 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/player/player_2.c:883`](../src/game/player/player_2.c#L883) | `actor_gauge_threshold_adapter_for_zero_fifty_eighty_ninety_percent_candidate` | both | never set for a level above 3 |
 | [`game/player/player_36_f2.c:509`](../src/game/player/player_36_f2.c#L509) | `func_00651660` | File 2 | the list does not advance here, so an inactive actor in it would hang the game. |
 | [`game/player/player_8.c:500`](../src/game/player/player_8.c#L500) | `func_00651340` | both | an entry that is not active is skipped without moving to the next one, so the loop would never end. match: the floor byte is compared and passed on straight from the member. |
+| [`game/player/player_8.c:739`](../src/game/player/player_8.c#L739) | `Npc_DispatchCommandStep` | both | case 0 lacks a break and falls into case 1, and case 2's hurt/dead branch falls into case 3. |
 | [`game/rooms/objects/objects_2.c:166`](../src/game/rooms/objects/objects_2.c#L166) | `RoomObj_New` | both | it returns nothing when the loop finds no free one. |
 | [`game/rooms/objects/objects_f1.c:260`](../src/game/rooms/objects/objects_f1.c#L260) | `derive_room_grid_object_exit_half_height_and_conditionally_uncount_candidate` | File 1 | id is unsigned, so this never catches the 0xFF of "no object found"; entry 0x1F is used instead. |
 | [`game/rooms/objects/objects_f2.c:80`](../src/game/rooms/objects/objects_f2.c#L80) | `func_00688890` | File 2 | nothing is returned when the count is below 15 but no record is free. |

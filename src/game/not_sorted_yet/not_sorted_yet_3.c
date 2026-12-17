@@ -288,7 +288,7 @@ void func_003404F0(f32 *out, f32 *a, f32 *b);
 
 void func_006C5950(Thing *t, void *rec, s32 kind);
 void place_actor_from_last_matching_category_one_scene_record_candidate(Thing *t, void *rec);
-void place_actor_from_category_six_record_selected_by_id_and_side_bit_candidate(Thing *t, void *rec);
+void Zone_PlaceActorAtSide();
 void refresh_single_actor_active_room_transition_candidate(Thing *t, s32 a);
 
 extern s32 D_00281DB4[];    /* 0 when the display draws half the lines */
@@ -1720,7 +1720,7 @@ void initialize_actor_room_and_dispatch_matching_scene_placement_candidate(Thing
             place_actor_from_last_matching_category_one_scene_record_candidate(t, rec);
             break;
         case 4:
-            place_actor_from_category_six_record_selected_by_id_and_side_bit_candidate(t, rec);
+            Zone_PlaceActorAtSide(t, rec);
             break;
         case 6:
             place_actor_from_last_matching_category_one_scene_record_candidate(t, rec);

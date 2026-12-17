@@ -17,6 +17,7 @@
 #include "zone.h"
 #include "item.h"
 #include "gamedecl.h"
+#include "actor_motion_step.h"
 
 /* A character's skeleton: its bones by number (0x14 the neck, 0x15 the head); none when [0] is. */
 #define OBJ_BONES(o) ((FlBone **)((u8 *)(o)->model + 0x820))
@@ -4400,6 +4401,68 @@ void Char_StepWalkLayer(DrawObjFull *o) {
         }
     }
 }
+/* Preserves float expression evaluation order before accumulating into pos. */
+static inline f32 OffsetValF32(f32 v) {
+    return v;
+}
+
+/* Preserves short expression evaluation order before accumulating into rot. */
+static inline s16 OffsetValS16(s16 v) {
+    return v;
+}
+
+/* Steps a scripted motion's pending 0x23 request, chest bone interpolation, and local displacement vector. */
+void Char_StepScriptedOffset(Character *o) {
+    ScriptedOffsetView *v = (ScriptedOffsetView *)o;
+    f32 rotStep[3];
+    f32 step[3];
+    Mat44 m;
+
+    if (v->reqFlags & 2) {
+        o->act[1] = 0x23;
+        v->reqFlags &= ~2;
+        v->subClear = 0;
+        o->act[3] = 0;
+        o->act[2] = 0;
+    }
+    if (v->scaleMove == 0) {
+        o->moveFlags |= 8;
+    }
+    if (v->inFrames != 0) {
+        Char_LerpBreathNodes(o, v->inFrames, 0);
+        if (--v->inFrames == 0) {
+            o->breathTimer = v->holdFrames;
+        }
+    } else if (v->holdFrames != 0) {
+        Char_LerpBreathNodes(o, v->holdFrames, 1);
+        if (--v->holdFrames == 0) {
+            o->breathTimer = v->outFrames;
+        }
+    } else if (v->outFrames != 0) {
+        Char_LerpBreathNodes(o, v->outFrames, 2);
+        if (--v->outFrames == 0) {
+            o->breathTimer = 0;
+        }
+    }
+    if (v->moveSteps != 0) {
+        flmatInit(&m);
+        func_00340310(v->pitch, v->yaw, 0, &m);
+        step[0] = 0.0f;
+        step[1] = 0.0f;
+        step[2] = v->stepZ;
+        flvecApplyMat33(rotStep, step, &m);
+        o->pos[0] += rotStep[0];
+        o->pos[1] += OffsetValF32(rotStep[1]);
+        o->pos[2] += OffsetValF32(rotStep[2]);
+        o->rot[1] += OffsetValS16(v->turnStep);
+        v->moveSteps--;
+        if (v->moveSteps == 0) {
+            v->turnWord = 0;
+            v->stepZ = v->pitch = v->yaw = 0;
+        }
+    }
+}
+
 /* Action 1/0x16: picking up item unkC7A (Char_StartPickUp): (0-2) the motion for its height (or a
    carried one's), (3) until the frame it's taken, then asks for it (online: the server answers
    in unkB34, 4), (5) partners wait and take it (execute_single_inventory_admission_result_candidate), players until pickup_confirmation_ui_service says,

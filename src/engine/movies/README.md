@@ -69,4 +69,12 @@ Drafts that do not match the game yet: `GsXyz`, `build_movie_sprite_packet`.
 
 Drafts that do not match the game yet: `IsOnline`, `func_0034D220`.
 
+### [room_movie_tables_f1.c](room_movie_tables_f1.c)
+
+**File 1 only.**
+
+### [room_movie_tables_f2.c](room_movie_tables_f2.c)
+
+**File 2 only.**
+
 Made by `tools/signs.py`.

@@ -34,6 +34,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `repeat_npc_sound` | Finds the NPC whose model matches this effect's slot, then replays sound 5 on it every 120 frames until the NPC leaves or reaches state 7 or 4 |
 | `emit_random_sound_below_height` | Follows an actor of the effect's kind and, every 30 frames while the actor is below height -199, plays one of two sounds at its position; ends when no such ... |
+| `Eff_PlaySoundCrossHeight` | Tracks a target from D_0023BDDC and plays sound 0x2E or 0x2F when its y crosses down past D_007081F8[group] |
 | `animate_y_translation_child_and_set_selector_scenario_flag_candidate` |  |
 | `request_60f710_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x60F710 family, for the clips that have any |
 | `request_6509a0_clip_sounds` | Requests the sounds that go with the frames of the current clip of an actor of the 0x6509A0 family, for the clips that have any |

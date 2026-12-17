@@ -13,6 +13,7 @@
 #include "savedtarget.h"
 #include "options.h"
 #include "job.h"
+#include "hurt_terminal_step.h"
 void Char_SaveStart(DrawObjFull *o);
 s32 Char_TakeMotionChange(DrawObjFull *o);
 s32 is_locally_controlled_actor(DrawObjFull *o);
@@ -22,7 +23,6 @@ void ItemSlot_PutAway(u8 i);
 void Char_DropHeldItems(DrawObjFull *o, s32 a);
 void func_34B7D0(s32 a, s32 b, s32 c);
 s32 tick_action_four_zero_health_motion_then_gauge_dependent_recovery_or_terminal_state_candidate(DrawObjFull *o);
-s32 initialize_and_tick_action_four_terminal_motion_1043_or_1044_candidate(DrawObjFull *o);
 void enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate(DrawObjFull *o);
 s32 Char_StepDeathFall(DrawObjFull *o);
 s32 enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate(DrawObjFull *o);
@@ -88,7 +88,7 @@ void actor_action_four_secondary_dispatch(DrawObjFull *o) {
         tick_action_four_zero_health_motion_then_gauge_dependent_recovery_or_terminal_state_candidate(o);
         break;
     case 1:
-        initialize_and_tick_action_four_terminal_motion_1043_or_1044_candidate(o);
+        Char_StepTerminalMotion((Character *)o);
         break;
     case 2:
         enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate(o);
@@ -131,5 +131,55 @@ void actor_action_four_secondary_dispatch(DrawObjFull *o) {
         Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
         activate_actor_animation_track_banks(o);
         break;
+    }
+}
+
+/* Starts terminal death motion 0x1043 or 0x1044 from torso orientation (or sub-step 1..2) and ticks its tracks. */
+void Char_StepTerminalMotion(Character *o) {
+    o->moveFlags |= 0x1C;
+    o->noHitTimer = 0xFF;
+    if (o->flags & 4) {
+        o->flags &= ~4;
+        o->act[2] = 0;
+    }
+    if (o->visible != 0) {
+        o->unk548 |= 1;
+        o->tilt = 1.0f;
+        o->tiltStep = 0.0f;
+        switch (o->act[2]) {
+        case 0:
+            o->act[2]++;
+            o->motionKind = 0xA0;
+            o->status |= VER(0x160, 0x1C0);
+            o->unk_D10 = 1;
+            o->hp = 0;
+            Char_SaveStart((DrawObjFull *)o);
+        case 1:
+            o->act[2]++;
+            or_primary_animation_track_flags_82((DrawObjFull *)o);
+            switch (o->act[3]) {
+            case 1:
+                Char_StartMotion((DrawObjFull *)o, 0x1043, 0.0f, 10.0f);
+                break;
+            case 2:
+                Char_StartMotion((DrawObjFull *)o, 0x1044, 0.0f, 10.0f);
+                break;
+            default:
+                if ((u16)(func_00346C50(o->pos, ((TerminalModelView *)o->model)->bone21->trans) - o->rot[1] + 0x4000) <
+                    0x8000) {
+                    Char_StartMotion((DrawObjFull *)o, 0x1043, 0.0f, 10.0f);
+                    o->act[3] = 1;
+                } else {
+                    Char_StartMotion((DrawObjFull *)o, 0x1044, 0.0f, 10.0f);
+                    o->act[3] = 2;
+                }
+                break;
+            }
+            activate_actor_animation_track_banks((DrawObjFull *)o);
+            break;
+        case 2:
+            tick_actor_animation_tracks_candidate((DrawObjFull *)o, 1.0f);
+            break;
+        }
     }
 }

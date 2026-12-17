@@ -8,6 +8,30 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 ## Files here
 
+### [help_page_tables_f1.c](help_page_tables_f1.c)
+
+**File 1 only.**
+
+### [help_page_tables_f2.c](help_page_tables_f2.c)
+
+**File 2 only.**
+
+### [isp_label_tables_f1.c](isp_label_tables_f1.c)
+
+**File 1 only.**
+
+### [isp_label_tables_f2.c](isp_label_tables_f2.c)
+
+**File 2 only.**
+
+### [net_err_label_tables_f1.c](net_err_label_tables_f1.c)
+
+**File 1 only.**
+
+### [net_err_label_tables_f2.c](net_err_label_tables_f2.c)
+
+**File 2 only.**
+
 ### [network_front_end.c](network_front_end.c)
 
 | Function | What it does |
@@ -258,6 +282,14 @@ Drafts that do not match the game yet: `draw_sprites`.
 | `load_iop_module` | Loads a module, starting it too when result is given; tries == 0 retries for ever |
 | `set_yn_font` | Sets how the settings screens start (mode), resets their step and makes font 1 active |
 
+### [settings_line_tables_f1.c](settings_line_tables_f1.c)
+
+**File 1 only.**
+
+### [settings_line_tables_f2.c](settings_line_tables_f2.c)
+
+**File 2 only.**
+
 ### [settings_list.c](settings_list.c)
 
 | Function | What it does |
@@ -291,5 +323,13 @@ Drafts that do not match the game yet: `offer_stored_settings`.
 | `run_settings_screens` | One frame of the network settings screens: sets them up, offers the stored settings, runs the settings list and the questions on leaving |
 
 Drafts that do not match the game yet: `SelectFirstCardSlot`, `yn_netcnf_menu_move`.
+
+### [short_help_tables_f1.c](short_help_tables_f1.c)
+
+**File 1 only.**
+
+### [short_help_tables_f2.c](short_help_tables_f2.c)
+
+**File 2 only.**
 
 Made by `tools/signs.py`.

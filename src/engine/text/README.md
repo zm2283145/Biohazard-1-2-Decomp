@@ -8,6 +8,30 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 
 ## Files here
 
+### [card_message_tables_f1.c](card_message_tables_f1.c)
+
+**File 1 only.**
+
+### [card_message_tables_f2.c](card_message_tables_f2.c)
+
+**File 2 only.**
+
+### [card_prompt_tables_f1.c](card_prompt_tables_f1.c)
+
+**File 1 only.**
+
+### [card_prompt_tables_f2.c](card_prompt_tables_f2.c)
+
+**File 2 only.**
+
+### [extra_char_tables_f1.c](extra_char_tables_f1.c)
+
+**File 1 only.**
+
+### [extra_char_tables_f2.c](extra_char_tables_f2.c)
+
+**File 2 only.**
+
 ### [font.c](font.c)
 
 | Function | What it does |
@@ -86,6 +110,14 @@ Drafts that do not match the game yet: `append_gs_image_upload_dma_packet`, `fun
 |---|---|
 | `Font_SjisToJis` | Shift JIS to JIS X 0208: the first byte (0x81-0x9F, 0xE0-0xEF) gives the row pair, the trail byte (0x40-0x7E, 0x80-0x9E, 0x9F-0xFC) the column and the odd/even ... |
 
+### [gallery_label_tables_f2.c](gallery_label_tables_f2.c)
+
+**File 2 only.**
+
+### [hdd_prompt_tables_f2.c](hdd_prompt_tables_f2.c)
+
+**File 2 only.**
+
 ### [knjsub.c](knjsub.c)
 
 | Function | What it does |
@@ -106,6 +138,38 @@ Drafts that do not match the game yet: `append_gs_image_upload_dma_packet`, `fun
 | Function | What it does |
 |---|---|
 | `utf82unicode` |  |
+
+### [menu_prompt_tables_f1.c](menu_prompt_tables_f1.c)
+
+**File 1 only.**
+
+### [option_label_tables_f2.c](option_label_tables_f2.c)
+
+**File 2 only.**
+
+### [ranking_label_tables_f2.c](ranking_label_tables_f2.c)
+
+**File 2 only.**
+
+### [room_archive_label_tables_f1.c](room_archive_label_tables_f1.c)
+
+**File 1 only.**
+
+### [room_archive_label_tables_f2.c](room_archive_label_tables_f2.c)
+
+**File 2 only.**
+
+### [scenario_label_tables_f2.c](scenario_label_tables_f2.c)
+
+**File 2 only.**
+
+### [status_label_tables_f1.c](status_label_tables_f1.c)
+
+**File 1 only.**
+
+### [story_line_tables_f2.c](story_line_tables_f2.c)
+
+**File 2 only.**
 
 ### [tagged_text.c](tagged_text.c)
 

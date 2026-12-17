@@ -367,7 +367,7 @@ address,size,name,source
 0x5498e0,224,,
 0x5499c0,124,spawn_seven_parentless_follow_work_variants_in_scenario1_room14,src/game/player/player_17.c
 0x549a40,132,construct_secondary_follow_work_with_parent_variant_and_shared_render_callback,src/game/player/player_17.c
-0x549ad0,160,,
+0x549ad0,148,dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers,src/game/player/player_10.c
 0x549b70,424,Eff_StepParentDelayedUvGrid,src/game/player/player_10.c
 0x549d20,116,initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch,src/game/player/player_7.c
 0x549da0,368,,
@@ -553,7 +553,7 @@ address,size,name,source
 0x55e3b0,112,,
 0x55e420,160,,
 0x55e4c0,36,initialize_actor_pose_request_task_and_action5_candidate,src/game/not_sorted_yet/not_sorted_yet_4.c
-0x55e4f0,416,,
+0x55e4f0,416,Job_InitFourTargetPoses,src/game/not_sorted_yet/not_sorted_yet.c
 0x55e690,92,finish_pose_request_clear_two_session_flags_and_recycle_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x55e6f0,164,route_matching_kind_c_event_record_to_pose_request_cleanup_candidate,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x55e7a0,160,,
@@ -829,7 +829,7 @@ address,size,name,source
 0x571e00,56,remove_type3200_and_route_operation_four_candidate,src/game/items/inventory/inventory.c
 0x571e40,92,release_and_destroy_resource,src/game/items/inventory/inventory.c
 0x571ea0,136,find_unowned_flagged_resource_id_by_group_and_content_candidate,src/game/items/inventory/inventory.c
-0x571f30,624,,
+0x571f30,612,Item_AppendOwnedToBank,src/game/items/inventory/carried_items_and_combining.c
 0x5721a0,384,remove_resource_id_and_regroup_auxiliary_list_candidate,src/game/items/inventory/carried_items_and_combining.c
 0x572320,336,regroup_active_auxiliary_resource_list_and_return_count_candidate,src/game/items/inventory/carried_items_and_combining.c
 0x572470,448,,
@@ -1436,7 +1436,7 @@ address,size,name,source
 0x5abc10,160,func_005BEDD0,src/game/game_flow/game_setup/game_setup_3.c
 0x5abcb0,160,,
 0x5abd50,192,,
-0x5abe10,192,,
+0x5abe10,180,func_005BEFD0,src/game/game_flow/game_setup/game_setup.c
 0x5abed0,400,,
 0x5ac060,156,dispatch_alternate_cutscene_word4,src/game/game_flow/game_setup/game_setup_3.c
 0x5ac100,364,apply_alternate_cutscene_scene_bit_grid,src/game/game_flow/game_setup/game_setup_3.c
@@ -2946,11 +2946,11 @@ address,size,name,source
 0x647030,84,script_op_object_flags_40000008,src/game/scripts/scripts.c
 0x647090,96,script_op_object_flags_select_high_bit,src/game/scripts/scripts.c
 0x6470f0,32,,
-0x647110,448,,
+0x647110,444,Scr_RemapAbsentChars,src/game/scripts/scripts_10.c
 0x6472d0,116,script_op_insert_object_halfword_pair,src/game/scripts/scripts.c
 0x647350,100,script_op_remove_object_pairs_all_rows,src/game/scripts/scripts_2.c
 0x6473c0,84,script_op_remove_object_pairs_row,src/game/scripts/scripts_2.c
-0x647420,80,,
+0x647420,68,script_op_create_callback_task_5d8850,src/game/scripts/scripts_2.c
 0x647470,32,,
 0x647490,112,,
 0x647500,168,script_op_create_resource_callback_task_6b7000,src/game/scripts/scripts_12_f1.c

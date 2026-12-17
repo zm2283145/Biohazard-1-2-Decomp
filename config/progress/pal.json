@@ -1,5 +1,5 @@
 {
-  "inputs": "92f671f02b4a7e0cade303c8cf04fecb9114fc614375368f4350d53f559dda84",
+  "inputs": "d756708284a02bd8687181ecf2cfad9e353e1dc66b38837fc684e7642b1878a2",
   "tools": {
     "us_gameplay.py": "ca8380a4a2e3d5771f9689e078eecf743bce71f303f694c894d7b549e0a07157",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,10 +9,15 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "0596b562ab86bee538efe07a4e46142c7a8aec90b144df505350e66b2404b8b5",
-    "objects": "e90fd8606e52cada8ee52d99cf2000591093ffa37106a14ac2dc6d9a00e76685",
-    "report": "393610b2a6c099a91c770d25c34c72af48363eb07ddcfddf36ec30b8185a53e2",
+    "audit": "e441944fce33871479d644c65d0597922b440ece89fb36dac107e50a7c09bb89",
+    "objects": "19094916fed5e900201d0cc67a713af9942e442023fca3f6c7a0e6e4d13f7f52",
+    "report": "b9a4fe04fec368db6efaaefd06de3c91a1a1264907bbab051be5094a21ea8806",
     "tables": [
+      {
+        "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
+        "address": 7291376,
+        "size": 32
+      },
       {
         "name": "RegisLicker_TripleSlash",
         "address": 7292448,
@@ -114,9 +119,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "1dea1e3467df7266fd4544c6ea23f7ef2093072ee5d9bbce59e2480211542d42",
-    "objects": "93e6352acf4d706e52bb0872b8c0b71edcd8bbaf49b5726fd4566336465d8ddb",
-    "report": "c4a6548aaf46585dcfb7a377ee31a04235adabbf5e8b952153a686d227407d37",
+    "audit": "97f6f5b12a1c952bd037b7238c2910d2aa8f7deef6ed222abb50ca6acae42d6b",
+    "objects": "8fe7a464382a9605dbd0d185e4ff21a8cac3ece11a12990c9bd46c73d703446d",
+    "report": "66baf72f48862085aed98b07d233ad64cbc50ac8c62c66cbd516214028ff7f55",
     "tables": [
       {
         "name": "func_007100D0",
@@ -131,6 +136,11 @@
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
         "address": 8133760,
+        "size": 32
+      },
+      {
+        "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
+        "address": 8133936,
         "size": 32
       },
       {

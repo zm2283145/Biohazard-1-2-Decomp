@@ -32,6 +32,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepBurstFire` | Fires a weapon that keeps going while loaded: up to three volleys, then back to aiming |
 | `Char_StepMultiShot` | Up to three shots in a row, each counted; the motion's event byte (0x116) cuts it over to the last part |
 
+### [aiming_curve_tables_f1.c](aiming_curve_tables_f1.c)
+
+**File 1 only.**
+
+### [aiming_curve_tables_f2.c](aiming_curve_tables_f2.c)
+
+**File 2 only.**
+
 ### [damage_tables_f1.c](damage_tables_f1.c)
 
 **File 1 only.**
@@ -39,6 +47,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [damage_tables_f2.c](damage_tables_f2.c)
 
 **File 2 only.**
+
+### [weapon_motion_tables_f1.c](weapon_motion_tables_f1.c)
+
+**File 1 only.**
 
 ### [weapon_tables.c](weapon_tables.c)
 

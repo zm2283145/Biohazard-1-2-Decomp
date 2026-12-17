@@ -313,6 +313,10 @@ Drafts that do not match the game yet: `func_005D0330`.
 |---|---|
 | `draw_header_label` | The room header's task: takes its header number from the header table (0 ends it), then draws each frame what the number's top bits ask: 0x8000 the room's text ... |
 
+### [room_label_tables_f1.c](room_label_tables_f1.c)
+
+**File 1 only.**
+
 ### [room_list_records_f2.c](room_list_records_f2.c)
 
 **File 2 only.**

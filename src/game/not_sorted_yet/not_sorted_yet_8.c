@@ -1236,3 +1236,61 @@ void Zone_PlaceActorAtLift(arg, actor)
         o->doorPending = 1;
     }
 }
+
+/* Places actor on the matching type-6 zone (sub-kind 4 or 5 by side's high bit) and sets door action 0x10 or 0x0F. */
+/* @bug: called in not_sorted_yet_3.c with a pointer argument while taking u8 side here. */
+void Zone_PlaceActorAtSide(void *actor, u8 side) {
+    Character *o = (Character *)actor;
+    f32 trans[3];
+    f32 off[3];
+    Mat44 rot;
+    Aot *z;
+    Aot *found;
+    s32 id;
+    s32 hi;
+    s32 kind;
+
+    if (D_0023BD88 == 0x80) {
+        return;
+    }
+    z = D_0023BD90;
+    id = side & 0x7F;
+    hi = side & 0x80;
+    found = NULL;
+    while (z != NULL) {
+        if (z->type != 6) {
+            z = z->prev;
+        } else {
+            kind = z->p.w[3];
+            if (!(kind == 4 || kind == 5)) {
+                z = z->prev;
+            } else if (z->p.w[5] != id) {
+                z = z->prev;
+            } else if (kind == 4 && hi != 0) {
+                z = z->prev;
+            } else if (kind == 5 && hi == 0) {
+                z = z->prev;
+            } else {
+                found = z;
+                z = z->prev;
+            }
+        }
+    }
+    if (found != NULL) {
+        func_00340310(0, found->p.w[2], 0, (f32 *)&rot);
+        flvecApplyMat33(off, &D_006D77F0[(u8)o->motionGroup].x, &rot);
+        flmatGetTrans(trans, D_00470090.mats[found->p.w[8]]);
+        func_003404F0(o->pos, off, trans);
+        o->pos[1] = (f32)found->unk20[0];
+        *(LiftStandVec *)o->standPos = *(LiftStandVec *)o->pos;
+        o->rot[1] = o->standHeading = found->p.w[2];
+        o->walkOn = 200.0f;
+        o->doorModel = found->p.w[8];
+        o->doorPending = 1;
+        if (found->p.w[3] == 4) {
+            o->doorAction = 0x10;
+        } else {
+            o->doorAction = 0x0F;
+        }
+    }
+}

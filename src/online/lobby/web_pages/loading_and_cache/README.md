@@ -47,6 +47,10 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_0056CFD0` | After the first page failed, goes back to the start address: sends the ids again when it is the session's, else loads it again, and returns 2 |
 | `func_0056D090` | Reads the page's data again and returns 1 when that worked |
 
+### [browser_dialog_tables_f2.c](browser_dialog_tables_f2.c)
+
+**File 2 only.**
+
 ### [browser_memory.c](browser_memory.c)
 
 | Function | What it does |
@@ -58,6 +62,14 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `_inet_mem_get_this_cell` | The heap list cell of the block at address id; 0 when there is none |
 | `BsMemAlloc` | Takes size bytes (rounded up to 16) from the first gap in the browser's heap; returns the address or 0 |
 | `BsMemFree` | Unlinks the heap list cell with the given id |
+
+### [conn_error_tables_f1.c](conn_error_tables_f1.c)
+
+**File 1 only.**
+
+### [conn_error_tables_f2.c](conn_error_tables_f2.c)
+
+**File 2 only.**
 
 ### [history_and_cache.c](history_and_cache.c)
 

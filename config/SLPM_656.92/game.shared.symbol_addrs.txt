@@ -222,8 +222,10 @@ Eff_StepParentDelayedUvGrid = 0x00560520; // type:func
 initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch = 0x005606D0; // type:func
 apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence = 0x00560750; // type:func
 update_ramp_follow_effect = 0x005608C0; // type:func guess
-animate_follow_variant_six_scalar_y_scale_and_two_looped_parameter_curves = 0x00560AD0; // type:func
-animate_follow_variant_seven_scalar_y_scale_and_shorter_first_curve_loop = 0x00560D50; // type:func
+// src: BEHAVIOUR steps follow effect variant 6 opacity, y-scale, and two looped key curves
+Eff_StepFollowCurveSix = 0x00560AD0; // type:func
+// src: BEHAVIOUR steps follow effect variant 7 opacity, y-scale, and two looped key curves
+Eff_StepFollowCurveSeven = 0x00560D50; // type:func
 advance_uv_grid = 0x00560FB0; // type:func guess
 calculate_turn16_xz_bearing_transformed = 0x00561700; // type:func guess
 f2_func_00561F90 = 0x00561F90; // type:func
@@ -483,7 +485,8 @@ route_resource_operation_state_message_candidate = 0x0058A180; // type:func
 ItemObj_FindNearestPickup = 0x0058A330; // type:func
 f2_func_0058A9A0 = 0x0058A9A0; // type:func
 f2_func_0058AA70 = 0x0058AA70; // type:func
-append_eligible_owned_resources_and_regroup_auxiliary_list_candidate = 0x0058ACC0; // type:func
+// src: BEHAVIOUR appends eligible owned item ids into bank list and regroups by category
+Item_AppendOwnedToBank = 0x0058ACC0; // type:func
 remove_resource_id_and_regroup_auxiliary_list_candidate = 0x0058AF30; // type:func
 regroup_active_auxiliary_resource_list_and_return_count_candidate = 0x0058B0B0; // type:func
 tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate = 0x0058B210; // type:func
@@ -493,7 +496,8 @@ install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate
 Job_Clear = 0x0058E1A0; // type:func
 set_first_matching_selected_owner_callback_phase_by_category_and_exact_handler_candidate = 0x0058E9C0; // type:func
 set_callback_cancel_phase = 0x0058EAB0; // type:func guess
-tick_resource_transition_wait_restore_and_callback_cleanup_candidate = 0x0058EC20; // type:func
+// src: BEHAVIOUR shows message for 60 frames before yes/no prompt and updates player flags
+Job_StepPromptWait = 0x0058EC20; // type:func
 admit_flag68_timer_callback = 0x0058EE20; // type:func guess
 render_registered_timer_digits_or_pulsing_status_glyph_candidate = 0x0058EEE0; // type:func
 wait_request_completion = 0x00590140; // type:func guess
@@ -582,7 +586,8 @@ f2_func_0059F8D0 = 0x0059F8D0; // type:func
 Char_StepSideDrop = 0x0059F8E0; // type:func guess
 f2_func_005A0720 = 0x005A0720; // type:func
 f2_func_005A2130 = 0x005A2130; // type:func
-initialize_and_tick_action_four_terminal_motion_1043_or_1044_candidate = 0x005A2930; // type:func
+// src: BEHAVIOUR starts terminal death motion 0x1043 or 0x1044 by torso facing and ticks tracks
+Char_StepTerminalMotion = 0x005A2930; // type:func
 enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate = 0x005A2B00; // type:func
 Char_StepDeathFall = 0x005A2BF0; // type:func guess
 enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate = 0x005A2F00; // type:func
@@ -615,7 +620,8 @@ func_005A5BA0 = 0x005A6240; // type:func
 func_005A5FC0 = 0x005A6660; // type:func
 classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate = 0x005A6710; // type:func
 Char_Breathe = 0x005A6860; // type:func
-interpolate_paired_model_node_y_offsets_when_actor_special_mode_is_enabled_candidate = 0x005A6B00; // type:func
+// src: BEHAVIOUR interpolates chest breath bone y-offsets 24 and 26 across breath curve
+Char_LerpBreathNodes = 0x005A6B00; // type:func
 adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate = 0x005A6DC0; // type:func
 select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class = 0x005A6EE0; // type:func
 Char_GetStrideFrame = 0x005A7EC0; // type:func
@@ -627,7 +633,8 @@ bind_model_slot_to_external_pose_and_copy_current_pose = 0x005A8E50; // type:fun
 unbind_model_slot_and_clear_external_pose_pointer = 0x005A8ED0; // type:func
 func_005A7D30 = 0x005A9070; // type:func
 func_005A7D80 = 0x005A90C0; // type:func
-func_005A7F90 = 0x005A94C0; // type:func
+// src: BEHAVIOUR steps keyframed RGB color fade into D_00470924 across D_0023A908
+Task_StepColorFade = 0x005A94C0; // type:func
 set_three_model_instance_scale_fields = 0x005A9690; // type:func guess
 expire_resource_visual_task_when_timer_or_owner_action_gate_fails_candidate = 0x005A96D0; // type:func
 resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate = 0x005A9790; // type:func
@@ -1348,7 +1355,8 @@ actor_action_one_state59_motion101a = 0x0064C760; // type:func guess
 actor_action_one_state5a_halfturn = 0x0064C8C0; // type:func guess
 actor_action_one_state3a_contact_bounded_root_compensation_candidate = 0x0064D1A0; // type:func
 actor_action_two_state11 = 0x00651510; // type:func guess
-consume_scripted_motion_request_sequence_node_offsets_and_apply_counted_local_displacement = 0x00652700; // type:func
+// src: BEHAVIOUR steps scripted breath-node sequence and local displacement vector
+Char_StepScriptedOffset = 0x00652700; // type:func
 service_scripted_motion_callback_only_for_secondary23 = 0x006528D0; // type:func
 actor_action_six_secondary_initialize_and_tick = 0x00652900; // type:func
 select_scripted_animation_tick_factor_one_or_half_from_b40 = 0x00652A00; // type:func
@@ -1425,7 +1433,8 @@ set_inactive_auxiliary_descriptor_room_position_and_heading = 0x00663680; // typ
 Npc_FindRecord = 0x00663750; // type:func
 Npc_UnplaceModel = 0x006638F0; // type:func
 func_00652820 = 0x006639E0; // type:func
-func_00652910 = 0x00663AD0; // type:func
+// src: BEHAVIOUR dispatches default NPC command step 0..7 and runs pose post-updates
+Npc_DispatchCommandStep = 0x00663AD0; // type:func
 func_00652AC0 = 0x00663C80; // type:func
 func_00652B30 = 0x00663CF0; // type:func
 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate = 0x00663D10; // type:func
@@ -2173,7 +2182,8 @@ func_006C4DA0 = 0x006D5360; // type:func
 enter_actor_6f18a0_primary_four_or_seven = 0x006D5860; // type:func guess
 func_006C5950 = 0x006D5F80; // type:func
 place_actor_from_last_matching_category_one_scene_record_candidate = 0x006D6250; // type:func
-place_actor_from_category_six_record_selected_by_id_and_side_bit_candidate = 0x006D65E0; // type:func
+// src: BEHAVIOUR places actor on matching type-6 side zone and sets door action
+Zone_PlaceActorAtSide = 0x006D65E0; // type:func
 initialize_actor_room_and_dispatch_matching_scene_placement_candidate = 0x006D67A0; // type:func
 tick_actor_6ffca0_saved_pose_primary = 0x006D6870; // type:func
 func_006CC9C0 = 0x006D6A70; // type:func
@@ -2221,7 +2231,8 @@ func_006D36F0 = 0x006DDBE0; // type:func
 func_006D3880 = 0x006DDDA0; // type:func
 func_006D3980 = 0x006DDEA0; // type:func
 func_006D3B60 = 0x006DE090; // type:func
-func_006D3DD0 = 0x006DE300; // type:func
+// src: BEHAVIOUR picks near or far action triple from D_007093F0 and random wait
+Scr_PickRangeAction = 0x006DE300; // type:func
 func_006D4040 = 0x006DE570; // type:func
 func_006D4330 = 0x006DE7C0; // type:func
 func_006D4380 = 0x006DE810; // type:func

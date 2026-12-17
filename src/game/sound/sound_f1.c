@@ -12,6 +12,7 @@
 #include "ver.h"
 #include "gamedecl.h"
 #include "vu0.h"
+#include "actor_motion_step.h"
 
 extern Npc *D_0023BE04;
 extern s16 D_23AAE0[4];
@@ -135,6 +136,50 @@ void emit_random_sound_below_height(Obj250L *e) {
         break;
     case 2:
         func_005436F0(e);
+        break;
+    }
+}
+
+/* Tracks a target from D_0023BDDC and plays sound 0x2E or 0x2F when its y crosses down past D_007081F8[group]. */
+void Eff_PlaySoundCrossHeight(Obj250L *fxIn) {
+    HeightCrossFx *e = (HeightCrossFx *)fxIn;
+    Obj250L *target;
+    u16 *ids;
+    f32 at[3];
+
+    switch (e->step) {
+    case 0:
+        ids = D_00708208[e->group];
+        for (target = D_0023BDDC; target != NULL; target = target->next) {
+            if (target->unk0 != 0 && target->unk30 == ids[e->idx]) {
+                break;
+            }
+        }
+        if (target == NULL) {
+            e->step = 2;
+            break;
+        }
+        e->target = target;
+        e->prevY = target->pos.y;
+        e->step++;
+        e->threshY = D_007081F8[e->group];
+    case 1:
+        target = e->target;
+        flmatGetTrans(at, (f32 *)target->mtx);
+        at[0] += target->pos.x;
+        at[1] += target->pos.y;
+        at[2] += target->pos.z;
+        if (target->pos.y <= e->threshY && !(e->prevY <= e->threshY)) {
+            if (random_number(1) & 1) {
+                request_bank2_sound_remapped(at, 0x2E);
+            } else {
+                request_bank2_sound_remapped(at, 0x2F);
+            }
+        }
+        e->prevY = target->pos.y;
+        break;
+    case 2:
+        func_005436F0(fxIn);
         break;
     }
 }

@@ -36,6 +36,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `replace_depleted_owned_resource` | Turns a used-up item into its replacement item with a full count, plays a sound and returns 1 |
 | `remove_resource_id_and_regroup_auxiliary_list_candidate` | Takes id out of bank's list of 8 resource ids and regroups the rest by kind (4 kinds, at most 12 kept) |
 | `regroup_active_auxiliary_resource_list_and_return_count_candidate` | Regroups bank's 8 resource ids by kind (kinds 3 down to 0, at most 12) and returns how many there are |
+| `Item_AppendOwnedToBank` | Appends eligible owned item ids from extra into bank's 8-slot list and regroups them by category |
 
 ### [inventory.c](inventory.c)
 

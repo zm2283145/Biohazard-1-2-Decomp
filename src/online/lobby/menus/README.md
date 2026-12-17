@@ -108,6 +108,14 @@ Drafts that do not match the game yet: `func_005D22C0`.
 | `presence_list_reset` | The friend list's first step: removes the old widgets, darkens the screen and starts the sound |
 | `leave_joined_room_after_fade` | Waits for the sound, asks the server to let the player leave the room (func_0055B020), then goes back to the front end's step 1 |
 
+### [error_html_tables_f1.c](error_html_tables_f1.c)
+
+**File 1 only.**
+
+### [error_html_tables_f2.c](error_html_tables_f2.c)
+
+**File 2 only.**
+
 ### [front_end_setup_f2.c](front_end_setup_f2.c)
 
 **File 2 only.**
@@ -136,9 +144,33 @@ Drafts that do not match the game yet: `func_005D22C0`.
 
 **File 1 only.**
 
+### [frontend_text_tables_f1.c](frontend_text_tables_f1.c)
+
+**File 1 only.**
+
+### [frontend_text_tables_f2.c](frontend_text_tables_f2.c)
+
+**File 2 only.**
+
 ### [item_label.c](item_label.c)
 
 Drafts that do not match the game yet: `lookup_grouped_obfuscated_item_label_or_scenario_item_literal`.
+
+### [lobby_caption_tables_f1.c](lobby_caption_tables_f1.c)
+
+**File 1 only.**
+
+### [lobby_caption_tables_f2.c](lobby_caption_tables_f2.c)
+
+**File 2 only.**
+
+### [lobby_param_tables_f1.c](lobby_param_tables_f1.c)
+
+**File 1 only.**
+
+### [lobby_param_tables_f2.c](lobby_param_tables_f2.c)
+
+**File 2 only.**
 
 ### [menu_cursor_f2.c](menu_cursor_f2.c)
 
@@ -498,6 +530,14 @@ Drafts that do not match the game yet: `parse_rich_text_chunk_into_bounded_twelv
 | `cnLBS_Answer_PatchFinish` | The server's end of patch command: answers it |
 | `func_00580810` |  |
 | `func_00580F80` |  |
+
+### [overlay_box_tables_f1.c](overlay_box_tables_f1.c)
+
+**File 1 only.**
+
+### [overlay_box_tables_f2.c](overlay_box_tables_f2.c)
+
+**File 2 only.**
 
 ### [overlay_dialogs_f2.c](overlay_dialogs_f2.c)
 

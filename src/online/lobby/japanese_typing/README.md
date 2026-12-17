@@ -22,4 +22,12 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `cmd_next_bun` | Goes on to the next clause: settles the current one, adds it to the text before and converts the next |
 | `sk_zenkaku_ck` | Whether the keyboard's current board types full-width characters, from a table of one byte per board |
 
+### [symbol_cand_tables_f1.c](symbol_cand_tables_f1.c)
+
+**File 1 only.**
+
+### [symbol_cand_tables_f2.c](symbol_cand_tables_f2.c)
+
+**File 2 only.**
+
 Made by `tools/signs.py`.

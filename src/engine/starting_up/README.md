@@ -88,6 +88,10 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `load_event_list_to_addr` | Loads the event list to addr |
 | `load_event_list` | Loads the event list to addr |
 
+### [bootinit_tables_f2.c](bootinit_tables_f2.c)
+
+**File 2 only.**
+
 ### [boottask.c](boottask.c)
 
 | Function | What it does |
@@ -99,6 +103,14 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `init_transition_frontend` | Starts the front end and loads the demo's shared textures |
 | `run_boot_sequence` | The boot sequence: controllers, memory card, hard disk, then the logos, then the title (DEMO.BIN) |
 | `forward_frontend_transition_task` | Runs the boot sequence for the task |
+
+### [engine_param_tables_f1.c](engine_param_tables_f1.c)
+
+**File 1 only.**
+
+### [engine_param_tables_f2.c](engine_param_tables_f2.c)
+
+**File 2 only.**
 
 ### [frame.c](frame.c)
 

@@ -148,6 +148,14 @@ Drafts that do not match the game yet: `queue_sound_bank_transfers`, `se_pad16`,
 | `func_001AACC0` | Looks a file name up in the table of 1397 names at gRoomPartNames (the movie player's lookup) |
 | `func_001B7FF0` | Plays sound 4 of bank 0 with default settings |
 
+### [sebank_tables_f1.c](sebank_tables_f1.c)
+
+**File 1 only.**
+
+### [sebank_tables_f2.c](sebank_tables_f2.c)
+
+**File 2 only.**
+
 ### [sound_p.c](sound_p.c)
 
 | Function | What it does |
