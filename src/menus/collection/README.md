@@ -171,6 +171,22 @@ Drafts that do not match the game yet: `func_00544EB0`.
 
 **File 1 only.**
 
+### [demo_ptr_tables_f1.c](demo_ptr_tables_f1.c)
+
+**File 1 only.**
+
+### [demo_ptr_tables_f2.c](demo_ptr_tables_f2.c)
+
+**File 2 only.**
+
+### [demo_table_data_f1.c](demo_table_data_f1.c)
+
+**File 1 only.**
+
+### [demo_table_data_f2.c](demo_table_data_f2.c)
+
+**File 2 only.**
+
 ### [flags_f2.c](flags_f2.c)
 
 **File 2 only.**

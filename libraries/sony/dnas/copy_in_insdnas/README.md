@@ -11,5 +11,6 @@ Built into the disc check installer (File 2). Only File 2 has it, so these files
 | File | Game | Functions |
 |---|---|---|
 | [dnas_glue_f2.c](dnas_glue_f2.c) | File 2 only | `func_006B10B0`, `func_006D6A78` |
+| [insdnas_rsa_tables_f2.c](insdnas_rsa_tables_f2.c) | File 2 only |  |
 
 Made by `tools/signs.py`.

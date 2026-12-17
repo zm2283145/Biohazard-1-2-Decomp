@@ -120,6 +120,14 @@ Drafts that do not match the game yet: `palette_ng_sub`.
 | `cmd_dakuten` | The dakuten key (゛): on the hiragana, katakana and half-width katakana boards, joins the mark to the kana before the cursor; elsewhere, or when that kana takes ... |
 | `cmd_handakuten` | The handakuten key (゜): the same as cmd_dakuten, with the p-sound mark |
 
+### [romaji_tables_f1.c](romaji_tables_f1.c)
+
+**File 1 only.**
+
+### [romaji_tables_f2.c](romaji_tables_f2.c)
+
+**File 2 only.**
+
 ### [soft_keyboard_steps_f2.c](soft_keyboard_steps_f2.c)
 
 **File 2 only.**

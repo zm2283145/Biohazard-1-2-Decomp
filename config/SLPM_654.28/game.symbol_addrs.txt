@@ -1107,7 +1107,8 @@ Effect_UpdateSpinParticle = 0x00548110; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 release_room_gated_effect_slot = 0x00548270; // type:func guess
 // src: COMMUNITY unverified community label (high)
-emit_bounded_jittered_effect7b_burst_with_mode_selected_delay_candidate = 0x005482A0; // type:func
+// src: BEHAVIOUR spawns a jittered burst of 0x7B child effects around pos
+Eff_SpawnJitterBurst7B = 0x005482A0; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (confirmed/static)
 release_room_gated_slot = 0x00548D50; // type:func guess
@@ -1132,7 +1133,8 @@ find_segment_sphere_boundary_point_with_additional_admission_margin_candidate = 
 // src: COMMUNITY unverified community label (high)
 constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate = 0x0054BF70; // type:func
 // src: COMMUNITY unverified community label (high)
-find_nearest_two_sided_triangle_segment_hit_in_record_list_candidate = 0x0054D150; // type:func
+// src: BEHAVIOUR finds nearest two-sided triangle hit along segment in list
+Coll_FindNearestTriHit = 0x0054D150; // type:func
 // src: COMMUNITY unverified community label (high)
 any_triangle_segment_hit = 0x0054D360; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -1748,7 +1750,8 @@ rewrite_code_line = 0x00572B70; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 close_selected_task_resource_and_clear_actor_session_state_candidate_00572BF0 = 0x00572BF0; // type:func
 // src: COMMUNITY unverified community label (probable)
-randomize_eight_scenario_flags_and_one_of_four_session_flags_candidate = 0x00572CB0; // type:func
+// src: BEHAVIOUR picks one of 22 8-flag scenario presets and one of four player flags
+Job_RandomizeEightFlags = 0x00572CB0; // type:func
 // src: COMMUNITY unverified community label (probable)
 track_room_counter_in_two_callback604b30_children_candidate = 0x00572ED0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -2168,7 +2171,8 @@ tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate =
 // src: COMMUNITY unverified community label (confirmed)
 tick_message_with_optional_notification = 0x005875C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-tick_room18_visit_gate_and_channel_zero_transition_callback_candidate = 0x00587770; // type:func
+// src: BEHAVIOUR tracks room 0x18 visit count and claims slot 0 to set flags
+Job_StepRoom18VisitGate = 0x00587770; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_channel_one_transition_message_and_flag_cleanup_sequence_candidate = 0x00587940; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2642,7 +2646,8 @@ select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_i
 // src: COMMUNITY unverified community label (probable)
 select_actor_resource_pose_motion_and_secondary_channel_pair_candidate = 0x005A69B0; // type:func
 // src: COMMUNITY unverified community label (probable)
-tick_actor_directional_pose_four_track_combinations_candidate = 0x005A6E30; // type:func
+// src: BEHAVIOUR evaluates four directional pose track combinations and blends nodes
+Char_StepDirectionalPose = 0x005A6E30; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 initialize_128_room_shared_counter_rows = 0x005A7450; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -2671,7 +2676,8 @@ resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candi
 // src: BEHAVIOUR aligns an attached item matrix and offset to a normalized character bone
 Item_FollowBoneBasis = 0x005A83D0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-emit_periodic_random_resource_effect_at_owner_joint_during_motion_d0_candidate = 0x005A8830; // type:func
+// src: BEHAVIOUR emits periodic bone-15 effects during motion clip 0xD0
+Eff_StepBonePeriodicD0 = 0x005A8830; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate = 0x005A89C0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -2776,7 +2782,8 @@ spawn_effect_by_id_palette_with_optional_vector_and_counter_candidate = 0x005AFD
 // src: COMMUNITY unverified community label (probable)
 route_variant_e_motion_specific_callback_parameters_candidate = 0x005AFDF0; // type:func
 // src: COMMUNITY unverified community label (probable)
-tick_variant_e_actor_and_dispatch_primary_action_candidate = 0x005AFE80; // type:func
+// src: BEHAVIOUR runs variant-E actor per-frame hit, floor, action, and sync steps
+Room_StepVariantEActor = 0x005AFE80; // type:func
 // src: COMMUNITY unverified community label (probable)
 initialize_variant_e_actor_motion_flags_and_surface_state_candidate = 0x005B0060; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -3779,7 +3786,8 @@ preempt_actor_control_or_select_secondary74_or7a_by_f80_bit2_candidate = 0x005F5
 // src: COMMUNITY unverified community label (high)
 seed_actor_cdd_and_edge_timer = 0x005F5D20; // type:func guess
 // src: COMMUNITY unverified community label (high)
-apply_actor_cdd_countdown_policy_and_select_edge_secondary82_or83_candidate = 0x005F5D70; // type:func
+// src: BEHAVIOUR ticks 0xCDD struggle counter and routes edge buttons to 0x82 or 0x83
+Char_StepCddEdgeAction = 0x005F5D70; // type:func
 // src: COMMUNITY unverified community label (high)
 select_actor_secondary81_from_f7c_bit8_candidate = 0x005F5F40; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -4148,7 +4156,8 @@ consume_sequenced_action_latch_or_expire_to_primary_idle_candidate = 0x0061B1D0;
 // src: COMMUNITY unverified community label (high)
 publish_action_cancel_marker = 0x0061B320; // type:func guess
 // src: COMMUNITY unverified community label (high)
-prioritize_actor_controls_with_local_exclusion_and_dual_edge_requests_candidate = 0x0061B360; // type:func
+// src: BEHAVIOUR evaluates prioritized player controls with D_0048BF7E exclusion
+Char_PrioritizeControls = 0x0061B360; // type:func
 // src: COMMUNITY unverified community label (high)
 prioritize_actor_controls = 0x0061B580; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -4164,7 +4173,8 @@ prioritize_short_control_chain = 0x0061BE30; // type:func guess
 // src: COMMUNITY unverified community label (high)
 prioritize_short_control_chain_then_hold = 0x0061BF60; // type:func guess
 // src: COMMUNITY unverified community label (high)
-run_release_control_policy_after_secondary_clip101c_threshold_candidate = 0x0061C090; // type:func
+// src: BEHAVIOUR evaluates release and movement controls past clip 0x101C frame 6
+Char_StepClip101CRelease = 0x0061C090; // type:func
 // src: COMMUNITY unverified community label (high)
 synthesize_f78_bit20_for_action_b2_and_probe_contact_transition_candidate = 0x0061C270; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -4398,7 +4408,8 @@ select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate = 0x006
 // src: COMMUNITY unverified community label (probable)
 set_actor_flag400_and_reset_motion_candidate = 0x0062E2D0; // type:func
 // src: COMMUNITY unverified community label (probable)
-actor_recovery_or_action_four_transition_candidate = 0x0062E2F0; // type:func
+// src: BEHAVIOUR enters downed state or action 4 death after clearing poison and bleed
+Char_EnterDownOrDead = 0x0062E2F0; // type:func
 // src: COMMUNITY unverified community label (high)
 adjust_actor_signed_health_with_mode_clamp_and_zero_result_candidate = 0x0062E4F0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -7423,3 +7434,9 @@ Npc_DispatchCommandStep = 0x00652910; // type:func
 Eff_PlaySoundCrossHeight = 0x006C7490; // type:func
 // src: BEHAVIOUR picks near or far action triple from D_007093F0 and random wait
 Scr_PickRangeAction = 0x006D3DD0; // type:func
+// src: BEHAVIOUR checks whether actor reached matching type-6 lift floor zone
+Zone_CheckLiftFloor = 0x00550F10; // type:func
+// src: BEHAVIOUR steps keyframed vertical camera offset while override mode 5 is active
+Task_StepCamHeightCurve = 0x005A94E0; // type:func
+// src: BEHAVIOUR steps up to two scripted bone-angle interpolation slots
+Scr_StepNodeAnglePair = 0x006D4480; // type:func

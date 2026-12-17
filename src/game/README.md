@@ -17,12 +17,12 @@ Built into GAME.BIN, SINGLE.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or
 | [enemies/](enemies) | One folder or file per enemy, and what they share | 2,055 |
 | [game_flow/](game_flow) | Starting a game, changing rooms, event flags, record points, the results | 271 |
 | [items/](items) | Items in the room and in the inventory | 230 |
-| [not_sorted_yet/](not_sorted_yet) | Code whose place nobody has worked out yet | 804 |
+| [not_sorted_yet/](not_sorted_yet) | Code whose place nobody has worked out yet | 812 |
 | [other_characters/](other_characters) | Characters the computer plays | 185 |
 | [partner_ai/](partner_ai) | The partners the computer plays offline: choosing a goal, walking, fighting, using items, talking | 280 |
-| [player/](player) | The players' characters: moving, getting hurt, struggling free, pushing things | 1,317 |
-| [rooms/](rooms) | Collision, room objects and lighting | 263 |
-| [scripts/](scripts) | The scripts that run a room's events | 482 |
+| [player/](player) | The players' characters: moving, getting hurt, struggling free, pushing things | 1,321 |
+| [rooms/](rooms) | Collision, room objects and lighting | 264 |
+| [scripts/](scripts) | The scripts that run a room's events | 483 |
 | [sound/](sound) | Sound effects | 40 |
 | [talk/](talk) | Spoken lines and when they are said | 139 |
 | [weapons/](weapons) | Weapons and ammunition: a character aiming, firing, firing again and putting the weapon away | 19 |
@@ -37,9 +37,33 @@ Built into GAME.BIN, SINGLE.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or
 
 **File 2 only.**
 
+### [ik_npc_tables_f1.c](ik_npc_tables_f1.c)
+
+**File 1 only.**
+
+### [ik_npc_tables_f2.c](ik_npc_tables_f2.c)
+
+**File 2 only.**
+
 ### [motion_tables.c](motion_tables.c)
 
 ### [player_task_tables_f2.c](player_task_tables_f2.c)
+
+**File 2 only.**
+
+### [scenario_sebank_tables_f1.c](scenario_sebank_tables_f1.c)
+
+**File 1 only.**
+
+### [scenario_sebank_tables_f2.c](scenario_sebank_tables_f2.c)
+
+**File 2 only.**
+
+### [snd_def_tables_f1.c](snd_def_tables_f1.c)
+
+**File 1 only.**
+
+### [snd_def_tables_f2.c](snd_def_tables_f2.c)
 
 **File 2 only.**
 

@@ -412,6 +412,8 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [ps2_rna_scan2.c](ps2_rna_scan2.c) | Both games | `PS2RNA_FinishIopSnd` |
 | [ps2rna.c](ps2rna.c) | Both games | `PS2RNA_SetupVoice`, `ps2rna_init_psj`, `ps2rna_finish_psj` |
 | [ps2rna_scan.c](ps2rna_scan.c) | Both games | `PS2RNA_Flush` |
+| [ps2rna_tables_f1.c](ps2rna_tables_f1.c) | File 1 only |  |
+| [ps2rna_tables_f2.c](ps2rna_tables_f2.c) | File 2 only |  |
 | [stubDecode_f2.c](stubDecode_f2.c) | File 2 only | `stubDecode`, `NetISetBufferSize` |
 
 Made by `tools/signs.py`.

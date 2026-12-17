@@ -104,11 +104,27 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `run_boot_sequence` | The boot sequence: controllers, memory card, hard disk, then the logos, then the title (DEMO.BIN) |
 | `forward_frontend_transition_task` | Runs the boot sequence for the task |
 
+### [engine_const_tables_f1.c](engine_const_tables_f1.c)
+
+**File 1 only.**
+
+### [engine_const_tables_f2.c](engine_const_tables_f2.c)
+
+**File 2 only.**
+
 ### [engine_param_tables_f1.c](engine_param_tables_f1.c)
 
 **File 1 only.**
 
 ### [engine_param_tables_f2.c](engine_param_tables_f2.c)
+
+**File 2 only.**
+
+### [engine_table_data_f1.c](engine_table_data_f1.c)
+
+**File 1 only.**
+
+### [engine_table_data_f2.c](engine_table_data_f2.c)
 
 **File 2 only.**
 

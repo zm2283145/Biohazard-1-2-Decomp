@@ -121,6 +121,22 @@ Drafts that do not match the game yet: `func_007D4B30`.
 |---|---|
 | `Lb_shop_init` |  |
 
+### [netaq_ptr_tables_f1.c](netaq_ptr_tables_f1.c)
+
+**File 1 only.**
+
+### [netaq_ptr_tables_f2.c](netaq_ptr_tables_f2.c)
+
+**File 2 only.**
+
+### [netaq_table_data_f1.c](netaq_table_data_f1.c)
+
+**File 1 only.**
+
+### [netaq_table_data_f2.c](netaq_table_data_f2.c)
+
+**File 2 only.**
+
 ### [own1_f2.c](own1_f2.c)
 
 **File 2 only.**

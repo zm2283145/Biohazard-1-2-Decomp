@@ -10,10 +10,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [commands/](commands) | Starting, refusing and cancelling a character's actions | 78 |
+| [commands/](commands) | Starting, refusing and cancelling a character's actions | 79 |
 | [hurt/](hurt) | Falling, getting up, being shoved and dying | 25 |
 | [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 84 |
-| [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 77 |
+| [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 79 |
 | [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 99 |
 | [struggle/](struggle) | Breaking free of a grab (button mashing) | 40 |
 
@@ -255,6 +255,7 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 | `select_scripted_animation_tick_factor_one_or_half_from_b40` | The animation speed: 1, or a half while byte 0xB40 is set |
 | `select_scripted_blend_duration_factor_one_or_two_from_b40` | The factor for blend times: 1, or 2 while byte 0xB40 is set |
 | `reset_room_entity_payload_and_owner_change_queue_counts` |  |
+| `Char_EnterDownOrDead` | Enters downed state (or action 4 death when idle) after clearing poison/bleed and setting the down timer |
 
 Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window`.
 
@@ -985,7 +986,7 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 |---|---|
 | `func_00640100` | Resets an actor's per-room state when it changes rooms: clears its flags and speed, clears its twelve motion layers, clears the link words at 0xCF0 to 0xCF8 ... |
 | `func_00641A80` | Action handler of a player: step 0 enters state 0x1A (byte 0x54B) and falls into step 1, which starts motion 0x205D, blending over 6 frames unless it comes ... |
-| `func_00641C10` | The same steps as func_00641A80 with motion 0x205E, asking func_00550F10 with 1 |
+| `func_00641C10` | The same steps as func_00641A80 with motion 0x205E, asking Zone_CheckLiftFloor with 1 |
 | `func_00644680` | Action handler: step 0 enters state 0xD, step 1 starts motion 0x204B and starts adding up the root motion's x, step 2 adds each frame's move until the sum ... |
 | `func_00645DD0` | Action handler for entering a door: step 0 enters state 0xB, requests the room owner when the actor has the byte at 0xABA, remembers the door spot from the ... |
 | `func_00647490` | Action handler: step 0 refreshes the actor's class, moves it to its saved position and starts the effect, step 1 starts motion 0x205D or 0x205E by the action ... |

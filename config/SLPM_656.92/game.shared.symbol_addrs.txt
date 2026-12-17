@@ -68,7 +68,8 @@ func_00547AA0 = 0x00547460; // type:func
 func_00547E10 = 0x005477D0; // type:func
 func_00547F30 = 0x005478F0; // type:func
 Effect_UpdateSpinParticle = 0x00547AD0; // type:func guess
-emit_bounded_jittered_effect7b_burst_with_mode_selected_delay_candidate = 0x00547C60; // type:func
+// src: BEHAVIOUR spawns a jittered burst of 0x7B child effects around pos
+Eff_SpawnJitterBurst7B = 0x00547C60; // type:func
 spawn_effect_7a = 0x00547E30; // type:func guess
 func_00548520 = 0x00547EE0; // type:func
 init_effect_0d = 0x005481B0; // type:func guess
@@ -87,7 +88,8 @@ Hit_TestSegmentSphere = 0x00549BC0; // type:func
 find_segment_sphere_boundary_point_with_additional_admission_margin_candidate = 0x00549D50; // type:func
 Coll_GetPairKind = 0x0054AD50; // type:func
 Coll_Grid1CellsOnSegment = 0x0054B590; // type:func
-find_nearest_two_sided_triangle_segment_hit_in_record_list_candidate = 0x0054B7E0; // type:func
+// src: BEHAVIOUR finds nearest two-sided triangle hit along segment in list
+Coll_FindNearestTriHit = 0x0054B7E0; // type:func
 any_triangle_segment_hit = 0x0054B9F0; // type:func guess
 query_grid_b_first_list_with_triangle_segment_hit_candidate = 0x0054BAB0; // type:func
 Coll_IsLineBlocked = 0x0054BB80; // type:func
@@ -109,7 +111,8 @@ func_00550220 = 0x0054F210; // type:func
 func_005508A0 = 0x0054F8F0; // type:func
 Zone_PlaceActorAtLift = 0x0054FD40; // type:func
 func_00550E90 = 0x0054FEE0; // type:func
-func_00550F10 = 0x0054FF60; // type:func
+// src: BEHAVIOUR checks whether actor reached matching type-6 lift floor zone
+Zone_CheckLiftFloor = 0x0054FF60; // type:func
 func_005510C0 = 0x00550110; // type:func
 resolve_interaction_pose_through_two_id_banks_candidate = 0x00550650; // type:func
 dispatch_interaction_update_mode_zero_through_five_adapter_candidate = 0x00550690; // type:func
@@ -641,7 +644,8 @@ resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candi
 // src: BEHAVIOUR aligns an attached item matrix and offset to a normalized character bone
 Item_FollowBoneBasis = 0x005A9900; // type:func
 func_005A8590 = 0x005A9AC0; // type:func
-emit_periodic_random_resource_effect_at_owner_joint_during_motion_d0_candidate = 0x005A9D70; // type:func
+// src: BEHAVIOUR emits periodic bone-15 effects during motion clip 0xD0
+Eff_StepBonePeriodicD0 = 0x005A9D70; // type:func
 start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate = 0x005A9F00; // type:func
 request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate = 0x005AA0C0; // type:func
 create_flag_gated_periodic_effect_task_at_source_payload_xyz_candidate = 0x005AA360; // type:func
@@ -2237,7 +2241,8 @@ func_006D4040 = 0x006DE570; // type:func
 func_006D4330 = 0x006DE7C0; // type:func
 func_006D4380 = 0x006DE810; // type:func
 func_006D4410 = 0x006DE8A0; // type:func
-func_006D4480 = 0x006DE910; // type:func
+// src: BEHAVIOUR steps up to two scripted bone-angle interpolation slots
+Scr_StepNodeAnglePair = 0x006DE910; // type:func
 dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate = 0x006DEAD0; // type:func
 edit_selected_halfword_digit_with_wrapping_and_four_column_cursor_candidate = 0x006DFD40; // type:func
 // src: BEHAVIOUR callback task turning a bound room model slot around Y along D_0023AAF0 keyframes

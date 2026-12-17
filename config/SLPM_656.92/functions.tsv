@@ -84,7 +84,7 @@ game	005478F0	8	func_00547F30	C
 game	00547910	112	Eff_StepSpinShrinkFade	C	627B00
 game	00547AD0	88	Effect_UpdateSpinParticle	C	627B00
 game	00547C30	11	func_00547C30	C	627920 626970
-game	00547C60	113	emit_bounded_jittered_effect7b_burst_with_mode_selected_delay_candidate	left	627180
+game	00547C60	113	Eff_SpawnJitterBurst7B	C	627180
 game	00547E30	41	spawn_effect_7a	C	627170 5F2B60 547C60
 game	00547EE0	179	func_00548520	left	5F2B60 627170 5481B0 627180
 game	005481B0	45	init_effect_0d	C	627B60
@@ -120,7 +120,7 @@ game	0054ADF0	301	func_0054ADF0	left	54B2B0 549A00 6CDD10 54C600 548F20 548FE0 5
 game	0054B2B0	142	func_0054B2B0	left	
 game	0054B4F0	39	func_0054B4F0	C	68C650
 game	0054B590	145	Coll_Grid1CellsOnSegment	C	
-game	0054B7E0	132	find_nearest_two_sided_triangle_segment_hit_in_record_list_candidate	left	549380
+game	0054B7E0	132	Coll_FindNearestTriHit	C	549380
 game	0054B9F0	48	any_triangle_segment_hit	C	549380
 game	0054BAB0	49	query_grid_b_first_list_with_triangle_segment_hit_candidate	C	54B590 54B7E0
 game	0054BB80	42	Coll_IsLineBlocked	C	54B590 54B9F0
@@ -161,7 +161,7 @@ game	0054F210	439	func_00550220	left	543730 597380
 game	0054F8F0	276	func_005508A0	left	543DC0
 game	0054FD40	103	Zone_PlaceActorAtLift	C	
 game	0054FEE0	32	func_00550E90	C	
-game	0054FF60	105	func_00550F10	left	54FEE0
+game	0054FF60	105	Zone_CheckLiftFloor	C	54FEE0
 game	00550110	272	func_005510C0	left	
 game	00550550	64	find_fixed_interaction_pose	C	
 game	00550650	15	resolve_interaction_pose_through_two_id_banks_candidate	C	550550 550110
@@ -1120,7 +1120,7 @@ game	005A96D0	48	expire_resource_visual_task_when_timer_or_owner_action_gate_fai
 game	005A9790	91	resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate	C	588B20 588BF0 564FA0 5A9900
 game	005A9900	111	Item_FollowBoneBasis	left	
 game	005A9AC0	170	func_005A8590	left	564FA0 5B3B70 564B20 545800
-game	005A9D70	98	emit_periodic_random_resource_effect_at_owner_joint_during_motion_d0_candidate	left	5AFCA0 545800
+game	005A9D70	98	Eff_StepBonePeriodicD0	C	5AFCA0 545800
 game	005A9F00	109	start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate	C	588650 543080 585E20 545800
 game	005AA0C0	168	request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate	C	
 game	005AA360	19	create_flag_gated_periodic_effect_task_at_source_payload_xyz_candidate	C	545910
@@ -4604,7 +4604,7 @@ game	006DE5B0	131	func_006DE5B0	left	611330 614680 63AA90 6DE8A0 6140B0 615A40 6
 game	006DE7C0	19	func_006D4330	C	
 game	006DE810	36	func_006D4380	C	6DE5A0
 game	006DE8A0	28	func_006D4410	C	
-game	006DE910	112	func_006D4480	left	55EF50
+game	006DE910	112	Scr_StepNodeAnglePair	C	55EF50
 game	006DEAD0	271	dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate	C	57D840 57DC40
 game	006DEF10	18	func_006DEF10	C	63B140 65D140
 game	006DEF60	2	func_006DEF60	C	

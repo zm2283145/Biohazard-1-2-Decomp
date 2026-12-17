@@ -8,6 +8,30 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [game_const_tables_f1.c](game_const_tables_f1.c)
+
+**File 1 only.**
+
+### [game_const_tables_f2.c](game_const_tables_f2.c)
+
+**File 2 only.**
+
+### [game_ptr_tables_f1.c](game_ptr_tables_f1.c)
+
+**File 1 only.**
+
+### [game_ptr_tables_f2.c](game_ptr_tables_f2.c)
+
+**File 2 only.**
+
+### [game_table_data_f1.c](game_table_data_f1.c)
+
+**File 1 only.**
+
+### [game_table_data_f2.c](game_table_data_f2.c)
+
+**File 2 only.**
+
 ### [hud_param_tables_f1.c](hud_param_tables_f1.c)
 
 **File 1 only.**

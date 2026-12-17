@@ -8,6 +8,14 @@ Built into DEMO.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [demo_const_tables_f1.c](demo_const_tables_f1.c)
+
+**File 1 only.**
+
+### [demo_const_tables_f2.c](demo_const_tables_f2.c)
+
+**File 2 only.**
+
 ### [demo_param_tables_f1.c](demo_param_tables_f1.c)
 
 **File 1 only.**

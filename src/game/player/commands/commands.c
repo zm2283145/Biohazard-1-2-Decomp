@@ -17,6 +17,7 @@
 #include "vu0.h"
 #include "shot.h"
 #include "gamedecl.h"
+#include "batch_gameplay_step.h"
 
 void Char_SaveStart(DrawObjFull *o);
 s32 gate_control_request_consumption_by_local_input_candidate(DrawObjFull *o);
@@ -532,3 +533,63 @@ s32 func_005F60C0(void) {
 s32 func_005F61B0(void) {
     return 0;
 }
+
+#ifndef VERSION_F2
+/* Ticks the 0xCDD struggle counter for motion set 0x304 and routes edge buttons 8 or 4 to action 0x82 or 0x83. */
+s32 Char_StepCddEdgeAction(DrawObjFull *actor) {
+    CddActorView *o = (CddActorView *)actor;
+    u8 prev;
+
+    if (actor_primary_transition_disabled_zero_stub_f680(actor) != 0) {
+        return 1;
+    }
+    if (lookup_actor_current_descriptor_motion_variant_entry_candidate(actor, 0x304) != 0) {
+        if (o->lockDir != 0) {
+            o->edgeBtns &= ~0xF;
+            o->heldBtns &= ~0xF;
+        }
+        switch (o->act[2]) {
+        case 0:
+            if (o->motionKind != 0x31) {
+                o->cdd = 10;
+                o->timer = D_00306590.unkC ? 15 : 30;
+            }
+            break;
+        case 1:
+        case 2:
+            prev = o->cdd;
+            if (o->timer-- <= 0) {
+                o->timer = D_00306590.unkC ? 15 : 30;
+                o->cdd = 10;
+            }
+            if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(actor) <= 0) {
+                o->act[0] = 1;
+                o->act[1] = 0xD6;
+                o->act[2] = 0;
+                o->act[3] = 0;
+                Char_SaveStart(actor);
+            } else if (o->cdd != prev) {
+                o->timer = D_00306590.unkC ? 15 : 30;
+            }
+            break;
+        }
+    }
+    if (o->edgeBtns & 8) {
+        o->act[0] = 1;
+        o->act[1] = 0x82;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        return 1;
+    }
+    if (o->edgeBtns & 4) {
+        o->act[0] = 1;
+        o->act[1] = 0x83;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        return 1;
+    }
+    return 0;
+}
+#endif

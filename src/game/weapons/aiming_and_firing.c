@@ -14,7 +14,7 @@
 #ifdef VERSION_F2
 #define evaluate_curve_matrix func_0055FB50
 #define select_actor_resource_pose_motion_and_secondary_channel_pair_candidate func_005A7050
-#define tick_actor_directional_pose_four_track_combinations_candidate func_005A7530
+#define Char_StepDirectionalPose func_005A7530
 #define Player_PutAwayHandItem func_00631C50
 #define select_actor_resource_action_exit_by_locality_and_flag2_candidate func_00557680
 #define consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate func_005C9740
@@ -76,7 +76,7 @@ void Char_SaveStart(DrawObjFull *o);
 void Char_StartMotion(DrawObjFull *o, s16 id, f32 a, f32 b);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
-u8 tick_actor_directional_pose_four_track_combinations_candidate(DrawObjFull *o, f32 speed);
+u8 Char_StepDirectionalPose(DrawObjFull *o, f32 speed);
 void select_actor_resource_pose_motion_and_secondary_channel_pair_candidate(DrawObjFull *o, s32 a);
 u8 evaluate_curve_matrix(void *model, void *curves, f32 time);
 void request_actor_sound_or_class1_remap(DrawObjFull *o, s32 sound);
@@ -279,7 +279,7 @@ void Char_StepAim(DrawObjFull *o) {
         if (o->unkBCA[3] != height) {
             o->act[2] = AIM_STEP(0xA);
         } else if (flags) {
-            tick_actor_directional_pose_four_track_combinations_candidate(o, 1.0f);
+            Char_StepDirectionalPose(o, 1.0f);
         } else {
             tick_actor_animation_tracks_candidate(o, 1.0f);
         }
@@ -396,7 +396,7 @@ void Char_StepFire(DrawObjFull *o) {
         o->act[2]++;
         break;
     case 0x15:
-        done = tick_actor_directional_pose_four_track_combinations_candidate(o, o->unkBA8);
+        done = Char_StepDirectionalPose(o, o->unkBA8);
         if (!(flags & 8)) {
             if (done == 1) {
                 o->unkBA8 = 1.0f;
@@ -1016,7 +1016,7 @@ void Char_StepAimMotion(DrawObjFull *o) {
         break;
     case 2:
         if (flags & 2) {
-            if (tick_actor_directional_pose_four_track_combinations_candidate(o, o->unkBA8) > 0) {
+            if (Char_StepDirectionalPose(o, o->unkBA8) > 0) {
                 /* RETURN_TO_AIM spelled out: here each arm leaves the function by itself */
                 if (IS_AIMED_LOCALLY(o)) {
                     o->act[0] = 2;
@@ -1187,13 +1187,13 @@ void Char_StepBurstFire(DrawObjFull *o) {
         if (o->unkC != 0) {
             o->unkC--;
             o->act[2] = 0x14;
-            tick_actor_directional_pose_four_track_combinations_candidate(o, 0.1f);
-        } else if (tick_actor_directional_pose_four_track_combinations_candidate(o, o->unkBA8) == 1) {
+            Char_StepDirectionalPose(o, 0.1f);
+        } else if (Char_StepDirectionalPose(o, o->unkBA8) == 1) {
             RETURN_TO_AIM(o);
         }
         break;
     case 0x16:
-        if (tick_actor_directional_pose_four_track_combinations_candidate(o, o->unkBA8) == 1) {
+        if (Char_StepDirectionalPose(o, o->unkBA8) == 1) {
             RETURN_TO_AIM(o);
         }
         break;

@@ -21,6 +21,7 @@
 #include "doormot.h"
 #include "shot.h"
 #include "model.h"
+#include "batch_gameplay_step.h"
 
 extern u8 *D_00360104[];
 
@@ -1113,3 +1114,65 @@ void reset_room_entity_payload_and_owner_change_queue_counts(void) {
     ((s32 *)D_0070F8B0)[0] = 0;
     ((s32 *)D_0070F8B0)[1] = 0;
 }
+
+#ifndef VERSION_F2
+/* Enters downed state (or action 4 death when idle) after clearing poison/bleed and setting the down timer. */
+void Char_EnterDownOrDead(DrawObjFull *actor, u8 kind) {
+    DownActorView *o = (DownActorView *)actor;
+
+    o->status &= ~0x38;
+    o->status |= 0x80;
+    o->downTimer = D_00306590.unkC ? 3600 : 7200;
+    Char_Recover(actor, 5);
+    Char_Recover(actor, 8);
+    if (is_locally_controlled_actor(actor) == 1) {
+        clear_gameplay_ui_owner_gate_and_close_candidate();
+    }
+    if (is_idle() == 1) {
+        o->status &= ~0x80;
+        o->status |= 0x40000000;
+        Char_DropHeldItems(actor, 0);
+        o->motionKind = 0xA0;
+        o->act[0] = 4;
+        o->act[1] = 0;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        serialize_actor_state_message_candidate(actor, 1);
+        Char_DropHeldItems(actor, 0);
+        return;
+    }
+    refresh_actor_b9b_class_from_flags_and_percentage_candidate(actor);
+    o->lifeState = 2;
+    switch (kind) {
+    case 0:
+        o->act[0] = 3;
+        o->act[1] = 0x11;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        break;
+    case 1:
+        o->act[0] = 3;
+        o->act[1] = 0x10;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        break;
+    case 2:
+    default:
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        Char_StartMotion(actor, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(actor);
+        break;
+    }
+    serialize_actor_state_message_candidate(actor, 1);
+    set_actor_flag400_and_reset_motion_candidate(actor);
+}
+#endif

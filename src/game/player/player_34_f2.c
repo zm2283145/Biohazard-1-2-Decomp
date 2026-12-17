@@ -55,7 +55,7 @@ extern u8 D_007200A0[];
 void request_spatial_actor_sound_bank12(ActorF2 *a, s32 bank, s32 id);
 void func_00678E60(ActorF2 *a, s32 motion, s32 mode);
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
-u8 func_00550F10(s32 which, ActorF2 *o);
+#include "lift_zone.h"
 s32 Thing_GetTargetAngle(ActorF2 *t, ActorF2 *target);
 s32 is_locally_controlled_actor(ActorF2 *a);
 void func_0058E9B0(ActorF2 *a);
@@ -191,8 +191,8 @@ void func_00640100(ActorF2 *a) {
 }
 
 /* Action handler of a player: step 0 enters state 0x1A (byte 0x54B) and falls into step 1, which starts motion 0x205D,
-   blending over 6 frames unless it comes from motion 0x205C. When the motion has ended, step 3 asks func_00550F10 with
-   0: on 1 it plays on from step 2, otherwise it goes to action 1 step 0x34. */
+   blending over 6 frames unless it comes from motion 0x205C. When the motion has ended, step 3 asks
+   Zone_CheckLiftFloor with 0: on 1 it plays on from step 2, otherwise it goes to action 1 step 0x34. */
 void func_00641A80(ActorF2 *a) {
     a->unk546 |= 0xF;
     a->unk54F = 0;
@@ -218,7 +218,7 @@ void func_00641A80(ActorF2 *a) {
         }
         break;
     case 3:
-        switch (func_00550F10(0, a)) {
+        switch ((u8)Zone_CheckLiftFloor(0, (DrawObjFull *)a)) {
         case 0:
             a->act[0] = 1;
             a->act[1] = 0x34;
@@ -242,7 +242,7 @@ void func_00641A80(ActorF2 *a) {
     }
 }
 
-/* The same steps as func_00641A80 with motion 0x205E, asking func_00550F10 with 1. */
+/* The same steps as func_00641A80 with motion 0x205E, asking Zone_CheckLiftFloor with 1. */
 void func_00641C10(ActorF2 *a) {
     a->unk546 |= 0xF;
     a->unk54F = 0;
@@ -268,7 +268,7 @@ void func_00641C10(ActorF2 *a) {
         }
         break;
     case 3:
-        switch (func_00550F10(1, a)) {
+        switch ((u8)Zone_CheckLiftFloor(1, (DrawObjFull *)a)) {
         case 0:
             a->act[0] = 1;
             a->act[1] = 0x34;

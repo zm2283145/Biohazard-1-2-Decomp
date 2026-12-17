@@ -51,6 +51,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_005F60B0` | Returns 0 |
 | `func_005F60C0` | Returns 0 |
 | `func_005F61B0` | Returns 0 |
+| `Char_StepCddEdgeAction` | Ticks the 0xCDD struggle counter for motion set 0x304 and routes edge buttons 8 or 4 to action 0x82 or 0x83 |
 
 ### [commands_f1.c](commands_f1.c)
 

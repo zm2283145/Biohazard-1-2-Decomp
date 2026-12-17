@@ -121,5 +121,6 @@ void Npc_DispatchCommandStep(Npc *n);
 s32 Item_AppendOwnedToBank(s8 bank, u8 *extra, s32 extraCount);
 void Job_InitFourTargetPoses(Job *j, Character *o);
 void Eff_PlaySoundCrossHeight(Obj250L *fxIn);
+void Char_EnterDownOrDead(DrawObjFull *actor, u8 kind);
 
 #endif

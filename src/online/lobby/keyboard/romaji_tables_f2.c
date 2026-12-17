@@ -1,3 +1,4 @@
+/* FILE 2 ONLY | online > lobby > keyboard > romaji_tables_f2.c */
 /* FILE 2 | online > lobby > keyboard > romaji_tables_f2.c */
 /* NETWK.BIN: romaji-to-kana conversion table (hiragana, katakana, half-width). */
 #include "common.h"

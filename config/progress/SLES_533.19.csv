@@ -614,7 +614,7 @@ address,size,name,source
 0x5e3800,1120,,
 0x5e3c60,416,Zone_PlaceActorAtLift,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x5e3e00,136,func_00550E90,src/game/not_sorted_yet/not_sorted_yet_8.c
-0x5e3e90,432,,
+0x5e3e90,428,Zone_CheckLiftFloor,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x5e4040,1104,,
 0x5e4490,260,find_fixed_interaction_pose,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x5e45a0,64,,

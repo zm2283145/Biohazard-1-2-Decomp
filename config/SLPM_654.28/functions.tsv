@@ -118,7 +118,7 @@ game	00547F30	8	func_00547F30	C
 game	00547F50	112	Eff_StepSpinShrinkFade	C	621710
 game	00548110	88	Effect_UpdateSpinParticle	C	621710
 game	00548270	11	release_room_gated_effect_slot	C	621540 620530
-game	005482A0	113	emit_bounded_jittered_effect7b_burst_with_mode_selected_delay_candidate	left	620DB0
+game	005482A0	113	Eff_SpawnJitterBurst7B	C	620DB0
 game	00548470	41	spawn_effect_7a	C	620DA0 5E5B40 5482A0
 game	00548520	179	func_00548520	left	5E5B40 620DA0 5487F0 620DB0
 game	005487F0	45	init_effect_0d	C	621770
@@ -146,7 +146,7 @@ game	0054B520	38	Coll_GetPairKind	C
 game	0054B5C0	619	func_0054B5C0	left	549860 6BDEA0 54B520 636990 578300 5785B0 548D80 548E40 548DF0
 game	0054BF70	994	constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate	left	67E490 67E570 67D8B0 67DA50 67E790
 game	0054CF00	145	Coll_Grid1CellsOnSegment	C	
-game	0054D150	132	find_nearest_two_sided_triangle_segment_hit_in_record_list_candidate	left	5491E0
+game	0054D150	132	Coll_FindNearestTriHit	C	5491E0
 game	0054D360	48	any_triangle_segment_hit	C	5491E0
 game	0054D420	49	query_grid_b_first_list_with_triangle_segment_hit_candidate	C	54CF00 54D150
 game	0054D4F0	42	Coll_IsLineBlocked	C	54CF00 54D360
@@ -182,7 +182,7 @@ game	00550220	416	func_00550220	C	540700 590B40
 game	005508A0	276	func_005508A0	left	540CC0
 game	00550CF0	103	Zone_PlaceActorAtLift	C	
 game	00550E90	32	func_00550E90	C	
-game	00550F10	105	func_00550F10	left	550E90
+game	00550F10	105	Zone_CheckLiftFloor	C	550E90
 game	005510C0	228	func_005510C0	left	
 game	00551450	61	find_fixed_interaction_pose	C	
 game	00551550	15	resolve_interaction_pose_through_two_id_banks_candidate	C	551450 5510C0
@@ -569,7 +569,7 @@ game	00572970	21	compare_four_task_digit_bytes_against_code	C
 game	005729D0	104	edit_four_digit_task_values_and_cursor_from_input_candidate	left	572B70 574C00 574D30
 game	00572B70	30	rewrite_code_line	C	
 game	00572BF0	45	close_selected_task_resource_and_clear_actor_session_state_candidate_00572BF0	C	540CC0 5405F0 588E30
-game	00572CB0	134	randomize_eight_scenario_flags_and_one_of_four_session_flags_candidate	left	5403E0 5405F0 588E30
+game	00572CB0	134	Job_RandomizeEightFlags	C	5403E0 5405F0 588E30
 game	00572ED0	145	track_room_counter_in_two_callback604b30_children_candidate	C	543800 551690 5403E0 588E30
 game	00573120	745	advance_sixteen_bit_grid_toggle_interaction_task_candidate	C	5A7AF0 5A7AB0 551690 5A79E0 574C00 574ED0 574F30 574C10 5405F0 5403E0 588E30
 game	00573CD0	66	periodically_signal_callback605100_child	C	543800 551690 588E30
@@ -856,7 +856,7 @@ game	00587120	93	tick_selected_player_request8_message	C	589C20 540CC0 574ED0 57
 game	005872A0	81	tick_selected_player_target_pose_then_room_dependent_countdown_candidate	C	540CC0 5403E0 588E30
 game	005873F0	113	tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate	left	589C20 540CC0 574ED0 574C10 574F30 5405F0 588E30
 game	005875C0	105	tick_message_with_optional_notification	C	589B70 58EB70 540CC0 574ED0 574C10 574F30 5400E0 588E30
-game	00587770	115	tick_room18_visit_gate_and_channel_zero_transition_callback_candidate	left	634640 588E30 64E600 64EC30 5403E0 5405F0
+game	00587770	115	Job_StepRoom18VisitGate	C	634640 588E30 64E600 64EC30 5403E0 5405F0
 game	00587940	177	tick_channel_one_transition_message_and_flag_cleanup_sequence_candidate	left	589B70 588A00 64E600 64EC30 58EB70 574ED0 574C10 540CC0 574F30 5403E0 5405F0 588E30
 game	00587C10	144	tick_item135_admission_channel_two_prompt_and_delayed_consumption_candidate	left	589C20 5400E0 5889D0 540CC0 64E600 64EC30 574ED0 574C10 574F30 5403E0 5842A0 588E30
 game	00587E50	89	tick_message64_then_flag60	C	589C20 540CC0 574ED0 574C10 574F30 5403E0 5400E0 588E30
@@ -1174,7 +1174,7 @@ game	005A6630	57	set_head_node_height_by_mode	C
 game	005A6720	70	adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate	C	
 game	005A6840	89	select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class	left	55D060
 game	005A69B0	286	select_actor_resource_pose_motion_and_secondary_channel_pair_candidate	left	5A4490 5A3FB0 55CB90 55CB30
-game	005A6E30	110	tick_actor_directional_pose_four_track_combinations_candidate	left	543410 55CE10 55CB30 55C3D0
+game	005A6E30	110	Char_StepDirectionalPose	C	543410 55CE10 55CB30 55C3D0
 game	005A6FF0	204	Char_GetStrideFrame	left	5A42B0 5A40D0
 game	005A7320	75	Char_TakeStepMove	C	
 game	005A7450	28	initialize_128_room_shared_counter_rows	C	
@@ -1196,14 +1196,14 @@ game	005A81A0	48	expire_resource_visual_task_when_timer_or_owner_action_gate_fai
 game	005A8260	91	resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate	C	583C90 583D60 560E80 5A83D0
 game	005A83D0	111	Item_FollowBoneBasis	C	
 game	005A8590	167	func_005A8590	left	560E80 5609F0 5436F0
-game	005A8830	98	emit_periodic_random_resource_effect_at_owner_joint_during_motion_d0_candidate	left	5AD2D0 5436F0
+game	005A8830	98	Eff_StepBonePeriodicD0	C	5AD2D0 5436F0
 game	005A89C0	81	start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate	C	5837B0 540080 581320 5436F0
 game	005A8B10	144	request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate	C	
 game	005A8D50	19	create_flag_gated_periodic_effect_task_at_source_payload_xyz_candidate	C	543800
 game	005A8DA0	66	Zone_RunPeriodicEffect	C	540A10 5409B0 5AD2D0 5436F0
 game	005A8EB0	115	create_room_surface_tagged_lighting_record_at_selected_actor_interaction_proxy_anchor_candidate	C	680CA0 5436F0 551600 551820 5518B0 5E5B80 680D00
 game	005A9080	280	func_005A9080	C	5436F0 551600 551820
-game	005A94E0	104	func_005A94E0	left	5436F0
+game	005A94E0	104	Task_StepCamHeightCurve	C	5436F0
 game	005A9680	48	Task_HideTakenItem	C	5436F0
 game	005A9740	30	func_005A9740	C	
 game	005A97C0	49	func_005A97C0	C	
@@ -1271,7 +1271,7 @@ game	005AFC90	12	func_005AFC90	C
 game	005AFCC0	37	test_actor_below_surface_type81_query	C	5E5B40
 game	005AFD60	36	spawn_effect_by_id_palette_with_optional_vector_and_counter_candidate	C	620DA0
 game	005AFDF0	36	route_variant_e_motion_specific_callback_parameters_candidate	C	579240
-game	005AFE80	120	tick_variant_e_actor_and_dispatch_primary_action_candidate	left	579A40 60EB00 5B42A0 5B41C0 576690 54D4F0 5E5B40 5B46E0 62CA30 6031B0 577870 5B4970
+game	005AFE80	120	Room_StepVariantEActor	C	579A40 60EB00 5B42A0 5B41C0 576690 54D4F0 5E5B40 5B46E0 62CA30 6031B0 577870 5B4970
 game	005B0060	233	initialize_variant_e_actor_motion_flags_and_surface_state_candidate	left	54D4F0 5E5B40 5B4600 55C4E0 5B41C0
 game	005B0410	21	dispatch_variant_e_primary_one_after_shared_target_work_candidate	C	604750
 game	005B0470	95	variant_e_idle_motion0	C	603480 5B4600 55C4E0 5B3F70 55C030 5B3E00 604000 6033A0
@@ -2082,7 +2082,7 @@ game	005F5D00	2	func_005F5D00	C
 game	005F5D10	2	func_005F5D10	C	
 game	005F5D20	15	seed_actor_cdd_and_edge_timer	C	
 game	005F5D60	2	func_005F5D60	C	
-game	005F5D70	114	apply_actor_cdd_countdown_policy_and_select_edge_secondary82_or83_candidate	left	61DEF0 55D060 631060 635920
+game	005F5D70	114	Char_StepCddEdgeAction	C	61DEF0 55D060 631060 635920
 game	005F5F40	17	select_actor_secondary81_from_f7c_bit8_candidate	C	635920
 game	005F5F90	17	select_actor_secondary81_from_f7c_bit4_candidate	C	635920
 game	005F5FE0	2	func_005F5FE0	C	
@@ -2343,7 +2343,7 @@ game	0061AF60	117	actor_action_one_primary_state32	C	61D1F0 61DE60 61D9A0 61E3E0
 game	0061B140	35	actor_action_one_primary_states_0f_10_34_priorities	C	61DE60 61D9A0 61E460
 game	0061B1D0	82	consume_sequenced_action_latch_or_expire_to_primary_idle_candidate	left	64C620 635920 5A4490 55C4E0
 game	0061B320	14	publish_action_cancel_marker	C	64C620
-game	0061B360	134	prioritize_actor_controls_with_local_exclusion_and_dual_edge_requests_candidate	left	61DEF0 61D1E0 61D1F0 61DE60 61D9A0 635920 61C4F0 61C490 61C590 61C650
+game	0061B360	134	Char_PrioritizeControls	C	61DEF0 61D1E0 61D1F0 61DE60 61D9A0 635920 61C4F0 61C490 61C590 61C650
 game	0061B580	105	prioritize_actor_controls	C	61D1E0 61D1F0 61DE60 61D9A0 635920 61C4F0 61C490 61C590 61CCF0
 game	0061B730	102	prioritize_actor_controls_then_idle	C	61D1E0 61D1F0 61DE60 61D9A0 635920 61C4F0 61C590 61C650 61CD90
 game	0061B8D0	115	prioritize_actor_controls_then_hold	C	61D1E0 61D1F0 61DE60 61D9A0 635920 61C4F0 61C590 61CD90 61C650
@@ -2351,7 +2351,7 @@ game	0061BAA0	106	prioritize_actor_controls_then_enter	C	61D1E0 61D1F0 61DE60 61
 game	0061BC50	118	prioritize_actor_controls_then_escalate	C	61D1E0 61D1F0 61DE60 61D9A0 635920 61C590 61CD90 61C650
 game	0061BE30	76	prioritize_short_control_chain	C	61D1F0 61D9A0 635920 61C650
 game	0061BF60	73	prioritize_short_control_chain_then_hold	C	61D1F0 61D9A0 635920 61C650
-game	0061C090	117	run_release_control_policy_after_secondary_clip101c_threshold_candidate	left	61D1E0 61D1F0 61DE60 61D9A0 635920 61C4F0 61C590 61C650 61CD90
+game	0061C090	117	Char_StepClip101CRelease	C	61D1E0 61D1F0 61DE60 61D9A0 635920 61C4F0 61C590 61C650 61CD90
 game	0061C270	22	synthesize_f78_bit20_for_action_b2_and_probe_contact_transition_candidate	C	61D1F0
 game	0061C2D0	111	process_sequenced_item_action_confirmation_and_retry_timeout_candidate	C	61D9A0 61AE30 581560 64E360 5C4EE0 635920 64C620
 game	0061C490	22	Char_CheckWalk	C	635920
@@ -2546,7 +2546,7 @@ game	0062DBC0	330	Char_GetTurnSpeed	left
 game	0062E0F0	57	refresh_actor_b9b_class_from_flags_and_percentage_candidate	C	
 game	0062E1E0	58	select_terminal_or_recovery_action_from_ba0_and_actor143_flags_candidate	C	5C5A90 635920 64C620
 game	0062E2D0	5	set_actor_flag400_and_reset_motion_candidate	C	5C5A90
-game	0062E2F0	127	actor_recovery_or_action_four_transition_candidate	left	62EBF0 5C4260 5C5A90 635920 64C620 62E0F0 5A4490 55C4E0 62E2D0
+game	0062E2F0	127	Char_EnterDownOrDead	C	62EBF0 5C4260 5C5A90 635920 64C620 62E0F0 5A4490 55C4E0 62E2D0
 game	0062E4F0	45	adjust_actor_signed_health_with_mode_clamp_and_zero_result_candidate	C	
 game	0062E5B0	59	gate_actor_health_adjustment_and_refresh_remote_class_candidate	C	62E4F0 62E0F0
 game	0062E6A0	118	adjust_actor_bac_progression_gauge_with_authority_modifier_and_cap_event_gates	C	636440 636540 6366C0
@@ -4553,7 +4553,7 @@ game	006D4070	174	func_006D4070	left	60EF30 603260 605D80 6352F0 6057B0 60F0C0 6
 game	006D4330	19	func_006D4330	C	
 game	006D4380	36	func_006D4380	C	60EF30
 game	006D4410	28	func_006D4410	C	
-game	006D4480	112	func_006D4480	left	55C480
+game	006D4480	112	Scr_StepNodeAnglePair	C	55C480
 game	006D4640	271	dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate	C	578E40 579240
 game	006D4A80	18	enter_actor_action_one_substate_e1	C	635920 64C620
 game	006D4AD0	2	return_zero_o2_terminal_adapter	C	

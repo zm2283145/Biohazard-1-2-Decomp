@@ -326,6 +326,7 @@ Drafts that do not match the game yet: `solve_two_link_model_constraint`, `const
 | `spawn_effect_by_id_palette_with_optional_vector_and_counter_candidate` | Makes effect id on matrix m at ofs (or at its middle) and sets its counter |
 | `test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate` | Whether o is too busy to use an item: not in action 1, or in one of ten steps; an offline partner may only in steps 0 to 0xB |
 | `initialize_actor_room_and_dispatch_matching_scene_placement_candidate` | When the room matches, places the actor from the scene record of the given kind |
+| `Job_RandomizeEightFlags` | Picks one of 22 8-flag scenario presets (0x1F2..0x1F9), sets player flag 0x5E, and sets one of 0x20..0x23 |
 
 Drafts that do not match the game yet: `Map_AddTileSprite`, `copy_packed_three_span_scene_parameter`, `edit_selected_halfword_digit_with_wrapping_and_four_column_cursor_candidate`.
 
@@ -387,6 +388,7 @@ Drafts that do not match the game yet: `Map_AddTileSprite`, `copy_packed_three_s
 | `Enemy_Wither` | While its enemy set is flagged (0x8) to wither: a thing standing (action 1, or 2 at step 7) loses 5 hp a frame and, when that would kill it (and ... |
 | `func_00682800` | (empty) |
 | `Zone_StepShutterHit` | Steps a shutter or breakable lock zone hit by a player, updating its lock durability, flags, and stand pose |
+| `Task_StepCamHeightCurve` | Steps a keyframed vertical camera offset on D_00306338[1] and [4] while camera override mode 5 is active |
 
 Drafts that do not match the game yet: `tick_camera_override_modes_effect_tasks`.
 
@@ -406,7 +408,7 @@ Drafts that do not match the game yet: `tick_camera_override_modes_effect_tasks`
 | `Coll_GetPairKind` | What kind of pair a and b are: 0 player on enemy, 1 enemy on player, 2 two players, 3 two enemies; 0x63 anything else |
 | `Coll_Grid1CellsOnSegment` | The cells of grid 1 the segment from-to crosses (in x/z), in order, without repeats; out ends with 0 |
 | `any_triangle_segment_hit` | Whether any triangle in a cell's list blocks from-to: kind 0xFF means any kind; skip is a kind to ignore |
-| `query_grid_b_first_list_with_triangle_segment_hit_candidate` | How many cells of the segment from-to have a hit (find_nearest_two_sided_triangle_segment_hit_in_record_list_candidate); stops at the first |
+| `query_grid_b_first_list_with_triangle_segment_hit_candidate` | How many cells of the segment from-to have a hit (Coll_FindNearestTriHit); stops at the first |
 | `Coll_IsLineBlocked` | Whether anything of kind (0xFF: any) other than skip blocks the line from-to |
 | `resolve_resource_byte_id_table32` | The room script's second table (at its 0x8004): an entry per room object model (&lt; 0x20) |
 | `Zone_CheckFloorSwitches` | The floor switches (zones of kind 0x85 whose switch is armed) a character steps on |
@@ -428,6 +430,10 @@ Drafts that do not match the game yet: `tick_camera_override_modes_effect_tasks`
 | `actor_action_one_primary_zero_stub` | Never |
 | `actor_category_zero_transition_predicate` | The same check as actor_action_one_primary_state16_control_transition_adapter (another action's) |
 | `Task_StepColorFade` | Steps a keyframed RGB color fade into D_00470924 across 4-short entries in D_0023A908[bank] |
+| `Eff_StepBonePeriodicD0` | Emits periodic bone-15 effects while the owner stays in action 1/0x24 or 1/0x40 on clip 0xD0 |
+| `Eff_SpawnJitterBurst7B` | Spawns a jittered burst of 0x7B child effects around pos with either random or offset delays |
+| `Coll_FindNearestTriHit` | Finds the nearest two-sided triangle hit along from..to in list, writing hit, normal, and kind |
+| `Char_StepDirectionalPose` | Evaluates all four directional pose track combinations and blends primary and secondary nodes |
 
 Drafts that do not match the game yet: `constrain_xz_movement_by_room_grid_footprint_and_bounded_slide_candidate`, `Npc_WayStand`, `Char_GetStrideFrame`, `Zone_Trigger`.
 
@@ -513,6 +519,7 @@ Drafts that do not match the game yet: `test_point_plus_y10_against_six_authored
 | `func_00550E90` | The state (2 or 6) of the first type-6 area whose unk54 is id that is in one of those states; -1 when there is none (or all 0x80 areas are in use) |
 | `allocate_type86_quad_record` | A new area of type 0x86 from func_00590BF0: src's 0x20 bytes at its start, b and c at 0x20 and 0x24, 0x80 bytes cleared from 0x40, unk3C set |
 | `Zone_PlaceActorAtSide` | @bug: called in not_sorted_yet_3.c with a pointer argument while taking u8 side here |
+| `Zone_CheckLiftFloor` | Checks whether actor has reached the matching type-6 lift floor zone (upper 0 or 1) and returns 0..3 |
 
 Drafts that do not match the game yet: `func_00590D90`, `create_type84_proxy`, `collision_proxy_set_policy_selected_flag`, `collision_proxy_request_conditional`, `collision_proxy_classify_kind_zero_room_mask_contact_and_publish_target_candidate`.
 
@@ -602,6 +609,7 @@ Drafts that do not match the game yet: `func_00577870`.
 | `tick_request_five_prompt_flag64` | As tick_optional_notification_prompt_flag64, also marking our player as busy with the prompt (code 5) |
 | `tick_prompt_with_flag64_completion` | As tick_optional_notification_prompt_flag64, but an event flag that is set already counts as yes, and no sets the player flag instead of clearing it |
 | `query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate` | Sweeps the point `ref` (on the actor's skeleton, or its own bone) from where the record last saw it to where it is now: against the actor grid (kind 1, twice ... |
+| `Job_StepRoom18VisitGate` | Tracks room 0x18 entries in D_0048BF38 and claims slot 0 once the visit threshold is met to set flags |
 
 Drafts that do not match the game yet: `select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class`.
 

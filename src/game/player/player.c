@@ -329,7 +329,6 @@ s32 is_locally_controlled_actor(DrawObjFull *o);
 #endif
 s32 QuestNet_IsRunning(void);
 void set_actor_flag400_and_reset_motion_candidate(DrawObjFull *o);
-void actor_recovery_or_action_four_transition_candidate(DrawObjFull *o, s32 a);
 void notify_progression_gauge_threshold_crossings_candidate(DrawObjFull *o, u32 from, u32 to);
 void relocate_single_actor_to_admitted_plain_node_candidate(DrawObjFull *o);     /* SINGLE.BIN */
 s32 Player_UpdateVirus(DrawObjFull *o);
@@ -1981,7 +1980,7 @@ s32 Player_UpdateVirus(DrawObjFull *o) {
 #ifdef VERSION_F2
             func_00633540(o, 2);
 #else
-            actor_recovery_or_action_four_transition_candidate(o, 2);
+            Char_EnterDownOrDead(o, 2);
 #endif
             if (o->type == 0 && o->isNpc && o->unk1E2 != D_00306590.unk1C) {
 #ifdef VERSION_F2

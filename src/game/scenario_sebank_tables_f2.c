@@ -1,3 +1,4 @@
+/* FILE 2 ONLY | game > scenario_sebank_tables_f2.c */
 /* FILE 2 | game > scenario_sebank_tables_f2.c */
 /* GAME.BIN: per-scenario sound bank 2 remapping and footstep sound offset tables. */
 #include "common.h"

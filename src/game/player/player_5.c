@@ -40,7 +40,7 @@ void initialize_each_bank_track_and_store_motion_selector_candidate(DrawObjFull 
     Char_StartMotion(o, 0x2050, 0.0f, blend); \
     activate_actor_animation_track_banks(o)
 
-u8 func_00550F10(s32 which, DrawObjFull *o);
+#include "lift_zone.h"
 
 s16 Char_GetTurnSpeed(DrawObjFull *o);
 
@@ -114,7 +114,7 @@ void actor_action_one_state0f_motion205d(DrawObjFull *o) {
         }
         break;
     case 3:
-        switch (func_00550F10(0, o)) {
+        switch ((u8)Zone_CheckLiftFloor(0, o)) {
         case 0:
             o->act[0] = 1;
             o->act[1] = 0x34;
@@ -163,7 +163,7 @@ void actor_action_one_state10_motion205e(DrawObjFull *o) {
         }
         break;
     case 3:
-        switch (func_00550F10(1, o)) {
+        switch ((u8)Zone_CheckLiftFloor(1, o)) {
         case 0:
             o->act[0] = 1;
             o->act[1] = 0x34;

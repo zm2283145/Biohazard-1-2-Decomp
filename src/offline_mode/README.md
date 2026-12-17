@@ -81,6 +81,30 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 
 Drafts that do not match the game yet: `func_00821950`.
 
+### [single_const_tables_f1.c](single_const_tables_f1.c)
+
+**File 1 only.**
+
+### [single_const_tables_f2.c](single_const_tables_f2.c)
+
+**File 2 only.**
+
+### [single_ptr_tables_f1.c](single_ptr_tables_f1.c)
+
+**File 1 only.**
+
+### [single_ptr_tables_f2.c](single_ptr_tables_f2.c)
+
+**File 2 only.**
+
+### [single_table_data_f1.c](single_table_data_f1.c)
+
+**File 1 only.**
+
+### [single_table_data_f2.c](single_table_data_f2.c)
+
+**File 2 only.**
+
 ### [stubs_f2.c](stubs_f2.c)
 
 **File 2 only.**

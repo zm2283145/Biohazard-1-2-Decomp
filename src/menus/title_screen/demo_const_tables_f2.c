@@ -1,3 +1,4 @@
+/* FILE 2 ONLY | menus > title screen > demo_const_tables_f2.c */
 /* FILE 2 | menus > title screen > demo_const_tables_f2.c */
 /* DEMO.BIN: initialized title, collection, and gallery UI constants. */
 #include "common.h"

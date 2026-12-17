@@ -164,11 +164,35 @@ Drafts that do not match the game yet: `lookup_grouped_obfuscated_item_label_or_
 
 **File 2 only.**
 
+### [lobby_const_tables_f1.c](lobby_const_tables_f1.c)
+
+**File 1 only.**
+
+### [lobby_const_tables_f2.c](lobby_const_tables_f2.c)
+
+**File 2 only.**
+
 ### [lobby_param_tables_f1.c](lobby_param_tables_f1.c)
 
 **File 1 only.**
 
 ### [lobby_param_tables_f2.c](lobby_param_tables_f2.c)
+
+**File 2 only.**
+
+### [lobby_ptr_tables_f1.c](lobby_ptr_tables_f1.c)
+
+**File 1 only.**
+
+### [lobby_ptr_tables_f2.c](lobby_ptr_tables_f2.c)
+
+**File 2 only.**
+
+### [lobby_table_data_f1.c](lobby_table_data_f1.c)
+
+**File 1 only.**
+
+### [lobby_table_data_f2.c](lobby_table_data_f2.c)
 
 **File 2 only.**
 
@@ -550,6 +574,10 @@ Drafts that do not match the game yet: `parse_rich_text_chunk_into_bounded_twelv
 | `DownloadDialog_Run` | Runs the file download box when one is waiting and the screen allows it |
 | `Dialog_EndToFrontEnd` | Ends the dialogs over the screen and goes back to the front end's lobby state |
 | `tick_minute_flag` | While on, counts 1800 frames (a minute at 30 a second), then raises a flag and starts again |
+
+### [plaza_scene_tables_f1.c](plaza_scene_tables_f1.c)
+
+**File 1 only.**
 
 ### [quit_input.c](quit_input.c)
 

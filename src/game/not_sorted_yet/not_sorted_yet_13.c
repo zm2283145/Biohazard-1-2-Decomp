@@ -8,6 +8,7 @@
 #include "item.h"
 #include "thing.h"
 #include "gamedecl.h"
+#include "batch_gameplay_step.h"
 #include "vu0.h"
 #include "game.h"
 #include "job.h"
@@ -601,3 +602,48 @@ s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidat
     }
     return ret;
 }
+
+#ifndef VERSION_F2
+/* Tracks room 0x18 entries in D_0048BF38 and claims slot 0 once the visit threshold is met to set flags. */
+void Job_StepRoom18VisitGate(Job *j) {
+    DrawObjFull *c = &D_00476DD0[j->player];
+
+    if ((D_0048AD90[2] & 0x8000) || is_idle() == 1 || Char_IsOutOfGame(c, 0) != 0 || (c->unkBA0 & 8)) {
+        j->step = 3;
+    }
+    switch (j->step) {
+    case 0:
+        if (D_0048BF38[1] != D_00306590.unk1C) {
+            D_0048BF38[1] = D_00306590.unk1C;
+            if (D_0048BF38[1] == 0x18 && D_0048BF38[0] != 0xFF) {
+                D_0048BF38[0]++;
+            }
+        }
+        if (D_00306590.unk1C == 0x18 && D_0048BF38[0] >= D_0048BF38[2]) {
+            j->step = 1;
+        } else {
+            Job_Clear(j);
+        }
+        break;
+    case 1:
+        request_or_release_timed_claim_slot_using_local_session_owner(0, 1, 30);
+        j->step = 2;
+        break;
+    case 2:
+        switch (classify_timed_claim_slot_against_local(0)) {
+        case 0:
+            EvFlag_PutAsOurs(j->args[1], 1);
+            PlayerFlag_Put(j->args[0], 1, j->player);
+        case 1:
+            j->step = 3;
+            break;
+        case 2:
+            break;
+        }
+        break;
+    case 3:
+        Job_Clear(j);
+        break;
+    }
+}
+#endif

@@ -15,6 +15,7 @@
 #include "vu0.h"
 #include "shot.h"
 #include "talkcond.h"
+#include "room_variant_step.h"
 
 extern s8 D_0048BF88[];
 s8 test_record_byte44_equals_one(void *e);
@@ -472,3 +473,53 @@ void initialize_record_route_from_integer_xyz(EnemySet *rec, RouteEdgeWork *w) {
     write_record_position_flags(rec, pos, 0, (u8)at);
     w->unk18 = 0;
 }
+
+#ifndef VERSION_F2
+/* Runs a crow/variant-E enemy's per-frame hit, floor-height, action table, displacement, and sync steps. */
+void Room_StepVariantEActor(Thing *actor) {
+    VariantEActor *o = (VariantEActor *)actor;
+    u8 attr;
+    f32 down[3];
+
+    o->prevPos = o->pos;
+    o->prevRot = o->rot;
+    o->moveFlags = 0;
+    o->skipMove = 0;
+    o->noHit = 0;
+    o->syncCode = 0;
+    if (o->subFlag != 0) {
+        o->moveFlags |= 0x21;
+    }
+    Thing_UpdateTargetRelation(actor, o->target);
+    decrement_actor_c2e_timer(actor);
+    if (o->hitPending != 0 && Crow_TakeHit(actor) != 0) {
+        initialize_variant_e_transition_counters_candidate(actor);
+        conditionally_encode_actor_action_and_flush_changed_record_candidate(actor, 2);
+    }
+    o->savedRoomByte = o->roomByte;
+    down[1] = -1000.0f;
+    down[0] = 0.0f;
+    down[2] = 0.0f;
+    func_003404F0(down, down, &o->pos.x);
+    if (Coll_IsLineBlocked(&o->pos.x, down, 0xFF, 0x81) == 1) {
+        o->floorY = Coll_GetFloorHeight(&o->pos.x, &attr, 0xFF);
+    }
+    if (o->hp <= 0) {
+        o->varFlags |= 0x201;
+    } else {
+        o->varFlags &= ~1;
+        o->varFlags &= ~0x200;
+    }
+    o->varFlags &= ~8;
+    o->varFlags |= 0x40;
+    D_006D7F90[o->act0](actor);
+    set_variant_e_flags(actor);
+    if (o->skipMove == 0) {
+        build_rotated_actor_displacement_candidate_0062CA30((DrawObjFull *)actor);
+    }
+    enqueue_work_pointer_with_tags2_7(actor);
+    func_00577870(actor, D_006D7F78, o->nodeWork);
+    apply_variant_e_deltas((DrawObjFull *)actor);
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(actor, o->syncCode);
+}
+#endif

@@ -1294,3 +1294,48 @@ void Zone_PlaceActorAtSide(void *actor, u8 side) {
         }
     }
 }
+
+/* Checks whether actor has reached the matching type-6 lift floor zone (upper 0 or 1) and returns 0..3. */
+s32 Zone_CheckLiftFloor(s32 upper, DrawObjFull *actor) {
+    f32 trans[3];
+    Aot *z;
+    Aot *found;
+
+    if (D_0023BD88 == 0x80) {
+        return 0;
+    }
+    z = D_0023BD90;
+    found = NULL;
+    while (z != NULL) {
+        if (z->type != 6) {
+            z = z->prev;
+        } else if (z->p.w[3] != 3) {
+            z = z->prev;
+        } else if (z->p.w[8] != (u8)actor->unkABB) {
+            z = z->prev;
+        } else {
+            found = z;
+            z = z->prev;
+        }
+    }
+    if (found == NULL) {
+        return 0;
+    }
+    flmatGetTrans(trans, D_00470090.mats[found->p.w[8]]);
+    if ((u8)upper == 0) {
+        if ((f32)found->unk20[1] - actor->unk38[1] < 25.0f) {
+            if (found->p.w[4] & 1) {
+                return 0;
+            }
+            if (6.0f == (f32)func_00550E90(found->p.b[20])) {
+                return 3;
+            }
+            return 2;
+        }
+    } else {
+        if (actor->unk38[1] - trans[1] < 75.0f) {
+            return (found->p.w[4] & 2) ? 0 : 2;
+        }
+    }
+    return 1;
+}

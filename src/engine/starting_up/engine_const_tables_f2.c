@@ -1,3 +1,4 @@
+/* FILE 2 ONLY | engine > starting up > engine_const_tables_f2.c */
 /* FILE 2 | engine > starting up > engine_const_tables_f2.c */
 /* main ELF: initialized engine parameter, format, and lookup constants. */
 #include "common.h"

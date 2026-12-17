@@ -83,8 +83,8 @@ address,size,name,source
 0x5919e0,496,,
 0x591bd0,352,Effect_UpdateSpinParticle,src/game/not_sorted_yet/not_sorted_yet_31_f2.c
 0x591d30,48,,
-0x591d60,464,,
-0x591f30,176,,
+0x591d60,452,Eff_SpawnJitterBurst7B,src/game/not_sorted_yet/not_sorted_yet_5.c
+0x591f30,164,spawn_effect_7a,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x591fe0,736,,
 0x5922c0,180,init_effect_0d,src/game/not_sorted_yet/not_sorted_yet_3.c
 0x592380,192,,
@@ -118,7 +118,7 @@ address,size,name,source
 0x5953d0,592,,
 0x595620,160,,
 0x5956c0,580,Coll_Grid1CellsOnSegment,src/game/not_sorted_yet/not_sorted_yet_5.c
-0x595910,528,,
+0x595910,528,Coll_FindNearestTriHit,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x595b20,192,any_triangle_segment_hit,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x595be0,196,query_grid_b_first_list_with_triangle_segment_hit_candidate,src/game/not_sorted_yet/not_sorted_yet_5.c
 0x595cb0,168,Coll_IsLineBlocked,src/game/not_sorted_yet/not_sorted_yet_5.c
@@ -160,7 +160,7 @@ address,size,name,source
 0x599b70,1120,,
 0x599fd0,416,Zone_PlaceActorAtLift,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x59a170,136,func_00550E90,src/game/not_sorted_yet/not_sorted_yet_8.c
-0x59a200,432,,
+0x59a200,428,Zone_CheckLiftFloor,src/game/not_sorted_yet/not_sorted_yet_8.c
 0x59a3b0,1104,,
 0x59a800,260,find_fixed_interaction_pose,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x59a910,64,,

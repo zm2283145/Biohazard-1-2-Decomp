@@ -103,7 +103,7 @@ u8 blend_actor_animation_track(DrawObjFull *o, u16 layer);
 void *memset(void *p, s32 c, u32 n);
 s32 configure_actor_animation_track_candidate(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 start, f32 blend);
 void flBlendMotionEx(void *anim, void *other, u16 layer, f32 w, f32 inv);
-void lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(DrawObjFull *o, s32 m, s32 x);
+s32 lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(DrawObjFull *o, s32 m, s32 x);
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
 
 /* Advances o's motion layer by speed (twice as fast at 30 fps) and poses the model; layer 0
@@ -114,7 +114,7 @@ static inline f32 Value(f32 x) {
 }
 
 #ifdef VERSION_F2
-void func_0055F9D0(DrawObjFull *o, s32 m, s32 x);
+s32 func_0055F9D0(DrawObjFull *o, s32 m, s32 x);
 #endif
 
 typedef struct CurveRef {
@@ -867,11 +867,11 @@ s8 advance_and_evaluate_actor_animation_channel_in_bank_candidate(DrawObjFull *o
 }
 
 /* lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate with o's motion set (0x518). */
-void lookup_actor_current_descriptor_motion_variant_entry_candidate(DrawObjFull *o, s32 x) {
+s32 lookup_actor_current_descriptor_motion_variant_entry_candidate(DrawObjFull *o, s32 x) {
 #ifdef VERSION_F2
-    func_0055F9D0(o, FIELD(o, s32, 0x518), x);
+    return func_0055F9D0(o, FIELD(o, s32, 0x518), x);
 #else
-    lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(o, FIELD(o, s32, 0x518), x);
+    return lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(o, FIELD(o, s32, 0x518), x);
 #endif
 }
 

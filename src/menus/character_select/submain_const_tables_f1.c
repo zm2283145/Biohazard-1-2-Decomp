@@ -1,3 +1,4 @@
+/* FILE 1 ONLY | menus > character select > submain_const_tables_f1.c */
 /* FILE 1 | menus > character select > submain_const_tables_f1.c */
 /* SUBMAIN.BIN: initialized character select and menu constants. */
 #include "common.h"

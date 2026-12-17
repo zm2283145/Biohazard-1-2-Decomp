@@ -343,6 +343,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `Script_SkipElse` | At an else: skips to the matching endif |
 | `Script_StartIdleThreads` | Starts threads 1-3 on the built-in idle script and thread 5 on the empty one |
 | `Script_Load` | Takes the room script (size bytes) into the script buffer at 0x8000, turns its 16 routine offsets into pointers and, online, starts threads 1 and 5 on routines ... |
+| `Scr_StepNodeAnglePair` | Steps up to two scripted bone-angle interpolation slots at 0xCD8/0xCF0 and applies them to model matrices |
 
 ### [scripts_5.c](scripts_5.c)
 

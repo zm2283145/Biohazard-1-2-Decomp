@@ -18,6 +18,7 @@
 #include "task.h"
 #include "shot.h"
 #include "actor_step.h"
+#include "cam_height_step.h"
 s32 is_locally_controlled_actor(Character *o);
 
 #define ENTER_ACTION_ONE(o, kind) \
@@ -157,7 +158,6 @@ extern u8 D_00470090[];
 
 void func_005A9080();
 void create_room_surface_tagged_lighting_record_at_selected_actor_interaction_proxy_anchor_candidate(void);
-void func_005A94E0(void);
 s32 find_first_byte_id(u8 door);
 void *Zone_FindDoor(u8 id);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
@@ -720,7 +720,7 @@ void tick_camera_override_modes_effect_tasks(void) {
     case 5:
         switch (f->step) {
         case 0:
-            o = create_callback_task(0, func_005A94E0);
+            o = create_callback_task(0, Task_StepCamHeightCurve);
             if (o != NULL) {
                 o[4] = f->unk27;
                 *(s16 *)(o + 0x10) = f->unk2C;
@@ -1158,5 +1158,52 @@ void Zone_StepShutterHit(ShutterZone *z) {
     o->standHeading = z->standHeading;
     *(ShutterStandPos *)o->standPos = z->standPos;
     o->doorPending = 1;
+}
+#endif
+
+#ifndef VERSION_F2
+/* Steps a keyframed vertical camera offset on D_00306338[1] and [4] while camera override mode 5 is active. */
+void Task_StepCamHeightCurve(void *taskIn) {
+    CamHeightTask *t = (CamHeightTask *)taskIn;
+    CamHeightKey *k;
+    f32 delta;
+
+    if (D_003AEF75[0] != 5) {
+        func_005436F0(t);
+        return;
+    }
+    switch (t->step) {
+    case 0:
+        if (--t->age >= 0) {
+            break;
+        }
+        t->frame = 0;
+        t->keyIdx = 0;
+        t->age = 0;
+        t->step++;
+    case 1:
+        k = &D_0023A91C[t->bank][t->keyIdx];
+        delta = ((k[1].val - k[0].val) * (f32)(t->frame - k[0].frame)) / (f32)(k[1].frame - k[0].frame);
+        delta += k[0].val;
+        delta *= t->scale;
+        D_00306338[1] += delta;
+        D_00306338[4] += delta;
+        t->frame++;
+        if (t->maxAge != -1) {
+            t->age++;
+            if (t->age >= t->maxAge) {
+                func_005436F0(t);
+                break;
+            }
+        }
+        if (k[1].frame < t->frame) {
+            t->keyIdx++;
+            if (k[2].frame == -1) {
+                t->frame = 0;
+                t->keyIdx = 0;
+            }
+        }
+        break;
+    }
 }
 #endif

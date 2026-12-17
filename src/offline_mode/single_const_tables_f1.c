@@ -1,3 +1,4 @@
+/* FILE 1 ONLY | offline mode > single_const_tables_f1.c */
 /* FILE 1 | offline mode > single_const_tables_f1.c */
 /* SINGLE.BIN: initialized offline scenario UI sprite, layout, and string constants. */
 #include "common.h"

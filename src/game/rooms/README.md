@@ -102,6 +102,7 @@ Drafts that do not match the game yet: `admit_actor_scene_slot_and_choose_intera
 | `request_position_sound_with_scenario_slot_byte_or_event_half_candidate` | Plays a sound at a position: its number is the scenario's byte for the slot, with the extra bits added |
 | `clear_record_route_cursor_and_publish_ff_candidate` | Takes an enemy set off its route and tells the other players |
 | `initialize_record_route_from_integer_xyz` | Starts an enemy set on its route: finds its room in the route, picks its first point and publishes its position |
+| `Room_StepVariantEActor` | Runs a crow/variant-E enemy's per-frame hit, floor-height, action table, displacement, and sync steps |
 
 ### [rooms_3.c](rooms_3.c)
 

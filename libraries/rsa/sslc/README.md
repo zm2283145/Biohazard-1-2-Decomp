@@ -692,6 +692,8 @@ Built into NETHTTP.BIN, NETDNAS.BIN. A file whose name ends in `_f1` or `_f2` is
 | [ps2_clock.c](ps2_clock.c) | Both games | `get_yday`, `sceGetTime`, `mktime`, `ydhms_tm_diff`, `handler` |
 | [ssl_access.c](ssl_access.c) | Both games | `ssl2_num_ciphers`, `SSL_get_verify_mode`, `SSL_get_verify_depth`, `SSL_set_verify`, `SSL_set_verify_depth` and 11 more |
 | [sslc_globals.c](sslc_globals.c) | Both games | `DSA_new`, `DSA_enable_default_method`, `BN_ME_CTX_new`, `BN_ME_CTX_set`, `ssl23_data_init` and 1 more |
+| [sslc_lib_tables_f1.c](sslc_lib_tables_f1.c) | File 1 only |  |
+| [sslc_lib_tables_f2.c](sslc_lib_tables_f2.c) | File 2 only |  |
 | [wrappers.c](wrappers.c) | Both games | `EVP_OBJ_get_digestbynid`, `EVP_OBJ_get_cipherbynid`, `EVP_OBJ_get_digestbyobj`, `EVP_OBJ_get_cipherbyobj`, `X509_get_ext_count` and 4 more |
 | [x509_access.c](x509_access.c) | Both games | `X509_get_issuer_name`, `X509_get_subject_name`, `X509_get_serialNumber`, `X509_get_notBefore`, `X509_get_notAfter` and 2 more |
 

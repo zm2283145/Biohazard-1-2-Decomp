@@ -80,4 +80,12 @@ Built into NETHTTP.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 |---|---|
 | `HttpTaskPush` |  |
 
+### [nethttp_table_data_f1.c](nethttp_table_data_f1.c)
+
+**File 1 only.**
+
+### [nethttp_table_data_f2.c](nethttp_table_data_f2.c)
+
+**File 2 only.**
+
 Made by `tools/signs.py`.

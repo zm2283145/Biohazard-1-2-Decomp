@@ -1,3 +1,4 @@
+/* FILE 2 ONLY | menus > in game > game_const_tables_f2.c */
 /* FILE 2 | menus > in game > game_const_tables_f2.c */
 /* GAME.BIN: initialized gameplay, UI, and room parameter constants. */
 #include "common.h"

@@ -75,9 +75,37 @@ Drafts that do not match the game yet: `capture_game_state`.
 
 **File 2 only.**
 
+### [submain_const_tables_f1.c](submain_const_tables_f1.c)
+
+**File 1 only.**
+
+### [submain_const_tables_f2.c](submain_const_tables_f2.c)
+
+**File 2 only.**
+
+### [submain_ptr_tables_f1.c](submain_ptr_tables_f1.c)
+
+**File 1 only.**
+
+### [submain_ptr_tables_f2.c](submain_ptr_tables_f2.c)
+
+**File 2 only.**
+
+### [submain_table_data_f1.c](submain_table_data_f1.c)
+
+**File 1 only.**
+
+### [submain_table_data_f2.c](submain_table_data_f2.c)
+
+**File 2 only.**
+
 ### [time_band_tables_f2.c](time_band_tables_f2.c)
 
 **File 2 only.**
+
+### [unlock_step_tables_f1.c](unlock_step_tables_f1.c)
+
+**File 1 only.**
 
 ### [unlock_step_tables_f2.c](unlock_step_tables_f2.c)
 

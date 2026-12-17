@@ -6,6 +6,7 @@
 #include "object.h"
 #include "effect.h"
 #include "thing.h"
+#include "batch_gameplay_step.h"
 #include "item.h"
 #include "vu0.h"
 #include "game.h"
@@ -71,7 +72,6 @@ void flSetRenderState(s32 cmd, u32 arg);
 Obj250L *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
     s32 variant, s32 flags);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
-void emit_bounded_jittered_effect7b_burst_with_mode_selected_delay_candidate(void *a, f32 *pos, s32 count, s32 mode);
 void set_render_work_and_children_three_float_parameter_override_candidate(Obj250L *p, f32 r, f32 g, f32 b);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, s32 a, s32 b);
 void request_bank2_sound_remapped(f32 *pos, s32 a);
@@ -492,7 +492,7 @@ void spawn_effect_7a(void *owner, f32 *pos, s32 count) {
         e->unkC = count;
         burst = *(Vec3 *)pos;
         burst.y = Coll_GetFloorHeight(pos, &kind, 0xFF);
-        emit_bounded_jittered_effect7b_burst_with_mode_selected_delay_candidate(owner, (f32 *)&burst, count, 1);
+        Eff_SpawnJitterBurst7B(owner, (f32 *)&burst, count, 1);
     }
 }
 
@@ -1730,3 +1730,46 @@ void initialize_actor_room_and_dispatch_matching_scene_placement_candidate(Thing
     FIELD(t, s16, 0x1E2) = id;
     refresh_single_actor_active_room_transition_candidate(t, 1);
 }
+
+#ifndef VERSION_F2
+/* Picks one of 22 8-flag scenario presets (0x1F2..0x1F9), sets player flag 0x5E, and sets one of 0x20..0x23. */
+void Job_RandomizeEightFlags(Job *j) {
+    s32 *args = j->args;
+    s16 pick;
+    s16 pick4;
+
+    pick = random_number(0) % 22;
+    args[0] = 0x1F2;
+    EvFlag_PutAsOurs(args[0], D_006D5E80[pick].b[0]);
+    args[0] = 0x1F3;
+    EvFlag_PutAsOurs(args[0], D_006D5E80[pick].b[1]);
+    args[0] = 0x1F4;
+    EvFlag_PutAsOurs(args[0], D_006D5E80[pick].b[2]);
+    args[0] = 0x1F5;
+    EvFlag_PutAsOurs(args[0], D_006D5E80[pick].b[3]);
+    args[0] = 0x1F6;
+    EvFlag_PutAsOurs(args[0], D_006D5EC0[pick].b[0]);
+    args[0] = 0x1F7;
+    EvFlag_PutAsOurs(args[0], D_006D5EC0[pick].b[1]);
+    args[0] = 0x1F8;
+    EvFlag_PutAsOurs(args[0], D_006D5EC0[pick].b[2]);
+    args[0] = 0x1F9;
+    EvFlag_PutAsOurs(args[0], D_006D5EC0[pick].b[3]);
+    args[0] = 0x5E;
+    PlayerFlag_Put(args[0], 1, j->player);
+    pick4 = (random_number(0) >> 6) % 4;
+    if (pick4 == 0) {
+        PlayerFlag_Put(0x20, 1, j->player);
+    }
+    if (pick4 == 1) {
+        PlayerFlag_Put(0x21, 1, j->player);
+    }
+    if (pick4 == 2) {
+        PlayerFlag_Put(0x22, 1, j->player);
+    }
+    if (pick4 == 3) {
+        PlayerFlag_Put(0x23, 1, j->player);
+    }
+    Job_Clear(j);
+}
+#endif

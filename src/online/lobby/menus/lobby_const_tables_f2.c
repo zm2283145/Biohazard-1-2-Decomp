@@ -1,3 +1,4 @@
+/* FILE 2 ONLY | online > lobby > menus > lobby_const_tables_f2.c */
 /* FILE 2 | online > lobby > menus > lobby_const_tables_f2.c */
 /* NETWK.BIN: initialized lobby UI widget, menu position, and string constants. */
 #include "common.h"

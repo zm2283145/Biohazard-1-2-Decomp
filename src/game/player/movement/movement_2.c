@@ -19,6 +19,7 @@
 #include "room.h"
 #include "camera.h"
 #include "shot.h"
+#include "batch_gameplay_step.h"
 
 s32 enter_substate_b7_from_flag80_and_f78_bit20(DrawObjFull *o);
 s32 Char_CheckConditionChange(DrawObjFull *o);
@@ -739,3 +740,114 @@ s32 resume_substate0c_phase_one_from_f80_bit1(DrawObjFull *o) {
     }
     return 0;
 }
+
+#ifndef VERSION_F2
+/* Evaluates movement, interaction, and release transitions once clip 0x101C reaches frame 6. */
+s32 Char_StepClip101CRelease(DrawObjFull *actor) {
+    MoveCtrlView *o = (MoveCtrlView *)actor;
+
+    if (o->clip != 0x101C) {
+        return 0;
+    }
+    if (o->frame0 < 6.0f) {
+        return 0;
+    }
+    if (o->type == 0 && actor_primary_transition_disabled_zero_stub_e950(actor) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckObstacle(actor) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && gate_control_request_consumption_by_local_input_candidate(actor) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckZonesAndIdle(actor) != 0) {
+        return 1;
+    }
+    if (o->heldBtns & 0x440) {
+        o->act[0] = 1;
+        o->act[1] = 0x59;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckRun(actor, 1) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckBackAway(actor, 1) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckTurn(actor, 1) != 0) {
+        return 1;
+    }
+    if (!(o->edgeBtns & 1)) {
+        if (transition_directional_substate_phase_one_for_flag2000(actor, 1) != 0) {
+            return 1;
+        }
+        o->act[0] = 1;
+        o->act[1] = 0x4A;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        return 1;
+    }
+    return 0;
+}
+
+/* Evaluates prioritized player control checks while excluding the character matching D_0048BF7E[0]. */
+s32 Char_PrioritizeControls(DrawObjFull *actor) {
+    MoveCtrlView *o = (MoveCtrlView *)actor;
+
+    if (o->type != 0) {
+        return 0;
+    }
+    if (is_locally_controlled_actor(actor) == 1 && D_0048BF7E[0] == o->kind + 1) {
+        return 0;
+    }
+    if (actor_primary_transition_disabled_zero_stub_f680(actor) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && actor_primary_transition_disabled_zero_stub_e950(actor) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckObstacle(actor) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && gate_control_request_consumption_by_local_input_candidate(actor) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckZonesAndIdle(actor) != 0) {
+        return 1;
+    }
+    if (o->heldBtns & 0x440) {
+        o->act[0] = 1;
+        o->act[1] = 0x59;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        return 1;
+    }
+    if ((o->heldBtns & 0x10) && (o->edgeBtns & 2)) {
+        o->act[0] = 1;
+        o->act[1] = 0x5A;
+        o->act[2] = 0;
+        o->act[3] = 0;
+        Char_SaveStart(actor);
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckRun(actor, 1) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckWalk(actor, 1) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckBackAway(actor, 1) != 0) {
+        return 1;
+    }
+    if (o->type == 0 && Char_CheckTurn(actor, 1) != 0) {
+        return 1;
+    }
+    return 0;
+}
+#endif

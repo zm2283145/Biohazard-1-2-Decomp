@@ -101,6 +101,8 @@ Drafts that do not match the game yet: `consume_sequenced_action_latch_or_expire
 | `refresh_and_consume_interaction_request` | Updates the actor's zones and, when a zone action runs, publishes the change and returns 1 |
 | `resume_substate09_phase_one_from_f80_bit2` | With down held, goes on with action 1, step 9 at sub-step 1; returns 1 when it did |
 | `resume_substate0c_phase_one_from_f80_bit1` | With up held, goes on with action 1, step 0xC at sub-step 1; returns 1 when it did |
+| `Char_StepClip101CRelease` | Evaluates movement, interaction, and release transitions once clip 0x101C reaches frame 6 |
+| `Char_PrioritizeControls` | Evaluates prioritized player control checks while excluding the character matching D_0048BF7E[0] |
 
 ### [movement_3.c](movement_3.c)
 
