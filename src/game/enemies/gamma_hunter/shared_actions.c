@@ -131,3 +131,57 @@ void GammaHunter_FinishFall(Thing *t) {
         break;
     }
 }
+
+/* Glides the gamma hunter over 20 frames to slideEnd/slideHeading while matching land or water motion. */
+// src: BEHAVIOUR (action 0, network glide)
+void GammaHunter_GlideToSavedSpot(Thing *t) {
+    t->moveFlags = 5;
+    t->unkC82 = 1;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->slideTime = 20;
+        t->slideStep[0] /= t->slideTime;
+        t->slideStep[1] /= t->slideTime;
+        t->slideStep[2] /= t->slideTime;
+        t->slideTurn /= t->slideTime;
+        if (t->inWater != 0) {
+            select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(t, 5, 0.0f);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+        } else if (t->unkCCA[0] != 0) {
+            select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(t, 6, 0.0f);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+        } else {
+            select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(t, 4, 0.0f);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+        }
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        if ((t->motion == 4 || t->motion == 6) && t->inWater != 0) {
+            select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(t, 5, 0.0f);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+        } else if (t->motion == 5 && t->inWater == 0) {
+            if (t->unkCCA[0] != 0) {
+                select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(t, 6, 0.0f);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            } else {
+                select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(t, 4, 0.0f);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            }
+        }
+        func_003404F0(t->pos, t->slideStep, t->pos);
+        t->rot[1] += t->slideTurn;
+        if (--t->slideTime <= 0) {
+            *(Vec3 *)t->pos = *(Vec3 *)t->slideEnd;
+            t->rot[1] = t->slideHeading;
+            t->act[0] = t->slideAct[0];
+            t->act[1] = t->slideAct[1];
+            t->act[2] = t->slideAct[2];
+            t->act[3] = t->slideAct[3];
+            t->timer0 = t->unkCC6;
+            t->timer1 = t->unkCC8;
+        }
+        break;
+    }
+}

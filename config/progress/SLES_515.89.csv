@@ -4065,7 +4065,7 @@ address,size,name,source
 0x6995a0,160,,
 0x699640,272,,
 0x699750,320,,
-0x699890,432,,
+0x699890,428,Thanatos_GetRoomFloorBand,src/game/enemies/thanatos/thanatos_6_f1.c
 0x699a40,208,,
 0x699b10,60,func_006C4AC0,src/game/enemies/thanatos/thanatos_8_f1.c
 0x699b50,160,,

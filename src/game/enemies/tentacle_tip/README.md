@@ -20,6 +20,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `TentacleTip_ClimbOutAndDrop` | Plays climb-out motion 0xE, drops in motion 0xF to the floor, lands in motion 0x10, clears its set's respawn byte, and enters a random idle step of action 1 |
 | `TentacleTip_DropFromCeiling` | Plays ceiling-entry motion 6 until frame 50, drops to the floor if still above it, finishes motion 6, and enters action 1, step 0 |
 | `TentacleTip_DropAndEnterRoom` | Restores full health, drops into the room in motion 0xF, lands in motion 0x10, clears its set's respawn byte, and enters a random idle step of action 1 |
+| `TentacleTip_LeapToItem` | Turns toward its resource goal in motion 5, leaps in motion 6, and re-enters action 1, step 7 |
+| `TentacleTip_PickAttachNode` | Picks the nearest unoccupied D_006D8040 attachment node on t->target and claims it |
+| `TentacleTip_FollowAttachNode` | Positions and orients the tentacle tip at its claimed D_006D8040 bone or limb bone pair |
 
 ### [init_f1.c](init_f1.c)
 
@@ -30,6 +33,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `TentacleTip_F32Val` | Identity helper that keeps t->pos[1] and t->pos[2] as the left add.s operand like g_mutant_f1.c |
 | `TentacleTip_Init` | Sets up the tentacle tip's matrix, collision spheres, scale, visibility, and starting action (hidden in action 5 or active in action 1) |
 | `TentacleTip_ApplyRootMotion` | Rotates and scales the current animation frame's root displacement for attacks, climbs, or normal movement and adds it to t->pos |
+
+### [shared_actions.c](shared_actions.c)
+
+| Function | What it does |
+|---|---|
+| `TentacleTip_LeapAtTarget` | Plays windup motion 5, launches in motion 6, claims an attachment node on contact, and lands |
+| `TentacleTip_ClingAndBite` | Clings to the target node across 6 sub-steps, dealing periodic bite hits until released |
+| `TentacleTip_RecoilAndDie` | Launches away from t->partner in motion 0xC, falls to the floor, and finishes dying in motion 0xD |
 
 ### [tentacle_tip.c](tentacle_tip.c)
 

@@ -6,14 +6,38 @@
 #include "thing.h"
 #include "enemy.h"
 #include "object.h"
+#include "model.h"
+#include "gamedecl.h"
 #include "vu0.h"
 
+typedef struct SndOwner SndOwner;
+
 typedef struct {
-    u8 pad0[3328];
+    u8 pad0[VER(0xD00, 0xD18)];
     f32 fallVel[3];     /* 0xD00: horizontal and vertical velocity during a drop or fall */
+    u8 attachPlayer;    /* 0xD0C: 1-based player index (0: none) */
+    u8 attachNode;      /* 0xD0D: row of D_006D8040 */
 } TentacleTipActor;
 
+typedef struct {
+    u8 pad0[2080];
+    FlBone *bones[128]; /* 0x820 */
+} TentacleModelView;
+
+typedef struct {
+    s32 bone;
+    Vec3 offset;
+} TentacleAttachNode;
+
+typedef struct {
+    s32 b[4];
+} TentaclePairBones;
+
+extern f32 D_00239E18;
 extern void *D_0023ABF8[];
+extern Thing *D_0023BDF4;
+extern TentacleAttachNode D_006D8040[];
+extern TentaclePairBones D_006D8180;
 extern void *D_0023ABFC[];
 extern ThingVec4 *D_0023AC00[];
 extern u8 D_0023BF7C;
@@ -42,12 +66,35 @@ f32 read_category_resource_float_at_bba_index(Thing *t);
 void request_spatial_actor_sound_bank12();
 void reset_variant_f_base_motion_with_action4_special_case_candidate(Thing *t);
 s16 S16_ClampAbs(s16 v, s16 lim);
+#ifdef VERSION_F2
+void select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30(Thing *t, s32 motion, f32 start);
+static inline void TentacleTip_SelectMotion(Thing *t, s32 motion, f32 start) {
+    select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30(t, motion, start);
+}
+#else
 void select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(Thing *t, s32 motion, f32 start);
+static inline void TentacleTip_SelectMotion(Thing *t, s32 motion, f32 start) {
+    select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, motion, start);
+}
+#endif
 void set_variant_f_action_state_and_initialize_counters_candidate(Thing *t, s32 act, s32 step);
 void spawn_linked_effects_72_73_74(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
+void attach_contact_descriptor_from_three_banks_to_owner_packet(SndOwner *owner, s32 id, u8 table);
+u8 calculate_actor_cdd_reduction_from_input_edges_or_owned_actor_gate_candidate(DrawObjFull *o);
+s8 test_actor_and_related_flag176_bit_zero_candidate(Thing *t);
+s32 test_actor_inactive_flagged_or_selected_action_one_response_states_candidate(DrawObjFull *o);
+s32 test_entity_reference_descriptor_resolves_to_object_candidate(Thing *t);
+u16 Thing_GetPlayerBackAngle(Thing *t, s8 idx);
+
 void TentacleTip_Init(Thing *t);
+void TentacleTip_LeapAtTarget(Thing *t);
+void TentacleTip_ClingAndBite(Thing *t);
+void TentacleTip_RecoilAndDie(Thing *t);
+void TentacleTip_LeapToItem(Thing *t);
+s8 TentacleTip_PickAttachNode(Thing *t);
+s8 TentacleTip_FollowAttachNode(Thing *t);
 void TentacleTip_SeekItem(Thing *t);
 void TentacleTip_FallDead(Thing *t);
 void TentacleTip_ClimbOutAndDrop(Thing *t);

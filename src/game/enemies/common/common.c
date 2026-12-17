@@ -280,10 +280,10 @@ void GammaHunter_Update(Thing *t) {
         t->enemyFlags &= ~0x201;
     }
     t->unkC29 = t->posture;
-    query_actor_ground_and_upper_surface_then_select_collision_profile_candidate(t);
+    GammaHunter_UpdateWaterFloor(t);
     D_006D6230[t->act[0]](t);
     if (t->unkC82 == 0) {
-        apply_actor_family_root_delta_through_state_specific_scale_and_rotation_candidate(t);
+        GammaHunter_ApplyRootMotion(t);
     } else {
         memset(t->vel, 0, sizeof(t->vel));
     }

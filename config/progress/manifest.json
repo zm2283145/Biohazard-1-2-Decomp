@@ -1,5 +1,5 @@
 {
-  "inputs": "5c5c7445eb870497aba22a5e79941ed4f7be2e6c2e1095bc29ae22607f2035e4",
+  "inputs": "6301a0e35aa5ce983c334684b67c2240cae59f8c033bbcd0ca55e6b1073b2210",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "3f4d95ef1753facbe4f94069669ea28379121c5c2645eac66c44b5b4a6123ab8",
-    "audit": "3006c3dceb381b17fc646945eae8ff7bd998204bf909bc146e9c65503060b8da",
+    "report": "6dc3c4f55b8be2a461dfd6d812e40e0691e187dde70c068851ae2c16d2882959",
+    "audit": "6abeb0886d54e5dc7d1e3088afc5172f11892ae393adbc320d7d487f0e957192",
     "tables": {
       "main": [
         {
@@ -13354,6 +13354,16 @@
           "size": 60
         },
         {
+          "name": "TentacleTip_ClingAndBite",
+          "address": 7381312,
+          "size": 24
+        },
+        {
+          "name": "TentacleTip_LeapToItem",
+          "address": 7381344,
+          "size": 24
+        },
+        {
           "name": "func_005B7E40",
           "address": 7381376,
           "size": 36
@@ -17008,8 +17018,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "f69f684f562f199e2602e42ec461dad4e9d8b5d923ab6c85cdaa2e42c84286d0",
-    "audit": "77e74717838371f78b5101287a3e6cf88ddaaf484d025d1b93b0b14fa30908b3",
+    "report": "18f7453706538c76a883da63f4368bc92995c382fc025de547d5c571c9d3b465",
+    "audit": "4e9c21a94167d4b9febada314e7df6829a58aa9e32477012c6560ceead6740ec",
     "tables": {
       "main": [
         {
@@ -27207,6 +27217,11 @@
         {
           "name": "func_005B80E0",
           "address": 7675408,
+          "size": 24
+        },
+        {
+          "name": "TentacleTip_ClingAndBite",
+          "address": 7675440,
           "size": 24
         },
         {

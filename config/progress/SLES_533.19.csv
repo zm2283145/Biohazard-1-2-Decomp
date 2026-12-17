@@ -1139,7 +1139,7 @@ address,size,name,source
 0x613820,544,,
 0x613a40,340,tick_family_side_step_turn,src/game/enemies/gamma_hunter/gamma_hunter_4.c
 0x613ba0,944,,
-0x613f50,624,,
+0x613f50,624,GammaHunter_GlideToSavedSpot,src/game/enemies/gamma_hunter/shared_actions.c
 0x6141c0,32,,
 0x6141e0,256,func_0057B040,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x6142e0,960,,

@@ -9,6 +9,7 @@
 
 #include "common.h"
 #include "thing.h"
+#include "thanatos.h"
 #include "object.h"
 #include "gamedecl.h"
 #include "savedtarget.h"
@@ -56,7 +57,6 @@ void func_006C4640(Thing *t);
 u32 func_006C21E0(Thing *t);
 void or_primary_animation_track_flags_82(Thing *t);
 void func_006C4300(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
-s8 func_006C4850(u16 scenario, f32 *pos);
 u8 flGetHierarchySI(f32 *pos, s32 idx);
 void Nav_GetNodePos(f32 *out, u8 node);
 u8 Nav_RandomNeighbour(f32 *out, f32 *pos, s8 from, s32 a);
@@ -129,7 +129,7 @@ void func_006BF7D0(Thing *t) {
     }
     switch (t->act[2]) {
     case 0xFF:
-        t->unkC9B = flGetHierarchySI(t->pos, func_006C4850(t->scenario, t->pos));
+        t->unkC9B = flGetHierarchySI(t->pos, Thanatos_GetRoomFloorBand(t->scenario, t->pos));
         Nav_GetNodePos(&g->goal.x, t->unkC9B);
         if (t->unkC9B == 0xFF) {
             func_006C4410(t);

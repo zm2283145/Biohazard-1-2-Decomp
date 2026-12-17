@@ -681,15 +681,15 @@ game	0057A5F0	43	primary_one_state3_select_idle	C	57DE60 55C4E0 55C030 57D340
 game	0057A6A0	134	GammaHunter_ChaseTarget	C	57DE60 55C4E0 60E2D0 57D340 6034E0 57EB60 55C030
 game	0057A8C0	83	tick_family_side_step_turn	C	57DE60 55C4E0 57D650 6034E0 55C030
 game	0057AA10	230	func_0057AA10	left	57DE60 55C030 55C4E0 5E5B40 57D340
-game	0057ADB0	156	func_0057ADB0	left	57DE60 55C4E0 55C030
+game	0057ADB0	156	GammaHunter_GlideToSavedSpot	C	57DE60 55C4E0 55C030
 game	0057B020	8	func_0057B020	C	
 game	0057B040	64	func_0057B040	C	579590 57DE60 5A9960 55C030 57D650
 game	0057B140	232	func_0057B140	left	5494C0 5E5B40 57D650 57DE60 55C030 5A9960 579C10
 game	0057B4E0	211	primary_two_state2_two_trace_alignment_and_timed_recovery_candidate	left	57DE60 5494C0 55C030 57D650
 game	0057B830	69	primary_two_state3_contact_descriptor13	C	57DE60 5A9960 55C030 57D650 579C10
-game	0057B950	155	primary_two_state4_five_phase_related_contact_sequence_candidate	left	57DE60 55C4E0 55C030 57D650
+game	0057B950	155	GammaHunter_GrabSwallowFront	C	57DE60 55C4E0 55C030 57D650
 game	0057BBC0	69	primary_two_state5_contact_descriptor18	C	57DE60 5A9960 55C030 57D650 579C10
-game	0057BCE0	155	primary_two_state6_alternate_five_phase_contact_sequence_candidate	left	57DE60 55C4E0 55C030 57D650
+game	0057BCE0	155	GammaHunter_GrabSwallowJump	C	57DE60 55C4E0 55C030 57D650
 game	0057BF50	40	primary_two_state7_descriptor10_contact	C	57DE60 5A9960 55C030 57D650
 game	0057BFF0	18	dispatch_primary_three_and_state0_paired_response_descriptor_candidate	C	
 game	0057C040	44	func_0057C040	C	57DE60 55C030 57D340
@@ -712,10 +712,10 @@ game	0057D650	19	set_actor_family_primary_substate_and_reinitialize_phase_timer	
 game	0057D6A0	53	randomize_actor_family_secondary_variant_for_selected_states_candidate	C	
 game	0057D780	103	func_0057D780	C	603260 57D6A0
 game	0057D920	208	func_0057D920	left	605D80 5795F0 6352F0 60F0C0 6057B0 635610 5777B0
-game	0057DC60	126	apply_actor_family_root_delta_through_state_specific_scale_and_rotation_candidate	left	
+game	0057DC60	126	GammaHunter_ApplyRootMotion	C	
 game	0057DE60	149	select_actor_family_motion_descriptor_with_transition_specific_blend_candidate	C	55C520 578150 55C030
 game	0057E0C0	72	select_actor_resume_motion	C	578150 55C4E0
-game	0057E1E0	126	query_actor_ground_and_upper_surface_then_select_collision_profile_candidate	left	5E5B40
+game	0057E1E0	126	GammaHunter_UpdateWaterFloor	C	5E5B40
 game	0057E3E0	224	select_actor_surface_variant_transition_from_target_geometry_candidate	left	57D650 549860
 game	0057E760	255	func_0057E760	left	5E5B40
 game	0057EB60	123	GammaHunter_CheckWaterEdge	C	5E5B40 57D650
@@ -1339,12 +1339,12 @@ game	005B5730	135	TentacleTip_SeekItem	C	5B8390 55C4E0 585620 5B7D60 6034E0 55C0
 game	005B5950	91	variant_f_wait_resource_selection_change_and_emit_frame14_event_candidate	C	5B8390 55C4E0 585620 55C030 5B7B70 5B7D60
 game	005B5AC0	106	variant_f_twenty_update_saved_transform_interpolation_candidate	C	5B8390 55C4E0 55C030
 game	005B5C70	27	dispatch_variant_f_primary_two	C	578820
-game	005B5CE0	181	variant_f_motion5_6_contact_launch_and_landing_flags_candidate	left	5B8390 55C030 5B7D60 5A9960 5780F0 5B86A0
-game	005B5FC0	250	variant_f_six_phase_related_node_attachment_and_release_candidate	left	5B8390 55C4E0 5B8940 636E80 579C60 55C030 5A9960 630FC0 5B85F0 5B7D60
+game	005B5CE0	181	TentacleTip_LeapAtTarget	C	5B8390 55C030 5B7D60 5A9960 5780F0 5B86A0
+game	005B5FC0	250	TentacleTip_ClingAndBite	C	5B8390 55C4E0 5B8940 636E80 579C60 55C030 5A9960 630FC0 5B85F0 5B7D60
 game	005B63B0	29	dispatch_variant_f_terminal_action_four	C	578820
 game	005B6430	41	variant_f_motion_terminal_effect	C	5B8390 6050D0 5AE7A0 55C030 5B7D60
 game	005B64E0	41	variant_f_motion_b_terminal_effect	C	5B8390 6050D0 5AE7A0 55C030 5B7D60
-game	005B6590	164	func_005B6590	left	579590 5B8390 5B85F0 6050D0 55C030 5AE7A0 5B7D60
+game	005B6590	164	TentacleTip_RecoilAndDie	C	579590 5B8390 5B85F0 6050D0 55C030 5AE7A0 5B7D60
 game	005B6820	93	variant_f_counted_opacity_vertical_scale_fade_candidate	C	578820 5AE7A0 576690 5B7D60 55C030
 game	005B69A0	126	TentacleTip_FallDead	C	5B8390 5B85F0 6050D0 55C030 5AE7A0 5B7D60
 game	005B6BA0	30	dispatch_variant_f_persistent_hidden	C	578820
@@ -1353,7 +1353,7 @@ game	005B6D10	147	TentacleTip_ClimbOutAndDrop	C	5B8390 55C030 5B85F0 576690 5B7A
 game	005B6F60	57	variant_f_hide	C	576690 5B7D60
 game	005B7050	123	TentacleTip_DropFromCeiling	C	5B8390 55C030 5B85F0 576690 5B7D60
 game	005B7240	75	variant_f_visible_idle_wait_for_resource_then_reentry_seek_candidate	C	5B8390 55C4E0 585620 576690 5B7D60 55C030
-game	005B7370	191	variant_f_resource_facing_motion5_6_exact_frame_reentry_candidate	left	5B8390 55C030 6034E0 5B85F0 576690 5B7D60
+game	005B7370	191	TentacleTip_LeapToItem	C	5B8390 55C030 6034E0 5B85F0 576690 5B7D60
 game	005B7670	48	variant_f_hidden_wait	C	576690 5B7D60
 game	005B7730	132	TentacleTip_DropAndEnterRoom	C	5B8390 5B85F0 55C030 576690 5B7AF0
 game	005B7940	91	variant_f_hidden_restore_and_delayed_room_spawn_reposition_candidate	C	578820 602EA0 576690 5B7D60
@@ -1370,8 +1370,8 @@ game	005B83F0	24	reset_variant_f_base_motion_with_action4_special_case_candidate
 game	005B8450	19	refresh_variant_f_contact_and_priority_target_returning_boolean_candidate	C	604000 5B84A0
 game	005B84A0	83	select_nearest_same_room_flagged_actor_priority_target_candidate	C	634640
 game	005B85F0	41	initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0	C	
-game	005B86A0	166	select_variant_f_unoccupied_related_node_attachment_candidate	left	579C60
-game	005B8940	172	func_005B8940	left	579590
+game	005B86A0	166	TentacleTip_PickAttachNode	C	579C60
+game	005B8940	172	TentacleTip_FollowAttachNode	C	579590
 game	005B8BF0	105	TentacleTip_CheckPoolFloor	C	5E5B40
 game	005B8DA0	49	hide_variant_f_actor_on_scenario1c_room21_phase6_candidate	C	576690 5B7D60
 game	005B8E70	23	enter_variant_f_resource_seek	C	585620 5B7D60
@@ -1948,7 +1948,7 @@ game	005EC790	69	tick_motion_select_turn	C	5F2810 55C4E0 5F0440 6034E0 55C030 5F
 game	005EC8B0	93	tick_hit_reaction_start	C	5F2810 55C4E0 5F0440 55C030
 game	005ECA30	123	tick_scaled_drop	C	5F2810 55C030 5F2750 577F80 5F0440 5F2F30
 game	005ECC20	223	func_005ECC20	left	5F2810 55C030 5F2DC0 577E00 5F22D0
-game	005ECFA0	128	func_005ECFA0	left	5F2050 5F2810 55C4E0 5F06E0 55C030 5F2F30
+game	005ECFA0	128	Licker_TurnToSurface	C	5F2050 5F2810 55C4E0 5F06E0 55C030 5F2F30
 game	005ED1A0	49	func_005ED1A0	C	5F2810 55C4E0 5EFCC0 55C030 5F2F30
 game	005ED270	221	func_005ED270	left	5F2810 55C4E0 602A20 576690 55C030 5F06E0 6034E0 5EFCC0 5F2F30
 game	005ED5F0	107	tick_idle_wander	C	5F2810 55C4E0 5F06E0 5EFCC0 55C030
@@ -1965,7 +1965,7 @@ game	005EE4A0	32	tick_actor_61c3e0_primary_three_motion22	C	5F2810 55C030 5F05D0
 game	005EE520	33	tick_actor_61c3e0_primary_three_motion23	C	5F2810 55C030 5F06E0
 game	005EE5B0	191	tick_surface_leap	left	5F2810 55C030 577E00 55C4E0 577F80 5F2750 5F06E0
 game	005EE8B0	101	tick_surface_drop	C	5F2810 55C030 577F80 5F2750 55C4E0 5F06E0
-game	005EEA50	118	tick_actor_61c3e0_primary_three_source_relative_horizontal_recoil_and_fall_candidate	left	5F2750 5F2810 55C4E0 577F80 5F06E0 55C030
+game	005EEA50	118	Licker_RecoilAndFall	C	5F2750 5F2810 55C4E0 577F80 5F06E0 55C030
 game	005EEC30	18	dispatch_actor_61c3e0_primary_four_and_tick_merged_ground_recovery_candidate	C	
 game	005EEC80	41	func_005EEC80	C	5F2810 55C030 5F0650
 game	005EED30	54	tick_actor_61c3e0_primary_four_motion2a	C	5F2810 55C030 5F0440
@@ -4364,7 +4364,7 @@ game	006C0D50	17	func_006C0D50	C	5405F0
 game	006C0DA0	236	func_006C0DA0	left	6C4300 6055F0 6C1270 55C4B0 55C030 6C4410 6C1150
 game	006C1150	72	func_006C1150	C	
 game	006C1270	54	func_006C1270	C	
-game	006C1350	118	func_006C1350	left	6C4300 55C030 6C4410 6055F0 6C1270 6C1150
+game	006C1350	118	Thanatos_TurnAndWatchTarget	C	6C4300 55C030 6C4410 6055F0 6C1270 6C1150
 game	006C1530	33	func_006C1530	C	6C4410 5405F0
 game	006C15C0	320	func_006C15C0	left	6055F0 6C4300 55C4B0 6C21E0 55C520 55C030 6C4410 6035C0 6C4730 6C4EE0 6C4AC0 602B40 605690
 game	006C1AC0	456	func_006C1AC0	left	6055F0 6C4300 55C4B0 55C520 55C030 6035C0 6C4EE0 6C22E0 6C4410 6C4AC0 602B40 605690
@@ -4396,11 +4396,11 @@ game	006C44D0	53	func_006C44D0	C	6C45B0 6C4A00
 game	006C45B0	36	func_006C45B0	C	60EF30
 game	006C4640	59	func_006C4640	C	6C45B0
 game	006C4730	70	func_006C4730	C	6C45B0 6031E0
-game	006C4850	107	func_006C4850	left	
+game	006C4850	107	Thanatos_GetRoomFloorBand	C	
 game	006C4A00	45	func_006C4A00	C	6035C0
 game	006C4AC0	14	func_006C4AC0	C	549860
 game	006C4B00	40	func_006C4B00	C	
-game	006C4BA0	127	func_006C4BA0	left	603260 605D80 60F0C0 6352F0 6C4DA0 5403E0 6057B0
+game	006C4BA0	127	Thanatos_TakeHit	C	603260 605D80 60F0C0 6352F0 6C4DA0 5403E0 6057B0
 game	006C4DA0	4	func_006C4DA0	C	
 game	006C4DB0	73	func_006C4DB0	C	6C4850
 game	006C4EE0	161	func_006C4EE0	left	60EF30 6C4850 6022A0 602250

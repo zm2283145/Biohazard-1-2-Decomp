@@ -674,7 +674,7 @@ address,size,name,source
 0x5aab50,540,GammaHunter_ChaseTarget,src/game/enemies/gamma_hunter/shared_actions.c
 0x5aad70,340,tick_family_side_step_turn,src/game/enemies/gamma_hunter/gamma_hunter_4.c
 0x5aaed0,944,,
-0x5ab280,624,,
+0x5ab280,624,GammaHunter_GlideToSavedSpot,src/game/enemies/gamma_hunter/shared_actions.c
 0x5ab4f0,32,,
 0x5ab510,256,func_0057B040,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ab610,944,,
@@ -705,10 +705,10 @@ address,size,name,source
 0x5adb80,212,randomize_actor_family_secondary_variant_for_selected_states_candidate,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5adc60,424,func_0057D780,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ade10,848,,
-0x5ae160,512,,
+0x5ae160,504,GammaHunter_ApplyRootMotion,src/game/enemies/gamma_hunter/actions_f1.c
 0x5ae360,596,select_actor_family_motion_descriptor_with_transition_specific_blend_candidate,src/game/enemies/gamma_hunter/gamma_hunter_3.c
 0x5ae5c0,288,select_actor_resume_motion,src/game/enemies/gamma_hunter/gamma_hunter_4.c
-0x5ae6e0,512,,
+0x5ae6e0,504,GammaHunter_UpdateWaterFloor,src/game/enemies/gamma_hunter/actions_f1.c
 0x5ae8e0,896,,
 0x5aec60,1040,,
 0x5af070,496,,
@@ -4349,12 +4349,12 @@ address,size,name,source
 0x6f79a0,152,func_006C45B0,src/game/enemies/thanatos/thanatos_f1.c
 0x6f7a40,272,,
 0x6f7b50,320,,
-0x6f7c90,432,,
+0x6f7c90,428,Thanatos_GetRoomFloorBand,src/game/enemies/thanatos/thanatos_6_f1.c
 0x6f7e40,208,,
 0x6f7f10,60,func_006C4AC0,src/game/enemies/thanatos/thanatos_8_f1.c
 0x6f7f50,160,,
 0x6f7ff0,528,,
-0x6f8200,16,,
+0x6f8200,16,func_006C4DA0,src/game/enemies/thanatos/thanatos_f1.c
 0x6f8210,308,func_006C4DB0,src/game/enemies/thanatos/thanatos_5_f1.c
 0x6f8350,672,,
 0x6f85f0,160,,

@@ -680,7 +680,7 @@ address,size,name,source
 0x5c98f0,544,,
 0x5c9b10,340,tick_family_side_step_turn,src/game/enemies/gamma_hunter/gamma_hunter_4.c
 0x5c9c70,944,,
-0x5ca020,624,,
+0x5ca020,624,GammaHunter_GlideToSavedSpot,src/game/enemies/gamma_hunter/shared_actions.c
 0x5ca290,32,,
 0x5ca2b0,256,func_0057B040,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ca3b0,960,,

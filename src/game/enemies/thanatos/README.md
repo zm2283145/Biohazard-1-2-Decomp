@@ -84,6 +84,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006C23B0` | Action 7: runs the function of its current step, or picks another action when it has no target |
 | `func_006C4A00` | Which of the four players it would notice within 500 behind it (turned half round for the test), or -1 |
 | `test_actor_6f18a0_cached_target_range` | When the saved action is 1, 5 or 6, works out the way and the turn to the saved place, and whether it is more than 200 away |
+| `Thanatos_TurnAndWatchTarget` | Plays motion 0x14 and turns toward D_0023BFF4 until the target enters the view cone |
+| `Thanatos_GetRoomFloorBand` | Maps a world y coordinate in room 0x50 or 0x56 to floor band 0..2, or -1 outside those bands |
+| `Thanatos_TakeHit` | Applies incoming hit damage, runs the hit reaction callback, and sets defeat or flinch actions |
 
 Drafts that do not match the game yet: `func_006C0BE0`.
 

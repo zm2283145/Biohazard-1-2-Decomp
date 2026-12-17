@@ -13,7 +13,21 @@ typedef union GammaMotionPair {
     s32 m[2][2];
 } GammaMotionPair;
 
+typedef struct {
+    u8 pad0[3328];
+    f32 savedFloorY;    /* 0xD00: last valid ground floor height */
+} GammaHunterView;
+
 extern f32 D_00239E18;
+extern Vec4f *D_0023AB70[];
+extern u8 D_0023BF7C;
+extern Vec3 D_006D6330;
+typedef struct {
+    f32 s[6][2];
+} GammaScaleTable;
+
+extern Vec3 D_006D6340;
+extern GammaScaleTable D_006D6360;
 extern s32 D_0023BED8;
 extern u16 D_003065AA[];
 extern GammaMotionPair D_006D62F0;
@@ -35,7 +49,14 @@ void set_actor_family_primary_substate_and_reinitialize_phase_timer(Thing *t, s3
 s32 Thing_PickTarget(Thing *t, s32 range);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
+void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+
+void GammaHunter_GlideToSavedSpot(Thing *t);
 void GammaHunter_IdleCycle(Thing *t);
+void GammaHunter_GrabSwallowFront(Thing *t);
+void GammaHunter_GrabSwallowJump(Thing *t);
+void GammaHunter_ApplyRootMotion(Thing *t);
+void GammaHunter_UpdateWaterFloor(Thing *t);
 void GammaHunter_WalkRoute(Thing *t);
 void GammaHunter_ChaseTarget(Thing *t);
 void GammaHunter_FinishFall(Thing *t);

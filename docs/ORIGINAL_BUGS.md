@@ -2,7 +2,7 @@
 
 The C keeps these bugs, because it has to rebuild the original games byte for byte. Each is marked in the code with an `@bug:` comment, and this page lists them all. `python3 -I tools/bugs.py --write` makes it again; please don't edit it by hand.
 
-77 bugs are marked so far.
+79 bugs are marked so far.
 
 | Where | Function | Game | What goes wrong |
 |---|---|---|---|
@@ -28,9 +28,11 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/enemies/giant_spider/giant_spider_f1.c:296`](../src/game/enemies/giant_spider/giant_spider_f1.c#L296) | `snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0` | File 1 | not scaled by 100 as x and z are |
 | [`game/enemies/giant_spider/giant_spider_f2.c:220`](../src/game/enemies/giant_spider/giant_spider_f2.c#L220) | `snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0` | File 2 | not scaled by 100 as x and z are |
 | [`game/enemies/leechman/leechman_3_f1.c:147`](../src/game/enemies/leechman/leechman_3_f1.c#L147) | `choose_nearest_resource_action_or_cached_same_room_related_actor` | File 1 | k is signed, so this is always true, and a stored 0xFF would read slot -1. |
+| [`game/enemies/licker/reactions.c:16`](../src/game/enemies/licker/reactions.c#L16) | `Licker_TurnToSurface` | both | yawDiff is left uninitialized if alignStep is neither 0 nor 1. |
 | [`game/enemies/low_detail_zombie_f1.c:23`](../src/game/enemies/low_detail_zombie_f1.c#L23) | `generate_random_radius_heading_offset_with_uninitialized_local_y` | File 1 | v[1] is never set, so out gets whatever was on the stack. |
 | [`game/enemies/queen_leech/queen_leech_f1.c:28`](../src/game/enemies/queen_leech/queen_leech_f1.c#L28) | `func_0068E0F0` | File 1 | the status 8 test looks at the closest player so far, not at the one being tested; until one is found it reads player 0xFF, far past the four players. |
 | [`game/enemies/queen_leech/queen_leech_f2.c:58`](../src/game/enemies/queen_leech/queen_leech_f2.c#L58) | `func_006A2A30` | File 2 | the flag 8 test reads the best player so far instead of the one being looked at; until one is found that is entry 0xFF, past the table. |
+| [`game/enemies/tentacle_tip/actions_f1.c:399`](../src/game/enemies/tentacle_tip/actions_f1.c#L399) | `TentacleTip_PickAttachNode` | File 1 | checks t->act[1] == 1 instead of other->act[1] == 1 when scanning other tentacle tips. |
 | [`game/enemies/thanatos/thanatos_7_f1.c:52`](../src/game/enemies/thanatos/thanatos_7_f1.c#L52) | `func_006C1270` | File 1 | turning back takes 0x10000 - d, not d - 0x8000, so the count is right only for a quarter turn. |
 | [`game/enemies/zombie/zombie_11_f1.c:380`](../src/game/enemies/zombie/zombie_11_f1.c#L380) | `tick_motion_57_then_select_motion_58` | File 1 | keeps bit 0 and clears the rest; the same step elsewhere (advance_motion_57_to_58) clears bit 0. |
 | [`game/not_sorted_yet/not_sorted_yet_13.c:184`](../src/game/not_sorted_yet/not_sorted_yet_13.c#L184) | `select_actor_inventory_slot_compatible_with_resource_candidate` | both | mode is not set for any other kind. |
@@ -57,11 +59,11 @@ The C keeps these bugs, because it has to rebuild the original games byte for by
 | [`game/talk/conditions/conditions_5_f2.c:92`](../src/game/talk/conditions/conditions_5_f2.c#L92) | `check_visible_actor_count_condition` | File 2 | tests greater, as case 3 does; the other conditions test not equal here |
 | [`game/talk/conditions/conditions_f2.c:181`](../src/game/talk/conditions/conditions_f2.c#L181) | `func_005CBB00` | File 2 | next is read only for an active one, so an inactive one in the list hangs the game here. |
 | [`game/talk/conditions/conditions_f2.c:215`](../src/game/talk/conditions/conditions_f2.c#L215) | `func_005CBBB0` | File 2 | next is read only for an active one, so an inactive one in the list hangs the game here. |
-| [`menus/collection/lists_f2.c:1945`](../src/menus/collection/lists_f2.c#L1945) | `func_0055F250` | File 2 | the answers are also formatted into line, which is never drawn. |
-| [`menus/collection/listscreen_f2.c:934`](../src/menus/collection/listscreen_f2.c#L934) | `func_0054B990` | File 2 | y is set only when the first line shows (the original's delay slot sets it either way). |
+| [`menus/collection/lists_f2.c:2033`](../src/menus/collection/lists_f2.c#L2033) | `func_0055F250` | File 2 | the answers are also formatted into line, which is never drawn. |
+| [`menus/collection/listscreen_f2.c:1229`](../src/menus/collection/listscreen_f2.c#L1229) | `func_0054B990` | File 2 | y is set only when the first line shows (the original's delay slot sets it either way). |
 | [`menus/inventory_map_and_files/files_and_map_25_f2.c:278`](../src/menus/inventory_map_and_files/files_and_map_25_f2.c#L278) | `func_006BF640` | File 2 | the original compares against a register this path never loads; the draft uses the target before the move |
 | [`menus/title_screen/title.c:492`](../src/menus/title_screen/title.c#L492) | `func_00550AD0` | both | 5 bytes of the 10 |
-| [`menus/title_screen/title.c:2831`](../src/menus/title_screen/title.c#L2831) | `func_00543DA0` | both | e stays on this element, so no later one moves either |
+| [`menus/title_screen/title.c:2937`](../src/menus/title_screen/title.c#L2937) | `func_00543DA0` | both | e stays on this element, so no later one moves either |
 | [`online/connection/mcs_session_start.c:405`](../src/online/connection/mcs_session_start.c#L405) | `mcsls_send` | both | the test is the wrong way round (File 2 and Monster Hunter have it right). While the send budget is still in use, its end is restarted from now and the bytes still owed are forgotten; once it is free, the bytes are added to an end time already past, so the budget seldom holds back the next send. |
 | [`online/connection/net_if.c:66`](../src/online/connection/net_if.c#L66) | `CpInetNdgSetConfig` | both | the broadcast address comes out as all ones (255.255.255.255) for every address and netmask; the subnet's own broadcast address would be addr \| ~netmask. Monster Hunter has the same line. |
 | [`online/disc_check/inetdnas_f2.c:65`](../src/online/disc_check/inetdnas_f2.c#L65) | `func_006AF1D0` | File 2 | step 11 passes `handle`, which nothing sets. |

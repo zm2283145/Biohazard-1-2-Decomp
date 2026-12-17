@@ -305,3 +305,175 @@ void TentacleTip_DropAndEnterRoom(Thing *t) {
         break;
     }
 }
+
+/* Turns toward its resource goal in motion 5, leaps in motion 6, and re-enters action 1, step 7. */
+// src: BEHAVIOUR (action 5 resource leap entry)
+void TentacleTip_LeapToItem(Thing *t) {
+    TentacleTipActor *tt = (TentacleTipActor *)t;
+
+    t->noFloor = 1;
+    switch (t->act[2]) {
+    case 0:
+        t->visible = 1;
+        t->act[2]++;
+        select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 5, 0.0f);
+        t->unkC40 = 1.0f / (f32)(t->set % 3 + 1);
+        t->pickup = t->act[3];
+        t->goalPosVec = *(Vec3 *)D_003967D8[t->pickup];
+        t->spin[1] = func_00346C50(t->pos, t->goalPos);
+        if (t->room == 0x1A && t->spin[1] < 0) {
+            t->spin[1] = 0;
+        }
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, t->unkC40) > 0) {
+            t->act[2]++;
+            t->rot[1] = t->spin[1];
+        } else {
+            t->rot[1] += S16_ClampAbs(t->spin[1] - t->rot[1], t->turnSpeed);
+        }
+        break;
+    case 2:
+        t->act[2]++;
+        select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 6, 0.0f);
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        if (t->motionTracks[0].frame == 50.0f) {
+            if (t->pos[1] - t->floorY > 1.0f) {
+                t->act[2] = 4;
+                tt->fallVel[0] = t->vel[0];
+                tt->fallVel[2] = t->vel[2];
+                initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0(
+                    t, (t->pos[1] - t->floorY <= 0.001f) ? 0.001f : (t->pos[1] - t->floorY), t->rootMove[1]);
+            } else {
+                t->act[2] = 5;
+            }
+        }
+        break;
+    case 4:
+        tt->fallVel[1] -= t->accel[1];
+        func_003404F0(t->pos, t->pos, tt->fallVel);
+        if (--t->timer1 < 0) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+        }
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 0.0f);
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->unkC2B = 0;
+            D_0071A030[t->set].unk2A = 0;
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
+            set_variant_f_action_state_and_initialize_counters_candidate(t, 1, 7);
+            t->act[3] = t->pickup;
+        }
+        break;
+    }
+}
+
+/* Picks the nearest unoccupied D_006D8040 attachment node on t->target and claims it. */
+// src: BEHAVIOUR (attachment node selection)
+s8 TentacleTip_PickAttachNode(Thing *t) {
+    s8 found = 0;
+    s8 i;
+    s8 best = -1;
+    u8 taken = 0;
+    Thing *target = t->target;
+    TentacleTipActor *tt = (TentacleTipActor *)t;
+    Thing *other;
+    f32 bestDist = (f32)10000;
+    s16 relYaw;
+    s8 first;
+    s8 last;
+    Vec3 worldPos;
+    f32 dist;
+
+    if (target == NULL) {
+        return 0;
+    }
+    if (test_actor_and_related_flag176_bit_zero_candidate(t) == 0) {
+        return 0;
+    }
+    for (other = D_0023BDF4; other != NULL; other = other->next) {
+        /* @bug: checks t->act[1] == 1 instead of other->act[1] == 1 when scanning other tentacle tips. */
+        if (other != t && other->active != 0 && other->visible != 0 && other->kind == 0x37 &&
+            other->act[0] == 2 && t->act[1] == 1 && ((TentacleTipActor *)other)->attachPlayer - 1 == target->kind) {
+            taken |= (u8)(1 << ((TentacleTipActor *)other)->attachNode);
+        }
+    }
+    relYaw = target->rot[1] - t->rot[1];
+    if (relYaw >= -0x4000 && relYaw <= 0x4000) {
+        first = 3;
+        if (target->inWater != 0) {
+            last = 5;
+        } else {
+            last = 9;
+        }
+    } else {
+        first = 0;
+        last = 2;
+    }
+    for (i = first; i <= last; i++) {
+        if (!(taken & (1 << i))) {
+            TentacleAttachNode *node = &D_006D8040[i];
+
+            worldPos = node->offset;
+            flvecRotY(&worldPos.x, D_00239E18 * (s32)(u16)target->rot[1] / 65536.0f);
+            func_003404F0(&worldPos.x, &worldPos.x, ((TentacleModelView *)target->model)->bones[node->bone]->world[3]);
+            dist = flvecCalcDistance(t->pos, &worldPos.x);
+            if (bestDist > dist) {
+                best = i;
+                bestDist = dist;
+            }
+        }
+    }
+    if (best >= 0) {
+        found = 1;
+        tt->attachPlayer = target->kind + 1;
+        tt->attachNode = best;
+    }
+    return found;
+}
+
+/* Positions and orients the tentacle tip at its claimed D_006D8040 bone or limb bone pair. */
+// src: BEHAVIOUR (cling bone tracking)
+s8 TentacleTip_FollowAttachNode(Thing *t) {
+    TentacleTipActor *tt = (TentacleTipActor *)t;
+    TentacleAttachNode *node;
+    Thing *target = t->target;
+    TentaclePairBones pairBones = D_006D8180;
+    Vec3 rotOfs;
+    Vec3 axis;
+    Vec3 mid;
+    if (target == NULL) {
+        return 0;
+    }
+    if (tt->attachPlayer <= 0) {
+        return 0;
+    }
+    node = &D_006D8040[tt->attachNode];
+    if (tt->attachNode < 6) {
+        func_003405D0(&rotOfs.x, &node->offset.x, target->scale[2]);
+        flvecRotY(&rotOfs.x, D_00239E18 * (s32)(u16)target->rot[1] / 65536.0f);
+        func_003404F0(t->pos, &rotOfs.x, ((FlBone **)target->model->unk820)[node->bone]->world[3]);
+    } else {
+        flvecApplyMat33(&rotOfs.x, &node->offset.x, ((TentacleModelView *)target->model)->bones[node->bone]->world);
+        func_003404F0(&mid.x,
+                      ((FlBone **)target->model->unk820)[pairBones.b[tt->attachNode - 6]]->world[3],
+                      ((FlBone **)target->model->unk820)[node->bone]->world[3]);
+        func_003405D0(&mid.x, &mid.x, 0.5f);
+        func_003404F0(t->pos, &rotOfs.x, &mid.x);
+        func_00340410(&axis.x,
+                      ((FlBone **)target->model->unk820)[node->bone]->world[3],
+                      ((FlBone **)target->model->unk820)[pairBones.b[tt->attachNode - 6]]->world[3]);
+        flvecRotY(&axis.x, D_00239E18 * (s32)(u16)(-target->rot[1]) / 65536.0f);
+        if (axis.y != 0.0f && axis.z != 0.0f) {
+            axis.x = 0.0f;
+            flvecNormalize(&axis.x);
+            t->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(axis.y, axis.z) / D_00239E18);
+        }
+    }
+    t->rot[1] = Thing_GetPlayerBackAngle(t, (s8)target->kind);
+    return 1;
+}

@@ -6642,7 +6642,7 @@ game,primary_one_state3_select_idle,0x57f100,172,shared,src/game/enemies/gamma_h
 game,GammaHunter_ChaseTarget,0x57f1b0,536,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,tick_family_side_step_turn,0x57f3d0,332,shared,src/game/enemies/gamma_hunter/gamma_hunter_4.c,False,False,True
 game,func_0057AA10,0x57f520,920,original,,False,False,True
-game,func_0057ADB0,0x57f8c0,624,original,,False,False,True
+game,GammaHunter_GlideToSavedSpot,0x57f8c0,624,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,func_0057B020,0x57fb30,32,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,func_0057B040,0x57fb50,256,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,func_0057FC50,0x57fc50,944,original,,False,False,True
@@ -7253,12 +7253,12 @@ game,tick_variant_f_turn_2,0x5baec0,260,shared,src/game/enemies/tentacle_tip/ten
 game,tick_variant_f_turn_3,0x5bafd0,256,shared,src/game/enemies/tentacle_tip/tentacle_tip_4.c,False,False,True
 game,func_005BB0D0,0x5bb0d0,424,version,src/game/not_sorted_yet/not_sorted_yet_35_f2.c,False,False,True
 game,dispatch_variant_f_primary_two,0x5bb280,108,shared,src/game/enemies/tentacle_tip/tentacle_tip.c,False,False,True
-game,variant_f_motion5_6_contact_launch_and_landing_flags_candidate,0x5bb2f0,724,original,,False,False,True
-game,variant_f_six_phase_related_node_attachment_and_release_candidate,0x5bb5d0,1000,original,,False,False,True
+game,TentacleTip_LeapAtTarget,0x5bb2f0,724,shared,src/game/enemies/tentacle_tip/shared_actions.c,False,False,True
+game,TentacleTip_ClingAndBite,0x5bb5d0,1000,shared,src/game/enemies/tentacle_tip/shared_actions.c,False,False,True
 game,dispatch_variant_f_terminal_action_four,0x5bb9c0,116,shared,src/game/enemies/tentacle_tip/tentacle_tip.c,False,False,True
 game,func_005BBA40,0x5bba40,164,version,src/game/not_sorted_yet/not_sorted_yet_35_f2.c,False,False,True
 game,func_005BBAF0,0x5bbaf0,164,version,src/game/not_sorted_yet/not_sorted_yet_35_f2.c,False,False,True
-game,func_005B6590,0x5bbba0,656,original,,False,False,True
+game,TentacleTip_RecoilAndDie,0x5bbba0,656,shared,src/game/enemies/tentacle_tip/shared_actions.c,False,False,True
 game,func_005BBE30,0x5bbe30,480,original,,False,False,True
 game,dispatch_variant_f_persistent_hidden,0x5bc010,120,shared,src/game/enemies/tentacle_tip/tentacle_tip.c,False,False,True
 game,func_005BC090,0x5bc090,352,original,,False,False,True
@@ -7276,8 +7276,8 @@ game,reset_variant_f_base_motion_with_action4_special_case_candidate,0x5bcc90,96
 game,refresh_variant_f_contact_and_priority_target_returning_boolean_candidate,0x5bccf0,76,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,True,False,True
 game,func_005BCD40,0x5bcd40,324,original,,False,False,True
 game,initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0,0x5bce90,164,shared,src/game/enemies/tentacle_tip/tentacle_tip_3.c,False,False,True
-game,select_variant_f_unoccupied_related_node_attachment_candidate,0x5bcf40,712,original,,False,False,True
-game,func_005B8940,0x5bd210,936,original,,False,False,True
+game,TentacleTip_PickAttachNode,0x5bcf40,712,original,,False,False,True
+game,TentacleTip_FollowAttachNode,0x5bd210,936,original,,False,False,True
 game,func_005BD5C0,0x5bd5c0,216,version,src/game/not_sorted_yet/not_sorted_yet_33_f2.c,False,False,True
 game,func_005BD6A0,0x5bd6a0,28,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
 game,func_005BD6C0,0x5bd6c0,272,original,,False,False,True
@@ -7955,7 +7955,7 @@ game,func_005F9600,0x5f9600,276,version,src/game/enemies/licker/licker_f2.c,Fals
 game,tick_hit_reaction_start,0x5f9720,372,shared,src/game/enemies/licker/licker_8.c,False,False,True
 game,tick_scaled_drop,0x5f98a0,492,shared,src/game/enemies/licker/licker_9.c,False,False,True
 game,func_005ECC20,0x5f9a90,892,original,,False,False,True
-game,func_005ECFA0,0x5f9e10,512,original,,False,False,True
+game,Licker_TurnToSurface,0x5f9e10,512,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,func_005ED1A0,0x5fa010,196,version,src/game/enemies/licker/licker_3_f2.c,True,False,True
 game,glide_actor_with_motion_to_stored_point,0x5fa0e0,424,version,src/game/enemies/licker/licker_f2.c,False,False,True
 game,dispatch_step_5FA290,0x5fa290,80,version,src/game/enemies/licker/licker_f2.c,False,False,True
@@ -7969,7 +7969,7 @@ game,func_005FAC20,0x5fac20,128,version,src/game/enemies/licker/licker_12_f2.c,F
 game,tick_actor_61c3e0_primary_three_motion23,0x5faca0,132,version,src/game/enemies/licker/licker_3_f2.c,True,False,True
 game,tick_surface_leap,0x5fad30,764,original,,False,False,True
 game,tick_surface_drop,0x5fb030,404,shared,src/game/enemies/licker/licker_11.c,False,False,True
-game,tick_actor_61c3e0_primary_three_source_relative_horizontal_recoil_and_fall_candidate,0x5fb1d0,472,original,,False,False,True
+game,Licker_RecoilAndFall,0x5fb1d0,472,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,dispatch_step_5FB3B0,0x5fb3b0,100,version,src/game/enemies/licker/licker_f2.c,False,False,True
 game,play_turn_motion_then_transition,0x5fb420,204,version,src/game/enemies/licker/licker_f2.c,False,False,True
 game,func_005FB4F0,0x5fb4f0,216,version,src/game/enemies/licker/licker_14_f2.c,False,False,True
@@ -10406,7 +10406,7 @@ game,func_006D0E20,0x6d0e20,96,version,src/game/scripts/scripts_11_f2.c,False,Fa
 game,func_006D0E80,0x6d0e80,952,original,,False,False,True
 game,func_006C1150,0x6d1240,288,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,f2_func_006D1360,0x6d1360,216,version,src/game/scripts/scripts_11_f2.c,False,False,True
-game,func_006C1350,0x6d1440,472,original,,False,False,True
+game,Thanatos_TurnAndWatchTarget,0x6d1440,472,original,,False,False,True
 game,tick_actor_follow_target,0x6d1620,160,version,src/game/scripts/scripts_21_f2.c,False,False,True
 game,func_006D16C0,0x6d16c0,1480,original,,False,False,True
 game,func_006D1C90,0x6d1c90,1988,original,,False,False,True

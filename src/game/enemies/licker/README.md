@@ -248,4 +248,11 @@ Drafts that do not match the game yet: `probe_four_cardinal_surfaces_and_return_
 | `request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40` | Starts motion from frame start: blend -6 for 0x15-0x17, 10 for a walking enemy's ordinary changes; the same motion just runs on |
 | `func_005FF800` | Returns the heading from the actor to a point, by what it stands on (byte 0xBBB): the ordinary heading for 0, or for 1 and 2 the heading in a frame turned by ... |
 
+### [reactions.c](reactions.c)
+
+| Function | What it does |
+|---|---|
+| `Licker_TurnToSurface` | Turns toward the nearest cardinal wall or the saved reference vector before advancing to wall climb |
+| `Licker_RecoilAndFall` | Pushes the licker horizontally away from its attacker in motion 0x28 and drops it to the floor |
+
 Made by `tools/signs.py`.

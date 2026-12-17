@@ -4,6 +4,7 @@
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
+#include "thanatos.h"
 #include "object.h"
 #include "gamedecl.h"
 
@@ -18,7 +19,6 @@ typedef struct {
     s16 timer; /* 0xD50 */
 } ContactView;
 extern u8 D_0023BF7C;
-s8 func_006C4850(u16 scenario, f32 *pos);
 
 /* Copies the target's position into the actor and runs the handler for its substate; calls the exit step when it
    has no target. */
@@ -50,8 +50,8 @@ void func_006C4DB0(Thing *t, u8 slot) {
         v->timer = 0;
         return;
     }
-    mine = func_006C4850(t->scenario, t->pos);
-    theirs = func_006C4850(D_0023BFF4->scenario, D_0023BFF4->pos);
+    mine = Thanatos_GetRoomFloorBand(t->scenario, t->pos);
+    theirs = Thanatos_GetRoomFloorBand(D_0023BFF4->scenario, D_0023BFF4->pos);
     if (mine == theirs) {
         v->timer = 0;
         return;
