@@ -77,12 +77,12 @@ def rename(src, dst):
     d += new
     for i, s in enumerate(shdrs):
         struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
-    open(dst, "wb").write(d)
+    Path(dst).write_bytes(d)
 
 
 def undefined_symbols(path):
     """Names of the symbols an ELF32 LE object uses but doesn't define."""
-    d = open(path, "rb").read()
+    d = Path(path).read_bytes()
     e_shoff, = struct.unpack_from("<I", d, 0x20)
     e_shentsize, e_shnum, _ = struct.unpack_from("<HHH", d, 0x2E)
     sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
@@ -97,14 +97,46 @@ def undefined_symbols(path):
     return out
 
 
-def sections(path):
-    """[(name, size)] of an ELF32 LE object."""
-    d = open(path, "rb").read()
+_ELF_META_CACHE = {}
+
+
+def _elf_meta(path):
+    """Cached (sections_list, alignments_dict, defined_objs_by_sec) keyed by (path, mtime_ns, size)."""
+    p = Path(path)
+    st = p.stat()
+    key = (str(p), st.st_mtime_ns, st.st_size)
+    cached = _ELF_META_CACHE.get(key)
+    if cached is not None:
+        return cached
+    d = p.read_bytes()
     e_shoff, = struct.unpack_from("<I", d, 0x20)
     e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
     sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
     so = sh[e_shstrndx][4]
-    return [(d[so + s[0]:d.index(b"\0", so + s[0])].decode(), s[5]) for s in sh]
+    sec_names = [d[so + s[0]:d.index(b"\0", so + s[0])].decode() for s in sh]
+    secs = [(nm, s[5]) for nm, s in zip(sec_names, sh)]
+    aligns = {}
+    for nm, s in zip(sec_names, sh):
+        aligns[nm] = max(aligns.get(nm, 1), s[8] or 1)
+    defs = {}
+    for s in sh:
+        if s[1] == SHT_SYMTAB:
+            sym_so = sh[s[6]][4]
+            for k in range(s[5] // 16):
+                st_name, st_val, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", d, s[4] + k * 16)
+                if 0 < st_shndx < e_shnum and (st_info & 0xF) == STT_OBJECT and (st_info >> 4) != 0 and st_name:
+                    nm = d[sym_so + st_name:d.index(b"\0", sym_so + st_name)].decode()
+                    defs.setdefault(sec_names[st_shndx], []).append((st_val, nm))
+    for lst in defs.values():
+        lst.sort()
+    res = (secs, aligns, defs)
+    _ELF_META_CACHE[key] = res
+    return res
+
+
+def sections(path):
+    """[(name, size)] of an ELF32 LE object."""
+    return list(_elf_meta(path)[0])
 
 
 if __name__ == "__main__":
@@ -149,7 +181,7 @@ def rename_to_symbols(path):
         d += new
         for i, s in enumerate(shdrs):
             struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
-        open(path, "wb").write(d)
+        Path(path).write_bytes(d)
     return renamed
 
 
@@ -197,13 +229,13 @@ def name_literals(path):
         d += new
         for i, s in enumerate(shdrs):
             struct.pack_into("<10I", d, e_shoff + i * e_shentsize, *s)
-        open(path, "wb").write(d)
+        Path(path).write_bytes(d)
     return len(owner)
 
 
 def section_bytes(path, wanted):
     """The contents of the section called `wanted` in an ELF32 LE object."""
-    d = open(path, "rb").read()
+    d = Path(path).read_bytes()
     e_shoff, = struct.unpack_from("<I", d, 0x20)
     e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
     sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
@@ -218,7 +250,7 @@ def rodata_offsets(path):
     """{function: lowest offset into the object's read-only data it loads from} for a GNU object whose functions have
     their own `.text.<function>` sections: the low-half relocations against `.rodata` (or what `name_gnu_rodata`
     renamed it to), read with the addend each instruction holds."""
-    d = open(path, "rb").read()
+    d = Path(path).read_bytes()
     e_shoff, = struct.unpack_from("<I", d, 0x20)
     e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
     sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
@@ -287,16 +319,7 @@ def section_alignments(path):
     p = Path(path)
     if not p.is_file():
         return {}
-    d = p.read_bytes()
-    e_shoff, = struct.unpack_from("<I", d, 0x20)
-    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
-    sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
-    so = sh[e_shstrndx][4]
-    out = {}
-    for s in sh:
-        nm = d[so + s[0]:d.index(b"\0", so + s[0])].decode()
-        out[nm] = max(out.get(nm, 1), s[8] or 1)
-    return out
+    return dict(_elf_meta(p)[1])
 
 
 def has_relocations(path, wanted):
@@ -509,25 +532,7 @@ def defined_objects(path, wanted):
     p = Path(path)
     if not p.is_file():
         return []
-    d = p.read_bytes()
-    e_shoff, = struct.unpack_from("<I", d, 0x20)
-    e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHH", d, 0x2E)
-    sh = [struct.unpack_from("<10I", d, e_shoff + i * e_shentsize) for i in range(e_shnum)]
-    so = sh[e_shstrndx][4]
-    sec_names = [d[so + s[0]:d.index(b"\0", so + s[0])].decode() for s in sh]
-    if wanted not in sec_names:
-        return []
-    target_idx = sec_names.index(wanted)
-    out = []
-    for s in sh:
-        if s[1] == SHT_SYMTAB:
-            sym_so = sh[s[6]][4]
-            for k in range(s[5] // 16):
-                st_name, st_val, _, st_info, _, st_shndx = struct.unpack_from("<IIIBBH", d, s[4] + k * 16)
-                if st_shndx == target_idx and (st_info & 0xF) == STT_OBJECT and (st_info >> 4) != 0 and st_name:
-                    nm = d[sym_so + st_name:d.index(b"\0", sym_so + st_name)].decode()
-                    out.append((st_val, nm))
-    return sorted(out)
+    return list(_elf_meta(p)[2].get(wanted, ()))
 
 
 def non_rodata_symbols(path):
@@ -550,7 +555,8 @@ def non_rodata_symbols(path):
 
 
 def rename_gnu_data(path, kind):
-    """Rename GNU section `kind` (.data, .sdata, or unreferenced .rodata) to `<kind>.<first_symbol>`."""
+    """Rename GNU section `kind` (.data, .sdata, or unreferenced .rodata) to `<kind>.<first_symbol>`,
+    or split a pure-data GNU object with multiple global STT_OBJECT symbols into per-symbol sections."""
     objs = defined_objects(path, kind)
     if objs and objs[0][0] == 0:
         first = objs[0][1]
@@ -572,6 +578,113 @@ def rename_gnu_data(path, kind):
         return names[off:names.index(b"\0", off)].decode()
 
     sec_names = [name(s[0]) for s in shdrs]
+    if len(objs) > 1 and not any(n.startswith(".text") and s[5] > 0 for s, n in zip(shdrs, sec_names)) and kind in sec_names and ".symtab" in sec_names:
+        from bisect import bisect_right
+        target_idx = sec_names.index(kind)
+        data_sh = list(shdrs[target_idx])
+        sym_idx = sec_names.index(".symtab")
+        sym_sh = shdrs[sym_idx]
+        str_so = shdrs[sym_sh[6]][4]
+        sec_sym = None
+        sym_entries = []
+        for k in range(sym_sh[5] // 16):
+            st_name, st_val, st_sz, st_info, st_other, st_shndx = struct.unpack_from("<IIIBBH", d, sym_sh[4] + k * 16)
+            if st_shndx == target_idx:
+                if (st_info & 0xF) == 3 and st_val == 0:
+                    sec_sym = k
+                elif (st_info & 0xF) == STT_OBJECT and (st_info >> 4) != 0 and st_name:
+                    nm = d[str_so + st_name:d.index(b"\0", str_so + st_name)].decode()
+                    sym_entries.append((st_val, st_sz, nm, k, st_name, st_info, st_other))
+        sym_entries.sort(key=lambda x: (x[0], x[3]))
+        # Deduplicate aliases at identical st_value (only split on distinct offsets)
+        distinct = []
+        for entry in sym_entries:
+            if not distinct or entry[0] != distinct[-1][0]:
+                distinct.append(entry)
+        if len(distinct) > 1:
+            starts = [e[0] for e in distinct]
+            bounds = []
+            for idx_e, e in enumerate(distinct):
+                nxt_start = distinct[idx_e + 1][0] if idx_e + 1 < len(distinct) else data_sh[5]
+                sz = e[1] if 0 < e[1] <= nxt_start - e[0] else (nxt_start - e[0])
+                bounds.append((e[0], sz, e[2], e[3]))
+
+            # Rewrite any section-symbol R_MIPS_32 relocations (across all .rel* sections) targeting `target_idx`
+            if sec_sym is not None:
+                for i, s in enumerate(shdrs):
+                    if s[1] == SHT_REL and 0 < s[7] < len(shdrs):
+                        t_sh = shdrs[s[7]]
+                        for rk in range(s[5] // 8):
+                            r_off, r_info = struct.unpack_from("<II", d, s[4] + rk * 8)
+                            if (r_info >> 8) == sec_sym and (r_info & 0xFF) == 2:
+                                add = struct.unpack_from("<I", d, t_sh[4] + r_off)[0]
+                                bi = bisect_right(starts, add) - 1
+                                if bi >= 0 and bounds[bi][0] <= add < bounds[bi][0] + bounds[bi][1]:
+                                    struct.pack_into("<I", d, t_sh[4] + r_off, add - bounds[bi][0])
+                                    struct.pack_into("<II", d, s[4] + rk * 8, r_off, (bounds[bi][3] << 8) | 2)
+
+            rel_name = ".rel" + kind
+            orig_rels = []
+            rel_idx = sec_names.index(rel_name) if rel_name in sec_names else None
+            if rel_idx is not None:
+                r_sh = shdrs[rel_idx]
+                orig_rels = [struct.unpack_from("<II", d, r_sh[4] + rk * 8) for rk in range(r_sh[5] // 8)]
+                shdrs[rel_idx] = [0] * 10
+
+            new_names = bytearray(names)
+            def add_nm(s_nm):
+                o = len(new_names)
+                new_names.extend(s_nm.encode() + b"\0")
+                return o
+
+            sec_for_start = {}
+            rel_used_slot = False
+            for idx_b, (b_start, b_sz, b_nm, _) in enumerate(bounds):
+                align = 8 if (b_start % 8 == 0 and b_sz >= 8) else 4
+                sh_entry = [add_nm(f"{kind}.{b_nm}"), data_sh[1], data_sh[2], 0, data_sh[4] + b_start, b_sz, 0, 0, align, 0]
+                if idx_b == 0:
+                    shdrs[target_idx] = sh_entry
+                    s_idx = target_idx
+                else:
+                    s_idx = len(shdrs)
+                    shdrs.append(sh_entry)
+                sec_for_start[b_start] = s_idx
+
+                sub_rels = [(ro - b_start, ri) for ro, ri in orig_rels if b_start <= ro < b_start + b_sz]
+                if sub_rels:
+                    if len(d) % 4:
+                        d.extend(b"\0" * (4 - len(d) % 4))
+                    r_foff = len(d)
+                    for ro, ri in sub_rels:
+                        d.extend(struct.pack("<II", ro, ri))
+                    r_entry = [add_nm(f".rel{kind}.{b_nm}"), SHT_REL, 0, 0, r_foff, len(sub_rels) * 8, sym_idx, s_idx, 4, 8]
+                    if rel_idx is not None and not rel_used_slot:
+                        shdrs[rel_idx] = r_entry
+                        rel_used_slot = True
+                    else:
+                        shdrs.append(r_entry)
+
+            # Update all symbols in target_idx (including aliases) to their split section
+            for st_val, st_sz, _, k, st_name, st_info, st_other in sym_entries:
+                bi = bisect_right(starts, st_val) - 1
+                b_start, _, _, _ = bounds[max(0, bi)]
+                struct.pack_into("<IIIBBH", d, sym_sh[4] + k * 16,
+                                 st_name, st_val - b_start, st_sz, st_info, st_other, sec_for_start[b_start])
+            if sec_sym is not None:
+                struct.pack_into("<IIIBBH", d, sym_sh[4] + sec_sym * 16, 0, 0, 0, 0, 0, 0)
+
+            shdrs[e_shstrndx][4], shdrs[e_shstrndx][5] = len(d), len(new_names)
+            d.extend(new_names)
+            if len(d) % 4:
+                d.extend(b"\0" * (4 - len(d) % 4))
+            new_shoff = len(d)
+            for s in shdrs:
+                d.extend(struct.pack("<10I", *s))
+            struct.pack_into("<I", d, 0x20, new_shoff)
+            struct.pack_into("<HHH", d, 0x2E, 40, len(shdrs), e_shstrndx)
+            Path(path).write_bytes(d)
+            return f"{kind}.{first}"
+
     if kind in (".data", ".sdata") and kind in sec_names and ".symtab" in sec_names:
         target_idx = sec_names.index(kind)
         sym_sh = shdrs[sec_names.index(".symtab")]

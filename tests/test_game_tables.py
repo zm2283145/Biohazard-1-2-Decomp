@@ -227,5 +227,53 @@ own_fn:
             self.assertIn("PROVIDE(lib__other_borrowed_fn = 0x700100);", lib.provides())
 
 
+    def test_rename_gnu_data_splits_multiple_objects_in_pure_data_unit(self):
+        asm = """.section .rodata, "a"
+.balign 8
+.global gFirstStr
+.type gFirstStr, @object
+.size gFirstStr, 8
+gFirstStr:
+    .asciz "alpha"
+    .byte 0, 0
+.balign 8
+.global gSecondStr
+.type gSecondStr, @object
+.size gSecondStr, 12
+gSecondStr:
+    .asciz "bravo_two"
+    .byte 0, 0
+.section .data, "aw"
+.balign 8
+.global gFirstPtr
+.type gFirstPtr, @object
+.size gFirstPtr, 8
+gFirstPtr:
+    .word gFirstStr
+    .word 7
+.balign 8
+.global gSecondPtr
+.type gSecondPtr, @object
+.size gSecondPtr, 8
+gSecondPtr:
+    .word gSecondStr
+    .word 9
+"""
+        with TemporaryDirectory() as tmp:
+            obj = Path(tmp) / "multi_gnu.o"
+            src = Path(tmp) / "multi_gnu.s"
+            src.write_text(asm)
+            build.run_as(src, obj)
+            mwo_sections.rename_gnu_data(obj, ".rodata")
+            mwo_sections.rename_gnu_data(obj, ".data")
+            secs = dict(mwo_sections.sections(obj))
+            self.assertEqual(secs[".rodata.gFirstStr"], 8)
+            self.assertEqual(secs[".rodata.gSecondStr"], 12)
+            self.assertEqual(secs[".data.gFirstPtr"], 8)
+            self.assertEqual(secs[".data.gSecondPtr"], 8)
+            self.assertEqual(mwo_sections.relocation_symbols(obj, ".data.gFirstPtr"), {"gFirstStr"})
+            self.assertEqual(mwo_sections.relocation_symbols(obj, ".data.gSecondPtr"), {"gSecondStr"})
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,112 @@
+/* FILE 1 ONLY | offline mode > single_ptr_tables_f1.h */
+/* External symbol declarations for single_ptr_tables_f1.c. */
+#ifndef SINGLE_PTR_TABLES_F1_H
+#define SINGLE_PTR_TABLES_F1_H
+
+#include "common.h"
+
+extern u8 D_00838D90[];
+extern u8 D_00838E40[];
+extern u8 D_00838EE0[];
+extern u8 D_00838FA0[];
+extern u8 D_00839060[];
+extern u8 D_0083BF60[];
+extern u8 D_0083CF60[];
+extern u8 D_0083DF60[];
+extern u8 D_0083EF60[];
+extern u8 D_0083FF60[];
+extern u8 D_00840F60[];
+extern u8 D_00841F60[];
+extern u8 D_00842F60[];
+extern u8 D_00843F60[];
+extern u8 D_00844F60[];
+extern u8 D_00845F60[];
+extern u8 D_00846F60[];
+extern u8 D_00847F60[];
+extern u8 D_00848F60[];
+extern u8 D_00849F60[];
+extern u8 D_0084AF60[];
+extern u8 D_0084BF60[];
+extern u8 D_0084CF60[];
+void advance_off_room_waypoint_timer();
+void dispatch_single_waypoint_action();
+s32 func_00823FF0();
+void goal5_target_policy_adapter();
+void maintain_reference_interaction();
+void policy_cat2_bucket0_thunk();
+void policy_cat2_bucket2_thunk();
+void policy_cat3_bucket1_thunk();
+void policy_cat3_bucket2_thunk();
+void policy_cat4_bucket0_thunk();
+void policy_cat4_bucket1_thunk();
+void policy_cat4_bucket2_thunk();
+void request_reference_facing_669270();
+void request_reference_facing_669340();
+void reset_single_actor_action_to_zero();
+void run_action3_behavior_dispatch();
+s32 run_char_reference_item_goal();
+s32 run_flag8_reference_nav_goal();
+s32 run_owned_item_reference_goal();
+void run_policy_cat0_bucket0();
+void run_policy_cat0_bucket1();
+void run_policy_cat0_bucket2();
+void run_policy_cat1_bucket0();
+void run_policy_cat1_bucket1();
+void run_policy_cat1_random();
+void run_policy_cat2_bucket1();
+void run_policy_cat3_bucket0();
+void run_policy_cat5_bucket0();
+void run_policy_cat5_bucket1();
+void run_policy_cat5_bucket2();
+void run_policy_cat6_bucket0();
+void run_policy_cat6_bucket1();
+void run_policy_cat6_bucket2();
+void run_policy_fallback_bucket3();
+s32 run_reference_item_goal();
+s32 run_reference_offset_follow_goal();
+s32 run_reference_state_goal();
+s32 run_room_wander_follow_goal();
+s32 run_single_actor_goal_eight_action_five();
+s32 run_single_actor_goal_nine_action_six();
+s32 run_single_actor_goal_seven_action_four();
+void run_single_actor_request_669040();
+void run_single_actor_request_6690e0();
+void run_single_actor_request_669340();
+s32 run_single_actor_timed_local_wander_goal();
+void run_single_off_room_request_824120();
+void run_single_off_room_request_825940();
+void run_single_off_room_request_825c40();
+void run_single_reference_request_6694c0();
+void run_single_waypoint_action_ten();
+void run_single_waypoint_action_thirteen();
+void run_single_waypoint_actions_six_seven();
+s32 run_state3b_reaction_goal();
+void run_waypoint_actions_11_12();
+void run_waypoint_actions_1_2_8_9();
+void run_waypoint_condition_action_5();
+void run_waypoint_region_actions_3_4();
+s8 select_index_by_compat_priority();
+s8 select_mask4_index_by_priority();
+s8 select_single_mask_218_index_by_priority();
+s8 select_single_mask_one_index_by_priority();
+s8 select_single_nonempty_mask_c02_index();
+s32 single_actor_goal_six_reset_adapter();
+s32 single_actor_goal_zero_returns_zero();
+void single_actor_idle_action_noop();
+void steer_single_waypoint_default_action();
+void turn_actor_toward_reference_actor();
+
+extern u32 D_00838800[];
+extern u32 D_00838830[];
+extern u32 D_008391A0[];
+extern u32 D_00839240[];
+extern u32 D_00839460[];
+extern u32 D_00839490[];
+extern u32 D_008394D0[];
+extern u32 D_00839BA0[];
+extern u32 D_0083A1D0[];
+extern u32 D_0083B370[];
+extern u32 D_0083B590[];
+extern u32 D_0083B5B0[];
+
+#endif
