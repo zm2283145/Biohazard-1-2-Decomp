@@ -41,10 +41,23 @@ typedef struct {
     s16 arg3;           /* 0xD68 */
     s16 cmdTarget;      /* 0xD6A */
     Vec3 cmdGoal;       /* 0xD6C */
-    u8 padD78;
+    u8 flagLatched;     /* 0xD78 */
     u8 cmdSub;          /* 0xD79 */
     u8 cmdLatch;        /* 0xD7A */
+    u8 scriptSeq;       /* 0xD7B */
 } ZombieStreamView;
+
+typedef struct {
+    u8 pad0[0xD58];
+    u8 scriptReset;     /* 0xD58 */
+    u8 padD59[0xD7C - 0xD59];
+    u8 slopeStep;       /* 0xD7C */
+} ZombieInitInclineView;
+
+typedef struct {
+    s16 waitIdx;
+    u8 pad2[0x5E];
+} EnemySetWaitRow;
 
 extern ZombieShortVec *D_0023AD48[2];
 extern f32 D_00239E18;
@@ -52,7 +65,10 @@ extern u8 D_0023BF7C;
 extern ZombieShortVec *D_006E4E60[];
 extern Vec3 D_006E5548;
 extern f32 D_006F4DC0[][3];
+extern u32 D_0048AD90[];
+extern s16 D_006E5650[];
 extern EnemySet D_0071A030[];
+extern EnemySetWaitRow D_0071A06E[];
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
 /* match: empty parameter list passes u8 link without pointer cast disagreement. */
@@ -97,6 +113,12 @@ s32 Zombie_RunScriptOp(Thing *t);
 void Zombie_ChaseInHomeCircle(Thing *t);
 void Zombie_HoldDoorAndStepToSpot(Thing *t);
 void Zombie_WaitSlopeAndCrossDoor(Thing *t);
+void func_00679370(Thing *t, s32 motion, s8 start);
+void reset_actor_four_target_selection_bytes_to_ff_candidate_0067A880(Thing *t);
+void save_actor_prior_state_then_route_initial_authority_bank_candidate(Thing *t);
+
 void Zombie_ChooseBaseAction(Thing *t);
+void Zombie_TickScriptWait(Thing *t);
+void Zombie_WaitInitialIncline(Thing *t);
 
 #endif

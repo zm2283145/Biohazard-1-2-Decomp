@@ -1,5 +1,5 @@
 {
-  "inputs": "03b0e6932b223625f4e3f28ea1e73dc70d00c6dc6c2143e4e3977a316c292cd6",
+  "inputs": "82164594e31d1401864422481b89de2c065f4f05b3b244a531b2314269c32cf6",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "233f248c0e27311d5c726396d3d0266e5360917c5212d52acde15408d0754429",
-    "audit": "7387ecbdbbc853184189d3bced4394d456140b3c3fcec8f27c80f0eaada5a42a",
+    "report": "c8609df60e168da7b8063460b0e377734164ac1e3c47c9b564e70ab96765399c",
+    "audit": "ce9d1151787f5be4dee1dfed578635cce47ef495a0c418a20dba860080b4b799",
     "tables": {
       "main": [
         {
@@ -43191,10 +43191,9 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Dog_LieDownAndTwitch",
           "address": 7384928,
-          "size": 32
+          "size": 24
         },
         {
           "name": "clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate",
@@ -43579,10 +43578,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Zombie_TickScriptWait",
           "address": 7388160,
-          "size": 48
+          "size": 36
         },
         {
           "name": "func_00665240",
@@ -46958,10 +46956,9 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Thanatos_StepDoorBreakthrough",
           "address": 7397472,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
@@ -77531,8 +77528,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "4f70e3006e7c4cbfad01a00c345da49beb08d4772bc2ce3560fe0152a80e4a70",
-    "audit": "0e4f30baecb2f1638133a8c78b40135c6fae9d91c00f57402e1a7880066bb4b8",
+    "report": "8449048bf0221f3c1bba37bb82ffc4de6286ae581d504b6a9cf41699be0db396",
+    "audit": "bd45a6a019e6e03ff134434294a08585dca72819c912685cddb148d17b089487",
     "tables": {
       "main": [
         {

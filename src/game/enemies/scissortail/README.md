@@ -23,6 +23,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_CheckRoom12Gate` | Probes forward type-C triggers in scenario 1, room 0x12 and latches probeActive from D_0048AD90 |
 | `Scissortail_PitchToSlope` | Pitches rot[0] to match the floor slope ahead while walking on the ground |
 | `Scissortail_ChooseTargetAction` | Chooses floor or wall attack/approach step from target range and bearing |
+| `Scissortail_ProbeNearestWall` | Probes four cardinal segments around the scissortail, writes the nearest wall normal and hit point when requested, and returns the signed heading delta toward ... |
 
 ### [reactions.c](reactions.c)
 

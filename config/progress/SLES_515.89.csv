@@ -1957,7 +1957,7 @@ address,size,name,source
 0x5dceb0,368,,
 0x5dd020,304,,
 0x5dd150,48,,
-0x5dd180,704,,
+0x5dd180,696,Licker_StepRandomHeadTrack,src/game/enemies/licker/reactions.c
 0x5dd440,560,,
 0x5dd670,384,,
 0x5dd7f0,240,,

@@ -1,5 +1,5 @@
 {
-  "inputs": "03b0e6932b223625f4e3f28ea1e73dc70d00c6dc6c2143e4e3977a316c292cd6",
+  "inputs": "82164594e31d1401864422481b89de2c065f4f05b3b244a531b2314269c32cf6",
   "tools": {
     "us_gameplay.py": "ca8380a4a2e3d5771f9689e078eecf743bce71f303f694c894d7b549e0a07157",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "77555cc7fb8ddf384067babef53175d06afb1ea263652d34af13fecc6b3ea364",
-    "objects": "f2940412e618a529b7bfe9369dd9d2b95382059f8c113efed3f452d98283ae62",
-    "report": "3cbddbedc75dc5fbc4f8faf048f50de3c3b6eaf5c3d24cbd45369201d0652c2c",
+    "audit": "79ce888b04e76a2dbb18b657247553f80f59fc13fb89394fb2f1f45218054f4f",
+    "objects": "03bd6a634792fc83e0519735a655a32e238d076ea9f32bcf1dc6282c75150189",
+    "report": "99b98f90bebef02dcb37fa97d63fd5ed304c51380d447402e12fa8e26b703053",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -244,6 +244,11 @@
         "size": 24
       },
       {
+        "name": "Dog_LieDownAndTwitch",
+        "address": 7600000,
+        "size": 24
+      },
+      {
         "name": "clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate",
         "address": 7600032,
         "size": 52
@@ -349,6 +354,11 @@
         "size": 32
       },
       {
+        "name": "Zombie_TickScriptWait",
+        "address": 7603776,
+        "size": 36
+      },
+      {
         "name": "func_00665240",
         "address": 7603824,
         "size": 32
@@ -449,6 +459,11 @@
         "size": 24
       },
       {
+        "name": "Thanatos_StepDoorBreakthrough",
+        "address": 7613392,
+        "size": 28
+      },
+      {
         "name": "tick_actor_category_four_4x4_xor_mask_puzzle_candidate",
         "address": 7613584,
         "size": 56
@@ -459,9 +474,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "8fe9f86ea8b31969fa584b02ef4f49ea037dabb7bb68d90bd601f39a69142c9d",
-    "objects": "96e307e6d7844daa4fa1dcbb3726298010b49a825e6f9d44292707a2095eb2fb",
-    "report": "f513023bef852fd5ce9910ad7ed3320509235d3b8d73a4caab4cfdcd070f2c1e",
+    "audit": "03250823639c23acb19654ad6cea0a4937cbad22d16bb44ee413e876477fc6aa",
+    "objects": "82fef18bbbec3cb881a5b286b2cb17c813381698e6faf4dff9edda53c7cf422c",
+    "report": "a311db0f528fa6a276dcfe9810603e5782be507a9653673ffb92eea415c06980",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -694,6 +709,11 @@
         "size": 24
       },
       {
+        "name": "Dog_LieDownAndTwitch",
+        "address": 7600768,
+        "size": 24
+      },
+      {
         "name": "clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate",
         "address": 7600800,
         "size": 52
@@ -799,6 +819,11 @@
         "size": 32
       },
       {
+        "name": "Zombie_TickScriptWait",
+        "address": 7604544,
+        "size": 36
+      },
+      {
         "name": "func_00665240",
         "address": 7604592,
         "size": 32
@@ -899,6 +924,11 @@
         "size": 24
       },
       {
+        "name": "Thanatos_StepDoorBreakthrough",
+        "address": 7614160,
+        "size": 28
+      },
+      {
         "name": "tick_actor_category_four_4x4_xor_mask_puzzle_candidate",
         "address": 7614352,
         "size": 56
@@ -909,9 +939,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "994771e845072e0d5c8e0f376c9d3029b06a96a912019a2309998bb2a56aed00",
-    "objects": "8bf3e7bd6ca400663d7a5bacdb5e7a61098f485ef7016368fbb924deed6b5a14",
-    "report": "ca6af5fe271a594ea56eb9cb85aa310530cbd11f5888cc1a738ca7f4c842dbf5",
+    "audit": "18e9a631c3073a2f0fdd8cd568c9170c1c95b12a0d917d98bb6de9c10502a2fc",
+    "objects": "f8b26647610589b453b89f93c32853a4bcfe64c83cd7d315d47ae1361f866a89",
+    "report": "2e83a7ee7dec8393ab8c2a90cc13759619128b1df12476b33fce35d9b06cb56e",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

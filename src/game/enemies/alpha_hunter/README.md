@@ -8,6 +8,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [aim_joints.c](aim_joints.c)
+
+| Function | What it does |
+|---|---|
+| `AlphaHunter_StepAimJoints` | Clamps target aim angles to +-0x2FFF, steps D_0023BEC0's joint angles over framesLeft ticks, adds joint 22's animated Euler angles, and multiplies by the ... |
+
 ### [alpha_hunter.c](alpha_hunter.c)
 
 | Function | What it does |

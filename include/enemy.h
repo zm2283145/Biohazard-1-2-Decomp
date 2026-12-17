@@ -406,4 +406,12 @@ typedef struct Enemy {
 SIZE_CHECK(EnemySet, 0x60);
 SIZE_CHECK(Enemy, VER(0xD90, 0xDB0));
 
+typedef struct {
+    u8 pad0[VER(0xC32, 0xC50)];
+    s16 holdTimer;
+} TargetHoldView;
+
+/* match: empty parameter list preserves u8 caller promotion in zombie files while matching s32 flag in definition. */
+s32 Enemy_TakeNoticedTarget();
+
 #endif

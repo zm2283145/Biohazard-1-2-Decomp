@@ -30,6 +30,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Zombie_HoldDoorAndStepToSpot` | Holds motion 0x58 until the door opens or triggers, stepping toward spotPos |
 | `Zombie_WaitSlopeAndCrossDoor` | Plays slope-matched wait motions until timer1 expires and crosses the linked door |
 | `Zombie_ChooseBaseAction` | Selects category-0 idle, wall-probe, or pursuit step from target distance and probes |
+| `Zombie_TickScriptWait` | Evaluates the active scripted command's completion condition (countdown, event flag, goal proximity, or door latch) and advances the zombie's script cursor ... |
+| `Zombie_WaitInitialIncline` | Waits out the enemy set's initial D_006E5650 start delay while matching flat (8), uphill (0xC), or downhill (0xE) idle posture, then enters the zombie's ... |
 
 ### [effect_f2.c](effect_f2.c)
 
@@ -362,7 +364,7 @@ Drafts that do not match the game yet: `f2_func_005E6050`, `func_005E6320`, `fun
 | `func_00679280` | func_00678E60 from frame start, with fewer special blends |
 | `func_00679370` | func_00678E60 without blending |
 | `enter_actor_primary_three_alternate_response_from_type_and_byte140_candidate` | Action 3: step 6 (kind 6), 8 (9), else by its 0x140 (0: 2, 1: 3, 2: func_00679510), with unkBA3 |
-| `route_actor_target_gate_to_controlled_reset_or_category_idle_candidate` | route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260 when func_00605BB0 says so for unkD55; else action 1 (step 0x19 ... |
+| `route_actor_target_gate_to_controlled_reset_or_category_idle_candidate` | route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260 when Enemy_TakeNoticedTarget says so for unkD55; else action 1 ... |
 | `decay_two_actor_incline_response_halves_toward_zero_by_sign_mode_candidate` | Brings both pushes' v back toward 0 by 200: up (from below) when unkD45 is 1, else down |
 | `test_actor_primary_three_substates_two_three_four_six_eight_candidate` | Whether t is in action 3 at step 2, 3, 4, 6 or 8 |
 | `test_actor_state_outside_specific_primary_three_four_actions_candidate` | Whether t is neither in action 3 at step 2, 3, 4, 6 or 8 nor in action 4 at step 0, 2 or 7 to 11 |

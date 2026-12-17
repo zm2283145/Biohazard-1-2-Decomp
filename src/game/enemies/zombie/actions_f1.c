@@ -430,3 +430,161 @@ void Zombie_ChooseBaseAction(Thing *t) {
     func_006782F0((WaitThing *)t);
     publish_actor_category_dependent_c36_event_selector_candidate(t, 0);
 }
+
+/* match: inline event-flag test loads the D_0048AD90 word before shifting the bit mask. */
+static inline s32 Zombie_FlagSet(s16 id) {
+    u32 word = D_0048AD90[id >> 5];
+
+    return word & (1 << (id & 0x1F));
+}
+
+/* Evaluates the active scripted command's completion condition (countdown, event flag, goal proximity, or door latch)
+   and advances the zombie's script cursor through func_006651B0 when satisfied. */
+void Zombie_TickScriptWait(Thing *t) {
+    ZombieStreamView *v = (ZombieStreamView *)t;
+    f32 dx;
+    f32 dz;
+    s32 flag;
+
+    if (D_0071A030[t->set].unk39 > v->scriptSeq) {
+        func_006651B0(t);
+        return;
+    }
+    switch (v->op) {
+    case 0:
+        if (--v->cmdTarget <= 0) {
+            func_006651B0(t);
+        }
+        break;
+    case 1:
+        if (v->cmdTarget >= 0 && --v->cmdTarget <= 0) {
+            func_006651B0(t);
+            break;
+        }
+        flag = v->arg2;
+        if (flag >= 0 && v->flagLatched == 0 && Zombie_FlagSet(flag)) {
+            if (!(v->arg3 < v->cmdTarget)) {
+                func_006651B0(t);
+            } else {
+                v->cmdTarget = v->arg3;
+                v->flagLatched = 1;
+            }
+        }
+        break;
+    case 2:
+        dx = v->cmdGoal.x - t->pos[0];
+        dz = v->cmdGoal.z - t->pos[2];
+        if (func_00341860(dx * dx + dz * dz) <= 50.0f) {
+            func_006651B0(t);
+        }
+        break;
+    case 3:
+    case 4:
+        if (v->cmdLatch != 0) {
+            func_006651B0(t);
+        }
+        break;
+    case 5:
+        if (v->cmdTarget >= 0 && --v->cmdTarget <= 0) {
+            func_006651B0(t);
+            break;
+        }
+        flag = v->arg1;
+        if (flag >= 0 && v->flagLatched == 0 && Zombie_FlagSet(flag)) {
+            if (!(v->arg2 < v->cmdTarget)) {
+                func_006651B0(t);
+            } else {
+                v->cmdTarget = v->arg2;
+                v->flagLatched = 1;
+            }
+        }
+        break;
+    case 6:
+        dx = v->cmdGoal.x - t->pos[0];
+        dz = v->cmdGoal.z - t->pos[2];
+        if (func_00341860(dx * dx + dz * dz) <= 50.0f) {
+            func_006651B0(t);
+        }
+        break;
+    case 7:
+    case 8:
+        break;
+    }
+}
+
+/* Waits out the enemy set's initial D_006E5650 start delay while matching flat (8), uphill (0xC), or downhill (0xE)
+   idle posture, then enters the zombie's initial authority bank. */
+void Zombie_WaitInitialIncline(Thing *t) {
+    ZombieInitInclineView *z = (ZombieInitInclineView *)t;
+
+    t->moveFlags = 0xD;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
+    t->enemyFlags |= 8;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        if (t->unkD45 == 1) {
+            z->slopeStep = 1;
+            func_00679370(t, 0xC, 0);
+        } else if (t->unkD45 == -1) {
+            z->slopeStep = 2;
+            func_00679370(t, 0xE, 0);
+        } else {
+            z->slopeStep = 0;
+            func_00679370(t, 8, 0);
+        }
+        activate_actor_animation_track_banks((DrawObjFull *)t);
+        D_0071A06E[t->set].waitIdx = D_0071A030[t->set].startDelay % 8;
+        t->timer1 = D_006E5650[D_0071A06E[t->set].waitIdx];
+        if (t->unk_4 == 1) {
+            z->scriptReset = 0;
+            D_0071A030[t->set].unk39 = 0;
+        }
+        reset_actor_four_target_selection_bytes_to_ff_candidate_0067A880(t);
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        if (--t->timer1 <= 0) {
+            save_actor_prior_state_then_route_initial_authority_bank_candidate(t);
+            break;
+        }
+        switch (z->slopeStep) {
+        case 0:
+            if (t->unkD45 == 1) {
+                z->slopeStep = 1;
+                func_00678E60(t, 0xC, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            } else if (t->unkD45 == -1) {
+                z->slopeStep = 2;
+                func_00678E60(t, 0xE, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            }
+            break;
+        case 1:
+            if (t->unkD45 == 0) {
+                z->slopeStep = 0;
+                func_00678E60(t, 8, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            } else if (t->unkD45 == -1) {
+                z->slopeStep = 2;
+                func_00678E60(t, 0xE, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            }
+            break;
+        case 2:
+            if (t->unkD45 == 0) {
+                z->slopeStep = 0;
+                func_00678E60(t, 8, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            } else if (t->unkD45 == 1) {
+                z->slopeStep = 1;
+                func_00678E60(t, 0xC, 0);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            }
+            break;
+        }
+        break;
+    }
+}

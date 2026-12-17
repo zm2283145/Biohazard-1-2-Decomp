@@ -98,7 +98,7 @@ void refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(Thin
 void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(Thing *t, s32 motion,
                                                                                      f32 start);
 s16 S16_ClampAbs(s16 v, s16 limit);
-void select_actor_61c3e0_close_target_action_by_surface_and_vertical_gap_candidate(Thing *t);
+void Licker_ChooseCloseAttack(Thing *t);
 void select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate(Thing *t);
 void select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate(Thing *t);
 s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(Thing *t, s32 range, s32 a, f32 far);
@@ -515,14 +515,14 @@ s32 pick_response_action(Thing *t) {
                 t->act[1] = 0xC;
             }
         } else if (r < 8 && t->unkBE8[0] != 2) {
-            select_actor_61c3e0_close_target_action_by_surface_and_vertical_gap_candidate(t);
+            Licker_ChooseCloseAttack(t);
         } else {
             t->act[0] = 1;
             t->act[1] = 0xD;
         }
         break;
     case 4:
-        select_actor_61c3e0_close_target_action_by_surface_and_vertical_gap_candidate(t);
+        Licker_ChooseCloseAttack(t);
         break;
     default:
         t->act[0] = 1;

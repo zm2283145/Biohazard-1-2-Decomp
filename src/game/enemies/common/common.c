@@ -266,7 +266,7 @@ void GammaHunter_Update(Thing *t) {
         t->timer0--;
     }
     if (t->hitPending != 0) {
-        result = func_0057D920(t) & 0xFF;
+        result = GammaHunter_TakeHit(t) & 0xFF;
         if (result != 0) {
             if (result == 1) {
                 func_0057D780(t);

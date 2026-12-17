@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "enemy.h"
+#include "thing.h"
 
 extern u8 D_0023BF7C;
 extern Vec3 D_006DAD70;
@@ -11,7 +12,7 @@ extern Vec3 D_006DAD90;
 extern Vec3 D_006DADD0;
 
 f32 flvecCalcLength(const void *lpvec);
-f32 derive_actor_60bd20_symmetric_ballistic_duration_and_vertical_step_candidate(Enemy *t, f32 h, f32 v);
+f32 derive_actor_60bd20_symmetric_ballistic_duration_and_vertical_step_candidate(Thing *t, f32 h, f32 v);
 
 void Type30_LeapAtTarget(Enemy *t);
 void Type30_FallFromTarget(Enemy *t);

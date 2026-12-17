@@ -26,7 +26,8 @@ extern void (*D_0023B278[2])(Thing *t);
 extern u8 D_0023BF7C;
 extern void (*jtbl_006FFFB8[])(Thing *t);
 
-void activate_actor_animation_track_banks(Thing *t);
+/* match: empty parameter list accepts Thing * while agreeing with player_3.c. */
+void activate_actor_animation_track_banks();
 void func_006BBB60(Thing *t, s32 a, s32 b);
 void func_006BBF30(Thing *t, s32 motion);
 s32 Thing_PickTarget(Thing *t, s32 range);

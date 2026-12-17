@@ -83,6 +83,14 @@ Drafts that do not match the game yet: `capture_game_state`.
 
 **File 2 only.**
 
+### [submain_extra_tables_f1.c](submain_extra_tables_f1.c)
+
+**File 1 only.**
+
+### [submain_extra_tables_f2.c](submain_extra_tables_f2.c)
+
+**File 2 only.**
+
 ### [submain_ptr_tables_f1.c](submain_ptr_tables_f1.c)
 
 **File 1 only.**

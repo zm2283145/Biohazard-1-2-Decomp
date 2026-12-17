@@ -17,7 +17,7 @@ extern KnockDef D_006D62D8[];
 extern EnemySet D_0071A030[];
 
 void decrement_actor_c2e_timer(Thing *t);
-s32 func_0057D920(Thing *t);
+s32 GammaHunter_TakeHit(Thing *t);
 void func_0057D780(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 se);
 void GammaHunter_UpdateWaterFloor(Thing *t);

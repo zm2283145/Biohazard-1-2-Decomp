@@ -2430,7 +2430,7 @@ address,size,name,source
 0x68b980,124,set_actor_60f710_primary_one_secondary_three_and_reseed_candidate,src/game/enemies/alpha_hunter/alpha_hunter_2_f2.c
 0x68ba00,268,choose_actor_60f710_next_target_action_or_secondary_three_candidate,src/game/enemies/alpha_hunter/alpha_hunter_7_f2.c
 0x68bb10,128,func_005E3A90,src/game/enemies/alpha_hunter/alpha_hunter_2.c
-0x68bb90,336,,
+0x68bb90,336,func_005E3AF0,src/game/enemies/alpha_hunter/alpha_hunter_2.c
 0x68bce0,752,,
 0x68bfd0,220,switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005F0C30,src/game/enemies/alpha_hunter/alpha_hunter_2_f2.c
 0x68c0b0,72,request_actor_motion_without_blend_or_advance_when_already_current_candidate_005F0D10,src/game/enemies/alpha_hunter/alpha_hunter_8_f2.c
@@ -2559,7 +2559,7 @@ address,size,name,source
 0x69a4b0,352,,
 0x69a610,304,tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate,src/game/enemies/licker/licker_3.c
 0x69a740,36,clear_actor_61c3e0_compact_tracking_history_fields,src/game/enemies/licker/licker_3.c
-0x69a770,704,,
+0x69a770,696,Licker_StepRandomHeadTrack,src/game/enemies/licker/reactions.c
 0x69aa30,560,,
 0x69ac60,112,,
 0x69acd0,384,,

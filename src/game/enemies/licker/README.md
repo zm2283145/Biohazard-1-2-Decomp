@@ -15,6 +15,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Licker_PitchToSlope` | Pitches rot[0] to match the floor slope ahead while walking on the ground |
+| `Licker_ChooseCloseAttack` | Selects the licker's attack or reposition step from its posture (floor, wall, ceiling), bearing, and vertical gap |
 
 ### [bearing.c](bearing.c)
 
@@ -263,5 +264,6 @@ Drafts that do not match the game yet: `probe_four_cardinal_surfaces_and_return_
 | `Licker_TurnToSurface` | Turns toward the nearest cardinal wall or the saved reference vector before advancing to wall climb |
 | `Licker_RecoilAndFall` | Pushes the licker horizontally away from its attacker in motion 0x28 and drops it to the floor |
 | `Licker_StepHeadTrack` | Interpolates clamped head-track angles toward target and updates bone 15 and 21 transforms |
+| `Licker_StepRandomHeadTrack` | Steps the licker's random two-axis head-look cycle (cmd 1 starts a look, cmd 2 returns to neutral, cmd 0 holds) |
 
 Made by `tools/signs.py`.

@@ -95,5 +95,15 @@ void Scissortail_GoToProbePoint(Thing *t);
 void Scissortail_DropInOnTarget(Thing *t);
 void Scissortail_LeapInAndLand(Thing *t);
 s32 Scissortail_ClingToWall(Thing *t);
+/* match: empty parameter list accepts Vec3 * or f32 * across actions_f1.c and scissortail_9_f1.c. */
+typedef union {
+    f32 p[4][3];
+    u128 q[3];
+} CardinalPts;
+
+extern CardinalPts D_006DE730;
+extern CardinalPts D_006DE760;
+
+s16 Scissortail_ProbeNearestWall();
 
 #endif

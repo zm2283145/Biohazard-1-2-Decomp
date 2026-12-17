@@ -54,6 +54,7 @@ void Caterpillar_CrawlAlongRoute(Thing *t);
 void Caterpillar_WaitCrawlAndRest(Thing *t);
 void Caterpillar_WaitAndDropIn(Thing *t);
 void Caterpillar_FlinchBack(Thing *t);
+void Caterpillar_Init(Thing *t);
 s32 Caterpillar_TakeHit(Thing *t);
 #endif
 

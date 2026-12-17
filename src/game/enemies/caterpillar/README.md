@@ -41,6 +41,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `update_category_nine_actor` | Runs the caterpillar for a frame: remembers where it was, measures the distance to its target, answers a hit, runs its action and moves it, and tells the other ... |
 | `interpolate_cached_actor_position_and_yaw_over_twenty_calls_then_restore_state` | Action 7 |
+| `Caterpillar_Init` | Action 0 |
 
 ### [caterpillar_f2.c](caterpillar_f2.c)
 

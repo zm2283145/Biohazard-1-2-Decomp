@@ -40,7 +40,6 @@ s32 flGetHierarchySI(const f32 *pos, s8 group);
 void Nav_GetNodePos(u8 *route, u8 node);
 s16 func_00346C50(const f32 *from, const f32 *to);
 u8 turn_actor_yaw_by_signed_error_with_bounded_step_candidate(Thing *t, s16 turn, s16 step);
-s32 func_00605BB0(Thing *t, u8 a);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start, f32 blend);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 se);
 void configure_one_animation_track_from_category_motion_descriptor_candidate(Thing *t, s16 motion, s8 layer, f32 start, f32 blend);
@@ -481,10 +480,10 @@ void enter_actor_primary_three_alternate_response_from_type_and_byte140_candidat
     }
 }
 
-/* route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260 when func_00605BB0 says so for unkD55; else action 1 (step 0x19 with unk4 at 9,
+/* route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260 when Enemy_TakeNoticedTarget says so for unkD55; else action 1 (step 0x19 with unk4 at 9,
    else 0). */
 void route_actor_target_gate_to_controlled_reset_or_category_idle_candidate(Thing *t) {
-    if (func_00605BB0(t, t->unkD55)) {
+    if (Enemy_TakeNoticedTarget(t, t->unkD55)) {
         route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260(t);
     } else if (t->unk4 == 9) {
         save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(t, 1, 0x19);

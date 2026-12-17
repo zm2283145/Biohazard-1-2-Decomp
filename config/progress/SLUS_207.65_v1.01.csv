@@ -1106,7 +1106,7 @@ address,size,name,source
 0x5d1ef0,800,,
 0x5d2210,240,,
 0x5d2300,336,,
-0x5d2450,784,,
+0x5d2450,772,Caterpillar_Init,src/game/enemies/caterpillar/caterpillar_f1.c
 0x5d2760,112,,
 0x5d27d0,188,service_category_nine_idle_motion,src/game/enemies/caterpillar/caterpillar.c
 0x5d2890,256,,
@@ -1119,8 +1119,8 @@ address,size,name,source
 0x5d31f0,424,Caterpillar_WaitAndDropIn,src/game/enemies/caterpillar/caterpillar.c
 0x5d33a0,496,,
 0x5d3590,896,,
-0x5d3910,176,,
-0x5d39c0,176,,
+0x5d3910,176,func_005A3160,src/game/enemies/caterpillar/caterpillar_3_f1.c
+0x5d39c0,164,func_005A3200,src/game/enemies/caterpillar/caterpillar_4_f1.c
 0x5d3a70,240,,
 0x5d3b60,256,,
 0x5d3c60,256,,
@@ -1282,7 +1282,7 @@ address,size,name,source
 0x5e29f0,1520,,
 0x5e2fe0,1376,,
 0x5e3540,132,query_variant_e_support_below_actor,src/game/enemies/crow/crow_2.c
-0x5e35d0,800,,
+0x5e35d0,792,Crow_PeckGrabbedPlayer,src/game/enemies/crow/actions_f1.c
 0x5e38f0,156,resolve_variant_e_contact_actor,src/game/enemies/crow/crow.c
 0x5e3990,80,,
 0x5e39e0,164,func_005B2FE0,src/game/enemies/crow/crow.c
@@ -1712,7 +1712,7 @@ address,size,name,source
 0x607b30,368,tick_ledge_recoil,src/game/enemies/dog/dog_f1.c
 0x607ca0,80,,
 0x607cf0,152,play_motion_22_then_pick_follow_up,src/game/enemies/dog/dog_2.c
-0x607d90,800,,
+0x607d90,788,Dog_LieDownAndTwitch,src/game/enemies/dog/actions_f1.c
 0x6080b0,268,tick_get_up,src/game/enemies/dog/dog.c
 0x6081c0,140,tick_actor_primary_four_secondary_three,src/game/enemies/dog/dog.c
 0x608250,140,tick_actor_primary_four_secondary_four,src/game/enemies/dog/dog.c
@@ -1726,7 +1726,7 @@ address,size,name,source
 0x608ca0,416,tick_hidden_restore_spawn,src/game/enemies/dog/dog_f1.c
 0x608e40,168,choose_actor_6055e0_primary_one_idle_or_roam_by_rng_candidate,src/game/enemies/dog/dog.c
 0x608ef0,112,choose_actor_6055e0_close_target_transition_by_current_motion_candidate,src/game/enemies/dog/dog.c
-0x608f60,656,,
+0x608f60,656,Dog_ChooseTargetAction,src/game/enemies/dog/actions_f1.c
 0x6091f0,1264,,
 0x6096e0,136,select_health_or_counter_reaction_transition_candidate,src/game/enemies/dog/dog.c
 0x609770,104,select_health_and_runtime_slot_flag_terminal_transition_candidate,src/game/enemies/dog/dog_3.c
@@ -1862,7 +1862,7 @@ address,size,name,source
 0x614c70,84,set_actor_60f710_primary_one_secondary_three_and_reseed_candidate,src/game/enemies/alpha_hunter/alpha_hunter_2.c
 0x614cd0,172,choose_actor_60f710_next_target_action_or_secondary_three_candidate,src/game/enemies/alpha_hunter/alpha_hunter_2.c
 0x614d80,128,func_005E3A90,src/game/enemies/alpha_hunter/alpha_hunter_2.c
-0x614e00,336,,
+0x614e00,336,func_005E3AF0,src/game/enemies/alpha_hunter/alpha_hunter_2.c
 0x614f50,752,,
 0x615240,220,switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0,src/game/enemies/alpha_hunter/alpha_hunter_2.c
 0x615320,72,request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0,src/game/enemies/alpha_hunter/alpha_hunter_2.c
@@ -1968,7 +1968,7 @@ address,size,name,source
 0x621040,352,tick_hidden_signal,src/game/enemies/licker/licker_4.c
 0x6211a0,32,hide_actor_with_flags,src/game/enemies/licker/licker.c
 0x6211c0,268,select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate,src/game/enemies/licker/licker_3.c
-0x6212d0,736,,
+0x6212d0,724,Licker_ChooseCloseAttack,src/game/enemies/licker/actions_f1.c
 0x6215b0,500,pick_response_action,src/game/enemies/licker/licker_f1.c
 0x6217b0,392,select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate,src/game/enemies/licker/bearing.c
 0x621940,400,choose_actor_61c3e0_descriptor_action_with_near_bearing_interposition_candidate,src/game/enemies/licker/licker_3.c
@@ -1995,7 +1995,7 @@ address,size,name,source
 0x6242e0,364,restore_motion_after_surface_transition,src/game/enemies/licker/licker_f1.c
 0x624450,304,tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate,src/game/enemies/licker/licker_3.c
 0x624580,36,clear_actor_61c3e0_compact_tracking_history_fields,src/game/enemies/licker/licker_3.c
-0x6245b0,704,,
+0x6245b0,696,Licker_StepRandomHeadTrack,src/game/enemies/licker/reactions.c
 0x624870,560,,
 0x624aa0,384,,
 0x624c20,240,,
@@ -3132,7 +3132,7 @@ address,size,name,source
 0x696d20,112,,
 0x696d90,128,,
 0x696e10,272,,
-0x696f20,704,,
+0x696f20,700,Zombie_TickScriptWait,src/game/enemies/zombie/actions_f1.c
 0x6971e0,140,func_006651B0,src/game/enemies/zombie/zombie_3.c
 0x697270,280,func_00665240,src/game/enemies/zombie/zombie_11_f1.c
 0x697390,576,,
@@ -3468,7 +3468,7 @@ address,size,name,source
 0x6aa0d0,280,choose_state_by_target_distance,src/game/enemies/zombie/zombie_14_f1.c
 0x6aa1f0,176,,
 0x6aa2a0,64,select_actor_substate,src/game/enemies/zombie/zombie_11_f1.c
-0x6aa2e0,128,,
+0x6aa2e0,116,route_actor_target_gate_to_controlled_reset_or_category_idle_candidate,src/game/enemies/zombie/zombie_3.c
 0x6aa360,244,save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180,src/game/enemies/zombie/zombie_3.c
 0x6aa460,112,randomize_actor_primary_one_substate_d_counter_when_related_and_phase_zero_candidate,src/game/enemies/zombie/zombie_2.c
 0x6aa4d0,1136,,
@@ -4333,7 +4333,8 @@ address,size,name,source
 0x6f60a0,592,,
 0x6f62f0,192,func_006C31B0,src/game/enemies/thanatos/thanatos_7_f1.c
 0x6f63b0,544,,
-0x6f65d0,768,,
+0x6f65d0,64,,
+0x6f6610,696,Thanatos_StepDoorBreakthrough,src/game/enemies/thanatos/door_f1.c
 0x6f68d0,460,func_006C3770,src/game/enemies/thanatos/thanatos_f1.c
 0x6f6aa0,484,func_006C3940,src/game/enemies/thanatos/thanatos_f1.c
 0x6f6c90,176,func_006C3B20,src/game/enemies/thanatos/thanatos_7_f1.c

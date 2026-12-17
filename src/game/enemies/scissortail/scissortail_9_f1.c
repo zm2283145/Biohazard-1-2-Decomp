@@ -17,10 +17,11 @@ typedef struct {
 
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s32 Thing_PickTarget(Thing *t, s32 range);
-s32 func_0062ABA0(void *t, f32 *normal, f32 *point);
+s32 Scissortail_ProbeNearestWall(void *t, f32 *normal, f32 *point);
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *quat, f32 *normal, s32 mode);
 void select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(Thing *t, s32 motion);
-void activate_actor_animation_track_banks(Thing *t);
+/* match: empty parameter list accepts Thing * while agreeing with player_3.c. */
+void activate_actor_animation_track_banks();
 s32 tick_actor_animation_tracks_candidate(void *t, f32 speed);
 void select_actor_target_response_then_adjust_approach_turn_and_restore_phase(Thing *t);
 void select_actor_base_state_with_scene_override_random_idle_and_previous_state_restore_phase(Thing *t);
@@ -36,7 +37,7 @@ void initialize_surface_alignment_from_cardinal_probe_then_run_timed_motion8_and
     case 0:
         t->act[2]++;
         t->unkBA3 = 1;
-        if (func_0062ABA0(t, v->surfaceNormal, v->surfacePoint) != 0) {
+        if (Scissortail_ProbeNearestWall(t, v->surfaceNormal, v->surfacePoint) != 0) {
             build_up_alignment_quaternion_for_one_or_two_modes_candidate(v->alignment, v->surfaceNormal, (s8)t->unkBA3);
             func_003404F0(t->pos, v->surfacePoint, v->surfaceNormal);
             *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;

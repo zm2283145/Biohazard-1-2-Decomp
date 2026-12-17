@@ -336,3 +336,73 @@ s32 Crow_TakeHit(Thing *t) {
     }
     return 1;
 }
+
+/* Latches onto a player in motionKind 0xB0 near bone 0x15, pecks up to three cycles with feather effects (motions 14
+   and 9), releases with grabAnswer 0x63 in motion 15, and flies back to action 1, step 8. */
+void Crow_PeckGrabbedPlayer(Thing *t) {
+    Thing *target = t->target;
+    f32 bonePos[4];
+    f32 ofs[4];
+
+    if (target == NULL) {
+        return;
+    }
+    if (target->motionKind != 0xB0 && t->act[2] > 1 && t->act[2] < 4) {
+        set_variant_e_action_and_initialize_transition_candidate(t, 1, 8);
+    }
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->timer2 = 60 / D_0023BF7C;
+        break;
+    case 1:
+        if (target->motionKind == 0xB0) {
+            t->act[2]++;
+            t->timer0 = 3;
+            Char_GetBonePos((DrawObjFull *)target, 0x15, bonePos);
+            ofs[0] = 32.0f * func_003400C0(t->rot[1]);
+            ofs[2] = 32.0f * func_00340100(t->rot[1]);
+            ofs[1] = -12.0f;
+            func_00340560(t->pos, bonePos, ofs);
+            t->rot[0] = 0;
+            t->timer1 = 2;
+            func_005B4600(t, 14, 0.0f);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+            spawn_actor_effect_c6_with_random_mode_count_candidate(t, 1);
+        } else if (--t->timer2 <= 0) {
+            set_variant_e_action_and_initialize_transition_candidate(t, 1, 8);
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) == 1 && --t->timer1 <= 0) {
+            t->timer0--;
+            if (t->timer0 <= 0 || (t->timer0 < 2 && t->grabAnswer == 4)) {
+                t->act[2] += 2;
+                target->grabAnswer = 0x63;
+                func_005B4600(t, 15, 0.0f);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+            } else {
+                t->act[2]++;
+                func_005B4600(t, 9, 0.0f);
+                activate_actor_animation_track_banks((DrawObjFull *)t);
+                spawn_actor_effect_c6_with_random_mode_count_candidate(t, 1);
+            }
+        }
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) == 1) {
+            t->act[2] = 2;
+            t->timer1 = 2;
+            func_005B4600(t, 14, 0.0f);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+        }
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) == 1) {
+            func_005B4600(t, 7, 20.0f);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+            set_variant_e_action_and_initialize_transition_candidate(t, 1, 8);
+        }
+        break;
+    }
+}

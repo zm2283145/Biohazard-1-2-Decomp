@@ -104,4 +104,19 @@ void AlphaHunter_TurnAndPounce(Thing *t);
 void AlphaHunter_RiseAndDropIn(Thing *t);
 s32 AlphaHunter_TryStartAttack(Thing *t);
 
+typedef struct {
+    u8 pad0[0x40];
+    Mat44 mtx;
+    u8 pad80[0x110 - 0x80];
+    f32 euler[3];
+} HunterJointNode;
+
+typedef struct {
+    u8 pad0[0x820];
+    HunterJointNode *joints[24];
+} HunterJointModel;
+
+void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void AlphaHunter_StepAimJoints(Thing *t, s16 *v);
+
 #endif

@@ -51,5 +51,6 @@ void Thanatos_StaggerAndHold(Thing *t);
 void Thanatos_OpenAndCrossDoor(Thing *t);
 s8 Thanatos_GetRoomFloorBand(u16 scenario, f32 *pos);
 s32 Thanatos_TakeHit(Thing *t);
+void Thanatos_StepDoorBreakthrough(Thing *t);
 
 #endif

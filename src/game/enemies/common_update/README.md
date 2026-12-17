@@ -100,6 +100,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `update_surface_and_probe_signed_offset_state_candidate` | Finds the floor under t, and whether the point it leans on is over a slope: s[1] 0 is 18 ahead of it, -1 18 behind it, 1 its middle |
 | `consume_category_pending_target_rebind_and_restore_score_hold_candidate` | Once its set's flag 0x20 is raised, clears it and makes the player or NPC that number unkC26 stands for the target of t, for as long as D_006F7B20 gives its ... |
 | `clear_work_byte45_bit20_candidate` | Clears flag 0x20 of an enemy set |
+| `Enemy_TakeNoticedTarget` | When t owns the room, already holds flag 0x20, is not scripted, and notices its partner within sightRange, binds that player or NPC as t->target with interest ... |
 | `Thing_GetHeldObject` | Who or what hit t: the character, enemy or object that bytes 0x14A (its kind) and 0x14B (its number) name, else bytes 0x148 and 0x149 |
 | `dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate` | Answers a hit: remembers who or what hit t, runs the handler for the kind of hit (0x141) with a, and calls clear_class_zero_actor_d2c_word_candidate for the ... |
 | `walk_secondary_actor_list_apply_collision_and_surface_state_candidate` | Moves every enemy: by what carries it (0x54A bit 5) or into the walls, then onto its floor |

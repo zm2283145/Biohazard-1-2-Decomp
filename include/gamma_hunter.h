@@ -7,6 +7,7 @@
 #include "enemy.h"
 #include "object.h"
 #include "vu0.h"
+#include "enemy_knock.h"
 
 typedef union GammaMotionPair {
     u128 q;
@@ -60,6 +61,31 @@ void GammaHunter_UpdateWaterFloor(Thing *t);
 void GammaHunter_WalkRoute(Thing *t);
 void GammaHunter_ChaseTarget(Thing *t);
 void GammaHunter_FinishFall(Thing *t);
+typedef struct {
+    u8 pad0[0xD04];
+    f32 pullVel[3];     /* 0xD04 */
+} GammaPullView;
+
+extern u8 D_0023A830[8];
+extern Vec3 D_006D6320;
+extern void (*D_006F74F0[])(Thing *, s32);
+extern EnemySet D_0071A030[];
+
+s32 apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(Thing *t, void *src, s16 cap);
+s32 bind_cached_target(Thing *t, u8 slot);
+void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
+void func_003405D0(f32 *out, const f32 *v, f32 s);
+void initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(u8 *pairs, Knock *slots);
+void Net_ReportHit(DrawObjFull *o);
+/* match: empty parameter list passes the third zero argument ignored by sebank.c while agreeing with its definition. */
+void request_spatial_actor_sound_bank12();
+s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+    f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 a, s32 *kind);
+void *Thing_GetHeldObject(Thing *t);
+u16 Thing_GetPlayerAngle(Thing *t, s8 player);
+
 void GammaHunter_CheckWaterEdge(Thing *t);
+s32 GammaHunter_TakeHit(Thing *t);
+void GammaHunter_StepSwallowPull(Thing *t);
 
 #endif

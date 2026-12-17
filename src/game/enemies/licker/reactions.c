@@ -146,3 +146,83 @@ void Licker_StepHeadTrack(Thing *t, s16 *angles) {
     func_00340310(angles[0], angles[1], angles[2], (Mat44 *)((FlBone **)mdl->unk820)[15]->local);
     flCalcTransSISub(bones[21], (f32 *)bones[4], bones[20]->cur[0][0], bones[20]->cur[0][1], bones[20]->cur[0][2]);
 }
+
+/* Steps the licker's random two-axis head-look cycle (cmd 1 starts a look, cmd 2 returns to neutral, cmd 0 holds). */
+void Licker_StepRandomHeadTrack(Thing *t, s32 cmd) {
+    LickerHeadCycleView *v = (LickerHeadCycleView *)t;
+    s16 angles[3];
+    s16 delta;
+
+    if ((s8)cmd == 2) {
+        v->trackStep = 0;
+    }
+    if (cmd != 0 && v->trackStep != 0) {
+        return;
+    }
+    switch (v->trackStep) {
+    case 0:
+        if ((s8)cmd == 1) {
+            v->trackStep++;
+            v->goalX = (s16)(random_number(1) & 0xFFF) + 0xFFF;
+            if (v->curZ != 0) {
+                delta = ((s16)(random_number(1) & 0x1FFF)) << 1;
+                v->goalZ = (v->curZ > 0) ? -delta : delta;
+            } else {
+                v->goalZ = ((s16)((random_number(1) & 0x1FFF) - 0xFFF)) << 1;
+            }
+            v->trackTimer = 4;
+            angles[0] = -v->goalX;
+            angles[1] = 0;
+            angles[2] = v->goalZ;
+            Licker_StepHeadTrack(t, angles);
+        } else if ((s8)cmd == 2) {
+            v->goalX = 0;
+            v->goalZ = 0;
+            v->trackTimer = 10;
+            angles[2] = 0;
+            angles[1] = 0;
+            angles[0] = 0;
+            Licker_StepHeadTrack(t, angles);
+        } else {
+            angles[0] = -v->goalX;
+            angles[1] = 0;
+            angles[2] = v->goalZ;
+            Licker_StepHeadTrack(t, angles);
+        }
+        break;
+    case 1:
+        if (v->trackTimer == 0) {
+            v->trackStep++;
+            if (v->stepX > 0) {
+                v->goalX = -(v->curX - 0x111);
+            } else if (v->stepX < 0) {
+                v->goalX = -(v->curX + 0x111);
+            }
+            if (v->stepZ > 0) {
+                v->goalZ = v->curZ - 0x111;
+            } else if (v->stepZ < 0) {
+                v->goalZ = v->curZ + 0x111;
+            }
+            v->trackTimer = 2;
+            angles[0] = -v->goalX;
+            angles[1] = 0;
+            angles[2] = v->goalZ;
+            Licker_StepHeadTrack(t, angles);
+        } else {
+            angles[0] = -v->goalX;
+            angles[1] = 0;
+            angles[2] = v->goalZ;
+            Licker_StepHeadTrack(t, angles);
+        }
+        break;
+    case 2:
+        angles[0] = -v->goalX;
+        angles[1] = 0;
+        angles[2] = v->goalZ;
+        Licker_StepHeadTrack(t, angles);
+        if (v->trackTimer == 0) {
+            v->trackStep = 0;
+        }
+        break;
+    }
+}

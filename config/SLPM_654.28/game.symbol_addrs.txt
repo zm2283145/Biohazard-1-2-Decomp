@@ -1923,7 +1923,7 @@ primary_one_state3_select_idle = 0x0057A5F0; // type:func guess
 // src: BEHAVIOUR chases target along route in land or water motion
 GammaHunter_ChaseTarget = 0x0057A6A0; // type:func
 // src: COMMUNITY unverified community label (probable)
-primary_two_state2_two_trace_alignment_and_timed_recovery_candidate = 0x0057B4E0; // type:func
+GammaHunter_StepSwallowPull = 0x0057B4E0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 primary_two_state3_contact_descriptor13 = 0x0057B830; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -2809,7 +2809,7 @@ actor_variant_e_six_phase_related_node_approach_and_rebound_candidate = 0x005B25
 // src: COMMUNITY unverified community label (probable)
 query_variant_e_support_below_actor = 0x005B2B40; // type:func guess
 // src: COMMUNITY unverified community label (probable)
-actor_variant_e_related_b0_repeated_contact_motion_candidate = 0x005B2BD0; // type:func
+Crow_PeckGrabbedPlayer = 0x005B2BD0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 resolve_variant_e_contact_actor = 0x005B2EF0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -3319,7 +3319,7 @@ interpolate_received_actor_transform_over_twenty_ticks_and_restore_command_state
 // src: COMMUNITY unverified community label (high)
 tick_contact_sequence = 0x005D6060; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_actor_primary_two_secondary_two_linked_contact_damage_and_release_candidate = 0x005D61B0; // type:func
+Dog_BiteHeldTarget = 0x005D61B0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 dispatch_actor_primary_three_and_tick_merged_variant_recoil_candidate = 0x005D6470; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -3329,7 +3329,7 @@ tick_actor_primary_three_secondary_two = 0x005D6640; // type:func guess
 // src: COMMUNITY unverified community label (high)
 tick_actor_primary_three_secondary_three = 0x005D66C0; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_actor_primary_three_secondary_four_reference_relative_ballistic_recoil_candidate = 0x005D6770; // type:func
+Dog_StepBallisticRecoil = 0x005D6770; // type:func guess
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 dispatch_actor_primary_four_and_tick_merged_motion26_terminal_transition_candidate = 0x005D6B30; // type:func
@@ -3353,7 +3353,7 @@ choose_actor_6055e0_primary_one_idle_or_roam_by_rng_candidate = 0x005D7CB0; // t
 // src: COMMUNITY unverified community label (high)
 choose_actor_6055e0_close_target_transition_by_current_motion_candidate = 0x005D7D60; // type:func
 // src: COMMUNITY unverified community label (high)
-choose_actor_6055e0_target_action_from_cached_metrics_predicates_and_rng_candidate = 0x005D7DD0; // type:func
+Dog_ChooseTargetAction = 0x005D7DD0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate = 0x005D8060; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -3635,7 +3635,7 @@ tick_hidden_signal = 0x005EFB40; // type:func guess
 // src: COMMUNITY unverified community label (high)
 select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate = 0x005EFCC0; // type:func
 // src: COMMUNITY unverified community label (high)
-select_actor_61c3e0_close_target_action_by_surface_and_vertical_gap_candidate = 0x005EFDD0; // type:func
+Licker_ChooseCloseAttack = 0x005EFDD0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate = 0x005F02B0; // type:func
@@ -3679,7 +3679,7 @@ tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate = 0x005F2F30; // 
 // src: COMMUNITY unverified community label (high)
 clear_actor_61c3e0_compact_tracking_history_fields = 0x005F3060; // type:func
 // src: COMMUNITY unverified community label (high)
-tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate = 0x005F3090; // type:func
+Licker_StepRandomHeadTrack = 0x005F3090; // type:func guess
 // src: COMMUNITY unverified community label (high)
 refresh_actor_61c3e0_surface_basis_and_commit_pose_candidate = 0x005F37D0; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -5564,7 +5564,7 @@ dispatch_actor_eight_phase_interaction = 0x00675D00; // type:func guess
 // src: COMMUNITY unverified community label (high)
 dispatch_actor_primary_seven_response = 0x006761D0; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_actor_incline_wait_from_record_kind_and_reenter_initial_authority_bank_candidate = 0x00676380; // type:func
+Zombie_WaitInitialIncline = 0x00676380; // type:func guess
 // src: COMMUNITY unverified community label (high)
 play_motion_chain_36_8_68 = 0x00676680; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6974,7 +6974,7 @@ func_006BBAC0 = 0x006BBAC0; // type:func
 func_006BBAF0 = 0x006BBAF0; // type:func
 func_006BEE80 = 0x006BEE80; // type:func
 func_006C2B40 = 0x006C2B40; // type:func
-func_006C34C0 = 0x006C34C0; // type:func
+Thanatos_StepDoorBreakthrough = 0x006C34C0; // type:func guess
 func_006CC9E0 = 0x006CC9E0; // type:func
 func_006CCA40 = 0x006CCA40; // type:func
 func_006CCBE0 = 0x006CCBE0; // type:func
@@ -7440,3 +7440,11 @@ Zone_CheckLiftFloor = 0x00550F10; // type:func
 Task_StepCamHeightCurve = 0x005A94E0; // type:func
 // src: BEHAVIOUR steps up to two scripted bone-angle interpolation slots
 Scr_StepNodeAnglePair = 0x006D4480; // type:func
+Enemy_TakeNoticedTarget = 0x00605BB0; // type:func guess
+AlphaHunter_StepAimJoints = 0x005E3C10; // type:func guess
+Dog_TakeHit = 0x005D8920; // type:func guess
+Dog_LieDownAndTwitch = 0x005D6C20; // type:func guess
+Zombie_TickScriptWait = 0x00664EF0; // type:func guess
+GammaHunter_TakeHit = 0x0057D920; // type:func guess
+Caterpillar_Init = 0x005A1D10; // type:func guess
+Scissortail_ProbeNearestWall = 0x0062ABA0; // type:func guess

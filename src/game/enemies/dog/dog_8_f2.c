@@ -32,7 +32,7 @@ void decrement_actor_c2e_timer(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 void func_00577870(Thing *t, void *defs, void *slots);
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
-s32 func_005D8920(Thing *t);
+s32 Dog_TakeHit(Thing *t);
 void func_005D9380(Thing *t);
 void func_005DE500(Thing *t);
 void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
@@ -62,7 +62,7 @@ void tick_enemy_with_animated_move(Thing *t) {
     Thing_UpdateTargetRelation(t, t->target);
     decrement_actor_c2e_timer(t);
     if (t->unk13F != 0) {
-        result = func_005D8920(t) & 0xFF;
+        result = Dog_TakeHit(t) & 0xFF;
         if (result != 0) {
             if (result == 1) {
                 clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(t);

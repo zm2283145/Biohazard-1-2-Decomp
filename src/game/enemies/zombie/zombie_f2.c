@@ -61,7 +61,6 @@ void func_005E9D30(ActorD *a, s16 *v);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 s32 bind_cached_target(ActorD *a, u8 chance);
 s32 flGetHierarchySI(const f32 *pos, s8 group);
-s32 func_00605BB0(ActorD *a, u8 n);
 void Nav_GetNodePos(u8 *route, u8 node);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(ActorD *a, s32 action);
 void func_00615C90(ActorD *a);
@@ -453,7 +452,7 @@ void bind_target_and_play_motion(ActorD *a) {
         if (tick_actor_animation_tracks_candidate(a, 1.0f) > 0) {
             if (a->unk540 <= 0) {
                 func_005E90D0(a, 4, 0);
-            } else if (func_00605BB0(a, 0x1B) != 0) {
+            } else if (Enemy_TakeNoticedTarget(a, 0x1B) != 0) {
                 func_005E8EF0(a);
             } else {
                 func_005E8D90(a);

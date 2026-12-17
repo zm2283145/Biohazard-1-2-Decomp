@@ -7672,7 +7672,7 @@ game,select_health_and_runtime_slot_flag_terminal_transition_candidate,0x5de5b0,
 game,save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate,0x5de620,76,shared,src/game/enemies/dog/dog_3.c,False,False,True
 game,func_005DE670,0x5de670,144,version,src/game/enemies/dog/dog_f2.c,False,False,True
 game,clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate,0x5de700,336,skipped,src/game/enemies/dog/dog.c,True,False,True
-game,func_005D8920,0x5de850,664,original,,False,False,True
+game,Dog_TakeHit,0x5de850,664,original,,False,False,True
 game,accumulate_root_translation,0x5deaf0,464,original,,False,False,True
 game,switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate,0x5decc0,300,version,src/game/enemies/dog/dog_7_f2.c,True,False,True
 game,initialize_actor_primary_four_motion_or_current_action_variant_candidate,0x5dedf0,108,version,src/game/enemies/dog/dog_8_f2.c,True,False,True
@@ -7884,7 +7884,7 @@ game,set_actor_60f710_primary_one_secondary_three_and_reseed_candidate,0x5f0660,
 game,choose_actor_60f710_next_target_action_or_secondary_three_candidate,0x5f06e0,268,version,src/game/enemies/alpha_hunter/alpha_hunter_7_f2.c,True,False,True
 game,func_005E3A90,0x5f07f0,88,shared,src/game/enemies/alpha_hunter/alpha_hunter_2.c,False,False,True
 game,func_005E3AF0,0x5f0850,280,shared,src/game/enemies/alpha_hunter/alpha_hunter_2.c,False,False,True
-game,func_005E3C10,0x5f0970,692,original,,False,False,True
+game,AlphaHunter_StepAimJoints,0x5f0970,692,shared,src/game/enemies/alpha_hunter/aim_joints.c,False,False,True
 game,switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005F0C30,0x5f0c30,216,version,src/game/enemies/alpha_hunter/alpha_hunter_2_f2.c,False,False,True
 game,request_actor_motion_without_blend_or_advance_when_already_current_candidate_005F0D10,0x5f0d10,72,version,src/game/enemies/alpha_hunter/alpha_hunter_8_f2.c,False,False,True
 game,func_005F0D60,0x5f0d60,112,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
@@ -8013,7 +8013,7 @@ game,initialize_actor_61c3e0_motion,0x5fef60,136,version,src/game/enemies/licker
 game,restore_motion_after_surface_transition,0x5feff0,344,original,,False,False,True
 game,tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate,0x5ff150,304,shared,src/game/enemies/licker/licker_3.c,False,False,True
 game,clear_actor_61c3e0_compact_tracking_history_fields,0x5ff280,36,shared,src/game/enemies/licker/licker_3.c,False,False,True
-game,tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate,0x5ff2b0,696,original,,False,False,True
+game,Licker_StepRandomHeadTrack,0x5ff2b0,696,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,Licker_StepHeadTrack,0x5ff570,544,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,func_005FF790,0x5ff790,108,version,src/game/enemies/licker/licker_12_f2.c,False,False,True
 game,func_005FF800,0x5ff800,376,version,src/game/enemies/licker/licker_16_f2.c,False,False,True
@@ -8262,7 +8262,7 @@ game,step_actor_heading_to_point,0x613f90,288,version,src/game/enemies/targeting
 game,bind_cached_target,0x6140b0,624,version,src/game/enemies/common_update/common_update_7_f2.c,True,False,True
 game,start_actor_follow,0x614320,380,version,src/game/enemies/common_update/common_update_f2.c,False,False,True
 game,clear_work_byte45_bit20_candidate,0x6144a0,16,shared,src/game/enemies/common_update/common_update_3.c,False,False,True
-game,func_00605BB0,0x6144b0,456,original,,False,False,True
+game,Enemy_TakeNoticedTarget,0x6144b0,456,shared,src/game/enemies/common_update/common_update_3.c,False,False,True
 game,Thing_GetHeldObject,0x614680,640,skipped,src/game/enemies/common_update/common_update_3.c,True,False,True
 game,walk_secondary_actor_list_apply_collision_and_surface_state_candidate,0x614900,280,shared,src/game/enemies/common_update/common_update_3.c,False,False,True
 game,update_surface_and_probe_signed_offset_state_candidate,0x614a20,356,shared,src/game/enemies/common_update/common_update_3.c,False,False,True

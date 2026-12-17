@@ -60,3 +60,60 @@ void Licker_PitchToSlope(Thing *t) {
         t->rot[0] = (s16)(s32)(0.5f + 65536.0f * angle / D_00239E18);
     }
 }
+
+/* Selects the licker's attack or reposition step from its posture (floor, wall, ceiling), bearing, and vertical gap. */
+void Licker_ChooseCloseAttack(Thing *t) {
+    Thing *target = t->target;
+
+    if (target == NULL) {
+        return;
+    }
+    if ((((LickerTargetFlags *)target)->targetFlags & 0x02000000) ||
+        !(flAbs(target->pos[1] - t->pos[1]) <= 310.0f)) {
+        t->act[0] = 1;
+        t->act[1] = 13;
+        return;
+    }
+    switch (t->posture) {
+    case 0:
+        if (t->targetAngle < 0x2000 && t->targetAngle > -0x2000 && t->targetDist <= 130.0f) {
+            t->act[0] = 2;
+            t->act[1] = 0;
+        } else if ((random_number(1) & 1) && !(Thing_IsPlayerHidden(t, (s8)target->kind) & 0xFF) &&
+                   t->targetAngle < 0x1800 && t->targetAngle > -0x1800 && t->targetDist <= 600.0f) {
+            t->act[0] = 2;
+            t->act[1] = 1;
+        } else if (!(t->targetDist <= 130.0f)) {
+            t->act[0] = 1;
+            t->act[1] = (random_number(1) & 1) + 5;
+        } else {
+            t->act[0] = 1;
+            t->act[1] = 13;
+        }
+        break;
+    case 1:
+        if (t->targetAngle < 0x1000 && t->targetAngle > -0x1000 && t->targetDist <= 600.0f) {
+            t->act[0] = 2;
+            t->act[1] = 1;
+        } else if (!(t->targetDist <= 130.0f)) {
+            t->act[0] = 1;
+            t->act[1] = (random_number(1) & 1) + 5;
+        } else {
+            t->act[0] = 1;
+            t->act[1] = 13;
+        }
+        break;
+    case 2:
+        if (t->targetDist < 50.0f && test_actor_and_related_flag176_bit_zero_candidate(t) != 0) {
+            t->act[0] = 2;
+            t->act[1] = 2;
+        } else if (t->targetAngle < 0x1800 && t->targetAngle > -0x1800 && t->targetDist <= 600.0f) {
+            t->act[0] = 2;
+            t->act[1] = 1;
+        } else {
+            t->act[0] = 1;
+            t->act[1] = 13;
+        }
+        break;
+    }
+}

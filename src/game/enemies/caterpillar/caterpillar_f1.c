@@ -4,7 +4,7 @@
 #include "common.h"
 #include "thing.h"
 #include "item.h"
-#include "caterpillar.h"
+#include "caterpillar_init_f1.h"
 
 /* Four angles, copied at once. */
 typedef struct {
@@ -89,4 +89,71 @@ void interpolate_cached_actor_position_and_yaw_over_twenty_calls_then_restore_st
         }
         break;
     }
+}
+
+/* Action 0. Initializes the caterpillar's target, world matrix, waiting or active posture, collision spheres, and
+   animation track state, or hides it in action 4 when spawned dead. */
+void Caterpillar_Init(Thing *t) {
+    u8 kind;
+
+    if (t->hp <= 0) {
+        t->act[0] = 4;
+        t->act[1] = 0;
+        t->act[2] = 0x63;
+        t->act[3] = 0;
+        t->visible = 0;
+        t->noHitTimer = 0xFF;
+        t->hitShape = D_0023A840[1];
+        return;
+    }
+    if (t->act[1] != 0) {
+        if (D_0071A030[t->set].released != 0) {
+            func_005A32B0(t);
+        }
+        return;
+    }
+    memset(t->prevAct, 0, 4);
+    memset(&t->timer0, 0, 8);
+    t->target = D_0023BE64 = (Thing *)&D_00476DD0[find_first_active_player_index_from_actor_bb6_slot_list_candidate(t)];
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
+    switch (D_0071A030[t->set].unk2A) {
+    case 0:
+        t->act[1] = 1;
+        func_005A3160(t, 0.0f, 0.0f, 0, 0);
+        break;
+    default:
+        t->act[0] = 6;
+        t->act[1] = 0;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        t->noFloor = 1;
+        t->timer0 = (60 / D_0023BF7C) * D_0071A030[t->set].startDelay;
+        t->floorY = Coll_GetFloorHeight(t->pos, &kind, 1);
+        func_005A3160(t, 0.0f, 0.0f, 0xE, 0);
+        break;
+    }
+    t->visible = 1;
+    t->castsShadow = 1;
+    t->moveScale = 1.0f;
+    t->unkC80 = 0;
+    t->unkC82 = 0;
+    t->unkCE6 = 0;
+    t->enemyFlags = 0;
+    t->enemyFlags |= 0x201;
+    t->nextNode = 0;
+    t->node = 0;
+    t->targetIndex = 0;
+    t->maxHp = t->hp;
+    for (D_0023BE70 = 0; D_0023BE70 < ((u8 *)t->anims)[1]; D_0023BE70++) {
+        t->motionTracks[D_0023BE70].unk1B = 0;
+    }
+    t->shadowDef = NULL;
+    t->hitShape = D_0023A840[0];
+    *(Vec4f *)&t->unkC70 = **D_006F4CA8[0];
+    *(Vec4f *)t->sphere = *(Vec4f *)&t->unkC70;
+    *(Vec4f *)t->prevSphere = *(Vec4f *)t->sphere;
+    t->collMask = 0x20FFFF;
+    t->collMask2 = 0;
+    t->unk551 = 0;
+    t->lookBone = 0;
 }

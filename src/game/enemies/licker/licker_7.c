@@ -27,7 +27,8 @@ void select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candida
 void select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate(DrawObjFull *o, s32 a);
 s32 Thing_PickTarget(DrawObjFull *t, s32 range);
 void tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate(DrawObjFull *t);
-void tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate(DrawObjFull *o, s32 mode);
+/* match: empty parameter list accepts DrawObjFull * while agreeing with Thing * in reactions.c. */
+void Licker_StepRandomHeadTrack();
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
 /* Idles for a number of motion cycles, starting a random look around every one to two seconds; goes for a target when
@@ -59,19 +60,19 @@ void tick_idle_with_tracking(DrawObjFull *o) {
                 break;
             }
             if (o->unkE == 1) {
-                tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate(o, 2);
+                Licker_StepRandomHeadTrack(o, 2);
                 o->unkC = 0x7FFF;
             }
         } else if (Thing_PickTarget(o, 0xFA) != 0) {
             select_actor_61c3e0_descriptor_action_with_narrow_bearing_alignment_candidate(o);
-            tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate(o, 2);
+            Licker_StepRandomHeadTrack(o, 2);
             break;
         }
         if (--o->unkC < 0) {
             o->unkC = (random_number(1) % 60 + 0x3C) / D_0023BF7C;
-            tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate(o, 1);
+            Licker_StepRandomHeadTrack(o, 1);
         } else {
-            tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate(o, 0);
+            Licker_StepRandomHeadTrack(o, 0);
         }
         break;
     case 10:

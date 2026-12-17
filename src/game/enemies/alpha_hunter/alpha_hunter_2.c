@@ -27,7 +27,7 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);   /* > 0: the mot
 void clear_actor_60f710_timers_and_seed_primary_one_secondary_countdowns_candidate(Thing *t);
 s32 AlphaHunter_TryStartAttack(Thing *t);
 s16 func_00346C50(const f32 *from, const f32 *to);
-void func_005E3C10(Thing *t, s16 *v);
+void AlphaHunter_StepAimJoints(Thing *t, s16 *v);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
     f32 blend);
 
@@ -132,7 +132,7 @@ void func_005E3A90(void) {
 }
 
 /* Aims t's work block at its target when it has one near (under 2000) and ahead (within
-   0x6000), else straight; starts it (0x44 = 8) when it isn't running; func_005E3C10. */
+   0x6000), else straight; starts it (0x44 = 8) when it isn't running; AlphaHunter_StepAimJoints. */
 void func_005E3AF0(Thing *t, s32 aim) {
     s16 v[4];
     void *p = t->target;
@@ -167,7 +167,7 @@ void func_005E3AF0(Thing *t, s32 aim) {
     v[0] = D_0023BEC0->unk4C[3];
     v[1] = D_0023BEC0->unk4C[4];
     v[2] = D_0023BEC0->unk4C[5];
-    func_005E3C10(t, v);
+    AlphaHunter_StepAimJoints(t, v);
 }
 
 /* Turns t toward the point `to` by at most step. */

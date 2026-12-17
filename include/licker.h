@@ -87,6 +87,30 @@ void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void Licker_TurnToSurface(Thing *t);
 void Licker_StepHeadTrack(Thing *t, s16 *angles);
 void Licker_PitchToSlope(Thing *t);
+typedef struct {
+    u8 pad0[0xBA0];
+    u32 targetFlags;
+} LickerTargetFlags;
+
+typedef struct {
+    u8 pad0[VER(0xD33, 0xD4B)];
+    u8 trackStep;       /* 0xD33 / 0xD4B: two-axis random head-track state */
+    s16 trackTimer;     /* 0xD34 / 0xD4C */
+    s16 stepX;          /* 0xD36 / 0xD4E */
+    s16 stepZ;          /* 0xD38 / 0xD50 */
+    s16 curX;           /* 0xD3A / 0xD52 */
+    s16 curZ;           /* 0xD3C / 0xD54 */
+    s16 goalX;          /* 0xD3E / 0xD56 */
+    s16 goalZ;          /* 0xD40 / 0xD58 */
+} LickerHeadCycleView;
+
+u16 random_number(s32 n);
+s8 test_actor_and_related_flag176_bit_zero_candidate(Thing *t);
+s32 Thing_IsPlayerHidden(Thing *t, s8 player);
+
 void Licker_RecoilAndFall(Thing *t);
+/* match: empty parameter list accepts Thing * or DrawObjFull * across reactions.c and licker_7.c. */
+void Licker_StepRandomHeadTrack();
+void Licker_ChooseCloseAttack(Thing *t);
 
 #endif

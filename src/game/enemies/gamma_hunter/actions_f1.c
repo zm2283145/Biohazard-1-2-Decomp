@@ -262,3 +262,163 @@ void GammaHunter_GrabSwallowJump(Thing *t) {
         t->timer0 = 180 / D_0023BF7C;
     }
 }
+
+/* Action 2, step 2. Traces wall clearance behind its target, pulls into alignment over 5 ticks in motion 0x11, then
+   retreats into the water in motion 0x12 before resuming action 1 or 3 by health. */
+void GammaHunter_StepSwallowPull(Thing *t) {
+    GammaPullView *gh = (GammaPullView *)t;
+    Thing *target = t->target;
+    f32 hitPos[3];
+    f32 normal1[4];
+    f32 probe[4];
+    f32 normal2[4];
+    union {
+        Vec3 v;
+        f32 q[4];
+    } ofs;
+    s32 hitFlags;
+
+    if (target == NULL) {
+        return;
+    }
+    t->moveFlags |= 0xC;
+    t->noFloor = 1;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(t, 0x11, 18.0f);
+        if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+                t->pos, target->pos, hitPos, normal1, -1, 0, &hitFlags) == 0) {
+            return;
+        }
+        func_003405D0(probe, normal1, 200.0f);
+        func_003404F0(probe, probe, target->pos);
+        if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
+                target->pos, probe, hitPos, normal2, -1, 0, &hitFlags) == 0) {
+            return;
+        }
+        func_003405D0(probe, normal1, 50.0f);
+        gh->pullVel[0] = (hitPos[0] + probe[0] - t->pos[0]) / 5.0f;
+        gh->pullVel[2] = (hitPos[2] + probe[2] - t->pos[2]) / 5.0f;
+        t->timer1 = 5;
+        break;
+    case 1:
+        t->moveFlags |= 1;
+        if (--t->timer1 >= 0) {
+            t->pos[0] += gh->pullVel[0];
+            t->pos[2] += gh->pullVel[2];
+        }
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->act[2]++;
+        }
+        break;
+    case 2:
+        t->act[2]++;
+        t->timer1 = 16 / D_0023BF7C;
+        ofs.v = D_006D6320;
+        flvecRotY(&ofs.v.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+        gh->pullVel[0] = ofs.v.x / (f32)t->timer1;
+        gh->pullVel[2] = ofs.v.z / (f32)t->timer1;
+        gh->pullVel[1] = (t->waterY - 135.0f - t->pos[1]) / (f32)t->timer1;
+        select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(t, 0x12, 0.0f);
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            if (t->hp > 0) {
+                set_actor_family_primary_substate_and_reinitialize_phase_timer(t, 1, 3);
+            } else {
+                set_actor_family_primary_substate_and_reinitialize_phase_timer(t, 3, 2);
+            }
+        }
+        if (--t->timer1 >= 0) {
+            func_003404F0(t->pos, t->pos, gh->pullVel);
+        }
+        break;
+    }
+}
+
+/* Applies incoming hit damage, hit-quadrant flag, sound, target rebind, and recoil or knockback slot state to the
+   gamma hunter. */
+s32 GammaHunter_TakeHit(Thing *t) {
+    Thing *hit;
+    s8 res;
+    u8 act0;
+
+    hit = Thing_GetHeldObject(t);
+    t->partner = hit;
+    if (t->grabAnswer == 1) {
+        t->grabAnswer = 0;
+        hit->grabAnswer = 6;
+    }
+    t->hitWhere = ((u32)(u16)(Thing_GetPlayerAngle(t, (s8)hit->kind) + 0x4000)) >> 15;
+    D_006F74F0[t->hitKind](t, 0x17);
+    request_spatial_actor_sound_bank12(t, 6, 0);
+    if (t->damage > 0) {
+        clear_class_zero_actor_d2c_word_candidate((DrawObjFull *)hit);
+    }
+    res = apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(t, hit, 1000);
+    if (res == 1) {
+        D_0071A030[t->set].dead = 1;
+    } else if (res == 2) {
+        D_0071A030[t->set].dead = 2;
+    }
+    if (res != 0) {
+        t->hitStrength = 2;
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    if (t->hp > 0) {
+        bind_cached_target(t, t->unkC24);
+    }
+    act0 = t->act[0];
+    if (act0 == 2) {
+        t->contactFlags |= 1;
+        if (t->act[1] == 2 || t->act[1] == 4 || t->act[1] == 6) {
+            if (t->act[2] < 2) {
+                if (t->found != NULL) {
+                    ((Thing *)t->found)->grabAnswer = 6;
+                }
+                t->grabAnswer = 6;
+                Net_ReportHit((DrawObjFull *)t);
+                return 0;
+            }
+            initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(D_0023A830, (Knock *)t->unkCD8);
+            return 2;
+        }
+        if (t->act[1] == 0) {
+            t->act[0] = 3;
+            t->act[1] = 3;
+        } else {
+            t->act[0] = 3;
+            t->act[1] = t->hitStrength;
+        }
+    } else if (act0 == 3) {
+        if (res != 0 && (t->act[1] == 0 || t->act[1] == 1)) {
+            t->act[0] = 3;
+            t->act[1] = 2;
+        } else {
+            initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(D_0023A830, (Knock *)t->unkCD8);
+            return 2;
+        }
+    } else if (act0 == 4) {
+        if (res == 1 && (t->act[1] == 0 || t->act[1] == 3 || t->act[1] == 6)) {
+            t->act[0] = 4;
+            t->act[1] += 2;
+        } else if (res == 1 && (t->act[1] == 1 || t->act[1] == 4 || t->act[1] == 7)) {
+            t->act[0] = 3;
+            t->act[1] = 2;
+        } else {
+            initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(D_0023A830, (Knock *)t->unkCD8);
+            return 2;
+        }
+    } else if (t->act[1] == 6 || t->act[1] == 7) {
+        t->act[0] = 3;
+        t->act[1] = 3;
+    } else {
+        t->act[0] = 3;
+        t->act[1] = t->hitStrength;
+    }
+    t->act[2] = 0;
+    t->act[3] = 0;
+    return 1;
+}

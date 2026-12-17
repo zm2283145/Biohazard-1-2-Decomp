@@ -69,6 +69,10 @@ s32 Crow_TakeHit(Thing *t);
 void Crow_DescendAndLand(Thing *t);
 void Crow_DropAndTakeOff(Thing *t);
 void Crow_RecoilAndFlyOff(Thing *t);
+void Char_GetBonePos(DrawObjFull *o, u8 b, f32 *out);
+void func_00340560(f32 *out, const f32 *a, const f32 *b);
+
 void Crow_WaitReleaseTakeOff(Thing *t);
+void Crow_PeckGrabbedPlayer(Thing *t);
 
 #endif

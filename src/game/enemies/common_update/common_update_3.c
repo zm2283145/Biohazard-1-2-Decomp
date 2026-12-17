@@ -5,6 +5,7 @@
 #include "common.h"
 #include "ver.h"
 #include "enemy.h"
+#include "common_update.h"
 #include "thing.h"
 #include "object.h"
 #include "gamedecl.h"
@@ -188,6 +189,43 @@ s32 consume_category_pending_target_rebind_and_restore_score_hold_candidate(Thin
 /* Clears flag 0x20 of an enemy set. */
 void clear_work_byte45_bit20_candidate(EnemySet *set) {
     set->unk45 &= ~0x20;
+}
+
+/* When t owns the room, already holds flag 0x20, is not scripted, and notices its partner within sightRange, binds that
+   player or NPC as t->target with interest 0x1FFF and seeds its hold timers. */
+s32 Enemy_TakeNoticedTarget(Thing *t, s32 flag) {
+    Thing *src;
+    s16 mult;
+
+    if ((u8)test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t) == 0) {
+        return 0;
+    }
+    if (!(t->enemyFlags & 0x20)) {
+        return 0;
+    }
+    if (t->scripted == 1) {
+        return 0;
+    }
+    src = t->partner;
+    if (Thing_Notices(t, src, 0x10000, flag, t->sightRange) != 0) {
+        func_006050D0(t);
+        t->targetIndex = src->kind;
+        if (src->type == 0) {
+            t->target = &D_00476DD0[src->index];
+            t->targetIsNpc = 0;
+        } else {
+            t->target = &D_003E8230[src->index];
+            t->targetIsNpc = 1;
+        }
+        t->interest[t->targetIsNpc][t->targetIndex] = 0x1FFF;
+        t->enemyFlags |= 0x20;
+        D_0071A030[t->set].dead |= 0x20;
+        mult = D_0023AFC8[random_number(0) & 7];
+        t->unkC30 = mult * (s16)(60 / D_0023BF7C);
+        ((TargetHoldView *)t)->holdTimer = 300 / D_0023BF7C;
+        return 1;
+    }
+    return 0;
 }
 
 /* NOT USED BY FILE 2: its own is not finished yet. */

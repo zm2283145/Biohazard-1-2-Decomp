@@ -40,7 +40,7 @@ f32 func_340100(s32 angle);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 void func_3405D0(f32 *out, f32 *v, f32 scale);
 void func_00577870(Thing *t, void *defs, void *slots);
-s32 func_005D8920(Thing *t);
+s32 Dog_TakeHit(Thing *t);
 void func_005D9380(Thing *t);
 u16 Thing_GetPlayerDirection(Thing *t, s8 p);
 void Thing_UpdateTargetRelation(Thing *t, void *target);
@@ -63,7 +63,7 @@ void tick_enemy_with_animated_move(Thing *t) {
     Thing_UpdateTargetRelation(t, t->target);
     decrement_actor_c2e_timer(t);
     if (t->unk13F != 0) {
-        result = func_005D8920(t) & 0xFF;
+        result = Dog_TakeHit(t) & 0xFF;
         if (result != 0) {
             if (result == 1) {
                 clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(t);
