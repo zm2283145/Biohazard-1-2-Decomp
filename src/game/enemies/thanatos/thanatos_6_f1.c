@@ -391,3 +391,69 @@ s32 Thanatos_TakeHit(Thing *t) {
     }
     return 1;
 }
+
+typedef struct {
+    u8 pad0[0xC];
+    s16 crossTimer;     /* 0xC: door crossing countdown */
+} ThanatosCrossTimerView;
+
+/* Opens or enters the target door in motions 0x17, 0x12, and 3 while sliding toward saved. */
+// src: BEHAVIOUR (action 8 door open and cross)
+void Thanatos_OpenAndCrossDoor(Thing *t) {
+    ThanatosDoorLinkView *v = (ThanatosDoorLinkView *)t;
+    ThanatosCrossTimerView *ct = (ThanatosCrossTimerView *)t;
+    u8 active;
+    u8 node = 0;
+    u8 unused;
+
+    t->unk54A = 0xF;
+    t->unk32 = 0xFF;
+    t->unkC94 |= 0x201;
+    switch (t->act[2]) {
+    case 0xFF:
+        t->unkC36 = 0x3C;
+    case 0:
+        switch (classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(v->link)) {
+        case 2:
+        case 3:
+        case 4:
+            t->act[2] = 1;
+            func_006C4300(t, 0x17, 0, 0.0f, 10.0f);
+            break;
+        case 5:
+        case 6:
+            choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate(t, v->link);
+        case 1:
+            t->act[2] = 2;
+            func_006C4300(t, 0x12, 0, 0.0f, 10.0f);
+            break;
+        }
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0) {
+            t->act[2]++;
+            func_006C4300(t, 0x12, 0, 0.0f, 10.0f);
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0) {
+            t->act[2]++;
+            PlayerFlag_Put(0x51, 1, 0);
+            if (unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(v->link, &active, &node, &unused) != 0 &&
+                active == 0) {
+                func_006C4410(t);
+            }
+            ct->crossTimer = 240 / D_0023BF7C;
+            func_006C4300(t, 3, 0, 0.0f, 10.0f);
+        }
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--ct->crossTimer <= 0) {
+            func_006C31B0(t, node, (void *)(u32)v->link);
+            t->unkC36 = 0x48;
+        }
+        break;
+    }
+    func_006C3270(t, &v->saved, v->savedYaw, 0x28);
+}

@@ -8014,7 +8014,7 @@ game,restore_motion_after_surface_transition,0x5feff0,344,original,,False,False,
 game,tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate,0x5ff150,304,shared,src/game/enemies/licker/licker_3.c,False,False,True
 game,clear_actor_61c3e0_compact_tracking_history_fields,0x5ff280,36,shared,src/game/enemies/licker/licker_3.c,False,False,True
 game,tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate,0x5ff2b0,696,original,,False,False,True
-game,func_005F3350,0x5ff570,544,original,,False,False,True
+game,Licker_StepHeadTrack,0x5ff570,544,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,func_005FF790,0x5ff790,108,version,src/game/enemies/licker/licker_12_f2.c,False,False,True
 game,func_005FF800,0x5ff800,376,version,src/game/enemies/licker/licker_16_f2.c,False,False,True
 game,get_oriented_heading,0x5ff980,224,version,src/game/enemies/licker/licker_12_f2.c,False,False,True
@@ -8449,7 +8449,7 @@ game,func_0062AC70,0x62ac70,436,version,src/game/player/player_37_f2.c,False,Fal
 game,tick_motion_turn_10,0x62ae30,284,shared,src/game/enemies/scissortail/scissortail.c,False,False,True
 game,func_0062AF50,0x62af50,524,original,,False,False,True
 game,func_0062B160,0x62b160,456,original,,False,False,True
-game,run_alignment_transition_motion_then_restore_secondary_and_toggle_alignment_mode_when_selected,0x62b330,696,original,,False,False,True
+game,Scissortail_StepSurfaceTurn,0x62b330,696,shared,src/game/enemies/scissortail/reactions.c,False,False,True
 game,func_0062B5F0,0x62b5f0,416,version,src/game/player/player_41_f2.c,False,False,True
 game,dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback,0x62b790,68,shared,src/game/enemies/scissortail/scissortail_2.c,False,False,True
 game,play_target_motion_then_respond,0x62b7e0,184,version,src/game/player/player_36_f2.c,True,False,True
@@ -10431,7 +10431,7 @@ game,func_006C3BD0,0x6d4010,80,shared,src/game/enemies/thanatos/thanatos.c,False
 game,func_006C3C20,0x6d4060,344,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,tick_actor_6f18a0_alternate_directional,0x6d41c0,344,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,tick_actor_6f18a0_primary_three_fixed,0x6d4320,276,shared,src/game/enemies/thanatos/thanatos_3.c,False,False,True
-game,tick_actor_6f18a0_primary_three_staged_response_and_hold_candidate,0x6d4440,564,original,,False,False,True
+game,Thanatos_StaggerAndHold,0x6d4440,564,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,func_006D4680,0x6d4680,40,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006D46B0,0x6d46b0,312,original,,False,False,True
 game,func_006D47F0,0x6d47f0,124,version,src/game/scripts/scripts_11_f2.c,False,False,True

@@ -15,7 +15,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [cocoon/](cocoon) | Moth cocoon holding a victim (type 38) | 9 |
 | [common/](common) | What enemies share: distances, picking a target, getting up again | 34 |
 | [common_update/](common_update) | Turning, timers and which machine runs an enemy online | 111 |
-| [crow/](crow) | Crow (type 5) | 38 |
+| [crow/](crow) | Crow (type 5) | 40 |
 | [crowd/](crowd) | Flat zombies that fill out crowds (type 17) | 3 |
 | [dog/](dog) | Cerberus, the zombie dog (type 2) | 81 |
 | [g_mutant/](g_mutant) | G-Mutant (type 29) | 66 |
@@ -24,21 +24,21 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [giant_moth/](giant_moth) | Giant moth (type 9) | 35 |
 | [giant_spider/](giant_spider) | Giant spider (type 7) | 81 |
 | [leechman/](leechman) | Leechman (type 27) | 63 |
-| [licker/](licker) | Licker (type 0) | 112 |
+| [licker/](licker) | Licker (type 0) | 114 |
 | [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 21 |
 | [placement/](placement) | Placing the room's enemies, and running them every frame | 19 |
 | [queen_leech/](queen_leech) | Queen leech (type 19) | 41 |
 | [regis_licker/](regis_licker) | Regis Licker (type 20) | 35 |
 | [rusted_rods/](rusted_rods) | Cluster of rusted steel rods (type 56) | 13 |
-| [scissortail/](scissortail) | Scissortail (type 36) | 72 |
+| [scissortail/](scissortail) | Scissortail (type 36) | 76 |
 | [severed_arms/](severed_arms) | Pair of severed arms (type 59) | 39 |
 | [targeting/](targeting) | Angles, distances and choosing who to attack | 40 |
 | [tentacle_tip/](tentacle_tip) | Severed tentacle tip (type 55) | 51 |
-| [thanatos/](thanatos) | Thanatos Tyrant (type 43) | 49 |
+| [thanatos/](thanatos) | Thanatos Tyrant (type 43) | 51 |
 | [type_30/](type_30) | Enemy type 30, not identified | 63 |
 | [type_58/](type_58) | Enemy type 58, not identified | 17 |
 | [type_60/](type_60) | Enemy type 60, not identified | 12 |
-| [zombie/](zombie) | Zombie (type 1) | 596 |
+| [zombie/](zombie) | Zombie (type 1) | 602 |
 
 ## Files here
 

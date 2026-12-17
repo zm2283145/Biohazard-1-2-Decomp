@@ -257,3 +257,176 @@ s32 Scissortail_ClingToWall(Thing *t) {
     }
     return ok;
 }
+
+/* match: inline bit helper preserves word load and bit mask evaluation order. */
+static inline u32 Scissortail_BitSet(u32 word, s32 bit) {
+    return word & (1 << bit);
+}
+
+/* Probes forward type-C triggers in scenario 1, room 0x12 and latches probeActive from D_0048AD90. */
+// src: BEHAVIOUR (scenario 1 room 0x12 gate check)
+void Scissortail_CheckRoom12Gate(Thing *t) {
+    ScissortailWork *sw = (ScissortailWork *)t;
+    s32 *payload;
+    u32 i;
+
+    if (D_003065AA[0] == 1 && D_003065AC[0] == 0x12) {
+        Vec3 probe = D_006DE7D0;
+
+        payload = NULL;
+        if (t->pos[1] <= 50.0f) {
+            flvecRotY(&probe.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+            func_003404F0(&probe.x, &probe.x, t->pos);
+            for (i = 0; i < 2; i++) {
+                payload = (s32 *)return_first_matching_type_c_proxy_payload_only_when_admission_callback_returns_one(
+                    i, &probe.x);
+                if (payload != NULL) {
+                    break;
+                }
+            }
+            if (payload == NULL) {
+                sw->probeActive = 0;
+                return;
+            }
+            if (i == 0 && t->pos[0] > D_006DE6C0[1].x - 100.0f) {
+                sw->probeActive = 0;
+                return;
+            }
+            if (i == 1 && t->pos[0] > D_006DE6C0[3].x - 100.0f) {
+                sw->probeActive = 0;
+                return;
+            }
+            sw->probeIndex = i;
+            if (sw->probeActive != 0 || Scissortail_BitSet(D_0048AD90[*payload >> 5], *payload & 0x1F)) {
+                sw->probeActive = 1;
+            } else {
+                sw->probeActive = 0;
+            }
+        }
+    }
+}
+
+/* Pitches rot[0] to match the floor slope ahead while walking on the ground. */
+// src: BEHAVIOUR (ground slope pitch)
+void Scissortail_PitchToSlope(Thing *t) {
+    Vec3 base;
+    Vec3 pt;
+    Vec3 flat;
+    Vec3 ahead;
+    Vec3 ofs = D_006DE790;
+    u8 kind;
+    f32 diff;
+    f32 horiz;
+    f32 hyp;
+    f32 angle;
+
+    if (t->unkC37 == 1) {
+        return;
+    }
+    if (t->noFloor == 1) {
+        return;
+    }
+    if (t->posture != 0) {
+        t->rot[0] = 0;
+        return;
+    }
+    flvecRotY(&ofs.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+    func_003404F0(&ahead.x, &ofs.x, t->pos);
+    ahead.y = Coll_GetFloorHeight(&ahead.x, &kind, 0xFF);
+    if (kind == 0xFF) {
+        return;
+    }
+    if (ahead.y > t->pos[1]) {
+        diff = ahead.y - t->pos[1];
+    } else {
+        diff = t->pos[1] - ahead.y;
+    }
+    if (diff > 2.0f && diff < 99.0f) {
+        pt = ahead;
+        base.x = t->pos[0];
+        base.y = t->floorY;
+        base.z = t->pos[2];
+    } else {
+        t->rot[0] = 0;
+        return;
+    }
+    flat.x = pt.x;
+    flat.y = base.y;
+    flat.z = pt.z;
+    horiz = flvecCalcDistance(&base.x, &flat.x);
+    hyp = flvecCalcDistance(&base.x, &pt.x);
+    if (hyp == 0.0f) {
+        hyp = D_00239CE4;
+    }
+    angle = flArcCos(horiz / hyp);
+    if (base.y <= pt.y) {
+        t->rot[0] = -(s16)(u16)(s16)(s32)(0.5f + 65536.0f * angle / D_00239E18);
+    } else {
+        t->rot[0] = (s16)(0.5f + 65536.0f * angle / D_00239E18);
+    }
+}
+
+/* Chooses floor or wall attack/approach step from target range and bearing. */
+// src: BEHAVIOUR (target distance and bearing choice)
+void Scissortail_ChooseTargetAction(Thing *t) {
+    ScissortailWork *sw = (ScissortailWork *)t;
+    Vec3 ofs = D_006DE720;
+    Thing *target = t->target;
+    s16 yawErr;
+    f32 dy;
+
+    if (target == NULL) {
+        return;
+    }
+    if (((ScissortailTargetView *)target)->targetFlags & 0x02000000) {
+        t->act[0] = 1;
+        if (t->targetDist <= t->chaseRange) {
+            t->act[1] = 5;
+        } else {
+            t->act[1] = 4;
+        }
+        return;
+    }
+    t->chaseRange = 180.0f + flvecCalcDistance(t->pos, ((FlBone **)t->model->unk820)[25]->world[3]);
+    switch (t->posture) {
+    case 0:
+        if (t->targetDist <= t->chaseRange) {
+            t->act[0] = 2;
+            t->act[1] = 0;
+        } else if (t->targetDist <= 700.0f) {
+            if (t->targetAngle > -0x800 && t->targetAngle < 0x800 &&
+                flAbs(target->pos[1] - t->pos[1]) < 20.0f) {
+                t->act[0] = 2;
+                t->act[1] = 1;
+            } else {
+                t->act[0] = 1;
+                t->act[1] = 6;
+            }
+        } else {
+            t->act[0] = 1;
+            t->act[1] = 7;
+        }
+        break;
+    case 1:
+        func_003404F0(&ofs.x, &ofs.x, t->pos);
+        yawErr = heading_to_target_aligned((HeadingView *)t, &ofs.x) - t->rot[1];
+        dy = t->pos[1] - sw->floorY;
+        if (yawErr >= -0x2000 && yawErr <= 0x2000 &&
+            !(t->targetDist < 200.0f) && t->targetDist <= 500.0f && dy > 200.0f && dy < 500.0f) {
+            t->act[0] = 2;
+            t->act[1] = 2;
+            break;
+        }
+        t->act[0] = 1;
+        if (random_number(1) & 1) {
+            t->act[1] = 6;
+        } else {
+            t->act[1] = 4;
+        }
+        break;
+    default:
+        t->act[0] = 1;
+        t->act[1] = 4;
+        break;
+    }
+}

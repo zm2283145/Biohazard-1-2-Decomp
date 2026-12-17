@@ -41,7 +41,7 @@ void dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_ca
 void Player_CountHit(DrawObjFull *o);
 void *Thing_GetHeldObject(Thing *t);
 u16 return_cached_target_bearing_relative(DrawObjFull *o, u8 *t);
-s16 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t, Thing *target);
+s32 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t, Thing *target);
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
 s8 Nav_NeighbourToward(f32 *out, const f32 *pos, s8 from, s32 limit, s8 group, s16 ang);
 void func_005A2730(Thing *t);

@@ -231,8 +231,9 @@ s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void
 }
 
 /* The direction from player target to t: the relation table's, turned round. */
-s16 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t, Thing *target) {
-    return (s16)Thing_GetPlayerDirection(t, (s8)target->kind) ^ -0x8000;
+s32 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t, Thing *target) {
+    s16 r = (s16)Thing_GetPlayerDirection(t, (s8)target->kind) ^ -0x8000;
+    return r;
 }
 
 /* One of D_006F78C0's waits at random, in game frames (at least 1). */

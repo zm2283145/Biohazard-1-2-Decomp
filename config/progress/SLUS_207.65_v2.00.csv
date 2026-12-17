@@ -3133,7 +3133,7 @@ address,size,name,source
 0x696df0,128,,
 0x696e70,272,,
 0x696f80,704,,
-0x697240,144,,
+0x697240,140,func_006651B0,src/game/enemies/zombie/zombie_3.c
 0x6972d0,280,func_00665240,src/game/enemies/zombie/zombie_11_f1.c
 0x6973f0,576,,
 0x697630,248,latch_first_matching_region_event_then_dispatch_secondary_state,src/game/enemies/zombie/zombie_f1.c
@@ -3215,7 +3215,7 @@ address,size,name,source
 0x69a650,32,,
 0x69a670,308,func_006685A0,src/game/enemies/zombie/zombie_f1.c
 0x69a7b0,308,tick_direct_target_chase_entry,src/game/enemies/zombie/zombie_4.c
-0x69a8f0,512,,
+0x69a8f0,508,Zombie_ChaseInHomeCircle,src/game/enemies/zombie/actions_f1.c
 0x69aaf0,224,,
 0x69abd0,184,tick_direct_home_destination,src/game/enemies/zombie/zombie_12_f1.c
 0x69ac90,32,,
@@ -3413,7 +3413,7 @@ address,size,name,source
 0x6a6480,276,func_00674260,src/game/enemies/zombie/zombie_17_f1.c
 0x6a65a0,148,expire_interaction_flag_delay,src/game/enemies/zombie/zombie_11_f1.c
 0x6a6640,124,finish_motion_57_into_58,src/game/enemies/zombie/zombie_2.c
-0x6a66c0,576,,
+0x6a66c0,576,Zombie_HoldDoorAndStepToSpot,src/game/enemies/zombie/actions_f1.c
 0x6a6900,96,finish_motion_59_into_next_phase,src/game/enemies/zombie/zombie_2.c
 0x6a6960,216,tick_motion_zero_and_reenter_bound_wait,src/game/enemies/zombie/zombie_12_f1.c
 0x6a6a40,144,,
@@ -3421,7 +3421,7 @@ address,size,name,source
 0x6a6b00,72,func_006748D0,src/game/enemies/zombie/zombie_f1.c
 0x6a6b50,120,turn_to_interaction_yaw,src/game/enemies/zombie/zombie_4.c
 0x6a6bd0,380,probe_forward_class_one,src/game/enemies/zombie/zombie_11_f1.c
-0x6a6d50,528,,
+0x6a6d50,528,Zombie_WaitSlopeAndCrossDoor,src/game/enemies/zombie/actions_f1.c
 0x6a6f60,64,,
 0x6a6fa0,96,func_00674D70,src/game/enemies/zombie/zombie.c
 0x6a7000,84,advance_motion_and_hide_only,src/game/enemies/zombie/zombie_2.c
@@ -3458,13 +3458,13 @@ address,size,name,source
 0x6a93c0,192,route_actor_authority_to_alternate_control_bank_or_local_default_candidate,src/game/enemies/zombie/zombie_3.c
 0x6a9480,16,,
 0x6a9490,192,route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260,src/game/enemies/zombie/zombie_3.c
-0x6a9550,560,,
+0x6a9550,556,Zombie_ChooseBaseAction,src/game/enemies/zombie/actions_f1.c
 0x6a9780,816,,
 0x6a9ab0,452,func_00677880,src/game/enemies/zombie/zombie_14_f1.c
 0x6a9c80,320,choose_category_four_state,src/game/enemies/zombie/zombie_14_f1.c
 0x6a9dc0,276,choose_category_five_state,src/game/enemies/zombie/zombie_14_f1.c
 0x6a9ee0,156,choose_actor_category_six_control,src/game/enemies/zombie/zombie_4.c
-0x6a9f80,432,,
+0x6a9f80,428,Zombie_ChooseHomeAction,src/game/enemies/zombie/zombie_14_f1.c
 0x6aa130,280,choose_state_by_target_distance,src/game/enemies/zombie/zombie_14_f1.c
 0x6aa250,176,,
 0x6aa300,64,select_actor_substate,src/game/enemies/zombie/zombie_11_f1.c
@@ -4339,8 +4339,8 @@ address,size,name,source
 0x6f6ed0,176,func_006C3B20,src/game/enemies/thanatos/thanatos_7_f1.c
 0x6f6f80,448,,
 0x6f7140,352,,
-0x6f72a0,288,,
-0x6f73c0,576,,
+0x6f72a0,276,tick_actor_6f18a0_primary_three_fixed,src/game/enemies/thanatos/thanatos_3.c
+0x6f73c0,564,Thanatos_StaggerAndHold,src/game/enemies/thanatos/thanatos.c
 0x6f7600,128,,
 0x6f7680,64,,
 0x6f76c0,288,,

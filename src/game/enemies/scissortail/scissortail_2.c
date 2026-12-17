@@ -23,7 +23,7 @@ extern void (*D_006DE5E0[])(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
 s32 Thing_PickTarget(Thing *t, s32 a);
 void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
-s32 refresh_scene1_room12_forward_proxy_selection_and_latched_scenario_bit_admission(Thing *t);
+void Scissortail_CheckRoom12Gate(Thing *t);
 void activate_actor_animation_track_banks(Thing *t);
 void select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(Thing *t, s32 motion);
 void select_actor_base_state_with_scene_override_random_idle_and_previous_state_restore_phase(Thing *t);
@@ -80,7 +80,7 @@ void dispatch_actor_655d40_substates(Thing *t) {
         if (t->act[1] >= 4 && t->act[1] < 9) {
             Thing_PickTarget(t, 0xFA);
         }
-        refresh_scene1_room12_forward_proxy_selection_and_latched_scenario_bit_admission(t);
+        Scissortail_CheckRoom12Gate(t);
     }
     if (t->act[2] == 0) {
         t->visible = 1;

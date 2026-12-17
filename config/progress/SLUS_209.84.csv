@@ -2535,7 +2535,7 @@ address,size,name,source
 0x67c1c0,288,tick_motion_turn_10,src/game/enemies/scissortail/scissortail.c
 0x67c2e0,544,,
 0x67c500,464,,
-0x67c6d0,704,,
+0x67c6d0,696,Scissortail_StepSurfaceTurn,src/game/enemies/scissortail/reactions.c
 0x67c990,416,func_0062B5F0,src/game/player/player_41_f2.c
 0x67cb30,80,,
 0x67cb80,184,play_target_motion_then_respond,src/game/player/player_36_f2.c
@@ -4472,8 +4472,8 @@ address,size,name,source
 0x727070,204,func_006D3F40,src/game/scripts/scripts_12_f2.c
 0x727140,448,,
 0x727300,352,,
-0x727460,288,,
-0x727580,576,,
+0x727460,276,tick_actor_6f18a0_primary_three_fixed,src/game/enemies/thanatos/thanatos_3.c
+0x727580,564,Thanatos_StaggerAndHold,src/game/enemies/thanatos/thanatos.c
 0x7277c0,368,,
 0x727930,128,,
 0x7279b0,288,,

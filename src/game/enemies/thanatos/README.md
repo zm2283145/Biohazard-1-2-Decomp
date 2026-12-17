@@ -19,6 +19,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006C3C20` | Reacts to a hit: starts a motion chosen by byte 0xB1F (turning the actor around when one motion had passed frame 40), then plays it and hands over to the next ... |
 | `tick_actor_6f18a0_alternate_directional` | Reacts to a hit: starts a motion chosen by byte 0xB1F (turning the actor around when one motion had passed frame 40), then plays it and hands over to the next ... |
 | `enter_actor_6f18a0_primary_four_or_seven` | Puts the actor in action 7 or 4 (0xB in File 2) by its definition |
+| `Thanatos_StaggerAndHold` | Plays stagger motions 0xC and 0x13, holds motion 0x19 for a difficulty-scaled duration, and recovers in 0x18 |
 
 ### [thanatos_f1.c](thanatos_f1.c)
 
@@ -87,6 +88,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Thanatos_TurnAndWatchTarget` | Plays motion 0x14 and turns toward D_0023BFF4 until the target enters the view cone |
 | `Thanatos_GetRoomFloorBand` | Maps a world y coordinate in room 0x50 or 0x56 to floor band 0..2, or -1 outside those bands |
 | `Thanatos_TakeHit` | Applies incoming hit damage, runs the hit reaction callback, and sets defeat or flinch actions |
+| `Thanatos_OpenAndCrossDoor` | Opens or enters the target door in motions 0x17, 0x12, and 3 while sliding toward saved |
 
 Drafts that do not match the game yet: `func_006C0BE0`.
 

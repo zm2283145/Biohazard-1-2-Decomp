@@ -108,3 +108,41 @@ void Licker_RecoilAndFall(Thing *t) {
         break;
     }
 }
+
+/* Interpolates clamped head-track angles toward target and updates bone 15 and 21 transforms. */
+// src: BEHAVIOUR (head-track bone step)
+void Licker_StepHeadTrack(Thing *t, s16 *angles) {
+    LickerTrackView *v = (LickerTrackView *)t;
+    Slot1468 *mdl;
+    FlBone **bones;
+
+    if (angles[2] >= 0x1800) {
+        angles[2] = 0x17FF;
+    }
+    if (angles[2] < -0x17FF) {
+        angles[2] = -0x17FF;
+    }
+    if (angles[0] >= 0x1800) {
+        angles[0] = 0x17FF;
+    }
+    if (angles[0] < -0x17FF) {
+        angles[0] = -0x17FF;
+    }
+    if (v->trackTimer == 0) {
+        v->trackTimer = 1;
+    }
+    v->stepX = (angles[0] - v->curX) / v->trackTimer;
+    v->stepZ = (angles[2] - v->curZ) / v->trackTimer;
+    v->trackTimer--;
+    v->curX += v->stepX;
+    v->curZ += v->stepZ;
+    angles[0] = v->curX;
+    angles[2] = v->curZ;
+    mdl = (Slot1468 *)t->model;
+    bones = (FlBone **)mdl->unk820;
+    angles[0] += (s16)(u16)(s16)(s32)(0.5f + 65536.0f * ((FlBone **)mdl->unk820)[15]->cur[1][0] / D_00239E18);
+    angles[1] += (s16)(u16)(s16)(s32)(0.5f + 65536.0f * ((FlBone **)mdl->unk820)[15]->cur[1][1] / D_00239E18);
+    angles[2] += (s16)(u16)(s16)(s32)(0.5f + 65536.0f * ((FlBone **)mdl->unk820)[15]->cur[1][2] / D_00239E18);
+    func_00340310(angles[0], angles[1], angles[2], (Mat44 *)((FlBone **)mdl->unk820)[15]->local);
+    flCalcTransSISub(bones[21], (f32 *)bones[4], bones[20]->cur[0][0], bones[20]->cur[0][1], bones[20]->cur[0][2]);
+}

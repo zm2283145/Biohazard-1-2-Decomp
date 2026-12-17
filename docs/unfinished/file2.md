@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,739 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,736 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -186,10 +186,8 @@ One folder or file per enemy, and what they share.
 | `func_006AA550` | `game` 006AA550 | 131 | [giant_bee_f2.c](../../src/game/enemies/giant_bee/giant_bee_f2.c) | Called by func\_006A58C0. Calls Thing\_GetHeldObject, clear\_class\_zero\_actor\_d2c\_word\_candidate, apply\_actor\_damage\_and\_classify\_authorized\_death\_or\_accumulated\_response\_candidate |
 | `func_00611EC0` | `game` 00611EC0 | 133 | [targeting.c](../../src/game/enemies/targeting/targeting.c) | Calls dispatch\_actor\_contact\_effect\_type\_to\_bounded\_emission\_helpers\_candidate |
 | `func_005DCD90` | `game` 005DCD90 | 136 | [dog_8_f2.c](../../src/game/enemies/dog/dog_8_f2.c) | Calls Thing\_GetPlayerBackAngle, switch\_actor\_motion\_with\_state\_dependent\_blend\_or\_tick\_existing\_candidate, set\_ballistic\_timer\_scaled |
-| `func_005F3350` | `game` 005FF570 | 136 | [licker_3.c](../../src/game/enemies/licker/licker_3.c) | Called by tick\_actor\_61c3e0\_two\_axis\_random\_tracking\_and\_return\_cycle\_candidate |
 | `func_005BC1F0` | `game` 005BC1F0 | 137 | [tentacle_tip.c](../../src/game/enemies/tentacle_tip/tentacle_tip.c) | Calls conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, select\_variant\_f\_motion\_or\_tick\_when\_already\_selected\_candidate\_005BCC30, ... |
 | `func_006D5130` | `game` 006D5130 | 137 | [thanatos.c](../../src/game/enemies/thanatos/thanatos.c) | Called by func\_006CE5B0. Calls sample\_difficulty\_selector\_timer\_scale\_by\_actor\_parameter\_and\_global\_factor\_candidate, Thing\_GetHeldObject, ... |
-| `tick_actor_6f18a0_primary_three_staged_response_and_hold_candidate` | `game` 006D4440 | 141 | [thanatos_3.c](../../src/game/enemies/thanatos/thanatos_3.c) | Its name says: tick actor 6f18a0 primary three staged response and hold |
 | `func_005F0DD0` | `game` 005F0DD0 | 142 | [alpha_hunter_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_f2.c) | Called by choose\_actor\_60f710\_idle\_or\_roam\_secondary\_with\_rng\_candidate, set\_actor\_60f710\_primary\_one\_secondary\_three\_and\_reseed\_candidate, ... |
 | `func_005DAD30` | `game` 005DAD30 | 148 | [dog_8_f2.c](../../src/game/enemies/dog/dog_8_f2.c) | Calls clear\_actor\_upper\_body\_turn\_interpolation\_offsets\_candidate, clear\_and\_seed\_actor\_state\_countdowns\_then\_choose\_action\_variant\_candidate, ... |
 | `func_005EAAD0` | `game` 005EAAD0 | 150 | [alpha_hunter_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_f2.c) | Calls maintain\_target\_chase\_goal\_with\_periodic\_proxy\_and\_ray\_admission\_candidate, switch\_actor\_60f710\_motion\_with\_primary\_scaled\_blend\_or\_tick\_candidate\_005F0C30, activate\_actor\_animation\_track\_banks |
@@ -218,7 +216,6 @@ One folder or file per enemy, and what they share.
 | `func_005E3C10` | `game` 005F0970 | 173 | [alpha_hunter_2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_2.c) | Called by func\_005E3AF0 |
 | `func_00688580` | `game` 00688580 | 173 | [zombie_18_f2.c](../../src/game/enemies/zombie/zombie_18_f2.c) | Called by func\_00688440 |
 | `tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate` | `game` 005FF2B0 | 174 | [licker_3.c](../../src/game/enemies/licker/licker_3.c) | Its name says: tick actor 61c3e0 two axis random tracking and return cycle |
-| `run_alignment_transition_motion_then_restore_secondary_and_toggle_alignment_mode_when_selected` | `game` 0062B330 | 174 | [scissortail.c](../../src/game/enemies/scissortail/scissortail.c) | Its name says: run alignment transition motion then restore secondary and toggle alignment mode when selected |
 | `initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate` | `game` 006AA290 | 174 | [draft](../../src/game/enemies/giant_bee/giant_bee_2.c#L61) | Sets the wait (unkE) and the heading to keep (unkC) that a step of action 1 starts with |
 | `func_005EDEC0` | `game` 005EDEC0 | 175 | [alpha_hunter_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_f2.c) | Calls switch\_actor\_60f710\_motion\_with\_primary\_scaled\_blend\_or\_tick\_candidate\_005F0C30, activate\_actor\_animation\_track\_banks, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate |
 | `Thing_PickTarget` | `game` 00612150 | 175 | [the other game's C](../../src/game/enemies/targeting/targeting.c#L113) | Picks t's target among those it knows well enough (unkBF8 above range): a player (unkBA4 0), a player before an NPC (1) or an NPC before a player (2) |
@@ -1838,7 +1835,7 @@ The lobby's menus and options.
 | `func_0054D040` | `netwk` 0054D040 | 163 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls cnLBS\_Get\_RoomLeaveUser, LobbyReq\_ChatData, memcpy |
 | `func_0054D5A0` | `netwk` 0054D5A0 | 166 | [screen_widgets_f2.c](../../src/online/lobby/menus/screen_widgets_f2.c) | Calls cnLBS\_Get\_LoginWarningMessage, cnetGet\_Login\_DecideUserID, cnetGet\_Login\_DecideUserHandle |
 | `func_005969D0` | `netwk` 005935D0 | 177 | [draft](../../src/online/lobby/menus/menu_page_lines.c#L29) | Draws a page's lines |
-| `parse_rich_text_chunk_into_bounded_twelve_byte_segments` | `netwk` 0054E8D0 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6137) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
+| `parse_rich_text_chunk_into_bounded_twelve_byte_segments` | `netwk` 0054E8D0 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6219) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
 | `Prim_Tri` | `netwk` 00593D20 | 194 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Its name says: Prim Tri |
 | `func_005B01C0` | `netwk` 005B01C0 | 199 | [menu_screens_f2.c](../../src/online/lobby/menus/menu_screens_f2.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, sprintf |
 | `f2_func_00553370` | `netwk` 00553370 | 200 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by SoftKeyboard\_move. Calls sk\_get\_key\_code, cmd\_prev\_bun, cmd\_next\_bun |
@@ -2064,7 +2061,7 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `func_005A4990` | `netwk` 0059F6C0 | 109 | [draft](../../libraries/access/ask_kana_kanji/ime_word.c#L32) | Call 0x1E adds and 0x1F deletes the word in a: a[0] the mode, a[1] the reading in Shift-JIS, a[2] the word, a[3] the part of speech, a[-1] the call number |
 | `func_0059BD30` | `netwk` 00596A60 | 124 | [draft](../../libraries/access/ask_kana_kanji/synonym.c#L54) | Fills result with the synonyms of the first len bytes of key: 1 when there are some, 0 when there are none, 2 on a read error and -3 with no dictionary |
 | `setu_end` | `netwk` 005966F0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L635) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
-| `inflate_trees_dynamic` | `netwk` 005BBEF0 | 133 | [draft](../../libraries/open_source/zlib/inflate.c#L736) | inflate\_trees\_dynamic: the literal/length and distance trees of a dynamic block |
+| `inflate_trees_dynamic` | `netwk` 005BBEF0 | 133 | [draft](../../libraries/open_source/zlib/inflate.c#L761) | inflate\_trees\_dynamic: the literal/length and distance trees of a dynamic block |
 | `func_0059A980` | `netwk` 005956B0 | 182 | [draft](../../libraries/access/ask_kana_kanji/kana_reset.c#L90) | Clears the engine's state, work buffers and dictionary tables before it is set up |
 | `huft_build` | `netwk` 005BB8B0 | 329 | [inflate.c](../../libraries/open_source/zlib/inflate.c) | Its name says: huft build |
 | `func_0059FDA0` | `netwk` 0059AAD0 | 332 | [ime_nm.c](../../libraries/access/ask_kana_kanji/ime_nm.c) | Called by henkan. Calls is\_num, is\_alpha, is\_alphanum |

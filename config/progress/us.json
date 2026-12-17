@@ -1,5 +1,5 @@
 {
-  "inputs": "dedd3cc52801045a00a8fe7b298f2d6d2a46eef815a3422e0a045450e5fe6397",
+  "inputs": "b1cc9113aee216bbf4a59e31f767353500dbcc05c70322b3066925e70cb6693c",
   "tools": {
     "us_gameplay.py": "ca8380a4a2e3d5771f9689e078eecf743bce71f303f694c894d7b549e0a07157",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "fcb423a18e31b92f59a865f5661bdc39625a2cdb088bc1900eead513912dc3e7",
-    "objects": "1b166c9784ca69c09f1b2815ecda89992a742b4bcda472a5487bd36294509d47",
-    "report": "e3cd85e6d294ff18701f364be638130f5e122a8c9b1e59c428e61cddcce74bf9",
+    "audit": "2e6a4f1e56c9c0fb24eefba847b8be1fea64a001e00e6f1ae5918bd6d320db96",
+    "objects": "fff29e138de855f822db007ef8b871802b65687c4ea0c27b295569cda9fca03a",
+    "report": "0de4f5dfaeb8b0f5e58f2d765c003dadd1a53fab04472dca815c8bdd2001cc55",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -449,9 +449,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "02096f5407fa9f4e91ed49b1fa70e6624846fdf0c5aa35fcedca8ecc46678001",
-    "objects": "2a6d645810d43fc5d03048d5191bd7bb2c070e4aca2224c702372ed270e9f100",
-    "report": "2200fd43f49c181522e873c1513085038c96f4dad88642fe211a9de8f58c2033",
+    "audit": "f41a8750394021e656ec636137d8b087d61ae1df773df1e9c7bf2e5878aa0143",
+    "objects": "f81b4dca3e7f0c527583d307b4fd4c0e29eb6b960d84f4cf36845e33dbbbe6f7",
+    "report": "4f30f5fbf80487c29491c54dd9663e8148bfbd054f3578672efc24d347119861",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
@@ -889,9 +889,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "8771728c35d05e304443cba6a765bc48d05d9e99b15321c50979f97d2f0c9ac7",
-    "objects": "4fb4486072e3df5bb890a18b2653296f7514a04ba4ada22c5290a274492a73c3",
-    "report": "c4708dd71dcdf803ac2733a45fdd48224eecb0496ce8e94974592494a181c416",
+    "audit": "0bcfb0fe4eee1ba638db44cfd4f1a9b65ca67c3a2d643274dbdad87b8cca8f66",
+    "objects": "cd24d11ae3c830c492f9d2d66f4635ca95e22d0219ec8aedfff9be2e0a0b87c6",
+    "report": "69b4676b4b647cd7f21189ab1639a5ecf733eae192423ba043542f8e8462861e",
     "tables": [
       {
         "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",

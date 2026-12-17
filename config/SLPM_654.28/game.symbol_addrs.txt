@@ -3654,7 +3654,7 @@ steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate = 0x005F1D
 probe_four_cardinal_surfaces_and_return_selected_yaw_difference_candidate = 0x005F2050; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
-adjust_actor_61c3e0_pitch_from_forward_surface_height_candidate = 0x005F23E0; // type:func
+Licker_PitchToSlope = 0x005F23E0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 start_room23_mask_action = 0x005F2650; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -4306,7 +4306,7 @@ retreat_with_motion9_opposite_target = 0x00625470; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
-run_alignment_transition_motion_then_restore_secondary_and_toggle_alignment_mode_when_selected = 0x00625790; // type:func
+Scissortail_StepSurfaceTurn = 0x00625790; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 initialize_surface_alignment_from_cardinal_probe_then_run_timed_motion8_and_reselect_target = 0x00625A50; // type:func
 // src: BEHAVIOUR walks in motion 8 to selected probe point and picks target response
@@ -4349,7 +4349,7 @@ select_actor_base_state_with_scene_override_random_idle_and_previous_state_resto
 // src: COMMUNITY unverified community label (confirmed)
 select_actor_target_response_then_adjust_approach_turn_and_restore_phase = 0x006289C0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-choose_actor_approach_or_attack_state_from_target_distance_bearing_and_alignment_mode = 0x00628B50; // type:func
+Scissortail_ChooseTargetAction = 0x00628B50; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
 choose_postreaction_state_from_health_and_secondary_or_stochastic_recovery_policy = 0x00628F40; // type:func
@@ -4374,7 +4374,7 @@ map_signed_response_kind_to_motion8_9_or_zero_and_activate = 0x0062BD10; // type
 // src: COMMUNITY unverified community label (confirmed)
 run_phase_a_motion6_then_clear_phase_after_positive_completion = 0x0062BDC0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
-refresh_scene1_room12_forward_proxy_selection_and_latched_scenario_bit_admission = 0x0062BE40; // type:func
+Scissortail_CheckRoom12Gate = 0x0062BE40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
 // src: COMMUNITY unverified community label (confirmed)
@@ -5225,7 +5225,7 @@ dispatch_home_limited_chase = 0x00668580; // type:func guess
 // src: COMMUNITY unverified community label (high)
 tick_direct_target_chase_entry = 0x006686E0; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_chase_loop_and_enforce_variant_home_radius = 0x00668820; // type:func
+Zombie_ChaseInHomeCircle = 0x00668820; // type:func guess
 // src: COMMUNITY unverified community label (high)
 dispatch_return_to_variant_home = 0x00668A20; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -5505,7 +5505,7 @@ expire_interaction_flag_delay = 0x00674370; // type:func guess
 // src: COMMUNITY unverified community label (high)
 finish_motion_57_into_58 = 0x00674410; // type:func guess
 // src: COMMUNITY unverified community label (high)
-hold_motion_58_probe_status_and_step_toward_offset_goal = 0x00674490; // type:func
+Zombie_HoldDoorAndStepToSpot = 0x00674490; // type:func guess
 // src: COMMUNITY unverified community label (high)
 finish_motion_59_into_next_phase = 0x006746D0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -5519,7 +5519,7 @@ turn_to_interaction_yaw = 0x00674920; // type:func guess
 // src: COMMUNITY unverified community label (high)
 probe_forward_class_one = 0x006749A0; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_directional_wait_and_expire_through_offset_endpoint_descriptor = 0x00674B20; // type:func
+Zombie_WaitSlopeAndCrossDoor = 0x00674B20; // type:func guess
 // src: COMMUNITY unverified community label (high)
 dispatch_timed_motion_zero_hiding_bank = 0x00674D30; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -5585,7 +5585,7 @@ enter_actor_primary_one_substate_four = 0x00677250; // type:func guess
 // src: COMMUNITY unverified community label (high)
 route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260 = 0x00677260; // type:func
 // src: COMMUNITY unverified community label (high)
-choose_actor_category_zero_control_from_relation_surface_probe_and_distance_candidate = 0x00677320; // type:func
+Zombie_ChooseBaseAction = 0x00677320; // type:func guess
 // src: COMMUNITY unverified community label (high)
 choose_actor_category_one_control_from_d60_mode_and_target_regions_candidate = 0x00677550; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -5595,7 +5595,7 @@ choose_category_five_state = 0x00677B80; // type:func guess
 // src: COMMUNITY unverified community label (high)
 choose_actor_category_six_control = 0x00677CA0; // type:func guess
 // src: COMMUNITY unverified community label (high)
-choose_actor_home_radius_or_related_target_action_after_reset_candidate = 0x00677D40; // type:func
+Zombie_ChooseHomeAction = 0x00677D40; // type:func guess
 // src: COMMUNITY unverified community label (high)
 choose_state_by_target_distance = 0x00677EF0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6678,7 +6678,7 @@ tick_actor_6f18a0_alternate_directional = 0x006C3D80; // type:func guess
 // src: COMMUNITY unverified community label (high)
 tick_actor_6f18a0_primary_three_fixed = 0x006C3EE0; // type:func guess
 // src: COMMUNITY unverified community label (high)
-tick_actor_6f18a0_primary_three_staged_response_and_hold_candidate = 0x006C4000; // type:func
+Thanatos_StaggerAndHold = 0x006C4000; // type:func guess
 // src: COMMUNITY unverified community label (high)
 adjust_actor_6f18a0_yaw_during_motion_65_frame_window_candidate = 0x006C4240; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -7404,3 +7404,9 @@ Licker_TurnToSurface = 0x005ECFA0; // type:func guess
 Thanatos_TurnAndWatchTarget = 0x006C1350; // type:func guess
 Thanatos_GetRoomFloorBand = 0x006C4850; // type:func guess
 Thanatos_TakeHit = 0x006C4BA0; // type:func guess
+Crow_DiveAndLand = 0x005B3360; // type:func guess
+Crow_TakeHit = 0x005B42A0; // type:func guess
+Licker_StepHeadTrack = 0x005F3350; // type:func guess
+Scissortail_PitchToSlope = 0x0062AE20; // type:func guess
+Zombie_RunScriptOp = 0x00665360; // type:func guess
+Thanatos_OpenAndCrossDoor = 0x006C2F60; // type:func guess

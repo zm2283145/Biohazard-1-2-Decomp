@@ -172,3 +172,99 @@ void Scissortail_StepBackAndFall(Thing *t) {
         break;
     }
 }
+
+/* Plays surface-turn or flip motions and restores the queued step and alignment quaternion. */
+// src: BEHAVIOUR (surface alignment turn)
+void Scissortail_StepSurfaceTurn(Thing *t) {
+    ScissortailWork *sw = (ScissortailWork *)t;
+
+    t->noFloor = 1;
+    t->moveFlags |= 5;
+    t->noHitTimer = 0xFF;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0xA);
+        break;
+    case 1:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0xB);
+        break;
+    case 2:
+        t->act[2] = 5;
+        t->unkC82 = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0xA);
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->unkC82 = 1;
+            t->prevAct[0] = t->act[0];
+            t->prevAct[1] = t->act[1];
+            t->act[1] = t->act[3];
+            t->act[2] = 1;
+            t->act[3] = 0;
+            map_signed_response_kind_to_motion8_9_or_zero_and_activate(t, (s8)t->act[1]);
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(
+                sw->alignment, sw->surfaceNormal, (s8)t->posture);
+            memset(t->rootMove, 0, sizeof(t->rootMove));
+            snap_actor_to_support((DrawObjFull *)t);
+            t->tellOthers = 7;
+        }
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->unkC82 = 1;
+            t->prevAct[0] = t->act[0];
+            t->prevAct[1] = t->act[1];
+            t->act[1] = t->act[3];
+            t->act[2] = 1;
+            t->act[3] = 0;
+            if (t->posture == 1) {
+                t->posture = 0;
+            } else {
+                t->posture = 1;
+            }
+            map_signed_response_kind_to_motion8_9_or_zero_and_activate(t, (s8)t->act[1]);
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(
+                sw->alignment, sw->surfaceNormal, (s8)t->posture);
+            memset(t->rootMove, 0, sizeof(t->rootMove));
+            t->tellOthers = 7;
+        }
+        break;
+    case 0xA:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0xD);
+        break;
+    case 0xB:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0xF);
+        break;
+    case 0xC:
+        t->act[2] = 5;
+        t->unkC82 = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0xD);
+        break;
+    case 0x14:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0xC);
+        break;
+    case 0x15:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0xE);
+        break;
+    case 0x16:
+        t->act[2] = 5;
+        t->unkC82 = 1;
+        select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0xC);
+        break;
+    }
+    t->mtx[12] = t->pos[0];
+    t->mtx[13] = t->pos[1];
+    t->mtx[14] = t->pos[2];
+}

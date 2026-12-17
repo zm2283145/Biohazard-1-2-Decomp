@@ -6,6 +6,7 @@
 #include "thing.h"
 #include "object.h"
 #include "vu0.h"
+#include "zombie_home.h"
 
 typedef struct {
     f32 speed;
@@ -1104,4 +1105,49 @@ void write_actor_roster_status_selected_scenario_flag_candidate(s32 idx, s32 on)
         /* match: the cast pair extends k again before the multiply */
         EvFlag_PutAsOurs(D_006E57E0[rec->unk29 + (s8)(s32)k * 4], on);
     }
+}
+
+/* Chooses lunge, return-to-home, or distance-based pursuit after a reset. */
+// src: BEHAVIOUR (category 6 home-circle action choice)
+void Zombie_ChooseHomeAction(Thing *t) {
+    Thing *target = t->target;
+    f32 dx;
+    f32 dz;
+    f32 r;
+    f32 dist;
+    f32 targetDist;
+
+    t->unkBE8[0] = t->act[0];
+    t->unkBE8[1] = t->act[1];
+    t->act[2] = 0;
+    t->act[3] = 0;
+    if (test_actor_related_target_vertical_and_state_action_admission_candidate(t) != 0 &&
+        Thing_Notices(150.0f, t, target, 0x10000, t->unkD55) != 0) {
+        save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(t, 2, 0xC);
+        return;
+    }
+    dx = (f32)D_006E5380[t->unkBA7].x - t->pos[0];
+    dz = (f32)D_006E5380[t->unkBA7].z - t->pos[2];
+    r = (f32)D_006E5380[t->unkBA7].radius;
+    dist = func_00341860(dx * dx + dz * dz);
+    targetDist = t->unkBD4;
+    if (!(r < dist)) {
+        if (target != NULL && t->unkBF8[(u8)t->unkC25][t->unkC26] >= 4000) {
+            if (targetDist > 150.0f) {
+                t->act[0] = 1;
+                t->act[1] = 0x13;
+            } else {
+                t->act[0] = 1;
+                t->act[1] = 6;
+            }
+        } else {
+            t->act[0] = 1;
+            t->act[1] = 0;
+        }
+    } else {
+        t->act[0] = 1;
+        t->act[1] = 0x14;
+    }
+    func_006782F0(t);
+    publish_actor_category_dependent_c36_event_selector_candidate(t, 0);
 }

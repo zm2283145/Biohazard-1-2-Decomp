@@ -35,7 +35,7 @@ void func_00679510(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);   /* > 0: the motion has ended */
 void publish_actor_category_dependent_c36_event_selector_candidate(Thing *t, s32 n);
 void func_00665240(Thing *t);
-s32 func_00665360(Thing *t);
+s32 Zombie_RunScriptOp(Thing *t);
 s32 flGetHierarchySI(const f32 *pos, s8 group);
 void Nav_GetNodePos(u8 *route, u8 node);
 s16 func_00346C50(const f32 *from, const f32 *to);
@@ -148,14 +148,14 @@ u8 turn_actor_yaw_by_signed_error_with_bounded_step_candidate(Thing *t, s16 turn
     return r;
 }
 
-/* Tries func_00665240 until func_00665360 says it worked, counting the tries (unkD7B, kept in
+/* Tries func_00665240 until Zombie_RunScriptOp says it worked, counting the tries (unkD7B, kept in
    its enemy set too); unkC36 0x34. */
 void func_006651B0(Thing *t) {
     s8 done = 0;
 
     while (!done) {
         func_00665240(t);
-        done = func_00665360(t);
+        done = Zombie_RunScriptOp(t);
         t->unkD7B++;
     }
     t->unkD78 = 0;

@@ -50,7 +50,6 @@ extern s16 D_0023B2F0[4];
 
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 s32 resolve_interaction_pose_through_two_id_banks_candidate(s32 id, Thing *t, Vec3 *pos, s32 *yaw, s32 z);
-void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 s32 Thing_PickTarget(Thing *t, s32 range);
 s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
 void func_006C4640(Thing *t);

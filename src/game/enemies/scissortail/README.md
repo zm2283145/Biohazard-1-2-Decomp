@@ -20,6 +20,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_DropInOnTarget` | Waits hidden until this machine owns the room and selects a target, then drops to the floor in motion 0x2C, plays landing motion 0x15, and chooses its next ... |
 | `Scissortail_LeapInAndLand` | Enters at full health in motion 0x14 while advancing forward, snaps to floorY for landing motion 0x15, clears its set's respawn byte, and picks a target ... |
 | `Scissortail_ClingToWall` | In action 5, step 0, probes forward for a climbable wall (flag 0x100001), aligns the scissortail's pose and quaternion to that surface, caches the hit point ... |
+| `Scissortail_CheckRoom12Gate` | Probes forward type-C triggers in scenario 1, room 0x12 and latches probeActive from D_0048AD90 |
+| `Scissortail_PitchToSlope` | Pitches rot[0] to match the floor slope ahead while walking on the ground |
+| `Scissortail_ChooseTargetAction` | Chooses floor or wall attack/approach step from target range and bearing |
 
 ### [reactions.c](reactions.c)
 
@@ -28,6 +31,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_LaunchOffWall` | Launches off its wall normal in motion 0x22, tilts downward into motion 0x23, and falls vertically onto floorY before entering action 4 |
 | `Scissortail_KnockbackAndFall` | Knocked away from t->partner in motion 0x24: steps horizontally at 10 units per frame for 9 frames, then drops straight to floorY and enters action 4 |
 | `Scissortail_StepBackAndFall` | Offsets the scissortail from t->partner along D_006DE710, travels 150 units away over its fall duration in motion 0x24, and enters action 4 on landing |
+| `Scissortail_StepSurfaceTurn` | Plays surface-turn or flip motions and restores the queued step and alignment quaternion |
 
 ### [scissortail.c](scissortail.c)
 

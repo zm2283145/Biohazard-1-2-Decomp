@@ -5,6 +5,7 @@
 #include "ver.h"
 #include "thing.h"
 #include "object.h"
+#include "model.h"
 #include "vu0.h"
 
 typedef struct HitThing HitThing;
@@ -33,7 +34,19 @@ typedef struct {
     f32 surfaceOfs;     /* 0xD2C: floor surface height offset */
 } LickerReactView;
 
+typedef struct {
+    u8 pad0[VER(0xD34, 0xD4C)];
+    s16 trackTimer;     /* 0xD34: head-track interpolation frame counter */
+    s16 stepX;          /* 0xD36: per-frame X rotation step */
+    s16 stepZ;          /* 0xD38: per-frame Z rotation step */
+    s16 curX;           /* 0xD3A: current interpolated X angle */
+    s16 curZ;           /* 0xD3C: current interpolated Z angle */
+} LickerTrackView;
+
+extern f32 D_00239CE4;
+extern f32 D_00239E18;
 extern u8 D_0023BF7C;
+extern Vec3 D_006DBD50;
 extern f32 D_00239E80;
 extern f32 D_00239E14;
 
@@ -67,7 +80,13 @@ void set_ballistic_timer(Thing *t, f32 height, f32 speed);
 void tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate(Thing *t);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
+f32 Coll_GetFloorHeight(f32 *pos, u8 *kind, s32 want);
+void flCalcTransSISub(FlBone *bone, f32 *parent, f32 sx, f32 sy, f32 sz);
+void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+
 void Licker_TurnToSurface(Thing *t);
+void Licker_StepHeadTrack(Thing *t, s16 *angles);
+void Licker_PitchToSlope(Thing *t);
 void Licker_RecoilAndFall(Thing *t);
 
 #endif

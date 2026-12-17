@@ -1298,7 +1298,7 @@ game	005B2F90	18	dispatch_variant_e_reaction_state_and_embedded_motion10_candida
 game	005B2FE0	41	func_005B2FE0	C	5B4600 55C030 55C4E0 5B4140
 game	005B3090	80	tick_motion_chain	C	5B4600 55C030 55C4E0 5B4140
 game	005B31D0	100	Crow_RecoilAndFlyOff	C	5B4600 55C030 55C4E0 5B4140
-game	005B3360	160	func_005B3360	left	5B4600 55C4E0 55C030 5B47E0 5B4140
+game	005B3360	160	Crow_DiveAndLand	C	5B4600 55C4E0 55C030 5B47E0 5B4140
 game	005B35E0	72	tick_variant_e_stand_sequence	C	5B4600 55C030 5B4140
 game	005B3700	159	func_005B3700	left	5B4600 55C4E0 55C030 5B47E0 54D4F0 5B4140
 game	005B3980	15	func_005B3980	C	
@@ -1313,7 +1313,7 @@ game	005B4030	67	choose_variant_e_action	C	603640 5B41C0
 game	005B4140	19	set_variant_e_action_and_initialize_transition_candidate	C	5B41C0
 game	005B4190	10	variant_e_transition_field_reads_without_state_mutation	C	
 game	005B41C0	56	initialize_variant_e_transition_counters_candidate	C	603480 5B4190
-game	005B42A0	162	func_005B42A0	left	605D80 603990 6352F0 60F0C0 5AD5B0 635610 5B45C0 5B4530 5777B0 577CA0
+game	005B42A0	162	Crow_TakeHit	C	605D80 603990 6352F0 60F0C0 5AD5B0 635610 5B45C0 5B4530 5777B0 577CA0
 game	005B4530	36	func_005B4530	C	
 game	005B45C0	13	func_005B45C0	C	
 game	005B4600	56	func_005B4600	left	578150
@@ -2001,7 +2001,7 @@ game	005F15A0	506	probe_actor_61c3e0_surface_basis_boundaries_and_three_segment_
 game	005F1D90	176	steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate	left	5494C0 5F3570 6034E0
 game	005F2050	157	probe_four_cardinal_surfaces_and_return_selected_yaw_difference_candidate	left	5494C0
 game	005F22D0	67	snap_actor_to_surface	C	5494C0
-game	005F23E0	153	adjust_actor_61c3e0_pitch_from_forward_surface_height_candidate	left	5E5B40
+game	005F23E0	153	Licker_PitchToSlope	C	5E5B40
 game	005F2650	64	start_room23_mask_action	C	5F06E0
 game	005F2750	45	set_ballistic_timer	C	
 game	005F2810	53	request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810	C	578150 55C030
@@ -2012,7 +2012,7 @@ game	005F2DC0	91	restore_motion_after_surface_transition	C	5F2810 55C4E0
 game	005F2F30	76	tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate	C	5F2810 55C030
 game	005F3060	9	clear_actor_61c3e0_compact_tracking_history_fields	C	
 game	005F3090	174	tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate	left	5F3350
-game	005F3350	136	func_005F3350	left	
+game	005F3350	136	Licker_StepHeadTrack	C	
 game	005F3570	94	heading_to_target_aligned_turned	C	577D80
 game	005F36F0	56	get_oriented_heading	C	
 game	005F37D0	27	refresh_actor_61c3e0_surface_basis_and_commit_pose_candidate	C	577E00 5F10B0
@@ -2462,7 +2462,7 @@ game	00625370	62	retreat_with_motion8_opposite_target	C	62BAA0 55C4E0 6289C0 603
 game	00625470	62	retreat_with_motion9_opposite_target	C	62BAA0 55C4E0 6289C0 6034E0 62A8A0 55C030
 game	00625570	74	tick_motion_2f	C	62BAA0 6050D0 55C030 6290E0
 game	006256A0	57	tick_motion_2e	C	62BAA0 55C030 628880
-game	00625790	174	run_alignment_transition_motion_then_restore_secondary_and_toggle_alignment_mode_when_selected	left	62BAA0 55C030 62BD10 577E00 62B880
+game	00625790	174	Scissortail_StepSurfaceTurn	C	62BAA0 55C030 62BD10 577E00 62B880
 game	00625A50	93	initialize_surface_alignment_from_cardinal_probe_then_run_timed_motion8_and_reselect_target	C	62ABA0 577E00 62BAA0 55C4E0 604000 6289C0 628880 55C030
 game	00625BD0	114	Scissortail_GoToProbePoint	C	62BAA0 55C4E0 62C0E0 6034E0 6289C0 55C030
 game	00625DA0	104	interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple	C	62BAA0 55C4E0 55C030
@@ -2496,7 +2496,7 @@ game	00628560	131	Scissortail_LeapInAndLand	C	62BAA0 6050D0 55C030 6289C0 576690
 game	00628770	68	tick_motion_08_short	C	62BAA0 55C4E0 6050D0 604000 6289C0 628880 576690 55C030
 game	00628880	79	select_actor_base_state_with_scene_override_random_idle_and_previous_state_restore_phase	C	62C010 629340
 game	006289C0	99	select_actor_target_response_then_adjust_approach_turn_and_restore_phase	C	628880 628DC0 629340
-game	00628B50	156	choose_actor_approach_or_attack_state_from_target_distance_bearing_and_alignment_mode	left	62C0E0
+game	00628B50	156	Scissortail_ChooseTargetAction	C	62C0E0
 game	00628DC0	95	choose_state_from_response	C	575E40 628B50
 game	00628F40	22	choose_postreaction_state_from_health_and_secondary_or_stochastic_recovery_policy	C	6290E0 628FA0
 game	00628FA0	79	flinch_when_wounded	C	6290E0 6289C0
@@ -2510,7 +2510,7 @@ game	00629C30	208	func_00629C30	left	5494C0 62B380 629B30
 game	00629F70	588	func_00629F70	left	629B30 62B380 5494C0 6050D0 62B880 6290E0 577E00 62B4F0 577D80
 game	0062A8A0	192	func_0062A8A0	left	5494C0 62C0E0 6034E0
 game	0062ABA0	157	func_0062ABA0	left	5494C0
-game	0062AE20	155	func_0062AE20	left	5E5B40
+game	0062AE20	155	Scissortail_PitchToSlope	C	5E5B40
 game	0062B090	57	hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate	C	6290E0
 game	0062B180	127	Scissortail_ClingToWall	C	5494C0 577E00 629B30
 game	0062B380	91	probe_sideways_and_turn	C	5494C0 6290E0
@@ -2522,7 +2522,7 @@ game	0062BAA0	97	select_category_motion_with_previous_state_blend_and_special_in
 game	0062BC30	56	select_terminal_motion	C	578150 55C4E0
 game	0062BD10	42	map_signed_response_kind_to_motion8_9_or_zero_and_activate	C	62BAA0 55C4E0
 game	0062BDC0	31	run_phase_a_motion6_then_clear_phase_after_positive_completion	C	62BAA0 55C030
-game	0062BE40	113	refresh_scene1_room12_forward_proxy_selection_and_latched_scenario_bit_admission	left	551B00
+game	0062BE40	113	Scissortail_CheckRoom12Gate	C	551B00
 game	0062C010	49	enter_probe_state_by_distance	C	6290E0
 game	0062C0E0	60	heading_to_target_aligned	C	577D80
 game	0062C1D0	27	refresh_actor_up_alignment_quaternion_then_consume_local_world_motion_and_commit_matrix	C	577E00 629B30
@@ -3155,7 +3155,7 @@ game	00664DF0	64	func_00664DF0	C	665240 6651B0
 game	00664EF0	175	func_00664EF0	left	6651B0
 game	006651B0	35	func_006651B0	C	665240 665360
 game	00665240	70	func_00665240	C	
-game	00665360	140	func_00665360	left	551550 6651B0
+game	00665360	140	Zombie_RunScriptOp	C	551550 6651B0
 game	00665590	62	latch_first_matching_region_event_then_dispatch_secondary_state	C	551B00
 game	00665690	17	dispatch_secondary_state	C	
 game	006656E0	17	dispatch_secondary_state_then_mark_actor	C	
@@ -3242,7 +3242,7 @@ game	00668530	18	finish_probe_interaction_motion	C	55C030 677260
 game	00668580	8	dispatch_home_limited_chase	C	
 game	006685A0	77	func_006685A0	C	55C030 679ED0 678E60 55C4E0 60E2D0
 game	006686E0	77	tick_direct_target_chase_entry	C	55C030 679ED0 677260 678E60 55C4E0
-game	00668820	127	tick_chase_loop_and_enforce_variant_home_radius	left	55C030 60E2D0 679ED0 677260 678180
+game	00668820	127	Zombie_ChaseInHomeCircle	C	55C030 60E2D0 679ED0 677260 678180
 game	00668A20	7	dispatch_return_to_variant_home	C	
 game	00668A40	46	func_00668A40	C	678E60 55C4E0
 game	00668B00	46	tick_direct_home_destination	C	55C030 679ED0 679F30 67A010 676B70
@@ -3446,7 +3446,7 @@ game	006741A0	48	func_006741A0	C	55C030 5519C0 678180 677260 679D70
 game	00674260	68	func_00674260	C	55C030 551C20 678E60 55C4E0 683590 540260
 game	00674370	37	expire_interaction_flag_delay	C	55C030 678E60 55C4E0 683590
 game	00674410	31	finish_motion_57_into_58	C	55C030 678E60 55C4E0 674810
-game	00674490	144	hold_motion_58_probe_status_and_step_toward_offset_goal	left	55C030 551C20 678E60 6037B0 5ABBE0 677260
+game	00674490	144	Zombie_HoldDoorAndStepToSpot	C	55C030 551C20 678E60 6037B0 5ABBE0 677260
 game	006746D0	24	finish_motion_59_into_next_phase	C	55C030 678E60
 game	00674730	53	tick_motion_zero_and_reenter_bound_wait	C	55C030 551C20 678E60 55C4E0
 game	00674810	35	rotate_local_forty_unit_x_offset	C	
@@ -3454,7 +3454,7 @@ game	006748A0	10	dispatch_directional_interaction_bank	C
 game	006748D0	18	func_006748D0	C	678E60 55C4E0
 game	00674920	30	turn_to_interaction_yaw	C	679E60 55C030
 game	006749A0	94	probe_forward_class_one	C	6037B0 5ABBE0 678E60 55C4E0 677260
-game	00674B20	132	tick_directional_wait_and_expire_through_offset_endpoint_descriptor	left	55C030 5519C0 678180 677260 679D70 678E60 55C4E0
+game	00674B20	132	Zombie_WaitSlopeAndCrossDoor	C	55C030 5519C0 678180 677260 679D70 678E60 55C4E0
 game	00674D30	14	dispatch_timed_motion_zero_hiding_bank	C	
 game	00674D70	23	func_00674D70	C	678E60 55C4E0
 game	00674DD0	21	advance_motion_and_hide_only	C	55C030
@@ -3493,13 +3493,13 @@ game	00677070	69	choose_start_state_after_probe	C	5E6200 678180 6782F0 67A370
 game	00677190	48	route_actor_authority_to_alternate_control_bank_or_local_default_candidate	C	60EF30 6782F0
 game	00677250	3	enter_actor_primary_one_substate_four	C	678180
 game	00677260	48	route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260	C	60EF30 6782F0
-game	00677320	139	choose_actor_category_zero_control_from_relation_surface_probe_and_distance_candidate	left	678180 5E6200 679F30 67A010 6780C0 6782F0 67A370
+game	00677320	139	Zombie_ChooseBaseAction	C	678180 5E6200 679F30 67A010 6780C0 6782F0 67A370
 game	00677550	202	choose_actor_category_one_control_from_d60_mode_and_target_regions_candidate	left	679F30 67A010 678010 6782F0 67A370
 game	00677880	112	func_00677880	C	679F30 67A010 6782F0 67A370
 game	00677A40	80	choose_category_four_state	C	679F30 603640 678180 6782F0 67A370
 game	00677B80	69	choose_category_five_state	C	679F30 67A010 6782F0 67A370
 game	00677CA0	39	choose_actor_category_six_control	C	6782F0 67A370
-game	00677D40	107	choose_actor_home_radius_or_related_target_action_after_reset_candidate	left	679F30 603640 678180 6782F0 67A370
+game	00677D40	107	Zombie_ChooseHomeAction	C	679F30 603640 678180 6782F0 67A370
 game	00677EF0	70	choose_state_by_target_distance	C	678180 679F30 67A010 6782F0 67A370
 game	00678010	44	test_target_inside_zone_rect	C	
 game	006780C0	16	select_actor_substate	C	
@@ -4375,7 +4375,7 @@ game	006C2410	230	func_006C2410	left	6C4300 55C030 55C4B0 5AFD60 6C4410
 game	006C27B0	217	func_006C27B0	left	6C4300 55C030 55C4B0 5AFD60 6C4410
 game	006C2B20	7	func_006C2B20	C	
 game	006C2B40	263	func_006C2B40	C	60E5B0 6C4410 551550 602CF0 6055F0 6C4300 55C4B0 55C030 6035C0 6C4730 6C0950 605690
-game	006C2F60	147	func_006C2F60	left	551C20 6C4300 683590 55C030 5405F0 5519C0 6C4410 6C31B0 6C3270
+game	006C2F60	147	Thanatos_OpenAndCrossDoor	C	551C20 6C4300 683590 55C030 5405F0 5519C0 6C4410 6C31B0 6C3270
 game	006C31B0	48	func_006C31B0	C	6A1ED0 6A1FE0 5CD370 576820
 game	006C3270	129	func_006C3270	left	
 game	006C3480	15	func_006C3480	C	
@@ -4387,7 +4387,7 @@ game	006C3BD0	20	func_006C3BD0	C
 game	006C3C20	86	func_006C3C20	C	60DE90 6C4300 55C030 6C4410
 game	006C3D80	86	tick_actor_6f18a0_alternate_directional	C	60DE90 6C4300 55C030 6C4410
 game	006C3EE0	69	tick_actor_6f18a0_primary_three_fixed	C	6C4300 55C030 6C4410
-game	006C4000	141	tick_actor_6f18a0_primary_three_staged_response_and_hold_candidate	left	60DE90 6C4300 55C4B0 55C030 603260 6C4410
+game	006C4000	141	Thanatos_StaggerAndHold	C	60DE90 6C4300 55C4B0 55C030 603260 6C4410
 game	006C4240	31	adjust_actor_6f18a0_yaw_during_motion_65_frame_window_candidate	C	
 game	006C42C0	15	forward_actor_6f18a0_one	C	576690
 game	006C4300	65	func_006C4300	C	6C4240 6030A0 55C4E0

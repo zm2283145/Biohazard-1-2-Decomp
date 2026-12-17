@@ -210,3 +210,129 @@ void Crow_WaitReleaseTakeOff(Thing *t) {
         break;
     }
 }
+
+/* Dives from motion 0x19, lands on groundY in motions 0x14 and 0x16, and resumes step 8. */
+// src: BEHAVIOUR (action 1 dive and land)
+void Crow_DiveAndLand(Thing *t) {
+    CrowWork *cw = (CrowWork *)t;
+    f32 groundY;
+
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        func_005B4600(t, 0x19, 0.0f);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        if (!(t->motionTracks[0].frame < 16.0f)) {
+            t->act[2]++;
+            SetVector((Vec3 *)&cw->speedX, 0.0f, -8.0f, 0.0f);
+            SetVector((Vec3 *)t->accel, 0.0f, D_00239E48, 0.0f);
+            t->timer1 = 30 / D_0023BF7C;
+        }
+        break;
+    case 2:
+        func_003404F0(t->pos, t->pos, &cw->speedX);
+        func_003404F0(&cw->speedX, &cw->speedX, t->accel);
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        if (!(cw->groundY + 17.0f < t->pos[1])) {
+            t->act[2]++;
+            func_005B4600(t, 0x14, 0.0f);
+        } else if (--t->timer1 <= 0) {
+            set_variant_e_action_and_initialize_transition_candidate(t, 1, 0xB);
+        }
+        break;
+    case 3:
+        func_003404F0(t->pos, t->pos, &cw->speedX);
+        func_003404F0(&cw->speedX, &cw->speedX, t->accel);
+        groundY = cw->groundY;
+        if (groundY > t->pos[1]) {
+            t->pos[1] = groundY;
+        }
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->act[2]++;
+            t->noFloor = 0;
+            t->pos[1] = groundY;
+            func_005B4600(t, 0x16, 0.0f);
+        }
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            func_005B4600(t, 7, 20.0f);
+            activate_actor_animation_track_banks((DrawObjFull *)t);
+            set_variant_e_action_and_initialize_transition_candidate(t, 1, 8);
+        }
+        break;
+    }
+}
+
+/* Applies incoming hit damage, spawns feathers, and routes the crow to hurt, knockdown, or death. */
+// src: BEHAVIOUR (damage intake and reaction routing)
+s32 Crow_TakeHit(Thing *t) {
+    CrowWork *cw = (CrowWork *)t;
+    Thing *src;
+    s32 resp;
+    u8 killed;
+
+    src = Thing_GetHeldObject(t);
+    t->partner = src;
+    if (t->grabAnswer == 1) {
+        t->grabAnswer = 0;
+        if (src != NULL && (src->type == 0 || src->type == 1)) {
+            src->grabAnswer = 6;
+        }
+    }
+    *(s32 *)&cw->glideYaw = flip_cached_target_bearing_half_turn_and_return_signed16_candidate(t, src);
+    D_006F74F0[t->hitKind](t, 5);
+    if (t->damage > 0) {
+        clear_class_zero_actor_d2c_word_candidate((DrawObjFull *)src);
+    }
+    resp = (u8)apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(t, src, 100);
+    if (resp == 2) {
+        resp = 0;
+    }
+    killed = resp;
+    if (killed == 1) {
+        request_spatial_actor_sound_bank12((DrawObjFull *)t, 7, 0);
+    }
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    t->shadowDef = D_0023AC68[0];
+    t->rot[2] = 0;
+    t->rot[0] = 0;
+    spawn_actor_effect_c6_with_random_mode_count_candidate(t, 0);
+    if (t->act[0] == 2) {
+        if (t->found != NULL) {
+            ((Thing *)t->found)->grabAnswer = 6;
+        }
+        Net_ReportHit((DrawObjFull *)t);
+        t->contactFlags |= 1;
+        if (resp != 0) {
+            func_005B45C0(t);
+        } else {
+            func_005B4530(t, t->hitStrength);
+        }
+    } else if (t->act[0] == 3) {
+        if (resp != 0) {
+            if (t->act[1] == 6 || t->act[1] == 7) {
+                initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(D_0023A928, (Knock *)t->unkCD8);
+            } else {
+                func_005B45C0(t);
+            }
+        } else {
+            initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(D_0023A928, (Knock *)t->unkCD8);
+        }
+    } else if (t->act[0] == 4) {
+        initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(D_0023A928, (Knock *)t->unkCD8);
+    } else if (resp != 0) {
+        func_005B45C0(t);
+    } else {
+        func_005B4530(t, t->hitStrength);
+    }
+    if (killed == 1) {
+        refresh_actor_control_and_store_explicit_substate_candidate(t, D_0071A030[t->set].staysDead == 1);
+        D_0071A030[t->set].dead = 1;
+    }
+    return 1;
+}

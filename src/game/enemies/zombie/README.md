@@ -25,6 +25,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Zombie_HoldSetOffset` | Holds the zombie at its enemy set's rotated D_006E5548 offset with periodic groans, and enters action 2, step 8 when grabAnswer 1 claims a candidate target |
 | `Zombie_StandUp` | Plays recovery motion 0x25 (unkBA3 == 2) or 0x26, adjusts slope posture past frame 100, and routes to the matching step of action 4 by health and enemy-set ... |
 | `Zombie_SwitchIdleByIncline` | Counts down t->timer1 before entering action 1, step 1, switching between flat (8), uphill (0xC), and downhill (0xE) idle motions as t->unkD45 changes |
+| `Zombie_RunScriptOp` | Executes one decoded op (0..7) from the zombie's scripted command stream |
+| `Zombie_ChaseInHomeCircle` | Chases the target while enforcing the variant's D_006E5380 home-circle radius |
+| `Zombie_HoldDoorAndStepToSpot` | Holds motion 0x58 until the door opens or triggers, stepping toward spotPos |
+| `Zombie_WaitSlopeAndCrossDoor` | Plays slope-matched wait motions until timer1 expires and crosses the linked door |
+| `Zombie_ChooseBaseAction` | Selects category-0 idle, wall-probe, or pursuit step from target distance and probes |
 
 ### [effect_f2.c](effect_f2.c)
 
@@ -345,7 +350,7 @@ Drafts that do not match the game yet: `f2_func_005E6050`, `func_005E6320`, `fun
 | `route_actor_authority_to_alternate_control_bank_or_local_default_candidate` | Unless test_actor_room_owner_authority_when_session_submode_requires_it_candidate hands t to its kind's handler (D_006E5770), action 1 step 0 (0x18 for kind 6, ... |
 | `route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260` | A thing that isn't ours to run waits (action 2 step 7 for kind 6, 1 step 0x19 for kind 9, else 1 step 0); ours runs its kind's handler from D_006E57A0 |
 | `turn_actor_yaw_by_signed_error_with_bounded_step_candidate` | Turns t by turn when it is within step either way (1), else by step towards it (0) |
-| `func_006651B0` | Tries func_00665240 until func_00665360 says it worked, counting the tries (unkD7B, kept in its enemy set too); unkC36 0x34 |
+| `func_006651B0` | Tries func_00665240 until Zombie_RunScriptOp says it worked, counting the tries (unkD7B, kept in its enemy set too); unkC36 0x34 |
 | `func_00678E60` | Starts motion (mode 1: configure_one_animation_track_from_category_motion_descriptor_candidate's way); the same motion just runs on |
 | `clear_actor_c2b_and_publish_position_dependent_action_record_candidate` |  |
 | `test_actor_nonpositive_health_and_roster_status_one_candidate` | Whether t is down (unk544) and its set's entry is 1 |
@@ -664,6 +669,7 @@ Drafts that do not match the game yet: `IdF32`, `choose_home_circle_state`.
 | `choose_category_five_state` | Category 5: picks an action 1 sub-action from the target's metric and distance, unless the tests for acting on the target take over |
 | `choose_state_by_target_distance` | Picks an action 1 sub-action: 0x19 when the target's metric is below 0xFA0, otherwise 0x1B or 0x1C by whether the target is more than 150 units away, unless ... |
 | `write_actor_roster_status_selected_scenario_flag_candidate` | Looks up the roster record's scenario flag id (table D_006E57E0 by its sub-index and the D_006E57D0 slot) and sets it through EvFlag_PutAsOurs with on |
+| `Zombie_ChooseHomeAction` | Chooses lunge, return-to-home, or distance-based pursuit after a reset |
 
 ### [zombie_14_f2.c](zombie_14_f2.c)
 

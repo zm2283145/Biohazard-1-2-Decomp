@@ -2052,7 +2052,7 @@ game	005FEFF0	86	restore_motion_after_surface_transition	left	5FEA40 55EFB0
 game	005FF150	76	tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate	C	5FEA40 55EB00
 game	005FF280	9	clear_actor_61c3e0_compact_tracking_history_fields	C	
 game	005FF2B0	174	tick_actor_61c3e0_two_axis_random_tracking_and_return_cycle_candidate	left	5FF570
-game	005FF570	136	func_005F3350	left	
+game	005FF570	136	Licker_StepHeadTrack	C	
 game	005FF790	27	func_005FF790	C	
 game	005FF800	94	func_005FF800	C	57C7A0
 game	005FF980	56	get_oriented_heading	C	
@@ -2487,7 +2487,7 @@ game	0062AC70	109	func_0062AC70	C	630A40 55EFB0 6154C0 62DBE0 6115B0 62FA30 55EB
 game	0062AE30	71	tick_motion_turn_10	C	630A40 55EFB0 62E320 6115B0 55EB00 630CF0
 game	0062AF50	131	func_0062AF50	left	57B350 630A40 613780 5B3980 55EB00 62E320
 game	0062B160	114	func_0062B160	left	57B350 5B3980 630A40 55EB00 62DAE0
-game	0062B330	174	run_alignment_transition_motion_then_restore_secondary_and_toggle_alignment_mode_when_selected	left	630A40 55EB00 630C60 57C820 630870
+game	0062B330	174	Scissortail_StepSurfaceTurn	C	630A40 55EB00 630C60 57C820 630870
 game	0062B5F0	104	func_0062B5F0	C	630A40 55EFB0 55EB00
 game	0062B790	17	dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback	C	
 game	0062B7E0	46	play_target_motion_then_respond	C	630A40 5ABDA0 55EB00 62DBE0
@@ -4469,7 +4469,7 @@ game	006D4010	20	func_006C3BD0	C
 game	006D4060	86	func_006C3C20	C	615060 6D4870 55EB00 6D4980
 game	006D41C0	86	tick_actor_6f18a0_alternate_directional	C	615060 6D4870 55EB00 6D4980
 game	006D4320	69	tick_actor_6f18a0_primary_three_fixed	C	6D4870 55EB00 6D4980
-game	006D4440	141	tick_actor_6f18a0_primary_three_staged_response_and_hold_candidate	left	615060 6D4870 55EF80 55EB00 611330 6D4980
+game	006D4440	141	Thanatos_StaggerAndHold	C	615060 6D4870 55EF80 55EB00 611330 6D4980
 game	006D4680	10	func_006D4680	C	
 game	006D46B0	78	func_006D46B0	left	615060 63AA50 6D4870 55EF80 55EB00
 game	006D47F0	31	func_006D47F0	C	

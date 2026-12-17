@@ -6,7 +6,13 @@
 #include "thing.h"
 #include "enemy.h"
 #include "object.h"
+#include "model.h"
 #include "vu0.h"
+
+typedef struct {
+    u8 pad0[0xBA0];
+    u32 targetFlags;
+} ScissortailTargetView;
 
 typedef struct {
     u8 pad0[VER(3328, 3352)];
@@ -22,7 +28,14 @@ typedef struct {
 typedef struct HeadingView HeadingView;
 typedef struct HitThing HitThing;
 
+extern f32 D_00239CE4;
 extern f32 D_00239D30;
+extern u16 D_003065AA[];
+extern u16 D_003065AC[];
+extern u32 D_0048AD90[];
+extern Vec3 D_006DE720;
+extern Vec3 D_006DE790;
+extern Vec3 D_006DE7D0;
 extern f32 D_00239D7C;
 extern f32 D_00239E14;
 extern f32 D_00239E18;
@@ -63,7 +76,17 @@ u16 Thing_GetPlayerBackAngle(Thing *t, s8 idx);
 s32 Thing_PickTarget(Thing *t, s32 range);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
+f32 Coll_GetFloorHeight(f32 *pos, u8 *kind, s32 want);
+void map_signed_response_kind_to_motion8_9_or_zero_and_activate(Thing *t, s8 kind);
+void *memset(void *p, s32 c, u32 n);
+u8 *return_first_matching_type_c_proxy_payload_only_when_admission_callback_returns_one(s32 idx, f32 *pos);
+void snap_actor_to_support(DrawObjFull *o);
+
 void Scissortail_LaunchOffWall(Thing *t);
+void Scissortail_StepSurfaceTurn(Thing *t);
+void Scissortail_CheckRoom12Gate(Thing *t);
+void Scissortail_PitchToSlope(Thing *t);
+void Scissortail_ChooseTargetAction(Thing *t);
 void Scissortail_KnockbackAndFall(Thing *t);
 void Scissortail_StepBackAndFall(Thing *t);
 void Scissortail_WalkRoute(Thing *t);
