@@ -30,7 +30,8 @@ void To_QuitMain_Init(s32);
 #define KEY (D_0023C050[BY_GAME(0x65C, 0x660)])
 
 #ifdef NON_MATCHING /* 228 of 230 instructions: the direction flags' register use differs */
-/* Takes the confirm, cancel and direction input of the quit menu; a held direction repeats every 8th frame. */
+/* Takes the confirm, cancel and direction input of the quit menu; a held direction repeats every 8th frame.
+   Both games. */
 void func_00566820(void) {
     NetQuitSteps steps = D_005E1A30;
     s8 choice;
@@ -39,9 +40,9 @@ void func_00566820(void) {
 
     if ((PRESSED & 0x8000) || KEY == 0x29) {
         func_0058D450();
-        D_0023C08C->unk68E83 = 0;
+        D_0023C08C->dlgMenuState = 0;
         D_0023C094[1] = 0;
-        D_0023C08C->unk68E86 = 1;
+        D_0023C08C->dlgPointerState = 1;
     }
     if ((PRESSED & 0x20) || KEY == 0x28) {
         play_confirm_sound();

@@ -7,7 +7,8 @@
 int LobbyPkt_Level1SetGroupInfo(u16 room, int rule); /* the definition takes int */
 
 /* Asks whether one of a room's rules may be changed; onReply gets the answer. Returns the request's slot, -1 if none
-   is free. */
+   is free.
+   Both games. */
 // src: MH2 0x007067F0
 int LobbyReq_Level1SetGroupInfo(u16 room, int rule, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);

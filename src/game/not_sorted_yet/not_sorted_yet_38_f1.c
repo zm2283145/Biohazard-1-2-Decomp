@@ -55,11 +55,11 @@ struct SlotTask {
 
 extern MoveKey *D_0023B320[1];
 extern u8 D_00470090[];
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);
 void unbind_model_slot_and_clear_external_pose_pointer(s32 slot);
 void request_bank2_sound_remapped(f32 *pos, s32 a);
-void func_005436F0(SlotTask *t);
+s32 Task_Free(void *p);
 
 #define SLOT_MATRIX(slot) ((f32 *)(mats + ((slot) << 6) + 0xB20))
 typedef struct {
@@ -70,10 +70,10 @@ typedef struct {
     u8 unk34;
     u8 unk35[0x198 - 0x35];
 } Unk3AEF50;
-extern Unk3AEF50 D_003AEF50[];
-extern DrawObjFull D_00476DD0[];
-extern u8 D_0048BF7D[];
-void publish_actor_pending_interaction_code_candidate(DrawObjFull *o, u8 code);
+extern Unk3AEF50 gRoomCameras[];
+extern DrawObjFull gPlayers[];
+extern u8 gGamePlayerNo[];
+void Actor_QueueReaction(DrawObjFull *o, u8 code);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void Job_Clear(void *j);
 typedef struct {
@@ -86,11 +86,13 @@ typedef struct {
 extern PosPair D_007083E0;
 extern PosPair D_00708400;
 void create_pose_shot(s32 a, f32 *m, Vec3 *pos, s32 b);
-void *create_child_render_work_with_default_callback_tail_adapter_candidate(void *m, Vec3 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
+void *Effect_SpawnStandard(void *m, Vec3 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
 void construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate(Vec3 *pos);
 
-/* Moves a bound model slot along a keyframed horizontal path, tells the task that spawned it when each part is done, and releases the slot at the end. */
-void tick_bound_model_slot_horizontal_keyframe_task_and_parent_completion_candidate(SlotTask *t) {
+/* Slides a model slot along a keyframed horizontal path in two moves with a delay between them, tells the job that
+   started it when each move is done, and releases the slot at the end.
+   File 1 only. */
+void Task_SlideModelSlotKeyframes(SlotTask *t) {
     MoveKey *key;
     f32 x;
     Vec3 local;
@@ -118,7 +120,7 @@ void tick_bound_model_slot_horizontal_keyframe_task_and_parent_completion_candid
         localZ = &local.z;
         localY = &local.y;
         stepZ = &step.z;
-        for (; i < D_0030659C[0] + 1; i++) {
+        for (; i < gOptionsHalfRate[0] + 1; i++) {
             key = &D_0023B320[t->moveIndex][t->key];
             x = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
             x += key[0].offset;
@@ -170,32 +172,34 @@ void tick_bound_model_slot_horizontal_keyframe_task_and_parent_completion_candid
         }
     }
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
 
-/* Clears the task's claim on the selected session slot, publishes code 0 for the local player's actor, drops the
-   task's player flag and frees the job. */
-void close_selected_task_resource_and_clear_actor_session_state_candidate_006C9AE0(u8 *j) {
+/* Lets go of the room camera this job held (if it is still the current one), puts the local player's character back
+   to reaction 0, drops the job's player flag and ends the job.
+   File 1 only. */
+void Job_ReleaseCameraAndPlayerFlag(u8 *j) {
     s32 slot = FIELD(j, s32, 0x6C);
 
     if (slot != 0xFF) {
-        u8 cur = D_003AEF50[0].cur;
+        u8 cur = gRoomCameras[0].cur;
 
         if (cur == slot) {
-            D_003AEF50[0].unk6 = 0;
-            D_003AEF50[cur].unk34 = 0;
+            gRoomCameras[0].unk6 = 0;
+            gRoomCameras[cur].unk34 = 0;
         }
     }
-    publish_actor_pending_interaction_code_candidate(&D_00476DD0[D_0048BF7D[0]], 0);
+    Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 0);
     PlayerFlag_Put(FIELD(j, s32, 0x60), 0, FIELD(j, u8, 0x100));
     Job_Clear(j);
 }
 
-/* Spawns the category-fourteen pose work and child render work at the job's selected one of two preset positions,
-   plays sound 0xC6, adds the blue light and frees the job. */
-void emit_actor_category_fourteen_two_position_actor_and_effect_bundle_candidate(IdxView *j) {
+/* Spawns a pose shot, effect 142 and a blue light at one of two preset positions (picked by the job), plays sound
+   198 and ends the job.
+   File 1 only. */
+void Job_SpawnShotEffectAndLight(IdxView *j) {
     f32 m[16];
     PosPair b;
     PosPair a;
@@ -204,7 +208,7 @@ void emit_actor_category_fourteen_two_position_actor_and_effect_bundle_candidate
     a = D_00708400;
     flmatInit(m);
     create_pose_shot(0, m, &b.v[j->idx], 2);
-    create_child_render_work_with_default_callback_tail_adapter_candidate(0, &a.v[j->idx], 0, 0x8E, -1, 0x1A193);
+    Effect_SpawnStandard(0, &a.v[j->idx], 0, 0x8E, -1, 0x1A193);
     request_bank2_sound_remapped(0, 0xC6);
     construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate(&a.v[j->idx]);
     Job_Clear(j);

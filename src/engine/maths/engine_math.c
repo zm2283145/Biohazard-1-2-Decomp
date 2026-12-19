@@ -32,10 +32,12 @@ extern f32 gSinCosPi;              /* pi */
 extern f32 gSinCosFold[4];         /* 1/pi, pi, 0, 0: for folding the angle */
 extern f32 gSinCosSeries[4];       /* the sine polynomial's coefficients */
 
-/* out[0] = sin(x), out[1] = cos(x), out[2] = out[3] = 0, from a polynomial on VU0; the angle is first folded into
+/* flPS2SinCosFast: Capcom's PS2 hardware code, sin cos fast.
+   out[0] = sin(x), out[1] = cos(x), out[2] = out[3] = 0, from a polynomial on VU0; the angle is first folded into
    -pi..pi. Static and placed before its callers, so the compiler knows which registers a call to it keeps.
    match: hand-written VU0 (integer and vector instructions, branches in delay slots); the C under NON_MATCHING says
-   the same for reading and ports. */
+   the same for reading and ports.
+   Both games. */
 #ifdef NON_MATCHING   /* the same in C, for reading and ports; the original is hand-written VU0 */
 static void flPS2SinCosFast(f32 *out, f32 x) {
     f32 x2, x4, p;
@@ -224,7 +226,9 @@ L_store:
 #endif
 #endif
 
-/* Gives the sine and cosine of an angle through the fast VU0 routine. */
+/* flSinCos: Capcom's low-level library, sin cos.
+   Gives the sine and cosine of an angle through the fast VU0 routine.
+   Both games. */
 // src: MH1-SYM 0x00173620
 void flSinCos(f32 *s, f32 *c, f32 x) {
     f32 sinCos[4];
@@ -235,8 +239,10 @@ void flSinCos(f32 *s, f32 *c, f32 x) {
 }
 
 /* clang-format off */
-/* m = the identity matrix.
-   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do. */
+/* flmatInit: matrix maths, set up.
+   m = the identity matrix.
+   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do.
+   Both games. */
 // src: MH2 0x002ECDD0
 // src: MH1 0x00171CE0
 asm void flmatInit(void *lpmat) {
@@ -253,8 +259,10 @@ asm void flmatInit(void *lpmat) {
     sqc2 vf7, 0x30(a0)
 }
 
-/* The 3x3 part of m becomes the identity; the translation stays.
-   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do. */
+/* flmatInit33: matrix maths, set up 33.
+   The 3x3 part of m becomes the identity; the translation stays.
+   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do.
+   Both games. */
 // src: MH2 0x002ECE00
 // src: MH1 0x00171D10
 asm void flmatInit33(void *lpmat) {
@@ -275,8 +283,10 @@ asm void flmatInit33(void *lpmat) {
     sqc2 vf10, 0x20(a0)
 }
 
-/* m = a matrix that scales by x, y and z.
-   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do. */
+/* flmatMakeScale: matrix maths, make scale.
+   m = a matrix that scales by x, y and z.
+   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do.
+   Both games. */
 // src: MH2 0x002ECE40
 // src: MH1 0x00171D50
 asm void flmatMakeScale(void *lpmat, f32 scale_x, f32 scale_y, f32 scale_z) {
@@ -302,8 +312,10 @@ asm void flmatMakeScale(void *lpmat, f32 scale_x, f32 scale_y, f32 scale_z) {
     sqc2 vf6, 0x20(a0)
 }
 
-/* The 3x3 part of m becomes a scale by x, y and z; the translation stays.
-   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do. */
+/* flmatMakeScale33: matrix maths, make scale 33.
+   The 3x3 part of m becomes a scale by x, y and z; the translation stays.
+   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do.
+   Both games. */
 // src: MH2 0x002ECE90
 // src: MH1 0x00171DA0
 asm void flmatMakeScale33(void *lpmat, f32 scale_x, f32 scale_y, f32 scale_z) {
@@ -334,7 +346,8 @@ asm void flmatMakeScale33(void *lpmat, f32 scale_x, f32 scale_y, f32 scale_z) {
 }
 
 /* m = a matrix that moves by x, y and z.
-   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do. */
+   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do.
+   Both games. */
 // src: MH2 0x002ECEF0
 // src: MH1 0x00171E00
 asm void flmatMakeTrans(void *lpmat, f32 trans_x, f32 trans_y, f32 trans_z) {
@@ -364,7 +377,8 @@ asm void flmatMakeTrans(void *lpmat, f32 trans_x, f32 trans_y, f32 trans_z) {
 
 /* clang-format off */
 /* The 3x3 part of m = m * (rotation by angle about x); the rotation's rows are (1, 0, 0), (0, c, s), (0, -s, c).
-   Inlined into every rotation below. */
+   Inlined into every rotation below.
+   Both games. */
 static inline void RotateX(f32 *m, f32 angle) {
     f32 sinCos[4];
     f32 s;
@@ -406,7 +420,8 @@ static inline void RotateX(f32 *m, f32 angle) {
 }
 
 /* The 3x3 part of m = m * (rotation by angle about y); the rotation's rows are (c, 0, -s), (0, 1, 0), (s, 0, c).
-   Inlined into every rotation below. */
+   Inlined into every rotation below.
+   Both games. */
 static inline void RotateY(f32 *m, f32 angle) {
     f32 sinCos[4];
     f32 s;
@@ -448,7 +463,8 @@ static inline void RotateY(f32 *m, f32 angle) {
 }
 
 /* The 3x3 part of m = m * (rotation by angle about z); the rotation's rows are (c, s, 0), (-s, c, 0), (0, 0, 1).
-   Inlined into every rotation below. */
+   Inlined into every rotation below.
+   Both games. */
 static inline void RotateZ(f32 *m, f32 angle) {
     f32 sinCos[4];
     f32 s;
@@ -490,28 +506,32 @@ static inline void RotateZ(f32 *m, f32 angle) {
 
 /* clang-format on */
 
-/* The 3x3 part of m = m * (rotation by angle about x). */
+/* The 3x3 part of m = m * (rotation by angle about x).
+   Both games. */
 // src: MH2 0x002ECFF0
 // src: MH1 0x00171F70
 void flmatRotX33(void *lpmat, f32 angle) {
     RotateX(lpmat, angle);
 }
 
-/* The 3x3 part of m = m * (rotation by angle about y). */
+/* The 3x3 part of m = m * (rotation by angle about y).
+   Both games. */
 // src: MH2 0x002ED090
 // src: MH1 0x00172010
 void flmatRotY33(void *lpmat, f32 angle) {
     RotateY(lpmat, angle);
 }
 
-/* The 3x3 part of m = m * (rotation by angle about z). */
+/* The 3x3 part of m = m * (rotation by angle about z).
+   Both games. */
 // src: MH2 0x002ED130
 // src: MH1 0x001720B0
 void flmatRotZ33(void *lpmat, f32 angle) {
     RotateZ(lpmat, angle);
 }
 
-/* The rotation part of m becomes rotations about x, then y, then z. */
+/* The rotation part of m becomes rotations about x, then y, then z.
+   Both games. */
 // src: MH2 0x002ED1C0
 // src: MH1 0x00172140
 void flmatSetXYZ33(void *lpmat, f32 x, f32 y, f32 z) {
@@ -521,7 +541,8 @@ void flmatSetXYZ33(void *lpmat, f32 x, f32 y, f32 z) {
     RotateZ(lpmat, z);
 }
 
-/* The rotation part of m becomes rotations about x, then z, then y. */
+/* The rotation part of m becomes rotations about x, then z, then y.
+   Both games. */
 void flmatSetXZY33(void *lpmat, f32 x, f32 y, f32 z) {
     flmatInit33(lpmat);
     RotateX(lpmat, x);
@@ -529,7 +550,8 @@ void flmatSetXZY33(void *lpmat, f32 x, f32 y, f32 z) {
     RotateY(lpmat, y);
 }
 
-/* The rotation part of m becomes rotations about y, then x, then z. */
+/* The rotation part of m becomes rotations about y, then x, then z.
+   Both games. */
 void flmatSetYXZ33(void *lpmat, f32 x, f32 y, f32 z) {
     flmatInit33(lpmat);
     RotateY(lpmat, y);
@@ -537,7 +559,8 @@ void flmatSetYXZ33(void *lpmat, f32 x, f32 y, f32 z) {
     RotateZ(lpmat, z);
 }
 
-/* The rotation part of m becomes rotations about z, then y, then x. */
+/* The rotation part of m becomes rotations about z, then y, then x.
+   Both games. */
 // src: MH2 0x002ED390
 // src: MH1 0x00172310
 void flmatSetZYX33(void *lpmat, f32 x, f32 y, f32 z) {
@@ -547,7 +570,8 @@ void flmatSetZYX33(void *lpmat, f32 x, f32 y, f32 z) {
     RotateX(lpmat, x);
 }
 
-/* m rotated about x, then y, then z. */
+/* m rotated about x, then y, then z.
+   Both games. */
 // src: MH2 0x002ED560
 // src: MH1 0x001724E0
 void flmatRotXYZ33(void *lpmat, f32 x, f32 y, f32 z) {
@@ -556,7 +580,8 @@ void flmatRotXYZ33(void *lpmat, f32 x, f32 y, f32 z) {
     RotateZ(lpmat, z);
 }
 
-/* m rotated about x, then z, then y. */
+/* m rotated about x, then z, then y.
+   Both games. */
 // src: MH2 0x002ED6F0
 void flmatRotXZY33(void *lpmat, f32 x, f32 y, f32 z) {
     RotateX(lpmat, x);
@@ -564,14 +589,16 @@ void flmatRotXZY33(void *lpmat, f32 x, f32 y, f32 z) {
     RotateY(lpmat, y);
 }
 
-/* m rotated about z, then y, then x. */
+/* m rotated about z, then y, then x.
+   Both games. */
 void flmatRotZYX33(void *lpmat, f32 x, f32 y, f32 z) {
     RotateZ(lpmat, z);
     RotateY(lpmat, y);
     RotateX(lpmat, x);
 }
 
-/* m rotated about z, then x, then y. */
+/* m rotated about z, then x, then y.
+   Both games. */
 // src: MH2 0x002EDA20
 // src: MH1 0x00172670
 void flmatRotZXY33(void *lpmat, f32 x, f32 y, f32 z) {
@@ -580,7 +607,9 @@ void flmatRotZXY33(void *lpmat, f32 x, f32 y, f32 z) {
     RotateY(lpmat, y);
 }
 
-/* m = the view matrix of a camera at eye looking at target, with up as the up direction. */
+/* flmatMakeLookAt: matrix maths, make look at.
+   m = the view matrix of a camera at eye looking at target, with up as the up direction.
+   Both games. */
 // src: MH2 0x002EDBC0
 // src: MH1 0x00172810
 void flmatMakeLookAt(void *lpmat, const void *posi, const void *lptarget, const void *lpup) {
@@ -621,8 +650,10 @@ void flmatMakeLookAt(void *lpmat, const void *posi, const void *lptarget, const 
 }
 
 /* clang-format off */
-/* Transposes the 3x3 part of m.
-   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do. */
+/* flmatTranspose33: matrix maths, transpose 33.
+   Transposes the 3x3 part of m.
+   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do.
+   Both games. */
 // src: MH2 0x002EDD20
 // src: MH1 0x001729E0
 asm void flmatTranspose33(void *lpmat) {
@@ -648,7 +679,9 @@ asm void flmatTranspose33(void *lpmat) {
     sqc2 vf6, 0x20(a0)
 }
 
-/* dst = lhs * rhs. */
+/* flmatMul: matrix maths, mul.
+   dst = lhs * rhs.
+   Both games. */
 // src: MH2 0x002EDD70
 void flmatMul(void *lpdst, const void *lpsrc1, const void *lpsrc2) {
     asm {
@@ -684,7 +717,9 @@ void flmatMul(void *lpdst, const void *lpsrc1, const void *lpsrc2) {
     }
 }
 
-/* m = m * other. */
+/* flmatMul2: matrix maths, mul 2.
+   m = m * other.
+   Both games. */
 // src: MH2 0x002EDDF0
 // src: MH1 0x00172AB0
 void flmatMul2(void *lpsrc1andres, const void *lpsrc2) {
@@ -721,7 +756,9 @@ void flmatMul2(void *lpsrc1andres, const void *lpsrc2) {
     }
 }
 
-/* The 3x3 part of dst = lhs * rhs (3x3); the rest of dst stays. */
+/* flmatMul33: matrix maths, mul 33.
+   The 3x3 part of dst = lhs * rhs (3x3); the rest of dst stays.
+   Both games. */
 // src: MH2 0x002EDE70
 // src: MH1 0x00172B30
 void flmatMul33(void *lpdst, const void *lpsrc1, const void *lpsrc2) {
@@ -751,7 +788,9 @@ void flmatMul33(void *lpdst, const void *lpsrc1, const void *lpsrc2) {
     }
 }
 
-/* The 3x3 part of m = m * other (3x3). */
+/* flmatMul33_2: matrix maths, mul 33 2.
+   The 3x3 part of m = m * other (3x3).
+   Both games. */
 // src: MH2 0x002EDED0
 // src: MH1 0x00172B90
 void flmatMul33_2(void *lpsrc1andres, const void *lpsrc2) {
@@ -778,9 +817,11 @@ void flmatMul33_2(void *lpsrc1andres, const void *lpsrc2) {
     }
 }
 
-/* dst = the inverse of src, a rotation with scale and translation: the 3x3 part transposed and divided by each
+/* flmatInvert: matrix maths, invert.
+   dst = the inverse of src, a rotation with scale and translation: the 3x3 part transposed and divided by each
    row's squared length, the translation turned back through it.
-   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do. */
+   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do.
+   Both games. */
 // src: MH2 0x002EDF20
 // src: MH1 0x00172BE0
 asm void flmatInvert(void *lpdst, const void *lpsrc) {
@@ -836,10 +877,12 @@ asm void flmatInvert(void *lpdst, const void *lpsrc) {
     sqc2 vf7, 0x30(a0)
 }
 
-/* dst = src, a whole matrix in four 128-bit moves.
+/* flmatCopy: matrix maths, copy.
+   dst = src, a whole matrix in four 128-bit moves.
    match: an asm function: the EE's 128-bit lq/sq, all four loads before the stores. Tried in C as one 64-byte struct
    copy (a loop), four 16-byte row copies through temporaries (they go through the stack) and four direct row copies
-   (loads and stores interleave); none matched. */
+   (loads and stores interleave); none matched.
+   Both games. */
 // src: MH2 0x002EDFF0
 // src: MH1 0x00172CB0
 asm void flmatCopy(void *lpdst, const void *lpsrc) {
@@ -855,9 +898,11 @@ asm void flmatCopy(void *lpdst, const void *lpsrc) {
     sq t1, 0x30(a0)
 }
 
-/* dst = first * weightFirst + second * weightSecond, its rotation made orthonormal again (rows 0 and 1 normalised,
+/* flmatBlend: matrix maths, blend.
+   dst = first * weightFirst + second * weightSecond, its rotation made orthonormal again (rows 0 and 1 normalised,
    row 2 and then row 1 rebuilt from cross products).
-   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do. */
+   match: an asm function: the last store sits in the return's delay slot, which an asm block inside C cannot do.
+   Both games. */
 // src: MH2 0x002EE070
 // src: MH1 0x00172D30
 asm void flmatBlend(void *lpdst, const void *lpsrc1, const void *lpsrc2, f32 weight1, f32 weight2) {
@@ -915,7 +960,8 @@ asm void flmatBlend(void *lpdst, const void *lpsrc1, const void *lpsrc2, f32 wei
 
 /* out = vec * (the 3x3 part of m): vec turned by m's rotation.
    match: an asm function: the original works out the temporary's address a second time (addiu) before copying the
-   result out; written in C, the compiler reuses the first and drops that instruction (tried for each). */
+   result out; written in C, the compiler reuses the first and drops that instruction (tried for each).
+   Both games. */
 // src: MH2 0x002EE140
 // src: MH1 0x00172E00
 asm void flvecApplyMat33(void *vertex_out, const void *vertex_in, const void *lpmat) {
@@ -949,7 +995,8 @@ asm void flvecApplyMat33(void *vertex_out, const void *vertex_in, const void *lp
 
 /* vec = vec * (the 3x3 part of m).
    match: an asm function: the original works out the temporary's address a second time (addiu) before copying the
-   result out; written in C, the compiler reuses the first and drops that instruction (tried for each). */
+   result out; written in C, the compiler reuses the first and drops that instruction (tried for each).
+   Both games. */
 // src: MH2 0x002EE1B0
 // src: MH1 0x00172E70
 asm void flvecApplyMat33_2(void *lpvec, const void *lpmat) {
@@ -983,7 +1030,8 @@ asm void flvecApplyMat33_2(void *lpvec, const void *lpmat) {
 
 /* out (4 floats) = (vec, 1) * m, with x, y and z divided by w and out[3] keeping w: a point through a projection.
    match: an asm function: the original works out the temporary's address a second time (addiu) before copying the
-   result out; written in C, the compiler reuses the first and drops that instruction (tried for each). */
+   result out; written in C, the compiler reuses the first and drops that instruction (tried for each).
+   Both games. */
 // src: MH2 0x002EE320
 // src: MH1 0x00172F60
 asm void flvecApplyMatTrans(void *vertex_out, const void *vertex_in, const void *lpmat) {
@@ -1026,7 +1074,8 @@ asm void flvecApplyMatTrans(void *vertex_out, const void *vertex_in, const void 
 
 /* clang-format on */
 
-/* vec turned by angle about the x axis. */
+/* vec turned by angle about the x axis.
+   Both games. */
 // src: MH2 0x002EE3B0
 // src: MH1 0x00172FF0
 void flvecRotX(void *lpvec, f32 angle) {
@@ -1041,7 +1090,8 @@ void flvecRotX(void *lpvec, f32 angle) {
     vec[2] = s * orig.y + c * orig.z;
 }
 
-/* vec turned by angle about the y axis. */
+/* vec turned by angle about the y axis.
+   Both games. */
 // src: MH2 0x002EE430
 // src: MH1 0x00173070
 void flvecRotY(void *lpvec, f32 angle) {
@@ -1056,7 +1106,8 @@ void flvecRotY(void *lpvec, f32 angle) {
     vec[2] = -s * orig.x + c * orig.z;
 }
 
-/* vec turned by angle about the z axis. */
+/* vec turned by angle about the z axis.
+   Both games. */
 // src: MH2 0x002EE4B0
 void flvecRotZ(f32 *vec, f32 angle) {
     f32 s;
@@ -1070,7 +1121,8 @@ void flvecRotZ(f32 *vec, f32 angle) {
 }
 
 /* clang-format off */
-/* The length of vec. */
+/* The length of vec.
+   Both games. */
 // src: MH2 0x002EE530
 // src: MH1 0x001730F0
 f32 flvecCalcLength(const void *lpvec) {
@@ -1095,7 +1147,8 @@ f32 flvecCalcLength(const void *lpvec) {
     return length;
 }
 
-/* The distance between from and to. */
+/* The distance between from and to.
+   Both games. */
 // src: MH2 0x002EE580
 // src: MH1 0x00173140
 f32 flvecCalcDistance(const void *lpvec1, const void *lpvec2) {
@@ -1126,9 +1179,11 @@ f32 flvecCalcDistance(const void *lpvec1, const void *lpvec2) {
     return distance;
 }
 
-/* vec = vec / its length.
+/* flvecNormalize: vector maths, normalize.
+   vec = vec / its length.
    match: an asm function: the original works out the temporary's address a second time (addiu) before copying the
-   result out; written in C, the compiler reuses the first and drops that instruction (tried for each). */
+   result out; written in C, the compiler reuses the first and drops that instruction (tried for each).
+   Both games. */
 // src: MH2 0x002EE5F0
 // src: MH1 0x001731B0
 asm void flvecNormalize(void *lpvec) {
@@ -1160,7 +1215,9 @@ asm void flvecNormalize(void *lpvec) {
     addiu sp, sp, 0x10
 }
 
-/* The dot product of lhs and rhs (three components). */
+/* flvecInnerProduct: vector maths, inner product.
+   The dot product of lhs and rhs (three components).
+   Both games. */
 // src: MH2 0x002EE660
 // src: MH1 0x00173220
 f32 flvecInnerProduct(const void *lpvec1, const void *lpvec2) {
@@ -1187,9 +1244,11 @@ f32 flvecInnerProduct(const void *lpvec1, const void *lpvec2) {
     return dot;
 }
 
-/* out = the cross product lhs x rhs.
+/* flvecOuterProduct: vector maths, outer product.
+   out = the cross product lhs x rhs.
    match: an asm function: the original works out the temporary's address a second time (addiu) before copying the
-   result out; written in C, the compiler reuses the first and drops that instruction (tried for each). */
+   result out; written in C, the compiler reuses the first and drops that instruction (tried for each).
+   Both games. */
 // src: MH2 0x002EE6C0
 // src: MH1 0x00173280
 asm void flvecOuterProduct(void *lpdst, const void *lpvec1, const void *lpvec2) {
@@ -1225,7 +1284,9 @@ asm void flvecOuterProduct(void *lpdst, const void *lpvec1, const void *lpvec2) 
     addiu sp, sp, 0x20
 }
 
-/* The square root of x, on VU0. */
+/* flSqrt: Capcom's low-level library, sqrt.
+   The square root of x, on VU0.
+   Both games. */
 // src: MH2 0x002EEAD0
 // src: MH1 0x00173680
 f32 flSqrt(f32 x) {
@@ -1247,7 +1308,8 @@ f32 flSqrt(f32 x) {
 /* clang-format on */
 
 /* m = the rotation matrix of quaternion quat (x, y, z, w); quat need not be unit length (a zero quat gives the
-   identity matrix). */
+   identity matrix).
+   Both games. */
 // src: MH2 0x002EEB00
 // src: MH1-SYM 0x001736B0
 void flQuatCnv(const f32 *lpquat, void *lpmat) {
@@ -1281,7 +1343,8 @@ void flQuatCnv(const f32 *lpquat, void *lpmat) {
     m[3][3] = 1.0f;
 }
 
-/* out = a * b, quaternions (x, y, z, w): the turn b followed by a. */
+/* out = a * b, quaternions (x, y, z, w): the turn b followed by a.
+   Both games. */
 void flQuatMul(const f32 *a, const f32 *b, f32 *out) {
     out[3] = a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2];
     out[0] = a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1];

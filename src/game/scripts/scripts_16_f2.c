@@ -25,9 +25,9 @@ typedef struct {
     u8 pad6[0x36];
 } ResRecord;
 
-extern s16 D_24AF40;
-extern ResNode *D_24AF48;
-extern ResRecord D_003967D0[];
+extern s16 gFreeZoneCount;
+extern ResNode *gZoneList;
+extern ResRecord gRoomItems[];
 
 /* A character's start position: whole-unit coordinates and heading. */
 typedef struct {
@@ -39,8 +39,8 @@ typedef struct {
     u8 pad18[0x20 - 0x18];
 } SpawnPoint;
 
-extern DrawObjFull D_00476DD0[];
-extern u8 D_0048BF7D[];
+extern DrawObjFull gPlayers[];
+extern u8 gGamePlayerNo[];
 extern u8 D_0048BF50[];
 extern u8 D_4900F0[][3];    /* per player: 0 until it is placed, args[4], its start point */
 extern SpawnPoint D_48EC70[];
@@ -56,7 +56,7 @@ extern u8 D_00470090[];
 
 u8 resolve_resource_byte_id_table32(u8 model);
 /* match: the original caller leaves the table and the index in a1 and a2 for flmatInit, so they are passed on. */
-void flmatInit(f32 *m, MatrixAdjust *table, s32 index);
+void flmatInit();
 void flvecApplyMat33(void *vertex_out, const void *vertex_in, const void *lpmat);
 void flmatRotXYZ33(void *lpmat, f32 x, f32 y, f32 z);
 void flmatMul33_2(void *lpsrc1andres, const void *lpsrc2);
@@ -73,18 +73,19 @@ typedef struct {
     u8 pad18[0x40 - 0x18];
 } GridObjectSlot;
 
-extern GridObjectSlot D_00395720[];
+extern GridObjectSlot gRoomObjects[];
 extern s16 D_0039721C[];
 extern s16 D_0039721E[];
 
 void publish_room_grid_object_center(u8 slot);
 
-extern s32 D_0048BEE8[];
+extern s32 gScriptIfDepth[];
 extern u8 D_0048BF51[];
-extern u32 D_0048BF38[];
+extern u32 gScriptCounters[];
 void Script_SkipFalseIf();
 
-/* match: passing both values through parameters keeps the compiler's operand order of the equality tests. */
+/* match: passing both values through parameters keeps the compiler's operand order of the equality tests.
+   File 2 only. */
 static inline s32 Equal(u32 a, u32 b) {
     return a == b;
 }
@@ -110,7 +111,7 @@ typedef struct HitThing {
     s32 unk138;             /* 0x138 */
     u8 pad13C[4];
     u8 unk140;              /* 0x140: how it was hit: 1 or 2 count as a hard hit */
-    u8 handler;             /* 0x141: its entry in D_006F74F0 */
+    u8 handler;             /* 0x141: its entry in gHitEffects */
     u8 pad142;
     u8 unk143;              /* 0x143: bit 4 raises the alarm */
     u8 pad144[0x544 - 0x144];
@@ -121,7 +122,7 @@ typedef struct HitThing {
     u8 padB20[0xB24 - 0xB20];
     struct HitThing *unkB24;    /* 0xB24: the one that hit it */
     u8 padB28[0xB98 - 0xB28];
-    u8 set;                 /* 0xB98: its entry in D_0071A030 */
+    u8 set;                 /* 0xB98: its entry in gEnemySets */
     u8 padB99[2];
     u8 unkB9B;              /* 0xB9B */
     u8 padB9C[2];
@@ -136,8 +137,8 @@ typedef struct HitThing {
     u8 slots[0x10];         /* 0xD1C */
 } HitThing;
 
-extern void (*D_006F74F0[])(HitThing *t, u8 a);
-extern u8 D_0030659C[];
+extern void (*gHitEffects[])(HitThing *t, u8 a);
+extern u8 gOptionsHalfRate[];
 
 /* The standing ready-weapon action of a player: takes the weapon out, starts the aim, the fire or the reload
    from the buttons, and counts down the repeat delay. Returns 1 when it started another action. */
@@ -180,7 +181,7 @@ struct SlotTask {
 void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);
 void unbind_model_slot_and_clear_external_pose_pointer(s32 slot);
 void request_bank2_sound_remapped(f32 *pos, s32 a);
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 
 /* The first time a player enters one of the listed room pairs, raises its event flag and starts the scene's matrix
    curve task and sound; returns the kind it started (2 when the pair was already done, 0 when it is not listed). */
@@ -190,7 +191,8 @@ typedef struct {
     f32 m[16];
 } Pose16;
 
-/* match: the sum as a call keeps the matrix height as the first operand. */
+/* match: the sum as a call keeps the matrix height as the first operand.
+   File 2 only. */
 static inline f32 Raised(f32 height, f32 rise) {
     return height + rise;
 }
@@ -202,7 +204,8 @@ extern MoveKey *D_0024A3AC;         /* the fixed lift keys */
 extern MoveKey *D_0024A3B8;         /* the fixed lift keys */
 
 /* Script command: finds the live kind 0x80 node with the given key and sets its mode to 1 with three values;
-   returns 0. */
+   returns 0.
+   File 2 only. */
 s32 func_0066D4F0(u16 *args) {
     ResRecord *rec;
     u16 a;
@@ -211,16 +214,16 @@ s32 func_0066D4F0(u16 *args) {
     ResNode *n;
     u16 key;
 
-    if (D_24AF40 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
     a = args[2];
     b = args[4];
     c = args[6];
     key = args[0];
-    n = D_24AF48;
+    n = gZoneList;
     while (n != NULL) {
-        rec = &D_003967D0[n->recIdx];
+        rec = &gRoomItems[n->recIdx];
         if (n->kind == 0x80 && rec->key == key && rec->live != 0) {
             n->mode = 1;
             n->a = a;
@@ -234,7 +237,8 @@ s32 func_0066D4F0(u16 *args) {
 }
 
 /* Script command: finds the live kind 0x80 node with the given key and sets its mode to 2 with three values;
-   returns 0. */
+   returns 0.
+   File 2 only. */
 s32 func_0066D590(u16 *args) {
     ResRecord *rec;
     u16 a;
@@ -243,16 +247,16 @@ s32 func_0066D590(u16 *args) {
     ResNode *n;
     u16 key;
 
-    if (D_24AF40 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
     a = args[2];
     b = args[4];
     c = args[6];
     key = args[0];
-    n = D_24AF48;
+    n = gZoneList;
     while (n != NULL) {
-        rec = &D_003967D0[n->recIdx];
+        rec = &gRoomItems[n->recIdx];
         if (n->kind == 0x80 && rec->key == key && rec->live != 0) {
             n->mode = 2;
             n->a = a;
@@ -266,7 +270,8 @@ s32 func_0066D590(u16 *args) {
 }
 
 /* Script command: books start point args[8] for player args[0] (4: ours). args[4] 0xF0 puts the player there at once,
-   0xF1 back where its action started. Returns 0. */
+   0xF1 back where its action started. Returns 0.
+   File 2 only. */
 s32 func_0066E800(u8 *args) {
     u8 who;
     u8 a;
@@ -278,15 +283,15 @@ s32 func_0066E800(u8 *args) {
     b = args[8];
 
     if (who == 4) {
-        who = D_0048BF7D[0];
+        who = gGamePlayerNo[0];
     }
-    t = &D_00476DD0[who];
+    t = &gPlayers[who];
     switch (a) {
     case 0xF0:
-        t->unkABC[0] = D_48EC70[b].x;
-        t->unkABC[1] = D_48EC70[b].y;
-        t->unkABC[2] = D_48EC70[b].z;
-        t->unkAC8 = D_48EC70[b].yaw;
+        t->standPos[0] = D_48EC70[b].x;
+        t->standPos[1] = D_48EC70[b].y;
+        t->standPos[2] = D_48EC70[b].z;
+        t->standHeading = D_48EC70[b].yaw;
     case 0xF1:
         restore_actor_saved_transform(t);
         break;
@@ -296,14 +301,15 @@ s32 func_0066E800(u8 *args) {
         D_4900F0[who][2] = b;
         break;
     }
-    if (t->kind == D_0048BF7D[0]) {
+    if (t->kind == gGamePlayerNo[0]) {
         D_0048BF50[0] = 1;
     }
     return 0;
 }
 
 /* Script command: books start point args[8] for player args[0] (4: ours). args[4] 0xF0 puts the player there at once,
-   0xF1 back where its action started. Also asks for reaction args[0xC]. Returns 0. */
+   0xF1 back where its action started. Also asks for reaction args[0xC]. Returns 0.
+   File 2 only. */
 s32 func_0066E9B0(u8 *args) {
     s32 who;
     u8 a;
@@ -316,17 +322,17 @@ s32 func_0066E9B0(u8 *args) {
     b = args[8];
     mode = args[0xC];
     if (who == 4) {
-        who = D_0048BF7D[0];
+        who = gGamePlayerNo[0];
     }
-    t = &D_00476DD0[who];
-    t->unkAD4 = 1;
-    t->unkAD5 = mode;
+    t = &gPlayers[who];
+    t->reactionPending = 1;
+    t->reaction = mode;
     switch (a) {
     case 0xF0:
-        t->unkABC[0] = D_48EC70[b].x;
-        t->unkABC[1] = D_48EC70[b].y;
-        t->unkABC[2] = D_48EC70[b].z;
-        t->unkAC8 = D_48EC70[b].yaw;
+        t->standPos[0] = D_48EC70[b].x;
+        t->standPos[1] = D_48EC70[b].y;
+        t->standPos[2] = D_48EC70[b].z;
+        t->standHeading = D_48EC70[b].yaw;
     case 0xF1:
         restore_actor_saved_transform(t);
         break;
@@ -336,13 +342,15 @@ s32 func_0066E9B0(u8 *args) {
         D_4900F0[who][2] = b;
         break;
     }
-    if (t->kind == D_0048BF7D[0]) {
+    if (t->kind == gGamePlayerNo[0]) {
         D_0048BF50[0] = 1;
     }
     return 0;
 }
 
-/* Script op: turns the mapped actor's matrix by a table entry and shifts it by the entry's offset. */
+/* script_op_adjust_actor_matrix: room script command, adjust actor matrix.
+   Script op: turns the mapped actor's matrix by a table entry and shifts it by the entry's offset.
+   File 2 only. */
 s32 script_op_adjust_actor_matrix(u8 *args) {
     f32 shift[3] = {0.0f, 0.0f, 0.0f};
     f32 rot[16];
@@ -364,7 +372,8 @@ s32 script_op_adjust_actor_matrix(u8 *args) {
     return 0;
 }
 
-/* Script op: moves the grid object with the given id to a cell inside the room and republishes its center. */
+/* Script op: moves the grid object with the given id to a cell inside the room and republishes its center.
+   File 2 only. */
 s32 script_op_set_grid_object_pos(u32 *args) {
     s16 i;
     u8 x;
@@ -384,7 +393,7 @@ s32 script_op_set_grid_object_pos(u32 *args) {
     if (y < 0 || y >= D_0039721E[0]) {
         return 0;
     }
-    obj = D_00395720;
+    obj = gRoomObjects;
     for (i = 0; i < 16; i++, obj++) {
         if (obj->used != 0 && obj->id == id) {
             obj->x = x;
@@ -396,8 +405,10 @@ s32 script_op_set_grid_object_pos(u32 *args) {
     return 0;
 }
 
-/* Script condition: compares one of eight counters with a value (by the mode word: equal, different, below, above, at
-   most or at least) and skips the false branch when the test holds. */
+/* script_op_condition_counter_four_unsigned_compare: room script command, condition counter four unsigned compare.
+   Script condition: compares one of eight counters with a value (by the mode word: equal, different, below, above, at
+   most or at least) and skips the false branch when the test holds.
+   File 2 only. */
 s32 script_op_condition_counter_four_unsigned_compare(u32 *args) {
     u32 value = args[1];
     u32 mode = args[2];
@@ -406,40 +417,40 @@ s32 script_op_condition_counter_four_unsigned_compare(u32 *args) {
     if (counter > 7) {
         return 0;
     }
-    D_0048BEE8[D_0048BF51[0]]++;
+    gScriptIfDepth[D_0048BF51[0]]++;
     switch (mode) {
     case 0:
-        if (!Equal(D_0048BF38[counter], value)) {
+        if (!Equal(gScriptCounters[counter], value)) {
             Script_SkipFalseIf();
             return 2;
         }
         break;
     case 1:
-        if (Equal(D_0048BF38[counter], value)) {
+        if (Equal(gScriptCounters[counter], value)) {
             Script_SkipFalseIf();
             return 2;
         }
         break;
     case 2:
-        if (D_0048BF38[counter] < value) {
+        if (gScriptCounters[counter] < value) {
             Script_SkipFalseIf();
             return 2;
         }
         break;
     case 3:
-        if (value < D_0048BF38[counter]) {
+        if (value < gScriptCounters[counter]) {
             Script_SkipFalseIf();
             return 2;
         }
         break;
     case 4:
-        if (D_0048BF38[counter] <= value) {
+        if (gScriptCounters[counter] <= value) {
             Script_SkipFalseIf();
             return 2;
         }
         break;
     case 5:
-        if (D_0048BF38[counter] >= value) {
+        if (gScriptCounters[counter] >= value) {
             Script_SkipFalseIf();
             return 2;
         }
@@ -450,6 +461,7 @@ s32 script_op_condition_counter_four_unsigned_compare(u32 *args) {
 
 #pragma push
 #pragma opt_loop_invariants off
+/* File 2 only. */
 void func_006E50E0(SlotTask *t) {
     u8 *base = D_00470090;
     MoveKey *key;
@@ -466,7 +478,7 @@ void func_006E50E0(SlotTask *t) {
         request_bank2_sound_remapped(NULL, 1);
         break;
     case 1:
-        for (i = 0; i < D_0030659C[0] + 1; i++) {
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
             key = &D_0024A3A4[t->key];
             y = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
             y += key[0].offset;
@@ -487,7 +499,7 @@ void func_006E50E0(SlotTask *t) {
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
         *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
@@ -495,6 +507,7 @@ void func_006E50E0(SlotTask *t) {
 
 #pragma push
 #pragma opt_loop_invariants off
+/* File 2 only. */
 void func_006E5550(SlotTask *t) {
     u8 *base = D_00470090;
     MoveKey *key;
@@ -511,7 +524,7 @@ void func_006E5550(SlotTask *t) {
         request_bank2_sound_remapped(NULL, 4);
         break;
     case 1:
-        for (i = 0; i < D_0030659C[0] + 1; i++) {
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
             key = &D_0024A3AC[t->key];
             y = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
             y += key[0].offset;
@@ -532,7 +545,7 @@ void func_006E5550(SlotTask *t) {
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
         *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
@@ -540,6 +553,7 @@ void func_006E5550(SlotTask *t) {
 
 #pragma push
 #pragma opt_loop_invariants off
+/* File 2 only. */
 void func_006E5C40(SlotTask *t) {
     u8 *base = D_00470090;
     MoveKey *key;
@@ -556,7 +570,7 @@ void func_006E5C40(SlotTask *t) {
         request_bank2_sound_remapped(NULL, 1);
         break;
     case 1:
-        for (i = 0; i < D_0030659C[0] + 1; i++) {
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
             key = &D_0024A3B8[t->key];
             y = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
             y += key[0].offset;
@@ -577,7 +591,7 @@ void func_006E5C40(SlotTask *t) {
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
         *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }

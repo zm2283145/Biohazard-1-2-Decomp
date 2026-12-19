@@ -8,7 +8,8 @@
 
 extern LobbyHdr recv_header;
 
-/* Takes the code, category, sequence number, size and result out of the header received and runs the code's handler. */
+/* Takes the code, category, sequence number, size and result out of the header received and runs the code's handler.
+   Both games. */
 // src: MH2 0x00718AB0
 void __cnetSub_RecvThreeData(void) {
     u16 cmd;

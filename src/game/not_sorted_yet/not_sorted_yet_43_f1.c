@@ -18,18 +18,19 @@ typedef struct {
     s16 timer;          /* 0x0C */
 } PoseJob;
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 #include "game.h"
 extern PosePoint D_006D6660[];
-extern u16 D_003065AC[];
+extern u16 gOptionsRoom[];
 
-void publish_actor_pending_interaction_code_candidate(DrawObjFull *o, s32 code);
+void Actor_QueueReaction(DrawObjFull *o, s32 code);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void Job_Clear(Job *job);
 
-/* Event job: stands our player at point args[2] of D_006D6660 with reaction 0x16, waits (half as long in room 0x13),
-   then sets the event flag args[1]. */
-void tick_selected_player_target_pose_then_room_dependent_countdown_candidate(Job *job) {
+/* Event job: stands this machine's player at a table point (the job's third argument) with reaction 22, waits (half
+   as long in room 19), then sets the event flag named by the second argument and ends.
+   File 1 only. */
+void Job_StandPlayerThenSetFlag(Job *job) {
     PoseJob *wait = (PoseJob *)job;
     DrawObjFull *o;
     PosePoint *at;
@@ -37,14 +38,14 @@ void tick_selected_player_target_pose_then_room_dependent_countdown_candidate(Jo
     switch (job->step) {
     case 0:
         at = &D_006D6660[job->args[2]];
-        o = &D_00476DD0[D_0048BF60.unk1D];
-        o->unkABC[0] = at->pos[0];
-        o->unkABC[1] = at->pos[1];
-        o->unkABC[2] = at->pos[2];
-        o->unkAC8 = at->heading;
-        publish_actor_pending_interaction_code_candidate(&D_00476DD0[D_0048BF60.unk1D], 0x16);
-        o->unkAD4 = 2;
-        if (D_003065AC[0] == 0x13) {
+        o = &gPlayers[gGame.playerNo];
+        o->standPos[0] = at->pos[0];
+        o->standPos[1] = at->pos[1];
+        o->standPos[2] = at->pos[2];
+        o->standHeading = at->heading;
+        Actor_QueueReaction(&gPlayers[gGame.playerNo], 0x16);
+        o->reactionPending = 2;
+        if (gOptionsRoom[0] == 0x13) {
             wait->timer = 0x1E;
         } else {
             wait->timer = 0x3C;

@@ -126,3 +126,191 @@ step_save_data_screen = 0x0054B7E0; // type:func guess
 step_disc_source_screen = 0x0054BCE0; // type:func guess
 D_0055A230 = 0x0055A230; // size:0x1C
 D_0055B1C0 = 0x0055B1C0; // size:0x1C
+// src: BEHAVIOUR body: stops and destroys the movie player
+Movie_Destroy = 0x00349E20; // type:func
+// src: BEHAVIOUR sets state 1 (the main menu), keeps the cursor as the saved choice; used by collection_f1.c, collection_f2.c, lists_f2.c, own1_f2.c (review-61)
+return_to_main_menu = 0x005403B0; // type:func
+// src: BEHAVIOUR title.c description: start pressed? body tests the pressed bit 0x8000 and sets the skip flag
+check_and_latch_start_pressed = 0x00540CB0; // type:func
+// src: BEHAVIOUR title.c description: stops the movie, waits 10 frames for it, or 1 if none is running; body calls Movie_Destroy
+stop_movie_and_set_wait = 0x005411F0; // type:func
+// src: BEHAVIOUR title.c comment: the menu pictures, 0 the logo and 13 'PRESS START'; Sprite2D[14] drawn with DrawPicAt
+gTitleSprites = 0x00558080;
+// src: BEHAVIOUR collection_f1.c comment 'per list'; the records screen picks its list as D_0055C080[m->unk4] (RecordEntry *)
+gRecordLists = 0x0055C080;
+// src: BEHAVIOUR collection menu: File 1's draw_collection_layout_sprites takes D_0055CA80 and File 2's twin func_0054BDB0 takes D_00565540 as its font table (MenuFont[])
+gCollectionFonts = 0x0055CA80;
+// src: BEHAVIOUR collection_f1.c comment 'the menus' texts' (MenuText[]); File 2's matching code reads D_005658C0[22] as the digit entry just as File 1 reads D_0055CE00[22]
+gCollectionLayout = 0x0055CE00;
+// src: BEHAVIOUR collection_f1.c char *[]; only the collection menu's text calls read it (heading [0], yes and no entries [2] to [6])
+gCollectionStrings = 0x0055FAA0;
+// src: BEHAVIOUR collection_f1.c comment 'the record page's lines' (char [][0x100]); PlayPage clears and fills it
+gRecordPageLines = 0x00563F80;
+// src: BEHAVIOUR movie.c description: a movie is loaded and running; body checks the player exists and its state is not 0
+Movie_IsRunning = 0x0034A2F0; // type:func
+// src: BEHAVIOUR movie.c description: the options screen's movie (small), looping
+Movie_StartOptionsLoop = 0x0034AB10; // type:func
+// src: BEHAVIOUR code: its whole body is Movie_Destroy, which stops and destroys the player and frees its memory
+Movie_StopAndDestroy = 0x0034ABE0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+release_title_keys_and_effects = 0x00540C10; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+init_title_task = 0x005400D0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_title_frame = 0x00540220; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_title_intro = 0x00540340; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+restart_intro_at_sub_0 = 0x00540C40; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+restart_intro_at_opening_movie = 0x00540C60; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+restart_intro_at_sub_1 = 0x00540C90; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+enter_main_menu_state = 0x00540CD0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+open_select_screen_directly = 0x00540BB0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_title_picture = 0x005415E0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_title_logo = 0x00541680; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_splash_screen = 0x00540E30; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_press_start = 0x00540D00; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_opening_movie_and_title = 0x00540F30; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_attract_movies = 0x005412A0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_main_menu = 0x00540450; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_main_menu_entries = 0x00541800; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_chosen_menu_entry = 0x00540A50; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_single_player_entry = 0x00542020; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+request_launch_of_entry_one = 0x005423B0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_menu_entry_2 = 0x00542490; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_menu_entry_3 = 0x00542550; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_menu_entry_4 = 0x00542540; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+load_then_run_select_screen = 0x00541FB0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_start_submenu = 0x00541CB0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+load_prize_pictures = 0x005423C0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+release_prize_pictures = 0x00542460; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+load_select_screen = 0x00542560; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_select_state_machine = 0x00543050; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_save_picture = 0x00542FA0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+build_select_lists = 0x00542640; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+place_scenarios_on_wheel = 0x00543A40; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+start_scenario_wheel_turn = 0x00543B40; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+step_scenario_wheel_turn = 0x00543DA0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_scenario_step = 0x00544620; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_scenario_step = 0x00544B80; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+fade_scenario_wheel_arrow = 0x005440C0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+hide_scenario_wheel_arrows = 0x00544370; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+show_scenario_wheel = 0x00544390; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+show_scenario_item_list = 0x00544430; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+go_to_scenario_step = 0x005442F0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+go_to_character_step = 0x00544310; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+go_to_partner_step = 0x00544330; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+go_to_difficulty_step = 0x00544350; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_select_pictures = 0x00548A00; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+hide_character_item_list = 0x00544540; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+show_character_item_list = 0x00544570; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+place_character_portraits = 0x00545290; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+fade_character_arrow = 0x00545840; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+step_character_wheel_turn = 0x00545530; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_character_step = 0x00545AB0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+reset_character_wheel = 0x00545780; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+start_character_wheel_turn = 0x00545350; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_character_step = 0x00546500; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_partner_step = 0x00547340; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_partner_step = 0x00546D40; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+change_debug_number = 0x00547290; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_difficulty_step = 0x005482F0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_difficulty_step = 0x00547CF0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+start_chosen_game = 0x00540B10; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+start_e3_mix_music = 0x00549130; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+start_demo_s414_music = 0x005491A0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_text_with_colour_tags = 0x005525D0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+slide_puzzle_tile = 0x0054D2A0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_sliding_puzzle = 0x0054D4A0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_entry_three_page = 0x0054D800; // type:func
+// src: BEHAVIOUR good guess: it starts the movie that run_opening_movie_and_title begins with, unless feature 0xE is off
+start_opening_movie_if_enabled = 0x00541240; // type:func
+// src: BEHAVIOUR the main menu's background movie: title.c's note on func_0034A970
+start_menu_movie_if_enabled = 0x00541270; // type:func
+// src: BEHAVIOUR the function has no code
+empty_render_callback = 0x00541FA0; // type:func
+// src: BEHAVIOUR body: finds a message movie name in the scenario's table and returns its AFS file id (review-49)
+Movie_FindMessageMovieId = 0x003418C0; // type:func
+// src: BEHAVIOUR body: queues PS2continue.sfd (review-49)
+Movie_QueueContinue = 0x00349AF0; // type:func
+// src: BEHAVIOUR body: queues PS2opening.sfd or PS2opening_Evl.sfd and plays it once (string proven) (review-49)
+Movie_PlayOpening = 0x00349D00; // type:func
+// src: BEHAVIOUR body: Sofdec state of the running movie, 2 when none (review-49)
+Movie_GetState = 0x0034A290; // type:func
+// src: BEHAVIOUR body: queues PS2title1 then PS2title2 five times (strings) (review-49)
+Movie_PlayTitle = 0x0034A7E0; // type:func
+// src: BEHAVIOUR body: loops PS2title2 as the menu background (review-49)
+Movie_StartMenuLoop = 0x0034A970; // type:func
+// src: BEHAVIOUR body: loops PS2select.sfd (review-49)
+Movie_StartSelectLoop = 0x0034A3D0; // type:func
+// src: BEHAVIOUR body: plays PS2demo01 or PS2demo02 (strings) (review-49)
+Movie_PlayDemo = 0x0034AFB0; // type:func
+// src: BEHAVIOUR body: plays PS2ending.sfd or PS2end2.sfd (strings), once (review-49)
+Movie_PlayEnding = 0x0034A480; // type:func
+// src: BEHAVIOUR body: calls flPS2DeleteAllVramList (review-49)
+Vram_DeleteAllTextures = 0x00348DA0; // type:func
+// src: BEHAVIOUR it returns whether the demo cutscene movie has finished (used by collection_f1.c) (review-61)
+is_demo_cutscene_done = 0x00549470; // type:func
+// src: BEHAVIOUR it tells whether the cutscene stream is ready (used by collection_f1.c) (review-61)
+is_demo_stream_ready = 0x00549550; // type:func

@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* SINGLE.BIN: what the offline script (r%03d.sgl) has for each room (D_0084E2B0, by room). */
+/* SINGLE.BIN: what the offline script (r%03d.sgl) has for each room (gPartnerRooms, by room). */
 
 /* A place a partner can go to (0x40 bytes). */
 typedef struct {
@@ -68,7 +68,7 @@ typedef struct {
     u8 *buf;            /* 0xC */
 } SglBufs;
 
-extern SglRoom D_0084E2B0[0x80];
-extern SglBufs D_0084E2A0;
+extern SglRoom gPartnerRooms[0x80];
+extern SglBufs gPartnerBufs;
 
 #endif

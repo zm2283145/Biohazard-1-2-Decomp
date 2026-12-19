@@ -11,7 +11,7 @@ extern unsigned int D_002167B0[];
 extern unsigned int D_00216980[];
 extern unsigned int D_00216A80[];
 extern unsigned int D_00216C20[];
-extern unsigned int D_00217080[];
+extern unsigned int gSoundFalloffTables[];
 extern unsigned int D_00217098[];
 extern unsigned int D_002170D0[];
 extern unsigned int D_00217118[];
@@ -23,11 +23,11 @@ extern unsigned int D_00217190[];
 extern unsigned int D_002171C0[];
 extern unsigned int D_002171E0[];
 extern unsigned int D_00217210[];
-extern unsigned int D_00217220[];
+extern unsigned int gVibrationPatterns[];
 extern char D_00217248[];
 extern char D_00217258[];
 extern unsigned int D_00217270[];
-extern unsigned int D_002172A0[];
+extern unsigned int gFadeAreas[];
 extern unsigned int D_00217440[];
 extern unsigned int D_002174A0[];
 extern unsigned int D_00217500[];
@@ -79,7 +79,7 @@ extern unsigned int D_00218260[];
 extern unsigned int D_002187A8[];
 extern unsigned int D_002187B8[];
 extern unsigned int D_00218F20[];
-extern unsigned int D_00219030[];
+extern unsigned int gLobbyPlayerPictureFiles[];
 extern unsigned int D_00219080[];
 extern char D_00219128[];
 extern char D_00219148[];
@@ -299,7 +299,7 @@ extern unsigned int D_002234A0[];
 extern char D_002234A8[];
 extern char D_002234B8[];
 extern char D_002234C8[];
-extern unsigned int D_00223790[];
+extern unsigned int gPadButtonBits[];
 extern unsigned int D_00223830[];
 extern unsigned int D_00223890[];
 extern char D_00224298[];
@@ -311,9 +311,9 @@ extern char D_00231B68[];
 extern char D_00231B78[];
 extern char D_00231C48[];
 extern char D_00231CB8[];
-extern char D_00231ED8[];
-extern char D_00231F08[];
-extern char D_00231F18[];
+extern char gEnemyTqFileFmt[];
+extern char gEnemyTsbFileFmt[];
+extern char gDirAndNameFmt[];
 extern char D_00232288[];
 extern char D_00232298[];
 extern char D_002322A8[];
@@ -325,13 +325,13 @@ extern char D_00234678[];
 extern char D_00234C68[];
 extern unsigned int D_00234E10[];
 extern char D_00237F28[];
-extern char D_00237F70[];
+extern char kTexSuffix[];
 extern char D_00238008[];
 extern char D_00238018[];
 extern char D_00238218[];
 extern char D_00238518[];
 extern char D_002385D8[];
-extern char D_002385E8[];
+extern char gCommonBankName[];
 extern char D_00238678[];
 extern char D_00238688[];
 extern char D_002386B8[];
@@ -344,14 +344,14 @@ extern char D_002389C8[];
 extern char D_00238D78[];
 extern char D_00239B90[];
 extern unsigned int D_00239F10[];
-extern unsigned int D_00239F18[];
+extern unsigned int gSdrCommandSema[];
 extern unsigned int D_00239F68[];
 extern unsigned int D_00239F70[];
 extern unsigned int D_00239F78[];
-extern unsigned int D_00239F80[];
-extern unsigned int D_00239F88[];
+extern unsigned int gTextDrawList[];
+extern unsigned int gPendingMainOverlay[];
 extern unsigned int D_00239FD0[];
-extern unsigned int D_0023A0C8[];
+extern unsigned int gAssetNamePrefixes[];
 extern unsigned int D_0023A0F0[];
 extern unsigned int D_0023A0F8[];
 extern unsigned int D_0023A438[];
@@ -858,7 +858,7 @@ extern unsigned char D_00280064[];
 extern unsigned char D_0028323C[];
 extern unsigned char D_00293590[];
 extern unsigned char D_002937B0[];
-extern unsigned char D_0029CD80[];
+extern unsigned char gDrawList[];
 extern unsigned char D_0029CE40[];
 extern unsigned char D_002A0055[];
 extern unsigned char D_002B0057[];
@@ -967,7 +967,7 @@ void Sofdec_audio_release_or_save_ADXT_and_destroy_write_SJ_candidate();
 void Sofdec_bind_component_eight_child_workspace_and_three_descriptors_candidate();
 void Sofdec_publish_audio_child_interface_pointer_under_property6_candidate();
 void Sofdec_release_video_output_picture_through_selected_input_stream_candidate();
-int UsbKb_StepDone();
+int UsbKb_FinishSetup();
 unsigned int Vu1Pkt_Dir3Scroll();
 unsigned int Vu1Pkt_Dir3ScrollFog();
 unsigned int Vu1Pkt_Dir3ScrollFogBones();
@@ -1061,9 +1061,9 @@ void sftim_Tc2Time23N();
 void sftim_Tc2Time29N();
 void sftim_Tc2Time59N();
 void sftim_Tc2TimeN();
-int usbkbdm_getInfo();
-int usbkbdm_setLEDMD();
-int usbkbdm_setting();
+int UsbKb_WaitForKeyboard();
+int UsbKb_SetLeds();
+int UsbKb_Configure();
 
 unsigned int D_001FACD0[2] = {
     0x00000000U, (unsigned int)D_0021CA20,
@@ -1347,7 +1347,7 @@ unsigned int D_00216C20[28] = {
     0xE9E8E7E6U, 0xF1EDEBEAU, 0x00000000U, 0x00000000U,
 };
 
-unsigned int D_00217080[6] = {
+unsigned int gSoundFalloffTables[6] = {
     (unsigned int)D_00216C90, (unsigned int)D_00216D20, (unsigned int)D_00216DB0, (unsigned int)D_00216E40,
     (unsigned int)D_00216ED0, (unsigned int)D_00216F60,
 };
@@ -1405,7 +1405,7 @@ unsigned int D_00217210[4] = {
     0x0000000FU, (unsigned int)D_00217124, 0x00000000U, 0x00000000U,
 };
 
-unsigned int D_00217220[10] = {
+unsigned int gVibrationPatterns[10] = {
     (unsigned int)D_00217130, (unsigned int)D_00217140, (unsigned int)D_00217150, (unsigned int)D_00217170,
     (unsigned int)D_00217190, (unsigned int)D_002171C0, (unsigned int)D_002171E0, (unsigned int)D_00217200,
     (unsigned int)D_00217210, 0x00000000U,
@@ -1421,7 +1421,7 @@ unsigned int D_00217270[12] = {
     (unsigned int)D_00232000, (unsigned int)D_00232008, (unsigned int)D_00232010, (unsigned int)D_00232018,
 };
 
-unsigned int D_002172A0[40] = {
+unsigned int gFadeAreas[40] = {
     0x05040000U, 0x00000000U, 0x01E00280U, 0x03E8A000U, 0x05040000U, 0x00000000U, 0x01E00280U, 0x00C8FFA0U,
     0x05040000U, 0x00000000U, 0x01E00280U, (unsigned int)D_0020FF00, 0x05040100U, 0x00000000U, 0x01E00280U,
     0x000400FFU, 0x05040000U, 0x00000000U, 0x01E00280U, 0x0040FF00U, 0x05040000U, 0x00000000U, 0x01E00280U,
@@ -1779,15 +1779,15 @@ unsigned int D_00218F20[52] = {
     0x00000000U, 0x00000000U, 0x00000063U, 0x00000063U, 0x000003E7U,
 };
 
-unsigned int D_00219030[12] = {
+unsigned int gLobbyPlayerPictureFiles[12] = {
     (unsigned int)D_00238C00, (unsigned int)D_00238C20, (unsigned int)D_00238C40, (unsigned int)D_00238C60,
     (unsigned int)D_00238C80, (unsigned int)D_00238CA0, (unsigned int)D_00238CC0, (unsigned int)D_00238CE0,
     (unsigned int)D_00238D00, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 unsigned int D_00219080[8] = {
-    (unsigned int)usbkbdm_getInfo, (unsigned int)usbkbdm_setLEDMD, (unsigned int)usbkbdm_setting,
-    (unsigned int)UsbKb_StepDone, 0x49497350U, 0x7562696CU, 0x626B6273U, 0x30303832U,
+    (unsigned int)UsbKb_WaitForKeyboard, (unsigned int)UsbKb_SetLeds, (unsigned int)UsbKb_Configure,
+    (unsigned int)UsbKb_FinishSetup, 0x49497350U, 0x7562696CU, 0x626B6273U, 0x30303832U,
 };
 
 unsigned int dat_0048AB00[6] = {
@@ -2534,7 +2534,7 @@ char D_002234B8[16] = "SendDataHoge\n";
 
 char D_002234C8[48] = "libmc2: Invalid data length (over 8192)\n";
 
-unsigned int D_00223790[28] = {
+unsigned int gPadButtonBits[28] = {
     0x00000001U, 0x00000002U, 0x00000004U, 0x00000008U, 0x00000010U, 0x00000020U, 0x00000040U, 0x00000080U,
     0x00000100U, 0x00000200U, 0x00000400U, 0x00000800U, 0x00001000U, 0x00002000U, 0x00004000U, 0x00008000U,
     0x00010000U, 0x00020000U, 0x00040000U, 0x00080000U, (unsigned int)func_00100000,
@@ -2584,11 +2584,11 @@ char D_00231C48[8] = "\224\255\220\266";
 
 char D_00231CB8[8] = "<p >";
 
-char D_00231ED8[24] = "%senemy.tq";
+char gEnemyTqFileFmt[24] = "%senemy.tq";
 
-char D_00231F08[16] = "%senemy.tsb";
+char gEnemyTsbFileFmt[16] = "%senemy.tsb";
 
-char D_00231F18[8] = "%s%s";
+char gDirAndNameFmt[8] = "%s%s";
 
 char gPartitionArgsFmt[16] = "%s,,%s,PFS";
 
@@ -2631,7 +2631,7 @@ unsigned int D_00234E10[12] = {
 
 char D_00237F28[24] = "DATA\\ROM\\TEX\\";
 
-char D_00237F70[8] = ".TEX";
+char kTexSuffix[8] = ".TEX";
 
 char D_00238008[16] = "NPC\\LOW\\N";
 
@@ -2643,7 +2643,7 @@ char D_00238518[24] = "%ssii_%03d.tm2";
 
 char D_002385D8[16] = "weapon%02d";
 
-char D_002385E8[8] = "common";
+char gCommonBankName[8] = "common";
 
 char D_00238678[16] = "r%03d.evb";
 
@@ -2693,7 +2693,7 @@ unsigned int D_00239F10[2] = {
     0x00010001U, 0x00000001U,
 };
 
-unsigned int D_00239F18[2] = {
+unsigned int gSdrCommandSema[2] = {
     0xFFFFFFFFU, 0xFFFFFFFFU,
 };
 
@@ -2721,11 +2721,11 @@ unsigned int D_00239F78[2] = {
     (unsigned int)D_002C0FC0, (unsigned int)D_0029CE40,
 };
 
-unsigned int D_00239F80[2] = {
-    (unsigned int)D_0029CD80, (unsigned int)D_00231DD0,
+unsigned int gTextDrawList[2] = {
+    (unsigned int)gDrawList, (unsigned int)D_00231DD0,
 };
 
-unsigned int D_00239F88[2] = {
+unsigned int gPendingMainOverlay[2] = {
     0x000000FFU, 0x000000FFU,
 };
 
@@ -2737,7 +2737,7 @@ unsigned int gHddrcName[2] = {
     (unsigned int)D_00232090, (unsigned int)D_002320A0,
 };
 
-unsigned int D_0023A0C8[2] = {
+unsigned int gAssetNamePrefixes[2] = {
     (unsigned int)D_00237F28, (unsigned int)D_00237F40,
 };
 

@@ -16,7 +16,8 @@ typedef struct {
     u16 counter;
 } CounterView;
 
-/* Adds the health band to a status class: nothing under 2 percent, then 3, 6 or 9 from 2, 20 and 50 percent. */
+/* Adds the health band to a status class: nothing under 2 percent, then 3, 6 or 9 from 2, 20 and 50 percent.
+   File 1 only. */
 static inline s32 AddHealthBand(s32 result, s32 percent) {
     if (percent < 2) {
         return result;
@@ -28,12 +29,13 @@ static inline s32 AddHealthBand(s32 result, s32 percent) {
     return result + 9;
 }
 
-/* Packs the actor's counter class (thresholds 300 and 700), health class (thresholds 2, 20 and 50) and status bits into one value. */
+/* Packs the actor's counter class (thresholds 300 and 700), health class (thresholds 2, 20 and 50) and status bits into one value.
+   File 1 only. */
 s32 pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate(DrawObjFull *o);
 s32 pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate(DrawObjFull *o) {
     CounterView *v = (CounterView *)o;
     s32 result;
-    s32 percent = 100.0f * ((f32)o->unk544 / (f32)o->unk546);
+    s32 percent = 100.0f * ((f32)o->hp / (f32)o->maxHp);
 
     if (v->counter < 300) {
         result = 0;
@@ -43,10 +45,10 @@ s32 pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hun
         result = 2;
     }
     result = AddHealthBand(result, percent);
-    if (o->unkBA0 & 1) {
+    if (o->status & 1) {
         return result | 0x10;
     }
-    if (o->unkBA0 & 2) {
+    if (o->status & 2) {
         result |= 0x20;
     }
     return result;

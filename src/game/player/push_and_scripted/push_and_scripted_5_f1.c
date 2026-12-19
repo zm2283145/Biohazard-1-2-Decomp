@@ -18,15 +18,16 @@ void activate_actor_animation_track_banks(void *o);   /* a DrawObjFull or a Thin
 void or_primary_animation_track_flags_82(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
 
-/* Plays the motion D_006DC2C0 of action 0x34, then puts the actor back in action 1, standing (motion 0x2050). */
+/* Plays the motion D_006DC2C0 of action 0x34, then puts the actor back in action 1, standing (motion 0x2050).
+   File 1 only. */
 void play_visual34_descriptor16d(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x34;
+        o->motionKind = 0x34;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -45,7 +46,7 @@ void play_visual34_descriptor16d(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -58,15 +59,16 @@ void play_visual34_descriptor16d(DrawObjFull *o) {
     }
 }
 
-/* As play_visual34_descriptor16d, with the motion D_006DC2C8. */
+/* As play_visual34_descriptor16d, with the motion D_006DC2C8.
+   File 1 only. */
 void play_visual34_descriptor16e(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x34;
+        o->motionKind = 0x34;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -85,7 +87,7 @@ void play_visual34_descriptor16e(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -98,16 +100,17 @@ void play_visual34_descriptor16e(DrawObjFull *o) {
     }
 }
 
-/* Plays the motion D_006DC1D8 of action 0x31 and stays in it. */
+/* Plays the motion D_006DC1D8 of action 0x31 and stays in it.
+   File 1 only. */
 void initialize_visual31_and_loop(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
-    o->unk553 = 0;
+    o->moveFlags |= 0x1F;
+    o->castsShadow = 0;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x31;
+        o->motionKind = 0x31;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;

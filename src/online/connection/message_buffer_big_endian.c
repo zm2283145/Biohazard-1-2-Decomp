@@ -9,7 +9,8 @@ void CngNet_MSG_Read(CNGMSG *m, u8 *dst, int n);
 
 u16 CngNetSwapByteU16(u16 v);
 
-/* Reads a 16-bit value from a message and swaps its bytes. */
+/* Reads a 16-bit value from a message and swaps its bytes.
+   Both games. */
 // src: MH1 0x0022C9B0
 u16 CngNet_MSGBOB_ReadU16(CNGMSG *m) {
     u16 v;

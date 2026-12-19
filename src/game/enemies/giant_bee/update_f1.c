@@ -4,7 +4,8 @@
 #include "giant_bee.h"
 
 /* Runs one frame of the giant bee: updates target tracking, answers pending hits, dispatches the current action,
-   clamps wall and ceiling height limits, commits its matrix, and sends any changed action online. */
+   clamps wall and ceiling height limits, commits its matrix, and sends any changed action online.
+   File 1 only. */
 void GiantBee_Update(Thing *t) {
     GiantBeeWork *bee = (GiantBeeWork *)t;
     f32 y;
@@ -18,9 +19,9 @@ void GiantBee_Update(Thing *t) {
     t->noHitTimer = 0;
     t->tellOthers = 0;
     Thing_UpdateTargetRelation(t, t->target);
-    decrement_actor_c2e_timer(t);
+    Enemy_DecayKnockDown(t);
     if (t->hitPending != 0 && GiantBee_TakeHit(t) != 0) {
-        initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate(t);
+        GiantBee_SetStepTimers(t);
         conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
     }
     t->unkC29 = t->posture;
@@ -34,25 +35,25 @@ void GiantBee_Update(Thing *t) {
     t->enemyFlags &= ~0x108;
     D_006FC210[t->act[0]](t);
     if (t->unkC82 == 0) {
-        transform_actor_6c_root_motion_by_alignment_and_apply_position_candidate(t);
+        GiantBee_MoveByMotion(t);
     } else {
         memset(t->vel, 0, 0xC);
     }
     enqueue_work_pointer_with_tags2_7(t);
-    func_00577870(t, D_006FC1D8, bee->slots);
+    Enemy_RunKnockbacks(t, D_006FC1D8, bee->slots);
     if (t->posture != 0) {
         t->noFloor = 1;
     }
     if (t->act[0] == 1 && t->act[1] == 1 && t->act[2] != 0) {
         switch (t->posture) {
         case 0:
-            enter_actor_6c_primary_seven_on_forward_surface_contact_candidate(t);
+            GiantBee_TurnOntoWall(t);
             break;
         case 1:
-            resolve_actor_6c_aligned_surface_edges_or_restore_previous_position_candidate(t);
+            GiantBee_FollowSurfaceEdge(t);
             break;
         case 2:
-            enter_actor_6c_primary_seven_on_forward_surface_contact_candidate(t);
+            GiantBee_TurnOntoWall(t);
             break;
         }
     }
@@ -68,13 +69,14 @@ void GiantBee_Update(Thing *t) {
                 t->pos[1] = y;
             }
         }
-        consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate(t);
+        GiantBee_CommitMovement(t);
     }
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
 }
 
 /* Places the giant bee in the room: sets its collision sphere, floor and ceiling bounds, posture alignment on walls or
-   ceilings, or dead/hidden state from its enemy set, and seeds its initial action timers. */
+   ceilings, or dead/hidden state from its enemy set, and seeds its initial action timers.
+   File 1 only. */
 void GiantBee_Init(Thing *t) {
     GiantBeeWork *bee = (GiantBeeWork *)t;
     Vec3 drop;
@@ -99,11 +101,11 @@ void GiantBee_Init(Thing *t) {
     t->collMask2 = 0;
     bee->unkCE8 = 0;
     bee->unkCFC = 0;
-    if (D_003065AA[0] == 0) {
+    if (gOptionsScenario[0] == 0) {
         bee->ceilingY = 400.0f;
-    } else if (D_003065AA[0] == 0x29 && D_003065AA[1] == 0x46) {
+    } else if (gOptionsScenario[0] == 0x29 && gOptionsScenario[1] == 0x46) {
         bee->ceilingY = 400.0f;
-    } else if (D_003065AA[0] == 0x29 && D_003065AA[1] == 0x3F) {
+    } else if (gOptionsScenario[0] == 0x29 && gOptionsScenario[1] == 0x3F) {
         bee->ceilingY = 600.0f;
     } else {
         bee->ceilingY = D_0047092C[0];
@@ -118,14 +120,14 @@ void GiantBee_Init(Thing *t) {
     memset(t->prevAct, 0, 4);
     memset(&t->timer0, 0, 8);
     bee->unkD5A = 1;
-    t->posture = D_0071A030[t->set].posture;
+    t->posture = gEnemySets[t->set].posture;
     if (t->unk_4 == 1) {
         t->act[0] = 1;
         t->act[1] = 0xD;
         t->act[2] = 0;
         t->act[3] = 0;
         t->posture = 3;
-        t->hp = D_0071A030[t->set].hp = t->maxHp;
+        t->hp = gEnemySets[t->set].hp = t->maxHp;
         t->pos[1] = 400.0f + D_006FC1EC[0];
     } else if (t->hp <= 0) {
         t->act[0] = 4;
@@ -143,7 +145,7 @@ void GiantBee_Init(Thing *t) {
         }
     } else if ((sub = t->unkC2B) != 0) {
         /* match: testing (sub = t->unkC2B) != 0 then indexing with (u8)sub keeps andi 0xFF in the delay slot. */
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, D_0023BFA0[(u8)sub], 0.0f);
+        GiantBee_PlayMotion(t, D_0023BFA0[(u8)sub], 0.0f);
         t->act[0] = 5;
         t->act[1] = t->unkC2B;
         t->act[2] = 0;
@@ -152,7 +154,7 @@ void GiantBee_Init(Thing *t) {
         return;
     } else {
         if (t->posture == 1 || t->posture == 2) {
-            if (find_actor_6c_nearest_horizontal_flagged_surface_heading_delta_candidate(t, (Vec3 *)bee->normal,
+            if (GiantBee_FindWall(t, (Vec3 *)bee->normal,
                                                                                         (Vec3 *)bee->point) != 0) {
                 build_up_alignment_quaternion_for_one_or_two_modes_candidate(bee->tilt, bee->normal, (s8)t->posture);
                 if (t->posture == 1) {
@@ -164,7 +166,7 @@ void GiantBee_Init(Thing *t) {
                 t->act[2] = 0;
                 t->act[3] = 0;
                 t->noFloor = 1;
-                select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0, 0.0f);
+                GiantBee_PlayMotion(t, 0, 0.0f);
                 activate_actor_animation_track_banks((DrawObjFull *)t);
             } else {
                 t->posture = 0;
@@ -179,7 +181,7 @@ void GiantBee_Init(Thing *t) {
             t->act[1] = 0;
             t->act[2] = 0;
             t->act[3] = 0;
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0, 0.0f);
+            GiantBee_PlayMotion(t, 0, 0.0f);
             activate_actor_animation_track_banks((DrawObjFull *)t);
         } else if (t->posture == 3) {
             t->act[0] = 1;
@@ -187,10 +189,10 @@ void GiantBee_Init(Thing *t) {
             t->act[2] = 0;
             t->act[3] = 0;
             t->noFloor = 1;
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 2, 48.0f);
+            GiantBee_PlayMotion(t, 2, 48.0f);
             activate_actor_animation_track_banks((DrawObjFull *)t);
         }
     }
-    initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate(t);
+    GiantBee_SetStepTimers(t);
     t->tellOthers = 1;
 }

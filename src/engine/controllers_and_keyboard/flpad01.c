@@ -7,7 +7,9 @@
 
 void tarPADDestroy(void);
 
-/* Shuts the pad system down. */
+/* flPADDestroy: Capcom's low-level library, controller destroy.
+   Shuts the pad system down.
+   Both games. */
 // src: MH1 0x0018E5E0
 void flPADDestroy(void) {
     tarPADDestroy();

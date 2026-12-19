@@ -11,7 +11,8 @@ void *memset(void *, int, unsigned int);
 s32 PlazaTable_GetScenarioMask(u16);
 s32 PlazaTable_GetScenarioMask2(u16);
 
-/* Fills the pick list with the scenarios 1 to 11 the player's records and the lobby allow, and picks the first. */
+/* Fills the pick list with the scenarios 1 to 11 the player's records and the lobby allow, and picks the first.
+   File 2 only. */
 void ScenarioPick_Fill(NetF2Work *w) {
     s32 mask;
     s32 i;

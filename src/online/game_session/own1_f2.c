@@ -12,19 +12,22 @@ extern s32 lbShop[];
 s32 func_1C17D0(s32);
 s32 memset(s32 *, s32, s32);
 
-/* Stores two values. */
+/* Stores two values.
+   File 2 only. */
 void func_007D4EC0(s8 first, s8 second) {
     D_0024B540 = first;
     D_0024B541 = second;
 }
 
-/* Returns the two values func_007D4EC0 stored, each less one. */
+/* Returns the two values func_007D4EC0 stored, each less one.
+   File 2 only. */
 void func_007D4ED0(s8 *first, s8 *second) {
     *first = D_0024B540 - 1;
     *second = D_0024B541 - 1;
 }
 
-/* Passes bits 12 to 15 of flags to func_1C17D0 (0 when they are 8 or more). */
+/* Passes bits 12 to 15 of flags to func_1C17D0 (0 when they are 8 or more).
+   File 2 only. */
 void func_007D66D0(s32 flags) {
     u32 mode = (flags & 0xF000) >> 12;
 
@@ -34,7 +37,8 @@ void func_007D66D0(s32 flags) {
     func_1C17D0(mode);
 }
 
-/* Clears the lobby shop slots and the buffers beside them. */
+/* Clears the lobby shop slots and the buffers beside them.
+   File 2 only. */
 void reset_lobby_shop(void) {
     memset(lbShop, 0, 0x90);
     D_0024B53C = 0;

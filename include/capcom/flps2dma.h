@@ -22,7 +22,7 @@ void flPS2DmaSend();
 s32 flPS2DmaWait();
 s32 flPS2DmaTerminate();
 u32 flPS2VIF1CalcEndLoadImageSize();
-void flPS2VIF1MakeEndLoadImage(uintptr_t buff_ptr, u32 irq);
+void Dma_BuildTexFlushPacket(uintptr_t buff_ptr, u32 irq);
 u32 flPS2VIF1CalcLoadImageSize(u32 size);
 uintptr_t flPS2VIF1MakeLoadImage(uintptr_t buff_ptr, u32 irq, uintptr_t data_ptr, u32 size, s16 dbp, s16 dbw, s16 dpsm,
                                  s16 x, s16 y, s16 w, s16 h);

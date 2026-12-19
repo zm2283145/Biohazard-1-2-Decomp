@@ -7,7 +7,7 @@
 #include "enemy.h"
 #include "game.h"
 
-void init_model_texture_cache(GameWork *w);
+void init_model_caches(GameWork *w);
 
 void push_front_arena_checkpoint(u32 *mark);
 u32 alloc_front_arena_bytes(u32 size);
@@ -36,19 +36,20 @@ extern u16 D_0048B9BE[];
 extern s8 D_0023BD84;
 extern s8 D_0023BD85;
 extern u32 D_006D6150[];
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 #define BIT(a, n) ((1 << ((n) & 0x1F)) & (a)[(n) >> 5])
 void func_001B1E70(void);
 
-/* Takes the game's work memory (again), with room for count entries. */
+/* Takes the game's work memory (again), with room for count entries.
+   Both games. */
 void initialize_model_part_record_arena(s32 count) {
     GameWork *w;
     u8 *p;
     s32 size;
     s32 n;
 
-    w = &D_0029B140;
-    if (D_00306590.unk10[3] != 0) {
+    w = &gModelPartPool;
+    if (gOptions.unk10[3] != 0) {
         pop_front_arena_checkpoint(w->mark);
     }
     memset(w, 0, sizeof(GameWork));
@@ -62,8 +63,8 @@ void initialize_model_part_record_arena(s32 count) {
     w->count = count;
     w->used = 0;
     w->nbufs = 0;
-    init_model_texture_cache(w);
-    D_00306590.unk10[3] = 1;
+    init_model_caches(w);
+    gOptions.unk10[3] = 1;
 }
 
 /* A free part buffer of count entries handed out before (to owner). */
@@ -71,10 +72,10 @@ u8 *reuse_inactive_model_part_span_by_length_candidate(count, owner)
 s16 count;
 u8 owner;
 {
-    GameWork *w = &D_0029B140;
+    GameWork *w = &gModelPartPool;
     s32 i;
 
-    if (D_0029B140.nbufs == 0) {
+    if (gModelPartPool.nbufs == 0) {
         return NULL;
     }
     for (i = 0; i < w->nbufs; i++) {
@@ -87,21 +88,22 @@ u8 owner;
 }
 
 #ifdef NON_MATCHING   /* registers/scheduling of the stores */
-/* A part buffer of count entries for owner. */
+/* A part buffer of count entries for owner.
+   Both games. */
 // src: PAL-SERVER 0x001AB460 GUESS (confidence: medium)
 u8 *record_pool_reserve(s32 count, s32 owner) {
     GameWork *w;
     u8 *p;
     s32 n;
 
-    if (D_00306590.unk10[3] == 0) {
+    if (gOptions.unk10[3] == 0) {
         cScriptBase_sm_printf(D_00231C80);
     }
     if ((p = reuse_inactive_model_part_span_by_length_candidate(count, owner)) != NULL) {
         return p;
     }
-    w = &D_0029B140;
-    if (D_0029B140.nbufs == 100) {
+    w = &gModelPartPool;
+    if (gModelPartPool.nbufs == 100) {
         cScriptBase_sm_printf(D_00231CA0);
     }
     if (w->count - w->used < count) {
@@ -118,34 +120,38 @@ u8 *record_pool_reserve(s32 count, s32 owner) {
 }
 #endif
 
-/* Resets the two shared motion bank cursors to zero. */
+/* Resets the two shared motion bank cursors to zero.
+   File 1 only. */
 void clear_two_shared_motion_bank_cursors(void) {
     D_0048B9B8[0] = 0;
     D_0048B9BA[0] = 0;
 }
 
-/* (empty) */
+/* (empty)
+   Both games. */
 void func_001B1D30(Slot1468 *m) {
 }
 
-/* The scenario's player motions, when they differ from the ones loaded. */
+/* The scenario's player motions, when they differ from the ones loaded.
+   Both games. */
 void reload_motion_banks_on_room_change(void) {
     u16 *p;
     u16 cur = D_0048B9B8[0];
-    u16 n = D_0048B5B0[D_00306590.unk1C];
+    u16 n = D_0048B5B0[gOptions.room];
     if (n != cur) {
         if (cur) {
             release_motion_families_one_and_two();
         }
-        p = &D_0048B5B0[D_00306590.unk1C];
+        p = &D_0048B5B0[gOptions.room];
         D_0048B9B8[0] = *p;
         load_character_motion_banks(*p);
     }
 }
 
-/* Gives back every part buffer after the last one still owned. */
+/* Gives back every part buffer after the last one still owned.
+   Both games. */
 void trim_model_part_arena_tail(void) {
-    GameWork *w = &D_0029B140;
+    GameWork *w = &gModelPartPool;
     s32 i;
     s32 n;
 
@@ -168,16 +174,17 @@ void trim_model_part_arena_tail(void) {
 }
 
 /* The enemy kinds (and their models) the room's enemy sets have now, for the two enemy groups:
-   the lists before are kept in prev*, and D_0023BD84/5 say the group's table changed. */
+   the lists before are kept in prev*, and D_0023BD84/5 say the group's table changed.
+   File 1 only. */
 #ifdef NON_MATCHING   /* two unrolled passes in the original */
 void func_001B1E70(void) {
-    u16 id = D_00306590.unk1C;
+    u16 id = gOptions.room;
     u16 cur;
     u16 model;
     EnemySet *e;
     s32 nk;
     s32 nm;
-    s32 n = D_0048BF60.unkBE;
+    s32 n = gGame.enemySetCount;
     s32 i;
     s32 j;
     s32 found;
@@ -200,7 +207,7 @@ void func_001B1E70(void) {
         }
         nk = 0;
         nm = 0;
-        for (i = 0, e = D_0071A030; i < n; i++, e++) {
+        for (i = 0, e = gEnemySets; i < n; i++, e++) {
             if (!BIT(D_006D6150, e->type) || e->type != (g == 0 ? D_0048B9B0[0] : D_0048B9B2[0])) {
                 continue;
             }
@@ -246,22 +253,24 @@ void func_001B1E70(void) {
 }
 #endif
 
-/* Whether an enemy set of a group's type is in the same area (by the group's table) as us. */
+/* Whether an enemy set of a group's type is in the same area (by the group's table) as us.
+   File 1 only. */
 s32 test_scene_record_in_active_group(EnemySet *e) {
-    if (e->type == D_0048AC10.type[0] && D_0048AC10.areaA[D_00306590.unk1C] == D_0048AC10.areaA[e->room]) {
+    if (e->type == D_0048AC10.type[0] && D_0048AC10.areaA[gOptions.room] == D_0048AC10.areaA[e->room]) {
         return 1;
     }
-    if (e->type == D_0048AC10.type[1] && D_0048AC10.areaB[D_00306590.unk1C] == D_0048AC10.areaB[e->room]) {
+    if (e->type == D_0048AC10.type[1] && D_0048AC10.areaB[gOptions.room] == D_0048AC10.areaB[e->room]) {
         return 1;
     }
     return 0;
 }
 
-/* Gives the game's work memory back, when it is taken. */
+/* Gives the game's work memory back, when it is taken.
+   Both games. */
 void clear_model_part_arena(void) {
-    if (D_00306590.unk10[3] != 0) {
-        pop_front_arena_checkpoint(D_0029B140.mark);
-        memset(&D_0029B140, 0, sizeof(GameWork));
-        D_00306590.unk10[3] = 0;
+    if (gOptions.unk10[3] != 0) {
+        pop_front_arena_checkpoint(gModelPartPool.mark);
+        memset(&gModelPartPool, 0, sizeof(GameWork));
+        gOptions.unk10[3] = 0;
     }
 }

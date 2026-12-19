@@ -15,7 +15,7 @@
 #include "gamedecl.h"
 #include "vu0.h"
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 
 /* An animated item thing: each of its bones gets six keyframed channels (position, then
    rotation) until all are done; a carried one shows its holder's pose when it aims. */
@@ -27,6 +27,7 @@ void ItemObj_Update(ItemObj *o);
 f32 evaluate_float_time_pairs_linear_and_mark_end_candidate(u8 *data, s16 frame, s32 n, s32 *end);
 void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate(ItemObj *o);
 #ifdef NON_MATCHING /* regalloc; the original reads v[1..3] through address registers and doesn't fold w - 1 into the address */
+/* File 1 only. */
 void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidate(ItemObj *o) {
     s32 b;
     s32 c;
@@ -45,9 +46,9 @@ void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidat
     if (!(o->flags & 0x20000)) {
         return;
     }
-    w = D_003967D0[o->index].owner;
+    w = gRoomItems[o->index].owner;
     if (w != 0 && (w & 0xFFFF) < 5) {
-        if (D_00476DD0[w - 1].unkBA0 & 0x200) {
+        if (gPlayers[w - 1].status & 0x200) {
             for (b = 0; b < D_0039A3D0.count[o->model]; b++) {
                 o->partOn[b] = 1;
                 o->parts[b] = D_0039A3D0.world[o->model][b];
@@ -66,7 +67,7 @@ void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidat
         o->done[4] = 0;
         o->done[5] = 0;
         o->unk3E[0] = 0;
-        w = D_003967D0[o->index].owner;
+        w = gRoomItems[o->index].owner;
         if (w != 0) {
             return;
         }
@@ -127,13 +128,14 @@ void tick_owned_weapon_instance_six_parts_six_wmd_channels_and_matrices_candidat
 }
 #endif
 
-/* Loads weapon w's data for player kind (when it holds something). */
+/* Loads weapon w's data for player kind (when it holds something).
+   Both games. */
 void func_00682750(s32 kind, s32 w) {
     char name[0x100];
     u8 *buf = D_00713FC0[kind];
 
     memset(buf, 0, 0x800);
-    if (D_00476DD0[kind].unkC7C != 0) {
+    if (gPlayers[kind].handItem != 0) {
         sprintf(name, D_0070BEE0, w);
         gfx_decode_image_dispatch(name, buf, 1, 0);
     }

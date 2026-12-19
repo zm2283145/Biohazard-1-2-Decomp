@@ -1,5 +1,7 @@
 /* FILE 2 ONLY | game > not sorted yet > not_sorted_yet_35_f2.c */
-/* Not sorted yet. */
+/* File 2 code that has no folder of its own yet: the scripted motion step 0xD9, effect starters, the crow's hurt steps
+ * (action 3, steps 1 and 2: Crow_HurtAndTakeOffStepF2) and hide step (action 5, step 3: Crow_HideStepF2), the tentacle
+ * tip's glide and death steps, and a model slot that is raised along a curve. */
 
 #include "common.h"
 #include "object.h"
@@ -20,19 +22,17 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void set_variant_f_action_state_and_initialize_counters_candidate(DrawObjFull *o, s32 act, s32 step);
 void select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30(DrawObjFull *o, s32 motion, f32 start);
-void func_006050D0(DrawObjFull *o);
+void Enemy_ForgetTargets();
 void spawn_linked_effects_72_73_74(DrawObjFull *o);
 void request_spatial_actor_sound_bank12(DrawObjFull *o, s32 a, s32 b);
 
 u16 random_number(s32 a);
 f32 flConvertStoR(u16 a);
-Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-    s32 variant, s32 flags, void *update);
-void count_down_effect_callback_delay(Obj250L *e);
+Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
+void Effect_WaitThenStart(Obj250L *e);
 extern u8 D_0071F5A2[];
-Obj250L *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-    s32 variant, s32 flags);
-void update_effect_with_random_yaw(Obj250L *e);
+Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
+void Effect_UpdateSimple(Obj250L *e);
 void func_005B2C80(f32 *pos, s16 life, s32 a, s32 b, f32 scale);
 extern u8 D_0071F5C1[];
 extern u8 D_0071F602[];
@@ -44,15 +44,15 @@ typedef struct {
     s32 pos[3];         /* 0x04 */
     s16 life;           /* 0x10 */
 } EffectRequest;
-void func_00340410(f32 *out, const f32 *a, const f32 *b);
-void func_00340FC0(f32 s, const f32 *dir, const f32 *p, f32 *out);
-extern f32 D_00306338[];
-void func_00340210(s16 rx, s16 ry, s16 rz, Mat44 *m);
+void PointToPoint(f32 *out, const f32 *a, const f32 *b);
+void Vec3_AddScaledDirection(f32 s, const f32 *dir, const f32 *p, f32 *out);
+extern f32 gCameraPos[];
+void Mtx_RotAngles(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 
-void func_005B9FC0(DrawObjFull *o, s32 motion, f32 start);
-void func_005B9AF0(DrawObjFull *o, s32 act, s32 step);
+void Crow_SetMotion(DrawObjFull *o, s32 motion, f32 start);
+void Crow_StartActionF2(DrawObjFull *o, s32 act, s32 step);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 
@@ -90,7 +90,7 @@ typedef struct HitThing {
     s32 unk138;             /* 0x138 */
     u8 pad13C[4];
     u8 unk140;              /* 0x140: how it was hit: 1 or 2 count as a hard hit */
-    u8 handler;             /* 0x141: its entry in D_006F74F0 */
+    u8 handler;             /* 0x141: its entry in gHitEffects */
     u8 pad142;
     u8 unk143;              /* 0x143: bit 4 raises the alarm */
     u8 pad144[0x544 - 0x144];
@@ -101,7 +101,7 @@ typedef struct HitThing {
     u8 padB20[0xB24 - 0xB20];
     struct HitThing *unkB24;    /* 0xB24: the one that hit it */
     u8 padB28[0xB98 - 0xB28];
-    u8 set;                 /* 0xB98: its entry in D_0071A030 */
+    u8 set;                 /* 0xB98: its entry in gEnemySets */
     u8 padB99[2];
     u8 unkB9B;              /* 0xB9B */
     u8 padB9C[2];
@@ -116,9 +116,9 @@ typedef struct HitThing {
     u8 slots[0x10];         /* 0xD1C */
 } HitThing;
 
-extern void (*D_006F74F0[])(HitThing *t, u8 a);
+extern void (*gHitEffects[])(HitThing *t, u8 a);
 extern u8 D_00470090[];
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 
 /* The standing ready-weapon action of a player: takes the weapon out, starts the aim, the fire or the reload
    from the buttons, and counts down the repeat delay. Returns 1 when it started another action. */
@@ -162,7 +162,7 @@ extern u8 D_00470090[];
 void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);
 void unbind_model_slot_and_clear_external_pose_pointer(s32 slot);
 void request_bank2_sound_remapped(f32 *pos, s32 a);
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 
 /* The first time a player enters one of the listed room pairs, raises its event flag and starts the scene's matrix
    curve task and sound; returns the kind it started (2 when the pair was already done, 0 when it is not listed). */
@@ -172,7 +172,8 @@ typedef struct {
     f32 m[16];
 } Pose16;
 
-/* match: the sum as a call keeps the matrix height as the first operand. */
+/* match: the sum as a call keeps the matrix height as the first operand.
+   File 2 only. */
 static inline f32 Raised(f32 height, f32 rise) {
     return height + rise;
 }
@@ -180,16 +181,18 @@ static inline f32 Raised(f32 height, f32 rise) {
 extern MoveKey *D_0024A5F0;         /* the fixed lift keys */
 extern u8 D_00470090[];
 
-/* Plays one motion of action 0x25 once, then returns the actor to its standing action and motion 0x2050. */
-void func_0054DA80(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+/* Step 0xD9 of action 1: plays one scripted motion of the character once, then returns it to its standing action
+   and motion.
+   File 2 only. */
+void Char_StepScriptedMotionD9(DrawObjFull *o) {
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x25;
+        o->motionKind = 0x25;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -208,7 +211,7 @@ void func_0054DA80(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -221,29 +224,31 @@ void func_0054DA80(DrawObjFull *o) {
     }
 }
 
-/* Starts effect 0x62 at ofs with a random turn about Y, counting down `life` first, scaled by scale unless that is
-   1. */
-void func_005B10D0(f32 *ofs, s16 life, f32 scale) {
+/* Starts effect 0x62 at a point with a random turn about the vertical axis, after `life` frames, and scales it
+   unless `scale` is 1.
+   File 2 only. */
+void Effect_StartTurnedDelayed(f32 *ofs, s16 life, f32 scale) {
     Mat44 m;
     Obj250L *fx;
 
     flmatInit((f32 *)&m);
     flmatRotY33((f32 *)&m, flConvertStoR(random_number(1)));
-    fx = create_child_render_work_and_optional_parent_matrix_candidate(&m, ofs, D_0071F5A2[0], 0x62, 0, 0x1A193,
-        count_down_effect_callback_delay);
+    fx = Effect_Spawn(&m, ofs, D_0071F5A2[0], 0x62, 0, 0x1A193,
+        Effect_WaitThenStart);
     if (fx != NULL) {
-        fx->unkC = life;
+        fx->timer0 = life;
         if (scale != 1.0f) {
-            fx->unkB4[2] = scale;
-            fx->unkB4[1] = scale;
-            fx->unkB4[0] = scale;
+            fx->velocity[2] = scale;
+            fx->velocity[1] = scale;
+            fx->velocity[0] = scale;
             fx->unk23E = 4;
         }
     }
 }
 
-/* Starts the effect group a request names: kind 0 the one func_005B2C80 makes, kind 1 effects 0x81 and 0xC2 (the second
-   held for 3), kind 2 effect 0x41 counting down 0x1A. */
+/* Starts the effect group a request names: kind 0 a flame group, kind 1 effects 0x81 and 0xC2 (the second held for
+   3 frames), kind 2 effect 0x41 with a 26-frame delay.
+   File 2 only. */
 void func_005B3A50(EffectRequest *req) {
     f32 at[3];
     Obj250L *fx;
@@ -259,27 +264,27 @@ void func_005B3A50(EffectRequest *req) {
         func_005B2C80(at, life, 1, 1, 1.0f);
         break;
     case 1:
-        create_child_render_work_and_optional_parent_matrix_candidate(NULL, at, D_0071F5C1[0], 0x81, 0, 0x1A193,
-            update_effect_with_random_yaw);
-        fx = create_child_render_work_with_default_callback_tail_adapter_candidate(NULL, at, D_0071F602[0], 0xC2, 0,
+        Effect_Spawn(NULL, at, D_0071F5C1[0], 0x81, 0, 0x1A193,
+            Effect_UpdateSimple);
+        fx = Effect_SpawnStandard(NULL, at, D_0071F602[0], 0xC2, 0,
             0x1A193);
         if (fx != NULL) {
-            fx->unkC = 3;
+            fx->timer0 = 3;
         }
         break;
     case 2:
-        fx = create_child_render_work_and_optional_parent_matrix_candidate(NULL, at, D_0071F581[0], 0x41, 0, 0x1A193,
-            count_down_effect_callback_delay);
+        fx = Effect_Spawn(NULL, at, D_0071F581[0], 0x41, 0, 0x1A193,
+            Effect_WaitThenStart);
         if (fx != NULL) {
-            fx->unkC = 0x1A;
+            fx->timer0 = 0x1A;
         }
         break;
     }
 }
 
-/* Starts effect 0x62 at a random point near the matrix (42 to 57 across and 109 to 140 up in its own frame), moved 30
-   units along the direction func_00340410 gives from the camera. */
-void func_005B3BF0(Mat44 *m) {
+/* Starts effect 0x62 at a random point near an actor's matrix, moved 30 units toward the camera.
+   File 2 only. */
+void Effect_StartNearMatrixTowardCamera(Mat44 *m) {
     f32 at[3];
     f32 dir[3];
     u16 r;
@@ -292,98 +297,105 @@ void func_005B3BF0(Mat44 *m) {
     at[0] += m->m[3][0];
     at[1] += m->m[3][1];
     at[2] += m->m[3][2];
-    func_00340410(dir, D_00306338, at);
-    func_00340FC0(30.0f, dir, at, at);
-    create_child_render_work_with_default_callback_tail_adapter_candidate(NULL, at, D_0071F5A2[0], 0x62, 0, 0x1A193);
+    PointToPoint(dir, gCameraPos, at);
+    Vec3_AddScaledDirection(30.0f, dir, at, at);
+    Effect_SpawnStandard(NULL, at, D_0071F5A2[0], 0x62, 0, 0x1A193);
 }
 
-/* Starts three ground effects (0x28 with a random spin, 0x29, 0x2A) 1 above the floor under the thing's point moved by
-   ofs, all turned a quarter about X and Y. */
-void func_005B3F50(DrawObjFull *o, f32 *ofs) {
+/* Starts three ground effects (0x28 with a random spin, 0x29 and 0x2A) just above the floor under a point, all
+   turned a quarter turn.
+   File 2 only. */
+void Effect_StartThreeGroundEffects(DrawObjFull *o, f32 *ofs) {
     Mat44 m;
     f32 at[3];
     u8 kind;
     Obj250L *fx;
 
     flmatInit((f32 *)&m);
-    func_00340210(0x4000, 0x4000, 0, &m);
-    func_003404F0(at, o->unk38, ofs);
+    Mtx_RotAngles(0x4000, 0x4000, 0, &m);
+    func_003404F0(at, o->pos, ofs);
     at[1] += 100.0f;
     at[1] = 1.0f + Coll_GetFloorHeight(at, &kind, 0xFF);
-    fx = create_child_render_work_and_optional_parent_matrix_candidate(&m, at, -1, 0x28, 0, 0x1A193,
-        update_effect_with_random_yaw);
+    fx = Effect_Spawn(&m, at, -1, 0x28, 0, 0x1A193,
+        Effect_UpdateSimple);
     if (fx != NULL) {
         FIELD(fx, s16, 0x94) = random_number(1);
         fx->unk23E = 2;
     }
-    create_child_render_work_with_default_callback_tail_adapter_candidate(&m, at, -1, 0x29, 0, 0x1A193);
-    create_child_render_work_with_default_callback_tail_adapter_candidate(&m, at, 0, 0x2A, 0, 0x1A193);
+    Effect_SpawnStandard(&m, at, -1, 0x29, 0, 0x1A193);
+    Effect_SpawnStandard(&m, at, 0, 0x2A, 0, 0x1A193);
 }
 
-/* Plays motions 0x18, 0x14 and 0x16 one after another, then 7 from frame 20, and hands over to action 1 step 8. */
-void func_005B85D0(DrawObjFull *o) {
+/* Action 3, steps 1 and 2: plays motions 0x18, 0x14 and 0x16 one after another, then takes to the air (action 1,
+   step 8) with motion 7 from frame 20.
+   File 2 only. */
+void Crow_HurtAndTakeOffStepF2(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        func_005B9FC0(o, 0x18, 0.0f);
+        Crow_SetMotion(o, 0x18, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
             o->act[2]++;
-            func_005B9FC0(o, 0x14, 0.0f);
+            Crow_SetMotion(o, 0x14, 0.0f);
         }
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
             o->act[2]++;
-            func_005B9FC0(o, 0x16, 0.0f);
+            Crow_SetMotion(o, 0x16, 0.0f);
         }
         break;
     case 3:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
-            func_005B9FC0(o, 7, 20.0f);
+            Crow_SetMotion(o, 7, 20.0f);
             activate_actor_animation_track_banks(o);
-            func_005B9AF0(o, 1, 8);
+            Crow_StartActionF2(o, 1, 8);
         }
         break;
     }
 }
 
-/* Hides the actor and sets its flags and opacity for the hidden state. */
-void func_005B9640(Thing *t) {
+/* Action 5, step 3: hides the crow, takes it out of play and marks its set.
+   File 2 only. */
+void Crow_HideStepF2(Thing *t) {
     t->visible = 0;
-    t->unk54A = 0x1F;
-    t->unk32 = 0xFF;
-    t->unkBA5 = 1;
-    t->unkC94 |= 0x209;
+    t->moveFlags = 0x1F;
+    t->noHitTimer = 0xFF;
+    t->noFloor = 1;
+    t->enemyFlags |= 0x209;
     FIELD(t, u8, 0xC48) = 3;
     D_0071A05A[t->set * 96] = 3;
 }
 
-/* Moves an enemy by its velocity (0x4E4) turned to its heading, at its x and z scale unless bit 3 of unk54A is set
-   (which this clears), and times the factor at 0xF0. */
-void func_005BA1B0(Thing *t) {
+/* Moves the crow by what its motion moves it this frame, turned by its heading and scaled by its size and speed.
+   File 2 only. */
+void Crow_MoveByMotionStepF2(Thing *t) {
     Mat44 turn;
     Mat44 scale;
     f32 move[3];
 
     flmatInit((f32 *)&turn);
     func_00340310(0, t->rot[1], 0, &turn);
-    if (!(t->unk54A & 8)) {
+    if (!(t->moveFlags & 8)) {
         flmatMakeScale((f32 *)&scale, t->scale[0], 1.0f, t->scale[2]);
         flmatMul2((f32 *)&turn, (f32 *)&scale);
     }
-    t->unk54A &= ~8;
-    flvecApplyMat33(move, t->unk4E4, (f32 *)&turn);
-    move[0] *= t->unkF0;
-    move[1] *= t->unkF0;
-    move[2] *= t->unkF0;
+    t->moveFlags &= ~8;
+    flvecApplyMat33(move, t->rootMove, (f32 *)&turn);
+    move[0] *= t->moveScale;
+    move[1] *= t->moveScale;
+    move[2] *= t->moveScale;
     t->pos[0] += move[0];
     t->pos[1] += move[1];
     t->pos[2] += move[2];
 }
 
-void func_005BB0D0(DrawObjFull *o) {
+/* Glides the tentacle tip over 20 frames to the place and heading another player sent, then puts it back in the
+   action it had saved.
+   File 2 only. */
+void TentacleTip_GlideToSentPose(DrawObjFull *o) {
     ActorLerp *l = (ActorLerp *)o;
 
     FIELD(o, s16, 0x546) = 5;
@@ -409,29 +421,31 @@ void func_005BB0D0(DrawObjFull *o) {
         func_3404F0((f32 *)((u8 *)o + 0x38), l->delta, (f32 *)((u8 *)o + 0x38));
         o->unk92 = o->unk92 + l->turn;
         if (--l->count <= 0) {
-            *(Vec3 *)o->unk38 = *(Vec3 *)l->savedPos;
+            *(Vec3 *)o->pos = *(Vec3 *)l->savedPos;
             o->unk92 = l->savedYaw;
             o->act[0] = l->saved[0];
             o->act[1] = l->saved[1];
             o->act[2] = l->saved[2];
             o->act[3] = l->saved[3];
-            o->unkC = l->savedC;
-            o->unkE = l->savedE;
+            o->timer0 = l->savedC;
+            o->timer1 = l->savedE;
         }
         break;
     }
 }
 
-/* Starts motion 0xA with linked effects and a sound, then sends the actor to action 4 when the animation ends. */
-void func_005BBA40(DrawObjFull *o) {
+/* The tentacle tip's death: plays motion 0xA with its linked effects and a sound, drops its target and health, and
+   goes to action 4, step 3 when the motion ends.
+   File 2 only. */
+void TentacleTip_DieMotionA(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
         select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30(o, 0xA, 0.0f);
-        func_006050D0(o);
+        Enemy_ForgetTargets(o);
         spawn_linked_effects_72_73_74(o);
         request_spatial_actor_sound_bank12(o, 0xC, 0);
-        o->unk544 = 0;
+        o->hp = 0;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
@@ -441,16 +455,18 @@ void func_005BBA40(DrawObjFull *o) {
     }
 }
 
-/* Starts motion 0xB with linked effects and a sound, then sends the actor to action 4 when the animation ends. */
-void func_005BBAF0(DrawObjFull *o) {
+/* The tentacle tip's death: plays motion 0xB with its linked effects and a sound, drops its target and health, and
+   goes to action 4, step 3 when the motion ends.
+   File 2 only. */
+void TentacleTip_DieMotionB(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
         select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30(o, 0xB, 0.0f);
-        func_006050D0(o);
+        Enemy_ForgetTargets(o);
         spawn_linked_effects_72_73_74(o);
         request_spatial_actor_sound_bank12(o, 0xC, 0);
-        o->unk544 = 0;
+        o->hp = 0;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
@@ -462,7 +478,10 @@ void func_005BBAF0(DrawObjFull *o) {
 
 #pragma push
 #pragma opt_loop_invariants off
-void func_0070B2B0(SlotTask *t) {
+/* A task that raises a model slot along a keyframed curve, with a sound at the start, and unbinds the slot when the
+   curve ends.
+   File 2 only. */
+void ModelSlot_RaiseAlongCurve(SlotTask *t) {
     u8 *base = D_00470090;
     MoveKey *key;
     f32 y;
@@ -478,7 +497,7 @@ void func_0070B2B0(SlotTask *t) {
         request_bank2_sound_remapped(NULL, 0x9B);
         break;
     case 1:
-        for (i = 0; i < D_0030659C[0] + 1; i++) {
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
             key = &D_0024A5F0[t->key];
             y = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
             y += key[0].offset;
@@ -499,7 +518,7 @@ void func_0070B2B0(SlotTask *t) {
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
         *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }

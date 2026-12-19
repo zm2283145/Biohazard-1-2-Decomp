@@ -43,41 +43,45 @@ typedef struct {
     s16 curZ;           /* 0xD3C: current interpolated Z angle */
 } LickerTrackView;
 
-extern f32 D_00239CE4;
-extern f32 D_00239E18;
-extern u8 D_0023BF7C;
+extern f32 kTinyX;
+extern f32 kTwoPi;
+extern u8 gFrameStep;
 extern Vec3 D_006DBD50;
 extern f32 D_00239E80;
 extern f32 D_00239E14;
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
-void func_00340410(f32 *out, f32 *a, f32 *b);
+void PointToPoint(f32 *out, f32 *a, f32 *b);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-void func_003405D0(f32 *out, const f32 *in, f32 scale);
+void Vec3_Scale(f32 *out, const f32 *in, f32 scale);
 s16 func_00346C50(const f32 *from, const f32 *to);
-s32 probe_four_cardinal_surfaces_and_return_selected_yaw_difference_candidate(Thing *t, f32 *normalOut, f32 *pointOut);
-void reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate(HitThing *t, f32 *vec);
+s32 Licker_ProbeSurfaces(Thing *t, f32 *normalOut, f32 *pointOut);
+void Char_BounceHeadingOffWall(HitThing *t, f32 *vec);
 #ifdef VERSION_F2
 void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(Thing *t, s32 motion, f32 start);
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950(Thing *t, u8 act, u8 step);
+/* File 2 only. */
 static inline void Licker_RequestMotion(Thing *t, s32 motion, f32 start) {
     request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(t, motion, start);
 }
+/* File 2 only. */
 static inline void Licker_SetAction(Thing *t, s32 act, s32 step) {
     transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950(t, act, step);
 }
 #else
 void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(Thing *t, s32 motion, f32 start);
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(Thing *t, s32 act, s32 step);
+/* File 1 only. */
 static inline void Licker_RequestMotion(Thing *t, s32 motion, f32 start) {
     request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, motion, start);
 }
+/* File 1 only. */
 static inline void Licker_SetAction(Thing *t, s32 act, s32 step) {
     transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, act, step);
 }
 #endif
-void set_ballistic_timer(Thing *t, f32 height, f32 speed);
-void tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate(Thing *t);
+void Licker_StartFall(Thing *t, f32 height, f32 speed);
+void Licker_LeaveRestingPoseStep(Thing *t);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
 f32 Coll_GetFloorHeight(f32 *pos, u8 *kind, s32 want);

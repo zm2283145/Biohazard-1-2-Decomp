@@ -120,6 +120,12 @@ OFFSET_CHECK(SoftKeyboard, stepKeyLast, VER(0x665, 0x669));
 typedef char SK_USB_STATE_SIZE_check[(&((SoftKeyboard *)0)->stepKeyLast + 1 - &((SoftKeyboard *)0)->usbKey
                                       == SK_USB_STATE_SIZE) ? 1 : -1];
 
+/* candIdx to the end of clauseAfter: the conversion's state, which sk_conv_init clears as one. */
+#define SK_CONVERSION_SIZE 0x514
+typedef char SK_CONVERSION_SIZE_check[
+    ((char *)&((SoftKeyboard *)0)->clauseAfter + sizeof(((SoftKeyboard *)0)->clauseAfter)
+     - (char *)&((SoftKeyboard *)0)->candIdx == SK_CONVERSION_SIZE) ? 1 : -1];
+
 extern SoftKeyboard *lpSKey;
 
 #endif

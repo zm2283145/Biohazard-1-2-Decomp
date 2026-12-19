@@ -12,7 +12,7 @@
 #include "thing.h"
 #include "game.h"
 
-extern RoomObjRec D_00395720[];
+extern RoomObjRec gRoomObjects[];
 extern s8 D_24B1AC;
 #define D_0039721C (*(s16 *)0x39721C)
 #define D_0039721E (*(s16 *)0x39721E)
@@ -40,8 +40,8 @@ void func_00689620(RoomObjView *o);
 typedef struct {
     void *fn[4];
 } ItemUpdateTable;
-extern s8 D_24B1A8;
-extern s8 D_24B1A4;
+extern s8 gRoomObjectsActive;
+extern s8 gRoomObjectsPlaced;
 extern s8 D_24B19C;
 extern ItemUpdateTable D_00726E30;
 void RoomObj_MakeThing(RoomObjRec *r);
@@ -53,11 +53,12 @@ extern u32 D_00395EB0[];
 void *memcpy(void *dst, const void *src, u32 n);
 
 extern u32 D_24AFCC;
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 s32 func_0068BDF0(RoomObjRec *r, s32 who);
 
 /* Claims the first free record of the room object table (slot 0 is never used) for the given room; returns it, or NULL
-   when 15 are already in use. */
+   when 15 are already in use.
+   File 2 only. */
 RoomObjRec *func_00688890(s8 room, s8 unk2) {
     s32 i;
     RoomObjRec *r;
@@ -66,7 +67,7 @@ RoomObjRec *func_00688890(s8 room, s8 unk2) {
         return NULL;
     }
     for (i = 1; i < 16; i++) {
-        r = &D_00395720[i];
+        r = &gRoomObjects[i];
         if (r->used == 0) {
             memset(r, 0, sizeof(RoomObjRec));
             r->used = 1;
@@ -81,7 +82,8 @@ RoomObjRec *func_00688890(s8 room, s8 unk2) {
 }
 
 /* Updates a room object record: gets its position (RoomObj_GetPos), copies it into the record and into the record's slot,
-   queries the floor under it and refreshes the collision proxies (func_00689620). */
+   queries the floor under it and refreshes the collision proxies (func_00689620).
+   File 2 only. */
 void func_00688950(RoomObjView *o) {
     Vec3 pos;
 
@@ -98,13 +100,14 @@ void func_00688950(RoomObjView *o) {
 }
 
 /* Puts the room objects of the current room in place: clears the links and counters of every record in use, makes the
-   object and collision of those that belong to this room and are switched on, then rebuilds the grid. */
+   object and collision of those that belong to this room and are switched on, then rebuilds the grid.
+   File 2 only. */
 void func_00688AE0(void) {
     s32 i;
     RoomObjRec *rec;
 
     func_005E8600();
-    rec = D_00395720;
+    rec = gRoomObjects;
     for (i = 0; i < 16; i++, rec++) {
         if (rec->used == 0) {
             continue;
@@ -117,10 +120,10 @@ void func_00688AE0(void) {
         rec->flags &= ~2;
         rec->unk1B = 0;
         rec->unk27 = 0;
-        if (D_24B1A8 != 0 && (rec->flags & 1) && rec->room == D_00306590.unk1C) {
+        if (gRoomObjectsActive != 0 && (rec->flags & 1) && rec->room == gOptions.room) {
             RoomObj_MakeThing(rec);
             RoomObj_AddCollision(rec);
-            D_24B1A4++;
+            gRoomObjectsPlaced++;
         }
     }
     func_006899A0();
@@ -128,7 +131,8 @@ void func_00688AE0(void) {
 }
 
 /* Takes a free item object and sets it up with the given item id and model, the update function for its kind, no turn,
-   scale 1 and position 0; NULL when none is free. */
+   scale 1 and position 0; NULL when none is free.
+   File 2 only. */
 ItemObj *func_00688EF0(s16 id, s32 kind, s32 model) {
     ItemUpdateTable table;
     ItemObj *o;
@@ -138,7 +142,7 @@ ItemObj *func_00688EF0(s16 id, s32 kind, s32 model) {
         return NULL;
     }
     o->active = 1;
-    o->unk1 = 0;
+    o->modelLoaded = 0;
     o->unk2 = 8;
     o->id = id;
     o->unk4 = 2;
@@ -160,7 +164,8 @@ ItemObj *func_00688EF0(s16 id, s32 kind, s32 model) {
 }
 
 /* Rebuilds the table of blocked grid cells: copies the base table, then sets the cells under every room object of the
-   current room that has flag 1. */
+   current room that has flag 1.
+   File 2 only. */
 void func_006899A0(void) {
     s32 i;
     s32 col;
@@ -171,9 +176,9 @@ void func_006899A0(void) {
     RoomObjRec *r;
 
     memcpy(D_007586C0, D_00395EB0, 0x480);
-    r = D_00395720;
+    r = gRoomObjects;
     for (i = 0; i < 16; i++, r++) {
-        if (r->used != 0 && (r->flags & 1) && r->room == D_00306590.unk1C) {
+        if (r->used != 0 && (r->flags & 1) && r->room == gOptions.room) {
             col = r->unk16;
             colEnd = col + r->unk1D;
             row0 = r->unk17;
@@ -187,18 +192,20 @@ void func_006899A0(void) {
     }
 }
 
-/* Sets one of the low four bits of unk19 in a room object that is in use. */
+/* Sets one of the low four bits of unk19 in a room object that is in use.
+   File 2 only. */
 void func_0068AA40(u8 idx, u8 bit) {
-    RoomObjRec *e = &D_00395720[idx & 0x1F];
+    RoomObjRec *e = &gRoomObjects[idx & 0x1F];
 
     if (e->used != 0) {
         e->unk19 |= (u8)(1 << (bit & 3));
     }
 }
 
-/* Clears one of the low four bits of unk19 in a room object that is in use. */
+/* Clears one of the low four bits of unk19 in a room object that is in use.
+   File 2 only. */
 void func_0068AA90(u8 idx, u8 bit) {
-    RoomObjRec *e = &D_00395720[idx & 0x1F];
+    RoomObjRec *e = &gRoomObjects[idx & 0x1F];
 
     if (e->used != 0) {
         e->unk19 &= (u8)~(1 << (bit & 3));
@@ -206,11 +213,12 @@ void func_0068AA90(u8 idx, u8 bit) {
 }
 
 /* Whether a player can step on the room object: it is in use, not flagged 2 or 0x40, has 0 at 0x1C and 0x28 and holds
-   no more players than its limit (0x24). */
+   no more players than its limit (0x24).
+   File 2 only. */
 s32 func_0068AAE0(s32 id, s32 who) {
     RoomObjRec *r;
 
-    r = &D_00395720[(u8)id & 0x1F];
+    r = &gRoomObjects[(u8)id & 0x1F];
     if (r->used == 0) {
         return 0;
     }
@@ -230,13 +238,14 @@ s32 func_0068AAE0(s32 id, s32 who) {
 }
 
 /* Returns half of the room object's value at 0x1E when it is in use, not flagged 2 or 0x40 and can take the player too
-   (limit at 0x24), otherwise 0. */
+   (limit at 0x24), otherwise 0.
+   File 2 only. */
 s8 func_0068AE00(s32 id, ActorF2 *a) {
     s8 half;
     RoomObjRec *r;
 
     half = 0;
-    r = &D_00395720[(u8)id & 0x1F];
+    r = &gRoomObjects[(u8)id & 0x1F];
     if (r == NULL || r->used == 0) {
         return 0;
     }
@@ -253,20 +262,21 @@ s8 func_0068AE00(s32 id, ActorF2 *a) {
 }
 
 /* Moves a character's bit in the room objects' masks (0x19): sets it on the object it enters and clears it on the one
-   it leaves, when they differ and are in use. */
+   it leaves, when they differ and are in use.
+   File 2 only. */
 void func_0068AF40(s8 enter, s8 leave, s32 who) {
     RoomObjRec *r;
 
     if (enter != leave) {
         if (enter >= 0) {
-            r = &D_00395720[enter & 0x1F];
+            r = &gRoomObjects[enter & 0x1F];
             if (r == NULL || r->used == 0) {
                 return;
             }
             r->unk19 |= 1 << ((u8)who & 3);
         }
         if (leave >= 0) {
-            r = &D_00395720[leave & 0x1F];
+            r = &gRoomObjects[leave & 0x1F];
             if (r == NULL || r->used == 0) {
                 return;
             }
@@ -275,9 +285,10 @@ void func_0068AF40(s8 enter, s8 leave, s32 who) {
     }
 }
 
-/* Returns 50 units times a room object's value, or 0 when the object is not in use or has flag 4. */
+/* Returns 50 units times a room object's value, or 0 when the object is not in use or has flag 4.
+   File 2 only. */
 f32 func_0068B270(u8 idx) {
-    RoomObjRec *e = &D_00395720[idx & 0x1F];
+    RoomObjRec *e = &gRoomObjects[idx & 0x1F];
 
     if (e->used == 0) {
         return 0.0f;
@@ -289,7 +300,8 @@ f32 func_0068B270(u8 idx) {
 }
 
 /* Returns 1 when the grid column after the room object is inside the grid and free in every row it covers, otherwise
-   0. */
+   0.
+   File 2 only. */
 s32 func_0068B420(RoomObjRec *r) {
     s32 row;
     s32 col;
@@ -317,7 +329,8 @@ s32 func_0068B420(RoomObjRec *r) {
 }
 
 /* Returns 1 when the grid column before the room object is inside the grid and free in every row it covers, otherwise
-   0. */
+   0.
+   File 2 only. */
 s32 f2_func_0068B4E0(RoomObjRec *r) {
     s32 col;
     s32 row;
@@ -345,7 +358,8 @@ s32 f2_func_0068B4E0(RoomObjRec *r) {
 }
 
 /* Returns 1 when the grid row after the room object is inside the grid and free in every column it covers, otherwise
-   0. */
+   0.
+   File 2 only. */
 s32 func_0068B590(RoomObjRec *r) {
     s32 col;
     s32 row;
@@ -371,7 +385,8 @@ s32 func_0068B590(RoomObjRec *r) {
 }
 
 /* Returns 1 when the grid row before the room object is inside the grid and free in every column it covers, otherwise
-   0. */
+   0.
+   File 2 only. */
 s32 func_0068B650(RoomObjRec *r) {
     s32 col;
     s32 row;
@@ -396,9 +411,10 @@ s32 func_0068B650(RoomObjRec *r) {
     return 1;
 }
 
-/* Clears a bit of unk28 in a room object that is in use, and its unk1C once no bit is left. */
+/* Clears a bit of unk28 in a room object that is in use, and its unk1C once no bit is left.
+   File 2 only. */
 void func_0068B880(u8 idx, u8 bit) {
-    RoomObjRec *e = &D_00395720[idx & 0x1F];
+    RoomObjRec *e = &gRoomObjects[idx & 0x1F];
 
     if (e->used != 0) {
         e->unk28 &= (u8)~(1 << bit);
@@ -410,14 +426,15 @@ void func_0068B880(u8 idx, u8 bit) {
 #ifdef NON_MATCHING
 
 /* Tells how a room object record can be used by the given actor: 1 when it is free or flagged 0x10, 2 to 6 by its flags, the side the actor faces and the slot tests, 0 when usable.
-   Draft, 14 words off: registers at the start and the layout of the side test. */
+   Draft, 14 words off: registers at the start and the layout of the side test.
+   File 2 only. */
 s32 func_0068B920(s32 id, ActorF2 *a) {
     s32 result;
     RoomObjRec *rec;
     s32 heading;
     u8 sides;
 
-    rec = &D_00395720[(u8)id & 0x1F];
+    rec = &gRoomObjects[(u8)id & 0x1F];
     result = 1;
     if (rec->used == 0) {
         return result;
@@ -455,12 +472,13 @@ s32 func_0068B920(s32 id, ActorF2 *a) {
 
 /* Records the direction an actor faces toward the room object with the given id: keeps the facing quarter, if the
    object allows it, as its push direction (0x1B) and sets the actor's bit in its mask (0x27), unless others already
-   push it another way. */
+   push it another way.
+   File 2 only. */
 void func_0068BA70(s32 id, ActorF2 *a) {
     RoomObjRec *r;
     u8 dir;
 
-    if (a == NULL || (r = &D_00395720[(u8)id & 0x1F]) == NULL || r->used == 0) {
+    if (a == NULL || (r = &gRoomObjects[(u8)id & 0x1F]) == NULL || r->used == 0) {
         return;
     }
     dir = (1 << (((u16)a->rot[1] + 0x2000) / 0x4000 & 3)) & r->unk18;
@@ -471,7 +489,8 @@ void func_0068BA70(s32 id, ActorF2 *a) {
 }
 
 /* Whether the right number of players push the room object (its mask at 0x27): at least unk25, with character 1
-   counting as two, and at most unk26 heads. */
+   counting as two, and at most unk26 heads.
+   File 2 only. */
 s32 func_0068BC10(s32 id) {
     u32 i;
     s32 count;
@@ -479,7 +498,7 @@ s32 func_0068BC10(s32 id) {
     RoomObjRec *r;
 
     count = 0;
-    r = &D_00395720[(u8)id & 0x1F];
+    r = &gRoomObjects[(u8)id & 0x1F];
     weight = 0;
     if (r->used == 0) {
         return 0;
@@ -487,7 +506,7 @@ s32 func_0068BC10(s32 id) {
     for (i = 0; i < D_24AFCC; i++) {
         if (r->unk27 & (1 << i)) {
             count++;
-            weight += D_00476DD0[i].unkB98 == 1 ? 2 : 1;
+            weight += gPlayers[i].character == 1 ? 2 : 1;
         }
     }
     if (weight >= r->unk25 && count <= r->unk26) {

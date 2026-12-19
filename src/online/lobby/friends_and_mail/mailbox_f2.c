@@ -13,22 +13,23 @@
 
 extern u8 D_005FE658[];
 s32 Mailbox_StepBuildList(NetF2Work *work, NetF2Dialog *d);
-s32 Mailbox_StepList(u8 *w, u8 *step);
+s32 Mailbox_StepList();
 s32 Mailbox_StepBuildMessageMenu(NetF2Work *w, NetF2Dialog *d);
-s32 Mailbox_StepMessageMenu(u8 *w, u8 *step);
+s32 Mailbox_StepMessageMenu();
 s32 Mailbox_StepWriteMail(u8 *w, NetF2Dialog *d);
 s32 Mailbox_StepUserSearch(NetF2Work *work, NetF2Dialog *d);
-s32 WriteMail_RunInDialog(u8 *w, u8 *step);
-s32 Mailbox_StepBlockSender(u8 *w, u8 *step);
-s32 Mailbox_StepAddSenderToFriends(u8 *w, u8 *step);
-s32 func_00542E70();
+s32 WriteMail_RunInDialog();
+s32 Mailbox_StepBlockSender();
+s32 Mailbox_StepAddSenderToFriends();
+void FriendData_CopyToTemp(void);
 s32 ui_alloc_render_record(void *, s32);
 void Mailbox_BuildWidgets(u8 *owner, s8 kind);
 extern u8 D_0062EBB0[];
 extern WidgetDef *D_005EBDA0[];
 extern s16 D_005EBDB0[];
 
-/* Opens the received mail screen from the floor menu, at its first step. */
+/* Opens the received mail screen from the floor menu, at its first step.
+   File 2 only. */
 void Mailbox_Open(NetF2Work *w) {
     w->unk1 = 3;
     memset(D_005FE658, 0, 0x18);
@@ -36,7 +37,8 @@ void Mailbox_Open(NetF2Work *w) {
 
 #pragma push
 #pragma opt_propagation off /* match: keeps the step pointer in a register */
-/* Runs one frame of the received mail screen: the step it is on. */
+/* Runs one frame of the received mail screen: the step it is on.
+   File 2 only. */
 s32 Mailbox_Run(u8 *w) {
     u8 *step = D_005FE658;
     s32 r = 0;
@@ -75,16 +77,18 @@ s32 Mailbox_Run(u8 *w) {
 
 #pragma pop
 
-/* Leaves the received mail screen for the floor menu. */
+/* Leaves the received mail screen for the floor menu.
+   File 2 only. */
 void Mailbox_Close(NetF2Work *work) {
     work->unk1 = 0;
-    work->unkE = 0;
-    work->unkF = 0;
-    work->unk10 = 0;
-    work->unk11 = 0;
+    work->step = 0;
+    work->step2 = 0;
+    work->step3 = 0;
+    work->step4 = 0;
 }
 
-/* Puts the cursor on the first mail, or on the write mail row when there is none, and builds the list. */
+/* Puts the cursor on the first mail, or on the write mail row when there is none, and builds the list.
+   File 2 only. */
 s32 Mailbox_StepBuildList(NetF2Work *work, NetF2Dialog *d) {
     d->state++;
     if (FIELD(work, u8, 0x9C6) != 0) {
@@ -94,13 +98,14 @@ s32 Mailbox_StepBuildList(NetF2Work *work, NetF2Dialog *d) {
     }
     d->top = 0;
     FIELD(d, s16, 0xE) = 0;
-    func_00542E70();
+    FriendData_CopyToTemp();
     Mailbox_BuildWidgets((u8 *)d, 0);
     ui_alloc_render_record(d, 0);
     return -1;
 }
 
-/* After a short wait, builds the menu for the mail picked. */
+/* After a short wait, builds the menu for the mail picked.
+   File 2 only. */
 s32 Mailbox_StepBuildMessageMenu(NetF2Work *w, NetF2Dialog *d) {
     d->timer--;
     if (d->timer >= 0) {
@@ -116,7 +121,8 @@ s32 Mailbox_StepBuildMessageMenu(NetF2Work *w, NetF2Dialog *d) {
 }
 
 /* Keeps the cursor on a kept mail or a row below the list: up from there goes to the last mail, down past the last
-   mail leaves the list. */
+   mail leaves the list.
+   File 2 only. */
 s32 Mailbox_ClampCursor(u8 idx, u8 cur) {
     if (idx < 8) {
         if (idx < cur) {
@@ -140,7 +146,8 @@ s32 Mailbox_ClampCursor(u8 idx, u8 cur) {
     return idx;
 }
 
-/* Runs the write mail screen; when it ends, goes back to the menu of the mail picked. */
+/* Runs the write mail screen; when it ends, goes back to the menu of the mail picked.
+   File 2 only. */
 s32 Mailbox_StepWriteMail(u8 *w, NetF2Dialog *d) {
     if (WriteMail_Step(w, 0) != 0) {
         d->state = 2;
@@ -149,7 +156,8 @@ s32 Mailbox_StepWriteMail(u8 *w, NetF2Dialog *d) {
     return -1;
 }
 
-/* Runs the user search screen; when it ends, goes back to the mail list. */
+/* Runs the user search screen; when it ends, goes back to the mail list.
+   File 2 only. */
 s32 Mailbox_StepUserSearch(NetF2Work *work, NetF2Dialog *d) {
     if (UserSearch_Step(work) != 0) {
         d->state = 0;
@@ -158,7 +166,8 @@ s32 Mailbox_StepUserSearch(NetF2Work *work, NetF2Dialog *d) {
     return -1;
 }
 
-/* Builds the widgets of the received mail screen from one of its two tables. */
+/* Builds the widgets of the received mail screen from one of its two tables.
+   File 2 only. */
 void Mailbox_BuildWidgets(u8 *owner, s8 kind) {
     WidgetDef *d;
     NetWidget *o;
@@ -169,46 +178,47 @@ void Mailbox_BuildWidgets(u8 *owner, s8 kind) {
         if (o == 0) {
             return;
         }
-        o->unk0 = 1;
-        o->unk1 = 1;
-        o->unk22 = d->kind;
-        o->unkC = d->fn;
+        o->inUse = 1;
+        o->drawn = 1;
+        o->pic = d->kind;
+        o->task = d->fn;
         o->unk3 = d->chan;
         o->unk10 = owner;
-        o->unk26 = D_005EBD40[d->pos].x;
-        o->unk28 = D_005EBD40[d->pos].y;
+        o->x = D_005EBD40[d->pos].x;
+        o->y = D_005EBD40[d->pos].y;
     }
     spawn_room_header_widget(0xD);
     enable_special_black_overlay_pass();
 }
 
-/* Widget callback: the cursor beside the chosen row (8 is write mail, 9 is user search), with its scrolling shine. */
+/* Widget callback: the cursor beside the chosen row (8 is write mail, 9 is user search), with its scrolling shine.
+   File 2 only. */
 void Mailbox_DrawCursor(NetWidget *w) {
     NetF2Dialog *d = w->unk10;
 
-    if (w->unk4 == 0) {
-        w->unk4++;
+    if (w->step == 0) {
+        w->step++;
         if (w->unk3 != 0) {
-            w->unk24 |= 0x400;
-            w->unk2C = 0xFF804000;
-            w->unk3A = 1;
+            w->flags |= 0x400;
+            w->colour = 0xFF804000;
+            w->fadeSpeed = 1;
         }
     }
-    w->unk1 = 1;
+    w->drawn = 1;
     if (d->sel == 8 || d->sel == 9) {
-        w->unk22 = 0x7D;
-        w->unk26 = 0xD0;
+        w->pic = 0x7D;
+        w->x = 0xD0;
     } else {
-        w->unk22 = 0x6D;
-        w->unk26 = 0x28;
+        w->pic = 0x6D;
+        w->x = 0x28;
     }
-    w->unk28 = D_005EBDB0[d->sel];
+    w->y = D_005EBDB0[d->sel];
     if (w->unk3 != 0) {
-        *(u16 *)&w->unk22 += 1;
+        *(u16 *)&w->pic += 1;
         w->unk42 = 0;
         w->unk44 = 0x40;
         w->unk46 = 0x40;
-        w->unk40 = w->unk40 - w->unk3A;
-        w->unk40 &= 0x3F;
+        w->fade = w->fade - w->fadeSpeed;
+        w->fade &= 0x3F;
     }
 }

@@ -7,7 +7,8 @@
 #include "capcom/arena.h"
 #include "capcom/libkernl_2.h"
 
-/* Turns every '/' of a path into a backslash. */
+/* Turns every '/' of a path into a backslash.
+   Both games. */
 // src: MH2 0x0030E420
 // src: MH1 0x0022FE10
 s32 SlashToBackslash(char *path) {
@@ -21,7 +22,8 @@ s32 SlashToBackslash(char *path) {
 }
 
 /* The network code's log, compiled out: it does nothing. Its callers pass three numbers
- * before the format and its arguments (seen: 1, 26 or 27, 1, and 1, 7, 0). */
+ * before the format and its arguments (seen: 1, 26 or 27, 1, and 1, 7, 0).
+ * Both games. */
 // src: MH2 0x0030E460
 // src: MH1 0x0022FE50
 void InetDbgPrint(s32 level, s32 id, s32 flags, char *format, ...) {

@@ -3,7 +3,7 @@
 #include "common.h"
 #include "netwk_ver.h"
 
-/* The match just played, as func_0054ED50 (netwk) fills it when the game ends: the fields the message sends. */
+/* The match just played, as SubtitlePack_Append (netwk) fills it when the game ends: the fields the message sends. */
 typedef struct {
     u8 unk0, unk1, unk2, unk3;
     u32 unk4;                       /* 0x4 */
@@ -45,7 +45,8 @@ u32 strlen(const char *);
 #pragma push
 #pragma opt_propagation off
 /* Answers the server's 0x6138 with the match record, or with result 0xFF when there is none.
-   match: with copy propagation on, mwcc reads the first field by address instead of through r */
+   match: with copy propagation on, mwcc reads the first field by address instead of through r
+   Both games. */
 void func_00556C90(void) {
     NetMatchRecord *r = D_0064CA94;
 

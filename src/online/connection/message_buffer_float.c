@@ -9,7 +9,9 @@ void CngNet_MSG_Write(CNGMSG *m, u8 *src, int n);
 
 void CngNet_MSG_Read(CNGMSG *m, u8 *dst, int n);
 
-/* Appends a float to a message. */
+/* CngNet_MSG_WriteFloat32: in-game network library, message write float 32.
+   Appends a float to a message.
+   Both games. */
 // src: MH1 0x0022C950
 void CngNet_MSG_WriteFloat32(CNGMSG *m, f32 v) {
     /* match: the original stores v to the stack twice; without the self-assignment there is only one store. */
@@ -17,7 +19,9 @@ void CngNet_MSG_WriteFloat32(CNGMSG *m, f32 v) {
     CngNet_MSG_Write(m, (u8 *)&v, 4);
 }
 
-/* Reads a float from a message. */
+/* CngNet_MSG_ReadFloat32: in-game network library, message read float 32.
+   Reads a float from a message.
+   Both games. */
 // src: MH1 0x0022C980
 f32 CngNet_MSG_ReadFloat32(CNGMSG *m) {
     f32 r;

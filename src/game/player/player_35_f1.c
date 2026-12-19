@@ -4,7 +4,7 @@
 #include "common.h"
 
 typedef struct { f32 x, y, z, w; } Vec4;
-extern u16 D_003065AA[];        /* the scenario */
+extern u16 gOptionsScenario[];        /* the scenario */
 
 /* An auxiliary actor (a partner's helper) and the table of its kinds. */
 typedef struct {
@@ -75,7 +75,7 @@ typedef struct {
     u8 unk0[2];
     u8 unk2;            /* 0x02: its B99 */
     u8 unk3;            /* 0x03: its B9A */
-    u8 tableIndex;      /* 0x04: its entry in D_006E2480 and D_004A8180 */
+    u8 tableIndex;      /* 0x04: its entry in D_006E2480 and gCharacterMotionSets */
     u8 unk5;
     u16 health;         /* 0x06 */
     f32 scale;          /* 0x08 */
@@ -83,24 +83,25 @@ typedef struct {
     u8 unk10[4];
 } AuxKind;
 
-extern AuxKind D_006E2490[];
+extern AuxKind gNpcModelTable[];
 extern s32 D_006E2480[];
 extern s32 D_006E7C30[];
 extern Vec4 **D_006E7C50[];
 extern u8 D_00341EB0[];
 extern u8 D_003F3090[][0x1468];
 extern u8 D_0048D990[];
-extern u8 D_004A8180[][0x1F44];
+extern u8 gCharacterMotionSets[][0x1F44];
 extern u8 D_004B7BA0[];
 extern u8 D_004B9AF0[];
 extern s32 D_0023AE88;
 AuxActor *Npc_Alloc(s32 back);
 u8 claim_first_of_four_auxiliary_actor_attachment_slots(void);
 void reset_player_frame_and_step(void *o);
-void compact_resource_heap_around_two_parameterized_load_calls_candidate(u8 slot, u8 model, u8 a, u8 b);
+void Npc_LoadModelSlot(u8 slot, u8 model, u8 a, u8 b);
 
-/* Creates an auxiliary actor of kind `kind` (health, size and look from D_006E2490); mode 1 also claims one of the
-   four attachment slots. Returns NULL when no actor is free. */
+/* Creates an auxiliary actor of kind `kind` (health, size and look from gNpcModelTable); mode 1 also claims one of the
+   four attachment slots. Returns NULL when no actor is free.
+   File 1 only. */
 AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot(s16 kind, u8 mode) {
     AuxActor *o;
     AuxKind *k;
@@ -110,7 +111,7 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     if ((o = Npc_Alloc(1)) == NULL) {
         return NULL;
     }
-    k = &D_006E2490[(u16)kind];
+    k = &gNpcModelTable[(u16)kind];
     o->active = 1;
     o->character = k->unk2 == 0 ? 3 : 5;
     o->variant = kind;
@@ -121,7 +122,7 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     o->model = D_003F3090[o->slot];
     o->mode = mode;
     o->child = mode == 1 ? claim_first_of_four_auxiliary_actor_attachment_slots() : 0xFF;
-    compact_resource_heap_around_two_parameterized_load_calls_candidate(o->slot, (u8)o->variant, o->mode, o->child);
+    Npc_LoadModelSlot(o->slot, (u8)o->variant, o->mode, o->child);
     o->unkB99 = k->unk2;
     o->unkB9A = k->unk3;
     o->health = k->health;
@@ -159,8 +160,8 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     o->unk514 = D_0048D990;
     o->unk518 = o->unkB99 != 0 ? D_004B7BA0 : D_004B9AF0;
     o->unk524 = 1;
-    o->unk51C = D_004A8180[o->type];
-    o->room = D_003065AA[1];
+    o->unk51C = gCharacterMotionSets[o->type];
+    o->room = gOptionsScenario[1];
     o->unkFD7 = 1;
     return o;
 }

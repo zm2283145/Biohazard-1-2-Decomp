@@ -39,7 +39,7 @@ typedef struct {
 } GiantBeeWork;
 
 extern f32 D_00239D4C;
-extern f32 D_00239E18;
+extern f32 kTwoPi;
 extern f32 D_00239E48;
 extern f32 D_00239E5C;
 extern f32 D_00239E60;
@@ -47,7 +47,7 @@ extern u8 D_23B058[8];
 extern u8 D_23B060[8];
 extern void *D_0023B090[];
 extern u8 D_0023BFA0[8];
-extern u16 D_003065AA[];
+extern u16 gOptionsScenario[];
 extern f32 D_0047092C[];
 extern BeePoseSource *D_006F4C98[];
 extern u8 D_006FC1D8[];
@@ -55,7 +55,7 @@ extern f32 D_006FC1EC[];
 extern Vec3 D_006FC1F8;
 extern f32 D_006FC200[];
 extern void (*D_006FC210[])(Thing *t);
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
 typedef struct SndOwner SndOwner;
@@ -64,43 +64,43 @@ void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v
 void Char_FindFloor(DrawObjFull *o, f32 *p, s32 want);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
-void consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate(Thing *t);
-void decrement_actor_c2e_timer(Thing *t);
+void GiantBee_CommitMovement(Thing *t);
+void Enemy_DecayKnockDown(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
-void enter_actor_6c_primary_seven_on_forward_surface_contact_candidate(Enemy *t);
-s32 find_actor_6c_nearest_horizontal_flagged_surface_heading_delta_candidate(Enemy *t, Vec3 *normal, Vec3 *point);
+void GiantBee_TurnOntoWall(Enemy *t);
+s32 GiantBee_FindWall(Enemy *t, Vec3 *normal, Vec3 *point);
 /* match: s16 truncates summed angles to 16 bits before calling func_003400C0. */
 f32 func_003400C0(s16 angle);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *mtx);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s16 func_00346C50(const f32 *from, const f32 *to);
-void func_00577870();
-void func_006998C0(Thing *t, s8 step, s8 idx);
-void initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate(Thing *t);
-void integrate_actor_6c_rotated_oscillating_local_displacement_candidate(Thing *t);
+void Enemy_RunKnockbacks();
+void GiantBee_Bob(Thing *t, s8 step, s8 idx);
+void GiantBee_SetStepTimers(Thing *t);
+void GiantBee_MoveInSwoop(Thing *t);
 void *memset(void *p, s32 c, u32 n);
 u16 random_number(s32 n);
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, s32 sub);
-void resolve_actor_6c_aligned_surface_edges_or_restore_previous_position_candidate(Enemy *t);
+void GiantBee_FollowSurfaceEdge(Enemy *t);
 s16 S16_ClampAbs(s16 v, s16 lim);
-void save_actor_6c_state_and_initialize_requested_action_candidate(Thing *t, s32 act, s32 step);
-void select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(Thing *t, s32 motion, f32 start);
-void select_actor_6c_primary_one_variant_default_four_or_e_candidate(Thing *t);
-void select_actor_6c_primary_three_special_alignment_reaction_candidate(Thing *t);
-/* match: GiantBee_TakeHit passes t->hitStrength in a1 even though select_hit_reaction reads parts2[0] from t. */
-void select_hit_reaction();
+void GiantBee_StartAction(Thing *t, s32 act, s32 step);
+void GiantBee_PlayMotion(Thing *t, s32 motion, f32 start);
+void GiantBee_FlyOn(Thing *t);
+void GiantBee_ChooseHitStep(Thing *t);
+/* match: GiantBee_TakeHit passes t->hitStrength in a1 even though GiantBee_StartHitReaction reads parts2[0] from t. */
+void GiantBee_StartHitReaction();
 s32 Thing_PickTarget(Thing *t, s32 range);
 void Thing_UpdateTargetRelation();
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
-s32 trace_actor_6c_pitch_yaw_offset_ray_for_surface_normal_and_point_candidate(Thing *t, Vec3 *normalOut,
+s32 GiantBee_FindWallAhead(Thing *t, Vec3 *normalOut,
                                                                                Vec3 *pointOut, s16 yawOffset, f32 len);
-void transform_actor_6c_root_motion_by_alignment_and_apply_position_candidate(Enemy *t);
-void turn_actor_6c_toward_fixed_point_for_variant_one_or_cached_bearing_candidate(Thing *t);
+void GiantBee_MoveByMotion(Enemy *t);
+void GiantBee_TurnTowardTarget(Thing *t);
 
 void GiantBee_Update(Thing *t);
 void GiantBee_Init(Thing *t);
 
-void GiantBee_TurnOnSurface(Thing *t);
+void GiantBee_ChangeSurfaceStep(Thing *t);
 void GiantBee_WanderInAir(Thing *t);
 void GiantBee_SwoopAndBob(Thing *t);
 void GiantBee_GlideStopAndGo(Thing *t);

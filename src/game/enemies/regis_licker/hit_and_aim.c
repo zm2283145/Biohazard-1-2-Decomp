@@ -7,30 +7,31 @@
 void request_spatial_actor_sound_bank12(Thing *t, s32 se, s32 unused);
 
 /* Applies hit damage to the Regis Licker, frees any grabbed victim, triggers knockback or flinch and marks 500-HP
-   thresholds in timer0. */
+   thresholds in timer0.
+   Both games. */
 u8 RegisLicker_TakeHit(Thing *t) {
     Thing *attacker;
     s16 oldHp;
     s8 res;
 
-    attacker = Thing_GetHeldObject(t);
+    attacker = Enemy_FindAttacker(t);
     t->attacker = attacker;
     if (t->grabAnswer == 1) {
         t->grabAnswer = 0;
         attacker->grabAnswer = 6;
     }
-    D_006F74F0[t->parts2[1]](t, 0x14);
+    gHitEffects[t->parts2[1]](t, 0x14);
     request_spatial_actor_sound_bank12(t, 6, 0);
     if (t->damage > 0) {
         clear_class_zero_actor_d2c_word_candidate((DrawObjFull *)attacker);
     }
     oldHp = t->hp;
-    res = (s8)apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(t, attacker, 1000);
+    res = (s8)Enemy_ApplyHitDamage(t, attacker, 1000);
     if (t->hp > 0 && (oldHp / 500) != (t->hp / 500)) {
         t->timer0 = 1;
     }
     if (res == 1) {
-        D_0071A030[t->set].dead = 1;
+        gEnemySets[t->set].dead = 1;
     }
     t->prevAct[0] = t->act[0];
     t->prevAct[1] = t->act[1];
@@ -44,7 +45,7 @@ u8 RegisLicker_TakeHit(Thing *t) {
                 Net_ReportHit((DrawObjFull *)t);
                 return 0;
             }
-            initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(D_0023A858, (Knock *)t->unkCD8);
+            Knockback_StartRandomPair(D_0023A858, (Knock *)t->unkCD8);
             return 2;
         }
         if (t->hp <= 0) {
@@ -59,7 +60,7 @@ u8 RegisLicker_TakeHit(Thing *t) {
             t->act[0] = 4;
             t->act[1] = 0;
         } else {
-            initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(D_0023A858, (Knock *)t->unkCD8);
+            Knockback_StartRandomPair(D_0023A858, (Knock *)t->unkCD8);
             return 2;
         }
     } else if (t->act[0] == 4) {
@@ -77,7 +78,8 @@ u8 RegisLicker_TakeHit(Thing *t) {
 }
 
 /* Aims the Regis Licker's tongue slash by pitch toward the target's bone, blending motions 4 and 250 for mid-angles
-   and setting its reach scale at 0xC40. */
+   and setting its reach scale at 0xC40.
+   Both games. */
 void RegisLicker_AimTongueSlash(Thing *t) {
     s16 ang[4];
     RegisVec3 from;
@@ -88,12 +90,12 @@ void RegisLicker_AimTongueSlash(Thing *t) {
     f32 dist;
     s16 i;
 
-    flvecRotY(off.v, D_00239E18 * (f32)(s32)(u16)t->rot[1] / 65536.0f);
+    flvecRotY(off.v, kTwoPi * (f32)(s32)(u16)t->rot[1] / 65536.0f);
     func_003404F0(from.v, t->pos, off.v);
     to = *(RegisVec3 *)((RegisBones *)target->model)->aimBone->world[3];
-    func_00346CD0(ang, to.v, from.v);
+    Geom_PitchAndHeadingTo(ang, to.v, from.v);
     dist = flvecCalcDistance(to.v, from.v);
-    func_00340410(dir.v, to.v, from.v);
+    PointToPoint(dir.v, to.v, from.v);
     dist += 100.0f;
     if (!(dist <= 400.0f)) {
         t->unkC40 = D_00239E44;

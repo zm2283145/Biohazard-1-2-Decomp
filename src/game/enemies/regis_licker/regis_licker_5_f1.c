@@ -45,7 +45,7 @@ typedef struct {
     s8 lookBone;            /* 0x552 */
     s8 castsShadow;         /* 0x553 */
     u8 pad554[0xB98 - 0x554];
-    u8 set;                 /* 0xB98: its D_0071A030 entry */
+    u8 set;                 /* 0xB98: its gEnemySets entry */
     u8 padB99[0xBE8 - 0xB99];
     u8 unkBE8[4];           /* 0xBE8 */
     u8 padBEC[0xC36 - 0xBEC];
@@ -65,12 +65,13 @@ typedef struct {
 extern s32 D_0023AC20[];        /* the blob shadow's first value */
 extern s32 D_0023AC24[];
 extern Vec4 *D_0023AC28[];
-extern u8 D_0071A071[];         /* per enemy set (0x60 bytes each): seconds it waits first */
+extern u8 gEnemySetsStartDelay[];         /* per enemy set (0x60 bytes each): seconds it waits first */
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
-void initialize_related_actor_default_or_action_four_motion_candidate(void *o);
+void RegisLicker_StartFirstMotion(void *o);
 
 /* Sets the Regis Licker up: its matrix, shadow and draw flags, then its first action: lying dead, waiting as long as
-   its set says, or standing. In room 0x23 of scenario 2 it also gets a fixed height. */
+   its set says, or standing. In room 0x23 of scenario 2 it also gets a fixed height.
+   File 1 only. */
 void RegisLicker_Init(RegisInitView *o) {
     u8 seconds;
 
@@ -97,16 +98,16 @@ void RegisLicker_Init(RegisInitView *o) {
     memset(o->unkBE8, 0, 4);
     memset(&o->timerC, 0, 8);
     o->timerC = 0;
-    if (!(o->health > 0 && !(D_0071A075[o->set * 0x60] & 1))) {
+    if (!(o->health > 0 && !(gEnemySetsDead[o->set * 0x60] & 1))) {
         o->act[0] = 4;
         o->act[1] = 1;
         o->act[2] = 3;
         o->act[3] = 0;
         o->health = 0;
     } else {
-        seconds = D_0071A071[o->set * 0x60];
+        seconds = gEnemySetsStartDelay[o->set * 0x60];
         if (seconds > 0) {
-            o->timerE = (s16)seconds * 60 / D_0023BF7C;
+            o->timerE = (s16)seconds * 60 / gFrameStep;
             o->act[0] = 1;
             o->act[1] = 2;
             o->act[2] = 0;
@@ -117,18 +118,18 @@ void RegisLicker_Init(RegisInitView *o) {
             o->act[1] = 0;
             o->act[2] = 0;
             o->act[3] = 0;
-            initialize_related_actor_transition_counter_or_random_variant_candidate((Thing *)o);
+            RegisLicker_SetStepTimers((Thing *)o);
             o->unkC36 = 1;
         }
     }
-    if (D_003065AA[0] == 2 && D_003065AA[1] == 0x23) {
+    if (gOptionsScenario[0] == 2 && gOptionsScenario[1] == 0x23) {
         if (o->health <= 0) {
             o->pos.y = 300.0f;
         } else {
             o->pos.y = 611;
         }
     }
-    D_0071A071[o->set * 0x60] = 0;
+    gEnemySetsStartDelay[o->set * 0x60] = 0;
     o->posBefore = o->pos;
-    initialize_related_actor_default_or_action_four_motion_candidate(o);
+    RegisLicker_StartFirstMotion(o);
 }

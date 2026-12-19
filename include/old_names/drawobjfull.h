@@ -105,14 +105,14 @@
     struct Character *unk1068; /* 0x1068: (partners) the character it watches */
     u8 unk106C;         /* 0x106C: (partners) how near the nearest dangerous enemy is (0-2, 3 none) */
     u8 unk106D;         /* 0x106D: unk106C last frame */
-    s8 unk106E;         /* 0x106E: that enemy (D_003FFCA0 index; -1 none) */
+    s8 unk106E;         /* 0x106E: that enemy (gEnemyPool index; -1 none) */
     u8 unk106F;         /* 0x106F: unk54F last frame */
     u16 o_unk1070;        /* 0x1070 */
     u16 unk1072;        /* 0x1072: (partners) frames to the next idle remark */
     s8 o_unk1074;         /* 0x1074 */
     u8 o_unk1075;         /* 0x1075 */
     u8 o_unk1076;         /* 0x1076: unk1075 last frame */
-    u8 unk1077;         /* 0x1077: in danger (by D_00838CD0) */
+    u8 unk1077;         /* 0x1077: in danger (by gDangerRules) */
 #ifdef VERSION_F2
     u8 o_f2_unk1094[4];   /* File 2: from unk1078 on its fields sit 0x20 higher */
 #endif

@@ -1,5 +1,9 @@
 /* FILE 2 ONLY | game > not sorted yet > not_sorted_yet_39_f2.c */
-/* Not sorted yet. */
+/* The crow's idle and take-off steps for File 2, which File 1 keeps in crow.c. Which step each function runs (act[0] is
+ * 1, moving; act[1] is the step):
+ *   step 0 Crow_MoveStep0F2, 1 Crow_MoveStep1F2, 2 Crow_MoveStep2F2, 6 Crow_MoveStep6F2, 7 Crow_TakeOffStepF2,
+ *   10 Crow_ClimbAwayStepF2.
+ * Crow_ApplyVelocityAndPush moves the crow each frame. */
 
 #include "common.h"
 #include "thing.h"
@@ -10,18 +14,18 @@
 
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 s32 Thing_PickTarget(Thing *t, s32 range);
-void func_005B9FC0(Thing *t, s32 motion, f32 start);
+void Crow_SetMotion(Thing *t, s32 motion, f32 start);
 void activate_actor_animation_track_banks(Thing *t);
-void func_005B9910(Thing *t);
-void rotate_variant_e_followup_state_using_category_cycle_candidate(Thing *t);
-s16 func_00603480(void);
+void Crow_TakeOffOrChooseNextStepF2(Thing *t);
+void Crow_ChooseNextMoveStep(Thing *t);
+s16 Enemy_RandomWaitFrames(void);
 s16 sample_factor_scaled_actor_timer_from_eight_value_row_candidate(u8 row);
 
-void func_005BA1B0(Thing *t);
-void func_005B9AF0(Thing *t, s32 a, s32 b);
+void Crow_MoveByMotionStepF2(Thing *t);
+void Crow_StartActionF2(Thing *t, s32 a, s32 b);
 
-void func_00340210(s16 rx, s16 ry, s16 rz, Mat44 *m);
-void build_variant_e_rotation_from_three_unsigned_turn_angles_candidate(s16 rx, s16 ry, s16 rz, Mat44 *m);
+void Mtx_RotAngles(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void Actor_BuildRotationFromTurns();
 
 /* A moving thing, with the pending offsets that include/thing.h does not have yet. */
 typedef struct {
@@ -37,46 +41,46 @@ typedef struct {
     f32 push[3];        /* 0xE4 */
 } StepView;
 
-/* Idles with motion 0 for a random number of loops, then picks the next idle step
-   (rotate_variant_e_followup_state_using_category_cycle_candidate). Once it has a target, or its countdown unk12 runs,
-   it goes after it (func_005B9910): at once for the countdown, after a short wait for the target. */
-void func_005B5C60(Thing *t) {
+/* Action 1, step 0: stands in motion 0 until its timer runs out and then moves on to another step. When it notices
+   someone it waits out a reaction time and goes for them if they are still there; a set timer sends it off at once.
+   File 2 only. */
+void Crow_MoveStep0F2(Thing *t) {
     s16 n;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkE = func_00603480();
-        func_005B9FC0(t, 0, 0.0f);
+        t->timer1 = Enemy_RandomWaitFrames();
+        Crow_SetMotion(t, 0, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        if (t->unk12 != 0) {
-            func_005B9910(t);
+        if (t->timer3 != 0) {
+            Crow_TakeOffOrChooseNextStepF2(t);
             break;
         }
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
-            n = t->unkE - 1;
-            t->unkE = n;
+            n = t->timer1 - 1;
+            t->timer1 = n;
             if (n < 0) {
-                rotate_variant_e_followup_state_using_category_cycle_candidate(t);
+                Crow_ChooseNextMoveStep(t);
             }
             break;
         }
         if (Thing_PickTarget(t, 0xFA)) {
             t->act[2]++;
-            FIELD(t, s16, 0xC) = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->unkC86);
+            t->timer0 = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->waitRow);
         }
         break;
     case 2:
-        if (t->unk12 != 0) {
-            func_005B9910(t);
+        if (t->timer3 != 0) {
+            Crow_TakeOffOrChooseNextStepF2(t);
         } else {
-            n = FIELD(t, s16, 0xC) - 1;
-            FIELD(t, s16, 0xC) = n;
+            n = t->timer0 - 1;
+            t->timer0 = n;
             if (n < 0) {
                 if (Thing_PickTarget(t, 0xFA)) {
-                    func_005B9910(t);
+                    Crow_TakeOffOrChooseNextStepF2(t);
                 } else {
                     t->act[2] = 1;
                 }
@@ -87,41 +91,40 @@ void func_005B5C60(Thing *t) {
     }
 }
 
-/* Idles with motion 1 once, then picks the next idle step
-   (rotate_variant_e_followup_state_using_category_cycle_candidate). Once it has a target, or its countdown unk12 runs,
-   it goes after it (func_005B9910): at once for the countdown, after a short wait for the target. */
-void func_005B5DE0(Thing *t) {
+/* Action 1, step 1: as step 0, but plays motion 1 once instead of waiting for a timer.
+   File 2 only. */
+void Crow_MoveStep1F2(Thing *t) {
     s16 n;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_005B9FC0(t, 1, 0.0f);
+        Crow_SetMotion(t, 1, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        if (t->unk12 != 0) {
-            func_005B9910(t);
+        if (t->timer3 != 0) {
+            Crow_TakeOffOrChooseNextStepF2(t);
             break;
         }
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
-            rotate_variant_e_followup_state_using_category_cycle_candidate(t);
+            Crow_ChooseNextMoveStep(t);
             break;
         }
         if (Thing_PickTarget(t, 0xFA)) {
             t->act[2]++;
-            FIELD(t, s16, 0xC) = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->unkC86);
+            t->timer0 = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->waitRow);
         }
         break;
     case 2:
-        if (t->unk12 != 0) {
-            func_005B9910(t);
+        if (t->timer3 != 0) {
+            Crow_TakeOffOrChooseNextStepF2(t);
         } else {
-            n = FIELD(t, s16, 0xC) - 1;
-            FIELD(t, s16, 0xC) = n;
+            n = t->timer0 - 1;
+            t->timer0 = n;
             if (n < 0) {
                 if (Thing_PickTarget(t, 0xFA)) {
-                    func_005B9910(t);
+                    Crow_TakeOffOrChooseNextStepF2(t);
                 } else {
                     t->act[2] = 1;
                 }
@@ -132,38 +135,40 @@ void func_005B5DE0(Thing *t) {
     }
 }
 
-void func_005B5F30(Thing *t) {
+/* Action 1, step 2: as step 1, with motion 2.
+   File 2 only. */
+void Crow_MoveStep2F2(Thing *t) {
     s16 n;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_005B9FC0(t, 2, 0.0f);
+        Crow_SetMotion(t, 2, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        if (t->unk12 != 0) {
-            func_005B9910(t);
+        if (t->timer3 != 0) {
+            Crow_TakeOffOrChooseNextStepF2(t);
             break;
         }
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
-            rotate_variant_e_followup_state_using_category_cycle_candidate(t);
+            Crow_ChooseNextMoveStep(t);
             break;
         }
         if (Thing_PickTarget(t, 0xFA)) {
             t->act[2]++;
-            FIELD(t, s16, 0xC) = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(FIELD(t, u8, 0xCA2));
+            t->timer0 = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->waitRow);
         }
         break;
     case 2:
-        if (t->unk12 != 0) {
-            func_005B9910(t);
+        if (t->timer3 != 0) {
+            Crow_TakeOffOrChooseNextStepF2(t);
         } else {
-            n = FIELD(t, s16, 0xC) - 1;
-            FIELD(t, s16, 0xC) = n;
+            n = t->timer0 - 1;
+            t->timer0 = n;
             if (n < 0) {
                 if (Thing_PickTarget(t, 0xFA)) {
-                    func_005B9910(t);
+                    Crow_TakeOffOrChooseNextStepF2(t);
                 } else {
                     t->act[2] = 1;
                 }
@@ -174,46 +179,45 @@ void func_005B5F30(Thing *t) {
     }
 }
 
-/* Idles with motion 6 for a random number of loops, then picks the next idle step
-   (rotate_variant_e_followup_state_using_category_cycle_candidate). Once it has a target, or its countdown unk12 runs,
-   it goes after it (func_005B9910): at once for the countdown, after a short wait for the target. */
-void func_005B64D0(Thing *t) {
+/* Action 1, step 6: as step 0, with motion 6.
+   File 2 only. */
+void Crow_MoveStep6F2(Thing *t) {
     s16 n;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkE = func_00603480();
-        func_005B9FC0(t, 6, 0.0f);
+        t->timer1 = Enemy_RandomWaitFrames();
+        Crow_SetMotion(t, 6, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        if (t->unk12 != 0) {
-            func_005B9910(t);
+        if (t->timer3 != 0) {
+            Crow_TakeOffOrChooseNextStepF2(t);
             break;
         }
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
-            n = t->unkE - 1;
-            t->unkE = n;
+            n = t->timer1 - 1;
+            t->timer1 = n;
             if (n < 0) {
-                rotate_variant_e_followup_state_using_category_cycle_candidate(t);
+                Crow_ChooseNextMoveStep(t);
             }
             break;
         }
         if (Thing_PickTarget(t, 0xFA)) {
             t->act[2]++;
-            FIELD(t, s16, 0xC) = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->unkC86);
+            t->timer0 = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->waitRow);
         }
         break;
     case 2:
-        if (t->unk12 != 0) {
-            func_005B9910(t);
+        if (t->timer3 != 0) {
+            Crow_TakeOffOrChooseNextStepF2(t);
         } else {
-            n = FIELD(t, s16, 0xC) - 1;
-            FIELD(t, s16, 0xC) = n;
+            n = t->timer0 - 1;
+            t->timer0 = n;
             if (n < 0) {
                 if (Thing_PickTarget(t, 0xFA)) {
-                    func_005B9910(t);
+                    Crow_TakeOffOrChooseNextStepF2(t);
                 } else {
                     t->act[2] = 1;
                 }
@@ -224,34 +228,37 @@ void func_005B64D0(Thing *t) {
     }
 }
 
-/* Starts motion 7, then moves the actor to action 1, substate 8 once it passes frame 20. */
-void func_005B6650(Thing *t) {
+/* Action 1, step 7: the crow takes off. It plays motion 7 up to frame 20 and goes on to step 8.
+   File 2 only. */
+void Crow_TakeOffStepF2(Thing *t) {
     /* match: stored through an integer address, so the later byte stores do not share its register. */
     *(u8 *)((s32)t + 0xC9E) = 1;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_005B9FC0(t, 7, 0.0f);
+        Crow_SetMotion(t, 7, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (!(t->layers[0].unk0 < 20.0f)) {
+        if (!(t->layers[0].frame < 20.0f)) {
             t->unkC82 = 0;
-            func_005B9AF0(t, 1, 8);
+            Crow_StartActionF2(t, 1, 8);
         }
         break;
     }
 }
 
-/* Slides the actor up to a height limit while its rotation eases back, then moves to action 5, substate 3. */
-void func_005B6EA0(Thing *t) {
+/* Action 1, step 10: climbs away until it is high above its floor value, easing its tilt back, then goes to action
+   5, step 3 (hidden).
+   File 2 only. */
+void Crow_ClimbAwayStepF2(Thing *t) {
     s16 n;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkBA5 = 1;
+        t->noFloor = 1;
         t->unkCC = 0.0f;
         t->unkD4 = 0.0f;
         t->unkD0 = 2.5f;
@@ -265,8 +272,10 @@ void func_005B6EA0(Thing *t) {
             t->act[3] = 0;
             return;
         }
-        func_005BA1B0(t);
-        /* match: the implicit test gives the compare operand order of the original. */
+        Crow_MoveByMotionStepF2(t);
+        /* @bug: the sum of the limit 0x6A4 and the height offset is tested for non-zero, so it is always true and the
+           else branch never runs; a comparison of the crow's height with that sum was probably meant.
+           match: the implicit test gives the compare operand order of the original. */
         if ((f32)0x6A4 + t->pushB.unk6) {
             t->pos[1] += t->unkD0;
             n = t->rot[0] - 0x400;
@@ -300,17 +309,18 @@ void func_005B6EA0(Thing *t) {
     }
 }
 
-/* Moves a thing by its velocity turned to its heading plus its push, clears both, and copies the new position into its
-   matrix. */
-void func_005BA330(StepView *t) {
+/* Moves the crow by its velocity turned to its heading plus its push, clears both and copies its new position into
+   its matrix.
+   File 2 only. */
+void Crow_ApplyVelocityAndPush(StepView *t) {
     f32 *m = t->mtx;
     f32 turned[3];
 
     flmatInit(m);
     if (t->act[0] == 2) {
-        func_00340210(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)m);
+        Mtx_RotAngles(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)m);
     } else {
-        build_variant_e_rotation_from_three_unsigned_turn_angles_candidate(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)m);
+        Actor_BuildRotationFromTurns(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)m);
     }
     flvecApplyMat33(turned, t->velocity, m);
     t->pos[0] = t->pos[0] + (turned[0] + t->push[0]);

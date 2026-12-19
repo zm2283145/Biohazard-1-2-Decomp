@@ -1,6 +1,7 @@
 // cc: mwcps2-3.0b52-030722 -O3,p -sdatathreshold 0 -str readonly
 /* BOTH GAMES | engine > pictures and textures > packet_tim2_p.c */
-/* The frame's packet buffer allocator.
+/* The frame's packet buffer allocator: Packet_Alloc hands out aligned memory from the temporary buffer that
+   texture.c and the other packet builders write their DMA packets into.
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/main/packet_tim2.c. */
 /* The donor's names for symbols the game's lists name otherwise. */
 #define Packet_Alloc flPS2GetSystemTmpBuff
@@ -25,6 +26,7 @@ extern u8 *gPacketCur;
  * Returns size bytes of the frame's packet buffer at the next multiple
  * of align (a power of two). When the buffer has no room, waits for the
  * DMA to finish and takes the bytes from the buffer's start.
+ * Both games.
  */
 // src: MH2 0x001801A0
 // src: MH1-SYM 0x0016F990

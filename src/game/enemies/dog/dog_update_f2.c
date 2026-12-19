@@ -1,0 +1,169 @@
+/* FILE 2 ONLY | game > enemies > dog > dog_update_f2.c */
+/* Cerberus, the zombie dog (enemy type 2), File 2: the dog's update for a frame (Dog_Update), its moving action
+   (Dog_RunMoveActionF2) and the hurt steps File 2 has of its own. */
+
+#include "common.h"
+#include "thing.h"
+#include "game.h"
+#include "gamedecl.h"
+#include "dog.h"
+#include "enemy_update.h"
+
+/* Four angles, copied at once. */
+typedef struct {
+    s16 v[4];
+} Rot4;
+
+/* The dog's own fields, which thing.h does not have yet. */
+typedef struct {
+    u8 thing[0xC0];
+    f32 vel[3];              /* 0xC0: how far it moved this frame */
+    u8 padCC[0xCF0 - 0xCC];
+    u8 slots[0x10];          /* 0xCF0 */
+} Dog;
+
+extern void (*D_006DA8A0[])(Thing *t); /* its actions */
+extern void (*D_0071C590[])(Thing *t); /* the steps of action 1 */
+extern u8 D_006DA968[];
+
+void activate_actor_animation_track_banks(Thing *t);
+void Dog_StartStepTimers(Thing *t);
+void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s8 n);
+void Enemy_DecayKnockDown(Thing *t);
+void enqueue_work_pointer_with_tags2_7(Thing *t);
+void Enemy_RunKnockbacks();
+void Dog_ChooseAfterHitF2(Thing *t);
+void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
+void *memset(void *p, s32 c, u32 n);
+void Dog_StartDown(Thing *t);
+void Dog_ChangeMotion(Thing *t, s32 motion, f32 start);
+s32 Thing_PickTarget(Thing *t, s32 a);
+void Thing_UpdateTargetRelation(Thing *t, void *target);
+s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
+
+/* Runs the dog for one frame: remembers where it was, answers a hit, runs its action, moves it by its motion and tells
+   the other players when its action changed.
+   File 2 only. */
+void Dog_Update(Thing *t) {
+    Dog *dog = (Dog *)t;
+    s32 result;
+
+    *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
+    *(Rot4 *)t->prevRot = *(Rot4 *)t->rot;
+    t->moveFlags = 0x10;
+    t->noFloor = 0;
+    t->unkC82 = 0;
+    t->noHitTimer = 0;
+    t->tellOthers = 0;
+    t->pickup = t->targetIndex;
+    t->enemyFlags &= ~0x2100;
+    Thing_UpdateTargetRelation(t, t->target);
+    Enemy_DecayKnockDown(t);
+    if (t->hitPending != 0) {
+        result = Dog_TakeHit(t) & 0xFF;
+        if (result != 0) {
+            if (result == 1) {
+                Dog_StartStepTimers(t);
+            }
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
+        }
+    }
+    if (t->hp <= 0) {
+        t->enemyFlags |= 0x201;
+    } else {
+        t->enemyFlags &= ~0x201;
+    }
+    t->unkC29 = t->posture;
+    D_006DA8A0[t->act[0]](t);
+    if (t->unkC82 == 0) {
+        Dog_MoveByMotionStep(t);
+    } else {
+        memset(dog->vel, 0, sizeof(dog->vel));
+    }
+    func_005D9380(t);
+    enqueue_work_pointer_with_tags2_7(t);
+    Enemy_RunKnockbacks(t, D_006DA968, dog->slots);
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
+}
+
+/* File 2's version of Dog_RunMoveAction: the target is picked in steps 3 to 7.
+   File 2 only. */
+void Dog_RunMoveActionF2(Thing *t) {
+    Enemy_UpdatePlayerInterest(t, t->sightRange, t->sightAngle, t->unkBD0, 0x11);
+    if (t->act[1] >= 3 && t->act[1] <= 7) {
+        Thing_PickTarget(t, 250);
+    }
+    if (t->act[2] == 0) {
+        t->visible = 1;
+        t->color[2] = 0xFF;
+        t->color[1] = 0xFF;
+        t->color[0] = 0xFF;
+        t->color[3] = 0xFF;
+        t->shadowDef = *(void **)0x249CB0;
+    }
+    D_0071C590[t->act[1]](t);
+    if (t->act[1] >= 0 && t->act[1] < 3) {
+        tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, &t->unkC37);
+    }
+}
+
+/* File 2's version of Dog_RecoilStep: plays motion 0x1B, then picks what follows with Dog_ChooseAfterHitF2.
+   File 2 only. */
+void Dog_RecoilStepF2(Thing *t) {
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        Dog_ChangeMotion(t, 0x1B, 0.0f);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            Dog_ChooseAfterHitF2(t);
+        }
+        break;
+    }
+}
+
+/* File 2's version of Dog_FallDownStep: plays motion 0x1C, then goes to action 4.
+   File 2 only. */
+void Dog_FallDownStepF2(Thing *t) {
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        Dog_ChangeMotion(t, 0x1C, 0.0f);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            Dog_StartDown(t);
+        }
+        break;
+    }
+}
+
+/* Picks the next action when the target is within 200 units; from further away it goes to action 1, step 2.
+   File 2 only. */
+void Dog_ChooseByDistance(Thing *t) {
+    if (t->targetDist < 200.0f) {
+        choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
+    } else {
+        t->prevAct[0] = t->act[0];
+        t->prevAct[1] = t->act[1];
+        t->act[0] = 1;
+        t->act[1] = 2;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        Dog_StartStepTimers(t);
+        t->tellOthers = 1;
+    }
+}
+
+/* Starts the motion of a dog that has just been set up: lying down (from frame 102 of its lying motion) in action 4,
+   else the motion in the action's fourth number.
+   File 2 only. */
+void Dog_StartSetupMotion(Thing *t) {
+    if (t->act[0] == 4) {
+        func_0057CC60(t, 0x24, 102.0f, 0.0f);
+    } else {
+        func_0057CC60(t, (s16)(s32)t->act[3], 0.0f, 0.0f);
+        activate_actor_animation_track_banks(t);
+    }
+}

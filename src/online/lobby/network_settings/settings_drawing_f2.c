@@ -23,7 +23,7 @@ extern u8 *D_0024B4D0;
 extern char D_005FC9A8[], D_005FC9B0[], D_005FC9B8[], D_005FDDC0[];
 char *strcat(char *, const char *);
 char *strstr(const char *, const char *);
-void copy_multibyte_font_pairs(char *, char *);
+void Text_WidenToDoubleByte();
 void draw_tagged_text_line(s32, s32, char *, s32);
 s32 yn_mc_get_current(u8 *);
 
@@ -37,7 +37,8 @@ s32 yn_mc_get_current(u8 *);
 #define IFC_TYPE(at) (*(s32 *)((at) + 0xC200))
 #define PPPOE(at) (*(u8 *)((at) + 0xC225))
 
-/* Draws the two settings entries shown (greyed when not usable) and, once there are two or more, the device chosen. */
+/* Draws the two settings entries shown (greyed when not usable) and, once there are two or more, the device chosen.
+   File 2 only. */
 void yn_connect_font_sub(void) {
     char name[0x100];
     char text[0x100];
@@ -89,7 +90,8 @@ void yn_connect_font_sub(void) {
     }
 }
 
-/* The summary of the chosen connection settings: its name, kind, login or addresses. */
+/* The summary of the chosen connection settings: its name, kind, login or addresses.
+   File 2 only. */
 void yn_dialog_font_setting(void) {
     char raw[0x200];
     char text[0x200];
@@ -191,7 +193,8 @@ void yn_dialog_font_setting(void) {
 }
 
 /* Draws a message line; a D_005FC9A8 mark in it is replaced by the card slot's number (converted unless
-   D_00306590.unk3D is set) between two wrappers. */
+   gOptions.unk3D is set) between two wrappers.
+   File 2 only. */
 void yn_print_slot_line(s16 x, s16 y, char *msg) {
     char name[0x10];
     char mark[0x10];
@@ -209,8 +212,8 @@ void yn_print_slot_line(s16 x, s16 y, char *msg) {
         strcat(out, D_005FC9B0);
         rest = p + 2;
         sprintf(mark, D_005FDDC0, yn_mc_get_current(D_0024B4D0 + 0x10D8) + 1);
-        if (D_00306590.unk3D == 0) {
-            copy_multibyte_font_pairs(mark, name);
+        if (gOptions.unk3D == 0) {
+            Text_WidenToDoubleByte(mark, name);
         } else {
             strcpy(name, mark);
         }
@@ -221,7 +224,8 @@ void yn_print_slot_line(s16 x, s16 y, char *msg) {
     draw_tagged_text_line(x, y, out, 0);
 }
 
-/* Copies src to dst for display, doubling %, and ends it with ".." once it passes max - 3 characters. */
+/* Copies src to dst for display, doubling %, and ends it with ".." once it passes max - 3 characters.
+   File 2 only. */
 void yn_copy_shortened(u8 *dst, u8 *src, s32 max) {
     s32 i;
     s32 n;

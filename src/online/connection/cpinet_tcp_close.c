@@ -9,7 +9,9 @@ int Ave_TcpClose();
 
 int common_error(int);
 
-/* Closes a TCP socket, sets the handle to -1 and returns any error. */
+/* CpInetTcpClose: network layer, TCP close.
+   Closes a TCP socket, sets the handle to -1 and returns any error.
+   Both games. */
 // src: MH1 0x002358E0
 int CpInetTcpClose(int *sock) {
     int r = 0;

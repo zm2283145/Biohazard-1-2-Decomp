@@ -2,25 +2,41 @@
 #include "common.h"
 #include "game.h"
 #include "object.h"
+#include "control_message.h"
 
-/* SINGLE.BIN: the offline game's code (loaded at 0x820000; NETAQ.BIN takes its place online). */
+/* SINGLE.BIN: the offline game's code (loaded at 0x820000; NETAQ.BIN takes its place online).
+   The game's online code sends messages to the other players; offline there are no other players, so this file
+   stands in for the network. It keeps the same message queues and room tables and answers the game's requests the
+   way the server would (a player asking for an item or a room object is told yes or no). In the order of the file:
+   - the session: reset_offline_session (reset), func_008201D0 (start) and func_00820200 (once a frame, with a debug
+     display); func_00820820 sends what the frame collected;
+   - the queues: wrap_and_append_single_outgoing_message, coalesce_single_outgoing_peer_message and the
+     drain_* functions move messages between the players' queues;
+   - the room script (r%03d.sgl): the get_script_* functions read its tables (rooms, links, places, switches),
+     func_00825E30 sets the rooms up from it;
+   - the messages: dispatch_single_gameplay_message and dispatch_single_control_channel act on what arrives;
+     func_00821D60 answers item requests; func_00821B10 and func_00821950 handle a player leaving or entering
+     a room (the one message, type 4: sub 0 enters, 1 leaves).
+   "Peer" in the names means another player of the session (one of 8 slots). The glossary's "partner" is a
+   computer-run character: a different thing, so gPartnerWork (Capcom's name for this work) is not renamed. */
 
 #include "sgl.h"
 void *memcpy(void *dst, const void *src, u32 n);
 
-/* Clears the offline room link table and the per-room navigation records. */
+/* Clears the offline room link table and the per-room navigation records.
+   Both games. */
 void clear_single_room_navigation_banks(void) {
-    memset(D_0084E2B0, 0, sizeof(D_0084E2B0));
-    memset(&D_0084E2A0, 0, sizeof(D_0084E2A0));
+    memset(gPartnerRooms, 0, sizeof(gPartnerRooms));
+    memset(&gPartnerBufs, 0, sizeof(gPartnerBufs));
 }
 
 /* The offline mode's state (it stands in for the online one's session). */
 typedef struct {
     u8 state;           /* 0x00 */
     u8 unk1[2];
-    s8 unk3;            /* 0x03: session state (5 once running) */
+    s8 unk3;            /* 0x03: free send buffers (5 at the start; read as < 2 means none; not proven) */
     s8 unk4;            /* 0x04: running */
-    s8 unk5;            /* 0x05: show the flag table */
+    s8 unk5;            /* 0x05: whether room changes are exchanged this session (set when it starts) */
     u8 unk6;
     u8 unk7;            /* 0x07: our player number */
     s32 frames;         /* 0x08 */
@@ -41,7 +57,7 @@ typedef struct {
     s32 unk5C;
 } SingleWork;
 
-extern SingleWork D_0084E040;
+extern SingleWork gPartnerWork;
 
 /* A queue of 0x100-byte messages (offline, these stand in for the network's). */
 typedef struct {
@@ -62,16 +78,8 @@ typedef struct {
     u8 data[0xF4];
 } MsgRec;
 
-typedef struct {
-    s32 unk0;
-    u16 unk4;
-    u8 unk6;
-    u8 unk7;
-    u8 data[0xF4];
-} Packet;
-
-extern u8 D_0083BD60[0x80][4];   /* scenario flags */
-extern u8 D_0083BB60[0x80][4];   /* as sent last */
+extern u8 D_0083BD60[0x80][4];   /* by room: the four players in it (0xFF: empty); the first is the room's owner */
+extern u8 D_0083BB60[0x80][4];   /* the same, as sent last */
 extern u8 D_0083B960[0x80][4];
 extern u8 *D_00838800[10];
 extern u8 *D_00838830[10];
@@ -80,16 +88,17 @@ extern MsgQueue D_0084DF60[10];
 extern MsgQueue D_0083B930[4];
 extern u8 D_0083B780[4][0x6C];
 
-/* Sets up the offline session: clears its state, sets the scenario flag tables to 0xFF and gives each message queue
-   its buffer. */
-void func_00820080(void) {
+/* Sets up the offline session: clears its state, sets the three room tables to 0xFF (empty) and gives each
+   message queue its buffer.
+   Both games. */
+void reset_offline_session(void) {
     s32 i;
     u8 **s;
     MsgQueue *p;
     u8 *t;
     MsgQueue *q;
 
-    memset(&D_0084E040, 0, sizeof(D_0084E040));
+    memset(&gPartnerWork, 0, sizeof(gPartnerWork));
     memset(D_0083BD60, 0xFF, sizeof(D_0083BD60));
     memset(D_0083BB60, 0xFF, sizeof(D_0083BB60));
     memset(D_0083B960, 0xFF, sizeof(D_0083B960));
@@ -127,17 +136,18 @@ void func_00820080(void) {
 
 #include "options.h"
 
-/* Sets the offline session up and notes in the options (unk3A) that it has been. */
+/* Sets the offline session up and notes in the options (sessionReady) that it has been.
+   Both games. */
 void func_008201D0(void) {
-    func_00820080();
-    D_00306590.unk3A = 1;
+    reset_offline_session();
+    gOptions.sessionReady = 1;
 }
 
-extern s32 D_0023C25C;
-extern f32 D_0023C260;
-char D_0083B080[] = "S=%3d / R=%3d";
-char D_0083B090[] = "FLAG %d , SIZE %d (%d)";
-char D_0083B0A8[] = "%d %d %d %d";
+extern s32 gSingleLargestFrameSize;
+extern f32 gSingleFrameCounter;
+char gSingleSentReceivedFmt[] = "S=%3d / R=%3d";
+char gSingleFlagSizeFmt[] = "FLAG %d , SIZE %d (%d)";
+char gSingleFourNumbersFmt[] = "%d %d %d %d";
 
 s32 disabled_feature_query_zero(s32 slot);
 void draw_debug_text_at_cursor(s32 x, s32 line, const char *fmt, ...);
@@ -149,27 +159,29 @@ void emit_single_room_owner_deltas(void);
 void decrement_remote_claim_timers(void);
 void service_disconnected_timed_claim_owners(void);
 
-/* Once a frame while offline. */
+/* Runs the offline session once a frame: draws the debug display, then by state starts the session, counts the
+   frame's bytes, drains the message queues, sends room changes and times the room owners; state 3 resets it.
+   Both games. */
 void func_00820200(void) {
     SingleWork *w;
 
-    if (D_00306590.unk10[2] != 0) {
+    if (gOptions.unk10[2] != 0) {
         return;
     }
-    w = &D_0084E040;
+    w = &gPartnerWork;
     if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
-        draw_debug_text_at_cursor(0x1E, 1, D_0083B080, D_0084E040.unk58, D_0084E040.unk5C);
-        if (D_0023C25C < w->unk28) {
-            D_0023C25C = w->unk28;
+        draw_debug_text_at_cursor(0x1E, 1, gSingleSentReceivedFmt, gPartnerWork.unk58, gPartnerWork.unk5C);
+        if (gSingleLargestFrameSize < w->unk28) {
+            gSingleLargestFrameSize = w->unk28;
         }
-        draw_debug_text_colored(0xF, 4, -1, D_0083B090, D_00306590.unk10[2], w->unk28, D_0023C25C);
-        draw_debug_text_colored(0x26, 3, 0xFFFF0000, D_0083B0A8, D_0083BD60[D_00306590.unk1C][0],
-                      D_0083BD60[D_00306590.unk1C][1], D_0083BD60[D_00306590.unk1C][2],
-                      D_0083BD60[D_00306590.unk1C][3]);
-        if (D_0084E040.unk5 != 0) {
-            draw_debug_text_colored(0x26, 4, 0xFFFF0000, D_0083B0A8, D_0083BB60[D_00306590.unk1C][0],
-                          D_0083BB60[D_00306590.unk1C][1], D_0083BB60[D_00306590.unk1C][2],
-                          D_0083BB60[D_00306590.unk1C][3]);
+        draw_debug_text_colored(0xF, 4, -1, gSingleFlagSizeFmt, gOptions.unk10[2], w->unk28, gSingleLargestFrameSize);
+        draw_debug_text_colored(0x26, 3, 0xFFFF0000, gSingleFourNumbersFmt, D_0083BD60[gOptions.room][0],
+                      D_0083BD60[gOptions.room][1], D_0083BD60[gOptions.room][2],
+                      D_0083BD60[gOptions.room][3]);
+        if (gPartnerWork.unk5 != 0) {
+            draw_debug_text_colored(0x26, 4, 0xFFFF0000, gSingleFourNumbersFmt, D_0083BB60[gOptions.room][0],
+                          D_0083BB60[gOptions.room][1], D_0083BB60[gOptions.room][2],
+                          D_0083BB60[gOptions.room][3]);
         }
     }
     switch (w->state) {
@@ -180,7 +192,7 @@ void func_00820200(void) {
         activate_single_local_peer_zero();
         break;
     case 2:
-        if (D_0084E040.unk4 != 0) {
+        if (gPartnerWork.unk4 != 0) {
             w->unk4C = read_vblank_counter();
             w->unk50 += w->unk40;
             w->unk54 += w->unk44;
@@ -193,55 +205,58 @@ void func_00820200(void) {
                 w->unk50 = 0;
                 w->unk54 = 0;
             }
-            D_0023C260 += 1.0f;
-            w->frames2 = D_0023C260;
+            gSingleFrameCounter += 1.0f;
+            w->frames2 = gSingleFrameCounter;
             w->frames++;
             w->unk24 = 0;
             w->unk28 = 0;
         }
-        if (D_00306590.unk10[2] == 0) {
+        if (gOptions.unk10[2] == 0) {
             memcpy(D_0083B960, D_0083BB60, 0x200);
             drain_nine_single_local_channels(1);
             drain_nine_single_local_channels(0);
             emit_single_room_owner_deltas();
         }
-        if (D_0048BF60.state != 0 && D_0048BF60.state != 7) {
+        if (gGame.state != 0 && gGame.state != 7) {
             decrement_remote_claim_timers();
             service_disconnected_timed_claim_owners();
         }
         break;
     case 3:
-        func_00820080();
-        D_0048BF60.unk29 = 1;
+        reset_offline_session();
+        gGame.unk29 = 1;
         break;
     }
 }
 
 extern u32 D_0023BE14;          /* players */
 
-/* Marks each player in D_0084E040.unk38. */
-/* match: written as returning the count, which keeps it in v0; as a void function it sits in a3. */
-u32 set_single_peer_prefix_flags_unbounded(void) {
+/* Marks the first D_0023BE14 players in gPartnerWork.unk38 as in the session; returns that number.
+   @bug: unk38 holds 8 bytes and nothing limits D_0023BE14 to 8.
+   match: written as returning the count, which keeps it in v0; as a void function it sits in a3.
+   Both games. */
+u32 mark_players_in_session(void) {
     u32 n = D_0023BE14;
     u32 i;
 
     for (i = 0; i < n; i++) {
-        D_0084E040.unk38[i] = 1;
+        gPartnerWork.unk38[i] = 1;
     }
     return n;
 }
 
-/* Starts the offline session as player 0: marks it running and records the start time. */
+/* Starts the offline session as player 0: marks it running and records the start time.
+   Both games. */
 s32 activate_single_local_peer_zero(void) {
-    D_0084E040.unk7 = 0;
-    D_0084E040.unk4 = 1;
-    D_0084E040.unk5 = 1;
-    D_0084E040.state++;
-    D_0084E040.unk3 = 5;
-    D_0084E040.unk48 = read_vblank_counter();
-    D_00306590.unk3B = 2;
-    D_0048BF60.unk1D = D_0084E040.unk7;
-    set_single_peer_prefix_flags_unbounded();
+    gPartnerWork.unk7 = 0;
+    gPartnerWork.unk4 = 1;
+    gPartnerWork.unk5 = 1;
+    gPartnerWork.state++;
+    gPartnerWork.unk3 = 5;
+    gPartnerWork.unk48 = read_vblank_counter();
+    gOptions.unk3B = 2;
+    gGame.playerNo = gPartnerWork.unk7;
+    mark_players_in_session();
     return 1;
 }
 
@@ -249,15 +264,16 @@ s32 activate_single_local_peer_zero(void) {
 void func_001AC0B0(s32 op, s32 from);   /* (File 2, main: empty) */
 #endif
 
-void dispatch_single_control_channel(s32 n, Packet *pkt);
+void dispatch_single_control_channel(s32 n, ControlMsg *pkt);
 void dispatch_single_gameplay_message(s32 n, u8 *data);
 
-/* Hands each control message queued for remote player n to the control channel handler, then empties the queue. */
+/* Hands each control message queued for remote player n to the control channel handler, then empties the queue.
+   Both games. */
 void drain_single_control_packet_slots(s32 n) {
     u32 i;
     u8 *dst;
-    Packet *pp;
-    Packet pkt;
+    ControlMsg *pp;
+    ControlMsg pkt;
     u8 *src;
     MsgRec *r;
     MsgQueue *q;
@@ -269,11 +285,11 @@ void drain_single_control_packet_slots(s32 n) {
     r = (MsgRec *)q->buf;
     pp = &pkt;
     while (q->count != 0) {
-        pp->unk0 = r->time;
-        pp->unk4 = r->from;
-        pp->unk6 = r->type;
-        pp->unk7 = r->flags;
-        dst = pp->data;
+        pp->first = r->time;
+        pp->player = r->from;
+        pp->type = r->type;
+        pp->flags = r->flags;
+        dst = pp->payload;
         src = r->data;
         /* match: the original's copy loop is not rotated (the test sits below the body, entered by a jump).
            Natural forms tried: while, for with pointer steps, for with an index, for (;;) with the test at the top,
@@ -291,6 +307,8 @@ void drain_single_control_packet_slots(s32 n) {
         dispatch_single_control_channel(n, pp);
         r++;
         q->count--;
+        /* match: the pointers are compared as integers, as the draft that matched has them; not retried with
+           pointer compares. */
         if ((s32)r >= (s32)q->end) {
             q->count = 0;
         }
@@ -298,12 +316,13 @@ void drain_single_control_packet_slots(s32 n) {
     q->end = q->buf;
 }
 
-/* Hands each gameplay message queued for remote player n to the gameplay message handler, then empties the queue. */
+/* Hands each gameplay message queued for remote player n to the gameplay message handler, then empties the queue.
+   Both games. */
 void drain_single_gameplay_packet_slots(s32 n) {
     u32 i;
     u8 *dst;
-    Packet *pp;
-    Packet pkt;
+    ControlMsg *pp;
+    ControlMsg pkt;
     u8 *src;
     MsgRec *r;
     MsgQueue *q;
@@ -315,11 +334,11 @@ void drain_single_gameplay_packet_slots(s32 n) {
     r = (MsgRec *)q->buf;
     pp = &pkt;
     while (q->count != 0) {
-        pp->unk0 = r->time;
-        pp->unk4 = r->from;
-        pp->unk6 = r->type;
-        pp->unk7 = r->flags;
-        dst = pp->data;
+        pp->first = r->time;
+        pp->player = r->from;
+        pp->type = r->type;
+        pp->flags = r->flags;
+        dst = pp->payload;
         src = r->data;
         /* match: the original's copy loop is not rotated; the natural forms are listed at the first one above. */
         i = 0;
@@ -331,9 +350,11 @@ void drain_single_gameplay_packet_slots(s32 n) {
         if (i < 0xF4) {
             goto again;
         }
-        dispatch_single_gameplay_message(n, pp->data);
+        dispatch_single_gameplay_message(n, pp->payload);
         r++;
         q->count--;
+        /* match: the pointers are compared as integers, as the draft that matched has them; not retried with
+           pointer compares. */
         if ((s32)r >= (s32)q->end) {
             q->count = 0;
         }
@@ -341,7 +362,8 @@ void drain_single_gameplay_packet_slots(s32 n) {
     q->end = q->buf;
 }
 
-/* Drains the control queues (which is 1) or the gameplay queues of players 1 to 9. */
+/* Drains the control queues (which is 1) or the gameplay queues of players 1 to 9.
+   Both games. */
 void drain_nine_single_local_channels(s32 which) {
     s32 i;
 
@@ -366,10 +388,11 @@ typedef struct {
 } Msg;
 
 void wrap_and_append_single_outgoing_message(s32 to, Msg *m, s32 kind, s32 a3);
-char D_0083B150[] = "AQ buff full (%d)";
+char gSingleAqBufferFullFmt[] = "AQ buff full (%d)";
 extern char D_0083B188[];
 
-/* Sends what the four outgoing buffers hold. */
+/* Sends what the four outgoing buffers hold.
+   Both games. */
 void flush_and_reset_single_peer_accumulators(void) {
     s32 j;
     Msg m;
@@ -381,9 +404,9 @@ void flush_and_reset_single_peer_accumulators(void) {
         if (q->id == -1 || q->count == 0) {
             continue;
         }
-        if (D_0084E040.unk3 < 2) {
+        if (gPartnerWork.unk3 < 2) {
             if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
-                draw_debug_text_colored(0xF, 3, 0xFFFF0000, D_0083B150, D_0084E040.unk3);
+                draw_debug_text_colored(0xF, 3, 0xFFFF0000, gSingleAqBufferFullFmt, gPartnerWork.unk3);
             }
             break;
         }
@@ -404,11 +427,12 @@ void flush_and_reset_single_peer_accumulators(void) {
     }
 }
 
-/* While the session runs: sends what the peers' buffers hold and keeps the frame's byte count (unk28 in unk40). */
+/* While the session runs: sends what the peers' buffers hold and keeps the frame's byte count (unk28 in unk40).
+   Both games. */
 void func_00820820(void) {
-    if (D_0084E040.unk4 != 0) {
+    if (gPartnerWork.unk4 != 0) {
         flush_and_reset_single_peer_accumulators();
-        D_0084E040.unk40 = D_0084E040.unk28;
+        gPartnerWork.unk40 = gPartnerWork.unk28;
     }
 }
 
@@ -424,19 +448,19 @@ typedef struct {
 
 extern s32 D_008534C0[];
 
-static s32 get_single_resource_section_b_count(void);
-static SglEntry *get_single_resource_section_b_record(s32 i);
-static s32 get_single_resource_data_count(s32 i);
-static u8 *get_single_resource_data_array(s32 i);
-static u8 *get_single_resource_data_array_end(s32 i);
-static s32 *resolve_single_resource_relative_ptr(s32 i);
-static s32 get_single_resource_tail_count_word(s32 i);
-static u8 *get_single_resource_tail_payload(s32 i);
-static u8 *get_single_resource_tail_aligned_base(s32 i);
-static s32 get_single_resource_section_a_count(void);
-static s32 *get_single_resource_section_a_records(void);
-static u8 *get_single_resource_section_a_record_end(void);
-static u8 *get_single_resource_section_a_tail(void);
+static s32 get_script_room_count(void);
+static SglEntry *get_script_room_entry(s32 i);
+static s32 get_script_place_count(s32 i);
+static u8 *get_script_places(s32 i);
+static u8 *get_script_places_end(s32 i);
+static s32 *get_script_room_offset_table(s32 i);
+static s32 get_script_switch_count(s32 i);
+static u8 *get_script_switches(s32 i);
+static u8 *get_script_second_part(s32 i);
+static s32 get_script_link_count(void);
+static s32 *get_script_links(void);
+static u8 *get_script_links_end(void);
+static u8 *get_script_link_matrix(void);
 
 typedef struct {
     u8 unk0[0x2A0];
@@ -444,7 +468,7 @@ typedef struct {
 } SceneData2A0;
 
 extern SceneData2A0 D_0048AC10;
-extern DrawObjFull D_00476DD0[];   /* the players */
+extern DrawObjFull gPlayers[];   /* the players */
 void func_006CCDE0(s16 room);
 void func_006CCD20(void);
 void func_006CCDA0(void *players);
@@ -453,7 +477,8 @@ void func_006CCDA0(void *players);
 s32 has_single_script(void);
 #endif
 void func_00825E30(s32 mode);
-/* Sets up the offline script's rooms (mode 2: without starting them). */
+/* Sets up the offline script's rooms (mode 2: without starting them).
+   Both games. */
 void func_00825E30(s32 mode) {
     s32 i;
     s32 n;
@@ -466,57 +491,62 @@ void func_00825E30(s32 mode) {
         return;
     }
 #endif
-    n = get_single_resource_section_b_count();
+    n = get_script_room_count();
     for (i = 0; i < n; i++) {
-        if ((e = get_single_resource_section_b_record(i)) != NULL && D_0048AC10.roomVariant[e->a] == e->b) {
-            r = &D_0084E2B0[e->a];
+        if ((e = get_script_room_entry(i)) != NULL && D_0048AC10.roomVariant[e->a] == e->b) {
+            r = &gPartnerRooms[e->a];
             r->used = 1;
             r->entry = i;
-            r->nplaces = get_single_resource_data_count(i);
-            r->places = (SglPlace *)get_single_resource_data_array(i);
-            r->routes = get_single_resource_data_array_end(i);
-            r->unk94 = resolve_single_resource_relative_ptr(i);
-            r->n = get_single_resource_tail_count_word(i);
-            r->sw = (SglSwitch *)get_single_resource_tail_payload(i);
-            r->ids = get_single_resource_tail_aligned_base(i);
+            r->nplaces = get_script_place_count(i);
+            r->places = (SglPlace *)get_script_places(i);
+            r->routes = get_script_places_end(i);
+            r->unk94 = get_script_room_offset_table(i);
+            r->n = get_script_switch_count(i);
+            r->sw = (SglSwitch *)get_script_switches(i);
+            r->ids = get_script_second_part(i);
             if (mode != 2) {
                 func_006CCDE0(e->a);
             }
         }
     }
-    D_0084E2A0.size = get_single_resource_section_a_count();
-    D_0084E2A0.links = (SglLink *)get_single_resource_section_a_records();
-    D_0084E2A0.unk8 = get_single_resource_section_a_record_end();
-    D_0084E2A0.buf = get_single_resource_section_a_tail();
+    gPartnerBufs.size = get_script_link_count();
+    gPartnerBufs.links = (SglLink *)get_script_links();
+    gPartnerBufs.unk8 = get_script_links_end();
+    gPartnerBufs.buf = get_script_link_matrix();
     if (mode == 0) {
         func_006CCD20();
     } else if (mode == 1) {
-        func_006CCDA0(D_00476DD0);
+        func_006CCDA0(gPlayers);
     }
 }
 
 
-/* The room table: its address (word 2 of the script is its offset). */
-static s32 *get_single_resource_section_b_base(void) {
+/* The room table: its address (word 2 of the script is its offset).
+   Both games. */
+static s32 *get_script_room_table(void) {
     return (s32 *)((u8 *)D_008534C0 + D_008534C0[2]);
 }
 
-/* How many rooms the table lists. */
-static s32 get_single_resource_section_b_count(void) {
-    return *get_single_resource_section_b_base();
+/* How many rooms the table lists.
+   Both games. */
+static s32 get_script_room_count(void) {
+    return *get_script_room_table();
 }
 
-/* Entry i of the room table (NULL past the end). */
-static SglEntry *get_single_resource_section_b_record(s32 i) {
-    if (get_single_resource_section_b_count() < i) {
+/* Entry i of the room table (NULL past the end).
+   @bug: the test is count < i, so i == count passes and gives the record one past the last room.
+   Both games. */
+static SglEntry *get_script_room_entry(s32 i) {
+    if (get_script_room_count() < i) {
         return NULL;
     }
-    return (SglEntry *)(get_single_resource_section_b_base() + 1) + i;
+    return (SglEntry *)(get_script_room_table() + 1) + i;
 }
 
-/* The data block of room table entry i (NULL without one). */
-static u8 *resolve_single_resource_record_data(s32 i) {
-    SglEntry *e = get_single_resource_section_b_record(i);
+/* The data block of room table entry i (NULL without one).
+   Both games. */
+static u8 *get_script_room_block(s32 i) {
+    SglEntry *e = get_script_room_entry(i);
 
     if (e == NULL) {
         return NULL;
@@ -524,14 +554,15 @@ static u8 *resolve_single_resource_record_data(s32 i) {
     return (u8 *)D_008534C0 + e->off;
 }
 
-/* The script's entry for room a, variant b (NULL: none). */
-static SglEntry *find_single_resource_record_by_ids(s32 a, s32 b) {
-    s32 n = get_single_resource_section_b_count();
+/* The script's entry for room a, variant b (NULL: none).
+   Both games. */
+static SglEntry *find_script_room_entry(s32 a, s32 b) {
+    s32 n = get_script_room_count();
     s32 i;
     SglEntry *e;
 
     for (i = 0; i < n; i++) {
-        e = get_single_resource_section_b_record(i);
+        e = get_script_room_entry(i);
         if (e != NULL && e->a == a && e->b == b) {
             return e;
         }
@@ -539,9 +570,10 @@ static SglEntry *find_single_resource_record_by_ids(s32 a, s32 b) {
     return NULL;
 }
 
-/* Its unk8 (-1: none). */
+/* Its unk8 (-1: none).
+   Both games. */
 s32 get_single_resource_variant_or_minus_one(s32 a, s32 b) {
-    SglEntry *e = find_single_resource_record_by_ids(a, b);
+    SglEntry *e = find_script_room_entry(a, b);
 
     if (e != NULL) {
         return e->unk8;
@@ -552,15 +584,17 @@ s32 get_single_resource_variant_or_minus_one(s32 a, s32 b) {
 void set_single_actor_goal_and_clear_nested_state_candidate(DrawObjFull *obj, u16 v);
 void set_single_actor_action_and_clear_substates(DrawObjFull *obj, u16 v);
 
-/* Sets the entry's unk8 to n (0-3) and makes every present partner think again. */
+/* Sets the entry's unk8 to n (0-3) and makes every present partner think again.
+   @bug: there is no test for a missing entry: a room and variant the script does not list write through NULL.
+   Both games. */
 void select_single_resource_variant(s32 a, s32 b, s32 n) {
     s32 i;
     DrawObjFull *o;
 
     if (n < 4) {
-        find_single_resource_record_by_ids(a, b)->unk8 = n;
+        find_script_room_entry(a, b)->unk8 = n;
         for (i = 0; i < 8; i++) {
-            o = &D_00476DD0[i];
+            o = &gPlayers[i];
             if (o->active != 0 && o->isNpc != 0) {
                 set_single_actor_goal_and_clear_nested_state_candidate(o, 0);
                 set_single_actor_action_and_clear_substates(o, 0);
@@ -569,9 +603,10 @@ void select_single_resource_variant(s32 a, s32 b, s32 n) {
     }
 }
 
-/* How many places (64-byte records) entry i's block holds. */
-static s32 get_single_resource_data_count(s32 i) {
-    s32 *p = (s32 *)resolve_single_resource_record_data(i);
+/* How many places (64-byte records) entry i's block holds.
+   Both games. */
+static s32 get_script_place_count(s32 i) {
+    s32 *p = (s32 *)get_script_room_block(i);
 
     if (p == NULL) {
         return 0;
@@ -579,9 +614,10 @@ static s32 get_single_resource_data_count(s32 i) {
     return p[2];
 }
 
-/* What the second word of entry i's block points to (a table of 16 offsets). */
-static s32 *resolve_single_resource_relative_ptr(s32 i) {
-    s32 *p = (s32 *)resolve_single_resource_record_data(i);
+/* What the second word of entry i's block points to (a table of 16 offsets).
+   Both games. */
+static s32 *get_script_room_offset_table(s32 i) {
+    s32 *p = (s32 *)get_script_room_block(i);
 
     if (p == NULL) {
         return NULL;
@@ -589,16 +625,17 @@ static s32 *resolve_single_resource_relative_ptr(s32 i) {
     return (s32 *)((u8 *)p + p[1]);
 }
 
-/* Turns the 16 offsets of each room's table into pointers (once, when the script is loaded). */
+/* Turns the 16 offsets of each room's table into pointers (once, when the script is loaded).
+   Both games. */
 void func_008263B0(void) {
     s32 i;
     s32 j;
     s32 n;
     s32 *p;
 
-    n = get_single_resource_section_b_count();
+    n = get_script_room_count();
     for (i = 0; i < n; i++) {
-        p = resolve_single_resource_relative_ptr(i);
+        p = get_script_room_offset_table(i);
         for (j = 0; j < 16; j++) {
             if (p[j] != 0) {
                 p[j] += (s32)p;
@@ -607,38 +644,44 @@ void func_008263B0(void) {
     }
 }
 
-/* The link table: its address (word 1 of the script is its offset). */
-static s32 *get_single_resource_section_a_base(void) {
+/* The link table: its address (word 1 of the script is its offset).
+   Both games. */
+static s32 *get_script_link_table(void) {
     return (s32 *)((u8 *)D_008534C0 + D_008534C0[1]);
 }
 
-/* How many links the table holds. */
-static s32 get_single_resource_section_a_count(void) {
-    return *get_single_resource_section_a_base();
+/* How many links the table holds.
+   Both games. */
+static s32 get_script_link_count(void) {
+    return *get_script_link_table();
 }
 
-/* Where the link records (12 bytes each) start. */
-static s32 *get_single_resource_section_a_records(void) {
-    return get_single_resource_section_a_base() + 1;
+/* Where the link records (12 bytes each) start.
+   Both games. */
+static s32 *get_script_links(void) {
+    return get_script_link_table() + 1;
 }
 
-/* Where the link records end. */
-static u8 *get_single_resource_section_a_record_end(void) {
-    s32 n = get_single_resource_section_a_count();
+/* Where the link records end.
+   Both games. */
+static u8 *get_script_links_end(void) {
+    s32 n = get_script_link_count();
 
-    return (u8 *)get_single_resource_section_a_records() + n * 12;
+    return (u8 *)get_script_links() + n * 12;
 }
 
-/* What follows the link records: a table of count x count bytes, in whole words. */
-static u8 *get_single_resource_section_a_tail(void) {
-    s32 n = get_single_resource_section_a_count();
+/* What follows the link records: a table of count x count bytes, in whole words.
+   Both games. */
+static u8 *get_script_link_matrix(void) {
+    s32 n = get_script_link_count();
 
-    return get_single_resource_section_a_record_end() + ((n * n + 3) & ~3);
+    return get_script_links_end() + ((n * n + 3) & ~3);
 }
 
-/* Where entry i's places start (12 bytes into its block). */
-static u8 *get_single_resource_data_array(s32 i) {
-    u8 *p = resolve_single_resource_record_data(i);
+/* Where entry i's places start (12 bytes into its block).
+   Both games. */
+static u8 *get_script_places(s32 i) {
+    u8 *p = get_script_room_block(i);
 
     if (p == NULL) {
         return NULL;
@@ -646,10 +689,11 @@ static u8 *get_single_resource_data_array(s32 i) {
     return p + 0xC;
 }
 
-/* Where entry i's places end (its routes follow). */
-static u8 *get_single_resource_data_array_end(s32 i) {
-    s32 k = get_single_resource_data_count(i);
-    u8 *p = get_single_resource_data_array(i);
+/* Where entry i's places end (its routes follow).
+   Both games. */
+static u8 *get_script_places_end(s32 i) {
+    s32 k = get_script_place_count(i);
+    u8 *p = get_script_places(i);
 
     if (p == NULL) {
         return NULL;
@@ -657,9 +701,11 @@ static u8 *get_single_resource_data_array_end(s32 i) {
     return p + k * 64;
 }
 
-/* The number of switches entry i has, stored after the first part of its block (whose size is the block's first word). */
-static s32 get_single_resource_tail_count_word(s32 i) {
-    s32 *p = (s32 *)resolve_single_resource_record_data(i);
+/* The number of switches entry i has, stored after the first part of its block (whose size is the block's first
+   word).
+   Both games. */
+static s32 get_script_switch_count(s32 i) {
+    s32 *p = (s32 *)get_script_room_block(i);
 
     if (p == NULL) {
         return 0;
@@ -667,9 +713,10 @@ static s32 get_single_resource_tail_count_word(s32 i) {
     return *(s32 *)((u8 *)p + (p[0] / 4) * 4 + 4);
 }
 
-/* Where entry i's switches start (after their count). */
-static u8 *get_single_resource_tail_payload(s32 i) {
-    s32 *p = (s32 *)resolve_single_resource_record_data(i);
+/* Where entry i's switches start (after their count).
+   Both games. */
+static u8 *get_script_switches(s32 i) {
+    s32 *p = (s32 *)get_script_room_block(i);
 
     if (p == NULL) {
         return NULL;
@@ -677,9 +724,10 @@ static u8 *get_single_resource_tail_payload(s32 i) {
     return (u8 *)(p + p[0] / 4 + 2);
 }
 
-/* Where the second part of entry i's block begins: the word that holds the switch count. */
-static u8 *get_single_resource_tail_aligned_base(s32 i) {
-    s32 *p = (s32 *)resolve_single_resource_record_data(i);
+/* Where the second part of entry i's block begins: the word that holds the switch count.
+   Both games. */
+static u8 *get_script_second_part(s32 i) {
+    s32 *p = (s32 *)get_script_room_block(i);
 
     if (p == NULL) {
         return NULL;
@@ -689,7 +737,8 @@ static u8 *get_single_resource_tail_aligned_base(s32 i) {
 
 
 /* Queues a message for its receiver (offline, everything stays in this machine). Static, as in the original unit:
- * wrap_and_append_single_outgoing_message's registers depend on the compiler knowing what this uses. */
+ * wrap_and_append_single_outgoing_message's registers depend on the compiler knowing what this uses.
+ * Both games. */
 static void append_single_packet_to_fixed_local_slot(MsgRec *m) {
     MsgRec *d;
     MsgQueue *q;
@@ -729,9 +778,10 @@ check:
     q->end += 0x100;
 }
 
-extern char D_0083B0B8[];
+extern char gSingleStarsMsg[];
 
-/* Sends a message: kind 0 to one receiver, 1 to everyone. */
+/* Sends a message: kind 0 to one receiver, 1 to everyone.
+   Both games. */
 void wrap_and_append_single_outgoing_message(s32 to, Msg *msg, s32 kind, s32 a3) {
     MsgRec r;
     MsgRec *p;
@@ -744,28 +794,30 @@ void wrap_and_append_single_outgoing_message(s32 to, Msg *msg, s32 kind, s32 a3)
         return;
     }
     if (msg->len > 0xF0U) {
-        draw_debug_text_colored(0xD, 5, 0xFFFF0000, D_0083B0B8);
+        draw_debug_text_colored(0xD, 5, 0xFFFF0000, gSingleStarsMsg);
     } else {
         r.kind = a3;
         p = &r;
         r.len = msg->len;
-        r.time = D_0084E040.frames;
+        r.time = gPartnerWork.frames;
         r.type = msg->type;
         switch (kind) {
         case 0:
             p->to = to;
+            /* match: `from` is read back from the halfword just written to `to`, as the matching code has it (the
+               two hold the same value here); not retried with `to`. */
             p->from = *(u16 *)&p->to;
             p->flags = 0;
             break;
         case 1:
             p->to = 7;
-            p->from = D_0048BF60.unk1D + 1;
+            p->from = gGame.playerNo + 1;
             p->flags = 0x80;
             break;
         }
         memcpy(p->data, msg, p->len);
-        D_0084E040.unk24++;
-        D_0084E040.unk28 += p->len + 0x10;
+        gPartnerWork.unk24++;
+        gPartnerWork.unk28 += p->len + 0x10;
         append_single_packet_to_fixed_local_slot(p);
     }
 }
@@ -779,7 +831,9 @@ typedef struct {
     u8 data[0x2C];
 } OwnerDeltaMsg;
 
-/* Sends the scenario flags that changed this frame. */
+/* Sends the rooms whose four players changed since the last send (as the owner's room change message).
+   @bug: more than 8 changed rooms in one frame make it loop forever (while (1)); the message has room for 8.
+   Both games. */
 void emit_single_room_owner_deltas(void) {
     u8 *out;
     u8 *b;
@@ -791,14 +845,14 @@ void emit_single_room_owner_deltas(void) {
     s32 j;
     OwnerDeltaMsg buf;
 
-    if (D_0084E040.unk5 == 0) {
+    if (gPartnerWork.unk5 == 0) {
         return;
     }
     buf.type = 4;
     buf.len = 0;
     buf.data[0] = 2;
     out = &buf.data[2];
-    buf.idx = D_0048BF60.unk1D;
+    buf.idx = gGame.playerNo;
     n = 0;
     buf.unk3 = 4;
     buf.data[1] = 0;
@@ -832,15 +886,20 @@ void emit_single_room_owner_deltas(void) {
     wrap_and_append_single_outgoing_message(7, (Msg *)&buf, 1, 4);
 }
 
+/* Tells whether room changes are exchanged this session (gPartnerWork.unk5).
+   Both games. */
 s32 func_00821750(void) {
-    return D_0084E040.unk5;
+    return gPartnerWork.unk5;
 }
 
+/* Tells whether player i is in the session.
+   Both games. */
 s32 func_00821D00(s32 i) {
-    return D_0084E040.unk38[i];
+    return gPartnerWork.unk38[i];
 }
 
-/* Which player is in room (-1: nobody). */
+/* Which player is in room (-1: nobody).
+   Both games. */
 s32 func_00821D20(s32 room) {
     u8 p;
 
@@ -866,7 +925,8 @@ typedef struct {
     s16 from;           /* 0x14 */
 } PosMsg;
 
-/* Sends our player's position and heading to player `to`. */
+/* Sends our player's position and heading to player `to`.
+   Both games. */
 void enqueue_single_local_actor_transform(s32 to) {
     PosMsg m;
     DrawObjFull *o;
@@ -875,53 +935,59 @@ void enqueue_single_local_actor_transform(s32 to) {
     m.len = 0x18;
     m.idx = 0;
     m.unk3 = 2;
-    o = &D_00476DD0[D_0048BF60.unk1D];
-    m.pos = *(Vec3 *)o->unk38;
+    o = &gPlayers[gGame.playerNo];
+    m.pos = *(Vec3 *)o->pos;
     m.dir = o->unk92;
     m.to = to;
-    m.from = D_0048BF60.unk1D;
+    m.from = gGame.playerNo;
     wrap_and_append_single_outgoing_message(7, (Msg *)&m, 0, 1);
 }
 
-/* Takes a position message meant for us: puts its sender there. */
+/* Takes a position message meant for us: puts its sender there.
+   Both games. */
 void apply_single_addressed_actor_transform(PosMsg *m, s32 from) {
     DrawObjFull *o;
 
-    if (m->to == D_0048BF60.unk1D) {
-        o = &D_00476DD0[m->from];
-        *(Vec3 *)o->unk38 = m->pos;
+    if (m->to == gGame.playerNo) {
+        o = &gPlayers[m->from];
+        *(Vec3 *)o->pos = m->pos;
         o->unk92 = m->dir;
-        D_0084E040.unk34[m->from] = 0;
-        /* match: the original reaches this byte from &D_00476DD0->visible, not through o */
-        ((u8 *)&D_00476DD0->visible)[m->from * sizeof(DrawObjFull)] |= 0x80;
+        gPartnerWork.unk34[m->from] = 0;
+        /* match: the original reaches this byte from &gPlayers->visible, not through o */
+        ((u8 *)&gPlayers->visible)[m->from * sizeof(DrawObjFull)] |= 0x80;
     }
 }
 
-/* Does nothing (handler of one kind of type-7 message). */
-void single_peer_roster_update_noop(u8 a, u8 *p) {
+/* Does nothing: the handler of the roster message (channel 6, kind 1, while in state 7).
+   Both games. */
+void ignore_channel6_roster_message(u8 a, u8 *p) {
 }
 
-/* Clears the saved-game flags at 0x3A/0x3B of the options (MH1-SYM: SaveNetFile_init). */
+/* Ends the offline session: clears the options' sessionReady and unk3B. (MH1's symbol name: SaveNetFile_init, "save
+   net file init".)
+   Both games. */
 void SaveNetFile_init(void) {
-    D_00306590.unk3A = 0;
-    D_00306590.unk3B = 0;
+    gOptions.sessionReady = 0;
+    gOptions.unk3B = 0;
 }
 
-/* Whether player p (0-3) is the first one in the current room. */
+/* Whether player p (0-3) is the first one in the current room.
+   Both games. */
 s32 func_00821C30(s32 p) {
     u16 room;
 
     if (p > 3) {
         return 0;
     }
-    room = D_00306590.unk1C;
+    room = gOptions.room;
     if (room >= 0x80) {
         return 0;
     }
     return (u8)p == D_0083BD60[room][0];
 }
 
-/* Whether player p (0-3) is in the current room. */
+/* Whether player p (0-3) is in the current room.
+   Both games. */
 s32 func_00821C80(s32 p) {
     u16 room;
     s32 i;
@@ -930,7 +996,7 @@ s32 func_00821C80(s32 p) {
     if (p > 3) {
         return 0;
     }
-    room = D_00306590.unk1C;
+    room = gOptions.room;
     if (room >= 0x80) {
         return 0;
     }
@@ -942,20 +1008,21 @@ s32 func_00821C80(s32 p) {
     return 0;
 }
 
-char D_0083B170[] = "!!Send data full (%d)!!";
-char D_0083B190[] = "!!PL DATA full (%d)!!";
+char gSingleSendDataFullFmt[] = "!!Send data full (%d)!!";
+char gSinglePlayerDataFullFmt[] = "!!PL DATA full (%d)!!";
 void coalesce_single_outgoing_peer_message(s32 to, Msg *m, s32 kind);
 
-/* Sends message m to 'to' (1-9; 10: 8): to players 1-4 (kind 0) it's queued, else sent now
-   (when there's room). */
+/* Sends message m to 'to' (1-9; 10 means 8): to players 1-4 (kind 0) it is queued, else it is sent now when there is
+   room. Nothing is sent while the session is not running.
+   Both games. */
 void func_00821170(s32 to, Msg *m, s32 kind, s32 a3);
 void func_00821170(s32 to, Msg *m, s32 kind, s32 a3) {
-    SingleWork *w = &D_0084E040;
+    SingleWork *w = &gPartnerWork;
     s32 n;
     s16 c;
     MsgQueue *q;
 
-    if (D_0084E040.unk4 == 0) {
+    if (gPartnerWork.unk4 == 0) {
         return;
     }
     if (w->frames == 0 && to != 6 && to != 7) {
@@ -964,7 +1031,7 @@ void func_00821170(s32 to, Msg *m, s32 kind, s32 a3) {
     if (to == 10) {
         to = 8;
     } else if (to > 0 && to < 10) {
-        m->idx = D_0048BF60.unk1D;
+        m->idx = gGame.playerNo;
     } else {
         return;
     }
@@ -974,11 +1041,11 @@ void func_00821170(s32 to, Msg *m, s32 kind, s32 a3) {
     }
     if (w->unk3 < 2) {
         if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
-            draw_debug_text_colored(0xF, 3, 0xFFFF0000, D_0083B150, w->unk3);
+            draw_debug_text_colored(0xF, 3, 0xFFFF0000, gSingleAqBufferFullFmt, w->unk3);
         }
         return;
     }
-    q = &D_0083B930[D_0048BF60.unk1D];
+    q = &D_0083B930[gGame.playerNo];
     c = q->count;
     n = w->unk28;
     if (c != 0) {
@@ -986,7 +1053,7 @@ void func_00821170(s32 to, Msg *m, s32 kind, s32 a3) {
     }
     if (n >= 0x200) {
         if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
-            draw_debug_text_colored(0xF, 3, 0xFFFF0000, D_0083B170, n);
+            draw_debug_text_colored(0xF, 3, 0xFFFF0000, gSingleSendDataFullFmt, n);
         }
         return;
     }
@@ -996,7 +1063,8 @@ void func_00821170(s32 to, Msg *m, s32 kind, s32 a3) {
     }
 }
 
-/* Queues m for player 'to' (1-4), in 4-byte steps (another player's queue: sent now). */
+/* Queues m for player 'to' (1-4), in 4-byte steps (another player's queue: sent now).
+   Both games. */
 void coalesce_single_outgoing_peer_message(s32 to, Msg *m, s32 kind) {
     s32 total;
     s32 len;
@@ -1019,13 +1087,13 @@ void coalesce_single_outgoing_peer_message(s32 to, Msg *m, s32 kind) {
             draw_debug_text_colored(to % 4 * 6 + 0xD, to / 4 + 0xC, 0xFFFF0000, D_0083B188, to);
         }
     }
-    total = D_0084E040.unk28;
+    total = gPartnerWork.unk28;
     if (q->count != 0) {
         total += (s16)(s32)q->count + 0x10;    /* match: the original re-extends the loaded count */
     }
     if (total >= 0x200) {
         if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
-            draw_debug_text_colored(0xF, 3, 0xFFFF0000, D_0083B170, total);
+            draw_debug_text_colored(0xF, 3, 0xFFFF0000, gSingleSendDataFullFmt, total);
         }
         return;
     }
@@ -1033,7 +1101,7 @@ void coalesce_single_outgoing_peer_message(s32 to, Msg *m, s32 kind) {
     c = q->count + n;
     if (c >= 0x6C) {
         if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
-            draw_debug_text_colored(0xF, 3, 0xFFFF0000, D_0083B190, c);
+            draw_debug_text_colored(0xF, 3, 0xFFFF0000, gSinglePlayerDataFullFmt, c);
         }
         return;
     }
@@ -1045,8 +1113,9 @@ void coalesce_single_outgoing_peer_message(s32 to, Msg *m, s32 kind) {
 extern char D_0083B0C0[];       /* "RS %d" */
 extern s8 D_0084E045[];
 
-/* Player p (0 only, as written) takes (take) or tells the others it would take room object obj:
-   offline, each object's four takers are kept in D_0083B960, a player in one row at most. */
+/* Player p (0 only, as written) enters room obj: the owner adds it to that room's four players in D_0083B960 and
+   removes it from any other room's (take) or tells the others (not take). func_00821B10 is the leaving case.
+   Both games. */
 void func_00821950(s32 p, s32 obj, s32 take);
 #ifdef NON_MATCHING   /* not matching yet */
 void func_00821950(s32 p, s32 obj, s32 take) {
@@ -1062,15 +1131,15 @@ void func_00821950(s32 p, s32 obj, s32 take) {
         return;
     }
     if (take == 0) {
-        v = D_00476DD0[p].unk1E2;
-        if (v >= 0x80 || p != D_0048BF60.unk1D) {
+        v = gPlayers[p].room;
+        if (v >= 0x80 || p != gGame.playerNo) {
             return;
         }
         m[6] = v;
         m[0] = 4;
         m[1] = 8;
-        m[2] = D_0048BF60.unk1D;
-        m[5] = D_0048BF60.unk1D;
+        m[2] = gGame.playerNo;
+        m[5] = gGame.playerNo;
         m[3] = 4;
         m[4] = 0;
         m[7] = 0;
@@ -1115,14 +1184,15 @@ extern s16 D_0023BBA0;
 extern u8 D_0023BB28;
 void draw_debug_text_at_cursor(s32 x, s32 line, const char *fmt, ...);
 void Net_RecvFlagMsg(u8 *m, s32 from);
-void single_peer_roster_update_noop(u8 a, u8 *p);
+void ignore_channel6_roster_message(u8 a, u8 *p);
 void set_actor_room_object_reply_code(u8 a, u8 b, u8 c);
 void func_00821B10(s32 player, s32 room, s32 gone);
 void parse_type_zero_single(u8 n, u8 *m, s32 a);
 void decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate(s32 n, u8 *m, s32 a);
 void apply_auxiliary_actor_descriptor(u8 *m, s32 a);
 
-/* A message of kind n received (m[2]: who from). */
+/* A message that arrived on channel n (1 to 9); m[2] is who sent it.
+   Both games. */
 void dispatch_single_gameplay_message(s32 n, u8 *m) {
     s32 from;
     s32 bit;
@@ -1142,41 +1212,41 @@ void dispatch_single_gameplay_message(s32 n, u8 *m) {
     case 4:
         break;
     case 5:
-        if (D_0048BF60.unkA6 == 0 && from != D_0048BF60.unk1D) {
+        if (gGame.unkA6 == 0 && from != gGame.playerNo) {
             Net_RecvFlagMsg(m, from);
         }
         break;
     case 6:
-        if (D_0048BF60.state == 7) {
+        if (gGame.state == 7) {
             switch (m[0]) {
             case 0:
-                if (from != D_0048BF60.unk1D) {
-                    D_0048BF60.unk20[0] = m[4];
-                    D_0048BF60.unk2F = m[5];
+                if (from != gGame.playerNo) {
+                    gGame.unk20[0] = m[4];
+                    gGame.unk2F = m[5];
                     D_0023BBA0 = m[6] | (m[7] << 8);
                 }
                 break;
             case 1:
                 if (D_0084E045[0] == 0) {
-                    single_peer_roster_update_noop(m[4], m + 5);
+                    ignore_channel6_roster_message(m[4], m + 5);
                 }
                 break;
             case 2:
-                D_0048BF60.unk62 = m[4];
+                gGame.unk62 = m[4];
                 break;
             case 3:
-                D_0048BF60.unkB7 = 1;
+                gGame.unkB7 = 1;
                 break;
             case 5:
-                if (from != D_0048BF60.unk1D) {
-                    D_0048BF60.unkBA = m[4];
-                    D_0048BF60.unkBB = 1;
+                if (from != gGame.playerNo) {
+                    gGame.difficulty = m[4];
+                    gGame.unkBB = 1;
                 }
                 break;
             case 6:
-                if (from != D_0048BF60.unk1D) {
+                if (from != gGame.playerNo) {
                     D_0023BB28 = m[4];
-                    D_0048BF60.unkBB = 1;
+                    gGame.unkBB = 1;
                 }
                 break;
             }
@@ -1184,8 +1254,8 @@ void dispatch_single_gameplay_message(s32 n, u8 *m) {
             switch (m[0]) {
             case 4:
                 bit = 1 << m[4];
-                if (!(D_0048BF60.unkB6 & bit)) {
-                    D_0048BF60.unkB6 |= bit;
+                if (!(gGame.unkB6 & bit)) {
+                    gGame.unkB6 |= bit;
                 }
                 break;
 #ifdef VERSION_F2
@@ -1205,7 +1275,7 @@ void dispatch_single_gameplay_message(s32 n, u8 *m) {
             set_actor_room_object_reply_code(m[4], m[5], m[6]);
             break;
         case 1:
-            if (D_0084E045[0] == 0 && m[8] == D_0048BF60.unk1D) {
+            if (D_0084E045[0] == 0 && m[8] == gGame.playerNo) {
                 D_0084E048[0] = *(s32 *)(m + 4);
             }
             break;
@@ -1233,31 +1303,25 @@ void dispatch_single_gameplay_message(s32 n, u8 *m) {
     case 8:
         if ((u8)from & 0x80) {
             parse_type_zero_single(n, m, 0);
-        } else if (D_0048BF60.unkA6 == 0) {
+        } else if (gGame.unkA6 == 0) {
             decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate(n, m, 0);
         }
         break;
     case 9:
-        if (D_0048BF60.unkA6 == 0) {
+        if (gGame.unkA6 == 0) {
             apply_auxiliary_actor_descriptor(m, 0);
         }
         break;
     }
 }
 
-/* Another kind of message n received. */
 extern char D_0083B118[];
-typedef struct {
-    s32 kind;
-    s32 unk4;
-    u8 data[0x28];
-} FwdMsg;
 
-void sync_host_sub(FwdMsg *f, s32 to);
-
-/* Passes a received packet's message on (sync_host_sub) to its sender's slot, unless a. */
-void set_other_data(Packet *m, s32 a);
-void dispatch_single_control_channel(s32 n, Packet *m) {
+/* Acts on a packet that arrived on control channel n (1 to 4 and 7 are passed on to Single_ForwardControlMsg; 8 is
+   ignored)
+   and shows the channel on the debug screen.
+   Both games. */
+void dispatch_single_control_channel(s32 n, ControlMsg *m) {
     if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
         draw_debug_text_at_cursor(n % 4 * 6 + 0xD, n / 4 + 7, D_0083B118, n);
     }
@@ -1266,17 +1330,17 @@ void dispatch_single_control_channel(s32 n, Packet *m) {
     case 2:
     case 3:
     case 4:
-        set_other_data(m, 0);
+        Single_ForwardControlMsg(m, 0);
         return;
     case 7:
-        set_other_data(m, 0);
+        Single_ForwardControlMsg(m, 0);
         break;
     case 8:
         break;
     }
 }
 
-/* Handles a message passed on from slot `to` (by its type, data[3]). */
+/* A time message (type 1). */
 typedef struct {
     u8 type;
     u8 len;
@@ -1298,10 +1362,12 @@ typedef struct {
     u8 unk7[9];
 } ItemReply;
 
-/* Answers player to's item request req with r (as the server would). */
-void enqueue_single_peer_action_result(s32 to, s32 r, s32 req);
-void enqueue_single_peer_action_result(s32 to, s32 r, s32 req) {
+/* Answers player to's item request req with r (as the server would).
+   Both games. */
+void send_item_request_reply(s32 to, s32 r, s32 req);
+void send_item_request_reply(s32 to, s32 r, s32 req) {
     ItemReply m;
+    /* match: 7 is the length and the target in one variable, as the matching code has it; not retried plain. */
     s32 n = 7;
 
     m.r = r;
@@ -1310,7 +1376,7 @@ void enqueue_single_peer_action_result(s32 to, s32 r, s32 req) {
     m.to = to + 1;
     m.type = 0;
     m.unk3 = 0;
-    m.from = D_0048BF60.unk1D;
+    m.from = gGame.playerNo;
     wrap_and_append_single_outgoing_message(n, (Msg *)&m, 0, 4);
 }
 s32 func_00821C30(s32 player);
@@ -1323,18 +1389,21 @@ s32 test_room_grid_object_counter_below_capacity_and_not_transitioning_candidate
 void increment_room_grid_object_capacity(u8 item);
 void decrement_room_grid_object_capacity(u8 item);
 
-/* The first byte of D_00476DD0's element unk1E2, which the original reaches through its own symbol D_00476FB2. */
+/* The first byte of gPlayers's element unk1E2, which the original reaches through its own symbol D_00476FB2. */
 typedef struct {
     u8 v;
     u8 pad[0x10DF];
 } DrawObjByte;
 extern DrawObjByte D_00476FB2[];
 
-/* (Offline, standing in for the server) an item request from player to (clear_actor_action_latches_and_send_compact_sequenced_event_candidate's kinds),
-   answered (enqueue_single_peer_action_result: 1 yes, 2 no); with c, ours is only granted when func_00821C30 says. */
-void func_00821D60(FwdMsg *f, s32 to, s32 c);
+/* (Offline, standing in for the server) an item request from player to, of the kind in the message (1 reserve an
+   item, 2 release it, 3 to 6 the room grid object's claims and counts), answered with
+   send_item_request_reply (1 yes, 2 no); with c, ours is only granted when func_00821C30 says. */
+void func_00821D60(ForwardMsg *f, s32 to, s32 c);
 /* NOT USED BY FILE 2: its own is in offline_mode/item_request_f2.c. */
-void func_00821D60(FwdMsg *f, s32 to, s32 c) {
+/* NOT USED BY FILE 2: its own is in offline_mode/item_request_f2.c.
+   File 1 only. */
+void func_00821D60(ForwardMsg *f, s32 to, s32 c) {
     s32 r;
     s32 kind;
     s32 ok;
@@ -1348,8 +1417,8 @@ void func_00821D60(FwdMsg *f, s32 to, s32 c) {
     req = f->data[6];
 
     if (c != 0) {
-        if (who == D_00476FB2[D_0048BF60.unk1D].v) {
-            ok = func_00821C30(D_0048BF60.unk1D);
+        if (who == D_00476FB2[gGame.playerNo].v) {
+            ok = func_00821C30(gGame.playerNo);
         } else {
             ok = 0;
         }
@@ -1363,21 +1432,22 @@ void func_00821D60(FwdMsg *f, s32 to, s32 c) {
             ItemSlot_Reserve(item, to);
             r = 1;
         }
-        enqueue_single_peer_action_result(to, r, req);
+        send_item_request_reply(to, r, req);
         break;
     case 2:
         ItemSlot_Release(item, to);
         break;
     case 3:
         r = 2;
-        if (claim_room_grid_object_secondary_direction_when_input_gate_allows_candidate(item, f->data[7] << 8) != 0 && ok != 0) {
+        if (claim_room_grid_object_secondary_direction_when_input_gate_allows_candidate(item, f->data[7] << 8) != 0
+            && ok != 0) {
             r = 1;
         }
-        enqueue_single_peer_action_result(to, r, req);
+        send_item_request_reply(to, r, req);
         break;
     case 4:
         clear_room_grid_object_secondary(item);
-        enqueue_single_peer_action_result(to, 1, req);
+        send_item_request_reply(to, 1, req);
         break;
     case 5:
         r = 2;
@@ -1385,7 +1455,7 @@ void func_00821D60(FwdMsg *f, s32 to, s32 c) {
             increment_room_grid_object_capacity(item);
             r = 1;
         }
-        enqueue_single_peer_action_result(to, r, req);
+        send_item_request_reply(to, r, req);
         break;
     case 6:
         decrement_room_grid_object_capacity(item);
@@ -1393,7 +1463,8 @@ void func_00821D60(FwdMsg *f, s32 to, s32 c) {
     }
 }
 void enqueue_single_local_actor_transform(s32 to);
-/* Takes rooms' scenario flags from a message: (len - 6) / 5 entries of a room and its 4 bytes. */
+/* Takes the rooms' four players from a message: (len - 6) / 5 entries of a room number and its 4 player bytes.
+   Both games. */
 void apply_single_received_owner_deltas(u8 *data) {
     u8 *p = data + 6;
     s32 i;
@@ -1410,7 +1481,10 @@ void apply_single_received_owner_deltas(u8 *data) {
     }
 }
 
-void sync_host_sub(FwdMsg *f, s32 to) {
+/* Acts on a message passed on from slot `to`, by its type (data[3]): 0 an item request (answered), 1 a time
+   reply, 2 another player's actor position, 3 a scenario flag message, 4 a room owner change.
+   Both games. */
+void sync_host_sub(ForwardMsg *f, s32 to) {
     s32 save;
     TimeMsg m;
 
@@ -1432,13 +1506,13 @@ void sync_host_sub(FwdMsg *f, s32 to) {
             m.unk3 = 1;
             m.idx = 0;
             m.time = save + 6;
-            D_0084E048[0] = f->unk4;
+            D_0084E048[0] = f->first;
             wrap_and_append_single_outgoing_message(7, (Msg *)&m, 0, 4);
             D_0084E048[0] = save;
         }
         break;
     case 2:
-        if (to != D_0048BF60.unk1D) {
+        if (to != gGame.playerNo) {
             enqueue_single_local_actor_transform(to);
         }
         break;
@@ -1459,7 +1533,8 @@ void sync_host_sub(FwdMsg *f, s32 to) {
 }
 
 /* (Offline) player 0 leaves room (gone 0: tells the others its room; else it leaves room's
-   list D_0083B960, when unk5). */
+   list D_0083B960, when unk5).
+   Both games. */
 void func_00821B10(s32 player, s32 room, s32 gone) {
     struct {
         u8 type;
@@ -1480,30 +1555,31 @@ void func_00821B10(s32 player, s32 room, s32 gone) {
     if (player != 0) {
         return;
     }
+    /* match: the original tests player < 4 after player != 0 (always true) */
     if (player < 4) {
-    if (gone == 0) {
-        r = D_00476DD0[player].unk1E2;
-        if (r < 0x80 && player == D_0048BF60.unk1D) {
-            m.len = 8;
-            m.room = r;
-            m.type = 4;
-            m.unk4 = 1;
-            m.from = D_0048BF60.unk1D;
-            m.who = D_0048BF60.unk1D;
-            m.unk3 = 4;
-            m.unk7 = 0;
-            wrap_and_append_single_outgoing_message(7, (Msg *)&m, 0, 4);
-        }
-    } else if (D_0084E040.unk5 != 0) {
-        for (i = 0, e = D_0083B960[room]; i < 4; i++, e++) {
-            if (*e == (u8)player) {
-                u8 *q;
-                for (j = i, q = e; j < 3; j++, q++) {
-                    q[0] = q[1];
+        if (gone == 0) {
+            r = gPlayers[player].room;
+            if (r < 0x80 && player == gGame.playerNo) {
+                m.len = 8;
+                m.room = r;
+                m.type = 4;
+                m.unk4 = 1;
+                m.from = gGame.playerNo;
+                m.who = gGame.playerNo;
+                m.unk3 = 4;
+                m.unk7 = 0;
+                wrap_and_append_single_outgoing_message(7, (Msg *)&m, 0, 4);
+            }
+        } else if (gPartnerWork.unk5 != 0) {
+            for (i = 0, e = D_0083B960[room]; i < 4; i++, e++) {
+                if (*e == (u8)player) {
+                    u8 *q;
+                    for (j = i, q = e; j < 3; j++, q++) {
+                        q[0] = q[1];
+                    }
+                    *q = 0xFF;
                 }
-                *q = 0xFF;
             }
         }
-    }
     }
 }

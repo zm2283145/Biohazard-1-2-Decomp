@@ -15,7 +15,9 @@ extern s8 D_0062E238[], D_0062E239[];
 extern s16 D_0062E23C[];
 extern u8 D_008B90A5[];             /* how the lobby was entered */
 
-/* Returns the number chosen at a lobby level: 0 plaza, 1 lobby, 2 room. */
+/* cnLbc_CheckInFloorOrder: lobby client, check in floor order.
+   Returns the number chosen at a lobby level: 0 plaza, 1 lobby, 2 room.
+   Both games. */
 // src: MH1 0x005C09B0
 s32 cnLbc_CheckInFloorOrder(s32 level) {
     s32 r;
@@ -41,7 +43,8 @@ s32 lookup_id_to_byte(s32);
    chooses how: when set, value 0 is the entry the id at 0xC finds in the id table D_00358F00 (the table File 2's
    character choice lists; 0 when it is not there), value 1 is the id itself and value 2 is 0; when clear, value 0 is
    the id, value 1 is 0 and value 2 is byte 8. What the three values mean to the offline game is not known yet, so
-   the name is a placeholder. */
+   the name is a placeholder.
+   Both games. */
 s32 get_selected_room_field(s32 field) {
     s32 value;
 
@@ -69,7 +72,8 @@ s32 get_selected_room_field(s32 field) {
     return 0;
 }
 
-/* Notice: reads the property of the room the server has just named into its PlazaInfo entry. */
+/* Notice: reads the property of the room the server has just named into its PlazaInfo entry.
+   Both games. */
 // src: MH1 0x005C1570
 void CallBack_Event_RoomProperty(void) {
     u16 room;
@@ -78,7 +82,8 @@ void CallBack_Event_RoomProperty(void) {
     cnLBS_Get_RoomProperty(room, &PlazaInfo[room - 1].unk14);
 }
 
-/* Notice: reads the five counts of the room the server has just named into its PlazaInfo entry. */
+/* Notice: reads the five counts of the room the server has just named into its PlazaInfo entry.
+   Both games. */
 // src: MH1 0x005C1600
 void CallBack_Event_RoomCapacity(void) {
     u16 room;
@@ -90,7 +95,8 @@ void CallBack_Event_RoomCapacity(void) {
 }
 
 /* True when the lobby was entered in a way (D_008B90A5) that level lets through: 1 only way 1, 2 ways 1 and 3, 3 all
-   three. The lobby shows the server's top information by this, with the level that comes with it. */
+   three. The lobby shows the server's top information by this, with the level that comes with it.
+   Both games. */
 s32 check_top_information_level(s32 level) {
     switch (level & 0xFF) {
     case 0:

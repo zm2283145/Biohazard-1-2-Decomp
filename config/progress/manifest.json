@@ -1,5 +1,5 @@
 {
-  "inputs": "82164594e31d1401864422481b89de2c065f4f05b3b244a531b2314269c32cf6",
+  "inputs": "6b4ed7ea15a634e9bc1a0d00b7cda0e24b36f4ca2f3d5f75974ad13a37700942",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "c8609df60e168da7b8063460b0e377734164ac1e3c47c9b564e70ab96765399c",
-    "audit": "ce9d1151787f5be4dee1dfed578635cce47ef495a0c418a20dba860080b4b799",
+    "report": "94e89c772751dce4689552106ee52b45752ed591b1215af6f665979cb2d3da5c",
+    "audit": "741030ca420af775b12dcce6890f6ce68f75a5aa2c67370259350e2acb25e07c",
     "tables": {
       "main": [
         {
@@ -8066,12 +8066,12 @@
           "size": 16
         },
         {
-          "name": "func_00195970",
+          "name": "Render_ApplyState",
           "address": 2242816,
           "size": 32
         },
         {
-          "name": "func_00195970",
+          "name": "Render_ApplyState",
           "address": 2242848,
           "size": 32
         },
@@ -8607,17 +8607,20 @@
           "size": 13
         },
         {
-          "name": "load_netbio_partitions",
+          "source": "src/engine/files_and_disc/archives.c",
+          "section": ".rodata",
           "address": 2245920,
           "size": 15
         },
         {
-          "name": "load_netbio_partitions",
+          "source": "src/engine/files_and_disc/archives.c",
+          "section": ".rodata",
           "address": 2245936,
           "size": 15
         },
         {
-          "name": "load_netbio_partitions",
+          "source": "src/engine/files_and_disc/archives.c",
+          "section": ".rodata",
           "address": 2245952,
           "size": 15
         },
@@ -16686,7 +16689,8 @@
           "size": 29
         },
         {
-          "name": "start_default_room_archive",
+          "source": "src/engine/files_and_disc/archives.c",
+          "section": ".rodata",
           "address": 2288848,
           "size": 12
         },
@@ -19301,7 +19305,8 @@
           "size": 16
         },
         {
-          "name": "initialize_adxsnd_archive_descriptor",
+          "source": "src/engine/files_and_disc/archives.c",
+          "section": ".rodata",
           "address": 2300352,
           "size": 11
         },
@@ -19591,7 +19596,7 @@
           "size": 60
         },
         {
-          "name": "play_collection_audio_descriptor",
+          "name": "play_collection_picture_sound",
           "address": 2301824,
           "size": 48
         },
@@ -27322,25 +27327,25 @@
           "size": 32
         },
         {
-          "source": "src/menus/character_select/charsel.c",
+          "source": "src/menus/character_select/scores_stats_and_restore.c",
           "section": ".data",
           "address": 3513152,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/charsel.c",
+          "source": "src/menus/character_select/scores_stats_and_restore.c",
           "section": ".data",
           "address": 3513168,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/charsel.c",
+          "source": "src/menus/character_select/scores_stats_and_restore.c",
           "section": ".data",
           "address": 3513184,
           "size": 16
         },
         {
-          "source": "src/menus/character_select/charsel.c",
+          "source": "src/menus/character_select/scores_stats_and_restore.c",
           "section": ".data",
           "address": 3513200,
           "size": 20
@@ -27484,7 +27489,7 @@
           "size": 720
         },
         {
-          "source": "src/menus/character_select/charsel.c",
+          "source": "src/menus/character_select/scores_stats_and_restore.c",
           "section": ".data",
           "address": 3514816,
           "size": 179
@@ -31661,17 +31666,17 @@
           "size": 64
         },
         {
-          "name": "func_00540450",
+          "name": "run_main_menu",
           "address": 5635072,
           "size": 40
         },
         {
-          "name": "func_00540A50",
+          "name": "run_chosen_menu_entry",
           "address": 5635120,
           "size": 24
         },
         {
-          "name": "func_00540F30",
+          "name": "run_opening_movie_and_title",
           "address": 5635152,
           "size": 28
         },
@@ -31688,17 +31693,17 @@
           "size": 16
         },
         {
-          "name": "func_005412A0",
+          "name": "run_attract_movies",
           "address": 5635216,
           "size": 24
         },
         {
-          "name": "func_00541800",
+          "name": "draw_main_menu_entries",
           "address": 5635248,
           "size": 24
         },
         {
-          "name": "func_00542020",
+          "name": "run_single_player_entry",
           "address": 5635280,
           "size": 32
         },
@@ -32471,7 +32476,7 @@
           "size": 64
         },
         {
-          "name": "func_00544620",
+          "name": "run_scenario_step",
           "address": 5637888,
           "size": 24
         },
@@ -32488,7 +32493,7 @@
           "size": 16
         },
         {
-          "name": "func_00545AB0",
+          "name": "run_character_step",
           "address": 5637968,
           "size": 28
         },
@@ -32625,7 +32630,7 @@
           "size": 32
         },
         {
-          "name": "func_005482F0",
+          "name": "run_difficulty_step",
           "address": 5638544,
           "size": 52
         },
@@ -42263,7 +42268,7 @@
           "size": 32
         },
         {
-          "name": "coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_cancel_flag_candidate",
+          "name": "Job_SlideTwoDoorSlots",
           "address": 7378464,
           "size": 28
         },
@@ -42291,7 +42296,7 @@
           "size": 24
         },
         {
-          "name": "actor_action_two_primary_dispatch",
+          "name": "Char_RunItemActionStep",
           "address": 7378624,
           "size": 112
         },
@@ -42311,7 +42316,7 @@
           "size": 32
         },
         {
-          "name": "interpolate_one_eighteen_work_parameters",
+          "name": "Effect_StepKeyedChannel",
           "address": 7378832,
           "size": 72
         },
@@ -42389,22 +42394,22 @@
           "size": 32
         },
         {
-          "name": "update_four_child_handshake_task",
+          "name": "Task_MoveFourRoomParts",
           "address": 7379424,
           "size": 24
         },
         {
-          "name": "update_code_entry_task",
+          "name": "Task_RunCodeEntry",
           "address": 7379456,
           "size": 28
         },
         {
-          "name": "advance_sixteen_bit_grid_toggle_interaction_task_candidate",
+          "name": "Job_RunLightPuzzleB",
           "address": 7379488,
           "size": 56
         },
         {
-          "name": "advance_three_digit_rotary_input_interaction_task_candidate",
+          "name": "Job_RunDialLock",
           "address": 7379552,
           "size": 40
         },
@@ -42421,7 +42426,7 @@
           "size": 32
         },
         {
-          "name": "prepare_short_saved_transform_reentry_delta_candidate",
+          "name": "GammaHunter_CheckSavedPose",
           "address": 7379680,
           "size": 32
         },
@@ -42431,7 +42436,7 @@
           "size": 24
         },
         {
-          "name": "func_005802C0",
+          "name": "RegisLicker_FallToFloorStep",
           "address": 7379744,
           "size": 24
         },
@@ -42578,7 +42583,7 @@
           "size": 24
         },
         {
-          "name": "func_0059F200",
+          "name": "Leechman_SetStepTimers",
           "address": 7380912,
           "size": 32
         },
@@ -42637,7 +42642,7 @@
           "size": 36
         },
         {
-          "name": "prepare_variant_f_saved_transform_interpolation_if_near_candidate",
+          "name": "TentacleTip_CheckSavedPose",
           "address": 7381424,
           "size": 36
         },
@@ -42660,7 +42665,7 @@
           "size": 32
         },
         {
-          "name": "apply_seven_cutscene_actor_command_kinds_candidate",
+          "name": "Msg_ApplyActorCommand",
           "address": 7381584,
           "size": 28
         },
@@ -42838,22 +42843,22 @@
           "size": 24
         },
         {
-          "name": "dispatch_scenario_phase",
+          "name": "GameTask_RunPhase",
           "address": 7382784,
           "size": 64
         },
         {
-          "name": "run_room_transition_step",
+          "name": "GamePhase_ChangeRoom",
           "address": 7382848,
           "size": 32
         },
         {
-          "name": "sequence_six_phase_scenario_shutdown_restore_and_actor_reload_candidate",
+          "name": "GamePhase_PlayMessage",
           "address": 7382880,
           "size": 24
         },
         {
-          "name": "func_005CE900",
+          "name": "GamePhase_WaitForOnlinePlayers",
           "address": 7382912,
           "size": 32
         },
@@ -43062,12 +43067,12 @@
           "size": 32
         },
         {
-          "name": "func_005D2390",
+          "name": "GamePhase_ShowResultsOnline",
           "address": 7384160,
           "size": 36
         },
         {
-          "name": "func_005D25D0",
+          "name": "GamePhase_ShowResults",
           "address": 7384208,
           "size": 40
         },
@@ -43180,7 +43185,7 @@
           "size": 32
         },
         {
-          "name": "func_005D2A90",
+          "name": "GamePhase_ScenarioIntro",
           "address": 7384832,
           "size": 40
         },
@@ -43196,7 +43201,7 @@
           "size": 24
         },
         {
-          "name": "clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate",
+          "name": "Dog_StartStepTimers",
           "address": 7384960,
           "size": 52
         },
@@ -43211,7 +43216,7 @@
           "size": 24
         },
         {
-          "name": "func_005DD730",
+          "name": "Enemy30_SetStepTimers",
           "address": 7385120,
           "size": 32
         },
@@ -43221,7 +43226,7 @@
           "size": 32
         },
         {
-          "name": "tick_alpha_activation",
+          "name": "AlphaHunter_AppearAfterDelay",
           "address": 7385184,
           "size": 24
         },
@@ -43244,22 +43249,22 @@
           "size": 32
         },
         {
-          "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
+          "name": "Licker_PickIdleStep",
           "address": 7385312,
           "size": 24
         },
         {
-          "name": "func_005F0900",
+          "name": "Licker_SetStepTimers",
           "address": 7385344,
           "size": 80
         },
         {
-          "name": "prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate",
+          "name": "Licker_CheckSavedPose",
           "address": 7385424,
           "size": 84
         },
         {
-          "name": "func_005F3C90",
+          "name": "Npc_FindWantedTarget",
           "address": 7385520,
           "size": 44
         },
@@ -43368,7 +43373,7 @@
           "size": 48
         },
         {
-          "name": "func_00629340",
+          "name": "Scissortail_SetStepTimers",
           "address": 7386624,
           "size": 76
         },
@@ -43583,7 +43588,7 @@
           "size": 36
         },
         {
-          "name": "func_00665240",
+          "name": "Zombie_ReadScriptCommand",
           "address": 7388208,
           "size": 32
         },
@@ -43593,22 +43598,22 @@
           "size": 32
         },
         {
-          "name": "func_0066E160",
+          "name": "Zombie_LieDowned",
           "address": 7388272,
           "size": 28
         },
         {
-          "name": "tick_recover_to_state_4_3",
+          "name": "Zombie_LieThenGetUp",
           "address": 7388304,
           "size": 28
         },
         {
-          "name": "func_0066F9B0",
+          "name": "Zombie_WaitForRelease",
           "address": 7388336,
           "size": 28
         },
         {
-          "name": "func_006707D0",
+          "name": "Zombie_SetFlagAndLeave",
           "address": 7388368,
           "size": 28
         },
@@ -43619,32 +43624,32 @@
           "size": 32
         },
         {
-          "name": "run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit",
+          "name": "Zombie_RunMotionChain",
           "address": 7388432,
           "size": 28
         },
         {
-          "name": "func_00672D00",
+          "name": "Zombie_DropToFloor",
           "address": 7388464,
           "size": 32
         },
         {
-          "name": "func_00673030",
+          "name": "Zombie_HideThenWalkAndGetUp",
           "address": 7388496,
           "size": 24
         },
         {
-          "name": "tick_motion_zero_and_reenter_bound_wait",
+          "name": "Zombie_WaitAtDoorByStatus",
           "address": 7388528,
           "size": 28
         },
         {
-          "name": "probe_forward_proxy_guard",
+          "name": "Zombie_ProbeBlockedZoneAhead",
           "address": 7388560,
           "size": 32
         },
         {
-          "name": "advance_actor_animation",
+          "name": "Zombie_WaitForDoorSwitch",
           "address": 7388592,
           "size": 28
         },
@@ -43746,12 +43751,12 @@
           "size": 32
         },
         {
-          "name": "GiantBee_TurnOnSurface",
+          "name": "GiantBee_ChangeSurfaceStep",
           "address": 7389616,
           "size": 28
         },
         {
-          "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
+          "name": "GiantBee_SinkToFloor",
           "address": 7389648,
           "size": 24
         },
@@ -43761,12 +43766,12 @@
           "size": 24
         },
         {
-          "name": "advance_actor_6d_surface_transition_motion_and_restore_substate_candidate",
+          "name": "GiantSpider_TurnOntoSurface",
           "address": 7389712,
           "size": 28
         },
         {
-          "name": "init_action_wait_timers",
+          "name": "GiantSpider_SetStepTimers",
           "address": 7389744,
           "size": 24
         },
@@ -43776,7 +43781,7 @@
           "size": 24
         },
         {
-          "name": "update_actor_6d6de0_primary_command_dispatch_candidate",
+          "name": "Npc67_Update",
           "address": 7389808,
           "size": 32
         },
@@ -46691,7 +46696,7 @@
           "size": 80
         },
         {
-          "name": "append_item_message_alpha_mode_state",
+          "name": "append_sprite_blend_state",
           "address": 7395936,
           "size": 24
         },
@@ -46923,7 +46928,7 @@
           "size": 28
         },
         {
-          "name": "tick_original_options_edit_defaults_quit",
+          "name": "update_options_screen",
           "address": 7397232,
           "size": 48
         },
@@ -46940,7 +46945,7 @@
           "size": 16
         },
         {
-          "name": "dispatch_actor_6ed9c0_numeric_command_then_shared_updates_candidate",
+          "name": "Npc65_Update",
           "address": 7397376,
           "size": 32
         },
@@ -46985,7 +46990,7 @@
           "size": 48
         },
         {
-          "name": "tick_actor_category_four_4x4_xor_mask_puzzle_candidate",
+          "name": "Job_RunLightPuzzle",
           "address": 7397632,
           "size": 56
         },
@@ -52710,7 +52715,7 @@
           "size": 32
         },
         {
-          "source": "src/online/lobby/accounts_and_records/online_results_and_rankings_small.c",
+          "source": "src/online/lobby/rooms_and_floors/joined_room_screens_f1.c",
           "section": ".data",
           "address": 6200016,
           "size": 272
@@ -53733,7 +53738,7 @@
           "size": 32
         },
         {
-          "name": "func_00547650",
+          "name": "run_chosen_popup_item",
           "address": 6215616,
           "size": 52
         },
@@ -56942,7 +56947,7 @@
           "size": 16
         },
         {
-          "name": "lobby_menu_state_dispatch",
+          "name": "run_startup_step",
           "address": 6236208,
           "size": 40
         },
@@ -57005,12 +57010,12 @@
           "size": 28
         },
         {
-          "name": "create_select_confirm_widget",
+          "name": "run_confirm_choice_box",
           "address": 6236608,
           "size": 24
         },
         {
-          "name": "update_prefs_and_rebind_dictionary",
+          "name": "save_personal_data_and_load_dictionary",
           "address": 6236656,
           "size": 36
         },
@@ -57051,12 +57056,12 @@
           "size": 16
         },
         {
-          "name": "markup_tag_apply_attrs",
+          "name": "apply_markup_tag",
           "address": 6236816,
           "size": 44
         },
         {
-          "name": "apply_rich_text_layout_flags_and_draw_at_most_thirty_segments",
+          "name": "draw_text_segments",
           "address": 6236864,
           "size": 44
         },
@@ -57340,7 +57345,7 @@
           "size": 32
         },
         {
-          "name": "func_0056CA50",
+          "name": "move_page_by_pad",
           "address": 6238832,
           "size": 28
         },
@@ -57480,7 +57485,7 @@
           "size": 16
         },
         {
-          "name": "func_005708F0",
+          "name": "set_csv_block_kind",
           "address": 6239408,
           "size": 32
         },
@@ -57565,7 +57570,7 @@
           "size": 96
         },
         {
-          "name": "func_005783D0",
+          "name": "draw_page_frame_and_fade",
           "address": 6240192,
           "size": 28
         },
@@ -65904,12 +65909,12 @@
           "size": 16
         },
         {
-          "name": "play_transition_sfx",
+          "name": "show_connection_ended_message",
           "address": 6267168,
           "size": 32
         },
         {
-          "name": "connect_flow_router",
+          "name": "route_connection_ended_steps",
           "address": 6267200,
           "size": 32
         },
@@ -65936,17 +65941,17 @@
           "size": 32
         },
         {
-          "name": "func_005A9690",
+          "name": "ConnectionEnded_RunLeaveSteps",
           "address": 6267376,
           "size": 32
         },
         {
-          "name": "func_005A9690",
+          "name": "ConnectionEnded_RunLeaveSteps",
           "address": 6267408,
           "size": 32
         },
         {
-          "name": "func_005A9690",
+          "name": "ConnectionEnded_RunLeaveSteps",
           "address": 6267440,
           "size": 24
         },
@@ -66206,7 +66211,7 @@
           "size": 28
         },
         {
-          "name": "validate_captured_member_room",
+          "name": "validate_found_member_room",
           "address": 6268848,
           "size": 40
         },
@@ -66240,7 +66245,7 @@
           "size": 24
         },
         {
-          "name": "roomlist_screen_tick",
+          "name": "run_account_screens_frame",
           "address": 6269056,
           "size": 24
         },
@@ -76467,7 +76472,7 @@
           "size": 16
         },
         {
-          "source": "src/game/partner_ai/choosing_a_goal.c",
+          "source": "src/game/partner_ai/danger_f1.c",
           "section": ".data",
           "address": 8621264,
           "size": 144
@@ -76864,7 +76869,7 @@
           "size": 48
         },
         {
-          "name": "queue_single_actor_reaction_from_policy",
+          "name": "Partner_QueueAdLib",
           "address": 8630784,
           "size": 52
         },
@@ -77130,7 +77135,7 @@
           "size": 22
         },
         {
-          "name": "dispatch_authority_checked_peer_action",
+          "name": "handle_shared_object_request",
           "address": 8538080,
           "size": 28
         },
@@ -77528,8 +77533,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "8449048bf0221f3c1bba37bb82ffc4de6286ae581d504b6a9cf41699be0db396",
-    "audit": "bd45a6a019e6e03ff134434294a08585dca72819c912685cddb148d17b089487",
+    "report": "810f8e20f7d9a1eb46548cdd48565c1fa83b3be2ee8bb4ba439eab4fde460b04",
+    "audit": "a5edad03d0ce6980068f50dd2ccc60de7d0de41bddc2de50a6423c0758d5f438",
     "tables": {
       "main": [
         {
@@ -86072,12 +86077,12 @@
           "size": 16
         },
         {
-          "name": "func_00195970",
+          "name": "Render_ApplyState",
           "address": 2270272,
           "size": 32
         },
         {
-          "name": "func_00195970",
+          "name": "Render_ApplyState",
           "address": 2270304,
           "size": 32
         },
@@ -86403,12 +86408,14 @@
           "size": 12
         },
         {
-          "name": "load_netbio_partitions",
+          "source": "src/engine/files_and_disc/archives.c",
+          "section": ".rodata",
           "address": 2271664,
           "size": 15
         },
         {
-          "name": "load_netbio_partitions",
+          "source": "src/engine/files_and_disc/archives.c",
+          "section": ".rodata",
           "address": 2271680,
           "size": 15
         },
@@ -94795,7 +94802,8 @@
           "size": 29
         },
         {
-          "name": "start_default_room_archive",
+          "source": "src/engine/files_and_disc/archives.c",
+          "section": ".rodata",
           "address": 2316256,
           "size": 12
         },
@@ -106008,7 +106016,8 @@
           "size": 12
         },
         {
-          "name": "initialize_adxsnd_archive_descriptor",
+          "source": "src/engine/files_and_disc/archives.c",
+          "section": ".rodata",
           "address": 2349576,
           "size": 11
         },
@@ -120361,7 +120370,7 @@
           "size": 80
         },
         {
-          "name": "func_00351B60",
+          "name": "unlock_collection_entry",
           "address": 3537424,
           "size": 44
         }
@@ -120458,7 +120467,7 @@
           "size": 1168
         },
         {
-          "source": "src/menus/collection/collection_f2.c",
+          "source": "src/menus/collection/collection_unlocks_f2.c",
           "section": ".data",
           "address": 5657680,
           "size": 112
@@ -120782,7 +120791,7 @@
           "size": 20
         },
         {
-          "source": "src/menus/collection/collection_f2.c",
+          "source": "src/menus/collection/collection_subtitles_f2.c",
           "section": ".data",
           "address": 5671648,
           "size": 300
@@ -121136,12 +121145,12 @@
           "size": 32
         },
         {
-          "name": "func_00540450",
+          "name": "run_main_menu",
           "address": 5683584,
           "size": 40
         },
         {
-          "name": "func_00540A50",
+          "name": "run_chosen_menu_entry",
           "address": 5683632,
           "size": 24
         },
@@ -121284,12 +121293,12 @@
           "size": 16
         },
         {
-          "name": "f2_func_00544370",
+          "name": "Collection_RunTask",
           "address": 5684224,
           "size": 28
         },
         {
-          "name": "func_005446C0",
+          "name": "Collection_SwitchScreen",
           "address": 5684256,
           "size": 28
         },
@@ -121378,27 +121387,27 @@
           "size": 37
         },
         {
-          "name": "func_00547F40",
+          "name": "format_motion_file_name",
           "address": 5684784,
           "size": 52
         },
         {
-          "name": "func_005480C0",
+          "name": "pick_motion_file_kind",
           "address": 5684848,
           "size": 28
         },
         {
-          "name": "func_005480C0",
+          "name": "pick_motion_file_kind",
           "address": 5684880,
           "size": 24
         },
         {
-          "name": "func_00548210",
+          "name": "load_motion_file",
           "address": 5684912,
           "size": 52
         },
         {
-          "name": "func_00549C50",
+          "name": "Shop_RunState",
           "address": 5684976,
           "size": 32
         },
@@ -121409,12 +121418,12 @@
           "size": 16
         },
         {
-          "name": "func_00549DA0",
+          "name": "Shop_DrawScreen",
           "address": 5685024,
           "size": 32
         },
         {
-          "name": "func_0054A7F0",
+          "name": "Shop_BuyStep",
           "address": 5685056,
           "size": 32
         },
@@ -121425,22 +121434,22 @@
           "size": 16
         },
         {
-          "name": "func_0054C590",
+          "name": "Shop_PicturesStep",
           "address": 5685104,
           "size": 48
         },
         {
-          "name": "func_0054C930",
+          "name": "Shop_ShowItem",
           "address": 5685152,
           "size": 28
         },
         {
-          "name": "func_0054CCB0",
+          "name": "Shop_SoundPlayerStep",
           "address": 5685184,
           "size": 24
         },
         {
-          "name": "func_0054D550",
+          "name": "Shop_LeaveStep",
           "address": 5685216,
           "size": 28
         },
@@ -121450,13 +121459,13 @@
           "size": 44
         },
         {
-          "source": "src/menus/collection/collection_f2.c",
+          "source": "src/menus/collection/collection_subtitles_f2.c",
           "section": ".data",
           "address": 5685296,
           "size": 13
         },
         {
-          "source": "src/menus/collection/collection_f2.c",
+          "source": "src/menus/collection/collection_subtitles_f2.c",
           "section": ".data",
           "address": 5685328,
           "size": 17
@@ -121468,7 +121477,7 @@
           "size": 32
         },
         {
-          "name": "func_00540F30",
+          "name": "run_opening_movie_and_title",
           "address": 5685392,
           "size": 28
         },
@@ -121502,17 +121511,17 @@
           "size": 24
         },
         {
-          "name": "func_00541800",
+          "name": "draw_main_menu_entries",
           "address": 5685584,
           "size": 24
         },
         {
-          "name": "func_00542020",
+          "name": "run_single_player_entry",
           "address": 5685616,
           "size": 32
         },
         {
-          "name": "func_00542490",
+          "name": "run_menu_entry_2",
           "address": 5685648,
           "size": 32
         },
@@ -121657,7 +121666,7 @@
           "size": 24
         },
         {
-          "name": "func_0055CE10",
+          "name": "step_brightness_screen",
           "address": 5686688,
           "size": 24
         },
@@ -121668,7 +121677,7 @@
           "size": 16
         },
         {
-          "name": "func_0055DC20",
+          "name": "step_sound_screen",
           "address": 5686736,
           "size": 24
         },
@@ -121697,17 +121706,17 @@
           "size": 16
         },
         {
-          "name": "func_0055E7F0",
+          "name": "step_data_screen",
           "address": 5686848,
           "size": 44
         },
         {
-          "name": "func_0055EB50",
+          "name": "draw_data_screen",
           "address": 5686896,
           "size": 28
         },
         {
-          "name": "func_0055EB50",
+          "name": "draw_data_screen",
           "address": 5686928,
           "size": 44
         },
@@ -121868,7 +121877,7 @@
           "size": 16
         },
         {
-          "name": "func_00562550",
+          "name": "fill_picked_list",
           "address": 5687856,
           "size": 24
         }
@@ -130410,7 +130419,7 @@
           "size": 32
         },
         {
-          "name": "interpolate_one_eighteen_work_parameters",
+          "name": "Effect_StepKeyedChannel",
           "address": 7672880,
           "size": 72
         },
@@ -130485,7 +130494,7 @@
           "size": 32
         },
         {
-          "name": "func_00583A20",
+          "name": "GammaHunter_CheckSavedPose",
           "address": 7673440,
           "size": 28
         },
@@ -130547,7 +130556,7 @@
           "size": 16
         },
         {
-          "name": "func_0058DCB0",
+          "name": "Enemy16_CheckSavedPose",
           "address": 7673872,
           "size": 28
         },
@@ -130728,12 +130737,12 @@
           "size": 32
         },
         {
-          "name": "func_005B7920",
+          "name": "Crow_AttackStep0",
           "address": 7675376,
           "size": 24
         },
         {
-          "name": "func_005B80E0",
+          "name": "Crow_AttackStep1",
           "address": 7675408,
           "size": 24
         },
@@ -130748,7 +130757,7 @@
           "size": 28
         },
         {
-          "name": "func_005BD5C0",
+          "name": "TentacleTip_CheckSavedPose",
           "address": 7675504,
           "size": 28
         },
@@ -130771,7 +130780,7 @@
           "size": 32
         },
         {
-          "name": "apply_seven_cutscene_actor_command_kinds_candidate",
+          "name": "Msg_ApplyActorCommand",
           "address": 7675648,
           "size": 28
         },
@@ -130950,7 +130959,7 @@
           "size": 24
         },
         {
-          "name": "dispatch_scenario_phase",
+          "name": "GameTask_RunPhase",
           "address": 7676800,
           "size": 64
         },
@@ -130967,7 +130976,7 @@
           "size": 32
         },
         {
-          "name": "func_005CE900",
+          "name": "GamePhase_WaitForOnlinePlayers",
           "address": 7676928,
           "size": 32
         },
@@ -131110,7 +131119,7 @@
           "size": 32
         },
         {
-          "name": "func_005DA9C0",
+          "name": "Enemy32_CheckSavedPose",
           "address": 7677872,
           "size": 72
         },
@@ -131127,7 +131136,7 @@
           "size": 32
         },
         {
-          "name": "func_005DFC50",
+          "name": "Dog_CheckSavedPose",
           "address": 7678032,
           "size": 32
         },
@@ -131143,7 +131152,7 @@
           "size": 24
         },
         {
-          "name": "func_005DD730",
+          "name": "Enemy30_SetStepTimers",
           "address": 7678160,
           "size": 32
         },
@@ -131195,7 +131204,7 @@
           "size": 32
         },
         {
-          "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
+          "name": "Licker_PickIdleStep",
           "address": 7678528,
           "size": 24
         },
@@ -131206,7 +131215,7 @@
           "size": 48
         },
         {
-          "name": "prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate",
+          "name": "Licker_CheckSavedPose",
           "address": 7678608,
           "size": 44
         },
@@ -131711,37 +131720,37 @@
           "size": 32
         },
         {
-          "name": "func_0067E8D0",
+          "name": "Zombie_WaitForRelease",
           "address": 7682528,
           "size": 28
         },
         {
-          "name": "func_006707D0",
+          "name": "Zombie_SetFlagAndLeave",
           "address": 7682560,
           "size": 28
         },
         {
-          "name": "run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit",
+          "name": "Zombie_RunMotionChain",
           "address": 7682592,
           "size": 28
         },
         {
-          "name": "func_00681470",
+          "name": "Zombie_FadeOutAfterMotions",
           "address": 7682624,
           "size": 24
         },
         {
-          "name": "func_00672D00",
+          "name": "Zombie_DropToFloor",
           "address": 7682656,
           "size": 32
         },
         {
-          "name": "func_00673030",
+          "name": "Zombie_HideThenWalkAndGetUp",
           "address": 7682688,
           "size": 24
         },
         {
-          "name": "func_00683340",
+          "name": "Zombie_DoorRecheck",
           "address": 7682720,
           "size": 28
         },
@@ -131819,12 +131828,12 @@
           "size": 32
         },
         {
-          "name": "GiantBee_TurnOnSurface",
+          "name": "GiantBee_ChangeSurfaceStep",
           "address": 7683424,
           "size": 28
         },
         {
-          "name": "func_006A8750",
+          "name": "GiantBee_SinkToFloor",
           "address": 7683456,
           "size": 24
         },
@@ -131835,12 +131844,12 @@
           "size": 32
         },
         {
-          "name": "func_006ADC00",
+          "name": "GiantSpider_TurnOntoSurface",
           "address": 7683520,
           "size": 28
         },
         {
-          "name": "init_action_wait_timers",
+          "name": "GiantSpider_SetStepTimers",
           "address": 7683552,
           "size": 24
         },
@@ -131857,7 +131866,7 @@
           "size": 32
         },
         {
-          "name": "func_006B43B0",
+          "name": "Npc67_Update",
           "address": 7683648,
           "size": 32
         },
@@ -133986,7 +133995,7 @@
           "size": 12
         },
         {
-          "name": "append_item_message_alpha_mode_state",
+          "name": "append_sprite_blend_state",
           "address": 7688160,
           "size": 24
         },
@@ -134140,12 +134149,12 @@
           "size": 28
         },
         {
-          "name": "tick_original_options_edit_defaults_quit",
+          "name": "update_options_screen",
           "address": 7688912,
           "size": 52
         },
         {
-          "name": "func_006CA520",
+          "name": "Npc65_Update",
           "address": 7688976,
           "size": 32
         },
@@ -141373,7 +141382,7 @@
           "size": 32
         },
         {
-          "name": "func_00547650",
+          "name": "run_chosen_popup_item",
           "address": 6210048,
           "size": 52
         },
@@ -144474,7 +144483,7 @@
           "size": 16
         },
         {
-          "name": "lobby_menu_state_dispatch",
+          "name": "run_startup_step",
           "address": 6230160,
           "size": 40
         },
@@ -144537,12 +144546,12 @@
           "size": 28
         },
         {
-          "name": "create_select_confirm_widget",
+          "name": "run_confirm_choice_box",
           "address": 6230560,
           "size": 24
         },
         {
-          "name": "update_prefs_and_rebind_dictionary",
+          "name": "save_personal_data_and_load_dictionary",
           "address": 6230592,
           "size": 36
         },
@@ -144583,12 +144592,12 @@
           "size": 16
         },
         {
-          "name": "markup_tag_apply_attrs",
+          "name": "apply_markup_tag",
           "address": 6230736,
           "size": 44
         },
         {
-          "name": "apply_rich_text_layout_flags_and_draw_at_most_thirty_segments",
+          "name": "draw_text_segments",
           "address": 6230784,
           "size": 44
         },
@@ -144926,7 +144935,7 @@
           "size": 32
         },
         {
-          "name": "func_0056CA50",
+          "name": "move_page_by_pad",
           "address": 6232960,
           "size": 28
         },
@@ -145066,7 +145075,7 @@
           "size": 16
         },
         {
-          "name": "func_005708F0",
+          "name": "set_csv_block_kind",
           "address": 6233536,
           "size": 32
         },
@@ -153743,12 +153752,12 @@
           "size": 16
         },
         {
-          "name": "play_transition_sfx",
+          "name": "show_connection_ended_message",
           "address": 6261920,
           "size": 32
         },
         {
-          "name": "connect_flow_router",
+          "name": "route_connection_ended_steps",
           "address": 6261952,
           "size": 32
         },
@@ -153979,7 +153988,7 @@
           "size": 24
         },
         {
-          "name": "roomlist_screen_tick",
+          "name": "run_account_screens_frame",
           "address": 6263328,
           "size": 24
         },
@@ -156266,7 +156275,7 @@
           "size": 24
         },
         {
-          "name": "name_entry_kbd_menu",
+          "name": "WriteMail_StepConfirmSend",
           "address": 6279504,
           "size": 24
         },
@@ -156283,12 +156292,12 @@
           "size": 16
         },
         {
-          "name": "func_005CECD0",
+          "name": "send_mail_to_targets",
           "address": 6279584,
           "size": 28
         },
         {
-          "name": "name_entry_kbd_menu2",
+          "name": "WriteMail_StepConfirmRemoveRecipient",
           "address": 6279616,
           "size": 24
         },
@@ -156329,7 +156338,7 @@
           "size": 16
         },
         {
-          "name": "text_tag_substitute",
+          "name": "Message_StripTags",
           "address": 6279792,
           "size": 36
         },
@@ -165295,13 +165304,13 @@
           "size": 16
         },
         {
-          "source": "src/game/partner_ai/talking_f2.c",
+          "source": "src/game/partner_ai/danger_f2.c",
           "section": ".data",
           "address": 8327968,
           "size": 72
         },
         {
-          "source": "src/game/partner_ai/talking_f2.c",
+          "source": "src/game/partner_ai/danger_f2.c",
           "section": ".data",
           "address": 8328048,
           "size": 576
@@ -165761,7 +165770,7 @@
           "size": 22
         },
         {
-          "name": "dispatch_authority_checked_peer_action",
+          "name": "handle_shared_object_request",
           "address": 8221024,
           "size": 28
         },

@@ -60,7 +60,7 @@ extern u8 D_00470BB0[];
 GridObject *RoomObj_FindById(s8 id);
 u8 resolve_resource_byte_id_table32(u8 model);
 void unbind_model_slot_and_clear_external_pose_pointer(u8 n);
-void func_00590CC0(s32 h);
+s32 Zone_Free();
 s32 ItemObj_Free(void *o);
 void RoomObj_AddAllCollision(void);
 /* The front of every actor record (players, NPCs, things): in use, visible, and where it stands. */
@@ -79,9 +79,9 @@ extern FootprintOffsets D_006E5880;     /* the eight points around an actor that
 extern u32 D_00710C00[][3];             /* the room grid's cells in use this frame: a bit per row cell */
 extern u32 D_00711080[96][3];           /* the room grid's cells the room itself takes */
 extern f32 D_00395EA4[];                /* the room's floor height */
-extern u8 D_00476DD0[8][0x10E0];
-extern u8 D_003E8230[10][0x1170];
-extern u8 D_003FFCA0[50][0xD90];
+extern u8 gPlayers[8][0x10E0];
+extern u8 gNpcPool[10][0x1170];
+extern u8 gEnemyPool[50][0xD90];
 s32 RoomObj_GetCell(s32 *xy, f32 *pos);
 void *memcpy(void *dst, const void *src, u32 n);
 /* Each frame, starts the combined room grid from the room's own cells and adds the cells every player, NPC and thing
@@ -119,14 +119,15 @@ typedef struct {
     s8 v;
     u8 pad[7];
 } Cap8;
-extern GridObjEntry D_00395720[];
+extern GridObjEntry gRoomObjects[];
 extern Cap8 D_00716001[];
 s32 is_session_submode_1_or_2(void);
 void increment_room_grid_object_capacity(s32 id);
 void decrement_room_grid_object_capacity(u8 id);
 s32 RoomObj_FindUnder(u8 *area, f32 *pos);
 
-/* Builds the four corners of a grid object's footprint, turned by its heading, as map coordinates. */
+/* Builds the four corners of a grid object's footprint, turned by its heading, as map coordinates.
+   File 1 only. */
 void build_grid_object_quad(QuadObject *obj, MapPoint *out) {
     f32 offset[3];
     f32 pos[3];
@@ -158,7 +159,8 @@ void build_grid_object_quad(QuadObject *obj, MapPoint *out) {
     }
 }
 
-/* Switches a grid object off, frees its model and sounds, and rebuilds the room's collision. */
+/* Switches a grid object off, frees its model and sounds, and rebuilds the room's collision.
+   File 1 only. */
 void disable_grid_object(s8 id) {
     GridObject *obj;
     u8 slot;
@@ -177,13 +179,13 @@ void disable_grid_object(s8 id) {
             *(Mat44 *)(D_00470BB0 + (slot << 6)) = model->pose;
         }
         if (obj->soundA != 0) {
-            func_00590CC0(obj->soundA);
+            Zone_Free(obj->soundA);
         }
         if (obj->soundB != 0) {
-            func_00590CC0(obj->soundB);
+            Zone_Free(obj->soundB);
         }
         if (obj->soundC != 0) {
-            func_00590CC0(obj->soundC);
+            Zone_Free(obj->soundC);
         }
         ItemObj_Free(obj->model);
         obj->model = NULL;
@@ -193,6 +195,7 @@ void disable_grid_object(s8 id) {
 #ifdef NON_MATCHING /* same 258 instructions, 25 words differ: the loop indexes and footprint pointers land in other
                       saved registers */
 
+/* File 1 only. */
 void rebuild_room_grid_combined_object_and_actor_occupancy_candidate(void) {
     FootprintOffsets offsets = D_006E5880;
     s32 i;
@@ -209,24 +212,25 @@ void rebuild_room_grid_combined_object_and_actor_occupancy_candidate(void) {
     probeZ = &probe[2];
     column = &cell[1];
     for (; i < 8; i++) {
-        Occupant *o = (Occupant *)D_00476DD0[i];
+        Occupant *o = (Occupant *)gPlayers[i];
         MARK_OCCUPIED_CELLS(o)
     }
     for (i = 0; i < 10; i++) {
-        Occupant *o = (Occupant *)D_003E8230[i];
+        Occupant *o = (Occupant *)gNpcPool[i];
         MARK_OCCUPIED_CELLS(o)
     }
     for (i = 0; i < 50; i++) {
-        Occupant *o = (Occupant *)D_003FFCA0[i];
+        Occupant *o = (Occupant *)gEnemyPool[i];
         MARK_OCCUPIED_CELLS(o)
     }
 }
 #endif
 
 /* Returns half the difference between a grid object's base height and the actor's height above D_00395EA4, in units of
-   50, and offline counts the object's use; 0 when the object is unused, disabled or full. */
+   50, and offline counts the object's use; 0 when the object is unused, disabled or full.
+   File 1 only. */
 s8 derive_room_grid_object_entry_half_height_and_conditionally_count_candidate(s32 id, Thing *t) {
-    GridObjEntry *e = &D_00395720[(u8)id & 0x1F];
+    GridObjEntry *e = &gRoomObjects[(u8)id & 0x1F];
     s8 r = 0;
     s32 d;
 
@@ -247,7 +251,8 @@ s8 derive_room_grid_object_entry_half_height_and_conditionally_count_candidate(s
 }
 
 /* Returns half the actor's height above D_00395EA4, in units of 50, and offline takes back one use of the grid object
-   under it; 0 when the actor is not above that height or the object is not in use. */
+   under it; 0 when the actor is not above that height or the object is not in use.
+   File 1 only. */
 s32 derive_room_grid_object_exit_half_height_and_conditionally_uncount_candidate(Thing *t) {
     u8 id = 0xFF;
     s8 h = (s32)(1.0f + (t->pos[1] - D_00395EA4[0])) / 50;
@@ -261,7 +266,7 @@ s32 derive_room_grid_object_exit_half_height_and_conditionally_uncount_candidate
     if (id < 0) {
         return 0;
     }
-    e = &D_00395720[id & 0x1F];
+    e = &gRoomObjects[id & 0x1F];
     if (e->used == 0 || e->count <= 0) {
         return 0;
     }

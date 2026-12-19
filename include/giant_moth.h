@@ -36,8 +36,8 @@ extern u8 D_23A960[8];
 extern void *D_0023AB50[];
 extern void *D_0023AB58[];
 extern void *D_0023AB5C[];
-extern u8 D_0023BF7C;
-extern u16 D_003065AA[];
+extern u8 gFrameStep;
+extern u16 gOptionsScenario[];
 extern u8 D_006D8B50[];
 extern void (*D_006D8B60[])(Thing *t);
 extern void (*D_006D8B80[])(Thing *t);
@@ -50,7 +50,7 @@ extern s32 D_006D8C40[];
 extern QuadSet D_006D8C60;
 extern ColorSource *D_006F4CA4[];
 
-void func_00340560(f32 *out, const f32 *a, const f32 *b);
+void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s32 func_003406C0(const f32 *a, const f32 *b, const f32 *c, f32 *n);
 u8 func_00340AE0(const f32 *a, const f32 *b, const f32 *c, const f32 *p);
@@ -65,12 +65,12 @@ void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *o);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
                                                                               f32 blend);
-void decrement_actor_c2e_timer(Thing *t);
+void Enemy_DecayKnockDown(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 s32 select_interaction_response_code_from_actor_policy_and_contact_candidate(Thing *t, s32 a, s32 b, f32 range);
 s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 a, s32 *kind);
-void spawn_actor_effect82_with_mode_selected_multiplicity_candidate(DrawObjFull *o, s32 mode);
+void Effect_Spawn82Cluster(DrawObjFull *o, s32 mode);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 f32 func_3400C0(s32 angle);
 f32 func_340100(s32 angle);
@@ -83,18 +83,18 @@ f32 func_341860(f32 x);
 s16 func_00346C50(const f32 *from, const f32 *to);
 s16 func_346C50(const f32 *from, const f32 *to);
 void func_346CD0(s16 *ang, f32 *from, f32 *to);
-void func_005524F0(DrawObjFull *t, f32 *mtx, f32 *pos, s16 *rot, s32 a, s32 b);
-void func_00577870();
-s16 func_00603480(void);
-void func_00604750(Thing *t, f32 a, s32 b, f32 c, s32 d);
+void Shot_Create(DrawObjFull *t, f32 *mtx, f32 *pos, s16 *rot, s32 a, s32 b);
+void Enemy_RunKnockbacks();
+s16 Enemy_RandomWaitFrames(void);
+void Enemy_UpdatePlayerInterest(Thing *t, f32 a, s32 b, f32 c, s32 d);
 /* match: declared u32 so the comparison uses sltu without a 16-bit mask. */
 u32 return_cached_target_bearing_relative_to_source_yaw_minus4000_candidate(DrawObjFull *o, u8 *t);
 void refresh_actor_control_and_store_explicit_substate_candidate(Thing *t, s32 sub);
 s16 S16_ClampAbs(s16 v, s16 lim);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(SndOwner *owner, s32 id, u8 table);
-s32 test_entity_reference_descriptor_resolves_to_object_candidate(Thing *t);
+s32 Enemy_HasTouchedCharacter(Thing *t);
 /* match: declared s32 so Moth_SwoopAcrossPit checks its non-zero return. */
-s32 turn_actor_toward_xyz_via_signed_heading_error_and_bounded_step_candidate(DrawObjFull *o, f32 *to, s16 step);
+s32 Actor_TurnTowardPoint(DrawObjFull *o, f32 *to, s16 step);
 
 s32 Moth_TakeHit(Thing *t);
 s32 Moth_ProbeWall(Thing *t, f32 *normalOut, f32 *hitOut, s16 yawOffset, f32 reach);
@@ -109,7 +109,7 @@ void Moth_SetAction(Enemy *t, s32 act, s32 step);
 void Moth_SetMotion(Thing *t, s32 motion);
 void Moth_SideStep(Thing *t, s32 falling);
 void Moth_StartTimers(Enemy *t);
-void Moth_TickEffect(Thing *t);
+void Moth_EmitEffectAndShot(Thing *t);
 s32 Moth_HurtMotion(Thing *t);
 
 #endif

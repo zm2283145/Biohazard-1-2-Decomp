@@ -9,29 +9,30 @@
 #include "actord.h"
 #include "vu0.h"
 
-void select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(Thing *t, u8 a);
-void func_00678E60(Thing *t, s32 a, s32 b);
+void Zombie_SetMotionBlend(Thing *t, s32 motion, s8 mode);
 void activate_actor_animation_track_banks(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(Thing *t, s32 act,
+void Enemy_EnterState(Thing *t, s32 act,
     s32 step);
 
-/* Sets the actor's flags and a 30-frame wait, starts its scene program and motion 0. */
+/* Sets the actor's flags and a 30-frame wait, starts its scene program and motion 0.
+   File 2 only. */
 void f2_func_00682FC0(Thing *t) {
-    t->unk32 = 0xFF;
+    t->noHitTimer = 0xFF;
     t->act[2]++;
     FIELD(t, u8, 0xD92) = 1;
-    t->unkE = 0x1E;
-    select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(t, FIELD(t, u8, 0xABB));
-    func_00678E60(t, 0, 0);
+    t->timer1 = 0x1E;
+    Actor_StartDoorModelProgram(t, (u8)t->doorModel);
+    Zombie_SetMotionBlend(t, 0, 0);
     activate_actor_animation_track_banks(t);
 }
 
-/* Plays the motion out with flag 0x20 of unk54A off, then sends the enemy to action 1, substate 0x24. */
-void func_0067AA80(Thing *t) {
-    t->unk54A &= 0xFFDF;
+/* Plays the motion out with flag 0x20 of unk54A off, then sends the enemy to action 1, substate 0x24.
+   File 2 only. */
+void Zombie_ThirdGrabRelease(Thing *t) {
+    t->moveFlags &= 0xFFDF;
     if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-        save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(t, 1, 0x24);
-        t->unkC94 &= ~0x2000;
+        Enemy_EnterState(t, 1, 0x24);
+        t->enemyFlags &= ~0x2000;
     }
 }

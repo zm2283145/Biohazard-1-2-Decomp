@@ -84,17 +84,18 @@ extern u8 D_00491366;
 s8 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 kind, s32 a, s32 *which);
 s32 func_0054B2B0(HitPacket *p, ContactTarget *t);
 f32 func_0054C600(ContactTarget *t, HitPacket *p, u8 *kind);
-s32 Hit_TestSegmentSphere(f32 radius, const f32 *a, const f32 *b, const f32 *center, f32 *out);
+s32 Hit_TestSegmentSphere(f32 r, const f32 *from, const f32 *to, const f32 *center, f32 *out);
 s32 find_segment_sphere_boundary_point_with_additional_admission_margin_candidate(f32 r, const f32 *from, const f32 *to, const f32 *center, f32 *out, f32 margin);
 s32 get_session_mode_byte();
-void func_00340410(f32 *out, const f32 *a, const f32 *b);
+void PointToPoint(f32 *out, const f32 *a, const f32 *b);
 void func_00544990(f32 *out, const f32 *dir);
-void probabilistically_set_contact_response(ContactTarget *t, HitPacket *p);
-void Hit_RecordActorPair(void *target, void *packet);
-void convert_response_code_three_to_nine(ContactTarget *t);
+void Hit_RollReactionFlag(ContactTarget *t, HitPacket *p);
+void Hit_RecordActorPair(ContactTarget *t, HitPacket *p);
+void Hit_ChangeReaction3To9(ContactTarget *t);
 
-/* Writes the contact into the target: the attack's power, kind and ids, the hit point and the direction of the sweep.
-   Only the best hit is recorded, so a stronger attack than the one already stored wins. */
+/* Writes a hit into the target: the attack's power, kind and ids, the hit point and the direction of the sweep.
+   Only the best hit is kept, so a stronger attack than the one already stored wins.
+   File 2 only. */
 static void record_hit_on_target(ContactTarget *t, HitPacket *p, const f32 *hit, const f32 *from, const f32 *to, f32 *outPoint, s32 shape, s32 storePacketIds) {
     HitRecord *rec = p->rec;
     u8 kind;
@@ -107,7 +108,7 @@ static void record_hit_on_target(ContactTarget *t, HitPacket *p, const f32 *hit,
         t->unk142 = rec->kind;
         t->unk143 = rec->unk17;
         t->unk151 = rec->unk1B;
-        probabilistically_set_contact_response(t, p);
+        Hit_RollReactionFlag(t, p);
         t->unk13D = rec->unk4;
         t->unk140 = kind;
         t->unk141 = rec->unk12;
@@ -130,16 +131,18 @@ static void record_hit_on_target(ContactTarget *t, HitPacket *p, const f32 *hit,
         flvecNormalize(t->dir);
         t->shape = shape;
         if (score > 1.0f) {
-            convert_response_code_three_to_nine(t);
+            Hit_ChangeReaction3To9(t);
         }
     }
 }
 
-/* REWRITE | 330 words off (263 vs 449) | confidence high | next: the original writes the best-hit record out four times (two per hit group) and keeps the best point as three separate floats; inline record_hit_on_target and copy the point component by component.
-   Sweeps a sphere (a bare segment when the radius is not positive) from one point to another against the hit shapes of every
-   target, records the closest hit on its target and returns how many shapes it hit. A sphere sweep that the attack allows to push
-   back also hands the sweep direction (+x when it has no length) to func_00544990 together with outPoint. */
-s32 func_0054A040(HitPacket *p, const f32 *from, const f32 *to, f32 *outPoint, f32 radius) {
+/* Sweeps a sphere (a bare segment when the radius is not positive) from one point to another against the hit shapes
+   of every target, records the closest hit and returns how many shapes were hit. A sweep that is allowed to push
+   back also passes its direction on, with the hit point.
+   A draft: 330 of the original's 449 instructions differ; the original writes the best-hit record four times and
+   keeps the best point as three separate floats.
+   File 2 only. */
+s32 Hit_SweepSphereOnTargets(HitPacket *p, const f32 *from, const f32 *to, f32 *outPoint, f32 radius) {
     f32 hit[3];
     f32 best[3];
     s32 which;
@@ -221,7 +224,7 @@ s32 func_0054A040(HitPacket *p, const f32 *from, const f32 *to, f32 *outPoint, f
                     return total;
                 }
             }
-            func_00340410(hit, to, from);
+            PointToPoint(hit, to, from);
             if (hit[0] == 0.0f && hit[1] == 0.0f && hit[2] == 0.0f) {
                 hit[0] = 1.0f;
             } else {
@@ -245,9 +248,10 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 #include "message.h"
 s32 resolve_directed_angular_volume_contact_point_candidate(f32 radius, f32 arg2, f32 arg3, const f32 *center, const f32 *from, s32 a2, f32 *out);
 
-/* Writes the contact into the target like record_hit_on_target does, for the sweep of an angular volume: the direction
-   is from the hit shape's centre to the start of the sweep. The first group (attacks that hit every target) writes the
-   direction before it calls the serial counter, the second group after. */
+/* Writes a hit into the target like record_hit_on_target does, for the sweep of an angular volume: the direction is
+   from the hit shape's centre to the start of the sweep. The first group (attacks that hit every target) writes the
+   direction before it updates the hit counter, the second group after it.
+   File 2 only. */
 static void record_volume_hit(ContactTarget *t, HitPacket *p, const f32 *hit, const f32 *from, const f32 *center, s32 shape, s32 immediate) {
     HitRecord *rec = p->rec;
     u8 kind;
@@ -260,7 +264,7 @@ static void record_volume_hit(ContactTarget *t, HitPacket *p, const f32 *hit, co
         t->unk142 = rec->kind;
         t->unk143 = rec->unk17;
         t->unk151 = rec->unk1B;
-        probabilistically_set_contact_response(t, p);
+        Hit_RollReactionFlag(t, p);
         t->unk13D = rec->unk4;
         t->unk140 = kind;
         t->unk141 = rec->unk12;
@@ -286,16 +290,17 @@ static void record_volume_hit(ContactTarget *t, HitPacket *p, const f32 *hit, co
         }
         t->shape = shape;
         if (score > 1.0f) {
-            convert_response_code_three_to_nine(t);
+            Hit_ChangeReaction3To9(t);
         }
     }
 }
 
-/* REWRITE | 243 words off (145 vs 301) | confidence high | next: the original writes the best-hit record out twice; the keep-the-best state is three separate floats (best point) and a distance. The direction in the final record uses the shape position pointer left over from the last target tested.
-   Sweeps an angular volume (the extra two float arguments describe its opening) against the hit shapes of every target.
-   An attack that hits every target records on the first shape that is hit in each; any other attack records on the single
-   closest shape of all. Returns how many shapes were hit. */
-s32 func_0054ADF0(HitPacket *p, const f32 *from, s32 aim, f32 openA, f32 openB) {
+/* Sweeps an angular volume (the two extra float arguments give its opening) against the hit shapes of every target.
+   An attack that hits every target records on the first shape hit in each; any other attack records on the one
+   closest shape of all. Returns how many shapes were hit.
+   A draft: 243 of the original's 301 instructions differ; the original writes the best-hit record twice.
+   File 2 only. */
+s32 Hit_SweepAngularVolume(HitPacket *p, const f32 *from, s32 aim, f32 openA, f32 openB) {
     f32 hit[3];
     f32 best[3];
     s32 which;
@@ -391,11 +396,13 @@ extern f32 D_006D77B8[3];
 extern f32 D_006D77D0[3];
 s32 is_locally_controlled_actor(void *actor);
 
-/* REWRITE | 206 words off (210 vs 294) | confidence medium | next: the original keeps the offset vector choice and the final kind choice as separate branches for each actor type and writes the vectors with a copy of eight plus four bytes; the player and enemy paths share the tail in the draft.
-   Decides how a touching actor reacts to a room object (kinds 2, 4, 5 and 6 of the proxy): a player on an object of kind 4 or 5 takes a ladder or door route with
-   its action; any actor in front of the object (not walking away from it) is given the object's position and facing as its
-   target and an action chosen by the kind. Kind 3 does nothing. */
-void collision_proxy_classify_scene_anchor_actor_phase_with_facing_gate_candidate(AnchorProxy *p) {
+/* Decides how a character that touches a room object's zone (kinds 2, 4, 5 and 6) reacts: a player on an object of
+   kind 4 or 5 takes a ladder or door route with its action; any character in front of the object (not walking away
+   from it) gets the object's position and facing as its target and an action chosen by the kind. Kind 3 does
+   nothing.
+   A draft: 206 of the original's 294 instructions differ.
+   File 2 only. */
+void Zone_StartReactionOnTouch(AnchorProxy *p) {
     f32 view[3];
     f32 rot[16];
     f32 where[3];

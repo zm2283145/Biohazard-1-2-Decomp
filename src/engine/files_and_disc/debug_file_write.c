@@ -35,7 +35,8 @@ extern char gCdromSuffix[];     /* ";1" */
 /*
  * Creates or truncates cdrom0:NAME;1 (NAME upper-cased) and writes size
  * bytes of buf to it. Returns 1, or 0 when the file cannot be opened.
- * Debug_Printf uses it to start the debug log.
+ * flLogOut uses it to start the debug log.
+ * Both games.
  */
 // src: MH2 0x0017FBA0
 // src: MH1 0x0016F370

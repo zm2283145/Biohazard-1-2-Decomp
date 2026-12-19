@@ -146,19 +146,19 @@ typedef struct {
 extern StepVec3 D_006D79C0;
 extern ScenarioFlagQuad D_006D5E80[];
 extern ScenarioFlagQuad D_006D5EC0[];
-extern s32 D_0048BF38[];
+extern s32 gScriptCounters[];
 extern u8 D_0048BF7E[];
 
 void spawn_random_resource_periodic_effect_and_update_packed_cycle_candidate(f32 *pos, s16 *wait);
-Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(
+Obj250L *Effect_Spawn(
     Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
-void EffectChild_Update(EffectChild *p);
+void Effect_UpdateWithSound(EffectChild *p);
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
 s8 advance_and_evaluate_actor_animation_channel_in_bank_candidate(DrawObjFull *o, u16 layer, f32 speed, s32 which);
 void blend_actor_primary_and_secondary_channel_nodes_candidate(DrawObjFull *o, u16 layer, f32 w, f32 inv);
 void consume_model_root_translation_delta(DrawObjFull *o, ObjAnim *a);
 u8 Char_IsOutOfGame(DrawObjFull *p, s32 a);
-s32 actor_primary_transition_disabled_zero_stub_f680(DrawObjFull *o);
+s32 Char_CheckNothingAfterStickFlick(DrawObjFull *o);
 s32 lookup_actor_current_descriptor_motion_variant_entry_candidate(DrawObjFull *o, s32 x);
 s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFull *o);
 void Char_Recover(DrawObjFull *o, s32 what);

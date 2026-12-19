@@ -19,7 +19,7 @@
 #include "gamecond.h"
 
 s32 Char_CheckZonesAndIdle(ActorD *a);
-void request_mode2_spk_text_with_sixty_lifetime_and_priority_one(s32 id);
+void TimedText_ShowMode2For60(s32 id);
 extern u8 D_0071DC78[];
 void Char_DropHeldItems(ActorD *a, s32 x);
 void Char_RunAction(ActorD *a);
@@ -46,9 +46,9 @@ extern u8 D_006DC3C0[];
 void Char_ClearStart(ActorD *a);
 s16 Char_GetTurnSpeed(ActorD *a);
 void Char_StartMotion(ActorD *a, s16 id, f32 start, f32 blend);
-void create_actor_bound_callback_task(ActorD *a, u8 model, u8 b);
+void Player_StartYawModelTask(ActorD *a, u8 model, u8 b);
 
-extern ActorD D_00476DD0[];
+extern ActorD gPlayers[];
 extern s32 D_24AFCC;
 extern u8 D_00760631[];
 
@@ -58,21 +58,24 @@ typedef struct PoolEntry {
     s8 visible; /* 0x01 */
     u8 padding[0xDB0 - 2];
 } PoolEntry;
-extern PoolEntry D_003FFCA0[];
+extern PoolEntry gEnemyPool[];
 void func_007101B0(PoolEntry *e, u8 id, s32 a, u8 b);
 
-/* Returns 0. */
+/* Returns 0.
+   File 2 only. */
 s32 func_00604230(void) {
     return 0;
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 2 only. */
 s32 func_00604240(void) {
     return 0;
 }
 
 /* In step 3 a coin flip either raises the player's value at 0xBD4 by 10 (to at most 100) and shows text 0x16, or clears
-   it and shows text 0x17. Returns 1 when it did, or when the zone and idle check ends the action. */
+   it and shows text 0x17. Returns 1 when it did, or when the zone and idle check ends the action.
+   File 2 only. */
 s32 func_006049E0(ActorD *a) {
     u8 reset;
 
@@ -93,21 +96,23 @@ s32 func_006049E0(ActorD *a) {
         a->unkBD4 = 0.0f;
     }
     if (reset != 0) {
-        request_mode2_spk_text_with_sixty_lifetime_and_priority_one(0x16);
+        TimedText_ShowMode2For60(0x16);
     } else {
-        request_mode2_spk_text_with_sixty_lifetime_and_priority_one(0x17);
+        TimedText_ShowMode2For60(0x17);
     }
     return 1;
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 2 only. */
 s32 func_00604B80(void) {
     return 0;
 }
 
 /* Action-phase handler: phase 2 moves to phase 3 on flag 0x80 or when the stick value at 0xFB6 is above -0x40, phase 3
    ends once the value at 0x204 reaches 10, and phase 4 restarts the action as action 1 when any direction flag is held
-   (returning 1). Returns 1 as well when the zone check ends the action. */
+   (returning 1). Returns 1 as well when the zone check ends the action.
+   File 2 only. */
 s32 route_actor_by_stick(ActorD *a) {
     if (a->type == 0 && Char_CheckZonesAndIdle(a) != 0) {
         return 1;
@@ -141,15 +146,16 @@ s32 route_actor_by_stick(ActorD *a) {
 
 /* Action-phase handler: a player whose virus count has reached the character's limit drops what they hold and goes to
    action 4 step 9 (returning 1). Otherwise phase 0 sets byte 0xCE5 to 0x28, and phases below 10 end once the 0xCE5
-   count is used up. */
+   count is used up.
+   File 2 only. */
 s32 check_virus_gauge_full(ActorD *a) {
     if (a->type == 0 && Char_CheckZonesAndIdle(a) != 0) {
         return 1;
     }
-    if (a->unkBC4.word >= D_006E6C70[a->unkBB0]) {
+    if (a->unkBC4.word >= gVirusMax[a->unkBB0]) {
         a->unkBB8.word |= 0x140;
         Char_DropHeldItems(a, 0);
-        a->unk54B = 0xA0;
+        a->motionKind = 0xA0;
         a->act[0] = 4;
         a->act[1] = 9;
         a->act[2] = 0;
@@ -175,7 +181,8 @@ s32 check_virus_gauge_full(ActorD *a) {
 
 /* Action-phase handler for steps 0xA and 0xB: turns the actor left or right by 364 units a frame (twice that with the
    option byte set) while the left or right flag is held, and leaves the phase when the button is released. Returns 1
-   when the zone check ends the action. */
+   when the zone check ends the action.
+   File 2 only. */
 s32 steer_actor_yaw(ActorD *a) {
     s16 step = 0x16C;
     s32 flags;
@@ -186,7 +193,7 @@ s32 steer_actor_yaw(ActorD *a) {
     switch (a->act[2]) {
     case 0xA:
     case 0xB:
-        step *= (s16)(D_00306590.unkC ? 2 : 1);
+        step *= (s16)(gOptions.halfRate ? 2 : 1);
         if (a->unkF90 & 8) {
             a->rot[1] -= step;
         }
@@ -203,11 +210,12 @@ s32 steer_actor_yaw(ActorD *a) {
 }
 
 /* Action-state handler: marks the actor busy (status flags, byte 0x54B = 0x2B), starts the motion set entry at
-   D_0071DC78 (phase 0 sets the state up and falls into phase 1) and plays it from then on. */
+   D_0071DC78 (phase 0 sets the state up and falls into phase 1) and plays it from then on.
+   File 2 only. */
 void func_00605820(ActorD *a) {
-    a->unk546 |= 0x1F;
+    a->moveFlags |= 0x1F;
     a->unkBBC.word |= 0x40;
-    a->unk32 = 0xFF;
+    a->noHitTimer = 0xFF;
     a->unk54F = 0;
     a->unkBB8.word |= 0x800;
     if (Char_TakeMotionChange(a) != 0) {
@@ -215,7 +223,7 @@ void func_00605820(ActorD *a) {
     }
     switch (a->act[2]) {
     case 0:
-        a->unk54B = 0x2B;
+        a->motionKind = 0x2B;
         a->unkD14 = 1;
         Char_SaveStart(a);
         a->act[2]++;
@@ -236,17 +244,18 @@ void func_00605820(ActorD *a) {
 }
 
 /* Plays the motion reference of descriptor 0x2D6 with the actor flags set and binds a callback task, waits for the
-   animation and then returns to the base action with motion 0x2050. */
+   animation and then returns to the base action with motion 0x2050.
+   File 2 only. */
 void play_descriptor_2d6_with_task(ActorD *a) {
-    a->unk546 |= 0x1F;
+    a->moveFlags |= 0x1F;
     a->unkBBC.word |= 0x40;
-    a->unk32 = 0xFF;
+    a->noHitTimer = 0xFF;
     if (Char_TakeMotionChange(a) != 0) {
         a->act[2] = 0;
     }
     switch (a->act[2]) {
     case 0:
-        a->unk54B = 0x2B;
+        a->motionKind = 0x2B;
         a->unkD14 = 1;
         Char_SaveStart(a);
         a->act[2]++;
@@ -258,7 +267,7 @@ void play_descriptor_2d6_with_task(ActorD *a) {
         or_primary_animation_track_flags_82(a);
         Char_StartMotionRef(a, D_006DC128, 0.0f, 20.0f);
         activate_actor_animation_track_banks(a);
-        create_actor_bound_callback_task(a, a->unkABB, 3);
+        Player_StartYawModelTask(a, a->doorModel, 3);
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(a, 1.0f) == 1) {
@@ -266,7 +275,7 @@ void play_descriptor_2d6_with_task(ActorD *a) {
         }
         break;
     case 3:
-        a->unk54B = 0;
+        a->motionKind = 0;
         a->unk544 &= ~1;
         a->act[0] = 1;
         a->act[1] = 0;
@@ -280,10 +289,11 @@ void play_descriptor_2d6_with_task(ActorD *a) {
 }
 
 /* Turns the actor by its turn speed, one way in step 0x75 and the other in step 0x76, while it holds motion 0x2DE; goes
-   to action 1 step 0x74 when the motion set changes. */
+   to action 1 step 0x74 when the motion set changes.
+   File 2 only. */
 void steer_by_state_75_76(ActorD *a) {
-    a->unk546 |= 0x14;
-    a->unk32 = 0xFF;
+    a->moveFlags |= 0x14;
+    a->noHitTimer = 0xFF;
     if (Char_TakeMotionChange(a) != 0) {
         a->act[0] = 1;
         a->act[1] = 0x74;
@@ -302,14 +312,14 @@ void steer_by_state_75_76(ActorD *a) {
     }
     switch (a->act[2]) {
     case 0:
-        a->unk54B = 0x2D;
+        a->motionKind = 0x2D;
         a->unkD14 = 1;
         Char_ClearStart(a);
         a->act[2]++;
         a->unk4E4 = 0;
         a->unk4E8 = 0;
         a->unk4EC = 0.0f;
-        if (a->unk520 != 0x2DE) {
+        if (a->motion != 0x2DE) {
             switch (a->act[1]) {
             case 0x75:
                 Char_StartMotionRef(a, D_006DC188, 0.0f, 20.0f);
@@ -328,10 +338,11 @@ void steer_by_state_75_76(ActorD *a) {
 }
 
 /* Plays motion 0x2DE: step 0x77 without turning, steps 0x78 and 0x79 turning the actor one way or the other by its turn
-   speed; goes to action 1 step 0x74 when the motion set changes. */
+   speed; goes to action 1 step 0x74 when the motion set changes.
+   File 2 only. */
 void steer_states77_78_79(ActorD *a) {
-    a->unk546 |= 0x14;
-    a->unk32 = 0xFF;
+    a->moveFlags |= 0x14;
+    a->noHitTimer = 0xFF;
     if (Char_TakeMotionChange(a) != 0) {
         a->act[0] = 1;
         a->act[1] = 0x74;
@@ -355,10 +366,10 @@ void steer_states77_78_79(ActorD *a) {
         a->act[2]++;
     case 1:
         a->act[2]++;
-        a->unk54B = 0x2E;
+        a->motionKind = 0x2E;
         a->unkD14 = 1;
         Char_ClearStart(a);
-        if (a->unk520 != 0x2DE) {
+        if (a->motion != 0x2DE) {
             Char_StartMotionRef(a, D_006DC188, 0.0f, 20.0f);
             activate_actor_animation_track_banks(a);
         }
@@ -369,10 +380,11 @@ void steer_states77_78_79(ActorD *a) {
 }
 
 /* Plays motion 0x2DF: step 0x7A without turning, steps 0x7B and 0x7C turning the actor one way or the other by its turn
-   speed; goes to action 1 step 0x74 when the motion set changes. */
+   speed; goes to action 1 step 0x74 when the motion set changes.
+   File 2 only. */
 void steer_states7a_7b_7c(ActorD *a) {
-    a->unk546 |= 0x14;
-    a->unk32 = 0xFF;
+    a->moveFlags |= 0x14;
+    a->noHitTimer = 0xFF;
     if (Char_TakeMotionChange(a) != 0) {
         a->act[0] = 1;
         a->act[1] = 0x74;
@@ -396,10 +408,10 @@ void steer_states7a_7b_7c(ActorD *a) {
         a->act[2]++;
     case 1:
         a->act[2]++;
-        a->unk54B = 0x2F;
+        a->motionKind = 0x2F;
         a->unkD14 = 1;
         Char_ClearStart(a);
-        if (a->unk520 != 0x2DF) {
+        if (a->motion != 0x2DF) {
             Char_StartMotionRef(a, D_006DC190, 0.0f, 20.0f);
             activate_actor_animation_track_banks(a);
         }
@@ -409,16 +421,17 @@ void steer_states7a_7b_7c(ActorD *a) {
     }
 }
 
-/* Plays the motion reference of descriptor 0x2DD, waits for the animation and switches to action 1 step 0x74. */
+/* Plays the motion reference of descriptor 0x2DD, waits for the animation and switches to action 1 step 0x74.
+   File 2 only. */
 void play_descriptor_2dd_then_state_74(ActorD *a) {
-    a->unk546 |= 0x14;
-    a->unk32 = 0xFF;
+    a->moveFlags |= 0x14;
+    a->noHitTimer = 0xFF;
     if (Char_TakeMotionChange(a) != 0) {
         a->act[2] = 0;
     }
     switch (a->act[2]) {
     case 0:
-        a->unk54B = 0x2D;
+        a->motionKind = 0x2D;
         a->unkD14 = 1;
         Char_SaveStart(a);
         a->act[2]++;
@@ -444,16 +457,17 @@ void play_descriptor_2dd_then_state_74(ActorD *a) {
 }
 
 /* Plays the motion reference of descriptor 0x2E1, waits for the animation and then returns to the base action with
-   motion 0x2050. */
+   motion 0x2050.
+   File 2 only. */
 void play_descriptor_2e1_then_return(ActorD *a) {
-    a->unk546 |= 0x14;
-    a->unk32 = 0xFF;
+    a->moveFlags |= 0x14;
+    a->noHitTimer = 0xFF;
     if (Char_TakeMotionChange(a) != 0) {
         a->act[2] = 0;
     }
     switch (a->act[2]) {
     case 0:
-        a->unk54B = 0x2D;
+        a->motionKind = 0x2D;
         a->unkD14 = 1;
         Char_SaveStart(a);
         a->act[2]++;
@@ -472,7 +486,7 @@ void play_descriptor_2e1_then_return(ActorD *a) {
         }
         break;
     case 0xFF:
-        a->unk54B = 0;
+        a->motionKind = 0;
         a->unk544 &= ~1;
         a->act[0] = 1;
         a->act[1] = 0;
@@ -486,16 +500,17 @@ void play_descriptor_2e1_then_return(ActorD *a) {
 }
 
 /* Plays the motion reference of descriptor 0x2E3, then turns the actor half a circle and switches to action 1 step
-   0x74. */
+   0x74.
+   File 2 only. */
 void play_descriptor2e3_turn_half_circle(ActorD *a) {
-    a->unk546 |= 0x14;
-    a->unk32 = 0xFF;
+    a->moveFlags |= 0x14;
+    a->noHitTimer = 0xFF;
     if (Char_TakeMotionChange(a) != 0) {
         a->act[2] = 0;
     }
     switch (a->act[2]) {
     case 0:
-        a->unk54B = 0x2D;
+        a->motionKind = 0x2D;
         a->unkD14 = 1;
         Char_SaveStart(a);
         a->act[2]++;
@@ -526,10 +541,11 @@ void play_descriptor2e3_turn_half_circle(ActorD *a) {
 }
 
 /* Plays visual 0x37 at the global animation speed: starts its motion reference, waits for the animation and then
-   returns to the base action with motion 0x2050. */
+   returns to the base action with motion 0x2050.
+   File 2 only. */
 void play_visual37_descriptorf6(ActorD *a) {
     if (Char_TakeMotionChange(a) != 0) {
-        a->unk54B = 0;
+        a->motionKind = 0;
         a->unk544 &= ~1;
         a->act[0] = 1;
         a->act[1] = 0;
@@ -542,7 +558,7 @@ void play_visual37_descriptorf6(ActorD *a) {
     }
     switch (a->act[2]) {
     case 0:
-        a->unk54B = 0x37;
+        a->motionKind = 0x37;
         a->unkD14 = 1;
         Char_SaveStart(a);
         a->act[2]++;
@@ -561,7 +577,7 @@ void play_visual37_descriptorf6(ActorD *a) {
         break;
     case 3:
     case 0xFF:
-        a->unk54B = 0;
+        a->motionKind = 0;
         a->unk544 &= ~1;
         a->act[0] = 1;
         a->act[1] = 0;
@@ -575,10 +591,11 @@ void play_visual37_descriptorf6(ActorD *a) {
 }
 
 /* Plays visual 0x42 at unit rate: starts its motion reference, waits for the animation and then returns to the base
-   action with motion 0x2050. */
+   action with motion 0x2050.
+   File 2 only. */
 void play_visual_42_then_return(ActorD *a) {
     if (Char_TakeMotionChange(a) != 0) {
-        a->unk54B = 0;
+        a->motionKind = 0;
         a->unk544 &= ~1;
         a->act[0] = 1;
         a->act[1] = 0;
@@ -592,7 +609,7 @@ void play_visual_42_then_return(ActorD *a) {
     switch (a->act[2]) {
     case 0:
         a->act[2]++;
-        a->unk54B = 0x42;
+        a->motionKind = 0x42;
         a->unkD14 = 1;
         Char_SaveStart(a);
     case 1:
@@ -606,7 +623,7 @@ void play_visual_42_then_return(ActorD *a) {
         }
         break;
     case 3:
-        a->unk54B = 0;
+        a->motionKind = 0;
         a->unk544 &= ~1;
         a->act[0] = 1;
         a->act[1] = 0;
@@ -619,13 +636,14 @@ void play_visual_42_then_return(ActorD *a) {
     }
 }
 
-/* The player with status flag 0x20000000 whose byte at 0xCC0 equals the given actor's; NULL when there is none. */
+/* The player with status flag 0x20000000 whose byte at 0xCC0 equals the given actor's; NULL when there is none.
+   File 2 only. */
 ActorD *func_0060F750(ActorD *a) {
     u32 i;
     ActorD *e;
 
     for (i = 0; i < D_24AFCC; i++) {
-        e = &D_00476DD0[i];
+        e = &gPlayers[i];
         if ((e->unkBB8.word & 0x20000000) && a->unkCC0 == e->unkCC0) {
             return e;
         }
@@ -633,11 +651,12 @@ ActorD *func_0060F750(ActorD *a) {
     return NULL;
 }
 
-/* Passes the pool entry of the actor's character to func_007101B0 when the entry is in use and shown. */
+/* Passes the pool entry of the actor's character to func_007101B0 when the entry is in use and shown.
+   File 2 only. */
 void func_0060F7C0(ActorD *a) {
     u8 slot = a->unkB35;
     u8 id = D_00760631[slot * 0x60];
-    PoolEntry *e = &D_003FFCA0[id];
+    PoolEntry *e = &gEnemyPool[id];
 
     if (e == NULL || e->active == 0 || e->visible == 0) {
         return;

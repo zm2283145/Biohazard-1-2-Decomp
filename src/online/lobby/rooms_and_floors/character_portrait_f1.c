@@ -55,7 +55,8 @@ NetPortrait D_005ECDD0[18] = {
 extern u8 D_005ECF38[];
 
 /* Takes each of the eight pictures' texture place (u, v) from the characters in rotated order (starting two before the
-   first slot), up to the first empty one, and gives picture i the slot i. */
+   first slot), up to the first empty one, and gives picture i the slot i.
+   File 1 only. */
 void CharSelect_SetPortraits(NetPortraitWork *w) {
     NetPortraitPic *p;
     NetPortrait *c;
@@ -97,23 +98,24 @@ typedef struct {
 
 extern NetSelectWork *D_003065FC[];
 extern s32 D_003063E8[];
-extern s32 D_003063E0[];
+extern s32 gMenuPad[];
 extern u16 D_003063F8[];
 
 s32 disabled_feature_query_zero(s32 flag);
-void func_34A3D0(void);
-s32 func_34A290(void);
+void Movie_StartSelectLoop(void);
+s32 Movie_GetState(void);
 void func_005D40A0(void *w);
-void func_1BA7A0(s32 a);
+void AreaFade_Start(s32 a);
 void request_stream_or_prior_transition(s32 a, s32 b, s32 c);
 
-/* Reads the pad, then runs the screen's steps: wait for the movie (or its timeout), then the input controller. */
+/* Reads the pad, then runs the screen's steps: wait for the movie (or its timeout), then the input controller.
+   File 1 only. */
 s32 CharSelect_Step(void) {
     NetSelectWork *w;
 
     w = D_003065FC[0];
     w->held = D_003063E8[0];
-    w->pressed = D_003063E0[0];
+    w->pressed = gMenuPad[0];
     w->nav = D_003063F8[0] | w->pressed;
     switch (w->state) {
     case 0:
@@ -122,17 +124,17 @@ s32 CharSelect_Step(void) {
             w->timer = 1;
         } else {
             w->timer = 0x96;
-            func_34A3D0();
+            Movie_StartSelectLoop();
         }
         break;
     case 1:
         w->timer--;
-        if (func_34A290() == 2 || w->timer <= 0) {
+        if (Movie_GetState() == 2 || w->timer <= 0) {
             w->timer = 0;
             w->state++;
             request_stream_or_prior_transition(0, 0x45, 0);
         }
-        func_1BA7A0(8);
+        AreaFade_Start(8);
         break;
     case 2:
         func_005D40A0(w);

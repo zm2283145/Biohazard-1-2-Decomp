@@ -13,14 +13,13 @@
 #include "ver.h"
 #include "effect.h"
 #include "vu0.h"
-#include "model_slot_curve.h"
 
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void Job_Clear(void *j);
-void publish_actor_pending_interaction_code_candidate(void *o, u8 code);
+void Actor_QueueReaction(void *o, u8 code);
 
-extern s16 D_00472F90[0x80][0x18];  /* the scenario's halfword table: [row][column] */
+extern s16 gRoomCounters[0x80][0x18];  /* the scenario's halfword table: [row][column] */
 extern u8 D_00470090[];
 
 /* The room-counter burst task: its job (a counter falls from above 0x50 to 0; bursts and sounds mark the way). */
@@ -69,7 +68,7 @@ typedef struct {
 } BurstJob_11F0;
 
 extern Vec3 D_006D5DA0;
-void spawn_effect62_at_position_with_flag80_candidate(f32 *pos);
+void Effect_Spawn62AtPoint(f32 *pos);
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 void *memset(void *p, s32 c, u32 n);
 
@@ -130,7 +129,7 @@ void install_callback_record_in_mode_selected_bank_without_clearing_payload_cand
             EvFlag_PutAsOurs(id, 1);                                                                                \
             break;                                                                                                  \
         case 2:                                                                                                     \
-            if (is_idle() == 1) {                                                                                   \
+            if (is_session_offline() == 1) { \
                 PlayerFlag_Put(id, 1, a->player);                                                                   \
             } else {                                                                                                \
                 PlayerFlag_Put(id, 1, 0);                                                                           \
@@ -177,7 +176,7 @@ typedef struct {
     u8 unkB99;              /* 0xB99 */
 } PlacedActor;
 
-extern SceneRec *D_0023BD90;
+extern SceneRec *gZoneList;
 extern u8 D_006D6D70[];
 extern Vec3 D_006D7720[];
 extern Vec3 D_006D7780[];
@@ -229,7 +228,7 @@ typedef struct LiftedModel {
     f32 baseY;              /* 0xC4 */
 } LiftedModel;
 extern u32 D_0023BE14;          /* how many players */
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 s32 Char_IsOutOfGame(DrawObjFull *o, s32 a);
 
 /* Moves every visible model of the room's list (except kind 0x1A) to its base height plus the lift's offset. */
@@ -263,7 +262,7 @@ typedef struct {
     u8 started;             /* 0x29 */
 } CounterData;
 
-/* A job that follows a counter of the room table D_00472F90 with two child tasks. */
+/* A job that follows a counter of the room table gRoomCounters with two child tasks. */
 typedef struct {
     u8 pad0[4];
     s8 step;                /* 0x04: 0 start, 1 follow the counter, 2 wait for the children */
@@ -292,12 +291,13 @@ typedef struct {
     s16 target[0x80][0x18];     /* 0x2F00: per room and counter, the value the room's file expects */
 } CounterTargets;
 u8 resolve_resource_byte_id_table32(u8 id);
-void func_006782F0(Thing *t);
+void ModelSlot_TurnYByCurve(void *t);
+void Zombie_SetWait();
 
-extern u32 D_0048AD90[];
+extern u32 gEventFlags[];
 void request_bank1_sound_no_owner(s32 pos, s32 id);
 s32 build_up_alignment_quaternion_for_one_or_two_modes_candidate(u8 *a, u8 *b, s8 mode);
-s32 consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90(u8 *o);
+s32 GiantSpider_ApplyMovement(u8 *o);
 
 typedef struct {
     f32 m[16];
@@ -332,10 +332,11 @@ typedef struct {
 
 extern PoseTab D_470090;
 extern CurveKey *D_0023B338;
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);
 void unbind_model_slot_and_clear_external_pose_pointer(u8 n);
 
+/* File 1 only. */
 static inline PoseMat *PoseAt(PoseTab *tab, u8 slot) {
     return &tab->pose[slot];
 }
@@ -345,19 +346,22 @@ typedef struct {
     s32 flag;
 } CategorySixWork;
 
-void func_006AE930(void);
+void close_status_menu(void);
 u8 *find_linked_interaction_proxy_kind_one_by_id_candidate(u8 id);
 void dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(u8 *proxy);
 extern Vec3 D_00708320[];
 extern s16 D_00708390[];
 extern s32 D_007083B0[];
-void spawn_yaw_pair_and_surface_adjusted_effect3e_candidate(Vec3 *pos, s32 yaw, s32 arg);
+void Effect_SpawnThreeAtSpot(Vec3 *pos, s32 yaw, s32 arg);
 extern u8 *D_0070E2A4[];
 extern u8 D_0023B370[2];
 
 #ifdef NON_MATCHING /* draft, same behaviour: registers match; the original tests value <= 0x50 once in the delay slot of the first branch, the draft tests it again (186 against 181 instructions) */
 
-void emit_position_bursts_when_room_counter_crosses_eighty_and_zero_candidate(BurstJob_11F0 *j) {
+/* A job that watches one of the room's counters. Each time it drops it makes a burst of effects and a sound; at 80
+   or below it warns once and sets event flag 16; at 0 it sets event flag 17, makes a bigger burst and ends.
+   File 1 only. */
+void Job_WatchRoomCounterWithBurstsA(BurstJob_11F0 *j) {
     Vec3 pos = D_006D5D90;
     BurstArgs *a = &j->a;
     s16 value;
@@ -366,12 +370,12 @@ void emit_position_bursts_when_room_counter_crosses_eighty_and_zero_candidate(Bu
     case 0:
         j->step++;
         a->unk29 = 0;
-        a->seen = D_00472F90[a->row][a->col];
+        a->seen = gRoomCounters[a->row][a->col];
         j->count = 0x22;
-        j->last = D_00472F90[a->row][a->col];
+        j->last = gRoomCounters[a->row][a->col];
         return;
     case 1:
-        value = D_00472F90[a->row][a->col];
+        value = gRoomCounters[a->row][a->col];
         if (value <= 0) {
             a->flag = 0x11;
             EvFlag_PutAsOurs(a->flag, 1);
@@ -402,7 +406,7 @@ void emit_position_bursts_when_room_counter_crosses_eighty_and_zero_candidate(Bu
         }
         return;
     case 2:
-        value = D_00472F90[a->row][a->col];
+        value = gRoomCounters[a->row][a->col];
         if (value <= 0) {
             a->flag = 0x11;
             EvFlag_PutAsOurs(a->flag, 1);
@@ -425,9 +429,11 @@ void emit_position_bursts_when_room_counter_crosses_eighty_and_zero_candidate(Bu
 }
 #endif
 
-/* The same counter task with the other set of effects, sounds and event flags. */
+/* The same job as Job_WatchRoomCounterWithBurstsA with another set of effects, sounds and event flags (0x105 at 80,
+   0x104 at 0). A draft: 5 instructions more than the original.
+   File 1 only. */
 #ifdef NON_MATCHING /* same behaviour, 167 against 162 instructions: the original fills five branch delay slots (the switch compares, the effect call's pointer argument) that ours leaves as nops */
-void emit_alternate_position_bursts_on_room_counter_thresholds_candidate(BurstJob *j) {
+void Job_WatchRoomCounterWithBurstsB(BurstJob *j) {
     BurstTail *a = &j->t;
     Vec3 pos = D_006D5DA0;
     s16 value;
@@ -436,12 +442,12 @@ void emit_alternate_position_bursts_on_room_counter_thresholds_candidate(BurstJo
     case 0:
         j->step++;
         a->unk29 = 0;
-        a->args[1] = D_00472F90[a->args[3]][a->args[4]];
+        a->args[1] = gRoomCounters[a->args[3]][a->args[4]];
         j->count = 0x22;
-        j->last = D_00472F90[a->args[3]][a->args[4]];
+        j->last = gRoomCounters[a->args[3]][a->args[4]];
         return;
     case 1:
-        value = D_00472F90[a->args[3]][a->args[4]];
+        value = gRoomCounters[a->args[3]][a->args[4]];
         if (value <= 0) {
             a->args[0] = 0x104;
             EvFlag_PutAsOurs(a->args[0], 1);
@@ -464,12 +470,12 @@ void emit_alternate_position_bursts_on_room_counter_thresholds_candidate(BurstJo
             return;
         }
         if (value < j->last) {
-            spawn_effect62_at_position_with_flag80_candidate(&pos.x);
+            Effect_Spawn62AtPoint(&pos.x);
             j->last = value;
         }
         return;
     case 2:
-        value = D_00472F90[a->args[3]][a->args[4]];
+        value = gRoomCounters[a->args[3]][a->args[4]];
         if (value <= 0) {
             a->args[0] = 0x104;
             EvFlag_PutAsOurs(a->args[0], 1);
@@ -479,7 +485,7 @@ void emit_alternate_position_bursts_on_room_counter_thresholds_candidate(BurstJo
             return;
         }
         if (value < j->last) {
-            spawn_effect62_at_position_with_flag80_candidate(&pos.x);
+            Effect_Spawn62AtPoint(&pos.x);
             j->last = value;
         }
         return;
@@ -490,9 +496,10 @@ void emit_alternate_position_bursts_on_room_counter_thresholds_candidate(BurstJo
 }
 #endif
 
-/* Follows one counter of a room: starts two child tasks, wakes them when the counter changes (the second also sounds
-   0x8C), and when they are done sets its event flag and ends. */
-void track_room_counter_in_two_callback604b30_children_candidate(CounterJob *job) {
+/* Follows one counter of the room: starts two child tasks, wakes them whenever the counter changes (the second one
+   also sounds 0x8C), and when they are done sets its event flag and ends.
+   File 1 only. */
+void Job_FollowRoomCounterWithTwoTasks(CounterJob *job) {
     ChildKinds kinds = D_0023A824;
     s16 i;
     CounterChild *child;
@@ -503,7 +510,7 @@ void track_room_counter_in_two_callback604b30_children_candidate(CounterJob *job
         job->step++;
         d->children = 0;
         d->started = 0;
-        d->last = D_00472F90[d->row][d->col];
+        d->last = gRoomCounters[d->row][d->col];
         for (i = 0; i < 2; i++) {
             if ((child = create_callback_task(job, ModelSlot_TurnYByCurve)) != NULL) {
                 child->resource = resolve_resource_byte_id_table32(d->firstResource + i);
@@ -514,7 +521,7 @@ void track_room_counter_in_two_callback604b30_children_candidate(CounterJob *job
         }
         break;
     case 1:
-        if (D_00472F90[d->row][d->col] <= 0) {
+        if (gRoomCounters[d->row][d->col] <= 0) {
             job->step++;
             break;
         }
@@ -526,7 +533,7 @@ void track_room_counter_in_two_callback604b30_children_candidate(CounterJob *job
                 }
             }
         }
-        d->last = D_00472F90[d->row][d->col];
+        d->last = gRoomCounters[d->row][d->col];
         break;
     case 2:
         if (job->busy == 0) {
@@ -539,10 +546,11 @@ void track_room_counter_in_two_callback604b30_children_candidate(CounterJob *job
 #ifdef NON_MATCHING /* draft, same behaviour: the flag blocks and compare chain match with -O3,p, which pads case
    labels the original does not pad; the unpadded 3.0.1b103 gets the labels but copies `forward` another way */
 
-/* Runs a class-zero collision proxy on its actor: kinds 3 and 4 start a timed task; 2 14 13 26 27 31 33 and 34 aim
-   the actor at the proxy and (for some) set flags; all but 3 and 4 then publish the kind as the actor's pending
-   interaction. */
-void collision_proxy_dispatch_class_zero_pending_interaction_or_task_mode_candidate(ProxyCmd *c) {
+/* Starts what a zone of a given kind asks of the character that steps into it: kinds 3 and 4 start a timed job;
+   kinds 2, 13, 14, 26, 27, 31, 33 and 34 aim the character at the zone (some also set flags); every kind but 3 and
+   4 then queues the kind as the character's reaction.
+   File 1 only. */
+void Zone_StartInteractionForCharacter(ProxyCmd *c) {
     f32 spE0[3];
     f32 spD0[3];
     f32 spC0[3];
@@ -558,7 +566,7 @@ void collision_proxy_dispatch_class_zero_pending_interaction_or_task_mode_candid
         return;
     }
     who = 0;
-    if (is_idle() == 1) {
+    if (is_session_offline() == 1) {
         who = a->player;
     }
     func_00340310(0, c->yaw, 0, mat);
@@ -579,17 +587,17 @@ void collision_proxy_dispatch_class_zero_pending_interaction_or_task_mode_candid
         return;
     case 3:
         slot = c->id1;
-        memset(&D_00387670[who][slot], 0, 0x110);
+        memset(&gJobs[who][slot], 0, 0x110);
         install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(slot, 4, D_006D67B0[0], a->player);
-        D_00387670[who][slot].args[0] = c->mode1;
-        D_00387670[who][slot].args[1] = (s32)c;
+        gJobs[who][slot].args[0] = c->mode1;
+        gJobs[who][slot].args[1] = (s32)c;
         return;
     case 4:
         slot = c->id1;
-        memset(&D_00387670[who][slot], 0, 0x110);
+        memset(&gJobs[who][slot], 0, 0x110);
         install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(slot, 3, D_006D67AC[0], a->player);
-        D_00387670[who][slot].args[0] = c->mode1;
-        D_00387670[who][slot].args[1] = (s32)c;
+        gJobs[who][slot].args[0] = c->mode1;
+        gJobs[who][slot].args[1] = (s32)c;
         return;
     case 14:
         a->unkAC8 = c->yaw;
@@ -663,65 +671,70 @@ void collision_proxy_dispatch_class_zero_pending_interaction_or_task_mode_candid
     default:
         return;
     }
-    publish_actor_pending_interaction_code_candidate(a, (u8)c->kind);
+    Actor_QueueReaction(a, (u8)c->kind);
 }
 #endif
 
-/* Puts the actor in action 7, substate 1 or 0 depending on a threshold in its field at 0xAD0. */
-void set_actor_primary_seven_and_substate(Thing *t) {
+/* Puts the character in action 7, step 1 when its door id is 16 or more and step 0 otherwise.
+   File 1 only. */
+void Char_StartAction7ByDoorId(Thing *t) {
     t->act[0] = 7;
-    if (FIELD(t, u8, 0xAD0) >= 0x10) {
+    if ((u8)t->doorId >= 0x10) {
         t->act[1] = 1;
     } else {
         t->act[1] = 0;
     }
 }
 
-/* Puts the actor in action 3, substate 2, when the flag is 0. */
-void conditionally_enter_actor_primary_three(Thing *t, s32 flag) {
+/* When the flag is 0, puts the zombie in action 3, step 2 and makes it wait.
+   File 1 only. */
+void Zombie_StartAction3IfFlagZero(Thing *t, s32 flag) {
     switch ((u8)flag) {
     case 0:
         t->act[0] = 3;
         t->act[1] = 2;
         t->act[2] = 0;
         t->act[3] = 0;
-        func_006782F0(t);
+        Zombie_SetWait(t);
         break;
     }
 }
 
-/* Copies the actor's position into its matrix when it is in action 1, substate 7, and rebuilds its up-direction
-   alignment. */
-void refresh_actor_6d_alignment_quaternion_and_commit_movement_candidate(Thing *t) {
+/* Rebuilds the giant spider's up-direction alignment and applies its movement; in action 1, step 7 it first copies
+   its position into its matrix.
+   File 1 only. */
+void GiantSpider_AlignAndMove(Thing *t) {
     if (t->act[0] == 1 && t->act[1] == 7) {
         t->mtx[12] = t->pos[0];
         t->mtx[13] = t->pos[1];
         t->mtx[14] = t->pos[2];
     }
     build_up_alignment_quaternion_for_one_or_two_modes_candidate((u8 *)t + 0xD18, (u8 *)t + 0xD00, FIELD(t, s8, 0xBA3));
-    consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90((u8 *)t);
+    GiantSpider_ApplyMovement((u8 *)t);
 }
 
-/* Puts the actor in action 1, substate 8. */
-void select_actor_6d_primary_one_secondary(Thing *t) {
+/* Puts the giant spider in action 1, step 8.
+   File 1 only. */
+void GiantSpider_StartAction1Step8(Thing *t) {
     t->act[0] = 1;
     t->act[1] = 8;
     t->act[2] = 0;
     t->act[3] = 0;
 }
 
-/* Places an actor where the last scene record of a category says (position, facing, action and timer by the record's
-   kind) and sets the record's event flag; kind 6 also publishes interaction 0xB. */
+/* Places a character where the last kind-1 zone of a category says (position, facing, action and timer by the
+   zone's own kind) and sets the zone's event flag; zone kind 6 also queues reaction 11.
+   File 1 only. */
 void place_actor_from_last_matching_category_one_scene_record_candidate(PlacedActor *o, s32 category) {
     SceneRec *rec;
     SceneRec *last;
     f32 mat[16];
     f32 dir[3];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return;
     }
-    rec = D_0023BD90;
+    rec = gZoneList;
     last = NULL;
     while (rec != NULL) {
         if (rec->type != 1) {
@@ -782,18 +795,19 @@ void place_actor_from_last_matching_category_one_scene_record_candidate(PlacedAc
         o->yaw = o->unkAC8 = last->yaw;
         o->target = last->pos;
         o->pos = o->target;
-        publish_actor_pending_interaction_code_candidate(o, 0xB);
+        Actor_QueueReaction(o, 0xB);
         return;
     }
     o->placed = 1;
 }
 
-/* Task that slides a model slot along its x axis by a fixed curve, as many steps a frame as the difficulty setting
-   asks for, then gives the pose back. */
-/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 #pragma push
 #pragma opt_loop_invariants off
-void tick_slot_x_curve(CurveTask *task) {
+/* A task that slides one room model along its x axis by a fixed curve (as many steps a frame as the half-rate
+   option asks for), then gives its pose back.
+   File 1 only. */
+/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
+void Task_SlideRoomModelAlongX(CurveTask *task) {
     PoseTab *poses = &D_470090;
     CurveKey *k;
     s8 i;
@@ -809,7 +823,7 @@ void tick_slot_x_curve(CurveTask *task) {
         bind_model_slot_to_external_pose_and_copy_current_pose(task->slot, &task->pose);
         break;
     case 1:
-        for (i = 0; i < D_0030659C[0] + 1; i++) {
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
             k = &D_0023B338[task->key];
             x = (k[1].value - k[0].value) * (f32)(task->frame - k[0].frame) / (f32)(k[1].frame - k[0].frame);
             x += k[0].value;
@@ -834,16 +848,17 @@ void tick_slot_x_curve(CurveTask *task) {
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(task->slot);
         poses->pose[task->slot] = task->pose;
-        func_005436F0(task);
+        Task_Free(task);
         break;
     }
 }
 #pragma pop
 
-/* Runs the lift of a puzzle room while a player is in room 0x3E: it raises or lowers the room's models, and when its
-   time is up sets its event flag and ends. */
+/* Runs the lift of a puzzle room while a player is in room 62: it raises or lowers the room's models, and when its
+   time is up sets its event flag and ends. A draft: the same instructions, other registers.
+   File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 17 words off: same 193 instructions; in the group loop the original keeps the group counter in a2, the constant 5 in a1 and the model offset in a0, mine uses t0, a0 and a1 */
-void tick_actor_category_five_scene_and_actor_vertical_offset_candidate(LiftJob *job) {
+void Job_MoveRoomLift(LiftJob *job) {
     s32 *args = job->args;
     u8 *scene = D_00470090;
     s32 i;
@@ -852,7 +867,7 @@ void tick_actor_category_five_scene_and_actor_vertical_offset_candidate(LiftJob 
     s32 g;
 
     for (i = 0; i < D_0023BE14; i++) {
-        if (D_00476DD0[i].unk1E2 == 0x3E && (Char_IsOutOfGame(&D_00476DD0[i], 0) & 0xFF) == 0) {
+        if (gPlayers[i].room == 0x3E && (Char_IsOutOfGame(&gPlayers[i], 0) & 0xFF) == 0) {
             occupied = 1;
         }
     }
@@ -915,25 +930,28 @@ void tick_actor_category_five_scene_and_actor_vertical_offset_candidate(LiftJob 
 }
 #endif
 
-/* Starts the category-6 actor's link with the selected player: plays its sound and records the player in the
-   linked proxy. */
-void start_actor_category_six_selected_player(Thing *t) {
+/* Starts the link between this actor and the player: closes the status menu, plays sound 184, stores the actor and
+   the player in the zone of kind 1 with id 0, sets a player flag and runs the zone's function.
+   File 1 only. */
+void Zone_StartKind1ForPlayer(Thing *t) {
     u8 *proxy;
     CategorySixWork *w = (CategorySixWork *)((u8 *)t + 0x60);
 
-    func_006AE930();
+    close_status_menu();
     request_bank2_sound_remapped(NULL, 0xB8);
     proxy = find_linked_interaction_proxy_kind_one_by_id_candidate(0);
     *(s32 *)(proxy + 0x44) = w->id;
     *(s32 *)(proxy + 0x48) = *(u8 *)0x48BF7D + 1;
-    *(DrawObjFull **)(proxy + 0x34) = &D_00476DD0[*(u8 *)0x48BF7D];
+    *(DrawObjFull **)(proxy + 0x34) = &gPlayers[*(u8 *)0x48BF7D];
     proxy[0x3E] = proxy[0x31];
     PlayerFlag_Put(w->flag, 1, t->parts[12]);
     dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(proxy);
 }
 
-/* Spawns the effect for each of the five optional slot indices (1-based) a job carries, then clears the job. */
-void emit_actor_category_seven_five_optional(s32 *j) {
+/* Spawns the three-part effect at a table spot for each of the job's five numbers that is set (1 based), then ends
+   the job.
+   File 1 only. */
+void Job_SpawnEffectTripleList(s32 *j) {
     s32 i;
     s32 n;
     s32 k;
@@ -942,22 +960,25 @@ void emit_actor_category_seven_five_optional(s32 *j) {
         n = j[0x60 / 4 + i];
         if (n != 0) {
             k = n - 1;
-            spawn_yaw_pair_and_surface_adjusted_effect3e_candidate(&D_00708320[k], D_00708390[k], D_007083B0[k]);
+            Effect_SpawnThreeAtSpot(&D_00708320[k], D_00708390[k], D_007083B0[k]);
         }
     }
     Job_Clear(j);
 }
 
-/* Tells whether four code digits match the four digits stored in the task. */
-s32 compare_four_task_digit_bytes_against(u8 *task, u8 *code) {
+/* Tells whether four code digits match the four digits entered in the task.
+   File 1 only. */
+s32 CodeEntry_DigitsMatch(u8 *task, u8 *code) {
     if (code[0] == task[0x14] && code[1] == task[0x16] && code[2] == task[0x18] && code[3] == task[0x1A]) {
         return 1;
     }
     return 0;
 }
 
-/* Builds the four entries of the code menu's table: a mark that shows the selected one and a glyph for each digit. */
-void write_four_digit_template_glyphs(Thing *t) {
+/* Fills the four entries of the code menu's table: a mark that shows which digit is selected and the glyph of each
+   digit.
+   File 1 only. */
+void CodeEntry_WriteGlyphs(Thing *t) {
     s32 i;
     u8 *tbl;
     u8 *e;
@@ -968,7 +989,7 @@ void write_four_digit_template_glyphs(Thing *t) {
     tbl = D_0070E2A4[0];
     for (i = 0; i < 4; i++) {
         mark = 0x37;
-        if (i == t->unk12) {
+        if (i == t->timer3) {
             mark = 0x31;
         }
         e = tbl + i * 6;
@@ -980,11 +1001,12 @@ void write_four_digit_template_glyphs(Thing *t) {
     }
 }
 
-/* Job step: waits for scene flag 0x8000, plays sound 0x38 once and ends the job. */
-void wait_actor_category_twenty_scene_flag(Job *j) {
+/* A job that waits for event flag 15 (bit 0x8000 of word 0), plays sound 56 once and ends.
+   File 1 only. */
+void Job_PlaySoundWhenFlagSet(Job *j) {
     switch (j->step) {
     case 0:
-        if (D_0048AD90[0] & 0x8000) {
+        if (gEventFlags[0] & 0x8000) {
             request_bank1_sound_no_owner(0, 0x38);
             j->step = 1;
         }

@@ -11,7 +11,8 @@
 #pragma optimization_level 4
 
 /* clang-format off */
-/* The value at time on the line through (prevTime, prevValue) and (nextTime, nextValue). */
+/* The value at time on the line through (prevTime, prevValue) and (nextTime, nextValue).
+   Both games. */
 // src: MH2 0x002EC170
 // src: MH1 0x001710E0
 asm f32 Anim_LerpKeys(f32 time, f32 prevValue, f32 prevTime, f32 nextValue, f32 nextTime) {
@@ -49,7 +50,8 @@ asm f32 Anim_LerpKeys(f32 time, f32 prevValue, f32 prevTime, f32 nextValue, f32 
 }
 
 /* The value at time on the cubic between two keys (their values and times, the first key's
- * out slope and the second key's in slope). */
+ * out slope and the second key's in slope).
+ * Both games. */
 // src: MH2 0x002EC1F0
 // src: MH1 0x00171160
 asm f32 Anim_CubicKeys(f32 time, f32 prevValue, f32 prevTime, f32 prevOutSlope, f32 nextValue, f32 nextTime, f32 nextInSlope) {

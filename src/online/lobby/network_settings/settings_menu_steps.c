@@ -9,11 +9,11 @@
 extern s32 D_0023C230;          /* the step */
 extern s32 D_0023C22C;
 extern s32 D_0023C228;
-extern s32 D_003065DC[];        /* the memory the settings work is cut from */
+extern s32 gOptionsWorkMemory[];        /* the memory the settings work is cut from */
 extern s32 D_0068C740[];
 extern s32 D_0068C744[];
 extern s16 D_0068C5F8[];
-extern s32 D_003063E0[];        /* the pad's buttons pressed */
+extern s32 gMenuPad[];        /* the pad's buttons pressed */
 void clear_keyboard_shown(void);
 void skip_net_frontend_audio_init(void);
 void *memset(void *dst, s32 c, u32 n);
@@ -21,13 +21,13 @@ s32 load_netcnf_modules(u8 *work);
 void shutdown_net_interface(void);
 void yn_proxy_wk_load(void);
 void flSetRenderState(s32 state, u32 value);
-void func_00553450(void);
+void Lobby_InitKeyboard(void);
 s32 read_settings_list(void);
 s32 offer_stored_settings(void);
 s32 yn_netcnf_menu_move(void);
 void eft26_e(void);
 void yn_scecom_reboot(void);
-void yn_keep_repeat(s32 *pad);
+void yn_keep_repeat();
 void end_settings_screens(void);
 void request_network_menu_sound_event_one(void);
 void request_net_menu_sound_0a(void);
@@ -73,13 +73,14 @@ void request_network_menu_sound_event_three();
 #define W D_0023C224
 
 /* One frame of the network settings screens: sets them up, offers the stored settings, runs the settings list and
-   the questions on leaving. Returns 0 while they run, 1 or 2 when a setting was chosen and -1 when the player left. */
+   the questions on leaving. Returns 0 while they run, 1 or 2 when a setting was chosen and -1 when the player left.
+   Both games. */
 s32 run_settings_screens(void) {
     clear_keyboard_shown();
     switch (D_0023C230) {
     case 0:
         skip_net_frontend_audio_init();
-        D_0023C224 = (ObYnWork *)D_003065DC[0];
+        D_0023C224 = (ObYnWork *)gOptionsWorkMemory[0];
         memset(D_0023C224, 0, 0x1AF00);
         load_netcnf_modules(D_0023C224->unk1180);
         D_0023C224->unk8 = D_0068C740[0];
@@ -92,7 +93,7 @@ s32 run_settings_screens(void) {
         } else {
             D_0023C230 = 2;
         }
-        func_00553450();
+        Lobby_InitKeyboard();
         D_0023C224->unk4E = 0x38;
         break;
     case 1:
@@ -180,7 +181,7 @@ s32 run_settings_screens(void) {
     case 5:
         D_0023C224->unk29++;
         D_0023C224->numEditing = 0;
-        yn_keep_repeat(D_003063E0);
+        yn_keep_repeat(gMenuPad);
         switch (yn_netcnf_menu_move()) {
         case 0:
             break;
@@ -221,11 +222,11 @@ s32 run_settings_screens(void) {
         return D_0023C224->unk2E + 1;
     case 7:
         D_0023C224->unk29++;
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             D_0023C224->unk4E = 0;
             request_network_menu_sound_event_one();
             D_0023C230 = 5;
-        } else if (D_003063E0[0] & 0x20) {
+        } else if (gMenuPad[0] & 0x20) {
             if (D_0023C224->unk1F != 0) {
                 request_net_menu_sound_0a();
                 end_settings_screens();
@@ -234,11 +235,11 @@ s32 run_settings_screens(void) {
             D_0023C224->unk4E = 0;
             request_network_menu_sound_event_one();
             D_0023C230 = 5;
-        } else if (D_003063E0[0] & 3) {
-            if (D_003063E0[0] & 1) {
+        } else if (gMenuPad[0] & 3) {
+            if (gMenuPad[0] & 1) {
                 D_0023C224->unk1F--;
             }
-            if (D_003063E0[0] & 2) {
+            if (gMenuPad[0] & 2) {
                 D_0023C224->unk1F++;
             }
             D_0023C224->unk1F = (D_0023C224->unk1F + 2) % 2;
@@ -247,7 +248,7 @@ s32 run_settings_screens(void) {
         break;
     case 8:
         D_0023C224->unk29++;
-        if ((D_003063E0[0] & 0x20) || (D_003063E0[0] & 0x10)) {
+        if ((gMenuPad[0] & 0x20) || (gMenuPad[0] & 0x10)) {
             request_net_menu_sound_0a();
             end_settings_screens();
             D_0068C5F8[0] = 0;
@@ -255,7 +256,7 @@ s32 run_settings_screens(void) {
         }
         break;
     case 9:
-        if ((D_003063E0[0] & 0x20) || (D_003063E0[0] & 0x10)) {
+        if ((gMenuPad[0] & 0x20) || (gMenuPad[0] & 0x10)) {
             D_0023C230 = 5;
             D_0023C224->unk4E = 0;
             request_net_menu_sound_0a();
@@ -284,7 +285,8 @@ s32 run_settings_screens(void) {
 }
 
 #ifdef NON_MATCHING /* registers: the work pointer and the address of unk20 take each other's register, two compares skip $at, and the slot loop hoists in another order */
-/* Puts the slot choice on the first slot that holds a card, or on slot 1 when neither does. */
+/* Puts the slot choice on the first slot that holds a card, or on slot 1 when neither does.
+   Both games. */
 static inline void SelectFirstCardSlot(ObYnWork *w) {
     s32 slot;
 
@@ -301,7 +303,8 @@ static inline void SelectFirstCardSlot(ObYnWork *w) {
 
 /* One frame of the settings list screen. Returns 0 while it stays open, 1 to use the chosen setting, 2 to start the
    game disc's network setup guide, -1 when cancel was pressed (a question whether to leave follows) and -2 when the
-   memory card changed and the list must be read again. */
+   memory card changed and the list must be read again.
+   Both games. */
 s32 yn_netcnf_menu_move(void) {
     s32 i;
     s32 r;
@@ -338,10 +341,10 @@ s32 yn_netcnf_menu_move(void) {
         if (is_card_slot_lost() != 0) {
             return -2;
         }
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             return -1;
         }
-        if (D_003063E0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             switch (W->unk10) {
             case 0:
                 W->unk20 = 19;
@@ -358,35 +361,35 @@ s32 yn_netcnf_menu_move(void) {
             request_net_menu_sound_0a();
             break;
         }
-        if (D_003063E0[0] & 0x200) {
+        if (gMenuPad[0] & 0x200) {
             if (W->unk10 >= 2) {
                 W->unk21 = W->unk20;
                 W->unk20 = 13;
                 W->unk4E = 0x19;
                 request_net_menu_sound_0a();
             }
-        } else if (D_003063E0[0] & 3) {
+        } else if (gMenuPad[0] & 3) {
             if (W->unk10 >= 2) {
-                if (W->unk13 > 0 && (D_003063E0[0] & 1)) {
+                if (W->unk13 > 0 && (gMenuPad[0] & 1)) {
                     W->unk13--;
                 }
-                if (W->unk13 < W->unk24 - 1 && (D_003063E0[0] & 2)) {
+                if (W->unk13 < W->unk24 - 1 && (gMenuPad[0] & 2)) {
                     W->unk13++;
                 }
-                if (W->unk13 - W->unk14 < 0 && W->unk14 > 0 && (D_003063E0[0] & 1)) {
+                if (W->unk13 - W->unk14 < 0 && W->unk14 > 0 && (gMenuPad[0] & 1)) {
                     W->unk14--;
                 }
                 if (W->unk13 >= 2) {
-                    if (W->unk14 < W->unk24 - 2 && (D_003063E0[0] & 2)) {
+                    if (W->unk14 < W->unk24 - 2 && (gMenuPad[0] & 2)) {
                         W->unk14++;
                     }
                 }
             }
-            if (W->unk10 > 0 && (D_003063E0[0] & 1)) {
+            if (W->unk10 > 0 && (gMenuPad[0] & 1)) {
                 W->unk10--;
                 request_net_menu_sound_2b();
             }
-            if (W->unk10 < W->unk24 + 1 && (D_003063E0[0] & 2)) {
+            if (W->unk10 < W->unk24 + 1 && (gMenuPad[0] & 2)) {
                 W->unk10++;
                 request_net_menu_sound_2b();
             }
@@ -426,20 +429,20 @@ s32 yn_netcnf_menu_move(void) {
         }
         break;
     case 4:
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             go_to_settings_screen(14);
-        } else if (D_003063E0[0] & 0x20) {
+        } else if (gMenuPad[0] & 0x20) {
             W->unk20++;
             request_net_menu_sound_0a();
             yn_mc_set_current((u8 *)W + 0x10D8, W->unk11);
             yn_mc_gmfile_current_set((u8 *)W + 0x10D8);
-        } else if (D_003063E0[0] & 3) {
+        } else if (gMenuPad[0] & 3) {
             i = old = W->unk11;
             do {
-                if (D_003063E0[0] & 1) {
+                if (gMenuPad[0] & 1) {
                     i--;
                 }
-                if (D_003063E0[0] & 2) {
+                if (gMenuPad[0] & 2) {
                     i++;
                 }
                 i = (i + 2) % 2;
@@ -483,12 +486,12 @@ s32 yn_netcnf_menu_move(void) {
         W->unk4D = 0x16;
         W->unk4F = 0x1F;
         W->unk50 = 0;
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             go_to_settings_screen(14);
-        } else if (D_003063E0[0] & 0x20) {
+        } else if (gMenuPad[0] & 0x20) {
             W->unkED0 = 1 - W->unk15;
             request_net_menu_sound_0a();
-        } else if (D_003063E0[0] & 8) {
+        } else if (gMenuPad[0] & 8) {
             request_net_menu_sound_2a();
             if (W->unkED0 != 0) {
                 W->unk20 = 7;
@@ -498,11 +501,11 @@ s32 yn_netcnf_menu_move(void) {
                 W->unk20 = 8;
                 W->unk4E = 0x18;
             }
-        } else if (D_003063E0[0] & 3) {
-            if (D_003063E0[0] & 1) {
+        } else if (gMenuPad[0] & 3) {
+            if (gMenuPad[0] & 1) {
                 W->unk15--;
             }
-            if (D_003063E0[0] & 2) {
+            if (gMenuPad[0] & 2) {
                 W->unk15++;
             }
             W->unk15 = (W->unk15 + 2) % 2;
@@ -516,9 +519,9 @@ s32 yn_netcnf_menu_move(void) {
         W->unk4D = 0x17;
         W->unk4F = 0x20;
         W->unk50 = W->unk16;
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             go_to_settings_screen(14);
-        } else if (D_003063E0[0] & 0x20) {
+        } else if (gMenuPad[0] & 0x20) {
             request_net_menu_sound_0a();
             switch (W->unk16) {
             case 0:
@@ -538,10 +541,10 @@ s32 yn_netcnf_menu_move(void) {
                 yn_port_init((u16 *)((u8 *)W + 0xED6));
                 break;
             }
-        } else if (D_003063E0[0] & 4) {
+        } else if (gMenuPad[0] & 4) {
             W->unk20 = 6;
             request_net_menu_sound_2a();
-        } else if (D_003063E0[0] & 8) {
+        } else if (gMenuPad[0] & 8) {
             if (W->unkED8 != 0 && W->unkED4 != 0) {
                 W->unk20 = 8;
                 W->unk4E = 0x18;
@@ -549,11 +552,11 @@ s32 yn_netcnf_menu_move(void) {
             } else {
                 request_network_menu_sound_event_three();
             }
-        } else if (D_003063E0[0] & 3) {
-            if (D_003063E0[0] & 1) {
+        } else if (gMenuPad[0] & 3) {
+            if (gMenuPad[0] & 1) {
                 W->unk16--;
             }
-            if (D_003063E0[0] & 2) {
+            if (gMenuPad[0] & 2) {
                 W->unk16++;
             }
             W->unk16 = (W->unk16 + 4) % 4;
@@ -561,11 +564,11 @@ s32 yn_netcnf_menu_move(void) {
         }
         break;
     case 8:
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             W->unk20 = 6;
             W->unk4E = 0;
             request_network_menu_sound_event_one();
-        } else if (D_003063E0[0] & 0x20) {
+        } else if (gMenuPad[0] & 0x20) {
             if (W->unk1F != 0) {
                 W->unk20++;
                 request_net_menu_sound_0a();
@@ -577,11 +580,11 @@ s32 yn_netcnf_menu_move(void) {
                 W->unk4E = 0;
                 request_network_menu_sound_event_one();
             }
-        } else if (D_003063E0[0] & 3) {
-            if (D_003063E0[0] & 1) {
+        } else if (gMenuPad[0] & 3) {
+            if (gMenuPad[0] & 1) {
                 W->unk1F--;
             }
-            if (D_003063E0[0] & 2) {
+            if (gMenuPad[0] & 2) {
                 W->unk1F++;
             }
             W->unk1F = (W->unk1F + 2) % 2;
@@ -617,7 +620,7 @@ s32 yn_netcnf_menu_move(void) {
         }
         break;
     case 10:
-        if (D_003063E0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             W->unk20 = 0;
             W->unk4E = 0;
             request_net_menu_sound_0a();
@@ -631,23 +634,23 @@ s32 yn_netcnf_menu_move(void) {
         break;
     case 12:
         W->numEditing = 2;
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             W->unk20 = W->unk21;
             *W->numTarget = W->numBackup;
             W->numDigitPos = 0;
             request_network_menu_sound_event_one();
-        } else if (D_003063E0[0] & 0x20) {
+        } else if (gMenuPad[0] & 0x20) {
             W->unk20 = W->unk21;
             W->numDigitPos = 0;
             request_net_menu_sound_0a();
-        } else if (D_003063E0[0] & 0xC) {
-            if (D_003063E0[0] & 4) {
+        } else if (gMenuPad[0] & 0xC) {
+            if (gMenuPad[0] & 4) {
                 if (W->numStep != 10000) {
                     W->numStep *= 10;
                     W->numDigitPos++;
                 }
             }
-            if (D_003063E0[0] & 8) {
+            if (gMenuPad[0] & 8) {
                 if (W->numStep != 1) {
                     W->numStep /= 10;
                     W->numDigitPos--;
@@ -655,7 +658,7 @@ s32 yn_netcnf_menu_move(void) {
             }
             request_net_menu_sound_2b();
         } else {
-            u32 pad = D_003063E0[0] | W->unk30;
+            u32 pad = gMenuPad[0] | W->unk30;
 
             if (pad & 3) {
                 u16 step = W->numStep;
@@ -678,18 +681,18 @@ s32 yn_netcnf_menu_move(void) {
         }
         break;
     case 13:
-        if ((D_003063E0[0] & 0x20) || (D_003063E0[0] & 0x10)) {
+        if ((gMenuPad[0] & 0x20) || (gMenuPad[0] & 0x10)) {
             W->unk20 = W->unk21;
             W->unk4E = 0;
             request_net_menu_sound_0a();
         }
         break;
     case 14:
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             W->unk20 = W->unk21;
             W->unk4E = 0;
             request_network_menu_sound_event_one();
-        } else if (D_003063E0[0] & 0x20) {
+        } else if (gMenuPad[0] & 0x20) {
             if (W->unk1F != 0) {
                 W->unk20 = 0;
                 request_net_menu_sound_0a();
@@ -700,11 +703,11 @@ s32 yn_netcnf_menu_move(void) {
                 W->unk4E = 0;
                 request_network_menu_sound_event_one();
             }
-        } else if (D_003063E0[0] & 3) {
-            if (D_003063E0[0] & 1) {
+        } else if (gMenuPad[0] & 3) {
+            if (gMenuPad[0] & 1) {
                 W->unk1F--;
             }
-            if (D_003063E0[0] & 2) {
+            if (gMenuPad[0] & 2) {
                 W->unk1F++;
             }
             W->unk1F = (W->unk1F + 2) % 2;
@@ -712,7 +715,7 @@ s32 yn_netcnf_menu_move(void) {
         }
         break;
     case 15:
-        if (D_003063E0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             W->unk20 = 0;
             W->unk4E = 0;
             request_net_menu_sound_0a();
@@ -720,11 +723,11 @@ s32 yn_netcnf_menu_move(void) {
         }
         break;
     case 16:
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             W->unk20 = 2;
             W->unk4E = 0;
             request_network_menu_sound_event_one();
-        } else if (D_003063E0[0] & 0x20) {
+        } else if (gMenuPad[0] & 0x20) {
             if (W->unk1F != 0) {
                 W->unk20 = 17;
                 request_net_menu_sound_0a();
@@ -735,11 +738,11 @@ s32 yn_netcnf_menu_move(void) {
                 W->unk4E = 0;
                 request_network_menu_sound_event_one();
             }
-        } else if (D_003063E0[0] & 3) {
-            if (D_003063E0[0] & 1) {
+        } else if (gMenuPad[0] & 3) {
+            if (gMenuPad[0] & 1) {
                 W->unk1F--;
             }
-            if (D_003063E0[0] & 2) {
+            if (gMenuPad[0] & 2) {
                 W->unk1F++;
             }
             W->unk1F = (W->unk1F + 2) % 2;
@@ -822,11 +825,11 @@ s32 yn_netcnf_menu_move(void) {
         }
         break;
     case 19:
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             W->unk20 = 1;
             W->unk4E = 0;
             request_network_menu_sound_event_one();
-        } else if (D_003063E0[0] & 0x20) {
+        } else if (gMenuPad[0] & 0x20) {
             if (W->unk1F != 0) {
                 W->unk20 = 0;
                 request_net_menu_sound_0a();
@@ -837,11 +840,11 @@ s32 yn_netcnf_menu_move(void) {
                 W->unk4E = 0;
                 request_network_menu_sound_event_one();
             }
-        } else if (D_003063E0[0] & 3) {
-            if (D_003063E0[0] & 1) {
+        } else if (gMenuPad[0] & 3) {
+            if (gMenuPad[0] & 1) {
                 W->unk1F--;
             }
-            if (D_003063E0[0] & 2) {
+            if (gMenuPad[0] & 2) {
                 W->unk1F++;
             }
             W->unk1F = (W->unk1F + 2) % 2;

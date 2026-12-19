@@ -13,13 +13,13 @@ extern u8 D_006AE410[];
 extern u16 D_006AE418[], D_006AE41A[];
 typedef struct { u8 unk0[8]; s8 on; u8 unk9; s16 frames; } F2Mark; /* 0xC */
 typedef struct { u8 step; u8 unk1[3]; s32 timer; } F2SendState;
-extern NetF2Work D_0062E230;
+extern NetF2Work gNetFront;
 extern F2Mark f2_D_006AE420[];
 extern F2SendState D_006AE400[];
 extern NetF2Dialog D_005FE640[];
 extern s16 D_005EBAEC[], D_005EBAF0[];
 
-void timeout_counter_reset(void);
+void start_request_timeout(void);
 void UserSearch_Send(u8 *, void *);
 void UserSearch_TakeResults();
 s32 FriendPage_BuildRows(NetF2Work *, NetF2Dialog *);
@@ -28,49 +28,50 @@ s32 MsgDialog_StepMenu(NetF2Work *, NetF2Dialog *);
 s32 func_005CC360(NetF2Work *, NetF2Dialog *);
 s32 MsgTarget_TakeFriend(NetF2Work *, NetF2Dialog *);
 s32 UserSearch_RunInDialog(NetF2Work *, NetF2Dialog *);
-s32 WriteMail_RunThenRestart(NetF2Work *, NetF2Dialog *);
+s32 WriteMail_RunThenRestart();
 void spawn_menu_widgets_from_table(s32, s32, void *, s8);
 s32 cursor_nav_byte(void *, s32, s32);
 s32 input_pressed(s32);
 void request_bank12_sound_by_event(s32);
 void request_modal_close_by_id_or_all_marker(s32);
 void create_modal_with_choice_cursor(s32, void *);
-void LobbyReq_SearchUser(char *, void *);
+int LobbyReq_SearchUser(char *id, void (*done)());
 void UserSearch_TakeAnswer();
-void func_00542E70(void);
+void FriendData_CopyToTemp(void);
 void clear_overlay_callback_pool(void);
 void ui_alloc_render_record(NetF2Dialog *, s32);
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
 
 /* Asks the server where a friend is (the picker starts this for a shown row with no answer from the last 90
-   seconds) and marks the row with the result. */
+   seconds) and marks the row with the result.
+   File 2 only. */
 void FriendCheck_Run(void) {
     F2SendState *st = D_006AE400;
 
     switch (st->step) {
     case 0:
-        if (D_0062E230.unk44F != 0) {
+        if (gNetFront.unk44F != 0) {
             st->step = 1;
         }
         break;
     case 1:
-        timeout_counter_reset();
+        start_request_timeout();
         st->step = 2;
         st->timer = 0x708;
-        D_0062E230.unk42B = 0x24;
-        D_0062E230.unk1044 = 0;
+        gNetFront.request = 0x24;
+        gNetFront.unk1044 = 0;
         UserSearch_Send(D_006AE410, UserSearch_TakeResults);
         break;
     case 2:
-        if (D_0062E230.unk1044 == 1) {
+        if (gNetFront.unk1044 == 1) {
             D_006AE41A[0] = 2;
             f2_D_006AE420[D_006AE418[0]].frames = 0x1518;
             f2_D_006AE420[D_006AE418[0]].unk9 = 2;
             st->step = 0;
-            D_0062E230.unk44F = 0;
-        } else if (D_0062E230.unk1044 == 2) {
-            D_006AE41A[0] = D_0062E230.cur.kind;
+            gNetFront.unk44F = 0;
+        } else if (gNetFront.unk1044 == 2) {
+            D_006AE41A[0] = gNetFront.cur.kind;
             f2_D_006AE420[D_006AE418[0]].frames = 0x1518;
             if (D_006AE41A[0] == 0) {
                 f2_D_006AE420[D_006AE418[0]].unk9 = 1;
@@ -78,21 +79,22 @@ void FriendCheck_Run(void) {
                 f2_D_006AE420[D_006AE418[0]].unk9 = 3;
             }
             st->step = 0;
-            D_0062E230.unk44F = 0;
+            gNetFront.unk44F = 0;
         }
         break;
     }
 }
 
 /* Runs the friends page (unk1 9): its state picks the part to run (start, friend picker, menu, and four more), and a
-   part that returns 1 closes it. */
+   part that returns 1 closes it.
+   File 2 only. */
 void FriendPage_Run(NetFrontWork *w) {
     s32 r;
     NetF2Dialog *d;
 
-    switch (w->unkE) {
+    switch (w->step) {
     case 0:
-        w->unkE++;
+        w->step++;
         memset(D_005FE640, 0, sizeof(NetF2Dialog));
     case 1:
         d = D_005FE640;
@@ -126,17 +128,18 @@ void FriendPage_Run(NetFrontWork *w) {
             break;
         case 1:
             w->unk1 = 0;
-            w->unkE = 0;
-            w->unkF = 0;
-            w->unk10 = 0;
-            w->unk11 = 0;
+            w->step = 0;
+            w->step2 = 0;
+            w->step3 = 0;
+            w->step4 = 0;
             break;
         }
         break;
     }
 }
 
-/* Dialog part: shows the dialog's menu; confirm goes on to part 4 after 8 frames, cancel goes back to the start. */
+/* Dialog part: shows the dialog's menu; confirm goes on to part 4 after 8 frames, cancel goes back to the start.
+   File 2 only. */
 s32 MsgDialog_StepMenu(NetF2Work *w, NetF2Dialog *d) {
     switch (d->step) {
     case 0:
@@ -168,55 +171,57 @@ s32 MsgDialog_StepMenu(NetF2Work *w, NetF2Dialog *d) {
 }
 
 /* Widget task of the dialog's list: the first two widgets mark the chosen line (the second one scrolls), the others
-   are the lines, hidden past the end of the list or under the mark. */
+   are the lines, hidden past the end of the list or under the mark.
+   File 2 only. */
 void MsgDialog_DrawList(NetWidget *w) {
     NetF2Dialog *d = w->unk10;
 
     if (d->count != 0) {
         switch (w->unk3) {
         case 0:
-            w->unk28 = D_005EBAF0[d->sel];
-            w->unk1 = 1;
+            w->y = D_005EBAF0[d->sel];
+            w->drawn = 1;
             break;
         case 1:
-            if (w->unk4 == 0) {
-                w->unk24 |= 0x400;
-                w->unk2C = 0xFF804000;
-                w->unk3A = 1;
-                w->unk4++;
+            if (w->step == 0) {
+                w->flags |= 0x400;
+                w->colour = 0xFF804000;
+                w->fadeSpeed = 1;
+                w->step++;
             }
             w->unk44 = 0x40;
             w->unk46 = 0x40;
-            w->unk40 = w->unk40 - w->unk3A;
-            w->unk40 &= 0x3F;
-            w->unk28 = D_005EBAF0[d->sel];
-            w->unk1 = 1;
+            w->fade = w->fade - w->fadeSpeed;
+            w->fade &= 0x3F;
+            w->y = D_005EBAF0[d->sel];
+            w->drawn = 1;
             break;
         default:
-            w->unk28 = D_005EBAEC[w->unk3];
+            w->y = D_005EBAEC[w->unk3];
             if (w->unk3 - 2 == d->sel) {
-                w->unk1 = 0;
+                w->drawn = 0;
             } else {
-                w->unk1 = 1;
+                w->drawn = 1;
             }
             if (w->unk3 - 2 >= d->count) {
-                w->unk1 = 0;
+                w->drawn = 0;
             }
             break;
         }
-        w->unk26 = 0x28;
+        w->x = 0x28;
         w->unk42 = 0;
     } else {
-        w->unk1 = 0;
+        w->drawn = 0;
     }
 }
 
 /* Starts the user search: clears where the user was found and the kept results, reloads the friend list copy, builds
-   the screen's widgets and moves on. */
+   the screen's widgets and moves on.
+   File 2 only. */
 s32 f2_func_005CFBF0(NetF2Work *w, NetF2Dialog *d) {
     memset(&w->cur, 0, sizeof(w->cur) + sizeof(w->unk10D2));
     memset(w->entry, 0, sizeof(w->entry));
-    func_00542E70();
+    FriendData_CopyToTemp();
     clear_overlay_callback_pool();
     List_BuildSearchRows(d, 0);
     ui_alloc_render_record(d, 3);
@@ -229,7 +234,8 @@ s32 f2_func_005CFBF0(NetF2Work *w, NetF2Dialog *d) {
 }
 
 /* Target search step: asks the server which lobby the next of the three targets is in, then marks the target's row
-   by the answer; with no target left it goes back to the list. */
+   by the answer; with no target left it goes back to the list.
+   File 2 only. */
 void UserSearch_StepAsk(NetF2Work *w, NetF2Dialog *d) {
     switch (d->sub) {
     case 0:
@@ -248,8 +254,8 @@ void UserSearch_StepAsk(NetF2Work *w, NetF2Dialog *d) {
             w->unk13F0++;
         }
         d->sub = 1;
-        timeout_counter_reset();
-        w->unk42B = 0x1E;
+        start_request_timeout();
+        w->request = 0x1E;
         LobbyReq_SearchUser(w->target[w->unk13F0].id, UserSearch_TakeAnswer);
         break;
     case 1:
@@ -269,7 +275,8 @@ void UserSearch_StepAsk(NetF2Work *w, NetF2Dialog *d) {
     }
 }
 
-/* Keeps the place the server found for the current target and goes on to the next target. */
+/* Keeps the place the server found for the current target and goes on to the next target.
+   File 2 only. */
 void UserSearch_StepKeepPlace(NetF2Work *w, NetF2Dialog *d) {
     w->entry[w->unk13F0].cls = w->cur.cls;
     w->entry[w->unk13F0].area = w->cur.area;
@@ -282,7 +289,8 @@ void UserSearch_StepKeepPlace(NetF2Work *w, NetF2Dialog *d) {
     d->sub = 0;
 }
 
-/* Takes the picked entry back as the chosen lobby with its target, and asks the yes/no question. */
+/* Takes the picked entry back as the chosen lobby with its target, and asks the yes/no question.
+   File 2 only. */
 void func_005D05E0(NetF2Work *w, NetF2Dialog *d) {
     w->cur.cls = w->entry[d->sel].cls;
     w->cur.area = w->entry[d->sel].area;
@@ -292,9 +300,9 @@ void func_005D05E0(NetF2Work *w, NetF2Dialog *d) {
     memcpy(w->cur.name, w->entry[d->sel].name, 0x81);
     memcpy(w->edit.text + 1, w->target[d->sel].id, 8);
     memcpy(w->edit.text + 9, w->target[d->sel].name, 0x10);
-    w->unk43C = 1;
-    w->unk43F = 0;
-    create_modal_with_choice_cursor(-0x50, &w->unk43C);
+    w->yesNoCursor = 1;
+    w->questionUp = 0;
+    create_modal_with_choice_cursor(-0x50, &w->yesNoCursor);
     d->step++;
     d->sub = 0;
 }

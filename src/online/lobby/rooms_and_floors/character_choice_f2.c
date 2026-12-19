@@ -18,7 +18,8 @@ typedef struct {
 } F2ListView;
 
 /* 1 when one of the room's four members already plays the character in entry idx: the same kind and number
-   (entry 6 also counts as taken by a member of the other kind whose number is 91). */
+   (entry 6 also counts as taken by a member of the other kind whose number is 91).
+   File 2 only. */
 static s32 CharChoice_IsTaken(NetFrontWork *w, s32 idx) {
     NetMiniData *m;
     s32 k;
@@ -52,7 +53,8 @@ static s32 CharChoice_IsTaken(NetFrontWork *w, s32 idx) {
     return 0;
 }
 
-/* 1 when every character of the list is taken by one of the room's four members (CharChoice_IsTaken for each). */
+/* 1 when every character of the list is taken by one of the room's four members (CharChoice_IsTaken for each).
+   File 2 only. */
 s32 CharChoice_AllTaken(NetFrontWork *w) {
     s32 k;
     s32 i;
@@ -101,16 +103,17 @@ no:
 }
 
 typedef struct { u16 id; u8 val; u8 pad[9]; } IdEntry;
-typedef struct { u8 unk0[8]; u8 unk8[8]; u32 unk10[4]; } F2Unlocks; /* D_00301D60 as this list reads it */
+typedef struct { u8 unk0[8]; u8 unk8[8]; u32 unk10[4]; } F2Unlocks; /* gSystemSave as this list reads it */
 
 extern IdEntry D_00358F00[];
-extern F2Unlocks D_00301D60;
+extern F2Unlocks gSystemSave;
 extern u8 ClassInfo_by39[];
 void *memset(void *, int, unsigned int);
 u8 PlazaTable_GetCharacterMask();
 u8 *PlazaTable_GetNpcMask();
 
-#ifdef NON_MATCHING   /* about 24 instructions differ: one pointer into D_00301D60 is formed early in the original */
+#ifdef NON_MATCHING   /* about 24 instructions differ: one pointer into gSystemSave is formed early in the original */
+/* File 2 only. */
 void CharChoice_Build(u8 *w) {
     NetListView *v;
     s32 n;
@@ -130,7 +133,7 @@ void CharChoice_Build(u8 *w) {
             v->e[n].id = i;
             n++;
             for (j = 0; j < 4; j++) {
-                if (D_00301D60.unk8[i] & (1 << j)) {
+                if (gSystemSave.unk8[i] & (1 << j)) {
                     v->e[n].kind = 0;
                     v->e[n].id = i;
                     v->e[n].sub = j + 1;
@@ -141,7 +144,7 @@ void CharChoice_Build(u8 *w) {
     }
     bits = PlazaTable_GetNpcMask((ClassInfo_by39[0] - 1) & 0xFFFF, 1);
     for (i = 0; i < 128; i++) {
-        if (D_00301D60.unk10[i >> 5] & (1 << (i % 32))) {
+        if (gSystemSave.unk10[i >> 5] & (1 << (i % 32))) {
             if (bits[i >> 3] & (1 << (i % 8))) {
                 v->e[n].kind = 1;
                 v->e[n].sub = 0;

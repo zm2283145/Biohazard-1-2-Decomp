@@ -11,7 +11,8 @@ void func_00713EA0(ActorF2 *a);
 extern u32 D_0048FE78[];
 extern NpcRecord D_003614F0[];
 
-/* Sets up the actor's record and returns it to state 0; the first transition's length depends on its mode. */
+/* Sets up the actor's record and returns it to state 0; the first transition's length depends on its mode.
+   File 2 only. */
 void func_00713BB0(ActorF2 *a) {
     NpcRecord *r;
 
@@ -44,13 +45,14 @@ void func_00713BB0(ActorF2 *a) {
 }
 
 /* Waits for global flag 0x40 to start the actor's single transition (pose 0x65E), then hides the actor once the
-   flag 0x10 it set is seen. */
+   flag 0x10 it set is seen.
+   File 2 only. */
 void func_00713D80(ActorF2 *a) {
     u32 flags;
 
     a->unkBB8 |= 0x4000;
     a->unkBB8 |= 0x10000000;
-    a->unk546 = (u16)a->unk546 | 2;
+    a->moveFlags = (u16)a->moveFlags | 2;
     switch (a->unk1168) {
     case 0:
         flags = D_0048FE78[0];

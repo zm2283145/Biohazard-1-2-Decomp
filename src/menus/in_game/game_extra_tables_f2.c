@@ -4,11 +4,11 @@
 #include "src/menus/in_game/game_extra_tables_f2.h"
 
 u32 D_00715B90[4] = {
-    (u32)func_00547A70, (u32)func_00547AA0, (u32)func_005477A0, 0x00000000U,
+    (u32)Effect_StartWithNoMotion, (u32)func_00547AA0, (u32)Effect_FreePartsAndSlotAF2, 0x00000000U,
 };
 
 u32 D_00715C50[4] = {
-    (u32)func_005488D0, (u32)func_00548970, (u32)func_005489B0, (u32)func_00548710,
+    (u32)func_005488D0, (u32)func_00548970, (u32)func_005489B0, (u32)Effect_FreePartsAndSlotCF2,
 };
 
 u32 D_00717870[16] = {
@@ -24,7 +24,7 @@ u32 D_00718738[3] = {
 u32 D_0071BAB0[80] = {
     0x00000065U, 0x00640047U, 0x00100193U, 0x00000065U, 0x007C0047U, 0x00100193U, 0x00000065U, 0x00940047U,
     0x00100193U, 0x00000065U, 0x00AC0047U, 0x00100193U, 0x00000065U, 0x00C40047U, 0x00100193U, 0x00000065U,
-    0x00E300BFU, 0x00180179U, 0x0000001BU, (u32)func_005F3C90, 0x00180010U, 0x0000001DU, 0x00600050U,
+    0x00E300BFU, 0x00180179U, 0x0000001BU, (u32)Npc_FindWantedTarget, 0x00180010U, 0x0000001DU, 0x00600050U,
     0x00180180U, 0x0000001CU, 0x006001D0U, 0x00180010U, 0x0000001BU, 0x00780040U, 0x00180010U, 0x0000001DU,
     0x00780050U, 0x00180180U, 0x0000001CU, 0x007801D0U, 0x00180010U, 0x0000001BU, 0x00900040U, 0x00180010U,
     0x0000001DU, 0x00900050U, 0x00180180U, 0x0000001CU, 0x009001D0U, 0x00180010U, 0x0000001BU, 0x00A80040U,
@@ -41,18 +41,18 @@ u32 D_006DDA80[48] = {
     (u32)func_006014B0, (u32)func_00601730,
     (u32)set_actor_command_pending_flag_and_global_notification_byte,
     (u32)set_actor_action_one_secondary_2e_variant_0_and_snapshot,
-    (u32)set_actor_action_one_secondary_2e_variant_1_and_snapshot, (u32)func_006015C0, (u32)func_00601610,
-    (u32)func_00601660, (u32)func_0054D630, (u32)enter_actor_action_one_d7,
+    (u32)set_actor_action_one_secondary_2e_variant_1_and_snapshot, (u32)Char_StartStep2EVariant2, (u32)Char_StartStep2EVariant3,
+    (u32)Char_StartStep2EVariant4, (u32)Char_StartStepDBF2, (u32)enter_actor_action_one_d7,
     (u32)set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate,
     (u32)set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate, (u32)func_006017F0,
     (u32)clear_actor_transient_command_then_set_secondary6f_and_snapshot_candidate, (u32)func_00601780,
-    (u32)set_actor_secondary8c_or8d, (u32)func_0055B7C0, (u32)func_0055B810, (u32)func_0055B860,
-    (u32)func_0054D650, (u32)func_0054D5C0, (u32)func_006A3EF0, (u32)func_0054D6A0, (u32)func_005580F0,
+    (u32)set_actor_secondary8c_or8d, (u32)Char_StartStepBEAndTell, (u32)func_0055B810, (u32)func_0055B860,
+    (u32)Reaction16_EnterStepDC, (u32)Char_StartStepD9F2, (u32)func_006A3EF0, (u32)Char_StartStepDFSyncedF2, (u32)Char_StartStepCFAndTell,
     (u32)func_00558140, (u32)conditionally_set_actor_secondary_e0_from_type2b_and_state6d_candidate,
     (u32)func_00601860, (u32)func_00601940, (u32)func_00601990, (u32)func_006019E0, (u32)func_006A3F40,
-    (u32)func_006DEF10, (u32)func_0054D5E0, (u32)func_00601A00, (u32)initialize_actor_zero_health_flags,
-    (u32)restore_actor_saved_transform, (u32)set_actor_action_one_secondary_0, (u32)func_00601B90,
-    (u32)func_00601BB0, (u32)func_00601C10, (u32)func_00601C60, (u32)func_0054D6F0, 0x00000000U,
+    (u32)func_006DEF10, (u32)Reaction23_EnterStepDA, (u32)Reaction24_SetCommandFlag, (u32)initialize_actor_zero_health_flags,
+    (u32)restore_actor_saved_transform, (u32)set_actor_action_one_secondary_0, (u32)Reaction28_SetCommandFlagAndMark,
+    (u32)func_00601BB0, (u32)func_00601C10, (u32)Reaction2B_EnterStepB9, (u32)Char_StartStepDFSyncedVariant1, 0x00000000U,
     0x00000000U, 0x00000000U,
 };
 
@@ -70,10 +70,10 @@ u32 D_0071F778[3] = {
 
 u32 D_006FF560[68] = {
     0x0000007EU, 0x00480040U, 0x00180018U, 0x0100007EU, 0x00480228U, 0x00180018U, 0x0000007FU, 0x01600040U,
-    0x00180018U, 0x0100007FU, 0x01600228U, 0x00180018U, 0x00000080U, (u32)func_005F3C90, 0x01000018U,
+    0x00180018U, 0x0100007FU, 0x01600228U, 0x00180018U, 0x00000080U, (u32)Npc_FindWantedTarget, 0x01000018U,
     0x00000080U, 0x00600228U, 0x01000018U, 0x00000080U, 0x00480058U, 0x013001D0U, 0x00000079U, 0x00480040U,
     0x00180018U, 0x01000079U, 0x00480228U, 0x00180018U, 0x0000007AU, 0x01600040U, 0x00180018U, 0x0100007AU,
-    0x01600228U, 0x00180018U, 0x0000007CU, 0x00480058U, 0x000801D0U, 0x0000007BU, (u32)func_005F3C90,
+    0x01600228U, 0x00180018U, 0x0000007CU, 0x00480058U, 0x000801D0U, 0x0000007BU, (u32)Npc_FindWantedTarget,
     0x00400008U, 0x0000007BU, 0x00A00040U, 0x00400008U, 0x0000007BU, 0x00E00040U, 0x00400008U, 0x0000007BU,
     0x01200040U, 0x00400008U, 0x0100007BU, 0x00600238U, 0x00400008U, 0x0100007BU, 0x00A00238U, 0x00400008U,
     0x0100007BU, 0x00E00238U, 0x00400008U, 0x0100007BU, 0x01200238U, 0x00400008U, 0x0000007DU, 0x01700058U,
@@ -89,7 +89,7 @@ u32 D_0074DEA0[24] = {
 
 u32 D_006D5CD0[20] = {
     (u32)func_006E6180, (u32)func_006E6310, (u32)func_006E63C0, (u32)func_006E65C0, (u32)func_006E6AA0,
-    (u32)func_006E6C00, (u32)func_006E6D20, (u32)func_006E6F10, (u32)func_006E6F20, (u32)func_006E7130,
+    (u32)func_006E6C00, (u32)func_006E6D20, (u32)EffectJob_EndAtOnce, (u32)func_006E6F20, (u32)func_006E7130,
     (u32)func_006E71D0, (u32)func_006E7250, (u32)func_006E72F0, (u32)func_006E7510, (u32)func_006E75A0,
     (u32)func_006E78B0, (u32)func_006E7AA0, (u32)Job_Clear, (u32)Job_Clear, 0x00000000U,
 };

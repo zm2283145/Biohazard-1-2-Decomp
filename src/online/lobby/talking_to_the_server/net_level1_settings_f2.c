@@ -20,7 +20,8 @@ s32 func_00555FB0(u8 *data, s32 len, void (*onReply)(NetMsg, NetMsg *));
 s32 func_0055F230(u8 *user_id, u8 *text, void (*onReply)(NetMsg, NetMsg *));
 
 /* File 2's own request that sends the player's details (0x6190); onReply gets the answer. Returns the request's slot,
-   -1 if none is free. */
+   -1 if none is free.
+   File 2 only. */
 // src: MH2 0x007067F0
 s32 func_00555FB0(u8 *data, s32 len, void (*onReply)(NetMsg, NetMsg *)) {
     s32 i;
@@ -34,7 +35,8 @@ s32 func_00555FB0(u8 *data, s32 len, void (*onReply)(NetMsg, NetMsg *)) {
 }
 
 /* File 2's own request that sends a mail (0x6704); onReply gets the answer. Returns the request's slot, -1 if none is
-   free. */
+   free.
+   File 2 only. */
 // src: MH2 0x007067F0
 s32 func_0055F230(u8 *user_id, u8 *text, void (*onReply)(NetMsg, NetMsg *)) {
     s32 i;

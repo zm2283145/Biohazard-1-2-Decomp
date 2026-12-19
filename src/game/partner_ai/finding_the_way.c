@@ -25,13 +25,14 @@ s8 select_lowest_bounded_cost_room_route(DrawObjFull *obj, s32 id, s32 from, s32
 s32 admit_single_room_condition_record(DrawObjFull *obj, s32 n, s32 id);
 extern s8 D_008A34C0[0x80];     /* the search's places: 1 visited/closed, -1 open */
 f32 search_neighbor_room_costs(DrawObjFull *obj, s32 id, SglPlace *pl, s32 at, s32 to, s32 depth, s32 *next, f32 total);
-extern u16 D_0048AFB0[][6];
+extern u16 gRoomState[][6];
 
 #pragma push
 #pragma optimization_level 4
 /* The links out of room id's variant that obj can take and a way reaches (dispatch_single_room_route_policy, from place
    to the link's place, or back with reverse): lists them nearest first with each way's next two places and
-   their positions (not with noPaths); how many. */
+   their positions (not with noPaths); how many.
+   Both games. */
 s32 collect_sorted_room_links(DrawObjFull *obj, s32 id, s32 variant, s32 place, u16 *idx, s8 *na, s8 *nb, F3 *pa,
                   F3 *pb, u8 *used, s32 reverse, s32 noPaths) {
     f32 cost[16];
@@ -49,8 +50,8 @@ s32 collect_sorted_room_links(DrawObjFull *obj, s32 id, s32 variant, s32 place, 
     SglLink *l;
 
     n = 0;
-    l = D_0084E2A0.links;
-    for (i = 0; i < D_0084E2A0.size; i++, l++) {
+    l = gPartnerBufs.links;
+    for (i = 0; i < gPartnerBufs.size; i++, l++) {
         if (used[i] == 0 && l->room == id && l->variant == variant && admit_single_cross_room_link_condition(obj, l) != 0) {
             if (reverse == 0) {
                 r = dispatch_single_room_route_policy(obj, id, place, l->place, &a, &b, (f32 *)&p, (f32 *)&q, &d, &link, 1);
@@ -102,7 +103,8 @@ s32 collect_sorted_room_links(DrawObjFull *obj, s32 id, s32 variant, s32 place, 
     return n;
 }
 
-/* collect_sorted_room_links with the listed indices kept as bytes. */
+/* collect_sorted_room_links with the listed indices kept as bytes.
+   Both games. */
 s32 collect_sorted_room_link_bytes(DrawObjFull *obj, s32 id, s32 variant, s32 place, u8 *idx, s8 *na, s8 *nb, F3 *pa,
                   F3 *pb, u8 *used, s32 reverse, s32 noPaths) {
     f32 cost[16];
@@ -120,8 +122,8 @@ s32 collect_sorted_room_link_bytes(DrawObjFull *obj, s32 id, s32 variant, s32 pl
     SglLink *l;
 
     n = 0;
-    l = D_0084E2A0.links;
-    for (i = 0; i < D_0084E2A0.size; i++, l++) {
+    l = gPartnerBufs.links;
+    for (i = 0; i < gPartnerBufs.size; i++, l++) {
         if (used[i] == 0 && l->room == id && l->variant == variant && admit_single_cross_room_link_condition(obj, l) != 0) {
             if (reverse == 0) {
                 r = dispatch_single_room_route_policy(obj, id, place, l->place, &a, &b, (f32 *)&p, (f32 *)&q, &d, &link, 1);
@@ -176,26 +178,29 @@ s32 collect_sorted_room_link_bytes(DrawObjFull *obj, s32 id, s32 variant, s32 pl
 #pragma pop
 
 /* The partner's next two places (and points) toward unk100D in room `room` (another room:
-   select_single_cross_room_route). */
+   select_single_cross_room_route).
+   Both games. */
 s8 select_actor_room_route(DrawObjFull *obj, s32 unused, s32 room) {
     s8 r;
     f32 dist;
 
-    if (obj->unk1E2 == room) {
-        r = dispatch_single_room_route_policy(obj, obj->unk1E2, obj->unk100C, obj->unk100D, &obj->unk100E,
-                          &obj->unk100F, obj->unk101C, obj->unk1028, &dist, &obj->unk10AA, 0);
+    if (obj->room == room) {
+        r = dispatch_single_room_route_policy(obj, obj->room, obj->waitPlace, obj->goalPlace, &obj->nextPlace,
+                          &obj->prevNextPlace, obj->nextPos, obj->prevNextPos, &dist, &obj->unk10AA, 0);
     } else {
-        r = select_single_cross_room_route(obj, obj->unk1E2, obj->unk1058, obj->unk100C, obj->unk100D, &obj->unk100E,
-                          &obj->unk100F, obj->unk101C, obj->unk1028, &obj->unk10AA);
+        r = select_single_cross_room_route(obj, obj->room, obj->goalRoom, obj->waitPlace, obj->goalPlace,
+                &obj->nextPlace,
+                          &obj->prevNextPlace, obj->nextPos, obj->prevNextPos, &obj->unk10AA);
     }
-    obj->unk1065 = obj->unk100C;
+    obj->searchPlace = obj->waitPlace;
     return r;
 }
 
 /* The partner's way from place `from` of room id to place `to` of another room: through a link of id's
    that leads into room and is a link's pair there, else through a pair the link table joins
    (find_link_route_via_adjacency). Gives the first two places and their positions and the link taken (-1: none);
-   returns the first place. */
+   returns the first place.
+   Both games. */
 s8 select_single_cross_room_route(DrawObjFull *obj, s32 id, s32 room, s32 from, s32 to, s8 *na, s8 *nb, f32 *pa,
                  f32 *pb, s16 *link) {
     s32 i;
@@ -215,23 +220,23 @@ s8 select_single_cross_room_route(DrawObjFull *obj, s32 id, s32 room, s32 from, 
     SglLink *l;
 
     r = -1;
-    if (obj->unkBA0 & 8) {
+    if (obj->status & 8) {
         return r;
     }
-    if (obj->unkBA0 & PARTNER_NO_LINKS) {
+    if (obj->status & PARTNER_NO_LINKS) {
         return r;
     }
     used = get_single_actor_cross_room_visit_mask(obj->kind);
-    n = collect_sorted_room_links(obj, id, D_0048AEB0[id], from, out, first, second, posA, posB, used, 0, 0);
+    n = collect_sorted_room_links(obj, id, gRoomVariant[id], from, out, first, second, posA, posB, used, 0, 0);
     if (n == 0) {
         return r;
     }
-    m = collect_sorted_room_links(obj, room, D_0048AEB0[room], to, in, NULL, NULL, NULL, NULL, used, 1, 1);
+    m = collect_sorted_room_links(obj, room, gRoomVariant[room], to, in, NULL, NULL, NULL, NULL, used, 1, 1);
     if (m == 0) {
         return r;
     }
     for (i = 0; i < n; i++) {
-        l = &D_0084E2A0.links[out[i]];
+        l = &gPartnerBufs.links[out[i]];
         if (l->toRoom == room) {
             for (j = 0; j < m; j++) {
                 if (l->pair == in[j]) {
@@ -244,8 +249,8 @@ s8 select_single_cross_room_route(DrawObjFull *obj, s32 id, s32 room, s32 from, 
     for (i = 0; i < n; i++) {
         for (j = 0; j < m; j++) {
             if (get_single_cross_room_adjacency_byte(out[i], in[j]) == 1) {
-                l = &D_0084E2A0.links[out[i]];
-                memcpy(closed, used, D_0084E2A0.size);
+                l = &gPartnerBufs.links[out[i]];
+                memcpy(closed, used, gPartnerBufs.size);
                 for (k = 0; k < n; k++) {
                     closed[out[k]] = 1;
                 }
@@ -261,7 +266,7 @@ found:
     *link = -1;
     if (r != -1) {
         k = out[r];
-        l = &D_0084E2A0.links[k];
+        l = &gPartnerBufs.links[k];
         *link = k;
         *na = first[r];
         *nb = second[r];
@@ -281,7 +286,8 @@ found:
 #pragma optimization_level 4
 /* The way from link from's room on to link to: a link out of it that obj can take whose other end is
    to, or else, through links the table joins to `to` (get_single_cross_room_adjacency_byte), from theirs; which of the room's
-   links (-1: none). The links tried go into closed. */
+   links (-1: none). The links tried go into closed.
+   Both games. */
 s32 find_link_route_via_adjacency(DrawObjFull *obj, s32 from, s32 to, u8 *closed) {
     LinkId ids[16];
     SglLink *l;
@@ -290,15 +296,16 @@ s32 find_link_route_via_adjacency(DrawObjFull *obj, s32 from, s32 to, u8 *closed
     s32 n;
 
     r = -1;
-    l = &D_0084E2A0.links[from];
-    n = collect_sorted_room_links(obj, l->room, D_0048AEB0[l->room], l->place, (u16 *)ids, NULL, NULL, NULL, NULL, closed, 0,
+    l = &gPartnerBufs.links[from];
+    n = collect_sorted_room_links(obj, l->room, gRoomVariant[l->room], l->place, (u16 *)ids, NULL, NULL, NULL, NULL,
+            closed, 0,
                       1);
     if (n == 0) {
         return r;
     }
     for (i = 0; i < n; i++) {
         if (ids[i] != from) {
-            l = &D_0084E2A0.links[ids[i]];
+            l = &gPartnerBufs.links[ids[i]];
             if (l->pair == to) {
                 r = i;
                 goto done;
@@ -310,7 +317,7 @@ s32 find_link_route_via_adjacency(DrawObjFull *obj, s32 from, s32 to, u8 *closed
     }
     for (i = 0; i < n; i++) {
         if (ids[i] != from && get_single_cross_room_adjacency_byte(ids[i], to) == 1) {
-            r = find_link_route_via_adjacency(obj, D_0084E2A0.links[ids[i]].pair, to, closed);
+            r = find_link_route_via_adjacency(obj, gPartnerBufs.links[ids[i]].pair, to, closed);
         }
     }
 done:
@@ -321,7 +328,8 @@ done:
 
 /* The way from place `from` to place `to` of room id (mode 0, 1 or 2 picks the search): the
    next places and their points; *link gets the room link at `to` the partner may take (-1:
-   none). -1 when there is none. */
+   none). -1 when there is none.
+   Both games. */
 s8 dispatch_single_room_route_policy(DrawObjFull *obj, s32 id, s32 from, s32 to, s8 *na, s8 *nb, f32 *pa, f32 *pb,
                  f32 *e, s16 *link, s32 mode) {
     s32 r;
@@ -338,7 +346,8 @@ s8 dispatch_single_room_route_policy(DrawObjFull *obj, s32 id, s32 from, s32 to,
         *(F3 *)pb = *(F3 *)v;
         r = from;
     } else {
-        if (find_single_cross_room_link_by_triplet(id, D_0048AEB0[id], to) != 0 && admit_single_room_node_edge(obj, to, -1, id) == 0) {
+        if (find_single_cross_room_link_by_triplet(id, gRoomVariant[id], to) != 0 && admit_single_room_node_edge(obj,
+                to, -1, id) == 0) {
             return -1;
         }
         if (mode == 0) {
@@ -351,9 +360,9 @@ s8 dispatch_single_room_route_policy(DrawObjFull *obj, s32 id, s32 from, s32 to,
     }
     *link = -1;
     if (r != -1) {
-        l = D_0084E2A0.links;
+        l = gPartnerBufs.links;
         rv = &D_0048AC10.roomVariant[id];
-        for (i = 0; i < D_0084E2A0.size; i++, l++) {
+        for (i = 0; i < gPartnerBufs.size; i++, l++) {
             if (l->room == id && l->variant == *rv && l->place == to) {
                 if (admit_single_cross_room_link_condition(obj, l) == 1) {
                     *link = i;
@@ -365,12 +374,13 @@ s8 dispatch_single_room_route_policy(DrawObjFull *obj, s32 id, s32 from, s32 to,
     return r;
 }
 
-/* The room link at place `place` of room/variant, or NULL. */
+/* The room link at place `place` of room/variant, or NULL.
+   Both games. */
 SglLink *find_single_cross_room_link_by_triplet(s32 room, s32 variant, s32 place) {
-    SglLink *l = D_0084E2A0.links;
+    SglLink *l = gPartnerBufs.links;
     s32 i;
 
-    for (i = 0; i < D_0084E2A0.size; i++, l++) {
+    for (i = 0; i < gPartnerBufs.size; i++, l++) {
         if (l->room == room && l->variant == variant && l->place == place) {
             return l;
         }
@@ -378,12 +388,13 @@ SglLink *find_single_cross_room_link_by_triplet(s32 room, s32 variant, s32 place
     return NULL;
 }
 
-/* The room link at place `place` of room/variant that obj can take (admit_single_cross_room_link_condition), or NULL. */
+/* The room link at place `place` of room/variant that obj can take (admit_single_cross_room_link_condition), or NULL.
+   Both games. */
 SglLink *find_admitted_single_cross_room_link(DrawObjFull *obj, s32 room, s32 variant, s32 place) {
     s32 i;
-    SglLink *l = D_0084E2A0.links;
+    SglLink *l = gPartnerBufs.links;
 
-    for (i = 0; i < D_0084E2A0.size; i++, l++) {
+    for (i = 0; i < gPartnerBufs.size; i++, l++) {
         if (l->room == room && l->variant == variant && l->place == place) {
             if (admit_single_cross_room_link_condition(obj, l) == 1) {
                 return l;
@@ -393,10 +404,12 @@ SglLink *find_admitted_single_cross_room_link(DrawObjFull *obj, s32 room, s32 va
     return NULL;
 }
 
+/* Both games. */
 s32 admit_single_cross_room_link_condition(DrawObjFull *obj, SglLink *l) {
     return admit_single_room_condition_record(obj, l->unk3, l->room);
 }
 
+/* Both games. */
 s32 follow_first_ranked_room_route_recursive(DrawObjFull *obj, s32 id, SglPlace *pl, s32 at, s32 to, s32 depth, s32 *next,
                   f32 *dist) {
     s32 k = 0;
@@ -409,7 +422,7 @@ s32 follow_first_ranked_room_route_recursive(DrawObjFull *obj, s32 id, SglPlace 
     got = -1;
     found = got;
     for (; k < 1; k++) {
-        c = D_0084E2B0[id].routes[at * 4 + k + to * D_0084E2B0[id].nplaces * 4];
+        c = gPartnerRooms[id].routes[at * 4 + k + to * gPartnerRooms[id].nplaces * 4];
         if (c == 0xFF) {
             continue;
         }
@@ -442,7 +455,8 @@ s32 follow_first_ranked_room_route_recursive(DrawObjFull *obj, s32 id, SglPlace 
     return found;
 }
 
-/* Search 3 for the shortest way from `from` to `to`: each place `from` leads to, then search_neighbor_room_costs on. */
+/* Search 3 for the shortest way from `from` to `to`: each place `from` leads to, then search_neighbor_room_costs on.
+   Both games. */
 s8 select_lowest_bounded_cost_room_route(DrawObjFull *obj, s32 id, s32 from, s32 to, s8 *na, s8 *nb, f32 *pa, f32 *pb,
                  f32 *dist) {
     f32 best;
@@ -456,7 +470,7 @@ s8 select_lowest_bounded_cost_room_route(DrawObjFull *obj, s32 id, s32 from, s32
 
     best = 10000;
     r = nb2;
-    pl = D_0084E2B0[id].places;
+    pl = gPartnerRooms[id].places;
     if (from == to) {
         r = from;
     } else {
@@ -502,7 +516,8 @@ s8 select_lowest_bounded_cost_room_route(DrawObjFull *obj, s32 id, s32 from, s32
 }
 
 /* The search's walk from place at toward to (four links a place): the length of the shortest way found
-   (10000: none), its first step in *next at depth 1. */
+   (10000: none), its first step in *next at depth 1.
+   Both games. */
 f32 search_neighbor_room_costs(DrawObjFull *obj, s32 id, SglPlace *pl, s32 at, s32 to, s32 depth, s32 *next, f32 total) {
     f32 r;
     f32 best = 10000;
@@ -547,6 +562,7 @@ f32 search_neighbor_room_costs(DrawObjFull *obj, s32 id, SglPlace *pl, s32 at, s
     return best;
 }
 
+/* Both games. */
 s8 select_room_route_from_four_rankeds(DrawObjFull *obj, s32 id, s32 from, s32 to, s8 *na, s8 *nb, f32 *pa, f32 *pb,
                  f32 *dist) {
     s32 nb2 = -1;
@@ -559,12 +575,12 @@ s8 select_room_route_from_four_rankeds(DrawObjFull *obj, s32 id, s32 from, s32 t
     s32 next;
 
     r = nb2;
-    pl = D_0084E2B0[id].places;
+    pl = gPartnerRooms[id].places;
     if (from == to) {
         r = from;
     } else {
         for (k = 0; k < 4; k++) {
-            c = D_0084E2B0[id].routes[from * 4 + k + to * D_0084E2B0[id].nplaces * 4];
+            c = gPartnerRooms[id].routes[from * 4 + k + to * gPartnerRooms[id].nplaces * 4];
             if (c == 0xFF) {
                 continue;
             }
@@ -572,7 +588,7 @@ s8 select_room_route_from_four_rankeds(DrawObjFull *obj, s32 id, s32 from, s32 t
             if (hop < 0) {
                 continue;
             }
-            if ((1 << obj->kind) & D_0084E2B0[id].seen[hop]) {
+            if ((1 << obj->kind) & gPartnerRooms[id].seen[hop]) {
                 continue;
             }
             if (admit_single_room_node_edge(obj, from, hop, id) == 0) {
@@ -584,7 +600,7 @@ s8 select_room_route_from_four_rankeds(DrawObjFull *obj, s32 id, s32 from, s32 t
                 break;
             }
             for (i = 0; i < 128; i++) {
-                if ((1 << obj->kind) & D_0084E2B0[id].seen[i]) {
+                if ((1 << obj->kind) & gPartnerRooms[id].seen[i]) {
                     D_008A34C0[i] = 1;
                 } else {
                     D_008A34C0[i] = -1;
@@ -617,7 +633,8 @@ s8 select_room_route_from_four_rankeds(DrawObjFull *obj, s32 id, s32 from, s32 t
 }
 
 /* The depth-first part of search 1: from place `at` on to `to`; *next gets the second step
-   (at depth 1), *dist adds up. 1 when found, -1 not. */
+   (at depth 1), *dist adds up. 1 when found, -1 not.
+   Both games. */
 s32 follow_ranked_room_route(DrawObjFull *obj, s32 id, SglPlace *pl, s32 at, s32 to, s32 depth, s32 *next,
                   f32 *dist) {
     s32 k = 0;
@@ -630,7 +647,7 @@ s32 follow_ranked_room_route(DrawObjFull *obj, s32 id, SglPlace *pl, s32 at, s32
     got = -1;
     found = got;
     for (; k < 1; k++) {
-        c = D_0084E2B0[id].routes[at * 4 + k + to * D_0084E2B0[id].nplaces * 4];
+        c = gPartnerRooms[id].routes[at * 4 + k + to * gPartnerRooms[id].nplaces * 4];
         if (c == 0xFF) {
             continue;
         }
@@ -663,7 +680,8 @@ s32 follow_ranked_room_route(DrawObjFull *obj, s32 id, SglPlace *pl, s32 at, s32
     return found;
 }
 
-/* Search 1 for the way from `from` to `to`: the first route step, then follow_ranked_room_route on. */
+/* Search 1 for the way from `from` to `to`: the first route step, then follow_ranked_room_route on.
+   Both games. */
 s8 select_room_route_from_first_ranked(DrawObjFull *obj, s32 id, s32 from, s32 to, s8 *na, s8 *nb, f32 *pa, f32 *pb,
                  f32 *dist) {
     s32 nb2 = -1;
@@ -676,12 +694,12 @@ s8 select_room_route_from_first_ranked(DrawObjFull *obj, s32 id, s32 from, s32 t
     s32 next;
 
     r = nb2;
-    pl = D_0084E2B0[id].places;
+    pl = gPartnerRooms[id].places;
     if (from == to) {
         r = from;
     } else {
         for (k = 0; k < 1; k++) {
-            c = D_0084E2B0[id].routes[from * 4 + k + to * D_0084E2B0[id].nplaces * 4];
+            c = gPartnerRooms[id].routes[from * 4 + k + to * gPartnerRooms[id].nplaces * 4];
             if (c == 0xFF) {
                 continue;
             }
@@ -689,7 +707,7 @@ s8 select_room_route_from_first_ranked(DrawObjFull *obj, s32 id, s32 from, s32 t
             if (hop < 0) {
                 continue;
             }
-            if ((1 << obj->kind) & D_0084E2B0[id].seen[hop]) {
+            if ((1 << obj->kind) & gPartnerRooms[id].seen[hop]) {
                 continue;
             }
             if (admit_single_room_node_edge(obj, from, hop, id) == 0) {
@@ -701,7 +719,7 @@ s8 select_room_route_from_first_ranked(DrawObjFull *obj, s32 id, s32 from, s32 t
                 break;
             }
             for (i = 0; i < 128; i++) {
-                if ((1 << obj->kind) & D_0084E2B0[id].seen[i]) {
+                if ((1 << obj->kind) & gPartnerRooms[id].seen[i]) {
                     D_008A34C0[i] = 1;
                 } else {
                     D_008A34C0[i] = -1;
@@ -734,18 +752,20 @@ s8 select_room_route_from_first_ranked(DrawObjFull *obj, s32 id, s32 from, s32 t
 }
 
 /* Bit b of w. (Through an inline the test stays a branch, as in the original, instead of
-   folding into a set-if.) */
+   folding into a set-if.)
+   Both games. */
 static inline s32 BitOf(u16 w, s32 b) {
     return w & (1 << b);
 }
 
-/* Switch n of room id if it concerns the partner (kind 1: by who), else -1. */
+/* Switch n of room id if it concerns the partner (kind 1: by who), else -1.
+   Both games. */
 s32 resolve_actor_applicable_room_condition(DrawObjFull *obj, s32 n, s32 id) {
     SglSwitch *sw;
     SglRoom *rm;
     s32 r = -1;
 
-    rm = &D_0084E2B0[id];
+    rm = &gPartnerRooms[id];
     sw = &rm->sw[n];
 
     if (sw->on != 0) {
@@ -774,7 +794,7 @@ s32 resolve_actor_applicable_room_condition(DrawObjFull *obj, s32 n, s32 id) {
                 r = n;
                 break;
             case 2:
-                if (sw->whoArg == obj->unkB98) {
+                if (sw->whoArg == obj->character) {
                     r = n;
                 }
                 break;
@@ -789,7 +809,7 @@ s32 resolve_actor_applicable_room_condition(DrawObjFull *obj, s32 n, s32 id) {
                 }
                 break;
             case 5:
-                if (obj->isNpc != 0 && sw->whoArg == obj->unkB98) {
+                if (obj->isNpc != 0 && sw->whoArg == obj->character) {
                     r = n;
                 }
                 break;
@@ -808,9 +828,10 @@ s32 resolve_actor_applicable_room_condition(DrawObjFull *obj, s32 n, s32 id) {
     return r;
 }
 
-/* Whether switch n of room id lets the partner through. */
+/* Whether switch n of room id lets the partner through.
+   Both games. */
 s32 admit_single_room_condition_record(DrawObjFull *obj, s32 n, s32 id) {
-    SglSwitch *sw = D_0084E2B0[id].sw + n;
+    SglSwitch *sw = gPartnerRooms[id].sw + n;
 
     switch (sw->kind) {
     case 0:
@@ -818,7 +839,7 @@ s32 admit_single_room_condition_record(DrawObjFull *obj, s32 n, s32 id) {
         if (resolve_actor_applicable_room_condition(obj, n, id) == -1) {
             return 0;
         }
-        if (BitOf(D_0048AFB0[id][0], sw->id)) {
+        if (BitOf(gRoomState[id][0], sw->id)) {
             return 0;
         }
         break;
@@ -899,7 +920,8 @@ s32 admit_single_room_condition_record(DrawObjFull *obj, s32 n, s32 id) {
 }
 
 /* Whether the partner may go from place `from` to `to` (-1: just whether it may leave `from`)
-   in room id: the way's kind, its conditions, and the place's switch. */
+   in room id: the way's kind, its conditions, and the place's switch.
+   Both games. */
 s32 admit_single_room_node_edge(DrawObjFull *obj, s32 from, s32 to, s32 id) {
     s32 slot = -1;
     s32 sw = 0;
@@ -911,7 +933,7 @@ s32 admit_single_room_node_edge(DrawObjFull *obj, s32 from, s32 to, s32 id) {
     if (from == to) {
         return 1;
     }
-    pl = &D_0084E2B0[id].places[from];
+    pl = &gPartnerRooms[id].places[from];
     if (to == -1) {
         sw = 1;
     } else {
@@ -937,19 +959,19 @@ s32 admit_single_room_node_edge(DrawObjFull *obj, s32 from, s32 to, s32 id) {
         case 11:
         case 12:
         case 13:
-            if (obj->unkBA0 & 8) {
+            if (obj->status & 8) {
                 return 0;
             }
-            if (obj->unkBA0 & PARTNER_NO_LINKS) {
+            if (obj->status & PARTNER_NO_LINKS) {
                 return 0;
             }
             sw = 1;
             break;
         case 10:
-            if (obj->unkBA0 & 8) {
+            if (obj->status & 8) {
                 return 0;
             }
-            if (obj->unkBA0 & PARTNER_NO_LINKS) {
+            if (obj->status & PARTNER_NO_LINKS) {
                 return 0;
             }
             sw = 1;
@@ -966,12 +988,12 @@ s32 admit_single_room_node_edge(DrawObjFull *obj, s32 from, s32 to, s32 id) {
                 break;
             case 1:
             case 3:
-                if (D_0084E2B0[id].ids[i] == 0) {
+                if (gPartnerRooms[id].ids[i] == 0) {
                     return 0;
                 }
                 break;
             case 2:
-                if (D_0084E2B0[id].ids[i] != 0) {
+                if (gPartnerRooms[id].ids[i] != 0) {
                     return 0;
                 }
                 break;
@@ -987,12 +1009,14 @@ check:
     return 1;
 }
 
-/* Player n's buffer. */
+/* Player n's buffer.
+   Both games. */
 u8 *get_single_actor_cross_room_visit_mask(s32 n) {
-    return D_0084E2A0.buf + n * D_0084E2A0.size;
+    return gPartnerBufs.buf + n * gPartnerBufs.size;
 }
 
-/* Clears player n's buffer and its bit in every room's places. */
+/* Clears player n's buffer and its bit in every room's places.
+   Both games. */
 void clear_link_visits_and_occupancy(s32 n) {
     s32 i;
     u8 *p;
@@ -1001,18 +1025,19 @@ void clear_link_visits_and_occupancy(s32 n) {
     s32 room;
 
     p = get_single_actor_cross_room_visit_mask(n);
-    for (i = 0; (u32)i < D_0084E2A0.size; i++) {
+    for (i = 0; (u32)i < gPartnerBufs.size; i++) {
         *p++ = 0;
     }
     mask = ~(1 << n);
     for (i = 0; i < 128; i++) {
         for (k = 127; k >= 0; k--) {
-            D_0084E2B0[i].seen[k] &= mask;
+            gPartnerRooms[i].seen[k] &= mask;
         }
     }
 }
 
-/* A player's byte for link i (the link buffers). */
+/* A player's byte for link i (the link buffers).
+   Both games. */
 u8 get_single_cross_room_adjacency_byte(s32 i, s32 player) {
-    return D_0084E2A0.unk8[i + player * D_0084E2A0.size];
+    return gPartnerBufs.unk8[i + player * gPartnerBufs.size];
 }

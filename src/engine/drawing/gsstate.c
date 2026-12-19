@@ -2,45 +2,35 @@
 /* Drawing-state packets: each setter builds a small GS packet (A+D register writes) in the frame's packet
    buffer and queues it. ctx: 0 context 1, 1 context 2, 2 both. */
 #include "system.h"
+#include "capcom/render_state.h"
 
 s32 DmaQueue_AddChain(s32 mode, u32 entry, u32 *tag, DmaQueue *q);
 u32 flPS2GetSystemTmpBuff(u32 size, s32 align);
 
 #define PHYS(p) ((u32)(p) & 0x0FFFFFFF)
 
-s32 flPS2SendRenderState_SCISSOR(s32 x, s32 y, s32 w, s32 h, s32 ctx); /* gfxstate.c */
-
-s32 flPS2SendRenderState_ZBUF(s32 flags, s32 ctx); /* gfxstate.c */
-
-s32 flPS2SendRenderState_TEST(s32 flags, s32 ctx); /* gfxstate.c */
-
-/* ALPHA: blend mode from flags (bits 0-3 the operation, 4-7 the factor, 10-11 the source of alpha).
-   Unknown combinations leave the state alone. */
-s32 flPS2SendRenderState_ALPHA(s32 flags, s32 ctx); /* gfxstate.c */
-
-s32 flPS2SendRenderState_FOGCOL(u32 color); /* gfxstate.c */
-
 /* The texture-state packet in .data: a header and six A+D writes (TEXA, TEX1, TEX0, CLAMP,
-   MIPTBP1, MIPTBP2) that flPS2SendTextureRegister fills in for one texture and sends. */
-extern u32 D_002126E0[];
+   MIPTBP1, MIPTBP2) that Gs_SendTexRegisters fills in for one texture and sends. */
+extern u32 gTextureRegisterPacket[];
 
-extern u64 D_00212700[];
-extern u64 D_00212710[];
-extern u64 D_00212720[];
-extern u64 D_00212730[];
-extern u64 D_00212740[];
-extern u64 D_00212750[];
-extern s32 D_0023BA58; /* mipmap K (cmd 6) */
-extern u32 D_0023BA5C; /* mipmap L (cmd 7) */
+extern u64 gTexaWrite[];
+extern u64 gTex1Write[];
+extern u64 gTex0Write[];
+extern u64 gClampWrite[];
+extern u64 gMiptbp1Write[];
+extern u64 gMiptbp2Write[];
+extern s32 gMipmapK; /* mipmap K (cmd 6) */
+extern u32 gMipmapL; /* mipmap L (cmd 7) */
 extern s32 flSystemRenderOperation;
 s32 flPS2psAddQueue(u32 *pkt);
 /* match: int here (fltex.c returns s16): the original stores the result without sign-extending it */
 s32 Tex_LevelVram(FlTexture *t, u32 mip);
-s32 flPS2SetTextureRegister(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64 *mip1, u64 *mip2, u32 flags);
-void Gs_ResetState(void); /* gfxstate.c */
+s32 Gs_BuildTexRegisters(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64 *mip1, u64 *mip2, u32 flags);
 
-/* TEX1: bilinear filtering unless flags bit 16. */
-s32 flPS2SendRenderState_TEX1(s32 flags, s32 ctx) {
+/* Queues a write of the TEX1 register for context ctx (0 context 1, else 2): bilinear filtering, or point sampling when
+   the flags hold RF_TEX_NEAREST. Despite its name it sets the filter, not a texture.
+   Both games. */
+s32 Gs_QueueTexFilter(s32 flags, s32 ctx) {
     u64 *p = (u64 *)flPS2GetSystemTmpBuff(0x30, 0x10);
 
     p[0] = (u32)(0xF000 << 16) | 2;
@@ -48,7 +38,7 @@ s32 flPS2SendRenderState_TEX1(s32 flags, s32 ctx) {
     ((u32 *)p)[3] = 0x50000002;
     p[2] = 1 | 0x8000 | ((u64)1 << 60);
     p[3] = 0xE;
-    if ((flags & 0x10000) == 0x10000) {
+    if ((flags & RF_TEX_NEAREST) == RF_TEX_NEAREST) {
         p[4] = 0;
     } else {
         p[4] = 0x60;
@@ -62,20 +52,27 @@ s32 flPS2SendRenderState_TEX1(s32 flags, s32 ctx) {
     return 1;
 }
 
-/* Use texture handle h for drawing (0 if it isn't in GS memory). */
+/* Gs_SendTexRegisters: Capcom's PS2 hardware code, send texture register.
+   Makes texture handle h the one drawn with: fills the texture packet with its registers (built under the current
+   render flags) and queues it. Returns 0 when the texture is not in GS memory.
+   Both games. */
 // src: MH1 0x00179570
-s32 flPS2SendTextureRegister(u32 h) {
-    if (flPS2SetTextureRegister(h, D_00212700, D_00212710, D_00212720, D_00212730, D_00212740, D_00212750,
+s32 Gs_SendTexRegisters(u32 h) {
+    if (Gs_BuildTexRegisters(h, gTexaWrite, gTex1Write, gTex0Write, gClampWrite, gMiptbp1Write, gMiptbp2Write,
                       flSystemRenderOperation) == 0) {
         return 0;
     }
-    flPS2psAddQueue(D_002126E0);
+    flPS2psAddQueue(gTextureRegisterPacket);
     return 1;
 }
 
-/* The GS registers for texture handle h: flags bit 16 point sampling, bits 17-18 clamp to the
-   texture's size, bits 22-23 mipmapping (1 nearest level, 2/3 blend levels). */
-s32 flPS2SetTextureRegister(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64 *mip1, u64 *mip2, u32 flags) {
+/* Gs_BuildTexRegisters: Capcom's PS2 hardware code, set texture register.
+   Builds the six register writes (TEXA, TEX1, TEX0, CLAMP, MIPTBP1, MIPTBP2) for texture handle h into the given
+   packet words; returns 0 when the texture is not in GS memory. flags: RF_TEX_NEAREST point sampling, RF_TEX_CLAMP
+   clamp to the texture's size, RF_MIPMAP_NEAREST or RF_MIPMAP_LINEAR mipmapping (the nearest level, or a blend of
+   two).
+   Both games. */
+s32 Gs_BuildTexRegisters(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64 *mip1, u64 *mip2, u32 flags) {
     FlTexture *t = &flTexture[(h & 0xFFFF) - 1];
     FlTexture *c;
     s32 tbp[6];
@@ -115,18 +112,18 @@ s32 flPS2SetTextureRegister(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, 
     } else if ((flags & 0xC00000) == 0x400000) {
         if ((flags & 0x10000) == 0x10000) {
             *tex1 =
-                ((u64)(t->mips - 1) << 2 | 0x80) | (u64)D_0023BA5C << 19 | (u64)(u32)((D_0023BA58 << 4) & 0xFFF) << 32;
+                ((u64)(t->mips - 1) << 2 | 0x80) | (u64)gMipmapL << 19 | (u64)(u32)((gMipmapK << 4) & 0xFFF) << 32;
         } else {
             *tex1 =
-                ((u64)(t->mips - 1) << 2 | 0x120) | (u64)D_0023BA5C << 19 | (u64)(u32)((D_0023BA58 << 4) & 0xFFF) << 32;
+                ((u64)(t->mips - 1) << 2 | 0x120) | (u64)gMipmapL << 19 | (u64)(u32)((gMipmapK << 4) & 0xFFF) << 32;
         }
     } else {
         if ((flags & 0x10000) == 0x10000) {
             *tex1 =
-                ((u64)(t->mips - 1) << 2 | 0xC0) | (u64)D_0023BA5C << 19 | (u64)(u32)((D_0023BA58 << 4) & 0xFFF) << 32;
+                ((u64)(t->mips - 1) << 2 | 0xC0) | (u64)gMipmapL << 19 | (u64)(u32)((gMipmapK << 4) & 0xFFF) << 32;
         } else {
             *tex1 =
-                ((u64)(t->mips - 1) << 2 | 0x160) | (u64)D_0023BA5C << 19 | (u64)(u32)((D_0023BA58 << 4) & 0xFFF) << 32;
+                ((u64)(t->mips - 1) << 2 | 0x160) | (u64)gMipmapL << 19 | (u64)(u32)((gMipmapK << 4) & 0xFFF) << 32;
         }
     }
 

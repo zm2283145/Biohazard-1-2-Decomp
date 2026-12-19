@@ -15,7 +15,8 @@ void FlushCache(s32 mode);
 void *memset(void *p, s32 c, u32 n);
 void __initialize_cpp_rts(void *start, void *end, s32 unused0, s32 unused1);
 
-/* Clears the bss after the `size` bytes of an overlay image and runs its static initialisers. */
+/* Clears the bss after the `size` bytes of an overlay image and runs its static initialisers.
+   Both games. */
 void MWo3_Init(void *image, s32 size) {
     u8 *p;
     MWo3Header *h;

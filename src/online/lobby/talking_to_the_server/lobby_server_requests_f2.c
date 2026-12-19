@@ -54,14 +54,15 @@ s32 func_703A40();
 extern s32 D_006850D0[];
 extern s32 D_0066BE14[];
 
-/* Copies the files already received into one buffer. */
+/* Copies the files already received into one buffer.
+   File 2 only. */
 void Download_TakeFiles(NetResult res) {
     u8 count;
     F2DlRow *rows;
     u8 *p;
     s32 i;
 
-    if (D_0062E230[0] != 6) {
+    if (gNetFront[0] != 6) {
         if (res.val == 0) {
             cnLBS_Get_FileDownloadInfo(&count, &rows);
             for (i = 0; i < count; i++) {
@@ -72,31 +73,35 @@ void Download_TakeFiles(NetResult res) {
             p = (u8 *)D_003065F4[0];
             for (i = 0; i < count; i++) {
                 memcpy(p, *(void **)&f2_D_005FF660[i].f2, *(s32 *)&f2_D_005FF660[i].f0);
-                ((NetF2Work *)D_0062E230)->file[i] = p;
+                ((NetF2Work *)gNetFront)->file[i] = p;
                 p = (u8 *)(((s32)p + *(s32 *)&f2_D_005FF660[i].f0 + 0x3F) & -0x40);
             }
-            D_0062E240[0] = 0;
-            D_0062E23F[0]++;
+            gNetFrontStep3[0] = 0;
+            gNetFrontStep2[0]++;
         } else if (res.val == -1) {
-            D_0062E240[0] = 0;
-            D_0062E23F[0]++;
+            gNetFrontStep3[0] = 0;
+            gNetFrontStep2[0]++;
         }
     }
 }
 
-/* Copies a halfword of the lobby work to D_006294A2. */
+/* Copies a halfword of the lobby work to D_006294A2.
+   File 2 only. */
 void copy_lobby_halfword(void) {
     func_0055EC90(D_006294A2);
 }
 
-/* Reads the connection pair from the reply, sends it back and asks for the next step. */
+/* Reads the connection pair from the reply, sends it back and asks for the next step.
+   File 2 only. */
 void Cnet_SendConnPair(void) {
     GetRecvData16(D_0064C69E, recv_work);
     __cnet_SendSet_ConnectionPair();
     func_00557670();
 }
 
-/* Takes the server's echo, as Monster Hunter's network library does, then answers it. */
+/* Cnet_TakeEcho: lobby client, take echo.
+   Takes the server's echo, as Monster Hunter's network library does, then answers it.
+   File 2 only. */
 void Cnet_TakeEcho(void) {
     s32 t = (D_0064C6DC[0] * 0x10) & 0xFFFF;
 
@@ -111,20 +116,27 @@ void Cnet_TakeEcho(void) {
     func_00557770();
 }
 
-/* Does nothing: an empty function the game keeps. */
-void func_00556290(void) {
+/* _cnet_RecvFromLbs_AnswerBillEstimate: message from the lobby server, answer bill estimate.
+   Does nothing: an empty function the game keeps.
+   File 2 only. */
+void _cnet_RecvFromLbs_AnswerBillEstimate(void) {
 }
 
-/* Sends the telephone number (cnet). */
+/* Cnet_SendPhone: lobby client, send phone.
+   Sends the telephone number (cnet).
+   File 2 only. */
 void Cnet_SendPhone(void) {
     __cnet_SendSet_TelephoneNumber();
 }
 
-/* Does nothing: an empty function the game keeps. */
+/* Does nothing: an empty function the game keeps.
+   File 2 only. */
 void func_005565B0(void) {
 }
 
-/* Answers the server's request 0x6138 with the match record. */
+/* Lbs_SendMatchRecord: lobby server send match record.
+   Answers the server's request 0x6138 with the match record.
+   File 2 only. */
 void Lbs_SendMatchRecord(void) {
     if (D_0064C4E8[0] != 0) {
         func_00556C90();
@@ -132,7 +144,8 @@ void Lbs_SendMatchRecord(void) {
 }
 
 /* Reads a personal record from the reply, with the option lists read for every row (the shared copy is
-   _cnet_RecvFromLbs_AnswerPersonalRecordData, in cnlbsg.c). */
+   _cnet_RecvFromLbs_AnswerPersonalRecordData, in cnlbsg.c).
+   File 2 only. */
 void Record_ReadPersonal(void) {
     u8 a;
     u8 b;
@@ -165,7 +178,8 @@ void Record_ReadPersonal(void) {
 }
 
 /* Reads a personal record's text and six bytes from the reply (the shared copy is
-   _cnet_RecvFromLbs_AnswerPersonalRecordVide, in cnlbsg.c). */
+   _cnet_RecvFromLbs_AnswerPersonalRecordVide, in cnlbsg.c).
+   File 2 only. */
 void Record_ReadPersonalText(void) {
     u8 a;
     u8 b;
@@ -183,7 +197,8 @@ void Record_ReadPersonalText(void) {
     }
 }
 
-/* Sends the lobby server the command that follows the connection pair. */
+/* Sends the lobby server the command that follows the connection pair.
+   File 2 only. */
 void func_00557670(void) {
     SetSendCommand(send_work, 0x23);
     SetSendData8(send_work, D_00638E42[0]);
@@ -191,7 +206,8 @@ void func_00557670(void) {
     Write_Socket(send_work);
 }
 
-/* Reads a server notice, or reports the server's message. */
+/* Reads a server notice, or reports the server's message.
+   File 2 only. */
 void Notice_Read(void) {
     CNET_RES res;
 
@@ -208,28 +224,33 @@ void Notice_Read(void) {
     }
 }
 
-/* Gives the first value of the last server notice. */
+/* Gives the first value of the last server notice.
+   File 2 only. */
 void func_00557750(s32 *out) {
     *out = D_00671A20[0];
 }
 
-/* Gives the second value of the last server notice. */
+/* Gives the second value of the last server notice.
+   File 2 only. */
 void func_00557760(s32 *out) {
     *out = D_00671A24[0];
 }
 
-/* Receives the server's message and signals event 2. */
+/* Receives the server's message and signals event 2.
+   File 2 only. */
 void Lbs_RecvServerMsg(void) {
     __cnet_Recv_ServerMessage();
     _cnetEvent_JumpCallBack(2, 0);
 }
 
-/* Records the result of a send request. */
+/* Records the result of a send request.
+   File 2 only. */
 void func_005587F0(void *request, s8 result) {
     FIELD(request, s8, 0xC) = result;
 }
 
-/* Reads how many pieces a reply has, when it has no error, and returns to its caller. */
+/* Reads how many pieces a reply has, when it has no error, and returns to its caller.
+   File 2 only. */
 void func_00559300(void) {
     if (D_0064C69C[0] == 0) {
         __cnet_Recv_NumOfPiece(D_0063C54C);
@@ -237,13 +258,17 @@ void func_00559300(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* Copies plaza n's name into dst. */
+/* Cnet_GetPlazaName: lobby client, get plaza name.
+   Copies plaza n's name into dst.
+   File 2 only. */
 s32 Cnet_GetPlazaName(s32 room, char *dst) {
     strcpy(dst, (u8 *)&CnetSys_w + (((room & 0xFFFF) - 1) * CNET_ROOM_SIZE) + 0x48BE);
     return 0;
 }
 
-/* Copies the first n player counts of a plaza into out. */
+/* Cnet_GetPlazaPlayerCounts: lobby client, get plaza player counts.
+   Copies the first n player counts of a plaza into out.
+   File 2 only. */
 s32 Cnet_GetPlazaPlayerCounts(u16 room, u16 n, u16 *out) {
     s32 i;
 
@@ -253,37 +278,48 @@ s32 Cnet_GetPlazaPlayerCounts(u16 room, u16 n, u16 *out) {
     return 0;
 }
 
-/* Copies plaza n's explanation into dst. */
+/* Cnet_GetPlazaExplanation: lobby client, get plaza explanation.
+   Copies plaza n's explanation into dst.
+   File 2 only. */
 s32 Cnet_GetPlazaExplanation(s32 room, char *dst) {
     strcpy(dst, (u8 *)&CnetSys_w + (((room & 0xFFFF) - 1) * CNET_ROOM_SIZE) + 0x4902);
     return 0;
 }
 
-/* Gives the number of lobbies received. */
+/* Lbs_GetLobbyCount: lobby server get lobby count.
+   Gives the number of lobbies received.
+   File 2 only. */
 s32 Lbs_GetLobbyCount(u16 *out) {
     *out = D_0064FF3E[0];
     return 0;
 }
 
-/* Copies lobby n's name into dst. */
+/* Cnet_GetLobbyName: lobby client, get lobby name.
+   Copies lobby n's name into dst.
+   File 2 only. */
 s32 Cnet_GetLobbyName(s32 room, char *dst) {
     strcpy(dst, (u8 *)&CnetSys_w + (((room & 0xFFFF) - 1) * CNET_ROOM_SIZE) + 0x56A6);
     return 0;
 }
 
-/* Gives lobby n's status byte. */
+/* Cnet_GetLobbyStatus: lobby client, get lobby status.
+   Gives lobby n's status byte.
+   File 2 only. */
 s32 Cnet_GetLobbyStatus(s32 room, u8 *out) {
     *out = *(D_006500CE + ((room & 0xFFFF) * CNET_ROOM_SIZE));
     return 0;
 }
 
-/* Copies lobby n's explanation into dst. */
+/* Cnet_GetLobbyExplanation: lobby client, get lobby explanation.
+   Copies lobby n's explanation into dst.
+   File 2 only. */
 s32 Cnet_GetLobbyExplanation(s32 room, char *dst) {
     strcpy(dst, (u8 *)&CnetSys_w + (((room & 0xFFFF) - 1) * CNET_ROOM_SIZE) + 0x56EA);
     return 0;
 }
 
-/* Reply handler: reads how many lobbies there are. */
+/* Reply handler: reads how many lobbies there are.
+   File 2 only. */
 void Cnet_RecvLobbyCount(void) {
     if (D_0064C69C[0] == 0) {
         __cnet_Recv_NumOfPiece(D_0064FF40);
@@ -291,7 +327,8 @@ void Cnet_RecvLobbyCount(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* Reads one setting from the reply, when it has no error, and returns to its caller. */
+/* Reads one setting from the reply, when it has no error, and returns to its caller.
+   File 2 only. */
 void func_0055B2B0(void) {
     u8 value;
 
@@ -302,7 +339,8 @@ void func_0055B2B0(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* Reads a second setting from the reply, when it has no error, and returns to its caller. */
+/* Reads a second setting from the reply, when it has no error, and returns to its caller.
+   File 2 only. */
 void func_0055B3E0(void) {
     u8 value;
 
@@ -313,7 +351,8 @@ void func_0055B3E0(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* Reads a third setting from the reply, when it has no error, and returns to its caller. */
+/* Reads a third setting from the reply, when it has no error, and returns to its caller.
+   File 2 only. */
 void func_0055BDF0(void) {
     if (D_0064C69C[0] == 0) {
         __cnet_Recv_Byte(D_00654906);
@@ -321,15 +360,18 @@ void func_0055BDF0(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* Does nothing: an empty function the game keeps. */
+/* Does nothing: an empty function the game keeps.
+   File 2 only. */
 void func_0055C220(void) {
 }
 
-/* Does nothing: an empty function the game keeps. */
+/* Does nothing: an empty function the game keeps.
+   File 2 only. */
 void func_0055C230(void) {
 }
 
-/* Reads an id and then n values from the reply. */
+/* Reads an id and then n values from the reply.
+   File 2 only. */
 void f2_func_0055E350(u16 n, u16 *id, u16 *vals) {
     int r = GetRecvData16(id, recv_work);
     s32 i;
@@ -340,7 +382,8 @@ void f2_func_0055E350(u16 n, u16 *id, u16 *vals) {
     }
 }
 
-/* Writes where the user searched for was found: the three lobby levels and the kind. */
+/* Writes where the user searched for was found: the three lobby levels and the kind.
+   File 2 only. */
 void UserSearch_GetPlace(u16 *cls, u16 *area, u16 *floor, u8 *kind) {
     *cls = D_0067E498[0];
     *area = D_0067E49A[0];
@@ -348,7 +391,8 @@ void UserSearch_GetPlace(u16 *cls, u16 *area, u16 *floor, u8 *kind) {
     *kind = D_0067E49F[0];
 }
 
-/* Sends the user search request to the lobby server. */
+/* Sends the user search request to the lobby server.
+   File 2 only. */
 int UserSearch_Send(int arg0, int arg1) {
     int slot = __cnetSub_Set_BgProcess(1, 0, arg1);
 
@@ -359,7 +403,8 @@ int UserSearch_Send(int arg0, int arg1) {
     return -1;
 }
 
-/* Gives the found user's plaza, lobby, room and kind. */
+/* Gives the found user's plaza, lobby, room and kind.
+   File 2 only. */
 void UserSearch_CopyPlace(u16 *cls, u16 *area, u16 *floor, u8 *kind) {
     *cls = D_0067E498[0];
     *area = D_0067E49A[0];
@@ -367,62 +412,74 @@ void UserSearch_CopyPlace(u16 *cls, u16 *area, u16 *floor, u8 *kind) {
     *kind = D_0067E49F[0];
 }
 
-/* Reads where a searched user was found from the reply: the three lobby levels and the kind. */
+/* Reads where a searched user was found from the reply: the three lobby levels and the kind.
+   File 2 only. */
 void UserSearch_ReadPlace(void) {
     GetRecvData8(D_0067E49F,
                  GetRecvData16(D_0067E49C, GetRecvData16(D_0067E49A, GetRecvData16(D_0067E498, recv_work))));
 }
 
-/* Receives the patch data when the server has a patch. */
+/* Receives the patch data when the server has a patch.
+   File 2 only. */
 void Patch_Recv(void) {
     if (D_0064C4E8[0] != 0) {
         __cnet_Recv_PatchData();
     }
 }
 
-/* Does nothing: an empty function the game keeps. */
+/* Does nothing: an empty function the game keeps.
+   File 2 only. */
 void func_005607A0(void) {
 }
 
-/* Does nothing: an empty function the game keeps. */
+/* Does nothing: an empty function the game keeps.
+   File 2 only. */
 void func_00560960(void) {
 }
 
-/* Does nothing: an empty function the game keeps. */
+/* Does nothing: an empty function the game keeps.
+   File 2 only. */
 void func_00560970(void) {
 }
 
-/* Runs a network library hook. */
+/* Runs a network library hook.
+   File 2 only. */
 void func_00560980(void) {
     func_703A40();
 }
 
-/* Does nothing: an empty function the game keeps. */
+/* Does nothing: an empty function the game keeps.
+   File 2 only. */
 void func_00560990(void) {
 }
 
-/* Sends a chat message (cnet). */
+/* Sends a chat message (cnet).
+   File 2 only. */
 void Chat_Send(void) {
     __cnet_SendSet_ChatMessage();
 }
 
-/* Reads a two-part reply and signals that a server notice has come. */
+/* Reads a two-part reply and signals that a server notice has come.
+   File 2 only. */
 void func_00560B80(void) {
     GetRecvDataOption3(D_0066BE14, 0x300, GetRecvDataOption3(D_006850D0, 8, recv_work));
     _cnetEvent_JumpCallBack(0xC, 0);
 }
 
-/* Reads a two-part reply and signals that a server notice has come, for the second kind of notice. */
+/* Reads a two-part reply and signals that a server notice has come, for the second kind of notice.
+   File 2 only. */
 void func_00560DE0(void) {
     GetRecvDataOption3(D_0066BE14, 0x300, GetRecvDataOption3(D_006850D0, 8, recv_work));
     _cnetEvent_JumpCallBack(0xC, 0);
 }
 
-/* Does nothing: an empty function the game keeps. */
+/* Does nothing: an empty function the game keeps.
+   File 2 only. */
 void func_00561B20(void) {
 }
 
-/* Receives the server's message and returns to the caller waiting for it. */
+/* Receives the server's message and returns to the caller waiting for it.
+   File 2 only. */
 void Lbs_RecvServerMsgCb(void) {
     __cnet_Recv_ServerMessage();
     _cnet_Return_CallBack(0x2B);

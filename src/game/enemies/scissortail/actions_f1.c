@@ -4,18 +4,19 @@
 #include "scissortail.h"
 
 /* Walks along the scissortail's route in motion 8, steering toward the next route node or switching to step 3 on a wall
-   when routes are absent, until its timer expires or it spots a target. */
+   when routes are absent, until its timer expires or it spots a target.
+   File 1 only. */
 void Scissortail_WalkRoute(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 8);
         activate_actor_animation_track_banks((DrawObjFull *)t);
-        if (D_0023BED8 > 0) {
+        if (gNavNodeCount > 0) {
             if (t->prevAct[0] != 1 || t->prevAct[1] != 2) {
-                refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(t, 0, t->routeGroup);
+                Enemy_UpdateRouteGoal(t, 0, t->routeGroup);
             } else {
-                refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(t, 1, t->routeGroup);
+                Enemy_UpdateRouteGoal(t, 1, t->routeGroup);
             }
         }
         break;
@@ -25,16 +26,16 @@ void Scissortail_WalkRoute(Thing *t) {
         } else if (Thing_PickTarget(t, 0xFA)) {
             select_actor_target_response_then_adjust_approach_turn_and_restore_phase(t);
         } else {
-            if (D_0023BED8 > 0) {
-                refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(t, 1, t->routeGroup);
+            if (gNavNodeCount > 0) {
+                Enemy_UpdateRouteGoal(t, 1, t->routeGroup);
                 t->rot[1] += S16_ClampAbs(func_00346C50(t->pos, t->goalPos) - t->rot[1], 0xB6);
             } else if (t->wallFlags != 0) {
-                func_006290E0(t, 1, 3);
+                Scissortail_SetAction(t, 1, 3);
                 return;
             }
             func_0062A8A0(t);
         }
-        tick_actor_animation_tracks_candidate((DrawObjFull *)t, D_006F4DC0[t->speedRow][0]);
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, gEnemySpeeds[t->speedRow][0]);
         break;
     case 0xA:
     case 0xB:
@@ -44,7 +45,8 @@ void Scissortail_WalkRoute(Thing *t) {
 }
 
 /* Plays motion 6, then turns away from its target in motion 0x10 or 0x11 until its timer ends or it faces within 0x1000
-   of the opposite direction, before entering action 1, step 10 or 11. */
+   of the opposite direction, before entering action 1, step 10 or 11.
+   File 1 only. */
 void Scissortail_TurnAway(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -60,15 +62,15 @@ void Scissortail_TurnAway(Thing *t) {
                 select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x10);
             }
             activate_actor_animation_track_banks((DrawObjFull *)t);
-            t->spin[1] = D_0023BF7C * 0xB6;
+            t->spin[1] = gFrameStep * 0xB6;
         }
         break;
     case 2:
         if (--t->timer1 < 0 || t->targetAngle > 0x7000 || t->targetAngle < -0x7000) {
             if ((random_number(1) & 0xF) < 6) {
-                func_006290E0(t, 1, 0xA);
+                Scissortail_SetAction(t, 1, 0xA);
             } else {
-                func_006290E0(t, 1, 0xB);
+                Scissortail_SetAction(t, 1, 0xB);
             }
         } else {
             /* match: casting to u16 before S16_ClampAbs keeps the 16-bit mask after adding 0x8000. */
@@ -83,7 +85,8 @@ void Scissortail_TurnAway(Thing *t) {
 }
 
 /* Walks in motion 8 toward the probe point in D_006DE6C0 selected by its step and probeIndex, then picks its target
-   response once within 100 units. */
+   response once within 100 units.
+   File 1 only. */
 void Scissortail_GoToProbePoint(Thing *t) {
     ScissortailWork *scis = (ScissortailWork *)t;
     u8 idx;
@@ -109,16 +112,17 @@ void Scissortail_GoToProbePoint(Thing *t) {
                 heading_to_target_aligned((HeadingView *)t, &D_006DE6C0[idx].x) - t->rot[1], t->turnSpeed);
         dx = D_006DE6C0[idx].x - t->pos[0];
         dz = D_006DE6C0[idx].z - t->pos[2];
-        if (func_00341860(dx * dx + dz * dz) < 100.0f) {
+        if (Math_SafeSqrt(dx * dx + dz * dz) < 100.0f) {
             select_actor_target_response_then_adjust_approach_turn_and_restore_phase(t);
         }
-        tick_actor_animation_tracks_candidate((DrawObjFull *)t, D_006F4DC0[t->speedRow][0]);
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, gEnemySpeeds[t->speedRow][0]);
         break;
     }
 }
 
 /* Waits hidden until this machine owns the room and selects a target, then drops to the floor in motion 0x2C, plays
-   landing motion 0x15, and chooses its next action. */
+   landing motion 0x15, and chooses its next action.
+   File 1 only. */
 void Scissortail_DropInOnTarget(Thing *t) {
     ScissortailWork *scis = (ScissortailWork *)t;
 
@@ -129,7 +133,7 @@ void Scissortail_DropInOnTarget(Thing *t) {
         t->visible = 0;
         if (admit_room_owned_actor_record_flag_then_select_related_target_by_score(t) != 0) {
             t->act[2]++;
-            func_006050D0(t);
+            Enemy_ForgetTargets(t);
             t->tellOthers = 7;
         }
         break;
@@ -144,7 +148,7 @@ void Scissortail_DropInOnTarget(Thing *t) {
         }
         derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity(t, t->unkC40, 0.0f);
         t->unkC2B = 0;
-        D_0071A030[t->set].unk2A = 0;
+        gEnemySets[t->set].hiddenStep = 0;
         conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
         break;
     case 2:
@@ -172,7 +176,8 @@ void Scissortail_DropInOnTarget(Thing *t) {
 
 #pragma opt_propagation off /* match: loads 21.875f into $f1 before the u32-to-f32 conversion. */
 /* Enters at full health in motion 0x14 while advancing forward, snaps to floorY for landing motion 0x15, clears its
-   set's respawn byte, and picks a target response. */
+   set's respawn byte, and picks a target response.
+   File 1 only. */
 void Scissortail_LeapInAndLand(Thing *t) {
     ScissortailWork *scis = (ScissortailWork *)t;
 
@@ -186,13 +191,13 @@ void Scissortail_LeapInAndLand(Thing *t) {
             Vec3 step = {0.0f, 0.0f, 0.0f};
             f32 k = 21.875f;
 
-            step.z = k * (u32)D_0023BF7C;
-            flvecRotY(&step.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+            step.z = k * (u32)gFrameStep;
+            flvecRotY(&step.x, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
             *(Vec3 *)t->forward = step;
         }
         t->unkC40 = 1.0f;
         t->hp = t->maxHp;
-        func_006050D0(t);
+        Enemy_ForgetTargets(t);
         break;
     case 1:
         t->pos[0] += t->forward[0];
@@ -210,7 +215,7 @@ void Scissortail_LeapInAndLand(Thing *t) {
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
             select_actor_target_response_then_adjust_approach_turn_and_restore_phase(t);
             t->unkC2B = 0;
-            D_0071A030[t->set].unk2A = 0;
+            gEnemySets[t->set].hiddenStep = 0;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
         }
         break;
@@ -219,7 +224,8 @@ void Scissortail_LeapInAndLand(Thing *t) {
 #pragma opt_propagation reset
 
 /* In action 5, step 0, probes forward for a climbable wall (flag 0x100001), aligns the scissortail's pose and
-   quaternion to that surface, caches the hit point and normal, and returns 1. */
+   quaternion to that surface, caches the hit point and normal, and returns 1.
+   File 1 only. */
 s32 Scissortail_ClingToWall(Thing *t) {
     ScissortailWork *scis = (ScissortailWork *)t;
     s32 kind;
@@ -236,8 +242,8 @@ s32 Scissortail_ClingToWall(Thing *t) {
         return 0;
     }
     reach = 101.0f * t->scale[2];
-    func_003405D0(&dir.x, &base.x, t->scale[2]);
-    flvecRotY(&dir.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+    Vec3_Scale(&dir.x, &base.x, t->scale[2]);
+    flvecRotY(&dir.x, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
     func_003404F0(&end.x, &dir.x, t->pos);
     if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
             t->pos, &end.x, &hit.x, &normal.x, -1, 0, &kind) != 0) {
@@ -249,7 +255,7 @@ s32 Scissortail_ClingToWall(Thing *t) {
             t->pos[2] = hit.z + normal.z * reach;
             t->unkBA3 = 2;
             build_up_alignment_quaternion_for_one_or_two_modes_candidate(scis->alignment, &normal.x, 2);
-            func_00629B30(t);
+            Scissortail_BuildMatrixAndMove(t);
             *(Vec3 *)scis->surfacePoint = hit;
             *(Vec3 *)scis->surfaceNormal = normal;
             ok = 1;
@@ -258,27 +264,29 @@ s32 Scissortail_ClingToWall(Thing *t) {
     return ok;
 }
 
-/* match: inline bit helper preserves word load and bit mask evaluation order. */
+/* match: inline bit helper preserves word load and bit mask evaluation order.
+   File 1 only. */
 static inline u32 Scissortail_BitSet(u32 word, s32 bit) {
     return word & (1 << bit);
 }
 
-/* Probes forward type-C triggers in scenario 1, room 0x12 and latches probeActive from D_0048AD90. */
+/* Probes forward type-C triggers in scenario 1, room 0x12 and latches probeActive from gEventFlags.
+   File 1 only. */
 // src: BEHAVIOUR (scenario 1 room 0x12 gate check)
 void Scissortail_CheckRoom12Gate(Thing *t) {
     ScissortailWork *sw = (ScissortailWork *)t;
     s32 *payload;
     u32 i;
 
-    if (D_003065AA[0] == 1 && D_003065AC[0] == 0x12) {
+    if (gOptionsScenario[0] == 1 && gOptionsRoom[0] == 0x12) {
         Vec3 probe = D_006DE7D0;
 
         payload = NULL;
         if (t->pos[1] <= 50.0f) {
-            flvecRotY(&probe.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+            flvecRotY(&probe.x, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
             func_003404F0(&probe.x, &probe.x, t->pos);
             for (i = 0; i < 2; i++) {
-                payload = (s32 *)return_first_matching_type_c_proxy_payload_only_when_admission_callback_returns_one(
+                payload = (s32 *)Zone_FindContainingPoint(
                     i, &probe.x);
                 if (payload != NULL) {
                     break;
@@ -297,7 +305,7 @@ void Scissortail_CheckRoom12Gate(Thing *t) {
                 return;
             }
             sw->probeIndex = i;
-            if (sw->probeActive != 0 || Scissortail_BitSet(D_0048AD90[*payload >> 5], *payload & 0x1F)) {
+            if (sw->probeActive != 0 || Scissortail_BitSet(gEventFlags[*payload >> 5], *payload & 0x1F)) {
                 sw->probeActive = 1;
             } else {
                 sw->probeActive = 0;
@@ -306,7 +314,8 @@ void Scissortail_CheckRoom12Gate(Thing *t) {
     }
 }
 
-/* Pitches rot[0] to match the floor slope ahead while walking on the ground. */
+/* Pitches rot[0] to match the floor slope ahead while walking on the ground.
+   File 1 only. */
 // src: BEHAVIOUR (ground slope pitch)
 void Scissortail_PitchToSlope(Thing *t) {
     Vec3 base;
@@ -330,7 +339,7 @@ void Scissortail_PitchToSlope(Thing *t) {
         t->rot[0] = 0;
         return;
     }
-    flvecRotY(&ofs.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+    flvecRotY(&ofs.x, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
     func_003404F0(&ahead.x, &ofs.x, t->pos);
     ahead.y = Coll_GetFloorHeight(&ahead.x, &kind, 0xFF);
     if (kind == 0xFF) {
@@ -356,17 +365,18 @@ void Scissortail_PitchToSlope(Thing *t) {
     horiz = flvecCalcDistance(&base.x, &flat.x);
     hyp = flvecCalcDistance(&base.x, &pt.x);
     if (hyp == 0.0f) {
-        hyp = D_00239CE4;
+        hyp = kTinyX;
     }
     angle = flArcCos(horiz / hyp);
     if (base.y <= pt.y) {
-        t->rot[0] = -(s16)(u16)(s16)(s32)(0.5f + 65536.0f * angle / D_00239E18);
+        t->rot[0] = -(s16)(u16)(s16)(s32)(0.5f + 65536.0f * angle / kTwoPi);
     } else {
-        t->rot[0] = (s16)(0.5f + 65536.0f * angle / D_00239E18);
+        t->rot[0] = (s16)(0.5f + 65536.0f * angle / kTwoPi);
     }
 }
 
-/* Chooses floor or wall attack/approach step from target range and bearing. */
+/* Chooses floor or wall attack/approach step from target range and bearing.
+   File 1 only. */
 // src: BEHAVIOUR (target distance and bearing choice)
 void Scissortail_ChooseTargetAction(Thing *t) {
     ScissortailWork *sw = (ScissortailWork *)t;
@@ -387,7 +397,7 @@ void Scissortail_ChooseTargetAction(Thing *t) {
         }
         return;
     }
-    t->chaseRange = 180.0f + flvecCalcDistance(t->pos, ((FlBone **)t->model->unk820)[25]->world[3]);
+    t->chaseRange = 180.0f + flvecCalcDistance(t->pos, ((FlBone **)t->model->blockTable)[25]->world[3]);
     switch (t->posture) {
     case 0:
         if (t->targetDist <= t->chaseRange) {
@@ -432,7 +442,8 @@ void Scissortail_ChooseTargetAction(Thing *t) {
 }
 
 /* Probes four cardinal segments around the scissortail, writes the nearest wall normal and hit point when requested,
-   and returns the signed heading delta toward that hit point. */
+   and returns the signed heading delta toward that hit point.
+   File 1 only. */
 s16 Scissortail_ProbeNearestWall(Thing *t, Vec3 *outNormal, Vec3 *outHit) {
     Vec3 normal;
     Vec3 bestNormal;

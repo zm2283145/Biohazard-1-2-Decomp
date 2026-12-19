@@ -14,7 +14,8 @@ int sceSifBindRpc(SifRpcClient *client, int id, int mode);
 
 /* Binds client to the IOP's RPC server id, retrying until the server is there.
    match: the original stores 0x10000 in a volatile on the stack, reads it back and stores 0: what is left of a wait
-   between tries. */
+   between tries.
+   Both games. */
 // src: MH1 0x00233940
 void bind_rpc_blocking(SifRpcClient *client, int id) {
     volatile int i;
@@ -28,7 +29,9 @@ void bind_rpc_blocking(SifRpcClient *client, int id) {
     }
 }
 
-/* Starts the network library. */
+/* rpc_initialize: remote call (RPC) initialize.
+   Starts the network library.
+   Both games. */
 // src: MH1 0x002339E0
 int rpc_initialize(void) {
     CpInetInitialize();

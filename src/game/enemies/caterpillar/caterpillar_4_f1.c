@@ -6,15 +6,16 @@
 
 extern void *D_0023A840[];
 extern Vec4f **D_006F4CA8[];
-void func_005A32B0(Thing *t);
+void Caterpillar_ChooseMoveStep(Thing *t);
 
-/* Picks what to do next (func_005A32B0) and resets the pointers at 0x1A8 and 0x1D8 and the four floats from D_006F4CA8.
-   */
-void func_005A3200(Thing *t) {
+/* Picks what to do next (Caterpillar_ChooseMoveStep) and resets two of its pointers and its four floats
+   to their starting values.
+   File 1 only. */
+void Caterpillar_ChooseNext(Thing *t) {
     t->unkCE6 = 0;
-    func_005A32B0(t);
-    t->unk1A8 = NULL;
-    t->unk1D8 = D_0023A840[0];
+    Caterpillar_ChooseMoveStep(t);
+    t->shadowDef = NULL;
+    t->hitShape = D_0023A840[0];
     t->unkC70 = **D_006F4CA8[0];
     t->unk1AC = t->unkC70;
     t->unk1BC = t->unk1AC;

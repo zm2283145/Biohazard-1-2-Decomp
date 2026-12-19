@@ -11,23 +11,23 @@
 
 #define gBrowserState ((BrowserState *)D_0023C090)
 
-/* The sizes of the loaded page textures, by slot: D_0023C08C->texWidth and texHeight. */
-/* match: written offset first, the only form that adds in the original's order */
-#define IMAGE_W(n) (*(u16 *)((u8 *)((n) * 2) + (s32)D_0023C08C + 0x68E28))
-#define IMAGE_H(n) (*(u16 *)((u8 *)((n) * 2) + (s32)D_0023C08C + 0x68E50))
+/* The sizes of the loaded page textures, by slot. */
+#define IMAGE_W(n) (D_0023C08C->texWidth[n])
+#define IMAGE_H(n) (D_0023C08C->texHeight[n])
 
-/* Looks through the page's objects for its background image and takes its size once it has loaded. */
+/* Looks through the page's objects for its background image and takes its size once it has loaded.
+   Both games. */
 void DlgBackImg_Update(BrowserObj *back) {
     u16 i;
     u8 used;
     NetBrowserWork *work;
 
-    switch (D_0023C08C->unk68E7E) {
+    switch (D_0023C08C->dlgBackImgState) {
     case BDLG_BACK_FIND:
         back->state = 0;
         work = D_0023C08C;
         for (i = 0; i < PAGE_OBJ_COUNT; i++) {
-            BrowserObj *item = (BrowserObj *)work->unk5FFC0[i];
+            BrowserObj *item = (BrowserObj *)work->pageObj[i];
 
             if (item == NULL || (used = item->active) == 0) {
                 break;
@@ -39,13 +39,13 @@ void DlgBackImg_Update(BrowserObj *back) {
                     return;
                 case PAGE_IMG_LOADED:
                     back->tex = item->tex;
-                    back->field = ((BrowserObj *)D_0023C08C->unk5FFC0[i])->field;
+                    back->field = ((BrowserObj *)D_0023C08C->pageObj[i])->field;
                     back->w = IMAGE_W(back->tex);
                     back->h = IMAGE_H(back->tex);
-                    D_0023C08C->unk68E7E = BDLG_BACK_SHOWN;
+                    D_0023C08C->dlgBackImgState = BDLG_BACK_SHOWN;
                     return;
                 case PAGE_IMG_FAILED:
-                    D_0023C08C->unk68E7E = BDLG_BACK_NONE;
+                    D_0023C08C->dlgBackImgState = BDLG_BACK_NONE;
                     return;
                 }
             }
@@ -64,16 +64,17 @@ void DlgBackImg_Update(BrowserObj *back) {
 }
 
 /* match: two unused zeros sit between the floats, as this caller passes them */
-void draw_browser_dynamic_graphic_rectangle(u8 image, s32, f32 x, s32, f32 y, f32 width, f32 height);
+void draw_page_image(u8 image, s32, f32 x, s32, f32 y, f32 width, f32 height);
 
 /* Draws the page's background: the plain picture first, unless the page's style has none, then the image tiled over
-   the screen. A background that stays put (its field set) does not move with the page's scroll. */
+   the screen. A background that stays put (its field set) does not move with the page's scroll.
+   Both games. */
 void DlgBackImg_Draw(BrowserObj *back) {
     f32 x;
     f32 y;
     u16 count;
 
-    if (!((gBrowserState->style & 0x200) >> 9) && D_0023C08C->unk68E7E != BDLG_BACK_CLOSE) {
+    if (!((gBrowserState->style & 0x200) >> 9) && D_0023C08C->dlgBackImgState != BDLG_BACK_CLOSE) {
         Prim_DrawSprite(-1, PageTex_Get(1), 0, 0, 640, 448, 0, 0, 256, 224);
     }
     switch (back->state) {
@@ -83,7 +84,7 @@ void DlgBackImg_Draw(BrowserObj *back) {
         break;
     case 99:
         PageObj_Free(back);
-        D_0023C08C->unk60DC4++;
+        D_0023C08C->freedObjs++;
         return;
     }
     if (D_0023C08C->texHandle[back->tex] == 0) {
@@ -105,7 +106,7 @@ void DlgBackImg_Draw(BrowserObj *back) {
             if (++count > 512) {
                 return;
             }
-            draw_browser_dynamic_graphic_rectangle(back->tex, 0, x, 0, y, back->w, back->h);
+            draw_page_image(back->tex, 0, x, 0, y, back->w, back->h);
         }
     }
 }

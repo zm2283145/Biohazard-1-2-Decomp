@@ -36,44 +36,44 @@ route_outgoing_gameplay_message = 0x00820860; // type:func guess
 coalesce_outgoing_peer_message = 0x00820A80; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 flush_peer_message_accumulators = 0x00820CC0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-apply_aligned_bundled_gameplay_updates = 0x00820E90; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-emit_changed_room_owner_rows = 0x00820F40; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-apply_received_room_owner_row_deltas = 0x008210B0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-remove_actor_from_owner_row = 0x008215D0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-dispatch_authority_checked_peer_action = 0x00821670; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-send_local_actor_transform_to_peer_candidate = 0x00821850; // type:func guess
+// src: BEHAVIOUR body: walks the messages a packet bundles, each padded to a word, and hands each on
+unpack_bundled_messages = 0x00820E90; // type:func guess
+// src: BEHAVIOUR body: sends message 4 with the entries of D_00825410 that differ from the snapshot D_00825610
+send_room_table_changes = 0x00820F40; // type:func guess
+// src: BEHAVIOUR body: sets the four player bytes of each room a message names
+apply_room_table_update = 0x008210B0; // type:func guess
+// src: BEHAVIOUR body: takes the player out of the list of its room in D_00825810 and closes the gap
+remove_player_from_room = 0x008215D0; // type:func guess
+// src: BEHAVIOUR body: kinds 1-6 reserve, release, claim and count shared room objects for the player and answer; call site in item_request_f2.c (review-53)
+handle_shared_object_request = 0x00821670; // type:func guess
+// src: BEHAVIOUR body: sends message 2: this console's player's position, its short at 0x92 and an argument
+send_my_position = 0x00821850; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 apply_addressed_peer_actor_transform = 0x008218F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 count_nonempty_peer_roster_slots = 0x008219A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-publish_peer_roster_prefix_and_count = 0x008219F0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-reset_network_overlay_state = 0x00821A80; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-drain_nine_channel_receive_descriptors = 0x00822600; // type:func guess
+// src: BEHAVIOUR body: copies the first n roster entries into the boot info and clears the rest; call site func_8219F0 in room_change_2.c (review-53)
+save_players_to_boot_info = 0x008219F0; // type:func guess
+// src: BEHAVIOUR body: clears the AQ state, the player tables and the pending message lists
+reset_aq_session_state = 0x00821A80; // type:func guess
+// src: BEHAVIOUR body: takes one received block for each of the nine other senders and hands it on
+process_received_messages = 0x00822600; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 enqueue_outgoing_net_message = 0x00822800; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-publish_connected_peer_prefix_flags = 0x00822940; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-configure_network_backend_mode_1_11 = 0x00822A20; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_first_active_peer_state_byte = 0x008242F0; // type:func guess
+// src: BEHAVIOUR body: sets flag bytes 0x38+i for the players the library says joined and clears the rest of the four; call site func_822940 in room_change_2.c (review-53)
+refresh_joined_player_flags = 0x00822940; // type:func guess
+// src: BEHAVIOUR body: CngNetPS2ModuleBootInitialize(1, 11); call sites in title_wait_f2.c and boottask_f2.c (review-53)
+configure_network_backend = 0x00822A20; // type:func guess
+// src: BEHAVIOUR body: byte 2 (the slot state) of the used shop slot whose id byte is id
+get_shop_slot_state_by_id = 0x008242F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 set_network_auxiliary_flag_byte = 0x00824360; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 get_network_auxiliary_flag_byte = 0x00824370; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-clear_session_auxiliary_record_12_bytes = 0x00824380; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-count_nonempty_network_identity_entries = 0x008243B0; // type:func guess
+// src: BEHAVIOUR body: clears the 12-byte record i at 0x4154 of the system save
+clear_saved_session_record = 0x00824380; // type:func guess
+// src: BEHAVIOUR body: counts the rows of the table of 50 whose used byte is 0, so free rows; the old name said the opposite
+count_free_name_rows = 0x008243B0; // type:func guess
 // called here, defined in game
 increment_room_grid_object_capacity = 0x0067D060; // type:func guess
 // called here, defined in game
@@ -87,17 +87,34 @@ clear_room_grid_object_secondary = 0x0067E290; // type:func guess
 // called here, defined in netwk
 Map_FindLabel = 0x00599C80; // type:func guess
 poll_session_up = 0x00822330; // type:func guess
-copy_item_table = 0x008223D0; // type:func guess
+// src: BEHAVIOUR body: copies the 128 x 4 byte room player table D_00825810 into D_00825610 and D_00825410
+copy_room_table_to_snapshots = 0x008223D0; // type:func guess
 set_session_time_clamped = 0x00822D60; // type:func guess
 clamp_time_value = 0x00822D40; // type:func guess
 format_aq_record_text = 0x00822F90; // type:func guess
 is_lb_shop_entry_ready = 0x00823F60; // type:func guess
-set_lb_shop_entry_kind = 0x00824290; // type:func guess
+// src: BEHAVIOUR body: writes byte 2 (the slot's state, set to 1 when it is filled) of the used shop slot whose id byte is id
+set_shop_slot_state_by_id = 0x00824290; // type:func guess
 lookup_session_name = 0x008243F0; // type:func guess
-set_lb_shop_entry_flag = 0x00824490; // type:func guess
+// src: BEHAVIOUR body: sets byte 3 of the slot whose id byte is id to 1
+set_shop_slot_flag = 0x00824490; // type:func guess
 receive_session_packets = 0x00822430; // type:func guess
 get_result_text_line = 0x00822E40; // type:func guess
 start_online_session = 0x00822300; // type:func guess
-run_net_command = 0x00822420; // type:func guess
+// src: BEHAVIOUR body: only calls CngNetAQcommandExec, which returns the next command due from a sender's list
+get_next_received_command = 0x00822420; // type:func guess
 copy_record_label_one_line = 0x00823EE0; // type:func guess
-find_shop_slot_data = 0x008241F0; // type:func guess
+// src: BEHAVIOUR body: copies the 8-byte name and 0x10 bytes of the used slot with that id out
+copy_shop_slot_data_by_id = 0x008241F0; // type:func guess
+// src: BEHAVIOUR body: totals, percentages and best times of the tally into the summary; File 2 twin func_007D4B30; call site in end_of_netwk_short.c (review-53)
+build_play_statistics = 0x00822A30; // type:func
+// src: BEHAVIOUR aq_msg.c declares it as AQSTATE; reset_network_overlay_state clears it ('the AQ session's state, player tables and message lists')
+gAqState = 0x00825CF0;
+// src: BEHAVIOUR body: counts the lines of the 16-byte result records the way get_result_text_line does: 1 for kind 1, D_00824640[id] for kind 2
+count_result_record_lines = 0x00822DD0; // type:func
+// src: BEHAVIOUR body: returns D_0023C288 and D_0023C284, the two times set_session_time_clamped and clamp_time_value store
+get_stored_times = 0x00822DA0; // type:func
+// src: BEHAVIOUR body: copies a shop slot's code, coded, name and 0x10 bytes out, returns its flag; call site in end_of_netwk_short.c (review-53)
+read_shop_slot = 0x00824140; // type:func
+// src: BEHAVIOUR body: CngNetAQSessionExit_online and clears the session flags; call site in boottask_f2.c (review-53)
+leave_online_session = 0x008229F0; // type:func

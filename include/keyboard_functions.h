@@ -29,13 +29,13 @@ typedef struct SkQuad {
 } SkQuad;
 void emit_scaled_browser_solid_rectangle_packet_with_caller_depth(SkQuad *q, s32 z);
 
-/* A key box's size by its kind (KbdKeyPos.kind): key_size_tbl (D_005DF490, Monster Hunter's name). */
+/* A key box's size by its kind (KbdKeyPos.kind): key_size_tbl (key_size_tbl, Monster Hunter's name). */
 typedef struct SkKeySize {
     f32 width;
     s16 height;
     s16 pad;
 } SkKeySize;
-extern SkKeySize D_005DF490[];
+extern SkKeySize key_size_tbl[];
 
 /* The kind of entry the keyboard is open for. */
 #define SK_SETUP ((SoftKeyboardSetup *)lpSKey->kindConf)
@@ -175,28 +175,47 @@ void cmd_dakuten(void);
 void cmd_handakuten(void);
 void kbd_Disp_KouhoGun(f32 x, f32 y);
 
+/* The candidate lists (japanese_typing). The window shows one page of CANDS_PER_PAGE candidate lines (kouhogun, one
+   CAND_LINE_SIZE-byte text each). kouho_work holds the candidates of the page as entries of CAND_ENTRY_SIZE bytes: the
+   engine's value for the candidate, then its text. */
+#define CANDS_PER_PAGE 3
+#define CAND_LINE_SIZE 0x100
+#define CAND_LINES_SIZE (CANDS_PER_PAGE * CAND_LINE_SIZE)
+#define CAND_ENTRY_SIZE (CAND_LINE_SIZE + 1)
+#define CAND_WORK_SIZE (256 * CAND_ENTRY_SIZE)
+#define CAND_SHOWN_BYTES 10         /* a candidate longer than this is cut and ends in "..." in its line */
+#define CAND_STEP_LIMIT 256         /* the most candidates stepped through when counting or aligning them */
+#define SYMBOLS_NAME_FIRST_INPUT 35 /* the symbols to pick from when the input mode is SK_INPUT_NAME_FIRST */
+#define SYMBOLS_OTHER_INPUT 31      /* and in every other input mode */
+extern s8 kouho_work[];
+extern u8 kouhogun[];
+void request_bank12_sound_by_event(s32 event);
+
 /* japanese_typing/kanji_candidates.c: the kanji candidates */
 void kouhogun_table_set(s32 line);
 void yn_kouho_work_set(s32 line, s32 first);
 void yn_kigou_inbuf_set(void);
-void Set_KouhoTableSub(s32 start, s32 backwards);
-void Set_KouhoTable(void);
+void load_page_of_choices(s32 start, s32 backwards);
+void load_first_page_of_choices(void);
 void cmd_prev_kouho(void);
 void cmd_next_kouho(void);
 void cmd_prev_bun(void);
 void cmd_next_bun(void);
 s32 sk_zenkaku_ck(void);
 
-/* accounts_and_records/online_results_and_rankings_small.c: starting and stepping a conversion */
+/* japanese_typing/kana_conversion.c: starting and stepping a conversion */
 void sk_conv_init(char *unused);
 void kata_kouho_set(void);
 s32 get_kouho_suu(void);
 void cmd_henkan(void);
 void cmd_muhenkan(void);
+void kbd_yn_kigou_kakutei(void);
+/* ん (the kana N) in each kana form (KBD_KANA_*): hk_roma_ck and cmd_henkan read it */
+extern char *nn_tbl[];
 /* match: these have no parameter list. Capcom's callers pass them values that they never read (hk_kbd_input passes
    the key and lpSKey, the on-screen keyboard's step three values, hk_key_space none), and the calls only match when
    those values are loaded. */
-void sk_henkan_sub();
+void handle_convert_key();
 void kbd_plt1_move();
 void kbd_reibun_input_sub();
 void sk_skb_kill();
@@ -205,7 +224,6 @@ void sk_kbd_act_kill();
 void sk_cmd_input();    /* menus/online_front_end_small.c: presses an on-screen key */
 s32 Softkey_free_0();    /* menus/online_front_end_small.c */
 s32 Softkey_free_1();    /* menus/online_front_end_small.c; File 2's own copy is in soft_keyboard_steps_f2.c */
-void kbd_yn_kigou_kakutei(void);
 
 /* menus/online_front_end_small.c: the pad's key repeat */
 u32 sk_key_repeat(u32 held, u32 trig);

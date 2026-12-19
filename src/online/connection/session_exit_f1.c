@@ -8,13 +8,17 @@
 #include "cngnet.h"
 void CnInetNetworkCleanup_online(void);
 
-/* Empty function; leaving a session needs nothing in File 1. */
+/* CngExitSession: in-game network library, exit session.
+   Empty function; leaving a session needs nothing in File 1.
+   File 1 only. */
 // src: MH1 0x0022E430
 void CngExitSession() {
     /* empty */
 }
 
-/* Shuts the online network library down. */
+/* CngExitSession_online: in-game network library, exit session online.
+   Shuts the online network library down.
+   File 1 only. */
 void CngExitSession_online(void) {
     CnInetNetworkCleanup_online();
 }
@@ -34,7 +38,8 @@ s32 set_device_no(NetDevice *out, s32 vendor, s32 product, s32 unused, s32 statu
 /* Re-reads the USB device list when the count changed; returns 1 if it did. */
 s32 DeviceUpdateStatus(void);
 /* draft: 12 words differ; count is kept in s0 and the product id pointer in s4, the original has them the other way
-   round. */
+   round.
+   File 1 only. */
 #ifdef NON_MATCHING
 s32 DeviceUpdateStatus(void) {
     s32 count;
@@ -80,12 +85,13 @@ s32 CnInetNetworkStatusCheck(void);
 void mcsls_run_game_move(void);
 f32 CngNetTimeGet(void);
 s32 mcsls_move(void);
-void mcsls_init(s32 sock, s32 me, s32 num);
+void mcsls_init();
 s32 InetConnectStart(void);
 extern s32 D_0031E814[];
 extern s8 D_0031F841[];
 extern s8 InetGame[];
-/* Runs the peer-to-peer session each frame: waits for the network, sets the player order, then keeps it up. */
+/* Runs the peer-to-peer session each frame: waits for the network, sets the player order, then keeps it up.
+   File 1 only. */
 // src: MH1 0x0022E450
 void CngNetMcsP2PPoll(CNGP2P *p) {
     f32 t;

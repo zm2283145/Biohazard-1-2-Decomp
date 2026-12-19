@@ -18,22 +18,22 @@ extern void *D_0023BFF0;
 extern u8 D_0023B2A8[8];
 extern s16 D_0023B2B0[4];
 extern s16 D_0023B2B8[4];
-extern void (*D_006F74F0[])(Thing *, s32);
+extern void (*gHitEffects[])(Thing *, s32);
 
 #ifdef VERSION_F1
-s32 apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(Thing *t, void *src, s16 cap);
-s32 bind_cached_target(Thing *t, u8 slot);
+s32 Enemy_ApplyHitDamage(Thing *t, void *src, s16 cap);
+s32 Enemy_SwitchTargetToAttacker(Thing *t, u8 slot);
 #endif
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
 void EvFlag_PutAsOurs(s32 flag, s32 val);
 void func_00346DE0(DrawObjFull *a, DrawObjFull *b, s16 *out);
-s32 func_006C1150(Thing *t);
-void func_006C1270(Thing *t, Vec3 *p, s16 rate);
+s32 Thanatos_IsInStrikeFrames(Thing *t);
+void Thanatos_SetTurnToPoint(Thing *t, Vec3 *p, s16 rate);
 #ifdef VERSION_F1
 s32 func_006C4DA0(Thing *t);
 #endif
 s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 param);
-void *Thing_GetHeldObject(Thing *t);
+void *Enemy_FindAttacker(Thing *t);
 s32 Thing_IsInView(Thing *t, f32 *pos, u32 halfFov);
 
 /* match: empty parameter list passes Thing * as first word while agreeing with rooms_3.c. */

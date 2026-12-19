@@ -62,13 +62,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `variant_f_visible_idle_wait_for_resource_then_reentry_seek_candidate` | Stays in motion 0, visible, until its enemy set may start (byte 0x2E) |
-| `variant_f_wait_resource_selection_change_and_emit_frame14_event_candidate` | Heads its route at the pickup of act[3] and stays in motion 0 (sound 9 at frame 14) until another pickup, or none, is the nearest one |
-| `tick_variant_f_actor_dispatch_and_root_motion_candidate` | The tentacle tip's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of its current action, moves it and tells ... |
-| `select_nearest_same_room_flagged_actor_priority_target_candidate` | Makes the nearest visible player in its room with status 2 (in danger) its target and returns 1, or 0 when there is none |
-| `variant_f_hidden_restore_and_delayed_room_spawn_reposition_candidate` | Hides it with full health and, after a wait, puts it at its respawn point (number 0xBB5), or 400 above the floor when the room has none, and starts action 5, ... |
-| `variant_f_counted_opacity_vertical_scale_fade_candidate` | Fades it out over a second, getting flatter as it goes, then starts action 5, step 8 |
-| `apply_variant_f_damage_and_choose_terminal_state_candidate` | Answers a hit: takes the damage (0x138) and, when that kills the tip, marks its enemy set as dead, starts the step of action 4 that suits how it was hit and ... |
+| `TentacleTip_WaitForItem` | Stays in motion 0, visible, until its enemy set may start (byte 0x2E) |
+| `TentacleTip_HeadForItem` | Heads its route at the pickup of act[3] and stays in motion 0 (sound 9 at frame 14) until another pickup, or none, is the nearest one |
+| `TentacleTip_Update` | The tentacle tip's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of its current action, moves it and tells ... |
+| `TentacleTip_PickNearestPlayer` | Makes the nearest visible player in its room with status 2 its target and returns 1, or 0 when there is none |
+| `TentacleTip_Respawn` | Hides it with full health and, after a wait, puts it at its respawn point (number 0xBB5), or 400 above the floor when the room has none, and starts action 5, ... |
+| `TentacleTip_FadeOut` | Fades it out over a second, getting flatter as it goes, then starts action 5, step 8 |
+| `TentacleTip_HandleHit` | Answers a hit: takes the damage it was dealt and, when that kills the tip, marks its enemy set as dead, starts the step of action 4 that suits how it was hit ... |
 
 ### [tentacle_tip_2.c](tentacle_tip_2.c)
 

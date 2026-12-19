@@ -8,7 +8,8 @@ extern u8 MyDialType;
 
 extern s16 Ppp_dial_param;
 
-/* Switches to the other dial type after a failed attempt; returns 0 when it did, -1 once both have been tried. */
+/* Switches to the other dial type after a failed attempt; returns 0 when it did, -1 once both have been tried.
+   Both games. */
 // src: MH1 0x00238010
 int _reset_dialtype(void) {
     if (MyDialType == 1) {

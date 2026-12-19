@@ -41,13 +41,13 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Draw_UnderlinedText` | Underlined text (with href when it is a link) |
 | `Draw_FormBegin` | A form's start: its action and whether it posts |
 | `Draw_Hidden` | A form's hidden value (name, value) |
-| `func_005708F0` | Sets the kind of the page's &lt;CSV> block, keeping the one before; kinds 1, 2, 4 and 5 show the page plain |
+| `set_csv_block_kind` | Sets the kind of the page's &lt;CSV> block, keeping the one before; kinds 1, 2, 4 and 5 show the page plain |
 | `Page_SetStyle` | Sets the page's style flags (PAGE_STYLE_\*), its message and its mode, then its margins; no reload for 30 frames |
 | `Disp_Start_PullDown` | Starts a &lt;SELECT>'s list, with no option measured yet; drawn on the drawing pass outside a frame |
 | `Disp_Title` | &lt;/TITLE>: the text read so far is the page's title; shown on the drawing pass outside a frame |
 | `pushTableImage` | Puts a background on the stack of the open tables and cells, on the drawing pass; the 16th and later ones share the last entry |
 | `pullTableImage` | Takes a background off the stack of the open tables and cells |
-| `Disp_TABLE_Line` | Draws the box of a table or cell with the background on top of the stack; only on the drawing pass and outside a frame |
+| `draw_cell_box_from_stack` | Draws the box of a table or cell with the background on top of the stack; only on the drawing pass and outside a frame |
 
 ### [adding_page_items_f1.c](adding_page_items_f1.c)
 
@@ -55,8 +55,8 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `IsSpace` |  |
-| `Disp_Send_PullDown` | Skips the white space at the start of an option's text and cuts it off at the end, remembers the longest text (bsw + 0x18) and, when nothing is blocked, adds ... |
+| `IsSpace` | Tells whether c is white space, by the character class table: bit 1 of a character's class |
+| `add_dropdown_option_text` | Skips the white space at the start of an option's text and cuts it off at the end, remembers the longest text of the list and, when this is the drawing pass ... |
 
 ### [bars_menu_and_pointer.c](bars_menu_and_pointer.c)
 
@@ -64,24 +64,24 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 |---|---|
 | `BsHScrlBarTrans` | Draws layer 2's objects: the scroll bars and the status line |
 | `DlgVScroll_Create` | Makes the bar at the page's right edge (mode 1): 16 by 380, below the top margin |
-| `DlgVScroll_Update` | The right bar's step: its look follows the state unk68E80; 3 and 4, a press, go back to 2 on the fourth frame |
+| `DlgVScroll_Update` | The right bar's step: its look follows the state dlgVScrollState; 3 and 4, a press, go back to 2 on the fourth frame |
 | `BsVScrlBarTrans` | Draws layer 2's objects, as BsHScrlBarTrans does |
 | `DlgHScroll_Create` | Makes the bar at the page's bottom edge (mode 1): 584 by 16 |
-| `DlgHScroll_Update` | The bottom bar's step, as DlgVScroll_Update with unk68E81 |
+| `DlgHScroll_Update` | The bottom bar's step, as DlgVScroll_Update with dlgHScrollState |
 | `BsTitleBarTrans` | Draws layer 2's objects, as BsHScrlBarTrans does |
 | `DlgStatus_Create` | Makes the line under the bottom bar (mode 1), as wide as the screen less its margins |
-| `DlgStatus_Update` | The line's step: its look follows the state unk68E82 |
+| `DlgStatus_Update` | The line's step: its look follows the state dlgStatusState |
 | `BsToolMenuTrans` | Draws layer 3's objects: the menu |
 | `DlgMenu_Create` | Makes the menu (mode 1): 200 by 150 at 200, 150 |
-| `DlgMenu_Update` | The menu's step: its look follows the state unk68E83 |
+| `DlgMenu_Update` | The menu's step: its look follows the state dlgMenuState |
 | `Browser_OpenKeyboard` | Starts typing on msg with room for len characters (at most 255), and keeps a copy of it as the soft keyboard's text: an empty one when msg is too long |
 | `Browser_RunKeyboard` | A frame of the soft keyboard, for whatever form text is being typed: draws and steps it, and on its answer ends it and returns the typed text (1 accepted; -1 ... |
 | `BsSoftKbdTrans` | Draws layer 4's objects: the soft keyboard |
 | `DlgInput_Create` | Makes the soft keyboard's object (mode 1) |
-| `DlgInput_Update` | The soft keyboard's step: its look follows the state unk68E84 |
+| `DlgInput_Update` | The soft keyboard's step: its look follows the state dlgInputState |
 | `BsCursorTrans` | Draws layer 8's objects: the pointer |
 | `DlgPointer_Create` | Makes the pointer (mode 1): 20 by 20 at 150, 100 |
-| `DlgPointer_Update` | The pointer's step: its look follows the state unk68E86 |
+| `DlgPointer_Update` | The pointer's step: its look follows the state dlgPointerState |
 | `BsDialogTrans` | Draws layer 6's objects: the dialog box |
 | `DlgBox_Create` | Makes the dialog box (mode 1): 213 by 128 at 213, 128 |
 
@@ -89,7 +89,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `func_005783D0` | Draws the frame around the page: plain borders, or the title bar and its buttons, then any fade |
+| `draw_page_frame_and_fade` | Draws the frame around the page: plain borders, or the title bar and its buttons, then any fade |
 
 ### [draw_list.c](draw_list.c)
 
@@ -142,13 +142,12 @@ Drafts that do not match the game yet: `MoveAndTransSet`.
 
 | Function | What it does |
 |---|---|
-| `BsDrawRectangle` | Draws a filled rectangle, its corners cut down to whole dots |
 | `BsDrawTriangle` | Draws a flat triangle in color, untextured |
 | `run_browser_draw_callbacks` | Sets the render state the browser draws with and runs each of its gDrawCallbackCount draw callbacks |
-| `Draw_RectClipped` | Draws a filled rectangle in color from its top left to its bottom right corner, each corner first clamped to the 640 x 448 screen (the top edge is clamped to ... |
+| `Draw_RectClipped` | Draws a filled rectangle in color from its top left to its bottom right corner, each corner first clamped to the 640 x 448 screen |
 | `Draw_TriClipped` | Draws a filled triangle in color through the three points, unless it is off the screen: nothing is drawn when the third point is left of or above the screen, ... |
 | `Page_DrawMark` | Draws one small mark from the browser's first texture at (x, y): the pointer (PAGE_WIDGET_POINTER, or _POINTER_ACTIVE over something it can act on; both 3 ... |
-| `draw_browser_dynamic_graphic_rectangle` | Draws page texture id whole at x, y, w by h |
+| `draw_page_image` | Draws page texture id whole at x, y, w by h |
 | `drawDialogMenu` | Draws the dialog frame: four 32 pixel corners and the stretched edges and middle between them |
 | `Draw_VLineClipped` | Clips the rectangle to the screen and, unless it is off it, draws it one pixel wider and taller: a vertical line |
 | `Draw_HLineClipped` | Clips the rectangle from (x0, y0) to (x1, y1) to the screen (chopLine) and, unless it is off the screen, draws it in color one pixel taller |
@@ -170,11 +169,11 @@ Drafts that do not match the game yet: `Browser_ColorSlot`.
 
 | Function | What it does |
 |---|---|
-| `DlgBox_Update` | Picks the dialog box's frame: its layout and, where it has one, its rectangle |
-| `PulseWindow` | The dialog box's pulse: glow runs up to 0xFF and back in steps of 15, glowDir giving the direction |
-| `DlgBox_Draw` | Draws the dialog box by the layout its state gives |
-| `DlgStatus_Draw` | The bar under the page: the title, the address or the status line of what the first page item holds |
-| `DlgHScroll_Draw` | The horizontal scroll bar: its two arrows, its track and, when the page can scroll, its thumb |
+| `DlgBox_Update` | Picks the dialog box object's state and rectangle from the kind of box asked for (NetBrowserWork.dlgBoxKind, BDLG_KIND_\*): the loading mark, in the middle or ... |
+| `PulseWindow` | The dialog box's pulse: glow runs up to 255 and back down in steps of 15, glowDir giving the direction |
+| `DlgBox_Draw` | File 2 has a different copy of this function that is not matched yet |
+| `DlgStatus_Draw` | Draws the bar under the page (when the page has a status bar): the page item's title, or the word for "address" and the page's current address, or the item's ... |
+| `DlgHScroll_Draw` | Draws the horizontal scroll bar: its two arrows, its track and, when the page can scroll, its thumb |
 
 Drafts that do not match the game yet: `DlgVScroll_Draw`.
 

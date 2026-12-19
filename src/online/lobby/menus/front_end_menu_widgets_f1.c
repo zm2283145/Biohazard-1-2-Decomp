@@ -1,0 +1,92 @@
+/* FILE 1 ONLY | online > lobby > menus > front_end_menu_widgets_f1.c */
+/* NETWK.BIN, File 1: the front end menu's widgets and small captions. */
+#include "common.h"
+#include "capcom/types_4.h"
+#include "capcom/sk_g.h"
+#include "netwk_front.h"
+#include "netwk_widget.h"
+#include "netwk_ver.h"
+#include "netwk_lobby_screens.h"
+
+void func_005BFC60(s32, s32);
+
+/* Moves the front end menu to its next state and builds the widgets of the next screen kind (func_005BFC60).
+   File 1 only. */
+s32 func_005BF9A0(s32 a0, u8 *o) {
+    ((s8 *)o)[0]++;
+    o[1] = 0;
+    o[6] = 0;
+    func_005BFC60(a0, ((s8 *)o)[4] + 1);
+    return 1;
+}
+
+typedef struct { u8 unk0[0x26]; s16 unk26; s16 unk28; } ObWidgetPos;
+
+/* Draws a caption above the widget.
+   File 1 only. */
+void func_005C0490(void *a, ObWidgetPos *p) {
+    ui_draw_set_color(0);
+    ui_draw_set_size(0x18);
+    draw_lobby_text(p->unk26, (s16)(p->unk28 - 0x18), 0, D_005FAB20);
+}
+
+/* Draws a caption above the widget (the same text as func_005C0490).
+   File 1 only. */
+void func_005C0E70(void *a, ObWidgetPos *p) {
+    ui_draw_set_color(0);
+    ui_draw_set_size(0x18);
+    draw_lobby_text(p->unk26, (s16)(p->unk28 - 0x18), 0, D_005FAB20);
+}
+
+/* Hides the widget and draws two captions.
+   File 1 only. */
+void func_005C1060(u8 *w) {
+    w[1] = 0;
+    ui_draw_set_size(0x18);
+    ui_draw_set_color(0);
+    draw_lobby_text(0xFA, 0x54, 0, D_005FAB50);
+    ui_draw_set_size(0x18);
+    ui_draw_set_color(0);
+    draw_lobby_text(0x10E, 0xF4, 0, D_005FAB60);
+}
+
+/* Sets the front end to screen 10 and clears its steps.
+   File 1 only. */
+void func_005C10D0(u8 *o) {
+    o[0] = 0xA;
+    o[1] = 0;
+    o[0x11] = 0;
+    o[0x10] = 0;
+    o[0xF] = 0;
+    o[0xE] = 0;
+}
+
+/* Makes screen kind's widgets from its list, which ends with a negative entry.
+   File 1 only. */
+void func_005BFC60(s32 unused, s32 kind) {
+    u8 *entry;
+    u8 *w;
+    s32 place;
+
+    clear_overlay_callback_pool();
+    for (entry = D_005E9F60[kind]; *(s16 *)entry >= 0; entry += 0xC) {
+        w = alloc_menu_widget_obj(entry);
+        if (w == 0) {
+            return;
+        }
+        w[2] = kind;
+        place = *(s16 *)(entry + 2);
+        if ((place & 0x80) == 0) {
+            *(s16 *)(w + 0x26) = D_005E9F78[place][0];
+            *(s16 *)(w + 0x28) = D_005E9F78[*(s16 *)(entry + 2)][1];
+        } else {
+            w[0x38] = place & 0x7F;
+        }
+    }
+    if (kind == 0) {
+        spawn_room_header_widget(0x16);
+    } else {
+        spawn_room_header_widget(kind + 0x16);
+    }
+    enable_special_black_overlay_pass();
+}

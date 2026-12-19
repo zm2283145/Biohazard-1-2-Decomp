@@ -17,16 +17,17 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
 void or_primary_animation_track_flags_82(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
 
-/* Plays the motion D_006DC170 of action 0x2D and stays in it. */
+/* Plays the motion D_006DC170 of action 0x2D and stays in it.
+   File 1 only. */
 void initialize_visual_state2d(DrawObjFull *o) {
-    o->unk54A |= 0x14;
+    o->moveFlags |= 0x14;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x2D;
+        o->motionKind = 0x2D;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;

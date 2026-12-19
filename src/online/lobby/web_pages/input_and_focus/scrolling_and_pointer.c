@@ -8,8 +8,8 @@
 
    The names are those projects'; a #define gives the one the game's symbol lists use. */
 #define gBrowserSub D_0023C094
-#define Page_PointerScroll func_00569060
-#define Browser_Move func_0056CA50
+#define Page_PointerScroll Page_PointerScroll
+#define Browser_Move move_page_by_pad
 #define gBrowserState D_0023C090
 
 #include "capcom/common_9.h"
@@ -18,9 +18,10 @@
 #include "netwk_browser.h"
 #include "netwk_ver.h"
 
-/* Puts the pointer at (150, 100), with no drag and no dialog. */
+/* Puts the pointer at (150, 100), with no drag and no dialog.
+   Both games. */
 // src: MH1 0x005F73C0
-void BsCsInit(void) {
+void reset_pointer_and_dialog(void) {
     gBrowserSub->dlgStep = DLG_STEP_RUN;
     gBrowserSub->dlgMode = BDLG_MODE_PAGE;
     gBrowserSub->cursorX = 150;
@@ -31,7 +32,8 @@ void BsCsInit(void) {
 
 /* A click of the pointer on the page's scroll bars (no drop-down list open): an arrow scrolls by 20 and is
  * drawn pressed, the track before or after the thumb scrolls by a page (359 down, 512 across) and places the thumb
- * again. */
+ * again.
+ * Both games. */
 void Page_PointerScroll(void) {
     if (gBrowserSub->listCount != 0) {
         return;
@@ -43,12 +45,12 @@ void Page_PointerScroll(void) {
         }
         if (gBrowserSub->cursorY >= gBrowserState->marginTop && gBrowserSub->cursorY < gBrowserState->marginTop + 16) {
             Browser_Move(0, -20, BMOVE_UP);
-            D_0023C08C->unk68E80 = BDLG_SCROLL_FIRST_PRESSED;
+            D_0023C08C->dlgVScrollState = BDLG_SCROLL_FIRST_PRESSED;
             return;
         }
         if (gBrowserSub->cursorY > PAGE_VIEW_H && gBrowserState->marginTop + PAGE_VIEW_H > gBrowserSub->cursorY) {
             Browser_Move(0, 20, BMOVE_DOWN);
-            D_0023C08C->unk68E80 = BDLG_SCROLL_SECOND_PRESSED;
+            D_0023C08C->dlgVScrollState = BDLG_SCROLL_SECOND_PRESSED;
             return;
         }
         if (gBrowserSub->cursorY > gBrowserState->marginTop + 16 &&
@@ -68,12 +70,12 @@ void Page_PointerScroll(void) {
         if (gBrowserSub->cursorX >= gBrowserState->marginRight &&
             gBrowserSub->cursorX < gBrowserState->marginRight + 16) {
             Browser_Move(-20, 0, BMOVE_LEFT);
-            D_0023C08C->unk68E81 = BDLG_SCROLL_FIRST_PRESSED;
+            D_0023C08C->dlgHScrollState = BDLG_SCROLL_FIRST_PRESSED;
             return;
         }
         if (gBrowserSub->cursorX > 588 && gBrowserState->marginRight + PAGE_VIEW_W > gBrowserSub->cursorX) {
             Browser_Move(20, 0, BMOVE_RIGHT);
-            D_0023C08C->unk68E81 = BDLG_SCROLL_SECOND_PRESSED;
+            D_0023C08C->dlgHScrollState = BDLG_SCROLL_SECOND_PRESSED;
             return;
         }
         if (gBrowserSub->cursorX > gBrowserState->marginRight + 16 &&
@@ -90,7 +92,8 @@ void Page_PointerScroll(void) {
 }
 
 /* Keeps the scroll position within the page (the view is PAGE_VIEW_W by PAGE_VIEW_H) and the pointer within the
- * screen's margins. */
+ * screen's margins.
+ * Both games. */
 // src: MH2 0x0073D4D0
 void Page_Clamp(void) {
     s32 lim;
@@ -124,7 +127,8 @@ void Page_Clamp(void) {
 }
 
 
-/* Scrolls the page by (dx, dy), closing an open drop-down list. */
+/* Scrolls the page by (dx, dy), closing an open drop-down list.
+   Both games. */
 // src: MH1 0x005FD3B0
 void ScrollXY(s32 dx, s32 dy) {
     gBrowserState->x += dx;
@@ -132,8 +136,9 @@ void ScrollXY(s32 dx, s32 dy) {
     gBrowserSub->listCount = 0;
 }
 
-/* A move by the pad (BMOVE_*): scrolls the page by (dx, dy), or the open drop-down list by dy lines. */
-void func_0056CA50(s32 dx, s32 dy, u8 kind) {
+/* A move by the pad (BMOVE_*): scrolls the page by (dx, dy), or the open drop-down list by dy lines.
+   Both games. */
+void move_page_by_pad(s32 dx, s32 dy, u8 kind) {
     switch (kind) {
     case BMOVE_UP:
     case BMOVE_DOWN:
@@ -147,6 +152,6 @@ void func_0056CA50(s32 dx, s32 dy, u8 kind) {
         gBrowserSub->listTop += (u8)dy;
         break;
     }
-    D_0023C08C->unk69018 = 2;
+    D_0023C08C->pressTimer = 2;
     gBrowserSub->moveKind = kind;
 }

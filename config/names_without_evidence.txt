@@ -165,10 +165,9 @@ KIT_RSAPublicBERAddInfo
 KIT_RSAPublicBERMakeInfo
 KIT_RSAPublicMakeInfo
 MWo3_Init
-MotionEvents_005661C0
-MotionEvents_0056A440
+Char_PlayMotionSet0Events
+Char_PlayMotionSet1Events
 MotionEvents_00570310
-MotionEvents_005BB880
 MotionEvents_006C5480
 PKCSRSAFinal
 PKCSRSAInit
@@ -238,7 +237,7 @@ mcsls_send_command_app_data
 mcsls_send_size_get
 memcpy
 memset
-resolve_sphere_overlap
+test_sphere_overlap
 sceDevVif0Reset
 sceDevVif1Reset
 sceDevVu1Reset

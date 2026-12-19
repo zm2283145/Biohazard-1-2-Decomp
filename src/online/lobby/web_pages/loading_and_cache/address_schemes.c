@@ -12,7 +12,8 @@ s32 strncmp(const char *a, const char *b, u32 n);
 void BsUrlCopy_SS(char *dst, char *src);
 extern char *UrlSchemeList[];       /* "file://", "http://", "https://", "memory://", "lbs://", "afs://" */
 
-/* Puts the letters A to Z of p in lower case. */
+/* Puts the letters A to Z of p in lower case.
+   Both games. */
 // src: MH1 0x005E91C0
 void _my_tolower(char *p) {
     while (*p != 0) {
@@ -23,15 +24,16 @@ void _my_tolower(char *p) {
     }
 }
 
-/* The place in D_0023B5F8 of the scheme that url starts with, in any case; -1 for none of them. */
+/* The place in D_0023B5F8 of the scheme that url starts with, in any case; -1 for none of them.
+   Both games. */
 s32 Url_SpecialScheme(char *url) {
     s32 i = 0;
     char **p = D_0023B5F8;
 
-    BsUrlCopy_SS((char *)D_0023C08C->unk4D05C, url);
-    _my_tolower((char *)D_0023C08C->unk4D05C);
+    BsUrlCopy_SS((char *)D_0023C08C->urlLower, url);
+    _my_tolower((char *)D_0023C08C->urlLower);
     while (*p != 0) {
-        if (strncmp((char *)D_0023C08C->unk4D05C, *p, strlen(*p)) == 0) {
+        if (strncmp((char *)D_0023C08C->urlLower, *p, strlen(*p)) == 0) {
             break;
         }
         p++;
@@ -43,7 +45,8 @@ s32 Url_SpecialScheme(char *url) {
     return -1;
 }
 
-/* The place in list, which a null pointer ends, of the string that url starts with; -1 for none of them. */
+/* The place in list, which a null pointer ends, of the string that url starts with; -1 for none of them.
+   Both games. */
 s32 bs_url_cmp_list(char **list, char *url) {
     s32 i;
 
@@ -58,7 +61,9 @@ s32 bs_url_cmp_list(char **list, char *url) {
     return -1;
 }
 
-/* url's scheme: 1 to 6 in UrlSchemeList's order, 0 for a relative address. */
+/* BsUrlSchemeGet: lobby web browser, URL scheme get.
+   url's scheme: 1 to 6 in UrlSchemeList's order, 0 for a relative address.
+   Both games. */
 // src: MH1 0x005E9350
 s32 BsUrlSchemeGet(char *url) {
     return (u8)(bs_url_cmp_list(UrlSchemeList, url) + 1);

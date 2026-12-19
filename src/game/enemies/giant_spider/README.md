@@ -12,17 +12,31 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `advance_actor_6cf0c0_idle_wait` | Plays the idle motion, counts down the actor's wait and reacts when a target appears |
-| `advance_actor_6cf0c0_random_direction` | Plays a turning motion and turns the actor a fixed step each frame, then chooses its next state when the wait ends |
-| `interpolate_actor_6d_to_cached_pose` | Slides the actor to its saved position and heading in 20 frames while it plays motion 1, then goes back to its saved action |
-| `dispatch_actor_6d_primary_two` | Runs the handler for the actor's current substate |
-| `func_0069DEA0` | While the actor has a target, plays motion 9, then chooses its next peer interaction; at frame 16 spawns an effect from the model |
-| `advance_actor_6d_descriptor_eleven` | While the actor has a target, plays motion 0xB, then chooses its next peer interaction; at frame 30 spawns an effect from the model |
-| `choose_actor_6d_random_primary_one_substate_candidate` | Saves the actor's state and puts it in action 1 with a random substate: 0 to 2, but only 0 or 1 when it was in substate 2 |
-| `randomize_actor_6d_phase_b` | In action 1, substate 2, sets the actor's phase byte to a random 0 or 1 |
-| `init_action_wait_timers` | Clears the action timers of a 6D actor and arms the wait of state 1 (a random time by its step), then rolls the second phase |
-| `compute_actor_6d_target_heading` | The same for the other kind of enemy, with its own two axes |
-| `Spider_TakeHit` | Resolves hit damage on the giant spider, releases an active grab, plays sound 6, updates the enemy-set status, and picks the reaction or knockdown |
+| `GiantSpider_IdleStep` | Plays its idle motion and counts down its wait; when a target appears or the wait ends it picks its next action |
+| `GiantSpider_TurnInPlaceStep` | Plays a turning motion and turns the spider on the spot, to the side its variant says, until the wait ends; then it chooses its next action |
+| `GiantSpider_DropToFloor` | The spider falls from the surface it clings to to the floor and lands, then chooses what to do next, or goes to its death action when it has no health left |
+| `restore_surface_action` | Gets the spider back to the action it was in before a turn onto another surface: restores the saved step and the motion for the new surface |
+| `GiantSpider_TurnOntoSurface` | Plays the turn onto another surface, then goes back to what the spider was doing, now standing on the new surface |
+| `GiantSpider_SlideBackStep` | Slides the spider back to the position and heading it saved, over 20 frames, while it plays its walking motion; then goes back to its saved action |
+| `GiantSpider_Attack` | Action 2, attacking: runs the attack step the spider is in |
+| `GiantSpider_SpitStep` | While it has a target, plays one motion and at frame 16 spits a shot at the target; then chooses its next action |
+| `GiantSpider_LeapAtTargetStep` | Leaps at its target: plays the jump motion with a hit zone, falls under its own weight when high above the floor, and chooses its next move when it lands |
+| `GiantSpider_SpitSlowStep` | While it has a target, plays one motion and at frame 30 spits a shot at the target; then chooses its next action |
+| `prepare_drop` | Starts the fall of a drop from a surface: it is falling, so no floor holds it, and it turns to face along the surface it left |
+| `tick_drop` | The fall of a drop: both start differently, then run the falling motion until the timer ends, then land |
+| `finish_drop` | The end of a drop: when the landing motion ends it goes to action 4, step 1 alive, else step 2 |
+| `GiantSpider_JumpOffSurfaceStep` | Jumps off the surface it clings to in an arc, hangs for a moment, then falls |
+| `GiantSpider_Drop` | Drops from the surface the spider clings to and falls, faster every frame |
+| `GiantSpider_StartRandomIdle` | Saves its state and starts action 1 at a random step (0 to 2; only 0 or 1 after step 2) |
+| `GiantSpider_ChooseAction` | The giant spider picks its next move from the distance and angle of its target and the surface it clings to: chase, bite, lunge, or turn to face it first |
+| `GiantSpider_RollTurnSide` | In action 1, step 2, picks at random which way it turns (0 or 1) |
+| `GiantSpider_SetStepTimers` | Clears the spider's timers, arms the wait of the step it starts (a random time for some steps) and rolls its turn side |
+| `turn_onto_surface` | Puts the spider on the surface it met: turns it to face along it (turned half way round when it hangs on a ceiling and the surface runs across its normal), ... |
+| `GiantSpider_TurnOntoWall` | The giant spider looks a short way ahead along its path and turns onto a surface it can climb |
+| `start_surface_turn` | Remembers what the spider was doing and starts action 1, step 7 (turning onto another surface) at the given sub-step |
+| `GiantSpider_FollowSurfaceEdge` | The giant spider follows the surface it clings to round a corner, or goes back to the last place that held it |
+| `GiantSpider_SteerOffSurface` | The giant spider looks ahead along its path and turns away from the floor or ceiling limit or a surface in its way, and returns 1 when it turned |
+| `GiantSpider_GetYawToPoint` | Returns the heading from the spider to a point: in the world on the floor, otherwise in the frame turned to the surface it clings to |
 
 ### [giant_spider_f1.c](giant_spider_f1.c)
 
@@ -30,21 +44,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `dispatch_actor_6cf0c0_primary_one_route` | Action 1 |
-| `func_0069D250` | Action 1, step 1 |
-| `dispatch_actor_6d_primary_three` | Action 3 |
-| `func_0069E430` | Action 3, step 0 |
-| `dispatch_actor_6d_primary_four_and_descriptor_fifteen_response_candidate` | Action 4 |
-| `func_0069EA80` | Action 4, step 0 |
-| `advance_actor_6d_descriptor_seventeen` | Action 4, step 1 |
-| `advance_actor_6d_zero_health_descriptors` | Action 4, step 2 |
-| `advance_actor_6d_descriptor_sixteen` | Action 4, step 4 |
-| `advance_actor_6d_zero_health_two_motion` | Action 4, step 5 |
-| `snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0` | Keeps it on its wall: looks 100 units into the wall and moves it onto the point hit, when that has bits 0 and 20 of its kind set |
-| `test_forward_trace_clear` | Scenario 0x29 only: whether a spider on the ceiling that has no route point comes, within 130 units, to a surface with bit 0 of its kind set but not bit 20 |
-| `select_actor_6d_base_motion` | Starts the motion of a spider that has just been set up: 0x15 in action 4, step 2, 0x14 in its other steps, else 0 |
-| `derive_actor_6d_ballistic_timer` | Starts a jump: keeps its speed and gravity and sets unkE to how many frames it takes to come down h below |
-| `Spider_TiltToFloor` | Probes floor height at two points along the spider's heading while on the floor and sets its pitch from the slope |
+| `GiantSpider_Move` | Action 1, moving about: updates how interested the spider is in each player, looks for a target in steps 3 to 6, and runs the step it is in |
+| `GiantSpider_WalkAboutStep` | Action 1, step 1: walks about, steering clear of walls, until its wait is over (then it picks a new step), it sees a target, or a wall close by makes it turn ... |
+| `GiantSpider_Hurt` | Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte (meaning not known) and runs the hurt step it is in |
+| `GiantSpider_Flinch` | Action 3, step 0: flinches from a hit (motion 0xD) |
+| `GiantSpider_Down` | Action 4, being down: lets go of what it held on to and runs the step it is in |
+| `GiantSpider_FallDownStep` | Action 4, step 0: goes down with motion 0xF, then lies there (step 1) or is dead (step 2) |
+| `GiantSpider_GetUpStep` | Action 4, step 1: gets up (with its health full again if it had none), then picks its next action |
+| `GiantSpider_DieStep` | Action 4, step 2: dies: plays its fall, then stays down for good |
+| `GiantSpider_GetUpOtherSideStep` | Action 4, step 4: gets up from the other side (with its health full again if it had none), then picks its next action |
+| `GiantSpider_DieOtherSideStep` | Action 4, step 5: dies on the other side: plays its fall, then stays down for good |
+| `GiantSpider_MoveByMotion` | Moves the giant spider by the movement its motion gives this frame, tilted to the wall or ceiling it holds on to |
+| `GiantSpider_ApplyMovement` | The giant spider turns its matrix to the surface it clings to and moves by this frame's movement, its own and from outside |
+| `GiantSpider_SnapToWall` | Keeps the spider on its wall: looks 100 units into the wall and moves it onto the point hit |
+| `GiantSpider_IsBlockedByUnclimbableWall` | Scenario 0x29 only: tells whether a spider on the ceiling with no route point meets, within 130 units, a surface it cannot climb |
+| `GiantSpider_SetRestingMotion` | Starts the motion of a spider that has just been set up, by its action and step |
+| `GiantSpider_SetFallTimer` | Starts a jump or fall: keeps its speed and gravity and sets its timer to the number of frames it takes to come down the given height |
 
 ### [giant_spider_f2.c](giant_spider_f2.c)
 
@@ -52,96 +67,81 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `dispatch_actor_6cf0c0_primary_one` | Action 1 |
-| `f2_func_006AD690` | Action 1, step 3 |
-| `turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate` | Action 1, step 5 |
-| `func_006AE560` | Action 3 |
-| `func_006AEBE0` | Action 4 |
-| `func_006AEC20` | Action 4, step 0 |
-| `func_006AECE0` | Action 4, step 1 |
-| `func_006AEFA0` | Action 4, step 4 |
-| `choose_actor_6d_random_primary_one_substate_candidate` | Starts action 1 at a random step: 0 to 2, or 0 or 1 after step 2 |
-| `randomize_actor_6d_phase_b` | Picks the side to turn to (act[3]) in action 1, step 2 |
-| `snap_actor_6d_to_support_trace_plus_alignment_vector_candidate_006A0CC0` | Keeps it on its wall: looks 100 units into the wall and moves it onto the point hit, when that has bits 0 and 20 of its kind set |
-| `select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate` | Starts a motion, blending into it over 5 frames in action 1 (except from 2, 3, 5, 0xC, 0x11 and 0x16) |
-| `derive_actor_6d_ballistic_timer` | Starts a jump: keeps its speed and gravity and sets unkE to how many frames it takes to come down h below |
-| `func_006B1770` | Builds its tilt from the surface it holds on to and moves it for this frame |
+| `GiantSpider_Move` | Action 1, moving about: updates how interested the spider is in each player, looks for a target in steps 3 to 6, and runs the step it is in |
+| `GiantSpider_StandStep` | Action 1, step 3: stands still (motion 0) until its wait is over, then picks its next action |
+| `GiantSpider_TurnToTargetStep` | Action 1, step 5: turns on the spot toward its target until it nearly faces it or its wait ends |
+| `GiantSpider_Hurt` | Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte (meaning not known) and runs the hurt step it is in; without health it cannot be hit ... |
+| `GiantSpider_Down` | Action 4, being down: lets go of what it held on to and runs the step it is in; without health it cannot be hit (noHitTimer 0xFF) |
+| `GiantSpider_FallDownStep` | Action 4, step 0: goes down with motion 0xF, then lies there (step 1) or is dead (step 2) |
+| `GiantSpider_GetUpStep` | Action 4, step 1: gets up with motion 0x11, then picks its next action |
+| `GiantSpider_GetUpOtherSideStep` | Action 4, step 4: gets up with motion 0x10, then picks its next action |
+| `GiantSpider_StartRandomIdle` | Starts action 1 at a random step (0 to 2; only 0 or 1 after step 2) |
+| `GiantSpider_RollTurnSide` | In action 1, step 2, picks at random which way it turns (0 or 1) |
+| `GiantSpider_ApplyMovement` | The giant spider turns its matrix to the surface it clings to and moves by this frame's movement, its own and from outside, except for one variant of the ... |
+| `GiantSpider_SnapToWall` | Keeps the spider on its wall: looks 100 units into the wall and moves it onto the point hit (only while it is on a wall) |
+| `GiantSpider_PlayMotion` | Starts a motion, blending into it over 5 frames in action 1 (except from some motions) |
+| `GiantSpider_SetFallTimer` | Starts a jump or fall: keeps its speed and gravity and sets its timer to the number of frames it takes to come down the given height |
+| `GiantSpider_ApplyTiltAndMove` | Builds its tilt from the surface it holds on to and moves it for this frame |
+| `GiantSpider_SetRestingMotion` | Starts motion 0x14, 0x15 or 0 by its action |
 
-### [giant_spider_2.c](giant_spider_2.c)
-
-| Function | What it does |
-|---|---|
-| `select_actor_6d_motion_descriptor_with_exit_yaw_and_conditional_blend_candidate` | Starts a motion, blending into it over 5 frames in action 1 (except from 2, 3, 5, 0xC, 0x11 and 0x16) |
-| `save_actor_6d_state_and_initialize_requested_action_candidate` | Starts an action at a step |
-| `select_actor_6d_classified_response_state_from_alignment_and_health_candidate` | Starts what follows a hit that takes it down |
-| `select_actor_6d_descriptor_one_for_modes_one_or_four_candidate` | Starts its walking motion (1) for k 1 or 4, else its standing one (0) |
-| `select_actor_6d_unclassified_response_state_with_health_fallback_candidate` | Starts what follows a hit |
-
-### [giant_spider_3.c](giant_spider_3.c)
+### [giant_spider_actions.c](giant_spider_actions.c)
 
 | Function | What it does |
 |---|---|
-| `advance_actor_6d_descriptor_fourteen` | Starts motion 0xE, then moves the actor to action 4, substate 4 or 5 by its health when the animation ends |
-| `advance_actor_6d_descriptor_twelve` | While the actor has a target, plays motion 0xC with a contact descriptor, then chooses its next peer interaction state |
+| `GiantSpider_PlayMotion` | Starts a motion, blending into it over 5 frames in action 1 (except from some motions) |
+| `GiantSpider_StartAction` | Starts the given action at the given step and sets that step's timers |
+| `GiantSpider_StartDownAfterHit` | Starts what follows a hit that takes the spider down |
+| `GiantSpider_PlayWalkOrStandMotion` | Starts its walking motion when the step is 1 or 4 (walking about or chasing), its standing motion for any other step |
+| `GiantSpider_StartHitReaction` | Starts what follows a hit |
 
-### [giant_spider_4_f1.c](giant_spider_4_f1.c)
+### [giant_spider_bite.c](giant_spider_bite.c)
+
+| Function | What it does |
+|---|---|
+| `GiantSpider_StaggerStep` | Plays a stagger motion, then goes down (action 4, step 4 or 5, by its health) when it ends |
+| `GiantSpider_BiteStep` | While it has a target, bites: plays the bite motion with a hit zone, then chooses its next action |
+
+### [giant_spider_chase_f1.c](giant_spider_chase_f1.c)
 
 **File 1 only.**
 
 | Function | What it does |
 |---|---|
-| `advance_actor_6cf0c0_descriptor_zero` | Starts motion 0 on its first phase and, once its countdown ends, picks the actor's next interaction state |
-| `advance_actor_6cf0c0_target_locomotion_and_limited_yaw_candidate` | Chases the target in motion 1, turning at most 0x16C units a frame, until the countdown ends or the target is close enough; a blocked path ahead moves the ... |
-| `turn_actor_6cf0c0_toward_peer_until_bearing_or_timer_threshold_candidate` | Turns the actor toward its peer at a fixed speed until the bearing is nearly ahead or its timer ends |
+| `GiantSpider_StandStep` | Action 1, step 3: stands still until its wait is over, then picks its next action |
+| `GiantSpider_ChaseStep` | Action 1, step 4: chases its target with its walking motion, turning at most a fixed angle a frame, until the wait ends or the target is near enough; a blocked ... |
+| `GiantSpider_TurnToTargetStep` | Action 1, step 5: turns on the spot toward its target until it nearly faces it or its wait ends |
 
-### [giant_spider_5_f2.c](giant_spider_5_f2.c)
-
-**File 2 only.**
-
-| Function | What it does |
-|---|---|
-| `func_006AD350` | Action 1, step 1 |
-| `func_006AD730` | Action 1, step 4 |
-| `func_006AE5C0` | Action 3, step 0 |
-| `func_006AEDB0` | Action 4, step 2 |
-| `func_006AF070` | Action 4, step 5 |
-
-### [giant_spider_6_f2.c](giant_spider_6_f2.c)
+### [giant_spider_walk_and_die_f2.c](giant_spider_walk_and_die_f2.c)
 
 **File 2 only.**
 
 | Function | What it does |
 |---|---|
-| `func_006B1420` | Starts motion 0x14, 0x15 or 0 by the actor's action |
+| `GiantSpider_WalkAboutStep` | Action 1, step 1: walks about along the room's route points, steering clear of walls, until its wait is over (then it picks a new step) or it sees a target |
+| `GiantSpider_ChaseStep` | Action 1, step 4: chases its target, along the room's route points when there are any, steering clear of walls |
+| `GiantSpider_Flinch` | Action 3, step 0: flinches from a hit (motion 0xD) |
+| `GiantSpider_DieStep` | Action 4, step 2: dies: plays motion 0x13, then stays in motion 0x15 |
+| `GiantSpider_DieOtherSideStep` | Action 4, step 5: dies: plays motion 0x12, then stays in motion 0x14 |
+| `GiantSpider_ApplyMotionMovement` | Moves the spider by its motion's movement this frame, turned and scaled as the spider is, and tilted with the wall or ceiling it holds on to |
+
+### [spider_take_hit.c](spider_take_hit.c)
+
+| Function | What it does |
+|---|---|
+| `Spider_TakeHit` | Resolves hit damage on the giant spider, releases an active grab, plays sound 6, updates the enemy-set status, and picks the reaction or knockdown |
+
+### [spider_tilt_to_floor_f1.c](spider_tilt_to_floor_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Spider_TiltToFloor` | Probes floor height at two points along the spider's heading while on the floor and sets its pitch from the slope |
 
 ### [surface.c](surface.c)
 
 | Function | What it does |
 |---|---|
-| `advance_actor_6d_descriptor_four_fall_to_lower_height_candidate` | Play motions 4 through 6 as the actor drops, turns and lands |
-| `advance_actor_6d_descriptor_ten_response_with_vertical_settle_candidate` | Motion 10 keeps playing during the fall |
-| `prepare_drop` |  |
-| `tick_drop` | The two drops start differently, but both run the falling motion until the timer expires |
-| `finish_drop` |  |
-| `func_0069E560` | Turn away from the surface during motion 25, then keep the current vertical speed |
-| `func_0069E870` | Motion 22 starts the same drop with a fixed downward speed |
-| `restore_surface_action` |  |
-| `func_006ADC00` |  |
-| `advance_actor_6d_surface_transition_motion_and_restore_substate_candidate` |  |
-| `surface_rotation` |  |
-| `move_axis` | The Y and Z steps load the position before the displacement |
-| `apply_root_motion` |  |
-| `transform_actor_6c_root_motion_by_alignment_and_apply_position_candidate` | Keep the current alignment during the two turns |
-| `func_006AFCB0` |  |
-| `apply_actor_6d_alignment_scaled_animation_root_to_position_candidate` |  |
-| `apply_surface_deltas` |  |
-| `consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0069FC90` | Apply the local and world deltas once, then update the matrix with the new position |
-| `turn_onto_surface` |  |
-| `try_actor_6d_forward_surface_alignment_transition_candidate` | Check for a surface straight ahead |
-| `steer_actor_6d_away_from_projected_alignment_surface_candidate` | Look ahead along the surface and turn away from a height limit or a blocking face |
-| `choose_actor_6d_peer_interaction_state_from_alignment_policy_candidate` | Pick the next action from the target's direction and distance on the current surface |
-| `start_surface_turn` |  |
-| `resolve_actor_6d_projected_surface_edges_and_alignment_modes_candidate` | Follow the surface around a corner, or return to the last supported position |
 | `Spider_TraceNearestWall` | Traces four horizontal axes around the spider for the nearest climbable wall (bits 0 and 20 of kind), writes the wall normal and hit point when requested, and ... |
 
 Made by `tools/signs.py`.

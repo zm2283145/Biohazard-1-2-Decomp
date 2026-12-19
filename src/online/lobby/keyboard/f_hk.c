@@ -199,10 +199,12 @@ char yn_spell_tbl_2236[264][2] = {
     { (char)0x83, (char)0x92}, { (char)0x83, (char)0x93}, { (char)0x83, (char)0x94},
     { (char)0x83, (char)0x95}, { (char)0x83, (char)0x96}, { (char)0x81, (char)0x5B },
 };
-#endif
+#endif  /* the two-byte (Shift JIS) characters a name may use */
 
-/* The Delete key: removes the character at the cursor from the letters typed, or, when none are waiting, from the
-   text. Does nothing while converting. */
+/* cmd_delete: Japanese typing command, delete.
+   The Delete key: removes the character at the cursor from the letters typed, or, when none are waiting, from the
+   text. Does nothing while converting.
+   Both games. */
 void cmd_delete(void) {
     char *p;
     char *s;
@@ -231,7 +233,8 @@ void cmd_delete(void) {
 }
 
 /* Whether a character typed on the USB keyboard may go into a name (func_005A5610 asks): a one-byte character (its
-   second byte a space) if it is printable ASCII but the comma, or a two-byte one if yn_spell_tbl lists it. */
+   second byte a space) if it is printable ASCII but the comma, or a two-byte one if yn_spell_tbl lists it.
+   Both games. */
 int hk_yn_hardkeyboard_check(void *ch) {
     u8 *k = ch;
     u32 i;
@@ -253,8 +256,10 @@ int hk_yn_hardkeyboard_check(void *ch) {
     return 0;
 }
 
-/* Enters the letters typed: makes them full width and puts them into the text at the cursor, as far as the text's
-   length allows. While converting, it takes the clauses the conversion chose instead and ends the conversion. */
+/* cmd_kakutei_all: Japanese typing command, enter into the text all.
+   Enters the letters typed: makes them full width and puts them into the text at the cursor, as far as the text's
+   length allows. While converting, it takes the clauses the conversion chose instead and ends the conversion.
+   Both games. */
 void cmd_kakutei_all(void) {
     char buf[0x100];
     int n;
@@ -280,7 +285,8 @@ void cmd_kakutei_all(void) {
 }
 
 /* Inserts s into d at pos and returns the length inserted. When d would pass max bytes, s itself is cut, in place,
-   to the whole two-byte characters that fit. */
+   to the whole two-byte characters that fit.
+   Both games. */
 s32 kbd_insert(char *d, char *s, s32 pos, s32 max) {
     char tail[0x100];
     int cur = strlen(d);

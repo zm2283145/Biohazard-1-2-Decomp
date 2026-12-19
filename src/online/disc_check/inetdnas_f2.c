@@ -12,14 +12,16 @@ s32 func_006CF888(void *arg0, void *arg1, s32 *size);
 s32 func_006CF8D8(void *arg0, s32 size);
 s32 func_006CA128(s32 arg0, s32 size);
 
-/* The last result of the steps below. */
+/* The last result of the steps below.
+   File 2 only. */
 s32 func_006AF080(void) {
     return D_0024B50C;
 }
 
 /* One step per call: sets up with func_006C97A0, gets the data with func_006CF888 into arg3 and arg2 (refused
    when longer than `limit`), hands it to func_006CF8D8, then closes. The data's size once done, -1 after a failure,
-   0 otherwise. */
+   0 otherwise.
+   File 2 only. */
 s32 func_006AF090(s8 *step, s32 unused, void *arg2, void *arg3, s32 limit) {
     switch (*step) {
     case 0:
@@ -62,7 +64,8 @@ s32 func_006AF090(s8 *step, s32 unused, void *arg2, void *arg3, s32 limit) {
 }
 
 /* The same steps with func_006C97E8 and func_006CA128.
-   @bug: step 11 passes `handle`, which nothing sets. */
+   @bug: step 11 passes `handle`, which nothing sets.
+   File 2 only. */
 s32 func_006AF1D0(s8 *step, s32 unused, void *arg2, void *arg3, s32 limit) {
     /* match: volatile; otherwise the read of the unset local is dropped */
     volatile s32 handle;

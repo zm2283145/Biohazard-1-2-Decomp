@@ -1,17 +1,18 @@
 /* FILE 2 ONLY | menus > collection > listscreen_f2.c */
-/* DEMO.BIN, File 2 only: the list screen after the Collection menu (D_0024B074's models, D_0024B078's
+/* DEMO.BIN, File 2 only: the list screen after the Collection menu (gCollectionWork's models, gShopWork's
    counters). */
 #include "common.h"
 #include "options.h"
 #include "collection.h"
 #include "vu0.h"
 
-extern ShopWork *D_0024B078;
+extern ShopWork *gShopWork;
 extern u32 D_00311D34[];
-extern s32 D_003137FC[];        /* File 2's D_00306590 (Options) at 0x5C; include/options.h lacks File 2's layout */
+extern s32 gOptionsWorkMemory[];        /* File 2's gOptions (Options) at 0x5C; include/options.h lacks File 2's
+                                           layout */
 extern f32 D_00568730[3];
 extern char *D_005684BC[];      /* three prompts */
-extern s32 D_00565540[];
+extern s32 gCollectionFonts[];
 extern s32 D_00565FA4[];
 extern char D_0056BC40[];       /* the screen's picture file */
 
@@ -24,13 +25,13 @@ void destroy_model_nodes_and_parts(void *p);
 void f2_func_001B1E30(void *p);
 void release_assets_by_key_range(s32 id, s32 n);
 void flCompact(void);
-void func_00549B70(s32 a, s32 b, s32 c);
+void Collection_SetFlag(s32 a, s32 b, s32 c);
 void request_bank_twelve_sound_by_event(s32 a);
 void func_0054BDB0(void *items, void *font, s32 n, u32 color);
-void set_font_line_and_advance_size(s32 a);
+void set_font_square_size(s32 a);
 void set_active_font_cursor_xy(s32 x, s32 y);
-void set_active_font_draw_order_word78(s32 a);
-void set_active_font_palette_index_word(s32 a);
+void set_active_font_draw_order(s32 a);
+void set_active_font_palette_index(s32 a);
 void set_active_font_packed_rgba(u32 color);
 void draw_text_at_cursor(char *s);
 
@@ -45,8 +46,8 @@ typedef struct {
     u16 x, y, w, h;
 } UiBox;
 
-extern MenuText2 D_005658C0[];
-extern s32 D_003135F0[];        /* pad buttons (two pads: D_003135F0, D_00313608) */
+extern MenuText2 gCollectionLayout[];
+extern s32 gMenuPad[];        /* pad buttons (two pads: gMenuPad, D_00313608) */
 extern s32 D_00313608[];
 extern u8 D_003137DD[];
 extern s32 D_00565520[];        /* per list, its entries */
@@ -60,44 +61,45 @@ extern u8 D_0056887B[][2];
 extern char D_0056BF10[];
 s32 measure_text_width(char *s);
 void register_unique_render_callback_up(void (*fn)(void));
-void func_001BA7A0(s32 a);
+void AreaFade_Start(s32 a);
 void decode_ff_xor_message_string(char *s, char *out);
-void func_005445E0(s32 sel);
-void func_00544630(s32 sel);
+void CollectionPictures_Enter(s32 sel);
+void CollectionPreview_Enter(s32 sel);
 void func_00544650(ShopWork *w, s32 sel);
 void func_00544670(ShopWork *w, s32 sel);
-s16 func_00549B10(s32 kind, s32 id);
-s16 func_00549B40(s32 kind, s32 id);
-void func_00549C50(ShopWork *w);
-void func_00549DA0(void);
-void func_0054A000(ShopWork *w, s32 next);
-void func_0054A190(ShopWork *w);
-void func_0054A460(ShopWork *w, u16 pad);
-void func_0054A7F0(ShopWork *w, u16 pad);
-void func_0054A950(ShopWork *w, u16 pad);
-void func_0054AAF0(ShopWork *w, u16 pad);
-s32 func_0054AB90(ShopWork *w, s32 closing);
-void func_0054AD70(ShopWork *w);
-void func_0054AF20(ShopWork *w);
-void func_0054B0A0(ShopWork *w);
+s16 CollectionFlagsA_IsSetByte(s32 kind, s32 id);
+s16 CollectionFlagsB_IsSetByte(s32 kind, s32 id);
+void Shop_RunState(ShopWork *w);
+void Shop_DrawScreen(void);
+void Shop_ChangeList(ShopWork *w, s32 next);
+void Shop_ReadPickedEntry(ShopWork *w);
+void Shop_BrowseStep(ShopWork *w, u16 pad);
+void Shop_BuyStep(ShopWork *w, u16 pad);
+void Shop_ConfirmPurchase(ShopWork *w, u16 pad);
+void Shop_CountPointsDown(ShopWork *w, u16 pad);
+s32 Shop_AnimateWindow(ShopWork *w, s32 closing);
+void Shop_DrawPrompts(ShopWork *w);
+void Shop_DrawLeavePrompt(ShopWork *w);
+void Shop_DrawTitle();
 void func_0054B2A0(ShopWork *w);
-void func_0054B8E0(ShopWork *w);
-void func_0054B990(ShopWork *w);
+void Shop_DrawPoints();
+void Shop_DrawBuyWindow(ShopWork *w);
 void func_0054BC60(ShopWork *w, s32 k);
-void func_0054C590(ShopWork *w, u16 pad);
-void func_0054CCB0(ShopWork *w, u16 pad);
-void func_0054D1B0(ShopWork *w);
-void func_0054D550(ShopWork *w, u16 pad);
-void func_0054DA50(ShopWork *w, u16 pad);
+void Shop_PicturesStep(ShopWork *w, u16 pad);
+void Shop_SoundPlayerStep(ShopWork *w, u16 pad);
+void Shop_DrawSoundPlayer(ShopWork *w);
+void Shop_LeaveStep(ShopWork *w, u16 pad);
+void Shop_ApplyAndLeave(ShopWork *w, u16 pad);
 void func_0054DC70(u8 *w, u32 i);
-void func_0054DCE0(ShopWork *w);
+void Shop_DrawPictures(ShopWork *w);
 
-/* Returns the id of entry i of a list. */
+/* Returns the id of entry i of a list.
+   File 2 only. */
 static inline u16 ItemId(ShopItem *list, s32 i) {
     return list[i].id;
 }
 
-/* An item shown from the shop (D_00567F00, five bytes each): its group, then func_0054EA60's four. */
+/* An item shown from the shop (D_00567F00, five bytes each): its group, then MovieSubtitles_Start's four. */
 typedef struct {
     s8 group;
     u8 a, b, c, d;
@@ -413,50 +415,49 @@ extern ShopShow D_00249698;     /* shown after entry 0x89 */
 extern s16 *D_00568440[];       /* per unlocked item: its settings */
 extern UiBox D_00568890[];
 extern s32 D_0024B07C;          /* the D_00567F00 entry being shown (-1) */
-extern u16 D_003137BA[];
-extern u8 D_003137A0[];
-s32 func_00549A20(s32 row, s32 n);
+extern u16 gOptionsScenario[];
+s32 Collection_IsFlagSet(s32 row, s32 n);
 void stop_three_stream_channels(void);
 void configure_stream_channel_level_ramp(s32 a, s32 b, s32 c);
 void unregister_render_callback(void (*fn)(void));
-void func_001AEFE0(s32 a);
+void set_frame_wait_and_remember(s32 a);
 void initialize_model_part_record_arena(s32 a);
 void draw_queued_messages(void);
-void clear_resident_text_queue_work_only(void);
+void clear_message_queue(void);
 void load_font_and_start_text_list(s32 a);
 void select_room_archive(u16 a);
 void play_sound_table_entry(s32 a, s32 b);
 void draw_transition_panel_10(void);
 void func_001C2A50(s32 a, s32 b);
 s32 func_001C2E20(void);
-void func_005442B0(void);
-void func_005445A0(void);
+void draw_scrolling_menu_background(void);
+void Collection_RequestExit(void);
 void func_005447C0(ShopWork *w);
-void func_005485F0(s32 keep);
+void Collection_FreeModels(s32 keep);
 void func_00544B50(void);
 void func_00547C50(s32 a);
 void func_0054C2F0(ShopWork *w);
-void func_0054C930(ShopWork *w, u16 pad);
+void Shop_ShowItem(ShopWork *w, u16 pad);
 void func_0054D770(s32 n);
-void func_0054D7E0(s32 n);
+void CollectionEntry_MarkUnlockedFiles(u32 i);
 void func_0054D970(s32 n);
-void func_0054E2C0(ShopWork *w);
-void func_0054EA60(u8 a, u8 b, u8 c, u8 d);
-void func_0054F130(void);
-s32 func_0055BF40(u8 *a);
-s32 func_0055C190(void);
-s32 func_0055C210(void);
+void UnlockList_Build(ShopWork *w);
+void MovieSubtitles_Start(s32 a, s32 b, s32 c, s32 d);
+void MovieSubtitles_Tick(void);
+s32 start_recorded_scene();
+s32 finish_scene_when_movie_ends(void);
+s32 wait_scene_stream_ready(void);
 void func_0055C2F0(void);
 
 void func_0054D140(ShopWork *w, s32 id);
-void func_00557AF0(MenuText2 *rec, void *font, s32 n, u32 a, u32 b, u32 c, u32 d);
+void draw_shaded_boxes();
 extern char D_0056BFD8[];       /* a setting's format */
 extern char *D_0056849C[];
 extern char *D_005684A0[];
 extern char *D_005684A8[];
 extern char *D_005684C8[];
 char *strcpy(char *d, const char *s);
-void func_0054AE10(void *list, s16 x, s16 y, s32 rows, s32 steps, s32 pos, s32 h);
+void Shop_DrawScrollBar(void *list, s16 x, s16 y, s32 rows, s32 steps, s32 pos, s32 h);
 
 extern char *D_00568484[];
 extern char *D_0056848C[];
@@ -467,10 +468,11 @@ extern char *D_005684AC[];
 extern char *D_005684B0[];
 extern char *D_00568510[];      /* the groups' names */
 extern char D_0056BF60[];       /* the cost's format */
-void copy_multibyte_font_pairs(char *src, char *dst);
+void Text_WidenToDoubleByte();
 
-/* Loads the screen's pictures (rescache 0x2600 on) from its packed file. */
-void func_005447E0(void) {
+/* Loads the screen's pictures (rescache 0x2600 on) from its packed file.
+   File 2 only. */
+void Collection_LoadPictures(void) {
     u8 *out;
     s32 n;
     u8 *file;
@@ -478,12 +480,12 @@ void func_005447E0(void) {
     s32 i;
     char buf[0x100];
 
-    D_00306590.scenario = 0xFFFF;
+    gOptions.scenario = 0xFFFF;
     sprintf(buf, D_0056BC40);
-    file = (u8 *)D_003137FC[0];
+    file = (u8 *)gOptionsWorkMemory[0];
     if (gfx_decode_image_dispatch(buf, file, 0x10001, 0) > 0) {
         n = ((s32 *)file)[1];
-        out = (u8 *)((u32)D_003137FC[0] + 0x180000);
+        out = (u8 *)((u32)gOptionsWorkMemory[0] + 0x180000);
         for (entry = (s32 *)(file + 8), i = 0; i < n; entry += 2, i++) {
             lz_decompress_halfwords(file + *entry, out);
             rescache_alloc_load_variantA(i + 0x2600, out);
@@ -491,19 +493,20 @@ void func_005447E0(void) {
     }
 }
 
-/* Frees the screen's models (those it made when keep is 0) and its textures. */
-void func_005485F0(s32 keep) {
+/* Frees the screen's models (those it made when keep is 0) and its textures.
+   File 2 only. */
+void Collection_FreeModels(s32 keep) {
     s32 i;
 
     if (keep == 0) {
-        release_char_motion_record(D_0024B074->unk16C);
+        release_char_motion_record(gCollectionWork->unk16C);
     }
     for (i = 0; i < 8; i++) {
-        ModelSlot *slot = D_0024B074->slots + i;
+        ModelSlot *slot = gCollectionWork->slots + i;
 
         if (slot != NULL) {
             destroy_model_nodes_and_parts(slot);
-            f2_func_001B1E30(D_0024B074->slots + i);
+            f2_func_001B1E30(gCollectionWork->slots + i);
         }
     }
     release_assets_by_key_range(0x1000, 0x40);
@@ -511,40 +514,43 @@ void func_005485F0(s32 keep) {
     flCompact();
 }
 
-/* The view's start: the eye 550 back, looking at 105 up. */
-void func_00548840(void) {
-    D_0024B074->eye[0] = 0.0f;
-    D_0024B074->eye[1] = 0.0f;
-    D_0024B074->eye[2] = 550;
-    D_0024B074->dist = flvecCalcDistance(D_0024B074->eye, D_00568730);
-    D_0024B074->eye[1] = 105.0f;
-    D_0024B074->unk20CC[0] = D_0024B074->eye[0];
-    D_0024B074->unk20CC[1] = 105.0f;
-    D_0024B074->unk20CC[2] = D_0024B074->eye[2] - 100.0f;
-    D_0024B074->unk20E4[0] = 0.0f;
-    D_0024B074->unk20E4[1] = 0.0f;
-    D_0024B074->unk20E4[2] = 0.0f;
+/* The view's start: the eye 550 back, looking at 105 up.
+   File 2 only. */
+void Collection_ResetView(void) {
+    gCollectionWork->eye[0] = 0.0f;
+    gCollectionWork->eye[1] = 0.0f;
+    gCollectionWork->eye[2] = 550;
+    gCollectionWork->dist = flvecCalcDistance(gCollectionWork->eye, D_00568730);
+    gCollectionWork->eye[1] = 105.0f;
+    gCollectionWork->unk20CC[0] = gCollectionWork->eye[0];
+    gCollectionWork->unk20CC[1] = 105.0f;
+    gCollectionWork->unk20CC[2] = gCollectionWork->eye[2] - 100.0f;
+    gCollectionWork->unk20E4[0] = 0.0f;
+    gCollectionWork->unk20E4[1] = 0.0f;
+    gCollectionWork->unk20E4[2] = 0.0f;
 }
 
-/* Starts the count from the points (at most 999999999), then runs it. */
+/* Starts the count from the points (at most 999999999), then runs it.
+   File 2 only. */
 void func_00549BB0(void) {
-    switch (D_0024B078->step) {
+    switch (gShopWork->step) {
     case 0:
-        D_0024B078->step++;
-        D_0024B078->next = 0;
-        D_0024B078->timer = 30;
-        D_0024B078->done = 0;
-        D_0024B078->unk10 = 0;
-        D_0024B078->points = D_00311D34[0] > 999999999U ? 999999999U : D_00311D34[0];
+        gShopWork->step++;
+        gShopWork->next = 0;
+        gShopWork->timer = 30;
+        gShopWork->done = 0;
+        gShopWork->unk10 = 0;
+        gShopWork->points = D_00311D34[0] > 999999999U ? 999999999U : D_00311D34[0];
     case 1:
-        func_00549C50(D_0024B078);
+        Shop_RunState(gShopWork);
         break;
     }
 }
 
-/* The shop screen's frame: opens (its drawing turned on), waits, then runs its state. */
-void func_00549C50(ShopWork *w) {
-    u16 pad = D_003135F0[0] | D_00313608[0];
+/* The shop screen's frame: opens (its drawing turned on), waits, then runs its state.
+   File 2 only. */
+void Shop_RunState(ShopWork *w) {
+    u16 pad = gMenuPad[0] | D_00313608[0];
 
     switch (w->next) {
     case 0:
@@ -554,12 +560,12 @@ void func_00549C50(ShopWork *w) {
         w->unkA4 = D_00565520[w->unk10];
         switch (w->unk10) {
         case 0:
-            w->n = D_0024B074->unk2254;
+            w->n = gCollectionWork->unk2254;
             break;
         }
-        register_unique_render_callback_up(func_00549DA0);
+        register_unique_render_callback_up(Shop_DrawScreen);
         w->draw = 1;
-        func_001BA7A0(8);
+        AreaFade_Start(8);
         break;
     case 1:
         if (--w->timer <= 0) {
@@ -567,52 +573,53 @@ void func_00549C50(ShopWork *w) {
         }
         break;
     case 2:
-        func_0054A460(w, pad);
+        Shop_BrowseStep(w, pad);
         break;
     case 3:
-        func_0054A7F0(w, pad);
+        Shop_BuyStep(w, pad);
         break;
     case 4:
-        func_0054C590(w, pad);
+        Shop_PicturesStep(w, pad);
         break;
     case 5:
-        func_0054CCB0(w, pad);
+        Shop_SoundPlayerStep(w, pad);
         break;
     case 6:
-        func_0054D550(w, pad);
+        Shop_LeaveStep(w, pad);
         break;
     case 7:
-        func_0054DA50(w, pad);
+        Shop_ApplyAndLeave(w, pad);
         break;
     }
 }
 
 /* The shop screen's drawing callback: its frame, then by state the lists, the picked entry's text and
-   cost, or the windows over them. */
-void func_00549DA0(void) {
+   cost, or the windows over them.
+   File 2 only. */
+void Shop_DrawScreen(void) {
     char buf[0x20];
     ShopWork *w;
     s32 x;
     s32 y;
 
-    if (D_0024B074->mode == 1 && (w = D_0024B078) != NULL) {
-        func_0054B0A0(w);
+    if (gCollectionWork->mode == 1 && (w = gShopWork) != NULL) {
+        Shop_DrawTitle(w);
         if (w->draw != 0) {
             func_0054B2A0(w);
-            func_0054B8E0(w);
+            Shop_DrawPoints(w);
             switch (w->next) {
             case 0:
             case 1:
             case 7:
                 break;
             case 2:
-                func_0054AD70(w);
+                Shop_DrawPrompts(w);
                 if (w->unk2B8 != 0 || w->unk2BC != 0) {
-                    set_active_font_draw_order_word78(-2);
-                    set_active_font_palette_index_word(0);
+                    set_active_font_draw_order(-2);
+                    set_active_font_palette_index(0);
                     set_active_font_packed_rgba(0x80808080);
                     if (measure_text_width(w->text[0]) != 0) {
-                        set_font_line_and_advance_size(0x10);
+                        set_font_square_size(0x10);
                         set_active_font_cursor_xy(0x1C, 0x134);
                         draw_text_at_cursor(w->text[0]);
                         if (w->unk10 != 1 && measure_text_width(w->text[1]) != 0) {
@@ -640,23 +647,23 @@ void func_00549DA0(void) {
                 break;
             case 3:
                 if (w->sub >= 2) {
-                    func_0054B990(w);
+                    Shop_DrawBuyWindow(w);
                     func_0054BC60(w, 0);
                 }
                 break;
             case 4:
                 if (w->sub != 9) {
-                    func_0054DCE0(w);
+                    Shop_DrawPictures(w);
                     func_0054BC60(w, 3);
                 }
                 break;
             case 5:
-                func_0054D1B0(w);
+                Shop_DrawSoundPlayer(w);
                 func_0054BC60(w, 4);
                 break;
             case 6:
                 if (w->sub != 9) {
-                    func_0054AF20(w);
+                    Shop_DrawLeavePrompt(w);
                     func_0054BC60(w, 1);
                 }
                 break;
@@ -665,8 +672,9 @@ void func_00549DA0(void) {
     }
 }
 
-/* Moves to the next or previous list (five of them), keeping the picked row and its page in range. */
-void func_0054A000(ShopWork *w, s32 next) {
+/* Moves to the next or previous list (five of them), keeping the picked row and its page in range.
+   File 2 only. */
+void Shop_ChangeList(ShopWork *w, s32 next) {
     s32 t;
 
     request_bank_twelve_sound_by_event(2);
@@ -683,19 +691,19 @@ void func_0054A000(ShopWork *w, s32 next) {
     }
     switch (w->unk10) {
     case 0:
-        w->n = D_0024B074->unk2254;
+        w->n = gCollectionWork->unk2254;
         break;
     case 1:
-        w->n = D_0024B074->unk224C;
+        w->n = gCollectionWork->unk224C;
         break;
     case 3:
-        w->n = D_0024B074->unk2264;
+        w->n = gCollectionWork->unk2264;
         break;
     case 2:
-        w->n = D_0024B074->unk225C;
+        w->n = gCollectionWork->unk225C;
         break;
     case 4:
-        w->n = D_0024B074->unk226C;
+        w->n = gCollectionWork->unk226C;
         break;
     }
     w->text[0][0] = 0;
@@ -716,10 +724,12 @@ void func_0054A000(ShopWork *w, s32 next) {
     w->unkA4 = D_00565520[w->unk10];
 }
 
-/* Reads the picked entry: its two text lines, its cost and what func_00549B10 and func_00549B40 say
-   of it. */
+/* Reads the picked entry: its two text lines, its cost and what CollectionFlagsA_IsSetByte and
+   CollectionFlagsB_IsSetByte say
+   of it.
+   File 2 only. */
 /* match: one unsigned copy of sel per case, and a pointer per list type, give the original's registers. */
-void func_0054A190(ShopWork *w) {
+void Shop_ReadPickedEntry(ShopWork *w) {
     s32 id;
     s32 a;
     s32 b;
@@ -736,16 +746,16 @@ void func_0054A190(ShopWork *w) {
         w->unk2B8 = 0;
         w->unk2BC = 0;
         id = ItemId((ShopItem *)w->unkA4, w->sel);
-        a = (s8)func_00549B10(w->unk10, id);
-        b = (s8)func_00549B40(w->unk10, id);
+        a = (s8)CollectionFlagsA_IsSetByte(w->unk10, id);
+        b = (s8)CollectionFlagsB_IsSetByte(w->unk10, id);
         if (a != 0 || b != 0) {
             switch (w->unk10) {
             case 0:
                 {
                 u32 i = w->sel;
 
-                if (i < D_0024B074->unk2254) {
-                    f = D_0024B074->unk2250;
+                if (i < gCollectionWork->unk2254) {
+                    f = gCollectionWork->unk2250;
 
                     f += i;
 
@@ -762,8 +772,8 @@ void func_0054A190(ShopWork *w) {
                 {
                 u32 i = w->sel;
 
-                if (i < D_0024B074->unk224C) {
-                    e = D_0024B074->unk2248;
+                if (i < gCollectionWork->unk224C) {
+                    e = gCollectionWork->unk2248;
 
                     e += i;
 
@@ -780,8 +790,8 @@ void func_0054A190(ShopWork *w) {
                 {
                 u32 i = w->sel;
 
-                if (i < D_0024B074->unk225C) {
-                    r = D_0024B074->unk2258;
+                if (i < gCollectionWork->unk225C) {
+                    r = gCollectionWork->unk2258;
 
                     r += i;
 
@@ -798,8 +808,8 @@ void func_0054A190(ShopWork *w) {
                 {
                 u32 i = w->sel;
 
-                if (i < D_0024B074->unk2264) {
-                    r = D_0024B074->unk2260;
+                if (i < gCollectionWork->unk2264) {
+                    r = gCollectionWork->unk2260;
 
                     r += i;
 
@@ -816,8 +826,8 @@ void func_0054A190(ShopWork *w) {
                 {
                 u32 i = w->sel;
 
-                if (i < D_0024B074->unk226C) {
-                    r = D_0024B074->unk2268;
+                if (i < gCollectionWork->unk226C) {
+                    r = gCollectionWork->unk2268;
 
                     r += i;
 
@@ -837,12 +847,13 @@ void func_0054A190(ShopWork *w) {
 }
 
 /* The browsing state: the left stick's directions move the pick (4, 8 by one, 1, 2 by a row of eight),
-   0x800 and 0x400 the list, 0x20 opens the picked entry, 0x10 leaves. */
-void func_0054A460(ShopWork *w, u16 pad) {
+   0x800 and 0x400 the list, 0x20 opens the picked entry, 0x10 leaves.
+   File 2 only. */
+void Shop_BrowseStep(ShopWork *w, u16 pad) {
     s32 i;
     u16 id;
 
-    func_0054A190(w);
+    Shop_ReadPickedEntry(w);
     if (pad & 4) {
         if (--w->sel < 0) {
             w->sel = 0;
@@ -898,21 +909,21 @@ void func_0054A460(ShopWork *w, u16 pad) {
         }
         return;
     } else if (pad & 0x800) {
-        func_0054A000(w, 0);
+        Shop_ChangeList(w, 0);
     } else if (pad & 0x400) {
-        func_0054A000(w, 1);
+        Shop_ChangeList(w, 1);
     } else {
         if (pad & 0x20) {
             id = ItemId((ShopItem *)w->unkA4, w->sel);
-            if (func_00549B40(w->unk10, id)) {
+            if (CollectionFlagsB_IsSetByte(w->unk10, id)) {
                 switch (w->unk10) {
                 case 0:
                     request_bank_twelve_sound_by_event(1);
-                    func_005445E0(w->sel);
+                    CollectionPictures_Enter(w->sel);
                     return;
                 case 1:
                     request_bank_twelve_sound_by_event(1);
-                    func_00544630(w->sel);
+                    CollectionPreview_Enter(w->sel);
                     return;
                 case 3:
                     request_bank_twelve_sound_by_event(1);
@@ -926,7 +937,7 @@ void func_0054A460(ShopWork *w, u16 pad) {
                     return;
                 }
             }
-            if (func_00549B10(w->unk10, id)) {
+            if (CollectionFlagsA_IsSetByte(w->unk10, id)) {
                 request_bank_twelve_sound_by_event(1);
                 w->next = 3;
                 w->sub = 0;
@@ -934,7 +945,7 @@ void func_0054A460(ShopWork *w, u16 pad) {
                 return;
             }
         }
-        if (D_003135F0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             w->next = 6;
             w->sub = 0;
             request_bank_twelve_sound_by_event(7);
@@ -942,8 +953,9 @@ void func_0054A460(ShopWork *w, u16 pad) {
     }
 }
 
-/* The buying screen: opens its window, asks, counts the points down, closes. */
-void func_0054A7F0(ShopWork *w, u16 pad) {
+/* The buying screen: opens its window, asks, counts the points down, closes.
+   File 2 only. */
+void Shop_BuyStep(ShopWork *w, u16 pad) {
     switch (w->sub) {
     case 0:
         w->sub++;
@@ -962,16 +974,16 @@ void func_0054A7F0(ShopWork *w, u16 pad) {
             w->subStep++;
             w->anim = 0;
         }
-        if (func_0054AB90(w, 0) != 0) {
+        if (Shop_AnimateWindow(w, 0) != 0) {
             w->sub++;
             w->subStep = 0;
         }
         break;
     case 3:
-        func_0054A950(w, pad);
+        Shop_ConfirmPurchase(w, pad);
         break;
     case 4:
-        func_0054AAF0(w, pad);
+        Shop_CountPointsDown(w, pad);
         break;
     case 5:
         if (--w->timer <= 0) {
@@ -990,7 +1002,7 @@ void func_0054A7F0(ShopWork *w, u16 pad) {
             w->subStep++;
             w->anim = 0;
         }
-        if (func_0054AB90(w, 1) != 0) {
+        if (Shop_AnimateWindow(w, 1) != 0) {
             w->next = 2;
             w->sub = 2;
             w->subStep = 0;
@@ -1000,8 +1012,9 @@ void func_0054A7F0(ShopWork *w, u16 pad) {
 }
 
 /* The yes/no prompt: buys when the points cover the cost (the count down's speed from it), else
-   says no. */
-void func_0054A950(ShopWork *w, u16 pad) {
+   says no.
+   File 2 only. */
+void Shop_ConfirmPurchase(ShopWork *w, u16 pad) {
     u32 v;
 
     if (pad & 0xC) {
@@ -1043,22 +1056,24 @@ void func_0054A950(ShopWork *w, u16 pad) {
     }
 }
 
-/* One step of the points counting down to unk34; button 0x20 jumps there. */
-void func_0054AAF0(ShopWork *w, u16 pressed) {
+/* One step of the points counting down to unk34; button 0x20 jumps there.
+   File 2 only. */
+void Shop_CountPointsDown(ShopWork *w, u16 pressed) {
     w->points -= w->speed;
     if (w->points <= w->unk34 || (pressed & 0x20)) {
         w->sub = 6;
         w->timer = 10;
         D_00311D34[0] = w->unk34;
         w->points = w->unk34;
-        func_00549B70(w->unk10, w->unk2B4, 1);
+        Collection_SetFlag(w->unk10, w->unk2B4, 1);
         w->done = 1;
     }
     request_bank_twelve_sound_by_event(3);
 }
 
-/* The window's opening (closing 0) or closing animation; 1 when done. */
-s32 func_0054AB90(ShopWork *w, s32 closing) {
+/* The window's opening (closing 0) or closing animation; 1 when done.
+   File 2 only. */
+s32 Shop_AnimateWindow(ShopWork *w, s32 closing) {
     s32 done = 0;
 
     if (closing != 0) {
@@ -1130,20 +1145,21 @@ s32 func_0054AB90(ShopWork *w, s32 closing) {
     return done;
 }
 
-/* The three prompts along the bottom. */
+/* The three prompts along the bottom.
+   File 2 only. */
 /* match: with constant propagation the original's pointer to the prompts (kept in a saved register) is
    folded away. */
 #pragma push
 #pragma opt_propagation off
-void func_0054AD70(ShopWork *w) {
+void Shop_DrawPrompts(ShopWork *w) {
     char **prompt;
 
-    func_0054BDB0(D_00565FA4, D_00565540, 3, -1);
+    func_0054BDB0(D_00565FA4, gCollectionFonts, 3, -1);
     prompt = D_005684BC;
-    set_active_font_draw_order_word78(-2);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
-    set_font_line_and_advance_size(0x12);
+    set_font_square_size(0x12);
     set_active_font_cursor_xy(0xC8, 0x1A8);
     draw_text_at_cursor(prompt[0]);
     set_active_font_cursor_xy(0x160, 0x1A8);
@@ -1154,9 +1170,10 @@ void func_0054AD70(ShopWork *w) {
 #pragma pop
 
 /* A scroll bar: a knob of rows - steps blocks (at least one) at x, placed pos of the way down h from
-   y. */
-void func_0054AE10(void *list, s16 x, s16 y, s32 rows, s32 steps, s32 pos, s32 h) {
-    MenuText2 rec = D_005658C0[103];
+   y.
+   File 2 only. */
+void Shop_DrawScrollBar(void *list, s16 x, s16 y, s32 rows, s32 steps, s32 pos, s32 h) {
+    MenuText2 rec = gCollectionLayout[103];
     s32 i;
     s32 n;
 
@@ -1168,38 +1185,39 @@ void func_0054AE10(void *list, s16 x, s16 y, s32 rows, s32 steps, s32 pos, s32 h
     rec.y = (f32)pos * ((f32)((s16)h - n * 8) / (f32)steps);
     rec.y += y;
     for (i = 0; i < n; i++) {
-        func_0054BDB0(&rec, D_00565540, 1, -1);
+        func_0054BDB0(&rec, gCollectionFonts, 1, -1);
         rec.y += 8;
     }
 }
 
-/* The yes/no window over the list (unk80 2: with the cursor and the three prompts). */
+/* The yes/no window over the list (unk80 2: with the cursor and the three prompts).
+   File 2 only. */
 /* match: without these the original's prompt pointer (kept in a saved register) is folded away, and
    -1 is kept in one. */
 #pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off
-void func_0054AF20(ShopWork *w) {
+void Shop_DrawLeavePrompt(ShopWork *w) {
     MenuText2 rec;
     char **msg;
 
     switch (w->unk80) {
     case 1:
-        func_0054BDB0(D_00565F18, D_00565540, 9, -1);
+        func_0054BDB0(D_00565F18, gCollectionFonts, 9, -1);
         break;
     case 2:
-        func_0054BDB0(D_00565F18, D_00565540, 9, -1);
-        rec = D_005658C0[63];
+        func_0054BDB0(D_00565F18, gCollectionFonts, 9, -1);
+        rec = gCollectionLayout[63];
         rec.y = 0xDC;
         if (w->cursor != 0) {
             rec.x += 0x80;
         }
-        func_0054BDB0(&rec, D_00565540, 1, -1);
+        func_0054BDB0(&rec, gCollectionFonts, 1, -1);
         msg = D_00568488;
-        set_active_font_draw_order_word78(-2);
-        set_active_font_palette_index_word(0);
+        set_active_font_draw_order(-2);
+        set_active_font_palette_index(0);
         set_active_font_packed_rgba(0x80808080);
-        set_font_line_and_advance_size(0x14);
+        set_font_square_size(0x14);
         set_active_font_cursor_xy((0x280 - measure_text_width(msg[0]) * 20 / 2) / 2, 0xC8);
         draw_text_at_cursor(msg[0]);
         set_active_font_cursor_xy(0xEE, 0xDC);
@@ -1211,26 +1229,28 @@ void func_0054AF20(ShopWork *w) {
 }
 #pragma pop
 
-/* The list tabs: all five dim, then the picked one's two pictures lit. */
-void func_0054B150(ShopWork *w) {
+/* The list tabs: all five dim, then the picked one's two pictures lit.
+   File 2 only. */
+void Shop_DrawTabs(ShopWork *w) {
     s8 i;
 
     for (i = 4; i >= 0; i--) {
-        func_0054BDB0(&D_005658C0[D_00568870[i][0]], D_00565540, 1, 0xFF808080);
-        func_0054BDB0(&D_005658C0[D_00568870[i][1]], D_00565540, 1, 0xFF808080);
+        func_0054BDB0(&gCollectionLayout[D_00568870[i][0]], gCollectionFonts, 1, 0xFF808080);
+        func_0054BDB0(&gCollectionLayout[D_00568870[i][1]], gCollectionFonts, 1, 0xFF808080);
     }
-    func_0054BDB0(&D_005658C0[D_0056887A[w->unk10][0]], D_00565540, 1, -1);
-    func_0054BDB0(&D_005658C0[D_0056887B[w->unk10][0]], D_00565540, 1, -1);
+    func_0054BDB0(&gCollectionLayout[D_0056887A[w->unk10][0]], gCollectionFonts, 1, -1);
+    func_0054BDB0(&gCollectionLayout[D_0056887B[w->unk10][0]], gCollectionFonts, 1, -1);
 }
 
 /* The buying window: the yes/no question over the picked entry, its two lines and the cost (state 2),
    and the not-enough-points notice (unk84). */
 /* match: without these the prompts' pointers (kept in saved registers) are folded away. */
-/* @bug: y is set only when the first line shows (the original's delay slot sets it either way). */
+/* @bug: y is set only when the first line shows (the original's delay slot sets it either way).
+   File 2 only. */
 #pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off
-void func_0054B990(ShopWork *w) {
+void Shop_DrawBuyWindow(ShopWork *w) {
     char text[0x100];
     char conv[0x100];
     MenuText2 rec;
@@ -1241,19 +1261,19 @@ void func_0054B990(ShopWork *w) {
 
     switch (w->unk80) {
     case 1:
-        func_0054BDB0(&D_005658C0[48], D_00565540, 9, -1);
+        func_0054BDB0(&gCollectionLayout[48], gCollectionFonts, 9, -1);
         break;
     case 2:
-        func_0054BDB0(&D_005658C0[48], D_00565540, 9, -1);
-        rec = D_005658C0[63];
+        func_0054BDB0(&gCollectionLayout[48], gCollectionFonts, 9, -1);
+        rec = gCollectionLayout[63];
         if (w->cursor != 0) {
             rec.x += 0x80;
         }
-        func_0054BDB0(&rec, D_00565540, 1, -1);
-        set_active_font_draw_order_word78(-2);
-        set_active_font_palette_index_word(0);
+        func_0054BDB0(&rec, gCollectionFonts, 1, -1);
+        set_active_font_draw_order(-2);
+        set_active_font_palette_index(0);
         set_active_font_packed_rgba(0x80808080);
-        set_font_line_and_advance_size(0x14);
+        set_font_square_size(0x14);
         msg = D_00568498;
         set_active_font_cursor_xy((0x280 - measure_text_width(msg[0]) * 20 / 2) / 2, 0xE6);
         draw_text_at_cursor(msg[0]);
@@ -1262,7 +1282,7 @@ void func_0054B990(ShopWork *w) {
         draw_text_at_cursor(msg[0]);
         set_active_font_cursor_xy(0x16E, 0xFA);
         draw_text_at_cursor(msg[1]);
-        set_font_line_and_advance_size(0x10);
+        set_font_square_size(0x10);
         line = w->text[0];
         if (measure_text_width(line) != 0) {
             y = 0xA8;
@@ -1278,7 +1298,7 @@ void func_0054B990(ShopWork *w) {
                 draw_text_at_cursor(line);
             }
         }
-        set_font_line_and_advance_size(0x14);
+        set_font_square_size(0x14);
         set_active_font_cursor_xy(0x1E0, 0xA8);
         draw_text_at_cursor(D_005684B4[0]);
         cost = w->cost;
@@ -1286,14 +1306,14 @@ void func_0054B990(ShopWork *w) {
             cost = 0;
         }
         sprintf(text, D_0056BF60, cost);
-        copy_multibyte_font_pairs(text, conv);
+        Text_WidenToDoubleByte(text, conv);
         set_active_font_cursor_xy(0x140, 0xA8);
         draw_text_at_cursor(conv);
         break;
     }
     set_active_font_packed_rgba(0x80808080);
     if (w->unk84 != 0) {
-        func_0054BDB0(&D_005658C0[57], D_00565540, 6, -1);
+        func_0054BDB0(&gCollectionLayout[57], gCollectionFonts, 6, -1);
         set_active_font_cursor_xy(0x148, 0x114);
         draw_text_at_cursor(D_00568484[0]);
     }
@@ -1301,7 +1321,8 @@ void func_0054B990(ShopWork *w) {
 #pragma pop
 
 /* One of the yes/no window's boxes (D_00568890[k]) growing open: across over unk70, down over
-   unk74, faded by unk78. */
+   unk74, faded by unk78.
+   File 2 only. */
 #ifdef NON_MATCHING   /* the load order of the box's fields; one mask short */
 void func_0054BC60(ShopWork *w, s32 k) {
     MenuText2 rec;
@@ -1334,13 +1355,14 @@ void func_0054BC60(ShopWork *w, s32 k) {
         rec.id = 0;
         rec.kind = 1;
         rec.flip = 0;
-        func_0054BDB0(&rec, D_00565540, 1, (w->unk78 << 24) | 0xFFFFFF);
+        func_0054BDB0(&rec, gCollectionFonts, 1, (w->unk78 << 24) | 0xFFFFFF);
     }
 }
 #endif
 
 /* Sorts the unlocked items of D_00564FC0 into the seven groups (by D_00567F00's group), keeping
-   sel's item picked. */
+   sel's item picked.
+   File 2 only. */
 #ifdef NON_MATCHING   /* the group pointer and count the original keeps; registers */
 void func_0054C2F0(ShopWork *w) {
     ShopUnlock *u;
@@ -1359,7 +1381,7 @@ void func_0054C2F0(ShopWork *w) {
     u = D_00564FC0;
     count = D_0056493C[0];
     for (i = 0; i < count; i++, u++) {
-        if (func_00549A20(2, u->id) != 0) {
+        if (Collection_IsFlagSet(2, u->id) != 0) {
             for (j = 0; j < 7; j++) {
                 if (w->groups[j].id == D_00567F00[u->show].group || w->groups[j].id == -1) {
                     w->groups[j].id = D_00567F00[u->show].group;
@@ -1399,8 +1421,9 @@ void func_0054C2F0(ShopWork *w) {
 }
 #endif
 
-/* The items' screen: opens, picks a group, then one of its rows, shows it, closes. */
-void func_0054C590(ShopWork *w, u16 pad) {
+/* The items' screen: opens, picks a group, then one of its rows, shows it, closes.
+   File 2 only. */
+void Shop_PicturesStep(ShopWork *w, u16 pad) {
     switch (w->sub) {
     case 0:
         w->sub++;
@@ -1421,7 +1444,7 @@ void func_0054C590(ShopWork *w, u16 pad) {
             w->subStep++;
             w->anim = 0;
         }
-        if (func_0054AB90(w, 0) != 0) {
+        if (Shop_AnimateWindow(w, 0) != 0) {
             w->sub = 8;
             w->subStep = 0;
         }
@@ -1450,12 +1473,12 @@ void func_0054C590(ShopWork *w, u16 pad) {
                 w->unk54++;
             }
         }
-        if (D_003135F0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             w->sub = 8;
             w->unk58 = 0;
             w->unk50 = 0;
             request_bank_twelve_sound_by_event(1);
-        } else if (D_003135F0[0] & 0x10) {
+        } else if (gMenuPad[0] & 0x10) {
             request_bank_twelve_sound_by_event(7);
             w->sub = 10;
             w->subStep = 0;
@@ -1486,21 +1509,21 @@ void func_0054C590(ShopWork *w, u16 pad) {
                 w->unk58++;
             }
         }
-        if (D_003135F0[0] & 0x20) {
-            unregister_render_callback(func_005442B0);
-            unregister_render_callback(func_00549DA0);
+        if (gMenuPad[0] & 0x20) {
+            unregister_render_callback(draw_scrolling_menu_background);
+            unregister_render_callback(Shop_DrawScreen);
             w->sub++;
             w->subStep = 0;
             w->unk7C = 1;
             request_bank_twelve_sound_by_event(1);
-        } else if (D_003135F0[0] & 0x10) {
+        } else if (gMenuPad[0] & 0x10) {
             w->sub = 3;
             w->subStep = 0;
             request_bank_twelve_sound_by_event(7);
         }
         break;
     case 9:
-        func_0054C930(w, pad);
+        Shop_ShowItem(w, pad);
         break;
     case 10:
         if (--w->timer <= 0) {
@@ -1515,34 +1538,35 @@ void func_0054C590(ShopWork *w, u16 pad) {
         }
         w->text[0][0] = 0;
         w->text[1][0] = 0;
-        if (func_0054AB90(w, 1) != 0) {
+        if (Shop_AnimateWindow(w, 1) != 0) {
             func_005447C0(w);
         }
         break;
     }
 }
 
-/* Shows the picked row's item: its picture or movie (func_0054EA60, func_0055BF40) until a button,
-   0x30 or its end; then back to the list. */
+/* Shows the picked row's item: its picture or movie (MovieSubtitles_Start, start_recorded_scene) until a button,
+   0x30 or its end; then back to the list.
+   File 2 only. */
 /* match: with constant propagation the pointer to D_00249698 becomes gp offsets. */
 #pragma push
 #pragma opt_propagation off
-void func_0054C930(ShopWork *w, u16 pad) {
+void Shop_ShowItem(ShopWork *w, u16 pad) {
     ShopShow *e;
 
     switch (w->subStep) {
     case 0:
-        func_005485F0(0);
+        Collection_FreeModels(0);
         D_0024B07C = w->groups[w->unk4C].rows[w->unk50];
-        func_001AEFE0(1);
+        set_frame_wait_and_remember(1);
         stop_three_stream_channels();
         w->unk98 = 0;
         w->unk9C = 0;
         w->subStep++;
         w->timer = 10;
-        D_0024B074->unk22E0 = 0;
+        gCollectionWork->unk22E0 = 0;
         e = &D_00567F00[D_0024B07C];
-        func_0054EA60(e->a, e->b, e->c, e->d);
+        MovieSubtitles_Start(e->a, e->b, e->c, e->d);
         break;
     case 1:
         if (--w->timer == 0) {
@@ -1550,7 +1574,7 @@ void func_0054C930(ShopWork *w, u16 pad) {
         }
         break;
     case 2:
-        if (func_0055BF40(&D_00567F00[D_0024B07C].a) == -1) {
+        if (start_recorded_scene(&D_00567F00[D_0024B07C].a) == -1) {
             w->subStep = 6;
         } else {
             w->subStep++;
@@ -1558,7 +1582,7 @@ void func_0054C930(ShopWork *w, u16 pad) {
         }
         break;
     case 3:
-        if (func_0055C210() != 0) {
+        if (wait_scene_stream_ready() != 0) {
             w->subStep++;
         } else {
             w->timer++;
@@ -1570,12 +1594,12 @@ void func_0054C930(ShopWork *w, u16 pad) {
         }
         break;
     case 4:
-        func_0054F130();
-        if (func_0055C190() != 0) {
+        MovieSubtitles_Tick();
+        if (finish_scene_when_movie_ends() != 0) {
             w->timer = 10;
             w->subStep++;
-        } else if ((D_0024B07C == 0 && D_0024B074->unk22E0 / 60 * 30 >= 0x1848) || (D_003135F0[0] & 0x30)) {
-            clear_resident_text_queue_work_only();
+        } else if ((D_0024B07C == 0 && gCollectionWork->unk22E0 / 60 * 30 >= 0x1848) || (gMenuPad[0] & 0x30)) {
+            clear_message_queue();
             unregister_render_callback(draw_queued_messages);
             func_0055C2F0();
             w->timer = 10;
@@ -1586,8 +1610,8 @@ void func_0054C930(ShopWork *w, u16 pad) {
         if (--w->timer == 0) {
             if (D_0024B07C == 0x89) {
                 e = &D_00249698;
-                func_0054EA60(e->a, e->b, e->c, e->d);
-                if (func_0055BF40(&D_00249698.a) == -1) {
+                MovieSubtitles_Start(e->a, e->b, e->c, e->d);
+                if (start_recorded_scene(&D_00249698.a) == -1) {
                     w->subStep++;
                     w->timer = 0x10;
                 } else {
@@ -1603,34 +1627,36 @@ void func_0054C930(ShopWork *w, u16 pad) {
         break;
     case 6:
         if (--w->timer == 0) {
-            clear_resident_text_queue_work_only();
+            clear_message_queue();
             unregister_render_callback(draw_queued_messages);
             load_font_and_start_text_list(7);
-            register_unique_render_callback_up(func_005442B0);
-            register_unique_render_callback_up(func_00549DA0);
-            D_003137BA[0] = 0xFFFF;
-            select_room_archive(D_003137BA[0]);
+            register_unique_render_callback_up(draw_scrolling_menu_background);
+            register_unique_render_callback_up(Shop_DrawScreen);
+            gOptionsScenario[0] = 0xFFFF;
+            select_room_archive(gOptionsScenario[0]);
             w->sub = 8;
             w->subStep = 0;
-            func_001AEFE0(0);
+            set_frame_wait_and_remember(0);
             initialize_model_part_record_arena(0x400);
-            D_0024B074->unkE8 = 0;
+            gCollectionWork->unkE8 = 0;
             func_00547C50(0);
-            D_003137A0[0] = 0;
+            gOptions.inGame = 0;
         }
         break;
     }
 }
 #pragma pop
 
-/* Returns halfword i of a table. */
+/* Returns halfword i of a table.
+   File 2 only. */
 static inline s16 At16(s16 *p, s32 i) {
     return p[i];
 }
 
 /* The unlocked items' screen: picks one and its setting, and applies it (those below 6 after a
-   fade). */
-void func_0054CCB0(ShopWork *w, u16 pad) {
+   fade).
+   File 2 only. */
+void Shop_SoundPlayerStep(ShopWork *w, u16 pad) {
     s16 *u;
 
     switch (w->sub) {
@@ -1641,7 +1667,7 @@ void func_0054CCB0(ShopWork *w, u16 pad) {
         w->unk78 = 0;
         w->unk7C = 0;
         w->unk90 = 0;
-        func_0054E2C0(w);
+        UnlockList_Build(w);
         break;
     case 1:
         if (--w->timer <= 0) {
@@ -1654,7 +1680,7 @@ void func_0054CCB0(ShopWork *w, u16 pad) {
             w->subStep++;
             w->anim = 0;
         }
-        if (func_0054AB90(w, 0) != 0) {
+        if (Shop_AnimateWindow(w, 0) != 0) {
             w->sub++;
             w->subStep = 0;
         }
@@ -1697,7 +1723,7 @@ void func_0054CCB0(ShopWork *w, u16 pad) {
                     w->shown[w->pick].unk2 = 0;
                 }
             }
-            if (D_003135F0[0] & 0x20) {
+            if (gMenuPad[0] & 0x20) {
                 request_bank_twelve_sound_by_event(1);
                 w->unk7C = 1;
                 u = D_00568440[w->shown[w->pick].id];
@@ -1709,7 +1735,7 @@ void func_0054CCB0(ShopWork *w, u16 pad) {
                 } else {
                     play_sound_table_entry(u[1], At16(u, w->shown[w->pick].unk2 + 2));
                 }
-            } else if (D_003135F0[0] & 0x10) {
+            } else if (gMenuPad[0] & 0x10) {
                 request_bank_twelve_sound_by_event(7);
                 w->sub++;
                 w->subStep = 0;
@@ -1724,7 +1750,7 @@ void func_0054CCB0(ShopWork *w, u16 pad) {
             }
             break;
         case 2:
-            if (D_003135F0[0] & 0x30) {
+            if (gMenuPad[0] & 0x30) {
                 w->subStep++;
                 w->timer = 0xF;
                 configure_stream_channel_level_ramp(0, 0, 0x14);
@@ -1754,7 +1780,7 @@ void func_0054CCB0(ShopWork *w, u16 pad) {
         }
         w->text[0][0] = 0;
         w->text[1][0] = 0;
-        if (func_0054AB90(w, 1) != 0) {
+        if (Shop_AnimateWindow(w, 1) != 0) {
             func_005447C0(w);
         }
         break;
@@ -1762,9 +1788,10 @@ void func_0054CCB0(ShopWork *w, u16 pad) {
 }
 
 /* The items' screen drawn: the window, and in state 2 the four items from pickTop with their
-   settings, the cursor, scroll bar and prompts. */
+   settings, the cursor, scroll bar and prompts.
+   File 2 only. */
 /* match: width also holds the name's x. */
-void func_0054D1B0(ShopWork *w) {
+void Shop_DrawSoundPlayer(ShopWork *w) {
     char buf[0x100];
     MenuText2 rec;
     u32 i;
@@ -1773,30 +1800,30 @@ void func_0054D1B0(ShopWork *w) {
     s32 k;
     s32 idx;
 
-    set_active_font_draw_order_word78(-2);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
-    set_font_line_and_advance_size(0x10);
+    set_font_square_size(0x10);
     switch (w->unk80) {
     case 1:
-        func_0054BDB0(&D_005658C0[88], D_00565540, 0xB, -1);
+        func_0054BDB0(&gCollectionLayout[88], gCollectionFonts, 0xB, -1);
         break;
     case 2:
-        func_0054BDB0(&D_005658C0[88], D_00565540, 3, -1);
+        func_0054BDB0(&gCollectionLayout[88], gCollectionFonts, 3, -1);
         if (w->unk90 == 0) {
-            rec = D_005658C0[105];
+            rec = gCollectionLayout[105];
             rec.y += (s16)((w->pick - w->pickTop) * 0x18);
-            func_00557AF0(&rec, D_00565540, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
-            rec = D_005658C0[125];
+            draw_shaded_boxes(&rec, gCollectionFonts, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
+            rec = gCollectionLayout[125];
             rec.y += (s16)((w->pick - w->pickTop) * 0x18);
-            func_00557AF0(&rec, D_00565540, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
+            draw_shaded_boxes(&rec, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
         }
-        func_0054BDB0(&D_005658C0[91], D_00565540, 8, -1);
+        func_0054BDB0(&gCollectionLayout[91], gCollectionFonts, 8, -1);
         n = w->nShown - 4;
         if (n < 0) {
             n = 0;
         }
-        func_0054AE10(w, 0x204, 0xB8, 7, (s16)n, (s16)w->pickTop, 0x38);
+        Shop_DrawScrollBar(w, 0x204, 0xB8, 7, (s16)n, (s16)w->pickTop, 0x38);
         for (i = 0; i < 4; i++) {
             idx = w->pickTop + i;
             if (idx >= w->nShown) {
@@ -1818,7 +1845,7 @@ void func_0054D1B0(ShopWork *w) {
             set_active_font_cursor_xy(0x186, i * 0x18 + 0xAA);
             draw_text_at_cursor(buf);
         }
-        func_0054BDB0(&D_005658C0[110], D_00565540, 4, -1);
+        func_0054BDB0(&gCollectionLayout[110], gCollectionFonts, 4, -1);
         strcpy(buf, D_0056849C[0]);
         set_active_font_cursor_xy(0xA2, 0x108);
         draw_text_at_cursor(buf);
@@ -1835,8 +1862,9 @@ void func_0054D1B0(ShopWork *w) {
     }
 }
 
-/* The leaving prompt: yes fades out and leaves the shop, no goes back. */
-void func_0054D550(ShopWork *w, u16 pad) {
+/* The leaving prompt: yes fades out and leaves the shop, no goes back.
+   File 2 only. */
+void Shop_LeaveStep(ShopWork *w, u16 pad) {
     switch (w->sub) {
     case 0:
         w->sub++;
@@ -1854,17 +1882,17 @@ void func_0054D550(ShopWork *w, u16 pad) {
             w->subStep++;
             w->anim = 0;
         }
-        if (func_0054AB90(w, 0) != 0) {
+        if (Shop_AnimateWindow(w, 0) != 0) {
             w->sub++;
             w->subStep = 0;
         }
         break;
     case 3:
-        if (D_003135F0[0] & 0xC) {
+        if (gMenuPad[0] & 0xC) {
             w->cursor ^= 1;
             request_bank_twelve_sound_by_event(0);
         }
-        if (D_003135F0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             if (w->cursor != 0) {
                 w->sub++;
                 w->subStep = 0;
@@ -1877,8 +1905,8 @@ void func_0054D550(ShopWork *w, u16 pad) {
             w->timer = 0x1E;
             configure_stream_channel_level_ramp(0, 0, 0xA);
             request_bank_twelve_sound_by_event(1);
-            func_001BA7A0(7);
-        } else if (D_003135F0[0] & 0x10) {
+            AreaFade_Start(7);
+        } else if (gMenuPad[0] & 0x10) {
             w->sub++;
             w->subStep = 0;
             w->timer = 5;
@@ -1896,7 +1924,7 @@ void func_0054D550(ShopWork *w, u16 pad) {
             w->subStep++;
             w->anim = 0;
         }
-        if (func_0054AB90(w, 1) != 0) {
+        if (Shop_AnimateWindow(w, 1) != 0) {
             func_005447C0(w);
         }
         break;
@@ -1911,8 +1939,9 @@ void func_0054D550(ShopWork *w, u16 pad) {
 }
 
 /* Leaving the shop: applies the bought items (rows 1 and 4), saves if anything changed, then fades
-   out. */
-void func_0054DA50(ShopWork *w, u16 pad) {
+   out.
+   File 2 only. */
+void Shop_ApplyAndLeave(ShopWork *w, u16 pad) {
     s32 i;
     s32 j;
 
@@ -1920,32 +1949,32 @@ void func_0054DA50(ShopWork *w, u16 pad) {
     case 0:
         for (i = 0; i < 5; i++) {
             for (j = 0; j < 32; j++) {
-                if (func_00549A20(1, j + i * 32)) {
+                if (Collection_IsFlagSet(1, j + i * 32)) {
                     if (j + i * 32 < 0x16) {
                         func_0054D770(j + i * 32);
                     } else {
-                        func_0054D7E0(j + i * 32);
+                        CollectionEntry_MarkUnlockedFiles(j + i * 32);
                     }
                 }
             }
         }
         for (i = 0; i < 5; i++) {
             for (j = 0; j < 32; j++) {
-                if (func_00549A20(4, j + i * 32)) {
+                if (Collection_IsFlagSet(4, j + i * 32)) {
                     func_0054D970(j + i * 32);
                 }
             }
         }
         if (w->done != 0) {
             w->sub++;
-            unregister_render_callback(func_00549DA0);
-            unregister_render_callback(func_005442B0);
+            unregister_render_callback(Shop_DrawScreen);
+            unregister_render_callback(draw_scrolling_menu_background);
             unregister_render_callback(func_00544B50);
             register_unique_render_callback_up(draw_transition_panel_10);
-            func_001BA7A0(8);
+            AreaFade_Start(8);
             w->timer = 0x10;
         } else {
-            func_005445A0();
+            Collection_RequestExit();
         }
         break;
     case 1:
@@ -1957,7 +1986,7 @@ void func_0054DA50(ShopWork *w, u16 pad) {
         break;
     case 2:
         if (func_001C2E20() == 0) {
-            func_001BA7A0(7);
+            AreaFade_Start(7);
             w->timer = 0x14;
             w->sub++;
         }
@@ -1965,18 +1994,19 @@ void func_0054DA50(ShopWork *w, u16 pad) {
     case 3:
         if (--w->timer <= 0) {
             unregister_render_callback(draw_transition_panel_10);
-            func_005445A0();
+            Collection_RequestExit();
         }
         break;
     }
 }
 
 /* The picture list's window drawn: in state 3 or 10 the groups from unk54, in state 8 the picked group's rows from
-   unk58, each with the cursor, scroll bar and prompts. */
+   unk58, each with the cursor, scroll bar and prompts.
+   File 2 only. */
 /* match: level 4 for the delay slots */
 #pragma push
 #pragma optimization_level 4
-void func_0054DCE0(ShopWork *w) {
+void Shop_DrawPictures(ShopWork *w) {
     char buf[0x100];
     MenuText2 rec;
     s32 i;
@@ -1985,22 +2015,22 @@ void func_0054DCE0(ShopWork *w) {
     s32 top;
     s32 idx;
 
-    set_active_font_draw_order_word78(-2);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
-    set_font_line_and_advance_size(0x10);
+    set_font_square_size(0x10);
     switch (w->unk80) {
     case 1:
-        func_0054BDB0(&D_005658C0[99], D_00565540, 3, -1);
+        func_0054BDB0(&gCollectionLayout[99], gCollectionFonts, 3, -1);
         break;
     case 2:
-        func_0054BDB0(&D_005658C0[99], D_00565540, 3, -1);
+        func_0054BDB0(&gCollectionLayout[99], gCollectionFonts, 3, -1);
         if (w->sub == 3 || w->sub == 10) {
             n = w->unk5C - 4;
             if (n < 0) {
                 n = 0;
             }
-            func_0054AE10(w, 0x204, 0xB8, 7, (s16)n, (s16)w->unk54, 0x38);
+            Shop_DrawScrollBar(w, 0x204, 0xB8, 7, (s16)n, (s16)w->unk54, 0x38);
             top = w->unk54;
             for (i = 0; i < 4; i++) {
                 idx = top + i;
@@ -2015,13 +2045,13 @@ void func_0054DCE0(ShopWork *w) {
                     draw_text_at_cursor(buf);
                 }
             }
-            rec = D_005658C0[105];
+            rec = gCollectionLayout[105];
             rec.y += (s16)((w->unk4C - w->unk54) * 0x18);
-            func_00557AF0(&rec, D_00565540, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
-            rec = D_005658C0[125];
+            draw_shaded_boxes(&rec, gCollectionFonts, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
+            rec = gCollectionLayout[125];
             rec.y += (s16)((w->unk4C - w->unk54) * 0x18);
-            func_00557AF0(&rec, D_00565540, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
-            func_0054BDB0(&D_005658C0[106], D_00565540, 2, -1);
+            draw_shaded_boxes(&rec, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
+            func_0054BDB0(&gCollectionLayout[106], gCollectionFonts, 2, -1);
             strcpy(buf, D_005684AC[0]);
             set_active_font_cursor_xy(0xA2, 0x108);
             draw_text_at_cursor(buf);
@@ -2033,7 +2063,7 @@ void func_0054DCE0(ShopWork *w) {
             if (n < 0) {
                 n = 0;
             }
-            func_0054AE10(w, 0x204, 0xB8, 7, (s16)n, (s16)w->unk58, 0x38);
+            Shop_DrawScrollBar(w, 0x204, 0xB8, 7, (s16)n, (s16)w->unk58, 0x38);
             top = w->unk58;
             for (i = 0; i < 4; i++) {
                 idx = top + i;
@@ -2049,13 +2079,13 @@ void func_0054DCE0(ShopWork *w) {
                     draw_text_at_cursor(buf);
                 }
             }
-            rec = D_005658C0[105];
+            rec = gCollectionLayout[105];
             rec.y += (s16)((w->unk50 - w->unk58) * 0x18);
-            func_00557AF0(&rec, D_00565540, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
-            rec = D_005658C0[125];
+            draw_shaded_boxes(&rec, gCollectionFonts, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
+            rec = gCollectionLayout[125];
             rec.y += (s16)((w->unk50 - w->unk58) * 0x18);
-            func_00557AF0(&rec, D_00565540, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
-            func_0054BDB0(&D_005658C0[108], D_00565540, 4, -1);
+            draw_shaded_boxes(&rec, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
+            func_0054BDB0(&gCollectionLayout[108], gCollectionFonts, 4, -1);
             strcpy(buf, D_0056849C[0]);
             set_active_font_cursor_xy(0xA2, 0x108);
             draw_text_at_cursor(buf);

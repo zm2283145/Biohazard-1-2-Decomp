@@ -1,14 +1,17 @@
 // cc: mwcps2-3.0b52-030722 -O3 -str readonly -DTARGET_PS2 -DDEBUG
 /* FILE 2 ONLY | engine > drawing > flps2render_f2.c */
-/* Capcom's flPS2 render state functions. */
-#define flInitPhaseFinished func_001A0970
+/* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission):
+   src/anniversary/sf33rd/AcrSDK/ps2/flps2render.c. Gs_InitRenderState is the same code as in flps2render_f1.c. */
+#define flInitPhaseFinished func_001A0970   /* File 2's symbol list names the function by its address (sys_f2.c) */
 #include "capcom/flps2render.h"
 #include "capcom/foundaps2.h"
 
-/* Sends the default render state to the graphics chip, works out the scale of the frame texture and resets the
-   initial matrix. */
 // src: SF3 src/anniversary/sf33rd/AcrSDK/ps2/flps2render.c flPS2InitRenderState
-s32 Gs_ResetState() {
+/* Gs_InitRenderState: graphics chip, set up render state.
+   Sets the GS drawing state to its start values (alpha, test, depth buffer, scissor, fog colour and texture filter for
+   context 2), the frame's texture scale (the screen size rounded up to a power of two) and the identity matrix.
+   File 2 only. */
+s32 Gs_InitRenderState() {
     s32 wk0;
 
     flInitPhaseStarted();
@@ -17,7 +20,7 @@ s32 Gs_ResetState() {
     flPS2SendRenderState_ZBUF(flSystemRenderOperation, 2);
     flPS2SendRenderState_SCISSOR(0, 0, flWidth, flHeight, 2);
     flPS2SendRenderState_FOGCOL(flFogColor);
-    flPS2SendRenderState_TEX1(flSystemRenderOperation, 0U);
+    Gs_QueueTexFilter(flSystemRenderOperation, 0U);
     flPs2FBA = 0;
     flInitPhaseFinished();
 

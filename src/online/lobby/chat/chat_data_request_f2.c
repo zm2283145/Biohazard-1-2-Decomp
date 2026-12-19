@@ -5,8 +5,10 @@
  * shape. */
 #include "capcom/lbnet_proto.h"
 
-/* Sends n bytes of chat data to the user with the given id (server command 0xF7); done gets the reply. Returns the
-   request's slot, or -1 when none is free. */
+/* LobbyReq_ChatData: lobby request, chat data.
+   Sends n bytes of chat data to the user with the given id (server command 0xF7); done gets the reply. Returns the
+   request's slot, or -1 when none is free.
+   File 2 only. */
 // src: MH2 0x00700FE0
 int LobbyReq_ChatData(void *to, void *data, int n, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);

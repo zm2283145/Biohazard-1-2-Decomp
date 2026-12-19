@@ -1,10 +1,11 @@
 /* FILE 1 ONLY | game > enemies > alpha hunter > hops_f1.c */
 /* Alpha Hunter (type 22): backward hop, turn-and-pounce leap, and ceiling drop-in arrival. */
 
-#include "alpha_hunter.h"
+#include "alpha_hunter_actions.h"
 
 /* Hops backward (action 1, step 7) at frame 18 with speed 20 opposite its facing direction and 32 upward, falls to the
-   floor, plays landing motion 5, and chooses its next target action. */
+   floor, plays landing motion 5, and chooses its next target action.
+   File 1 only. */
 void AlphaHunter_BackHop(Thing *t) {
     f32 floorY;
     u8 kind;
@@ -12,13 +13,13 @@ void AlphaHunter_BackHop(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 4);
+        AlphaHunter_ChangeMotion(t, 4);
         t->unk32 = 0xFF;
         break;
     case 1:
         t->unk32 = 0xFF;
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
-        if (!(t->layers[0].unk0 < 18.0f)) {
+        if (!(t->layers[0].frame < 18.0f)) {
             t->act[2]++;
             t->unkCC = -(func_003400C0(t->rot[1]) * 20.0f);
             t->unkD0 = 32.0f;
@@ -49,19 +50,20 @@ void AlphaHunter_BackHop(Thing *t) {
             t->act[2]++;
             t->pos[1] = floorY;
             t->unkBA5 = 0;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 5);
+            AlphaHunter_ChangeMotion(t, 5);
         }
         break;
     case 4:
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
-            choose_actor_60f710_next_target_action_or_secondary_three_candidate(t);
+            AlphaHunter_ChooseNextAction(t);
         }
         break;
     }
 }
 
 /* Turns toward its target during motion 0x16, leaps forward at frame 18, lands once the jump arc and
-   motion finish, plays recovery motion 0x17, and picks its next action. */
+   motion finish, plays recovery motion 0x17, and picks its next action.
+   File 1 only. */
 void AlphaHunter_TurnAndPounce(Thing *t) {
     f32 floorY;
     u8 kind;
@@ -70,14 +72,14 @@ void AlphaHunter_TurnAndPounce(Thing *t) {
     case 0:
         t->act[2]++;
         *(s16 *)t->unk10 = t->unkBD8 + t->rot[1];
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x16);
+        AlphaHunter_ChangeMotion(t, 0x16);
         t->unk32 = 0xFF;
         break;
     case 1:
         t->unk32 = 0xFF;
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
         Thing_TurnBy(t, *(s16 *)t->unk10 - t->rot[1], 0x800);
-        if (!(t->layers[0].unk0 < 18.0f)) {
+        if (!(t->layers[0].frame < 18.0f)) {
             t->act[2]++;
             t->unkCC = func_003400C0(t->rot[1]) * 16.0f;
             t->unkD0 = 32.0f;
@@ -114,19 +116,20 @@ void AlphaHunter_TurnAndPounce(Thing *t) {
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0 && *(s16 *)t->unk10 != 0) {
             t->act[2]++;
             t->unkBA5 = 0;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x17);
+            AlphaHunter_ChangeMotion(t, 0x17);
         }
         break;
     case 4:
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
-            choose_actor_60f710_next_target_action_or_secondary_three_candidate(t);
+            AlphaHunter_ChooseNextAction(t);
         }
         break;
     }
 }
 
 /* Waits for its enemy set to trigger and its start delay to expire, rises upward while playing
-   motion 4, leaps forward along its facing direction, and lands with motion 5. */
+   motion 4, leaps forward along its facing direction, and lands with motion 5.
+   File 1 only. */
 void AlphaHunter_RiseAndDropIn(Thing *t) {
     Vec3 step = D_006DAF18;
     f32 probe[3];
@@ -140,9 +143,9 @@ void AlphaHunter_RiseAndDropIn(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->visible = 0;
-        if (D_0071A030[t->set].unk2E != 0) {
+        if (gEnemySets[t->set].unk2E != 0) {
             t->act[2]++;
-            t->unkE = (s16)D_0071A030[t->set].unk41 * 60 / D_0023BF7C;
+            t->unkE = (s16)gEnemySets[t->set].unk41 * 60 / gFrameStep;
             t->unkC2B = 0;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
         }
@@ -152,7 +155,7 @@ void AlphaHunter_RiseAndDropIn(Thing *t) {
             t->act[2]++;
             t->visible = 1;
             t->unkE = t->unkBAC[5] * 10;
-            request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 4);
+            AlphaHunter_ChangeMotionNoBlend(t, 4);
         }
         break;
     case 2:
@@ -160,7 +163,7 @@ void AlphaHunter_RiseAndDropIn(Thing *t) {
         t->pos[1] += 16.0f;
         if (--t->unkE <= 0) {
             t->act[2]++;
-            flvecRotY(&step, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+            flvecRotY(&step, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
             *(Vec3 *)&t->unkCC = step;
             t->unkD0 = 16.0f;
             D_0023BEC0->startY = t->pos[1];
@@ -180,18 +183,18 @@ void AlphaHunter_RiseAndDropIn(Thing *t) {
                 t->act[2]++;
                 t->unkBA5 = 0;
                 t->pos[1] = floorY;
-                switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 5);
+                AlphaHunter_ChangeMotion(t, 5);
             }
         } else if (!(D_0023BEC0->startY < t->pos[1])) {
             t->act[2]++;
             t->unkBA5 = 0;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 5);
+            AlphaHunter_ChangeMotion(t, 5);
         }
         break;
     case 4:
         t->unkBA5 = 0;
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
-            choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(t);
+            AlphaHunter_StartIdleOrRoam(t);
         }
         break;
     }

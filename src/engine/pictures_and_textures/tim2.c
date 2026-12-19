@@ -1,6 +1,8 @@
 /* BOTH GAMES | engine > pictures and textures > tim2.c */
-/* TIM2 pictures: finding a picture's header, image (per mipmap level) and palette, and
-   describing their pixel formats. Only single-picture files are accepted. */
+/* TIM2 pictures (the PS2's common picture file). A file is a header, then per picture a picture header, the image of
+   each mipmap level and a palette (clut), each padded to the file's alignment. This file finds those parts
+   (get the picture header, locate the mip pixels and the palette) and describes their pixel formats for the texture
+   code. Only single-picture files are accepted. */
 #include "tim2.h"
 
 /* The pixel formats of image types 1-5 (images) and clut types 1-3 (palettes). R and B are
@@ -36,16 +38,18 @@ typedef struct {
     u32 sizes[0];   /* 0x10 */
 } Tim2MipHeader;
 
-/* Mipmap levels after the first. */
+/* Mipmap levels after the first.
+   Both games. */
 // src: MH1 0x001935C0
 s32 plTIM2GetMipmapTextureNum(Tim2File *tim, s32 unused) {
     if (validate_single_picture_tim2_header(tim) == 0) {
         return 0;
     }
-    return (u8)(walk_tim2_picture_records(tim, 0)->mipmaps - 1);
+    return (u8)(get_tim2_picture_header(tim, 0)->mipmaps - 1);
 }
 
-/* Describes each mipmap level's pixels (fmt[0..mipmaps-1]). */
+/* Describes each mipmap level's pixels (fmt[0..mipmaps-1]).
+   Both games. */
 // src: MH1 0x00193610
 s32 plTIM2SetContextFromImage(PixFormat *fmt, Tim2File *tim) {
     Tim2Picture *ph;
@@ -55,7 +59,7 @@ s32 plTIM2SetContextFromImage(PixFormat *fmt, Tim2File *tim) {
     if (validate_single_picture_tim2_header(tim) == 0) {
         return 0;
     }
-    ph = walk_tim2_picture_records(tim, 0);
+    ph = get_tim2_picture_header(tim, 0);
     if (ph->mipmaps > 7) {
         return 0;
     }
@@ -101,7 +105,8 @@ s32 plTIM2SetContextFromImage(PixFormat *fmt, Tim2File *tim) {
     return 1;
 }
 
-/* Describes the palette. */
+/* Describes the palette.
+   Both games. */
 // src: MH1 0x001938D0
 s32 plTIM2SetPaletteContextFromImage(PixFormat *fmt, Tim2File *tim, s32 unused) {
     Tim2Picture *ph;
@@ -109,7 +114,7 @@ s32 plTIM2SetPaletteContextFromImage(PixFormat *fmt, Tim2File *tim, s32 unused) 
     if (validate_single_picture_tim2_header(tim) == 0) {
         return 0;
     }
-    ph = walk_tim2_picture_records(tim, 0);
+    ph = get_tim2_picture_header(tim, 0);
     if (ph->mipmaps > 7) {
         return 0;
     }
@@ -132,17 +137,17 @@ s32 plTIM2SetPaletteContextFromImage(PixFormat *fmt, Tim2File *tim, s32 unused) 
     }
     switch (ph->imageType) {
     case 4:
-        if (ph->clutColors != 0x10) {
+        if (ph->clutColors != 16) {
             return 0;
         }
-        fmt->width = 0x10;
+        fmt->width = 16;
         fmt->height = 1;
         break;
     case 5:
-        if (ph->clutColors != 0x100) {
+        if (ph->clutColors != 256) {
             return 0;
         }
-        fmt->width = 0x100;
+        fmt->width = 256;
         fmt->height = 1;
         break;
     default:
@@ -152,19 +157,22 @@ s32 plTIM2SetPaletteContextFromImage(PixFormat *fmt, Tim2File *tim, s32 unused) 
     return 1;
 }
 
-/* Returns the address of a TIM2 image's pixels for a mip level. */
+/* Returns the address of a TIM2 image's pixels for a mip level.
+   Both games. */
 // src: MH1 0x00193B00
 u8 *plTIM2GetPixelAddressFromImage(Tim2File *tim, s32 mip) {
-    return locate_tim2_first_mip_payload(tim, 0, mip);
+    return locate_tim2_mip_pixels(tim, 0, mip);
 }
 
-/* Returns the address of a TIM2 image's palette. */
+/* Returns the address of a TIM2 image's palette.
+   Both games. */
 // src: MH1-SYM 0x00193B10
 u8 *plTIM2GetPaletteAddressFromImage(Tim2File *tim) {
-    return locate_tim2_first_palette(tim, 0);
+    return locate_tim2_palette(tim, 0);
 }
 
-/* A TIM2 file with one picture? */
+/* A TIM2 file with one picture?
+   Both games. */
 s32 validate_single_picture_tim2_header(Tim2File *tim) {
     u32 fmt;
 
@@ -183,7 +191,8 @@ s32 validate_single_picture_tim2_header(Tim2File *tim) {
     return 1;
 }
 
-/* n rounded up to the file's alignment. */
+/* n rounded up to the file's alignment.
+   Both games. */
 // src: MH1 0x00193BF0
 static u32 InputTim2AlignRegulation(Tim2File *tim, u32 n) {
     u32 align = tim->format == 0 ? 0x10 : 0x80;
@@ -194,10 +203,11 @@ static u32 InputTim2AlignRegulation(Tim2File *tim, u32 n) {
     return n;
 }
 
-/* Picture header `index` of a TIM2 file (built with opt_lifetimes off: p and ph stay apart). */
 #pragma push
 #pragma opt_lifetimes off
-static Tim2Picture *walk_tim2_picture_records(Tim2File *tim, s32 index) {
+/* Picture header `index` of a TIM2 file (built with opt_lifetimes off: p and ph stay apart).
+   Both games. */
+static Tim2Picture *get_tim2_picture_header(Tim2File *tim, s32 index) {
     s32 i;
     Tim2File *f = tim;
     Tim2Picture *ph;
@@ -217,8 +227,9 @@ static Tim2Picture *walk_tim2_picture_records(Tim2File *tim, s32 index) {
 #pragma pop
 
 #ifdef NON_MATCHING   /* 4 words off: the picture pointer and its copy sit in each other's register */
-/* The image of a mipmap level. */
-u8 *locate_tim2_first_mip_payload(Tim2File *tim, s32 index, s32 mip) {
+/* The image of a mipmap level.
+   Both games. */
+u8 *locate_tim2_mip_pixels(Tim2File *tim, s32 index, s32 mip) {
     s32 i;
     u32 *sizes[8];
     Tim2Picture *ph;
@@ -229,7 +240,7 @@ u8 *locate_tim2_first_mip_payload(Tim2File *tim, s32 index, s32 mip) {
     s32 off;
     Tim2MipHeader *pm;
 
-    ph = (Tim2Picture *)walk_tim2_picture_records(tim, 0);
+    ph = (Tim2Picture *)get_tim2_picture_header(tim, 0);
     n = ph->mipmaps;
     p = (u8 *)ph;
     hsize = 0x30;
@@ -251,9 +262,10 @@ u8 *locate_tim2_first_mip_payload(Tim2File *tim, s32 index, s32 mip) {
 }
 #endif
 
-/* The palette, or NULL. */
-u8 *locate_tim2_first_palette(Tim2File *tim, s32 index) {
-    u8 *p = (u8 *)walk_tim2_picture_records(tim, 0);
+/* The palette, or NULL.
+   Both games. */
+u8 *locate_tim2_palette(Tim2File *tim, s32 index) {
+    u8 *p = (u8 *)get_tim2_picture_header(tim, 0);
     Tim2Picture *ph = (Tim2Picture *)p;
     s32 hsize = 0x30;
     if (ph->mipmaps > 1) {

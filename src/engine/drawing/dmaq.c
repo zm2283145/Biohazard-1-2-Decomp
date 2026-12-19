@@ -10,16 +10,29 @@ extern s32 D_0023BA70;
 s32 IntGsStoreImageHandler(s32 cause);
 
 extern u32 adxt;          /* image read-back: destination */
-extern u32 D_0023BA04;          /* image read-back: quadwords */
-extern u64 D_0023BA08;          /* GS IMR saved during a read-back */
-extern u32 D_00212370[10];      /* each DMA channel's CHCR register address */
-extern u128 D_00212360;         /* VIF code MSKPATH3 0 */
+extern u32 gStoreImageQuadwords;          /* image read-back: quadwords */
+extern u64 gStoreImageSavedImr;          /* GS IMR saved during a read-back */
+extern u32 gDmaChannelChcr[10];      /* each DMA channel's CHCR register address */
+extern u128 gVifPath3UnmaskCode;         /* VIF code MSKPATH3 0 */
 #define VIF1_STAT 0x10003C00
 #define VIF1_FIFO 0x10005000
 #define GS_INTC 0
 void start_dma_send(void);
 
-/* Sets up a two-buffer DMA queue of the given size with its interrupt handler. */
+/* A queue entry is a DMA address with a kind in its top nibble (flPS2psAddQueue makes kind 4): 2 reads an image back
+   from the GS and is never chained to; 1 is a packet that starts with a REFE tag; 0 and 3-5 start with an END tag. */
+#define ENTRY_KIND(entry) (((entry) & 0xF0000000) >> 28)
+#define ENTRY_READ_BACK 2
+/* The id bits of a DMA tag's first word. */
+#define DMA_TAG_ID_MASK 0x70000000
+#define DMA_TAG_REFE 0
+#define DMA_TAG_NEXT 0x20000000
+#define DMA_TAG_REF 0x30000000
+#define DMA_TAG_END 0x70000000
+
+/* flPS2DmaInitControl: Capcom's PS2 hardware code, DMA copy set up control.
+   Sets up a two-buffer DMA queue of the given size with its interrupt handler.
+   Both games. */
 void flPS2DmaInitControl(DmaQueue *q, s32 size, s32 (*handler)(s32)) {
     s32 i;
 
@@ -36,9 +49,13 @@ void flPS2DmaInitControl(DmaQueue *q, s32 size, s32 (*handler)(s32)) {
     D_0023BA70 = AddIntcHandler(0, IntGsStoreImageHandler, 0);
 }
 
-/* Queue a packet for the frame being built. */
+/* match: built at optimization level 4 while the rest of the file is at level 3 (6 words differ without it). */
 #pragma push
 #pragma optimization_level 4
+/* flPS2DmaAddQueue: Capcom's PS2 hardware code, DMA copy add queue.
+   Queues a packet for the frame being built: the entry (a DMA address) goes on the current buffer's list of queue q.
+   Returns 0 when it was queued and -1 when the list is full.
+   Both games. */
 s32 flPS2DmaAddQueue(u32 entry, DmaQueue *q) {
     u32 *list;
     s32 b = flPs2State.bufIndex;
@@ -58,9 +75,12 @@ s32 flPS2DmaAddQueue(u32 entry, DmaQueue *q) {
 }
 #pragma pop
 
-/* Queue a packet, or chain it onto the previous one when that one can be extended: an END tag becomes a NEXT
-   to the new packet, a REFE becomes a REF. mode 1: the packet can't be extended itself; mode 2: never chain. */
-/* match: the original puts the plain queueing first and reaches it again by goto from the chain tests; the (u32 *) cast keeps the index operand order. */
+/* Queues a packet, or chains it onto the previous one when that one can be extended: its END tag becomes a NEXT to the
+   new packet, or its REFE becomes a REF (which continues after it). Mode 1: the new packet can't be extended itself;
+   mode 2: never chain. Returns 0 when it was queued, -1 when the list is full.
+   Both games. */
+/* match: the original puts the plain queueing first and reaches it again by goto from the chain tests; the (u32 *)
+   cast keeps the index operand order. */
 s32 DmaQueue_AddChain(s32 mode, u32 entry, u32 *tag, DmaQueue *q) {
     s32 b;
     u32 *list;
@@ -96,15 +116,15 @@ try_chain:
     if (last == NULL) {
         goto add;
     }
-    switch ((lastTag & 0xF0000000) >> 28) {
+    switch (ENTRY_KIND(lastTag)) {
     case 5:
     case 4:
     case 3:
     case 0:
         t = last[0];
-        switch (t & 0x70000000) {
-        case 0x70000000:
-            last[0] = (t & 0xFFFF) + 0x20000000;
+        switch (t & DMA_TAG_ID_MASK) {
+        case DMA_TAG_END:
+            last[0] = (t & 0xFFFF) + DMA_TAG_NEXT;
             last[1] = entry & 0x0FFFFFFF;
             goto chained;
         default:
@@ -112,9 +132,9 @@ try_chain:
         }
     case 1:
         t = last[0];
-        switch (t & 0x70000000) {
-        case 0:
-            last[0] = (t & 0xFFFF) + 0x30000000;
+        switch (t & DMA_TAG_ID_MASK) {
+        case DMA_TAG_REFE:
+            last[0] = (t & 0xFFFF) + DMA_TAG_REF;
             goto chained;
         default:
             goto add;
@@ -142,30 +162,34 @@ full:
    queue is empty. Type 2 entries read an image back from the GS: the GS "finish" interrupt starts that
    transfer (IntGsStoreImageHandler). */
 
-/* GS finish interrupt: start reading the image back. */
+/* GS finish interrupt: start reading the image back.
+   Both games. */
 s32 IntGsStoreImageHandler(s32 cause) {
     sceDmaChan *chan;
 
-    if (D_0023BA04 != 0) {
+    if (gStoreImageQuadwords != 0) {
         chan = flPs2State.dmaChan[1];
         HW_REG32(VIF1_STAT) = 0x800000;     /* FDR: VIF1 FIFO from GS to memory */
         HW_REG64(GS_BUSDIR) = 1;
         iDisableIntc(GS_INTC);
         chan->chcr.TTE = 1;
         chan->chcr.TIE = 0;
-        sceDmaRecvN(chan, (void *)adxt, D_0023BA04);
+        sceDmaRecvN(chan, (void *)adxt, gStoreImageQuadwords);
         adxt = 0;
-        D_0023BA04 = 0;
+        gStoreImageQuadwords = 0;
     }
     SYNC_EI();
     return 0;
 }
 
-/* DMA-end interrupt of the queue's channel, and the kick. */
-/* match: the original inlines the sending switch into flPS2DmaInterrupt and into start_dma_send; q is passed in as the caller's pointer, the packet address is recomputed from entry at each use. */
+/* Sends one queued entry down the channel: a packet chain (kinds 0, 1, 3-5) goes as it is; a read-back (kind 2) first
+   saves the GS interrupt mask and lets the FINISH interrupt through, then sends its command packet, and
+   IntGsStoreImageHandler collects the image. inInterrupt picks the interrupt-safe calls and skips the cache flush.
+   Both games. */
+/* match: the original inlines the sending switch into flPS2DmaInterrupt and into start_dma_send; q is passed in as the
+   caller's pointer, the packet address is recomputed from entry at each use. */
 static inline void send_entry(DmaQueue *q, sceDmaChan *chan, u32 entry, s32 inInterrupt) {
-
-    switch ((entry & 0xF0000000) >> 28) {
+    switch (ENTRY_KIND(entry)) {
     case 0:
     case 1:
     case 3:
@@ -180,9 +204,9 @@ static inline void send_entry(DmaQueue *q, sceDmaChan *chan, u32 entry, s32 inIn
         break;
     case 2:
         adxt = ((u32 *)(entry & 0x0FFFFFFF))[0x20];
-        D_0023BA04 = ((u32 *)(entry & 0x0FFFFFFF))[0x21];
+        gStoreImageQuadwords = ((u32 *)(entry & 0x0FFFFFFF))[0x21];
         HW_REG64(GS_CSR) = 2;               /* clear FINISH */
-        D_0023BA08 = HW_REG64(GS_IMR);
+        gStoreImageSavedImr = HW_REG64(GS_IMR);
         HW_REG64(GS_IMR) = ~(u64)0x200;     /* let FINISH through */
         if (inInterrupt) {
             iEnableIntc(GS_INTC);
@@ -200,8 +224,10 @@ static inline void send_entry(DmaQueue *q, sceDmaChan *chan, u32 entry, s32 inIn
     }
 }
 
-#ifdef NON_MATCHING   /* about 110 words off: the interrupt handler's inlined send is not written like the original yet */
-/* Handles the DMA channel's interrupt and starts the next queued list. */
+#ifdef NON_MATCHING   /* about 110 words off: the inlined send in the interrupt handler differs from the original */
+/* flPS2DmaInterrupt: Capcom's PS2 hardware code, DMA copy interrupt.
+   The DMA-end interrupt of the queue's channel: once the packet just sent has finished, sends the next queued entry.
+   Both games. */
 s32 flPS2DmaInterrupt(s32 channel) {
     DmaQueue *q = &flPs2VIF1Control;
     u32 chcr;
@@ -210,7 +236,7 @@ s32 flPS2DmaInterrupt(s32 channel) {
     u32 entry;
 
     if (channel == 1) {
-        chcr = HW_REG32(D_00212370[q->channel]);
+        chcr = HW_REG32(gDmaChannelChcr[q->channel]);
         if (chcr & 0x100) {
             goto done;                      /* still running */
         }
@@ -228,12 +254,12 @@ s32 flPS2DmaInterrupt(s32 channel) {
         if (q->rd[b] == q->size) {
             q->rd[b] = 0;
         }
-        if ((entry >> 28) == 2) {           /* a read-back finished: back to normal */
+        if (ENTRY_KIND(entry) == ENTRY_READ_BACK) {           /* a read-back finished: back to normal */
             q->flags = 0;
             HW_REG32(VIF1_STAT) = 0;
             HW_REG64(GS_BUSDIR) = 0;
-            HW_REG64(GS_IMR) = D_0023BA08;
-            *(volatile u128 *)VIF1_FIFO = D_00212360;
+            HW_REG64(GS_IMR) = gStoreImageSavedImr;
+            *(volatile u128 *)VIF1_FIFO = gVifPath3UnmaskCode;
         }
         if (q->wr[b] != q->rd[b]) {
             entry = list[q->rd[b]];
@@ -250,7 +276,9 @@ done:
 
 #endif
 
-/* Start sending the frame just built (and switch to filling the other buffer). */
+/* start_dma_send: start DMA copy send.
+   Starts sending the frame just built (the kick), and switches to filling the other buffer.
+   Both games. */
 void start_dma_send(void) {
     DmaQueue *q = &flPs2VIF1Control;
     s32 b;
@@ -272,7 +300,9 @@ void start_dma_send(void) {
     send_entry(q, chan, entry, 0);
 }
 
-/* Wait until the frame being drawn has been sent. */
+/* flPS2DmaWait: Capcom's PS2 hardware code, DMA copy wait.
+   Wait until the frame being drawn has been sent.
+   Both games. */
 // src: MH1 0x0016EFD0
 s32 flPS2DmaWait(void) {
     volatile u32 *count = &flPs2VIF1Control.count[flPs2State.bufIndex ^ 1];
@@ -284,13 +314,15 @@ s32 flPS2DmaWait(void) {
     return 1;
 }
 
-/* Finish everything queued: wait for the frame being drawn, then send and wait for the one being built. */
-// src: MH1 0x0016F050
 #ifdef VERSION_F2
 extern s32 D_0024AC1C;
 #endif
 
-/* Waits for the queued DMA lists of the current frame to finish; returns 0 when none were queued. */
+// src: MH1 0x0016F050
+/* flPS2DmaTerminate: Capcom's PS2 hardware code, DMA copy terminate.
+   Finishes everything queued: waits for the frame being drawn, then sends and waits for the one being built. Returns 0
+   when nothing was queued, else 1. File 2 also sets D_0024AC1C to 2 (what that means is not known).
+   Both games. */
 s32 flPS2DmaTerminate(void) {
     if (flPs2VIF1Control.count[0] == 0 && flPs2VIF1Control.count[1] == 0) {
         return 0;

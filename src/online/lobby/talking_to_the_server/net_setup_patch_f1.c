@@ -6,7 +6,8 @@
 #include "capcom/net_mode.h"
 
 /* Counts the frames Start is held on the first pad (back to 0 once it is let go). Returns 1 from the 30th frame, else
-   0: the DNAS steps then cancel the check. */
+   0: the DNAS steps then cancel the check.
+   File 1 only. */
 // src: MH2 0x007D5150
 // src: MHG 0x002128D0
 s32 start_cancel_check(s16 *heldFrames) {

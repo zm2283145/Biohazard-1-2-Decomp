@@ -49,7 +49,8 @@ extern char gRoomFileListNameFmt[];   /* "r%03d.dir" */
 extern char gBackslash[];   /* "\\" */
 
 /* Sets the file system up: the host file system under the host prefix, the DVD one under the DVD prefix, then the
-   audio library's file thread. */
+   audio library's file thread.
+   Both games. */
 void set_up_file_systems(const char *host, const char *dvd) {
     gRoomPrefix[0] = 0;
     gFileSystem = 0;
@@ -87,7 +88,8 @@ void set_up_file_systems(const char *host, const char *dvd) {
 }
 
 /* Sets the host file system up again with root host (prefix for the room archive), and the DVD one when it has a
-   root; with no host the DVD is the files' source. */
+   root; with no host the DVD is the files' source.
+   Both games. */
 void reset_host_file_system(const char *host, const char *prefix) {
     printf(gSetupHostMsg);
     memset(gHostFsParams, 0, sizeof(gHostFsParams));
@@ -113,7 +115,8 @@ void reset_host_file_system(const char *host, const char *prefix) {
     }
 }
 
-/* Unloads the host file system's file list (loads none) and forgets its name, so the next request reads it again. */
+/* Unloads the host file system's file list (loads none) and forgets its name, so the next request reads it again.
+   Both games. */
 void unload_host_file_list(void) {
     if (gLoadedFileList[0][0] != 0) {
         ADXPS2_LoadFileListHst(NULL);
@@ -121,7 +124,8 @@ void unload_host_file_list(void) {
     }
 }
 
-/* Unloads the DVD's file list (loads none) and forgets its name, so the next request reads it again. */
+/* Unloads the DVD's file list (loads none) and forgets its name, so the next request reads it again.
+   Both games. */
 void unload_dvd_file_list(void) {
     if (gLoadedFileList[1][0] != 0) {
         ADXPS2_LoadFileListDvd(NULL);
@@ -130,7 +134,8 @@ void unload_dvd_file_list(void) {
 }
 
 /* Loads file list rNNN.dir for number n (-1: the default 0flist.dir, -2: the one on the HDD). Returns 1 if
-   a new list was loaded, 0 if it was already the current one. */
+   a new list was loaded, 0 if it was already the current one.
+   Both games. */
 s32 load_numbered_file_list(s32 n) {
     char name[256];
     FsListParam *prm;
@@ -176,18 +181,20 @@ again:
     return 1;
 }
 
-/* Empty function; the ADX error callback is set to this. */
+/* Empty function; the ADX error callback is set to this.
+   Both games. */
 void adx_error_callback(void) {
 }
 
 /* At boot: starts the file systems, the movie player and ADX sound, then loads the default file list and the sound
-   archives. */
+   archives.
+   Both games. */
 void set_up_files_and_sound(void) {
     set_up_file_systems(NULL, gBackslash);
     init_movie_player();
     ADXT_Init();
     ADXM_SetCbErr(adx_error_callback, NULL);
-    D_00306590.unk17 = 1;
+    gOptions.useArchives = 1;
     load_numbered_file_list(-1);
     load_netbio_partitions();
     empty_adjacent_archive_startup_hook();

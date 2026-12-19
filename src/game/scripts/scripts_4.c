@@ -8,7 +8,6 @@
 #include "script.h"
 #include "game.h"
 #include "gamedecl.h"
-#include "script_node_angle.h"
 
 /* The scene's tables from the script: header entries 8-11 (lists ending with 0xFF; 10 and 11 start
    with an enemy type each) and 14-15 (lists ending with 0xFFFF). */
@@ -54,37 +53,38 @@ void *memcpy(void *d, const void *s, u32 n);
    those of the tables 0x10-0x17) into pointers, and points threads 0 and 4 at their routines. */
 
 /* likely: Script_SetUpRoom (high; resets the script threads and relocates the room script; not applied: the main
-   executable calls it) */
+   executable calls it)
+   File 1 only. */
 void func_0065A370(void) {
     s32 i;
     s32 j;
     u32 *buf;
     u32 *t;
 
-    D_0048BE70.wait[0] = 0;
-    D_0048BE70.entry[0] = 0;
-    D_00306590.unk28 = 1;
-    D_0048BE70.entry[4] = 4;
-    D_0048BE70.wait[4] = 0;
+    gScript.wait[0] = 0;
+    gScript.entry[0] = 0;
+    gOptions.unk28 = 1;
+    gScript.entry[4] = 4;
+    gScript.wait[4] = 0;
     for (i = 0; i < 3; i++) {
-        D_0048BE70.unk90[i][0] = 0;
-        D_0048BE70.unk90[i][1] = 0;
+        gScript.unk90[i][0] = 0;
+        gScript.unk90[i][1] = 0;
     }
-    D_0048BE70.unkC8 = 0;
-    D_0048BE70.unkCC = 0;
-    D_0048BE70.unkD0 = 0;
-    D_0048BE70.unkD4 = 0;
+    gScript.unkC8 = 0;
+    gScript.unkCC = 0;
+    gScript.unkD0 = 0;
+    gScript.unkD4 = 0;
     for (i = 7; i >= 0; i--) {
-        D_0048BE70.unkA8[i] = -1;
-        D_0048BE70.unkD8[i] = i;
+        gScript.unkA8[i] = -1;
+        gScript.unkD8[i] = i;
     }
-    buf = (u32 *)D_00306590.script;
+    buf = (u32 *)gOptions.script;
     for (i = 0; i < 32; i++) {
         if (buf[i] != 0) {
             buf[i] += (u32)buf;
         }
     }
-    buf = (u32 *)D_00306590.script;
+    buf = (u32 *)gOptions.script;
     for (i = 16; i < 24; i++) {
         t = (u32 *)buf[i];
         if (t != NULL) {
@@ -93,10 +93,10 @@ void func_0065A370(void) {
             }
         }
     }
-    D_0048BE70.pc[0] = (u32 *)buf[D_0048BE70.entry[0]];
-    D_0048BE70.pc[4] = (u32 *)buf[D_0048BE70.entry[4]];
-    D_0048BE70.base[0] = (u32 **)buf;
-    D_0048BE70.base[4] = (u32 **)buf;
+    gScript.pc[0] = (u32 *)buf[gScript.entry[0]];
+    gScript.pc[4] = (u32 *)buf[gScript.entry[4]];
+    gScript.base[0] = (u32 **)buf;
+    gScript.base[4] = (u32 **)buf;
     initialize_128_room_shared_counter_rows();
     Script_LoadSceneTables(buf);
 }
@@ -104,30 +104,32 @@ void func_0065A370(void) {
 /* The room without a script: threads 0 and 4 run the empty one. */
 
 /* likely: Script_SetUpEmpty (high; points threads 0 and 4 at the empty script; not applied: the main executable
-   calls it) */
+   calls it)
+   File 1 only. */
 void func_0065A2B0(void) {
     s32 i;
 
-    D_0048BE70.wait[0] = 0;
-    D_0048BE70.wait[4] = 0;
-    D_0048BE70.pc[0] = (u32 *)D_0023AD18;
-    D_0048BE70.pc[4] = (u32 *)D_0023AD18;
+    gScript.wait[0] = 0;
+    gScript.wait[4] = 0;
+    gScript.pc[0] = (u32 *)D_0023AD18;
+    gScript.pc[4] = (u32 *)D_0023AD18;
     for (i = 0; i < 3; i++) {
-        D_0048BE70.unk90[i][0] = 0;
-        D_0048BE70.unk90[i][1] = 0;
+        gScript.unk90[i][0] = 0;
+        gScript.unk90[i][1] = 0;
     }
-    D_0048BE70.unkC8 = 0;
-    D_00306590.unk28 = 1;
-    D_0048BE70.unkCC = 0;
-    D_0048BE70.unkD0 = 0;
-    D_0048BE70.unkD4 = 0;
+    gScript.unkC8 = 0;
+    gOptions.unk28 = 1;
+    gScript.unkCC = 0;
+    gScript.unkD0 = 0;
+    gScript.unkD4 = 0;
     for (i = 7; i >= 0; i--) {
-        D_0048BE70.unkA8[i] = -1;
-        D_0048BE70.unkD8[i] = i;
+        gScript.unkA8[i] = -1;
+        gScript.unkD8[i] = i;
     }
 }
 
-/* Copies the lists the script header's entries 8-11 and 14-15 point at into the scene's tables. */
+/* Copies the lists the script header's entries 8-11 and 14-15 point at into the scene's tables.
+   File 1 only. */
 void Script_LoadSceneTables(u32 *script) {
     u16 *p;
     s32 j;
@@ -161,69 +163,73 @@ void Script_LoadSceneTables(u32 *script) {
     memset(D_0048A010, 0xFF, sizeof(D_0048A010));
 }
 
+/* Both games. */
 void Script_RunThread(s8 t) {
     u32 insn;
     u32 op;
     s32 r;
 
-    op = is_idle();
+    op = is_session_offline();
     if (op == 1) {
         func_006CCEE0(t);
         return;
     }
-    D_0048BE70.cur = t;
-    if (D_00306590.unk28 == 0) {
+    gScript.cur = t;
+    if (gOptions.unk28 == 0) {
         return;
     }
-    D_0048BE70.unk78[(u8)t] = 0;
+    gScript.ifDepth[(u8)t] = 0;
     for (;;) {
-        insn = *D_0048BE70.pc[(u8)t];
-        if (!((D_0048BE70.wait[(u8)t] != 0) ^ 1)) {
-            D_0048BE70.wait[(u8)t]--;
+        insn = *gScript.pc[(u8)t];
+        if (!((gScript.wait[(u8)t] != 0) ^ 1)) {
+            gScript.wait[(u8)t]--;
             return;
         }
         op = insn & 0xFFFFFF;
-        r = D_006E3870[op](D_0048BE70.pc[(u8)t] + 1);
+        r = D_006E3870[op](gScript.pc[(u8)t] + 1);
         if (r == 2) {
-            insn = *D_0048BE70.pc[(u8)t];
+            insn = *gScript.pc[(u8)t];
         } else if (op == 0xA) {
             return;
         } else if (op == 0xD) {
             return;
         }
         if (r == 0) {
-            D_0048BE70.pc[(u8)t] += 1 << ((insn & 0xFF000000) >> 24);
+            gScript.pc[(u8)t] += 1 << ((insn & 0xFF000000) >> 24);
         }
     }
 }
 
-/* Runs routine 0 of the room script on thread 0. */
+/* Runs routine 0 of the room script on thread 0.
+   Both games. */
 void Script_RunRoomStart(void) {
-    D_0048BE70.entry[0] = 0;
-    D_0048BE70.pc[0] = ((u32 **)D_00306590.script)[D_0048BE70.entry[0]];
+    gScript.entry[0] = 0;
+    gScript.pc[0] = ((u32 **)gOptions.script)[gScript.entry[0]];
     Script_RunThread(0);
 }
 
-/* Runs routine 1 of the room script on thread 0. */
+/* Runs routine 1 of the room script on thread 0.
+   Both games. */
 void Script_RunRoomRoutine1(void) {
-    D_0048BE70.entry[0] = 1;
-    D_0048BE70.pc[0] = ((u32 **)D_00306590.script)[D_0048BE70.entry[0]];
+    gScript.entry[0] = 1;
+    gScript.pc[0] = ((u32 **)gOptions.script)[gScript.entry[0]];
     Script_RunThread(0);
 }
 
 /* Counts down the script's eight delayed flags and sets each when its time is up (bit 15: a player
-   flag, else an event flag). */
+   flag, else an event flag).
+   Both games. */
 void Script_UpdateDelayedFlags(s32 arg) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (D_0048BE70.unkA8[i] > 0) {
-            D_0048BE70.unkA8[i]--;
-            if (D_0048BE70.unkA8[i] == 0) {
-                if (D_0048BE70.unkB8[i] & 0x8000) {
-                    PlayerFlag_Put(D_0048BE70.unkB8[i] & 0x7FFF, 1, 0);
+        if (gScript.unkA8[i] > 0) {
+            gScript.unkA8[i]--;
+            if (gScript.unkA8[i] == 0) {
+                if (gScript.unkB8[i] & 0x8000) {
+                    PlayerFlag_Put(gScript.unkB8[i] & 0x7FFF, 1, 0);
                 } else {
-                    EvFlag_PutAsOurs(D_0048BE70.unkB8[i] & 0x7FFF, 1);
+                    EvFlag_PutAsOurs(gScript.unkB8[i] & 0x7FFF, 1);
                 }
             }
         }
@@ -232,11 +238,12 @@ void Script_UpdateDelayedFlags(s32 arg) {
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* Each frame: the delayed flags, thread 0, clear_active_byte_in_sixteen_interaction_records, thread 1, then the zones of kind 11.
-   After 2.5 hours (540000 frames) the game is over. */
+   After 2.5 hours (540000 frames) the game is over.
+   File 1 only. */
 void Script_Update(s32 arg) {
-    if (D_0048BF60.unk18 >= 540000) {
+    if (gGame.playFrames >= 540000) {
         arg = 1;
-        if (D_0048BF60.unkA7 == 0) {
+        if (gGame.unkA7 == 0) {
             force_player_terminal_state(1);
             return;
         }
@@ -248,7 +255,8 @@ void Script_Update(s32 arg) {
     clear_auxiliary_work_bits();
 }
 
-/* Skips n instructions. */
+/* Skips n instructions.
+   Both games. */
 u32 *Script_SkipInstructions(u32 *pc, u32 n) {
     u32 i;
 
@@ -258,7 +266,8 @@ u32 *Script_SkipInstructions(u32 *pc, u32 n) {
     return pc;
 }
 
-/* Whether insn opens an if-block (its opcode is in D_006E3640's list, ended by -1). */
+/* Whether insn opens an if-block (its opcode is in D_006E3640's list, ended by -1).
+   Both games. */
 s32 Script_IsIfInstruction(u32 insn) {
     s32 i;
     s32 v;
@@ -272,149 +281,115 @@ s32 Script_IsIfInstruction(u32 insn) {
 }
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
-/* A false if: skips to the matching else (0xE4, run what follows) or endif (0xE5). */
+/* A false if: skips to the matching else (0xE4, run what follows) or endif (0xE5).
+   File 1 only. */
 void Script_SkipFalseIf(void) {
     s32 depth;
     u32 insn;
     u32 op;
 
-    depth = D_0048BE70.unk78[(u8)D_0048BE70.cur];
+    depth = gScript.ifDepth[(u8)gScript.cur];
     for (;;) {
-        insn = *D_0048BE70.pc[(u8)D_0048BE70.cur];
-        D_0048BE70.pc[(u8)D_0048BE70.cur] += SCRIPT_LEN(insn);
-        insn = *D_0048BE70.pc[(u8)D_0048BE70.cur];
-        D_0048BE70.unk78[(u8)D_0048BE70.cur] += Script_IsIfInstruction(insn);
+        insn = *gScript.pc[(u8)gScript.cur];
+        gScript.pc[(u8)gScript.cur] += SCRIPT_LEN(insn);
+        insn = *gScript.pc[(u8)gScript.cur];
+        gScript.ifDepth[(u8)gScript.cur] += Script_IsIfInstruction(insn);
         op = insn & 0xFFFFFF;
         if (op == 0xE4) {
-            if (depth == D_0048BE70.unk78[(u8)D_0048BE70.cur]) {
-                D_0048BE70.pc[(u8)D_0048BE70.cur] += SCRIPT_LEN(*D_0048BE70.pc[(u8)D_0048BE70.cur]);
+            if (depth == gScript.ifDepth[(u8)gScript.cur]) {
+                gScript.pc[(u8)gScript.cur] += SCRIPT_LEN(*gScript.pc[(u8)gScript.cur]);
                 return;
             }
         }
         if (op == 0xE5) {
-            if (depth == D_0048BE70.unk78[(u8)D_0048BE70.cur]) {
-                D_0048BE70.unk78[(u8)D_0048BE70.cur]--;
-                D_0048BE70.pc[(u8)D_0048BE70.cur] += SCRIPT_LEN(*D_0048BE70.pc[(u8)D_0048BE70.cur]);
+            if (depth == gScript.ifDepth[(u8)gScript.cur]) {
+                gScript.ifDepth[(u8)gScript.cur]--;
+                gScript.pc[(u8)gScript.cur] += SCRIPT_LEN(*gScript.pc[(u8)gScript.cur]);
                 return;
             }
-            D_0048BE70.unk78[(u8)D_0048BE70.cur]--;
+            gScript.ifDepth[(u8)gScript.cur]--;
         }
         if (op == 0xA) {
-            D_0048BE70.unk78[(u8)D_0048BE70.cur] = 0;
+            gScript.ifDepth[(u8)gScript.cur] = 0;
             return;
         }
         if (op == 0xD) {
-            D_0048BE70.unk78[(u8)D_0048BE70.cur] = 0;
+            gScript.ifDepth[(u8)gScript.cur] = 0;
             return;
         }
     }
 }
 
-/* At an else: skips to the matching endif. */
+/* At an else: skips to the matching endif.
+   Both games. */
 void Script_SkipElse(void) {
     s32 depth;
     u32 insn;
     u32 op;
 
-    depth = D_0048BE70.unk78[(u8)D_0048BE70.cur];
+    depth = gScript.ifDepth[(u8)gScript.cur];
     for (;;) {
-        insn = *D_0048BE70.pc[(u8)D_0048BE70.cur];
-        D_0048BE70.pc[(u8)D_0048BE70.cur] += SCRIPT_LEN(insn);
-        insn = *D_0048BE70.pc[(u8)D_0048BE70.cur];
-        D_0048BE70.unk78[(u8)D_0048BE70.cur] += Script_IsIfInstruction(insn);
+        insn = *gScript.pc[(u8)gScript.cur];
+        gScript.pc[(u8)gScript.cur] += SCRIPT_LEN(insn);
+        insn = *gScript.pc[(u8)gScript.cur];
+        gScript.ifDepth[(u8)gScript.cur] += Script_IsIfInstruction(insn);
         op = insn & 0xFFFFFF;
         if (op == 0xE5) {
-            if (depth == D_0048BE70.unk78[(u8)D_0048BE70.cur]) {
-                D_0048BE70.unk78[(u8)D_0048BE70.cur]--;
-                D_0048BE70.pc[(u8)D_0048BE70.cur] += SCRIPT_LEN(*D_0048BE70.pc[(u8)D_0048BE70.cur]);
+            if (depth == gScript.ifDepth[(u8)gScript.cur]) {
+                gScript.ifDepth[(u8)gScript.cur]--;
+                gScript.pc[(u8)gScript.cur] += SCRIPT_LEN(*gScript.pc[(u8)gScript.cur]);
                 return;
             }
-            D_0048BE70.unk78[(u8)D_0048BE70.cur]--;
+            gScript.ifDepth[(u8)gScript.cur]--;
         }
         if (op == 0xA) {
-            D_0048BE70.unk78[(u8)D_0048BE70.cur] = 0;
+            gScript.ifDepth[(u8)gScript.cur] = 0;
             return;
         }
         if (op == 0xD) {
-            D_0048BE70.unk78[(u8)D_0048BE70.cur] = 0;
+            gScript.ifDepth[(u8)gScript.cur] = 0;
             return;
         }
     }
 }
 
-/* Starts threads 1-3 on the built-in idle script and thread 5 on the empty one. */
+/* Starts threads 1-3 on the built-in idle script and thread 5 on the empty one.
+   Both games. */
 void Script_StartIdleThreads(void) {
-    D_0048BE70.wait[1] = 0;
-    D_0048BE70.wait[2] = 0;
-    D_0048BE70.pc[1] = D_006E34F0;
-    D_0048BE70.pc[5] = (u32 *)D_0023AD18;
-    D_00306590.unk29 = 1;
-    D_0048BE70.pc[2] = D_006E34F0;
-    D_0048BE70.pc[3] = D_006E34F0;
-    D_0048BE70.wait[3] = 0;
-    D_0048BE70.wait[5] = 0;
+    gScript.wait[1] = 0;
+    gScript.wait[2] = 0;
+    gScript.pc[1] = D_006E34F0;
+    gScript.pc[5] = (u32 *)D_0023AD18;
+    gOptions.unk29 = 1;
+    gScript.pc[2] = D_006E34F0;
+    gScript.pc[3] = D_006E34F0;
+    gScript.wait[3] = 0;
+    gScript.wait[5] = 0;
 }
 
 /* Takes the room script (size bytes) into the script buffer at 0x8000, turns its 16 routine
-   offsets into pointers and, online, starts threads 1 and 5 on routines 8 and 12. */
+   offsets into pointers and, online, starts threads 1 and 5 on routines 8 and 12.
+   Both games. */
 void Script_Load(void *src, u32 size) {
     u32 **tbl;
     s32 i;
 
-    D_00306590.unk29 = 1;
-    memcpy(D_00306590.script + 0x8000, src, size);
-    tbl = (u32 **)(D_00306590.script + 0x8000);
+    gOptions.unk29 = 1;
+    memcpy(gOptions.script + 0x8000, src, size);
+    tbl = (u32 **)(gOptions.script + 0x8000);
     for (i = 0; i < 16; i++) {
         if (tbl[i] != NULL) {
             *(u32 *)&tbl[i] += (u32)tbl;
         }
     }
-    if (is_idle() != 1) {
-        D_0048BE70.wait[1] = 0;
-        D_0048BE70.entry[1] = 8;
-        D_0048BE70.pc[1] = tbl[8];
-        D_0048BE70.entry[5] = 0xC;
-        D_0048BE70.base[1] = tbl;
-        D_0048BE70.wait[5] = 0;
-        D_0048BE70.pc[5] = tbl[0xC];
-        D_0048BE70.base[5] = tbl;
-    }
-}
-
-/* Steps up to two scripted bone-angle interpolation slots at 0xCD8/0xCF0 and applies them to model matrices. */
-void Scr_StepNodeAnglePair(DrawObjFull *actor) {
-    NodeAngleActor *a = (NodeAngleActor *)actor;
-    s8 i;
-
-    for (i = 0; i < 2; i++) {
-        switch (a->slots[i].step) {
-        case 0:
-            return;
-        case 1:
-            if (--a->slots[i].timer == 0) {
-                a->slots[i].step++;
-            }
-            break;
-        case 2:
-            a->slots[i].step++;
-            a->slots[i].rx = D_0023B3E0;
-            a->slots[i].ry = D_0023B3E2;
-            a->slots[i].vx = -(a->slots[i].rx / D_0023B3E4);
-            a->slots[i].vy = -(a->slots[i].ry / D_0023B3E4);
-            a->slots[i].vx *= (s16)D_0023BF7C;
-            a->slots[i].vy *= (s16)D_0023BF7C;
-            a->slots[i].timer = D_0023B3E4 / D_0023BF7C;
-            break;
-        case 3:
-            a->slots[i].rx += a->slots[i].vx;
-            a->slots[i].ry += a->slots[i].vy;
-            if (--a->slots[i].timer <= 0) {
-                a->slots[i].step = 0;
-                a->slots[i].rx = 0;
-                a->slots[i].ry = 0;
-            }
-            break;
-        }
-        apply_three_signed_angles_to_selected_model_node_matrix40(actor, a->slots[i].bone, &a->slots[i].rx);
+    if (is_session_offline() != 1) {
+        gScript.wait[1] = 0;
+        gScript.entry[1] = 8;
+        gScript.pc[1] = tbl[8];
+        gScript.entry[5] = 0xC;
+        gScript.base[1] = tbl;
+        gScript.wait[5] = 0;
+        gScript.pc[5] = tbl[0xC];
+        gScript.base[5] = tbl;
     }
 }

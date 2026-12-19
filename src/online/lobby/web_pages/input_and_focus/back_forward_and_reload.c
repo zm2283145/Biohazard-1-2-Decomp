@@ -23,7 +23,8 @@ void To_BodyMain_RcvSrc(void);
 s32 BsRouteReloadCheck(void);
 char *BrowserReq_Reload(void);
 
-/* Opens the next page of the history, or shows this one again when there is none. */
+/* Opens the next page of the history, or shows this one again when there is none.
+   Both games. */
 // src: MH1 0x005F9440
 void historyForward(void) {
     char *url;
@@ -42,9 +43,8 @@ void historyForward(void) {
     To_BodyMain_RcvSrc();
 }
 
-#pragma push
-#pragma optimization_level 4
-/* Goes back in the history: shows the page again when there is nowhere to go, else opens the page before. */
+/* Goes back in the history: shows the page again when there is nowhere to go, else opens the page before.
+   Both games. */
 // src: MH2 0x0073C2A0
 // src: MH1 0x005F94B0
 void Browser_GoBack(void) {
@@ -64,7 +64,8 @@ void Browser_GoBack(void) {
 }
 
 /* Asks for the page again when the browser may reload it and no style wait is running; with nothing to ask for, shows
- * the page as it is. */
+ * the page as it is.
+ * Both games. */
 void Page_ReloadOrShow(void) {
     char *url;
 
@@ -78,7 +79,7 @@ void Page_ReloadOrShow(void) {
             if (url == NULL) {
                 To_BodyMain_ActDsp();
             } else {
-                D_0023C08C->unk68E83 = 0;
+                D_0023C08C->dlgMenuState = 0;
                 gBrowserSub->dlgMode = 0;
                 gBrowserSub->listCount = 0;
                 SetNextURL(url);
@@ -89,4 +90,3 @@ void Page_ReloadOrShow(void) {
     }
 }
 
-#pragma pop

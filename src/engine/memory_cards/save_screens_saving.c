@@ -11,7 +11,8 @@
 #ifdef VERSION_F2
 
 /* File 2's screen 5 (its screen runner, func_001C2E20, is still unfinished): saving: checks the card, asks before
-   writing or formatting, then writes the save. */
+   writing or formatting, then writes the save.
+   File 2 only. */
 s32 save_screen_checked_save(SaveScreenWork *w) {
     s32 r;
 
@@ -211,7 +212,8 @@ s32 save_screen_checked_save(SaveScreenWork *w) {
     return 1;
 }
 #else
-/* File 1's screen 2: saving: checks for a save to replace, asks, formats or deletes as needed, and writes. */
+/* File 1's screen 2: saving: checks for a save to replace, asks, formats or deletes as needed, and writes.
+   File 1 only. */
 s32 save_screen_saving(SaveScreenWork *w) {
     s32 r;
 
@@ -473,7 +475,8 @@ s32 save_screen_saving(SaveScreenWork *w) {
 #endif
 
 /* File 1's screen 5: saving with the player's confirmation: checks the card, asks one of three questions, then formats
-   and writes. A failure toggles the automatic save back. */
+   and writes. A failure toggles the automatic save back.
+   File 1 only. */
 s32 save_screen_confirmed_save(SaveScreenWork *w) {
     s32 r;
 
@@ -684,7 +687,8 @@ s32 save_screen_confirmed_save(SaveScreenWork *w) {
     return 1;
 }
 
-/* File 1's screen 4: the automatic save: reads the save first, then writes it back; failures turn it off. */
+/* File 1's screen 4: the automatic save: reads the save first, then writes it back; failures turn it off.
+   File 1 only. */
 s32 save_screen_automatic_save(SaveScreenWork *w) {
     s32 r;
 

@@ -34,7 +34,7 @@ void func_680090(u8 *file, s32 size);   /* RoomLight_Load */
 void func_6814A0(void);                 /* instantiate_default_lighting_handles */
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
 s32 read_room_file(const char *name, void *buf);
-s32 is_idle(void);
+s32 is_session_offline(void);
 
 extern u8 D_00294C80[];
 extern char D_00231A08[];   /* "vo001%02d.afs" */
@@ -115,7 +115,7 @@ extern char D_002385D8[]; /* "weapon%02d" */
 extern char D_00238618[]; /* "pl%02d_voi" */
 s8 func_00584790(u8 item);
 void func_00682750(u8 kind, s32 weapon);
-void reqqueue_enqueue_16(char *name, s32 slot);
+s32 enqueue_sound_bank_load(char *name, s32 slot);
 extern char D_002386C8[]; /* "%s/r%03d.bin" */
 extern char D_002386E0[]; /* "data/rom/scene/message" */
 extern char D_002386F8[]; /* "%s/r%03du.bin" */
@@ -143,7 +143,7 @@ extern char D_00238830[]; /* "spm%02d%02d%02d.bin" */
 extern char D_00238850[]; /* "data/rom/scene/spk/r%03d/spm%02d%02d08.bin" */
 extern char D_00238880[]; /* "spm%02d%02d08.bin" */
 extern u32 D_0023BE14;
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern u8 D_0048AEA4[];
 s32 lookup_scene_auxiliary_resource_index(void);
 void reset_scene_auxiliary_work_pools(void);
@@ -152,45 +152,48 @@ void refresh_spk_spm_resource_tables(void);
 extern char D_00238D40[];
 extern char D_00238D48[];
 
-/* Left empty in the release. */
+/* Left empty in the release.
+   Both games. */
 void func_001AB970(u16 scenario) {
 }
 
-/* The scenario's common sound bank. */
+/* The scenario's common sound bank.
+   Both games. */
 void load_scenario_common_sound_bank_slot1(u16 scenario) {
     char name[0x80];
 
-    sprintf(name, D_00238638, D_00306590.scenario);
+    sprintf(name, D_00238638, gOptions.scenario);
     read_snd_file_and_install_bank(name, 1);
 }
 
-/* Loads the room's lighting: its light sets, then its lights. */
-void load_model_motion_pair(void) {
+/* Loads the room's lighting: its light sets, then its lights.
+   Both games. */
+void load_room_lighting(void) {
     char name[0x100];
-    u8 *buf = (u8 *)D_00306590.unk4C;
-    Options *opt = &D_00306590;
+    u8 *buf = (u8 *)gOptions.workMemory;
+    Options *opt = &gOptions;
     s32 n;
     char *path;
 
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_00238910, D_00238930, opt->scenario, opt->scenario, opt->unk1C, opt->unk1E);
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_00238910, D_00238930, opt->scenario, opt->scenario, opt->room, opt->roomVariant);
         path = name;
         n = gfx_decode_image_dispatch(path, buf, 1, 0);
         if (n > 0) {
             func_67FB70(buf, n);
         }
-        sprintf(name, D_00238950, D_00238970, opt->scenario, opt->scenario, opt->unk1C, opt->unk1E);
+        sprintf(name, D_00238950, D_00238970, opt->scenario, opt->scenario, opt->room, opt->roomVariant);
         n = gfx_decode_image_dispatch(path, buf, 1, 0);
         if (n > 0) {
             func_680090(buf, n);
         }
     } else {
-        sprintf(name, D_00238990, opt->scenario, opt->unk1C, opt->unk1E);
+        sprintf(name, D_00238990, opt->scenario, opt->room, opt->roomVariant);
         n = read_room_file(name, buf);
         if (n != 0) {
             func_67FB70(buf, n);
         }
-        sprintf(name, D_002389B0, opt->scenario, opt->unk1C, opt->unk1E);
+        sprintf(name, D_002389B0, opt->scenario, opt->room, opt->roomVariant);
         n = read_room_file(name, buf);
         if (n != 0) {
             func_680090(buf, n);
@@ -199,8 +202,9 @@ void load_model_motion_pair(void) {
     func_6814A0();
 }
 
-/* The scenario's environment archive. */
-void format_scenario_env_archive_desc(s32 scenario) {
+/* The scenario's environment archive.
+   Both games. */
+void load_scenario_env_archive(s32 scenario) {
     char name[0x10];
 
     sprintf(name, D_002319D0, scenario);
@@ -210,7 +214,8 @@ void format_scenario_env_archive_desc(s32 scenario) {
 /* Player p's voice archive, from the sound archive (partition 3) into partition p + 5; waits
    for it. 0 when the file isn't there. */
 /* Loads voice bank `kind` from its archive into the player's voice buffer and waits for it; 0 when the
-   archive is not there. */
+   archive is not there.
+   Both games. */
 /* match: with the size in a local and opt_propagation off the offset stays a multiply. */
 #pragma push
 #pragma opt_propagation off
@@ -241,10 +246,11 @@ s32 ADXF_GetPtStat(s32 ptid);
 extern const char D_0023DA28[];
 extern u8 D_541120[];
 
-/* The scenario's movie archive: partition 2, one of five. */
-void format_movie_archive_desc(void) {
+/* The scenario's movie archive: partition 2, one of five.
+   File 2 only. */
+void load_scenario_movie_archive(void) {
     char name[0x10];
-    s32 n = func_34E4B0(D_00306590.scenario);
+    s32 n = func_34E4B0(gOptions.scenario);
 
     if (n <= 0 || n > 5) {
         return;
@@ -255,23 +261,25 @@ void format_movie_archive_desc(void) {
     }
 }
 #else
-/* The scenario's movie archive. */
-void format_movie_archive_desc(void) {
+/* The scenario's movie archive.
+   File 1 only. */
+void load_scenario_movie_archive(void) {
     char name[0x10];
 
-    sprintf(name, D_002319E0, D_00306590.scenario);
+    sprintf(name, D_002319E0, gOptions.scenario);
     load_nested_archive_partition(name, D_0035C580, 2, 2);
 }
 #endif
 
-/* The room script, from loose files or (the release) the AFS archives. */
+/* The room script, from loose files or (the release) the AFS archives.
+   Both games. */
 // src: PAL-SERVER 0x001D3240 GUESS (confidence: high)
-void load_asset_with_callback(void) {
+void load_room_script(void) {
     char name[0x80];
-    Options *opt = &D_00306590;
-    u8 *buf = D_00306590.script;
+    Options *opt = &gOptions;
+    u8 *buf = gOptions.script;
 
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         sprintf(name, D_00238650, D_00238660, opt->scenario);
         if (gfx_decode_image_dispatch(name, buf, 1, 0) > 0) {
             func_0065A370();
@@ -288,18 +296,19 @@ void load_asset_with_callback(void) {
     }
 }
 
-/* Offline: the scenario's single-player script. */
-void load_single_mode_navigation_resource(void) {
+/* Offline: the scenario's single-player script.
+   Both games. */
+void load_single_player_script(void) {
     char name[0x80];
-    Options *opt = &D_00306590;
+    Options *opt = &gOptions;
     s32 *buf;
     s32 n;
 
-    if (is_idle() == 0) {
+    if (is_session_offline() == 0) {
         return;
     }
     buf = D_008534C0;
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         sprintf(name, D_00238688, D_002386A0, opt->scenario);
         n = gfx_decode_image_dispatch(name, buf, 1, 0);
     } else {
@@ -319,7 +328,8 @@ typedef struct {
     f32 x, y, z;
 } NpcPos;
 
-/* The room's NPC placements (r%03d.npc). */
+/* The room's NPC placements (r%03d.npc).
+   Both games. */
 #ifdef NON_MATCHING /* 40 words off: the group and record counters sit in each other's register and -1 is loaded later */
 void decode_npc_set_file_to_spawns(void) {
     NpcEntry *e;
@@ -327,20 +337,20 @@ void decode_npc_set_file_to_spawns(void) {
     u32 *grp;
     u32 ngroups;
     u32 count;
-    u32 *file = (u32 *)D_00306590.unk4C;
+    u32 *file = (u32 *)gOptions.workMemory;
     u32 k;
     u32 j;
     u32 g;
     NpcSet *s;
     s32 *params;
 
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_002388D0, D_002388E0, D_00306590.scenario);
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_002388D0, D_002388E0, gOptions.scenario);
         if (gfx_decode_image_dispatch(name, file, 1, 0) <= 0) {
             return;
         }
     } else {
-        sprintf(name, D_002388F8, D_00306590.scenario);
+        sprintf(name, D_002388F8, gOptions.scenario);
         if (read_room_file(name, file) == 0) {
             return;
         }
@@ -396,10 +406,11 @@ void decode_npc_set_file_to_spawns(void) {
 }
 #endif
 
-/* The character's weapon sound bank (slot kind + 8) and voice bank (slot kind + 4). */
+/* The character's weapon sound bank (slot kind + 8) and voice bank (slot kind + 4).
+   File 1 only. */
 void load_actor_weapon_sound_bank_sync(DrawObjFull *obj) {
     char name[0x80];
-    s32 item = obj->unkC7C;
+    s32 item = obj->handItem;
     s32 w;
 
     if (item != 0xFF) {
@@ -412,10 +423,11 @@ void load_actor_weapon_sound_bank_sync(DrawObjFull *obj) {
     }
 }
 
-/* The same, loaded at once (reqqueue_enqueue_16). */
+/* The same, loaded at once (enqueue_sound_bank_load).
+   File 1 only. */
 void queue_actor_weapon_sound_bank(DrawObjFull *obj) {
     char name[0x80];
-    s32 item = obj->unkC7C;
+    s32 item = obj->handItem;
     s32 w;
 
     if (item != 0xFF) {
@@ -423,27 +435,29 @@ void queue_actor_weapon_sound_bank(DrawObjFull *obj) {
         if (w != -1) {
             func_00682750(obj->kind, w);
             sprintf(name, D_002385D8, w);
-            reqqueue_enqueue_16(name, obj->kind + 8);
+            enqueue_sound_bank_load(name, obj->kind + 8);
         }
     }
 }
 
-/* Loads the actor's voice sound bank (named by its voice number) into bank slot 4 plus the actor's kind. */
+/* Loads the actor's voice sound bank (named by its voice number) into bank slot 4 plus the actor's kind.
+   File 1 only. */
 void load_actor_voice_bank_slot4_plus(DrawObjFull *obj) {
     char name[0x80];
 
-    sprintf(name, D_00238618, obj->unkB98);
+    sprintf(name, D_00238618, obj->character);
     read_snd_file_and_install_bank(name, obj->kind + 4);
 }
 
-/* The room's messages. */
+/* The room's messages.
+   Both games. */
 void load_scenario_message_binary(void) {
     char name[0x80];
-    Options *opt = &D_00306590;
-    s32 *buf = D_00306590.message;
+    Options *opt = &gOptions;
+    s32 *buf = gOptions.message;
 
-    if (D_00306590.unk17 == 0) {
-        if (D_00306590.unk3D == 0) {
+    if (gOptions.useArchives == 0) {
+        if (gOptions.unk3D == 0) {
             sprintf(name, D_002386C8, D_002386E0, opt->scenario);
         } else {
             sprintf(name, D_002386F8, D_002386E0, opt->scenario);
@@ -452,7 +466,7 @@ void load_scenario_message_binary(void) {
             *buf = 0;
         }
     } else {
-        if (D_00306590.unk3D == 0) {
+        if (gOptions.unk3D == 0) {
             sprintf(name, D_00238708, opt->scenario);
         } else {
             sprintf(name, D_00238718, opt->scenario);
@@ -463,32 +477,34 @@ void load_scenario_message_binary(void) {
     }
 }
 
-/* The room's r%02d.rtp. */
+/* The room's r%02d.rtp.
+   Both games. */
 void load_scenario_rtp_route_buffer(void) {
     char name[0x30];
 
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_002388A0, D_00306590.scenario);
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_002388A0, gOptions.scenario);
     } else {
-        sprintf(name, D_002388C0, D_00306590.scenario);
+        sprintf(name, D_002388C0, gOptions.scenario);
     }
-    gfx_decode_image_dispatch(name, D_00306590.rtp, 0x10001, 0);
+    gfx_decode_image_dispatch(name, gOptions.rtp, 0x10001, 0);
 }
 
-extern char *D_00218FF0[], *D_00219030[];
+extern char *gLobbyPictureFiles[], *gLobbyPlayerPictureFiles[];
 extern char D_00238D20[];
-extern s32 D_003065DC[];
+extern s32 gOptionsWorkMemory[];
 void func_5998C0(void);
 s32 rescache_lookup_current(s32 id);
 void release_assets_by_key_range(s32 id, s32 n);
 void flCompact(void);
 
-/* The room's enemy placements. */
+/* The room's enemy placements.
+   Both games. */
 void load_scenario_enemy_placement_epp(void) {
     char name[0x100];
-    s8 *buf = D_00306590.emSet;
+    s8 *buf = gOptions.emSet;
 
-    sprintf(name, D_002389C8, D_002389E0, D_00306590.scenario);
+    sprintf(name, D_002389C8, D_002389E0, gOptions.scenario);
     if (gfx_decode_image_dispatch(name, buf, 0x10001, 0) <= 0) {
         *buf = -1;
         return;
@@ -501,16 +517,17 @@ void load_scenario_enemy_placement_epp(void) {
 #define FILE_PICS 16
 #endif
 
-/* Loads the files D_00218FF0 names into the resource cache (0x4000..) when they aren't there. */
+/* Loads the files gLobbyPictureFiles names into the resource cache (0x4000..) when they aren't there.
+   Both games. */
 void load_missing_lobby_textures(void) {
     s32 buf;
     s32 i;
 
     func_5998C0();
-    buf = D_003065DC[0];
+    buf = gOptionsWorkMemory[0];
     for (i = 0; i < FILE_PICS; i++) {
         if (!rescache_lookup_current(0x4000 + i)) {
-            if (gfx_decode_image_dispatch(D_00218FF0[i], (void *)buf, 0x10001, 0)) {
+            if (gfx_decode_image_dispatch(gLobbyPictureFiles[i], (void *)buf, 0x10001, 0)) {
                 rescache_alloc_load_variantA(0x4000 + i, buf);
             }
         }
@@ -518,13 +535,14 @@ void load_missing_lobby_textures(void) {
 }
 
 /* Loads the lobby picture lobby_r%03d.tm2 of room func_34B0C0(c) into the cache entry after those, replacing what
-   is there. */
+   is there.
+   File 1 only. */
 void replace_lobby_room_texture_key(s32 a, s32 b, s32 c) {
     char name[0x80];
     s32 buf;
 
     sprintf(name, D_00238D20, func_34B0C0(c));
-    buf = D_003065DC[0];
+    buf = gOptionsWorkMemory[0];
     if (rescache_lookup_current(0x4000 + FILE_PICS)) {
         release_assets_by_key_range(0x4000 + FILE_PICS, 1);
         flCompact();
@@ -534,25 +552,28 @@ void replace_lobby_room_texture_key(s32 a, s32 b, s32 c) {
     }
 }
 
-/* Loads the pictures of up to four entries of D_00219030 listed in list (-1: none) into the entries after that. */
+/* Loads the pictures of up to four entries of gLobbyPlayerPictureFiles listed in list (-1: none) into the entries
+   after that.
+   Both games. */
 void load_lobby_player_textures(s32 a, s32 b, s8 *list) {
-    s32 buf = D_003065DC[0];
+    s32 buf = gOptionsWorkMemory[0];
     s32 i = 0;
     s8 *p;
 
     for (p = list; i < 4; i++, p++) {
         if (*p >= 0) {
-            if (gfx_decode_image_dispatch(D_00219030[*p], (void *)buf, 0x10001, 0)) {
+            if (gfx_decode_image_dispatch(gLobbyPlayerPictureFiles[*p], (void *)buf, 0x10001, 0)) {
                 rescache_alloc_load_variantA(0x4001 + FILE_PICS + i, buf);
             }
         }
     }
 }
 
-/* The status screen's textures (the "cockpit") and the room's item pictures. */
+/* The status screen's textures (the "cockpit") and the room's item pictures.
+   File 1 only. */
 void func_001D5200(void) {
     char name[0x100];
-    s32 buf = D_00306590.unk4C;
+    s32 buf = gOptions.workMemory;
     s32 tex = 0x2600;
     s32 out = buf + 0x100000;
     s32 i;
@@ -566,17 +587,18 @@ void func_001D5200(void) {
         rescache_alloc_load_variantA(tex, out + D_00218E50[i]);
         tex++;
     }
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_00238518, D_00238530, D_00306590.scenario);
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_00238518, D_00238530, gOptions.scenario);
         load_texture_file_by_id(name, tex, 1);
         return;
     }
-    sprintf(name, D_00238550, D_00306590.scenario);
+    sprintf(name, D_00238550, gOptions.scenario);
     load_texture_file_by_id(name, tex, 0x10001);
 }
 
 /* The room's speech data for the scene variant lookup_scene_auxiliary_resource_index picks: per character (and a shared
-   one, slot 4) sp%02d%02d%02d.bin and spm...bin. */
+   one, slot 4) sp%02d%02d%02d.bin and spm...bin.
+   Both games. */
 #ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
    differently from the original */
 void refresh_spk_spm_resource_tables(void) {
@@ -592,40 +614,40 @@ void refresh_spk_spm_resource_tables(void) {
     if (v < 0) {
         return;
     }
-    for (i = 0, buf = D_00306590.speech + 0x6000; i < (s32)D_0023BE14; i++, buf += 0x12800) {
-        if (D_00306590.unk17 == 0) {
-            sprintf(name, D_00238760, D_00306590.scenario, D_00306590.scenario, v, D_00476DD0[i].unkB98);
+    for (i = 0, buf = gOptions.speech + 0x6000; i < (s32)D_0023BE14; i++, buf += 0x12800) {
+        if (gOptions.useArchives == 0) {
+            sprintf(name, D_00238760, gOptions.scenario, gOptions.scenario, v, gPlayers[i].character);
         } else {
-            sprintf(name, D_00238790, D_00306590.scenario, v, D_00476DD0[i].unkB98);
+            sprintf(name, D_00238790, gOptions.scenario, v, gPlayers[i].character);
         }
         if (gfx_decode_image_dispatch(name, buf, 0x10001, 0) > 0) {
             bind_actor_or_common_spk_subtables(buf, 0, i);
         }
     }
-    buf = D_00306590.speech + 0x6000;
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_002387B0, D_00306590.scenario, D_00306590.scenario, v);
+    buf = gOptions.speech + 0x6000;
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_002387B0, gOptions.scenario, gOptions.scenario, v);
     } else {
-        sprintf(name, D_002387E0, D_00306590.scenario, v);
+        sprintf(name, D_002387E0, gOptions.scenario, v);
     }
     if (gfx_decode_image_dispatch(name, buf + 0x4A000, 0x10001, 0) > 0) {
         bind_actor_or_common_spk_subtables(buf + 0x4A000, 0, 4);
     }
-    for (i = 0, buf = D_00306590.speech + 0x5C000; i < (s32)D_0023BE14; i++, buf += 0x5C00) {
-        if (D_00306590.unk17 == 0) {
-            sprintf(name, D_00238800, D_00306590.scenario, D_00306590.scenario, v, D_00476DD0[i].unkB98);
+    for (i = 0, buf = gOptions.speech + 0x5C000; i < (s32)D_0023BE14; i++, buf += 0x5C00) {
+        if (gOptions.useArchives == 0) {
+            sprintf(name, D_00238800, gOptions.scenario, gOptions.scenario, v, gPlayers[i].character);
         } else {
-            sprintf(name, D_00238830, D_00306590.scenario, v, D_00476DD0[i].unkB98);
+            sprintf(name, D_00238830, gOptions.scenario, v, gPlayers[i].character);
         }
         if (gfx_decode_image_dispatch(name, buf, 0x10001, 0) > 0) {
             bind_actor_or_common_spk_subtables(buf, 1, i);
         }
     }
-    buf = D_00306590.speech + 0x5C000;
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_00238850, D_00306590.scenario, D_00306590.scenario, v);
+    buf = gOptions.speech + 0x5C000;
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_00238850, gOptions.scenario, gOptions.scenario, v);
     } else {
-        sprintf(name, D_00238880, D_00306590.scenario, v);
+        sprintf(name, D_00238880, gOptions.scenario, v);
     }
     if (gfx_decode_image_dispatch(name, buf + 0x17000, 0x10001, 0) > 0) {
         bind_actor_or_common_spk_subtables(buf + 0x17000, 1, 4);
@@ -636,13 +658,15 @@ void refresh_spk_spm_resource_tables(void) {
 
 /* Loads the two named files D_00238D40 (slot 1) and D_00238D48 (slot 12) */
 // src: PAL-SERVER GUESS (the name)
-/* Loads two fixed sound banks, into slots 1 and 12. */
+/* Loads two fixed sound banks, into slots 1 and 12.
+   Both games. */
 void load_named_assets_pair(void) {
     read_snd_file_and_install_bank(D_00238D40, 1);
     read_snd_file_and_install_bank(D_00238D48, 0xC);
 }
 
-/* Loads the selected lobby sound bank into slot 12, then starts the reverb effect with the 0x2500 setting. */
+/* Loads the selected lobby sound bank into slot 12, then starts the reverb effect with the 0x2500 setting.
+   File 1 only. */
 void load_lobby_sound_bank(void) {
     char name[0x80];
 

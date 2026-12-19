@@ -9,7 +9,9 @@ s32 plmemPullHandle(Heap *heap);
 void plmemAppendBlockList(Heap *heap, s32 slot);
 void plmemDeleteBlockList(Heap *heap, s32 slot);
 
-/* Sets up a block allocator over a memory range with a table of block records. */
+/* plmemInit: memory allocator, set up.
+   Sets up a block allocator over a memory range with a table of block records.
+   Both games. */
 // src: MH1 0x0018D940
 void plmemInit(Heap *mem, HeapBlock *blocks, s32 count, u32 base, u32 size, s32 align, s32 upward) {
     mem->count = count;
@@ -29,17 +31,21 @@ void plmemInit(Heap *mem, HeapBlock *blocks, s32 count, u32 base, u32 size, s32 
     plMemset(blocks, 0, count * sizeof(HeapBlock));
 }
 
-/* Reserves a block of the given size at the allocator's default alignment and returns its handle. */
+/* plmemRegister: memory allocator, register.
+   Reserves a block of the given size at the allocator's default alignment and returns its handle.
+   Both games. */
 // src: MH1 0x0018D9C0
 s32 plmemRegister(Heap *mem, u32 size) {
     return plmemRegisterAlign(mem, size, mem->align);
 }
 
-/* Allocates size bytes where the next block goes (heap->cur): upward heaps place it at cur and move cur past it,
+/* plmemRegisterAlign: memory allocator, register align.
+   Allocates size bytes where the next block goes (heap->cur): upward heaps place it at cur and move cur past it,
    aligned up to align; downward heaps place it below cur, aligned down, and move cur to it. The block is recorded in a
    new record and linked into the address list. Returns its handle (record index + 1), or 0 when size is 0, when the
    free space is not more than size + align, or when no record is free. match: the end of the new block is computed as a
-   pointer, so that the addition has the address first. */
+   pointer, so that the addition has the address first.
+   Both games. */
 // src: MH2 0x00182760
 // src: MH1 0x0018D9D0
 s32 plmemRegisterAlign(Heap *heap, u32 size, s32 align) {
@@ -71,7 +77,8 @@ s32 plmemRegisterAlign(Heap *heap, u32 size, s32 align) {
 }
 
 /* A block of size bytes in the first gap between blocks that holds it (upward heaps from the lowest address, downward
-   ones from the highest), else after the last block (plmemRegister); returns its handle. */
+   ones from the highest), else after the last block (plmemRegister); returns its handle.
+   Both games. */
 // src: MH2 0x001828C0
 s32 plmemRegisterS(Heap *heap, u32 size) {
     s32 slot;
@@ -143,8 +150,10 @@ s32 plmemRegisterS(Heap *heap, u32 size) {
     return plmemRegister(heap, size);
 }
 
-/* Returns a scratch address for `size` bytes at the far end of the heap, without making a block; it compacts first
-   when the free space is too small, and returns 0 when it still is. */
+/* plmemTemporaryUse: memory allocator, temporary use.
+   Returns a scratch address for `size` bytes at the far end of the heap, without making a block; it compacts first
+   when the free space is too small, and returns 0 when it still is.
+   Both games. */
 // src: MH1 0x0018DE50
 u32 plmemTemporaryUse(Heap *mem, u32 size) {
     u32 need = ~(mem->align - 1) & (size + mem->align - 1);
@@ -162,7 +171,9 @@ u32 plmemTemporaryUse(Heap *mem, u32 size) {
     return mem->base - mem->size;
 }
 
-/* Returns the address of the block with the given handle, or 0 when the handle is invalid. */
+/* plmemRetrieve: memory allocator, retrieve.
+   Returns the address of the block with the given handle, or 0 when the handle is invalid.
+   Both games. */
 // src: MH1 0x0018DF10
 u32 plmemRetrieve(Heap *mem, s32 handle) {
     s32 i = handle - 1;
@@ -172,7 +183,9 @@ u32 plmemRetrieve(Heap *mem, s32 handle) {
     return mem->blocks[i].addr;
 }
 
-/* Frees the block with the given handle; returns 0 when the handle is invalid or the block is not in use. */
+/* plmemRelease: memory allocator, release.
+   Frees the block with the given handle; returns 0 when the handle is invalid or the block is not in use.
+   Both games. */
 // src: MH1 0x0018DF50
 s32 plmemRelease(Heap *mem, s32 handle) {
     u32 size;
@@ -191,8 +204,10 @@ s32 plmemRelease(Heap *mem, s32 handle) {
     return 1;
 }
 
-/* Moves the blocks together (towards the start or the end of the heap), in address order; returns where the next block
-   goes. */
+/* plmemCompact: memory allocator, compact.
+   Moves the blocks together (towards the start or the end of the heap), in address order; returns where the next block
+   goes.
+   Both games. */
 // src: MH2 0x00182D70
 u32 plmemCompact(Heap *heap) {
     HeapBlock *block;
@@ -240,7 +255,9 @@ u32 plmemCompact(Heap *heap) {
     return heap->cur;
 }
 
-/* Returns the bytes still free in the allocator, counting up or down depending on its direction. */
+/* plmemGetFreeSpace: memory allocator, get free space.
+   Returns the bytes still free in the allocator, counting up or down depending on its direction.
+   Both games. */
 // src: MH1 0x0018E1B0
 u32 plmemGetFreeSpace(Heap *mem) {
     if (mem->upward) {
@@ -249,7 +266,9 @@ u32 plmemGetFreeSpace(Heap *mem) {
     return mem->cur - (mem->base - mem->size) - mem->reserved;
 }
 
-/* Returns the index of the first unused block record, cleared, or the no-block value when all are in use. */
+/* plmemPullHandle: memory allocator, pull handle.
+   Returns the index of the first unused block record, cleared, or the no-block value when all are in use.
+   Both games. */
 s32 plmemPullHandle(Heap *mem) {
     s32 i;
 
@@ -262,8 +281,10 @@ s32 plmemPullHandle(Heap *mem) {
     return HEAP_NONE;
 }
 
-/* Links block slot into the address-ordered list: in front of the first block above it (upward heaps) or below it
-   (downward heaps). match: the two empty branches give the first test its own compare ahead of the loop's. */
+/* plmemAppendBlockList: memory allocator, append block list.
+   Links block slot into the address-ordered list: in front of the first block above it (upward heaps) or below it
+   (downward heaps). match: the two empty branches give the first test its own compare ahead of the loop's.
+   Both games. */
 // src: MH2 0x00183010
 void plmemAppendBlockList(Heap *heap, s32 slot) {
     s32 next;
@@ -319,19 +340,23 @@ void plmemAppendBlockList(Heap *heap, s32 slot) {
     }
 }
 
-/* Returns the heap's block record array. */
+/* Returns the heap's block record array.
+   Both games. */
 static inline HeapBlock *Heap_Blocks(Heap *heap) {
     return heap->blocks;
 }
 
-/* Returns the block that follows the given one. */
+/* Returns the block that follows the given one.
+   Both games. */
 static inline HeapBlock *Heap_NextOf(HeapBlock *blocks, HeapBlock *block) {
     return blocks + block->next;
 }
 
-/* Unlinks block slot from the address list; when the list becomes empty, heap->cur goes back to base. match: the two
+/* plmemDeleteBlockList: memory allocator, delete block list.
+   Unlinks block slot from the address list; when the list becomes empty, heap->cur goes back to base. match: the two
    static inline accessors above (the blocks of a heap, the next block of a block) give the game's registers and operand
-   order. */
+   order.
+   Both games. */
 // src: MH2 0x00183140
 void plmemDeleteBlockList(Heap *heap, s32 slot) {
     HeapBlock *blocks = Heap_Blocks(heap);

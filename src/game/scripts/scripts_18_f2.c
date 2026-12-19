@@ -12,7 +12,7 @@
 #include "item.h"
 #include "job.h"
 
-extern u8 D_24B1D0;
+extern u8 gFrameStep;
 extern s16 D_24A2F8[4];
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 void activate_actor_animation_track_banks(ActorF2 *a);
@@ -21,7 +21,8 @@ s32 func_006D4BB0(ActorF2 *a);
 void func_006D36F0(ActorF2 *a, s32 motion, u8 set, f32 start, f32 blend);
 void func_006C4300(ActorF2 *a, s32 motion, u8 set, f32 start, f32 blend);
 
-/* match: an identity inline, so that the divisor is read first, as in the original. */
+/* match: an identity inline, so that the divisor is read first, as in the original.
+   File 2 only. */
 static inline s16 S16Val(s16 v) {
     return v;
 }
@@ -32,7 +33,7 @@ typedef struct {
     u8 pad[0x1100];
 } PlayerRec;
 
-extern PlayerRec D_00476DD0[];
+extern PlayerRec gPlayers[];
 void func_7EA9E0(ActorF2 *a, s32 b);
 void func_7DA650(ActorF2 *a, s32 b);
 extern Thing *D_24B298;
@@ -42,30 +43,32 @@ void func_006D3980(ActorF2 *t);
 s32 resolve_resource_byte_id_table32(u8 id);
 void func_006E5310(void);
 void Job_Clear(Job *t);
-extern u8 D_003AEF55[];     /* the camera in use */
+extern u8 gRoomCamerasCurrent[];     /* the camera in use */
 extern u16 D_003AEF56[];
 extern u8 D_003AEF84[];     /* per camera, 0x198 bytes apart */
 
 /* Returns 1 when the enemy is ours to run (func_006D4BB0); otherwise puts it in action 5 with a random wait from
-   D_24A2F8 (over D_24B1D0) and returns 0. */
+   D_24A2F8 (over gFrameStep) and returns 0.
+   File 2 only. */
 s32 func_006D4B20(ActorF2 *a) {
     if ((u8)func_006D4BB0(a) == 0) {
         a->act[0] = 5;
         a->act[1] = 0;
         a->act[2] = 0;
         a->act[3] = 0;
-        a->unkE = D_24A2F8[random_number(1) & 3];
-        a->unkE = a->unkE / D_24B1D0;
+        a->timer1 = D_24A2F8[random_number(1) & 3];
+        a->timer1 = a->timer1 / gFrameStep;
         return 0;
     }
     return 1;
 }
 
-/* The same steps as func_00679230 with motions 4 and 3; the halfword at 0xBD2 chooses between two motion routines. */
+/* The same steps as func_00679230 with motions 4 and 3; the halfword at 0xBD2 chooses between two motion routines.
+   File 2 only. */
 void func_006D5890(ActorF2 *a) {
     s16 n;
 
-    a->unk546 = 5;
+    a->moveFlags = 5;
     a->unkC9E = 1;
     switch (a->act[2]) {
     case 0:
@@ -104,16 +107,17 @@ void func_006D5890(ActorF2 *a) {
             a->act[1] = a->unkCDA[1];
             a->act[2] = a->unkCDA[2];
             a->act[3] = a->unkCDA[3];
-            a->unkC = a->unkCDE;
-            a->unkE = a->unkCE0;
+            a->timer0 = a->unkCDE;
+            a->timer1 = a->unkCE0;
         }
         break;
     }
 }
 
-/* When the player record named by the first value is in use and its byte 0xBB4 is set, clears its fields at 0x10C4 and 0x10C8 and runs two reset calls. Returns 0. */
+/* When the player record named by the first value is in use and its byte 0xBB4 is set, clears its fields at 0x10C4 and 0x10C8 and runs two reset calls. Returns 0.
+   File 2 only. */
 s32 func_006D9760(s32 *id) {
-    ActorF2 *a = (ActorF2 *)&D_00476DD0[*id];
+    ActorF2 *a = (ActorF2 *)&gPlayers[*id];
 
     if (a->active == 0 || a->unkBB4 == 0) {
         return 0;
@@ -126,7 +130,8 @@ s32 func_006D9760(s32 *id) {
 }
 
 /* Runs the handler for the enemy's current substate with its target in D_24B298 and the target's position in unkC60;
-   func_006D3980 without a target. */
+   func_006D3980 without a target.
+   File 2 only. */
 void func_006DC4F0(ActorF2 *t) {
     Thing *tg = (Thing *)t->target;
 
@@ -140,7 +145,8 @@ void func_006DC4F0(ActorF2 *t) {
     D_0074DAA0[t->act[1]](t);
 }
 
-/* Job: starts the callback task func_006E5310, resets camera args[2] when it is the one in use, and ends. */
+/* Job: starts the callback task func_006E5310, resets camera args[2] when it is the one in use, and ends.
+   File 2 only. */
 void func_006E5030(Job *j) {
     u8 *task;
     u32 cur;
@@ -152,7 +158,7 @@ void func_006E5030(Job *j) {
             task[6] = resolve_resource_byte_id_table32(3);
         }
         n = j->args[2];
-        cur = D_003AEF55[0];
+        cur = gRoomCamerasCurrent[0];
         if (cur == n) {
             D_003AEF56[0] = 0;
             D_003AEF84[cur * 0x198] = 0;

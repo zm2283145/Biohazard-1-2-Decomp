@@ -1,0 +1,198 @@
+/* BOTH GAMES | game > not sorted yet > char_lerp_breath_nodes.c */
+/* Not sorted yet. */
+
+#include "common.h"
+#include "ver.h"
+#include "object.h"
+#include "item.h"
+#include "talkcond.h"
+#include "game.h"
+#include "effect.h"
+#include "thing.h"
+#include "zone.h"
+#include "job.h"
+#include "options.h"
+#include "gamedecl.h"
+#include "actor_step.h"
+#include "actor_motion_step.h"
+#include "vu0.h"
+#include "task.h"
+#include "camera.h"
+
+/* An effect's part lists (Obj250L.partIds and parts).
+   match: both are reached through one pointer; the members themselves are each addressed from the effect. */
+
+extern s8 D_0048BF88[];
+
+/* Shows vol lines of the text table ch, for file frames, with priority 0. */
+// src: MH1 0x001009B0
+
+/* Builds a basis or look-at matrix for a player owner's contact hit and spawns its floor-dependent hit effect.
+   Both games. */
+void Eff_SpawnPlayerHitByFloor(ContactBasisHit *h, f32 *pos, f32 *nrm, f32 *vel, u8 floorKind) {
+    f32 up[3];
+    f32 eye[3];
+    Mat44 m;
+
+    if (h->owner != NULL && h->owner->kind == 0) {
+        switch (h->basisKind) {
+        case 1:
+            up[0] = 0.0f;
+            up[1] = 1.0f;
+            up[2] = 0.0f;
+            Mat_MakeBasisZAxisZY(&m, nrm, up);
+            m.m[3][2] = 0.0f;
+            m.m[3][1] = 0.0f;
+            m.m[3][0] = 0.0f;
+            spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(
+                (Character *)h->owner, (f32 *)&m, &h->pos, h->effectKind);
+            break;
+        case 2:
+            func_003404F0(eye, pos, vel);
+            up[0] = 0.0f;
+            up[1] = 0.0f;
+            up[2] = 1.0f;
+            flmatMakeLookAt(&m, eye, pos, up);
+            m.m[3][2] = 0.0f;
+            m.m[3][1] = 0.0f;
+            m.m[3][0] = 0.0f;
+            if ((floorKind & 0x81) == 0x81) {
+                *(Vec3 *)up = *(Vec3 *)pos;
+                up[1] += 1.0f;
+                spawn_table_selected_actor_effect_and_position_notification_candidate(
+                    h->owner, 0, up, h->effectKind);
+            } else {
+                spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(
+                    (Character *)h->owner, (f32 *)&m, (Vec3 *)pos, h->effectKind);
+            }
+            break;
+        }
+    }
+}
+
+/* Counts down a particle's delay, then jitters its base position, randomizes its spin, and starts it.
+   Both games. */
+void Eff_StepSpinShrinkFade(Obj250L *p) {
+    SpinFadeEffect *e = (SpinFadeEffect *)p;
+
+    if (--e->timer <= 0) {
+        e->visible = 1;
+        e->step = 1;
+        e->pos.x = (e->base.x + (f32)(random_number(1) & 0xF)) - 7.0f;
+        e->pos.y = (e->base.y + (f32)(random_number(1) & 0xF)) - 7.0f;
+        e->pos.z = (e->base.z + (f32)(random_number(1) & 0xF)) - 7.0f;
+        e->base = e->pos;
+        e->rot[0] = e->spinX = random_number(1);
+        e->rot[1] = e->spinY = random_number(1);
+        e->rot[2] = e->spinZ = random_number(1);
+        build_render_work_matrix_from_short_angles_and_position_candidate((Enemy *)e);
+        e->vel[0] = 0.0f;
+        e->vel[1] = 5.0f + (f32)(random_number(1) & 0xF);
+        e->vel[2] = (f32)(random_number(1) & 0x7F) / 10.0f;
+        e->seed = random_number(1);
+        e->acc[0] = 0.0f;
+        e->acc[1] = D_00239D20;
+        e->acc[2] = 0.0f;
+        e->timer = 3;
+        e->fade = D_00239D24;
+    }
+}
+
+/* Interpolates chest breath bone y-offsets 24 and 26 toward, at, or back from the first keyframe over breathTimer.
+   Both games. */
+void Char_LerpBreathNodes(Character *o, s32 step, u8 phase) {
+    BreathKey *k;
+    BreathJointMat **joints;
+    u32 dur;
+
+    if (o->form == 0 && D_0048BF88[0] != 0) {
+        if ((u8)o->motionGroup != 0) {
+            k = D_006D75D0;
+        } else {
+            k = D_006D75A0;
+        }
+        joints = ((BreathModelView *)o->model)->joints;
+        switch (phase) {
+        case 0:
+            dur = o->breathTimer;
+            joints[24]->y = k[0].val + ((k[1].val - k[0].val) / (f32)dur) * ((f32)dur - (f32)step);
+            break;
+        case 1:
+            joints[24]->y = k[1].val;
+            break;
+        case 2:
+            dur = o->breathTimer;
+            joints[24]->y = k[1].val + ((k[0].val - k[1].val) / (f32)dur) * ((f32)dur - (f32)step);
+            break;
+        }
+        joints[26]->y = joints[24]->y;
+    }
+}
+
+/* Spawns effect resId at room item slot's table offset rotated into world space.
+   File 1 only. */
+#ifdef VERSION_F1
+void Eff_SpawnAtItemSlotOffset(ItemObj *item, s32 slot, s32 resId) {
+    f32 world[3];
+    Obj250L *e;
+
+    if ((e = Effect_AllocForId(resId)) != NULL) {
+        Effect_SelectVariant(e, resId, 0);
+        e->active = 1;
+        e->visible = 0;
+        e->update = Effect_RunSparkStep;
+        e->draw = func_00341EB0;
+        e->kind = 0x1B;
+        e->unk4 = slot;
+        e->unk30 = 0;
+        flmatInit(&e->mtxCopy);
+        flmatCopy33(&e->mtxCopy, item->mat);
+        flmatGetTrans(&e->unkC0[0x18], item->mat);
+        flvecApplyMat33(world, &D_006D7DB0[slot].x, item->mat);
+        func_003404F0((f32 *)&e->unkC0[0x18], (f32 *)&e->unkC0[0x18], world);
+        e->mtx = &e->mtxCopy;
+        e->flags = 0x8193;
+        e->unk1F4 = D_00363950;
+    }
+}
+#endif
+
+/* Sets one of four fixed stand positions, headings, and walk radii from job args[0] (0x30..0x34) once.
+   File 1 only. */
+void Job_InitFourTargetPoses(Job *j, Character *o) {
+    if ((s8)j->unk5 == 0) {
+        j->unk5 = 1;
+        if (j->args[0] == 0x30) {
+            o->standPos[0] = 10100;
+            o->standPos[1] = 1100;
+            o->standPos[2] = 10720;
+            o->standHeading = 0x8000;
+            o->walkOn = 200.0f;
+            Actor_QueueReaction((DrawObjFull *)o, 0x18);
+        }
+        if (j->args[0] == 0x31) {
+            o->standPos[0] = 10100;
+            o->standPos[1] = 1100;
+            o->standPos[2] = 10500;
+            o->standHeading = 0;
+            o->walkOn = 200.0f;
+            Actor_QueueReaction((DrawObjFull *)o, 0x18);
+        }
+        if (j->args[0] == 0x33) {
+            o->standPos[0] = 9416;
+            o->standPos[1] = 300.0f;
+            o->standPos[2] = 9469;
+            o->standHeading = 0xB798;
+            o->walkOn = 210.0f;
+            Actor_QueueReaction((DrawObjFull *)o, 0x18);
+        }
+        if (j->args[0] == 0x34) {
+            o->standPos[0] = 9228;
+            o->standPos[1] = 300.0f;
+            o->standPos[2] = 9432;
+            o->standHeading = 0x391C;
+            o->walkOn = 200.0f;
+            Actor_QueueReaction((DrawObjFull *)o, 0x18);
+        }
+    }
+}

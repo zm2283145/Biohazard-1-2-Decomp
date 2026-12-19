@@ -21,21 +21,24 @@ typedef struct {
     u8 pad14[0x1C - 0x14];
 } Vibration;
 
-extern Vibration D_002F87D0;
+extern Vibration gVibration;
 extern s32 D_0023BB58;
 extern s32 D_0023BB5C;
 s32 sceVibSetActParam(s32 socket, s32 n, u8 *mode, s32 len, u8 *data);
 
-extern VibStep *D_00217220[9];  /* the patterns */
+#define VIBRATION_PATTERN_COUNT 9
+extern VibStep *gVibrationPatterns[VIBRATION_PATTERN_COUNT];  /* the patterns */
 
-/* Clears the vibration state. */
+/* Clears the vibration state.
+   Both games. */
 void clear_vibration_state(void) {
-    memset(&D_002F87D0, 0, sizeof(Vibration));
+    memset(&gVibration, 0, sizeof(Vibration));
 }
 
-/* Turns vibration on when the pad in this port is connected and off, stopping any pattern, when it is not. */
+/* Turns vibration on when the pad in this port is connected and off, stopping any pattern, when it is not.
+   Both games. */
 void refresh_vibration_connection(s32 port) {
-    Vibration *v = &D_002F87D0;
+    Vibration *v = &gVibration;
 
     if (ps2slot[port].state != 1) {
         v->enabled = 0;
@@ -48,7 +51,8 @@ void refresh_vibration_connection(s32 port) {
     v->enabled = 1;
 }
 
-/* Sends the two motor bytes to the pad's vibration actuators, when it has them. */
+/* Sends the two motor bytes to the pad's vibration actuators, when it has them.
+   Both games. */
 void submit_vibration_bytes(s32 port, u8 *motor) {
     PadPort *pp = &ps2slot[port];
     u8 mode;
@@ -61,27 +65,29 @@ void submit_vibration_bytes(s32 port, u8 *motor) {
     }
 }
 
-/* Switches both motors off and ends the running pattern. */
+/* Switches both motors off and ends the running pattern.
+   Both games. */
 void stop_vibration_pattern(s32 port) {
     u8 off[2];
 
     off[0] = 0;
     off[1] = 0;
     submit_vibration_bytes(port, off);
-    D_002F87D0.timer = 0;
-    D_002F87D0.step = 0;
-    D_002F87D0.pattern = NULL;
-    D_002F87D0.playing = 0;
+    gVibration.timer = 0;
+    gVibration.step = 0;
+    gVibration.pattern = NULL;
+    gVibration.playing = 0;
 }
 
 #ifdef NON_MATCHING   /* the pointer to the state is set a little earlier in the original */
 /* Counts the current step down and sends the next step's motor bytes when it ends; stops the pattern after its
-   last step. */
+   last step.
+   Both games. */
 void advance_vibration_pattern(s32 port) {
-    Vibration *v = &D_002F87D0;
+    Vibration *v = &gVibration;
 
-    if (D_002F87D0.enabled != 0 && v->pattern != NULL) {
-        v->timer -= (s16)(1 << D_00306590.unkC);
+    if (gVibration.enabled != 0 && v->pattern != NULL) {
+        v->timer -= (s16)(1 << gOptions.halfRate);
         if (v->timer > 0) {
             return;
         }
@@ -96,7 +102,8 @@ void advance_vibration_pattern(s32 port) {
 }
 #endif
 
-/* Task: keeps the vibration state current each frame and advances the pattern that is playing. */
+/* Task: keeps the vibration state current each frame and advances the pattern that is playing.
+   Both games. */
 void run_vibration_task(Task *t) {
     switch (t->step) {
     case 0:
@@ -106,7 +113,7 @@ void run_vibration_task(Task *t) {
         t->step++;
     case 1:
         refresh_vibration_connection(0);
-        switch (D_002F87D0.playing) {
+        switch (gVibration.playing) {
         case 0:
             break;
         case 1:
@@ -117,36 +124,41 @@ void run_vibration_task(Task *t) {
     }
 }
 
-/* Start vibration pattern n (when vibration is on and the pad has a motor). */
+/* Starts vibration pattern n when the player's Vibration option is on and the pad has a motor; `port` is not used.
+   Both games. */
 void start_vibration_pattern(s32 port, s32 n) {
-    Vibration *v = &D_002F87D0;
+    Vibration *v = &gVibration;
 
-    if (D_00306590.vibration != 0 && v->enabled != 0 && n < 9) {
-        v->pattern = D_00217220[n];
+    if (gOptions.vibration != 0 && v->enabled != 0 && n < VIBRATION_PATTERN_COUNT) {
+        v->pattern = gVibrationPatterns[n];
         v->step = 0;
         v->timer = 1;
         v->playing = 1;
     }
 }
 
-/* Starts vibration pattern n (0 to 8) from its first step, when vibration is on. */
+/* Starts vibration pattern n (0 to 8) from its first step even when the player has turned vibration off (it skips the
+   option the other function checks); `port` is not used.
+   Both games. */
 void start_vibration_pattern_ungated(s32 port, s32 n) {
-    Vibration *v = &D_002F87D0;
+    Vibration *v = &gVibration;
 
-    if (D_002F87D0.enabled != 0 && n < 9) {
-        v->pattern = D_00217220[n];
+    if (gVibration.enabled != 0 && n < VIBRATION_PATTERN_COUNT) {
+        v->pattern = gVibrationPatterns[n];
         v->step = 0;
         v->timer = 1;
         v->playing = 1;
     }
 }
 
-/* Starts vibration pattern n on pad port 0. */
-void request_port0_vibration_gated(s32 n) {
+/* Starts vibration pattern n on pad port 0, respecting the player's Vibration option.
+   Both games. */
+void start_pad0_vibration(s32 n) {
     start_vibration_pattern(0, n);
 }
 
-/* Stops the vibration on pad port 0. */
-void stop_port_zero_controller_vibration(void) {
+/* Stops the vibration on pad port 0.
+   Both games. */
+void stop_pad0_vibration(void) {
     stop_vibration_pattern(0);
 }

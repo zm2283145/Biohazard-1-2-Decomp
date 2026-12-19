@@ -424,7 +424,7 @@ int mmbbc_encode();
 int CpInetTcpSend();
 int _cnet_RecvFromLbs_AnswerBrowserMethodGet();
 int memset();
-int select_ps2();
+int receive_lobby_packet();
 int strcpy();
 int strlen();
 int strncpy();

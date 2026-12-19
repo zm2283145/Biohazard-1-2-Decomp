@@ -4,7 +4,7 @@
 
 typedef struct Obj250L Obj250L;
 #include "effect.h"
-s32 func_00620530(Obj250L *p);
+s32 Effect_Free(Obj250L *p);
 
 /* Returns the first nonzero entry of an actor's motion variant list, or the entry read last. */
 
@@ -26,23 +26,24 @@ extern u8 D_23A7FB[4];
 void advance_uv_grid(void *owner, void *grid);
 void initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(Obj250L *p, void *scratch);
 
-/* Update of a delayed effect: a scalar ramps from 0 to 1 over 60 frames after a variant-set delay, while a 2 by 4 texture sheet steps. Stage 2 ends the effect. */
+/* Update of a delayed effect: a scalar ramps from 0 to 1 over 60 frames after a variant-set delay, while a 2 by 4 texture sheet steps. Stage 2 ends the effect.
+   File 2 only. */
 void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250L *p, SheetGrid *g) {
     s16 age;
     s16 life;
 
-    switch (p->unk8[0]) {
+    switch (p->act[0]) {
     case 0:
         initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(p, g);
         p->flags |= 0x240;
-        p->unkE = p->unk4 * 200;
+        p->timer1 = p->unk4 * 200;
         g->cols = 2;
         g->rows = 4;
         g->interval = 2;
         g->delay = D_23A7FB[p->unk4];
     case 1:
-        life = p->unkE;
-        age = p->unkC;
+        life = p->timer1;
+        age = p->timer0;
         if (age <= life - 1) {
             ((RampFx *)p)->ramp = 0.0f;
         } else if (age <= life + 0x3C) {
@@ -50,18 +51,18 @@ void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250
         } else {
             ((RampFx *)p)->ramp = 1.0f;
         }
-        if (p->unkC < 0x4B1) {
-            p->unkC++;
+        if (p->timer0 < 0x4B1) {
+            p->timer0++;
         }
         advance_uv_grid(p, g);
         break;
     case 2:
-        p->unk8[0]++;
-        p->unk1 = 0;
+        p->act[0]++;
+        p->visible = 0;
         break;
     case 3:
     default:
-        func_00620530(p);
+        Effect_Free(p);
         break;
     }
 }

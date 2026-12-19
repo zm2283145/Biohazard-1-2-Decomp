@@ -16,8 +16,10 @@
 
 s32 strlen(char *s);
 
-/* Finds the key under the cursor: reads its number from the layout's grid, at column * 4 + row, and keeps the key,
-   where it is drawn and its extra entry. Returns the key's number. */
+/* sk_get_key_code: soft keyboard, get key code.
+   Finds the key under the cursor: reads its number from the layout's grid, at column * 4 + row, and keeps the key,
+   where it is drawn and its extra entry. Returns the key's number.
+   Both games. */
 s8 sk_get_key_code() {
     KbdLayout *layout;
 
@@ -39,12 +41,14 @@ s8 sk_get_key_code() {
 
 s32 apiask_28_OpenDic(void);
 
-/* Opens the kana-to-kanji converter's dictionary for a new entry. */
+/* Opens the kana-to-kanji converter's dictionary for a new entry.
+   Both games. */
 void comkan_init(void) {
     apiask_28_OpenDic();
 }
 
-/* Returns the size of the character that ends at byte pos of str. */
+/* Returns the size of the character that ends at byte pos of str.
+   Both games. */
 s32 sk_letlenB(u8 *str, s32 pos) {
     s32 i;
     s32 size = 0;
@@ -60,7 +64,8 @@ s32 sk_letlenB(u8 *str, s32 pos) {
     return size;
 }
 
-/* Returns the size of the character at byte pos of str: 0 for an empty str, -1 when pos is inside a character. */
+/* Returns the size of the character at byte pos of str: 0 for an empty str, -1 when pos is inside a character.
+   Both games. */
 s32 sk_letlenU(char *str, s32 pos) {
     u8 *scan;
     s32 i;
@@ -84,8 +89,10 @@ s32 sk_letlenU(char *str, s32 pos) {
     return ((lead >= 0x80 && lead < 0xA0) || (lead >= 0xE0 && lead < 0x100)) ? 2 : 1;
 }
 
-/* Copies the two-byte characters of src to dst; a pair that starts with an ASCII letter becomes the full-width
-   letter. */
+/* Han2zen: half-width 2 full-width.
+   Copies the two-byte characters of src to dst; a pair that starts with an ASCII letter becomes the full-width
+   letter.
+   Both games. */
 void Han2zen(char *src, char *dst) {
     char character;
 
@@ -110,10 +117,12 @@ void Han2zen(char *src, char *dst) {
     *dst = 0;
 }
 
-/* The dakuten key (゛): on the hiragana, katakana and half-width katakana boards, joins the mark to the kana before
+/* cmd_dakuten: Japanese typing command, voicing mark.
+   The dakuten key (゛): on the hiragana, katakana and half-width katakana boards, joins the mark to the kana before
    the cursor; elsewhere, or when that kana takes no mark, it types the key pressed (sk_cmd_input; from the USB
    keyboard that is the USB key). Does nothing while converting. The free-key palette with freeKeysFailed set would
-   count as a kana board, but nothing in Outbreak sets it. */
+   count as a kana board, but nothing in Outbreak sets it.
+   Both games. */
 void cmd_dakuten(void) {
     if (lpSKey->converting == 0) {
         if (lpSKey->board > 1U && lpSKey->board != KBD_SET_HALF_KATA &&
@@ -125,7 +134,9 @@ void cmd_dakuten(void) {
     }
 }
 
-/* The handakuten key (゜): the same as cmd_dakuten, with the p-sound mark. */
+/* cmd_handakuten: Japanese typing command, half-voicing mark.
+   The handakuten key (゜): the same as cmd_dakuten, with the p-sound mark.
+   Both games. */
 void cmd_handakuten(void) {
     if (lpSKey->converting == 0) {
         if (lpSKey->board > 1U && lpSKey->board != KBD_SET_HALF_KATA &&

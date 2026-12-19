@@ -13,7 +13,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `set_category_scale` |  |
-| `initialize_actor_60bd20` | Start hidden unless the record already has a saved action |
+| `initialize_actor_60bd20` |  |
 | `set_flight_rate` | The height above the landing threshold and then the playback rate share a field |
 | `start_flight` |  |
 | `reset_flight_record` |  |
@@ -36,17 +36,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `dispatch_actor_60bd20_primary_one_target` | Updates the actor's contact, looks for a target in phases 4 to 7, shows it on its first frame, and runs the handler for its current phase |
 | `tick_actor_60bd20_secondary_one_motion0` | Plays motion 0, counts down its wait, picks a random step when the wait runs out and reacts to a target |
 | `tick_actor_60bd20_secondary_two_motion1_then_motion2_idle_cycle_candidate` | Idles in motion 1 until a target comes into range or the wait ends, then plays motion 2 and picks a step at random |
-| `func_005DB530` | Starts motion 3, counts down the actor's wait, and chooses its approach or contact state when the wait runs out or the target is close |
-| `func_005DB710` | Starts motion 3, turns the actor toward its target each frame, and chooses its approach or contact state when the wait runs out or it faces the target |
-| `func_005DB980` | Shows the actor on its first frame at its resource scale and runs the handler for its current phase |
+| `Enemy30_ApproachStep` | Starts motion 3, counts down the actor's wait, and chooses its approach or contact state when the wait runs out or the target is close |
+| `Enemy30_TurnToTargetStep` | Starts motion 3, turns the actor toward its target each frame, and chooses its approach or contact state when the wait runs out or it faces the target |
+| `Enemy30_Attack` | Shows the actor on its first frame at its resource scale and runs the handler for its current phase |
 | `dispatch_actor_60bd20_primary_three` | Marks the actor's set, shows it on its first frame at its resource scale, and runs the handler for its current phase |
 | `tick_actor_60bd20_primary_three` | Starts a motion chosen by the actor's substate argument, then picks its next move from health, counters or target when the animation ends |
 | `tick_actor_60bd20_primary_three_recoil` | Starts the recoil motion, turns the actor away from the player that hit it, then picks its next state from its health when the animation ends |
-| `func_005DCA20` | Shows the actor on its first frame and runs the handler for its current phase |
+| `Enemy30_Die` | Shows the actor on its first frame and runs the handler for its current phase |
 | `tick_actor_60bd20_primary_four_flags` | Starts motion 0xF, turns the actor around and clears its counters, then returns it to primary state 1 when the animation ends |
 | `tick_actor_60bd20_primary_four_secondary` | Starts motion 0x11, then hands the actor on to its health-based exit when the animation ends |
 | `tick_actor_60bd20_primary_four_resume` | Starts motion 0x12 and clears the actor's counters, then chooses its approach or contact state when the animation ends |
-| `func_005DD730` | Sets the timers an enemy starts its action and step with: action 1 steps 1 to 7 and action 3 step 0; then picks the motion variant |
+| `Enemy30_SetStepTimers` | Sets the timers an enemy starts its action and step with: action 1 steps 1 to 7 and action 3 step 0; then picks the motion variant |
 
 ### [type_30_f1.c](type_30_f1.c)
 
@@ -70,7 +70,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `pick_random_step` | Remembers the current action and step, enters action 1 and picks the next step: 1 or 3 after step 2, otherwise one of four ids from a table |
 | `seed_actor_variant` | Seeds the fourth action byte for the current action: 0 or 1 at random for action 1 step 6, a distance class (0 to 2) for action 2 step 0, the low nibbles of ... |
 | `update_swinging_turn` | Turns the actor toward `yaw` by a clamped amount, with a sideways yaw bias that swings back and forth: a countdown flips its direction each time it runs out |
-| `func_005E48F0` | The same check as func_005FF790, kept by another unit of the original program |
+| `Enemy30_HideInFlaggedRooms` | The same check as Licker_HideInFlaggedRooms, kept by another unit of the original program |
 
 ### [type_30_2.c](type_30_2.c)
 
@@ -92,7 +92,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_005DB7E0` | Glides an enemy to the pose another player sent over 20 frames, walking with motion 3 (4 when it is more than 200 away), then takes over the action and timers ... |
 | `tick_shrink_timer` | Shrinks a dead enemy away over a second (its height scale runs to 0), then moves it to action 5 |
 | `tick_fade_timer` | As tick_shrink_timer, without clearing its health |
-| `func_005DD110` | An enemy hidden without health until its state byte is set again; when its timer then ends it goes for a target within 250 or stands |
+| `Enemy30_ComeBack` | An enemy hidden without health until its state byte is set again; when its timer then ends it goes for a target within 250 or stands |
 | `pick_random_step` | Remembers the current action, picks the next step (a table entry, or 1 or 3 in step 2), and restarts the action |
 | `update_swinging_turn` | Turns the actor towards a yaw relative to its heading, with a bias that swings to the other side every two seconds; the step of both follows from the limit |
 
@@ -119,14 +119,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `tick_offset_start` | Plays motion 0xE, then picks the exit its health allows; coming from action 3, substate 1 or 2, it first moves by a fixed offset turned to its heading |
 
+### [type_30_7_f1.c](type_30_7_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `initialize_actor_60bd20` | Sets up a 0x60BD20-group actor: its rotation matrix, shadow, collision and look state and the scale of its category, then action 1 when its saved state is set, ... |
+
 ### [type_30_8_f2.c](type_30_8_f2.c)
 
 **File 2 only.**
 
 | Function | What it does |
 |---|---|
-| `func_005E3240` | Starts motion 0x10 with linked effects, then moves the actor to action 4, substate 3 when the animation ends |
-| `func_005E34F0` | Starts motion 0x13 with linked effects, then moves the actor to action 4, substate 7 when the animation ends |
+| `Enemy30_FallWithEffectsStep` | Starts motion 0x10 with linked effects, then moves the actor to action 4, substate 3 when the animation ends |
+| `Enemy30_FallOtherWayStep` | Starts motion 0x13 with linked effects, then moves the actor to action 4, substate 7 when the animation ends |
 
 ### [type_30_9_f2.c](type_30_9_f2.c)
 

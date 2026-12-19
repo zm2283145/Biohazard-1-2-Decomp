@@ -1,6 +1,7 @@
 /* BOTH GAMES | online > lobby > web pages > drawing > one_line_of_text.c */
 /* NETWK.BIN: the browser's one-line text draw. */
 #include "common.h"
+#include "libc/string_3.h"
 
 extern char D_005F35B8[];
 
@@ -12,12 +13,18 @@ void set_second_font_clut(s32);
 void set_second_font_color(u32);
 void set_active_font_cursor_xy_second_entry(s16, s16);
 void draw_formatted_default_font_text(char *);
-char *strchr(const char *, int);
-int strlen(const char *);
 
-#ifdef NON_MATCHING   /* the color is not kept in its argument register, the early return and the loop differ */
-/* Draws one line of text at (x, y) in half the brightness of the 0xRRGGBB color, turning every '%' into a space so that
-   it cannot act as a print format. The first and third arguments are not used. */
+/* Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the
+   given size. It draws nothing for an empty text, for the one string at D_005F35B8, or for a line that is off the
+   screen (y from 448 down or the line's bottom above 0). It also turns every '%' of the text into a space, IN THE
+   CALLER'S OWN STRING, so that the text cannot act as a print format: the status bar passes the current page
+   address, so an address with a '%' in it is changed in the browser's memory. The first and third arguments are not
+   used (the status bar passes 0xE and 0). The status bar passes the colour 0xFF000001, which comes out black.
+   @bug: a '%' in the text is overwritten with a space in the caller's string, not in a copy.
+   Draft: the colour is not kept in its argument register, and the early return and the loop differ; the natural form
+   was tried.
+   Both games. */
+#ifdef NON_MATCHING
 void Page_DrawTextLine(u8 unused, u32 color, u8 bold, u8 size, f32 x, f32 y, char *text) {
     char *p;
     u8 r, g, b;
@@ -42,7 +49,7 @@ void Page_DrawTextLine(u8 unused, u32 color, u8 bold, u8 size, f32 x, f32 y, cha
             while ((p = strchr(text, '%')) != NULL) {
                 *p = ' ';
             }
-            strlen(text);
+            strlen(text);     /* the original calls strlen and drops the result */
             draw_formatted_default_font_text(text);
             func_001B5F20();
         }

@@ -4,7 +4,7 @@
 
 /* Views of File 2 game objects, named by offset, shared by the matched and the draft code of the game overlay. */
 
-/* An entry of the content property table at D_00716100 (8 bytes). */
+/* An entry of the content property table at gItemTypeProps (8 bytes). */
 typedef struct ItemPropEntry {
     s16 unk0; /* 0x00 */
     s16 unk2; /* 0x02 */

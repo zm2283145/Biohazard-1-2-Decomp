@@ -12,59 +12,61 @@ s32 ItemSlot_TestFlags(u8 slot, s32 mask);
 void flMemcpy(void *dst, const void *src, s32 n);
 void *memset(void *p, s32 c, u32 n);
 
-/* Puts item slot in the first free of o's four (then Char_TidyItems). */
+/* Puts item slot in the first free of o's four (then Char_TidyItems).
+   Both games. */
 void Char_AddItem(DrawObjFull *o, u8 slot) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        if (o->unkC84[i] == 0) {
-            o->unkC84[i] = D_003967D0[slot].index;
+        if (o->items[i] == 0) {
+            o->items[i] = gRoomItems[slot].index;
             break;
         }
     }
     Char_TidyItems(o);
 }
 
-/* Item slot is added to p's extra slots. */
+/* Item slot is added to p's extra slots.
+   Both games. */
 void Char_AddExtraItem(DrawObjFull *p, u8 slot) {
     u32 i;
     u16 id;
 
-    if (p->unkB98 == 6) {
+    if (p->character == 6) {
         for (i = 0; i < 4; i++) {
-            if (p->unkC88[1 + i] == 0) {
-                p->unkC88[1 + i] = D_003967D0[slot].index;
+            if (p->extraItems[1 + i] == 0) {
+                p->extraItems[1 + i] = gRoomItems[slot].index;
                 break;
             }
         }
     }
-    if (p->unkB98 == 7) {
-        id = D_003967D0[slot].unk6;
+    if (p->character == 7) {
+        id = gRoomItems[slot].itemId;
         if (id >= 0x12C && id < 0x12F) {
             switch (id) {
             case 0x12C:
                 for (i = 0; i < 9; i++) {
-                    if (p->unkC88[1 + i] == 0) {
+                    if (p->extraItems[1 + i] == 0) {
                         break;
                     }
                 }
-                p->unkC88[1 + i] = D_003967D0[slot].index;
+                p->extraItems[1 + i] = gRoomItems[slot].index;
                 break;
             case 0x12D:
                 for (i = 0; i < 9; i++) {
-                    if (p->unkC88[10 + i] == 0) {
+                    if (p->extraItems[10 + i] == 0) {
                         break;
                     }
                 }
-                p->unkC88[10 + i] = D_003967D0[slot].index;
+                p->extraItems[10 + i] = gRoomItems[slot].index;
                 break;
             case 0x12E:
                 for (i = 0; i < 9; i++) {
-                    if (p->unkC88[19 + i] == 0) {
+                    if (p->extraItems[19 + i] == 0) {
                         break;
                     }
                 }
-                p->unkC88[19 + i] = D_003967D0[slot].index;
+                p->extraItems[19 + i] = gRoomItems[slot].index;
                 break;
             }
         }
@@ -73,7 +75,8 @@ void Char_AddExtraItem(DrawObjFull *p, u8 slot) {
 }
 
 /* Tidies p's slots: unkC84 (4: those with flag 0x20000 first, no repeats, packed) and unkC88
-   (from 1: flag 0x20000 first, packed; character 7: sorted into her pouches). */
+   (from 1: flag 0x20000 first, packed; character 7: sorted into her pouches).
+   Both games. */
 void Char_TidyItems(DrawObjFull *p) {
     u8 a[5];
     u8 b[0x21];
@@ -91,13 +94,13 @@ void Char_TidyItems(DrawObjFull *p) {
     }
     n = 0;
     for (i = 0; i < 4; i++) {
-        if (p->unkC84[i] != 0 && ItemSlot_TestFlags(p->unkC84[i], 0x20000) != 0) {
-            a[n++] = p->unkC84[i];
+        if (p->items[i] != 0 && ItemSlot_TestFlags(p->items[i], 0x20000) != 0) {
+            a[n++] = p->items[i];
         }
     }
     for (i = 0; i < 4; i++) {
-        if (p->unkC84[i] != 0 && ItemSlot_TestFlags(p->unkC84[i], 0x20000) == 0 && n < 4) {
-            a[n++] = p->unkC84[i];
+        if (p->items[i] != 0 && ItemSlot_TestFlags(p->items[i], 0x20000) == 0 && n < 4) {
+            a[n++] = p->items[i];
         }
     }
     if (n >= 2) {
@@ -126,9 +129,9 @@ void Char_TidyItems(DrawObjFull *p) {
     n = k;
     for (i = 0; i < 4; i++) {
         if (i >= n) {
-            p->unkC84[i] = 0;
+            p->items[i] = 0;
         } else {
-            p->unkC84[i] = a[i];
+            p->items[i] = a[i];
         }
     }
 
@@ -136,15 +139,15 @@ void Char_TidyItems(DrawObjFull *p) {
         b[i] = 0;
     }
     n = 1;
-    switch (p->unkB98) {
+    switch (p->character) {
     case 7:
         memset(c, 0, 0x1D);
-        c[0] = p->unkC88[0];
+        c[0] = p->extraItems[0];
         n1 = n2 = n3 = 0;
         for (i = 1; i < 29; i++) {
-            k = p->unkC88[i];
+            k = p->extraItems[i];
             if (k != 0) {
-                switch (D_003967D0[k].unk6) {
+                switch (gRoomItems[k].itemId) {
                 case 0x12C:
                     c[1 + n1++] = k;
                     break;
@@ -160,31 +163,32 @@ void Char_TidyItems(DrawObjFull *p) {
                 }
             }
         }
-        flMemcpy(p->unkC88, c, 0x1D);
+        flMemcpy(p->extraItems, c, 0x1D);
         return;
     default:
         break;
     }
     for (i = 1; i < 32; i++) {
-        if (p->unkC88[i] != 0 && ItemSlot_TestFlags(p->unkC88[i], 0x20000) != 0) {
-            b[n++] = p->unkC88[i];
+        if (p->extraItems[i] != 0 && ItemSlot_TestFlags(p->extraItems[i], 0x20000) != 0) {
+            b[n++] = p->extraItems[i];
         }
     }
     for (i = 1; i < 32; i++) {
-        if (p->unkC88[i] != 0 && ItemSlot_TestFlags(p->unkC88[i], 0x20000) == 0 && n < 0x20) {
-            b[n++] = p->unkC88[i];
+        if (p->extraItems[i] != 0 && ItemSlot_TestFlags(p->extraItems[i], 0x20000) == 0 && n < 0x20) {
+            b[n++] = p->extraItems[i];
         }
     }
     for (i = 1; i < 32; i++) {
         if (i >= n) {
-            p->unkC88[i] = 0;
+            p->extraItems[i] = 0;
         } else {
-            p->unkC88[i] = b[i];
+            p->extraItems[i] = b[i];
         }
     }
 }
 
-/* Whether item slot's type lacks flag 1. */
+/* Whether item slot's type lacks flag 1.
+   Both games. */
 s32 test_selected_resource_template_flag_one_is_absent_candidate(DrawObjFull *o, u8 slot) {
     return ItemSlot_TestFlags(slot, 1) == 0;
 }

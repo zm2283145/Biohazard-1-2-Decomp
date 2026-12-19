@@ -15,19 +15,25 @@ int SignalSema();
 
 
 
-/* Waits for the semaphore that guards the network RPC buffer. */
+/* Ave_SifCallRpcSemaWait: AVE TCP network module, processor link (SIF) call remote call (RPC) semaphore wait.
+   Waits for the semaphore that guards the network RPC buffer.
+   Both games. */
 // src: MH1 0x00233DD0
 void Ave_SifCallRpcSemaWait(void) {
     WaitSema(Inet_rpc_sema[0]);
 }
 
-/* Releases the semaphore that guards the network RPC buffer. */
+/* Ave_SifCallRpcSemaSignal: AVE TCP network module, processor link (SIF) call remote call (RPC) semaphore signal.
+   Releases the semaphore that guards the network RPC buffer.
+   Both games. */
 // src: MH1 0x00233DE0
 void Ave_SifCallRpcSemaSignal(void) {
     SignalSema(Inet_rpc_sema[0]);
 }
 
-/* Asks the network library to close a TCP socket and returns its result. */
+/* Ave_TcpClose: AVE TCP network module, TCP close.
+   Asks the network library to close a TCP socket and returns its result.
+   Both games. */
 // src: MH1 0x00234110
 s16 Ave_TcpClose(s16 sock) {
     s16 r;

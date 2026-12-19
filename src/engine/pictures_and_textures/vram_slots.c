@@ -12,7 +12,9 @@
 #include "capcom/mem_util.h"
 #define VRAM_END 0x4000     /* GS memory, 256-byte blocks */
 
-/* Links slot into the slot list after pos (at the head when pos is NULL). */
+/* VramSlot_Insert: graphics memory slot, insert.
+   Links slot into the slot list after pos (at the head when pos is NULL).
+   Both games. */
 // src: MH2 0x0017EAA0
 // src: MH1 0x0018B550
 void VramSlot_Insert(VramSlot *pos, VramSlot *slot) {
@@ -42,6 +44,7 @@ void VramSlot_Insert(VramSlot *pos, VramSlot *slot) {
  * there are no slots, 1 when texRec fits after the last one, -1 when
  * nothing can be evicted. Each goto leaves the checks, loops included,
  * for the next slot.
+ * Both games.
  */
 // src: MH2 0x0017F040
 VramSlot *VramSlot_FindVictim(TexRec *texRec, u32 *handles, s32 handleCount) {

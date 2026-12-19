@@ -29,7 +29,7 @@ extern MotRec D_006DF0C0[];
 
 /* Puts the character back in action 1 with the idle motion 0x2050. */
 #define RETURN_TO_ACTION_ONE_IDLE(o, blend) \
-    (o)->unk54F = 0; \
+    (o)->motionKind = 0; \
     (o)->unk548 &= ~1; \
     (o)->act[0] = 1; \
     (o)->act[1] = 0; \
@@ -44,9 +44,10 @@ void func_00703A60(void);
 extern u32 D_0048AC10[];
 
 /* Plays the list of motions of action 1 step 0x21 or 0x22, turning a remote player by the stored step meanwhile, then
-   returns the character to idle. */
+   returns the character to idle.
+   File 2 only. */
 void actor_action_one_states21_22_motion(DrawObjFull *o) {
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
@@ -59,35 +60,35 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
         o->act[2]++;
         switch (o->act[1]) {
         case 0x21:
-            o->unk54F = 0x12;
+            o->motionKind = 0x12;
             FIELD(o, MotRec *, 0xBA4) = D_006DF0A0;
             break;
         case 0x22:
-            o->unk54F = 0x13;
+            o->motionKind = 0x13;
             FIELD(o, MotRec *, 0xBA4) = D_006DF0C0;
             break;
         }
     case 2:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         Char_StartMotion(o, (s16)REC(o)->motion, REC(o)->start, REC(o)->blend);
         FIELD(o, MotRec *, 0xBA4) += 1;
-        if (o->kind != D_0048BF60.unk1D) {
+        if (o->kind != gGame.playerNo) {
             *(s16 *)o->unkC4E = 0;
-            o->unkC = 0;
+            o->timer0 = 0;
         }
         break;
     case 3:
-        if (o->unkC != 0) {
-            o->unkC--;
+        if (o->timer0 != 0) {
+            o->timer0--;
             o->unk92 += *(s16 *)o->unkC4E;
         }
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2]++;
         }
         break;
     case 4:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             if (REC(o)->motion == 0xFFFF) {
                 o->act[2]++;
             } else {
@@ -102,7 +103,8 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
     }
 }
 
-/* Clears the actor's transition bytes and counts one more transition. */
+/* Clears the actor's transition bytes and counts one more transition.
+   File 2 only. */
 static void func_00703840(ActorF2 *a) {
     a->unkFEC = 0;
     a->unk1168++;
@@ -111,7 +113,8 @@ static void func_00703840(ActorF2 *a) {
 }
 
 /* Raises flag 0x4000, resets the step and shows the actor when flag 0x8000000 is clear, and runs the two follow-up
-   steps when bit 0x400 of the global flags is set. */
+   steps when bit 0x400 of the global flags is set.
+   File 2 only. */
 void func_00703860(ActorF2 *a) {
     a->unkBB8 |= 0x4000;
     ActorF2_EnterState(a, 0);
@@ -121,19 +124,20 @@ void func_00703860(ActorF2 *a) {
     }
 }
 
-/* Sets the actor up for the pose 0x65B in state 8 and runs the two follow-up steps. */
+/* Sets the actor up for the pose 0x65B in state 8 and runs the two follow-up steps.
+   File 2 only. */
 void func_007038F0(ActorF2 *a) {
     a->unkBB8 |= 0x4000;
-    a->unk546 &= ~1;
+    a->moveFlags &= ~1;
     a->unkBB8 |= 0x10000000;
-    a->unk32 = 0xFF;
+    a->noHitTimer = 0xFF;
     a->unkFF0 = 0x65B;
     a->unkFF2 = 0;
     a->unk1167 = 1;
     a->unkFE8 = 1;
     a->unkFD3 = 0xFF;
     ActorF2_EnterState(a, 8);
-    a->unk540 = 2;
+    a->hp = 2;
     func_00703840(a);
     func_00703A60();
 }

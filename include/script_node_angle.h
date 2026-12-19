@@ -29,7 +29,7 @@ typedef struct {
 extern s16 D_0023B3E0;
 extern s16 D_0023B3E2;
 extern s16 D_0023B3E4;
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 
 void apply_three_signed_angles_to_selected_model_node_matrix40(DrawObjFull *o, u8 node, s16 *ang);
 void Scr_StepNodeAnglePair(DrawObjFull *actor);

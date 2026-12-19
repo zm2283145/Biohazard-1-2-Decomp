@@ -22,7 +22,7 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
 /* Lets go of the room object the actor pushes: back to the first action with the stop motion. */
 #define RELEASE_ROOM_OBJECT(o)                    \
     do {                                          \
-        o->unk54F = 0;                            \
+        o->motionKind = 0;                            \
         o->unk548 &= ~1;                          \
         o->act[0] = 1;                            \
         o->act[1] = 0;                            \
@@ -44,7 +44,8 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
     } while (0)
 
 /* Decides, from the server's answer (online) or the number of other actors sharing the room object, whether the actor
-   keeps pushing it or lets go. Returns 1 when the actor changed action, else 0. */
+   keeps pushing it or lets go. Returns 1 when the actor changed action, else 0.
+   File 1 only. */
 s32 route_room_object_request_count_and_direction_states_candidate(DrawObjFull *o) {
     s32 limit;
 
@@ -52,12 +53,12 @@ s32 route_room_object_request_count_and_direction_states_candidate(DrawObjFull *
         RELEASE_ROOM_OBJECT(o);
         return 1;
     }
-    if (o->unkB34 != 0 && o->unkB35 != o->unkDA7) {
-        o->unkB34 = 0;
+    if (o->serverAnswer != 0 && o->serverAnswerTo != o->requestId) {
+        o->serverAnswer = 0;
     }
-    switch (o->unkB34) {
+    switch (o->serverAnswer) {
     case 1:
-        o->unkB34 = 0;
+        o->serverAnswer = 0;
         limit = get_room_grid_object_type_signed_parameter4_candidate(o->unkCB0, 1);
         if (limit < (u8)count_other_visual_state8_actors_sharing_room_object_id_candidate(o) + 1) {
             FIELD(o, s8, 0xBBD) = 0;
@@ -73,7 +74,7 @@ s32 route_room_object_request_count_and_direction_states_candidate(DrawObjFull *
         HOLD_ROOM_OBJECT(o);
         return 1;
     case 2:
-        o->unkB34 = 0;
+        o->serverAnswer = 0;
         switch ((s8)classify_actor_room_grid_object_direction_interaction_candidate(o->unkCB0, o)) {
         case 0:
             FIELD(o, s8, 0xBBD) = 0;
@@ -97,8 +98,8 @@ s32 route_room_object_request_count_and_direction_states_candidate(DrawObjFull *
         }
         break;
     default:
-        if (o->unkC != 0) {
-            o->unkC--;
+        if (o->timer0 != 0) {
+            o->timer0--;
             break;
         }
         FIELD(o, s8, 0xBBD) = 0;

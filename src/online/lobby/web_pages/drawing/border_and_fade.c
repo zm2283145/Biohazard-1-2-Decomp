@@ -20,8 +20,9 @@ int strlen(const char *);
 #define BUTTON(x, y, w, h, u, v, uw, vh) Prim_DrawSprite(-1, PageTex_Get(0), x, y, w, h, u, v, uw, vh)
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
-/* Draws the frame around the page: plain borders, or the title bar and its buttons, then any fade. */
-void func_005783D0(void) {
+/* Draws the frame around the page: plain borders, or the title bar and its buttons, then any fade.
+   File 1 only. */
+void draw_page_frame_and_fade(void) {
     BrowserState *state = gBrowserState;
     s16 bottom;
     s8 *fade;
@@ -95,7 +96,7 @@ void func_005783D0(void) {
         }
     }
     if (!(gBrowserState->style & PAGE_STYLE_POINTER)
-        && (D_0023C08C->unk68E83 != 0 || D_0023C08C->unk68E84 != 2 || D_0023C08C->unk68E85 != 1)) {
+        && (D_0023C08C->dlgMenuState != 0 || D_0023C08C->dlgInputState != 2 || D_0023C08C->dlgBoxKind != 1)) {
         drawScreenFilter();
     }
     if (gBrowserState->initMode != 0) {

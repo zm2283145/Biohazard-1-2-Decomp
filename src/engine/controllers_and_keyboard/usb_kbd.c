@@ -16,7 +16,9 @@ s32 sceUsbKbSync(s32 a, s32 *st);
 
 extern UsbKbInfo gUsbKbInfo;
 
-/* 0 when keyboard port is connected (gUsbKbInfo, read again), else -1. */
+/* UsbKb_IsConnected: USB keyboard, is connected.
+   0 when keyboard port is connected (gUsbKbInfo, read again), else -1.
+   Both games. */
 // src: MH2 0x002F9D00
 // src: MH1 0x0023D7F0
 s32 UsbKb_IsConnected(s32 port) {

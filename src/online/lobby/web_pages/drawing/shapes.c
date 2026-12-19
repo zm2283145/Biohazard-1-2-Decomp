@@ -32,30 +32,15 @@
 #include "netwk_browser.h"
 #include "sprite2d.h"
 
-void BsSetRenderState(s32 state, u32 value);
-void net_flps0004(Rect2D *r);
-void initialize_render_state_if_flag_clear(void);
-void flSetRenderState(s32, s32);
+void begin_render_pass_once(void);
+void flSetRenderState(s32 cmd, u32 arg);
 extern s32 gDrawCallbackCount;
 extern void (*gDrawCallbacks[])(void);
 s32 chopLine(f32 *, f32 *, f32 *, f32 *);
 
-/* Draws a filled rectangle, its corners cut down to whole dots. Neither game links this copy: theirs is Prim_DrawRect
-   in rectangles_and_sprites.c, the same code. */
-// src: MH1 0x005E5E20
-void BsDrawRectangle(f32 x0, f32 y0, f32 x1, f32 y1, u32 color) {
-    Rect2D r;
-
-    BsSetRenderState(1, 0);
-    r.x0 = x0;
-    r.y0 = y0;
-    r.x1 = x1;
-    r.y1 = y1;
-    r.color = color;
-    net_flps0004(&r);
-}
-
-/* Draws a flat triangle in color, untextured. */
+/* BsDrawTriangle: lobby web browser, draw triangle.
+   Draws a flat triangle in color, untextured.
+   Both games. */
 // src: MH2 0x00730030
 // src: MH1 0x005E5D50
 void BsDrawTriangle(u32 color, f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2) {
@@ -72,12 +57,13 @@ void BsDrawTriangle(u32 color, f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2) {
     Prim_Tri(&tri);
 }
 
-/* Sets the render state the browser draws with and runs each of its gDrawCallbackCount draw callbacks. */
+/* Sets the render state the browser draws with and runs each of its gDrawCallbackCount draw callbacks.
+   Both games. */
 void run_browser_draw_callbacks(void) {
     void (**fn)(void);
     s32 n;
 
-    initialize_render_state_if_flag_clear();
+    begin_render_pass_once();
     flSetRenderState(0xD, 0);
     flSetRenderState(0x5F, 4);
     flSetRenderState(0x60, 0);
@@ -92,10 +78,13 @@ void run_browser_draw_callbacks(void) {
 
 /*
  * Draws a filled rectangle in color from its top left to its bottom right
- * corner, each corner first clamped to the 640 x 448 screen (the top edge
- * is clamped to 640, not 448, as in the game's code). The colour is the
+ * corner, each corner first clamped to the 640 x 448 screen. The colour is the
  * first parameter, as in the line draws: only in this order do the callers
  * set up their arguments as the game's code does.
+ *
+ * @bug: the top edge is clamped to 640, not to 448 as the bottom edge is, so a
+ * rectangle that starts below the screen is not pulled back onto it.
+ * Both games.
  */
 // src: MH2 0x00725360
 // src: MH1 0x005DBA80
@@ -141,6 +130,7 @@ void Draw_RectClipped(s32 color, f32 left, f32 top, f32 right, f32 bottom) {
  * off the screen: nothing is drawn when the third point is left of or
  * above the screen, or the first point right of or below it. The points
  * are not clamped. Page_DrawObjBack draws a cell border's corners with it.
+ * Both games.
  */
 // src: MH2 0x00725450
 // src: MH1 0x005DBB70
@@ -165,6 +155,7 @@ void Draw_TriClipped(s32 color, f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2) 
  * pointer (PAGE_WIDGET_POINTER, or _POINTER_ACTIVE over something it can
  * act on; both 3 pixels up and left of the point), a radio button or a
  * check box, off or on. Other kinds draw nothing.
+ * Both games.
  */
 // src: MH2 0x007254C0
 void Page_DrawMark(u8 kind, f32 x, f32 y) {
@@ -190,12 +181,15 @@ void Page_DrawMark(u8 kind, f32 x, f32 y) {
     }
 }
 
-/* Draws page texture id whole at x, y, w by h. */
-void draw_browser_dynamic_graphic_rectangle(u16 id, f32 x, f32 y, f32 w, f32 h) {
-    Prim_DrawSprite(-1, D_0023C08C->texHandle[id], x, y, w, h, 0, 0, D_0023C08C->texWidth[id], D_0023C08C->texHeight[id]);
+/* Draws page texture id whole at x, y, w by h.
+   Both games. */
+void draw_page_image(u16 id, f32 x, f32 y, f32 w, f32 h) {
+    Prim_DrawSprite(-1, D_0023C08C->texHandle[id], x, y, w, h, 0, 0, D_0023C08C->texWidth[id],
+                    D_0023C08C->texHeight[id]);
 }
 
-/* Draws the dialog frame: four 32 pixel corners and the stretched edges and middle between them. */
+/* Draws the dialog frame: four 32 pixel corners and the stretched edges and middle between them.
+   Both games. */
 void drawDialogMenu(f32 x0, f32 y0, f32 x1, f32 y1) {
     f32 w = x1 - x0 - 64.0f;
     f32 h = y1 - y0 - 64.0f;
@@ -213,7 +207,8 @@ void drawDialogMenu(f32 x0, f32 y0, f32 x1, f32 y1) {
     Prim_DrawSprite(-1, PageTex_Get(0), x1 - 32.0f, y1 - 32.0f, 32, 32, 34, 34, 2, 2);
 }
 
-/* Clips the rectangle to the screen and, unless it is off it, draws it one pixel wider and taller: a vertical line. */
+/* Clips the rectangle to the screen and, unless it is off it, draws it one pixel wider and taller: a vertical line.
+   Both games. */
 void Draw_VLineClipped(u32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
     if (chopLine(&x0, &y0, &x1, &y1) != 0) {
         Prim_DrawRect(color, x0, y0, 1.0f + x1, 1.0f + y1);
@@ -225,6 +220,7 @@ void Draw_VLineClipped(u32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
  * (chopLine) and, unless it is off the screen, draws it in color
  * one pixel taller. Every caller passes the same y twice, so it draws a
  * horizontal line one pixel high.
+ * Both games.
  */
 // src: MH2 0x00726550
 // src: MH1 0x005DCEF0
@@ -241,6 +237,7 @@ void Draw_HLineClipped(s32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
  * drawn when the top left corner lies right of or below the view. The
  * focus draws frame the focused object with it. Both branches of the
  * style test are the same; the test stays as the game's code has it.
+ * Both games.
  */
 // src: MH2 0x007265C0
 void Page_DrawFrame(s32 color, s32 thickness, f32 x0, f32 y0, f32 x1, f32 y1) {
@@ -299,6 +296,7 @@ void Page_DrawFrame(s32 color, s32 thickness, f32 x0, f32 y0, f32 x1, f32 y1) {
  * (x1, y1), its corners kept inside the page's margins. It frames the
  * drop-down list, an image not yet loaded and the choice in the browser's
  * menu box.
+ * Both games.
  */
 // src: MH2 0x007268C0
 void Page_DrawThinFrame(s32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
@@ -328,6 +326,7 @@ void Page_DrawThinFrame(s32 color, f32 x0, f32 y0, f32 x1, f32 y1) {
  * screen (its left edge right of the screen, its right edge left of it,
  * and so for the top and bottom). The left and top edges are clamped to
  * 0, the right to 640 and the bottom to 448. The line draws call it.
+ * Both games.
  */
 // src: MH2 0x0072AAF0
 // src: MH1 0x005E0ED0
@@ -368,7 +367,8 @@ s32 chopLine(f32 *x0, f32 *y0, f32 *x1, f32 *y1) {
 
 /*
  * Darkens the whole screen with a half-transparent black rectangle.
- * func_005783D0, which draws the frame, calls it to dim the page behind a dialog.
+ * draw_page_frame_and_fade, which draws the frame, calls it to dim the page behind a dialog.
+ * Both games.
  */
 // src: MH2 0x0072A590
 // src: MH1 0x005E09D0
@@ -385,6 +385,7 @@ void drawScreenFilter(void) {
  * edges are grey on a white page. The scroll x is declared before the
  * kind, and the colour local serves only the test and the first
  * rectangle: only so does the compiler assign registers as the game did.
+ * Both games.
  */
 // src: MH2 0x00726C30
 void Page_DrawObjBack(BrowserObj *pageObj) {
@@ -410,6 +411,7 @@ void Page_DrawObjBack(BrowserObj *pageObj) {
         if (pageObj->sub == PAGE_IMG_LOADED && pageObj->active == PAGE_IMG_CELL_BACK) {
             break;
         }
+        /* falls through: any other image is not drawn here */
     default:
         return;
     }

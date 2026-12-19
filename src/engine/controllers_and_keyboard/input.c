@@ -6,28 +6,30 @@
 #include "pad.h"
 
 extern u8 D_00292B80[];         /* socket buffer */
-extern s32 D_00239F08;          /* which controllers to open: -1 port 1 only, 0 every port of a multitap... */
+extern s32 gPadOpenMode;          /* which controllers to open: -1 port 1 only, 0 every port of a multitap... */
 extern PadVec D_00239F10;
-extern s32 D_0023BAD8;          /* slots per port */
+extern s32 gPadSlotsPerPort;          /* slots per port */
 extern u8 D_0023BADC;
-extern u8 D_0023BAE0;
+extern u8 gFixedAnalogSwitch;
 
 void flpad_ram_clear(void *dst, s32 size);
 s32 tarPADInit(void);
 
-extern Input D_002922C0[1];
+extern Input flpad_root[1];
 
 typedef struct {
     s16 a, b, c, d;
 } PadCfg;
 
-extern PadCfg D_00223780[]; /* default analog setting */
-extern PadCfg D_0023BAB0[1];
+extern PadCfg gDefaultPadConfig[]; /* default analog setting */
+extern PadCfg gPadConfigs[1];
 void flPADWorkClear(void);
 void flPADConfigSet(PadCfg *cfg, s32 i);
-s32 test_port_status_and_device_id(s32 n);
+s32 is_pad_connected(s32 n);
 
-/* Starts the controller libraries; returns 0 when either fails. */
+/* PADDeviceInit: controller device set up.
+   Starts the controller libraries; returns 0 when either fails.
+   Both games. */
 // src: MH1 0x00195700
 s32 PADDeviceInit(void) {
     if (sceDbcInit() != 1) {
@@ -36,15 +38,19 @@ s32 PADDeviceInit(void) {
     return scePad2Init(0) == 1;
 }
 
-/* Clears the pad work areas. */
+/* ps2PADWorkClear: PS2 controller work clear.
+   Clears the pad work areas.
+   Both games. */
 void ps2PADWorkClear(void) {
-    flpad_ram_clear(D_00292D80, sizeof(D_00292D80));
-    flpad_ram_clear(D_00292D40, sizeof(D_00292D40));
-    flpad_ram_clear(D_00292D20, sizeof(D_00292D20));
-    flpad_ram_clear(&D_00292D00, sizeof(D_00292D00));
+    flpad_ram_clear(gPadStates, sizeof(gPadStates));
+    flpad_ram_clear(gPadRawData, sizeof(gPadRawData));
+    flpad_ram_clear(ps2pad_backup, sizeof(ps2pad_backup));
+    flpad_ram_clear(&ps2pad_clear, sizeof(ps2pad_clear));
 }
 
-/* Opens a pad socket on the given port and slot. */
+/* PADPortOpen: controller port open.
+   Opens a pad socket on the given port and slot.
+   Both games. */
 // src: MH1 0x00195750
 void PADPortOpen(s32 port, s32 slot, PadPort *pp) {
     scePad2SocketParam param;
@@ -68,14 +74,22 @@ void PADPortOpen(s32 port, s32 slot, PadPort *pp) {
    copies; propagation is off so the slot pointers stay in registers. */
 #pragma push
 #pragma opt_propagation off
+/* pad_copy: controller copy.
+   Returns a copy of the pad data.
+   Both games. */
 static inline PadData pad_copy(PadData data) {
     return data;
 }
+/* Returns a copy of the dead-zone values.
+   Both games. */
 static inline PadVec vec_copy(PadVec value) {
     return value;
 }
 
-/* Starts the pad system and sets every pad's data to the neutral state; returns 0 on failure. */
+/* Starts the pad system and sets every pad's data to the neutral state; returns 0 on failure. Opens the pad sockets
+   by gPadOpenMode: -1 port 0 slot 0 only; 0 every slot of port 0 (port 1 when there are none); otherwise port 0 slot 0,
+   then the slots of port gPadOpenMode.
+   Both games. */
 s32 tarPADInit(void) {
     s32 i;
     PadPort *first;
@@ -86,9 +100,9 @@ s32 tarPADInit(void) {
         return 0;
     }
     ps2PADWorkClear();
-    D_00292D00.status = 0xFF;
-    D_00292D00.buttons = 0xFFFF;
-    D_00292D20[0] = pad_copy(D_00292D00);
+    ps2pad_clear.status = 0xFF;
+    ps2pad_clear.buttons = 0xFFFF;
+    ps2pad_backup[0] = pad_copy(ps2pad_clear);
     first = ps2slot;
     first->state = 0;
     first->tries = 0;
@@ -96,67 +110,75 @@ s32 tarPADInit(void) {
     first->slot = 0;
     first->vibrate = 0;
     first->buffer = D_00292B80;
-    if (D_00239F08 == -1) {
+    if (gPadOpenMode == -1) {
         PADPortOpen(0, 0, &ps2slot[0]);
-    } else if (D_00239F08 == 0) {
-        for (i = 0; i < D_0023BAD8; i++) {
-            PADPortOpen(D_00239F08, i, &ps2slot[i]);
+    } else if (gPadOpenMode == 0) {
+        for (i = 0; i < gPadSlotsPerPort; i++) {
+            PADPortOpen(gPadOpenMode, i, &ps2slot[i]);
         }
         if (i <= 0) {
             PADPortOpen(1, 0, &ps2slot[i]);
         }
     } else {
         PADPortOpen(0, 0, &ps2slot[0]);
-        for (i = 0; i < D_0023BAD8; i++) {
-            PADPortOpen(D_00239F08, i, &ps2slot[i + 1]);
+        for (i = 0; i < gPadSlotsPerPort; i++) {
+            PADPortOpen(gPadOpenMode, i, &ps2slot[i + 1]);
         }
     }
-    D_0023BAE8[0] = vec_copy(D_00239F10);
-    info = D_00292D80;
+    gPadDeadZones[0] = vec_copy(D_00239F10);
+    info = gPadStates;
     slot0 = ps2slot;
     info->port = slot0->port;
     info->slot = slot0->slot;
     D_0023BADC = 0;
-    D_0023BAE0 = 0;
+    gFixedAnalogSwitch = 0;
     return 1;
 }
 #pragma pop
 
-/* Stores three pad configuration values for pad i. */
+/* Stores the three dead-zone values of pad i (x, then y for the right stick and z for the left).
+   Both games. */
 void flPADConfigSetACRtoXX(s32 i, s16 a, s16 b, s16 c) {
-    D_0023BAE8[i].x = a;
-    D_0023BAE8[i].y = b;
-    D_0023BAE8[i].z = c;
+    gPadDeadZones[i].x = a;
+    gPadDeadZones[i].y = b;
+    gPadDeadZones[i].z = c;
 }
 
-/* Input setup: controllers, then the button-mapping table. */
+/* flPADInitialize: Capcom's low-level library, controller initialize.
+   Starts the pads and gives the game an empty input record per pad, with the default dead zones.
+   Both games. */
 s32 flPADInitialize(void) {
     s32 ok = tarPADInit();
 
     flPADWorkClear();
-    D_0023BAB8 = D_002922C0;
-    D_0023BABC = D_002922C0;
-    flPADConfigSet(D_00223780, 0);
+    gPadInputPorts = flpad_root;
+    D_0023BABC = flpad_root;
+    flPADConfigSet(gDefaultPadConfig, 0);
     return ok;
 }
 
-/* Clears the pad configuration area. */
+/* flPADWorkClear: Capcom's low-level library, controller work clear.
+   Clears the game's per-pad input records (flpad_root).
+   Both games. */
 void flPADWorkClear(void) {
-    flpad_ram_clear(D_002922C0, sizeof(D_002922C0));
+    flpad_ram_clear(flpad_root, sizeof(flpad_root));
 }
 
-/* Stores the configuration of pad i and applies its three values. */
+/* Stores the configuration of pad i and applies its three dead-zone values.
+   Both games. */
 void flPADConfigSet(PadCfg *cfg, s32 i) {
-    D_0023BAB0[i] = *cfg;
-    flPADConfigSetACRtoXX(i, D_0023BAB0[i].a, D_0023BAB0[i].b, D_0023BAB0[i].c);
+    gPadConfigs[i] = *cfg;
+    flPADConfigSetACRtoXX(i, gPadConfigs[i].a, gPadConfigs[i].b, gPadConfigs[i].c);
 }
 
-/* Pad n is connected (type 0x8000: none). */
-s32 test_port_status_and_device_id(s32 n) {
-    if (D_0023BAB8[n].status == 0) {
+/* is_pad_connected: is controller connected.
+   Pad n is connected (type 0x8000: none).
+   Both games. */
+s32 is_pad_connected(s32 n) {
+    if (gPadInputPorts[n].status == 0) {
         return 0;
     }
-    if (D_0023BAB8[n].type == 0 || D_0023BAB8[n].type == 0x8000) {
+    if (gPadInputPorts[n].type == 0 || gPadInputPorts[n].type == 0x8000) {
         return 0;
     }
     return 1;

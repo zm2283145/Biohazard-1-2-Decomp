@@ -27,7 +27,6 @@ extern AQU aqwork[10];
 s32 aq_max_size[11] = {
     0, 0xC0, 0xC0, 0xC0, 0xC0, 0x40, 0x20, 0x40, 0x60, 0xC0, 0,
 };
-
 #ifdef VERSION_F2
 s32 recv_buf_adrs[11] = {
     0, 0x8511D0, 0x83B8D0, 0x825FD0, 0x8106D0, 0x8093D0, 0x805A50, 0x7FE750, 0x7F3AD0, 0x7DE1D0, 0,
@@ -37,12 +36,13 @@ s32 recv_buf_adrs[11] = {
     0, 0x89EF50, 0x889650, 0x873D50, 0x85E450, 0x857150, 0x8537D0, 0x84C4D0, 0x841850, 0x82BF50, 0,
 };
 #endif
-
 s32 recv_buf_one[11] = {
     0, 0xAC80, 0xAC80, 0xAC80, 0xAC80, 0x3980, 0x1CC0, 0x3980, 0x5640, 0xAC80, 0,
 };
 
-/* Empties the two command lists of sender n (1 and up) and gives them their nodes. */
+/* init_AQWork: set up online packet queue work.
+   Empties the two command lists of sender n (1 and up) and gives them their nodes.
+   Both games. */
 // src: MH1 0x0022CD60
 void init_AQWork(int n) {
     AQU *p;

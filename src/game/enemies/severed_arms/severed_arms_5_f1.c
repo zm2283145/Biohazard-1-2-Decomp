@@ -6,9 +6,10 @@
 
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
-/* Steps the interaction animation and, when it ends, puts the actor in action 3. */
+/* Steps the interaction animation and, when it ends, puts the actor in action 3.
+   File 1 only. */
 void finish_actor_6edec0_interaction(Thing *t) {
-    t->unk32 = 0xFF;
+    t->noHitTimer = 0xFF;
     if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
         func_006BBB60(t, 3, 0);
     }

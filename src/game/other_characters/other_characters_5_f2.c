@@ -11,7 +11,8 @@ s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candid
 void func_00713080(Npc *n);
 
 /* While the NPC is well, runs its own step and its retry record; otherwise sets its state (3 hurt, 4 dead, with event
-   flag 0x50 and its health cleared) and tells the others. */
+   flag 0x50 and its health cleared) and tells the others.
+   File 2 only. */
 void func_00712FF0(Npc *n) {
     s32 life = Npc_GetLifeState(n);
 
@@ -20,11 +21,11 @@ void func_00712FF0(Npc *n) {
         tick_actor_related_record_retry_sequence_candidate(n, (u8 *)n + 0x10C0);
     } else {
         if (life == 1) {
-            n->unkFCF = 3;
+            n->state = 3;
         } else {
             EvFlag_PutAsOurs(0x50, 1);
-            n->unkFCF = 4;
-            n->unk544 = 0;
+            n->state = 4;
+            n->hp = 0;
             publish_zero_actor_transition_payload_candidate(n->slot);
         }
         pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);

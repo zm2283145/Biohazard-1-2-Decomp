@@ -32,10 +32,10 @@ typedef struct {
     u8 unk38[0xC];
 } WeaponInfo;
 
-extern Thing D_003FFCA0[50];
-extern WeaponInfo D_006E5940[];
+extern Thing gEnemyPool[50];
+extern WeaponInfo gWeapons[];
 
-void append_work_pointer_and_halfword_tags_to_bounded32_queue_candidate(DrawObjFull *o, s32 a, s32 b);
+void register_hit_entry(DrawObjFull *o, s32 a, s32 b);
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
 s32 func_00346C50(const f32 *a, const f32 *b);
 s32 Char_TiltToGround(DrawObjFull *o);
@@ -48,31 +48,33 @@ s32 Char_FindAimTarget(DrawObjFull *o, f32 range);
 s32 Char_PickAimTarget(DrawObjFull *o);
 
 /* Keeps last frame's collision sphere (0x1AC), then moves it towards the one it is changing to (0xCB8) over the frames
-   left in 0xCB2. */
+   left in 0xCB2.
+   Both games. */
 void Char_StepCollSphere(DrawObjFull *o) {
     *(F32x4 *)o->unk1BC = *(F32x4 *)o->unk1AC;
     if (o->unkCB1[1] == 0) {
         return;
     }
     if (--o->unkCB1[1] != 0) {
-        o->unk1AC[0] += FIELD(o, f32, VER(0xCC8, 0xCD8));
-        o->unk1AC[1] += FIELD(o, f32, VER(0xCCC, 0xCDC));
-        o->unk1B4[0] += FIELD(o, f32, VER(0xCD0, 0xCE0));
+        o->unk1AC[0] += o->sphereStep[0];
+        o->unk1AC[1] += o->sphereStep[1];
+        o->unk1B4[0] += o->sphereStep[2];
         return;
     }
     *(F32x4 *)o->unk1AC = *(F32x4 *)(u32)o->unkCB8;
 }
 
 /* Queues the character for this frame's later work, unless bit 2 of 0x54A or the game state's unk28 says not: request
-   (1, 0) for an NPC or, online, another player, else (1, 3). */
+   (1, 0) for an NPC or, online, another player, else (1, 3).
+   Both games. */
 void enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate(DrawObjFull *o) {
-    if (D_0048BF60.unk28 != 1 && !(o->unk54A & 4)) {
-        if (is_idle() == 0 && o->type == 0 && o->kind != D_0048BF60.unk1D) {
-            append_work_pointer_and_halfword_tags_to_bounded32_queue_candidate(o, 1, 0);
+    if (gGame.unk28 != 1 && !(o->moveFlags & 4)) {
+        if (is_session_offline() == 0 && o->type == 0 && o->kind != gGame.playerNo) {
+            register_hit_entry(o, 1, 0);
         } else if (o->type == 1) {
-            append_work_pointer_and_halfword_tags_to_bounded32_queue_candidate(o, 1, 0);
+            register_hit_entry(o, 1, 0);
         } else {
-            append_work_pointer_and_halfword_tags_to_bounded32_queue_candidate(o, 1, 3);
+            register_hit_entry(o, 1, 3);
         }
     }
 }
@@ -80,7 +82,8 @@ void enqueue_actor_tag1_with_class_and_locality_selected_tag0_or3_candidate(Draw
 #ifdef NON_MATCHING   /* 202 instructions against 209, 170 differ: registers, and where the loop is set up */
 /* The nth enemy in o's view, nearest first, or NULL. It has to be up and about (0xC94 bit 0 clear), within range, at
    most 300 above and 100 below, in sight, and within half of fov of o's heading: by the direction kept in the
-   relation tables, or with mode 1 by the line from o's bone 11 to the bone others look at. */
+   relation tables, or with mode 1 by the line from o's bone 11 to the bone others look at.
+   File 1 only. */
 Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range) {
     Vec3 eye;
     Vec3 to;
@@ -95,18 +98,18 @@ Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range
     n = 0;
     if (o->type == 0) {
         list = D_003840E0[o->kind];
-        rel = D_00385490[o->kind];
+        rel = gPlayerRelations[o->kind];
     } else {
         list = D_00383D50[o->kind];
-        rel = D_003844F0[o->kind];
+        rel = gNpcRelations[o->kind];
     }
     for (half = fov / 2; list[i] != 0xFF && i < 50; i++) {
-        t = &D_003FFCA0[list[i]];
-        if (t == NULL || t->active == 0 || t->model == NULL || (t->unkC94 & 1)) {
+        t = &gEnemyPool[list[i]];
+        if (t == NULL || t->active == 0 || t->model == NULL || (t->enemyFlags & 1)) {
             continue;
         }
-        if (!(rel[list[i]].dist <= range) || !(t->pos[1] - o->unk38[1] <= 300.0f) ||
-            !(o->unk38[1] - t->pos[1] <= 100.0f) || (u8)rel[list[i]].hidden != 0) {
+        if (!(rel[list[i]].dist <= range) || !(t->pos[1] - o->pos[1] <= 300.0f) ||
+            !(o->pos[1] - t->pos[1] <= 100.0f) || (u8)rel[list[i]].hidden != 0) {
             continue;
         }
         if (mode != 1) {
@@ -115,8 +118,8 @@ Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range
             }
         } else {
             eye = *(Vec3 *)OBJ_BONES(o)[0xB]->world[3];
-            if (((FlBone **)t->model->unk820)[0] != NULL) {
-                to = *(Vec3 *)((FlBone **)t->model->unk820)[t->unk552]->world[3];
+            if (((FlBone **)t->model->blockTable)[0] != NULL) {
+                to = *(Vec3 *)((FlBone **)t->model->blockTable)[t->lookBone]->world[3];
             } else {
                 to = *(Vec3 *)t->pos;
             }
@@ -135,7 +138,8 @@ Thing *Char_FindThingInView(DrawObjFull *o, s32 mode, s16 fov, u8 nth, f32 range
 
 /* Moves a character by its velocity (0x4E4, in its own frame): turned by its angles, by its x and z scale unless bit 3
    of 0x54A says not, and times its speed factor. */
-/* likely: Char_ApplyVelocity (high; it only does what the line above says) */
+/* likely: Char_ApplyVelocity (high; it only does what the line above says)
+   Both games. */
 void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *o) {
     f32 v[4];
     f32 m[16];
@@ -143,22 +147,23 @@ void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *o) {
 
     flmatInit(m);
     func_00340310(o->unk90, o->unk92, o->unk94, (Mat44 *)m);
-    if (!(o->unk54A & 8)) {
-        flmatMakeScale(s, o->unkB4[0], 1.0f, o->unkB4[2]);
+    if (!(o->moveFlags & 8)) {
+        flmatMakeScale(s, o->scale[0], 1.0f, o->scale[2]);
         flmatMul2(m, s);
     }
-    o->unk54A &= ~8;
+    o->moveFlags &= ~8;
     flvecApplyMat33(v, (f32 *)o->unk4E4, m);
-    v[0] *= o->unkF0;
-    v[1] *= o->unkF0;
-    v[2] *= o->unkF0;
-    o->unk38[0] += v[0];
-    o->unk38[1] += v[1];
-    o->unk38[2] += v[2];
+    v[0] *= o->moveScale;
+    v[1] *= o->moveScale;
+    v[2] *= o->moveScale;
+    o->pos[0] += v[0];
+    o->pos[1] += v[1];
+    o->pos[2] += v[2];
 }
 
 /* The character's world matrix (at 0x50) from its angles and position, its facing (0xA8), and
-   the frame's pushes (0xD8 in its own frame, 0xE4 in the world's) applied. */
+   the frame's pushes (0xD8 in its own frame, 0xE4 in the world's) applied.
+   Both games. */
 void Char_UpdateMatrix(DrawObjFull *o) {
     f32 d[4];
     f32 z[4];
@@ -172,32 +177,33 @@ void Char_UpdateMatrix(DrawObjFull *o) {
     z[0] = 0.0f;
     z[1] = 0.0f;
     flvecApplyMat33((f32 *)&o->unkA8, z, r);
-    func_00340210(o->unk90, o->unk92, o->unk94, m);
-    flvecApplyMat33(d, o->unkD8, m);
-    o->unk38[0] += d[0] + o->unkE4[0];
-    o->unk38[1] += d[1] + o->unkE4[1];
-    o->unk38[2] += d[2] + o->unkE4[2];
-    o->unkD8[2] = 0.0f;
-    o->unkD8[1] = 0.0f;
-    o->unkD8[0] = 0.0f;
-    o->unkE4[2] = 0.0f;
-    o->unkE4[1] = 0.0f;
-    o->unkE4[0] = 0.0f;
+    Mtx_RotAngles(o->unk90, o->unk92, o->unk94, m);
+    flvecApplyMat33(d, o->pushLocal, m);
+    o->pos[0] += d[0] + o->pushWorld[0];
+    o->pos[1] += d[1] + o->pushWorld[1];
+    o->pos[2] += d[2] + o->pushWorld[2];
+    o->pushLocal[2] = 0.0f;
+    o->pushLocal[1] = 0.0f;
+    o->pushLocal[0] = 0.0f;
+    o->pushWorld[2] = 0.0f;
+    o->pushWorld[1] = 0.0f;
+    o->pushWorld[0] = 0.0f;
     Char_TiltToGround(o);
-    m[12] = o->unk38[0];
-    m[13] = o->unk38[1];
-    m[14] = o->unk38[2];
+    m[12] = o->pos[0];
+    m[13] = o->pos[1];
+    m[14] = o->pos[2];
 }
 
-/* Uses the item in hand, as bit 31 of unkBA0 asked. */
+/* Uses the item in hand, as bit 31 of unkBA0 asked.
+   File 1 only. */
 void Char_UpdateHeldItem(DrawObjFull *o) {
-    u8 item = o->unkC7C;
+    u8 item = o->handItem;
 
-    o->unkBA0 &= 0x7FFFFFFF;
+    o->status &= 0x7FFFFFFF;
     if (item == 0) {
         return;
     }
-    if (o->type == 0 && o->kind == D_0048BF60.unk1D) {
+    if (o->type == 0 && o->kind == gGame.playerNo) {
         if (apply_item_use_result(o, item) != 0) {
             func_0062CF10(o, item);
         }
@@ -218,7 +224,8 @@ void Char_UpdateHeldItem(DrawObjFull *o) {
     }
 }
 
-/* Whether p's heading (how 0) or the direction to p (how 1) is within 90 degrees of o's heading. */
+/* Whether p's heading (how 0) or the direction to p (how 1) is within 90 degrees of o's heading.
+   Both games. */
 s32 Char_IsInFrontOf(DrawObjFull *o, DrawObjFull *p, s8 how) {
     s16 ang[4];
 
@@ -231,12 +238,13 @@ s32 Char_IsInFrontOf(DrawObjFull *o, DrawObjFull *p, s8 how) {
     }
 }
 
-/* Our own player puts the item in hand away: it is remembered in unkC7F, and item event 0x20 (unkD92) is raised. */
+/* Our own player puts the item in hand away: it is remembered in unkC7F, and item event 0x20 (unkD92) is raised.
+   File 1 only. */
 void Player_PutAwayHandItem(DrawObjFull *o) {
-    if (o->type == 0 && o->kind == D_0048BF60.unk1D) {
-        o->unkC7F = o->unkC7C;
-        o->unkD92 |= 0x20;
-        o->unkDA2 = o->kind;
+    if (o->type == 0 && o->kind == gGame.playerNo) {
+        o->useItem = o->handItem;
+        o->itemEvents |= 0x20;
+        o->itemA = o->kind;
     }
 }
 
@@ -245,18 +253,19 @@ u8 *func_0063A6B0(DrawObjFull *o, s32 kind, f32 range);
 s32 func_00632420(DrawObjFull *o, f32 range);
 
 /* Picks what to aim at: the nearest enemy within the weapon's range (its byte 0xA, times 100). For items 0xF to 0x12
-   and 0x135 File 2 looks its own way, and keeps the target's kind with bit 7 set (0xFF: none). */
+   and 0x135 File 2 looks its own way, and keeps the target's kind with bit 7 set (0xFF: none).
+   File 2 only. */
 s32 Char_PickAimTarget(DrawObjFull *o) {
     u8 *t;
 
-    if ((u16)o->unkCA8 != 0) {
-        switch (D_003967D0[o->unkC7C].unk6) {
+    if ((u16)o->weaponKind != 0) {
+        switch (gRoomItems[o->handItem].itemId) {
         case 0xF:
         case 0x10:
         case 0x11:
         case 0x12:
         case 0x135:
-            t = func_0063A6B0(o, 5, 100.0f * D_006E5940[(u16)o->unkCA8].unk6[4]);
+            t = func_0063A6B0(o, 5, 100.0f * gWeapons[(u16)o->weaponKind].unk6[4]);
             if (t != NULL) {
                 o->unkCDC = t[3] | 0x80;
             } else {
@@ -265,11 +274,12 @@ s32 Char_PickAimTarget(DrawObjFull *o) {
             return (s32)t;
         }
     }
-    return func_00632420(o, 100.0f * D_006E5940[(u16)o->unkCA8].unk6[4]);
+    return func_00632420(o, 100.0f * gWeapons[(u16)o->weaponKind].unk6[4]);
 }
 #else
-/* Picks what to aim at: the nearest enemy within the weapon's range (its byte 0xA, times 100). */
+/* Picks what to aim at: the nearest enemy within the weapon's range (its byte 0xA, times 100).
+   File 1 only. */
 s32 Char_PickAimTarget(DrawObjFull *o) {
-    return Char_FindAimTarget(o, 100.0f * D_006E5940[(u16)o->unkCA8].unk6[4]);
+    return Char_FindAimTarget(o, 100.0f * gWeapons[(u16)o->weaponKind].unk6[4]);
 }
 #endif

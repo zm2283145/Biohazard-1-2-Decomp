@@ -8,12 +8,13 @@ s32 func_005A9A20(NetFrontWork *w, u8 *sub);
 void *memset(void *dst, s32 c, u32 n);
 
 /* Runs the sub-screen at unk8D0: clears its work and starts it, then steps it; when it returns -2 the front end goes
-   back to step 0 (from mode 4, to sub-step 6). */
+   back to step 0 (from mode 4, to sub-step 6).
+   File 1 only. */
 /* match: this unit's switch indexes with addi, which mwcc 3.0.3-020716 emits and the default 3.0b52 does not. */
 void func_005A9930(NetFrontWork *w) {
-    switch (w->unkE) {
+    switch (w->step) {
     case 0:
-        w->unkE = 1;
+        w->step = 1;
         memset(w->unk8D0, 0, 0x20);
         func_005A9A20(w, w->unk8D0);
         break;
@@ -23,15 +24,15 @@ void func_005A9930(NetFrontWork *w) {
             w->unk456 = 1;
             w->unk1 = 0;
             if (w->unk0 == 4) {
-                w->unkE = 0;
-                w->unkF = 6;
-                w->unk10 = 0;
-                w->unk11 = 0;
+                w->step = 0;
+                w->step2 = 6;
+                w->step3 = 0;
+                w->step4 = 0;
             } else {
-                w->unkE = 0;
-                w->unkF = 0;
-                w->unk10 = 0;
-                w->unk11 = 0;
+                w->step = 0;
+                w->step2 = 0;
+                w->step3 = 0;
+                w->step4 = 0;
             }
             break;
         case -1:

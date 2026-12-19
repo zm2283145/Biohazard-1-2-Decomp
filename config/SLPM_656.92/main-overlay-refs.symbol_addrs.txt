@@ -1,8 +1,10 @@
 // File 1 names the main executable's shared C uses for things outside main, at their File 2 addresses. Read by
 // main only: an overlay's address here can be another overlay's mid-function (single and netaq share a slot, and
 // File 1's func_00820860 is a different function in each). Read off the two games' twin functions' calls/loads.
-D_0048BF60 = 0x004912A0;            // submain bss (func_001AF540 reads +0x1D)
-D_0048BF7D = 0x004912BD;            // the game overlay's online player byte (copy_mapped_input_to_actor reads it)
+// src: BEHAVIOUR include/game.h GameState at this address
+gGame = 0x004912A0;            // submain bss (func_001AF540 reads +0x1D)
+// src: BEHAVIOUR GameState+0x1D: our player number, indexes the players
+gGamePlayerNo = 0x004912BD;            // the game overlay's online player byte (copy_mapped_input_to_actor reads it)
 func_00820860 = 0x007D28A0;         // netaq (func_001AF000)
 func_00820F20 = 0x007D2F60;         // netaq (is_session_up)
 func_008212F0 = 0x007D3320;         // netaq (func_001AF240)
@@ -19,12 +21,15 @@ func_00821570 = 0x007D35E0;         // netaq (func_001AF110)
 func_00821D00 = 0x007D3D20;         // single (func_001AF110)
 func_00822180 = 0x007D41D0;         // (service_online_file_load)
 func_008229C0 = 0x007D4AC0;         // (func_001AEE30)
-func_00341860 = 0x003449C0;         // submain (compute_placed_sound_volume_pan)
-D_004BEEF0 = 0x004C4290;            // game bss (func_001B0230, load_room_object_table, ...)
+// src: BEHAVIOUR body: flSqrt, 0 for 0
+Math_SafeSqrt = 0x003449C0;         // submain (compute_placed_sound_volume_pan) // type:func
+// src: BEHAVIOUR Material entries indexed by material id
+gMaterials = 0x004C4290;            // game bss (func_001B0230, load_room_object_table, ...)
 func_005BB110 = 0x005BF7B0;         // game (clr_shell_work)
 func_005BA2B0 = 0x005BE900;         // game (clr_shell_work)
 func_003419C0 = 0x00344AD0;         // submain (func_001AE560)
-func_00347950 = 0x0034ACC0;         // submain (func_001AE560)
+// src: BEHAVIOUR body: frees the movies' GS memory (review-49)
+Movie_FreeGsMemory = 0x0034ACC0;         // submain (func_001AE560) // type:func
 D_5CD580 = 0x005CE690;     // game (func_001B6880)
 D_599570 = 0x00594050;     // game (func_001B68E0)
 D_0048AC10 = 0x0048FE70;   // submain bss (func_001AE6D0)
@@ -49,12 +54,13 @@ D_00216C40 = 0x0021C510;          // main data (kata1, ascii2sjis_sce)
 // the game overlay (load_asset_with_callback calls it)
 func_0065A2B0 = 0x0066B670;
 D_0048D990 = 0x00492CF0;
-// the game overlay (build_second_draw_list calls the second list's filler; File 2's twin calls 0x006BB7E0)
+// the game overlay (DrawList_BuildSecond calls the second list's filler; File 2's twin calls 0x006BB7E0)
 func_6AC010 = 0x006BB7E0;
 draw_text_at_cursor = 0x001B5090; // type:func (identical code to File 1's)
 func_006AC490 = 0x006BBC50;         // game (create_text_message_unless_suppressed)
-func_006AE930 = 0x006BE350;         // game (advance_queued_text_lifetimes)
-D_00476DD0 = 0x0047BD30;            // the game overlay's table of actors (func_001AFBB0)
+close_status_menu = 0x006BE350;         // game (advance_queued_text_lifetimes)
+// src: BEHAVIOUR the player structs, indexed by player number
+gPlayers = 0x0047BD30;            // the game overlay's table of actors (func_001AFBB0)
 func_5998C0 = 0x005943A0;           // netwk (load_single_resource)
 func_00820200 = 0x007D2200;         // single (route_session_op_810200_or_811DE0)
 func_00821D60 = 0x007D3DB0;         // netaq (the same route)
@@ -69,8 +75,10 @@ D_003BB520 = 0x003BF590;            // submain (load_actor_nbd_textures_and_mode
 func_00584790 = 0x005895C0;            // game (request_actor_sound_or_class1_remap)
 D_00389750 = 0x0038AE40;            // room motion work area (build_root_palette_index_lists)
 D_00470090 = 0x004747E0;            // the room record (load_room_nbd_bundle)
-D_0023BAF0 = 0x0024ACF8;            // sound driver connected flag
-func_00349E20 = 0x0034D560;            // submain (func_001CF7B0)
+// src: BEHAVIOUR SdrInit returns at once when it is set and sets it once both RPC channels are bound; the connected message is printed there
+gSdrConnected = 0x0024ACF8;            // sound driver connected flag
+// src: BEHAVIOUR body: stops and destroys the movie player
+Movie_Destroy = 0x0034D560;            // submain (func_001CF7B0) // type:func
 func_0034A380 = 0x0034DAC0;            // submain (rescache_alloc_load_type4)
 func_005445D0 = 0x00546420;            // game (test_actor_sound_selector_not_one)
 D_008534C0 = 0x0080AA80;            // single (load_single_mode_navigation_resource)
@@ -98,10 +106,19 @@ func_00341B20 = 0x00344C40;
 func_631920 = 0x006372C0;
 D_00216C50 = 0x0021C520;
 D_00292F40 = 0x002A1100;
-D_00292F70 = 0x002A1130;
+// src: BEHAVIOUR MH1 code pairs with ours and names it; the client data bound to SDR_DEV
+ClientData = 0x002A1130;
 // the font file names (func_001B4750)
 D_0021C4E0 = 0x0021C4E0;
 // the stage kinds that group rooms (func_001B2E80)
 D_490C10 = 0x00490C10;
-// the keyboard start-up step run into func_001DBDC0 (UsbKb_StepNext, usbkb.c)
+// the keyboard start-up step run into func_001DBDC0 (UsbKb_SkipStep, usbkb.c)
 func_001DBDF0 = 0x001DBDF0; // type:func
+// src: BEHAVIOUR code: shows the next frame and runs the player state (error counter, destroys the player after 300 error frames or at the end); call sites in misc2.c, own1_f2.c (review-49)
+update_movie = 0x0034D600; // type:func
+// src: BEHAVIOUR body: stops the movie, unpauses the stream channels, stops the ADX load and waits for the DMA
+Movie_StopAndSilence = 0x0034DA60; // type:func
+// src: BEHAVIOUR index of an NPC model id in D_00358F00; both callers (function names at Player npcModel - 1) pass it to get_alternate_character_name
+find_npc_model_name_index = 0x006BABD0; // type:func
+// src: BEHAVIOUR copies the name (two forms by D_003137DD) of the entry of the map's 0x58 byte room records whose id is the room
+copy_map_room_name = 0x006BB4C0; // type:func

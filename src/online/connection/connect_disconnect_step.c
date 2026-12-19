@@ -9,7 +9,8 @@ extern NetMsgState InetSys;
 
 int InetDisconnectAll();
 
-/* Disconnects, a step a call; returns NET_STEP_STOPPED and goes back to the first protocol step when done, 0 before. */
+/* Disconnects, a step a call; returns NET_STEP_STOPPED and goes back to the first protocol step when done, 0 before.
+   Both games. */
 // src: MH1 0x002399A0
 int prot_02(s8 *handler, s8 *step, s8 *discStep, s16 *timer, s16 *cancelHold, s16 *retries, s16 *retries2, s8 *err) {
     InetSys.progress[1] = (InetSys.progress[1] < InetSys.progress[0]) ? InetSys.progress[1] + 1 : InetSys.progress[0];

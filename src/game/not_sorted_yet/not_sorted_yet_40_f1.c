@@ -8,7 +8,7 @@
 #include "gamedecl.h"
 #include "vu0.h"
 
-s32 func_005436F0(void *p);
+s32 Task_Free(void *p);
 extern DrawObjFull *D_0023BDDC;
 
 /* A task that watches a room thing: its state, the thing it follows and the table entry that picked it. */
@@ -36,9 +36,10 @@ typedef struct {
 extern u16 D_0023B358[4];
 extern f32 D_00239DC4;
 
-/* Task that finds the room thing of its kind and, while that thing's value stays at or above a threshold, plays one of
-   two sounds at its position; state 2 deletes the task. */
-void tick_thing_sound_task(ThingTask *task) {
+/* Task that finds the room part of its kind and, while that part's value stays at or above a threshold, plays one
+   of two sounds (picked at random) at its position; step 2 ends the task.
+   File 1 only. */
+void Task_PlaySoundAtFollowedPart(ThingTask *task) {
     DrawObjFull *o;
     FollowedThing *thing;
     f32 pos[4];
@@ -69,7 +70,7 @@ void tick_thing_sound_task(ThingTask *task) {
         request_bank2_sound_remapped(pos, 0x3A);
         return;
     case 2:
-        func_005436F0(task);
+        Task_Free(task);
         break;
     }
 }
@@ -105,9 +106,11 @@ void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose
 void unbind_model_slot_and_clear_external_pose_pointer(u8 n);
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 
-/* Task that turns a model slot's pose a quarter step a frame in the direction its owner's state asks, places the pose
-   at the slot's table offsets and lets go of the slot when the owner's state reaches 0xFF; state 2 releases it. */
-void tick_slot_turn_task(SlotTurnTask *task) {
+/* Task that turns a room model's pose 1/256 of a turn a frame in the direction its owner's value asks (1 one way, 2
+   the other), places it at the slot's table offsets and lets go of the slot when the owner's value reaches 255;
+   step 2 releases it.
+   File 1 only. */
+void Task_TurnRoomModelWithOwner(SlotTurnTask *task) {
     Thing *owner = task->owner;
 
     switch (task->state) {
@@ -117,10 +120,10 @@ void tick_slot_turn_task(SlotTurnTask *task) {
         task->angle = 0;
     case 1:
         if (task->kind == 0) {
-            if (owner->unkE != 0) {
-                if ((s16)owner->unkE == 1) {
+            if (owner->timer1 != 0) {
+                if ((s16)owner->timer1 == 1) {
                     task->angle += 0x100;
-                } else if ((s16)owner->unkE == 2) {
+                } else if ((s16)owner->timer1 == 2) {
                     task->angle -= 0x100;
                 }
             }
@@ -129,14 +132,14 @@ void tick_slot_turn_task(SlotTurnTask *task) {
         task->pos[0] = D_00470BE0[task->slot].v;
         task->pos[1] = owner->mtx[1] + D_00470BE4[task->slot].v;
         task->pos[2] = D_00470BE8[task->slot].v;
-        if (owner->unkE != 0xFF) {
+        if (owner->timer1 != 0xFF) {
             return;
         }
         task->state++;
         return;
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(task->slot);
-        func_005436F0(task);
+        Task_Free(task);
         break;
     }
 }

@@ -16,13 +16,13 @@
 
 extern s8 D_0024B19C;
 extern s8 D_0024B1A0;
-extern s8 D_0024B1A4;
-extern s8 D_0024B1A8;
+extern s8 gRoomObjectsPlaced;
+extern s8 gRoomObjectsActive;
 extern s8 D_0024B1AC;
-extern RoomObjRec D_00395720[0x10];
-extern u8 D_00395EA0[0x930];
+extern RoomObjRec gRoomObjects[0x10];
+extern u8 gRoomGrid[0x930];
 void *memset(void *dst, s32 c, u32 n);
-extern u16 D_003137BA[];
+extern u16 gOptionsScenario[];
 s32 sprintf(char *dst, const char *fmt, ...);
 
 /* One placement of the room's .sto file (File 2: 20 bytes). */
@@ -93,21 +93,23 @@ void bind_model_slot_to_external_pose_and_copy_current_pose(u8 k, void *m);
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 void func_00688950(RoomObjF2 *r);
 extern s32 D_24AFCC;
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 
-/* Clears the room object records, the room's grid data (D_00395EA0) and the five counters that go with them. */
+/* Clears the room object records, the room's grid data (gRoomGrid) and the five counters that go with them.
+   File 2 only. */
 void func_00688840(void) {
-    memset(D_00395720, 0, sizeof(D_00395720));
-    memset(D_00395EA0, 0, sizeof(D_00395EA0));
+    memset(gRoomObjects, 0, sizeof(gRoomObjects));
+    memset(gRoomGrid, 0, sizeof(gRoomGrid));
     D_0024B1AC = 0;
-    D_0024B1A8 = 0;
-    D_0024B1A4 = 0;
+    gRoomObjectsActive = 0;
+    gRoomObjectsPlaced = 0;
     D_0024B1A0 = 0;
     D_0024B19C = 0;
 }
 
 /* Loads the room's placements (r%03d.sto, format 3: {3, n, n spots of 0x14 bytes}) and makes a room object of each, up to
-   the 15 the table holds. */
+   the 15 the table holds.
+   File 2 only. */
 void RoomObj_LoadPlacementsF2(void) {
     char name[0x40];
     s32 *buf;
@@ -124,7 +126,7 @@ void RoomObj_LoadPlacementsF2(void) {
             return;
         }
     } else {
-        sprintf(name, D_00753B68, D_003137BA[0]);
+        sprintf(name, D_00753B68, gOptionsScenario[0]);
         if (read_room_file(name, buf) == 0) {
             return;
         }
@@ -159,7 +161,8 @@ void RoomObj_LoadPlacementsF2(void) {
     }
 }
 
-/* Makes room object r's thing, turned and set up. */
+/* Makes room object r's thing, turned and set up.
+   File 2 only. */
 ItemObj *RoomObj_MakeThing(RoomObjF2 *r) {
     ItemObj *o;
     u8 k;
@@ -176,7 +179,7 @@ ItemObj *RoomObj_MakeThing(RoomObjF2 *r) {
     o->flags = r->flags;
     o->index = r->unk3;
     if ((o->flags & 8) && o->model != 0xFF) {
-        o->unk1 = 0;
+        o->modelLoaded = 0;
         k = resolve_resource_byte_id_table32(o->model);
         D_475080[k] = 1;
         if (k != 0xFF) {
@@ -189,7 +192,8 @@ ItemObj *RoomObj_MakeThing(RoomObjF2 *r) {
 }
 
 /* Whether the players pushing the room object (its mask at 0x27 plus the given player), character 1 counting as two,
-   are at least as many as it needs (0x25). */
+   are at least as many as it needs (0x25).
+   File 2 only. */
 s32 func_0068BCE0(RoomObjRec *rec, s32 slot) {
     s32 i;
     s32 total = 0;
@@ -201,14 +205,15 @@ s32 func_0068BCE0(RoomObjRec *rec, s32 slot) {
     mask = rec->unk27 | (1 << (s8)slot);
     for (i = 0; i < D_24AFCC; i++) {
         if (mask & (1 << i)) {
-            total += (D_00476DD0[i].unkB98 == 1) ? 2 : 1;
+            total += (gPlayers[i].character == 1) ? 2 : 1;
         }
     }
     return total >= rec->unk25;
 }
 
 /* Whether the room object has room for the players pushing it (its mask at 0x27 plus the given player, at most
-   0x26). */
+   0x26).
+   File 2 only. */
 s32 func_0068BD80(RoomObjRec *rec, s32 slot) {
     s32 i;
     s32 count = 0;
@@ -226,7 +231,8 @@ s32 func_0068BD80(RoomObjRec *rec, s32 slot) {
     return rec->unk26 >= count;
 }
 
-/* Counts the players on the room object (its mask at 0x19 plus the given player). */
+/* Counts the players on the room object (its mask at 0x19 plus the given player).
+   File 2 only. */
 s32 func_0068BDF0(RoomObjRec *rec, s32 slot) {
     s32 i;
     s32 count = 0;

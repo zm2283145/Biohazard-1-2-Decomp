@@ -14,36 +14,37 @@
 #include "options.h"
 #include "job.h"
 #include "vu0.h"
-#include "ver.h"
-#include "actor_step.h"
-#include "actor_motion_step.h"
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 
 s32 Char_CheckZonesAndIdle(DrawObjFull *o);
 void Char_SaveStart(DrawObjFull *o);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFull *o);
+void Eff_StepParentDelayedUvGrid(Obj250L *p);
 void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250L *p, f32 *v);
 void update_ramp_follow_effect(Obj250L *p, f32 *v);
-s32 func_00620530(Obj250L *p);
-void func_340560(f32 *a, f32 *b, f32 *c);
-s32 is_idle(void);
-s32 actor_primary_transition_disabled_zero_stub_f680(DrawObjFull *o);
-s32 gate_control_request_consumption_by_local_input_candidate(DrawObjFull *o);
+void Eff_StepFollowCurveSix(Obj250L *p, f32 *v);
+void Eff_StepFollowCurveSeven(Obj250L *p, f32 *v);
+s32 Effect_Free(Obj250L *p);
+void Vec3_Sub(f32 *a, f32 *b, f32 *c);
+s32 is_session_offline(void);
+s32 Char_CheckNothingAfterStickFlick(DrawObjFull *o);
+s32 check_action_button_for_local_player(DrawObjFull *o);
 #ifdef VERSION_F2
 #define func_00829830 query_or_execute_single_cross_room_action_candidate
 #endif
 void func_00829830(DrawObjFull *o, s32 a);
 
 /* Held until the player works the 20 units of unkCDD down (step 0xC6) or another character helps from step 0xC3
-   (step 0xC4). */
+   (step 0xC4).
+   File 1 only. */
 s32 interrupt_to_c4_on_roster_c3_phase_two_else_consume_twenty_metric_units(DrawObjFull *o) {
     u8 i;
     u8 old;
 
     for (i = 0; i < 8; i++) {
-        DrawObjFull *p = &D_00476DD0[i];
+        DrawObjFull *p = &gPlayers[i];
 
         if (p->act[0] == 1 && p->act[1] == 0xC3 && p->act[2] == 2) {
             o->act[0] = 1;
@@ -77,13 +78,14 @@ s32 interrupt_to_c4_on_roster_c3_phase_two_else_consume_twenty_metric_units(Draw
 }
 
 /* As interrupt_to_c4_on_roster_c3_phase_two_else_consume_twenty_metric_units with 60 units and 1200 frames (600 at
-   double speed), after which step 0xCA follows. */
+   double speed), after which step 0xCA follows.
+   File 1 only. */
 s32 interrupt_on_early_roster_c3_else_consume_metric_with_old_zero_timeout(DrawObjFull *o) {
     u8 i;
     u8 old;
 
     for (i = 0; i < 8; i++) {
-        DrawObjFull *p = &D_00476DD0[i];
+        DrawObjFull *p = &gPlayers[i];
 
         if (p->act[0] == 1 && p->act[1] == 0xC3 && p->act[2] < 3) {
             o->act[0] = 1;
@@ -97,7 +99,7 @@ s32 interrupt_on_early_roster_c3_else_consume_metric_with_old_zero_timeout(DrawO
     switch (o->act[2]) {
     case 0:
         o->unkCDD = 0x3C;
-        FIELD(o, s16, 0x12) = D_00306590.unkC ? 0x258 : 0x4B0;
+        o->timer3 = gOptions.halfRate ? 0x258 : 0x4B0;
         break;
     case 1:
     case 2:
@@ -114,7 +116,7 @@ s32 interrupt_on_early_roster_c3_else_consume_metric_with_old_zero_timeout(DrawO
         if ((s8)o->unkCDD != old) {
             o->act[2] = 1;
         }
-        if (FIELD(o, s16, 0x12)-- == 0) {
+        if (o->timer3-- == 0) {
             o->act[0] = 1;
             o->act[1] = 0xCA;
             o->act[2] = 0;
@@ -128,7 +130,8 @@ s32 interrupt_on_early_roster_c3_else_consume_metric_with_old_zero_timeout(DrawO
 }
 
 /* In sub-step 2: goes on and tells the others when a character is in step 0xC4, waits while one is in 0xC5, 0xC8 or
-   0xC9, and with none of these ends (sub-step 0xFF). */
+   0xC9, and with none of these ends (sub-step 0xFF).
+   File 1 only. */
 s32 coordinate_phase_two_against_eight_roster_actor_states_c4_c5_c8_c9(DrawObjFull *o) {
     u8 i;
 
@@ -136,7 +139,7 @@ s32 coordinate_phase_two_against_eight_roster_actor_states_c4_c5_c8_c9(DrawObjFu
         return 0;
     }
     for (i = 0; i < 8; i++) {
-        DrawObjFull *p = &D_00476DD0[i];
+        DrawObjFull *p = &gPlayers[i];
 
         if (p->act[0] == 1) {
             switch (p->act[1]) {
@@ -156,14 +159,15 @@ s32 coordinate_phase_two_against_eight_roster_actor_states_c4_c5_c8_c9(DrawObjFu
 }
 
 /* Reads the controls in a waiting step: the action button and zones first, then step 0xD0 or 0xD1 by direction, or
-   action 3 step 0x14 on controls 0x440. */
+   action 3 step 0x14 on controls 0x440.
+   Both games. */
 s32 consume_control_requests_then_choose_d0_d1_or_primary_three_state14(DrawObjFull *o) {
     u32 f;
 
-    if (actor_primary_transition_disabled_zero_stub_f680(o)) {
+    if (Char_CheckNothingAfterStickFlick(o)) {
         return 1;
     }
-    if (o->type == 0 && gate_control_request_consumption_by_local_input_candidate(o)) {
+    if (o->type == 0 && check_action_button_for_local_player(o)) {
         return 1;
     }
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
@@ -197,18 +201,19 @@ s32 consume_control_requests_then_choose_d0_d1_or_primary_three_state14(DrawObjF
 }
 
 /* NOT USED BY FILE 2: its own is in game/player/player_36_f2.c. */
-/* Whether a character cannot be disturbed now: hidden, out of action, or in one of thirteen motions of action 1. */
+/* Whether a character cannot be disturbed now: hidden, out of action, or in one of thirteen motions of action 1.
+   File 1 only. */
 s32 test_actor_inactive_flagged_or_selected_action_one_response_states_candidate(DrawObjFull *o) {
     if (o->visible == 0) {
         return 1;
     }
-    if (o->unkBA0 & 0x178) {
+    if (o->status & 0x178) {
         return 1;
     }
     if (o->act[0] != 1) {
         return 0;
     }
-    switch (o->unk54F) {
+    switch (o->motionKind) {
     case 8:
     case 0xA:
     case 0xB:
@@ -228,19 +233,20 @@ s32 test_actor_inactive_flagged_or_selected_action_one_response_states_candidate
 }
 
 /* Offline, takes a partner through the door it is at; out of our room it is hidden and its colour fade ended. Then
-   it stands. */
+   it stands.
+   Both games. */
 void execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate(DrawObjFull *o) {
-    if (is_idle() != 0 && o->unkABA != 0 && o->type == 0 && o->kind != 0) {
+    if (is_session_offline() != 0 && o->atDoor != 0 && o->type == 0 && o->kind != 0) {
         o->unkBD0 = 0;
         func_00829830(o, 1);
-        if (o->unk1E2 != D_00306590.unk1C) {
+        if (o->room != gOptions.room) {
             o->visible = 0;
-            o->unkBA4 &= ~0xC000;
-            o->unkCEC = 0;
-            o->unkCF0 = 0;
-            o->unkCE8 = -1;
+            o->flags &= ~0xC000;
+            o->fadeStep = 0;
+            o->fadeTime = 0;
+            o->fadeColor = -1;
         }
-        o->unkBA0 &= ~VER(0x10000, 0x2000000);
+        o->status &= ~VER(0x10000, 0x2000000);
         o->act[0] = 1;
         o->act[1] = 0;
         o->act[2] = 0;
@@ -249,15 +255,16 @@ void execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_can
     }
 }
 
-/* Whether a poisoned character gives off its effect: not in flag 0x10000, and only in some motions. */
+/* Whether a poisoned character gives off its effect: not in flag 0x10000, and only in some motions.
+   File 1 only. */
 s32 admit_owner_periodic_effect_for_flagged_motion_states_except_substate34(DrawObjFull *o) {
-    if (!(o->unkBA0 & 2)) {
+    if (!(o->status & 2)) {
         return 0;
     }
-    if (o->unkBA4 & 0x10000) {
+    if (o->flags & 0x10000) {
         return 0;
     }
-    switch (o->unk54F) {
+    switch (o->motionKind) {
     case 0x1A:
         if (o->act[1] == 0x34) {
             break;
@@ -276,7 +283,8 @@ s32 admit_owner_periodic_effect_for_flagged_motion_states_except_substate34(Draw
     return 0;
 }
 
-/* Update of a following effect, by its number (0 to 7); any other ends it. */
+/* Update of a following effect, by its number (0 to 7); any other ends it.
+   Both games. */
 void dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers(Obj250L *p) {
     switch (p->unk4) {
     case 0:
@@ -298,13 +306,14 @@ void dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers
         Eff_StepFollowCurveSeven(p, &p->unkF0);
         break;
     default:
-        func_00620530(p);
+        Effect_Free(p);
         break;
     }
 }
 
 /* Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0 to 9
-   and 11 to 13), less than 500 away. Keeps the way there, the turn and whether it is more than 200 away. */
+   and 11 to 13), less than 500 away. Keeps the way there, the turn and whether it is more than 200 away.
+   File 1 only. */
 s32 admit_cached_steering_target_inside_five_hundred_and_update_distance_band(SavedTargetThing *t) {
     f32 d;
     s32 r = 0;
@@ -324,7 +333,7 @@ s32 admit_cached_steering_target_inside_five_hundred_and_update_distance_band(Sa
         case 11:
         case 12:
         case 13:
-            func_340560(t->toTarget, t->savedPos, t->pos);
+            Vec3_Sub(t->toTarget, t->savedPos, t->pos);
             d = flvecCalcLength(t->toTarget);
             t->turnError = t->savedYaw - t->yaw;
             if (d >= 500.0f) {
@@ -343,7 +352,8 @@ s32 admit_cached_steering_target_inside_five_hundred_and_update_distance_band(Sa
 }
 
 /* Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0, 1 and
-   3 to 14), less than 500 away. Keeps the way there, the turn and whether it is more than 200 away. */
+   3 to 14), less than 500 away. Keeps the way there, the turn and whether it is more than 200 away.
+   File 1 only. */
 s32 admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate(SavedTargetThing *t) {
     f32 d;
     s32 r = 0;
@@ -364,7 +374,7 @@ s32 admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate
         case 12:
         case 13:
         case 14:
-            func_340560(t->toTarget, t->savedPos, t->pos);
+            Vec3_Sub(t->toTarget, t->savedPos, t->pos);
             d = flvecCalcLength(t->toTarget);
             t->turnError = t->savedYaw - t->yaw;
             if (d >= 500.0f) {
@@ -383,7 +393,8 @@ s32 admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate
 }
 
 /* Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (1 to 7),
-   less than 500 away. Keeps the way there, the turn and whether it is more than 200 away. */
+   less than 500 away. Keeps the way there, the turn and whether it is more than 200 away.
+   File 1 only. */
 s32 admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate(SavedTargetThing *t) {
     f32 d;
     s32 r = 0;
@@ -397,7 +408,7 @@ s32 admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate(Save
         case 5:
         case 6:
         case 7:
-            func_340560(t->toTarget, t->savedPos, t->pos);
+            Vec3_Sub(t->toTarget, t->savedPos, t->pos);
             d = flvecCalcLength(t->toTarget);
             t->turnError = t->savedYaw - t->yaw;
             if (d >= 500.0f) {
@@ -413,68 +424,4 @@ s32 admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate(Save
         }
     }
     return r;
-}
-
-/* Caches a follow effect's parent position and steps its 2x4 UV grid every two frames after a 22-frame delay. */
-void Eff_StepParentDelayedUvGrid(Obj250L *p) {
-    UvGridEffect *e = (UvGridEffect *)p;
-    Obj250L *parent = e->parent;
-
-    if (parent == NULL) {
-        e->step = 3;
-    }
-    switch (e->step) {
-    case 0:
-        e->flags = 0x2C2C3;
-        e->pos = parent->pos;
-        e->scaleZ = 1.0f;
-        e->scaleY = 1.0f;
-        e->scaleX = 1.0f;
-        e->colB = 1.0f;
-        e->colG = 1.0f;
-        e->colR = 1.0f;
-        e->colA = 0.75f;
-        e->visible = 1;
-        e->step++;
-        e->stepU = 0.5f;
-        e->stepV = 0.25f;
-        e->row = 0;
-        e->col = 0;
-        e->wait = 2;
-        e->delay = 22;
-        e->uvZero1 = 0.0f;
-        e->uvZero0 = 0.0f;
-        e->uvScaleU = 1.0f;
-        e->uvScaleV = 1.0f;
-    case 1:
-        if (e->delay != 0) {
-            e->delay--;
-            return;
-        }
-        if (e->wait <= 0) {
-            e->wait = 2;
-            if (++e->col >= 2) {
-                e->u = 0.0f;
-                e->col = 0;
-                if (++e->row >= 4) {
-                    e->v = 0.0f;
-                    e->row = 0;
-                } else {
-                    e->v += e->stepV;
-                }
-            } else {
-                e->u += e->stepU;
-            }
-        }
-        e->wait--;
-        break;
-    case 2:
-        e->step++;
-        e->visible = 0;
-        break;
-    case 3:
-    default:
-        func_00620530(p);
-        break;
-    }
 }

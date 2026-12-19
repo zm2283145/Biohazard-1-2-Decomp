@@ -4,7 +4,8 @@
 #include "thanatos_door.h"
 
 /* Places Thanatos at its room-entry door or spawn spot, waits out the door interaction timer, plays breakthrough motion
-   0x12, and resets its room entry state once the animation completes. */
+   0x12, and resets its room entry state once the animation completes.
+   File 1 only. */
 void Thanatos_StepDoorBreakthrough(Thing *t) {
     s32 door;
 
@@ -24,7 +25,7 @@ void Thanatos_StepDoorBreakthrough(Thing *t) {
             case 2:
             case 3:
             case 4:
-                t->timer0 = 90 / D_0023BF7C;
+                t->timer0 = 90 / gFrameStep;
                 func_006C4300(t, 0, 0, 0.0f, 0.0f);
                 break;
             case 5:
@@ -37,8 +38,8 @@ void Thanatos_StepDoorBreakthrough(Thing *t) {
                 break;
             }
         } else {
-            t->timer1 = 120 / D_0023BF7C;
-            switch ((u8)func_006C3770(t, door)) {
+            t->timer1 = 120 / gFrameStep;
+            switch ((u8)Thanatos_PlaceAtRoomEntry(t, door)) {
             case 0:
                 t->act[1] = 2;
                 t->act[2] = 0;
@@ -73,7 +74,7 @@ void Thanatos_StepDoorBreakthrough(Thing *t) {
     case 2:
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) != 0) {
             func_006C4410(t);
-            func_006050D0(t);
+            Enemy_ForgetTargets(t);
         }
         break;
     }

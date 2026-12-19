@@ -26,7 +26,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `condition_compare_actor_unsigned_d30` | Compares a halfword at 0xD30 of an actor with the condition's value, by the condition's operator |
 | `condition_compare_any_other_enabled_same_room_actor_distance_against_eight_hundred_candidate` | Talk condition: whether a character other than me in the same room is within 800 of me by the condition's comparison; the condition's value 0 asks for the ... |
 | `condition_compare_any_other_enabled_same_room_actor_distance_against_two_hundred_candidate` | Talk condition: whether a character other than me in the same room is within 200 of me by the condition's comparison; the condition's value 0 asks for the ... |
-| `condition_compare_active_enabled_linked` | Counts the visible actors in the list D_0023BDF4 that are not flagged 1 (unk548) and compares the count with the condition's value, by the condition's operator |
+| `condition_compare_active_enabled_linked` | Counts the visible actors in the list gEnemyList that are not flagged 1 (unk548) and compares the count with the condition's value, by the condition's operator |
 | `condition_compare_indexed_actor_fb0_byte` | Compares byte c->arg of those at 0xFB0 of an actor with the condition's value, by the condition's operator |
 | `condition_compare_indexed_actor_d34` | Compares entry c->arg of the words at 0xD34 of an actor with the condition's value, by the condition's operator |
 | `condition_compare_indexed_actor_d54` | Compares entry c->arg of the words at 0xD54 of an actor with the condition's value, by the condition's operator |
@@ -64,7 +64,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_005CC6C0` | Compares the frame count at 0xD2C of p, in seconds, with val, by the comparison the condition names |
 | `func_005CC760` | Compares the frame count at 0xD30 of p, in seconds, with val, by the comparison the condition names |
 | `func_005CC800` | Whether byte 0x54B of p is arg (val set), or is not arg (val 0) |
-| `func_005CC840` | Script condition: compares the record's value with byte 0x54B of the character the actor talks to (a player by 0xDD2, or an NPC through func_00651300 when ... |
+| `func_005CC840` | Script condition: compares the record's value with byte 0x54B of the character the actor talks to (a player by 0xDD2, or an NPC through Npc_FindByModel when ... |
 | `func_005CC9D0` | Compares the u16 at 0xD34 of p with val, by the comparison the condition names (==, !=, &lt;, >, &lt;=, >=) |
 | `pack_actor_health_d14_and_ba0_status` | Packs a character's state into one number: 0x100 plus its range of the u16 at 0xD18 (below 400, below 600 or above), plus 3, 6 or 9 for its health (below 20%, ... |
 | `pack_actor_health_d14` | Packs a character's state into one number: 0x200 plus its range of the u16 at 0xD18 (below 200, below 800 or above), plus 3, 6 or 9 for its health (below 20%, ... |
@@ -77,7 +77,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `f2_func_005CDB90` | Script condition: whether an active, visible enemy of the record's kind is in the list (those with flag 1 at 0xCB0 do not count) |
 | `func_005CDC10` | Script condition: the same test on the high 16 bits of the word |
 | `func_005CDC80` | Script condition: compares the record's value with what func_006BBCB0 returns; fails when that is negative |
-| `func_005CDD50` | Script condition: compares the record's value with the low 16 bits of the word func_006BBD10 returns; fails when there is none (-1) |
+| `func_005CDD50` | Script condition: compares the record's value with the low 16 bits of the word get_open_file_page returns; fails when there is none (-1) |
 
 ### [conditions_2.c](conditions_2.c)
 

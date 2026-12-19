@@ -1,7 +1,11 @@
 /* FILE 2 ONLY | game > enemies > common update > common_update_f2.c */
 /* What every enemy shares in File 2, and the messages about enemies that the machines of an online game send each
-   other. In most pairs the first function writes the message (its bytes start at D_0071A004) and the second applies
-   it to the enemy set and, when the set's enemy is in the room, to the enemy. */
+ * other.
+ *
+ * A message has a number (the Msg number at the end of a function's name). A function whose name starts with Write puts
+ * what the other machines need into the shared message (and into the enemy set); one that starts with Apply reads it on
+ * the other machine and puts the enemy in the condition it names. Where an enemy is in a room another machine runs,
+ * only its enemy set is updated. */
 
 #include "common.h"
 #include "ver.h"
@@ -22,18 +26,21 @@
 #include "talkcond.h"
 #include "thing.h"
 #include "job.h"
+#include "enemy_update.h"
+#include "enemy_update_f2.h"
 
-extern u8 D_003E8230[][0x1180];
-extern ActorD D_00476DD0[];
+extern u8 gNpcPool[][0x1180];
+extern ActorD gPlayers[];
 extern u8 D_00737A90[];
-extern u8 D_24B1D0;
-void func_006050D0();               /* match: no parameters listed, as start_actor_follow passes one more */
+extern u8 gFrameStep;
+void Enemy_ForgetTargets();               /* match: no parameters listed, as Enemy_FollowPendingTargetF2 passes one
+                                             more */
 extern u8 D_49010C[];
 
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 extern f32 D_24928C;
 s32 func_00346C50(const f32 *a, const f32 *b);
-s32 func_00615C30(f32 *a, f32 *b, f32 range);
+s32 Enemy_IsPointWithinRange(f32 *a, f32 *b, f32 range);
 s32 animation_event_crosses_frame_candidate_00543460(ActorD *a, u8 layer, f32 frame, f32 speed);
 void func_00595390(s32 a, s32 b, s32 c, s32 d, f32 e);
 
@@ -42,7 +49,6 @@ void Nav_GetNodePos(u8 *route, u8 node);
 s32 conditionally_encode_actor_action_and_flush_changed_record_candidate(void *t, s8 a);
 extern void (*D_0071EA20[])(ActorD *);
 s32 is_locally_controlled_actor(ActorD *a);
-void Char_SaveStart(DrawObjFull *t);
 void Char_StartMotion(DrawObjFull *t, s32 id, f32 start, f32 blend);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 void serialize_actor_state_message_candidate(DrawObjFull *t, s32 a);
@@ -72,11 +78,11 @@ typedef struct {
     u8 unk3;            /* 0x03 */
 } StepMsg;
 extern s32 D_0023A7F4[];
-extern u8 D_00386310[];             /* per enemy set: a counter */
+extern u8 gEnemySetTimer[];             /* per enemy set: a counter */
 extern u8 D_0071A004[];             /* (the message being written) */
-ActorF2 *func_006EFE00(EnemySet *set);   /* the set's actor, if it is in the room */
+ActorF2 *EnemySet_FindThing(EnemySet *set);   /* the set's actor, if it is in the room */
 
-/* The short message record at D_0071A000: its four action bytes at 4 and two halfwords at 8. */
+/* The short message record at gNetMsg: its four action bytes at 4 and two halfwords at 8. */
 typedef struct {
     u8 pad00[4];
     u8 act[4]; /* 0x04 */
@@ -88,21 +94,17 @@ typedef struct {
     u8 pad00[0xC];
     s16 pair[4]; /* 0x0C */
 } ActorPairD;
-extern ShortMsgD D_0071A000;
+extern ShortMsgD gNetMsg;
 extern u8 D_0071A00C[];
 extern s16 D_0071A00E[];
 extern u8 D_00760610[];
 extern u8 D_00760618[];
-u8 *encode_float_xyz(f32 *v, u8 *p, s8 bit, s8 *end);
 u8 *append_low_order_integer_bits(s32 value, u8 *p, s8 bit, s32 width, s8 *outBit);
 extern u8 D_00760607[];
-u8 *decode_three_signed18bit_xyz_fields_to_integer_words_candidate(s32 *out, u8 *src, s32 mode, u8 *flag);
+u8 *decode_int_xyz(s32 *out, u8 *src, s32 mode, u8 *flag);
 
-void func_006EC7E0(Thing *t, EnemySet *set);
-void func_006ECA70(Thing *t, EnemySet *set);
-void func_006ECD30(Thing *t, EnemySet *set);
-void func_006ED330(Thing *t, EnemySet *set);
-void func_006EF170(ActorF2 *a, EnemySet *set);
+void Enemy_WriteActionTargetMsg47();
+void Enemy_WriteDeadStartBytes(ActorF2 *a, EnemySet *set);
 
 /* The actor's rows of ten halfwords from 0xC00, one row per packed group. */
 typedef struct {
@@ -112,10 +114,10 @@ typedef struct {
 u8 *read_low_order_integer_bits(s32 *value, u8 *p, s8 bit, s32 width, s8 *outBit);
 extern void (*jtbl_0074E790[])(Thing *t);
 
-/* Once its set's flag 0x20 is raised, clears it and makes the player or NPC that number 0xC43 stands for the enemy's
-   target, for as long as D_00737A90 gives its type (none: 0). Returns whether it did. */
-s32 start_actor_follow(ActorD *a) {
-    u8 *flags = &D_0071A075[a->unkBB0 * 0x60];
+/* File 2's copy of Enemy_FollowPendingTarget.
+   File 2 only. */
+s32 Enemy_FollowPendingTargetF2(ActorD *a) {
+    u8 *flags = &gEnemySetsDead[a->unkBB0 * 0x60];
     s16 speed;
     ActorD *owner;
 
@@ -127,25 +129,25 @@ s32 start_actor_follow(ActorD *a) {
     if (speed == 0) {
         return 0;
     }
-    func_006050D0(a, flags);
-    a->unkC4E = speed * (s16)(0x3C / D_24B1D0);
-    a->unkC50 = 0x12C / D_24B1D0;
+    Enemy_ForgetTargets(a, flags);
+    a->unkC4E = speed * (s16)(60 / gFrameStep);
+    a->unkC50 = 300 / gFrameStep;
     a->unkCB0 |= 0x20;
-    owner = &D_00476DD0[a->unkC43];
+    owner = &gPlayers[a->unkC43];
     if (owner->type == 0) {
-        a->target = &D_00476DD0[owner->unk6];
+        a->target = &gPlayers[owner->index];
         a->unkC42 = 0;
     } else {
-        a->target = D_003E8230[owner->unk6];
+        a->target = gNpcPool[owner->index];
         a->unkC42 = 1;
     }
     a->unkC00[a->unkC42][a->unkC43] = 0x1FFF;
     return 1;
 }
 
-/* Tells whether the actor in action 2 has the flag its kind checks: byte 0xD00 for kind 0x1A, bit 0x2000 of 0xCB0
-   otherwise. */
-s32 func_00614DD0(ActorD *a) {
+/* Tells whether an enemy in action 2 has the flag its type tests. Nothing calls it, so the name is a guess.
+   File 2 only. */
+s32 Enemy_HasActionTwoFlag(ActorD *a) {
     if (a->act[0] != 2) {
         return 0;
     }
@@ -156,45 +158,49 @@ s32 func_00614DD0(ActorD *a) {
     return (a->unkCB0 & 0x2000) != 0;
 }
 
-/* Starts the next step of dst with the position and angles of src, and writes the position to its enemy set. */
-void copy_actor_pose_to_snapshot(ActorD *src, ActorD *dst) {
+/* Starts the next step of one enemy with the position and angles of another, and writes the position to its enemy set.
+   File 2 only. */
+void Enemy_CopyPoseAndAdvanceStep(ActorD *src, ActorD *dst) {
     EnemySet *set;
 
     dst->act[1]++;
     *(Vec3 *)dst->pos = *(Vec3 *)src->pos;
     *(Rot4 *)dst->rot = *(Rot4 *)src->rot;
-    set = &D_0071A030[dst->unkBB0];
+    set = &gEnemySets[dst->unkBB0];
     /* @bug: the x coordinate is stored three times; y and z never reach the set. */
     set->pos[0] = (s32)dst->pos[0];
     set->pos[1] = (s32)dst->pos[0];
     set->pos[2] = (s32)dst->pos[0];
 }
 
-/* The first of the four players listed at 0xBCE that is in play, without status 0x40 or 0x100, or 0. */
-u8 func_00615170(ActorD *a) {
+/* Returns the first of the four players listed for the enemy that is in play and neither dead nor fading out, or 0.
+   File 2 only. */
+u8 Enemy_PickListedPlayer(ActorD *a) {
     s16 i;
 
     for (i = 0; i < 4; i++) {
         u8 id = a->unkBCE[i];
 
-        if (D_00476DD0[id].active != 0 && !(D_00476DD0[id].unkBB8.word & 0x140)) {
+        if (gPlayers[id].active != 0 && !(gPlayers[id].unkBB8.word & 0x140)) {
             return id;
         }
     }
     return 0;
 }
 
-/* Sets the actor's four bytes at 0xCE4 to 0xFF. */
-void func_00615C90(ActorF2 *a) {
+/* Sets the enemy's colour to full white at full opacity.
+   File 2 only. */
+void Enemy_SetFullColour(ActorF2 *a) {
     a->unkCE6 = 0xFF;
     a->unkCE5 = 0xFF;
     a->unkCE4 = 0xFF;
     a->unkCE7 = 0xFF;
 }
 
-/* Adds one, up to 100, to the per-slot counter at D_49010C when `a` is set, the actor's byte at 0x2B is not 1 and the
-   attacker kind is 0 (the second pair of arguments when its kind is 0xFF). */
-void func_00615CB0(ActorD *rec, s32 a, s32 b, s32 c, s32 d, s32 e) {
+/* Counts a kill for a player when it is asked to and the enemy is not marked as exempt: adds one, up to 100, to the
+   player's count, taking the killer from the second pair of arguments when the first says none.
+   File 2 only. */
+void Enemy_CountKillForPlayer(ActorD *rec, s32 a, s32 b, s32 c, s32 d, s32 e) {
     s32 kind;
     s32 slot;
     u8 *count;
@@ -211,19 +217,20 @@ void func_00615CB0(ActorD *rec, s32 a, s32 b, s32 c, s32 d, s32 e) {
             }
             if (!(kind & 0xFF)) {
                 count = &D_49010C[slot & 0xFF];
-                if (++*count >= 0x64) {
-                    *count = 0x64;
+                if (++*count >= 100) {
+                    *count = 100;
                 }
             }
         }
     }
 }
 
-/* Clears the byte unkC2B the enemy and its set keep and tells the other players: event 0x32, or with flag its nearest
-   route point and event 0x1E. */
+/* Clears the enemy's hidden step and its set's, and tells the other players: event 0x32, or with the flag set the
+   nearest route point as its goal and event 0x1E.
+   File 2 only. */
 void func_00615D30(Thing *t, s32 flag) {
     t->unkC2B = 0;
-    D_0071A030[t->set].unk2A = 0;
+    gEnemySets[t->set].hiddenStep = 0;
     if (flag == 0) {
         conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
     } else {
@@ -232,13 +239,13 @@ void func_00615D30(Thing *t, s32 flag) {
     }
 }
 
-/* Unless the actor is within `range` of the target on the ground plane, moves it by the offset turned to face the
-   target. */
+/* Moves an actor by an offset turned to face a point, unless it is already within the given range of that point.
+   File 2 only. */
 void move_actor_by_rotated_offset(ActorD *a, f32 range, f32 *target, f32 *offset) {
     f32 v[3];
     u16 yaw;
 
-    if (func_00615C30(target, a->pos, range) == 0) {
+    if (Enemy_IsPointWithinRange(target, a->pos, range) == 0) {
         yaw = (s16)func_00346C50(a->pos, target);
         *(Vec3 *)v = *(Vec3 *)offset;
         flvecRotY(v, D_24928C * (s32)yaw / 65536.0f);
@@ -247,24 +254,26 @@ void move_actor_by_rotated_offset(ActorD *a, f32 range, f32 *target, f32 *offset
     }
 }
 
-/* Runs func_00595390 with 2 to the power `bit` once the actor's animation event crosses `frame`. */
-void func_00617370(s32 frame, ActorD *a, s32 bit, f32 speed) {
+/* Calls the function that takes a flag mask with 2 to the power of the given bit once the actor's motion has crossed
+   the given frame.
+   File 2 only. */
+void Actor_TriggerOnMotionFrame(s32 frame, ActorD *a, s32 bit, f32 speed) {
     if (animation_event_crosses_frame_candidate_00543460(a, 0, (f32)frame, speed)) {
         func_00595390(0, 0, 6, 0, (f32)(1 << bit));
     }
 }
 
-/* Action handler of a player or NPC: sets its status flags and runs the step (D_0071EA20). Its first frame also
-   clears the turn it was making and, when it is played here, the bytes at 0xFBA and 0xFB8. */
-void func_006173E0(ActorD *a) {
+/* File 2's copy of Actor_RunActionFive.
+   File 2 only. */
+void Actor_RunActionFiveF2(ActorD *a) {
     a->unkBB8.word |= 0x04000000;
     a->unkBE8 = 0;
     a->unkBB8.word |= 0x400;
     a->unkBB8.word |= 0x8000;
-    a->unk546 |= 0x4000;
+    a->moveFlags |= 0x4000;
     if (a->act[2] == 0) {
         a->unkBBC.word |= 0x400000;
-        a->unk115 |= 1;
+        a->contactFlags |= 1;
         a->unk544 &= ~1;
         a->unkBA8 = 0;
         if (is_locally_controlled_actor(a) == 1) {
@@ -275,9 +284,10 @@ void func_006173E0(ActorD *a) {
     D_0071EA20[a->act[1]](a);
 }
 
-/* Puts a character back to standing (action 1, substate 0, motion 0x2050) and tells the others. */
-void func_006174B0(DrawObjFull *t) {
-    t->unk54F = 0;
+/* Puts a character back to standing (action 1, motion 0x2050) and tells the other players.
+   File 2 only. */
+void Char_ReturnToStanding(DrawObjFull *t) {
+    t->motionKind = 0;
     t->unk548 &= ~1;
     t->act[0] = 1;
     t->act[1] = 0;
@@ -289,59 +299,65 @@ void func_006174B0(DrawObjFull *t) {
     serialize_actor_state_message_candidate(t, 1);
 }
 
-/* Writes byte 0x14B of the actor into its message when byte 0x14A is 0; with 0x14A unset (0xFF), 0x149 and 0x148. */
-void func_006E9A60(ActorF2 *a) {
+/* Message 4, write: puts the player who killed the enemy into the message, taken from the owner of the hit when there
+   is one, else from the hitter.
+   File 2 only. */
+void Enemy_WriteKillCreditMsg4(ActorF2 *a) {
     u8 value;
     u8 player;
 
-    player = a->unk14A;
+    player = a->hitterOwnerType;
     if (player != 0xFF) {
-        value = a->unk14B;
+        value = a->hitterOwnerIndex;
     } else {
-        player = a->unk148;
-        value = a->unk149;
+        player = a->hitterType;
+        value = a->hitterIndex;
     }
     if (player == 0) {
         D_0071A004[0] = value;
     }
 }
 
-/* Gives an enemy set the health of a message and, if its actor is here, the actor too; that resets the set's counter.
-   Returns the actor or NULL. */
-ActorF2 *func_006EA2E0(EnemySet *set, s16 *msg) {
+/* Message 8, apply: gives an enemy set the health the message carries and, if its enemy is here, the enemy too; that
+   also clears the set's timer.
+   File 2 only. */
+ActorF2 *Enemy_ApplyHealthMsg8(EnemySet *set, s16 *msg) {
     ActorF2 *a;
 
     set->hp = *msg;
-    a = func_006EFE00(set);
+    a = EnemySet_FindThing(set);
     if (a == NULL) {
         return NULL;
     }
-    D_00386310[a->unkBB0] = 0xFF;
-    a->unk540 = *msg;
+    gEnemySetTimer[a->unkBB0] = 0xFF;
+    a->hp = *msg;
     return a;
 }
 
-/* Writes the actor's set counter and its byte 0xBB6 into its message; the set keeps the byte as well. */
-void func_006EA340(ActorD *a, EnemySet *set) {
+/* Message 9, write: puts the set's timer and one set byte into the message.
+   File 2 only. */
+void Enemy_WriteSetTimerMsg9(ActorD *a, EnemySet *set) {
     set->unk21 = a->unkBB6;
-    D_0071A004[0] = D_00386310[a->unkBB0];
+    D_0071A004[0] = gEnemySetTimer[a->unkBB0];
     D_0071A005[0] = a->unkBB6;
 }
 
-/* Applies that message: the set's counter becomes one more than the sender's (at most 0xFE) and it takes the byte. */
-s32 func_006EA380(EnemySet *set, u8 *msg) {
-    D_00386310[set->index] = msg[0];
-    D_00386310[set->index]++;
-    if (D_00386310[set->index] == 0xFF) {
-        D_00386310[set->index] = 0xFE;
+/* Message 9, apply: sets the set's timer to the sender's plus one (at most 254) and takes the set byte.
+   File 2 only. */
+s32 Enemy_ApplySetTimerMsg9(EnemySet *set, u8 *msg) {
+    gEnemySetTimer[set->index] = msg[0];
+    gEnemySetTimer[set->index]++;
+    if (gEnemySetTimer[set->index] == 0xFF) {
+        gEnemySetTimer[set->index] = 0xFE;
     }
     set->unk21 = msg[1];
     return 0;
 }
 
-/* Writes the enemy's whole state: its position, heading, health and byte 0xBBB to its set, and those with its action
-   and timers to the message. The position goes into D_00760610 packed, with byte 0xBBB after it. */
-void func_006EA3E0(ActorF2 *a, EnemySet *set) {
+/* Writes the enemy's whole state: its position, heading and health go to its set, and with its action and timers to
+   the message.
+   File 2 only. */
+void Enemy_WriteAllFieldsMsg(ActorF2 *a, EnemySet *set) {
     u16 i;
     u16 j;
     s8 end;
@@ -355,25 +371,26 @@ void func_006EA3E0(ActorF2 *a, EnemySet *set) {
     set->pos[1] = (s32)a->pos[1];
     set->pos[2] = (s32)a->pos[2];
     set->rot[1] = a->rot[1];
-    set->unk20 = alt->unkBBB;
-    set->hp = a->unk540;
+    set->posture = alt->unkBBB;
+    set->hp = a->hp;
     for (i = 0; i < 4; i++) {
-        D_0071A000.act[i] = self->act[i];
+        gNetMsg.act[i] = self->act[i];
     }
     for (j = 0; j < 2; j++) {
-        D_0071A000.half[j] = ((ActorPairD *)self)->pair[j];
+        gNetMsg.half[j] = ((ActorPairD *)self)->pair[j];
     }
     *(s16 *)D_0071A00C = self->rot[1];
-    D_0071A00E[0] = self->unk540;
-    D_00760618[0] = set->unk45;
+    D_0071A00E[0] = self->hp;
+    D_00760618[0] = set->dead;
     end = 0;
     next = encode_float_xyz(self->pos, D_00760610, 0, &end);
     append_low_order_integer_bits(alt->unkBBB, next, end, 4, &end);
 }
 
-/* Moves a set's actor to the x position of a message, in action 2, step 3, with bit 0 of its byte 0x115 set. */
-void func_006EAFE0(EnemySet *set, s16 *msg) {
-    ActorF2 *a = func_006EFE00(set);
+/* Message 20, apply: moves a set's enemy to the x position in the message and puts it in action 2, step 3.
+   File 2 only. */
+void Enemy_ApplyPlaceXMsg20(EnemySet *set, s16 *msg) {
+    ActorF2 *a = EnemySet_FindThing(set);
 
     if (a != NULL) {
         a->pos[0] = *msg;
@@ -382,24 +399,28 @@ void func_006EAFE0(EnemySet *set, s16 *msg) {
         a->act[3] = 0;
         a->act[2] = 0;
         a->unkC55 = 1;
-        a->unk115 |= 1;
+        a->contactFlags |= 1;
     }
 }
 
-/* Writes the enemy's position and heading to its set, and its step, timer and byte 0xCFF to the message. */
-void func_006EB390(ActorF2 *a, EnemySet *set) {
+/* Message 28, write: puts the enemy's position and heading in its set, and its step, timer and one byte in the
+   message.
+   File 2 only. */
+void Enemy_WriteMoveStepMsg28(ActorF2 *a, EnemySet *set) {
     set->pos[0] = (s32)a->pos[0];
     set->pos[1] = (s32)a->pos[1];
     set->pos[2] = (s32)a->pos[2];
     set->rot[1] = a->rot[1];
     *(u8 *)D_0071A006 = a->act[1];
-    *(s16 *)D_0071A004 = a->unkE;
+    *(s16 *)D_0071A004 = a->timer1;
     D_00760607[0] = a->unkCFF;
 }
 
-/* Puts a set's actor in the step of action 1 a message names, with its timer and byte 0xCFF. Returns it or NULL. */
-ActorF2 *func_006EB400(EnemySet *set, StepMsg *msg) {
-    ActorF2 *a = func_006EFE00(set);
+/* Message 28, apply: puts a set's enemy in the step of action 1 that the message names, with its timer and byte.
+   Returns it or NULL.
+   File 2 only. */
+ActorF2 *Enemy_ApplyMoveStepMsg28(EnemySet *set, StepMsg *msg) {
+    ActorF2 *a = EnemySet_FindThing(set);
 
     if (a == NULL) {
         return NULL;
@@ -408,30 +429,32 @@ ActorF2 *func_006EB400(EnemySet *set, StepMsg *msg) {
     a->act[1] = msg->step;
     a->act[2] = 0;
     a->act[3] = 0;
-    a->unkE = msg->unk0;
+    a->timer1 = msg->unk0;
     a->unkCFF = msg->unk3;
     return a;
 }
 
-/* Puts a set's actor in action 3 with the position, heading, health and bytes of a message. Returns it or NULL. */
-ActorF2 *func_006EB560(EnemySet *set, PlaceMsg *msg) {
-    ActorF2 *a = func_006EFE00(set);
+/* Message 29, apply: puts a set's enemy in action 3 with the position, heading, health and hit bytes of the message.
+   Returns it or NULL.
+   File 2 only. */
+ActorF2 *Enemy_ApplyHurtStartMsg29(EnemySet *set, PlaceMsg *msg) {
+    ActorF2 *a = EnemySet_FindThing(set);
 
     if (a == NULL) {
         return NULL;
     }
-    a->unk115 |= 1;
+    a->contactFlags |= 1;
     a->pos[0] = msg->pos[0];
     a->pos[1] = msg->pos[1];
     a->pos[2] = msg->pos[2];
     a->rot[1] = msg->yaw;
     a->unkCFC = msg->unkC;
-    a->unk540 = msg->hp;
-    a->unk148 = msg->unkE[0];
-    a->unk149 = msg->unkE[1];
-    a->unk14A = msg->unkE[2];
-    a->unk14B = msg->unkE[3];
-    a->unk141 = msg->unkE[4];
+    a->hp = msg->hp;
+    a->hitterType = msg->unkE[0];
+    a->hitterIndex = msg->unkE[1];
+    a->hitterOwnerType = msg->unkE[2];
+    a->hitterOwnerIndex = msg->unkE[3];
+    a->hitKind = msg->unkE[4];
     a->act[0] = 3;
     a->act[1] = 0;
     a->act[2] = 0;
@@ -439,41 +462,45 @@ ActorF2 *func_006EB560(EnemySet *set, PlaceMsg *msg) {
     return a;
 }
 
-/* Gives a set the packed position of a message and its byte unk2A. */
-s32 func_006EB6B0(EnemySet *set, u8 *src) {
+/* Message 30, apply: gives a set the packed position of the message and its hidden step.
+   File 2 only. */
+s32 Enemy_ApplyGoalMsg30(EnemySet *set, u8 *src) {
     s32 v[3];
     u8 flag = 0;
 
-    decode_three_signed18bit_xyz_fields_to_integer_words_candidate(v, src, 0, &flag);
+    decode_int_xyz(v, src, 0, &flag);
     set->pos[0] = v[0];
     set->pos[1] = v[1];
     set->pos[2] = v[2];
-    set->unk2A = src[7];
+    set->hiddenStep = src[7];
     return 0;
 }
 
-/* Writes the enemy's position, heading and byte unkBA3 to its set, then the message. */
-void func_006EC020(Thing *t, EnemySet *set) {
+/* Message 40, write: puts the enemy's position, heading and posture in its set, then writes the message.
+   File 2 only. */
+void Enemy_WritePlaceByteFullMsg40(Thing *t, EnemySet *set) {
     set->pos[0] = (s32)t->pos[0];
     set->pos[1] = (s32)t->pos[1];
     set->pos[2] = (s32)t->pos[2];
     set->rot[1] = t->rot[1];
-    set->unk20 = t->unkBA3;
+    set->posture = t->posture;
     func_006EC7E0(t, set);
 }
 
-/* Writes the enemy's position, heading and byte unkBA3 to its set, then the message. */
-void func_006EC250(Thing *t, EnemySet *set) {
+/* Message 41, write: puts the enemy's position, heading and posture in its set, then writes the message.
+   File 2 only. */
+void Enemy_WritePlaceByteFullMsg41(Thing *t, EnemySet *set) {
     set->pos[0] = (s32)t->pos[0];
     set->pos[1] = (s32)t->pos[1];
     set->pos[2] = (s32)t->pos[2];
     set->rot[1] = t->rot[1];
-    set->unk20 = t->unkBA3;
+    set->posture = t->posture;
     func_006ECA70(t, set);
 }
 
-/* Writes the enemy's position and heading to its set, then the message. */
-void func_006EC4A0(Thing *t, EnemySet *set) {
+/* Message 42, write: puts the enemy's position and heading in its set, then writes the message.
+   File 2 only. */
+void Enemy_WritePlaceFullMsg42(Thing *t, EnemySet *set) {
     set->pos[0] = (s32)t->pos[0];
     set->pos[1] = (s32)t->pos[1];
     set->pos[2] = (s32)t->pos[2];
@@ -481,41 +508,46 @@ void func_006EC4A0(Thing *t, EnemySet *set) {
     func_006ECD30(t, set);
 }
 
-/* Writes the enemy's position and heading to its set, then the message. */
-void func_006ED170(Thing *t, EnemySet *set) {
+/* Message 46, write: puts the enemy's position and heading in its set, then writes message 47.
+   File 2 only. */
+void Enemy_WritePlaceFullMsg46(Thing *t, EnemySet *set) {
     set->pos[0] = (s32)t->pos[0];
     set->pos[1] = (s32)t->pos[1];
     set->pos[2] = (s32)t->pos[2];
     set->rot[1] = t->rot[1];
-    func_006ED330(t, set);
+    Enemy_WriteActionTargetMsg47(t, set);
 }
 
-/* Writes the actor's number and its byte 0xC48 into its message; the set keeps the byte at 0x2A. */
-void func_006ED570(ActorD *a, EnemySet *set) {
-    D_0071A004[0] = a->unk6;
+/* Message 50, write: puts the enemy's number and one byte in the message; the set keeps the byte as its hidden step.
+   File 2 only. */
+void Enemy_WriteNumberByteMsg50(ActorD *a, EnemySet *set) {
+    D_0071A004[0] = a->index;
     D_0071A005[0] = a->unkC48;
-    set->unk2A = D_0071A005[0];
+    set->hiddenStep = D_0071A005[0];
 }
 
-/* Writes the actor's number and byte 0x39 of its own set into its message; the given set keeps the byte. */
-void func_006ED6E0(ActorD *a, EnemySet *set) {
-    D_0071A004[0] = a->unk6;
-    D_0071A005[0] = D_0071A030[a->unkBB0].unk39;
+/* Message 52, write: puts the enemy's number and one byte of its set in the message; the given set keeps the byte.
+   File 2 only. */
+void Enemy_WriteSetByteMsg52(ActorD *a, EnemySet *set) {
+    D_0071A004[0] = a->index;
+    D_0071A005[0] = gEnemySets[a->unkBB0].unk39;
     set->unk39 = D_0071A005[0];
 }
 
-/* Applies that message: the set takes its byte unk39. */
-s32 func_006ED730(EnemySet *set, u8 *msg) {
+/* Message 52, apply: gives the set the byte of the message.
+   File 2 only. */
+s32 Enemy_ApplySetByteMsg52(EnemySet *set, u8 *msg) {
     set->unk39 = msg[1];
     return 0;
 }
 
-/* Gives a set the packed position of a message and clears its byte unk39. */
-s32 func_006ED7B0(EnemySet *set, u8 *src) {
+/* Message 53, apply: gives a set the packed position of the message and clears its byte.
+   File 2 only. */
+s32 Enemy_ApplyPlaceMsg53(EnemySet *set, u8 *src) {
     s32 pos[3];
     u8 flag = 0;
 
-    decode_three_signed18bit_xyz_fields_to_integer_words_candidate(pos, src, 0, &flag);
+    decode_int_xyz(pos, src, 0, &flag);
     set->pos[0] = pos[0];
     set->pos[1] = pos[1];
     set->pos[2] = pos[2];
@@ -523,12 +555,14 @@ s32 func_006ED7B0(EnemySet *set, u8 *src) {
     return 0;
 }
 
-/* Puts a set's actor in action 2 as dead (health -1, for the set too). Returns it or NULL. */
-ActorF2 *func_006ED810(EnemySet *set) {
+/* Message 54, apply: puts a set's enemy in action 2 with no health left (health -1, the set's too). Other death
+   messages use action 4. Returns it or NULL.
+   File 2 only. */
+ActorF2 *Enemy_ApplyDeathMsg54(EnemySet *set) {
     ActorF2 *a;
 
     set->hp = -1;
-    a = func_006EFE00(set);
+    a = EnemySet_FindThing(set);
     if (a == NULL) {
         return NULL;
     }
@@ -536,20 +570,22 @@ ActorF2 *func_006ED810(EnemySet *set) {
     a->act[1] = 0;
     a->act[2] = 0;
     a->act[3] = 0;
-    a->unk1D8 = D_0023A7F4[0];
-    a->unk540 = -1;
+    a->hitShape = D_0023A7F4[0];
+    a->hp = -1;
     return a;
 }
 
-/* Writes the actor's bytes 0xCB7 and 0xCB6 into its message. */
-void func_006ED940(ActorF2 *a) {
+/* Message 56, write: puts the enemy's route node and one more route byte in the message.
+   File 2 only. */
+void Enemy_WriteRouteBytesMsg56(ActorF2 *a) {
     D_0071A004[0] = a->unkCB7;
     D_0071A005[0] = a->unkCB6;
 }
 
-/* Applies that message to a set's actor. Returns it or NULL. */
-ActorF2 *func_006ED960(EnemySet *set, u8 *msg) {
-    ActorF2 *a = func_006EFE00(set);
+/* Message 56, apply: gives a set's enemy the two route bytes of the message. Returns it or NULL.
+   File 2 only. */
+ActorF2 *Enemy_ApplyRouteBytesMsg56(EnemySet *set, u8 *msg) {
+    ActorF2 *a = EnemySet_FindThing(set);
 
     if (a == NULL) {
         return NULL;
@@ -559,108 +595,114 @@ ActorF2 *func_006ED960(EnemySet *set, u8 *msg) {
     return a;
 }
 
-/* Writes byte 0x40 of the actor's set into its message. */
-void func_006ED9B0(ActorF2 *a) {
-    D_0071A004[0] = D_0071A030[a->unkBB0].unk3B[5];
+/* Message 57, write: puts one byte of the enemy's set in the message.
+   File 2 only. */
+void Enemy_WriteSetFlagsMsg57(ActorF2 *a) {
+    D_0071A004[0] = gEnemySets[a->unkBB0].unk3B[5];
 }
 
-/* Applies that message to a set. */
-s32 func_006ED9E0(EnemySet *set, u8 *msg) {
+/* Message 57, apply: gives the set the byte of the message.
+   File 2 only. */
+s32 Enemy_ApplySetFlagsMsg57(EnemySet *set, u8 *msg) {
     set->unk3B[5] = *msg;
     return 0;
 }
 
-/* Gives a set and its actor the health of a message, and the actor its bytes and byte 0xD6D. Returns the actor or
-   NULL. */
-ActorF2 *func_006EE520(EnemySet *set, StateMsg *msg) {
+/* Message 63, apply: gives a set and its enemy the health of the message, and the enemy the bytes of the hit. Returns
+   the enemy or NULL.
+   File 2 only. */
+ActorF2 *Enemy_ApplyHitBytesMsg63(EnemySet *set, StateMsg *msg) {
     ActorF2 *a;
 
     set->hp = msg->setHp;
-    a = func_006EFE00(set);
+    a = EnemySet_FindThing(set);
     if (a == NULL) {
         return NULL;
     }
     a->unkD6D = 1;
-    a->unk540 = msg->hp;
-    a->unk148 = msg->unk2[0];
-    a->unk149 = msg->unk2[1];
-    a->unk14A = msg->unk2[2];
-    a->unk14B = msg->unk2[3];
-    a->unk141 = msg->unk2[4];
-    a->unk13E = msg->unk2[6];
+    a->hp = msg->hp;
+    a->hitterType = msg->unk2[0];
+    a->hitterIndex = msg->unk2[1];
+    a->hitterOwnerType = msg->unk2[2];
+    a->hitterOwnerIndex = msg->unk2[3];
+    a->hitKind = msg->unk2[4];
+    a->hitMotion = msg->unk2[6];
     a->unkB37 = msg->unk2[5];
     return a;
 }
 
-/* Writes the enemy's position, heading and health to its set, which is marked dead (bit 0 of unk45), and its byte
-   0xD00 to the message. */
-void func_006EEA70(ActorF2 *a, EnemySet *set) {
+/* Message 66, write: puts the enemy's position, heading and health in its set, which is marked dead, and one byte in
+   the message.
+   File 2 only. */
+void Enemy_WriteDeadMsg66(ActorF2 *a, EnemySet *set) {
     set->pos[0] = (s32)a->pos[0];
     set->pos[1] = (s32)a->pos[1];
     set->pos[2] = (s32)a->pos[2];
     set->rot[1] = a->rot[1];
-    set->hp = a->unk540;
-    set->unk45 |= 1;
+    set->hp = a->hp;
+    set->dead |= 1;
     D_0071A004[0] = a->unkD00;
 }
 
-/* Puts a set's actor in action 4 as dead (health -1, for the set too), with byte 0xD00 from the message, and sets the
-   set's byte 0x45. Returns it or NULL. */
-ActorF2 *func_006EEAE0(EnemySet *set, u8 *msg) {
+/* Message 66, apply: puts a set's enemy in action 4 with no health left, with the byte of the message, and marks the
+   set dead. Returns it or NULL.
+   File 2 only. */
+ActorF2 *Enemy_ApplyDeadMsg66(EnemySet *set, u8 *msg) {
     ActorF2 *a;
 
     set->hp = -1;
-    set->unk45 = 1;
-    a = func_006EFE00(set);
+    set->dead = 1;
+    a = EnemySet_FindThing(set);
     if (a == NULL) {
         return NULL;
     }
-    a->unk32 = 0xFF;
-    a->unk115 |= 1;
+    a->noHitTimer = 0xFF;
+    a->contactFlags |= 1;
     a->unkD00 = *msg;
     a->act[0] = 4;
     a->act[1] = 0;
     a->act[2] = 0;
     a->act[3] = 0;
-    a->unk540 = -1;
+    a->hp = -1;
     return a;
 }
 
-/* Gives a set and its actor the health of a message, and the actor its bytes and byte 0xD44. Returns the actor or
-   NULL. */
-ActorF2 *func_006EF0F0(EnemySet *set, StateMsg *msg) {
+/* Does what Enemy_ApplyHitBytesMsg63 does, for another enemy type, with one member different.
+   File 2 only. */
+ActorF2 *Enemy_ApplyHitBytesSameAsMsg63(EnemySet *set, StateMsg *msg) {
     ActorF2 *a;
 
     set->hp = msg->hp;
-    a = func_006EFE00(set);
+    a = EnemySet_FindThing(set);
     if (a == NULL) {
         return NULL;
     }
     a->padD44[0] = 1;
-    a->unk540 = msg->hp;
-    a->unk148 = msg->unk2[0];
-    a->unk149 = msg->unk2[1];
-    a->unk14A = msg->unk2[2];
-    a->unk14B = msg->unk2[3];
-    a->unk141 = msg->unk2[4];
-    a->unk13E = msg->unk2[6];
+    a->hp = msg->hp;
+    a->hitterType = msg->unk2[0];
+    a->hitterIndex = msg->unk2[1];
+    a->hitterOwnerType = msg->unk2[2];
+    a->hitterOwnerIndex = msg->unk2[3];
+    a->hitKind = msg->unk2[4];
+    a->hitMotion = msg->unk2[6];
     a->unkB37 = msg->unk2[5];
     return a;
 }
 
-/* Puts a set's actor in action 4 as dead (health -1, for the set too) at the set's position, with its step and bytes
-   from the message, and sets the set's byte 0x45. Returns it or NULL. */
-ActorF2 *func_006EF240(EnemySet *set, u8 *msg) {
+/* Puts a set's enemy in action 4 with no health left, at the set's position, with the step and hit bytes from the
+   message, and marks the set dead. Returns it or NULL.
+   File 2 only. */
+ActorF2 *Enemy_ApplyDeadStartToSet(EnemySet *set, u8 *msg) {
     ActorF2 *a;
 
     set->hp = -1;
-    set->unk45 = 1;
-    a = func_006EFE00(set);
+    set->dead = 1;
+    a = EnemySet_FindThing(set);
     if (a == NULL) {
         return NULL;
     }
-    a->unk32 = 0xFF;
-    a->unk115 |= 1;
+    a->noHitTimer = 0xFF;
+    a->contactFlags |= 1;
     a->act[0] = 4;
     a->act[1] = msg[0];
     a->act[2] = 0;
@@ -669,51 +711,57 @@ ActorF2 *func_006EF240(EnemySet *set, u8 *msg) {
     a->pos[1] = set->pos[1];
     a->pos[2] = set->pos[2];
     a->unkB37 = msg[7];
-    a->unk140 = msg[1];
-    a->unk148 = msg[2];
-    a->unk149 = msg[3];
-    a->unk14A = msg[4];
-    a->unk14B = msg[5];
-    a->unk141 = msg[6];
-    a->unk13E = msg[8];
-    a->unk540 = -1;
+    a->hitStrength = msg[1];
+    a->hitterType = msg[2];
+    a->hitterIndex = msg[3];
+    a->hitterOwnerType = msg[4];
+    a->hitterOwnerIndex = msg[5];
+    a->hitKind = msg[6];
+    a->hitMotion = msg[8];
+    a->hp = -1;
     return a;
 }
 
-/* Gives a set the packed position of a message and its byte unk2A. */
-s32 func_006EF770(EnemySet *set, u8 *src) {
+/* Message 76, apply: gives a set the packed position of the message and its hidden step; byte for byte the same as
+   Enemy_ApplyGoalMsg30.
+   File 2 only. */
+s32 Enemy_ApplyGoalMsg76(EnemySet *set, u8 *src) {
     s32 v[3];
     u8 flag = 0;
 
-    decode_three_signed18bit_xyz_fields_to_integer_words_candidate(v, src, 0, &flag);
+    decode_int_xyz(v, src, 0, &flag);
     set->pos[0] = v[0];
     set->pos[1] = v[1];
     set->pos[2] = v[2];
-    set->unk2A = src[7];
+    set->hiddenStep = src[7];
     return 0;
 }
 
-/* Writes the message func_006EF170 writes: a dead actor's place, step and bytes. */
-void func_006EFC10(ActorF2 *a, EnemySet *set) {
-    func_006EF170(a, set);
+/* Message 89, write: writes what Enemy_WriteDeadStartBytes writes, the place, step and hit bytes of a dead enemy.
+   File 2 only. */
+void Enemy_WriteDeadStartMsg89(ActorF2 *a, EnemySet *set) {
+    Enemy_WriteDeadStartBytes(a, set);
 }
 
-/* Gives a set the packed position of a message and its byte unk2A. */
-s32 func_006EFD90(EnemySet *set, u8 *src) {
+/* Message 90, apply: gives a set the packed position of the message and its hidden step; byte for byte the same as
+   Enemy_ApplyGoalMsg30.
+   File 2 only. */
+s32 Enemy_ApplyGoalStepMsg90(EnemySet *set, u8 *src) {
     s32 v[3];
     u8 flag = 0;
 
-    decode_three_signed18bit_xyz_fields_to_integer_words_candidate(v, src, 0, &flag);
+    decode_int_xyz(v, src, 0, &flag);
     set->pos[0] = v[0];
     set->pos[1] = v[1];
     set->pos[2] = v[2];
-    set->unk2A = src[7];
+    set->hiddenStep = src[7];
     return 0;
 }
 
-/* Packs count 13-bit values of one of the actor's rows into the byte stream from the given bit and returns the end of
-   the stream. */
-u8 *func_006F0310(ActorF2 *a, u8 *p, s8 bit, s8 *end, u16 group, u16 count) {
+/* Packs rows of the enemy's interest table, a given number of 13-bit values, into the bit stream and returns where the
+   stream ends.
+   File 2 only. */
+u8 *Enemy_PackInterest(ActorF2 *a, u8 *p, s8 bit, s8 *end, u16 group, u16 count) {
     ActorRows *rows = (ActorRows *)a;
     s8 cur = bit;
     u16 i;
@@ -725,8 +773,10 @@ u8 *func_006F0310(ActorF2 *a, u8 *p, s8 bit, s8 *end, u16 group, u16 count) {
     return p;
 }
 
-/* Reads count 13-bit values from the byte stream into one of the actor's rows and returns the end of the stream. */
-u8 *func_006F03B0(ActorF2 *a, u8 *p, s8 bit, s8 *end, u16 group, u16 count) {
+/* Reads a given number of 13-bit values from the bit stream into one row of the enemy's interest table and returns
+   where the stream ends.
+   File 2 only. */
+u8 *Enemy_UnpackInterest(ActorF2 *a, u8 *p, s8 bit, s8 *end, u16 group, u16 count) {
     ActorRows *rows = (ActorRows *)a;
     s8 cur = bit;
     s32 value;
@@ -740,16 +790,20 @@ u8 *func_006F03B0(ActorF2 *a, u8 *p, s8 bit, s8 *end, u16 group, u16 count) {
     return p;
 }
 
-/* Returns 0. */
-s32 func_006F0460(void) {
+/* Does nothing and returns 0; probably an entry of a per-type handler table.
+   File 2 only. */
+s32 Enemy_ZeroHandlerC(void) {
     return 0;
 }
 
-/* Empty function. */
-void func_006F0470(void) {
+/* Does nothing; probably an entry of a per-type handler table.
+   File 2 only. */
+void Enemy_EmptyHandlerD(void) {
 }
 
-/* Runs the handler jtbl_0074E790 holds for t's type. */
-void dispatch_actor_snapshot_pose_policy(Thing *t) {
+/* Runs the handler that a per-type table holds for the enemy's type (File 2 has a table of its own). Which phase of
+   the enemy's update it is is not known.
+   File 2 only. */
+void Enemy_RunKindHandler0(Thing *t) {
     jtbl_0074E790[t->kind](t);
 }

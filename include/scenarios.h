@@ -1,7 +1,7 @@
 #ifndef SCENARIOS_H
 #define SCENARIOS_H
 
-/* The scenarios, by the number the game loads them by: Options' unk1A (D_00306590), the number in the scenario's
+/* The scenarios, by the number the game loads them by: Options' unk1A (gOptions), the number in the scenario's
    file names (r%03d.bin, r%03d.evb, and r%03d%02d%02d.rdt with the room and its variant after it).
 
    Proven from the game's own tables. D_00358EE8 (SUBMAIN.BIN) pairs each scenario's place in the scenario lists

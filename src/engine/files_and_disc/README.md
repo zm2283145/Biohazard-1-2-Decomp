@@ -17,7 +17,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `read_whole_file` | Read a whole file into buf; returns its size (sectors \* 2048), 0 if it isn't there |
 | `read_partition_file` | Reads file fid of the partition into buf |
 | `select_room_archive` | Make `room`'s archive the room partition (0xFFFF: the common room) |
-| `empty_room_archive_hook` | Does nothing in the release; enter_light_render_mode calls it |
+| `empty_room_archive_hook` | Does nothing in the release; return_to_front_end calls it |
 | `read_room_file_by_number` | Reads file number n of the current room's archive into buf and returns its length |
 | `read_room_file` | Reads the named file of the room's archive into buf and returns its length |
 | `read_default_archive_member` | Reads the named file of ROMDATA.AFS (the default archive) into buf and returns its length |

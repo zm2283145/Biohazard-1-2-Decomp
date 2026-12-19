@@ -32,7 +32,7 @@ extern u32 D_006DC710[];
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void bind_model_slot_to_external_pose_and_copy_current_pose(u8 k, Mat44 *m);
 void unbind_model_slot_and_clear_external_pose_pointer(u8 k);
-Zone *allocate_type86_quad_record(void *src, s32 b, s32 c);
+Zone *Zone_CreateKind86(void *src, s32 b, s32 c);
 
 void animate_z_rotation_child_using_split_curve_and_time_tables_candidate(TurnTask *t);
 void StaticProp_InitZoneAndQueue(Thing *t);

@@ -17,10 +17,10 @@
 #include "zone.h"
 #include "item.h"
 #include "gamedecl.h"
-#include "actor_motion_step.h"
+u32 Item_AppendOwnedToBank(s8 who, u8 *items, s32 n);
 void *memset(void *p, s32 c, u32 n);
 s32 Player_UpdateVirus(DrawObjFull *o);
-void func_006AE930(void);
+void close_status_menu(void);
 s32 apply_owned_resource_quantity_pair_operation_candidate(u8 item, u8 other, u8 holder);
 s32 remove_actor_inventory_reference_and_detach_selected_instances_candidate(DrawObjFull *o, u8 slot);
 void Char_TidyItems(DrawObjFull *p);
@@ -43,7 +43,8 @@ typedef struct {
 #endif
 /* Drops what character o holds (a: 0 our own player only, 1 the others only, else any): puts
    away the item in hand, then once (0x2000000) drops the extra items (unkC84, and unkC88 for
-   character 6). Returns how many dropped, -1 when nothing. */
+   character 6). Returns how many dropped, -1 when nothing.
+   Both games. */
 s32 Char_DropHeldItems(DrawObjFull *o, s32 a) {
 #ifdef VERSION_F2
     HeldView *view = (HeldView *)o;
@@ -57,7 +58,7 @@ s32 Char_DropHeldItems(DrawObjFull *o, s32 a) {
     m = (u8)a;
     switch (m) {
     case 0:
-        if (o->kind != D_0048BF60.unk1D) {
+        if (o->kind != gGame.playerNo) {
             return -1;
         }
 #ifdef VERSION_F2
@@ -65,26 +66,27 @@ s32 Char_DropHeldItems(DrawObjFull *o, s32 a) {
 #endif
         break;
     case 1:
-        if (o->kind == D_0048BF60.unk1D) {
+        if (o->kind == gGame.playerNo) {
             return -1;
         }
         break;
     }
-    if (o->unkC7C != 0) {
-        ItemSlot_PutAway(o->unkC7C);
-        o->unkC7C = 0;
-        o->unkCA8 = 0;
+    if (o->handItem != 0) {
+        ItemSlot_PutAway(o->handItem);
+        o->handItem = 0;
+        o->weaponKind = 0;
     }
-    if (o->unkBA4 & 0x2000000) {
+    if (o->flags & 0x2000000) {
         return -1;
     }
-    o->unkBA4 |= 0x2000000;
-    if (o->unkC84[0] == 0 && o->unkC88[0] == 0) {
+    o->flags |= 0x2000000;
+    if (o->items[0] == 0 && o->extraItems[0] == 0) {
         return -1;
     }
-    n = (s8)Item_AppendOwnedToBank(o->kind, o->unkC84, 4);
-    if (o->unkB98 == 6) {
-        n = (s8)(n + Item_AppendOwnedToBank(o->kind, o->unkC88, 0x20));
+    n = (s8)Item_AppendOwnedToBank(o->kind, o->items, 4);
+    if (o->character == 6) {
+        n = (s8)(n + Item_AppendOwnedToBank(o->kind, o->extraItems,
+                0x20));
     }
 #ifdef VERSION_F2
     if (o->isNpc != 0) {
@@ -98,25 +100,27 @@ s32 Char_DropHeldItems(DrawObjFull *o, s32 a) {
         view->extra = 0;
     }
 #endif
-    memset(o->unkC84, 0, 4);
-    memset(o->unkC88, 0, 0x20);
+    memset(o->items, 0, 4);
+    memset(o->extraItems, 0, 0x20);
     if (m == 1) {
         return n;
     }
-    o->unkD92 |= 0x2000;
+    o->itemEvents |= 0x2000;
     return n;
 }
 
-/* Clears D_0048BF60.unk1E[0] and runs func_006AE930. */
+/* Clears gGame.unk1E[0] and runs close_status_menu.
+   Both games. */
 void clear_gameplay_ui_owner_gate_and_close_candidate(void) {
-    D_0048BF60.unk1E[0] = 0;
-    func_006AE930();
+    gGame.unk1E[0] = 0;
+    close_status_menu();
 }
 
 /* o uses item (with other, from holder): mode 0 only for our own player, mode 1 only for the
    others (an NPC, type 1, always). Returns apply_owned_resource_quantity_pair_operation_candidate's result (0 nothing, 1 done, 2/3 item or
    other used up: removed and the inventory redrawn), or -1 when it isn't o's turn. Outside mode 1
-   the use is recorded in unkD92 (0x1000) and unkDA2-4 for the network. */
+   the use is recorded in unkD92 (0x1000) and unkDA2-4 for the network.
+   Both games. */
 s8 Char_UseItem(DrawObjFull *o, u8 mode, u8 item, u8 other, u8 holder) {
     s8 r = 0;
     s8 k;
@@ -124,12 +128,12 @@ s8 Char_UseItem(DrawObjFull *o, u8 mode, u8 item, u8 other, u8 holder) {
     if (o->type != 1) {
         switch (mode) {
         case 0:
-            if (o->kind != D_0048BF7D[0]) {
+            if (o->kind != gGamePlayerNo[0]) {
                 return -1;
             }
             break;
         case 1:
-            if (o->kind == D_0048BF7D[0]) {
+            if (o->kind == gGamePlayerNo[0]) {
                 return -1;
             }
             break;
@@ -156,15 +160,16 @@ s8 Char_UseItem(DrawObjFull *o, u8 mode, u8 item, u8 other, u8 holder) {
     if (mode == 1) {
         return r;
     }
-    o->unkD92 |= 0x1000;
-    o->unkDA2 = item;
-    o->unkDA3 = other;
-    o->unkDA4 = holder;
+    o->itemEvents |= 0x1000;
+    o->itemA = item;
+    o->itemB = other;
+    o->itemHolder = holder;
     return r;
 }
 
 /* (Ours, when 0x48BF7E holds our player number + 1, 1-4) the map's request: done once
-   func_006AC490 says so. */
+   func_006AC490 says so.
+   File 1 only. */
 void func_005C41A0(DrawObjFull *o) {
     s32 w;
     s32 k;
@@ -198,6 +203,6 @@ void func_005C41A0(DrawObjFull *o) {
     return;
 one:
     if (w == 0) {
-        func_006AE930();
+        close_status_menu();
     }
 }

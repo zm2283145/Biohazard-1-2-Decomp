@@ -12,10 +12,11 @@
 
 /* SUBMAIN.BIN: setting up the in-game screen. */
 
-extern u32 D_0023BCD4;           /* effects queued this frame (D_0035C8D0) */
+extern u32 D_0023BCD4;           /* drop shadows queued this frame (D_0035C8D0) */
 
-/* Clears the count of effects queued this frame. */
-void clear_queued_effects(void) {
+/* Clears the count of drop shadows queued this frame.
+   Both games. */
+void clear_shadow_queue(void) {
     D_0023BCD4 = 0;
 }
 
@@ -26,14 +27,15 @@ extern f32 D_00239DA0;          /* 4 / 3 */
 extern f32 D_00239D48;          /* 4 / 3 */
 
 void flSetRenderState(s32 cmd, u32 arg);
-void func_00345740(void);
-void invert_rigid_transform(Mat44 *m);
+void Camera_SendToRenderer(void);
+void Mat_InvertRigid(Mat44 *m);
 
 f32 flConvertStoR(u32 a);
 
-void func_00340210(s32 rx, s32 ry, s32 rz, Mat44 *m);
-/* Rotates m by three 16-bit angles (x, then y, then z). */
-void func_00340210(s32 rx, s32 ry, s32 rz, Mat44 *m) {
+void Mtx_RotAngles(s32 rx, s32 ry, s32 rz, Mat44 *m);
+/* Rotates m by three 16-bit angles (x, then y, then z).
+   Both games. */
+void Mtx_RotAngles(s32 rx, s32 ry, s32 rz, Mat44 *m) {
     f32 x = flConvertStoR((u16)rx);
     f32 y = flConvertStoR((u16)ry);
 
@@ -42,7 +44,8 @@ void func_00340210(s32 rx, s32 ry, s32 rz, Mat44 *m) {
 
 
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
-/* A rotation matrix from three 16-bit angles. */
+/* A rotation matrix from three 16-bit angles.
+   File 1 only. */
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m) {
     f32 x = flConvertStoR((u16)rx);
     f32 y = flConvertStoR((u16)ry);
@@ -51,19 +54,23 @@ void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m) {
 }
 
 
-/* Rotates m by three 16-bit angles (flmatRotZYX33's order). */
-void func_00340290(s32 rx, s32 ry, s32 rz, Mat44 *m) {
+#ifndef VERSION_F2
+/* Rotates m by three 16-bit angles (flmatRotZYX33's order).
+   File 1 only. */
+void Mtx_RotAnglesZYX(s32 rx, s32 ry, s32 rz, Mat44 *m) {
     f32 x = flConvertStoR((u16)rx);
     f32 y = flConvertStoR((u16)ry);
 
     flmatRotZYX33(m, x, y, flConvertStoR((u16)rz));
 }
+#endif
 
 
 extern f32 D_00239E88;          /* (the least that counts) */
 
-/* out = v with its tiny components set to 0. */
-void func_003408A0(Vec3 *out, Vec3 *v) {
+/* out = v with its tiny components set to 0.
+   Both games. */
+void Vec3_ZeroTinyParts(Vec3 *out, Vec3 *v) {
     out->x = v->x;
     out->y = v->y;
     out->z = v->z;
@@ -79,119 +86,124 @@ void func_003408A0(Vec3 *out, Vec3 *v) {
 }
 
 /* Moves the camera by unk30 turned by its angles (unk64, unk68), and puts what it looks at unk54
-   ahead of it. */
-void func_00345620(void) {
+   ahead of it.
+   File 1 only. */
+void Camera_MoveAndAim(void) {
     Vec3 v;
     Mat44 m;
 
     flmatInit(&m);
-    func_00340210(D_00306320.unk64, D_00306320.unk68, 0, &m);
-    flvecApplyMat33(&v.x, &D_00306320.unk30.x, m.m[0]);
-    D_00306320.pos.x += v.x;
-    D_00306320.pos.y += v.y;
-    D_00306320.pos.z += v.z;
+    Mtx_RotAngles(gCamera.unk64, gCamera.unk68, 0, &m);
+    flvecApplyMat33(&v.x, &gCamera.unk30.x, m.m[0]);
+    gCamera.pos.x += v.x;
+    gCamera.pos.y += v.y;
+    gCamera.pos.z += v.z;
     v.x = v.y = 0.0f;
-    v.z = -D_00306320.unk54;
-    flvecApplyMat33(&D_00306320.target.x, &v.x, m.m[0]);
-    D_00306320.target.x += D_00306320.pos.x;
-    D_00306320.target.y += D_00306320.pos.y;
-    D_00306320.target.z += D_00306320.pos.z;
-    func_00345740();
+    v.z = -gCamera.unk54;
+    flvecApplyMat33(&gCamera.target.x, &v.x, m.m[0]);
+    gCamera.target.x += gCamera.pos.x;
+    gCamera.target.y += gCamera.pos.y;
+    gCamera.target.z += gCamera.pos.z;
+    Camera_SendToRenderer();
 }
 
-/* The view matrix from the camera. */
+/* The view matrix from the camera.
+   Both games. */
 void build_view_matrix(void) {
     Vec3 dir;
     Mat44 look;
     Mat44 rot;
 
     flmatInit(&rot);
-    func_00340210(0, 0, D_00306320.roll, &rot);
-    dir.x = -(D_00306320.target.x - D_00306320.pos.x);
-    dir.y = -(D_00306320.target.y - D_00306320.pos.y);
-    dir.z = -(D_00306320.target.z - D_00306320.pos.z);
-    Mat_BuildBasisZY(&look, &dir, &D_00306320.up);
+    Mtx_RotAngles(0, 0, gCamera.roll, &rot);
+    dir.x = -(gCamera.target.x - gCamera.pos.x);
+    dir.y = -(gCamera.target.y - gCamera.pos.y);
+    dir.z = -(gCamera.target.z - gCamera.pos.z);
+    Mat_MakeBasisZAxisZY(&look, &dir, &gCamera.up);
     look.m[3][3] = 1.0f;
-    look.m[3][0] = D_00306320.pos.x;
-    look.m[3][1] = D_00306320.pos.y;
-    look.m[3][2] = D_00306320.pos.z;
-    flmatMul(&D_003062E0, &rot, &look);
-    invert_rigid_transform(&D_003062E0);
+    look.m[3][0] = gCamera.pos.x;
+    look.m[3][1] = gCamera.pos.y;
+    look.m[3][2] = gCamera.pos.z;
+    flmatMul(&gViewMatrix, &rot, &look);
+    Mat_InvertRigid(&gViewMatrix);
 }
 
-/* Hands the camera to the renderer. */
-void func_00345740(void) {
-    if (D_00306320.fov == 0.0f) {
-        D_00306320.fov = D_00239D40;
+/* Hands the camera to the renderer.
+   Both games. */
+void Camera_SendToRenderer(void) {
+    if (gCamera.fov == 0.0f) {
+        gCamera.fov = D_00239D40;
     }
-    if (D_00306590.unkF != 0) {
-        D_00306320.width = 0x200;
+    if (gOptions.unkF != 0) {
+        gCamera.width = 0x200;
     } else {
-        D_00306320.width = 0x280;
+        gCamera.width = 0x280;
     }
-    flmatrMakeProjection(0x20, D_00306320.far, D_00306320.near, D_00239D44 * D_00306320.fov, D_00239D48);
-    flSetRenderState(0x18, (u32)&D_00306320);
+    flmatrMakeProjection(0x20, gCamera.far, gCamera.near, D_00239D44 * gCamera.fov, D_00239D48);
+    flSetRenderState(0x18, (u32)&gCamera);
     build_view_matrix();
-    flSetRenderState(0x16, (u32)&D_003062E0);
+    flSetRenderState(0x16, (u32)&gViewMatrix);
 }
 
 #ifdef NON_MATCHING   /* the constants are loaded in a different order */
-/* The camera's defaults. */
-void func_00345480(void) {
-    D_00306320.target.z = 0;
-    D_00306320.target.y = 0;
-    D_00306320.target.x = 0;
-    D_00306320.unk54 = 500.0f;
-    D_00306320.pos.z = 500.0f;
-    D_00306320.fov = 27.0f;
-    D_00306320.pos.y = 0;
-    D_00306320.height = 0x1C0;
-    D_00306320.pos.x = 0;
-    D_00306320.unk30.z = 0;
-    D_00306320.unk30.y = 0;
-    D_00306320.unk30.x = 0;
-    D_00306320.roll = 0;
-    D_00306320.far = 50000;
-    D_00306320.unk68 = 0;
-    D_00306320.unk64 = 0;
-    D_00306320.unk48.x = 0;
-    D_00306320.unk48.y = 1.0f;
-    D_00306320.unk48.z = 0;
-    D_00306320.up.x = 0;
-    D_00306320.up.y = 1.0f;
-    D_00306320.up.z = 0;
-    D_00306320.near = 1.0f;
-    D_00306320.unk14 = 1.0f;
-    D_00306320.unk0 = 0;
-    D_00306320.unk4 = 0;
-    D_00306320.unk10 = 0;
-    if (D_00306590.unkF != 0) {
-        D_00306320.width = 0x200;
+/* The camera's defaults.
+   Both games. */
+void Camera_SetDefaults(void) {
+    gCamera.target.z = 0;
+    gCamera.target.y = 0;
+    gCamera.target.x = 0;
+    gCamera.unk54 = 500.0f;
+    gCamera.pos.z = 500.0f;
+    gCamera.fov = 27.0f;
+    gCamera.pos.y = 0;
+    gCamera.height = 0x1C0;
+    gCamera.pos.x = 0;
+    gCamera.unk30.z = 0;
+    gCamera.unk30.y = 0;
+    gCamera.unk30.x = 0;
+    gCamera.roll = 0;
+    gCamera.far = 50000;
+    gCamera.unk68 = 0;
+    gCamera.unk64 = 0;
+    gCamera.unk48.x = 0;
+    gCamera.unk48.y = 1.0f;
+    gCamera.unk48.z = 0;
+    gCamera.up.x = 0;
+    gCamera.up.y = 1.0f;
+    gCamera.up.z = 0;
+    gCamera.near = 1.0f;
+    gCamera.unk14 = 1.0f;
+    gCamera.unk0 = 0;
+    gCamera.unk4 = 0;
+    gCamera.unk10 = 0;
+    if (gOptions.unkF != 0) {
+        gCamera.width = 0x200;
     } else {
-        D_00306320.width = 0x280;
+        gCamera.width = 0x280;
     }
-    if (D_00306320.fov == 0.0f) {
-        D_00306320.fov = D_00239D9C;
+    if (gCamera.fov == 0.0f) {
+        gCamera.fov = D_00239D9C;
     }
-    flmatrMakeProjection(0x20, D_00306320.far, D_00306320.near, D_00239D44 * D_00306320.fov, D_00239DA0);
-    flSetRenderState(0x18, (u32)&D_00306320);
-    func_00345740();
+    flmatrMakeProjection(0x20, gCamera.far, gCamera.near, D_00239D44 * gCamera.fov, D_00239DA0);
+    flSetRenderState(0x18, (u32)&gCamera);
+    Camera_SendToRenderer();
 }
 #endif
 
-void clr_eft_work(void);
+void clear_frame_callbacks(void);
 void register_unique_render_callback_up(void (*fn)(void));
-void clear_ui_render_state_and_register(void);
+void start_message_queue(void);
 void func_00341B80(void);
 
 /* Clears the effect work and starts the in-game screen's per-frame work: registers its render callbacks and resets the
-   user interface. */
+   user interface.
+   File 1 only. */
 void AdxDelete__Fv(void) {
-    clr_eft_work();
-    clear_queued_effects();
+    clear_frame_callbacks();
+    clear_shadow_queue();
     register_unique_render_callback_up(func_00341B80);
-    clear_ui_render_state_and_register();
-    func_00345480();
+    start_message_queue();
+    Camera_SetDefaults();
 }
 
 /* Once a frame while in game: everything is drawn from here. */
@@ -206,49 +218,50 @@ typedef struct DrawObj {
 extern u32 D_0023BCC4;          /* this frame's scratch area */
 extern s32 D_0023BCC8;
 extern u8 D_0023BCC0;            /* the glow pass (0-7) */
-extern DrawObj *D_0023BDF4;     /* (GAME.BIN) objects of 0xD90 bytes in use */
-extern DrawObj *D_0023BE04;     /* (GAME.BIN) objects of 0x1170 bytes in use */
-extern u8 D_00476DD0[8][0x10E0];
+extern DrawObj *gEnemyList;     /* (GAME.BIN) objects of 0xD90 bytes in use */
+extern DrawObj *gNpcList;     /* (GAME.BIN) objects of 0x1170 bytes in use */
+extern u8 gPlayers[8][0x10E0];
 extern s8 D_0048BF88[];
 extern u8 *D_00360104[];        /* [0]: 16 objects of 0x11A0 bytes */
 
-void initialize_render_state_if_flag_clear(void);
+void begin_render_pass_once(void);
 void select_cached_render_pipeline_mode(s32 a);
-void func_001966F0(s32 a);
+s32 Render_GetState(u8 cmd);
 s32 disabled_feature_query_zero(s32 slot);
 void func_00341EB0(void *obj);
 void draw_object_shadow(void *obj);
 void draw_enemy_shadow(void *obj);
 void func_003479E0(void);
 void set_model_render_defaults(void);
-void draw_other_player_effects(void);
+void draw_online_players_and_shadows(void);
 void draw_character_and_held_item(void *obj);
 void draw_visible_auxiliary_actor_callbacks(void);
 void walk_actor_list_tail_to_head(void);
 void render_or_enqueue_active_resource(void);
-void func_00552030(void);
-void run_enabled_secondary_task_callbacks(void);
-void enqueue_both_render_work_banks(void);
-void drain_ordering_table_callback_work(void);
+void Shot_DrawAll(void);
+void Actor_DrawSecondaryList(void);
+void Effect_QueueBothLists(void);
+void DrawCb_RunFrame(void);
 void func_003419D0(void);
-void draw_brightness_tint(void);
-void draw_gated_ui_overlay_blocks(void);
+void Brightness_DrawTint(void);
+void Backdrop_DrawBarsAndFade(void);
 
 #ifdef NON_MATCHING   /* a constant add is folded and registers differ */
+/* File 1 only. */
 void func_00341B80(void) {
     DrawObj *a;
     DrawObj *b;
     u8 *p;
     s8 i;
 
-    initialize_render_state_if_flag_clear();
-    D_0023BCC4 = D_00306590.unk4C + 0x2BF000 + 0x10000;
+    begin_render_pass_once();
+    D_0023BCC4 = gOptions.workMemory + 0x2BF000 + 0x10000;
     D_0023BCC8 = 0;
     memset((void *)D_0023BCC4, 0, 0x6000);
     D_0023BCC0 = 0;
     select_cached_render_pipeline_mode(0);
-    func_00345740();
-    func_001966F0(0xE);
+    Camera_SendToRenderer();
+    Render_GetState(0xE);
     select_cached_render_pipeline_mode(1);
     flSetRenderState(0x6C, 1);
     if (D_00470090.active != 0 && D_00470090.visible != 0 && disabled_feature_query_zero(0x1C) == 0) {
@@ -259,9 +272,9 @@ void func_00341B80(void) {
     select_cached_render_pipeline_mode(2);
     flSetRenderState(0x6C, 1);
     if (D_0048BF88[0] == 0) {
-        b = D_0023BDF4;
-        a = D_0023BE04;
-        p = D_00476DD0[0];
+        b = gEnemyList;
+        a = gNpcList;
+        p = gPlayers[0];
         for (i = 0; i < 8; i++, p += 0x10E0) {
             draw_object_shadow(p);
         }
@@ -276,9 +289,9 @@ void func_00341B80(void) {
     }
     func_003479E0();
     set_model_render_defaults();
-    draw_other_player_effects();
+    draw_online_players_and_shadows();
     for (i = 0; i < 8; i++) {
-        draw_character_and_held_item(D_00476DD0[i]);
+        draw_character_and_held_item(gPlayers[i]);
     }
     flSetRenderState(0x6C, 1);
     draw_visible_auxiliary_actor_callbacks();
@@ -288,9 +301,9 @@ void func_00341B80(void) {
     flSetRenderState(0x60, 0);
     set_model_render_defaults();
     render_or_enqueue_active_resource();
-    func_00345740();
-    func_00552030();
-    run_enabled_secondary_task_callbacks();
+    Camera_SendToRenderer();
+    Shot_DrawAll();
+    Actor_DrawSecondaryList();
     flSetRenderState(0x6C, 1);
     if (D_0048BF88[0] != 0) {
         p = D_00360104[0];
@@ -307,13 +320,13 @@ void func_00341B80(void) {
     flSetRenderState(0x5F, 5);
     flSetRenderState(0x60, 0);
     select_cached_render_pipeline_mode(1);
-    enqueue_both_render_work_banks();
-    drain_ordering_table_callback_work();
+    Effect_QueueBothLists();
+    DrawCb_RunFrame();
     func_003419D0();
-    if (D_00306590.unk15 == 0) {
-        draw_brightness_tint();
+    if (gOptions.unk15 == 0) {
+        Brightness_DrawTint();
     }
-    draw_gated_ui_overlay_blocks();
+    Backdrop_DrawBarsAndFade();
     flSetRenderState(0x5E, 1);
 }
 #endif
@@ -367,18 +380,20 @@ extern u8 D_005A04C0[];         /* (GAME.BIN) */
 void select_top_two_eligible_lights(f32 *p, s32 group);
 void draw_actor_node_axes(void *obj);
 void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, s32), u32 color);
-#include "crowd_draw.h"
+void CrowdProp_DrawSwayGroup(void *obj, u16 i, AnimEntry *anim);
+void LowZombie_DrawCrowd(void *obj, u16 i, AnimEntry *anim);
 void draw_room_parts(void *obj);
-void draw_object(void *obj);
+void draw_own_model_object(void *obj);
 void func_003424B0(void *obj);
 #include "item.h"
 extern RoomObjModel D_0039A3D0;
-extern u8 D_004BEEF0[][0x4C];
+extern u8 gMaterials[][0x4C];
 s32 flExecuteClay(u32 n, s32 unused);
-void reset_world_matrix(void);
+void reset_texture_matrix(void);
 
 /* Draws an item thing: its bones (into world matrices from the room's object model's poses),
-   then its model part. */
+   then its model part.
+   File 1 only. */
 #ifdef NON_MATCHING   /* the original keeps the stores of an unused point (p); stack layout */
 void func_003424B0(void *obj) {
     ItemObj *o = obj;
@@ -398,7 +413,7 @@ void func_003424B0(void *obj) {
     }
     n = D_0039A3D0.count[model];
     flmatInit(&m);
-    reset_world_matrix();
+    reset_texture_matrix();
     for (i = 0; i < n; i++) {
         flmatMul33((f32 *)&m, (f32 *)&o->parts[i], o->mat);
         flmatGetTrans(v, &o->parts[i]);
@@ -415,30 +430,31 @@ void func_003424B0(void *obj) {
         return;
     }
     for (k = 0; k < part->nmats; k++) {
-        flSetRenderState((u8)(k + 0x3A), (u32)D_004BEEF0[((Slot1468 *)&D_0039A3D0)->ids[part->mats[k]]]);
+        flSetRenderState((u8)(k + 0x3A), (u32)gMaterials[((Slot1468 *)&D_0039A3D0)->ids[part->mats[k]]]);
     }
     flExecuteClay(part->group, 0);
 }
 #endif
 
-void get_room_part_render_state(RoomPart *p, s32 *a);
-/* The glow pass n's 8 KiB of the work area (0xFF: the current pass); 0 past 8. */
-s32 func_00344AB0(u8 n);
-s32 func_00344AB0(u8 n) {
+void apply_part_render_state(RoomPart *p, s32 *a);
+/* The glow pass n's 8 KiB of the work area (0xFF: the current pass); 0 past 8.
+   Both games. */
+s32 Model_GetSkinWorkArea(u8 n);
+s32 Model_GetSkinWorkArea(u8 n) {
     n = n == 0xFF ? D_0023BCC0 : n;
     if (n >= 8) {
         return 0;
     }
-    return D_00306590.unk4C + 0x2BF000 + (n << 13);
+    return gOptions.workMemory + 0x2BF000 + (n << 13);
 }
 
 void set_model_render_defaults(void);
 void get_env_map_offsets(f32 *pos, s16 *rot, f32 *m, f32 *u, f32 *v);
-void set_env_map_world_matrix_at(f32 *pos, s16 *rot, f32 *m);
-void reset_world_matrix(void);
+void set_env_map_texture_matrix_at(f32 *pos, s16 *rot, f32 *m);
+void reset_texture_matrix(void);
 void flSetSkinTransMatrixList(s32 h, u32 a);
-void flSetSkinTrans(u32 a);
-void flSetMatrixList(void *p, s32 h);
+void flSetSkinTrans(FlBone *b);
+void flSetMatrixList();
 
 extern f32 D_00239CEC;
 extern f32 D_00239D38;
@@ -446,23 +462,25 @@ extern f32 D_00358B90[3];       /* the fixed camera's eye */
 extern f32 D_00358B9C[3];       /* its target */
 extern f32 D_00358BA8[3];       /* its up */
 
-/* A fixed camera (D_00358B90 looking at D_00358B9C). */
-void func_00345800(void) {
+/* A fixed camera (D_00358B90 looking at D_00358B9C).
+   Both games. */
+void Camera_SetFixedView(void) {
     Mat44 m;
 
     flmatrMakeProjection(0x20, (f32)50000, 1.0f, D_00239CEC, D_00239D38);
     flmatMakeLookAt(&m, D_00358B90, D_00358B9C, D_00358BA8);
     flSetRenderState(0x16, (u32)&m);
 }
-s32 enqueue_callback_work_by_camera_distance(void *fn, void *arg, f32 *pos);
+s32 DrawCb_AddByCameraDistance(void *fn, void *arg, f32 *pos);
 s32 flExecuteClay(u32 n, s32 unused);
-extern u8 D_004BEEF0[][0x4C];
+extern u8 gMaterials[][0x4C];
 void draw_sorted_part(DrawCb *cb);
 void draw_sorted_skinned_part(DrawCb *cb);
 
 /* Draws a model: each shown part with its materials and render state, or queued for sorted
    drawing (anim's alpha and glow parts), the env-mapped ones with their matrix; extra(obj, part)
-   after each. */
+   after each.
+   Both games. */
 #ifdef NON_MATCHING   /* register allocation; logic follows the asm */
 void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, s32), u32 color) {
     DrawObjFull *o = obj;
@@ -481,11 +499,11 @@ void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, 
     flSetRenderState(0x19, (u32)&m);
     flSetRenderState(0x5E, 0x32);
     glowed = 0;
-    h = func_00344AB0(0xFF);
+    h = Model_GetSkinWorkArea(0xFF);
     if (model->unk818 != NULL) {
-        flSetSkinTransMatrixList(h, *model->unk0);
+        flSetSkinTransMatrixList(h, *model->blocks);
     } else {
-        flSetSkinTrans(*model->unk0);
+        flSetSkinTrans(*model->blocks);
     }
     for (i = 0; i < model->nparts; i++) {
         part = &((ModelPart *)model->buf)[i];
@@ -499,7 +517,7 @@ void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, 
             SORTED.obj = o;
             SORTED.model = model;
             SORTED.part = i;
-            SORTED.m = *(Mat44 *)((FlBone **)model->unk0)[anim->alphaXf[i - anim->alpha].bone];
+            SORTED.m = *(Mat44 *)((FlBone **)model->blocks)[anim->alphaXf[i - anim->alpha].bone];
             flvecApplyMat33(pos, anim->alphaXf[i - anim->alpha].v, (f32 *)&SORTED.m);
             pos[0] += SORTED.m.m[3][0];
             pos[1] += SORTED.m.m[3][1];
@@ -510,7 +528,7 @@ void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, 
             pos[3] = 1.0f;
             if (i >= anim->env && i < anim->env + anim->nenv) {
                 SORTED.env = 1;
-                get_env_map_offsets(o->unk38, &o->unk90, ((FlBone **)model->unk0)[3]->local[0], &SORTED.envU,
+                get_env_map_offsets(o->pos, &o->unk90, ((FlBone **)model->blocks)[3]->local[0], &SORTED.envU,
                               &SORTED.envV);
             } else {
                 SORTED.env = 0;
@@ -518,7 +536,7 @@ void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, 
                 SORTED.envV = 0;
                 SORTED.envU = 0;
             }
-            enqueue_callback_work_by_camera_distance(draw_sorted_part, &SORTED, pos);
+            DrawCb_AddByCameraDistance(draw_sorted_part, &SORTED, pos);
             D_0023BCC8++;
             continue;
         }
@@ -529,7 +547,7 @@ void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, 
             SORTED.obj = o;
             SORTED.model = model;
             SORTED.part = i;
-            b = ((FlBone **)model->unk0)[anim->glowXf[i - anim->glow].bone];
+            b = ((FlBone **)model->blocks)[anim->glowXf[i - anim->glow].bone];
             flvecApplyMat33(pos, anim->glowXf[i - anim->glow].v, b->world[0]);
             glowed = 1;
             pos[0] += b->world[3][0];
@@ -539,7 +557,7 @@ void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, 
             SORTED.glow = D_0023BCC0;
             if (i >= anim->env && i < anim->env + anim->nenv) {
                 SORTED.env = 1;
-                get_env_map_offsets(o->unk38, &o->unk90, ((FlBone **)model->unk0)[3]->local[0], &SORTED.envU,
+                get_env_map_offsets(o->pos, &o->unk90, ((FlBone **)model->blocks)[3]->local[0], &SORTED.envU,
                               &SORTED.envV);
             } else {
                 SORTED.env = 0;
@@ -547,26 +565,26 @@ void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, 
                 SORTED.envV = 0;
                 SORTED.envU = 0;
             }
-            enqueue_callback_work_by_camera_distance(draw_sorted_skinned_part, &SORTED, pos);
+            DrawCb_AddByCameraDistance(draw_sorted_skinned_part, &SORTED, pos);
             D_0023BCC8++;
             continue;
         }
         for (k = 0; k < part->nmats; k++) {
-            flSetRenderState((u8)(k + 0x3A), (u32)D_004BEEF0[model->ids[part->mats[k]]]);
+            flSetRenderState((u8)(k + 0x3A), (u32)gMaterials[model->ids[part->mats[k]]]);
         }
         if (part->lit) {
-            get_room_part_render_state((RoomPart *)part, (s32 *)&color);
+            apply_part_render_state((RoomPart *)part, (s32 *)&color);
         } else {
             set_model_render_defaults();
         }
         flSetRenderState(0x67, (u32)color);
         if (anim != NULL && anim->nenv != 0) {
             if (anim->env == i) {
-                set_env_map_world_matrix_at(o->unk38, &o->unk90, ((FlBone **)model->unk0)[3]->local[0]);
+                set_env_map_texture_matrix_at(o->pos, &o->unk90, ((FlBone **)model->blocks)[3]->local[0]);
                 flSetRenderState(0x5E, 0x12);
             }
             if (i == anim->env + anim->nenv) {
-                reset_world_matrix();
+                reset_texture_matrix();
                 flSetRenderState(0x5E, 0x32);
             }
         }
@@ -584,11 +602,13 @@ void func_003435F0(void *obj, u8 *shown, AnimEntry *anim, void (*extra)(void *, 
 }
 #endif
 
-/* Queues what a character holds (held + 4) for sorted drawing: each part with a packet group, placed by the
-   bone of the character that anim->alphaXf names for it. */
 #pragma push
 #pragma optimization_level 4
-void func_00343E10(s8 *held, void *tbl, void *obj) {
+/* Queues what a character holds (held + 4) for sorted drawing: each part with a packet group, placed by the
+   bone of the character that anim->alphaXf names for it.
+   match: needs `optimization_level 4` to reproduce the original's code.
+   Both games. */
+void Character_QueueHeldItemParts(s8 *held, void *tbl, void *obj) {
     DrawObjFull *o = obj;
     Slot1468 *model = (Slot1468 *)(held + 4);
     Slot1468 *body = (Slot1468 *)o->model;
@@ -611,7 +631,7 @@ void func_00343E10(s8 *held, void *tbl, void *obj) {
             SORTED.model = model;
             SORTED.part = i;
             xf = &anim->alphaXf[i];
-            SORTED.m = *(Mat44 *)((FlBone **)body->unk0)[xf->bone];
+            SORTED.m = *(Mat44 *)((FlBone **)body->blocks)[xf->bone];
             flvecApplyMat33(pos, xf->v, (f32 *)&SORTED.m);
             pos[0] += SORTED.m.m[3][0];
             pos[1] += SORTED.m.m[3][1];
@@ -622,7 +642,7 @@ void func_00343E10(s8 *held, void *tbl, void *obj) {
             pos[3] = 1.0f;
             if (anim->env <= i && i < anim->env + anim->nenv) {
                 SORTED.env = 1;
-                get_env_map_offsets(o->unk38, &o->unk90, ((FlBone **)body->unk0)[3]->local[0], &SORTED.envU,
+                get_env_map_offsets(o->pos, &o->unk90, ((FlBone **)body->blocks)[3]->local[0], &SORTED.envU,
                               &SORTED.envV);
             } else {
                 SORTED.env = 0;
@@ -630,7 +650,7 @@ void func_00343E10(s8 *held, void *tbl, void *obj) {
                 SORTED.envV = 0;
                 SORTED.envU = 0;
             }
-            enqueue_callback_work_by_camera_distance(draw_sorted_part, &SORTED, pos);
+            DrawCb_AddByCameraDistance(draw_sorted_part, &SORTED, pos);
             D_0023BCC8++;
         }
     }
@@ -639,8 +659,10 @@ void func_00343E10(s8 *held, void *tbl, void *obj) {
 
 #define OBJ_COLOR(o) ((o)->color[2] | ((o)->color[1] << 8 | ((o)->color[3] << 24 | (o)->color[0] << 16)))
 
-/* Draws one object by its kind: players and NPCs and enemies through their model parts (with their lights), the
-   room and items through their own routines. */
+/* Draws one object by its kind: players, NPCs and enemies through their model parts (with their lights), the
+   room and items through their own routines, and objects with their own model (type 10) through
+   draw_own_model_object.
+   File 1 only. */
 #ifdef NON_MATCHING   /* delay slots filled differently */
 void func_00341EB0(void *obj) {
     DrawObjFull *o = obj;
@@ -651,35 +673,35 @@ void func_00341EB0(void *obj) {
     switch (o->type) {
     case 0:
         flmatGetTrans(m, (void *)o->model->unk82C);
-        select_top_two_eligible_lights(m, o->unk175);
-        if (o->unk54D == 1) {
-            anim = &D_003559A0[o->unkB98];
+        select_top_two_eligible_lights(m, o->floorSubKind);
+        if (o->form == 1) {
+            anim = &D_003559A0[o->character];
         }
-        func_003435F0(o, o->unkF4, anim, NULL, o->unkCE8);
+        func_003435F0(o, o->unkF4, anim, NULL, o->fadeColor);
         break;
     case 1:
         flmatGetTrans(m, (void *)o->model->unk82C);
-        select_top_two_eligible_lights(m, o->unk175);
-        if (o->unk54D == 1) {
-            anim = &D_00355A40[o->unkBB4];
+        select_top_two_eligible_lights(m, o->floorSubKind);
+        if (o->form == 1) {
+            anim = &D_00355A40[o->npcModel];
         }
         func_003435F0(o, o->unkF4, anim, NULL, -1);
         break;
     case 2:
         flmatGetTrans(m, (void *)o->model->unk828);
-        select_top_two_eligible_lights(m, o->unk175);
+        select_top_two_eligible_lights(m, o->floorSubKind);
         if (disabled_feature_query_zero(0x38) != 0) {
             draw_actor_node_axes(o);
         }
-        if (o->unk54D == 1) {
+        if (o->form == 1) {
             tbl = D_00356850[o->kind];
         } else {
             tbl = D_0034F680[o->kind];
         }
-        anim = &tbl[o->unkBBA];
+        anim = &tbl[o->virusHold3];
         switch (o->kind) {
         case 0x11:
-            CrowdProp_DrawSwayGroup((struct Enemy *)o, o->unkBBA, anim);
+            CrowdProp_DrawSwayGroup(o, o->virusHold3, anim);
             break;
         case 0x16:
             func_003435F0(o, o->unkF4, anim, (void (*)(void *, s32))D_005E4800, OBJ_COLOR(o));
@@ -688,7 +710,7 @@ void func_00341EB0(void *obj) {
             func_003435F0(o, o->unkF4, anim, (void (*)(void *, s32))D_005A04C0, OBJ_COLOR(o));
             break;
         case 0x25:
-            LowZombie_DrawCrowd((struct Enemy *)o, o->unkBBA, anim);
+            LowZombie_DrawCrowd(o, o->virusHold3, anim);
             break;
         default:
             func_003435F0(o, o->unkF4, anim, NULL, OBJ_COLOR(o));
@@ -705,7 +727,7 @@ void func_00341EB0(void *obj) {
     case 6:
         break;
     case 10:
-        draw_object(o);
+        draw_own_model_object(o);
         break;
     case 8:
         select_top_two_eligible_lights((f32 *)o->unk200, o->unk241);
@@ -721,14 +743,17 @@ void func_00341EB0(void *obj) {
 
 extern Mat44 D_0035C7D0;
 
-/* Resets the world matrix (renderer command 0x19) to the identity. */
-void reset_world_matrix(void) {
+/* Resets the texture matrix (render state 0x19) to the identity. The world matrix is state 0x1A.
+   Both games. */
+void reset_texture_matrix(void) {
     flmatInit(&D_0035C7D0);
     flSetRenderState(0x19, (u32)&D_0035C7D0);
 }
 void scan_sixty_four_auxiliary_lights(f32 *v, s32 group);
-/* The renderer state a room part is drawn with (and the texture word a, -1 without). */
-void get_room_part_render_state(RoomPart *p, s32 *a) {
+/* Sets the render states a room part is drawn with: its blend, fog and lighting values, and a's value as the tint
+   (-1 without a).
+   Both games. */
+void apply_part_render_state(RoomPart *p, s32 *a) {
     flSetRenderState(0x5E, (u32)(p->unk89 | (p->unk8A << 4)));
     flSetRenderState(0xD, (u32)(p->unk8B << 10));
     if (p->unk8D) {
@@ -755,7 +780,8 @@ typedef struct {
 } RoomModel;
 
 /* Draws a room's shown parts, group by group, each lit at its group's place, with its textures and
-   through its own matrix (or the override pointer's), moved by the room's offset. */
+   through its own matrix (or the override pointer's), moved by the room's offset.
+   Both games. */
 void draw_room_parts(void *obj) {
     Room *r = obj;
     RoomModel *model;
@@ -772,7 +798,7 @@ void draw_room_parts(void *obj) {
         return;
     }
     model = (RoomModel *)&r->unk20[0x40];
-    reset_world_matrix();
+    reset_texture_matrix();
     for (g = 0; g < r->nGroups; g++) {
         scan_sixty_four_auxiliary_lights((f32 *)&D_00470090.groupPos[g], D_00470090.groupArg[g]);
         first = &r->groupFirst[g];
@@ -794,10 +820,10 @@ void draw_room_parts(void *obj) {
             flmatAddTrans2(&m, D_00470090.offset);
             flSetRenderState(0x1A, (u32)&m);
             if (model->parts[part].unk88 != 0) {
-                get_room_part_render_state(&model->parts[part], &r->unk920[part]);
+                apply_part_render_state(&model->parts[part], &r->unk920[part]);
             }
             for (k = 0; k < model->parts[part].nTex; k++) {
-                flSetRenderState((u8)(k + 0x3A), (u32)D_004BEEF0[model->texId[model->parts[part].tex[k]]]);
+                flSetRenderState((u8)(k + 0x3A), (u32)gMaterials[model->texId[model->parts[part].tex[k]]]);
             }
             flExecuteClay(model->parts[part].model, 0);
         }
@@ -815,14 +841,15 @@ s32 func_005902F0(f32 *pos, s8 range);  /* as the original declared it here (s8 
 #endif
 void choose_actor_auxiliary_geometry(DrawObjFull *o);
 #ifdef VERSION_F2
-s32 func_00596B10(f32 *pos, s8 range, s32 alive);  /* (File 2, GAME.BIN) */
+s32 Camera_IsPointInRangeLongReach(f32 *pos, s8 range, s32 alive);  /* (File 2, GAME.BIN) */
 #endif
 
-/* An object's shadow, unless a debug switch or the camera says otherwise. */
+/* An object's shadow, unless a debug switch or the camera says otherwise.
+   Both games. */
 void draw_object_shadow(void *obj) {
     DrawObjFull *o = obj;
 
-    if (!(o->active & o->visible) || o->unk553 == 0) {
+    if (!(o->active & o->visible) || o->castsShadow == 0) {
         goto end;
     }
     if (disabled_feature_query_zero(0x14) != 0 && o->kind == 0) {
@@ -846,11 +873,11 @@ void draw_object_shadow(void *obj) {
             if (D_0048AEA1[0] != 0) {
                 goto end;
             }
-            if (func_005902F0(o->unk38, 1) != 0) {
+            if (func_005902F0(o->pos, 1) != 0) {
                 goto end;
             }
         }
-    } else if (D_0048AEA3[0] != 0 || func_005902F0(o->unk38, 1) != 0) {
+    } else if (D_0048AEA3[0] != 0 || func_005902F0(o->pos, 1) != 0) {
         goto end;
     }
     choose_actor_auxiliary_geometry(o);
@@ -861,15 +888,16 @@ end:
 #include "enemy.h"
 extern u8 D_0048AEA2[];         /* the enemies' shadows are off */
 
-/* An enemy's shadow, unless switched off or out of its draw distance. */
+/* An enemy's shadow, unless switched off or out of its draw distance.
+   Both games. */
 void draw_enemy_shadow(void *obj) {
     DrawObjFull *o = obj;
 
-    if (o != NULL && o->active != 0 && o->visible != 0 && o->unk553 != 0 && D_0048AEA2[0] == 0 &&
+    if (o != NULL && o->active != 0 && o->visible != 0 && o->castsShadow != 0 && D_0048AEA2[0] == 0 &&
 #ifdef VERSION_F2
-        func_00596B10(o->unk38, D_00357500[o->kind].defs[o->unk54D].unkC, o->unk544 > 0) == 0) {
+        Camera_IsPointInRangeLongReach(o->pos, gThingKinds[o->kind].defs[o->form].unkC, o->hp > 0) == 0) {
 #else
-        func_005902F0(o->unk38, D_00357500[o->kind].defs[o->unk54D].unkC) == 0) {
+        func_005902F0(o->pos, gThingKinds[o->kind].defs[o->form].unkC) == 0) {
 #endif
         choose_actor_auxiliary_geometry(o);
     }
@@ -877,17 +905,19 @@ void draw_enemy_shadow(void *obj) {
 
 #include "effect.h"
 
-void publish_combined_render_mode(s32 a, s32 b);
-extern f32 D_00306338[3];       /* the camera */
+void set_blend_mode(s32 a, s32 b);
+extern f32 gCameraPos[3];       /* the camera */
 
 void build_zyx_rotation_matrix(s32 rx, s32 ry, s32 rz, Mat44 *m);
-extern Mat44 D_003062E0;        /* the camera's view matrix */
+extern Mat44 gViewMatrix;        /* the camera's view matrix */
 
-/* Turns n points about center by the three angles (0x10000 per turn); with camera set, relative to the
-   view. */
 #pragma push
 #pragma optimize_for_size on
-void func_00345960(Vec3 *pts, const Vec3 *center, s32 n, const f32 *angles, s32 camera) {
+/* Turns n points about center by the three angles (0x10000 per turn); with camera set, relative to the
+   view.
+   match: needs `optimize_for_size on` to reproduce the original's code.
+   Both games. */
+void Points_RotateAboutCenter(Vec3 *pts, const Vec3 *center, s32 n, const f32 *angles, s32 camera) {
     f32 out[4];
     f32 d[4];
     Mat44 rot;
@@ -895,7 +925,7 @@ void func_00345960(Vec3 *pts, const Vec3 *center, s32 n, const f32 *angles, s32 
     s32 i;
 
     if (camera != 0) {
-        flmatInvert(&base, &D_003062E0);
+        flmatInvert(&base, &gViewMatrix);
     } else {
         flmatInit(&base);
     }
@@ -922,17 +952,18 @@ void project_textured_triangle_packet(void *p);
 void func_003419E0(void *p);
 void SetFilterMode(s32 mode);
 s32 rescache_lookup_current(s32 id);
-void admit_texture_palette_residency(s32 n, s32 *handles);
+s32 flReloadTexture(s32 n, s32 *handles);
 
-/* Draws the picture p, textured with resource tex when its kind is 2 or 3. */
+/* Draws the picture p, textured with resource tex when its kind is 2 or 3.
+   Both games. */
 void draw_picture_with_texture(u8 *p, s32 tex) {
     s32 h[1];
 
     SetFilterMode((p[0] & 0x20) / 32);
     if (p[1] != 0) {
-        publish_combined_render_mode(4, 1);
+        set_blend_mode(4, 1);
     } else {
-        publish_combined_render_mode(4, 5);
+        set_blend_mode(4, 5);
     }
     if (p[0] & 4) {
         func_003419E0(p);
@@ -949,7 +980,7 @@ void draw_picture_with_texture(u8 *p, s32 tex) {
     case 2:
         h[0] = rescache_lookup_current(tex);
         if (h[0] != 0) {
-            admit_texture_palette_residency(1, h);
+            flReloadTexture(1, h);
             flSetRenderState(4, h[0]);
             emit_float_textured_sprite(p + 8);
         }
@@ -957,7 +988,7 @@ void draw_picture_with_texture(u8 *p, s32 tex) {
     case 3:
         h[0] = rescache_lookup_current(tex);
         if (h[0] != 0) {
-            admit_texture_palette_residency(1, h);
+            flReloadTexture(1, h);
             flSetRenderState(4, h[0]);
             if (p[0] & 0x10) {
                 project_textured_triangle_packet(p + 8);
@@ -970,13 +1001,14 @@ void draw_picture_with_texture(u8 *p, s32 tex) {
 }
 
 void func_00345E50(void *o);
-void enqueue_callback_by_distance(void *fn, void *arg, f32 z);
+s32 DrawCb_AddByDistance(void *fn, void *arg, f32 dist);
 void PointToPoint(f32 *out, const f32 *a, const f32 *b);
-void func_00340FC0(f32 s, const f32 *dir, const f32 *p, f32 *out);
+void Vec3_AddScaledDirection(f32 s, const f32 *dir, const f32 *p, f32 *out);
 
 /* Queues a light or shadow object's drawing (func_00345E50) unless flag 0x8000: flat ones by depth, the
-   others by place, with flag 0x800 pushed out toward the camera by unk234. */
-void func_00345D00(Obj250L *o) {
+   others by place, with flag 0x800 pushed out toward the camera by unk234.
+   Both games. */
+void Effect_QueuePictureDraw(Obj250L *o) {
     f32 dir[3];
     f32 pos[4];
 
@@ -989,13 +1021,13 @@ void func_00345D00(Obj250L *o) {
         o->unk1E4[0] = o->pos.x;
         o->unk1E4[1] = o->pos.y;
         o->unk1E4[2] = o->pos.z;
-        enqueue_callback_by_distance(func_00345E50, o, o->pos.z);
+        DrawCb_AddByDistance(func_00345E50, o, o->pos.z);
         break;
     case 1:
     case 3:
         if (o->flags & 0x800) {
-            PointToPoint(dir, D_00306338, &o->pos.x);
-            func_00340FC0((f32)(u32)o->unk234, dir, &o->pos.x, o->unk1E4);
+            PointToPoint(dir, gCameraPos, &o->pos.x);
+            Vec3_AddScaledDirection((f32)(u32)o->unk234, dir, &o->pos.x, o->unk1E4);
             pos[0] = o->unk1E4[0];
             pos[1] = o->unk1E4[1];
             pos[2] = o->unk1E4[2];
@@ -1005,7 +1037,7 @@ void func_00345D00(Obj250L *o) {
             pos[2] = o->unk1E4[2] = o->pos.z;
         }
         pos[3] = 1.0f;
-        enqueue_callback_work_by_camera_distance(func_00345E50, o, pos);
+        DrawCb_AddByCameraDistance(func_00345E50, o, pos);
         break;
     }
 }
@@ -1040,8 +1072,11 @@ extern u16 D_003062CC[];          /* (Scene) */
 void compute_shadow_normals(void *obj);
 extern f32 D_003062C0[3];       /* (Scene) */
 
-/* Queues an effect for obj at D_003062C0 (func_003479E0 draws the frame's); 0 when 0x10 are queued. */
-s32 func_00347830(void *obj) {
+#ifndef VERSION_F2
+/* Makes obj's shadow normals, then queues its shadow at D_003062C0 (func_003479E0 draws the frame's); 0 when 0x10
+   are queued.
+   File 1 only. */
+s32 queue_drop_shadow(void *obj) {
     compute_shadow_normals(obj);
     if (D_0023BCD4 < 0x10) {
         D_0035C8D0[D_0023BCD4].obj = (s32)obj;
@@ -1053,8 +1088,9 @@ s32 func_00347830(void *obj) {
     }
     return 0;
 }
+#endif
 
-/* The effect requests queued this frame, each drawn as its object's drop shadow at its point. */
+/* The drop shadows queued this frame, each drawn for its object at its point. */
 #define DRAW_EFFECT_REQS()                          \
     for (i = 0; i < D_0023BCD4; i++) {              \
         e = &D_0035C8D0[i];                         \
@@ -1087,8 +1123,9 @@ extern s32 D_002821A4[];        /* (nonzero: nothing is drawn) */
 extern s32 D_0024B004;          /* which of File 2's two packet areas this frame builds in */
 void func_003479A0(void);
 
-/* Once a frame: draws the queued effects into a packet of their own and queues it. File 2 builds it in one
-   of two areas in turn, and in in-game state 2 draws with nothing queued too. */
+/* Once a frame: draws the queued drop shadows into a packet of their own and queues it. File 2 builds it in one
+   of two areas in turn, and in in-game state 2 draws with nothing queued too.
+   File 2 only. */
 void func_003479E0(void) {
     s16 i;
     u32 start;
@@ -1096,27 +1133,27 @@ void func_003479E0(void) {
     s32 obj;
     s32 n;
 
-    if (D_00306590.unk45 == 1 && D_002821A4[0] == 0) {
-        if (D_00306590.unk10[2] != 0) {
+    if (gOptions.unk45 == 1 && D_002821A4[0] == 0) {
+        if (gOptions.unk10[2] != 0) {
             D_0024B004 = 0;
             func_003479A0();
             return;
         }
-        if (D_0048BF60.state == 2 || D_0023BCD4 != 0) {
-            if (D_0048BF60.state != 4 || (u32)D_0048BF60.step > 1) {
+        if (gGame.state == 2 || D_0023BCD4 != 0) {
+            if (gGame.state != 4 || (u32)gGame.step > 1) {
                 flSetRenderState(0x63, 0x10000);
                 D_0023BCE8 = 0x1C0;
                 D_0023BCE4 = 0;
                 D_0023BCE0 = 0;
                 D_0023BCEC = flPs2State.width;
-                D_0023BCF8 = D_0023BCF0 = D_0023BCF4 = D_00306590.unk4C + ((u32)D_0024B004 << 18);
+                D_0023BCF8 = D_0023BCF0 = D_0023BCF4 = gOptions.workMemory + ((u32)D_0024B004 << 18);
                 start = D_0023BCF4;
                 if (D_0023BCD4 != 0) {
                     open_shadow_packet();
                     DRAW_EFFECT_REQS();
                     D_0023BCD4 = 0;
                     func_00348880(D_003062CC[0]);
-                } else if (D_0048BF60.state == 2) {
+                } else if (gGame.state == 2) {
                     open_shadow_packet();
                     func_00348880(D_003062CC[0]);
                 }
@@ -1128,7 +1165,8 @@ void func_003479E0(void) {
     }
 }
 #else
-/* Once a frame: draws the queued effects into a packet of their own and queues it. */
+/* Once a frame: draws the queued drop shadows into a packet of their own and queues it.
+   File 1 only. */
 void func_003479E0(void) {
     s16 i;
     u32 start;
@@ -1136,7 +1174,7 @@ void func_003479E0(void) {
     s32 obj;
     s32 n;
 
-    if (D_00306590.unk45 != 1) {
+    if (gOptions.unk45 != 1) {
         return;
     }
     flSetRenderState(0x63, 0x10000);
@@ -1145,7 +1183,7 @@ void func_003479E0(void) {
     D_0023BCE0 = 0;
     D_0023BCEC = flPs2State.width;
     /* match: the shift unsigned, so unk4C is loaded first */
-    D_0023BCF8 = D_0023BCF0 = D_0023BCF4 = D_00306590.unk4C + ((u32)flPs2State.dispBuffer << 18);
+    D_0023BCF8 = D_0023BCF0 = D_0023BCF4 = gOptions.workMemory + ((u32)flPs2State.dispBuffer << 18);
     start = D_0023BCF4;
     if (D_0023BCD4 != 0) {
         open_shadow_packet();
@@ -1159,7 +1197,8 @@ void func_003479E0(void) {
 
 extern u16 D_003065E6[];        /* a GS buffer's address (movie.c) */
 
-/* Writes one GS register (A+D data, then its number) at the end of the packet. */
+/* Writes one GS register (A+D data, then its number) at the end of the packet.
+   Both games. */
 static inline void PutGsReg(u64 data, u64 reg) {
     ((u64 *)D_0023BCF8)[0] = data;
     ((u64 *)D_0023BCF8)[1] = reg;
@@ -1167,15 +1206,16 @@ static inline void PutGsReg(u64 data, u64 reg) {
 }
 
 /* Opens the shadow packet (its two tags are filled by SEND_EFFECT_PACKET): draws into the buffer at
-   D_003065E6 and clears it with a full screen sprite. */
+   D_003065E6 and clears it with a full screen sprite.
+   Both games. */
 void open_shadow_packet(void) {
     s32 w;
     s32 x0;
     s32 x1;
 
 #ifdef VERSION_F2
-    /* match: File 2 tests the buffer through D_00306590 (+0x66 is D_003065E6), so it is loaded again below. */
-    if (((u16 *)&D_00306590)[0x66 / 2] == 0) {
+    /* match: File 2 tests the buffer through gOptions (+0x66 is D_003065E6), so it is loaded again below. */
+    if (((u16 *)&gOptions)[0x66 / 2] == 0) {
         return;
     }
 #endif
@@ -1225,7 +1265,8 @@ void sceVu0OuterProduct(f32 *d, f32 *a, f32 *b);
 void sceVu0Normalize(f32 *d, f32 *s);
 
 /* The drop shadow's normals: at each of a strip's first four points, the normal of the face from it to the
-   point 4 on and the next of the four, stored 8 points on. */
+   point 4 on and the next of the four, stored 8 points on.
+   Both games. */
 void compute_shadow_normals(void *obj) {
     DrawObjFull *o = obj;
     s32 i;              /* match: this declaration order. */
@@ -1299,7 +1340,8 @@ extern f32 D_0035D310[4][4];    /* the part's bone */
 void func_00347D60(ShadowPoint *p);
 void sceVu0DropShadowMatrix(f32 sm[4][4], f32 lv[4], f32 a, f32 b, f32 c, s32 mode);
 
-/* Draws o's drop shadow from its model's parts; always 1. */
+/* Draws o's drop shadow from its model's parts; always 1.
+   Both games. */
 s32 draw_drop_shadow(DrawObjFull *o) {
     s32 i;
     s32 j;
@@ -1347,7 +1389,8 @@ s32 draw_drop_shadow(DrawObjFull *o) {
     return 1;
 }
 
-/* The renderer's defaults for models. */
+/* The renderer's defaults for models.
+   Both games. */
 void set_model_render_defaults(void) {
     flSetRenderState(0x5E, 0x32);
     flSetRenderState(0xD, 0);
@@ -1361,8 +1404,9 @@ void set_model_render_defaults(void) {
 extern u8 D_0023BCBC;
 extern u8 *D_00360100[];        /* [0]: 8 objects of 0x10E0 bytes (online: the other players) */
 
-/* Online: the other players' shadows and effects. */
-void draw_other_player_effects(void) {
+/* Draws the shadows of the players, NPCs and enemies, sends the shadow packet, then draws the online players.
+   Both games. */
+void draw_online_players_and_shadows(void) {
     s32 i;
     u8 *p;
     DrawObj *o;
@@ -1374,10 +1418,10 @@ void draw_other_player_effects(void) {
             draw_object_shadow(p);
         }
     }
-    for (o = D_0023BE04; o != NULL; o = o->next) {
+    for (o = gNpcList; o != NULL; o = o->next) {
         draw_object_shadow(o);
     }
-    for (o = D_0023BDF4; o != NULL; o = o->next) {
+    for (o = gEnemyList; o != NULL; o = o->next) {
         draw_enemy_shadow(o);
     }
     func_003479E0();
@@ -1391,9 +1435,10 @@ void draw_other_player_effects(void) {
 }
 
 extern s8 D_003BB520[][0x824];  /* (GAME.BIN) per character: what they hold */
-void func_00343E10(s8 *held, void *tbl, void *obj);
+void Character_QueueHeldItemParts(s8 *held, void *tbl, void *obj);
 
-/* Draws a character (its own draw function), then what it holds. */
+/* Draws a character (its own draw function), then what it holds.
+   Both games. */
 void draw_character_and_held_item(void *obj) {
     DrawObjFull *o = obj;
     s8 *held;
@@ -1419,14 +1464,14 @@ void draw_character_and_held_item(void *obj) {
         if (D_0048AEA0[0] != 0) {
             goto end;
         }
-    } else if (D_0048AEA1[0] != 0 || func_005902F0(o->unk38, 1) != 0) {
+    } else if (D_0048AEA1[0] != 0 || func_005902F0(o->pos, 1) != 0) {
         goto end;
     }
     o->draw(o);
     o->drawn = 1;
     held = D_003BB520[o->kind];
     if (held[0] != 0) {
-        func_00343E10(held, &D_003559A0[o->unkB98], o);
+        Character_QueueHeldItemParts(held, &D_003559A0[o->character], o);
     }
 end:
     return;
@@ -1434,7 +1479,8 @@ end:
 
 void func_001CF590(void);
 
-/* Runs func_001CF590, which is empty in the release. */
+/* Runs func_001CF590, which is empty in the release.
+   File 1 only. */
 void func_003419D0(void) {
     func_001CF590();
 }
@@ -1442,8 +1488,9 @@ void func_003419D0(void) {
 void func_001CF5A0(void);
 
 
-/* sqrt that's 0 for 0. */
-f32 func_00341860(f32 x) {
+/* sqrt that's 0 for 0.
+   Both games. */
+f32 Math_SafeSqrt(f32 x) {
     if (x == 0.0f) {
         return 0.0f;
     }
@@ -1451,7 +1498,8 @@ f32 func_00341860(f32 x) {
 }
 
 
-/* sqrt of |x|, 0 for 0. */
+/* sqrt of |x|, 0 for 0.
+   Both games. */
 f32 sqrt_abs(f32 x) {
     if (x == 0.0f) {
         return 0.0f;
@@ -1463,22 +1511,24 @@ f32 sqrt_abs(f32 x) {
 extern Slot1468 D_00389750;     /* the shadow model */
 extern s16 D_0038A774[][16];    /* (0x20 bytes each) [0]: the model part */
 extern f32 D_00239D14;          /* the shadow's least size */
-void rebuild_actor_horizontal_collision(DrawObjFull *o);
+void set_shadow_from_shadow_def(DrawObjFull *o);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
-s16 func_003426E0(s32 n);
+s16 Effect_FindModelIndex(s16 id);
 
 void func_00342740(void *e);
 
-/* Draws an effect (a draw callback). */
+/* Draws an effect (a draw callback).
+   File 1 only. */
 void func_00343330(DrawCb *cb) {
     func_00342740(cb->arg);
 }
 
 /* Draws a character's blob shadow (a draw callback): the shadow model's part scaled to the
-   shadow's size and length, turned its way, on the floor under its shadow point. */
-void func_00343340(DrawCb *cb);
+   shadow's size and length, turned its way, on the floor under its shadow point.
+   Both games. */
+void Character_DrawBlobShadow(DrawCb *cb);
 #ifdef NON_MATCHING   /* the original keeps the stores of an unused copy of the point; scheduling */
-void func_00343340(DrawCb *cb) {
+void Character_DrawBlobShadow(DrawCb *cb) {
     DrawObjFull *o = cb->arg;
     Mat44 m;
     f32 q[4];
@@ -1489,31 +1539,31 @@ void func_00343340(DrawCb *cb) {
     s32 k;
     ModelPart *part;
 
-    rebuild_actor_horizontal_collision(o);
-    p[0] = o->unk19C;
-    p[2] = o->unk1A0;
-    p[1] = 50.0f + o->unk38[1];
+    set_shadow_from_shadow_def(o);
+    p[0] = o->shadowX;
+    p[2] = o->shadowZ;
+    p[1] = 50.0f + o->pos[1];
     p[1] = 3.0f + Coll_GetFloorHeight(p, &kind, 0xFF);
     flmatInit(&m);
     size = ((s16 *)o->unk1A8)[1];
     flmatScaleFactor33(&m, 2.0f * size / 100.0f + D_00239D14, 1.0f,
-                  ((f32)(u32)o->unk1A4 + 2.0f * size) / 100.0f + D_00239D14);
-    func_00340210(0, o->unk1A6, 0, &m);
+                  ((f32)(u32)o->shadowLength + 2.0f * size) / 100.0f + D_00239D14);
+    Mtx_RotAngles(0, o->shadowHeading, 0, &m);
     q[0] = p[0];
     q[1] = p[1];
     q[2] = p[2];
-    reset_world_matrix();
-    id = D_0038A774[func_003426E0(5)][0];
+    reset_texture_matrix();
+    id = D_0038A774[Effect_FindModelIndex(5)][0];
     flSetRenderState(0x1A, (u32)&m);
     part = &((ModelPart *)D_00389750.buf)[id];
     if (part->group == -1 || part->group == 0) {
         return;
     }
     for (k = 0; k < part->nmats; k++) {
-        flSetRenderState((u8)(k + 0x3A), (u32)D_004BEEF0[D_00389750.ids[part->mats[k]]]);
+        flSetRenderState((u8)(k + 0x3A), (u32)gMaterials[D_00389750.ids[part->mats[k]]]);
     }
     if (part->lit) {
-        get_room_part_render_state((RoomPart *)part, NULL);
+        apply_part_render_state((RoomPart *)part, NULL);
     } else {
         set_model_render_defaults();
     }
@@ -1574,18 +1624,19 @@ typedef struct {
 } EffMat;
 
 extern f32 D_00470910[4];       /* the room's offset */
-extern f32 D_00306338[3];       /* the camera */
+extern f32 gCameraPos[3];       /* the camera */
 void add_matrix_translation_xyz(Mat44 *m, f32 x, f32 y, f32 z);
-void flmatScaleVector33(Mat44 *m, const f32 *s);
-u16 func_00340140(const f32 *a, const f32 *b);
+void flmatScaleVector33(f32 *m, const f32 *scale);
+u16 get_yaw_between_points(const f32 *a, const f32 *b);
 u16 get_pitch_between_points(const f32 *a, const f32 *b);
 void *memcpy(void *dst, const void *src, u32 n);
-void publish_combined_render_mode(s32 a, s32 b);
+void set_blend_mode(s32 a, s32 b);
 void bind_render_resource_in_arrays(s32 model, s32 i, s32 tex);
 void route_global_light_publication(u8 a, s32 b);
 
 void func_00342740(void *e0);
 #ifdef NON_MATCHING   /* not matching yet */
+/* Both games. */
 void func_00342740(void *e0) {
     EffDraw *e = e0;
     EffDef *def;
@@ -1607,7 +1658,7 @@ void func_00342740(void *e0) {
     f32 p[3];
 
     select_cached_render_pipeline_mode(1);
-    reset_world_matrix();
+    reset_texture_matrix();
     def = e->def;
     md = def->model;
     flmatInit(&m);
@@ -1623,9 +1674,9 @@ void func_00342740(void *e0) {
     }
     flSetRenderState(0x19, (u32)&m3);
     if (e->flags & 0x400) {
-        publish_combined_render_mode(4, 1);
+        set_blend_mode(4, 1);
     } else {
-        publish_combined_render_mode(4, 5);
+        set_blend_mode(4, 5);
     }
     if (e->active == 0 || e->visible == 0 || !(e->flags & 0x8000)) {
         return;
@@ -1647,10 +1698,10 @@ void func_00342740(void *e0) {
         col |= (u32)(255.0f * e->col[2]);
     }
     if (pt->unk88 != 0) {
-        get_room_part_render_state(pt, &col);
+        apply_part_render_state(pt, &col);
     }
     for (i = 0; i < ((EffModel *)md)->parts[k].nTex; i++) {
-        memcpy(&mat, D_004BEEF0[*(u16 *)(md + 8 + pt->tex[i] * 2)], 0x4C);
+        memcpy(&mat, gMaterials[*(u16 *)(md + 8 + pt->tex[i] * 2)], 0x4C);
         if (e->flags & 0x80) {
             mat.col[3] = e->col[3];
         }
@@ -1678,11 +1729,11 @@ void func_00342740(void *e0) {
                     flmatGetTrans(p, e->mtx);
                 }
                 flmatInit(&m2);
-                cam[0] = D_00306338[0];
-                cam[1] = D_00306338[1];
-                cam[2] = D_00306338[2];
+                cam[0] = gCameraPos[0];
+                cam[1] = gCameraPos[1];
+                cam[2] = gCameraPos[2];
                 a = 0x10000 - get_pitch_between_points(p, cam);
-                b = func_00340140(p, cam);
+                b = get_yaw_between_points(p, cam);
                 flmatRotX33(&m2, flConvertStoR(a));
                 flmatRotY33(&m2, flConvertStoR(b));
             }
@@ -1695,21 +1746,21 @@ void func_00342740(void *e0) {
         }
         flmatInit(&m);
         flmatScaleVector33(&m, e->scale);
-        func_00340210(e->rot[0], e->rot[1], e->rot[2], &m);
+        Mtx_RotAngles(e->rot[0], e->rot[1], e->rot[2], &m);
         flmatMul33_2(&m, &m2);
         add_matrix_translation_xyz(&m, e->pos[0], e->pos[1], e->pos[2]);
         add_matrix_translation_xyz(&m, p[0], p[1], p[2]);
         if ((e->flags & 0x800) && (e->flags & 0x1000)) {
             flmatInvert(&m3, &m);
             flmatGetTrans(v, &m);
-            d[0] = D_00306338[0] - v[0];
-            d[1] = D_00306338[1] - v[1];
-            d[2] = D_00306338[2] - v[2];
+            d[0] = gCameraPos[0] - v[0];
+            d[1] = gCameraPos[1] - v[1];
+            d[2] = gCameraPos[2] - v[2];
             flvecApplyMat33(w, d, (f32 *)&m3);
             d[2] = 0.0f;
             d[1] = 0.0f;
             d[0] = 0.0f;
-            a = func_00340140(d, w);
+            a = get_yaw_between_points(d, w);
             flmatInit(&m3);
             flmatRotY33(&m3, flConvertStoR(a));
             flmatGetTrans(d, &m);
@@ -1720,7 +1771,7 @@ void func_00342740(void *e0) {
     } else {
         flmatInit(&m);
         if (e->flags & 0x800) {
-            flmatInvert(&m2, (Mat44 *)&D_003062E0);
+            flmatInvert(&m2, (Mat44 *)&gViewMatrix);
             if (e->mtx != NULL) {
                 flmatGetTrans(p, e->mtx);
             }
@@ -1731,7 +1782,7 @@ void func_00342740(void *e0) {
             flmatGetTrans(p, &m2);
         }
         flmatScaleVector33(&m, e->scale);
-        func_00340210(e->rot[0], e->rot[1], e->rot[2], &m);
+        Mtx_RotAngles(e->rot[0], e->rot[1], e->rot[2], &m);
         flmatMul33_2(&m, &m2);
         add_matrix_translation_xyz(&m, e->pos[0], e->pos[1], e->pos[2]);
         add_matrix_translation_xyz(&m, p[0], p[1], p[2]);
@@ -1774,10 +1825,11 @@ typedef struct {
     f32 alpha[0x20];    /* 0x50: per material */
 } EffPart;
 
-void compose_child_matrix_from_parent_camera_flags_and_pose_candidate(EffDraw *e, EffPart *p, u32 flags, Mat44 *m);
+void Effect_BuildPartMatrix(EffDraw *e, EffPart *p, u32 flags, Mat44 *m);
 
-/* Draws one queued part of an effect: its scroll, materials and matrix. */
-void func_00343030(DrawCb *cb) {
+/* Draws one queued part of an effect: its scroll, materials and matrix.
+   Both games. */
+void Effect_DrawQueuedPart(DrawCb *cb) {
     EffDraw *e;
     EffPart *p;
     EffDef *def;
@@ -1792,7 +1844,7 @@ void func_00343030(DrawCb *cb) {
     select_cached_render_pipeline_mode(1);
     p = cb->arg;
     e = p->eff;
-    reset_world_matrix();
+    reset_texture_matrix();
     def = e->def;
     md = def->model;
     flmatInit(&m);
@@ -1801,18 +1853,18 @@ void func_00343030(DrawCb *cb) {
     flmatMakeTrans(&m3, p->uv[0], p->uv[1], 0.0f);
     flSetRenderState(0x19, (u32)&m3);
     if (p->flags & 0x400) {
-        publish_combined_render_mode(4, 1);
+        set_blend_mode(4, 1);
     } else {
-        publish_combined_render_mode(4, 5);
+        set_blend_mode(4, 5);
     }
     if (e->active != 0 && e->visible != 0 && (p->flags & 0x8000)) {
         k = ((s16 (*)[16])(def->model + 0x1024))[p->frame][p->part];    /* the frame's part numbers */
         if ((*(RoomPart **)(md + 0x808))[k].model != -1 && (*(RoomPart **)(md + 0x808))[k].model != 0) {
             if ((*(RoomPart **)(md + 0x808))[k].unk88 != 0) {
-                get_room_part_render_state(&(*(RoomPart **)(md + 0x808))[k], NULL);
+                apply_part_render_state(&(*(RoomPart **)(md + 0x808))[k], NULL);
             }
             for (i = 0; i < (*(RoomPart **)(md + 0x808))[k].nTex; i++) {
-                memcpy(&mat, D_004BEEF0[*(u16 *)(md + 8 + (*(RoomPart **)(md + 0x808))[k].tex[i] * 2)], 0x4C);
+                memcpy(&mat, gMaterials[*(u16 *)(md + 8 + (*(RoomPart **)(md + 0x808))[k].tex[i] * 2)], 0x4C);
                 if (p->flags & 0x80) {
                     mat.col[3] = p->alpha[i];
                 }
@@ -1823,7 +1875,7 @@ void func_00343030(DrawCb *cb) {
                 }
                 flSetRenderState((u8)(i + 0x3A), (u32)&mat);
             }
-            compose_child_matrix_from_parent_camera_flags_and_pose_candidate(e, p, p->flags, &m2);
+            Effect_BuildPartMatrix(e, p, p->flags, &m2);
             flSetRenderState(0x1A, (u32)&m2);
             if ((*(RoomPart **)(md + 0x808))[k].unk90[0] == 2) {
                 route_global_light_publication(e->unk238, 1);
@@ -1842,15 +1894,17 @@ void func_00343030(DrawCb *cb) {
     }
 }
 
-void func_001CF7B0(void);
+void release_effect_movie(void);
 
-/* Lets go of the movie playing (func_001CF7B0). */
+/* Lets go of the movie playing (release_effect_movie).
+   File 1 only. */
 void func_003419C0(void) {
-    func_001CF7B0();
+    release_effect_movie();
 }
 
 
-/* A rotation matrix from three 16-bit angles, applied z, y, x (func_00340310 with flmatSetZYX33). */
+/* A rotation matrix from three 16-bit angles, applied z, y, x (func_00340310 with flmatSetZYX33).
+   Both games. */
 void build_zyx_rotation_matrix(s32 rx, s32 ry, s32 rz, Mat44 *m) {
     f32 x = flConvertStoR((u16)rx);
     f32 y = flConvertStoR((u16)ry);
@@ -1858,8 +1912,9 @@ void build_zyx_rotation_matrix(s32 rx, s32 ry, s32 rz, Mat44 *m) {
     flmatSetZYX33(m, x, y, flConvertStoR((u16)rz));
 }
 
-/* Sets the world matrix (render state 0x19) to a translation to pos. */
-void set_world_matrix_translation(f32 *pos) {
+/* Sets the texture matrix (render state 0x19) to a translation to pos.
+   Both games. */
+void set_texture_matrix_translation(f32 *pos) {
     Mat44 m;
 
     flmatMakeTrans(&m, pos[0], pos[1], pos[2]);
@@ -1869,10 +1924,11 @@ void set_world_matrix_translation(f32 *pos) {
 
 u16 get_matrix_yaw(const f32 *m);
 f32 flFraction(f32 x);
-extern f32 D_00306344[3];       /* the camera's target */
+extern f32 gCameraTarget[3];       /* the camera's target */
 
 /* The texture offsets (u, v) for an environment map seen on a surface at pos with normal angles rot
-   (0x10000 per turn). */
+   (0x10000 per turn).
+   Both games. */
 void get_env_map_offsets(f32 *pos, s16 *rot, f32 *mat, f32 *u, f32 *v) {
     u16 a;
     f32 x;
@@ -1884,18 +1940,20 @@ void get_env_map_offsets(f32 *pos, s16 *rot, f32 *mat, f32 *u, f32 *v) {
     a = get_matrix_yaw(mat);
     x = (f32)(u32)(u16)(0x10000 - rot[1]) / 65536.0f;
     y = (f32)(u32)(u16)(0x10000 - rot[0]) / 65536.0f;
-    c = (f32)(u32)func_00340140(D_00306344, D_00306338) / 65536.0f;
-    d = (f32)(u32)get_pitch_between_points(D_00306344, D_00306338) / 65536.0f;
-    func_00340140(pos, D_00306338);
-    get_pitch_between_points(pos, D_00306338);
+    c = (f32)(u32)get_yaw_between_points(gCameraTarget, gCameraPos) / 65536.0f;
+    d = (f32)(u32)get_pitch_between_points(gCameraTarget, gCameraPos) / 65536.0f;
+    get_yaw_between_points(pos, gCameraPos);
+    get_pitch_between_points(pos, gCameraPos);
     ofs = (f32)(s32)(u16)((0x10000 - a) << 2) / 65536.0f;
     *u = flFraction(ofs + (x + c));
     ofs = 0.0f;
     *v = flFraction(ofs + (y + d));
 }
 
-/* Sets the world matrix to a translation to the camera's environment map offsets for angles rot. */
-void set_env_map_world_matrix(f32 *pos, s16 *rot) {
+/* Sets the texture matrix (render state 0x19) to the environment map offsets for angles rot seen from the camera,
+   each multiplied by 5.
+   Both games. */
+void set_env_map_texture_matrix(f32 *pos, s16 *rot) {
     f32 x;
     f32 c;
     f32 y;
@@ -1905,8 +1963,8 @@ void set_env_map_world_matrix(f32 *pos, s16 *rot) {
 
     x = (f32)(u32)(u16)(0x10000 - rot[1]) / 65536.0f;
     y = (f32)(u32)(u16)(0x10000 - rot[0]) / 65536.0f;
-    c = (f32)(u32)func_00340140(D_00306344, D_00306338) / 65536.0f;
-    d = (f32)(u32)get_pitch_between_points(D_00306344, D_00306338) / 65536.0f;
+    c = (f32)(u32)get_yaw_between_points(gCameraTarget, gCameraPos) / 65536.0f;
+    d = (f32)(u32)get_pitch_between_points(gCameraTarget, gCameraPos) / 65536.0f;
     x *= 5.0f;
     c *= 5.0f;
     y *= 5.0f;
@@ -1917,8 +1975,10 @@ void set_env_map_world_matrix(f32 *pos, s16 *rot) {
     flSetRenderState(0x19, (u32)&m);
 }
 
-/* Sets the world matrix to a translation to the two values get_env_map_offsets gives for pos, rot and mat. */
-void set_env_map_world_matrix_at(f32 *pos, s16 *rot, f32 *mat) {
+/* Sets the texture matrix (render state 0x19) to a translation to the two offsets get_env_map_offsets gives for pos,
+   rot and mat.
+   Both games. */
+void set_env_map_texture_matrix_at(f32 *pos, s16 *rot, f32 *mat) {
     Mat44 m;
     f32 u;
     f32 v;
@@ -1929,10 +1989,12 @@ void set_env_map_world_matrix_at(f32 *pos, s16 *rot, f32 *mat) {
     flSetRenderState(0x19, (u32)&m);
 }
 
-/* A sorted part's drawing (a draw callback): lit by where its object is (players and enemies by a bone,
-   things by 100 above their place), then its materials, through its own matrix. */
 #pragma push
 #pragma optimization_level 4
+/* A sorted part's drawing (a draw callback): lit by where its object is (players and enemies by a bone,
+   things by 100 above their place), then its materials, through its own matrix.
+   match: needs `optimization_level 4` to reproduce the original's code.
+   Both games. */
 void draw_sorted_part(DrawCb *cb) {
     Slot1468 *model;
     SortedPart *s;
@@ -1950,12 +2012,12 @@ void draw_sorted_part(DrawCb *cb) {
     case 0:
     case 1:
         flmatGetTrans(pos, (void *)o->model->unk82C);
-        select_top_two_eligible_lights(pos, o->unk175);
+        select_top_two_eligible_lights(pos, o->floorSubKind);
         break;
     case 2:
-        *(Vec3 *)pos = *(Vec3 *)o->unk38;
+        *(Vec3 *)pos = *(Vec3 *)o->pos;
         pos[1] += 100.0f;
-        select_top_two_eligible_lights(pos, o->unk175);
+        select_top_two_eligible_lights(pos, o->floorSubKind);
         break;
     }
     /* match: the part's offset is a named local, which the compiler puts first in the sum */
@@ -1964,7 +2026,7 @@ void draw_sorted_part(DrawCb *cb) {
     part = (ModelPart *)model->buf;
     part = (ModelPart *)(off + (s32)part);
     if ((u8)part->lit != 0) {
-        get_room_part_render_state((RoomPart *)part, NULL);
+        apply_part_render_state((RoomPart *)part, NULL);
     } else {
         set_model_render_defaults();
     }
@@ -1974,9 +2036,9 @@ void draw_sorted_part(DrawCb *cb) {
     } else {
         flSetRenderState(0x5E, 0x32);
     }
-    set_world_matrix_translation(&s->envU);
+    set_texture_matrix_translation(&s->envU);
     for (i = 0; i < ((ModelPart *)model->buf)[s->part].nmats; i++) {
-        flSetRenderState((u8)(i + 0x3A), (u32)D_004BEEF0[model->ids[((ModelPart *)model->buf)[s->part].mats[i]]]);
+        flSetRenderState((u8)(i + 0x3A), (u32)gMaterials[model->ids[((ModelPart *)model->buf)[s->part].mats[i]]]);
     }
     flSetRenderState(0x1A, (u32)&s->m);
     flSetRenderState(0x6C, 1);
@@ -1984,9 +2046,11 @@ void draw_sorted_part(DrawCb *cb) {
 }
 #pragma pop
 
-/* As draw_sorted_part, for a skinned part: it hands the part's glow work area over instead of a matrix. */
 #pragma push
 #pragma optimization_level 4
+/* As draw_sorted_part, for a skinned part: it hands the part's glow work area over instead of a matrix.
+   match: needs `optimization_level 4` to reproduce the original's code.
+   Both games. */
 void draw_sorted_skinned_part(DrawCb *cb) {
     Slot1468 *model;
     SortedPart *s;
@@ -2004,19 +2068,19 @@ void draw_sorted_skinned_part(DrawCb *cb) {
     case 0:
     case 1:
         flmatGetTrans(pos, (void *)o->model->unk82C);
-        select_top_two_eligible_lights(pos, o->unk175);
+        select_top_two_eligible_lights(pos, o->floorSubKind);
         break;
     case 2:
-        *(Vec3 *)pos = *(Vec3 *)o->unk38;
+        *(Vec3 *)pos = *(Vec3 *)o->pos;
         pos[1] += 100.0f;
-        select_top_two_eligible_lights(pos, o->unk175);
+        select_top_two_eligible_lights(pos, o->floorSubKind);
         break;
     }
     off = s->part * sizeof(ModelPart);
     part = (ModelPart *)model->buf;
     part = (ModelPart *)(off + (s32)part);
     if ((u8)part->lit != 0) {
-        get_room_part_render_state((RoomPart *)part, NULL);
+        apply_part_render_state((RoomPart *)part, NULL);
     } else {
         set_model_render_defaults();
     }
@@ -2026,11 +2090,11 @@ void draw_sorted_skinned_part(DrawCb *cb) {
     } else {
         flSetRenderState(0x5E, 0x32);
     }
-    set_world_matrix_translation(&s->envU);
+    set_texture_matrix_translation(&s->envU);
     for (i = 0; i < ((ModelPart *)model->buf)[s->part].nmats; i++) {
-        flSetRenderState((u8)(i + 0x3A), (u32)D_004BEEF0[model->ids[((ModelPart *)model->buf)[s->part].mats[i]]]);
+        flSetRenderState((u8)(i + 0x3A), (u32)gMaterials[model->ids[((ModelPart *)model->buf)[s->part].mats[i]]]);
     }
-    flSetMatrixList(model->unk818 + s->part * 0x42, func_00344AB0(s->glow));
+    flSetMatrixList(model->unk818 + s->part * 0x42, Model_GetSkinWorkArea(s->glow));
     flExecuteClay(((ModelPart *)model->buf)[s->part].group, 0);
 }
 #pragma pop
@@ -2054,13 +2118,15 @@ typedef struct {
 
 void draw_object_model_cb(DrawCb *cb);
 void draw_object_model(void *obj);
-s32 enqueue_callback_work_by_camera_distance(void *fn, void *arg, f32 *pos);
+s32 DrawCb_AddByCameraDistance(void *fn, void *arg, f32 *pos);
 
 void sample_position_sector(f32 *pos);
 void flSetSkinTransMatrixList(s32 h, u32 a);
 
-/* Draws o: sorted (by its third block's place, or its own) when a shown part has a render block. */
-void draw_object(void *obj) {
+/* Draws an object that has its own model (type 10): sorted (by its third block's place, or its own) when a
+   shown part has a render block.
+   Both games. */
+void draw_own_model_object(void *obj) {
     OwnModelObj *o = obj;
     f32 pos[3];
     ModelPart *part;
@@ -2085,13 +2151,14 @@ void draw_object(void *obj) {
         } else {
             *(Vec3 *)pos = *(Vec3 *)o->pos;
         }
-        enqueue_callback_work_by_camera_distance(draw_object_model_cb, o, pos);
+        DrawCb_AddByCameraDistance(draw_object_model_cb, o, pos);
     } else {
         draw_object_model(o);
     }
 }
 
-/* Draws an object's own model with its skin matrices, the parts with a render block environment mapped. */
+/* Draws an object's own model with its skin matrices, the parts with a render block environment mapped.
+   Both games. */
 void draw_object_model(void *obj) {
     OwnModelObj *o = obj;
     ModelPart *part;
@@ -2116,32 +2183,34 @@ void draw_object_model(void *obj) {
     flSetRenderState(0x19, (u32)&mat);
     flSetRenderState(0x5E, 0x32);
     flSetRenderState(0x67, -1);
-    h = func_00344AB0(0xFF);
-    flSetSkinTransMatrixList(h, *m->unk0);
+    h = Model_GetSkinWorkArea(0xFF);
+    flSetSkinTransMatrixList(h, *m->blocks);
     *(Quad16 *)rot = *(Quad16 *)o->rot;
     rot[1] = get_matrix_yaw((f32 *)o->bones[2]);
     for (i = 0; i < m->nparts; i++) {
         part = &((ModelPart *)m->buf)[i];
         if (part->group != -1 && part->group != 0 && o->shown[i] != 0) {
             for (j = 0; j < ((ModelPart *)m->buf)[i].nmats; j++) {
-                flSetRenderState((u8)(j + 0x3A), (u32)D_004BEEF0[m->ids[((ModelPart *)m->buf)[i].mats[j]]]);
+                flSetRenderState((u8)(j + 0x3A), (u32)gMaterials[m->ids[((ModelPart *)m->buf)[i].mats[j]]]);
             }
             if ((u8)((ModelPart *)m->buf)[i].lit != 0) {
-                get_room_part_render_state((RoomPart *)&((ModelPart *)m->buf)[i], NULL);
+                apply_part_render_state((RoomPart *)&((ModelPart *)m->buf)[i], NULL);
             } else {
                 set_model_render_defaults();
             }
             flSetMatrixList(m->unk818 + i * 0x42, h);
             if ((u8)((ModelPart *)m->buf)[i].lit != 0) {
                 flmatGetTrans(pos, o->bones[2]);
-                set_env_map_world_matrix(pos, rot);
+                set_env_map_texture_matrix(pos, rot);
             }
             flExecuteClay(((ModelPart *)m->buf)[i].group, 0);
         }
     }
 }
 
-/* A drawing callback's wrapper for draw_object_model. */
+/* draw_object_model_cb: draw object model callback.
+   A drawing callback's wrapper for draw_object_model.
+   Both games. */
 void draw_object_model_cb(DrawCb *cb) {
     draw_object_model(cb->arg);
 }

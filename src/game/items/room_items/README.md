@@ -16,10 +16,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `ItemSlot_New` | A free item slot (not 0), set up for item id at place |
 | `Item_LoadPlacesOnline` | Placements, online: per spot three picks {id, count, weight %} |
 | `Item_LoadPlacesOffline` | Placements, offline: one {id, count} per spot (table 0x10 + difficulty) |
-| `Item_LoadRoomFile` | The room's item file: {types, spots, D_00716100}, each {offset, count} |
-| `Item_LoadTypes` | Item types: {3, n, m, k, offsets of n \* 0x18 (D_00716980), n \* 4, k \* 4, m \* 2} |
+| `Item_LoadRoomFile` | The room's item file: {types, spots, gItemTypeProps}, each {offset, count} |
+| `Item_LoadTypes` | Item types: {3, n, m, k, offsets of n \* 0x18 (gItemInfo), n \* 4, k \* 4, m \* 2} |
 | `Item_LoadSpots` | Item spots ({3, n, n spots}): each fills the slot placed at its place |
-| `copy_counted_resource_property_rows` | Copies p's {count, count 8-byte entries} to D_00716100 |
+| `copy_counted_resource_property_rows` | Copies p's {count, count 8-byte entries} to gItemTypeProps |
 | `Item_GiveNpcItems` | Gives each player running an NPC model (below 0x99) the item D_006EF550 lists for it |
 | `ItemObj_New` | A new thing for item id |
 | `ItemObj_RemakeRoom` | The room's item things again (from the slots), and the items lying in this scenario |
@@ -95,7 +95,7 @@ Drafts that do not match the game yet: `publish_actor_resource_contact_candidate
 
 | Function | What it does |
 |---|---|
-| `Item_ReloadRoom` | Reloads the room's item data: runs the loader func_00565CF0 or func_00565B10 for the current room (by is_idle), then the item file's, and, when bit 0 of the ... |
+| `Item_ReloadRoom` | Reloads the room's item data: runs the loader func_00565CF0 or func_00565B10 for the current room (by is_session_offline), then the item file's, and, when bit ... |
 | `Item_LoadRoomFile` | Loads the room's item data file (by the image decoder in mode 0, from the scenario archive otherwise) and hands its three tables (item types, item spots, ... |
 | `func_005677F0` | Counts a timer down and, when it reaches zero, switches the entry to its next update routine |
 

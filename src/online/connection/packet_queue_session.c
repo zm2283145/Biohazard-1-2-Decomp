@@ -13,10 +13,11 @@ int CngSessionStatGet(CNGP2P *s);
 
 void CngNetMcsP2PPoll(CNGP2P *p);
 
-void CngExitSession_online(CNGP2P *p);
+void CngExitSession_online();
 void CngExitSession(CNGP2P *p);
 
-/* Rewinds the send buffer, and the command buffer when its position was unset. */
+/* Rewinds the send buffer, and the command buffer when its position was unset.
+   Both games. */
 // src: MH1 0x0022ED30
 void CngNetAQSendBuffReset(CNGAQ *q) {
     if (q->rcur == 0) {
@@ -25,25 +26,33 @@ void CngNetAQSendBuffReset(CNGAQ *q) {
     q->scur = q->sbuf;
 }
 
-/* Starts the online session of a command queue. */
+/* CngNetAQSessionInit_online: in-game network library, net online packet queue session set up online.
+   Starts the online session of a command queue.
+   Both games. */
 // src: MH1 0x0022ED60
 void CngNetAQSessionInit_online(CNGAQ *q) {
     CngSessionStart_online(&q->p2p);
 }
 
-/* Leaves the session of a command queue. */
+/* CngNetAQSessionExit: in-game network library, net online packet queue session exit.
+   Leaves the session of a command queue.
+   Both games. */
 // src: MH1 0x0022ED70
 void CngNetAQSessionExit(CNGAQ *q) {
     CngExitSession(&q->p2p);
 }
 
-/* Leaves the online session of a command queue. */
+/* CngNetAQSessionExit_online: in-game network library, net online packet queue session exit online.
+   Leaves the online session of a command queue.
+   Both games. */
 // src: MH1 0x0022ED80
 void CngNetAQSessionExit_online(CNGAQ *q) {
     CngExitSession_online(&q->p2p);
 }
 
-/* Returns 1 when the session is running (status 3), and 0 otherwise. */
+/* CngNetAQSessionWait: in-game network library, net online packet queue session wait.
+   Returns 1 when the session is running (status 3), and 0 otherwise.
+   Both games. */
 // src: MH1 0x0022ED90
 int CngNetAQSessionWait(CNGAQ *q) {
     /* match: the same goto as CngNetAQPoll below; a plain if/return folds into xori/sltiu */
@@ -55,13 +64,17 @@ stopped:
     return 0;
 }
 
-/* Checks whether the session is running (calls CngNetAQSessionWait). */
+/* CngNetAQSessionCheck: in-game network library, net online packet queue session check.
+   Checks whether the session is running (calls CngNetAQSessionWait).
+   Both games. */
 // src: MH1 0x0022EDD0
 int CngNetAQSessionCheck(CNGAQ *q) {
     return CngNetAQSessionWait(q);
 }
 
-/* Runs the session a step and counts it; 1 while the session is running (state 3). */
+/* CngNetAQPoll: in-game network library, net online packet queue poll.
+   Runs the session a step and counts it; 1 while the session is running (state 3).
+   Both games. */
 // src: MH1 0x0022EDE0
 int CngNetAQPoll(CNGAQ *q) {
     CngNetMcsP2PPoll(&q->p2p);

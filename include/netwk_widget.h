@@ -4,35 +4,35 @@
 #include "common.h"
 
 typedef struct NetWidget {
-    u8 unk0;                    /* 0x00: set when in use */
-    u8 unk1;                    /* 0x01: set when drawn */
-    u8 unk2;                    /* 0x02 */
+    u8 inUse;                    /* 0x00: set when in use */
+    u8 drawn;                    /* 0x01: set when drawn */
+    u8 channel;                 /* 0x02: its channel (0x4C closes every channel's widgets) */
     s8 unk3;                    /* 0x03 */
-    s8 unk4;                    /* 0x04 */
+    s8 step;                    /* 0x04 */
     u8 unk5[3];
     s8 unk8;                    /* 0x08 */
     s8 unk9;                    /* 0x09 */
     u8 unkA;
     s8 unkB;                    /* 0x0B */
-    void *unkC;                 /* 0x0C: its task */
+    void *task;                 /* 0x0C: its task */
     void *unk10;                /* 0x10: depends on the widget; list widgets: the chosen line of the watched page */
     s16 unk14;                  /* 0x14 */
     s16 unk16;                  /* 0x16 */
     u8 unk18[0x22 - 0x18];
-    s16 unk22;                  /* 0x22 */
-    u16 unk24;                  /* 0x24: flags */
-    s16 unk26;                  /* 0x26 */
-    s16 unk28;                  /* 0x28 */
+    s16 pic;                    /* 0x22: its picture's number (the room header widget uses the top bits as flags) */
+    u16 flags;                  /* 0x24: flags */
+    s16 x;                  /* 0x26 */
+    s16 y;                  /* 0x28 */
     u8 unk2A[2];
-    u32 unk2C;                  /* 0x2C: a colour */
+    u32 colour;                  /* 0x2C: a colour */
     s32 unk30;                  /* 0x30 */
     s32 unk34;                  /* 0x34 */
     s8 unk38;                   /* 0x38 */
     u8 unk39;
-    s16 unk3A;                  /* 0x3A: how far unk40 moves back each frame */
+    s16 fadeSpeed;                  /* 0x3A: how far unk40 moves back each frame */
     s16 unk3C;                  /* 0x3C: a size */
     s16 unk3E;                  /* 0x3E */
-    s16 unk40;                  /* 0x40: 0-0x3F */
+    s16 fade;                  /* 0x40: 0-0x3F */
     s16 unk42;                  /* 0x42 */
     s16 unk44;                  /* 0x44 */
     s16 unk46;                  /* 0x46 */

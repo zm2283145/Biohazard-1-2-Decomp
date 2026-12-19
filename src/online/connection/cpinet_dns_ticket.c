@@ -10,7 +10,9 @@ s16 Ave_DnsGetTicket(char *name);
 
 s16 Ave_DnsReleaseTicket(s16 id);
 
-/* Asks the network library for a DNS ticket; any failure is returned as -1. */
+/* CpInetDnsGetTicket: network layer, DNS get ticket.
+   Asks the network library for a DNS ticket; any failure is returned as -1.
+   Both games. */
 // src: MH1 0x00235AD0
 s16 CpInetDnsGetTicket(char *name) {
     s16 r = Ave_DnsGetTicket(name);
@@ -24,7 +26,9 @@ s16 CpInetDnsGetTicket(char *name) {
     return r;
 }
 
-/* Gives a DNS ticket back to the network library; any failure is returned as -1. */
+/* CpInetDnsReleaseTicket: network layer, DNS release ticket.
+   Gives a DNS ticket back to the network library; any failure is returned as -1.
+   Both games. */
 // src: MH1 0x00235B20
 s16 CpInetDnsReleaseTicket(s16 id) {
     s16 r = Ave_DnsReleaseTicket(id);

@@ -4,7 +4,7 @@
    notes below are that file's. */
 #include "common.h"
 
-void func_001B7130(char *s);
+void draw_text_no_shadow(char *s);
 s32 classify_font_char_span(char *s);
 void set_active_font_cursor_xy(s32 x, s32 y);
 char *copy_angle_tag_contents(char *s, char *tag);
@@ -12,7 +12,8 @@ char *copy_font_char_run(char *s, char *out);
 void apply_color_tag_palette(u8 *tag);
 
 /* Draws a line of tagged text ("<Cn>" sets colour n) at (x, y); with max > 0 only its first max characters.
-   Returns how many characters were drawn when it stopped early, else 0. */
+   Returns how many characters were drawn when it stopped early, else 0.
+   File 2 only. */
 s32 draw_tagged_text_line(s32 x, s32 y, char *s, s32 max) {
     char text[0x8C];
     char one[4];
@@ -28,7 +29,7 @@ s32 draw_tagged_text_line(s32 x, s32 y, char *s, s32 max) {
         if ((p = copy_angle_tag_contents(s, text)) == NULL) {
             s = copy_font_char_run(s, text);
             if (max == 0) {
-                func_001B7130(text);
+                draw_text_no_shadow(text);
             } else {
                 p = text;
                 q = one;
@@ -38,7 +39,7 @@ s32 draw_tagged_text_line(s32 x, s32 y, char *s, s32 max) {
                         *q++ = *p++;
                     }
                     *q = 0;
-                    func_001B7130(one);
+                    draw_text_no_shadow(one);
                     count++;
                     q = one;
                     if (count >= max) {

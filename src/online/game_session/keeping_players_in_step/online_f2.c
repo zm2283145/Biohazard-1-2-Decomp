@@ -1,5 +1,6 @@
 /* FILE 2 ONLY | online > game session > keeping players in step > online_f2.c */
-/* Online. */
+/* Online, File 2 only: the licker's saved-pose check (Licker_CheckSavedPose, slot 0 of the per-type table), the
+   reaction 0x2B step 0xB9 (Reaction2B_EnterStepB9) and the script command 0xE5, end if (Scr_EndIfF2). */
 
 #include "common.h"
 #include "actor_f2.h"
@@ -8,18 +9,18 @@
 #include "zonerec.h"
 #include "vu0.h"
 
-void func_00340560(f32 *out, f32 *a, f32 *b);
+void Vec3_Sub(f32 *out, f32 *a, f32 *b);
 void Char_SaveStart(DrawObjFull *o);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 s32 random_number(s32 n);
 
 extern u8 D_00491291[];
-extern s32 D_0048BEE8[];
+extern s32 gScriptIfDepth[];
 
-/* Prepares the way back to the saved position (interpolate_received_actor_transform...): returns 1, with the distance
-   and turn to go and unkCE2 set beyond 200 units, when the saved action is 1, substate 0 to 10, and the place is over
-   10 and under 500 units away. */
-s32 prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate(ActorF2 *o) {
+/* Tells whether a licker can glide to the pose another player sent: it has one in action 1 with step 0 to 10 and is
+   more than 10 and less than 500 units away. It keeps the way there, the turn and whether it is more than 200 away.
+   File 2 only. */
+s32 Licker_CheckSavedPose(ActorF2 *o) {
     f32 d;
     s32 r = 0;
 
@@ -38,7 +39,7 @@ s32 prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_can
                 case 8:
                 case 9:
                 case 10:
-                    func_00340560(o->unkCC8, o->unkCBC, o->pos);
+                    Vec3_Sub(o->unkCC8, o->unkCBC, o->pos);
                     d = flvecCalcLength(o->unkCC8);
                     o->unkCD8 = o->unkCD6 - o->rot[1];
                     if (d <= 10.0f || d >= 500.0f) {
@@ -58,9 +59,10 @@ s32 prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_can
     return r;
 }
 
-/* Puts the actor in action 1, substate 0xB9, saves its start state, picks a random variant and publishes the
-   change. */
-void func_00601C60(Thing *t) {
+/* Reaction 0x2B: puts the character in step 0xB9 of action 1, saves where it starts, picks a random variant and
+   sends its state to the other players.
+   File 2 only. */
+void Reaction2B_EnterStepB9(Thing *t) {
     t->act[0] = 1;
     t->act[1] = 0xB9;
     t->act[2] = 0;
@@ -70,8 +72,11 @@ void func_00601C60(Thing *t) {
     serialize_actor_state_message_candidate((DrawObjFull *)t, 1);
 }
 
-/* Counts one off the session counter for the current index. */
-s32 func_006709C0(void) {
-    D_0048BEE8[D_00491291[0]] -= 1;
+/* Scr_EndIfF2: room script command end if.
+   Script command 0xE5, end if: closes one level of the script's if nesting by lowering the depth counter. File 1
+   raises it instead, which its skip tests tolerate.
+   File 2 only. */
+s32 Scr_EndIfF2(void) {
+    gScriptIfDepth[D_00491291[0]] -= 1;
     return 0;
 }

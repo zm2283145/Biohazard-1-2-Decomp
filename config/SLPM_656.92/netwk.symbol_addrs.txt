@@ -38,7 +38,8 @@ widget_alpha_fade_out = 0x00547460; // type:func
 // src: PAL-SERVER netwk 0x005B0750 GUESS (confidence: high)
 widget_alpha_fade_in = 0x00547550; // type:func
 PlazaList_ReadPlayerCounts = 0x00547750; // type:func guess
-RoomScreen_AskJoinCount = 0x0054D480; // type:func guess
+// src: BEHAVIOUR copies the two entered-player counts out of CnetSys_w.room (cnLBS_Get_MatchEntryJoinUser); sends nothing to the server
+RoomScreen_ReadJoinCount = 0x0054D480; // type:func guess
 // src: PAL-SERVER netwk 0x005B8E40 GUESS (confidence: high)
 spawn_message_widget_with_data = 0x005502D0; // type:func
 draw_yes_no_cursor = 0x00551530; // type:func guess
@@ -67,8 +68,8 @@ net_screens_start_stop = 0x0058AD70; // type:func guess
 stub_return_zero = 0x0058E050; // type:func
 // src: MH1-SYM 0x0010CAE0
 NetTask_Frame = 0x005941E0; // type:func
-// src: PAL-SERVER netwk 0x005F42C0 GUESS (confidence: high)
-load_resource_set = 0x00594410; // type:func
+// src: BEHAVIOUR loads netwk.tex and hands the nine pictures' cache handles back in two lists (7 and 2); a draft (review-58)
+NetScreens_LoadTextures = 0x00594410; // type:func
 // src: PAL-SERVER netwk 0x005F4B80 GUESS (confidence: high)
 softkbd_try_open = 0x005A2CB0; // type:func
 // src: PAL-SERVER netwk 0x005F58C0 GUESS (confidence: high)
@@ -108,8 +109,8 @@ room_subpage_dispatcher = 0x005ADBC0; // type:func
 RoomPage_StepAskMembers = 0x005ADD00; // type:func guess
 // src: BEHAVIOUR moves the room shown to the next or previous one with the shoulder buttons; 1 when it changed
 RoomList_ShiftShown = 0x005AEB90; // type:func guess
-// src: PAL-SERVER netwk 0x00607FE0 GUESS (confidence: medium)
-draw_cb_pick_position_by_sel = 0x005B5D90; // type:func
+// src: BEHAVIOUR read the code and its callers (review 57 fixes)
+set_area_marker_colour = 0x005B5D90; // type:func
 // src: PAL-SERVER netwk 0x00608760 GUESS (confidence: medium)
 apply_option_flags = 0x005B64E0; // type:func
 // src: BEHAVIOUR screen 10: reloads the lobby's web page and goes on when it has loaded
@@ -149,14 +150,14 @@ Mailbox_BuildWidgets = 0x005CDB70; // type:func guess
 // src: PAL-SERVER netwk 0x00629D00 GUESS (confidence: high)
 ui_alloc_render_record = 0x005CDE20; // type:func
 WriteMail_StepSetup = 0x005CE800; // type:func guess
-// src: PAL-SERVER netwk 0x0062A8C0 GUESS (confidence: medium)
-name_entry_kbd_menu = 0x005CEA40; // type:func
-// src: PAL-SERVER netwk 0x0062B020 GUESS (confidence: medium)
-name_entry_kbd_menu2 = 0x005CF1E0; // type:func
+// src: only caller is WriteMail_Step (state 2): asks yes or no before sending the mail
+WriteMail_StepConfirmSend = 0x005CEA40; // type:func
+// src: only caller is WriteMail_Step (state 5): asks yes or no, on yes empties the chosen recipient
+WriteMail_StepConfirmRemoveRecipient = 0x005CF1E0; // type:func
 // src: PAL-SERVER netwk 0x0062B500 GUESS (confidence: high)
-text_tag_substitute = 0x005CF670; // type:func
+Message_StripTags = 0x005CF670; // type:func
 // src: PAL-SERVER netwk 0x0062B620 GUESS (confidence: high)
-copy_tag_until_gt = 0x005CF790; // type:func
+Message_ReadTag = 0x005CF790; // type:func
 UserSearch_RunSearch = 0x005CFF50; // type:func guess
 UserSearch_StepStartSearch = 0x005CFFE0; // type:func guess
 JoinFound_Run = 0x005D0540; // type:func guess
@@ -271,8 +272,8 @@ MsgPage_DrawCentred = 0x00552810; // type:func guess
 MessageLine_SetDrawOrder = 0x005528D0; // type:func guess
 // src: BEHAVIOUR draws a message page centred and moved down
 MsgPage_DrawCentredShifted = 0x00552920; // type:func guess
-// src: TWIN File 1 Html_AttrInputChecked, the same code
-Html_AttrInputChecked = 0x00580F60; // type:func
+// src: MH1-SYM MH1 proven match; Capcom's name replaces the job's own
+read_input_checked_attribute = 0x00580F60; // type:func
 // src: BEHAVIOUR File 2's copy of File 1's upload_bmp_palette_to_clut
 upload_bmp_palette_to_clut = 0x005BE110; // type:func guess
 // File 2's own addresses for data the two games' shared browser files use
@@ -316,11 +317,16 @@ Browser_LeaveRetry = 0x00565ED0; // type:func guess
 Browser_SetupDialog = 0x00565FA0; // type:func guess
 Browser_IsDialogIdle = 0x005660D0; // type:func guess
 Browser_ClearMode = 0x00567D50; // type:func guess
-tagAct_ignore = 0x0057FD80; // type:func guess
-tagAct_alt_expand = 0x005807A0; // type:func guess
-tagAct_alt_keep = 0x00580B00; // type:func guess
-tagAct_end_nothing = 0x005812E0; // type:func guess
-tagAct_color_keep = 0x00581560; // type:func guess
+// src: MH1-SYM MH1 proven match; Capcom's name replaces the job's own
+ignore_tag = 0x0057FD80; // type:func guess
+// src: TWIN File 1's read_image_alt_attribute: the same job, the ALT attribute copied into imgAlt with its entities turned into characters
+read_image_alt_attribute = 0x005807A0; // type:func guess
+// src: TWIN File 1's read_area_alt_attribute: the same job, the ALT attribute copied into the area's alt text
+read_area_alt_attribute = 0x00580B00; // type:func guess
+// src: MH1-SYM MH1 proven match; Capcom's name replaces the job's own
+ignore_tag_end = 0x005812E0; // type:func guess
+// src: TWIN File 1's read_font_color_attribute: the same job, the COLOR attribute copied into fontAttr.color
+read_font_color_attribute = 0x00581560; // type:func guess
 count_held_button = 0x0058BA30; // type:func guess
 Net_work_move = 0x0058D550; // type:func
 Net_trans_set = 0x0058D560; // type:func
@@ -426,4 +432,24 @@ RoomList_Open = 0x005D1CB0; // type:func guess
 Room_StepMakeAndEnter = 0x005D1F00; // type:func guess
 Room_RunWaiting = 0x005D2680; // type:func guess
 Room_TakeEnterLevelsAnswer = 0x005D3770; // type:func guess
+// src: BEHAVIOUR name_entry_f2.c: for each of the three targets with an id calls func_0055F230 with WriteMail_TakeSendAnswer, then waits for a button
+send_mail_to_targets = 0x005CECD0; // type:func
+// src: BEHAVIOUR same file: moves the screen's sub-step on
+advance_lobby_sub_step = 0x005AE320; // type:func
+// src: BEHAVIOUR online_results_and_rankings_short_f2.c: moves the file download's sub-step (D_006354A2) on
+advance_download_sub_step = 0x00545B30; // type:func
+// src: BEHAVIOUR same code as the shared handler named in the row; File 2 had it under its address only
+add_nbsp_entity = 0x00581F20;  // type:func
+// src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
+close_open_select_list = 0x00567D60;  // type:func
+// src: BEHAVIOUR page layout and drawing helpers: the comment above it and the body say what it does
+check_pointer_move_allowed = 0x0056A1D0;  // type:func
+// src: TWIN File 1's Dialog_SaveLogin: the same dialog step, a call of func_005D5960 that writes the changed account
+Dialog_SaveLogin = 0x00567360; // type:func guess
+// src: TWIN File 1's Prim_Sprite: Prim_DrawSprite passes its filled sprite record to it in File 2 too
+Prim_Sprite = 0x00575600; // type:func guess
+// src: TWIN File 1's Dialog_NoStep: the same empty body, at the same place in the dialog mode table (gDialogModeSteps entry 8, read from the linked ELF)
+Dialog_NoStep = 0x00567B00; // type:func guess
+// src: TWIN File 1's Dialog_EmptyStep: the same empty body, at the same place in the dialog run table (gDialogRunSteps entry 2, read from the linked ELF)
+Dialog_EmptyStep = 0x0056D830; // type:func guess
 rmtbl = 0x005E57A0;

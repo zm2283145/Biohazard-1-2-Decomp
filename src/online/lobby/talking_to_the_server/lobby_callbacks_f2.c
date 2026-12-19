@@ -4,59 +4,62 @@
 #include "capcom/types_4.h"
 #include "netwk_front.h"
 
-extern s8 D_0062E230[], D_0062E23E[], D_0062E23F[], D_0062E240[];
-extern u8 D_0062E65B[], D_0062DCC0[], D_00630BD4[];
+extern s8 gNetFront[], gNetFrontStep[], gNetFrontStep2[], gNetFrontStep3[];
+extern u8 gNetFrontAwaitedRequest[], gLobbyFloor[], D_00630BD4[];
 extern NetPlazaInfo PlazaInfo[];
 void *memset(void *, int, unsigned int);
 void request_modal_close_by_id_or_all_marker(s32);
 void reset_to_frontend_mode_11(NetFrontWork *);
-void func_0055BA20(u16, char *, char *, u8 *);
-void func_0055A700(u16, u8 *);
+void cnLBS_Get_RoomMemberList(u16, char *, char *, u8 *);
+void Lobby_ReadRoomJoinedUsers(u16, u8 *);
 
 /* The answer to entering a lobby: on success the lobby screen goes on to its next part, else it closes message 0x4C
-   and returns to front-end screen 11. */
+   and returns to front-end screen 11.
+   File 2 only. */
 void func_005D1B80(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == 5) {
-        D_0062E65B[0] = 0;
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 5) {
+        gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
-            D_0062E23F[0] = 0;
-            D_0062E240[0] = 0;
-            D_0062E23E[0]++;
+            gNetFrontStep2[0] = 0;
+            gNetFrontStep3[0] = 0;
+            gNetFrontStep[0]++;
         } else {
             request_modal_close_by_id_or_all_marker(0x4C);
-            reset_to_frontend_mode_11((NetFrontWork *)D_0062E230);
+            reset_to_frontend_mode_11((NetFrontWork *)gNetFront);
         }
     }
 }
 
 /* The answer to the room's member list: clears the four member slots, then fills each with a member's id, handle and
-   details. */
+   details.
+   File 2 only. */
 void func_005D3530(NetResult res) {
     s32 i;
 
-    if (D_0062E230[0] != 6 && D_0062E230[0] == 0xE) {
-        D_0062E240[0]++;
+    if (gNetFront[0] != 6 && gNetFront[0] == 0xE) {
+        gNetFrontStep3[0]++;
         memset(D_00630BD4, 0, 0xEA0);
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
-                u8 *r = (u8 *)D_0062E230 + i * 0x3A8;
+                u8 *r = (u8 *)gNetFront + i * 0x3A8;
 
-                func_0055BA20(i, (char *)r + 0x2E6C, (char *)r + 0x2E74, r + 0x2E88);
+                cnLBS_Get_RoomMemberList(i, (char *)r + 0x2E6C, (char *)r + 0x2E74, r + 0x2E88);
             }
         }
     }
 }
 
 /* The answer to asking how many players are in a room: stores the count in that room's PlazaInfo entry, or 0 when it
-   failed. */
+   failed.
+   File 2 only. */
 void func_005D35E0(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E230[0] == 0xE) {
+    if (gNetFront[0] != 6 && gNetFront[0] == 0xE) {
         s32 n;
 
-        D_0062E240[0]++;
-        n = D_0062DCC0[0];
+        gNetFrontStep3[0]++;
+        n = gLobbyFloor[0];
         if (res.val == 0) {
-            func_0055A700(n, (u8 *)&PlazaInfo[n - 1].unk2);
+            Lobby_ReadRoomJoinedUsers(n, (u8 *)&PlazaInfo[n - 1].unk2);
         } else {
             PlazaInfo[n - 1].unk2 = 0;
         }

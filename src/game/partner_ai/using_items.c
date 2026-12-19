@@ -56,18 +56,19 @@ void ItemSlot_ShowInHand(u8 i);
 s32 apply_active_resource_pair_recipe_types_three_four_candidate(u8 a, u8 b);
 
 /* The item slot (in the character's four, 0xC84) holding item id; character 6 asks
-   Char_FindItemSlot. 0: none. */
+   Char_FindItemSlot. 0: none.
+   Both games. */
 u8 find_single_carried_item_id_by_type(DrawObjFull *obj, u16 id) {
     s32 i;
     u8 k;
     u8 r = 0;
 
-    if (obj->unkB98 == 6) {
+    if (obj->character == 6) {
         r = Char_FindItemSlot(obj, id);
     } else {
         for (i = 0; i < 4; i++) {
-            k = obj->unkC84[i];
-            if (k != 0 && id == D_003967D0[k].unk6) {
+            k = obj->items[i];
+            if (k != 0 && id == gRoomItems[k].itemId) {
                 r = k;
                 break;
             }
@@ -77,7 +78,8 @@ u8 find_single_carried_item_id_by_type(DrawObjFull *obj, u16 id) {
 }
 
 /* Combines item slots a and b (Item_Combine): 2 used a up, 3 used b up (then dropped from
-   the partner, remove_actor_inventory_reference_and_detach_selected_instances_candidate). */
+   the partner, remove_actor_inventory_reference_and_detach_selected_instances_candidate).
+   Both games. */
 s32 combine_inventory_pair(DrawObjFull *obj, u8 a, u8 b) {
     s32 r;
 
@@ -93,7 +95,8 @@ s32 combine_inventory_pair(DrawObjFull *obj, u8 a, u8 b) {
     return r;
 }
 
-/* The partner's item slots in use into slots (character 6's four extra ones, 0xC89, too); how many. */
+/* The partner's item slots in use into slots (character 6's four extra ones, 0xC89, too); how many.
+   Both games. */
 #ifdef VERSION_F2   /* File 2 clears the max slots first */
 s32 flatten_single_actor_carried_item_ids(DrawObjFull *obj, u8 *slots, s32 max) {
     s32 n = 0;
@@ -103,14 +106,14 @@ s32 flatten_single_actor_carried_item_ids(DrawObjFull *obj, u8 *slots, s32 max) 
         memset(slots, 0, max);
     }
     for (i = 0; i < 4; i++) {
-        if (obj->unkC84[i] != 0) {
-            slots[n++] = obj->unkC84[i];
+        if (obj->items[i] != 0) {
+            slots[n++] = obj->items[i];
         }
     }
-    if (obj->unkB98 == 6) {
+    if (obj->character == 6) {
         for (i = 0; i < 4; i++) {
-            if (obj->unkC88[i + 1] != 0) {
-                slots[n++] = obj->unkC88[i + 1];
+            if (obj->extraItems[i + 1] != 0) {
+                slots[n++] = obj->extraItems[i + 1];
             }
         }
     }
@@ -122,14 +125,14 @@ s32 flatten_single_actor_carried_item_ids(DrawObjFull *obj, u8 *slots) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (obj->unkC84[i] != 0) {
-            slots[n++] = obj->unkC84[i];
+        if (obj->items[i] != 0) {
+            slots[n++] = obj->items[i];
         }
     }
-    if (obj->unkB98 == 6) {
+    if (obj->character == 6) {
         for (i = 0; i < 4; i++) {
-            if (obj->unkC88[i + 1] != 0) {
-                slots[n++] = obj->unkC88[i + 1];
+            if (obj->extraItems[i + 1] != 0) {
+                slots[n++] = obj->extraItems[i + 1];
             }
         }
     }
@@ -138,7 +141,8 @@ s32 flatten_single_actor_carried_item_ids(DrawObjFull *obj, u8 *slots) {
 #endif
 
 /* The partner tidies its items: refills each of D_0083A238's from D_0083A228's, then merges
-   pairs of part-full stacks that combine (Item_GetCombineKind 3). */
+   pairs of part-full stacks that combine (Item_GetCombineKind 3).
+   Both games. */
 void combine_preferred_pairs_and_stacks(DrawObjFull *obj) {
     ItemIds5 from = D_0083A228;
     ItemIds5 to = D_0083A238;
@@ -168,14 +172,14 @@ void combine_preferred_pairs_and_stacks(DrawObjFull *obj) {
         if (slots[i] == 0) {
             continue;
         }
-        if (!(D_003967D0[slots[i]].unk24 < (s16)ItemSlot_GetFullCount(slots[i]))) {
+        if (!(gRoomItems[slots[i]].count < (s16)ItemSlot_GetFullCount(slots[i]))) {
             continue;
         }
         for (j = i + 1; j < n; j++) {
             if (slots[j] == 0) {
                 continue;
             }
-            if (!(D_003967D0[slots[j]].unk24 < (s16)ItemSlot_GetFullCount(slots[j]))) {
+            if (!(gRoomItems[slots[j]].count < (s16)ItemSlot_GetFullCount(slots[j]))) {
                 continue;
             }
             if ((s16)Item_GetCombineKind(slots[i], slots[j]) != 3) {
@@ -197,7 +201,8 @@ void combine_preferred_pairs_and_stacks(DrawObjFull *obj) {
 
 /* The partner combines items its character knows how to: character 3's 0x195 (with
    D_0083A248's, some only hurt or ...), character 4's 0x19A and pairs Item_GetCombineKind rates,
-   character 7's 0x12C with 0x12E (in her extra slots). */
+   character 7's 0x12C with 0x12E (in her extra slots).
+   Both games. */
 #ifdef NON_MATCHING   /* not matching yet: registers and loop layout */
 void combine_char_specific_items(DrawObjFull *obj) {
     u8 a = 0;
@@ -210,35 +215,35 @@ void combine_char_specific_items(DrawObjFull *obj) {
     s32 ok;
     u16 *id;
 
-    if (obj->unkB98 == 3) {
+    if (obj->character == 3) {
         ids = D_0083A248;
-        if (D_003967D0[obj->unkC88[0]].unk6 != 0x195) {
+        if (gRoomItems[obj->extraItems[0]].itemId != 0x195) {
             return;
         }
         for (i = 0; i < 6; i++) {
-            if (i == 1 && (obj->unkBA0 & 1)) {
+            if (i == 1 && (obj->status & 1)) {
                 continue;
             }
-            if (i >= 3 && obj->unk544 < obj->unk546 / 2) {
+            if (i >= 3 && obj->hp < obj->maxHp / 2) {
                 continue;
             }
             for (j = 0; j < 4; j++) {
-                x = obj->unkC84[j];
-                if (x != 0 && D_003967D0[x].unk6 == ids.v[i]) {
+                x = obj->items[j];
+                if (x != 0 && gRoomItems[x].itemId == ids.v[i]) {
                     b = x;
-                    a = obj->unkC88[0];
+                    a = obj->extraItems[0];
                     combine_inventory_pair(obj, a, x);
                 }
             }
         }
-    } else if (obj->unkB98 == 4) {
+    } else if (obj->character == 4) {
         a = Char_FindItemSlot(obj, 0x19A);
-        if (a != 0 && D_003967D0[a].unk24 > 0) {
+        if (a != 0 && gRoomItems[a].count > 0) {
             for (j = 0; j < 4; j++) {
-                x = obj->unkC84[j];
+                x = obj->items[j];
                 if (x != 0) {
                     b = x;
-                    switch (D_003967D0[x].unk6) {
+                    switch (gRoomItems[x].itemId) {
                     case 0x1C6:
                     case 0x1C8:
                     case 0x1C5:
@@ -249,14 +254,14 @@ void combine_char_specific_items(DrawObjFull *obj) {
             }
         }
         for (i = 0; i < 4; i++) {
-            x = obj->unkC84[i];
-            if (x == 0 || x == obj->unkC7C) {
+            x = obj->items[i];
+            if (x == 0 || x == obj->handItem) {
                 continue;
             }
             a = x;
-            id = &D_003967D0[x].unk6;
+            id = &gRoomItems[x].itemId;
             for (j = 0; j < 4; j++) {
-                y = obj->unkC84[j];
+                y = obj->items[j];
                 if (y == 0 || y == x) {
                     continue;
                 }
@@ -285,17 +290,17 @@ void combine_char_specific_items(DrawObjFull *obj) {
             }
         }
     }
-    if (obj->unkB98 == 7 && obj->unkC88[0x1C] == 0) {
+    if (obj->character == 7 && obj->extraItems[0x1C] == 0) {
         for (i = 0; i < 9; i++) {
-            x = obj->unkC88[i + 1];
-            if (x != 0 && D_003967D0[x].unk6 == 0x12C) {
+            x = obj->extraItems[i + 1];
+            if (x != 0 && gRoomItems[x].itemId == 0x12C) {
                 a = x;
                 break;
             }
         }
         for (i = 0; i < 9; i++) {
-            x = obj->unkC88[i + 0x13];
-            if (x != 0 && D_003967D0[x].unk6 == 0x12E) {
+            x = obj->extraItems[i + 0x13];
+            if (x != 0 && gRoomItems[x].itemId == 0x12E) {
                 b = x;
                 break;
             }
@@ -308,7 +313,8 @@ void combine_char_specific_items(DrawObjFull *obj) {
 }
 #endif
 
-/* Combines the partner's items by preferred pair, by stack and by character (File 2 also reloads what it carries). */
+/* Combines the partner's items by preferred pair, by stack and by character (File 2 also reloads what it carries).
+   Both games. */
 void service_inventory_combinations(DrawObjFull *obj) {
     if (obj != NULL) {
         combine_preferred_pairs_and_stacks(obj);
@@ -320,23 +326,24 @@ void service_inventory_combinations(DrawObjFull *obj) {
 }
 
 /* Request 2's second pass: the partner uses item 0x137 when bleeding, a cure when poisoned
-   (0xBA0 & 1), item 0x138 or (unhurt otherwise and its health low) a healing item. */
+   (0xBA0 & 1), item 0x138 or (unhurt otherwise and its health low) a healing item.
+   Both games. */
 void use_status_recovery_items(DrawObjFull *obj) {
     u8 k;
     s32 i;
     ItemIds6 cure;
     HealIds heal;
 
-    if (obj->unkBA0 & 2) {
+    if (obj->status & 2) {
         k = find_single_carried_item_id_by_type(obj, 0x137);
         if (k != 0 && apply_owned_resource_effect_by_exact_template_mask_candidate(k, obj) == 2) {
             Char_TakeOutItem(obj, k);
         }
     }
-    if (obj->unkBA0 & 1) {
+    if (obj->status & 1) {
         cure = D_0083A258;
         for (i = 0; i < 6; i++) {
-            k = find_single_carried_item_id_by_type(obj, cure.v[D_0083A1B0[obj->unkB98].flags & 1 ? 5 - i : i]);
+            k = find_single_carried_item_id_by_type(obj, cure.v[D_0083A1B0[obj->character].flags & 1 ? 5 - i : i]);
             if (k != 0) {
                 if (apply_owned_resource_effect_by_exact_template_mask_candidate(k, obj) == 2) {
                     Char_TakeOutItem(obj, k);
@@ -345,7 +352,7 @@ void use_status_recovery_items(DrawObjFull *obj) {
             }
         }
     }
-    if (obj->unkBA4 & 0x1000) {
+    if (obj->flags & 0x1000) {
         goto end;
     }
 #ifndef VERSION_F2   /* File 2 has no item 0x138 */
@@ -357,15 +364,16 @@ void use_status_recovery_items(DrawObjFull *obj) {
         goto end;
     }
 #endif
-    if (obj->unkBB6 != 0 || obj->unkBB8 != 0 || obj->unkBBA != 0) {
+    if (obj->virusHold1 != 0 || obj->virusHold2 != 0 || obj->virusHold3 != 0) {
         goto end;
     }
-    if (Player_GetVirusPercent() < D_0083A1B0[obj->unkB98].hp) {
+    if (Player_GetVirusPercent() < D_0083A1B0[obj->character].hp) {
         goto end;
     }
     heal = HEAL_LIST;
     for (i = 0; i < HEAL_IDS; i++) {
-        k = find_single_carried_item_id_by_type(obj, heal.v[D_0083A1B0[obj->unkB98].flags & 2 ? HEAL_IDS - 1 - i : i]);
+        k = find_single_carried_item_id_by_type(obj, heal.v[D_0083A1B0[obj->character].flags & 2 ? HEAL_IDS - 1 - i
+                : i]);
         if (k != 0) {
             if (apply_owned_resource_effect_by_exact_template_mask_candidate(k, obj) == 2) {
                 Char_TakeOutItem(obj, k);
@@ -378,20 +386,21 @@ end:
 }
 
 /* Request 2's third pass: while its health is under its character's share, the partner uses
-   healing items (0 from apply_owned_resource_effect_by_exact_template_mask_candidate stops it). */
+   healing items (0 from apply_owned_resource_effect_by_exact_template_mask_candidate stops it).
+   Both games. */
 void use_percent_recovery_items(DrawObjFull *obj) {
     ItemIds10 ids = D_0083A270;
-    f32 limit = (f32)obj->unk546 * D_0083A1B0[obj->unkB98].pct / 100.0f;
+    f32 limit = (f32)obj->maxHp * D_0083A1B0[obj->character].pct / 100.0f;
     s32 i;
     u8 k;
     s8 r;
 
-    while (obj->unk544 <= limit) {
+    while (obj->hp <= limit) {
         for (i = 0; i < 10; i++) {
 #ifdef VERSION_F2   /* File 2 always tries them in order */
             k = find_single_carried_item_id_by_type(obj, ids.v[i]);
 #else
-            k = find_single_carried_item_id_by_type(obj, ids.v[D_0083A1B0[obj->unkB98].flags & 4 ? 9 - i : i]);
+            k = find_single_carried_item_id_by_type(obj, ids.v[D_0083A1B0[obj->character].flags & 4 ? 9 - i : i]);
 #endif
             if (k != 0) {
                 r = apply_owned_resource_effect_by_exact_template_mask_candidate(k, obj);
@@ -410,15 +419,17 @@ void use_percent_recovery_items(DrawObjFull *obj) {
     }
 }
 
-/* Tidies the partner's items. */
+/* Tidies the partner's items.
+   File 1 only. */
 void single_inventory_refresh_main_thunk(DrawObjFull *obj) {
     Char_TidyItems(obj);
 }
 
-/* Request 2: the partner looks over its items (four passes). */
+/* Request 2: the partner looks over its items (four passes).
+   Both games. */
 void service_inventory_auto_actions(DrawObjFull *obj) {
 #ifdef VERSION_F2   /* File 2: not with flag 0x2000000 or unk10BA 2 */
-    if (!(obj->unkBA4 & 0x2000000) && !(obj->f2_unk10BA & 2)) {
+    if (!(obj->flags & 0x2000000) && !(obj->f2_unk10BA & 2)) {
         service_inventory_combinations(obj);
         use_status_recovery_items(obj);
         use_percent_recovery_items(obj);
@@ -432,20 +443,21 @@ void service_inventory_auto_actions(DrawObjFull *obj) {
 #endif
 }
 
-/* Thinking step: the same with Char_StartUseItem and motion 0x17, without apply_actor_steering_flags. */
+/* Thinking step: the same with Char_StartUseItem and motion 0x17, without apply_actor_steering_flags.
+   Both games. */
 void run_single_actor_request_669040(DrawObjFull *obj) {
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        if (Char_StartUseItem(obj, obj->unk1090) != 0) {
+        if (Char_StartUseItem(obj, obj->wantItem) != 0) {
             set_single_actor_action_and_clear_substates(obj, 0);
             return;
         }
-        if (obj->unk54F == 0x17) {
-            obj->unk1008[0]++;
+        if (obj->motionKind == 0x17) {
+            obj->moveSubStep[0]++;
         }
         break;
     case 1:
-        if (obj->unk54F != 0x17) {
+        if (obj->motionKind != 0x17) {
             set_single_actor_action_and_clear_substates(obj, 0);
         }
         break;
@@ -455,20 +467,21 @@ void run_single_actor_request_669040(DrawObjFull *obj) {
 #ifdef VERSION_F2
 s32 func_0063D680(DrawObjFull *obj);
 
-/* File 2: as run_single_actor_request_669040, for weapon 0x3F. */
+/* File 2: as run_single_actor_request_669040, for weapon 0x3F.
+   File 2 only. */
 void func_007DB970(DrawObjFull *obj) {
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
         if (func_0063D680(obj) != 0) {
             set_single_actor_action_and_clear_substates(obj, 0);
             return;
         }
-        if (obj->unk54F == 0x3F) {
-            obj->unk1008[0]++;
+        if (obj->motionKind == 0x3F) {
+            obj->moveSubStep[0]++;
         }
         break;
     case 1:
-        if (obj->unk54F != 0x3F) {
+        if (obj->motionKind != 0x3F) {
             set_single_actor_action_and_clear_substates(obj, 0);
         }
         break;
@@ -476,18 +489,19 @@ void func_007DB970(DrawObjFull *obj) {
 }
 #endif
 
-/* Moving step: uses item unk1090 (action 0x1C), pressing button 0x10 once should_stop_item_partner_action agrees. */
+/* Moving step: uses item unk1090 (action 0x1C), pressing button 0x10 once should_stop_item_partner_action agrees.
+   Both games. */
 void run_single_actor_request_6690e0(DrawObjFull *obj) {
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        if (combine_items(obj, obj->unk1090, obj->unk1094)) {
+        if (combine_items(obj, obj->wantItem, obj->itemPlace)) {
             set_single_actor_action_and_clear_substates(obj, 0);
-        } else if (obj->unk54F == 0x1C) {
-            obj->unk1008[0]++;
+        } else if (obj->motionKind == 0x1C) {
+            obj->moveSubStep[0]++;
         }
         break;
     case 1:
-        if (obj->unk54F != 0x1C) {
+        if (obj->motionKind != 0x1C) {
             set_single_actor_action_and_clear_substates(obj, 0);
         }
         if (should_stop_item_partner_action(obj)) {
@@ -499,12 +513,13 @@ void run_single_actor_request_6690e0(DrawObjFull *obj) {
     }
 }
 
-/* Moving step: takes unk1090 in hand, then step 0. */
+/* Moving step: takes unk1090 in hand, then step 0.
+   Both games. */
 void run_single_off_room_request_825940(DrawObjFull *obj) {
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        obj->unk1008[0]++;
-        change_single_actor_current_item(obj, obj->unk1090);
+        obj->moveSubStep[0]++;
+        change_single_actor_current_item(obj, obj->wantItem);
         break;
     case 1:
         set_single_actor_action_and_clear_substates(obj, 0);
@@ -512,15 +527,16 @@ void run_single_off_room_request_825940(DrawObjFull *obj) {
     }
 }
 
-/* Moving step: apply_item_partner_operation with unk1090, then step 0. */
+/* Moving step: apply_item_partner_operation with unk1090, then step 0.
+   Both games. */
 void run_single_off_room_request_825c40(DrawObjFull *obj) {
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        obj->unk1008[0]++;
+        obj->moveSubStep[0]++;
 #ifdef VERSION_F2
-        apply_item_partner_operation(obj, obj->unk1094);
+        apply_item_partner_operation(obj, obj->itemPlace);
 #else
-        apply_item_partner_operation(obj, obj->unk1090);
+        apply_item_partner_operation(obj, obj->wantItem);
 #endif
         break;
     case 1:
@@ -529,68 +545,71 @@ void run_single_off_room_request_825c40(DrawObjFull *obj) {
     }
 }
 
-/* Takes item in hand: puts the old one back, makes the new one ours and loads its weapon. */
+/* Takes item in hand: puts the old one back, makes the new one ours and loads its weapon.
+   Both games. */
 void change_single_actor_current_item(DrawObjFull *obj, u8 item) {
-    u8 old = obj->unkC7C;
+    u8 old = obj->handItem;
 
 #ifdef VERSION_F2   /* File 2: nothing changes hands with flag 0x2000000 */
-    if (obj->unkBA4 & 0x2000000) {
+    if (obj->flags & 0x2000000) {
         return;
     }
 #endif
-    obj->unkC7F = item;
-    if (obj->unkC7C != 0) {
-        ItemSlot_PutAway(obj->unkC7C);
-        obj->unkC7C = 0;
-        obj->unkCA8 = 0;
+    obj->useItem = item;
+    if (obj->handItem != 0) {
+        ItemSlot_PutAway(obj->handItem);
+        obj->handItem = 0;
+        obj->weaponKind = 0;
     }
     if (item != 0 && old != item) {
-        obj->unkC7C = obj->unkC7F;
-        D_003967D0[obj->unkC7C].owner = obj->type == 0 ? obj->kind + 1 : obj->unkBB4 + 5;
-        ItemSlot_ShowInHand(obj->unkC7C);
-        obj->unkCA8 = Char_GetHeldWeaponKind(obj);
+        obj->handItem = obj->useItem;
+        gRoomItems[obj->handItem].owner = obj->type == 0 ? obj->kind + 1 : obj->npcModel + 5;
+        ItemSlot_ShowInHand(obj->handItem);
+        obj->weaponKind = Char_GetHeldWeaponKind(obj);
     }
 }
 
-/* Whether to switch weapons: nothing usable in hand, or the enemy within the character's range. */
+/* Whether to switch weapons: nothing usable in hand, or the enemy within the character's range.
+   Both games. */
 s8 should_stop_item_partner_action(DrawObjFull *obj) {
     s32 far;
 
 #ifdef VERSION_F2
-    if (obj->unkBA4 & 0x2000000) {
+    if (obj->flags & 0x2000000) {
         return 1;
     }
 #endif
-    if (obj->unkC7C == 0) {
+    if (obj->handItem == 0) {
         return 1;
     }
     /* match: the original masks the u8 result again */
-    if (!(u8)(s32)find_compatible_partner_id(obj, obj->unkC7C)) {
+    if (!(u8)(s32)find_compatible_partner_id(obj, obj->handItem)) {
         return 1;
     }
-    if ((u8)obj->unk106E == 0xFF) {
+    if ((u8)obj->dangerEnemy == 0xFF) {
         return 0;
     }
     far = 1;
-    if (D_00385490[obj->kind][(u8)obj->unk106E].dist <= D_0083A1F0[obj->unkB98]) {
+    if (gPlayerRelations[obj->kind][(u8)obj->dangerEnemy].dist <= D_0083A1F0[obj->character]) {
         far = 0;
     }
     return far ^ 1;
 }
 
-/* apply_owned_resource_quantity_pair_operation_candidate of the item in hand with item; 3 also runs remove_actor_inventory_reference_and_detach_selected_instances_candidate. 1 when it did something. */
+/* apply_owned_resource_quantity_pair_operation_candidate of the item in hand with item; 3 also runs remove_actor_inventory_reference_and_detach_selected_instances_candidate. 1 when it did something.
+   Both games. */
 s32 apply_item_partner_operation(DrawObjFull *obj, u8 item) {
     s8 r;
 
 #ifdef VERSION_F2
-    if (obj->unkBA4 & 0x2000000) {
+    if (obj->flags & 0x2000000) {
         return 0;
     }
 #endif
-    if (obj->unkC7C == 0 || item == 0) {
+    if (obj->handItem == 0 || item == 0) {
         return 0;
     }
-    r = apply_owned_resource_quantity_pair_operation_candidate(obj->unkC7C, item, 0xFF);
+    r = apply_owned_resource_quantity_pair_operation_candidate(obj->handItem, item, 0xFF);
     if (r == 3) {
         remove_actor_inventory_reference_and_detach_selected_instances_candidate(obj, item);
     }
@@ -598,28 +617,30 @@ s32 apply_item_partner_operation(DrawObjFull *obj, u8 item) {
 }
 
 /* match: done = 1 written plainly loads the constant into done's register; the original extends the
-   switch's compare constant as an s8 */
+   switch's compare constant as an s8
+   Both games. */
 static inline s8 DoneVal(s8 v) {
     return v;
 }
 
 /* Runs func_00581A00 on the item in hand up to n times (2: the item is used up); 1 when it did anything.
-   File 2: nothing while flag 0x2000000 is set, and a finished item of kind 0x1C2 is dropped. */
+   File 2: nothing while flag 0x2000000 is set, and a finished item of kind 0x1C2 is dropped.
+   Both games. */
 s8 repeat_item_operation_bounded(DrawObjFull *obj, s32 n) {
     s8 done = 0;
     s32 r;
     s32 i;
 
 #ifdef VERSION_F2
-    if (obj->unkBA4 & 0x2000000) {
+    if (obj->flags & 0x2000000) {
         return 0;
     }
 #endif
-    if (obj->unkC7C == 0) {
+    if (obj->handItem == 0) {
         return 0;
     }
     for (i = 0; i < n; i++) {
-        r = (s8)func_00581A00(obj->unkC7C, obj);
+        r = (s8)func_00581A00(obj->handItem, obj);
         switch (r) {
         case 0:
             break;
@@ -628,18 +649,18 @@ s8 repeat_item_operation_bounded(DrawObjFull *obj, s32 n) {
             break;
         case 2:
             done = 1;
-            Char_TakeOutItem(obj, obj->unkC7C);
-            obj->unkC7C = 0;
-            obj->unkCA8 = Char_GetHeldWeaponKind(obj);
+            Char_TakeOutItem(obj, obj->handItem);
+            obj->handItem = 0;
+            obj->weaponKind = Char_GetHeldWeaponKind(obj);
             Char_TidyItems(obj);
             break;
         case 3:
             done = 1;
 #ifdef VERSION_F2
-            if (D_003967D0[obj->unkC7C].unk6 == 0x1C2) {
-                ItemSlot_PutAway(obj->unkC7C);
-                obj->unkC7C = 0;
-                obj->unkCA8 = Char_GetHeldWeaponKind(obj);
+            if (gRoomItems[obj->handItem].itemId == 0x1C2) {
+                ItemSlot_PutAway(obj->handItem);
+                obj->handItem = 0;
+                obj->weaponKind = Char_GetHeldWeaponKind(obj);
                 Char_TidyItems(obj);
             }
 #endif
@@ -652,7 +673,8 @@ s8 repeat_item_operation_bounded(DrawObjFull *obj, s32 n) {
     return done;
 }
 
-/* Combines item with at (apply_active_resource_pair_recipe_types_three_four_candidate; 2: its owner gives it up first); 1 when it did, noted in unkD92. */
+/* Combines item with at (apply_active_resource_pair_recipe_types_three_four_candidate; 2: its owner gives it up first); 1 when it did, noted in unkD92.
+   Both games. */
 s32 combine_item_with_partner(DrawObjFull *obj, u8 item, u8 at) {
     s32 r = 0;
     u16 own;
@@ -662,27 +684,29 @@ s32 combine_item_with_partner(DrawObjFull *obj, u8 item, u8 at) {
     if (at == 0) {
         return 0;
     }
-    own = D_003967D0[item].owner;
+    own = gRoomItems[item].owner;
     k = (s8)apply_active_resource_pair_recipe_types_three_four_candidate(at, item);
     if (k != 0) {
         if (k == 2 && own > 0) {
-            p = &D_00476DD0[own - 1];
+            p = &gPlayers[own - 1];
             remove_actor_inventory_reference_and_detach_selected_instances_candidate(p, item);
             Char_TidyItems(p);
             if (is_locally_controlled_actor(p) == 1) {
                 D_0038968E[0]++;
 #ifdef VERSION_F2   /* File 2 notes the character and model */
-                func_0034B7D0(10, D_003967D0[item].unk6, (u16)((obj->unkB98 & 0xF) << 12 | (obj->unkBB4 & 0xFFF)));
+                Log_EventRecordWithValues(10, gRoomItems[item].itemId,
+                        (u16)((obj->character & 0xF) << 12 | (obj->npcModel
+                        & 0xFFF)));
 #else
-                func_0034B7D0(10, D_003967D0[item].unk6, obj->unkB98);
+                Log_EventRecordWithValues(10, gRoomItems[item].itemId, obj->character);
 #endif
             }
         }
         r = 1;
-        obj->unkD92 |= 0x100;
-        obj->unkDA2 = item;
-        obj->unkDA3 = at;
-        obj->unkDA4 = own;
+        obj->itemEvents |= 0x100;
+        obj->itemA = item;
+        obj->itemB = at;
+        obj->itemHolder = own;
     }
     return r;
 }

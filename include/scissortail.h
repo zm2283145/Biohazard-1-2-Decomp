@@ -28,43 +28,43 @@ typedef struct {
 typedef struct HeadingView HeadingView;
 typedef struct HitThing HitThing;
 
-extern f32 D_00239CE4;
+extern f32 kTinyX;
 extern f32 D_00239D30;
-extern u16 D_003065AA[];
-extern u16 D_003065AC[];
-extern u32 D_0048AD90[];
+extern u16 gOptionsScenario[];
+extern u16 gOptionsRoom[];
+extern u32 gEventFlags[];
 extern Vec3 D_006DE720;
 extern Vec3 D_006DE790;
 extern Vec3 D_006DE7D0;
 extern f32 D_00239D7C;
 extern f32 D_00239E14;
-extern f32 D_00239E18;
-extern s32 D_0023BED8;
-extern u8 D_0023BF7C;
+extern f32 kTwoPi;
+extern s32 gNavNodeCount;
+extern u8 gFrameStep;
 extern Vec3 D_006DE6C0[];
 extern Vec3 D_006DE710;
 extern Vec3 D_006DE7A0;
-extern f32 D_006F4DC0[][3];
-extern EnemySet D_0071A030[];
+extern f32 gEnemySpeeds[][3];
+extern EnemySet gEnemySets[];
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s32 admit_room_owned_actor_record_flag_then_select_related_target_by_score(Thing *t);
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *n, s8 mode);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity(Thing *t, f32 h, f32 v);
-void func_00340410(f32 *out, f32 *a, f32 *b);
+void PointToPoint(f32 *out, f32 *a, f32 *b);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
-void func_003405D0(f32 *out, const f32 *v, f32 s);
-f32 func_00341860(f32 x);
+void Vec3_Scale(f32 *out, const f32 *v, f32 s);
+f32 Math_SafeSqrt(f32 x);
 s16 func_00346C50(const f32 *from, const f32 *to);
-void func_006050D0(Thing *t);
-void func_006290E0(Thing *t, s32 act, s32 step);
-void func_00629B30(Thing *t);
+void Enemy_ForgetTargets(Thing *t);
+void Scissortail_SetAction(Thing *t, s32 act, s32 step);
+void Scissortail_BuildMatrixAndMove(Thing *t);
 void func_0062A8A0(Thing *t);
 s16 heading_to_target_aligned(HeadingView *v, f32 *target);
 u16 random_number(s32 n);
-void reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate(HitThing *t, f32 *v);
-void refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(Thing *t, s32 restart, s8 group);
+void Char_BounceHeadingOffWall(HitThing *t, f32 *v);
+void Enemy_UpdateRouteGoal(Thing *t, s32 restart, s8 group);
 void run_phase_a_motion6_then_clear_phase_after_positive_completion(Thing *t);
 s16 S16_ClampAbs(s16 v, s16 lim);
 void select_actor_base_state_with_scene_override_random_idle_and_previous_state_restore_phase(Thing *t);
@@ -72,14 +72,14 @@ void select_actor_target_response_then_adjust_approach_turn_and_restore_phase(Th
 void select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(Thing *t, s32 motion);
 s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
     f32 *from, f32 *to, f32 *hit, f32 *normal, s32 mask, s32 a, s32 *kind);
-u16 Thing_GetPlayerBackAngle(Thing *t, s8 idx);
+u16 Enemy_GetBearingToPlayer(Thing *t, s8 idx);
 s32 Thing_PickTarget(Thing *t, s32 range);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
 f32 Coll_GetFloorHeight(f32 *pos, u8 *kind, s32 want);
 void map_signed_response_kind_to_motion8_9_or_zero_and_activate(Thing *t, s8 kind);
 void *memset(void *p, s32 c, u32 n);
-u8 *return_first_matching_type_c_proxy_payload_only_when_admission_callback_returns_one(s32 idx, f32 *pos);
+u8 *Zone_FindContainingPoint(s32 idx, f32 *pos);
 void snap_actor_to_support(DrawObjFull *o);
 
 void Scissortail_LaunchOffWall(Thing *t);

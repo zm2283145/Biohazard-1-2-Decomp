@@ -23,18 +23,19 @@ typedef struct {
 } RandomView;
 
 u16 random_number(s32 n);
-void func_005F3C90(Thing *t);
+void Npc_FindWantedTarget();
 void pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(void *o, u8 kind);
 void advance_class64_script_phase(Thing *t);
 
 /* Keeps the place of the character the NPC found, starts way 0xC with one of four variants at random and, when that
-   ends, tells the others and moves the script on. */
+   ends, tells the others and moves the script on.
+   File 1 only. */
 void start_random_motion_c_variant(Thing *t) {
     RandomView *v = (RandomView *)t;
     u8 phase = v->phase;
     switch (phase) {
     case 0:
-        func_005F3C90(t);
+        Npc_FindWantedTarget(t);
         if (v->other != NULL) {
             v->savedPos = *(Vec3 *)v->other->pos;
         }
@@ -75,7 +76,8 @@ void start_random_motion_c_variant(Thing *t) {
 f32 Char_GetDistance(Thing *o, f32 *pos);
 
 /* Waits in way 9 until a character is within 300 units, then starts way 0xC toward it (variant 1) and goes back to
-   waiting when that ends. */
+   waiting when that ends.
+   File 1 only. */
 void repeat_motion_c_variant_one_after_nearby_target_fcc_completion_candidate(Thing *t) {
     RandomView *v = (RandomView *)t;
     Thing *other;
@@ -92,7 +94,7 @@ void repeat_motion_c_variant_one_after_nearby_target_fcc_completion_candidate(Th
         t->visible = 1;
         v->mode = 9;
         v->stage = 8;
-        func_005F3C90(t);
+        Npc_FindWantedTarget(t);
         other = v->other;
         if (other != NULL && 300.0f > Char_GetDistance(t, other->pos)) {
             v->savedPos = *(Vec3 *)other->pos;

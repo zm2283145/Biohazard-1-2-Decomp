@@ -22,7 +22,8 @@ typedef struct {
     f32 alignQuat[4];
 } RootView;
 
-/* match: keeps the operand order of the last two position adds. */
+/* match: keeps the operand order of the last two position adds.
+   Both games. */
 static inline f32 IdF32(f32 v) {
     return v;
 }
@@ -31,7 +32,8 @@ void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F
                                                                                      f32 start);
 
 /* Moves the actor by its motion's root translation, turned by its rotation (and its alignment in modes 1 and 2) and
-   scaled. */
+   scaled.
+   Both games. */
 void accumulate_aligned_root_translation(DrawObjFull *o) {
     RootView *v = (RootView *)o;
     f32 rot[16];
@@ -58,17 +60,17 @@ void accumulate_aligned_root_translation(DrawObjFull *o) {
         flmatMakeScale(scale, 0.0f, v->scale, 0.0f);
         flmatMul33_2(rot, scale);
     } else {
-        if (!(o->unk54A & 8)) {
-            flmatMakeScale(scale, o->unkB4[0], o->unkB4[1], o->unkB4[2]);
+        if (!(o->moveFlags & 8)) {
+            flmatMakeScale(scale, o->scale[0], o->scale[1], o->scale[2]);
             flmatMul33_2(rot, scale);
         }
-        o->unk54A &= ~8;
+        o->moveFlags &= ~8;
     }
-    flvecApplyMat33(o->unkC0, (f32 *)o->unk4E4, rot);
-    o->unkC0[0] *= o->unkF0;
-    o->unkC0[1] *= o->unkF0;
-    o->unkC0[2] *= o->unkF0;
-    o->unk38[0] += o->unkC0[0];
-    o->unk38[1] = IdF32(o->unk38[1] + o->unkC0[1]);
-    o->unk38[2] = IdF32(o->unk38[2] + o->unkC0[2]);
+    flvecApplyMat33(o->vel, (f32 *)o->unk4E4, rot);
+    o->vel[0] *= o->moveScale;
+    o->vel[1] *= o->moveScale;
+    o->vel[2] *= o->moveScale;
+    o->pos[0] += o->vel[0];
+    o->pos[1] = IdF32(o->pos[1] + o->vel[1]);
+    o->pos[2] = IdF32(o->pos[2] + o->vel[2]);
 }

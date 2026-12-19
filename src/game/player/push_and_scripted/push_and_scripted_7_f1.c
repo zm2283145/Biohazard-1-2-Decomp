@@ -20,7 +20,7 @@ s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 void func_00601530(DrawObjFull *o);
 void compose_related_actor_pair_node0d_pose_correction_from_timer_candidate(DrawObjFull *o);
-extern u8 D_0048BF7D[];
+extern u8 gGamePlayerNo[];
 extern u8 D_006DC2D0[];
 extern u8 D_006DC320[];
 extern f32 D_00239DDC;
@@ -31,7 +31,8 @@ typedef struct {
 } PartnerView;
 
 #ifdef NON_MATCHING /* the original loads the constant 1 separately for each of the first two tests (registers differ from there on) */
-/* Keeps two characters in a paired action together: ends it when the partner leaves, otherwise plays both motions. */
+/* Keeps two characters in a paired action together: ends it when the partner leaves, otherwise plays both motions.
+   File 1 only. */
 void func_005FBF80(DrawObjFull *o) {
     DrawObjFull *partner;
     u16 selfRow;
@@ -39,13 +40,13 @@ void func_005FBF80(DrawObjFull *o) {
     f32 speed;
 
     partner = Char_GetLinked(o);
-    o->unk54A |= 0x1C;
+    o->moveFlags |= 0x1C;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     if (partner == NULL) {
-        o->unkBA0 &= ~0x80000;
-        o->unk54F = 0;
+        o->status &= ~0x80000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -60,7 +61,7 @@ void func_005FBF80(DrawObjFull *o) {
     default:
         switch (partner->act[0]) {
         default:
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -93,7 +94,7 @@ void func_005FBF80(DrawObjFull *o) {
             Char_SaveStart(o);
             return;
         default:
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -106,16 +107,16 @@ void func_005FBF80(DrawObjFull *o) {
         }
         break;
     case 1:
-        if (o->kind == D_0048BF7D[0] && (u32)(((PartnerView *)partner)->unkFCF - 1) > 1) {
-            o->unkBA0 &= ~0x80000;
-            partner->unkBA0 &= ~0x80000;
+        if (o->kind == gGamePlayerNo[0] && (u32)(((PartnerView *)partner)->unkFCF - 1) > 1) {
+            o->status &= ~0x80000;
+            partner->status &= ~0x80000;
             o->act[0] = 1;
             o->act[1] = 0;
             o->act[2] = 0;
             o->act[3] = 0;
             Char_SaveStart(o);
             serialize_actor_state_message_candidate(o, 1);
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -126,10 +127,10 @@ void func_005FBF80(DrawObjFull *o) {
             activate_actor_animation_track_banks(o);
             return;
         }
-        if (partner->unk544 == 0) {
-            o->unkBA0 &= ~0x80000;
-            partner->unkBA0 &= ~0x80000;
-            o->unk54F = 0;
+        if (partner->hp == 0) {
+            o->status &= ~0x80000;
+            partner->status &= ~0x80000;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -151,12 +152,12 @@ void func_005FBF80(DrawObjFull *o) {
             }
         }
     }
-    o->unkBA0 |= 0x80000;
-    partner->unkBA0 |= 0x80000;
+    o->status |= 0x80000;
+    partner->status |= 0x80000;
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x16;
-        partner->unk54F = 0x3B;
+        o->motionKind = 0x16;
+        partner->motionKind = 0x3B;
         o->unkD10[0] = 1;
         Char_ClearStart(o);
         o->act[2]++;

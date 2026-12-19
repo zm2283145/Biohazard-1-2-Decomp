@@ -10,14 +10,15 @@
 #include "item.h"
 #include "talkcond.h"
 #include "enemy.h"
-extern ActorD *D_24AFAC;
-extern ActorD D_00476DD0[];
-ActorD *func_00651300(s16 index);
+extern ActorD *gEnemyList;
+extern ActorD gPlayers[];
+ActorD *Npc_FindByModel(s16 index);
 
 /* Script condition: compares the actor's health percentage with the record's value by the record's operator (equal, not
-   equal, less, greater, at most, at least). */
+   equal, less, greater, at most, at least).
+   File 2 only. */
 s32 check_health_percent_condition(TalkCond *rec, ActorD *a) {
-    u16 percent = 100.0f * ((f32)a->unk540 / (f32)a->unk542);
+    u16 percent = 100.0f * ((f32)a->hp / (f32)a->maxHp);
 
     switch (rec->not) {
     case 0:
@@ -37,7 +38,8 @@ s32 check_health_percent_condition(TalkCond *rec, ActorD *a) {
 }
 
 /* Script condition: compares the health percentage of the character the actor talks to (a player by its place, or an
-   NPC) with the record's value by the record's operator. */
+   NPC) with the record's value by the record's operator.
+   File 2 only. */
 s32 check_target_health_condition(TalkCond *rec, ActorD *a) {
     ActorD *target;
     u16 percent;
@@ -46,14 +48,14 @@ s32 check_target_health_condition(TalkCond *rec, ActorD *a) {
         if (a->unkDD2 < 0) {
             return 0;
         }
-        target = &D_00476DD0[a->unkDD2];
+        target = &gPlayers[a->unkDD2];
     } else {
-        target = func_00651300(a->unkDD2);
+        target = Npc_FindByModel(a->unkDD2);
         if (target == NULL) {
             return 0;
         }
     }
-    percent = 100.0f * ((f32)target->unk540 / (f32)target->unk542);
+    percent = 100.0f * ((f32)target->hp / (f32)target->maxHp);
     switch (rec->not) {
     case 0:
         return percent == rec->val;
@@ -72,10 +74,11 @@ s32 check_target_health_condition(TalkCond *rec, ActorD *a) {
 }
 
 /* Script condition: counts the visible actors in the list that are not flagged 1 and compares the count with the
-   record's value by the record's operator. */
+   record's value by the record's operator.
+   File 2 only. */
 s32 check_visible_actor_count_condition(TalkCond *rec) {
     s32 count = 0;
-    ActorD *actor = D_24AFAC;
+    ActorD *actor = gEnemyList;
 
     while (actor != NULL) {
         if (actor->active != 0 && actor->visible != 0 && (actor->unkCB0 & 1) == 0) {

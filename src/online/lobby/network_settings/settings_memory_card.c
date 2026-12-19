@@ -31,7 +31,8 @@ extern char D_005FE6A8[];       /* "BWNETCNF" */
 void McActListSet(int, char *, u8 *);
 extern char lit_230_00541190[];     /* "BISLPM-65286NET" */
 
-/* Formats the card in the chosen slot: -2 while it runs or the card is busy, then the result's code. */
+/* Formats the card in the chosen slot: -2 while it runs or the card is busy, then the result's code.
+   Both games. */
 // src: MH1 0x0053AF00
 s32 yn_mc_format(YN_MC *w) {
     s32 result;
@@ -59,13 +60,15 @@ s32 yn_mc_format(YN_MC *w) {
     return -2;
 }
 
-/* Chooses the memory card slot. */
+/* Chooses the memory card slot.
+   Both games. */
 // src: MH1 0x0053AFC0
 void yn_mc_set_current(YN_MC *w, s8 slot) {
     w->slot = slot;
 }
 
-/* The card slot that yn_mc_set_current chose. */
+/* The card slot that yn_mc_set_current chose.
+   Both games. */
 // src: MH2 0x00AC99F0
 // src: MH1 0x0053AFD0
 s32 yn_mc_get_current(YnCardCheck *check) {
@@ -73,7 +76,8 @@ s32 yn_mc_get_current(YnCardCheck *check) {
 }
 
 /* Looks for the network settings (BWNETCNF) on the card in the chosen slot: -2 while it runs, -1 when it is done,
-   otherwise an error code. */
+   otherwise an error code.
+   Both games. */
 s32 yn_mc_ynfile_check(YN_MC *w) {
     s32 result;
 
@@ -100,13 +104,15 @@ s32 yn_mc_ynfile_check(YN_MC *w) {
     return -2;
 }
 
-/* An empty function in the original. */
+/* An empty function in the original.
+   Both games. */
 // src: MH1 0x0053B0C0
 void yn_mc_gmfile_current_set(void) {
 }
 
 /* Looks for the game's network settings file on the card in the chosen slot: -2 while it runs or the card is busy,
-   -1 once done, otherwise an error code. */
+   -1 once done, otherwise an error code.
+   Both games. */
 // src: MH1 0x0053B0D0
 s32 yn_mc_gmfile_check(YN_MC *w) {
     s32 result;
@@ -137,13 +143,15 @@ s32 yn_mc_gmfile_check(YN_MC *w) {
     return -2;
 }
 
-/* Saves nothing and answers that it is done. */
+/* Saves nothing and answers that it is done.
+   Both games. */
 // src: MH1 0x0053B1B0
 s32 yn_mc_gmfile_save(void) {
     return -1;
 }
 
-/* Maps the card task's error codes to the settings screens' own. */
+/* Maps the card task's error codes to the settings screens' own.
+   Both games. */
 // src: MH2 0x00AC9AE0
 // src: MH1 0x0053B1C0
 s32 yn_mc_error_conv(s32 err) {

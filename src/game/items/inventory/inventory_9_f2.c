@@ -12,7 +12,7 @@
 #include "actor_f2.h"
 #include "gamedecl.h"
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern u32 D_24AFCC;                /* the players in the session */
 
 ItemInfo *ItemSlot_TypeInfo(ItemSlot *a);
@@ -39,30 +39,32 @@ void func_0058B360(s16 kind, s16 arg, s16 x, DrawObjFull *o);
 void configure_resource_instance_use_vectors(s32 slot, void *vecA, void *vecB);
 
 /* Takes step - 1 off the item's count, leaving at least 1. Returns 2, taking nothing, when bit 0 of unkC6 is set, 0
-   when the count is used up already, otherwise 1. */
+   when the count is used up already, otherwise 1.
+   File 2 only. */
 s32 func_00586F60(ItemSlot *e, s16 step) {
-    if (D_0048BF60.unkC6 & 1) {
+    if (gGame.unkC6 & 1) {
         return 2;
     }
-    if (e->unk24 <= 0) {
+    if (e->count <= 0) {
         return 0;
     }
-    e->unk24 -= (s16)(step - 1);
-    if (e->unk24 <= 0) {
-        e->unk24 = 1;
+    e->count -= (s16)(step - 1);
+    if (e->count <= 0) {
+        e->count = 1;
     }
     return 1;
 }
 
 /* Combines item slots ia and ib (both carried): Item_FindCombine says how, each way its function;
-   0 nothing, 2 ia used up, 3 ib used up (as the combining functions say it). */
+   0 nothing, 2 ia used up, 3 ib used up (as the combining functions say it).
+   File 2 only. */
 s8 Item_Combine(u8 ia, u8 ib) {
     s8 r = 0;
     s16 kind;
     s16 x = 0;
     s16 arg;
-    ItemSlot *a = &D_003967D0[ia];
-    ItemSlot *b = &D_003967D0[ib];
+    ItemSlot *a = &gRoomItems[ia];
+    ItemSlot *b = &gRoomItems[ib];
 
     if (*(s8 *)a == 0 || *(s8 *)b == 0) {
         return 0;
@@ -125,11 +127,11 @@ s8 Item_Combine(u8 ia, u8 ib) {
             }
             break;
         case 15:
-            x = b->unk6;
+            x = b->itemId;
             r = func_00587B30(a, b, arg);
             break;
         case 16:
-            x = a->unk6;
+            x = a->itemId;
             r = func_00587B30(b, a, arg);
             break;
         case 17:
@@ -170,9 +172,9 @@ s8 Item_Combine(u8 ia, u8 ib) {
             DrawObjFull *o;
 
             if (*(s8 *)a != 0) {
-                o = &D_00476DD0[a->owner - 1];
+                o = &gPlayers[a->owner - 1];
             } else {
-                o = &D_00476DD0[b->owner - 1];
+                o = &gPlayers[b->owner - 1];
             }
             func_0058B360(kind, arg, x, o);
         }
@@ -182,7 +184,8 @@ s8 Item_Combine(u8 ia, u8 ib) {
 
 /* Gives a the item made from its own and as much of b's count as a stack holds; a's old count goes to b as the item
    matching a's old id, else the overflow stays in b, or b is used up. 3 when b ran out, 1 otherwise. File 2's
-   replace_first_content_and_redistribute_pair_quantities_candidate, with more items and a session refresh. */
+   replace_first_content_and_redistribute_pair_quantities_candidate, with more items and a session refresh.
+   File 2 only. */
 s32 func_00587840(ItemSlot *a, ItemSlot *b, s32 item) {
     s16 max;
     s32 r;
@@ -190,10 +193,10 @@ s32 func_00587840(ItemSlot *a, ItemSlot *b, s32 item) {
     s16 old;
     s32 id;
 
-    if (b->unk24 < 0) {
+    if (b->count < 0) {
         return 0;
     }
-    switch (a->unk6) {
+    switch (a->itemId) {
     case 0x17:
         id = 0x101;
         break;
@@ -224,19 +227,19 @@ s32 func_00587840(ItemSlot *a, ItemSlot *b, s32 item) {
     default:
         return 0;
     }
-    old = a->unk24;
-    a->unk24 = 0;
+    old = a->count;
+    a->count = 0;
     ItemSlot_SetItem(a, item);
-    other = b->unk24;
-    if (a->unk6 >= 0x17 && a->unk6 < 0x1C && a->owner <= D_24AFCC) {
-        func_1DABC0(&D_00476DD0[a->owner - 1]);
+    other = b->count;
+    if (a->itemId >= 0x17 && a->itemId < 0x1C && a->owner <= D_24AFCC) {
+        func_1DABC0(&gPlayers[a->owner - 1]);
     }
     max = ItemSlot_TypeInfo(a)->max;
     if (max < other) {
-        a->unk24 = max;
+        a->count = max;
         other -= max;
     } else {
-        a->unk24 = other;
+        a->count = other;
         other = 0;
     }
     r = 1;
@@ -244,15 +247,15 @@ s32 func_00587840(ItemSlot *a, ItemSlot *b, s32 item) {
     if (old > 0) {
         ItemSlot_SetItem(b, id);
         if (max < old) {
-            b->unk24 = max;
+            b->count = max;
         } else {
-            b->unk24 = old;
+            b->count = old;
         }
     } else if (other > 0) {
         if (max < other) {
-            b->unk24 = max;
+            b->count = max;
         } else {
-            b->unk24 = other;
+            b->count = other;
         }
     } else {
         ItemSlot_UseUp(b->index);
@@ -262,29 +265,30 @@ s32 func_00587840(ItemSlot *a, ItemSlot *b, s32 item) {
 }
 
 /* Turns the target's item into the one made with item 0x195 and sets its count; 1 when it did. File 2's
-   replace_target_content. */
+   replace_target_content.
+   File 2 only. */
 s32 func_00587B30(ItemSlot *item, ItemSlot *target, s32 id) {
     s32 r = 0;
 
-    if (item->unk6 != 0x195) {
+    if (item->itemId != 0x195) {
         return r;
     }
     if ((s16)id == 0x13B) {
-        target->unk24 = 3;
+        target->count = 3;
         id = 0x136;
     } else if ((s16)id == 0x13D) {
-        target->unk24 = 3;
+        target->count = 3;
         id = 0x13C;
-    } else if (target->unk6 == 0x133) {
-        target->unk24 = 2;
-    } else if (target->unk6 == 0x12F) {
-        target->unk24 = 2;
+    } else if (target->itemId == 0x133) {
+        target->count = 2;
+    } else if (target->itemId == 0x12F) {
+        target->count = 2;
         id = 0x13A;
-    } else if (target->unk6 == 0x130) {
-        target->unk24 = 3;
+    } else if (target->itemId == 0x130) {
+        target->count = 3;
         id = 0x13A;
-    } else if (target->unk6 == 0x131) {
-        target->unk24 = 3;
+    } else if (target->itemId == 0x131) {
+        target->count = 3;
         id = 0x13A;
     }
     if ((s16)id >= 0) {
@@ -295,7 +299,8 @@ s32 func_00587B30(ItemSlot *item, ItemSlot *target, s32 id) {
 }
 
 /* A recipe that also takes one of the item 0x199 the owner carries: turns a into the result and uses up b; 3 when
-   done. */
+   done.
+   File 2 only. */
 s32 func_00587C20(ItemSlot *a, ItemSlot *b, s32 id) {
     s32 r = 0;
     s16 count = 1;
@@ -306,38 +311,38 @@ s32 func_00587C20(ItemSlot *a, ItemSlot *b, s32 id) {
     if (a->owner > 4) {
         return r;
     }
-    if (a->unk24 <= 0 || b->unk24 <= 0) {
+    if (a->count <= 0 || b->count <= 0) {
         return 0;
     }
     k = id;
     if (k >= 0) {
-        o = &D_00476DD0[a->owner - 1];
+        o = &gPlayers[a->owner - 1];
         for (i = 0; i < 32; i++) {
-            u8 n = o->unkC88[i];
+            u8 n = o->extraItems[i];
 
             if (n != 0) {
-                ItemSlot *s = &D_003967D0[n];
+                ItemSlot *s = &gRoomItems[n];
 
-                if (s->active != 0 && s->unk6 == 0x199 && s->unk24 > 0) {
-                    s->unk24--;
-                    if (s->unk24 <= 0) {
-                        remove_actor_inventory_reference_and_detach_selected_instances_candidate(o, o->unkC88[i]);
-                        ItemSlot_UseUp(o->unkC88[i]);
+                if (s->active != 0 && s->itemId == 0x199 && s->count > 0) {
+                    s->count--;
+                    if (s->count <= 0) {
+                        remove_actor_inventory_reference_and_detach_selected_instances_candidate(o, o->extraItems[i]);
+                        ItemSlot_UseUp(o->extraItems[i]);
                     }
                     break;
                 }
             }
         }
         if (k == 0x1D) {
-            if (a->unk6 == 0x1C) {
-                count = a->unk24;
+            if (a->itemId == 0x1C) {
+                count = a->count;
             } else {
-                count = b->unk24;
+                count = b->count;
             }
         }
         ItemSlot_ChangeItem(a->index, id);
         if (k == 0x1D) {
-            a->unk24 = count;
+            a->count = count;
         }
         ItemSlot_UseUp(b->index);
         r = 3;
@@ -346,7 +351,8 @@ s32 func_00587C20(ItemSlot *a, ItemSlot *b, s32 id) {
 }
 
 /* Moves quantity between two owned items according to how they combine (File 1's
-   apply_owned_resource_quantity_pair_operation_candidate); returns what the transfer returned. */
+   apply_owned_resource_quantity_pair_operation_candidate); returns what the transfer returned.
+   File 2 only. */
 s32 apply_owned_resource_quantity_pair_operation_candidate(u8 item, u8 other, s16 n) {
     s32 result = 0;
     ItemSlot *a;
@@ -357,14 +363,14 @@ s32 apply_owned_resource_quantity_pair_operation_candidate(u8 item, u8 other, s1
     if (n <= 0) {
         return 0;
     }
-    a = &D_003967D0[item];
+    a = &gRoomItems[item];
     if (a->active == 0) {
         return 0;
     }
     if (a->owner != 0) {
         flags = ItemSlot_TypeInfo(a)->flags;
         if ((flags & 0xC01) && (flags & 0x100000)) {
-            b = &D_003967D0[other];
+            b = &gRoomItems[other];
             if (b->active != 0 && b->owner != 0) {
                 s16 k = Item_FindCombine(a, b, &out);
 
@@ -384,18 +390,19 @@ s32 apply_owned_resource_quantity_pair_operation_candidate(u8 item, u8 other, s1
 }
 
 /* Uses up one charge of the item in a slot: 0 when the slot is empty, 2 while charges are left (or the start byte
-   has bit 0, which keeps them), 1 when the last one is gone. Passes the two vectors on to the use setup. */
+   has bit 0, which keeps them), 1 when the last one is gone. Passes the two vectors on to the use setup.
+   File 2 only. */
 s32 use_up_item_charge(s32 i, void *vecA, void *vecB) {
-    ItemSlot *e = &D_003967D0[i & 0xFF];
+    ItemSlot *e = &gRoomItems[i & 0xFF];
 
     if (e->active == 0) {
         return 0;
     }
-    if (D_0048BF60.unkC6 & 1) {
+    if (gGame.unkC6 & 1) {
         configure_resource_instance_use_vectors(i, vecA, vecB);
         return 2;
     }
-    e->unk24--;
+    e->count--;
     configure_resource_instance_use_vectors(i, vecA, vecB);
-    return e->unk24 <= 0 ? 1 : 2;
+    return e->count <= 0 ? 1 : 2;
 }

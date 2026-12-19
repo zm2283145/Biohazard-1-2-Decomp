@@ -1,6 +1,6 @@
 #ifndef NETWK_FRONT_H
 #define NETWK_FRONT_H
-/* NETWK.BIN: the online front end's work area (D_0062E230, 0xB8B4 bytes) and the lobby request result its
+/* NETWK.BIN: the online front end's work area (gNetFront, 0xB8B4 bytes) and the lobby request result its
  * callbacks take. Members are named by their File 1 offset; File 2 has 4 bytes more before 0x449, 0x10 more before
  * 0x53C, 8 more before 0x546, 0xC more before 0x8D0 and 0x1E more after 0x97B. */
 #include "netwk_ver.h"
@@ -15,26 +15,26 @@ typedef struct NetFrontWork {
     s8 unk9;                        /* 0x9 */
     u8 unkA[2];
     s16 unkC;                       /* 0xC */
-    s8 unkE;                        /* 0xE */
-    s8 unkF;                        /* 0xF */
-    s8 unk10;                       /* 0x10 */
-    s8 unk11;
+    s8 step;                        /* 0xE */
+    s8 step2;                        /* 0xF */
+    s8 step3;                       /* 0x10 */
+    s8 step4;
     s8 unk12;                       /* 0x12: a sub-step */
     u8 unk13;
     u8 unk14;
     u8 unk15;                       /* 0x15: the dialog to show */
-    s16 unk16;                      /* 0x16: a countdown */
+    s16 countdown;                      /* 0x16: a countdown */
     u8 unk18[0x420 - 0x18];
     s32 unk420;                     /* 0x420: frames */
     u8 unk424[4];
     u8 unk428;                      /* 0x428 */
-    s8 unk429;                      /* 0x429: func_005A9690's step */
+    s8 unk429;                      /* 0x429: ConnectionEnded_RunLeaveSteps's step */
     u8 unk42A;                      /* 0x42A */
-    u8 unk42B;                      /* 0x42B: the request awaited */
+    u8 awaitedRequest;                      /* 0x42B: the request awaited */
     s8 unk42C;                      /* 0x42C */
     u8 unk42D;                      /* 0x42D */
     u8 unk42E;
-    u8 unk42F;                      /* 0x42F: the name list's cursor (namelist_widget_update) */
+    u8 unk42F;                      /* 0x42F: the popup menu's cursor (run_popup_menu_cursor) */
     s8 unk430;                      /* 0x430: msgbox_task_yesno's step */
     u8 unk431[3];
     s8 eatFrames;                   /* 0x434: while above 0 the system menu's button is ignored; counted down each
@@ -71,7 +71,7 @@ typedef struct NetFrontWork {
     s8 unk49A;                      /* 0x49A */
     s8 unk49B;                      /* 0x49B */
     u8 unk49C;
-    u8 unk49D;                      /* 0x49D: the room's scenario (check_selected_room_region) */
+    u8 unk49D;                      /* 0x49D: the room's scenario (check_room_scenario_matches) */
     u8 unk49E[0x53C - 0x49E + BY_GAME(0, 0x10)];
     s32 unk53C;                     /* 0x53C: a countdown (func_005429B0) */
     s32 unk540;                     /* 0x540: another (func_005429B0) */
@@ -86,7 +86,7 @@ typedef struct NetFrontWork {
     u8 unk5C8[0x8D0 - 0x5C8 + BY_GAME(0, 0xC)]; /* 0x5C8 */
     u8 unk8D0[0x20];                /* 0x8D0 */
     u8 unk8F0[0x94B - 0x8F0];
-    u8 unk94B;                      /* 0x94B: how the connection ended (func_005A9050, play_transition_sfx) */
+    u8 unk94B;                      /* 0x94B: how the connection ended (func_005A9050, show_connection_ended_message) */
     s8 unk94C;                      /* 0x94C: the chosen entry (acknowledge_room_error) */
     u8 unk94D;
     s8 unk94E;                      /* 0x94E: the room holds a match (four menu entries) */
@@ -129,7 +129,7 @@ typedef struct NetFrontWork {
 /* One entry of PlazaInfo: what a lobby level's list shows (0x15C bytes). */
 typedef struct NetPlazaInfo {
     u16 unk0;
-    u16 unk2;                       /* 0x2: func_0055A700 */
+    u16 unk2;                       /* 0x2: Lobby_ReadRoomJoinedUsers */
     u16 unk4;                       /* 0x4: cnLBS_Get_RoomJoinInfo's five counts */
     u16 unk6;
     u16 unk8;
@@ -139,7 +139,7 @@ typedef struct NetPlazaInfo {
     u8 unkF;                        /* 0xF: cnLBS_Get_LobbyStatus */
     u8 unk10[4];
     s32 unk14;                      /* 0x14: cnLBS_Get_RoomProperty */
-    u8 unk18[0x15C - 0x18];         /* 0x18: func_0055A980 */
+    u8 unk18[0x15C - 0x18];         /* 0x18: Lobby_ReadRoomName */
 } NetPlazaInfo;
 
 /* One room listed by a lobby screen (0x3A8 bytes). */
@@ -158,7 +158,7 @@ typedef struct {
     char from[50][0x10];            /* 0x0 */
     char name[50][0x11];            /* 0x320 */
     char line[50][0x29];            /* 0x672 */
-    s32 next;                       /* 0xE74: the entry being filled (func_005A7F60 moves it on) */
+    s32 next;                       /* 0xE74: the entry being filled (advance_chat_window_line moves it on) */
     s32 unkE78;
     s32 unkE7C;
     s8 unkE80[50];                  /* 0xE80 */
@@ -190,9 +190,9 @@ typedef struct NetListedView {
     NetRoomRec picked;              /* 0x3844 */
 } NetListedView;
 
-/* Our own short record for a room's other members (func_00822A30 and the entry's settings) */
+/* Our own short record for a room's other members (build_play_statistics and the entry's settings) */
 typedef struct {
-    u8 unk0[4];                     /* filled by netaq's func_00822A30 */
+    u8 unk0[4];                     /* filled by netaq's build_play_statistics */
     s32 unk4;                       /* 0x4 */
     u8 unk8[0xC0];
     s16 id;                         /* 0xC8: the chosen entry's id */
@@ -223,7 +223,7 @@ typedef struct {
     NetSnapRoom room[0x20];
     u8 tail[0x10];
 } NetSnapList;
-/* The found rooms at D_005FFF40: one every 0x14A8 bytes, from 0x56 */
+/* The found rooms at gNetAreaList: one every 0x14A8 bytes, from 0x56 */
 typedef struct {
     u8 unk0[0x56];
     char name[0x41];                /* 0x56 */

@@ -1,13 +1,20 @@
 /* BOTH GAMES | game > enemies > dog > dog.c */
-/* Cerberus, the zombie dog (type 2): steps of its actions and the functions that start them.
+/* Cerberus, the zombie dog (enemy type 2): the steps of its actions and the functions that start them.
  *
- *   action 1  moving     its steps are in D_006DA8C0 (File 2: D_0071C590)
- *   action 2  attacking
- *   action 3  hurt
- *   action 4  down or dead
- *   action 5  hidden or resting until its enemy set may start
+ * act[0] is its action, act[1] the step and act[2] where in the step it is. Which function runs each step in this file
+ * (File 2 numbers some steps differently and has its own versions of most of them):
  *
- * File 2 has its own version of most of them, so only a few of these functions are in both games. */
+ *   action 1, moving     Dog_RunMoveAction
+ *                          step 0 Dog_MoveStep0, 2 Dog_MoveStep2, 3 Dog_MoveStep3, 6 Dog_MoveStep6, 7 Dog_MoveStep7,
+ *                          8 Dog_MoveStep8, 10 Dog_WatchTargetStep, 11 Dog_WatchTargetLoopStep, 13 and 14 empty
+ *                          (step 4 Dog_ChaseStep is in dog_f1.c)
+ *   action 2, attacking  Dog_Attack: step 1 Dog_LungeAndGrabStep
+ *   action 3, hurt       step 1 Dog_ThrowBackStep, 2 Dog_RecoilStep, 3 Dog_FallDownStep
+ *   action 4, down       step 2 Dog_GetUpStep, 3 Dog_DownStep3, 4 Dog_DownStep4, 5 Dog_FadeAwayStep
+ *   action 5, hidden     waits until its enemy set may start (Dog_RunHiddenAction, in dog_action_dispatchers.c)
+ *
+ * The functions that start an action are Dog_PickIdleStep, Dog_StartMoveStep3, Dog_ChooseAfterHit and
+ * Dog_StartStepTimers. */
 
 #include "common.h"
 #include "ver.h"
@@ -26,35 +33,31 @@
 #include "talkcond.h"
 #include "zone.h"
 #include "task.h"
+#include "dog.h"
+#include "enemy_update.h"
 
 extern void (*D_006DA8C0[])(Thing *t); /* the steps of action 1 */
-extern Vec3 D_006F4DC4[];
+extern Vec3 gEnemySpeedsColumn1[];
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
-void switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(Thing *t, s32 motion, f32 start);
-void select_health_or_counter_reaction_transition_candidate(Thing *t);
+void Dog_ChangeMotion(Thing *t, s32 motion, f32 start);
 s32 Thing_PickTarget(Thing *t, s32 a);
-void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
-void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *t, u8 *counter);
+void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
 void activate_actor_animation_track_banks(Thing *t);
-void save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(Thing *t, s32 act, s32 step);
-void choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(Thing *t);
-void select_health_and_runtime_slot_flag_terminal_transition_candidate(Thing *t);
-s16 Thing_GetPlayerBackAngle(Thing *t, s32 a);
-void select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(Thing *t, s32 a);
-void clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(Thing *t);
-extern u8 D_0023BF7C;
-extern EnemySet D_0071A030[];
-extern u8 D_00386310[]; /* per enemy set: a timer (0xFF: off) */
-s32 Thing_TakeCandidateTarget(Thing *t);
+void Dog_StartAction(Thing *t, s32 act, s32 step);
+void Dog_StartDown(Thing *t);
+u16 Enemy_GetBearingToPlayer(Thing *t, s8 p);
+void Dog_StartStepTimers(Thing *t);
+extern u8 gFrameStep;
+extern EnemySet gEnemySets[];
+extern u8 gEnemySetTimer[]; /* per enemy set: a timer (0xFF: off) */
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 a, s32 b);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 p);
-void seed_actor_action_variant_from_rng_or_cached_bearing_sign_candidate(Thing *t);
 
-/* Action 1. Looks at the players and the enemies, picks a target in steps 4 to 12, shows the dog on the first frame of
-   a step and runs the step. */
-void dispatch_actor_6055e0_primary_one_cached(Thing *t) {
-    func_00604750(t, t->unkBCC, t->unkC8C, t->unkBD0, 0x11);
+/* Action 1 of the dog, moving: looks at the players and the enemies, picks a target in steps 4 to 12, shows the dog on
+   the first frame of a step and runs the step (File 2 numbers the steps differently).
+   File 1 only. */
+void Dog_RunMoveAction(Thing *t) {
+    Enemy_UpdatePlayerInterest(t, t->sightRange, t->sightAngle, t->unkBD0, 0x11);
     if (t->act[1] >= 4 && t->act[1] < 13) {
         Thing_PickTarget(t, 250);
     }
@@ -71,27 +74,29 @@ void dispatch_actor_6055e0_primary_one_cached(Thing *t) {
     }
 }
 
-/* Action 1, step 2. Plays motion 0x12, then goes on to the step in act[3]. */
-void tick_actor_6055e0_secondary_two_motion18(Thing *t) {
+/* Action 1, step 2: plays motion 0x12, then goes on to the step in the action's fourth number.
+   File 1 only. */
+void Dog_MoveStep2(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0x12, 0.0f);
+        Dog_ChangeMotion(t, 0x12, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 1, t->act[3]);
+            Dog_StartAction(t, 1, t->act[3]);
         }
         break;
     }
 }
 
-/* Action 1, step 3 (File 2: step 2). Plays motion 4, then picks the next action. */
-void tick_actor_6055e0_secondary_three(Thing *t) {
+/* Action 1, step 3: plays motion 4, then picks the next action.
+   Both games. */
+void Dog_MoveStep3(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 4, 0.0f);
+        Dog_ChangeMotion(t, 4, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
@@ -102,28 +107,30 @@ void tick_actor_6055e0_secondary_three(Thing *t) {
     }
 }
 
-/* Action 1, step 6 (File 2: step 5). Plays motion 0xD (File 2: 0xB), then goes on to the step in act[3]. */
-void tick_actor_6055e0_secondary_six_motion_d(Thing *t) {
+/* Action 1, step 6: plays motion 0xD, then goes on to the step in the action's fourth number.
+   Both games. */
+void Dog_MoveStep6(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, VER(0xD, 0xB), 0.0f);
+        Dog_ChangeMotion(t, VER(0xD, 0xB), 0.0f);
         break;
     case 1:
-        if (tick_actor_animation_tracks_candidate(t, D_006F4DC4[t->unkBA1].x) > 0) {
-            save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 1, t->act[3]);
+        if (tick_actor_animation_tracks_candidate(t, gEnemySpeedsColumn1[t->speedRow].x) > 0) {
+            Dog_StartAction(t, 1, t->act[3]);
         }
         break;
     }
 }
 
-/* Action 1, step 8. With a target, plays motion 0xB, then picks the next action. */
-void tick_actor_6055e0_secondary_eight_motion(Thing *t) {
+/* Action 1, step 8: with a target, plays motion 0xB, then picks the next action.
+   File 1 only. */
+void Dog_MoveStep8(Thing *t) {
     if (t->target != NULL) {
         switch (t->act[2]) {
         case 0:
             t->act[2]++;
-            switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0xB, 0.0f);
+            Dog_ChangeMotion(t, 0xB, 0.0f);
             break;
         case 1:
             if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -134,23 +141,24 @@ void tick_actor_6055e0_secondary_eight_motion(Thing *t) {
     }
 }
 
-/* Action 1, step 10. Watches its target with motion 2. Picks the next action when the motion has ended as often as unkE
-   says, or when it ends with the target more than a quarter turn to the side. */
-void tick_actor_6055e0_secondary_ten_motion2(Thing *t) {
+/* Action 1, step 10: watches its target with motion 2. Picks the next action when the motion has ended as often as its
+   timer says, or when it ends with the target more than a quarter turn to the side.
+   File 1 only. */
+void Dog_WatchTargetStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 2, 0.0f);
+        Dog_ChangeMotion(t, 2, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            s16 n = t->unkE - 1;
+            s16 n = t->timer1 - 1;
 
-            t->unkE = n;
+            t->timer1 = n;
             if (n <= 0) {
                 choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
-            } else if (t->unkBD8 > 0x4000 || t->unkBD8 < -0x4000) {
+            } else if (t->targetAngle > 0x4000 || t->targetAngle < -0x4000) {
                 choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
             }
         }
@@ -159,22 +167,23 @@ void tick_actor_6055e0_secondary_ten_motion2(Thing *t) {
     select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 1);
 }
 
-/* Action 1, step 11. The same with motion 3, which loops. */
-void tick_actor_6055e0_secondary_eleven(Thing *t) {
+/* Action 1, step 11: the same as step 10 with motion 3, which loops.
+   File 1 only. */
+void Dog_WatchTargetLoopStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 3, 0.0f);
+        Dog_ChangeMotion(t, 3, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
-            s16 n = t->unkE - 1;
+            s16 n = t->timer1 - 1;
 
-            t->unkE = n;
+            t->timer1 = n;
             if (n <= 0) {
                 choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
-            } else if (t->unkBD8 > 0x4000 || t->unkBD8 < -0x4000) {
+            } else if (t->targetAngle > 0x4000 || t->targetAngle < -0x4000) {
                 choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(t);
             }
         }
@@ -183,38 +192,41 @@ void tick_actor_6055e0_secondary_eleven(Thing *t) {
     select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 1);
 }
 
-/* Action 1, step 13. Does nothing. */
-void func_005D5A00(void) {
+/* Action 1, step 13: does nothing.
+   File 1 only. */
+void Dog_EmptyMoveStep13(void) {
 }
 
-/* Action 1, step 14. Does nothing. */
-void func_005D5A10(void) {
+/* Action 1, step 14: does nothing.
+   File 1 only. */
+void Dog_EmptyMoveStep14(void) {
 }
 
-/* Action 2, step 1. Lunges at its target (motion 0x16). When it gets hold of a player or NPC it goes to step 2,
-   otherwise it plays motion 0x17 and picks the next action. */
-void tick_contact_sequence(Thing *t) {
+/* Action 2, step 1: lunges at its target with motion 0x16 and, when it gets hold of a player or NPC, goes to step 2;
+   otherwise it plays motion 0x17 and picks the next action.
+   File 1 only. */
+void Dog_LungeAndGrabStep(Thing *t) {
     if (t->target != NULL) {
         switch (t->act[2]) {
         case 0:
             t->act[2]++;
-            switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0x16, 0.0f);
-            FIELD(t, u8, 0x115) &= 0xFE;
+            Dog_ChangeMotion(t, 0x16, 0.0f);
+            t->contactFlags &= 0xFE;
             attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x12, 1);
             break;
         case 1:
             if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
                 t->act[2]++;
-                FIELD(t, u8, 0x115) |= 1;
-            } else if (t->unkB1E == 1) {
+                t->contactFlags |= 1;
+            } else if (t->grabAnswer == 1) {
                 if (Thing_TakeCandidateTarget(t)) {
-                    save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 2, 2);
+                    Dog_StartAction(t, 2, 2);
                 }
             }
             break;
         case 2:
             t->act[2]++;
-            switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0x17, 0.0f);
+            Dog_ChangeMotion(t, 0x17, 0.0f);
             break;
         case 3:
             if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -225,24 +237,25 @@ void tick_contact_sequence(Thing *t) {
     }
 }
 
-/* Action 3, step 1. Is thrown back by a hit (motion 0x1F), turned away from the attacker. Then falls (step 5) when it
-   is tilted, else goes to action 4. */
-void tick_actor_primary_three_secondary_one(Thing *t) {
+/* Action 3, step 1: is thrown back by a hit with motion 0x1F, turned away from the attacker, then falls over (step 5)
+   when it is tilted, else goes down.
+   File 1 only. */
+void Dog_ThrowBackStep(Thing *t) {
     Thing *attacker = t->attacker;
 
     if (attacker != NULL) {
         switch (t->act[2]) {
         case 0:
             t->act[2]++;
-            switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0x1F, 0.0f);
-            t->rot[1] = Thing_GetPlayerBackAngle(t, (s8)attacker->kind);
+            Dog_ChangeMotion(t, 0x1F, 0.0f);
+            t->rot[1] = Enemy_GetBearingToPlayer(t, (s8)attacker->kind);
             break;
         case 1:
             if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
                 if (t->rot[0] != 0) {
-                    save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 3, 5);
+                    Dog_StartAction(t, 3, 5);
                 } else {
-                    select_health_and_runtime_slot_flag_terminal_transition_candidate(t);
+                    Dog_StartDown(t);
                 }
             }
             break;
@@ -250,124 +263,131 @@ void tick_actor_primary_three_secondary_one(Thing *t) {
     }
 }
 
-/* Action 3, step 2. Plays motion 0x20, then gets over the hit or goes down. */
-void tick_actor_primary_three_secondary_two(Thing *t) {
+/* Action 3, step 2: plays motion 0x20, then gets over the hit or goes down (File 2's copy is Dog_RecoilStepF2).
+   File 1 only. */
+void Dog_RecoilStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0x20, 0.0f);
+        Dog_ChangeMotion(t, 0x20, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            select_health_or_counter_reaction_transition_candidate(t);
+            Dog_ChooseAfterHit(t);
         }
         break;
     }
 }
 
-/* Action 3, step 3. Plays motion 0x21, then falls (step 5) when it is tilted, else goes to action 4. */
-void tick_actor_primary_three_secondary_three(Thing *t) {
+/* Action 3, step 3: plays motion 0x21, then falls over (step 5) when it is tilted, else goes down (File 2's copy is
+   Dog_FallDownStepF2).
+   File 1 only. */
+void Dog_FallDownStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0x21, 0.0f);
+        Dog_ChangeMotion(t, 0x21, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             if (t->rot[0] != 0) {
-                save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 3, 5);
+                Dog_StartAction(t, 3, 5);
             } else {
-                select_health_and_runtime_slot_flag_terminal_transition_candidate(t);
+                Dog_StartDown(t);
             }
         }
         break;
     }
 }
 
-/* Action 4, step 2. Gets up (motion 0x28), with its full health back when it had none left. Then goes to action 1: step
-   12, a turn, when the target is well to the side, else step 10. */
-void tick_get_up(Thing *t) {
+/* Action 4, step 2: gets up with motion 0x28, with its full health back when it had none left, then goes to action 1:
+   a turn when the target is well to the side, else step 10.
+   File 1 only. */
+void Dog_GetUpStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0x28, 0.0f);
-        D_00386310[t->set] = 0xFF;
+        Dog_ChangeMotion(t, 0x28, 0.0f);
+        gEnemySetTimer[t->set] = 0xFF;
         if (t->hp <= 0) {
             t->hp = t->maxHp;
         }
-        t->unkC2E = 0;
-        D_0071A030[t->set].unk45 = 0;
+        t->knockDown = 0;
+        gEnemySets[t->set].dead = 0;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            if (t->unkBD8 > 0x1555 || t->unkBD8 < -0x1555) {
-                t->unk12 = 0;
-                save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 1, 0xC);
+            if (t->targetAngle > 0x1555 || t->targetAngle < -0x1555) {
+                t->timer3 = 0;
+                Dog_StartAction(t, 1, 0xC);
                 t->act[3] = 0xA;
             } else {
-                save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 1, 0xA);
+                Dog_StartAction(t, 1, 0xA);
             }
         }
         break;
     }
 }
 
-/* Action 4, step 3. Goes down with motion 0x29, then lies there (step 1), or is dead (step 5). */
-void tick_actor_primary_four_secondary_three(Thing *t) {
-    t->unk54A |= 4;
+/* Action 4, step 3: goes down with motion 0x29, then lies there (step 1) or is dead (step 5).
+   File 1 only. */
+void Dog_DownStep3(Thing *t) {
+    t->moveFlags |= 4;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0x29, 0.0f);
+        Dog_ChangeMotion(t, 0x29, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            select_health_and_runtime_slot_flag_terminal_transition_candidate(t);
+            Dog_StartDown(t);
         }
         break;
     }
 }
 
-/* Action 4, step 4. The same with motion 0x2A. */
-void tick_actor_primary_four_secondary_four(Thing *t) {
-    t->unk54A |= 4;
+/* Action 4, step 4: goes down with motion 0x2A, then lies there (step 1) or is dead (step 5).
+   File 1 only. */
+void Dog_DownStep4(Thing *t) {
+    t->moveFlags |= 4;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(t, 0x2A, 0.0f);
+        Dog_ChangeMotion(t, 0x2A, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            select_health_and_runtime_slot_flag_terminal_transition_candidate(t);
+            Dog_StartDown(t);
         }
         break;
     }
 }
 
-/* Action 4, step 5. Dead: fades out over a second, then goes to action 5, step 5, and tells the other players. */
-void tick_fade_out_dormant(Thing *t) {
+/* Action 4, step 5: the dead dog fades out over a second, then goes to action 5, step 5, and tells the other players.
+   File 1 only. */
+void Dog_FadeAwayStep(Thing *t) {
     s16 frames;
     u8 level;
 
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x201;
-    t->unk54A |= 4;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
+    t->moveFlags |= 4;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        frames = 60 / D_0023BF7C;
+        frames = 60 / gFrameStep;
         *(s16 *)t->unkC = frames;
-        t->unkE = frames;
+        t->timer1 = frames;
         t->hp = 0;
         break;
     case 1:
-        if (--t->unkE <= 0) {
-            save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 5, 5);
+        if (--t->timer1 <= 0) {
+            Dog_StartAction(t, 5, 5);
             FIELD(t, u8, VER(0xC2B, 0xC48)) = 6;
-            D_0071A030[t->set].unk2A = 6;
+            gEnemySets[t->set].hiddenStep = 6;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
         } else {
-            level = t->unkE * 255 / *(s16 *)t->unkC;
+            level = t->timer1 * 255 / *(s16 *)t->unkC;
             t->color[3] = t->color[0] = t->color[1] = t->color[2] = level;
         }
         break;
@@ -375,79 +395,84 @@ void tick_fade_out_dormant(Thing *t) {
     tick_actor_animation_tracks_candidate(t, 0.0f);
 }
 
-/* Starts action 1: idling (step 0) 7 times in 10, else step 1. Coming from step 1 to step 0 it starts at act[2] 5. */
-void choose_actor_6055e0_primary_one_idle_or_roam_by_rng_candidate(Thing *t) {
+/* Starts action 1 by choosing a step: idling (step 0) 7 times in 10, else roaming (step 1). Coming from step 1 to step
+   0 it starts at phase 5.
+   File 1 only. */
+void Dog_PickIdleStep(Thing *t) {
     u16 r;
 
-    t->unkBE8[0] = t->act[0];
-    t->unkBE8[1] = t->act[1];
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
     t->act[0] = 1;
     t->act[2] = 0;
     t->act[3] = 0;
     r = random_number(1);
     if ((u32)(r % 10) < 7) {
-        t->unkBA0 = 0;
+        t->nextStep = 0;
         if (t->act[1] == 1) {
             t->act[2] = 5;
         }
     } else {
-        t->unkBA0 = 1;
+        t->nextStep = 1;
     }
-    t->act[1] = t->unkBA0;
-    clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(t);
-    t->unkC36 = 1;
+    t->act[1] = t->nextStep;
+    Dog_StartStepTimers(t);
+    t->tellOthers = 1;
 }
 
-/* Starts action 1 at step 3. From motion 0x11 it starts step 2 first, which goes on to step 3. */
-void choose_actor_6055e0_close_target_transition_by_current_motion_candidate(Thing *t) {
-    t->unkBE8[0] = t->act[0];
-    t->unkBE8[1] = t->act[1];
+/* Starts action 1 at step 3; coming from motion 0x11 it starts step 2 first, which goes on to step 3.
+   File 1 only. */
+void Dog_StartMoveStep3(Thing *t) {
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
     t->act[0] = 1;
     t->act[1] = 3;
     t->act[2] = 0;
     t->act[3] = 0;
-    if (t->unk520 == 0x11) {
+    if (t->motion == 0x11) {
         t->act[1] = 2;
         t->act[3] = 3;
     }
-    clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(t);
-    t->unkC36 = 1;
+    Dog_StartStepTimers(t);
+    t->tellOthers = 1;
 }
 
-/* Picks what follows a hit. Without health, or with unkC2E at 1000, the dog goes down: from step 2 by action 3 step 3,
-   from step 0 by action 4 step 3. Otherwise it goes to action 1, step 5. */
-void select_health_or_counter_reaction_transition_candidate(Thing *t) {
-    if (t->hp <= 0 || t->unkC2E >= 1000) {
+/* Picks what follows a hit: with no health left, or its knock-down counter at 1000, the dog goes down; otherwise it
+   goes to action 1, step 5.
+   File 1 only. */
+void Dog_ChooseAfterHit(Thing *t) {
+    if (t->hp <= 0 || t->knockDown >= 1000) {
         if (t->hp < 0) {
             t->hp = 0;
         }
         if (t->act[1] == 2) {
-            save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 3, 3);
+            Dog_StartAction(t, 3, 3);
         } else if (t->act[1] == 0) {
-            save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 4, 3);
+            Dog_StartAction(t, 4, 3);
         }
     } else {
-        save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(t, 1, 5);
+        Dog_StartAction(t, 1, 5);
     }
 }
 
-/* Picks the variant of the step (act[3]): at random in action 1 step 0 (of 2) and action 3 step 0 (of 3), by the side
-   the target is on in action 1 steps 9 and 13. */
-void seed_actor_action_variant_from_rng_or_cached_bearing_sign_candidate(Thing *t) {
+/* Picks the variant of the step: at random in action 1 step 0 (of 2) and action 3 step 0 (of 3), by the side the
+   target is on in action 1 steps 9 and 13.
+   File 1 only. */
+void Dog_PickStepVariant(Thing *t) {
     if (t->act[0] == 1) {
         switch (t->act[1]) {
         case 0:
             t->act[3] = random_number(1) & 1;
             break;
         case 9:
-            if (t->unkBD8 < 0) {
+            if (t->targetAngle < 0) {
                 t->act[3] = 1;
             } else {
                 t->act[3] = 0;
             }
             break;
         case 0xD:
-            if (t->unkBD8 < 0) {
+            if (t->targetAngle < 0) {
                 t->act[3] = 1;
             } else {
                 t->act[3] = 0;
@@ -462,10 +487,11 @@ void seed_actor_action_variant_from_rng_or_cached_bearing_sign_candidate(Thing *
 }
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
-/* Sets the timers a step starts with, then picks its variant. Lying down (action 4, step 1) takes longer or shorter by
-   the difficulty, and has no end (-1) for a dead dog. */
-void clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(Thing *t) {
-    t->unkE = 0;
+/* Sets the timers that a step starts with, then picks its variant. Lying down (action 4, step 1) takes longer or
+   shorter by the difficulty, and has no end for a dead dog.
+   File 1 only. */
+void Dog_StartStepTimers(Thing *t) {
+    t->timer1 = 0;
     *(s16 *)t->unkC = 0;
     switch (t->act[0]) {
     case 1:
@@ -473,45 +499,47 @@ void clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(
         case 1:
         case 7:
         case 9:
-            t->unkE = (random_number(1) % 180 + 120) / D_0023BF7C;
+            t->timer1 = (random_number(1) % 180 + 120) / gFrameStep;
             break;
         case 12:
-            t->unkE = (random_number(1) % 180 + 120) / D_0023BF7C;
-            *(s16 *)t->unkC = t->unk12;
+            t->timer1 = (random_number(1) % 180 + 120) / gFrameStep;
+            *(s16 *)t->unkC = t->timer3;
             break;
         case 4:
         case 5:
-            t->unkE = (random_number(1) % 480 + 120) / D_0023BF7C;
+            t->timer1 = (random_number(1) % 480 + 120) / gFrameStep;
             break;
         case 0:
         case 10:
         case 11:
-            t->unkE = random_number(1) % 3 + 1;
+            t->timer1 = random_number(1) % 3 + 1;
             break;
         }
         break;
     case 4:
         if (t->act[1] == 1) {
             if (t->hp > 0) {
-                t->unkE = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+                t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
                     t, t->unkC2A);
             } else {
-                t->unkE = -1;
+                t->timer1 = -1;
             }
         }
         break;
     }
-    seed_actor_action_variant_from_rng_or_cached_bearing_sign_candidate(t);
+    Dog_PickStepVariant(t);
 }
 
-/* Starts a jump: keeps its speed and gravity and sets unkE to how many frames it takes to come down height below. */
-void set_ballistic_timer_scaled(Thing *t, f32 height, f32 speed) {
-    f32 accel = (f32)(u32)D_0023BF7C;
+/* Starts a jump: keeps its speed and gravity and sets its timer to the number of frames it takes to come down from the
+   given height.
+   Both games. */
+void Dog_StartJumpTimer(Thing *t, f32 height, f32 speed) {
+    f32 accel = (f32)(u32)gFrameStep;
 
     t->pushB.unk6 = speed;
     t->unkD0 = accel;
-    t->unkE = D_0023BF7C * (s16)(s32)((speed + func_00341860(speed * speed + 2.0f * accel * height)) / accel);
-    if (t->unkE == 0) {
-        t->unkE = 1;
+    t->timer1 = gFrameStep * (s16)(s32)((speed + Math_SafeSqrt(speed * speed + 2.0f * accel * height)) / accel);
+    if (t->timer1 == 0) {
+        t->timer1 = 1;
     }
 }

@@ -1,9 +1,10 @@
 /* BOTH GAMES | engine > text > font.c */
-/* Text: a font file (DATA\ROM\FONT\*), glyphs uploaded to GS memory as they're used, one sprite per
-   character. Strings are Shift-JIS with two tags: <c n> picks a colour, <p n> centres the line. */
-#ifdef VERSION_F2   /* File 2's name */
-#define draw_default_font_text func_001B7130
-#endif
+/* Drawing text on the screen. load_font_and_start_text_list reads a font file (DATA\ROM\FONT\*) and sets the main draw
+   list up over it. draw_text_at_cursor then adds each character to that list as one small sprite, uploading the glyph's
+   picture to the graphics chip again for every character it draws. Timed lines of text (create_text_message_unless_suppressed) are
+   kept in a queue of 32 that draw_queued_messages draws every frame through draw_tagged_text_runs; that function
+   reads Shift JIS text with two tags: <c n> picks colour n and <p n> centres the following lines. The debug text
+   printer at the end of the file uses its own 8 by 8 picture sheet. */
 #include "capcom/ee_stdarg.h"
 #include "system.h"
 #include "sce.h"
@@ -58,14 +59,14 @@ typedef struct {
     TextLine line[32]; /* 0x10 */
 } TextLines;
 
-extern TextLines D_002F7440;
+extern TextLines gTextLines;
 void draw_queued_messages(void);
 s32 is_overlay_loaded(s32 id, s32 slot);
 s32 func_006AC490(void); /* GAME.BIN */
 void draw_tagged_text_runs(s32 x, s32 y, s32 size, u8 *text, u8 color);
 extern u8 D_48C024[]; /* (SUBMAIN.BIN) */
-void clear_resident_text_queue_work_only(void);
-void func_006AE930(void); /* GAME.BIN */
+void clear_message_queue(void);
+void close_status_menu(void); /* GAME.BIN */
 #define SJIS_LEAD(c) (((c) >= 0x80 && (c) <= 0x9F) || ((c) >= 0xE0 && (c) <= 0xFF))
 extern char D_00231CB8[]; /* "<p >" */
 extern char D_00231CC0[]; /* "<c >" */
@@ -82,62 +83,74 @@ u32 sjis2jis_nec(u32 sj);
 s32 Font_SjisToJis(u32 sjis);
 s32 disabled_feature_query_zero(s32 id);
 s32 vsprintf(char *buf, const char *fmt, va_list ap);
-void draw_default_font_text(char *s);
-s32 func_001B4030(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp);
-extern u32 D_00239F70[2];       /* DMA addresses of the first list's two packet buffers */
+void draw_text_no_shadow(char *s);
+s32 set_up_picture_font_list(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp);
+extern u32 D_00239F70[2];       /* DMA addresses of the second list's two packet buffers */
 extern u8 D_002EE2C0[0x9180];
 extern u8 D_002E5140[0x9180];
 extern u16 D_003065E4[];
 extern u8 D_003065BA[];
+extern u8 D_003065BB[];
 
-/* Sets the font up over the VRAM block D_003065E4 holds, 0 when there is none. */
+/* set_up_font_over_vram: set up font over graphics memory.
+   Sets the font up over the VRAM block D_003065E4 holds, 0 when there is none.
+   Both games. */
 s32 set_up_font_over_vram(s32 a, s32 b) {
     if (D_003065E4[0] == 0) {
         D_003065BA[0] = 0;
         return 0;
     }
-    return func_001B4030(a, (u8 *)b, 0x80, D_003065E4[0]);
+    return set_up_picture_font_list(a, (u8 *)b, 0x80, D_003065E4[0]);
 }
 
-/* Text attributes of the list text currently goes to */
-void set_font_line_and_advance_size(s32 size) {
-    D_00239F80->size = size;
-    D_00239F80->height = size;
+/* Sets the width of the characters, their height and the step to the next line to size, on the list that text goes
+   to now.
+   Both games. */
+void set_font_square_size(s32 size) {
+    gTextDrawList->size = size;
+    gTextDrawList->height = size;
 }
 
-/* Sets the active font's text position. */
+/* Sets the active font's text position.
+   Both games. */
 void set_active_font_cursor_xy(s32 x, s32 y) {
-    D_00239F80->x = x;
-    D_00239F80->y = y;
+    gTextDrawList->x = x;
+    gTextDrawList->y = y;
 }
 
-/* Sets the active font's draw depth. */
-void set_active_font_draw_order_word78(s32 z) {
-    D_00239F80->z = z;
+/* Sets the active font's draw depth.
+   Both games. */
+void set_active_font_draw_order(s32 z) {
+    gTextDrawList->z = z;
 }
 
-/* Sets the active font's shadow-suppression value. */
-void set_active_font_shadow_suppression_word(s32 v) {
-    D_00239F80->unkA4 = v;
+/* Sets whether the active font draws without its black shadow (0 draws the shadow).
+   File 1 only. */
+void set_active_font_no_shadow(s32 v) {
+    gTextDrawList->noShadow = v;
 }
 
-/* Sets the active font's control word at offset 0xA0. */
-void set_active_font_control_word_a0(s32 v) {
-    D_00239F80->unkA0 = v;
+/* Sets the flag that switches render state 0x6C on when the main list is sent.
+   Both games. */
+void set_active_font_render_flag(s32 v) {
+    gTextDrawList->unkA0 = v;
 }
 
-/* Sets the active font's palette (CLUT) index. */
-void set_active_font_palette_index_word(s32 clut) {
-    D_00239F80->clutIndex = clut;
+/* Sets the active font's palette (CLUT) index.
+   Both games. */
+void set_active_font_palette_index(s32 clut) {
+    gTextDrawList->clutIndex = clut;
 }
 
-/* Sets the active font's colour (packed RGBA). */
+/* Sets the active font's colour (packed RGBA).
+   Both games. */
 void set_active_font_packed_rgba(u32 color) {
-    D_00239F80->color = color;
+    gTextDrawList->color = color;
 }
 
 #ifdef NON_MATCHING /* 94 of 94 words, 6 differ: the original sets nibbles = 8 before the first compare, ours in its delay slot */
-/* GS packet: an image upload of w x h pixels from src to (dx, dy) in the buffer at dbp. */
+/* GS packet: an image upload of w x h pixels from src to (dx, dy) in the buffer at dbp.
+   Both games. */
 u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 psm, s32 dx, s32 dy, s32 w, s32 h) {
     s32 nibbles;
     u32 qwc;
@@ -188,8 +201,10 @@ u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 ps
 }
 #endif
 
-/* GS packet: TEXFLUSH and friends at the start of a list */
-u32 *append_font_gs_mode_packet40bytes(u32 *p, s32 size) {
+/* GS packet at the start of a list: sets the blend mode (register 0x42) and clamps texture coordinates to the
+   glyph size (register 0x08).
+   Both games. */
+u32 *append_font_blend_and_clamp_packet(u32 *p, s32 size) {
     s32 m = size - 1;
 
     p[0] = 0x10000003;
@@ -205,7 +220,8 @@ u32 *append_font_gs_mode_packet40bytes(u32 *p, s32 size) {
     return p + 16;
 }
 
-/* The same as append_font_gs_mode_packet40bytes's packet, then the Z buffer register with writes masked. */
+/* The same as append_font_blend_and_clamp_packet's packet, then the Z buffer register with writes masked.
+   Both games. */
 u32 *append_font_gs_state_packet(u32 *p, s32 size) {
     u32 zbp = flPs2State.zbp >> 5;
     u32 zpsm = flPs2State.zPsm;
@@ -226,7 +242,8 @@ u32 *append_font_gs_state_packet(u32 *p, s32 size) {
     return p + 20;
 }
 
-/* Upload the palettes */
+/* Upload the palettes
+   Both games. */
 u32 *append_font_palette_uploads(DrawList *dl, u32 *p) {
     u32 i = 0;
 
@@ -237,10 +254,11 @@ u32 *append_font_palette_uploads(DrawList *dl, u32 *p) {
 }
 
 /* Sets up the main text list for font `mode` loaded at `font`: its two glyph buffers and palettes are placed after the
-   file, and both packet buffers get their first packets. */
+   file, and both packet buffers get their first packets.
+   Both games. */
 /* match: `font` itself walks the space after the file, so the cursor takes the parameter's register */
 void set_up_main_list_for_font(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
-    DrawList *dl = &D_0029CD80;
+    DrawList *dl = &gDrawList;
     s32 j;
     u32 *c;
     u8 *src;
@@ -251,19 +269,19 @@ void set_up_main_list_for_font(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     memset(dl, 0, sizeof(DrawList) - 8);
     memset(D_002C0FC0, 0, sizeof(D_002C0FC0));
     memset(D_0029CE40, 0, sizeof(D_0029CE40));
-    D_0029CD80.mode = mode;
-    D_0029CD80.unk9C = 0x24170;
-    f = &D_00216A80[D_0029CD80.mode];
-    D_0029CD80.encoding = f->encoding;
-    D_0029CD80.glyphSize = f->glyphSize;
-    D_0029CD80.packed = f->packed;
-    D_0029CD80.unk14 = f->unk14;
-    D_0029CD80.uploadBytes = f->uploadBytes;
-    D_0029CD80.glyphs = f->glyphs;
-    D_0029CD80.glyphBytes = f->glyphBytes;
-    D_0029CD80.cluts = f->cluts;
-    D_0029CD80.maxGlyphs = maxGlyphs;
-    D_0029CD80.font = font;
+    gDrawList.mode = mode;
+    gDrawList.bufferBytes = 0x24170;
+    f = &D_00216A80[gDrawList.mode];
+    gDrawList.encoding = f->encoding;
+    gDrawList.glyphSize = f->glyphSize;
+    gDrawList.packed = f->packed;
+    gDrawList.unk14 = f->unk14;
+    gDrawList.uploadBytes = f->uploadBytes;
+    gDrawList.glyphs = f->glyphs;
+    gDrawList.glyphBytes = f->glyphBytes;
+    gDrawList.cluts = f->cluts;
+    gDrawList.maxGlyphs = maxGlyphs;
+    gDrawList.font = font;
     font = (u8 *)(((u32)font + f->fontSize + 0x3F) & ~0x3F);
     for (b = 0; b < 2; b++) {
         dl->glyphBuf[b] = font;
@@ -284,11 +302,12 @@ void set_up_main_list_for_font(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     dl->tbp = tbp;
     dl->cbp = tbp + 2;
     for (b = 0; b < 2; b++) {
-        dl->buf[b] = append_font_palette_uploads(dl, append_font_gs_mode_packet40bytes((u32 *)(dl->head[b] = D_00239F78[b]), dl->glyphSize));
+        dl->buf[b] = append_font_palette_uploads(dl, append_font_blend_and_clamp_packet((u32 *)(dl->head[b] =
+                D_00239F78[b]), dl->glyphSize));
     }
     dl->cur = 0;
     dl->ptr = dl->buf[0];
-    dl->unk5C = font - dl->font;
+    dl->memoryBytes = font - dl->font;
     dl->size = dl->glyphSize;
     dl->x = 0;
     dl->y = 0;
@@ -299,9 +318,10 @@ void set_up_main_list_for_font(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     select_draw_list(0);
 }
 
-/* Sets the first text list up for font `mode` over `font`, with no glyph space of its own, and returns
-   the font file's address. */
-s32 func_001B4030(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
+/* Sets the second draw list up for font mode over the font file at font, with no glyph buffers of its own, and
+   returns the font file's address.
+   Both games. */
+s32 set_up_picture_font_list(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     s32 j;
     u32 *c;
     u8 *src;
@@ -314,7 +334,7 @@ s32 func_001B4030(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     memset(D_002EE2C0, 0, sizeof(D_002EE2C0));
     memset(D_002E5140, 0, sizeof(D_002E5140));
     D_0029CCD0.mode = mode;
-    D_0029CCD0.unk9C = 0x9180;
+    D_0029CCD0.bufferBytes = 0x9180;
     f = &D_00216A80[D_0029CCD0.mode];
     D_0029CCD0.encoding = f->encoding;
     D_0029CCD0.glyphSize = f->glyphSize;
@@ -346,7 +366,7 @@ s32 func_001B4030(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     }
     dl->cur = 0;
     dl->ptr = dl->buf[0];
-    dl->unk5C = font - dl->font;
+    dl->memoryBytes = font - dl->font;
     D_003065BA[0] = 1;
     dl->size = dl->glyphSize;
     dl->x = 0;
@@ -354,15 +374,16 @@ s32 func_001B4030(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     dl->z = 10;
     dl->clutIndex = 0;
     dl->color = 0x80808080;
-    D_0029CD80.unk88 = -1;
+    gDrawList.unk88 = -1;
     return (s32)dl->font;
 }
 
 #ifdef NON_MATCHING   /* 159 of 159 words, 28 differ: the two palette loop counters are in each other's registers and the packet size is scheduled differently */
-/* Sets a second text list up for font `mode`, with its packet buffers in the space after the glyphs
-   instead of the fixed ones. */
-void func_001B3DB0(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
-    DrawList *dl = &D_0029CD80;
+/* Sets the main draw list up for font mode over the font file at font, with its packet buffers in the memory after the
+   glyph buffers instead of the fixed ones.
+   Both games. */
+void set_up_main_list_in_own_memory(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
+    DrawList *dl = &gDrawList;
     u32 *c;
     u8 *src;
     s32 j;
@@ -372,19 +393,19 @@ void func_001B3DB0(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     u32 packetBytes;
 
     memset(dl, 0, sizeof(DrawList) - 8);
-    D_0029CD80.mode = mode;
-    D_0029CD80.unk9C = 0x48170;
-    f = &D_00216A80[D_0029CD80.mode];
-    D_0029CD80.encoding = f->encoding;
-    D_0029CD80.glyphSize = f->glyphSize;
-    D_0029CD80.packed = f->packed;
-    D_0029CD80.unk14 = f->unk14;
-    D_0029CD80.uploadBytes = f->uploadBytes;
-    D_0029CD80.glyphs = f->glyphs;
-    D_0029CD80.glyphBytes = f->glyphBytes;
-    D_0029CD80.cluts = f->cluts;
-    D_0029CD80.maxGlyphs = maxGlyphs;
-    D_0029CD80.font = font;
+    gDrawList.mode = mode;
+    gDrawList.bufferBytes = 0x48170;
+    f = &D_00216A80[gDrawList.mode];
+    gDrawList.encoding = f->encoding;
+    gDrawList.glyphSize = f->glyphSize;
+    gDrawList.packed = f->packed;
+    gDrawList.unk14 = f->unk14;
+    gDrawList.uploadBytes = f->uploadBytes;
+    gDrawList.glyphs = f->glyphs;
+    gDrawList.glyphBytes = f->glyphBytes;
+    gDrawList.cluts = f->cluts;
+    gDrawList.maxGlyphs = maxGlyphs;
+    gDrawList.font = font;
     font = (u8 *)(((u32)font + f->fontSize + 0x3F) & ~0x3F);
     for (b = 0; b < 2; b++) {
         dl->glyphBuf[b] = font;
@@ -406,12 +427,13 @@ void func_001B3DB0(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
     dl->tbp = tbp;
     dl->cbp = tbp + 2;
     for (b = 0; b < 2; b++) {
-        dl->buf[b] = append_font_palette_uploads(dl, append_font_gs_mode_packet40bytes((u32 *)(dl->head[b] = (u32)font), dl->glyphSize));
+        dl->buf[b] = append_font_palette_uploads(dl, append_font_blend_and_clamp_packet((u32 *)(dl->head[b] =
+                (u32)font), dl->glyphSize));
         font += packetBytes;
     }
     dl->cur = 0;
     dl->ptr = dl->buf[0];
-    dl->unk5C = font - dl->font;
+    dl->memoryBytes = font - dl->font;
     dl->size = dl->glyphSize;
     dl->x = 0;
     dl->y = 0;
@@ -426,11 +448,11 @@ void func_001B3DB0(s32 mode, u8 *font, s32 maxGlyphs, s32 tbp) {
 #ifdef VERSION_F2
 extern s32 D_0024AD48;          /* the second font's memory handle */
 extern char *D_0021C4E0[];      /* font file names */
-extern u8 D_003065BB[];
 void free_image_buffer(void);
 
-/* Loads the eighth font file into its own 2.5 MB block and sets the second text list up over it. */
-void func_001B4750(void) {
+/* Loads the eighth font file into its own 2.5 MB block and sets the main draw list up over it. File 2 only.
+   File 2 only. */
+void load_eighth_font_into_own_block(void) {
     void *buf;
 
     if (D_0024AD48 == 0) {
@@ -446,37 +468,40 @@ void func_001B4750(void) {
     }
     gfx_decode_image_dispatch(D_0021C4E0[7], buf, 1, 0);
     D_003065BB[0] = 1;
-    func_001B3DB0(7, buf, 0x600, D_003065E4[0]);
+    set_up_main_list_in_own_memory(7, buf, 0x600, D_003065E4[0]);
 }
 #endif
 
-/* Load font `mode` (top bit: already loaded) and start the text list. */
 /* match: opt_propagation off masks the mode once, into its own register */
 #pragma push
 #pragma opt_propagation off
+/* Loads font file mode (its top bit set means the file is already loaded), sets the main draw list up over it and
+   starts the text.
+   Both games. */
 void load_font_and_start_text_list(u32 mode) {
     s32 loaded;
     u8 *buf;
 
-    D_00306590.unk16 = 0;
-    buf = D_00306590.fontBuf;
+    gOptions.fontReady = 0;
+    buf = gOptions.fontBuf;
     loaded = (mode & 0x80000000) != 0;
     mode &= 0x7FFFFFFF;
-    if (D_00306590.unk2B != 1 || mode != D_0029CD80.mode) {
+    if (gOptions.fontLoaded != 1 || mode != gDrawList.mode) {
         if (loaded) {
             return;
         }
         if (gfx_decode_image_dispatch(D_00216C20[mode], buf, 1, 0) > 0) {
-            D_00306590.unk2B = 1;
+            gOptions.fontLoaded = 1;
         }
     }
-    set_up_main_list_for_font(mode, buf, 0x200, D_00306590.fontTbp);
-    D_00306590.unk16 = 1;
-    set_active_font_control_word_a0(0);
+    set_up_main_list_for_font(mode, buf, 0x200, gOptions.fontTbp);
+    gOptions.fontReady = 1;
+    set_active_font_render_flag(0);
 }
 #pragma pop
 
-/* Per-frame callbacks */
+/* Adds a function to the per-frame draw callbacks (at most 8) unless it is already there.
+   Both games. */
 void register_unique_render_callback_up(void (*fn)(void)) {
     s32 i;
 
@@ -491,7 +516,8 @@ void register_unique_render_callback_up(void (*fn)(void)) {
     }
 }
 
-/* Removes a per-frame callback. */
+/* Removes a per-frame callback.
+   Both games. */
 void unregister_render_callback(void (*fn)(void)) {
     s32 i;
 
@@ -511,14 +537,16 @@ void unregister_render_callback(void (*fn)(void)) {
     D_0023BB30--;
 }
 
-/* 1 if a line of size at y doesn't cross one above prio and a line is free. */
+/* Tells whether a line of size at y can be added: no when a line of a smaller priority number overlaps it on the
+   screen or all 32 lines are in use.
+   Both games. */
 static s32 admit_text_priority_span(s32 prio, s32 x, s32 y, s32 size) {
-    TextLines *t = &D_002F7440;
+    TextLines *t = &gTextLines;
     TextLine *l;
     s32 i;
     s32 bottom = y + size;
 
-    for (l = D_002F7440.line, i = 0; i < 32; i++, l++) {
+    for (l = gTextLines.line, i = 0; i < 32; i++, l++) {
         if (l->used != 0 && l->prio < prio && l->y < bottom && y < l->y + l->size) {
             return 0;
         }
@@ -531,9 +559,10 @@ static s32 admit_text_priority_span(s32 prio, s32 x, s32 y, s32 size) {
     return 0;
 }
 
-/* 0 if text is shown at y already. */
-s32 reject_duplicate_message(s32 x, s32 y, u8 *text) {
-    TextLine *l = D_002F7440.line;
+/* Returns 0 when a line with the same text is already shown at y, else 1.
+   Both games. */
+s32 is_message_new(s32 x, s32 y, u8 *text) {
+    TextLine *l = gTextLines.line;
     s32 i;
 
     for (i = 0; i < 32; i++, l++) {
@@ -545,16 +574,17 @@ s32 reject_duplicate_message(s32 x, s32 y, u8 *text) {
 }
 
 /* Puts up a line of text (fade 0: at once, else fading in) if nothing above prio is in its way;
-   its alpha, or NULL. */
+   its alpha, or NULL.
+   Both games. */
 u8 *create_queued_text_record(s32 prio, s32 x, s32 y, s32 timer, s32 size, u8 *text, s32 fade) {
-    TextLines *t = &D_002F7440;
+    TextLines *t = &gTextLines;
     TextLine *l;
     s32 i;
 
     if (admit_text_priority_span(prio, x, y, size) == 0) {
         return NULL;
     }
-    if (reject_duplicate_message(x, y, text) == 0) {
+    if (is_message_new(x, y, text) == 0) {
         return NULL;
     }
     for (i = 0, l = t->line; i < 32; i++, l++) {
@@ -581,15 +611,18 @@ u8 *create_queued_text_record(s32 prio, s32 x, s32 y, s32 timer, s32 size, u8 *t
     return &l->color;
 }
 
-/* Shows text (no fade), unless it is busy (is_overlay_loaded) online and func_006AC490 says the game shows it (prio < 6). */
+/* Shows a line of text with no fade, except that a line of priority below 6 is dropped while the game shows the text
+   itself (an overlay is loaded and the game's own check says so).
+   Both games. */
 void create_text_message_unless_suppressed(s32 prio, s32 x, s32 y, s32 timer, s32 size, u8 *text) {
-    if (is_overlay_loaded(2, 0) && D_00306590.unk0 != 0 && prio < 6 && func_006AC490()) {
+    if (is_overlay_loaded(2, 0) && gOptions.inGame != 0 && prio < 6 && func_006AC490()) {
         return;
     }
     create_queued_text_record(prio, x, y, timer, size, text, 0);
 }
 
-/* Shows text at x, y for timer frames (prio 1, no fade) at alpha. */
+/* Shows text at x, y for timer frames (prio 1, no fade) at alpha.
+   Both games. */
 void create_priority1_text_message_alpha(s32 x, s32 y, s32 timer, s32 size, u8 *text, u8 alpha) {
     u8 *a = create_queued_text_record(1, x, y, timer, size, text, 0);
 
@@ -600,9 +633,10 @@ void create_priority1_text_message_alpha(s32 x, s32 y, s32 timer, s32 size, u8 *
 
 
 
-/* Drops the text of every line in use that is timed and has a priority. */
-void remove_messages_by_text_key(void) {
-    TextLine *l = D_002F7440.line;
+/* Drops the text of every line in use that is timed and has a priority.
+   Both games. */
+void clear_timed_messages(void) {
+    TextLine *l = gTextLines.line;
     s32 i;
 
     for (i = 0; i < 32; i++, l++) {
@@ -612,9 +646,10 @@ void remove_messages_by_text_key(void) {
     }
 }
 
-/* Takes away the lines showing text t. */
+/* Takes away the lines showing text t.
+   Both games. */
 void deactivate_queued_messages_by_text(u8 *t) {
-    TextLine *l = D_002F7440.line;
+    TextLine *l = gTextLines.line;
     s32 i = 0;
 
     do {
@@ -626,45 +661,52 @@ void deactivate_queued_messages_by_text(u8 *t) {
     } while (i < 32);
 }
 
-/* Clears every line. */
-void clear_resident_text_queue_work_only(void) {
-    memset(&D_002F7440, 0, sizeof(TextLines));
+/* Clears every line.
+   Both games. */
+void clear_message_queue(void) {
+    memset(&gTextLines, 0, sizeof(TextLines));
 }
 
-/* Clears the 32 queued text lines and registers the callback that draws them. */
-void clear_ui_render_state_and_register(void) {
-    memset(&D_002F7440, 0, sizeof(TextLines));
+/* Clears the 32 queued text lines and registers the callback that draws them.
+   Both games. */
+void start_message_queue(void) {
+    memset(&gTextLines, 0, sizeof(TextLines));
     register_unique_render_callback_up(draw_queued_messages);
 }
 
-/* (empty: debug output, gone from the release) */
+/* Does nothing.
+   File 1 only. */
 void func_001B2C70(void) {
 }
 
-/* Empty function. */
+/* Does nothing.
+   File 1 only. */
 void func_001B2C80(void) {
 }
 
-/* Selects font 6, then clears the queued text lines and registers their draw callback. */
+/* Selects font 6, then clears the queued text lines and registers their draw callback.
+   Both games. */
 void select_font6_reset_text_workspace(void) {
     load_font_and_start_text_list(6);
-    clear_ui_render_state_and_register();
+    start_message_queue();
 }
 
-/* The text is cleared and its drawing taken off the frame's jobs. */
+/* The text is cleared and its drawing taken off the frame's jobs.
+   Both games. */
 void clear_text_queue_and_unregister(void) {
-    clear_resident_text_queue_work_only();
+    clear_message_queue();
     unregister_render_callback(draw_queued_messages);
-    if (D_00306590.unk2A == 1) {
+    if (gOptions.unk2A == 1) {
         return;
     }
 }
 
-/* Hide lines covered by a higher-priority line */
+/* Hide lines covered by a higher-priority line
+   Both games. */
 /* match: b is set between y and end, and prio declared before them: the original's registers. */
 void suppress_overlapping_text(void) {
-    TextLines *t = &D_002F7440;
-    TextLine *a = D_002F7440.line;
+    TextLines *t = &gTextLines;
+    TextLine *a = gTextLines.line;
     TextLine *b;
     s32 i;
     s32 j;
@@ -690,15 +732,16 @@ void suppress_overlapping_text(void) {
 }
 
 /* Each frame, when messages are switched on, draws every used line of the text queue at its position, size and
-   colour. */
+   colour.
+   Both games. */
 void draw_queued_messages(void) {
     TextLine *l;
     s32 i;
 
-    if (D_00306590.unk16 != 0 && D_48C024[0] == 0) {
+    if (gOptions.fontReady != 0 && D_48C024[0] == 0) {
         suppress_overlapping_text();
-        l = D_002F7440.line;
-        set_active_font_draw_order_word78(-2);
+        l = gTextLines.line;
+        set_active_font_draw_order(-2);
         i = 0;
         do {
             if (l->used != 0) {
@@ -710,26 +753,29 @@ void draw_queued_messages(void) {
     }
 }
 
-/* Once a frame: the lines' timers and fades. */
+/* Once a frame: counts down each line's timer, fades lines in and out, and removes finished ones. It does nothing
+   while the map is open, and clears the queue when the font is not loaded. For a line of priority 0 while an
+   overlay is loaded in the game it also asks the game to hide its own text.
+   Both games. */
 void advance_queued_text_lifetimes(void) {
     TextLine *l;
     s32 i;
     s32 busy;
     s32 a;
 
-    if (D_0048BF60.unkC4 != 0) {
+    if (gGame.mapOpen != 0) {
         return;
     }
-    if (D_00306590.unk0 != 0) {
-        D_0048BF60.unkBC = 1;
+    if (gOptions.inGame != 0) {
+        gGame.unkBC = 1;
     }
-    if (D_00306590.unk2B == 0) {
-        clear_resident_text_queue_work_only();
+    if (gOptions.fontLoaded == 0) {
+        clear_message_queue();
         unregister_render_callback(draw_queued_messages);
         return;
     }
     busy = is_overlay_loaded(2, 0);
-    l = D_002F7440.line;
+    l = gTextLines.line;
     for (i = 0; i < 32; i++, l++) {
         if (l->used == 0) {
             continue;
@@ -739,9 +785,9 @@ void advance_queued_text_lifetimes(void) {
             l->used = 0;
             continue;
         }
-        if (busy != 0 && D_00306590.unk0 != 0 && l->prio == 0) {
-            func_006AE930();
-            D_0048BF60.unkBC = 0;
+        if (busy != 0 && gOptions.inGame != 0 && l->prio == 0) {
+            close_status_menu();
+            gGame.unkBC = 0;
         }
         switch (l->fade) {
         case 0:
@@ -770,7 +816,8 @@ void advance_queued_text_lifetimes(void) {
     }
 }
 
-/* Reads the tag that starts with `c` ("<p >", "<c >") into tag; s is the text after `c`. */
+/* Reads the tag that starts with `c` ("<p >", "<c >") into tag; s is the text after `c`.
+   Both games. */
 static inline void read_tag(char *tag, u8 *s, u32 c) {
     u8 t;
     s32 i;
@@ -781,6 +828,8 @@ static inline void read_tag(char *tag, u8 *s, u32 c) {
             break;
         }
         t = s[(s32)(i - 1)];
+        /* @bug: this tests c, the '<' that opened the tag, not the byte just read (t), so a Shift JIS lead byte inside
+           the tag never ends it early; the tag is cut at 3 bytes whatever it holds. */
         if (SJIS_LEAD(c)) {
             break;
         }
@@ -789,7 +838,8 @@ static inline void read_tag(char *tag, u8 *s, u32 c) {
     tag[i] = 0;
 }
 
-/* Width of a line in half-width units (tags don't count) */
+/* Width of a line in half-width units (tags don't count)
+   Both games. */
 s32 measure_first_line_half_width(u8 *s) {
     char tag[8];
     s32 n = 0;
@@ -829,7 +879,8 @@ s32 measure_first_line_half_width(u8 *s) {
 }
 
 /* Draw a string at (x, y); \n starts a new line at x. The tags: "<p n>" centres the following lines when n is
-   not 0 and "<c n>" picks colour n. */
+   not 0 and "<c n>" picks colour n.
+   Both games. */
 void draw_tagged_text_runs(s32 x, s32 y, s32 size, u8 *text, u8 alpha) {
     char tag[8];
     char *tagArg = &tag[2]; /* the digit of "<p n>" or "<c n>" */
@@ -851,15 +902,15 @@ void draw_tagged_text_runs(s32 x, s32 y, s32 size, u8 *text, u8 alpha) {
     if (text == NULL) {
         return;
     }
-    set_font_line_and_advance_size(size);
-    set_active_font_palette_index_word(0);
+    set_font_square_size(size);
+    set_active_font_palette_index(0);
     colorIndex = 7;
     cx = x;
     buf[0] = 0;
     o = buf;
     centre = 0;
-    set_font_line_and_advance_size(size);
-    set_active_font_palette_index_word(0);
+    set_font_square_size(size);
+    set_active_font_palette_index(0);
     alphaBits = (alpha & 0xFF) << 24;
     set_active_font_packed_rgba(alphaBits | (D_0021699C[0] & 0xFFFFFF));
     set_active_font_cursor_xy(x, y);
@@ -902,6 +953,8 @@ void draw_tagged_text_runs(s32 x, s32 y, s32 size, u8 *text, u8 alpha) {
                     break;
                 }
                 arg = text[(s32)(i - 1)];
+                /* @bug: tests c, the '<', not the byte just read (as in read_tag), so a Shift JIS lead byte
+                   inside the tag never ends it early. */
                 if (SJIS_LEAD(c)) {
                     break;
                 }
@@ -945,7 +998,9 @@ void draw_tagged_text_runs(s32 x, s32 y, s32 size, u8 *text, u8 alpha) {
     }
 }
 
-/* Half-width (ASCII, katakana) to the full-width Shift-JIS character (matched in the sf3 library, knjsub.c) */
+/* Gives the font code of a half-width character for fonts that are not Shift JIS: shifts the code into the font's
+   range, with 0xA5 special.
+   Both games. */
 s32 remap_byte_to_extended_pair(s32 c) {
     c &= 0xFF;
     if (c < 0x60) {
@@ -960,8 +1015,9 @@ s32 remap_byte_to_extended_pair(s32 c) {
     return c + 0x7FFF + 0x4FF;
 }
 
-/* Maps a one-byte character to a font code: through the ASCII-to-Shift-JIS table for encoding 0, else through the
-   extended pair table. */
+/* Maps a one-byte character to a font code: Sony's ASCII-to-Shift-JIS table for encoding 0, else
+   remap_byte_to_extended_pair.
+   Both games. */
 s32 remap_single_byte_font_code(u32 c, s32 encoding) {
     if (encoding == 0) {
         return ascii2sjis_sce(c);
@@ -969,12 +1025,14 @@ s32 remap_single_byte_font_code(u32 c, s32 encoding) {
     return remap_byte_to_extended_pair(c);
 }
 
-/* Glyph number of a character's JIS code: its cell within the row */
+/* Glyph number of a character's JIS code: its cell within the row
+   Both games. */
 static inline s32 JisCell(u32 v) {
     return (v & 0xFF) - 0x21;
 }
 
-/* The character's glyph number in the font: row * 94 + cell of its JIS code. */
+/* The character's glyph number in the font: row * 94 + cell of its JIS code.
+   Both games. */
 u32 map_char_pair_to_glyph_index(u32 c, s32 encoding) {
     u32 r;
 
@@ -988,7 +1046,8 @@ u32 map_char_pair_to_glyph_index(u32 c, s32 encoding) {
     return r;
 }
 
-/* The glyph's pixels, expanded into this frame's upload buffer when the font is packed */
+/* The glyph's pixels, expanded into this frame's upload buffer when the font is packed
+   Both games. */
 u8 *expand_glyph_pixels_for_frame(DrawList *dl, s32 glyph) {
     u8 *src = dl->font + glyph * dl->glyphBytes;
     u8 *dst;
@@ -1015,7 +1074,9 @@ u8 *expand_glyph_pixels_for_frame(DrawList *dl, s32 glyph) {
     return start;
 }
 
-/* Expands glyph g's 2-bit pixels to 4-bit ones at dst, turned a quarter when unk84 is set; returns the end. */
+/* Expands glyph g's 2-bit pixels to 4-bit ones at dst, turned a quarter when the list's turned member is set;
+   returns the end. It reads the font and glyph size of the main list, not of dl.
+   Both games. */
 u8 *expand_glyph_2bit_to_4bit(DrawList *dl, u32 g, u8 *dst) {
     u8 pix[20][20];
     u8 rot[20][20];
@@ -1027,11 +1088,15 @@ u8 *expand_glyph_2bit_to_4bit(DrawList *dl, u32 g, u8 *dst) {
     u8 c;
     DrawList *m;
 
-    m = &D_0029CD80;
+    /* @bug: the font, glyph size and upload size come from the main list (gDrawList), not from dl. Its one caller,
+       expand_glyph_pictures, passes the picture list (D_0029CCD0), which set_up_picture_font_list set up over its own
+       font file, so the glyphs come out right only while both lists use the same font (the original's loading-message
+       code starts the picture list with font 6). */
+    m = &gDrawList;
     end = dst;
-    src = D_0029CD80.font + g * D_0029CD80.glyphBytes;
-    n = (u32)(D_0029CD80.glyphSize * ((D_0029CD80.glyphSize + 3) & ~3)) >> 2;
-    if (dl->unk84 == 0) {
+    src = gDrawList.font + g * gDrawList.glyphBytes;
+    n = (u32)(gDrawList.glyphSize * ((gDrawList.glyphSize + 3) & ~3)) >> 2;
+    if (dl->turned == 0) {
         for (i = 0; i < n; i++) {
             c = *src++;
             *(u16 *)dst = ((c & 0xC0) >> 6) | (c & 0x30) | ((c & 0xC) << 6) | ((c & 3) << 12);
@@ -1062,7 +1127,8 @@ u8 *expand_glyph_2bit_to_4bit(DrawList *dl, u32 g, u8 *dst) {
     return end + m->uploadBytes;
 }
 
-/* GS packet: upload the glyph and draw it as a sprite at the list's position */
+/* GS packet: upload the glyph and draw it as a sprite at the list's position
+   Both games. */
 u32 *append_font_texture_glyph_packet(DrawList *dl, u32 *p, u8 *glyph, s32 half) {
     s32 ox;
     s32 oy;
@@ -1124,7 +1190,9 @@ u32 *append_font_texture_glyph_packet(DrawList *dl, u32 *p, u8 *glyph, s32 half)
     return p + 36;
 }
 
-/* Add a string's characters to the list (with a black shadow unless turned off). */
+/* Adds a string's characters to the main list, each with a black shadow unless the list's noShadow is set, the
+   online mode is 3 or a disabled-feature query for 0x50 says so.
+   Both games. */
 void draw_text_at_cursor(char *s) {
     /* match: the declaration order decides which locals get which saved registers */
     s32 x0;
@@ -1133,7 +1201,7 @@ void draw_text_at_cursor(char *s) {
     u32 *p;
     s32 ch;
     s32 half;
-    DrawList *dl = &D_0029CD80;
+    DrawList *dl = &gDrawList;
     u32 scol;
     u32 g;
     s32 sx;
@@ -1141,7 +1209,7 @@ void draw_text_at_cursor(char *s) {
     s32 sy;
     s32 sz;
 
-    if (D_00306590.unk16 == 0 && D_00306590.unk2A == 0) {
+    if (gOptions.fontReady == 0 && gOptions.unk2A == 0) {
         return;
     }
     x0 = dl->x;
@@ -1173,7 +1241,7 @@ void draw_text_at_cursor(char *s) {
         g = map_char_pair_to_glyph_index(ch, dl->encoding);
         if (g < (u32)dl->glyphs) {
             glyph = expand_glyph_pixels_for_frame(dl, g);
-            if (dl->unkA4 == 0 && D_00306590.online != 3 && disabled_feature_query_zero(0x50) == 0) {
+            if (dl->noShadow == 0 && gOptions.online != 3 && disabled_feature_query_zero(0x50) == 0) {
                 sx = dl->x;
                 scol = dl->color;
                 sy = dl->y;
@@ -1199,11 +1267,10 @@ void draw_text_at_cursor(char *s) {
     dl->ptr = p;
 }
 
-extern u8 D_003065BB[];
-u8 *expand_glyph_2bit_to_4bit(DrawList *dl, u32 glyph, u8 *dst);
 
 /* Expands the glyph pictures of s, one after another, into the buffer at p, and returns its new end. Dashes and
-   brackets are turned a quarter (unk84). */
+   brackets are turned a quarter (the list's turned member).
+   Both games. */
 u8 *expand_glyph_pictures(char *s, u8 *p) {
     DrawList *dl = &D_0029CCD0;
     u32 c;
@@ -1214,7 +1281,7 @@ u8 *expand_glyph_pictures(char *s, u8 *p) {
         return p;
     }
     for (;;) {
-        dl->unk84 = 0;
+        dl->turned = 0;
         c = (u8)*s++;
         if (c == 0) {
             break;
@@ -1229,7 +1296,7 @@ u8 *expand_glyph_pictures(char *s, u8 *p) {
             }
             c = (c << 8) | c2;
             if (c == 0x815B || c == 0x815C || c == 0x8160 || c == 0x8175 || c == 0x8176) {
-                dl->unk84 = 1;
+                dl->turned = 1;
             }
         } else {
             c = remap_single_byte_font_code((u8)c, dl->encoding);
@@ -1242,15 +1309,13 @@ u8 *expand_glyph_pictures(char *s, u8 *p) {
     return p;
 }
 
-u32 *append_font_gs_mode_packet40bytes(u32 *p, s32 size);
-u32 *append_font_palette_uploads(DrawList *dl, u32 *p);
-u32 *append_font_texture_glyph_packet(DrawList *dl, u32 *p, u8 *glyph, s32 half);
 u32 *end_font_packet_segment(u32 *p, u32 n);
-u8 *expand_glyph_pixels_for_frame(DrawList *dl, s32 glyph);
 
-/* Draws s at the main list's pen without a shadow, if its buffer has room. A newline goes back to the starting x;
-   single-byte characters advance half a cell. */
-void add_text_without_shadow(char *s) {
+/* Draws s at the main list's pen without a shadow, as its own packet chain that is queued at once (the send-now
+   mode), if the buffer has room. A newline goes back to the starting x; single-byte characters advance half a
+   cell.
+   Both games. */
+void draw_text_immediately(char *s) {
     u32 *p;
     s32 x0;
     s32 half;
@@ -1260,17 +1325,18 @@ void add_text_without_shadow(char *s) {
     u32 g;
     u8 c2;
 
-    dl = &D_0029CD80;
-    if ((u32)D_0029CD80.unk50 < 0x170) {
+    dl = &gDrawList;
+    if ((u32)gDrawList.bytesLeft < 0x170) {
         return;
     }
     p = dl->ptr;
-    p = end_font_packet_segment(append_font_palette_uploads(dl, append_font_gs_mode_packet40bytes(p, dl->glyphSize)), (u32)p);
+    p = end_font_packet_segment(append_font_palette_uploads(dl, append_font_blend_and_clamp_packet(p, dl->glyphSize)),
+            (u32)p);
     head = p;
-    dl->unk50 -= 0x170;
+    dl->bytesLeft -= 0x170;
     x0 = dl->x;
     for (;;) {
-        if ((u32)dl->unk50 < 0x130) {
+        if ((u32)dl->bytesLeft < 0x130) {
             return;
         }
         c = (u8)*s++;
@@ -1296,19 +1362,20 @@ void add_text_without_shadow(char *s) {
         g = map_char_pair_to_glyph_index(c, dl->encoding);
         if (g < (u32)dl->glyphs) {
             p = append_font_texture_glyph_packet(dl, p, expand_glyph_pixels_for_frame(dl, g), half);
-            dl->unk50 -= 0x120;
+            dl->bytesLeft -= 0x120;
             dl->count++;
         }
         dl->x += dl->size >> half;
     }
     p = end_font_packet_segment(p, (u32)head);
-    dl->unk50 -= 0x10;
+    dl->bytesLeft -= 0x10;
     dl->ptr = p;
 }
 
 /* The glyph for a Unicode character: a 256-entry page table at the start of the font, then
    pages of 256 u16 glyph numbers (+1, 0 = none). Missing ones become '?' when the font has
-   all of Unicode. */
+   all of Unicode.
+   Both games. */
 s32 lookup_font_codepoint(DrawList *dl, u32 c) {
     u8 *font = dl->font;
     u8 page = font[(c >> 8) & 0xFF];
@@ -1323,19 +1390,24 @@ s32 lookup_font_codepoint(DrawList *dl, u32 c) {
     if (dl->unicode == 0) {
         return 0;
     }
+    /* @bug: a font that maps all of Unicode but has no '?' glyph makes this call itself for ever (its page table has no
+       entry for '?', so every miss lands here again). No shipped font is known to lack it. */
     return lookup_font_codepoint(dl, '?');
 }
 
-/* Whether a glyph number is inside the draw list's glyph count. */
-s32 glyph_in_draw_list(DrawList *dl, u32 glyph) {
+/* Tells whether a glyph number is below the draw list's glyph count.
+   Both games. */
+s32 is_glyph_in_range(DrawList *dl, u32 glyph) {
     return glyph < dl->glyphCount;
 }
 
-/* Bytes in the character at s, | 0x10 when the font has no glyph for it (0 at the end). */
+/* Returns the number of bytes in the character at s (0 at the end), plus 0x10 when it takes two cells: every two-
+   byte Shift JIS character, a control character, or a UTF-8 character whose glyph is not below the glyph count.
+   Both games. */
 // src: SF3 src/anniversary/sf33rd/Source/PS2/mc/knjsub.c KnjCheckCode
 s32 classify_font_char_span(u8 *s) {
     s32 n;
-    DrawList *dl = &D_0029CD80;
+    DrawList *dl = &gDrawList;
     u32 c = *s;
     u32 u;
 
@@ -1367,71 +1439,84 @@ s32 classify_font_char_span(u8 *s) {
             return n;
         }
     }
-    if (glyph_in_draw_list(dl, lookup_font_codepoint(dl, u)) == 0) {
+    if (is_glyph_in_range(dl, lookup_font_codepoint(dl, u)) == 0) {
         n |= 0x10;
     }
     return n;
 }
 
-/* Empty hooks (the first answers 1). */
+/* Always answers 1 (the lobby code tests it).
+   Both games. */
 s32 func_001B5ED0(void) {
     return 1;
 }
 
-/* Empty function. */
+/* Does nothing.
+   Both games. */
 void func_001B5EE0(void) {
 }
 
-/* Empty function. */
+/* Does nothing.
+   Both games. */
 void func_001B5EF0(void) {
 }
 
-/* Empty function. */
+/* Does nothing.
+   Both games. */
 void func_001B5F00(void) {
 }
 
-/* Empty function. */
+/* Does nothing.
+   Both games. */
 void func_001B5F10(void) {
 }
 
-/* Empty function. */
+/* Does nothing.
+   Both games. */
 void func_001B5F20(void) {
 }
 
-/* Empty function. */
+/* Does nothing.
+   Both games. */
 void func_001B5F30(void) {
 }
 
-/* The text attributes again (a second set of setters, set_font_line_and_advance_size's family) */
+/* Sets the width of the characters and their height separately, on the list that text goes to now.
+   Both games. */
 void set_font_glyph_sizes(u32 size, u32 height) {
-    D_00239F80->size = size;
-    D_00239F80->height = height;
+    gTextDrawList->size = size;
+    gTextDrawList->height = height;
 }
 
-/* Sets the cursor position of the second font entry. */
+/* Same as set_active_font_cursor_xy; the lobby code calls this copy.
+   Both games. */
 void set_active_font_cursor_xy_second_entry(s32 x, s32 y) {
-    D_00239F80->x = x;
-    D_00239F80->y = y;
+    gTextDrawList->x = x;
+    gTextDrawList->y = y;
 }
 
-/* Sets the draw order of the second font entry. */
+/* Same as set_active_font_draw_order; the lobby code calls this copy.
+   Both games. */
 void set_active_font_draw_order_second_entry(s32 z) {
-    D_00239F80->z = z;
+    gTextDrawList->z = z;
 }
 
-/* Sets the palette index of the second font entry. */
+/* Same as set_active_font_palette_index; the lobby code calls this copy.
+   Both games. */
 void set_second_font_clut(s32 clut) {
-    D_00239F80->clutIndex = clut;
+    gTextDrawList->clutIndex = clut;
 }
 
-/* Sets the colour of the second font entry. */
+/* Same as set_active_font_packed_rgba; the lobby code calls this copy.
+   Both games. */
 void set_second_font_color(u32 color) {
-    D_00239F80->color = color;
+    gTextDrawList->color = color;
 }
 
-/* Draws s at the main list's pen: with a shadow when the list is drawn straight (unk0), else glyph by glyph
-   while there is room. */
-void draw_default_font_text(char *s) {
+/* Draws s at the main list's pen without a shadow. When the list is in send-now mode it hands the text to
+   draw_text_immediately; otherwise it adds each glyph to the list while there is room.
+   Both games. */
+void draw_text_no_shadow(char *s) {
     s32 x0;
     u32 *p;
     s32 half;
@@ -1440,11 +1525,11 @@ void draw_default_font_text(char *s) {
     u32 g;
     u8 c2;
 
-    dl = &D_0029CD80;
-    if (D_00306590.unk16 == 0 && D_00306590.unk2A == 0) {
+    dl = &gDrawList;
+    if (gOptions.fontReady == 0 && gOptions.unk2A == 0) {
         return;
     }
-    if (dl->unk0 != 0) {
+    if (dl->sendNow != 0) {
         flSetRenderState(0x5F, 5);
         flSetRenderState(0x60, 0);
         if (dl->unkA0 != 0) {
@@ -1452,7 +1537,7 @@ void draw_default_font_text(char *s) {
         } else {
             flSetRenderState(0x6C, 0);
         }
-        add_text_without_shadow(s);
+        draw_text_immediately(s);
         return;
     }
     x0 = dl->x;
@@ -1491,7 +1576,8 @@ void draw_default_font_text(char *s) {
     dl->ptr = p;
 }
 
-/* printf through draw_default_font_text. */
+/* printf through draw_text_no_shadow.
+   Both games. */
 void draw_formatted_default_font_text(const char *fmt, ...) {
     char buf[0x200];
     char *p;
@@ -1501,17 +1587,19 @@ void draw_formatted_default_font_text(const char *fmt, ...) {
     p = buf;
     p += vsprintf(p, fmt, ap);
     *p = 0;
-    draw_default_font_text(buf);
+    draw_text_no_shadow(buf);
 }
 
-/* Starts the draw list again from its first buffer. */
-void reset_default_font_state(void) {
-    D_0029CD80.unk0 = 1;
-    D_0029CD80.ptr = (u32 *)D_0029CD80.head[0];
-    D_0029CD80.unk50 = D_0029CD80.unk9C;
+/* Puts the main list into send-now mode: starts again from its first buffer with all of its packet space free.
+   Both games. */
+void begin_immediate_text_list(void) {
+    gDrawList.sendNow = 1;
+    gDrawList.ptr = (u32 *)gDrawList.head[0];
+    gDrawList.bytesLeft = gDrawList.bufferBytes;
 }
 
-/* Ends the packet at p with an end tag, queues n for the VIF1 channel, and gives where the next one goes. */
+/* Ends the packet at p with an end tag, queues n for the VIF1 channel, and gives where the next one goes.
+   Both games. */
 u32 *end_font_packet_segment(u32 *p, u32 n) {
     p[0] = 0xF0000000;
     p[1] = 0;
@@ -1523,10 +1611,11 @@ u32 *end_font_packet_segment(u32 *p, u32 n) {
 
 /* Draws s from glyph pictures already expanded one after another in buf: each glyph twice, first as a shadow
    (offset 2,2, one layer back, colour reduced to its top bit). Lines run across, or down the screen when
-   vertical (a newline then moves one column left). Gives the end of the glyphs used. */
-s32 append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(char *s, s32 buf, s32 vertical);
+   vertical (a newline then moves one column left). Gives the end of the glyphs used.
+   Both games. */
+s32 draw_expanded_glyphs_with_shadow(char *s, s32 buf, s32 vertical);
 #ifdef NON_MATCHING   /* 161 of 162 instructions: the character is kept in $a0 instead of $a1, and the registers around the lead-byte and call paths differ with it */
-s32 append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(char *s, s32 buf, s32 vertical) {
+s32 draw_expanded_glyphs_with_shadow(char *s, s32 buf, s32 vertical) {
     u32 *p;
     s32 half;
     DrawList *dl = &D_0029CCD0;
@@ -1632,8 +1721,9 @@ extern DebugFont D_0029CC80;
 
 u64 *append_atlas_glyph_sprite(u64 *p, s32 code, u32 color, s32 x, s32 y, s32 z, s32 w, s32 h);
 
-/* Prints a string at the cursor, wrapping at 640 and stopping below 448. */
-void append_debug_glyph_packets(const char *str) {
+/* Prints a string at the cursor, wrapping at 640 and stopping below 448.
+   Both games. */
+void draw_debug_text(const char *str) {
     const char *s;
     u64 *p;
     u32 left;
@@ -1681,7 +1771,8 @@ void append_debug_glyph_packets(const char *str) {
 }
 
 /* A glyph sprite of the 8x8 font sheet (16 per row) at pixels (x, y), w by h: colour, then the two
-   corners' UV and XYZ. Returns the next packet slot. */
+   corners' UV and XYZ. Returns the next packet slot.
+   Both games. */
 u64 *append_atlas_glyph_sprite(u64 *p, s32 code, u32 color, s32 x, s32 y, s32 z, s32 w, s32 h) {
     s32 u = (code % 16) * 8;
     s32 v = (code / 16) * 8;

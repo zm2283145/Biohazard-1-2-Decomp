@@ -1,6 +1,6 @@
 #ifndef NETWK_F2_H
 #define NETWK_F2_H
-/* NETWK.BIN, File 2 only: the parts of the front-end work (D_0062E230) that File 2's own screens use, and the
+/* NETWK.BIN, File 2 only: the parts of the front-end work (gNetFront) that File 2's own screens use, and the
    state block of its list dialogs. Members are named by their offset. Below 0x440 the layout is NetFrontWork's
    (netwk_front.h); above it File 2's differs from the members netwk_front.h names by File 1 offsets. */
 #include "common.h"
@@ -26,8 +26,8 @@ typedef struct {
 /* three levels of a lobby and its kind and name, as File 2's lists keep them (UserSearch_StepKeepPlace) */
 typedef struct {
     u16 cls;                        /* 0x0: compared with ClassInfo_by39 */
-    u16 area;                       /* 0x2: with D_0062DCBC */
-    u16 floor;                      /* 0x4: with D_0062DCC0 */
+    u16 area;                       /* 0x2: with gLobbyArea */
+    u16 floor;                      /* 0x4: with gLobbyFloor */
     u8 unk6;
     u8 kind;                        /* 0x7 */
     char name[0x82];                /* 0x8 */
@@ -42,19 +42,20 @@ typedef struct {
     u8 unk8[0xA - 0x8];
     s16 unkA;                       /* 0xA: the list's length */
     s16 unkC;                       /* 0xC */
-    s8 unkE;                        /* 0xE: the screen part */
-    s8 unkF;                        /* 0xF: the step of the part */
-    s8 unk10;                       /* 0x10: a step */
-    s8 unk11;                       /* 0x11 */
+    s8 step;                        /* 0xE: the screen part */
+    s8 step2;                        /* 0xF: the step of the part */
+    s8 step3;                       /* 0x10: a step */
+    s8 step4;                       /* 0x11 */
     u8 unk12[0x16 - 0x12];
-    s16 unk16;                      /* 0x16: a countdown */
+    s16 countdown;                      /* 0x16: a countdown */
     u8 unk18[0x42B - 0x18];
-    u8 unk42B;                      /* 0x42B: the request awaited */
-    u8 unk42C[0x43C - 0x42C];
-    s8 unk43C;                      /* 0x43C: the yes/no cursor */
+    u8 request;                      /* 0x42B: the request awaited */
+    u8 unk42C[14];
+    s16 unk43A;                      /* 0x43A / 0x43A */
+    s8 yesNoCursor;                      /* 0x43C: the yes/no cursor */
     s8 unk43D;                      /* 0x43D */
     u8 unk43E;
-    u8 unk43F;                      /* 0x43F: the question is up */
+    u8 questionUp;                      /* 0x43F: the question is up */
     u8 unk440[0x443 - 0x440];
     u8 unk443;                      /* 0x443 */
     u8 unk444;                      /* 0x444: the cursor */
@@ -86,7 +87,7 @@ typedef struct {
     u8 unk8E6[2];
     u8 *file[5];                    /* 0x8E8: the downloaded files */
     u8 unk8FC[3];
-    s8 unk8FF;                      /* 0x8FF: the menu's cursor */
+    s8 menuCursor;                      /* 0x8FF: the menu's cursor */
     u8 unk900;
     s8 unk901;                      /* 0x901: the cursor kept */
     u8 unk902[0x976 - 0x902];
@@ -100,7 +101,9 @@ typedef struct {
     s8 unk98F;                      /* 0x98F: how entering the lobby ended */
     u8 unk990[0x998 - 0x990];
     s32 unk998;                     /* 0x998: frames left before giving up */
-    u8 unk99C[0x9A4 - 0x99C];
+    u8 unk99C[5];
+    s8 unk9A1;                       /* 0x9A1 / 0x9A1 */
+    u8 unk9A2[2];
     s8 unk9A4[0x26];                /* 0x9A4: one per listed room: set when it is to be skipped */
     NetF2Line line[8];              /* 0x9CA */
     NetF2Line edit;                 /* 0xEB2 */
@@ -148,7 +151,12 @@ typedef struct {
     s16 count;                      /* 0x8 */
     s16 sel;                        /* 0xA */
     s16 top;                        /* 0xC: the list's first line shown, or the dialog's cursor */
-    u8 unkE[2];
+    union {
+        u8 unkE[0x2];
+        struct {
+            s16 unk_E;               /* 0xE / 0xE */
+        };
+    };
     union {
         s16 choice;                 /* 0x10 */
         s8 mark[4];                 /* 0x10: the user search's result per id */
@@ -157,7 +165,7 @@ typedef struct {
     u8 unk15[3];
 } NetF2Dialog; /* 0x18 */
 
-/* The choosing state of the lobby screens: 0x20 bytes at D_0062EB00, cleared whole by memset.
+/* The choosing state of the lobby screens: 0x20 bytes at gLobbySelection, cleared whole by memset.
    match: .b is the same bytes again; widgets that reread .m.unk7 as .b[7] would otherwise reuse the first read. */
 typedef union {
     struct {
@@ -173,7 +181,7 @@ typedef union {
     s8 b[0x20];
 } NetF2Choice; /* 0x20 */
 
-extern NetF2Choice D_0062EB00;
+extern NetF2Choice gLobbySelection;
 extern s8 D_003131A0[];             /* main's bss, File 2 only: [0] a lobby class remembered, [1] its tries left */
 
 #endif

@@ -1,6 +1,5 @@
 /* BOTH GAMES | game > player > commands > action_step_starts.c */
-/* GAME.BIN: the starts of single action steps, status and zone helpers, the button-mash control of action 5 and
-   functions that only pass their arguments on. */
+/* Marks the map and file screens' data as not loaded and loads the files screen again (a script command calls it). */
 
 #include "common.h"
 #include "ver.h"
@@ -11,18 +10,16 @@
 #include "talkcond.h"
 #include "thing.h"
 #include "zone.h"
-extern u8 D_0048C01D[];
-extern u8 D_0048C00E[];
-extern u8 D_0048C00C[];
-extern u8 D_0048C00D[];
-void func_006AB4E0(s32 a);
+#include "game.h"
+void load_item_message_files(s32 a);
 
-/* Clears D_0048C00C, D_0048C00D, D_0048C00E and D_0048C01D and loads the map display's files for the files screen
-   again. */
-void clear_control_gates_and_tail_cleanup_candidate(void) {
-    D_0048C01D[0] = 0;
-    D_0048C00E[0] = 0;
-    D_0048C00C[0] = 0;
-    D_0048C00D[0] = 0;
-    func_006AB4E0(0);
+/* Clears the loaded flags of the screen data (item messages, map, files screen) and one more flag, then loads the files
+   screen's data again. Both games.
+   Both games. */
+void reset_screen_load_flags_and_reload(void) {
+    gGame.unkBD = 0;
+    gGame.filesScreenLoaded = 0;
+    gGame.itemMessagesLoaded = 0;
+    gGame.mapLoaded = 0;
+    load_item_message_files(0);
 }

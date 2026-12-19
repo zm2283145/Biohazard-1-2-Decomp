@@ -14,21 +14,21 @@
 #include "zonerec.h"
 #include "relation.h"
 
-/* (weapon flags, D_006E5940: 0x20 ...) */
+/* (weapon flags, gWeapons: 0x20 ...) */
 typedef struct {
     u32 flags;
     u8 unk4[0x40];
 } MotWeapon;
 
-extern MotWeapon D_006E5940[];
-void MotionEvents_005661C0(DrawObjFull *o, f32 speed);
-void MotionEvents_0056A440(DrawObjFull *o, f32 speed);
-void MotionEvents_005BB880(DrawObjFull *o, f32 speed);
+extern MotWeapon gWeapons[];
+void Char_PlayMotionSet0Events(DrawObjFull *o, f32 speed);
+void Char_PlayMotionSet1Events(DrawObjFull *o, f32 speed);
+void MotionEvents_Set2(DrawObjFull *o, f32 speed);
 void dispatch_ce_three_motion_indexed_surface(DrawObjFull *o, f32 speed);
 void dispatch_ce_four_motion_indexed_surface(DrawObjFull *o, f32 speed);
 void dispatch_ce_five_motion_events(DrawObjFull *o, f32 speed);
 void dispatch_ce_six_primary(DrawObjFull *o, f32 speed);
-void emit_motion212_specific_frame_events_set(DrawObjFull *o, f32 speed);
+void MotionEvents_Set7(DrawObjFull *o, f32 speed);
 void dispatch_ce_eight_motion_surface(DrawObjFull *o, f32 speed);
 void dispatch_ce_nine_motion_indexed_surface(DrawObjFull *o, f32 speed);
 void MotionEvents_00570310(DrawObjFull *o, f32 speed);
@@ -73,24 +73,25 @@ void func_005A8590(void);
 extern u8 D_00472F10[];
 void request_bank1_sound_no_owner(void *p, s32 a);
 
-/* A character's own step for its current motion's set (another character's: dispatch_extended_actor_ce_effect_sparse_types_to_fifteen_handlers). */
+/* A character's own step for its current motion's set (another character's: dispatch_extended_actor_ce_effect_sparse_types_to_fifteen_handlers).
+   Both games. */
 void dispatch_actor_ce_effect(DrawObjFull *o, f32 speed) {
-    switch (o->unkCE0) {
+    switch (o->motionSource) {
     case 0:
         break;
     case 0xFF:
         dispatch_extended_actor_ce_effect_sparse_types_to_fifteen_handlers(o, speed);
         return;
     }
-    switch (o->unkCE1) {
+    switch (o->motionSourceArg) {
     case 0:
-        MotionEvents_005661C0(o, speed);
+        Char_PlayMotionSet0Events(o, speed);
         break;
     case 1:
-        MotionEvents_0056A440(o, speed);
+        Char_PlayMotionSet1Events(o, speed);
         break;
     case 2:
-        MotionEvents_005BB880(o, speed);
+        MotionEvents_Set2(o, speed);
         break;
     case 3:
         dispatch_ce_three_motion_indexed_surface(o, speed);
@@ -105,7 +106,7 @@ void dispatch_actor_ce_effect(DrawObjFull *o, f32 speed) {
         dispatch_ce_six_primary(o, speed);
         break;
     case 7:
-        emit_motion212_specific_frame_events_set(o, speed);
+        MotionEvents_Set7(o, speed);
         break;
     case 8:
         dispatch_ce_eight_motion_surface(o, speed);
@@ -120,9 +121,10 @@ void dispatch_actor_ce_effect(DrawObjFull *o, f32 speed) {
 }
 #ifndef VERSION_F2 /* File 2 has its own copy of this function */
 
-/* Runs the motion event handler of the motion set a character uses (unkCE1). */
+/* Runs the motion event handler of the motion set a character uses (unkCE1).
+   File 1 only. */
 void dispatch_extended_actor_ce_effect_sparse_types_to_fifteen_handlers(DrawObjFull *o, f32 speed) {
-    switch (o->unkCE1) {
+    switch (o->motionSourceArg) {
     case 0:
         motion3_35_node14_effect_profile1_at_frame1a_candidate(o);
         break;
@@ -172,9 +174,10 @@ void dispatch_extended_actor_ce_effect_sparse_types_to_fifteen_handlers(DrawObjF
 }
 #endif
 
-/* For class 2 actors, starts a callback task when an animation event crosses the given frame. */
+/* For class 2 actors, starts a callback task when an animation event crosses the given frame.
+   Both games. */
 void create_class_two_actor_callback(s32 frame, DrawObjFull *o, f32 speed) {
-    if (o->unkB98 == 2) {
+    if (o->character == 2) {
         if (animation_event_crosses_frame_candidate_00543460(o, 1, (f32)frame, speed)) {
             create_callback_task(o, func_005A8590);
         }
@@ -184,13 +187,15 @@ void create_class_two_actor_callback(s32 frame, DrawObjFull *o, f32 speed) {
 #ifdef VERSION_F2
 s32 func_00543FD0(u8 a, u8 b);
 
-/* Plays the sound for what a door does (kind 0 or 1) and its model, at its bone 15. */
+/* Plays the sound for what a door does (kind 0 or 1) and its model, at its bone 15.
+   File 2 only. */
 void emit_model_node_audio_selected_by_kind_and_surface_table_candidate(DrawObjFull *o, s32 kind) {
-    request_bank1_sound_no_owner(BONE_15_POS(o), func_00543FD0((u8)o->unkABB, kind));
+    request_bank1_sound_no_owner(BONE_15_POS(o), func_00543FD0((u8)o->doorModel, kind));
 }
 #else
 /* Plays the sound for what a door does (kind 0 or 1) and its model (8 higher for those D_00472F10 says), at its
-   bone 15. */
+   bone 15.
+   File 1 only. */
 void emit_model_node_audio_selected_by_kind_and_surface_table_candidate(DrawObjFull *o, u16 kind) {
     s32 snd = 0;
 
@@ -202,7 +207,7 @@ void emit_model_node_audio_selected_by_kind_and_surface_table_candidate(DrawObjF
         snd = 0xD;
         break;
     }
-    switch (D_00472F10[(u8)o->unkABB]) {
+    switch (D_00472F10[(u8)o->doorModel]) {
     case 0:
         break;
     case 1:
@@ -215,10 +220,11 @@ void emit_model_node_audio_selected_by_kind_and_surface_table_candidate(DrawObjF
 }
 #endif
 
-/* NOT USED BY FILE 2: its own is in game/player/motion_events/motion_events_6_f2.c. */
+/* NOT USED BY FILE 2: its own is in game/player/motion_events/motion_set_events_f2.c. */
 /* Requests the sounds, effects and footsteps of the player character's motions as their listed frames pass: first by the motion of layer 0
-   (unk1F2), then by the motion of layer 1 (unk212), then the common motion event pass. */
-void MotionEvents_005661C0(DrawObjFull *o, f32 speed) {
+   (unk1F2), then by the motion of layer 1 (unk212), then the common motion event pass.
+   File 1 only. */
+void Char_PlayMotionSet0Events(DrawObjFull *o, f32 speed) {
     switch (o->unk1F2) {
     case 0xA0:
         MotEvent_Footstep0(0xE, o, 0, speed);
@@ -553,7 +559,7 @@ void MotionEvents_005661C0(DrawObjFull *o, f32 speed) {
             break;
         case 0x15A:
         case 0x15B:
-            if (o->unk54F == 0x39) {
+            if (o->motionKind == 0x39) {
                 MotEvent_Attack(1, o, 0, 0xC8, speed);
                 MotEvent_Attack(0x64, o, 3, 0, speed);
             }
@@ -1312,7 +1318,7 @@ void MotionEvents_005661C0(DrawObjFull *o, f32 speed) {
             break;
         case 0x192:
             create_actor_effect_callback_after_resource_frame_crossing_candidate(0, o, 0, speed);
-            if (D_006E5940[(u16)o->unkCA8].flags & 0x20) {
+            if (gWeapons[(u16)o->weaponKind].flags & 0x20) {
                 emit_actor_1b8c70_event_on_frame_crossing_candidate(0xA, o, 0, 7, speed);
                 emit_actor_1b8c70_event_on_frame_crossing_candidate(0x32, o, 0, 2, speed);
             }
@@ -1326,10 +1332,11 @@ void MotionEvents_005661C0(DrawObjFull *o, f32 speed) {
     dispatch_additional_bank_one_motion_audio_and_effect_schedules_candidate(o, speed);
 }
 
-/* NOT USED BY FILE 2: its own is in game/player/motion_events/motion_events_6_f2.c. */
+/* NOT USED BY FILE 2: its own is in game/player/motion_events/motion_set_events_f2.c. */
 /* Player motions' timed events (sounds and effects at frames), by the second motion (unk1F2)
-   and the motion (unk212); then dispatch_additional_bank_one_motion_audio_and_effect_schedules_candidate's. */
-void MotionEvents_0056A440(DrawObjFull *o, f32 speed) {
+   and the motion (unk212); then dispatch_additional_bank_one_motion_audio_and_effect_schedules_candidate's.
+   File 1 only. */
+void Char_PlayMotionSet1Events(DrawObjFull *o, f32 speed) {
     switch (o->unk1F2) {
     case 0xA0:
         MotEvent_Footstep0(0x26, o, 0, speed);
@@ -1650,7 +1657,7 @@ void MotionEvents_0056A440(DrawObjFull *o, f32 speed) {
         break;
     case 0x15A:
     case 0x15B:
-        if (o->unk54F == 0x39) {
+        if (o->motionKind == 0x39) {
             MotEvent_Attack(1, o, 0, 0xC8, speed);
             MotEvent_Attack(0x64, o, 3, 0, speed);
         }
@@ -2463,7 +2470,7 @@ void MotionEvents_0056A440(DrawObjFull *o, f32 speed) {
         break;
     case 0x192:
         create_actor_effect_callback_after_resource_frame_crossing_candidate(0, o, 0, speed);
-        if (D_006E5940[(u16)o->unkCA8].flags & 0x20) {
+        if (gWeapons[(u16)o->weaponKind].flags & 0x20) {
             emit_actor_1b8c70_event_on_frame_crossing_candidate(0xA, o, 0, 7, speed);
         }
         break;
@@ -2476,7 +2483,8 @@ void MotionEvents_0056A440(DrawObjFull *o, f32 speed) {
 }
 
 /* Runs the footsteps, sounds, attack and effect events of the second layer's other motions as their listed frames
-   pass. */
+   pass.
+   File 1 only. */
 void dispatch_additional_bank_one_motion_audio_and_effect_schedules_candidate(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0xF2:
@@ -2684,7 +2692,8 @@ void dispatch_additional_bank_one_motion_audio_and_effect_schedules_candidate(Dr
     }
 }
 
-/* For three pairs of motions, plays the attack, effect and sound events that go with each. */
+/* For three pairs of motions, plays the attack, effect and sound events that go with each.
+   Both games. */
 void dispatch_three_paired_motion_node(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 2:
@@ -2707,11 +2716,13 @@ void dispatch_three_paired_motion_node(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Empty function. */
+/* Empty function.
+   File 1 only. */
 void motion_event_callback_59fca0_no_op(void) {
 }
 
-/* For motions 1 and 4 (and their paired motions), schedules an effect on a node. */
+/* For motions 1 and 4 (and their paired motions), schedules an effect on a node.
+   File 1 only. */
 void motion1_4_node_effect_profile1_schedules(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 1:
@@ -2725,7 +2736,8 @@ void motion1_4_node_effect_profile1_schedules(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* For five pairs of motions, starts the effects that go with each: on node 0x15 for three, kind 1 for the other two. */
+/* For five pairs of motions, starts the effects that go with each: on node 0x15 for three, kind 1 for the other two.
+   Both games. */
 void dispatch_five_paired_motion_node15(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 1:
@@ -2753,7 +2765,8 @@ void dispatch_five_paired_motion_node15(DrawObjFull *o, f32 speed) {
 }
 
 /* Runs the footsteps and node effects of two long paired motions (1 and 2, or 0x33 and 0x34) as their listed frames
-   pass. */
+   pass.
+   File 1 only. */
 void dispatch_long_paired_motion_node_audio_and_effect41_schedules_candidate(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 1:
@@ -2791,7 +2804,8 @@ void dispatch_long_paired_motion_node_audio_and_effect41_schedules_candidate(Dra
     }
 }
 
-/* For motions 1 and 2 (and their paired motions), plays a footstep sound. */
+/* For motions 1 and 2 (and their paired motions), plays a footstep sound.
+   File 1 only. */
 void motion1_2_kind2_audio_at_variant_frame(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 1:
@@ -2805,7 +2819,8 @@ void motion1_2_kind2_audio_at_variant_frame(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* For six pairs of motions, plays the sound, attack and effect events that go with each. */
+/* For six pairs of motions, plays the sound, attack and effect events that go with each.
+   Both games. */
 void dispatch_six_paired_motion_node_audio(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 4:
@@ -2837,7 +2852,8 @@ void dispatch_six_paired_motion_node_audio(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* For motions 1 and 2 and their paired motions, plays a footstep sound and starts a node effect. */
+/* For motions 1 and 2 and their paired motions, plays a footstep sound and starts a node effect.
+   File 1 only. */
 void motion1_2_paired_kind2_audio(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 1:
@@ -2853,11 +2869,13 @@ void motion1_2_paired_kind2_audio(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Empty function. */
+/* Empty function.
+   File 1 only. */
 void motion_event_callback_5a04e0_no_op(void) {
 }
 
-/* For four pairs of motions, starts the effect (on node 0x14 for two of them) or sound that goes with each. */
+/* For four pairs of motions, starts the effect (on node 0x14 for two of them) or sound that goes with each.
+   Both games. */
 void dispatch_four_paired_motion_node14(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 1:
@@ -2879,7 +2897,8 @@ void dispatch_four_paired_motion_node14(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* For four pairs of motions, plays the footstep sounds that go with each. */
+/* For four pairs of motions, plays the footstep sounds that go with each.
+   File 1 only. */
 void dispatch_four_paired_motion_kind2_audio(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 1:
@@ -2903,68 +2922,81 @@ void dispatch_four_paired_motion_kind2_audio(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0920_no_op(void) {
 }
 
 /* While motion 0x640 plays, plays sound 0x34 (0x103 in File 2) at the actor's position when the animation crosses
-   frame 60. */
+   frame 60.
+   Both games. */
 void scenario_one_motion640_position_audio34(DrawObjFull *o, f32 speed) {
     /* match: a one-case switch gives the original's beq-over-jump layout; an if gives a short branch. */
     switch (o->unk212) {
     case 0x640:
         if (animation_event_crosses_frame_candidate_00543460(o, 1, 60.0f, speed)) {
-            request_bank2_sound_remapped(o->unk38, VER(0x34, 0x103));
+            request_bank2_sound_remapped(o->pos, VER(0x34, 0x103));
         }
         break;
     }
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0990_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a09a0_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a09b0_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a09c0_no_op(void) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/player/motion_events/motion_events_f2.c. */
-/* Empty function. */
+/* Empty function.
+   File 1 only. */
 void motion_event_callback_5a09d0_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a09e0_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a09f0_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0a00_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0a10_no_op(void) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/player/motion_events/motion_events_f2.c. */
-/* Empty function. */
+/* Empty function.
+   File 1 only. */
 void motion_event_callback_5a0a20_no_op(void) {
 }
 
-/* NOT USED BY FILE 2: its own is in game/player/motion_events/motion_events_7_f2.c. */
-/* In scenario 0x1C, plays the footstep sounds of motions 0x64A and 0x64B. */
-void scenario1c_motion64a64b_kind0_audio(DrawObjFull *o, f32 speed) {
+/* NOT USED BY FILE 2: its own is in game/player/motion_events/scenario_footsteps_f2.c. */
+/* In scenario 0x1C, plays the footstep sounds of motions 0x64A and 0x64B.
+   File 1 only. */
+void Char_PlayMotion64A64BFootsteps(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0:
         break;
@@ -2983,30 +3015,37 @@ void scenario1c_motion64a64b_kind0_audio(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0b30_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0b40_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0b50_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0b60_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0b70_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0b80_no_op(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void motion_event_callback_5a0b90_no_op(void) {
 }

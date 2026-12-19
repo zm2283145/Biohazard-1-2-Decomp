@@ -11,8 +11,9 @@ void initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_c
     u32 blend, f32 start);
 
 /* Starts motion from frame start, with a blend of that many frames. The empty loop only leaves the number of motion
-   layers in D_0023BE70. */
-void func_005A3160(Thing *t, s32 motion, f32 start, f32 blend) {
+   layers in D_0023BE70.
+   File 1 only. */
+void Caterpillar_SetMotion(Thing *t, s32 motion, f32 start, f32 blend) {
     for (D_0023BE70 = 0; D_0023BE70 < t->anims->per; D_0023BE70++) {
     }
     initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(t, motion, blend, start);

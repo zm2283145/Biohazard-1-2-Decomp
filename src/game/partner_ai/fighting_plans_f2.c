@@ -6,23 +6,25 @@ typedef struct {
     f32 x, y, z;
 } Point3;
 
-extern u8 D_003FFCA0[][0xDB0];
-extern Zone *D_0023BD90;        /* the room's zones */
+extern u8 gEnemyPool[][0xDB0];
+extern Zone *gZoneList;        /* the room's zones */
 
-/* Flags the partner (unk1048 & 2) when its watched character isn't the enemy unk106E names. */
+/* Flags the partner (unk1048 & 2) when its watched character isn't the enemy unk106E names.
+   File 2 only. */
 void mark_partner_watching_other(DrawObjFull *o) {
-    if ((u8)o->unk106E == 0xFF) {
-        o->unk1048 |= 2;
-    } else if (D_003FFCA0[(u8)o->unk106E] != (u8 *)o->unk1068) {
-        o->unk1048 |= 2;
+    if ((u8)o->dangerEnemy == 0xFF) {
+        o->aiFlags |= 2;
+    } else if (gEnemyPool[(u8)o->dangerEnemy] != (u8 *)o->watched) {
+        o->aiFlags |= 2;
     }
 }
 
-/* Without a target (0x106E) and with find_nearest_kind7_zone at its place: half the time. */
+/* Without a target (0x106E) and with find_nearest_kind7_zone at its place: half the time.
+   File 2 only. */
 s32 func_007E3A20(DrawObjFull *o) {
     f32 p[4];
 
-    *(Point3 *)p = *(Point3 *)o->unk38;
+    *(Point3 *)p = *(Point3 *)o->pos;
     if (FIELD(o, u16, 0x106E) != 0) {    /* (File 2; object.h has no field there) */
         return 0;
     }
@@ -33,7 +35,8 @@ s32 func_007E3A20(DrawObjFull *o) {
 }
 
 #ifdef NON_MATCHING   /* the 10000 range is converted at run time and the walk is entered at its test (15) */
-/* Whether height y is within zone z (200 under it at most). */
+/* Whether height y is within zone z (200 under it at most).
+   File 2 only. */
 static inline s32 ZoneAtHeight(Zone *z, f32 y) {
     s32 r = 0;
 
@@ -51,7 +54,8 @@ static inline s32 ZoneAtHeight(Zone *z, f32 y) {
     return r;
 }
 
-/* The nearest on kind 7 zone of id 4 at pos's height (within 10000); pos moves to its centre. */
+/* The nearest on kind 7 zone of id 4 at pos's height (within 10000); pos moves to its centre.
+   File 2 only. */
 #pragma push
 #pragma optimize_for_size off
 Zone *find_nearest_kind7_zone(f32 *pos) {
@@ -63,7 +67,7 @@ Zone *find_nearest_kind7_zone(f32 *pos) {
     f32 d;
 
     best = *(Vec3 *)pos;
-    z = D_0023BD90;
+    z = gZoneList;
     while (z != NULL) {
         if (z->on == 0) {
             z = z->next;

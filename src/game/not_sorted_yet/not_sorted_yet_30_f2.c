@@ -1,7 +1,12 @@
 /* FILE 2 ONLY | game > not sorted yet > not_sorted_yet_30_f2.c */
-/* Not sorted yet. */
+/* File 2 code that has no folder of its own yet. It holds the enter-step functions of the reaction and enemy tables
+ * (Reaction23_EnterStepDA, GammaHunter_EnterStep7, Crow_EnterStepD, TentacleTip_EnterStep7, Dog_EnterStep8 and the
+ * others named for their table slot), the scenario special steps (Scenario_RunSpecialStep), the room's collision
+ * proxies and push contacts (CollisionProxy_..., Count_PushContact), effect starters, and the crow's attack steps
+ * (Crow_AttackStep0, Crow_AttackSetUp, Crow_AttackStep1). */
 
 #include "common.h"
+#include "scenarios.h"
 #include "object.h"
 #include "enemy.h"
 #include "game.h"
@@ -28,11 +33,9 @@ void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(DrawO
                                                                            f32 blend);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
-Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-    s32 variant, s32 flags, void *update);
-Obj250L *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-    s32 variant, s32 flags);
-void publish_actor_pending_interaction_code_candidate(void *o, u8 code);
+Obj250L *Effect_Spawn();
+Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
+void Actor_QueueReaction(void *o, u8 code);
 
 typedef struct {
     s32 unk0;
@@ -56,21 +59,21 @@ typedef struct {
 
 void func_005AAB90(void *task);
 
-void func_00629910(void *fx);
+void update_pose_following_effect();
 extern u8 D_0071F5CB[];
 
 extern f32 D_007518E0[][4];
 extern s32 D_007518EC[][4];
 extern u8 D_00751960[][2];
 
-extern DrawObjFull D_00476DD0[];
-extern u8 D_0047F4D0[];
+extern DrawObjFull gPlayers[];
+extern u8 gCharacterModelSlots[];
 
 extern f32 D_00239CCC;
 void func_00628840(void *fx);
 
 extern u8 D_0071F59F[];
-void update_effect_with_random_yaw(Obj250L *e);
+void Effect_UpdateSimple(Obj250L *e);
 
 void func_0068C650(f32 *pos, f32 *ref, f32 *out);
 
@@ -89,11 +92,12 @@ s32 is_locally_controlled_actor(DrawObjFull *o);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(ActorF2 *e);
 void install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(
     s32 slot, s32 kind, void (*fn)(void *job), u8 player);
-Obj250L *func_005B2910(void *owner, s32 a, f32 *pos, s32 b);
+/* match: the original calls the starter with a full integer for `life`; a halfword prototype adds a sign extension. */
+Obj250L *func_005B2910(s32 id, Mat44 *m, f32 *ofs, s32 life);
 void Char_SaveStart(ActorF2 *a);
 void serialize_actor_state_message_candidate(ActorF2 *a, s32 kind);
 void route_matching_actor_event_record(void *a);
-void func_00590760(void *a);
+void Char_EndSlot7Job(Thing *a);
 #ifdef NON_MATCHING
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 #endif
@@ -138,7 +142,7 @@ typedef struct PushObject {
 } PushObject;
 
 extern f32 D_006D6DA0[3];
-void func_00340410(f32 *out, const f32 *a, const f32 *b);
+void PointToPoint(f32 *out, const f32 *a, const f32 *b);
 f32 func_00340100(s16 a);
 s32 RoomObj_IsAtPushSide(PushActor *o, u8 item);
 
@@ -175,41 +179,52 @@ typedef struct ProxyRec {
 } ProxyRec;
 
 extern u8 D_00718E30[];
-ProxyRec *func_00590BF0(s32 a);
+Aot *Zone_Alloc(s32 at);
 ProxyRec *create_type84_proxy(ProxyRec *p);
 ProxyRec *create_inactive_type85_proxy(ProxyRec *p);
 void reset_collision_proxy_type_five_contact_status_fields_candidate(ProxyRec *p);
 void reproject_only_proxy_corners_one(ProxyRec *p);
 
 /* The effect source of a class-zero owner (File 2 layout), named by offset. */
+typedef struct EffectSource {
+    u8 pad00[0xD];
+    u8 unkD; /* 0x0D */
+    u8 pad0E[0x1B - 0xE];
+    u8 unk1B; /* 0x1B: which basis to build */
+    f32 pos[3]; /* 0x1C */
+    u8 pad28[0x2C - 0x28];
+    struct EffectOwner *owner; /* 0x2C */
+} EffectSource;
+
 typedef struct EffectOwner {
     u8 pad00[2];
     u8 type; /* 0x02 */
 } EffectOwner;
 
 void spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(EffectOwner *o, f32 *m, f32 *pos, s32 a);
+void spawn_table_selected_actor_effect_and_position_notification_candidate(EffectOwner *o, s32 a, f32 *pos, s32 b);
 
 void func_00340310(s16 rx, s16 ry, s16 rz, f32 *m);
 #endif
 
-void func_005B79C0(Thing *t);
+void Crow_AttackSetUp(Thing *t);
 void func_005B7A30(Thing *t);
 void func_005B7B10(Thing *t);
 void func_005B7C80(Thing *t);
-void func_005B7EA0(Thing *t);
-void func_005B7F70(Thing *t);
+void Crow_AttackSpinFall(Thing *t);
+void Crow_AttackTurnAway(Thing *t);
 void activate_actor_animation_track_banks(Thing *t);
-void func_005B9FC0(Thing *t, s32 motion, f32 start);
-extern u8 D_24B1D0;
+void Crow_SetMotion(Thing *t, s32 motion, f32 start);
+extern u8 gFrameStep;
 extern s8 D_006D8030[][3];
 
-void rotate_variant_e_followup_state_using_category_cycle_candidate(Thing *t);
-void func_005B9B90(Thing *t);
+void Crow_ChooseNextMoveStep(Thing *t);
+void Crow_StartStepTimersF2(Thing *t);
 s32 Thing_PickTarget(Thing *t, s32 a);
 u8 func_005BCD40(Thing *t);
 
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
-void func_005B97A0(Thing *t);
+void Crow_ChooseNextMoveStep(Thing *t);
 extern f32 D_24925C;
 s32 animation_event_crosses_frame_candidate_00543460(ActorD *a, u8 layer, f32 frame, f32 speed);
 void func_005B0640(ActorD *a, s32 x, f32 v);
@@ -217,30 +232,32 @@ void func_005B0640(ActorD *a, s32 x, f32 v);
 extern void (*jtbl_249DA8[2])(Thing *t);
 extern void (*jtbl_249DC0[2])(Thing *t);
 extern s32 D_0023A7F4[];
-extern u8 D_0024B1D0;
+extern u8 gFrameStep;
 extern void (*D_0073E780[])(ActorF2 *);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(ActorF2 *t, s32 a);
 extern void (*jtbl_24A19C)(Thing *t);
 extern void (*jtbl_24A1A0)(Thing *t);
-extern u8 D_0023BF7C;
-s32 func_006B37F0(void);
+extern u8 gFrameStep;
+s32 Enemy_IsRoomOwnedHere(void);
 u8 func_006B3580(ActorF2 *a);
 extern void (*jtbl_24A3E4[2])(Thing *);
 extern void (*jtbl_24A3E8[2])(Thing *t);
 extern void (*jtbl_0074E9E0[])(Thing *t);
 
 extern f32 D_0074E948[];
-extern u32 D_0048AD90[];
-s32 func_00615C30(f32 *a, f32 *b, f32 dist);
+extern u32 gEventFlags[];
+s32 Enemy_IsPointWithinRange(f32 *a, f32 *b, f32 dist);
 void func_006F1D20(ActorF2 *a);
-s16 func_00603480(u8 a, u8 b);
+s16 Enemy_RandomWaitFrames();
 extern u8 D_0074FEE0[];
 extern u8 D_0074FEEC[];
 
 void func_005B1210(void *a, s32 b, s32 c, f32 d);
 s32 func_0058EBD0(void);
 
-/* Starts the motion on all tracks when the actor is not already in it, otherwise steps the animation. */
+/* Starts a motion on every track of the actor, blended over 10 frames, unless it is already playing; then it just
+   moves the animation on.
+   File 2 only. */
 void func_00548E30(DrawObjFull *o, s32 motion) {
     if (o->unk1F2 != motion) {
         select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(o, motion, 0.0f, 10.0f);
@@ -249,12 +266,13 @@ void func_00548E30(DrawObjFull *o, s32 motion) {
     }
 }
 
-/* Puts in out where a character that moves from ref to pos ends up: pos, or what func_0068C650 makes of it when objects
-   are placed in the room and ref is 50 to 250 units above the height at 0x397214. */
+/* Finds where a character that moves from `ref` to `pos` ends up: at `pos`, unless objects are placed in the room
+   and `ref` is 50 to 250 units above the floor mark; then a collision helper decides.
+   File 2 only. */
 void func_0054B4F0(f32 *pos, f32 *ref, f32 *out) {
     f32 dy;
 
-    if (D_0023BF4C == 0) {
+    if (gRoomObjectsPlaced == 0) {
         *(Vec3 *)out = *(Vec3 *)pos;
     } else {
         dy = ref[1] - *(f32 *)0x397214;
@@ -266,8 +284,10 @@ void func_0054B4F0(f32 *pos, f32 *ref, f32 *out) {
     }
 }
 
-/* Puts the actor in action 1, step 0xDA, saves its start position and sends its state to the other players. */
-void func_0054D5E0(ActorF2 *a) {
+/* Reaction 0x23: puts the character into step 0xDA of action 1, saves where it starts and sends its state to the
+   other players.
+   File 2 only. */
+void Reaction23_EnterStepDA(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 0xDA;
     a->act[2] = 0;
@@ -276,8 +296,10 @@ void func_0054D5E0(ActorF2 *a) {
     serialize_actor_state_message_candidate(a, 3);
 }
 
-/* Puts the actor in action 1, step 0xDC, saves its start position and sends its state to the other players. */
-void func_0054D650(ActorF2 *a) {
+/* Reaction 0x16: puts the character into step 0xDC of action 1, saves where it starts and sends its state to the
+   other players.
+   File 2 only. */
+void Reaction16_EnterStepDC(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 0xDC;
     a->act[2] = 0;
@@ -286,60 +308,68 @@ void func_0054D650(ActorF2 *a) {
     serialize_actor_state_message_candidate(a, 3);
 }
 
-/* Returns 0. */
-s32 func_0054D890(void) {
+/* Step 0xDF of action 1 never chooses a new action: it always returns 0.
+   File 2 only. */
+s32 Char_ChooseNoActionInStepDF(void) {
     return 0;
 }
 
-/* Counts down an effect's timer; when it runs out, or when byte 0x116 is set, gives the effect's pool record back. */
+/* Ends an effect when its timer runs out or when it has been touched, and gives its pool record back.
+   File 2 only. */
 void func_00554250(ActorF2 *e) {
-    if (e->unk116 != 0 || --e->unkC <= 0) {
-        e->unk115 |= 1;
+    if (e->touched != 0 || --e->timer0 <= 0) {
+        e->contactFlags |= 1;
         clear_pose_work_active_and_render_flags_then_return_pool_record(e);
     }
 }
 
-/* Puts the actor in action 1, step 7. */
-void func_00583B00(ActorF2 *a) {
+/* Puts the gamma hunter in step 7 of action 1.
+   File 2 only. */
+void GammaHunter_EnterStep7(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 7;
     a->act[2] = 0;
     a->act[3] = 0;
 }
 
-/* Puts the actor in action 1, step 7. */
-void func_0058DD90(ActorF2 *a) {
+/* Puts enemy type 16 in step 7 of action 1.
+   File 2 only. */
+void Enemy16_EnterStep7(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 7;
     a->act[2] = 0;
     a->act[3] = 0;
 }
 
-/* Whether our player has status 0x4000000 or 0x8000000, or byte 0x1E of the game state is set. */
+/* Tells whether our player is held still: it has status 0x4000000 or func_0058EBD0 says so. The effect
+   jobs use it to wait. The names are guesses.
+   File 2 only. */
 s32 func_0058EB60(void) {
-    DrawObjFull *player = &D_00476DD0[D_0048BF60.unk1D];
+    DrawObjFull *player = &gPlayers[gGame.playerNo];
 
-    if ((player->unkBA0 & 0x04000000) || func_0058EBD0() != 0) {
+    if ((player->status & 0x04000000) || func_0058EBD0() != 0) {
         return 1;
     }
     return 0;
 }
 
-/* Whether byte 0x1E of the game state is set or our player has status 0x8000000. */
+/* Tells whether the game byte for it is set or our player is frozen (status 0x8000000).
+   File 2 only. */
 s32 func_0058EBD0(void) {
-    if (D_0048BF60.unk1E[0] != 0 || (D_00476DD0[D_0048BF60.unk1D].unkBA0 & 0x08000000)) {
+    if (gGame.unk1E[0] != 0 || (gPlayers[gGame.playerNo].status & 0x08000000)) {
         return 1;
     }
     return 0;
 }
 
-/* Steps byte unk2A of the enemy set of the enemy in D_3896D0 by one (dir 1 up, 0 down), unless it is unused (0xFF) or
-   unkC7 of the game state is off. */
-void func_0058FD10(u8 dir) {
+/* Moves a counter of the enemy set of the enemy the zone touch records up (1) or down (0) by one, unless the
+   counter is unused (0xFF) or a game byte is off.
+   File 2 only. */
+void EnemySet_StepCounter(u8 dir) {
     Unk3896D0 *slots = &D_3896D0;
     u8 *counter;
 
-    if (D_0048BF60.unkC7[0] != 0) {
+    if (gGame.unkC7[0] != 0) {
         counter = &D_0071A05A[slots->unk4->set * 0x60];
         if (*counter != 0xFF) {
             switch (dir) {
@@ -354,23 +384,26 @@ void func_0058FD10(u8 dir) {
     }
 }
 
-/* Job: once, gives the character the place to stand and heading of entry args[0] and publishes that entry's interaction
-   code. */
-void func_0058FF80(Job *j, DrawObjFull *who) {
+/* A job that, once, gives the character the place to stand and the heading of its entry in the table, and then
+   sends the character's reaction for that entry.
+   File 2 only. */
+void Job_PlaceCharacterAtStandPoint(Job *j, DrawObjFull *who) {
     if ((s8)j->unk5 == 0) {
         j->unk5 = 1;
-        *(Vec3 *)who->unkABC = *(Vec3 *)D_007518E0[j->args[0]];
-        who->unkAC8 = D_007518EC[j->args[0]][0];
-        publish_actor_pending_interaction_code_candidate(who, D_00751960[j->args[0]][0]);
+        *(Vec3 *)who->standPos = *(Vec3 *)D_007518E0[j->args[0]];
+        who->standHeading = D_007518EC[j->args[0]][0];
+        Actor_QueueReaction(who, D_00751960[j->args[0]][0]);
     }
 }
 
-/* Job: tells whether another player is in action 1, step 0xC5 or 0xC8, when args[0] has bit 0; otherwise 0. */
-s32 f2_func_005902F0(Job *j, DrawObjFull *self) {
+/* A job test: returns 1 when args[0] has bit 0 set and another player is in action 1, step 0xC5 or 0xC8; otherwise
+   0.
+   File 2 only. */
+s32 Job_IsOtherPlayerBusy(Job *j, DrawObjFull *self) {
     DrawObjFull *p;
 
     if (j->args[0] & 1) {
-        for (p = D_00476DD0; (u8 *)p < D_0047F4D0; p++) {
+        for (p = gPlayers; (u8 *)p < gCharacterModelSlots; p++) {
             if (p != self && p->active != 0 && p->act[0] == 1 && (p->act[1] == 0xC5 || p->act[1] == 0xC8)) {
                 return 1;
             }
@@ -379,22 +412,25 @@ s32 f2_func_005902F0(Job *j, DrawObjFull *self) {
     return 0;
 }
 
-/* Runs the step some rooms have of their own: the actor event record in room 0xF, func_00590760 in 0x1B, 0x1D and
-   0x1E. */
-void Room_RunSpecialStep(void *a) {
-    switch (D_00306590.scenario) {
-    case 0xF:
+/* Runs the extra step that some scenarios have: the actor event record in Desperate Times, and a helper in the
+   three elimination scenarios.
+   File 2 only. */
+void Scenario_RunSpecialStep(void *a) {
+    switch (gOptions.scenario) {
+    case SCENARIO_DESPERATE_TIMES:
         route_matching_actor_event_record(a);
         break;
-    case 0x1B:
-    case 0x1D:
-    case 0x1E:
-        func_00590760(a);
+    case SCENARIO_ELIMINATION_3:
+    case SCENARIO_ELIMINATION_1:
+    case SCENARIO_ELIMINATION_2:
+        Char_EndSlot7Job(a);
         break;
     }
 }
 
-/* Starts the callback task that runs func_005AAB90 with the given arguments, flagging byte 0x3B31F7 while it exists. */
+/* Starts the callback task that runs a scripted move with the given numbers, and keeps a game flag raised while
+   that task exists.
+   File 2 only. */
 void func_00595390(s16 a, u8 b, f32 d, s16 c) {
     TaskArgs *task;
 
@@ -411,17 +447,17 @@ void func_00595390(s16 a, u8 b, f32 d, s16 c) {
 }
 #ifdef NON_MATCHING
 
-/* JUMP-TABLE | 145 words off (213 vs 224) | confidence high | next: the original tests the type through a 14-entry jump table whose cases 11 to 13 share one store with case 8; keep the switch dense.
-   Creates a collision proxy for each record of a room's proxy list (kinds 0 to 10 set their own state, kinds 0 and 2 also build the
-   model-side proxy), copying the record's three blocks into it. */
-void load_relative_collision_proxy_records_and_type_specific_room_state_candidate(u8 *list) {
+/* Builds one collision proxy for each record in the room's proxy list. Each kind sets up its own state, and kinds 0
+   and 2 also build the model-side proxy. The three blocks of the record are copied into the proxy.
+   File 2 only. */
+void CollisionProxy_LoadRoomRecords(u8 *list) {
     u32 count = *(u32 *)(list + 4);
     u8 *table = *(u8 **)(*(u8 **)0x313814 + 0x8000);
     u32 i;
 
     for (i = 0; i < count; i++) {
         u8 *rec = list + ((u32 *)(list + 8))[i];
-        ProxyRec *proxy = func_00590BF0(0);
+        ProxyRec *proxy = Zone_Alloc(0);
         s32 kind = *(s32 *)rec;
 
         proxy->type = kind;
@@ -503,16 +539,17 @@ void load_relative_collision_proxy_records_and_type_specific_room_state_candidat
 }
 #endif
 
-/* Zone callback: clears the zone's byte 0x3C. */
-void func_0059BC20(ZoneTouch *z) {
+/* The touch handler of collision proxy type 12: clears the zone's active flag.
+   File 2 only. */
+void CollisionProxy_ClearTouch(ZoneTouch *z) {
     z->unk3C = 0;
 }
 #ifdef NON_MATCHING
 
-/* REWRITE | 33 words off (71 vs 69) | confidence high | next: the original reads the facing constant into the stack with an 8-byte move then a word; keep the object pointer in s2.
-   When the pushed object lies in front of the pushing actor (within the facing cone), is at its push side, adds one to the actor's push counter (capped at 0xFF) and
-   stores the record's byte; type 2 actors get their flag at 0xCB8 set instead. */
-void collision_proxy_publish_room_grid_contact_after_facing_admission_candidate(PushRecord *rec) {
+/* Counts one frame of an actor pushing against a pushable object: when the object is in front of it and the actor
+   stands at its push side the push counter rises (up to 255). For a type-2 actor it sets a flag instead.
+   File 2 only. */
+void Count_PushContact(PushRecord *rec) {
     f32 forward[3];
     f32 toObject[3];
     f32 world[3];
@@ -528,7 +565,7 @@ void collision_proxy_publish_room_grid_contact_after_facing_admission_candidate(
     switch (actor->type) {
     case 0:
         object = rec->object;
-        func_00340410(toObject, object->pos, actor->pos);
+        PointToPoint(toObject, object->pos, actor->pos);
         flvecNormalize(toObject);
         func_00340310(0, actor->yaw, 0, rot);
         flvecApplyMat33(world, forward, rot);
@@ -547,8 +584,9 @@ void collision_proxy_publish_room_grid_contact_after_facing_admission_candidate(
 }
 #endif
 
-/* Zone callback: for a player we control, starts job 9 in slot 8 with the zone's byte 0x44 and word 0x40. */
-void func_0059C0B0(ZoneTouch *z) {
+/* When a character we control touches the zone, starts job 9 in slot 8 with the zone's values.
+   File 2 only. */
+void CollisionProxy_StartJobOnTouch(ZoneTouch *z) {
     DrawObjFull *who = z->who;
 
     if (who->type == 0 && is_locally_controlled_actor(who) != 0) {
@@ -559,20 +597,22 @@ void func_0059C0B0(ZoneTouch *z) {
     }
 }
 
-/* Starts the effect func_005B2910 makes and, when `scale` is not 1, gives it that scale. */
-void func_005B27F0(void *owner, s32 a, f32 *pos, s32 b, f32 scale) {
-    Obj250L *e = func_005B2910(owner, a, pos, b);
+/* Starts an effect and, unless `scale` is 1, gives it that scale.
+   File 2 only. */
+void func_005B27F0(s32 id, void *m, f32 *ofs, s32 life, f32 scale) {
+    Obj250L *e = func_005B2910(id, m, ofs, life);
 
     if (e != NULL && scale != 1.0f) {
-        e->unkB4[2] = scale;
-        e->unkB4[1] = scale;
-        e->unkB4[0] = scale;
+        e->velocity[2] = scale;
+        e->velocity[1] = scale;
+        e->velocity[0] = scale;
         e->unk23E = 4;
     }
 }
 
-/* Spawns effect 7 at the point 3 above the floor under pos, lasting 0x5A. */
-void func_005B2BF0(f32 *pos) {
+/* Starts effect 7 three units above the floor under a point, lasting 90 frames.
+   File 2 only. */
+void Effect_SpawnAtFloorBelow(f32 *pos) {
     f32 at[3];
     u8 kind;
     Obj250L *fx;
@@ -580,37 +620,39 @@ void func_005B2BF0(f32 *pos) {
     at[0] = pos[0];
     at[1] = Coll_GetFloorHeight(pos, &kind, 0xFF) + 3.0f;
     at[2] = pos[2];
-    fx = create_child_render_work_and_optional_parent_matrix_candidate(NULL, at, -1, 7, -1, 0x1A193, func_00628840);
+    fx = Effect_Spawn(NULL, at, -1, 7, -1, 0x1A193, func_00628840);
     if (fx != NULL) {
-        fx->unk12 = 0x5A;
+        fx->timer3 = 0x5A;
         fx->unkF0 = D_00239CCC;
     }
 }
 
-/* Starts effect 0x5F 424 units below o, with flag 0x10000 of its first part off. */
-void func_005B3640(DrawObjFull *o) {
+/* Starts effect 0x5F 424 units under an actor and clears one flag of its first part.
+   File 2 only. */
+void Effect_StartBelowActor(DrawObjFull *o) {
     f32 at[3];
     Obj250L *fx;
     u32 *part;
 
-    at[0] = o->unk38[0];
-    at[1] = o->unk38[1] - 424.0f;
-    at[2] = o->unk38[2];
-    fx = create_child_render_work_and_optional_parent_matrix_candidate(NULL, at, D_0071F59F[0], 0x5F, -1, 0x1A193,
-        update_effect_with_random_yaw);
+    at[0] = o->pos[0];
+    at[1] = o->pos[1] - 424.0f;
+    at[2] = o->pos[2];
+    fx = Effect_Spawn(NULL, at, D_0071F59F[0], 0x5F, -1, 0x1A193,
+        Effect_UpdateSimple);
     if (fx != NULL && fx->parts[0] != NULL) {
         part = fx->parts[0];
         part[1] &= ~0x10000;
     }
 }
 
-/* Makes effect 0x24 or 0x25, at random, at other's point 0x200 and links it to other (its target) and to self. */
-void f2_func_005B3B70(void *self, DrawObjFull *other) {
+/* Starts effect 0x24 or 0x25, picked at random, at the other actor's point and links it to both actors.
+   File 2 only. */
+void Effect_LinkRandomPairToActor(void *self, DrawObjFull *other) {
     Obj250L *fx;
 
     if (other != NULL && self != NULL) {
-        fx = create_child_render_work_and_optional_parent_matrix_candidate(NULL, (f32 *)other->unk200, 0,
-            0x24 + (random_number(1) & 1), 0, 0x1A193, func_00629910);
+        fx = Effect_Spawn(NULL, (f32 *)other->unk200, 0,
+            0x24 + (random_number(1) & 1), 0, 0x1A193, update_pose_following_effect);
         if (fx != NULL) {
             FIELD(fx, void *, 0x28) = self;
             fx->target = other;
@@ -618,14 +660,15 @@ void f2_func_005B3B70(void *self, DrawObjFull *other) {
     }
 }
 
-/* Makes effect 0x8B at self's position, turned to other's heading, and links it to self (its target) and other. */
-void f2_func_005B3E00(DrawObjFull *self, DrawObjFull *other) {
+/* Starts effect 0x8B at one actor's position, turned to the other actor's heading, and links it to both actors.
+   File 2 only. */
+void Effect_LinkTurnedToActor(DrawObjFull *self, DrawObjFull *other) {
     Mat44 m;
     Obj250L *fx;
 
     flmatInit((f32 *)&m);
     flmatRotY33((f32 *)&m, flConvertStoR((u16)other->unk92));
-    fx = create_child_render_work_with_default_callback_tail_adapter_candidate(&m, self->unk38, D_0071F5CB[0], 0x8B, 0,
+    fx = Effect_SpawnStandard(&m, self->pos, D_0071F5CB[0], 0x8B, 0,
         0x1A193);
     if (fx != NULL) {
         fx->target = self;
@@ -633,11 +676,12 @@ void f2_func_005B3E00(DrawObjFull *self, DrawObjFull *other) {
     }
 }
 
-/* Runs the handler for the actor's current step (six steps). */
-void func_005B7920(Thing *t) {
+/* Attack step 0 of the crow: runs the function of its current sub-step (there are six).
+   File 2 only. */
+void Crow_AttackStep0(Thing *t) {
     switch (t->act[2]) {
     case 0:
-        func_005B79C0(t);
+        Crow_AttackSetUp(t);
         break;
     case 1:
         func_005B7A30(t);
@@ -649,30 +693,32 @@ void func_005B7920(Thing *t) {
         func_005B7C80(t);
         break;
     case 4:
-        func_005B7EA0(t);
+        Crow_AttackSpinFall(t);
         break;
     case 5:
-        func_005B7F70(t);
+        Crow_AttackTurnAway(t);
         break;
     }
 }
 
-/* Moves to the next phase, clears the actor's tilt, sets a countdown and a speed and starts motion 9. */
-void func_005B79C0(Thing *t) {
+/* Attack sub-step 0 of the crow: clears its tilt, sets a half-second countdown and a speed, and starts motion 9.
+   File 2 only. */
+void Crow_AttackSetUp(Thing *t) {
     t->act[2]++;
     t->rot[2] = 0;
     t->rot[0] = 0;
-    t->unkE = 30 / D_24B1D0;
+    t->timer1 = 30 / gFrameStep;
     t->unkD0 = 4.0f;
-    func_005B9FC0(t, 9, 0.0f);
+    Crow_SetMotion(t, 9, 0.0f);
     activate_actor_animation_track_banks(t);
 }
 
-/* Runs the handler for the actor's current step (six steps). */
-void func_005B80E0(Thing *t) {
+/* Attack step 1 of the crow: runs the function of its current sub-step, the same six as step 0.
+   File 2 only. */
+void Crow_AttackStep1(Thing *t) {
     switch (t->act[2]) {
     case 0:
-        func_005B79C0(t);
+        Crow_AttackSetUp(t);
         break;
     case 1:
         func_005B7A30(t);
@@ -684,20 +730,21 @@ void func_005B80E0(Thing *t) {
         func_005B7C80(t);
         break;
     case 4:
-        func_005B7EA0(t);
+        Crow_AttackSpinFall(t);
         break;
     case 5:
-        func_005B7F70(t);
+        Crow_AttackTurnAway(t);
         break;
     }
 }
 
-/* Picks the actor's next substate by cycling through its table at random and puts it in action 1. */
-void rotate_variant_e_followup_state_using_category_cycle_candidate(Thing *t) {
+/* Chooses the crow's next step in action 1 by cycling through its table at random, and tells the other players.
+   File 2 only. */
+void Crow_ChooseNextMoveStep(Thing *t) {
     s8 i;
 
-    t->unkBE8[0] = t->act[0];
-    t->unkBE8[1] = t->act[1];
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
     t->act[2] = 0;
     t->act[3] = 0;
     if (t->act[1] < 7) {
@@ -714,65 +761,69 @@ void rotate_variant_e_followup_state_using_category_cycle_candidate(Thing *t) {
             if (i >= 3) {
                 i = 2;
             }
-            t->unkBA0 = D_006D8030[(u8)t->unkB9F & 3][(s8)((i + (random_number(1) & 1) + 1) % 3)];
+            t->nextStep = D_006D8030[(u8)t->unkB9F & 3][(s8)((i + (random_number(1) & 1) + 1) % 3)];
             break;
         }
     } else {
-        t->unkBA0 = 9;
+        t->nextStep = 9;
     }
     t->act[0] = 1;
-    t->act[1] = t->unkBA0;
-    func_005B9B90(t);
-    t->unkC36 = 1;
+    t->act[1] = t->nextStep;
+    Crow_StartStepTimersF2(t);
+    t->tellOthers = 1;
 }
 
-/* When the actor has a target, saves its state and picks a route action from a table, or sends it to action 1,
-   substate 7. */
-void func_005B9910(Thing *t) {
+/* With a target, takes off (action 1, step 7), or goes on to the next move step when its interest in the target is
+   under 250 and its timer is clear.
+   File 2 only. */
+void Crow_TakeOffOrChooseNextStepF2(Thing *t) {
     if (t->target == NULL) {
         return;
     }
-    t->unkBE8[0] = t->act[0];
-    t->unkBE8[1] = t->act[1];
-    if (t->unk12 == 0 && t->unkBF8[(u8)t->unkC25][t->unkC26] <= 249) {
-        func_005B97A0(t);
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
+    if (t->timer3 == 0 && t->interest[(u8)t->unkC25][t->targetIndex] <= 249) {
+        Crow_ChooseNextMoveStep(t);
         return;
     }
-    t->unkBA0 = 7;
+    t->nextStep = 7;
     t->act[0] = 1;
-    t->act[1] = t->unkBA0;
+    t->act[1] = t->nextStep;
     t->act[3] = 0;
     t->act[2] = 0;
-    func_005B9B90(t);
-    t->unkC36 = 1;
+    Crow_StartStepTimersF2(t);
+    t->tellOthers = 1;
 }
 
-/* Saves the actor's action and substate, enters a new action and substate and sets its control value (0x20 in
-   action 10, 1 otherwise). */
-void func_005B9AF0(Thing *t, s32 act, s32 step) {
-    t->unkBE8[0] = t->act[0];
-    t->unkBE8[1] = t->act[1];
+/* Starts an action at a step, keeps the old pair and tells the other players. Action 10 tells them with 0x20, the
+   others with 1.
+   File 2 only. */
+void Crow_StartActionF2(Thing *t, s32 act, s32 step) {
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
     t->act[0] = act;
     t->act[1] = step;
     t->act[2] = 0;
     t->act[3] = 0;
-    func_005B9B90(t);
+    Crow_StartStepTimersF2(t);
     if ((u8)act == 10) {
-        t->unkC36 = 0x20;
+        t->tellOthers = 0x20;
     } else {
-        t->unkC36 = 1;
+        t->tellOthers = 1;
     }
 }
 
-/* Puts the actor in action 1, step 0xD. */
-void func_005BA600(ActorF2 *a) {
+/* Puts the crow in step 0xD of action 1.
+   File 2 only. */
+void Crow_EnterStepD(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 0xD;
     a->act[2] = 0;
     a->act[3] = 0;
 }
 
-/* Starts motion 0xB from frame 50 in action 4, otherwise motion 0. */
+/* Starts the tentacle tip's base motion: motion 0xB from frame 50 when it is down (action 4), otherwise motion 0.
+   File 2 only. */
 void reset_variant_f_base_motion_with_action4_special_case_candidate(Thing *t) {
     if (t->act[0] == 4) {
         func_0057CC60(t, 0xB, 50.0f, 0.0f);
@@ -782,7 +833,8 @@ void reset_variant_f_base_motion_with_action4_special_case_candidate(Thing *t) {
     }
 }
 
-/* Picks the actor's target and checks its contact; returns 1 when either finds something. */
+/* Picks the tentacle tip's target within 250 units and checks its contact; returns 1 when either finds something.
+   File 2 only. */
 u8 refresh_variant_f_contact_and_priority_target_returning_boolean_candidate(Thing *t) {
     u8 a = Thing_PickTarget(t, 0xFA);
     u8 b = func_005BCD40(t);
@@ -790,165 +842,186 @@ u8 refresh_variant_f_contact_and_priority_target_returning_boolean_candidate(Thi
     return a || b;
 }
 
-/* Puts the actor in action 1, step 7. */
-void func_005BD6A0(ActorF2 *a) {
+/* Puts the tentacle tip in step 7 of action 1.
+   File 2 only. */
+void TentacleTip_EnterStep7(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 7;
     a->act[2] = 0;
     a->act[3] = 0;
 }
 
-/* Puts the actor in action 1, step 0x12. */
-void func_005DAA80(ActorF2 *a) {
+/* Puts enemy type 32 in step 0x12 of action 1.
+   File 2 only. */
+void Enemy32_EnterStep12(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 0x12;
     a->act[2] = 0;
     a->act[3] = 0;
 }
 
-/* Puts the actor in action 1, step 8. */
-void func_005DFD30(ActorF2 *a) {
+/* Puts the dog (and type 65, which shares the slot) in step 8 of action 1.
+   File 2 only. */
+void Dog_EnterStep8(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 8;
     a->act[2] = 0;
     a->act[3] = 0;
 }
 
-/* Puts the actor in action 1, step 8. */
-void func_005E4B40(ActorF2 *a) {
+/* Puts enemy type 30 in step 8 of action 1.
+   File 2 only. */
+void Enemy30_EnterStep8(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 8;
     a->act[2] = 0;
     a->act[3] = 0;
 }
 
-/* Runs func_005B0640 with 5 and the constant at gp-0x7E94 once the actor's animation event crosses `frame`. */
-void func_005F6260(s32 frame, ActorD *a, f32 speed) {
+/* Starts the effect at bone 5 when the actor's animation passes the given frame.
+   File 2 only. */
+void Actor_StartBoneEffectOnFrame(s32 frame, ActorD *a, f32 speed) {
     if (animation_event_crosses_frame_candidate_00543460(a, 0, (f32)frame, speed)) {
         func_005B0640(a, 5, D_24925C);
     }
 }
 
-/* Puts the actor in action 1, step 0xF. */
-void func_005FFBC0(ActorF2 *a) {
+/* Puts the licker in step 0xF of action 1.
+   File 2 only. */
+void Licker_EnterStepF(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 0xF;
     a->act[2] = 0;
     a->act[3] = 0;
 }
 
-/* Sets flag 0x1000 of the actor. */
-void func_00601A00(ActorF2 *a) {
+/* Reaction 0x24: sets a command flag of the actor.
+   File 2 only. */
+void Reaction24_SetCommandFlag(ActorF2 *a) {
     a->unkBB8 |= 0x1000;
 }
 
-/* Sets flag 0x1000 of the actor and its byte at 0xBE8. */
-void func_00601B90(ActorF2 *a) {
+/* Reaction 0x28: sets the command flag of the actor and a second mark byte.
+   File 2 only. */
+void Reaction28_SetCommandFlagAndMark(ActorF2 *a) {
     a->unkBB8 |= 0x1000;
     ((ActorAltF2 *)a)->unkBE8 = 1;
 }
 
-/* Runs the handler for the actor's current phase. */
-void func_006783D0(Thing *t) {
+/* Action 1, step 0x1C (lying after a grab): runs the function of its current sub-step.
+   File 2 only. */
+void Zombie_LieAfterGrab(Thing *t) {
     jtbl_249DA8[t->act[2]](t);
 }
 
-/* Runs the handler for the actor's current phase. */
-void func_00679160(Thing *t) {
+/* Action 1, step 0x24 (lying for a while): runs the function of its current sub-step.
+   File 2 only. */
+void Zombie_LieForAWhile(Thing *t) {
     jtbl_249DC0[t->act[2]](t);
 }
 
-/* Moves the actor to its next sub-step and sets its timer at 0x10 to a second. */
-void func_006794E0(ActorF2 *a) {
+/* Starts the zombie's grab: goes to the next sub-step and sets a one-second timer.
+   File 2 only. */
+void Zombie_StartGrabPull(ActorF2 *a) {
     a->act[2]++;
-    a->unk10 = 60 / D_0024B1D0;
+    a->timer2 = 60 / gFrameStep;
     a->unkC9E = 1;
 }
 
-/* Puts the actor in action 1, step 8. */
-void func_006B18B0(ActorF2 *a) {
+/* Puts the giant spider in step 8 of action 1.
+   File 2 only. */
+void GiantSpider_EnterStep8(ActorF2 *a) {
     a->act[0] = 1;
     a->act[1] = 8;
     a->act[2] = 0;
     a->act[3] = 0;
 }
 
-/* Sets the actor's flags, runs the handler of its current action and sends the action it chose (0xC54). */
-void func_006B2E80(ActorF2 *a) {
-    a->unk546 = 0x17;
+/* Runs one frame of this enemy: sets its flags, runs the handler for its action and sends the action it chose to
+   the other players.
+   File 2 only. */
+void Enemy_RunFrameByActionWithMessage(ActorF2 *a) {
+    a->moveFlags = 0x17;
     a->unkC54 = 0;
-    a->unkCB0 |= 0x201;
-    a->unk32 = 0xFF;
-    a->unkCB0 |= 2;
-    a->unkBBD = 1;
+    a->enemyFlags |= 0x201;
+    a->noHitTimer = 0xFF;
+    a->enemyFlags |= 2;
+    a->noFloor = 1;
     D_0073E780[a->act[0]](a);
     conditionally_encode_actor_action_and_flush_changed_record_candidate(a, (s8)a->unkC54);
 }
 
-/* Puts the actor, hidden and with a health of 1, in action 1; its timer runs out after one update. */
-void func_006B2F00(ActorF2 *a) {
+/* The enemy's first action: it starts hidden with one health, and its timer runs out after one update.
+   File 2 only. */
+void Enemy_StartHiddenWithOneHealth(ActorF2 *a) {
     a->act[0] = 1;
     a->visible = 0;
-    a->unk540 = 1;
-    a->unkC = 1;
-    a->unk1D8 = D_0023A7F4[0];
+    a->hp = 1;
+    a->timer0 = 1;
+    a->hitShape = D_0023A7F4[0];
 }
 
-/* Runs the handler for the actor's current substate. */
-void func_006B2F30(Thing *t) {
+/* Runs the handler for the enemy's current step.
+   File 2 only. */
+void Enemy_RunStepA(Thing *t) {
     (&jtbl_24A19C)[t->act[1]](t);
 }
 
-/* While the room check passes and the action step is 0, counts down the wait; when it ends, picks a target slot: with
-   one found it starts action 2, otherwise it waits again for 180 frames scaled by the frame rate. */
-void func_006B2F50(ActorF2 *a) {
-    if (func_006B37F0() & 0xFF) {
+/* While this machine owns the room and the step is 0, counts down a wait. When it ends, it picks a target: with one
+   found it starts action 2, otherwise it waits another 180 frames (scaled by the frame rate).
+   File 2 only. */
+void Enemy_WaitForTarget(ActorF2 *a) {
+    if (Enemy_IsRoomOwnedHere() & 0xFF) {
         switch (a->act[2]) {
         case 0:
-            if (--a->unkC <= 0) {
-                a->unkC43 = func_006B3580(a);
-                if (a->unkC43 != 0xFF) {
+            if (--a->timer0 <= 0) {
+                a->targetIndex = func_006B3580(a);
+                if (a->targetIndex != 0xFF) {
                     a->act[0] = 2;
                     a->act[1] = 0;
                     a->act[2] = 0;
                     a->act[3] = 0;
-                    a->unk12 = 1;
+                    a->timer3 = 1;
                     a->unkC54 = 0x37;
                     return;
                 }
-                a->unkC = 0xB4 / D_0023BF7C;
+                a->timer0 = 0xB4 / gFrameStep;
             }
             break;
         }
     }
 }
 
-/* Runs the handler for the actor's current substate. */
-void func_006B3010(Thing *t) {
+/* Runs the handler for the enemy's current step in its second table.
+   File 2 only. */
+void Enemy_RunStepB(Thing *t) {
     (&jtbl_24A1A0)[t->act[1]](t);
 }
 
-/* Flags the actor's slot and runs the handler for its current substate. */
-void func_006F18C0(Thing *t) {
-    D_0071A075[t->set * 0x60] |= 0x10;
+/* Marks the enemy's set as having been hurt and runs the handler for its current step.
+   File 2 only. */
+void Enemy_RunStepFlagged(Thing *t) {
+    gEnemySetsDead[t->set * 0x60] |= 0x10;
     jtbl_24A3E4[t->act[1]](t);
 }
 
-/* Sets flags 0x209 on the actor and its byte 0x32 to 0xFF, then runs the handler for its current substate. */
-void func_006F1A10(Thing *t) {
-    t->unkC94 |= 0x209;
-    t->unk32 = 0xFF;
+/* Makes the enemy unhittable and runs the handler for its current step.
+   File 2 only. */
+void Enemy_RunStepUnhittable(Thing *t) {
+    t->enemyFlags |= 0x209;
+    t->noHitTimer = 0xFF;
     jtbl_24A3E8[t->act[1]](t);
 }
 
-/* Remembers the actor's action and step, then picks its new step: 2 once event flag 0x55 is up, 0 within 70 units of a
-   fixed point, else 1, and starts action 1. */
+/* Remembers the enemy's action and step, then picks a new step of action 1: 2 once the event flag is up, 0 within
+   70 units of a fixed point and 1 otherwise.
+   File 2 only. */
 void func_006F1C10(ActorF2 *a) {
     a->unkBFC = a->act[0];
     a->unkBFD = a->act[1];
-    if (D_0048AD90[2] & 0x200000) {
+    if (gEventFlags[2] & 0x200000) {
         a->act[1] = 2;
-    } else if (func_00615C30(D_0074E948, a->pos, 70.0f) != 0) {
+    } else if (Enemy_IsPointWithinRange(D_0074E948, a->pos, 70.0f) != 0) {
         a->act[1] = 0;
     } else {
         a->act[1] = 1;
@@ -960,8 +1033,8 @@ void func_006F1C10(ActorF2 *a) {
     a->unkC54 = 1;
 }
 
-/* Saves the actor's action and step, starts the given ones with their timers (func_006F1D20) and sets its message
-   number (0xC54) to 1. */
+/* Saves the enemy's action and step, starts the given ones with their timers and tells the other players.
+   File 2 only. */
 void func_006F1CB0(ActorF2 *a, u8 act, u8 step) {
     a->unkBFC = a->act[0];
     a->unkBFD = a->act[1];
@@ -973,27 +1046,29 @@ void func_006F1CB0(ActorF2 *a, u8 act, u8 step) {
     a->unkC54 = 1;
 }
 
-/* Does nothing for this kind except read the target and action bytes. */
-static void func_006F1D00(ActorF2 *a) {
+/* Reads the enemy's target and a byte and does nothing else. The read stays only so that the compiler keeps the
+   original's registers.
+   File 2 only. */
+static void Enemy_ReadTargetForMatch(ActorF2 *a) {
     if (a->target != NULL) {
         /* match: the unused read of the action byte is what the original leaf compiles to; volatile keeps it */
         (void)*(volatile u8 *)&a->act[2];
     }
 }
 
-/* Clears the actor's two counters at 0xC and 0xE, then in action 1 sets 0xE from func_00603480 (step 0) or to 90 (step
-   1) and runs func_006F1D00. */
+/* Clears the enemy's two timers and, in action 1, sets a random wait at step 0 or 90 frames at step 1.
+   File 2 only. */
 void func_006F1D20(ActorF2 *a) {
-    a->unkE = 0;
-    a->unkC = 0;
+    a->timer1 = 0;
+    a->timer0 = 0;
     switch (a->act[0]) {
     case 1:
         switch (a->act[1]) {
         case 0:
-            a->unkE = func_00603480(1, a->act[0]);
+            a->timer1 = Enemy_RandomWaitFrames(1, a->act[0]);
             break;
         case 1:
-            a->unkE = 0x5A;
+            a->timer1 = 0x5A;
             break;
         }
         break;
@@ -1003,26 +1078,28 @@ void func_006F1D20(ActorF2 *a) {
     case 5:
         break;
     }
-    func_006F1D00(a);
+    Enemy_ReadTargetForMatch(a);
 }
 
-/* Sets the actor's flags unk54A to 1 and unkC94 to 0x209, then runs the handler for its current action. */
-void func_006F1FE0(Thing *t) {
-    t->unk54A = 1;
-    t->unkC94 = 0x209;
+/* Runs one frame of this enemy: sets its movement and enemy flags and runs the handler for its action.
+   File 2 only. */
+void Enemy_RunFrameFlagged(Thing *t) {
+    t->moveFlags = 1;
+    t->enemyFlags = 0x209;
     jtbl_0074E9E0[t->act[0]](t);
 }
 
-/* Calls func_005B1210 with the 0x10-byte entry of D_0074FEE0 that byte 4 of its task picks, then ends with
-   func_005436F0. */
-void func_006FDD90(ActorF2 *a) {
+/* A task that starts the effect listed in a table, picked by the task's own byte, and then ends.
+   File 2 only. */
+void Task_StartTableEffect(ActorF2 *a) {
     s32 off = a->unk4 * 0x10;
 
     func_005B1210(D_0074FEE0 + off, *(s16 *)(D_0074FEEC + off), 0x27, 2.0f);
-    func_005436F0(a);
+    Task_Free(a);
 }
 
-/* Hides the actor. */
-void func_0070AB70(ActorF2 *a) {
+/* Hides the enemy.
+   File 2 only. */
+void Enemy_Hide(ActorF2 *a) {
     a->visible = 0;
 }

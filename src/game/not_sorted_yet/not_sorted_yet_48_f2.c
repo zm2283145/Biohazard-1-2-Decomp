@@ -1,6 +1,6 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 /* FILE 2 ONLY | game > not sorted yet > not_sorted_yet_48_f2.c */
-/* File 2 version of the work area reset (pools.c has File 1's): File 2's area is 0x810 bytes bigger from 0x4730 on. */
+/* File 2 version of the work area reset (online/lobby/menus/obj_pools.c has File 1's): File 2's area is 0x810 bytes bigger from 0x4730 on. */
 
 #include "common.h"
 #include "options.h"
@@ -46,7 +46,9 @@ extern s16 D_0048AEAA[];
 void *memset(void *p, s32 c, u32 n);
 void reset_camera_notification_duration(void);
 
-/* Clears the room work area: model slot bindings, style overrides, the model records and the 16 interaction records. */
+/* Clears the room work area: the model slot bindings, the style overrides, the model records and the 16 interaction
+   records.
+   File 2 only. */
 void reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate(void) {
     RoomWork *work;
     s32 i;
@@ -79,6 +81,6 @@ void reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate(
     D_0048BE14[2] = 0;
     D_0048BE14[3] = 0;
     D_0048AEAA[0] = 0;
-    D_0048BF60.unk3A = 0;
+    gGame.unk3A = 0;
     reset_camera_notification_duration();
 }

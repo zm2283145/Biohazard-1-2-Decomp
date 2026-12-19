@@ -6,8 +6,8 @@
 
 #include "object.h"
 
-extern DrawObjFull D_00476DD0[];
-extern u16 D_003065AC[];
+extern DrawObjFull gPlayers[];
+extern u16 gOptionsRoom[];
 
 f32 Char_GetDistance(Npc *n, f32 *pos);
 void func_00347240(f32 a, f32 *pos, u16 b);
@@ -19,19 +19,20 @@ void Npc_SetState(Npc *n, s8 s);
 
 /* Sets the way an NPC moves (unless a status bit forbids it) and shows it. */
 #define SET_WAY(n, w)                                                                                                  \
-    if (!((n)->unkBA0 & 0x80000)) {                                                                                    \
-        if ((n)->unkFB7 != (w)) {                                                                                      \
+    if (!((n)->status & 0x80000)) {                                                                                    \
+        if ((n)->way != (w)) {                                                                                      \
             (n)->act[0] = 0;                                                                                           \
             (n)->act[1] = 0;                                                                                           \
             (n)->act[2] = 0;                                                                                           \
             (n)->act[3] = 0;                                                                                           \
-            (n)->unkFB8[0] = 0;                                                                                        \
+            (n)->wayStep[0] = 0; \
         }                                                                                                              \
-        (n)->unkFB7 = (w);                                                                                             \
+        (n)->way = (w);                                                                                             \
         (n)->visible = 1;                                                                                              \
     }
 
-/* Walks an NPC to the endpoint of its route and on through the room transfer. */
+/* Walks an NPC to the endpoint of its route and on through the room transfer.
+   File 1 only. */
 void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n);
 #ifdef NON_MATCHING   /* 8 extra words: instructions copied into branch delay slots are also left on the fall-through */
 void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n) {
@@ -42,46 +43,46 @@ void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n) {
     DrawObjFull *p;
     f32 d;
 
-    n->unkBA0 |= 0x1000000;
-    n->unk54A |= 5;
+    n->status |= 0x1000000;
+    n->moveFlags |= 5;
     n->unk31[1] = 0xFF;
-    switch (n->unkFD0[0]) {
+    switch (n->scriptStep[0]) {
     case 0:
-        *(Vec3 *)n->unkFDC = *(Vec3 *)n->unk38;
-        resolve_interaction_pose_through_two_id_banks_candidate(n->unk1154, n, n->unkFDC, &sp38, 0);
-        n->unkFF4 = sp38;
-        n->unkFD0[0]++;
+        *(Vec3 *)n->walkGoal = *(Vec3 *)n->pos;
+        resolve_interaction_pose_through_two_id_banks_candidate(n->unk1154, n, n->walkGoal, &sp38, 0);
+        n->walkHeading = sp38;
+        n->scriptStep[0]++;
         if (n->unk1154 >= 0x10) {
-            p = &D_00476DD0[n->unk1020 - 1];
-            *(Vec3 *)n->unkFDC = *(Vec3 *)p->unk38;
+            p = &gPlayers[n->unk1020 - 1];
+            *(Vec3 *)n->walkGoal = *(Vec3 *)p->pos;
         }
     case 1:
-        if (n->unkBA0 & 0x80000) {
+        if (n->status & 0x80000) {
             n->unk1020 = 0;
             queue_actor_control_publication_mode_candidate(n, 1);
             Npc_SetState(n, 2);
             return;
         }
-        n->unkBA0 &= ~0x80000;
+        n->status &= ~0x80000;
         if (n->unk1154 < 0x10) {
-            d = Char_GetDistance(n, n->unkFDC);
-            p = &D_00476DD0[n->unk1020 - 1];
-            if (!(20.0f <= d && n->unk1E2 == p->unk1E2)) {
-                if (n->unkFB7 != 1) {
+            d = Char_GetDistance(n, n->walkGoal);
+            p = &gPlayers[n->unk1020 - 1];
+            if (!(20.0f <= d && n->room == p->room)) {
+                if (n->way != 1) {
                     SET_WAY(n, 1)
                     queue_actor_control_publication_mode_candidate(n, 1);
                 }
-                func_00347240(160.0f, n->unkFDC, n->unkFF4);
-                n->unkFD0[0]++;
+                func_00347240(160.0f, n->walkGoal, n->walkHeading);
+                n->scriptStep[0]++;
                 return;
             }
             SET_WAY(n, 1)
         } else {
-            p = &D_00476DD0[n->unk1020 - 1];
-            d = Char_GetDistance(n, n->unkFDC);
-            if (!(20.0f <= d && n->unk1E2 == p->unk1E2)) {
-                n->unkFD0[0]++;
-                if (n->unkFB7 != 0) {
+            p = &gPlayers[n->unk1020 - 1];
+            d = Char_GetDistance(n, n->walkGoal);
+            if (!(20.0f <= d && n->room == p->room)) {
+                n->scriptStep[0]++;
+                if (n->way != 0) {
                     SET_WAY(n, 0)
                     queue_actor_control_publication_mode_candidate(n, 1);
                 }
@@ -91,28 +92,28 @@ void tick_actor_route_endpoint_and_room_transfer_sequence_candidate(Npc *n) {
         }
         break;
     case 2:
-        d = Char_GetDistance(n, n->unkFDC);
-        p = &D_00476DD0[n->unk1020 - 1];
-        if (!(30.0f <= d && n->unk1E2 == p->unk1E2)) {
+        d = Char_GetDistance(n, n->walkGoal);
+        p = &gPlayers[n->unk1020 - 1];
+        if (!(30.0f <= d && n->room == p->room)) {
             sp3F = 0;
             if (unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(n->unk1154, &sp3F, &sp3E, &sp3D) == 1) {
                 if (sp3F != 0) {
-                    n->unkFD0[0] = 2;
+                    n->scriptStep[0] = 2;
                     n->unk1154 = sp3D;
-                    n->unk1E2 = sp3E;
+                    n->room = sp3E;
                     publish_actor_transition_pair_payload_candidate(n->slot, sp3E, 4);
                     queue_actor_control_publication_mode_candidate(n, 2);
                 } else {
                     queue_actor_control_publication_mode_candidate(n, 1);
                     Npc_SetState(n, 2);
                 }
-                n->unkBA0 &= ~0x1000000;
-                n->unkBA0 &= ~0x80000;
+                n->status &= ~0x1000000;
+                n->status &= ~0x80000;
             }
         }
         break;
     case 3:
-        if (!(n->unk1E2 == D_003065AC[0])) {
+        if (!(n->room == gOptionsRoom[0])) {
             n->visible = 0;
         } else {
             n->visible = 1;

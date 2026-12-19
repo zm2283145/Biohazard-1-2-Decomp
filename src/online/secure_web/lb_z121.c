@@ -6,6 +6,7 @@
 
 void *memset();
 
+/* Both games. */
 // src: MH1 0x005D9710
 int HttpTaskPush(CpHttp *http) {
     if (http->used != 0) {

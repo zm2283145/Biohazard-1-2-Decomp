@@ -136,8 +136,9 @@ enum ItemId {
     /* The characters' own things. Checked in code: only the medical set turns herbs into medicine
        (replace_target_content); David's recipes (Item_FindCombine) spend the tape's charges, and repairs spend junk
        parts (consume_type19a_quantity); the partner code arms David (CHARACTER_DAVID) with 0x197; with the
-       tourniquet a hit does not start bleeding, and the lucky coin adds to a chance (File 2); game_flow.c takes the
-       four lockpicks as one group. The others rest on the label and the item tables. */
+       tourniquet a hit does not start bleeding, and the lucky coin adds to a chance (File 2);
+       Lockpick_RollProgress (door_flags.c) takes the four lockpicks as one group. The others rest on the label and the
+       item tables. */
     ITEM_KEVIN_45 = 0x190,
     ITEM_MARK_HANDGUN = 0x191,
     ITEM_WALLET = 0x192,                        /* File 1 label only */
@@ -171,7 +172,7 @@ enum ItemId {
     ITEM_BROKEN_HANDGUN_SG = 0x1C8              /* File 1 label only */
 };
 
-/* Which weapon: ItemInfo.unkF, what Char_GetHeldWeaponKind returns for the item in hand and the row of D_006E5940.
+/* Which weapon: ItemInfo.unkF, what Char_GetHeldWeaponKind returns for the item in hand and the row of gWeapons.
    This is not the item id.
 
    What proves a number: the scenarios' item tables of both games give an item the same kind wherever they give it

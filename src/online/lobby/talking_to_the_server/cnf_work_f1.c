@@ -1,6 +1,6 @@
 // cc: mwcps2-3.0b38-030307 -O3
 /* FILE 1 ONLY | online > lobby > talking to the server > cnf_work_f1.c */
-/* NETWK.BIN, File 1: small functions of the work at D_0068C5F0 (File 2 keeps the same work behind a pointer, in its
+/* NETWK.BIN, File 1: small functions of the work at net_common_w (File 2 keeps the same work behind a pointer, in its
  * cnf_work_f1.c).
  * Each function stands alone; read them in any order. */
 #include "capcom/types_4.h"
@@ -17,41 +17,42 @@ typedef struct {
     s16 unk6;                       /* 0x6 */
 } F1CnfWork;
 
-extern F1CnfWork D_0068C5F0[];
+extern F1CnfWork net_common_w[];
 extern s8 D_0031F86F[];
-void func_001BA7A0(s32);
+void AreaFade_Start(s32);
 void Ncm_spr_BG_set(void);
 void Ncm_spr_TITLE_set(void);
 void Ncm_spr_set_diarog_m(void);
 void Net_McWorkInit(void);
 void Ncm_spr_SVAE_GAME_set(void);
 void Ncm_mssage_disp_req(u8);
-void Ncm_menu_disp_req(s32);
+void Ncm_menu_disp_req(u8 id);
 s32 is_confirm_pressed(void);
 s32 is_cancel_pressed(void);
-void Ncm_spr_kill(s32);
+void Ncm_spr_kill(u32 flag);
 void Ncm_spr_kill_all_ex_BG(void);
 void Ncm_spr_set_diarog_b(void);
 void Ncm_err_mssage_disp_req(u8);
 /* One frame of a notice dialogue over the title picture: after 10 frames it waits for the player to accept it
-   (is_confirm_pressed) or to cancel it. Returns 0 while it runs, 1 once accepted and -1 once cancelled. */
+   (is_confirm_pressed) or to cancel it. Returns 0 while it runs, 1 once accepted and -1 once cancelled.
+   File 1 only. */
 s32 func_00597570(void) {
     s32 r = 0;
 
-    switch (D_0068C5F0[0].unk1) {
+    switch (net_common_w[0].unk1) {
     case 0:
-        func_001BA7A0(0xA);
-        D_0068C5F0[0].unk1++;
+        AreaFade_Start(0xA);
+        net_common_w[0].unk1++;
         Ncm_spr_BG_set();
         Ncm_spr_TITLE_set();
         Ncm_spr_set_diarog_m();
-        D_0068C5F0[0].unk6 = 0xA;
+        net_common_w[0].unk6 = 0xA;
         Net_McWorkInit();
         break;
     case 1:
-        if (D_0068C5F0[0].unk6 > 0) {
-            D_0068C5F0[0].unk6--;
-            if (D_0068C5F0[0].unk6 == 0) {
+        if (net_common_w[0].unk6 > 0) {
+            net_common_w[0].unk6--;
+            if (net_common_w[0].unk6 == 0) {
                 Ncm_spr_SVAE_GAME_set();
             }
         } else {
@@ -59,28 +60,28 @@ s32 func_00597570(void) {
             Ncm_mssage_disp_req(1);
             Ncm_menu_disp_req(3);
             if (is_confirm_pressed() != 0) {
-                D_0068C5F0[0].unk1 = 3;
+                net_common_w[0].unk1 = 3;
                 Ncm_spr_kill(0x10000);
                 Net_McWorkInit();
-                D_0068C5F0[0].unk4 = 0xF;
+                net_common_w[0].unk4 = 0xF;
             } else if (is_cancel_pressed() != 0) {
                 Ncm_spr_kill(0x10000);
-                D_0068C5F0[0].unk4 = 1;
-                D_0068C5F0[0].unk1 = 0xA;
+                net_common_w[0].unk4 = 1;
+                net_common_w[0].unk1 = 0xA;
             }
         }
         break;
     case 3:
         Ncm_mssage_disp_req(0x35);
-        if (D_0068C5F0[0].unk4 > 0) {
-            D_0068C5F0[0].unk4--;
+        if (net_common_w[0].unk4 > 0) {
+            net_common_w[0].unk4--;
         }
-        D_0068C5F0[0].unk1++;
+        net_common_w[0].unk1++;
     case 4:
         r = 1;
         break;
     case 10:
-        D_0068C5F0[0].unk1++;
+        net_common_w[0].unk1++;
     case 11:
         r = -1;
         break;
@@ -89,20 +90,21 @@ s32 func_00597570(void) {
 }
 /* One frame of the connection error message: after 20 frames it puts up the dialogue box and shows the message for the
    error code in D_0031F86F (-2, -3, -5 and -81 to -86 each have their own). It closes after 600 frames, or when the
-   player accepts it once 120 frames have passed; returns 1 when it has closed. */
+   player accepts it once 120 frames have passed; returns 1 when it has closed.
+   File 1 only. */
 s32 func_00598B80(void) {
     s32 r = 0;
 
-    switch (D_0068C5F0[0].unk2) {
+    switch (net_common_w[0].unk2) {
     case 0:
-        (D_0068C5F0[0].unk2)++;
-        D_0068C5F0[0].unk4 = 0x14;
+        (net_common_w[0].unk2)++;
+        net_common_w[0].unk4 = 0x14;
         Ncm_spr_kill_all_ex_BG();
         break;
     case 1:
-        if (--D_0068C5F0[0].unk4 <= 0) {
-            D_0068C5F0[0].unk2++;
-            D_0068C5F0[0].unk4 = 0x258;
+        if (--net_common_w[0].unk4 <= 0) {
+            net_common_w[0].unk2++;
+            net_common_w[0].unk4 = 0x258;
             Ncm_spr_set_diarog_b();
         }
         break;
@@ -136,14 +138,14 @@ s32 func_00598B80(void) {
             Ncm_err_mssage_disp_req(0xC);
             break;
         }
-        if (--D_0068C5F0[0].unk4 <= 0) {
-            D_0068C5F0[0].unk2++;
-        } else if (D_0068C5F0[0].unk4 <= 0x1E0 && is_confirm_pressed() != 0) {
-            D_0068C5F0[0].unk2++;
+        if (--net_common_w[0].unk4 <= 0) {
+            net_common_w[0].unk2++;
+        } else if (net_common_w[0].unk4 <= 0x1E0 && is_confirm_pressed() != 0) {
+            net_common_w[0].unk2++;
         }
         break;
     case 3:
-        (D_0068C5F0[0].unk2)++;
+        (net_common_w[0].unk2)++;
     case 4:
         r = 1;
         break;
@@ -164,13 +166,15 @@ typedef struct {
     s16 u0, v0, u1, v1;
 } F1SprDesc;
 
-s32 emit_textured_sprite_from_desc(F1SprDesc *);
+s32 Sprite2D_DrawTexRectScreen();
 
+/* File 1 only. */
 static inline s32 Value(s32 v) {
     return v;
 }
 
-/* Draws count sprite definitions, shifting each down by dy and trimming one pixel off the right texture edge. */
+/* Draws count sprite definitions, shifting each down by dy and trimming one pixel off the right texture edge.
+   File 1 only. */
 void func_00591AE0(F1SprDef *def, s32 count, long dy);
 void func_00591AE0(F1SprDef *def, s32 count, long dy) {
     F1SprDesc d;
@@ -189,6 +193,6 @@ void func_00591AE0(F1SprDef *def, s32 count, long dy) {
         d.v1 = def->v1;
         d.color = (def->colHi << 16) | Value(def->colLo); /* match: the helper keeps the two halves in the original's registers */
         def++;
-        emit_textured_sprite_from_desc(&d);
+        Sprite2D_DrawTexRectScreen(&d);
     }
 }

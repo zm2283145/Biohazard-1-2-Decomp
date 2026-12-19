@@ -31,7 +31,8 @@ void set_font_glyph_sizes();
 extern NcmPage D_005E69E0[];        /* the same for the short pages */
 extern u8 **D_005E69A0[];
 
-/* The bytes of the first character of s: 2 for a double-byte one, 1 for others, 0 at the end. */
+/* The bytes of the first character of s: 2 for a double-byte one, 1 for others, 0 at the end.
+   Both games. */
 // src: MH1 0x002702D0
 u8 ncm_char_length(u8 *s) {
     u8 c = *s;
@@ -47,7 +48,8 @@ u8 ncm_char_length(u8 *s) {
     return r;
 }
 
-/* Counts the two-byte and the one-byte characters of s, looking at no more than 128 characters. */
+/* Counts the two-byte and the one-byte characters of s, looking at no more than 128 characters.
+   Both games. */
 void ncm_get_char_size_num(u8 *s, s32 *wide, s32 *single) {
     s32 i;
 
@@ -68,7 +70,8 @@ void ncm_get_char_size_num(u8 *s, s32 *wide, s32 *single) {
 }
 
 /* The x that centres s on the 640-dot screen, where a two-byte character is `width` dots wide and a one-byte one
-   half of that. The two-thirds branch never runs: the font test it asks always answers 1. */
+   half of that. The two-thirds branch never runs: the font test it asks always answers 1.
+   Both games. */
 s32 ncm_center_x(u8 *s, s32 width) {
     s32 wide = 0;
     s32 single = 0;
@@ -84,7 +87,8 @@ s32 ncm_center_x(u8 *s, s32 width) {
 }
 
 #ifdef VERSION_F1   /* File 2's is in network_screens.c */
-/* Clears the network screens' work and loads their pictures. */
+/* Clears the network screens' work and loads their pictures.
+   File 1 only. */
 void start_net_screens(void) {
     memset(net_common_w, 0, 0x15C);
     load_net_pictures((s32 *)D_0068C704, (s32 *)D_0068C740);
@@ -94,7 +98,8 @@ void start_net_screens(void);
 #endif
 
 /* One frame of the network screens: the first call sets them up for task a, the next ones wait until func_00596D90
-   lets them start (it always does), and after that each frame loads the text font's page. */
+   lets them start (it always does), and after that each frame loads the text font's page.
+   File 1 only. */
 void run_net_screens(void *a) {
     switch (D_0068C6F8[0]) {
     case 0:
@@ -114,7 +119,8 @@ void run_net_screens(void *a) {
     }
 }
 
-/* Draws help page n's lines. */
+/* Draws help page n's lines.
+   Both games. */
 void draw_help_page(s32 n) {
     s16 at;
     s16 y;
@@ -146,7 +152,8 @@ void draw_help_page(s32 n) {
     }
 }
 
-/* Draws the lines of short help page n (1 to 13), each at the page's x, or centred when the page gives no x. */
+/* Draws the lines of short help page n (1 to 13), each at the page's x, or centred when the page gives no x.
+   Both games. */
 void draw_short_help_page(s32 n) {
     s16 at;
     s16 y;

@@ -55,7 +55,7 @@ typedef struct {
     u32 unk4;
 } PadMap;
 
-/* The game's view of a controller (D_002922C0; flpad_adr, D_0023BAB8 and D_0023BABC, point at it). */
+/* The game's view of a controller (flpad_root; flpad_adr, gPadInputPorts and D_0023BABC, point at it). */
 typedef struct {
     u8 status;
     u8 flags;
@@ -78,15 +78,15 @@ typedef struct {
     s16 x, y, z, w;
 } PadVec;
 
-extern Input *D_0023BAB8;
+extern Input *gPadInputPorts;
 extern Input *D_0023BABC;
-extern PadVec D_0023BAE8[1];        /* dead zones */
+extern PadVec gPadDeadZones[1];        /* dead zones */
 
-extern PadData D_00292D00;          /* "nothing pressed" */
-extern PadData D_00292D20[1];       /* last frame */
-extern PadData D_00292D40[1];       /* this frame */
+extern PadData ps2pad_clear;          /* "nothing pressed" */
+extern PadData ps2pad_backup[1];       /* last frame */
+extern PadData gPadRawData[1];       /* this frame */
 extern PadPort ps2slot[2];
-extern PadInfo D_00292D80[1];
-extern PadMap D_00292C80[1][16];    /* button map in use */
+extern PadInfo gPadStates[1];
+extern PadMap gPadButtonMaps[1][16];    /* button map in use */
 
 #endif

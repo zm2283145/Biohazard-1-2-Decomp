@@ -28,14 +28,15 @@ void follow_linked_sequence_actor(DrawObjFull *o);
 void advance_fallback_sequence_and_enable_selected_parts_after_signed_timer(DrawObjFull *o);
 
 extern s16 D_0023A7E8;
-extern u32 D_0048AD90[];
-extern EnemySet D_0071A030[];
+extern u32 gEventFlags[];
+extern EnemySet gEnemySets[];
 void tick_fade_linked_sequence(DrawObjFull *o);
 void set_seven_sequence_part_visibility_bytes_from_mask_38(DrawObjFull *o);
 extern s16 D_0023A7EC;
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
-/* Runs the actor's action from a table of five. */
+/* Runs the actor's action from a table of five.
+   File 1 only. */
 void dispatch_five_linked_actor_visibility_sequence_states(DrawObjFull *o) {
     StateTable states = D_006D57B0;
 
@@ -43,27 +44,29 @@ void dispatch_five_linked_actor_visibility_sequence_states(DrawObjFull *o) {
 }
 
 /* Sets up an enemy that waits for a sequence, hidden and in action 4 when its enemy set says the sequence has
-   already run. */
+   already run.
+   File 1 only. */
 void initialize_linked_sequence_actor_flags_timers_and_saved_completion_state(Thing *t) {
     t->act[0] = 1;
     t->visible = 1;
-    t->unk54A = 0x13;
-    t->unkBA5 = 1;
-    t->unkC94 |= 0x1301;
-    t->unk1D8 = NULL;
+    t->moveFlags = 0x13;
+    t->noFloor = 1;
+    t->enemyFlags |= 0x1301;
+    t->hitShape = NULL;
     *(s16 *)t->unkC = 0x1E;
-    t->unkE = D_0023A7E8;
-    t->unk12 = 0x2328;
-    if (D_0048AD90[0] & 0x10000000) {
-        D_0071A030[t->set].unk20 = 1;
+    t->timer1 = D_0023A7E8;
+    t->timer3 = 0x2328;
+    if (gEventFlags[0] & 0x10000000) {
+        gEnemySets[t->set].posture = 1;
     }
-    if (D_0071A030[t->set].unk20 == 1) {
+    if (gEnemySets[t->set].posture == 1) {
         t->visible = 0;
         t->act[0] = 4;
     }
 }
 
-/* A linked sequence actor: follows its actor in step 0, else fades out by itself. */
+/* A linked sequence actor: follows its actor in step 0, else fades out by itself.
+   File 1 only. */
 void dispatch_linked_sequence_or_timed_fallback_by_secondary_byte(DrawObjFull *o) {
     if (o->act[1] == 0) {
         follow_linked_sequence_actor(o);
@@ -72,11 +75,12 @@ void dispatch_linked_sequence_or_timed_fallback_by_secondary_byte(DrawObjFull *o
     }
 }
 
-/* Fades a linked sequence and, when its timer runs out, shows the parts a mask chooses. */
+/* Fades a linked sequence and, when its timer runs out, shows the parts a mask chooses.
+   File 1 only. */
 void advance_fallback_sequence_and_enable_selected_parts_after_signed_timer(DrawObjFull *o) {
     tick_fade_linked_sequence(o);
     if (o->act[2] == 0) {
-        if (--FIELD(o, s16, 0x10) < 0) {
+        if (--o->timer2 < 0) {
             set_seven_sequence_part_visibility_bytes_from_mask_38(o);
             o->act[2] = 1;
         }
@@ -84,7 +88,8 @@ void advance_fallback_sequence_and_enable_selected_parts_after_signed_timer(Draw
 }
 
 /* Advances a linked sequence's animation and ends the actor's action when it finishes; after the frame threshold the
-   colour fades out evenly and the actor hides once its alpha runs out. */
+   colour fades out evenly and the actor hides once its alpha runs out.
+   File 1 only. */
 void tick_fade_linked_sequence(DrawObjFull *o) {
     s32 step;
     u8 alpha;
@@ -92,7 +97,7 @@ void tick_fade_linked_sequence(DrawObjFull *o) {
     if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
         o->act[0] = 3;
     }
-    if (o->unk1E4 > (f32)o->unkE) {
+    if (o->unk1E4 > (f32)o->timer1) {
         step = 0xFF / ((D_0023A7EC - D_0023A7E8) / 2);
         if (o->color[3] < step) {
             o->visible = 0;
@@ -106,7 +111,8 @@ void tick_fade_linked_sequence(DrawObjFull *o) {
     }
 }
 
-/* Lowers the object's colour by a fixed step each call and, once it is dark, hides the object and moves it on. */
+/* Lowers the object's colour by a fixed step each call and, once it is dark, hides the object and moves it on.
+   File 1 only. */
 void fade_linked_sequence_rgba(DrawObjFull *o) {
     s32 step = (D_0023A7EC - D_0023A7E8) / 2;
     s32 v = 0xFF / step;
@@ -120,17 +126,20 @@ void fade_linked_sequence_rgba(DrawObjFull *o) {
     }
 }
 
-/* Hides the actor. */
-void func_00557380(DrawObjFull *o) {
+/* Hides the actor.
+   File 1 only. */
+void Cocoon_Hide(DrawObjFull *o) {
     o->visible = 0;
 }
 
-/* Starts a motion on all layers without a blend. */
+/* Starts a motion on all layers without a blend.
+   File 1 only. */
 void select_linked_sequence_motion_with_signed_selector_and_zero_blend_arguments(void *t, s32 motion) {
     configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, motion, 0.0f, 0.0f);
 }
 
-/* Shows parts 3 to 5 of the model and hides 0, 1, 2 and 6. */
+/* Shows parts 3 to 5 of the model and hides 0, 1, 2 and 6.
+   File 1 only. */
 void set_seven_sequence_part_visibility_bytes_from_mask_38(DrawObjFull *o) {
     s32 i;
 

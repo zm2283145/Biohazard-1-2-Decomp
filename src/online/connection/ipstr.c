@@ -6,7 +6,8 @@ s32 atoi();
 u32 strlen();
 
 /* "a.b.c.d" with one to three digits in each part: a | b << 8 | c << 16 | d << 24, or 0 for anything else.
-   match: the first octet is a u16 local (a u32 puts two of the octets in the other pair of temporaries). */
+   match: the first octet is a u16 local (a u32 puts two of the octets in the other pair of temporaries).
+   Both games. */
 u32 parse_ipv4_string(char *s) {
     s32 dots = 0;
     s32 digits = 0;

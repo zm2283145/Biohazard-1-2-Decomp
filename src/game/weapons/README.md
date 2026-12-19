@@ -29,7 +29,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepAimMotion` | Plays the motion for the aim's height (weapons flagged 2 play their pair of motions) and returns to aiming |
 | `Char_StepAimBlend` | As Char_StepAimMotion with its own motions, ending as soon as bit 3 of the motion's event byte drops |
 | `Char_StepShotFollowUp` | A shot with a follow-up: fires at the aim's height, puts the hand item away if it was our own, then plays the recovery (the first weapon adds one more motion ... |
-| `Char_StepBurstFire` | Fires a weapon that keeps going while loaded: up to three volleys, then back to aiming |
 | `Char_StepMultiShot` | Up to three shots in a row, each counted; the motion's event byte (0x116) cuts it over to the last part |
 
 ### [aiming_curve_tables_f1.c](aiming_curve_tables_f1.c)
@@ -39,6 +38,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [aiming_curve_tables_f2.c](aiming_curve_tables_f2.c)
 
 **File 2 only.**
+
+### [char_step_burst_fire.c](char_step_burst_fire.c)
+
+| Function | What it does |
+|---|---|
+| `lower_weapon` | Lowers the weapon: back to the free upper body and its idle motion, blended over `blend` frames |
+| `Char_StepBurstFire` | Fires a weapon that keeps going while loaded: up to three volleys, then back to aiming |
 
 ### [damage_tables_f1.c](damage_tables_f1.c)
 

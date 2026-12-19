@@ -6,6 +6,10 @@
 #include "thing.h"
 #include "object.h"
 #include "script.h"
+#include "actord.h"
+#include "gamedecl.h"
+#include "knockback.h"
+#include "enemy_ai.h"
 
 /* File 2 has this function at 0x6CBA10 under its address name. */
 #ifdef VERSION_F2
@@ -18,46 +22,79 @@ typedef struct {
     u8 startStep; /* 0xC2B */
 } StartView;
 
-extern u16 D_003065AC[];
-extern EnemySet D_0071A030[];
 
 extern void *D_0023B268;
 extern u8 D_0023BFD8[8];
 extern u8 D_0023BFDC[8];
 void func_006BBBD0(Thing *t);
-void func_006BBF30(Thing *t, s32 motion);
-void func_00340310(s32 x, s32 y, s32 z, f32 *m);
+void SeveredArms_SetMotion(Thing *t, s32 motion);
 void *memset(void *p, s32 c, u32 n);
 
+/* Runs the severed arms for one frame: they answer a hit, run their action, move by their motion and tell the other
+   players when their action changed.
+   Both games. */
+void SeveredArms_Update(Thing *t) {
+    *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
+    *(Rot4 *)t->prevRot = *(Rot4 *)t->rot;
+    t->moveFlags = 0x10;
+    t->noFloor = 0;
+    t->unkC82 = 0;
+    t->noHitTimer = 0;
+    t->tellOthers = 0;
+    Thing_UpdateTargetRelation(t, t->target);
+    Enemy_DecayKnockDown(t);
+    if (t->hitPending && SeveredArms_TakeHit(t, 0)) {
+        func_006BBBD0(t);
+        conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
+    }
+    t->unkC29 = t->posture;
+    if (t->hp <= 0) {
+        t->enemyFlags |= 0x201;
+    } else {
+        t->enemyFlags &= ~0x201;
+    }
+    t->enemyFlags &= ~8;
+    D_006FFED0[t->act[0]](t);
+    t->moveFlags |= 0x25;
+    t->noFloor = 1;
+    if (!t->unkC82) {
+        build_rotated_actor_displacement_candidate_0062CA30((DrawObjFull *)t);
+    }
+    enqueue_work_pointer_with_tags2_7(t);
+    Enemy_RunKnockbacks(t, (KnockDef *)D_006FFEE8, (Knock *)t->unkD1C);
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
+}
+
 /* Sets up an enemy when its room is entered: rebuilds its matrix, clears its fields and enters the
-   state its record and the room's scenario select. */
-void func_006BAF40(Thing *t) {
+   state its record and the room's scenario select.
+   Both games. */
+void SeveredArms_Init(Thing *t) {
     StartView *sv = (StartView *)t;
     u8 set;
     s32 start;
 
-    func_00340310(t->rot[0], t->rot[1], t->rot[2], t->mtx);
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
     t->visible = 1;
-    t->unkF0 = 1.0f;
+    t->moveScale = 1.0f;
     t->unkC80 = 0;
-    t->unk520 = -1;
-    t->unkC2E = 0;
-    t->unkBA5 = 1;
-    t->unkC94 |= 0x201;
-    t->unkC9A = 0xFF;
-    t->unkC9B = 0xFF;
-    t->unk190 = 0x20FFFF;
-    t->unk194 = 0;
-    t->unk1A8 = 0;
-    t->unk1D8 = D_0023B268;
+    t->motion = -1;
+    t->knockDown = 0;
+    t->noFloor = 1;
+    t->enemyFlags |= 0x201;
+    t->node = 0xFF;
+    t->nextNode = 0xFF;
+    t->collMask = 0x20FFFF;
+    t->collMask2 = 0;
+    t->shadowDef = 0;
+    t->hitShape = D_0023B268;
     t->unk551 = 0;
-    t->unk552 = 0;
+    t->lookBone = 0;
     t->unkD2C = 0;
     t->unkD40 = 0;
-    memset(t->unkBE8, 0, 4);
+    memset(t->prevAct, 0, 4);
     memset(t->unkC, 0, 8);
     set = t->set;
-    if (D_003065AC[0] != D_0071A030[set].room) {
+    if (gOptionsRoom[0] != gEnemySets[set].room) {
         t->act[0] = 5;
         t->act[1] = 0;
         t->act[2] = 0;
@@ -65,8 +102,8 @@ void func_006BAF40(Thing *t) {
         t->visible = 0;
         return;
     }
-    if (D_0071A030[set].unk45 & 3) {
-        func_006BBF30(t, D_0023BFD8[t->unkB9E]);
+    if (gEnemySets[set].dead & 3) {
+        SeveredArms_SetMotion(t, D_0023BFD8[t->unkB9E]);
         t->act[0] = 4;
         t->act[1] = t->unkB9E;
         t->act[2] = 0;
@@ -76,7 +113,7 @@ void func_006BAF40(Thing *t) {
     } else {
         start = sv->startStep;
         if (start != 0) {
-            func_006BBF30(t, D_0023BFDC[start & 0xFF]);
+            SeveredArms_SetMotion(t, D_0023BFDC[start & 0xFF]);
             t->act[0] = 5;
             t->act[1] = sv->startStep;
             t->act[2] = 0;
@@ -84,13 +121,13 @@ void func_006BAF40(Thing *t) {
             t->visible = 0;
             return;
         }
-        func_006BBF30(t, 0);
-        t->unkBA3 = 0;
+        SeveredArms_SetMotion(t, 0);
+        t->posture = 0;
         t->act[0] = 1;
         t->act[1] = 0;
         t->act[2] = 0;
         t->act[3] = 0;
         func_006BBBD0(t);
     }
-    t->unkC36 = 1;
+    t->tellOthers = 1;
 }

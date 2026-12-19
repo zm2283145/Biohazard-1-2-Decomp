@@ -17,11 +17,12 @@
 #define BROWSER_H
 
 #include "capcom/common_9.h"
+#include "browser_calls.h"
 #include "capcom/prim.h"              /* PrimTri, PrimLine (Prim_Tri, Prim_Rect) */
 #include "capcom/sprite.h"            /* Sprite (Prim_Sprite: x, y, w, h) */
 #include "capcom/arena.h"             /* Arena (BrowserWork.heap) */
 
-/* URL schemes: Url_GetScheme's table (gUrlSchemes, UrlScheme entries). */
+/* URL schemes: BsUrlSchemeGet's table (gUrlSchemes, UrlScheme entries). */
 #define URL_OTHER 0
 #define URL_FILE 1   /* "file://": a file on the disc (file://src/browser/DATA/...) */
 #define URL_HTTP 2   /* "http://" */
@@ -424,7 +425,7 @@ enum PageWidget {
 #define BDLG_MODE_MENU 2            /* the menu of three (Dialog_MenuStep) */
 #define BDLG_MODE_CHOICE 3          /* a message box asks (Dialog_ChoiceStep; Browser_OpenDialog) */
 #define BDLG_MODE_SAVE_LOGIN 4      /* the login's save and its result (Dialog_SaveLogin) */
-#define BDLG_MODE_REGISTER 5        /* Dialog_Register */
+#define BDLG_MODE_REGISTER 5        /* BsCsMove05_CapRegist */
 #define BDLG_MODE_OK 6              /* Dialog_Ok */
 #define BDLG_MODE_EXIT 7            /* Dialog_Exit */
 
@@ -664,6 +665,7 @@ typedef struct BrowserReqNode {
 typedef struct BrowserResult {
     void *data; /* 0x0 */
     s8 result;  /* 0x4: enum BrowserResultCode */
+    s8 errStep; /* 0x5: the request node's errStep (BrowserReqNode.errStep follows its result the same way); Outbreak's post steps test it for 9 */
     u16 w;      /* 0x6 */
     u16 h;      /* 0x8 */
     s32 size;   /* 0xC */
@@ -804,37 +806,37 @@ extern u8 gBrowserTopMode;
 enum BrowserMode {
     BMODE_START = 0,    /* the portal: its start steps (Browser_RunStart); the lobby's pages: Browser_LobbyInit */
     BMODE_RUN = 1,      /* the portal: the page steps (Browser_RunPage, enum PageStep); the lobby's pages: their steps (enum LobbyPageStep) */
-    BMODE_END = 2,      /* the portal: the end steps (Browser_RunEnd); the lobby's pages: Browser_LobbyExit */
+    BMODE_END = 2,      /* the portal: the end steps (BsQuitMain); the lobby's pages: Browser_LobbyExit */
     BMODE_DONE = 3      /* nothing more (Browser_ModeDone) */
 };
 
 /* The portal's page steps (BrowserState.step in BMODE_RUN; the portal's step table,
  * Browser_SetStep). */
 enum PageStep {
-    PAGE_STEP_START = 0,      /* Portal_PageStart */
-    PAGE_STEP_LOAD = 1,       /* Portal_LoadPage */
-    PAGE_STEP_PARSE = 2,      /* Portal_ParsePage */
-    PAGE_STEP_PARSING = 3,    /* Portal_ParseStep */
-    PAGE_STEP_READY = 4,      /* Portal_PageReady */
-    PAGE_STEP_DIALOG = 5,     /* Portal_DialogStep */
-    PAGE_STEP_RESHOW = 6,     /* Portal_ReshowStep */
-    PAGE_STEP_HISTORY = 7,    /* Portal_HistoryStep */
-    PAGE_STEP_RELOAD = 8,     /* Portal_ReloadStep */
-    PAGE_STEP_OPEN = 9,       /* Portal_OpenStep */
-    PAGE_STEP_BACK = 10,      /* Portal_BackStep */
-    PAGE_STEP_GAME_MENU = 11, /* Portal_GameMenuStep */
-    PAGE_STEP_CANCEL = 12,    /* Portal_CancelStep */
-    PAGE_STEP_WAIT_REQ = 13,  /* Portal_WaitReqStep: the request still out */
-    PAGE_STEP_IMAGES = 14,    /* Portal_ImagesStep: the page's images still loading */
-    PAGE_STEP_FAIL = 15       /* Portal_FailStep */
+    PAGE_STEP_START = 0,      /* Page_RequestStep (MH2: Portal_PageStart) */
+    PAGE_STEP_LOAD = 1,       /* Browser_WaitForPage (MH2: Portal_LoadPage) */
+    PAGE_STEP_PARSE = 2,      /* Page_ParseStep (MH2: Portal_ParsePage) */
+    PAGE_STEP_PARSING = 3,    /* BsBody03_PrsSrc (MH2: Portal_ParseStep) */
+    PAGE_STEP_READY = 4,      /* lay_out_arrived_page (MH2: Portal_PageReady) */
+    PAGE_STEP_DIALOG = 5,     /* run_shown_page (MH2: Portal_DialogStep) */
+    PAGE_STEP_RESHOW = 6,     /* wait_for_cancel_then_show_page (MH2: Portal_ReshowStep) */
+    PAGE_STEP_HISTORY = 7,    /* wait_for_cancel_then_go_in_history (MH2: Portal_HistoryStep) */
+    PAGE_STEP_RELOAD = 8,     /* end_wait_and_reset_browser (MH2: Portal_ReloadStep) */
+    PAGE_STEP_OPEN = 9,       /* end_wait_and_request_url (MH2: Portal_OpenStep) */
+    PAGE_STEP_BACK = 10,      /* end_wait_and_reload_page (MH2: Portal_BackStep) */
+    PAGE_STEP_GAME_MENU = 11, /* wait_for_cancel_then_quit_one (MH2: Portal_GameMenuStep) */
+    PAGE_STEP_CANCEL = 12,    /* wait_for_cancel_then_quit_two (MH2: Portal_CancelStep) */
+    PAGE_STEP_WAIT_REQ = 13,  /* wait_for_answer_then_show_error (MH2: Portal_WaitReqStep): the request still out */
+    PAGE_STEP_IMAGES = 14,    /* wait_for_cancel_then_show_error (MH2: Portal_ImagesStep): the page's images still loading */
+    PAGE_STEP_FAIL = 15       /* Page_WaitPostThenLeave (MH2: Portal_FailStep) */
 };
 
 /* The portal's end steps (BrowserState.step in BMODE_END; gPortalEndSteps). */
 enum PortalEndStep {
-    PORTAL_END_START = 0,       /* PortalEnd_Start: posts the ids to the next URL, or closes the frame */
-    PORTAL_END_DRAW_LAST = 1,   /* PortalEnd_DrawLast: the frame's objects a last time */
-    PORTAL_END_FREE = 2,        /* PortalEnd_FreeObjs: the page's objects freed */
-    PORTAL_END_FINISH = 3,      /* PortalEnd_Finish: the browser's result */
+    PORTAL_END_START = 0,       /* reset_page_object_states (MH2: PortalEnd_Start): sets the dialog objects' states, then step 1 */
+    PORTAL_END_DRAW_LAST = 1,   /* move_layers_before_quit (MH2: PortalEnd_DrawLast): the frame's objects a last time */
+    PORTAL_END_FREE = 2,        /* free_page_objects_on_quit (MH2: PortalEnd_FreeObjs): the page's objects freed */
+    PORTAL_END_FINISH = 3,      /* release_page_for_quit (MH2: PortalEnd_Finish): the browser's result */
     PORTAL_END_WAIT_POST = 4    /* PortalEnd_WaitPost: the post's answer, then the frame closes */
 };
 
@@ -1042,13 +1044,13 @@ void Page_RequestImages(void);
 s8 Page_CheckImages(void);
 s32 Browser_Timers(void);
 void Page_CreateFrame(void);
-void Browser_RunEnd(void);
+void BsQuitMain(void);
 void PortalEnd_Start(void);
 void PortalEnd_DrawLast(void);
 void PortalEnd_FreeObjs(void);
 void PortalEnd_Finish(void);
 void PortalEnd_WaitPost(void);
-void BsCsMain(void);
+void run_dialog_step(void);
 void Dialog_Reset(void);
 void Dialog_RunStep(void);
 void Dialog_PageStep(void);
@@ -1058,7 +1060,7 @@ void Dialog_MenuStep(void);
 void Dialog_ResetBoxState(void);
 void Dialog_ChoiceStep(void);
 void Dialog_SaveLogin(void);
-void Dialog_Register(void);
+void BsCsMove05_CapRegist(void);
 void Dialog_Ok(void);
 void Dialog_Exit(void);
 void Dialog_NoStep(void);
@@ -1097,6 +1099,12 @@ s8 Browser_GameStartError(void);
 s32 Browser_GoStart(void);
 s32 Browser_Retry(void);
 void BsMakeErrorHtml(char *buf, char *msg, char *code, s32 back);
+char *BsRouteCurrent(void);     /* the address of the page shown */
+char *BsStrtblGet(s32 kind, s32 idx);
+s32 CheckHTMLSource(void);      /* seen: -2 gives the network error dialog, 0 waits, 1 moves on to parsing */
+void To_NetErrorDialog();       /* callers pass a kind; the definition (dialog_steps.c) takes none */
+void To_ReqCancelWait();        /* callers pass the step to go on to; the definition takes three arguments */
+void BsParseCancel(void);       /* stops the reading of the page */
 
 void Page_New(void);
 void Browser_RunStart(void);

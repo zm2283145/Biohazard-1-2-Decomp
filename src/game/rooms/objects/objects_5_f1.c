@@ -8,11 +8,12 @@
 #include "thing.h"
 
 typedef struct { s8 unk0; u8 unk1[0x1D]; u8 unk1E; u8 unk1F[0x3C - 0x1F]; } RoomExtraSlot;
-extern RoomExtraSlot D_00395720[32];
+extern RoomExtraSlot gRoomObjects[32];
 
-/* Clears an active room grid slot's secondary direction claim. */
+/* Clears an active room grid slot's secondary direction claim.
+   File 1 only. */
 void clear_room_grid_object_secondary(u8 slot) {
-    RoomExtraSlot *s = &D_00395720[slot & 0x1F];
+    RoomExtraSlot *s = &gRoomObjects[slot & 0x1F];
 
     if (s->unk0 != 0) {
         s->unk1E = 0;

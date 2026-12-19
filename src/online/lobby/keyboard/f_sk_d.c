@@ -4,7 +4,6 @@
    The keyboard's drawing itself, func_00554E60, is not yet in C (docs/unfinished).
    Name: Capcom's, from Monster Hunter's symbol list. */
 #define lpSKey D_0023C050
-#define key_size_tbl D_005DF490
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
@@ -12,7 +11,9 @@
 extern u8 palette_set_tbl[];           /* each palette's key: its column, then its row */
 
 
-/* Draws a box round the key that stands for the palette shown, unless the key cursor is on that key already. */
+/* disp_keybase2: draw key base 2.
+   Draws a box round the key that stands for the palette shown, unless the key cursor is on that key already.
+   Both games. */
 void disp_keybase2(s16 y, s32 color, f32 x) {
     SkQuad q;
     SoftKeyboard *kbd;

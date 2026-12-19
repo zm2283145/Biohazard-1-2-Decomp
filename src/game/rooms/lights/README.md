@@ -18,7 +18,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `publish_scene_secondary_color_adjusted` | Mode 2: ambient and the second set of lights, the first moved by unk304 |
 | `select_cached_render_pipeline_mode` | Sets the lighting mode (0-2) unless it is already set |
 | `queue_ground_projected_effect` | A blob shadow under o, on the floor below its shadow point when that is close under it |
-| `choose_actor_auxiliary_geometry` | Draws o's shadow as the scene says for its kind: the model's own (func_00347830, needing its character data) or a blob (queue_ground_projected_effect) |
+| `choose_actor_auxiliary_geometry` | Draws o's shadow as the scene says for its kind: the model's own (queue_drop_shadow, needing its character data) or a blob (queue_ground_projected_effect) |
 | `publish_selected_auxiliary_light_payload` | Makes room light i (out of range or off: none) the characters' light |
 | `scan_sixty_four_auxiliary_lights` | The brightest room light at p (of the group, or of any with 0) becomes the characters' |
 | `func_00680C30` | A free light of the second set (marked on), or NULL |
@@ -31,7 +31,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `publish_base_lighting_block` | Restores the renderer's first light (mode 2's, moved by unk304) |
 | `route_global_light_publication` | Publishes the global light settings, or picks the best of sixty-four auxiliary lights when the caller does not own the lights |
 | `allocate_lighting_auxiliary_record` | A new entry from func_00680880 with src's 0x34 bytes (when given) copied in at 4 and b at 1 |
-| `Weapon_SelectMotionSet` | Selects the held weapon's motion channel table from the player's bank and resets its frame and flags |
 
 Drafts that do not match the game yet: `func_0067ED70`, `select_top_two_eligible_lights`.
 
@@ -55,7 +54,7 @@ Drafts that do not match the game yet: `func_0067ED70`, `select_top_two_eligible
 | Function | What it does |
 |---|---|
 | `func_0068D570` | Resets the queued slot tables and counters: zeroes the work tables, sets the four slot bytes at 0x3134E4 to -1 and their four flag bytes to 0 |
-| `func_0068D6B0` | Loads a block of item lists into D_003AD380: clears the table, copies each list's id, count and 0x34 byte entries when the block's type is 4, then resets the ... |
+| `func_0068D6B0` | Loads a block of item lists into gRoomLightSets: clears the table, copies each list's id, count and 0x34 byte entries when the block's type is 4, then resets ... |
 | `func_0068DCC0` | Starts a light task at the given position: unless feature 0xAE is off, with the preset D_0072D980 and a primary and an auxiliary light for the actor's group |
 | `func_0068DF60` | Starts a light task at the given position: unless feature 0xAE is off, with the preset D_0072DA40 and a primary light for the actor's group, and links it to ... |
 | `func_0068E020` | Starts a light at a position, unless feature 0xAE is switched off: a callback task with a primary and an auxiliary light record for the floor group there |
@@ -114,5 +113,11 @@ Drafts that do not match the game yet: `interpolate_cutscene_light_position_colo
 | Function | What it does |
 |---|---|
 | `construct_dual_pool_white_transient_light_from_point_surface_query_candidate` | Creates the white transient light at pos from the preset at D_0072D9C0, unless feature 0xAE is switched off |
+
+### [weapon_select_motion_set.c](weapon_select_motion_set.c)
+
+| Function | What it does |
+|---|---|
+| `Weapon_SelectMotionSet` | Selects the held weapon's motion channel table from the player's bank and resets its frame and flags |
 
 Made by `tools/signs.py`.

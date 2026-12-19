@@ -4,7 +4,9 @@
    contributors; LICENSES/borrowed-mh1.txt): src/main/net/aqcmd03.c. */
 #include "capcom/aqcmd.h"
 
-/* Swaps two node pointers. */
+/* AQSwap: online packet queue, swap.
+   Swaps two node pointers.
+   Both games. */
 // src: MH1 0x0022F790
 void AQSwap(AQNODE **a, AQNODE **b) {
     AQNODE *t = *a;

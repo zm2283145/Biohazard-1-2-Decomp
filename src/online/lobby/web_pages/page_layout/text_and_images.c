@@ -7,27 +7,26 @@
 #define gHtml D_0023C0A8
 #define Layout_Anchor Set_AnchorName
 #define Layout_CellAlign set_align_data
-#define Layout_CenterOffset get_center_data
+#define Layout_CenterOffset get_centre_offset
 #define Layout_PlaceRun Disp_Text
-#define Html_NoteBottom set_MAX_Y_SIZE
-#define Layout_NextLine ck_line_no_add
+#define Html_NoteBottom lower_page_bottom
+#define Layout_NextLine next_line
 #define Layout_Rule DISP_HR_LINE
-#define Layout_Wrap tagprintf_cr2
-#define Layout_AddChar set_1byte_lineBuf
-#define Layout_AddNbsp set_1byte_lineBuf_nbsp
-#define Layout_AddWideChar set_2byte_lineBuf
-#define Layout_BreakLine tagprintf_cr
+#define Layout_Wrap wrap_to_next_line
+#define Layout_AddChar add_one_byte_char
+#define Layout_AddNbsp add_nbsp_char
+#define Layout_AddWideChar add_two_byte_char
+#define Layout_BreakLine break_text_line
 #define Layout_Text tagprintf
 #define gCharClass gAttrCharClass
 #define Layout_EndLine tagoutprintf_cr
-#define Layout_NextLineEntry ck_line_no_add2
+#define Layout_NextLineEntry next_line_at
 #define Layout_PenNewLine pos_cr
-#define Layout_TextFull tagoutprintf2
-#define Layout_Flush tagoutprintf3
+#define Layout_Flush lay_out_text
 #define Html_ClearFontAttrs font_data_clear
 #define Html_ParseColor get_numeric_parameter5
 #define Html_PushFont font_data_set
-#define Html_SetCharWidths DispFontSize
+#define Html_SetCharWidths set_font_widths
 
 #include "capcom/common_9.h"
 #include "capcom/html.h"
@@ -48,16 +47,18 @@ void Layout_AddNbsp(u8 **src, HtmlPen *pen);
 void Layout_AddChar(u8 **src, HtmlPen *pen);
 void Layout_NextLineEntry(HtmlLine **linePtr);
 void Layout_PenNewLine(HtmlPen *pen, HtmlLine **linePtr);
-void Layout_TextFull(u8 *text);
 void Layout_Flush(u8 *text);
 void *memset(void *dst, s32 c, u32 n);
 s32 Html_ParseColor(char *s);
 
+/* match: the game's code for these functions comes out at optimisation level 4 only (tried: without it Layout_DrawRun
+   and Layout_MapArea differ). */
 #pragma push
 #pragma optimization_level 4
 /* Draws the pending run of text (gHtml->line) at (x, y) on its line, by
  * what it is (HtmlState.link): plain, struck or underlined text, or a
- * link with its target. */
+ * link with its target.
+ * Both games. */
 // src: MH2 0x00749AA0
 void Layout_DrawRun(u16 x, u16 y, HtmlLine *line) {
     u8 bold;
@@ -117,7 +118,8 @@ void Layout_DrawRun(u16 x, u16 y, HtmlLine *line) {
     }
 }
 
-/* <A NAME=...>: an anchor at the pen's position. */
+/* <A NAME=...>: an anchor at the pen's position.
+   Both games. */
 // src: MH2 0x00749FE0
 void Layout_Anchor(char *name) {
     HtmlCell *cell;
@@ -145,7 +147,8 @@ void Layout_Anchor(char *name) {
     }
 }
 
-/* Lays out the current run of text (line[]) at the pen. */
+/* Lays out the current run of text (line[]) at the pen.
+   Both games. */
 // src: MH2 0x0074A180
 void Layout_PlaceRun(HtmlLine *line) {
     u16 x;
@@ -158,7 +161,8 @@ void Layout_PlaceRun(HtmlLine *line) {
 }
 
 /* <HR>: a rule of hrSize x hrWidth (the page's width when not given),
- * centred when asked, on a line of its own. */
+ * centred when asked, on a line of its own.
+ * Both games. */
 // src: MH2 0x0074A2C0
 void Layout_Rule(s32 center) {
     HtmlLine *line;
@@ -208,7 +212,8 @@ void Layout_Rule(s32 center) {
 }
 
 /* Draws an <IMG> at x, y on a line (in a link: an image map area); an
- * image with USEMAP places its map. */
+ * image with USEMAP places its map.
+ * Both games. */
 // src: MH2 0x0074B220
 void Layout_DrawImage(u16 x, u16 y, HtmlLine *line) {
     s32 key;
@@ -245,7 +250,8 @@ void Layout_DrawImage(u16 x, u16 y, HtmlLine *line) {
 
 /* On the drawing pass, draws an <AREA> of the image map named by <MAP>
  * (HtmlState.mapName) as a link over the image that uses it, with its
- * access key. */
+ * access key.
+ * Both games. */
 // src: MH2 0x0074B470
 void Layout_MapArea(void) {
     s32 key;
@@ -267,7 +273,8 @@ void Layout_MapArea(void) {
 }
 
 /* <IMG>'s ">": the image is laid out (a new line when it doesn't fit)
- * and drawn. */
+ * and drawn.
+ * Both games. */
 // src: MH2 0x0074B610
 void Layout_Image(void) {
     HtmlLine *line;
@@ -305,7 +312,8 @@ void Layout_Image(void) {
 }
 
 /* Lays out text (spaces collapsed unless in <PRE>) into runs, breaking
- * lines at the page's width; -1 when there is nothing to lay out. */
+ * lines at the page's width; -1 when there is nothing to lay out.
+ * Both games. */
 // src: MH2 0x0074BA80
 s32 Layout_Text(u8 *text, HtmlLine **linePtr) {
     u8 *src;
@@ -355,7 +363,8 @@ s32 Layout_Text(u8 *text, HtmlLine **linePtr) {
     return 0;
 }
 
-/* Ends a line: its width (measuring), the pen to the next line. */
+/* Ends a line: its width (measuring), the pen to the next line.
+   Both games. */
 // src: MH2 0x0074BD90
 void Layout_EndLine(HtmlLine **linePtr) {
     s8 pass = gHtml->measure;
@@ -374,55 +383,16 @@ void Layout_EndLine(HtmlLine **linePtr) {
 
 #pragma pop
 
-#pragma push
-#pragma optimization_level 3
-#ifdef NON_MATCHING   /* 6 instructions: the length, the last index and the loop's copy of i take three other registers */
-/* Lays out the pending text when text[] is full, keeping a Shift-JIS lead byte left at its end for the next text. */
-void Layout_TextFull(u8 *text) {
-    u8 i = 0;
-    u8 ch = 0;
-    s32 n;
-    s32 last;
-    u8 next;
-    u8 *src;
-
-    n = gHtml->textLen;
-    last = n - 1;
-    for (i = 0; i < last; i++) {
-        if (gCharClass[text[i]] & HTML_CHAR_SJIS_LEAD) {
-            i++;
-        }
-    }
-    if (i == last) {
-        src = (u8 *)(n + (s32)text);
-        next = src[-1];
-        if (gCharClass[next] & HTML_CHAR_SJIS_LEAD) {
-            src[-1] = 0;
-            ch = next;
-        }
-    }
-    Layout_Flush(text);
-    if (ch == 0) {
-        gHtml->textLen = 0;
-        text[0] = 0;
-    } else {
-        gHtml->textLen = 1;
-        text[0] = ch;
-        text[1] = 0;
-    }
-}
-#endif
-
-#pragma pop
-
-/* Clears <FONT>'s attributes. */
+/* Clears <FONT>'s attributes.
+   Both games. */
 // src: MH2 0x0074C210
 void Html_ClearFontAttrs(void) {
     memset(&gHtml->fontAttr, 0, sizeof(HtmlFontAttr));
 }
 
 /* Pushes a font (<FONT>, <Hn>, <SMALL>, <BIG>): the colour and size read,
- * or the current ones. */
+ * or the current ones.
+ * Both games. */
 // src: MH2 0x0074C230
 void Html_PushFont(void) {
     u8 bold;
@@ -461,7 +431,8 @@ void Html_PushFont(void) {
     Html_SetCharWidths(bold);
 }
 
-/* Pops a font (</FONT>, </Hn>, </SMALL>, </BIG>). */
+/* Pops a font (</FONT>, </Hn>, </SMALL>, </BIG>).
+   Both games. */
 // src: MH2 0x0074C3B0
 void Html_PopFont(void) {
     u8 bold;

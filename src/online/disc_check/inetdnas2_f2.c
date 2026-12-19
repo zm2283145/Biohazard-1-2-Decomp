@@ -16,14 +16,14 @@ typedef struct NetInfo {
     s32 unk8;
 } NetInfo;
 
-extern s32 *D_24AE90;
-extern NetInfo *D_24ACC0;
+extern s32 *CurDevice;
+extern NetInfo *gPadInputPorts;
 extern u8 D_24AB20[8];
 extern s8 D_24B388;
 extern u16 D_24B4E8;     /* calls spent in the current step */
 extern s32 D_24B4EC;     /* the DNS client was set up here */
 extern s32 D_24B4F0;     /* last error */
-extern char D_0031FA70[];
+extern char MyDomain[];
 extern u8 D_0071FF00[];
 extern char D_0074FF80[]; /* proxy "host:port" */
 extern u8 D_00750080[];   /* the last status seen */
@@ -33,7 +33,7 @@ extern char D_672687[];
 void *memset(void *dst, int c, u32 n);
 void *memcpy(void *dst, const void *src, u32 n);
 int memcmp(const void *a, const void *b, u32 n);
-char *strncpy(char *dst, const char *src, u32 n);
+void *strncpy(void *dst, const void *src, u32 n);
 u32 strlen(const char *s);
 int atoi(const char *s);
 s32 sceCdDiskReady(s32 mode);
@@ -55,22 +55,26 @@ s32 sceDNAS2SetProxy(s32 mode, const char *host, u16 port);
 
 s32 func_006AF0B0(s8 *step, s16 *time, s16 *progress, s32 install);
 
-/* The last error code of the authentication, 0 when there was none. */
+/* The last error code of the authentication, 0 when there was none.
+   File 2 only. */
 s32 InetDNAS2ConnectGetError(void) {
     return D_24B4F0;
 }
 
-/* Steps the authentication for going online. */
+/* Steps the authentication for going online.
+   File 2 only. */
 s32 InetDNAS2ConnectNetStart(s8 *step, s16 *time, s16 *progress) {
     return func_006AF0B0(step, time, progress, 0);
 }
 
-/* Steps the authentication for an installation. */
+/* Steps the authentication for an installation.
+   File 2 only. */
 s32 InetDNAS2ConnectInstall(s8 *step, s16 *time, s16 *progress) {
     return func_006AF0B0(step, time, progress, 1);
 }
 
-/* One step of the connection: 1 when done, -1 once it has failed and cleaned up, 0 otherwise. */
+/* One step of the connection: 1 when done, -1 once it has failed and cleaned up, 0 otherwise.
+   File 2 only. */
 s32 func_006AF0B0(s8 *step, s16 *time, s16 *progress, s32 install) {
     DnasInitArg arg;
     DnasStatus status;
@@ -80,7 +84,7 @@ s32 func_006AF0B0(s8 *step, s16 *time, s16 *progress, s32 install) {
     case 0:
         D_24B4F0 = 0;
         D_24B4EC = 0;
-        if (*D_24AE90 == 2 && D_24ACC0->unk8 == 0x4300) {
+        if (*CurDevice == 2 && gPadInputPorts->unk8 == 0x4300) {
             D_24B4EC = 1;
         }
         if (D_24B4EC != 0) {
@@ -141,7 +145,7 @@ s32 func_006AF0B0(s8 *step, s16 *time, s16 *progress, s32 install) {
         break;
     case 1:
         if (D_24B4EC != 0) {
-            CpInetDnsInitialize(D_0031FA70, 0x79F3D5CA, 0x59F3D5CA);
+            CpInetDnsInitialize(MyDomain, 0x79F3D5CA, 0x59F3D5CA);
         }
         if (install == 0) {
             CpInetHttpResolvCacheInitialize();

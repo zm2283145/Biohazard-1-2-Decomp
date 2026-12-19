@@ -14,7 +14,8 @@
 
 
 /* Sets up dst for the tests from capsule src: its ends and radius, the direction, the middle,
- * and len = half the length plus the radius (the radius of a sphere holding it all). */
+ * and len = half the length plus the radius (the radius of a sphere holding it all).
+ * File 1 only. */
 // src: MH2 0x003BE140
 // src: MH1-SYM 0x0028CD20
 void hit_cap_pk(HitCapsule *src, Capsule *dst) {
@@ -32,7 +33,8 @@ void hit_cap_pk(HitCapsule *src, Capsule *dst) {
 }
 
 
-/* 1 if spheres (a, ra) and (b, rb) touch. */
+/* 1 if spheres (a, ra) and (b, rb) touch.
+   File 1 only. */
 // src: MH2 0x003BE270
 // src: MH1-SYM 0x0028CE50
 static u8 hit_sphr_sphr(f32 *centerA, f32 *centerB, f32 radiusA, f32 radiusB) {
@@ -45,7 +47,8 @@ static u8 hit_sphr_sphr(f32 *centerA, f32 *centerB, f32 radiusA, f32 radiusB) {
 
 extern f32 D_00239EB8; /* 0.001f, in the game's small data */
 
-/* Sphere (p, r) against capsule cap: 1 and the nearest point of the capsule's surface in out if they touch. */
+/* Sphere (p, r) against capsule cap: 1 and the nearest point of the capsule's surface in out if they touch.
+   File 1 only. */
 // src: MH2 0x003C0230
 s32 Capsule_TouchSphere(f32 *center, Capsule *cap, f32 *out, f32 sphereRadius) {
     f32 dir[3];

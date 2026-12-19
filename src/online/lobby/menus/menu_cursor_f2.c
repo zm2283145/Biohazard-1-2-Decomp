@@ -32,58 +32,61 @@ void *memset(void *, int, unsigned int);
 void widget_alpha_fade_out(F2FadeWidget *w);
 void widget_alpha_fade_in(F2FadeWidget *w);
 
-/* Widget task: the cursor beside the chosen row; widget 0 scrolls it. */
+/* Widget task: the cursor beside the chosen row; widget 0 scrolls it.
+   File 2 only. */
 void func_00546CA0(NetWidget *w) {
     F2RowPos at = D_005D4100;
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
         if (w->unk3 == 0) {
-            w->unk24 |= 0x400;
-            w->unk3A = 2;
-            w->unk2C = 0x1EC86400;
-            w->unk22 = 0x137;
+            w->flags |= 0x400;
+            w->fadeSpeed = 2;
+            w->colour = 0x1EC86400;
+            w->pic = 0x137;
         }
-        w->unk4++;
+        w->step++;
     case 1:
         if (w->unk3 == 0) {
             w->unk42 = 0;
             w->unk44 = 0x40;
             w->unk46 = 0x40;
-            w->unk40 = w->unk40 - w->unk3A;
-            w->unk40 &= 0x3F;
+            w->fade = w->fade - w->fadeSpeed;
+            w->fade &= 0x3F;
         } else {
-            if (D_0062EB00.m.unk7 < 5) {
-                w->unk22 = 0x133;
+            if (gLobbySelection.m.unk7 < 5) {
+                w->pic = 0x133;
             } else {
-                w->unk22 = 0x134;
+                w->pic = 0x134;
             }
         }
         /* match: the row through .b, then through .m; by one expression mwcc reuses the first read */
-        w->unk26 = at.pos[D_0062EB00.b[7]][0];
-        w->unk28 = at.pos[D_0062EB00.m.unk7][1];
+        w->x = at.pos[gLobbySelection.b[7]][0];
+        w->y = at.pos[gLobbySelection.m.unk7][1];
         break;
     }
 }
 
-/* Widget task: a row's highlight, bright while it is the chosen row. unk5 says which way it fades. */
+/* widget_cb_row_highlight: widget callback row highlight.
+   Widget task: a row's highlight, bright while it is the chosen row. unk5 says which way it fades.
+   File 2 only. */
 void widget_cb_row_highlight(NetWidget *w) {
     F2RowPos at = D_005D41F0;
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk4++;
+        w->step++;
         w->unk5[1] = 0;
-        w->unk24 |= 0x80;
-        if (w->unk3 == D_0062EB00.m.unk7) {
-            w->unk2C = -1;
+        w->flags |= 0x80;
+        if (w->unk3 == gLobbySelection.m.unk7) {
+            w->colour = -1;
             w->unk5[0] = 0;
         } else {
-            w->unk2C = 0xFFFFFF;
+            w->colour = 0xFFFFFF;
             w->unk5[0] = 1;
         }
-        w->unk26 = at.pos[w->unk3][0];
-        w->unk28 = at.pos[w->unk3][1];
+        w->x = at.pos[w->unk3][0];
+        w->y = at.pos[w->unk3][1];
         break;
     case 1:
         if (((s8 *)w->unk5)[0] == 0) {
@@ -95,11 +98,12 @@ void widget_cb_row_highlight(NetWidget *w) {
     }
 }
 
-/* Once the row is left, fades the highlight out over 16 frames. */
+/* Once the row is left, fades the highlight out over 16 frames.
+   File 2 only. */
 void widget_alpha_fade_out(F2FadeWidget *f) {
     switch (f->sub) {
     case 0:
-        if (f->unk3 != D_0062EB00.m.unk7) {
+        if (f->unk3 != gLobbySelection.m.unk7) {
             f->sub++;
             f->alpha = 255.0f;
             f->step = 16.0f;
@@ -119,11 +123,12 @@ void widget_alpha_fade_out(F2FadeWidget *f) {
     }
 }
 
-/* Once the row is chosen, fades the highlight in over 16 frames. */
+/* Once the row is chosen, fades the highlight in over 16 frames.
+   File 2 only. */
 void widget_alpha_fade_in(F2FadeWidget *f) {
     switch (f->sub) {
     case 0:
-        if (f->unk3 == D_0062EB00.m.unk7) {
+        if (f->unk3 == gLobbySelection.m.unk7) {
             f->sub++;
             f->alpha = 0.0f;
             f->step = 16.0f;
@@ -143,61 +148,64 @@ void widget_alpha_fade_in(F2FadeWidget *f) {
     }
 }
 
-/* Widget task: the backdrop, scrolled up one line every frame. */
+/* Widget task: the backdrop, scrolled up one line every frame.
+   File 2 only. */
 void func_00547640(NetWidget *w) {
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk4++;
-        w->unk24 |= 0x400;
-        w->unk24 |= 0x80;
-        w->unk40 = 0;
+        w->step++;
+        w->flags |= 0x400;
+        w->flags |= 0x80;
+        w->fade = 0;
         w->unk8 = 1;
-        w->unk22 = 0x12F;
-        w->unk2C = 0xD0FFFFFF;
+        w->pic = 0x12F;
+        w->colour = 0xD0FFFFFF;
     case 1:
         w->unk42 = 0;
         w->unk44 = 0x200;
         w->unk46 = 0x160;
         if (--w->unk8 <= 0) {
             w->unk8 = 1;
-            w->unk40--;
-            w->unk40 &= 0x1FF;
+            w->fade--;
+            w->fade &= 0x1FF;
         }
         break;
     }
 }
 
-/* Sets up File 2's two backdrop widgets at D_006357F0. */
+/* Sets up File 2's two backdrop widgets at D_006357F0.
+   File 2 only. */
 void func_005491C0(void) {
     memset(D_006357F0, 0, sizeof(D_006357F0));
     D_006357F0[0].w.unk3 = 0;
     D_006357F0[0].w.unk34 = -0x4A;
     D_006357F0[1].w.unk34 = -0x4A;
-    D_006357F0[0].w.unk2C = -1;
+    D_006357F0[0].w.colour = -1;
     D_006357F0[1].w.unk3 = 1;
-    D_006357F0[1].w.unk2C = -1;
-    D_006357F0[0].w.unk22 = 0;
-    D_006357F0[1].w.unk22 = 0;
+    D_006357F0[1].w.colour = -1;
+    D_006357F0[0].w.pic = 0;
+    D_006357F0[1].w.pic = 0;
 }
 
-/* Widget task: scrolls its texture by D_0024A630 for its row each frame, back to 0 past 0x200. */
+/* Widget task: scrolls its texture by D_0024A630 for its row each frame, back to 0 past 0x200.
+   File 2 only. */
 void func_005499C0(NetWidget *w) {
     F2FadeWidget *f = (F2FadeWidget *)w;
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
         f->step = D_0024A630[w->unk3];
-        w->unk4++;
-        f->alpha = w->unk40 = 0;
+        w->step++;
+        f->alpha = w->fade = 0;
         w->unk42 = 0;
         w->unk44 = 0x200;
         w->unk46 = 0x200;
-        w->unk24 |= 0x400;
+        w->flags |= 0x400;
     case 1:
         f->alpha += f->step;
-        w->unk40 = (s16)f->alpha;
-        if (w->unk40 > 0x1FF) {
-            w->unk40 = 0;
+        w->fade = (s16)f->alpha;
+        if (w->fade > 0x1FF) {
+            w->fade = 0;
             f->alpha = 0.0f;
         }
         break;

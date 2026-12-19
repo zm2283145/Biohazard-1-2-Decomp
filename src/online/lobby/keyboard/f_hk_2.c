@@ -15,29 +15,27 @@
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
+#include "src/online/lobby/japanese_typing/ask_engine.h"
 
 void *memset(void *, int, int);
 char *strcat(char *, const char *);
 u32 strlen(const char *);
 int strncmp(const char *, const char *, int);
-char *strncpy(char *, const char *, int);
-s32 apiask_21_NextKouho(void *, void *);
-s32 apiask_33_LongerKouho(void *, void *);
-s32 apiask_34_ShorterKouho(void *, void *);
-void apiask_37_FirstHenkanToKata(void *, void *);
-void apiask_38_FirstHenkanToHira(void *, void *);
+void *strncpy(void *dst, const void *src, u32 n);
 void request_bank1_sound_no_owner(s32, s32);
 void request_bank12_sound_by_event(s32);
-#define nn_tbl D_005E9CB8
-extern char *nn_tbl[];                  /* ん (the kana N) in each kana form (KBD_KANA_*) */
 
-/* True for the first byte of a two-byte (Shift JIS) character. */
+/* IsSjisLead: is Shift-JIS text lead.
+   True for the first byte of a two-byte (Shift JIS) character.
+   Both games. */
 static inline s32 IsSjisLead(u8 c) {
     return (c >= 0x80 && c < 0xA0) || (c >= 0xE0 && c < 0x100);
 }
 
-/* The Caps Lock key (英数, alphanumeric): from a kana board, goes to the first alphabet board the input mode allows;
-   with Shift, on an alphabet board, switches between capitals and small letters, unless the input mode forbids it. */
+/* hk_key_eisuu: hard keyboard, key letters and digits.
+   The Caps Lock key (英数, alphanumeric): from a kana board, goes to the first alphabet board the input mode allows;
+   with Shift, on an alphabet board, switches between capitals and small letters, unless the input mode forbids it.
+   Both games. */
 void hk_key_eisuu(void) {
     s32 barred;
 
@@ -98,23 +96,27 @@ void hk_key_eisuu(void) {
     request_bank12_sound_by_event(1);
 }
 
-/* Converts the clause to hiragana when it has more than one candidate; else steps to the next candidate. */
+/* ConvertHira: convert hiragana.
+   Converts the clause to hiragana when it has more than one candidate; else steps to the next candidate.
+   Both games. */
 static inline void ConvertHira(void) {
     if (lpSKey->candCount > 1) {
         apiask_38_FirstHenkanToHira(lpSKey->clause, lpSKey->clauseAfter);
         kata_kouho_set();
         lpSKey->candCount = get_kouho_suu();
-        Set_KouhoTable();
+        load_first_page_of_choices();
     } else {
         lpSKey->candValue = apiask_21_NextKouho(lpSKey->clause, lpSKey->clauseAfter);
         lpSKey->candCount = get_kouho_suu();
-        Set_KouhoTable();
+        load_first_page_of_choices();
     }
 }
 
 /* match: the gotos share the sound at the end, as Capcom's code does; written with ifs the call is copied. */
-/* The F6 key: converts what is typed to hiragana. In a name it enters the letters as typed
-   (hk_key_muhenkan), except on a symbol board, where it shows the symbol candidates (sk_henkan_sub). */
+/* hk_key_f6: hard keyboard, key F6.
+   The F6 key: converts what is typed to hiragana. In a name it enters the letters as typed
+   (hk_key_muhenkan), except on a symbol board, where it shows the symbol candidates (handle_convert_key).
+   Both games. */
 void hk_key_f6(void) {
     s32 se = 5;
     s32 n;
@@ -129,7 +131,7 @@ void hk_key_f6(void) {
     }
     if (lpSKey->converting == 0) {
         if (lpSKey->symbolMode != 0) {
-            sk_henkan_sub();
+            handle_convert_key();
             return;
         }
         cmd_henkan();
@@ -147,8 +149,10 @@ sound:
 }
 
 /* match: as hk_key_f6. */
-/* The F7 key: converts what is typed to katakana. In a name it enters the letters as typed
-   (hk_key_muhenkan), except on a symbol board, where it shows the symbol candidates (sk_henkan_sub). */
+/* hk_key_f7: hard keyboard, key F7.
+   The F7 key: converts what is typed to katakana. In a name it enters the letters as typed
+   (hk_key_muhenkan), except on a symbol board, where it shows the symbol candidates (handle_convert_key).
+   Both games. */
 void hk_key_f7(void) {
     s32 se = 5;
     s32 n;
@@ -163,7 +167,7 @@ void hk_key_f7(void) {
     }
     if (lpSKey->converting == 0) {
         if (lpSKey->symbolMode != 0) {
-            sk_henkan_sub();
+            handle_convert_key();
             return;
         }
         cmd_henkan();
@@ -175,14 +179,15 @@ void hk_key_f7(void) {
         apiask_37_FirstHenkanToKata(lpSKey->clause, lpSKey->clauseAfter);
         kata_kouho_set();
         lpSKey->candCount = get_kouho_suu();
-        Set_KouhoTable();
+        load_first_page_of_choices();
         se = 0;
     }
 sound:
     request_bank12_sound_by_event(se);
 }
 
-/* Ctrl+Delete: cuts the text off at the cursor, and shows the cursor at once. */
+/* Ctrl+Delete: cuts the text off at the cursor, and shows the cursor at once.
+   Both games. */
 void delete_all(char *text, s32 pos) {
     if (pos < (s32)strlen(text)) {
         text[pos] = 0;
@@ -191,7 +196,9 @@ void delete_all(char *text, s32 pos) {
 }
 
 #ifdef VERSION_F2
-/* The End key: puts the cursor at the end of the letters typed, or of the text when none are typed. */
+/* hk_key_end: hard keyboard, key end.
+   The End key: puts the cursor at the end of the letters typed, or of the text when none are typed.
+   File 2 only. */
 void hk_key_end(void) {
     if (lpSKey->converting == 0) {
         if ((u8)lpSKey->kana[0] != 0) {
@@ -211,8 +218,10 @@ void hk_key_end(void) {
 }
 #else
 /* The End key, while letters are typed: puts the cursor at the end of the text. */
+// hk_key_end: hard keyboard, key end.
 //! @bug File 1 only: End moves the cursor of the text, not of the letters typed, and only while letters are typed.
 //! File 2's End moves the typed letters' cursor, or the text's when no letters are typed.
+// File 1 only.
 void hk_key_end(void) {
     s32 se = 5;
 
@@ -231,7 +240,8 @@ void hk_key_end(void) {
 #endif
 
 /* Moves the on-screen key cursor one step in a direction (KBD_DIR_*) until it is on a different key. The column
-   wraps round from 1 to 20; the row stops at 0 and 3. */
+   wraps round from 1 to 20; the row stops at 0 and 3.
+   Both games. */
 void hk_cursor_mv(s16 dir) {
     s8 old = lpSKey->keyIdx;
 
@@ -265,9 +275,11 @@ void hk_cursor_mv(s16 dir) {
     request_bank12_sound_by_event(0);
 }
 
-/* True when the USB arrow keys and Enter act on the on-screen key grid: only while the USB keyboard has the keyboard
+/* hk_cursor_check: hard keyboard, check cursor.
+   True when the USB arrow keys and Enter act on the on-screen key grid: only while the USB keyboard has the keyboard
    (skbActive clear) and nothing is being converted, on the free-key palette or the phrase palette. (freeKeysFailed
-   would rule the free-key palette out, but nothing in Outbreak sets it.) */
+   would rule the free-key palette out, but nothing in Outbreak sets it.)
+   Both games. */
 s32 hk_cursor_check(void) {
     SoftKeyboard *k = lpSKey;
     s32 palette;
@@ -287,14 +299,16 @@ s32 hk_cursor_check(void) {
     return 0;
 }
 
-/* True while the cursor is before the end of the typed letters. */
+/* True while the cursor is before the end of the typed letters.
+   Both games. */
 static inline s32 CursorBefore(u16 pos, char *text) {
     return pos < strlen(text);
 }
 
 /* The Right arrow: on the key grid, moves the key cursor; else moves the cursor along the letters typed, or along the
    text when none are (with Ctrl, to the end). While converting, goes to the next clause; with Shift, or when the
-   pad has the keyboard (sk_cursor_mv calls it from the pad), it makes the clause longer instead. */
+   pad has the keyboard (sk_cursor_mv calls it from the pad), it makes the clause longer instead.
+   Both games. */
 void hk_key_r_cursor(void) {
     s32 n;
 
@@ -333,7 +347,7 @@ void hk_key_r_cursor(void) {
             lpSKey->candCount = n;
             kata_kouho_set();
             lpSKey->candCount = get_kouho_suu();
-            Set_KouhoTable();
+            load_first_page_of_choices();
             request_bank12_sound_by_event(0);
         }
     }
@@ -341,7 +355,8 @@ void hk_key_r_cursor(void) {
 
 /* The Left arrow: on the key grid, moves the key cursor; else moves the cursor back along the letters typed, or
    along the text when none are (with Ctrl, to the start). While converting, goes to the previous clause; with Shift,
-   or when the pad has the keyboard, it makes the clause shorter instead. */
+   or when the pad has the keyboard, it makes the clause shorter instead.
+   Both games. */
 void hk_key_l_cursor(void) {
     s32 n;
 
@@ -380,13 +395,14 @@ void hk_key_l_cursor(void) {
             lpSKey->candCount = n;
             kata_kouho_set();
             lpSKey->candCount = get_kouho_suu();
-            Set_KouhoTable();
+            load_first_page_of_choices();
             request_bank12_sound_by_event(0);
         }
     }
 }
 
-/* The Up arrow: on the key grid, moves the key cursor up; while converting, goes to the previous candidate. */
+/* The Up arrow: on the key grid, moves the key cursor up; while converting, goes to the previous candidate.
+   Both games. */
 void hk_key_u_cursor(void) {
     if (hk_cursor_check() == 1) {
         hk_cursor_mv(KBD_DIR_UP);
@@ -396,7 +412,8 @@ void hk_key_u_cursor(void) {
     }
 }
 
-/* The Down arrow: on the key grid, moves the key cursor down; while converting, goes to the next candidate. */
+/* The Down arrow: on the key grid, moves the key cursor down; while converting, goes to the next candidate.
+   Both games. */
 void hk_key_d_cursor(void) {
     if (hk_cursor_check() == 1) {
         hk_cursor_mv(KBD_DIR_DOWN);
@@ -406,9 +423,11 @@ void hk_key_d_cursor(void) {
     }
 }
 
-/* The Katakana/Hiragana key: with Alt, switches between typing kana and typing romaji. Else, with Shift, shows the
+/* hk_key_kata_hira: hard keyboard, key katakana and hiragana.
+   The Katakana/Hiragana key: with Alt, switches between typing kana and typing romaji. Else, with Shift, shows the
    katakana board, and without Shift (or with Shift when katakana is already shown) the hiragana board; nothing on
-   the half-width katakana board or when the input mode bars kana. */
+   the half-width katakana board or when the input mode bars kana.
+   Both games. */
 void hk_key_kata_hira(void) {
     if (hk_alt_key_ck()) {
         hk_kanainp_chg();
@@ -441,9 +460,11 @@ void hk_key_kata_hira(void) {
     request_bank12_sound_by_event(1);
 }
 
-/* The conversion key (変換): starts converting what is typed to kanji; while converting, goes to the next candidate,
+/* hk_key_henkan: hard keyboard, key kanji conversion.
+   The conversion key (変換): starts converting what is typed to kanji; while converting, goes to the next candidate,
    or with Shift to the previous one. In a name it enters the letters as typed (hk_key_muhenkan), except on a symbol
-   board, where it shows the symbol candidates (sk_henkan_sub). */
+   board, where it shows the symbol candidates (handle_convert_key).
+   Both games. */
 void hk_key_henkan(void) {
     if (sk_yn_check() == 1 && lpSKey->symbolMode == 0) {
         hk_key_muhenkan();
@@ -451,13 +472,13 @@ void hk_key_henkan(void) {
     }
     if (lpSKey->converting == 0) {
         if (lpSKey->symbolMode != 0) {
-            sk_henkan_sub();
+            handle_convert_key();
             return;
         }
         if ((u8)lpSKey->kana[0] != 0) {
             cmd_henkan();
             lpSKey->candCount = get_kouho_suu();
-            Set_KouhoTable();
+            load_first_page_of_choices();
             request_bank12_sound_by_event(0);
         }
     } else {
@@ -470,8 +491,10 @@ void hk_key_henkan(void) {
     }
 }
 
-/* The no-conversion key (無変換): enters the letters typed as they are; while converting, takes the clause back to
-   its kana (cmd_muhenkan). Only on a full-width board with letters typed. */
+/* hk_key_muhenkan: hard keyboard, key no conversion.
+   The no-conversion key (無変換): enters the letters typed as they are; while converting, takes the clause back to
+   its kana (cmd_muhenkan). Only on a full-width board with letters typed.
+   Both games. */
 void hk_key_muhenkan(void) {
     if (sk_zenkaku_ck() != 0 && (u8)lpSKey->kana[0] != 0) {
         request_bank12_sound_by_event(1);
@@ -484,14 +507,17 @@ void hk_key_muhenkan(void) {
 }
 
 #ifndef VERSION_F2
-/* The half/full-width key: switches the board between full and half width. File 2's own copy is softkbd_switch_width. */
+/* hk_key_han_zen: hard keyboard, key half-width full-width.
+   The half/full-width key: switches the board between full and half width. File 2's own copy is softkbd_switch_width.
+   File 1 only. */
 void hk_key_han_zen(void) {
     sk_zen_han_chg();
 }
 #endif
 
 /* Ctrl+Backspace: removes everything before the cursor (pos), shows the cursor at once and returns how many bytes
-   went. */
+   went.
+   Both games. */
 s32 backspace_all(char *text, s32 pos) {
     if (pos == 0) {
         return 0;
@@ -511,6 +537,7 @@ extern RomaEntry roma_tbl[];
 #define small_tsu_half D_005F8B70    /* ｯ, one byte */
 extern char small_tsu_hira[], small_tsu_kata[], small_tsu_half[];
 
+/* Both games. */
 static inline u32 StrLen(char *s) {
     return strlen(s);
 }
@@ -518,7 +545,8 @@ static inline u32 StrLen(char *s) {
 /* Takes the romaji typed just before the cursor and, when it spells a syllable in roma_tbl, replaces it in the
    letters typed with that syllable's kana in the form asked for (KBD_KANA_*). src holds one cell per letter: an ASCII
    letter and a padding byte; a Shift JIS lead byte means it is not romaji. A doubled consonant leaves a small tsu
-   (っ, ッ, or the one-byte half-width ｯ). */
+   (っ, ッ, or the one-byte half-width ｯ).
+   Both games. */
 s32 roma_ck_sub(s32 mode, char *src) {
     char buf[8];
     s32 i;
@@ -587,9 +615,11 @@ s32 roma_ck_sub(s32 mode, char *src) {
 }
 #endif
 
-/* Turns the romaji just typed into kana in the form asked for (mode: KBD_KANA_HIRA, _KATA or _HALF): tries the last
+/* hk_roma_ck: hard keyboard, check romaji (Latin letters).
+   Turns the romaji just typed into kana in the form asked for (mode: KBD_KANA_HIRA, _KATA or _HALF): tries the last
    three, two and one letters against roma_tbl, then an N not followed by Y becomes ん. Returns 1 when it changed the
-   letters typed. */
+   letters typed.
+   Both games. */
 s32 hk_roma_ck(s32 mode) {
     char buf[10];
     u16 len;
@@ -623,7 +653,8 @@ s32 hk_roma_ck(s32 mode) {
     return 1;
 }
 
-/* True in the name input modes, where each character is checked. */
+/* True in the name input modes, where each character is checked.
+   Both games. */
 s32 sk_yn_check(void) {
     u8 mode = lpSKey->inputMode;
 
@@ -634,7 +665,8 @@ s32 sk_yn_check(void) {
 }
 
 /* In a name, the symbol boards (full-width and half-width) offer their symbols as candidates: sets the mark that says
-   so, or clears it on any other board. */
+   so, or clears it on any other board.
+   Both games. */
 void sk_set_yn_kigou_f(void) {
     s8 symbols = 0;
     u8 board;
@@ -651,11 +683,12 @@ void sk_set_yn_kigou_f(void) {
     lpSKey->symbolMode = symbols;
 }
 
-/* Enter on a name's symbol board: shows the symbol candidates, or while choosing, enters the symbol chosen. */
+/* Enter on a name's symbol board: shows the symbol candidates, or while choosing, enters the symbol chosen.
+   Both games. */
 void sk_yn_kigou_func(void) {
     if (lpSKey->converting == 0) {
         sk_set_etc_data();
-        sk_henkan_sub();
+        handle_convert_key();
     } else {
         kbd_yn_kigou_kakutei();
         request_bank12_sound_by_event(0);
@@ -671,7 +704,8 @@ void softkbd_key_home(void);   /* File 2's hk_key_home */
    key. Enter presses the key under the cursor on the free-key and phrase palettes, or else enters the text; any other
    key types its own character. File 2's version: on Enter in the first name input mode it also removes the full-width
    letters from the text. Space, Home and the half/full-width key go to File 2's own copies (softkbd_key_space,
-   softkbd_key_home, softkbd_switch_width). */
+   softkbd_key_home, softkbd_switch_width).
+   File 2 only. */
 void hk_kbd_input(char *unused) {
     u8 code;
     KbdKey *key;
@@ -786,7 +820,8 @@ void hk_kbd_input(char *unused) {
 #else
 /* A newly pressed key of the USB keyboard: takes the keyboard over from the pad, then runs the function for that
    key. Enter presses the key under the cursor on the free-key and phrase palettes, or else enters the text; any other
-   key types its own character. */
+   key types its own character.
+   File 1 only. */
 void hk_kbd_input(char *unused) {
     s32 moved = 0;
     u8 code;

@@ -52,6 +52,7 @@ s32 *sceNetGlueGethostbyname(s8 *name);
 /*
  * inet_addr(): the dotted-quad address in str, in network order. Returns 0 when str is not
  * one: a run of more than 3 digits, a fourth dot, or any other character.
+ * Both games.
  */
 // src: MH2 0x00308BC0
 // src: MH1-SYM 0x002368E0
@@ -106,6 +107,7 @@ s32 ipaddr_from_string(s8 *str) {
 /*
  * The address of host, in network order: a dotted address directly, otherwise a DNS lookup
  * (sceNetGlueGethostbyname). Returns -1 when the lookup fails.
+ * Both games.
  */
 // src: MH2 0x00309460
 // src: MH1-SYM 0x00237180
@@ -127,7 +129,8 @@ s32 sceNetGlueInetAddr(s8 *host) {
            (((addrBytes[2] << 16) & 0xFF0000) | (addrBytes[0] | ((addrBytes[1] << 8) & 0xFF00)));
 }
 
-/* Empties the cache of the last eight host names sceNetGlueGethostbyname looked up, holding the socket lock. */
+/* Empties the cache of the last eight host names sceNetGlueGethostbyname looked up, holding the socket lock.
+   Both games. */
 // src: MH2 0x00309A90
 // src: MH1 0x002377B0
 void CpInetHttpResolvCacheInitialize(void) {
@@ -137,31 +140,36 @@ void CpInetHttpResolvCacheInitialize(void) {
     signal_http_static_sema();
 }
 
-/* Returns the address of the socket error number. */
+/* Returns the address of the socket error number.
+   Both games. */
 // src: MH1 0x00236B50
 s32 *__sceNetGlueErrnoLoc(void) {
     return Err_no;
 }
 
-/* Returns the address of the host lookup error number. */
+/* Returns the address of the host lookup error number.
+   Both games. */
 // src: MH1 0x00236B60
 s32 *__sceNetGlueHErrnoLoc(void) {
     return Err_hno;
 }
 
-/* Does nothing and returns -1: aborting a lookup is not supported. */
+/* Does nothing and returns -1: aborting a lookup is not supported.
+   Both games. */
 // src: MH1 0x00236C50
 s32 sceNetGlueAbortResolver(void) {
     return -1;
 }
 
-/* Does nothing and returns 0. */
+/* Does nothing and returns 0.
+   Both games. */
 // src: MH1 0x00237790
 s32 sceNetGlueThreadInit(void) {
     return 0;
 }
 
-/* Does nothing and returns 0. */
+/* Does nothing and returns 0.
+   Both games. */
 // src: MH1 0x002377A0
 s32 sceNetGlueThreadTerminate(void) {
     return 0;
@@ -182,6 +190,7 @@ s16 Ave_DnsGetTicket(char *name);
  * Asks for socket fd to be cancelled: the next
  * wait in sceNetGlueConnect, sceNetGlueRecv or sceNetGlueGethostbyname fails with ECONNABORTED. Returns 0,
  * or -1 for a bad or free socket.
+ * Both games.
  */
 s32 sceNetGlueAbort(s32 fd) {
     if (fd < 0 || fd >= NET_SOCK_MAX) {
@@ -208,6 +217,7 @@ s32 sceNetGlueAbort(s32 fd) {
  * socket(): takes a free one of the three socket slots and marks it opened. domain is
  * ignored. Returns the slot, or -1 with EINVAL (type other than stream) or ENOMEM
  * (all 3 slots in use).
+ * Both games.
  */
 s32 sceNetGlueSocket(s32 domain, s32 type) {
     s32 i;
@@ -238,6 +248,7 @@ s32 sceNetGlueSocket(s32 domain, s32 type) {
  * 16800 times, waiting between polls) while AVE's state is 2 or 3. Returns 0 if the state is then 4, connected
  * (NET_TCP_STATE_CONNECTED), or -1 with errno EBADF, EHOSTUNREACH (open failed), ECONNABORTED (sceNetGlueAbort) or
  * ECONNRESET.
+ * Both games.
  */
 s32 sceNetGlueConnect(s32 fd, SockAddr *addr, s32 addrLen) {
     s16 state;
@@ -294,7 +305,8 @@ s32 sceNetGlueConnect(s32 fd, SockAddr *addr, s32 addrLen) {
  * or a socket is closed) whose answer is cached; the hostent, or NULL with the lookup error in h_errno.
  * The two labels are Monster Hunter 2's: a cache hit and a new answer share the hostent set-up (found), and every
  * failure shares the unlock (fail).
- * match: the two gotos. With a break on a cache hit and a return at each failure it is 162 instructions, not 156. */
+ * match: the two gotos. With a break on a cache hit and a return at each failure it is 162 instructions, not 156.
+ * Both games. */
 s32 *sceNetGlueGethostbyname(s8 *name) {
     s16 i;
     s16 dnsId;
@@ -368,6 +380,7 @@ fail:
  * len bytes. Returns the count (0 at end of stream), or -1 with errno EBADF, ECONNABORTED
  * (sceNetGlueAbort) or ECONNRESET. AVE's state 4 is connected (NET_TCP_STATE_CONNECTED); in states 5 and -1
  * (AVE_TCP_STATE_NONE) what is waiting is still read, and the count is 0 when nothing is.
+ * Both games.
  */
 s32 sceNetGlueRecv(s32 fd, void *buf, u32 len) {
     s16 state;
@@ -444,6 +457,7 @@ s32 sceNetGlueRecv(s32 fd, void *buf, u32 len) {
 /*
  * send(): polls (at most 16800 times, waiting between polls) while the socket is busy (state 2 or 3),
  * then sends len bytes. Returns len, or -1 with errno EBADF or ECONNRESET.
+ * Both games.
  */
 s64 sceNetGlueSend(s32 fd, void *data, u32 len) {
     s16 state;
@@ -484,6 +498,7 @@ s64 sceNetGlueSend(s32 fd, void *data, u32 len) {
 /*
  * close(): aborts and deletes fd's AVE TCP connection, and just frees a socket that never
  * connected. Returns 0, or -1 with EBADF for a bad or free socket.
+ * Both games.
  */
 s32 sceNetGlueShutdown(s32 fd) {
     s32 *handle;

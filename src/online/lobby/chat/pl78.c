@@ -22,7 +22,7 @@ typedef struct {
 
 #define MAP_LABEL_COUNT 127
 
-extern u8 *D_00306648[];        /* the scenario's map file (room_change_3.c), or 0 before it is loaded */
+extern u8 *D_00306648[];        /* the scenario's map file (game_phases_f1.c), or 0 before it is loaded */
 extern s8 D_0068C850[];         /* the last map label decoded */
 
 u32 strlen(const char *s);
@@ -30,23 +30,25 @@ u32 strlen(const char *s);
 void free_image_buffer(void);
 #endif
 void clr_set_work(void);
-void clr_eft_work(void);
+void clear_frame_callbacks(void);
 void clr_shell_work(void);
-void clr_item_work(void);
+void go_to_front_end(void);
 
-/* Clears the work of the sets, effects, shells and items (File 2 also frees its image buffer). */
+/* Clears the work of the sets, effects, shells and items (File 2 also frees its image buffer).
+   Both games. */
 // src: MH1 0x00154EE0
 void clr_move_work(void) {
 #ifdef VERSION_F2
     free_image_buffer();
 #endif
     clr_set_work();
-    clr_eft_work();
+    clear_frame_callbacks();
     clr_shell_work();
-    clr_item_work();
+    go_to_front_end();
 }
 
-/* Copies a label the game stores with every byte inverted into dst as readable text. */
+/* Copies a label the game stores with every byte inverted into dst as readable text.
+   Both games. */
 void Text_DecodeInverted(s8 *src, s8 *dst) {
     s32 n = strlen((char *)src);
     s32 i;
@@ -61,7 +63,8 @@ void Text_DecodeInverted(s8 *src, s8 *dst) {
 }
 
 /* Finds the map file's record with the given number among its 127 records and returns its label as readable
-   text. Returns 0 when the map file is not loaded or no record has that number. */
+   text. Returns 0 when the map file is not loaded or no record has that number.
+   Both games. */
 s8 *Map_FindLabel(u16 id) {
     s32 i;
     MapLabel *r;

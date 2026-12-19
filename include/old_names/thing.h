@@ -1,10 +1,10 @@
     s8 o_active; /* 0x000 */
     s8 o_visible; /* 0x001 */
     u8 o_type; /* 0x002 */
-    u8 o_kind; /* 0x003: the enemy type (D_00357500) */
+    u8 o_kind; /* 0x003: the enemy type (gThingKinds) */
     u8 unk4; /* 0x004 */
     u8 o_unk5; /* 0x005 */
-    u8 o_index; /* 0x006: in D_003FFCA0 */
+    u8 o_index; /* 0x006: in gEnemyPool */
     u8 pad007;
     u8 o_act[4]; /* 0x008: action, its step and sub-steps */
     u8 unkC[2]; /* 0x00C */
@@ -106,7 +106,7 @@
     void *unkB24; /* 0xB24: a candidate target */
     f32 unkB28[3]; /* 0xB28: carried along (0x54A bit 5) */
     u8 f2padB4C[0x64];
-    u8 o_set; /* 0xB98: its D_0071A030 entry */
+    u8 o_set; /* 0xB98: its gEnemySets entry */
     u8 f2padBB1[0x1];
     u8 unkB9A; /* 0xB9A */
     u8 o_unkB9B; /* 0xB9B */
@@ -114,7 +114,7 @@
     u8 unkB9D; /* 0xB9D */
     u8 o_unkB9E; /* 0xB9E */
     s8 o_unkB9F; /* 0xB9F */
-    u8 unkBA0; /* 0xBA0: (choose_variant_e_state7_or_rotate_followup_candidate) its next step */
+    u8 unkBA0; /* 0xBA0: (Crow_TakeOffOrChooseNextStep) its next step */
     u8 unkBA1; /* 0xBA1 */
     u8 f2padBBA[0x1];
     u8 unkBA3; /* 0xBA3 */
@@ -128,7 +128,7 @@
     u8 f2padBC3[0x1];
     u8 unkBAC[10]; /* 0xBAC */
     u8 o_unkBB6[4]; /* 0xBB6 */
-    u16 o_def; /* 0xBBA: its D_00357500[kind].defs entry */
+    u16 o_def; /* 0xBBA: its gThingKinds[kind].defs entry */
     u8 f2padBD4[0x10];
     f32 unkBCC; /* 0xBCC */
     f32 o_unkBD0; /* 0xBD0 */
@@ -215,7 +215,7 @@
     u8 f2padD82[0x2];
     u8 o_unkD68; /* 0xD68 */
     u8 f2padD85[0xE];
-    u8 o_unkD7B; /* 0xD7B: (func_006651B0) tries */
+    u8 o_unkD7B; /* 0xD7B: (Zombie_RunScriptCommand) tries */
     u8 o_unkD78; /* 0xD78: no File 2 function has shown its offset */
     u8 o_unkD7D; /* 0xD7D: standing on a kind-0x81 floor */
     u8 f2padD96[0x1A];
@@ -227,7 +227,7 @@
     void *unkB24; /* 0xB24: a candidate target */
     f32 unkB28[3]; /* 0xB28: carried along (0x54A bit 5) */
     u8 padB34[0xB98 - 0xB34];
-    u8 o_set; /* 0xB98: its D_0071A030 entry */
+    u8 o_set; /* 0xB98: its gEnemySets entry */
     u8 padB99[0xB9A - 0xB99];
     u8 unkB9A; /* 0xB9A */
     u8 o_unkB9B; /* 0xB9B */
@@ -235,7 +235,7 @@
     u8 unkB9D; /* 0xB9D */
     u8 o_unkB9E; /* 0xB9E */
     s8 o_unkB9F; /* 0xB9F */
-    u8 unkBA0; /* 0xBA0: (choose_variant_e_state7_or_rotate_followup_candidate) its next step */
+    u8 unkBA0; /* 0xBA0: (Crow_TakeOffOrChooseNextStep) its next step */
     u8 unkBA1; /* 0xBA1 */
     u8 padBA2[0xBA3 - 0xBA2];
     u8 unkBA3; /* 0xBA3 */
@@ -249,7 +249,7 @@
     u8 padBAB[0xBAC - 0xBAB];
     u8 unkBAC[10]; /* 0xBAC */
     u8 o_unkBB6[4]; /* 0xBB6 */
-    u16 o_def; /* 0xBBA: its D_00357500[kind].defs entry */
+    u16 o_def; /* 0xBBA: its gThingKinds[kind].defs entry */
     f32 unkBBC; /* 0xBBC: the distance at which it stops chasing */
     u8 padBC0[0xBCC - 0xBC0];
     f32 unkBCC; /* 0xBCC */
@@ -352,7 +352,7 @@
     u8 padD69[0xD78 - 0xD69];
     u8 o_unkD78; /* 0xD78 */
     u8 padD79[0xD7B - 0xD79];
-    u8 o_unkD7B; /* 0xD7B: (func_006651B0) tries */
+    u8 o_unkD7B; /* 0xD7B: (Zombie_RunScriptCommand) tries */
     u8 padD7C;
     u8 o_unkD7D; /* 0xD7D: standing on a kind-0x81 floor */
     u8 padD7E[0xD90 - 0xD7E];

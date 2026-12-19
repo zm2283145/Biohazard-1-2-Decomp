@@ -54,7 +54,8 @@ int CnInetCheckMcsPacket2(void *msg, s32 *len);
 void CCnNetMsg_CnPurgeData(CCnNetMsg *, int);
 int CCnNetMsgBob_CnGetReadSize(CCnNetMsg *);
 
-/* Receives up to 900 bytes (and no more than the free space) into the message buffer; returns the byte count. */
+/* Receives up to 900 bytes (and no more than the free space) into the message buffer; returns the byte count.
+   Both games. */
 // src: MH1 0x00230070
 int CnInetStreamRecv(int sock, CCnNetMsg *m) {
     int n = m->cap - m->size;
@@ -70,7 +71,8 @@ int CnInetStreamRecv(int sock, CCnNetMsg *m) {
     return r;
 }
 
-/* Stores the session socket and empties the 1 KB receive buffer. */
+/* Stores the session socket and empties the 1 KB receive buffer.
+   Both games. */
 // src: MH1 0x002300D0
 int CnInetMcsInitialize(int sock) {
     _mcs_sock = sock;
@@ -80,7 +82,8 @@ int CnInetMcsInitialize(int sock) {
 
 /* Pulls whole packets from the mcs socket into out (at most max bytes): type-1 packets (>= 12 bytes) get a 2-byte
    header (their length and a type mark) in front, type-2 packets (>= 2 bytes) are copied as they are.
-   Returns the byte count, -16 for a corrupt packet or a negative socket error. */
+   Returns the byte count, -16 for a corrupt packet or a negative socket error.
+   Both games. */
 // src: MH1 0x00230110
 int CnInetMcsReceive(s8 *out, s16 max) {
     int ok;
@@ -138,7 +141,8 @@ int CnInetMcsReceive(s8 *out, s16 max) {
 }
 
 /* Looks at the first packet in the receive queue: returns 0 = incomplete, -1 = bad, 1 = whole packet marked 40,
-   2 = whole packet; len gets the packet size. */
+   2 = whole packet; len gets the packet size.
+   Both games. */
 // src: MH1 0x00230300
 int CnInetCheckMcsPacket2(void *msg, s32 *len) {
     CCnNetMsg tmp;
@@ -170,99 +174,115 @@ int CnInetCheckMcsPacket2(void *msg, s32 *len) {
     return n >= *len;
 }
 
-/* Returns how many unread bytes a message holds. */
+/* Returns how many unread bytes a message holds.
+   Both games. */
 // src: MH1 0x002304E0
 int CCnNetMsg_CnGetReadSize(CCnNetMsg *m) {
     return m->size - m->rd;
 }
 
-/* Returns the number of bytes written to a message. */
+/* Returns the number of bytes written to a message.
+   Both games. */
 // src: MH1 0x002304F0
 int CCnNetMsg_CnGetMsgSize(CCnNetMsg *m) {
     return m->size;
 }
 
-/* Returns how many more bytes fit in a message. */
+/* Returns how many more bytes fit in a message.
+   Both games. */
 // src: MH1 0x00230500
 int CCnNetMsg_CnGetBuffSizeLeft(CCnNetMsg *m) {
     return m->cap - m->size;
 }
 
-/* Returns a pointer to the next unread byte of a message. */
+/* Returns a pointer to the next unread byte of a message.
+   Both games. */
 // src: MH1 0x00230510
 u8 *CCnNetMsg_CnGetReadTopPtr(CCnNetMsg *m) {
     return m->buf + m->rd;
 }
 
-/* Copies the 20-byte header of one message to another. */
+/* Copies the 20-byte header of one message to another.
+   Both games. */
 // src: MH1 0x00230520
 void CCnNetMsgBob_Construct(void *a, void *b) {
     memcpy(a, b, 0x14);
 }
 
-/* Returns how many unread bytes a byte-swapped message holds. */
+/* Returns how many unread bytes a byte-swapped message holds.
+   Both games. */
 // src: MH1 0x00230530
 int CCnNetMsgBob_CnGetReadSize(CCnNetMsg *m) {
     return m->size - m->rd;
 }
 
-/* Moves a message's read position back to the start. */
+/* Moves a message's read position back to the start.
+   Both games. */
 // src: MH1 0x00230570
 void CCnNetMsg_CnReadTop(CCnNetMsg *m) {
     CngNet_MSG_ReadTop(m);
     m->x14 = 0;
 }
 
-/* Empties a message. */
+/* Empties a message.
+   Both games. */
 // src: MH1 0x002305A0
 void CCnNetMsg_CnClear(CCnNetMsg *m) {
     CngNet_MSG_Clear(m);
     m->x14 = 0;
 }
 
-/* Copies the next n bytes of a message into dst. */
+/* Copies the next n bytes of a message into dst.
+   Both games. */
 // src: MH1 0x002305E0
 void CCnNetMsg_CnRead(CCnNetMsg *m, void *dst, int n) {
     CngNet_MSG_Read((CNGMSG *)m, dst, n);
 }
 
-/* Appends a 16-bit value to a message. */
+/* Appends a 16-bit value to a message.
+   Both games. */
 // src: MH1 0x002305F0
 void CCnNetMsg_CnWriteU16(CCnNetMsg *m, u16 v) {
     CngNet_MSG_WriteU16((CNGMSG *)m, v);
 }
 
-/* Appends one byte to a message. */
+/* Appends one byte to a message.
+   Both games. */
 // src: MH1 0x00230600
 void CCnNetMsg_CnWriteU8(CCnNetMsg *m, int v) {
     CngNet_MSG_WriteU8((CNGMSG *)m, v);
 }
 
-/* Appends the network time to a message. */
+/* Appends the network time to a message.
+   Both games. */
 // src: MH1 0x00230610
 void CCnNetMsg_CnWriteNetTime(CCnNetMsg *m, f32 t) {
     CngNet_MSG_WriteFloat32(m, t);
 }
 
-/* Reads a 16-bit value from a message. */
+/* Reads a 16-bit value from a message.
+   Both games. */
 // src: MH1 0x00230620
 int CCnNetMsg_CnReadU16(void *a) {
     return CngNet_MSG_ReadU16(a);
 }
 
-/* Reads one byte from a message. */
+/* Reads one byte from a message.
+   Both games. */
 // src: MH1 0x00230630
 int CCnNetMsg_CnReadU8(void *a) {
     return CngNet_MSG_ReadU8(a);
 }
 
-/* Reads the network time from a message. */
+/* Reads the network time from a message.
+   Both games. */
 // src: MH1 0x00230640
 f32 CCnNetMsg_CnReadNetTime(CCnNetMsg *m) {
     return CngNet_MSG_ReadFloat32(m);
 }
 
-/* Drops the first n bytes (the read position if n <= 0) and moves the rest to the front. */
+/* Drops the first n bytes (the read position if n <= 0) and moves the rest to the front.
+   Both games. */
 // src: MH1 0x00230650
 void CCnNetMsg_CnPurgeData(CCnNetMsg *m, int n) {
     int k;
@@ -280,8 +300,10 @@ void CCnNetMsg_CnPurgeData(CCnNetMsg *m, int n) {
     }
 }
 
-/* The socket's state (CpInetTcpGetStatus): nonzero when it is ready for kind (0 connected, 2 readable, 3 writable;
-   -6 when reading or writing a socket that is not connected). */
+/* CpInetTcpSelect2: network layer, TCP select 2.
+   The socket's state (CpInetTcpGetStatus): nonzero when it is ready for kind (0 connected, 2 readable, 3 writable;
+   -6 when reading or writing a socket that is not connected).
+   Both games. */
 // src: MH1 0x0022DF30
 int CpInetTcpSelect2(int sock, int kind) {
     NetTcpStatus st;

@@ -22,38 +22,49 @@ int CngNetAQConnectIdGet();
 int CngNet_MSG_Init();
 void CngNetMcsP2PInit(CNGP2P *p);
 
-/* Tells whether this machine hosts the session. */
+/* CngIsHost: in-game network library, is host.
+   Tells whether this machine hosts the session.
+   Both games. */
 // src: MH1 0x0022E860
 s8 CngIsHost(CNGP2P *s) {
     return s->isHost;
 }
 
-/* Returns this machine's connection id. */
+/* CngGetConnectID: in-game network library, get connect ID.
+   Returns this machine's connection id.
+   Both games. */
 // src: MH1 0x0022E870
 int CngGetConnectID(CNGP2P *s) {
     return s->me;
 }
 
-/* Returns a pointer to the session's join count. */
+/* Returns a pointer to the session's join count.
+   Both games. */
 // src: MH1 0x0022E880
 u8 *CngGetSessionInfo(CNGP2P *s) {
     return (u8 *)&s->num;
 }
 
-/* Copies the host's IP address string into the session. */
+/* CngHostIPSet: in-game network library, host IP set.
+   Copies the host's IP address string into the session.
+   Both games. */
 // src: MH1 0x0022E890
 void CngHostIPSet(CNGP2P *s, char *ip) {
     strcpy(s->ip, ip);
 }
 
-/* Returns the session's current time. */
+/* CngSessionTimeGet: in-game network library, session time get.
+   Returns the session's current time.
+   Both games. */
 // src: MH1 0x0022E8A0
 f32 CngSessionTimeGet(CNGP2P *s) {
     return s->elapsed;
 }
 
-/* Sets up the receive and send messages and the peer-to-peer session of a command queue. The queue is passed as its
-   receive message, which is its first member. */
+/* CngNetAQInit: in-game network library, net online packet queue set up.
+   Sets up the receive and send messages and the peer-to-peer session of a command queue. The queue is passed as its
+   receive message, which is its first member.
+   Both games. */
 // src: MH1 0x0022E8B0
 void CngNetAQInit(CNGAQ *q) {
     q->x1CC = 0;
@@ -62,7 +73,9 @@ void CngNetAQInit(CNGAQ *q) {
     CngNetMcsP2PInit(&q->p2p);
 }
 
-/* Appends a command to the buffer of commands to send; 0 when it is empty or does not fit. */
+/* CngNetAQDataPut: in-game network library, net online packet queue data put.
+   Appends a command to the buffer of commands to send; 0 when it is empty or does not fit.
+   Both games. */
 // src: MH1 0x0022E900
 int CngNetAQDataPut(CNGAQ *q, AQPKT *pkt) {
     AQPKT *slot = (AQPKT *)q->rcur;
@@ -114,9 +127,11 @@ int CngNetAQDataPut(CNGAQ *q, AQPKT *pkt) {
     return 1;
 }
 
-/* Builds the packet to send from the buffered commands: all of them when they fit, else the most urgent first;
+/* CngNetAQPacketMake: in-game network library, net online packet queue packet make.
+   Builds the packet to send from the buffered commands: all of them when they fit, else the most urgent first;
    urgent ones that do not fit stay for next time. A command's byte 2 is its kind (the low 4 bits its urgency, 4 the
-   most), byte 3 its length. */
+   most), byte 3 its length.
+   Both games. */
 // src: MH1 0x0022EAA0
 int CngNetAQPacketMake(CNGAQ *q) {
     int pri;
@@ -190,9 +205,11 @@ int CngNetAQPacketMake(CNGAQ *q) {
     return 1;
 }
 
-/* Seconds since the first call, from hardware timer 1, which the first call starts counting horizontal blanks. Its
+/* CngNetTimeGet: in-game network library, net time get.
+   Seconds since the first call, from hardware timer 1, which the first call starts counting horizontal blanks. Its
    count is at 0x10000800 and its mode at 0x10000810. The code scales the count by 1.0256, so about 15600 blanks make
-   a second. A step in which the 16-bit count wrapped round is not added. */
+   a second. A step in which the 16-bit count wrapped round is not added.
+   Both games. */
 // src: MH1 0x002303F0
 f32 CngNetTimeGet(void) {
     s32 now;

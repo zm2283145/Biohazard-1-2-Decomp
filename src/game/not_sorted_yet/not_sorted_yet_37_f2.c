@@ -1,5 +1,6 @@
 /* FILE 2 ONLY | game > not sorted yet > not_sorted_yet_37_f2.c */
-/* Not sorted yet. */
+/* File 2 code that has no folder of its own yet: a falling effect, the start of a standing character, a task that plays
+ * a sound that follows a place, and four small enemy steps that start or tick a motion. */
 
 #include "common.h"
 #include "motionm.h"
@@ -66,13 +67,13 @@ typedef struct PositionalSoundTask {
 extern s32 D_0021C954[];
 extern f32 D_0024917C; /* the fall acceleration */
 void attach_contact_descriptor_from_three_banks_to_owner_packet(void *o, s32 a, s32 b);
-void request_actor_bone_offset_child_resource64_with_callback580230_candidate(void *o);
+void Effect_StartAtTargetBone(void *o);
 void Eff_SpawnBoneFollow65(void *o);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(void *o);
 void request_spatial_actor_sound_bank12(void *owner, s32 sound, s32 a);
 s32 compute_placed_sound_volume_pan(f32 *pos, s32 a, s32 *out1, s32 *out2);
-s32 request_linked_sound_descriptor_events(s32 bank, s32 id, s32 unused, u32 vol, s32 pan, s32 unused2, s32 flag);
-void change_linked_sound_descriptor_events(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+s32 play_bank_sound(s32 bank, s32 id, s32 unused, u32 vol, s32 pan, s32 unused2, s32 flag);
+s32 change_bank_sound(s32 bank, s32 id, s32 unused, u32 vol, s32 pan, s32 unused2);
 void activate_actor_animation_track_banks(void *t);
 void Char_SaveStart(DrawObjFull *t);
 void Char_StartMotion(DrawObjFull *t, s32 id, f32 start, f32 blend);
@@ -81,7 +82,7 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);   /* > 0: the mot
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
 void func_006F1F50(Thing *t, s32 a);
 
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 void func_0057CB50(Thing *t, s16 motion, f32 start, f32 blend);
 extern void (*D_00750340[])(ActorF2 *);
 void func_0070AB80(ActorF2 *a);
@@ -94,9 +95,9 @@ typedef struct Pos3 {
     f32 v[3];
 } Pos3;
 
-/* Per-frame task of a falling-pose effect: the first step starts the fall (speed -2 and the floor height under it);
-   the second moves it forward by 1.5 times its facing, drops it by the fall speed and, when it reaches the floor,
-   lands it, marks it done, frees its pose work and plays the landing sound of its owner. */
+/* A falling effect: it starts a fall at speed -2, moves forward by one and a half times its facing and down by the
+   fall speed, and when it reaches the floor lands, frees its work area and plays the owner's landing sound.
+   File 2 only. */
 void advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact(FallingPose *e) {
     f32 rot[16];
     f32 moved[3];
@@ -112,11 +113,11 @@ void advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contac
         e->gravity = D_0024917C;
         e->floorY = Coll_GetFloorHeight(e->pos, &kind, 0xFF);
         attach_contact_descriptor_from_three_banks_to_owner_packet(e, 3, 1);
-        request_actor_bone_offset_child_resource64_with_callback580230_candidate(e);
+        Effect_StartAtTargetBone(e);
         Eff_SpawnBoneFollow65(e);
         break;
     case 1:
-        func_00340210(e->angle[0], e->angle[1], e->angle[2], rot);
+        Mtx_RotAngles(e->angle[0], e->angle[1], e->angle[2], rot);
         forward[0] = 0.0f;
         forward[1] = 0.0f;
         forward[2] = 1.0f;
@@ -137,10 +138,11 @@ void advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contac
     }
 }
 
-/* Puts the actor in action 1, substate 0 and starts motion 0x2050. */
-void func_0059E430(DrawObjFull *t) {
+/* Puts the character in action 1, step 0 and starts its standing motion.
+   File 2 only. */
+void Char_StartStanding(DrawObjFull *t) {
     t->unk31[1] = 0xFF;
-    t->unk54F = 0;
+    t->motionKind = 0;
     t->unk548 &= ~1;
     t->act[0] = 1;
     t->act[1] = 0;
@@ -151,9 +153,10 @@ void func_0059E430(DrawObjFull *t) {
     activate_actor_animation_track_banks(t);
 }
 
-/* Per-frame task of a sound that follows a position: the first call starts the sound at the volume and pan the
-   listener's position gives; later calls restart it when the sound option changes, otherwise they ease the volume
-   and pan to a new target over four updates. */
+/* A task for a sound that follows a place: it starts the sound at the volume and pan the listener's position gives
+   and, each update, eases them toward the new values over four updates (restarting the sound when the sound option
+   changes).
+   File 2 only. */
 void request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_candidate(PositionalSoundTask *t) {
     SoundSmoothing *s = &t->smooth;
     s32 gain;
@@ -164,19 +167,19 @@ void request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_cand
     switch (t->step) {
     case 0:
         t->step++;
-        s->option = D_00306590.sound;
+        s->option = gOptions.sound;
         s->id = t->id;
         compute_placed_sound_volume_pan(t->pos, D_0021C954[0], &s->gainTarget, &s->panTarget);
         s->gain = s->gainTarget;
         s->pan = s->panTarget;
-        request_linked_sound_descriptor_events(2, (u16)s->id, 0, s->gainTarget, s->panTarget, -1, 0);
-        change_linked_sound_descriptor_events(2, (u16)s->id, 0, s->gainTarget, s->panTarget, 0x2000);
+        play_bank_sound(2, (u16)s->id, 0, s->gainTarget, s->panTarget, -1, 0);
+        change_bank_sound(2, (u16)s->id, 0, s->gainTarget, s->panTarget, 0x2000);
         t->id = 4;
         /* fall through */
     case 1:
         optionChanged = 0;
-        if (s->option != D_00306590.sound) {
-            s->option = D_00306590.sound;
+        if (s->option != gOptions.sound) {
+            s->option = gOptions.sound;
             optionChanged = 1;
         }
         compute_placed_sound_volume_pan(t->pos, D_0021C954[0], &gain, &pan);
@@ -218,17 +221,18 @@ void request_positional_sound_and_smooth_gain_pan_changes_over_four_updates_cand
             s->pan = s->panTarget;
         }
         if (update != 0) {
-            change_linked_sound_descriptor_events(2, (u16)s->id, 0, s->gain, s->pan, 0x2000);
+            change_bank_sound(2, (u16)s->id, 0, s->gain, s->pan, 0x2000);
         }
         return;
     }
 }
 
-/* Starts motion from frame start, blending over 10 frames in action 1; the same motion just
-   runs on. */
+/* Starts a motion from the given frame, blended over 10 frames in action 1, unless it is playing already, in which
+   case the animation just goes on.
+   File 2 only. */
 void select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30(Thing *t, s32 motion, f32 start) {
     f32 blend = 0.0f;
-    s16 cur = t->unk520;
+    s16 cur = t->motion;
 
     if (cur != motion) {
         if (t->act[0] == 1) {
@@ -240,8 +244,9 @@ void select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30(Th
     }
 }
 
-/* Starts a step in its first phase and steps the animation in its second. */
-void func_006F1A40(Thing *t) {
+/* Step that starts motion 2 in its first phase and keeps the animation going in its second.
+   File 2 only. */
+void Enemy_PlayMotion2Step(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -253,11 +258,12 @@ void func_006F1A40(Thing *t) {
     }
 }
 
-/* Starts the given motion (with a blend unless the actor is in action 0) or ticks it when it is already playing. */
+/* Starts the given motion (blended, unless the enemy is in action 0) or lets it go on when it is playing already.
+   File 2 only. */
 void func_006F1F50(Thing *t, s32 motion) {
-    f32 blend = 10.0f * (f32)D_0023BF7C;
+    f32 blend = 10.0f * (f32)gFrameStep;
 
-    if (t->unk520 != motion) {
+    if (t->motion != motion) {
         if (t->act[0] == 0) {
             blend = 0.0f;
         }
@@ -267,11 +273,12 @@ void func_006F1F50(Thing *t, s32 motion) {
     tick_actor_animation_tracks_candidate(t, 1.0f);
 }
 
-/* Saves the actor's previous position and rotation, then runs its action handler. */
-void func_0070A0A0(ActorF2 *a) {
-    a->unk546 = 0x17;
-    a->unk32 = 0xFF;
-    a->unkBBD = 1;
+/* Runs one frame of this enemy: saves its previous position and angles, then runs the handler for its action.
+   File 2 only. */
+void Enemy_RunFrameSavingPlace(ActorF2 *a) {
+    a->moveFlags = 0x17;
+    a->noHitTimer = 0xFF;
+    a->noFloor = 1;
     *(Pos3 *)a->prevPos = *(Pos3 *)a->pos;
     *(Rot4 *)a->prevRot = *(Rot4 *)a->rot;
     D_00750340[a->act[0]](a);

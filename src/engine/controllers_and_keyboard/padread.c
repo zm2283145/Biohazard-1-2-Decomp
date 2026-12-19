@@ -8,27 +8,28 @@ double atan2(double y, double x);
 double sqrt(double x);
 
 extern u8 D_0023BAAC;           /* a controller of a known type is in */
-extern u32 D_00223790[];        /* the game's button bits, in libpad2 order */
+extern u32 gPadButtonBits[];        /* the game's button bits, in libpad2 order */
 
 void read_pad_port0(void);
 extern f32 D_00239CAC;      /* stick scale */
 extern f32 D_00239CB0;      /* 2 pi */
-extern u8 D_002136B0[];     /* direction bits for 16 angles */
-extern u8 D_002136A0[];         /* d-pad: opposite directions cancel */
+extern u8 gStickDirectionBits[];     /* direction bits for 16 angles */
+extern u8 gDpadCancelTable[];         /* d-pad: opposite directions cancel */
 extern u8 D_0023BADC;
-extern u8 D_0023BAE0;
+extern u8 gFixedAnalogSwitch;
 s32 decode_controller_packet(s32 port);
 s32 scePad2GetState(s32 socket);
 s32 scePad2Read(s32 socket, u8 *data);
 s32 scePad2GetButtonProfile(s32 socket, u8 *profile);
 s32 sceVibGetProfile(s32 socket, u8 *info); /* libdbc: actuator info */
 s32 sceVibSetActParam(s32 socket, s32 n, u8 *mode, s32 len, u8 *data); /* libdbc: send actuator data */
-extern PadMap D_00213620[16]; /* map for a digital pad */
-extern PadMap D_002135A0[16]; /* map for an analog pad */
-void service_input_device_init(s32 port);
-s32 convert_raw_stick_axis_deadzone(u32 v);
+extern PadMap gDigitalPadMap[16]; /* map for a digital pad */
+extern PadMap gAnalogPadMap[16]; /* map for an analog pad */
+void read_pad_socket(s32 port);
+s32 scale_stick_axis(u32 v);
 
-/* Updates a pad's button state: previous, current, newly pressed, newly released and changed. */
+/* Updates a pad's button state: previous, current, newly pressed, newly released and changed.
+   Both games. */
 // src: MH1 0x0018EFD0
 void flupdate_pad_button_data(Input *in, u32 buttons) {
     in->prev = in->cur;
@@ -38,12 +39,13 @@ void flupdate_pad_button_data(Input *in, u32 buttons) {
     in->changed = in->pressed | in->released;
 }
 
-/* Counts how many frames each of 24 buttons has been held, up to 255. */
-void tick_24_saturating_raw_button_hold_bytes(Input *in) {
+/* Counts how many frames each of 24 buttons has been held, up to 255.
+   Both games. */
+void count_button_hold_frames(Input *in) {
     s16 i;
 
     for (i = 0; i < 24; i++) {
-        if (in->cur & D_00223790[i]) {
+        if (in->cur & gPadButtonBits[i]) {
             if (*(u8 *)&in->hold[i] != 0xFF) {
                 (*(u8 *)&in->hold[i])++;
             }
@@ -53,35 +55,40 @@ void tick_24_saturating_raw_button_hold_bytes(Input *in) {
     }
 }
 
-/* Copies port 0's state into the game's controller view and updates its buttons. */
+/* poll_port0_pad: poll port 0 controller.
+   Reads pad port 0 and updates the game's input record: known-pad flag, sticks, buttons, edges and hold counts. The
+   input record is the first of gPadInputPorts.
+   Both games. */
+/* match: needs `#pragma opt_propagation off` (set when matched; not re-tried in the review). */
 #pragma push
 #pragma opt_propagation off
-void copy_port0_pad_state(void) {
+void poll_port0_pad(void) {
     Input *in;
     PadInfo *p;
 
     read_pad_port0();
-    p = &D_00292D80[0];
+    p = &gPadStates[0];
     D_0023BAAC = 0;
-    D_0023BAB8->status = p->status;
-    D_0023BAB8->flags = p->flags;
-    D_0023BAB8->type = p->type;
-    *(f32 *)D_0023BAB8->id = *(f32 *)&p->port;
-    in = D_0023BAB8;
+    gPadInputPorts->status = p->status;
+    gPadInputPorts->flags = p->flags;
+    gPadInputPorts->type = p->type;
+    *(f32 *)gPadInputPorts->id = *(f32 *)&p->port;
+    in = gPadInputPorts;
     if (in->type != 0 && in->type != 0x8000) {
         D_0023BAAC++;
     }
-    p = &D_00292D80[0];
+    p = &gPadStates[0];
     in->right = p->right;
     in->left = p->left;
     flupdate_pad_button_data(in, p->buttons);
-    tick_24_saturating_raw_button_hold_bytes(D_0023BAB8);
-    D_0023BAB8->pressed2 = D_0023BAB8->pressed;
+    count_button_hold_frames(gPadInputPorts);
+    gPadInputPorts->pressed2 = gPadInputPorts->pressed;
 }
 #pragma pop
 
-/* A stick axis (0-255) to -127..127, with a dead zone from 88 to 167. */
-s32 convert_raw_stick_axis_deadzone(u32 v) {
+/* A stick axis (0-255) to -127..127; the bytes 87 to 168 give 0 (the dead zone).
+   Both games. */
+s32 scale_stick_axis(u32 v) {
     f32 f = v;
 
     if (f >= 128.0f) {
@@ -99,7 +106,9 @@ s32 convert_raw_stick_axis_deadzone(u32 v) {
     return f;
 }
 
-/* A stick's angle and how far it's pushed; below `dead` it counts as centred. */
+/* A stick's angle and how far it's pushed; below `dead` it counts as centred.
+   Both games. */
+/* match: needs `#pragma opt_propagation off` (set when matched; not re-tried in the review). */
 #pragma push
 #pragma opt_propagation off
 void compute_stick_angle_and_magnitude(PadStick *s, s16 dead) {
@@ -132,16 +141,20 @@ void compute_stick_angle_and_magnitude(PadStick *s, s16 dead) {
 }
 #pragma pop
 
-/* Turns an analog stick position into one of eight directions, or 0 when it is near the centre. */
+/* Returns the direction bits of a stick pushed past 37, picked from 16 slices of its angle; 0 near the centre.
+   Both games. */
 // src: MH1-SYM 0x00195670
 u8 lever_analog_to_digital(PadStick *s) {
     if (s->mag < 0x25) {
         return 0;
     }
-    return D_002136B0[(u32)(s->angle / 22.5f)];
+    return gStickDirectionBits[(u32)(s->angle / 22.5f)];
 }
 
-/* Reads port 0 into D_00292D80: d-pad cleanup, stick angles and their direction bits. */
+/* read_pad_port0: read controller port 0.
+   Reads port 0 into gPadStates: d-pad cleanup, stick angles and their direction bits.
+   Both games. */
+/* match: needs `#pragma opt_propagation off` (set when matched; not re-tried in the review). */
 #pragma push
 #pragma opt_propagation off
 void read_pad_port0(void) {
@@ -152,10 +165,10 @@ void read_pad_port0(void) {
 
     if (decode_controller_packet(0) != 0) {
 
-        p = &D_00292D80[0];
-        dz = &D_0023BAE8[0];
+        p = &gPadStates[0];
+        dz = &gPadDeadZones[0];
         p->vibrate = ps2slot[0].vibrate;
-        p->buttons = (p->buttons & 0xFFF0) | D_002136A0[p->buttons & 0xF];
+        p->buttons = (p->buttons & 0xFFF0) | gDpadCancelTable[p->buttons & 0xF];
         compute_stick_angle_and_magnitude(&p->right, dz->y);
         compute_stick_angle_and_magnitude(&p->left, dz->z);
         r = lever_analog_to_digital(&p->right) & 0xFF;
@@ -163,28 +176,29 @@ void read_pad_port0(void) {
         p->buttons |= r << 16;
         p->buttons |= l << 20;
     }
-    D_0023BADC = D_0023BAE0;
+    D_0023BADC = gFixedAnalogSwitch;
 }
 #pragma pop
 
 #ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
    differently from the original (the original unrolls the copies) */
-/* Read a socket: connect, read the button profile once, then the buttons and sticks every frame. */
-void service_input_device_init(s32 port) {
-    PadData *raw = &D_00292D40[port];
+/* Read a socket: connect, read the button profile once, then the buttons and sticks every frame.
+   Both games. */
+void read_pad_socket(s32 port) {
+    PadData *raw = &gPadRawData[port];
     PadPort *pp;
     u8 prof[4];
     u8 info[4];
     u8 d[0x20];
     s32 i;
 
-    *raw = D_00292D20[port];
+    *raw = ps2pad_backup[port];
     pp = &ps2slot[port];
     switch (scePad2GetState(pp->socket)) {
     case 1:
         pp->state = 2;
         if (pp->tries == 0) {
-            *raw = D_00292D00;
+            *raw = ps2pad_clear;
             if (scePad2GetButtonProfile(pp->socket, prof) < 0) {
                 return;
             }
@@ -203,24 +217,24 @@ void service_input_device_init(s32 port) {
             }
             switch (pp->kind) {
             case 0:
-                D_00292D80[port].type = 1;
-                D_00292D80[port].flags = 0;
+                gPadStates[port].type = 1;
+                gPadStates[port].flags = 0;
                 for (i = 0; i < 16; i++) {
-                    D_00292C80[port][i] = D_00213620[i];
+                    gPadButtonMaps[port][i] = gDigitalPadMap[i];
                 }
                 break;
             case 1:
-                D_00292D80[port].type = 1;
-                D_00292D80[port].flags = 0x60;
+                gPadStates[port].type = 1;
+                gPadStates[port].flags = 0x60;
                 for (i = 0; i < 16; i++) {
-                    D_00292C80[port][i] = D_002135A0[i];
+                    gPadButtonMaps[port][i] = gAnalogPadMap[i];
                 }
                 break;
             case 2:
-                D_00292D80[port].type = 1;
-                D_00292D80[port].flags = 0x73;
+                gPadStates[port].type = 1;
+                gPadStates[port].flags = 0x73;
                 for (i = 0; i < 16; i++) {
-                    D_00292C80[port][i] = D_002135A0[i];
+                    gPadButtonMaps[port][i] = gAnalogPadMap[i];
                 }
                 break;
             }
@@ -257,14 +271,14 @@ void service_input_device_init(s32 port) {
             case 0:
                 break;
             default:
-                *raw = D_00292D00;
+                *raw = ps2pad_clear;
                 break;
             }
             if (pp->vibTimer != 0 && --pp->vibTimer == 0) {
                 flPADShockSet(port, 0, 0);
             }
         }
-        D_00292D80[port].status = pp->state;
+        gPadStates[port].status = pp->state;
         return;
     case 0:
         pp->state = 1;
@@ -278,15 +292,17 @@ void service_input_device_init(s32 port) {
     pp->vibrate = 0;
     pp->profile = 0;
     pp->actuators = 0;
-    *raw = D_00292D00;
-    D_00292D80[port].type = 0;
-    D_00292D80[port].flags = 0;
-    D_00292D80[port].status = pp->state;
+    *raw = ps2pad_clear;
+    gPadStates[port].type = 0;
+    gPadStates[port].flags = 0;
+    gPadStates[port].status = pp->state;
 }
 #endif
 
-/* This frame's buttons and sticks for a port. */
-#ifdef NON_MATCHING   /* not matching: 153 of 205 words differ. With convert_raw_stick_axis_deadzone static the frame, calls and copy loop agree; what is left is register choice (the original keeps port*32 in a2 and the PadData pointer in a3, ours uses v1/a1) and the original shares one 'return 1' tail */
+/* Reads a port's data for this frame: flips the active-low buttons, maps the hardware bits to the game's bits through
+   the pad's map, and scales the sticks.
+   Both games. */
+#ifdef NON_MATCHING   /* not matching: 153 of 205 words differ. With scale_stick_axis static the frame, calls and copy loop agree; what is left is register choice (the original keeps port*32 in a2 and the PadData pointer in a3, ours uses v1/a1) and the original shares one 'return 1' tail */
 s32 decode_controller_packet(s32 port) {
     s32 i;
     u32 b;
@@ -294,20 +310,20 @@ s32 decode_controller_packet(s32 port) {
     if (ps2slot[port].state == 0) {
         return 0;
     }
-    service_input_device_init(port);
-    if (D_00292D40[port].status == 0xFF) {
-        D_00292D80[port].buttons = 0;
-        D_00292D80[port].right.x = 0;
-        D_00292D80[port].right.y = 0;
-        D_00292D80[port].left.x = 0;
-        D_00292D80[port].left.y = 0;
+    read_pad_socket(port);
+    if (gPadRawData[port].status == 0xFF) {
+        gPadStates[port].buttons = 0;
+        gPadStates[port].right.x = 0;
+        gPadStates[port].right.y = 0;
+        gPadStates[port].left.x = 0;
+        gPadStates[port].left.y = 0;
         return 1;
     }
-    if (D_00292D80[port].type != 0 && !(D_00292D80[port].type & 1)) {
-        D_00292D80[port].type = 0x8000;
+    if (gPadStates[port].type != 0 && !(gPadStates[port].type & 1)) {
+        gPadStates[port].type = 0x8000;
     }
-    D_00292D40[port].buttons = ~D_00292D40[port].buttons;
-    switch (D_00292D80[port].type) {
+    gPadRawData[port].buttons = ~gPadRawData[port].buttons;
+    switch (gPadStates[port].type) {
     case 0x01:
     case 0x02:
     case 0x04:
@@ -316,60 +332,68 @@ s32 decode_controller_packet(s32 port) {
     case 0x20:
         b = 0;
         for (i = 0; i < 16; i++) {
-            if (D_00292D40[port].buttons & D_00292C80[port][i].mask) {
-                b |= D_00223790[i];
+            if (gPadRawData[port].buttons & gPadButtonMaps[port][i].mask) {
+                b |= gPadButtonBits[i];
             }
         }
-        D_00292D80[port].buttons = b;
-        if (D_00292D80[port].flags & 0x20) {
-            D_00292D80[port].right.x = convert_raw_stick_axis_deadzone(D_00292D40[port].stick[2]);
-            D_00292D80[port].right.y = convert_raw_stick_axis_deadzone(D_00292D40[port].stick[3]);
+        gPadStates[port].buttons = b;
+        if (gPadStates[port].flags & 0x20) {
+            gPadStates[port].right.x = scale_stick_axis(gPadRawData[port].stick[2]);
+            gPadStates[port].right.y = scale_stick_axis(gPadRawData[port].stick[3]);
         }
-        if (D_00292D80[port].flags & 0x40) {
-            D_00292D80[port].left.x = convert_raw_stick_axis_deadzone(D_00292D40[port].stick[0]);
-            D_00292D80[port].left.y = convert_raw_stick_axis_deadzone(D_00292D40[port].stick[1]);
+        if (gPadStates[port].flags & 0x40) {
+            gPadStates[port].left.x = scale_stick_axis(gPadRawData[port].stick[0]);
+            gPadStates[port].left.y = scale_stick_axis(gPadRawData[port].stick[1]);
         }
-        D_00292D20[port] = D_00292D40[port];
-        D_00292D20[port].buttons = ~D_00292D20[port].buttons;
+        ps2pad_backup[port] = gPadRawData[port];
+        ps2pad_backup[port].buttons = ~ps2pad_backup[port].buttons;
         break;
     default:
-        D_00292D80[port].buttons = 0;
-        D_00292D80[port].right.x = 0;
-        D_00292D80[port].right.y = 0;
-        D_00292D80[port].left.x = 0;
-        D_00292D80[port].left.y = 0;
+        gPadStates[port].buttons = 0;
+        gPadStates[port].right.x = 0;
+        gPadStates[port].right.y = 0;
+        gPadStates[port].left.x = 0;
+        gPadStates[port].left.y = 0;
         break;
     }
     return 1;
 }
 #endif
 
-/* Stores the setting that fixes the analog mode. */
+/* Stores the switch that locks the pads to analog mode.
+   Both games. */
 // src: MHG 0x00157870
 void tarPADFixedAnalogSelectSwitch(u8 v) {
-    D_0023BAE0 = v;
+    gFixedAnalogSwitch = v;
 }
 
-/* Stores the setting that fixes the analog mode (calls tarPADFixedAnalogSelectSwitch). */
+/* flPADFixedAnalogSelectSwitch: Capcom's low-level library, controller fixed analog select switch.
+   Sets the analog lock; the same as tarPADFixedAnalogSelectSwitch. File 1 only: File 2's twin is
+   forward_analog_select_switch (own1_f2.c).
+   File 1 only. */
 void flPADFixedAnalogSelectSwitch(u8 v) {
     tarPADFixedAnalogSelectSwitch(v);
 }
 
-/* Returns the stored analog mode setting. */
+/* Returns 1 when a controller of a known type is in port 0, else 0. Capcom's name for it is get_analog_mode, but it
+   does not read the analog mode.
+   Both games. */
 // src: MHG 0x00151CB0
-u8 get_analog_mode(void) {
+u8 is_known_pad_in_port0(void) {
     return D_0023BAAC;
 }
 
-/* Boot: wait while a controller is still being identified; then how many known ones are in. */
-s32 wait_for_controller_identify(void) {
+/* Boot check, called each frame: -1 while the pad in port 1 is still being identified; otherwise turns the analog lock
+   on and returns 1 when a known pad is in, else 0. File 1 only: File 2's twin is check_first_pad_ready (own2_f2.c).
+   File 1 only. */
+s32 poll_pad_identify(void) {
     u8 i;
 
     for (i = 0; i < 1; i++) {
-        if (D_0023BAB8[i].status == 2) {
+        if (gPadInputPorts[i].status == 2) {
             return -1;
         }
     }
     flPADFixedAnalogSelectSwitch(1);
-    return (s8)get_analog_mode();
+    return (s8)is_known_pad_in_port0();
 }

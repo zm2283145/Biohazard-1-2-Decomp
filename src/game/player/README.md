@@ -12,12 +12,60 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|---|
 | [commands/](commands) | Starting, refusing and cancelling a character's actions | 79 |
 | [hurt/](hurt) | Falling, getting up, being shoved and dying | 25 |
-| [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 84 |
+| [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 88 |
 | [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 79 |
 | [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 99 |
 | [struggle/](struggle) | Breaking free of a grab (button mashing) | 40 |
 
 ## Files here
+
+### [char_align_action30to_goal.c](char_align_action30to_goal.c)
+
+| Function | What it does |
+|---|---|
+| `Char_AlignAction30ToGoal` |  |
+
+### [char_bind_face_motion_slot.c](char_bind_face_motion_slot.c)
+
+| Function | What it does |
+|---|---|
+| `Eff_StepFollowCurveSix` | Ramps a follow effect's opacity and y-scale over 300 frames while stepping two looped key curves |
+| `Eff_StepFollowCurveSeven` | Ramps a follow effect's opacity and y-scale up to 1.5 over 400 frames while stepping two looped key curves |
+| `Char_BindFaceMotionSlot` |  |
+
+### [char_enter_down_or_dead.c](char_enter_down_or_dead.c)
+
+| Function | What it does |
+|---|---|
+| `Char_EnterDownOrDead` | Enters downed state (or action 4 death when idle) after clearing poison/bleed and setting the down timer |
+
+### [char_step_scripted_offset.c](char_step_scripted_offset.c)
+
+| Function | What it does |
+|---|---|
+| `OffsetValF32` | Preserves float expression evaluation order before accumulating into pos |
+| `OffsetValS16` | Preserves short expression evaluation order before accumulating into rot |
+| `Char_StepScriptedOffset` | Steps a scripted motion's pending 0x23 request, chest bone interpolation, and local displacement vector |
+
+### [eff_step_parent_delayed_uv_grid.c](eff_step_parent_delayed_uv_grid.c)
+
+| Function | What it does |
+|---|---|
+| `Eff_StepParentDelayedUvGrid` | Caches a follow effect's parent position and steps its 2x4 UV grid every two frames after a 22-frame delay |
+
+### [npc_dispatch_command_step.c](npc_dispatch_command_step.c)
+
+| Function | What it does |
+|---|---|
+| `Npc_DispatchCommandStep` | @bug: case 0 lacks a break and falls into case 1, and case 2's hurt/dead branch falls into case 3 |
+
+### [npc_step_motion_eight_idle_f1.c](npc_step_motion_eight_idle_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Npc_StepMotionEightIdle` | Starts movement way 8 with request 0x640 when the NPC's 0x114C flag is set, then returns to way 0 once done |
 
 ### [player.c](player.c)
 
@@ -32,7 +80,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Player_StepHeldStill` | Our player's control step while it is held still (ST_HOLD): hidden, or shown standing (action 4, 1) |
 | `Face_LinkBones` | Links the face's bones (a list ended by 0xFF) to their parents |
 | `Char_LinkFace` | Links the bones of the character's face, picked by kind, costume, NPC model and the zombie form (0x54D); nothing for a character without one (0xFF) |
-| `hit_cap_pk` | Turns face n's eyes: each bone of each eye toward a point ahead of the head, pulled by its motion and drifting (0xE58), within its limits |
+| `hit_cap_pk` |  |
 | `hit_sphr_sphr` | Whether spheres (a, ra) and (b, rb) touch |
 | `Char_StepMove` | A character's move for the frame (ours, or anyone's with D_0048BF88): the step itself (Char_MoveCollSphere, noting how far it went in 0xCF4), the floor it ends ... |
 | `S16Val` | An s16 read into a local: the call loads it before its other arguments (as the original does) |
@@ -91,10 +139,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Char_StepWalk` | Action 1, steps 3-5: walking (turning left 4, right 5), its motion 0x2003 at the walking speed |
 | `Char_StepTurnRound` | Action 1, step 0x15 (?): turning round on the spot (motion 0x200A, then 0x200B), then standing |
 | `Char_StepRun` |  |
-| `Char_StepWalkLayer` | Steps an extra motion layer along with the main one (twice as fast with D_30659C set) |
-| `OffsetValF32` | Preserves float expression evaluation order before accumulating into pos |
-| `OffsetValS16` | Preserves short expression evaluation order before accumulating into rot |
-| `Char_StepScriptedOffset` | Steps a scripted motion's pending 0x23 request, chest bone interpolation, and local displacement vector |
+| `Char_StepWalkLayer` | Steps an extra motion layer along with the main one (twice as fast with gOptionsHalfRate set) |
 | `Char_StepTakeInHand` | Action 1/0x2F: taking item unkC7F in hand (Char_StartUseItem): (0) the motion, the item into the hand (or put away if it's the one held), its effect's frames; ... |
 
 Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`, `Coll_SphereCapsule`, `Char_UpdateHangingBones`, `Char_FaceType`, `Char_FaceForm`, `Char_UpdateFace`, `Char_GetStepTo`, `Char_TiltToGround`, `Char_StepNetPush`, `Char_PlaceHandItem`, `Char_GetTurnSpeed`, `Char_StepPickUp`, `Char_StepDoor`, `Char_StepToDoorSpot`, `Char_SlideToDoorSpot`.
@@ -125,7 +170,6 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 | `steer_motion_seven` | Walks to one of five fixed script positions chosen by idx; when within 100 units, publishes the transition message and advances the class 64 script phase |
 | `steer_motion_two` | Walks to the fixed script position (D_006FB840); within 100 units it publishes the transition message and advances the class 64 script phase |
 | `return_zero_o2_terminal_adapter` | Returns 0 |
-| `Npc_StepMotionEightIdle` | Starts movement way 8 with request 0x640 when the NPC's 0x114C flag is set, then returns to way 0 once done |
 
 ### [player_f2.c](player_f2.c)
 
@@ -157,7 +201,7 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 | `func_0055E5E0` | Sets an animation track of the actor from its resource and records the chosen motion on that layer |
 | `func_0055E640` | Sets an animation track of the actor from its second resource and records the chosen motion on that layer |
 | `func_0056A560` | Keeps motion id playing on o: advances it when it is already the second motion of a character in state 1, otherwise starts it (with a slower blend for 0x15F) |
-| `func_0058D9D0` | Starts motion id on o unless it is already the current one, which it then just advances |
+| `Char_StartMotionIfNew` | Starts motion id on o unless it is already the current one, which it then just advances |
 | `func_005D5510` | Starts motion 2, then runs the actor's next step when the animation ends |
 | `func_00601D60` | Returns 0 |
 | `func_00601D70` | Returns 0 |
@@ -255,7 +299,6 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 | `select_scripted_animation_tick_factor_one_or_half_from_b40` | The animation speed: 1, or a half while byte 0xB40 is set |
 | `select_scripted_blend_duration_factor_one_or_two_from_b40` | The factor for blend times: 1, or 2 while byte 0xB40 is set |
 | `reset_room_entity_payload_and_owner_change_queue_counts` |  |
-| `Char_EnterDownOrDead` | Enters downed state (or action 4 death when idle) after clearing poison/bleed and setting the down timer |
 
 Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window`.
 
@@ -286,12 +329,10 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `lookup_actor_current_descriptor_motion_variant_entry_candidate` | lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate with o's motion set (0x518) |
 | `evaluate_curve_matrix` | Sets the owner's matrix from six curves at a time (translation x y z, then rotation x y z); returns 1 once a curve has run out of keys |
 | `update_ramp_follow_effect` | Update of a follow effect: for its first 600 frames a scalar rises from 0 to 75/256, then it eases to 128/256 over 200 frames and stays at 0.5; two other ... |
-| `Eff_StepFollowCurveSix` | Ramps a follow effect's opacity and y-scale over 300 frames while stepping two looped key curves |
-| `Eff_StepFollowCurveSeven` | Ramps a follow effect's opacity and y-scale up to 1.5 over 400 frames while stepping two looped key curves |
 | `advance_uv_grid` | Steps a texture sheet by one frame: after an initial delay it moves one cell every interval frames, a column along u and a row along v, and starts again from ... |
 | `func_005C1060` | Whether player p may open the map now (in one of its plain standing or moving actions): 0 no, 1 yes, 2 yes but hurt (status 0x480) |
 | `dispatch_actor_61c3e0_motion_primary_track_sound_crossings_candidate` | Plays the sounds of the 61c3e0 actor's primary motions as their listed frames pass |
-| `sample_actor_category_cdd_reduction_at_global_byte_cadence_candidate` | Every 10th frame (every 5th with D_0030659C set) returns 10 with the character's chance in percent (D_006E6C30), else 0 |
+| `sample_actor_category_cdd_reduction_at_global_byte_cadence_candidate` | Every 10th frame (every 5th with gOptionsHalfRate set) returns 10 with the character's chance in percent (D_006E6C30), else 0 |
 | `choose_actor_gauge_flag` | Sets or clears flag 0x800000 of a computer-controlled partner at random, with the chance (in percent) the character table gives; every other actor always gets ... |
 | `set_actor_d90_target_xyz` | Starts a push of the actor to p over n frames (one at least), without a step or a turn yet |
 | `advance_actor_ce8_highbyte_increase_candidate` | Counts down the actor's colour fade and raises its colour value by a step each call; at the end, clears the fade flag |
@@ -311,7 +352,6 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `func_0063FC40` | Goes through a door from where it stands: plays motion 0x205D (step 0x44) or 0x205E for the frames the door type's row gives, then fades out and changes room |
 | `actor_action_six_secondary_initialize_and_tick` | Runs action 6, a scripted motion: clears the movement and the motion layers at step 0, shows the actor at step 1, then plays the script's motion and its ... |
 | `func_0064A670` | Empties the tables at 0x70F670, 0x70F770 and 0x70F7B0 and sets the first word of 0x70F670 to the options' word at 0x74 plus 0x6000 |
-| `Char_BindFaceMotionSlot` |  |
 | `dispatch_actor_67ce70_primary_motion_sound_variant_and_collision_crossings_candidate` | Plays the sounds, variant sounds and collision events of the 67ce70 actor's motions as their listed frames pass |
 | `apply_received_scene_ack_tuple_for_packet_sender_candidate` | A player told us it got an item (byte 2 who, byte 4 on which): marks it, online only |
 | `unregister_first_room_entity_matching` | Removes the first room entity with the given kind and id from the registry |
@@ -338,7 +378,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `service_scene_record_request` | Runs the update for a scene record by its type |
 | `service_auxiliary_descriptor_delayed` | A thing mark's step: 1 places it after its wait, 2 moves it round 7 spots every 150 frames |
 | `service_compact_record_delayed_route` | An enemy mark's step: 1 after its wait, 3  |
-| `dispatch_scene_record_operation` | The scenario's own handler for a mark (by D_00306590.scenario); 0 when it has none |
+| `dispatch_scene_record_operation` | The scenario's own handler for a mark (by gOptions.scenario); 0 when it has none |
 | `send_or_apply_scenario_flag_owner_byte` | Sets a scenario flag's owner byte and, in an online session, sends the change to the others |
 | `request_or_release_timed_claim_slot_using_local_session_owner` | Takes or releases a timed claim slot for this player and, in an online session, sends the change to the others |
 | `route_claim_slot_owner_timer_update` | Online: tells the others about a thing's holder |
@@ -348,7 +388,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `apply_pending_route_edge_values` |  |
 | `route_six_byte_type_six_two_argument` | Tells the others enemy i's unk2E (v) |
 | `route_eight_byte_type_seven_three` | Tells the others three bytes (a, b, c) as message 7 |
-| `apply_type_D_resource_notification_only` | For a message about our player (its byte 3): func_006ACE70 with its word at 4 and bytes 2 and 6 |
+| `apply_type_D_resource_notification_only` | For a message about our player (its byte 3): show_item_notice_lines with its word at 4 and bytes 2 and 6 |
 | `test_room_entity_registry_contains_kind` | Tells whether the room's registry already holds an entry with the given type and id |
 | `register_unique_room_entity_kind_and_id_in_first_free_slot` | Adds a type and id to the room's registry of 64 entries, unless it is already there |
 | `derive_entity_registry_owner` | Returns the owner of a room entity (its room's first owner plus 1), 0xFF when it has none, or 0 for unknown types |
@@ -398,8 +438,8 @@ Drafts that do not match the game yet: `service_room_entity_owner_changes_and_fl
 | `actor_action_one_state59_motion101a` |  |
 | `actor_action_one_state5a_halfturn` |  |
 | `actor_action_one_state62_class` |  |
-| `Net_SendFlagWord` | A flag word change of D_0048AFB0 (row, bit, on, col) told to the others (online) |
-| `classify_timed_claim_slot_against_local` | Mark i's state for us: 0 ours (online, only when its value is up to date), else 2 when D_0048AE30 has it, 1 when not |
+| `Net_SendFlagWord` | A flag word change of gRoomState (row, bit, on, col) told to the others (online) |
+| `classify_timed_claim_slot_against_local` | Mark i's state for us: 0 ours (online, only when its value is up to date), else 2 when gClaimTimes has it, 1 when not |
 
 Drafts that do not match the game yet: `Net_RecvFlagMsg`.
 
@@ -425,7 +465,6 @@ Drafts that do not match the game yet: `Net_RecvFlagMsg`.
 | `clear_actor_action_latches_and_send_compact_sequenced_event_candidate` | About item: online, our player tells the server (kinds 1, 3, 5 are new requests, answered in unkB34); offline those are granted at once |
 | `set_actor_room_object_reply_code` | The server's answer r (1 yes, 2 no) to player to's (1-based) item request req |
 | `classify_timed_claim_slot_with_explicit_owner_fallback` | Tells who holds a timed claim slot: 0 the owner (online: us, with its two values at 0x48AE50 and 0x48AE70 equal), 1 nobody (its value at 0x48AE30 is 0), 2 ... |
-| `Char_AlignAction30ToGoal` | Action 0x30: eases the character to its saved goal plus motion root travel, plays out the motion, and finishes |
 
 Drafts that do not match the game yet: `serialize_actor_state_message_candidate`.
 
@@ -467,8 +506,7 @@ Drafts that do not match the game yet: `serialize_actor_state_message_candidate`
 | `Npc_PlaceModel` | The NPC of a model (in this variant) is placed at (x, y, z); its map mark shown |
 | `set_inactive_auxiliary_descriptor_room_position_and_heading` | Where an unplaced NPC of a model will be: its scenario, position and heading |
 | `Npc_UnplaceModel` | The NPC of a model is no longer placed |
-| `func_00651300` | The NPC with model id (0xBB4), or NULL |
-| `Npc_DispatchCommandStep` | @bug: case 0 lacks a break and falls into case 1, and case 2's hurt/dead branch falls into case 3 |
+| `Npc_FindByModel` | The NPC with model id (0xBB4), or NULL |
 
 ### [player_9_f2.c](player_9_f2.c)
 
@@ -481,8 +519,8 @@ Drafts that do not match the game yet: `serialize_actor_state_message_candidate`
 | `func_00655D20` | Action handler of an enemy at an item pickup: step 0 starts motion 0x19 at the nearest pickup with a timer of 300 ticks |
 | `func_00655F50` | Action handler of an enemy that grows: step 0 starts motion 0x1A, sets its colour to full and its size to D_00239D14 when the motion is at frame 0, and starts ... |
 | `func_00656080` | Action handler: step 0 starts motion 3 or 4 by the action's step and attaches a contact descriptor, step 1 plays it inside the z limits D_007201F8 and ... |
-| `func_006561C0` | Action handler: step 0 starts motion 5, step 1 plays it at the speed from D_006F4DC0, keeps the actor's x position at or below 11488 and hands the actor over ... |
-| `func_00656EC0` | Action handler: step 0 starts motion 0x1F and calls func_00654000 and func_0065AA20, step 1 starts motion 1 at frame 100, and step 2 waits until func_00654140 ... |
+| `func_006561C0` | Action handler: step 0 starts motion 5, step 1 plays it at the speed from gEnemySpeeds, keeps the actor's x position at or below 11488 and hands the actor over ... |
+| `func_00656EC0` | Action handler: step 0 starts motion 0x1F and calls func_00654000 and Enemy_WakeHiddenEnemy, step 1 starts motion 1 at frame 100, and step 2 waits until ... |
 | `func_006580D0` | Action handler of a hidden enemy: step 0 hides and resets it and raises flag 1 of its set |
 | `func_00658550` | Action handler of an enemy that comes out: step 0 shows it with full health, clears its set's flags, starts motion 2 and remembers its position; step 1 clears ... |
 | `func_006F3350` | Idle action handler: step 0 starts motion 2 |
@@ -492,7 +530,7 @@ Drafts that do not match the game yet: `serialize_actor_state_message_candidate`
 | `func_006F76F0` | Moves the actor by its speed at 0x4E4 turned to its heading, scaled by its size (unless flag 8 at 0x546 skips that once) and multiplied by the factor at 0xF0 |
 | `func_006FF110` | Action handler: step 0 starts the motion numbered like the action's step, step 1 counts down the timer at 0xE while it plays, step 2 waits for the animation to ... |
 | `func_007001B0` | Action handler: step 0 finds the pose for the door (0xAD0) and picks the next step: 1 when the actor is within 40 of it and 2 when not, plus 3 for the numbers ... |
-| `func_00701450` | Action handler: step 0 sets the timer at 0xE to 180 ticks over D_24B1D0 and starts motion 5, step 1 plays it and, when the timer ends, hides the actor, goes to ... |
+| `func_00701450` | Action handler: step 0 sets the timer at 0xE to 180 ticks over gFrameStep and starts motion 5, step 1 plays it and, when the timer ends, hides the actor, goes ... |
 | `func_00704F40` | The same steps as func_006FF110 for the enemy kind that uses func_00708360 and func_00708430 |
 | `func_00706010` | The same steps as func_007001B0 for another enemy kind; it also clears the counter at 0xD66 and starts motion 3 unless motion 0x6E already plays |
 | `func_00707600` | The same steps as func_00701450 for the enemy kind that uses func_00708360, func_00707740 and func_00707800 |
@@ -513,7 +551,6 @@ Drafts that do not match the game yet: `serialize_actor_state_message_candidate`
 | `admit_cached_steering_target_inside_five_hundred_and_update_distance_band` | Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0 to 9 and 11 to 13), less than 500 away |
 | `admit_received_actor_command_by_opcode_distance_and_yaw_difference_candidate` | Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0, 1 and 3 to 14), less than 500 away |
 | `admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate` | Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (1 to 7), less than 500 away |
-| `Eff_StepParentDelayedUvGrid` | Caches a follow effect's parent position and steps its 2x4 UV grid every two frames after a 22-frame delay |
 
 ### [player_11.c](player_11.c)
 
@@ -594,6 +631,7 @@ Drafts that do not match the game yet: `request_auxiliary_actor_animation_sound_
 |---|---|
 | `initialize_actor_parity_idle_motion64` | Shows the actor, sets its start values and starts idle motion 0x64 |
 | `func_00691C40` | Plays a random idle motion with a random wait and puts the actor in substate 1 when the longer timer ends |
+| `Actor_WanderRandomly` | The actor wanders for a random time, changing its turning speed now and then and turning sharply while it touches a wall |
 
 ### [player_19.c](player_19.c)
 
@@ -619,7 +657,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 | Function | What it does |
 |---|---|
 | `func_006F4440` | Action handler of a fall: step 0 starts motion 0x1A and takes the fall's acceleration from D_249198; steps 1 and 2 add the fall speed (0xD1C) to the actor's ... |
-| `func_00657BE0` | Fade-out action handler: step 0 clears the health and sets a timer of 60 ticks (over D_24B1D0), step 1 fades the actor's alpha while it runs and then sets its ... |
+| `func_00657BE0` | Fade-out action handler: step 0 clears the health and sets a timer of 60 ticks (over gFrameStep), step 1 fades the actor's alpha while it runs and then sets ... |
 | `func_006F3760` | The idle steps of func_006F3350 (f_actions1.c) with motion 5 or 0x1B at random |
 
 ### [player_22_f2.c](player_22_f2.c)
@@ -629,7 +667,7 @@ Drafts that do not match the game yet: `Pick_Step`, `func_0070D990`.
 | Function | What it does |
 |---|---|
 | `Scr_IfPlayerTestF2` | Op 0x156 (File 2): as File 1's, with one more test: 8 passes when the player is in the game and the room that D_003065B2 names is args[3], else it falls into ... |
-| `func_00701F10` | Starts the motion on the actor with the given blend, or only advances it if it already plays that motion; same as func_00658760 with the tables D_0071A0A4 and ... |
+| `func_00701F10` | Starts the motion on the actor with the given blend, or only advances it if it already plays that motion; same as GMutant_SetMotion with the tables D_0071A0A4 ... |
 | `func_00708360` | Same as func_00701F10 with the layer table D_007501F0 |
 
 ### [player_23_f2.c](player_23_f2.c)
@@ -674,7 +712,7 @@ Drafts that do not match the game yet: `is_motion_resource_node_layout_compatibl
 
 | Function | What it does |
 |---|---|
-| `func_00557680` | Starts action 2 of a character: substate 9 with the gun raised or lowered for our own character or an NPC whose D_006E5940 entry has flag 2, otherwise substate ... |
+| `func_00557680` | Starts action 2 of a character: substate 9 with the gun raised or lowered for our own character or an NPC whose gWeapons entry has flag 2, otherwise substate 1 |
 | `func_00557760` | Stops a player's movement when it is the local one, not frozen, holding button 1 and within 20 of its target |
 | `func_0055BA70` | Decides how a wait in step 2 goes on: to step 3 once a character is in action 1, step 0xC4; no change while one is in 0xC5, 0xC8 or 0xC9; otherwise step 0xFF. ... |
 | `func_0055BB60` | A character that mashes free: joins a character waiting in step 0xC3 (as 0xC4) and returns 1; otherwise step 0 sets the count unkCDD to 0x14, then the presses ... |
@@ -746,7 +784,7 @@ Drafts that do not match the game yet: `is_motion_resource_node_layout_compatibl
 | `func_0064A530` | Finishes a head-look request: when the flag at 0xB3C bit 2 is set it clears it and re-runs Char_UpdateHeadLook (mode 0 while 0xB48 is 2, else mode 4 and the ... |
 | `consume_actor_6d_alignment_local_and_world_deltas_and_commit_matrix_candidate_0064B0F0` | Rebuilds the actor matrix from its rotation (times the quaternion at 0xD18 when 0xBA3 is set), moves the position by the local delta (rotated) plus the world ... |
 | `optionally_send_scene_ack_tuple_then_apply_local_ack_candidate` | Sends the scene acknowledgement tuple (kind 0x10 and five halfwords) when the session sub-mode is 1 or 2 and the local slot has not acknowledged, then applies ... |
-| `func_00652820` | Finds the active entry of the first list (D_0023BE04) whose character byte is who |
+| `func_00652820` | Finds the active entry of the first list (gNpcList) whose character byte is who |
 | `route_auxiliary_descriptor_room_and_parameter_type_eight_message` | Sends the descriptor's position and id with two parameter bytes as message 9 (type 8), then publishes the actor transition for the record carrying the same id |
 | `dispatch_class64_script_phases` | In room 0x64, runs the handler for the NPC's script phase (0x1150): phases 0 to 13 repeat a wait, a walk and a random motion for points 0 to 4, and 14, 20 and ... |
 | `test_actor_6d_cached_target_class_one_within_500_candidate` | Refreshes the cached offset to the target (0xCB0) and its turn (0xCC0) and returns 1 when the target is within 500 units; only for a target of class 1 and kind ... |
@@ -789,7 +827,7 @@ Drafts that do not match the game yet: `is_motion_resource_node_layout_compatibl
 | `func_0062A430` | Plays motion 7 once: picks another step when it ends, or answers a target found meanwhile |
 | `func_0062D0A0` | Starts motion 0x28, then runs the actor's next step or moves it to action 4 by its health when the animation ends |
 | `map_signed_response_kind_to_motion8_9_or_zero_and_activate` | Starts motion 8 for response 2 or 6, motion 9 for 7 and motion 0 for any other |
-| `func_00631CE0` | Sends our character's state (message 6) once after flag unkFCA is set, when the entry of D_006E5940 for what it holds has bit 8 |
+| `func_00631CE0` | Sends our character's state (message 6) once after flag unkFCA is set, when the entry of gWeapons for what it holds has bit 8 |
 | `update_held_item` | Per-frame work of the item in hand (bit 31 of the status word asked for it): clears that bit, then uses the item by the actor's class, whether the actor is the ... |
 | `restore_actor_by_mode` | Heals the actor by mode: restores its full health and/or clears its status bits 1 and 2, then sends the actor state message |
 | `func_0063ACA0` | Works out where to stand `dist` away from the point at 0x524, along the direction at 0x530, and stores that spot and the heading back toward the point (0xABC ... |
@@ -846,18 +884,18 @@ Drafts that do not match the game yet: `lookup_first_nonzero_actor_motion_varian
 | `func_005D79A0` | The same step handler for the kind that raises flag 0x10 of its set (byte 0x45) and passes the set's number to the step function |
 | `func_005D7BF0` | The same step handler for the kind that also sets flags 0x301 at 0xCB0 and, on its first step, bit 0 of byte 0x115 |
 | `func_005D8C20` | Picks the actor's next step by its variant (byte 4): 0 chooses step 9 or 2 at random, 4, 2 and 3 run their own start functions, anything else starts step 1 |
-| `func_005D9440` | Calls func_005D9860 with 2 and 4 while the actor is below 3900 on the Z axis, otherwise with 1 and 0xD |
-| `func_005D9490` | Picks the step for func_005D9860 |
+| `func_005D9440` | Calls Actor_SetAction with 2 and 4 while the actor is below 3900 on the Z axis, otherwise with 1 and 0xD |
+| `func_005D9490` | Picks the step for Actor_SetAction |
 | `func_005D97B0` | Picks the next step in action 1: step 7 when the target is more than 0x2000 to either side, a random one of two steps from a table when it is within 600 units, ... |
 | `func_005D98B0` | Arms the actor's timers for its next step: clears 0xC and 0xE, then in action 1 sets 0xE to a random wait (180 to 299 ticks for steps 1 and 0x11, 60 to 119 for ... |
-| `func_005D9DB0` | Starts motion `motion` with a 40 frame blend (16 times D_24B1D0 for motion 0x10) unless it is already playing, in which case it only advances the animation ... |
+| `Actor_ChangeMotionSlow` | Starts motion `motion` with a 40 frame blend (16 times gFrameStep for motion 0x10) unless it is already playing, in which case it only advances the animation ... |
 | `func_005DA620` | Moves an enemy that is ours to run along its room route: its set's route position is looked up from the room (in room 4 with byte 0xBBB 0) or advanced, then ... |
 | `func_005DA7D0` | The room after the set's current one on its route (D_00753180, two bytes a stop), looking from the set's route position (byte 0x40) on and wrapping after five ... |
 | `func_0060FFA0` | Shows the actor on its first step and starts motion 0x64 on every track bank; after that it advances the animation tracks |
 | `func_00620160` | When flag 0x80 of the actor's byte at 0xCEA is set and one of the buttons 0xF3F is held, sets flag 0x20, enters action 1 with motion 0x2050, sends the state ... |
 | `func_0062A6D0` | Turn step handler: step 0 picks the turn direction and motion 0x11 or 0x10 by the fourth action byte; step 1 turns the actor each frame, rerolls its step when ... |
 | `func_0062D320` | The same step handler with motion 0x27, for the kind that also sets byte 0x32 to 0xFF; it hands over to action 4, step 1 |
-| `func_0062D410` | Fade-out step handler: step 0 sets the timers to 60 ticks (over D_24B1D0); step 1 fades the actor's colour and alpha to 0 as the timer runs down, then hands ... |
+| `func_0062D410` | Fade-out step handler: step 0 sets the timers to 60 ticks (over gFrameStep); step 1 fades the actor's colour and alpha to 0 as the timer runs down, then hands ... |
 | `reroll_actor_step` | Saves the actor's action and step and restarts it in action 1: steps 0 to 3 are followed by a new one of them at random (mostly 2), any other by step 0, with ... |
 | `choose_response_action` | Picks the actor's next action from the interaction response code for its target: code 1 gives action 1 step 6 or 7 by chance; code 3 runs func_0062DDA0 when ... |
 | `func_0062E170` | Picks the actor's next step: while it has health left, restarts action 1 or hands over to func_0062E1D0 by its second action byte; otherwise starts action 4, ... |
@@ -917,7 +955,7 @@ Drafts that do not match the game yet: `lookup_first_nonzero_actor_motion_varian
 | `func_0057A6E0` | Starts the motion on all tracks when the actor is not already in it, otherwise steps the animation |
 | `func_0058C3C0` |  |
 | `func_0058D5F0` | Saves the actor's action and step, starts the given ones with their timers (func_0058D640) and sets its message number (0xC54) to 1 |
-| `func_005D9860` | Saves the actor's action and step, starts the given ones with their timers (func_005D98B0) and sets its message number (0xC54) to 1 |
+| `Actor_SetAction` | Saves the actor's action and step, starts the given ones with their timers (func_005D98B0) and sets its message number (0xC54) to 1 |
 | `func_00601BB0` | Puts the actor in action 1, step 0, with flag 0x1000 and its byte at 0xBE8 set, and sends its state to the other players |
 | `play_reaction_motion20_until_completion_then_select_health_dependent_recovery` | Plays reaction motion 0x20 and, when it ends, picks the recovery that matches the actor's health |
 | `probe_sideways_and_turn` | Traces a segment of the preset length sideways from the actor (to the left or right of `yaw` by a quarter turn); when it hits something, turns the actor ... |
@@ -935,7 +973,7 @@ Drafts that do not match the game yet: `lookup_first_nonzero_actor_motion_varian
 | `func_006491F0` |  |
 | `func_006538F0` | Hides the actor and sets its byte at 0xC9E |
 | `func_00653E60` | Hides the actor and sets its byte at 0xC9E |
-| `func_006590A0` | Saves the actor's action and step, starts the given ones with their timers (func_00659200) and sets its message number (0xC54) to 1 |
+| `Enemy_ChangeAction` | Saves the actor's action and step, starts the given ones with their timers (func_00659200) and sets its message number (0xC54) to 1 |
 | `func_0065B640` | Puts the actor in action 1, step 0xE |
 | `func_0065F590` | Online, stores the server's answer to a pick-up (0xB4C) and the request it answers (0xB4D) in player n - 1 |
 | `func_0065FDB0` | Clears the claim owner tables (File 1's initialize_claim_owner_arrays without the pending commands) |
@@ -1007,10 +1045,10 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 | `func_00657A80` | Action handler of a dead enemy: step 0 clears its health and starts motion 0x13, turning it round when it came from motion 0x18; step 1 starts motion 0x14 ... |
 | `func_00657D70` | Action handler: step 0 clears the actor's health, marks its enemy set and, in room 0xA variant 0x20, puts the actor at its fixed spot and raises event flag ... |
 | `func_006582F0` | Action handler: step 0 shows the actor, restores its full health, sends the action record and, when func_0065A7E0 accepts, starts motion 0xA, otherwise it ... |
-| `func_00658A80` | Picks the enemy's next action: remembers the current action and step, clears the phases, runs the chooser for its variant (byte 5) and arms its timers |
+| `Enemy_PickNextAction` | Picks the enemy's next action: remembers the current action and step, clears the phases, runs the chooser for its variant (byte 5) and arms its timers |
 | `func_00658F80` | Picks the enemy's next state: 1 step 0xD while it is more than 50 short of the x limit 11488, 2 step 5 when the player passes the interaction test, 2 step 6 ... |
 | `func_006594C0` | Starts the answer to a hit: remembers the player the enemy holds, passes a pending 1 at 0xB36 on to that player as 6, works out which side the player is on, ... |
-| `func_00659EA0` | Starts the given motion on the actor with the given start frame and a blend picked by the motion it comes from and goes to (20 into or out of 0x1F or from ... |
+| `Actor_ChangeMotion` | Starts the given motion on the actor with the given start frame and a blend picked by the motion it comes from and goes to (20 into or out of 0x1F or from ... |
 | `func_0065AB10` | Finds which of the three z positions in D_007201F8 is nearest to the actor, within 1000 |
 | `func_0065AC00` | When the room is ours to run and the timer at 0xD28 is spent, notes which of the three z positions the enemy is nearest to and picks action 1 step 0xB or 0xC ... |
 | `f2_func_0065B4E0` | Hides the actor, unless its variant byte at 5 is 2: while Options.scenario is 0x15 to 0x17 and the event flag numbered like the current room is set, and in ... |
@@ -1019,7 +1057,7 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 | `func_00677C70` | Walks the actor toward the point at 0xD84 and picks its next action when it is within 50 of it |
 | `func_00678A10` | Step of a slow chase: plays its motion, keeps its goal and turns toward it at a quarter of the turn limit |
 | `func_00679230` | The same steps as func_006562A0 over 20 frames, starting motion 3 when byte 0xCE2 says the place is far and motion 2 when it is near |
-| `func_00679730` | The same grab step as f2_func_0067A010, for the grab that func_00679520 (f_chase2.c) starts |
+| `func_00679730` | The same grab step as Zombie_SecondGrabHold, for the grab that Zombie_FirstGrabConnect (f_chase2.c) starts |
 | `func_006F4B70` | The same steps as func_006562A0 over 20 frames, starting motion 7 through func_006F7500 |
 | `func_006F6060` | Action handler of a fall: plays motions 0x11, 0x14 and 0x17 in turn and then goes to action 4, step 1 when its set's byte 0x44 is 1 and step 0 otherwise |
 | `func_006FF070` | Runs the handler for the actor's current step, unless byte 0xD6B is 0 and it can pick a target: then func_00702300 may start the next action when func_006FEF60 ... |
@@ -1034,7 +1072,7 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 
 | Function | What it does |
 |---|---|
-| `construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot` | Creates an auxiliary actor of kind `kind` (health, size and look from D_006E2490); mode 1 also claims one of the four attachment slots |
+| `construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot` | Creates an auxiliary actor of kind `kind` (health, size and look from gNpcModelTable); mode 1 also claims one of the four attachment slots |
 
 ### [player_36_f2.c](player_36_f2.c)
 
@@ -1056,14 +1094,14 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 | `Player_GetVirusPercent` | Returns the current player's virus percentage |
 | `test_actor_inactive_flagged_or_selected_action_one_response_states_candidate` | Tells whether the actor is hidden, flagged out, or in one of the action 1 states that must not be broken off |
 | `nudge_actor_by_surface_offset` | Carries the actor along with the room object it stands on (one whose word at 0x2C is set), unless its flags forbid it; returns whether it moved |
-| `func_00654900` | State dispatcher of an enemy's free actions: runs func_00604750, which counts how often it came close to a player, looks for a target in steps 3 to 6, 0xB and ... |
+| `func_00654900` | State dispatcher of an enemy's free actions: runs Enemy_UpdatePlayerInterest, which counts how often it came close to a player, looks for a target in steps 3 ... |
 | `func_00651660` | Runs the per-frame update of every active actor in the list that is in the local player's room |
 | `Npc_UnplaceModel` | Marks the first free record of an NPC model as not placed (File 2 skips records with the byte at 3 set) |
 | `func_006E7BD0` | Once, hands the player's actor the interaction proxy named by the job (its own position and heading become the place to stand), then waits 150 frames and ends ... |
 | `func_006F2010` | Puts the actor into its start pose: builds its matrix from its rotation, clears its counters and flags and starts action 4 (hidden) when event flag 0x55 is up, ... |
 | `func_006F5200` | Moves to the next action step, sets a blend length from the frame rate and spreads its velocity and the return to level pitch over that time |
 | `func_006F5440` | Keeps the actor at or above its floor limit, finds the floor 500 units above its position down to it, and starts func_005B29C0 when it dropped through that ... |
-| `func_006F7030` | Saves the actor's action and substate, enters a new action and substate and sets its control value (0x20 in action 10, 1 otherwise) |
+| `Enemy_EnterActionStep` | Saves the actor's action and substate, enters a new action and substate and sets its control value (0x20 in action 10, 1 otherwise) |
 | `func_006FD260` | Starts effect 12 at four positions, giving each the job's first two values, then ends the job |
 | `func_006FF560` | Returns 1 while motion 0x82 is between frame 0 and 28 or motion 0xD3 is between frame 150 and 168, otherwise 0 |
 | `func_00701590` | Samples a node's first route point, which it does not use, and updates the actor's record with a random descriptor index 0 to 7 |
@@ -1090,13 +1128,13 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 | `func_005D5890` | Starts motion 0xC, then sends the actor to action 1, substate 6 when the animation ends |
 | `func_005D7A70` | Starts motion 0x15 and clears the actor's counter, then runs its next step when the animation ends |
 | `init_actor_frame_counts` | In step 0 sets the byte at 0xCE5 to 30 and the timer at 0x12 to half a second (15 or 30 frames, by the 30-frames option); always returns 0 |
-| `tick_owner_floor_effect` | Render work that, while its owner is flagged 2, in this room and above the height at 0x184 (tested when unk188 is 1), creates effect 7 at the owner's floor ... |
-| `func_0062AAB0` | Walks after the target in motion 8: turns toward the goal (or the target, when D_24B128 is 0) by at most unkBDA a frame, and answers the target when the wait ... |
-| `func_0062AC70` | Walks after the target in motion 9: turns toward the goal (or the target, when D_24B128 is 0) by at most unkBDC a frame, and answers the target when the wait ... |
+| `Effect_SpawnUnderOwnerPeriodically` | Render work that, while its owner is flagged 2, in this room and above the height at 0x184 (tested when unk188 is 1), creates effect 7 at the owner's floor ... |
+| `func_0062AAB0` | Walks after the target in motion 8: turns toward the goal (or the target, when gNavNodeCount is 0) by at most unkBDA a frame, and answers the target when the ... |
+| `func_0062AC70` | Walks after the target in motion 9: turns toward the goal (or the target, when gNavNodeCount is 0) by at most unkBDC a frame, and answers the target when the ... |
 | `dispatch_step_62D530` | Runs the handler for the actor's current step after setting the actor's flags and, on the first tick, its full colour |
 | `load_spawn_table_and_place_actors` | Loads the table of start positions and places every active actor that has not started yet at the position and heading its slot names |
 | `func_006511E0` | Takes one thing out of the room's thing list, queues it in D_00386BA0 (up to 10) and clears its 0x1180 bytes, keeping its kind |
-| `func_00652820` | Finds the active entry of the first list (D_0023BE04) whose character byte is who |
+| `func_00652820` | Finds the active entry of the first list (gNpcList) whose character byte is who |
 | `func_006757F0` | Starts the actor's chosen motion (re-picking it unless the actor came from the matching state) and clears its counters |
 | `func_006783F0` | Moves to the next phase and starts motion 0x13 |
 | `f2_func_00678E60` | Plays motion 0x13 and waits for the target to be near, then counts down a wait and moves the actor to action 4 |
@@ -1131,7 +1169,7 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 | `dispatch_scene_record_operation` | Runs the scene's own record operation for the five scenes (6, 10, 15, 26 and 40) that have one |
 | `func_00579820` | Updates the enemy's interest in the players, shows it in full colour on its first frame, runs the handler for its substate and turns model bone 3 one step ... |
 | `func_00579BE0` | Shows the enemy in full colour on its first frame, runs the handler for its substate and turns model bone 3 one step back |
-| `func_0057A4D0` | Clears the enemy's wait; in action 4, substate 0 it gets the wait D_0048C01A's difficulty gives for byte 0xC47 |
+| `func_0057A4D0` | Clears the enemy's wait; in action 4, substate 0 it gets the wait gGameDifficulty's difficulty gives for byte 0xC47 |
 | `func_0057E600` | Takes the cached candidate as the target when it is a player or an enemy (class 0 or 1) and answers 1, else clears byte 0xB36 and answers 0 |
 | `Thing_RunDash` | Dashes ahead in motion 0xA with its contact bodies attached |
 | `Thing_RunStrike` | Strikes with the contact bodies attached for the length of the motion; when the hit lands it goes to action 1, substate 0xF (before frame 60 of the motion) or ... |
@@ -1166,22 +1204,6 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 
 Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window`, `construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot`.
 
-### [player_40_f2.c](player_40_f2.c)
-
-**File 2 only.**
-
-| Function | What it does |
-|---|---|
-| `func_0065A590` | Sends a variant 0 enemy (byte 5) after the nearest item pickup: state 1 step 7 when it is over 200 away, 8 over 50 and 9 closer |
-| `func_00658000` | State dispatcher: on the first step it shows the enemy at its type's size and sets its collision mask and its value from D_00720940; every frame it runs the ... |
-| `func_00658CF0` | Picks the enemy's next state: 2 when the player passes the interaction test within the distance at 0xBD4 |
-| `func_0065AA20` | For the enemy whose variant byte at 5 is 2: finds the first enemy of kind 0x12 and type 1 (0xBD2) that waits in set state 4 with its set's timer off, sets its ... |
-| `func_00678580` | Second step of following a target that has status flag 0x800: walks to within 10 of the point at 0xC60 while turning to the heading at 0x9A, and starts motion ... |
-| `func_00678650` | Third step of following a target that has status flag 0x800: plays motion 0x32 out and starts motion 0x33, keeping within 10 of the point at 0xC60 |
-| `func_00679520` | Grab step: waits for the target to reach state 0xB0 (byte 0x54B), then starts motion 0x1D, works out the move to its place beside the target, spread over five ... |
-| `func_00679640` | Grab step: makes the move func_00679520 worked out, a fifth a frame, and starts motion 0x1F when motion 0x1D ends |
-| `func_00679990` | Holding step: keeps the enemy at its place beside the target |
-
 ### [player_41_f2.c](player_41_f2.c)
 
 **File 2 only.**
@@ -1205,7 +1227,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `func_00659FD0` | Starts the actor's motion: motion 0x16 from frame 350 in action 4, substate 4, otherwise motion 0 |
 | `func_006FEC20` | The same steps as func_00704A70 for another enemy kind, with a one frame wait at the end, after which it goes back to action 1 |
 | `func_006FEDF0` | Action handler: step 0 turns the actor toward the point at 0xC60 by the shorter way (motion 6 or 7), step 1 keeps turning until the point is in view and then ... |
-| `func_00704A70` | Action handler of a turn round: plays motion 8, waits a frame, flips the heading and plays motion 9 from frame 4, waits 60 ticks (over D_24B1D0) and then calls ... |
+| `func_00704A70` | Action handler of a turn round: plays motion 8, waits a frame, flips the heading and plays motion 9 from frame 4, waits 60 ticks (over gFrameStep) and then ... |
 | `func_00704C20` | Same as func_006FEDF0 for another actor kind, starting the motions through func_00708360 and ending with motion 3 |
 
 ### [player_43_f2.c](player_43_f2.c)
@@ -1230,7 +1252,7 @@ Drafts that do not match the game yet: `func_00661020`.
 | `func_00708A50` | Returns whether the straight path from a point 20 units above the actor to the other actor is blocked on the first collision grid |
 | `func_006F5390` | Moves the actor by its velocity (0xD18) and the velocity by its acceleration (0xCC); when the animation ends, turns it half a circle and starts the next motion |
 | `func_006F52C0` | Moves the actor by its velocity (0xD18) and the velocity by its acceleration (0xCC) and tips it by its pitch step; when the count at 0xE runs out it levels the ... |
-| `func_0070DD70` | Sends the actor to func_0070D990 when D_24B128 is not above 0 or it is within 500 units of the fixed point; otherwise starts step 4 when the point is within a ... |
+| `func_0070DD70` | Sends the actor to func_0070D990 when gNavNodeCount is not above 0 or it is within 500 units of the fixed point; otherwise starts step 4 when the point is ... |
 
 ### [player_45_f2.c](player_45_f2.c)
 
@@ -1273,10 +1295,26 @@ Drafts that do not match the game yet: `func_00661020`.
 
 **File 2 only.**
 
-### [turn_timer.c](turn_timer.c)
+### [reaction_steps.c](reaction_steps.c)
 
 | Function | What it does |
 |---|---|
-| `func_00691D90` | While parts2[0x2C] is set, start a sharp turn as soon as the last one ends |
+| `Reaction18_EnterStep12` | Puts the character into step 0x12 of action 1, saves where it starts and sends its state to the other players; slot 24 (0x18) of the reaction table |
+| `Reaction21_EnterAction3Step13` | Puts the character into step 0x13 of action 3, saves where it starts and sends its state to the other players; slot 33 (0x21) of the reaction table |
+| `Reaction02_EnterStep1D` | Puts the character into step 0x1D of action 1, saves where it starts and sends its state to the other players; slot 2 of the reaction table |
+| `Reaction03_EnterStep1A` | Puts the character into step 0x1A of action 1, saves where it starts and sends its state to the other players; slot 3 of the reaction table |
+| `Reaction04_EnterStep6B` | Puts the character into step 0x6B of action 1, saves where it starts and sends its state to the other players; slot 4 of the reaction table |
+| `Reaction0F_EnterStep70` | Puts the character into step 0x70 of action 1, saves where it starts and does not send its state; slot 15 (0xF) of the reaction table |
+| `Reaction11_EnterStep6C` | Puts the character into step 0x6C of action 1, saves where it starts and does not send its state; slot 17 (0x11) of the reaction table |
+| `Reaction14_EnterStepC2` | Puts the character into step 0xC2 of action 1, saves where it starts and sends its state to the other players; slot 20 (0x14) of the reaction table |
+| `Reaction15_EnterStepC3` | Puts the character into step 0xC3 of action 1, saves where it starts and sends its state to the other players; slot 21 (0x15) of the reaction table |
+| `Reaction1B_EnterStepCE` | Puts the character into step 0xCE of action 1, saves where it starts and sends its state to the other players; slot 27 (0x1B) of the reaction table |
+| `Reaction1D_EnterStep61` | Puts the character into step 0x61 of action 1, saves where it starts and sends its state to the other players; slot 29 (0x1D) of the reaction table |
+| `Reaction1E_EnterStep39` | Puts the character into step 0x39 of action 1, saves where it starts and sends its state to the other players; slot 30 (0x1E) of the reaction table |
+| `Reaction1F_EnterStep7F` | Puts the character into step 0x7F of action 1, saves where it starts and sends its state to the other players; slot 31 (0x1F) of the reaction table |
+| `Reaction20_EnterStep80` | Puts the character into step 0x80 of action 1, saves where it starts and does not send its state; slot 32 (0x20) of the reaction table |
+| `Reaction2A_EnterStep41` | Puts the character into step 0x41 of action 1, saves where it starts and sends its state to the other players; slot 42 (0x2A) of the reaction table |
+| `Actor_EnterStepB6` | Puts the character into step 0xB6 of action 1, saves where it starts and sends its state (message kind 1); it is not in the table, func_0061FFC0 calls it ... |
+| `Action1_RunStep12` | File 1 only |
 
 Made by `tools/signs.py`.

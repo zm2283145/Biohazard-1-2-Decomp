@@ -9,7 +9,8 @@ void PADDeviceDestroy(void);
 
 void ps2PADWorkClear(void);
 
-/* Clears the pad work and shuts the pad device down. */
+/* Clears the pad work and shuts the pad device down.
+   File 1 only. */
 // src: MH1 0x00194DF0
 void tarPADDestroy(void) {
     ps2PADWorkClear();

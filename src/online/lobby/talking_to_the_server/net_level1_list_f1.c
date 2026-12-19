@@ -96,7 +96,8 @@ void LobbyReply_Level1GroupInfo(void);
 
 #include "netwk_browser.h"
 
-/* Walks the page list after the last type 0x13 item before item n, and cuts the string of each type 6 and 7 item back to its start. */
+/* Walks the page list after the last type 0x13 item before item n, and cuts the string of each type 6 and 7 item back to its start.
+   File 1 only. */
 void func_0056B5B0(s32 n);
 #ifdef NON_MATCHING   /* 37 words, registers only: the list, start, item and counter are in others (ours a3, t0, t1) */
 void func_0056B5B0(s32 n) {
@@ -106,7 +107,7 @@ void func_0056B5B0(s32 n) {
     u8 *p;
 
     for (i = 0; i < 500; i++) {
-        item = (NetBsItem *)D_0023C08C->unk5FFC0[i];
+        item = (NetBsItem *)D_0023C08C->pageObj[i];
         if (item == NULL || item->used == 0) {
             break;
         }
@@ -123,7 +124,7 @@ void func_0056B5B0(s32 n) {
     }
 found:
     for (i = start + 1; i < 500; i++) {
-        item = (NetBsItem *)D_0023C08C->unk5FFC0[i];
+        item = (NetBsItem *)D_0023C08C->pageObj[i];
         if (item == NULL || item->used == 0 || item->type == 0x13) {
             break;
         }
@@ -137,7 +138,7 @@ found:
                 } while (*p != 0);
                 p++;
                 *p = 0;
-                ((NetBsItem *)D_0023C08C->unk5FFC0[i])->text = p;
+                ((NetBsItem *)D_0023C08C->pageObj[i])->text = p;
             }
             break;
         }
@@ -148,30 +149,31 @@ extern u8 *D_0023C050;
 extern u8 *D_0023C090;
 extern u8 D_0023BD3C;
 extern s8 D_0023C0C4;
-extern u8 D_0023C0C8;
+extern u8 gBrowserTopMode;
 void play_confirm_sound(void);
 void To_QuitMain_Init(s32);
 void To_ReqCancelWait(s32);
 
-/* Quit page: on the quit request, plays the sound, then leaves or waits for the open requests to stop. */
+/* Quit page: on the quit request, plays the sound, then leaves or waits for the open requests to stop.
+   File 1 only. */
 void func_00567780(void) {
     u16 i;
     s32 n;
     NetBrowserWork *w;
     u8 *node;
 
-    D_0023C08C->unk68E85 = 0xB;
-    if ((D_0023C08C->unk4F8A4 & 0x20) || D_0023C050[0x65C] == 0x28) {
+    D_0023C08C->dlgBoxKind = 0xB;
+    if ((D_0023C08C->padPressed & 0x20) || D_0023C050[0x65C] == 0x28) {
         play_confirm_sound();
         switch (D_0023BD3C) {
         case 0:
         case 2:
-            D_0023C08C->unk60DCA = 2;
-            if (D_0023C0C8 == 0) {
+            D_0023C08C->endReason = 2;
+            if (gBrowserTopMode == 0) {
                 n = 0;
                 w = D_0023C08C;
                 for (i = 0; i < 500; i++) {
-                    node = (u8 *)w->unk5FFC0[i];
+                    node = (u8 *)w->pageObj[i];
                     if (node == NULL || node[0] == 0) {
                         break;
                     }
@@ -202,17 +204,17 @@ void func_00567780(void) {
 extern char *D_0023C098;
 extern char D_005F2F68[], D_005F2F70[], D_005F3240[];
 s32 func_0056E070(char *, char *);
-void func_0056E280(void);
+void clear_form_query(void);
 void func_0056DFE0(void *);
 void To_BodyMain_RcvSrc(void);
 void SetNextURL(char *);
 
 extern u8 *D_0023C094;
 extern char D_005F3200[], D_005F3208[], D_005F3210[], D_005F3218[], D_005F3220[], D_005F3228[], D_005F3238[];
-u8 *BsRouteCurrent(void);
-void func_0056C790(void);
+char *BsRouteCurrent(void);
+void Browser_ResetToModeOne(void);
 
-/* One entry of the browser's link list (NetBrowserWork.unk5FFC0). */
+/* One entry of the browser's link list (NetBrowserWork.pageObj). */
 typedef struct NetLinkItem {
     u8 used;                                /* 0x00 */
     u8 unk1;
@@ -227,7 +229,7 @@ typedef struct NetLinkItem {
     char *value;                            /* 0x64 */
 } NetLinkItem;
 
-#define LINK(n) ((NetLinkItem *)D_0023C08C->unk5FFC0[n])
+#define LINK(n) ((NetLinkItem *)D_0023C08C->pageObj[n])
 /* Walks the link list back from entry idx to its page link, then builds the page address from the name and value pairs
    that follow, or opens the link's own address, and starts the page. */
 void func_0056B6F0(s32 idx);
@@ -236,6 +238,7 @@ void func_0056B6F0(s32 idx);
 #pragma push
 #pragma optimization_level 4
 
+/* File 1 only. */
 void func_0056B6F0(s32 idx) {
     char last[0x100];
     char url[0x100];
@@ -259,9 +262,9 @@ void func_0056B6F0(s32 idx) {
     }
     w = D_0023C08C;
     for (j = idx; j > 0; j--) {
-        it = (NetLinkItem *)w->unk5FFC0[j];
+        it = (NetLinkItem *)w->pageObj[j];
         if (it->kind == 0x13) {
-            if (*(u8 *)it->name == 0 && w->unk60DC5 == 0) {
+            if (*(u8 *)it->name == 0 && w->fixedRoute == 0) {
                 return;
             }
             flag = it->count;
@@ -273,15 +276,15 @@ void func_0056B6F0(s32 idx) {
     if (!found) {
         return;
     }
-    if (w->unk60DC5 != 0) {
+    if (w->fixedRoute != 0) {
         for (j = i; j < 500; j++) {
-            it = (NetLinkItem *)w->unk5FFC0[j];
+            it = (NetLinkItem *)w->pageObj[j];
             if (it->kind == 6) {
                 SetNextURL(it->value);
                 *(s32 *)(D_0023C094 + 0x20) = 0;
                 LINK(idx)->count = 1;
-                D_0023C08C->unk69018 = 2;
-                func_0056C790();
+                D_0023C08C->pressTimer = 2;
+                Browser_ResetToModeOne();
                 return;
             }
         }
@@ -291,7 +294,7 @@ void func_0056B6F0(s32 idx) {
     case 3:
     case 4:
         it->count = 1;
-        D_0023C08C->unk69018 = 2;
+        D_0023C08C->pressTimer = 2;
         break;
     }
     if (flag == 0) {
@@ -385,7 +388,7 @@ void func_0056B6F0(s32 idx) {
                 if (*q == 0) {
                     return;
                 }
-                if (strstr(BsRouteCurrent(), D_005F3218) != NULL && strstr(q, D_005F3220) == NULL &&
+                if (strstr((u8 *)BsRouteCurrent(), D_005F3218) != NULL && strstr(q, D_005F3220) == NULL &&
                     strstr(q, D_005F3228) == NULL) {
                     for (; *q != 0; q++) {
                         if (*q == '?' && q[1] == 0) {
@@ -394,7 +397,8 @@ void func_0056B6F0(s32 idx) {
                         }
                     }
                 }
-                if (strstr(BsRouteCurrent(), D_005F3220) != NULL || strstr(BsRouteCurrent(), D_005F3228) != NULL) {
+                if (strstr((u8 *)BsRouteCurrent(), D_005F3220) != NULL
+                    || strstr((u8 *)BsRouteCurrent(), D_005F3228) != NULL) {
                     if (strstr(q, D_005F3218) != NULL) {
                         for (; *q != 0; q++) {
                             if (*q == '?' && q[1] == 0) {
@@ -411,11 +415,11 @@ void func_0056B6F0(s32 idx) {
                     To_ReqCancelWait(8);
                     return;
                 }
-                func_0056C790();
+                Browser_ResetToModeOne();
             }
         }
     } else {
-        func_0056E280();
+        clear_form_query();
         memset(last, 0, 0x100);
         rc = 0;
         for (j = i + 1; j < 500; j++) {
@@ -437,7 +441,7 @@ void func_0056B6F0(s32 idx) {
                 break;
             case 6:
             case 7:
-                if (D_0023C08C->unk60DC5 != 0) {
+                if (D_0023C08C->fixedRoute != 0) {
                     if (strstr((u8 *)LINK(t)->name, D_005F3238) != NULL) {
                         break;
                     }
@@ -497,7 +501,7 @@ void func_0056B6F0(s32 idx) {
             To_ReqCancelWait(9);
             return;
         }
-        func_0056DFE0(D_0023C08C->unk4F97C);
+        func_0056DFE0(D_0023C08C->urlWork);
         To_BodyMain_RcvSrc();
     }
 }
@@ -506,7 +510,8 @@ void func_0056B6F0(s32 idx) {
 #undef LINK
 
 /* Opens the page for the current browser mode: checks the record's tag, stores the account id and address, then starts the page (1),
-   goes to the quit page for the other modes (0), or returns 2 for modes 6 and 7. -1 and -2 are failures, -9 an unknown mode. */
+   goes to the quit page for the other modes (0), or returns 2 for modes 6 and 7. -1 and -2 are failures, -9 an unknown mode.
+   File 1 only. */
 s32 func_0056C450(void);
 #ifdef NON_MATCHING   /* 2 instructions longer: the original keeps the D_0023C090 pointer in a1 (ours a0), so the strcmp argument goes in the branch delay slot */
 s32 func_0056C450(void) {
@@ -530,7 +535,7 @@ s32 func_0056C450(void) {
     switch (p[0x30]) {
     case 1:
     case 2:
-        func_0056E280();
+        clear_form_query();
         if (func_0056E070(D_005F2F70, D_0023C098 + 0x11) < 0) {
             return -2;
         }
@@ -553,8 +558,8 @@ s32 func_0056C450(void) {
             break;
         }
         SetNextURL(D_0023C098 + 0x1C);
-        func_0056DFE0(D_0023C08C->unk4F97C);
-        D_0023C08C->unk60DCD++;
+        func_0056DFE0(D_0023C08C->urlWork);
+        D_0023C08C->startPosts++;
         To_BodyMain_RcvSrc();
         *(s32 *)(D_0023C090 + 0x14) = 0xFF000000;
         return 1;

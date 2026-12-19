@@ -32,9 +32,11 @@ void MotEvent_Footstep(s32 frame, MotionActor *t, s32 se, f32 speed);
 void MotEvent_Sound(s32 frame, MotionActor *t, s32 n, s32 base, f32 speed);
 void emit_actor_1b8c70_event_on_frame_crossing_candidate(s32 frame, MotionActor *t, s32 unused, s32 se, f32 speed);
 
-/* Requests the footsteps, sounds, effects and attack and collision events of the actor's motions as their listed frames pass. */
+/* Plays the footsteps, sounds, effects and attack events of the motions in motion set 6 as their listed frames
+   pass.
+   File 1 only. */
 void dispatch_ce_six_primary(MotionActor *t, f32 speed) {
-    switch ((u16)t->layers[1].frame) {
+    switch ((u16)t->layers[1].motion) {
     case 0x65:
         MotEvent_Footstep(0x2E, t, 0, speed);
         MotEvent_Footstep(0x66, t, 0, speed);
@@ -102,7 +104,7 @@ void dispatch_ce_six_primary(MotionActor *t, f32 speed) {
     case 0x179:
         break;
     }
-    switch ((u16)t->layers[0].frame) {
+    switch ((u16)t->layers[0].motion) {
     case 0x17A:
         MotEvent_Footstep(4, t, 0, speed);
         MotEvent_Footstep(0x1A, t, 0, speed);
@@ -114,9 +116,10 @@ void dispatch_ce_six_primary(MotionActor *t, f32 speed) {
     }
 }
 
-/* Requests the footsteps, sounds and effects of the actor's motions as their listed frames pass. */
+/* Plays the footsteps, sounds and effects of the motions in motion set 8 as their listed frames pass.
+   File 1 only. */
 void dispatch_ce_eight_motion_surface(MotionActor *t, f32 speed) {
-    switch ((u16)t->layers[1].frame) {
+    switch ((u16)t->layers[1].motion) {
     case 0x65:
         MotEvent_Footstep(0x24, t, 0, speed);
         MotEvent_Footstep(0x4C, t, 0, speed);
@@ -177,9 +180,11 @@ void dispatch_ce_eight_motion_surface(MotionActor *t, f32 speed) {
     }
 }
 
-/* Requests the footsteps, sounds, effects and attack and collision events of the actor's motions as their listed frames pass. */
+/* Plays the footsteps, sounds, effects and attack events of the motions in motion set 5 as their listed frames
+   pass.
+   File 1 only. */
 void dispatch_ce_five_motion_events(MotionActor *t, f32 speed) {
-    switch ((u16)t->layers[1].frame) {
+    switch ((u16)t->layers[1].motion) {
     case 0x65:
         MotEvent_Footstep(0x18, t, 0, speed);
         MotEvent_Footstep(0x46, t, 0, speed);
@@ -231,7 +236,7 @@ void dispatch_ce_five_motion_events(MotionActor *t, f32 speed) {
     }
 }
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 typedef union {
     f32 f;
     u8 b[4];            /* the same word, a byte per player */
@@ -241,14 +246,16 @@ u8 *find_linked_interaction_proxy_kind_one_by_id_candidate(u8 id);
 void dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(u8 *proxy);
 void Job_Clear(void *j);
 
-/* Links the linked proxy to the local player's actor slot, then clears the job. */
-void func_00588680(void *job) {
+/* Hands the kind-1 zone with id 0 to this machine's player (stores the player in it), runs the zone's function and
+   ends the job.
+   File 1 only. */
+void Job_RunKind1ZoneForLocalPlayer(void *job) {
     PlayerBytes v = D_0023A878;
     u8 *proxy;
 
     proxy = find_linked_interaction_proxy_kind_one_by_id_candidate(0);
     *(s32 *)(proxy + 0x48) = v.b[*(u8 *)0x48BF7D];
-    *(u8 **)(proxy + 0x34) = (u8 *)D_00476DD0 + *(u8 *)0x48BF7D * 0x10E0;
+    *(u8 **)(proxy + 0x34) = (u8 *)gPlayers + *(u8 *)0x48BF7D * 0x10E0;
     proxy[0x3E] = proxy[0x31];
     dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(proxy);
     Job_Clear(job);
@@ -276,7 +283,8 @@ extern CodeLine *D_0070E2A4[];
 extern u8 D_0023A860[2];
 extern u8 D_0023A864[2];
 
-/* The two-byte character code step places after the pair's first one. */
+/* The two-byte character code step places after the pair's first one.
+   File 1 only. */
 static inline u16 DigitCode(const u8 *pair, u8 step) {
     u16 hi = pair[0] << 8;
     u16 code = hi | pair[1];
@@ -289,8 +297,10 @@ static inline u16 DigitCode(const u8 *pair, u8 step) {
 #pragma optimization_level 4
 #pragma optimize_for_size on
 
-/* Fills the four cells of the code line: the selected one in the highlight style, each with the glyph code of its digit. */
-void func_00586E40(CodeEntry *e) {
+/* Fills the four cells of the code line: the selected one in the highlight style, each with the glyph code of its
+   digit (digits from 10 up use the second table).
+   File 1 only. */
+void CodeEntry_WriteCellsWithLetters(CodeEntry *e) {
     s32 i;
     CodeLine *line = D_0070E2A4[0];
 
@@ -364,30 +374,33 @@ typedef struct {
 } ContactProxy;
 
 extern u8 D_004747C1[][0x60];
-extern u16 D_003967D6[][0x1E];
-extern u16 D_003065AC[];
+extern u16 gRoomItemId[][0x1E];
+extern u16 gOptionsRoom[];
 extern Vec3 D_006D7600[];
 extern Vec3 D_006D7630[];
 extern Vec3 D_006D7660[];
 extern Vec3 D_006D7690[];
 
-void func_00590B40(s32 a);
+void RoomCamera_SetOverride(s32 a);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s32 is_locally_controlled_actor(void *o);
-void request_mode2_spk_text(s32 a, s32 b, s32 c);
-void request_mode0_spk_text_with_explicit_delay_lifetime_and_priority(u16 text, s32 a, s32 b, s32 c);
+void TimedText_ShowMode2Delayed(s32 a, s32 b, s32 c);
+void TimedText_ShowMode0Delayed(u16 text, s32 a, s32 b, s32 c);
 void request_bank1_sound_no_owner(s32 pos, s32 id);
 void consume_matching_primary_inventory(void *o, u16 item);
-s16 random_content_value_by_difficulty(s16 power, u8 slot, s32 a);
-s32 select_object_scene_program_code(u8 part, s32 a);
+s16 Lockpick_RollProgress(s16 power, u8 slot, s32 a);
+s32 Door_ChooseSoundCode(u8 part, s32 a);
 void route_eight_byte_type_seven_three(u8 room, u8 slot, s32 a, s32 b);
-void set_room_flag_channel_two(u8 room, u8 slot, s32 a);
+void Door_SetLockedTold(u8 room, u8 slot, s32 a);
 void set_missing_session_flag(s32 kind, s32 number);
 
 #define CONTACT_MTX(p) ((f32 *)&D_00470090.partMtx[(p)->part])
 #ifdef NON_MATCHING /* 151 words off: repeated reloads, pose blocks and filled delay slots differ; same paths */
-/* Works out what a touched contact proxy makes its actor say and where it stands to answer, by group, door state and mode. */
-void collision_proxy_classify_kind_two_room_mask_contact_and_publish_target_candidate(ContactProxy *p) {
+/* Works out what a door zone does when a character touches it: the character's door action (open, locked, needs a
+   key, lock-picking, breakable and so on), whether it answers, and where it stands to go through, by door state and
+   mode. A draft: 151 instructions differ.
+   File 1 only. */
+void Zone_OnDoorTouched(ContactProxy *p) {
     f32 pos[3];
     f32 dir[3];
     ContactActor *a = p->actor;
@@ -401,52 +414,52 @@ void collision_proxy_classify_kind_two_room_mask_contact_and_publish_target_cand
             }
             goto enter;
         }
-        if (D_004747C1[p->slot][0] == 0 && !(D_0048AFB0[D_003065AC[0]][2] & (1 << p->slot))) {
+        if (D_004747C1[p->slot][0] == 0 && !(gRoomState[gOptionsRoom[0]][2] & (1 << p->slot))) {
         enter:
         a->unkAD0 = p->slot;
         if (p->kind == 5) {
-            if (a->player == D_0048BF7D[0] && p->mode == 0 && D_004747C1[p->slot][0] == 0
-                && !(D_0048AFB0[D_003065AC[0]][3] & (1 << p->slot))) {
+            if (a->player == gGamePlayerNo[0] && p->mode == 0 && D_004747C1[p->slot][0] == 0
+                && !(gRoomState[gOptionsRoom[0]][3] & (1 << p->slot))) {
                 a->unkAB8 = 1;
                 a->unkAD0 = p->slot;
                 a->unkAD1 = p->id;
                 a->unkAB9 = D_0023A8F0[p->door] + 0x18;
-                if (!(D_0048AFB0[D_003065AC[0]][5] & (1 << p->slot))) {
-                    FlagWord_SetTold(D_003065AC[0], p->slot, 3);
+                if (!(gRoomState[gOptionsRoom[0]][5] & (1 << p->slot))) {
+                    FlagWord_SetTold(gOptionsRoom[0], p->slot, 3);
                 }
-                D_00476DC5[D_0048BF7D[0]] = 1;
+                D_00476DC5[gGamePlayerNo[0]] = 1;
                 if (is_locally_controlled_actor(a) != 0) {
-                    D_0048AFB0[D_003065AC[0]][1] |= (u16)(1 << p->slot);
+                    gRoomState[gOptionsRoom[0]][1] |= (u16)(1 << p->slot);
                 }
                 goto place;
             }
             return;
         }
-        if (D_0048AFB0[D_003065AC[0]][0] & (1 << p->slot)) {
+        if (gRoomState[gOptionsRoom[0]][0] & (1 << p->slot)) {
             if (p->mode != 0) {
                 a->unkAB9 = 0;
             } else {
                 switch (p->kind) {
                 case 2: {
-                    u16 held = D_003967D6[a->unkC82][0];
+                    u16 held = gRoomItemId[a->unkC82][0];
 
                     if (held >= 0x19E && held < 0x1A2) {
                         a->unkAB9 = D_0023A8F0[p->door] + 0x21;
                         a->unkAB8 = 1;
                         p->hp = 0xC8;
                         if (is_locally_controlled_actor(a) != 0) {
-                            D_0048AFB0[D_003065AC[0]][1] |= (u16)(1 << p->slot);
+                            gRoomState[gOptionsRoom[0]][1] |= (u16)(1 << p->slot);
                         }
                         clear_gameplay_ui_owner_gate_and_close_candidate();
                     } else if (p->item == held) {
                         if (is_locally_controlled_actor(a) != 0) {
-                            func_00590B40(1);
-                            request_mode2_spk_text(2, 0x28, 0x3C);
-                            D_0048AFB0[D_003065AC[0]][1] |= (u16)(1 << p->slot);
+                            RoomCamera_SetOverride(1);
+                            TimedText_ShowMode2Delayed(2, 0x28, 0x3C);
+                            gRoomState[gOptionsRoom[0]][1] |= (u16)(1 << p->slot);
                         }
                         a->unkAB9 = D_0023A8F0[p->door] + 3;
                         a->unkAB8 = 1;
-                        FlagWord_ClearTold(D_003065AC[0], p->slot, 0);
+                        FlagWord_ClearTold(gOptionsRoom[0], p->slot, 0);
                         consume_matching_primary_inventory(a, p->item);
                         clear_gameplay_ui_owner_gate_and_close_candidate();
                     } else {
@@ -456,42 +469,42 @@ void collision_proxy_classify_kind_two_room_mask_contact_and_publish_target_cand
                 }
                 case 6:
                     if (p->hp != 0) {
-                        if (!(D_0048AFB0[D_003065AC[0]][5] & (1 << p->slot))) {
-                            p->hp -= random_content_value_by_difficulty(p->power, a->unkC82, 1);
+                        if (!(gRoomState[gOptionsRoom[0]][5] & (1 << p->slot))) {
+                            p->hp -= Lockpick_RollProgress(p->power, a->unkC82, 1);
                         }
                         if (p->hp <= 0) {
                             a->unkAB9 = D_0023A8F0[p->door] + 0x25;
                             if (is_locally_controlled_actor(a) != 0) {
-                                request_mode2_spk_text(2, 0x1E, 0x28);
+                                TimedText_ShowMode2Delayed(2, 0x1E, 0x28);
                             }
-                            FlagWord_ClearTold(D_003065AC[0], p->slot, 0);
+                            FlagWord_ClearTold(gOptionsRoom[0], p->slot, 0);
                             a->unkAB8 = 1;
                         } else {
                             a->unkAB9 = D_0023A8F0[p->door] + 0x23;
                             a->unkAB8 = 0;
-                            request_bank1_sound_no_owner(a->owner->unk85C + 0x30, select_object_scene_program_code(p->part, 1));
+                            request_bank1_sound_no_owner(a->owner->unk85C + 0x30, Door_ChooseSoundCode(p->part, 1));
                         }
                     }
                     break;
                 default:
                     if (is_locally_controlled_actor(a) != 0) {
-                        func_00590B40(1);
-                        D_0048AFB0[D_003065AC[0]][1] |= (u16)(1 << p->slot);
+                        RoomCamera_SetOverride(1);
+                        gRoomState[gOptionsRoom[0]][1] |= (u16)(1 << p->slot);
                     }
                     if (p->item == -2) {
                         if (is_locally_controlled_actor(a) != 0) {
-                            request_mode2_spk_text(2, 0x28, 0x3C);
+                            TimedText_ShowMode2Delayed(2, 0x28, 0x3C);
                         }
                         a->unkAB9 = D_0023A8F0[p->door] + 9;
-                        FlagWord_ClearTold(D_003065AC[0], p->slot, 0);
+                        FlagWord_ClearTold(gOptionsRoom[0], p->slot, 0);
                     } else {
                         a->unkAB9 = D_0023A8F0[p->door] + 5;
                         if (is_locally_controlled_actor(a) != 0) {
                             if (p->text != 0xFFFF) {
-                                request_mode0_spk_text_with_explicit_delay_lifetime_and_priority(p->text, 0x14, 0x28, 3);
+                                TimedText_ShowMode0Delayed(p->text, 0x14, 0x28, 3);
                             }
-                            func_00590B40(1);
-                            D_0048AFB0[D_003065AC[0]][1] |= (u16)(1 << p->slot);
+                            RoomCamera_SetOverride(1);
+                            gRoomState[gOptionsRoom[0]][1] |= (u16)(1 << p->slot);
                         }
                     }
                     a->unkAB8 = 1;
@@ -507,25 +520,25 @@ void collision_proxy_classify_kind_two_room_mask_contact_and_publish_target_cand
         switch (p->mode) {
         case 0:
             if (is_locally_controlled_actor(a) != 0) {
-                func_00590B40(1);
-                D_0048AFB0[D_003065AC[0]][1] |= (u16)(1 << p->slot);
+                RoomCamera_SetOverride(1);
+                gRoomState[gOptionsRoom[0]][1] |= (u16)(1 << p->slot);
             }
-            if (D_0048AFB0[D_003065AC[0]][3] & (1 << p->slot)) {
+            if (gRoomState[gOptionsRoom[0]][3] & (1 << p->slot)) {
                 a->unkAB9 = D_0023A8F0[p->door] + 0x27;
                 told = 1;
                 if (is_locally_controlled_actor(a) != 0) {
-                    request_mode2_spk_text(1, 0x28, 0x3C);
+                    TimedText_ShowMode2Delayed(1, 0x28, 0x3C);
                 }
             } else {
                 a->unkAB9 = D_0023A8F0[p->door] + 1;
-                FlagWord_ClearTold(D_003065AC[0], p->slot, 3);
+                FlagWord_ClearTold(gOptionsRoom[0], p->slot, 3);
                 told = 1;
             }
             goto answer;
         case 1:
             if (is_locally_controlled_actor(a) != 0) {
-                func_00590B40(1);
-                D_0048AFB0[D_003065AC[0]][1] |= (u16)(1 << p->slot);
+                RoomCamera_SetOverride(1);
+                gRoomState[gOptionsRoom[0]][1] |= (u16)(1 << p->slot);
             }
             a->unkACC = 168.0f;
             told = 1;
@@ -533,19 +546,19 @@ void collision_proxy_classify_kind_two_room_mask_contact_and_publish_target_cand
             goto answer;
         case 2:
             if (D_004747C1[p->slot][0] == 0) {
-                route_eight_byte_type_seven_three(D_003065AC[0], p->slot, 1, 2);
-                set_room_flag_channel_two(D_003065AC[0], p->slot, 1);
+                route_eight_byte_type_seven_three(gOptionsRoom[0], p->slot, 1, 2);
+                Door_SetLockedTold(gOptionsRoom[0], p->slot, 1);
                 a->unkAB9 = 0x1D;
             } else {
-                route_eight_byte_type_seven_three(D_003065AC[0], p->slot, 0, 2);
-                set_room_flag_channel_two(D_003065AC[0], p->slot, 0);
+                route_eight_byte_type_seven_three(gOptionsRoom[0], p->slot, 0, 2);
+                Door_SetLockedTold(gOptionsRoom[0], p->slot, 0);
                 a->unkAB9 = 0x1E;
             }
             goto answer;
         case 3:
             if (is_locally_controlled_actor(a) != 0) {
-                func_00590B40(1);
-                D_0048AFB0[D_003065AC[0]][1] |= (u16)(1 << p->slot);
+                RoomCamera_SetOverride(1);
+                gRoomState[gOptionsRoom[0]][1] |= (u16)(1 << p->slot);
             }
             a->unkACC = 168.0f;
             told = 1;
@@ -576,7 +589,7 @@ void collision_proxy_classify_kind_two_room_mask_contact_and_publish_target_cand
         a->unkABA = 0;
         a->unkAD0 = p->slot;
         a->unkAD1 = p->id;
-        if (D_0048AFB0[D_003065AC[0]][0] & (1 << p->slot)) {
+        if (gRoomState[gOptionsRoom[0]][0] & (1 << p->slot)) {
             a->unkAB9 = D_0023A8F0[p->door] + 5;
         } else {
             a->unkAB9 = D_0023A8F0[p->door] + 1;
@@ -593,14 +606,14 @@ void collision_proxy_classify_kind_two_room_mask_contact_and_publish_target_cand
         case 1:
             break;
         case 0:
-            if (D_0048AFB0[D_003065AC[0]][0] & (1 << p->slot)) {
+            if (gRoomState[gOptionsRoom[0]][0] & (1 << p->slot)) {
                 a->unkAB9 = D_0023A8F0[p->door] + 0x27;
             } else {
                 switch (p->mode) {
                 case 0:
-                    if (D_0048AFB0[D_003065AC[0]][2] & (1 << p->slot)) {
+                    if (gRoomState[gOptionsRoom[0]][2] & (1 << p->slot)) {
                         a->unkAB9 = 7;
-                    } else if (D_0048AFB0[D_003065AC[0]][3] & (1 << p->slot)) {
+                    } else if (gRoomState[gOptionsRoom[0]][3] & (1 << p->slot)) {
                         a->unkAB9 = D_0023A8F0[p->door] + 0x27;
                     } else {
                         a->unkAB9 = D_0023A8F0[p->door] + 1;
@@ -688,9 +701,13 @@ typedef struct GridHolder {
 
 s32 choose_forward_xz_rectangle_exit_side_and_inset_target_candidate(void *pos, s16 yaw, void *user, f32 *out);
 s32 test_room_grid_object_direction_against_padded_static_mask_and_cell_owners_candidate(u8 id, s32 dir);
-void collision_proxy_publish_grid_object_interaction_mode_two_and_yaw_candidate(GridUser *u);
+void Char_TurnToGridExitSide(GridUser *u);
 #ifdef NON_MATCHING   /* same instruction count (58), 17 differ: the owner and the user pointer swap saved registers (s0/s1) */
-void collision_proxy_publish_grid_object_interaction_mode_two_and_yaw_candidate(GridUser *u) {
+/* Turns a character that touches a grid object toward the side it leaves by: picks the exit side of the object's
+   rectangle, and when that side is free sets the character's step and saved facing (0, 0x4000, 0x8000 or 0xC000). A
+   draft: 17 of 58 instructions differ (swapped saved registers).
+   File 1 only. */
+void Char_TurnToGridExitSide(GridUser *u) {
     GridHolder *o = u->owner;
     f32 out[4];
     s32 side;
@@ -722,21 +739,24 @@ void collision_proxy_publish_grid_object_interaction_mode_two_and_yaw_candidate(
 
 extern u8 D_0023A880[5];        /* the rooms where a player counts as present */
 extern u32 D_0048ACD0[];
-extern u32 D_0048AD90[];        /* the event flags */
+extern u32 gEventFlags[];        /* the event flags */
 extern u8 D_00477969[];         /* the actors' byte at 0xB99, 0x10E0 apart */
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 s32 Char_IsOutOfGame(DrawObjFull *p, s32 a);
-/* Picks which player an event belongs to (a random one in the 0x18 branch, else the first partner in one of the five
-   rooms), sets the event and player flags for it, and sets the dead partner's flags in the room 0x14. */
-void choose_flag_owner_from_random_branch_or_admitted_actor_rooms_candidate(Job *j) {
+/* A job that decides which player an event belongs to and sets the event and player flags for that player; then, if
+   another player is still in the game in room 20, it sets that player's flags. With first argument 0x18 player 0
+   gets the event 3 times in 4 and nobody otherwise; with others the first of players 1 and 2 who is in the game and
+   in one of five rooms gets it. Ends at once when event flag 47 is set.
+   File 1 only. */
+void Job_GiveEventToPlayer(Job *j) {
     s32 who = 0;
     s32 i;
     s32 k;
     u32 bit;
     DrawObjFull *p;
 
-    if (D_0048AD90[2] & 0x8000) {
+    if (gEventFlags[2] & 0x8000) {
         Job_Clear(j);
         return;
     }
@@ -751,12 +771,12 @@ void choose_flag_owner_from_random_branch_or_admitted_actor_rooms_candidate(Job 
         }
     } else {
         for (i = 1; i < 3; i++) {
-            p = &D_00476DD0[i];
-            if ((u8)Char_IsOutOfGame(p, 0) || (p->unkBA0 & 8)) {
+            p = &gPlayers[i];
+            if ((u8)Char_IsOutOfGame(p, 0) || (p->status & 8)) {
                 continue;
             }
             for (k = 0; k < 5; k++) {
-                if (D_0023A880[k] == D_00476DD0[i].unk1E2) {
+                if (D_0023A880[k] == gPlayers[i].room) {
                     EvFlag_PutAsOurs(j->args[3], 1);
                     ((u8 *)&D_0048AC10)[j->args[3] + 0xFD0] = i + 1;   /* per event flag: who set it + 1 */
                     PlayerFlag_Put(j->args[4], 1, i);
@@ -770,8 +790,8 @@ void choose_flag_owner_from_random_branch_or_admitted_actor_rooms_candidate(Job 
     }
     if (who != 0) {
         for (i = 0; i < 3; i++) {
-            p = &D_00476DD0[i];
-            if (!(u8)Char_IsOutOfGame(p, 0) && p->unk1E2 == 0x14 && i != who - 1) {
+            p = &gPlayers[i];
+            if (!(u8)Char_IsOutOfGame(p, 0) && p->room == 0x14 && i != who - 1) {
                 if (who != 1) {
                     PlayerFlag_Put(0x54, 1, 0);
                 }

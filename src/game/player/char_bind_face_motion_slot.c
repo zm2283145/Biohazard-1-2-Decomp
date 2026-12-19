@@ -1,0 +1,200 @@
+/* BOTH GAMES | game > player > char_bind_face_motion_slot.c */
+/* Player. */
+
+#include "common.h"
+#include "ver.h"
+#include "object.h"
+#include "item.h"
+#include "talkcond.h"
+#include "game.h"
+#include "effect.h"
+#include "thing.h"
+#include "enemy_splash.h"
+#include "zone.h"
+#include "options.h"
+#include "gamedecl.h"
+#include "actor_step.h"
+#include "actor_motion_step.h"
+#include "vu0.h"
+#include "task.h"
+#include "camera.h"
+#include "ctrl.h"
+#include "message.h"
+#include "map_state.h"
+#include "enemy.h"
+#include "job.h"
+#include "savedtarget.h"
+
+/* The scalars this follow effect animates. */
+typedef struct FollowFxScalars {
+    u8 unk0[0x214];
+    f32 unk214;         /* 0x214 */
+    u8 unk218[4];
+    f32 unk21C;         /* 0x21C */
+    u8 unk220[0x230 - 0x220];
+    f32 unk230;         /* 0x230 */
+} FollowFxScalars;
+
+/* The two key clocks of the effect (looped). */
+typedef struct FollowClocks {
+    u8 unk0[6];
+    s16 frameA;         /* 0x06 */
+    s16 frameB;         /* 0x08 */
+} FollowClocks;
+extern f32 D_00239D44;
+
+void Effect_Free(Obj250L *p);
+f32 Key_Interpolate(void *keys, s32 frame, s32 n);
+void initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(Obj250L *p, void *scratch);
+
+extern s32 D_0023BF1C;
+extern s32 D_0023BF18;
+extern FaceMotionSlot D_0070F7B0[];
+extern FaceMotionTarget D_0070F770[];
+extern FaceMotionBank D_0070F670[];
+
+/* Claims a free face-motion slot for owner and binds its target index and five track pointers from the bank. */
+/* match: optimization_level 4 keeps the scaled slot offset live across the inner target and bank loops. */
+/* Ramps a follow effect's opacity and y-scale over 300 frames while stepping two looped key curves.
+   Both games. */
+void Eff_StepFollowCurveSix(Obj250L *p, void *clocksIn) {
+    FollowFxScalars *fx = (FollowFxScalars *)p;
+    FollowClocks *clocks = (FollowClocks *)clocksIn;
+    s16 age;
+    s16 life;
+
+    switch (p->act[0]) {
+    case 0:
+        initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(p, clocks);
+        p->flags |= 0x240;
+        p->timer1 = 300;
+    case 1:
+        life = p->timer1;
+        age = p->timer0;
+        if (age <= life - 1) {
+            fx->unk214 = (32.0f + 32.0f * ((f32)age / (f32)(life - 1))) / 256.0f;
+        } else if (age <= life * 2) {
+            fx->unk214 = (64.0f + 191.0f * ((f32)(age - life) / (f32)life)) / 256.0f;
+        } else {
+            fx->unk214 = 1.0f;
+        }
+        life = p->timer1;
+        age = p->timer0;
+        if (age <= life / 3) {
+            ((FollowFxScaleY *)p)->scaleY = D_00239D80 + D_00239CF0 * ((f32)age / ((f32)life / 3.0f));
+        } else {
+            ((FollowFxScaleY *)p)->scaleY = 1.0f;
+        }
+        if (p->timer0 < 1201) {
+            p->timer0++;
+        }
+        fx->unk21C = Key_Interpolate(D_006D5A50, clocks->frameA, 4) / 100.0f;
+        clocks->frameA++;
+        if (clocks->frameA >= 55) {
+            clocks->frameA = 0;
+        }
+        fx->unk230 = D_00239D44 * (Key_Interpolate(D_006D5A60, clocks->frameB, 5) / 100.0f);
+        clocks->frameB++;
+        if (clocks->frameB >= 181) {
+            clocks->frameB = 0;
+        }
+        break;
+    case 2:
+        p->act[0]++;
+        p->visible = 0;
+        break;
+    case 3:
+    default:
+        Effect_Free(p);
+        break;
+    }
+}
+
+/* Ramps a follow effect's opacity and y-scale up to 1.5 over 400 frames while stepping two looped key curves.
+   Both games. */
+void Eff_StepFollowCurveSeven(Obj250L *p, void *clocksIn) {
+    FollowFxScalars *fx = (FollowFxScalars *)p;
+    FollowClocks *clocks = (FollowClocks *)clocksIn;
+    s16 age;
+    s16 life;
+
+    switch (p->act[0]) {
+    case 0:
+        initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(p, clocks);
+        p->flags |= 0x240;
+        p->timer1 = 400;
+    case 1:
+        life = p->timer1;
+        age = p->timer0;
+        if (age <= life - 1) {
+            fx->unk214 = 64.0f * ((f32)age / (f32)(life - 1)) / 256.0f;
+        } else if (age <= life * 2) {
+            fx->unk214 = (64.0f + 191.0f * ((f32)(age - life) / (f32)life)) / 256.0f;
+        } else {
+            fx->unk214 = 1.0f;
+        }
+        life = p->timer1;
+        age = p->timer0;
+        if (age <= life) {
+            ((FollowFxScaleY *)p)->scaleY = kTinyX + 1.5f * ((f32)age / (f32)life);
+        } else {
+            ((FollowFxScaleY *)p)->scaleY = 1.5f;
+        }
+        if (p->timer0 < 1201) {
+            p->timer0++;
+        }
+        fx->unk21C = Key_Interpolate(D_0023A800, clocks->frameA, 2) / 100.0f;
+        clocks->frameA++;
+        if (clocks->frameA >= 40) {
+            clocks->frameA = 0;
+        }
+        fx->unk230 = D_00239D44 * (Key_Interpolate(D_006D5A80, clocks->frameB, 5) / 100.0f);
+        clocks->frameB++;
+        if (clocks->frameB >= 181) {
+            clocks->frameB = 0;
+        }
+        break;
+    case 2:
+        p->act[0]++;
+        p->visible = 0;
+        break;
+    case 3:
+    default:
+        Effect_Free(p);
+        break;
+    }
+}
+
+#pragma push
+#pragma optimization_level 4
+/* Both games. */
+void Char_BindFaceMotionSlot(void *owner, u16 kind, u16 group, u16 id) {
+    s32 i;
+    s32 j;
+    s32 k;
+
+    for (i = 0; i < 8; i++) {
+        if (D_0070F7B0[i].active == 0) {
+            for (j = 0; j < D_0023BF1C; j++) {
+                if (D_0070F770[j].owner == owner && D_0070F770[j].kind == kind) {
+                    D_0070F7B0[i].targetIdx = j;
+                    break;
+                }
+            }
+            for (j = 0; j < D_0023BF18; j++) {
+                if (D_0070F670[j].group == group && D_0070F670[j].id == id) {
+                    s32 *base = D_0070F670[j].offsets;
+                    for (k = 0; k < 5; k++) {
+                        D_0070F7B0[i].tracks[k] = (u8 *)base + base[k];
+                    }
+                    break;
+                }
+            }
+            D_0070F7B0[i].active = 1;
+            D_0070F7B0[i].frame = 0;
+            D_0070F7B0[i].owner = owner;
+            break;
+        }
+    }
+}
+#pragma pop

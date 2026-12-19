@@ -1,7 +1,7 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 /* BOTH GAMES | menus > inventory map and files > files_and_map_4.c */
-/* GAME.BIN: the game's object pools. Most are an array of objects, a table of pointers to them and
-   three counters (in use, free, and a third) that start empty. */
+/* The menu's state setup, its sprite drawing and item action dispatch, and the pool of position records (where the
+   other players were last seen, for the map). */
 
 #include "common.h"
 #include "options.h"
@@ -42,9 +42,9 @@ typedef struct {
 } SpriteBox;
 
 #ifdef VERSION_F2
-extern u8 D_00476DD0[0x8800];
+extern u8 gPlayers[0x8800];
 #else
-extern u8 D_00476DD0[0x8700];
+extern u8 gPlayers[0x8700];
 #endif
 extern u8 D_00720BE0[0x3444];
 extern u8 D_00720BF0[];
@@ -52,8 +52,8 @@ extern u8 D_00723D28[];
 extern u8 D_00720890[];
 extern u8 D_00720910[];
 extern u8 D_00720790[];
-extern u8 *D_0023BFB8;
-extern u8 D_00724030[0x200];
+extern u8 *gMapDefinition;
+extern u8 gPositionRecords[0x200];
 extern s32 D_00723EE0[];
 extern u8 D_00723EE4[];
 extern SpritePic D_006FE570[];
@@ -61,37 +61,40 @@ extern u8 D_00723F95[];
 extern u8 (*D_006FFEB0[])(DrawObjFull *o, s32 a);
 extern u8 D_0048C000[];
 void *memcpy(void *d, const void *s, u32 n);
-void emit_textured_sprite_from_desc(SpriteQuad *q);
-void net_flps0004(SpriteBox *b);
+s32 Sprite2D_DrawTexRectScreen();
+s32 Sprite2D_DrawRectScreen();
 void register_unique_render_callback_up(void (*fn)(void));
-void registered_ui_render_callback_acquire(void);
+void draw_menu_page(void);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
-void func_006AB960(char *text, void *a);
+void String_CopyInverted();
 
-/* Clears a work area and resets the pointers and flags of the first player's state. */
-void func_006AC300(void) {
+/* Clears a work area and resets the pointers and flags of the first player's state.
+   Both games. */
+void init_in_game_menu(void) {
     memset(D_00720BE0, 0, sizeof(D_00720BE0));
     D_00720890[0] = 0;
-    D_0048BF60.unk63 = 1;
-    D_0048BF60.unkBC = 1;
-    D_0023BFBC = D_00720BF0;
-    D_0023BFB8 = D_00723D28;
+    gGame.unk63 = 1;
+    gGame.unkBC = 1;
+    D_0023BFBC = (UiScreen *)D_00720BF0;
+    gMapDefinition = D_00723D28;
     D_00720910[0] = 0;
     D_00720790[0] = 0;
 }
 
-/* Clears the scene text counter and its first byte. */
-void clear_scene_text_counter_and_first_byte_candidate(void) {
+/* Clears the scene text counter and its first byte.
+   Both games. */
+void clear_item_message(void) {
     D_00723EE0[0] = 0;
     D_00723EE4[0] = 0;
 }
 
-/* Once: set_item_message_cache_control_word_when_allocated_candidate 1 and the per-frame hook registered_ui_render_callback_acquire. */
-void enable_shared_ui_render_callback_once(void) {
+/* Once: set_item_icon_drawing 1 and the per-frame hook draw_menu_page.
+   Both games. */
+void register_menu_draw(void) {
     if (D_00723F95[0] == 0) {
-        set_item_message_cache_control_word_when_allocated_candidate(1);
+        set_item_icon_drawing(1);
         D_00723F95[0] = 1;
-        register_unique_render_callback_up(registered_ui_render_callback_acquire);
+        register_unique_render_callback_up(draw_menu_page);
     }
 }
 
@@ -100,8 +103,9 @@ void enable_shared_ui_render_callback_once(void) {
 #pragma optimize_for_size off
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
-/* Draws n sprites in color. */
-void draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(Sprite2 *s, s32 n, u32 color) {
+/* Draws n sprites in color.
+   File 1 only. */
+void draw_ui_sprites(Sprite2 *s, s32 n, u32 color) {
     /* match: the loop is written with gotos because that form compiles to the original. */
     u32 tex;
     SpriteBox b;
@@ -119,10 +123,10 @@ loop: {
         tex = ((u32 *)D_00720BE0)[d->tex + 0x32D4 / 4];
         qp = &q;
         if (tex != 0) {
-            publish_combined_render_mode(4, 5);
+            set_blend_mode(4, 5);
             flSetRenderState(0x63, 0x10000);
             flSetRenderState(0x6C, 0);
-            admit_texture_palette_residency(1, &tex);
+            flReloadTexture(1, &tex);
             flSetRenderState(4, tex);
             qp->x = s->x;
             qp->y = s->y;
@@ -140,7 +144,7 @@ loop: {
                 qp->v0 = d->v;
                 qp->v1 = d->v + d->h - 1;
             }
-            emit_textured_sprite_from_desc(qp);
+            Sprite2D_DrawTexRectScreen(qp);
         }
     } else {
         b.x0 = s->x;
@@ -148,7 +152,7 @@ loop: {
         b.x1 = b.x0 + s->w;
         b.y1 = b.y0 + s->h;
         b.color = color;
-        net_flps0004(&b);
+        Sprite2D_DrawRectScreen(&b);
     }
     i++;
     s++;
@@ -162,40 +166,45 @@ test:
 #pragma pop
 
 /* Runs handler i for o; an item event it left (unkD92) is passed on (serialize_actor_state_message_candidate 7) and
-   cleared. Returns the handler's result. */
-u8 dispatch_actor_context_callback(s32 i, DrawObjFull *o, s32 a) {
+   cleared. Returns the handler's result.
+   Both games. */
+u8 run_item_action_handler(s32 i, DrawObjFull *o, s32 a) {
     u8 r = D_006FFEB0[i](o, a);
 
-    if (o->unkD92 != 0) {
+    if (o->itemEvents != 0) {
         serialize_actor_state_message_candidate(o, 7);
-        o->unkD92 = 0;
+        o->itemEvents = 0;
     }
     return r;
 }
 
 /* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/files_and_map_f2.c. */
-/* For our own player: item event 0x80 and D_0048C000 set. */
-void mark_selected_actor_context_notification(DrawObjFull *o) {
-    if ((u8 *)o == &D_00476DD0[D_0048BF60.unk1D * 0x10E0]) {
-        o->unkD92 |= 0x80;
+/* For our own player: item event 0x80 and D_0048C000 set.
+   File 1 only. */
+void mark_own_items_changed(DrawObjFull *o) {
+    if ((u8 *)o == &gPlayers[gGame.playerNo * 0x10E0]) {
+        o->itemEvents |= 0x80;
         D_0048C000[0] = 1;
     }
 }
 
-/* Clears the pool of 64 position records. */
-void clear_sixty_four_position_record_pool_candidate(void) {
-    memset(D_00724030, 0, sizeof(D_00724030));
+/* Clears the pool of 64 position records.
+   File 1 only. */
+void clear_position_records(void) {
+    memset(gPositionRecords, 0, sizeof(gPositionRecords));
 }
 
-/* Keeps v (scaled down by D_00306590.unkC) and 0x80 bytes of text from src, ending it with 0. */
-void copy_fixed_scene_text_and_set_clock_scaled_counter_candidate(void *src, s32 v) {
-    D_00723EE0[0] = v >> D_00306590.unkC;
+/* Keeps v (scaled down by gOptions.unkC) and 0x80 bytes of text from src, ending it with 0.
+   Both games. */
+void set_item_message(void *src, s32 v) {
+    D_00723EE0[0] = v >> gOptions.halfRate;
     memcpy(D_00723EE4, src, 0x80);
     D_00723EE4[0x7F] = 0;
 }
 
-/* The record of D_0023BFC4's four whose first byte is id; NULL when none (or no records). */
-u8 *find_four_entry_scene_record_by_first_byte_candidate(u8 id) {
+/* The record of D_0023BFC4's four whose first byte is id; NULL when none (or no records).
+   Both games. */
+u8 *find_room_message_block(u8 id) {
     u8 *p = D_0023BFC4;
     s32 i;
 
@@ -213,8 +222,9 @@ u8 *find_four_entry_scene_record_by_first_byte_candidate(u8 id) {
 #ifdef VERSION_F2
 void decode_ff_xor_message_string(char *text, void *a);
 #endif
-/* func_006AB960 with a and the text src[from..to) as a string. */
-void func_006B6330(void *a, u8 *src, s32 from, s32 to) {
+/* String_CopyInverted with a and the text src[from..to) as a string.
+   Both games. */
+void decode_message_text_range(void *a, u8 *src, s32 from, s32 to) {
     char buf[0x100];
     s32 n = to - from;
 
@@ -223,14 +233,15 @@ void func_006B6330(void *a, u8 *src, s32 from, s32 to) {
 #ifdef VERSION_F2
     decode_ff_xor_message_string(buf, a);
 #else
-    func_006AB960(buf, a);
+    String_CopyInverted(buf, a);
 #endif
 }
 
-/* Clears bit 0x80 of the first of D_00724030's 0x40 entries that has it with id in its byte
-   1. */
+/* Clears bit 0x80 of the first of gPositionRecords's 0x40 entries that has it with id in its byte
+   1.
+   Both games. */
 void deactivate_first_position_record(s32 id) {
-    u8 *e = D_00724030;
+    u8 *e = gPositionRecords;
     s32 i;
 
     for (i = 0; i < 64; i++, e += 8) {

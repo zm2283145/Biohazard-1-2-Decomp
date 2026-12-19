@@ -1,11 +1,14 @@
 /* BOTH GAMES | engine > pictures and textures > texture.c */
-/* Texture and palette handles: creating them, sending their pixels to GS memory and releasing them.
+/* Texture and palette handles: a handle is a slot number + 1 (a texture's in the low 16 bits, a palette's in the
+   high 16). flCreateTextureHandle makes a texture handle from an Image, Tex_Upload sends its pixels to GS memory,
+   and the release functions free the slot (fltex.c has the others). The records are the tables gTexRecs and
+   gPalRecs of 256 entries each.
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/main/texture.c. */
 /* The donor's names for symbols the game's lists name otherwise. */
 #define gDmaQueue flPs2VIF1Control
 #define Packet_Alloc flPS2GetSystemTmpBuff
 #define Mem_GetAddr flPS2GetSystemBuffAdrs
-#define Dma_BuildEndPacket flPS2VIF1MakeEndLoadImage
+#define Dma_BuildEndPacket Dma_BuildTexFlushPacket
 #define Debug_Printf flLogOut
 #define Dma_EndPacketSize flPS2VIF1CalcEndLoadImageSize
 #define Dma_ImagePacketSize flPS2VIF1CalcLoadImageSize
@@ -35,15 +38,20 @@ extern DmaQueue gDmaQueue;
 
 s32 Tex_SetupRec(Image *img, u32 levels, u32 handle, s32 mode);
 u32 Tex_FindFree(void);
-extern char D_00223A00[];
-extern char D_00223A40[];
+extern char gPaletteNotOneRowMsg[];
+extern char gPaletteBitDepthMsg[];
 
 /*
+ * flCreateTextureHandle: Capcom's low-level library, create texture handle.
  * Creates a texture handle from img (one mip level) with mode (the
  * TexRec mode: 1 and 4 keep it out of GS memory). Without pixels, GS
  * memory is reserved and an empty pixel block allocated; otherwise the
  * pixels are converted to the GS layout and sent (Tex_Upload). Returns the
  * handle (index + 1 of gTexRecs), 0 when none is free.
+ *
+ * @bug: Tex_FindFree gives 257 (0x101) when all 256 records are in use, not 0, so the test below never catches it
+ * and the record at index 256, past the end of gTexRecs, is overwritten. packet_tim2.c does not test at all.
+ * Both games.
  */
 // src: MH2 0x0017B330
 // src: MH1 0x00187D10
@@ -68,9 +76,11 @@ u32 flCreateTextureHandle(Image *img, s32 mode) {
     return handle;
 }
 
-/* Sends the texture to GS memory unless mode is TEX_MODE_DEFERRED or
+/* Tex_Upload: textures, upload.
+ * Sends the texture to GS memory unless mode is TEX_MODE_DEFERRED or
  * TEX_MODE_ON_DEMAND (it becomes TEX_MODE_ON_DEMAND also when no GS memory
- * is free). */
+ * is free).
+ * Both games. */
 // src: MH2 0x0017B570
 // src: MH1 0x00188010
 s32 Tex_Upload(u32 handle, s32 mode) {
@@ -102,10 +112,12 @@ retry:
 }
 
 /*
+ * Tex_SendLevels: textures, send levels.
  * Queues the upload of every mip level of rec from its heap pixels (mem)
  * to its GS address (Tex_LevelVram), one load-image chain per level. When
  * rec->swizzled is set (swizzled pixels) each level is sent as 32-bit
  * xferW x xferH.
+ * Both games.
  */
 // src: MH2 0x0017B670
 // src: MH1 0x00188110
@@ -157,9 +169,11 @@ void Tex_SendLevels(TexRec *rec) {
 }
 
 /*
+ * Tex_LevelVram: textures, level graphics memory.
  * GS address (256-byte blocks) of mip level level of rec: its vram plus
  * the sizes of the levels before it. Returns -1 when level is past the
  * last level or the psm is unknown.
+ * Both games.
  */
 // src: MH2 0x0017B890
 s32 Tex_LevelVram(TexRec *rec, u32 level) {
@@ -207,6 +221,7 @@ s32 Tex_LevelVram(TexRec *rec, u32 level) {
  * mode, size as a texture (16 x 16 for 256 colours, 8 x 2 for 16), one
  * level, GS memory blocks and bytes. Returns 1, 0 (with a debug message)
  * when img is more than one row or of another depth.
+ * Both games.
  */
 // src: MH2 0x0017BAD0
 // src: MH1 0x00188570
@@ -214,12 +229,12 @@ s32 Pal_SetupRec(Image *img, u32 handle, s32 mode) {
     TexRec *palRec = &gPalRecs[((handle & 0xFFFF0000) >> 16) - 1];
 
     if (img->height != 1) {
-        Debug_Printf(D_00223A00 /* "Supported only 1 palette. Unallocatable. @flCreatePaletteHandle" */);
+        Debug_Printf(gPaletteNotOneRowMsg /* "Supported only 1 palette. Unallocatable. @flCreatePaletteHandle" */);
         return 0;
     }
     switch (img->bpp) {
     default:
-        Debug_Printf(D_00223A40 /* "Not supported texture bit depth @flCreatePaletteHandle" */);
+        Debug_Printf(gPaletteBitDepthMsg /* "Not supported texture bit depth @flCreatePaletteHandle" */);
         return 0;
     case 2:
         palRec->psm = GS_PSMCT16;
@@ -258,9 +273,11 @@ s32 Pal_SetupRec(Image *img, u32 handle, s32 mode) {
 }
 
 /*
+ * Pal_Upload: palettes, upload.
  * Sends the palette of handle to GS memory unless mode is 1 or 4 (mode 4
  * also when no GS memory is free), as Tex_Upload does for textures.
  * Returns 1.
+ * Both games.
  */
 // src: MH2 0x0017BC50
 // src: MH1 0x001886F0

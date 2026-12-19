@@ -6,6 +6,7 @@
 
 struct sceHTTPClient *sceHTTPCreate(void);
 
+/* Both games. */
 // src: MH1 0x005D9C70
 void http_test_02(CpHttp *http) {
     struct sceHTTPClient *client;

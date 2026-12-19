@@ -47,15 +47,15 @@ typedef struct {
     u8 var0;
 } DoorRec;
 
-extern u8 D_0071A000[];
-extern u8 D_003FFCA0[][VER(3472, 3504)];
+extern u8 gNetMsg[];
+extern u8 gEnemyPool[][VER(3472, 3504)];
 
 s32 is_session_submode_1_or_2(void);
 u8 *encode_float_xyz(f32 *pos, u8 *out, s8 unused, s8 *flag);
 void func_001AF000(s32 kind, u8 *buf, s32 a, s32 size);
-void apply_record_state_to_entity_when_record_room_matches_candidate(Enemy *entity, EnemySet *rec);
+void EnemySet_ApplyToEnemy(Enemy *entity, EnemySet *rec);
 void func_0057D4E0(Enemy *entity, EnemySet *rec);
 void Npc_SendRouteArrivePacket(EnemySet *rec, s32 node, s32 place, s16 aux);
-void Door_InitSlotProgram(u8 slot);
+void start_door_slot_program_from_zone(u8 slot);
 
 #endif

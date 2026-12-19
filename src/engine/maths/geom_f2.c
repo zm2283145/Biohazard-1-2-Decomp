@@ -6,16 +6,17 @@
 #include "object.h"
 #include "vu0.h"
 
-void clr_eft_work(void);
+void clear_frame_callbacks(void);
 void register_unique_render_callback_up(void (*fn)(void));
-void clear_ui_render_state_and_register(void);
+void start_message_queue(void);
 void draw_message_screen(void);
 
-/* Opens the message screen: clears the effect work, then starts its drawing and the interface's. */
+/* Opens the message screen: clears the effect work, then starts its drawing and the interface's.
+   File 2 only. */
 void func_00344C80(void) {
-    clr_eft_work();
+    clear_frame_callbacks();
     register_unique_render_callback_up(draw_message_screen);
-    clear_ui_render_state_and_register();
+    start_message_queue();
 }
 
 /* A 0x40-byte block of the room object model. */
@@ -48,7 +49,8 @@ typedef struct {
     s16 set;                /* 0x242 */
 } ModelBlocks;
 
-/* Copies object id's set of blocks from the room object model into w; the set (-1: no such object). */
+/* Copies object id's set of blocks from the room object model into w; the set (-1: no such object).
+   File 2 only. */
 s32 func_00345610(ModelBlocks *w, s16 id) {
     s32 i;
     s32 j;
@@ -66,7 +68,8 @@ s32 func_00345610(ModelBlocks *w, s16 id) {
     return -1;
 }
 
-/* As SUBMAIN's func_00342450: which of the room's object models is id (-1: none). */
+/* As SUBMAIN's func_00342450: which of the room's object models is id (-1: none).
+   File 2 only. */
 s16 func_00345710(s16 id) {
     s32 i;
 
@@ -82,8 +85,9 @@ typedef struct {
     s16 a, b, c, d;
 } Angles4;
 
-void func_00346CD0(s16 *ang, const f32 *from, const f32 *to);
+void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
 
+/* File 2 only. */
 static inline s32 HasBones(DrawObjFull *o) {
     s32 has = 0;
 
@@ -93,9 +97,10 @@ static inline s32 HasBones(DrawObjFull *o) {
     return has;
 }
 
-/* As SUBMAIN's func_00346E40 (the angles from one character's bone to another's, their positions
-   while they have no bones), for two active characters only. */
-void func_0034A0E0(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang) {
+/* As SUBMAIN's get_angles_between_bones (the angles from one character's bone to another's, their positions
+   while they have no bones), for two active characters only.
+   File 2 only. */
+void get_angles_between_bones(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang) {
     Angles4 out;
     const f32 *from;
     const f32 *to;
@@ -104,14 +109,14 @@ void func_0034A0E0(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang
         if (HasBones(o)) {
             from = ((FlBone **)&o->model->unk0[0x820])[bone]->world[3];
         } else {
-            from = o->unk38;
+            from = o->pos;
         }
         if (HasBones(p)) {
             to = ((FlBone **)&p->model->unk0[0x820])[pbone]->world[3];
         } else {
-            to = p->unk38;
+            to = p->pos;
         }
-        func_00346CD0((s16 *)&out, from, to);
+        Geom_PitchAndHeadingTo((s16 *)&out, from, to);
         *(Angles4 *)ang = out;
     }
 }
@@ -119,7 +124,8 @@ void func_0034A0E0(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang
 extern Vec3 D_00353200;         /* up */
 
 /* Where the line from p along d crosses the one from q along e, on the ground plane: 1 with it in out (z 0),
-   0 when either direction is zero or they are parallel. */
+   0 when either direction is zero or they are parallel.
+   File 2 only. */
 s32 func_00344340(f32 *out, const f32 *p, const f32 *d, const f32 *q, const f32 *e) {
     Vec3 a;
     f32 t;

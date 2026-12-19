@@ -17,7 +17,8 @@ extern char gNotBmpImageMessage[];   /* "This is not BMP image. @plCreateContext
 f32 sqrtf(f32 x);   /* not in libm.h */
 
 /* The pixels of the BMP file bmp (its header's offBits on from its start), or NULL with a debug message when bmp
-   does not start with BMP_SIGNATURE. */
+   does not start with BMP_SIGNATURE.
+   Both games. */
 // src: MH2 0x002F8F00
 // src: MH1 0x00192DD0
 u8 *plBMPGetPixelAddressFromImage(u8 *bmp) {
@@ -32,7 +33,8 @@ u8 *plBMPGetPixelAddressFromImage(u8 *bmp) {
 
 /* m = a rotation matrix whose row 0 is dir, row 1 the up direction made square to it, and row 2 the side direction
    (dir x up), all of unit length; the w column is set to (0, 0, 0, 1) and the translation (m[12..14]) is left as
-   it was. */
+   it was.
+   Both games. */
 void plmatMakeLookDir(f32 *m, const f32 *dir, const f32 *up) {
     f32 front[4];
     f32 newUp[4];
@@ -69,14 +71,16 @@ void plmatMakeLookDir(f32 *m, const f32 *dir, const f32 *up) {
     m[10] = side[2];
 }
 
-/* The length of a 3-vector, in plain C. */
+/* The length of a 3-vector, in plain C.
+   Both games. */
 // src: MH2 0x002F9280
 // src: MH1 0x00193150
 f32 plvecCalcLength(f32 *vec) {
     return sqrtf(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]);
 }
 
-/* Scales the 3-vector vec to unit length; a zero vector stays zero. */
+/* Scales the 3-vector vec to unit length; a zero vector stays zero.
+   Both games. */
 // src: MH2 0x002F92B0
 // src: MH1 0x00193180
 void plvecNormalize(f32 *vec) {
@@ -93,7 +97,8 @@ void plvecNormalize(f32 *vec) {
     vec[2] = vec[2] / length;
 }
 
-/* dst = the cross product lhs x rhs. */
+/* dst = the cross product lhs x rhs.
+   Both games. */
 // src: MH2 0x002F9350
 // src: MH1 0x00193220
 void plvecOuterProduct(f32 *dst, f32 *lhs, f32 *rhs) {

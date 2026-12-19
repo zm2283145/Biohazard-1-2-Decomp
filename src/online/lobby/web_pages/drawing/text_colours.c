@@ -8,7 +8,8 @@
 void func_001B5EF0(s32, s32, u32, u32, u32);
 typedef long long s64;
 
-/* Sets up the page's text colour table, starting with white. */
+/* Sets up the page's text colour table, starting with white.
+   Both games. */
 void Browser_InitTextColors(void) {
     D_0023C08C->colors[0].used = 1;
     D_0023C08C->colors[0].color = -1;
@@ -22,7 +23,8 @@ void Browser_InitTextColors(void) {
 
 #ifdef NON_MATCHING   /* 4 instructions: the loop test and the body use the two copies of i in swapped registers */
 /* The browser's text colour as a palette slot: finds the one already made for color (0 means 1) and flag, else makes
-   one in a free slot (2 to 15); 1 if none is free. */
+   one in a free slot (2 to 15); 1 if none is free.
+   Both games. */
 u8 Browser_ColorSlot(s32 color, s32 flag) {
     u8 k;
     u8 i;

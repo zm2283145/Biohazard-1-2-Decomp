@@ -106,7 +106,7 @@ Every function name says how sure we are of it, in the symbol list (`config/<ELF
 SdrInit = 0x001A66A0; // type:func
 // src: BEHAVIOUR script op 0x00 and the unused ops (table D_006E3870): only returns 0
 Scr_Nop = 0x0065AE90; // type:func
-Moth_Glide = 0x005CA710; // type:func guess
+Moth_GlideToSentPose = 0x005CA710; // type:func guess
 ```
 
 `tools/names.py` sorts every named function into three levels:
@@ -119,6 +119,24 @@ Moth_Glide = 0x005CA710; // type:func guess
 in `build/name_evidence.tsv`. `--check`, which the hook runs, refuses a new name that says nothing: give it a `// src:`
 line or the word `guess`. Older names that say nothing are listed in `config/names_without_evidence.txt`; that list can
 only get shorter.
+
+## Labels over a function's comment
+
+Two tools write one line into the comment above each function of the games' own C (library code is left as it was):
+
+- `tools/game_lines.py` ends the comment with `Both games.`, `File 1 only.` or `File 2 only.` It reads which games build the
+  function from the games' function lists (`config/<ELF>/functions.tsv`), the preprocessor lines (`#ifdef VERSION_F2`)
+  and the shared functions a game does not use ([below](#shared-functions-one-game-does-not-use)). It never goes by the
+  name or folder of the file. A function with no comment gets one.
+- `tools/name_lines.py` starts the comment with a line that spells the name out when it carries a short form, a tag or a
+  Japanese word, using only the words in [GLOSSARY.md](GLOSSARY.md). A name with a part nobody explains gets no line:
+  nothing is guessed. A name that already reads as plain words gets none either. Run it without options to list the
+  parts nobody explains; add them to the glossary first, then to the tool.
+
+Both take `--mark` to write the lines and `--check` to fail when one is missing or wrong, and both print counts. The
+order does not matter. Only comments change. `tools/signs.py` and the readable score leave both lines out of a
+description. After `--mark`, run `tools/bugs.py --write` (line numbers move) and `tools/signs.py`.
+`tools/test_labels.py` tests them.
 
 ## Duplicates: one type, one prototype
 
@@ -150,6 +168,7 @@ names come live from the symbol lists. `python3 -I tools/functions.py --from-dis
 | `tools/part.py FOLDER_OR_FILE [-v]` | what a part still needs, by the lines of the list below, and which lines need a person |
 | `tools/readable.py` | the readable score |
 | `tools/names.py NAME` | how sure a name is, and why |
+| `tools/game_lines.py`, `tools/name_lines.py` | the lines over each function's comment: which games build it, and what its name spells out (`--mark` writes, `--check` fails when one is missing) |
 | `tools/bugs.py` | the original games' bugs that the C marks with `@bug:`; `--write` makes [ORIGINAL_BUGS.md](ORIGINAL_BUGS.md), and the checks fail when that page is out of date |
 | `tools/export_names.py` | our names for PCSX2's debugger (`build/names/<game>/<program>.sym`) and for Ghidra's ImportSymbolsScript.py (`.ghidra.txt`) |
 

@@ -27,21 +27,21 @@ s32 sceUsbKbSetReadMode(s32 no, s32 a);
 #define D_00322598 D_0032FCD8
 #define D_0023BC98 D_0024AED8
 #define jtbl_00219060 jtbl_0021FCA0
-#define usbkbdm_init func_001DBDC0
-#define UsbKb_StepNext func_001DBDF0
+#define UsbKb_RunSetupStep func_001DBDC0
+#define UsbKb_SkipStep func_001DBDF0
 #endif
 extern s8 localTaskNum;       /* step */
-extern s8 D_0023BC90;       /* library started */
-extern s8 D_0023BC94;       /* a keyboard is ready */
+extern s8 gUsbKbLibStarted;       /* library started */
+extern s8 gUsbKbSetUp;       /* a keyboard is ready */
 extern s16 gUsbKbReady;
-extern s32 D_0023BC9C;
+extern s32 gUsbKbLastResult;
 extern s32 D_0023BCA0;
 extern s32 D_0023BCA4;
 extern UsbKbInfo gUsbKbInfo;
 
 typedef s32 (*KbStep)(s8 *step);
-extern KbStep jtbl_00219060[];  /* the start-up steps: UsbKb_StepNext, usbkbdm_Init, ... */
-extern KbStep D_00219080[];     /* the same from usbkbdm_getInfo on */
+extern KbStep jtbl_00219060[];  /* the start-up steps: UsbKb_SkipStep, UsbKb_StartLibrary, ... */
+extern KbStep D_00219080[];     /* the same without the first two steps (read_usb_keyboard runs it) */
 
 /* sceUsbKbRead's data */
 typedef struct {
@@ -59,12 +59,13 @@ extern s32 D_0023BC98;
 s32 usbKbConnectChk(s32 port);
 s32 sceUsbKbRead(s32 no, void *data);
 
-/* Start the library: done (0) if it can't or no keyboard can connect. */
+/* Start the library: done (0) if it can't or no keyboard can connect.
+   Both games. */
 // src: MH1 0x0023D3C0
-s32 usbkbdm_Init(s8 *step) {
+s32 UsbKb_StartLibrary(s8 *step) {
     s32 max;
 
-    if (D_0023BC90 == 0) {
+    if (gUsbKbLibStarted == 0) {
         if (sceUsbKbInit(&max) != 0) {
             *step = 0;
             return 0;
@@ -73,8 +74,8 @@ s32 usbkbdm_Init(s8 *step) {
             *step = 0;
             return 0;
         }
-        D_0023BC9C = 0;
-        D_0023BC90 = 1;
+        gUsbKbLastResult = 0;
+        gUsbKbLibStarted = 1;
         (*step)++;
         return 1;
     }
@@ -82,9 +83,11 @@ s32 usbkbdm_Init(s8 *step) {
     return 0;
 }
 
-/* Is a keyboard plugged in? */
+/* UsbKb_WaitForKeyboard: USB keyboard, wait for keyboard.
+   Start-up step: waits until the library reports a keyboard plugged in; ends the start-up when there is none.
+   Both games. */
 // src: MH1 0x0023D450
-s32 usbkbdm_getInfo(s8 *step) {
+s32 UsbKb_WaitForKeyboard(s8 *step) {
     s32 r;
 
     r = sceUsbKbGetInfo(&gUsbKbInfo);
@@ -92,8 +95,8 @@ s32 usbkbdm_getInfo(s8 *step) {
         *step = 0;
         return 0;
     }
-    D_0023BC9C = sceUsbKbSync(0, &r);
-    if (D_0023BC9C == 0) {
+    gUsbKbLastResult = sceUsbKbSync(0, &r);
+    if (gUsbKbLastResult == 0) {
         if (r == 0) {
             if (gUsbKbInfo.nowConnect == 0) {
                 *step = 0;
@@ -105,9 +108,10 @@ s32 usbkbdm_getInfo(s8 *step) {
     return 1;
 }
 
-/* Set the keyboard up. */
+/* Start-up step: turns key repeat off and sets the code type, the key arrangement and the read mode.
+   Both games. */
 // src: MH1 0x0023D4F0
-s32 usbkbdm_setting(s8 *step) {
+s32 UsbKb_Configure(s8 *step) {
     s32 a, b, c, d;
 
     if (gUsbKbInfo.status[0] == 0) {
@@ -126,37 +130,41 @@ s32 usbkbdm_setting(s8 *step) {
     return 1;
 }
 
-/* Sets the USB keyboard's LED mode and moves to the next step once it takes effect. */
+/* Sets the USB keyboard's LED mode and moves to the next step once it takes effect.
+   Both games. */
 // src: MH1 0x0023D5D0
-s32 usbkbdm_setLEDMD(s8 *step) {
+s32 UsbKb_SetLeds(s8 *step) {
     s32 r;
 
     r = sceUsbKbSetLEDMode(0, 2);
     if (r == 0) {
-        D_0023BC9C = sceUsbKbSync(0, &r);
-        if (D_0023BC9C == 0 && r == 0) {
+        gUsbKbLastResult = sceUsbKbSync(0, &r);
+        if (gUsbKbLastResult == 0 && r == 0) {
             (*step)++;
         }
     }
     return 1;
 }
 
-/* The last step: marks a keyboard as ready. */
-s32 UsbKb_StepDone(s8 *step) {
+/* UsbKb_FinishSetup: USB keyboard, finish setup.
+   The last step: marks a keyboard as ready.
+   Both games. */
+s32 UsbKb_FinishSetup(s8 *step) {
     *step = 0;
     gUsbKbReady = 1;
-    D_0023BC94 = 1;
+    gUsbKbSetUp = 1;
     return 0;
 }
 
 /* Reads the keyboard once it's set up (running the set-up step until then): returns its keys as
    {modifiers, LEDs, 7 key codes}, or 0.
-   @bug: the seventh key code lands on the low byte of the pointer D_00322598. */
+   @bug: the seventh key code lands on the low byte of the pointer D_00322598.
+   Both games. */
 u8 *read_usb_keyboard(void) {
     s32 result;
     s32 i;
 
-    if (D_0023BC90 == 0) {
+    if (gUsbKbLibStarted == 0) {
         return NULL;
     }
 #ifdef VERSION_F2
@@ -184,14 +192,18 @@ u8 *read_usb_keyboard(void) {
     return D_00322590;
 }
 
-/* Runs the current step of the USB keyboard start-up. */
+/* UsbKb_RunSetupStep: USB keyboard, run setup step.
+   Runs the current step of the USB keyboard start-up.
+   Both games. */
 // src: MH1 0x0023D370
-s32 usbkbdm_init(void) {
+s32 UsbKb_RunSetupStep(void) {
     return jtbl_00219060[localTaskNum](&localTaskNum);
 }
 
-/* Moves the keyboard start-up to its next step. */
-s32 UsbKb_StepNext(s8 *step) {
+/* UsbKb_SkipStep: USB keyboard, skip step.
+   Moves the keyboard start-up to its next step.
+   Both games. */
+s32 UsbKb_SkipStep(s8 *step) {
     (*step)++;
     return 1;
 }

@@ -1,17 +1,19 @@
 /* BOTH GAMES | game > enemies > alpha hunter > glide.c */
 /* Gliding an Alpha Hunter to a received network transform over 20 steps. */
 
-#include "alpha_hunter.h"
+#include "alpha_hunter_actions.h"
 
 #ifdef VERSION_F2
-#define HUNTER_SWITCH_MOTION switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005F0C30
+#define HUNTER_SWITCH_MOTION AlphaHunter_ChangeMotionF2
 #else
-#define HUNTER_SWITCH_MOTION switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0
+#define HUNTER_SWITCH_MOTION AlphaHunter_ChangeMotion
 #endif
 
 /* Glides the actor to its stored position and yaw over 20 frames with motion 1 or 3, then restores its saved action and
-   timers. */
-void glide_actor_with_received_transform(GlideActor *a) {
+   timers.
+   File 1 only. */
+#ifdef VERSION_F1
+void AlphaHunter_GlideToSentPose(GlideActor *a) {
     a->moveKind = 5;
     a->gliding = 1;
     switch (a->act[2]) {
@@ -47,3 +49,4 @@ void glide_actor_with_received_transform(GlideActor *a) {
         break;
     }
 }
+#endif

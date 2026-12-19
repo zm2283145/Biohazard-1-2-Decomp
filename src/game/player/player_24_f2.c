@@ -11,10 +11,11 @@
 extern u8 D_00726F98[][0x44];
 s32 is_locally_controlled_actor(ActorD *a);
 s32 Char_GetHeldWeaponKind(ActorD *a);
-void request_port0_vibration_gated();
+void start_pad0_vibration();
 
 /* Starts a controller vibration pattern for the local player by selector: 3 by the actor's value at 0x138 (0xC9 and
-   0x2BC thresholds), 4 and 6 to 8 fixed patterns, 5 from the held weapon's row. */
+   0x2BC thresholds), 4 and 6 to 8 fixed patterns, 5 from the held weapon's row.
+   File 2 only. */
 /* match: the three-way pattern is one ternary chain feeding a single call, as the original does. */
 void request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate(ActorD *a, s32 selector) {
     u8 pattern;
@@ -25,28 +26,28 @@ void request_authority_actor_controller_vibration_pattern_from_selector_or_resou
     if (is_locally_controlled_actor(a) != 0) {
         switch ((u8)selector) {
         case 3:
-            value = a->unk138;
+            value = a->damage;
             power = value < 0xC9 ? 1 : value < 0x2BC ? 2 : 3;
-            request_port0_vibration_gated(power);
+            start_pad0_vibration(power);
             break;
         case 4:
-            request_port0_vibration_gated(4);
+            start_pad0_vibration(4);
             break;
         case 5:
             weapon = Char_GetHeldWeaponKind(a) & 0xFFFF;
             pattern = D_00726F98[weapon][0];
             if (pattern != 0) {
-                request_port0_vibration_gated(pattern);
+                start_pad0_vibration(pattern);
             }
             break;
         case 6:
-            request_port0_vibration_gated(1);
+            start_pad0_vibration(1);
             break;
         case 7:
-            request_port0_vibration_gated(2);
+            start_pad0_vibration(2);
             break;
         case 8:
-            request_port0_vibration_gated(3);
+            start_pad0_vibration(3);
             break;
         }
     }

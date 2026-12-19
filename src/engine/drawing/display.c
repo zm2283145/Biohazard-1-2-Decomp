@@ -7,12 +7,14 @@
 
 extern s32 ps2_v_counter;
 
-void flPS2_Clear_Mem16_16A(void *dst, s32 qwords);   /* asm: clear 16-byte units */
+void flPS2_Clear_Mem16_16A(u128 *dst, s32 count);   /* asm: clear 16-byte units */
 s32 flPS2ReleaseSystemMemory(s32 handle);
 void Gs_ShowFrame(s32 buffer, s32 inInterrupt);
 s32 service_adx_vblank(void);
 
-/* Clears all of GS memory (16 strips of 1024x64 32-bit pixels) from a zeroed 256 KiB block. */
+/* flPS2VramFullClear: Capcom's PS2 hardware code, graphics memory full clear.
+   Clears all of GS memory (16 strips of 1024x64 32-bit pixels) from a zeroed 256 KiB block.
+   Both games. */
 void flPS2VramFullClear(void) {
     sceGsLoadImage gp;
     s32 handle;
@@ -32,7 +34,9 @@ void flPS2VramFullClear(void) {
     flPS2ReleaseSystemMemory(handle);
 }
 
-/* Starts a DMA packet: an "end" tag for qwc quadwords (with an interrupt when irq is 1). */
+/* flPS2DmaAddEndTag: Capcom's PS2 hardware code, DMA copy add end tag.
+   Starts a DMA packet: an "end" tag for qwc quadwords (with an interrupt when irq is 1).
+   Both games. */
 // src: MH1 0x0016DB90
 u32 *flPS2DmaAddEndTag(u32 *tag, s32 qwc, s32 irq, s32 unused) {
     *(u128 *)tag = U128_ZERO;
@@ -43,7 +47,9 @@ u32 *flPS2DmaAddEndTag(u32 *tag, s32 qwc, s32 irq, s32 unused) {
     return tag + 4;
 }
 
-/* V-blank handler: flips to the finished frame buffer once the frame's wait has passed. */
+/* V-blank handler: flips to the finished frame buffer once the frame's wait has passed.
+   Both games. */
+/* match: typed s32 as the handler type sceGsSyncVCallback takes; it returns no value, as in the original. */
 // src: MH1-SYM 0x0018C110
 s32 flPS2VSyncCallback(s32 cause) {
     flPs2State.vcount++;

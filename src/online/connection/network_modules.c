@@ -23,7 +23,8 @@ extern char *gHighLoaderPath;    /* the high-memory loader module's path */
         nop           \
     }
 
-/* Stops and unloads an IOP module, retrying each step until it succeeds. */
+/* Stops and unloads an IOP module, retrying each step until it succeeds.
+   Both games. */
 s32 module_unload_00232D00(s32 id) {
     s32 r;
     s32 res;
@@ -40,7 +41,8 @@ s32 module_unload_00232D00(s32 id) {
 }
 
 /* Loads (and with `result` starts) a module: `tries` times at most, 0 for until it loads.
-   match: with propagation on, the first test of the retry count reads the parameter, not its copy n */
+   match: with propagation on, the first test of the retry count reads the parameter, not its copy n
+   Both games. */
 #pragma push
 #pragma opt_propagation off
 s32 module_load_00232F60(const char *path, s32 len, const char *args, s32 *result, s32 tries) {
@@ -83,7 +85,8 @@ s32 module_load_00232F60(const char *path, s32 len, const char *args, s32 *resul
 
 /* Loads module `path` with `args` through the high-memory loader, up to `tries` times (0: forever),
    until its start code is no error; *id gets its module number.
-   match: without these two off, one register holds both -4s of the error test */
+   match: without these two off, one register holds both -4s of the error test
+   Both games. */
 #pragma push
 #pragma opt_propagation off
 #pragma opt_common_subs off

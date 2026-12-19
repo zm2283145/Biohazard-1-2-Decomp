@@ -15,14 +15,17 @@ extern u32 D_0023BACC;          /* the motions' base address */
 
 f32 plGetFcurveEndTime(MotionTrack *t);
 
-/* Sets the base address of the animation curve data. */
+/* plFCVSetBaseAddress: Capcom's shared library, animation curve set base address.
+   Sets the base address of the animation curve data.
+   Both games. */
 // src: MH1-SYM 0x00192E30
 void plFCVSetBaseAddress(u32 base) {
     D_0023BACC = base;
 }
 
 /* Hermite interpolation at time t between key (t0, p0) with slope m0 and key (t1, p1) with
-   slope m1. */
+   slope m1.
+   Both games. */
 // src: MH1-SYM 0x00192E40
 f32 plFCVFcurveInterpolateHermite(f32 t, f32 p0, f32 t0, f32 m0, f32 p1, f32 t1, f32 m1) {
     f32 x = t - t0;
@@ -37,7 +40,8 @@ f32 plFCVFcurveInterpolateHermite(f32 t, f32 p0, f32 t0, f32 m0, f32 p1, f32 t1,
     return p0 * (1.0f + (e - a)) + p1 * (-e + a) + m0 * (x + (c - b - b)) + m1 * (c - b);
 }
 
-/* The first key's time. */
+/* The first key's time.
+   Both games. */
 // src: MH1 0x00192EC0
 f32 plGetFcurveStartTime(MotionTrack *t) {
     u8 *k = (u8 *)(t->keys + D_0023BACC);
@@ -72,13 +76,15 @@ f32 plGetFcurveStartTime(MotionTrack *t) {
     return f;
 }
 
-/* Returns the end time of an animation curve. */
+/* Returns the end time of an animation curve.
+   Both games. */
 // src: MH1-SYM 0x00192FA0
 f32 plGetFcurveTime(MotionTrack *t) {
     return plGetFcurveEndTime(t);
 }
 
-/* The last key's time. */
+/* The last key's time.
+   Both games. */
 // src: MH1 0x00192FB0
 f32 plGetFcurveEndTime(MotionTrack *t) {
     u8 *k = (u8 *)(t->keys + D_0023BACC);

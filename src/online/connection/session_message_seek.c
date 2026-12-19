@@ -7,7 +7,8 @@
 
 void mcsls_critical_error(int);
 
-/* Skips n bytes of a message, and raises a session error when fewer are left. */
+/* Skips n bytes of a message, and raises a session error when fewer are left.
+   Both games. */
 // src: MH1 0x002306C0
 void CCnNetMsg_CnReadSeek(CCnNetMsg *m, int n) {
     if (m->size < m->rd + n) {

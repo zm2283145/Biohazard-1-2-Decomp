@@ -41,11 +41,11 @@ typedef struct {
     u16 unkE;
 } EnemyMotionSlot;      /* 0x10 */
 
-extern EnemyMotionSlot D_00321350[4];
-extern EnemyModel D_00321390[0x10];
-extern EnemyTex D_00321450[0x10];
+extern EnemyMotionSlot gMotionCache[4];
+extern EnemyModel gModelCache[0x10];
+extern EnemyTex gTextureSetCache[0x10];
 
-/* An enemy type's variants: what they need (D_00357500[type].defs[variant]). */
+/* An enemy type's variants: what they need (gThingKinds[type].defs[variant]). */
 typedef struct {
     u8 model;           /* 0x0 */
     u8 tex;             /* 0x1 */
@@ -66,7 +66,7 @@ typedef struct {
     u32 unk4;
 } ThingKind;
 
-extern ThingKind D_00357500[];      /* (SUBMAIN.BIN) by enemy type */
+extern ThingKind gThingKinds[];      /* (SUBMAIN.BIN) by enemy type */
 
 /* The enemy kinds the room's enemy sets use, for the two enemy groups (kinds and the motion
    file of each); prev* are the lists before. */
@@ -78,7 +78,7 @@ typedef struct {
 } RoomEnemyKinds;
 
 /* A place an enemy can appear at, and what is remembered about that enemy while it is not in the room. The scenario's
-   256 rows are D_0071A030; an Enemy points back at its row with Enemy.set. Online, every player keeps the same rows. */
+   256 rows are gEnemySets; an Enemy points back at its row with Enemy.set. Online, every player keeps the same rows. */
 typedef struct {
     u8 index;           /* 0x00: its row */
     u8 obj;             /* 0x01: its enemy now (0xFF: none) */
@@ -106,7 +106,8 @@ typedef struct {
     u8 always;          /* 0x26: placed whatever the scenario */
     u8 unk27[2];
     u8 unk29;
-    u8 unk2A;           /* 0x2A: (hidden enemies) the step of action 5 + 1; 0 not hidden. Told to the other players */
+    u8 hiddenStep;           /* 0x2A: (hidden enemies) the step of action 5 + 1; 0 not hidden. Told to the other
+                                players */
     union { u8 scripted; u8 unk2B; };  /* 0x2B: Enemy.scripted */
     u8 unk2C;
     union { u8 groupNumber; u8 unk2D; };  /* 0x2D: its number among the rows that share flag */
@@ -154,8 +155,10 @@ typedef struct {
 } EnemySet;             /* 0x60 */
 
 typedef struct {
-    u8 unk0[0x2A0];
-    u8 roomVariant[0x80]; /* 0x2A0: by room (D_0048AEB0) */
+    u8 unk0[0x280];
+    u8 players[4][3];     /* 0x280: per player (byte 1) the room it is in */
+    u8 unk28C[0x2A0 - 0x28C];
+    u8 roomVariant[0x80]; /* 0x2A0: by room (gRoomVariant) */
     u8 unk320[0x3A0 - 0x320];
     struct {
         u8 unk0[6];
@@ -190,14 +193,26 @@ extern SceneEnemies D_0048AC10;
 #pragma pack(2)
 typedef struct {
     s16 v;              /* 0x00 */
-    u8 unk2[4];
+    union {
+        u8 unk2[0x4];
+        struct {
+#ifdef VERSION_F2
+            u8 unk_CFA[4];
+#else
+            u8 unkCFA;               /* 0xCFA */
+            u8 unk_CFB[3];
+#endif
+        };
+    };
     f32 unk6;           /* 0x06 */
-    u8 unkA[7];
+    u8 unkA[2];
+    f32 unkD04;                      /* 0xD04 / 0xD1C */
+    u8 unkD08[1];
     u8 arg;             /* 0x11 */
 } ThingPush;            /* 0x12 */
 #pragma pack()
 
-/* An enemy in the room, set up from its row of D_0071A030. The pool is D_003FFCA0. From 0xCD8 (0xCF0) on each enemy
+/* An enemy in the room, set up from its row of gEnemySets. The pool is gEnemyPool. From 0xCD8 (0xCF0) on each enemy
    type uses the bytes its own way, so a member there may mean something else for another type. */
 #define ACTOR Enemy
 /* <old names> */
@@ -207,15 +222,28 @@ typedef struct Enemy {
     union {
         struct {
 #include "actor_fields.h"
-    u8 unk_B1C[VER(0x1, 0x19)];
+#ifdef VERSION_F2
+    u8 unk_B1C[2];
+    s8 f2_unkB1E;                    /* 0xB1E */
+    u8 f2_unkB1F;                    /* 0xB1F */
+    u8 unk_B20[21];
+#else
+    u8 unk_B1C[1];
+#endif
     u8 foundIndex;                   /* 0xB1D / 0xB35: a target it was offered this frame: number */
     u8 grabAnswer;                   /* 0xB1E / 0xB36: (holding a player) how the player's struggle goes */
     u8 hitWhere;                     /* 0xB1F / 0xB37: 8: where the hit landed (the name is a guess) */
     u8 unkB20[0x4];
     void *found;                     /* 0xB24 / 0xB3C: the target it was offered */
     f32 carryMove[3];                /* 0xB28 / 0xB40: moved by this while moveFlags has 0x20 */
-    u8 unkB34[0x64];
-    u8 set;                          /* 0xB98 / 0xBB0: its row of D_0071A030 */
+    u8 unkB34[3];
+    u8 unkB37;                       /* 0xB37 / 0xB4F */
+    u8 unkB38[80];
+    s32 unkB88;                      /* 0xB88 / 0xBA0 */
+    u8 unk_B8C[4];
+    s32 unkB90;                      /* 0xB90 / 0xBA8 */
+    u8 unkB94[4];
+    u8 set;                          /* 0xB98 / 0xBB0: its row of gEnemySets */
     u8 unkB99;                       /* 0xB99 / 0xBB1: second key of its .epp respawn point (params[9] the first) */
     u8 always;                       /* 0xB9A / 0xBB2: placed whatever the room's owner; from its set */
     u8 unkB9B;                       /* 0xB9B / 0xBB3 */
@@ -224,7 +252,7 @@ typedef struct Enemy {
     u8 unkB9E;                       /* 0xB9E / 0xBB6 */
     s8 unkB9F;                       /* 0xB9F / 0xBB7 */
     u8 nextStep;                     /* 0xBA0 / 0xBB8: the step its wait leads to */
-    u8 speedRow;                     /* 0xBA1 / 0xBB9: row of its speeds (D_006F4DC0) */
+    u8 speedRow;                     /* 0xBA1 / 0xBB9: row of its speeds (gEnemySpeeds) */
     u8 unkBA2;
     /* 0xBA3 / 0xBBB: how it is lined up: 0 on the floor; 1, 2, 3 on walls and ceilings, climbing ... */
     u8 posture;
@@ -238,9 +266,11 @@ typedef struct Enemy {
     u8 unkBAB;
     u8 params[10];                   /* 0xBAC / 0xBC4: from its set (unk2F): each type reads its own meaning */
     u8 unkBB6[4];                    /* 0xBB6 / 0xBCE */
-    u16 def;                         /* 0xBBA / 0xBD2: its D_00357500[kind].defs entry */
+    u16 def;                         /* 0xBBA / 0xBD2: its gThingKinds[kind].defs entry */
     f32 chaseRange;                  /* 0xBBC / 0xBD4: the distance at which it stops chasing */
-    u8 unkBC0[0xC];
+    s16 unk_BC0;                     /* 0xBC0 / 0xBD8 */
+    s16 unkBC2;                      /* 0xBC2 / 0xBDA */
+    u8 unkBC4[8];
     f32 sightRange;                  /* 0xBCC / 0xBE4: from its set's unk4A (D_006F6E80) */
     f32 unkBD0;                      /* 0xBD0 / 0xBE8: a second range (its set's unk4B), passed beside it */
     f32 targetDist;                  /* 0xBD4 / 0xBEC */
@@ -300,7 +330,17 @@ typedef struct Enemy {
         f32 goalPos[3];              /* 0xC44 / 0xC60: where its route leads next (Nav_GetNodePos) */
         Vec3 goalPosVec;
     };
-    u8 unkC50[0x20];
+    s16 unk_C50;                     /* 0xC50 / 0xC6C */
+    s16 unkC52;                      /* 0xC52 / 0xC6E */
+    u8 unkC54[2];
+    u8 unkC56;                       /* 0xC56 / 0xC72 */
+    u8 unkC57[9];
+    f32 unkC60;                      /* 0xC60 / 0xC7C */
+    u8 unkC64[2];
+    s8 unkC66;                       /* 0xC66 / 0xC82 */
+    u8 unkC67[1];
+    f32 unkC68;                      /* 0xC68 / 0xC84 */
+    u8 unkC6C[4];
     ThingVec4 unkC70;                /* 0xC70 / 0xC8C: a quaternion: how posture turns it */
     u8 unkC80;                       /* 0xC80 / 0xC9C */
     u8 unkC81;
@@ -331,7 +371,8 @@ typedef struct Enemy {
     s8 unk_CA0;                      /* 0xCA0 / 0xCBA */
     u8 unk_CA1;                      /* 0xCA1 / 0xCBB: an opacity that some types fade */
 #ifdef VERSION_F1
-    u8 unkCA2[0x2];
+    u8 unk_CA2;                      /* 0xCA2 */
+    u8 unkCA3[1];
 #endif
     f32 slideEnd[3];                 /* 0xCA4 / 0xCBC: pos to restore when the slide ends */
     f32 slideStep[3];                /* 0xCB0 / 0xCC8: per frame */
@@ -341,48 +382,119 @@ typedef struct Enemy {
     u8 slideAct[4];                  /* 0xCC2 / 0xCDA: act to restore */
     s16 unkCC6;                      /* 0xCC6 / 0xCDE */
     s16 unkCC8;                      /* 0xCC8 / 0xCE0 */
-    u8 unkCCA[0x2];
+    u8 unkCCA[1];
+    u8 unkCCB;                       /* 0xCCB / 0xCE3 */
     u8 color[4];                     /* 0xCCC / 0xCE4: r, g, b, opacity */
-    u8 unkCD0[0x8];
+    s8 unk_CD0;                      /* 0xCD0 / 0xCE8 */
+    u8 unkCD1[6];
+    s8 unkCD7;                       /* 0xCD7 / 0xCEF */
+    /* 0xCD8 / 0xCF0 */
     union {
-        u8 unkCD8[0xE];              /* 0xCD8 / 0xCF0 */
+        u8 unkCD8[2];
         struct {
-            s8 crowdFirst;           /* 0xCD8 / 0xCF0 */
-            s8 crowdCount;           /* 0xCD9 / 0xCF1 */
-            u8 padCDA[0xA];
-            s16 unkCE4;              /* 0xCE4 / 0xCFC */
+            s8 crowdFirst;
+            s8 crowdCount;
         };
     };
+    u8 unkCDA;                       /* 0xCDA / 0xCF2 */
+    u8 unkCDB[1];
+    f32 unkCDC;                      /* 0xCDC / 0xCF4 */
+    s16 unkCE0;                      /* 0xCE0 / 0xCF8 */
+    s16 unkCE2;                      /* 0xCE2 / 0xCFA */
+    s16 unkCE4;                      /* 0xCE4 / 0xCFC */
     u8 unkCE6;                       /* 0xCE6 / 0xCFE */
-    u8 unkCE7[0x11];
+    u8 unk_CE7;                      /* 0xCE7 / 0xCFF */
+    s16 unkCE8;                      /* 0xCE8 / 0xD00 */
+    s16 unkCEA;                      /* 0xCEA / 0xD02 */
+    u8 unkCEC;                       /* 0xCEC / 0xD04 */
+    u8 unkCED[2];
+    s8 unkCEF;                       /* 0xCEF / 0xD07 */
+    f32 unkCF0;                      /* 0xCF0 / 0xD08 */
+    u8 unkCF4[1];
+    u8 unkCF5;                       /* 0xCF5 / 0xD0D */
+    s16 unkCF6;                      /* 0xCF6 / 0xD0E */
     ThingPush pushA;                 /* 0xCF8 / 0xD10 */
     ThingPush pushB;                 /* 0xD0A / 0xD22 */
-    u8 unkD1C[0x10];                 /* 0xD1C / 0xD34 */
+    /* 0xD1C / 0xD34 */
+    union {
+        u8 unkD1C[0x10];
+        struct {
+            f32 unk_D1C;             /* 0xD1C / 0xD34 */
+            u8 unkD20[3];
+            u8 unkD23;               /* 0xD23 / 0xD3B */
+            u8 unkD24;               /* 0xD24 / 0xD3C */
+            u8 unkD25[2];
+            u8 unkD27;               /* 0xD27 / 0xD3F */
+            f32 unkD28;              /* 0xD28 / 0xD40 */
+        };
+    };
     u8 unkD2C;                       /* 0xD2C / 0xD44 */
-    u8 unkD2D[0x13];
+    s8 unk_D2D;                      /* 0xD2D / 0xD45 */
+    s16 unkD2E;                      /* 0xD2E / 0xD46 */
+    u8 unkD30[2];
+    s8 unkD32;                       /* 0xD32 / 0xD4A */
+    u8 unkD33;                       /* 0xD33 / 0xD4B */
+    s16 unkD34;                      /* 0xD34 / 0xD4C */
+    s16 unkD36;                      /* 0xD36 / 0xD4E */
+    s16 unkD38;                      /* 0xD38 / 0xD50 */
+    s16 unkD3A;                      /* 0xD3A / 0xD52 */
+    s16 unkD3C;                      /* 0xD3C / 0xD54 */
+    s16 unkD3E;                      /* 0xD3E / 0xD56 */
     u8 unkD40;                       /* 0xD40 / 0xD58 */
     u8 unkD41[0x4];
     s8 unkD45;                       /* 0xD45 / 0xD5D */
-    u8 unkD46[0x2];
+    s16 unk_D46;                     /* 0xD46 / 0xD5E */
     s16 unkD48;                      /* 0xD48 / 0xD60 */
-    u8 unkD4A[0x4];
+    s16 unk_D4A;                     /* 0xD4A / 0xD62 */
+    s16 unkD4C;                      /* 0xD4C / 0xD64 */
     s16 staggerHp;                   /* 0xD4E / 0xD66: hp at which it staggers next */
-    u8 unkD50[0x5];
+    s16 unk_D50;                     /* 0xD50 / 0xD68 */
+    s16 unkD52;                      /* 0xD52 / 0xD6A */
+    u8 unkD54;                       /* 0xD54 / 0xD6C */
     u8 unkD55;                       /* 0xD55 / 0xD6D */
-    u8 unkD56[0x2];
+    s16 unk_D56;                     /* 0xD56 / 0xD6E */
     s8 unkD58;                       /* 0xD58 / 0xD70 */
     u8 unkD59[0x2];
     s8 unkD5B;                       /* 0xD5B / 0xD73 */
-    u8 unkD5C[VER(0x9, 0xD)];
+#ifdef VERSION_F2
+    u8 unkD5C[6];
+    u8 unkD62;                       /* 0xD7A */
+    u8 unkD63[1];
+    u8 f2_unkD7C;                    /* 0xD7C */
+    u8 f2_unkD7D;                    /* 0xD7D */
+    u8 unk_D66[3];
+#else
+    u8 unkD5C[2];
+    s16 unkD5E;                      /* 0xD5E */
+    s16 unkD60;                      /* 0xD60 */
+    u8 unkD62;                       /* 0xD62 */
+    u8 unkD63[2];
+#endif
     u8 unkD65;                       /* 0xD65 / 0xD81 */
     u8 unkD66[0x2];
     u8 unkD68;                       /* 0xD68 / 0xD84 */
 #ifdef VERSION_F1
-    u8 unkD69[0xF];
+    s8 unk_D69;                      /* 0xD69 */
+    u8 unkD6A[1];
+    u8 unkD6B;                       /* 0xD6B */
+    u8 unkD6C;                       /* 0xD6C */
+    u8 unkD6D[3];
+    f32 unkD70;                      /* 0xD70 */
+    f32 unkD74;                      /* 0xD74 */
     u8 unkD78;                       /* 0xD78 (File 1 only) */
 #endif
-    u8 unkD79[VER(0x2, 0xE)];
-    u8 unkD7B;                       /* 0xD7B / 0xD93: (func_006651B0) tries */
+#ifdef VERSION_F2
+    u8 unkD79[2];
+    u8 f2_unkD87;                    /* 0xD87 */
+    f32 f2_unkD88;                   /* 0xD88 */
+    f32 f2_unkD8C;                   /* 0xD8C */
+    u8 unkD84[2];
+    u8 f2_unkD92;                    /* 0xD92 */
+#else
+    u8 unkD79[1];
+    u8 unkD7A;                       /* 0xD7A */
+#endif
+    u8 unkD7B;                       /* 0xD7B / 0xD93: (Zombie_RunScriptCommand) tries */
 #ifdef VERSION_F2
     u8 unkD78;                       /* 0xD94 (File 2 only) */
 #else

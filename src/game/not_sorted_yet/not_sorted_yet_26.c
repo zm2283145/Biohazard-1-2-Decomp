@@ -9,7 +9,8 @@
 extern s32 gSysDispAdjX;
 extern s32 gSysDispAdjY;
 
-/* Moves the picture by (x, y). */
+/* Moves the picture by (x, y).
+   Both games. */
 // src: MH2 0x00186D10
 // src: MH1 0x00179DB0
 void Display_SetOffset(s32 x, s32 y) {

@@ -11,14 +11,16 @@
 #include "capcom/html.h"
 #include "capcom/browser.h"
 
-/* <INPUT CHECKED> */
+/* <INPUT CHECKED>
+   File 1 only. */
 // src: MH2 0x00746280
-s32 Html_AttrInputChecked(u8 **cur, u8 *text) {
+s32 read_input_checked_attribute(u8 **cur, u8 *text) {
     gHtml->input.checked = 1;
     return 0;
 }
 
-/* <INPUT ...>'s ">" */
+/* <INPUT ...>'s ">"
+   File 1 only. */
 // src: MH2 0x007462A0
 s32 Html_TagInputEnd(u8 **cur, u8 *text) {
     Layout_InputEnd();

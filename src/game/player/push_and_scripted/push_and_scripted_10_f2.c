@@ -14,21 +14,22 @@ s32 is_locally_controlled_actor(DrawObjFull *o);
 void or_primary_animation_track_flags_82(DrawObjFull *o);
 
 /* Plays the motion D_0071E010 to its end and goes on to action 2, substate 0x10; from step 5 it goes to substate 0xF as
-   soon as frame 40 is past. Counts the action in D_00389660 for our own character. */
+   soon as frame 40 is past. Counts the action in D_00389660 for our own character.
+   File 2 only. */
 void func_0060D7E0(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x41;
+        o->motionKind = 0x41;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBC8 = 0;
+        o->aimPitch = 0;
         if (is_locally_controlled_actor(o) == 1) {
             D_00389660[0]++;
         }
@@ -73,21 +74,22 @@ void func_0060D7E0(DrawObjFull *o) {
 }
 
 /* Plays the motion D_0071E088 to its end and goes on to action 2, substate 0x14; from step 5 it goes to substate 0x13
-   as soon as frame 40 is past. Counts the action in D_00389660 for our own character. */
+   as soon as frame 40 is past. Counts the action in D_00389660 for our own character.
+   File 2 only. */
 void func_0060E340(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x41;
+        o->motionKind = 0x41;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBC8 = 0;
+        o->aimPitch = 0;
         if (is_locally_controlled_actor(o) == 1) {
             D_00389660[0]++;
         }

@@ -15,16 +15,17 @@
 #include "gamecond.h"
 #include "rwork.h"
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 
-/* Talk condition: compares the number of other characters in the game with val, as `not` says. */
+/* Talk condition: compares the number of other characters in the game with val, as `not` says.
+   File 2 only. */
 s32 func_005CB7D0(TalkCond *c) {
-    u8 mine = D_0048BF7D[0];
+    u8 mine = gGamePlayerNo[0];
     u8 n = 0;
     u8 i;
 
     for (i = 0; i < 8; i++) {
-        if (D_00476DD0[i].active != 0 && D_00476DD0[i].kind != mine) {
+        if (gPlayers[i].active != 0 && gPlayers[i].kind != mine) {
             n++;
         }
     }
@@ -47,7 +48,8 @@ s32 func_005CB7D0(TalkCond *c) {
 }
 
 /* Talk condition: whether the distance to another character in the speaker's room compares with 800 units as `not`
-   says; the other way round when val is 0. */
+   says; the other way round when val is 0.
+   File 2 only. */
 s32 func_005CCA80(TalkCond *c, DrawObjFull *me) {
     DrawObjFull *p;
     s32 i;
@@ -56,13 +58,13 @@ s32 func_005CCA80(TalkCond *c, DrawObjFull *me) {
     f32 dz;
     f32 d;
 
-    p = D_00476DD0;
+    p = gPlayers;
     found = 0;
     for (i = 0; i < 8; i++, p++) {
-        if ((p->active & p->visible) && p != me && me->unk1E2 == p->unk1E2) {
-            dx = p->unk38[0] - me->unk38[0];
-            dz = p->unk38[2] - me->unk38[2];
-            d = func_00341860(dx * dx + dz * dz);
+        if ((p->active & p->visible) && p != me && me->room == p->room) {
+            dx = p->pos[0] - me->pos[0];
+            dz = p->pos[2] - me->pos[2];
+            d = Math_SafeSqrt(dx * dx + dz * dz);
             switch (c->not) {
             case 0:
                 if (d <= 800.0f) {
@@ -104,7 +106,8 @@ s32 func_005CCA80(TalkCond *c, DrawObjFull *me) {
 }
 
 /* Talk condition: whether the distance to another character in the speaker's room compares with 200 units as `not`
-   says; the other way round when val is 0. */
+   says; the other way round when val is 0.
+   File 2 only. */
 s32 func_005CCC30(TalkCond *c, DrawObjFull *me) {
     DrawObjFull *p;
     s32 i;
@@ -113,13 +116,13 @@ s32 func_005CCC30(TalkCond *c, DrawObjFull *me) {
     f32 dz;
     f32 d;
 
-    p = D_00476DD0;
+    p = gPlayers;
     found = 0;
     for (i = 0; i < 8; i++, p++) {
-        if ((p->active & p->visible) && p != me && me->unk1E2 == p->unk1E2) {
-            dx = p->unk38[0] - me->unk38[0];
-            dz = p->unk38[2] - me->unk38[2];
-            d = func_00341860(dx * dx + dz * dz);
+        if ((p->active & p->visible) && p != me && me->room == p->room) {
+            dx = p->pos[0] - me->pos[0];
+            dz = p->pos[2] - me->pos[2];
+            d = Math_SafeSqrt(dx * dx + dz * dz);
             switch (c->not) {
             case 0:
                 if (d <= 200.0f) {
@@ -161,10 +164,11 @@ s32 func_005CCC30(TalkCond *c, DrawObjFull *me) {
 }
 #ifdef NON_MATCHING /* branch layout: the original's empty first arm becomes a jump to the flag test with its load in the delay slot; 27 words off */
 
-/* Packs the actor's health class (the 0xD18 counter in thresholds of 300 and 700, then its health percentage in thresholds of 2, 20 and 50) and its two status bits into one value. */
+/* Packs the actor's health class (the 0xD18 counter in thresholds of 300 and 700, then its health percentage in thresholds of 2, 20 and 50) and its two status bits into one value.
+   File 2 only. */
 s32 pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate(ActorD *a) {
     s32 result;
-    s32 percent = 100.0f * ((f32)a->unk540 / (f32)a->unk542);
+    s32 percent = 100.0f * ((f32)a->hp / (f32)a->maxHp);
 
     if (*(u16 *)a->unkD18 < 300) {
         result = 0;

@@ -9,10 +9,20 @@ still found in the code, and go as files are rewritten. docs/types.md says which
 | character | one of the people the players and the computer partners play (`Character`) | DrawObjFull, player object, Char (as a type) |
 | player | a person playing; their character is "the player's character" | |
 | partner | a character the computer runs for a missing player (single-player and offline) | AI |
+| offline mode | playing without a network session: File 1's SINGLE.BIN and File 2's single player; code and names still say "single" in places (the results screen, the item requests) | |
+| ad-lib | one of the short calls a character says or answers with, picked by number (the player calls one with the ad-lib command; a partner queues one for the talk code) | |
 | NPC | a survivor or other person the scenario places, not playable (`Npc`) | auxiliary actor |
 | enemy | a zombie or other monster the room's enemy sets place (`Enemy`) | Thing, em, actor (for enemies), monster |
 | enemy type | the kind of enemy (zombie, dog, licker...), `Enemy.kind`; Capcom's ID for it is eNN (include/enemy_types.h) | enemy kind, actor family, actor_6c / actor_6d style names |
 | enemy set | a place an enemy can appear and what is remembered about it while it is away (`EnemySet`, table `D_0071A030`) | roster, EnemySlot, placement record, NetRecord, SnapshotRec |
+| full-screen fade | the cover of one colour over the whole picture that black-outs use (`gFullscreenFade`) | |
+| area fade | a colour whose alpha moves toward a target inside a rectangle taken from the fade table (`gAlphaFade`) | |
+| level fade | the second full-screen cover, driven by a level between 0 and 1, that room changes use (`gLevelFade`) | |
+| letterbox bars | the two black bars at the top and bottom of the picture that fade in and out (`gLetterbox`) | |
+| backdrop | the rectangle behind messages, in the colour the message's colour keys give (`gBackdropRect`) | |
+| message | a short scripted cutscene that plays when players change rooms (`MsgWork`, `Msg_Play`) | |
+| timed text | a line of the game's text file shown at the bottom of the screen for a number of frames, such as a lock-pick message (`TimedText_Request`) | |
+| draw list | the list of GS packets a frame builds before it is queued for the graphics chip; the main list and a second one | |
 | action | what an actor is doing, `act[0]` with its steps `act[1]` and `act[2]` | state, primary/secondary state, substate, mode |
 | motion | an animation the model plays | animation, anim |
 | motion track | one motion being played on an actor, with its frame and weight (`MotionTrack`) | layer, ThingLayer, ObjLayer, animation track |
@@ -47,12 +57,14 @@ those, the tables only say what the code does.
 | flmat, flvec | fl's matrix and vector maths (flmatSetTrans, flvecRotY) |
 | pl | another of Capcom's shared libraries: messages, memory copies, model and motion files (plAHIGetModelNum) |
 | plmem, mfl, fms | memory allocators: blocks by handle, the engine's system memory, a frame's memory (plmemInit) |
-| Gs_ | screen set-up and drawing on the PS2's graphics chip (Gs_ResetState) |
+| FullFade_, AreaFade_, LevelFade_, Letterbox_, Backdrop_ | the five covers over the picture; the word is the glossary word (LevelFade_ToColour) |
+| DrawCb_, DrawList_, Sprite2D_ | the draw-callback pool, the frame's draw lists, and flat or textured 2D rectangles and triangles (DrawCb_AddByDepth, DrawList_PublishMain, Sprite2D_DrawRectScreen) |
+| Gs_ | screen set-up and drawing on the PS2's graphics chip (Gs_InitRenderState) |
 | Vu1Pkt_ | builds a packet of drawing work for the PS2's vector unit, VU1 (Vu1Pkt_Fade) |
 | Tex_, Pal_ | textures and their palettes (Tex_Swizzle4, Pal_Upload) |
 | Sdr | calls to the sound driver, Tamsoft's TSNDDRV (SdrSeReq) |
 | McAct, mc_ | memory card jobs (McActInit) and the steps inside them (mc_sync) |
-| usbkbdm_, UsbKb_ | starting up and reading a USB keyboard (usbkbdm_Init) |
+| usbkbdm_, UsbKb_ | starting up and reading a USB keyboard (UsbKb_StartLibrary) |
 
 ## Online and menu tags
 
@@ -67,7 +79,7 @@ those, the tables only say what the code does.
 | bs_ | in web_pages, the browser too (bs_request_queue_add); in the Japanese typing, a clause (bs_prefix) |
 | To_ | sends the browser to one of its steps (To_QuitMain_Init) |
 | Lb_ | lobby code from Monster Hunter; its name may not fit the job here (Lb_mix_init_member closes the chat window) |
-| tagAct_ | handles one HTML tag of a web page; the number picks which (tagAct_042) |
+| tagAct_ | handles one HTML tag of a web page; the number picks which (start_heading_tag) |
 | cnLBS_ | asks the lobby server something; LBS is the lobby server (cnLBS_Read_RoomNamePermission) |
 | __cnet_SendReq_ | sends one request message to the lobby server (__cnet_SendReq_DlData) |
 | _cnet_RecvFromLbs_ | handles one message from the lobby server (_cnet_RecvFromLbs_AnswerSearchUser) |
@@ -86,7 +98,7 @@ those, the tables only say what the code does.
 | chg | change (sk_daisyo_chg) |
 | disp | draw on the screen (disp_keybase2) |
 | ck | check: a test that answers yes or no (sk_zenkaku_ck) |
-| clr | clear (clr_eft_work) |
+| clr | clear (clr_set_work) |
 | eft | effect: sparks, smoke and the like (eft01_set) |
 | Se, Bgm | sound effect, background music (SdrSeMasterVol, Bgm_TownUpdate) |
 | mot, Mot | motion: an animation a model plays (WeaponMot, MotEvent_Footstep) |

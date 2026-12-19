@@ -48,21 +48,21 @@ typedef struct {
 } CutsceneActor;
 
 extern Slot1468 D_0042A2C0[];
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 
 void initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion(DrawObjFull *a);
 void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *a);
 void Char_UpdateMatrix(DrawObjFull *a);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
-Thing *Thing_Alloc(s32 type);
+Thing *Enemy_Alloc(s32 type);
 /* match: ee-gcc masks u8 args before calling func_001D5100. */
 void func_001D5100(u8 n, u8 slot, u8 type, u8 def);
-void construct_room_descriptor_model(u8 n, u8 slot, u8 type, u8 def, s32 shared);
-s32 func_00347340(DrawObjFull *t, s8 a, s32 b);
+void load_thing_slot_model(u8 n, u8 slot, u8 type, u8 def, s32 shared);
+s32 Character_LoadDataBlock(DrawObjFull *t, s8 a, s32 b);
 void func_00347580();
-void update_phase_fractions(DrawObjFull *t);
+void Leechman_UpdatePulses(DrawObjFull *t);
 
-void CutsceneActor_Update(CutsceneActor *a);
+void ScriptedEnemy_Update(CutsceneActor *a);
 Thing *Enemy_AllocModelNode(u8 slot, u8 kind, s32 def, u8 form);
 
 #endif

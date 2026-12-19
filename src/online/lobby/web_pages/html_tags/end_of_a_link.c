@@ -11,14 +11,16 @@
 
 s32 strlen(const u8 *s);
 
-/* <A ...>'s ">" */
+/* <A ...>'s ">"
+   File 1 only. */
 // src: MH2 0x00746630
 s32 Html_TagAEnd(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* </A>: lays out the link's text without its trailing spaces and ends the link. */
-s32 Html_TagEndA(u8 **cur, u8 *s) {
+/* </A>: lays out the link's text without its trailing spaces and ends the link.
+   Both games. */
+s32 end_link_tag(u8 **cur, u8 *s) {
     s32 n = strlen(s);
 
     if (n != 0) {
@@ -29,7 +31,7 @@ s32 Html_TagEndA(u8 **cur, u8 *s) {
             }
         }
     }
-    tagoutprintf3(s);
+    lay_out_text(s);
     gHtml->link = 0;
     return 0;
 }

@@ -53,7 +53,7 @@ typedef struct {
     f32 scroll1;                /* 0x190 */
 } NetCnfWork;
 
-extern NetCnfWork *D_0024B4E4;
+extern NetCnfWork *gNetCnfWork;
 extern NetCnfWork net_common_w;
 
 #endif

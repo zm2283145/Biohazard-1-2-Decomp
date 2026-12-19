@@ -20,22 +20,23 @@ void List_BuildOwnedRows(NetF2Dialog *, s32);
 void ui_alloc_render_record(NetF2Dialog *, s32);
 int strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
-char *strncpy(char *, const char *, unsigned int);
+void *strncpy(void *dst, const void *src, u32 n);
 void *memset(void *, int, unsigned int);
 void FriendCheck_SetNext(void *, s32);
 void FriendCheck_Run(void);
-void func_00543AC0(s16 *, s16 *, u8, s32, s32);
+void Menu_MoveListCursor(s16 *, s16 *, u8, s32, s32);
 s32 input_pressed(s32);
 void request_bank12_sound_by_event(s32);
-s32 input_pressed_L(void);
-s32 input_pressed_R(void);
+s32 input_confirm_pressed(void);
+s32 input_cancel_pressed(void);
 void request_modal_close_by_id_or_all_marker(s32);
 void create_predefined_modal_text_callback(s32);
 extern u8 D_0062DCEA[], D_0062DCEB[];
 
 /* Steps the friend picker of the message screen. While a friend's place is being asked for, only that is stepped;
    otherwise the first shown row whose answer has run out starts one. Confirm takes the chosen friend as the target,
-   cancel leaves (returns 1), and another button goes to the dialog's part 3 (not traced). */
+   cancel leaves (returns 1), and another button goes to the dialog's part 3 (not traced).
+   File 2 only. */
 s32 MsgTarget_StepFriendPicker(NetF2Work *w, NetF2Dialog *d) {
     s32 i;
     s32 m;
@@ -58,7 +59,7 @@ s32 MsgTarget_StepFriendPicker(NetF2Work *w, NetF2Dialog *d) {
         return 0;
     }
     if (n != 0) {
-        func_00543AC0(&d->top, &d->sel, n, 7, 0);
+        Menu_MoveListCursor(&d->top, &d->sel, n, 7, 0);
     }
     if (d->count != 0 && input_pressed(0x20) != 0) {
         d->state++;
@@ -78,7 +79,8 @@ s32 MsgTarget_StepFriendPicker(NetF2Work *w, NetF2Dialog *d) {
     return -1;
 }
 
-/* Takes the name entry's result: updates the friend names of the targets, or fills the chosen one. */
+/* Takes the name entry's result: updates the friend names of the targets, or fills the chosen one.
+   File 2 only. */
 s32 func_005CF030(NetF2Work *w, NetF2Dialog *d) {
     s32 i;
     s32 found;
@@ -110,52 +112,54 @@ s32 func_005CF030(NetF2Work *w, NetF2Dialog *d) {
     return 0;
 }
 
-/* Widget task: places the frame on the chosen line of the dialog; the fourth line has a different, faint frame. */
+/* Widget task: places the frame on the chosen line of the dialog; the fourth line has a different, faint frame.
+   File 2 only. */
 void MsgDialog_DrawLineFrame(NetWidget *w) {
     NetF2Dialog *d = w->unk10;
 
-    if (w->unk4 == 0) {
-        w->unk4++;
+    if (w->step == 0) {
+        w->step++;
         if (w->unk3 != 0 && d->sel != 3) {
-            w->unk24 |= 0x400;
-            w->unk2C = 0xFF804000;
-            w->unk3A = 1;
+            w->flags |= 0x400;
+            w->colour = 0xFF804000;
+            w->fadeSpeed = 1;
         }
     }
-    w->unk1 = 1;
-    w->unk26 = 0x28;
+    w->drawn = 1;
+    w->x = 0x28;
     switch (d->sel) {
     case 0:
     case 1:
     case 2:
-        w->unk22 = 0x101;
+        w->pic = 0x101;
         break;
     case 3:
-        w->unk22 = 0x103;
+        w->pic = 0x103;
         break;
     case 4:
-        w->unk26 = 0x100;
-        w->unk22 = 0x7B;
+        w->x = 0x100;
+        w->pic = 0x7B;
         break;
     }
-    w->unk28 = f2_D_005EBF00[d->sel];
+    w->y = f2_D_005EBF00[d->sel];
     if (w->unk3 != 0) {
         if (d->sel != 3) {
-            w->unk22 = (u16)w->unk22 + 1;
+            w->pic = (u16)w->pic + 1;
             w->unk42 = 0;
             w->unk44 = 0x40;
             w->unk46 = 0x40;
-            w->unk40 = w->unk40 - w->unk3A;
-            w->unk40 &= 0x3F;
-            w->unk2C = 0xFF804000;
+            w->fade = w->fade - w->fadeSpeed;
+            w->fade &= 0x3F;
+            w->colour = 0xFF804000;
         } else {
-            w->unk2C = 0x32003CFF;
-            w->unk22 = 0x89;
+            w->colour = 0x32003CFF;
+            w->pic = 0x89;
         }
     }
 }
 
-/* Takes the name entry's result for the user search's ids, as func_005CF030 does for the message screen. */
+/* Takes the name entry's result for the user search's ids, as func_005CF030 does for the message screen.
+   File 2 only. */
 s32 func_005D0380(NetF2Work *w, NetF2Dialog *d) {
     s32 i;
     s32 found;
@@ -189,24 +193,25 @@ s32 func_005D0380(NetF2Work *w, NetF2Dialog *d) {
 }
 
 /* Steps the yes or no question about the picked target's lobby, by pad or USB keyboard; yes waits 8 frames and
-   shows its message. */
+   shows its message.
+   File 2 only. */
 void name_entry_kbd_menu3(NetF2Work *w, NetF2Dialog *d) {
     switch (d->sub) {
     case 0:
         if (input_pressed(0x40004) != 0 || D_0062DCEA[0] == 0x50 || (D_0062DCEA[0] == 0x2B && (D_0062DCEB[0] & 0x22))) {
-            if (w->unk43C != 0) {
+            if (w->yesNoCursor != 0) {
                 request_bank12_sound_by_event(0);
             }
-            w->unk43C = 0;
+            w->yesNoCursor = 0;
         } else if (input_pressed(0x80008) != 0 || D_0062DCEA[0] == 0x4F || D_0062DCEA[0] == 0x2B) {
-            if (w->unk43C == 0) {
+            if (w->yesNoCursor == 0) {
                 request_bank12_sound_by_event(0);
             }
-            w->unk43C = 1;
-        } else if (input_pressed_L() != 0) {
-            if (w->unk43C == 0) {
+            w->yesNoCursor = 1;
+        } else if (input_confirm_pressed() != 0) {
+            if (w->yesNoCursor == 0) {
                 d->sub++;
-                w->unk43F = 1;
+                w->questionUp = 1;
                 d->timer = 8;
                 request_bank12_sound_by_event(1);
                 request_modal_close_by_id_or_all_marker(0x4C);
@@ -218,11 +223,11 @@ void name_entry_kbd_menu3(NetF2Work *w, NetF2Dialog *d) {
                 request_bank12_sound_by_event(2);
                 request_modal_close_by_id_or_all_marker(0x4C);
             }
-        } else if (input_pressed_R() != 0) {
-            if (w->unk43C == 0) {
+        } else if (input_cancel_pressed() != 0) {
+            if (w->yesNoCursor == 0) {
                 request_bank12_sound_by_event(2);
             }
-            w->unk43C = 1;
+            w->yesNoCursor = 1;
         }
         break;
     case 1:

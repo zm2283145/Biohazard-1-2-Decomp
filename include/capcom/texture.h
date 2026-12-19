@@ -101,7 +101,7 @@ u32 Pal_FindFree(void);
 s32 flReleaseTextureHandle(u32 handle);
 s32 Tex_ReleaseKeep(u32 handle);
 s32 flReleasePaletteHandle(u32 handle);
-s32 Pal_ReleaseKeep(u32 handle);
+s32 flReleaseTextureHandle_NOWAITDMA(u32 handle);
 s32 flLockTexture(void *rect, u32 handle, Image *img, s32 flag);
 s32 flLockPalette(void *rect, u32 handle, Image *img, s32 flag);
 s32 Tex_Lock(void *rect, TexRec *t, Image *img, s32 flag, s32 pal);

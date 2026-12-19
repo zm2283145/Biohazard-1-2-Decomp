@@ -12,20 +12,20 @@ typedef struct {
     u8 *data;                       /* 0x8 */
 } F2DownloadFile;
 
-extern u8 D_0062DCBC[];
-extern NetF2Work D_0062E230;
+extern u8 gLobbyArea[];
+extern NetF2Work gNetFront;
 extern u8 ClassInfo_by39[];
 extern char **D_005DCD94[];
 extern char f2_D_005EC130[];
 extern F2DownloadFile f2_D_005FF660[];
 
-void timeout_counter_reset(void);
-void timeout_counter_tick(void);
+void start_request_timeout(void);
+s32 wait_request_or_leave(void);
 void func_00559DC0(s32, s32, void *);
 void LobbyList_TakeAnswerTexts();
 s32 cnLbc_CheckInFloorOrder(s32);
 void cnLBS_LobbyEntry(u16, void *);
-void func_005AC030();
+void handle_lobby_enter_answer();
 void create_modal_for_tagged_text(s32, char *);
 void request_modal_close_by_id_or_all_marker(s32);
 s32 input_pressed(s32);
@@ -33,13 +33,13 @@ void request_bank12_sound_by_event(s32);
 void SoftKeyboard_exit(void);
 void ui_draw_set_color(s32);
 void ui_draw_set_size(s32);
-void func_00542BF0(s32, s32, s32, char *);
+void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
 int sprintf(char *, const char *, ...);
 /* Declared without a parameter list, as in lbnet_proto.h: net_party.c defines it with no parameters, but this call
    passes 1 (the original loads it), which only an unprototyped declaration allows. */
 void cnLBS_AnswerAdminMessage();
 void async_request_begin(u32, void *);
-void func_00545B30();
+void advance_download_sub_step();
 s32 PlazaTable_IsEntryChanged(s32);
 void cnLBS_Get_FileDownloadInfo(u8 *, F2DownloadFile **);
 void *memset(void *, int, unsigned int);
@@ -47,47 +47,49 @@ void *memcpy(void *, const void *, unsigned int);
 void Download_KeepFiles(NetF2Work *);
 
 /* Screen step: asks the server for the plaza, enters the lobby the floor order names, shows the server's message
-   and waits for the confirm or cancel button. */
+   and waits for the confirm or cancel button.
+   File 2 only. */
 void Lobby_StepEnter(NetF2Work *w) {
-    switch (w->unkF) {
+    switch (w->step2) {
     case 0:
-        timeout_counter_reset();
-        w->unk42B = 7;
+        start_request_timeout();
+        w->request = 7;
         func_00559DC0(0, 0xB, LobbyList_TakeAnswerTexts);
-        w->unkF++;
+        w->step2++;
         w->unk98A = 0;
         break;
     case 1:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 2:
-        D_0062DCBC[0] = 1;
-        timeout_counter_reset();
-        w->unk42B = 5;
-        cnLBS_LobbyEntry(cnLbc_CheckInFloorOrder(1), func_005AC030);
-        w->unkF++;
+        gLobbyArea[0] = 1;
+        start_request_timeout();
+        w->request = 5;
+        cnLBS_LobbyEntry(cnLbc_CheckInFloorOrder(1), handle_lobby_enter_answer);
+        w->step2++;
         break;
     case 3:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 4:
         create_modal_for_tagged_text(0x14, w->message);
-        w->unkF++;
-        w->unk16 = 0x10;
+        w->step2++;
+        w->countdown = 0x10;
         break;
     case 5:
-        if (w->unk16 != 0) {
-            w->unk16--;
+        if (w->countdown != 0) {
+            w->countdown--;
         } else if (input_pressed(0x30) != 0) {
             request_bank12_sound_by_event(1);
-            w->unkE = 1;
-            w->unkF = 2;
+            w->step = 1;
+            w->step2 = 2;
         }
         break;
     }
 }
 
-/* Notice step: shows message 1, then counts down 300 frames (ten seconds) printing the seconds left, then moves on. */
+/* Notice step: shows message 1, then counts down 300 frames (ten seconds) printing the seconds left, then moves on.
+   File 2 only. */
 void Notice_StepCountdown(NetF2Work *w) {
     char buf[0x20];
 
@@ -118,12 +120,13 @@ void Notice_StepCountdown(NetF2Work *w) {
         ui_draw_set_color(0);
         ui_draw_set_size(0x14);
         sprintf(buf, f2_D_005EC130, w->unk79D4 / 30);
-        func_00542BF0(0x1F2, 0x4C, 2, buf);
+        draw_lobby_text(0x1F2, 0x4C, 2, buf);
         break;
     }
 }
 
-/* Notice step: waits for the confirm button, then sends cnLBS_AnswerAdminMessage(1) and moves on. */
+/* Notice step: waits for the confirm button, then sends cnLBS_AnswerAdminMessage(1) and moves on.
+   File 2 only. */
 void Notice_StepConfirm(NetF2Work *w) {
     switch (w->unk79CF) {
     case 0:
@@ -135,7 +138,7 @@ void Notice_StepConfirm(NetF2Work *w) {
         }
         ui_draw_set_color(4);
         ui_draw_set_size(0x14);
-        func_00542BF0(0xD2, 0x160, 2, *D_005DCD94[0]);
+        draw_lobby_text(0xD2, 0x160, 2, *D_005DCD94[0]);
         break;
     case 1:
         w->unk79D4--;
@@ -149,7 +152,8 @@ void Notice_StepConfirm(NetF2Work *w) {
     }
 }
 
-/* Download step: asks for the files (Download_KeepFiles unpacks them); goes on when the player may read them. */
+/* Download step: asks for the files (Download_KeepFiles unpacks them); goes on when the player may read them.
+   File 2 only. */
 void Download_StepFiles(NetF2Work *w) {
     s32 n;
 
@@ -159,11 +163,11 @@ void Download_StepFiles(NetF2Work *w) {
         break;
     case 1:
         w->unk76B2++;
-        timeout_counter_reset();
-        async_request_begin((u32)D_00306590.script + 0x2100, func_00545B30);
+        start_request_timeout();
+        async_request_begin((u32)gOptions.script + 0x2100, advance_download_sub_step);
         break;
     case 2:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 3:
         Download_KeepFiles(w);
@@ -189,7 +193,8 @@ void Download_StepFiles(NetF2Work *w) {
     }
 }
 
-/* Notice step: shows message 0x14 and waits for the confirm button. */
+/* Notice step: shows message 0x14 and waits for the confirm button.
+   File 2 only. */
 void Notice_StepMessage(NetF2Work *w) {
     switch (w->unk76B2) {
     case 0:
@@ -205,7 +210,7 @@ void Notice_StepMessage(NetF2Work *w) {
         }
         ui_draw_set_color(4);
         ui_draw_set_size(0x14);
-        func_00542BF0(0xD2, 0x160, 2, *D_005DCD94[0]);
+        draw_lobby_text(0xD2, 0x160, 2, *D_005DCD94[0]);
         break;
     case 2:
         w->unk76B4--;
@@ -218,7 +223,8 @@ void Notice_StepMessage(NetF2Work *w) {
 }
 
 /* Copies the downloaded files into the first 8,448 bytes of the script buffer, each on a 64-byte boundary, and
-   keeps where each one is. */
+   keeps where each one is.
+   File 2 only. */
 void Download_KeepFiles(NetF2Work *w) {
     u8 n;
     F2DownloadFile *list;
@@ -230,11 +236,11 @@ void Download_KeepFiles(NetF2Work *w) {
         f2_D_005FF660[i] = *list;
         list++;
     }
-    memset(D_00306590.script, 0, 0x2100);
-    p = D_00306590.script;
+    memset(gOptions.script, 0, 0x2100);
+    p = gOptions.script;
     for (i = 0; i < n; i++) {
         memcpy(p, f2_D_005FF660[i].data, f2_D_005FF660[i].size);
-        D_0062E230.file[i] = p;
+        gNetFront.file[i] = p;
         p = (u8 *)(((s32)p + f2_D_005FF660[i].size + 0x3F) & ~0x3F);
     }
 }

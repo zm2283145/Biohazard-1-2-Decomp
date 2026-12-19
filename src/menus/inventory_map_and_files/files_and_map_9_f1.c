@@ -1,6 +1,7 @@
 /* FILE 1 ONLY | menus > inventory map and files > files_and_map_9_f1.c */
-/* GAME.BIN (File 1): guarded drafts, second set. Each sits under NON_MATCHING with one line on what differs; the
-   original assembly still builds. */
+/* File 1's drafts for the menu: the item cursor placement (place_inventory_cursor) and the tab strip
+   (draw_screen_tab_strip).
+   Each sits under NON_MATCHING with a line on what differs; the original assembly still builds. */
 
 #include "common.h"
 #include "object.h"
@@ -9,7 +10,7 @@
 #include "gamedecl.h"
 #include "item.h"
 #include "thing.h"
-extern u16 D_003065AA[];
+extern u16 gOptionsScenario[];
 
 /* One row of the in-game item menu's lists (0x98 bytes); bit 7 of its first byte makes it a double-width entry. */
 typedef struct {
@@ -28,8 +29,8 @@ typedef struct {
 extern u32 D_0023BE14;          /* how many players */
 extern s16 D_006FFC80[][2];     /* where each player's item list starts (x, y) */
 extern u8 D_00720B80[];
-extern u16 D_003065AA[];
-extern DrawObjFull D_00476DD0[];
+extern u16 gOptionsScenario[];
+extern DrawObjFull gPlayers[];
 s32 test_any_room_owner_by_session_mode(s32 player);
 
 #define LIST_X(n) ((s16)(D_006FFC80[n][0] - 2))
@@ -37,9 +38,10 @@ s32 test_any_room_owner_by_session_mode(s32 player);
 #define ROW_STEP 0x34
 /* Works out where the item menu's cursor sits on screen for list entry `entry` of player `player` and stores it, with
    the entry's double-width flag, in one of the menu's two cursor records (`second` picks which); `which` picks the
-   list the entry belongs to. The player's list starts lower the more other players in the room come before it. */
+   list the entry belongs to. The player's list starts lower the more other players in the room come before it.
+   File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 221 words off, confidence high: asm read in full; the three list cases repeat the same counting loop, which the original writes out each time with its own s16 truncations; next: write the loops out and keep x and y as s16 locals */
-void func_006AEA40(s32 entry, u8 *outEntry, u8 player, s32 which, s32 second) {
+void place_inventory_cursor(s32 entry, u8 *outEntry, u8 player, s32 which, s32 second) {
     ItemMenu *menu;
     ItemMenuRow *row;
     s16 before = 0;
@@ -51,12 +53,12 @@ void func_006AEA40(s32 entry, u8 *outEntry, u8 player, s32 which, s32 second) {
     s32 i;
     u32 p;
 
-    if (player != D_0048BF60.unk1D) {
+    if (player != gGame.playerNo) {
         for (p = 0; p < D_0023BE14; p++) {
-            if (p == D_0048BF60.unk1D) {
+            if (p == gGame.playerNo) {
                 continue;
             }
-            if (test_any_room_owner_by_session_mode(p) == 1 && D_003065AA[1] == D_00476DD0[p].unk1E2) {
+            if (test_any_room_owner_by_session_mode(p) == 1 && gOptionsScenario[1] == gPlayers[p].room) {
                 before++;
             }
             if (p == player) {
@@ -147,7 +149,7 @@ typedef struct {
     void **uvSlots;         /* 0x20 */
 } BgSprite;
 
-/* The item message window's background block (D_0023BFD4). */
+/* The item message window's background block (gFilesBackground). */
 typedef struct {
     u8 pad0[0x30];
     s32 uvSlot;             /* 0x30: which of the slots is in use */
@@ -155,18 +157,19 @@ typedef struct {
     s32 slots[8];           /* 0x58 */
 } BgBlock;
 
-extern BgBlock *D_0023BFD4;
+extern BgBlock *gFilesBackground;
 extern s32 D_006FFAA4[9];
 extern s32 D_006FFAC8[9];
 extern s16 D_0023B208[];        /* the x of each of the three columns */
 extern u8 D_00723F9E;           /* the chosen column */
-void func_006A9E20(BgSprite *spr);
-void write_item_message_background_uv_scroll(BgBlock *bg, s32 slot);
+void append_background_sprite(BgSprite *spr);
+void write_background_scroll_uv(BgBlock *bg, s32 slot);
 /* Draws the item message window's three column backgrounds, then the chosen column's highlight, and updates the
-   background's scrolling picture. */
+   background's scrolling picture.
+   File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 61 words off, confidence high: asm read in full; the original copies the two sprite templates word by word through registers; next: copy as nine words in a loop */
-void func_006AA100(void) {
-    BgBlock *bg = D_0023BFD4;
+void draw_screen_tab_strip(void) {
+    BgBlock *bg = gFilesBackground;
     BgSprite spr;
     s32 i;
 
@@ -174,15 +177,15 @@ void func_006AA100(void) {
     for (i = 0; i < 3; i++) {
         spr.x = D_0023B208[i] + 7;
         spr.y = 0x1C;
-        func_006A9E20(&spr);
+        append_background_sprite(&spr);
     }
     spr = *(BgSprite *)D_006FFAC8;
     spr.uvSlots = (void **)&bg->slots[0];
     spr.x = D_0023B208[D_00723F9E] + 7;
     spr.y = 0x1C;
-    func_006A9E20(&spr);
-    write_item_message_background_uv_scroll(bg, bg->slots[bg->uvSlot]);
+    append_background_sprite(&spr);
+    write_background_scroll_uv(bg, bg->slots[bg->uvSlot]);
 }
 #endif
-extern u16 D_003065AA[];
+extern u16 gOptionsScenario[];
 #undef MATS_SLOT

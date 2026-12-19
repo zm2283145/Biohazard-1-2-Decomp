@@ -21,7 +21,8 @@ f32 query_floor_height_and_return_class_with_local_scratch_candidate(const f32 *
 void func_005A8F20(void);
 s32 disabled_feature_query_zero(s32 id);
 
-/* Creates the white transient light at pos from the preset at D_0072D9C0, unless feature 0xAE is switched off. */
+/* Creates the white transient light at pos from the preset at D_0072D9C0, unless feature 0xAE is switched off.
+   File 2 only. */
 void construct_dual_pool_white_transient_light_from_point_surface_query_candidate(f32 *pos) {
     LightDef l = D_0072D9C0;
     u8 *task;

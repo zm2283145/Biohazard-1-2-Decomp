@@ -8,20 +8,25 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [npc_follow_through_door.c](npc_follow_through_door.c)
+
+| Function | What it does |
+|---|---|
+| `Npc_FollowThroughDoor` |  |
+
 ### [scripted_jobs.c](scripted_jobs.c)
 
 | Function | What it does |
 |---|---|
 | `advance_actor_phase_1150_and_clear_fd0_fd2_fd3` | Starts NPC n's next step: unkFD0 cleared, the step count up |
 | `Npc_IsNearSpot` | Whether the NPC is within 170 of spot i |
-| `refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate` | Whether it has a player to follow: online only for its owner (test_registry_entity_owned_by_current_local_actor), it looks (func_005F3C90) every 8 frames and ... |
+| `refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate` | Whether it has a player to follow: online only for its owner (test_registry_entity_owned_by_current_local_actor), it looks (Npc_FindWantedTarget) every 8 ... |
 | `Npc_GetFollowedPlayer` | The player it follows (0x1020, 1-based; 0 none): while held (0xBA0 & 0x80000) the one holding it (0xC66), else it lets go of one that's down (0xBA0 & 0x1E0) ... |
 | `clear_script_roster_selector_on_room_mismatch_and_return_one_candidate` | Lets go of its player once they're in different rooms; always 1 |
 | `test_unsigned_target_byte_54f_against_unreachable_mask_and_return_one` | Always 1 (a byte tested against 0x20000000) |
 | `Npc_StopFollowing` | Stops following (telling the others if it's ours) and isn't held any more |
 | `Npc_WalkToPlayer` | Walking up to player p: aims at where they stand (or, past a wall or with the 0x78th part flag, Nav_NextPoint's way round), and stops within 100 or blocked |
 | `Npc_WalkTo` | Walking to `to`: as Npc_WalkToPlayer, stopping within 50 |
-| `Npc_FollowThroughDoor` |  |
 | `Npc_FollowPlayer` | Following its player (0x1020): stays put near (100), walks up (Npc_WalkToPlayer) further away, and gives up past 300 |
 | `tick_actor_sixteen_phase_fixed_position_command_script_candidate` | An NPC's scripted job (0x1150): each step calls advance_actor_phase_1150_and_clear_fd0_fd2_fd3 once it's done |
 | `dispatch_actor_eight_command_states_and_run_common_post_steps_candidate` |  |
@@ -42,7 +47,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `SetActorMode` | Unless the actor is held, moves it to a mode (restarting its actions if the mode changes) and shows it |
 | `test_active_roster_record_id_one_in_same_room_without_ba0_1f0_candidate` | Tells whether an active player of kind 1 is in the same room as the actor and has none of the flags 0x1F0 |
-| `test_script_position_or_global_flag8_without_flag20000_candidate` | 1 when the script position test passes, or when bit 3 of D_0048AD90 is set and bit 17 is clear |
+| `test_script_position_or_global_flag8_without_flag20000_candidate` | 1 when the script position test passes, or when bit 3 of gEventFlags is set and bit 17 is clear |
 | `test_actor_signed_fcc_equals_zero` | Tells whether the NPC's byte at 0xFCC is zero |
 | `test_near_script_position` | Tells whether the actor is within 100 units of the fixed script position or script flag bit 3 is clear |
 | `steer_actor_toward_indexed_fixed_script_position_candidate` | Walks the actor to the idx-th of three fixed script positions (D_006FB690), kept as its goal at 0x1124; unless flag 0x80000 is set it also shows the actor and, ... |

@@ -14,7 +14,6 @@ ADXSTM_GetFsizeByte  # link: File 2 builds its own decomp.me copy
 ADXT_SetKeyString  # link: multiple definition of `ADXT_SetKeyString'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_cri_adx
 ADXT_StartMemIdx  # link: multiple definition of `ADXT_StartMemIdx'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_cri_adxt
 ADXT_StartSj  # link: multiple definition of `ADXT_StartSj'; build/SLPM_656.92/main/c/src_shared_main_lib_sf3_anniversary_
-Gs_ResetState  # link: uses a discarded function
 InitSystemCallTableAddress  # link: multiple definition of `InitSystemCallTableAddress'; build/SLPM_656.92/main/c/src_SLPM_656.92_main_l
 MWSFD_IsFrmDivField  # link: multiple definition of `MWSFD_IsFrmDivField'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_cri_m
 MWSFLSC_GetStmFname  # link: multiple definition of `MWSFLSC_GetStmFname'; build/SLPM_656.92/main/c/src_SLPM_656.92_main_lib_dw4_
@@ -48,7 +47,7 @@ m2v_GetErrInf  # link: uses a discarded function
 m2v_SetErrFunc  # link: uses a discarded function
 mwPlyGetNumSkipDisp  # link: multiple definition of `mwPlyGetNumSkipDisp'; build/SLPM_656.92/main/c/src_SLPM_656.92_main_lib_dw4_
 mwPlyGetNumSkipEmptyB  # link: multiple definition of `mwPlyGetNumSkipEmptyB'; build/SLPM_656.92/main/c/src_SLPM_656.92_main_lib_dw
-precompute_root_matrix_caches  # try.py: 143 of 139 instructions differ (148 here)
+load_object_model_skeletons  # try.py: 143 of 139 instructions differ (148 here)
 sceChdir  # link: multiple definition of `sceChdir'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_sony_libkernl_fi
 sceDeci2Close  # link: multiple definition of `sceDeci2Close'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_sony_libker
 sceDeci2GrpClose  # link: multiple definition of `sceDeci2GrpClose'; build/SLPM_656.92/main/c/src_shared_main_lib_dw4_sony_lib

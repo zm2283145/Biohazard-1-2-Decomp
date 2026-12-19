@@ -36,8 +36,10 @@ s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *
 s8 flGetHierarchySI(const f32 *pos, s8 group);
 s8 count_distinct_signed_neighbor_indices(NavNode *n);
 
-/* Takes the nodes in f into nodes (and the n by n matrix after them into mat); returns how many
-   there are. */
+/* Nav_ReadNodes: route nodes, read nodes.
+   Takes the nodes in f into nodes (and the n by n matrix after them into mat); returns how many
+   there are.
+   Both games. */
 s32 Nav_ReadNodes(s32 *f, s32 unused, NavNode *nodes, s32 n, u8 *mat) {
     s32 cnt;
     s32 *off;
@@ -79,35 +81,45 @@ s32 Nav_ReadNodes(s32 *f, s32 unused, NavNode *nodes, s32 n, u8 *mat) {
     return cnt;
 }
 
-/* Sets the room's nodes up from f. */
+/* Nav_SetUp: route nodes, set up.
+   Sets the room's nodes up from f.
+   Both games. */
 void Nav_SetUp(s32 *f, s32 x) {
     reset_runtime_route_point_records_and_count_candidate();
-    D_0023BED8 = Nav_ReadNodes(f, x, D_00394F20, 32, D_0070F140);
+    gNavNodeCount = Nav_ReadNodes(f, x, D_00394F20, 32, D_0070F140);
 }
 
-/* How many route nodes there are. */
+/* Nav_GetCount: route nodes, get count.
+   How many route nodes there are.
+   Both games. */
 static s32 Nav_GetCount(void) {
-    return D_0023BED8;
+    return gNavNodeCount;
 }
 
-/* The route nodes. */
+/* Nav_GetNodes: route nodes, get nodes.
+   The route nodes.
+   Both games. */
 static NavNode *Nav_GetNodes(void) {
     return D_00394F20;
 }
 
-/* The next node on the way from node from to node to (0xFF: none). */
+/* Nav_GetNextNode: route nodes, get next node.
+   The next node on the way from node from to node to (0xFF: none).
+   Both games. */
 static s8 Nav_GetNextNode(s32 from, s32 to) {
     return *(s8 *)(from + (s32)&D_0070F140[to * 32]);
 }
 
-/* Node i's spot into out. */
+/* Node i's spot into out.
+   Both games. */
 void Nav_GetNodePos(f32 *out, s32 i) {
     NavNode *nodes = Nav_GetNodes();
 
     *(Vec3 *)out = *(Vec3 *)((NavNode *)((i << 6) + (s32)nodes))->pos;
 }
 
-/* How many different neighbours node n has. */
+/* How many different neighbours node n has.
+   Both games. */
 s8 count_distinct_signed_neighbor_indices(NavNode *n) {
     s8 cnt;
     s8 i;
@@ -129,18 +141,22 @@ s8 count_distinct_signed_neighbor_indices(NavNode *n) {
     return cnt;
 }
 
-/* The node nearest pos. */
+/* Nav_NearestNode: route nodes, nearest node.
+   The node nearest pos.
+   Both games. */
 s8 Nav_NearestNode(const f32 *pos) {
     return Bone_InitTree(pos, -1, 0, 0);
 }
 
-/* The node nearest pos among those of one group. */
+/* The node nearest pos among those of one group.
+   Both games. */
 s8 flGetHierarchySI(const f32 *pos, s8 group) {
     return Bone_InitTree(pos, group, 0, 0);
 }
 
 /* The node nearest pos (in group, unless negative; the name Bone_InitTree is wrong, see bones.c). flags 2: one that can be seen from pos;
-   flags 1: rather the nearest within 45 degrees of ang, if there is one. */
+   flags 1: rather the nearest within 45 degrees of ang, if there is one.
+   Both games. */
 s8 Bone_InitTree(const f32 *pos, s8 group, s16 ang, s32 flags) {
     f32 d;
     s8 i;
@@ -192,9 +208,11 @@ s8 Bone_InitTree(const f32 *pos, s8 group, s16 ang, s32 flags) {
     return best2;
 }
 
-/* A neighbour of the node nearest pos to walk to (in group if not negative, within 45 degrees
+/* Nav_NeighbourToward: route nodes, neighbour toward.
+   A neighbour of the node nearest pos to walk to (in group if not negative, within 45 degrees
    either side of ang if one is; at random, rather not back to node from unless a random 0-3 is
-   under limit); its spot into out (or pos itself if no node is near). */
+   under limit); its spot into out (or pos itself if no node is near).
+   Both games. */
 s8 Nav_NeighbourToward(f32 *out, const f32 *pos, s8 from, s32 limit, s8 group, s16 ang) {
     s8 cnt2;
     s8 cand[4];
@@ -269,8 +287,10 @@ s8 Nav_NeighbourToward(f32 *out, const f32 *pos, s8 from, s32 limit, s8 group, s
     return r;
 }
 
-/* A neighbour of the node nearest pos to walk to, at random (rather not back to node from
-   unless a random 0-3 is under limit); its spot into out (or pos itself if no node is near). */
+/* Nav_RandomNeighbour: route nodes, random neighbour.
+   A neighbour of the node nearest pos to walk to, at random (rather not back to node from
+   unless a random 0-3 is under limit); its spot into out (or pos itself if no node is near).
+   Both games. */
 s8 Nav_RandomNeighbour(f32 *out, const f32 *pos, s8 from, s32 limit) {
     s8 r;
     NavNode *n;
@@ -298,8 +318,10 @@ s8 Nav_RandomNeighbour(f32 *out, const f32 *pos, s8 from, s32 limit) {
     return r;
 }
 
-/* The next point on the way from b to a (through the room's nodes): the next node's spot, or a
-   itself; the next node (-1 none). */
+/* Nav_NextPoint: route nodes, next point.
+   The next point on the way from b to a (through the room's nodes): the next node's spot, or a
+   itself; the next node (-1 none).
+   Both games. */
 s8 Nav_NextPoint(f32 *out, f32 *a, f32 *b) {
     s8 from;
     NavNode *nodes = Nav_GetNodes();
@@ -327,7 +349,8 @@ s8 Nav_NextPoint(f32 *out, f32 *a, f32 *b) {
 }
 
 /* As Nav_NextPoint for o (an object, its spot at +0x38): a itself if o can see it from the same
-   node, and the node o is at if it can see the next one. */
+   node, and the node o is at if it can see the next one.
+   Both games. */
 s8 resolve_actor_route_goal(u8 *o, s32 unused, f32 *out, f32 *a, f32 *b) {
     f32 p[3];
     s32 hit;
@@ -364,7 +387,8 @@ s8 resolve_actor_route_goal(u8 *o, s32 unused, f32 *out, f32 *a, f32 *b) {
     return (s8)next;
 }
 
-/* resolve_actor_route_goal without its unused argument. */
+/* resolve_actor_route_goal without its unused argument.
+   Both games. */
 s8 resolve_actor_route_goal_with_trace(u8 *o, f32 *out, f32 *a, f32 *b) {
     f32 p[3];
     s32 hit;

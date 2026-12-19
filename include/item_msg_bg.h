@@ -25,14 +25,14 @@ typedef struct {
 extern u8 D_003065D5[];
 extern u8 D_006FF860[4][36];
 extern u8 D_006FFB40[36];
-extern u8 D_00720BE4[];
+extern u8 gOpenMenuPage[];
 extern u32 flPs2VIF1Control[];
 
 s32 flPS2DmaAddQueue(u32 entry, DmaQueue *q);
 void func_006AAE20(void);
-void func_006A9E20(FileBgSprite *p);
+void append_background_sprite(FileBgSprite *p);
 void func_006AA210(s32 onlySpark);
-void func_006AA100(void);
-void ItemMsg_StepBackground(s32 onlySpark);
+void draw_screen_tab_strip(void);
+void queue_menu_background(s32 onlySpark);
 
 #endif

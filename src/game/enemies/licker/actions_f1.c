@@ -4,7 +4,8 @@
 
 #include "licker.h"
 
-/* Pitches rot[0] to match the floor slope ahead while walking on the ground. */
+/* Pitches rot[0] to match the floor slope ahead while walking on the ground.
+   File 1 only. */
 // src: BEHAVIOUR (ground slope pitch)
 void Licker_PitchToSlope(Thing *t) {
     Vec3 base;
@@ -25,7 +26,7 @@ void Licker_PitchToSlope(Thing *t) {
         t->rot[0] = 0;
         return;
     }
-    flvecRotY(&ofs.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+    flvecRotY(&ofs.x, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
     func_003404F0(&ahead.x, &ofs.x, t->pos);
     ahead.y = Coll_GetFloorHeight(&ahead.x, &kind, 0xFF);
     if (kind == 0xFF) {
@@ -51,17 +52,18 @@ void Licker_PitchToSlope(Thing *t) {
     horiz = flvecCalcDistance(&base.x, &flat.x);
     hyp = flvecCalcDistance(&base.x, &pt.x);
     if (hyp == 0.0f) {
-        hyp = D_00239CE4;
+        hyp = kTinyX;
     }
     angle = flArcCos(horiz / hyp);
     if (base.y <= pt.y) {
-        t->rot[0] = -(s16)(u16)(s16)(s32)(0.5f + 65536.0f * angle / D_00239E18);
+        t->rot[0] = -(s16)(u16)(s16)(s32)(0.5f + 65536.0f * angle / kTwoPi);
     } else {
-        t->rot[0] = (s16)(s32)(0.5f + 65536.0f * angle / D_00239E18);
+        t->rot[0] = (s16)(s32)(0.5f + 65536.0f * angle / kTwoPi);
     }
 }
 
-/* Selects the licker's attack or reposition step from its posture (floor, wall, ceiling), bearing, and vertical gap. */
+/* Selects the licker's attack or reposition step from its posture (floor, wall, ceiling), bearing, and vertical gap.
+   File 1 only. */
 void Licker_ChooseCloseAttack(Thing *t) {
     Thing *target = t->target;
 

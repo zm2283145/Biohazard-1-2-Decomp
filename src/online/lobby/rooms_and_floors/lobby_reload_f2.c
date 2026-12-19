@@ -22,7 +22,7 @@ extern s8 D_00696DD0[];
 extern u8 D_0062E237[];
 extern u8 D_0068C4A0[];
 extern char D_005FA930[];
-extern u8 D_0024AEF8, D_0024B394;
+extern u8 D_0024AEF8, gBrowserTopMode;
 extern s8 D_0024B4A0;
 
 s32 input_pressed(s32);
@@ -33,20 +33,21 @@ void clear_overlay_callback_pool(void);
 void func_00542DD0(void);
 void FlushCache(int);
 void *memset(void *, int, unsigned int);
-void func_005749A0(s32);
+void Browser_SetWorkArea();
 char *strcpy(char *, const char *);
-void func_00560F90(s32);
-s32 func_005615F0(void);
+void Browser_Start(u8 mode);
+s32 Browser_RunFrame(void);
 s32 Browser_IsDialogIdle(void);
 void screen_gfx_reset(void);
 void func_005BC1B0(void);
-void register_lobby_texture_slots(s32);
+void register_lobby_texture_slots();
 void FrontEnd_Restart(void);
-s32 func_005BC170(void);
-void reset_lobby_sm_flags(void);
+s32 InetDisconnect_Poll(void);
+void go_to_screen_9(void);
 
 /* Shows the next or the previous member with the page-down and page-up buttons; returns 1 when another member is
-   now shown. */
+   now shown.
+   File 2 only. */
 s32 RoomList_ShiftShown(F2ChoiceWork *w) {
     s32 r = 0;
     s8 old;
@@ -104,7 +105,8 @@ s32 RoomList_ShiftShown(F2ChoiceWork *w) {
     return r;
 }
 
-/* Loads the lobby's web page (the KDDI CRS top page) again and goes on when it has loaded. */
+/* Loads the lobby's web page (the KDDI CRS top page) again and goes on when it has loaded.
+   File 2 only. */
 void LobbyPage_Reload(void) {
     s8 *step = D_00696DD0;
 
@@ -119,14 +121,14 @@ void LobbyPage_Reload(void) {
         (*step)++;
         FlushCache(0);
         memset(D_0068C4A0, 0, 0x100);
-        func_005749A0(D_00306590.unk4C + 0x2FF000);
+        Browser_SetWorkArea(gOptions.workMemory + 0x2FF000);
         D_0024AEF8 = 0;
-        D_0024B394 = 0;
+        gBrowserTopMode = 0;
         strcpy((char *)D_0068C4A0, D_005FA930);
-        func_00560F90(0);
+        Browser_Start(0);
         break;
     case 2:
-        switch (func_005615F0()) {
+        switch (Browser_RunFrame()) {
         case 0:
             break;
         case 1:
@@ -161,8 +163,8 @@ void LobbyPage_Reload(void) {
         break;
     case 4:
     default:
-        if (func_005BC170() != 0) {
-            reset_lobby_sm_flags();
+        if (InetDisconnect_Poll() != 0) {
+            go_to_screen_9();
         }
         break;
     }

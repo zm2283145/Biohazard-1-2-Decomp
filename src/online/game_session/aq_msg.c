@@ -3,6 +3,7 @@
    sends, the session's start and step, and the text of result records. */
 #include "common.h"
 #include "capcom/types_4.h"
+#include "control_message.h"
 #define NULL 0
 
 #ifdef VERSION_F2
@@ -26,7 +27,7 @@ typedef struct {
     u8 unk_0x1E4[AQPLAYER_SIZE - 0x1E4];
 } AQPLAYER;
 
-/* the AQ session's state at D_00825CF0 (0x60 bytes) */
+/* the AQ session's state at gAqState (0x60 bytes) */
 typedef struct {
     u8 mode;                /* 0x00 0 idle, 1 poll only, 2 running (MH1's AQW) */
     u8 unk_0x1;
@@ -103,15 +104,15 @@ typedef struct {
 } AQRESULT;
 
 extern u8 D_0023B9B0[8];    /* two IPv4 addresses */
-extern s32 D_0023B9B8;      /* the AQ library's handle */
+extern s32 gAqHandle;      /* the AQ library's handle */
 extern u8 D_0023C270;
 extern f32 D_0023C274;
 extern u8 D_0023C290;
 extern u8 D_003065CA[];
-extern AQPLAYER D_00476DD0[];
+extern AQPLAYER gPlayers[];
 extern u8 D_00476FB2[][AQPLAYER_SIZE];   /* the low byte of unk_0x1E2 of each player */
-extern s8 D_0048BF60[];
-extern u8 D_0048BF7D[];     /* this console's player */
+extern s8 gGame[];
+extern u8 gGamePlayerNo[];     /* this console's player */
 extern u8 D_0048BFC2[];
 extern s8 D_0048C006[];
 extern s8 D_0048C007[];
@@ -129,7 +130,7 @@ extern u8 D_00825410[][4];
 extern u8 D_00825610[][4];
 extern u8 D_00825810[][4];
 extern AQPENDING D_00825CC0[];
-extern AQSTATE D_00825CF0;
+extern AQSTATE gAqState;
 extern s8 D_00825CF3[];
 extern s8 D_00825CF4[];
 extern s8 D_00825CF5[];
@@ -170,17 +171,17 @@ int get_session_mode_byte(void);
 int is_session_submode_1_or_2(void);
 void draw_debug_text_colored(int, int, int, const char *, ...);
 void draw_debug_text_at_cursor(s32 x, s32 line, const char *fmt, ...);
-void emit_changed_room_owner_rows(void);
+void send_room_table_changes(void);
 s32 func_1CAAE0(void);
 void func_64EE00(void);
 void func_64E9F0(void);
-void send_console_value_tick(void);
+void repeat_room_announcement(void);
 extern s32 D_00825D48[];
 extern s32 D_00825D4C[];
 extern s32 D_0023C26C;
 extern char *D_00824580[];
 extern u8 D_003065A2[];
-extern u16 D_003065AC[];
+extern u16 gOptionsRoom[];
 extern u8 D_0048BF89[];
 char D_00824818[] = "S=%3d / R=%3d";
 char D_00824830[] = "FLAG %d , SIZE %d";
@@ -189,31 +190,31 @@ char D_00824868[] = "%d %d %d %d";
 extern char D_00824878[];
 char D_00824880[] = "MCSLS_ERR %08X";
 s32 disabled_feature_query_zero(s32);
-void CngNetAQDataPut(s32, void *);
+int CngNetAQDataPut();
 void ItemSlot_Reserve(u8, u8);
 void ItemSlot_Release(u8, u8);
 int ItemSlot_IsReservedByOther(u8, u8);
 void func_00637ED0(void *);
 void Net_RecvFlagMsg(u8 *d);
 void func_00820080(s32 id, u8 *d);
-void dispatch_received_control_channel(s32 id, u8 *d);
+void dispatch_received_control_channel(s32 id, ControlMsg *d);
 void send_peer_action_result_message();       /* no prototype: its values pass unmasked */
 void coalesce_outgoing_peer_message(int chan, u8 *msg, int mode);
-void apply_received_room_owner_row_deltas(u8 *msg);
+void apply_room_table_update(u8 *msg);
 s32 func_008214A0(s32 i);
-void remove_actor_from_owner_row(s32 player);
-void dispatch_authority_checked_peer_action(u8 *d, int idx, int x);
-void send_local_actor_transform_to_peer_candidate();       /* no prototype: sync_host_sub passes its int unextended */
-void reset_network_overlay_state(void);
-void copy_item_table(void);
-u8 *run_net_command(void *u, int mode, int now);
+void remove_player_from_room(s32 player);
+void handle_shared_object_request(u8 *d, int idx, int x);
+void send_my_position();       /* no prototype: sync_host_sub passes its int unextended */
+void reset_aq_session_state(void);
+void copy_room_table_to_snapshots(void);
+u8 *get_next_received_command(void *u, int mode, int now);
 void receive_session_packets(void);
-void drain_nine_channel_receive_descriptors(int mode);
+void process_received_messages(int mode);
 void func_00822760(void);
 /* sends a message on a channel (1-9); the packet is a 0x10-byte head (AQPACKET) and the message (map/online.md) */
 void enqueue_outgoing_net_message(int chan, u8 *msg, int mode, u8 seq);
-void func_008229F0(void);
-void configure_network_backend_mode_1_11(void);
+void leave_online_session(void);
+void configure_network_backend(void);
 void format_aq_record_text(AQRESULT *r, char *out);
 void func_00823050(AQRESULT *r, char *a, char *b, char *c);
 /* the game overlay's item functions; File 2's also take the player */
@@ -233,14 +234,15 @@ void clear_room_grid_object_secondary(u8);
 #define AQ_FOR(player)
 #endif
 
-/* Handles one received record: its byte 0xB says what it carries (0 data, 1 asks for an answer, 2 a position
-   request, 3 for the game overlay, 4 a table update). */
-void sync_host_sub(u8 *d, int idx) {
-    if (*(s32 *)d != 0) {
-        switch (d[0xB]) {
+/* Handles one received message: its byte 0xB says what it carries (0 a request about a shared room object, 1 asks for
+   an answer, 2 a position request, 3 a flag message for the game overlay, 4 a room table update).
+   Both games. */
+void sync_host_sub(ForwardMsg *d, int idx) {
+    if (d->kind != 0) {
+        switch (d->data[3]) {
         case 0:
             if (D_00825CF5[0] != 0) {
-                dispatch_authority_checked_peer_action(d, idx, 0);
+                handle_shared_object_request((u8 *)d, idx, 0);
             }
             break;
         case 1:
@@ -254,27 +256,27 @@ void sync_host_sub(u8 *d, int idx) {
                 m.unk_0x3 = 1;
                 m.unk_0x2 = 0;
                 m.time = time + 6;
-                D_00825CF8[0] = *(s32 *)(d + 4);
+                D_00825CF8[0] = d->first;
                 enqueue_outgoing_net_message(7, (u8 *)&m, 0, 4);
                 D_00825CF8[0] = time;
             }
             break;
         case 2:
-            if (idx != D_0048BF7D[0]) {
-                send_local_actor_transform_to_peer_candidate(idx);
+            if (idx != gGamePlayerNo[0]) {
+                send_my_position(idx);
             }
             break;
         case 3:
-            Net_RecvFlagMsg(d + 8);
+            Net_RecvFlagMsg(d->data);
             break;
         case 4:
-            switch (d[0xC]) {
+            switch (d->data[4]) {
             case 0:
                 break;
             case 1:
                 break;
             case 2:
-                apply_received_room_owner_row_deltas(d + 8);
+                apply_room_table_update(d->data);
                 break;
             }
             break;
@@ -282,11 +284,13 @@ void sync_host_sub(u8 *d, int idx) {
     }
 }
 
-/* Sends this console's message on channel chan (1-9, 0xA sent as 8): channels 1-4 go to coalesce_outgoing_peer_message unless mode
-   is set; else it is queued with enqueue_outgoing_net_message while the buffers have room (0x200 bytes a step), with warnings.
-   While no step has run yet only channels 6 and 7 are sent. */
+/* Sends this console's message on channel chan (1-9, 0xA sent as 8): channels 1-4 go to
+   coalesce_outgoing_peer_message unless mode is set; else it is queued with enqueue_outgoing_net_message while the
+   buffers have room (0x200 bytes a step), with warnings.
+   While no step has run yet only channels 6 and 7 are sent.
+   Both games. */
 void route_outgoing_gameplay_message(int chan, u8 *msg, int mode, u8 seq) {
-    AQSTATE *s = &D_00825CF0;
+    AQSTATE *s = &gAqState;
     AQPENDING *t;
     s32 n;
 
@@ -297,7 +301,7 @@ void route_outgoing_gameplay_message(int chan, u8 *msg, int mode, u8 seq) {
         if (chan == 0xA) {
             chan = 8;
         } else if (chan > 0 && chan < 0xA) {
-            msg[2] = D_0048BF7D[0];
+            msg[2] = gGamePlayerNo[0];
         } else {
             return;
         }
@@ -311,7 +315,7 @@ void route_outgoing_gameplay_message(int chan, u8 *msg, int mode, u8 seq) {
             }
             return;
         }
-        t = &D_00825CC0[D_0048BF7D[0]];
+        t = &D_00825CC0[gGamePlayerNo[0]];
         n = s->unk_0x28;
         if (t->size != 0) {
             n += (s16)(s32)t->size + 0x10;
@@ -330,8 +334,10 @@ void route_outgoing_gameplay_message(int chan, u8 *msg, int mode, u8 seq) {
 }
 
 /* Adds a message for channel chan (1-9) to that player's pending data (0xAC bytes, sent together by
-   flush_peer_message_accumulators); while the data waits for another channel the message is sent at once. With get_session_mode_byte giving 1,
-   only this console's own channel is taken. */
+   flush_peer_message_accumulators); while the data waits for another channel the message is sent at once. With
+   get_session_mode_byte giving 1,
+   only this console's own channel is taken.
+   Both games. */
 void coalesce_outgoing_peer_message(int chan, u8 *msg, int mode) {
     s32 size;
     AQPENDING *t;
@@ -340,7 +346,7 @@ void coalesce_outgoing_peer_message(int chan, u8 *msg, int mode) {
     if (chan == 0) {
         return;
     }
-    if (get_session_mode_byte() == 1 && chan - 1 != D_0048BF7D[0]) {
+    if (get_session_mode_byte() == 1 && chan - 1 != gGamePlayerNo[0]) {
         return;
     }
     len = msg[1];
@@ -380,14 +386,15 @@ void coalesce_outgoing_peer_message(int chan, u8 *msg, int mode) {
 }
 
 /* Sends each player's pending data (only this console's own while get_session_mode_byte gives 1) as message 0 on its
-   channel, then empties all four. Stops early, with a warning, while D_00825CF3 is below 2. */
+   channel, then empties all four. Stops early, with a warning, while D_00825CF3 is below 2.
+   Both games. */
 void flush_peer_message_accumulators(void) {
     AQPENDING *t;
     s32 i;
 
     for (i = 0; i < 4; i++) {
 
-        if (get_session_mode_byte() == 1 && i != D_0048BF7D[0]) {
+        if (get_session_mode_byte() == 1 && i != gGamePlayerNo[0]) {
             continue;
         }
         t = &D_00825CC0[i];
@@ -407,7 +414,8 @@ void flush_peer_message_accumulators(void) {
             memcpy(m + 4, t->top, t->size);
             enqueue_outgoing_net_message(t->channel, m, 0, 4);
             if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
-                draw_debug_text_colored(t->channel % 4 * 6 + 0xD, t->channel / 4 + 0xC, 0xFFFF0000, D_008247B8, t->channel);
+                draw_debug_text_colored(t->channel % 4 * 6 + 0xD, t->channel / 4 + 0xC, 0xFFFF0000, D_008247B8,
+                                        t->channel);
             }
         }
     }
@@ -422,9 +430,11 @@ void flush_peer_message_accumulators(void) {
     }
 }
 
-/* The host's table update: message 4, with an entry (index and four bytes) for each of the 0x80 rows of D_00825410
-   that differs from D_00825610 (then copied). Sent only if one differs; more than eight is fatal. */
-void emit_changed_room_owner_rows(void) {
+/* The host's room table update: message 4, with an entry (room and four players) for each of the 0x80 rooms of
+   D_00825410 that differs from D_00825610 (then copied). Sent only if one differs. More than eight entries hang
+   the game on purpose: an endless loop, as in the original.
+   Both games. */
+void send_room_table_changes(void) {
     u8 m[0x30];
     u8 *p;
     s32 i;
@@ -438,7 +448,7 @@ void emit_changed_room_owner_rows(void) {
         m[3] = 4;
         m[4] = 2;
         m[5] = 0;
-        m[2] = D_0048BF7D[0];
+        m[2] = gGamePlayerNo[0];
         p = m + 6;
         count = 0;
         for (i = 0; i < 128; i++) {
@@ -473,15 +483,18 @@ void emit_changed_room_owner_rows(void) {
     }
 }
 
-/* Player `player` (0-3) joining: with mode zero, this console's player tells the others (message 4); otherwise the
-   host adds the player to the row of D_00825410 and takes him out of every other row. */
+/* Moves player `player` (0-3) into room `row` (File 2 has its own copy of this in aq_items_f2.c). With `mode` zero
+   it tells the other consoles: when `player` is this console's player and its room value is under 0x80, it sends
+   message 4 (8 bytes) with that value. Otherwise, on the host only, it puts the player in the room's first free
+   place of the room table D_00825410 and takes him out of every other room, closing the gap.
+   File 1 only. */
 void func_00821130(int player, int row, int mode) {
     if (player < 4) {
         if (mode == 0) {
-            u16 v = D_00476DD0[player].unk_0x1E2;
+            u16 v = gPlayers[player].unk_0x1E2;
 
             if (v < 0x80) {
-                u8 me = D_0048BF7D[0];
+                u8 me = gGamePlayerNo[0];
 
                 if (player == me) {
                     u8 m[16];
@@ -534,15 +547,16 @@ void func_00821130(int player, int row, int mode) {
     }
 }
 
-/* Player `player` (0-3) leaving: with a2 zero, this console's player tells the others (message 4 with its state);
-   otherwise the host takes the player out of the list D_00825410 gives for a1. */
+/* Player `player` (0-3) leaving room a1: with a2 zero, this console's player tells the others (message 4 with its
+   room value); otherwise the host takes the player out of the room table D_00825410's list for room a1.
+   Both games. */
 void func_008212F0(int player, int a1, int a2) {
     if (player < 4) {
         if (a2 == 0) {
-            u16 v = D_00476DD0[player].unk_0x1E2;
+            u16 v = gPlayers[player].unk_0x1E2;
 
             if (v < 0x80) {
-                u8 me = D_0048BF7D[0];
+                u8 me = gGamePlayerNo[0];
 
                 if (player == me) {
                     u8 m[16];
@@ -576,12 +590,15 @@ void func_008212F0(int player, int a1, int a2) {
     }
 }
 
-/* message 4 (8 bytes): byte 0 type, 1 size, 2 sender, 3 type again, 4 1, 5 player, 6 its state (unk_0x1E2), 7 0 */
+/* Tells the other consoles that player `player` (0-3) leaves its room, when a2 is zero: sends message 4 with
+   sub-type 1 (8 bytes: byte 0 type, 1 size, 2 sender, 3 type again, 4 the sub-type, 5 player, 6 its room value
+   unk_0x1E2, 7 0). func_008212F0 sends the same message for this console's own player.
+   Both games. */
 void func_00821400(int player, int a1, int a2) {
     u8 m[16];
 
     if (player < 4 && a2 == 0) {
-        u16 v = D_00476DD0[player].unk_0x1E2;
+        u16 v = gPlayers[player].unk_0x1E2;
 
         if (v < 0x80) {
             m[1] = 8;
@@ -591,15 +608,16 @@ void func_00821400(int player, int a1, int a2) {
             m[5] = player;
             m[3] = 4;
             m[7] = 0;
-            m[2] = D_0048BF7D[0];
+            m[2] = gGamePlayerNo[0];
             enqueue_outgoing_net_message(7, m, 0, 4);
         }
     }
 }
 
-/* Takes the player (0-3) out of the list D_00825810 gives for the player's state unk_0x1E2: later entries move
- * up and the last becomes 0xFF. */
-void remove_actor_from_owner_row(s32 player) {
+/* Takes the player (0-3) out of the room table D_00825810's list for the player's room value unk_0x1E2: later
+ * entries move up and the last becomes 0xFF.
+ * Both games. */
+void remove_player_from_room(s32 player) {
     s32 i;
     s32 j;
     u8 *e;
@@ -607,7 +625,7 @@ void remove_actor_from_owner_row(s32 player) {
     u16 v;
 
     if (player < 4) {
-        v = D_00476DD0[player].unk_0x1E2;
+        v = gPlayers[player].unk_0x1E2;
         if (v < 0x80) {
             e = D_00825810[v];
             for (i = 0; i < 4; i++, e++) {
@@ -624,8 +642,9 @@ void remove_actor_from_owner_row(s32 player) {
 
 /* A received item or event record for player idx: byte 8 says which kind, bytes 0xC and 0xE what; with x nonzero
    only the player in this console's room (byte 0xD against unk_0x1E2) may take it. Answers the sender with
-   message 0 (1 taken, 2 not). */
-void dispatch_authority_checked_peer_action(u8 *d, int idx, int x) {
+   message 0 (1 taken, 2 not).
+   Both games. */
+void handle_shared_object_request(u8 *d, int idx, int x) {
     s32 kind = d[8];
     s32 host;
     s32 item = d[0xC];
@@ -633,8 +652,8 @@ void dispatch_authority_checked_peer_action(u8 *d, int idx, int x) {
     s32 arg = d[0xE];
 
     if (x != 0) {
-        if ((u8)state == D_00476FB2[D_0048BF7D[0]][0]) {
-            host = func_008214A0(D_0048BF7D[0]);
+        if ((u8)state == D_00476FB2[gGamePlayerNo[0]][0]) {
+            host = func_008214A0(gGamePlayerNo[0]);
         } else {
             host = 0;
         }
@@ -701,18 +720,18 @@ void dispatch_authority_checked_peer_action(u8 *d, int idx, int x) {
 
 /* Sends message 2 (0x18 bytes): this console's player's position and unk_0x92, with v. */
 /* match: K&R definition, so that sync_host_sub passes its int unextended. */
-void send_local_actor_transform_to_peer_candidate(v)
+void send_my_position(v)
 s16 v;
 {
     AQMSG_POS m;
-    u8 me = D_0048BF7D[0];
+    u8 me = gGamePlayerNo[0];
     AQPLAYER *p;
 
     m.size = 0x18;
     m.unk_0x2 = 0;
     m.type = 2;
     m.unk_0x3 = 2;
-    p = &D_00476DD0[me];
+    p = &gPlayers[me];
     m.pos = p->pos;
     m.unk_0x10 = p->unk_0x92;
     m.unk_0x12 = v;
@@ -720,48 +739,50 @@ s16 v;
     enqueue_outgoing_net_message(7, (u8 *)&m, 0, 1);
 }
 
-/* Message 2 for this console: places the player it names. */
+/* Message 2 for this console: places the player it names.
+   Both games. */
 void apply_addressed_peer_actor_transform(AQMSG_POS *m) {
-    if (m->unk_0x12 == D_0048BF7D[0]) {
-        AQPLAYER *p = &D_00476DD0[m->player];
+    if (m->unk_0x12 == gGamePlayerNo[0]) {
+        AQPLAYER *p = &gPlayers[m->player];
 
         p->pos = m->pos;
         p->unk_0x92 = m->unk_0x10;
         D_00825D24[m->player] = 0;
-        D_00476DD0[m->player].unk_0x1 |= 0x80;
+        gPlayers[m->player].unk_0x1 |= 0x80;
     }
 }
 
 /* Starts the AQ library and its buffers; with `host` nonzero sets the host's address, entry `host` of
    D_0023B9B0. */
-/* @bug: with host 0 the address string is passed without having been written. */
+/* @bug: with host 0 the address string is passed without having been written.
+   Both games. */
 void func_00821B50(int host) {
     char ip[0x20];
     int i;
 
     D_0048C029[0] = 0;
-    CngNetAQInit(D_0023B9B8);
+    CngNetAQInit(gAqHandle);
     if (D_0023C270 == 0) {
-        configure_network_backend_mode_1_11();
+        configure_network_backend();
         D_0023C270 = 1;
     }
-    reset_network_overlay_state();
-    CngNetAQBuffInit(D_0023B9B8, D_00825F50, 0x6000, 0xC0);
-    CngNetAQSendBuffInit(D_0023B9B8, D_00825D50, 0x200);
+    reset_aq_session_state();
+    CngNetAQBuffInit(gAqHandle, D_00825F50, 0x6000, 0xC0);
+    CngNetAQSendBuffInit(gAqHandle, D_00825D50, 0x200);
     if (host != 0) {
         u8 *a = &D_0023B9B0[host * 4];
 
-        D_00825CF0.ip[0] = a[0];
-        D_00825CF0.ip[1] = a[1];
-        D_00825CF0.ip[2] = a[2];
-        D_00825CF0.ip[3] = a[3];
-        sprintf(ip, D_00824800, D_00825CF0.ip[0], D_00825CF0.ip[1], D_00825CF0.ip[2], D_00825CF0.ip[3]);
-        CngNetAQHostIPSet(D_0023B9B8, ip);
+        gAqState.ip[0] = a[0];
+        gAqState.ip[1] = a[1];
+        gAqState.ip[2] = a[2];
+        gAqState.ip[3] = a[3];
+        sprintf(ip, D_00824800, gAqState.ip[0], gAqState.ip[1], gAqState.ip[2], gAqState.ip[3]);
+        CngNetAQHostIPSet(gAqHandle, ip);
     } else {
-        CngNetAQHostIPSet(D_0023B9B8, ip);
+        CngNetAQHostIPSet(gAqHandle, ip);
     }
-    CngNetAQDropOutSet(D_0023B9B8, 0xFFFF);
-    CngNetAQSendBuffReset(D_0023B9B8);
+    CngNetAQDropOutSet(gAqHandle, 0xFFFF);
+    CngNetAQSendBuffReset(gAqHandle);
     for (i = 0; i < 10; i++) {
         init_AQWork(i);
     }
@@ -769,9 +790,12 @@ void func_00821B50(int host) {
     D_003065CA[0] = 1;
 }
 
-/* The session's step with its debug display: while the debug switch of disabled_feature_query_zero
-   (always off) is on, shows the traffic counters, the current id's table rows and the first set bit of unk_0x10;
-   then polls while joining, or once running does func_00822180's step and, for the host's side, sends. */
+/* The session's step with its debug display: while the debug switch of disabled_feature_query_zero (always off) is
+   on, shows the traffic counters, the current room's table rows and the first set bit of unk_0x10. Then it polls
+   while joining. Once running it has its own copy of func_00822180's step (traffic counters, net time, poll,
+   buffer check, receive), and then handles the messages: copies the room table, processes the received messages
+   (as control, then as data), sends the room table changes and, in File 2, repeats the room announcement.
+   Both games. */
 void func_00821D60(void) {
     AQSTATE *s;
     s32 i;
@@ -779,7 +803,7 @@ void func_00821D60(void) {
     s32 bits;
 
     if (is_session_submode_1_or_2() != 0 && D_003065CA[0] != 0 && D_003065A2[0] == 0) {
-        s = &D_00825CF0;
+        s = &gAqState;
         if (disabled_feature_query_zero(0) != 0
             && disabled_feature_query_zero(0x68) != 0) {
             draw_debug_text_at_cursor(0x1E, 1, D_00824818, D_00825D48[0], D_00825D4C[0]);
@@ -787,20 +811,17 @@ void func_00821D60(void) {
                 D_0023C26C = s->unk_0x28;
             }
             if (s->unk_0x28 >= 0x200) {
-                draw_debug_text_colored(0xF, 4, 0xFFFF0000, D_00824830,
-                                                                                   D_003065A2[0], s->unk_0x28);
+                draw_debug_text_colored(0xF, 4, 0xFFFF0000, D_00824830, D_003065A2[0], s->unk_0x28);
             } else {
-                draw_debug_text_colored(0xF, 4, -1, D_00824850,
-                                                                                   D_003065A2[0], s->unk_0x28,
-                                                                                   D_0023C26C);
+                draw_debug_text_colored(0xF, 4, -1, D_00824850, D_003065A2[0], s->unk_0x28, D_0023C26C);
             }
             draw_debug_text_colored(
-                0x26, 3, 0xFFFF0000, D_00824868, D_00825810[D_003065AC[0]][0], D_00825810[D_003065AC[0]][1],
-                D_00825810[D_003065AC[0]][2], D_00825810[D_003065AC[0]][3]);
+                0x26, 3, 0xFFFF0000, D_00824868, D_00825810[gOptionsRoom[0]][0], D_00825810[gOptionsRoom[0]][1],
+                D_00825810[gOptionsRoom[0]][2], D_00825810[gOptionsRoom[0]][3]);
             if (D_00825CF5[0] != 0) {
                 draw_debug_text_colored(
-                    0x26, 4, 0xFFFF0000, D_00824868, D_00825610[D_003065AC[0]][0], D_00825610[D_003065AC[0]][1],
-                    D_00825610[D_003065AC[0]][2], D_00825610[D_003065AC[0]][3]);
+                    0x26, 4, 0xFFFF0000, D_00824868, D_00825610[gOptionsRoom[0]][0], D_00825610[gOptionsRoom[0]][1],
+                    D_00825610[gOptionsRoom[0]][2], D_00825610[gOptionsRoom[0]][3]);
             }
             bits = *(s32 *)s->unk_0x10;
             for (i = 0, n = 1; i < 8; i++) {
@@ -820,7 +841,7 @@ void func_00821D60(void) {
         case 0:
             break;
         case 1:
-            CngNetAQPoll(D_0023B9B8);
+            CngNetAQPoll(gAqHandle);
             break;
         case 2:
             if (D_00825CF4[0] != 0) {
@@ -836,11 +857,11 @@ void func_00821D60(void) {
                     s->unk_0x50 = 0;
                     s->unk_0x54 = 0;
                 }
-                D_0023C274 = CngNetAQNetTimeGet(D_0023B9B8);
+                D_0023C274 = CngNetAQNetTimeGet(gAqHandle);
                 s->time = D_0023C274;
                 s->unk_0x8++;
-                CngNetAQPoll(D_0023B9B8);
-                s->unk_0x3 = CngNetAQBuffCheck(D_0023B9B8);
+                CngNetAQPoll(gAqHandle);
+                s->unk_0x3 = CngNetAQBuffCheck(gAqHandle);
                 s->unk_0x24 = 0;
                 s->unk_0x28 = 0;
                 receive_session_packets();
@@ -850,20 +871,20 @@ void func_00821D60(void) {
             }
             if (D_003065A2[0] == 0) {
                 memcpy(D_00825410, D_00825610, 0x200);
-                drain_nine_channel_receive_descriptors(1);
-                drain_nine_channel_receive_descriptors(0);
-                emit_changed_room_owner_rows();
+                process_received_messages(1);
+                process_received_messages(0);
+                send_room_table_changes();
 #ifdef VERSION_F2
-                send_console_value_tick();
+                repeat_room_announcement();
 #endif
             }
-            if (D_0048BF60[0] != 0 && D_0048BF60[0] != 7) {
+            if (gGame[0] != 0 && gGame[0] != 7) {
                 func_64EE00();
                 func_64E9F0();
             }
             break;
         case 3:
-            reset_network_overlay_state();
+            reset_aq_session_state();
             D_0048BF89[0] = 1;
             break;
         }
@@ -871,13 +892,14 @@ void func_00821D60(void) {
 }
 
 /* The session's step, once per new value of read_vblank_counter: polls while joining; once running, adds up the traffic
-   counters (per 0xE10 of that value), takes the net time, polls, checks the buffers and receives. Then sends. */
+   counters (per 0xE10 of that value), takes the net time, polls, checks the buffers and receives. Then sends.
+   Both games. */
 void func_00822180(void) {
     AQSTATE *s;
     s32 t;
 
     if (is_session_submode_1_or_2() != 0 && D_003065CA[0] != 0) {
-        s = &D_00825CF0;
+        s = &gAqState;
         t = read_vblank_counter();
         if (t != D_00825D2C[0]) {
             s->unk_0x3C = t;
@@ -885,7 +907,7 @@ void func_00822180(void) {
             case 0:
                 break;
             case 1:
-                CngNetAQPoll(D_0023B9B8);
+                CngNetAQPoll(gAqHandle);
                 break;
             case 2:
                 if (D_00825CF4[0] != 0) {
@@ -901,17 +923,17 @@ void func_00822180(void) {
                         s->unk_0x50 = 0;
                         s->unk_0x54 = 0;
                     }
-                    D_0023C274 = CngNetAQNetTimeGet(D_0023B9B8);
+                    D_0023C274 = CngNetAQNetTimeGet(gAqHandle);
                     s->time = D_0023C274;
                     s->unk_0x8++;
-                    CngNetAQPoll(D_0023B9B8);
-                    s->unk_0x3 = CngNetAQBuffCheck(D_0023B9B8);
+                    CngNetAQPoll(gAqHandle);
+                    s->unk_0x3 = CngNetAQBuffCheck(gAqHandle);
                     s->unk_0x24 = 0;
                     s->unk_0x28 = 0;
                     receive_session_packets();
 #ifdef VERSION_F2
                     if (D_00825CF4[0] != 0) {
-                        drain_nine_channel_receive_descriptors(1);
+                        process_received_messages(1);
                     }
 #endif
                 }
@@ -924,27 +946,28 @@ void func_00822180(void) {
 
 /* Receives once: marks the host's table once, then handles what the library reports: 1 packets (each handed to its
    sender's work, stopping if one cannot be), 4 a user gone (drops the player, or ends the session while
-   D_0048BF60 is 7), 0x40 the session lost, which ends it. */
+   gGame is 7), 0x40 the session lost, which ends it.
+   Both games. */
 void receive_session_packets(void) {
     u8 *r;
     int id;
 
-    if ((u8)CngNetAQIsHost(D_0023B9B8) != 0 && D_00825CF5[0] == 0) {
+    if ((u8)CngNetAQIsHost(gAqHandle) != 0 && D_00825CF5[0] == 0) {
         D_00825CF5[0] = 1;
-        copy_item_table();
+        copy_room_table_to_snapshots();
     }
     D_00825D34[0] = 0;
-    D_00825D00[0] = CngNetAQPacketReceive(D_0023B9B8);
+    D_00825D00[0] = CngNetAQPacketReceive(gAqHandle);
     switch (D_00825D00[0]) {
     case 1:
-        while ((r = CngNetAQDataSearch(D_0023B9B8)) != 0) {
+        while ((r = CngNetAQDataSearch(gAqHandle)) != 0) {
             u16 pl;
 
             D_00825D34[0] = r[3];
             pl = *(u16 *)r;
             if (pl > 0 && pl < 10) {
-                if (CngNetAQDataTrans2Work(D_0023B9B8, aqwork[pl - 1], r[0xB]) == 0) {
-                    CngReceiveBuffAdjust(D_0023B9B8);
+                if (CngNetAQDataTrans2Work(gAqHandle, aqwork[pl - 1], r[0xB]) == 0) {
+                    CngReceiveBuffAdjust(gAqHandle);
                     break;
                 }
             }
@@ -953,10 +976,10 @@ void receive_session_packets(void) {
     case 0x20:
         break;
     case 4:
-        id = CngNetAQDisconnectUserIDGet(D_0023B9B8);
-        if (D_0048BF60[0] != 7) {
-            func_00637ED0(&D_00476DD0[id]);
-            remove_actor_from_owner_row(id);
+        id = CngNetAQDisconnectUserIDGet(gAqHandle);
+        if (gGame[0] != 7) {
+            func_00637ED0(&gPlayers[id]);
+            remove_player_from_room(id);
             if (D_00825D28[id] != 0) {
                 D_00825D28[id] = 0;
                 if (D_0048BFC2[0] != 0) {
@@ -966,7 +989,7 @@ void receive_session_packets(void) {
             break;
         }
     case 0x40:
-        func_008229F0();
+        leave_online_session();
         D_00825CF4[0] = 0;
         D_0048C029[0] = -1;
         D_0048C007[0] = 1;
@@ -976,15 +999,17 @@ void receive_session_packets(void) {
     }
 }
 
-/* Takes one queued block for each of the other nine players (aqwork[0..8]) and hands it on: with mode 1 whole, to
-   dispatch_received_control_channel, else its data (8 bytes in) to func_00820080. The halfword at 4 of a block is its sender. */
-void drain_nine_channel_receive_descriptors(int mode) {
+/* Takes one queued block for each of the nine senders (aqwork[0..8]) and hands it on: with mode 1 whole, to
+   dispatch_received_control_channel, else its data (8 bytes in) to func_00820080. The halfword at 4 of a block is
+   its sender.
+   Both games. */
+void process_received_messages(int mode) {
     u8 (*w)[0x28] = aqwork;
     s32 i = 1;
 
     if (mode == 1) {
         do {
-            u8 *r = run_net_command(w, 0x80, -1);
+            u8 *r = get_next_received_command(w, 0x80, -1);
 
             if (r != NULL) {
                 u16 pl = *(u16 *)(r + 4);
@@ -992,7 +1017,7 @@ void drain_nine_channel_receive_descriptors(int mode) {
 
                 if (pl > 0 && pl < 10) {
                     ok = 1;
-                    dispatch_received_control_channel(i, r);
+                    dispatch_received_control_channel(i, (ControlMsg *)r);
                 }
                 if (disabled_feature_query_zero(0) != 0 && disabled_feature_query_zero(0x68) != 0) {
                     draw_debug_text_at_cursor(0xF, 2, D_00824890, ok);
@@ -1003,7 +1028,7 @@ void drain_nine_channel_receive_descriptors(int mode) {
         } while (i < 10);
     } else {
         do {
-            u8 *r = run_net_command(w, 0, -1);
+            u8 *r = get_next_received_command(w, 0, -1);
 
             if (r != NULL) {
                 u16 pl = *(u16 *)(r + 4);
@@ -1025,7 +1050,8 @@ void drain_nine_channel_receive_descriptors(int mode) {
 
 /* Queues a message on a channel (1-9): a 0x10-byte head and the message. Mode 0 sends it as the channel's own,
    mode 1 on channel 7 from this console (this player + 1, flag 0x80). A message too big for the channel is dropped
-   with a warning. */
+   with a warning.
+   Both games. */
 void enqueue_outgoing_net_message(int chan, u8 *msg, int mode, u8 seq) {
     AQPACKET pkt;
     AQPACKET *p;
@@ -1049,18 +1075,18 @@ void enqueue_outgoing_net_message(int chan, u8 *msg, int mode, u8 seq) {
             break;
         case 1:
             p->channel = 7;
-            p->to = D_0048BF7D[0] + 1;
+            p->to = gGamePlayerNo[0] + 1;
             p->flag = 0x80;
             break;
         }
         memcpy(p->data, msg, p->size);
-        D_00825CF0.unk_0x24++;
-        D_00825CF0.unk_0x28 += p->size + 0x10;
-        CngNetAQDataPut(D_0023B9B8, p);
+        gAqState.unk_0x24++;
+        gAqState.unk_0x28 += p->size + 0x10;
+        CngNetAQDataPut(gAqHandle, p);
     }
 }
 
-/* one of the 0x30 records of the game's tally at D_00301D60 + 0x6D4 */
+/* one of the 0x30 records of the game's tally at gSystemSave + 0x6D4 */
 typedef struct {
     u16 unk_0x0;            /* 0x00 */
     u16 unk_0x2;            /* 0x02 */
@@ -1102,8 +1128,8 @@ typedef struct {
     u8 unk_0xC4[4];
 } AQSUMMARY;
 #ifdef VERSION_F2
-/* File 2's tally: the 16 records are 0x90 bytes each, from +0xE8, with the four slots' two counts, times and two sets of
-   flags in each. */
+/* File 2's tally: the 16 records are 0x90 bytes each, from +0xE8, with the four slots' two counts, times and two
+   sets of flags in each. */
 typedef struct {
     u16 unk_0x0[4];         /* 0x00 */
     u16 unk_0x8[4];         /* 0x08 */
@@ -1126,20 +1152,21 @@ typedef struct {
     u8 unk_0xA28[8];
     u16 unk_0xA30[9];
 } AQTALLY2;
-extern AQTALLY2 D_00301D60;
+extern AQTALLY2 gSystemSave;
 void func_350770(int, void *);
 #else
-extern AQTALLY D_00301D60;
+extern AQTALLY gSystemSave;
 void func_0034D120(int, void *);
 #endif
 
 #ifdef VERSION_F2
-#ifdef NON_MATCHING   /* 3 instructions: the last loop's record pointer and the 0x3C element pointer swap temporaries (t1, t3) */
-/* File 2's version of func_00822A30 (func_007D4B30): fills the summary sent for the tally at D_00301D60. */
+#ifdef NON_MATCHING   /* 3 instructions: the last loop's record pointer and the 0x3C element pointer swap registers */
+/* File 2's version of build_play_statistics (func_007D4B30): fills the summary sent for the tally at gSystemSave.
+   File 2 only. */
 #pragma push
 #pragma optimization_level 4
 void func_007D4B30(AQSUMMARY *out) {
-    AQTALLY2 *t = &D_00301D60;
+    AQTALLY2 *t = &gSystemSave;
     s32 total = 0;
     s32 cleared = 0;
     s32 sum;
@@ -1234,10 +1261,11 @@ void func_007D4B30(AQSUMMARY *out) {
 /* match: only -O4 puts the last loop's record offset and output offset in the original's registers. */
 #pragma push
 #pragma optimization_level 4
-/* Fills the summary sent for the tally at D_00301D60: totals, percentages and the best (lowest nonzero) time of
-   each of the first 16 records. */
-void func_00822A30(AQSUMMARY *out) {
-    AQTALLY *t = &D_00301D60;
+/* Fills the summary sent for the tally at gSystemSave: totals, percentages and the best (lowest nonzero) time of
+   each of the first 16 records.
+   File 1 only. */
+void build_play_statistics(AQSUMMARY *out) {
+    AQTALLY *t = &gSystemSave;
     s32 total = 0;
     s32 cleared = 0;
     s32 sum;
@@ -1314,7 +1342,8 @@ void func_00822A30(AQSUMMARY *out) {
 #endif
 
 /* Writes line `n` of the text of the results at r: walks the records, counting each one's lines, until the line is
-   reached; an unknown record kind gives an empty line. */
+   reached; an unknown record kind gives an empty line.
+   Both games. */
 void get_result_text_line(AQRESULT *r, u16 n, char *out) {
     char first[0x40];
     char second[0x40];

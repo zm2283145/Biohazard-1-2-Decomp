@@ -6,8 +6,8 @@
 #include "game.h"
 #include "enemy.h"
 
-extern u8 D_0071A000[][0x60];       /* the message being written */
-extern EnemySet D_0071A030[];
+extern u8 gNetMsg[][0x60];       /* the message being written */
+extern EnemySet gEnemySets[];
 
 void func_001AF000(s32 type, void *msg, s32 a, s32 b);
 s32 get_first_room_owner(u16 slot);
@@ -31,10 +31,11 @@ s8 lookup_direct_or_recursive_route_neighbor_and_edge_candidate(s8 from, s8 to, 
 s8 *lookup_record_route_sequence_for_type_bank_and_selector_candidate(EnemySet *rec);
 s32 resolve_interaction_pose_through_two_id_banks_candidate(u8 id, DrawObjFull *o, Vec3 *out, s32 *frame, s32 flag);
 
-/* Sends the message at D_0071A000 to the other players, when the enemy is ours to run: with unkB9A set we must own
-   the enemy itself, else the room it is in. A message of kind 0x32 goes in mode 4, the others in mode 3 for five
-   enemy types and 2 for the rest. */
-void publish_shared_record_message(DrawObjFull *o) {
+/* Sends the message at gNetMsg to the other players, when the enemy is ours to run: with its owner-check flag set
+   (unknown, see unknowns.tsv) we must own the enemy itself, else the room it is in; a message of kind 0x32 goes in
+   mode 4, the others in mode 3 for five enemy types and 2 for the rest.
+   File 1 only. */
+void Enemy_PublishNetMessage(DrawObjFull *o) {
     s32 mode;
 
     switch (o->kind) {
@@ -50,17 +51,17 @@ void publish_shared_record_message(DrawObjFull *o) {
         break;
     }
     if (o->unkB9A != 0) {
-        if (test_registry_entity_owned_by_current_local_actor(2, o->unkB98) == 0) {
+        if (test_registry_entity_owned_by_current_local_actor(2, o->character) == 0) {
             return;
         }
-    } else if (D_0048BF60.unk1D != get_first_room_owner(o->unk1E2)) {
+    } else if (gGame.playerNo != get_first_room_owner(o->room)) {
         return;
     }
-    if (D_0071A000[0][0] == 0x32) {
-        func_001AF000(8, &D_0071A000[0], 0, 4);
+    if (gNetMsg[0][0] == 0x32) {
+        func_001AF000(8, &gNetMsg[0], 0, 4);
         return;
     }
-    func_001AF000(8, &D_0071A000[0], 0, mode);
+    func_001AF000(8, &gNetMsg[0], 0, mode);
 }
 
 #pragma push
@@ -69,9 +70,10 @@ void publish_shared_record_message(DrawObjFull *o) {
 
 /* When the enemy's route of rooms leads out of the room it is in, gives the door it takes, and the frame and place to
    go through it from, and returns 1; 0 otherwise.
-   match: built as -O4,s; the lower level adds one instruction before the pose lookup. */
-s32 resolve_next_route_edge_pose(DrawObjFull *o, s8 *edge, s16 *frame, Vec3 *pos) {
-    EnemySet *rec = &D_0071A030[o->unkB98];
+   match: built as -O4,s; the lower level adds one instruction before the pose lookup.
+   File 1 only. */
+s32 Enemy_FindNextRouteDoorPose(DrawObjFull *o, s8 *edge, s16 *frame, Vec3 *pos) {
+    EnemySet *rec = &gEnemySets[o->character];
     s8 *ring;
     s8 next;
     RouteTriple nodes;
@@ -86,7 +88,7 @@ s32 resolve_next_route_edge_pose(DrawObjFull *o, s8 *edge, s16 *frame, Vec3 *pos
         return 0;
     }
     build_previous_current_next_route_node(rec, ring, ((RouteView *)rec)->routeIndex, (s8 *)&nodes);
-    if (nodes.cur != o->unk1E2) {
+    if (nodes.cur != o->room) {
         return 0;
     }
     if (nodes.cur == nodes.next) {

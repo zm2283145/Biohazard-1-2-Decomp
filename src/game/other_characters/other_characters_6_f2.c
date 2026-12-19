@@ -12,7 +12,8 @@ s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candid
 s32 func_00713D80(u8 *);
 void func_00713D00(u8 *arg0);
 
-/* Runs the NPC's command sequence while it lives; when it is hurt or dead, sets its state and sends the change. */
+/* Runs the NPC's command sequence while it lives; when it is hurt or dead, sets its state and sends the change.
+   File 2 only. */
 void func_00713D00(u8 *arg0) {
     s32 temp_v0;
 

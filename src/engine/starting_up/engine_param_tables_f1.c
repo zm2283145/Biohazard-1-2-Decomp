@@ -7,7 +7,7 @@ s32 gModelPktSteps[8] = {
     208, 208, 240, 176, 192, 272, 0, 0,
 };
 
-u32 D_00212370[12] = {
+u32 gDmaChannelChcr[12] = {
     0x10008000u, 0x10009000u, 0x1000A000u, 0x1000B000u, 0x1000B400u, 0x1000C000u,
     0x1000C400u, 0x1000C800u, 0x1000D000u, 0x1000D400u, 0x00000000u, 0x00000000u,
 };
@@ -20,18 +20,18 @@ f32 gSinCosSeries[4] = {
     2.60188699e-06f, -0.000198074136f, 0.0083330255f, -0.166666567f,
 };
 
-u32 D_002126E0[8] = {
+u32 gTextureRegisterPacket[8] = {
     0x70000007u, 0x00000000u, 0x00000000u, 0x00000000u, 0x00008006u, 0x10000000u,
     0x0000000Eu, 0x00000000u,
 };
 
-u8 D_00212CE0[32] = {
+u8 gPaletteEntryOrder[32] = {
     0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19,
     20, 21, 22, 23, 8, 9, 10, 11, 12, 13, 14, 15,
     24, 25, 26, 27, 28, 29, 30, 31,
 };
 
-u8 D_002136A0[16] = {
+u8 gDpadCancelTable[16] = {
     0, 1, 2, 0, 4, 5, 6, 4, 8, 9, 10, 8,
     0, 1, 2, 0,
 };
@@ -106,11 +106,11 @@ char gCantLoadModuleMsg[24] = "Can't load module %s";
 
 char gFlDiscFileVersion[16] = ";1";
 
-char D_00223A00[64] = "Supported only 1 palette. Unallocatable. @flCreatePaletteHandle";
+char gPaletteNotOneRowMsg[64] = "Supported only 1 palette. Unallocatable. @flCreatePaletteHandle";
 
-char D_00223A40[64] = "Not supported texture bit depth @flCreatePaletteHandle";
+char gPaletteBitDepthMsg[64] = "Not supported texture bit depth @flCreatePaletteHandle";
 
-char D_00223A80[64] = "Not supported texture bit depth @flPS2ConvertTextureFromContext";
+char gTextureBitDepthMsg[64] = "Not supported texture bit depth @flPS2ConvertTextureFromContext";
 
 char D_00223AF0[64] = "This is not BMP image. @plBMPSetContextFromImage";
 
@@ -356,7 +356,7 @@ char D_00231CA0[24] = "PULL MODEL_WORK FAIL";
 
 char D_00231CC0[16] = "<c >";
 
-char D_00231EF0[24] = {
+char gSoundDirectory[24] = {
     "\144\141\164\141\134\162\157\155\134\163\157\165\156\144\134\160\163\062\134\163"
     "\156\144\134"
 };
@@ -389,7 +389,7 @@ char gGamePartitionName[24] = "PP.SLPM-65428..NETBIO";
 
 char gDiscPathFmt[16] = "\143\144\162\157\155\060\072\134\045\163\073\061";
 
-char D_00234E60[32] = {
+char gEffectMovieFileFmt[32] = {
     "\144\141\164\141\134\162\157\155\134\145\146\146\137\155\157\166\134\145\146\146"
     "\137\045\060\063\144\056\155\157\166"
 };

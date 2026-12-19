@@ -12,7 +12,6 @@
 #include "game.h"
 #include "gamedecl.h"
 #include "vu0.h"
-#include "effect_parts.h"
 
 /* A light of the room (0x38 bytes). */
 typedef struct {
@@ -51,13 +50,13 @@ extern s8 D_0023BF64;
 extern s8 D_0023BF60;
 extern RoomLight D_007131A0[64];
 extern RoomLight D_007123A0[64];     /* the second set (the two strongest light the characters) */
-extern u8 D_00712320[0x80];
+extern u8 gRoomLights[0x80];
 extern Vec3 D_006EC0C8;         /* the direction lights point at angle 0 */
 
 /* out = a + b, each component kept within 0..1 (light colours). */
 
 extern s8 D_0048BF88[];
-extern u8 D_00343340[];         /* (SUBMAIN.BIN) the blob shadow's draw callback */
+extern u8 Character_DrawBlobShadow[];         /* (SUBMAIN.BIN) the blob shadow's draw callback */
 extern f32 D_00239CDC;          /* pi / 2 */
 extern f32 D_00239CE0;
 extern s16 D_0023AE8C;          /* -1, -1 */
@@ -67,8 +66,8 @@ void *memset(void *p, s32 c, u32 n);
 f32 score_light_payload(f32 *l, f32 *p);
 void flSetRenderState(s32 cmd, u32 arg);
 void func_00340310(s32 x, s32 y, s32 z, Mat44 *m);     /* SUBMAIN.BIN: rotation from angles */
-void func_00340560(Vec3 *out, Vec3 *to, Vec3 *from);    /* SUBMAIN.BIN */
-void func_00347830(DrawObjFull *o);
+void Vec3_Sub();    /* SUBMAIN.BIN */
+s32 queue_drop_shadow(void *obj);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void select_top_two_eligible_lights(f32 *p, s32 group);
 void publish_global_light_parameter_blocks(void);
@@ -76,6 +75,7 @@ void *func_00680880(void);
 
 void func_0067ED70(void);
 #ifdef NON_MATCHING   /* 58 of 325 words differ: the same stores and values, but the compiler schedules the constant loads (0x4304, 0x6F9 as float) and the colour stores in a different order */
+/* Both games. */
 void func_0067ED70(void) {
     D_00305FA0.a[0].w[7] = 0;
     D_00305FA0.a[0].w[6] = 0;
@@ -205,7 +205,7 @@ void func_0067ED70(void) {
     memset(D_007123A0, 0, sizeof(D_007123A0));
     D_0023BF60 = 0;
     D_0023BF5C = 0;
-    memset(D_00712320, 0, sizeof(D_00712320));
+    memset(gRoomLights, 0, sizeof(gRoomLights));
     D_00305FA0.unk328 = 0;
     D_00305FA0.unk31E = -1;
     D_00305FA0.mode = -1;
@@ -216,7 +216,8 @@ void func_0067ED70(void) {
 }
 #endif
 
-/* Adds a value to a colour component and clamps the result to 0 to 255. */
+/* Adds a value to a colour component and clamps the result to 0 to 255.
+   Both games. */
 static inline s16 clamp_color(s16 c, s16 add) {
     s16 v;
 
@@ -226,7 +227,8 @@ static inline s16 clamp_color(s16 c, s16 add) {
 
 static void add_rgb_vectors(Vec3 *out, Vec3 *v, Vec3 *a);
 
-/* Mode 0: three lights from angles (the third may follow the camera), ambient and fog. */
+/* Mode 0: three lights from angles (the third may follow the camera), ambient and fog.
+   Both games. */
 void publish_primary_scene_light_directions(void) {
     Mat44 m;
     f32 v[3];
@@ -246,8 +248,8 @@ void publish_primary_scene_light_directions(void) {
             D_00305FA0.a[i].w[15] = v[2];
         }
         if (D_00305FA0.enable[i + 3] == 1) {
-            if ((D_00305FA0.flags & 1) && D_0048BF60.unk28 == 0) {
-                func_00340560((Vec3 *)v, &D_00306320.target, &D_00306320.pos);
+            if ((D_00305FA0.flags & 1) && gGame.unk28 == 0) {
+                Vec3_Sub((Vec3 *)v, &gCamera.target, &gCamera.pos);
                 flvecNormalize((Vec3 *)v);
             } else {
                 func_00340310(D_00305FA0.angB[i].x, D_00305FA0.angB[i].y, D_00305FA0.angB[i].z, &m);
@@ -278,7 +280,8 @@ void publish_primary_scene_light_directions(void) {
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* Sends the scene's primary colour, clamped with its offsets, to the render state, and its second colour when
-   enabled. */
+   enabled.
+   File 1 only. */
 void publish_scene_primary_color_adjustment(void) {
     s16 r;
     s16 g;
@@ -295,7 +298,8 @@ void publish_scene_primary_color_adjustment(void) {
     }
 }
 
-/* Mode 2: ambient and the second set of lights, the first moved by unk304. */
+/* Mode 2: ambient and the second set of lights, the first moved by unk304.
+   Both games. */
 void publish_scene_secondary_color_adjusted(void) {
     Light l;
     s16 r;
@@ -322,7 +326,8 @@ void publish_scene_secondary_color_adjusted(void) {
     }
 }
 
-/* Sets the lighting mode (0-2) unless it is already set. */
+/* Sets the lighting mode (0-2) unless it is already set.
+   Both games. */
 void select_cached_render_pipeline_mode(s32 mode) {
     if (D_00305FA0.mode != mode) {
         switch (mode) {
@@ -339,50 +344,52 @@ void select_cached_render_pipeline_mode(s32 mode) {
         D_00305FA0.mode = mode;
     }
 }
-void rebuild_actor_horizontal_collision(DrawObjFull *o);
+void set_shadow_from_shadow_def(DrawObjFull *o);
 
 #ifdef VERSION_F2
-extern u8 func_00343340[];
+extern u8 Character_DrawBlobShadow[];
 #endif
-/* A blob shadow under o, on the floor below its shadow point when that is close under it. */
+/* A blob shadow under o, on the floor below its shadow point when that is close under it.
+   Both games. */
 void queue_ground_projected_effect(DrawObjFull *o) {
     f32 p[3];
     u8 kind;
 
     if (o->unk1A8 != 0 && (f32)((s16 *)o->unk1A8)[1] > 0.0f && D_0048BF88[0] == 0) {
-        rebuild_actor_horizontal_collision(o);
-        p[0] = o->unk19C;
-        p[2] = o->unk1A0;
-        p[1] = 50.0f + o->unk38[1];
+        set_shadow_from_shadow_def(o);
+        p[0] = o->shadowX;
+        p[2] = o->shadowZ;
+        p[1] = 50.0f + o->pos[1];
         p[1] = Coll_GetFloorHeight(p, &kind, 0xFF);
-        if (p[1] < 10.0f + o->unk38[1]) {
+        if (p[1] < 10.0f + o->pos[1]) {
             p[1] += 3.0f;
 #ifdef VERSION_F2
-            enqueue_callback_work_by_camera_distance(func_00343340, o, p);
+            DrawCb_AddByCameraDistance(Character_DrawBlobShadow, o, p);
 #else
-            enqueue_callback_work_by_camera_distance(D_00343340, o, p);
+            DrawCb_AddByCameraDistance(Character_DrawBlobShadow, o, p);
 #endif
         }
     }
 }
 
-/* Draws o's shadow as the scene says for its kind: the model's own (func_00347830, needing its
-   character data) or a blob (queue_ground_projected_effect). */
+/* Draws o's shadow as the scene says for its kind: the model's own (queue_drop_shadow, needing its
+   character data) or a blob (queue_ground_projected_effect).
+   Both games. */
 void choose_actor_auxiliary_geometry(DrawObjFull *o) {
     s32 m;
 
     switch (o->type) {
     case 0:
-        if (o->unkBB4 != 0) {
+        if (o->npcModel != 0) {
             m = D_00305FA0.shadows & 3;
             if (m == 0 || m == 2) {
                 queue_ground_projected_effect(o);
             }
-        } else if (o->kind == D_0048BF60.unk1D) {
+        } else if (o->kind == gGame.playerNo) {
             m = D_00305FA0.shadows & 3;
             if (m == 0) {
                 if (((Slot1468 *)o->model)->unk1460 != NULL) {
-                    func_00347830(o);
+                    queue_drop_shadow(o);
                 }
             } else if (m == 2) {
                 queue_ground_projected_effect(o);
@@ -391,7 +398,7 @@ void choose_actor_auxiliary_geometry(DrawObjFull *o) {
             m = (D_00305FA0.shadows & 0xC) >> 2;
             if (m == 0) {
                 if (((Slot1468 *)o->model)->unk1460 != NULL) {
-                    func_00347830(o);
+                    queue_drop_shadow(o);
                 }
             } else if (m == 2) {
                 queue_ground_projected_effect(o);
@@ -402,7 +409,7 @@ void choose_actor_auxiliary_geometry(DrawObjFull *o) {
         if (((Slot1468 *)o->model)->unk1460 != NULL) {
             m = (D_00305FA0.shadows & 0x30) >> 4;
             if (m == 0) {
-                func_00347830(o);
+                queue_drop_shadow(o);
             } else if (m == 2) {
                 queue_ground_projected_effect(o);
             }
@@ -412,13 +419,14 @@ void choose_actor_auxiliary_geometry(DrawObjFull *o) {
         m = (D_00305FA0.shadows & 0xC0) >> 6;
         if (m == 0) {
 #ifdef VERSION_F2
-            if (D_00357500[o->kind].defs[FIELD(o, u16, 0xBD2)].hasData == 0 || ((Slot1468 *)o->model)->unk1460 == NULL) {
+            if (gThingKinds[o->kind].defs[FIELD(o, u16, 0xBD2)].hasData == 0
+                    || ((Slot1468 *)o->model)->unk1460 == NULL) {
 #else
-            if (D_00357500[o->kind].defs[o->unkBBA].hasData == 0 || ((Slot1468 *)o->model)->unk1460 == NULL) {
+            if (gThingKinds[o->kind].defs[o->virusHold3].hasData == 0 || ((Slot1468 *)o->model)->unk1460 == NULL) {
 #endif
                 queue_ground_projected_effect(o);
             } else {
-                func_00347830(o);
+                queue_drop_shadow(o);
             }
         } else if (m == 2) {
             queue_ground_projected_effect(o);
@@ -427,7 +435,8 @@ void choose_actor_auxiliary_geometry(DrawObjFull *o) {
     }
 }
 
-/* Makes room light i (out of range or off: none) the characters' light. */
+/* Makes room light i (out of range or off: none) the characters' light.
+   Both games. */
 void publish_selected_auxiliary_light_payload(s32 i) {
     RoomLight *l;
 
@@ -450,7 +459,8 @@ void publish_selected_auxiliary_light_payload(s32 i) {
     D_00305FA0.mode = -1;
 }
 
-/* The brightest room light at p (of the group, or of any with 0) becomes the characters'. */
+/* The brightest room light at p (of the group, or of any with 0) becomes the characters'.
+   Both games. */
 void scan_sixty_four_auxiliary_lights(f32 *p, s32 group) {
     RoomLight *l;
     f32 max;
@@ -478,7 +488,8 @@ void scan_sixty_four_auxiliary_lights(f32 *p, s32 group) {
     publish_selected_auxiliary_light_payload(best);
 }
 
-/* A free light of the second set (marked on), or NULL. */
+/* A free light of the second set (marked on), or NULL.
+   Both games. */
 RoomLight *func_00680C30(void) {
     s32 i;
     RoomLight *l;
@@ -499,7 +510,8 @@ RoomLight *func_00680C30(void) {
     return r;
 }
 
-/* Frees a light of the second set; 1 when it was on. */
+/* Frees a light of the second set; 1 when it was on.
+   Both games. */
 s32 func_00680CA0(RoomLight *l) {
     if (D_0023BF60 <= 0) {
         return 0;
@@ -512,7 +524,8 @@ s32 func_00680CA0(RoomLight *l) {
     return 0;
 }
 
-/* Adds a light of the second set from def (0x34 bytes: color on), of the group and kind. */
+/* Adds a light of the second set from def (0x34 bytes: color on), of the group and kind.
+   Both games. */
 RoomLight *allocate_lighting_primary_record(void *def, u8 group, u8 kind) {
     RoomLight *l;
 
@@ -527,7 +540,8 @@ RoomLight *allocate_lighting_primary_record(void *def, u8 group, u8 kind) {
 }
 
 /* How bright light l (from its colour) is at p: its brightest channel, falling off with the
-   distance; -1 without either. */
+   distance; -1 without either.
+   Both games. */
 f32 score_light_payload(f32 *l, f32 *p) {
     f32 k;
     f32 d;
@@ -553,7 +567,8 @@ f32 score_light_payload(f32 *l, f32 *p) {
 }
 
 /* How bright light l (from its colour) is at p: falling off to 0 at l[12] by a quarter cosine,
-   times its brightest channel; -1 without either. */
+   times its brightest channel; -1 without either.
+   Both games. */
 f32 evaluate_cosine_radial_light_weight(f32 *l, f32 *p) {
     f32 r = 0.0f;
     f32 d;
@@ -582,7 +597,8 @@ f32 evaluate_cosine_radial_light_weight(f32 *l, f32 *p) {
 /* The two strongest lights of the second set at p (of the group, or any with 0) become the
    characters' other two lights (Scene b[1], b[2]); kind 0 lights over D_00239CE0 count 0.5,
    kind 4 1, kind 2 none; the others' colours are scaled to their strength and added to the
-   ambient (unk310). */
+   ambient (unk310).
+   Both games. */
 #ifdef NON_MATCHING   /* register allocation and the lights' address arithmetic */
 void select_top_two_eligible_lights(f32 *p, s32 group) {
     s8 idx[2];
@@ -675,7 +691,8 @@ void select_top_two_eligible_lights(f32 *p, s32 group) {
 }
 #endif
 
-/* Adds two colour vectors and limits each component to 0 to 1. */
+/* Adds two colour vectors and limits each component to 0 to 1.
+   Both games. */
 static void add_rgb_vectors(Vec3 *out, Vec3 *a, Vec3 *b) {
     out->x = a->x + b->x;
     out->y = a->y + b->y;
@@ -686,7 +703,8 @@ static void add_rgb_vectors(Vec3 *out, Vec3 *a, Vec3 *b) {
 }
 
 /* Hands the renderer the enabled lights: command 0x5A gets mode 2's first light moved by unk304, 0x5B and
-   0x5C get mode 0's second and third as they are; then no mode is current. */
+   0x5C get mode 0's second and third as they are; then no mode is current.
+   Both games. */
 void publish_global_light_parameter_blocks(void) {
     Light l;
 
@@ -705,7 +723,8 @@ void publish_global_light_parameter_blocks(void) {
     D_00305FA0.mode = -1;
 }
 
-/* Restores the renderer's first light (mode 2's, moved by unk304). */
+/* Restores the renderer's first light (mode 2's, moved by unk304).
+   Both games. */
 void publish_base_lighting_block(void) {
     Light l;
 
@@ -716,7 +735,8 @@ void publish_base_lighting_block(void) {
 }
 
 /* Publishes the global light settings, or picks the best of sixty-four auxiliary lights when the caller does not
-   own the lights. */
+   own the lights.
+   Both games. */
 void route_global_light_publication(u8 g, u8 own) {
     if (own == 1) {
         publish_global_light_parameter_blocks();
@@ -725,7 +745,8 @@ void route_global_light_publication(u8 g, u8 own) {
     scan_sixty_four_auxiliary_lights(D_00470090.groupPos[g], D_00470090.groupArg[g]);
 }
 
-/* A new entry from func_00680880 with src's 0x34 bytes (when given) copied in at 4 and b at 1. */
+/* A new entry from func_00680880 with src's 0x34 bytes (when given) copied in at 4 and b at 1.
+   Both games. */
 void *allocate_lighting_auxiliary_record(void *src, s32 b) {
     u8 *e;
 
@@ -736,72 +757,4 @@ void *allocate_lighting_auxiliary_record(void *src, s32 b) {
         e[1] = b;
     }
     return e;
-}
-
-/* Selects the held weapon's motion channel table from the player's bank and resets its frame and flags. */
-void Weapon_SelectMotionSet(DrawObjFull *o, s32 which) {
-    ItemObj *w;
-    s32 **hdr;
-
-    if (o->unkC7C == 0) {
-        return;
-    }
-    w = D_003967D0[o->unkC7C].obj;
-    if (w == NULL) {
-        return;
-    }
-    if (o->type == 0) {
-        w->anim = 1;
-        hdr = (s32 **)D_00713FC0[o->kind];
-        w->animData = (u8 *)hdr;
-    } else {
-        w->anim = 0;
-        return;
-    }
-    if (which == 0) {
-        if (D_003967D0[o->unkC7C].unk24 != 0) {
-            if (*(u8 *)&o->unkB99 == 0) {
-                w->animTbl = hdr[0];
-            } else {
-                w->animTbl = hdr[1];
-            }
-        } else {
-            if (*(u8 *)&o->unkB99 == 0) {
-                w->animTbl = hdr[8];
-            } else {
-                w->animTbl = hdr[9];
-            }
-        }
-    } else if (which == 1) {
-        if (*(u8 *)&o->unkB99 == 0) {
-            w->animTbl = hdr[2];
-        } else {
-            w->animTbl = hdr[3];
-        }
-    } else if (which == 2) {
-        if (*(u8 *)&o->unkB99 == 0) {
-            w->animTbl = hdr[4];
-        } else {
-            w->animTbl = hdr[5];
-        }
-    } else {
-        if (*(u8 *)&o->unkB99 == 0) {
-            w->animTbl = hdr[6];
-        } else {
-            w->animTbl = hdr[7];
-        }
-    }
-    if (w->animTbl == NULL) {
-        w->anim = 0;
-        return;
-    }
-    w->frame = 0;
-    w->done[0] = 0;
-    w->done[1] = 0;
-    w->done[2] = 0;
-    w->done[3] = 0;
-    w->done[4] = 0;
-    w->done[5] = 0;
-    w->unk3E[0] = 0;
-    w->animTbl = (s32 *)((u32)w->animTbl + (u32)w->animData);
 }

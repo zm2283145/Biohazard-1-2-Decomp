@@ -12,7 +12,9 @@ s32 flFileAppend(char *filename, void *buf, s32 len);
 extern s32 D_00239F04;                  /* 1 until the log's header is written */
 extern char D_00223AC0[], D_00223AD0[]; /* the log file's path and its header */
 
-/* Writes a printf-style line to the log file, ending it with a new line; the first call writes the log's header. */
+/* flLogOut: Capcom's low-level library, log out.
+   Writes a printf-style line to the log file, ending it with a new line; the first call writes the log's header.
+   Both games. */
 // src: MVC2 src/nq38_a.c func_003ED0D0
 s32 flLogOut(char *fmt, ...) {
     char buf[2048];

@@ -22,7 +22,7 @@ typedef struct {
 extern F2PickColors D_005E89A0;
 extern s8 D_0062E28F[], D_0062E291[], D_0062E292[], D_0062E293[], D_0062E294[], D_0062E295[], D_0062E296[],
     D_0062E297[], D_0062E298[], D_0062E299[];
-extern F2Options D_002F88B0;
+extern F2Options gBootInfo;
 extern char f2_D_005F94B8[], f2_D_005F94C0[];
 
 void func_007D4EC0(s8, s8);
@@ -30,33 +30,35 @@ s32 PlazaTable_GetTrailingByte(NetWidget *);
 int sprintf(char *, const char *, ...);
 void ui_draw_set_color(s32);
 void ui_draw_set_size(s32);
-void func_00542BF0(s32, s32, s32, char *);
+void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
 
-/* Widget task: the colour of the chosen area (D_005E89A0).
-   @bug: the clamp lets index 0xA read past the ten colours. */
-void draw_cb_pick_position_by_sel(NetWidget *w) {
+/* Widget task: sets the widget's colour from the table D_005E89A0, by the chosen area (area[7]).
+   @bug: the clamp lets index 0xA read past the ten colours.
+   File 2 only. */
+void set_area_marker_colour(NetWidget *w) {
     F2PickColors c = D_005E89A0;
-    s8 *area = D_0062EB00.b;
+    s8 *area = gLobbySelection.b;
     s32 n;
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk4++;
-        w->unk1 = 1;
-        w->unk24 |= 0x80;
+        w->step++;
+        w->drawn = 1;
+        w->flags |= 0x80;
     case 1:
         n = area[7];
         if ((u32)n > 0xA) {
             n = 0xA;
         }
-        w->unk2C = c.color[n];
+        w->colour = c.color[n];
         break;
     }
 }
 
-/* Copies the option screen's choices into the game's options and sends netaq the last two. */
+/* Copies the option screen's choices into the game's options and sends netaq the last two.
+   File 2 only. */
 void apply_option_flags(void) {
-    F2Options *o = &D_002F88B0;
+    F2Options *o = &gBootInfo;
 
     if (D_0062E28F[0] != 0) {
         o->flags |= 2;
@@ -81,49 +83,51 @@ void apply_option_flags(void) {
     func_007D4EC0(D_0062E298[0], D_0062E299[0]);
 }
 
-/* Widget task: a scroll bar, its length the share of the lines shown and its top at the first line. */
-void func_005B8CF0(NetWidget *w) {
+/* Widget task: a scroll bar, its length the share of the lines shown and its top at the first line.
+   File 2 only. */
+void Lobby_RunScrollBar(NetWidget *w) {
     f32 r;
     s32 n;
     s16 step;
     s16 h;
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk4++;
-        w->unk26 = 0x257;
-        w->unk28 = 0x30;
-        w->unk24 |= 0x200;
+        w->step++;
+        w->x = 0x257;
+        w->y = 0x30;
+        w->flags |= 0x200;
         w->unk3C = 0x10;
         w->unk3E = 0x90;
     case 1:
-        if (D_0062EB00.m.unk9 <= D_0062EB00.m.unkA) {
+        if (gLobbySelection.m.unk9 <= gLobbySelection.m.unkA) {
             r = 1.0f;
         } else {
-            r = (f32)D_0062EB00.m.unkA / (f32)D_0062EB00.m.unk9;
+            r = (f32)gLobbySelection.m.unkA / (f32)gLobbySelection.m.unk9;
         }
-        n = D_0062EB00.m.unk9 - D_0062EB00.m.unkA;
+        n = gLobbySelection.m.unk9 - gLobbySelection.m.unkA;
         h = 304.0f * r;
         if (n <= 0) {
             step = 0;
         } else {
             step = (0x130 - h) / (s16)n;
         }
-        w->unk28 = (f32)(step * D_0062EB00.m.unk7 + 0x48) - D_0062EB00.m.unk14 / 100.0f * step;
+        w->y = (f32)(step * gLobbySelection.m.unk7 + 0x48) - gLobbySelection.m.unk14 / 100.0f * step;
         w->unk3E = h;
         break;
     }
 }
 
-/* Widget task: prints the area number at the top right. */
+/* Widget task: prints the area number at the top right.
+   File 2 only. */
 void func_005B8E60(NetWidget *w) {
     char buf[0x80];
-    s8 *area = D_0062EB00.b;
+    s8 *area = gLobbySelection.b;
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk4++;
-        w->unk1 = 1;
+        w->step++;
+        w->drawn = 1;
         w->unk34 = -0x1A;
     case 1:
         if (PlazaTable_GetTrailingByte(w) != 0) {
@@ -133,7 +137,7 @@ void func_005B8E60(NetWidget *w) {
         }
         ui_draw_set_color(0);
         ui_draw_set_size(0x14);
-        func_00542BF0(0x212, 0x18, 2, buf);
+        draw_lobby_text(0x212, 0x18, 2, buf);
         break;
     }
 }

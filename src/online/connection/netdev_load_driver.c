@@ -15,13 +15,14 @@ extern char lit_317_0036CDD0[];     /* "Capcom_USB_Device_Searcher" */
 extern char lit_318_0036CDF0[];     /* "thpri=9" */
 extern char lit_319_0036CDF8[];     /* "thpri=10" */
 
-void module_loadhigh();
-void module_unload_00232D00();
+s32 module_loadhigh();
+s32 module_unload_00232D00(s32 id);
 void rpc_initialize();
 int sceSifSearchModuleByName();
 
 /* Unloads the USB device searcher; for an Ethernet device then loads its adapter's driver and AVE's wrapper
-   module, and starts the network library. Returns 1. */
+   module, and starts the network library. Returns 1.
+   Both games. */
 // src: MH1 0x00233420
 int DeviceLoadDriver2(void) {
     int r;

@@ -20,9 +20,10 @@
 
 f32 Coll_FindFloor(const f32 *p, f32 *normal, f32 *m, u8 *kind, s32 want, u8 *sub, u16 *id, u8 doMtx);
 
-/* The floor under p for character o (its height, normal, kind, sub-kind and id). */
+/* The floor under p for character o (its height, normal, kind, sub-kind and id).
+   Both games. */
 void Char_FindFloor(DrawObjFull *o, f32 *p, s32 want) {
     f32 m[16];
 
-    o->unk170 = Coll_FindFloor(p, o->unk178, m, &o->unk174, want, &o->unk175, &o->unk176, 0);
+    o->floorY = Coll_FindFloor(p, o->floorNormal, m, &o->floorKind, want, &o->floorSubKind, &o->floorId, 0);
 }

@@ -9,7 +9,8 @@ void flPS2_Mem_move64(u128 *src, u128 *dst, s32 n); /* copies n matrices (assemb
 
 void flPS2_Mem_move(u32 *src, u32 *dst, u32 count);
 /* Copies count words from src to dst; count must be at least 1.
-   match: hand-written in the original (no compiler pads a loop this way) */
+   match: hand-written in the original (no compiler pads a loop this way)
+   Both games. */
 asm void flPS2_Mem_move(u32 *src, u32 *dst, u32 count) {
     .set noreorder
 L_loop:
@@ -25,7 +26,8 @@ L_loop:
 
 void flPS2_Mem_move16(u32 *src, u32 *dst, s32 count);
 /* Copies count 16-byte blocks (count at least 1) from src to dst, one block per pass.
-   match: hand-written in the original (no compiler pads a loop this way) */
+   match: hand-written in the original (no compiler pads a loop this way)
+   Both games. */
 asm void flPS2_Mem_move16(u32 *src, u32 *dst, s32 count) {
     .set noreorder
 L_loop:
@@ -53,7 +55,8 @@ typedef struct {
 
 void flPS2_Mem_move16_8A(Block16 *src, Block16 *dst, s32 count);
 /* Copies count 16-byte blocks (count is at least 1), moving each as two doublewords.
-   match: hand-written in the original (no compiler pads a loop this way) */
+   match: hand-written in the original (no compiler pads a loop this way)
+   Both games. */
 asm void flPS2_Mem_move16_8A(Block16 *src, Block16 *dst, s32 count) {
     .set noreorder
 L_loop:
@@ -69,7 +72,8 @@ L_loop:
     nop
 }
 
-/* Copies n 16-byte units from src to dst; n must be at least 1. */
+/* Copies n 16-byte units from src to dst; n must be at least 1.
+   Both games. */
 /* match: hand-written in the original (no compiler pads a loop this way) */
 asm void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n) {
     .set noreorder
@@ -86,7 +90,8 @@ L_loop:
 
 void flPS2_Mem_move32(u32 *src, u32 *dst, s32 count);
 /* Copies count 32-byte blocks (count at least 1) from src to dst, one block per pass.
-   match: hand-written in the original (no compiler pads a loop this way) */
+   match: hand-written in the original (no compiler pads a loop this way)
+   Both games. */
 asm void flPS2_Mem_move32(u32 *src, u32 *dst, s32 count) {
     .set noreorder
 L_loop:
@@ -114,7 +119,8 @@ L_loop:
     nop
 }
 
-/* Copies count 32-byte blocks (count is at least 1), moving each as four doublewords. */
+/* Copies count 32-byte blocks (count is at least 1), moving each as four doublewords.
+   Both games. */
 /* match: hand-written in the original (no compiler pads a loop this way) */
 asm void flPS2_Mem_move32_8A(u64 *src, u64 *dst, s32 count) {
     .set noreorder
@@ -137,7 +143,8 @@ L_loop:
 
 void flPS2_Mem_move32_16A(u128 *src, u128 *dst, s32 count);
 /* Copies count blocks of two 16-byte units from src to dst; count must be at least 1.
-   match: hand-written in the original (no compiler pads a loop this way) */
+   match: hand-written in the original (no compiler pads a loop this way)
+   Both games. */
 asm void flPS2_Mem_move32_16A(u128 *src, u128 *dst, s32 count) {
     .set noreorder
 L_loop:
@@ -153,7 +160,8 @@ L_loop:
     nop
 }
 
-/* Copies count 64-byte blocks (count is at least 1), moving each as four quadwords. */
+/* Copies count 64-byte blocks (count is at least 1), moving each as four quadwords.
+   Both games. */
 /* match: hand-written in the original (no compiler pads a loop this way) */
 asm void flPS2_Mem_move64(u128 *src, u128 *dst, s32 count) {
     .set noreorder
@@ -174,7 +182,8 @@ L_loop:
     nop
 }
 
-/* Zeroes count words starting at dst; count must be at least 1. */
+/* Zeroes count words starting at dst; count must be at least 1.
+   Both games. */
 /* match: hand-written in the original (no compiler pads a loop this way) */
 asm void flPS2_Clear_Mem(u32 *dst, u32 count) {
     .set noreorder
@@ -187,7 +196,8 @@ L_loop:
     nop
 }
 
-/* Zeroes count quadwords starting at dst; count must be at least 1. */
+/* Zeroes count quadwords starting at dst; count must be at least 1.
+   Both games. */
 /* match: hand-written in the original (no compiler pads a loop this way) */
 asm void flPS2_Clear_Mem16_16A(u128 *dst, s32 count) {
     .set noreorder
@@ -202,7 +212,8 @@ L_loop:
 
 void flPS2_Fill_Mem(u32 *dst, s32 count, u32 value);
 /* Stores a 32-bit value into count consecutive words (count is at least 1).
-   match: hand-written in the original (no compiler pads a loop this way) */
+   match: hand-written in the original (no compiler pads a loop this way)
+   Both games. */
 asm void flPS2_Fill_Mem(u32 *dst, s32 count, u32 value) {
     .set noreorder
 L_loop:
@@ -214,7 +225,8 @@ L_loop:
     nop
 }
 
-/* Stores a quadword pattern into count quadwords (count is at least 1). */
+/* Stores a quadword pattern into count quadwords (count is at least 1).
+   Both games. */
 /* match: hand-written in the original (no compiler pads a loop this way) */
 asm void flPS2_Fill_Mem16_16A(u128 *dst, s32 count, u128 value) {
     .set noreorder
@@ -227,7 +239,9 @@ L_loop:
     nop
 }
 
-/* Fills size bytes at p with value. */
+/* flMemset: Capcom's low-level library, memset.
+   Fills size bytes at p with value.
+   Both games. */
 void flMemset(void *p, u8 value, s32 size) {
     u8 *dst = p;
     s32 i;
@@ -237,8 +251,10 @@ void flMemset(void *p, u8 value, s32 size) {
     }
 }
 
-/* Copies n bytes. match: the empty `if` on each byte read keeps the source pointer's old value in a register of its own
-   before every step (`move a3, a1; lb t1, 0(a3); addiu a1, a3, 1`), as in plMemmove; a plain copy loop doesn't. */
+/* flMemcpy: Capcom's low-level library, memcpy.
+   Copies n bytes. match: the empty `if` on each byte read keeps the source pointer's old value in a register of its own
+   before every step (`move a3, a1; lb t1, 0(a3); addiu a1, a3, 1`), as in plMemmove; a plain copy loop doesn't.
+   Both games. */
 // src: MH2 0x0017FEB0
 // src: MH1-SYM 0x0016F680
 void flMemcpy(void *dst, void *src, s32 n) {

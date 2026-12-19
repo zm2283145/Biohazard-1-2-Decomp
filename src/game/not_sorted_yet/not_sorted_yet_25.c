@@ -11,7 +11,8 @@ s32 Bone_InitTree(EmBone *bones, s32 skelHandle, s32 unused, s32 mode);
 
 #pragma optimization_level 4
 
-/* @note: the donor's types and parameter names; see the file comment. */
+/* @note: the donor's types and parameter names; see the file comment.
+   Both games. */
 // src: MH2 0x002EFDD0
 // src: MH1 0x00174800
 void Bone_InitTreeRoot(EmBone *bones, s32 skelHandle) {

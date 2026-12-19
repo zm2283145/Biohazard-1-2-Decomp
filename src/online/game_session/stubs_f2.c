@@ -5,12 +5,14 @@
 
 void func_007D5210(void *, char *, char *, char *);
 
-/* Passes its four arguments on to func_007D5210. */
+/* Passes its four arguments on to func_007D5210.
+   File 2 only. */
 void func_00823050(void *r, char *a, char *b, char *c) {
     func_007D5210(r, a, b, c);
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 2 only. */
 s32 func_007D6D50(void) {
     return 0;
 }

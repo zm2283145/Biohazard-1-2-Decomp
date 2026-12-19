@@ -33,7 +33,7 @@ extern s32 tree_model_num;
 /* --- Motion files (the same chunk layout): a header {u8 kind (1, 2), count, ?, loops, loop time},
    then count motions {?, tracks, size, tracks of {kind << 16 | flags, keys, size, keys}}. Loaded,
    a motion becomes MotionHdr: a table of MotionAnim, each a table of MotionTrack of keys; the
-   pointers are kept as offsets from the load address (D_0023BAC0). --- */
+   pointers are kept as offsets from the load address (gMotionLoadBase). --- */
 
 typedef struct {
     u8 kind;            /* 0x00 */
@@ -75,8 +75,8 @@ typedef struct {
     s32 unk1C;
 } MotionHdr;
 
-extern LinearHeap D_00292340;   /* motion load heap */
-extern u32 D_0023BAC0;          /* the motion being loaded */
+extern LinearHeap fms;   /* motion load heap */
+extern u32 gMotionLoadBase;          /* the motion being loaded */
 extern f32 D_00239E08;          /* a big number */
 s32 plAANGetModelNum(void *p);
 void plFCVSetBaseAddress(u32 base);
@@ -160,7 +160,7 @@ typedef struct {
     s32 nverts;         /* 0x14 */
     s32 vertSize;       /* 0x18: bytes */
     s32 primSize;       /* 0x1C: bytes */
-    s16 nbones;         /* 0x20 */
+    s16 nmats;          /* 0x20: how many materials the part's material list holds (not bones) */
 } MeshOut;
 
 typedef struct MeshVertex {
@@ -173,20 +173,24 @@ typedef struct MeshVertex {
 } MeshVertex;           /* 0x2C */
 
 static s32 ConvertModelMeshAMO(MeshOut *out, WChunkFile *m);
-s32 resource_entry_lookup_typed(MeshOut *out, void *p, u32 n);
+s32 plAMOCreateClayFromImage(MeshOut *out, void *p, u32 n);
 static s32 CheckMaterialChangeAMO(WChunkFile *m);
 static s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m);
 static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m);
 extern s32 D_0023BAC8;          /* the biggest converted mesh part so far (bytes) */
-extern u8 *D_003065DC;          /* Options.unk4C: work memory */
+extern u8 *gOptionsWorkMemory;          /* Options.unk4C: work memory */
 
 // src: MH1-SYM 0x0018F0B0
-/* Returns the start of a motion (AAN) file, which is its header. */
+/* GetFileHeadAAN: get file head AAN (motion file).
+   Returns the start of a motion (AAN) file, which is its header.
+   Both games. */
 static Chunk *GetFileHeadAAN(void *p) {
     return p;
 }
 
-/* Motion n's chunk. */
+/* GetModelHeadAAN: get model head AAN (motion file).
+   Motion n's chunk.
+   Both games. */
 MotionFileTrack *GetModelHeadAAN(void *p, s32 n) {
     s32 i;
     u8 *h = (u8 *)GetFileHeadAAN(p);
@@ -202,7 +206,8 @@ MotionFileTrack *GetModelHeadAAN(void *p, s32 n) {
 
 /* The loop time (0 and 0 when the motions don't loop). */
 // src: MH1 0x0018F180
-/* Reports whether a motion file loops and, if it does, gives its loop frame. */
+/* Reports whether a motion file loops and, if it does, gives its loop frame.
+   Both games. */
 s32 plGetLoopInfoAan(void *p, f32 *loop) {
     MotionFile *f = (MotionFile *)GetFileHeadAAN(p);
 
@@ -220,7 +225,9 @@ s32 plGetLoopInfoAan(void *p, f32 *loop) {
 
 /* The bytes the loaded motions take. */
 // src: MH1 0x0018F1D0
-/* Adds up the bytes a motion file's models need once loaded: a header per model plus its tracks. */
+/* plGetMotionSetSizeFromAAN: Capcom's shared library, get motion set size from AAN (motion file).
+   Adds up the bytes a motion file's models need once loaded: a header per model plus its tracks.
+   Both games. */
 s32 plGetMotionSetSizeFromAAN(void *p) {
     MotionFileTrack *m;
     s32 i;
@@ -236,7 +243,9 @@ s32 plGetMotionSetSizeFromAAN(void *p) {
     return size;
 }
 
-/* Load the file's motions to mem (MotionHdr in out). */
+/* plCreateMotionSetFromAAN: Capcom's shared library, create motion set from AAN (motion file).
+   Load the file's motions to mem (MotionHdr in out).
+   Both games. */
 s32 plCreateMotionSetFromAAN(MotionHdr *out, u32 mem, void *p) {
     s32 i;
     f32 start;
@@ -248,21 +257,21 @@ s32 plCreateMotionSetFromAAN(MotionHdr *out, u32 mem, void *p) {
     MotionAnim **a;
     s32 n;
 
-    D_0023BAC0 = mem;
+    gMotionLoadBase = mem;
     plFCVSetBaseAddress(mem);
-    fmsInitialize(&D_00292340, mem, size, 1);
-    h = (MotionHdr *)fmsAllocMemory(&D_00292340, 0x20, 0);
+    fmsInitialize(&fms, mem, size, 1);
+    h = (MotionHdr *)fmsAllocMemory(&fms, 0x20, 0);
     n = plAANGetModelNum(p);
     h->flags = 0;
     h->n = n;
-    h->anims = fmsAllocMemory(&D_00292340, n * 4, 0);
+    h->anims = fmsAllocMemory(&fms, n * 4, 0);
     end = 0.0f;
     h->unk14 = 0;
     h->size = size;
     a = (MotionAnim **)h->anims;
     start = D_00239E08;
     for (i = 0; i < n; i++) {
-        *a = (MotionAnim *)fmsAllocMemory(&D_00292340, 8, 0);
+        *a = (MotionAnim *)fmsAllocMemory(&fms, 8, 0);
         plCreateMotionFromAAN(*a, p, i);
         v = plAANGetMotionEndTime(*a);
         if (v > end) {
@@ -284,15 +293,17 @@ s32 plCreateMotionSetFromAAN(MotionHdr *out, u32 mem, void *p) {
         *(s32 *)&h->loop = 0;
     }
     for (i = 0; i < n; i++) {
-        ((u32 *)h->anims)[i] -= D_0023BAC0;
+        ((u32 *)h->anims)[i] -= gMotionLoadBase;
     }
-    h->anims -= D_0023BAC0;
+    h->anims -= gMotionLoadBase;
     *out = *h;
     out->unk14 = mem;
     return 1;
 }
 
-/* Motion n into a. */
+/* plCreateMotionFromAAN: Capcom's shared library, create motion from AAN (motion file).
+   Motion n into a.
+   Both games. */
 void plCreateMotionFromAAN(MotionAnim *a, void *p, s32 n) {
     MotionFileTrack *m;
     MotionFile *f;
@@ -323,7 +334,8 @@ void plCreateMotionFromAAN(MotionAnim *a, void *p, s32 n) {
     }
 }
 
-/* A motion's tracks (unused ones kind 0x20). */
+/* A motion's tracks (unused ones kind 0x20).
+   Both games. */
 void plCreateMotionFromAANSub_SRT(void *p, MotionAnim *a, MotionFileTrack *m, s32 unused) {
     MotionTrack *tracks;
     MotionFileTrack *t;
@@ -333,7 +345,7 @@ void plCreateMotionFromAANSub_SRT(void *p, MotionAnim *a, MotionFileTrack *m, s3
     s32 i;
 
     a->n = n;
-    tracks = (MotionTrack *)fmsAllocMemory(&D_00292340, n * 8, 0);
+    tracks = (MotionTrack *)fmsAllocMemory(&fms, n * 8, 0);
     a->tracks = (u32)tracks;
     for (i = 0; i < n; i++) {
         tracks[i].kind = 0x20;
@@ -377,13 +389,14 @@ void plCreateMotionFromAANSub_SRT(void *p, MotionAnim *a, MotionFileTrack *m, s3
         }
         t = (MotionFileTrack *)((u8 *)t + t->size);
     }
-    a->tracks -= D_0023BAC0;
+    a->tracks -= gMotionLoadBase;
 }
 
 /* A track's keys, by kind. */
 // src: MH1 0x0018F9F0
 /* Copies one track's keys out of a motion file, using the copier for the track's key format (linear, hermite or
-   complex; 32-bit or 16-bit). */
+   complex; 32-bit or 16-bit).
+   Both games. */
 void plCreateFcurveDataAAN(MotionFileTrack *t, MotionTrack *k) {
     switch ((t->type & 0xFF0000) >> 16) {
     case 0x21:
@@ -409,7 +422,8 @@ void plCreateFcurveDataAAN(MotionFileTrack *t, MotionTrack *k) {
 
 /* Keys of two floats. */
 // src: MH1 0x0018FAC0
-/* Copies a track's 32-bit linear keys (time and value) into newly allocated key memory. */
+/* Copies a track's 32-bit linear keys (time and value) into newly allocated key memory.
+   Both games. */
 void plCreateFcurveDataAAN_Linear(MotionFileTrack *t, MotionTrack *k) {
     f32 *src = (f32 *)((u8 *)t + 0xC);
     f32 *dst;
@@ -418,7 +432,7 @@ void plCreateFcurveDataAAN_Linear(MotionFileTrack *t, MotionTrack *k) {
     k->kind = 0x21;
     k->interp = 0;
     k->n = t->count;
-    dst = (f32 *)fmsAllocMemory(&D_00292340, k->n * 8, 0);
+    dst = (f32 *)fmsAllocMemory(&fms, k->n * 8, 0);
     k->keys = (u32)dst;
     for (i = 0; i < k->n; i++) {
         dst[0] = src[0];
@@ -426,12 +440,13 @@ void plCreateFcurveDataAAN_Linear(MotionFileTrack *t, MotionTrack *k) {
         src += 2;
         dst += 2;
     }
-    k->keys -= D_0023BAC0;
+    k->keys -= gMotionLoadBase;
 }
 
 /* Keys of four floats. */
 // src: MH1 0x0018FB70
-/* Copies a track's 32-bit hermite keys (four floats each) into newly allocated key memory. */
+/* Copies a track's 32-bit hermite keys (four floats each) into newly allocated key memory.
+   Both games. */
 void plCreateFcurveDataAAN_Hermite(MotionFileTrack *t, MotionTrack *k) {
     f32 *src = (f32 *)((u8 *)t + 0xC);
     f32 *dst;
@@ -440,7 +455,7 @@ void plCreateFcurveDataAAN_Hermite(MotionFileTrack *t, MotionTrack *k) {
     k->kind = 0x22;
     k->interp = 0;
     k->n = t->count;
-    dst = (f32 *)fmsAllocMemory(&D_00292340, k->n * 16, 0);
+    dst = (f32 *)fmsAllocMemory(&fms, k->n * 16, 0);
     k->keys = (u32)dst;
     for (i = 0; i < k->n; i++) {
         dst[0] = src[0];
@@ -450,12 +465,13 @@ void plCreateFcurveDataAAN_Hermite(MotionFileTrack *t, MotionTrack *k) {
         src += 4;
         dst += 4;
     }
-    k->keys -= D_0023BAC0;
+    k->keys -= gMotionLoadBase;
 }
 
 /* Keys of a word and four floats. */
 // src: MH1 0x0018FC30
-/* Copies a track's 32-bit complex keys (five words each) into newly allocated key memory. */
+/* Copies a track's 32-bit complex keys (five words each) into newly allocated key memory.
+   Both games. */
 void plCreateFcurveDataAAN_Complex(MotionFileTrack *t, MotionTrack *k) {
     f32 *src = (f32 *)((u8 *)t + 0xC);
     f32 *dst;
@@ -464,7 +480,7 @@ void plCreateFcurveDataAAN_Complex(MotionFileTrack *t, MotionTrack *k) {
     k->kind = 0x23;
     k->interp = 0;
     k->n = t->count;
-    dst = (f32 *)fmsAllocMemory(&D_00292340, k->n * 20, 0);
+    dst = (f32 *)fmsAllocMemory(&fms, k->n * 20, 0);
     k->keys = (u32)dst;
     for (i = 0; i < k->n; i++) {
         ((u32 *)dst)[0] = ((u32 *)src)[0];
@@ -475,12 +491,13 @@ void plCreateFcurveDataAAN_Complex(MotionFileTrack *t, MotionTrack *k) {
         src += 5;
         dst += 5;
     }
-    k->keys -= D_0023BAC0;
+    k->keys -= gMotionLoadBase;
 }
 
 /* Keys of two halves. */
 // src: MH1 0x0018FD00
-/* Copies a track's 16-bit linear keys into newly allocated key memory. */
+/* Copies a track's 16-bit linear keys into newly allocated key memory.
+   Both games. */
 void plCreateFcurveDataAAN_LinearShort(MotionFileTrack *t, MotionTrack *k) {
     u16 *src = (u16 *)((u8 *)t + 0xC);
     u16 *dst;
@@ -489,7 +506,7 @@ void plCreateFcurveDataAAN_LinearShort(MotionFileTrack *t, MotionTrack *k) {
     k->kind = 0x11;
     k->interp = 0;
     k->n = t->count;
-    dst = (u16 *)fmsAllocMemory(&D_00292340, k->n * 4, 0);
+    dst = (u16 *)fmsAllocMemory(&fms, k->n * 4, 0);
     k->keys = (u32)dst;
     for (i = 0; i < k->n; i++) {
         dst[0] = src[0];
@@ -497,12 +514,13 @@ void plCreateFcurveDataAAN_LinearShort(MotionFileTrack *t, MotionTrack *k) {
         src += 2;
         dst += 2;
     }
-    k->keys -= D_0023BAC0;
+    k->keys -= gMotionLoadBase;
 }
 
 /* Keys of four halves. */
 // src: MH1 0x0018FDB0
-/* Copies a track's 16-bit hermite keys into newly allocated key memory. */
+/* Copies a track's 16-bit hermite keys into newly allocated key memory.
+   Both games. */
 void plCreateFcurveDataAAN_HermiteShort(MotionFileTrack *t, MotionTrack *k) {
     u16 *src = (u16 *)((u8 *)t + 0xC);
     u16 *dst;
@@ -511,7 +529,7 @@ void plCreateFcurveDataAAN_HermiteShort(MotionFileTrack *t, MotionTrack *k) {
     k->kind = 0x12;
     k->interp = 0;
     k->n = t->count;
-    dst = (u16 *)fmsAllocMemory(&D_00292340, k->n * 8, 0);
+    dst = (u16 *)fmsAllocMemory(&fms, k->n * 8, 0);
     k->keys = (u32)dst;
     for (i = 0; i < k->n; i++) {
         dst[0] = src[0];
@@ -521,12 +539,13 @@ void plCreateFcurveDataAAN_HermiteShort(MotionFileTrack *t, MotionTrack *k) {
         src += 4;
         dst += 4;
     }
-    k->keys -= D_0023BAC0;
+    k->keys -= gMotionLoadBase;
 }
 
 /* Keys of a word and four halves. */
 // src: MH1 0x0018FE70
-/* Copies a track's 16-bit complex keys into newly allocated key memory. */
+/* Copies a track's 16-bit complex keys into newly allocated key memory.
+   Both games. */
 void plCreateFcurveDataAAN_ComplexShort(MotionFileTrack *t, MotionTrack *k) {
     u16 *src = (u16 *)((u8 *)t + 0xC);
     u16 *dst;
@@ -535,7 +554,7 @@ void plCreateFcurveDataAAN_ComplexShort(MotionFileTrack *t, MotionTrack *k) {
     k->kind = 0x13;
     k->interp = 0;
     k->n = t->count;
-    dst = (u16 *)fmsAllocMemory(&D_00292340, k->n * 12, 0);
+    dst = (u16 *)fmsAllocMemory(&fms, k->n * 12, 0);
     k->keys = (u32)dst;
     for (i = 0; i < k->n; i++) {
         *(u32 *)dst = *(u32 *)src;
@@ -546,19 +565,21 @@ void plCreateFcurveDataAAN_ComplexShort(MotionFileTrack *t, MotionTrack *k) {
         src += 6;
         dst += 6;
     }
-    k->keys -= D_0023BAC0;
+    k->keys -= gMotionLoadBase;
 }
 
 /* The motion's last key time over its tracks. */
 // src: MH1 0x0018FF40
-/* Returns the latest end time among a motion's tracks. */
+/* plAANGetMotionEndTime: Capcom's shared library, AAN (motion file) get motion end time.
+   Returns the latest end time among a motion's tracks.
+   Both games. */
 f32 plAANGetMotionEndTime(MotionAnim *a) {
     f32 t = 0.0f;
     f32 v;
     s32 i;
 
     for (i = 0; i < (s16)a->n; i++) {
-        v = plGetFcurveTime((MotionTrack *)(a->tracks + D_0023BAC0) + i);
+        v = plGetFcurveTime((MotionTrack *)(a->tracks + gMotionLoadBase) + i);
         if (v > t) {
             t = v;
         }
@@ -568,14 +589,16 @@ f32 plAANGetMotionEndTime(MotionAnim *a) {
 
 /* Its first key time. */
 // src: MH1 0x0018FFE0
-/* Returns the earliest start time among a motion's tracks. */
+/* plAANGetMotionStartTime: Capcom's shared library, AAN (motion file) get motion start time.
+   Returns the earliest start time among a motion's tracks.
+   Both games. */
 f32 plAANGetMotionStartTime(MotionAnim *a) {
     f32 t = D_00239E08;
     f32 v;
     s32 i;
 
     for (i = 0; i < (s16)a->n; i++) {
-        v = plGetFcurveStartTime((MotionTrack *)(a->tracks + D_0023BAC0) + i);
+        v = plGetFcurveStartTime((MotionTrack *)(a->tracks + gMotionLoadBase) + i);
         if (v < t) {
             t = v;
         }
@@ -584,14 +607,18 @@ f32 plAANGetMotionStartTime(MotionAnim *a) {
 }
 
 // src: MH1 0x00190080
-/* Returns how many models a motion file animates. */
+/* plAANGetModelNum: Capcom's shared library, AAN (motion file) get model count.
+   Returns how many models a motion file animates.
+   Both games. */
 s32 plAANGetModelNum(void *p) {
     return GetFileHeadAAN(p)->count;
 }
 
 /* Chunk count. */
 // src: MH1 0x001900A0
-/* Returns how many models a skeleton (AHI) file holds, not counting its trailing marker chunk. */
+/* plAHIGetModelNum: Capcom's shared library, AHI (skeleton file) get model count.
+   Returns how many models a skeleton (AHI) file holds, not counting its trailing marker chunk.
+   Both games. */
 s32 plAHIGetModelNum(void *p) {
     ChunkFile *f = GetFileHeadAHI(p);
     s32 n = f->count;
@@ -604,7 +631,9 @@ s32 plAHIGetModelNum(void *p) {
 
 /* Root count. */
 // src: MH1 0x001900E0
-/* Returns how many bone trees a skeleton file holds. */
+/* plAHIGetTreeNum: Capcom's shared library, AHI (skeleton file) get tree count.
+   Returns how many bone trees a skeleton file holds.
+   Both games. */
 s32 plAHIGetTreeNum(ChunkFile *f) {
     Chunk *c = GetDataHeadAHI(f, 0);
 
@@ -616,7 +645,9 @@ s32 plAHIGetTreeNum(ChunkFile *f) {
 
 /* Root n's bone. */
 // src: MH1 0x00190110
-/* Returns the model number at the root of bone tree n, or -1 when there is none. */
+/* plAHIGetTreeRootModel: Capcom's shared library, AHI (skeleton file) get tree root model.
+   Returns the model number at the root of bone tree n, or -1 when there is none.
+   Both games. */
 s32 plAHIGetTreeRootModel(ChunkFile *f, u32 n) {
     Chunk *c = GetDataHeadAHI(f, 0);
 
@@ -628,13 +659,17 @@ s32 plAHIGetTreeRootModel(ChunkFile *f, u32 n) {
 
 /* The size of root n's tree. */
 // src: MH1 0x00190170
-/* Counts the models in bone tree n. */
+/* plAHIGetTreeModelNum: Capcom's shared library, AHI (skeleton file) get tree model count.
+   Counts the models in bone tree n.
+   Both games. */
 static s32 plAHIGetTreeModelNum(ChunkFile *f, u32 n) {
     return plAHIGetTreeModelNum2(f, plAHIGetTreeRootModel(f, n));
 }
 
 // src: MH1 0x001901A0
-/* Counts the models in the tree below one bone. */
+/* plAHIGetTreeModelNum2: Capcom's shared library, AHI (skeleton file) get tree model count 2.
+   Counts the models in the tree below one bone.
+   Both games. */
 static s32 plAHIGetTreeModelNum2(ChunkFile *f, s32 bone) {
     tree_model_num = 0;
     GetTreeModelNum(f, bone);
@@ -642,7 +677,9 @@ static s32 plAHIGetTreeModelNum2(ChunkFile *f, s32 bone) {
 }
 
 // src: MH1 0x001901C0
-/* Adds one for this bone, then walks its child and sibling links. */
+/* GetTreeModelNum: get tree model count.
+   Adds one for this bone, then walks its child and sibling links.
+   Both games. */
 static void GetTreeModelNum(ChunkFile *f, s32 bone) {
     s32 *b;
 
@@ -657,14 +694,18 @@ static void GetTreeModelNum(ChunkFile *f, s32 bone) {
 }
 
 // src: MH1-SYM 0x00190230
-/* Returns the start of a skeleton (AHI) file, which is its header. */
+/* GetFileHeadAHI: get file head AHI (skeleton file).
+   Returns the start of a skeleton (AHI) file, which is its header.
+   Both games. */
 static ChunkFile *GetFileHeadAHI(void *p) {
     return p;
 }
 
 /* The first chunk of this type. */
 // src: MH1-SYM 0x00190240
-/* Finds the first chunk of the given type in a skeleton file; NULL when there is none. */
+/* GetDataHeadAHI: get data head AHI (skeleton file).
+   Finds the first chunk of the given type in a skeleton file; NULL when there is none.
+   Both games. */
 Chunk *GetDataHeadAHI(ChunkFile *f, s32 type) {
     u32 i;
     u32 n = GetFileHeadAHI(f)->count;
@@ -681,7 +722,9 @@ Chunk *GetDataHeadAHI(ChunkFile *f, s32 type) {
 
 /* The n-th chunk that isn't a type 0 one. */
 // src: MH1-SYM 0x001902B0
-/* Finds model chunk n, counting only the chunks whose type is not 0. */
+/* GetModelDataHeadAHI: get model data head AHI (skeleton file).
+   Finds model chunk n, counting only the chunks whose type is not 0.
+   Both games. */
 Chunk *GetModelDataHeadAHI(ChunkFile *f, u32 n) {
     u32 k = 0;
     u32 i;
@@ -704,7 +747,9 @@ Chunk *GetModelDataHeadAHI(ChunkFile *f, u32 n) {
 
 /* Bone n's data. */
 // src: MH1 0x00190340
-/* Returns the data of model chunk n, or NULL. */
+/* GetModelDataAHI: get model data AHI (skeleton file).
+   Returns the data of model chunk n, or NULL.
+   Both games. */
 static void *GetModelDataAHI(ChunkFile *f, u32 n) {
     Chunk *c = GetModelDataHeadAHI(f, n);
 
@@ -716,7 +761,9 @@ static void *GetModelDataAHI(ChunkFile *f, u32 n) {
 
 /* The size of root's skeleton (0x10 + 0x40 per bone). */
 // src: MH1 0x00190370
-/* Returns the bytes the initial pose of one bone tree needs: 0x40 per model plus a 0x10-byte header. */
+/* plGetInitMotionSetSizeFromAHI: Capcom's shared library, get set up motion set size from AHI (skeleton file).
+   Returns the bytes the initial pose of one bone tree needs: 0x40 per model plus a 0x10-byte header.
+   Both games. */
 static s32 plGetInitMotionSetSizeFromAHI(ChunkFile *f, s32 root) {
     if (root >= plAHIGetTreeNum(f)) {
         return 0;
@@ -724,7 +771,9 @@ static s32 plGetInitMotionSetSizeFromAHI(ChunkFile *f, s32 root) {
     return (plAHIGetTreeModelNum(f, root) << 6) + 0x10;
 }
 
-/* Builds root's skeleton in out; hdr gets out's header with word 2 pointing at out. */
+/* plCreateInitMotionSetFromAHI: Capcom's shared library, create set up motion set from AHI (skeleton file).
+   Builds root's skeleton in out; hdr gets out's header with word 2 pointing at out.
+   Both games. */
 s32 plCreateInitMotionSetFromAHI(Qword *hdr, Skeleton *out, ChunkFile *f, s32 root) {
     s32 *src;
     s32 n;
@@ -776,13 +825,14 @@ s32 plCreateInitMotionSetFromAHI(Qword *hdr, Skeleton *out, ChunkFile *f, s32 ro
 
 /* The second kind of chunk file (meshes): word types. Type 2 is the table of meshes (sub-files),
    5 the strips (count = the strip's length), 6 indices, 7 vertices (12 bytes), 8 normals (12),
-   10 uvs (8), 11 colors (16), 12 weights, 0x50000 bone ids, 0xF0000 a material, 0x100000 bone
-   palette. */
+   10 uvs (8), 11 colors (16), 12 weights, 0x50000 a part's material list, 0xF0000 its draw states (0x48
+   bytes), 0x100000 its matrix list (model_2.h names them MODEL_CHUNK_*). */
 
-/* Mesh n's material (0x48 bytes; version 0x1xxxx). */
 // src: MH1 0x00190720
-/* Copies a model's 18-word attribute block out of an AMO file; -1 when the model has none, -2 when its version is
-   not 1. */
+/* plAMOGetModelAttribute: Capcom's shared library, AMO (model file) get model attribute.
+   Copies a model's draw states (the 18-word block, 0x48 bytes) out of an AMO file; -1 when the model has none, -2 when
+   its version is not 1.
+   Both games. */
 s32 plAMOGetModelAttribute(u32 *out, void *p, u32 n) {
     WChunk *c = plAMOGetModelHead(p, n);
     u32 *src;
@@ -822,7 +872,9 @@ s32 plAMOGetModelAttribute(u32 *out, void *p, u32 n) {
 
 /* Mesh count. */
 // src: MH1 0x00190850
-/* Returns how many models an AMO file holds. */
+/* plAMOGetModelNum: Capcom's shared library, AMO (model file) get model count.
+   Returns how many models an AMO file holds.
+   Both games. */
 s32 plAMOGetModelNum(void *p) {
     WChunkFile *f = GetFileHeadAMO(p);
     WChunk *c;
@@ -839,7 +891,9 @@ s32 plAMOGetModelNum(void *p) {
 
 /* Table 9's count. */
 // src: MH1 0x00190970
-/* Returns how many materials an AMO file holds. */
+/* plAMOGetMaterialNum: Capcom's shared library, AMO (model file) get material count.
+   Returns how many materials an AMO file holds.
+   Both games. */
 s32 plAMOGetMaterialNum(void *p) {
     WChunkFile *f = GetFileHeadAMO(p);
     WChunk *c;
@@ -855,8 +909,10 @@ s32 plAMOGetMaterialNum(void *p) {
 }
 
 // src: PAL-SERVER 0x0019A110 GUESS (confidence: medium)
-/* Returns the data of material n of an AMO file, or NULL when there is none. */
-void *tlv_entryA_payload_ptr(void *p, u32 n) {
+/* plAMOGetMaterialData: Capcom's shared library, AMO (model file) get material data.
+   Returns the data of material n of an AMO file, or NULL when there is none.
+   Both games. */
+void *plAMOGetMaterialData(void *p, u32 n) {
     WChunk *c = plAMOGetMaterialHead(p, n);
 
     if (c == NULL) {
@@ -865,7 +921,9 @@ void *tlv_entryA_payload_ptr(void *p, u32 n) {
     return c->data;
 }
 
-/* Returns the pixel data of texture n in a model file, or NULL when it is missing. */
+/* plAMOGetTextureData: Capcom's shared library, AMO (model file) get texture data.
+   Returns the pixel data of texture n in a model file, or NULL when it is missing.
+   Both games. */
 // src: MH1-SYM 0x00190C70
 void *plAMOGetTextureData(void *p, u32 n) {
     WChunk *c = plAMOGetTextureHead(p, n);
@@ -876,7 +934,9 @@ void *plAMOGetTextureData(void *p, u32 n) {
     return c->data;
 }
 
-/* Mesh n's bone id count. */
+/* plAMOGetMaterialListNum: Capcom's shared library, AMO (model file) get material list count.
+   The number of entries in mesh n's material list (chunk 0x50000); 0 when it has none.
+   Both games. */
 // src: MH1 0x00190CA0
 s32 plAMOGetMaterialListNum(void *p, u32 n) {
     WChunk *c = plAMOGetModelHead(p, n);
@@ -891,13 +951,16 @@ s32 plAMOGetMaterialListNum(void *p, u32 n) {
     return c->count;
 }
 
-/* Returns the file header of a model file (the file itself). */
+/* GetFileHeadAMO: get file head AMO (model file).
+   Returns the file header of a model file (the file itself).
+   Both games. */
 // src: MH1-SYM 0x00190E20
 static WChunkFile *GetFileHeadAMO(void *p) {
     return p;
 }
 
-/* 0 when f has a child chunk of the type, else -1. */
+/* 0 when f has a child chunk of the type, else -1.
+   Both games. */
 // src: MH2 0x002F6FA0
 // src: MH1 0x00190E30
 static s32 SearchDirectoryAMO(WChunkFile *f, s32 type) {
@@ -916,7 +979,8 @@ static s32 SearchDirectoryAMO(WChunkFile *f, s32 type) {
 
 /* f's n-th child chunk of the type, or its n-th child of any type for type -1; NULL when there is none.
    Both are static: the callers below keep values in caller-saved registers across the calls (see
-   model_file.c). */
+   model_file.c).
+   Both games. */
 // src: MH2 0x002F7000
 // src: MH1 0x00190E90
 static WChunk *GetSubDataAMO(WChunkFile *f, s32 type, s32 n) {
@@ -946,7 +1010,9 @@ static WChunk *GetSubDataAMO(WChunkFile *f, s32 type, s32 n) {
     return NULL;
 }
 
-/* Strip count (-1: none). */
+/* GetIndexListNumAMOModelMesh: get index list count AMO (model file) model mesh.
+   Strip count (-1: none).
+   Both games. */
 // src: MH1 0x00190FC0
 static s32 GetIndexListNumAMOModelMesh(WChunkFile *m) {
     WChunk *c = GetSubDataAMO(m, 5, 0);
@@ -957,7 +1023,8 @@ static s32 GetIndexListNumAMOModelMesh(WChunkFile *m) {
     return c->count;
 }
 
-/* Strip n's type. */
+/* Strip n's type.
+   Both games. */
 static s32 GetIndexListDescAMOModelMesh(WChunkFile *m, u32 n) {
     WChunk *c = GetSubDataAMO(m, 5, 0);
     s32 i;
@@ -975,7 +1042,9 @@ static s32 GetIndexListDescAMOModelMesh(WChunkFile *m, u32 n) {
     return c->type;
 }
 
-/* Strip n's count. */
+/* GetPrimitiveNumAMOModelMesh: get primitive count AMO (model file) model mesh.
+   Strip n's count.
+   Both games. */
 static s32 GetPrimitiveNumAMOModelMesh(WChunkFile *m, u32 n) {
     WChunk *c = GetSubDataAMO(m, 5, 0);
     s32 i;
@@ -993,7 +1062,9 @@ static s32 GetPrimitiveNumAMOModelMesh(WChunkFile *m, u32 n) {
     return c->count;
 }
 
-/* All strips' counts. */
+/* GetAllPrimitiveNumAMOModelMesh: get all primitive count AMO (model file) model mesh.
+   All strips' counts.
+   Both games. */
 static s32 GetAllPrimitiveNumAMOModelMesh(WChunkFile *m) {
     u32 n;
     u32 i;
@@ -1008,7 +1079,9 @@ static s32 GetAllPrimitiveNumAMOModelMesh(WChunkFile *m) {
     return sum;
 }
 
-/* Vertex count (-1: none). */
+/* GetVertexNumAMOModelMesh: get vertex count AMO (model file) model mesh.
+   Vertex count (-1: none).
+   Both games. */
 // src: MH1 0x00191270
 static s32 GetVertexNumAMOModelMesh(WChunkFile *m) {
     WChunk *c = GetSubDataAMO(m, 0x70000, 0);
@@ -1019,7 +1092,9 @@ static s32 GetVertexNumAMOModelMesh(WChunkFile *m) {
     return c->count;
 }
 
-/* Strip n's k-th index. */
+/* GetMaterialIndexAMOModelMesh: get material index AMO (model file) model mesh.
+   Strip n's k-th index.
+   Both games. */
 static s32 GetMaterialIndexAMOModelMesh(WChunkFile *m, s32 n, s32 k) {
     WChunk *c;
     WChunk *d;
@@ -1046,7 +1121,8 @@ static s32 GetMaterialIndexAMOModelMesh(WChunkFile *m, s32 n, s32 k) {
     return ((s32 *)c->data)[sum];
 }
 
-/* Strip n's k-th primitive's length (each is {flags | length, length words}). */
+/* Strip n's k-th primitive's length (each is {flags | length, length words}).
+   Both games. */
 static s32 GetPrimVertexNumAMOModelMesh(WChunkFile *m, s32 n, s32 k) {
     WChunk *c;
     u32 *p;
@@ -1072,7 +1148,8 @@ static s32 GetPrimVertexNumAMOModelMesh(WChunkFile *m, s32 n, s32 k) {
     return len;
 }
 
-/* Strip n's k-th primitive's flag (bit 31). */
+/* Strip n's k-th primitive's flag (bit 31).
+   Both games. */
 static s32 GetPrimCullTypeAMOModelMesh(WChunkFile *m, s32 n, s32 k) {
     WChunk *c;
     u32 *p;
@@ -1098,7 +1175,8 @@ static s32 GetPrimCullTypeAMOModelMesh(WChunkFile *m, s32 n, s32 k) {
     return flag != 0;
 }
 
-/* Strip n's k-th primitive's j-th word. */
+/* Strip n's k-th primitive's j-th word.
+   Both games. */
 static s32 GetPrimVertexIndexAMOModelMesh(WChunkFile *m, s32 n, s32 k, s32 j) {
     WChunk *c;
     u32 *p;
@@ -1127,7 +1205,9 @@ static s32 GetPrimVertexIndexAMOModelMesh(WChunkFile *m, s32 n, s32 k, s32 j) {
     return q[j];
 }
 
-/* Vertex n (3 floats). */
+/* GetVertexAMOModelMesh: get vertex AMO (model file) model mesh.
+   Vertex n (3 floats).
+   Both games. */
 static f32 *GetVertexAMOModelMesh(WChunkFile *m, s32 n) {
     WChunk *c = GetSubDataAMO(m, 0x70000, 0);
 
@@ -1137,7 +1217,9 @@ static f32 *GetVertexAMOModelMesh(WChunkFile *m, s32 n) {
     return (f32 *)c->data + n * 3;
 }
 
-/* Normal n. */
+/* GetNormalAMOModelMesh: get normal AMO (model file) model mesh.
+   Normal n.
+   Both games. */
 static f32 *GetNormalAMOModelMesh(WChunkFile *m, s32 n) {
     WChunk *c = GetSubDataAMO(m, 0x80000, 0);
 
@@ -1147,7 +1229,8 @@ static f32 *GetNormalAMOModelMesh(WChunkFile *m, s32 n) {
     return (f32 *)c->data + n * 3;
 }
 
-/* UV n. */
+/* UV n.
+   Both games. */
 static f32 *GetStAMOModelMesh(WChunkFile *m, s32 n) {
     WChunk *c = GetSubDataAMO(m, 0xA0000, 0);
 
@@ -1157,7 +1240,9 @@ static f32 *GetStAMOModelMesh(WChunkFile *m, s32 n) {
     return (f32 *)c->data + n * 2;
 }
 
-/* Color n. */
+/* GetVertexColorAMOModelMesh: get vertex color AMO (model file) model mesh.
+   Color n.
+   Both games. */
 static f32 *GetVertexColorAMOModelMesh(WChunkFile *m, s32 n) {
     WChunk *c = GetSubDataAMO(m, 0xB0000, 0);
 
@@ -1167,7 +1252,9 @@ static f32 *GetVertexColorAMOModelMesh(WChunkFile *m, s32 n) {
     return (f32 *)c->data + n * 4;
 }
 
-/* Vertex n's weight count (each vertex: {count, count * {bone, weight}}). */
+/* GetWeightNumAMOModelMesh: get weight count AMO (model file) model mesh.
+   Vertex n's weight count (each vertex: {count, count * {bone, weight}}).
+   Both games. */
 static s32 GetWeightNumAMOModelMesh(WChunkFile *m, s32 n) {
     WChunk *c = GetSubDataAMO(m, 0xC0000, 0);
     s32 *p;
@@ -1186,7 +1273,9 @@ static s32 GetWeightNumAMOModelMesh(WChunkFile *m, s32 n) {
     return *p;
 }
 
-/* Vertex n's k-th weight ({bone, weight}). */
+/* GetWeightAMOModelMesh: get weight AMO (model file) model mesh.
+   Vertex n's k-th weight ({bone, weight}).
+   Both games. */
 static s32 *GetWeightAMOModelMesh(WChunkFile *m, s32 n, s32 k) {
     WChunk *c = GetSubDataAMO(m, 0xC0000, 0);
     s32 *p;
@@ -1210,9 +1299,11 @@ static s32 *GetWeightAMOModelMesh(WChunkFile *m, s32 n, s32 k) {
     return p;
 }
 
-/* Mesh n of the file, converted (only type 4 meshes; 3, 6, 7, 8 are skipped). */
+/* plAMOCreateClayFromImage: Capcom's shared library, AMO (model file) create clay from image.
+   Mesh n of the file, converted (only type 4 meshes; 3, 6, 7, 8 are skipped).
+   Both games. */
 // src: PAL-SERVER 0x0019AAF0 GUESS (confidence: medium)
-s32 resource_entry_lookup_typed(MeshOut *out, void *p, u32 n) {
+s32 plAMOCreateClayFromImage(MeshOut *out, void *p, u32 n) {
     WChunk *c;
     WChunk *m;
 
@@ -1234,13 +1325,15 @@ s32 resource_entry_lookup_typed(MeshOut *out, void *p, u32 n) {
     case 8:
         return 0;
     case 4:
-        out->nbones = plAMOGetMaterialListNum(p, n);
+        out->nmats = plAMOGetMaterialListNum(p, n);
         return ConvertModelMeshAMO(out, (WChunkFile *)m);
     }
     return 0;
 }
 
-/* Converts a model mesh to mesh output data, as a plain or a weighted (skinned) model. */
+/* ConvertModelMeshAMO: convert model mesh AMO (model file).
+   Converts a model mesh to mesh output data, as a plain or a weighted (skinned) model.
+   Both games. */
 static s32 ConvertModelMeshAMO(MeshOut *out, WChunkFile *m) {
     if (SearchDirectoryAMO(m, 0xC0000) != 0) {
         return ConvertModelMeshAMO_NormalModel(out, m);
@@ -1248,7 +1341,9 @@ static s32 ConvertModelMeshAMO(MeshOut *out, WChunkFile *m) {
     return ConvertModelMeshAMO_WeightModel(out, m);
 }
 
-/* 1 when the strips' indices aren't all the same as strip 0's first. */
+/* CheckMaterialChangeAMO: check material change AMO (model file).
+   1 when the strips' indices aren't all the same as strip 0's first.
+   Both games. */
 static s32 CheckMaterialChangeAMO(WChunkFile *m) {
     s32 i;
     s32 k;
@@ -1269,9 +1364,11 @@ static s32 CheckMaterialChangeAMO(WChunkFile *m) {
     return 0;
 }
 
-/* Convert a mesh with vertex weights: its primitives to a u16 list, its vertices to MeshVertex
+/* ConvertModelMeshAMO_WeightModel: convert model mesh AMO (model file), weight model.
+   Convert a mesh with vertex weights: its primitives to a u16 list, its vertices to MeshVertex
    (colours to bytes, weights to 0-255 over at most 4 bones, the strongest last one taking what the
-   rounding left). 0 when a part is too big (over 0x40000 bytes) or there's no work memory. */
+   rounding left). 0 when a part is too big (over 0x40000 bytes) or there's no work memory.
+   Both games. */
 #ifdef NON_MATCHING /* not matching (register use and layout); checked against the original's instructions: same behaviour */
 static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m) {
     s32 bones[4];
@@ -1319,10 +1416,10 @@ static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m) {
     if (size > 0x40000) {
         return 0;
     }
-    if (D_003065DC == NULL) {
+    if (gOptionsWorkMemory == NULL) {
         return 0;
     }
-    out->prims = (u16 *)(D_003065DC + 0x200000);
+    out->prims = (u16 *)(gOptionsWorkMemory + 0x200000);
     out->primSize = size;
     p = out->prims;
     for (i = 0; i < nstrips; i++) {
@@ -1365,10 +1462,10 @@ static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m) {
     if (size > 0x40000) {
         return 0;
     }
-    if (D_003065DC == NULL) {
+    if (gOptionsWorkMemory == NULL) {
         return 0;
     }
-    out->verts = (MeshVertex *)(D_003065DC + 0x240000);
+    out->verts = (MeshVertex *)(gOptionsWorkMemory + 0x240000);
     out->vertSize = size;
     v = out->verts;
     for (i = 0; i < out->nverts; i++, v++) {
@@ -1414,9 +1511,11 @@ static s32 ConvertModelMeshAMO_WeightModel(MeshOut *out, WChunkFile *m) {
 }
 #endif
 
-/* Convert a mesh without vertex weights: primitives as ConvertModelMeshAMO_WeightModel's (no type), vertices of
+/* ConvertModelMeshAMO_NormalModel: convert model mesh AMO (model file), normal model.
+   Convert a mesh without vertex weights: primitives as ConvertModelMeshAMO_WeightModel's (no type), vertices of
    position, normal, colour and (when the mesh has UVs) UV: 0x24 bytes, or 0x1C without UVs (the
-   buffer is sized for 0x24 either way). */
+   buffer is sized for 0x24 either way).
+   Both games. */
 #ifdef NON_MATCHING /* not matching (register use and layout); checked against the original's instructions: same behaviour */
 static s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m) {
     u8 *v;
@@ -1458,10 +1557,10 @@ static s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m) {
     if (size > 0x40000) {
         return 0;
     }
-    if (D_003065DC == NULL) {
+    if (gOptionsWorkMemory == NULL) {
         return 0;
     }
-    out->prims = (u16 *)(D_003065DC + 0x200000);
+    out->prims = (u16 *)(gOptionsWorkMemory + 0x200000);
     out->primSize = size;
     p = out->prims;
     for (i = 0; i < nstrips; i++) {
@@ -1497,10 +1596,10 @@ static s32 ConvertModelMeshAMO_NormalModel(MeshOut *out, WChunkFile *m) {
     if (size > 0x40000) {
         return 0;
     }
-    if (D_003065DC == NULL) {
+    if (gOptionsWorkMemory == NULL) {
         return 0;
     }
-    out->verts = (MeshVertex *)(D_003065DC + 0x240000);
+    out->verts = (MeshVertex *)(gOptionsWorkMemory + 0x240000);
     out->vertSize = size;
     v = (u8 *)out->verts;
     for (i = 0; i < out->nverts; i++) {

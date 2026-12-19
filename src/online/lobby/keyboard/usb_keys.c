@@ -15,7 +15,8 @@ u8 *read_usb_keyboard(void);
 void *memset(void *, int, unsigned int);
 void request_bank12_sound_by_event(s32);
 
-/* Reads the USB keyboard once a frame: the key and the modifier keys down, and which of them are new. */
+/* Reads the USB keyboard once a frame: the key and the modifier keys down, and which of them are new.
+   Both games. */
 void kbdExecServer(void) {
     u8 *report;
 
@@ -38,8 +39,10 @@ void kbdExecServer(void) {
     }
 }
 
-/* Copies the USB keyboard's state for the lobby's menus: the key down, last frame's and the new one, then the same
-   for the modifier keys. */
+/* hk_get_key_state: hard keyboard, get key state.
+   Copies the USB keyboard's state for the lobby's menus: the key down, last frame's and the new one, then the same
+   for the modifier keys.
+   Both games. */
 void hk_get_key_state(u8 *state) {
     state[0] = lpSKey->usbKey;
     state[1] = lpSKey->usbPrevKey;
@@ -54,7 +57,8 @@ void hk_get_key_state(u8 *state) {
    the compiler keeps lpSKey in a0 instead of a1 (14 instructions differ). */
 /* The on-screen keyboard's step for the USB keyboard: when a key other than last step's is down, runs what that key
    does (hk_kbd_input). It also sets repeat to 0x9E then, and clears it once its top bit is seen; nothing found so far
-   reads it otherwise. */
+   reads it otherwise.
+   Both games. */
 void HardKeyboard_move(char *unused) {
     u8 *repeat;
 
@@ -75,38 +79,46 @@ clear:
     goto check;
 }
 
-/* True while an Alt key is down. */
+/* True while an Alt key is down.
+   Both games. */
 s32 hk_alt_key_ck(void) {
     return lpSKey->usbMods & USB_MOD_ALT;
 }
 
-/* True while a Shift key is down. */
+/* hk_shift_key_ck: hard keyboard, check shift key.
+   True while a Shift key is down.
+   Both games. */
 s32 hk_shift_key_ck(void) {
     return lpSKey->usbMods & USB_MOD_SHIFT;
 }
 
-/* True while a Ctrl key is down. */
+/* True while a Ctrl key is down.
+   Both games. */
 s32 hk_ctrl_key_ck(void) {
     return lpSKey->usbMods & USB_MOD_CTRL;
 }
 
-/* True when the keys type kana, not romaji. */
+/* True when the keys type kana, not romaji.
+   Both games. */
 u8 hk_kanainp_ck(void) {
     return lpSKey->kanaInput;
 }
 
-/* Switches between typing kana and typing romaji. */
+/* Switches between typing kana and typing romaji.
+   Both games. */
 void hk_kanainp_chg(void) {
     lpSKey->kanaInput ^= 1;
 }
 
-/* Goes back to typing romaji. */
+/* Goes back to typing romaji.
+   Both games. */
 void hk_kanainp_clr(void) {
     lpSKey->kanaInput = 0;
 }
 
 /* The Esc key: stops converting to kanji (and, for a symbol, drops what was typed), else drops the letters typed,
-   else cancels the text entry. */
+   else cancels the text entry.
+   Both games. */
 void hk_key_esc(void) {
     u8 *converting = &lpSKey->converting;
 
@@ -128,10 +140,12 @@ void hk_key_esc(void) {
     request_bank12_sound_by_event(2);
 }
 
-/* The space bar: with nothing typed, types a space (only from the USB keyboard, not from the pad: sk_cmd_input
+/* hk_key_space: hard keyboard, key space.
+   The space bar: with nothing typed, types a space (only from the USB keyboard, not from the pad: sk_cmd_input
    types the USB key while the USB keyboard has the keyboard); with letters typed, starts converting them to kanji
-   (sk_henkan_sub; in a name it enters them as typed instead); while converting, goes to the next candidate, or with
-   Shift to the previous one. File 1 only: File 2's space bar is its own copy, softkbd_key_space. */
+   (handle_convert_key; in a name it enters them as typed instead); while converting, goes to the next candidate,
+   or with Shift to the previous one. File 1 only: File 2's space bar is its own copy, softkbd_key_space.
+   File 1 only. */
 void hk_key_space(s32 fromPad) {
     if (lpSKey->converting == 0) {
         if ((u8)lpSKey->kana[0] == 0) {
@@ -140,7 +154,7 @@ void hk_key_space(s32 fromPad) {
                 request_bank12_sound_by_event(1);
             }
         } else {
-            sk_henkan_sub();
+            handle_convert_key();
         }
     } else {
         request_bank12_sound_by_event(0);
@@ -152,7 +166,9 @@ void hk_key_space(s32 fromPad) {
     }
 }
 
-/* The Backspace key: removes the character before the cursor; with Ctrl, everything before it. */
+/* hk_key_backspace: hard keyboard, key backspace.
+   The Backspace key: removes the character before the cursor; with Ctrl, everything before it.
+   Both games. */
 void hk_key_backspace(void) {
     u16 *cursor;
     char *text;
@@ -172,8 +188,10 @@ void hk_key_backspace(void) {
     request_bank12_sound_by_event(1);
 }
 
-/* The dakuten key (゛, the voicing mark): when the keys type kana, joins the mark to the kana before the cursor
-   (cmd_dakuten); else types the key's own character (sk_cmd_input types the USB key). Nothing while converting. */
+/* hk_key_dakuten: hard keyboard, key voicing mark.
+   The dakuten key (゛, the voicing mark): when the keys type kana, joins the mark to the kana before the cursor
+   (cmd_dakuten); else types the key's own character (sk_cmd_input types the USB key). Nothing while converting.
+   Both games. */
 void hk_key_dakuten(void) {
     if (lpSKey->converting == 0) {
         if (hk_kanainp_ck()) {
@@ -184,8 +202,10 @@ void hk_key_dakuten(void) {
     }
 }
 
-/* The handakuten key (゜, the p-sound mark): when the keys type kana, joins the mark to the kana before the cursor
-   (cmd_handakuten); else types the key's own character. Nothing while converting. */
+/* hk_key_handakuten: hard keyboard, key half-voicing mark.
+   The handakuten key (゜, the p-sound mark): when the keys type kana, joins the mark to the kana before the cursor
+   (cmd_handakuten); else types the key's own character. Nothing while converting.
+   Both games. */
 void hk_key_handakuten(void) {
     if (lpSKey->converting == 0) {
         if (hk_kanainp_ck()) {
@@ -196,7 +216,9 @@ void hk_key_handakuten(void) {
     }
 }
 
-/* The F1 key: the next palette of the on-screen keyboard, unless converting. */
+/* hk_key_f1: hard keyboard, key F1.
+   The F1 key: the next palette of the on-screen keyboard, unless converting.
+   Both games. */
 void hk_key_f1(void) {
     if (lpSKey->converting == 0) {
         sk_pltchange(0);
@@ -205,7 +227,9 @@ void hk_key_f1(void) {
     }
 }
 
-/* The F2 key: the palette before, unless converting. */
+/* hk_key_f2: hard keyboard, key F2.
+   The F2 key: the palette before, unless converting.
+   Both games. */
 void hk_key_f2(void) {
     if (lpSKey->converting == 0) {
         sk_pltchange(1);
@@ -214,7 +238,9 @@ void hk_key_f2(void) {
     }
 }
 
-/* The F3 key: goes to the free-key palette when this kind of entry has one and the input mode allows it. */
+/* hk_key_f3: hard keyboard, key F3.
+   The F3 key: goes to the free-key palette when this kind of entry has one and the input mode allows it.
+   Both games. */
 void hk_key_f3(void) {
     s32 se = 5;
 
@@ -233,7 +259,9 @@ void hk_key_f3(void) {
     request_bank12_sound_by_event(se);
 }
 
-/* The F4 key: goes to the fixed-phrase palette in the same way, first entering what is typed. */
+/* hk_key_f4: hard keyboard, key F4.
+   The F4 key: goes to the fixed-phrase palette in the same way, first entering what is typed.
+   Both games. */
 void hk_key_f4(void) {
     s32 se = 5;
 
@@ -254,8 +282,10 @@ void hk_key_f4(void) {
 }
 
 /* The Home key, while letters are typed: puts the cursor at the start. File 2 has its own (softkbd_key_home). */
+// hk_key_home: hard keyboard, key home.
 //! @bug File 1's Home moves the text's cursor, not the letters' cursor, and only while letters are typed.
 //! File 2's Home (softkbd_key_home) moves the letters' cursor then, and the text's cursor otherwise.
+// File 1 only.
 void hk_key_home(void) {
     s32 se = 5;
     u16 *cursor;
@@ -271,7 +301,9 @@ void hk_key_home(void) {
     request_bank12_sound_by_event(se);
 }
 
-/* The Delete key: removes the character at the cursor; with Ctrl, everything from there on. */
+/* hk_key_delete: hard keyboard, key delete.
+   The Delete key: removes the character at the cursor; with Ctrl, everything from there on.
+   Both games. */
 void hk_key_delete(void) {
     s32 se = 5;
 

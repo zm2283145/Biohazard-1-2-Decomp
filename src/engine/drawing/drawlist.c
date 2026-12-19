@@ -1,14 +1,20 @@
 /* BOTH GAMES | engine > drawing > drawlist.c */
-/* Sending the frame's packet lists. */
+/* Sending the frame's draw lists to the GS. There are two: the main list, which the font and the 2D primitives are
+   added to as the frame is drawn, and a second list that GAME.BIN fills. Each frame the main one is closed with an
+   end tag, queued on the VIF1 channel and flipped to its other buffer (DrawList_PublishMain); the second one, when it
+   is on, goes straight to the GIF through DMA channel 2. The function that sends the frame picks which of these
+   happens. */
 #include "system.h"
+#include "capcom/render_state.h"
 #include "ps2mem.h"
 #include "drawlist.h"
 #include "options.h"
-#ifdef VERSION_F2   /* File 2's name for it */
-#define send_frame_draw_lists func_001B5920
+/* File 2's symbol list still names this function by its address; frame.c, its caller, does the same. */
+#ifdef VERSION_F2
+#define DrawList_SendFrame func_001B5920
 #endif
 
-void func_00195970(u8 cmd, ...);
+s32 Render_ApplyState(u8 cmd, u32 arg);
 s32 flPS2DmaAddQueue(u32 entry, DmaQueue *q);
 void func_6AC010(void);          /* GAME.BIN */
 s32 flPS2DmaWait(void);
@@ -16,35 +22,39 @@ void Loading_Request(void);
 
 #define D2_CHCR 0x1000A000       /* DMA channel 2 (GIF) */
 
-extern u8 *D_00239F84;            /* double-byte forms of the single-byte characters */
-void copy_multibyte_font_pairs(u8 *src, u8 *dst);
+extern u8 *gDoubleByteForms;            /* double-byte forms of the single-byte characters */
+void Text_WidenToDoubleByte(u8 *src, u8 *dst);
 
 /* Chooses the list that text and primitives are added to: 0 the main list, anything else the second one.
- * Static and defined before build_second_draw_list, as in the original unit: the compiler then knows this function only
- * writes v1, so build_second_draw_list keeps v0 free of its own temporaries (a call to an unknown function would have
- * taken v0 for them). */
+   Both games. */
+/* match: static and defined before DrawList_BuildSecond, as in the original unit: the compiler then knows this function
+   only writes v1, so DrawList_BuildSecond keeps v0 free of its own temporaries (a call to an unknown function would
+   have taken v0 for them). */
 static void select_draw_list(s32 alt) {
     if (alt == 0) {
-        D_00239F80 = &D_0029CD80;
+        gTextDrawList = &gDrawList;
     } else {
-        D_00239F80 = &D_0029CCD0;
+        gTextDrawList = &D_0029CCD0;
     }
 }
 
-/* Closes the main list and queues it, then flips its buffers. */
-void publish_font_packet_chain(void) {
+/* Closes the main draw list (the one the font and 2D primitives are added to) with an end tag, queues it on the VIF1
+   channel when it holds anything, and flips it to its other buffer. It does nothing until the font is ready (or
+   unk2A is set).
+   Both games. */
+void DrawList_PublishMain(void) {
     DrawList *dl;
     u32 *p;
 
-    if (D_00306590.unk16 != 0 || D_00306590.unk2A != 0) {
-        dl = &D_0029CD80;
+    if (gOptions.fontReady != 0 || gOptions.unk2A != 0) {
+        dl = &gDrawList;
         if (dl->count != 0) {
-            func_00195970(0x5F, 5);
-            func_00195970(0x60, 0);
+            Render_ApplyState(RS_ALPHA_TEST, RS_CMP_NOTEQUAL);
+            Render_ApplyState(RS_ALPHA_REF, 0);
             if (dl->unkA0 != 0) {
-                func_00195970(0x6C, 1);
+                Render_ApplyState(RS_ZWRITE, 1);
             } else {
-                func_00195970(0x6C, 0);
+                Render_ApplyState(RS_ZWRITE, 0);
             }
             p = dl->ptr;
             p[0] = 0xF0000000;
@@ -60,13 +70,14 @@ void publish_font_packet_chain(void) {
     }
 }
 
-/* Builds the second list (GAME.BIN fills it) and closes it. */
-void build_second_draw_list(void) {
+/* Builds the second list (GAME.BIN fills it) and closes it.
+   Both games. */
+void DrawList_BuildSecond(void) {
     DrawList *gl = &D_0029CCD0;
     u32 *p;
 
-    if (D_0029CD80.unk88 == 0) {
-        D_0029CD80.unk88++;
+    if (gDrawList.unk88 == 0) {
+        gDrawList.unk88++;
     }
     select_draw_list(1);
     func_6AC010();
@@ -78,33 +89,44 @@ void build_second_draw_list(void) {
     select_draw_list(0);
 }
 
-/* Sends the frame's lists. When the second list is on, it goes straight to the GIF now and the main list waits. */
-void send_frame_draw_lists(void) {
+/* Sends the frame's draw lists. In the order the code tests:
+   - the main list's unk0 set: only its buffers flip (unk50 takes unk9C), nothing is sent;
+   - the main list's mode 7: only DrawList_PublishMain runs;
+   - otherwise the alpha test and depth write are set, and nothing more happens until the font is ready (or unk2A);
+   - unk88 above 0 (counts up from the first frame): with unk2A set, the second list is built and sent straight to the
+     GIF (File 2 first waits for the VIF1 queue to empty and then asks for the loading picture); without it, the main
+     list is closed, queued and flipped;
+   - unk88 at 0: with unk2A set, the second list is built and sent the same way (File 2 waits for the VIF1 queue
+     first); otherwise unk88 goes to 1.
+   Every path but the first two ends by asking for the loading picture. What unk0, unk88 and unk2A stand for is not
+   known yet.
+   Both games. */
+void DrawList_SendFrame(void) {
     DrawList *l;
     u32 *p;
 
-    l = &D_0029CD80;
-    if (D_0029CD80.unk0 != 0) {
-        l->unk50 = l->unk9C;
+    l = &gDrawList;
+    if (gDrawList.sendNow != 0) {
+        l->bytesLeft = l->bufferBytes;
         goto flip;
     }
     if (l->mode == 7) {
-        publish_font_packet_chain();
+        DrawList_PublishMain();
         return;
     }
-    func_00195970(0x5F, 5);
-    func_00195970(0x60, 0);
-    func_00195970(0x6C, 0);
-    if (D_00306590.unk16 == 0 && D_00306590.unk2A == 0) {
+    Render_ApplyState(RS_ALPHA_TEST, RS_CMP_NOTEQUAL);
+    Render_ApplyState(RS_ALPHA_REF, 0);
+    Render_ApplyState(RS_ZWRITE, 0);
+    if (gOptions.fontReady == 0 && gOptions.unk2A == 0) {
         return;
     }
     if (l->unk88 > 0) {
-        if (D_00306590.unk2A != 0) {
+        if (gOptions.unk2A != 0) {
             l = &D_0029CCD0;
             if (flPs2VIF1Control.count[0] != 0 || flPs2VIF1Control.count[1] != 0) {
                 flPS2DmaWait();
             }
-            build_second_draw_list();
+            DrawList_BuildSecond();
             flPs2State.dmaChan[2]->chcr.TTE = 1;
             flPs2State.dmaChan[2]->chcr.TIE = 1;
             FlushCache(0);
@@ -127,7 +149,7 @@ void send_frame_draw_lists(void) {
             p[2] = 0;
             p[3] = 0;
             flPS2DmaAddQueue(l->head[l->cur] & 0x0FFFFFFF, &flPs2VIF1Control);
-            func_00195970(0x6C, 1);
+            Render_ApplyState(RS_ZWRITE, 1);
         }
     flip:
         l->cur ^= 1;
@@ -137,14 +159,14 @@ void send_frame_draw_lists(void) {
         Loading_Request();
         return;
     }
-    if (D_00306590.unk2A != 0) {
+    if (gOptions.unk2A != 0) {
         l = &D_0029CCD0;
 #ifdef VERSION_F2
         if (flPs2VIF1Control.count[0] != 0 || flPs2VIF1Control.count[1] != 0) {
             flPS2DmaWait();
         }
 #endif
-        build_second_draw_list();
+        DrawList_BuildSecond();
         flPs2State.dmaChan[2]->chcr.TTE = 1;
         flPs2State.dmaChan[2]->chcr.TIE = 1;
         FlushCache(0);
@@ -155,14 +177,16 @@ void send_frame_draw_lists(void) {
         l->ptr = l->buf[l->cur];
         l->lastCount = l->count;
         l->count = 0;
-    } else if (D_0029CD80.unk88 == 0) {
-        D_0029CD80.unk88++;
+    } else if (gDrawList.unk88 == 0) {
+        gDrawList.unk88++;
     }
     Loading_Request();
 }
 
-/* Copies Shift-JIS text, turning single-byte characters into their double-byte forms (D_00239F84). */
-void copy_multibyte_font_pairs(u8 *src, u8 *dst) {
+/* Copies Shift-JIS text to dst, turning each single-byte character into its double-byte form (gDoubleByteForms) and
+   copying double-byte characters as they are, and ends dst with 0.
+   Both games. */
+void Text_WidenToDoubleByte(u8 *src, u8 *dst) {
     u8 *p;
     s32 c;
 
@@ -174,7 +198,7 @@ void copy_multibyte_font_pairs(u8 *src, u8 *dst) {
             src += 2;
             dst += 2;
         } else {
-            p = &D_00239F84[*src * 2];
+            p = &gDoubleByteForms[*src * 2];
             src++;
             dst[0] = p[0];
             dst[1] = p[1];

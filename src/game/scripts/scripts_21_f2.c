@@ -13,7 +13,8 @@ void func_006C4410(void);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
 /* Keeps an actor on its target: copies the target's position to the actor's vector at 0xC60 while the byte at
-   0xD84 is clear, runs the handler for the current step, and sets player flag 0x50 outside rooms 0x15 to 0x17. */
+   0xD84 is clear, runs the handler for the current step, and sets player flag 0x50 outside rooms 0x15 to 0x17.
+   File 2 only. */
 void tick_actor_follow_target(ActorF2 *a) {
     void *target = a->target;
 
@@ -26,7 +27,7 @@ void tick_actor_follow_target(ActorF2 *a) {
         *(Vec3 *)a->unkC60 = *(Vec3 *)((ActorF2 *)D_24B264)->pos;
     }
     D_24A288[a->act[1]](a);
-    if (D_00306590.scenario < 0x15 || D_00306590.scenario > 0x17) {
+    if (gOptions.scenario < 0x15 || gOptions.scenario > 0x17) {
         PlayerFlag_Put(0x50, 1, 0);
     }
 }

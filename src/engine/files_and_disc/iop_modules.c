@@ -23,7 +23,9 @@ extern char gPfsIrxArgs[];   /* PFS.IRX args: "-m" "2" "-n" "24" "-o" "8" */
 void ps2HddPowerOffSet(void);
 void check_game_file_sizes(void);
 
-/* Load an IOP module from disc, retrying `tries` times (0: once, report failure). */
+/* flPS2IopModuleLoad: Capcom's PS2 hardware code, second processor (IOP) module load.
+   Load an IOP module from disc, retrying `tries` times (0: once, report failure).
+   Both games. */
 void flPS2IopModuleLoad(char *path, s32 argLen, char *args, s32 tries) {
     s32 i;
 
@@ -41,7 +43,8 @@ void flPS2IopModuleLoad(char *path, s32 argLen, char *args, s32 tries) {
     }
 }
 
-/* HDD setup: load the HDD driver stack and check for the game's data on the HDD. */
+/* HDD setup: load the HDD driver stack and check for the game's data on the HDD.
+   Both games. */
 void set_up_hdd_driver_stack(void) {
     gHddStatus = 3;
     gHddPartitionState = 0;
@@ -67,7 +70,9 @@ void set_up_hdd_driver_stack(void) {
     check_game_file_sizes();
 }
 
-/* Load and start an IOP module; -1 when the module ends right away (its device isn't there). */
+/* load_and_start_iop_module: load and start second processor (IOP) module.
+   Load and start an IOP module; -1 when the module ends right away (its device isn't there).
+   Both games. */
 s32 load_and_start_iop_module(char *path, s32 argLen, char *args) {
     s32 result;
 

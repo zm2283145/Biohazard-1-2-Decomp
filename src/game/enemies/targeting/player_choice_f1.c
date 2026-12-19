@@ -6,7 +6,8 @@
 #include "enemy_targeting_f1.h"
 
 
-/* Picks a player target in t->unkBB6 order, or locks onto a close unflagged player when unkC32 is 0. */
+/* Picks a player target in t->unkBB6 order, or locks onto a close unflagged player when unkC32 is 0.
+   File 1 only. */
 void Enemy_PickBestPlayer(Thing *t, s16 range) {
     s8 ok[4];
     s16 i;
@@ -20,7 +21,7 @@ void Enemy_PickBestPlayer(Thing *t, s16 range) {
     if (t->unkC32 == 0) {
         for (i = 0; i < 4; i++) {
             ok[i] = func_00604690((DrawObjFull *)t, t->unkBB6[i]);
-            player = &((DrawObjFull *)D_00476DD0)[t->unkBB6[i]];
+            player = &((DrawObjFull *)gPlayers)[t->unkBB6[i]];
             if (ok[i] == 1) {
                 dist = Thing_MeasurePlayerDistance(t, t->unkBB6[i]);
                 dist -= (f32)(u32)D_006FB590[t->kind];
@@ -49,7 +50,7 @@ void Enemy_PickBestPlayer(Thing *t, s16 range) {
                 /* fallthrough */
             case 1:
             default:
-                player = &((DrawObjFull *)D_00476DD0)[t->unkBB6[i]];
+                player = &((DrawObjFull *)gPlayers)[t->unkBB6[i]];
                 if (range < t->interest[0][t->unkBB6[i]]) {
                     D_0023BEE8 = player->unk38[1] - t->pos[1];
                     if (D_0023BEE8 < 0.0f) {
@@ -67,7 +68,8 @@ void Enemy_PickBestPlayer(Thing *t, s16 range) {
     }
 }
 
-/* Updates t's interest in target from proximity, sight cone and close range, or decays it when unseen. */
+/* Updates t's interest in target from proximity, sight cone and close range, or decays it when unseen.
+   File 1 only. */
 void Enemy_ScoreTargetInView(Thing *t, Thing *target, f32 c, u32 a, f32 d, f32 *bonePos, u8 group, u8 slot) {
     f32 dist;
     s16 bonus;
@@ -76,17 +78,17 @@ void Enemy_ScoreTargetInView(Thing *t, Thing *target, f32 c, u32 a, f32 d, f32 *
     dist = Thing_MeasurePlayerDistance(t, target->kind);
     if (dist <= 800.0f) {
         if ((bonus = D_006DC770[((TargetBonusView *)target)->bonusRow]) != 0) {
-            t->interest[group][slot] += bonus * D_0071A030[t->set].unk5B[1];
+            t->interest[group][slot] += bonus * gEnemySets[t->set].unk5B[1];
             if (t->interest[group][slot] > 0x1FFF) {
                 t->interest[group][slot] = 0x1FFF;
             }
         }
     }
-    if (read_cached_target_auxiliary_byte_unless_actor_flag10_candidate((DrawObjFull *)t, target->kind) == 0 &&
+    if (Enemy_IsHiddenFromPlayer((DrawObjFull *)t, target->kind) == 0 &&
         !(c < dist) &&
         (u8)test_actor_category_two_substate_forty_one_candidate((DrawObjFull *)target) == 0 &&
         !(((DrawObjFull *)target)->unkBA0 & 0x20000000)) {
-        ang = compute_signed_horizontal_bearing_to_float_target_via_normalized_dot_candidate(
+        ang = Enemy_GetAngleToPoint(
             t, target->pos[0], target->pos[2]);
         if ((u16)((u16)ang + (u16)(a >> 1)) <= a) {
             func_00605140(t, (DrawObjFull *)target, (u32)dist, t->unkC89, group, slot, 1.0f);
@@ -105,9 +107,9 @@ void Enemy_ScoreTargetInView(Thing *t, Thing *target, f32 c, u32 a, f32 d, f32 *
         } else if (!(d < dist)) {
             func_00605140(t, (DrawObjFull *)target, (u32)dist, t->unkC89, group, slot, 2.0f);
         } else {
-            decay_group_slot_score_by_divisor_selected_step_candidate(t, (u32)dist, t->unkC8A, group, slot);
+            Enemy_DecayInterest(t, (u32)dist, t->unkC8A, group, slot);
         }
     } else {
-        decay_group_slot_score_by_divisor_selected_step_candidate(t, (u32)dist, t->unkC8A, group, slot);
+        Enemy_DecayInterest(t, (u32)dist, t->unkC8A, group, slot);
     }
 }

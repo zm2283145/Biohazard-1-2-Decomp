@@ -4,7 +4,8 @@
 
 #include "low_detail_zombie.h"
 
-/* Draws the swaying props belonging to t's crowd slice under a fixed directional light. */
+/* Draws the swaying props belonging to t's crowd slice under a fixed directional light.
+   Both games. */
 void CrowdProp_DrawSwayGroup(struct Enemy *t, u16 unused, void *anim) {
     Vec3 dir;
     Mat44 m;
@@ -23,7 +24,7 @@ void CrowdProp_DrawSwayGroup(struct Enemy *t, u16 unused, void *anim) {
     flSetRenderState(0x5A, (u32)&l);
     model = t->model;
     for (i = 0; i < ((ModelPart *)model->buf)->nmats; i++) {
-        flSetRenderState((i + 0x3A) & 0xFF, (u32)&D_004BEEF0[model->ids[((ModelPart *)model->buf)->mats[i]]]);
+        flSetRenderState((i + 0x3A) & 0xFF, (u32)&gMaterials[model->ids[((ModelPart *)model->buf)->mats[i]]]);
     }
     for (j = t->crowdFirst; j < t->crowdFirst + t->crowdCount; j++) {
         c = &D_003873D0[j];
@@ -41,7 +42,8 @@ void CrowdProp_DrawSwayGroup(struct Enemy *t, u16 unused, void *anim) {
     publish_base_lighting_block();
 }
 
-/* Evaluates the six bone rotation and translation curves for each low-detail zombie in t's slice and draws it. */
+/* Evaluates the six bone rotation and translation curves for each low-detail zombie in t's slice and draws it.
+   Both games. */
 void LowZombie_DrawCrowd(struct Enemy *t, u16 unused, void *anim) {
     Slot1468 *model;
     LowZombieRec *e;
@@ -59,17 +61,17 @@ void LowZombie_DrawCrowd(struct Enemy *t, u16 unused, void *anim) {
     NodeCurves *nc;
     CurveKey *seg;
 
-    h = func_00344AB0(0xFF);
+    h = Model_GetSkinWorkArea(0xFF);
     flSetRenderState(0x67, (u32)-1);
     model = t->model;
     for (i = 0; i < ((ModelPart *)model->buf)->nmats; i++) {
-        flSetRenderState((i + 0x3A) & 0xFF, (u32)&D_004BEEF0[model->ids[((ModelPart *)model->buf)->mats[i]]]);
+        flSetRenderState((i + 0x3A) & 0xFF, (u32)&gMaterials[model->ids[((ModelPart *)model->buf)->mats[i]]]);
     }
     for (j = t->crowdFirst; j < t->crowdFirst + t->crowdCount; j++) {
         e = &D_00386BD0[j];
         if (e->type == t->unkBA7) {
             for (n = 0; n < 6; n++) {
-                bone = ((FlBone **)model->unk0)[n];
+                bone = ((FlBone **)model->blocks)[n];
                 rz = 0.0f;
                 ry = 0.0f;
                 rx = 0.0f;
@@ -110,8 +112,8 @@ void LowZombie_DrawCrowd(struct Enemy *t, u16 unused, void *anim) {
             t->mtx[12] = D_00710900[j].x;
             t->mtx[13] = D_00710900[j].y;
             t->mtx[14] = D_00710900[j].z;
-            func_00346B30(t);
-            flSetSkinTransMatrixList((f32 *)h, *(FlBone **)model->unk0);
+            Actor_PoseSkeleton(t);
+            flSetSkinTransMatrixList((f32 *)h, *(FlBone **)model->blocks);
             flSetMatrixList((s16 *)model->unk818, (f32 *)h);
             flExecuteClay(((ModelPart *)model->buf)->group, 0);
         }

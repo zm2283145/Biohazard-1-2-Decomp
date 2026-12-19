@@ -14,14 +14,15 @@
 
 void Char_SaveStart(DrawObjFull *o);
 s32 Char_TakeMotionChange(DrawObjFull *o);
-void request_room_owner_by_session_mode(s32 id);
+void announce_own_player_left_room(s32 id);
 s32 is_locally_controlled_actor(void *o);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
 
 /* Takes a dead character out of the game: hidden, health 0, its status set and its movement stopped; a player also
-   leaves the room. */
+   leaves the room.
+   File 1 only. */
 void hide_zero_health_actor_without_authority_event_zero_publication_candidate(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -30,16 +31,16 @@ void hide_zero_health_actor_without_authority_event_zero_publication_candidate(D
     case 0:
         o->act[2]++;
         o->visible = 0;
-        o->unk54F = 0xA0;
-        o->unkBA0 |= 0x1120;
+        o->motionKind = 0xA0;
+        o->status |= 0x1120;
         o->unkD10[0] = 1;
-        o->unk544 = 0;
+        o->hp = 0;
         Char_SaveStart(o);
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
         if (o->type == 0) {
-            request_room_owner_by_session_mode(o->kind);
+            announce_own_player_left_room(o->kind);
         }
         break;
     case 1:
@@ -48,9 +49,10 @@ void hide_zero_health_actor_without_authority_event_zero_publication_candidate(D
 }
 
 /* Sets up an actor whose health is gone: flags it, stops its motion, requests its room owner and plays its death
-   sound. */
+   sound.
+   File 1 only. */
 void enter_zero_health_terminal_actor_and_request_authority_sound_zero_variant_candidate(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -58,19 +60,19 @@ void enter_zero_health_terminal_actor_and_request_authority_sound_zero_variant_c
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0xA0;
-        o->unkBA0 |= 0x120;
+        o->motionKind = 0xA0;
+        o->status |= 0x120;
         o->unkD10[0] = 1;
-        o->unk544 = 0;
+        o->hp = 0;
         Char_SaveStart(o);
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
         if (o->type == 0) {
-            request_room_owner_by_session_mode(o->kind);
+            announce_own_player_left_room(o->kind);
         }
         if (is_locally_controlled_actor(o) == 1) {
-            D_0048BF60.unkA7 = 1;
+            gGame.unkA7 = 1;
             request_class0_actor_sound(o, 0);
         }
         break;
@@ -79,9 +81,10 @@ void enter_zero_health_terminal_actor_and_request_authority_sound_zero_variant_c
     }
 }
 
-/* The same as enter_zero_health_terminal_actor_and_request_authority_sound_zero_variant_candidate. */
+/* The same as enter_zero_health_terminal_actor_and_request_authority_sound_zero_variant_candidate.
+   File 1 only. */
 void enter_zero_health_terminal_actor_and_request_authority_sound_zero_second_variant_candidate(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -89,19 +92,19 @@ void enter_zero_health_terminal_actor_and_request_authority_sound_zero_second_va
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0xA0;
-        o->unkBA0 |= 0x120;
+        o->motionKind = 0xA0;
+        o->status |= 0x120;
         o->unkD10[0] = 1;
-        o->unk544 = 0;
+        o->hp = 0;
         Char_SaveStart(o);
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
         if (o->type == 0) {
-            request_room_owner_by_session_mode(o->kind);
+            announce_own_player_left_room(o->kind);
         }
         if (is_locally_controlled_actor(o) == 1) {
-            D_0048BF60.unkA7 = 1;
+            gGame.unkA7 = 1;
             request_class0_actor_sound(o, 0);
         }
         break;

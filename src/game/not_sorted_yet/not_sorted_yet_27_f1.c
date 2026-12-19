@@ -1,7 +1,7 @@
 /* FILE 1 ONLY | game > not sorted yet > not_sorted_yet_27_f1.c */
-/* GAME.BIN: File 1's seven copies of one function: each runs release_render_work_child_matrix_records_candidate
+/* GAME.BIN: File 1's seven copies of one function: each runs Effect_ReleaseParts
    (effects.c)
-   and then func_00620530 (pools.c) on the object given, the shape of a matched decomp.me scratch
+   and then Effect_Free (pools.c) on the object given, the shape of a matched decomp.me scratch
    (decomp.me/scratch/27Fn0). */
 
 #include "common.h"
@@ -15,8 +15,8 @@ typedef struct Obj250L Obj250L;
 #include "effect.h"
 #include "effect.h"
 
-void release_render_work_child_matrix_records_candidate(Obj250L *p);
-s32 func_00620530(Obj250L *p);
+void Effect_ReleaseParts(Obj250L *p);
+s32 Effect_Free(Obj250L *p);
 
 typedef struct {
     u8 pad0[1];
@@ -55,7 +55,8 @@ void build_render_work_matrix_from_short_angles_and_position_candidate(SpinFx *e
 u16 random_number(s32 n);
 
 /* Moves a spinning particle: its rotation, its offset (turned by the spin angle) around the base position, the offset's
-   speed and its acceleration; once its delay has run out it fades out and ends. */
+   speed and its acceleration; once its delay has run out it fades out and ends.
+   File 1 only. */
 void Effect_UpdateSpinParticle(SpinFx *e) {
     f32 m[16];
     f32 rotated[3];
@@ -89,32 +90,48 @@ void Effect_UpdateSpinParticle(SpinFx *e) {
     }
 }
 
-/* Releases an effect's matrix records and returns its slot to the pool. */
+/* Releases an effect's matrix records and returns its slot to the pool.
+   File 1 only. */
 // src: DECOMPME 27Fn0.c func_01F6E490_hospital_b_02 (decomp.me/scratch/27Fn0)
-void release_room_gated_effect_resources_slot(Obj250L *p) {
-    release_render_work_child_matrix_records_candidate(p);
-    func_00620530(p);
+/* Releases an effect's matrix records and returns its slot to the pool. One of four identical copies that different
+   effect tables point at.
+   File 1 only. */
+void Effect_FreePartsAndSlotB(Obj250L *p) {
+    Effect_ReleaseParts(p);
+    Effect_Free(p);
 }
 
-/* Releases an effect's matrix records and returns its slot to the pool. */
+/* Releases an effect's matrix records and returns its slot to the pool.
+   File 1 only. */
 // src: DECOMPME 27Fn0.c func_01F6E490_hospital_b_02 (decomp.me/scratch/27Fn0)
-void func_00547DE0(Obj250L *p) {
-    release_render_work_child_matrix_records_candidate(p);
-    func_00620530(p);
+/* Releases an effect's matrix records and returns its slot to the pool. One of four identical copies that different
+   effect tables point at.
+   File 1 only. */
+void Effect_FreePartsAndSlotA(Obj250L *p) {
+    Effect_ReleaseParts(p);
+    Effect_Free(p);
 }
 
-/* Releases an effect's matrix records and returns its slot to the pool. */
+/* Releases an effect's matrix records and returns its slot to the pool.
+   File 1 only. */
 // src: DECOMPME 27Fn0.c func_01F6E490_hospital_b_02 (decomp.me/scratch/27Fn0)
-void release_room_gated_effect_slot(Obj250L *p) {
-    release_render_work_child_matrix_records_candidate(p);
-    func_00620530(p);
+/* Releases an effect's matrix records and returns its slot to the pool. One of four identical copies that different
+   effect tables point at.
+   File 1 only. */
+void Effect_FreePartsAndSlotC(Obj250L *p) {
+    Effect_ReleaseParts(p);
+    Effect_Free(p);
 }
 
-/* Releases an effect's matrix records and returns its slot to the pool. */
+/* Releases an effect's matrix records and returns its slot to the pool.
+   File 1 only. */
 // src: DECOMPME 27Fn0.c func_01F6E490_hospital_b_02 (decomp.me/scratch/27Fn0)
-void release_room_gated_slot(Obj250L *p) {
-    release_render_work_child_matrix_records_candidate(p);
-    func_00620530(p);
+/* Releases an effect's matrix records and returns its slot to the pool. One of four identical copies that different
+   effect tables point at.
+   File 1 only. */
+void Effect_FreePartsAndSlotD(Obj250L *p) {
+    Effect_ReleaseParts(p);
+    Effect_Free(p);
 }
 
 #include "game.h"
@@ -139,10 +156,12 @@ extern FlagQuad D_0023A7B0;
 
 void Job_Clear(void *j);
 void create_pose_shot(s32 a, f32 *m, Vec3 *pos, s32 b);
-void spawn_yaw_pair_and_surface_adjusted_effect3e_candidate(Vec3 *pos, s32 yaw, s32 arg);
+void Effect_SpawnThreeAtSpot(Vec3 *pos, s32 yaw, s32 arg);
 
-/* Places the job's first pose shot and its four optional effects from fixed tables, then clears the job. */
-void func_00544960(s32 *j) {
+/* Places the job's first pose shot and its four optional effects from fixed tables (0xFF means none), then ends the
+   job.
+   File 1 only. */
+void Job_SpawnShotAndEffectsFromTables(s32 *j) {
     FlagQuad flag;
     YawQuad yaw;
     f32 m[16];
@@ -162,13 +181,13 @@ void func_00544960(s32 *j) {
     for (i = 1; i < 5; i++) {
         s32 n = j[0x60 / 4 + i];
         if (n != 0xFF) {
-            spawn_yaw_pair_and_surface_adjusted_effect3e_candidate(&a.v[n], yaw.yaw[n], flag.flag[n]);
+            Effect_SpawnThreeAtSpot(&a.v[n], yaw.yaw[n], flag.flag[n]);
         }
     }
     Job_Clear(j);
 }
 
-extern u8 D_0048BF7D[];
+extern u8 gGamePlayerNo[];
 /* A confirmation task: the step, and the messages for its two exits. */
 typedef struct {
     u8 unk0[4];
@@ -180,33 +199,38 @@ typedef struct {
     u16 msgYes;         /* 0x6C */
 } ConfirmJob;
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 void set_callback_cancel_phase(void *j, s32 a, s32 b);
 void Char_Recover(void *o, s32 a, s32 b);
 void Job_Clear(void *j);
-void publish_actor_pending_interaction_code_candidate(void *o, u8 code);
+void Actor_QueueReaction(void *o, u8 code);
 void initialize_confirmation_selection_and_register_draw_callback_candidate(void *j, s8 side, s32 b);
 s8 tick_confirmation_input_and_route_parent_task_phase_candidate(void *j, s8 yes, s8 no);
 void display_indexed_task_message_and_two_confirmation_strings_candidate(s32 msg, u16 color);
-void request_mode0_spk_text_with_explicit_lifetime_priority_one(s32 a, s32 d);
+void TimedText_ShowMode0(s32 a, s32 d);
 
-/* Runs a yes/no confirmation task for the lead player, ending it when the player's status flag clears. */
-void tick_work_player_flag_gated_confirmation_then_numeric_action_and_message_candidate(ConfirmJob *j);
+/* Runs a yes/no confirmation task for the lead player, ending it when the player's status flag clears.
+   File 1 only. */
+void Job_AskThenRecoverPlayer(ConfirmJob *j);
+/* A job that asks the player to confirm: when the character's status lacks bit 2 it shows its first message and
+   ends; otherwise it asks, and on the answer that continues it restores the character (Char_Recover) and shows the
+   other message. A draft: 2 instructions extra.
+   File 1 only. */
 #ifdef NON_MATCHING   /* 2 words extra: the switch compares go out with nops in the branch delay slots, where the original fills them with the constants 2 and 3 shared with the call arguments */
-void tick_work_player_flag_gated_confirmation_then_numeric_action_and_message_candidate(ConfirmJob *j) {
-    DrawObjFull *o = &D_00476DD0[D_0048BF60.unk1D];
+void Job_AskThenRecoverPlayer(ConfirmJob *j) {
+    DrawObjFull *o = &gPlayers[gGame.playerNo];
 
     set_callback_cancel_phase(j, 3, 0);
-    if (!(o->unkBA0 & 2)) {
-        request_mode0_spk_text_with_explicit_lifetime_priority_one(j->msgYes, 0x3C);
+    if (!(o->status & 2)) {
+        TimedText_ShowMode0(j->msgYes, 0x3C);
         j->step = 3;
     }
     switch (j->step) {
     case 0:
         initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1, 3);
         display_indexed_task_message_and_two_confirmation_strings_candidate(j->msg, 1);
-        publish_actor_pending_interaction_code_candidate(o, 5);
-        o->unkAD4 = 2;
+        Actor_QueueReaction(o, 5);
+        o->reactionPending = 2;
         j->step++;
         return;
     case 1:
@@ -215,10 +239,10 @@ void tick_work_player_flag_gated_confirmation_then_numeric_action_and_message_ca
         return;
     case 2:
         Char_Recover(o, 3, 3);
-        request_mode0_spk_text_with_explicit_lifetime_priority_one(j->msgNo, 0x3C);
+        TimedText_ShowMode0(j->msgNo, 0x3C);
     case 3:
         Job_Clear(j);
-        publish_actor_pending_interaction_code_candidate(o, 0);
+        Actor_QueueReaction(o, 0);
         return;
     }
 }
@@ -227,11 +251,14 @@ void tick_work_player_flag_gated_confirmation_then_numeric_action_and_message_ca
 extern u8 *D_006D4F00[];
 extern s8 D_0023A790[8];
 u16 random_number(s32 n);
-Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(void *m, f32 *ofs, s32 mask, s32 id, s32 variant, s32 flags, void *update);
+Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
 void func_00542D00(void);
 
-/* Starts a particle at an object's joint, coloured by a random pick from a table. */
-Obj250L *spawn_random_policy_joint_particle_with_mode_delay_and_parent_floor_candidate(DrawObjFull *parent, s32 kind, u8 flags) {
+/* Starts a particle on a character: its colour is picked at random from a table by kind (flag 0x80 adds 5), its
+   height is 5 above the character's, and its delay comes from a table plus a random amount. Returns the effect, or
+   NULL when none is free.
+   File 1 only. */
+Obj250L *Effect_SpawnRandomColourParticle(DrawObjFull *parent, s32 kind, u8 flags) {
     f32 ofs[3] = {0.0f, 0.0f, 0.0f};
     Obj250L *fx;
     u8 colour;
@@ -241,25 +268,25 @@ Obj250L *spawn_random_policy_joint_particle_with_mode_delay_and_parent_floor_can
     if (flags & 0x80) {
         colour += 5;
     }
-    fx = create_child_render_work_and_optional_parent_matrix_candidate(NULL, ofs, 0, 0xB9, 0, 0x1A193, func_00542D00);
+    fx = Effect_Spawn(NULL, ofs, 0, 0xB9, 0, 0x1A193, func_00542D00);
     if (fx != NULL) {
         fx->kind = 0xB;
         fx->unk4 = 0x80;
         fx->unk5 = kind;
-        fx->unk1 = 0;
-        fx->unkE8 = 5.0f + parent->unk38[1];
+        fx->visible = 0;
+        fx->unkE8 = 5.0f + parent->pos[1];
         fx->unk32[0] = colour;
-        fx->unkC = D_0023A790[i] + (random_number(1) & 0xF);
+        fx->timer0 = D_0023A790[i] + (random_number(1) & 0xF);
         fx->target = parent;
         fx->owner = parent;
         fx->unk9C = random_number(1);
     }
     return fx;
 }
-Obj250L *create_render_work_for_resolved_resource_candidate(s32 id);
-void select_render_work_resource_variant_candidate(Obj250L *p, u16 id, s16 variant);
-void resolve_global_scene_track_header_and_relative_group_pointer(Obj250L *p, void **out, u16 n);
-void initialize_render_work_child_matrix_records_candidate(Obj250L *p, void *def, void *parts, s32 mask);
+Obj250L *Effect_AllocForId();
+void Effect_SelectVariant(Obj250L *p, u16 id, s16 variant);
+void Effect_FindDefinition(Obj250L *p, void **out, u16 n);
+void Effect_InitParts();
 
 extern u8 D_006D5B20[];
 extern u8 D_006D5A98[];
@@ -268,12 +295,16 @@ extern u8 D_363950[];
 extern u8 D_341EB0[];
 extern u8 integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound[];
 void func_003404F0(f32 *out, f32 *a, f32 *b);
-s16 func_3426E0(s16 id);
+s16 Effect_FindModelIndex(s16 id);
 s32 calculate_turn16_xz_bearing_transformed(f32 *m);
 
-/* Makes a type 7 flying effect at the position of a matrix, turned to face its bearing. */
-void construct_type7_local_flight_effect_from_mapped_style_and_matrix_y_axis_bearing(void *owner, f32 *m, s32 style);
-void construct_type7_local_flight_effect_from_mapped_style_and_matrix_y_axis_bearing(void *owner, f32 *m, s32 style) {
+/* Makes a type 7 flying effect at the position of a matrix, turned to face its bearing.
+   File 1 only. */
+void Effect_StartLocalFlight(void *owner, f32 *m, s32 style);
+/* Starts a flying effect (kind 7) for an owner from a table by style, at the matrix's position and turned to face
+   where the matrix faces; does nothing when the style has no entry.
+   File 1 only. */
+void Effect_StartLocalFlight(void *owner, f32 *m, s32 style) {
     f32 pos[3];
     f32 rot[3];
     Obj250L *p;
@@ -284,28 +315,28 @@ void construct_type7_local_flight_effect_from_mapped_style_and_matrix_y_axis_bea
     if (idx != 0xFF) {
         i = idx & 0xFF;
         res = &D_006D5A98[i];
-        if ((p = create_render_work_for_resolved_resource_candidate(*res)) != NULL) {
-            p->unk0 = 1;
+        if ((p = Effect_AllocForId(*res)) != NULL) {
+            p->active = 1;
             p->unk2 = 6;
-            p->unkC = 0;
-            p->unkE = 0;
-            p->unk10 = 0;
+            p->timer0 = 0;
+            p->timer1 = 0;
+            p->timer2 = 0;
             p->unk30 = 0;
             p->id = *res;
-            p->unk23A = func_3426E0(p->id);
+            p->unk23A = Effect_FindModelIndex(p->id);
             p->unk1F4 = D_363950;
             p->kind = 7;
             p->update = integrate_type7_local_displacement_apply_two_contact_queries_and_throttle_sound;
             p->unk4 = idx;
             p->draw = D_341EB0;
             p->target = owner;
-            flmatInit((f32 *)&p->unk50);
+            flmatInit((f32 *)&p->mtxCopy);
             flmatGetTrans(pos, m);
             flvecApplyMat33(rot, D_006D5AB0[i], m);
             func_003404F0(pos, pos, rot);
-            func_00340210(0, 0x10000 - calculate_turn16_xz_bearing_transformed(m), 0, (f32 *)&p->unk50);
-            flmatSetTrans((f32 *)&p->unk50, pos[0], pos[1], pos[2]);
-            p->mtx = &p->unk50;
+            Mtx_RotAngles(0, 0x10000 - calculate_turn16_xz_bearing_transformed(m), 0, (f32 *)&p->mtxCopy);
+            flmatSetTrans((f32 *)&p->mtxCopy, pos[0], pos[1], pos[2]);
+            p->mtx = &p->mtxCopy;
             p->flags = 0x8193;
             p->unk5 = 0;
         }
@@ -327,30 +358,34 @@ typedef struct {
 } ChoiceWork;
 
 extern Vec3 D_006D5380;
-extern s32 D_003063E0[];
+extern s32 gMenuPad[];
 extern s32 D_0048C020[];
 extern u8 D_0048C019[];
-extern u32 D_48ADD0[];
-extern u32 D_48AD90[];
-extern u8 D_003AEF55[];
+extern u32 gGlobalFlags[];
+extern u32 gEventFlags[];
+extern u8 gRoomCamerasCurrent[];
 extern s16 D_003AEF56[];
 extern u8 D_3AEF84[];
 extern u8 D_4778A4[];
 s32 test_selected_player_BA0_mask20000(Vec3 *p);
-void DemoCameraRequest(s32 id, s32 bank);
+void play_bank_sound_default(s32 id, s32 bank);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void patch_selected_color_markup(s32 msg, s16 cursor, s32 a);
 void display_indexed_task_message_without_extra_parameter_candidate(s32 msg, u16 color);
 void publish_selected_notification_ID_duration_and_active_record_candidate(u8 n, u16 v);
-void request_mode0_spk_text_with_explicit_lifetime_priority_one(s32 a, s32 d);
+void TimedText_ShowMode0(s32 a, s32 d);
 void request_bank2_sound_remapped(Vec3 *pos, s32 a);
 
 /* Three-choice menu tick: step 0 opens it, step 1 moves the cursor and confirms or cancels, step 2 picks the reply by the choice and the flags set, then step 3 closes it. */
-void tick_work_three_choice_flag_dependent_confirmation_and_spatial_sound_candidate(ChoiceWork *w);
+void Job_AskThreeChoicesThenReply(ChoiceWork *w);
 extern u32 D_48AC10[];
 #ifdef NON_MATCHING   /* 4 extra words: delay slot copies left on the fall-through, and the work pointer is in s1, not s3 */
 
-void tick_work_three_choice_flag_dependent_confirmation_and_spatial_sound_candidate(ChoiceWork *w) {
+/* A job that asks a three-answer question. The reply message depends on three event flags (reply 3 also plays a
+   sound and sets a flag); the third answer, or the cancel button, ends it. When it ends it lets the room camera go
+   and the player stand.
+   File 1 only. */
+void Job_AskThreeChoicesThenReply(ChoiceWork *w) {
     s32 reply;
     u32 c;
     Vec3 pos;
@@ -366,23 +401,23 @@ void tick_work_three_choice_flag_dependent_confirmation_and_spatial_sound_candid
     switch (w->step) {
     case 0:
         w->step++;
-        publish_actor_pending_interaction_code_candidate(&D_00476DD0[D_0048BF7D[0]], 5);
-        D_4778A4[D_0048BF7D[0] * 0x10E0] = 2;
+        Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 5);
+        D_4778A4[gGamePlayerNo[0] * 0x10E0] = 2;
         publish_selected_notification_ID_duration_and_active_record_candidate(w->notice, 0xFFFF);
         w->cursor = 2;
         patch_selected_color_markup(w->msg, w->cursor, 3);
         display_indexed_task_message_without_extra_parameter_candidate(w->msg, 1);
         return;
     case 1:
-        if (D_003063E0[0] & 0xC) {
-            DemoCameraRequest(0xB, 0);
-            if (D_003063E0[0] & 4) {
+        if (gMenuPad[0] & 0xC) {
+            play_bank_sound_default(0xB, 0);
+            if (gMenuPad[0] & 4) {
                 w->cursor = w->cursor == 0 ? 2 : w->cursor - 1;
             } else {
                 w->cursor = w->cursor == 2 ? 0 : w->cursor + 1;
             }
         } else if (D_0048C020[0] & 0x20) {
-            DemoCameraRequest(0xC, 0);
+            play_bank_sound_default(0xC, 0);
             if (w->cursor == 2) {
                 w->step = 3;
             } else {
@@ -396,7 +431,7 @@ void tick_work_three_choice_flag_dependent_confirmation_and_spatial_sound_candid
         return;
     case 2:
         reply = 0;
-        a = D_48ADD0[w->flagA >> 5] & (1 << (w->flagA & 0x1F));
+        a = gGlobalFlags[w->flagA >> 5] & (1 << (w->flagA & 0x1F));
         b = D_48AC10[w->flagB >> 5] & (1 << (w->flagB & 0x1F));
         c = D_48AC10[(w->flagB + 1) >> 5] & (1 << ((w->flagB + 1) & 0x1F));
         if (w->cursor == 0) {
@@ -424,7 +459,7 @@ void tick_work_three_choice_flag_dependent_confirmation_and_spatial_sound_candid
                 }
             } else {
                 reply = 1;
-                if ((D_48AD90[w->flagC >> 5] & (1 << (w->flagC & 0x1F))) == 0) {
+                if ((gEventFlags[w->flagC >> 5] & (1 << (w->flagC & 0x1F))) == 0) {
                     reply = 2;
                     if (c == 0) {
                         reply = 3;
@@ -435,16 +470,16 @@ void tick_work_three_choice_flag_dependent_confirmation_and_spatial_sound_candid
             }
         }
         if (reply != 0) {
-            request_mode0_spk_text_with_explicit_lifetime_priority_one((w->msg + reply) & 0xFFFF, 0x3C);
+            TimedText_ShowMode0((w->msg + reply) & 0xFFFF, 0x3C);
         }
     case 3:
         if (w->notice != 0xFF) {
-            if (D_003AEF55[0] == w->notice) {
+            if (gRoomCamerasCurrent[0] == w->notice) {
                 D_003AEF56[0] = 0;
-                D_3AEF84[D_003AEF55[0] * 0x198] = 0;
+                D_3AEF84[gRoomCamerasCurrent[0] * 0x198] = 0;
             }
         }
-        publish_actor_pending_interaction_code_candidate(&D_00476DD0[D_0048BF7D[0]], 0);
+        Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 0);
         Job_Clear(w);
         return;
     }
@@ -456,18 +491,19 @@ typedef struct {
 } ItemObjRef;
 
 extern ItemObjRef D_003967EC[];
-extern u8 D_006E5940[][0x44];
+extern u8 gWeapons[][0x44];
 extern f32 D_00239E94;
 extern f32 D_00239CDC;
 
-/* Places an effect at its weapon's muzzle: the offset and matrix follow the holder's weapon. */
-void func_00542290(Obj250L *p) {
+/* Places an effect at its weapon's muzzle: the offset and matrix follow the weapon the holder has in hand.
+   File 1 only. */
+void Effect_PlaceAtWeaponMuzzle(Obj250L *p) {
     u8 *holder = p->target;
     u8 *item = D_003967EC[holder[0xC7C]].obj;
     Vec3 pos;
     f32 m[16];
 
-    flvecApplyMat33((f32 *)&pos, (f32 *)(D_006E5940[*(u16 *)(holder + 0xCA8)] + 0x38), (f32 *)(item + 0x1C0));
+    flvecApplyMat33((f32 *)&pos, (f32 *)(gWeapons[*(u16 *)(holder + 0xCA8)] + 0x38), (f32 *)(item + 0x1C0));
     pos.x += *(f32 *)(item + 0x200);
     pos.y += *(f32 *)(item + 0x204);
     pos.z += *(f32 *)(item + 0x208);
@@ -475,19 +511,21 @@ void func_00542290(Obj250L *p) {
     flmatRotY33(m, D_00239E94);
     flmatRotX33(m, D_00239CDC);
     flmatMul33_2(m, (f32 *)(item + 0x1C0));
-    flmatCopy((f32 *)&p->unk50, m);
+    flmatCopy((f32 *)&p->mtxCopy, m);
     *(Vec3 *)p->ofs = pos;
 }
 #include "item.h"
 #include "model.h"
 #include "motionm.h"
 extern u8 D_006D4D00[];           /* pairs: resource id, variant */
-extern u8 D_006DE480[];
-extern u8 D_343030[];
+extern u8 gEffectMasks[];
+extern u8 Effect_DrawQueuedPart[];
 extern u8 tick_actor_owned_effect_channel_parent_state_latch_and_five_tick_mirror_spawn_candidate[];
 
-/* Creates an effect owned by an actor, picked by its mode and variant, at a position and optional matrix. */
-void create_actor_owned_effect_channel_from_mode_variant_pair_candidate(void *owner, f32 *m, f32 *ofs, s32 mode, u32 sel) {
+/* Creates an effect owned by a character, picked from a table by its mode and variant, at an offset and optional
+   matrix.
+   File 1 only. */
+void Effect_CreateOwnedByMode(void *owner, f32 *m, f32 *ofs, s32 mode, u32 sel) {
     Obj250L *p;
     s32 id;
     s32 k;
@@ -499,28 +537,28 @@ void create_actor_owned_effect_channel_from_mode_variant_pair_candidate(void *ow
     idx = sel & 0x7FFFFFFF;
     k = (mode + idx) * 2;
     id = D_006D4D00[k];
-    if ((p = create_render_work_for_resolved_resource_candidate(id)) != NULL) {
+    if ((p = Effect_AllocForId(id)) != NULL) {
         p->kind = 9;
         p->unk5 = (sel & 0x80000000) != 0;
-        select_render_work_resource_variant_candidate(p, id, D_006D4D00[k + 1]);
-        resolve_global_scene_track_header_and_relative_group_pointer(p, def, p->unk206);
+        Effect_SelectVariant(p, id, D_006D4D00[k + 1]);
+        Effect_FindDefinition(p, def, p->unk206);
         first = def[0];
         second = def[1];
         p->update = tick_actor_owned_effect_channel_parent_state_latch_and_five_tick_mirror_spawn_candidate;
         p->unk4 = mode;
-        p->draw = D_343030;
-        p->unkC = idx;
+        p->draw = Effect_DrawQueuedPart;
+        p->timer0 = idx;
         p->ofs[0] = ofs[0];
         p->ofs[1] = ofs[1];
         p->ofs[2] = ofs[2];
         p->mtx = NULL;
         if (m != NULL) {
-            flmatCopy((f32 *)&p->unk50, m);
-            p->mtx = &p->unk50;
+            flmatCopy((f32 *)&p->mtxCopy, m);
+            p->mtx = &p->mtxCopy;
         }
         p->target = owner;
         p->flags = 0x1A193;
-        initialize_render_work_child_matrix_records_candidate(p, first, second, D_006DE480[id]);
+        Effect_InitParts(p, first, second, gEffectMasks[id]);
     }
 }
 
@@ -559,17 +597,20 @@ typedef struct {
     u8 player;          /* 0x100 */
 } CurveCtl;
 
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 extern u32 D_48AC10[];
-void task_bind_scene_matrix_run_two_horizontal_curves_and_notify_parent_candidate(void *t);
+void task_slide_door_slot_in_two_moves();
 void *create_callback_task(void *owner, void *fn);
 s32 resolve_resource_byte_id_table32(u8 id);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 void set_indexed_upper_scene_render_mask_bit_candidate(s32 index);
 void clear_indexed_upper_scene_render_mask_bit_candidate(s32 index);
 
-/* Runs the two scene-curve child tasks: starts them, shows the proxy while they finish, and releases them when cancelled. */
-void coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_cancel_flag_candidate(CurveCtl *c) {
+/* A job that slides two room models (door slots) in two moves each: it starts one child task per model, waits for
+   each move to end (with a render-mask bit set between the moves), waits a while (shorter with the half-rate
+   option), then ends. It holds a player flag while it runs and stops everything when its cancel event flag is set.
+   File 1 only. */
+void Job_SlideTwoDoorSlots(CurveCtl *c) {
     s16 i;
     s16 delay;
     CurveChild *k;
@@ -580,9 +621,9 @@ void coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_
         c->step = 1;
         s->count = 0;
         s->done = 0;
-        delay = D_0030659C[0] != 0 ? 0x78 : 0xF0;
+        delay = gOptionsHalfRate[0] != 0 ? 0x78 : 0xF0;
         for (i = 0; i < 2; i++) {
-            if ((k = create_callback_task(c, task_bind_scene_matrix_run_two_horizontal_curves_and_notify_parent_candidate)) != NULL) {
+            if ((k = create_callback_task(c, task_slide_door_slot_in_two_moves)) != NULL) {
                 k->slot = resolve_resource_byte_id_table32((s->baseSlot + i) & 0xFF);
                 k->delay = delay;
                 s->child[i] = k;
@@ -619,7 +660,7 @@ void coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_
     case 3:
         if (s->done >= s->count * 3) {
             c->step = 4;
-            c->timer = D_0030659C[0] != 0 ? 0x258 : 0x4B0;
+            c->timer = gOptionsHalfRate[0] != 0 ? 0x258 : 0x4B0;
         }
         break;
     case 4:
@@ -688,15 +729,20 @@ typedef struct {
 } ProxyTick;
 
 extern RoomProxyEntry D_006D5390[];
-extern u16 D_003065AC[];
+extern u16 gOptionsRoom[];
 s32 Zone_Contains(void *zone, f32 *pos);
 ProxyZone *find_linked_interaction_proxy_kind_one_by_id_candidate(u8 id);
 void func_00829640(f32 *out, void *ch);
 void set_actor_xyz_and_clear_delta(void *ch, f32 *pos);
-/* Runs a room's transfer spot: records the return pose, then moves the player once they stand in the zone. */
-void tick_alternate_work_six_room_proxy_return_pose_and_actor_completion_candidate(ProxyTick *w);
-void tick_alternate_work_six_room_proxy_return_pose_and_actor_completion_candidate(ProxyTick *w) {
-    ProxyChar *ch = (ProxyChar *)&D_00476DD0[D_0048BF7D[0]];
+/* Runs a room's transfer spot: records the return pose, then moves the player once they stand in the zone.
+   File 1 only. */
+void Job_ReturnPlayerFromZone(ProxyTick *w);
+/* A job for six rooms: it takes the room's kind-1 zone, remembers the zone's facing, position and scale as the
+   character's return spot (reaction 29); once the character is inside the zone it puts it at the spot it finds and
+   ends (reaction 39).
+   File 1 only. */
+void Job_ReturnPlayerFromZone(ProxyTick *w) {
+    ProxyChar *ch = (ProxyChar *)&gPlayers[gGamePlayerNo[0]];
     s32 i;
     ProxyZone *z;
     f32 pos[3];
@@ -708,7 +754,7 @@ void tick_alternate_work_six_room_proxy_return_pose_and_actor_completion_candida
     switch (w->step) {
     case 0:
         for (i = 0; i < 6; i++) {
-            if (D_003065AC[0] == D_006D5390[i].room) {
+            if (gOptionsRoom[0] == D_006D5390[i].room) {
                 break;
             }
         }
@@ -720,12 +766,12 @@ void tick_alternate_work_six_room_proxy_return_pose_and_actor_completion_candida
         ch->retPos = z->pos;
         ch->retScale = (f32)(u32)z->scale;
         ch->unkAEA = 0;
-        publish_actor_pending_interaction_code_candidate(ch, 0x1D);
+        Actor_QueueReaction(ch, 0x1D);
         break;
     case 1:
         if (Zone_Contains(find_linked_interaction_proxy_kind_one_by_id_candidate(D_006D5390[w->index].proxyId), &ch->pos.x) != 0) {
             func_00829640(pos, ch);
-            publish_actor_pending_interaction_code_candidate(ch, 0x27);
+            Actor_QueueReaction(ch, 0x27);
             set_actor_xyz_and_clear_delta(ch, pos);
             w->step = 2;
     case 2:
@@ -738,10 +784,12 @@ void tick_alternate_work_six_room_proxy_return_pose_and_actor_completion_candida
 extern Vec3 D_006D7D98;
 extern f32 D_00239CCC;
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
-void update_sampled_effect_fade_out(void *e);
-void *create_child_render_work_with_default_callback_tail_adapter_candidate(void *m, Vec3 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
-/* Spawns two effects at a rotated offset and a third one on the floor beneath it, with an optional sound. */
-void spawn_yaw_pair_and_surface_adjusted_effect3e_candidate(Vec3 *pos, s32 yaw, s32 arg) {
+void Effect_UpdateThenFadeOut(Obj250L *e);
+Obj250L *Effect_SpawnStandard();
+/* Makes three effects at a spot: ids 60 and 61 at the spot turned by a yaw, and id 62 on the floor under a turned
+   offset (it fades out); plays a sound when one is given.
+   File 1 only. */
+void Effect_SpawnThreeAtSpot(Vec3 *pos, s32 yaw, s32 arg) {
     Mat44 m;
     Vec3 ofs;
     u8 kind;
@@ -750,17 +798,17 @@ void spawn_yaw_pair_and_surface_adjusted_effect3e_candidate(Vec3 *pos, s32 yaw, 
     ofs = D_006D7D98;
     flmatInit((f32 *)&m);
     func_00340310(0, (s16)yaw, 0, (f32 *)&m);
-    create_child_render_work_with_default_callback_tail_adapter_candidate(&m, pos, -1, 0x3C, 0, 0x1A193);
-    create_child_render_work_with_default_callback_tail_adapter_candidate(&m, pos, -1, 0x3D, 0, 0x1A193);
+    Effect_SpawnStandard(&m, pos, -1, 0x3C, 0, 0x1A193);
+    Effect_SpawnStandard(&m, pos, -1, 0x3D, 0, 0x1A193);
     flvecApplyMat33_2((f32 *)&ofs, (f32 *)&m);
     ofs.x += pos->x;
     ofs.y = pos->y;
     ofs.z += pos->z;
     ofs.y = 1.0f + Coll_GetFloorHeight((f32 *)&ofs, &kind, 0xFF);
-    fx = create_child_render_work_and_optional_parent_matrix_candidate(&m, (f32 *)&ofs, -1, 0x3E, 0, 0x1A193, update_sampled_effect_fade_out);
+    fx = Effect_Spawn(&m, (f32 *)&ofs, -1, 0x3E, 0, 0x1A193, Effect_UpdateThenFadeOut);
     if (fx != NULL) {
-        fx->unkC = 10;
-        fx->unk12 = 0x384;
+        fx->timer0 = 10;
+        fx->timer3 = 0x384;
         fx->unkF0 = D_00239CCC;
     }
     if (arg != -1)
@@ -776,44 +824,46 @@ typedef struct {
     s8 flagD33;         /* 0xD33 */
 } BurstOwner;
 
-/* Runs an effect's owner-driven bursts: a single burst every 15 to 30 frames, and six or ten joint bursts each frame; ends the effect when the owner is gone or in another room. */
-void tick_owner_effect_flags_for_periodic_single_and_six_or_ten_joint_bursts_candidate(Obj250L *p) {
+/* Runs an effect's bursts of particles on its owner: one every 15 to 30 frames, and six or ten every frame, as the
+   owner's flags ask; ends the effect when the owner is gone or in another room.
+   File 1 only. */
+void Effect_RunOwnerParticleBursts(Obj250L *p) {
     BurstOwner *o = p->target;
     s32 i;
     s32 left;
 
-    if (o == NULL || D_003065AC[0] != o->room) {
+    if (o == NULL || gOptionsRoom[0] != o->room) {
         if (o != NULL) {
             o->flagD33 = 0;
         }
-        release_render_work_child_matrix_records_candidate(p);
-        func_00620530(p);
+        Effect_ReleaseParts(p);
+        Effect_Free(p);
         return;
     }
     if (o->burstFlags & 1) {
-        left = p->unkC - 1;
-        p->unkC = left;
+        left = p->timer0 - 1;
+        p->timer0 = left;
         if ((s16)left < 0) {
-            spawn_random_policy_joint_particle_with_mode_delay_and_parent_floor_candidate((DrawObjFull *)o, 0, 0);
-            p->unkC = (random_number(1) & 0xF) + 0xF;
+            Effect_SpawnRandomColourParticle((DrawObjFull *)o, 0, 0);
+            p->timer0 = (random_number(1) & 0xF) + 0xF;
         }
     }
     if (o->burstFlags & 2) {
         for (i = 0; i < 6; i++) {
-            spawn_random_policy_joint_particle_with_mode_delay_and_parent_floor_candidate((DrawObjFull *)o, 1, i);
+            Effect_SpawnRandomColourParticle((DrawObjFull *)o, 1, i);
         }
     } else if (o->burstFlags & 4) {
         for (i = 0; i < 6; i++) {
-            spawn_random_policy_joint_particle_with_mode_delay_and_parent_floor_candidate((DrawObjFull *)o, 1, i | 0x80);
+            Effect_SpawnRandomColourParticle((DrawObjFull *)o, 1, i | 0x80);
         }
     }
     if (o->burstFlags & 8) {
         for (i = 0; i < 10; i++) {
-            spawn_random_policy_joint_particle_with_mode_delay_and_parent_floor_candidate((DrawObjFull *)o, 2, i);
+            Effect_SpawnRandomColourParticle((DrawObjFull *)o, 2, i);
         }
     } else if (o->burstFlags & 0x10) {
         for (i = 0; i < 10; i++) {
-            spawn_random_policy_joint_particle_with_mode_delay_and_parent_floor_candidate((DrawObjFull *)o, 2, i | 0x80);
+            Effect_SpawnRandomColourParticle((DrawObjFull *)o, 2, i | 0x80);
         }
     }
 }

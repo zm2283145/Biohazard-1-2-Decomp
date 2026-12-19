@@ -16,7 +16,7 @@
 #include "thing.h"
 
 extern char D_0070E550[];
-extern u8 D_003967D6[];
+extern u8 gRoomItemId[];
 char *get_item_use_rejection_text_unchecked(s32 i);
 extern u8 D_006D8AB0[][8];
 extern u8 (*D_006D8B30[])(DrawObjFull *o, u8 *p);
@@ -34,8 +34,8 @@ extern u8 D_00389749[];      /* whether the action after each one exists */
 #define PadDir(p) ((D_003064E8[(u8)(p)][0] | ((D_003064E8[(u8)(p)][0] & 0xF0000) >> 16)) & 0xF)
 extern s32 D_0023BE94;
 extern s16 D_0023BE90;
-u8 *func_006AEF10(void *s);
-void copy_fixed_scene_text_and_set_clock_scaled_counter_candidate(void *src, s32 v);
+u8 *get_item_cell_text(void *s);
+void set_item_message(void *src, s32 v);
 s32 test_actor_flags_and_mode_specific_resource_action_blocking_candidate(DrawObjFull *o, u8 what);
 s32 handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate(DrawObjFull *o, s32 a);
 void ItemSlot_Release(u8 item, u8 who);
@@ -44,18 +44,19 @@ s32 remove_actor_inventory_reference_and_detach_selected_instances_candidate(Dra
 void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(DrawObjFull *o, s32 a, u8 b);
 void show_local_player_obtained_item_text(s32 item, u8 slot);
 s32 exchange_world_and_owned_resource_metadata_candidate(u8 item, u8 held);
-void insert_or_replace_bounded_position_record_by_byte_id_candidate(ItemPosition *rec);
+void store_position_record(ItemPosition *rec);
 void ItemSlot_RemoveObj(s32 i);
 s32 regroup_active_auxiliary_resource_list_and_return_count_candidate(s8 index);
 s8 remove_resource_id_and_regroup_auxiliary_list_candidate(s8 index, s8 id);
 u8 Char_GetItemPlace(DrawObjFull *o, u8 slot);
 
 /* Copies the message that tells why an item cannot be used into a shared buffer (a different one for item 0x3201)
-   and returns it. */
+   and returns it.
+   File 1 only. */
 char *copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_candidate(u8 slot) {
     strcpy(D_0070E550, get_item_use_rejection_text_unchecked(0));
     /* match: a one-case switch gives the original's beq-over-jump layout; an if gives a short branch. */
-    switch (*(u16 *)(D_003967D6 + slot * 60)) {
+    switch (*(u16 *)(gRoomItemId + slot * 60)) {
     case 0x3201:
         strcpy(D_0070E550, get_item_use_rejection_text_unchecked(1));
         break;
@@ -64,23 +65,26 @@ char *copy_default_or_content_3201_item_use_rejection_text_to_shared_buffer_cand
 }
 
 /* The weapon kind of item slot i. */
-/* likely: net_CheckScreenFade (low; automodellista exact match, but the code returns a weapon kind) */
+/* likely: net_CheckScreenFade (low; automodellista exact match, but the code returns a weapon kind)
+   Both games. */
 s16 get_resource_action_class_as_signed_byte_adapter_candidate(u8 i) {
     return func_00584800(i);
 }
 
-/* The weapon kind of the item in o's hand (0 none). */
+/* The weapon kind of the item in o's hand (0 none).
+   Both games. */
 s16 Char_GetHeldWeaponKind(DrawObjFull *o) {
     s16 r = 0;
 
-    if (o->unkC7C != 0) {
-        r = func_00584800(o->unkC7C);
+    if (o->handItem != 0) {
+        r = func_00584800(o->handItem);
     }
     return r;
 }
 
 /* Takes item slot out of o's slots (Char_GetItemPlace: its place, bit 0x80 the extra ones); 1 if it
-   wasn't there. */
+   wasn't there.
+   Both games. */
 s32 Char_TakeOutItem(DrawObjFull *o, u8 slot) {
     u8 k = Char_GetItemPlace(o, slot);
 
@@ -88,52 +92,54 @@ s32 Char_TakeOutItem(DrawObjFull *o, u8 slot) {
         return 1;
     }
     if (k & 0x80) {
-        o->unkC88[k & 0x7F] = 0;
+        o->extraItems[k & 0x7F] = 0;
     } else {
-        o->unkC84[k] = 0;
+        o->items[k] = 0;
     }
     return 0;
 }
 
-/* o lets go of item slot (out of its hand too); 1 if it didn't have it. */
+/* o lets go of item slot (out of its hand too); 1 if it didn't have it.
+   Both games. */
 s32 remove_actor_inventory_reference_and_detach_selected_instances_candidate(DrawObjFull *o, u8 slot) {
     if (Char_TakeOutItem(o, slot) != 0) {
         return 1;
     }
-    if (o->unkC7D == slot) {
+    if (o->otherHandItem == slot) {
         ItemSlot_PutAway(slot);
-        o->unkC7D = 0;
-        o->unkCA8 = 0;
+        o->otherHandItem = 0;
+        o->weaponKind = 0;
     }
-    if (o->unkC7C == slot) {
+    if (o->handItem == slot) {
         ItemSlot_PutAway(slot);
-        o->unkC7C = 0;
-        o->unkCA8 = 0;
+        o->handItem = 0;
+        o->weaponKind = 0;
     }
     return 0;
 }
 
-/* The slot holding item id: the character's four (0xC84), then the 0x20 extra ones (0xC88). */
+/* The slot holding item id: the character's four (0xC84), then the 0x20 extra ones (0xC88).
+   Both games. */
 u8 Char_FindItemSlot(DrawObjFull *o, u16 id) {
     u32 i;
     u8 k;
 
     for (i = 0; i < 4; i++) {
-        k = o->unkC84[i];
+        k = o->items[i];
 #ifdef VERSION_F2
-        if (k != 0 && D_003967D0[k].active != 0 && id == D_003967D0[k].unk6) {
+        if (k != 0 && gRoomItems[k].active != 0 && id == gRoomItems[k].itemId) {
 #else
-        if (k != 0 && id == D_003967D0[k].unk6) {
+        if (k != 0 && id == gRoomItems[k].itemId) {
 #endif
             return k;
         }
     }
     for (i = 0; i < 32; i++) {
-        k = o->unkC88[i];
+        k = o->extraItems[i];
 #ifdef VERSION_F2
-        if (k != 0 && D_003967D0[k].active != 0 && id == D_003967D0[k].unk6) {
+        if (k != 0 && gRoomItems[k].active != 0 && id == gRoomItems[k].itemId) {
 #else
-        if (k != 0 && id == D_003967D0[k].unk6) {
+        if (k != 0 && id == gRoomItems[k].itemId) {
 #endif
             return k;
         }
@@ -142,31 +148,33 @@ u8 Char_FindItemSlot(DrawObjFull *o, u16 id) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/items/item_actions/item_actions_f2.c. */
-/* Where o keeps item slot: 0-3 its four, 0x80 + n the extra ones; 0xFF nowhere. */
+/* Where o keeps item slot: 0-3 its four, 0x80 + n the extra ones; 0xFF nowhere.
+   File 1 only. */
 u8 Char_GetItemPlace(DrawObjFull *o, u8 slot) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        if (o->unkC84[i] == slot) {
+        if (o->items[i] == slot) {
             return i;
         }
     }
     for (i = 0; i < 32; i++) {
-        if (o->unkC88[i] == slot) {
+        if (o->extraItems[i] == slot) {
             return i | 0x80;
         }
     }
     return 0xFF;
 }
 
-/* Room left in the character's four slots (an item with flag 0x20000 takes two). */
+/* Room left in the character's four slots (an item with flag 0x20000 takes two).
+   Both games. */
 s32 Char_GetItemRoom(DrawObjFull *o) {
     u32 i = 0;
     s32 n = 0;
 
     do {
-        if (o->unkC84[i] != 0) {
-            n += ItemSlot_TestFlags(o->unkC84[i], 0x20000) != 0 ? 2U : 1U;
+        if (o->items[i] != 0) {
+            n += ItemSlot_TestFlags(o->items[i], 0x20000) != 0 ? 2U : 1U;
         }
         i++;
     } while (i < 4);
@@ -174,43 +182,44 @@ s32 Char_GetItemRoom(DrawObjFull *o) {
 }
 
 /* Room for item (slot) in character 6's extra four, or character 7's three for each of the
-   items 0x12C-0x12E. */
+   items 0x12C-0x12E.
+   Both games. */
 s32 count_category_special_bank_capacity_for_active_resource_content_candidate(DrawObjFull *o, s32 item) {
-    u8 c = o->unkB98;
+    u8 c = o->character;
     s32 n = 0;
     u32 i;
     u16 id;
 
     if (c == 6) {
         for (i = 0; i < 4; i++) {
-            if (o->unkC88[1 + i] == 0) {
+            if (o->extraItems[1 + i] == 0) {
                 n++;
             }
         }
     }
-    if (D_003967D0[item].active == 0) {
+    if (gRoomItems[item].active == 0) {
         return n;
     }
-    id = D_003967D0[item].unk6;
+    id = gRoomItems[item].itemId;
     if (c == 7 && id >= 0x12C && id < 0x12F) {
         switch (id) {
         case 0x12C:
             for (i = 0; i < 3; i++) {
-                if (o->unkC88[1 + i] == 0) {
+                if (o->extraItems[1 + i] == 0) {
                     n++;
                 }
             }
             break;
         case 0x12D:
             for (i = 0; i < 3; i++) {
-                if (o->unkC88[10 + i] == 0) {
+                if (o->extraItems[10 + i] == 0) {
                     n++;
                 }
             }
             break;
         case 0x12E:
             for (i = 0; i < 3; i++) {
-                if (o->unkC88[0x13 + i] == 0) {
+                if (o->extraItems[0x13 + i] == 0) {
                     n++;
                 }
             }
@@ -221,9 +230,10 @@ s32 count_category_special_bank_capacity_for_active_resource_content_candidate(D
 }
 
 /* Copies the 8 bytes that o's current item slot's kind (its info's unk10) has in D_006D8AB0 to
-   D_00389748; 0 when the item has none. */
+   D_00389748; 0 when the item has none.
+   Both games. */
 s32 build_selected_resource_eight_byte(DrawObjFull *o) {
-    s8 k = FIELD(ItemSlot_GetInfo(o->unkC84[D_00389740[0]]), s8, 0x10);
+    s8 k = FIELD(ItemSlot_GetInfo(o->items[D_00389740[0]]), s8, 0x10);
     u32 i;
 
     if (k == -1) {
@@ -236,35 +246,39 @@ s32 build_selected_resource_eight_byte(DrawObjFull *o) {
 }
 
 /* Runs o's current effect (unkC84's entry D_00389740[0]) through its handler in D_006D8B30 and
-   tells the others when o's unkD92 got set; 1 when there is no effect. */
+   tells the others when o's unkD92 got set; 1 when there is no effect.
+   Both games. */
 u8 dispatch_selected_inventory_command(DrawObjFull *o) {
     u8 r;
 
-    if (o->unkC84[D_00389740[0]] == 0) {
+    if (o->items[D_00389740[0]] == 0) {
         return 1;
     }
-    r = D_006D8B30[D_00389740[8 + D_00389740[1]]](o, &o->unkC84[D_00389740[0]]);
-    if (o->unkD92 != 0) {
+    r = D_006D8B30[D_00389740[8 + D_00389740[1]]](o, &o->items[D_00389740[0]]);
+    if (o->itemEvents != 0) {
         serialize_actor_state_message_candidate(o, 7);
-        o->unkD92 = 0;
+        o->itemEvents = 0;
     }
     return r;
 }
 
-/* Returns 1. */
+/* Returns 1.
+   File 1 only. */
 s32 func_005C2370(void) {
     return 1;
 }
 
-/* Shows the text of the item in slot p[0] for 120 frames; 1. */
+/* Shows the text of the item in slot p[0] for 120 frames; 1.
+   Both games. */
 s32 func_005C35C0(void *unused, u8 *p) {
-    D_0023BE94 = (s32)func_006AEF10(&D_003967D0[p[0]]);
+    D_0023BE94 = (s32)get_item_cell_text(&gRoomItems[p[0]]);
     D_0023BE90 = 0x78;
-    copy_fixed_scene_text_and_set_clock_scaled_counter_candidate((void *)D_0023BE94, 0x78);
+    set_item_message((void *)D_0023BE94, 0x78);
     return 1;
 }
 
-/* Returns 1 when the actor's flags block mode 7; otherwise lets the selected item's use command run. */
+/* Returns 1 when the actor's flags block mode 7; otherwise lets the selected item's use command run.
+   File 1 only. */
 s32 guard_mode_seven(DrawObjFull *o, s32 a) {
     if (test_actor_flags_and_mode_specific_resource_action_blocking_candidate(o, 7)) {
         return 1;
@@ -272,13 +286,15 @@ s32 guard_mode_seven(DrawObjFull *o, s32 a) {
     return handle_selected_resource_self_or_near_actor_use_with_slot_cleanup_candidate(o, a);
 }
 
-/* Does nothing. */
+/* Does nothing.
+   Both games. */
 void func_005C3950(void) {
 }
 
 /* Moves one of the item screen's cursors one step by the pad direction (1 less, 2 more): mode 0 the
    item (0 to 3), mode 1 the action (stopping at the last action that exists), mode 4 a two-way
-   choice, mode 6 the target (0 to 3). Plays the cursor sound when the cursor moved. */
+   choice, mode 6 the target (0 to 3). Plays the cursor sound when the cursor moved.
+   Both games. */
 void move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate(DrawObjFull *o, s32 mode) {
     s32 old;
     s32 v;
@@ -356,7 +372,8 @@ void move_inventory_slot_action_or_binary_target_cursor_from_prioritized_directi
 }
 
 /* Swaps the room item `item` for the carried item `held` of player o and tells the others: kind 0 runs only on o's own
-   machine, kind 1 only on the other machines. Returns the swap's result, or -1 when this machine skips it. */
+   machine, kind 1 only on the other machines. Returns the swap's result, or -1 when this machine skips it.
+   Both games. */
 s8 exchange_world_resource_with_actor_owned_resource_and_journal_candidate(DrawObjFull *o, u8 kind, u8 item, u8 held) {
     s8 result;
 
@@ -365,19 +382,19 @@ s8 exchange_world_resource_with_actor_owned_resource_and_journal_candidate(DrawO
     }
     switch (kind) {
     case 0:
-        if (o->kind != D_0048BF7D[0]) {
+        if (o->kind != gGamePlayerNo[0]) {
             return -1;
         }
         break;
     case 1:
-        if (o->kind == D_0048BF7D[0]) {
+        if (o->kind == gGamePlayerNo[0]) {
             return -1;
         }
         break;
     }
-    if (o->unkC7C == held) {
-        o->unkC7C = 0;
-        o->unkCA8 = 0;
+    if (o->handItem == held) {
+        o->handItem = 0;
+        o->weaponKind = 0;
     }
     ItemSlot_PutAway(held);
     result = exchange_world_and_owned_resource_metadata_candidate(item, held);
@@ -387,9 +404,9 @@ s8 exchange_world_resource_with_actor_owned_resource_and_journal_candidate(DrawO
         if (is_session_up()) {
             ItemSlot_Release(held, o->kind);
         }
-        show_local_player_obtained_item_text(D_003967D0[item].unk6, o->kind);
+        show_local_player_obtained_item_text(gRoomItems[item].itemId, o->kind);
         if (is_locally_controlled_actor(o) == 1) {
-            func_0034B7D0(0x20, D_003967D0[item].unk6, 0);
+            Log_EventRecordWithValues(0x20, gRoomItems[item].itemId, 0);
         }
         break;
     case 0:
@@ -400,26 +417,27 @@ s8 exchange_world_resource_with_actor_owned_resource_and_journal_candidate(DrawO
     if (kind == 1) {
         return result;
     }
-    o->unkD92 |= 2;
-    o->unkDA2 = item;
-    o->unkDA3 = held;
+    o->itemEvents |= 2;
+    o->itemA = item;
+    o->itemB = held;
     return result;
 }
 
 /* NOT USED BY FILE 2: its own is in game/items/item_actions/item_actions_f2.c. */
 /* Removes the room object of an item slot on behalf of an actor: mode 0 only when the actor is the local player,
    mode 1 only when it is not (any other mode always); then, unless the mode is 1, notes the slot and the 0x800 flag
-   in the actor's item action. Returns 1, or -1 when the mode refused. */
+   in the actor's item action. Returns 1, or -1 when the mode refused.
+   File 1 only. */
 s32 remove_item_object_for_actor(DrawObjFull *o, u8 mode, s32 slot) {
     if (o->type != 1) {
         switch (mode) {
         case 0:
-            if (o->kind != D_0048BF7D[0]) {
+            if (o->kind != gGamePlayerNo[0]) {
                 return -1;
             }
             break;
         case 1:
-            if (o->kind == D_0048BF7D[0]) {
+            if (o->kind == gGamePlayerNo[0]) {
                 return -1;
             }
             break;
@@ -429,14 +447,15 @@ s32 remove_item_object_for_actor(DrawObjFull *o, u8 mode, s32 slot) {
     if (mode == 1) {
         return 1;
     }
-    o->unkD92 |= 0x800;
-    o->unkDA2 = slot;
+    o->itemEvents |= 0x800;
+    o->itemA = slot;
     return 1;
 }
 
 /* NOT USED BY FILE 2: its own is in game/items/item_actions/item_actions_f2.c. */
 /* Removes an id from the auxiliary list of a group (from 1) and regroups that list. Mode 0 acts only for our own player
-   and mode 1 only for the others; notes the change in the player's item word, except in mode 1. */
+   and mode 1 only for the others; notes the change in the player's item word, except in mode 1.
+   File 1 only. */
 s32 remove_bank_item(DrawObjFull *o, s32 mode, s8 group, s8 id) {
     s32 result;
     s32 index;
@@ -446,12 +465,12 @@ s32 remove_bank_item(DrawObjFull *o, s32 mode, s8 group, s8 id) {
     }
     switch ((u8)mode) {
     case 0:
-        if (o->kind != D_0048BF60.unk1D) {
+        if (o->kind != gGame.playerNo) {
             return -1;
         }
         break;
     case 1:
-        if (o->kind == D_0048BF60.unk1D) {
+        if (o->kind == gGame.playerNo) {
             return -1;
         }
         break;
@@ -462,45 +481,48 @@ s32 remove_bank_item(DrawObjFull *o, s32 mode, s8 group, s8 id) {
     if ((u8)mode == 1) {
         return result;
     }
-    o->unkD92 |= 0x4000;
-    o->unkDA2 = id;
-    o->unkDA3 = group;
+    o->itemEvents |= 0x4000;
+    o->itemA = id;
+    o->itemB = group;
     return result;
 }
 
-/* Publishes the position of an item that nobody holds (class not 0, no owner) so the map can show it. */
+/* Publishes the position of an item that nobody holds (class not 0, no owner) so the map can show it.
+   Both games. */
 void publish_unowned_item_position(void *unused, s32 slot) {
     ItemPosition rec;
     s32 kind = (s8)ItemSlot_GetClass(slot);
 
     if (kind != 0) {
-        if (D_003967D0[(u8)slot].owner == 0) {
+        if (gRoomItems[(u8)slot].owner == 0) {
             rec.slot = slot;
             rec.kind = (s8)kind - 1;
-            rec.room = (u8)D_003967D0[(u8)slot].unk1;
-            rec.x = D_003967D0[(u8)slot].pos[0];
-            rec.z = D_003967D0[(u8)slot].pos[2];
-            insert_or_replace_bounded_position_record_by_byte_id_candidate(&rec);
+            rec.room = (u8)gRoomItems[(u8)slot].room;
+            rec.x = gRoomItems[(u8)slot].pos[0];
+            rec.z = gRoomItems[(u8)slot].pos[2];
+            store_position_record(&rec);
         }
     }
 }
 
 /* remove_first_position_record_id for item slot when it has no owner or o is its owner (a player's number + 1,
-   an NPC's model + 5). */
+   an NPC's model + 5).
+   Both games. */
 void remove_resource_position_marker(DrawObjFull *o, s32 slot) {
     s32 owner;
 
     ItemSlot_GetClass(slot);
-    owner = (u16)D_003967D0[(u8)slot].owner;
+    owner = (u16)gRoomItems[(u8)slot].owner;
     if (owner != 0) {
-        if ((u16)owner != (o->type == 0 ? o->kind + 1 : o->unkBB4 + 5)) {
+        if ((u16)owner != (o->type == 0 ? o->kind + 1 : o->npcModel + 5)) {
             return;
         }
     }
     remove_first_position_record_id(slot);
 }
 
-/* Whether value is one of the eight entries in a row of the table D_006D8AB0. */
+/* Whether value is one of the eight entries in a row of the table D_006D8AB0.
+   Both games. */
 u8 test_byte_membership_in_eight_entry_inventory_menu_row_candidate(u8 row, u8 value) {
     u8 found = 0;
     u8 i;

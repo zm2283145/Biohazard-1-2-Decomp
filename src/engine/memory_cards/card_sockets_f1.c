@@ -7,7 +7,8 @@
 extern u8 gCardSocketBufs[][0x100];  /* each socket's buffer */
 extern u8 gCardOpenClock[8];        /* the clock when the cards were opened */
 
-/* Clears the memory card work and opens a card socket for each port. */
+/* Clears the memory card work and opens a card socket for each port.
+   File 1 only. */
 void MemcardInit(void) {
     sceMc2SocketParam p;
     s32 i;

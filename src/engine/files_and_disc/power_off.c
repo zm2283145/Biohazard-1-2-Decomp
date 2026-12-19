@@ -11,7 +11,7 @@ extern char gPfsDevice[];       /* "pfs:" */
 extern char gDev9xDevice[];       /* "dev9x:" */
 extern char gDiscDevice[];       /* "cdrom0:" */
 extern s32 gPowerOffStatus;
-void func_34A320(void);
+void Movie_StopAndSilence(void);
 s32 sceCdPowerOff(s32 *status);
 extern u8 gPowerOffStack[0x2000];    /* the thread's stack */
 extern s32 gPowerOffSema;          /* its semaphore */
@@ -20,7 +20,8 @@ extern s32 _gp;
 void *sceCdPOffCallback(void (*func)(void *), void *data);
 
 /* Starts the thread that waits for the console's power-off (PowerOffThread, woken through the semaphore by the
-   CD/DVD library's power-off callback). */
+   CD/DVD library's power-off callback).
+   Both games. */
 void ps2HddPowerOffSet(void) {
     struct SemaParam sp;
     struct ThreadParam tp;
@@ -41,15 +42,16 @@ void ps2HddPowerOffSet(void) {
 }
 
 #ifdef VERSION_F2
-void func_34DA60(void);        /* GAME.BIN */
+void Movie_StopAndSilence(void);        /* GAME.BIN */
 extern char D_0023DF98[], D_0023DFA0[], D_0023DFB8[];
 extern s32 D_0024ADD4;         /* File 2: the power-off request's drive status */
 
 /* Once woken: closes the files on the HDD and switches the expansion bay off through its driver (with no HDD,
-   directly), then switches the console off through the CD/DVD drive. */
+   directly), then switches the console off through the CD/DVD drive.
+   File 2 only. */
 void PowerOffThread(void *sema) {
     WaitSema((s32)sema);
-    func_34DA60();
+    Movie_StopAndSilence();
     if (sceSifSearchModuleByName(D_0023DF98) >= 0) {
         D_0024ADD4 = sceDevctl(D_0023DFA0, 0x4807, NULL, 0, NULL, 0);
         switch (D_0024ADD4) {
@@ -75,10 +77,11 @@ void PowerOffThread(void *sema) {
     }
 }
 #else
-/* Once woken: closes the files on the HDD, switches the expansion bay off and then the console. */
+/* Once woken: closes the files on the HDD, switches the expansion bay off and then the console.
+   File 1 only. */
 void PowerOffThread(void *sema) {
     WaitSema((s32)sema);
-    func_34A320();
+    Movie_StopAndSilence();
     sceDevctl(gPfsDevice, 0x5003, NULL, 0, NULL, 0);
     while (sceDevctl(gDev9xDevice, 0x4402, NULL, 0, NULL, 0) < 0) {
     }
@@ -91,12 +94,14 @@ void PowerOffThread(void *sema) {
 }
 #endif
 
-/* The CD/DVD library's power-off callback: wakes the thread. */
+/* The CD/DVD library's power-off callback: wakes the thread.
+   Both games. */
 void PowerOffHandler(void *sema) {
     iSignalSema((s32)sema);
 }
 
-/* Ends the power-off thread and its semaphore, closes the HDD's file system and switches the expansion bay off. */
+/* Ends the power-off thread and its semaphore, closes the HDD's file system and switches the expansion bay off.
+   Both games. */
 void end_power_off_thread(void) {
     if (gPowerOffThread >= 0) {
         sceCdPOffCallback(NULL, NULL);

@@ -19,7 +19,7 @@ int strcmp(const u8 *, const u8 *);
 
 /* Gives the item the focus, and returns 1 from the caller when Page_ScrollToItem took it. */
 #define FOLLOW_ITEM(item, scrollToIt) \
-    D_0023C08C->unk68E88 = 1; \
+    D_0023C08C->cursorOnLink = 1; \
     if (scrollToIt) { \
         play_cursor_sound(); \
     } \
@@ -29,9 +29,10 @@ int strcmp(const u8 *, const u8 *);
 
 /* Gives page item number item the focus when it can be chosen: 1 when it did. With scrollToIt set it plays the
    moved-cursor sound and scrolls the item into view; with 0 an item below or right of the unscrolled view is
-   refused. */
+   refused.
+   Both games. */
 s32 PageObj_Activate(u16 item, s32 scrollToIt) {
-    NetBsLink *link = (NetBsLink *)D_0023C08C->unk5FFC0[item];
+    NetBsLink *link = (NetBsLink *)D_0023C08C->pageObj[item];
     NetBsLink *prev;
 
     switch (link->type) {
@@ -63,7 +64,7 @@ s32 PageObj_Activate(u16 item, s32 scrollToIt) {
         FOLLOW_ITEM(item, scrollToIt);
         return 0;
     case 2:
-        prev = (NetBsLink *)D_0023C08C->unk5FFC0[item - 1];
+        prev = (NetBsLink *)D_0023C08C->pageObj[item - 1];
         if (prev != NULL && prev->kind != 0 && strcmp(prev->target, link->target) == 0) {
             return 0;
         }

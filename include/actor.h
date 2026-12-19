@@ -38,7 +38,7 @@ typedef struct {
     f32 frame;          /* 0x00: the frame it is on */
     f32 endFrame;       /* 0x04: its last frame */
     f32 unk8;           /* 0x08 */
-    s8 restart;         /* 0x0C: start it over (activate_actor_animation_track_banks) */
+    s8 restart;         /* 0x0C: start it over (set_animation_layer_flags) */
     s8 event;           /* 0x0D: the event its frame carries */
     u16 motion;         /* 0x0E: which motion */
     u8 unk10[4];
@@ -61,7 +61,9 @@ typedef struct {
 /* The characters' old view of their model (it is a Slot1468): ACTOR_MODEL keeps it for them until their code reads
    Slot1468's members. */
 typedef struct {
-    u8 unk0[0x828];
+    u8 unk0[2080];
+    void *unk820;                    /* 0x820 / 0x820 */
+    u32 unk824;                      /* 0x824 / 0x824 */
     u32 unk828;
     u32 unk82C;
 } ObjModel;
@@ -71,9 +73,9 @@ typedef struct ThingVec4 {
 
 /* MotionTrack before it was shared. */
 typedef struct {
-    f32 unk0;
+    f32 frame;
     u8 unk4[0xE - 0x4];
-    s16 frame;
+    s16 motion;
     u8 unk10[0x20 - 0x10];
 } ThingLayer;
 /* The first sketch of an enemy (four files still use it). */

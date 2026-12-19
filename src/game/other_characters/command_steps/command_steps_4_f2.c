@@ -13,21 +13,25 @@ void tick_actor_saved_transform_restore_sequence_candidate(Npc *n);
 void func_00600A70(Npc *n);
 void poll_actor_command_transition_and_route_primary_state_candidate(Npc *n);
 
-/* State 5 of an NPC: steps its return to the saved place. */
+/* State 5 of an NPC: steps its return to the saved place.
+   File 2 only. */
 void func_006A5610(Npc *n) {
     tick_actor_saved_transform_restore_sequence_candidate(n);
 }
 
-/* State 6 of an NPC: steps its walk to the end of its route and into the next room. */
+/* State 6 of an NPC: steps its walk to the end of its route and into the next room.
+   File 2 only. */
 void func_006A5620(Npc *n) {
     func_00600A70(n);
 }
 
-/* State 3 of an NPC (dying): looks for a change of its command. */
+/* State 3 of an NPC (dying): looks for a change of its command.
+   File 2 only. */
 void func_006A5630(Npc *n) {
     poll_actor_command_transition_and_route_primary_state_candidate(n);
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_006A5650(void) {
 }

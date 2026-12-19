@@ -6,7 +6,7 @@
 #include "thing.h"
 #include "vu0.h"
 
-extern u8 D_003E8230[10][0x1170];
+extern u8 gNpcPool[10][0x1170];
 extern f32 D_0023BEE0;
 extern f32 D_0023BEE4;
 extern f32 D_0023BEE8;
@@ -19,13 +19,14 @@ extern u32 D_006FB4C0[];
 void write_length10_yaw_forward_xz_leaving_y_unchanged_candidate(f32 *out, s32 unused1, s32 unused2, s16 ang);
 f32 flConvertStoR(u32 a);
 f32 flCos(f32 x);
-f32 func_00191B60(f32 x);
+f32 flSin(f32 x);
 s32 Char_IsOutOfGame(void *o, s32 a);
 f32 Thing_MeasureNpcDistance(Thing *t, s8 n);
 
 /* The angle, seen from above, from the enemy's heading to the direction of (x, z): positive one way round, negative the
-   other. */
-s16 compute_signed_horizontal_bearing_to_float_target_via_normalized_dot_candidate(ActorD *a, f32 x, f32 z) {
+   other.
+   File 1 only. */
+s16 Enemy_GetAngleToPoint(ActorD *a, f32 x, f32 z) {
     f32 cosA;
     f32 sinA;
     f32 rad;
@@ -50,25 +51,27 @@ s16 compute_signed_horizontal_bearing_to_float_target_via_normalized_dot_candida
     angle = flConvertRtoS(flArcCos(flvecInnerProduct(to, fwd)));
     rad = flConvertStoR((u16)a->rot[1]);
     cosA = flCos(rad);
-    sinA = func_00191B60(rad);
+    sinA = flSin(rad);
     if (cosA * dx - sinA * dz < 0.0f) {
         angle = 0x10000 - angle;
     }
     return angle;
 }
 
-/* Looks through the ten NPCs for the nearest one that t knows well enough (unkBF8 above range) and keeps it as the best
-   target. A nearer one only replaces the first found when t has flag 0x40 or the height between them is under 170. */
-void func_00604520(Thing *t, s16 range) {
+/* Looks through the ten NPCs for the nearest one that t knows well enough (its interest in the NPC above range)
+   and keeps it as the best target; a nearer one only replaces the first found when t has flag 0x40 or the height
+   between them is under 170.
+   File 1 only. */
+void Enemy_PickNpcTarget(Thing *t, s16 range) {
     u8 *npc;
     s16 i;
 
     for (i = 0; i < 10; i++) {
-        npc = D_003E8230[i];
+        npc = gNpcPool[i];
         if (Char_IsOutOfGame(npc, 0) != 0) {
             continue;
         }
-        if (range < t->unkBF8[1][i]) {
+        if (range < t->interest[1][i]) {
             D_0023BEE4 = Thing_MeasureNpcDistance(t, i);
             if (D_0023BEF0 == 0x7F) {
                 D_0023BEF0 = i;
@@ -79,7 +82,7 @@ void func_00604520(Thing *t, s16 range) {
                 if (D_0023BEE8 < 0.0f) {
                     D_0023BEE8 = D_0023BEE8 * -1.0f;
                 }
-                if ((t->unkC94 & 0x40) || D_0023BEE8 < 170.0f) {
+                if ((t->enemyFlags & 0x40) || D_0023BEE8 < 170.0f) {
                     D_0023BEF0 = i;
                     D_0023BEE0 = D_0023BEE4;
                     D_0023BEEC = 1;
@@ -92,11 +95,12 @@ void func_00604520(Thing *t, s16 range) {
 #ifdef NON_MATCHING   /* 25 of 34 instructions differ: the original masks divisorIdx first, adds the group and slot
                          offsets in another order and folds 0xBF8 into the load and the store */
 /* Lowers how well t knows a player (group 0) or NPC (group 1), by a step that shrinks as the divisor grows; it goes
-   back to 0 when it leaves 0 to 0x1FFF. */
-void decay_group_slot_score_by_divisor_selected_step_candidate(Thing *t, s32 unused, u8 divisorIdx, u8 group, u8 slot) {
-    t->unkBF8[group][slot] = t->unkBF8[group][slot] - (s16)(0x9C4 / D_006FB4C0[divisorIdx] + 1);
-    if (t->unkBF8[group][slot] < 0 || t->unkBF8[group][slot] >= 0x2000) {
-        t->unkBF8[group][slot] = 0;
+   back to 0 when it leaves 0 to 0x1FFF.
+   File 1 only. */
+void Enemy_DecayInterest(Thing *t, s32 unused, u8 divisorIdx, u8 group, u8 slot) {
+    t->interest[group][slot] = t->interest[group][slot] - (s16)(0x9C4 / D_006FB4C0[divisorIdx] + 1);
+    if (t->interest[group][slot] < 0 || t->interest[group][slot] >= 0x2000) {
+        t->interest[group][slot] = 0;
     }
 }
 #endif

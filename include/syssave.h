@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* The system save (D_00301D60), as far as the demo menus and SUBMAIN's record lookups read it. File 2
+/* The system save (gSystemSave), as far as the demo menus and SUBMAIN's record lookups read it. File 2
    lays it out differently: only the members its code here uses are declared. */
 
 #ifdef VERSION_F2
@@ -65,14 +65,15 @@ typedef struct {
 typedef struct {
     s32 value;              /* 0x0000: the points records are bought with */
     u8 unk4[0x24 - 4];
-    s32 unk24[3][10];       /* 0x0024: per D_00306645, a bit per description (decode_special_item_text); 3 is not proven */
+    s32 unk24[3][10];       /* 0x0024: per D_00306645, a bit per description (decode_description_name); 3 is not proven
+                               */
     u8 unk9C[0x51C - 0x9C];
     s32 itemBits[5][2];     /* 0x051C: per scenario, a bit per item found (func_0034D610) */
     u8 unk544[0x69C - 0x544];
     u8 itemCount[5];        /* 0x069C: per scenario, how many items it has */
     u8 unk6A1[0x6CC - 0x6A1];
     SaveBlock file[2];      /* 0x06CC */
-    u32 unk4094[8];         /* 0x4094: a bit per document found (func_0034DFD0) */
+    u32 unk4094[8];         /* 0x4094: a bit per document found (add_found_documents_to_save) */
     u8 unk40B4[0x40F4 - 0x40B4];
     u32 seen[3][8];         /* 0x40F4: per character, a bit per record */
     u8 unk4154[0x41B4 - 0x4154];
@@ -80,7 +81,7 @@ typedef struct {
 } SystemSave;
 #endif
 
-extern SystemSave D_00301D60;
+extern SystemSave gSystemSave;
 
 /* v held between 0 and 100. */
 #define PERCENT(v) ((v) < 0 ? 0 : (v) > 100 ? 100 : (v))

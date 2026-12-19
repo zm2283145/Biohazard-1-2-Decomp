@@ -5,7 +5,7 @@
 #include "object.h"
 #include "script.h"
 #include "gamedecl.h"
-extern RoomObjRec D_00395720[];
+extern RoomObjRec gRoomObjects[];
 s8 func_0068B420(RoomObjRec *r);
 s8 f2_func_0068B4E0(RoomObjRec *r);
 s8 func_0068B590(RoomObjRec *r);
@@ -14,14 +14,15 @@ void func_00689A90(void);
 
 /* Tests the grid edge next to a room object in the direction the mask picks (1, 2, 4 or 8, of the sides the object
    allows): 1 when the object can go there, 0 when not, when it is not in use, is flagged 0x10, has someone on it (0x19)
-   or has nothing at 0x25. */
+   or has nothing at 0x25.
+   File 2 only. */
 s8 func_0068B2E0(s32 id, s32 sides) {
     s8 free;
     RoomObjRec *r;
     s32 mask;
 
     free = 0;
-    r = &D_00395720[(u8)id & 0x1F];
+    r = &gRoomObjects[(u8)id & 0x1F];
     if (r->used == 0 || (mask = sides & 0xFF) == 0) {
         return 0;
     }

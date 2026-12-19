@@ -1,9 +1,12 @@
 // cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* FILE 2 ONLY | game > not sorted yet > not_sorted_yet_31_f2.c */
-/* Not sorted yet. */
+/* File 2 code that has no folder of its own yet. It holds effect updates and starters, the motion-event functions of
+ * the characters' motion sets 3, 4, 5, 6 and 8 (dispatch_ce_three... to dispatch_ce_eight..., called from
+ * dispatch_actor_ce_effect for motion set 3 to 8), the NPC's walking way 1 (Npc_WayWalkTo), the door zone's touch
+ * (DoorZone_TouchPrompt), the sweep of a contact point against the actors and the room and the room's difficulty cell
+ * fill. */
 
 #include "common.h"
-#include "contact_basis.h"
 #include "object.h"
 #include "effect.h"
 #include "thing.h"
@@ -70,28 +73,29 @@ typedef struct {
 extern f32 D_00239D5C;
 extern f32 D_00239CCC;
 extern f32 D_00476E08[];
-void func_00620530(Obj250L *e);
-void release_render_work_child_matrix_records_candidate(Obj250L *e);
-s8 sample_child_transform_into_matrix_work_candidate(Obj250L *e, void *part, s16 id);
-void adjust_child_position_relative_to_camera_candidate(f32 dist, Obj250L *e, void *part);
+s32 Effect_Free(Obj250L *p);
+void Effect_ReleaseParts(Obj250L *e);
+s32 Effect_SamplePartPose(Obj250L *e, void *part, s32 id);
+void Effect_PushPartTowardCamera(f32 dist, Obj250L *e, void *part);
 s32 query_grid_b_first_list_with_triangle_segment_hit_candidate(f32 *prev, f32 *cur, f32 *a, f32 *b, s32 c, s32 d,
     u8 *kind);
-Obj250L *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s16 id,
+Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id,
     s32 variant, s32 flags);
 void request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present(Thing *t, s32 a, f32 *pos);
-Obj250L *allocate_actor_owned_surface_effect_from_mode_table_candidate(Thing *t, s32 kind, f32 *pos);
+Obj250L *Effect_SpawnSurfaceEffect(Thing *t, s32 kind, f32 *pos);
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 void build_render_work_matrix_from_short_angles_and_position_candidate(SpinFx *e);
-void func_00346CD0(s16 *angle, f32 *from, f32 *to);
+void Geom_PitchAndHeadingTo(s16 *angle, f32 *from, f32 *to);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 id, u8 flag);
 void func_00548520(void *owner, void *fx, s32 a, s32 b, s32 c);
-void func_005524F0(Thing *t, f32 *m, f32 *pos, s16 *rot, s32 a, s32 b);
+void Shot_Create();
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void request_spatial_actor_sound_bank12(void *owner, s32 a, s32 b);
 void add_rotated_local_velocity_to_pose_work_xyz(Obj250L *t);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(void *w);
 
-/* match: IdU32 is an identity inline; it makes the model pointer load after the node shift. */
+/* match: IdU32 is an identity inline; it makes the model pointer load after the node shift.
+   File 2 only. */
 static inline u32 IdU32(u32 v) {
     return v;
 }
@@ -128,9 +132,9 @@ typedef struct {
     u8 pad10[0x115 - 0x10];
     u8 flags;           /* 0x115 */
 } FlagFx;
-extern DelaySlot D_003FFCA0[];
-extern u32 D_0048AD90[];        /* the event flags */
-extern u8 D_0023BF7C;
+extern DelaySlot gEnemyPool[];
+extern u32 gEventFlags[];        /* the event flags */
+extern u8 gFrameStep;
 extern u32 D_00718200[];
 void EvFlag_PutAsOurs(s32 id, s32 on);
 
@@ -139,7 +143,7 @@ void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed);
 void MotEvent_Sound(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
 void create_class_two_actor_callback(s32 frame, DrawObjFull *o, f32 speed);
 void emit_actor_1b8c70_event_on_frame_crossing_candidate(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
-void func_0056AB70(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
+void Actor_SoundAtFrame(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
 void func_0056AC10(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
 
 typedef struct {
@@ -157,7 +161,7 @@ typedef struct {
     f32 scale;          /* 0x08 */
     u8 unkC[8];
 } NpcModelScale;
-extern NpcModelScale D_006E2490[];
+extern NpcModelScale gNpcModelTable[];
 extern f32 D_00239E8C;
 extern f32 D_00239E90;
 u8 Char_GetStepToward(DrawObjFull *o, f32 *to, s16 tol);
@@ -239,21 +243,26 @@ typedef struct {
 s32 func_0054A860(f32 r, ContactRec *rec, f32 *prev, f32 *cur);
 s32 query_grid_a_radius_contact_with_fixed_two_by_two_neighborhood_candidate(f32 r, f32 *prev, f32 *cur, f32 *hit,
     f32 *nrm, u32 mask, s32 b, u32 *flags);
+void Eff_SpawnPlayerHitByFloor(ContactRec *rec, f32 *a, f32 *b, f32 *c,
+    s32 kind);
 
 extern u8 D_004747C1[];
 extern s16 D_004776E0[][32];
 
+/* File 2 only. */
 static inline s32 IdS32(s32 v) {
     return v;
 }
 
+/* File 2 only. */
 static inline f32 IdF32(f32 v) {
     return v;
 }
 
-/* Plays the effect's start sound once, then casts a segment 30 units down from pos onto the floor; on the first hit it
-   marks the effect and starts the splash child where the segment ended. */
-void func_00547E10(Obj250L *e, f32 *pos) {
+/* Plays the effect's start sound once, then casts a short segment downward. On the first hit it marks the effect as
+   landed and starts a splash effect there.
+   File 2 only. */
+void Effect_StartSplashOnFloorHit(Obj250L *e, f32 *pos) {
     s32 kind;
     Thing *actor = *(Thing **)e->unk28;
     Vec3 trans;
@@ -262,27 +271,28 @@ void func_00547E10(Obj250L *e, f32 *pos) {
     Vec3 from;
     Vec3 hit;
 
-    if (e->unk10 == 0 && e->unk12 != 0) {
-        request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present(actor, e->unk12, pos);
+    if (e->timer2 == 0 && e->timer3 != 0) {
+        request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_present(actor, e->timer3, pos);
     }
-    if (e->unk8[3] == 0) {
-        flmatGetTrans(&trans.x, (f32 *)&e->unk50);
+    if (e->act[3] == 0) {
+        flmatGetTrans(&trans.x, (f32 *)&e->mtxCopy);
         to = *(Vec3 *)pos;
         from = *(Vec3 *)pos;
         to.y -= 30.0f;
         if (query_grid_b_first_list_with_triangle_segment_hit_candidate(&from.x, &to.x, &trans.x, &normal.x, 0, 0, (u8 *)&kind) != 0) {
-            e->unk8[3] = 1;
+            e->act[3] = 1;
             hit.x = pos[0];
             hit.y = 3.0f + trans.y;
             hit.z = pos[2];
-            create_child_render_work_with_default_callback_tail_adapter_candidate(NULL, &hit.x, 0xFFFF, 0x6A, 0, 0x1A193);
-            e->unk8[2] = 1;
+            Effect_SpawnStandard(NULL, &hit.x, 0xFFFF, 0x6A, 0, 0x1A193);
+            e->act[2] = 1;
         }
     }
 }
 
 /* Moves a spinning particle: its rotation, its offset (turned by the spin angle) around the base position, the offset's
-   speed and its acceleration; once its delay has run out it fades out and ends. */
+   speed and its acceleration; once its delay has run out it fades out and ends.
+   File 2 only. */
 void Effect_UpdateSpinParticle(SpinFx *e) {
     f32 m[16];
     f32 rotated[3];
@@ -316,17 +326,17 @@ void Effect_UpdateSpinParticle(SpinFx *e) {
     }
 }
 
-/* Updates an effect with child records: its first frame takes the owner's value and copies its offset to its position;
-   each frame it samples every child (moving one that follows the camera) until its lifetime in unkE runs out, then it
-   is released. */
+/* Updates an effect that has several parts: the first frame takes the owner's value; each frame it samples every
+   part, pushes the ones that were sampled toward the camera, and frees the effect when its lifetime runs out.
+   File 2 only. */
 void update_camera_adjusted_effect(Obj250L *e) {
     PartList *list;
     s32 i;
 
-    switch (e->unk8[0]) {
+    switch (e->act[0]) {
     case 0:
-        e->unk8[0]++;
-        e->unk1 = 1;
+        e->act[0]++;
+        e->visible = 1;
         e->flags |= 0x8000;
         e->unk1F8 = *(s32 *)((u8 *)e->unk1F4 + 0x18);
         e->pos.x = e->ofs[0];
@@ -334,59 +344,62 @@ void update_camera_adjusted_effect(Obj250L *e) {
         e->pos.z = e->ofs[2];
         /* fall through */
     case 1:
-        e->unkE -= 2;
+        e->timer1 -= 2;
         list = (PartList *)e->partIds;
-        if (e->unkE < 0) {
+        if (e->timer1 < 0) {
             if (e->flags & 0x2000) {
-                release_render_work_child_matrix_records_candidate(e);
+                Effect_ReleaseParts(e);
             }
-            func_00620530(e);
+            Effect_Free(e);
             return;
         }
         for (i = 0; i < e->nparts; i++) {
             void *part = list->part[i];
-            u8 sampled = sample_child_transform_into_matrix_work_candidate(e, part, list->id[i]);
+            u8 sampled = Effect_SamplePartPose(e, part, list->id[i]);
 
             e->unkF4[i] = sampled;
             if (sampled != 0) {
-                adjust_child_position_relative_to_camera_candidate(15.0f, e, part);
+                Effect_PushPartTowardCamera(15.0f, e, part);
             }
         }
-        e->unk10 += 2;
+        e->timer2 += 2;
         break;
     case 2:
         break;
     }
 }
 
-/* Keeps the enemy from being hit and counts its timer down; after it has passed zero, sets event flag 0x2C as ours
-   unless it is set already. */
-void func_005511A0(Thing *t) {
+/* Keeps the enemy from being hit and counts its timer down. When the timer has passed zero it raises event flag
+   0x2C as ours, unless that flag is up already.
+   File 2 only. */
+void Enemy_RaiseEventFlagWhenTimeUp(Thing *t) {
     s32 left;
 
-    t->unk32 = 0xFF;
-    left = FIELD(t, s16, 0x10);
+    t->noHitTimer = 0xFF;
+    left = t->timer2;
     left--;
-    FIELD(t, s16, 0x10) = left;
-    if ((s16)left < 0 && !(D_0048AD90[1] & 0x1000)) {
+    t->timer2 = left;
+    if ((s16)left < 0 && !(gEventFlags[1] & 0x1000)) {
         EvFlag_PutAsOurs(0x2C, 1);
     }
 }
 
-/* Resets the delay of every active thing of kind 0xB or 0xE in the room pool to one second of frames. */
-void func_005512F0(void) {
+/* Resets the delay of every active enemy of type 0xB or 0xE in the room's pool to one second.
+   File 2 only. */
+void Enemy_ResetKindBAndEDelays(void) {
     s32 i;
-    DelaySlot *t = D_003FFCA0;
+    DelaySlot *t = gEnemyPool;
 
     for (i = 0; i < 50; i++, t++) {
         if (t->active != 0 && (t->kind == 0xB || t->kind == 0xE)) {
-            t->delay = 60 / D_0023BF7C;
+            t->delay = 60 / gFrameStep;
         }
     }
 }
 
-/* Launches a pose effect in an arc toward the selected actor (state 0), then moves it along the arc until it reaches
-   the floor (state 1): there it makes a sound, emits four landing children and ends. */
+/* An effect that is thrown in an arc toward the chosen target. Once it reaches the floor it plays a sound, makes
+   four shots and ends.
+   File 2 only. */
 void launch_pose_arc_toward_selected_actor_then_emit_four_landing_children(PoseFx *e) {
     u8 kind;
     s16 angle[4];
@@ -403,7 +416,7 @@ void launch_pose_arc_toward_selected_actor_then_emit_four_landing_children(PoseF
         e->acc[0] = 0;
         e->acc[1] = D_00239D5C;
         e->acc[2] = D_00239CCC;
-        func_00346CD0(angle, D_00476E08, e->pos);
+        Geom_PitchAndHeadingTo(angle, D_00476E08, e->pos);
         e->rot[1] = angle[1];
         e->rot[0] = 0;
         e->rot[2] = 0;
@@ -425,7 +438,7 @@ void launch_pose_arc_toward_selected_actor_then_emit_four_landing_children(PoseF
             e->pos[1] = e->floor;
             request_spatial_actor_sound_bank12(e->owner, 7, 0);
             for (i = 0; i < 4; i++) {
-                func_005524F0(e->target, e->mtx, e->pos, e->rot, 3, (u8)i);
+                Shot_Create(e->target, e->mtx, e->pos, e->rot, 3, (u8)i);
             }
             e->flags |= 1;
             clear_pose_work_active_and_render_flags_then_return_pool_record(e);
@@ -434,7 +447,8 @@ void launch_pose_arc_toward_selected_actor_then_emit_four_landing_children(PoseF
     }
 }
 
-/* Waits `wait` frames, then ends the task once its bit in the flag words at the start of D_0048AC10 is set. */
+/* A task that waits a number of frames and then ends as soon as its event flag is set.
+   File 2 only. */
 void func_005542A0(FlagFx *e) {
     switch (e->state) {
     case 0:
@@ -454,9 +468,11 @@ void func_005542A0(FlagFx *e) {
     }
 }
 
-/* Tells whether id has its bit in D_00718200; in scenes 0x15 to 0x17 only 0x29 and 0x2B count. */
-s32 func_0057E6D0(s32 id) {
-    if (D_00306590.scenario >= 0x15 && D_00306590.scenario < 0x18) {
+/* Tells whether an enemy type may appear: its bit is set in the allowed table. In the three showdown scenarios only
+   types 0x29 and 0x2B count.
+   File 2 only. */
+s32 Enemy_IsTypeAllowed(s32 id) {
+    if (gOptions.scenario >= 0x15 && gOptions.scenario < 0x18) {
         if (id == 0x29 || id == 0x2B) {
             return 1;
         }
@@ -465,38 +481,40 @@ s32 func_0057E6D0(s32 id) {
     return ((1 << (id & 0x1F)) & D_00718200[id >> 5]) != 0;
 }
 
-/* Plays the footsteps, sounds, attacks and effects of the motions 0x65 to 0x68, 0x12C to 0x135, 0x172 and 0x174, and
-   the footsteps of the second motions 0x11F, 0x120, 0x17A and 0x17B. */
+/* Plays the sounds, footsteps, attacks and effects for the characters whose motion set is 3, as the frames of each
+   motion pass: motions 0x65 to 0x68, 0x12C to 0x135, 0x172 and 0x174, and the footsteps of some second-layer
+   motions.
+   File 2 only. */
 void dispatch_ce_three_motion_indexed_surface(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x65:
-        func_0056AB70(34, o, 0, 0, speed);
-        func_0056AB70(72, o, 0, 0, speed);
-        func_0056AB70(110, o, 0, 0, speed);
+        Actor_SoundAtFrame(34, o, 0, 0, speed);
+        Actor_SoundAtFrame(72, o, 0, 0, speed);
+        Actor_SoundAtFrame(110, o, 0, 0, speed);
         MotEvent_Effect(34, o, 6, 129, 0, speed);
         MotEvent_Effect(72, o, 6, 130, 0, speed);
         MotEvent_Effect(110, o, 6, 129, 0, speed);
         break;
     case 0x66:
-        func_0056AB70(28, o, 0, 0, speed);
-        func_0056AB70(70, o, 0, 0, speed);
-        func_0056AB70(114, o, 0, 0, speed);
-        func_0056AB70(160, o, 0, 0, speed);
+        Actor_SoundAtFrame(28, o, 0, 0, speed);
+        Actor_SoundAtFrame(70, o, 0, 0, speed);
+        Actor_SoundAtFrame(114, o, 0, 0, speed);
+        Actor_SoundAtFrame(160, o, 0, 0, speed);
         MotEvent_Effect(28, o, 6, 65, 0, speed);
         MotEvent_Effect(70, o, 6, 66, 0, speed);
         MotEvent_Effect(114, o, 6, 65, 0, speed);
         MotEvent_Effect(160, o, 6, 66, 0, speed);
         break;
     case 0x67:
-        func_0056AB70(28, o, 1, 0, speed);
-        func_0056AB70(54, o, 1, 0, speed);
+        Actor_SoundAtFrame(28, o, 1, 0, speed);
+        Actor_SoundAtFrame(54, o, 1, 0, speed);
         MotEvent_Sound(58, o, 2, 8, speed);
         MotEvent_Effect(28, o, 6, 129, 0, speed);
         MotEvent_Effect(54, o, 6, 130, 0, speed);
         break;
     case 0x68:
-        func_0056AB70(8, o, 0, 0, speed);
-        func_0056AB70(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(8, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
         break;
     case 0x12C:
         MotEvent_Sound(4, o, 2, 8, speed);
@@ -504,41 +522,41 @@ void dispatch_ce_three_motion_indexed_surface(DrawObjFull *o, f32 speed) {
     case 0x130:
         MotEvent_Sound(22, o, 2, 3, speed);
         MotEvent_Attack(30, o, 0, 122, speed);
-        func_0056AB70(48, o, 0, 0, speed);
-        func_0056AB70(96, o, 0, 0, speed);
+        Actor_SoundAtFrame(48, o, 0, 0, speed);
+        Actor_SoundAtFrame(96, o, 0, 0, speed);
         break;
     case 0x133:
-        func_0056AB70(38, o, 0, 0, speed);
-        func_0056AB70(70, o, 0, 0, speed);
+        Actor_SoundAtFrame(38, o, 0, 0, speed);
+        Actor_SoundAtFrame(70, o, 0, 0, speed);
         emit_actor_1b8c70_event_on_frame_crossing_candidate(18, o, 0, 1, speed);
         MotEvent_Sound(18, o, 2, 3, speed);
         MotEvent_Attack(12, o, 2, 0, speed);
         MotEvent_Attack(20, o, 3, 0, speed);
         break;
     case 0x134:
-        func_0056AB70(24, o, 0, 0, speed);
-        func_0056AB70(74, o, 0, 0, speed);
-        func_0056AB70(102, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(74, o, 0, 0, speed);
+        Actor_SoundAtFrame(102, o, 0, 0, speed);
         emit_actor_1b8c70_event_on_frame_crossing_candidate(18, o, 0, 1, speed);
         MotEvent_Sound(18, o, 2, 3, speed);
         MotEvent_Attack(18, o, 2, 0, speed);
         MotEvent_Attack(38, o, 3, 0, speed);
         break;
     case 0x135:
-        func_0056AB70(28, o, 0, 0, speed);
-        func_0056AB70(30, o, 0, 0, speed);
-        func_0056AB70(82, o, 0, 0, speed);
+        Actor_SoundAtFrame(28, o, 0, 0, speed);
+        Actor_SoundAtFrame(30, o, 0, 0, speed);
+        Actor_SoundAtFrame(82, o, 0, 0, speed);
         emit_actor_1b8c70_event_on_frame_crossing_candidate(30, o, 0, 1, speed);
         MotEvent_Sound(30, o, 2, 3, speed);
         MotEvent_Attack(28, o, 2, 0, speed);
         MotEvent_Attack(38, o, 3, 0, speed);
         break;
     case 0x172:
-        func_0056AB70(16, o, 0, 0, speed);
-        func_0056AB70(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(16, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
         break;
     case 0x174:
-        func_0056AB70(20, o, 0, 0, speed);
+        Actor_SoundAtFrame(20, o, 0, 0, speed);
         break;
     }
     switch (o->unk1F2) {
@@ -561,36 +579,37 @@ void dispatch_ce_three_motion_indexed_surface(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Plays the footsteps, sounds, attacks and effects of the motions 0x65 to 0x68, 0x125 and 0x12C to 0x130; motion 0x12C
-   starts with one of two sounds at random. */
+/* Plays the sounds, footsteps, attacks and effects for the characters whose motion set is 4: motions 0x65 to 0x68,
+   0x125 and 0x12C to 0x130. Motion 0x12C starts with one of two sounds at random.
+   File 2 only. */
 void dispatch_ce_four_motion_indexed_surface(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x65:
-        func_0056AB70(34, o, 0, 0, speed);
-        func_0056AB70(76, o, 0, 0, speed);
+        Actor_SoundAtFrame(34, o, 0, 0, speed);
+        Actor_SoundAtFrame(76, o, 0, 0, speed);
         MotEvent_Effect(34, o, 6, 129, 0, speed);
         MotEvent_Effect(76, o, 6, 130, 0, speed);
         break;
     case 0x66:
-        func_0056AB70(28, o, 0, 0, speed);
-        func_0056AB70(70, o, 0, 0, speed);
-        func_0056AB70(114, o, 0, 0, speed);
-        func_0056AB70(160, o, 0, 0, speed);
+        Actor_SoundAtFrame(28, o, 0, 0, speed);
+        Actor_SoundAtFrame(70, o, 0, 0, speed);
+        Actor_SoundAtFrame(114, o, 0, 0, speed);
+        Actor_SoundAtFrame(160, o, 0, 0, speed);
         MotEvent_Effect(28, o, 6, 65, 0, speed);
         MotEvent_Effect(70, o, 6, 66, 0, speed);
         MotEvent_Effect(114, o, 6, 65, 0, speed);
         MotEvent_Effect(160, o, 6, 66, 0, speed);
         break;
     case 0x67:
-        func_0056AB70(20, o, 1, 0, speed);
-        func_0056AB70(42, o, 1, 0, speed);
+        Actor_SoundAtFrame(20, o, 1, 0, speed);
+        Actor_SoundAtFrame(42, o, 1, 0, speed);
         MotEvent_Sound(54, o, 2, 8, speed);
         MotEvent_Effect(20, o, 6, 129, 0, speed);
         MotEvent_Effect(42, o, 6, 130, 0, speed);
         break;
     case 0x68:
-        func_0056AB70(8, o, 0, 0, speed);
-        func_0056AB70(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(8, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
         break;
     case 0x125:
         create_class_two_actor_callback(0, o, speed);
@@ -603,10 +622,10 @@ void dispatch_ce_four_motion_indexed_surface(DrawObjFull *o, f32 speed) {
         } else {
             MotEvent_Sound(0, o, 0, 19, speed);
         }
-        func_0056AB70(32, o, 2, 0, speed);
+        Actor_SoundAtFrame(32, o, 2, 0, speed);
         break;
     case 0x12D:
-        func_0056AB70(40, o, 0, 0, speed);
+        Actor_SoundAtFrame(40, o, 0, 0, speed);
         break;
     case 0x12E:
         emit_actor_1b8c70_event_on_frame_crossing_candidate(30, o, 0, 1, speed);
@@ -633,42 +652,43 @@ void dispatch_ce_four_motion_indexed_surface(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Plays the footsteps, sounds, attacks and effects of the motions 0x65 to 0x68 and 0x12D, whose attack depends on the
-   action step. */
+/* Plays the sounds, footsteps, attacks and effects for the characters whose motion set is 5: motions 0x65 to 0x68
+   and 0x12D. The attack depends on the action step.
+   File 2 only. */
 void dispatch_ce_five_motion_events(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x65:
-        func_0056AB70(24, o, 0, 0, speed);
-        func_0056AB70(70, o, 0, 0, speed);
-        func_0056AB70(116, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(70, o, 0, 0, speed);
+        Actor_SoundAtFrame(116, o, 0, 0, speed);
         MotEvent_Effect(24, o, 6, 129, 0, speed);
         MotEvent_Effect(70, o, 6, 130, 0, speed);
         MotEvent_Effect(116, o, 6, 129, 0, speed);
         break;
     case 0x66:
-        func_0056AB70(26, o, 0, 0, speed);
-        func_0056AB70(72, o, 0, 0, speed);
-        func_0056AB70(118, o, 0, 0, speed);
-        func_0056AB70(162, o, 0, 0, speed);
+        Actor_SoundAtFrame(26, o, 0, 0, speed);
+        Actor_SoundAtFrame(72, o, 0, 0, speed);
+        Actor_SoundAtFrame(118, o, 0, 0, speed);
+        Actor_SoundAtFrame(162, o, 0, 0, speed);
         MotEvent_Effect(26, o, 6, 65, 0, speed);
         MotEvent_Effect(72, o, 6, 66, 0, speed);
         MotEvent_Effect(118, o, 6, 65, 0, speed);
         MotEvent_Effect(162, o, 6, 66, 0, speed);
         break;
     case 0x67:
-        func_0056AB70(30, o, 1, 0, speed);
-        func_0056AB70(54, o, 1, 0, speed);
+        Actor_SoundAtFrame(30, o, 1, 0, speed);
+        Actor_SoundAtFrame(54, o, 1, 0, speed);
         MotEvent_Sound(42, o, 2, 8, speed);
         MotEvent_Effect(30, o, 6, 129, 0, speed);
         MotEvent_Effect(54, o, 6, 130, 0, speed);
         break;
     case 0x68:
-        func_0056AB70(8, o, 0, 0, speed);
-        func_0056AB70(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(8, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
         break;
     case 0x12D:
-        func_0056AB70(22, o, 0, 0, speed);
-        func_0056AB70(68, o, 0, 0, speed);
+        Actor_SoundAtFrame(22, o, 0, 0, speed);
+        Actor_SoundAtFrame(68, o, 0, 0, speed);
         MotEvent_Sound(10, o, 2, 3, speed);
         if (o->act[1] == 15) {
             MotEvent_Attack(10, o, 0, 121, speed);
@@ -680,45 +700,46 @@ void dispatch_ce_five_motion_events(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Plays the footsteps, sounds, attacks and effects of the motions 0x65 to 0x68, 0x12C to 0x133, 0x172 and 0x174, and
-   the footsteps of the second motions 0x11F to 0x122, 0x17A and 0x17B. */
+/* Plays the sounds, footsteps, attacks and effects for the characters whose motion set is 6: motions 0x65 to 0x68,
+   0x12C to 0x133, 0x172 and 0x174.
+   File 2 only. */
 void dispatch_ce_six_primary(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x65:
-        func_0056AB70(46, o, 0, 0, speed);
-        func_0056AB70(102, o, 0, 0, speed);
+        Actor_SoundAtFrame(46, o, 0, 0, speed);
+        Actor_SoundAtFrame(102, o, 0, 0, speed);
         MotEvent_Effect(46, o, 6, 129, 0, speed);
         MotEvent_Effect(102, o, 6, 130, 0, speed);
         break;
     case 0x66:
-        func_0056AB70(26, o, 0, 0, speed);
-        func_0056AB70(72, o, 0, 0, speed);
-        func_0056AB70(118, o, 0, 0, speed);
-        func_0056AB70(162, o, 0, 0, speed);
+        Actor_SoundAtFrame(26, o, 0, 0, speed);
+        Actor_SoundAtFrame(72, o, 0, 0, speed);
+        Actor_SoundAtFrame(118, o, 0, 0, speed);
+        Actor_SoundAtFrame(162, o, 0, 0, speed);
         MotEvent_Effect(26, o, 6, 65, 0, speed);
         MotEvent_Effect(72, o, 6, 66, 0, speed);
         MotEvent_Effect(118, o, 6, 65, 0, speed);
         MotEvent_Effect(162, o, 6, 66, 0, speed);
         break;
     case 0x67:
-        func_0056AB70(20, o, 1, 0, speed);
-        func_0056AB70(42, o, 1, 0, speed);
+        Actor_SoundAtFrame(20, o, 1, 0, speed);
+        Actor_SoundAtFrame(42, o, 1, 0, speed);
         MotEvent_Sound(46, o, 2, 8, speed);
         MotEvent_Effect(20, o, 6, 129, 0, speed);
         MotEvent_Effect(42, o, 6, 130, 0, speed);
         break;
     case 0x68:
-        func_0056AB70(8, o, 0, 0, speed);
-        func_0056AB70(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(8, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
         break;
     case 0x172:
-        func_0056AB70(20, o, 0, 0, speed);
+        Actor_SoundAtFrame(20, o, 0, 0, speed);
         break;
     case 0x174:
-        func_0056AB70(16, o, 0, 0, speed);
+        Actor_SoundAtFrame(16, o, 0, 0, speed);
         break;
     case 0x12C:
-        func_0056AB70(14, o, 0, 0, speed);
+        Actor_SoundAtFrame(14, o, 0, 0, speed);
         MotEvent_Sound(16, o, 2, 3, speed);
         break;
     case 0x12D:
@@ -746,9 +767,9 @@ void dispatch_ce_six_primary(DrawObjFull *o, f32 speed) {
         MotEvent_Attack(38, o, 3, 0, speed);
         MotEvent_Attack(40, o, 0, 129, speed);
         MotEvent_Attack(46, o, 3, 0, speed);
-        func_0056AB70(32, o, 0, 0, speed);
-        func_0056AB70(104, o, 0, 0, speed);
-        func_0056AB70(118, o, 0, 0, speed);
+        Actor_SoundAtFrame(32, o, 0, 0, speed);
+        Actor_SoundAtFrame(104, o, 0, 0, speed);
+        Actor_SoundAtFrame(118, o, 0, 0, speed);
         break;
     case 0x131:
         emit_actor_1b8c70_event_on_frame_crossing_candidate(24, o, 0, 1, speed);
@@ -761,7 +782,7 @@ void dispatch_ce_six_primary(DrawObjFull *o, f32 speed) {
         MotEvent_Sound(16, o, 2, 3, speed);
         MotEvent_Attack(10, o, 2, 0, speed);
         MotEvent_Attack(28, o, 3, 0, speed);
-        func_0056AB70(64, o, 0, 0, speed);
+        Actor_SoundAtFrame(64, o, 0, 0, speed);
         break;
     case 0x133:
         emit_actor_1b8c70_event_on_frame_crossing_candidate(34, o, 0, 1, speed);
@@ -798,37 +819,39 @@ void dispatch_ce_six_primary(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Plays the footsteps, sounds, attacks and effects of the motions 0x65 to 0x68 and 0x12C to 0x131. */
+/* Plays the sounds, footsteps, attacks and effects for the characters whose motion set is 8: motions 0x65 to 0x68
+   and 0x12C to 0x131.
+   File 2 only. */
 void dispatch_ce_eight_motion_surface(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x65:
-        func_0056AB70(30, o, 0, 0, speed);
-        func_0056AB70(78, o, 0, 0, speed);
+        Actor_SoundAtFrame(30, o, 0, 0, speed);
+        Actor_SoundAtFrame(78, o, 0, 0, speed);
         MotEvent_Effect(30, o, 6, 129, 0, speed);
         MotEvent_Effect(78, o, 6, 130, 0, speed);
         break;
     case 0x66:
-        func_0056AB70(22, o, 0, 0, speed);
-        func_0056AB70(78, o, 0, 0, speed);
-        func_0056AB70(132, o, 0, 0, speed);
-        func_0056AB70(180, o, 0, 0, speed);
+        Actor_SoundAtFrame(22, o, 0, 0, speed);
+        Actor_SoundAtFrame(78, o, 0, 0, speed);
+        Actor_SoundAtFrame(132, o, 0, 0, speed);
+        Actor_SoundAtFrame(180, o, 0, 0, speed);
         MotEvent_Effect(22, o, 6, 65, 0, speed);
         MotEvent_Effect(78, o, 6, 66, 0, speed);
         MotEvent_Effect(132, o, 6, 65, 0, speed);
         MotEvent_Effect(180, o, 6, 66, 0, speed);
         break;
     case 0x67:
-        func_0056AB70(26, o, 1, 0, speed);
-        func_0056AB70(50, o, 1, 0, speed);
-        func_0056AB70(74, o, 1, 0, speed);
+        Actor_SoundAtFrame(26, o, 1, 0, speed);
+        Actor_SoundAtFrame(50, o, 1, 0, speed);
+        Actor_SoundAtFrame(74, o, 1, 0, speed);
         MotEvent_Sound(52, o, 2, 8, speed);
         MotEvent_Effect(26, o, 6, 129, 0, speed);
         MotEvent_Effect(50, o, 6, 130, 0, speed);
         MotEvent_Effect(74, o, 6, 129, 0, speed);
         break;
     case 0x68:
-        func_0056AB70(8, o, 0, 0, speed);
-        func_0056AB70(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(8, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
         break;
     case 0x6B:
     case 0x122:
@@ -841,46 +864,47 @@ void dispatch_ce_eight_motion_surface(DrawObjFull *o, f32 speed) {
         break;
     case 0x12C:
         MotEvent_Sound(10, o, 0, 16, speed);
-        func_0056AB70(14, o, 0, 0, speed);
-        func_0056AB70(16, o, 0, 0, speed);
-        func_0056AB70(32, o, 4, 0, speed);
+        Actor_SoundAtFrame(14, o, 0, 0, speed);
+        Actor_SoundAtFrame(16, o, 0, 0, speed);
+        Actor_SoundAtFrame(32, o, 4, 0, speed);
         break;
     case 0x12D:
-        func_0056AB70(4, o, 4, 0, speed);
-        func_0056AB70(8, o, 4, 0, speed);
-        func_0056AB70(22, o, 4, 0, speed);
-        func_0056AB70(36, o, 4, 0, speed);
-        func_0056AB70(48, o, 4, 0, speed);
-        func_0056AB70(62, o, 4, 0, speed);
+        Actor_SoundAtFrame(4, o, 4, 0, speed);
+        Actor_SoundAtFrame(8, o, 4, 0, speed);
+        Actor_SoundAtFrame(22, o, 4, 0, speed);
+        Actor_SoundAtFrame(36, o, 4, 0, speed);
+        Actor_SoundAtFrame(48, o, 4, 0, speed);
+        Actor_SoundAtFrame(62, o, 4, 0, speed);
         break;
     case 0x12E:
-        func_0056AB70(12, o, 0, 0, speed);
-        func_0056AB70(30, o, 0, 0, speed);
-        func_0056AB70(42, o, 0, 0, speed);
+        Actor_SoundAtFrame(12, o, 0, 0, speed);
+        Actor_SoundAtFrame(30, o, 0, 0, speed);
+        Actor_SoundAtFrame(42, o, 0, 0, speed);
         break;
     case 0x12F:
         MotEvent_Sound(6, o, 2, 3, speed);
-        func_0056AB70(24, o, 0, 0, speed);
-        func_0056AB70(34, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(34, o, 0, 0, speed);
         MotEvent_Attack(8, o, 0, 127, speed);
         MotEvent_Attack(16, o, 3, 0, speed);
         break;
     case 0x130:
         MotEvent_Sound(28, o, 2, 3, speed);
-        func_0056AB70(46, o, 0, 0, speed);
-        func_0056AB70(62, o, 0, 0, speed);
+        Actor_SoundAtFrame(46, o, 0, 0, speed);
+        Actor_SoundAtFrame(62, o, 0, 0, speed);
         MotEvent_Attack(28, o, 0, 128, speed);
         MotEvent_Attack(40, o, 3, 0, speed);
         break;
     case 0x131:
-        func_0056AB70(8, o, 0, 0, speed);
-        func_0056AB70(26, o, 0, 0, speed);
-        func_0056AB70(46, o, 0, 0, speed);
+        Actor_SoundAtFrame(8, o, 0, 0, speed);
+        Actor_SoundAtFrame(26, o, 0, 0, speed);
+        Actor_SoundAtFrame(46, o, 0, 0, speed);
         break;
     }
 }
 
-/* Turns the character toward the point in unkFDC (mode 2: away from it), eased, at most 0x400 a frame. */
+/* Turns the character toward its walk goal (mode 2: away from it), eased, by at most 0x400 a frame.
+   File 2 only. */
 void Char_TurnToward(DrawObjFull *o, s32 mode) {
     u16 step;
     u16 target;
@@ -890,15 +914,15 @@ void Char_TurnToward(DrawObjFull *o, s32 mode) {
     switch (mode) {
     case 0:
         step = 0x400;
-        target = func_00346C50(o->unk38, &o->unkFDC[1]);
+        target = func_00346C50(o->pos, &o->walkGoal[1]);
         break;
     case 1:
         step = 0x400;
-        target = func_00346C50(o->unk38, &o->unkFDC[1]);
+        target = func_00346C50(o->pos, &o->walkGoal[1]);
         break;
     case 2:
         step = 0x400;
-        target = func_00346C50(o->unk38, &o->unkFDC[1]) + 0x8000;
+        target = func_00346C50(o->pos, &o->walkGoal[1]) + 0x8000;
         break;
     }
     d = (u32)((s16)((target - o->unk92) & 0xFFFF) *
@@ -914,8 +938,9 @@ void Char_TurnToward(DrawObjFull *o, s32 mode) {
     }
 }
 
-/* Way 1: walks to the point in unkFDC (Char_GetStepToward picks the step: 3 walking on, 1 and 2 turning, 0x15 ...),
-   then stands once within 20 units of it. */
+/* The NPC's walking way 1: walks to its walk goal (the step function picks walking on or turning) and stands once
+   it is within 20 units.
+   File 2 only. */
 void Npc_WayWalkTo(DrawObjFull *o) {
     u8 old = o->act[1];
 
@@ -925,7 +950,7 @@ void Npc_WayWalkTo(DrawObjFull *o) {
     case 1:
         o->wayStep++;
         o->act[0] = 1;
-        o->act[1] = Char_GetStepToward(o, &o->unkFDC[1], 0x600);
+        o->act[1] = Char_GetStepToward(o, &o->walkGoal[1], 0x600);
         switch (o->act[1]) {
         case 3:
             o->wayStep = 4;
@@ -949,7 +974,7 @@ void Npc_WayWalkTo(DrawObjFull *o) {
     case 2:
         Char_RunKindStep(o);
         o->act[0] = 1;
-        o->act[1] = Char_GetStepToward(o, &o->unkFDC[1], 0x600);
+        o->act[1] = Char_GetStepToward(o, &o->walkGoal[1], 0x600);
         if (o->act[1] == 3) {
             o->wayStep = 4;
             o->act[3] = 0;
@@ -967,7 +992,7 @@ void Npc_WayWalkTo(DrawObjFull *o) {
         }
         break;
     case 4:
-        if (Char_GetFloorDistance(o, &o->unkFDC[1]) < 20.0f) {
+        if (Char_GetFloorDistance(o, &o->walkGoal[1]) < 20.0f) {
             o->unkFCC = 0;
         }
         Char_TurnToward(o, 0);
@@ -976,57 +1001,60 @@ void Npc_WayWalkTo(DrawObjFull *o) {
     }
 }
 
-/* A character stands on a door's trigger zone: by its kind it gets the door's prompt (message, heading and model) and,
-   for the local player, the room change and the zone's seen flag; once, a door with a call flag reports it to the
-   session. */
+/* A character stands on a door's zone. By its type the character gets the door's prompt (message, heading and walk-
+   on distance); for the player we control the zone also starts the room change and marks the door as seen. A door
+   with a call flag reports it once to the session.
+   File 2 only. */
 void DoorZone_TouchPrompt(DoorTouch *z) {
     DoorEntry *door = z->door;
     DrawObjFull *who = z->who;
 
     switch (who->type) {
     case 0:
-        if (who->kind != D_0048BF60.unk1D) {
+        if (who->kind != gGame.playerNo) {
             return;
         }
         if (is_locally_controlled_actor(who) != 0) {
-            D_00306590.unk20 = D_00306590.scenario;
-            D_00306590.unk22 = door->room2;
-            D_0048BF60.unk35 = door->id2;
-            D_0048BF60.unk37 = 5;
-            D_0048AFB0[D_00306590.unk1C][1] |= (u16)(1 << door->id);
+            gOptions.unk20 = gOptions.scenario;
+            gOptions.nextRoom = door->room2;
+            gGame.unk35 = door->id2;
+            gGame.unk37 = 5;
+            gRoomState[gOptions.room][1] |= (u16)(1 << door->id);
         }
-        who->unkACC = 140.0f;
-        who->unkAB9 = D_0023A8F0[z->type] + 0x1F;
-        who->unkAB8 = 1;
-        who->unkABA = 1;
-        who->unkAD0 = door->id;
+        who->walkOn = 140.0f;
+        who->doorAction = D_0023A8F0[z->type] + 0x1F;
+        who->doorPending = 1;
+        who->atDoor = 1;
+        who->doorId = door->id;
         who->unkAD1 = 0xFF;
         break;
     case 1:
         return;
     case 2:
-        who->unkAB9 = 7;
-        who->unkAB8 = 1;
-        who->unkACC = 168.0f;
+        who->doorAction = 7;
+        who->doorPending = 1;
+        who->walkOn = 168.0f;
         who->unkAD1 = 0xFF;
         break;
     }
-    who->unkAC8 = (door->dir - 0x8000) & 0xFFFF;
-    who->unkABB = door->model;
-    if (who->type == 0 && who->kind == D_0048BF60.unk1D && door->call == 1) {
+    who->standHeading = (door->dir - 0x8000) & 0xFFFF;
+    who->doorModel = door->model;
+    if (who->type == 0 && who->kind == gGame.playerNo && door->call == 1) {
         door->call = -1;
         set_missing_session_flag((door->callArg & 0xF000) >> 12, door->callArg & 0x1FF);
     }
 }
 #ifdef NON_MATCHING
 
-/* REG-ONLY, 13 words, 9 attempts: z and who swap saved registers (s0/s1). */
-/* Marks the character on a touch zone with the zone's id and value, unless it already holds this id with flag 0x1000000. */
-void func_0059BF30(Touch *z) {
+/* Marks the character standing in a zone with the zone's id and value, unless it already holds that id with the
+   zone flag set.
+   File 2 only. */
+/* match: the original keeps the zone and the character in swapped saved registers (s0 and s1); nine source forms did not reproduce that. */
+void Zone_MarkTouchingCharacter(Touch *z) {
     DrawObjFull *who = z->who;
 
-    if (func_0068ABA0(z->id, who->unk38, who->kind) != 0) {
-        if (!(who->unkBA0 & 0x01000000) || ((TouchedView *)who)->unkCC0 != z->id) {
+    if (func_0068ABA0(z->id, who->pos, who->kind) != 0) {
+        if (!(who->status & 0x01000000) || ((TouchedView *)who)->unkCC0 != z->id) {
             ((TouchedView *)who)->unkC84 = 1;
             ((TouchedView *)who)->unkC85 = 1;
             ((TouchedView *)who)->unkC86 = z->value;
@@ -1036,29 +1064,31 @@ void func_0059BF30(Touch *z) {
 }
 #endif
 
-/* While the head bone is more than D_00239E8C above the feet, sets the root bone's 0x74 by how far, scaled by unkAA8
-   and the character's size (never below the scaled unkAA8). */
+/* While the head bone is higher above the feet than a limit, lowers the model's root bone by the excess, scaled by
+   the character's size, so that tall poses stay on the floor.
+   File 2 only. */
 void adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate(DrawObjFull *o) {
     ModelBones *b;
     f32 h;
     f32 s;
     f32 v;
 
-    if (D_0048BF60.unk28 && o->unkB40 == 1) {
+    if (gGame.unk28 && o->unkB40 == 1) {
         return;
     }
     b = (ModelBones *)&o->model->unk0[0x820];
-    h = FIELD(b->unk54, f32, 0x34) - o->unk38[1] - D_00239E8C;
+    h = FIELD(b->unk54, f32, 0x34) - o->pos[1] - D_00239E8C;
     if (h <= 0.0f) {
         return;
     }
     switch (o->type) {
     case 0:
     case 1:
-        s = o->unkAA8 * (o->unkB4[1] / (o->unkBB4 ? D_006E2490[o->unkBB4 - 1].scale : D_006E6CB0[o->unkB98][0]));
+        s = o->gravity * (o->scale[1] / (o->npcModel ? gNpcModelTable[o->npcModel - 1].scale
+                : gCharacterScales[o->character][0]));
         break;
     case 2:
-        s = o->unkAA8;
+        s = o->gravity;
         break;
     default:
         s = 0.0f;
@@ -1071,8 +1101,9 @@ void adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_c
     FIELD(b->unk4, f32, 0x74) = v;
 }
 
-/* Clears a 12-byte local buffer; nothing reads it afterwards. */
-void func_005A8840(void) {
+/* Clears a 12-byte local buffer that nothing reads afterwards, so it does nothing the game can see.
+   File 2 only. */
+void Room_ClearUnusedScratch(void) {
     u8 buf[12];
     u8 *p = buf;
     u32 n = 12;
@@ -1086,25 +1117,24 @@ void func_005A8840(void) {
     }
 }
 
-/* Fills the 128 by 32 halfwords at D_00470090 + 0x2F00 with the value D_007253B0 gives for the difficulty. */
-void func_005A8880(void) {
+/* Fills the 128 by 32 cells of the room work area with the value the difficulty table gives for the current
+   difficulty.
+   File 2 only. */
+void Room_FillCellsByDifficulty(void) {
     s32 i;
     s32 j;
 
     for (i = 0; i < 128; i++) {
         for (j = 31; j >= 0; j--) {
-            D_00470090.cell[i][j] = D_007253B0[D_0048BF60.unkBA].fill;
+            D_00470090.cell[i][j] = D_007253B0[gGame.difficulty].fill;
         }
     }
 }
 
-/* Sweeps the point `ref` (on the actor's skeleton, or its own bone) from where the record last saw it to where it is
-   now: against the actor grid (kind 1, twice with different masks) and then the scene grid (kind 2); a hit sets
-   rec->hit and *hit, an actor of type 9 is told the hit position and normal, and the scene hit kind 0x81 marks it.
-   Returns 1 or 2 for the actor grid's hits that the caller reacts to, 0 otherwise. File 2 also marks the actor when
-   the hit surface is flagged in the room's table.
-   match: IdF32 around the first addend and IdS32 around the bone offset are identity inlines (load order, address sum
-   order); found is tested with `& 0xFF`; the vector copies are struct assignments through casts. */
+/* Sweeps a point on an actor's skeleton from where the contact record last saw it to where it is now, against the
+   other actors and then the room. A hit is stored in the record; a hit on a type 9 actor tells it the position and
+   normal. Returns 1 or 2 for hits on actors that the caller reacts to, otherwise 0.
+   File 2 only. */
 s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate(ContactRec *rec, DrawObjFull *a, SweepRef *ref, u32 *out, s32 *hit) {
     u8 kind;
     u32 flags;
@@ -1124,9 +1154,9 @@ s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidat
     }
     if (p->bone == 0xFFFF) {
         flvecApplyMat33(&cur.x, p->v, (f32 *)a->unk50);
-        cur.x += IdF32(a->unk38[0]);
-        cur.y += a->unk38[1];
-        cur.z += a->unk38[2];
+        cur.x += IdF32(a->pos[0]);
+        cur.y += a->pos[1];
+        cur.z += a->pos[2];
     } else {
         m = *(f32 **)((s32)a->model + IdS32(p->bone << 2) + 0x820);
         flvecApplyMat33(&cur.x, p->v, m);
@@ -1159,7 +1189,7 @@ s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidat
                     *hit = 1;
                     if (a != NULL) {
                         if (flags & 0x4000) {
-                            if (D_004776E0[D_00306590.unk1C][*out] != 0) {
+                            if (D_004776E0[gOptions.room][*out] != 0) {
                                 a->unkF4[0x11B - 0xF4] |= 1;
                             }
                         }
@@ -1192,14 +1222,14 @@ s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidat
                 *hit = 1;
                 if (a->type == 9) {
                     if (kind == 0x81) {
-                        a->unk188 = 1;
+                        a->inWater = 1;
                     }
                 }
             }
         }
         if (rec->hit != 0) {
             if (!(rec->info[22] & (1 << rec->hit))) {
-                Eff_SpawnPlayerHitByFloor((ContactBasisHit *)rec, pa, nrm, pb, kind);
+                Eff_SpawnPlayerHitByFloor(rec, pa, nrm, pb, kind);
             }
         }
     } else {
@@ -1211,9 +1241,11 @@ s32 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidat
     return ret;
 }
 
-/* Spawns the actor-owned surface effect where the node of the thing's model is, if the floor under it is surface 0x81
-   (or any for mode 1); mat, when given, turns the node's offset first, and scale is copied into the effect's speed. */
-void spawn_node_surface_effect(Thing *t, s32 node, f32 *mat, f32 *scale, s32 kind, s32 mode) {
+/* Spawns the surface effect of an actor at a bone of its model, if the floor under that point is of kind 0x81 (or
+   any kind in mode 1). A matrix, when given, turns the bone's offset first, and the scale is copied into the
+   effect's speed.
+   File 2 only. */
+void Effect_SpawnSurfaceEffectAtBone(Thing *t, s32 node, f32 *mat, f32 *scale, s32 kind, s32 mode) {
     Vec3 pos;
     Vec3 rot;
     u8 surface;
@@ -1235,9 +1267,9 @@ void spawn_node_surface_effect(Thing *t, s32 node, f32 *mat, f32 *scale, s32 kin
         pos.y = Coll_GetFloorHeight(&pos.x, &surface, 0xFF);
     }
     if (surface == 0x81 || (mode == 1 && surface != 0xFF)) {
-        e = allocate_actor_owned_surface_effect_from_mode_table_candidate(NULL, kind, &pos.x);
+        e = Effect_SpawnSurfaceEffect(NULL, kind, &pos.x);
         if (scale != NULL) {
-            *(Vec3 *)e->unkB4 = *(Vec3 *)scale;
+            *(Vec3 *)e->velocity = *(Vec3 *)scale;
             e->unk23E |= 4;
         }
     }

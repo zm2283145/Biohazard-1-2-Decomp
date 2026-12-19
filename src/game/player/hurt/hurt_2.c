@@ -37,9 +37,10 @@ s32 func_00346C50(const f32 *a, const f32 *b);
 void emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(DrawObjFull *o);
 void Char_DropHeldItems(DrawObjFull *o, s32 a);
 
-/* Sets up an actor whose health is gone, then ticks its animation with its root movement cleared. */
+/* Sets up an actor whose health is gone, then ticks its animation with its root movement cleared.
+   Both games. */
 void enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidate(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -47,19 +48,19 @@ void enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidat
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0xA0;
-        o->unkBA0 |= VER(0x120, 0x140);
+        o->motionKind = 0xA0;
+        o->status |= VER(0x120, 0x140);
         o->unkD10[0] = 1;
-        o->unk544 = 0;
+        o->hp = 0;
         Char_SaveStart(o);
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
         if (o->type == 0) {
-            request_room_owner_by_session_mode(o->kind);
+            announce_own_player_left_room(o->kind);
         }
         if (is_locally_controlled_actor(o) == 1) {
-            D_0048BF60.unkA7 = 1;
+            gGame.unkA7 = 1;
             request_class0_actor_sound(o, 0);
         }
         clear_active_byte_zero_for_both_actor_animation_track_banks(o);
@@ -72,11 +73,12 @@ void enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidat
     }
 }
 
-/* Cries out, plays motion D_006D5818 and goes on to step 0x81. */
+/* Cries out, plays motion D_006D5818 and goes on to step 0x81.
+   File 1 only. */
 void tick_secondary_three_motion_30C(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
-    o->unkBA0 |= 0x800000;
-    o->unkBA4 |= 0x40;
+    o->moveFlags |= 0x1F;
+    o->status |= 0x800000;
+    o->flags |= 0x40;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -87,7 +89,7 @@ void tick_secondary_three_motion_30C(DrawObjFull *o) {
         request_random_actor_sound_variant(o);
     case 1:
         o->act[2]++;
-        o->unk54F = 0x27;
+        o->motionKind = 0x27;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->unk4E4[0] = 0;
@@ -115,11 +117,12 @@ void tick_secondary_three_motion_30C(DrawObjFull *o) {
 }
 
 /* Hit by the character 0x148 and 0x149 name: turns its back to it and plays the reaction of its motion set, then
-   goes on to step 0x4A. Without such a character it stands. */
+   goes on to step 0x4A. Without such a character it stands.
+   File 1 only. */
 void tick_related_actor_148_149_reverse(DrawObjFull *o) {
     DrawObjFull *p;
 
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -127,12 +130,12 @@ void tick_related_actor_148_149_reverse(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        p = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        p = Char_Get(o->hitterType, o->hitterIndex);
         if (p == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -142,8 +145,8 @@ void tick_related_actor_148_149_reverse(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         } else {
-            o->unk92 = (s16)func_00346C50(o->unk38, p->unk38) + 0x8000;
-            Char_StartMotionRef(o, 0.0f, 20.0f, D_006D6E30 + (u8)o->unkB99 * 8);
+            o->unk92 = (s16)func_00346C50(o->pos, p->pos) + 0x8000;
+            Char_StartMotionRef(o, 0.0f, 20.0f, D_006D6E30 + (u8)o->motionGroup * 8);
             request_random_actor_sound_variant(o);
             emit_actor_contact_effect_from_random_model_node_and_related_actor_candidate(o);
         }
@@ -154,7 +157,7 @@ void tick_related_actor_148_149_reverse(DrawObjFull *o) {
         }
         break;
     case 0xFF:
-        o->unk31[1] = D_00306590.unkC ? 0x1EU : 0x3CU;
+        o->unk31[1] = gOptions.halfRate ? 0x1EU : 0x3CU;
         o->act[0] = 1;
         o->act[1] = 0x4A;
         o->act[2] = 0;
@@ -166,7 +169,8 @@ void tick_related_actor_148_149_reverse(DrawObjFull *o) {
 }
 
 /* Killed by the character 0x148 and 0x149 name: turns to face it or its back to it, whichever is nearer, plays that
-   reaction, drops what it holds and dies (action 4 step 4). */
+   reaction, drops what it holds and dies (action 4 step 4).
+   File 1 only. */
 /* match: the yaw index is computed before the yaw store in the near branch and after it in the far branch, as in the
    original; the +0x8000 stays a plain add. */
 void tick_related_actor_facing_motion(DrawObjFull *o) {
@@ -174,7 +178,7 @@ void tick_related_actor_facing_motion(DrawObjFull *o) {
     s16 yaw;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -182,12 +186,12 @@ void tick_related_actor_facing_motion(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        p = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        p = Char_Get(o->hitterType, o->hitterIndex);
         if (p == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -197,12 +201,12 @@ void tick_related_actor_facing_motion(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         } else {
-            yaw = func_00346C50(o->unk38, p->unk38);
+            yaw = func_00346C50(o->pos, p->pos);
             if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
-                idx = (u8)o->unkB99 * 2;
+                idx = (u8)o->motionGroup * 2;
                 o->unk92 = yaw;
             } else {
-                idx = (u8)o->unkB99 * 2 + 1;
+                idx = (u8)o->motionGroup * 2 + 1;
                 o->unk92 = yaw + 0x8000;
             }
             Char_StartMotionRef(o, 0.0f, 10.0f, D_006D6E40 + idx * 8);
@@ -216,10 +220,10 @@ void tick_related_actor_facing_motion(DrawObjFull *o) {
         }
         break;
     case 2:
-        o->unkBA0 |= 0x120;
-        o->unk544 = 0;
+        o->status |= 0x120;
+        o->hp = 0;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 4;
         o->act[2] = 0;
@@ -234,13 +238,14 @@ void tick_related_actor_facing_motion(DrawObjFull *o) {
 }
 
 /* As tick_related_actor_facing_motion for the character 0x14A and 0x14B name, with other motions, and o stands up
-   again. */
+   again.
+   File 1 only. */
 void tick_related_actor_14A_14B_facing(DrawObjFull *o) {
     DrawObjFull *p;
     s16 yaw;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -248,12 +253,12 @@ void tick_related_actor_14A_14B_facing(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        p = Char_Get(FIELD(o, u8, 0x14A), FIELD(o, u8, 0x14B));
+        p = Char_Get(o->hitterOwnerType, o->hitterOwnerIndex);
         if (p == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -263,12 +268,12 @@ void tick_related_actor_14A_14B_facing(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         } else {
-            yaw = func_00346C50(o->unk38, p->unk38);
+            yaw = func_00346C50(o->pos, p->pos);
             if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
-                idx = (u8)o->unkB99 * 3 + 1;
+                idx = (u8)o->motionGroup * 3 + 1;
                 o->unk92 = yaw;
             } else {
-                idx = (u8)o->unkB99 * 3 + 2;
+                idx = (u8)o->motionGroup * 3 + 2;
                 o->unk92 = yaw + 0x8000;
             }
             Char_StartMotionRef(o, 0.0f, 20.0f, D_006D6E00 + idx * 8);
@@ -282,7 +287,7 @@ void tick_related_actor_14A_14B_facing(DrawObjFull *o) {
         }
         break;
     case 2:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -295,13 +300,14 @@ void tick_related_actor_14A_14B_facing(DrawObjFull *o) {
     }
 }
 
-/* As tick_related_actor_facing_motion, with the motions of D_006D6EB0. */
+/* As tick_related_actor_facing_motion, with the motions of D_006D6EB0.
+   File 1 only. */
 void tick_related_actor_facing_alternate(DrawObjFull *o) {
     DrawObjFull *p;
     s16 yaw;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -309,12 +315,12 @@ void tick_related_actor_facing_alternate(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        p = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        p = Char_Get(o->hitterType, o->hitterIndex);
         if (p == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -324,12 +330,12 @@ void tick_related_actor_facing_alternate(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         } else {
-            yaw = func_00346C50(o->unk38, p->unk38);
+            yaw = func_00346C50(o->pos, p->pos);
             if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
-                idx = (u8)o->unkB99 * 2;
+                idx = (u8)o->motionGroup * 2;
                 o->unk92 = yaw;
             } else {
-                idx = (u8)o->unkB99 * 2 + 1;
+                idx = (u8)o->motionGroup * 2 + 1;
                 o->unk92 = yaw + 0x8000;
             }
             Char_StartMotionRef(o, 0.0f, 10.0f, D_006D6EB0 + idx * 8);
@@ -343,10 +349,10 @@ void tick_related_actor_facing_alternate(DrawObjFull *o) {
         }
         break;
     case 2:
-        o->unkBA0 |= 0x120;
-        o->unk544 = 0;
+        o->status |= 0x120;
+        o->hp = 0;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 4;
         o->act[2] = 0;

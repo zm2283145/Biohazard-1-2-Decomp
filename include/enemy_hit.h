@@ -7,15 +7,15 @@
 
 typedef struct Knock Knock;
 
-extern void (*D_006F74F0[])(Thing *t, u8 enemyType);
-extern EnemySet D_0071A030[];
+extern void (*gHitEffects[])(Thing *t, u8 enemyType);
+extern EnemySet gEnemySets[];
 
-u16 Thing_GetPlayerAngle(Thing *t, s8 p);
-void *Thing_GetHeldObject(Thing *t);
+u16 Thing_GetPlayerAngleFromFacing(Thing *t, s8 p);
+void *Enemy_FindAttacker(Thing *t);
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
-s32 apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(Thing *t, void *p, s16 lim);
+s32 Enemy_ApplyHitDamage(Thing *t, void *p, s16 lim);
 void Net_ReportHit(DrawObjFull *o);
-void initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(u8 *args, Knock *ks);
+void Knockback_StartRandomPair(u8 *args, Knock *ks);
 /* match: empty parameter list passes the third zero argument ignored by sebank.c while agreeing with its definition. */
 void request_spatial_actor_sound_bank12();
 

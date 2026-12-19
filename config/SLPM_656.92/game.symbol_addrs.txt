@@ -1,7 +1,8 @@
 // symbols that live in the game overlay
 // Twins of File 1 functions that the pairing script can't pair because they differ (the shared C has
 // #ifdef VERSION_F2 where they do): File 1's names.
-func_005A9080 = 0x005AA6C0; // type:func
+// src: BEHAVIOUR each frame the camera follows the player's character while it uses an item (kind 1) or looks through its door (kind 2)
+RoomCamera_RunItemOrDoorView = 0x005AA6C0; // type:func
 Player_SetStickButtons = 0x00636040; // type:func
 // File 1's names for File 2 data the shared C uses that the pairing script doesn't pair.
 D_006D7A60 = 0x00719940;
@@ -10,10 +11,12 @@ D_006D7AC0 = 0x007199D0;
 D_006D7ACC = 0x007199DC;
 D_006D7AD8 = 0x007199E8;
 single_actor_special_reason_or_slot_flag = 0x007E3660; // type:func
-func_00346BB0 = 0x00349E30; // type:func
+// src: BEHAVIOUR body: turns a heading by step toward a target heading; 1 when it arrives. Called by update_local_actor_resource_pose_pitch_candidate
+Angle_TurnToward = 0x00349E30; // type:func
 D_006DEC10 = 0x0071FAD0;
 D_006DEBF0 = 0x0071FAB0;
-refresh_eight_single_actor_status_snapshots_candidate = 0x007E9620; // type:func
+// src: BEHAVIOUR File 2's twin: the same per-frame work, with two danger flags (the player's and its own)
+Players_UpdateDanger = 0x007E9620; // type:func
 update_single_actor_observations_goal_and_action_candidate = 0x007E99D0; // type:func
 // src: TWIN File 2 twin of File 1 RoomCam_SetRail: the same C builds both (a hand-made list line gave it the File 1 placeholder)
 RoomCam_SetRail = 0x00595520; // type:func
@@ -25,12 +28,12 @@ select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740 = 0x0055E7
 set_first_matching_record2e = 0x0057D660; // type:func guess
 // src: COMMUNITY unverified community label (high)
 apply_owned_resource_quantity_policy = 0x00586500; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-initialize_actor_request_task = 0x0058FE70; // type:func guess
+// src: BEHAVIOUR sets step 1, clears its counters, gives the character reaction 5
+InteractionJob_BeginAtStep1 = 0x0058FE70; // type:func
 // src: COMMUNITY unverified community label (probable)
 route_matching_actor_event_record = 0x005906B0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-load_relative_collision_proxy_records_and_type_specific_room_state_candidate = 0x005975C0; // type:func
+// src: BEHAVIOUR Builds one collision proxy for each record in the room's proxy list. Each kind sets up its own state, and kinds 0 and 2 also build the model-side proxy. The three blocks of the record are copied into the proxy.
+CollisionProxy_LoadRoomRecords = 0x005975C0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30 = 0x005BCC30; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -39,12 +42,12 @@ pack_actor_health_d14_and_ba0_status = 0x005CD350; // type:func guess
 pack_actor_health_d14 = 0x005CD410; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 pack_actor_health_d14_and_ba0_hundred = 0x005CD4D0; // type:func guess
-// src: COMMUNITY unverified community label (high)
-sequence_eight_phase_scenario_room_destination_resource_transition_candidate_005CF3D0 = 0x005CF3D0; // type:func
-// src: COMMUNITY unverified community label (high)
-switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005F0C30 = 0x005F0C30; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-request_actor_motion_without_blend_or_advance_when_already_current_candidate_005F0D10 = 0x005F0D10; // type:func
+// src: BEHAVIOUR game state 3: fades out, stops sound, switches scenario/room to the next one, reloads and fades in
+GamePhase_ChangeRoom = 0x005CF3D0; // type:func
+// src: BEHAVIOUR File 2 copy of the same function (call sites: licker_4.c,tentacle_tip_4.c) (review-16)
+AlphaHunter_ChangeMotionF2 = 0x005F0C30; // type:func
+// src: BEHAVIOUR File 2 copy of the same function (call sites: licker_4.c,tentacle_tip_4.c) (review-16)
+AlphaHunter_ChangeMotionNoBlendF2 = 0x005F0D10; // type:func
 // src: COMMUNITY unverified community label (high)
 transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950 = 0x005FC950; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -55,24 +58,46 @@ route_actor_phase2_3_request_release = 0x00605050; // type:func guess
 update_held_item = 0x006322F0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 reset_actor_four_target_selection_bytes_to_ff_candidate_00688060 = 0x00688060; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_actor_variant_local_z_curve_matrix_task_and_cleanup_candidate_00692020 = 0x00692020; // type:func
-// src: COMMUNITY unverified community label (high)
-dispatch_actor_6cf0c0_primary_one = 0x006AD1F0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-clear_auxiliary_collision_boundary_work = 0x006CE410; // type:func guess
+// src: BEHAVIOUR BEHAVIOUR: slides the door's model along its own z along the character's curve; the F2 twin (_00692020) has the same body shape (review-39)
+task_slide_door_slot_along_z = 0x00692020; // type:func
+// src: BEHAVIOUR action 1 chooser and dispatcher
+GiantSpider_Move = 0x006AD1F0; // type:func
+// src: BEHAVIOUR turns every push wall off; push_walls.c; blocked: not_sorted_yet_6.c calls it (busy); File 2 twin is clear_auxiliary_collision_boundary_work 0x006CE410 (one shared name, entry moves to game.shared.sym
+clear_push_walls = 0x006CE410; // type:func guess
+// src: BEHAVIOUR sets the timers of the licker's step, then picks its variant: the same job as File 1's Licker_SetStepTimers (a different function: it does not match)
+Licker_SetStepTimersF2 = 0x005FCB30; // type:func
 // bodies glued behind jump-table dispatchers (the table's entry 0)
 func_006757F0 = 0x006757F0; // type:func
-func_00675CC0 = 0x00675CC0; // type:func
-func_00676430 = 0x00676430; // type:func
-func_00677710 = 0x00677710; // type:func
-func_0067BD00 = 0x0067BD00; // type:func
+// src: BEHAVIOUR function: Starts the zombie chasing its target, at a walk or with a faster motion picked from a table. (C name func_00666140; table 6E5270[0]; src/file1_only/game/enemies/zombie/zombie.c:308; File 2: 
+Zombie_ChaseStart = 0x00675CC0; // type:func
+// src: BEHAVIOUR function: Starts the zombie walking its route with a motion picked from a table. (C name func_00666C40; table 6E5300[0]; src/file1_only/game/enemies/zombie/zombie_6.c:86; File 2: C name func_00676430;
+Zombie_PatrolStart = 0x00676430; // type:func
+// src: BEHAVIOUR same start as the chase step, toward the target's position; nothing in the code refers to home
+Zombie_ChaseDirectStart = 0x00677710; // type:func guess
+// src: BEHAVIOUR function: Starts an attack that turns the zombie toward its target, with its own motion when the target is behind. (C name func_0066D150; table 6E55B0[0]; src/file1_only/game/enemies/zombie/zombie.c:5
+Zombie_TurnAttackStart = 0x0067BD00; // type:func
 func_0067D020 = 0x0067D020; // type:func
-func_00683480 = 0x00683480; // type:func
-func_00684530 = 0x00684530; // type:func
+// src: BEHAVIOUR action 4 step 0xA: waits out of play for a new place and runs the function of its sub-step
+Zombie_RunWaitStepA = 0x0067E090; // type:func
+// src: BEHAVIOUR action 4 step 0xA sub-steps 0 and 4: forgets everyone and lies in motion 0x12 for 20 frames
+Zombie_LieDownA = 0x0067E100; // type:func
+// src: BEHAVIOUR action 4 step 0xB: as step 0xA, with motion 0x13
+Zombie_RunWaitStepB = 0x0067E350; // type:func
+// src: BEHAVIOUR action 4 step 0xB sub-steps 0 and 4: forgets everyone and lies in motion 0x13 for 20 frames
+Zombie_LieDownB = 0x0067E3C0; // type:func
+// src: BEHAVIOUR waits hidden at its set's place for the set to release it, then reads the interaction pose again
+Zombie_WaitForRelease = 0x0067E8D0; // type:func
+// src: BEHAVIOUR plays two motions for 15 passes, then a third with a visual effect, fades the actor out and hides it
+Zombie_FadeOutAfterMotions = 0x00681470; // type:func
+// src: BEHAVIOUR function: Starts the zombie's door-opening motion. (C name func_006748D0; table 6E56D0[0]; src/file1_only/game/enemies/zombie/zombie.c:701; File 2: C name func_00683480; table 726CE0[0]; src/file2_onl
+Zombie_OpenDoorStart = 0x00683480; // type:func
+// src: BEHAVIOUR function: Hides the zombie, resets it and soon sends it back in through a door. (C name func_006761F0; table 6E4C60[0]; src/file1_only/game/enemies/zombie/zombie_6.c:225; File 2: C name func_00684530;
+Zombie_ReturnToRoomStart = 0x00684530; // type:func
 func_006994C0 = 0x006994C0; // type:func
-func_0069CA20 = 0x0069CA20; // type:func
-func_006AEC20 = 0x006AEC20; // type:func
+// src: BEHAVIOUR function: File 2: one caterpillar attack, cut short when a player is close part way through. (C name func_0069CA20; table 73C630[0] 73C630[1]; src/file2_only/game/enemies/caterpillar/caterpillar.c:300
+Caterpillar_AttackSingle = 0x0069CA20; // type:func
+// src: BEHAVIOUR function: The giant spider goes down and then lies there or is dead. (C name func_0069EA80; table 6FD130[0]; src/file1_only/game/enemies/giant_spider/giant_spider.c:151; File 2: C name func_006AEC20; 
+GiantSpider_FallDownStep = 0x006AEC20; // type:func
 func_006CF660 = 0x006CF660; // type:func
 func_006F2010 = 0x006F2010; // type:func
 func_006F6850 = 0x006F6850; // type:func
@@ -95,14 +120,21 @@ f2_func_0066D3C0 = 0x0066D3C0; // type:func
 f2_func_0068C860 = 0x0068C860; // type:func
 f2_func_0068D260 = 0x0068D260; // type:func
 f2_func_0069DEA0 = 0x0069DEA0; // type:func
+// src: BEHAVIOUR plays motion 0x10 and from frame 18 sinks to the floor, or waits and plays motion 0xE when there is no floor
+GiantBee_SinkToFloor = 0x006A8750; // type:func
+// src: BEHAVIOUR chooses move or one of two attacks once the target is in reach
+GiantBee_PickAttackOrMove = 0x006A9F50; // type:func
 f2_func_006BB420 = 0x006BB420; // type:func
 func_006783F0 = 0x006783F0; // type:func
 func_00679180 = 0x00679180; // type:func
 func_00683880 = 0x00683880; // type:func
-func_00684390 = 0x00684390; // type:func
+// src: BEHAVIOUR function: File 2: shows the zombie coming out of a door. (C name func_00684390; table 249DDC[3]; src/file2_only/game/enemies/zombie/zombie_3.c:947)
+Zombie_AppearAtDoorStart = 0x00684390; // type:func
 func_00698940 = 0x00698940; // type:func
-func_00698D70 = 0x00698D70; // type:func
-func_006B2F50 = 0x006B2F50; // type:func
+// src: BEHAVIOUR function: File 2: the hidden caterpillar waits for its cue, then makes its entrance. (C name func_00698D70; table 249FB0[2]; src/file2_only/game/enemies/caterpillar/caterpillar.c:102)
+Caterpillar_WaitThenAppear = 0x00698D70; // type:func
+// src: BEHAVIOUR While this machine owns the room and the step is 0, counts down a wait. When it ends, it picks a target: with one found it starts action 2, otherwise it waits another 180 frames (scaled by the frame rate).
+Enemy_WaitForTarget = 0x006B2F50; // type:func guess
 func_006B3030 = 0x006B3030; // type:func
 func_006CED00 = 0x006CED00; // type:func
 func_006D2F20 = 0x006D2F20; // type:func
@@ -110,7 +142,8 @@ func_006D38B0 = 0x006D38B0; // type:func
 func_006D46B0 = 0x006D46B0; // type:func
 func_006D6AF0 = 0x006D6AF0; // type:func
 func_006DA2D0 = 0x006DA2D0; // type:func
-func_006F1A40 = 0x006F1A40; // type:func
+// src: BEHAVIOUR Step that starts motion 2 in its first phase and keeps the animation going in its second.
+Enemy_PlayMotion2Step = 0x006F1A40; // type:func guess
 func_006F6C00 = 0x006F6C00; // type:func
 func_006FE190 = 0x006FE190; // type:func
 func_006FE600 = 0x006FE600; // type:func
@@ -120,10 +153,14 @@ func_00703EF0 = 0x00703EF0; // type:func
 func_007043F0 = 0x007043F0; // type:func
 func_00708040 = 0x00708040; // type:func
 func_00709660 = 0x00709660; // type:func
-func_00668430 = 0x00668430; // type:func
-func_0069DA20 = 0x0069DA20; // type:func
-func_006AE5C0 = 0x006AE5C0; // type:func
-func_006F1910 = 0x006F1910; // type:func
+// src: BEHAVIOUR function: The G-Mutant flinches from a hit with one of eight motions taken in turn for the side it was hit on. (C name func_00656F60; table 6E0530[0]; src/file1_only/game/enemies/g_mutant/g_mutant_2.c
+GMutant_Flinch = 0x00668430; // type:func
+// src: BEHAVIOUR function: File 2: an empty hurt step. (C name func_0069DA20; table 73C660[0]; src/file2_only/game/enemies/caterpillar/caterpillar.c:446)
+Caterpillar_NoHurtStep = 0x0069DA20; // type:func
+// src: BEHAVIOUR function: The giant spider plays a flinching motion and then falls, strikes back or picks a new move. (C name func_0069E430; table 6FD120[0]; src/file1_only/game/enemies/giant_spider/giant_spider.c:11
+GiantSpider_Flinch = 0x006AE5C0; // type:func
+// src: BEHAVIOUR step 0 starts motion 1; step 1 plays it to frame 16; step 2 lowers 5 a frame to the floor then action 4 step 1
+Enemy_FallToFloorAction = 0x006F1910; // type:func guess
 func_006F5A60 = 0x006F5A60; // type:func
 func_006F6550 = 0x006F6550; // type:func
 func_00701AC0 = 0x00701AC0; // type:func
@@ -131,12 +168,17 @@ func_00707F10 = 0x00707F10; // type:func
 Char_TakePendingHit = 0x00634720; // type:func
 Char_ChangeVirusGauge = 0x00633950; // type:func guess
 query_cached_owner_point_sweep_with_radius_against_actors_and_scene_candidate = 0x005ACEF0; // type:func
-func_00547A70 = 0x00547430; // type:func
+// src: BEHAVIOUR shows the effect, zeroes its three speeds, loads its time and runs step 1
+Effect_StartWithNoMotion = 0x00547430; // type:func
 func_005488D0 = 0x00548290; // type:func
-func_0057B040 = 0x0057FB50; // type:func
-func_0057F400 = 0x00583F60; // type:func
-func_0057F680 = 0x005841E0; // type:func
-func_00580100 = 0x00584C80; // type:func
+// src: BEHAVIOUR turns to the back of the player (Thing_GetPlayerBackAngle) and plays one attack motion
+GammaHunter_BehindAttackStep = 0x0057FB50; // type:func guess
+// src: BEHAVIOUR function: The regis licker waits until it sees a player near enough, then goes after them. (C name func_0057F400; table 6D64A8[0]; src/both_games/game/enemies/regis_licker/regis_licker.c:42)
+RegisLicker_IdleStep = 0x00583F60; // type:func
+// src: BEHAVIOUR Action 2, step 0. Plays an attack aimed up or down by the pitch blend, stretching one model part by the scale it works out, then goes back to action 1.
+RegisLicker_PitchedAttackStep = 0x005841E0; // type:func
+// src: BEHAVIOUR function: The regis licker plays a flinching motion and then picks what to do by its health. (C name func_00580100; table 6D64D0[0]; src/both_games/game/enemies/regis_licker/regis_licker.c:123)
+RegisLicker_Flinch = 0x00584C80; // type:func
 play_target_motion_then_respond = 0x0062B7E0; // type:func guess
 MotionEvents_00576BA0 = 0x00576BA0; // type:func guess
 MotionEvents_00576FC0 = 0x00576FC0; // type:func guess
@@ -146,102 +188,143 @@ MotionEvents_00578280 = 0x00578280; // type:func guess
 MotionEvents_005783B0 = 0x005783B0; // type:func guess
 MotionEvents_00578530 = 0x00578530; // type:func guess
 MotionEvents_00577C20 = 0x00577C20; // type:func guess
-Thing_RunIdleWait = 0x005DBA30; // type:func guess
+// src: BEHAVIOUR File 2 idle wait step
+Dog_IdleWaitStepF2 = 0x005DBA30; // type:func
 Thing_RunStrike = 0x005D77E0; // type:func guess
-Thing_RunSearchIdle = 0x005DB040; // type:func guess
+// src: BEHAVIOUR File 2 idle search step
+Dog_SearchIdleStepF2 = 0x005DB040; // type:func
 Thing_RunDash = 0x005D7410; // type:func guess
 MotionEvents_005755B0 = 0x005755B0; // type:func guess
 MotionEvents_005764C0 = 0x005764C0; // type:func guess
-Thing_RunRevive = 0x005818E0; // type:func guess
-Thing_RunReviveTurn = 0x005814F0; // type:func guess
+// src: BEHAVIOUR action 4 step 4: the File 2 twin of this name gets up with motion 0x31
+GammaHunter_GetUpStep = 0x005818E0; // type:func
+// src: BEHAVIOUR action 4 step 1 (jtbl_006D62B0): the File 2 twin of this name gets up with motion 0x2E and turns round first from 0x2C
+GammaHunter_GetUpTurnedStep = 0x005814F0; // type:func
 move_actor_by_rotated_offset = 0x00615DB0; // type:func guess
-init_scene_work = 0x005D0F30; // type:func guess
-queue_render_children = 0x00626BB0; // type:func guess
-load_scene_image_archive = 0x005D0E40; // type:func guess
-update_scene_work = 0x005D1AF0; // type:func guess
+// src: BEHAVIOUR File 2's twin: sets up gResultWork and decodes two text files
+ResultScreen_Init = 0x005D0F30; // type:func guess
+// src: BEHAVIOUR queues the sampled parts of an effect (pool_f2.c)
+Effect_QueueParts = 0x00626BB0; // type:func
+// src: BEHAVIOUR File 2's twin: loads the picture archive as resources 0x2600 up
+ResultScreen_LoadPictures = 0x005D0E40; // type:func guess
+// src: BEHAVIOUR File 2: per-frame handler by mode/step
+ResultScreen_Update = 0x005D1AF0; // type:func guess
 try_probe_turn_to_target = 0x005E9FC0; // type:func guess
 check_virus_gauge_full = 0x00604CE0; // type:func guess
 handle_zone_action_phase = 0x006029A0; // type:func guess
 roll_eight_chances = 0x0063C250; // type:func guess
 snap_actor_to_nearest_point = 0x005DA060; // type:func guess
 update_nearest_npc_choice = 0x00612700; // type:func guess
-start_actor_follow = 0x00614320; // type:func guess
+// src: BEHAVIOUR File 2 copy of Enemy_FollowPendingTarget (call sites: type_30_f2.c) (review-17)
+Enemy_FollowPendingTargetF2 = 0x00614320; // type:func guess
 update_target_approach_state = 0x005E3650; // type:func guess
 choose_response_action = 0x0062E010; // type:func guess
 update_actor_frame = 0x005E1020; // type:func guess
-draw_scene_message = 0x005D3440; // type:func guess
+// src: BEHAVIOUR File 2: draws the note line by line, centred
+ResultScreen_DrawNote = 0x005D3440; // type:func guess
 kill_player_actor = 0x0063AFA0; // type:func guess
-draw_scene_backdrop = 0x005D36C0; // type:func guess
+// src: BEHAVIOUR File 2's twin: draws the same picture without the LOAD GAME lines
+SaveNotice_Draw = 0x005D36C0; // type:func guess
 update_item_wait_state = 0x005E7490; // type:func guess
 update_item_wait_state_b = 0x005E7610; // type:func guess
-queue_render_works = 0x00626CB0; // type:func guess
+// src: BEHAVIOUR File 2's copy of the list 0 queue (pool_f2.c)
+Effect_QueueList0F2 = 0x00626CB0; // type:func
 hold_actor_hidden_until_scene_ready = 0x005D7E30; // type:func guess
-play_variant_motion_then_follow_up = 0x005DCB60; // type:func guess
-play_motion_then_pick_follow_up = 0x005DD010; // type:func guess
-hold_hidden_until_slot_armed = 0x005DD830; // type:func guess
+// src: BEHAVIOUR File 2 copy of Dog_Flinch
+Dog_FlinchF2 = 0x005DCB60; // type:func
+// src: BEHAVIOUR plays motion 0x1F then picks the next action by health
+Dog_PlayHurtMotionF2 = 0x005DD010; // type:func
+// src: BEHAVIOUR File 2 copy of Dog_WaitForSignalStep
+Dog_WaitForSignalStepF2 = 0x005DD830; // type:func
 turn_to_target_then_play_motion = 0x005E5F00; // type:func guess
 bind_target_and_play_motion = 0x005E6690; // type:func guess
 dispatch_step_5E77B0 = 0x005E77B0; // type:func guess
 advance_substep_and_start_tracks = 0x005E77D0; // type:func guess
 enter_route_node_state_from_slot = 0x005E8AD0; // type:func guess
-turn_to_heading_then_play_motion = 0x005EBA00; // type:func guess
-play_random_motion_then_choose_action = 0x005EC480; // type:func guess
-reset_hidden_state_flags = 0x005EDE80; // type:func guess
-enter_route_node_state_with_rotation = 0x005EFB90; // type:func guess
-play_contact_motion_then_choose = 0x005FA2E0; // type:func guess
-play_variant_motion_then_route = 0x005FAB90; // type:func guess
-play_turn_motion_then_transition = 0x005FB420; // type:func guess
-do_nothing_step = 0x005FBE80; // type:func guess
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one of step 0
+AlphaHunter_TurnAroundStep0F2 = 0x005EBA00; // type:func
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one of AlphaHunter_Flinch
+AlphaHunter_FlinchF2 = 0x005EC480; // type:func
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one
+AlphaHunter_HideF2 = 0x005EDE80; // type:func
+// src: BEHAVIOUR File 2 twin of the reset action's step 0
+AlphaHunter_ResetStep = 0x005EFB90; // type:func
+// src: BEHAVIOUR Action 2, step 0. Plays its close attack (motion 0x18 or 0x19, by act[3]) with the matching contact box, then picks the next action.
+Licker_MeleeAttackStep = 0x005FA2E0; // type:func guess
+// src: BEHAVIOUR Action 3, step 0. Plays a reaction motion (0x1F plus the variant in act[3]), then goes on by its health.
+Licker_Flinch = 0x005FAB90; // type:func
+// src: BEHAVIOUR Action 4, step 0. Puts the licker at its surface height (turned half round after the falling recoil, motion 0x23), plays motion 0x29, then lies down: step 3 alive, step 2 dead.
+Licker_FallDownStep = 0x005FB420; // type:func
+// src: BEHAVIOUR Action 5, step 0 (File 2): does nothing. File 1 uses this step to wait for the room to release the licker.
+Licker_HiddenStepEmpty = 0x005FBE80; // type:func
 play_category_motion_then_follow_up = 0x0062C730; // type:func guess
 run_reaction_motion_steps = 0x0062CF80; // type:func guess
 dispatch_step_5D7DE0 = 0x005D7DE0; // type:func guess
-dispatch_step_5DCAD0 = 0x005DCAD0; // type:func guess
-dispatch_step_5DD7D0 = 0x005DD7D0; // type:func guess
+// src: BEHAVIOUR File 2 copy of Dog_RunHurtAction
+Dog_RunHurtActionF2 = 0x005DCAD0; // type:func
+// src: BEHAVIOUR File 2 copy of Dog_RunHiddenAction
+Dog_RunHiddenActionF2 = 0x005DD7D0; // type:func
 dispatch_step_5E5ED0 = 0x005E5ED0; // type:func guess
 dispatch_step_5E6640 = 0x005E6640; // type:func guess
 dispatch_step_5E7790 = 0x005E7790; // type:func guess
 dispatch_step_5E8AB0 = 0x005E8AB0; // type:func guess
-dispatch_step_5EB9D0 = 0x005EB9D0; // type:func guess
-dispatch_step_5EC430 = 0x005EC430; // type:func guess
-dispatch_step_5EDE50 = 0x005EDE50; // type:func guess
-dispatch_step_5EFB70 = 0x005EFB70; // type:func guess
-dispatch_step_5FA290 = 0x005FA290; // type:func guess
-dispatch_step_5FAB00 = 0x005FAB00; // type:func guess
-dispatch_step_5FB3B0 = 0x005FB3B0; // type:func guess
-dispatch_step_5FBE10 = 0x005FBE10; // type:func guess
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one
+AlphaHunter_RunTurnActionF2 = 0x005EB9D0; // type:func
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one
+AlphaHunter_RunHurtActionF2 = 0x005EC430; // type:func
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one
+AlphaHunter_RunHiddenActionF2 = 0x005EDE50; // type:func
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one
+AlphaHunter_RunResetActionF2 = 0x005EFB70; // type:func
+// src: BEHAVIOUR Action 2 (attacking): on the first frame shows the licker at full colour, then runs the step in act[1].
+Licker_RunAttackAction = 0x005FA290; // type:func
+// src: BEHAVIOUR Action 3 (hurt): marks the licker unhittable when it has no health, marks its enemy set as hurt, on the first frame shows it at full colour, then runs the step in act[1].
+Licker_RunHurtAction = 0x005FAB00; // type:func
+// src: BEHAVIOUR Action 4 (down or dead): marks it unhittable when it has no health, on the first frame shows it at full colour and sets it to hold on to the floor, then runs the step in act[1].
+Licker_RunDownAction = 0x005FB3B0; // type:func
+// src: BEHAVIOUR Action 5 (hidden): makes it unhittable, switches its floor handling off, on the first frame restores full colour, then runs the step in act[1].
+Licker_RunHiddenAction = 0x005FBE10; // type:func
 dispatch_step_62C6B0 = 0x0062C6B0; // type:func guess
 dispatch_step_62CF20 = 0x0062CF20; // type:func guess
 update_pose_following_effect = 0x00629910; // type:func guess
 func_005E68C0 = 0x005E68C0; // type:func
 func_005ED670 = 0x005ED670; // type:func
 func_0062D590 = 0x0062D590; // type:func
-relocate_actor_to_room_record = 0x005DDE20; // type:func guess
+// src: BEHAVIOUR File 2 copy of Dog_HiddenReturnStep
+Dog_HiddenReturnStepF2 = 0x005DDE20; // type:func
 init_actor_frame_counts = 0x006025C0; // type:func guess
 load_spawn_table_and_place_actors = 0x00636B90; // type:func guess
 dispatch_step_5E68A0 = 0x005E68A0; // type:func guess
-dispatch_step_5ED640 = 0x005ED640; // type:func guess
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one
+AlphaHunter_RunDownActionF2 = 0x005ED640; // type:func
 dispatch_step_62D530 = 0x0062D530; // type:func guess
-update_random_angle_effect = 0x00627D40; // type:func guess
+// src: BEHAVIOUR gives one part a random angle in sixteenths of a turn (effect_random_angle_and_follow_f2.c)
+Effect_UpdateWithRandomPartAngle = 0x00627D40; // type:func
 check_health_percent_condition = 0x005CC110; // type:func guess
 check_visible_actor_count_condition = 0x005CCDE0; // type:func guess
 check_target_health_condition = 0x005CC230; // type:func guess
 glide_actor_to_stored_point = 0x005E5D20; // type:func guess
-start_slot_restore_action = 0x005ED930; // type:func guess
-wait_then_idle_action = 0x005EE9A0; // type:func guess
-glide_actor_with_motion_to_stored_point = 0x005FA0E0; // type:func guess
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one of step 2 of the down table
+AlphaHunter_LieDownPosture1F2 = 0x005ED930; // type:func
+AlphaHunter_WaitForSetThenIdle = 0x005EE9A0; // type:func guess
+// src: BEHAVIOUR Action 1, step 15. Glides the licker to a stored point over 20 frames (motion 6 or 7), then restores the action it saved.
+Licker_GlideToSavedPointStep = 0x005FA0E0; // type:func
 step_actor_heading_to_point = 0x00613F90; // type:func guess
 restore_actor_by_mode = 0x006340E0; // type:func guess
 nudge_actor_by_surface_offset = 0x0063E970; // type:func guess
 Item_LoadRoomFile = 0x00565E60; // type:func guess
-MotionEvents_005B4070 = 0x005B4070; // type:func guess
+// src: BEHAVIOUR Plays the sounds, footsteps and attacks that go with each motion of enemy type 41 as its listed frames pass. Variant 1 has sounds of its own and no footsteps.
+Enemy41_PlayMotionEvents = 0x005B4070; // type:func
 MotionEvents_00697BA0 = 0x00697BA0; // type:func guess
 Item_ReloadRoom = 0x00565A20; // type:func guess
-Room_RunSpecialStep = 0x00590640; // type:func guess
+// src: BEHAVIOUR Runs the extra step that some scenarios have: the actor event record in Desperate Times, and a helper in the three elimination scenarios.
+Scenario_RunSpecialStep = 0x00590640; // type:func
 D_24980A = 0x0024980A;
 MotionEvents_007102B0 = 0x007102B0; // type:func guess
 D_0024A610 = 0x0024A610;
 setup_image_packet_buffers = 0x006B54D0; // type:func guess
-decode_scene_message_text = 0x005D35A0; // type:func guess
+// src: BEHAVIOUR File 2's twin: decodes one 0x100-byte note
+ResultScreen_DecodeNote = 0x005D35A0; // type:func guess
 use_up_item_charge = 0x00588440; // type:func guess
 tick_actor_follow_target = 0x006D1620; // type:func guess
 world_position_to_grid_cell = 0x0068BE80; // type:func guess
@@ -250,19 +333,436 @@ aim_actor_turn_at_target = 0x005E9C40; // type:func guess
 Scr_IfPlayerTestF2 = 0x006731A0; // type:func guess
 Scr_MessageF2 = 0x0066E520; // type:func guess
 RoomObj_LoadPlacementsF2 = 0x00688BC0; // type:func guess
-load_scene_text_packs = 0x006BA8C0; // type:func guess
-load_door_recordsF2 = 0x006BAD50; // type:func guess
-load_loading_messageF2 = 0x006BB200; // type:func guess
+load_screen_data_packs = 0x006BA8C0; // type:func guess
+// src: BEHAVIOUR name style only: File 2 twins carry _f2
+load_door_records_f2 = 0x006BAD50; // type:func guess
+// src: BEHAVIOUR sets the load message area from the pack entries of mode 0 (scene) or 1 (map)
+select_loading_message_pack = 0x006BB200; // type:func guess
 D_0048C01D = 0x0049135D;
 D_00389745 = 0x0038AE35;
 RoomCam_SetUp = 0x00594610; // type:func
-
+// src: BEHAVIOUR keeps an NPC at request 0x64D, asking again each time it ends, until scenario halfword 0 is not 1 and the NPC model is 0x79: File 2's own version of File 1's initialize_actor_6c_command_phase
+Npc_HoldCommandPhaseMove = 0x006A5780; // type:func
+D_0023B000 = 0x0024A000;
+// src: BEHAVIOUR floor kind 0x81 is water (actor_fields.h); it remembers its height for the landing sound
+GiantBee_NoteWaterBelow = 0x006A8960; // type:func
+// src: BEHAVIOUR plays a sound once when the falling bee reaches the water level found by GiantBee_NoteWaterBelow
+GiantBee_PlaySplashSound = 0x006A89E0; // type:func guess
+// src: BEHAVIOUR action 5 table: marks the enemy and runs its step, as File 1's twin
+GiantBee_Hidden = 0x006A97D0; // type:func
+// src: BEHAVIOUR File 2 twin of action 4 step 4
+Licker_LieDownStep = 0x005FB890; // type:func guess
+// src: BEHAVIOUR File 2 twin of Thing_Alloc: fills gEnemyPool
+Enemy_Alloc = 0x006958A0; // type:func
+// src: BEHAVIOUR calls each active visible enemy's draw function
+Enemies_DrawAll = 0x00695990; // type:func
+// src: BEHAVIOUR File 2 twin
+QueenLeech_WatchPlayersInvulnerable = 0x006A1BA0; // type:func
+// src: BEHAVIOUR File 2 twin
+RustedRods_RunFirstStepTable = 0x00562B40; // type:func guess
+// src: BEHAVIOUR what the code does
+RustedRods_Hide = 0x00562DE0; // type:func
+// src: BEHAVIOUR File 2 twin
+RustedRods_RunSecondStepTable = 0x00562DF0; // type:func guess
+// src: BEHAVIOUR per-frame step of an enemy family: sets noHitTimer, size, shadow def and weight, then runs the handler for its step from D_007201D0
+Enemy_RunAction = 0x00658000; // type:func guess
+// src: BEHAVIOUR chooses action 1 step 3, 4 or 6 or action 2 from the target's angle and distance and the interaction test
+Enemy_PickActionByTarget = 0x00658CF0; // type:func guess
+// src: BEHAVIOUR finds the first waiting hidden enemy (type 18) and sets hiddenStep 5, sends it over the network and to action 5 step 4; caller func_00656EC0
+Enemy_WakeHiddenEnemy = 0x0065AA20; // type:func
+// src: BEHAVIOUR sub-step 1 after Zombie_GoToTargetStart in the table jtbl_006E5410; walks to the route point and turns, then motion 0x32
+Zombie_GoToTargetWalkAndTurn = 0x00678580; // type:func
+// src: BEHAVIOUR sub-step 2: plays motion 0x32 out, starts 0x33
+Zombie_GoToTargetPlayTurn = 0x00678650; // type:func
+// src: BEHAVIOUR sub-step 3: probes ahead for a door-like surface in lock state 2, then motion 0x34; twin of tick_paired_probe_until_state_differs in File 1
+Zombie_GoToTargetProbeAhead = 0x00678720; // type:func guess
+// src: BEHAVIOUR the first grab's step after Zombie_FirstGrab: waits for target state 0xB0; Zombie_SecondGrabConnect is its copy
+Zombie_FirstGrabConnect = 0x00679520; // type:func
+// src: BEHAVIOUR moves the zombie to its place beside the player over 5 frames; Zombie_SecondGrabPullIn is its copy
+Zombie_FirstGrabPullIn = 0x00679640; // type:func
+// src: BEHAVIOUR holding step of a grab: keeps its place, alternates motions 0x29 and 0x2A until the player answers
+Zombie_GrabHold = 0x00679990; // type:func guess
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one; empty
+AlphaHunter_EntranceStep2F2 = 0x005EF360; // type:func
+// src: BEHAVIOUR File 2 own version, kept apart from the shared one; empty
+AlphaHunter_UnusedActionF2 = 0x005F18F0; // type:func
+AlphaHunter_SendHiddenState = 0x005F1950; // type:func guess
+Caterpillar_WaitThenRaise = 0x0069B9C0; // type:func guess
+Caterpillar_SetGoalToNearestNode = 0x0069F630; // type:func guess
+Caterpillar_RunAction6 = 0x00698D50; // type:func guess
+Caterpillar_ClimbAway = 0x0069AFA0; // type:func guess
+Caterpillar_StartMoveStep4 = 0x0069C590; // type:func guess
+Caterpillar_IsInZBandAtHeading = 0x0069C620; // type:func guess
+Caterpillar_LungeAttack = 0x0069D7C0; // type:func guess
+Caterpillar_FindPlayerToCatch = 0x0069E7B0; // type:func guess
+// src: BEHAVIOUR picks a move from the second table; File 2 only
+Caterpillar_ChooseMoveFromTable2 = 0x0069EFE0; // type:func
+// src: BEHAVIOUR same body as the File 2 copy; the original has several copies (effects_f1.c)
+Effect_Release = 0x00563A30; // type:func
+// src: BEHAVIOUR calls Effect_Free only; does not release the parts (effects_f2.c)
+Effect_ReturnToPool = 0x00563710; // type:func
+EffectJob_StartListedEffects = 0x006E7130; // type:func guess
+// src: BEHAVIOUR spawns effect 5 at each position of the list chosen by the job (effect_release_and_spawn_jobs_f2.c)
+EffectJob_SpawnEffectsAtList = 0x006E7250; // type:func
+// src: BEHAVIOUR spawns effect 7 at two positions with the job's delay (effect_release_and_spawn_jobs_f2.c)
+EffectJob_SpawnTwoDelayedEffects = 0x006E7510; // type:func
+// src: BEHAVIOUR spawns effect 4 at each position of a list and stores a delay in each (effect_falling_and_delayed_spawn_f2.c)
+EffectJob_SpawnDelayedEffectsAtList = 0x006E6310; // type:func
+// src: BEHAVIOUR moves by velocity, ends at the owner's floor or when the owner is hidden (effect_falling_and_delayed_spawn_f2.c)
+Effect_UpdateFalling = 0x0055FD20; // type:func
+// src: BEHAVIOUR counts timer0 down then shows the effect and runs Effect_UpdateFalling (effects_f2.c)
+Effect_WaitThenFall = 0x0055FCE0; // type:func
+// src: BEHAVIOUR File 2's copy of the same two calls (pool_f2.c)
+Effect_QueueBothListsF2 = 0x00626B80; // type:func
+Enemy_HasActionTwoFlag = 0x00614DD0; // type:func guess
+Actor_TriggerOnMotionFrame = 0x00617370; // type:func guess
+// src: BEHAVIOUR File 2 copy of Actor_RunActionFive
+Actor_RunActionFiveF2 = 0x006173E0; // type:func
+// src: BEHAVIOUR writes the whole enemy into the message
+Enemy_WriteAllFieldsMsg = 0x006EA3E0; // type:func
+Enemy_ZeroHandlerC = 0x006F0460; // type:func guess
+Enemy_EmptyHandlerD = 0x006F0470; // type:func guess
+// src: BEHAVIOUR body identical to Enemy_WriteHitBytesMsg63
+Enemy_WriteHitBytesSameAsMsg63 = 0x006EF040; // type:func
+// src: BEHAVIOUR same as Enemy_ApplyHitBytesMsg63 but for another member
+Enemy_ApplyHitBytesSameAsMsg63 = 0x006EF0F0; // type:func
+// src: BEHAVIOUR called by Enemy_WriteDeadStartMsg89; writes a dead enemy's step and hit bytes
+Enemy_WriteDeadStartBytes = 0x006EF170; // type:func
+// src: BEHAVIOUR puts the set's enemy in action 4 from the bytes Enemy_WriteDeadStartBytes writes
+Enemy_ApplyDeadStartToSet = 0x006EF240; // type:func
+// src: BEHAVIOUR Enemy_ApplySetHealthMsg78 plus one test of the set's type
+Enemy_ApplySetHealthFlagMsg = 0x006EF7E0; // type:func
+Dog_LieDownStepF2 = 0x005DD600; // type:func guess
+// src: BEHAVIOUR File 2 copy of Dog_RecoilStep
+Dog_RecoilStepF2 = 0x005DCC90; // type:func
+// src: BEHAVIOUR File 2 copy of Dog_FallDownStep
+Dog_FallDownStepF2 = 0x005DCD10; // type:func
+// src: BEHAVIOUR reader read-17-rewrite M-8: step 0 plays motion 0x1A and turns the dog to the back of the one who hit it; name still says throw back (File 1 twin Dog_ThrowBackStep: rename both together) (review-17)
+Dog_TurnBackToAttackerStepF2 = 0x005DCBF0; // type:func
+// src: BEHAVIOUR returns 0
+GMutant_GlideTestReturnsZero = 0x0066B480; // type:func
+// src: BEHAVIOUR File 2 twin of the entry 9 chain; same body as File 1's
+Char_ChooseActionBackingAway_f2 = 0x00620E30; // type:func
+// src: BEHAVIOUR the same two calls as Effect_FreePartsAndSlotB to D
+Effect_FreePartsAndSlotAF2 = 0x005477A0; // type:func guess
+// src: BEHAVIOUR the same two calls as the other copies
+Effect_FreePartsAndSlotBF2 = 0x00547C30; // type:func guess
+// src: BEHAVIOUR the same two calls as the other copies
+Effect_FreePartsAndSlotCF2 = 0x00548710; // type:func guess
+// src: BEHAVIOUR updates its interest in the players, plays motion 0x64 or 0x65, counts down its wait, reacts to a target within 250
+Enemy_WaitLookingForTarget = 0x00548A30; // type:func guess
+// src: BEHAVIOUR motion 0x64 sounds at frames 20 and 100, motion 0x65 at frame 40
+Enemy_PlayWaitMotionSounds = 0x00548E80; // type:func guess
+// src: BEHAVIOUR the point r1 from a toward b; 0 when b is further than r1 + r2
+Math_PointTowardIfInReach = 0x0054A750; // type:func guess
+// src: BEHAVIOUR ENTER_ACTION_ONE 0xD9 then Char_SaveStart
+Char_StartStepD9F2 = 0x0054D5C0; // type:func guess
+// src: BEHAVIOUR ENTER_ACTION_ONE 0xDB then Char_SaveStart
+Char_StartStepDBF2 = 0x0054D630; // type:func guess
+// src: BEHAVIOUR act 1 step 0xDF variant 0, saves start, tells the others code 3
+Char_StartStepDFSyncedF2 = 0x0054D6A0; // type:func guess
+// src: BEHAVIOUR act 1 step 0xDF variant 1, saves start, tells the others code 3
+Char_StartStepDFSyncedVariant1 = 0x0054D6F0; // type:func guess
+// src: BEHAVIOUR sets the enemy's flags by its health, runs the function for its action, tells the others
+Enemy_RunActionTableAndTell = 0x00550E10; // type:func guess
+// src: BEHAVIOUR health 0 or less makes it unhittable; otherwise hittable, runs its steps and goes to action 3 when its health is gone
+Enemy_StepOrDieByHealth = 0x00551050; // type:func guess
+// src: BEHAVIOUR first step of action 0: sets visible
+Char_ShowAtActionStart = 0x00552600; // type:func guess
+// src: BEHAVIOUR copies the item's position and matrix while the owner stays in action 2 at the step the task started in
+Effect_FollowHeldItemMuzzleF2 = 0x00552730; // type:func guess
+// src: BEHAVIOUR ENTER_ACTION_ONE 0xCF, saves start, tells the others code 3
+Char_StartStepCFAndTell = 0x005580F0; // type:func guess
+// src: BEHAVIOUR hides, resets a byte, sets bit 0 of the set's dead byte
+EnemySet_HideAndMarkDead = 0x0055B780; // type:func guess
+// src: BEHAVIOUR ENTER_ACTION_ONE 0xBE, saves start, tells the others code 3
+Char_StartStepBEAndTell = 0x0055B7C0; // type:func guess
+// src: BEHAVIOUR only calls Job_Clear
+Job_ClearViaTableEntryF2 = 0x0058E230; // type:func guess
+// src: BEHAVIOUR Job_SetStepOfOwnJob(h, 3, 7)
+Job_SendOwnKind3ToStep7 = 0x0058E9A0; // type:func guess
+// src: BEHAVIOUR Job_SetStepOfOwnJob(h, 4, 5)
+Job_SendOwnKind4ToStep5F2 = 0x0058E9B0; // type:func guess
+// src: BEHAVIOUR stores the push time (at least 1) and end point, clears the step and turn
+Char_SetPushTo = 0x00594380; // type:func guess
+// src: BEHAVIOUR dot of (p - q) with n above 0
+Plane_IsPointInFrontF2 = 0x00595E50; // type:func guess
+// src: BEHAVIOUR the same test with range 3 taken as 4 when `alive` is 0
+Camera_IsPointInRangeLongReach = 0x00596B10; // type:func guess
+// src: BEHAVIOUR turns toward or away from the attacker, plays the motion from its own table for that side, drops items, goes to action 4 step 4 dead
+Char_DieFromAttackA = 0x0059F690; // type:func guess
+// src: BEHAVIOUR the same body as Char_DieFromAttackA with another motion table
+Char_DieFromAttackB = 0x0059FE70; // type:func guess
+// src: BEHAVIOUR the same body as Char_DieFromAttackA with another motion table
+Char_DieFromAttackD = 0x005A1530; // type:func guess
+// src: BEHAVIOUR the same body as Char_DieFromAttackA with another motion table
+Char_DieFromAttackE = 0x005A1C60; // type:func guess
+// src: BEHAVIOUR hides the character, empties its health, tells about a player leaving; the local player also sets a game flag and plays sound 0
+Char_RemoveFromPlayA = 0x005A3010; // type:func guess
+// src: BEHAVIOUR the same body as Char_RemoveFromPlayA
+Char_RemoveFromPlayB = 0x005A3100; // type:func guess
+// src: BEHAVIOUR as Char_RemoveFromPlayA without the local player's flag and sound
+Char_RemoveFromPlayQuietly = 0x005A31F0; // type:func guess
+// src: BEHAVIOUR Enemy_UpdatePlayerInterest with its own values and 10, then the function for its step
+Enemy_StepWithInterest10 = 0x005B5C00; // type:func guess
+// src: BEHAVIOUR act 3, step 7 or 6 by a flag
+Char_StartAction3ByFlag = 0x005B9F80; // type:func guess
+// src: BEHAVIOUR Enemy_UpdatePlayerInterest with 4; looks for a target in steps 3 to 6; shows it white at its scale on the first frame
+Enemy_StepWithInterest4 = 0x005BA9B0; // type:func guess
+// src: BEHAVIOUR the same two calls as the other copies
+Effect_FreePartsAndSlotDF2 = 0x005BD9B0; // type:func guess
+// src: BEHAVIOUR act 1 step 0x2E variant 2
+Char_StartStep2EVariant2 = 0x006015C0; // type:func guess
+// src: BEHAVIOUR act 1 step 0x2E variant 3
+Char_StartStep2EVariant3 = 0x00601610; // type:func guess
+// src: BEHAVIOUR act 1 step 0x2E variant 4
+Char_StartStep2EVariant4 = 0x00601660; // type:func guess
+// src: BEHAVIOUR the same as Zombie_PauseTick with the second timer ending at zero
+Zombie_PauseTickEndAtZero = 0x00678430; // type:func guess
+// src: BEHAVIOUR motion 2, fade out by 8 a frame, then back at a fixed spot with full health and its set's flag cleared
+Enemy_ReappearAction = 0x006F1AA0; // type:func guess
+// src: BEHAVIOUR slot 23 of the per-type frame table D_00719220; runs the table D_00715C60 entry of act[0]; the enemy type is not identified
+Enemy_RunFrameByAction = 0x00548740; // type:func guess
+// src: BEHAVIOUR slot 217 (0xD9) of the step-check table gActionOneStepChecks; returns 0
+Char_ChooseNoActionInStepD9 = 0x0054D870; // type:func
+// src: BEHAVIOUR slot 218 (0xDA) of gActionOneStepChecks; returns 0
+Char_ChooseNoActionInStepDA = 0x0054D880; // type:func
+// src: BEHAVIOUR slot 2 of the table D_007173F0; only the machine that owns the room counts down
+Enemy_TickWaitAsRoomOwner = 0x005510E0; // type:func guess
+// src: BEHAVIOUR slot 0 of the job table D_006D67A0; calls Job_Clear only
+Job_EndAtOnceA = 0x0058E210; // type:func guess
+// src: BEHAVIOUR slot 1 of the job table D_006D67A0; calls Job_Clear only
+Job_EndAtOnceB = 0x0058E220; // type:func guess
+// src: BEHAVIOUR asks for confirmation with the item's name, files its id in the list of collected facts on yes
+Item_RunTextTask = 0x0058F830; // type:func
+// src: BEHAVIOUR filler slots of the job table D_006D67D0; calls Job_Clear only
+Job_EndAtOnceC = 0x005905F0; // type:func guess
+// src: BEHAVIOUR ends the job in slot 7 of kind 1 with the character as owner; offline each character has its own jobs
+Char_EndSlot7Job = 0x00590760; // type:func guess
+// src: BEHAVIOUR slot 10 of the table D_006D6D00 (File 1 slot 10 is collision_proxy_type_ten_empty_original)
+CollisionProxy_DoNothingForType10 = 0x0059BBC0; // type:func
+// src: BEHAVIOUR status flags, hp 0, drops what it holds, action 4, then publishes
+Char_KillAndDropItems = 0x0059E380; // type:func
+// src: BEHAVIOUR calls func_0059D490 with the same two arguments
+Char_ForwardSetModel = 0x0059F680; // type:func guess
+// src: BEHAVIOUR follows an effect; when its height falls to the watched level plays one of two sounds
+Task_SoundWhenEffectDrops = 0x005AB090; // type:func
+// src: BEHAVIOUR plays one of two sounds when an effect's stage counter equals the watched number
+Task_SoundAtEffectStage = 0x005AB650; // type:func
+// src: BEHAVIOUR effect 0x1E for 300 frames, floor kind 0x81 from 200 up, when the character is at or below it
+Effect_SpawnTintedAtSurface = 0x005B1E80; // type:func
+// src: BEHAVIOUR calls func_005B2910 then scales and tints the result
+Effect_StartScaledAndTinted = 0x005B2850; // type:func
+// src: BEHAVIOUR effect 0x87 30 above, two 0x92 at the point, one held for 3 frames
+Effect_StartThreeAroundPoint = 0x005B3E80; // type:func
+// src: BEHAVIOUR slot 2 of the crow's action table D_0071A160; runs the step table when it has a target
+Crow_AttackF2 = 0x005B78E0; // type:func
+// src: BEHAVIOUR attack step 4: velocity and acceleration, spin about x, then motion 0xC
+Crow_AttackSpinFall = 0x005B7EA0; // type:func guess
+// src: BEHAVIOUR attack step 5: when its motion ends it turns round and starts motion 7
+Crow_AttackTurnAway = 0x005B7F70; // type:func guess
+// src: BEHAVIOUR its timer is set and it has fallen to its rest height; calls func_005B29C0
+Crow_LandWhenOnFloor = 0x005B8F80; // type:func guess
+// src: BEHAVIOUR File 1's Crow_ChooseAction by body: step 0xA with timer, step 8 on low interest, attack 10 times in 16
+Crow_ChooseActionF2 = 0x005B99D0; // type:func
+// src: BEHAVIOUR static; volatile read of act[2] that does nothing
+Crow_ReadStepForMatchF2 = 0x005B9B60; // type:func
+// src: BEHAVIOUR action 1 step 0 uses Enemy_RandomWaitFrames; step 8 two to ten seconds
+Crow_StartStepTimersF2 = 0x005B9B90; // type:func
+// src: BEHAVIOUR unkF4[0..1] by motion and frame
+Crow_ShowModelPartsF2 = 0x005BA0A0; // type:func
+// src: BEHAVIOUR gActionOneStepChecks[act[1]] unless status bit 4
+Char_RunActionOneChecks = 0x006200B0; // type:func
+// src: BEHAVIOUR same test as File 1's Zombie_SendEventOnce for types 0 and 8
+Zombie_SendEventOnceF2 = 0x00674F70; // type:func
+// src: BEHAVIOUR slot 1 of the zombie action table D_00726530, File 1's Zombie_Move
+Zombie_Move = 0x00675690; // type:func
+// src: BEHAVIOUR slot 0 of the zombie step table (also slots 21 and 22)
+Zombie_Idle = 0x006757D0; // type:func
+// src: BEHAVIOUR slot 2 of the zombie step table; empty
+Zombie_WalkSlopePlus = 0x00675C80; // type:func
+// src: BEHAVIOUR slot 3 of the zombie step table; empty
+Zombie_WalkSlopeMinus = 0x00675C90; // type:func
+// src: BEHAVIOUR slot 4 of the zombie step table; jtbl_007268B0[act[2]]
+Zombie_Chase = 0x00675CA0; // type:func
+// src: BEHAVIOUR slot 2 of the zombie action table; File 1's Zombie_RunGrab
+Zombie_RunGrab = 0x006793E0; // type:func
+// src: BEHAVIOUR status 0x400/8, out of game, special state; the caller is func_006B3030
+Char_IsAvailableToEnemy = 0x006B3500; // type:func guess
+// src: BEHAVIOUR returns Enemy_IsRunByThisMachine
+Enemy_IsRoomOwnedHere = 0x006B37F0; // type:func
+// src: BEHAVIOUR slot 7 of the effect job table D_0074E350; Job_Clear only
+EffectJob_EndAtOnce = 0x006E6F10; // type:func guess
+// src: BEHAVIOUR slot 15 of the table D_00718750; jtbl_0074EE20[type]
+ScenarioTask_RunTypeHandlerA = 0x006FA230; // type:func guess
+// src: BEHAVIOUR slot 1 of the table D_00750340; step 0 hides it and starts motion 0x66
+Enemy_HideAtStart = 0x0070A270; // type:func guess
+// src: BEHAVIOUR slot 7 of the job table D_00750AF0; Job_Clear only
+Job_EndAtOnceD = 0x007120D0; // type:func guess
+// src: BEHAVIOUR slot 9 of the job table D_00750AF0; Job_Clear only
+Job_EndAtOnceE = 0x00712780; // type:func guess
+// src: BEHAVIOUR slots 27, 29 and 30 of D_00718750; jtbl_00750F80[type]
+ScenarioTask_RunTypeHandlerB = 0x00713EC0; // type:func guess
+// src: BEHAVIOUR slot 0 of D_00751090 and slots 0 to 5 of D_007510B0
+Job_DoNothing = 0x007147F0; // type:func guess
+// src: BEHAVIOUR slot 0x23 of the reaction table D_0071EC70; File 1's enter_actor_action_one_da_save_and_serialize
+Reaction23_EnterStepDA = 0x0054D5E0; // type:func
+// src: BEHAVIOUR slot 0x16 of the reaction table; File 1's enter_actor_action_one_dc_save_and_serialize
+Reaction16_EnterStepDC = 0x0054D650; // type:func
+// src: BEHAVIOUR slot 223 (0xDF) of gActionOneStepChecks; returns 0
+Char_ChooseNoActionInStepDF = 0x0054D890; // type:func
+// src: BEHAVIOUR slot 23 of the enter-step table D_0074E790 (type 23 is the gamma hunter); sets action 1 step 7
+GammaHunter_EnterStep7 = 0x00583B00; // type:func
+// src: BEHAVIOUR slot 16 of the enter-step table D_0074E790; sets action 1 step 7; type 16 is not identified
+Enemy16_EnterStep7 = 0x0058DD90; // type:func
+// src: BEHAVIOUR unk2A of the enemy set of the enemy in D_3896D0, up for 1, down for 0, unless 0xFF
+EnemySet_StepCounter = 0x0058FD10; // type:func guess
+// src: BEHAVIOUR slot 2 of the job table D_007188F0; once, copies the stand point and heading of entry args[0] and publishes the reaction
+Job_PlaceCharacterAtStandPoint = 0x0058FF80; // type:func
+// src: BEHAVIOUR slot 12 of the table D_006D6D00; clears byte 0x3C
+CollisionProxy_ClearTouch = 0x0059BC20; // type:func
+// src: BEHAVIOUR slot 6 of the table D_006D6D40; installs job 9 in slot 8 for a local player
+CollisionProxy_StartJobOnTouch = 0x0059C0B0; // type:func
+// src: BEHAVIOUR effect 7, 3 above the floor under pos, time 0x5A
+Effect_SpawnAtFloorBelow = 0x005B2BF0; // type:func
+// src: BEHAVIOUR effect 0x5F 424 units under the actor
+Effect_StartBelowActor = 0x005B3640; // type:func
+// src: BEHAVIOUR slot 0 of the crow's attack step table D_0071A1C8; six sub-steps
+Crow_AttackStep0 = 0x005B7920; // type:func
+// src: BEHAVIOUR sub-step 0: clears tilt, 30-frame countdown, speed 4, motion 9
+Crow_AttackSetUp = 0x005B79C0; // type:func guess
+// src: BEHAVIOUR slot 1 of D_0071A1C8, the same six sub-steps as step 0
+Crow_AttackStep1 = 0x005B80E0; // type:func
+// src: BEHAVIOUR File 1's Crow_StartAction: saves the old pair, starts act/step, timers
+Crow_StartActionF2 = 0x005B9AF0; // type:func
+// src: BEHAVIOUR slot 5 of the enter-step table D_0074E790; File 1 Crow_EnterStepD; sets action 1 step 0xD
+Crow_EnterStepD = 0x005BA600; // type:func
+// src: BEHAVIOUR slot 55 of the enter-step table D_0074E790 (type 55 is the tentacle tip); sets action 1 step 7
+TentacleTip_EnterStep7 = 0x005BD6A0; // type:func
+// src: BEHAVIOUR slot 32 of D_0074E790; sets action 1 step 0x12; type 32 is not identified
+Enemy32_EnterStep12 = 0x005DAA80; // type:func
+// src: BEHAVIOUR slots 2 and 65 of D_0074E790 (type 2 is the dog); sets action 1 step 8
+Dog_EnterStep8 = 0x005DFD30; // type:func guess
+// src: BEHAVIOUR slot 30 of D_0074E790; sets action 1 step 8; type 30 is not identified
+Enemy30_EnterStep8 = 0x005E4B40; // type:func
+// src: BEHAVIOUR when the animation crosses the frame, Effect_StartAtBoneScaled at bone 5; the caller is a motion-events function
+Actor_StartBoneEffectOnFrame = 0x005F6260; // type:func guess
+// src: BEHAVIOUR slot 0 of D_0074E790 (type 0 is the licker); sets action 1 step 0xF
+Licker_EnterStepF = 0x005FFBC0; // type:func
+// src: BEHAVIOUR slot 0x24 of the reaction table; sets bit 0x1000 of the actor's status word
+Reaction24_SetCommandFlag = 0x00601A00; // type:func guess
+// src: BEHAVIOUR slot 0x28 of the reaction table; sets the same bit and a byte
+Reaction28_SetCommandFlagAndMark = 0x00601B90; // type:func guess
+// src: BEHAVIOUR slot 28 of the zombie step table; jtbl_249DA8[act[2]]
+Zombie_LieAfterGrab = 0x006783D0; // type:func
+// src: BEHAVIOUR slot 36 of the zombie step table; jtbl_249DC0[act[2]]
+Zombie_LieForAWhile = 0x00679160; // type:func
+// src: BEHAVIOUR slot 0 of the zombie grab sub-step table D_00726A60
+Zombie_StartGrabPull = 0x006794E0; // type:func guess
+// src: BEHAVIOUR slot 7 of D_0074E790 (type 7 is the giant spider); sets action 1 step 8
+GiantSpider_EnterStep8 = 0x006B18B0; // type:func guess
+// src: BEHAVIOUR slot 38 of D_00719220; flags, then D_0073E780[act[0]], then sends the action it chose
+Enemy_RunFrameByActionWithMessage = 0x006B2E80; // type:func guess
+// src: BEHAVIOUR slot 0 of the action table D_0073E780; hidden, hp 1, timer 1
+Enemy_StartHiddenWithOneHealth = 0x006B2F00; // type:func guess
+// src: BEHAVIOUR slot 1 of D_0073E780; runs the step table by act[1]
+Enemy_RunStepA = 0x006B2F30; // type:func guess
+// src: BEHAVIOUR slot 3 of D_0073E780; runs the step table by act[1]
+Enemy_RunStepB = 0x006B3010; // type:func guess
+// src: BEHAVIOUR slot 3 of D_0074E920; raises the dead flag of its set
+Enemy_RunStepFlagged = 0x006F18C0; // type:func guess
+// src: BEHAVIOUR slot 4 of D_0074E920; flags 0x209, no-hit timer 255
+Enemy_RunStepUnhittable = 0x006F1A10; // type:func guess
+// src: BEHAVIOUR static; only reads the target and a byte
+Enemy_ReadTargetForMatch = 0x006F1D00; // type:func
+// src: BEHAVIOUR slot 31 of D_00719220; flags then D_0074E9E0[act[0]]
+Enemy_RunFrameFlagged = 0x006F1FE0; // type:func guess
+// src: BEHAVIOUR slot 2 of the task table D_0074FDC0; entry of D_0074FEE0 picked by byte 4
+Task_StartTableEffect = 0x006FDD90; // type:func guess
+// src: BEHAVIOUR visible = 0
+Enemy_Hide = 0x0070AB70; // type:func
+// src: BEHAVIOUR slot 3 of the table D_007173F0; sets event flag 0x2C as ours after the timer passes zero
+Enemy_RaiseEventFlagWhenTimeUp = 0x005511A0; // type:func guess
+// src: BEHAVIOUR loops the 50 slots of gEnemyPool; delay = 60 / gFrameStep
+Enemy_ResetKindBAndEDelays = 0x005512F0; // type:func
+// src: BEHAVIOUR D_00718200 bit table by id; in scenarios 0x15 to 0x17 only types 0x29 and 0x2B (Thanatos) count
+Enemy_IsTypeAllowed = 0x0057E6D0; // type:func guess
+// src: BEHAVIOUR slot 2 of the zone callback table D_00718E10; sets the character's zone id and value unless it already holds the id
+Zone_MarkTouchingCharacter = 0x0059BF30; // type:func guess
+// src: BEHAVIOUR clears a local 12-byte buffer that nothing reads
+Room_ClearUnusedScratch = 0x005A8840; // type:func
+// src: BEHAVIOUR 128 x 32 halfwords filled from a difficulty table
+Room_FillCellsByDifficulty = 0x005A8880; // type:func
+// src: BEHAVIOUR slot 215 (0xD7) of gActionOneStepChecks table; plays the motion from a table with motionKind 0x25
+Char_StepScriptedMotionD7 = 0x0054D8A0; // type:func guess
+// src: BEHAVIOUR slot 216 (0xD8) of the table; the same, with the next motion of the list
+Char_StepScriptedMotionD8 = 0x0054D990; // type:func guess
+// src: BEHAVIOUR called by func_0059D250; identical to func_005A35F0
+Char_StartCollapseA = 0x005A3510; // type:func guess
+// src: BEHAVIOUR called by func_0059D250; identical to func_005A3510
+Char_StartCollapseB = 0x005A35F0; // type:func guess
+// src: BEHAVIOUR slot 3 of the crow step table D_0071A190; File 1's Crow_MoveStep3
+Crow_MoveStep3F2 = 0x005B6080; // type:func
+// src: BEHAVIOUR slot 4 of D_0071A190; File 1's Crow_MoveStep4
+Crow_MoveStep4F2 = 0x005B61E0; // type:func
+// src: BEHAVIOUR slot 55 of D_0074E600; File 1's TentacleTip_CheckSavedPose
+TentacleTip_CheckSavedPose = 0x005BD5C0; // type:func
+// src: BEHAVIOUR slot 3 of the task table D_0074ECF0; room variant 6
+Task_StartRoomSoundA = 0x006F8060; // type:func guess
+// src: BEHAVIOUR slot 3 of the task table D_0074FDC0; room variant 0xE
+Task_StartRoomSoundB = 0x006FDDF0; // type:func guess
+// src: BEHAVIOUR slots 12 and 27 of D_00719220; jtbl_007502E0[act[0]]
+Enemy_RunFrameUnhittable = 0x00709610; // type:func guess
+// src: BEHAVIOUR slot 0 of the job table D_00750FA0
+Job_ResetAndAskOtherToWait = 0x00714200; // type:func guess
+// src: BEHAVIOUR slot 217 (0xD9) of the step table; plays the motion once, then standing motion 0x2050
+Char_StepScriptedMotionD9 = 0x0054DA80; // type:func guess
+// src: BEHAVIOUR effect 0x62 with a random turn about y after `life` frames
+Effect_StartTurnedDelayed = 0x005B10D0; // type:func
+// src: BEHAVIOUR effect 0x62 at a random point near the matrix, 30 units toward the camera
+Effect_StartNearMatrixTowardCamera = 0x005B3BF0; // type:func
+// src: BEHAVIOUR effects 0x28, 0x29, 0x2A one unit above the floor
+Effect_StartThreeGroundEffects = 0x005B3F50; // type:func
+// src: BEHAVIOUR slots 1 and 2 of D_0071A1E0; File 1's Crow_HurtAndTakeOffStep
+Crow_HurtAndTakeOffStepF2 = 0x005B85D0; // type:func
+// src: BEHAVIOUR slot 3 of D_0071A200; File 1's Crow_HideStep
+Crow_HideStepF2 = 0x005B9640; // type:func
+// src: BEHAVIOUR File 1's Crow_MoveByMotionStep: rootMove turned by the heading and scaled
+Crow_MoveByMotionStepF2 = 0x005BA1B0; // type:func
+// src: BEHAVIOUR glides over 20 frames by delta and turn, then restores the saved action
+TentacleTip_GlideToSentPose = 0x005BB0D0; // type:func
+// src: BEHAVIOUR slot 0 of D_0071A300; motion 0xA, then action 4 step 3
+TentacleTip_DieMotionA = 0x005BBA40; // type:func guess
+// src: BEHAVIOUR slot 1 of D_0071A300; motion 0xB, then action 4 step 3
+TentacleTip_DieMotionB = 0x005BBAF0; // type:func guess
+// src: BEHAVIOUR raises a model slot along keyframes (D_0024A5F0) with sound 0x9B, then unbinds it
+ModelSlot_RaiseAlongCurve = 0x0070B2B0; // type:func
+// src: BEHAVIOUR action 1 step 0 sub-step 1, motion 0x2050
+Char_StartStanding = 0x0059E430; // type:func
+// src: BEHAVIOUR slot 43 of D_00719220; saves prevPos and prevRot, runs D_00750340[act[0]]
+Enemy_RunFrameSavingPlace = 0x0070A0A0; // type:func guess
+// src: BEHAVIOUR slot 0 of the crow step table D_0071A190; File 1's Crow_MoveStep0
+Crow_MoveStep0F2 = 0x005B5C60; // type:func
+// src: BEHAVIOUR slot 1 of D_0071A190
+Crow_MoveStep1F2 = 0x005B5DE0; // type:func
+// src: BEHAVIOUR slot 2 of D_0071A190
+Crow_MoveStep2F2 = 0x005B5F30; // type:func
+// src: BEHAVIOUR slot 6 of D_0071A190
+Crow_MoveStep6F2 = 0x005B64D0; // type:func
+// src: BEHAVIOUR slot 7 of D_0071A190; File 1's Crow_TakeOffStep
+Crow_TakeOffStepF2 = 0x005B6650; // type:func
+// src: BEHAVIOUR slot 10 of D_0071A190; File 1's Crow_ClimbAwayStep
+Crow_ClimbAwayStepF2 = 0x005B6EA0; // type:func
+// src: BEHAVIOUR called by the crow's frame function; turns velocity by the heading, adds the push and clears both
+Crow_ApplyVelocityAndPush = 0x005BA330; // type:func
+// src: BEHAVIOUR File 1's Crow_SetMotion; blend by action
+Crow_SetMotion = 0x005B9FC0; // type:func
+// src: BEHAVIOUR called by the crow's steps; casts a segment forward from the crow against the room
+Crow_ProbeForward = 0x005BA430; // type:func
+// src: BEHAVIOUR slot 0x2B of the reaction table D_0071EC70; action 1 step 0xB9
+Reaction2B_EnterStepB9 = 0x00601C60; // type:func
+// src: BEHAVIOUR slot 229 (op 0xE5) of the script op table, File 1's Scr_EndIf; lowers gScriptIfDepth
+Scr_EndIfF2 = 0x006709C0; // type:func
 D_0023AE18 = 0x00249DD8; // Four motion IDs read by f2_func_00680E20.
 D_0023AFF8 = 0x00249FF8; // Initial colours used by func_006A0F40.
-D_0023B000 = 0x0024A000;
 D_0023BF94 = 0x0024B210; // Motion layer and joint index in func_006A0F40 and func_006A0C10.
-
-// File 2 enemy fades. Steps 0 and 4 of each table call the function just after its dispatcher.
-// These entry points correspond to func_0066F1E0 and func_0066F4A0 in File 1.
-func_0067E100 = 0x0067E100; // type:func
-func_0067E3C0 = 0x0067E3C0; // type:func

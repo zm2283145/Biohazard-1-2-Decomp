@@ -1,55 +1,43 @@
 /* BOTH GAMES | online > lobby > web pages > browser steps > page_has_arrived.c */
-/* NETWK.BIN: what the browser does once a page has been fetched. */
+/* NETWK.BIN: what the browser does once a page has been fetched.
+   One function, lay_out_arrived_page, a draft that does not match yet: it takes the fetch result, gives the page its
+   scroll bars and background, asks for the page's pictures and scrolls to the anchor the address named.
+
+   Page step 4 (BrowserState.step while BrowserState.mode is BMODE_RUN): lay_out_arrived_page. Portal_ShowErrorPage and
+   request_page_images are called by it. */
 #include "common.h"
+#include "browser_calls.h"
 #include "netwk_browser.h"
 #include "web_pages.h"
+#include "capcom/browser.h"
+#include "capcom/html.h"
 
-
-/* A page item as this pass sees it. */
-typedef struct {
-    u8 used;                        /* 0x00 */
-    u8 unk1;
-    u8 type;                        /* 0x02 */
-    u8 unk3[0x34 - 3];
-    f32 x;                          /* 0x34 */
-    f32 y;                          /* 0x38 */
-    u8 unk3C[0x60 - 0x3C];
-    char *name;                     /* 0x60 */
-} NetBsAnchor;
-
-/* The page's item list, reached offset first as the original does. */
-typedef struct {
-    u8 unk0[0x5FFC0];
-    NetBsAnchor *items[0x1F4];
-} NetBsItemList;
-
-#define ITEM (((NetBsItemList *)(i * 4 + (u8 *)D_0023C08C))->items[0])
-#define STATE_S16(o) (*(s16 *)(D_0023C090 + (o)))
-#define STATE_S32(o) (*(s32 *)(D_0023C090 + (o)))
+#define gBrowserState ((BrowserState *)D_0023C090)
 
 s32 func_0056C450(void);
-s32 func_0056CCC0(void);
-void func_00565630(u8 *layer);
-void MoveAndTransSet(void);
+s32 Portal_ShowErrorPage(void);
+void request_page_images(u8 *layer);
 int strlen(const char *);
 int strcmp(const char *, const char *);
 
 #ifdef NON_MATCHING /* 244 of 245 instructions: how the item index is shared differs */
-/* Takes the fetch result, then lays the new page out and scrolls to the anchor its address named. */
-void func_00562880(void) {
+/* Takes the fetch result, then lays the new page out and scrolls to the anchor its address named.
+   Both games. */
+void lay_out_arrived_page(void) {
     u16 i;
     u8 used;
     u8 *layer;
+    BrowserObj *item;
 
-    if (STATE_S16(0x22) == 0) {
-        STATE_S16(0x22) = 1;
+    if (gBrowserState->vThumbLen == 0) {
+        gBrowserState->vThumbLen = 1;
     }
-    if (STATE_S16(0x26) == 0) {
-        STATE_S16(0x26) = 1;
+    if (gBrowserState->hThumbLen == 0) {
+        gBrowserState->hThumbLen = 1;
     }
-    STATE_S16(0x24) = 0x10;
-    STATE_S16(0x28) = 0x10;
-    if (D_0023C090[0x30] != 0) {
+    gBrowserState->vThumbY = 16;
+    gBrowserState->hThumbX = 16;
+    if (gBrowserState->pageMode != 0) {
         switch ((s8)func_0056C450()) {
         case 0:
         case 1:
@@ -58,75 +46,75 @@ void func_00562880(void) {
             break;
         case -1:
         case -2:
-            *((u8 *)D_0023C08C + 0x60DC7) = 0;
-            switch ((s8)func_0056CCC0()) {
+            D_0023C08C->atMmbbUrl = 0;
+            switch ((s8)Portal_ShowErrorPage()) {
             case 1:
-                D_0023C090[0x30] = 0;
-                D_0023C090[0x34] = 0;
+                gBrowserState->pageMode = CSV_KIND_NONE;
+                gBrowserState->plain = 0;
                 return;
             default:
-                D_0023C090[0x30] = 0;
-                D_0023C090[0x34] = 0;
+                gBrowserState->pageMode = CSV_KIND_NONE;
+                gBrowserState->plain = 0;
                 break;
             }
             break;
         case -9:
-            D_0023C090[0x30] = 0;
+            gBrowserState->pageMode = CSV_KIND_NONE;
             break;
         }
     }
-    D_0023C08C->unk68E7E = 3;
-    for (i = 0; i < 500; i++) {
-        NetBsAnchor *item = ITEM;
-
-        if (item == NULL || (used = item->used) == 0) {
+    D_0023C08C->dlgBackImgState = BDLG_BACK_NONE;
+    for (i = 0; i < PAGE_OBJ_COUNT; i++) {
+        item = (BrowserObj *)D_0023C08C->pageObj[i];
+        if (item == NULL || (used = item->active) == 0) {
             break;
         }
-        if (item->type == 0xD && used == 1) {
-            D_0023C08C->unk68E7E = 1;
+        if (item->kind == PAGE_OBJ_IMAGE && used == 1) {
+            D_0023C08C->dlgBackImgState = BDLG_BACK_FIND;
         }
     }
-    layer = &D_0023C08C->unk68E85;
+    layer = &D_0023C08C->dlgBoxKind;
     switch (*layer) {
-    case 2:
-    case 3:
-        *layer = 1;
+    case BDLG_KIND_LOADING:
+    case BDLG_KIND_LOADING_SMALL:
+        *layer = BDLG_KIND_NONE;
         break;
     }
-    func_00565630(layer);
-    if (strlen((char *)D_0023C090 + 0x43B) != 0) {
-        for (i = 0; i < 500; i++) {
-            if (ITEM == NULL || ITEM->used == 0) {
+    request_page_images(layer);
+    if (strlen(gBrowserState->urlAnchor) != 0) {
+        for (i = 0; i < PAGE_OBJ_COUNT; i++) {
+            item = (BrowserObj *)D_0023C08C->pageObj[i];
+            if (item == NULL || item->active == 0) {
                 break;
             }
-            if (ITEM->type == 0xE && strcmp(ITEM->name, (char *)D_0023C090 + 0x43B) == 0) {
-                STATE_S32(4) = ITEM->x;
-                STATE_S32(8) = ITEM->y;
-                if (STATE_S32(4) < 0) {
-                    STATE_S32(4) = 0;
+            if (item->kind == PAGE_OBJ_ANCHOR && strcmp(item->s1, gBrowserState->urlAnchor) == 0) {
+                gBrowserState->x = item->x;
+                gBrowserState->y = item->y;
+                if (gBrowserState->x < 0) {
+                    gBrowserState->x = 0;
                 }
-                if (STATE_S32(0xC) - 0x248 < STATE_S32(4)) {
-                    STATE_S32(4) = STATE_S32(0xC) - 0x248;
+                if (gBrowserState->pageW - 0x248 < gBrowserState->x) {
+                    gBrowserState->x = gBrowserState->pageW - 0x248;
                 } else {
-                    STATE_S32(4) -= 0x14;
+                    gBrowserState->x -= 20;
                 }
-                if (STATE_S32(8) < 0) {
-                    STATE_S32(8) = 0;
+                if (gBrowserState->y < 0) {
+                    gBrowserState->y = 0;
                 }
-                if (STATE_S32(0x10) - 0x17C < STATE_S32(8)) {
-                    STATE_S32(8) = STATE_S32(0x10) - 0x17C;
+                if (gBrowserState->pageH - 0x17C < gBrowserState->y) {
+                    gBrowserState->y = gBrowserState->pageH - 0x17C;
                 } else {
-                    STATE_S32(8) -= 0x28;
+                    gBrowserState->y -= 40;
                 }
                 break;
             }
         }
     }
     MoveAndTransSet();
-    D_0023C090[2]++;
-    *((u8 *)D_0023C08C + 0x60DCB) = 0;
-    if (*((u8 *)D_0023C08C + 0x60DC7) == 0) {
-        D_0023C090[0x3A] = 0x10;
+    gBrowserState->step++;
+    D_0023C08C->firstPage = 0;
+    if (D_0023C08C->atMmbbUrl == 0) {
+        gBrowserState->fade = 16;
     }
 }
 #endif

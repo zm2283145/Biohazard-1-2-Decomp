@@ -21,11 +21,11 @@
 #define ITEMSTEP_PLACE 2
 #endif
 #ifdef NON_MATCHING
-extern s16 D_0023BD88; /* how many scene records */
+extern s16 gFreeZoneCount; /* how many scene records */
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void func_00340310(s16 rx, s16 ry, s16 rz, f32 *m);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-void publish_actor_pending_interaction_code_candidate(void *o, s32 code);
+void Actor_QueueReaction(void *o, s32 code);
 
 /* A cutscene's scene record (a linked list) and the actor that is placed from the last one of a category. */
 typedef struct SceneRec {
@@ -64,24 +64,25 @@ typedef struct {
     u8 unkBB1;              /* 0xBB1 */
 } PlacedActor;
 
-extern SceneRec *D_0023BD90;
+extern SceneRec *gZoneList;
 extern u8 D_006D6D70[];
 extern Vec3 D_006D7720[];
 extern Vec3 D_006D7780[];
 
 /* REWRITE | 85 words off (185 vs 227) | confidence high | next: the original writes the similar cases (0, 7, 2 to 5) out instead of sharing the tail.
    Places an actor where the last scene record of a category says (position, facing, action and timer by the record's
-   kind) and sets the record's event flag; kind 6 also publishes interaction 0xB. */
+   kind) and sets the record's event flag; kind 6 also publishes interaction 0xB.
+   File 2 only. */
 void place_actor_from_last_matching_category_one_scene_record_candidate(PlacedActor *o, s32 category) {
     SceneRec *rec;
     SceneRec *last = NULL;
     f32 mat[16];
     f32 dir[3];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return;
     }
-    for (rec = D_0023BD90; rec != NULL; rec = rec->next) {
+    for (rec = gZoneList; rec != NULL; rec = rec->next) {
         if (rec->type == 1 && rec->category == (u8)category) {
             last = rec;
         }
@@ -130,7 +131,7 @@ void place_actor_from_last_matching_category_one_scene_record_candidate(PlacedAc
         o->yaw = last->yaw;
         o->target = last->pos;
         o->pos = o->target;
-        publish_actor_pending_interaction_code_candidate(o, 0xB);
+        Actor_QueueReaction(o, 0xB);
         return;
     }
     o->placed = 1;

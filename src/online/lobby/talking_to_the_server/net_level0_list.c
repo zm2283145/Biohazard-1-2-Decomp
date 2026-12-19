@@ -9,15 +9,18 @@
 #define gLobbyNet CnetSys_w
 #include "capcom/lobby_net.h"
 
-/* Reads the message received as two bytes. */
+/* Reads the message received as two bytes.
+   Both games. */
 // src: MH2 0x0070BFF0
 // src: MH1-SYM lobby 0x005ADD50
 u8 *__cnet_Recv_ByteByte(void *first, void *second) {
     return LobbyMsg_GetU8(second, LobbyMsg_GetU8(first, gLobbyRecvData));
 }
 
-/* Asks for the number of plazas (request 0x6203); onReply gets the reply. Returns the request's slot, -1 if none is
-   free. */
+/* cnLBS_Read_PlazaCount: lobby server request, read plaza count.
+   Asks for the number of plazas (request 0x6203); onReply gets the reply. Returns the request's slot, -1 if none is
+   free.
+   Both games. */
 // src: MH2 0x0070B7C0 (same shape as LobbyReq_Level0Count)
 s32 cnLBS_Read_PlazaCount(void (*onReply)(NetMsg, NetMsg *)) {
     s32 i;
@@ -30,7 +33,9 @@ s32 cnLBS_Read_PlazaCount(void (*onReply)(NetMsg, NetMsg *)) {
     return -1;
 }
 
-/* Asks for a plaza's name; onReply gets the answer. Returns the request's slot, -1 if none is free. */
+/* LobbyReq_Level0Kind: lobby request, level 0 kind.
+   Asks for a plaza's name; onReply gets the answer. Returns the request's slot, -1 if none is free.
+   Both games. */
 // src: MH2 0x0070C0F0
 s32 LobbyReq_Level0Kind(u16 id, void (*onReply)(NetMsg, NetMsg *)) {
     s32 i;

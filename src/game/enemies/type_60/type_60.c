@@ -22,53 +22,55 @@ typedef struct {
     u8 startStep; /* 0xC2B */
 } StartView;
 
-extern u16 D_003065AC[];
+extern u16 gOptionsRoom[];
 extern u8 D_006FB560[];
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
-void func_006CCC80(Thing *t);
+void Enemy60_SetStepTimers(Thing *t);
 void *memset(void *p, s32 c, u32 n);
 extern void (*D_0023B390[2])(Thing *t);
 extern void (*D_0023B398[2])(Thing *t);
-void func_006CCC10(Thing *t, s32 a, s32 b);
+void Enemy60_StartAction(Thing *t, s32 a, s32 b);
 
-/* Saves the actor's previous pose, updates its target relation and runs the handler for its action. */
+/* Saves the actor's previous pose, updates its target relation and runs the handler for its action.
+   Both games. */
 void tick_actor_6ffca0_saved_pose_primary(Thing *t) {
     *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
     *(Rot4 *)t->prevRot = *(Rot4 *)t->rot;
-    t->unk54A = 0x10;
+    t->moveFlags = 0x10;
     t->unkC82 = 0;
-    t->unkC36 = 0;
+    t->tellOthers = 0;
     Thing_UpdateTargetRelation(t, t->target);
-    t->unkC29 = t->unkBA3;
+    t->unkC29 = t->posture;
     D_00708460[t->act[0]](t);
-    t->unkC94 |= 0x20B;
-    t->unk54A |= 0x25;
-    t->unkBA5 = 1;
-    t->unk32 = 0xFF;
-    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->unkC36);
+    t->enemyFlags |= 0x20B;
+    t->moveFlags |= 0x25;
+    t->noFloor = 1;
+    t->noHitTimer = 0xFF;
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
 }
 
 /* Sets up an enemy when its room is entered: rebuilds its matrix, clears the shape and motion fields
-   and enters the state the room's scenario selects. */
+   and enters the state the room's scenario selects.
+   Both games. */
 void init_admitted_actor_state(Thing *t) {
     StartView *v = (StartView *)t;
 
     func_00340310(t->rot[0], t->rot[1], t->rot[2], t->mtx);
     t->visible = 0;
-    t->unkF0 = 1.0f;
+    t->moveScale = 1.0f;
     t->unkC80 = 0;
-    t->unk520 = -1;
-    t->unkC2E = 0;
-    t->unkC9A = 0xFF;
-    t->unkC9B = 0xFF;
-    t->unk190 = 0x20FFFF;
-    t->unk194 = 0;
-    t->unk1A8 = 0;
-    t->unk1D8 = D_006FB560;
-    memset(t->unkBE8, 0, 4);
+    t->motion = -1;
+    t->knockDown = 0;
+    t->node = 0xFF;
+    t->nextNode = 0xFF;
+    t->collMask = 0x20FFFF;
+    t->collMask2 = 0;
+    t->shadowDef = 0;
+    t->hitShape = D_006FB560;
+    memset(t->prevAct, 0, 4);
     memset(t->unkC, 0, 8);
-    if (D_003065AC[0] != D_0071A030[t->set].room) {
+    if (gOptionsRoom[0] != gEnemySets[t->set].room) {
         t->act[0] = 5;
         t->act[1] = 1;
         t->act[2] = 0;
@@ -86,32 +88,36 @@ void init_admitted_actor_state(Thing *t) {
     t->act[1] = 0;
     t->act[2] = 0;
     t->act[3] = 0;
-    func_006CCC80(t);
-    t->unkC36 = 1;
+    Enemy60_SetStepTimers(t);
+    t->tellOthers = 1;
 }
 
-/* Runs the handler for the actor's current substate. */
-void func_006CC9C0(Thing *t) {
+/* Runs the handler for the actor's current substate.
+   Both games. */
+void Enemy60_Move(Thing *t) {
     D_0023B390[t->act[1]](t);
 }
 
-/* Counts the actor's timer down and, when it runs out, enters its next state. */
-void func_006CC9E0(Thing *t) {
-    if (--t->unkE <= 0) {
-        func_006CCC10(t, 2, 0);
+/* Counts the actor's timer down and, when it runs out, enters its next state.
+   Both games. */
+void Enemy60_CountDownStep(Thing *t) {
+    if (--t->timer1 <= 0) {
+        Enemy60_StartAction(t, 2, 0);
     }
 }
 
-/* Runs the handler for the actor's current substate. */
+/* Runs the handler for the actor's current substate.
+   Both games. */
 void func_006CCBC0(Thing *t) {
     D_0023B398[t->act[1]](t);
 }
 
-/* Hides the actor and sets the flags that keep it out of play. */
-void func_006CCBE0(Thing *t) {
+/* Hides the actor and sets the flags that keep it out of play.
+   Both games. */
+void Enemy60_HideStep(Thing *t) {
     t->visible = 0;
-    t->unk54A = 5;
-    t->unkBA5 = 1;
-    t->unk32 = 0xFF;
-    t->unkC94 |= 9;
+    t->moveFlags = 5;
+    t->noFloor = 1;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 9;
 }

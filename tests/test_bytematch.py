@@ -274,7 +274,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(find(pair, 0x2001), {})
 
     def test_record_fields_need_independent_references(self):
-        base, anchor, field = "D_0071A030", "D_0071A075", "D_0071A044"
+        base, anchor, field = "gEnemySets", "gEnemySetsDead", "D_0071A044"
         refs = {base: {0x4000: {1, 2}}, anchor: {0x4045: {3, 4}}, field: {0x4014: {5}}}
 
         def evidence(changes):
@@ -287,13 +287,32 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(evidence(bad), {})
 
     def test_options_layout_depends_on_game(self):
-        base, anchor, field = "D_00306590", "D_003065AA", "D_003065F8"
+        base, anchor, field = "gOptions", "gOptionsScenario", "D_003065F8"
         refs = {base: {0x5000: {1, 2}}, anchor: {0x501A: {3, 4}}, field: {0x5078: {5}}}
         symbols = {base: 0x6000, anchor: 0x601A, field: 0x6078}
         self.assertEqual(dict(us_gameplay.field_addresses("f2", refs, symbols)), {field: 0x5078})
         self.assertEqual(list(us_gameplay.field_addresses("f1", refs, symbols)), [])
         for bad in ({}, symbols | {field: 0x6068}, symbols | {anchor: 0x601C}):
             self.assertEqual(list(us_gameplay.field_addresses("f2", refs, bad)), [])
+
+    def test_draft_in_other_game_does_not_hide_verified_source(self):
+        with TemporaryDirectory() as d, patch.object(bytematch, "ROOT", Path(d)):
+            path = Path(d) / "shared.c"
+            path.write_text("#ifdef VERSION_F2\nvoid check(void) {}\n#else\n"
+                            "#ifdef NON_MATCHING\nvoid check(void) {}\n#endif\n#endif\n")
+            with patch.object(bytematch.build, "sources", return_value=[(path, None)]):
+                for game, draft in (("f1", True), ("f2", False)):
+                    definitions, _, drafts = bytematch.source_index(game + ".game")
+                    self.assertEqual(definitions["check"], ["shared.c"])
+                    self.assertEqual(("shared.c", "check") in drafts, draft)
+
+    def test_regional_enemy_turn_constants_have_distinct_symbols(self):
+        flags = us_gameplay.regional_flags
+        root = "src/game/enemies/"
+        self.assertEqual(flags(root + "zombie/zombie_13_f2.c"), flags(root + "zombie/zombie_steps.c"))
+        names = {flags(root + file).split("-DkTwoPi=")[1] for file in (
+            "zombie/zombie_steps.c", "giant_bee/flight.c", "type_30/type_30_4.c", "type_30/flight.c")}
+        self.assertEqual(len(names), 4)
 
     def test_retail_assembly_uses_project_classification(self):
         cfg = {"segments": [{"type": "code", "start": 0, "vram": 0x100000,
@@ -431,7 +450,7 @@ class ReportTests(unittest.TestCase):
     def test_us_partial_source_and_padding(self):
         # A return, its delay slot and two padding words before the next function.
         text = struct.pack("<8I", 0x03E00008, 0, 0, 0, 0x03E00008, 0, 0, 0)
-        first = dict(name="one", source="src/game/enemies/queen_leech/actions.c", address=0x1000,
+        first = dict(name="one", source="src/game/enemies/queen_leech/queen_leech.c", address=0x1000,
                      size=8, status="shared")
         second = dict(first, name="two", address=0x1010)
         spec = dict(files={"elf": "", "overlay": ""}, sizes={"main": [64, 16], "game": [32, 16]})
@@ -469,7 +488,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(rows[1]["name"], "pal_func_00001010")
 
     def test_reject_invalid_us_link(self):
-        match = dict(name="one", source="src/game/enemies/queen_leech/actions.c", address=0x1000,
+        match = dict(name="one", source="src/game/enemies/queen_leech/queen_leech.c", address=0x1000,
                      size=24, status="shared")
         for matches in ([match, match], [dict(match, address=0x1004)], [dict(match, size=36)],
                         [match, dict(match, address=0x1010, size=12)]):

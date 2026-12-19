@@ -11,12 +11,14 @@
 
 extern u8 D_0048AEA5[];
 
-/* Script flag n on. */
+/* Script flag n on.
+   Both games. */
 void set_scene_auxiliary_work_bit_by_signed_index_candidate(s32 n) {
     D_00719628[n / 32] |= 1 << (n % 32);
 }
 
-/* Script flag n off. */
+/* Script flag n off.
+   Both games. */
 void clear_scene_auxiliary_work_bit_by_signed_index_candidate(s32 n) {
     D_00719628[n / 32] &= ~(1 << (n % 32));
 }
@@ -25,10 +27,11 @@ void clear_scene_auxiliary_work_bit_by_signed_index_candidate(s32 n) {
    ending with -1); -1 when there's none. */
 
 /* likely: Script_GetSceneVariant (high; the scene variant from script table 0x18; not applied: the main executable
-   calls it) */
+   calls it)
+   File 1 only. */
 s32 lookup_scene_auxiliary_resource_index(void) {
     u8 i;
-    u8 *script = D_00306590.script;
+    u8 *script = gOptions.script;
     s32 n;
     s32 *table = ((s32 **)script)[0x18];
 
@@ -41,5 +44,5 @@ s32 lookup_scene_auxiliary_resource_index(void) {
     if (n < i) {
         return -1;
     }
-    return (script + table[i])[D_00306590.unk1C];
+    return (script + table[i])[gOptions.room];
 }

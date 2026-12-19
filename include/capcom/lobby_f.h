@@ -8,7 +8,6 @@
 #include "vu0.h"
 
 extern u8 *cw;                 /* client work (D_6DD7E0, 0xBF40 bytes): u8 accessed by offset */
-#define CW8(o)  (*(u8 *)(cw + (o)))
 #ifdef VERSION_MH2
 #define CWPLAYER(i) (cw + (i) * 0x11C)
 #else
@@ -72,7 +71,6 @@ typedef struct LBTRADE { u16 item; u16 num; u8 plid[6]; u8 _pad0A[2]; u8 result;
 typedef struct LBS16x2 { s16 a, b; } LBS16x2;
 typedef struct LBV3 { f32 x, y, z; } LBV3;
 #define F(T, p, o) (*(T *)((u8 *)(p) + (o)))
-#define PLU8(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define PLS8(p, o) (*(s8 *)((u8 *)(p) + (o)))
 
 void *memcpy(void *, const void *, unsigned int);
@@ -327,7 +325,7 @@ typedef struct BSCELL8 { u8 p[8]; } BSCELL8;
 #define BSC4(T, b, i, d) (*(T *)(((BSCELL4 *)((u8 *)(b) + (d) / 4 * 4))[i].p + (d) % 4))
 #define BSC8(T, b, i, d) (*(T *)(((BSCELL8 *)((u8 *)(b) + (d) / 8 * 8))[i].p + (d) % 8))
 #define BSC(T, b, i, d) (*(T *)(((BSCELL *)((u8 *)(b) + (d) / 0x5C * 0x5C))[i].p + (d) % 0x5C))
-/* Browser system work (bsSysWork, 0x5C4 bytes; pointer bsSys). Fields named from the stock functions, finalAccount and UpdateEndpoint. */
+/* Browser system work (bsSysWork, 0x5C4 bytes; pointer bsSys). Fields named from the stock functions, finalAccount and grow_page_size. */
 typedef struct BSSYS {
     u8 x00, x01, x02, x03;   /* x01 = browser mode, x02 = sub state */
     u8 _pad04[0xC - 4];

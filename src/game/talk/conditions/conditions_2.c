@@ -10,11 +10,11 @@
 #include "item.h"
 #include "gamedecl.h"
 #include "talkcond.h"
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern s32 D_00719668[];        /* the timers (frames) */
-extern DrawObjFull *D_0023BE04;     /* the NPCs in use */
-extern DrawObjFull *D_0023BDF4;     /* the things */
-DrawObjFull *func_00651300(s16 id);
+extern DrawObjFull *gNpcList;     /* the NPCs in use */
+extern DrawObjFull *gEnemyList;     /* the things */
+DrawObjFull *Npc_FindByModel(s16 id);
 s8 test_actor_c94_bit8_clear(DrawObjFull *t);
 s16 condition_compare_actor_unsigned_d14(u8 *c, DrawObjFull *p);
 s16 condition_compare_actor_unsigned_d16(u8 *c, DrawObjFull *p);
@@ -45,7 +45,8 @@ s16 condition_compare_actor_packed_status_variant_three_with_inventory_bit_candi
 s16 condition_compare_actor_signed_dcc_word(u8 *c, DrawObjFull *p);
 s16 condition_compare_unbounded_byte_bank(u8 *c, DrawObjFull *p);
 
-/* Kind 0xE: a random 0-9 against val (op c->not: ==, !=, <, >, <=, >=). */
+/* Kind 0xE: a random 0-9 against val (op c->not: ==, !=, <, >, <=, >=).
+   Both games. */
 s32 TalkCond_Random(TalkCond *c, DrawObjFull *p) {
     u8 r = (random_number(1) & 0xFFFF) % 10;
 
@@ -67,23 +68,24 @@ s32 TalkCond_Random(TalkCond *c, DrawObjFull *p) {
     }
 }
 
-/* Kind 0x16: the state (0xBA0) of the one p talks to (0xDC2: a player, or an NPC by id). */
+/* Kind 0x16: the state (0xBA0) of the one p talks to (0xDC2: a player, or an NPC by id).
+   File 1 only. */
 s32 TalkCond_PartnerState(TalkCond *c, DrawObjFull *p) {
     DrawObjFull *q;
     s32 f;
 
-    if (p->unkDC7 < 0) {
-        if (p->unkDC2 < 0) {
+    if (p->listenerPlayer < 0) {
+        if (p->listener < 0) {
             return 0;
         }
-        q = &D_00476DD0[p->unkDC2];
+        q = &gPlayers[p->listener];
     } else {
-        q = func_00651300(p->unkDC2);
+        q = Npc_FindByModel(p->listener);
         if (q == NULL) {
             return 0;
         }
     }
-    f = q->unkBA0;
+    f = q->status;
     if (c->not== 0) {
         switch (c->val) {
         case 0:
@@ -122,27 +124,29 @@ s32 TalkCond_PartnerState(TalkCond *c, DrawObjFull *p) {
     return 0;
 }
 
-/* Kind 0x13: p's health against val (op c->not: ==, !=, <, >, <=, >=). */
+/* Kind 0x13: p's health against val (op c->not: ==, !=, <, >, <=, >=).
+   File 1 only. */
 s32 TalkCond_Health(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0:
-        return p->unk544 == c->val;
+        return p->hp == c->val;
     case 1:
-        return p->unk544 != c->val;
+        return p->hp != c->val;
     case 2:
-        return p->unk544 < c->val;
+        return p->hp < c->val;
     case 3:
-        return p->unk544 > c->val;
+        return p->hp > c->val;
     case 4:
-        return p->unk544 <= c->val;
+        return p->hp <= c->val;
     case 5:
-        return p->unk544 >= c->val;
+        return p->hp >= c->val;
     default:
         return 0;
     }
 }
 
-/* Kind 0: timer arg is running (or not, as val says). */
+/* Kind 0: timer arg is running (or not, as val says).
+   Both games. */
 s32 TalkCond_TimerRunning(TalkCond *c, DrawObjFull *p) {
     s32 t = c->arg;
     s32 on = 0;
@@ -161,9 +165,10 @@ s32 TalkCond_TimerRunning(TalkCond *c, DrawObjFull *p) {
     return 0;
 }
 
-/* Kind 1: timer arg (in seconds) against val, while it runs. */
+/* Kind 1: timer arg (in seconds) against val, while it runs.
+   Both games. */
 s32 TalkCond_TimerValue(TalkCond *c, DrawObjFull *p) {
-    s32 fps = D_30659C[0] != 0 ? 0x1E : 0x3C;
+    s32 fps = gOptionsHalfRate[0] != 0 ? 0x1E : 0x3C;
     s32 t = c->arg;
     u32 w;
 
@@ -189,7 +194,8 @@ s32 TalkCond_TimerValue(TalkCond *c, DrawObjFull *p) {
     return 0;
 }
 
-/* Kind 0x17: p's 0xD28 in seconds against val (op c->not: ==, !=, <, >, <=, >=). */
+/* Kind 0x17: p's 0xD28 in seconds against val (op c->not: ==, !=, <, >, <=, >=).
+   File 1 only. */
 s32 condition_compare_actor_unsigned_d28(TalkCond *c, DrawObjFull *p) {
     u32 t = (u32)p->unkD28 / 60;
 
@@ -211,7 +217,8 @@ s32 condition_compare_actor_unsigned_d28(TalkCond *c, DrawObjFull *p) {
     }
 }
 
-/* Kind 0x18: p's 0xD2C in seconds against val (op c->not: ==, !=, <, >, <=, >=). */
+/* Kind 0x18: p's 0xD2C in seconds against val (op c->not: ==, !=, <, >, <=, >=).
+   File 1 only. */
 s32 condition_compare_actor_unsigned_d2c(TalkCond *c, DrawObjFull *p) {
     u32 t = (u32)p->unkD2C / 60;
 
@@ -233,23 +240,24 @@ s32 condition_compare_actor_unsigned_d2c(TalkCond *c, DrawObjFull *p) {
     }
 }
 
-/* Kind 0xB: p talks to an NPC (unkDC2 its model + 1) whose model is val (or not). */
+/* Kind 0xB: p talks to an NPC (unkDC2 its model + 1) whose model is val (or not).
+   File 1 only. */
 s32 TalkCond_TalksToNpc(TalkCond *c, DrawObjFull *p) {
     DrawObjFull *q;
     s16 m;
 
-    if (p->unkDC7 < 0) {
+    if (p->listenerPlayer < 0) {
         return 0;
     }
-    m = p->unkDC2;
+    m = p->listener;
     if (m < 0) {
         return 0;
     }
-    q = D_0023BE04;
+    q = gNpcList;
     while (q != NULL) {
         /* (an inactive one in the list keeps it here, as in the original) */
         if (q->active != 0) {
-            if (q->unkBB4 == m) {
+            if (q->npcModel == m) {
                 break;
             }
             q = q->next;
@@ -259,85 +267,89 @@ s32 TalkCond_TalksToNpc(TalkCond *c, DrawObjFull *p) {
         return 0;
     }
     if (c->not== 0) {
-        return c->val == q->unkBB4;
+        return c->val == q->npcModel;
     }
     if (c->not== 1) {
-        return c->val != q->unkBB4;
+        return c->val != q->npcModel;
     }
     return 0;
 }
 
-/* Kind 0xA: p talks to the player numbered val (or not). */
+/* Kind 0xA: p talks to the player numbered val (or not).
+   File 1 only. */
 s32 TalkCond_TalksToPlayer(TalkCond *c, DrawObjFull *p) {
-    if (p->unkDC7 >= 0) {
+    if (p->listenerPlayer >= 0) {
         return 0;
     }
-    if (p->unkDC2 < 0) {
+    if (p->listener < 0) {
         return 0;
     }
     if (c->not== 0) {
-        return c->val == p->unkDC2;
+        return c->val == p->listener;
     }
     if (c->not== 1) {
-        return c->val != p->unkDC2;
+        return c->val != p->listener;
     }
     return 0;
 }
 
-/* Kind 0x1A: the one p talks to stands on floor kind val (0x54F). */
+/* Kind 0x1A: the one p talks to stands on floor kind val (0x54F).
+   File 1 only. */
 s32 TalkCond_PartnerFloor(TalkCond *c, DrawObjFull *p) {
     DrawObjFull *q;
 
-    if (p->unkDC7 < 0) {
-        if (p->unkDC2 < 0) {
+    if (p->listenerPlayer < 0) {
+        if (p->listener < 0) {
             return 0;
         }
-        q = &D_00476DD0[p->unkDC2];
+        q = &gPlayers[p->listener];
     } else {
-        q = func_00651300(p->unkDC2);
+        q = Npc_FindByModel(p->listener);
         if (q == NULL) {
             return 0;
         }
     }
-    if (c->val == q->unk54F) {
+    if (c->val == q->motionKind) {
         return 1;
     }
     return 0;
 }
 
-/* Kind 0x14: the health of the one p talks to (read as a player's even for an NPC) against val. */
+/* Kind 0x14: the health of the one p talks to (read as a player's even for an NPC) against val.
+   File 1 only. */
 s32 TalkCond_PartnerHealth(TalkCond *c, DrawObjFull *p) {
     s16 *who;
     DrawObjFull *q;
 
-    if (p->unkDC7 < 0) {
-        if (*(who = &p->unkDC2) < 0) {
+    if (p->listenerPlayer < 0) {
+        if (*(who = &p->listener) < 0) {
             return 0;
         }
-    } else if (func_00651300(*(who = &p->unkDC2)) == NULL) {
+    } else if (Npc_FindByModel(*(who = &p->listener)) == NULL) {
         return 0;
     }
-    q = &D_00476DD0[*who];
+    q = &gPlayers[*who];
     switch (c->not) {
     case 0:
-        return q->unk544 == c->val;
+        return q->hp == c->val;
     case 1:
-        return q->unk544 != c->val;
+        return q->hp != c->val;
     case 2:
-        return q->unk544 < c->val;
+        return q->hp < c->val;
     case 3:
-        return q->unk544 > c->val;
+        return q->hp > c->val;
     case 4:
-        return q->unk544 <= c->val;
+        return q->hp <= c->val;
     case 5:
-        return q->unk544 >= c->val;
+        return q->hp >= c->val;
     default:
         return 0;
     }
 }
 u8 Char_FindItemSlot(DrawObjFull *o, u16 id);
 
-/* Kind 2: p has item arg (or not, val 0). */
+/* Kind 2: p has item arg (or not, val 0).
+   Both games. */
 s32 TalkCond_HasItem(TalkCond *c, DrawObjFull *p) {
     if (Char_FindItemSlot(p, c->arg)) {
         return c->val != 0;
@@ -345,54 +357,56 @@ s32 TalkCond_HasItem(TalkCond *c, DrawObjFull *p) {
     return !(c->val != 0);
 }
 
-/* Kind 0x10: p's room is val (or not). */
+/* Kind 0x10: p's room is val (or not).
+   Both games. */
 s32 TalkCond_InRoom(TalkCond *c, DrawObjFull *p) {
     if (c->not== 0) {
-        return c->val == p->unk1E2;
+        return c->val == p->room;
     }
     if (c->not== 1) {
-        return c->val != p->unk1E2;
+        return c->val != p->room;
     }
     return 0;
 }
 
-/* Kind 0x15: p's state (0xBA0): 0 fine (none of 0xB3), 1, 2, 4 0x10, 5 0x20, 6 0x80 (or not). */
+/* Kind 0x15: p's state (0xBA0): 0 fine (none of 0xB3), 1, 2, 4 0x10, 5 0x20, 6 0x80 (or not).
+   Both games. */
 s32 TalkCond_State(TalkCond *c, DrawObjFull *p) {
     if (c->not== 0) {
         switch (c->val) {
         case 0:
-            return !((p->unkBA0 & VER(0xB3, 0x6B)) != 0);
+            return !((p->status & VER(0xB3, 0x6B)) != 0);
         case 1:
-            return (p->unkBA0 & 1) != 0;
+            return (p->status & 1) != 0;
         case 2:
-            return (p->unkBA0 & 2) != 0;
+            return (p->status & 2) != 0;
         case 3:
             return 0;
         case 4:
-            return (p->unkBA0 & VER(0x10, 8)) != 0;
+            return (p->status & VER(0x10, 8)) != 0;
         case 5:
-            return (p->unkBA0 & VER(0x20, 0x40)) != 0;
+            return (p->status & VER(0x20, 0x40)) != 0;
         case 6:
-            return (p->unkBA0 & VER(0x80, 0x20)) != 0;
+            return (p->status & VER(0x80, 0x20)) != 0;
         default:
             return 0;
         }
     } else if (c->not== 1) {
         switch (c->val) {
         case 0:
-            return (p->unkBA0 & VER(0xB3, 0x6B)) != 0;
+            return (p->status & VER(0xB3, 0x6B)) != 0;
         case 1:
-            return !((p->unkBA0 & 1) != 0);
+            return !((p->status & 1) != 0);
         case 2:
-            return !((p->unkBA0 & 2) != 0);
+            return !((p->status & 2) != 0);
         case 3:
             return 0;
         case 4:
-            return !((p->unkBA0 & VER(0x10, 8)) != 0);
+            return !((p->status & VER(0x10, 8)) != 0);
         case 5:
-            return !((p->unkBA0 & VER(0x20, 0x40)) != 0);
+            return !((p->status & VER(0x20, 0x40)) != 0);
         case 6:
-            return !((p->unkBA0 & VER(0x80, 0x20)) != 0);
+            return !((p->status & VER(0x80, 0x20)) != 0);
         default:
             return 0;
         }
@@ -400,7 +414,8 @@ s32 TalkCond_State(TalkCond *c, DrawObjFull *p) {
     return 0;
 }
 
-/* Kind 0x30: the character of the other player p's 0x80 talk command names is val (or not). */
+/* Kind 0x30: the character of the other player p's 0x80 talk command names is val (or not).
+   File 1 only. */
 s16 TalkCond_CommandTarget(TalkCond *c, DrawObjFull *p) {
     s32 k = p->talkCmd;
 
@@ -417,7 +432,8 @@ s16 TalkCond_CommandTarget(TalkCond *c, DrawObjFull *p) {
 }
 
 /* Kind 0x2C: whether another character in p's room is within (op c->not) arg across the floor;
-   val 0 asks for none. */
+   val 0 asks for none.
+   Both games. */
 s32 TalkCond_CharacterNear(TalkCond *c, DrawObjFull *p) {
     f32 r = c->arg;
     DrawObjFull *q;
@@ -428,12 +444,12 @@ s32 TalkCond_CharacterNear(TalkCond *c, DrawObjFull *p) {
     f32 dz;
 
     f = 0;
-    q = D_00476DD0;
+    q = gPlayers;
     for (i = 0; i < 8; i++, q++) {
-        if ((q->active & q->visible) && (p->type != 0 || q != p) && p->unk1E2 == q->unk1E2) {
-            dx = q->unk38[0] - p->unk38[0];
-            dz = q->unk38[2] - p->unk38[2];
-            d = func_00341860(dx * dx + dz * dz);
+        if ((q->active & q->visible) && (p->type != 0 || q != p) && p->room == q->room) {
+            dx = q->pos[0] - p->pos[0];
+            dz = q->pos[2] - p->pos[2];
+            d = Math_SafeSqrt(dx * dx + dz * dz);
             switch (c->not) {
             case 0:
                 if (d <= r) {
@@ -475,9 +491,10 @@ s32 TalkCond_CharacterNear(TalkCond *c, DrawObjFull *p) {
 }
 
 /* Kind 0x11: whether a (shown, test_actor_c94_bit8_clear) thing is within (op c->not) 800 of p across the
-   floor, as val says. */
+   floor, as val says.
+   File 1 only. */
 s32 TalkCond_ThingWithin800(TalkCond *c, DrawObjFull *p) {
-    DrawObjFull *q = D_0023BDF4;
+    DrawObjFull *q = gEnemyList;
     s32 f;
     f32 d;
     f32 dx;
@@ -485,9 +502,9 @@ s32 TalkCond_ThingWithin800(TalkCond *c, DrawObjFull *p) {
 
     for (f = 0; q != NULL; q = q->next) {
         if (q->active && q->visible && !(q->unk548 & 1) && test_actor_c94_bit8_clear(q)) {
-            dx = q->unk38[0] - p->unk38[0];
-            dz = q->unk38[2] - p->unk38[2];
-            d = func_00341860(dx * dx + dz * dz);
+            dx = q->pos[0] - p->pos[0];
+            dz = q->pos[2] - p->pos[2];
+            d = Math_SafeSqrt(dx * dx + dz * dz);
             switch (c->not) {
             case 0:
                 if (d <= 800.0f) {
@@ -526,9 +543,10 @@ s32 TalkCond_ThingWithin800(TalkCond *c, DrawObjFull *p) {
 }
 
 /* Kind 0x12: whether a (shown, test_actor_c94_bit8_clear) thing is within (op c->not) arg of p across the
-   floor, as val says. */
+   floor, as val says.
+   File 1 only. */
 s32 TalkCond_ThingWithin(TalkCond *c, DrawObjFull *p) {
-    DrawObjFull *q = D_0023BDF4;
+    DrawObjFull *q = gEnemyList;
     f32 r = c->arg;
     s32 f;
     f32 d;
@@ -537,9 +555,9 @@ s32 TalkCond_ThingWithin(TalkCond *c, DrawObjFull *p) {
 
     for (f = 0; q != NULL; q = q->next) {
         if (q->active && q->visible && !(q->unk548 & 1) && test_actor_c94_bit8_clear(q)) {
-            dx = q->unk38[0] - p->unk38[0];
-            dz = q->unk38[2] - p->unk38[2];
-            d = func_00341860(dx * dx + dz * dz);
+            dx = q->pos[0] - p->pos[0];
+            dz = q->pos[2] - p->pos[2];
+            d = Math_SafeSqrt(dx * dx + dz * dz);
             switch (c->not) {
             case 0:
                 if (d <= r) {
@@ -577,7 +595,8 @@ s32 TalkCond_ThingWithin(TalkCond *c, DrawObjFull *p) {
     return c->val == f;
 }
 
-/* Kind 0x2E: p's talk command (0xDA9) is val (or not); none, or 0x80 ones, never. */
+/* Kind 0x2E: p's talk command (0xDA9) is val (or not); none, or 0x80 ones, never.
+   Both games. */
 s16 TalkCond_TalkCommand(TalkCond *c, DrawObjFull *p) {
     s32 k = p->talkCmd;
 
@@ -594,7 +613,8 @@ s16 TalkCond_TalkCommand(TalkCond *c, DrawObjFull *p) {
 }
 
 /* A talk (or event) condition (8 bytes: its kind first) for p: each kind's check; 0xFF is
-   always true. */
+   always true.
+   File 1 only. */
 s16 TalkCond_Check(u8 *c, DrawObjFull *p) {
     s16 r;
 

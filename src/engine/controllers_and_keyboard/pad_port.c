@@ -11,11 +11,13 @@
 #include "capcom/pad_2.h"
 #include "capcom/texture.h"
 #include "capcom/libm.h"
+/* match: -O4 is the donor's setting for this file; not re-tried at another level in the review. */
 #pragma optimization_level 4
 
 extern PadPort gPadPort[];
 
-/* Closes the socket, then libpad2 and libdbc. */
+/* Closes the socket, then libpad2 and libdbc.
+   Both games. */
 // src: MH2 0x0018B7B0
 void Pad_EndLibs(void) {
     PadPort *padPort = (PadPort *)gPadPort;

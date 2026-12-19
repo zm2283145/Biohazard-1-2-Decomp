@@ -29,12 +29,13 @@ u32 gSpritePacket[20] = {
     0x64000000, 0x00535310, 0x00000000, 0x00000156, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
+};        /* textured sprite packet */
 #ifndef VERSION_F2
 extern u32 gSpritePacketAlt[];        /* a second one */
 #endif
 
-/* Draws the countdown (seconds left, two digits at most) centred on the lower screen. */
+/* Draws the countdown (seconds left, two digits at most) centred on the lower screen.
+   Both games. */
 void Net_DrawCountdown(void) {
     char buf[8];
     char *p;
@@ -71,12 +72,13 @@ void Net_DrawCountdown(void) {
     set_active_font_draw_order_second_entry(-2);
 }
 
-
+extern u32 gSpritePacket[];        /* textured sprite packet */
 #ifndef VERSION_F2
 extern u32 gSpritePacketAlt[];        /* a second one */
 #endif
 /* A textured rectangle at depth z (0 is the far plane, negative wraps to the near end), x scaled to the screen's
-   width, sent with the given packet header. */
+   width, sent with the given packet header.
+   Both games. */
 static inline void emit_scaled_sprite(NetSprDesc *s, s32 z, u32 *packet) {
     s32 ox;
     s32 oy;
@@ -87,7 +89,7 @@ static inline void emit_scaled_sprite(NetSprDesc *s, s32 z, u32 *packet) {
     f32 sx;
     u32 c;
 
-    if (flPs2State.unk3F4 == 0) {
+    if (flPs2State.drawOff == 0) {
         ox = (0x1000 - flPs2State.width) / 2 * 16;
         oy = (0x1000 - flPs2State.dispHeight) / 2 * 16;
         sx = flPs2State.width / 640.0f;
@@ -114,13 +116,15 @@ static inline void emit_scaled_sprite(NetSprDesc *s, s32 z, u32 *packet) {
     }
 }
 
-/* Draws a scaled browser sprite at the depth the caller gives, with the browser's own sprite settings. */
+/* Draws a scaled browser sprite at the depth the caller gives, with the browser's own sprite settings.
+   Both games. */
 void emit_scaled_browser_textured_sprite_packet_with_caller_depth(NetSprDesc *s, s32 z) {
     emit_scaled_sprite(s, z, gSpritePacket);
 }
 
 #ifndef VERSION_F2
-/* The same rectangle with the second packet header; only File 1 has this copy. */
+/* The same rectangle with the second packet header; only File 1 has this copy.
+   File 1 only. */
 void Sprite_DrawScaledAlt(NetSprDesc *s, s32 z) {
     emit_scaled_sprite(s, z, gSpritePacketAlt);
 }

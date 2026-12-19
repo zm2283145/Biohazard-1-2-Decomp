@@ -8,6 +8,7 @@
 
 extern int CA_size_list[2];
 
+/* Both games. */
 // src: MH1 0x005D9530
 int get_CA_size(void) {
     /* match: the volatile index keeps the load through the stack that the original makes */

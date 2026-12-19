@@ -44,7 +44,7 @@ typedef struct {
 } CutWork;
 
 extern CutWork D_0035FF60;
-extern Camera D_00306320;
-extern Mat44 D_003062E0;        /* the view matrix */
+extern Camera gCamera;
+extern Mat44 gViewMatrix;        /* the view matrix */
 
 #endif

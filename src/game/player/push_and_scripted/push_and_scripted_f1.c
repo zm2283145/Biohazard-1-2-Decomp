@@ -11,7 +11,7 @@ typedef struct {
     u8 unkCB0;
 } ObjectView;
 extern u32 D_0023BE14;
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
 void Char_SaveStart(DrawObjFull *o);
@@ -19,7 +19,8 @@ void Char_StartMotion(DrawObjFull *o, s16 id, f32 a, f32 b);
 
 s8 classify_actor_room_grid_object_direction_interaction_candidate(u8 id, DrawObjFull *o);
 
-/* Starts action 1 with the given step. */
+/* Starts action 1 with the given step.
+   File 1 only. */
 static inline void StartObjectAction(DrawObjFull *o, u8 step) {
     o->act[0] = 1;
     o->act[1] = step;
@@ -28,13 +29,14 @@ static inline void StartObjectAction(DrawObjFull *o, u8 step) {
     Char_SaveStart(o);
 }
 
-/* Settles who owns a room object several players push: an actor without an object restarts action 1 in motion 0x2050; one next to another pusher of the same object follows that actor's step, or (at step 3) takes the object itself. Returns 1 when it started an action. */
+/* Settles who owns a room object several players push: an actor without an object restarts action 1 in motion 0x2050; one next to another pusher of the same object follows that actor's step, or (at step 3) takes the object itself. Returns 1 when it started an action.
+   File 1 only. */
 s32 route_shared_room_object_flag_owner_and_phase3_direction_candidate(DrawObjFull *o) {
     u8 i;
     u8 id = ((ObjectView *)o)->unkCB0;
 
     if (id == 0) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -47,7 +49,7 @@ s32 route_shared_room_object_flag_owner_and_phase3_direction_candidate(DrawObjFu
     }
     for (i = 0; i < D_0023BE14; i++) {
         if (o->kind != i) {
-            if ((D_00476DD0[i].unkBA0 & 0x04000000) && id == ((ObjectView *)&D_00476DD0[i])->unkCB0) {
+            if ((gPlayers[i].status & 0x04000000) && id == ((ObjectView *)&gPlayers[i])->unkCB0) {
                 switch (classify_actor_room_grid_object_direction_interaction_candidate(id, o)) {
                 case 0:
                     break;
@@ -65,7 +67,7 @@ s32 route_shared_room_object_flag_owner_and_phase3_direction_candidate(DrawObjFu
                 }
                 {
                     /* match: the other actor's step byte as an array of its own, so it is re-read after the store */
-                    u8 (*steps)[0x10E0] = (u8 (*)[0x10E0])((u8 *)D_00476DD0 + 9);
+                    u8 (*steps)[0x10E0] = (u8 (*)[0x10E0])((u8 *)gPlayers + 9);
 
                     switch (steps[i][0]) {
                     case 0xB2:
@@ -77,7 +79,7 @@ s32 route_shared_room_object_flag_owner_and_phase3_direction_candidate(DrawObjFu
                         return 1;
                     }
                 }
-                if (D_00476DD0[i].unk54F != 8) {
+                if (gPlayers[i].motionKind != 8) {
                     StartObjectAction(o, 0xB1);
                     return 1;
                 }
@@ -88,7 +90,7 @@ s32 route_shared_room_object_flag_owner_and_phase3_direction_candidate(DrawObjFu
     if (o->act[2] == 3) {
         switch (classify_actor_room_grid_object_direction_interaction_candidate(id, o)) {
         case 0:
-            o->unkBA0 |= 0x04000000;
+            o->status |= 0x04000000;
             StartObjectAction(o, 0xB2);
             return 1;
         case 1:
@@ -108,14 +110,15 @@ s32 route_shared_room_object_flag_owner_and_phase3_direction_candidate(DrawObjFu
     return 0;
 }
 
-/* Gives up a shared room object when another player holding the same one has a lower player number: an actor without an object restarts action 1 in motion 0x2050; one that lost the arbitration ends step 3 by starting action 1/0xB4. Returns 1 when it started an action. */
+/* Gives up a shared room object when another player holding the same one has a lower player number: an actor without an object restarts action 1 in motion 0x2050; one that lost the arbitration ends step 3 by starting action 1/0xB4. Returns 1 when it started an action.
+   File 1 only. */
 s32 arbitrate_shared_object(DrawObjFull *o) {
     u8 i;
     DrawObjFull *other;
     ObjectView *v = (ObjectView *)o;
 
     if (v->unkCB0 == 0) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -126,12 +129,13 @@ s32 arbitrate_shared_object(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         return 1;
     }
-    if (o->unkBA0 & 0x04000000) {
+    if (o->status & 0x04000000) {
         for (i = 0; i < D_0023BE14; i++) {
             if (o->kind != i) {
-                other = &D_00476DD0[i];
-                if ((other->unkBA0 & 0x04000000) && v->unkCB0 == ((ObjectView *)other)->unkCB0 && other->kind < o->kind) {
-                    o->unkBA0 &= ~0x04000000;
+                other = &gPlayers[i];
+                if ((other->status & 0x04000000) && v->unkCB0 == ((ObjectView *)other)->unkCB0
+                        && other->kind < o->kind) {
+                    o->status &= ~0x04000000;
                 }
             }
         }

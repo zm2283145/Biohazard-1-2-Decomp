@@ -4,9 +4,10 @@
 #include "capcom/types_4.h"
 
 void *memcpy(void *, const void *, int);
-extern u8 D_00306390[];
+extern u8 gSavedOptions[];
 
-/* Copies the 16 saved option bytes to dst. */
+/* Copies the 16 saved option bytes to dst.
+   File 2 only. */
 void copy_saved_option_bytes(void *dst) {
-    memcpy(dst, D_00306390, 0x10);
+    memcpy(dst, gSavedOptions, 0x10);
 }

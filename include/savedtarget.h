@@ -11,7 +11,15 @@ typedef struct {
     f32 pos[3];             /* 0x038 */
     u8 pad44[0x92 - 0x44];
     s16 yaw;                /* 0x092 */
-    u8 pad94[VER(0xCA4, 0xCBC) - 0x94];
+#ifdef VERSION_F2
+    u8 pad94[2855];
+    u8 unkBA3;                       /* 0xBBB */
+    u8 unkBBC[256];
+#else
+    u8 pad94[2831];
+    u8 unkBA3;                       /* 0xBA3 */
+    u8 unkBA4[256];
+#endif
     f32 savedPos[3];        /* 0xCA4: where its target was last seen */
     f32 toTarget[3];        /* 0xCB0: from the thing to that place */
     u8 padCBC[2];

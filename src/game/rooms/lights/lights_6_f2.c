@@ -19,17 +19,18 @@ typedef struct {
     LightDef entries[32]; /* 0x004 */
     u32 lit;            /* 0x684: the entries made lights */
 } RoomSet;
-extern RoomSet D_003AD380[4];
+extern RoomSet gRoomLightSets[4];
 extern s8 D_3134CE[];
-extern void *D_00712320[32];
+extern void *gRoomLights[32];
 void *memcpy(void *d, const void *s, u32 n);
 void RoomLightSet_LightOff(u8 i);
 void *allocate_lighting_primary_record(void *def, u8 group, u8 kind);
 s32 func_00680CA0(void *l);
 
-/* Lights light i of the selected room light set again, when it has a range. */
+/* Lights light i of the selected room light set again, when it has a range.
+   File 2 only. */
 void RoomLightSet_LightOn(u8 i) {
-    RoomSet *s = &D_003AD380[D_3134CE[0]];
+    RoomSet *s = &gRoomLightSets[D_3134CE[0]];
     LightDef l;
 
     if (D_3134CE[0] < 0 || s->unk0 == 0) {
@@ -44,23 +45,25 @@ void RoomLightSet_LightOn(u8 i) {
     memcpy(l.pos, s->entries[i].pos, 0xC);
     l.range = s->entries[i].range;
     l.reach = s->entries[i].reach;
-    D_00712320[i] = allocate_lighting_primary_record(&l, 0, 1);
+    gRoomLights[i] = allocate_lighting_primary_record(&l, 0, 1);
     s->lit |= 1 << i;
 }
 
-/* Puts out light i of the selected room light set. */
+/* Puts out light i of the selected room light set.
+   File 2 only. */
 void RoomLightSet_LightOff(u8 i) {
-    RoomSet *s = &D_003AD380[D_3134CE[0]];
+    RoomSet *s = &gRoomLightSets[D_3134CE[0]];
 
-    if (D_00712320[i] != NULL) {
-        func_00680CA0(D_00712320[i]);
+    if (gRoomLights[i] != NULL) {
+        func_00680CA0(gRoomLights[i]);
     }
     s->lit &= ~(1 << i);
 }
 
-/* Selects room light set n when it exists. */
+/* Selects room light set n when it exists.
+   File 2 only. */
 void RoomLightSet_Select(u8 n) {
-    if (n < 4 && D_003AD380[n].unk0 != 0) {
+    if (n < 4 && gRoomLightSets[n].unk0 != 0) {
         D_3134CE[0] = n;
     }
 }

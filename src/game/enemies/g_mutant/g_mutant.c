@@ -1,5 +1,19 @@
 /* BOTH GAMES | game > enemies > g mutant > g_mutant.c */
-/* G-Mutant (type 29). */
+/* The G-Mutant: its stand, walk and attack steps, the death and stagger helpers and the choice of its next pattern
+ * step.
+ *
+ * It moves by patterns of steps. act[0] is its action, act[1] the step and act[2] where in the step it is. When other
+ * code sets act[2] to 0xFF, the step first tells the other players and then runs as act[2] = 0: those switches fall
+ * through from case 0xFF into case 0 on purpose. Which function runs each action (the step tables are in the other
+ * g_mutant files):
+ *
+ *   action 1, moving     GMutant_Move: GMutant_StandStep, GMutant_WalkStep, GMutant_PlayMotion7Step,
+ *                        GMutant_PlayMotion6Step, GMutant_MoveStep5
+ *   action 2, attacking  GMutant_Attack: GMutant_AttackStrike
+ *   action 3, hurt       GMutant_Hurt: GMutant_Flinch, GMutant_HurtHard, GMutant_Stagger
+ *   action 4, dead       GMutant_Dead: GMutant_DieBySide, GMutant_Die
+ *   action 5, following  GMutant_FollowTarget: GMutant_FollowStep2
+ *   action 6, gliding    GMutant_StartGlide, GMutant_GlideToSentPose */
 
 #include "common.h"
 #include "ver.h"
@@ -14,9 +28,11 @@
 #include "job.h"
 #include "savedtarget.h"
 #include "zonerec.h"
+#include "enemy_update.h"
+#include "g_mutant.h"
 
-extern Thing D_003FFCA0[50];
-s32 test_actor_room_owner_authority_when_session_submode_requires_it_candidate(Thing *t);
+extern Thing gEnemyPool[50];
+s32 Enemy_IsRunByThisMachine(Thing *t);
 
 extern void (*D_006E0500[])(Thing *);
 extern void (*D_006E0550[])(Thing *);
@@ -31,8 +47,7 @@ typedef struct {
 } PatternView;
 
 s32 Thing_PickTarget(Thing *t, s32 range);
-void select_actor_state_five_pattern_and_random_route_hold(Thing *t);
-s32 pulse_and_reset_actor_c39_counter_after_clock_scaled_threshold_candidate(Thing *t);
+s32 Enemy_TickEverySecond(Thing *t);
 
 /* A thing that looks for the players (from 0xD10; File 2: 0xD28). */
 typedef struct {
@@ -43,17 +58,13 @@ typedef struct {
     s8 slot;            /* 0xD26: which player */
 } ProbeView;
 
-extern u8 D_00476DD0[];
-extern s16 D_0023BF30;
+extern u8 gPlayers[];
+extern s16 gLoopIndex;
 extern f32 D_0023BF20;
 
-s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void *p, s32 a, s32 b, f32 c);
-void func_00658760(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-void select_actor_state_one_pattern_with_health_weighted_rejection(Thing *t);
 
 extern void (*jtbl_006E0520[])(Thing *t);
-void func_00658520(Thing *t);
 
 typedef struct {
     s8 hit;
@@ -63,16 +74,15 @@ extern HpStep D_0023AD10[4];
 extern u8 D_0023ACD8[8];
 extern u8 D_0023ACE0[8];
 
-s32 test_primary_motion_matches_two_owned(Thing *t);
-void func_00659BF0(Thing *t);
 extern s16 D_006DF5F0[];
 extern s16 D_006DF5F6[];
 
-/* Whether one of the 50 things is of kind 0x1E and in action 5. */
-s32 test_any_type1e_primary_five_record_in_fifty_slot_actor_pool_candidate(void) {
+/* Tells whether one of the 50 enemies is of type 0x1E and in action 5 (waiting).
+   Both games. */
+s32 GMutant_IsOneWaiting(void) {
     s32 found = 0;
     s32 i;
-    Thing *t = D_003FFCA0;
+    Thing *t = gEnemyPool;
 
     for (i = 0; i < 50; i++, t = (Thing *)((u8 *)t + VER(0xD90, 0xDB0))) {
         if (t->active != 0 && t->kind == 0x1E && t->act[0] == 5) {
@@ -83,12 +93,14 @@ s32 test_any_type1e_primary_five_record_in_fifty_slot_actor_pool_candidate(void)
     return found;
 }
 
-/* Puts the first thing of kind 0x1E in action 5 at pos with a heading and a wait; returns 1 when there was one. */
-s32 activate_first_type1e_primary_five_pool_record_at_position_yaw_countdown_candidate(f32 *pos, s16 yaw,
+/* Finds the first enemy of type 0x1E that waits in action 5 and gives it a hidden step, a position, a heading and a
+   timer. Returns 1 when there was one.
+   Both games. */
+s32 GMutant_MoveWaitingOne(f32 *pos, s16 yaw,
                                                                                        s16 countdown) {
     s32 found = 0;
     s32 i;
-    Thing *t = D_003FFCA0;
+    Thing *t = gEnemyPool;
 
     for (i = 0; i < 50; i++, t = (Thing *)((u8 *)t + VER(0xD90, 0xDB0))) {
         if (t->active != 0 && t->kind == 0x1E && t->act[0] == 5) {
@@ -96,16 +108,17 @@ s32 activate_first_type1e_primary_five_pool_record_at_position_yaw_countdown_can
             FIELD(t, u8, VER(0xC2B, 0xC48)) = 1;
             *(Vec3 *)t->pos = *(Vec3 *)pos;
             t->rot[1] = yaw;
-            t->unkE = countdown;
+            t->timer1 = countdown;
             break;
         }
     }
     return found;
 }
 
-/* Puts the actor in action 1 when its room authority check fails; returns 1 if it did. */
-s32 func_00656040(Thing *t) {
-    if ((u8)test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t) == 0) {
+/* Puts the G-Mutant in action 1 when this machine does not run its room; returns 1 if it did.
+   Both games. */
+s32 GMutant_IdleIfNotRoomOwner(Thing *t) {
+    if ((u8)Enemy_IsRunByThisMachine(t) == 0) {
         t->act[0] = 1;
         t->act[1] = 0;
         t->act[2] = 0;
@@ -115,97 +128,104 @@ s32 func_00656040(Thing *t) {
     return 0;
 }
 
-/* Looks for a target and starts pattern 0 at its last step for it, otherwise runs the handler for the actor's
-   current phase. */
-void func_00656330(Thing *t) {
+/* Action 1: looks for a target and starts pattern 0 at its last step for it, otherwise runs the step from the table.
+   Both games. */
+void GMutant_Move(Thing *t) {
     s32 r;
 
     t->parts[33] |= 1;
-    r = Thing_PickTarget(t, 0xFA);
+    r = Thing_PickTarget(t, 250);
     if (r != 0) {
         ((PatternView *)t)->pattern = 0;
         ((PatternView *)t)->cursor = 6;
-        select_actor_state_five_pattern_and_random_route_hold(t);
+        GMutant_StartFollowPattern(t);
     } else {
         D_006E0500[t->act[1]](t);
     }
 }
 
-/* Frees every motion layer and plays motion 0 (bank motion 0x6E), then picks the next pattern when it ends. */
-void func_006563B0(Thing *t) {
+/* Frees every motion layer and plays motion 0, then picks the next step of its pattern when it ends.
+   Both games. */
+void GMutant_StandStep(Thing *t) {
     switch (t->act[2]) {
     case 0xFF:
-        t->unkC36 = 0x43;
+        t->tellOthers = 0x43;
+    /* falls through into step 0 */
     case 0:
         t->act[2] = 1;
-        for (D_0023BF30 = 0; D_0023BF30 < t->anims->per; D_0023BF30++) {
-            t->layers[D_0023BF30].unk10[0xB] = 0;
+        for (gLoopIndex = 0; gLoopIndex < t->anims->per; gLoopIndex++) {
+            t->layers[gLoopIndex].unk10[0xB] = 0;
         }
-        if ((u16)t->layers[0].frame != 0x6E) {
-            func_00658760(t, 0, 0, 0.0f, 10.0f);
+        if ((u16)t->layers[0].motion != 0x6E) {
+            GMutant_SetMotion(t, 0, 0, 0.0f, 10.0f);
         }
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            select_actor_state_one_pattern_with_health_weighted_rejection(t);
+            GMutant_StartNextPatternStep(t);
         }
         break;
     }
 }
 
-/* The same with motion 1 (bank motion 0x69), at the speed D_0023BF20. */
-void func_00656820(Thing *t) {
+/* The same with motion 1, at the speed in the shared speed value.
+   Both games. */
+void GMutant_WalkStep(Thing *t) {
     switch (t->act[2]) {
     case 0xFF:
-        t->unkC36 = 0x43;
+        t->tellOthers = 0x43;
+    /* falls through into step 0 */
     case 0:
         t->act[2] = 1;
-        for (D_0023BF30 = 0; D_0023BF30 < t->anims->per; D_0023BF30++) {
-            t->layers[D_0023BF30].unk10[0xB] = 0;
+        for (gLoopIndex = 0; gLoopIndex < t->anims->per; gLoopIndex++) {
+            t->layers[gLoopIndex].unk10[0xB] = 0;
         }
-        if ((u16)t->layers[0].frame != 0x69) {
-            func_00658760(t, 1, 0, 0.0f, 15.0f);
+        if ((u16)t->layers[0].motion != 0x69) {
+            GMutant_SetMotion(t, 1, 0, 0.0f, 15.0f);
             break;
         }
     case 1:
         if (tick_actor_animation_tracks_candidate(t, D_0023BF20) > 0) {
-            select_actor_state_one_pattern_with_health_weighted_rejection(t);
+            GMutant_StartNextPatternStep(t);
         }
         break;
     }
 }
 
-/* The same as func_00656820, but the animation runs at speed 1, or stands still while D_0023BF20 is below 1, and any
-   result ends it. */
-void tick_wait_then_pick_pattern_b(Thing *t) {
+/* The same as GMutant_WalkStep, but the animation runs at speed 1, or stands still while the shared speed value is
+   below 1; the name is a guess, and the speed may be an original mistake.
+   Both games. */
+void GMutant_WalkStepFlagSpeed(Thing *t) {
     switch (t->act[2]) {
     case 0xFF:
-        t->unkC36 = 0x43;
+        t->tellOthers = 0x43;
+    /* falls through into step 0 */
     case 0:
         t->act[2] = 1;
-        for (D_0023BF30 = 0; D_0023BF30 < t->anims->per; D_0023BF30++) {
-            t->layers[D_0023BF30].unk10[0xB] = 0;
+        for (gLoopIndex = 0; gLoopIndex < t->anims->per; gLoopIndex++) {
+            t->layers[gLoopIndex].unk10[0xB] = 0;
         }
-        if ((u16)t->layers[0].frame != 0x69) {
-            func_00658760(t, 1, 0, 0.0f, 15.0f);
+        if ((u16)t->layers[0].motion != 0x69) {
+            GMutant_SetMotion(t, 1, 0, 0.0f, 15.0f);
             break;
         }
     case 1:
         if (tick_actor_animation_tracks_candidate(t, (D_0023BF20 >= 1.0f))) {
-            select_actor_state_one_pattern_with_health_weighted_rejection(t);
+            GMutant_StartNextPatternStep(t);
         }
         break;
     }
 }
 
-/* Tells whether the actor's current frame lies in one of the windows of its action (0xA, the action may be
-   interrupted) or outside them (0). */
-s32 test_frame_in_open_window(Thing *t) {
+/* Returns 10 when the current frame of its motion lies in an open window of the action, and 0 when it does not; the
+   callers use it as the length of a blend.
+   Both games. */
+s32 GMutant_GetStaggerBlendFrames(Thing *t) {
     f32 f;
 
-    switch ((u16)t->layers[0].frame) {
+    switch ((u16)t->layers[0].motion) {
     case 0x6E:
-        f = t->layers[0].unk0;
+        f = t->layers[0].frame;
         if (f == 0.0f) {
             return 0xA;
         }
@@ -220,7 +240,7 @@ s32 test_frame_in_open_window(Thing *t) {
         }
         return 0;
     case 0x73:
-        f = t->layers[0].unk0;
+        f = t->layers[0].frame;
         if (f >= 0.0f && f <= 14.0f) {
             return 0xA;
         }
@@ -233,84 +253,92 @@ s32 test_frame_in_open_window(Thing *t) {
     }
 }
 
-/* Runs the handler for the actor's current substate. */
-void func_00656C80(Thing *t) {
+/* Action 2, attacking: runs the step from the table.
+   Both games. */
+void GMutant_Attack(Thing *t) {
     jtbl_006E0520[t->act[1]](t);
 }
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
-/* Starts motion 7, then picks the actor's next state when the animation ends. */
-void func_00656CA0(Thing *t) {
+/* Plays motion 7, then picks the next step of its pattern when the animation ends.
+   File 1 only. */
+void GMutant_PlayMotion7Step(Thing *t) {
     switch (t->act[2]) {
     case 0xFF:
         t->act[2] = 0;
-        t->unkC36 = 0x41;
+        t->tellOthers = 0x41;
+    /* falls through into step 0 */
     case 0:
         t->act[2]++;
         t->parts[33] = 0;
-        func_00658760(t, 7, 0, 0.0f, 10.0f);
+        GMutant_SetMotion(t, 7, 0, 0.0f, 10.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, D_0023BF20) > 0) {
             t->parts[33] |= 1;
             if (t->act[0] == 1) {
-                select_actor_state_one_pattern_with_health_weighted_rejection(t);
+                GMutant_StartNextPatternStep(t);
                 return;
             }
-            func_00658520(t);
+            GMutant_ChooseNext(t);
         }
         break;
     }
 }
 
-/* Plays motion 6, then hands over to the next action. */
-void func_00656E60(Thing *t) {
+/* Plays motion 6, then hands over to the next action.
+   Both games. */
+void GMutant_PlayMotion6Step(Thing *t) {
     switch (t->act[2]) {
     case 0xFF:
-        t->unkC36 = 0x41;
+        t->tellOthers = 0x41;
+    /* falls through into step 0 */
     case 0:
         t->act[2] = 1;
-        func_00658760(t, 6, 0, 0.0f, 7.0f);
+        GMutant_SetMotion(t, 6, 0, 0.0f, 7.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, D_0023BF20) > 0) {
-            func_00658520(t);
+            GMutant_ChooseNext(t);
         }
         break;
     }
 }
 
-/* Sets the actor's flags, runs the handler for its current phase and asks for event 0x59 when its counter runs out. */
-void func_00657A40(Thing *t) {
-    t->unk32 = 0xFF;
+/* Action 4, dead: sets its flags, runs the step from the table and asks for event 0x59 when its counter runs out.
+   Both games. */
+void GMutant_Dead(Thing *t) {
+    t->noHitTimer = 0xFF;
     t->parts[33] |= 1;
-    t->unkC94 |= 0x201;
+    t->enemyFlags |= 0x201;
     D_0023BF24 = FIELD(t, s32, 0x11C);
     D_006E0550[t->act[1]](t);
-    if (pulse_and_reset_actor_c39_counter_after_clock_scaled_threshold_candidate(t) != 0) {
-        t->unkC36 = 0x59;
+    if (Enemy_TickEverySecond(t) != 0) {
+        t->tellOthers = 0x59;
     }
 }
 
-/* When a move is pending and the actor's motion matches, steps through an eight-entry motion table and starts the
-   next motion. */
-void func_00659410(Thing *t) {
-    if (t->unkD2C != 0 && test_primary_motion_matches_two_owned(t) != 0) {
-        func_00659BF0(t);
+/* When a hit effect is pending and its motion is one of the two reaction motions, steps through an eight-entry motion
+   table and starts the next motion for the side it was hit on.
+   Both games. */
+void GMutant_NextStaggerMotion(Thing *t) {
+    if (t->unkD2C != 0 && GMutant_IsInStaggerMotion(t) != 0) {
+        GMutant_RunHitEffect(t);
         t->unkD1C[0xB]++;
         t->unkD1C[0xB] &= 7;
-        if (FIELD(t, u8, VER(0xB1F, 0xB37)) == 1) {
-            func_00658760(t, D_0023ACD8[t->unkD1C[0xB]], 1, 0.0f, 0.0f);
+        if (t->hitWhere == 1) {
+            GMutant_SetMotion(t, D_0023ACD8[t->unkD1C[0xB]], 1, 0.0f, 0.0f);
         } else {
-            func_00658760(t, D_0023ACE0[t->unkD1C[0xB]], 1, 0.0f, 0.0f);
+            GMutant_SetMotion(t, D_0023ACE0[t->unkD1C[0xB]], 1, 0.0f, 0.0f);
         }
     }
     t->unkD2C = 0;
 }
 
-/* Picks one of four patterns at random when the phase is 0xFF, and steps the pattern's cursor. */
-/* @bug: the cursor is cleared while it is below 5, so it never gets past 0. */
-void resolve_state_one_pattern_sentinel_and_update_literal_cursor(Thing *t) {
+/* Picks one of four patterns at random when the step is 0xFF, then tries to step the pattern's cursor; the test is the
+   wrong way round, so the cursor goes back to 0 at once and stays there.
+   Both games. */
+void GMutant_StepPatternCursor(Thing *t) {
     PatternView *v = (PatternView *)t;
 
     if (t->act[1] == 0xFF) {
@@ -319,14 +347,16 @@ void resolve_state_one_pattern_sentinel_and_update_literal_cursor(Thing *t) {
         t->act[1] = D_006E0710[v->pattern][0];
     }
     v->cursor++;
+    /* @bug: the test is the wrong way round: a cursor below 5 goes back to 0, so it never reaches 5. */
     if (v->cursor < 5) {
         v->cursor = 0;
     }
 }
 
-/* Looks behind the actor (its heading turned half a circle) for one of the four players; returns the first one it
-   notices and waits 180 frames before looking again, else -1. */
-s8 func_00659E20(Thing *t) {
+/* Looks behind the G-Mutant, with its heading turned half a circle, for one of the four players; returns the first it
+   notices and waits 180 frames before looking again, else -1.
+   Both games. */
+s8 GMutant_LookBehind(Thing *t) {
     ProbeView *v = (ProbeView *)t;
     u8 *p;
 
@@ -334,15 +364,15 @@ s8 func_00659E20(Thing *t) {
         v->cooldown--;
         return -1;
     }
-    p = D_00476DD0;
+    p = gPlayers;
     t->rot[1] ^= -0x8000;
-    for (D_0023BF30 = 0; D_0023BF30 < 4; D_0023BF30++) {
+    for (gLoopIndex = 0; gLoopIndex < 4; gLoopIndex++) {
         if (gate_related_actor_admission_by_room_owner_authority_candidate(t, p, 0x5550, 0x35, 500.0f)) {
             v->found = 1;
-            v->cooldown = 0xB4;
-            v->slot = D_0023BF30;
+            v->cooldown = 180;
+            v->slot = gLoopIndex;
             t->rot[1] ^= -0x8000;
-            return D_0023BF30;
+            return gLoopIndex;
         }
         p += VER(0x10E0, 0x1100);
     }
@@ -350,25 +380,28 @@ s8 func_00659E20(Thing *t) {
     return -1;
 }
 
-/* Returns the id of the damage stage the actor is in, from its health percentage. */
-u8 func_00659F10(Thing *t) {
+/* Returns, from its share of health left, the percent chance with which the pattern choice keeps step 5 or 6 (a roll
+   of 100 at or above it skips the step).
+   Both games. */
+u8 GMutant_GetKeepChanceFromHealth(Thing *t) {
     s8 left;
 
     left = (u32)(t->hp * 100) / (u32)t->maxHp;
-    D_0023BF30 = 0;
-    while (D_0023BF30 < 3) {
-        left -= D_0023AD10[D_0023BF30].hit;
+    gLoopIndex = 0;
+    while (gLoopIndex < 3) {
+        left -= D_0023AD10[gLoopIndex].hit;
         if (left <= 0) {
-            return D_0023AD10[D_0023BF30].id;
+            return D_0023AD10[gLoopIndex].id;
         }
-        D_0023BF30++;
+        gLoopIndex++;
     }
-    return D_0023AD10[D_0023BF30].id;
+    return D_0023AD10[gLoopIndex].id;
 }
 
-/* Tells whether the actor's current motion is one of two reaction motions. */
-s32 test_primary_motion_matches_two_owned(Thing *t) {
-    u16 id = t->layers[0].frame;
+/* Tells whether the G-Mutant's current motion is one of two reaction motions.
+   Both games. */
+s32 GMutant_IsInStaggerMotion(Thing *t) {
+    u16 id = t->layers[0].motion;
 
     if (D_006DF5F0[0] == id) {
         return 1;

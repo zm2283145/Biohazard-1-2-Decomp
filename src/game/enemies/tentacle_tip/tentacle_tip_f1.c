@@ -29,14 +29,14 @@ typedef struct {
     s32 pos[3];
 } SpawnRecord;
 
-extern EnemySet D_0071A030[];
-extern DrawObjFull D_00476DD0[];        /* the players */
+extern EnemySet gEnemySets[];
+extern DrawObjFull gPlayers[];        /* the players */
 extern s8 D_0023BE14;                   /* how many players */
-extern f32 D_3967D8[][15];              /* where the room's items lie (pos of D_003967D0) */
-extern u16 D_003065AC[];                /* the room, its variant */
-extern u8 D_0023BF7C;                   /* frames per game frame */
+extern f32 D_3967D8[][15];              /* where the room's items lie (pos of gRoomItems) */
+extern u16 gOptionsRoom[];                /* the room, its variant */
+extern u8 gFrameStep;                   /* frames per game frame */
 extern void (*D_006D80E0[])(Thing *t);  /* its actions */
-extern void (*D_006F74F0[])(Thing *t, s32 lim);
+extern void (*gHitEffects[])(Thing *t, s32 lim);
 
 s32 get_first_room_owner(u16 room);
 u8 ItemObj_FindNearestPickup(f32 *pos, u8 *out);
@@ -48,8 +48,8 @@ void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing 
 void request_spatial_actor_sound_bank12(Thing *t, s32 sound, s32 a);
 void choose_variant_f_target_action_or_turn_from_relationship_candidate(Thing *t);
 s16 Thing_GetTargetAngle(Thing *t, void *target);
-f32 Thing_UpdateTargetDistance(Thing *t, void *target);
-s32 apply_variant_f_damage_and_choose_terminal_state_candidate(Thing *t);
+f32 Enemy_MeasureTargetDistance();
+s32 TentacleTip_HandleHit(Thing *t);
 void func_005B7E40(Thing *t);
 void TentacleTip_CheckPoolFloor(Thing *t);
 void hide_variant_f_actor_on_scenario1c_room21_phase6_candidate(Thing *t);
@@ -60,19 +60,20 @@ s32 Char_IsOutOfGame(DrawObjFull *p, s32 a);
 f32 read_category_resource_float_at_bba_index(Thing *t);
 SpawnRecord *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(u16 a, u16 b, u16 slot);
 void spawn_linked_effects_72_73_74(Thing *t);
-void *Thing_GetHeldObject(Thing *t);
+void *Enemy_FindAttacker(Thing *t);
 void clear_class_zero_actor_d2c_word_candidate(void *o);
-s32 apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(Thing *t, void *p, s32 lim);
+s32 Enemy_ApplyHitDamage(Thing *t, void *p, s16 lim);
 
 /* Stays in motion 0, visible, until its enemy set may start (byte 0x2E). Then, if it is ours to run and a pickup is
-   near, it starts action 5, step 5 with the pickup's number in act[3] and tells the others. */
-void variant_f_visible_idle_wait_for_resource_then_reentry_seek_candidate(Thing *t) {
+   near, it starts action 5, step 5 with the pickup's number in act[3] and tells the others.
+   File 1 only. */
+void TentacleTip_WaitForItem(Thing *t) {
     u8 pick;
     u8 owner;
 
-    t->unk54A |= 1;
-    t->unk32 = 0;
-    t->unkBA5 = 1;
+    t->moveFlags |= 1;
+    t->noHitTimer = 0;
+    t->noFloor = 1;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -81,12 +82,12 @@ void variant_f_visible_idle_wait_for_resource_then_reentry_seek_candidate(Thing 
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        owner = D_0048BF7D[0];
-        if (owner == get_first_room_owner(t->scenario) && D_0071A030[t->set].unk2E != 0) {
+        owner = gGamePlayerNo[0];
+        if (owner == get_first_room_owner(t->scenario) && gEnemySets[t->set].released != 0) {
             pick = ItemObj_FindNearestPickup(t->pos, t->unkC44);
             if (pick != 0) {
                 t->unkC2B = 6;
-                D_0071A030[t->set].unk2A = 6;
+                gEnemySets[t->set].hiddenStep = 6;
                 conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
                 set_variant_f_action_state_and_initialize_counters_candidate(t, 5, 5);
                 t->act[3] = pick;
@@ -98,8 +99,9 @@ void variant_f_visible_idle_wait_for_resource_then_reentry_seek_candidate(Thing 
 }
 
 /* Heads its route at the pickup of act[3] and stays in motion 0 (sound 9 at frame 14) until another pickup, or none, is
-   the nearest one. After a wait it then goes for the new one (action 1, step 7) or for its target. */
-void variant_f_wait_resource_selection_change_and_emit_frame14_event_candidate(Thing *t) {
+   the nearest one. After a wait it then goes for the new one (action 1, step 7) or for its target.
+   File 1 only. */
+void TentacleTip_HeadForItem(Thing *t) {
     u8 pick;
 
     switch (t->act[2]) {
@@ -107,27 +109,27 @@ void variant_f_wait_resource_selection_change_and_emit_frame14_event_candidate(T
         t->act[2]++;
         select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0, 0.0f);
         activate_actor_animation_track_banks(t);
-        t->unkC38 = t->act[3];
-        *(Vec3 *)t->unkC44 = *(Vec3 *)D_3967D8[t->unkC38];
+        t->pickup = t->act[3];
+        *(Vec3 *)t->unkC44 = *(Vec3 *)D_3967D8[t->pickup];
         break;
     case 1:
         pick = ItemObj_FindNearestPickup(t->pos, t->unkC44);
-        if (t->unkC38 != pick) {
+        if (t->pickup != pick) {
             t->act[2]++;
-            t->unkC38 = pick;
+            t->pickup = pick;
         }
-        if (t->layers[0].unk0 == 14.0f) {
+        if (t->layers[0].frame == 14.0f) {
             request_spatial_actor_sound_bank12(t, 9, 0);
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
         break;
     case 2:
-        if (--t->unkE < 0) {
-            if (t->unkC38 == 0) {
+        if (--t->timer1 < 0) {
+            if (t->pickup == 0) {
                 choose_variant_f_target_action_or_turn_from_relationship_candidate(t);
             } else {
                 set_variant_f_action_state_and_initialize_counters_candidate(t, 1, 7);
-                t->act[3] = t->unkC38;
+                t->act[3] = t->pickup;
             }
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
@@ -136,27 +138,28 @@ void variant_f_wait_resource_selection_change_and_emit_frame14_event_candidate(T
 }
 
 /* The tentacle tip's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of
-   its current action, moves it and tells the others what it did. */
-void tick_variant_f_actor_dispatch_and_root_motion_candidate(Thing *t) {
+   its current action, moves it and tells the others what it did.
+   File 1 only. */
+void TentacleTip_Update(Thing *t) {
     s32 r;
     void *target;
 
     *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
     *(Rot4 *)t->prevRot = *(Rot4 *)t->rot;
-    t->unk54A = 0x14;
-    t->unkBA5 = 0;
+    t->moveFlags = 0x14;
+    t->noFloor = 0;
     t->unkC82 = 0;
-    t->unk32 = 0;
-    t->unkC36 = 0;
-    t->unkC94 &= ~0x100;
-    t->unkC94 |= 0x201;
+    t->noHitTimer = 0;
+    t->tellOthers = 0;
+    t->enemyFlags &= ~0x100;
+    t->enemyFlags |= 0x201;
     target = t->target;
     if (target != NULL) {
-        t->unkBD4 = Thing_UpdateTargetDistance(t, target);
-        t->unkBD8 = Thing_GetTargetAngle(t, target);
+        t->targetDist = Enemy_MeasureTargetDistance(t, target);
+        t->targetAngle = Thing_GetTargetAngle(t, target);
     }
-    if (t->unk13F != 0) {
-        r = apply_variant_f_damage_and_choose_terminal_state_candidate(t) & 0xFF;
+    if (t->hitPending != 0) {
+        r = TentacleTip_HandleHit(t) & 0xFF;
         if (r != 0) {
             if (r == 1) {
                 func_005B7E40(t);
@@ -172,25 +175,26 @@ void tick_variant_f_actor_dispatch_and_root_motion_candidate(Thing *t) {
     } else {
         memset(t->pad0C0, 0, 0xC);
     }
-    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->unkC36);
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
     if (is_session_submode_1_or_2() == 1) {     /* match: the answer goes unused, but the test stays */
         return;
     }
 }
 
-/* Makes the nearest visible player in its room with status 2 (in danger) its target and returns 1, or 0 when there is
-   none. */
-u8 select_nearest_same_room_flagged_actor_priority_target_candidate(Thing *t) {
+/* Makes the nearest visible player in its room with status 2 its target and returns 1, or 0 when there is
+   none.
+   File 1 only. */
+u8 TentacleTip_PickNearestPlayer(Thing *t) {
     u8 found = 0;
     s8 i;
     s8 best = -1;
     f32 bestDist = 10000;
-    DrawObjFull *p = D_00476DD0;
+    DrawObjFull *p = gPlayers;
 
     for (i = 0; i < D_0023BE14; i++, p++) {
-        if (p->active != 0 && p->visible != 0 && Char_IsOutOfGame(p, 0) == 0 && p->unk1E2 == t->scenario &&
-            (p->unkBA0 & 2)) {
-            f32 d = flvecCalcDistance(t->pos, p->unk38);
+        if (p->active != 0 && p->visible != 0 && Char_IsOutOfGame(p, 0) == 0 && p->room == t->scenario &&
+            (p->status & 2)) {
+            f32 d = flvecCalcDistance(t->pos, p->pos);
 
             if (d < bestDist) {
                 bestDist = d;
@@ -199,23 +203,24 @@ u8 select_nearest_same_room_flagged_actor_priority_target_candidate(Thing *t) {
         }
     }
     if (best >= 0) {
-        t->target = &D_00476DD0[best];
+        t->target = &gPlayers[best];
         t->unkC25 = 0;
-        t->unkC26 = best;
-        t->unkBF8[0][best] = 0x1FFF;
+        t->targetIndex = best;
+        t->interest[0][best] = 0x1FFF;
         found = 1;
     }
     return found;
 }
 
 /* Hides it with full health and, after a wait, puts it at its respawn point (number 0xBB5), or 400 above the floor when
-   the room has none, and starts action 5, step 9. */
-void variant_f_hidden_restore_and_delayed_room_spawn_reposition_candidate(Thing *t) {
+   the room has none, and starts action 5, step 9.
+   File 1 only. */
+void TentacleTip_Respawn(Thing *t) {
     SpawnRecord *record;
     f32 f;
 
-    t->unk54A |= 1;
-    t->unkBA5 = 1;
+    t->moveFlags |= 1;
+    t->noFloor = 1;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -226,23 +231,24 @@ void variant_f_hidden_restore_and_delayed_room_spawn_reposition_candidate(Thing 
         t->scale[2] = f;
         t->scale[1] = f;
         t->scale[0] = f;
-        t->unkC2E = 0;
-        D_0071A030[t->set].unk45 = 0;
+        t->knockDown = 0;
+        gEnemySets[t->set].dead = 0;
         break;
     case 1:
-        if (--t->unkE < 0) {
-            record = lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(D_003065AC[0], D_003065AC[1],
-                                                                                     t->unkBAC[9]);
+        if (--t->timer1 < 0) {
+            record = lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(gOptionsRoom[0],
+                    gOptionsRoom[1],
+                                                                                     t->params[9]);
             if (record != NULL) {
                 t->pos[0] = record->pos[0];
                 t->pos[1] = record->pos[1];
                 t->pos[2] = record->pos[2];
                 t->rot[1] = record->yaw;
             } else {
-                t->pos[1] = 400.0f + t->unk170;
+                t->pos[1] = 400.0f + t->floorY;
             }
             t->unkC2B = 0xA;
-            D_0071A030[t->set].unk2A = 0xA;
+            gEnemySets[t->set].hiddenStep = 0xA;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
             set_variant_f_action_state_and_initialize_counters_candidate(t, 5, 9);
         }
@@ -251,8 +257,9 @@ void variant_f_hidden_restore_and_delayed_room_spawn_reposition_candidate(Thing 
 }
 
 /* Fades it out over a second, getting flatter as it goes, then starts action 5, step 8. Coming from action 2 it also
-   starts effects 0x72 to 0x74 and sound 0xC. */
-void variant_f_counted_opacity_vertical_scale_fade_candidate(Thing *t) {
+   starts effects 0x72 to 0x74 and sound 0xC.
+   File 1 only. */
+void TentacleTip_FadeOut(Thing *t) {
     f32 f;
     s32 n;
 
@@ -264,50 +271,51 @@ void variant_f_counted_opacity_vertical_scale_fade_candidate(Thing *t) {
         t->scale[2] = f;
         t->scale[1] = f;
         t->scale[0] = f;
-        t->unkE = t->unk12 = 60 / D_0023BF7C;
+        t->timer1 = t->timer3 = 60 / gFrameStep;
         t->hp = 0;
-        if (t->unkBE8[0] == 2) {
+        if (t->prevAct[0] == 2) {
             spawn_linked_effects_72_73_74(t);
             request_spatial_actor_sound_bank12(t, 0xC, 0);
         }
         break;
     case 1:
-        if (--t->unkE <= 0) {
+        if (--t->timer1 <= 0) {
             t->unkC2B = 9;
-            D_0071A030[t->set].unk2A = 9;
+            gEnemySets[t->set].hiddenStep = 9;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
             set_variant_f_action_state_and_initialize_counters_candidate(t, 5, 8);
         } else {
-            n = t->unkE * 0xFF / t->unk12;
+            n = t->timer1 * 0xFF / t->timer3;
             t->color[0] = t->color[1] = t->color[2] = n;
-            t->scale[1] = (f32)t->unkE / (f32)t->unk12;
+            t->scale[1] = (f32)t->timer1 / (f32)t->timer3;
         }
         break;
     }
     tick_actor_animation_tracks_candidate(t, 0.0f);
 }
 
-/* Answers a hit: takes the damage (0x138) and, when that kills the tip, marks its enemy set as dead, starts the step of
-   action 4 that suits how it was hit and what it was doing, and returns 1. Otherwise returns 0. */
-s32 apply_variant_f_damage_and_choose_terminal_state_candidate(Thing *t) {
-    void *held = Thing_GetHeldObject(t);
+/* Answers a hit: takes the damage it was dealt and, when that kills the tip, marks its enemy set as dead, starts
+   the step of action 4 that suits how it was hit and what it was doing, and returns 1; otherwise returns 0.
+   File 1 only. */
+s32 TentacleTip_HandleHit(Thing *t) {
+    void *held = Enemy_FindAttacker(t);
 
     t->attacker = held;
     if (*(s32 *)&t->pad120[0x138 - 0x120] <= 0) {
         return 0;
     }
-    D_006F74F0[t->parts2[1]](t, 0x37);
+    gHitEffects[t->parts2[1]](t, 0x37);
     request_spatial_actor_sound_bank12(t, 6, 0);
     if (*(s32 *)&t->pad120[0x138 - 0x120] > 0) {
         clear_class_zero_actor_d2c_word_candidate(held);
     }
-    if ((s8)apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(t, held, 1000) == 1) {
-        D_0071A030[t->set].unk45 = 1;
+    if ((s8)Enemy_ApplyHitDamage(t, held, 1000) == 1) {
+        gEnemySets[t->set].dead = 1;
     } else {
         return 0;
     }
-    t->unkBE8[0] = t->act[0];
-    t->unkBE8[1] = t->act[1];
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
     if (t->act[0] == 2) {
         t->parts[33] |= 1;
         t->act[0] = 4;

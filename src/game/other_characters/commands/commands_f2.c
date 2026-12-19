@@ -54,9 +54,10 @@ f32 Char_GetDistance(void *o, f32 *pos);
 void advance_room_route_script_phase_and_clear_local_subphase_state_candidate(void *o);
 extern NpcRecord D_003614F0[];
 
-/* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it. */
+/* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it.
+   File 2 only. */
 void func_006A44C0(Npc *n) {
-    switch (n->unkFCF) {
+    switch (n->state) {
     case 0:
         func_006A45B0(n);
         break;
@@ -88,41 +89,44 @@ void func_006A44C0(Npc *n) {
     actor_command_post_update_original_noop(n);
 }
 
-/* Clears the NPC's counters and command bytes, puts it in action 0 and shows it. */
+/* Clears the NPC's counters and command bytes, puts it in action 0 and shows it.
+   File 2 only. */
 void func_006A45B0(Npc *n) {
-    n->unkFD0[3] = 0;
-    n->unkFD0[2] = 0;
-    n->unkFD0[1] = 0;
-    n->unkFD0[0] = 0;
+    n->scriptStep[3] = 0;
+    n->scriptStep[2] = 0;
+    n->scriptStep[1] = 0;
+    n->scriptStep[0] = 0;
     n->act[0] = 0;
     n->act[1] = 0;
     n->act[2] = 0;
     n->act[3] = 0;
-    n->unkFB8[0] = 0;
-    n->unkFB7 = 0;
-    n->unkFCF = 1;
-    if (!(n->unkBA0 & 0x8000000)) {
-        if (n->unkFB7 != 0) {
+    n->wayStep[0] = 0;
+    n->way = 0;
+    n->state = 1;
+    if (!(n->status & 0x8000000)) {
+        if (n->way != 0) {
             n->act[0] = 0;
             n->act[1] = 0;
             n->act[2] = 0;
             n->act[3] = 0;
-            n->unkFB8[0] = 0;
+            n->wayStep[0] = 0;
         }
-        n->unkFB7 = 0;
+        n->way = 0;
         n->visible = 1;
     }
 }
 
-/* Shows the actor, sets its state to 2 and steps its retry sequence. */
+/* Shows the actor, sets its state to 2 and steps its retry sequence.
+   File 2 only. */
 void func_006A4630(Npc *n) {
-    n->unkFCF = 2;
+    n->state = 2;
     n->visible = 1;
     tick_actor_related_record_retry_sequence_candidate(n, NPC_CYCLE(n));
 }
 
 /* State 2 of an NPC: runs its commands and its retry sequence while it lives; dying, it goes to state 3, dead, to
-   state 4 with no health. Either change is sent. */
+   state 4 with no health. Either change is sent.
+   File 2 only. */
 void func_006A46A0(Npc *n) {
     s32 life = Npc_GetLifeState(n);
 
@@ -132,16 +136,17 @@ void func_006A46A0(Npc *n) {
         return;
     }
     if (life == 1) {
-        n->unkFCF = 3;
+        n->state = 3;
     } else {
-        n->unkFCF = 4;
-        n->unk544 = 0;
+        n->state = 4;
+        n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
     pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
 }
 
-/* Walks the NPC to a fixed goal and, once it is within 20 units, moves the room script on. */
+/* Walks the NPC to a fixed goal and, once it is within 20 units, moves the room script on.
+   File 2 only. */
 void func_006A4820(ActorF2 *n) {
     Vec3 goal;
 
@@ -157,9 +162,10 @@ void func_006A4820(ActorF2 *n) {
     advance_room_route_script_phase_and_clear_local_subphase_state_candidate(n);
 }
 
-/* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it. */
+/* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it.
+   File 2 only. */
 void func_006A4A10(Npc *n) {
-    switch (n->unkFCF) {
+    switch (n->state) {
     case 0:
         func_006A4B00(n);
         break;
@@ -191,46 +197,50 @@ void func_006A4A10(Npc *n) {
     actor_command_post_update_original_noop(n);
 }
 
-/* Clears the NPC's counters and command bytes, puts it in action 0 and shows it. */
+/* Clears the NPC's counters and command bytes, puts it in action 0 and shows it.
+   File 2 only. */
 void func_006A4B00(Npc *n) {
-    n->unkFD0[3] = 0;
-    n->unkFD0[2] = 0;
-    n->unkFD0[1] = 0;
-    n->unkFD0[0] = 0;
+    n->scriptStep[3] = 0;
+    n->scriptStep[2] = 0;
+    n->scriptStep[1] = 0;
+    n->scriptStep[0] = 0;
     n->act[0] = 0;
     n->act[1] = 0;
     n->act[2] = 0;
     n->act[3] = 0;
-    n->unkFB8[0] = 0;
-    n->unkFB7 = 0;
-    n->unkFCF = 1;
-    if (!(n->unkBA0 & 0x8000000)) {
-        if (n->unkFB7 != 0) {
+    n->wayStep[0] = 0;
+    n->way = 0;
+    n->state = 1;
+    if (!(n->status & 0x8000000)) {
+        if (n->way != 0) {
             n->act[0] = 0;
             n->act[1] = 0;
             n->act[2] = 0;
             n->act[3] = 0;
-            n->unkFB8[0] = 0;
+            n->wayStep[0] = 0;
         }
-        n->unkFB7 = 0;
+        n->way = 0;
         n->visible = 1;
     }
 }
 
-/* Shows the actor, sets its state to 2 and steps its retry sequence. */
+/* Shows the actor, sets its state to 2 and steps its retry sequence.
+   File 2 only. */
 void func_006A4B80(Npc *n) {
-    n->unkFCF = 2;
+    n->state = 2;
     n->visible = 1;
     tick_actor_related_record_retry_sequence_candidate(n, NPC_CYCLE(n));
 }
 
-/* Steps the actor's retry sequence. */
+/* Steps the actor's retry sequence.
+   File 2 only. */
 void func_006A4BD0(Npc *n) {
     tick_actor_related_record_retry_sequence_candidate(n, NPC_CYCLE(n));
 }
 
 /* State 2 of an NPC: runs its commands and its retry sequence while it lives; dying, it goes to state 3, dead, to
-   state 4 with no health. Either change is sent. */
+   state 4 with no health. Either change is sent.
+   File 2 only. */
 void func_006A4BF0(Npc *n) {
     s32 life = Npc_GetLifeState(n);
 
@@ -240,16 +250,17 @@ void func_006A4BF0(Npc *n) {
         return;
     }
     if (life == 1) {
-        n->unkFCF = 3;
+        n->state = 3;
     } else {
-        n->unkFCF = 4;
-        n->unk544 = 0;
+        n->state = 4;
+        n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
     pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
 }
 
-/* Walks the NPC to a fixed goal and, once it is within 20 units, moves the room script on. */
+/* Walks the NPC to a fixed goal and, once it is within 20 units, moves the room script on.
+   File 2 only. */
 void func_006A4D80(ActorF2 *n) {
     Vec3 goal;
 
@@ -265,7 +276,8 @@ void func_006A4D80(ActorF2 *n) {
     advance_room_route_script_phase_and_clear_local_subphase_state_candidate(n);
 }
 
-/* In step 0 hides the NPC, marks its record as not placed (bit 0 of byte 7) and moves to the next step. */
+/* In step 0 hides the NPC, marks its record as not placed (bit 0 of byte 7) and moves to the next step.
+   File 2 only. */
 void func_006A4E50(ActorF2 *a) {
     NpcRecord *row = &D_003614F0[a->unkFD1];
 

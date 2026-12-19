@@ -5,7 +5,8 @@
 
 #pragma opt_propagation off /* match: loads 20 and 7.0f in the original register order before dividing by frame rate. */
 /* Launches off its wall normal in motion 0x22, tilts downward into motion 0x23, and falls vertically onto floorY
-   before entering action 4. */
+   before entering action 4.
+   Both games. */
 void Scissortail_LaunchOffWall(Thing *t) {
     ScissortailWork *scis = (ScissortailWork *)t;
 
@@ -17,8 +18,8 @@ void Scissortail_LaunchOffWall(Thing *t) {
             s32 frames = 20;
             f32 k = 7.0f;
 
-            t->timer0 = frames / D_0023BF7C;
-            func_003405D0(t->forward, scis->surfaceNormal, k * (u32)D_0023BF7C);
+            t->timer0 = frames / gFrameStep;
+            Vec3_Scale(t->forward, scis->surfaceNormal, k * (u32)gFrameStep);
         }
         t->accel[1] = 1.0f;
         t->forward[1] = 0.0f;
@@ -47,7 +48,7 @@ void Scissortail_LaunchOffWall(Thing *t) {
                 t->unkC40 = D_00239E14;
             }
             t->unkBA3 = 0;
-            reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate((HitThing *)t, scis->surfaceNormal);
+            Char_BounceHeadingOffWall((HitThing *)t, scis->surfaceNormal);
             derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity(
                 t, t->unkC40, t->forward[1]);
         }
@@ -58,7 +59,7 @@ void Scissortail_LaunchOffWall(Thing *t) {
         t->pos[1] += t->forward[1];
         if (--t->timer1 < 0) {
             t->pos[1] = scis->floorY;
-            func_006290E0(t, 4, 0);
+            Scissortail_SetAction(t, 4, 0);
         }
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
         break;
@@ -67,7 +68,8 @@ void Scissortail_LaunchOffWall(Thing *t) {
 #pragma opt_propagation reset
 
 /* Knocked away from t->partner in motion 0x24: steps horizontally at 10 units per frame for 9 frames, then drops
-   straight to floorY and enters action 4. */
+   straight to floorY and enters action 4.
+   Both games. */
 void Scissortail_KnockbackAndFall(Thing *t) {
     ScissortailWork *scis = (ScissortailWork *)t;
     Thing *src = t->partner;
@@ -82,12 +84,12 @@ void Scissortail_KnockbackAndFall(Thing *t) {
     case 0:
         t->act[2]++;
         t->unkBA3 = 0;
-        t->rot[1] = Thing_GetPlayerBackAngle(t, (s8)src->kind);
-        func_00340410(&dir.x, t->pos, src->pos);
+        t->rot[1] = Enemy_GetBearingToPlayer(t, (s8)src->kind);
+        PointToPoint(&dir.x, t->pos, src->pos);
         dir.y = 0.0f;
         len = flvecCalcLength(&dir.x);
         if (len != 0.0f) {
-            func_003405D0(&dir.x, &dir.x, 10.0f / len);
+            Vec3_Scale(&dir.x, &dir.x, 10.0f / len);
         } else {
             dir.z = 0.0f;
             dir.x = 0.0f;
@@ -111,7 +113,7 @@ void Scissortail_KnockbackAndFall(Thing *t) {
         }
         if (--t->timer1 < 0) {
             t->pos[1] = scis->floorY;
-            func_006290E0(t, 4, 0);
+            Scissortail_SetAction(t, 4, 0);
         }
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
         break;
@@ -119,7 +121,8 @@ void Scissortail_KnockbackAndFall(Thing *t) {
 }
 
 /* Offsets the scissortail from t->partner along D_006DE710, travels 150 units away over its fall duration in motion
-   0x24, and enters action 4 on landing. */
+   0x24, and enters action 4 on landing.
+   Both games. */
 void Scissortail_StepBackAndFall(Thing *t) {
     ScissortailWork *scis = (ScissortailWork *)t;
     Vec3 dir;
@@ -135,14 +138,14 @@ void Scissortail_StepBackAndFall(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->rot[1] = Thing_GetPlayerBackAngle(t, (s8)src->kind);
+        t->rot[1] = Enemy_GetBearingToPlayer(t, (s8)src->kind);
 #ifdef VERSION_F2
         flvecRotY(&ofs.x, D_00239D30 * (s32)(u16)t->rot[1] / 65536.0f);
 #else
-        flvecRotY(&ofs.x, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+        flvecRotY(&ofs.x, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
 #endif
         func_003404F0(t->pos, t->pos, &ofs.x);
-        func_00340410(&dir.x, t->pos, src->pos);
+        PointToPoint(&dir.x, t->pos, src->pos);
         t->unkC40 = t->pos[1] - scis->floorY;
         if (t->unkC40 <= 0.0f) {
             t->unkC40 = D_00239E14;
@@ -151,7 +154,7 @@ void Scissortail_StepBackAndFall(Thing *t) {
         dir.y = 0.0f;
         len = flvecCalcLength(&dir.x);
         if (len != 0.0f) {
-            func_003405D0(&dir.x, &dir.x, (150.0f / t->timer1) / len);
+            Vec3_Scale(&dir.x, &dir.x, (150.0f / t->timer1) / len);
             t->forward[0] = dir.x;
             t->forward[2] = dir.z;
         } else {
@@ -166,14 +169,15 @@ void Scissortail_StepBackAndFall(Thing *t) {
         func_003404F0(t->pos, t->pos, t->forward);
         if (--t->timer1 < 0) {
             t->pos[1] = scis->floorY;
-            func_006290E0(t, 4, 0);
+            Scissortail_SetAction(t, 4, 0);
         }
         tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
         break;
     }
 }
 
-/* Plays surface-turn or flip motions and restores the queued step and alignment quaternion. */
+/* Plays surface-turn or flip motions and restores the queued step and alignment quaternion.
+   Both games. */
 // src: BEHAVIOUR (surface alignment turn)
 void Scissortail_StepSurfaceTurn(Thing *t) {
     ScissortailWork *sw = (ScissortailWork *)t;

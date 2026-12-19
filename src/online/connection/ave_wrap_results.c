@@ -19,6 +19,7 @@ char *strcpy(char *dst, char *src);
  * (AVE_FN_GET_OPT). The result is the length of the option: when
  * it is no more than len, that many bytes are copied to dst. Returns the
  * result (negative on error).
+ * Both games.
  */
 // src: MH2 0x00306390
 // src: MH1 0x00233FD0
@@ -48,6 +49,7 @@ s16 Ave_GetOpt(s16 sock, s16 option, s16 len, void *dst) {
  * stores the connection state, the room left to send and the bytes
  * waiting to be read in *state, *sendSpace and *recvLen. Returns the
  * wrapper result (negative on error, the outputs then unchanged).
+ * Both games.
  */
 // src: MH2 0x00306520
 // src: MH1 0x002341B0
@@ -71,10 +73,12 @@ s16 Ave_TcpStat(s16 sock, u16 *state, u16 *sendSpace, u16 *recvLen) {
 }
 
 /*
+ * Ave_PppStatus: AVE TCP network module, dial-up connection (PPP) status.
  * Reads the status of the PPP connection (AVE_FN_PPP_STATUS) and
  * copies it to *out (AveInfo: phase, speed, error, the DNS servers PPP
  * was given). Returns the wrapper result (negative on error, *out then
  * unchanged).
+ * Both games.
  */
 // src: MH2 0x00306B30
 // src: MH1 0x002347D0
@@ -95,9 +99,11 @@ s16 Ave_PppStatus(AveInfo *out) {
 }
 
 /*
+ * Ave_PppGetUsbDeviceId: AVE TCP network module, dial-up connection (PPP) get USB device ID.
  * Reads the USB device id of the PPP (modem) device
  * (AVE_FN_PPP_GET_USB_DEVICE_ID) into *out. Returns the wrapper result; CpInetPppGetUsbDeviceID uses *out
  * only when the result is 1, and treats anything else as no device.
+ * Both games.
  */
 // src: MH2 0x00306C00
 // src: MH1 0x002348A0
@@ -118,10 +124,12 @@ s16 Ave_PppGetUsbDeviceId(s32 *out) {
 }
 
 /*
+ * Ave_DhcpGetDns: AVE TCP network module, automatic network address (DHCP) get DNS.
  * Reads what DHCP gave for name resolution (AVE_FN_DHCP_GET_DNS): copies
  * the domain name string to domain and the two DNS server addresses to
  * *primaryDns and *secondaryDns. Returns the wrapper result (negative on error, the
  * outputs then unchanged).
+ * Both games.
  */
 // src: MH2 0x00306EE0
 // src: MH1 0x00234B80
@@ -144,9 +152,11 @@ s16 Ave_DhcpGetDns(char *domain, s32 *primaryDns, s32 *secondaryDns) {
 }
 
 /*
+ * Ave_DhcpGetGateway: AVE TCP network module, automatic network address (DHCP) get gateway.
  * Reads the router (gateway) address DHCP gave into *out
  * (AVE_FN_DHCP_GET_GATEWAY). Returns the wrapper result (negative on
  * error, *out then unchanged).
+ * Both games.
  */
 // src: MH2 0x00306F90
 // src: MH1 0x00234C30
@@ -171,6 +181,7 @@ s16 Ave_DhcpGetGateway(s32 *out) {
  * caller drops it), into *address, *netmask and *broadcast
  * (AVE_FN_DHCP_GET_IF_INFO). Returns the wrapper result (negative on
  * error, the outputs then unchanged).
+ * Both games.
  */
 // src: MH2 0x00307070
 // src: MH1 0x00234D10
@@ -193,9 +204,11 @@ s16 Ave_DhcpGetIfInfo(s32 *address, s32 *netmask, s32 *broadcast) {
 }
 
 /*
+ * Ave_DnsInit: AVE TCP network module, DNS set up.
  * Starts the resolver with domain name domain (an empty string when
  * NULL) and the DNS servers primaryDns and secondaryDns (AVE_FN_DNS_INIT). Returns
  * the wrapper result.
+ * Both games.
  */
 // src: MH2 0x003071B0
 // src: MH1 0x00234E50
@@ -222,6 +235,7 @@ s16 Ave_DnsInit(char *domain, s32 primaryDns, s32 secondaryDns) {
  * devices (AVE_FN_DG_GET_DEVICE_INFO_NUM) and, when the result is not
  * negative, stores the first word of the reply in *out. Returns the wrapper
  * result; CpInetDevChanged reads 1 as "the devices changed".
+ * Both games.
  */
 // src: MH2 0x003073C0
 // src: MH1 0x00235060
@@ -242,6 +256,7 @@ s16 Ave_DgGetDeviceInfoNum(s32 *out) {
  * result is the length of the option: when it is no more than len, that
  * many bytes are copied to dst. Returns the result (negative on error).
  * Seen: option 8, 4 bytes, nonzero once the connection is usable.
+ * Both games.
  */
 // src: MH2 0x00307510
 // src: MH1 0x002351B0
@@ -266,7 +281,8 @@ s16 Ave_DgGetOption(s32 option, s32 len, void *dst) {
 }
 
 /* Starts a DHCP request without waiting for the answer (AVE_FN_DHCP_REQUEST_NB). File 1 sends the second word
-   16 bytes after the first, File 2 right after it. */
+   16 bytes after the first, File 2 right after it.
+   Both games. */
 // src: MH1 0x00234CB0
 s32 Ave_DhcpRequestNb(s32 address, s32 dhcpArg) {
     s32 r;

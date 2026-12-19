@@ -1,29 +1,24 @@
 _start = 0x00100008; // type:func
 sceCdCallback = 0x00100230; // type:func
-
 // Sony libc (identified by behaviour; see src/engine/cdfile.c)
 sprintf = 0x0010A570; // type:func
 strcat = 0x0010A8F8; // type:func
 strcpy = 0x0010AD00; // type:func
 strlen = 0x0010AE98; // type:func
 strupr = 0x0010CAE8; // type:func
-
 // Sony libkernel file I/O
 sceOpen = 0x001187B0; // type:func
 sceClose = 0x00118A38; // type:func
 sceLseek = 0x00118BB8; // type:func
-
 // Sony libc / libkernel (identified by behaviour)
 memset = 0x00107D08; // type:func
 FlushCache = 0x001145E0; // type:func
-
 // Sony libdev / libdma: hardware resets (VIF0/VIF1 FBRST at 0x10003810/0x10003C10, VU FBRST bits)
 sceDevVif0Reset = 0x001028A8; // type:func
 sceDevVif1Reset = 0x00102BD8; // type:func
 sceDevVu0Reset = 0x00101ED0; // type:func
 sceDevVu1Reset = 0x00102408; // type:func
 sceDmaReset = 0x00103140; // type:func
-
 // Sony libgraph (GS)
 sceGsResetGraph = 0x001122A8; // type:func
 sceGsGetGParam = 0x00112438; // type:func
@@ -39,7 +34,6 @@ sceGsSyncV = 0x00113130; // type:func
 sceGsSyncPath = 0x001131C8; // type:func
 sceGsSetDefLoadImage = 0x001134E0; // type:func
 sceGsExecLoadImage = 0x001136C8; // type:func
-
 // Sony libkernel syscall stubs (EE syscall numbers; negative = interrupt-context i* variants)
 CreateThread = 0x00114160; // type:func
 DeleteThread = 0x00114170; // type:func
@@ -92,7 +86,6 @@ SetAlarm = 0x001140E0; // type:func
 ReleaseAlarm = 0x001140F0; // type:func
 sceSifDmaStat = 0x00114700; // type:func
 sceSifSetDma = 0x00114720; // type:func
-
 // Sony SIF/IOP and file system (identified by how the boot code uses them)
 sceSifInitRpc = 0x00116DC0; // type:func
 sceRead = 0x00118DF0; // type:func
@@ -143,10 +136,8 @@ sceDbcEnd = 0x00188680; // type:func
 strcmp = 0x0010ABB8; // type:func
 strncpy = 0x0010B338; // type:func
 strtok = 0x0010C538; // type:func
-
 // Sony SIF RPC
 sceSifCallRpc = 0x00117728; // type:func
-
 // CRI ADX (named from their error strings and how the game calls them)
 ADXF_LoadPartitionNw = 0x00128450; // type:func
 ADXF_LoadPtFromAfsNw = 0x00128478; // type:func
@@ -211,7 +202,7 @@ sceMc2Format = 0x00181B98; // type:func
 sceMc2Unformat = 0x00181BD8; // type:func
 sceWrite = 0x00119050; // type:func
 vsprintf = 0x0010F5C0; // type:func
-UsbKb_StepNext = 0x001D7E00; // type:func guess
+UsbKb_SkipStep = 0x001D7E00; // type:func guess
 mwPlyCalcWorkCprmSfd = 0x0015BC88; // type:func
 mwPlyCreateSofdec = 0x0015C9C0; // type:func
 mwPlyGetCurFrm = 0x0015D5B8; // type:func
@@ -236,7 +227,6 @@ mwPlyStartAfsLp = 0x00162608; // type:func
 D_00239CB8 = 0x00239CB8; // size:0x4
 D_0023A438 = 0x0023A438; // size:0x4
 D_0023A440 = 0x0023A440; // size:0x8
-
 // Names from other decomps' C for the same code, added by a script that is not part of this repository
 // src: MH1 0x001997E8
 atoi = 0x00103820; // type:func
@@ -480,10 +470,10 @@ flPS2psAddQueue = 0x001937B0; // type:func
 flBeginRender = 0x001957B0; // type:func
 // src: MH1 0x00177550
 flEndRender = 0x001957C0; // type:func
-// src: MH2 0x00183D40
-Gs_ResetState = 0x001957E0; // type:func
-// src: MH1 0x00179570
-flPS2SendTextureRegister = 0x00197BE0; // type:func
+// src: BEHAVIOUR sets the GS drawing state to its start values (alpha, test, depth buffer, scissor, fog colour, texture filter), works out the frame texture scale and sets the identity matrix; Gs_Init calls it once at start-up
+Gs_InitRenderState = 0x001957E0; // type:func
+// src: BEHAVIOUR builds a texture's registers and queues them (review-44)
+Gs_SendTexRegisters = 0x00197BE0; // type:func
 // src: MH1 0x00179B80
 flPS2CheckUV = 0x00198190; // type:func
 // src: MH1 0x00179BC0
@@ -518,8 +508,8 @@ flPS2GetPaletteInfoFromContext = 0x0019C7D0; // type:func
 flPS2CreatePaletteHandle = 0x0019C940; // type:func
 // src: MH2 0x0017BD60
 Pal_FindFree = 0x0019CA50; // type:func
-// src: MH2 0x0017C000
-Pal_ReleaseKeep = 0x0019CB50; // type:func
+// src: MH1-SYM MH1 symbol table has flReleaseTextureHandle_NOWAITDMA for this body: releases a texture handle (it uses flTexture and gTexCount) without ending the DMA first (review-46)
+flReleaseTextureHandle_NOWAITDMA = 0x0019CB50; // type:func
 // src: MH1 0x00189EE0
 flPS2GetTextureBuffWidth = 0x0019D100; // type:func
 // src: MH1 0x00189F30
@@ -605,7 +595,7 @@ flPADDestroy = 0x001A0E90; // type:func
 // src: MH1 0x0018EFD0
 flupdate_pad_button_data = 0x001A11D0; // type:func
 // src: MHG 0x00151CB0
-get_analog_mode = 0x001A12A0; // type:func guess
+is_known_pad_in_port0 = 0x001A12A0; // type:func guess
 // src: MH1 0x0018F180
 plGetLoopInfoAan = 0x001A1370; // type:func
 // src: MH1 0x0018F1D0
@@ -728,8 +718,8 @@ SdrChkSendReq = 0x001A73E0; // type:func
 SdrGetStateReceive = 0x001A74E0; // type:func
 // src: MH1 0x00214DB0
 SdrGetState = 0x001A7540; // type:func
-// src: MH1 0x0028C1A0
-net_flps0004 = 0x001AAE10; // type:func
+// src: BEHAVIOUR a flat rectangle in 640x448 screen units (review-44)
+Sprite2D_DrawRectScreen = 0x001AAE10; // type:func
 // src: MH1 0x00216030
 flSndSetRev = 0x001AC220; // type:func
 // src: MH1 0x002162C0
@@ -742,16 +732,16 @@ SetFilterMode = 0x001AE480; // type:func
 clr_shell_work = 0x001AE4C0; // type:func
 // src: MH1 0x00177720
 flSetRenderState = 0x001AE9C0; // type:func
-// src: MH1 0x00100F90
-clr_eft_work = 0x001AEC00; // type:func
+// src: BEHAVIOUR gamestart.c: zeroes two counters and the table of eight per-frame callbacks (review-47)
+clear_frame_callbacks = 0x001AEC00; // type:func
 // src: MH2 0x002E7B80
 Font_SjisToJis = 0x001B4F60; // type:func
 // src: MH1 0x00125200
 Tsk_Execute = 0x001B65D0; // type:func
-// src: MH1 0x0011CEF0
-clr_item_work = 0x001B6820; // type:func
-// src: MH1 0x00221B80
-DemoCameraRequest = 0x001B6E80; // type:func
+// src: BEHAVIOUR task.c: replaces task slot 4 with the front end task and requests overlay 1
+go_to_front_end = 0x001B6820; // type:func
+// src: BEHAVIOUR it calls request_sound_default_params(bank, id, 0); no camera is involved (review-46)
+play_bank_sound_default = 0x001B6E80; // type:func
 // src: MH2 0x003DE880
 mc_check_card = 0x001BDBB0; // type:func
 // src: MH2 0x003DEAC0
@@ -1227,15 +1217,15 @@ read_col_numeric = 0x001CF490; // type:func
 // src: MH1 0x005AE840
 mmbbc_encode = 0x001CF4E0; // type:func
 // src: MH1 0x0023D370
-usbkbdm_init = 0x001D7DD0; // type:func
+UsbKb_RunSetupStep = 0x001D7DD0; // type:func
 // src: MH1 0x0023D3C0
-usbkbdm_Init = 0x001D7E20; // type:func
+UsbKb_StartLibrary = 0x001D7E20; // type:func
 // src: MH1 0x0023D450
-usbkbdm_getInfo = 0x001D7EA0; // type:func
+UsbKb_WaitForKeyboard = 0x001D7EA0; // type:func
 // src: MH1 0x0023D4F0
-usbkbdm_setting = 0x001D7F40; // type:func
+UsbKb_Configure = 0x001D7F40; // type:func
 // src: MH1 0x0023D5D0
-usbkbdm_setLEDMD = 0x001D8010; // type:func
+UsbKb_SetLeds = 0x001D8010; // type:func
 // src: MH1 0x0023D7F0
 usbKbConnectChk = 0x001D81C0; // type:func
 // src: MH2 0x00128890
@@ -7680,8 +7670,8 @@ sceVibGetProfile = 0x00189308; // type:func
 sceVibSetActParam = 0x00189388; // type:func
 // src: MH1-SYM 0x0016ABB0
 fmsInitialize = 0x00189480; // type:func
-// src: MH1-SYM 0x0016E150
-flPS2VIF1MakeEndLoadImage = 0x0018C7C0; // type:func
+// src: BEHAVIOUR writes an END tag and a GIF packet with one write of 0 to TEXFLUSH (review-44)
+Dma_BuildTexFlushPacket = 0x0018C7C0; // type:func
 // src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
 flFileLength = 0x0018D530; // type:func
 // src: MH1-SYM 0x0016F680
@@ -7745,8 +7735,8 @@ PS2SHADER_ADD_LIGHTVECD1P2_2 = 0x00198FD0; // type:func
 PS2SHADER_ADD_LIGHTCOL3 = 0x00199080; // type:func
 // src: MH1-SYM 0x0017C960
 PS2SHADER_ADD_LIGHTCOL3_2 = 0x001991F0; // type:func
-// src: PAL-SERVER 0x00195E00 GUESS (confidence: medium)
-subsystem_init_build_table10_register = 0x0019EB50; // type:func
+// src: BEHAVIOUR sys.c: resets the IOP, sets up the system work, resets the GS path and DMA, notes the ten DMA channels, starts the VIF1 queue
+init_iop_and_graphics_hardware = 0x0019EB50; // type:func
 // src: MH1-SYM 0x0018C110
 flPS2VSyncCallback = 0x0019EC00; // type:func
 // src: MH1-SYM 0x0018D5F0
@@ -7761,14 +7751,14 @@ GetFileHeadAHI = 0x001A21D0; // type:func
 GetDataHeadAHI = 0x001A21E0; // type:func
 // src: MH1-SYM 0x001902B0
 GetModelDataHeadAHI = 0x001A2240; // type:func
-// src: PAL-SERVER 0x0019A110 GUESS (confidence: medium)
-tlv_entryA_payload_ptr = 0x001A2900; // type:func
+// src: BEHAVIOUR MH1 symbol table has plAMOGetMaterialData (0x00190A90) between plAMOGetMaterialHead and plAMOSetMaterialData; the body returns the material chunk's data
+plAMOGetMaterialData = 0x001A2900; // type:func
 // src: MH1-SYM 0x00190C70
 plAMOGetTextureData = 0x001A29D0; // type:func
 // src: MH1-SYM 0x00190E20
 GetFileHeadAMO = 0x001A2AE0; // type:func
-// src: PAL-SERVER 0x0019AAF0 GUESS (confidence: medium)
-resource_entry_lookup_typed = 0x001A32E0; // type:func
+// src: BEHAVIOUR MH1 symbol table has plAMOCreateClayFromImage (0x00191E70) between GetWeightAMOModelMesh and ConvertModelMeshAMO; the body converts mesh n of the file
+plAMOCreateClayFromImage = 0x001A32E0; // type:func
 // src: MH1-SYM 0x00192E30
 plFCVSetBaseAddress = 0x001A42D0; // type:func
 // src: MH1-SYM 0x00192E40
@@ -7779,8 +7769,8 @@ plGetFcurveTime = 0x001A4430; // type:func
 plTIM2GetPaletteAddressFromImage = 0x001A4CC0; // type:func
 // src: MH1-SYM 0x00195670
 lever_analog_to_digital = 0x001A5A90; // type:func
-// src: MH1-SYM 0x00214130
-wait_alarm = 0x001A6550; // type:func
+// src: BEHAVIOUR its body only wakes the thread whose id is passed; SdrDelayThread sets it as the alarm handler and the thread sleeps in SdrDelayThread
+wake_thread_on_alarm = 0x001A6550; // type:func
 // src: MH1-SYM 0x002145D0
 sdr_dmaadr_set = 0x001A6C70; // type:func
 // src: MH1-SYM 0x00214CA0
@@ -7789,35 +7779,35 @@ cb_sifRpc = 0x001A7430; // type:func
 main = 0x001A87F0; // type:func
 // src: PAL-SERVER 0x001A1750 GUESS (confidence: medium)
 load_nbd_bundle_by_name = 0x001A9DA0; // type:func guess
-// src: PAL-SERVER 0x001A4CD0 GUESS (confidence: medium)
-rpc_call_sync_2arg = 0x001AB9E0; // type:func
+// src: BEHAVIOUR function: queue_sound_bank_transfers, then waits until the driver has taken the bank (SdrChkSendReq and SdrGetState) while holding the disc lock
+install_sound_bank_and_wait = 0x001AB9E0; // type:func
 // src: PAL-SERVER 0x001A5440 GUESS (confidence: medium)
 cmdring_push_byte = 0x001AC150; // type:func
-// src: PAL-SERVER 0x001A56F0 GUESS (confidence: medium)
-rpc_call_sync_3arg = 0x001AC3F0; // type:func
-// src: PAL-SERVER 0x001A5BB0 GUESS (confidence: medium)
-reqqueue_enqueue_16 = 0x001AC8B0; // type:func
+// src: BEHAVIOUR function: as install_sound_bank_and_wait, but sends the merged enemy bank built by combine_sound_payloads (review-46)
+install_merged_sound_bank_and_wait = 0x001AC3F0; // type:func
+// src: BEHAVIOUR function: puts a bank name and slot at the tail of the 8-entry load queue (-1 when full); its caller queue_actor_weapon_sound_bank asks for a bank by name (review-46)
+enqueue_sound_bank_load = 0x001AC8B0; // type:func
 // src: PAL-SERVER 0x001A79B0 GUESS (confidence: high)
 lz_decompress_halfwords = 0x001AE810; // type:func
-// src: PAL-SERVER 0x001A8730 GUESS (confidence: medium)
-is_idle = 0x001AF4D0; // type:func
-// src: PAL-SERVER 0x001A99C0 GUESS (confidence: high)
-handle_table700_add = 0x001B00D0; // type:func
-// src: PAL-SERVER 0x001A9A90 GUESS (confidence: high)
-handle_table64_add = 0x001B01A0; // type:func
-// src: PAL-SERVER 0x001A9AE0 GUESS (confidence: high)
-handle_table64_remove = 0x001B01F0; // type:func
-// src: PAL-SERVER 0x001A9D30 GUESS (confidence: high)
-slot_alloc_bitmap600 = 0x001B0400; // type:func
-// src: PAL-SERVER 0x001AA580 GUESS (confidence: high)
-zero_init_block_0x640 = 0x001B0C50; // type:func
+// src: BEHAVIOUR options.c: true when the session mode is 0, the offline SINGLE overlay
+is_session_offline = 0x001AF4D0; // type:func
+// src: BEHAVIOUR gamedata.c: adds an id to gPacketGroupsInUse
+add_packet_group_in_use = 0x001B00D0; // type:func
+// src: BEHAVIOUR gamedata.c: adds a handle to gMemoryHandlesInUse
+add_memory_handle_in_use = 0x001B01A0; // type:func
+// src: BEHAVIOUR gamedata.c: removes a handle from gMemoryHandlesInUse
+remove_memory_handle_in_use = 0x001B01F0; // type:func
+// src: BEHAVIOUR gamedata.c: first free of 600 materials; marks it used
+take_material_slot = 0x001B0400; // type:func
+// src: BEHAVIOUR gamedata.c: frees the motion handles of 0x640 entries
+release_all_motion_handles = 0x001B0C50; // type:func
 // src: PAL-SERVER 0x001AB460 GUESS (confidence: medium)
 record_pool_reserve = 0x001B1AD0; // type:func
 set_second_font_color = 0x001B5FA0; // type:func guess
 // src: MH1-SYM 0x00125060
 SchedulerInit = 0x001B63A0; // type:func
-// src: PAL-SERVER 0x001B3720 GUESS (confidence: low)
-snap_submodule_init_0x337d40 = 0x001BA540; // type:func
+// src: BEHAVIOUR gamestart.c: clears gAlphaFade and gFullscreenFade (the work areas of the two fade tasks) (review-47)
+clear_fade_work = 0x001BA540; // type:func
 // src: MH1-SYM 0x0027FEA0
 McActStopSet = 0x001BE740; // type:func
 // src: MH1-SYM 0x0027FEC0
@@ -8018,10 +8008,10 @@ rescache_lookup_current = 0x001D04D0; // type:func
 rescache_lookup_by_index_array = 0x001D0540; // type:func
 // src: PAL-SERVER 0x001CCB10 GUESS (confidence: high)
 classify_asset_extension = 0x001D0FA0; // type:func
-// src: PAL-SERVER 0x001CCD50 GUESS (confidence: high)
-model_load_dispatch_by_id = 0x001D11E0; // type:func
-// src: PAL-SERVER 0x001CD160 GUESS (confidence: high)
-load_paired_data_files = 0x001D15D0; // type:func
+// src: BEHAVIOUR picks how the model's motion file is read from the texture id range
+load_model_motion_by_id = 0x001D11E0; // type:func
+// src: BEHAVIOUR strings DATA\ROM\MODEL\ST_HIT\r%03d\w%s and \g%s: the room's wall and ground files, then initialize_and_relocate_*_grid
+load_room_collision_files = 0x001D15D0; // type:func
 // src: PAL-SERVER 0x001CD470 GUESS (confidence: high)
 texset_find_free_slot = 0x001D18E0; // type:func
 // src: PAL-SERVER 0x001CD4C0 GUESS (confidence: high)
@@ -8048,82 +8038,84 @@ modelcache_find_by_key = 0x001D2060; // type:func
 copy_model_state_buffer = 0x001D20D0; // type:func
 // src: PAL-SERVER 0x001CDD30 GUESS (confidence: high)
 modelcache_bulk_clear_by_flags = 0x001D2190; // type:func
-// src: PAL-SERVER 0x001CE360 GUESS (confidence: high)
-actors_share_common_element = 0x001D27B0; // type:func
-// src: PAL-SERVER 0x001CE420 GUESS (confidence: high)
-roster_id_present_in_any_group = 0x001D2870; // type:func
-// src: PAL-SERVER 0x001CE4B0 GUESS (confidence: high)
-group_slot_free_by_ids = 0x001D2900; // type:func
-// src: PAL-SERVER 0x001CE550 GUESS (confidence: high)
-group_table_free_all = 0x001D29A0; // type:func
-// src: PAL-SERVER 0x001CE5B0 GUESS (confidence: high)
-group_slot_find_empty = 0x001D2A00; // type:func
-// src: PAL-SERVER 0x001CE600 GUESS (confidence: high)
-group_slot_find_by_id_pair = 0x001D2A50; // type:func
-// src: PAL-SERVER 0x001CE670 GUESS (confidence: high)
-group_slot_find_by_id = 0x001D2AC0; // type:func
-// src: PAL-SERVER 0x001CE6D0 GUESS (confidence: medium)
-group_roster_update_by_id = 0x001D2B20; // type:func
-// src: PAL-SERVER 0x001CE810 GUESS (confidence: high)
-member_id_present_in_any_group_roster = 0x001D2C60; // type:func
-// src: PAL-SERVER 0x001CE890 GUESS (confidence: high)
-collect_state1_entity_ids = 0x001D2CE0; // type:func
-// src: PAL-SERVER 0x001CEDA0 GUESS (confidence: high)
-collect_state2_entity_ids = 0x001D31F0; // type:func
-// src: PAL-SERVER 0x001CEE20 GUESS (confidence: high)
-reconcile_state2_roster = 0x001D3270; // type:func
-// src: PAL-SERVER 0x001CEF80 GUESS (confidence: medium)
-broadcast_state2_members = 0x001D33D0; // type:func
-// src: PAL-SERVER 0x001CF020 GUESS (confidence: high)
-member_list_intersects_active_group_dup = 0x001D3470; // type:func
-// src: PAL-SERVER 0x001CF360 GUESS (confidence: high)
-set_default_msg_attributes = 0x001D3560; // type:func
-// src: PAL-SERVER 0x001CF570 GUESS (confidence: medium)
-prepare_area_member_update_aux = 0x001D3770; // type:func
-// src: PAL-SERVER 0x001CF6A0 GUESS (confidence: medium)
-send_member_op3_aux = 0x001D38A0; // type:func
-// src: PAL-SERVER 0x001CF7C0 GUESS (confidence: medium)
-send_room_member_op = 0x001D39C0; // type:func
-// src: PAL-SERVER 0x001D0040 GUESS (confidence: high)
-libsnap_send_op04_create_slot = 0x001D41F0; // type:func
-// src: PAL-SERVER 0x001D0230 GUESS (confidence: medium)
-build_and_send_list_screen_msg = 0x001D43E0; // type:func
-// src: PAL-SERVER 0x001D0400 GUESS (confidence: medium)
-send_op0b_small = 0x001D45B0; // type:func
-// src: PAL-SERVER 0x001D0510 GUESS (confidence: medium)
-decode_member_grid_8row = 0x001D46C0; // type:func
-// src: PAL-SERVER 0x001D09C0 GUESS (confidence: high)
-decode_roster_into_grid20 = 0x001D4B00; // type:func
-// src: PAL-SERVER 0x001D09E0 GUESS (confidence: high)
-decode_roster_into_grid8 = 0x001D4B20; // type:func
-// src: PAL-SERVER 0x001D0A10 GUESS (confidence: medium)
-decode_roster_grid8_state2 = 0x001D4B50; // type:func
-// src: PAL-SERVER 0x001D0A50 GUESS (confidence: high)
-decode_dual_roster_grids20 = 0x001D4B90; // type:func
-// src: PAL-SERVER 0x001D0D50 GUESS (confidence: high)
-load_demo_motion_triple = 0x001D4E80; // type:func
+// src: BEHAVIOUR compares the first word of each 0x98-byte part of two models
+models_share_part_group = 0x001D27B0; // type:func
+// src: BEHAVIOUR tests the cache entries flagged 4 (held by the scenario) with models_share_part_group
+scenario_model_shares_part_group = 0x001D2870; // type:func
+// src: BEHAVIOUR frees the gMotionCache slot with this type and kind
+free_enemy_motion_slot = 0x001D2900; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: calls free_enemy_motion_slot for every used gMotionCache slot
+release_all_enemy_motion_slots = 0x001D29A0; // type:func
+// src: BEHAVIOUR first gMotionCache slot with used == 0
+find_empty_enemy_motion_slot = 0x001D2A00; // type:func
+// src: BEHAVIOUR gMotionCache slot with this type and kind
+find_enemy_motion_slot = 0x001D2A50; // type:func
+// src: BEHAVIOUR gMotionCache slot with this type, any kind
+find_enemy_motion_slot_by_type = 0x001D2AC0; // type:func
+// src: BEHAVIOUR copies the found slot's EnemyMotions to dst
+copy_enemy_motion_slot = 0x001D2B20; // type:func
+// src: BEHAVIOUR looks for a motion handle in every used gMotionCache slot
+enemy_motion_is_cached = 0x001D2C60; // type:func
+// src: BEHAVIOUR lists the ids of cache entries of group 1 (enemies, 0x1200-0x13FF) held by the scenario
+collect_enemy_cache_ids = 0x001D2CE0; // type:func
+// src: BEHAVIOUR lists the ids of cache entries of group 2 (NPCs, 0x1400-0x17FF)
+collect_npc_cache_ids = 0x001D31F0; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: releases group 2 (NPC) models and texture sets the next room's NPCs do not use
+release_unused_npc_models = 0x001D3270; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: loads each NPC model of the room's table under keys from 0x1400
+load_room_npc_models = 0x001D33D0; // type:func
+// src: BEHAVIOUR same body as scenario_model_shares_part_group
+scenario_model_shares_part_group_twin = 0x001D3470; // type:func
+// src: BEHAVIOUR its body only sets flSetRenderState values; called before every model load (charload.c, enemyload.c)
+set_model_load_render_state = 0x001D3560; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: charload.c: marks the character's held-item entry loaded and reserves its buffer; send_member_op3_aux fills it
+reserve_held_item_model_slot = 0x001D3770; // type:func
+// src: BEHAVIOUR charload.c: reserves the held item's buffer and calls load_held_item_model_file to read the model
+load_held_item_model = 0x001D38A0; // type:func
+// src: BEHAVIOUR reads COMMON\%s_N.NBD and builds the model from its header
+load_held_item_model_file = 0x001D1490; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: reserves the NPC's slot buffers and loads its model; kind 1 also loads the held item
+load_slot_character_model = 0x001D39C0; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: strings ef%02d and efdata%02d.bin formatted with the scenario number
+load_scenario_effects = 0x001D41F0; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: strings def%02d and defdat%02d.bin formatted with the scenario number; no list screen or message is involved
+load_file_list_screen_model = 0x001D43E0; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: game_setup.c calls it for each cutscene model after load_cutscene_texture_list_key_3000
+load_slot_small_model = 0x001D45B0; // type:func
+// src: BEHAVIOUR decodes up to 8 groups of motions into a motion set
+decode_motion_groups_8 = 0x001D46C0; // type:func
+// src: BEHAVIOUR reads {count, per}, then calls construct_sparse_motion_rows over 20 motion groups
+decode_motion_file_20_groups = 0x001D4B00; // type:func
+// src: BEHAVIOUR reads {count, per}, then calls decode_member_grid_8row over up to 8 motion groups
+decode_motion_file_8_groups = 0x001D4B20; // type:func
+// src: BEHAVIOUR decodes a motion file in the 500-entry layout and marks the bank loaded (unk2 = 2)
+decode_enemy_extra_motions = 0x001D4B50; // type:func
+// src: BEHAVIOUR fills the two player motion sets (D_004B9AF0, D_004B7BA0) from one file; the callers load pc_%03d.bin
+decode_player_motion_file = 0x001D4B90; // type:func
+// src: BEHAVIOUR reads demo\r%03d\d%02d.bin, ...face.bin and hd%02d.bin
+load_demo_motions = 0x001D4E80; // type:func
 // src: PAL-SERVER 0x001D0E90 GUESS (confidence: high)
 load_demo_bg_motion = 0x001D4FC0; // type:func
-// src: PAL-SERVER 0x001D1610 GUESS (confidence: medium)
-free_channel_slots_4200_and_flush = 0x001D55D0; // type:func
-// src: PAL-SERVER 0x001D1640 GUESS (confidence: medium)
-queue_stream_request_2a00_if_online = 0x001D5600; // type:func
-// src: PAL-SERVER 0x001D1740 GUESS (confidence: high)
-load_character_stat_table = 0x001D5700; // type:func
-// src: PAL-SERVER 0x001D1960 GUESS (confidence: high)
-load_room_object_table = 0x001D5920; // type:func
-// src: PAL-SERVER 0x001D1D90 GUESS (confidence: high)
-load_model_archive = 0x001D5D30; // type:func
-// src: PAL-SERVER 0x001D2170 GUESS (confidence: high)
-load_model_records_single = 0x001D6110; // type:func
-// src: PAL-SERVER 0x001D2900 GUESS (confidence: high)
-finalize_model_archive = 0x001D6690; // type:func
-// src: PAL-SERVER 0x001D3130 GUESS (confidence: medium)
-stream_decode_loop = 0x001D6E70; // type:func
-// src: PAL-SERVER 0x001D3240 GUESS (confidence: high)
-load_asset_with_callback = 0x001D6FC0; // type:func
-// src: PAL-SERVER 0x001D3DF0 GUESS (confidence: high)
-load_model_motion_pair = 0x001D79A0; // type:func
+// src: BEHAVIOUR bootinit.c: releases the n textures loaded from select.tex (ids from 0x4200) and compacts memory (review-47)
+release_selection_textures = 0x001D55D0; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: loads the texture list under key 0x2A00 for the scenario, before construct_object_bank_key_2A00 loads objS%02d
+load_room_object_textures = 0x001D5600; // type:func
+// src: BEHAVIOUR gamedata.c: reads the model's materials, gives each a material id and sets its colours and texture
+load_model_materials = 0x001D5700; // type:func
+// src: BEHAVIOUR gamedata.c: per model part: its material list, render state, packet group (clay) and part list
+load_model_parts = 0x001D5920; // type:func
+// src: BEHAVIOUR builds the skeleton from the motion file, a 0x190-byte block per bone
+load_model_skeleton = 0x001D5D30; // type:func
+// src: BEHAVIOUR models 0x2100-0x23FF: the world matrices of root 0's numbered bones
+load_effects_bone_matrices = 0x001D6110; // type:func
+// src: BEHAVIOUR takes blocks for the model's second set (unk4) too
+load_model_skeleton_second_set = 0x001D6690; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: calls load_enemy_sounds_step until it finishes, then sends the result to the sound processor
+load_enemy_type_sounds = 0x001D6E70; // type:func
+// src: BEHAVIOUR scenario.c: reads the scenario's r%03d.evb script and passes it to the script start or failure function
+load_room_script = 0x001D6FC0; // type:func
+// src: BEHAVIOUR scenario.c: reads the room's light-set and light files and hands them to the lighting loaders
+load_room_lighting = 0x001D79A0; // type:func
 // src: PAL-SERVER 0x001D41C0 GUESS (confidence: high)
 load_named_assets_pair = 0x001D7D30; // type:func
 // src: MH1-SYM 0x0023BE10
@@ -10294,8 +10286,8 @@ flPS2SendRenderState_TEST = 0x00197080; // type:func
 flPS2SendRenderState_ALPHA = 0x00197330; // type:func
 // src: SF3
 flPS2SendRenderState_FOGCOL = 0x00197A50; // type:func
-// src: SF3
-flPS2SendRenderState_TEX1 = 0x00197B10; // type:func
+// src: BEHAVIOUR queues a TEX1 register write: bilinear or point sampling (review-44)
+Gs_QueueTexFilter = 0x00197B10; // type:func
 // src: SF3
 flInitPhaseStarted = 0x001A0280; // type:func
 // src: SF3
@@ -10490,8 +10482,8 @@ E204162_mwPlyGetHdrInf_bufsize_error = 0x00220818;
 checkModelVersion = 0x001124B0; // type:func
 // src: MMX-SYM exact
 _GetGsDxDyOffset = 0x00112550; // type:func
-// src: MMX-SYM exact
-clear_pause_work__Fv = 0x001BA940; // type:func
+// src: BEHAVIOUR gamestart.c: clears gFullscreenFade (second reader) (review-47)
+clear_fullscreen_fade = 0x001BA940; // type:func
 load_common_sound_bank = 0x001D6CC0; // type:func guess
 // src: SAME-CODE identical code (26 instructions): Voicedrew11/kfiv-decomp, denzi-gh/crashwoc-decomp-ps2, devin-thomas/guilty-gear-x
 sceDevVif0Pause = 0x001028D0; // type:func
@@ -10601,8 +10593,8 @@ flInitPostureHierarchySISub = 0x00193130; // type:func
 flInitPostureHierarchyMAYASub = 0x00193240; // type:func
 // src: MH1 same logic as mh1-xbox flGetFcurveValue
 flGetFcurveValue = 0x00193620; // type:func
-// src: MH1 same signature and logic as mh1-xbox flsettex01.c flPS2SetTextureRegister
-flPS2SetTextureRegister = 0x00197C50; // type:func
+// src: BEHAVIOUR builds the six texture register writes for a texture handle (review-44)
+Gs_BuildTexRegisters = 0x00197C50; // type:func
 // src: MH1 the INTC 0 handler flPS2DmaInitControl registers, as in mh1-xbox fldma01.c
 IntGsStoreImageHandler = 0x0018C830; // type:func
 // src: MH1 same logic as mh1-xbox fldma01.c
@@ -10645,8 +10637,8 @@ flmatrMakeViewport = 0x0018F2B0; // type:func
 flmatScale33 = 0x0018F980; // type:func
 // src: AUTOMODELLISTA exact code match (map/names-automodellista.csv), checked against the C
 flvecrRotTransPers = 0x00191A10; // type:func
-// src: AUTOMODELLISTA exact code match (map/names-automodellista.csv), checked against the C
-render_end = 0x001AE2D0; // type:func
+// src: BEHAVIOUR misc2.c: calls flEndRender when a pass is open and counts it down
+end_render_pass = 0x001AE2D0; // type:func
 // src: AUTOMODELLISTA exact code match (map/names-automodellista.csv), checked against the C
 flPADConfigSetACRtoXX = 0x001A53B0; // type:func
 // src: SF3 same code as sf3-3s-decomp AcrSDK/common/memfound.c, in the same order
@@ -11067,10 +11059,10 @@ empty_hook_before_file_open = 0x0018D1E0; // type:func guess
 flPS2IopModuleLoad = 0x0018D1F0; // type:func
 // src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
 flFileRead = 0x0018D2A0; // type:func
-// src: COMMUNITY unverified community label (probable)
-create_texture_from_bm_24bit = 0x0018DCB0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-scale_all_matrix_components_in_place = 0x0018F930; // type:func
+// src: BEHAVIOUR the Street Fighter III decomp's flCreateTextureFromBMP_mem has this body (24-bit BMP in memory) (review-46)
+flCreateTextureFromBMP_mem = 0x0018DCB0; // type:func guess
+// src: BEHAVIOUR every component of the 4x4 matrix times s (VU0) (review-44)
+Mat_ScaleAll = 0x0018F930; // type:func
 // src: COMMUNITY unverified community label (probable)
 flmatScaleVector33 = 0x0018F9F0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -11081,20 +11073,20 @@ flmatSetXZY33 = 0x0018FE70; // type:func
 flmatSetYXZ33 = 0x00190040; // type:func
 // src: COMMUNITY unverified community label (probable)
 flmatRotZYX33 = 0x00190700; // type:func
-// src: COMMUNITY unverified community label (probable)
-invert_rigid_transform = 0x00190BF0; // type:func guess
-// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from X and Y input vectors on VU0
-Mat_BuildBasisXY = 0x00190F50; // type:func
+// src: BEHAVIOUR inverts a rotation plus translation matrix; its caller sits in ingame.c (not a part of this reviewer) (review-44)
+Mat_InvertRigid = 0x00190BF0; // type:func guess
+// src: BEHAVIOUR row 0 (X) is a normalised, row 2 the cross product of a and b: b lies in the XY plane; the old name had 48 letters (review-44)
+Mat_MakeBasisXAxisXY = 0x00190F50; // type:func
 // src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from X and Z input vectors on VU0
 Mat_BuildBasisXZ = 0x00191030; // type:func
-// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from Y and Z input vectors on VU0
-Mat_BuildBasisYZ = 0x00191110; // type:func
-// src: BEHAVIOUR builds an orthonormal 4x4 basis matrix from Z and Y input vectors on VU0
-Mat_BuildBasisZY = 0x001911F0; // type:func
+// src: BEHAVIOUR row 1 (Y) is a normalised, row 0 the cross product of a and b: b lies in the YZ plane (review-44)
+Mat_MakeBasisYAxisYZ = 0x00191110; // type:func
+// src: BEHAVIOUR row 2 (Z) is b normalised, row 0 the cross product of a and b: a lies in the ZY plane (review-44)
+Mat_MakeBasisZAxisZY = 0x001911F0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 flConvertStoR = 0x00191950; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-copy_scratchpad_matrix_slot = 0x001919D0; // type:func
+// src: BEHAVIOUR copies one scratchpad matrix slot (review-44)
+Mat_CopySlot = 0x001919D0; // type:func
 // src: COMMUNITY unverified community label (probable)
 flArcTan2 = 0x00191B50; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -11126,14 +11118,14 @@ flCalcTransSISub = 0x00192C00; // type:func
 link_bone_list = 0x00193070; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 test_offset_xy_in_gs_range = 0x00193860; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-emit_colored_two_vertex_packet = 0x00193920; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-emit_textured_rect_from_desc = 0x00193BA0; // type:func guess
+// src: BEHAVIOUR a flat rectangle in game pixel coordinates (the Screen twin takes 640x448 units) (review-44)
+Sprite2D_DrawRectGame = 0x00193920; // type:func guess
+// src: BEHAVIOUR a textured rectangle in game pixel coordinates, texture coordinates not clamped (review-44)
+Sprite2D_DrawTexRectGame = 0x00193BA0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 emit_flat_screen_triangle = 0x00193E00; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-emit_textured_screen_triangle = 0x001940B0; // type:func guess
+// src: BEHAVIOUR a textured triangle in game pixels, texture coordinates clamped (flPS2CheckUV) (review-44)
+Sprite2D_DrawTexTriGame = 0x001940B0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 emit_float_screen_sprite = 0x001943E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11148,8 +11140,8 @@ project_and_emit_textured_sprite = 0x00194F90; // type:func guess
 project_textured_triangle_packet = 0x001952C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 convert_color_to_half_intensity = 0x001982C0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-store_two_gs_words = 0x001983C0; // type:func guess
+// src: BEHAVIOUR options.c: stores the screen adjust x and y (y with its lowest bit cleared) in two GS words
+store_screen_adjust = 0x001983C0; // type:func
 // src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
 flPS2matMul = 0x00198AE0; // type:func
 // src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
@@ -11161,44 +11153,44 @@ PS2SHADER_FLMATRIX_COPY = 0x00199460; // type:func
 Vu1Pkt_Plain = 0x001994B0; // type:func guess
 Vu1Pkt_Dir3Scroll = 0x001995D0; // type:func guess
 Vu1Pkt_Scroll = 0x001997A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-release_palette_index = 0x0019CCB0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-admit_texture_palette_residency = 0x0019CD60; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-ensure_palette_list_resident = 0x0019CD70; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-convert_image_channel_descs = 0x0019D770; // type:func guess
-// src: COMMUNITY unverified community label (verified)
-emit_full_viewport_color_packet = 0x001A0170; // type:func guess
+// src: MH1-SYM MH1 symbol table has flReleasePaletteHandle_NOWAITDMA for this body: releases a palette handle without ending the DMA first (review-46)
+flReleasePaletteHandle_NOWAITDMA = 0x0019CCB0; // type:func guess
+// src: BEHAVIOUR the Street Fighter III decomp's flReloadTexture(count, texlist) only calls flPS2ReloadTexture, as this does (review-46)
+flReloadTexture = 0x0019CD60; // type:func guess
+// src: BEHAVIOUR the Street Fighter III decomp's flPS2ReloadTexture(count, texlist) has this job and signature: puts every texture and palette of the list into VRAM (review-46)
+flPS2ReloadTexture = 0x0019CD70; // type:func guess
+// src: BEHAVIOUR the Street Fighter III decomp's flPS2ConvertContext has this body (its path is in the // src line)
+flPS2ConvertContext = 0x0019D770; // type:func guess
+// src: BEHAVIOUR queues a screen-sized rectangle with its own TEST setting (mode 0 passes only a non-zero alpha, so it clears the depth) (review-44)
+Sprite2D_FillScreenRect = 0x001A0170; // type:func guess
+// src: BEHAVIOUR sys.c, gameinit.c: stores the 0x3C000-byte area taken at start-up in gClays
+set_clay_buffer_address = 0x001A02B0; // type:func
+// src: BEHAVIOUR padread.c: counts the frames each of 24 buttons has been held, up to 255
+count_button_hold_frames = 0x001A1220; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
-set_graphics_word_2941A0 = 0x001A02B0; // type:func
-// src: COMMUNITY unverified community label (probable)
-tick_24_saturating_raw_button_hold_bytes = 0x001A1220; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-test_port_status_and_device_id = 0x001A12B0; // type:func guess
+is_pad_connected = 0x001A12B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 read_bmp_header = 0x001A41A0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 plmatMakeLookDir = 0x001A4570; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 validate_single_picture_tim2_header = 0x001A4CD0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-walk_tim2_picture_records = 0x001A4DE0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-locate_tim2_first_mip_payload = 0x001A4E60; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-locate_tim2_first_palette = 0x001A4F40; // type:func guess
+// src: BEHAVIOUR function: returns the header of picture `index` of a TIM2 file by stepping over the earlier pictures' sizes; its callers read the pixel format, mipmap count and palette position from it
+get_tim2_picture_header = 0x001A4DE0; // type:func guess
+// src: BEHAVIOUR function: returns the address of mipmap level `mip` of a TIM2 picture's pixels; the index argument is unused by every caller
+locate_tim2_mip_pixels = 0x001A4E60; // type:func guess
+// src: BEHAVIOUR function: returns the palette of a TIM2 picture, or NULL; the index argument is unused by every caller
+locate_tim2_palette = 0x001A4F40; // type:func guess
 // src: MH1-SYM the Monster Hunter symbol list has this name at the same place, in the same order and size
 plMemset = 0x001A5030; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-convert_raw_stick_axis_deadzone = 0x001A5550; // type:func
+// src: BEHAVIOUR padread.c: stick axis 0-255 to -127..127 with a dead zone
+scale_stick_axis = 0x001A5550; // type:func
 // src: COMMUNITY unverified community label (probable)
 decode_controller_packet = 0x001A5600; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 compute_stick_angle_and_magnitude = 0x001A5940; // type:func
-// src: COMMUNITY unverified community label (probable)
-service_input_device_init = 0x001A5C20; // type:func guess
+// src: BEHAVIOUR padread.c: connects a socket, reads its profile once, then buttons and sticks each frame
+read_pad_socket = 0x001A5C20; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 pack_sdr_se_command_with_optional_fields = 0x001A7580; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -11243,12 +11235,12 @@ find_archive_name_in_table = 0x001AA320; // type:func guess
 initialize_adxsnd_archive_descriptor = 0x001AA5A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 lookup_sound_archive_name = 0x001AA5C0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-lookup_sound_archive_alias = 0x001AA5E0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-format_scenario_env_archive_desc = 0x001AA600; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-format_movie_archive_desc = 0x001AA640; // type:func guess
+// src: BEHAVIOUR function: looks a name up in partition 3's table of 420 names and returns its index, as lookup_sound_archive_name does
+find_sound_archive_member = 0x001AA5E0; // type:func guess
+// src: BEHAVIOUR scenario.c: string s%02denv.afs loaded as an archive partition (review-47)
+load_scenario_env_archive = 0x001AA600; // type:func guess
+// src: BEHAVIOUR scenario.c: string movie%03d.afs loaded as an archive partition (review-47)
+load_scenario_movie_archive = 0x001AA640; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 init_bgm_and_voice_archives = 0x001AA690; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11259,12 +11251,12 @@ empty_adjacent_archive_startup_hook = 0x001AA7C0; // type:func guess
 start_embedded_iop_module = 0x001AA7D0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 reset_iop_and_init_usb = 0x001AA830; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-emit_textured_sprite_from_desc = 0x001AAB10; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-emit_four_color_screen_rectangle_as_gouraud_triangle_strip = 0x001AB0A0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-emit_textured_triangle_three_uv = 0x001AB4F0; // type:func guess
+// src: BEHAVIOUR a textured rectangle in 640x448 screen units, texture coordinates not clamped (review-44)
+Sprite2D_DrawTexRectScreen = 0x001AAB10; // type:func guess
+// src: BEHAVIOUR queues a screen rectangle shaded between four corner colours; the old name had 58 letters (review-44)
+Sprite2D_DrawGradientRect = 0x001AB0A0; // type:func
+// src: BEHAVIOUR a textured triangle in 640x448 screen units, texture coordinates not clamped (review-44)
+Sprite2D_DrawTexTriScreen = 0x001AB4F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 read_vblank_counter = 0x001AB8E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11273,10 +11265,10 @@ set_up_files_and_sound = 0x001AB900; // type:func guess
 init_sdr_audio_control = 0x001AB980; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 init_engine_audio_and_banks = 0x001AB9D0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-request_linked_sound_descriptor_events = 0x001ABAA0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-change_linked_sound_descriptor_events = 0x001ABE10; // type:func guess
+// src: BEHAVIOUR plays sound id of bank `bank` and the sounds chained after it, as its comment says (review-46)
+play_bank_sound = 0x001ABAA0; // type:func guess
+// src: BEHAVIOUR changes the volume and pan of a playing bank sound and its chained sounds (review-46)
+change_bank_sound = 0x001ABE10; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 queue_sdr_toggle_command_42 = 0x001AC200; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11345,12 +11337,12 @@ stop_stream_channel_after_backend_noop = 0x001ADD90; // type:func guess
 start_owned_e3_mix_adx_on_channel_zero = 0x001ADDF0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 clear_session_settings = 0x001ADE70; // type:func guess
-// src: COMMUNITY unverified community label (verified)
-initialize_render_state_if_flag_clear = 0x001AE290; // type:func guess
+// src: BEHAVIOUR misc2.c: calls flBeginRender unless a pass is open (D_0023BB80) (review-47)
+begin_render_pass_once = 0x001AE290; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 init_cached_render_mode = 0x001AE310; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-publish_combined_render_mode = 0x001AE430; // type:func guess
+// src: BEHAVIOUR misc2.c: stores the source and destination blend factors in the options and sets render state 0x5E from the two tables (review-47)
+set_blend_mode = 0x001AE430; // type:func guess
 // src: COMMUNITY unverified community label (verified)
 release_scene_subsystems = 0x001AE560; // type:func guess
 // src: COMMUNITY unverified community label (verified)
@@ -11359,20 +11351,20 @@ release_scene_model_motion_caches_and_mode3_service_candidate = 0x001AE5C0; // t
 release_scene_caches_variant = 0x001AE600; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 clear_two_scene_state_blocks = 0x001AE6D0; // type:func
-// src: COMMUNITY unverified community label (verified)
-enter_light_render_mode = 0x001AE710; // type:func guess
+// src: BEHAVIOUR gamedata.c: stops sound, runs three frames, clears the tasks and the game's work, then starts the front end
+return_to_front_end = 0x001AE710; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 clear_session_byte_3243CD = 0x001AE7E0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 set_session_byte_3243CD = 0x001AE7F0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 constant_zero_leaf_1AF5C0 = 0x001AE800; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-set_palette_entry_opaque = 0x001AE8E0; // type:func guess
+// src: BEHAVIOUR bootinit.c: stores background colour preset i in gBackgroundColour and sets the clear colour (review-47)
+set_background_colour = 0x001AE8E0; // type:func guess
 // src: COMMUNITY unverified community label (verified)
 alloc_front_arena_bytes = 0x001AE950; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-tail_adapter_to_198C60 = 0x001AE9D0; // type:func
+// src: BEHAVIOUR options.c: passes the options' adjustX and adjustY to store_screen_adjust (review-47)
+set_screen_adjust = 0x001AE9D0; // type:func
 // src: COMMUNITY unverified community label (verified)
 push_front_arena_checkpoint = 0x001AE9E0; // type:func guess
 // src: COMMUNITY unverified community label (verified)
@@ -11387,8 +11379,8 @@ alloc_small_arena_bytes = 0x001AEBB0; // type:func guess
 register_unique_render_callback_up = 0x001AEC40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 unregister_render_callback = 0x001AECB0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-reset_render_work_run_callbacks = 0x001AED60; // type:func guess
+// src: BEHAVIOUR resets the pool then runs every registered callback (review-44)
+DrawCb_ResetAndRun = 0x001AED60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 route_session_op_8101D0_or_811BB0 = 0x001AEDC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -11397,16 +11389,16 @@ route_session_op_810AC0_or_812B80 = 0x001AEE30; // type:func guess
 route_session_op_810200_or_811DE0 = 0x001AEEA0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 route_session_op_810840_or_812920 = 0x001AEF80; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-query_session_overlay = 0x001AF110; // type:func guess
+// src: BEHAVIOUR options.c: asks the session-mode overlay whether player i is in the session; answers i == 0 outside the network modes
+is_player_in_session = 0x001AF110; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 invoke_overlay_810F40_in_mode1 = 0x001AF190; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 route_session_op_two_zero_args = 0x001AF1C0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-request_room_owner_by_session_mode = 0x001AF240; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-remove_actor_room_owner_by_session_mode = 0x001AF2C0; // type:func guess
+// src: BEHAVIOUR it sends the player-leaves-its-room message, online only for this console own player (issues-names-for-lead)
+announce_own_player_left_room = 0x001AF240; // type:func guess
+// src: BEHAVIOUR same message for any player (issues-names-for-lead)
+announce_player_left_room = 0x001AF2C0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 test_first_room_owner_by_session_mode = 0x001AF340; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11421,22 +11413,22 @@ is_session_submode_1_or_2 = 0x001AF510; // type:func
 is_locally_controlled_actor = 0x001AF540; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 is_secondary_actor_in_mode_zero = 0x001AF5C0; // type:func
-// src: COMMUNITY unverified community label (probable)
-service_deferred_room_flag_clears = 0x001AF620; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-draw_status_sprite_three_passes = 0x001AF710; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-draw_status_sprite = 0x001AF7B0; // type:func guess
+// src: BEHAVIOUR options.c: for each player with pend set (all offline, ours online) calls the reset function and clears pend
+run_pending_player_resets = 0x001AF620; // type:func
+// src: BEHAVIOUR draws the now-loading picture for 3 frames in a row (review-44)
+Loading_DrawPictureThrice = 0x001AF710; // type:func guess
+// src: BEHAVIOUR draws the now-loading picture into the frame being built (review-44)
+Loading_DrawPicture = 0x001AF7B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 copy_mapped_input_to_actor = 0x001AFC60; // type:func
 // src: COMMUNITY unverified community label (probable)
 build_menu_input_snapshot = 0x001AFE90; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-init_model_pointer_cache_700 = 0x001B0090; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-invalidate_model_pointer_cache_matches = 0x001B0120; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-init_motion_token_cache_64 = 0x001B0160; // type:func guess
+// src: BEHAVIOUR gamedata.c: clears gPacketGroupsInUse (review-47)
+reset_packet_groups_in_use = 0x001B0090; // type:func guess
+// src: BEHAVIOUR gamedata.c: removes matching ids from gPacketGroupsInUse
+remove_packet_group_in_use = 0x001B0120; // type:func
+// src: BEHAVIOUR gamedata.c: clears gMemoryHandlesInUse (motion-set handles) (review-47)
+reset_memory_handles_in_use = 0x001B0160; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 destroy_model_nodes_and_parts = 0x001B0450; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11455,8 +11447,8 @@ release_cached_models = 0x001B0990; // type:func guess
 release_all_motion_cache_tokens = 0x001B0A10; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 recycle_model_node_arrays = 0x001B0A70; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-release_model_auxiliary_record_indices = 0x001B0B30; // type:func
+// src: BEHAVIOUR gamedata.c: frees the materials a model owns (mirror of load_model_materials)
+release_model_materials = 0x001B0B30; // type:func
 // src: COMMUNITY unverified community label (probable)
 release_motion_token_halfword_range = 0x001B0BE0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11485,26 +11477,26 @@ release_motion_store_pairs = 0x001B0FB0; // type:func guess
 release_scene_motion_resources = 0x001B10C0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 release_global_character_additional_and_scene_motion_stores_candidate = 0x001B1180; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-zero_motion_store_c84_tail_adapter = 0x001B11C0; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-zero_char_motion_store_1f44 = 0x001B11D0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-zero_motion_store_3ec_tail_adapter = 0x001B11E0; // type:func
+// src: BEHAVIOUR gamedata.c: clears one 0xC84-byte store of 0x640 motions
+clear_640_motion_store = 0x001B11C0; // type:func
+// src: BEHAVIOUR gamedata.c: clears one MotionSet
+clear_motion_set = 0x001B11D0; // type:func
+// src: BEHAVIOUR gamedata.c: clears one 0x3EC-byte store of 500 motions
+clear_500_motion_store = 0x001B11E0; // type:func
 // src: COMMUNITY unverified community label (probable)
 zero_motion_stores_reset_id_map = 0x001B11F0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 release_active_model_record = 0x001B1320; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-enqueue_callback_work_by_camera_distance = 0x001B1460; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-enqueue_callback_work_by_explicit_order = 0x001B1600; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-enqueue_callback_by_distance = 0x001B16A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-drain_ordering_table_callback_work = 0x001B17C0; // type:func
-// src: COMMUNITY unverified community label (confirmed/static)
-insert_callback_by_distance = 0x001B18B0; // type:func guess
+// src: BEHAVIOUR queues fn(arg) back to front by the distance of a position from the camera; the old name had 41 letters (review-44)
+DrawCb_AddByCameraDistance = 0x001B1460; // type:func guess
+// src: BEHAVIOUR queues fn(arg) in bucket 0x9F - depth; the old name had 41 letters (review-44)
+DrawCb_AddByDepth = 0x001B1600; // type:func guess
+// src: BEHAVIOUR queues fn(arg) at a distance 0 to 50000 from the camera; its caller sits in ingame.c (not a part of this reviewer) (review-44)
+DrawCb_AddByDistance = 0x001B16A0; // type:func guess
+// src: BEHAVIOUR runs this frame's draw callbacks (review-44)
+DrawCb_RunFrame = 0x001B17C0; // type:func
+// src: BEHAVIOUR links the callback into the list before the first entry that is nearer or equal
+DrawCb_InsertByDistance = 0x001B18B0; // type:func
 // src: COMMUNITY unverified community label (probable)
 initialize_model_part_record_arena = 0x001B1910; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11541,8 +11533,8 @@ set_debug_text_cursor = 0x001B28D0; // type:func guess
 set_debug_text_color = 0x001B2900; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 format_debug_text = 0x001B2960; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-append_debug_glyph_packets = 0x001B29F0; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+draw_debug_text = 0x001B29F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 set_debug_font_cell_width_and_height = 0x001B2B50; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -11563,38 +11555,38 @@ suppress_overlapping_text = 0x001B3350; // type:func guess
 draw_queued_messages = 0x001B3400; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 admit_text_priority_span = 0x001B3490; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-reject_duplicate_message = 0x001B3550; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+is_message_new = 0x001B3550; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 create_queued_text_record = 0x001B35E0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 create_text_message_unless_suppressed = 0x001B3720; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 create_priority1_text_message_alpha = 0x001B37E0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-remove_messages_by_text_key = 0x001B3840; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+clear_timed_messages = 0x001B3840; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 deactivate_queued_messages_by_text = 0x001B38B0; // type:func guess
-// src: COMMUNITY unverified community label (verified)
-clear_ui_render_state_and_register = 0x001B3920; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-clear_resident_text_queue_work_only = 0x001B3960; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+start_message_queue = 0x001B3920; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+clear_message_queue = 0x001B3960; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 alloc_font_texture_resource = 0x001B3980; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-reset_default_font_state = 0x001B42D0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-set_font_line_and_advance_size = 0x001B4300; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+begin_immediate_text_list = 0x001B42D0; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+set_font_square_size = 0x001B4300; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 set_active_font_cursor_xy = 0x001B4320; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-set_active_font_draw_order_word78 = 0x001B4340; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-set_active_font_control_word_a0 = 0x001B4350; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-set_active_font_shadow_suppression_word = 0x001B4360; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-set_active_font_palette_index_word = 0x001B4370; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+set_active_font_draw_order = 0x001B4340; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+set_active_font_render_flag = 0x001B4350; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+set_active_font_no_shadow = 0x001B4360; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+set_active_font_palette_index = 0x001B4370; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 set_active_font_packed_rgba = 0x001B4380; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11607,8 +11599,8 @@ remap_byte_to_extended_pair = 0x001B5250; // type:func guess
 lookup_font_codepoint = 0x001B53D0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 classify_font_char_span = 0x001B5450; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-append_font_gs_mode_packet40bytes = 0x001B55A0; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+append_font_blend_and_clamp_packet = 0x001B55A0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 append_font_gs_state_packet = 0x001B5620; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -11619,22 +11611,22 @@ append_font_palette_uploads = 0x001B5860; // type:func guess
 append_font_texture_glyph_packet = 0x001B58E0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 end_font_packet_segment = 0x001B5BE0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate = 0x001B5C40; // type:func
+// src: BEHAVIOUR draws glyph pictures already expanded in a buffer, each twice (shadow then glyph), across or down
+draw_expanded_glyphs_with_shadow = 0x001B5C40; // type:func
 // src: COMMUNITY unverified community label (probable)
 set_font_glyph_sizes = 0x001B5F40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 set_active_font_cursor_xy_second_entry = 0x001B5F60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 set_active_font_draw_order_second_entry = 0x001B5F80; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-draw_default_font_text = 0x001B5FB0; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+draw_text_no_shadow = 0x001B5FB0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 draw_formatted_default_font_text = 0x001B6180; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-publish_font_packet_chain = 0x001B6210; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-copy_multibyte_font_pairs = 0x001B6310; // type:func guess
+// src: BEHAVIOUR closes the main draw list, queues it and flips its buffers, only once the font is ready
+DrawList_PublishMain = 0x001B6210; // type:func
+// src: BEHAVIOUR copies Shift-JIS text turning single-byte characters into double-byte forms; the first plan, DrawList_CopyText, was wrong (it is not a draw list function) (review-44)
+Text_WidenToDoubleByte = 0x001B6310; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 replace_resident_callback_slot = 0x001B6630; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11643,14 +11635,14 @@ remove_resident_callback_slot = 0x001B66A0; // type:func guess
 clear_resident_callback_slots = 0x001B6700; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 set_callback_slot_cleanup = 0x001B67A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-init_slot4_and_request_primary = 0x001B6850; // type:func guess
-// src: COMMUNITY unverified community label (partial)
-replace_slot4_5FE360_select_secondary = 0x001B6880; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-replace_slot4_5BA010_request_modes = 0x001B68E0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-replace_slot4_5BA1F0_request_modes = 0x001B6920; // type:func guess
+// src: BEHAVIOUR task.c: starts the DEMO task in slot 4 and requests overlay 1, without ending the old task
+start_front_end_task = 0x001B6850; // type:func
+// src: BEHAVIOUR task.c: replaces the slot 4 task with the GAME task; overlays 2 and NETAQ (online) or SINGLE (offline) (review-47)
+go_to_game = 0x001B6880; // type:func guess
+// src: BEHAVIOUR task.c: replaces the slot 4 task with the NETWK task and requests overlays 3 (NETWK) and 7 or 9 (NETAQ) (review-47)
+go_to_network_screens = 0x001B68E0; // type:func guess
+// src: BEHAVIOUR task.c: replaces the slot 4 task with NETWK's other task and requests overlays 3 and 7
+go_to_network_screens_second_task = 0x001B6920; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 get_callback_scheduler_gate = 0x001B6960; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11679,8 +11671,8 @@ request_bank2_sound_remapped = 0x001B6FD0; // type:func guess
 request_bank2_sound_unremapped = 0x001B7060; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 request_bank1_sound_no_owner = 0x001B70B0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-select_bank1_sound_by_health = 0x001B7100; // type:func guess
+// src: BEHAVIOUR it calls request_bank1_sound_no_owner: sound 0 or 1 of bank 1, or 2 or 3 when health is under 40 percent (review-46)
+play_health_state_sound = 0x001B7100; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 request_class1_actor_sound_bank13 = 0x001B71C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11693,24 +11685,24 @@ request_random_actor_sound_variant = 0x001B7290; // type:func guess
 request_actor_sound_or_class1_remap = 0x001B7310; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 request_bank8_sound_at_pos = 0x001B73E0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-request_actor_surface_sound = 0x001B7410; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-select_actor_sound_offset = 0x001B75E0; // type:func guess
+// src: BEHAVIOUR its comment: a character's footstep, bank 3's sound for it, plus the floor's (review-46)
+play_footstep_sound = 0x001B7410; // type:func guess
+// src: BEHAVIOUR function: returns the footstep sound offset of a character (NPC by model, player by character and costume); its only caller adds it to a footstep sound id
+get_footstep_sound_offset = 0x001B75E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 request_bank12_actor_sound = 0x001B7640; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 request_bank12_random_actor_sound = 0x001B7660; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 test_actor_sound_selector_not_one = 0x001B7730; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-request_gated_bank1_actor_sound = 0x001B7760; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-request_actor_class_sound = 0x001B7880; // type:func guess
+// src: BEHAVIOUR plays only when the character's room differs from ours and it is within 2000 units (review-46)
+play_other_room_character_sound = 0x001B7760; // type:func guess
+// src: BEHAVIOUR function: switches on the actor's type: a player's own bank for type 0, bank 12 with the voice for NPCs and enemies
+request_actor_sound_by_type = 0x001B7880; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-test_actor_resource_byte6_nonzero = 0x001B7950; // type:func guess
+test_thing_def_flag_nonzero = 0x001B7950; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
-read_actor_resource_signed_byte7 = 0x001B7980; // type:func guess
+read_thing_variant_signed = 0x001B7980; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 request_spatial_actor_sound_bank12 = 0x001B79B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11731,8 +11723,8 @@ clear_one_room_sound_work_record = 0x001B7FD0; // type:func guess
 clear_all_four_room_sound_work_records = 0x001B7FE0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 copy_sound_source_position = 0x001B8000; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-request_room_sound_variants_clear_pool = 0x001B80D0; // type:func guess
+// src: BEHAVIOUR thingdef.c: leaving the room, non-looping sounds play their end, then the sound table is cleared
+end_room_sounds_and_clear = 0x001B80D0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 service_room_sound_spatial = 0x001B8230; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11743,8 +11735,8 @@ request_stream_or_prior_transition = 0x001B87F0; // type:func guess
 request_actor_voice_stream = 0x001B88D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 clear_voice_archive_slot_bytes = 0x001B89B0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-play_collection_audio_descriptor = 0x001B89E0; // type:func guess
+// src: BEHAVIOUR its only caller (collection_f1.c) passes a picture of the record viewer; entry i of D_557C00 says which sound plays (review-46)
+play_collection_picture_sound = 0x001B89E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 install_room_sound_bank_3 = 0x001B8AA0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11753,8 +11745,8 @@ install_room_sound_bank_2 = 0x001B8AB0; // type:func guess
 load_voice_archive_slot = 0x001B8AC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 dispatch_packed_actor_sound = 0x001B8B40; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-test_related_actor_flag_clear = 0x001B8BA0; // type:func guess
+// src: BEHAVIOUR returns 1 when the actor the reference names exists and has status bit 8 and enemyFlags 0x400 clear (review-46)
+is_owner_active = 0x001B8BA0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 route_packed_sound_byte = 0x001B8C60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11768,59 +11760,59 @@ start_vibration_pattern_ungated = 0x001B8E60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 stop_vibration_pattern = 0x001B8EB0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-stop_port_zero_controller_vibration = 0x001B8F00; // type:func guess
+stop_pad0_vibration = 0x001B8F00; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 submit_vibration_bytes = 0x001B8F10; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 advance_vibration_pattern = 0x001B8F90; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
-request_port0_vibration_gated = 0x001B9060; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-update_fullscreen_overlay_level = 0x001B9A60; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-start_float_overlay_rise = 0x001B9BA0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-start_float_overlay_fall = 0x001B9C30; // type:func guess
-// src: COMMUNITY unverified community label (verified)
-draw_gated_ui_overlay_blocks = 0x001B9CC0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-draw_fullscreen_overlay = 0x001B9DA0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-clear_float_overlay_state_and_status = 0x001B9E90; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-test_float_overlay_status_equals_63 = 0x001B9EB0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-update_letterbox_bar_alpha = 0x001B9ED0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-set_letterbox_rects = 0x001BA060; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-start_letterbox_alpha_ramp = 0x001BA0B0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-init_cutscene_fullscreen_color = 0x001BA0F0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-publish_cutscene_color_track_type2 = 0x001BA160; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-cancel_profile_fade_clear_fullscreen = 0x001BA870; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-begin_fullscreen_fade = 0x001BA8A0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-advance_fullscreen_fade = 0x001BA960; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-draw_active_fullscreen_fade_rectangle = 0x001BAAB0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-is_fullscreen_fade_advancing = 0x001BAB70; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-draw_brightness_tint = 0x001BAB90; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-run_frontend_transition_task = 0x001BAC60; // type:func guess
+start_pad0_vibration = 0x001B9060; // type:func guess
+// src: BEHAVIOUR task: moves the level fade's level toward 1 or 0 each frame (review-44)
+LevelFade_Update = 0x001B9A60; // type:func guess
+// src: BEHAVIOUR level rises 0 to 1: the picture fades out to the colour (rooms call it when leaving) (review-44)
+LevelFade_ToColour = 0x001B9BA0; // type:func guess
+// src: BEHAVIOUR level falls 1 to 0: the picture fades in from the colour (rooms call it after loading) (review-44)
+LevelFade_FromColour = 0x001B9C30; // type:func guess
+// src: BEHAVIOUR draws the message backdrop rectangle, the letterbox bars, then the level fade (review-44)
+Backdrop_DrawBarsAndFade = 0x001B9CC0; // type:func guess
+// src: BEHAVIOUR draws the level fade's cover in its colour with the level as alpha (review-44)
+LevelFade_Draw = 0x001B9DA0; // type:func guess
+// src: BEHAVIOUR stops the level fade and clears its wait (review-44)
+LevelFade_Stop = 0x001B9E90; // type:func guess
+// src: BEHAVIOUR whether the level fade has reached its end (wait is 99) (review-44)
+LevelFade_IsDone = 0x001B9EB0; // type:func guess
+// src: BEHAVIOUR task: moves the bars' alpha each frame (review-44)
+Letterbox_Update = 0x001B9ED0; // type:func guess
+// src: BEHAVIOUR sets the top and bottom bar rectangles of the given heights
+Letterbox_SetBars = 0x001BA060; // type:func
+// src: BEHAVIOUR the bars fade in or out over frames (review-44)
+Letterbox_Start = 0x001BA0B0; // type:func guess
+// src: BEHAVIOUR clears the backdrop and sets a 640x480 rectangle of the colour with no colour key (review-44)
+Backdrop_Init = 0x001BA0F0; // type:func guess
+// src: BEHAVIOUR remembers a message action of kind 2 as the colour the backdrop starts from (review-44)
+Backdrop_RememberColourKey = 0x001BA160; // type:func guess
+// src: BEHAVIOUR resets the area fade to idle and clears the pause work; it leaves the full-screen fade alone (review-44)
+AreaFade_ResetAndClearPause = 0x001BA870; // type:func guess
+// src: BEHAVIOUR starts the full-screen fade over a number of frames: the cover starts opaque and fades away, or the picture fades to the colour (review-44)
+FullFade_Start = 0x001BA8A0; // type:func guess
+// src: BEHAVIOUR steps the full-screen fade level and alpha each frame
+FullFade_Step = 0x001BA960; // type:func
+// src: BEHAVIOUR clears the screen to black, then draws the full-screen fade rectangle while the fade is not idle
+FullFade_ClearAndDraw = 0x001BAAB0; // type:func
+// src: BEHAVIOUR whether the full-screen fade is in its running state (review-44)
+FullFade_IsRunning = 0x001BAB70; // type:func guess
+// src: BEHAVIOUR the brightness option: added white above 128, darkened below (review-44)
+Brightness_DrawTint = 0x001BAB90; // type:func guess
+// src: BEHAVIOUR boottask.c: step 0 loads SUBMAIN and starts card, fonts, sounds; step 1 runs the boot sequence
+run_boot_task = 0x001BAC60; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 init_transition_frontend = 0x001BAD20; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-draw_transition_panel = 0x001BAD50; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-forward_frontend_transition_task = 0x001BAE10; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-begin_transition_completion_service_pair = 0x001BAE20; // type:func guess
+// src: BEHAVIOUR draws boot logo 1, 2 or 3 over the screen (review-44)
+Logo_Draw = 0x001BAD50; // type:func guess
+// src: BEHAVIOUR boottask.c: only calls run_boot_sequence
+run_boot_step = 0x001BAE10; // type:func
+// src: BEHAVIOUR boottask.c: loads the NETDNAS overlay and resets the DNAS patch state
+load_dnas_overlay_and_reset_patch = 0x001BAE20; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 init_hdd_install_job = 0x001BBB60; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11908,8 +11900,8 @@ get_plain_yes_no_label_unchecked = 0x001C0140; // type:func guess
 get_default_character_name_unchecked = 0x001C0160; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 get_alternate_character_name = 0x001C0180; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-get_default_char_name_table_2 = 0x001C01C0; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+get_scenario_name = 0x001C01C0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 get_card_message_group = 0x001C01E0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11918,14 +11910,14 @@ get_hdd_status_msg_group = 0x001C0200; // type:func guess
 get_hdd_install_msg_group = 0x001C0220; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 get_mode_and_difficulty_label = 0x001C0240; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-get_scenario_story_lines = 0x001C0260; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+get_scenario_description_lines = 0x001C0260; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 get_results_heading_group = 0x001C0280; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 decode_event_list_text = 0x001C02A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-decode_special_item_text = 0x001C02F0; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+decode_description_name = 0x001C02F0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 draw_color_tagged_text = 0x001C0340; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -11977,8 +11969,8 @@ start_movie_ipu_input_chain = 0x001CFAA0; // type:func guess
 start_movie_ipu_output_dma = 0x001CFAC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 peek_movie_ipu_byte = 0x001CFAF0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-copy_effect_movie_output_to_texture_then_toggle_descriptor_flag = 0x001CFB60; // type:func
+// src: BEHAVIOUR function: calls write_movie_frame_to_texture with the decoded picture then flips the flag the next picture waits on
+store_decoded_picture_in_texture = 0x001CFB60; // type:func
 // src: COMMUNITY unverified community label (probable)
 register_texture_bytes = 0x001D0250; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -11993,36 +11985,36 @@ set_current_asset_registry_key = 0x001D0440; // type:func guess
 get_current_asset_registry_key = 0x001D0450; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 find_asset_handle_at_offset = 0x001D0460; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-init_model_texture_cache = 0x001D1750; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-mark_null_model_acquisition = 0x001D24C0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-fill_cached_model_geometry = 0x001D24E0; // type:func guess
+// src: BEHAVIOUR enemyload.c: also clears gMotionCache and gives each model slot its buffers
+init_model_caches = 0x001D1750; // type:func
+// src: BEHAVIOUR calls load_enemy_model_and_textures, marking the load scenario-held when there is no owner
+acquire_model_and_textures = 0x001D24C0; // type:func
+// src: BEHAVIOUR reads the model's .AMO (or _N.AMO) and .AHI files into a cached slot, or calls load_nbd_model_sections
+load_cached_model_files = 0x001D24E0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 build_model_from_raw_sections = 0x001D2720; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 load_enemy_motion_variant = 0x001D2B90; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-reconcile_mode1_asset_caches = 0x001D2DC0; // type:func guess
+// src: BEHAVIOUR releases cached enemy models, textures and motions the room no longer needs, then loads those it does
+reconcile_enemy_asset_caches = 0x001D2DC0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 load_item_message_event_list = 0x001D3500; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 load_special_item_message_table = 0x001D3520; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 load_item_message_text_table = 0x001D3540; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-prepare_actor_main_model_record = 0x001D35E0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-construct_room_descriptor_model = 0x001D3AE0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-load_room_object_resources = 0x001D3C30; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-construct_object_bank_key_2A00 = 0x001D3D30; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-load_room_script_and_event_data = 0x001D3E40; // type:func
-// src: COMMUNITY unverified community label (probable)
-construct_sparse_motion_rows = 0x001D4880; // type:func guess
+// src: BEHAVIOUR charload.c: reserves the buffer, then load_model_by_file_name loads the character's model (caller game_setup_4.c)
+load_character_model = 0x001D35E0; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: loads enemy type n (kind 0) or NPC type n (kind 1) into a slot via load_enemy_model_and_textures
+load_thing_slot_model = 0x001D3AE0; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: loads the room's model file into D_004700F0 under key 0x1800 + buffer
+load_room_objects = 0x001D3C30; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: string objS%02d formatted with the scenario number, textures 0x2A00
+load_room_object_model = 0x001D3D30; // type:func
+// src: BEHAVIOUR reads e%03d%02d%02d.bin into the effect tables; its overflow message says ROOM EFFECT OVER
+load_room_effects = 0x001D3E40; // type:func
+// src: BEHAVIOUR decodes up to 20 groups of motions into a motion set, replacing each offset by {-1, handle}
+decode_motion_groups_20 = 0x001D4880; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 load_common_player_motion_once = 0x001D4C40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -12039,24 +12031,24 @@ load_demo_common_textures = 0x001D5400; // type:func guess
 release_common_ui_keys_1_to_6 = 0x001D54D0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 load_selection_textures_key_4200 = 0x001D5500; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-load_selection_texture_list_key_2000 = 0x001D5640; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-load_selection_texture_list_key_2400 = 0x001D5670; // type:func guess
+// src: BEHAVIOUR build_texture_file_name sends keys 0x2000-0x20FF to EFFECT\ef%02d
+load_effect_texture_list = 0x001D5640; // type:func
+// src: BEHAVIOUR build_texture_file_name sends keys 0x2400-0x24FF to EFFECT\def%02d
+load_effect_texture_list_2 = 0x001D5670; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 load_default_texture_list_at_key_2500 = 0x001D56A0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 load_cutscene_texture_list_key_3000 = 0x001D56B0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 room_collision_load_adapter = 0x001D56F0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-precompute_rooted_skeleton_matrices = 0x001D5DE0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-precompute_root_matrix_caches = 0x001D6230; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-build_root_palette_index_lists = 0x001D6480; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-pack_raw_model_forest = 0x001D6670; // type:func guess
+// src: BEHAVIOUR models 0x1800-0x1FFF: per skeleton root, its first bone, position and the numbered bones' matrices
+load_door_skeleton_matrices = 0x001D5DE0; // type:func
+// src: BEHAVIOUR per skeleton root: root bone id and the bones' world and pose matrices into the room object model
+load_object_model_skeletons = 0x001D6230; // type:func
+// src: BEHAVIOUR per body part of a character: its root bone id and the bone ids it holds
+load_body_part_bone_ids = 0x001D6480; // type:func
+// src: BEHAVIOUR wrapper of plCreateInitMotionSetFromAHI
+create_init_motion_set = 0x001D6670; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 convert_raw_curve_set = 0x001D6680; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -12077,8 +12069,8 @@ load_s01_npc00_sound_bank_slot13 = 0x001D6E20; // type:func guess
 load_scenario_common_sound_bank_slot1 = 0x001D6E30; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
 read_snd_file_and_install_bank = 0x001D6EF0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-load_single_mode_navigation_resource = 0x001D7090; // type:func guess
+// src: BEHAVIOUR scenario.c: reads r%03d.sgl (data/rom/scene/single) into the SINGLE overlay's script buffer
+load_single_player_script = 0x001D7090; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 load_scenario_message_binary = 0x001D7150; // type:func guess
 // src: COMMUNITY unverified community label (confirmed)
@@ -12105,7 +12097,8 @@ pose_layer_bones_at_frame = 0x00192AF0; // type:func guess
 compute_node_matrix_at_time = 0x001927B0; // type:func guess
 pose_all_bones_at_frame = 0x001929E0; // type:func guess
 load_demo_shared_textures = 0x001D5320; // type:func guess
-load_room_textures = 0x001D0780; // type:func guess
+// src: BEHAVIOUR bootinit.c: only builds the file name ST\R%03d\R%03d%02d%02d
+build_room_texture_file_name = 0x001D0780; // type:func
 build_texture_file_name = 0x001D0960; // type:func guess
 run_boot_sequence = 0x001BAE80; // type:func guess
 get_file_length = 0x001A8300; // type:func guess
@@ -12113,10 +12106,13 @@ rescale_axis_past_dead_zone = 0x001A1050; // type:func guess
 apply_stick_dead_zone = 0x001A0F00; // type:func guess
 repeat_menu_directions = 0x001AFA90; // type:func guess
 select_draw_list = 0x001B4390; // type:func guess
-build_second_draw_list = 0x001B4730; // type:func guess
-send_frame_draw_lists = 0x001B4C50; // type:func guess
+// src: BEHAVIOUR builds the second draw list and closes it
+DrawList_BuildSecond = 0x001B4730; // type:func
+// src: BEHAVIOUR sends the frame's draw lists (File 2's symbol list calls it func_001B5920: same new name) (review-44)
+DrawList_SendFrame = 0x001B4C50; // type:func guess
 load_model_textures = 0x001D1C90; // type:func guess
-draw_screen_effects = 0x001BA6C0; // type:func guess
+// src: BEHAVIOUR draws the full-screen fade (outside the game) then the area fade (review-44)
+Fade_DrawFullAndArea = 0x001BA6C0; // type:func guess
 set_up_font_over_vram = 0x001B4290; // type:func guess
 set_up_main_list_for_font = 0x001B3B20; // type:func guess
 expand_glyph_pixels_for_frame = 0x001B4960; // type:func guess
@@ -12126,10 +12122,13 @@ run_system_frame_step = 0x001B9070; // type:func guess
 printf_at_in_color = 0x001B26D0; // type:func guess
 load_numbered_file_list = 0x001A8140; // type:func guess
 reset_host_file_system = 0x001A7F90; // type:func guess
-take_stack_block_190 = 0x001B0330; // type:func guess
-return_stack_block_190 = 0x001B03B0; // type:func guess
+// src: BEHAVIOUR gamedata.c: pops a free 0x190-byte node block from the stack, NULL when none is left
+take_node_block = 0x001B0330; // type:func
+// src: BEHAVIOUR gamedata.c: pushes the block back and clears it unless it is already free
+return_node_block = 0x001B03B0; // type:func
 allocate_game_system_memory = 0x001B94E0; // type:func guess
-show_picture_from_list = 0x001B3A90; // type:func guess
+// src: BEHAVIOUR gamestart.c: reads font file n of ROMDATA, hands it to the font loader and resets the text settings
+load_font_file = 0x001B3A90; // type:func
 check_game_file_sizes = 0x001BB6F0; // type:func guess
 count_hdd_partitions_by_size = 0x001BB800; // type:func guess
 install_load_two_disc_files = 0x001BBE80; // type:func guess
@@ -12163,10 +12162,12 @@ set_sound_effect_volume = 0x001AC160; // type:func guess
 start_session_options = 0x001B9240; // type:func guess
 compute_placed_sound_volume_pan = 0x001B7B50; // type:func guess
 copy_saved_settings = 0x001AE010; // type:func guess
-copy_port0_pad_state = 0x001A10F0; // type:func guess
-wait_for_controller_identify = 0x001AFB10; // type:func guess
-take_callback_from_pool = 0x001B1810; // type:func guess
-return_callback_to_pool = 0x001B1880; // type:func guess
+poll_port0_pad = 0x001A10F0; // type:func guess
+poll_pad_identify = 0x001AFB10; // type:func guess
+// src: BEHAVIOUR takes a cleared callback off the free list
+DrawCb_Take = 0x001B1810; // type:func
+// src: BEHAVIOUR puts the callback just taken back on the free list
+DrawCb_Return = 0x001B1880; // type:func
 run_frame_tasks = 0x001B63C0; // type:func guess
 load_front_end_sound_bank = 0x001D6D10; // type:func guess
 clamp_saved_options = 0x001AE0A0; // type:func guess
@@ -12191,8 +12192,9 @@ mcsls_app_que_recv_rot = 0x001C9680; // type:func
 mcsls_send = 0x001C9B90; // type:func
 mcsls_send_command_app_data = 0x001CA8D0; // type:func
 set_device_no = 0x001CB280; // type:func
-UsbKb_StepDone = 0x001D8080; // type:func guess
-advance_both_fades = 0x001BA570; // type:func guess
+UsbKb_FinishSetup = 0x001D8080; // type:func guess
+// src: BEHAVIOUR steps the full-screen fade, then the area fade (review-44)
+Fade_StepFullAndArea = 0x001BA570; // type:func guess
 apply_bgm_volume = 0x001B6E30; // type:func guess
 apply_se_volume = 0x001B6DA0; // type:func guess
 apply_stereo_mono_option = 0x001B6D70; // type:func guess
@@ -12203,20 +12205,23 @@ end_movie_playback = 0x001A8430; // type:func guess
 end_power_off_thread = 0x001BBAD0; // type:func guess
 get_install_check_result = 0x001BBA60; // type:func guess
 get_player_dead_zones = 0x001A53E0; // type:func guess
-get_screen_clear_colour = 0x00196C10; // type:func guess
+// src: BEHAVIOUR returns the stored clear colour
+Render_GetClearColour = 0x00196C10; // type:func
 init_movie_player = 0x001CF5C0; // type:func guess
 is_session_up = 0x001AF0A0; // type:func guess
 load_overlay = 0x001A8990; // type:func guess
 load_texture_file_by_id = 0x001D0020; // type:func guess
 read_usb_keyboard = 0x001D80A0; // type:func guess
 request_overlays = 0x001B67C0; // type:func guess
-reset_effect_timers = 0x001ADED0; // type:func guess
+// src: BEHAVIOUR gamestart.c: seeds the two random number generators (D_0023BBA0, D_0023BB9C) from the clock seconds
+seed_random_numbers = 0x001ADED0; // type:func
 reset_resource_table = 0x001CFC00; // type:func guess
 run_vibration_task = 0x001B8D00; // type:func guess
 select_room_archive = 0x001A9510; // type:func guess
 service_adx_vblank = 0x001A8470; // type:func guess
 start_default_room_archive = 0x001A9450; // type:func guess
-start_system_after_save_check = 0x001BB190; // type:func guess
+// src: BEHAVIOUR bootinit.c: resets graphics and render state, starts the letterbox and fade tasks, loads the common sound bank; no save check in it
+reset_front_end_graphics = 0x001BB190; // type:func
 switch_file_source_hdd_or_disc = 0x001BC600; // type:func guess
 update_all_controllers = 0x001B9760; // type:func guess
 write_part_render_commands = 0x001D5B40; // type:func guess
@@ -12228,14 +12233,16 @@ reset_game_start_state = 0x001B9830; // type:func guess
 start_boot_systems = 0x001B97D0; // type:func guess
 init_audio_streams = 0x001ACEA0; // type:func guess
 is_block_free = 0x001B0370; // type:func guess
-add_text_without_shadow = 0x001B47A0; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+draw_text_immediately = 0x001B47A0; // type:func guess
 adx_error_callback = 0x001AB8F0; // type:func guess
 apply_saved_options = 0x001B9410; // type:func guess
 clear_enemy_sound_state = 0x001B6A40; // type:func guess
 // src: MH1-SYM the Monster Hunter symbol list has this name at the same place in the same order, with the same size
 flExecuteClay = 0x0018BC50; // type:func
 get_frame_seconds = 0x001A8570; // type:func guess
-glyph_in_draw_list = 0x001B5440; // type:func guess
+// src: BEHAVIOUR second reader of the text engine (read-48.md): the old name claimed more or less than the body does
+is_glyph_in_range = 0x001B5440; // type:func guess
 // src: MH1 0x0022E1B0
 CngNetPS2ModuleBootInitialize = 0x001CCB50; // type:func
 load_demo_common_texture = 0x001D5170; // type:func guess
@@ -12245,7 +12252,8 @@ load_font_and_start_text_list = 0x001B39B0; // type:func guess
 load_model_by_file_name = 0x001D1310; // type:func guess
 load_netdnas_overlay = 0x001A8B40; // type:func guess
 load_overlay_5_and_record = 0x001A8B70; // type:func guess
-load_room_geometry_files = 0x001D5110; // type:func guess
+// src: BEHAVIOUR loads the texture list of room (room, a, b) under key 0x1800 + buffer
+load_room_texture_list = 0x001D5110; // type:func
 load_texture_list_file = 0x001D1010; // type:func guess
 // src: MHG Capcom symbol mcsls_move (mh1-xbox MHG symbol list); body ported from it
 mcsls_move = 0x001C8A60; // type:func
@@ -12265,9 +12273,11 @@ run_hdd_check_screen = 0x001BB210; // type:func guess
 mcsls_r0_game_move = 0x001C9150; // type:func
 service_after_frame = 0x001B91A0; // type:func guess
 service_online_file_load = 0x001AEF20; // type:func guess
-set_clear_color = 0x00196C00; // type:func guess
+// src: BEHAVIOUR stores the colour the frame is cleared to
+Render_SetClearColour = 0x00196C00; // type:func
 set_object_pad = 0x001AFB90; // type:func guess
-start_front_end_transition = 0x001BACB0; // type:func guess
+// src: BEHAVIOUR boottask.c: starts the boot task
+init_boot_task = 0x001BACB0; // type:func
 _sceMcFatFormat = 0x001832D8; // type:func
 _sceMcFatCreateFile = 0x00184CC8; // type:func
 _sceMcFatWriteFile = 0x00185490; // type:func
@@ -12575,27 +12585,663 @@ gSuspendedGame = 0x002FAD60;
 gHasSuspendedGame = 0x00306658;
 gLoadedSuspendedGame = 0x002F88D2;
 random_number = 0x001ADEF0; // type:func guess
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyGateway = 0x0023BC18;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyNetmask = 0x0023BC1C;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyIPAddr = 0x0023BC20;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+NdgNegoMode = 0x0023BC28;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyDns2 = 0x0023BC2C;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyDns1 = 0x0023BC30;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyEtherInitMode = 0x0023BC38;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+SrvPort = 0x0023BC3C;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+SrvIPAddress = 0x0023BC40;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+SrvType = 0x0023BC44;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyPassword = 0x0031F870;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyUserName = 0x0031F970;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyDomain = 0x0031FA70;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyDialOutline = 0x0031FB70;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+MyDialNumber = 0x0031FB80;
+// src: BEHAVIOUR MH1-SYM (names-mh1-symbols.csv, paired functions)
+SrvDomain = 0x0031FC70;
+// src: BEHAVIOUR submain list already names it
+write_movie_frame_to_texture = 0x0034AD80; // type:func
+// src: BEHAVIOUR every declaration says 2 pi; used as the turn in radians
+kTwoPi = 0x00239E18;
+// src: BEHAVIOUR Options+0x1C: the room we see (load_room_nbd_bundle, player->room tests)
+gOptionsRoom = 0x003065AC;
+// src: BEHAVIOUR font.c keeps glyph state and the mode in it; D_00239F80 points at it
+gDrawList = 0x0029CD80;
+// src: BEHAVIOUR points at the draw list; font.c writes x, y and height through it
+gTextDrawList = 0x00239F80;
+// src: BEHAVIOUR Relation[8][50]: each player's distance to and view of each thing
+gPlayerRelations = 0x00385490;
+// src: MH1-SYM MH1 code pairs with ours and names it; the linear heap fmsInitialize and fmsAllocMemory are given
+fms = 0x00292340;
+// src: AUTOMODELLISTA-SYM AUTOMODELLISTA code pairs with ours and names it; index into the sound send buffer
+sbuff_idx = 0x00292DA8;
+// src: AUTOMODELLISTA-SYM AUTOMODELLISTA code pairs with ours and names it; the sound driver's send buffer
+sbuff = 0x00293000;
+// src: AUTOMODELLISTA-SYM AUTOMODELLISTA code pairs with ours and names it; the queue's read index, reset with sque_w_idx
+sque_r_idx = 0x00292DB8;
+// src: MH1-SYM MH1 code pairs with ours and names it; the pad root, cleared with flpad_ram_clear
+flpad_root = 0x002922C0;
+// src: MH1-SYM MH1 code pairs with ours and names it; the nothing-pressed pad data
+ps2pad_clear = 0x00292D00;
+// src: MH1-SYM MH1 code pairs with ours and names it; the pad data kept from the last frame
+ps2pad_backup = 0x00292D20;
+// src: BEHAVIOUR frames per game step: frame counts are divided by it
+gFrameStep = 0x0023BF7C;
+// src: BEHAVIOUR 0x100 ItemSlot entries, searched by room
+gRoomItems = 0x003967D0;
+// src: BEHAVIOUR 32 room object slots
+gRoomObjects = 0x00395720;
+// src: BEHAVIOUR Zone list, walked through ->next
+gZoneList = 0x0023BD90;
+// src: BEHAVIOUR ScriptVM (include/script.h) at this address
+gScript = 0x0048BE70;
+// src: BEHAVIOUR one bit per event number, tested and set
+gEventFlags = 0x0048AD90;
+// src: BEHAVIOUR a timer per enemy set
+gEnemySetTimer = 0x00386310;
+// src: BEHAVIOUR Options+0x1A, the scenario number (include/scenarios.h)
+gOptionsScenario = 0x003065AA;
+// src: BEHAVIOUR the system save, loaded and written whole
+gSystemSave = 0x00301D60;
+// src: BEHAVIOUR Options+0x4C, the big work area loaders use
+gOptionsWorkMemory = 0x003065DC;
+// src: BEHAVIOUR starts area fade n: the alpha goes from the area's from to its to; the old prefix covered two different fades (review-44)
+AreaFade_Start = 0x001BA7A0; // type:func
+// src: BEHAVIOUR player 1's buttons with repeat, read by the menus
+gMenuPad = 0x003063E0;
+// src: BEHAVIOUR pointer to the movie being played
+gMovie = 0x0023BC70;
+// src: BEHAVIOUR list of the NPCs in use
+gNpcList = 0x0023BE04;
+// src: BEHAVIOUR list of the enemies in use
+gEnemyList = 0x0023BDF4;
+// src: BEHAVIOUR the one Movie the movie pointer is set to
+gMovieWork = 0x003209B0;
+// src: BEHAVIOUR three ADXT handles
+gAdxt = 0x0029B0B8;
+// src: BEHAVIOUR Options+0x3C: 0 none, 1 or 2 full screen, 3 small
+gOptionsMovieKind = 0x003065CC;
+// src: BEHAVIOUR NetCnfWork pointer
+gNetCnfWork = 0x0024B4E4;
+// src: BEHAVIOUR body: VU0 sine, beside flCos
+flSin = 0x00191B60; // type:func
+// src: BEHAVIOUR body: stops and destroys the movie player
+Movie_Destroy = 0x00349E20; // type:func
+// src: BEHAVIOUR indexed by a thing's kind for its definitions
+gThingKinds = 0x00357500;
+// src: BEHAVIOUR the grid of the room's objects
+gRoomGrid = 0x00395EA0;
+// src: BEHAVIOUR whose script is running: 0 ours, 1 another player's, 2 the room
+gScriptOwner = 0x0023C00C;
+// src: BEHAVIOUR how the game was started (title.c)
+gBootInfo = 0x002F88B0;
+// src: BEHAVIOUR the camera position, read by culling and sound
+gCameraPos = 0x00306338;
+// src: BEHAVIOUR three AdxStream sound streams
+gAdxStreams = 0x0029B060;
+// src: BEHAVIOUR RoomCams: the room camera work
+gRoomCameras = 0x003AEF50;
+// src: BEHAVIOUR set to the actor's room (scripts_3.c), indexes the room table
+gScriptRoom = 0x0023C008;
+// src: BEHAVIOUR the results screen sets it up and keeps its pictures in it
+gResultWork = 0x0023BEA4;
+// src: BEHAVIOUR a loop counter shared by many functions
+gLoopIndex = 0x0023BF30;
+// src: BEHAVIOUR RoomCams+0x05, the member already named cur
+gRoomCamerasCurrent = 0x003AEF55;
+// src: BEHAVIOUR ScriptVM+0x78, raised at if and lowered at end of if
+gScriptIfDepth = 0x0048BEE8;
+// src: BEHAVIOUR MH1 code pairs with ours and names it; the client data bound to SDR_DEV
+ClientData = 0x00292F70;
+// src: BEHAVIOUR MH1 code 93% alike, 30 words as PatchInitCS (main 0x28C750); 1 neighbours in the same order
+PatchInitCS = 0x001D9790; // type:func
+// src: BEHAVIOUR code: shows the next frame and runs the player state (error counter, destroys the player after 300 error frames or at the end); call sites in misc2.c, own1_f2.c (review-49)
+update_movie = 0x00349EC0; // type:func
+// src: BEHAVIOUR body: vector unit multiply, out = v * s
+Vec3_Scale = 0x003405D0; // type:func
+// src: BEHAVIOUR GameState+0xBA, read as the difficulty (table rows & 3)
+gGameDifficulty = 0x0048C01A;
+// src: BEHAVIOUR the player structs, indexed by player number
+gPlayers = 0x00476DD0;
+// src: BEHAVIOUR include/game.h GameState at this address
+gGame = 0x0048BF60;
+// src: BEHAVIOUR EnemySet table, indexed by an enemy's set number
+gEnemySets = 0x0071A030;
+// src: BEHAVIOUR GameState+0x1D: our player number, indexes the players
+gGamePlayerNo = 0x0048BF7D;
+// src: BEHAVIOUR count of free zones; 0x80 means the list is empty
+gFreeZoneCount = 0x0023BD88;
+// src: BEHAVIOUR Options+0x0C: 1 halves frame counts (30 frames a second)
+gOptionsHalfRate = 0x0030659C;
+// src: BEHAVIOUR body: flSqrt, 0 for 0
+Math_SafeSqrt = 0x00341860; // type:func
+// src: BEHAVIOUR the pool of enemies
+gEnemyPool = 0x003FFCA0;
+// src: BEHAVIOUR per room variant: copied to Options+0x1E
+gRoomVariant = 0x0048AEB0;
+// src: BEHAVIOUR the pool of NPC structs
+gNpcPool = 0x003E8230;
+// src: BEHAVIOUR per room open, seen and locked bits, and switches
+gRoomState = 0x0048AFB0;
+// src: BEHAVIOUR Material entries indexed by material id
+gMaterials = 0x004BEEF0;
+// src: BEHAVIOUR bootinit.c comment '.TEX'; build_numbered_asset_name appends it with strcat to the asset file name
+kTexSuffix = 0x00237F70;
+// src: BEHAVIOUR movie.c: strcpy and sprintf write movie file names into it, then it is passed to lookup_sound_archive_name and func_003418C0
+gMovieFileName = 0x0035D350;
+// src: BEHAVIOUR alloc_record_node takes the node at index gRecordFreeCount from it, so it is the stack of free record nodes
+gRecordFreeStack = 0x0035E070;
+// src: BEHAVIOUR MH1-SYM CNFile (2 paired instructions, high); the table of 50 friend names saved with the account: memcpy 0x960, memset 0x1BEC
+CNFile = 0x0035E270;
+// src: BEHAVIOUR message.h declares it as MsgWork; MsgCam_UpdateKeys and func_001BA180 read .frames, .objs, .kind from it
+gMsgWork = 0x0035FFD0;
+// src: BEHAVIOUR relation.h: Relation[10][50], NPCs to things
+gNpcRelations = 0x003844F0;
+// src: BEHAVIOUR Shot_Free stores the returned shot at D_00386850[gFreeShotCount]: the pool's free table
+gFreeShotStack = 0x00386850;
+// src: BEHAVIOUR typed JobHook[]; Job_Hook indexes it and Job_Clear unhooks a job from entry 0 or 1
+gJobHooks = 0x00387650;
+// src: BEHAVIOUR job.h declares extern Job D_00387670[3][10]; install and dispatch functions index it by bank and slot
+gJobs = 0x00387670;
+// src: BEHAVIOUR helpers_own1_f2.c declares it as ScoreRecords; the score function and the per-frame statistics add to its .dist, .status1, .status2
+gScoreRecords = 0x00389650;
+// src: BEHAVIOUR declared CollGrids; Coll_Grid0CellsOnSegment reads g[0] cell sizes and counts from it
+gCollGrids = 0x003938A8;
+// src: BEHAVIOUR thingdef.c declares RoomSound[4]; init_room_sound_records_and_cue sets up the room's up to four sounds in it and service_active_room_sounds runs each
+gRoomSounds = 0x003938F0;
+// src: BEHAVIOUR RoomLightSet_Load, RoomLightSet_Select and RoomLightSet_LightOn index it (RoomSet[4])
+gRoomLightSets = 0x003AD380;
+// src: BEHAVIOUR flags_and_messages_f1.c comment: per room and counter, frames left; the counter functions count down D_00472F90[room][slot]
+gRoomCounters = 0x00472F90;
+// src: BEHAVIOUR nbd_loading.c declares Slot1468[]; indexed by the character's kind to build and release its model
+gCharacterModelSlots = 0x0047F4D0;
+// src: BEHAVIOUR Scr_SetFlag (script op 0x0C, args[0] 0) sets and clears its bits; effects.c comments call bit 0x40000 'global flag'; read by the room-gated effects
+gGlobalFlags = 0x0048ADD0;
+// src: BEHAVIOUR player_5.c comment: per mark, who holds it (0xFF none); claim_timed_slot reads it and sets it to 0xFF on release
+gClaimHolders = 0x0048AE20;
+// src: BEHAVIOUR claim_timed_slot stores the claim's time in it and clears it on release (the 'claim owner tables' that initialize_claim_owner_arrays clears)
+gClaimTimes = 0x0048AE30;
+// src: BEHAVIOUR claim_timed_slot increments it per claim and sends it as msg.count
+gClaimCounts = 0x0048AE70;
+// src: BEHAVIOUR script ops named set_global_mask_bit, clear_global_mask_bit and clear_global_mask_all set, clear and zero its bits; the scene render tick tests it
+gScriptGlobalMask = 0x0048AE9C;
+// src: BEHAVIOUR gamedecl.h comment: per event flag, who set it + 1; test_event_condition compares it with our player number + 1
+gEventFlagOwners = 0x0048BBE0;
+// src: BEHAVIOUR scripts.c comment: NPCs by model id, ids from 200 are the room's (D_0048BE80[id] + 200); the script ops use it that way
+gRoomNpcIds = 0x0048BE80;
+// src: BEHAVIOUR script_op_condition_counter_four_unsigned_compare compares D_0048BF38[counter] (one of four counters) with a value
+gScriptCounters = 0x0048BF38;
+// src: BEHAVIOUR charload.c: the motion sets, 0x1F48 bytes each, gamedata.c: MotionSet[8] per character; indexed by character in the loaders
+gCharacterMotionSets = 0x004A8180;
+// src: BEHAVIOUR anim.c description: poses layer id of root's tree at frame; body returns flPlayMotionExSI(root, id, frame)
+Anim_PoseLayer = 0x00192BD0; // type:func
+// src: BEHAVIOUR gfxstate.c description: applies render state command cmd with value arg to the renderer's state and draw packets; publish_font_packet_chain calls it with 0x5F and 0x60
+Render_ApplyState = 0x00195970; // type:func
+// src: BEHAVIOUR body: loops flFlip(0) the given number of frames, then stores the vblank counter; called to draw the loading picture
+Frame_RunSystemFrames = 0x001B9140; // type:func
+// src: BEHAVIOUR geom.c comment: a tiny x, so the heading of straight up and down is defined; used in place of a zero x in Geom_HeadingTo, Geom_PitchAndHeadingTo and func_00340140
+kTinyX = 0x00239CE4;
+// src: BEHAVIOUR bootinit.c declares char *[2]; build_numbered_asset_name picks the first %s of the file name by asset kind
+gAssetNamePrefixes = 0x0023A0C8;
+// src: BEHAVIOUR aq_msg.c comment 'the AQ library's handle'; every CngNetAQ* call (session init, check, connect id, packet send) takes it first
+gAqHandle = 0x0023B9B8;
+// src: BEHAVIOUR keyframe.c comment 'the current motion's data'; the flFCVSeekFcurveKey* functions add it to every curve's key offset
+gMotionData = 0x0023BA10;
+// src: BEHAVIOUR pad.h declares Input *; flPADInitialize sets it to flpad_root; indexed by port with .status and .type
+gPadInputPorts = 0x0023BAB8;
+// src: BEHAVIOUR chunk.c comment 'the motion being loaded'; plCreateMotionSetFromAAN sets it to mem and subtracts it from every pointer it stores
+gMotionLoadBase = 0x0023BAC0;
+// src: BEHAVIOUR movie.c comment 'picture height'; alloc_movie_gs_memory sets it from h and the upload and sprite packet builders read it
+gMovieHeight = 0x0023BD1C;
+// src: BEHAVIOUR movie.c declares MovieMem *; the upload and sprite packet builders read and write its blocks, vram, sprite and packetSize
+gMovieMem = 0x0023BD28;
+// src: BEHAVIOUR recordlog.h comment 'free'; alloc_record_node decrements it and takes D_0035E070[count], clear_record_log sets it to RECORD_POOL_SIZE
+gRecordFreeCount = 0x0023BD30;
+// src: BEHAVIOUR recordlog.h comment 'first'; alloc_record_node links a new node as the first and clear_record_log sets it to NULL
+gRecordFirst = 0x0023BD38;
+// src: BEHAVIOUR message.h comment 'write position'; Msg_Queue stores into D_003839B0[D_0023BD78] and func_005BDA70 compares it with the read position D_0023BD7C
+gMsgQueueWritePos = 0x0023BD78;
+// src: BEHAVIOUR gamedecl.h comment 'shots free'; Shot_Free returns a shot of the 64-record pool and increments it; create_pose_shot numbers a shot by 0x40 minus it
+gFreeShotCount = 0x0023BDA4;
+// src: BEHAVIOUR items.c comment 'its last'; ItemObj_Alloc links a new item object after it (o->prev = D_0023BDB8) and the walkers follow ->prev from it
+gLastItemObj = 0x0023BDB8;
+// src: BEHAVIOUR pool.c comment 'each list's last'; Effect_LinkAtHead sets it
+gRenderWorkTail = 0x0023BDD0;
+// src: BEHAVIOUR pool.c comment 'each list's first'; Effect_LinkAtHead sets it and the walkers follow p->next from it
+gRenderWorkHead = 0x0023BDD8;
+// src: BEHAVIOUR title.c comment 'the demo's music: 0 none, 1 started here, 2 ...'; func_00549640 stops the music by it
+gDemoMusicState = 0x0023BE38;
+// src: BEHAVIOUR game_setup.c comment 'the message (D_0035FFD0)', typed MsgWork *; func_005BDD10 reads ->frames, ->ended, ->scene
+gMsgWorkPtr = 0x0023BE7C;
+// src: BEHAVIOUR Nav_SetUp assigns it from Nav_ReadNodes; File 2 comment 'how many route points the room has'; tested > 0 before walking the route
+gNavNodeCount = 0x0023BED8;
+// src: BEHAVIOUR gamedecl.h comment 'objects placed'; RoomObj_SetUpRoom increments it and RoomObj_ClearAll clears it
+gRoomObjectsPlaced = 0x0023BF4C;
+// src: BEHAVIOUR objects.c comment 'objects are on'; RoomObj_LoadGrid sets it, RoomObj_ClearAll clears it, RoomObj_BuildBlockedGrid tests it
+gRoomObjectsActive = 0x0023BF50;
+// src: BEHAVIOUR passed to load_map_definition_bind_relative in the map reload functions; reload_map_if_loaded 'reloads the map, when there is one'
+gMapDefinition = 0x0023BFB8;
+// src: BEHAVIOUR files_and_map.c comment 'the files screen's background' (FileBg *); func_006A5A30 loads it
+gFilesBackground = 0x0023BFD4;
+// src: BEHAVIOUR thanatos_4.c comment 'a shared loop counter'; several functions use it as their for-loop variable and return it
+gSharedLoopCounter = 0x0023C000;
+// src: BEHAVIOUR scripts_3.c comment: the player it runs as, 1-based (0: the scene); set to o->kind + 1 before a script thread runs
+gScriptPlayerNo = 0x0023C004;
+// src: BEHAVIOUR leaving.c comment 'the browser's result: BROWSER_*'; Browser_Leave and BsPosterInit set it to 0, 1 or -0x64 and func_005615F0 returns it
+gBrowserResult = 0x0023C05C;
+// src: BEHAVIOUR browser.h names gBrowserTopMode as the browser top mode (which pages the browser runs, gBrowserTopModes); used as the index in gBrowserTopModes[D_0023C0C8](); starting.c comment says 'set: the browser
+gBrowserTopMode = 0x0023C0C8;
+// src: BEHAVIOUR lobby_server_connect.c declares it as InetRetry; func_005BBB80 clears it, func_005BBC90 counts .a, func_005BBCD0 counts .b down
+gInetRetry = 0x0023C1F8;
+// src: BEHAVIOUR sdr.c: clear_sound_bank_queue clears it, reqqueue_enqueue_16 appends to it (count up to 8), close_sound_bank_loader reads it
+gSoundBankQueue = 0x00295B40;
+// src: BEHAVIOUR font.c declares extern TextLines at this address; the text queue functions clear it and walk its 32 lines
+gTextLines = 0x002F7440;
+// src: BEHAVIOUR vibe.c declares Vibration; clear_vibration_state clears it and the pattern functions set .timer, .step and .pattern
+gVibration = 0x002F87D0;
+// src: BEHAVIOUR fade.c declares Fade; advance_fullscreen_fade steps its level and is_fullscreen_fade_advancing tests .state
+gFullscreenFade = 0x002F8800;
+// src: BEHAVIOUR fade.c declares AlphaFade; advance_both_fades steps it and Fade_StartColour sets its .active and .target
+gAlphaFade = 0x002F8820;
+// src: BEHAVIOUR fade.c declares LevelFade; the full-screen overlay task clears it and moves its level each frame
+gLevelFade = 0x002F8890;
+// src: BEHAVIOUR camera.h comment 'the view matrix' and model_2.h calls it gViewMatrix;; build_view_matrix builds it and the render state 0x16 and matrix inversions take it
+gViewMatrix = 0x003062E0;
+// src: BEHAVIOUR camera.h declares extern Camera at this address; camera functions move its pos, target and angles
+gCamera = 0x00306320;
+// src: BEHAVIOUR ingame.c comment 'the camera's target'; PointToPoint(forward, gCameraPos, D_00306344); also D_00306320.target is the same place
+gCameraTarget = 0x00306344;
+// src: BEHAVIOUR options.c and save_work.h comment 'the options as saved' (0x10 bytes); copied into and out of the save header, reset from defaults
+gSavedOptions = 0x00306390;
+// src: BEHAVIOUR ctrl_clear and ctrl_update take &D_003064D0[i] per player, and the menu snapshot copies .cur, .rx and .ry from entry 0; hdd_install.c says 'player 1's buttons pressed (Ctrl.pressed)'
+gCtrl = 0x003064D0;
+// src: BEHAVIOUR bootinit.c comment 'the name'; build_numbered_asset_name sprintf's into it and returns it
+gAssetFileName = 0x00320A50;
+// src: BEHAVIOUR enemy.h declares EnemyMotionSlot[4]; init_model_texture_cache clears the texture, model and motion slots together
+gMotionCache = 0x00321350;
+// src: BEHAVIOUR enemy.h declares EnemyModel[0x10]; modelcache_find_free_slot searches it
+gModelCache = 0x00321390;
+// src: BEHAVIOUR enemy.h declares EnemyTex[0x10]; texset_find_free_slot searches it and init_model_texture_cache clears it
+gTextureSetCache = 0x00321450;
+// src: BEHAVIOUR bootinit.c declares TexSlot[0x100]; rescache_lookup_current and rescache_find_free_slot walk it ('the 256-slot texture cache')
+gTextureCache = 0x00321590;
+// src: BEHAVIOUR anim.c: flSetMotionEx and bind_motion_offsets_to_nodes store the handle of the motion being set, flSetMotionExSub gives it to each node
+gCurrentMotionHandle = 0x00239F00;
+// src: BEHAVIOUR bootinit.c: texture id base for the next loads
+gAssetKeyBase = 0x0023A0C4;
+// src: BEHAVIOUR bootinit.c: the buffer texture files are read into
+gTextureLoadBuffer = 0x0023BC7C;
+// src: BEHAVIOUR bootinit.c: the buffer a texture list file is read into (load_texture_list_file)
+gTextureListBuffer = 0x0023BC80;
+// src: BEHAVIOUR task.c: overlay to load next frame (slot 0x540000), -1 none
+gPendingMainOverlay = 0x00239F88;
+// src: BEHAVIOUR task.c: overlay to load next frame (slot 0x820000), -1 none
+gPendingSecondOverlay = 0x00239F8C;
+// src: BEHAVIOUR misc2.c: drawing open
+gRenderPassOpen = 0x0023BB80;
+// src: BEHAVIOUR frame.c: 0 sets the system up on the first frame, 1 runs a frame
+gFrameStepPhase = 0x0023BB64;
+// src: BEHAVIOUR task.c: the game is paused
+gGamePaused = 0x0023BBAC;
+// src: BEHAVIOUR gameinit.c: up to 8 nested save points of the main heap
+gHeapCheckpoints = 0x0029B100;
+// src: BEHAVIOUR gameinit.c: the small bump allocator over a memory range
+gSmallArena = 0x0029B0F0;
+// src: BEHAVIOUR bootinit.c: background colour presets (r, g, b)
+gBackgroundColourPresets = 0x00216850;
+// src: BEHAVIOUR bootinit.c: the chosen background colour preset
+gBackgroundColour = 0x0030627C;
+// src: BEHAVIOUR scenario.c: the files load_missing_lobby_textures loads into the resource cache
+gLobbyPictureFiles = 0x00218FF0;
+// src: BEHAVIOUR scenario.c: entries load_lobby_player_textures loads, up to four
+gLobbyPlayerPictureFiles = 0x00219030;
+// src: BEHAVIOUR gamedata.c: packet groups in use (-1: free)
+gPacketGroupsInUse = 0x0053AA10;
+// src: BEHAVIOUR gamedata.c: memory handles in use (-1: free)
+gMemoryHandlesInUse = 0x0053A910;
+// src: BEHAVIOUR gamedata.c: the stack of free node blocks (it grows down from its end)
+gFreeNodeBlockStack = 0x004BDCF0;
+// src: BEHAVIOUR gamedata.c: top of the stack of free node blocks
+gFreeNodeBlockTop = 0x0023BE20;
+// src: BEHAVIOUR gamedata.c: free node blocks
+gFreeNodeBlockCount = 0x0023BE24;
+// src: BEHAVIOUR gamedata.c: 0x480 blocks of 0x190 bytes handed out from a stack
+gNodeBlocks = 0x004CA110;
+// src: BEHAVIOUR load_character_motion_set_if_empty: loads the character set only when it is empty (game_setup_4.c callers)
+load_character_motion_set_if_empty = 0x001D4E00; // type:func
+// src: BEHAVIOUR its text: "Supported only 1 palette. Unallocatable. @flCreatePaletteHandle"; Pal_SetupRec prints it when the picture has more than one row
+gPaletteNotOneRowMsg = 0x00223A00;
+// src: BEHAVIOUR its text: "Not supported texture bit depth @flCreatePaletteHandle"; Pal_SetupRec prints it for a depth other than 16, 24 or 32 bits
+gPaletteBitDepthMsg = 0x00223A40;
+// src: BEHAVIOUR its text: "Not supported texture bit depth @flPS2ConvertTextureFromContext"; printed for a pixel format the function cannot convert
+gTextureBitDepthMsg = 0x00223A80;
+// src: BEHAVIOUR its text: "data\\rom\\eff_mov\\eff_%03d.mov"; the effect movie loader prints the movie's number into it
+gEffectMovieFileFmt = 0x00234E60;
+// src: BEHAVIOUR its text: "SDR: SdrDelayThread: Error: SetAlarm faild." (printed by the function the name says)
+gSdrDelayThreadAlarmMsg = 0x00223BB0;
+// src: BEHAVIOUR its text: "SDR: SdrInit: Error: TSNDDRV_DEV: sceSifBindRpc faild." (printed by the function the name says)
+gSdrInitSendBindMsg = 0x00223BE0;
+// src: BEHAVIOUR its text: "SDR: SdrInit: Error: TSNDGET_DEV: sceSifBindRpc faild." (printed by the function the name says)
+gSdrInitGetBindMsg = 0x00223C20;
+// src: BEHAVIOUR its text: "SDR: SdrInit: Error: SmId_send faild." (printed by the function the name says)
+gSdrInitSendSemaMsg = 0x00223C60;
+// src: BEHAVIOUR its text: "SDR: SdrInit: Error: SmId_get faild." (printed by the function the name says)
+gSdrInitGetSemaMsg = 0x00223C90;
+// src: BEHAVIOUR its text: "SDR: Connected to TamsoftSoundDriver: Version %d.%d (C)Tamsoft" (printed by the function the name says)
+gSdrConnectedMsg = 0x00223CC0;
+// src: BEHAVIOUR its text: "SDR: SdrGetStateSend: Error: Rpc faild." (printed by the function the name says)
+gSdrGetStateSendRpcMsg = 0x002240C0;
+// src: BEHAVIOUR its text: "SDR: SdrSeReq: Warning: sndque overflow!" (printed by the function the name says)
+gSdrSeReqOverflowMsg = 0x00223D00;
+// src: BEHAVIOUR its text: "SDR: SdrSeCancel: Warning: sndque overflow!" (printed by the function the name says)
+gSdrSeCancelOverflowMsg = 0x00223D30;
+// src: BEHAVIOUR its text: "SDR: SdrSeChg: Warning: sndque overflow!" (printed by the function the name says)
+gSdrSeChgOverflowMsg = 0x00223D60;
+// src: BEHAVIOUR its text: "SDR: SdrSeMasterVol: Warning: sndque overflow!" (printed by the function the name says)
+gSdrSeMasterVolOverflowMsg = 0x00223D90;
+// src: BEHAVIOUR its text: "SDR: SdrMasterVol: Warning: sndque overflow!" (printed by the function the name says)
+gSdrMasterVolOverflowMsg = 0x00223DC0;
+// src: BEHAVIOUR its text: "SDR: SdrDmaLoadReq: Error: tbl_idx over." (printed by the function the name says)
+gSdrDmaLoadBankMsg = 0x00223DF0;
+// src: BEHAVIOUR its text: "SDR: SdrDmaLoadReq: Error: Dma address invalid. (use 16byte alignment)" (printed by the function the name says)
+gSdrDmaLoadAlignMsg = 0x00223E20;
+// src: BEHAVIOUR its text: "SDR: SdrDmaLoadReq: Error: Dma size over." (printed by the function the name says)
+gSdrDmaLoadSizeMsg = 0x00223E70;
+// src: BEHAVIOUR its text: "SDR: SdrDmaLoadReq: Warning: sndque overflow!" (printed by the function the name says)
+gSdrDmaLoadOverflowMsg = 0x00223EA0;
+// src: BEHAVIOUR its text: "SDR: SdrPortClr: Warning: sndque overflow!" (printed by the function the name says)
+gSdrPortClrOverflowMsg = 0x00223ED0;
+// src: BEHAVIOUR its text: "SDR: SdrAllStop: Warning: sndque overflow!" (printed by the function the name says)
+gSdrAllStopOverflowMsg = 0x00223F00;
+// src: BEHAVIOUR its text: "SDR: SdrAllMute: Warning: sndque overflow!" (printed by the function the name says)
+gSdrAllMuteOverflowMsg = 0x00223F30;
+// src: BEHAVIOUR its text: "SDR: SdrSetOutputMode: Warning: sndque overflow!" (printed by the function the name says)
+gSdrSetOutputModeOverflowMsg = 0x00223F60;
+// src: BEHAVIOUR its text: "SDR: SdrSetRev: Error: core invalid." (printed by the function the name says)
+gSdrSetRevCoreMsg = 0x00223FA0;
+// src: BEHAVIOUR its text: "SDR: SdrSetRev: Error: mode invalid." (printed by the function the name says)
+gSdrSetRevModeMsg = 0x00223FD0;
+// src: BEHAVIOUR its text: "SDR: SdrSetRev: Warning: sndque overflow!" (printed by the function the name says)
+gSdrSetRevOverflowMsg = 0x00224000;
+// src: BEHAVIOUR its text: "SDR: SdrSendReq: Caution: sbuff overflow." (printed by the function the name says)
+gSdrSendReqBuffOverflowMsg = 0x00224030;
+// src: BEHAVIOUR its text: "SDR: SdrSendReq: Error: Rpc faild." (printed by the function the name says)
+gSdrSendReqRpcMsg = 0x00224090;
+// src: BEHAVIOUR its text: "SDR: snddrv.c: makebuff8: Error: Length over" (printed by the function the name says)
+gSdrMakebuff8LengthMsg = 0x002240F0;
+// src: BEHAVIOUR its text: "SDR: snddrv.c: makebuff: Error: Length over" (printed by the function the name says)
+gSdrMakebuffLengthMsg = 0x00224120;
+// src: BEHAVIOUR its text: "SDR: snddrv.c: makebuff_ext: Error: Length invalid" (printed by the function the name says)
+gSdrMakebuffExtLengthMsg = 0x00224150;
+// src: BEHAVIOUR its text: "SDR: snddrv.c: sending_req: Error: unknown command" (printed by the function the name says)
+gSdrUnknownCommandMsg = 0x00224190;
+// src: BEHAVIOUR its text: "SND DATA OVER!"; combine_sound_payloads prints it when the merged bank is too large for the sound memory
+gSndDataOverMsg = 0x00231AE8;
+// src: BEHAVIOUR its text: "%s.snd"; service_sound_bank_load_phases builds the bank file name with it
+gSndFileNameFmt = 0x00231AF8;
+// src: BEHAVIOUR its text: "common"; load_common_sound_bank installs the .snd file of that name in slot 0
+gCommonBankName = 0x002385E8;
+// src: BEHAVIOUR its text: "start"; the front end loads the .snd file of that name for its first screen
+gStartBankName = 0x002385F0;
+// src: BEHAVIOUR its text: "download"; the front end loads the .snd file of that name for its second screen
+gDownloadBankName = 0x002385F8;
+// src: BEHAVIOUR its text: "result"; the front end loads the .snd file of that name for its third screen
+gResultBankName = 0x00238608;
+// src: BEHAVIOUR its text: "shop"; the front end loads the .snd file of that name for its fourth screen
+gShopBankName = 0x00238610;
+// src: BEHAVIOUR its text: "s01_npc00"; load_s01_npc00_sound_bank_slot13 installs the .snd file of that name in slot 13
+gNpcBankName = 0x00238628;
+// src: BEHAVIOUR its text: ".snd"; read_snd_file_and_install_bank appends it to the bank name
+gSndExtension = 0x00238648;
+// src: BEHAVIOUR its text: "%senemy.tq"; load_enemy_sounds_step reads the common enemy sequence file with it
+gEnemyTqFileFmt = 0x00231ED8;
+// src: BEHAVIOUR its text: "data\\rom\\sound\\ps2\\snd\\"; the directory of the sound files
+gSoundDirectory = 0x00231EF0;
+// src: BEHAVIOUR its text: "%senemy.tsb"; load_enemy_sounds_step reads the common enemy wave file with it
+gEnemyTsbFileFmt = 0x00231F08;
+// src: BEHAVIOUR its text: "%s%s"; load_enemy_sounds_step joins the directory and an enemy type's file name with it
+gDirAndNameFmt = 0x00231F18;
+// src: BEHAVIOUR flPS2ConvertContext reads it to put a 256-colour palette's entries in the GS's order: (index & 0xE0) + table[index & 0x1F]
+gPaletteEntryOrder = 0x00212CE0;
+// src: BEHAVIOUR the effect movie's IPU decoder state (stream, picture size, frame count): read by decode_movie_next_picture every frame, filled by the loader
+gEffectMovieDecoder = 0x0023BC78;
+// src: BEHAVIOUR SdrSendReq waits on it before packing and sending the queued commands and the RPC callback signals it when the send ends
+gSdrCommandSema = 0x00239F18;
+// src: BEHAVIOUR SdrInit returns at once when it is set and sets it once both RPC channels are bound; the connected message is printed there
+gSdrConnected = 0x0023BAF0;
+// src: BEHAVIOUR find_archive_name_in_table searches it for the .snd file a bank request names; 420 names, XORed with 0xFF
+gSoundPartitionNames = 0x00215CF0;
+// src: BEHAVIOUR adxm_lock_counted takes the ADXM lock when it is 0 and adds one; adxm_unlock_counted counts it down and releases at the last one
+gAdxmLockCount = 0x0023BB08;
+// src: BEHAVIOUR queue_sound_bank_transfers and combine_sound_payloads copy each bank's sound table (128 entries) into row slot of it; request_linked_sound_descriptor_events plays from it
+gBankSoundTable = 0x00295C50;
+// src: BEHAVIOUR its address is gSoundBankQueue + 0xF4 (File 2: + 0x1B4), the queue's slotUsed bytes, which the load step sets to 1 for a bank it has queued; a non-zero entry makes the player wait until the bank is lo
+gSoundBankSlotUsed = 0x00295C34;
+// src: BEHAVIOUR load_enemy_sounds_step switches on byte 0 (0 common bank, 1 to 4 the room's enemy types, then done) and clear_enemy_sound_state zeroes it
+gEnemySoundLoadStep = 0x0023BB48;
+// src: BEHAVIOUR load_enemy_sounds_step looks up the sound file name of enemy types 58 and above in it
+gEnemySoundFilesHigh = 0x00358254;
+// src: BEHAVIOUR load_enemy_sounds_step looks up the sound file name of an enemy type below 58 in it, except types 2, 3 and 4
+gEnemySoundFiles = 0x0035831C;
+// src: BEHAVIOUR load_enemy_sounds_step picks one of two files from it at random for enemy type 2 (ENEMY_DOG)
+gDogSoundFiles = 0x00358334;
+// src: BEHAVIOUR load_enemy_sounds_step picks one of two files from it at random for enemy type 3
+gEnemyType3SoundFiles = 0x00358324;
+// src: BEHAVIOUR load_enemy_sounds_step picks one of two files from it at random for enemy type 4 (ENEMY_RAT)
+gRatSoundFiles = 0x0035832C;
+// src: BEHAVIOUR function: a room sound slot's per-frame step: starts bank 2 sound at the position of the actor its slot names, then updates volume and pan every fifth frame
+service_room_sound_following_actor = 0x001B86D0; // type:func
+// src: BEHAVIOUR request_bank2_sound_remapped stores the sound id it played in it and nothing else reads it
+gLastRemappedSound = 0x0023BB40;
+// src: BEHAVIOUR its address is gSoundBankQueue + 0x104 (File 2: + 0x1C4), the queue's adxf handle; close_sound_bank_loader closes it only when it is not 0
+gSoundBankFileHandle = 0x00295C44;
+// src: BEHAVIOUR body: stops the movie, unpauses the stream channels, stops the ADX load and waits for the DMA
+Movie_StopAndSilence = 0x0034A320; // type:func
+// src: BEHAVIOUR pad.h and padread.c: PadInfo per port; read_pad_port0 fills its buttons, sticks and angles
+gPadStates = 0x00292D80;
+// src: BEHAVIOUR pad.h: this frame's raw libpad2 data (PadData) per port, read by read_pad_socket
+gPadRawData = 0x00292D40;
+// src: BEHAVIOUR get_player_dead_zones and flPADConfigSetACRtoXX store and read it
+gPadDeadZones = 0x0023BAE8;
+// src: BEHAVIOUR pad.h: the button map in use, filled from the digital or analog map per pad kind
+gPadButtonMaps = 0x00292C80;
+// src: BEHAVIOUR set by tarPADFixedAnalogSelectSwitch, copied to D_0023BADC at the end of read_pad_port0
+gFixedAnalogSwitch = 0x0023BAE0;
+// src: BEHAVIOUR input.c: -1 opens port 1 only, 0 every port of a multitap
+gPadOpenMode = 0x00239F08;
+// src: BEHAVIOUR input.c: loop bound for the slots opened on a port
+gPadSlotsPerPort = 0x0023BAD8;
+// src: BEHAVIOUR flPADConfigSet stores each pad's PadCfg here
+gPadConfigs = 0x0023BAB0;
+// src: BEHAVIOUR input.c: the default analog setting passed to flPADConfigSet
+gDefaultPadConfig = 0x00223780;
+// src: BEHAVIOUR padread.c: the game's button bits in libpad2 order
+gPadButtonBits = 0x00223790;
+// src: BEHAVIOUR padread.c: direction bits for the 16 stick angles
+gStickDirectionBits = 0x002136B0;
+// src: BEHAVIOUR padread.c: d-pad nibble to d-pad bits, opposite directions cancel
+gDpadCancelTable = 0x002136A0;
+// src: BEHAVIOUR padread.c: button map for a digital pad
+gDigitalPadMap = 0x00213620;
+// src: BEHAVIOUR padread.c: button map for an analog pad
+gAnalogPadMap = 0x002135A0;
+// src: BEHAVIOUR vibe.c: the nine patterns start_vibration_pattern picks from
+gVibrationPatterns = 0x00217220;
+// src: BEHAVIOUR usbkb.c: set once sceUsbKbInit succeeded
+gUsbKbLibStarted = 0x0023BC90;
+// src: BEHAVIOUR usbkb.c: set by the last set-up step, UsbKb_FinishSetup
+gUsbKbSetUp = 0x0023BC94;
+// src: BEHAVIOUR usbkb.c: the result of the last sceUsbKbSync
+gUsbKbLastResult = 0x0023BC9C;
+// src: BEHAVIOUR sets up the picture font list (D_0029CCD0) over the VRAM block; its caller set_up_font_over_vram passes the VRAM block
+set_up_picture_font_list = 0x001B4030; // type:func
+// src: BEHAVIOUR sets up the main text list with its packet buffers in the memory after the glyphs
+set_up_main_list_in_own_memory = 0x001B3DB0; // type:func
+// src: BEHAVIOUR ctrl.c: updates every player's Ctrl from the pad input (callers charload.c, misc2.c)
+update_player_ctrls = 0x001AF820; // type:func
+// src: BEHAVIOUR ctrl.c: loop bound over the players' controllers
+gPlayerCount = 0x0023BB90;
+// src: BEHAVIOUR ctrl.c: per character, its pad (-1 none)
+gCharacterPads = 0x0023BB38;
+// src: BEHAVIOUR gRoomItems + 0x06: ItemSlot.itemId, indexed by slot
+gRoomItemId = 0x003967D6;
+// src: BEHAVIOUR gRoomItems + 0x24: ItemSlot.count, indexed by slot
+gRoomItemCount = 0x003967F4;
+// src: BEHAVIOUR pushed into the VIF1 FIFO when a GS read-back has finished, to open path 3 again (VIF code MSKPATH3 0)
+gVifPath3UnmaskCode = 0x00212360;
+// src: BEHAVIOUR indexed by DMA channel: that channel's CHCR register address, which the DMA-end interrupt reads to see whether it still runs
+gDmaChannelChcr = 0x00212370;
+// src: BEHAVIOUR size in quadwords of the GS read-back that the finish interrupt starts; 0 when none waits
+gStoreImageQuadwords = 0x0023BA04;
+// src: BEHAVIOUR the GS interrupt mask saved before a read-back and put back when it ends
+gStoreImageSavedImr = 0x0023BA08;
+// src: BEHAVIOUR template copied to the scratchpad by the flat rectangle drawer (DMA tag, GIF tag, PRIM sprite)
+gFlatRectPacket = 0x002123C0;
+// src: BEHAVIOUR template copied by the textured rectangle drawer
+gTexturedRectPacket = 0x00212400;
+// src: BEHAVIOUR template copied by the flat triangle drawer
+gFlatTrianglePacket = 0x00212450;
+// src: BEHAVIOUR template copied by the textured triangle drawer
+gTexturedTrianglePacket = 0x002124A0;
+// src: BEHAVIOUR template copied by the drawer of a sprite at float screen corners
+gFloatSpritePacket = 0x00212500;
+// src: BEHAVIOUR template copied by the drawer of a textured sprite at float corners
+gFloatTexturedSpritePacket = 0x00212540;
+// src: BEHAVIOUR template copied by the drawer of a 3D line
+gWorldLinePacket = 0x00212590;
+// src: BEHAVIOUR template copied by the drawer of a flat 3D sprite
+gWorldSpritePacket = 0x002125E0;
+// src: BEHAVIOUR template copied by the drawer of a textured 3D sprite
+gWorldTexturedSpritePacket = 0x00212620;
+// src: BEHAVIOUR template copied by the drawer of a textured 3D triangle
+gWorldTexturedTrianglePacket = 0x00212670;
+// src: BEHAVIOUR packet the full-screen colour drawer fills in (test, colour and corners) and sends
+gScreenClearPacket = 0x00213520;
+// src: BEHAVIOUR template copied by the drawer of a textured rectangle in 640x448 screen coordinates
+gScreenTexturedRectPacket = 0x00216410;
+// src: BEHAVIOUR template copied by the drawer of a flat rectangle in 640x448 screen coordinates
+gScreenRectPacket = 0x00216460;
+// src: BEHAVIOUR template copied by the drawer of a rectangle shaded between four corner colours
+gScreenGradientRectPacket = 0x002164A0;
+// src: BEHAVIOUR template copied by the drawer of a textured triangle in 640x448 screen coordinates
+gScreenTexturedTrianglePacket = 0x00216510;
+// src: BEHAVIOUR added to a point's x before the range test of the 2D drawers: the screen's x offset
+gScreenOffsetX = 0x00282154;
+// src: BEHAVIOUR added to a point's y before the range test of the 2D drawers: the screen's y offset
+gScreenOffsetY = 0x00282158;
+// src: BEHAVIOUR flmatMul of the projection (scratchpad 0x3F00) and the viewport matrix; the third matrix every 3D point goes through
+gProjViewportMatrix = 0x002771E0;
+// src: BEHAVIOUR the packet header flPS2SendTextureRegister sends after flPS2SetTextureRegister has filled its six writes
+gTextureRegisterPacket = 0x002126E0;
+// src: BEHAVIOUR TEXA write of the texture-register packet
+gTexaWrite = 0x00212700;
+// src: BEHAVIOUR TEX1 write of the texture-register packet
+gTex1Write = 0x00212710;
+// src: BEHAVIOUR TEX0 write of the texture-register packet
+gTex0Write = 0x00212720;
+// src: BEHAVIOUR CLAMP write of the texture-register packet
+gClampWrite = 0x00212730;
+// src: BEHAVIOUR MIPTBP1 write of the texture-register packet
+gMiptbp1Write = 0x00212740;
+// src: BEHAVIOUR MIPTBP2 write of the texture-register packet
+gMiptbp2Write = 0x00212750;
+// src: BEHAVIOUR render state command 0x6A: the mipmap K value that flPS2SetTextureRegister puts in TEX1
+gMipmapK = 0x0023BA58;
+// src: BEHAVIOUR render state command 0x69: the mipmap L value that flPS2SetTextureRegister puts in TEX1
+gMipmapL = 0x0023BA5C;
+// src: BEHAVIOUR render state command 0x60: the alpha reference flPS2SendRenderState_TEST halves into the TEST write
+gAlphaReference = 0x0023BA74;
+// src: BEHAVIOUR render state command 0x67: the fade colour 0xAARRGGBB, also kept as four floats in flPS2FadeColor
+gFadeColour = 0x0023BA78;
+// src: BEHAVIOUR render state command 0x0E: the ambient colour 0xAARRGGBB, also kept as four floats in flPS2Ambient
+gAmbientColour = 0x0023BA7C;
+// src: BEHAVIOUR top of the stack of free draw-callback ids; DrawCb_Take pops it
+gCallbackIdTop = 0x0023BB70;
+// src: BEHAVIOUR how many free draw-callback ids are on the stack (256 after a reset)
+gCallbackIdCount = 0x0023BB78;
+// src: BEHAVIOUR the 256 draw callbacks; the stack of free ids grows down from its start
+gDrawCallbackPool = 0x002F8AE0;
+// src: BEHAVIOUR 160 buckets of draw callbacks, walked far to near when the frame is drawn
+gDrawCallbackBuckets = 0x002FAAE0;
+// src: BEHAVIOUR Fade_StartColour reads its fade (from and to alpha, area, frames) by id
+gFadeAreas = 0x002172A0;
+// src: BEHAVIOUR the two colours a coloured fade can use, picked by the fade's colour index
+gFadeColours = 0x00239FA8;
+// src: BEHAVIOUR the message backdrop's state; its rectangle is at +0xC (gBackdropRect)
+gBackdrop = 0x002F8840;
+// src: BEHAVIOUR the message backdrop's rectangle and colour, drawn behind messages
+gBackdropRect = 0x002F884C;
+// src: BEHAVIOUR the letterbox bars' state: mode, timer, duration and the two bar rectangles
+gLetterbox = 0x002F8860;
+// src: BEHAVIOUR pointer to the table of double-byte forms of single-byte characters, read by the Shift-JIS copy
+gDoubleByteForms = 0x00239F84;
+// src: BEHAVIOUR closes the open item, file or map page (game overlay); font.c calls it
+close_status_menu = 0x006AE930; // type:func
+// src: BEHAVIOUR indexed by character number for computer partners in the weight function
+gPartnerWeights = 0x0023B280;
+// src: BEHAVIOUR Options at 0x306590 (File 2: 0x3137A0): the options and state record Options (include/options.h), 1,100 uses; review-45 asks for it
+gOptions = 0x00306590;
+// src: BEHAVIOUR include/sgltext.h: the results screen work; review-50 asks for it
+gSglText = 0x0023C268;
+// src: BEHAVIOUR fills the free list of 256 callback ids and starts the pool (review-44)
+DrawCb_Init = 0x001B1360; // type:func
+// src: BEHAVIOUR fills the free list as DrawCb_Init does and clears the callbacks (review-44)
+DrawCb_Reset = 0x001B13D0; // type:func
+// src: BEHAVIOUR blends the backdrop's colour between two kind-2 message actions by the message's time (review-44)
+Backdrop_UpdateColour = 0x001BA180; // type:func
+// src: BEHAVIOUR reads back a piece of the renderer's state, the commands of Render_ApplyState (review-44)
+Render_GetState = 0x001966F0; // type:func
+// src: BEHAVIOUR function: load_front_end_sound_bank(1), the bank named "download" (review-46)
+load_download_sound_bank = 0x001D6CE0; // type:func
+// src: BEHAVIOUR flPS2PullVramWork adds one and flPS2PushVramWork takes one off for each video memory record in use (review-46)
+gVramNodeCount = 0x0023BA68;
+// src: BEHAVIOUR Vram_AllocBlock refuses a seventh fixed block and adds one for each block it hands out; release_vram_block takes one off (review-46)
+gVramBlockCount = 0x0023BA60;
+// src: BEHAVIOUR Vram_AllocBlock fills the first unused entry of this six-entry table; release_vram_block clears the entry whose address matches (review-46)
+gVramBlocks = 0x0027E2C0;
+// src: BEHAVIOUR function: builds eff_NNN.mov's path, reads the file and lays out the IPU decoder's buffers after it; its only caller is a function table (review-46)
+load_effect_movie = 0x001CF620; // type:func
+// src: BEHAVIOUR function: its one caller func_001CF550 calls it each frame; it decodes the next picture when the movie work is loaded (review-46)
+decode_effect_movie_picture = 0x001CF840; // type:func
+// src: BEHAVIOUR function: frees the movie's texture asset (key 0xFF0) and clears the 0x98-byte movie work; the other movie player (Movie_Destroy) is stopped instead when an option is set (review-46)
+release_effect_movie = 0x001CF7B0; // type:func
+// src: BEHAVIOUR compute_placed_sound_volume_pan takes one of these tables, picked by the k each caller gives, to turn a distance into volume and pan (review-46)
+gSoundFalloffTables = 0x00217080;
+// src: BEHAVIOUR function: load_front_end_sound_bank(0), the bank named "start" (review-46)
+load_start_sound_bank = 0x001D6CD0; // type:func
+// src: BEHAVIOUR function: load_front_end_sound_bank(3), the bank named "shop" (review-46)
+load_shop_sound_bank = 0x001D6D00; // type:func
+// src: BEHAVIOUR main.c: frame counter, counted up each frame by run_system_frame_step (review-47)
+gFrameCounter = 0x0023BBA4;
+// src: BEHAVIOUR gamework.c: the game's work memory: part buffers handed out per owner (review-47)
+gModelPartPool = 0x0029B140;
+// src: BEHAVIOUR gamedata.c: which of the 600 materials are in use (review-47)
+gMaterialInUse = 0x004BDA90;
+// src: BEHAVIOUR body: frees the movies' GS memory (review-49)
+Movie_FreeGsMemory = 0x00347950; // type:func
 npio2_hw = 0x0021AD80;
 gBootImagePalette = 0x00213720;
 gBootImagePixels = 0x00213760;
 gSwizzle4NibblesEven = 0x00212F00;
 gSwizzle4NibblesOdd = 0x00213100;
-gGsPktLine = 0x002123C0;
-gGsPktTexSprite = 0x00212400;
-gGsPktTri = 0x00212450;
-gGsPktTexTri = 0x002124A0;
-gGsPktRect = 0x00212500;
-gGsPktTexRectUv = 0x00212540;
-gGsPktGouraudTri = 0x00212590;
-gGsPktLine3D = 0x002125E0;
-gGsPktTexSpriteSt = 0x00212620;
-gGsPktGouraudTexTri = 0x00212670;
-gGsPktFullScreen = 0x00213520;
-gGsPktDirectTexSpr = 0x00216410;
-gGsPktDirectSpr = 0x00216460;
-gGsPktFourColorQuad = 0x002164A0;
-gGsPktDirectTexTri = 0x00216510;
-
 // src: DATA card screen message tag and colour strings in save_screens.c
 gCardTagSlot = 0x00234B28;
 gCardColorRed = 0x00234B30;

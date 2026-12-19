@@ -46,21 +46,22 @@ typedef struct {
 #endif
 } MapView;
 
-extern MapData D_00720AA0;
-extern MapDef *D_00720B18[];       /* D_00720AA0.defs */
-extern DrawObjFull D_00476DD0[];
+extern MapData gMapScreen;
+extern MapDef *D_00720B18[];       /* gMapScreen.defs */
+extern DrawObjFull gPlayers[];
 f32 read_selected_map_view_float_scale(s32 map);
 
 #ifdef VERSION_F2
-#define initialize_map_view_scale_origin_and_player_center_candidate func_006B6490
+#define center_map_view_on_player func_006B6490
 #endif
 
-/* Sets the view's scale from its map and centres it on our player. */
-void initialize_map_view_scale_origin_and_player_center_candidate(MapView *view) {
+/* Sets the view's scale from its map and centres it on our player.
+   Both games. */
+void center_map_view_on_player(MapView *view) {
     MapDef *def;
-    MapData *map = &D_00720AA0;
+    MapData *map = &gMapScreen;
 
-    if (D_00720AA0.defs != NULL) {
+    if (gMapScreen.defs != NULL) {
         def = map->defs;
         def += view->map;
         view->scale = read_selected_map_view_float_scale(view->map);
@@ -77,8 +78,9 @@ void initialize_map_view_scale_origin_and_player_center_candidate(MapView *view)
             view->originY = view->scale * (def->top / 100.0f * view->size);
             view->unk28 = 0;
             view->unk2A = 0;
-            view->centreX = view->scale * (view->size * ((D_00476DD0[D_0048BF60.unk1D].unk38[0] - def->left) / 100.0f));
-            view->centreY = view->scale * (view->size * ((D_00476DD0[D_0048BF60.unk1D].unk38[2] - def->top) / 100.0f));
+            view->centreX = view->scale * (view->size * ((gPlayers[gGame.playerNo].pos[0]
+                    - def->left) / 100.0f));
+            view->centreY = view->scale * (view->size * ((gPlayers[gGame.playerNo].pos[2] - def->top) / 100.0f));
         }
 #ifdef VERSION_F2
         view->unk68 = def->unk40;
@@ -91,13 +93,14 @@ void initialize_map_view_scale_origin_and_player_center_candidate(MapView *view)
 
 #ifdef VERSION_F2
 /* Puts player's place on the view's map in out (x, y); 0 when no map is loaded or the map is not placed. File 1's
-   project_actor_xz_to_selected_map_coordinates_candidate. */
+   project_player_to_map_view.
+   File 2 only. */
 s32 func_006B6690(MapView *view, s32 player, f32 *out) {
-    MapData *map = &D_00720AA0;
+    MapData *map = &gMapScreen;
     MapDef *def;
     s16 left;
 
-    if (D_00720AA0.defs == NULL) {
+    if (gMapScreen.defs == NULL) {
         return 0;
     }
     def = map->defs;
@@ -107,8 +110,8 @@ s32 func_006B6690(MapView *view, s32 player, f32 *out) {
     if (left == -1 && def->unk4C == -1 && def->top == -1) {
         return 0;
     }
-    out[0] = view->scale * (view->size * ((D_00476DD0[player].unk38[0] - left) / 100.0f));
-    out[1] = view->scale * (view->size * ((D_00476DD0[player].unk38[2] - def->top) / 100.0f));
+    out[0] = view->scale * (view->size * ((gPlayers[player].pos[0] - left) / 100.0f));
+    out[1] = view->scale * (view->size * ((gPlayers[player].pos[2] - def->top) / 100.0f));
     return 1;
 }
 #endif

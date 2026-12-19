@@ -9,7 +9,7 @@
 #include "capcom/lbnet_proto.h"
 
 extern s8 D_008B90A3[];
-void func_00542840(u8 *);
+void NetFront_ResetBackground(u8 *);
 void clear_task_busy_flag(u8 *);
 void request_modal_close_by_id_or_all_marker(s32);
 void SoftKeyboard_exit(void);
@@ -53,24 +53,24 @@ s32 PlazaTable_Get(s32);
 extern s8 D_0023C0B4;
 extern u8 D_008B9110[];
 s8 classify_member_field(void *, s32, s8, s8);
-void timeout_counter_reset(void);
-void timeout_counter_tick(void);
+void start_request_timeout(void);
+s32 wait_request_or_leave(void);
 void on_match_info_answer(NetResult);
 void clear_overlay_callback_pool(void);
-void ui_sound_play_b(s32, s32);
+void fade_screen_out(s32, s32);
 void func_0034AAE0(void);
 extern s8 D_0023C234[4];
 void load_lobby_player_textures(s32, s32, s32);
-void ui_sound_play_a(s32, s32);
+void fade_screen_in(s32, s32);
 void spawn_screen_widgets(void);
 extern s32 D_008B910C[];
 extern s8 D_008B90A5[];
 void func_005BE060(u8 *);
 void func_00821B50(s32);
-void set_top_menu_state_4(void);
+void enter_lobby_screen_mode_4(void);
 void on_logout_answer(void);
 void configure_stream_channel_level_ramp(s32, s32, s32);
-void release_audio_channel_zero_adapter(void);
+void stop_music(void);
 
 #ifdef VERSION_F2
 extern s32 D_0086BDEC[];            /* File 2 only: the floor's order at the match's end */
@@ -92,12 +92,12 @@ void reset_to_frontend_mode_11();
 void LobbyReq_EnterLevels(u16, u16, u16, void (*)(NetResult));
 void on_enter_levels_answer(NetResult);
 void stop_three_stream_channels(void);
-void net_action_if_link_ready(s32);
+void start_music_if_idle(s32);
 void enter_screen_mode(s32);
 typedef struct { s16 unk0; u8 pad2[0xA]; } ObWidgetDef;
 extern ObWidgetDef D_005ECB80[];
 s32 alloc_menu_widget_obj(ObWidgetDef *);
-extern s8 D_0062E230[];
+extern s8 gNetFront[];
 
 /* One screen layout slot: the positions of a character's five texts (x, y pairs). */
 typedef struct {
@@ -120,21 +120,22 @@ extern char D_005FE6A0[];
 void release_overlay_callback_record(NetWidget *);
 void ui_draw_set_size(s32);
 void ui_draw_set_color(s32);
-s32 get_default_char_name_table_2(s32);
+s32 get_scenario_name(s32);
 s32 lookup_id_to_index(s32);
 s32 get_alternate_character_name(s32);
 s32 sprintf(char *, const char *, ...);
-void copy_multibyte_font_pairs(char *, char *);
+void Text_WidenToDoubleByte(u8 *src, u8 *dst);
 void func_005D0330(NetWidget *w);
-void func_00542BF0(s32, s32, s8, void *);
-extern s8 D_0062E23F[];
-extern u8 D_0062E65B[];
-extern u8 D_0062E7F8[];
+void draw_lobby_text(s32, s32, s8, void *);
+extern s8 gNetFrontStep2[];
+extern u8 gNetFrontAwaitedRequest[];
+extern u8 gNetFrontServerMessage[];
 extern u8 D_0062EB91[];
 void McActInit(s32 layout);
 
 /* Opens the screen shown before the game starts: closes the keyboard and any message box, and clears the match
-   buffer. */
+   buffer.
+   Both games. */
 void start_game_start_screen(u8 *w) {
     w[0] = 5;
     w[1] = 0;
@@ -150,7 +151,7 @@ void start_game_start_screen(u8 *w) {
     w[0xF] = 0;
     w[0x10] = 0;
     w[0x11] = 0;
-    func_00542840(w);
+    NetFront_ResetBackground(w);
     w[0x443] = 2;
     clear_task_busy_flag(w);
     request_modal_close_by_id_or_all_marker(0x4C);
@@ -158,7 +159,8 @@ void start_game_start_screen(u8 *w) {
     memset(((NetListedView *)w)->match, 0, sizeof(((NetListedView *)w)->match));
 }
 
-/* Counts the timer down, then goes on to the next phase with 150 frames on it. */
+/* Counts the timer down, then goes on to the next phase with 150 frames on it.
+   Both games. */
 void wait_then_next_phase(u8 *w) {
     (*(s16 *)(w + 0x16))--;
     if (*(s16 *)(w + 0x16) < 0) {
@@ -168,7 +170,8 @@ void wait_then_next_phase(u8 *w) {
     }
 }
 
-/* The room scene's phases, by s[0xE]. */
+/* The room scene's phases, by s[0xE].
+   Both games. */
 void run_game_start_screen(u8 *w) {
     if (func_00542890(w) == 0) {
         switch ((s8)w[0xE]) {
@@ -197,14 +200,15 @@ void run_game_start_screen(u8 *w) {
     }
 }
 
-/* Takes the match information read from the lobby into the screen's room list and moves to the next phase. */
+/* Takes the match information read from the lobby into the screen's room list and moves to the next phase.
+   Both games. */
 static inline void TakeMatchInfo(NetFrontWork *w) {
     MatchInfo info;
     s8 *tail;
     s32 i;
 
-    w->unkE++;
-    w->unkF = 0;
+    w->step++;
+    w->step2 = 0;
     cnLBS_Get_MatchInfomation(&info);
     w->unk960 = info.count;
     D_0023C0B4 = info.unk1;
@@ -243,28 +247,29 @@ static inline void TakeMatchInfo(NetFrontWork *w) {
 
 /* match: with loop-invariant motion &info is hoisted out of the room loop, which the original recomputes (both
    callers of TakeMatchInfo) */
-/* Shows a message, reads the match information and takes it. */
+/* Shows a message, reads the match information and takes it.
+   Both games. */
 void read_match_info(NetFrontWork *w) {
-    switch (w->unkF) {
+    switch (w->step2) {
     case 0:
-        w->unkF++;
-        w->unk16 = 0x4C;
+        w->step2++;
+        w->countdown = 0x4C;
         create_predefined_modal_text_callback(0x62);
         break;
     case 1:
-        w->unk16--;
-        if (w->unk16 < 0) {
-            w->unkF++;
+        w->countdown--;
+        if (w->countdown < 0) {
+            w->step2++;
         }
         break;
     case 2:
-        w->unkF++;
-        timeout_counter_reset();
-        w->unk42B = BY_GAME(0x19, 0x1A);
+        w->step2++;
+        start_request_timeout();
+        w->awaitedRequest = BY_GAME(0x19, 0x1A);
         cnLBS_Read_MatchInfomation(on_match_info_answer);
         break;
     case 3:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 4:
         TakeMatchInfo(w);
@@ -276,13 +281,14 @@ void read_match_info(NetFrontWork *w) {
 }
 
 
-/* Waits a moment, closes the message and waits again before the next phase. */
+/* Waits a moment, closes the message and waits again before the next phase.
+   Both games. */
 void close_intro_message(s8 *w) {
     switch (w[0xF]) {
     case 0:
         w[0xF]++;
         *(s16 *)(w + 0x16) = 0xA;
-        ui_sound_play_b(0, 0xA);
+        fade_screen_out(0, 0xA);
         break;
     case 1:
         if (--*(s16 *)(w + 0x16) < 0) {
@@ -301,13 +307,14 @@ void close_intro_message(s8 *w) {
     }
 }
 
-/* Lists each match player's character and loads their pictures. */
+/* Lists each match player's character and loads their pictures.
+   Both games. */
 void take_match_characters(NetFrontWork *w) {
     s32 i;
 
-    switch (w->unkF) {
+    switch (w->step2) {
     case 0:
-        w->unkF++;
+        w->step2++;
         memset(D_0023C234, -1, 4);
         for (i = 0; i < w->unk960; i++) {
             if (((NetMiniData *)((NetListedView *)w)->match[i].info)->kind != 0) {
@@ -322,47 +329,48 @@ void take_match_characters(NetFrontWork *w) {
         w->unk8 = ((NetListedView *)w)->unk1AC4;
         break;
     case 1:
-        w->unkE++;
-        w->unkF = 0;
-        w->unk16 = 0xA;
-        ui_sound_play_a(0, 0xA);
+        w->step++;
+        w->step2 = 0;
+        w->countdown = 0xA;
+        fade_screen_in(0, 0xA);
         spawn_screen_widgets();
         break;
     }
 }
 
 
-/* Fades the sound out, closes the windows, logs out of the lobby server and starts the game. */
+/* Fades the sound out, closes the windows, logs out of the lobby server and starts the game.
+   Both games. */
 void leave_lobby_for_game(NetFrontWork *w) {
-    switch (w->unkF) {
+    switch (w->step2) {
     case 0:
-        w->unkF++;
+        w->step2++;
         configure_stream_channel_level_ramp(0, 0, 0x10);
         /* fallthrough */
     case 1:
-        if (--w->unk16 < 0) {
-            w->unkF++;
-            w->unk16 = 0xA;
-            ui_sound_play_b(0, 0xA);
-            release_audio_channel_zero_adapter();
+        if (--w->countdown < 0) {
+            w->step2++;
+            w->countdown = 0xA;
+            fade_screen_out(0, 0xA);
+            stop_music();
         }
         break;
     case 2:
-        if (--w->unk16 < 0) {
-            w->unkF++;
+        if (--w->countdown < 0) {
+            w->step2++;
             clear_overlay_callback_pool();
         }
         break;
     case 3:
-        if (--w->unk16 < 0) {
-            w->unkF++;
-            timeout_counter_reset();
-            w->unk42B = BY_GAME(0x1A, 0x1B);
+        if (--w->countdown < 0) {
+            w->step2++;
+            start_request_timeout();
+            w->awaitedRequest = BY_GAME(0x1A, 0x1B);
             cnLBS_LogoutLobbyServer(on_logout_answer);
         }
         break;
     case 4:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 5:
         D_008B910C[0] = 1;
@@ -374,22 +382,23 @@ void leave_lobby_for_game(NetFrontWork *w) {
         func_005BE060((u8 *)w);
         func_00821B50(0);
 #endif
-        set_top_menu_state_4();
+        enter_lobby_screen_mode_4();
         break;
     }
 }
 
-/* Reads the match information again and takes it. */
+/* Reads the match information again and takes it.
+   Both games. */
 void reread_match_info(NetFrontWork *w) {
-    switch (w->unkF) {
+    switch (w->step2) {
     case 0:
-        w->unkF++;
-        timeout_counter_reset();
-        w->unk42B = BY_GAME(0x19, 0x1A);
+        w->step2++;
+        start_request_timeout();
+        w->awaitedRequest = BY_GAME(0x19, 0x1A);
         cnLBS_Read_MatchInfomation(on_match_info_answer);
         break;
     case 1:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 2:
         TakeMatchInfo(w);
@@ -402,21 +411,22 @@ void reread_match_info(NetFrontWork *w) {
 }
 
 
-/* Does the same as leave_lobby_for_game after the match information was read again. */
+/* Does the same as leave_lobby_for_game after the match information was read again.
+   Both games. */
 void leave_lobby_after_reread(NetFrontWork *w) {
-    switch (w->unkF) {
+    switch (w->step2) {
     case 0:
-        w->unkF++;
+        w->step2++;
         configure_stream_channel_level_ramp(0, 0, 0x10);
         /* fallthrough */
     case 1:
-        w->unkF++;
-        w->unk16 = 0xA;
-        ui_sound_play_b(0, 0xA);
+        w->step2++;
+        w->countdown = 0xA;
+        fade_screen_out(0, 0xA);
         break;
     case 2:
-        if (--w->unk16 < 0) {
-            w->unkF++;
+        if (--w->countdown < 0) {
+            w->step2++;
             clear_overlay_callback_pool();
 #ifndef VERSION_F2
             clear_lobby_avatar_slots();
@@ -424,15 +434,15 @@ void leave_lobby_after_reread(NetFrontWork *w) {
         }
         break;
     case 3:
-        if (--w->unk16 < 0) {
-            w->unkF++;
-            timeout_counter_reset();
-            w->unk42B = BY_GAME(0x1A, 0x1B);
+        if (--w->countdown < 0) {
+            w->step2++;
+            start_request_timeout();
+            w->awaitedRequest = BY_GAME(0x1A, 0x1B);
             cnLBS_LogoutLobbyServer(on_logout_answer);
         }
         break;
     case 4:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 5:
         D_008B910C[0] = 1;
@@ -444,12 +454,13 @@ void leave_lobby_after_reread(NetFrontWork *w) {
         func_005BE060((u8 *)w);
         func_00821B50(0);
 #endif
-        set_top_menu_state_4();
+        enter_lobby_screen_mode_4();
         break;
     }
 }
 
-/* Runs the member notice screen's current step. */
+/* Runs the member notice screen's current step.
+   Both games. */
 void run_member_notice(u8 *o) {
     switch (*(s8 *)(o + 0xe)) {
     case 0:
@@ -473,46 +484,50 @@ void run_member_notice(u8 *o) {
     }
 }
 
-/* First step of the member notice: stops the music and plays the opening sound. */
+/* First step of the member notice: stops the music and plays the opening sound.
+   Both games. */
 void start_member_notice(u8 *w) {
     (*(s8 *)(w + 0xE))++;
-    release_audio_channel_zero_adapter();
-    ui_sound_play_b(0, 1);
+    stop_music();
+    fade_screen_out(0, 1);
 }
 
-/* Shows the member notice: the game's own message, or the server's text. */
+/* Shows the member notice: the game's own message, or the server's text.
+   Both games. */
 void open_member_notice_text(NetFrontWork *w) {
-    w->unkE++;
-    w->unk16 = 0;
+    w->step++;
+    w->countdown = 0;
     clear_overlay_callback_pool();
     enable_special_black_overlay_pass();
-    if (w->unk11 == 0) {
+    if (w->step4 == 0) {
         create_predefined_modal_text_callback(0x4A);
     } else {
         create_modal_for_tagged_text(0x14, (u8 *)w + BY_GAME(0x5C8, 0x5E4));
     }
-    w->unk16 = 0xA;
-    ui_sound_play_a(0, 0xA);
+    w->countdown = 0xA;
+    fade_screen_in(0, 0xA);
 }
 
-/* Keeps the member notice up for five seconds, or until a button is pressed after about a second. */
+/* Keeps the member notice up for five seconds, or until a button is pressed after about a second.
+   Both games. */
 void wait_member_notice(NetFrontWork *w) {
-    s16 n = w->unk16++;
+    s16 n = w->countdown++;
 
     if (n < 0x12C) {
-        if (w->unk16 < 0x4C) {
+        if (w->countdown < 0x4C) {
             return;
         }
         if (input_pressed(0x30) == 0) {
             return;
         }
     }
-    w->unkE++;
-    w->unk16 = 0xA;
-    ui_sound_play_b(0, 0xA);
+    w->step++;
+    w->countdown = 0xA;
+    fade_screen_out(0, 0xA);
 }
 
-/* Waits a moment, then closes the member notice's windows. */
+/* Waits a moment, then closes the member notice's windows.
+   Both games. */
 void end_member_notice(u8 *w) {
     if (--*(s16 *)(w + 0x16) == 0) {
         (*(s8 *)(w + 0xE))++;
@@ -520,86 +535,91 @@ void end_member_notice(u8 *w) {
     }
 }
 
-/* Leaves the member notice for the screen that enters the lobby's levels. */
+/* Leaves the member notice for the screen that enters the lobby's levels.
+   Both games. */
 void leave_member_notice(void) {
     reset_to_frontend_mode_11();
 }
 
-/* Does the same as leave_member_notice, as the notice's last step. */
+/* Does the same as leave_member_notice, as the notice's last step.
+   Both games. */
 void leave_member_notice_late(void) {
     reset_to_frontend_mode_11();
 }
 
-/* Opens the member notice screen; arg chooses between the game's message and the server's text. */
+/* Opens the member notice screen; arg chooses between the game's message and the server's text.
+   Both games. */
 void open_member_notice_screen(u8 *w, u8 arg) {
     w[0] = 8;
     w[0xE] = 0;
     w[0xF] = 0;
     w[0x10] = 0;
     w[0x11] = arg;
-    func_00542840(w);
+    NetFront_ResetBackground(w);
 }
 
-/* Closes the keyboard and goes to the screen that enters the lobby's levels. */
+/* Closes the keyboard and goes to the screen that enters the lobby's levels.
+   Both games. */
 void reset_to_frontend_mode_11(NetFrontWork *w) {
     SoftKeyboard_exit();
     w->unk0 = 0xB;
     w->unk1 = 0;
 #ifdef VERSION_F2
-    w->unkF = 0;
+    w->step2 = 0;
 #else
     if (D_008B90A3[0] == 0) {
-        w->unkF = 2;
+        w->step2 = 2;
     } else {
-        w->unkF = 0;
+        w->step2 = 0;
     }
 #endif
-    w->unkE = 0;
-    w->unk10 = 0;
-    w->unk11 = 0;
+    w->step = 0;
+    w->step3 = 0;
+    w->step4 = 0;
     w->unk12 = 0;
     w->unk13 = 0;
-    func_00542840((u8 *)w);
+    NetFront_ResetBackground((u8 *)w);
 }
 
 /* Screen 11: enters the lobby's levels (the answer in unk967 from on_enter_levels_answer), fades out for 16 frames,
-   then returns to the mode 1 entry (1) or leaves to screen mode 4 (2). Waits while func_00542890 holds it. */
+   then returns to the mode 1 entry (1) or leaves to screen mode 4 (2). Waits while func_00542890 holds it.
+   Both games. */
 void enter_lobby_levels(NetFrontWork *w) {
     if (func_00542890((u8 *)w) != 0) {
         return;
     }
-    switch (w->unkF) {
+    switch (w->step2) {
     case 0:
-        w->unkF++;
-        timeout_counter_reset();
-        w->unk42B = BY_GAME(0x1B, 0x1C);
+        w->step2++;
+        start_request_timeout();
+        w->awaitedRequest = BY_GAME(0x1B, 0x1C);
         w->unk967 = 0;
         LobbyReq_EnterLevels(0, 0, 0, on_enter_levels_answer);
         break;
     case 1:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 2:
-        ui_sound_play_b(0, 0xA);
+        fade_screen_out(0, 0xA);
         configure_stream_channel_level_ramp(0, 0, 0x10);
-        w->unkF++;
-        w->unk16 = 0x10;
+        w->step2++;
+        w->countdown = 0x10;
         break;
     case 3:
-        if (--w->unk16 < 0) {
+        if (--w->countdown < 0) {
             stop_three_stream_channels();
-            net_action_if_link_ready(BY_GAME(0x3D, 3));
-            w->unkF = 0;
+            start_music_if_idle(BY_GAME(0x3D, 3));
+            w->step2 = 0;
         }
         break;
     case 4:
         if ((s8)w->unk967 == 1) {
             w->unk0 = 1;
             w->unk1 = 0;
-            w->unkE = 0;
-            w->unkF = 0;
-            w->unk10 = 0;
-            w->unk11 = 0;
+            w->step = 0;
+            w->step2 = 0;
+            w->step3 = 0;
+            w->step4 = 0;
             w->unk12 = 0;
         } else if ((s8)w->unk967 == 2) {
             enter_screen_mode(4);
@@ -608,7 +628,8 @@ void enter_lobby_levels(NetFrontWork *w) {
     }
 }
 
-/* Creates the screen's widgets from its widget list. */
+/* Creates the screen's widgets from its widget list.
+   Both games. */
 void spawn_screen_widgets(void) {
     ObWidgetDef *d;
 
@@ -639,25 +660,26 @@ void spawn_screen_widgets(void) {
 #ifdef NON_MATCHING
 void draw_big_text(char *s, s32 x, s32 y, s32 centred, s32 width);
 
-/* Draws the selected player's name, id, ranks and counts at the slot's positions. */
+/* Draws the selected player's name, id, ranks and counts at the slot's positions.
+   Both games. */
 void func_005D0330(NetWidget *w) {
-    NetListedView *v = (NetListedView *)D_0062E230;
+    NetListedView *v = (NetListedView *)gNetFront;
     NetMiniData *m;
     s32 centred;
     NetCardPos *p;
     char buf[0x40];
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk4++;
+        w->step++;
         if (w->unk3 >= D_0062EB90[0]) {
-            w->unk1 = 0;
+            w->drawn = 0;
             release_overlay_callback_record(w);
             return;
         }
-        w->unk26 = D_005ECBE0[w->unk3 * 8 + (D_0062EB90[0] - 1) * 2];
-        w->unk26 = 1.25f * w->unk26;
-        w->unk28 = D_005ECBE2[w->unk3 * 8 + (D_0062EB90[0] - 1) * 2];
+        w->x = D_005ECBE0[w->unk3 * 8 + (D_0062EB90[0] - 1) * 2];
+        w->x = 1.25f * w->x;
+        w->y = D_005ECBE2[w->unk3 * 8 + (D_0062EB90[0] - 1) * 2];
     case 1:
         switch (D_0062EB90[0]) {
         case 1:
@@ -685,7 +707,7 @@ void func_005D0330(NetWidget *w) {
         ui_draw_set_size(0x1C);
         ui_draw_set_color(0);
         if (m->kind == 0) {
-            sprintf(buf, D_005FE678, get_default_char_name_table_2(m->id), D_005DE358[m->sub]);
+            sprintf(buf, D_005FE678, get_scenario_name(m->id), D_005DE358[m->sub]);
         } else {
             s32 i = lookup_id_to_index(m->id);
 
@@ -705,7 +727,7 @@ void func_005D0330(NetWidget *w) {
         ui_draw_set_size(0x10);
         sprintf(buf, v->match[w->unk3].name);
         draw_big_text(buf, p->pos[2], p->pos[3], centred, 0x10);
-        copy_multibyte_font_pairs(v->match[w->unk3].unk288, buf);
+        Text_WidenToDoubleByte(v->match[w->unk3].unk288, buf);
         draw_big_text(buf, p->pos[4], p->pos[5], centred, 0x10);
         sprintf(buf, D_005FE690);
         draw_big_text(buf, p->pos[6], p->pos[7], centred, 0x10);
@@ -719,7 +741,8 @@ void func_005D0330(NetWidget *w) {
 }
 #endif
 
-/* Draws s at (x, y), scaled by 1.25; centred shifts it left by half its width of width per byte. */
+/* Draws s at (x, y), scaled by 1.25; centred shifts it left by half its width of width per byte.
+   Both games. */
 void draw_big_text(char *s, s32 x, s32 y, s32 centred, s32 width) {
     s16 half;
 
@@ -729,39 +752,42 @@ void draw_big_text(char *s, s32 x, s32 y, s32 centred, s32 width) {
     if (centred) {
         x = (s16)((s16)x - half);
     }
-    func_00542BF0((s16)x, (s16)y, 0, s);
+    draw_lobby_text((s16)x, (s16)y, 0, s);
 }
 
-/* The answer to the match information request: goes on when it worked, else reads the server's message. */
+/* The answer to the match information request: goes on when it worked, else reads the server's message.
+   Both games. */
 void on_match_info_answer(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(0x19, 0x1A)) {
-        D_0062E65B[0] = 0;
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x19, 0x1A)) {
+        gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
-            D_0062E23F[0]++;
+            gNetFrontStep2[0]++;
         } else {
             D_0062EB91[0] = 1;
-            cnLBS_Get_ServerMessage(D_0062E7F8);
+            cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         }
     }
 }
 
-/* The log-out request's callback: when its answer is still awaited, moves the screen to its next step. */
+/* The log-out request's callback: when its answer is still awaited, moves the screen to its next step.
+   Both games. */
 void on_logout_answer(void) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(0x1A, 0x1B)) {
-        D_0062E65B[0] = 0;
-        D_0062E23F[0]++;
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x1A, 0x1B)) {
+        gNetFrontAwaitedRequest[0] = 0;
+        gNetFrontStep2[0]++;
     }
 }
 
 /* The callback of entering the lobby's levels: when its answer is still awaited, goes to step 4 with unk967 set to 1
-   on success, else 2. */
+   on success, else 2.
+   Both games. */
 void on_enter_levels_answer(NetResult res) {
-    NetFrontWork *w = (NetFrontWork *)D_0062E230;
+    NetFrontWork *w = (NetFrontWork *)gNetFront;
 
-    if (D_0062E230[0] != 6 && w->unk42B == BY_GAME(0x1B, 0x1C)) {
-        w->unk42B = 0;
-        w->unkF = 4;
-        w->unk10 = 0;
+    if (gNetFront[0] != 6 && w->awaitedRequest == BY_GAME(0x1B, 0x1C)) {
+        w->awaitedRequest = 0;
+        w->step2 = 4;
+        w->step3 = 0;
         if (res.val == 0) {
             w->unk967 = 1;
         } else {
@@ -770,7 +796,8 @@ void on_enter_levels_answer(NetResult res) {
     }
 }
 
-/* Puts a memory card screen's work back to its first step and prepares the card work for save layout 0. */
+/* Puts a memory card screen's work back to its first step and prepares the card work for save layout 0.
+   Both games. */
 void reset_card_screen(u8 *s) {
     s[0] = 0;
     s[1] = 0;

@@ -14,6 +14,7 @@ typedef struct TEXCTX {
     int fmt;            /* 0x14: 0 4-bit, 1 8-bit, 2 16-bit, 3 24-bit, 4 32-bit */
 } TEXCTX;
 
+/* MH1's names for the two messages "Not supported width...%d" and "Not supported height...%d". */
 extern char lit_401_0035BEB0[], lit_402_0035BEF0[];
 
 int flPS2GetTextureBuffWidth();
@@ -25,7 +26,8 @@ int flPS2GetTextureSize(int pix, int w, int h, int mips);
 void flLogOut();
 
 /* Fills a texture's entry from context c and works out its GS sizes; 0 when the width or height is not a power of two
-   from 32 to 1024. */
+   from 32 to 1024.
+   Both games. */
 // src: MH1 0x00187DF0
 int flPS2GetTextureInfoFromContext(TEXCTX *c, int mips, int handle, int owner) {
     FlTexture *t = &flTexture[(handle & 0xFFFF) - 1];

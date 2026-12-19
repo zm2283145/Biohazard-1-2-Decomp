@@ -15,14 +15,15 @@ typedef struct {
     u8 padFB9[0x1124 - 0xFB9];
     Vec3 goal;
 } GoalView;
-extern u32 D_0048AD90[];
+extern u32 gEventFlags[];
 void advance_demo_room_script_phase(Thing *t);
 void route_encoded_interaction_id_to_kind0_or_kind1_actor_placement(u8 a, Thing *t);
-void reqqueue_enqueue_16(void *q, s32 n);
+s32 enqueue_sound_bank_load();
 extern u8 D_0070C180[];
 
 /* Keeps the actor hidden until a global flag is set, then places it at its saved position, queues a request and
-   moves the demo script on. */
+   moves the demo script on.
+   File 1 only. */
 void wait_global4_then_resolve_target_enqueue(Thing *t) {
     GoalView *g = (GoalView *)t;
 
@@ -37,12 +38,12 @@ void wait_global4_then_resolve_target_enqueue(Thing *t) {
         g->mode = 0;
         t->visible = 1;
     }
-    if (D_0048AD90[0] & 4) {
+    if (gEventFlags[0] & 4) {
         t->visible = 0;
         route_encoded_interaction_id_to_kind0_or_kind1_actor_placement(0, t);
         *(Vec3 *)t->pos = g->saved;
         t->rot[1] = g->savedYaw;
-        reqqueue_enqueue_16(D_0070C180, 0xC);
+        enqueue_sound_bank_load(D_0070C180, 0xC);
         advance_demo_room_script_phase(t);
         return;
     }

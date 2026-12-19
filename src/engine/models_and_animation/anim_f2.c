@@ -6,14 +6,15 @@
 #include "model.h"
 
 FlBone *flFindGroupRoot(FlBone *n, u16 id);     /* the first bone of layer id under n, or NULL */
-s32 func_00193000(FlBone *n, u16 id);
+s32 save_layer_pose(FlBone *n, u16 id);
 
-/* Applies func_00193000 to the first bone of a layer, if the layer exists. */
-s32 func_00192FC0(FlBone *root, u16 id) {
+/* Applies save_layer_pose to the first bone of a layer, if the layer exists.
+   File 2 only. */
+s32 save_motion_layer_pose(FlBone *root, u16 id) {
     FlBone *n = flFindGroupRoot(root, id);
 
     if (n != NULL) {
-        func_00193000(n, id);
+        save_layer_pose(n, id);
     }
     return 1;
 }

@@ -17,7 +17,8 @@ typedef struct {
 } NetPiece;
 
 /* Starts the job that gets the list of files and downloads them one after another to base, reporting to cb; -1 while it
-   is already going on. */
+   is already going on.
+   Both games. */
 s32 async_request_begin(s32 base, void (*cb)()) {
     if (CnetSys_w.burst[11].state == 0) {
         D_0068770C[0] = base;
@@ -32,14 +33,16 @@ s32 async_request_begin(s32 base, void (*cb)()) {
     return -1;
 }
 
-/* The files of the download: how many and their list. */
+/* The files of the download: how many and their list.
+   Both games. */
 s32 cnLBS_Get_FileDownloadInfo(u8 *count, u8 **list) {
     *count = D_00687714[0];
     *list = D_00687718;
     return 0;
 }
 
-/* Asks for the list of files (request 0x6881); done gets the reply. Returns the request's slot, -1 if none is free. */
+/* Asks for the list of files (request 0x6881); done gets the reply. Returns the request's slot, -1 if none is free.
+   Both games. */
 // src: MH1 0x005AD7E0 (the same code as cnLBS_LogoutLobbyServer, other symbols)
 int func_005D0F80(void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);
@@ -51,7 +54,8 @@ int func_005D0F80(void (*done)()) {
     return -1;
 }
 
-/* The answer to request 0x6881: the size of each file. Each goes right after the one before. */
+/* The answer to request 0x6881: the size of each file. Each goes right after the one before.
+   Both games. */
 void read_file_sizes_answer(void) {
     s32 i;
     NetPiece *file = (NetPiece *)D_00687718;

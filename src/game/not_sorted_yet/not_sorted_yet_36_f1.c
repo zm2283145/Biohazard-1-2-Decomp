@@ -29,12 +29,12 @@ typedef struct {
 extern InteractionMarkers D_006D5DD0;
 extern f32 D_0023A814;
 extern f32 D_0023A818;
-void publish_actor_pending_interaction_code_candidate(void *o, u8 code, void *markers, s64 extra);
+void Actor_QueueReaction(void *o, u8 code, void *markers, s64 extra);
 
 /* Once per actor, copies the marker for its kind into the target and publishes its interaction code. */
-void func_00571900(MarkerOwner *t, MarkerTarget *target);
+void Char_QueueMarkerReaction(MarkerOwner *t, MarkerTarget *target);
 void Job_Clear(void *j);
-void DemoCameraRequest(s32 id, s32 bank);
+void play_bank_sound_default(s32 id, s32 bank);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 s32 resolve_resource_byte_id_table32(u8 id);
@@ -93,13 +93,16 @@ typedef struct {
     Mtx64 pose[0x80];   /* 0xB20: per model slot */
 } RoomWork;
 extern RoomWork D_00470090;
-extern u32 D_0048AD90[];
-extern u32 D_003063E0[];
+extern u32 gEventFlags[];
+extern u32 gMenuPad[];
 extern u32 D_0048C020[];
 
 #ifdef NON_MATCHING   /* the same 43 instructions in a different order: the original keeps the 8 bytes it copied from D_006D5DD0 in a3 and passes them straight on as the fourth argument, then sets up the two gp-loaded words through pointers; mine reloads them from the stack copy */
 
-void func_00571900(MarkerOwner *t, MarkerTarget *target) {
+/* Once, queues a reaction on the target with a marker position and value that depend on the job's kind (kind 10
+   uses the second entry, others the first).
+   File 1 only. */
+void Char_QueueMarkerReaction(MarkerOwner *t, MarkerTarget *target) {
     InteractionMarkers m;
     s16 value[2];
     u8 code[2][2];
@@ -113,25 +116,29 @@ void func_00571900(MarkerOwner *t, MarkerTarget *target) {
         k = (t->kind != 0xA);
         target->markerPos = m.pos[k];
         target->markerValue = value[k];
-        publish_actor_pending_interaction_code_candidate(target, code[k][0], value, *(s64 *)&m.pos[1].y);
+        Actor_QueueReaction(target, code[k][0], value, *(s64 *)&m.pos[1].y);
     }
 }
 #endif
 
-/* Puts the actor in action 1, substate 0x25 and clears its step. */
-void set_actor_primary_one_substate_twenty(Thing *t) {
+/* Puts the character in action 1, step 37 and clears its next step.
+   File 1 only. */
+void Char_StartAction1Step37(Thing *t) {
     t->act[0] = 1;
     t->act[1] = 0x25;
     t->act[2] = 0;
 }
 
-/* Calls Job_Clear with its arguments. */
-void clear_actor_category_two_record_adapter(void *j) {
+/* Ends the job: a table entry that only calls Job_Clear.
+   File 1 only. */
+void Job_ClearViaTableEntry(void *j) {
     Job_Clear(j);
 }
 
-/* Runs the 4x4 light puzzle task: pad presses move a cursor and flip a pattern of lights; all lit sets an event flag. */
-void tick_actor_category_four_4x4_xor_mask_puzzle_candidate(MaskPuzzleTask *t) {
+/* Runs the 4 by 4 light puzzle: pad presses move a cursor over the grid and flip a pattern of lights around it;
+   when all 16 are lit it sets an event flag. Times out after 900 frames and can be cancelled.
+   File 1 only. */
+void Job_RunLightPuzzle(MaskPuzzleTask *t) {
     MaskPuzzleWork *w = &t->w;
     RoomWork *rw = &D_00470090;
     s16 i;
@@ -142,10 +149,10 @@ void tick_actor_category_four_4x4_xor_mask_puzzle_candidate(MaskPuzzleTask *t) {
     f32 dy;
     f32 dz;
 
-    if (D_00477970[D_0048BF7D[0]].status & 0x20000) {
+    if (D_00477970[gGamePlayerNo[0]].status & 0x20000) {
         t->step = 7;
     }
-    if (D_0048AD90[2] & 0x40000000) {
+    if (gEventFlags[2] & 0x40000000) {
         t->step = 0xC;
     }
     switch (t->step) {
@@ -209,7 +216,7 @@ void tick_actor_category_four_4x4_xor_mask_puzzle_candidate(MaskPuzzleTask *t) {
         }
         break;
     case 3:
-        k = D_0048C01A[0] * 2;
+        k = gGameDifficulty[0] * 2;
         i = k + (random_number(0) & 1);
         w->lit = w->start[i];
         m = w->lit;
@@ -231,7 +238,7 @@ void tick_actor_category_four_4x4_xor_mask_puzzle_candidate(MaskPuzzleTask *t) {
         w->lit = 0;
         w->prevLit = 0;
         w->flip = w->toggle[w->order[t->row][t->col]];
-        k = D_0048C01A[0] * 2;
+        k = gGameDifficulty[0] * 2;
         i = k + (random_number(0) & 1);
         w->lit = w->start[i];
         w->unk48 = w->flip;
@@ -264,33 +271,33 @@ void tick_actor_category_four_4x4_xor_mask_puzzle_candidate(MaskPuzzleTask *t) {
             request_bank2_sound_remapped(0, 0x9E);
             break;
         }
-        pad = D_003063E0[0];
+        pad = gMenuPad[0];
         if (pad & 1) {
             if (--t->row <= -1) {
                 t->row = 0;
             } else {
-                DemoCameraRequest(0xB, 0);
+                play_bank_sound_default(0xB, 0);
             }
             w->flip = w->toggle[w->order[t->row][t->col]];
         } else if (pad & 2) {
             if (++t->row >= 4) {
                 t->row = 3;
             } else {
-                DemoCameraRequest(0xB, 0);
+                play_bank_sound_default(0xB, 0);
             }
             w->flip = w->toggle[w->order[t->row][t->col]];
         } else if (pad & 4) {
             if (--t->col <= -1) {
                 t->col = 0;
             } else {
-                DemoCameraRequest(0xB, 0);
+                play_bank_sound_default(0xB, 0);
             }
             w->flip = w->toggle[w->order[t->row][t->col]];
         } else if (pad & 8) {
             if (++t->col >= 4) {
                 t->col = 3;
             } else {
-                DemoCameraRequest(0xB, 0);
+                play_bank_sound_default(0xB, 0);
             }
             w->flip = w->toggle[w->order[t->row][t->col]];
         }

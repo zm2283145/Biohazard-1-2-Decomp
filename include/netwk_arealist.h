@@ -3,7 +3,7 @@
 /* NETWK.BIN: the room search screen's area lists. */
 #include "common.h"
 
-/* One list of the table D_005FFF40 (0x14A8 bytes each, 0x20 of them; D_005FFF94 says how many are in use). */
+/* One list of the table gNetAreaList (0x14A8 bytes each, 0x20 of them; D_005FFF94 says how many are in use). */
 typedef struct {
     u8 row;                         /* 0x0: the list it narrows */
     u8 lo;                          /* 0x1 */
@@ -24,7 +24,7 @@ typedef struct {
     u8 unk14AD[0x14A8 - 0x8FD - 0x1F * 0x60];
 } NetAreaList;
 
-extern NetAreaList D_005FFF40[];
+extern NetAreaList gNetAreaList[];
 extern u8 D_005FFF94[];
 
 #endif

@@ -4,14 +4,16 @@
 #include "common.h"
 #include "capcom/types_4.h"
 
-extern s32 D_0062DCD0[];
+extern s32 gNetPad[];
 extern u8 D_0062DCEA[];
 
-/* 1 when a pad bit of mask is held (D_0062DCD0), or the key that stands for the button is down: D_0062DCEA holds a key
-   code that reads as a USB keyboard usage code (0x28 Return, 0x29 Escape, 0x4F to 0x52 the arrows). Only the first
-   button of mask in the order below is tried against the key. */
+/* 1 when a pad bit of mask is held (gNetPad), or the key that stands for the button is down: D_0062DCEA holds a key
+   code that reads as a USB keyboard usage code (0x28 Return, 0x29 Escape, 0x4F to 0x52 the arrows).
+   @bug: only the first button group of mask in the order below is tried against the key, so a mask with two groups
+   (such as 0x30, confirm and cancel) never tests the second one's key; input_pressed in File 1 does the same.
+   File 2 only. */
 s32 test_requested_held_menu_input_mask(s32 mask) {
-    if (D_0062DCD0[0] & mask) {
+    if (gNetPad[0] & mask) {
         return 1;
     }
     if (mask & 0x20) {

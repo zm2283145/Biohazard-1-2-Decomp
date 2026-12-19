@@ -32,7 +32,7 @@ typedef struct {
     s16 unk12;          /* 0x12 */
 } EffectDef;
 
-/* (weapon flags, D_006E5940: 0x1E0 its class) */
+/* (weapon flags, gWeapons: 0x1E0 its class) */
 typedef struct {
     u32 flags;
     u8 unk4[0x40];
@@ -63,49 +63,51 @@ extern f32 D_00239D10;
 
 /* An effect shows while the room matrix it follows (unk30) is drawn. */
 
-extern EffWeapon D_006E5940[];
+extern EffWeapon gWeapons[];
 extern SetSlotByte D_0071A031[];        /* an enemy set slot's thing */
 extern ThingByte D_004001F1[];          /* a thing's bone others aim at (0x551) */
-extern Thing D_003FFCA0[50];
+extern Thing gEnemyPool[50];
 extern EffectKindF D_006D5660[];
-void tick_owner_floor_effect(Obj250L *p);
+void Effect_SpawnUnderOwnerPeriodically(Obj250L *p);
 void update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate(Obj250L *p);
 void func_005B99B0(Obj250L *p);
 s16 get_resource_action_class_as_signed_byte_adapter_candidate(s32 slot);
 ItemInfo *ItemSlot_GetInfo(s32 i);
 u8 select_actor_inventory_slot_compatible_with_resource_candidate(DrawObjFull *o, s32 slot, s32 kind);
 s32 single_actor_special_reason_or_slot_flag(DrawObjFull *o);
-void func_00346E40(DrawObjFull *o, s32 bone, Thing *t, u8 at, s16 *angle);
-void func_00346BB0(s16 *v, s32 to, s32 step);
+void get_angles_between_bones();
+s32 Angle_TurnToward(s16 *cur, s16 to, s16 step);
 void func_00554810(Obj250L *p);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(Obj250L *e);
 void create_orange_light_task(void *owner, Vec3 *pos);
-Obj250L *func_00620280(Obj250L *at, u8 list, s8 where);
-Obj250L *create_render_work_for_resolved_resource_candidate(s16 id);
-void initialize_render_work_child_matrix_records_candidate(Obj250L *p, EffectDef *def, EffectPartDef *parts, s32 mask);
-void select_render_work_resource_variant_candidate(Obj250L *p, u16 id, s16 variant);
-void resolve_global_scene_track_header_and_relative_group_pointer(s32 unused, void **out, s32 n);
-Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
-Obj250L *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
+Obj250L *Effect_Alloc(Obj250L *at, u8 list, s8 where);
+Obj250L *Effect_AllocForId(s16 id);
+void Effect_InitParts(Obj250L *p, EffectDef *def, EffectPartDef *parts, s32 mask);
+void Effect_SelectVariant(Obj250L *p, u16 id, s16 variant);
+void Effect_FindDefinition(s32 unused, void **out, s32 n);
+Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
+Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
 
-/* (A poisoned player) its effect. */
+/* (A poisoned player) its effect.
+   Both games. */
 void construct_context_attached_type15_effect_with_random_counter_candidate(DrawObjFull *player) {
     Obj250L *p;
 
-    if ((p = create_render_work_for_resolved_resource_candidate(7)) != NULL) {
-        select_render_work_resource_variant_candidate(p, 7, -1);
-        p->unk0 = 1;
-        p->unk1 = 0;
-        p->update = tick_owner_floor_effect;
+    if ((p = Effect_AllocForId(7)) != NULL) {
+        Effect_SelectVariant(p, 7, -1);
+        p->active = 1;
+        p->visible = 0;
+        p->update = Effect_SpawnUnderOwnerPeriodically;
         p->draw = D_00341EB0;
         p->kind = 0x15;
         p->unk4 = 0;
         p->target = player;
-        p->unkC = (s16)random_number(1) & 0xF;
+        p->timer0 = (s16)random_number(1) & 0xF;
     }
 }
 
-/* The effects some items carry (a glow and the like), started on their thing o. */
+/* The effects some items carry (a glow and the like), started on their thing o.
+   File 1 only. */
 void func_005AEA90(ItemObj *o, s8 quiet) {
     Mat44 m;
     f32 ofs[3];
@@ -134,31 +136,35 @@ void func_005AEA90(ItemObj *o, s8 quiet) {
     switch (o->id) {
     case 0x72:
         ofs[1] = D_00239CE8;
-        e = create_child_render_work_and_optional_parent_matrix_candidate(&m, ofs, 0, 0x27, 0, 0x1A193, update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
+        e = Effect_Spawn(&m, ofs, 0, 0x27, 0, 0x1A193,
+                update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
         kind = 0;
         n = 1;
         break;
     case 0x3200:
         ofs[1] = -1.0f;
-        e = create_child_render_work_and_optional_parent_matrix_candidate(&m, ofs, 0xFFFF, 0x7F, 0, 0x1A193, update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
+        e = Effect_Spawn(&m, ofs, 0xFFFF, 0x7F, 0, 0x1A193,
+                update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
         kind = 6;
         n = 1;
         if (quiet == 0) {
-            e->unk10 = e->unkE;
-            e->unkE = 2;
+            e->timer2 = e->timer1;
+            e->timer1 = 2;
         }
         break;
     case 0x1C:
         ofs[1] = D_00239D00;
         ofs[2] = D_00239D04;
-        e = create_child_render_work_and_optional_parent_matrix_candidate(&m, ofs, 0, 0x44, 0, 0x1A193, update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
+        e = Effect_Spawn(&m, ofs, 0, 0x44, 0, 0x1A193,
+                update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
         kind = 3;
         n = 0xE;
         break;
     case 0x1D:
         ofs[1] = D_00239D08;
         ofs[2] = 3.5f;
-        e2 = create_child_render_work_and_optional_parent_matrix_candidate(&m, ofs, 0, 0x40, 0, 0x1A193, update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
+        e2 = Effect_Spawn(&m, ofs, 0, 0x40, 0, 0x1A193,
+                update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
         if (e2 != NULL) {
             e2->target = o;
             e2->unk1FF = 4;
@@ -167,21 +173,24 @@ void func_005AEA90(ItemObj *o, s8 quiet) {
         }
         ofs[1] = D_00239D00;
         ofs[2] = D_00239D04;
-        e = create_child_render_work_and_optional_parent_matrix_candidate(&m, ofs, 0x20, 0x3F, 0, 0x1A193, update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
+        e = Effect_Spawn(&m, ofs, 0x20, 0x3F, 0, 0x1A193,
+                update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
         kind = 3;
         n = 0x4E;
         break;
     case 0x135:
         ofs[1] = D_00239D00;
         ofs[2] = D_00239D04;
-        e = create_child_render_work_and_optional_parent_matrix_candidate(&m, ofs, 0, 0x43, 0, 0x1A193, update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
+        e = Effect_Spawn(&m, ofs, 0, 0x43, 0, 0x1A193,
+                update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
         kind = 3;
         n = 0xE;
         break;
     case 0x75:
         ofs[0] = D_00239D0C;
         ofs[1] = D_00239D10;
-        e = create_child_render_work_and_optional_parent_matrix_candidate(&m, ofs, 0, 0x91, 0, 0x1A193, update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
+        e = Effect_Spawn(&m, ofs, 0, 0x91, 0, 0x1A193,
+                update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate);
         kind = 5;
         if (e != NULL) {
             e->unkEC = 10.0f;
@@ -198,17 +207,18 @@ void func_005AEA90(ItemObj *o, s8 quiet) {
     }
 }
 
-/* Starts t's effect n (a kind 0x32 effect following t), except for type 1's flagged variants. */
+/* Starts t's effect n (a kind 0x32 effect following t), except for type 1's flagged variants.
+   Both games. */
 void construct_actor_attached_type32_effect_unless_definition_excludes_candidate(Thing *t, s8 n) {
     Obj250L *p;
 
-    if (t->kind == 1 && D_00357500[1].defs[t->def].unk5 == 1) {
+    if (t->kind == 1 && gThingKinds[1].defs[t->def].unk5 == 1) {
         return;
     }
-    p = func_00620280(NULL, 0, 1);
+    p = Effect_Alloc(NULL, 0, 1);
     if (p != NULL) {
-        p->unk0 = 1;
-        p->unk1 = 0;
+        p->active = 1;
+        p->visible = 0;
         p->update = func_005B99B0;
         p->draw = D_00341EB0;
         p->kind = 0x32;
@@ -218,22 +228,23 @@ void construct_actor_attached_type32_effect_unless_definition_excludes_candidate
 }
 
 /* Whether o can load the weapon in slot now (not full, and ammunition of its kinds at hand,
-   select_actor_inventory_slot_compatible_with_resource_candidate). */
+   select_actor_inventory_slot_compatible_with_resource_candidate).
+   Both games. */
 s32 test_resource_below_capacity_and_available_compatible_inventory_quantity(DrawObjFull *o, s32 slot) {
     u16 w = get_resource_action_class_as_signed_byte_adapter_candidate(slot);
     s16 n;
 
-    if (o->unkBA0 & 8) {
+    if (o->status & 8) {
         return 0;
     }
     if (slot == 0) {
         return 0;
     }
-    n = D_003967D0[slot & 0xFF].unk24;
+    n = gRoomItems[slot & 0xFF].count;
     if (!(n < ItemSlot_GetInfo(slot)->max)) {
         return 0;
     }
-    switch (D_006E5940[w].flags & 0x1E0) {
+    switch (gWeapons[w].flags & 0x1E0) {
     case 0x20:
     case 0x40:
         if (select_actor_inventory_slot_compatible_with_resource_candidate(o, slot, 0xC) != 0xFF) {
@@ -255,7 +266,7 @@ s32 test_resource_below_capacity_and_available_compatible_inventory_quantity(Dra
 #ifdef VERSION_F2
 Thing *func_0063E0D0(u8 slot);
 
-void func_00346CD0(s16 *angle, f32 *from, f32 *to);
+void Geom_PitchAndHeadingTo(s16 *angle, f32 *from, f32 *to);
 
 void Angle_Ease(s16 *out, s16 *v, s16 *to, f32 a, f32 b);
 #endif
@@ -265,7 +276,8 @@ void Angle_Ease(s16 *out, s16 *v, s16 *to, f32 a, f32 b);
    smooth, else set to +-0x2000; a computer partner (offline) aims at its target's thing (0xCDC, an enemy set slot)
    instead, within +-0x2000. File 2 aims that way at the target for our player too while button 0x800 is held,
    easing toward it (from the model's bone 0x84C to the thing's bone 0x551, 80 lower for weapons with flag
-   0x1000000). */
+   0x1000000).
+   File 2 only. */
 #ifdef VERSION_F2
 void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth) {
     f32 from[3];
@@ -278,17 +290,17 @@ void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth
     if (o->type == 1) {
         return;
     }
-    if (o->kind != D_0048BF60.unk1D) {
+    if (o->kind != gGame.playerNo) {
         return;
     }
-    if (is_idle() == 1 && o->unkB9C && single_actor_special_reason_or_slot_flag(o)) {
-        o->unkBC8 = 0;
+    if (is_session_offline() == 1 && o->prevCondition && single_actor_special_reason_or_slot_flag(o)) {
+        o->aimPitch = 0;
         return;
     }
     if (o->unkCDC != 0xFF) {
         t = func_0063E0D0(o->unkCDC);
     }
-    if ((is_idle() == 1 && o->unkB9C) || (o->ctrl.cur & 0x800)) {
+    if ((is_session_offline() == 1 && o->prevCondition) || (o->ctrl.cur & 0x800)) {
         if (t != NULL && t->active != 0) {
             *(Vec3 *)from = *(Vec3 *)(*(u8 **)((u8 *)o->model + 0x84C) + 0x30);
             if (t->model == NULL) {
@@ -302,16 +314,16 @@ void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth
                 }
                 *(Vec3 *)to = *(Vec3 *)b;
             }
-            if (ItemSlot_GetInfo(o->unkC7C)->flags & 0x1000000) {
+            if (ItemSlot_GetInfo(o->handItem)->flags & 0x1000000) {
                 to[1] -= 80.0f;
             }
-            func_00346CD0(angle, from, to);
-            Angle_Ease(&o->unkBC8, &o->unkBC8, angle, 1.0f, 4.0f);
-            if (o->unkBC8 > 0x2000) {
-                o->unkBC8 = 0x2000;
+            Geom_PitchAndHeadingTo(angle, from, to);
+            Angle_Ease(&o->aimPitch, &o->aimPitch, angle, 1.0f, 4.0f);
+            if (o->aimPitch > 0x2000) {
+                o->aimPitch = 0x2000;
             }
-            if (o->unkBC8 < -0x2000) {
-                o->unkBC8 = -0x2000;
+            if (o->aimPitch < -0x2000) {
+                o->aimPitch = -0x2000;
             }
         }
         return;
@@ -319,31 +331,33 @@ void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth
     if (smooth) {
         switch (o->ctrl.cur & 3) {
         case 1:
-            func_00346BB0(&o->unkBC8, 0x1FFF, 0x492);
+            Angle_TurnToward(&o->aimPitch, 0x1FFF, 0x492);
             break;
         case 2:
-            func_00346BB0(&o->unkBC8, -0x1FFF, 0x492);
+            Angle_TurnToward(&o->aimPitch, -0x1FFF, 0x492);
             break;
         default:
-            func_00346BB0(&o->unkBC8, 0, 0xAAA);
+            Angle_TurnToward(&o->aimPitch, 0, 0xAAA);
             break;
         }
     } else {
         switch (o->ctrl.cur & 3) {
         case 1:
-            o->unkBC8 = 0x2000;
+            o->aimPitch = 0x2000;
             break;
         case 2:
-            o->unkBC8 = -0x2000;
+            o->aimPitch = -0x2000;
             break;
         default:
-            o->unkBC8 = 0;
+            o->aimPitch = 0;
             break;
         }
     }
 }
 #else
 /* NOT USED BY FILE 2: its own is in game/player/player_38_f2.c. */
+/* NOT USED BY FILE 2: its own is in game/player/player_38_f2.c.
+   File 1 only. */
 void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth) {
     s16 angle[4];
 
@@ -355,31 +369,31 @@ void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth
         return;
     }
 
-    if (o->kind != D_0048BF60.unk1D) {
+    if (o->kind != gGame.playerNo) {
         return;
     }
 
-    if (is_idle() == 1 && o->isNpc) {
+    if (is_session_offline() == 1 && o->isNpc) {
         if (single_actor_special_reason_or_slot_flag(o)) {
-            o->unkBC8 = 0;
+            o->aimPitch = 0;
 
             return;
         }
 
-        if (o->unkCDC != 0xFF && (k = D_0071A031[o->unkCDC].v, t = &D_003FFCA0[k], t->active != 0)) {
-            func_00346E40(o, 0xB, t, D_004001F1[k].v, angle);
+        if (o->unkCDC != 0xFF && (k = D_0071A031[o->unkCDC].v, t = &gEnemyPool[k], t->active != 0)) {
+            get_angles_between_bones(o, 0xB, t, D_004001F1[k].v, angle);
 
-            o->unkBC8 = angle[0];
+            o->aimPitch = angle[0];
 
-            if (o->unkBC8 > 0x2000) {
-                o->unkBC8 = 0x2000;
+            if (o->aimPitch > 0x2000) {
+                o->aimPitch = 0x2000;
             }
 
-            if (o->unkBC8 < -0x2000) {
-                o->unkBC8 = -0x2000;
+            if (o->aimPitch < -0x2000) {
+                o->aimPitch = -0x2000;
             }
         } else {
-            o->unkBC8 = 0;
+            o->aimPitch = 0;
         }
 
         return;
@@ -388,34 +402,34 @@ void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth
     if (smooth) {
         switch (o->ctrl.cur & 3) {
         case 1:
-            func_00346BB0(&o->unkBC8, 0x1FFF, 0x492);
+            Angle_TurnToward(&o->aimPitch, 0x1FFF, 0x492);
 
             break;
 
         case 2:
-            func_00346BB0(&o->unkBC8, -0x1FFF, 0x492);
+            Angle_TurnToward(&o->aimPitch, -0x1FFF, 0x492);
 
             break;
 
         default:
-            func_00346BB0(&o->unkBC8, 0, 0xAAA);
+            Angle_TurnToward(&o->aimPitch, 0, 0xAAA);
 
             break;
         }
     } else {
         switch (o->ctrl.cur & 3) {
         case 1:
-            o->unkBC8 = 0x2000;
+            o->aimPitch = 0x2000;
 
             break;
 
         case 2:
-            o->unkBC8 = -0x2000;
+            o->aimPitch = -0x2000;
 
             break;
 
         default:
-            o->unkBC8 = 0;
+            o->aimPitch = 0;
 
             break;
         }
@@ -425,7 +439,8 @@ void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth
 
 /* Moves t by its unkC0 vector turned by its rotation. */
 
-/* Sets effect p up as kind 0xF, entry k of D_006D5660 (with b), for owner. */
+/* Sets effect p up as kind 0xF, entry k of D_006D5660 (with b), for owner.
+   Both games. */
 void func_00554740(Obj250L *p, s32 k, s32 b, DrawObjFull *owner) {
     void *def[2];
 
@@ -435,26 +450,27 @@ void func_00554740(Obj250L *p, s32 k, s32 b, DrawObjFull *owner) {
     p->update = func_00554810;
     p->draw = NULL;
     p->unk32[0] = 0;
-    p->unk32[1] = owner->unkB98;
+    p->unk32[1] = owner->character;
     p->flags = D_006D5660[k].flags;
     p->target = owner;
-    select_render_work_resource_variant_candidate(p, D_006D5660[k].id, 0);
-    resolve_global_scene_track_header_and_relative_group_pointer((s32)p, def, (u16)p->unk206);
-    initialize_render_work_child_matrix_records_candidate(p, def[0], def[1], (p->flags & 0x800) ? 0 : -1);
+    Effect_SelectVariant(p, D_006D5660[k].id, 0);
+    Effect_FindDefinition((s32)p, def, (u16)p->unk206);
+    Effect_InitParts(p, def[0], def[1], (p->flags & 0x800) ? 0 : -1);
     FIELD(p, void *, 0x98) = owner;
 }
 
 /* An effect's update: step 0 takes its owner's position as its offset and waits 10 frames in
-   step 1, then clear_pose_work_active_and_render_flags_then_return_pool_record. */
+   step 1, then clear_pose_work_active_and_render_flags_then_return_pool_record.
+   Both games. */
 void func_00553300(Obj250L *e) {
-    switch (e->unk8[0]) {
+    switch (e->act[0]) {
     case 0:
-        e->unk8[0]++;
-        e->unkC = 10;
-        *(Vec3 *)e->ofs = *(Vec3 *)FIELD(e, DrawObjFull *, 0x28)->unk38;
+        e->act[0]++;
+        e->timer0 = 10;
+        *(Vec3 *)e->ofs = *(Vec3 *)FIELD(e, DrawObjFull *, 0x28)->pos;
         break;
     case 1:
-        if (--e->unkC <= 0) {
+        if (--e->timer0 <= 0) {
             clear_pose_work_active_and_render_flags_then_return_pool_record(e);
         }
         break;
@@ -462,34 +478,37 @@ void func_00553300(Obj250L *e) {
 }
 
 /* An effect's update: step 0 lowers its z by 400; step 1 counts unkC down while unk116 is
-   clear. */
+   clear.
+   Both games. */
 void func_00553990(Obj250L *e) {
-    switch (e->unk8[0]) {
+    switch (e->act[0]) {
     case 0:
-        e->unk8[0]++;
+        e->act[0]++;
         e->pos.z -= 400.0f;
         break;
     case 1:
         if (FIELD(e, u8, 0x116) == 0) {
-            e->unkC--;
+            e->timer0--;
         }
         break;
     }
 }
 
 /* An effect's update: step 0 hides it, makes effect 0x55 at its position and tells its owner
-   (create_orange_light_task); after 0x4B frames it sets bit 0 of unk115 and clear_pose_work_active_and_render_flags_then_return_pool_record. */
+   (create_orange_light_task); after 0x4B frames it sets bit 0 of unk115 and clear_pose_work_active_and_render_flags_then_return_pool_record.
+   Both games. */
 void spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work(Obj250L *e) {
-    if (e->unk8[0] == 0) {
-        e->unk8[0] = 1;
-        e->unk1 = 0;
-        create_child_render_work_with_default_callback_tail_adapter_candidate(NULL, &e->pos.x, D_006DE480[0x55], 0x55, 0, 0x1A193);
-        e->unk12 = 0x4B;
-        e->unkC = 0x4B;
+    if (e->act[0] == 0) {
+        e->act[0] = 1;
+        e->visible = 0;
+        Effect_SpawnStandard(NULL, &e->pos.x, gEffectMasks[0x55],
+                0x55, 0, 0x1A193);
+        e->timer3 = 0x4B;
+        e->timer0 = 0x4B;
         create_orange_light_task(FIELD(e, void *, 0x28), &e->pos);
     }
-    if (e->unkC-- < 0) {
-        e->unk8[0]++;
+    if (e->timer0-- < 0) {
+        e->act[0]++;
         FIELD(e, u8, 0x115) |= 1;
         clear_pose_work_active_and_render_flags_then_return_pool_record(e);
     }

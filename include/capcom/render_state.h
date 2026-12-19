@@ -119,7 +119,8 @@
 #define RS_CMP_ALWAYS 7
 
 /* RS_ALPHA_REF's value for an opaque draw: texels with less alpha are cut
- * out. A faded draw sets 0 instead, so that every texel passes. */
+ * out. The drawing code's draws (fades, the logo, the font) pass RS_CMP_NOTEQUAL with the reference 0: every texel but
+ * one of alpha 0 is drawn. */
 #define RS_ALPHA_REF_OPAQUE 0xC0
 
 /*
@@ -162,7 +163,7 @@ typedef struct GsViewport {
 } GsViewport;
 
 s32 Packet_SetMode2Ok(void);
-s32 Gs_ResetState(void);
+s32 Gs_InitRenderState(void);
 s32 Gs_SetState(u8 reg, u32 value);
 s32 Gs_GetState(u8 reg);
 void Gs_SetBgColor(s32 color);

@@ -15,17 +15,18 @@ typedef struct {
     u8 pad6A[0x100 - 0x6A];
     u8 player; /* 0x100 */
 } ItemJob;
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern u32 D_0048AC10[];
 void Job_Clear(void *j);
 void destroy_first_matching_inventory_content(DrawObjFull *rec, s32 id);
 
 /* Removes the item the job names from its player's inventory, raises the flag the job's first value names, then ends
-   the job. */
+   the job.
+   File 2 only. */
 void func_006E71D0(ItemJob *job) {
     u32 id;
 
-    destroy_first_matching_inventory_content(&D_00476DD0[job->player], job->item);
+    destroy_first_matching_inventory_content(&gPlayers[job->player], job->item);
     id = job->flagBit;
     D_0048AC10[id >> 5] |= 1 << (id & 0x1F);
     Job_Clear(job);

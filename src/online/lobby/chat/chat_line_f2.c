@@ -1,6 +1,6 @@
 /* FILE 2 ONLY | online > lobby > chat > chat_line_f2.c */
 /* NETWK.BIN, File 2: the chat line of the lobby and the chat log's line widgets (File 1's
-   func_005A7CE0 in the shared online_results_and_rankings_short.c keeps its text and flags elsewhere). */
+   run_chat_line in the shared online_results_and_rankings_short.c keeps its text and flags elsewhere). */
 #include "common.h"
 #include "capcom/types_4.h"
 #include "netwk_front.h"
@@ -12,7 +12,7 @@
 
 extern s8 D_0062DE03[], D_0062DE04[], D_0062E777[];
 extern char D_0062E354[];
-extern s32 D_0062DCD0[], D_0062DCD8[], D_0062DCE0[];
+extern s32 gNetPad[], D_0062DCD8[], D_0062DCE0[];
 s8 SoftKeyboard_alive_check(void);
 void SoftKeyboard_pos_set(f32, s16);
 void SoftKeyboard_set(s32, u8, u16, char *);
@@ -26,17 +26,19 @@ s32 input_pressed(s32);
 
 void update_chat_row_markers(NetWidget *);
 
-/* Sends the typed line as a chat message; the first byte of the lobby's work says where to. */
+/* Sends the typed line as a chat message; the first byte of the lobby's work says where to.
+   File 2 only. */
 static inline void SendChat(void) {
-    Chat_Send(D_0062E230[0], D_0062E354, (u16)strlen(D_0062E354));
+    Chat_Send(gNetFront[0], D_0062E354, (u16)strlen(D_0062E354));
 }
 
 /* Runs the lobby's chat line each frame. While the on-screen keyboard is open it returns 1: when the keyboard
    returns 0 with a line typed, the line is sent and the keyboard closes; when it returns 1 (entered), the line is
    first passed through the banned-word mask and sent unless it is blank; a cancel just closes the keyboard.
    Otherwise one button shows or hides the chat window and cancel hides it; it returns 1 when cancel hid the window,
-   else whether the window is shown. */
-s32 func_005A7CE0(void) {
+   else whether the window is shown.
+   File 2 only. */
+s32 run_chat_line(void) {
     if (D_0062DE03[0] != 0) {
         if (D_0062DE04[0] == 0) {
             D_0062DE04[0]++;
@@ -50,7 +52,7 @@ s32 func_005A7CE0(void) {
                 D_0062DE04[0] = 0;
                 return 1;
             }
-            switch ((s8)SoftKeyboard_move(D_0062E354, D_0062DCD0[0], D_0062DCD8[0] | D_0062DCE0[0])) {
+            switch ((s8)SoftKeyboard_move(D_0062E354, gNetPad[0], D_0062DCD8[0] | D_0062DCE0[0])) {
             case 0:
                 if (strlen(D_0062E354) != 0) {
                     SendChat();
@@ -89,7 +91,8 @@ s32 func_005A7CE0(void) {
     return D_0062E777[0];
 }
 
-/* Makes the chat log's line widgets: 10, 5 or 11 by side. */
+/* Makes the chat log's line widgets: 10, 5 or 11 by side.
+   File 2 only. */
 void chatlog_spawn_line_objs(s32 side) {
     NetWidget *w;
     s32 i;
@@ -111,10 +114,10 @@ void chatlog_spawn_line_objs(s32 side) {
         if (w == 0) {
             break;
         }
-        w->unk0 = 1;
-        w->unk1 = 0;
-        w->unk2 = side;
+        w->inUse = 1;
+        w->drawn = 0;
+        w->channel = side;
         w->unk3 = i;
-        w->unkC = update_chat_row_markers;
+        w->task = update_chat_row_markers;
     }
 }

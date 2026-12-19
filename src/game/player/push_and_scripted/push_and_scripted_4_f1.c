@@ -42,21 +42,22 @@ void request_bank1_sound_no_owner(f32 *pos, s32 id);
 void emit_model_node_audio_selected_by_kind_and_surface_table_candidate(DrawObjFull *o, s32 a);
 
 /* Plays the motion D_006DC4A0 names and goes on to step 0x10 when it ends; entered at sub-step 5, it goes on to step
-   0xF at frame 40. */
+   0xF at frame 40.
+   File 1 only. */
 void actor_action_two_state17_frame40(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x41;
+        o->motionKind = 0x41;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBC8 = 0;
+        o->aimPitch = 0;
         if (is_locally_controlled_actor(o) == 1) {
             D_00389660[0]++;
         }
@@ -100,9 +101,10 @@ void actor_action_two_state17_frame40(DrawObjFull *o) {
     }
 }
 
-/* Walks to a spot and heading, waits there for a set number of frames, then walks on for a set distance and stands. */
+/* Walks to a spot and heading, waits there for a set number of frames, then walks on for a set distance and stands.
+   File 1 only. */
 void align_scripted_target_wait_then_move(DrawObjFull *o) {
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[3] = 0;
@@ -110,32 +112,32 @@ void align_scripted_target_wait_then_move(DrawObjFull *o) {
     switch (o->act[3]) {
     case 0:
         o->act[3]++;
-        o->unk54F = 0x38;
+        o->motionKind = 0x38;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkC34[0] = o->unkABC[0];
-        o->unkC34[2] = o->unkABC[2];
-        o->unkC34[1] = o->unk38[1];
-        o->unkC4C = o->unkAC8;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
         o->act[2] = 0;
         Char_StepToDoorSpot(o, 0);
         break;
     case 1:
         if (Char_StepToDoorSpot(o, 0)) {
             o->act[3] = 2;
-            o->unk54F = 0x40;
+            o->motionKind = 0x40;
         }
         break;
     case 2:
-        o->unk54F = 0x40;
-        *(Vec3 *)o->unk38 = *(Vec3 *)o->unkC34;
-        o->unk92 = o->unkC4C;
-        o->unkBA8 = 1.0f;
+        o->motionKind = 0x40;
+        *(Vec3 *)o->pos = *(Vec3 *)o->moveStart;
+        o->unk92 = o->moveHeading;
+        o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
         o->act[2] = 0;
-        o->unkC40[2] = o->unkACC;
-        o->unkC = FIELD(o, s16, 0xAEA);
-        if (o->unkC == 0) {
+        o->moveSum[2] = o->walkOn;
+        o->timer0 = FIELD(o, s16, 0xAEA);
+        if (o->timer0 == 0) {
             o->act[3] = 4;
             break;
         }
@@ -144,18 +146,18 @@ void align_scripted_target_wait_then_move(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 3:
-        if (o->unkC == 0) {
+        if (o->timer0 == 0) {
             o->act[3]++;
         } else {
-            o->unkC--;
+            o->timer0--;
         }
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         break;
     case 4:
         Char_StepWalk(o);
-        o->unkC40[2] -= FIELD(o, f32, 0x4EC);
-        if (o->unkC40[2] <= 0.0f) {
-            o->unk54F = 0;
+        o->moveSum[2] -= o->rootMove[2];
+        if (o->moveSum[2] <= 0.0f) {
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -170,15 +172,16 @@ void align_scripted_target_wait_then_move(DrawObjFull *o) {
 }
 
 /* Plays the motion D_006E77E0 names, with sound 0x28 at the frame given for the character's motion set and
-   condition, then stands. */
+   condition, then stands.
+   File 1 only. */
 void play_visual3f_motion2034_and_emit_sound(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x3F;
+        o->motionKind = 0x3F;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -192,15 +195,15 @@ void play_visual3f_motion2034_and_emit_sound(DrawObjFull *o) {
         break;
     case 2:
         if (animation_event_crosses_frame_candidate_00543460(
-                o, 0, D_006E76F0[(u8)o->unkB99].e[o->unkB9B].frame, 1.0f)) {
-            request_bank1_sound_no_owner(o->unk38, 0x28);
+                o, 0, D_006E76F0[(u8)o->motionGroup].e[o->condition].frame, 1.0f)) {
+            request_bank1_sound_no_owner(o->pos, 0x28);
         }
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
             o->act[2]++;
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -214,13 +217,14 @@ void play_visual3f_motion2034_and_emit_sound(DrawObjFull *o) {
 }
 
 /* Plays the motion that ends an interaction (steps 0x92 to 0x95, another one when in danger), then stands; the first
-   two also make a sound and log event 0x12 for our player. */
+   two also make a sound and log event 0x12 for our player.
+   File 1 only. */
 void play_visual33_exit_descriptors(DrawObjFull *o) {
     u16 v;
 
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -233,7 +237,7 @@ void play_visual33_exit_descriptors(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x33;
+        o->motionKind = 0x33;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -246,15 +250,15 @@ void play_visual33_exit_descriptors(DrawObjFull *o) {
         case 0x92:
             v = 2;
             emit_model_node_audio_selected_by_kind_and_surface_table_candidate(o, 0);
-            if (is_locally_controlled_actor(o) == 1 && o->unkAB9 != 0x2C) {
-                func_0034B7D0(0x12, 0, 0);
+            if (is_locally_controlled_actor(o) == 1 && o->doorAction != 0x2C) {
+                Log_EventRecordWithValues(0x12, 0, 0);
             }
             break;
         case 0x93:
             v = 7;
             emit_model_node_audio_selected_by_kind_and_surface_table_candidate(o, 0);
-            if (is_locally_controlled_actor(o) == 1 && o->unkAB9 != 0x2C) {
-                func_0034B7D0(0x12, 0, 0);
+            if (is_locally_controlled_actor(o) == 1 && o->doorAction != 0x2C) {
+                Log_EventRecordWithValues(0x12, 0, 0);
             }
             break;
         case 0x94:
@@ -264,7 +268,7 @@ void play_visual33_exit_descriptors(DrawObjFull *o) {
             v = 7;
             break;
         }
-        v += o->unkB9B == 2 ? 2 : 0;
+        v += o->condition == 2 ? 2 : 0;
         Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC270 + v * 8);
         break;
     case 2:
@@ -273,7 +277,7 @@ void play_visual33_exit_descriptors(DrawObjFull *o) {
         }
         break;
     case 0xFF:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;

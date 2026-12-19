@@ -88,12 +88,12 @@ extern f32 D_00239D30;
 extern u8 D_00713FC0[][0x800];
 
 f32 Key_Interpolate(LightKey *keys, s32 frame, s32 n);
-void release_render_work_child_matrix_records_candidate(Obj250L *p);
-s32 sample_child_transform_into_matrix_work_candidate(Obj250L *e, void *part, s32 id);
-void sample_and_scale_piece_type_eleven_channels_by_supplied_float(PieceOwner *e, PieceState *part, f32 s);
-void adjust_child_position_relative_to_camera_candidate(Obj250L *o, EffectPart *part, f32 s);
-void rotate_vector_by_low16_turn_angle_about_y_candidate(f32 *v, s32 angle);
-void Eff_OffsetFromActorOrJoint(f32 *out, Character *actor, s32 node, f32 x, f32 z);
+void Effect_ReleaseParts(Obj250L *p);
+s32 Effect_SamplePartPose(Obj250L *e, void *part, s32 id);
+void Effect_SamplePartChannel11(PieceOwner *e, PieceState *part, f32 s);
+void Effect_PushPartTowardCamera(Obj250L *o, EffectPart *part, f32 s);
+void Vec3_RotateAroundY(f32 *v, s32 angle);
+void Effect_GetSpawnPoint(f32 *out, Character *actor, s32 node, f32 x, f32 z);
 void request_bank2_sound_remapped(f32 *pos, s32 id);
 
 void Eff_SamplePieceChannels(Obj250L *e, PieceScalePart *st);

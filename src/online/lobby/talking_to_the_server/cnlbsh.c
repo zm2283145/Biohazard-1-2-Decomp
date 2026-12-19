@@ -9,7 +9,9 @@
 #include "capcom/lbnet_proto.h"
 #include "netwk_front.h"
 
-/* Logs out of the lobby server; cb is the callback. Returns the request's slot, -1 when none is free. */
+/* cnLBS_LogoutLobbyServer: lobby server request, logout lobby server.
+   Logs out of the lobby server; cb is the callback. Returns the request's slot, -1 when none is free.
+   Both games. */
 // src: MH1 0x005AD7E0
 int cnLBS_LogoutLobbyServer(int cb) {
     int slot = __cnetSub_Set_BgProcess(1, 0, cb);
@@ -21,7 +23,9 @@ int cnLBS_LogoutLobbyServer(int cb) {
     return -1;
 }
 
-/* The answer to request 0x6002: gives the result to the request's callback. */
+/* _cnet_RecvFromLbs_AnswerLogOut: message from the lobby server, answer log out.
+   The answer to request 0x6002: gives the result to the request's callback.
+   Both games. */
 // src: MH1 0x005AD8A0 (same shape as _cnet_RecvFromLbs_AnswerShutDown)
 void _cnet_RecvFromLbs_AnswerLogOut(void) {
     CNET_RES res;
@@ -37,7 +41,9 @@ void _cnet_RecvFromLbs_AnswerLogOut(void) {
     }
 }
 
-/* The answer to the shutdown request (0x6006): gives the result to the request's callback. */
+/* _cnet_RecvFromLbs_AnswerShutDown: message from the lobby server, answer shut down.
+   The answer to the shutdown request (0x6006): gives the result to the request's callback.
+   Both games. */
 // src: MH1 0x005AD9C0
 void _cnet_RecvFromLbs_AnswerShutDown(void) {
     CNET_RES res;
@@ -53,27 +59,35 @@ void _cnet_RecvFromLbs_AnswerShutDown(void) {
     }
 }
 
-/* The server shuts down: keeps its message and raises event 2. */
+/* _cnet_RecvFromLbs_NoticeShutDown: message from the lobby server, notice shut down.
+   The server shuts down: keeps its message and raises event 2.
+   File 1 only. */
 // src: MH1 0x005ADAC0
 void _cnet_RecvFromLbs_NoticeShutDown(void) {
     __cnet_Recv_ServerMessage();
     _cnetEvent_JumpCallBack(2, 0);
 }
 
-/* Notice 0x6004, another player was cut off: raises event 6. */
+/* _cnet_RecvFromLbs_NoticeShutDownOpponent: message from the lobby server, notice shut down opponent.
+   Notice 0x6004, another player was cut off: raises event 6.
+   Both games. */
 // src: MH1 0x005ADAF0
 void _cnet_RecvFromLbs_NoticeShutDownOpponent(void) {
     _cnetEvent_JumpCallBack(6, 0);
 }
 
-/* The match is cancelled: keeps the server's message and raises event 7. */
+/* _cnet_RecvFromLbs_NoticeMatchCancel: message from the lobby server, notice match cancel.
+   The match is cancelled: keeps the server's message and raises event 7.
+   Both games. */
 // src: MH1 0x005ADB00
 void _cnet_RecvFromLbs_NoticeMatchCancel(void) {
     __cnet_Recv_ServerMessage();
     _cnetEvent_JumpCallBack(7, 0);
 }
 
-/* The lobby is full: keeps the server's message and raises event 8. */
+/* _cnet_RecvFromLbs_NoticeLobbyFull: message from the lobby server, notice lobby full.
+   The lobby is full: keeps the server's message and raises event 8.
+   Both games. */
 // src: MH1 0x005ADB30
 void _cnet_RecvFromLbs_NoticeLobbyFull(void) {
     __cnet_Recv_ServerMessage();
@@ -135,7 +149,9 @@ SEND_WORK *w; {
 
 int __cnet_SendReq_RoomSetFinish(void);
 
-/* Ends the settings of a new room; cb is the callback. Returns the request's slot, -1 when none is free. */
+/* cnLBS_Set_RoomRuleFinish: lobby server request, set room rule finish.
+   Ends the settings of a new room; cb is the callback. Returns the request's slot, -1 when none is free.
+   Both games. */
 // src: MH1 0x005A53E0 (same shape as cnLBS_LogoutLobbyServer)
 int cnLBS_Set_RoomRuleFinish(int cb) {
     int slot = __cnetSub_Set_BgProcess(1, 0, cb);
@@ -147,7 +163,8 @@ int cnLBS_Set_RoomRuleFinish(int cb) {
     return -1;
 }
 
-/* Reads the server's message from the received packet. */
+/* Reads the server's message from the received packet.
+   Both games. */
 // src: MH1 0x005ADCE0
 void __cnet_Recv_ServerMessage(void) {
     memset(CnetSys_w.srvmsg, 0, sizeof(CnetSys_w.srvmsg));

@@ -12,9 +12,11 @@ extern u8 recv_work[];
 
 u8 *GetRecvData32(u32 *, u8 *);
 
-/* When two lobby flags allow it (meaning not known yet), reads two times in sixtieths of a second from the reply: how
+/* _cnet_RecvFromLbs_AnswerTimeLimits: message from the lobby server, answer time limits.
+   When two lobby flags allow it (meaning not known yet), reads two times in sixtieths of a second from the reply: how
    long the send window may stall before the session ends, and a second limit in seconds. Zero leaves a limit as it
-      was. */
+      was.
+   File 2 only. */
 void _cnet_RecvFromLbs_AnswerTimeLimits(void) {
     u32 first = 0;
     u32 second = 0;

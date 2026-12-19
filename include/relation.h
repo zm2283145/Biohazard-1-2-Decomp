@@ -12,10 +12,10 @@ typedef struct {
 } Relation;
 
 extern Relation D_00386110[8][8];       /* players to players (online) */
-extern Relation D_00385490[8][50];      /* players to things */
+extern Relation gPlayerRelations[8][50];      /* players to things */
 extern u8 D_003840E0[8][50];            /* each player's things, nearest first */
 extern u8 D_00383F50[50][8];            /* each thing's players, nearest first */
-extern Relation D_003844F0[10][50];     /* NPCs to things */
+extern Relation gNpcRelations[10][50];     /* NPCs to things */
 extern u8 D_00383D50[10][50];
 extern u8 D_00383B50[50][10];
 extern Relation D_00384270[8][10];      /* players to NPCs */

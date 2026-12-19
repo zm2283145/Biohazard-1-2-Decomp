@@ -20,9 +20,9 @@ s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 s32 refresh_actor_b9b_class_from_flags_and_percentage_candidate(DrawObjFull *obj);
 void start_actor_ce8_highbyte_increase(DrawObjFull *o, s32 a, s32 b);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 extern u16 D_006E77B0[][4];
-void request_matching_category_four_callback_phase_five_candidate(void *h);
+void Job_SendOwnKind4ToStep5(void *h);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
 typedef struct MotionSet MotionSet;
@@ -30,7 +30,7 @@ void initialize_each_bank_track_and_store_motion_selector_candidate(DrawObjFull 
 
 /* Action one's base state again: idle motion 0x2050 (what the held and played motion states end in). */
 #define RETURN_TO_ACTION_ONE_IDLE(o, blend) \
-    (o)->unk54F = 0; \
+    (o)->motionKind = 0; \
     (o)->unk548 &= ~1; \
     (o)->act[0] = 1; \
     (o)->act[1] = 0; \
@@ -40,16 +40,15 @@ void initialize_each_bank_track_and_store_motion_selector_candidate(DrawObjFull 
     Char_StartMotion(o, 0x2050, 0.0f, blend); \
     activate_actor_animation_track_banks(o)
 
-#include "lift_zone.h"
+u8 Zone_CheckLiftFloor(s32 which, DrawObjFull *o);
 
 s16 Char_GetTurnSpeed(DrawObjFull *o);
 
-void save_actor_height_in_four_slot_bookmark_candidate(DrawObjFull *o);
-void request_actor_surface_sound(DrawObjFull *o, s32 a);
-void Eff_SpawnWaterSplash(DrawObjFull *o, s32 which);
+void Effect_RecordHeight(DrawObjFull *o);
+void play_footstep_sound(DrawObjFull *o, s8 kind);
+void Eff_SpawnWaterSplash(DrawObjFull *o, s32 a);
 
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, s32 layer, f32 frame, f32 speed);
-void select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(DrawObjFull *o, u8 model);
 
 typedef struct MotRec {
     s32 motion;
@@ -64,18 +63,18 @@ void decrement_room_grid_object_capacity(u8 id);
 void increment_room_grid_object_capacity(u8 id);
 
 void set_actor_room_grid_object_approach_coordinate_and_facing_candidate(DrawObjFull *o, u8 id);
-extern u8 D_0048AE20[];         /* per mark: who holds it (0xFF none) */
-extern s16 D_0048AE30[];
+extern u8 gClaimHolders[];         /* per mark: who holds it (0xFF none) */
+extern s16 gClaimTimes[];
 extern s16 D_0048AE50[];        /* its value */
-extern s16 D_0048AE70[];
-extern u8 D_0071A000[][0x60];
+extern s16 gClaimCounts[];
+extern u8 gNetMsg[][0x60];
 extern u8 D_0048BE24[][0x10];
 extern u8 D_0048BE28[][0x10];
 extern u16 D_0048BE2C[][8];
 void Net_SendFlagWord(s32 row, s32 bit, s32 on, s32 col);
 void func_001AF000(s32 to, void *msg, s32 kind, s32 a3);
-void refresh_current_room_object_scene_program_from_flag_channel_four(u8 room, u8 bit);
-void set_room_flag_channel_two_and_create_current_object_pose_task(u8 a, u8 b, u8 c);
+void Switch_ShowState(u8 room, u8 bit);
+void Door_SetLockedAndBindPose(u8 a, u8 b, u8 c);
 void dispatch_routed_resource_operation(u16 a, u8 b, u8 c, u8 *data);
 void route_claim_slot_owner_timer_update(s8 a, s8 b, s8 c, s16 d);
 void request_or_release_timed_claim_slot_using_local_session_owner(s32 i, s32 take, s16 value);
@@ -84,24 +83,25 @@ void EvFlag_Set(u32 n);
 void EvFlag_Clear(u32 n);
 
 #ifdef VERSION_F2
-s32 is_idle(void);
+s32 is_session_offline(void);
 #endif
 void FlagWord_Clear(s32 row, s32 bit, s32 col);
 void FlagWord_Set(s32 row, s32 bit, s32 col);
 
+/* File 1 only. */
 void actor_action_one_state0f_motion205d(DrawObjFull *o) {
-    o->unk54A |= 0xF;
-    o->unk553 = 0;
+    o->moveFlags |= 0xF;
+    o->castsShadow = 0;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x1A;
+        o->motionKind = 0x1A;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -109,12 +109,12 @@ void actor_action_one_state0f_motion205d(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2] = 3;
         }
         break;
     case 3:
-        switch ((u8)Zone_CheckLiftFloor(0, o)) {
+        switch (Zone_CheckLiftFloor(0, o)) {
         case 0:
             o->act[0] = 1;
             o->act[1] = 0x34;
@@ -123,7 +123,7 @@ void actor_action_one_state0f_motion205d(DrawObjFull *o) {
             Char_SaveStart(o);
             break;
         case 1:
-            tick_actor_animation_tracks_candidate(o, o->unkBA8);
+            tick_actor_animation_tracks_candidate(o, o->motionSpeed);
             o->act[2] = 2;
             break;
         default:
@@ -138,19 +138,20 @@ void actor_action_one_state0f_motion205d(DrawObjFull *o) {
     }
 }
 
+/* File 1 only. */
 void actor_action_one_state10_motion205e(DrawObjFull *o) {
-    o->unk54A |= 0xF;
-    o->unk553 = 0;
+    o->moveFlags |= 0xF;
+    o->castsShadow = 0;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x1A;
+        o->motionKind = 0x1A;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -158,12 +159,12 @@ void actor_action_one_state10_motion205e(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2] = 3;
         }
         break;
     case 3:
-        switch ((u8)Zone_CheckLiftFloor(1, o)) {
+        switch (Zone_CheckLiftFloor(1, o)) {
         case 0:
             o->act[0] = 1;
             o->act[1] = 0x34;
@@ -172,7 +173,7 @@ void actor_action_one_state10_motion205e(DrawObjFull *o) {
             Char_SaveStart(o);
             break;
         case 1:
-            tick_actor_animation_tracks_candidate(o, o->unkBA8);
+            tick_actor_animation_tracks_candidate(o, o->motionSpeed);
             o->act[2] = 2;
             break;
         default:
@@ -187,83 +188,86 @@ void actor_action_one_state10_motion205e(DrawObjFull *o) {
     }
 }
 
+/* Both games. */
 void actor_action_one_state18_align(DrawObjFull *o) {
-    o->unk54A |= 0xD;
-    o->unkBA4 |= 0x10000;
+    o->moveFlags |= 0xD;
+    o->flags |= 0x10000;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x38;
+        o->motionKind = 0x38;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        FIELD(o, f32, VER(0xC34, 0xC44)) = FIELD(o, f32, 0xABC);
-        FIELD(o, f32, VER(0xC3C, 0xC4C)) = FIELD(o, f32, 0xAC4);
-        FIELD(o, f32, VER(0xC38, 0xC48)) = o->unk38[1];
-        FIELD(o, s16, VER(0xC4C, 0xC5C)) = FIELD(o, s32, 0xAC8);
+        o->motionSpeed = 1.0f;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
         Char_StepToDoorSpot(o, 1);
-        o->unkBA0 |= VER(0x10000, 0x2000000);
+        o->status |= VER(0x10000, 0x2000000);
         break;
     default:
         if (Char_StepToDoorSpot(o, 1)) {
             o->act[2] = 2;
-            o->unk54F = 0xA;
+            o->motionKind = 0xA;
         }
         break;
     case 2:
         o->act[2]++;
-        o->unk54F = 0xA;
-        *(Vec3 *)o->unk38 = *(Vec3 *)((u8 *)o + VER(0xC34, 0xC44));
-        o->unk92 = FIELD(o, s16, VER(0xC4C, 0xC5C));
-        o->unkBA8 = 1.0f;
+        o->motionKind = 0xA;
+        *(Vec3 *)o->pos = *(Vec3 *)((u8 *)o + VER(0xC34, 0xC44));
+        o->unk92 = o->moveHeading;
+        o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotion(o, D_006E78F0[o->unkAB9].motion, 0.0f, 4.0f);
+        Char_StartMotion(o, D_006E78F0[o->doorAction].motion, 0.0f, 4.0f);
         break;
     case 3:
-        if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F0[o->unkAB9].frame[(u8)o->unkB99], o->unkBA8)) {
-            select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(o, o->unkABB);
+        if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F0[o->doorAction].frame[(u8)o->motionGroup],
+                o->motionSpeed)) {
+            Actor_StartDoorModelProgram(o, o->doorModel);
         }
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2] = 0xFF;
         }
         break;
     case 0xFF:
-        o->unkBA0 &= ~VER(0x10000, 0x2000000);
+        o->status &= ~VER(0x10000, 0x2000000);
         RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
         break;
     }
 }
 
+/* File 1 only. */
 void actor_action_one_state1b_root_distance(DrawObjFull *o) {
-    o->unk54A |= 0xD;
-    o->unkBA4 |= 0x40;
+    o->moveFlags |= 0xD;
+    o->flags |= 0x40;
     o->unk31[1] = 0xFF;
-    o->unkBA0 |= 0x20000000;
+    o->status |= 0x20000000;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0xD;
+        o->motionKind = 0xD;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        o->unkBA0 |= 0x20000;
+        o->motionSpeed = 1.0f;
+        o->status |= 0x20000;
     case 1:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, 0x204B, 0.0f, 10.0f);
         activate_actor_animation_track_banks(o);
-        FIELD(o, f32, 0xC40) = FIELD(o, f32, 0x4E4);
+        FIELD(o, f32, 0xC40) = o->rootMove[0];
         break;
     case 2:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
-        FIELD(o, f32, 0xC40) += FIELD(o, f32, 0x4E4);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
+        FIELD(o, f32, 0xC40) += o->rootMove[0];
         if (!(flAbs(FIELD(o, f32, 0xC40)) < 120.0f)) {
             o->act[2]++;
             or_primary_animation_track_flags_82(o);
@@ -271,8 +275,8 @@ void actor_action_one_state1b_root_distance(DrawObjFull *o) {
         }
         break;
     case 3:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
-            request_matching_category_four_callback_phase_five_candidate(o);
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
+            Job_SendOwnKind4ToStep5(o);
             o->act[2] = 0xFF;
         }
         break;
@@ -285,7 +289,8 @@ void actor_action_one_state1b_root_distance(DrawObjFull *o) {
     }
 }
 
-/* Plays motion 0x204C, then returns the actor to its idle state when it ends. */
+/* Plays motion 0x204C, then returns the actor to its idle state when it ends.
+   File 1 only. */
 void actor_action_one_state1c_motion204c(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -293,40 +298,41 @@ void actor_action_one_state1c_motion204c(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0xE;
+        o->motionKind = 0xE;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         Char_StartMotion(o, 0x204C, 0.0f, 3.0f);
         break;
     case 1:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
         }
         if (o->unk1E4 >= 5.0f && o->unk1E4 < 42.0f) {
-            o->unk54A |= 4;
+            o->moveFlags |= 4;
         }
         break;
     }
 }
 
+/* File 1 only. */
 void actor_action_one_state1d_motion_three(DrawObjFull *o) {
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0xF;
+        o->motionKind = 0xF;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[3] = 0;
-        FIELD(o, f32, 0xC34) = FIELD(o, f32, 0xABC);
-        FIELD(o, f32, 0xC3C) = FIELD(o, f32, 0xAC4);
-        FIELD(o, f32, 0xC38) = o->unk38[1];
-        FIELD(o, s16, 0xC4C) = FIELD(o, s32, 0xAC8);
+        FIELD(o, f32, 0xC34) = o->standPos[0];
+        FIELD(o, f32, 0xC3C) = o->standPos[2];
+        FIELD(o, f32, 0xC38) = o->pos[1];
+        FIELD(o, s16, 0xC4C) = o->standHeading;
         Char_StepToDoorSpot(o, 0);
         break;
     default:
@@ -338,7 +344,7 @@ void actor_action_one_state1d_motion_three(DrawObjFull *o) {
         o->act[2] = 0xA;
     case 0xA:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
         switch (o->act[3]) {
         default:
@@ -353,13 +359,13 @@ void actor_action_one_state1d_motion_three(DrawObjFull *o) {
         }
         break;
     case 0xB:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2]++;
         }
         break;
     case 0xC:
         o->act[2] = 0x14;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         switch (o->act[3]) {
         default:
             Char_StartMotion(o, 0x203B, 0.0f, 0.0f);
@@ -375,13 +381,14 @@ void actor_action_one_state1d_motion_three(DrawObjFull *o) {
         o->unk92 += -0x8000;
         break;
     case 0x14:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         break;
     }
 }
 
+/* Both games. */
 void actor_action_one_state1e_motion_three(DrawObjFull *o) {
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -389,15 +396,15 @@ void actor_action_one_state1e_motion_three(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
-        o->unk54F = 0xF;
+        o->motionSpeed = 1.0f;
+        o->motionKind = 0xF;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[3] = 0;
     case 1:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
         switch (o->act[3]) {
         default:
@@ -412,7 +419,7 @@ void actor_action_one_state1e_motion_three(DrawObjFull *o) {
         }
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2] = 0xFF;
         }
         break;
@@ -426,8 +433,9 @@ void actor_action_one_state1e_motion_three(DrawObjFull *o) {
     }
 }
 
+/* Both games. */
 void actor_action_one_state39_anchor(DrawObjFull *o) {
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -435,16 +443,16 @@ void actor_action_one_state39_anchor(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0xF;
+        o->motionKind = 0xF;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[3] = 0;
-        FIELD(o, f32, 0x38) = FIELD(o, f32, 0xABC);
-        FIELD(o, f32, 0x40) = FIELD(o, f32, 0xAC4);
-        o->unk92 = FIELD(o, s32, 0xAC8);
+        o->pos[0] = o->standPos[0];
+        o->pos[2] = o->standPos[2];
+        o->unk92 = o->standHeading;
     case 1:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
         switch (o->act[3]) {
         default:
@@ -460,14 +468,15 @@ void actor_action_one_state39_anchor(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 2:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         break;
     }
 }
 
-/* Plays motion 0x204D, then returns the actor to its idle state when it ends. */
+/* Plays motion 0x204D, then returns the actor to its idle state when it ends.
+   File 1 only. */
 void actor_action_one_state20_motion204d(DrawObjFull *o) {
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -475,19 +484,19 @@ void actor_action_one_state20_motion204d(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x11;
+        o->motionKind = 0x11;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
     case 1:
         o->act[2]++;
     case 2:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         Char_StartMotion(o, 0x204D, 0.0f, 3.0f);
         break;
     case 3:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
         }
         break;
@@ -495,8 +504,10 @@ void actor_action_one_state20_motion204d(DrawObjFull *o) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/player/player_47_f2.c. */
+/* NOT USED BY FILE 2: its own is in game/player/player_47_f2.c.
+   File 1 only. */
 void actor_action_one_states21_22_motion(DrawObjFull *o) {
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
@@ -509,36 +520,36 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
         o->act[2]++;
         switch (o->act[1]) {
         case 0x21:
-            o->unk54F = 0x12;
+            o->motionKind = 0x12;
             FIELD(o, MotRec *, 0xB8C) = D_006DF0A0;
             break;
         case 0x22:
-            o->unk54F = 0x13;
+            o->motionKind = 0x13;
             FIELD(o, MotRec *, 0xB8C) = D_006DF0C0;
             break;
         }
     case 2:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         /* match: the record pointer is read through an integer address, so no register keeps it across the calls */
         Char_StartMotion(o, (s16)(*(MotRec **)((s32)o + 0xB8C))->motion, (*(MotRec **)((s32)o + 0xB8C))->start, (*(MotRec **)((s32)o + 0xB8C))->blend);
         FIELD(o, MotRec *, 0xB8C) += 1;
-        if (FIELD(o, u8, 3) != D_0048BF60.unk1D) {
+        if (o->kind != gGame.playerNo) {
             FIELD(o, s16, 0xC4E) = 0;
-            o->unkC = 0;
+            o->timer0 = 0;
         }
         break;
     case 3:
-        if (o->unkC != 0) {
-            o->unkC--;
+        if (o->timer0 != 0) {
+            o->timer0--;
             o->unk92 += FIELD(o, s16, 0xC4E);
         }
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2]++;
         }
         break;
     case 4:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             if ((*(MotRec **)((s32)o + 0xB8C))->motion == 0xFFFF) {
                 o->act[2]++;
             } else {
@@ -553,33 +564,34 @@ void actor_action_one_states21_22_motion(DrawObjFull *o) {
     }
 }
 
-/* Plays motion 0x2057, then at the end of its animation plays motion 0x2051 and returns the actor to action 1. */
+/* Plays motion 0x2057, then at the end of its animation plays motion 0x2051 and returns the actor to action 1.
+   Both games. */
 void actor_action_one_state25_completion(DrawObjFull *o) {
-    u8 cond = o->unkB9B;
+    u8 cond = o->condition;
 
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x15;
+        o->motionKind = 0x15;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
     case 1:
         o->act[2]++;
     case 2:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         Char_StartMotion(o, 0x2057, 0.0f, 4.0f);
         break;
     case 3:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         if (((s8 *)o->unk204)[13] & 0x40) {
-            o->unkB9B = 0;
+            o->condition = 0;
             Char_StartMotion(o, 0x2051, 0.0f, 10.0f);
-            o->unkB9B = cond;
+            o->condition = cond;
             activate_actor_animation_track_banks(o);
             o->act[0] = 1;
             o->act[1] = 0;
@@ -591,9 +603,10 @@ void actor_action_one_state25_completion(DrawObjFull *o) {
     }
 }
 
+/* Both games. */
 void actor_action_one_state2d_snap(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
-    o->unkBA4 |= 0x10000;
+    o->moveFlags |= 0x1F;
+    o->flags |= 0x10000;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -602,14 +615,14 @@ void actor_action_one_state2d_snap(DrawObjFull *o) {
     case 0:
         o->act[2]++;
         refresh_actor_b9b_class_from_flags_and_percentage_candidate(o);
-        o->unk54F = 0xB;
+        o->motionKind = 0xB;
         o->unkD10[0] = 1;
-        *(Vec3 *)o->unk38 = *(Vec3 *)((u8 *)o + 0xABC);
+        *(Vec3 *)o->pos = *(Vec3 *)((u8 *)o + 0xABC);
         Char_SaveStart(o);
-        start_actor_ce8_highbyte_increase(o, 0, D_0030659C[0] ? 0xF : 0x1E);
+        start_actor_ce8_highbyte_increase(o, 0, gOptionsHalfRate[0] ? 0xF : 0x1E);
     case 1:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
@@ -617,17 +630,17 @@ void actor_action_one_state2d_snap(DrawObjFull *o) {
         Char_StartMotion(o, 0x2054, 0.0f, 0.0f);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2] = 0xFF;
         }
         break;
     case 3:
     case 0xFF:
-        o->unk31[1] = D_0030659C[0] ? 0x1E : 0x3C;
+        o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        if (FIELD(o, s8, 0x1F1) & 0x40) {
+        if (o->motionTracks[0].event & 0x40) {
             RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
         } else {
             RETURN_TO_ACTION_ONE_IDLE(o, 0.0f);
@@ -636,39 +649,40 @@ void actor_action_one_state2d_snap(DrawObjFull *o) {
     }
 }
 
+/* File 1 only. */
 void actor_action_one_states45_5c_consume(DrawObjFull *o) {
     f32 left;
 
-    o->unk54A |= 0x1F;
-    o->unkBA4 |= 0x10000;
+    o->moveFlags |= 0x1F;
+    o->flags |= 0x10000;
     o->unk31[1] = 0xFF;
-    o->unk553 = 0;
+    o->castsShadow = 0;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
         refresh_actor_b9b_class_from_flags_and_percentage_candidate(o);
-        o->unk54F = 0x1A;
+        o->motionKind = 0x1A;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        start_actor_ce8_highbyte_increase(o, 0, D_0030659C[0] ? 0xF : 0x1E);
-        o->unkBA8 = 1.0f;
+        start_actor_ce8_highbyte_increase(o, 0, gOptionsHalfRate[0] ? 0xF : 0x1E);
+        o->motionSpeed = 1.0f;
         o->act[2]++;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, (s16)(o->act[1] == 0x45 ? 0x205D : 0x205E), 0.0f, 6.0f);
         activate_actor_animation_track_banks(o);
-        FIELD(o, f32, 0xC48) = FIELD(o, f32, 0xACC);
+        FIELD(o, f32, 0xC48) = o->walkOn;
         break;
     case 2:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         /* match: the first read at 0xC48 as an integer address keeps the later store from sharing its base */
-        left = *(f32 *)((s32)o + 0xC48) - flAbs(FIELD(o, f32, 0x4E8));
+        left = *(f32 *)((s32)o + 0xC48) - flAbs(o->rootMove[1]);
         FIELD(o, f32, 0xC48) = left;
         if (left <= 0.0f) {
-            o->unk31[1] = D_0030659C[0] ? 0x1E : 0x3C;
+            o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;
             o->act[0] = 1;
             o->act[1] = 0x34;
             o->act[2] = 0;
@@ -680,17 +694,18 @@ void actor_action_one_states45_5c_consume(DrawObjFull *o) {
     }
 }
 
-/* Plays motion 0x2018, then returns the actor to its idle state when it ends. */
+/* Plays motion 0x2018, then returns the actor to its idle state when it ends.
+   File 1 only. */
 void actor_action_one_state46_motion2018(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x1D;
+        o->motionKind = 0x1D;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[2]++;
     case 1:
         o->act[2]++;
@@ -699,7 +714,7 @@ void actor_action_one_state46_motion2018(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8)) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
             o->act[2] = 0xFF;
         }
         break;
@@ -710,7 +725,8 @@ void actor_action_one_state46_motion2018(DrawObjFull *o) {
     }
 }
 
-/* Plays motion 0x2017, then returns the actor to its idle state when it ends or passes frame 18. */
+/* Plays motion 0x2017, then returns the actor to its idle state when it ends or passes frame 18.
+   Both games. */
 void actor_action_one_state31_motion2017(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         RETURN_TO_ACTION_ONE_IDLE(o, 10.0f);
@@ -719,17 +735,17 @@ void actor_action_one_state31_motion2017(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x19;
+        o->motionKind = 0x19;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
     case 1:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         Char_StartMotion(o, 0x2017, 0.0f, 10.0f);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2] = 0xFF;
         }
         if (!(o->unk1E4 < 18.0f)) {
@@ -743,52 +759,54 @@ void actor_action_one_state31_motion2017(DrawObjFull *o) {
     }
 }
 
-/* Starts motion 0x205F and holds it, ticking the animation. */
+/* Starts motion 0x205F and holds it, ticking the animation.
+   File 1 only. */
 void actor_action_one_state34_motion205f_hold(DrawObjFull *o) {
-    o->unk54A |= 0xF;
-    o->unk553 = 0;
+    o->moveFlags |= 0xF;
+    o->castsShadow = 0;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x1A;
+        o->motionKind = 0x1A;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
     case 1:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, 0x205F, 0.0f, 6.0f);
         break;
     case 2:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         break;
     }
 }
 
+/* File 1 only. */
 void actor_action_one_state36_align(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0xB;
+        o->motionKind = 0xB;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         /* match: the first stores at 0xABC and 0xAC4 as integer addresses, so the reads below do not share a base register */
-        *(f32 *)((s32)o + 0xABC) = o->unk38[0];
-        *(f32 *)((s32)o + 0xAC4) = o->unk38[2];
+        *(f32 *)((s32)o + 0xABC) = o->pos[0];
+        *(f32 *)((s32)o + 0xAC4) = o->pos[2];
         FIELD(o, u8, 0xC76) = o->act[3];
         set_actor_room_grid_object_approach_coordinate_and_facing_candidate(o, FIELD(o, u8, 0xCB0));
-        FIELD(o, f32, 0xC34) = FIELD(o, f32, 0xABC);
-        FIELD(o, f32, 0xC3C) = FIELD(o, f32, 0xAC4);
-        FIELD(o, f32, 0xC38) = o->unk38[1];
-        FIELD(o, s16, 0xC4C) = FIELD(o, s32, 0xAC8);
+        FIELD(o, f32, 0xC34) = o->standPos[0];
+        FIELD(o, f32, 0xC3C) = o->standPos[2];
+        FIELD(o, f32, 0xC38) = o->pos[1];
+        FIELD(o, s16, 0xC4C) = o->standHeading;
         o->act[3] = 0;
         Char_StepToDoorSpot(o, 0);
         break;
@@ -797,7 +815,7 @@ void actor_action_one_state36_align(DrawObjFull *o) {
         if (Char_StepToDoorSpot(o, 0)) {
             if (is_session_submode_1_or_2() == 1) {
                 o->act[2] = 2;
-                o->unkC = 0x12C;
+                o->timer0 = 0x12C;
             } else {
                 o->act[2] = 4;
             }
@@ -808,28 +826,28 @@ void actor_action_one_state36_align(DrawObjFull *o) {
         Char_StartMotion(o, 0x2001, 0.0f, 6.0f);
         break;
     case 3:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         break;
     case 4:
         o->act[2]++;
-        o->unk54F = 0xB;
-        o->unkBA0 |= 0x4000;
-        if (is_session_submode_1_or_2() == 1 && !test_first_room_owner_by_session_mode(FIELD(o, u8, 3))) {
+        o->motionKind = 0xB;
+        o->status |= 0x4000;
+        if (is_session_submode_1_or_2() == 1 && !test_first_room_owner_by_session_mode(o->kind)) {
             increment_room_grid_object_capacity(FIELD(o, u8, 0xCB0));
         }
         switch ((u32)RoomObj_GetLift(FIELD(o, u8, 0xCB0))) {
         case 100:
-            o->unkBA8 = 1.0f;
+            o->motionSpeed = 1.0f;
             Char_StartMotion(o, 0x202B, 0.0f, 0.0f);
             break;
         case 200:
-            o->unkBA8 = 1.0f;
+            o->motionSpeed = 1.0f;
             Char_StartMotion(o, 0x2053, 0.0f, 0.0f);
             break;
         }
         break;
     case 5:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2]++;
         }
         break;
@@ -842,39 +860,40 @@ void actor_action_one_state36_align(DrawObjFull *o) {
     }
 }
 
+/* File 1 only. */
 void actor_action_one_state37_disable(DrawObjFull *o) {
-    o->unk54A |= 0xF;
+    o->moveFlags |= 0xF;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0xB;
+        o->motionKind = 0xB;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->unk92 = (s16)o->act[3] << 8;
         o->act[2] = 2;
     case 2:
         o->act[2]++;
-        o->unkBA0 &= ~0x4000;
-        if (is_session_submode_1_or_2() == 1 && !test_first_room_owner_by_session_mode(FIELD(o, u8, 3))) {
+        o->status &= ~0x4000;
+        if (is_session_submode_1_or_2() == 1 && !test_first_room_owner_by_session_mode(o->kind)) {
             decrement_room_grid_object_capacity(FIELD(o, u8, 0xCB0));
         }
         switch ((u32)RoomObj_GetLift(FIELD(o, u8, 0xCB0))) {
         case 100:
-            o->unkBA8 = 1.0f;
+            o->motionSpeed = 1.0f;
             Char_StartMotion(o, 0x202C, 0.0f, 0.0f);
             break;
         case 200:
-            o->unkBA8 = 1.0f;
+            o->motionSpeed = 1.0f;
             Char_StartMotion(o, 0x2054, 0.0f, 0.0f);
             break;
         }
         break;
     case 3:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             o->act[2]++;
             FIELD(o, u8, 0xCB0) = 0;
         }
@@ -888,23 +907,24 @@ void actor_action_one_state37_disable(DrawObjFull *o) {
     }
 }
 
+/* File 1 only. */
 void actor_action_one_states48_49_direct(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x20;
+        o->motionKind = 0x20;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[2]++;
     case 1:
         o->act[2]++;
         switch (o->act[1]) {
         case 0x48:
             FIELD(o, u8, 0xCE0) = 0;
-            FIELD(o, u8, 0xCE1) = (u8)o->unkB99 != 0;
+            FIELD(o, u8, 0xCE1) = (u8)o->motionGroup != 0;
             or_primary_animation_track_flags_82(o);
             initialize_each_bank_track_and_store_motion_selector_candidate(o, o->motions[1], FIELD(o, s16, 0x522), 0.0f, 0.0f);
             break;
@@ -918,7 +938,7 @@ void actor_action_one_states48_49_direct(DrawObjFull *o) {
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
-            if (FIELD(o, s8, 0x1F0) == 0) {
+            if (o->motionTracks[0].restart == 0) {
                 FIELD(o, u8, 0xFB8)++;
             }
         }
@@ -926,19 +946,20 @@ void actor_action_one_states48_49_direct(DrawObjFull *o) {
     }
 }
 
-/* Starts motion 0x1010 and holds it, ticking the animation. */
+/* Starts motion 0x1010 and holds it, ticking the animation.
+   Both games. */
 void actor_action_one_state4a_motion1010_hold(DrawObjFull *o) {
-    o->unk54A |= 0x10;
+    o->moveFlags |= 0x10;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
         return;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x21;
+        o->motionKind = 0x21;
         o->unkD10[0] = 1;
         Char_ClearStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[2]++;
         Char_StartMotion(o, 0x1010, 0.0f, 30.0f);
         activate_actor_animation_track_banks(o);
@@ -949,10 +970,11 @@ void actor_action_one_state4a_motion1010_hold(DrawObjFull *o) {
     }
 }
 
+/* Both games. */
 void actor_action_one_states4b_4c_turn(DrawObjFull *o) {
     s16 motion;
 
-    o->unk54A |= 0x10;
+    o->moveFlags |= 0x10;
     if (Char_TakeMotionChange(o)) {
         o->act[0] = 1;
         o->act[1] = 0x4A;
@@ -971,10 +993,10 @@ void actor_action_one_states4b_4c_turn(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x21;
+        o->motionKind = 0x21;
         o->unkD10[0] = 1;
         Char_ClearStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
@@ -989,8 +1011,9 @@ void actor_action_one_states4b_4c_turn(DrawObjFull *o) {
     }
 }
 
+/* Both games. */
 void actor_action_one_states53_54_55(DrawObjFull *o) {
-    o->unk54A |= 0x10;
+    o->moveFlags |= 0x10;
     if (Char_TakeMotionChange(o)) {
         o->act[0] = 1;
         o->act[1] = 0x4A;
@@ -1013,11 +1036,11 @@ void actor_action_one_states53_54_55(DrawObjFull *o) {
     case 0:
         o->act[2]++;
     case 1:
-        o->unk54F = 0x23;
+        o->motionKind = 0x23;
         o->unkD10[0] = 1;
         Char_ClearStart(o);
-        o->unkBA8 = 1.0f;
-        if (o->unk520 != 0x1012) {
+        o->motionSpeed = 1.0f;
+        if (o->motion != 0x1012) {
             Char_StartMotion(o, 0x1012, 0.0f, 30.0f);
             activate_actor_animation_track_banks(o);
         }
@@ -1027,18 +1050,19 @@ void actor_action_one_states53_54_55(DrawObjFull *o) {
     }
 }
 
+/* File 1 only. */
 void actor_action_one_state56_align_mode0(DrawObjFull *o) {
-    o->unk54A |= 0x17;
+    o->moveFlags |= 0x17;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x21;
+        o->motionKind = 0x21;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
@@ -1070,8 +1094,9 @@ void actor_action_one_state56_align_mode0(DrawObjFull *o) {
     }
 }
 
+/* File 1 only. */
 void actor_action_one_state57_align_mode3(DrawObjFull *o) {
-    o->unk54A |= 0x17;
+    o->moveFlags |= 0x17;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[0] = 1;
@@ -1083,10 +1108,10 @@ void actor_action_one_state57_align_mode3(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x21;
+        o->motionKind = 0x21;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
@@ -1104,7 +1129,7 @@ void actor_action_one_state57_align_mode3(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8)) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
             o->act[2] = 0xFF;
         }
         break;
@@ -1114,18 +1139,19 @@ void actor_action_one_state57_align_mode3(DrawObjFull *o) {
     }
 }
 
+/* File 1 only. */
 void actor_action_one_state58_vertical(DrawObjFull *o) {
-    o->unk54A |= 0x17;
+    o->moveFlags |= 0x17;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x21;
+        o->motionKind = 0x21;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
@@ -1138,25 +1164,25 @@ void actor_action_one_state58_vertical(DrawObjFull *o) {
         break;
     case 1:
         o->act[2]++;
-        save_actor_height_in_four_slot_bookmark_candidate(o);
+        Effect_RecordHeight(o);
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, 0x1018, 0.0f, 20.0f);
         activate_actor_animation_track_banks(o);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
             o->act[2]++;
         }
         break;
     case 3:
         /* match: the first read at 0x170 as an integer address keeps the later read from sharing its base */
-        if (o->unk38[1] + FIELD(o, f32, 0x4E8) <= *(f32 *)((s32)o + 0x170)) {
+        if (o->pos[1] + o->rootMove[1] <= *(f32 *)((s32)o + 0x170)) {
             o->unk4E4[0] = 0;
             o->unk4E4[1] = 0;
             o->unk4E4[2] = 0;
-            o->unk38[1] = FIELD(o, f32, 0x170);
+            o->pos[1] = o->floorY;
             o->act[2]++;
-            request_actor_surface_sound(o, 2);
+            play_footstep_sound(o, 2);
         }
         break;
     case 4:
@@ -1167,7 +1193,7 @@ void actor_action_one_state58_vertical(DrawObjFull *o) {
         Eff_SpawnWaterSplash(o, 1);
         break;
     case 5:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
             o->act[2] = 0xFF;
         }
         break;
@@ -1181,8 +1207,9 @@ void actor_action_one_state58_vertical(DrawObjFull *o) {
     }
 }
 
+/* Both games. */
 void actor_action_one_state59_motion101a(DrawObjFull *o) {
-    o->unk54A |= 0x10;
+    o->moveFlags |= 0x10;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[0] = 1;
@@ -1194,15 +1221,15 @@ void actor_action_one_state59_motion101a(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x21;
+        o->motionKind = 0x21;
         o->unkD10[0] = 1;
         Char_ClearStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unk31[1] = D_0030659C[0] ? 5 : 10;
+        o->unk31[1] = gOptionsHalfRate[0] ? 5 : 10;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -1210,7 +1237,7 @@ void actor_action_one_state59_motion101a(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8)) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
             o->act[2]++;
         }
         break;
@@ -1224,8 +1251,9 @@ void actor_action_one_state59_motion101a(DrawObjFull *o) {
     }
 }
 
+/* Both games. */
 void actor_action_one_state5a_halfturn(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
         o->act[0] = 1;
         o->act[1] = 0x4A;
@@ -1236,10 +1264,10 @@ void actor_action_one_state5a_halfturn(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x21;
+        o->motionKind = 0x21;
         o->unkD10[0] = 1;
         Char_ClearStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
@@ -1250,7 +1278,7 @@ void actor_action_one_state5a_halfturn(DrawObjFull *o) {
         Char_StartMotion(o, 0x101B, 0.0f, 20.0f);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8)) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
             o->act[2]++;
         }
         break;
@@ -1260,7 +1288,7 @@ void actor_action_one_state5a_halfturn(DrawObjFull *o) {
         Char_StartMotion(o, 0x101C, 0.0f, 0.0f);
         break;
     case 4:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8)) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
             o->act[2]++;
         }
         break;
@@ -1274,20 +1302,21 @@ void actor_action_one_state5a_halfturn(DrawObjFull *o) {
     }
 }
 
+/* File 1 only. */
 void actor_action_one_state62_class(DrawObjFull *o) {
-    u8 cond = o->unkB9B;
+    u8 cond = o->condition;
     u16 m;
 
-    if (o->unkBA0 & 8) {
+    if (o->status & 8) {
         cond = 3;
     }
-    o->unk54A |= 0x18;
+    o->moveFlags |= 0x18;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x29;
+        o->motionKind = 0x29;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1297,7 +1326,7 @@ void actor_action_one_state62_class(DrawObjFull *o) {
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
-        m = D_006E77B0[o->unkB9C][cond];
+        m = D_006E77B0[o->prevCondition][cond];
         if (m == 0x2050) {
             RETURN_TO_ACTION_ONE_IDLE(o, 16.0f);
         } else {
@@ -1315,7 +1344,8 @@ void actor_action_one_state62_class(DrawObjFull *o) {
     }
 }
 
-/* A flag word change of D_0048AFB0 (row, bit, on, col) told to the others (online). */
+/* A flag word change of gRoomState (row, bit, on, col) told to the others (online).
+   Both games. */
 void Net_SendFlagWord(s32 row, s32 bit, s32 on, s32 col) {
     struct {
         u8 kind;
@@ -1341,8 +1371,10 @@ void Net_SendFlagWord(s32 row, s32 bit, s32 on, s32 col) {
 
 /* A flag message from another player (online): 0 an event flag, 1 a flag word, 2 / 3 a mark
    taken or given back (the server's word on it when we're it, is_session_up), 4 several flag
-   words' values, 5 invalidate_registry_owner, 6 a room entry's byte, 7 set_room_flag_channel_two_and_create_current_object_pose_task, 9 dispatch_routed_resource_operation,
-   10 a player's tables. */
+   words' values, 5 invalidate_registry_owner, 6 a room entry's byte, 7 Door_SetLockedAndBindPose, 9
+   dispatch_routed_resource_operation,
+   10 a player's tables.
+   File 1 only. */
 #ifdef NON_MATCHING /* not matching: 105 instructions differ (original: 258) */
 void Net_RecvFlagMsg(u8 *m) {
     s32 i;
@@ -1354,7 +1386,7 @@ void Net_RecvFlagMsg(u8 *m) {
     switch (m[0]) {
     case 0:
         if (m[6] != 0) {
-            D_0048BBE0[*(u16 *)&m[4]] = m[2] + 1;
+            gEventFlagOwners[*(u16 *)&m[4]] = m[2] + 1;
             EvFlag_Set(*(u16 *)&m[4]);
             return;
         }
@@ -1364,7 +1396,7 @@ void Net_RecvFlagMsg(u8 *m) {
         if (m[6] != 0) {
             FlagWord_Set(m[4], m[5], m[7]);
             if (m[7] == 2) {
-                refresh_current_room_object_scene_program_from_flag_channel_four(m[4], m[5]);
+                Switch_ShowState(m[4], m[5]);
             }
         } else {
             FlagWord_Clear(m[4], m[5], m[7]);
@@ -1376,15 +1408,15 @@ void Net_RecvFlagMsg(u8 *m) {
             break;
         }
         if (b[1] != 0) {
-            if (D_0048AE20[b[0]] == 0xFF || D_0048AE20[b[0]] == m[2]) {
-                D_0048AE20[b[0]] = m[2];
+            if (gClaimHolders[b[0]] == 0xFF || gClaimHolders[b[0]] == m[2]) {
+                gClaimHolders[b[0]] = m[2];
                 D_0048AE50[b[0]] = *(s16 *)&b[2];
                 route_claim_slot_owner_timer_update(b[0], m[2], 0, *(s16 *)&b[2]);
             } else {
                 route_claim_slot_owner_timer_update(b[0], m[2], 1, *(s16 *)&b[2]);
             }
-        } else if (D_0048AE20[b[0]] == m[2] && D_0048AE50[b[0]] == *(s16 *)&b[2]) {
-            D_0048AE20[b[0]] = 0xFF;
+        } else if (gClaimHolders[b[0]] == m[2] && D_0048AE50[b[0]] == *(s16 *)&b[2]) {
+            gClaimHolders[b[0]] = 0xFF;
             D_0048AE50[b[0]] = -1;
             route_claim_slot_owner_timer_update(b[0], 0xFF, 0, -1);
         }
@@ -1392,21 +1424,21 @@ void Net_RecvFlagMsg(u8 *m) {
     case 3:
         b = m + 4;
         if (m[6] != 0) {
-            if (D_0048BF60.unk1D == b[1] && D_0048AE70[b[0]] == *(s16 *)&b[4]) {
-                D_0048AE30[b[0]] = 0;
+            if (gGame.playerNo == b[1] && gClaimCounts[b[0]] == *(s16 *)&b[4]) {
+                gClaimTimes[b[0]] = 0;
             }
         } else if (is_session_up() == 0) {
-            if (D_0048BF60.unk1D == b[1] && D_0048AE70[b[0]] != *(s16 *)&b[4]) {
+            if (gGame.playerNo == b[1] && gClaimCounts[b[0]] != *(s16 *)&b[4]) {
                 request_or_release_timed_claim_slot_using_local_session_owner(b[0], 0, 0);
                 break;
             }
-            D_0048AE20[b[0]] = b[1];
+            gClaimHolders[b[0]] = b[1];
             D_0048AE50[b[0]] = *(s16 *)&b[4];
         }
         break;
     case 4:
         for (i = 0; i < m[4]; i++) {
-            decrement_room_object_counter_with_flag_gates_and_reload_scene_program_on_expiry(m[8 + i * 4], m[9 + i * 4], *(s16 *)&m[0xA + i * 4]);
+            RoomCounter_Decrease(m[8 + i * 4], m[9 + i * 4], *(s16 *)&m[0xA + i * 4]);
         }
         break;
     case 5:
@@ -1415,10 +1447,10 @@ void Net_RecvFlagMsg(u8 *m) {
         }
         break;
     case 6:
-        D_0071A000[m[4]][0x5E] = m[5];
+        gNetMsg[m[4]][0x5E] = m[5];
         break;
     case 7:
-        set_room_flag_channel_two_and_create_current_object_pose_task(m[4], m[5], m[6]);
+        Door_SetLockedAndBindPose(m[4], m[5], m[6]);
         break;
     case 9:
         dispatch_routed_resource_operation(*(u16 *)&m[4], m[6], m[7], m + 8);
@@ -1433,16 +1465,17 @@ void Net_RecvFlagMsg(u8 *m) {
 #endif
 
 /* Mark i's state for us: 0 ours (online, only when its value is up to date), else 2 when
-   D_0048AE30 has it, 1 when not. */
+   gClaimTimes has it, 1 when not.
+   Both games. */
 s32 classify_timed_claim_slot_against_local(s32 i) {
-    if (is_idle() == 1 || is_session_submode_1_or_2() == 0) {
-        if (D_0048BF60.unk1D == D_0048AE20[i]) {
+    if (is_session_offline() == 1 || is_session_submode_1_or_2() == 0) {
+        if (gGame.playerNo == gClaimHolders[i]) {
             return 0;
         }
     } else {
-        if (D_0048BF60.unk1D == D_0048AE20[i] && D_0048AE70[i] == D_0048AE50[i]) {
+        if (gGame.playerNo == gClaimHolders[i] && gClaimCounts[i] == D_0048AE50[i]) {
             return 0;
         }
     }
-    return D_0048AE30[i] == 0 ? 1 : 2;
+    return gClaimTimes[i] == 0 ? 1 : 2;
 }

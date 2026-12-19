@@ -27,15 +27,15 @@ typedef struct {
     u8 unk2A[0x3C - 0x2A];
 } EffectOwner;
 extern s8 D_0048C02A[];
-extern Effect *D_0023BDB8;          /* effects in use */
-extern EffectOwner D_003967D0[];
-extern DrawObjFull D_00476DD0[8];   /* the players */
+extern Effect *gLastItemObj;          /* effects in use */
+extern EffectOwner gRoomItems[];
+extern DrawObjFull gPlayers[8];   /* the players */
 extern u8 D_003AEF74[];             /* match: an array, so it is not read through gp */
 extern Vec3 D_006D5C00[];
 
 s8 func_005902F0(f32 *pos, s8 range);
 u32 ItemObj_GetTypeFlags(void *o, u32 mask);   /* roomitems.c (an ItemObj) */
-void enqueue_callback_work_by_camera_distance(void (*fn)(void *), void *a, void *b);
+s32 DrawCb_AddByCameraDistance();
 void render_queued_resource_instance_with_position_state_candidate(void *e);
 void flSetRenderState(s32 cmd, u32 arg);
 void publish_base_lighting_block(void);
@@ -43,11 +43,12 @@ void render_or_enqueue_active_resource(void);
 
 #ifdef VERSION_F2
 #define render_or_enqueue_active_resource f2_func_00564CA0
-DrawObjFull *func_00651300(s32 n);   /* the characters after the four local players */
+DrawObjFull *Npc_FindByModel(s32 n);   /* the characters after the four local players */
 #endif
 
 /* Draws the effects (0x250-byte objects): queued by distance, seen only by their owner, or lit by a
-   white copy of the first light. */
+   white copy of the first light.
+   Both games. */
 void render_or_enqueue_active_resource(void) {
     Light l;
     Effect *e;
@@ -68,33 +69,33 @@ void render_or_enqueue_active_resource(void) {
     l.w[11] = 1.0f;
     l.w[10] = 1.0f;
     l.w[9] = 1.0f;
-    for (e = D_0023BDB8; e != NULL; e = e->next) {
+    for (e = gLastItemObj; e != NULL; e = e->next) {
         if (e->active == 0 || e->visible == 0) {
             continue;
         }
         if (ItemObj_GetTypeFlags(e, 0x04000000) != 0) {
-            enqueue_callback_work_by_camera_distance(render_queued_resource_instance_with_position_state_candidate, e, e->unk200);
+            DrawCb_AddByCameraDistance(render_queued_resource_instance_with_position_state_candidate, e, e->unk200);
         } else if (e->flags & 0x20000) {
 #ifdef VERSION_F2 /* File 2 draws them only while their owner is seen, whoever it is */
-            p = (s16)D_003967D0[e->owner].player - 1;
+            p = (s16)gRoomItems[e->owner].player - 1;
             if ((s16)p >= 0) {
                 if ((s16)p < 4) {
-                    o = &D_00476DD0[(s16)p];
+                    o = &gPlayers[(s16)p];
                 } else {
-                    o = func_00651300((s16)p - 4);
+                    o = Npc_FindByModel((s16)p - 4);
                 }
                 if (o != NULL && o->active != 0 && (u8)o->drawn != 0) {
-                    flSetRenderState(0x67, o->unkCE8);
+                    flSetRenderState(0x67, o->fadeColor);
                     e->draw(e);
                     flSetRenderState(0x67, -1);
                 }
             }
 #else
-            p = D_003967D0[e->owner].player - 1;
+            p = gRoomItems[e->owner].player - 1;
             if (p < 4) {
-                o = &D_00476DD0[p];
-                if (o->kind == D_003AEF74[0] || func_005902F0(o->unk38, 1) == 0) {
-                    flSetRenderState(0x67, o->unkCE8);
+                o = &gPlayers[p];
+                if (o->kind == D_003AEF74[0] || func_005902F0(o->pos, 1) == 0) {
+                    flSetRenderState(0x67, o->fadeColor);
                     e->draw(e);
                     flSetRenderState(0x67, -1);
                 }

@@ -3,26 +3,27 @@
 #include "common.h"
 #include "netwk_front.h"
 
-extern s8 D_0062E230[];             /* the front end work; its first byte is the screen */
+extern s8 gNetFront[];             /* the front end work; its first byte is the screen */
 extern s8 D_008B90A3[];
 extern s8 D_0062EB7E[];
 extern u8 D_003065A1[];
 extern u8 D_00306645[];
 
-#define VIEW ((NetListedView *)D_0062E230)
+#define VIEW ((NetListedView *)gNetFront)
 /* the view moved up by i records, so that rec[0] is record i */
-#define SHIFTED(i) ((NetListedView *)(D_0062E230 + (i) * sizeof(NetRoomRec)))
+#define SHIFTED(i) ((NetListedView *)(gNetFront + (i) * sizeof(NetRoomRec)))
 
 int cnLBS_Get_RoomLeaveUser(char *name);
 int strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
 void *memset(void *, int, u32);
 void *memcpy(void *, const void *, u32);
-int func_0055B230(int attr, int callback);
+int cnLBS_Set_RoomProperty(int attr, int callback);
 void clear_lobby_avatar(s32 which, s32 kind);
 
 /* Takes the member who left off the list, moving the ones below up a place. In a room of our own it then sends the
-   new roster word to the lobby. */
+   new roster word to the lobby.
+   File 1 only. */
 void Room_RemoveLeaver(void) {
     struct {
         u8 unused[0x10];             /* match: the frame keeps 0x10 bytes below the name */
@@ -38,10 +39,10 @@ void Room_RemoveLeaver(void) {
     NetListedView *at;
 
     if (D_008B90A3[0] == 0) {
-        if (D_0062E230[0] != 13) {
+        if (gNetFront[0] != 13) {
             return;
         }
-    } else if (D_0062E230[0] != 4) {
+    } else if (gNetFront[0] != 4) {
         return;
     }
     cnLBS_Get_RoomLeaveUser(leaver.name);
@@ -80,7 +81,7 @@ void Room_RemoveLeaver(void) {
             }
             roster |= D_003065A1[0] == 2 ? 0x20000 : 0x10000;
             roster |= D_00306645[0] << 20;
-            func_0055B230(roster, 0);
+            cnLBS_Set_RoomProperty(roster, 0);
         }
         clear_lobby_avatar(-1, who);
     }

@@ -42,7 +42,7 @@ Drafts that do not match the game yet: `Page_PointAt`.
 
 | Function | What it does |
 |---|---|
-| `List_MoveCursor` | Moves the cursor at D_0023C094[2] up or down from the pad or the keyboard, keeps it in 1..arg0 and calls play_cursor_sound when it changed |
+| `List_MoveCursor` | Moves the dialog's chosen line (BrowserSub.dlgCursor) up or down from the pad, the stick or the arrow keys, keeps it in 1..arg0 and calls play_cursor_sound ... |
 | `parse_list_entry_fields` | Reads a list entry's name and text from a comma-separated record, and sets the entry's state from the digit after them |
 
 ### [moving_the_focus.c](moving_the_focus.c)
@@ -55,17 +55,17 @@ Drafts that do not match the game yet: `Page_ScrollToItem`.
 
 | Function | What it does |
 |---|---|
-| `func_00567D60` | Closes the open select list: puts the pointer 10 below the top of the list's field in view and plays the cancel sound |
-| `func_0056A1D0` | -1 while D_0023C050's byte 0x661 holds 0x28 or 0x4F-0x52 or its byte 0x660 0x4F-0x52, while either flag word of the browser has one of bits 0 to 3, or while ... |
+| `close_open_select_list` | Closes the open select list: puts the pointer 10 below the top of the list's field in view and plays the cancel sound |
+| `check_pointer_move_allowed` | -1 when a key or button has already moved the choice: the Enter key or an arrow key was down last frame, an arrow key is down now, a direction button was held ... |
 
 ### [scrolling_and_pointer.c](scrolling_and_pointer.c)
 
 | Function | What it does |
 |---|---|
-| `BsCsInit` | Puts the pointer at (150, 100), with no drag and no dialog |
+| `reset_pointer_and_dialog` | Puts the pointer at (150, 100), with no drag and no dialog |
 | `Page_PointerScroll` | A click of the pointer on the page's scroll bars (no drop-down list open): an arrow scrolls by 20 and is drawn pressed, the track before or after the thumb ... |
 | `Page_Clamp` | Keeps the scroll position within the page (the view is PAGE_VIEW_W by PAGE_VIEW_H) and the pointer within the screen's margins |
 | `ScrollXY` | Scrolls the page by (dx, dy), closing an open drop-down list |
-| `func_0056CA50` | A move by the pad (BMOVE_\*): scrolls the page by (dx, dy), or the open drop-down list by dy lines |
+| `move_page_by_pad` | A move by the pad (BMOVE_\*): scrolls the page by (dx, dy), or the open drop-down list by dy lines |
 
 Made by `tools/signs.py`.

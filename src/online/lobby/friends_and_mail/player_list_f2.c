@@ -37,19 +37,19 @@ void *memcpy(void *, const void *, unsigned int);
 int strncmp(const char *, const char *, unsigned int);
 s32 input_pressed(s32);
 void request_bank12_sound_by_event(s32);
-void func_00543AC0(s16 *, s16 *, u8, s32, s32);
+void Menu_MoveListCursor(s16 *, s16 *, u8, s32, s32);
 void PlayerList_Build(F2PlayerView *);
 void PlayerList_AddShown(F2PlayerView *d, F2SeenPlayer *e);
 
 extern s16 D_005E8118[], D_005E8128[];
 extern NetListLine *D_005DC728[];
 extern char f2_D_005F8C90[];
-extern f32 D_002492E0;           /* match: the float literal in small data, kept as data */
+extern f32 kTwoPi;           /* match: the float literal in small data, kept as data */
 void ui_draw_set_size(s32);
 void ui_draw_set_color(s32);
-void func_00542BF0(s32, s32, s32, char *);
+void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
 int sprintf(char *, const char *, ...);
-f32 func_00191B60(f32);
+f32 flSin(f32);
 
 extern u8 D_005FE640[];
 
@@ -59,7 +59,8 @@ void FriendRows_Build(u8 *owner, s32 kind);
 
 extern WidgetDef *D_0024AB00[2];
 
-/* Leaves the screen: writes the changed flags back into the player list, by the player id. */
+/* Leaves the screen: writes the changed flags back into the player list, by the player id.
+   File 2 only. */
 void PlayerList_Leave(NetF2Work *w) {
     s32 i;
     s32 j;
@@ -68,10 +69,10 @@ void PlayerList_Leave(NetF2Work *w) {
     u32 *flag;
 
     w->unk1 = 0;
-    w->unkE = 0;
-    w->unkF = 0;
-    w->unk10 = 0;
-    w->unk11 = 0;
+    w->step = 0;
+    w->step2 = 0;
+    w->step3 = 0;
+    w->step4 = 0;
     for (i = 0; i < 100; i++) {
         e = &D_00695410[i];
         if (*(flag = &e->flag) & 0x80) {
@@ -87,7 +88,8 @@ void PlayerList_Leave(NetF2Work *w) {
 
 /* Builds the shown player list: adds the players the player flagged, then the others that have been seen.
    PlayerList_AddShown moves a new entry one place up when it was seen before the one above it, so an unflagged player
-   can end up above a flagged one. */
+   can end up above a flagged one.
+   File 2 only. */
 void func_005A42B0(F2PlayerView *d) {
     s32 i;
 
@@ -109,11 +111,12 @@ void func_005A42B0(F2PlayerView *d) {
 }
 
 /* Steps the player list screen: up and down move the cursor, left or right flags or unflags the chosen player, and
-   cancel leaves the screen (returns 1). */
+   cancel leaves the screen (returns 1).
+   File 2 only. */
 s32 func_005A43A0(F2PlayerView *d) {
     s32 n;
 
-    func_00543AC0(&d->top, &d->sel, d->count, 7, 2);
+    Menu_MoveListCursor(&d->top, &d->sel, d->count, 7, 2);
     if (input_pressed(0x40004) != 0 || input_pressed(0x80008) != 0) {
         n = d->sel + d->top;
         if (D_00695410[n].name[0] != 0) {
@@ -133,7 +136,8 @@ s32 func_005A43A0(F2PlayerView *d) {
 
 /* Adds a player to the end of the shown player list, then moves it before the player above it when that one was seen
    later. */
-/* @bug: the loop never moves its pointers on, so e goes up by one place at most and the list is not fully sorted. */
+/* @bug: the loop never moves its pointers on, so e goes up by one place at most and the list is not fully sorted.
+   File 2 only. */
 void PlayerList_AddShown(F2PlayerView *d, F2SeenPlayer *e) {
     F2SeenPlayer tmp;
     s32 i;
@@ -173,27 +177,28 @@ extern s16 D_005E8138[];
 extern NetListLine *D_005DC724[];
 
 /* Widget task of the players page: two widgets at the cursor line's height, shown when a player is listed; the first
-   also draws the page's captions, the second scrolls its picture. */
+   also draws the page's captions, the second scrolls its picture.
+   File 2 only. */
 void PlayerList_DrawCaptions(NetWidget *w) {
     F2PlayerView *d = w->unk10;
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk4++;
+        w->step++;
         if (d->shown != 0) {
-            w->unk1 = 1;
+            w->drawn = 1;
         } else {
-            w->unk1 = 0;
+            w->drawn = 0;
         }
-        if (w->unk2 != 0) {
-            w->unk24 |= 0x400;
-            w->unk2C = 0xFF804000;
-            w->unk3A = 1;
+        if (w->channel != 0) {
+            w->flags |= 0x400;
+            w->colour = 0xFF804000;
+            w->fadeSpeed = 1;
         }
     case 1:
-        w->unk26 = 0x28;
-        w->unk28 = D_005E8138[d->sel];
-        if (w->unk2 == 0) {
+        w->x = 0x28;
+        w->y = D_005E8138[d->sel];
+        if (w->channel == 0) {
             NetListLine *l = D_005DC724[0];
 
             ui_draw_set_size(l->size);
@@ -201,7 +206,7 @@ void PlayerList_DrawCaptions(NetWidget *w) {
             for (;;) {
                 ui_draw_set_size(l->size);
                 ui_draw_set_color((s8)l->unk2);
-                func_00542BF0(l->x, l->y, l->align, l->text);
+                draw_lobby_text(l->x, l->y, l->align, l->text);
                 if ((s8)l->unk0 != 0) {
                     break;
                 }
@@ -211,22 +216,23 @@ void PlayerList_DrawCaptions(NetWidget *w) {
             w->unk42 = 0;
             w->unk44 = 0x40;
             w->unk46 = 0x40;
-            w->unk40 = w->unk40 - w->unk3A;
-            w->unk40 &= 0x3F;
+            w->fade = w->fade - w->fadeSpeed;
+            w->fade &= 0x3F;
         }
         break;
     }
 }
 
-/* Widget task of a row on the players page: shows the row's mark from the first call on. */
+/* Widget task of a row on the players page: shows the row's mark from the first call on.
+   File 2 only. */
 void PlayerList_ShowRowMark(NetWidget *w) {
-    s8 k = w->unk4;
+    s8 k = w->step;
 
     switch (k) {
     case 0:
-        w->unk4 = k + 1;
+        w->step = k + 1;
     case 1:
-        w->unk1 = 1;
+        w->drawn = 1;
         break;
     case 2:
         break;
@@ -236,7 +242,8 @@ void PlayerList_ShowRowMark(NetWidget *w) {
 void PlayerList_DrawLine(NetWidget *);
 
 /* Builds the players page's widgets: its frame, a line and a mark for each of up to 7 players, the two widgets at the
-   cursor line's height and, with players shown, the menu. */
+   cursor line's height and, with players shown, the menu.
+   File 2 only. */
 void PlayerList_Build(F2PlayerView *d) {
     NetWidget *w;
     s32 i;
@@ -244,15 +251,15 @@ void PlayerList_Build(F2PlayerView *d) {
 
     clear_overlay_callback_pool();
     if ((w = allocate_first_free_overlay_callback()) != NULL) {
-        w->unk0 = 1;
-        w->unk1 = 1;
-        w->unk22 = 0x13A;
+        w->inUse = 1;
+        w->drawn = 1;
+        w->pic = 0x13A;
         w->unk30 = 1;
-        w->unk2 = 0;
+        w->channel = 0;
         if ((w = allocate_first_free_overlay_callback()) != NULL) {
-            w->unk0 = 1;
-            w->unk1 = 1;
-            w->unk22 = 0x13B;
+            w->inUse = 1;
+            w->drawn = 1;
+            w->pic = 0x13B;
             w->unk34 = -0x1A;
             n = d->shown;
             if (n > 7) {
@@ -262,39 +269,39 @@ void PlayerList_Build(F2PlayerView *d) {
                 if ((w = allocate_first_free_overlay_callback()) == NULL) {
                     return;
                 }
-                w->unk0 = 1;
-                w->unk1 = 1;
-                w->unk22 = 0x6C;
+                w->inUse = 1;
+                w->drawn = 1;
+                w->pic = 0x6C;
                 w->unk30 = 1;
-                w->unk26 = 0x28;
-                w->unk28 = D_005E8118[i];
-                w->unkC = PlayerList_ShowRowMark;
+                w->x = 0x28;
+                w->y = D_005E8118[i];
+                w->task = PlayerList_ShowRowMark;
                 w->unk3 = i;
                 w->unk10 = d;
                 if ((w = allocate_first_free_overlay_callback()) == NULL) {
                     return;
                 }
-                w->unk0 = 1;
+                w->inUse = 1;
                 w->unk30 = 1;
-                w->unkC = PlayerList_DrawLine;
+                w->task = PlayerList_DrawLine;
                 w->unk3 = i;
                 w->unk10 = d;
             }
             if ((w = allocate_first_free_overlay_callback()) != NULL) {
-                w->unk0 = 1;
-                w->unk1 = 0;
-                w->unk22 = 0x6D;
+                w->inUse = 1;
+                w->drawn = 0;
+                w->pic = 0x6D;
                 w->unk30 = 1;
-                w->unk2 = 0;
-                w->unkC = PlayerList_DrawCaptions;
+                w->channel = 0;
+                w->task = PlayerList_DrawCaptions;
                 w->unk10 = d;
                 if ((w = allocate_first_free_overlay_callback()) != NULL) {
-                    w->unk0 = 1;
-                    w->unk1 = 0;
-                    w->unk22 = 0x6E;
+                    w->inUse = 1;
+                    w->drawn = 0;
+                    w->pic = 0x6E;
                     w->unk30 = 1;
-                    w->unk2 = 1;
-                    w->unkC = PlayerList_DrawCaptions;
+                    w->channel = 1;
+                    w->task = PlayerList_DrawCaptions;
                     w->unk10 = d;
                     if (d->shown != 0) {
                         spawn_menu_widgets_from_table(0x22, 0, (s8 *)d, 2);
@@ -307,36 +314,38 @@ void PlayerList_Build(F2PlayerView *d) {
     }
 }
 
-/* Widget task: a blinking mark beside the list's chosen line. */
+/* Widget task: a blinking mark beside the list's chosen line.
+   File 2 only. */
 void PlayerList_DrawCursorMark(NetWidget *w) {
     F2PlayerView *d = w->unk10;
     f32 a;
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk4++;
+        w->step++;
         w->unk8 = 0x14;
         w->unk9 = 0;
         *(s8 *)&w->unkA = -1;
-        w->unk3A = 0;
-        w->unk24 |= 0x80;
+        w->fadeSpeed = 0;
+        w->flags |= 0x80;
     case 1:
-        w->unk28 = D_005E8128[d->sel];
-        w->unk3A = (u16)w->unk3A + 0x400;
-        w->unk3A = (u16)w->unk3A & 0x7FFF;
+        w->y = D_005E8128[d->sel];
+        w->fadeSpeed = (u16)w->fadeSpeed + 0x400;
+        w->fadeSpeed = (u16)w->fadeSpeed & 0x7FFF;
         if (w->unk9 != 0) {
-            w->unk3A = 0x4000;
+            w->fadeSpeed = 0x4000;
             w->unk9 = 0;
         }
-        a = 255.0f * func_00191B60(D_002492E0 * (f32)(s32)(u16)w->unk3A / 65536.0f);
-        w->unk2C &= 0xFFFFFF;
-        w->unk2C |= (u32)a << 24;
+        a = 255.0f * flSin(kTwoPi * (f32)(s32)(u16)w->fadeSpeed / 65536.0f);
+        w->colour &= 0xFFFFFF;
+        w->colour |= (u32)a << 24;
         break;
     }
 }
 
 /* Widget task: one line of the shown player list: its number, player id, name and flag caption. */
-/* @bug: with nothing shown, the line's x position takes an unset value. */
+/* @bug: with nothing shown, the line's x position takes an unset value.
+   File 2 only. */
 void PlayerList_DrawLine(NetWidget *w) {
     char buf[0x40];
     F2PlayerView *d;
@@ -347,27 +356,27 @@ void PlayerList_DrawLine(NetWidget *w) {
     w->unk30 = 0;
     d = w->unk10;
     n = d->top + w->unk3;
-    w->unk26 = 0x28;
-    w->unk28 = D_005E8118[w->unk3];
-    w->unk1 = 0;
+    w->x = 0x28;
+    w->y = D_005E8118[w->unk3];
+    w->drawn = 0;
     if (d->shown != 0) {
         NetListLine *l;
 
         ui_draw_set_size(0x12);
         ui_draw_set_color(0);
         sprintf(buf, f2_D_005F8C90, n + 1);
-        func_00542BF0(w->unk26 + 0x26, w->unk28 + 7, 0, buf);
+        draw_lobby_text(w->x + 0x26, w->y + 7, 0, buf);
         ui_draw_set_size(0x12);
         ui_draw_set_color(0x10);
         memset(buf, 0, 0x40);
         memcpy(buf, D_00695410[n].name, 8);
-        func_00542BF0(w->unk26 + 0x70, w->unk28 + 7, 0, buf);
+        draw_lobby_text(w->x + 0x70, w->y + 7, 0, buf);
         ui_draw_set_color(0x11);
         memset(buf, 0, 0x40);
         memcpy(buf, D_00695410[n].name + 0xC, 0x10);
-        func_00542BF0(w->unk26 + 0xD8, w->unk28 + 7, 0, buf);
+        draw_lobby_text(w->x + 0xD8, w->y + 7, 0, buf);
         len = (s16)strlen(buf); /* match: the length is its own local */
-        x = w->unk26 + 0xDE + len * 9;
+        x = w->x + 0xDE + len * 9;
         if (d->sel == w->unk3) {
             ui_draw_set_color(0xF);
         } else {
@@ -376,15 +385,16 @@ void PlayerList_DrawLine(NetWidget *w) {
         l = D_005DC728[0]; /* match: the flag's offset is added in a second step */
         l = l + (D_00695434[n].flag & 1);
         ui_draw_set_size(l->size);
-        func_00542BF0(l->x, w->unk28 + 7, l->align, l->text);
+        draw_lobby_text(l->x, w->y + 7, l->align, l->text);
     }
-    w->unk26 = x;
-    w->unk28 += 8;
+    w->x = x;
+    w->y += 8;
 }
 
 extern char D_0062FC0C[];
 extern u32 D_0062E210[];
 
+/* File 2 only. */
 static inline void SeenName(F2SeenPlayer *e, char *id, char *name) {
     memset(e->name, 0, 0xC);
     memset(e->name + 0xC, 0, 0x14);
@@ -394,7 +404,8 @@ static inline void SeenName(F2SeenPlayer *e, char *id, char *name) {
 
 /* Records that a player was seen now: a player already in the player list gets the new time, and the return says
    whether that player is flagged. A new player takes a free entry, or else replaces the unflagged player seen most
-   recently. The player's own id, or a call with skip set, changes nothing and returns 0. */
+   recently. The player's own id, or a call with skip set, changes nothing and returns 0.
+   File 2 only. */
 /* match: only -O4 allocates the second loop's offset and entry registers as the original does. */
 #pragma push
 #pragma optimization_level 4
@@ -439,13 +450,15 @@ s32 PlayerList_MarkSeen(char *id, char *name, s32 skip) {
 }
 #pragma pop
 
-/* Puts the player list screen back to its first step and clears its state. */
+/* Puts the player list screen back to its first step and clears its state.
+   File 2 only. */
 void PlayerList_Reset(NetF2Work *work) {
     work->unk1 = 0xA;
     memset(D_005FE640, 0, 0x18);
 }
 
-/* Runs one frame of the player list screen: the step it is on. */
+/* Runs one frame of the player list screen: the step it is on.
+   File 2 only. */
 s32 playerlist_ui_dispatch(void) {
     u8 *step = D_005FE640;
 
@@ -459,16 +472,18 @@ s32 playerlist_ui_dispatch(void) {
     return 0;
 }
 
-/* Makes the friends page the plaza screen's page. */
+/* Makes the friends page the plaza screen's page.
+   File 2 only. */
 void FriendPage_Open(NetF2Work *work) {
     work->unk1 = 9;
-    work->unkE = 0;
-    work->unkF = 0;
-    work->unk10 = 0;
-    work->unk11 = 0;
+    work->step = 0;
+    work->step2 = 0;
+    work->step3 = 0;
+    work->step4 = 0;
 }
 
-/* Builds the friend list page's rows. */
+/* Builds the friend list page's rows.
+   File 2 only. */
 s32 FriendPage_BuildRows(NetF2Work *w, NetF2Dialog *d) {
     d->state++;
     d->step = 0;
@@ -480,7 +495,8 @@ s32 FriendPage_BuildRows(NetF2Work *w, NetF2Dialog *d) {
     return -1;
 }
 
-/* Builds the widgets of a friend list or recipient list, under header 0 or 1. */
+/* Builds the widgets of a friend list or recipient list, under header 0 or 1.
+   File 2 only. */
 void FriendRows_Build(u8 *owner, s32 kind) {
     WidgetDef *d;
     NetWidget *o;
@@ -490,14 +506,14 @@ void FriendRows_Build(u8 *owner, s32 kind) {
         if (o == 0) {
             return;
         }
-        o->unk0 = 1;
-        o->unk1 = 1;
-        o->unk22 = d->kind;
-        o->unkC = d->fn;
+        o->inUse = 1;
+        o->drawn = 1;
+        o->pic = d->kind;
+        o->task = d->fn;
         o->unk3 = d->chan;
         o->unk10 = owner;
-        o->unk26 = D_005EBAC0[d->pos].x;
-        o->unk28 = D_005EBAC0[d->pos].y;
+        o->x = D_005EBAC0[d->pos].x;
+        o->y = D_005EBAC0[d->pos].y;
     }
     switch (kind) {
     case 0:

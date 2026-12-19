@@ -28,10 +28,10 @@ typedef struct RecordNode {
     u8 unk16[2];
 } RecordNode;
 
-extern RecordNode *D_0035E070[RECORD_POOL_SIZE];    /* the free ones */
-extern s16 D_0023BD30;          /* free */
+extern RecordNode *gRecordFreeStack[RECORD_POOL_SIZE];    /* the free ones */
+extern s16 gRecordFreeCount;          /* free */
 extern RecordNode *D_0023BD34;  /* last */
-extern RecordNode *D_0023BD38;  /* first */
+extern RecordNode *gRecordFirst;  /* first */
 
 /* An entry of the saved record log: a RecordNode's values. */
 typedef struct {
@@ -45,6 +45,7 @@ typedef struct {
     u16 unk14;          /* 0xE */
 } SavedRecord;          /* 0x10 */
 
+/* Both games. */
 static inline void SaveRecordNode(SavedRecord *s, RecordNode *n) {
     s->time = n->time;
     s->id = n->id;

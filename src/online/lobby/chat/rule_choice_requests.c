@@ -8,8 +8,10 @@
 
 int LobbyPkt_TownMsgTo();
 
-/* Asks the server for the name of one choice of a room's rule (server request 0x6608); done gets the reply. Returns
-   the request's slot, or -1 when none is free. */
+/* LobbyReq_TownMsgTo: lobby request, town message to.
+   Asks the server for the name of one choice of a room's rule (server request 0x6608); done gets the reply. Returns
+   the request's slot, or -1 when none is free.
+   Both games. */
 // src: MH2 0x00700FE0
 int LobbyReq_TownMsgTo(int room, int rule, int choice, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);
@@ -22,7 +24,8 @@ int LobbyReq_TownMsgTo(int room, int rule, int choice, void (*done)()) {
 }
 
 /* Asks the server for the values of one choice of a room's rule (server request 0x660E); done gets the reply.
-   Returns the request's slot, or -1 when none is free. */
+   Returns the request's slot, or -1 when none is free.
+   Both games. */
 // src: MH2 0x00700FE0 (the same code as LobbyReq_TownMsgTo, other symbols)
 int func_0055C010(int room, int rule, int choice, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);

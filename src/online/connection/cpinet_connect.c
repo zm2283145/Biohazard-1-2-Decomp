@@ -25,7 +25,8 @@ s32 InetConnectAllCore(s8 *handler, s8 *step, s8 *discStep, s16 *timer, u16 *can
 
 /* Runs one step of the network connection routine (InetConnectAllCore runs one handler per call) and returns the
    step's result: 0 while it is busy, else NET_STEP_* (2 connected, 4 stopped, 5 redial). The lobby calls it each
-   frame until it is not 0. */
+   frame until it is not 0.
+   Both games. */
 // src: MH1 0x00237EF0
 s32 InetConnectAll(void) {
     return InetConnectAllCore(&InetSys.handler, &InetSys.step, &InetSys.discStep, &InetSys.timer, &InetSys.cancelHold,

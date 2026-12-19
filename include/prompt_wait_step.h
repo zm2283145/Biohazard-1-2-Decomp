@@ -18,9 +18,9 @@ typedef struct {
 
 typedef struct SideJob SideJob;
 
-extern s32 D_003064D0[];
+extern s32 gCtrl[];
 extern s32 D_0048C020[];
-extern u8 D_003AEF55[];
+extern u8 gRoomCamerasCurrent[];
 extern s16 D_003AEF56[];
 extern PromptNotifSlot D_003AEF84[];
 

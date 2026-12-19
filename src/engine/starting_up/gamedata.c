@@ -18,16 +18,16 @@ void release_motion_families_one_and_two(void);
 
 extern u16 D_48B9B8[], D_48B9BA[], D_48B9BC[], D_48B9BE[];
 
-/* In the movie picture state (D_003209B0 + 0x84, ipu.c).
+/* In the movie picture state (gMovieWork + 0x84, ipu.c).
    match: volatile makes both reads load from memory. */
 extern volatile s32 D_00320A34[];
-extern s32 D_0053AA10[0x2BC];   /* packet groups in use (-1: free) */
-extern s32 D_0053A910[0x40];    /* memory handles in use (-1: free) */
+extern s32 gPacketGroupsInUse[0x2BC];   /* packet groups in use (-1: free) */
+extern s32 gMemoryHandlesInUse[0x40];    /* memory handles in use (-1: free) */
 
 extern MotionSet D_004BBA40;
 extern MotionSet D_004B9AF0;
 extern MotionSet D_004B7BA0;
-extern MotionSet D_004A8180[8];     /* per character */
+extern MotionSet gCharacterMotionSets[8];     /* per character */
 extern MotionSet D_004948D0[10];
 extern u8 D_0048C030[VER(0x3E, 0x42)];
 
@@ -48,8 +48,8 @@ typedef struct {
 extern RosterMotions D_0048FDB0[6];
 extern RosterMotions2 D_0048E620[6];
 
-s32 member_id_present_in_any_group_roster(u16 id);
-void zero_init_block_0x640(u16 *anims);
+s32 enemy_motion_is_cached(u16 id);
+void release_all_motion_handles(u16 *anims);
 void release_500_motion_tokens(u16 *anims);
 extern u8 *D_360104[];
 #ifdef VERSION_F2   /* File 2's names for these */
@@ -60,18 +60,18 @@ extern u8 *D_360104[];
 extern RosterMotions D_48D990, D_48CD00, D_48C070;
 
 /* 0x480 blocks of 0x190 bytes, handed out from a stack of pointers. */
-extern u8 D_004CA110[0x480][0x190];
+extern u8 gNodeBlocks[0x480][0x190];
 
-extern u8 *D_004BDCF0[0x480];   /* the stack (it grows down from its end) */
-extern u8 **D_0023BE20;         /* top */
-extern s16 D_0023BE24;          /* free */
+extern u8 *gFreeNodeBlockStack[0x480];   /* the stack (it grows down from its end) */
+extern u8 **gFreeNodeBlockTop;         /* top */
+extern s16 gFreeNodeBlockCount;          /* free */
 
-extern Material D_004BEEF0[0x258];
-extern u8 D_004BDA90[0x258];    /* which of them are in use */
+extern Material gMaterials[0x258];
+extern u8 gMaterialInUse[0x258];    /* which of them are in use */
 extern u8 D_0048AC10[VER(0x1254, 0x1324)];
 s32 is_overlay_loaded(s32 id, s32 flag);
 void func_005BB110(s32 a, s32 b);
-void group_table_free_all(void);
+void release_all_enemy_motion_slots(void);
 void func_001CFC50(void);
 void release_cached_models(void);
 void release_all_motion_cache_tokens(void);
@@ -83,10 +83,10 @@ void flSndAllStop(void);
 void stop_three_stream_channels(void);
 void func_003419C0(void);
 void start_session_options(void);
-void clear_float_overlay_state_and_status(void);
-void func_00347950(void);
+void LevelFade_Stop(void);
+void Movie_FreeGsMemory(void);
 void clear_text_queue_and_unregister(void);
-void cancel_profile_fade_clear_fullscreen(void);
+void AreaFade_ResetAndClearPause(void);
 extern s16 D_0048B9BC[];
 extern s16 D_0048B9BE[];
 extern u8 D_0048B9C0[];
@@ -96,19 +96,19 @@ s32 flReleaseInitMotionSetHandle(s32 handle);
 void clear_model_part_arena(void);
 s32 flReleaseMotionSetHandle(s32 handle);
 extern MotionRange D_00216910[];
-s32 roster_id_present_in_any_group(Slot1468 *m);
-s32 member_list_intersects_active_group_dup(Slot1468 *m);
+s32 scenario_model_shares_part_group(Slot1468 *m);
+s32 scenario_model_shares_part_group_twin(Slot1468 *m);
 void func_341B20(void);
-void func_001B9140(s32 a);
-void stop_port_zero_controller_vibration(void);
+void Frame_RunSystemFrames(s32 a);
+void stop_pad0_vibration(void);
 void clear_resident_callback_slots(void);
 void empty_room_archive_hook(void);
 void func_001B69B0(void);
-void start_system_after_save_check(void);
-void init_slot4_and_request_primary(void);
+void reset_front_end_graphics(void);
+void start_front_end_task(void);
 extern s16 D_0023BB94, D_0023BB98;
 s32 plAMOGetMaterialNum(void *p);
-void *tlv_entryA_payload_ptr(void *p, u32 n);
+void *plAMOGetMaterialData(void *p, u32 n);
 void *plAMOGetTextureData(void *p, u32 n);
 s32 find_asset_handle_at_offset(s32 n);
 s32 rescache_lookup_current(s32 id);
@@ -118,10 +118,10 @@ s32 plAMOGetModelNum(void *p);
 s32 plAMOGetMaterialListNum(void *p, u32 n);
 s32 plAMOGetMaterialList(void *p, u32 n, s32 *out);
 s32 plAMOGetModelAttribute(u32 *out, void *p, u32 n);
-s32 resource_entry_lookup_typed(void *out, void *p, u32 n);
+s32 plAMOCreateClayFromImage(void *out, void *p, u32 n);
 s32 ModelFile_GetPartList(s16 *out, void *p, u32 n);
-s32 flCreateClayHandle(void *mesh, u32 layout);
-void handle_table700_add(s32 group);
+s32 flCreateClayHandle();
+void add_packet_group_in_use(s32 group);
 void write_part_render_commands(u32 *b, ModelPart *part);
 s32 flGetFrame(u32 *mark);
 void flReleaseFrame(u32 *mark);
@@ -139,9 +139,10 @@ extern u32 D_00218F10[];
    match: the loops that use it keep the offset in a local; indexing the parts multiplies at every use. */
 #define PART_AT(m, off) ((ModelPart *)((m)->buf + (off)))
 
-/* Marks all 700 entries of the list of packet groups in use as free. */
-void init_model_pointer_cache_700(void) {
-    s32 *p = D_0053AA10;
+/* Marks all 700 entries of the list of packet groups in use as free.
+   Both games. */
+void reset_packet_groups_in_use(void) {
+    s32 *p = gPacketGroupsInUse;
     s32 i;
 
     for (i = 0; i < 700; i++) {
@@ -149,9 +150,10 @@ void init_model_pointer_cache_700(void) {
     }
 }
 
-/* Marks all 64 entries of the list of memory handles in use as free. */
-void init_motion_token_cache_64(void) {
-    s32 *p = D_0053A910;
+/* Marks all 64 entries of the list of memory handles in use as free.
+   Both games. */
+void reset_memory_handles_in_use(void) {
+    s32 *p = gMemoryHandlesInUse;
     s32 i;
 
     for (i = 0; i < 64; i++) {
@@ -159,118 +161,129 @@ void init_motion_token_cache_64(void) {
     }
 }
 
-/* Clears one of the six 0x640-motion stores. */
-void zero_motion_store_c84_tail_adapter(void *p) {
+/* Clears one of the six 0x640-motion stores.
+   Both games. */
+void clear_640_motion_store(void *p) {
     memset(p, 0, sizeof(RosterMotions));
 }
 
-/* Clears one motion set. */
-void zero_char_motion_store_1f44(void *p) {
+/* Clears one motion set.
+   Both games. */
+void clear_motion_set(void *p) {
     memset(p, 0, sizeof(MotionSet));
 }
 
-/* Clears one of the six 500-motion stores. */
-void zero_motion_store_3ec_tail_adapter(void *p) {
+/* Clears one of the six 500-motion stores.
+   Both games. */
+void clear_500_motion_store(void *p) {
     memset(p, 0, sizeof(RosterMotions2));
 }
 
-/* Clears every character and scene motion store and resets the id map that says which motion each slot holds. */
+/* Clears every character and scene motion store and resets the id map that says which motion each slot holds.
+   Both games. */
 void zero_motion_stores_reset_id_map(void) {
     s32 i;
 
-    zero_char_motion_store_1f44(&D_004BBA40);
-    zero_char_motion_store_1f44(&D_004B9AF0);
-    zero_char_motion_store_1f44(&D_004B7BA0);
+    clear_motion_set(&D_004BBA40);
+    clear_motion_set(&D_004B9AF0);
+    clear_motion_set(&D_004B7BA0);
     for (i = 0; i < 8; i++) {
-        zero_char_motion_store_1f44(&D_004A8180[i]);
+        clear_motion_set(&gCharacterMotionSets[i]);
     }
     for (i = 0; i < 10; i++) {
-        zero_char_motion_store_1f44(&D_004948D0[i]);
+        clear_motion_set(&D_004948D0[i]);
     }
     for (i = 0; i < 6; i++) {
-        zero_motion_store_c84_tail_adapter(&D_0048FDB0[i]);
+        clear_640_motion_store(&D_0048FDB0[i]);
     }
     for (i = 0; i < 6; i++) {
-        zero_motion_store_3ec_tail_adapter(&D_0048E620[i]);
+        clear_500_motion_store(&D_0048E620[i]);
     }
     for (i = sizeof(D_0048C030) - 1; i >= 0; i--) {
         D_0048C030[i] = 0xFF;
     }
 }
 
-/* Rebuilds the stack of 0x480 free 0x190-byte blocks that the game's systems borrow from. */
+/* Rebuilds the stack of 0x480 free 0x190-byte blocks that the game's systems borrow from.
+   Both games. */
 void func_001B0230(void) {
     u8 *p;
     s16 i;
 
-    memset(D_004CA110, 0, sizeof(D_004CA110));
-    p = D_004CA110[0x47F];
-    D_0023BE20 = &D_004BDCF0[0x480];
+    memset(gNodeBlocks, 0, sizeof(gNodeBlocks));
+    p = gNodeBlocks[0x47F];
+    gFreeNodeBlockTop = &gFreeNodeBlockStack[0x480];
     for (i = 0; i < 1152; i++) {
-        *--D_0023BE20 = p;
+        *--gFreeNodeBlockTop = p;
         p -= 0x190;
     }
-    D_0023BE24 = 0x480;
+    gFreeNodeBlockCount = 0x480;
 }
 
-/* A free 0x190-byte block from the stack (NULL: none left). */
-u8 *take_stack_block_190(void) {
+/* A free 0x190-byte block from the stack (NULL: none left).
+   Both games. */
+u8 *take_node_block(void) {
     u8 *p;
 
-    if (D_0023BE24 == 0) {
+    if (gFreeNodeBlockCount == 0) {
         return NULL;
     }
-    p = *D_0023BE20;
-    *D_0023BE20 = NULL;
-    D_0023BE20++;
-    D_0023BE24--;
+    p = *gFreeNodeBlockTop;
+    *gFreeNodeBlockTop = NULL;
+    gFreeNodeBlockTop++;
+    gFreeNodeBlockCount--;
     return p;
 }
 
-/* Clears the 600 materials and marks them free. */
+/* Clears the 600 materials and marks them free.
+   Both games. */
 void func_001B02B0(void) {
     s16 i;
 
     for (i = 0; i < 600; i++) {
-        memset(&D_004BEEF0[i], 0, sizeof(Material));
-        D_004BDA90[i] = 0;
+        memset(&gMaterials[i], 0, sizeof(Material));
+        gMaterialInUse[i] = 0;
     }
 }
 
-/* Takes the first free material (of 600) and returns its id; 0 when none is free. */
+/* Takes the first free material (of 600) and returns its id; 0 when none is free.
+   Both games. */
 // src: PAL-SERVER 0x001A9D30 GUESS (confidence: high)
-u16 slot_alloc_bitmap600(void) {
+u16 take_material_slot(void) {
     u16 i;
 
     for (i = 0; i < 600; i++) {
-        if (D_004BDA90[i] == 0) {
-            D_004BDA90[i] = 1;
+        if (gMaterialInUse[i] == 0) {
+            gMaterialInUse[i] = 1;
             return i;
         }
     }
     return 0;
 }
 
-/* Resets the sound, options, textures, fades and the rest of the shell's own state. */
+/* Resets the sound, options, textures, fades and the rest of the shell's own state.
+   Both games. */
 void release_scene_subsystems(void) {
     flSndAllStop();
     stop_three_stream_channels();
     func_003419C0();
     func_001CFC50();
     start_session_options();
-    clear_float_overlay_state_and_status();
-    func_00347950();
+    LevelFade_Stop();
+    Movie_FreeGsMemory();
     clear_text_queue_and_unregister();
-    cancel_profile_fade_clear_fullscreen();
+    AreaFade_ResetAndClearPause();
 }
 
-/* Clears the game's work when leaving it: the overlays' own (when overlay 2 or 3 is loaded, is_overlay_loaded),
-   textures, packet groups and memory handles, then the shell's (release_scene_subsystems). */
+/* clr_shell_work: clear shell work.
+   Clears the game's work when leaving it: the overlays' own (when overlay 2 or 3 is loaded, is_overlay_loaded),
+   textures, packet groups and memory handles, then the shell's (release_scene_subsystems).
+   Both games. */
 // src: MH1 (the name)
 void clr_shell_work(void) {
     if (is_overlay_loaded(2, 0)) {
         func_005BB110(2, -1);
-        group_table_free_all();
+        release_all_enemy_motion_slots();
     }
     func_001CFC50();
     release_cached_models();
@@ -291,37 +304,44 @@ void clr_shell_work(void) {
     release_scene_subsystems();
 }
 
-/* Clears the game's state (D_0048BF60) and the block at D_0048AC10. */
+/* Clears the game's state (gGame) and the block at D_0048AC10.
+   Both games. */
 void clear_two_scene_state_blocks(void) {
-    memset(&D_0048BF60, 0, VER(sizeof(D_0048BF60), 0xD4));
+    memset(&gGame, 0, VER(sizeof(gGame), 0xD4));
     memset(D_0048AC10, 0, sizeof(D_0048AC10));
 }
 
-/* Clears the settings byte at offset 0xD. */
+/* Clears the settings byte at offset 0xD.
+   File 1 only. */
 void clear_session_byte_3243CD(void) {
-    D_00306590.unkD = 0;
+    gOptions.unkD = 0;
 }
 
-/* Left empty in the release (it took arguments). */
+/* Left empty in the release (it took arguments).
+   Both games. */
 void func_001B69A0(void) {
 }
 
-/* Sets the settings byte at offset 0xD. */
+/* Sets the settings byte at offset 0xD.
+   Both games. */
 void set_session_byte_3243CD(void) {
-    D_00306590.unkD = 1;
+    gOptions.unkD = 1;
 }
 
-/* Left empty in the release. */
+/* Left empty in the release.
+   File 1 only. */
 void func_001CF590(void) {
 }
 
-/* Draws with the movie picture's texture from here on and notes its handle in p[1]. */
+/* Draws with the movie picture's texture from here on and notes its handle in p[1].
+   Both games. */
 void func_001CF5A0(s16 *p) {
     p[1] = D_00320A34[0];
     flSetRenderState(4, D_00320A34[0]);
 }
 
-/* Forgets which resource each scene slot holds. */
+/* Forgets which resource each scene slot holds.
+   File 1 only. */
 void clear_scene_resource_trackers(void) {
     D_0048B9BC[0] = 0;
     D_0048B9BE[0] = 0;
@@ -329,7 +349,8 @@ void clear_scene_resource_trackers(void) {
     memset(D_0048A810, 0xFF, sizeof(D_0048A810));
 }
 
-/* Clears the motion and scene resource selectors and resets their id arrays. */
+/* Clears the motion and scene resource selectors and resets their id arrays.
+   Both games. */
 void clear_resource_selectors_reset_ids(void) {
 #ifdef VERSION_F2
     D_48B9BA[0] = 0;
@@ -348,9 +369,10 @@ void clear_resource_selectors_reset_ids(void) {
 
 /* Freeing a model. */
 
-/* Frees every packet group in use and resets the materials, the block stack and the model part buffers. */
+/* Frees every packet group in use and resets the materials, the block stack and the model part buffers.
+   Both games. */
 void release_cached_models(void) {
-    s32 *p = D_0053AA10;
+    s32 *p = gPacketGroupsInUse;
     s32 i;
 
     for (i = 0; i < 700; i++, p++) {
@@ -364,9 +386,10 @@ void release_cached_models(void) {
     clear_model_part_arena();
 }
 
-/* Frees every memory handle in use. */
+/* Frees every memory handle in use.
+   Both games. */
 void release_all_motion_cache_tokens(void) {
-    s32 *p = D_0053A910;
+    s32 *p = gMemoryHandlesInUse;
     s32 i;
 
     for (i = 0; i < 64; i++, p++) {
@@ -377,10 +400,11 @@ void release_all_motion_cache_tokens(void) {
     }
 }
 
-/* Notes a packet group as in use, in the first free entry. */
+/* Notes a packet group as in use, in the first free entry.
+   Both games. */
 // src: PAL-SERVER 0x001A99C0 GUESS (confidence: high)
-void handle_table700_add(s32 group) {
-    s32 *p = D_0053AA10;
+void add_packet_group_in_use(s32 group) {
+    s32 *p = gPacketGroupsInUse;
     s32 i;
 
     for (i = 0; i < 700; i++, p++) {
@@ -391,9 +415,10 @@ void handle_table700_add(s32 group) {
     }
 }
 
-/* Takes a packet group off the list of those in use. */
-void invalidate_model_pointer_cache_matches(s32 group) {
-    s32 *p = D_0053AA10;
+/* Takes a packet group off the list of those in use.
+   Both games. */
+void remove_packet_group_in_use(s32 group) {
+    s32 *p = gPacketGroupsInUse;
     s32 i;
 
     for (i = 0; i < 700; i++, p++) {
@@ -403,10 +428,11 @@ void invalidate_model_pointer_cache_matches(s32 group) {
     }
 }
 
-/* Notes a memory handle as in use, in the first free entry. */
+/* Notes a memory handle as in use, in the first free entry.
+   Both games. */
 // src: PAL-SERVER 0x001A9A90 GUESS (confidence: high)
-void handle_table64_add(s32 handle) {
-    s32 *p = D_0053A910;
+void add_memory_handle_in_use(s32 handle) {
+    s32 *p = gMemoryHandlesInUse;
     s32 i;
 
     for (i = 0; i < 64; i++, p++) {
@@ -417,10 +443,11 @@ void handle_table64_add(s32 handle) {
     }
 }
 
-/* Takes a memory handle off the list of those in use. */
+/* Takes a memory handle off the list of those in use.
+   Both games. */
 // src: PAL-SERVER 0x001A9AE0 GUESS (confidence: high)
-void handle_table64_remove(s32 handle) {
-    s32 *p = D_0053A910;
+void remove_memory_handle_in_use(s32 handle) {
+    s32 *p = gMemoryHandlesInUse;
     s32 i;
 
     for (i = 0; i < 64; i++, p++) {
@@ -430,9 +457,10 @@ void handle_table64_remove(s32 handle) {
     }
 }
 
-/* Tells whether a block is already on the stack of free blocks. */
+/* Tells whether a block is already on the stack of free blocks.
+   Both games. */
 static s32 is_block_free(u8 *block) {
-    u8 **p = D_004BDCF0;
+    u8 **p = gFreeNodeBlockStack;
     s32 i;
 
     for (i = 0; i < 1152; i++, p++) {
@@ -443,32 +471,34 @@ static s32 is_block_free(u8 *block) {
     return 0;
 }
 
-/* Gives a block back to the pool. */
-void return_stack_block_190(u8 *block) {
+/* Gives a block back to the pool.
+   Both games. */
+void return_node_block(u8 *block) {
     if (is_block_free(block) != 1) {
-        D_0023BE24++;
-        *--D_0023BE20 = block;
+        gFreeNodeBlockCount++;
+        *--gFreeNodeBlockTop = block;
         memset(block, 0, 0x190);
     }
 }
 
-/* Gives a model's node blocks back to the block pool and clears the model's pointers to them. */
+/* Gives a model's node blocks back to the block pool and clears the model's pointers to them.
+   Both games. */
 void recycle_model_node_arrays(Slot1468 *m) {
     u32 *p;
     s32 i;
     u32 *q;
     s32 k;
 
-    for (i = 0, p = m->unk0; i < m->nblocks; i++, p++) {
-        return_stack_block_190((u8 *)*p);
+    for (i = 0, p = m->blocks; i < m->nblocks; i++, p++) {
+        return_node_block((u8 *)*p);
         *p = 0;
     }
-    m->unk0 = NULL;
+    m->blocks = NULL;
     q = m->unk4;
     if (q != NULL && m->unk81C != 1) {
         for (k = 0; k < m->nblocks; k++, q++) {
             if (*q != 0) {
-                return_stack_block_190((u8 *)*q);
+                return_node_block((u8 *)*q);
             }
             *q = 0;
         }
@@ -477,21 +507,23 @@ void recycle_model_node_arrays(Slot1468 *m) {
     m->nblocks = 0;
 }
 
-/* Frees the materials a model owns. */
-void release_model_auxiliary_record_indices(Slot1468 *m) {
+/* Frees the materials a model owns.
+   Both games. */
+void release_model_materials(Slot1468 *m) {
     s32 i;
 
     for (i = 0; i < m->nids; i++) {
-        D_004BDA90[m->ids[i]] = 0;
-        memset(&D_004BEEF0[m->ids[i]], 0, sizeof(Material));
+        gMaterialInUse[m->ids[i]] = 0;
+        memset(&gMaterials[m->ids[i]], 0, sizeof(Material));
         m->ids[i] = 0;
     }
     m->nids = 0;
 }
 
-/* Clears the span of 0x98-byte model parts that starts at this buffer. */
+/* Clears the span of 0x98-byte model parts that starts at this buffer.
+   Both games. */
 void clear_model_part_span(u8 *buf) {
-    GameWork *w = &D_0029B140;
+    GameWork *w = &gModelPartPool;
     s32 i;
 
     for (i = 0; i < 100; i++) {
@@ -507,11 +539,12 @@ void clear_model_part_span(u8 *buf) {
     }
 }
 
-/* Clears the game's work as clr_shell_work does, but keeps the session's options (no start_session_options). */
+/* Clears the game's work as clr_shell_work does, but keeps the session's options (no start_session_options).
+   File 1 only. */
 void release_scene_caches_variant(void) {
     if (is_overlay_loaded(2, 0)) {
         func_005BB110(2, -1);
-        group_table_free_all();
+        release_all_enemy_motion_slots();
     }
     func_001CFC50();
     release_cached_models();
@@ -527,23 +560,24 @@ void release_scene_caches_variant(void) {
     stop_three_stream_channels();
     func_003419C0();
     func_001CFC50();
-    clear_float_overlay_state_and_status();
-    func_00347950();
+    LevelFade_Stop();
+    Movie_FreeGsMemory();
     clear_text_queue_and_unregister();
-    cancel_profile_fade_clear_fullscreen();
+    AreaFade_ResetAndClearPause();
 }
 
-/* Ends a game: stops sound and effects, clears the tasks and the game's work. */
-void enter_light_render_mode(void) {
+/* Ends a game: stops sound and effects, clears the tasks and the game's work.
+   Both games. */
+void return_to_front_end(void) {
     D_0023BB94 = 0;
     func_341B20();
     stop_three_stream_channels();
     flSndAllStop();
-    func_001B9140(3);
-    stop_port_zero_controller_vibration();
+    Frame_RunSystemFrames(3);
+    stop_pad0_vibration();
     clear_resident_callback_slots();
     if (is_overlay_loaded(2, 0)) {
-        if (D_00306590.unk0 != 0 || D_0023BB98 == 1) {
+        if (gOptions.inGame != 0 || D_0023BB98 == 1) {
             clear_two_scene_state_blocks();
             clr_shell_work();
         }
@@ -555,11 +589,12 @@ void enter_light_render_mode(void) {
     D_0023BB98 = 0;
     empty_room_archive_hook();
     func_001B69B0();
-    start_system_after_save_check();
-    init_slot4_and_request_primary();
+    reset_front_end_graphics();
+    start_front_end_task();
 }
 
-/* Frees a model's part groups, materials, node blocks, motion handle and part span. */
+/* Frees a model's part groups, materials, node blocks, motion handle and part span.
+   Both games. */
 void destroy_model_nodes_and_parts(Slot1468 *m) {
     s32 i;
     s32 g;
@@ -573,23 +608,24 @@ void destroy_model_nodes_and_parts(Slot1468 *m) {
         g = PART_AT(m, off)->group;
         if (g != -1 && g != 0) {
             flReleaseClayHandle(g);
-            invalidate_model_pointer_cache_matches(PART_AT(m, off)->group);
+            remove_packet_group_in_use(PART_AT(m, off)->group);
             PART_AT(m, off)->group = 0;
         }
     }
-    release_model_auxiliary_record_indices(m);
+    release_model_materials(m);
     recycle_model_node_arrays(m);
-    if (m->unk80C != 0) {
-        flReleaseInitMotionSetHandle(m->unk80C);
-        handle_table64_remove(m->unk80C);
-        m->unk80C = 0;
+    if (m->motionHandle != 0) {
+        flReleaseInitMotionSetHandle(m->motionHandle);
+        remove_memory_handle_in_use(m->motionHandle);
+        m->motionHandle = 0;
     }
     clear_model_part_span(m->buf);
     m->buf = NULL;
     m->nparts = 0;
 }
 
-/* Releases a model's part groups, materials and motion handle, keeping its part buffer and node blocks. */
+/* Releases a model's part groups, materials and motion handle, keeping its part buffer and node blocks.
+   Both games. */
 void release_model_parts_and_motion(Slot1468 *m) {
     s32 i;
     s32 g;
@@ -603,21 +639,22 @@ void release_model_parts_and_motion(Slot1468 *m) {
         g = PART_AT(m, off)->group;
         if (g != -1 && g != 0) {
             flReleaseClayHandle(g);
-            invalidate_model_pointer_cache_matches(PART_AT(m, off)->group);
+            remove_packet_group_in_use(PART_AT(m, off)->group);
             PART_AT(m, off)->group = 0;
         }
     }
-    release_model_auxiliary_record_indices(m);
-    if (m->unk80C != 0) {
-        flReleaseInitMotionSetHandle(m->unk80C);
-        handle_table64_remove(m->unk80C);
-        m->unk80C = 0;
+    release_model_materials(m);
+    if (m->motionHandle != 0) {
+        flReleaseInitMotionSetHandle(m->motionHandle);
+        remove_memory_handle_in_use(m->motionHandle);
+        m->motionHandle = 0;
     }
     m->nparts = 0;
 }
 
 /* Releases a model's parts: their groups only when no scenario model shares them (returned: 1 when one does, or
-   when there are no parts). */
+   when there are no parts).
+   Both games. */
 s32 release_model_storage_by_status(Slot1468 *m) {
     s32 i;
     s32 g;
@@ -626,21 +663,21 @@ s32 release_model_storage_by_status(Slot1468 *m) {
     if (m->buf == NULL) {
         return 1;
     }
-    shared = roster_id_present_in_any_group(m) == 1;
+    shared = scenario_model_shares_part_group(m) == 1;
     for (i = 0; i < m->nparts; i++) {
         g = ((ModelPart *)m->buf)[i].group;
         if (g != -1 && g != 0) {
             if (!shared) {
                 flReleaseClayHandle(g);
-                invalidate_model_pointer_cache_matches(((ModelPart *)m->buf)[i].group);
+                remove_packet_group_in_use(((ModelPart *)m->buf)[i].group);
             }
             ((ModelPart *)m->buf)[i].group = 0;
         }
     }
-    if (m->unk80C != 0) {
-        flReleaseInitMotionSetHandle(m->unk80C);
-        handle_table64_remove(m->unk80C);
-        m->unk80C = 0;
+    if (m->motionHandle != 0) {
+        flReleaseInitMotionSetHandle(m->motionHandle);
+        remove_memory_handle_in_use(m->motionHandle);
+        m->motionHandle = 0;
     }
     clear_model_part_span(m->buf);
     m->buf = NULL;
@@ -648,16 +685,18 @@ s32 release_model_storage_by_status(Slot1468 *m) {
     return shared;
 }
 
-/* Frees a model's parts and node blocks, and its materials unless a scenario model shares its groups. */
+/* Frees a model's parts and node blocks, and its materials unless a scenario model shares its groups.
+   Both games. */
 void release_model_and_node_ownership(Slot1468 *m) {
     if (release_model_storage_by_status(m) != 1) {
-        release_model_auxiliary_record_indices(m);
+        release_model_materials(m);
     }
     recycle_model_node_arrays(m);
 }
 
-/* As release_model_and_node_ownership, asking member_list_intersects_active_group_dup whether a scenario model
-   shares the part groups. */
+/* As release_model_and_node_ownership, asking scenario_model_shares_part_group_twin whether a scenario model
+   shares the part groups.
+   Both games. */
 void release_model_alt_status_gate(Slot1468 *m) {
     s32 i;
     s32 g;
@@ -666,7 +705,7 @@ void release_model_alt_status_gate(Slot1468 *m) {
     if (m->buf == NULL) {
         shared = 1;
     } else {
-        if (member_list_intersects_active_group_dup(m) == 1) {
+        if (scenario_model_shares_part_group_twin(m) == 1) {
             shared = 1;
         } else {
             shared = 0;
@@ -676,27 +715,28 @@ void release_model_alt_status_gate(Slot1468 *m) {
             if (g != -1 && g != 0) {
                 if (!shared) {
                     flReleaseClayHandle(g);
-                    invalidate_model_pointer_cache_matches(((ModelPart *)m->buf)[i].group);
+                    remove_packet_group_in_use(((ModelPart *)m->buf)[i].group);
                 }
                 ((ModelPart *)m->buf)[i].group = 0;
             }
         }
-        if (m->unk80C != 0) {
-            flReleaseInitMotionSetHandle(m->unk80C);
-            handle_table64_remove(m->unk80C);
-            m->unk80C = 0;
+        if (m->motionHandle != 0) {
+            flReleaseInitMotionSetHandle(m->motionHandle);
+            remove_memory_handle_in_use(m->motionHandle);
+            m->motionHandle = 0;
         }
         clear_model_part_span(m->buf);
         m->buf = NULL;
         m->nparts = 0;
     }
     if (shared != 1) {
-        release_model_auxiliary_record_indices(m);
+        release_model_materials(m);
     }
     recycle_model_node_arrays(m);
 }
 
-/* Releases a model's parts and materials and leaves its motion handle and node blocks alone. */
+/* Releases a model's parts and materials and leaves its motion handle and node blocks alone.
+   Both games. */
 void release_model_parts_keep_motion(Slot1468 *m) {
     s32 i;
     s32 g;
@@ -710,17 +750,18 @@ void release_model_parts_keep_motion(Slot1468 *m) {
         g = PART_AT(m, off)->group;
         if (g != -1 && g != 0) {
             flReleaseClayHandle(g);
-            invalidate_model_pointer_cache_matches(PART_AT(m, off)->group);
+            remove_packet_group_in_use(PART_AT(m, off)->group);
             PART_AT(m, off)->group = 0;
         }
     }
-    release_model_auxiliary_record_indices(m);
+    release_model_materials(m);
     clear_model_part_span(m->buf);
     m->buf = NULL;
     m->nparts = 0;
 }
 
-/* What a character holds: frees its model when there's one. */
+/* What a character holds: frees its model when there's one.
+   Both games. */
 void release_active_model_record(s8 *held) {
     if (*held != 0) {
         release_model_parts_keep_motion((Slot1468 *)(held + 4));
@@ -728,9 +769,10 @@ void release_active_model_record(s8 *held) {
     *held = 0;
 }
 
-/* Motion sets: per character D_004A8180[8], the player's D_004B9AF0 and the shared D_004B7BA0. */
+/* Motion sets: per character gCharacterMotionSets[8], the player's D_004B9AF0 and the shared D_004B7BA0. */
 
-/* Frees anims first..first+n-1. */
+/* Frees anims first..first+n-1.
+   Both games. */
 void release_motion_token_halfword_range(u16 *anims, s32 first, s32 n) {
     s32 end = first + n;
 
@@ -743,7 +785,8 @@ void release_motion_token_halfword_range(u16 *anims, s32 first, s32 n) {
 }
 
 #ifdef VERSION_F2
-/* A motion set, let go: its 2000 anims freed and its table cleared. */
+/* A motion set, let go: its 2000 anims freed and its table cleared.
+   File 2 only. */
 void release_char_motion_record(MotionSet *set) {
     release_motion_token_halfword_range(set->anims, 0, 2000);
     memset(set->index, 0, sizeof(set->index));
@@ -751,7 +794,8 @@ void release_char_motion_record(MotionSet *set) {
     set->count = set->per = set->unk1F44 = 0;
 }
 #else
-/* A motion set, let go: its 2000 anims freed and its table cleared. */
+/* A motion set, let go: its 2000 anims freed and its table cleared.
+   File 1 only. */
 void release_char_motion_record(MotionSet *set) {
     release_motion_token_halfword_range(set->anims, 0, 2000);
     memset(set->index, 0, sizeof(set->index));
@@ -760,13 +804,15 @@ void release_char_motion_record(MotionSet *set) {
 }
 #endif
 
-/* The whole motion list of a set: 500 entries. */
+/* The whole motion list of a set: 500 entries.
+   Both games. */
 void release_500_motion_tokens(u16 *anims) {
     release_motion_token_halfword_range(anims, 0, 0x1F4);
 }
 
 #ifdef VERSION_F2
-/* Lets go of the three sets (D_004BBA40, D_004B9AF0, D_004B7BA0) and the eight characters'. */
+/* Lets go of the three sets (D_004BBA40, D_004B9AF0, D_004B7BA0) and the eight characters'.
+   File 2 only. */
 void func_001B1A60(void) {
     s32 i;
 
@@ -774,37 +820,41 @@ void func_001B1A60(void) {
     release_char_motion_record(&D_004B9AF0);
     release_char_motion_record(&D_004B7BA0);
     for (i = 0; i < 8; i++) {
-        release_char_motion_record(&D_004A8180[i]);
+        release_char_motion_record(&gCharacterMotionSets[i]);
     }
-    D_0048BF60.unk3F = 0;
+    gGame.playerMotionsLoaded = 0;
 }
 #else
-/* Lets go of the three sets (D_004BBA40, D_004B9AF0, D_004B7BA0). */
+/* Lets go of the three sets (D_004BBA40, D_004B9AF0, D_004B7BA0).
+   File 1 only. */
 void release_global_motion_stores(void) {
     release_char_motion_record(&D_004BBA40);
     release_char_motion_record(&D_004B9AF0);
     release_char_motion_record(&D_004B7BA0);
-    D_0048BF60.unk3F = 0;
+    gGame.playerMotionsLoaded = 0;
 }
 #endif
 
 #ifdef VERSION_F2
-/* Lets go of character i's motion set. */
+/* Lets go of character i's motion set.
+   File 2 only. */
 void func_001B1B20(s32 i) {
-    release_char_motion_record(&D_004A8180[i]);
+    release_char_motion_record(&gCharacterMotionSets[i]);
 }
 #else
-/* Releases the motion records of the eight character slots. */
+/* Releases the motion records of the eight character slots.
+   File 1 only. */
 void release_char_motion_stores(void) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        release_char_motion_record(&D_004A8180[i]);
+        release_char_motion_record(&gCharacterMotionSets[i]);
     }
 }
 #endif
 
-/* Releases the motion records of the ten extra motion slots. */
+/* Releases the motion records of the ten extra motion slots.
+   Both games. */
 void release_extra_motion_stores(void) {
     s32 i;
 
@@ -813,7 +863,8 @@ void release_extra_motion_stores(void) {
     }
 }
 
-/* Drops the roster motion sets: a set whose motions nobody on the roster uses is freed, else only cleared. */
+/* Drops the roster motion sets: a set whose motions nobody on the roster uses is freed, else only cleared.
+   Both games. */
 void release_motion_store_pairs(void) {
     RosterMotions2 *set2;
     s32 i;
@@ -822,12 +873,12 @@ void release_motion_store_pairs(void) {
 
     for (i = 0; i < 6; i++) {
         for (j = 0, set = &D_0048FDB0[i]; j < 1600; j++) {
-            if (member_id_present_in_any_group_roster(set->anims[j]) == 1) {
+            if (enemy_motion_is_cached(set->anims[j]) == 1) {
                 break;
             }
         }
         if (j == 0x640) {
-            zero_init_block_0x640(set->anims);
+            release_all_motion_handles(set->anims);
         } else {
             memset(set->anims, 0, sizeof(set->anims));
         }
@@ -844,12 +895,13 @@ void release_motion_store_pairs(void) {
 }
 
 /* When the game state's unk28 is set: frees the motion of each of 16 entries of 0x11A0 bytes and the three roster
-   motion tables. */
+   motion tables.
+   Both games. */
 void release_scene_motion_resources(void) {
     s32 i;
     u8 *c;
 
-    if (D_0048BF60.unk28 != 0) {
+    if (gGame.unk28 != 0) {
         c = D_360104[0];
         if (c != NULL) {
             for (i = 0; i < 16; i++, c += 0x11A0) {
@@ -860,27 +912,29 @@ void release_scene_motion_resources(void) {
                 }
             }
         }
-        zero_init_block_0x640(D_48D990.anims);
+        release_all_motion_handles(D_48D990.anims);
         D_48D990.unk0 = 0;
         D_48D990.unk1 = 0;
-        zero_init_block_0x640(D_48CD00.anims);
+        release_all_motion_handles(D_48CD00.anims);
         D_48CD00.unk0 = 0;
         D_48CD00.unk1 = 0;
-        zero_init_block_0x640(D_48C070.anims);
+        release_all_motion_handles(D_48C070.anims);
         D_48C070.unk0 = 0;
         D_48C070.unk1 = 0;
     }
 }
 
-/* Frees the 0x640 motions of an animation list. */
+/* Frees the 0x640 motions of an animation list.
+   Both games. */
 // src: PAL-SERVER 0x001AA580 GUESS (confidence: high)
-void zero_init_block_0x640(u16 *anims) {
+void release_all_motion_handles(u16 *anims) {
     release_motion_token_halfword_range(anims, 0, 0x640);
 }
 
 #ifdef VERSION_F2
 /* Frees one end of a motion set: mode 1 the motions marked 0x8000 stay and the anims at the end go;
-   any other mode drops the marked ones and the anims from 5. */
+   any other mode drops the marked ones and the anims from 5.
+   File 2 only. */
 void func_001B1960(MotionSet *set, u8 mode) {
     u32 i;
 
@@ -901,7 +955,8 @@ void func_001B1960(MotionSet *set, u8 mode) {
     }
 }
 #else
-/* Clears the index and animation entries that one motion family (mode) uses in a motion set. */
+/* Clears the index and animation entries that one motion family (mode) uses in a motion set.
+   File 1 only. */
 void release_char_motion_subranges(MotionSet *set, u8 mode) {
     memset(&set->index[D_00216910[mode].index], 0, D_00216910[mode].nindex * 2);
     release_motion_token_halfword_range(set->anims, D_00216910[mode].anim, D_00216910[mode].nanim);
@@ -909,14 +964,16 @@ void release_char_motion_subranges(MotionSet *set, u8 mode) {
 #endif
 
 #ifdef VERSION_F2
-/* Releases one motion family's entries in the player's and the shared motion set. */
+/* Releases one motion family's entries in the player's and the shared motion set.
+   File 2 only. */
 void release_motion_resource_family(u8 mode) {
     func_001B1960(&D_004B9AF0, mode);
     func_001B1960(&D_004B7BA0, mode);
 }
 #else
 /* Releases one motion family's entries in the player's, the shared and the eight characters' motion sets (family 0
-   there too with family 1). */
+   there too with family 1).
+   File 1 only. */
 void release_motion_resource_family(u8 mode) {
     MotionSet *set;
     s32 i;
@@ -924,7 +981,7 @@ void release_motion_resource_family(u8 mode) {
     release_char_motion_subranges(&D_004B9AF0, mode);
     release_char_motion_subranges(&D_004B7BA0, mode);
     for (i = 0; i < 8; i++) {
-        set = &D_004A8180[i];
+        set = &gCharacterMotionSets[i];
         release_char_motion_subranges(set, mode);
         if (mode == 1) {
             release_char_motion_subranges(set, 0);
@@ -933,19 +990,22 @@ void release_motion_resource_family(u8 mode) {
 }
 #endif
 
-/* Releases motion family 0 and clears its flag. */
+/* Releases motion family 0 and clears its flag.
+   Both games. */
 void release_motion_family0(void) {
     release_motion_resource_family(0);
-    D_0048BF60.unk3F = 0;
+    gGame.playerMotionsLoaded = 0;
 }
 
 #ifdef VERSION_F2
-/* Releases motion family 1 (File 2 has no family 2). */
+/* Releases motion family 1 (File 2 has no family 2).
+   File 2 only. */
 void release_motion_families_one_and_two(void) {
     release_motion_resource_family(1);
 }
 #else
-/* Releases motion families 1 and 2. */
+/* Releases motion families 1 and 2.
+   File 1 only. */
 void release_motion_families_one_and_two(void) {
     release_motion_resource_family(1);
     release_motion_resource_family(2);
@@ -953,7 +1013,8 @@ void release_motion_families_one_and_two(void) {
 #endif
 
 #ifdef VERSION_F2
-/* Releases every motion family and the eight characters' motion sets, and clears the two shared sets' counts. */
+/* Releases every motion family and the eight characters' motion sets, and clears the two shared sets' counts.
+   File 2 only. */
 void release_all_char_motion_families(void) {
     u32 i;
 
@@ -969,7 +1030,8 @@ void release_all_char_motion_families(void) {
     }
 }
 #else
-/* Releases every motion family and clears the counts of all motion sets. */
+/* Releases every motion family and clears the counts of all motion sets.
+   File 1 only. */
 void release_all_char_motion_families(void) {
     u32 i;
 
@@ -980,16 +1042,17 @@ void release_all_char_motion_families(void) {
     D_004B9AF0.per = 0;
     D_004B9AF0.count = 0;
     for (i = 0; i < 8; i++) {
-        D_004A8180[i].count = 0;
-        D_004A8180[i].per = 0;
+        gCharacterMotionSets[i].count = 0;
+        gCharacterMotionSets[i].per = 0;
     }
 }
 #endif
 
 /* The model's materials, each given a material id; their textures by the model's own texture list
-   (tex) or by number from the texture base (D_0023A0C4), else texture 0xFF0. */
+   (tex) or by number from the texture base (gAssetKeyBase), else texture 0xFF0.
+   Both games. */
 // src: PAL-SERVER 0x001D1740 GUESS (confidence: high)
-void load_character_stat_table(Slot1468 *m, void *model, s16 *tex) {
+void load_model_materials(Slot1468 *m, void *model, s16 *tex) {
     FileMaterial *fm;
     Material *mt;
     u16 *id;
@@ -997,10 +1060,10 @@ void load_character_stat_table(Slot1468 *m, void *model, s16 *tex) {
 
     m->nids = plAMOGetMaterialNum(model);
     for (i = 0; i < m->nids; i++) {
-        fm = tlv_entryA_payload_ptr(model, i);
+        fm = plAMOGetMaterialData(model, i);
         id = &m->ids[i];
-        *id = slot_alloc_bitmap600();
-        mt = &D_004BEEF0[*id];
+        *id = take_material_slot();
+        mt = &gMaterials[*id];
         if (fm->textured != 0) {
             s32 n = *(s32 *)plAMOGetTextureData(model, fm->tex);
 
@@ -1052,9 +1115,10 @@ void load_character_stat_table(Slot1468 *m, void *model, s16 *tex) {
     }
 }
 
-/* The model's parts: their materials (state commands 0x3A on), lighting blocks and packets. */
+/* The model's parts: their materials (state commands 0x3A on), lighting blocks and packets.
+   Both games. */
 // src: PAL-SERVER 0x001D1960 GUESS (confidence: high)
-void load_room_object_table(Slot1468 *m, void *model, u8 mode) {
+void load_model_parts(Slot1468 *m, void *model, u8 mode) {
     u32 mark[2];
     u8 mesh[0x28];
     u32 light[0x14];
@@ -1072,7 +1136,7 @@ void load_room_object_table(Slot1468 *m, void *model, u8 mode) {
         /* match: here the original adds the offset first */
         for (j = 0; j < ((ModelPart *)(off + (s32)m->buf))->nmats; j++) {
             flSetRenderState((j + 0x3A) & 0xFF,
-                             (u32)&D_004BEEF0[m->ids[((ModelPart *)(off + (s32)m->buf))->mats[j]]]);
+                             (u32)&gMaterials[m->ids[((ModelPart *)(off + (s32)m->buf))->mats[j]]]);
         }
         if (plAMOGetModelAttribute(light, model, i) >= 0) {
             write_part_render_commands(light, PART_AT(m, off));
@@ -1081,10 +1145,10 @@ void load_room_object_table(Slot1468 *m, void *model, u8 mode) {
             PART_AT(m, off)->lit = 0;
         }
         flGetFrame(mark);
-        if (resource_entry_lookup_typed(mesh, model, i) != 0) {
+        if (plAMOCreateClayFromImage(mesh, model, i) != 0) {
             PART_AT(m, off)->group = flCreateClayHandle(mesh, *layout);
             if (PART_AT(m, off)->group != 0) {
-                handle_table700_add(PART_AT(m, off)->group);
+                add_packet_group_in_use(PART_AT(m, off)->group);
             }
         } else {
             PART_AT(m, off)->group = -1;
@@ -1096,7 +1160,8 @@ void load_room_object_table(Slot1468 *m, void *model, u8 mode) {
     }
 }
 
-/* A part's render block (a mesh's 0x48 bytes, plAMOGetModelAttribute) as drawing state commands. */
+/* A part's render block (a mesh's 0x48 bytes, plAMOGetModelAttribute) as drawing state commands.
+   Both games. */
 void write_part_render_commands(u32 *b, ModelPart *part) {
     flSetRenderState(0x15, D_0023A0D0[b[1]]);
     if (D_0023A0D0[b[1]] == 2) {

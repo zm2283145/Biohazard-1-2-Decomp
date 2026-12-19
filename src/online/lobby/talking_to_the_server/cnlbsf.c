@@ -10,7 +10,9 @@
 #include "common.h"
 #include "netwk_ver.h"
 
-/* Answers the server's warning message at the login (0x6105). */
+/* __cnet_SendAns_WarningMessage: lobby client, send ans warning message.
+   Answers the server's warning message at the login (0x6105).
+   Both games. */
 // src: MH1 0x005AAAA0
 void __cnet_SendAns_WarningMessage(int answer) {
     SetSendCommand(&send_work, 0x14);
@@ -19,7 +21,9 @@ void __cnet_SendAns_WarningMessage(int answer) {
     Write_Socket(&send_work);
 }
 
-/* Asks for the top information (request 0x614C); returns the packet's sequence number. */
+/* __cnet_SendReq_TopInformation: request to the lobby server, top information.
+   Asks for the top information (request 0x614C); returns the packet's sequence number.
+   Both games. */
 // src: MH1 0x005AAC80
 int __cnet_SendReq_TopInformation(void) {
     int seq = SetSendCommand(&send_work, 0x1F) & 0xFFFF;
@@ -28,7 +32,9 @@ int __cnet_SendReq_TopInformation(void) {
     return seq;
 }
 
-/* Copies out the login's warning message. */
+/* cnLBS_Get_LoginWarningMessage: lobby server request, get login warning message.
+   Copies out the login's warning message.
+   Both games. */
 // src: MH1 0x005AAA40
 void cnLBS_Get_LoginWarningMessage(CNET_H1004 *d) {
     *d = CnetSys_w.warnmsg;
@@ -60,19 +66,25 @@ int cb; {
     return -1;
 }
 
-/* The answer to request 0x6143: reports the result to the request's callback. */
+/* _cnet_RecvFromLbs_AnswerUserBinary: message from the lobby server, answer user binary.
+   The answer to request 0x6143: reports the result to the request's callback.
+   Both games. */
 void _cnet_RecvFromLbs_AnswerUserBinary(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* Copies out the top information. */
+/* cnLBS_Get_TopInformation: lobby server request, get top information.
+   Copies out the top information.
+   Both games. */
 // src: MH1 0x005AAC40
 int cnLBS_Get_TopInformation(CNET_B1004 *d) {
     *d = CnetSys_w.topinfo;
     return 0;
 }
 
-/* Asks for the status of one player of the match (request 0x6917). */
+/* __cnet_SendReq_MatchOpponentStatus: request to the lobby server, match opponent status.
+   Asks for the status of one player of the match (request 0x6917).
+   Both games. */
 // src: MH1 0x005AC9E0 (same shape as MH1's __cnet_SendReq_MatchOpponentStatus)
 void __cnet_SendReq_MatchOpponentStatus(int index) {
     SetSendCommand(&send_work, BY_GAME(0xA6, 0xAA));

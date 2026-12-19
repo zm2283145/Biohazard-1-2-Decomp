@@ -3,6 +3,15 @@
 /* NETWK.BIN: the browser's work area (0x6A000 bytes; D_0023C08C points at it) and the nodes it keeps there.
  * Members are named by their offset unless the code that uses them shows what they are. */
 
+/* The buttons of NetBrowserWork.padPressed that the browser tests. */
+#define BROWSER_PAD_UP 0x1          /* the four directions, from the pad's d-pad or its stick */
+#define BROWSER_PAD_DOWN 0x2
+#define BROWSER_PAD_LEFT 0x4
+#define BROWSER_PAD_RIGHT 0x8
+#define BROWSER_PAD_CANCEL 0x10     /* backs out of a dialog, or stops a load */
+#define BROWSER_PAD_CONFIRM 0x20    /* chooses the item in front of the pointer */
+#define BROWSER_PAD_START 0x8000    /* with a page's <GAME-STYLE> CANCEL: cancels the page's load */
+
 /* One of the browser's 0x200 work objects: a free list through next, and a doubly linked list per layer (BsWorkMove
  * calls task, PageObj_DrawLayer calls trans). Monster Hunter's BSWK, larger here; unk34 to unk44 are its position
  * and size. */
@@ -12,7 +21,7 @@ typedef struct NetBsWork {
     u8 unk2;
     u8 layer;                               /* 0x03 */
     u8 unk4[2];
-    s8 unk6;                                /* 0x06 */
+    s8 step;                                /* 0x06 */
     s8 unk7;                                /* 0x07 */
     u8 unk8[2];
     s16 unkA;                               /* 0x0A */
@@ -50,9 +59,9 @@ typedef struct NetMemCell {
 /* One entry of the browser's request queue (bs_request_queue_add), linked from the queue's head at 0x4F694. */
 typedef struct NetBsReqHandler {
     u8 unk0[0x35];
-    u8 unk35;                               /* 0x35: set to stop a running request */
+    u8 cancel;                              /* 0x35: set to stop a running request (HttpReq.cancel) */
     u8 unk36[0x64 - 0x36];
-    void (*unk64)(struct NetBsReqHandler *);/* 0x64: its step */
+    void (*run)(struct NetBsReqHandler *);  /* 0x64: its step (HttpReq.run, which is at 0x78 in the library's copy) */
 } NetBsReqHandler;
 
 typedef struct NetBsReq {
@@ -81,75 +90,106 @@ typedef struct {
     u32 color;                              /* 0x4 */
 } NetBsColor;
 
-/* An item of the browser's page list (NetBrowserWork.unk5FFC0). */
+/* An item of the browser's page list (NetBrowserWork.pageObj). */
 typedef struct NetBsItem {
     u8 used;                                /* 0x00 */
     u8 unk1;
     u8 type;                                /* 0x02: 4 and 0x13 split the list, 6 and 7 hold a string */
-    u8 unk3[0x64 - 3];
-    u8 *text;                               /* 0x64 */
+    u8 unk3[0x60 - 3];
+    u8 *title;                              /* 0x60: the page's title, or 0 */
+    u8 *text;                               /* 0x64: the text of what the pointer is on */
 } NetBsItem;
 
 typedef struct NetBrowserWork {
-    u8 unk00000[0x4BF5C];
-    u8 unk4BF5C[0x1000];                    /* 0x4BF5C */
-    u8 unk4CF5C[0x100];                     /* 0x4CF5C: the base address of relative links (BsUrlBaseSet) */
-    u8 unk4D05C[0x4DB70 - 0x4D05C];
+    u8 unk00000[0x1A000];                   /* 0x00000: the browser's own heap (Browser_InitHeap) */
+    u8 imgHeap[0x10000];                    /* 0x1A000: the heap pictures are unpacked in (Img_InitHeap) */
+    /* 0x2A000: CONN_BUF_SIZE bytes, the requests' reply buffer (as MH2's connBuf); D_0023C064 points here
+       (BrowserCache_Init) */
+    u8 connBuf[0x2E000 - 0x2A000];
+    u8 pageBuf[3][0x8000];                  /* 0x2E000: the data of the three cached pages (BrowserCache_Init) */
+    u8 pageNodes[0x33C];                    /* 0x46000: three page nodes of 0x114 bytes each */
+    u8 imgNodes[0x2380];                    /* 0x4633C: 32 picture nodes of 0x11C bytes */
+    u8 histNodes[0x2180];                   /* 0x486BC: 32 history nodes of 0x10C bytes */
+    NetBsReq reqNodes[20];  /* 0x4A83C: the request nodes, linked into a free chain (BrowserCache_Init) */
+    u8 formData[0x1000];  /* 0x4BF5C: the form's query, name=value pairs joined by & (as MH2's BrowserWork.formData) */
+    u8 baseUrl[0x100];  /* 0x4CF5C: the base address of relative links (BsUrlBaseSet; MH2's baseUrl) */
+    u8 urlLower[0x100];  /* 0x4D05C: an address in lower case, to read its scheme (address_schemes.c) */
+    u8 errorText[0x200];                    /* 0x4D15C */
+    u8 errorPage[0x800];  /* 0x4D35C: the page memory:// number 0 reads (Browser_Start points memPage[0] here) */
+    u8 *memPage[3];  /* 0x4DB5C: the pages of memory:// addresses (as MH2's BrowserWork.memPage) */
+    u8 unk4DB68[0x4DB70 - 0x4DB68];
     NetMemCell cells[0x200];                /* 0x4DB70 */
-    u8 unk4F370[0x4F47C - 0x4F370];         /* 0x4F370: a name cache (NameCache_Release) */
-    u8 unk4F47C[0x4F588 - 0x4F47C];         /* 0x4F47C: a second name cache, also handed to drain_used_browser_decoded_resource */
-    u8 unk4F588[0x4F694 - 0x4F588];         /* 0x4F588: the page history (bs_route_queue_back, _forward) */
-    u8 unk4F694[0x4F7A0 - 0x4F694];         /* 0x4F694: the request queue (bs_request_queue_add) */
-    u8 unk4F7A0[0x4F8A4 - 0x4F7A0];         /* 0x4F7A0 */
-    u16 unk4F8A4;                           /* 0x4F8A4: bit 0x20 set: the quit page was asked for */
-    u8 unk4F8A6[0x4F97C - 0x4F8A6];
-    u8 unk4F97C[0x4FF6C - 0x4F97C];         /* 0x4F97C: BsUrlSet's work, then the blocks D_0023C090 and D_0023C094
-                                             * point at (0x4F980 and 0x4FF48, func_005749A0) */
+    u8 pageList[0x10C];  /* 0x4F370: the page cache's list head (NameCache_Release; MH2's pageList) */
+    /* 0x4F47C: the picture cache's list head (also handed to drain_used_browser_decoded_resource) */
+    u8 imgList[0x10C];
+    u8 histList[0x10C];                     /* 0x4F588: the page history's list head (bs_route_queue_back, _forward) */
+    u8 reqList[0x10C];                      /* 0x4F694: the request queue's list head (bs_request_queue_add) */
+    char startUrl[0x100];                   /* 0x4F7A0: the address the browser started with (Browser_TakeStartUrl) */
+    u16 padHeld;                            /* 0x4F8A0: the buttons held this frame (as MH2's BrowserWork.padHeld) */
+    u16 padPrevHeld;                        /* 0x4F8A2: and the frame before */
+    u16 padPressed;                         /* 0x4F8A4: the buttons newly pressed this frame (BROWSER_PAD_*) */
+    u8 unk4F8A6[2];
+    u8 pointerStop;  /* 0x4F8A8: nonzero stops the pointer's move (check_pointer_move_allowed) */
+    u8 stickDir;                            /* 0x4F8A9: the stick's direction in 16 steps (List_MoveCursor) */
+    u8 stickTilt;                           /* 0x4F8AA: nonzero while the stick is tilted (List_MoveCursor) */
+    u8 unk4F8AB[0x4F8B9 - 0x4F8AB];
+    u8 exitArgs;  /* 0x4F8B9: the n of the page style EXIT:n, read by the parser (as MH2's exitArgs) */
+    u8 unk4F8BA[0x4F97C - 0x4F8BA];
+    u8 urlWork[0x4FF6C - 0x4F97C];         /* 0x4F97C: BsUrlSet's work, then the blocks D_0023C090 and D_0023C094
+                                             * point at (0x4F980 and 0x4FF48, Browser_SetWorkArea) */
     NetBsWork works[0x200];                 /* 0x4FF6C */
     NetBsWork *freeWorks;                   /* 0x5FF6C */
     NetBsWork *layers[9];                   /* 0x5FF70 */
     NetBsWork *tails[9];                    /* 0x5FF94 */
     u8 unk5FFB8[8];
-    s32 unk5FFC0[0x1F4];                    /* 0x5FFC0 */
+    s32 pageObj[500];  /* 0x5FFC0: the page's objects in draw-command order (BrowserObj pointers) */
     u8 unk60790[0x607C0 - 0x60790];
     s32 pageTex[0x80];                      /* 0x607C0: PageTex_Get */
     s8 pageTexCount;                        /* 0x609C0 */
-    u8 unk609C1[0x60DC4 - 0x609C1];
-    u8 unk60DC4;                            /* 0x60DC4: cleared when the account page window is put up (File 2's Browser_OpenAccount) */
-    u8 unk60DC5;                            /* 0x60DC5: set while the page keeps its address pairs */
-    u8 unk60DC6[0x60DCA - 0x60DC6];
-    u8 unk60DCA;                            /* 0x60DCA */
-    u8 unk60DCB[0x60DCD - 0x60DCB];
-    u8 unk60DCD;                            /* 0x60DCD: counted up on each page open */
-    u8 unk60DCE[0x60DCF - 0x60DCE];
-    u8 texCount;                            /* 0x60DCF: the page textures in texHandle (as MH2's BrowserWork.texCount) */
+    u8 unk609C1[0x60BC4 - 0x609C1];
+    u8 personalEdit[0x1D0];                 /* 0x60BC4: the account's edit copy (gPersonalDataEdit points here) */
+    u8 unk60D94[0x60DC4 - 0x60D94];
+    u8 freedObjs;  /* 0x60DC4: objects freed by their own step; cleared when the dialogs open (as MH2's freedObjs) */
+    u8 fixedRoute;  /* 0x60DC5: set while the page's route is one of the fixed index pages (Page_ParseStep) */
+    u8 unk60DC6;
+    u8 atMmbbUrl;  /* 0x60DC7: the start address is one of the two the account texts hold (Browser_TakeStartUrl) */
+    u8 unk60DC8;                            /* 0x60DC8: File 2 ends the browser with -100 when it is set */
+    u8 unk60DC9;
+    u8 endReason;  /* 0x60DCA: why the browser ends: 1 network error, 2 left by the user, 3 the retry failed */
+    u8 firstPage;                           /* 0x60DCB: 1 until the first page is shown (return_to_start_address) */
+    u8 tries;  /* 0x60DCC: the page's load tries (return_to_start_address, retry_page_load) */
+    u8 startPosts;  /* 0x60DCD: counted up each time the session address is posted (MH2's startPosts) */
+    u8 unk60DCE;
+    u8 texCount;  /* 0x60DCF: the page textures in texHandle (as MH2's BrowserWork.texCount) */
     u8 cmdBuf[0x8000];                      /* 0x60DD0: the draw commands' strings (as MH2's BrowserWork.cmdBuf) */
-    char *unk68DD0;                         /* 0x68DD0: the page to parse */
+    char *pageData;                         /* 0x68DD0: the page to parse (as MH2's BrowserWork.pageData) */
     u8 *cmdPtr;                             /* 0x68DD4: the write position in cmdBuf */
     u32 texHandle[20];                      /* 0x68DD8: the page textures, as MH2's BrowserWork.texHandle */
-    s16 texWidth[20];                       /* 0x68E28: their sizes (draw_browser_dynamic_graphic_rectangle draws a whole texture) */
-    s16 texHeight[20];                      /* 0x68E50 */
+    u16 texWidth[20];                       /* 0x68E28: their sizes (draw_page_image draws a whole texture) */
+    u16 texHeight[20];                      /* 0x68E50 */
     u16 focus;                              /* 0x68E78 (as MH2's BrowserWork.focus) */
-    s8 unk68E7A;                            /* 0x68E7A: which account fields the page edits (func_005D57A0) */
+    s8 unk68E7A;                            /* 0x68E7A: which account fields the page edits (BsMcSetupIDPW) */
     s8 unk68E7B;                            /* 0x68E7B: func_005D5960's step */
     u8 unk68E7C[0x68E7E - 0x68E7C];
-    u8 unk68E7E;                            /* 0x68E7E: this and the bytes after it: a state per dialog object */
-    u8 unk68E7F;                            /* 0x68E7F */
-    u8 unk68E80;
-    u8 unk68E81;
-    u8 unk68E82;                            /* 0x68E82 */
-    u8 unk68E83;                            /* 0x68E83 */
-    u8 unk68E84;                            /* 0x68E84 */
-    u8 unk68E85;                            /* 0x68E85 */
-    u8 unk68E86;                            /* 0x68E86 */
-    u8 unk68E87;                            /* 0x68E87 */
-    u8 unk68E88;
+    u8 dlgBackImgState;  /* 0x68E7E: this and the eight bytes after it: a state per dialog object (DlgBackImg_Update) */
+    u8 dlgPageState;                        /* 0x68E7F: the page's own window (DlgPage_Update) */
+    u8 dlgVScrollState;                     /* 0x68E80: the right bar (DlgVScroll_Update) */
+    u8 dlgHScrollState;                     /* 0x68E81: the bottom bar (DlgHScroll_Update) */
+    u8 dlgStatusState;                      /* 0x68E82: the line under the bottom bar (DlgStatus_Update) */
+    u8 dlgMenuState;                        /* 0x68E83: the menu (DlgMenu_Update) */
+    u8 dlgInputState;                       /* 0x68E84: the soft keyboard (DlgInput_Update) */
+    u8 dlgBoxKind;                          /* 0x68E85: the dialog box shown, BDLG_KIND_* (Browser_OpenDialog) */
+    u8 dlgPointerState;                     /* 0x68E86: the pointer (DlgPointer_Update) */
+    u8 unk68E87;                            /* 0x68E87: set with dialog box kind 4 by func_005D5B30 */
+    u8 cursorOnLink;  /* 0x68E88: 1: the focus moved onto an item (PageObj_Activate); the pointer's start clears it */
     char kbdText[0x100];                    /* 0x68E89: the software keyboard's text (as MH2's BrowserWork.kbdText) */
-    u8 unk68F89[0x68F94 - 0x68F89];
+    u8 unk68F89[0x68F90 - 0x68F89];
+    s32 netError;  /* 0x68F90: set when the network fails (Browser_CheckConnection), cleared in Browser_Start */
     NetBsColor colors[16];                  /* 0x68F94: the text colours in palettes 0xD on (Browser_ColorSlot) */
-    s32 unk69014;                           /* 0x69014 */
-    s32 unk69018;                           /* 0x69018 */
-    u8 unk6901C[0x6A000 - 0x6901C];
+    s32 refreshTimer;  /* 0x69014: frames until the page's META refresh loads its address (Browser_Timers) */
+    s32 pressTimer;  /* 0x69018: frames a pressed arrow or button stays drawn pressed after a move (Browser_Timers) */
+    s32 unk6901C;  /* 0x6901C: set to 3 when a browser that is on its first step is left (release_page_for_quit) */
+    u8 unk69020[0x6A000 - 0x69020];
 } NetBrowserWork;
 typedef char NetBrowserWork_size_check[(sizeof(NetBrowserWork) == 0x6A000) ? 1 : -1];
 

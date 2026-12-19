@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* SINGLE.BIN: the offline mode's text screen: its work (D_0023C268) and what it draws with. */
+/* SINGLE.BIN: the offline mode's text screen: its work (gSglText) and what it draws with. */
 
 typedef struct {
     u8 state;           /* 0x00 */
@@ -35,6 +35,9 @@ typedef struct {
     u16 anim;           /* 0x31C */
     s16 wait;           /* 0x31E */
 } SglText;              /* 0x320 */
+
+/* The results screen's work (File 1 at 0x23C268, File 2 at 0x24B518). */
+extern SglText *gSglText;
 
 /* A 2D sprite (12 bytes): its picture, or (kind not 0) a plain box (as GAME.BIN's, gametask.c). */
 typedef struct {

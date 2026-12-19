@@ -54,24 +54,25 @@ extern s32 D_00723EC4[];
 extern char D_00723FA2[];         /* the decoded name */
 extern char *D_0023B1A8[2];
 extern u8 *D_0023BFC0;
-extern DrawObjFull D_00476DD0[];    /* the players */
+extern DrawObjFull gPlayers[];    /* the players */
 extern char D_00720890[];           /* the notice's two lines */
 extern char D_00720910[];
 extern char D_0070DC28[];
 extern char D_0070DC30[];
 extern char D_0070DC50[];
 
-u8 *find_four_entry_scene_record_by_first_byte_candidate(u8 id);
-void func_006AB960(char *src, char *dst);
-s32 func_006AAFC0(s32 id);
+u8 *find_room_message_block(u8 id);
+void String_CopyInverted();
+s32 find_npc_model_name_index(s32 id);
 char *get_default_character_name_unchecked(s32 a);
 char *get_alternate_character_name(s32 a);
-void configure_actor_ui_text(void *p);
+void Char_PlayVoiceStream(void *p);
 void create_text_message_unless_suppressed(s32 a, s32 x, s32 y, s32 color, s32 size, char *text);
 void deactivate_queued_messages_by_text(char *text);
 
-/* Looks up the name of an item number in the scene or default tables and returns it decoded in a shared buffer. */
-char *resolve_and_decode_item_name_for_obtained_notification_candidate(s32 itemId) {
+/* Looks up the name of an item number in the scene or default tables and returns it decoded in a shared buffer.
+   File 1 only. */
+char *get_item_name_text(s32 itemId) {
     s32 itemNo = itemId & 0xFFFF;
     char *name = D_00723FA2;
     char *srcText = NULL;
@@ -85,7 +86,7 @@ char *resolve_and_decode_item_name_for_obtained_notification_candidate(s32 itemI
 
     D_00723FA2[0] = 0;
     if (itemNo >= 0x2710) {
-        sceneRec = find_four_entry_scene_record_by_first_byte_candidate(*(u8 *)&D_00306590.scenario);
+        sceneRec = find_room_message_block(*(u8 *)&gOptions.scenario);
         if (sceneRec != NULL) {
             itemKey = (u16)itemId - D_00723EC4[0];
             entry = sceneRec + 4;
@@ -132,12 +133,14 @@ char *resolve_and_decode_item_name_for_obtained_notification_candidate(s32 itemI
     if (srcText == NULL) {
         return name;
     }
-    func_006AB960(srcText, name);
+    String_CopyInverted(srcText, name);
     return D_00723FA2;
 }
 
-/* Fills a notice record from a message: the item's position, its name and its description text. */
-void func_006ADE30(NoticeMsg *msg, NoticeInfo *out) {
+/* Fills an item text record from an item entry: its id, its count or position, its name and its description. Items from
+   0x2710 on belong to the room and take their text from its scene record; an item without text gets a stand-in name.
+   File 1 only. */
+void fill_item_cell_text(NoticeMsg *msg, NoticeInfo *out) {
     u8 *scene;
     u8 *entry;
     u8 *row;
@@ -159,7 +162,7 @@ void func_006ADE30(NoticeMsg *msg, NoticeInfo *out) {
         out->fromScene = 0;
     }
     if (out->fromScene != 0) {
-        scene = find_four_entry_scene_record_by_first_byte_candidate(*(u8 *)&D_00306590.scenario);
+        scene = find_room_message_block(*(u8 *)&gOptions.scenario);
         if (scene == NULL) {
             strcpy(out->name, D_0023B1A8[out->fromScene]);
             out->text[0] = 0;
@@ -223,13 +226,14 @@ void func_006ADE30(NoticeMsg *msg, NoticeInfo *out) {
         strcpy(nameBuf, (char *)D_0023BFC0 + (first << 6) + 0x2204);
         out->entry = entry;
     }
-    func_006AB960(descBuf, out->name);
-    func_006AB960(nameBuf, out->text);
+    String_CopyInverted(descBuf, out->name);
+    String_CopyInverted(nameBuf, out->text);
 }
 
 /* Builds the notice lines for an item picked up by a player (the player's name and the item's name) and queues them
-   as on-screen messages. */
-void func_006ACE70(s32 itemId, u8 slot, u8 isGuest) {
+   as on-screen messages.
+   File 1 only. */
+void show_item_notice_lines(s32 itemId, u8 slot, u8 isGuest) {
     char itemName[0x100];
     char playerName[0x40];
     u8 *sceneRec;
@@ -260,7 +264,7 @@ void func_006ACE70(s32 itemId, u8 slot, u8 isGuest) {
     D_00720910[0] = 0;
     itemNo = itemId;
     if (itemNo >= 0x2710) {
-        sceneRec = find_four_entry_scene_record_by_first_byte_candidate(*(u8 *)&D_00306590.scenario);
+        sceneRec = find_room_message_block(*(u8 *)&gOptions.scenario);
         if (sceneRec == NULL) {
             return;
         }
@@ -307,11 +311,11 @@ void func_006ACE70(s32 itemId, u8 slot, u8 isGuest) {
         }
         srcText = (char *)D_0023BFC0 + (first << 6) + 0x204;
     }
-    func_006AB960(srcText, itemName);
-    if (D_00476DD0[slot].unkBB4 == 0) {
-        strcpy(playerName, get_default_character_name_unchecked(D_00476DD0[slot].unkB98));
+    String_CopyInverted(srcText, itemName);
+    if (gPlayers[slot].npcModel == 0) {
+        strcpy(playerName, get_default_character_name_unchecked(gPlayers[slot].character));
     } else {
-        charId = func_006AAFC0(D_00476DD0[slot].unkBB4 - 1);
+        charId = find_npc_model_name_index(gPlayers[slot].npcModel - 1);
         if (charId >= 0) {
             strcpy(playerName, get_alternate_character_name(charId));
         } else {
@@ -319,7 +323,7 @@ void func_006ACE70(s32 itemId, u8 slot, u8 isGuest) {
         }
     }
     if (isGuest == 0) {
-        if (D_00306590.unk3D == 0) {
+        if (gOptions.unk3D == 0) {
             sprintf(D_00720890, D_0070DC28, playerName, get_inventory_action_help_text_unchecked(0x19));
             sprintf(D_00720910, D_0070DC30, itemName, get_inventory_action_help_text_unchecked(0x17));
             len = strlen(D_00720910) - 8;
@@ -327,14 +331,14 @@ void func_006ACE70(s32 itemId, u8 slot, u8 isGuest) {
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
             create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
         } else {
-            sprintf(D_00720890, D_0070DC50, get_default_character_name_unchecked(D_00476DD0[slot].unkB98), itemName);
+            sprintf(D_00720890, D_0070DC50, get_default_character_name_unchecked(gPlayers[slot].character), itemName);
             len = strlen(D_00720890);
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
         }
-        configure_actor_ui_text(&D_00476DD0[slot]);
+        Char_PlayVoiceStream(&gPlayers[slot]);
     } else {
-        if (D_00306590.unk3D == 0) {
+        if (gOptions.unk3D == 0) {
             sprintf(D_00720890, D_0070DC28, playerName, get_inventory_action_help_text_unchecked(0x1A));
             sprintf(D_00720910, D_0070DC30, itemName, get_inventory_action_help_text_unchecked(0x18));
             len = strlen(D_00720910) - 8;
@@ -342,7 +346,7 @@ void func_006ACE70(s32 itemId, u8 slot, u8 isGuest) {
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);
             create_text_message_unless_suppressed(6, textX, 0x192, 0x5A, 0x14, D_00720910);
         } else {
-            sprintf(D_00720890, D_0070DC50, get_default_character_name_unchecked(D_00476DD0[slot].unkB98), itemName);
+            sprintf(D_00720890, D_0070DC50, get_default_character_name_unchecked(gPlayers[slot].character), itemName);
             len = strlen(D_00720890);
             textX = (0x280 - len * 10) / 2;
             create_text_message_unless_suppressed(6, textX, 0x17C, 0x5A, 0x14, D_00720890);

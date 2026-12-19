@@ -15,8 +15,9 @@
 extern s8 gHexDigits[];             /* "0123456789ABCDEF" */
 u32 strlen(const char *s);
 
-/* Writes every byte of s as %XX to d; returns the length written. */
-s32 percent_encode_every_nonzero_source_byte(char *d, u8 *s) {
+/* Writes every byte of s as %XX to d; returns the length written.
+   Both games. */
+s32 percent_encode_text(char *d, u8 *s) {
     s32 n = 0;
 
     while (*s != 0) {
@@ -34,7 +35,8 @@ s32 percent_encode_every_nonzero_source_byte(char *d, u8 *s) {
 /* A double-byte character from Shift-JIS to EUC-JP. File 2 also turns a second byte of 0xA0 into 0xFE of the row
    before.
    match: static in the same file, so sjis_string_to_euc_in_place keeps its values in temporary registers across the
-   call */
+   call
+   Both games. */
 static s32 sjis_pair_to_euc_row_cell(u32 sjis) {
     u32 hi = (sjis >> 8) & 0xFF;
     u32 lo = sjis & 0xFF;
@@ -62,7 +64,8 @@ static s32 sjis_pair_to_euc_row_cell(u32 sjis) {
 #endif
 }
 
-/* Converts one double-byte character from EUC-JP to Shift-JIS. */
+/* Converts one double-byte character from EUC-JP to Shift-JIS.
+   Both games. */
 // src: MH2 0x00731940
 // src: MH1 0x005E9760
 static u32 euc2sjis_sub(u32 code) {
@@ -83,7 +86,8 @@ static u32 euc2sjis_sub(u32 code) {
     return (highByte << 8) | lowByte;
 }
 
-/* Converts s from Shift-JIS to EUC-JP in place; half-width katakana become '_'. */
+/* Converts s from Shift-JIS to EUC-JP in place; half-width katakana become '_'.
+   Both games. */
 void sjis_string_to_euc_in_place(u8 *s) {
     s32 len = strlen((char *)s);
     s32 i;
@@ -112,7 +116,8 @@ void sjis_string_to_euc_in_place(u8 *s) {
 }
 
 /* Rewrites an EUC string as Shift-JIS in place; codes 0x8EA1 to 0x8EFE (half-width kana) lose the 0x8E.
-   match: euc2sjis_sub is static here, so mwcc keeps len, i and j in registers it leaves alone. */
+   match: euc2sjis_sub is static here, so mwcc keeps len, i and j in registers it leaves alone.
+   Both games. */
 void euc_string_to_sjis_in_place(u8 *s) {
     s32 len = strlen((char *)s);
     s32 i;

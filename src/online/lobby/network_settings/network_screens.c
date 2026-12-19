@@ -18,7 +18,7 @@ void reset_net_screens(s32 unused);
 void Net_work_init_all(void);
 void Net_demo_camera_set(void);
 extern u8 D_0068C601[];
-extern s32 D_0068C61C[];
+extern s32 gNetCommonFlags[];
 void Ncm_spr_kill_all(void);
 
 
@@ -42,7 +42,7 @@ void Net_fade_kill(void);
 void Net_setBGcolor();
 void Ncm_spr_set_diarog_b(void);
 void Ncm_spr_D_MENU_set(s8, s8);
-void func_005897E0(void);
+void empty_network_screen_step(void);
 s32 read_pad_presses(void);
 void play_cursor_sound(void);
 s32 is_confirm_pressed(void);
@@ -53,7 +53,7 @@ void configure_stream_channel_level_ramp(s32, s32, s32);
 s32 Net_fade_execute(s16, s32, s16);
 int Net_fade_check(void);
 void stop_three_stream_channels(void);
-extern u8 D_0035E270[];             /* the settings block */
+extern u8 CNFile[];             /* the settings block */
 #define NETWORK_UP_ONCE BY_GAME(0xC7E, 0xC81)    /* its flag: the network has been brought up */
 extern u8 D_0068C5F1[];             /* the step */
 extern u8 D_0068C5F2[];
@@ -65,19 +65,19 @@ s32 dnas_connect_state_machine(void);
 extern s8 D_0068C749[];
 extern s8 D_0068C74A[];
 int request_bank12_sound_by_event();
-extern s32 D_003063E0[];
+extern s32 gMenuPad[];
 extern s32 D_003063F8[];
 int func_0058D450();
 extern u8 D_0068C619[];
 void draw_net_screens(void);
 extern s32 D_0023C0D4;
-int is_fullscreen_fade_advancing();
-void clear_pause_work__Fv(void);
+int FullFade_IsRunning();
+void clear_fullscreen_fade(void);
 extern u32 D_0023B620[2];
-void begin_fullscreen_fade(s32, u32, s32);
+void FullFade_Start(s32, u32, s32);
 int release_scene_subsystems();
 int load_font_and_start_text_list();
-int clr_item_work();
+int go_to_front_end();
 int McActInit();
 extern u8 D_0068C62E[], D_0068C62F[];
 extern s8 D_0068C61A[];
@@ -106,16 +106,17 @@ typedef struct {
 } NetMsgQueues;
 
 extern NetMsgQueues D_0068C620;
-extern u32 D_003065DC[];
+extern u32 gOptionsWorkMemory[];
 void *memset(void *, int, int);
 extern s32 D_0068C700[];
 #ifdef VERSION_F2
-extern u8 *D_0024B4E4;             /* File 2's settings screens' work; the pictures' textures are at 0x110 */
+extern u8 *gNetCnfWork;             /* File 2's settings screens' work; the pictures' textures are at 0x110 */
 #endif
-void admit_texture_palette_residency(s32, s32 *);
-void func_00195970(s32, s32);
+s32 flReloadTexture(s32 n, s32 *handles);
+s32 Render_ApplyState(u8 cmd, u32 arg);
 
-/* Once the network screens are set up, stops drawing all their parts and returns 1; returns 2 before that. */
+/* Once the network screens are set up, stops drawing all their parts and returns 1; returns 2 before that.
+   Both games. */
 s32 close_net_screens_when_ready(void) {
     if (!(D_0068C601[0] & 1)) {
         return 2;
@@ -123,19 +124,21 @@ s32 close_net_screens_when_ready(void) {
     reset_net_screens(0);
     Net_work_init_all();
     Net_demo_camera_set();
-    D_0068C61C[0] = 0;
+    gNetCommonFlags[0] = 0;
     D_0023C0CC = 0;
     return 1;
 }
 
-/* 1 once the screens are ready, 2 before that. */
+/* 1 once the screens are ready, 2 before that.
+   Both games. */
 s32 net_ready_flag_get(void) {
     return (D_0068C601[0] & 1) == 0 ? 2 : 1;
 }
 
 /* The join screen's yes or no question: opens the dialog once the screens are ready, with the cursor on no, moves it
    with up and down, and fades the screen out on yes. Returns 1 for yes, -1 for no or cancel, 0 while the dialog is
-   open. */
+   open.
+   Both games. */
 s32 run_join_yes_no(void) {
     s32 r = 0;
     s32 pad;
@@ -157,7 +160,7 @@ s32 run_join_yes_no(void) {
             net_common_w.cursor = 1;
             Ncm_spr_set_diarog_b();
             Ncm_spr_D_MENU_set(3, 2);
-            func_005897E0();
+            empty_network_screen_step();
         }
         break;
     case 2:
@@ -232,9 +235,10 @@ s32 run_join_yes_no(void) {
 }
 
 /* Brings up the network before its screens. The first time, it runs the DNAS disc check with its screen and fades;
-   once the network has been up, it skips the check. Returns 1 when done. */
+   once the network has been up, it skips the check. Returns 1 when done.
+   Both games. */
 s32 run_network_start_steps(void) {
-    u8 *settings = D_0035E270;
+    u8 *settings = CNFile;
     s32 done = 0;
 
     switch (D_0068C5F1[0]) {
@@ -297,71 +301,85 @@ s32 run_network_start_steps(void) {
     return done;
 }
 
-/* Clears two steps of the network screens and marks the screens as ready. */
+/* Clears two steps of the network screens and marks the screens as ready.
+   Both games. */
 void ms_net_patch_set_init(void) {
     D_0068C749[0] = 0;
     D_0068C74A[0] = 0;
     D_0068C601[0] = 1;
 }
 
-/* Always 1. */
+/* Always 1.
+   Both games. */
 s32 is_fade_step_done(s32 unused) {
     return 1;
 }
 
-/* Plays the sound of a moved cursor. */
+/* Plays the sound of a moved cursor.
+   Both games. */
 void play_cursor_sound(void) {
     request_bank12_sound_by_event(0);
 }
 
-/* Plays the sound of confirm. */
+/* Plays the sound of confirm.
+   Both games. */
 void play_confirm_sound(void) {
     request_bank12_sound_by_event(1);
 }
 
-/* Every button pressed this frame, with the repeats of held ones. */
+/* read_pad_presses: read controller presses.
+   Every button pressed this frame, with the repeats of held ones.
+   Both games. */
 s32 read_pad_presses(void) {
-    return D_003063E0[0] | D_003063F8[0];
+    return gMenuPad[0] | D_003063F8[0];
 }
 
-/* The buttons pressed this frame on controller 1 (both of its pressed words), or 0 for another controller. The name
-   is Monster Hunter 2's and says held, but the words read are the pressed ones. */
+/* LoginPad_Held: login controller, held.
+   The buttons pressed this frame on controller 1 (both of its pressed words), or 0 for another controller. The name
+   is Monster Hunter 2's and says held, but the words read are the pressed ones.
+   File 1 only. */
 u32 LoginPad_Held(s8 pad) {
     if (pad != 0) {
         return 0;
     }
-    return D_0023BAB8->pressed | D_0023BAB8->pressed2;
+    return gPadInputPorts->pressed | gPadInputPorts->pressed2;
 }
 
-/* Whether confirm (circle) was pressed this frame; plays the confirm sound when it was. */
+/* net_shot_ok_ck: check net shot ok.
+   Whether confirm (circle) was pressed this frame; plays the confirm sound when it was.
+   Both games. */
 s32 net_shot_ok_ck(s32 unused) {
-    if (D_0023BAB8->pressed & 0x20) {
+    if (gPadInputPorts->pressed & 0x20) {
         play_confirm_sound();
         return 1;
     }
     return 0;
 }
 
-/* Whether cancel (cross) was pressed this frame; plays the cancel sound when it was. */
+/* Whether cancel (cross) was pressed this frame; plays the cancel sound when it was.
+   Both games. */
 s32 net_shot_ng_ck(s32 unused) {
-    if (D_0023BAB8->pressed & 0x10) {
+    if (gPadInputPorts->pressed & 0x10) {
         func_0058D450();
         return 1;
     }
     return 0;
 }
 
-/* Whether confirm was pressed, with its sound. */
+/* Whether confirm was pressed, with its sound.
+   Both games. */
 s32 is_confirm_pressed(void) {
     return net_shot_ok_ck(0);
 }
 
-/* Whether cancel was pressed, with its sound. */
+/* Whether cancel was pressed, with its sound.
+   Both games. */
 s32 is_cancel_pressed(void) {
     return net_shot_ng_ck(0);
 }
 
-/* The cursor after the directions in pad: 1 moves it up and 2 down, from 0 to max. */
+/* The cursor after the directions in pad: 1 moves it up and 2 down, from 0 to max.
+   Both games. */
 static s32 cursor_index_step(u16 pad, s32 cur, s32 max) {
     if ((pad & 1) && cur != 0) {
         return cur - 1;
@@ -373,7 +391,8 @@ static s32 cursor_index_step(u16 pad, s32 cur, s32 max) {
 }
 
 /* Moves the cursor of a yes or no list with up and down. Returns 1 when the first entry was confirmed, -1 when the
-   second was confirmed or cancel was pressed, and 0 otherwise. */
+   second was confirmed or cancel was pressed, and 0 otherwise.
+   Both games. */
 s32 net_yesno_operation_move(void) {
     u16 pad = read_pad_presses();
     s32 old = D_0068C619[0];
@@ -389,177 +408,204 @@ s32 net_yesno_operation_move(void) {
     return -(is_cancel_pressed() != 0);
 }
 
-/* Empty. */
+/* Empty.
+   Both games. */
 void Net_work_move(void) {
 }
 
-/* The network screens' draw step for one frame. */
+/* The network screens' draw step for one frame.
+   Both games. */
 void Net_trans_set(void) {
     draw_net_screens();
 }
 
 /* Whether the full-screen fade is still going on.
-   match: int here, as run_join_yes_no takes the result unextended; ui_sound_is_idle's file declares it s8 */
+   match: int here, as run_join_yes_no takes the result unextended; is_fade_idle's file declares it s8
+   Both games. */
 int Net_fade_check(void) {
-    D_0023C0D4 = is_fullscreen_fade_advancing();
+    D_0023C0D4 = FullFade_IsRunning();
     return (s8) D_0023C0D4;
 }
 
-/* Clears the fade state and the pause work. */
+/* Clears the fade state and the pause work.
+   Both games. */
 void Net_fade_kill(void) {
     D_0023C0D4 = 0;
-    clear_pause_work__Fv();
+    clear_fullscreen_fade();
 }
 
 /* Starts a full-screen fade of one of two colours, picked by id: `in` 1 fades towards the colour and 0 away from it,
-   over half of `frames`. */
+   over half of `frames`.
+   Both games. */
 s32 Net_fade_execute(s16 id, s32 frames, s16 in) {
     s32 color = D_0023B620[id];
     s32 half = frames / 2;
 
-    begin_fullscreen_fade(in, color, half);
+    FullFade_Start(in, color, half);
     return 1;
 }
 
-/* Releases the scene and loads font 6 for a page of text. */
+/* Releases the scene and loads font 6 for a page of text.
+   Both games. */
 void load_text_page(void) {
     release_scene_subsystems();
     load_font_and_start_text_list(6);
-    clr_item_work();
+    go_to_front_end();
 }
 
-/* Draws no part of the network screens any more. */
+/* Draws no part of the network screens any more.
+   Both games. */
 void Net_all_reset(void) {
     Ncm_spr_kill_all();
 }
 
-/* Clears everything the network screens draw with (Net_all_reset). */
+/* Clears everything the network screens draw with (Net_all_reset).
+   Both games. */
 void reset_net_screens(s32 unused) {
     Net_all_reset();
 }
 
-/* Empty. */
+/* Empty.
+   Both games. */
 void Net_work_init_all(void) {
 }
 
-/* Empty. */
+/* Empty.
+   Both games. */
 void Net_setBGcolor(void) {
 }
 
-/* Sets the memory card work up, with 1. */
+/* Sets the memory card work up, with 1.
+   Both games. */
 void Net_McWorkInit(void) {
     McActInit(1);
 }
 
-/* Empty. */
+/* Empty.
+   File 1 only. */
 void func_0058D760(void) {
 }
 
-/* Empty. */
+/* Empty.
+   Both games. */
 void Net_demo_camera_set(void) {
 }
 
-/* Draws nothing more. */
+/* Draws nothing more.
+   Both games. */
 // src: MH1 0x0026C3E0
 void Ncm_spr_kill_all(void) {
     net_common_w.parts = 0;
 }
 
-/* Draws nothing but the background. */
+/* Draws nothing but the background.
+   Both games. */
 // src: MH1 0x0026C3F0
 void Ncm_spr_kill_all_ex_BG(void) {
     net_common_w.parts = 1;
 }
 
-/* Stops drawing the parts in flag. The windows 0x200 and 0x200000 each have a part for closing, which this starts. */
+/* Stops drawing the parts in flag. The windows 0x200 and 0x200000 each have a part for closing, which this starts.
+   Both games. */
 void Ncm_spr_kill(u32 flag) {
-    D_0068C61C[0] &= ~flag;
+    gNetCommonFlags[0] &= ~flag;
     if (flag == 0x200) {
         D_0068C62E[0] = 0;
-        D_0068C61C[0] |= 0x800000;
+        gNetCommonFlags[0] |= 0x800000;
         D_0068C62F[0] = 1;
     } else if (flag == 0x200000) {
         D_0068C62E[0] = 0;
-        D_0068C61C[0] |= 0x1000000;
+        gNetCommonFlags[0] |= 0x1000000;
         D_0068C62F[0] = 1;
     }
 }
 
-/* Stops drawing the parts in mask. */
+/* Stops drawing the parts in mask.
+   Both games. */
 // src: MH1 0x0026C490
 void Ncm_spr_kill2(s32 mask) {
     net_common_w.parts &= ~mask;
 }
 
-/* Empty. */
+/* Empty.
+   Both games. */
 void Ncm_spr_BG_set(void) {
 }
 
-/* Draws the title. */
+/* Draws the title.
+   Both games. */
 // src: MH1 0x0026C4D0
 void Ncm_spr_TITLE_set(void) {
     net_common_w.parts |= 2;
 }
 
-/* Draws the large dialog. */
+/* Draws the large dialog.
+   Both games. */
 // src: MH1 0x0026C4F0
 void Ncm_spr_set_diarog_b(void) {
     net_common_w.dialogSize = 0;
     net_common_w.parts |= 0x400;
 }
 
-/* Draws the middle dialog. */
+/* Draws the middle dialog.
+   Both games. */
 // src: MH1 0x0026C510
 void Ncm_spr_set_diarog_m(void) {
     net_common_w.parts |= 0x400;
     net_common_w.dialogSize = 1;
 }
 
-/* Draws the small dialog. */
+/* Draws the small dialog.
+   Both games. */
 // src: MH1 0x0026C540
 void Ncm_spr_set_diarog_s(void) {
     net_common_w.parts |= 0x400;
     net_common_w.dialogSize = 2;
 }
 
-/* Draws the messages. */
+/* Draws the messages.
+   Both games. */
 // src: MH1 0x0026C570
 void Ncm_spr_MESS_SET(void) {
     net_common_w.parts |= 4;
 }
 
 /* Opens the first menu's window from the start of its opening animation; a and b are kept for the draw step, and
-   what they set in the window is not worked out. */
+   what they set in the window is not worked out.
+   Both games. */
 void Ncm_spr_MENU_SET(s8 a, s8 b) {
     D_0068C624[0] = b;
     D_0068C625[0] = a;
     D_0068C61A[0] = 0;
     D_0068C61B[0] = 0;
-    D_0068C61C[0] |= 0x80;
-    D_0068C61C[0] |= 0x100;
-    D_0068C61C[0] |= 0x200;
+    gNetCommonFlags[0] |= 0x80;
+    gNetCommonFlags[0] |= 0x100;
+    gNetCommonFlags[0] |= 0x200;
 }
 
-/* Draws part 0x200, the first window, from the start of its opening. */
+/* Draws part 0x200, the first window, from the start of its opening.
+   File 1 only. */
 void open_first_window(void) {
     D_0068C61A[0] = 0;
     D_0068C61B[0] = 0;
-    D_0068C61C[0] |= 0x200;
+    gNetCommonFlags[0] |= 0x200;
 }
 
 /* Opens the second menu's window from the start of its opening animation, keeping a and b for the draw step as
-   Ncm_spr_MENU_SET does for the first menu. */
+   Ncm_spr_MENU_SET does for the first menu.
+   Both games. */
 void Ncm_spr_D_MENU_set(s8 a, s8 b) {
     D_0068C626[0] = b;
     D_0068C627[0] = a;
     D_0068C61A[0] = 0;
     D_0068C61B[0] = 0;
-    D_0068C61C[0] |= 0x80000;
-    D_0068C61C[0] |= 0x100000;
-    D_0068C61C[0] |= 0x200000;
+    gNetCommonFlags[0] |= 0x80000;
+    gNetCommonFlags[0] |= 0x100000;
+    gNetCommonFlags[0] |= 0x200000;
 }
 
-/* Draws the connecting window from its start. */
+/* Draws the connecting window from its start.
+   Both games. */
 // src: MH1 0x0026C640
 void Ncm_spr_CON_AN_set(s32 unused) {
     net_common_w.unk38[0] = 0;
@@ -571,12 +617,14 @@ void Ncm_spr_CON_AN_set(s32 unused) {
     net_common_w.parts |= 0x1000;
 }
 
-/* Shows the progress bar. */
+/* Shows the progress bar.
+   Both games. */
 void Ncm_spr_PRG_BAR_set(void) {
-    D_0068C61C[0] |= 0x2000;
+    gNetCommonFlags[0] |= 0x2000;
 }
 
-/* Shows the DNAS disc check's screen, with its animations restarted. */
+/* Shows the DNAS disc check's screen, with its animations restarted.
+   Both games. */
 void Ncm_spr_DNAS_set(void) {
     D_0068C628[0] = 0;
     D_0068C629[0] = 0;
@@ -584,28 +632,32 @@ void Ncm_spr_DNAS_set(void) {
     D_0068C62B[0] = 0;
     D_0068C62C[0] = 0;
     D_0068C62D[0] = 0;
-    D_0068C61C[0] |= 0x4000;
-    D_0068C61C[0] |= 0x8000;
-    D_0068C61C[0] |= 0x02000000;
+    gNetCommonFlags[0] |= 0x4000;
+    gNetCommonFlags[0] |= 0x8000;
+    gNetCommonFlags[0] |= 0x02000000;
 }
 
-/* Shows the DNAS disc check's error. */
+/* Shows the DNAS disc check's error.
+   Both games. */
 void Ncm_spr_DNAS_ERR_set(void) {
-    D_0068C61C[0] |= 0x04000000;
+    gNetCommonFlags[0] |= 0x04000000;
 }
 
-/* Shows the screen's save-game part (Capcom spells it SVAE). */
+/* Shows the screen's save-game part (Capcom spells it SVAE).
+   Both games. */
 void Ncm_spr_SVAE_GAME_set(void) {
-    D_0068C61C[0] |= 0x10000;
+    gNetCommonFlags[0] |= 0x10000;
 }
 
-/* Sets a part bit (0x20) that the draw routine never tests, so it shows nothing. */
+/* Sets a part bit (0x20) that the draw routine never tests, so it shows nothing.
+   File 1 only. */
 void set_unused_net_part(void) {
-    D_0068C61C[0] |= 0x20;
+    gNetCommonFlags[0] |= 0x20;
 }
 
 /* Has message id drawn this frame, as kind 0: 0x1F and 0x29 to 0x38 go to the first list, the others up to 0x98
-   (File 2: 0x99) to the second. */
+   (File 2: 0x99) to the second.
+   Both games. */
 void Ncm_mssage_disp_req(u8 id) {
     switch (id) {
     case 0:
@@ -648,7 +700,8 @@ void Ncm_mssage_disp_req(u8 id) {
     }
 }
 
-/* Has error message id, 1 to 13, drawn this frame: kind 3 in the second list. */
+/* Has error message id, 1 to 13, drawn this frame: kind 3 in the second list.
+   Both games. */
 void Ncm_err_mssage_disp_req(u8 id) {
     switch (id) {
     case 0:
@@ -675,7 +728,9 @@ void Ncm_err_mssage_disp_req(u8 id) {
     }
 }
 
-/* Has item id drawn this frame as kind 1: 0 to 2 go to the first list, 3 to 12 to the second. */
+/* Ncm_menu_disp_req: layer shared by the network screens, menu draw request.
+   Has item id drawn this frame as kind 1: 0 to 2 go to the first list, 3 to 12 to the second.
+   Both games. */
 void Ncm_menu_disp_req(u8 id) {
     switch (id) {
     case 0:
@@ -707,7 +762,8 @@ void Ncm_menu_disp_req(u8 id) {
 }
 
 /* Queues menu item id to be drawn this frame as kind 2: items 3, 4 and 6 go in the first list, the others up to 11
-   in the second. What kind 2 looks like is not worked out. */
+   in the second. What kind 2 looks like is not worked out.
+   Both games. */
 void queue_net_item_kind2(u8 id) {
     switch (id) {
     case 0:
@@ -737,30 +793,36 @@ void queue_net_item_kind2(u8 id) {
     }
 }
 
-/* Always 0. */
+/* Always 0.
+   File 1 only. */
 s32 func_0058E1D0(void) {
     return 0;
 }
 
-/* Always 1. */
+/* Always 1.
+   File 1 only. */
 s32 func_0058E1E0(void) {
     return 1;
 }
 
-/* Empty. */
+/* Empty.
+   File 1 only. */
 void func_0058E1F0(void) {
 }
 
-/* Empty. */
+/* Empty.
+   File 1 only. */
 void func_0058E200(void) {
 }
 
-/* Clears the load buffer's copy of the saved network settings, 7148 bytes. */
+/* Clears the load buffer's copy of the saved network settings, 7148 bytes.
+   File 1 only. */
 void clear_settings_load_buffer(void) {
-    memset((void *)(D_003065DC[0] + 0x40000), 0, 0x1BEC);
+    memset((void *)(gOptionsWorkMemory[0] + 0x40000), 0, 0x1BEC);
 }
 
-/* Ends the screens' fade at once: the test it asks, is_fade_step_done, always says the fade is done. */
+/* Ends the screens' fade at once: the test it asks, is_fade_step_done, always says the fade is done.
+   Both games. */
 void end_net_fade(void) {
     if (D_0023C0D4 != 0) {
         if (D_0023C0D4 == 1) {
@@ -774,19 +836,20 @@ void end_net_fade(void) {
 }
 
 /* Makes picture i of the network screens the texture drawn with; returns 0 when it is not loaded. File 2 keeps the
-   pictures in the settings screens' work. */
+   pictures in the settings screens' work.
+   Both games. */
 s32 use_net_picture(s32 i) {
     s32 tex;
 
 #ifdef VERSION_F2
-    tex = ((s32 *)(D_0024B4E4 + 0x110))[i];
+    tex = ((s32 *)(gNetCnfWork + 0x110))[i];
 #else
     tex = D_0068C700[i];
 #endif
     if (tex == 0) {
         return 0;
     }
-    admit_texture_palette_residency(1, &tex);
-    func_00195970(4, tex);
+    flReloadTexture(1, &tex);
+    Render_ApplyState(4, tex);
     return 1;
 }

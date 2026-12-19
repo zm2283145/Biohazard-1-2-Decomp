@@ -20,7 +20,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scissortail_DropInOnTarget` | Waits hidden until this machine owns the room and selects a target, then drops to the floor in motion 0x2C, plays landing motion 0x15, and chooses its next ... |
 | `Scissortail_LeapInAndLand` | Enters at full health in motion 0x14 while advancing forward, snaps to floorY for landing motion 0x15, clears its set's respawn byte, and picks a target ... |
 | `Scissortail_ClingToWall` | In action 5, step 0, probes forward for a climbable wall (flag 0x100001), aligns the scissortail's pose and quaternion to that surface, caches the hit point ... |
-| `Scissortail_CheckRoom12Gate` | Probes forward type-C triggers in scenario 1, room 0x12 and latches probeActive from D_0048AD90 |
+| `Scissortail_CheckRoom12Gate` | Probes forward type-C triggers in scenario 1, room 0x12 and latches probeActive from gEventFlags |
 | `Scissortail_PitchToSlope` | Pitches rot[0] to match the floor slope ahead while walking on the ground |
 | `Scissortail_ChooseTargetAction` | Chooses floor or wall attack/approach step from target range and bearing |
 | `Scissortail_ProbeNearestWall` | Probes four cardinal segments around the scissortail, writes the nearest wall normal and hit point when requested, and returns the signed heading delta toward ... |
@@ -47,7 +47,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `tick_motion_25` | Falls with motion 0x25 (turned by 0xE39 after motions 0x23 and 0x24), then goes to action 4, step 2 when dead and step 1 otherwise |
 | `tick_motion_28` | Gets up with motion 0x28, its health restored if it had run out, then flinches or falls again |
 | `tick_motion_26` | Falls dead with motion 0x26, then goes on to step 4 or 3 of action 4 by its enemy set |
-| `tick_motion_27` | Lies down with motion 0x27 until the timer ends; with a timer below 0 it lies dead until its D_00386310 entry is 0xFF. Both lead to action 4 step 1 |
+| `tick_motion_27` | Lies down with motion 0x27 until the timer ends; with a timer below 0 it lies dead until its gEnemySetTimer entry is 0xFF. Both lead to action 4 step 1 |
 | `tick_motion_2a` | Waits hidden until it gets a target, then appears with motion 0x2A, tells the others and starts action 1 step 0x10 |
 | `tick_motion_2b` | Holds motion 0x2B until it gets a target, then gets up with motion 0x1A from frame 156 and reacts to a target or picks the base state |
 | `tick_motion_2d` | As tick_motion_2a, from 150 below its floor height with motion 0x2D; then it reacts to a target within 250 or picks the base state |
@@ -63,7 +63,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `update_aligned_actor` | The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of its current action, moves it and keeps it ... |
 | `fade_actor_out_with_sound` | Fades it out over a second, with sound 0x11; then starts action 5, step 6, notes 7 in its enemy set and tells the others |
-| `relocate_actor_to_room_slot` | Hides it with full health, then, once D_00386310 has no entry for its set, puts it at its respawn point (number 0xBB5) and starts the step of action 5 that ... |
+| `relocate_actor_to_room_slot` | Hides it with full health, then, once gEnemySetTimer has no entry for its set, puts it at its respawn point (number 0xBB5) and starts the step of action 5 that ... |
 | `choose_state_from_response` | Picks the next action from what it can do to its target: come closer, wait near it or attack, at random for some of the answers |
 | `flinch_when_wounded` | On the floor with byte 0xC38 set, one that is ours to run sometimes starts action 1, step 0xD: 4, 8, 20 or 80 times in 100, more often the less health it has ... |
 | `select_variant_for_step` | Picks act[3], the variant of the current action and step: at random for most, by which side its target is on for action 1 step 9, by the distance to its target ... |
@@ -80,11 +80,11 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `dispatch_actor_secondary_table712550_and_run_internal_motion12_descriptor17_callback` | On the first step shows the actor at full colour, then runs the handler for its sub-action from jtbl_006DE630 |
 | `play_target_motion_then_respond` | While the actor has a target, plays attack motion 0x12 with its contact descriptor, then picks its response |
 | `mark_actor_record_status_bit10_dispatch_reaction_table_and_run_internal_variant_motion` | Sets bit 0x10 of the actor's set record, on the first step shows it at full colour, then runs the reaction handler for its sub-action |
-| `func_00626CF0` | Plays a reaction motion (0x1C + act[3]), then picks the next action by health |
+| `Scissortail_Flinch` | Plays a reaction motion (0x1C + act[3]), then picks the next action by health |
 | `dispatch_recovery_table712580_and_run_internal_motion25_hold_or_completion_path` | On the first step shows the actor at full colour and clears its alignment mode (0xBA3), then runs the recovery handler for its sub-action |
 | `dispatch_surface_reentry_table7125a0_and_run_internal_motion29_attachment_sequence` | Sets the actor's 0x301 flags, on the first step restores its full colour, then runs the handler for its sub-action from jtbl_006DE680 |
 | `func_00627B10` | Waits in motion 0x29 until the actor has a target and a surface ahead to attach to, then plays motion 0xA, tells the other consoles and moves to action 1, ... |
-| `func_00629340` | Sets the timers an enemy starts its action and step with: actions 1 and 2 by step, action 4 steps 0 and 3 (-1 when dead) and action 5 step 6 by the difficulty; ... |
+| `Scissortail_SetStepTimers` | Sets the timers an enemy starts its action and step with: actions 1 and 2 by step, action 4 steps 0 and 3 (-1 when dead) and action 5 step 6 by the difficulty; ... |
 | `snap_actor_to_support` | Puts an actor on the surface under it: traces from its position along its support direction (100 units sideways, 1 up or down) and, when the hit surface is ... |
 | `set_actor_primary_one_secondary13_and_clear_nested_phases` | Starts action 1, step 0x13 without saving where it starts |
 | `request_actor_65dcb0_primary_motion_sound_crossing_schedules_candidate` | Plays the sounds of the 65dcb0 actor's primary motions as their listed frames pass |
@@ -101,8 +101,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `func_006290E0` | Starts action act at step step, keeping the old pair in unkBE8, with that step's timers, and tells the others (unkC36 7) |
-| `func_00629B30` |  |
+| `Scissortail_SetAction` | Starts action act at step step, keeping the old pair in unkBE8, with that step's timers, and tells the others (unkC36 7) |
+| `Scissortail_BuildMatrixAndMove` |  |
 | `Mot_ChangeBlend` | The frames to blend into motion over, from the motion being left (blend when none applies) |
 | `select_category_motion_with_previous_state_blend_and_special_initial_frame_policy` | Starts motion with the blend and start frame that suit the change; the same motion just runs on |
 | `run_phase_a_motion6_then_clear_phase_after_positive_completion` | Sub-steps 10 and 11: motion 6 to its end, then back to sub-step 0 |

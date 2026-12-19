@@ -13,27 +13,28 @@
 #include "enemy.h"
 #include "vu0.h"
 
-void func_00678E60(Thing *t, s32 a, s32 b);
+void Zombie_SetMotionBlend(Thing *t, s32 motion, s8 mode);
 void activate_actor_animation_track_banks(Thing *t);
 extern f32 D_249310;
 s32 tick_actor_animation_tracks_candidate(ActorF2 *a, f32 speed);
-void save_actor_prior_state_then_route_initial_authority_bank_candidate(ActorF2 *a);
+void Enemy_SaveStateAndEndAction(ActorF2 *a);
 void f2_func_00687AD0(ActorF2 *a);
-void route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260(ActorF2 *a);
+void Enemy_EndAction(ActorF2 *a);
 
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 extern void (*D_00726B80[])(ActorF2 *);
 void *lookup_record_route_sequence_for_type_bank_and_selector_candidate(void *rec);
 void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(void *rec, void *seq);
-void sample_first_route_point_with_unrestricted_following_node_candidate(Vec3 *out, s32 node, s32 scen);
+void Enemy_PickRoutePoint(Vec3 *out, s32 node, s32 scen);
 void update_actor_record_position_from_resolved_interaction_descriptor_candidate(ActorF2 *a, void *b, s32 c, s16 d);
-void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(ActorF2 *a, s32 state,
+void Enemy_EnterState(ActorF2 *a, s32 state,
                                                                                                   s32 x);
 /* match: no prototype, func_0067BB30 passes a flag word as the third argument. */
 s32 conditionally_encode_actor_action_and_flush_changed_record_candidate();
 s32 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(u8 id);
 
-/* Clears byte 0xD40 and the nine halfwords from 0xD46 to 0xD57. */
+/* Clears byte 0xD40 and the nine halfwords from 0xD46 to 0xD57.
+   File 2 only. */
 /* match: opt_propagation off; with it on, the stores use $zero instead of the masked u8. */
 #pragma push
 #pragma opt_propagation off
@@ -54,7 +55,8 @@ void func_005E9C10(Thing *t) {
 #pragma pop
 
 /* Slows the actor's motion by D_249310 a frame down to normal speed; when the timer at 0xE has counted enough passes of
-   it, saves the state and starts the next action. */
+   it, saves the state and starts the next action.
+   File 2 only. */
 void func_00676100(ActorF2 *a) {
     f32 speed;
     s16 left;
@@ -65,75 +67,80 @@ void func_00676100(ActorF2 *a) {
         a->unkC5C = 1.0f;
     }
     if ((s8)tick_actor_animation_tracks_candidate(a, a->unkC5C) == 2) {
-        left = a->unkE - 1;
-        a->unkE = left;
+        left = a->timer1 - 1;
+        a->timer1 = left;
         if (left <= 0) {
-            save_actor_prior_state_then_route_initial_authority_bank_candidate(a);
+            Enemy_SaveStateAndEndAction(a);
         }
     }
 }
 
 /* Counts two timers down. The end of the second picks the next action; until then, each pass of the motion after the
-   first has ended lets f2_func_00687AD0 look for a target. */
-void func_00676230(ActorF2 *a) {
+   first has ended lets f2_func_00687AD0 look for a target.
+   File 2 only. */
+void Zombie_PauseTick(ActorF2 *a) {
     s16 left;
 
-    left = a->unkC - 1;
-    a->unkC = left;
+    left = a->timer0 - 1;
+    a->timer0 = left;
     if (left <= 0) {
-        a->unkC = 0;
+        a->timer0 = 0;
     }
-    left = a->unkE - 1;
-    a->unkE = left;
+    left = a->timer1 - 1;
+    a->timer1 = left;
     if (left < 0) {
-        route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260(a);
+        Enemy_EndAction(a);
         return;
     }
-    if ((s8)tick_actor_animation_tracks_candidate(a, 1.0f) == 2 && a->unkC <= 0) {
+    if ((s8)tick_actor_animation_tracks_candidate(a, 1.0f) == 2 && a->timer0 <= 0) {
         f2_func_00687AD0(a);
     }
 }
 
-/* The same as func_006CB3E0 for another enemy kind, which enters state 2 step 7 instead of running the handler. */
-void func_0067B5E0(ActorF2 *a) {
+/* The same as SeveredArms_HoldStep for another enemy kind, which enters state 2 step 7 instead of running the handler.
+   File 2 only.
+   */
+void Zombie_PlacedGrab(ActorF2 *a) {
     ActorF2 *target = a->target;
 
-    a->unk546 = 0x2C;
-    a->unkCB0 |= 0x2000;
+    a->moveFlags = 0x2C;
+    a->enemyFlags |= 0x2000;
     a->unkC9E = 1;
-    if (target->unk54B != 0xB0 && a->act[2] > 1 && a->act[2] < 5) {
-        save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(a, 2, 7);
-        a->unkCB0 &= ~0x2000;
+    if (target->motionKind != 0xB0 && a->act[2] > 1 && a->act[2] < 5) {
+        Enemy_EnterState(a, 2, 7);
+        a->enemyFlags &= ~0x2000;
     } else {
         D_00726B80[a->act[2]](a);
     }
 }
 
 /* Plays the motion out, then answers the target with 2 (byte 0xB36), enters state 5 step 0x11, sets byte 0xC48 to match
-   and sends the action record. */
+   and sends the action record.
+   File 2 only. */
 void func_0067BB30(ActorF2 *a) {
     ActorF2 *target;
     u32 flags;
 
     target = a->target;
     a->unkC9E = 0;
-    a->unk32 = 0xFF;
+    a->noHitTimer = 0xFF;
     if ((s8)tick_actor_animation_tracks_candidate(a, 1.0f) == 1) {
         target->unkB36 = 2;
-        save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(a, 5, 0x11);
-        flags = a->unkCB0;
-        a->unkCB0 = flags & ~0x2000;
+        Enemy_EnterState(a, 5, 0x11);
+        flags = a->enemyFlags;
+        a->enemyFlags = flags & ~0x2000;
         a->unkC48 = 0x11;
         conditionally_encode_actor_action_and_flush_changed_record_candidate(a, 0x32, flags);
     }
 }
 
 /* Plays the motion and picks the next step by the state of the door at 0xAD0: 3 for states 1 and 6, 6 for states 2 to
-   4. */
-void func_00683340(ActorF2 *a) {
-    a->unk546 = 5;
+   4.
+   File 2 only. */
+void Zombie_DoorRecheck(ActorF2 *a) {
+    a->moveFlags = 5;
     tick_actor_animation_tracks_candidate(a, 1.0f);
-    switch (classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(a->unkAD0)) {
+    switch (classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(a->doorId)) {
     case 1:
     case 6:
         a->act[2] = 3;
@@ -150,31 +157,34 @@ void func_00683340(ActorF2 *a) {
     }
 }
 
-/* Moves the enemy to its next step, starts motion 0 and sets unkC37. */
-void func_00683480(Thing *t) {
+/* Moves the enemy to its next step, starts motion 0 and sets unkC37.
+   File 2 only. */
+void Zombie_OpenDoorStart(Thing *t) {
     t->act[2]++;
-    func_00678E60(t, 0, 0);
+    Zombie_SetMotionBlend(t, 0, 0);
     activate_actor_animation_track_banks(t);
     t->unkC37 = 1;
 }
 
 /* Takes the first route point of a node for the actor, advances its set's route, stores the arrival with a random one
-   of eight offsets and enters state 7 step 2. */
-void func_00687650(ActorF2 *a, s8 node, void *rec) {
+   of eight offsets and enters state 7 step 2.
+   File 2 only. */
+void Zombie_MoveThroughDoor(ActorF2 *a, s8 node, void *rec) {
     void *seq;
     Vec3 pt;
 
-    seq = lookup_record_route_sequence_for_type_bank_and_selector_candidate(&D_0071A030[a->unkBB0]);
+    seq = lookup_record_route_sequence_for_type_bank_and_selector_candidate(&gEnemySets[a->unkBB0]);
     if (seq != NULL) {
-        advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(&D_0071A030[a->unkBB0], seq);
+        advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(&gEnemySets[a->unkBB0], seq);
     }
-    sample_first_route_point_with_unrestricted_following_node_candidate(&pt, node, (s8)((ActorAltF2 *)a)->unk1E2);
+    Enemy_PickRoutePoint(&pt, node, (s8)((ActorAltF2 *)a)->unk1E2);
     update_actor_record_position_from_resolved_interaction_descriptor_candidate(a, rec, 0x23,
                                                                                 (s16)(random_number(1) & 7));
-    save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(a, 7, 2);
+    Enemy_EnterState(a, 7, 2);
 }
 
-/* Clears byte 0xD04 and the nine halfwords from 0xCF2 to 0xD03. */
+/* Clears byte 0xD04 and the nine halfwords from 0xCF2 to 0xD03.
+   File 2 only. */
 /* match: opt_propagation off; with it on, the stores use $zero instead of the masked u8. */
 #pragma push
 #pragma opt_propagation off

@@ -16,8 +16,9 @@ extern s8 D_0023BF3C;
 extern s32 D_0023BF38;
 extern s32 D_0023BF34;
 
-/* Empties the table of figures and the four work areas beside it, and their counters. */
-void func_006631B0(void) {
+/* Empties the table of figures and the four work areas beside it, and their counters.
+   Both games. */
+void Crowd_ClearFigures(void) {
     memset(D_003873D0, 0, sizeof(D_003873D0));
     memset(D_00386BD0, 0, sizeof(D_00386BD0));
     D_0023BF40 = 0;

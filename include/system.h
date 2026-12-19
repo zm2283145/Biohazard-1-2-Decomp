@@ -63,7 +63,7 @@ typedef struct {
     sceDmaChan *dmaChan[10]; /* 0x3C4: sceDmaGetChan(0..9) */
     s32 unk3EC;             /* 0x3EC */
     s32 unk3F0;             /* 0x3F0 */
-    s32 unk3F4;
+    s32 drawOff;
     u32 blockMem;           /* 0x3F8: area for the block allocator */
     u32 blockSize;          /* 0x3FC */
     s32 bufState;           /* 0x400 */
@@ -149,9 +149,9 @@ typedef struct {
 typedef FlTexture TexOwner;
 typedef FlVramNode TexEntry;
 
-extern s32 D_0023BA60;           /* VRAM blocks in use */
-extern s32 D_0023BA68;           /* texture entries in use */
-extern VramBlock D_0027E2C0[6];
+extern s32 gVramBlockCount;           /* VRAM blocks in use */
+extern s32 gVramNodeCount;           /* texture entries in use */
+extern VramBlock gVramBlocks[6];
 
 /* engine/memory/ */
 s32 fmsInitialize(LinearHeap *heap, u32 mem, u32 size, s32 align);

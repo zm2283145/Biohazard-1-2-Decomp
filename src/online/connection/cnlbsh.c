@@ -10,7 +10,8 @@
 
 #pragma push
 #pragma optimization_level 4
-/* Writes the width lowest decimal digits of value at out (no terminator). */
+/* Writes the width lowest decimal digits of value at out (no terminator).
+   Both games. */
 // src: MH2 0x0030AB90
 // src: MH1 0x005AE5C0
 static int write_col_numeric(char *out, int value, int width) {

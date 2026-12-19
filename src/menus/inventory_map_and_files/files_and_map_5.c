@@ -1,5 +1,6 @@
 /* BOTH GAMES | menus > inventory map and files > files_and_map_5.c */
-/* The file, map, message and inventory screens. */
+/* The item and file icons as GS packets (palette and texture uploads, sprites), the selected player of the item
+   screen and the cursor movement over single and double cells. */
 
 #include "common.h"
 #include "ver.h"
@@ -27,10 +28,10 @@ typedef struct {
     s32 pendingB;     /* 0xD0 */
 } MapDraw;
 
-extern MapDraw D_00720AA0;
+extern MapDraw gMapScreen;
 extern u32 flPs2VIF1Control[];
 s32 flPS2DmaAddQueue(u32 entry, void *q);
-void flSetRenderState(s32 id, s32 value);
+void flSetRenderState(s32 cmd, u32 arg);
 
 /* An item icon: its texture size, GS addresses and the placement values of its sprite. */
 typedef struct {
@@ -55,16 +56,16 @@ extern s32 D_00281DB4[];
 u32 *append_gs_image_upload_dma_packet();
 
 /* Queues an item icon's texture upload, then draws it as one textured sprite; shift scales the sprite width. */
-u32 *append_item_icon_texture_upload_and_textured_sprite_packet_candidate(ItemIcon *icon, u32 *p, u32 src, s32 shift);
-extern u8 D_0048BF7D[];
+u32 *append_item_icon_sprite(ItemIcon *icon, u32 *p, u32 src, s32 shift);
+extern u8 gGamePlayerNo[];
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern u8 D_0048BF7E[];
 extern u8 D_0048C016[];
 extern u8 D_00720BE0[];
 
-void func_006AE930(void);
-void rebuild_visible_player_ui_list_with_local_player_first_candidate(void);
+void close_status_menu(void);
+void rebuild_menu_player_list(void);
 void func_006AD960(UiScreen *s, u8 player, s32 a);
 void func_006B1D00(void);
 s32 move_bounded_byte_cursor(UiScreen *s, u8 *cur, s32 limit);
@@ -87,13 +88,14 @@ typedef struct {
 
 void request_bank_zero_sound_event_two(void);
 
-/* Sends the buffered item icon map packet to the drawing hardware and swaps the packet buffers. */
-void enqueue_item_icon_map_packets(void) {
-    MapDraw *d = &D_00720AA0;
+/* Sends the buffered item icon map packet to the drawing hardware and swaps the packet buffers.
+   Both games. */
+void send_item_icon_packets(void) {
+    MapDraw *d = &gMapScreen;
     u32 *p;
 
     if (*(u8 *)VER(0x3065D5, 0x3137F5) != 1) {
-        D_00720AA0.active = 0;
+        gMapScreen.active = 0;
     } else if (d->active != 0 && d->pendingA != 0) {
         flSetRenderState(0x63, 0x10000);
         flSetRenderState(0x5F, 5);
@@ -113,13 +115,14 @@ void enqueue_item_icon_map_packets(void) {
     d->pendingA = 0;
 }
 
-/* Sends the buffered file icon packet to the drawing hardware and swaps the packet buffers. */
+/* Sends the buffered file icon packet to the drawing hardware and swaps the packet buffers.
+   Both games. */
 void enqueue_file_icon_packet(void) {
-    MapDraw *d = &D_00720AA0;
+    MapDraw *d = &gMapScreen;
     u32 *p;
 
     if (*(u8 *)VER(0x3065D5, 0x3137F5) != 1) {
-        D_00720AA0.active = 0;
+        gMapScreen.active = 0;
     } else if (d->pendingB != 0) {
         flSetRenderState(0x63, 0x10000);
         flSetRenderState(0x5F, 5);
@@ -139,7 +142,10 @@ void enqueue_file_icon_packet(void) {
 }
 #ifdef NON_MATCHING   /* 194 vs 192 instructions: the height lives in t3 and the sprite x offset in a2 where the original has a2 and a3; the sprite and texture packet words are identical */
 
-u32 *append_item_icon_texture_upload_and_textured_sprite_packet_candidate(ItemIcon *icon, u32 *p, u32 src, s32 shift) {
+/* Appends the draw packet of an item icon: the upload of its texture, then one textured sprite scaled to the screen
+   width and placed from the icon's own position. Returns the end of the packet.
+   Both games. */
+u32 *append_item_icon_sprite(ItemIcon *icon, u32 *p, u32 src, s32 shift) {
     s32 i;
     s32 offY;
     u32 height;
@@ -201,15 +207,16 @@ u32 *append_item_icon_texture_upload_and_textured_sprite_packet_candidate(ItemIc
 #endif
 
 /* Keeps the inventory screen's owner on the selected player, unless the current owner is still one of its four
-   listed players. */
-void retain_selected_inventory_player(void) {
+   listed players.
+   Both games. */
+void reset_selected_player_if_unlisted(void) {
     u8 sel;
     s32 i;
     u8 *owner;
     UiScreen *p;
 
     p = D_0023BFBC;
-    sel = D_0048BF7D[0];
+    sel = gGamePlayerNo[0];
     if (p->sel != sel) {
         owner = &p->sel;
         for (i = 0; i < 4; i++) {
@@ -221,38 +228,42 @@ void retain_selected_inventory_player(void) {
     }
 }
 
-/* Tells whether the selected player's screen must close, and closes it when it must. */
-s32 func_006AEF40(void) {
+/* Tells whether the selected player's screen must close, and closes it when it must.
+   @bug: the test (D_0048C016[0] & (1 << me)) == 1 is true only for player 0, so for every other player the mask
+   never closes the screen.
+   Both games. */
+s32 close_menu_if_not_usable(void) {
     DrawObjFull *p;
-    s32 me = D_0048BF7D[0];
+    s32 me = gGamePlayerNo[0];
     u8 sel = D_0023BFBC->sel;
 
     if (sel != me) {
         return 0;
     }
-    p = &D_00476DD0[sel];
-    if (p->unkBA0 & VER(0x120, 0x140)) {
-        func_006AE930();
+    p = &gPlayers[sel];
+    if (p->status & VER(0x120, 0x140)) {
+        close_status_menu();
         return 1;
     }
-    if (p->unk54F != 9 && D_0048BF7E[0] == 0) {
-        func_006AE930();
+    if (p->motionKind != 9 && D_0048BF7E[0] == 0) {
+        close_status_menu();
         return 1;
     }
     if ((D_0048C016[0] & (1 << me)) == 1) {
-        func_006AE930();
+        close_status_menu();
         return 1;
     }
     return 0;
 }
 
-/* Draws the player status screen: rebuilds its list and draws the page the screen is on. */
-void func_006AF010(void) {
+/* Draws the player status screen: rebuilds its list and draws the page the screen is on.
+   Both games. */
+void update_item_page(void) {
     u8 *page = D_00720BE0;
     s32 i;
 
-    if (func_006AEF40() != 1) {
-        rebuild_visible_player_ui_list_with_local_player_first_candidate();
+    if (close_menu_if_not_usable() != 1) {
+        rebuild_menu_player_list();
         for (i = 0; i < 4; i++) {
             if (D_0023BFBC->players[i] != 0xFF) {
                 func_006AD960(D_0023BFBC, D_0023BFBC->players[i], 0);
@@ -270,7 +281,8 @@ void func_006AF010(void) {
 }
 
 /* Moves a menu cursor by the pressed direction (steps of 2 vertically, 1 horizontally) within a limit; returns 1
-   if it moved. */
+   if it moved.
+   Both games. */
 s32 move_bounded_byte_cursor(UiScreen *s, u8 *cur, s32 limit) {
     u16 bits = s->repeat;
     s32 v;
@@ -290,8 +302,9 @@ s32 move_bounded_byte_cursor(UiScreen *s, u8 *cur, s32 limit) {
 }
 
 /* Moves the cursor over the selected player's two-column item grid with the direction buttons, stepping over both
-   halves of a wide slot, and plays the cursor sound when it moves. */
-void move_inventory_cursor_across_single_and_double_cell_items_candidate(UiScreen *input, s32 count, u8 *cursor) {
+   halves of a wide slot, and plays the cursor sound when it moves.
+   Both games. */
+void move_item_cursor(UiScreen *input, s32 count, u8 *cursor) {
     s32 wide;
     s32 pos;
     s32 i;

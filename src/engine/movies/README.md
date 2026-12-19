@@ -12,44 +12,44 @@ Built into SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 
 | Function | What it does |
 |---|---|
-| `func_003479A0` |  |
-| `func_00347950` | Frees the movies' GS memory |
+| `func_003479A0` | Empties the 20 movie slots: each unused and numbered by its place |
+| `Movie_FreeGsMemory` | Frees the screen-sized video memory block that movie frames and shadow drawing share |
 | `func_003478F0` | GS memory for a full-width 448-line picture |
-| `func_00348DA0` | Drops the textures cached in GS memory |
+| `Vram_DeleteAllTextures` | Drops the textures cached in GS memory |
 | `alloc_movie_gs_memory` | GS memory for a w x h movie |
-| `release_movie_gs_memory` | Frees the movies' GS memory when it is held (File 2 first waits for the DMA); with D_00306590.unk0 set it takes the full-width picture memory again |
+| `release_movie_gs_memory` | Frees the movies' GS memory when it is held (File 2 first waits for the DMA); with gOptions.unk0 set it takes the full-width picture memory again |
 | `build_movie_upload_packet` | The upload packet: a w x h picture of psm to dbp, as 16x16 IMAGE transfers of 0x40 quadwords each, column by column (their source addresses are filled in per ... |
 | `point_movie_upload_at_frame` | Points the upload packet's macroblock transfers at a frame |
 | `rebuild_movie_packets` | (Re)builds the packets for the current picture size |
 | `upload_and_draw_movie_frame` | Uploads frame (unless it's 0, or justDraw) and draws the picture |
 | `draw_movie_frame` | Uploads movie frame `frame` and draws it at w x h, rebuilding the movie's packets first when the size changed |
 | `redraw_movie_frame` | The same, but draws the last picture again without uploading a frame |
-| `get_movie_player_memory` | The player's memory for movie kind D_003065CC |
+| `setup_movie_player_memory` | Clears the movie player's memory (2.9 to 5 MB) and lays out its work and upload areas for movie kind gOptionsMovieKind |
 | `create_movie_player` | Creates the player for movies up to w x h |
-| `func_00349D00` |  |
-| `func_003418C0` | The AFS file id of this room's message movie name (-1: none; room 6: 0) |
-| `func_00349AF0` | Queue the continue movie |
-| `func_00349B40` |  |
-| `func_00349DE0` | Stops the movie (it ends at its end) |
-| `func_00349E20` | Stops and destroys the player |
-| `show_next_movie_frame` | Every frame while a movie plays: show its next frame |
-| `func_0034A290` | 2 when no movie is playing, else its Sofdec state |
-| `func_0034A2F0` | A movie is loaded and running |
-| `func_0034A7E0` | The title movie (D_003065CD picks the language): part 1, then part 2 five times, without looping |
-| `func_0034A970` | The menu background: part 2 of the title movie, looping |
-| `func_0034A320` | Stops the movie, the streams and the DMA |
-| `func_0034A380` |  |
-| `func_0034A3D0` | The select screen's background movie, looping |
+| `Movie_PlayOpening` |  |
+| `Movie_FindMessageMovieId` | The AFS file id of this scenario's message movie name (-1: none; scenario 6: 0) |
+| `Movie_QueueContinue` | Queue the continue movie |
+| `Movie_PlayMessageMovies` |  |
+| `Movie_StopPlayback` | Tells the movie player to stop; the player stays loaded (Movie_Destroy removes it) |
+| `Movie_Destroy` | Stops and destroys the player |
+| `update_movie` | Every frame while a movie plays: shows its next frame and runs the player's state (counts frames that fail, and destroys the player after 300 of them or when ... |
+| `Movie_GetState` | 2 when no movie is playing, else its Sofdec state |
+| `Movie_IsRunning` | A movie is loaded and running |
+| `Movie_PlayTitle` | The title movie (D_003065CD picks the language): part 1, then part 2 five times, without looping |
+| `Movie_StartMenuLoop` | The menu background: part 2 of the title movie, looping |
+| `Movie_StopAndSilence` | Stops the movie, the streams and the DMA |
+| `func_0034A380` | Creates the movie frame texture, w by h (the first argument is not used), and returns its handle |
+| `Movie_StartSelectLoop` | The select screen's background movie, looping |
 | `func_0034AA60` | The small movie (256 x 224), looping AFS file 5 of archive 2 |
-| `func_0034AAE0` |  |
-| `func_0034AB10` | The options screen's movie (small), looping |
-| `func_0034ABE0` | Stops the movie player |
+| `func_0034AAE0` | Ends the movie, then loads the font, starts the text list in mode 7 and sets the font control word to 1 |
+| `Movie_StartOptionsLoop` | The options screen's movie (small), looping |
+| `Movie_StopAndDestroy` | Stops and destroys the movie player: it only calls Movie_Destroy |
 | `func_0034ABF0` | A 512 x 128 movie, looping AFS file fid of archive 2 |
 | `func_0034AE10` | As create_movie_player with a fixed 3 Mbps player held (unk91) at the start; -1 when it can't be made |
-| `func_0034AFB0` | An attract-mode movie |
-| `func_0034A480` | Plays the opening movie once: full size (D_0035BB58), or with english the 0x140-high one (D_0035BB68) |
-| `start_movie_once` | Starts the movie D_0035BB78 once (not while slot 0xE runs) |
-| `start_continue_movie` | The same with D_0035BA50 ("PS2continue.sfd") |
+| `Movie_PlayDemo` | An attract-mode movie: PS2demo01.sfd or PS2demo02.sfd by which |
+| `Movie_PlayEnding` | Plays the ending movie once: PS2ending.sfd (D_0035BB58), or with english the 0x140-high PS2end2.sfd (D_0035BB68) |
+| `Movie_PlayGameOver` | Plays the game over movie PS2youdead.sfd (D_0035BB78) once, not while slot 0xE runs |
+| `Movie_PlayContinue` | The same for the continue movie PS2continue.sfd (D_0035BA50) |
 | `write_movie_frame_to_texture` | Writes a frame into texture h (1 up) and drops it from VRAM |
 
 Drafts that do not match the game yet: `GsXyz`, `build_movie_sprite_packet`.
@@ -63,7 +63,7 @@ Drafts that do not match the game yet: `GsXyz`, `build_movie_sprite_packet`.
 | `play_game_over_movie` | Plays the game-over movie (PS2youdead.sfd) once, full screen, with its sound (Died.adx) |
 | `play_continue_movie` | Plays the continue movie (PS2continue.sfd) once, with its sound (continue.adx) |
 | `play_survivor_movie` | Plays the survivor movie (PS2ys.sfd) once, full size, with its sound (Survive.adx) |
-| `func_0034E310` | As File 1's func_0034AB10, without looping |
+| `func_0034E310` | As File 1's Movie_StartOptionsLoop, without looping |
 | `play_title_movie` | Starts the title movie: PS2title1_jpn.sfd, then PS2title2_jpn.sfd five times, without looping |
 | `play_ending_movie` | Plays an ending movie once, full size: n picks PS2end02NN.sfd by number (9 after D_0024B044 is set), 0 the default PS2ending.sfd |
 

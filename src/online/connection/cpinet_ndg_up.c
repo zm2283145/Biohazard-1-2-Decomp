@@ -11,7 +11,9 @@ extern s32 Inet_interface_problem_status[4];
 
 extern s8 Initialized_flags[16];
 
-/* Marks the Ethernet (NDG) interface as up, with no problem. Returns 0. */
+/* CpInetNdgIfUp: network layer, Ethernet (NDG) if up.
+   Marks the Ethernet (NDG) interface as up, with no problem. Returns 0.
+   Both games. */
 // src: MH1 0x002364B0 (CpInetNdgIfUp: same body and the same place, between CpInetNdgPolling and CpInetNdgIfDown)
 int CpInetNdgIfUp(void) {
     Inet_interface_problem_status[0] = 0;

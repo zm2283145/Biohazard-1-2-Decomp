@@ -61,7 +61,7 @@ typedef struct ItemMenuInput {
     s8 unk33C0; /* 0x33C0 */
 } ItemMenuInput;
 
-/* A character record as the item screen reads it (0x1100 bytes each, D_00476DD0). */
+/* A character record as the item screen reads it (0x1100 bytes each, gPlayers). */
 typedef struct InvChar {
     u8 pad000[0x3];
     u8 pad; /* 0x003: the controller the character is on */

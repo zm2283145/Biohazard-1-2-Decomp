@@ -13,7 +13,8 @@ extern u8 D_006D7190[];
 void EvFlag_PutAsOurs(s32 id, s32 on);
 
 /* Counts a record's timer up and, once it passes its limit in seconds, sets the class's event flag and deactivates
-   the record. */
+   the record.
+   File 1 only. */
 s32 advance_record_work_timer_then_latch_class_selected_flag_and_clear_active_byte(u8 *owner, u8 *work) {
     (*(s16 *)(work + 0x14))++;
     if (*(s16 *)(work + 0x14) > work[8] * 30) {

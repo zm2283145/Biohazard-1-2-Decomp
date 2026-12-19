@@ -14,12 +14,13 @@ extern u8 *D_0023C050;
 extern char D_005F16A0[];
 void request_bank12_sound_by_event(s32);
 extern s8 D_0062DE03[], D_0062DE04[], D_0062E777[];
-s32 test_text_entry_key_edge(void);
+s32 is_typing_key_pressed(void);
 
 extern s32 D_0062DCE8[];
 
 /* Returns 1 for a character the keyboard must not take: some are refused in the first two modes, and a full width
-   space in every mode. */
+   space in every mode.
+   File 2 only. */
 s32 softkbd_char_refused(u8 *s) {
     char buf[4];
     s32 r;
@@ -50,17 +51,23 @@ s32 softkbd_char_refused(u8 *s) {
     return r;
 }
 
-/* Returns 0: the check for item names refuses nothing in this mode. */
+/* softkbd_stub_check_zero: soft keyboard stub check zero.
+   Returns 0: the check for item names refuses nothing in this mode.
+   File 2 only. */
 s32 softkbd_stub_check_zero(void) {
     return 0;
 }
 
-/* Returns -1. */
+/* softkbd_stub_minus_one: soft keyboard stub minus one.
+   Returns -1.
+   File 2 only. */
 s32 softkbd_stub_minus_one(void) {
     return -1;
 }
 
-/* The space bar: types a space, starts conversion, or steps to the next candidate (the previous one with Shift). */
+/* softkbd_key_space: soft keyboard key space.
+   The space bar: types a space, starts conversion, or steps to the next candidate (the previous one with Shift).
+   File 2 only. */
 void softkbd_key_space(s32 which) {
     if (D_0023C050[0x33] == 0) {
         if (D_0023C050[0x160] == 0) {
@@ -71,7 +78,7 @@ void softkbd_key_space(s32 which) {
                 }
             }
         } else {
-            sk_henkan_sub();
+            handle_convert_key();
         }
     } else {
         request_bank12_sound_by_event(0);
@@ -83,14 +90,17 @@ void softkbd_key_space(s32 which) {
     }
 }
 
+/* File 2 only. */
 static inline void clear_if_set(u16 *p) {
     if (*p != 0) {
         *p = 0;
     }
 }
 
-/* The Home key: puts the cursor of the letters typed at the start, or the text's cursor when none are typed; while
-   converting, neither moves. */
+/* softkbd_key_home: soft keyboard key home.
+   The Home key: puts the cursor of the letters typed at the start, or the text's cursor when none are typed; while
+   converting, neither moves.
+   File 2 only. */
 void softkbd_key_home(void) {
     if (D_0023C050[0x33] == 0) {
         if (D_0023C050[0x160] != 0) {
@@ -103,14 +113,18 @@ void softkbd_key_home(void) {
     request_bank12_sound_by_event(1);
 }
 
-/* Switches between the half width and full width key sets. */
+/* softkbd_switch_width: soft keyboard switch width.
+   Switches between the half width and full width key sets.
+   File 2 only. */
 void softkbd_switch_width(void) {
     sk_zen_han_chg();
 }
 
-/* Claims the software keyboard when it is free and the text entry allows it. */
+/* softkbd_try_open: soft keyboard try open.
+   Claims the software keyboard when it is free and the text entry allows it.
+   File 2 only. */
 s32 softkbd_try_open(void) {
-    if (D_0062DE03[0] == 0 && D_0062E777[0] == 0 && test_text_entry_key_edge() != 0) {
+    if (D_0062DE03[0] == 0 && D_0062E777[0] == 0 && is_typing_key_pressed() != 0) {
         D_0062DE04[0] = 0;
         D_0062DE03[0] = 1;
         return 1;
@@ -118,17 +132,20 @@ s32 softkbd_try_open(void) {
     return 0;
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 2 only. */
 s32 unused_return_zero(void) {
     return 0;
 }
 
-/* Always returns 0: a stand-in the game keeps. */
+/* Always returns 0: a stand-in the game keeps.
+   File 2 only. */
 s32 Softkey_free_1(void) {
     return 0;
 }
 
-/* Reads the USB keyboard's keys. */
+/* Reads the USB keyboard's keys.
+   File 2 only. */
 void UsbKbd_Poll(void) {
     hk_get_key_state((u8 *)D_0062DCE8);
 }

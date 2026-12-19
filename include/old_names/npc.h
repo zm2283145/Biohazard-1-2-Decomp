@@ -16,7 +16,7 @@
     u8 o_unkFBC[0xFCA - 0xFBC];
     s16 unkFCA;         /* 0xFCA: frames before it looks for a player again */
     u8 unkFCC;
-    s8 unkFCD;          /* 0xFCD: how it looks for a player (func_005F3C90) */
+    s8 unkFCD;          /* 0xFCD: how it looks for a player (Npc_FindWantedTarget) */
     u8 o_unkFCE;
     s8 unkFCF;          /* 0xFCF: state */
     u8 unkFD0[4];       /* 0xFD0 */

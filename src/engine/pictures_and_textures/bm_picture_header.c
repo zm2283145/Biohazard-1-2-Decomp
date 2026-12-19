@@ -10,7 +10,8 @@ extern char D_00223AF0[]; /* the report when the picture is not "BM" */
 extern char D_00223B30[]; /* the report when it is not 24-bit */
 
 /* Reads a 24-bit BM picture's header s into d: its width, height, row size and colour layout; 0 (with a report) when
-   it is not "BM" or not 24-bit. */
+   it is not "BM" or not 24-bit.
+   Both games. */
 // src: MVC2 src/w1910_d.c func_003F3770
 s32 read_bmp_header(s32 *d, u16 *s) {
     s32 w;

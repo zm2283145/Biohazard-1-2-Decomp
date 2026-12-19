@@ -19,8 +19,10 @@ extern SifClientData Ave_wrap_sif;
 
 int sceSifCallRpc();
 
-/* Creates the RPC semaphore if needed and binds to the network library's RPC server, retrying until it is there.
-   match: the volatile count of 65536 between tries is the original's busy wait; without volatile it is removed. */
+/* Ave_SifBindRpc: AVE TCP network module, processor link (SIF) bind remote call (RPC).
+   Creates the RPC semaphore if needed and binds to the network library's RPC server, retrying until it is there.
+   match: the volatile count of 65536 between tries is the original's busy wait; without volatile it is removed.
+   Both games. */
 // src: MH1 0x00233B10
 s16 Ave_SifBindRpc(void) {
     struct SemaParam sp;
@@ -46,8 +48,10 @@ s16 Ave_SifBindRpc(void) {
     return 0;
 }
 
-/* Calls the network library through RPC, waiting for the answer, or without waiting when non-blocking calls are
-   on. */
+/* Ave_SifCallRpc: AVE TCP network module, processor link (SIF) call remote call (RPC).
+   Calls the network library through RPC, waiting for the answer, or without waiting when non-blocking calls are
+   on.
+   Both games. */
 // src: MH1 0x00233C10
 s16 Ave_SifCallRpc(int cmd, int ssize, int rsize) {
     int r;
@@ -64,7 +68,8 @@ s16 Ave_SifCallRpc(int cmd, int ssize, int rsize) {
 }
 
 /* Starts a non-blocking RPC call to the network library; returns AVE_ERR_RPC when the previous one is still running
-   or the call fails. */
+   or the call fails.
+   Both games. */
 // src: MH1 0x00233CD0
 s16 Ave_SifCallRpcNb(int cmd, int ssize, int rsize) {
     int r;

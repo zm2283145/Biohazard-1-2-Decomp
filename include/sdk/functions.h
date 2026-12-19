@@ -5087,7 +5087,7 @@ void func_001CEA50(void);
 s32 func_001CECF0(s32 side, s32 mode);
 s32 func_001CEE60(void);
 void func_001D7D10(s32 side, s32 draw);
-s32 UsbKb_StepDone(s32 side);
+s32 UsbKb_FinishSetup(s32 side);
 s32 func_001D82C0(s32 side);
 s32 func_001D8880(s32 side, s32 dim);
 s32 func_001D89F0(s32 side, s32 handSlot, s32 card, s32 fromX, s32 fromY, s32 toX, s32 toY);

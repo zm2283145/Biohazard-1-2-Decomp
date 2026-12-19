@@ -105,91 +105,36 @@ void enqueue_four_byte_entity_payload_for_matching_registry_owner(s32 type, s32 
 void publish_single_actor_control_byte(DrawObjFull *obj, s8 v);
 void select_single_actor_weight_profile_candidate(DrawObjFull *obj, s32 mode);
 
-#ifdef VERSION_F2
-extern u8 D_00838CD0[][2][9];
-#else
-u8 D_00838CD0[8][2][9] = {
-    { { 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01 },
-    { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 } },
-    { { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00 },
-    { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00 } },
-    { { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 },
-    { 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01 } },
-    { { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01 },
-    { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01 } },
-    { { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 },
-    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } },
-    { { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 },
-    { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00 } },
-    { { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00 },
-    { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x01 } },
-    { { 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01 },
-    { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01 } },
-};
-#endif
-
 void func_00822520(DrawObjFull *obj);
 extern s32 (*D_00839240[])(DrawObjFull *obj);  /* the thinking steps (by unkFF4): 1 to go on */
 extern void (*D_008394D0[])(DrawObjFull *obj); /* the moving steps while unk105B (by unkFF8) */
 extern void (*D_00839460[])(DrawObjFull *obj); /* the moving steps (by unkFF8) */
 extern u8 D_0048C01D[];
 s32 single_actor_dynamic_state_busy(DrawObjFull *obj);
-u16 D_00838CC0[8] = { 5400, 2700, 600, 3600, 1800, 1200, 9000, 3600 };
+u16 D_00838CC0[8] = { 5400, 2700, 600, 3600, 1800, 1200, 9000, 3600 };        /* per character: frames a reaction's unk10B8 holds */
 extern u8 D_0023B900[4];        /* by unk106C */
 f32 flConvertStoR(u32 a);
 
-/* Every player's per-frame AI inputs: what changed since last frame and whether it is in
-   danger (unk1077). */
-void refresh_eight_single_actor_status_snapshots_candidate(void) {
-    s32 i;
-    DrawObjFull *p;
-    u8 *t;
-
-    for (i = 0; i < 8; i++) {
-        p = &D_00476DD0[i];
-        p->unk1082 = 0;
-        p->unk1077 = 0;
-        if (p->unk1076 != p->unk1075) {
-            p->unk1082 = 1;
-        }
-        p->unk1076 = p->unk1075;
-        p->unk106F = p->unk54F;
-        p->unk1079 = p->unk1078;
-        p->unk107B = p->unk107A;
-        p->unk1078 = Player_GetHealthLevel(i);
-        p->unk107A = Player_GetVirusLevel(i);
-        t = &D_00838CD0[0][0][p->isNpc * 9 + p->unkB98 * 18];
-        if (t[p->unk1078]) {
-            p->unk1077 = 1;
-        }
-        if (t[4 + p->unk107A]) {
-            p->unk1077 = 1;
-        }
-        if (((p->unkBA0 & 1) || (p->unkBA0 & 2)) && t[8]) {
-            p->unk1077 = 1;
-        }
-    }
-}
-
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* The partner picks what to think about (set_single_actor_goal_and_clear_nested_state_candidate's step) when it may: the urgent cases
-   first, then its strongest wish (unk10C8). */
+   first, then its strongest wish (unk10C8).
+   File 1 only. */
 void reevaluate_goal_from_weights(DrawObjFull *obj) {
-    DrawObjFull *me = &D_00476DD0[0];
+    DrawObjFull *me = &gPlayers[0];
     DrawObjFull *other;
     s32 i;
     u8 best;
     u8 sel;
 
     if (obj->kind == 1) {
-        other = &D_00476DD0[2];
+        other = &gPlayers[2];
     } else {
-        other = &D_00476DD0[1];
+        other = &gPlayers[1];
     }
     if (obj->unk1074 == 0) {
         return;
     }
-    switch (obj->unk54F) {
+    switch (obj->motionKind) {
     case 0:
     case 1:
     case 2:
@@ -211,58 +156,58 @@ void reevaluate_goal_from_weights(DrawObjFull *obj) {
     default:
         return;
     }
-    if (obj->unkBA4 & 0x4010000) {
+    if (obj->flags & 0x4010000) {
         return;
     }
-    if (get_single_room_node_count(obj->unk1E2) == 0) {
+    if (get_single_room_node_count(obj->room) == 0) {
         return;
     }
     obj->unk1083 = 0;
-    if (obj->unkBA0 & 8) {
+    if (obj->status & 8) {
         set_single_actor_goal_and_clear_nested_state_candidate(obj, 13);
         return;
     }
-    if (obj->unk54F == 0x3B) {
+    if (obj->motionKind == 0x3B) {
         set_single_actor_goal_and_clear_nested_state_candidate(obj, 14);
         return;
     }
-    if (me->unk1E2 == obj->unk1E2 && obj->unk1081 == 0 && other->unkFF4 != 10) {
-        if (me->unkBA0 & 8) {
+    if (me->room == obj->room && obj->unk1081 == 0 && other->goal != 10) {
+        if (me->status & 8) {
             set_single_actor_goal_and_clear_nested_state_candidate(obj, 10);
-            obj->unkFFC[3] = 0;
+            obj->thinkStep[3] = 0;
             return;
         }
-        if (me->unk54F == 0x30 && (me->unkBA4 & 0x1000000)) {
+        if (me->motionKind == 0x30 && (me->flags & 0x1000000)) {
             set_single_actor_goal_and_clear_nested_state_candidate(obj, 10);
-            obj->unkFFC[3] = 1;
+            obj->thinkStep[3] = 1;
             return;
         }
-        if (me->unk54F == 0x25) {
+        if (me->motionKind == 0x25) {
             set_single_actor_goal_and_clear_nested_state_candidate(obj, 10);
-            obj->unkFFC[3] = 2;
+            obj->thinkStep[3] = 2;
             return;
         }
     }
     if (obj->unk1080 == 1) {
-        obj->unk1090 = me->unkC7F;
+        obj->wantItem = me->useItem;
         set_single_actor_goal_and_clear_nested_state_candidate(obj, 11);
         return;
     }
-    if (obj->unk108A != 0 && obj->unk1E2 == me->unk1E2) {
+    if (obj->unk108A != 0 && obj->room == me->room) {
         obj->unk108A = 0;
         set_single_actor_goal_and_clear_nested_state_candidate(obj, 12);
         return;
     }
-    if (obj->unkB98 == 7 && me->unk1E2 == obj->unk1E2 &&
-        select_single_character_seven_item_for_other_actor_candidate(obj, me, (u8 *)&obj->unk1090) != 0) {
+    if (obj->character == 7 && me->room == obj->room &&
+        select_single_character_seven_item_for_other_actor_candidate(obj, me, (u8 *)&obj->wantItem) != 0) {
         set_single_actor_goal_and_clear_nested_state_candidate(obj, 15);
         return;
     }
     sel = 0xFF;
     best = 0;
     for (i = 0; i < 8; i++) {
-        if (best < obj->unk10C8[i]) {
-            best = obj->unk10C8[i];
+        if (best < obj->weights[i]) {
+            best = obj->weights[i];
             sel = i;
         }
     }
@@ -290,22 +235,23 @@ void reevaluate_goal_from_weights(DrawObjFull *obj) {
 }
 
 /* Whether something in `mask` happened that should stop the partner's thinking step (0: it
-   is busy and can't be stopped). */
+   is busy and can't be stopped).
+   Both games. */
 s32 test_single_actor_goal_interruption_mask(DrawObjFull *obj, s32 mask) {
-    DrawObjFull *me = &D_00476DD0[0];
+    DrawObjFull *me = &gPlayers[0];
 
 #ifdef VERSION_F2   /* File 2 tests status 0x400 (its 0x200) first: test_single_actor_busy_state counts it as busy */
-    if ((mask & 0x800) && (obj->unkBA0 & 0x400)) {
+    if ((mask & 0x800) && (obj->status & 0x400)) {
         return 1;
     }
 #endif
     if (test_single_actor_busy_state(obj) != 0) {
         return 0;
     }
-    if ((mask & 0x80) && (obj->unkBA0 & 8)) {
+    if ((mask & 0x80) && (obj->status & 8)) {
         return 1;
     }
-    if ((mask & 0x100) && obj->unk54F == 0x3B) {
+    if ((mask & 0x100) && obj->motionKind == 0x3B) {
         return 1;
     }
     if ((mask & 0x200) && obj->unk1080 == 1) {
@@ -324,11 +270,11 @@ s32 test_single_actor_goal_interruption_mask(DrawObjFull *obj, s32 mask) {
     if ((mask & 0x400) && obj->unk108A != 0) {
         return 1;
     }
-    if ((mask & 0x800) && (obj->unkBA0 & 0x200)) {
+    if ((mask & 0x800) && (obj->status & 0x200)) {
         return 1;
     }
 #endif
-    if (obj->unk1070 != 0) {
+    if (obj->holdTimer != 0) {
         return 0;
     }
     if (mask == 0) {
@@ -338,51 +284,55 @@ s32 test_single_actor_goal_interruption_mask(DrawObjFull *obj, s32 mask) {
         return 1;
     }
     if (mask & 2) {
-        if (me->unk1078 != me->unk1079) {
+        if (me->healthLevel != me->prevHealthLevel) {
             return 1;
         }
-        if (me->unk107A != me->unk107B) {
+        if (me->virusLevel != me->prevVirusLevel) {
             return 1;
         }
     }
     if (mask & 4) {
-        if (obj->unk1078 != obj->unk1079) {
+        if (obj->healthLevel != obj->prevHealthLevel) {
             return 1;
         }
-        if (obj->unk107A != obj->unk107B) {
+        if (obj->virusLevel != obj->prevVirusLevel) {
             return 1;
         }
     }
-    if ((mask & 8) && obj->unk107F == 0 && obj->unk107E != 0) {
+    if ((mask & 8) && obj->prevEnemiesSeen == 0 && obj->enemiesSeen != 0) {
         return 1;
     }
-    if ((mask & 0x10) && obj->unk106C != obj->unk106D) {
+    if ((mask & 0x10) && obj->dangerNear != obj->prevDangerNear) {
         return 1;
     }
     return 0;
 }
 
-/* A partner's thinking: its steps until one says stop. */
+/* A partner's thinking: its steps until one says stop.
+   Both games. */
 void dispatch_goal_with_reentry(DrawObjFull *obj) {
     do {
         reevaluate_goal_from_weights(obj);
-    } while (D_00839240[obj->unkFF4](obj));
+    } while (D_00839240[obj->goal](obj));
 }
 
-/* The partner's moves for this frame (unk105B set). */
+/* The partner's moves for this frame (unk105B set).
+   Both games. */
 void dispatch_single_actor_off_room_action(DrawObjFull *obj) {
     synthesize_off_room_state_code(obj);
-    D_008394D0[obj->unkFF8](obj);
+    D_008394D0[obj->aiStep](obj);
 }
 
-/* The partner's moves for this frame. */
+/* The partner's moves for this frame.
+   Both games. */
 void dispatch_actor_action_unless_paused(DrawObjFull *obj) {
-    if (D_00306590.unk10[2] == 0) {
-        D_00839460[obj->unkFF8](obj);
+    if (gOptions.unk10[2] == 0) {
+        D_00839460[obj->aiStep](obj);
     }
 }
 
-/* A partner's frame: its controls cleared, then (unless paused or held) its AI drives them. */
+/* A partner's frame: its controls cleared, then (unless paused or held) its AI drives them.
+   File 1 only. */
 void update_single_actor_observations_goal_and_action_candidate(DrawObjFull *obj) {
     s32 i;
 
@@ -400,8 +350,8 @@ void update_single_actor_observations_goal_and_action_candidate(DrawObjFull *obj
     obj->unkFF2[0] = 1;
     obj->unkFF2[1] = 0;
     obj->unk1098 = 0;
-    if (D_00306590.unk10[2] == 0 && !obj->unkFF1 && !obj->unkBD0 && !D_0048C01D[0] &&
-        !(obj->unkBA0 & 0x20)) {
+    if (gOptions.unk10[2] == 0 && !obj->unkFF1 && !obj->unkBD0 && !D_0048C01D[0] &&
+        !(obj->status & 0x20)) {
         func_00822520(obj);
         dispatch_goal_with_reentry(obj);
         if (obj->unk105B) {
@@ -447,13 +397,13 @@ typedef struct {
     u8 c8[8];           /* 0x10F4 */
 } PartnerF2;
 #define P2(o) ((PartnerF2 *)(o))
-s32 roll_partner_request_kind(DrawObjFull *obj, DrawObjFull *player, s32 a);
 
 /* A partner's look at the scene each frame (File 2's version of func_00822520: it adds reaction 18 and 19, a third
-   queued reminder and more timers, and passes roll_partner_request_kind which wish it asks about). */
+   queued reminder and more timers, and passes Partner_RollObeyAdLib which wish it asks about).
+   File 2 only. */
 void func_00822520(DrawObjFull *obj) {
     s32 say = -1;
-    DrawObjFull *me = &D_00476DD0[0];
+    DrawObjFull *me = &gPlayers[0];
     f32 v[3];
     s32 prio;
     s32 hit;
@@ -474,44 +424,44 @@ void func_00822520(DrawObjFull *obj) {
     PartnerF2 *p = P2(obj);
 
     if (obj->kind == 1) {
-        other = &D_00476DD0[2];
+        other = &gPlayers[2];
     } else {
-        other = &D_00476DD0[1];
+        other = &gPlayers[1];
     }
-    obj->unk100C = select_position_node_query_mode(obj, obj->unk38, 0);
-    if (obj->unk1E2 == D_00306590.unk1C) {
+    obj->waitPlace = select_position_node_query_mode(obj, obj->pos, 0);
+    if (obj->room == gOptions.room) {
         D_0023C264 = collect_actor_current_or_forward_regions(obj, D_0084E0A0);
         if (test_single_actor_busy_state(obj) == 0) {
             v[0] = 0.0f;
             v[1] = 0.0f;
             v[2] = 100.0f;
             flvecRotY(v, flConvertStoR((u16)obj->unk92));
-            v[0] += obj->unk38[0];
-            v[1] += 10.0f + obj->unk38[1];
-            v[2] += obj->unk38[2];
-            if (Coll_IsBlockedOnGrid0(obj->unk38, v, 0x1FFFF, 0, &hit) != 0) {
-                obj->unk10A4++;
-                if (obj->unk10A4 >= 150) {
-                    obj->unk10A4 = 0;
+            v[0] += obj->pos[0];
+            v[1] += 10.0f + obj->pos[1];
+            v[2] += obj->pos[2];
+            if (Coll_IsBlockedOnGrid0(obj->pos, v, 0x1FFFF, 0, &hit) != 0) {
+                obj->stuckTime++;
+                if (obj->stuckTime >= 150) {
+                    obj->stuckTime = 0;
                     set_single_actor_action_and_clear_substates(obj, 0);
                     set_single_actor_goal_and_clear_nested_state_candidate(obj, 0);
                 }
             } else {
-                obj->unk10A4 = 0;
+                obj->stuckTime = 0;
             }
         } else {
-            obj->unk10A4 = 0;
+            obj->stuckTime = 0;
         }
-        if (obj->unk54F == 8) {
+        if (obj->motionKind == 8) {
             set_single_actor_action_and_clear_substates(obj, 0);
             set_single_actor_goal_and_clear_nested_state_candidate(obj, 0);
         }
     } else {
         D_0023C264 = 0;
-        obj->unk10A4 = 0;
+        obj->stuckTime = 0;
     }
     obj->unk1081 = 0;
-    if (obj->unk1E2 == other->unk1E2 && obj->unk1088 == 0) {
+    if (obj->room == other->room && obj->unk1088 == 0) {
         if (other->unk1088 != 0) {
             obj->unk1081 = 2;
         } else if (!(D_00386110[obj->kind][me->kind].dist <= D_00386110[other->kind][me->kind].dist)) {
@@ -535,19 +485,19 @@ void func_00822520(DrawObjFull *obj) {
             p->c0[i] = w[1][i];
         }
     }
-    if (me->unkBA0 & 8) {
+    if (me->status & 8) {
         p->c0[0] = 0x32;
     }
     if (D_00386110[obj->kind][me->kind].dist < 1500 && obj->unk1086 == 0 && me->unk1082 != 0) {
         switch (me->unk1075) {
         case 1:
-            if (!(obj->unkBA0 & 8)) {
+            if (!(obj->status & 8)) {
                 say = 10;
             }
             break;
         case 3:
             if (obj->unk1081 != 2) {
-                if (!(obj->unkBA0 & 8)) {
+                if (!(obj->status & 8)) {
                     say = 18;
                 }
             }
@@ -564,11 +514,11 @@ void func_00822520(DrawObjFull *obj) {
                 break;
             }
             if (obj->unk1081 == 0) {
-                if (!(obj->unkBA0 & 8)) {
+                if (!(obj->status & 8)) {
                     say = 5;
                 }
-                if (roll_partner_request_kind(obj, me, 0) != 0) {
-                    obj->unk1084 = D_00838CC0[obj->unkB98];
+                if (Partner_RollObeyAdLib(obj, me, 0) != 0) {
+                    obj->unk1084 = D_00838CC0[obj->character];
                     obj->unk1083 = 1;
                     memcpy(p->b8, p->mode + 0x8, 8);
                 }
@@ -581,8 +531,8 @@ void func_00822520(DrawObjFull *obj) {
             }
             if (obj->unk1081 == 0) {
                 say = 6;
-                if (roll_partner_request_kind(obj, me, 2) != 0) {
-                    obj->unk1084 = D_00838CC0[obj->unkB98];
+                if (Partner_RollObeyAdLib(obj, me, 2) != 0) {
+                    obj->unk1084 = D_00838CC0[obj->character];
                     obj->unk1083 = 1;
                     memcpy(p->b8, p->mode + 0x18, 8);
                 }
@@ -593,11 +543,11 @@ void func_00822520(DrawObjFull *obj) {
             if (obj->unk1081 == 2) {
                 break;
             }
-            if (!(obj->unkBA0 & 8)) {
+            if (!(obj->status & 8)) {
                 say = 7;
             }
-            if (roll_partner_request_kind(obj, me, 1) != 0) {
-                obj->unk1084 = D_00838CC0[obj->unkB98];
+            if (Partner_RollObeyAdLib(obj, me, 1) != 0) {
+                obj->unk1084 = D_00838CC0[obj->character];
                 obj->unk1083 = 1;
                 memcpy(p->b8, p->mode + 0x10, 8);
             }
@@ -608,11 +558,11 @@ void func_00822520(DrawObjFull *obj) {
                 break;
             }
             if (obj->unk1081 == 0) {
-                if (!(obj->unkBA0 & 8)) {
+                if (!(obj->status & 8)) {
                     say = 8;
                 }
-                if (roll_partner_request_kind(obj, me, 3) != 0) {
-                    obj->unk1084 = D_00838CC0[obj->unkB98];
+                if (Partner_RollObeyAdLib(obj, me, 3) != 0) {
+                    obj->unk1084 = D_00838CC0[obj->character];
                     obj->unk1083 = 1;
                     memcpy(p->b8, p->mode + 0x20, 8);
                 }
@@ -640,15 +590,15 @@ void func_00822520(DrawObjFull *obj) {
         i++;
     }
     best = 3;
-    obj->unk107F = obj->unk107E;
-    obj->unk107E = n;
+    obj->prevEnemiesSeen = obj->enemiesSeen;
+    obj->enemiesSeen = n;
     for (j = 0; j < n; j++) {
         id = D_003840E0[obj->kind][j];
-        t = (Thing *)((u8 *)D_003FFCA0 + id * 0xDB0);   /* File 2's things are 0xDB0 bytes each */
-        r = &D_00385490[obj->kind][t->index];
+        t = (Thing *)((u8 *)gEnemyPool + id * 0xDB0);   /* File 2's things are 0xDB0 bytes each */
+        r = &gPlayerRelations[obj->kind][t->index];
         cls = D_00839AB0[t->kind];
         dist = r->dist;
-        if (*(u8 *)&r->hidden == 0 && *(u8 *)&r->unk7 == 0 && !(t->unkC94 & 0x200)) {
+        if (*(u8 *)&r->hidden == 0 && *(u8 *)&r->unk7 == 0 && !(t->enemyFlags & 0x200)) {
             d = D_00838D60[cls];
             for (k = 0; k < 3; k++) {
                 if (dist < d[k] * 100) {
@@ -666,16 +616,16 @@ void func_00822520(DrawObjFull *obj) {
             }
         }
     }
-    obj->unk106D = obj->unk106C;
-    obj->unk106E = near;
-    obj->unk106C = best;
+    obj->prevDangerNear = obj->dangerNear;
+    obj->dangerEnemy = near;
+    obj->dangerNear = best;
     memset(p->c8, 0, 8);
     for (i = 0; i < 8; i++) {
         p->c8[i] += p->b0[i];
         p->c8[i] += p->b8[i];
         p->c8[i] += p->c0[i];
     }
-    p->c8[3] += D_0023B900[obj->unk106C];
+    p->c8[3] += D_0023B900[obj->dangerNear];
     if (p->item != -1) {
         if ((u8)Char_FindItemSlot(obj, p->itemId) == 0) {
             p->item = -1;
@@ -686,32 +636,32 @@ void func_00822520(DrawObjFull *obj) {
     }
     if (p->w10BA & 0x10) {
         obj->unk1080 = 0;
-    } else if (me->unk54F == 0x15 && me->act[2] == 10 && me->unk1E2 == obj->unk1E2) {
-        if (obj->unk1081 == 0 && other->unkFF4 != 11 && obj->unk1080 == 0) {
+    } else if (me->motionKind == 0x15 && me->act[2] == 10 && me->room == obj->room) {
+        if (obj->unk1081 == 0 && other->goal != 11 && obj->unk1080 == 0) {
             obj->unk1080 = 1;
         }
     } else {
         obj->unk1080 = 0;
     }
-    if (obj->unk1072 != 0) {
-        obj->unk1072--;
+    if (obj->remarkWait != 0) {
+        obj->remarkWait--;
     } else {
-        obj->unk1072 = 60;
+        obj->remarkWait = 60;
         if (say == -1) {
             say = 9;
         }
     }
-    if (obj->unkBA4 & 0x200000) {
+    if (obj->flags & 0x200000) {
         say = 0;
     }
-    if (obj->unkBA4 & 0x400000) {
+    if (obj->flags & 0x400000) {
         say = 1;
     }
-    if (obj->unk54F == 0xB0 && FIELD(obj, u8, 0xB36) == 6 && p->f97 == 1) {
+    if (obj->motionKind == 0xB0 && obj->f2_unkB36 == 6 && p->f97 == 1) {
         say = 19;
     }
     if (say != -1) {
-        queue_single_actor_reaction_from_policy(obj, say);
+        Partner_QueueAdLib(obj, say);
     }
     if (p->t0 != 0) {
         (p->t0)--;
@@ -755,10 +705,10 @@ void func_00822520(DrawObjFull *obj) {
     if (p->w106E != 0) {
         p->w106E--;
     }
-    if (obj->unk1070 != 0) {
-        obj->unk1070--;
+    if (obj->holdTimer != 0) {
+        obj->holdTimer--;
     }
-    if (obj->unk107C != obj->unk1E2) {
+    if (obj->unk107C != obj->room) {
         obj->unk107C = 0xFFFF;
     }
     if (obj->unk1060 != 0) {
@@ -768,10 +718,11 @@ void func_00822520(DrawObjFull *obj) {
 #else
 /* A partner's look at the scene each frame: where it waits, whether it is stuck, how it
    stands to us and the other partner, its wishes (unk10C8: mode's + reaction's + danger's),
-   the nearest dangerous enemy, and what to say (queue_single_actor_reaction_from_policy). */
+   the nearest dangerous enemy, and what to say (Partner_QueueAdLib).
+   File 1 only. */
 void func_00822520(DrawObjFull *obj) {
     s32 say = -1;
-    DrawObjFull *me = &D_00476DD0[0];
+    DrawObjFull *me = &gPlayers[0];
     f32 v[3];
     s32 prio;
     s32 hit;
@@ -791,74 +742,74 @@ void func_00822520(DrawObjFull *obj) {
     s32 j;
 
     if (obj->kind == 1) {
-        other = &D_00476DD0[2];
+        other = &gPlayers[2];
     } else {
-        other = &D_00476DD0[1];
+        other = &gPlayers[1];
     }
-    obj->unk100C = select_position_node_query_mode(obj, obj->unk38, 0);
-    if (obj->unk1E2 == D_00306590.unk1C) {
+    obj->waitPlace = select_position_node_query_mode(obj, obj->pos, 0);
+    if (obj->room == gOptions.room) {
         D_0023C264 = collect_actor_current_or_forward_regions(obj, D_0084E0A0);
         if (test_single_actor_busy_state(obj) == 0) {
             v[0] = 0.0f;
             v[1] = 0.0f;
             v[2] = 100.0f;
             flvecRotY(v, flConvertStoR((u16)obj->unk92));
-            v[0] += obj->unk38[0];
-            v[1] += 10.0f + obj->unk38[1];
-            v[2] += obj->unk38[2];
-            if (Coll_IsBlockedOnGrid0(obj->unk38, v, 0x1FFFF, 0, &hit) != 0) {
-                obj->unk10A4++;
-                if (obj->unk10A4 >= 150) {
-                    obj->unk10A4 = 0;
+            v[0] += obj->pos[0];
+            v[1] += 10.0f + obj->pos[1];
+            v[2] += obj->pos[2];
+            if (Coll_IsBlockedOnGrid0(obj->pos, v, 0x1FFFF, 0, &hit) != 0) {
+                obj->stuckTime++;
+                if (obj->stuckTime >= 150) {
+                    obj->stuckTime = 0;
                     set_single_actor_action_and_clear_substates(obj, 0);
                     set_single_actor_goal_and_clear_nested_state_candidate(obj, 0);
                 }
             } else {
-                obj->unk10A4 = 0;
+                obj->stuckTime = 0;
             }
         } else {
-            obj->unk10A4 = 0;
+            obj->stuckTime = 0;
         }
-        if (obj->unk54F == 8) {
+        if (obj->motionKind == 8) {
             set_single_actor_action_and_clear_substates(obj, 0);
             set_single_actor_goal_and_clear_nested_state_candidate(obj, 0);
         }
     } else {
         D_0023C264 = 0;
-        obj->unk10A4 = 0;
+        obj->stuckTime = 0;
     }
     obj->unk1081 = 0;
-    if (obj->unk1E2 == other->unk1E2 && obj->unk1088 == 0) {
+    if (obj->room == other->room && obj->unk1088 == 0) {
         if (other->unk1088 != 0) {
             obj->unk1081 = 2;
         } else if (!(D_00386110[obj->kind][me->kind].dist <= D_00386110[other->kind][me->kind].dist)) {
             obj->unk1081 = 1;
         }
     }
-    if (me->unk1077 == 0) {
+    if (me->inDanger == 0) {
         memset(w[0], 0, 8);
     } else {
         memcpy(w[0], (u8 *)obj->modeInfo + 0x28, 8);
     }
-    if (obj->unk1077 == 0) {
+    if (obj->inDanger == 0) {
         memset(w[1], 0, 8);
     } else {
         memcpy(w[1], (u8 *)obj->modeInfo + 0x30, 8);
     }
     for (i = 0; i < 8; i++) {
         if (w[0][i] >= w[1][i]) {
-            obj->unk10C0[i] = w[0][i];
+            obj->weightsItem[i] = w[0][i];
         } else {
-            obj->unk10C0[i] = w[1][i];
+            obj->weightsItem[i] = w[1][i];
         }
     }
-    if (me->unkBA0 & 8) {
-        obj->unk10C0[0] = 0x32;
+    if (me->status & 8) {
+        obj->weightsItem[0] = 0x32;
     }
     if (D_00386110[obj->kind][me->kind].dist < 1000.0f && obj->unk1086 == 0 && me->unk1082 != 0) {
         switch (me->unk1075) {
         case 1:
-            if (!(obj->unkBA0 & 8)) {
+            if (!(obj->status & 8)) {
                 say = 10;
             }
             break;
@@ -874,13 +825,13 @@ void func_00822520(DrawObjFull *obj) {
                 break;
             }
             if (obj->unk1081 == 0) {
-                if (!(obj->unkBA0 & 8)) {
+                if (!(obj->status & 8)) {
                     say = 5;
                 }
-                if (func_00822EC0(obj, me, 0) != 0) {
-                    obj->unk1084 = D_00838CC0[obj->unkB98];
+                if (Partner_RollObeyAdLib(obj, me, 0) != 0) {
+                    obj->unk1084 = D_00838CC0[obj->character];
                     obj->unk1083 = 1;
-                    memcpy(obj->unk10B8, (u8 *)obj->modeInfo + 0x8, 8);
+                    memcpy(obj->weightsNow, (u8 *)obj->modeInfo + 0x8, 8);
                 }
             }
             obj->unk1086 = 90;
@@ -891,10 +842,10 @@ void func_00822520(DrawObjFull *obj) {
             }
             if (obj->unk1081 == 0) {
                 say = 6;
-                if (func_00822EC0(obj, me, 0) != 0) {
-                    obj->unk1084 = D_00838CC0[obj->unkB98];
+                if (Partner_RollObeyAdLib(obj, me, 0) != 0) {
+                    obj->unk1084 = D_00838CC0[obj->character];
                     obj->unk1083 = 1;
-                    memcpy(obj->unk10B8, (u8 *)obj->modeInfo + 0x18, 8);
+                    memcpy(obj->weightsNow, (u8 *)obj->modeInfo + 0x18, 8);
                 }
             }
             obj->unk1086 = 90;
@@ -903,12 +854,12 @@ void func_00822520(DrawObjFull *obj) {
             if (obj->unk1081 == 2) {
                 break;
             }
-            if (!(obj->unkBA0 & 8)) {
+            if (!(obj->status & 8)) {
                 say = 7;
             }
-            obj->unk1084 = D_00838CC0[obj->unkB98];
+            obj->unk1084 = D_00838CC0[obj->character];
             obj->unk1083 = 1;
-            memcpy(obj->unk10B8, (u8 *)obj->modeInfo + 0x10, 8);
+            memcpy(obj->weightsNow, (u8 *)obj->modeInfo + 0x10, 8);
             obj->unk1086 = 90;
             break;
         case 8:
@@ -916,13 +867,13 @@ void func_00822520(DrawObjFull *obj) {
                 break;
             }
             if (obj->unk1081 == 0) {
-                if (!(obj->unkBA0 & 8)) {
+                if (!(obj->status & 8)) {
                     say = 8;
                 }
-                if (func_00822EC0(obj, me, 1) != 0) {
-                    obj->unk1084 = D_00838CC0[obj->unkB98];
+                if (Partner_RollObeyAdLib(obj, me, 1) != 0) {
+                    obj->unk1084 = D_00838CC0[obj->character];
                     obj->unk1083 = 1;
-                    memcpy(obj->unk10B8, (u8 *)obj->modeInfo + 0x20, 8);
+                    memcpy(obj->weightsNow, (u8 *)obj->modeInfo + 0x20, 8);
                 }
             }
             obj->unk1086 = 90;
@@ -940,7 +891,7 @@ void func_00822520(DrawObjFull *obj) {
         }
     }
     if (obj->unk1084 == 0) {
-        memset(obj->unk10B8, 0, 8);
+        memset(obj->weightsNow, 0, 8);
     }
     n = 0;
     i = 0;
@@ -950,15 +901,15 @@ void func_00822520(DrawObjFull *obj) {
         i++;
     }
     best = 3;
-    obj->unk107F = obj->unk107E;
-    obj->unk107E = n;
+    obj->prevEnemiesSeen = obj->enemiesSeen;
+    obj->enemiesSeen = n;
     for (j = 0; j < n; j++) {
         id = D_003840E0[obj->kind][j];
-        t = &D_003FFCA0[id];
-        r = &D_00385490[obj->kind][t->index];
+        t = &gEnemyPool[id];
+        r = &gPlayerRelations[obj->kind][t->index];
         cls = D_00839AB0[t->kind];
         dist = r->dist;
-        if (*(u8 *)&r->hidden == 0 && *(u8 *)&r->unk7 == 0 && !(t->unkC94 & 0x200)) {
+        if (*(u8 *)&r->hidden == 0 && *(u8 *)&r->unk7 == 0 && !(t->enemyFlags & 0x200)) {
             d = D_00838D60[cls];
             for (k = 0; k < 3; k++) {
                 if (dist < d[k] * 100) {
@@ -976,44 +927,44 @@ void func_00822520(DrawObjFull *obj) {
             }
         }
     }
-    obj->unk106D = obj->unk106C;
-    obj->unk106E = near;
-    obj->unk106C = best;
-    memset(obj->unk10C8, 0, 8);
+    obj->prevDangerNear = obj->dangerNear;
+    obj->dangerEnemy = near;
+    obj->dangerNear = best;
+    memset(obj->weights, 0, 8);
     for (i = 0; i < 8; i++) {
-        obj->unk10C8[i] += obj->unk10B0[i];
-        obj->unk10C8[i] += obj->unk10B8[i];
-        obj->unk10C8[i] += obj->unk10C0[i];
+        obj->weights[i] += obj->weightsMode[i];
+        obj->weights[i] += obj->weightsNow[i];
+        obj->weights[i] += obj->weightsItem[i];
     }
-    obj->unk10C8[3] += D_0023B900[obj->unk106C];
+    obj->weights[3] += D_0023B900[obj->dangerNear];
     if (obj->unk109C != -1) {
         if ((u8)Char_FindItemSlot(obj, *(u16 *)&obj->unk10A0) == 0) {
             obj->unk109C = -1;
         } else {
-            obj->unk10C8[obj->unk109C] = 0xFF;
+            obj->weights[obj->unk109C] = 0xFF;
         }
     }
-    if (me->unk54F == 0x15 && me->act[2] == 10 && me->unk1E2 == obj->unk1E2) {
-        if (obj->unk1081 == 0 && other->unkFF4 != 11 && obj->unk1080 == 0) {
+    if (me->motionKind == 0x15 && me->act[2] == 10 && me->room == obj->room) {
+        if (obj->unk1081 == 0 && other->goal != 11 && obj->unk1080 == 0) {
             obj->unk1080 = 1;
         }
     } else {
         obj->unk1080 = 0;
     }
-    if (obj->unk1072 != 0) {
-        obj->unk1072--;
+    if (obj->remarkWait != 0) {
+        obj->remarkWait--;
     } else {
-        obj->unk1072 = 60;
+        obj->remarkWait = 60;
         say = 9;
     }
-    if (obj->unkBA4 & 0x200000) {
+    if (obj->flags & 0x200000) {
         say = 0;
     }
-    if (obj->unkBA4 & 0x400000) {
+    if (obj->flags & 0x400000) {
         say = 1;
     }
     if (say != -1) {
-        queue_single_actor_reaction_from_policy(obj, say);
+        Partner_QueueAdLib(obj, say);
     }
     if (obj->unk109A != 0) {
         obj->unk109A--;
@@ -1036,10 +987,10 @@ void func_00822520(DrawObjFull *obj) {
     if (obj->unk108A != 0) {
         obj->unk108A--;
     }
-    if (obj->unk1070 != 0) {
-        obj->unk1070--;
+    if (obj->holdTimer != 0) {
+        obj->holdTimer--;
     }
-    if (obj->unk107C != obj->unk1E2) {
+    if (obj->unk107C != obj->room) {
         obj->unk107C = 0xFFFF;
     }
     if (obj->unk1060 != 0) {
@@ -1048,7 +999,8 @@ void func_00822520(DrawObjFull *obj) {
 }
 #endif
 
-/* A partner's AI from the start (players that are partners only). */
+/* A partner's AI from the start (players that are partners only).
+   File 1 only. */
 void reset_single_actor_ai_session_state_candidate(DrawObjFull *obj) {
     D_008534C0[0] = 0;
     if (obj->isNpc != 0) {
@@ -1062,7 +1014,7 @@ void reset_single_actor_ai_session_state_candidate(DrawObjFull *obj) {
         obj->unk109A = 0;
         obj->unk107C = 0xFFFF;
         obj->unk1083 = 0;
-        obj->unk1072 = 0x3C;
+        obj->remarkWait = 0x3C;
         obj->unk1034 = 0;
         obj->unk109C = -1;
         set_single_actor_goal_and_clear_nested_state_candidate(obj, 0);
@@ -1071,54 +1023,59 @@ void reset_single_actor_ai_session_state_candidate(DrawObjFull *obj) {
     }
 }
 
-/* Its mode (one of 0x14). */
+/* Its mode (one of 0x14).
+   File 1 only. */
 void select_single_actor_weight_profile_candidate(DrawObjFull *obj, s32 mode) {
     PartnerMode *m;
 
     if (mode < 0x14) {
         obj->mode = mode;
         obj->modeInfo = m = &D_00838860[mode];
-        memcpy(obj->unk10B0, m, 8);
-        memset(obj->unk10B8, 0, 8);
-        memset(obj->unk10C0, 0, 8);
+        memcpy(obj->weightsMode, m, 8);
+        memset(obj->weightsNow, 0, 8);
+        memset(obj->weightsItem, 0, 8);
     }
 }
 
-/* Sets the partner's goal to v and clears its thinking-step state and timers; the old goal is kept in unkFF6 when v is 0. */
+/* Sets the partner's goal to v and clears its thinking-step state and timers; the old goal is kept in unkFF6 when v is 0.
+   Both games. */
 void set_single_actor_goal_and_clear_nested_state_candidate(DrawObjFull *obj, u16 v) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        obj->unkFFC[i] = 0;
-        obj->unk1000[i] = 0;
+        obj->thinkStep[i] = 0;
+        obj->thinkTimer[i] = 0;
     }
     if (v != 0) {
         obj->unk1074 = 0;
     } else {
         obj->unk1074 = 1;
-        obj->unkFF6 = obj->unkFF4;
+        obj->prevGoal = obj->goal;
     }
-    obj->unkFF4 = v;
+    obj->goal = v;
 }
 
+/* Both games. */
 void set_single_actor_action_and_clear_substates(DrawObjFull *obj, u16 v) {
-    obj->unkFFA = obj->unkFF8;
-    obj->unkFF8 = v;
+    obj->prevAiStep = obj->aiStep;
+    obj->aiStep = v;
     clear_single_actor_action_substates(obj, v);
 }
 
+/* Both games. */
 void clear_single_actor_action_substates(DrawObjFull *obj, u16 v) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        obj->unk1008[i] = 0;
+        obj->moveSubStep[i] = 0;
     }
     obj->unk103A = 0;
 }
 
-/* Whether the partner is busy (in an action outside the free ones, held, or 0xBA0 & 0x200). */
+/* Whether the partner is busy (in an action outside the free ones, held, or 0xBA0 & 0x200).
+   Both games. */
 s32 test_single_actor_busy_state(DrawObjFull *obj) {
-    switch (obj->unk54F) {
+    switch (obj->motionKind) {
     case 0:
     case 1:
     case 2:
@@ -1139,16 +1096,17 @@ s32 test_single_actor_busy_state(DrawObjFull *obj) {
     default:
         return 1;
     }
-    if (obj->unkBA4 & 0x4030000) {
+    if (obj->flags & 0x4030000) {
         return 1;
     }
 #ifdef VERSION_F2
-    return (obj->unkBA0 & 0x400) != 0;
+    return (obj->status & 0x400) != 0;
 #else
-    return (obj->unkBA0 & 0x200) != 0;
+    return (obj->status & 0x200) != 0;
 #endif
 }
 
+/* Both games. */
 void publish_single_actor_control_byte(DrawObjFull *obj, s8 v) {
     u8 b[4];
 
@@ -1159,13 +1117,15 @@ void publish_single_actor_control_byte(DrawObjFull *obj, s8 v) {
     enqueue_four_byte_entity_payload_for_matching_registry_owner(0, obj->kind, b, -1);
 }
 
-/* Empty. */
+/* Empty.
+   File 1 only. */
 void single_actor_goal_support_no_op(void) {
 }
 
-/* 1 while the other character is in one of the listed actions or states (unk54F, status bits). */
+/* 1 while the other character is in one of the listed actions or states (unk54F, status bits).
+   Both games. */
 s32 test_other_single_actor_busy_state(s32 unused, DrawObjFull *other) {
-    switch (other->unk54F) {
+    switch (other->motionKind) {
     case 0x6:
     case 0x7:
     case 0xA:
@@ -1205,30 +1165,33 @@ s32 test_other_single_actor_busy_state(s32 unused, DrawObjFull *other) {
 #endif
         return 1;
     }
-    if (other->unkBA4 & 0x4030000) {
+    if (other->flags & 0x4030000) {
         return 1;
     }
 #ifdef VERSION_F2
-    return (other->unkBA0 & 0x400) != 0;
+    return (other->status & 0x400) != 0;
 #else
-    return (other->unkBA0 & 0x200) != 0;
+    return (other->status & 0x200) != 0;
 #endif
 }
 
-/* Thinking step: back to step 0. */
+/* Thinking step: back to step 0.
+   Both games. */
 s32 single_actor_goal_six_reset_adapter(DrawObjFull *obj) {
     set_single_actor_goal_and_clear_nested_state_candidate(obj, 0);
     return 0;
 }
 
-/* Not done. */
+/* Not done.
+   Both games. */
 s32 single_actor_goal_zero_returns_zero(void) {
     return 0;
 }
 
-/* 1 in actions above 5, with flags 0x30000 or status 0x200. */
+/* 1 in actions above 5, with flags 0x30000 or status 0x200.
+   Both games. */
 s32 single_actor_dynamic_state_busy(DrawObjFull *obj) {
-    switch (obj->unk54F) {
+    switch (obj->motionKind) {
     case 0:
     case 1:
     case 2:
@@ -1241,12 +1204,12 @@ s32 single_actor_dynamic_state_busy(DrawObjFull *obj) {
     default:
         return 1;
     }
-    if (obj->unkBA4 & 0x30000) {
+    if (obj->flags & 0x30000) {
         return 1;
     }
 #ifdef VERSION_F2
-    return (obj->unkBA0 & 0x400) != 0;
+    return (obj->status & 0x400) != 0;
 #else
-    return (obj->unkBA0 & 0x200) != 0;
+    return (obj->status & 0x200) != 0;
 #endif
 }

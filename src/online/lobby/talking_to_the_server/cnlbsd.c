@@ -7,7 +7,9 @@
 #include "capcom/lbnet_proto.h"
 #pragma readonly_strings on
 
-/* Burst job 5's callback for a count, and for the name and password permission answers: moves the job on. */
+/* _cnet_CallBack_Result_Rule_NumOfRule: lobby client, call back result rule count of rule.
+   Burst job 5's callback for a count, and for the name and password permission answers: moves the job on.
+   Both games. */
 // src: MH1 0x005A7B20
 void _cnet_CallBack_Result_Rule_NumOfRule(CNET_RES res) {
     if (res.val == 0) {
@@ -17,7 +19,8 @@ void _cnet_CallBack_Result_Rule_NumOfRule(CNET_RES res) {
     CnetSys_w.burst[5].res = 2;
 }
 
-/* Reports one more answered room rule request to the caller. */
+/* Reports one more answered room rule request to the caller.
+   Both games. */
 // src: MH1 0x005A7B60
 void _cnet_CallBack_Result_RoomRuleCaption(void) {
     CNET_RES r;
@@ -37,7 +40,8 @@ int LobbyReq_Level1SetGroupInfo(int, u8, void (*)());
 int LobbyReq_TownMsgTo(int, int, u8, void (*)());
 
 /* Burst job 5: reads one room's rules, rule by rule and choice by choice (their count, caption, choices and the choice
-   made), then reports the result. */
+   made), then reports the result.
+   Both games. */
 void __cnet_bgProg_ReadRoomRule(void) {
     CNET_BURST *b = &CnetSys_w.burst[5];
     CNET_RES res;

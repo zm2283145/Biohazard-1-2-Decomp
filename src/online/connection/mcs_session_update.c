@@ -23,7 +23,7 @@ extern void (*_jump_tbl[])(void);
 extern s32 D_0024AE1C, D_0024AE18, D_00249560;
 extern s32 D_00325940[];        /* [1]: the most sent in one second, [2]: when */
 extern f32 mcsls_timeout_default; /* seconds without a queue flush that end the session */
-extern u8 D_003065AA[], D_003065AC[], D_003137BB[], D_003137BD[];
+extern u8 gOptionsScenario[], gOptionsRoom[], D_003137BB[], D_003137BD[];
 #else
 extern s32 D_0023BBEC, D_0023BBE8;
 #endif
@@ -36,33 +36,39 @@ void tmplCCnNetMsg_CnClear(CCnNetMsg *m, void *buf, int size);
 int CnInetMcsInitialize(int sock);
 void mcsls_init(int sock, s8 me, u8 num);
 
-/* Reads a 16-bit value from a byte-swapped message. */
+/* Reads a 16-bit value from a byte-swapped message.
+   Both games. */
 // src: MH1 0x00230710
 int CCnNetMsgBob_CnReadU16(void *a) {
     return CngNet_MSGBOB_ReadU16(a);
 }
 
-/* Reads one byte from a byte-swapped message. */
+/* Reads one byte from a byte-swapped message.
+   Both games. */
 // src: MH1 0x00230720
 int CCnNetMsgBob_CnReadU8(void *a) {
     return CCnNetMsg_CnReadU8(a);
 }
 
-/* Returns 1 while the session is still starting up, and 0 once the game is running. */
+/* mcsls_get_execute_state: keeping online players in step, get execute state.
+   Returns 1 while the session is still starting up, and 0 once the game is running.
+   Both games. */
 // src: MH1 0x00230730
 int mcsls_get_execute_state(void) {
     return mcsls_w.starting;
 }
 
 /* Releases the session's start hold, which mcsls_r0_wait_start waits on. Both callers (CngSessionStart_online and
-   CngNetMcsP2PPoll) call it straight after mcsls_init, so in this game the hold never delays the start. */
+   CngNetMcsP2PPoll) call it straight after mcsls_init, so in this game the hold never delays the start.
+   Both games. */
 // src: MH1 0x00230740 (same body, and the same place just after mcsls_get_execute_state)
 void mcsls_run_game_move(void) {
     mcsls_w.holdStart = 0;
 }
 
 /* One frame of the session: the clock, receiving, the current state's step, sending, ageing the byte counters
-   each second and watching for a stalled session or a shrinking send window. -1 once the session has ended. */
+   each second and watching for a stalled session or a shrinking send window. -1 once the session has ended.
+   Both games. */
 // src: MH1 0x00230990
 int mcsls_move(void) {
     NetTcpStatus st;
@@ -91,7 +97,8 @@ int mcsls_move(void) {
 #ifdef VERSION_F2
         if (mcsls_w.nsent_prev > D_00325940[1]) {
             D_00325940[1] = mcsls_w.nsent_prev;
-            D_00325940[2] = (D_003065AA[0] | (D_003137BB[0] << 8)) * 1000 + (D_003065AC[0] | (D_003137BD[0] << 8));
+            D_00325940[2] = (gOptionsScenario[0] | (D_003137BB[0] << 8)) * 1000 + (gOptionsRoom[0]
+                    | (D_003137BD[0] << 8));
         }
 #endif
     }
@@ -158,8 +165,10 @@ int mcsls_move(void) {
     return -(mcsls_w.state == MCSLS_ST_ERROR);
 }
 
-/* Sets up the mcs session over sock for num players (we are me): the state cleared, every player alive, the byte
-   queues and the clocks. */
+/* mcsls_init: keeping online players in step, set up.
+   Sets up the mcs session over sock for num players (we are me): the state cleared, every player alive, the byte
+   queues and the clocks.
+   Both games. */
 // src: MH1 0x00230760
 void mcsls_init(int sock, s8 me, u8 num) {
     int i;

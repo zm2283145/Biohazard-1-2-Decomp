@@ -35,7 +35,7 @@ ModuleEntry D_00216380[12] = {
     { 8, 0, 0 }, { 10, 0, 0 },
     { 9, 28, "thpri=39" },
     { -1, 0, 0 },
-};
+}; /* which modules of DRIVE.DAT to start, -1 terminated */
 
 extern DriveEntry D_01000008[]; /* DRIVE.DAT's entries once it is loaded at 0x01000000 */
 
@@ -71,7 +71,8 @@ void flPS2SystemTmpBuffFlush(void);
 extern s32 gClays;
 
 /* Loads and starts an IOP module held in the boot archive, retrying until the load succeeds, and returns its
-   result. */
+   result.
+   Both games. */
 s32 start_embedded_iop_module(DriveDat *archive, s32 index, s32 argLen, char *args) {
     s32 result;
     void *module = (void *)archive->entry[index].offset;
@@ -81,7 +82,9 @@ s32 start_embedded_iop_module(DriveDat *archive, s32 index, s32 argLen, char *ar
     return result;
 }
 
-/* Resets the IOP, loads its modules from the boot archive and starts the USB driver. */
+/* reset_iop_and_init_usb: reset second processor (IOP) and set up USB.
+   Resets the IOP, loads its modules from the boot archive and starts the USB driver.
+   Both games. */
 void reset_iop_and_init_usb(void) {
     s32 fd, size, id;
     DriveEntry *entry;
@@ -145,16 +148,18 @@ void reset_iop_and_init_usb(void) {
     flPS2IopModuleLoad(D_00231AB0, 0x10, D_00231AD0, 0);
 }
 
-/* Clears the video memory block table and the texture block records. */
+/* flPS2VramInit: Capcom's PS2 hardware code, graphics memory set up.
+   Clears the video memory block table and the texture block records.
+   Both games. */
 void flPS2VramInit(void) {
     s32 i;
 
-    D_0023BA60 = 0;
+    gVramBlockCount = 0;
     D_0023BAA8 = 1;
     for (i = 0; i < 6; i++) {
-        flMemset(&D_0027E2C0[i], 0, sizeof(VramBlock));
+        flMemset(&gVramBlocks[i], 0, sizeof(VramBlock));
     }
-    D_0023BA68 = 0;
+    gVramNodeCount = 0;
     flVramList = NULL;
     for (i = 0; i < 512; i++) {
         flMemset(&flVramControl[i], 0, sizeof(TexEntry));
@@ -162,7 +167,8 @@ void flPS2VramInit(void) {
 }
 
 /* Clears the engine's work area and takes its memory: a 22 MiB heap from malloc, 14 MiB of it managed by the block
-   allocator. Returns 0 when there isn't enough. */
+   allocator. Returns 0 when there isn't enough.
+   Both games. */
 s32 system_work_init(void) {
     u32 mem;
 
@@ -193,7 +199,8 @@ s32 system_work_init(void) {
     return 1;
 }
 
-/* Allocates the packet buffers: two 512 KiB blocks, one filled while the other is drawn. */
+/* Allocates the packet buffers: two 512 KiB blocks, one filled while the other is drawn.
+   Both games. */
 void flPS2SystemTmpBuffInit(void) {
     s32 i;
 
@@ -203,7 +210,8 @@ void flPS2SystemTmpBuffInit(void) {
     flPS2SystemTmpBuffFlush();
 }
 
-/* Points the packet buffer at the one of the current frame and rewinds it. */
+/* Points the packet buffer at the one of the current frame and rewinds it.
+   Both games. */
 // src: MH1 0x0016F900
 void flPS2SystemTmpBuffFlush(void) {
     switch (flPs2State.bufState) {
@@ -218,9 +226,10 @@ void flPS2SystemTmpBuffFlush(void) {
 }
 
 /* Resets the IOP, the system work, the GS paths and DMA, notes the ten DMA channels and starts the DMA queue;
-   returns 0 on failure. */
+   returns 0 on failure.
+   Both games. */
 // src: PAL-SERVER 0x00195E00 GUESS (confidence: medium)
-s32 subsystem_init_build_table10_register(void) {
+s32 init_iop_and_graphics_hardware(void) {
     s32 i;
 
     reset_iop_and_init_usb();
@@ -238,9 +247,11 @@ s32 subsystem_init_build_table10_register(void) {
     return 1;
 }
 
-/* Starts the graphics system for a screen of the given size; returns 0 on failure. */
+/* flInitialize: Capcom's low-level library, initialize.
+   Starts the graphics system for a screen of the given size; returns 0 on failure.
+   Both games. */
 s32 flInitialize(s32 width, s32 height) {
-    if (subsystem_init_build_table10_register() == 0) {
+    if (init_iop_and_graphics_hardware() == 0) {
         return 0;
     }
     flPS2SystemTmpBuffInit();
@@ -258,24 +269,30 @@ s32 flInitialize(s32 width, s32 height) {
     return 1;
 }
 
-/* Marks the start of the loading phase of the graphics system. */
+/* flInitPhaseStarted: Capcom's low-level library, set up phase started.
+   Marks the start of the loading phase of the graphics system.
+   Both games. */
 void flInitPhaseStarted(void) {
     flPs2State.bufState = 0;
 }
 
-/* Marks the end of the loading phase of the graphics system. */
+/* flInitPhaseFinished: Capcom's low-level library, set up phase finished.
+   Marks the end of the loading phase of the graphics system.
+   File 1 only. */
 // src: MH1 0x0018D890
 void flInitPhaseFinished(void) {
     flPs2State.bufState = 2;
 }
 
-/* Sets how many v-blanks each frame lasts, from the next frame on. */
+/* Sets how many v-blanks each frame lasts, from the next frame on.
+   File 1 only. */
 // src: MH1-SYM 0x0018D8A0
 void flSetFPS(s32 wait) {
     flPs2State.nextSwapWait = wait;
 }
 
-/* Stores a value in a graphics state word. */
-void set_graphics_word_2941A0(s32 value) {
+/* Stores a value in a graphics state word.
+   File 1 only. */
+void set_clay_buffer_address(s32 value) {
     gClays = value;
 }

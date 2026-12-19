@@ -6,6 +6,7 @@
 void sceHTTPSTerminate(void);
 void sceHTTPTerminate(void);
 
+/* Both games. */
 // src: MH1 0x005D9620
 int HttpTaskCleanup(void) {
     sceHTTPSTerminate();

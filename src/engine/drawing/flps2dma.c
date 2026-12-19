@@ -1,10 +1,9 @@
 // cc: mwcps2-3.0b52-030722 -O3 -str readonly -DTARGET_PS2 -DDEBUG
 /* BOTH GAMES | engine > drawing > flps2dma.c */
-/* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/sf33rd/AcrSDK/ps2/flps2dma.c.
-   The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
-   symbol lists give the asm the same names; a #define below maps a name to the one the asm uses.
-   Everything else of the file is a
-   declaration here. */
+/* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission):
+   src/anniversary/sf33rd/AcrSDK/ps2/flps2dma.c. The function below compiles to the same bytes as Outbreak's. Its name
+   stays in the code; the game's symbol lists give the asm the same name. The DMA tag writers it calls are declared
+   here. */
 #include "capcom/flps2dma.h"
 #include "cri/common_11.h"
 #include "capcom/flps2debug.h"
@@ -16,29 +15,16 @@
 #include "capcom/libdma_3.h"
 #include "capcom/libgraph_4.h"
 
-extern u64 flPs2StoreImageOldIMR;
-extern u32 flPs2StoreImageSize;
-extern uintptr_t flPs2StoreImageAdrs;
-
-extern __int128 vif1_fifo;
-extern u32* dma_chcr_adrs[10];
-
 uintptr_t flPS2DmaAddCntTag(uintptr_t tag, s32 qwc, s32 irq, s32  );
-
 uintptr_t flPS2DmaAddRefTag(uintptr_t tag, s32 qwc, uintptr_t data_adrs, s32 irq, s32  );
-
 uintptr_t flPS2DmaAddRefeTag(uintptr_t tag, s32 qwc, uintptr_t data_adrs, s32 irq, s32  );
 
-uintptr_t flPS2DmaAddEndTag(uintptr_t tag, s32 qwc, s32 irq, s32  );
-
-uintptr_t flPS2VIF1CodeAddDirectHL(uintptr_t tag, s32 qwc);
-
-u32 flPS2VIF1CalcLoadImageSize(u32 size);
-
-u32 flPS2VIF1CalcEndLoadImageSize(s32  );
-
-
 // src: SF3 src/anniversary/sf33rd/AcrSDK/ps2/flps2dma.c flPS2VIF1MakeLoadImage
+/* Dma_BuildLoadImage: DMA copy build load image.
+   Builds the DMA chain that loads a picture of size bytes from data_ptr into GS memory at block dbp (width dbw, pixel
+   format dpsm), at x, y and w by h pixels: one 0x70000-byte slice at a time, each with its own GIF header. irq is
+   the interrupt flag of the last packet. Returns the address of that last packet, where the chain ends.
+   Both games. */
 uintptr_t Dma_BuildLoadImage(uintptr_t buff_ptr, u32 irq, uintptr_t data_ptr, u32 size, s16 dbp, s16 dbw, s16 dpsm,
                                  s16 x, s16 y, s16 w, s16 h) {
     u_long* work_ptr;
@@ -156,21 +142,3 @@ uintptr_t Dma_BuildLoadImage(uintptr_t buff_ptr, u32 irq, uintptr_t data_ptr, u3
 
     return last_tag;
 }
-
-void flPS2VIF1MakeEndLoadImage(uintptr_t buff_ptr, u32 irq);
-
-void flPS2StoreImageB(uintptr_t load_ptr, u32 size, s16 dbp, s16 dbw, s16 dpsm, s16 x, s16 y, s16 w, s16 h);
-
-s32 IntGsStoreImageHandler();
-
-void flPS2DmaInitControl(FLPS2VIF1Control* dma_ptr, u32 queue_size, void* handler);
-
-s32 flPS2DmaAddQueue2(s32 type, uintptr_t data_adrs, uintptr_t endtag_adrs, FLPS2VIF1Control* dma_ptr);
-
-s32 flPS2DmaInterrupt(s32 ch);
-
-void flPS2DmaSend();
-
-s32 flPS2DmaWait();
-
-s32 flPS2DmaTerminate();

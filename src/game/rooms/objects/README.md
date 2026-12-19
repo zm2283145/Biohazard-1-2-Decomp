@@ -13,7 +13,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `RoomObj_GetAreaCorners` | The four corner points of slot s's own area: its size (w x h cells) turned by its heading, 10 units larger |
-| `RoomObj_LoadGrid` | With D_0023BF54: when a slot is for this room, takes d (and sets D_0023BF50) |
+| `RoomObj_LoadGrid` | With D_0023BF54: when a slot is for this room, takes d (and sets gRoomObjectsActive) |
 | `resolve_room_grid_object_rotated` | The cells (x0, y0, x1, y1) slot s takes for its turn |
 | `RoomObj_GetPos` | Where slot s's thing stands: the room's origin plus its cells (50 units each), centred on what it takes up |
 | `RoomObj_UpdatePos` | Puts slot s (and its thing) where it stands |
@@ -156,7 +156,7 @@ Drafts that do not match the game yet: `build_room_grid_object_pair_of_offset_qu
 
 | Function | What it does |
 |---|---|
-| `world_position_to_grid_cell` | Turns a world position into a cell of the grid (50 units wide, from the origin D_00397210, D_00397218), stores the cell in out when given, and returns 1 when ... |
+| `world_position_to_grid_cell` | Turns a world position into a cell of the grid (50 units wide, from the origin gRoomGrid, D_00397218), stores the cell in out when given, and returns 1 when ... |
 
 ### [objects_9_f1.c](objects_9_f1.c)
 
@@ -188,7 +188,7 @@ Drafts that do not match the game yet: `test_room_grid_object_direction_against_
 
 | Function | What it does |
 |---|---|
-| `func_00688840` | Clears the room object records, the room's grid data (D_00395EA0) and the five counters that go with them |
+| `func_00688840` | Clears the room object records, the room's grid data (gRoomGrid) and the five counters that go with them |
 | `RoomObj_LoadPlacementsF2` | Loads the room's placements (r%03d.sto, format 3: {3, n, n spots of 0x14 bytes}) and makes a room object of each, up to the 15 the table holds |
 | `RoomObj_MakeThing` | Makes room object r's thing, turned and set up |
 | `func_0068BCE0` | Whether the players pushing the room object (its mask at 0x27 plus the given player), character 1 counting as two, are at least as many as it needs (0x25) |

@@ -11,7 +11,7 @@ typedef struct {
     s32 entry[6];       /* 0x30: which routine of the script it runs */
     u32 *loop[6];       /* 0x48: where op 0x02 jumps back to (set by op 0x01) */
     u32 **base[6];      /* 0x60: the script's routine table */
-    s32 unk78[6];       /* 0x78: how deep in if-blocks the thread is */
+    s32 ifDepth[6];       /* 0x78: how deep in if-blocks the thread is */
     s32 unk90[3][2];    /* 0x90 */
     s16 unkA8[8];       /* 0xA8: frames until sound unkB8 plays */
     u16 unkB8[8];       /* 0xB8: (0x8000: the other kind of sound) */
@@ -25,7 +25,7 @@ typedef struct {
     u8 unkE2[0xE];
 } ScriptVM;             /* 0xF0 (File 2: 0x100) */
 
-extern ScriptVM D_0048BE70;
+extern ScriptVM gScript;
 
 /* Per player: timers the script starts (ops 0x05, 0x06). */
 typedef struct {

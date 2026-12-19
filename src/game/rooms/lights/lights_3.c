@@ -43,7 +43,7 @@ typedef struct {
     s32 offs[1];        /* 0x8 */
 } RoomSetFile;
 
-extern RoomSet D_003AD380[4];
+extern RoomSet gRoomLightSets[4];
 extern s32 D_0023BF58;
 extern u8 D_0023BF60;
 extern u8 D_0023BF64;
@@ -53,7 +53,7 @@ extern u8 D_0030629C[];
 extern u8 D_003062A4[];
 extern u8 D_003062B0[];
 extern s32 D_007122A0[32];
-extern void *D_00712320[32];   /* the lights made from the entries */
+extern void *gRoomLights[32];   /* the lights made from the entries */
 extern u8 D_007123A0[];
 extern u8 D_007131A0[];
 
@@ -63,13 +63,14 @@ void RoomLightSet_LightOff(u8 i);
 void *allocate_lighting_primary_record(void *def, u8 group, u8 kind);
 s32 func_00680CA0(void *l);
 
-/* Resets the tables that go with them. */
+/* Resets the tables that go with them.
+   File 1 only. */
 void RoomLightSet_Reset(void) {
     s32 i;
 
     D_003062BE[0] = -1;
     D_0023BF5C = 0;
-    memset(D_00712320, 0, 0x80);
+    memset(gRoomLights, 0, 0x80);
     memset(D_007131A0, 0, 0xE00);
     D_0023BF64 = 0;
     memset(D_007123A0, 0, 0xE00);
@@ -85,7 +86,8 @@ void RoomLightSet_Reset(void) {
     D_0023BF58 = 0;
 }
 
-/* Copies the records in f (version 4 only). */
+/* Copies the records in f (version 4 only).
+   File 1 only. */
 void RoomLightSet_Load(RoomSetFile *f) {
     s32 i;
     s32 j;
@@ -94,8 +96,8 @@ void RoomLightSet_Load(RoomSetFile *f) {
     RoomSetDef *d;
     RoomSet *s;
 
-    s = D_003AD380;
-    memset(s, 0, sizeof(D_003AD380));
+    s = gRoomLightSets;
+    memset(s, 0, sizeof(gRoomLightSets));
     n = f->n;
     off = f->offs;
     if (f->version == 4) {
@@ -114,17 +116,19 @@ void RoomLightSet_Load(RoomSetFile *f) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/rooms/lights/lights_6_f2.c. */
-/* Picks record n (when it's there). */
+/* Picks record n (when it's there).
+   File 1 only. */
 void RoomLightSet_Select(u8 n) {
-    if (n < 4 && D_003AD380[n].unk0 != 0) {
+    if (n < 4 && gRoomLightSets[n].unk0 != 0) {
         D_003062BE[0] = n;
     }
 }
 
 /* NOT USED BY FILE 2: its own is in game/rooms/lights/lights_6_f2.c. */
-/* Makes entry i of the picked record a light (the second set, kind 1). */
+/* Makes entry i of the picked record a light (the second set, kind 1).
+   File 1 only. */
 void RoomLightSet_LightOn(u8 i) {
-    RoomSet *s = &D_003AD380[D_003062BE[0]];
+    RoomSet *s = &gRoomLightSets[D_003062BE[0]];
     LightDef l;
 
     if (D_003062BE[0] < 0 || s->unk0 == 0) {
@@ -139,17 +143,18 @@ void RoomLightSet_LightOn(u8 i) {
     memcpy(l.pos, s->entries[i].pos, 0xC);
     l.range = s->entries[i].range;
     l.reach = s->entries[i].reach;
-    D_00712320[i] = allocate_lighting_primary_record(&l, 0, 1);
+    gRoomLights[i] = allocate_lighting_primary_record(&l, 0, 1);
     s->lit |= 1 << i;
 }
 
 /* NOT USED BY FILE 2: its own is in game/rooms/lights/lights_6_f2.c. */
-/* Takes entry i's light away again. */
+/* Takes entry i's light away again.
+   File 1 only. */
 void RoomLightSet_LightOff(u8 i) {
-    RoomSet *s = &D_003AD380[D_003062BE[0]];
+    RoomSet *s = &gRoomLightSets[D_003062BE[0]];
 
-    if (D_00712320[i] != NULL) {
-        func_00680CA0(D_00712320[i]);
+    if (gRoomLights[i] != NULL) {
+        func_00680CA0(gRoomLights[i]);
     }
     s->lit &= ~(1 << i);
 }

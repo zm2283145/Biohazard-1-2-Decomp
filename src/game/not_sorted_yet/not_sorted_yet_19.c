@@ -12,7 +12,8 @@
 s32 Char_CheckZonesAndIdle(DrawObjFull *o);
 s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(void *o);
 
-/* Copies the response serial of a packet into the actor (and its linked partner) and clears four related bytes. */
+/* Copies the response serial of a packet into the actor (and its linked partner) and clears four related bytes.
+   Both games. */
 void restore_packet_response_serial(u8 *p) {
     u8 *a = *(u8 **)(p + 8);
     u8 *b = NULL;
@@ -53,7 +54,8 @@ typedef struct {
 } GridProxy;
 
 /* Passes a grid proxy's mode and flag on to its owner, unless the room's counter is full or the owner already has
-   that mode. */
+   that mode.
+   File 1 only. */
 void collision_proxy_publish_grid_object(GridProxy *p) {
     GridOwner *owner = p->owner;
 
@@ -74,7 +76,8 @@ void collision_proxy_publish_grid_object(GridProxy *p) {
 #include "talkcond.h"
 
 /* Tells whether the actor may break off its action: when idle in a zone, or when a control in mask 0x440 is
-   pressed and its policy allows it. */
+   pressed and its policy allows it.
+   File 1 only. */
 s32 allow_narrow_action_interrupt_only_when_ce2_bit80_and_control_mask440(u8 *o) {
     if (o[2] == 0 && Char_CheckZonesAndIdle((DrawObjFull *)o) != 0) {
         return 1;

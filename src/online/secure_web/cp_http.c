@@ -9,12 +9,8 @@
 /* netwk's functions, by the names its lists give them: File 1's nethttp lists don't have those, File 2's don't
    have the address names. */
 #ifndef VERSION_F2
-#define SetSendCommand func_00558B10
-#define SetSendCommandLen func_00558CC0
 #define SetSendData16 interrupt_to_c4_on_roster_c3_phase_two_else_consume_twenty_metric_units
-#define SetSendStringData func_00558D90
 #define SetSendStringData2 func_00558DF0
-#define Write_Socket func_00558F30
 #define lbs_encode_ex func_005BF6A0
 #define CP_CMD_URL 0xC7  /* the commands http_test_13 sends */
 #define CP_CMD_FORM 0xC8
@@ -24,10 +20,8 @@
 #define func_00574DB0 BsMemRealloc
 #define func_00575110 BsUrlCopy_SS
 #define func_00575690 BsUrlParse
-#define func_00575AB0 BsUrlSchemeGet
 #define D_0068B540 send_work
 #define D_0068AF30 recv_work
-#define SetSendData16 D_00558D10 /* the name File 2's list gives that address */
 #define CP_CMD_URL 0xCB
 #define CP_CMD_FORM 0xCC
 #endif
@@ -150,7 +144,7 @@ void sceHTTPFreeURI(struct sceHTTPParsedURI *uri);
 int atoi(const char *s);
 unsigned int strlen(const char *s);
 void *memcpy(void *d, const void *s, unsigned int n);
-char *strncpy(char *d, const char *s, unsigned int n);
+void *strncpy();
 int CpInetInterfaceProblemEnable(int on);
 int CpInetInterfaceGetStatus(void);
 int sceHTTPAbort(struct sceHTTPClient *client);
@@ -159,11 +153,11 @@ int sceHTTPRequest(struct sceHTTPClient *client);
 void CpInetHttpSignalThread(void);
 int sceHTTPClose(struct sceHTTPClient *client);
 int sceHTTPGetClientError(struct sceHTTPClient *client);
-int func_00575AB0(char *url);
+int BsUrlSchemeGet(char *url);
 void euc_string_to_sjis_in_place(unsigned char *buf);
 int SlashToBackslash(char *path);
 int flFileLength(char *path);
-void flFileRead(char *path, unsigned char *buf, int size);
+int flFileRead(char *name, void *buf, int size);
 /* Looks for a byte only Shift-JIS starts a character with (0x81-0xA0, not 0x8E) and remembers the answer. */
 int is_sjis(CpHttp *http, unsigned char *s, int n);
 int read_room_file_by_number(int n, unsigned char *buf);
@@ -208,7 +202,8 @@ extern const char D_0071FBE0[];
 
 
 /* Clears the header lists and the first transfer slot, starts libhttp with the browser's allocator and loads the one CA
-   certificate for libhttps. Returns 0, or -1 when either fails. */
+   certificate for libhttps. Returns 0, or -1 when either fails.
+   Both games. */
 int HttpTaskInitialize(void) {
     CaData ca;
 
@@ -230,7 +225,8 @@ int HttpTaskInitialize(void) {
     return -(sceHTTPSInitCertFromMemory(0, 1, &ca, 0, 0) < 0);
 }
 
-/* Hands out a free transfer slot (there is one), cleared and set to run the state table; 0 when none is free. */
+/* Hands out a free transfer slot (there is one), cleared and set to run the state table; 0 when none is free.
+   Both games. */
 CpHttp *HttpTaskPull(void) {
     unsigned int i;
     CpHttp *http;
@@ -247,7 +243,8 @@ CpHttp *HttpTaskPull(void) {
     return 0;
 }
 
-/* Returns 1 when a transfer slot is free. */
+/* Returns 1 when a transfer slot is free.
+   Both games. */
 int HttpTaskPullCheck(void) {
     unsigned int i;
     CpHttp *http;
@@ -260,19 +257,24 @@ int HttpTaskPullCheck(void) {
     return 0;
 }
 
-/* A transfer's `run`: calls the handler of its state. */
+/* A transfer's `run`: calls the handler of its state.
+   Both games. */
 void http_test_proc(CpHttp *http) {
     jtbl_00719EF0[http->state](http);
 }
 
+/* Both games. */
 void func_00712A80(int unused, unsigned char value, unsigned char *dst) {
     *dst = value;
 }
 
+/* Both games. */
 void func_00712A90(int unused, unsigned char value, unsigned char *dst) {
     *dst = value;
 }
 
+/* is_sjis: is Shift-JIS text.
+   Both games. */
 int is_sjis(CpHttp *http, unsigned char *s, int n) {
     while (n > 0) {
         if ((*s >= 0x81 && *s <= 0x8D) || (*s >= 0x8F && *s <= 0xA0)) {
@@ -286,7 +288,8 @@ int is_sjis(CpHttp *http, unsigned char *s, int n) {
     return 0;
 }
 
-/* State 9: frees what the request made, the libhttp client and the URLs, and steps on. */
+/* State 9: frees what the request made, the libhttp client and the URLs, and steps on.
+   Both games. */
 void http_test_09(CpHttp *http) {
     if (http->auth_list != 0) {
         sceHTTPFreeAuthList(http->auth_list);
@@ -333,34 +336,40 @@ void http_test_09(CpHttp *http) {
     http->state++;
 }
 
-/* State 18: has read_room_file_by_number fill the buffer for the number at url + 9, and steps on. */
+/* State 18: has read_room_file_by_number fill the buffer for the number at url + 9, and steps on.
+   Both games. */
 void http_test_18(CpHttp *http) {
     http->len = read_room_file_by_number(atoi(http->url + 9), http->buf);
     http->state++;
 }
 
-/* States 10 and 12: the transfer is over; turns the interface-problem checks back on. */
+/* States 10 and 12: the transfer is over; turns the interface-problem checks back on.
+   Both games. */
 void http_test_10(CpHttp *http) {
     http->used = 2;
     CpInetInterfaceProblemEnable(1);
 }
 
+/* Both games. */
 void http_test_12(CpHttp *http) {
     http->used = 2;
     CpInetInterfaceProblemEnable(1);
 }
 
-/* States 15 and 17: the transfer is over. */
+/* States 15 and 17: the transfer is over.
+   Both games. */
 void http_test_15(CpHttp *http) {
     http->used = 2;
 }
 
+/* Both games. */
 void http_test_17(CpHttp *http) {
     http->used = 2;
 }
 
 /* State 11, after an error: releases as much as error_stage says was set up (each case falls into the next), turns
-   libhttp's error into the number left in error_stage (1 to 8), and goes to state 12. */
+   libhttp's error into the number left in error_stage (1 to 8), and goes to state 12.
+   Both games. */
 void http_test_11(CpHttp *http) {
     int code;
 
@@ -457,7 +466,8 @@ void http_test_11(CpHttp *http) {
 }
 
 /* State 0: picks by the URL's scheme what to do: a file, one of the three pages built into memory, a request to the
-   lobby server, or a request over the network. */
+   lobby server, or a request over the network.
+   Both games. */
 void http_test_00(CpHttp *http) {
     char path[0x100];
     int size;
@@ -467,7 +477,7 @@ void http_test_00(CpHttp *http) {
         CP_HTTP_END(http, 0x11, 0, 0xB);
         return;
     }
-    switch ((unsigned char)func_00575AB0(http->url)) {
+    switch ((unsigned char)BsUrlSchemeGet(http->url)) {
     case 1:
         strncpy(path, http->url + 6, 0xFF);
         path[0xFF] = 0;
@@ -553,7 +563,8 @@ void http_test_00(CpHttp *http) {
 }
 
 /* State 7: closes the connection and goes by the status code: follows a redirection, asks for the user's name and
-   password on 401 and 407, notes other errors, and checks the Authentication-Info the server sent. */
+   password on 401 and 407, notes other errors, and checks the Authentication-Info the server sent.
+   Both games. */
 void http_test_07(CpHttp *http) {
     CpLocations *loc;
 
@@ -663,7 +674,8 @@ void http_test_07(CpHttp *http) {
 }
 
 /* State 8: answers the server's or the proxy's authentication challenge (Basic or Digest) and sends the request
-   again. */
+   again.
+   Both games. */
 void http_test_08(CpHttp *http) {
     short status;
     int method;
@@ -756,7 +768,8 @@ void http_test_08(CpHttp *http) {
     http->password = 0;
 }
 
-/* State 3: sets the request's options, step 0, and the Referer and no-cache headers, step 1. */
+/* State 3: sets the request's options, step 0, and the Referer and no-cache headers, step 1.
+   Both games. */
 void http_test_03(CpHttp *http) {
     int version;
 
@@ -907,7 +920,8 @@ void http_test_03(CpHttp *http) {
 }
 
 /* State 13: sends the request through the lobby server instead: the URL, or for a POST the URL and each form field
-   encoded. */
+   encoded.
+   Both games. */
 void http_test_13(CpHttp *http) {
     int count = 1;
 
@@ -972,7 +986,8 @@ void http_test_13(CpHttp *http) {
 }
 
 /* State 14: when the first word of D_0062EB70 is negative or the caller set abort, marks the request as failed
-   (unk_D 2, error 0x11, nothing to release) and goes to state 16. */
+   (unk_D 2, error 0x11, nothing to release) and goes to state 16.
+   Both games. */
 void http_test_14(CpHttp *http) {
     if (D_0062EB70[0] < 0) {
         D_0064C690.unk_D = 2;
@@ -992,7 +1007,8 @@ void http_test_14(CpHttp *http) {
 /* Takes in a part of the lobby server's reply (the size is the rest of the announced length, 0x600 while more parts
    follow, and always leaves a byte for the terminator). With the last part (status 1) it goes on to the next state,
    or ends the transfer with error 0x11 when D_0068B538 is set. Otherwise it drops the first length-prefixed record and
-   keeps the second as the body, converted to Shift-JIS when convert is set. */
+   keeps the second as the body, converted to Shift-JIS when convert is set.
+   Both games. */
 void func_00714A40(void) {
     unsigned short n;
     CpHttp *http;
@@ -1036,7 +1052,8 @@ void func_00714A40(void) {
     }
 }
 
-/* State 4: opens the connection, step 0, and waits for libhttp to answer, step 1; steps 10 and 11 leave the error. */
+/* State 4: opens the connection, step 0, and waits for libhttp to answer, step 1; steps 10 and 11 leave the error.
+   Both games. */
 void http_test_04(CpHttp *http) {
     switch (http->step) {
     case 0:
@@ -1117,7 +1134,8 @@ void http_test_04(CpHttp *http) {
     }
 }
 
-/* State 5: sends the request, step 0, and waits for libhttp to answer, step 1; steps 10 and 11 leave the error. */
+/* State 5: sends the request, step 0, and waits for libhttp to answer, step 1; steps 10 and 11 leave the error.
+   Both games. */
 void http_test_05(CpHttp *http) {
     switch (http->step) {
     case 0:

@@ -119,7 +119,7 @@ typedef struct {
         return 0;                                                                           \
     }                                                                                       \
     q[k] = t[0];                                                                            \
-    pt = *(CamVec *)p->unk38;                                                               \
+    pt = *(CamVec *)p->pos;                                                               \
     pt.v[1] += 10.0f
 
 /* A message's camera: keys for the eye and for the target (0x38 bytes an entry; the time of the
@@ -133,7 +133,7 @@ typedef struct {
     s32 roll;           /* 0x18 */
     f32 tan[3];         /* 0x1C: (for the curve to the next key) */
     u8 unk28[8];
-    f32 rollEase;       /* 0x30: not 0: the roll eases (func_00341550) */
+    f32 rollEase;       /* 0x30: not 0: the roll eases (Math_EaseBetween) */
     f32 fovEase;        /* 0x34: the same for the field of view */
 } CamKey;
 
@@ -143,14 +143,14 @@ typedef union {
         Camera cam;
     } v;
     u128 q[11];
-} ViewCam;              /* D_003062E0 and D_00306320 together (copied by 16 bytes) */
+} ViewCam;              /* gViewMatrix and gCamera together (copied by 16 bytes) */
 
 
-extern RoomCams D_003AEF50;
+extern RoomCams gRoomCameras;
 extern u8 D_006D6CD0[4][4];     /* the corners of end 0, by unkF0 & 3 */
 extern u8 D_006D6CE0[4][4];     /* end 1, by (unkF0 >> 16) & 3 */
 extern u8 D_0048AC10[];         /* (0x290-0x293: the camera's four switches) */
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern CamKey *D_0023BD48;      /* the eye's key now */
 extern CamKey *D_0023BD4C;      /* the target's */
 extern f32 D_00239EAC;
@@ -159,21 +159,22 @@ void *memset(void *p, s32 c, u32 n);
 void *memcpy(void *d, const void *s, u32 n);
 void RoomCam_SetUp(RoomCamFile *f);
 void RoomCam_CalcEnd(RoomCam *c, s32 which);
-void func_00341140(f32 *a, f32 *b, f32 *c, f32 *out);
-void func_00340410(f32 *out, const f32 *a, const f32 *b);
+void find_nearest_point_on_line_3d(f32 *a, f32 *b, f32 *c, f32 *out);
+void PointToPoint(f32 *out, const f32 *a, const f32 *b);
 s16 RoomCam_IsPlayerInside(u16 i, RoomCam *c);
 f32 RoomCam_PointRatio(f32 *ends, s32 which, f32 x, f32 z);
 f32 flFraction(f32 x);
-void func_003415E0(Vec3 *from, f32 *tan, Vec3 *to, Vec3 *out, f32 t);
+void bezier_point_xyz(Vec3 *from, f32 *tan, Vec3 *to, Vec3 *out, f32 t);
 void RoomCam_SetPath(RoomCam *c);
-f32 func_00341550(f32 from, f32 to, f32 t, f32 ease);
+f32 Math_EaseBetween(f32 from, f32 to, f32 t, f32 ease);
 f32 func_00590AE0(f32 lens);
 
-/* Sets the room's cameras up from f. */
+/* Sets the room's cameras up from f.
+   Both games. */
 void RoomCam_SetUp(RoomCamFile *f) {
     u16 n;
     u16 i;
-    RoomCams *t = &D_003AEF50;
+    RoomCams *t = &gRoomCameras;
     s32 *off;
     RoomCamDef *d;
     f32 v[2][3];
@@ -186,23 +187,23 @@ void RoomCam_SetUp(RoomCamFile *f) {
 
     memset(t, 0, sizeof(RoomCams));
     n = f->count;
-    D_003AEF50.unk0 = 1;
-    D_003AEF50.unk24 = D_0048BF60.unk1D;
-    D_003AEF50.unk2 = 0;
-    D_003AEF50.count = n;
-    D_003AEF50.unk3 = 0xFF;
-    D_003AEF50.unk28 = 80.0f;
+    gRoomCameras.unk0 = 1;
+    gRoomCameras.unk24 = gGame.playerNo;
+    gRoomCameras.unk2 = 0;
+    gRoomCameras.count = n;
+    gRoomCameras.unk3 = 0xFF;
+    gRoomCameras.unk28 = 80.0f;
 #ifdef VERSION_F2
-    D_003AEF50.cur = 0xFF;
+    gRoomCameras.cur = 0xFF;
 #endif
-    D_003AEF50.unk26 = 0;
-    D_003AEF50.unk18 = 0;
-    D_003AEF50.unk10 = 0;
-    D_003AEF50.unk8 = 0;
-    D_003AEF50.unk14 = 0;
-    D_003AEF50.unkC = 0;
-    D_003AEF50.unk6 = 0;
-    D_003AEF50.unk25 = 0;
+    gRoomCameras.unk26 = 0;
+    gRoomCameras.unk18 = 0;
+    gRoomCameras.unk10 = 0;
+    gRoomCameras.unk8 = 0;
+    gRoomCameras.unk14 = 0;
+    gRoomCameras.unkC = 0;
+    gRoomCameras.unk6 = 0;
+    gRoomCameras.unk25 = 0;
     for (off = f->offs, i = 0; i < n; i++, off++) {
         d = (RoomCamDef *)((u8 *)f + *off);
         switch (d->type) {
@@ -291,7 +292,8 @@ void RoomCam_SetUp(RoomCamFile *f) {
     }
 }
 
-/* Works out end which of c: its four corners (on the ground), and from them the edges. */
+/* Works out end which of c: its four corners (on the ground), and from them the edges.
+   Both games. */
 void RoomCam_CalcEnd(RoomCam *c, s32 which) {
     f32 *q;
     f32 n[4];
@@ -322,40 +324,43 @@ void RoomCam_CalcEnd(RoomCam *c, s32 which) {
     p[3][1] = 0.0f;
     *(Vec3 *)((u8 *)c->ends + which * 24) = *(Vec3 *)p[0];
     *(Vec3 *)((u8 *)c->ends + which * 24 + 12) = *(Vec3 *)p[3];
-    func_00341140(p[0], p[1], p[2], n);
+    find_nearest_point_on_line_3d(p[0], p[1], p[2], n);
     q = p[2];
-    func_00340410(c->dirs[which * 2], q, n);
+    PointToPoint(c->dirs[which * 2], q, n);
     flvecNormalize(c->dirs[which * 2]);
-    func_00341140(q, p[3], p[0], n);
-    func_00340410(c->dirs[which * 2 + 1], p[0], n);
+    find_nearest_point_on_line_3d(q, p[3], p[0], n);
+    PointToPoint(c->dirs[which * 2 + 1], p[0], n);
     flvecNormalize(c->dirs[which * 2 + 1]);
 }
 
-/* The unit normal of triangle b a p (as SUBMAIN's func_00340630). */
+/* The unit normal of triangle b a p (as SUBMAIN's func_00340630).
+   Both games. */
 // src: MH1-SYM 0x001208D0
 s32 UnitNormalVectorCCW(const f32 *a, const f32 *b, const f32 *p, f32 *out) {
     f32 u[4];
     f32 w[4];
 
-    func_00340410(u, a, b);
-    func_00340410(w, p, b);
+    PointToPoint(u, a, b);
+    PointToPoint(w, p, b);
     flvecOuterProduct(out, w, u);
     flvecNormalize(out);
     return flvecCalcLength(out) != 0.0f;
 }
 
-/* Whether p is in front of the plane through q with normal n. */
+/* Whether p is in front of the plane through q with normal n.
+   File 1 only. */
 s32 Plane_IsInFront(f32 *p, f32 *q, f32 *n) {
     f32 w[4];
 
-    func_00340410(w, p, q);
+    PointToPoint(w, p, q);
     return flvecInnerProduct(w, n) > 0.0f;
 }
 
-/* Whether our player (10 up) is inside camera c's zone (eight corners). */
+/* Whether our player (10 up) is inside camera c's zone (eight corners).
+   File 1 only. */
 #ifdef NON_MATCHING   /* 44 words differ out of 418: the three address registers of the corner and height pointers (t[1], t[2], pt.v[1]) are allocated s2/s1/s0 where the original has s1/s0/s2; every other instruction matches */
 s16 RoomCam_IsPlayerInside(u16 i, RoomCam *c) {
-    DrawObjFull *p = &D_00476DD0[D_003AEF50.unk24];
+    DrawObjFull *p = &gPlayers[gRoomCameras.unk24];
     CamVec pt;
     f32 n[6][3];
     Vec3 q[6];
@@ -388,38 +393,41 @@ s16 RoomCam_IsPlayerInside(u16 i, RoomCam *c) {
 
 /* Sets the camera for a fixed room camera c (type 1): its eye at the second pair's first point, its
    angles, roll and field of view, and what it looks at: straight ahead (the camera's distance along its
-   angles), then the third pair's first point. */
+   angles), then the third pair's first point.
+   Both games. */
 void RoomCam_SetFixed(RoomCam *c) {
     f32 m[16];
     f32 v[3];
 
-    func_00345480();
-    D_00306320.pos.x = c->pts[1][0][0];
-    D_00306320.pos.y = c->pts[1][0][1];
-    D_00306320.pos.z = c->pts[1][0][2];
-    D_00306320.unk64 = c->unk4[0];
-    D_00306320.unk68 = c->unk4[1];
-    D_00306320.roll = c->unk4[2];
-    D_00306320.fov = c->unk14;
+    Camera_SetDefaults();
+    gCamera.pos.x = c->pts[1][0][0];
+    gCamera.pos.y = c->pts[1][0][1];
+    gCamera.pos.z = c->pts[1][0][2];
+    gCamera.unk64 = c->unk4[0];
+    gCamera.unk68 = c->unk4[1];
+    gCamera.roll = c->unk4[2];
+    gCamera.fov = c->unk14;
     flmatInit(m);
-    func_00340210(D_00306320.unk64, D_00306320.unk68, 0, m);
+    Mtx_RotAngles(gCamera.unk64, gCamera.unk68, 0, m);
     v[0] = v[1] = 0.0f;
-    v[2] = -D_00306320.unk54;
-    flvecApplyMat33((f32 *)&D_00306320.target, v, m);
-    D_00306320.target.x = c->pts[2][0][0];
-    D_00306320.target.y = c->pts[2][0][1];
-    D_00306320.target.z = c->pts[2][0][2];
+    v[2] = -gCamera.unk54;
+    flvecApplyMat33((f32 *)&gCamera.target, v, m);
+    gCamera.target.x = c->pts[2][0][0];
+    gCamera.target.y = c->pts[2][0][1];
+    gCamera.target.z = c->pts[2][0][2];
 }
 
-/* How far our player is from camera c's end which (0 or 1) toward the other side: 0-1. */
+/* How far our player is from camera c's end which (0 or 1) toward the other side: 0-1.
+   Both games. */
 f32 RoomCam_PlayerRatio(RoomCam *c, s32 which) {
-    DrawObjFull *p = &D_00476DD0[D_003AEF50.unk24];
+    DrawObjFull *p = &gPlayers[gRoomCameras.unk24];
 
-    return RoomCam_PointRatio(c->ends[0][0], which, p->unk38[0], p->unk38[2]);
+    return RoomCam_PointRatio(c->ends[0][0], which, p->pos[0], p->pos[2]);
 }
 
 /* For point (x, z): its distance in from end which's first edge over the sum of that and its
-   distance in from the second (each along its edge direction). */
+   distance in from the second (each along its edge direction).
+   Both games. */
 f32 RoomCam_PointRatio(f32 *ends, s32 which, f32 x, f32 z) {
     f32 *e = ends + which * 6;
     f32 dx0 = x - e[0];
@@ -432,7 +440,8 @@ f32 RoomCam_PointRatio(f32 *ends, s32 which, f32 x, f32 z) {
     return a / (a + b);
 }
 
-/* The point at t:u between camera c's points pair (out). */
+/* The point at t:u between camera c's points pair (out).
+   Both games. */
 void RoomCam_BlendPoint(u8 pair, f32 *out, f32 t, RoomCam *c, f32 u) {
     f32 sum = t + u;
 
@@ -442,32 +451,33 @@ void RoomCam_BlendPoint(u8 pair, f32 *out, f32 t, RoomCam *c, f32 u) {
 }
 
 /* Sets the camera for room camera c (types 2-9): its eye along its first pair of points (or
-   fixed), its roll and field of view blended the same way, and what it looks at by its type. */
+   fixed), its roll and field of view blended the same way, and what it looks at by its type.
+   Both games. */
 void RoomCam_SetRail(RoomCam *c) {
-    DrawObjFull *p = &D_00476DD0[D_003AEF50.unk24];
+    DrawObjFull *p = &gPlayers[gRoomCameras.unk24];
     f32 v[3];
     f32 a;
     f32 b;
     f32 a2;
     f32 b2;
 
-    func_00345480();
-    D_003AEF50.unk10 = RoomCam_PlayerRatio(c, 0);
+    Camera_SetDefaults();
+    gRoomCameras.unk10 = RoomCam_PlayerRatio(c, 0);
     if (c->type == 6 || c->type == 7) {
-        D_003AEF50.unk14 = RoomCam_PlayerRatio(c, 1);
+        gRoomCameras.unk14 = RoomCam_PlayerRatio(c, 1);
     }
-    if (D_003AEF50.unk18 != c) {
-        D_003AEF50.unk18 = c;
-        D_003AEF50.unk8 = D_003AEF50.unk10;
-        D_003AEF50.unkC = D_003AEF50.unk14;
+    if (gRoomCameras.unk18 != c) {
+        gRoomCameras.unk18 = c;
+        gRoomCameras.unk8 = gRoomCameras.unk10;
+        gRoomCameras.unkC = gRoomCameras.unk14;
     } else {
-        D_003AEF50.unk8 += (D_003AEF50.unk10 - D_003AEF50.unk8) / 6.0f;
-        D_003AEF50.unkC += (D_003AEF50.unk14 - D_003AEF50.unkC) / 6.0f;
+        gRoomCameras.unk8 += (gRoomCameras.unk10 - gRoomCameras.unk8) / 6.0f;
+        gRoomCameras.unkC += (gRoomCameras.unk14 - gRoomCameras.unkC) / 6.0f;
     }
-    a = (f32)100000 * D_003AEF50.unk8;
+    a = (f32)100000 * gRoomCameras.unk8;
     b = (f32)100000 - a;
     if (c->type == 6 || c->type == 7) {
-        a2 = (f32)100000 * D_003AEF50.unkC;
+        a2 = (f32)100000 * gRoomCameras.unkC;
         b2 = (f32)100000 - a2;
     }
     switch (c->type) {
@@ -478,26 +488,26 @@ void RoomCam_SetRail(RoomCam *c) {
     case 7:
     case 9:
         RoomCam_BlendPoint(1, v, a, c, b);
-        D_00306320.pos.x = c->unk1C[0] = v[0];
-        D_00306320.pos.y = c->unk1C[1] = v[1];
-        D_00306320.pos.z = c->unk1C[2] = v[2];
+        gCamera.pos.x = c->unk1C[0] = v[0];
+        gCamera.pos.y = c->unk1C[1] = v[1];
+        gCamera.pos.z = c->unk1C[2] = v[2];
         if (c->unk4[2] != c->unk4[3]) {
-            D_00306320.roll = c->unk4[2] + (s32)(a * (c->unk4[3] - c->unk4[2]) / (f32)100000);
+            gCamera.roll = c->unk4[2] + (s32)(a * (c->unk4[3] - c->unk4[2]) / (f32)100000);
         } else {
-            D_00306320.roll = c->unk4[2];
+            gCamera.roll = c->unk4[2];
         }
         if (c->unk14 != c->unk18) {
-            D_00306320.fov = (b * c->unk14 + a * c->unk18) / (a + b);
+            gCamera.fov = (b * c->unk14 + a * c->unk18) / (a + b);
         } else {
-            D_00306320.fov = c->unk14;
+            gCamera.fov = c->unk14;
         }
         break;
     case 3:
-        D_00306320.pos.x = c->pts[1][0][0];
-        D_00306320.pos.y = c->pts[1][0][1];
-        D_00306320.pos.z = c->pts[1][0][2];
-        D_00306320.roll = c->unk4[2];
-        D_00306320.fov = c->unk14;
+        gCamera.pos.x = c->pts[1][0][0];
+        gCamera.pos.y = c->pts[1][0][1];
+        gCamera.pos.z = c->pts[1][0][2];
+        gCamera.roll = c->unk4[2];
+        gCamera.fov = c->unk14;
         break;
     }
     switch (c->type) {
@@ -506,48 +516,49 @@ void RoomCam_SetRail(RoomCam *c) {
     case 4:
         RoomCam_BlendPoint(2, v, a, c, b);
         if (c->type == 4) {
-            D_00306320.target.x = p->unk38[0];
-            D_00306320.target.z = p->unk38[2];
+            gCamera.target.x = p->pos[0];
+            gCamera.target.z = p->pos[2];
         } else {
-            D_00306320.target.x = v[0];
-            D_00306320.target.z = v[2];
+            gCamera.target.x = v[0];
+            gCamera.target.z = v[2];
         }
-        D_00306320.target.y = v[1];
+        gCamera.target.y = v[1];
         break;
     case 9:
-        D_00306320.target.x = p->unk38[0];
-        D_00306320.target.z = p->unk38[2];
-        D_00306320.target.y = 100.0f + p->unk38[1];
+        gCamera.target.x = p->pos[0];
+        gCamera.target.z = p->pos[2];
+        gCamera.target.y = 100.0f + p->pos[1];
         break;
     case 6:
     case 7:
         RoomCam_BlendPoint(2, v, a2, c, b2);
-        D_00306320.target.x = v[0];
-        D_00306320.target.y = v[1];
-        D_00306320.target.z = v[2];
+        gCamera.target.x = v[0];
+        gCamera.target.y = v[1];
+        gCamera.target.z = v[2];
         if (c->type == 7) {
             c->unk1C[0] += v[0] - c->pts[2][0][0];
             c->unk1C[1] += v[1] - c->pts[2][0][1];
             c->unk1C[2] += v[2] - c->pts[2][0][2];
-            D_00306320.pos.x = c->unk1C[0];
-            D_00306320.pos.y = c->unk1C[1];
-            D_00306320.pos.z = c->unk1C[2];
+            gCamera.pos.x = c->unk1C[0];
+            gCamera.pos.y = c->unk1C[1];
+            gCamera.pos.z = c->unk1C[2];
         }
         break;
     case 5:
-        D_00306320.target.x = c->pts[2][0][0];
-        D_00306320.target.y = c->pts[2][0][1];
-        D_00306320.target.z = c->pts[2][0][2];
+        gCamera.target.x = c->pts[2][0][0];
+        gCamera.target.y = c->pts[2][0][1];
+        gCamera.target.z = c->pts[2][0][2];
         break;
     }
 }
 
-/* Camera c's path (cameras chained by next) n steps on. */
+/* Camera c's path (cameras chained by next) n steps on.
+   Both games. */
 RoomCam *RoomCam_PathStep(RoomCam *c, u8 n) {
     s32 i;
 
     for (i = 0; i < n; i++) {
-        c = &D_003AEF50.cams[c->next];
+        c = &gRoomCameras.cams[c->next];
     }
     return c;
 }
@@ -555,7 +566,8 @@ RoomCam *RoomCam_PathStep(RoomCam *c, u8 n) {
 /* Sets the camera for a path camera c (type 8): our player's place along the path (eased by a sixth a
    frame while the path stays the same) picks the camera along it and how far between its ends; the eye
    and what it looks at follow curves through the second and third pairs of points, with the roll and
-   field of view blended as RoomCam_SetRail does. */
+   field of view blended as RoomCam_SetRail does.
+   Both games. */
 void RoomCam_SetPath(RoomCam *c) {
     f32 out[3];
     f32 p[3][3];
@@ -563,16 +575,16 @@ void RoomCam_SetPath(RoomCam *c) {
     f32 b;
     f32 t;
 
-    func_00345480();
-    D_003AEF50.unk10 = c->pathPos + RoomCam_PlayerRatio(c, 0);
-    if (D_003AEF50.unk18 == c->head) {
-        D_003AEF50.unk8 += (D_003AEF50.unk10 - D_003AEF50.unk8) / 6.0f;
-        c = RoomCam_PathStep(D_003AEF50.unk18, D_003AEF50.unk8);
+    Camera_SetDefaults();
+    gRoomCameras.unk10 = c->pathPos + RoomCam_PlayerRatio(c, 0);
+    if (gRoomCameras.unk18 == c->head) {
+        gRoomCameras.unk8 += (gRoomCameras.unk10 - gRoomCameras.unk8) / 6.0f;
+        c = RoomCam_PathStep(gRoomCameras.unk18, gRoomCameras.unk8);
     } else {
-        D_003AEF50.unk18 = c->head;
-        D_003AEF50.unk8 = D_003AEF50.unk10;
+        gRoomCameras.unk18 = c->head;
+        gRoomCameras.unk8 = gRoomCameras.unk10;
     }
-    a = (f32)100000 * flFraction(D_003AEF50.unk8);
+    a = (f32)100000 * flFraction(gRoomCameras.unk8);
     t = a / (f32)100000;
     b = (f32)100000 - a;
     p[0][0] = c->pts[1][0][0];
@@ -584,19 +596,19 @@ void RoomCam_SetPath(RoomCam *c) {
     p[2][0] = c->pts[1][1][0];
     p[2][1] = c->pts[1][1][1];
     p[2][2] = c->pts[1][1][2];
-    func_003415E0((Vec3 *)p[0], p[1], (Vec3 *)p[2], (Vec3 *)out, t);
-    D_00306320.pos.x = c->unk1C[0] = out[0];
-    D_00306320.pos.y = c->unk1C[1] = out[1];
-    D_00306320.pos.z = c->unk1C[2] = out[2];
+    bezier_point_xyz((Vec3 *)p[0], p[1], (Vec3 *)p[2], (Vec3 *)out, t);
+    gCamera.pos.x = c->unk1C[0] = out[0];
+    gCamera.pos.y = c->unk1C[1] = out[1];
+    gCamera.pos.z = c->unk1C[2] = out[2];
     if (c->unk4[2] != c->unk4[3]) {
-        D_00306320.roll = c->unk4[2] + (s32)(a * (c->unk4[3] - c->unk4[2]) / (f32)100000);
+        gCamera.roll = c->unk4[2] + (s32)(a * (c->unk4[3] - c->unk4[2]) / (f32)100000);
     } else {
-        D_00306320.roll = c->unk4[2];
+        gCamera.roll = c->unk4[2];
     }
     if (c->unk14 != c->unk18) {
-        D_00306320.fov = (b * c->unk14 + a * c->unk18) / (a + b);
+        gCamera.fov = (b * c->unk14 + a * c->unk18) / (a + b);
     } else {
-        D_00306320.fov = c->unk14;
+        gCamera.fov = c->unk14;
     }
     p[0][0] = c->pts[2][0][0];
     p[0][1] = c->pts[2][0][1];
@@ -607,32 +619,33 @@ void RoomCam_SetPath(RoomCam *c) {
     p[2][0] = c->pts[2][1][0];
     p[2][1] = c->pts[2][1][1];
     p[2][2] = c->pts[2][1][2];
-    func_003415E0((Vec3 *)p[0], p[1], (Vec3 *)p[2], (Vec3 *)out, t);
-    D_00306320.target.x = out[0];
-    D_00306320.target.z = out[2];
-    D_00306320.target.y = out[1];
+    bezier_point_xyz((Vec3 *)p[0], p[1], (Vec3 *)p[2], (Vec3 *)out, t);
+    gCamera.target.x = out[0];
+    gCamera.target.z = out[2];
+    gCamera.target.y = out[1];
 }
 
 /* Once a frame: picks the camera (the one held by unk6, else the highest-priority one whose
    zone our player is in, keeping the current one among equals); a new camera waits up to 8
    frames when it ranks below the old one, then gets its lights, the room parts it shows and its
-   switches, and starts by its type. */
+   switches, and starts by its type.
+   Both games. */
 #ifdef NON_MATCHING /* 226 against 228 instructions: after the part-flag loop the original keeps the camera address (selected index times 0x198) in two registers and hoists the address of the switch-bit word out of the bit loop, and its flag-word loop uses other temporaries; the rest matches in order */
 void RoomCam_Choose(void) {
     RoomCam *c;
     u16 i;
-    RoomCams *t = &D_003AEF50;
+    RoomCams *t = &gRoomCameras;
     u16 k;
     u8 sel;
     u8 best;
 
-    D_003AEF50.unk4 = 0;
-    if (D_003AEF50.unk0 == 0) {
+    gRoomCameras.unk4 = 0;
+    if (gRoomCameras.unk0 == 0) {
         return;
     }
     sel = 0xFF;
-    if (D_003AEF50.unk6 != 0) {
-        sel = D_003AEF50.cur;
+    if (gRoomCameras.unk6 != 0) {
+        sel = gRoomCameras.cur;
     } else {
         for (i = 0, best = sel; i < t->count; i++) {
             if (t->cams[i].on == 0 || RoomCam_IsPlayerInside(i, &t->cams[i]) != 1) {
@@ -655,7 +668,7 @@ void RoomCam_Choose(void) {
         if (t->unk3 == 0xFF) {
             sel = 0;
         } else {
-            func_00345740();
+            Camera_SendToRenderer();
             return;
         }
     }
@@ -667,7 +680,7 @@ void RoomCam_Choose(void) {
         if (t->unk3 != 0xFF) {
             if (t->cams[sel].unk167 < t->cams[t->unk3].unk167 && t->unk26 < 8) {
                 t->unk26++;
-                func_00345740();
+                Camera_SendToRenderer();
                 return;
             }
             t->unk4 = 1;
@@ -703,11 +716,12 @@ void RoomCam_Choose(void) {
         RoomCam_SetRail(c);
         break;
     }
-    func_00345740();
+    Camera_SendToRenderer();
 }
 #endif
 
-/* Each frame of a message: the camera between its keys. */
+/* Each frame of a message: the camera between its keys.
+   Both games. */
 void MsgCam_UpdateKeys(void) {
     ViewCam c;
     CamKey *e;
@@ -717,7 +731,7 @@ void MsgCam_UpdateKeys(void) {
     if (D_0023BD48 == NULL || D_0023BD4C == NULL) {
         return;
     }
-    c = *(ViewCam *)&D_003062E0;
+    c = *(ViewCam *)&gViewMatrix;
     e = D_0023BD48;
     if (e[1].time == 0xFFFF) {
         c.v.cam.pos = e->pos;
@@ -725,11 +739,11 @@ void MsgCam_UpdateKeys(void) {
         c.v.cam.roll = e->roll;
     } else {
         d = e[1].time - e->time;
-        t = d == 0 ? 1.0f : (f32)(D_0035FFD0.frames - e->time) / (f32)d;
-        func_003415E0(&e->pos, e->tan, &e[1].pos, &c.v.cam.pos, t);
+        t = d == 0 ? 1.0f : (f32)(gMsgWork.frames - e->time) / (f32)d;
+        bezier_point_xyz(&e->pos, e->tan, &e[1].pos, &c.v.cam.pos, t);
         if (e->roll != e[1].roll) {
             if (e->rollEase != 0.0f) {
-                c.v.cam.roll = (s32)func_00341550(e->roll, e[1].roll, t, e->rollEase) & 0xFFFF;
+                c.v.cam.roll = (s32)Math_EaseBetween(e->roll, e[1].roll, t, e->rollEase) & 0xFFFF;
             } else {
                 c.v.cam.roll = e->roll + (s32)(t * (e[1].roll - e->roll));
             }
@@ -738,7 +752,7 @@ void MsgCam_UpdateKeys(void) {
         }
         if (e->fov != e[1].fov) {
             if (e->fovEase != 0.0f) {
-                c.v.cam.fov = func_00341550(e->fov, e[1].fov, t, e->fovEase);
+                c.v.cam.fov = Math_EaseBetween(e->fov, e[1].fov, t, e->fovEase);
             } else {
                 c.v.cam.fov = e->fov + t * (e[1].fov - e->fov);
             }
@@ -751,16 +765,17 @@ void MsgCam_UpdateKeys(void) {
         c.v.cam.target = e->pos;
     } else {
         d = e[1].time - e->time;
-        t = d == 0 ? 1.0f : (f32)(D_0035FFD0.frames - e->time) / (f32)d;
-        func_003415E0(&e->pos, e->tan, &e[1].pos, &c.v.cam.target, t);
+        t = d == 0 ? 1.0f : (f32)(gMsgWork.frames - e->time) / (f32)d;
+        bezier_point_xyz(&e->pos, e->tan, &e[1].pos, &c.v.cam.target, t);
     }
     if (disabled_feature_query_zero(0x2B) == 0) {
-        *(ViewCam *)&D_003062E0 = c;
-        func_00345740();
+        *(ViewCam *)&gViewMatrix = c;
+        Camera_SendToRenderer();
     }
 }
 
-/* Each frame of a message: the cut's channels at their time, then the camera from them. */
+/* Each frame of a message: the cut's channels at their time, then the camera from them.
+   Both games. */
 void MsgCam_UpdateCut(void) {
     CutKey *k;
     f32 step;
@@ -769,7 +784,7 @@ void MsgCam_UpdateCut(void) {
     if (D_0035FF60.on == 0) {
         return;
     }
-    if (D_00306590.unkC != 0) {
+    if (gOptions.halfRate != 0) {
         step = 1.0f;
     } else {
         step = 0.5f;
@@ -793,14 +808,14 @@ void MsgCam_UpdateCut(void) {
         D_0035FF60.time += step;
     }
     if (disabled_feature_query_zero(0x2B) == 0) {
-        D_00306320.pos.x = D_0035FF60.val[1];
-        D_00306320.pos.y = D_0035FF60.val[2];
-        D_00306320.pos.z = D_0035FF60.val[3];
-        D_00306320.target.x = D_0035FF60.val[5];
-        D_00306320.target.y = D_0035FF60.val[6];
-        D_00306320.target.z = D_0035FF60.val[7];
-        D_00306320.roll = (u32)(65536.0f * D_0035FF60.val[0] / D_00239E18 + 0.5f) & 0xFFFF;
-        D_00306320.fov = func_00590AE0(D_0035FF60.val[4]) / D_00239EAC;
-        func_00345740();
+        gCamera.pos.x = D_0035FF60.val[1];
+        gCamera.pos.y = D_0035FF60.val[2];
+        gCamera.pos.z = D_0035FF60.val[3];
+        gCamera.target.x = D_0035FF60.val[5];
+        gCamera.target.y = D_0035FF60.val[6];
+        gCamera.target.z = D_0035FF60.val[7];
+        gCamera.roll = (u32)(65536.0f * D_0035FF60.val[0] / kTwoPi + 0.5f) & 0xFFFF;
+        gCamera.fov = func_00590AE0(D_0035FF60.val[4]) / D_00239EAC;
+        Camera_SendToRenderer();
     }
 }

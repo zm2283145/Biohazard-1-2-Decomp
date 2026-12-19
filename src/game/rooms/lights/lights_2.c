@@ -58,7 +58,8 @@ typedef struct {
 extern LightPair D_0035FE60[32];
 void select_top_two_eligible_lights(f32 *p, s32 group);
 
-/* Makes light set n the room's (unless it already is). */
+/* Makes light set n the room's (unless it already is).
+   Both games. */
 void RoomLight_SetCurrent(u8 n) {
     LightSet *l;
     f32 m[16];
@@ -96,7 +97,8 @@ void RoomLight_SetCurrent(u8 n) {
     D_00305FA0.unk31D = n;
 }
 
-/* Copies the room's light sets from f (version 2), takes the fog colour that follows them, and sets the first. */
+/* Copies the room's light sets from f (version 2), takes the fog colour that follows them, and sets the first.
+   Both games. */
 void RoomLight_Load(LightFile *f) {
     s32 version;
     s32 i;
@@ -128,7 +130,8 @@ void RoomLight_Load(LightFile *f) {
     RoomLight_SetCurrent(0);
 }
 
-/* Claims the first free record of the 64 at D_007131A0; returns NULL when all are in use. */
+/* Claims the first free record of the 64 at D_007131A0; returns NULL when all are in use.
+   Both games. */
 u8 *func_00680880(void) {
     s32 i;
     u8 *e;
@@ -149,7 +152,8 @@ u8 *func_00680880(void) {
     return r;
 }
 
-/* Switches on the room's default lights and allocates 32 lighting records and one auxiliary record. */
+/* Switches on the room's default lights and allocates 32 lighting records and one auxiliary record.
+   Both games. */
 void instantiate_default_lighting_handles(void) {
     s32 i;
 
@@ -164,7 +168,8 @@ void instantiate_default_lighting_handles(void) {
     D_0023BF58 = allocate_lighting_auxiliary_record(0, 0);
 }
 
-/* Clears the 32 start and end light records of the cutscene. */
+/* Clears the 32 start and end light records of the cutscene.
+   Both games. */
 void clear_thirty_two_cutscene_light_start_end_record_pairs(void) {
     s32 i;
     LightPair *p;
@@ -176,7 +181,8 @@ void clear_thirty_two_cutscene_light_start_end_record_pairs(void) {
     }
 }
 
-/* Looks up the floor class at a position and picks the two strongest lights there. */
+/* Looks up the floor class at a position and picks the two strongest lights there.
+   Both games. */
 void sample_position_sector(f32 *p) {
     u8 sub;
 

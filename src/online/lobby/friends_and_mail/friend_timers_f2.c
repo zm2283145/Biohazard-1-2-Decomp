@@ -22,7 +22,8 @@ extern s16 D_006AE418[];
 extern s8 f2_D_0062E23F[];
 extern u8 D_006AE400[];
 
-/* Starts a re-check timer for each friend: the status of a friend is asked again when the timer runs out. */
+/* Starts a re-check timer for each friend: the status of a friend is asked again when the timer runs out.
+   File 2 only. */
 void FriendTimers_Fill(void) {
     s32 i, n;
 
@@ -35,7 +36,8 @@ void FriendTimers_Fill(void) {
     }
 }
 
-/* The first of 50 entries of 12 bytes named name (8 bytes), or -1. */
+/* The first of 50 entries of 12 bytes named name (8 bytes), or -1.
+   File 2 only. */
 s32 FriendTimers_Find(char (*entry)[12], char *name) {
     s32 i;
 
@@ -47,7 +49,8 @@ s32 FriendTimers_Find(char (*entry)[12], char *name) {
     return -1;
 }
 
-/* Counts the friends' status re-check timers down. */
+/* Counts the friends' status re-check timers down.
+   File 2 only. */
 void FriendTimers_CountDown(void) {
     s32 i;
 
@@ -58,14 +61,16 @@ void FriendTimers_CountDown(void) {
     }
 }
 
-/* Marks the next friend whose timer ran out as the one whose status is asked. */
+/* Marks the next friend whose timer ran out as the one whose status is asked.
+   File 2 only. */
 void FriendCheck_SetNext(void *id, s32 slot) {
     memcpy(D_006AE410, id, 8);
     D_006AE418[0] = (s16) ((s8) (slot));
     f2_D_0062E23F[0] = 1;
 }
 
-/* Puts the friend status check back to its first step. */
+/* Puts the friend status check back to its first step.
+   File 2 only. */
 void FriendCheck_Reset(void) {
     memset(D_006AE400, 0, 0xC);
 }

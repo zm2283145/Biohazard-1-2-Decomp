@@ -15,16 +15,17 @@ typedef struct {
 extern Obj250 D_003C51B0[0x40];
 extern Obj250 *D_00386950[0x40];
 extern s32 D_0023BDB4;
-extern s32 D_0023BDB8;
+extern s32 gLastItemObj;
 
-/* Clears a pool of 64 records and lists each one in its free table, last first. */
+/* Clears a pool of 64 records and lists each one in its free table, last first.
+   Both games. */
 void func_00560880(void) {
     s32 i;
 
     memset(D_003C51B0, 0, sizeof(D_003C51B0));
     D_0023BDB4 = 0;
     D_0023BDB0 = 0x40;
-    D_0023BDB8 = 0;
+    gLastItemObj = 0;
     for (i = 63; i >= 0; i--) {
         D_00386950[i] = &D_003C51B0[i];
     }

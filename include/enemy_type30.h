@@ -5,7 +5,7 @@
 #include "enemy.h"
 #include "thing.h"
 
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 extern Vec3 D_006DAD70;
 extern Vec3 D_006DAD80;
 extern Vec3 D_006DAD90;

@@ -1,9 +1,10 @@
 /* FILE 2 ONLY | menus > inventory map and files > files_and_map_f2.c */
-/* The file, map, message and inventory screens. */
+/* File 2's own functions among the menu code: the item icon and file icon palette uploads, the sprite packet
+   writers, the scenario and room tests the map and item screens ask, the menu border, and a few actor and enemy
+   functions (the scene stream start, the enemy action runners, the kill flag) that have no better file yet. */
 
 /* File 2's own functions (no File 1 twin) in GAME.BIN that compile from the C of File 1's tarpad01_f1.c: two calls
-   each.
-   From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox
+   each. From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox
    contributors; LICENSES/borrowed-mh1.txt): src/main/fl/tarpad01.c. */
 
 #include "common.h"
@@ -33,23 +34,23 @@ s32 sprintf(u8 *buf, u8 *fmt, ...);
 void *memset(void *dst, s32 c, u32 n);
 s32 strcmp(const s8 *a, const s8 *b);
 s8 *strcpy(s8 *dst, const s8 *src);
-s32 lookup_scene_adx_basename_by_scenario(u8 *key);
+s32 find_demo_stream_name(u8 *key);
 extern void (*D_0073F160[])(Thing *);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 extern void (*D_0073F190[])(Thing *);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
-extern u32 D_0048AD90[];
+extern u32 gEventFlags[];
 s32 get_first_room_owner(u16 room);
-extern u8 D_00724030[];
+extern u8 gPositionRecords[];
 extern s32 D_0076A70C[];
-extern void *D_24B244;
-void func_006B5960(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void *gFilesBackground;
+void init_files_background(s32 a, s32 b, s32 c, s32 d, s32 e);
 
-extern DrawObjFull D_00476DD0[];
-extern u8 D_00720BE4[];
-extern u8 *D_24B228;
+extern DrawObjFull gPlayers[];
+extern u8 gOpenMenuPage[];
+extern u8 *gMapDefinition;
 extern s32 D_00740AD0[];
-void func_1B98F0(ActorF2 *a, s32 x, s32 y);
+s32 start_object_stream();
 
 u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 psm, s32 dx, s32 dy, s32 w, s32 h);
 
@@ -60,7 +61,7 @@ typedef struct {
     u8 unk4[0x14];
     u8 *seen;
 } MapSeen;
-extern MapSeen D_00720990;
+extern MapSeen gMapData;
 
 /* The header of the scene sound table: its entries start at the offset stored at 8. */
 typedef struct {
@@ -69,7 +70,7 @@ typedef struct {
 } SoundTable;
 extern s32 D_0076A6C0[];
 extern SoundTable *D_0076A700[];
-extern u8 D_003137BC[];
+extern u8 gOptionsRoom[];
 extern u8 D_003137DD[];
 void decode_ff_xor_message_string(u8 *src, u8 *dst);
 
@@ -87,27 +88,28 @@ typedef struct {
 } MenuInput;
 
 extern MenuInput D_00720BE0;
-extern Ctrl D_003063E0;
+extern Ctrl gMenuPad;
 extern s32 D_00491360[];
 extern s16 D_00723EA0[];
 s32 is_session_submode_1_or_2(void);
 extern u8 D_0048C026[];
 
-void flSetRenderState(s32 a, s32 b);
-void net_flps0004(Rect2D *r);
-void draw_four_sixteen_pixel_ui_border_rectangles_candidate(void);
-void func_006B9390(void);
-extern RoomObjRec D_00395720[];
+void flSetRenderState(s32 cmd, u32 arg);
+s32 Sprite2D_DrawRectScreen(Rect2D *r);
+void draw_menu_border(void);
+void draw_menu_backdrop(void);
+extern RoomObjRec gRoomObjects[];
 void func_00688950(RoomObjRec *r);
 
-/* Starts the stream channel for the scene named by the current scenario and scene key, when it has a sound file. */
-void func_006B49C0(void) {
+/* Starts the stream channel for the scene named by the current scenario and scene key, when it has a sound file.
+   File 2 only. */
+void prepare_message_demo_stream_f2(void) {
     u8 path[0x80];
     u8 name[0x80];
     s32 id;
 
     sprintf(name, D_00754FA8, D_00361810[0], D_00361811[0], D_00361812[0]);
-    if ((id = lookup_scene_adx_basename_by_scenario(name)) != 0) {
+    if ((id = find_demo_stream_name(name)) != 0) {
         memset(path, 0, 0x80);
         sprintf(path, D_00754FB8, D_00754FC8, id);
         prepare_stream_channel_afs_start(0, 0, (s32)path, 0);
@@ -115,23 +117,25 @@ void func_006B49C0(void) {
 }
 
 /* Runs the handler for the enemy's action, sets flag 4 when it has no unk1A8 or no health left, and puts it back where
-   it was this frame after queueing it. */
-void func_006B4CA0(Thing *t) {
-    t->unk54A = 0x13;
-    t->unkBA5 = 1;
+   it was this frame after queueing it.
+   File 2 only. */
+void Enemy_RunActionAndRestorePos(Thing *t) {
+    t->moveFlags = 0x13;
+    t->noFloor = 1;
     D_0073F160[t->act[0]](t);
-    if (t->unk1A8 == NULL) {
-        t->unk54A |= 4;
+    if (t->shadowDef == NULL) {
+        t->moveFlags |= 4;
     } else if (t->hp <= 0) {
-        t->unk54A |= 4;
+        t->moveFlags |= 4;
     }
     enqueue_work_pointer_with_tags2_7(t);
     *(Vec3 *)t->pos = *(Vec3 *)t->prevPos;
 }
 
-/* Runs the handler for the enemy's variant and, when its health is gone, sends it to action 2 and passes event 2 on. */
-void func_006B4F70(Thing *t) {
-    t->unk32 = 0;
+/* Runs the handler for the enemy's variant and, when its health is gone, sends it to action 2 and passes event 2 on.
+   File 2 only. */
+void Enemy_RunVariantHandler(Thing *t) {
+    t->noHitTimer = 0;
     D_0073F190[t->unk4](t);
     if (t->hp <= 0) {
         t->act[0] = 2;
@@ -142,40 +146,45 @@ void func_006B4F70(Thing *t) {
     }
 }
 
-/* Kills the actor (health 0) when we own its room and the event flag in its byte at 0xBCC is up. */
-void func_006B50A0(ActorF2 *a) {
-    u8 me = D_0048BF7D[0];
+/* Kills the actor (health 0) when we own its room and the event flag in its byte at 0xBCC is up.
+   File 2 only. */
+void Actor_KillOnEventFlag(ActorF2 *a) {
+    u8 me = gGamePlayerNo[0];
     u8 id;
 
-    if (me == get_first_room_owner(a->unk1E2)) {
+    if (me == get_first_room_owner(a->room)) {
         id = a->unkBCC;
         if (id != 0) {
-            u32 word = D_0048AD90[id >> 5];
+            u32 word = gEventFlags[id >> 5];
 
             if (word & (1 << (id & 0x1F))) {
-                a->unk540 = 0;
+                a->hp = 0;
             }
         }
     }
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_006B5390(void) {
 }
 
-/* Clears the 0x594-byte block whose address is in D_0076A70C, remembers it in D_24B244 and starts func_006B5960 on the
-   64-aligned end of the block. */
-void func_006B53D0(void) {
+/* Clears the 0x594-byte block whose address is in D_0076A70C, remembers it in gFilesBackground and starts
+   init_files_background on the
+   64-aligned end of the block.
+   File 2 only. */
+void start_files_background(void) {
     s32 base = D_0076A70C[0];
 
-    D_24B244 = (void *)base;
-    memset(D_24B244, 0, 0x594);
-    func_006B5960(0, (base + 0x5D3) / 64 * 64, 0x20, *(u16 *)0x313806 + 0x400, 0);
+    gFilesBackground = (void *)base;
+    memset(gFilesBackground, 0, 0x594);
+    init_files_background(0, (base + 0x5D3) / 64 * 64, 0x20, *(u16 *)0x313806 + 0x400, 0);
 }
 
-/* Tells whether the current scene is none of 0, 6, 0xA, 0xF, 0x14, 0x1A and 0x28. */
-s32 func_006B6A80(void) {
-    u16 s = D_00306590.scenario;
+/* Tells whether the current scene is none of 0, 6, 0xA, 0xF, 0x14, 0x1A and 0x28.
+   File 2 only. */
+s32 scenario_silences_map_close(void) {
+    u16 s = gOptions.scenario;
 
     if (s == 0) {
         return 0;
@@ -199,15 +208,16 @@ s32 func_006B6A80(void) {
 }
 
 /* Whether map view id is not the current one: 1 for id 0xB in room 0xA, when the view's entry differs from the current
-   one (0x68), or when it has none (0xFF). */
-s32 func_006B8070(s32 id) {
+   one (0x68), or when it has none (0xFF).
+   File 2 only. */
+s32 map_view_differs_from_current(s32 id) {
     u8 *p;
     u8 cur;
 
-    if (D_00306590.scenario == 0xA && id == 0xB) {
+    if (gOptions.scenario == 0xA && id == 0xB) {
         return 1;
     }
-    p = D_24B228;
+    p = gMapDefinition;
     cur = p[id + 0x48];
     if (*(s16 *)(p + 0x68) != cur) {
         return 1;
@@ -215,16 +225,18 @@ s32 func_006B8070(s32 id) {
     return cur == 0xFF;
 }
 
-/* Returns 1 in room 0xA variant 4 when the local player is character 2. */
-s32 func_006B80C0(void) {
-    if (D_00306590.scenario == 0xA && D_00306590.unk1C == 4 && D_00476DD0[D_0048BF7D[0]].unkB98 == 2) {
+/* Returns 1 in room 0xA variant 4 when the local player is character 2.
+   File 2 only. */
+s32 is_jim_in_underbelly_room_4(void) {
+    if (gOptions.scenario == 0xA && gOptions.room == 4 && gPlayers[gGamePlayerNo[0]].character == 2) {
         return 1;
     }
     return 0;
 }
 
-/* Appends upload packets for an item icon's palettes, one 16 by 16 block each, and returns the next packet. */
-u32 *func_006B8780(u8 *o, u32 *p) {
+/* Appends upload packets for an item icon's palettes, one 16 by 16 block each, and returns the next packet.
+   File 2 only. */
+u32 *append_item_icon_clut_upload_reference(u8 *o, u32 *p) {
     u32 i;
     s32 dbp = *(s32 *)(o + 0x3C);
 
@@ -235,8 +247,9 @@ u32 *func_006B8780(u8 *o, u32 *p) {
     return p;
 }
 
-/* Appends upload packets for a file's palettes, one 16 by 16 block each, and returns the next packet. */
-u32 *func_006B8810(u8 *o, u32 *p) {
+/* Appends upload packets for a file's palettes, one 16 by 16 block each, and returns the next packet.
+   File 2 only. */
+u32 *append_file_clut_upload_reference(u8 *o, u32 *p) {
     u32 i;
     s32 dbp = *(s32 *)(o + 0xC8);
 
@@ -248,8 +261,9 @@ u32 *func_006B8810(u8 *o, u32 *p) {
 }
 
 /* Sets the alpha blend for the item message: mode selects the clamp/test setup, blend (0 to 5) the ALPHA register
-   value. */
-u64 *append_item_message_alpha_mode_state(u64 *p, u32 blend, s32 mode) {
+   value.
+   File 2 only. */
+u64 *append_sprite_blend_state(u64 *p, u32 blend, s32 mode) {
     switch (mode) {
     case 0:
         ((u32 *)p)[0] = 0x10000004;
@@ -331,8 +345,9 @@ u64 *append_item_message_alpha_mode_state(u64 *p, u32 blend, s32 mode) {
 }
 
 /* Writes the TEX0 and TEX1 registers for a picture of width w and height h at texture base tbp, with its
-   palette at cbp, optionally preceded by a texture flush; the log2 sizes are worked out from w and h. */
-u64 *append_item_message_texture(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flush, s32 filter) {
+   palette at cbp, optionally preceded by a texture flush; the log2 sizes are worked out from w and h.
+   File 2 only. */
+u64 *append_sprite_texture_setup(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flush, s32 filter) {
     s32 tw;
     s32 th;
     s32 tbw;
@@ -380,23 +395,28 @@ u64 *append_item_message_texture(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flu
     return p + 4;
 }
 
-/* Returns the start of the loaded scenario data: the first of its ten entries. */
-u8 *func_006BA8B0(void) {
+/* Returns the start of the loaded scenario data: the first of its ten entries.
+   File 2 only. */
+u8 *get_first_screen_pack(void) {
     return D_0076A6E0[0];
 }
 
-/* Tells whether the map is loaded and has seen the given room. */
-s32 func_006BB080(s32 a, s32 room) {
-    MapSeen *m = &D_00720990;
+/* Tells whether the map is loaded and has seen the given room.
+   File 2 only. */
+s32 test_room_seen(s32 a, s32 room) {
+    MapSeen *m = &gMapData;
 
-    if (D_00720990.loaded == 0) {
+    if (gMapData.loaded == 0) {
         return 0;
     }
     return m->seen[room] != 0;
 }
 
-/* Copies the name of the scene sound entry whose key matches D_003137BC (the second form when D_003137DD is set) into the buffer; an empty name when the table is not loaded. */
-void func_006BB4C0(u8 *out) {
+/* Copies the name of the scene sound entry whose key matches gOptionsRoom (the second form when D_003137DD is set)
+   into the buffer; an empty name when the table is not loaded.
+   File 2 only. */
+void copy_map_room_name(void *dest) {
+    u8 *out = dest;
     s32 i;
     u8 *entry;
     u8 key;
@@ -408,7 +428,7 @@ void func_006BB4C0(u8 *out) {
     }
     entry = (u8 *)D_0076A700[0];
     entry += D_0076A700[0]->entries;
-    key = D_003137BC[0];
+    key = gOptionsRoom[0];
     while (entry[1] != key) {
         i++;
         entry += 0x58;
@@ -424,18 +444,19 @@ void func_006BB4C0(u8 *out) {
 }
 
 /* Copies the local player's held buttons (or the first player's when the session is not mode 1 or 2) and the current
-   controller state into the menu's input record. */
-void func_006BBA00(void) {
+   controller state into the menu's input record.
+   File 2 only. */
+void copy_controller_to_menu_input_f2(void) {
     Ctrl *c;
     MenuInput *in;
 
     in = &D_00720BE0;
-    c = &D_003063E0;
+    c = &gMenuPad;
     D_00723EA0[0] = D_00491360[0];
     if (is_session_submode_1_or_2() == 1) {
-        in->buttons = D_00476DD0[D_0048BF7D[0]].ctrl.cur;
+        in->buttons = gPlayers[gGamePlayerNo[0]].ctrl.cur;
     } else {
-        in->buttons = D_00476DD0[0].ctrl.cur;
+        in->buttons = gPlayers[0].ctrl.cur;
     }
     in->repeat = c->repeat;
     in->rx = c->rx;
@@ -446,33 +467,36 @@ void func_006BBA00(void) {
     in->lmag = c->lmag;
 }
 
-/* Returns the 16-bit value at offset 6 of the current map view record when its check passes and D_00720BE4 is 2,
-   otherwise -1. */
+/* Returns the 16-bit value at offset 6 of the current map view record when its check passes and gOpenMenuPage is 2,
+   otherwise -1.
+   File 2 only. */
 s16 func_006BBCB0(void) {
-    if (D_24B228 == NULL) {
+    if (gMapDefinition == NULL) {
         return -1;
     }
-    if (func_006AC490() != 0 && D_00720BE4[0] == 2) {
-        return *(s16 *)(D_24B228 + 6);
+    if (func_006AC490() != 0 && gOpenMenuPage[0] == 2) {
+        return *(s16 *)(gMapDefinition + 6);
     }
     return -1;
 }
 
-/* Calls func_1B98F0 with the D_00740AD0 entry of the actor's character, or with 0xBD when it has an NPC model (0xBC8)
-   other than 0x5B. */
-void func_006BC750(ActorF2 *a) {
+/* Calls start_object_stream with the D_00740AD0 entry of the actor's character, or with 0xBD when it has an NPC model
+   (0xBC8) other than 0x5B.
+   File 2 only. */
+void Char_PlayVoiceStream(ActorF2 *a) {
     s32 id = a->unkBC8;
 
     if (id == 0 || (u16)id == 0x5B) {
-        func_1B98F0(a, 0, D_00740AD0[a->unkBB0]);
+        start_object_stream(a, 0, D_00740AD0[a->unkBB0]);
     } else {
-        func_1B98F0(a, 0, 0xBD);
+        start_object_stream(a, 0, 0xBD);
     }
 }
 
 /* Finds the first <xy> tag of the text that equals tag, copies the text after it to out and cuts the text there; out is
-   empty when no tag matches. */
-void func_006BC7B0(s8 *text, s8 *out, s8 *tag) {
+   empty when no tag matches.
+   File 2 only. */
+void split_text_at_tag(s8 *text, s8 *out, s8 *tag) {
     while (*text != 0) {
         if (*text == 0x3C) {
             out[0] = *text;
@@ -490,15 +514,18 @@ void func_006BC7B0(s8 *text, s8 *out, s8 *tag) {
     out[0] = 0;
 }
 
-/* Clears 0x174 bytes of an object, marks it as in use and sets its id to -1. */
+/* Clears 0x174 bytes of an object, marks it as in use and sets its id to -1.
+   File 2 only. */
 void func_006BDE30(u8 *p) {
     memset(p, 0, 0x174);
     p[4] = 1;
     *(s16 *)(p + 6) = -1;
 }
 
-/* Whether an inventory entry's detail is shown (File 1's version of the same name, plus item 0x13, which never is, and 0x9B). */
-s32 test_item_detail_shown(s32 flags, s32 id) {
+/* Whether an inventory entry's detail is shown (File 1's version of the same name, plus item 0x13, which never is,
+   and 0x9B).
+   File 2 only. */
+s32 item_shows_count(s32 flags, s32 id) {
     if (!(D_0048C026[0] & 1)) {
         if (id == 0x13) {
             return 0;
@@ -525,67 +552,73 @@ s32 test_item_detail_shown(s32 flags, s32 id) {
     return 0;
 }
 
-/* Draws four opaque black 16-pixel border rectangles (top, bottom, left, right) around the 640x448 screen. */
-void draw_four_sixteen_pixel_ui_border_rectangles_candidate(void) {
+/* Draws four opaque black 16-pixel border rectangles (top, bottom, left, right) around the 640x448 screen.
+   File 2 only. */
+void draw_menu_border(void) {
     Rect2D r;
 
     flSetRenderState(0xD, 0);
     flSetRenderState(0x5F, 5);
     flSetRenderState(0x60, 0);
     flSetRenderState(0x6C, 0);
-    publish_combined_render_mode(4, 5);
+    set_blend_mode(4, 5);
     r.x0 = 0;
     r.y0 = 0;
     r.x1 = 0x280;
     r.y1 = 0x10;
     r.color = 0xFF000000;
-    net_flps0004(&r);
+    Sprite2D_DrawRectScreen(&r);
     r.x0 = 0;
     r.y0 = 0x1B0;
     r.x1 = 0x280;
     r.y1 = 0x1C0;
     r.color = 0xFF000000;
-    net_flps0004(&r);
+    Sprite2D_DrawRectScreen(&r);
     r.x0 = 0;
     r.y0 = 0;
     r.x1 = 0x10;
     r.y1 = 0x1C0;
     r.color = 0xFF000000;
-    net_flps0004(&r);
+    Sprite2D_DrawRectScreen(&r);
     r.x0 = 0x270;
     r.y0 = 0;
     r.x1 = 0x280;
     r.y1 = 0x1C0;
     r.color = 0xFF000000;
-    net_flps0004(&r);
+    Sprite2D_DrawRectScreen(&r);
     flSetRenderState(0x6C, 1);
 }
 
-/* Runs func_006B9390, then draws the 16 pixel border of the screen. */
+/* Runs draw_menu_backdrop, then draws the 16 pixel border of the screen.
+   File 2 only. */
 // src: MH1 0x00194DF0
-void func_006C8F70(void) {
-    func_006B9390();
-    draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+void draw_menu_backdrop_and_border(void) {
+    draw_menu_backdrop();
+    draw_menu_border();
 }
 
-/* Empty function. */
-void func_006C9480(void) {
+/* Empty function.
+   File 2 only. */
+void empty_context_callback(void) {
 }
 
-/* Marks the local player's item work: sets bit 0x80 of what it did with items this frame and the byte at 0x491340. */
-void mark_selected_actor_context_notification(DrawObjFull *o) {
-    if (o == &D_00476DD0[D_0048BF7D[0]]) {
-        o->unkD92 |= 0x80;
+/* Marks the local player's item work: sets bit 0x80 of what it did with items this frame and the byte at 0x491340.
+   File 2 only. */
+void mark_own_items_changed(DrawObjFull *o) {
+    if (o == &gPlayers[gGamePlayerNo[0]]) {
+        o->itemEvents |= 0x80;
         *(u8 *)0x491340 = 1;
     }
 }
 
-/* Clears a 0x200-byte work area. */
-void func_006C9550(void) {
-    memset(D_00724030, 0, 0x200);
+/* Clears a 0x200-byte work area.
+   File 2 only. */
+void clear_position_records_f2(void) {
+    memset(gPositionRecords, 0, 0x200);
 }
 
-/* Collects the positions of the room's flagged items that nobody owns. */
-s8 func_006C9810(s32 room) {
+/* Collects the positions of the room's flagged items that nobody owns.
+   File 2 only. */
+s8 collect_item_positions(s32 room) {
     return collect_unowned_flagged_item_positions(room);
 }

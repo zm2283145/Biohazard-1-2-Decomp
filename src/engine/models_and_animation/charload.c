@@ -1,6 +1,6 @@
 /* BOTH GAMES | engine > models and animation > charload.c */
 /* Loading a character's model and textures: textures 0x1000 + 8 * kind (0x1100 for the high
-   detail ones, unk54D == 1), models in D_0047F4D0[kind], what they hold in D_003BB520[kind]. */
+   detail ones, unk54D == 1), models in gCharacterModelSlots[kind], what they hold in D_003BB520[kind]. */
 #include "common.h"
 #include "sce.h"
 #include "options.h"
@@ -14,7 +14,7 @@ s32 load_model_by_file_name(u32 arg, s32 id, Slot1468 *m, u32 flags);
 u8 *record_pool_reserve(s32 count, s32 owner);
 
 extern u8 D_003BB520[][0x824];      /* per character: what they hold (byte 0: loaded) */
-extern Slot1468 D_0047F4D0[];
+extern Slot1468 gCharacterModelSlots[];
 
 typedef struct {
     u8 unk0[0xC];
@@ -23,14 +23,14 @@ typedef struct {
 } Unk3559A0;
 
 extern Unk3559A0 D_003559A0[];
-extern s32 D_0023A0C4;
-void load_character_stat_table(Slot1468 *m, void *model, s16 *tex);
+extern s32 gAssetKeyBase;
+void load_model_materials(Slot1468 *m, void *model, s16 *tex);
 void func_001B1D30(Slot1468 *m);
-void load_room_object_table(Slot1468 *m, void *model, u8 mode);
-void model_load_dispatch_by_id(s32 id, Slot1468 *m, void *motion);
+void load_model_parts(Slot1468 *m, void *model, u8 mode);
+void load_model_motion_by_id(s32 id, Slot1468 *m, void *motion);
 char *build_texture_file_name(s32 id, u32 arg, s32 mode, s32 high);
 s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused);
-extern u8 *D_0023BC7C;      /* the load buffer */
+extern u8 *gTextureLoadBuffer;      /* the load buffer */
 extern char D_00238098[];   /* ".AMO" */
 extern char D_002380A0[];   /* ".AHI" */
 
@@ -58,12 +58,12 @@ extern char D_002380B8[];
 extern char D_00238310[];
 extern char D_00238320[];
 extern char D_00238340[];
-extern u16 D_003065AA[];        /* (Options) */
+extern u16 gOptionsScenario[];        /* (Options) */
 void *texset_find_by_key(u8 group, u16 id);
 void build_model_from_nbd_header(Slot1468 *slot, u8 *file, u8 flags, s16 *tex);
-extern u8 *D_003065DC;
+extern u8 *gOptionsWorkMemory;
 void load_nbd_bundle_by_name(const char *name, Slot1468 *m, s32 id, u32 flags);
-void construct_object_bank_key_2A00(u8 room);
+void load_room_object_model(u8 room);
 extern u8 D_0023BE2C;           /* the room texture buffer in use (0/1) */
 extern Slot1468 D_004700F0;     /* (Room + 0x60) */
 extern u8 D_00470090[];         /* Room */
@@ -71,7 +71,7 @@ extern Slot1468 D_0038E774;
 void load_room_nbd_bundle(u8 room, u8 a, u8 b);
 
 /* The room's effects (e%03d%02d%02d.bin): {n1, n1 * 8 bytes} {n2, n2 * 12} {n3, n3 * 0x30} and
-   the rest for copy_packed_three_span_scene_parameter; the object model (D_0038E774) draws them. */
+   the rest for RoomData_CopyThreeTables; the object model (D_0038E774) draws them. */
 typedef struct {
     u8 unk0[0x18];
     Slot1468 *model;    /* 0x18 */
@@ -95,14 +95,14 @@ extern char D_00238290[];   /* "ROOM EFFECT OVER!! (size %x)" */
 extern char D_002382B0[];   /* "    ARE U OK?" */
 extern char D_002382C0[];   /* "   PUSH START" */
 extern s16 D_0023BB98;          /* debug checks */
-extern u32 D_003064D0[];        /* (pad 1: buttons) */
+extern u32 gCtrl[];        /* (pad 1: buttons) */
 s32 read_room_file(const char *name, void *buf);
-void func_001AF820(void);
-void set_palette_entry_opaque(s32 a);
+void update_player_ctrls(void);
+void set_background_colour(s32 a);
 void printf_at_in_color(s32 x, s32 y, s32 color, s32 a, const char *fmt, ...);
-void func_001B9140(s32 a);
-void copy_packed_three_span_scene_parameter(void *data, RoomEffects *fx, u8 *out);
-void load_room_script_and_event_data(u8 room, u8 a, u8 b);
+void Frame_RunSystemFrames(s32 a);
+void RoomData_CopyThreeTables(void *data, RoomEffects *fx, u8 *out);
+void load_room_effects(u8 room, u8 a, u8 b);
 extern char D_002380C0[]; /* "%03d%02d%02d.bin" */
 extern char D_002380E0[]; /* "DATA\\ROM\\MODEL\\ST_HIT\\r%03d\\w%s" */
 extern char D_00238100[]; /* "w%s" */
@@ -111,11 +111,12 @@ extern char D_00238130[]; /* "g%s" */
 extern u8 *D_003065FC[]; /* (Options) */
 void initialize_and_relocate_collision_grid(u8 *walls);
 void initialize_and_relocate_floor_grid_b(u8 *ground);
-s32 load_paired_data_files(u8 room, u8 a, u8 b);
+s32 load_room_collision_files(u8 room, u8 a, u8 b);
 
-/* The render state models are loaded under. */
+/* The render state models are loaded under.
+   Both games. */
 // src: PAL-SERVER 0x001CF360 GUESS (confidence: high)
-void set_default_msg_attributes(void) {
+void set_model_load_render_state(void) {
     flSetRenderState(0x15, 2);
     flSetRenderState(1, 0x800);
     flSetRenderState(0x12, 0x8000);
@@ -126,29 +127,31 @@ void set_default_msg_attributes(void) {
     flSetRenderState(2, 0);
 }
 
-/* The character's textures. */
+/* The character's textures.
+   Both games. */
 void select_actor_texture_list(DrawObjFull *obj, u8 kind, u8 costume) {
     u32 arg;
 
-    if (obj->unkBB4 != 0) {
-        arg = (obj->unkBB4 - 1) | 0x8000;
-        if (obj->unk54D == 1) {
+    if (obj->npcModel != 0) {
+        arg = (obj->npcModel - 1) | 0x8000;
+        if (obj->form == 1) {
             load_texture_list_file(kind, obj->kind * 8 + 0x1100);
             return;
         }
         load_texture_list_file(arg, obj->kind * 8 + 0x1000);
         return;
     }
-    if (obj->unk54D == 1) {
+    if (obj->form == 1) {
         load_texture_list_file(kind, obj->kind * 8 + 0x1100);
         return;
     }
     load_texture_list_file((costume << 16) | kind, obj->kind * 8 + 0x1000);
 }
 
-/* The held item's model (only for characters whose kind has one). */
+/* The held item's model (only for characters whose kind has one).
+   Both games. */
 // src: PAL-SERVER 0x001CF570 GUESS (confidence: medium)
-void prepare_area_member_update_aux(DrawObjFull *obj, u8 kind) {
+void reserve_held_item_model_slot(DrawObjFull *obj, u8 kind) {
     Slot1468 *m;
 
     D_003BB520[obj->kind][0] = 0;
@@ -169,21 +172,22 @@ void prepare_area_member_update_aux(DrawObjFull *obj, u8 kind) {
     }
 }
 
-/* The character's model. */
-void prepare_actor_main_model_record(DrawObjFull *obj, u8 kind, u8 costume) {
+/* The character's model.
+   Both games. */
+void load_character_model(DrawObjFull *obj, u8 kind, u8 costume) {
     s32 n;
     Slot1468 *m;
-    s32 high = obj->unk54D;
+    s32 high = obj->form;
     u32 arg = kind;
 
-    if (D_00306590.unk17 == 0) {
-        if (obj->unkBB4 != 0) {
+    if (gOptions.useArchives == 0) {
+        if (obj->npcModel != 0) {
             n = 0;
             if (high == 1) {
                 set_current_asset_registry_key(obj->kind * 8 + 0x1100);
             } else {
                 set_current_asset_registry_key(obj->kind * 8 + 0x1000);
-                arg = (obj->unkBB4 - 1) | 0x8000;
+                arg = (obj->npcModel - 1) | 0x8000;
             }
         } else {
             n = 0;
@@ -194,26 +198,27 @@ void prepare_actor_main_model_record(DrawObjFull *obj, u8 kind, u8 costume) {
             }
         }
     }
-    set_default_msg_attributes();
+    set_model_load_render_state();
     if (high == 1) {
         n++;
     }
     n |= kind << 16;
-    m = &D_0047F4D0[obj->kind];
+    m = &gCharacterModelSlots[obj->kind];
     m->buf = record_pool_reserve(0x20, n);
-    m->unk0 = (u32 *)m->unk820;
+    m->blocks = (u32 *)m->blockTable;
     m->unk4 = (u32 *)m->unkA20;
     m->unk818 = m->unkC20;
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         load_model_by_file_name((costume << 16) | arg, -1, m, ((high & 7) << 29) | 2);
         if (high == 1) {
-            prepare_area_member_update_aux(obj, kind);
+            reserve_held_item_model_slot(obj, kind);
         }
     }
 }
 
 /* Loads a model by its file name (build_texture_file_name; id -1: the current texture id base): the .AMO file sets the
-   model up (1), the .AHI file its motion (2). The sum of what was loaded. */
+   model up (1), the .AHI file its motion (2). The sum of what was loaded.
+   Both games. */
 s32 load_model_by_file_name(u32 arg, s32 id, Slot1468 *m, u32 flags) {
     char path[0x100];
     s32 loaded = 0;
@@ -222,7 +227,7 @@ s32 load_model_by_file_name(u32 arg, s32 id, Slot1468 *m, u32 flags) {
     char *file;
 
     if (id == -1) {
-        id = D_0023A0C4;
+        id = gAssetKeyBase;
         if (id == -1) {
             return 0;
         }
@@ -236,65 +241,69 @@ s32 load_model_by_file_name(u32 arg, s32 id, Slot1468 *m, u32 flags) {
     }
     strcpy(path, name);
     strcat(path, D_00238098);
-    buf = D_0023BC7C;
+    buf = gTextureLoadBuffer;
     file = path;
     if (gfx_decode_image_dispatch(file, buf, 1, 0) > 0) {
-        load_character_stat_table(m, buf, 0);
+        load_model_materials(m, buf, 0);
         func_001B1D30(m);
-        load_room_object_table(m, buf, flags);
+        load_model_parts(m, buf, flags);
         loaded = 1;
     }
     strcpy(path, name);
     strcat(path, D_002380A0);
-    buf = D_0023BC7C;
+    buf = gTextureLoadBuffer;
     if (gfx_decode_image_dispatch(file, buf, 1, 0) > 0) {
         m->unk81C = 0;
-        model_load_dispatch_by_id(id, m, buf);
+        load_model_motion_by_id(id, m, buf);
         loaded += 2;
     }
     return loaded;
 }
 
-/* Sets a model up from its data (and its motion, when there is one). */
+/* Sets a model up from its data (and its motion, when there is one).
+   Both games. */
 s32 build_model_from_raw_sections(Slot1468 *m, s32 mode, void *model, void *motion, s16 *tex) {
-    load_character_stat_table(m, model, tex);
+    load_model_materials(m, model, tex);
     func_001B1D30(m);
-    load_room_object_table(m, model, mode);
+    load_model_parts(m, model, mode);
     if (motion == NULL) {
         return 1;
     }
-    model_load_dispatch_by_id(D_0023A0C4, m, motion);
+    load_model_motion_by_id(gAssetKeyBase, m, motion);
     return 3;
 }
 
 #ifdef VERSION_F2
 extern u8 D_4AD501[];       /* per set (0x1F48 bytes apart): filled */
-extern u8 D_004A8180[];     /* the motion sets, 0x1F48 bytes each */
+extern u8 gCharacterMotionSets[];     /* the motion sets, 0x1F48 bytes each */
 extern char D_002476E0[];
-void decode_roster_into_grid20(u16 *file, void *set, s32 size, s32 a);
+void decode_motion_file_20_groups(u16 *file, void *set, s32 size, s32 a);
 
-/* Loads kind's motion set file into its place unless it is already filled. */
-void func_001D4E00(u8 kind) {
+/* Loads kind's motion set file into its place unless it is already filled.
+   File 2 only. */
+void load_character_motion_set_if_empty(u8 kind) {
     char name[0x80];
     u8 *buf;
     s32 size;
 
     if (D_4AD501[kind * 0x1F48] == 0) {
-        buf = (u8 *)D_00306590.unk4C;
+        buf = (u8 *)gOptions.workMemory;
         sprintf(name, D_002476E0, kind);
         size = gfx_decode_image_dispatch(name, buf, 0x20001, 0);
-        decode_roster_into_grid20((u16 *)buf, &D_004A8180[kind * 0x1F48], size, 0);
+        decode_motion_file_20_groups((u16 *)buf, &gCharacterMotionSets[kind * 0x1F48], size, 0);
     }
 }
 #else
-/* Left empty in the release. */
-void func_001D4E00(u8 kind) {
+/* Left empty in the release.
+   File 1 only. */
+void load_character_motion_set_if_empty(u8 kind) {
 }
 #endif
 
-/* Sets up the render states and creates a snapshot slot under asset key 0x2000. */
+/* Loads the scenario's effects model (ef%02d) and data file (efdata%02d.bin) into the effects slot (key 0x2000).
+   Both games. */
 // src: PAL-SERVER 0x001D0040 GUESS (confidence: high)
-void libsnap_send_op04_create_slot(void) {
+void load_scenario_effects(void) {
     char name[0x20];
     void *p;
     u8 *buf;
@@ -313,22 +322,22 @@ void libsnap_send_op04_create_slot(void) {
     p = &D_00389750;
     D_00389750.buf = record_pool_reserve(0x400, 4);
     D_00389750.unk818 = NULL;
-    if (D_00306590.unk17 == 0) {
-        load_model_by_file_name(D_00306590.scenario, -1, p, 2);
+    if (gOptions.useArchives == 0) {
+        load_model_by_file_name(gOptions.scenario, -1, p, 2);
     } else {
         memset(name, 0, 0x20);
-        sprintf(name, D_002382D0, D_00306590.scenario);
+        sprintf(name, D_002382D0, gOptions.scenario);
         load_nbd_bundle_by_name(name, p, 0x2000, 0x10002);
     }
     p = &D_00363950;
     D_00363950.unk20 = 0;
     D_00363950.unk24 = 0;
     D_00363950.model = &D_00389750;
-    buf = (u8 *)(D_00306590.unk4C + 0x2FF000);
+    buf = (u8 *)(gOptions.workMemory + 0x2FF000);
     memset(name, 0, 0x20);
-    sprintf(name, D_002382E0, D_00306590.scenario);
-    if (D_00306590.unk17 != 0) {
-        sprintf(name, D_00238300, D_00306590.scenario);
+    sprintf(name, D_002382E0, gOptions.scenario);
+    if (gOptions.useArchives != 0) {
+        sprintf(name, D_00238300, gOptions.scenario);
     }
     n = gfx_decode_image_dispatch(name, buf, 0x10001, 0);
     if (n != 0) {
@@ -337,10 +346,10 @@ void libsnap_send_op04_create_slot(void) {
     }
 }
 
-/* The room's "ST" textures (loose files only). */
-void send_op0b_small(u8 *t, u8 slot, u16 id);
-/* Sets up the render states and loads the small model for a slot into the model at t + 0x70. */
-void send_op0b_small(u8 *t, u8 slot, u16 id) {
+void load_slot_small_model(u8 *t, u8 slot, u16 id);
+/* Sets up the render states and loads the small model for a slot into the model at t + 0x70.
+   Both games. */
+void load_slot_small_model(u8 *t, u8 slot, u16 id) {
     Slot1468 *m;
     s32 i = slot;
 
@@ -355,25 +364,28 @@ void send_op0b_small(u8 *t, u8 slot, u16 id) {
     flSetRenderState(0, 0);
     m = (Slot1468 *)(t + 0x70);
     m->buf = record_pool_reserve(8, 0xB);
-    m->unk0 = (u32 *)(t + 0x890);
+    m->blocks = (u32 *)(t + 0x890);
     m->unk818 = t + 0x910;
     /* match: the first branch takes slot and the second i; this keeps t in the original's saved register. */
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         load_model_by_file_name(slot, -1, m, 3);
     } else {
         load_nbd_bundle_by_name(NULL, m, i, 3);
     }
 }
 
+/* Loads the room's object textures (asset key 0x2A00) when the game reads loose files, not archives.
+   Both games. */
 // src: PAL-SERVER 0x001D1640 GUESS (confidence: medium)
-void queue_stream_request_2a00_if_online(u16 room) {
-    if (D_00306590.unk17 == 0) {
+void load_room_object_textures(u16 room) {
+    if (gOptions.useArchives == 0) {
         load_texture_list_file(room << 16, 0x2A00);
     }
 }
 
-/* The room's object model (objS%02d, textures 0x2A00). */
-void construct_object_bank_key_2A00(u8 room) {
+/* The room's object model (objS%02d, textures 0x2A00).
+   File 1 only. */
+void load_room_object_model(u8 room) {
     char name[0x100];
     Slot1468 *m;
 
@@ -389,7 +401,7 @@ void construct_object_bank_key_2A00(u8 room) {
     m = &D_0039A3D0;
     m->buf = record_pool_reserve(0x240, 8);
     m->unk818 = NULL;
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         load_model_by_file_name(room << 16, -1, m, 3);
         return;
     }
@@ -397,11 +409,12 @@ void construct_object_bank_key_2A00(u8 room) {
     load_nbd_bundle_by_name(name, m, 0x2A00, 0x10003);
 }
 
-/* The room's geometry: loose files (textures first, buffered 0/1). */
-void load_room_geometry_files(u8 room, u8 a, u8 b) {
+/* Loads the room's texture list from loose files into buffer a or b; load_room_objects loads the rest.
+   Both games. */
+void load_room_texture_list(u8 room, u8 a, u8 b) {
     u8 old;
 
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         old = D_0023BE2C;
         D_0023BE2C = old ^ 1;
         load_texture_list_file((room << 16) | (a << 8) | b, (D_0023BE2C << 7) + 0x1800);
@@ -410,13 +423,14 @@ void load_room_geometry_files(u8 room, u8 a, u8 b) {
 
 #pragma push
 #pragma opt_propagation off
-/* Loads the models and textures of a room's objects, or the saved ones when the session flag is set. */
-void load_room_object_resources(u8 room, u8 a, u8 b) {
+/* Loads the models and textures of a room's objects, or the saved ones when the session flag is set.
+   Both games. */
+void load_room_objects(u8 room, u8 a, u8 b) {
     s32 i;
     Slot1468 *m;
 
-    if (D_00306590.unk17 != 0) {
-        load_room_nbd_bundle(D_00306590.scenario, D_00306590.unk1C, D_00306590.unk1E);
+    if (gOptions.useArchives != 0) {
+        load_room_nbd_bundle(gOptions.scenario, gOptions.room, gOptions.roomVariant);
         return;
     }
     set_current_asset_registry_key((D_0023BE2C << 7) + 0x1800);
@@ -432,7 +446,10 @@ void load_room_object_resources(u8 room, u8 a, u8 b) {
 
 #ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
    differently from the original */
-void load_room_script_and_event_data(u8 room, u8 a, u8 b) {
+/* Reads the room's effects file (e%03d%02d%02d.bin) into a RoomEffects block; prints "ROOM EFFECT OVER!!" when it is
+   too big.
+   Both games. */
+void load_room_effects(u8 room, u8 a, u8 b) {
     char name[0x100];
     s32 *p;
     u32 size;
@@ -447,7 +464,7 @@ void load_room_script_and_event_data(u8 room, u8 a, u8 b) {
     flSetRenderState(0xC, 0);
     flSetRenderState(0x66, 1);
     flSetRenderState(2, 0);
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         D_0038E774.buf = record_pool_reserve(0x400, 7);
         D_0038E774.unk818 = NULL;
         load_model_by_file_name((room << 16) | (a << 8) | b, -1, &D_0038E774, 2);
@@ -455,16 +472,16 @@ void load_room_script_and_event_data(u8 room, u8 a, u8 b) {
     D_00363994 = &D_0038E774;
     D_0036397C.model = &D_0038E774;
     D_0036397C.n1 = 0;
-    p = (s32 *)(D_003065DC + 0x200000);
+    p = (s32 *)(gOptionsWorkMemory + 0x200000);
     D_0036397C.n3 = 0;
     D_0036397C.n2 = 0;
     memset(name, 0, sizeof(name));
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_00238230, D_0023A0F8, D_00306590.scenario, D_00306590.scenario,
-            D_00306590.unk1C, D_00306590.unk1E);
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_00238230, D_0023A0F8, gOptions.scenario, gOptions.scenario,
+            gOptions.room, gOptions.roomVariant);
         size = gfx_decode_image_dispatch(name, p, 1, 0);
     } else {
-        sprintf(name, D_00238250, D_00306590.scenario, D_00306590.unk1C, D_00306590.unk1E);
+        sprintf(name, D_00238250, gOptions.scenario, gOptions.room, gOptions.roomVariant);
         size = read_room_file(name, p);
     }
     if (size == 0) {
@@ -479,9 +496,9 @@ void load_room_script_and_event_data(u8 room, u8 a, u8 b) {
     n3 = *p++;
     if (D_0023BB98 != 0) {
         if (n3 > 0x20 || size > 0x8000) {
-            while (!(D_003064D0[0] & 0x8000)) {
-                func_001AF820();
-                set_palette_entry_opaque(1);
+            while (!(gCtrl[0] & 0x8000)) {
+                update_player_ctrls();
+                set_background_colour(1);
                 if (n3 > 0x20) {
                     printf_at_in_color(0xD, 0xA, 2, -1, D_00238270, n3);
                 } else {
@@ -489,13 +506,13 @@ void load_room_script_and_event_data(u8 room, u8 a, u8 b) {
                 }
                 printf_at_in_color(0xD, 0xB, 2, -1, D_002382B0);
                 printf_at_in_color(0xD, 0xD, 2, -1, D_002382C0);
-                func_001B9140(1);
+                Frame_RunSystemFrames(1);
             }
         }
-        set_palette_entry_opaque(0);
+        set_background_colour(0);
     }
     memcpy(D_00363310, p, n3 * 0x30);
-    copy_packed_three_span_scene_parameter((u8 *)p + ((n3 * 0x30) & ~3), &D_0036397C, D_0037B9B0);
+    RoomData_CopyThreeTables((u8 *)p + ((n3 * 0x30) & ~3), &D_0036397C, D_0037B9B0);
     D_0036397C.n1 = n1;
     D_0036397C.n3 = n3;
 }
@@ -519,8 +536,9 @@ typedef struct {
 extern u8 D_003B9490[][0x824];      /* per character: what they hold (byte 0: loaded) */
 extern HeldEntry D_00355A40[];      /* (SUBMAIN.BIN) */
 
-/* Load the model of what a character holds into that character's slot. */
-void send_member_op3_aux(u8 held, u8 model) {
+/* Load the model of what a character holds into that character's slot.
+   Both games. */
+void load_held_item_model(u8 held, u8 model) {
     Slot1468 *dst;
     u8 *slot = D_003B9490[held];
     HeldEntry *entry;
@@ -540,13 +558,14 @@ void send_member_op3_aux(u8 held, u8 model) {
         dst = (Slot1468 *)(slot + 4);
         dst->buf = record_pool_reserve(0x20, 3);
         dst->unk818 = NULL;
-        func_001D1490(model, -1, dst, 3);
+        load_held_item_model_file(model, -1, dst, 3);
     }
 }
 
 #ifdef NON_MATCHING /* 1 word off: the original loads 1 into the result (li); ++ is what keeps the registers */
+/* Both games. */
 // src: PAL-SERVER 0x001CD160 GUESS (confidence: high)
-s32 load_paired_data_files(u8 room, u8 a, u8 b) {
+s32 load_room_collision_files(u8 room, u8 a, u8 b) {
     char id[0x100];
     char name[0x100];
     u8 *buf;
@@ -559,7 +578,7 @@ s32 load_paired_data_files(u8 room, u8 a, u8 b) {
     off = 0;
     buf = D_003065FC[0];
     /* match: each pair of branches ends in one shared block, reached by goto from the other. */
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         sprintf(name, D_002380E0, room, id);
         n = gfx_decode_image_dispatch(name, buf, 1, 0);
         if (n > 0) {
@@ -577,7 +596,7 @@ s32 load_paired_data_files(u8 room, u8 a, u8 b) {
         }
     }
     buf += off;
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         sprintf(name, D_00238110, room, id);
         n = gfx_decode_image_dispatch(name, buf, 1, 0);
         if (n > 0) {
@@ -596,12 +615,14 @@ s32 load_paired_data_files(u8 room, u8 a, u8 b) {
 }
 #endif
 
-/* Loads a room's paired data files (collision data). */
+/* Loads a room's paired data files (collision data).
+   Both games. */
 void room_collision_load_adapter(u8 room, u8 a, u8 b) {
-    load_paired_data_files(room, a, b);
+    load_room_collision_files(room, a, b);
 }/* Loads the model of a held item, its textures already cached for the room's enemies or NPCs;
    1 when it was built. */
-s32 func_001D1490(s32 model, s32 kind, Slot1468 *slot, s32 flags) {
+/* Both games. */
+s32 load_held_item_model_file(s32 model, s32 kind, Slot1468 *slot, s32 flags) {
     char path[0x100];
     char *file;
     u8 *texSet;
@@ -611,7 +632,7 @@ s32 func_001D1490(s32 model, s32 kind, Slot1468 *slot, s32 flags) {
 
     loaded = 0;
     if (kind == -1) {
-        kind = D_0023A0C4;
+        kind = gAssetKeyBase;
         if (kind == -1) {
             return 0;
         }
@@ -622,7 +643,7 @@ s32 func_001D1490(s32 model, s32 kind, Slot1468 *slot, s32 flags) {
     }
     sprintf(path, D_002380A8, file + 0xF);
     strcat(path, D_002380B8);
-    buf = D_0023BC7C;
+    buf = gTextureLoadBuffer;
     if (gfx_decode_image_dispatch(path, buf, 1, 0) > 0) {
         group = 0;
         if (kind >= 0x1200 && kind < 0x1400) {
@@ -643,8 +664,9 @@ s32 func_001D1490(s32 model, s32 kind, Slot1468 *slot, s32 flags) {
 }
 
 /* Sets up the screen that lists the files: its model and picture in the work area after the frame's
-   buffers. */
-void build_and_send_list_screen_msg(void) {
+   buffers.
+   Both games. */
+void load_file_list_screen_model(void) {
     char model[0x20];
     char picture[0x20];
     EffectData *screen;
@@ -662,25 +684,25 @@ void build_and_send_list_screen_msg(void) {
     flSetRenderState(0x12, 0);
     flSetRenderState(0, 0);
     memset(model, 0, sizeof(model));
-    language = D_003065AA[0];
+    language = gOptionsScenario[0];
     sprintf(model, D_00238310, language);
     sprintf(picture, D_00238320, language);
-    slot = (Slot1468 *)(D_00306590.unk4C + 0x2FF000);
+    slot = (Slot1468 *)(gOptions.workMemory + 0x2FF000);
     slot->buf = record_pool_reserve(0x200, 0xA);
     slot->unk818 = NULL;
-    screen = (EffectData *)(D_00306590.unk4C + 0x301000);
+    screen = (EffectData *)(gOptions.workMemory + 0x301000);
     screen->model = slot;
     screen->unk20 = 0;
     screen->unk24 = 0;
-    screen->unk1C = (u8 *)(D_00306590.unk4C + 0x301100);
-    if (D_00306590.unk17 == 0) {
-        load_model_by_file_name(D_003065AA[0], -1, slot, 2);
+    screen->unk1C = (u8 *)(gOptions.workMemory + 0x301100);
+    if (gOptions.useArchives == 0) {
+        load_model_by_file_name(gOptionsScenario[0], -1, slot, 2);
     } else {
         load_nbd_bundle_by_name(model, slot, 0x2400, 0x10002);
         sprintf(picture, D_00238340, language);
     }
     gfx_decode_image_dispatch(picture, screen->unk1C, 0x10001, 0);
-    screen->unk1C = (u8 *)(D_00306590.unk4C + 0x301500);
+    screen->unk1C = (u8 *)(gOptions.workMemory + 0x301500);
 }
 
 
@@ -690,11 +712,12 @@ extern Slot1468 D_39B740;
 extern char D_00247528[];
 extern char D_00247540[];
 extern char D_00247550[];
-extern u8 *D_003065DC;          /* the load buffer (Options) */
-void func_001DA1F0(u8 *data);
+extern u8 *gOptionsWorkMemory;          /* the load buffer (Options) */
+void load_model_picture_sets(u8 *data);
 
-/* Loads model n (by number, or by name when the named files are in use) into its slot, then its picture file. */
-void send_op08_message(u8 n) {
+/* Loads model n (by number, or by name when the named files are in use) into its slot, then its picture file.
+   File 2 only. */
+void load_object_model_with_pictures(u8 n) {
     char path[0x100];
     Slot1468 *m;
     u8 *load;
@@ -711,16 +734,16 @@ void send_op08_message(u8 n) {
     m = &D_39B740;
     D_39B740.buf = record_pool_reserve(0x240, 8);
     D_39B740.unk818 = NULL;
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         load_model_by_file_name(n << 16, -1, m, 2);
     } else {
         sprintf(path, D_00247528, n);
         load_nbd_bundle_by_name(path, m, 0x2A00, 0x10002);
     }
-    load = (u8 *)D_00306590.unk4C;
+    load = (u8 *)gOptions.workMemory;
     sprintf(path, D_00247540, D_00247550, n);
     if (gfx_decode_image_dispatch(path, load, 1, 0) > 0) {
-        func_001DA1F0(load);
+        load_model_picture_sets(load);
     }
 }
 #endif

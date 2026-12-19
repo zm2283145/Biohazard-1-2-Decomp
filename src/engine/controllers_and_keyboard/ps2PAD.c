@@ -2,9 +2,8 @@
 /* BOTH GAMES | engine > controllers and keyboard > ps2PAD.c */
 /* From Street Fighter III 3rd Strike's decomp (sf3-3s-decomp, used with the author's permission): src/anniversary/sf33rd/AcrSDK/ps2/ps2PAD.c.
    The functions below compile to the same bytes as Outbreak's. Their names stay in the code; the game's
-   symbol lists give the asm the same names; a #define below maps a name to the one the asm uses.
-   Everything else of the file is a
-   declaration here. */
+   symbol lists give the asm the same names. The rest of the donor's file is not part of the game: only its
+   declarations are kept here, and most of them are not used. */
 #include "capcom/ps2PAD.h"
 #include "cri/common_11.h"
 #include "capcom/mlPAD.h"
@@ -79,6 +78,11 @@ void PADDeviceDestroy();
 void PADReadSub(s32 i);
 
 
+/* flPADShockSet: Capcom's low-level library, controller shock set.
+   Starts or stops the rumble of pad pad_id: level 0 to 7 is the strength, time the number of frames; time 0 stops it.
+   @bug: `ps2slot[pad_id].vprofile = 3` is an assignment inside the if, so the pad's vibration profile is overwritten
+   with 3 on every call and the else branch (profile 2) never runs.
+   Both games. */
 // src: SF3 src/anniversary/sf33rd/AcrSDK/ps2/ps2PAD.c flPADShockSet
 s32 flPADShockSet(s32 pad_id, u32 level, u32 time) {
     s32 vib_data_size;

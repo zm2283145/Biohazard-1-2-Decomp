@@ -28,7 +28,8 @@ int sceSifSearchModuleByName();
 
 /* Unloads the USB device searcher and loads the modules the selected device needs: for a modem or another PPP
    device its driver, AVE's PPP and wrapper; for Ethernet AVE's DHCP and PPP. Does nothing once the driver has been
-   rolled back. Returns 1. */
+   rolled back. Returns 1.
+   Both games. */
 // src: MH1 0x00233540
 int DeviceLoadDriver(void) {
     int r;

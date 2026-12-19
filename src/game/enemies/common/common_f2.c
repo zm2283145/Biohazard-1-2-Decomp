@@ -1,5 +1,5 @@
 /* FILE 2 ONLY | game > enemies > common > common_f2.c */
-/* What enemies share: distances, picking a target, getting up again. */
+/* What enemies share, File 2's own copies: the dispatcher of the enemy types' motion events and the looping motion. */
 
 #include "common.h"
 #include "object.h"
@@ -13,8 +13,9 @@ void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(DrawO
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
-/* Runs the callback for a visible object's kind, if the kind has one. */
-void dispatch_twenty_three_active_entity_category_callbacks_candidate(Thing *t, f32 speed) {
+/* Runs the callback for a visible object's kind, if the kind has one.
+   File 2 only. */
+void Enemy_RunMotionEvents(Thing *t, f32 speed) {
     void (*f)(Thing *, f32);
 
     if (t->visible != 0) {
@@ -25,8 +26,9 @@ void dispatch_twenty_three_active_entity_category_callbacks_candidate(Thing *t, 
     }
 }
 
-/* Starts motion 0x64 on all tracks in its first phase and steps the animation in its second. */
-void initialize_descriptor64_then_tick_animation_in_two_phases_candidate(DrawObjFull *o) {
+/* Starts motion 0x64 on all tracks in its first phase and steps the animation in its second.
+   File 2 only. */
+void Enemy_PlayLoopingMotion(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;

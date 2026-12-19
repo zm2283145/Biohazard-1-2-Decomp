@@ -73,7 +73,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Char_DropHeldItems` | Drops what character o holds (a: 0 our own player only, 1 the others only, else any): puts away the item in hand, then once (0x2000000) drops the extra items ... |
-| `clear_gameplay_ui_owner_gate_and_close_candidate` | Clears D_0048BF60.unk1E[0] and runs func_006AE930 |
+| `clear_gameplay_ui_owner_gate_and_close_candidate` | Clears gGame.unk1E[0] and runs close_status_menu |
 | `Char_UseItem` | o uses item (with other, from holder): mode 0 only for our own player, mode 1 only for the others (an NPC, type 1, always) |
 | `func_005C41A0` | (Ours, when 0x48BF7E holds our player number + 1, 1-4) the map's request: done once func_006AC490 says so |
 

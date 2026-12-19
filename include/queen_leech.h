@@ -18,11 +18,11 @@ typedef struct {
     u8 pad1B;
 } JointSwing;
 
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 extern u8 D_006FB960[16];
 extern JointSwing D_00720130[16];
 
-void init_joint_oscillators(Enemy *t);
+void QueenLeech_InitTailSwing(Enemy *t);
 void QueenLeech_StepJointSwing(Enemy *t, u8 index);
 
 #endif

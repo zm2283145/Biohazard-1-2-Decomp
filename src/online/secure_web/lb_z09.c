@@ -4,6 +4,7 @@
    contributors; LICENSES/borrowed-mh1.txt): src/lobby/f/lb_z09.c. */
 #include "nethttp/cp_http.h"
 
+/* Both games. */
 // src: MH1 0x005DB990
 void http_test_16(CpHttp *http) {
     http->error_stage = 1;

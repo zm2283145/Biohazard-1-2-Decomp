@@ -14,7 +14,7 @@ typedef struct Rot4 {
     s16 v[4];
 } Rot4;
 
-/* One actor's slot (0x60 bytes) in the table at D_0071A030: the integer position is at 0x10. */
+/* One actor's slot (0x60 bytes) in the table at gEnemySets: the integer position is at 0x10. */
 typedef struct SnapshotRec {
     u8 unk0[0x10];
     s32 pos[3];
@@ -29,13 +29,13 @@ typedef struct ActorD {
     u8 kind; /* 0x003 */
     u8 unk4; /* 0x004 */
     u8 pad005[0x6 - 0x5];
-    u8 unk6; /* 0x006 */
+    u8 index; /* 0x006 */
     u8 pad007[0x8 - 0x7];
     u8 act[4]; /* 0x008: action, its step and sub-steps */
-    s16 unkC; /* 0x00C */
-    s16 unkE; /* 0x00E */
-    s16 unk10; /* 0x010 */
-    s16 unk12; /* 0x012 */
+    s16 timer0; /* 0x00C */
+    s16 timer1; /* 0x00E */
+    s16 timer2; /* 0x010 */
+    s16 timer3; /* 0x012 */
     u8 pad014[0x1C - 0x14];
     void *next; /* 0x01C */
     u8 pad020[0x24 - 0x20];
@@ -44,9 +44,9 @@ typedef struct ActorD {
     u8 unk2B; /* 0x02B */
     struct ActorD * unk2C; /* 0x02C */
     u8 pad030[0x32 - 0x30];
-    u8 unk32; /* 0x032 */
+    u8 noHitTimer; /* 0x032 */
     u8 pad033[0x34 - 0x33];
-    void *unk34; /* 0x034 */
+    void *model; /* 0x034 */
     f32 pos[3]; /* 0x038: position */
     f32 prevPos[3]; /* 0x044: position when the frame began */
     Mat44 unk50; /* 0x050 */
@@ -60,43 +60,43 @@ typedef struct ActorD {
     f32 unkB4; /* 0x0B4 */
     u8 pad0B8[0xBC - 0xB8];
     f32 unkBC; /* 0x0BC */
-    f32 unkC0[3]; /* 0x0C0 */
+    f32 vel[3]; /* 0x0C0 */
     u8 pad0CC[0xF4 - 0xCC];
-    u8 unkF4[0x20]; /* 0x0F4 */
+    u8 partShown[0x20]; /* 0x0F4 */
     u8 pad114[0x115 - 0x114];
-    u8 unk115; /* 0x115 */
+    u8 contactFlags; /* 0x115 */
     u8 pad116[0x11C - 0x116];
     void *unk11C; /* 0x11C */
     u8 pad120[0x138 - 0x120];
-    s32 unk138; /* 0x138 */
+    s32 damage; /* 0x138 */
     u8 pad13C[0x13E - 0x13C];
-    u8 unk13E; /* 0x13E */
-    u8 unk13F; /* 0x13F */
-    u8 unk140; /* 0x140 */
-    u8 unk141; /* 0x141 */
+    u8 hitMotion; /* 0x13E */
+    u8 hitPending; /* 0x13F */
+    u8 hitStrength; /* 0x140 */
+    u8 hitKind; /* 0x141 */
     u8 pad142[0x148 - 0x142];
-    u8 unk148; /* 0x148 */
-    u8 unk149; /* 0x149 */
-    u8 unk14A; /* 0x14A */
-    u8 unk14B; /* 0x14B */
+    u8 hitterType; /* 0x148 */
+    u8 hitterIndex; /* 0x149 */
+    u8 hitterOwnerType; /* 0x14A */
+    u8 hitterOwnerIndex; /* 0x14B */
     u8 pad14C[0x14E - 0x14C];
-    u16 unk14E; /* 0x14E */
+    u16 staggerDamage; /* 0x14E */
     u8 pad150[0x16C - 0x150];
-    u8 unk16C; /* 0x16C */
+    u8 wallFlags; /* 0x16C */
     u8 pad16D[0x170 - 0x16D];
-    f32 unk170; /* 0x170 */
-    u8 unk174; /* 0x174 */
+    f32 floorY; /* 0x170 */
+    u8 floorKind; /* 0x174 */
     u8 pad175[0x184 - 0x175];
-    f32 unk184; /* 0x184 */
-    u8 unk188; /* 0x188 */
+    f32 waterY; /* 0x184 */
+    u8 inWater; /* 0x188 */
     u8 pad189[0x190 - 0x189];
-    s32 unk190; /* 0x190 */
-    s32 unk194; /* 0x194 */
-    u8 unk198; /* 0x198 */
+    s32 collMask; /* 0x190 */
+    s32 collMask2; /* 0x194 */
+    u8 drawn; /* 0x198 */
     u8 pad199[0x1A8 - 0x199];
-    s32 unk1A8; /* 0x1A8 */
+    s32 shadowDef; /* 0x1A8 */
     u8 pad1AC[0x1E2 - 0x1AC];
-    u16 unk1E2; /* 0x1E2 */
+    u16 room; /* 0x1E2 */
     f32 unk1E4; /* 0x1E4 */
     u8 pad1E8[0x1F2 - 0x1E8];
     u16 unk1F2; /* 0x1F2: the second motion's id */
@@ -109,29 +109,29 @@ typedef struct ActorD {
     s32 unk4E8; /* 0x4E8 */
     f32 unk4EC; /* 0x4EC */
     u8 pad4F0[0x520 - 0x4F0];
-    s16 unk520; /* 0x520 */
+    s16 motion; /* 0x520 */
     u8 pad522[0x524 - 0x522];
     f32 unk524; /* 0x524 */
     u8 pad528[0x52C - 0x528];
     f32 unk52C; /* 0x52C */
-    f32 unk530[3]; /* 0x530 */
+    f32 probeNormal[3]; /* 0x530 */
     u8 pad53C[0x540 - 0x53C];
-    s16 unk540; /* 0x540 */
-    s16 unk542; /* 0x542 */
+    s16 hp; /* 0x540 */
+    s16 maxHp; /* 0x542 */
     s16 unk544; /* 0x544 */
-    u16 unk546; /* 0x546 */
+    u16 moveFlags; /* 0x546 */
     u8 pad548[0x54B - 0x548];
-    u8 unk54B; /* 0x54B */
+    u8 motionKind; /* 0x54B */
     u8 pad54C[0x54F - 0x54C];
     u8 unk54F; /* 0x54F */
     u8 pad550[0xAB9 - 0x550];
-    u8 unkAB9; /* 0xAB9 */
+    u8 doorAction; /* 0xAB9 */
     u8 padABA[0xABB - 0xABA];
-    u8 unkABB; /* 0xABB */
-    f32 unkABC[3]; /* 0xABC */
-    s32 unkAC8; /* 0xAC8 */
+    u8 doorModel; /* 0xABB */
+    f32 standPos[3]; /* 0xABC */
+    s32 standHeading; /* 0xAC8 */
     u8 padACC[0xAD0 - 0xACC];
-    u8 unkAD0; /* 0xAD0 */
+    u8 doorId; /* 0xAD0 */
     u8 padAD1[0xB35 - 0xAD1];
     u8 unkB35; /* 0xB35 */
     u8 padB36[0xB37 - 0xB36];
@@ -327,5 +327,8 @@ typedef struct ActorD {
     u8 unk10D0; /* 0x10D0 */
     u8 pad10D1[0x1100 - 0x10D1];
 } ActorD; /* 0x1100 bytes */
+
+/* File 2's own version of the first-active-player search (File 1: find_first_active_player_index_from_...). */
+u8 Enemy_PickListedPlayer(ActorD *a);
 
 #endif

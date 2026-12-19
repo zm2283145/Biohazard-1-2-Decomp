@@ -16,7 +16,8 @@ int __cnet_SendReq_RoomCreate(u16 id);
 int __cnet_SendReq_RoomEntry(u16 id, int password);
 
 /* Keeps id as the plaza (level 0), lobby (1) or room (2) being entered.
-   match: static, so that its callers keep values in a2 across the call, as the original does. */
+   match: static, so that its callers keep values in a2 across the call, as the original does.
+   Both games. */
 // src: MH1 0x005A39D0
 static void __cnet_KeepEntryFloorInfo(s32 level, u16 id) {
     switch (level & 0xFF) {
@@ -32,8 +33,10 @@ static void __cnet_KeepEntryFloorInfo(s32 level, u16 id) {
     }
 }
 
-/* Enters plaza id (request 0x6207); done gets the reply. This and the four below return the request's slot, -1 if none
-   is free. */
+/* cnLBS_PlazaEntry: lobby server request, plaza entry.
+   Enters plaza id (request 0x6207); done gets the reply. This and the four below return the request's slot, -1 if none
+   is free.
+   Both games. */
 int cnLBS_PlazaEntry(u16 id, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);
     u16 seq;
@@ -47,7 +50,9 @@ int cnLBS_PlazaEntry(u16 id, void (*done)()) {
     return -1;
 }
 
-/* Enters lobby id (request 0x6305). */
+/* cnLBS_LobbyEntry: lobby server request, lobby entry.
+   Enters lobby id (request 0x6305).
+   Both games. */
 int cnLBS_LobbyEntry(u16 id, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);
     u16 seq;
@@ -61,7 +66,9 @@ int cnLBS_LobbyEntry(u16 id, void (*done)()) {
     return -1;
 }
 
-/* Creates room id (request 0x6407). */
+/* cnLBS_RoomCreate: lobby server request, room create.
+   Creates room id (request 0x6407).
+   Both games. */
 int cnLBS_RoomCreate(u16 id, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);
     u16 seq;
@@ -75,7 +82,9 @@ int cnLBS_RoomCreate(u16 id, void (*done)()) {
     return -1;
 }
 
-/* Enters room id with a password (request 0x6406). */
+/* cnLBS_RoomEntry: lobby server request, room entry.
+   Enters room id with a password (request 0x6406).
+   Both games. */
 int cnLBS_RoomEntry(u16 id, int password, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);
     u16 seq;
@@ -89,7 +98,9 @@ int cnLBS_RoomEntry(u16 id, int password, void (*done)()) {
     return -1;
 }
 
-/* Jumps to a plaza, lobby and room at once (request 0x6209). */
+/* LobbyReq_EnterLevels: lobby request, enter levels.
+   Jumps to a plaza, lobby and room at once (request 0x6209).
+   Both games. */
 // src: MH2 0x00704430
 int LobbyReq_EnterLevels(u16 plaza, u16 lobby, u16 room, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);

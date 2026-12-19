@@ -26,7 +26,8 @@ s32 test_requested_held_menu_input_mask(u32);
 void request_bank12_sound_by_event(s32);
 
 /* One frame of scrolling a list: up and down move it a row at a time, left and right two rows at a time, and the
-   cancel button closes it. */
+   cancel button closes it.
+   File 1 only. */
 s32 PagedList_Scroll(u8 *source, PagedList *list) {
     switch (list->step) {
     case 0:

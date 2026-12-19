@@ -10,9 +10,9 @@
 #include "ctrl.h"
 #include "vu0.h"
 
-extern u8 D_0049135A[];
-extern ItemSlot D_003967D0[];
-extern DrawObjFull D_00476DD0[];
+extern u8 gGameDifficulty[];
+extern ItemSlot gRoomItems[];
+extern DrawObjFull gPlayers[];
 u16 random_number(s32 a);
 void set_single_actor_action_and_clear_substates(DrawObjFull *o, u16 v);
 s32 service_inventory_event_mask(DrawObjFull *o);
@@ -21,12 +21,12 @@ s32 Char_FindItemSlot(DrawObjFull *o, u16 id);
 u8 get_single_inventory_priority_byte(DrawObjFull *o, u8 item);
 s32 set_single_actor_navigation_destination(DrawObjFull *obj, f32 *pos, s32 room);
 s32 advance_single_actor_navigation(DrawObjFull *obj);
-void queue_single_actor_reaction_from_policy(DrawObjFull *o, s32 id);
+void Partner_QueueAdLib(DrawObjFull *o, s32 id);
 s32 test_single_actor_goal_interruption_mask(DrawObjFull *o, s32 mask);
 
 /* Random frames from base up to base + range, half as many at 30 frames a second. */
 #define WAIT_FRAMES(range, base)                                                            \
-    (D_00306590.unkC ? (s32)((u16)random_number(1) % (range) + (base)) / 2                   \
+    (gOptions.halfRate ? (s32)((u16)random_number(1) % (range) + (base)) / 2                   \
                      : (u16)random_number(1) % (range) + (base))
 
 extern s32 D_008534C0[];
@@ -37,11 +37,11 @@ typedef struct {
     u8 unk16;
 } ItemKind;
 
-extern u16 D_003137BA[];
+extern u16 gOptionsScenario[];
 ItemKind *ItemSlot_GetInfo(u8 kind);
 void *memset(void *p, s32 c, u32 n);
-extern u8 D_003967D6[][0x3C];   /* ItemSlot's item id */
-extern u32 D_00728500[];
+extern u8 gRoomItemId[][0x3C];   /* ItemSlot's item id */
+extern u32 gVirusMax[];
 s32 flatten_single_actor_carried_item_ids(DrawObjFull *o, u8 *slots, s32 n);
 
 /* The partner's remark fields as these set them (File 2's layout). */

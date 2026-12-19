@@ -1,5 +1,6 @@
 /* FILE 2 ONLY | game > effects > pool > pool_f2.c */
-/* Creating, linking and updating effects. */
+/* The pool of effects (File 2): queueing the effects of both lists for drawing, and pushing a part toward the
+   camera. */
 
 /* File 2's own functions (no File 1 twin) in GAME.BIN that compile from the C of File 1's tarpad01_f1.c: two calls
    each.
@@ -22,32 +23,33 @@
 #include "message.h"
 #include "actor_f2.h"
 #include "vu0.h"
+#include "effect_pool.h"
 
-void queue_render_works_bank_one(void);
-void queue_render_works(void);
-extern RenderWork *D_24AF90;
+extern RenderWork *gRenderWorkHead;
 extern u8 func_00343330[];
-void func_348F60(RenderWork *rw);
-s32 func_34A250(f32 *pos);
+void Effect_QueuePictureDraw();
+s32 Camera_IsPointOnScreen(f32 *pos);
 extern RenderWork *D_24AF94;
 void add_matrix_translation_xyz(Mat44 *m, f32 x, f32 y, f32 z);
-void enqueue_callback_work_by_explicit_order(void *fn, void *a, s32 b);
-void func_00340410(f32 *out, f32 *a, f32 *b);
+s32 DrawCb_AddByDepth(void *fn, void *arg, s32 depth);
+void PointToPoint(f32 *out, f32 *a, f32 *b);
 typedef struct {
     u8 pad[0x24];
     Vec3 v;
 } ChildV;
 
-/* Queues the render works of both banks. */
+/* Queues the effects of both banks.
+   File 2 only. */
 // src: MH1 0x00194DF0
-void func_00626B80(void) {
-    queue_render_works();
-    queue_render_works_bank_one();
+void Effect_QueueBothListsF2(void) {
+    Effect_QueueList0F2();
+    Effect_QueueList1();
 }
 
-/* Queues every child of a render work that is flagged, with its position moved by the position of the record the work
-   follows. */
-void queue_render_children(RenderWork *rw) {
+/* Queues every child of a effect that is flagged, with its position moved by the position of the record the work
+   follows.
+   File 2 only. */
+void Effect_QueueParts(RenderWork *rw) {
     f32 pos[4];
     RenderChild *child;
     RenderChild **list = rw->list;
@@ -68,19 +70,20 @@ void queue_render_children(RenderWork *rw) {
                 *py += rw->unk1F0->pos[1];
                 *pz += rw->unk1F0->pos[2];
             }
-            enqueue_callback_work_by_camera_distance(rw->unk18, child, pos);
+            DrawCb_AddByCameraDistance(rw->unk18, child, pos);
         }
     }
 }
 
-/* Goes through the list of render works: for each visible one whose owner (if any) is drawn, queues it by its flags:
+/* Goes through the list of effects: for each visible one whose owner (if any) is drawn, queues it by its flags:
    with 0x8000 and 0x2000 it queues its children, with 0x8000 alone it queues the work itself at its position (moved by
-   the record it follows), and without 0x8000 it runs func_348F60 when the position is on screen. */
-void queue_render_works(void) {
+   the record it follows), and without 0x8000 it runs Effect_QueuePictureDraw when the position is on screen.
+   File 2 only. */
+void Effect_QueueList0F2(void) {
     RenderWork *rw;
     ActorD *owner;
 
-    rw = D_24AF90;
+    rw = gRenderWorkHead;
     if (rw != NULL) {
         f32 pos[4];
         f32 *py = &pos[1];
@@ -89,10 +92,10 @@ void queue_render_works(void) {
 
         do {
             owner = rw->owner;
-            if ((owner == NULL || owner->unk198 != 0) && rw->active != 0 && rw->visible != 0) {
+            if ((owner == NULL || owner->drawn != 0) && rw->active != 0 && rw->visible != 0) {
                 if (rw->flags & 0x8000) {
                     if (rw->flags & 0x2000) {
-                        queue_render_children(rw);
+                        Effect_QueueParts(rw);
                     } else {
                         pos[0] = rw->pos[0];
                         *py = rw->pos[1];
@@ -103,10 +106,10 @@ void queue_render_works(void) {
                             *py += rw->unk1F0->pos[1];
                             *pz += rw->unk1F0->pos[2];
                         }
-                        enqueue_callback_work_by_camera_distance(func_00343330, rw, pos);
+                        DrawCb_AddByCameraDistance(func_00343330, rw, pos);
                     }
-                } else if (func_34A250(rw->pos) == 1) {
-                    func_348F60(rw);
+                } else if (Camera_IsPointOnScreen(rw->pos) == 1) {
+                    Effect_QueuePictureDraw(rw);
                 }
             }
             rw = rw->next;
@@ -114,9 +117,10 @@ void queue_render_works(void) {
     }
 }
 
-/* Queues every visible render work of list bank one for drawing: by explicit order when its flag 0x10000 is set,
-   otherwise by camera distance at its position (shifted by its parent's matrix when it has one). */
-void queue_render_works_bank_one(void) {
+/* Queues every visible effect of list bank one for drawing: by explicit order when its flag 0x10000 is set,
+   otherwise by camera distance at its position (shifted by its parent's matrix when it has one).
+   File 2 only. */
+void Effect_QueueList1(void) {
     RenderWork *rw;
     f32 pos[4];
     Mat44 mat;
@@ -145,9 +149,9 @@ void queue_render_works_bank_one(void) {
                 }
                 *pw = 1.0f;
                 if (rw->flags & 0x10000) {
-                    enqueue_callback_work_by_explicit_order(func_00343330, rw, 0);
+                    DrawCb_AddByDepth(func_00343330, rw, 0);
                 } else {
-                    enqueue_callback_work_by_camera_distance(func_00343330, rw, pos);
+                    DrawCb_AddByCameraDistance(func_00343330, rw, pos);
                 }
             }
             rw = rw->next;
@@ -156,11 +160,12 @@ void queue_render_works_bank_one(void) {
 }
 
 /* Moves an effect's child s units along the line from the camera to it, and keeps the result as where the effect is
-   drawn. */
-void adjust_child_position_relative_to_camera_candidate(Obj250L *o, ChildV *e, f32 s) {
+   drawn.
+   File 2 only. */
+void Effect_PushPartTowardCamera(Obj250L *o, ChildV *e, f32 s) {
     f32 dir[4];
 
-    func_00340410(dir, D_00306338, (f32 *)&e->v);
-    func_00340FC0(s, dir, (f32 *)&e->v, o->unk1E4);
+    PointToPoint(dir, gCameraPos, (f32 *)&e->v);
+    Vec3_AddScaledDirection(s, dir, (f32 *)&e->v, o->unk1E4);
     e->v = *(Vec3 *)o->unk1E4;
 }

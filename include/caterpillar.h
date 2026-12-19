@@ -28,24 +28,24 @@ extern s16 D_0023A8D0[4];
 extern s16 D_0023A8D8[4];
 extern void *D_0023BE60;
 extern s8 D_0023BE6C;
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 extern s16 D_006D6434[];
 extern s16 D_006D644C[];
 extern CatDeathRow D_006D7540[];
 extern u8 D_006D7542[];
-extern void (*D_006F74F0[])(Thing *, s32);
-extern EnemySet D_0071A030[];
+extern void (*gHitEffects[])(Thing *, s32);
+extern EnemySet gEnemySets[];
 
 void clear_active_byte_zero_for_both_actor_animation_track_banks(DrawObjFull *o);
-void dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(Thing *t, s32 a);
+void Enemy_RunHitReaction(Thing *t, s32 a);
 void Player_CountHit(DrawObjFull *o);
-void *Thing_GetHeldObject(Thing *t);
+void *Enemy_FindAttacker(Thing *t);
 u16 return_cached_target_bearing_relative(DrawObjFull *o, u8 *t);
 s32 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t, Thing *target);
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
 s8 Nav_NeighbourToward(f32 *out, const f32 *pos, s8 from, s32 limit, s8 group, s16 ang);
-void func_005A2730(Thing *t);
-void func_005A3200(Thing *t);
+void Caterpillar_StartIdle(Thing *t);
+void Caterpillar_ChooseNext(Thing *t);
 s32 periodically_recompute_target_heading_and_return_limited_turn_step_candidate(Thing *t, SeePos *pos, s32 a, u16 view,
                                                                                 s8 frames);
 

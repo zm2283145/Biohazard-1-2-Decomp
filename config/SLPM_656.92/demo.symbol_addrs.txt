@@ -1,3 +1,4 @@
 // symbols that live in the demo overlay
-query_disabled_feature_52 = 0x00543400; // type:func guess
+// src: BEHAVIOUR body: feature 0x52 hides the hard disk option (the item count is 6 without it); call site in title.c (review-60)
+is_hdd_option_disabled = 0x00543400; // type:func guess
 step_main_menu_list = 0x005577A0; // type:func guess

@@ -8,11 +8,12 @@ extern void (*jtbl_00839490[])(DrawObjFull *obj); /* the moving steps' movements
 s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b,
                   s32 *kind);
 s32 check_yaw_opposite_heading(DrawObjFull *obj, s32 a, f32 r);
-extern f32 D_00306338[3];       /* the camera */
-extern f32 D_00306344[3];       /* and what it looks at */
+extern f32 gCameraPos[3];       /* the camera */
+extern f32 gCameraTarget[3];       /* and what it looks at */
 
 /* Each step of the partner's walk: on to the next place when it reaches the one it heads for
-   (within 50, 100 when running); 1 when it has arrived, -1 when there is no way. */
+   (within 50, 100 when running); 1 when it has arrived, -1 when there is no way.
+   Both games. */
 s32 advance_single_actor_navigation(DrawObjFull *obj) {
     s32 res;
     f32 r;
@@ -20,35 +21,35 @@ s32 advance_single_actor_navigation(DrawObjFull *obj) {
     F3 b;
 
     res = 0;
-    if (obj->unk105A != 0) {
-        return obj->unk105A;
+    if (obj->navResult != 0) {
+        return obj->navResult;
     }
     if (obj->unk1064 != 0) {
         obj->unk1064 = 0;
         return refresh_single_actor_route_and_action(obj);
     }
-    if (obj->unk54F == 0x1A) {
+    if (obj->motionKind == 0x1A) {
         r = 100.0f;
-    } else if (obj->unkBA4 & 0x10000) {
+    } else if (obj->flags & 0x10000) {
         r = 100.0f;
     } else {
         r = 50.0f;
     }
-    if (admit_single_room_node_edge(obj, obj->unk1065, obj->unk100E, obj->unk1E2) == 0) {
+    if (admit_single_room_node_edge(obj, obj->searchPlace, obj->nextPlace, obj->room) == 0) {
         return -1;
     }
-    if (obj->unk1E2 == D_00306590.unk1C && obj->unk10A9 != 0) {
+    if (obj->room == gOptions.room && obj->unk10A9 != 0) {
         return -1;
     }
-    if (obj->unk1E2 != obj->unk1058) {
-        if (obj->unk100E != obj->unk100F && obj->unk100C == obj->unk100E) {
+    if (obj->room != obj->goalRoom) {
+        if (obj->nextPlace != obj->prevNextPlace && obj->waitPlace == obj->nextPlace) {
             res = refresh_single_actor_route_and_action(obj);
         }
-    } else if (obj->unk100D != obj->unk100E) {
-        if (obj->unk100E == obj->unk100C) {
-            a = *(F3 *)obj->unk38;
-            b = *(F3 *)obj->unk101C;
-            switch (obj->unk54F) {
+    } else if (obj->goalPlace != obj->nextPlace) {
+        if (obj->nextPlace == obj->waitPlace) {
+            a = *(F3 *)obj->pos;
+            b = *(F3 *)obj->nextPos;
+            switch (obj->motionKind) {
             case 0x21:
             case 0x22:
             case 0x23:
@@ -61,10 +62,10 @@ s32 advance_single_actor_navigation(DrawObjFull *obj) {
                 res = refresh_single_actor_route_and_action(obj);
             }
         }
-    } else if (obj->unk100D == obj->unk100C) {
-        a = *(F3 *)obj->unk38;
-        b = *(F3 *)obj->unk1010;
-        switch (obj->unk54F) {
+    } else if (obj->goalPlace == obj->waitPlace) {
+        a = *(F3 *)obj->pos;
+        b = *(F3 *)obj->goalPos;
+        switch (obj->motionKind) {
         case 0x21:
         case 0x22:
         case 0x23:
@@ -77,17 +78,18 @@ s32 advance_single_actor_navigation(DrawObjFull *obj) {
             res = 1;
         }
     }
-    if (obj->unk1E2 == obj->unk1058 && obj->unk100D == obj->unk100E) {
-        *(F3 *)obj->unk101C = *(F3 *)obj->unk1010;
-        *(F3 *)obj->unk1028 = *(F3 *)obj->unk1010;
-        obj->unk100E = obj->unk100D;
-        obj->unk100F = obj->unk100D;
+    if (obj->room == obj->goalRoom && obj->goalPlace == obj->nextPlace) {
+        *(F3 *)obj->nextPos = *(F3 *)obj->goalPos;
+        *(F3 *)obj->prevNextPos = *(F3 *)obj->goalPos;
+        obj->nextPlace = obj->goalPlace;
+        obj->prevNextPlace = obj->goalPlace;
     }
     return res;
 }
 
 /* The partner's next steps toward unk100D (select_actor_room_route), its place marked seen, and how it
-   moves on the way (unk1056). -1: no way. */
+   moves on the way (unk1056). -1: no way.
+   Both games. */
 s32 refresh_single_actor_route_and_action(DrawObjFull *obj) {
     u16 kind = 0;
     SglLink *l;
@@ -96,24 +98,24 @@ s32 refresh_single_actor_route_and_action(DrawObjFull *obj) {
     s32 j;
     SglPlace *q;
 
-    if (select_actor_room_route(obj, obj->unk100D, obj->unk1058) == -1) {
+    if (select_actor_room_route(obj, obj->goalPlace, obj->goalRoom) == -1) {
         return -1;
     }
-    D_0084E2B0[obj->unk1E2].seen[obj->unk100C] |= (u8)(1 << obj->kind);
-    pl = &D_0084E2B0[obj->unk1E2].places[obj->unk100C];
+    gPartnerRooms[obj->room].seen[obj->waitPlace] |= (u8)(1 << obj->kind);
+    pl = &gPartnerRooms[obj->room].places[obj->waitPlace];
     for (i = 0; i < pl->n; i++) {
-        if (pl->next[i] == obj->unk100E) {
+        if (pl->next[i] == obj->nextPlace) {
             kind = pl->kind[i];
             break;
         }
     }
     if (obj->unk10AA != -1) {
-        l = &D_0084E2A0.links[obj->unk10AA];
-        if (l->room == obj->unk1E2 && l->place == obj->unk100C) {
+        l = &gPartnerBufs.links[obj->unk10AA];
+        if (l->room == obj->room && l->place == obj->waitPlace) {
             for (i = 0; i < pl->n; i++) {
-                q = &D_0084E2B0[obj->unk1E2].places[pl->next[i]];
+                q = &gPartnerRooms[obj->room].places[pl->next[i]];
                 for (j = 0; j < q->n; j++) {
-                    if (q->next[j] == obj->unk100C) {
+                    if (q->next[j] == obj->waitPlace) {
                         kind = q->kind[j];
                     }
                 }
@@ -121,15 +123,16 @@ s32 refresh_single_actor_route_and_action(DrawObjFull *obj) {
         }
     }
     obj->unk1056 = kind;
-    if (obj->unk1E2 == obj->unk1058 && obj->unk100D == obj->unk100E) {
-        *(F3 *)obj->unk101C = *(F3 *)obj->unk1010;
-        *(F3 *)obj->unk1028 = *(F3 *)obj->unk1010;
+    if (obj->room == obj->goalRoom && obj->goalPlace == obj->nextPlace) {
+        *(F3 *)obj->nextPos = *(F3 *)obj->goalPos;
+        *(F3 *)obj->prevNextPos = *(F3 *)obj->goalPos;
     }
     return 0;
 }
 
 /* Sets the partner off to pos in room `room`: its target place and the first steps (-1: no
-   way). */
+   way).
+   Both games. */
 s32 set_single_actor_navigation_destination(DrawObjFull *obj, f32 *pos, s32 room) {
     s32 r;
     s32 turn;
@@ -138,20 +141,20 @@ s32 set_single_actor_navigation_destination(DrawObjFull *obj, f32 *pos, s32 room
     f32 rr;
     f32 v[4];
 
-    obj->unk105A = 0;
+    obj->navResult = 0;
     obj->unk1064 = 0;
     obj->unk10AA = -1;
-    *(F3 *)obj->unk1010 = *(F3 *)pos;
-    obj->unk1058 = room;
+    *(F3 *)obj->goalPos = *(F3 *)pos;
+    obj->goalRoom = room;
 #ifdef VERSION_F2   /* File 2's find_nearest_group_zero_room_node takes a third argument */
-    obj->unk100D = find_nearest_group_zero_room_node(pos, room, 0);
+    obj->goalPlace = find_nearest_group_zero_room_node(pos, room, 0);
 #else
-    obj->unk100D = find_nearest_group_zero_room_node(pos, room);
+    obj->goalPlace = find_nearest_group_zero_room_node(pos, room);
 #endif
     clear_link_visits_and_occupancy(obj->kind);
     r = refresh_single_actor_route_and_action(obj);
     if (r != -1) {
-        switch (obj->unk54F) {
+        switch (obj->motionKind) {
         case 0x1A:
             switch ((u8)obj->unk1056) {
             case 1:
@@ -184,47 +187,47 @@ s32 set_single_actor_navigation_destination(DrawObjFull *obj, f32 *pos, s32 room
             }
             break;
         }
-        obj->unk1054 = obj->unk1056;
-        obj->unk105A = 0;
-        if (obj->unk1E2 == D_00306590.unk1C) {
-            if (find_single_cross_room_link_by_triplet(obj->unk1E2, D_0048AEB0[obj->unk1E2], obj->unk100C) == NULL) {
-                copy_single_room_node_xyz(v, obj->unk1E2, obj->unk100C);
+        obj->moveWay = obj->unk1056;
+        obj->navResult = 0;
+        if (obj->room == gOptions.room) {
+            if (find_single_cross_room_link_by_triplet(obj->room, gRoomVariant[obj->room], obj->waitPlace) == NULL) {
+                copy_single_room_node_xyz(v, obj->room, obj->waitPlace);
                 turn = 0;
-                switch ((u8)obj->unk1054) {
+                switch ((u8)obj->moveWay) {
                 case 1:
                 case 2:
                 case 8:
                 case 9:
-                    if (obj->unk38[1] < v[1]) {
-                        if (obj->unk38[1] < obj->unk101C[1]) {
+                    if (obj->pos[1] < v[1]) {
+                        if (obj->pos[1] < obj->nextPos[1]) {
                             turn = 1;
                         }
-                    } else if (!(obj->unk38[1] < obj->unk101C[1])) {
+                    } else if (!(obj->pos[1] < obj->nextPos[1])) {
                         turn = 1;
                     }
                     break;
                 default:
-                    a = func_00340140(obj->unk38, v);
-                    b = func_00340140(obj->unk38, obj->unk101C);
+                    a = get_yaw_between_points(obj->pos, v);
+                    b = get_yaw_between_points(obj->pos, obj->nextPos);
                     if ((u16)((u16)(a - b) + 0x4000) < 0x8000) {
-                        if (obj->unk54F == 0x1A) {
+                        if (obj->motionKind == 0x1A) {
                             rr = 100.0f;
-                        } else if (obj->unkBA4 & 0x10000) {
+                        } else if (obj->flags & 0x10000) {
                             rr = 100.0f;
                         } else {
                             rr = 50.0f;
                         }
-                        if (positions_not_strictly_within_radius(rr, obj->unk38, v) != 0) {
+                        if (positions_not_strictly_within_radius(rr, obj->pos, v) != 0) {
                             turn = 1;
                         }
                     }
                     break;
                 }
                 if (turn != 0) {
-                    obj->unk100F = obj->unk100E;
-                    *(F3 *)obj->unk1028 = *(F3 *)obj->unk101C;
-                    obj->unk100E = obj->unk100C;
-                    *(F3 *)obj->unk101C = *(F3 *)v;
+                    obj->prevNextPlace = obj->nextPlace;
+                    *(F3 *)obj->prevNextPos = *(F3 *)obj->nextPos;
+                    obj->nextPlace = obj->waitPlace;
+                    *(F3 *)obj->nextPos = *(F3 *)v;
                 }
             }
             if (obj->unk10A9 != 0) {
@@ -232,36 +235,38 @@ s32 set_single_actor_navigation_destination(DrawObjFull *obj, f32 *pos, s32 room
             }
         }
     }
-    if (obj->unk1E2 == obj->unk1058 && obj->unk100D == obj->unk100E) {
-        *(F3 *)obj->unk101C = *(F3 *)obj->unk1010;
-        *(F3 *)obj->unk1028 = *(F3 *)obj->unk1010;
-        obj->unk100E = obj->unk100D;
-        obj->unk100F = obj->unk100D;
+    if (obj->room == obj->goalRoom && obj->goalPlace == obj->nextPlace) {
+        *(F3 *)obj->nextPos = *(F3 *)obj->goalPos;
+        *(F3 *)obj->prevNextPos = *(F3 *)obj->goalPos;
+        obj->nextPlace = obj->goalPlace;
+        obj->prevNextPlace = obj->goalPlace;
     }
     return r;
 }
 
 /* Moving step: unk1054 follows unk1056 (when the step's state allows, clearing it), then the
-   movement it says. */
+   movement it says.
+   Both games. */
 void dispatch_single_waypoint_action(DrawObjFull *obj) {
     s32 i;
 
-    if ((u8)obj->unk1054 != (u8)obj->unk1056) {
+    if ((u8)obj->moveWay != (u8)obj->unk1056) {
         if (obj->unk103A == 0) {
-            obj->unk1054 = obj->unk1056;
+            obj->moveWay = obj->unk1056;
             for (i = 0; i < 4; i++) {
-                obj->unk1008[i] = 0;
+                obj->moveSubStep[i] = 0;
             }
         }
     } else {
-        obj->unk1054 = obj->unk1056;
+        obj->moveWay = obj->unk1056;
     }
-    jtbl_00839490[(u8)obj->unk1054](obj);
+    jtbl_00839490[(u8)obj->moveWay](obj);
 }
 
 /* Thinking step: going through the zone obj->unk1054 >> 8 names (a door or the like): (0, 1)
    until derive_actor_steering_mode gets it there, (2) by what classify_interaction_status_from_room_masks_and_scene_slot_state_candidate says of it (2 done, 3-5 ..., 1 / 6
-   turn to it), into motion 10 or the 0x20000 state, (3) until it's through (or back to 2). */
+   turn to it), into motion 10 or the 0x20000 state, (3) until it's through (or back to 2).
+   Both games. */
 void run_waypoint_region_actions_3_4(DrawObjFull *obj) {
     s32 r = -1;
     u16 dir;
@@ -269,7 +274,7 @@ void run_waypoint_region_actions_3_4(DrawObjFull *obj) {
     Zone *z;
     s32 id;
 
-    z = find_region_object_for_actor(obj, (obj->unk1054 >> 8) & 0xFF);
+    z = find_region_object_for_actor(obj, (obj->moveWay >> 8) & 0xFF);
     if (z == NULL) {
         return;
     }
@@ -281,9 +286,9 @@ void run_waypoint_region_actions_3_4(DrawObjFull *obj) {
         dir = *(s32 *)&z->unk56[2] - 0x8000;
     }
     k = classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(id & 0xFFFF);
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        obj->unk1008[0]++;
+        obj->moveSubStep[0]++;
         obj->unk103A = 1;
         /* fall through */
     case 1:
@@ -292,15 +297,15 @@ void run_waypoint_region_actions_3_4(DrawObjFull *obj) {
             obj->unk103A = 0;
         }
 #endif
-        r = derive_actor_steering_mode(obj, (obj->unk1054 >> 8) & 0xFF);
+        r = derive_actor_steering_mode(obj, (obj->moveWay >> 8) & 0xFF);
         if (r == 0) {
             break;
         }
-        obj->unk1066 = obj->unk100C;
-        obj->unk1008[0]++;
+        obj->startPlace = obj->waitPlace;
+        obj->moveSubStep[0]++;
         /* fall through */
     case 2:
-        r = derive_actor_steering_mode(obj, (obj->unk1054 >> 8) & 0xFF);
+        r = derive_actor_steering_mode(obj, (obj->moveWay >> 8) & 0xFF);
         switch (k) {
         case 2:
             set_single_actor_action_and_clear_substates(obj, 0);
@@ -312,31 +317,31 @@ void run_waypoint_region_actions_3_4(DrawObjFull *obj) {
             break;
         case 1:
         case 6:
-            obj->unk1038 = dir;
+            obj->wantHeading = dir;
             r = 0;
             break;
         }
-        if ((u8)obj->unk1054 == 3) {
-            if (obj->unk1066 == obj->unk100C) {
+        if ((u8)obj->moveWay == 3) {
+            if (obj->startPlace == obj->waitPlace) {
                 break;
             }
-            if (obj->unk54F != 10 && !(obj->unkBA4 & 0x20000)) {
+            if (obj->motionKind != 10 && !(obj->flags & 0x20000)) {
                 break;
             }
-        } else if (obj->unk54F != 10 && !(obj->unkBA4 & 0x20000)) {
+        } else if (obj->motionKind != 10 && !(obj->flags & 0x20000)) {
             break;
         }
         obj->unk103A = 0;
-        obj->unk1008[0]++;
+        obj->moveSubStep[0]++;
         /* fall through */
     case 3:
-        if ((u8)obj->unk1054 == 3) {
-            if (obj->unk105A == 1) {
+        if ((u8)obj->moveWay == 3) {
+            if (obj->navResult == 1) {
                 set_single_actor_action_and_clear_substates(obj, 0);
                 return;
             }
-        } else if (!(obj->unkBA4 & 0x10000)) {
-            obj->unk1008[0] = 2;
+        } else if (!(obj->flags & 0x10000)) {
+            obj->moveSubStep[0] = 2;
         }
         break;
     }
@@ -344,7 +349,8 @@ void run_waypoint_region_actions_3_4(DrawObjFull *obj) {
 }
 
 /* Whether something (of the kinds that can be opened or pushed) stands in the way to the next
-   point, near enough (55) and check_yaw_opposite_heading says so. */
+   point, near enough (55) and check_yaw_opposite_heading says so.
+   Both games. */
 s32 test_near_selected_waypoint_collision(DrawObjFull *obj) {
     s32 r = 0;
     s32 kind;
@@ -352,10 +358,11 @@ s32 test_near_selected_waypoint_collision(DrawObjFull *obj) {
     f32 v[4];
     f32 hit[4];
 
-    v[0] = obj->unk101C[0];
-    v[2] = obj->unk101C[2];
-    v[1] = 10.0f + obj->unk38[1];
-    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(obj->unk38, v, hit, normal, -1, 0, &kind) != 0) {
+    v[0] = obj->nextPos[0];
+    v[2] = obj->nextPos[2];
+    v[1] = 10.0f + obj->pos[1];
+    if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(obj->pos, v, hit,
+            normal, -1, 0, &kind) != 0) {
         switch ((u16)kind) {
         case 0x4:
         case 0x10:
@@ -365,12 +372,13 @@ s32 test_near_selected_waypoint_collision(DrawObjFull *obj) {
         case 0x100:
         case 0x80:
 #ifdef VERSION_F2   /* File 2: and only when it faces within 0xE39 of the heading kept at 0x1038 */
-            if (flvecCalcDistance(obj->unk38, hit) < 55.0f &&
-                flAbs((s16)(obj->unk92 - obj->unk1038)) <= 0xE39 && check_yaw_opposite_heading(obj, 0x2000, 50.0f) != 0) {
+            if (flvecCalcDistance(obj->pos, hit) < 55.0f &&
+                flAbs((s16)(obj->unk92 - obj->wantHeading)) <= 0xE39 && check_yaw_opposite_heading(obj, 0x2000,
+                        50.0f) != 0) {
 #else
         case 0x800:
         case 0x200:
-            if (flvecCalcDistance(obj->unk38, hit) < 55.0f && check_yaw_opposite_heading(obj, 0x2000, 50.0f) != 0) {
+            if (flvecCalcDistance(obj->pos, hit) < 55.0f && check_yaw_opposite_heading(obj, 0x2000, 50.0f) != 0) {
 #endif
                 r = 1;
             }
@@ -382,7 +390,8 @@ s32 test_near_selected_waypoint_collision(DrawObjFull *obj) {
 
 /* The heading the partner should take (unk1038): toward its next point (sw -1), or at the
    zone of switch sw (its own heading for kinds 0/1/2/6, else toward it); 0 when it may walk
-   on, 2 when it must turn first, -1 otherwise. sw -2: whether it faces unk1038 already. */
+   on, 2 when it must turn first, -1 otherwise. sw -2: whether it faces unk1038 already.
+   Both games. */
 s32 derive_actor_steering_mode(DrawObjFull *obj, s32 sw) {
     s32 r = -1;
     Zone *z;
@@ -393,10 +402,10 @@ s32 derive_actor_steering_mode(DrawObjFull *obj, s32 sw) {
     f32 p[3];
 
     if (sw == -1) {
-        obj->unk1038 = func_00340140(obj->unk38, obj->unk101C);
+        obj->wantHeading = get_yaw_between_points(obj->pos, obj->nextPos);
         r = 0;
     } else if (sw == -2) {
-        if ((u16)((u16)((u16)obj->unk92 - obj->unk1038) + 0x800) < 0x1000) {
+        if ((u16)((u16)((u16)obj->unk92 - obj->wantHeading) + 0x800) < 0x1000) {
             r = -1;
         } else {
             r = 2;
@@ -415,7 +424,7 @@ s32 derive_actor_steering_mode(DrawObjFull *obj, s32 sw) {
         case 11:
         case 12:
         case 13:
-            a = func_00340140(obj->unk38, obj->unk101C);
+            a = get_yaw_between_points(obj->pos, obj->nextPos);
             break;
         case 1:
             a = FIELD(z, s32, 0x58) - 0x8000;
@@ -435,7 +444,7 @@ s32 derive_actor_steering_mode(DrawObjFull *obj, s32 sw) {
             r = -1;
             obj->unkFF2[1] = 1;
             if ((u16)(d + 0x1000) > 0x2000) {
-                obj->unk1038 = a;
+                obj->wantHeading = a;
                 r = 2;
             }
         } else {
@@ -466,7 +475,7 @@ s32 derive_actor_steering_mode(DrawObjFull *obj, s32 sw) {
                 flvecCalcDistance(c, p);
                 break;
             }
-            obj->unk1038 = func_00340140(obj->unk38, obj->unk101C);
+            obj->wantHeading = get_yaw_between_points(obj->pos, obj->nextPos);
             r = 0;
 #else
             switch (z->kind) {
@@ -494,11 +503,11 @@ s32 derive_actor_steering_mode(DrawObjFull *obj, s32 sw) {
                 rr += flvecCalcDistance(c, p);
                 break;
             }
-            if (positions_not_strictly_within_radius(rr, obj->unk38, c) != 0) {
-                obj->unk1038 = func_00340140(obj->unk38, obj->unk101C);
+            if (positions_not_strictly_within_radius(rr, obj->pos, c) != 0) {
+                obj->wantHeading = get_yaw_between_points(obj->pos, obj->nextPos);
                 r = 0;
             } else {
-                obj->unk1038 = func_00340140(obj->unk38, c);
+                obj->wantHeading = get_yaw_between_points(obj->pos, c);
                 r = 2;
                 obj->unkFF2[1] = 1;
             }
@@ -508,7 +517,7 @@ s32 derive_actor_steering_mode(DrawObjFull *obj, s32 sw) {
     if (test_near_selected_waypoint_collision(obj) != 0) {
         obj->unkFF2[1] = 1;
 #ifdef VERSION_F2
-        if (obj->unk54F == 0x16) {
+        if (obj->motionKind == 0x16) {
             obj->unkFF2[0] = 1;
         }
 #endif
@@ -517,7 +526,8 @@ s32 derive_actor_steering_mode(DrawObjFull *obj, s32 sw) {
 }
 
 /* Turns the partner's wanted heading (unk1038) into controller input for this frame, by steering mode how, then adds
-   the buttons its action asks for. */
+   the buttons its action asks for.
+   Both games. */
 void apply_actor_steering_flags(DrawObjFull *obj, s32 how) {
     u16 d; u16 h;
     u16 cam;
@@ -527,10 +537,10 @@ void apply_actor_steering_flags(DrawObjFull *obj, s32 how) {
         break;
     default:
     case 0:
-        h = obj->unk1038;
+        h = obj->wantHeading;
         d = (u16)obj->unk92 - h;
         if ((u16)(d - 0x7800) < 0x1000) {
-            if (obj->unk54F != 5) {
+            if (obj->motionKind != 5) {
                 obj->ctrl.cur |= 2;
                 obj->ctrl.cur |= 0x10;
                 obj->ctrl.pressed |= 0x10;
@@ -543,20 +553,20 @@ void apply_actor_steering_flags(DrawObjFull *obj, s32 how) {
                 obj->ctrl.cur |= 4;
             }
         } else {
-            cam = func_00346C50(D_00306338, D_00306344);
-            obj->ctrl.rangle = obj->unk1038 - cam;
+            cam = func_00346C50(gCameraPos, gCameraTarget);
+            obj->ctrl.rangle = obj->wantHeading - cam;
             obj->ctrl.rmag = 0x7F;
         }
         break;
     case 1:
-        if (obj->unk1038 == 1) {
+        if (obj->wantHeading == 1) {
             obj->ctrl.cur |= 1;
-        } else if (obj->unk1038 == 2) {
+        } else if (obj->wantHeading == 2) {
             obj->ctrl.cur |= 2;
         }
         break;
     case 2:
-        h = obj->unk1038;
+        h = obj->wantHeading;
         d = (u16)obj->unk92 - h;
         if ((u16)(d + 0x100) > 0x200) {
             if (d < 0x8001) {
@@ -567,17 +577,17 @@ void apply_actor_steering_flags(DrawObjFull *obj, s32 how) {
         }
         break;
     case 3:
-        if (obj->unk1038 == 0) {
+        if (obj->wantHeading == 0) {
             obj->ctrl.cur |= 4;
         } else {
             obj->ctrl.cur |= 8;
         }
         break;
     case 4:
-        h = obj->unk1038;
+        h = obj->wantHeading;
         d = (u16)obj->unk92 - h;
         if ((u16)(d - 0x7800) < 0x1000) {
-            if (obj->unk54F != 5) {
+            if (obj->motionKind != 5) {
                 obj->ctrl.cur |= 2;
                 obj->ctrl.cur |= 0x10;
                 obj->ctrl.pressed |= 0x10;
@@ -606,9 +616,10 @@ void apply_actor_steering_flags(DrawObjFull *obj, s32 how) {
     obj->ctrl.released = 0;
 }
 
-/* Movement 0: stop (or wait for the way). */
+/* Movement 0: stop (or wait for the way).
+   Both games. */
 void steer_single_waypoint_default_action(DrawObjFull *obj) {
-    if (obj->unk105A == 1) {
+    if (obj->navResult == 1) {
         set_single_actor_action_and_clear_substates(obj, 0);
     } else {
         apply_actor_steering_flags(obj, derive_actor_steering_mode(obj, -1));
@@ -616,39 +627,40 @@ void steer_single_waypoint_default_action(DrawObjFull *obj) {
 }
 
 /* A thinking step through a switch: walk to it (unk1054 >> 8), wait to reach the start, note a free
-   switch zone in the way and turn to climb, then go. */
+   switch zone in the way and turn to climb, then go.
+   Both games. */
 void run_waypoint_actions_1_2_8_9(DrawObjFull *obj) {
     s32 r = -1;
     s32 i;
     u8 how;             /* unk1054's low byte */
 
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        obj->unk1008[0]++;
+        obj->moveSubStep[0]++;
         obj->unk103A = 1;
         /* fallthrough */
     case 1:
-        if (obj->unk54F == 0x1A) {
-            obj->unk1008[0]++;
+        if (obj->motionKind == 0x1A) {
+            obj->moveSubStep[0]++;
         } else {
-            r = derive_actor_steering_mode(obj, (u8)(obj->unk1054 >> 8));
+            r = derive_actor_steering_mode(obj, (u8)(obj->moveWay >> 8));
             if (r == -1) {
                 obj->unkFF2[1] = 1;     /* 0xFF3 */
-            } else if (obj->unk10A4 >= 0x1E) {
+            } else if (obj->stuckTime >= 0x1E) {
                 obj->unk1064 = 1;
             }
             break;
         }
         /* fallthrough */
     case 2:
-        if (obj->unk54F != 0x1A) {
-            obj->unk1008[0]++;
+        if (obj->motionKind != 0x1A) {
+            obj->moveSubStep[0]++;
         } else {
-            how = obj->unk1054;
+            how = obj->moveWay;
             switch (how) {
             case 1:
             case 2:
-                if (how != (u8)obj->unk1056 || obj->unk105A == 1) {
+                if (how != (u8)obj->unk1056 || obj->navResult == 1) {
                     for (i = 0; i < D_0023C264; i++) {
                         if (D_0084E0A0[i]->kind == 6) {
                             switch (D_0084E0A0[i]->unk4C) {
@@ -664,27 +676,27 @@ void run_waypoint_actions_1_2_8_9(DrawObjFull *obj) {
                 /* fallthrough */
             case 8:
             case 9:
-                obj->unk1038 = 0;
+                obj->wantHeading = 0;
                 break;
             default:
-                obj->unk1038 = 0;
+                obj->wantHeading = 0;
                 break;
             }
-            if (obj->unk38[1] < obj->unk101C[1]) {
-                obj->unk1038 = 1;
+            if (obj->pos[1] < obj->nextPos[1]) {
+                obj->wantHeading = 1;
             } else {
-                obj->unk1038 = 2;
+                obj->wantHeading = 2;
             }
             r = 1;
             break;
         }
         /* fallthrough */
     case 3:
-        if (obj->unk105A == 1) {
+        if (obj->navResult == 1) {
             set_single_actor_action_and_clear_substates(obj, 0);
         } else {
             obj->unk103A = 0;
-            obj->unk1008[0]++;
+            obj->moveSubStep[0]++;
         }
         break;
     case 4:
@@ -694,13 +706,15 @@ void run_waypoint_actions_1_2_8_9(DrawObjFull *obj) {
     apply_actor_steering_flags(obj, r);
 }
 
-/* An empty thinking step. */
+/* An empty thinking step.
+   File 1 only. */
 void single_actor_idle_action_noop(DrawObjFull *obj) {
 }
 
-/* Moving step: takes the zone of way unk1054's high byte and moves by it; gives up when there is none. */
+/* Moving step: takes the zone of way unk1054's high byte and moves by it; gives up when there is none.
+   Both games. */
 void run_waypoint_condition_action_5(DrawObjFull *obj) {
-    Zone *z = find_region_object_for_actor(obj, (obj->unk1054 >> 8) & 0xFF);
+    Zone *z = find_region_object_for_actor(obj, (obj->moveWay >> 8) & 0xFF);
     s32 r;
 
     if (z == NULL) {
@@ -713,7 +727,7 @@ void run_waypoint_condition_action_5(DrawObjFull *obj) {
         r = derive_actor_steering_mode(obj, -1);
         break;
     case 0:
-        r = derive_actor_steering_mode(obj, (obj->unk1054 >> 8) & 0xFF);
+        r = derive_actor_steering_mode(obj, (obj->moveWay >> 8) & 0xFF);
         if (r == -1) {
             obj->unkFF2[1] = 1;
         }
@@ -722,38 +736,39 @@ void run_waypoint_condition_action_5(DrawObjFull *obj) {
     apply_actor_steering_flags(obj, r);
 }
 
-/* Moving step through a zone with action 0x27 (turning to face unk101C once in it). */
+/* Moving step through a zone with action 0x27 (turning to face unk101C once in it).
+   Both games. */
 void run_single_waypoint_actions_six_seven(DrawObjFull *obj) {
     s32 how = -1;
 
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        obj->unk1008[0]++;
+        obj->moveSubStep[0]++;
         obj->unk103A = 1;
     case 1:
-        if (obj->unk54F == 0x27) {
-            obj->unk1008[0]++;
+        if (obj->motionKind == 0x27) {
+            obj->moveSubStep[0]++;
         } else {
-            how = derive_actor_steering_mode(obj, (obj->unk1054 >> 8) & 0xFF);
+            how = derive_actor_steering_mode(obj, (obj->moveWay >> 8) & 0xFF);
             if (how == -1) {
                 obj->unkFF2[1] = 1;
             }
             break;
         }
     case 2:
-        if (obj->unk54F == 0x27) {
-            if ((u16)((u16)obj->unk92 - func_00340140(obj->unk38, obj->unk101C)) > 0x8000) {
-                obj->unk1038 = 0;
+        if (obj->motionKind == 0x27) {
+            if ((u16)((u16)obj->unk92 - get_yaw_between_points(obj->pos, obj->nextPos)) > 0x8000) {
+                obj->wantHeading = 0;
             } else {
-                obj->unk1038 = 1;
+                obj->wantHeading = 1;
             }
             obj->unkFF2[0] = 0;
             how = 3;
-        } else if (obj->unk105A == 1) {
+        } else if (obj->navResult == 1) {
             set_single_actor_action_and_clear_substates(obj, 0);
         } else {
             obj->unk103A = 0;
-            obj->unk1038 = func_00340140(obj->unk38, obj->unk101C);
+            obj->wantHeading = get_yaw_between_points(obj->pos, obj->nextPos);
             how = 0;
         }
         break;
@@ -761,19 +776,20 @@ void run_single_waypoint_actions_six_seven(DrawObjFull *obj) {
     apply_actor_steering_flags(obj, how);
 }
 
-/* Moving step through a zone, ending when the way is direct. */
+/* Moving step through a zone, ending when the way is direct.
+   Both games. */
 void run_single_waypoint_action_ten(DrawObjFull *obj) {
     s32 how = -1;
 
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        obj->unk1008[0]++;
+        obj->moveSubStep[0]++;
     case 1:
-        how = derive_actor_steering_mode(obj, (obj->unk1054 >> 8) & 0xFF);
+        how = derive_actor_steering_mode(obj, (obj->moveWay >> 8) & 0xFF);
         if (how == -1) {
             obj->unkFF2[1] = 1;
         }
-        if (obj->unk105A == 1) {
+        if (obj->navResult == 1) {
             set_single_actor_action_and_clear_substates(obj, 0);
         }
         break;
@@ -781,15 +797,16 @@ void run_single_waypoint_action_ten(DrawObjFull *obj) {
     apply_actor_steering_flags(obj, how);
 }
 
-/* Moving step through a zone. */
+/* Moving step through a zone.
+   Both games. */
 void run_waypoint_actions_11_12(DrawObjFull *obj) {
     s32 how = -1;
 
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        obj->unk1008[0]++;
+        obj->moveSubStep[0]++;
     case 1:
-        how = derive_actor_steering_mode(obj, (obj->unk1054 >> 8) & 0xFF);
+        how = derive_actor_steering_mode(obj, (obj->moveWay >> 8) & 0xFF);
         if (how == -1) {
             obj->unkFF2[1] = 1;
         }
@@ -798,38 +815,39 @@ void run_waypoint_actions_11_12(DrawObjFull *obj) {
     apply_actor_steering_flags(obj, how);
 }
 
-/* run_single_waypoint_actions_six_seven with action 0x31. */
+/* run_single_waypoint_actions_six_seven with action 0x31.
+   Both games. */
 void run_single_waypoint_action_thirteen(DrawObjFull *obj) {
     s32 how = -1;
 
-    switch (obj->unk1008[0]) {
+    switch (obj->moveSubStep[0]) {
     case 0:
-        obj->unk1008[0]++;
+        obj->moveSubStep[0]++;
         obj->unk103A = 1;
     case 1:
-        if (obj->unk54F == 0x31) {
-            obj->unk1008[0]++;
+        if (obj->motionKind == 0x31) {
+            obj->moveSubStep[0]++;
         } else {
-            how = derive_actor_steering_mode(obj, (obj->unk1054 >> 8) & 0xFF);
+            how = derive_actor_steering_mode(obj, (obj->moveWay >> 8) & 0xFF);
             if (how == -1) {
                 obj->unkFF2[1] = 1;
             }
             break;
         }
     case 2:
-        if (obj->unk54F == 0x31) {
-            if ((u16)((u16)obj->unk92 - func_00340140(obj->unk38, obj->unk101C)) > 0x8000) {
-                obj->unk1038 = 0;
+        if (obj->motionKind == 0x31) {
+            if ((u16)((u16)obj->unk92 - get_yaw_between_points(obj->pos, obj->nextPos)) > 0x8000) {
+                obj->wantHeading = 0;
             } else {
-                obj->unk1038 = 1;
+                obj->wantHeading = 1;
             }
             obj->unkFF2[0] = 0;
             how = 3;
-        } else if (obj->unk105A == 1) {
+        } else if (obj->navResult == 1) {
             set_single_actor_action_and_clear_substates(obj, 0);
         } else {
             obj->unk103A = 0;
-            obj->unk1038 = func_00340140(obj->unk38, obj->unk101C);
+            obj->wantHeading = get_yaw_between_points(obj->pos, obj->nextPos);
             how = 0;
         }
         break;
@@ -837,24 +855,26 @@ void run_single_waypoint_action_thirteen(DrawObjFull *obj) {
     apply_actor_steering_flags(obj, how);
 }
 
-/* Ends the moving step: clears its state and, unless flag 0x20, puts the partner at its place. */
+/* Ends the moving step: clears its state and, unless flag 0x20, puts the partner at its place.
+   Both games. */
 void clear_substates_and_snap_to_node(DrawObjFull *obj) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        obj->unk1008[i] = 0;
+        obj->moveSubStep[i] = 0;
     }
     obj->unk103A = 0;
 #ifdef VERSION_F2
-    if (!(obj->unkBA0 & 0x40)) {
+    if (!(obj->status & 0x40)) {
 #else
-    if (!(obj->unkBA0 & 0x20)) {
+    if (!(obj->status & 0x20)) {
 #endif
-        copy_single_room_node_xyz(obj->unk38, obj->unk1E2, obj->unk100C);
+        copy_single_room_node_xyz(obj->pos, obj->room, obj->waitPlace);
     }
 }
 
-/* Back to moving step 0. */
+/* Back to moving step 0.
+   Both games. */
 void reset_single_actor_action_to_zero(DrawObjFull *obj) {
     set_single_actor_action_and_clear_substates(obj, 0);
 }
@@ -862,7 +882,8 @@ void reset_single_actor_action_to_zero(DrawObjFull *obj) {
 #pragma push
 #pragma optimization_level 4
 /* Sends the partner to the nearest other place without a switch that it can reach, and starts it
-   walking there; not from a place whose own mark (unk3C) holds it. */
+   walking there; not from a place whose own mark (unk3C) holds it.
+   Both games. */
 void relocate_single_actor_to_admitted_plain_node_candidate(DrawObjFull *obj) {
     SglPlace *pl;
     s32 i;
@@ -877,7 +898,7 @@ void relocate_single_actor_to_admitted_plain_node_candidate(DrawObjFull *obj) {
     s8 ids[0x80];
     f32 cost[0x80];
 
-    pl = &D_0084E2B0[obj->unk1E2].places[obj->unk100C];
+    pl = &gPartnerRooms[obj->room].places[obj->waitPlace];
     if (pl->sw == -1) {
         switch (*(s32 *)pl->unk3C) {
         case 3:
@@ -896,9 +917,10 @@ void relocate_single_actor_to_admitted_plain_node_candidate(DrawObjFull *obj) {
         }
     }
     count = 0;
-    for (i = 0; i < D_0084E2B0[obj->unk1E2].nplaces; i++) {
-        if (i != obj->unk100C && D_0084E2B0[obj->unk1E2].places[i].sw == -1) {
-            if (dispatch_single_room_route_policy(obj, obj->unk1E2, obj->unk100C, i, &first, &second, (f32 *)&posA, (f32 *)&posB,
+    for (i = 0; i < gPartnerRooms[obj->room].nplaces; i++) {
+        if (i != obj->waitPlace && gPartnerRooms[obj->room].places[i].sw == -1) {
+            if (dispatch_single_room_route_policy(obj, obj->room, obj->waitPlace, i, &first, &second, (f32 *)&posA,
+                    (f32 *)&posB,
                               &d, &link, 1) != -1) {
                 ids[count] = i;
                 cost[count] = d;
@@ -921,11 +943,11 @@ void relocate_single_actor_to_admitted_plain_node_candidate(DrawObjFull *obj) {
             }
         }
     }
-    obj->unk100C = ids[0];
-    copy_single_room_node_xyz(obj->unk38, obj->unk1E2, obj->unk100C);
+    obj->waitPlace = ids[0];
+    copy_single_room_node_xyz(obj->pos, obj->room, obj->waitPlace);
     set_single_actor_goal_and_clear_nested_state_candidate(obj, 0);
     set_single_actor_action_and_clear_substates(obj, 0);
-    obj->unk54F = 0;
+    obj->motionKind = 0;
 }
 
 #pragma pop

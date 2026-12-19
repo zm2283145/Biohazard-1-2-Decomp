@@ -4,7 +4,7 @@
 #include "common.h"
 #include "options.h"
 
-/* One of the room's extra object slots (D_00395720[32], 0x3C bytes): the grid objects. */
+/* One of the room's extra object slots (gRoomObjects[32], 0x3C bytes): the grid objects. */
 typedef struct {
     s8 active;
     u8 room;
@@ -22,22 +22,23 @@ typedef struct {
     u8 unk2C[0x10];
 } GridObject;
 
-extern GridObject D_00395720[32];
+extern GridObject gRoomObjects[32];
 
 void RoomObj_UpdatePos(GridObject *g);
 void RoomObj_AddAllCollision(void);
 
 /* Clears a room grid object's request and direction, updates its position when it is in the current room and
-   rebuilds the collision. */
+   rebuilds the collision.
+   File 1 only. */
 void reset_room_grid_object_request_state(u8 id) {
-    GridObject *g = &D_00395720[id];
+    GridObject *g = &gRoomObjects[id];
 
     if (g->active != 0) {
         g->flags &= ~2;
         g->request = 0;
         g->direction = 0;
         g->unk1E = 0;
-        if ((g->flags & 1) && g->room == D_00306590.unk1C) {
+        if ((g->flags & 1) && g->room == gOptions.room) {
             RoomObj_UpdatePos(g);
         }
         RoomObj_AddAllCollision();

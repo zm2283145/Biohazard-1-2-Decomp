@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* Per player, ten timed jobs (D_00387670[3][10], 0x110 bytes each; GAME.BIN's frame.c runs
+/* Per player, ten timed jobs (gJobs[3][10], 0x110 bytes each; GAME.BIN's frame.c runs
    them). */
 typedef struct Job {
     u8 active;          /* 0x00 */
@@ -13,7 +13,9 @@ typedef struct Job {
     s8 step;            /* 0x04 */
     u8 unk5;
     s8 count;           /* 0x06 */
-    u8 unk7[0x1C - 7];
+    u8 unk7[5];
+    s16 unkC;                        /* 0xC / 0xC */
+    u8 unkE[14];
     void (*fn)(struct Job *j); /* 0x1C */
     u8 unk20[0x60 - 0x20];
     s32 args[5];        /* 0x60: the script op's (Scr_SetupEvent) */
@@ -22,6 +24,6 @@ typedef struct Job {
     u8 unk101[0x110 - 0x101];
 } Job;
 
-extern Job D_00387670[3][10];
+extern Job gJobs[3][10];
 
 #endif

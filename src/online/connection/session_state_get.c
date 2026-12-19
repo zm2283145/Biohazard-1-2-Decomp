@@ -4,7 +4,8 @@
 #include "capcom/common_9.h"
 #include "cngnet.h"
 
-/* Returns the session's state: 0 idle to 3 running, 5 error. */
+/* Returns the session's state: 0 idle to 3 running, 5 error.
+   Both games. */
 // src: MH2 0x003362E0
 // src: MH1-SYM 0x0022E850
 s32 CngSessionStatGet(CNGP2P *p) {

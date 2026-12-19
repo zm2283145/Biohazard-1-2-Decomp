@@ -1,5 +1,7 @@
 /* BOTH GAMES | game > enemies > alpha hunter > alpha_hunter.c */
-/* Alpha hunter, MA-124 (type 22). */
+/* The alpha hunter, MA-124 (enemy type 22), both games: the dispatchers of its turn, hurt, down and entrance actions
+   and some of their steps. t->act[0] is its action, t->act[1] the step and t->act[2] where in the step it is. Actions:
+   1 move, 2 turn, 3 hurt, 4 down, 5 hidden, 7 entrance, 10 reset. */
 
 #include "common.h"
 #include "ver.h"
@@ -12,73 +14,71 @@
 #include "effect.h"
 #include "job.h"
 #include "relation.h"
+#include "alpha_hunter.h"
 
 extern void (*jtbl_006DAEB0[])(Thing *t);
 extern void (*jtbl_006DAEE0[])(Thing *t);
 extern void (*jtbl_006DAE90[])(Thing *t);
 extern void (*jtbl_006DAF30[])(Thing *t);
 
-void switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(Thing *t, s32 motion);
-void choose_actor_60f710_next_target_action_or_secondary_three_candidate(Thing *t);
-void choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(Thing *t);
+void AlphaHunter_ChangeMotion(Thing *t, s32 motion);
 s32 Thing_PickTarget(Thing *t, s32 a);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
-void save_actor_60f710_state_transition_and_select_event_code_candidate(Thing *t, s32 act, s32 step);
 void activate_actor_animation_track_banks(Thing *t);
-extern u8 D_00386310[];
+extern u8 gEnemySetTimer[];
 extern u8 D_0071A04C[];
 extern u8 D_0071A04E[];
 
 u8 Thing_TurnBy(Thing *t, s16 diff, s16 step);
-void request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(Thing *t, s32 motion);
+void AlphaHunter_ChangeMotionNoBlend(Thing *t, s32 motion);
 
 #ifdef VERSION_F2
-void switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005F0C30(Thing *t, s32 motion);
+void AlphaHunter_ChangeMotionF2(Thing *t, s32 motion);
 #endif
 extern void (*jtbl_23AB48)(Thing *t);
 
 void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *t, u8 *counter);
-void turn_actor_60f710_toward_position_by_signed_halfword_limit_candidate(Thing *t, f32 *to, s32 limit);
+void AlphaHunter_TurnTowardPoint(Thing *t, f32 *to, s32 limit);
 f32 func_003400C0(s16 a);
 f32 func_00340100(s16 a);
-s16 func_00603420(s32 a);
+s16 Enemy_GetRandomLongWait();
 
 s16 sample_factor_scaled_actor_timer_from_eight_value_row_candidate(u8 row);
-void set_actor_60f710_primary_one_secondary_three_and_reseed_candidate(Thing *t);
 extern void (*jtbl_006DAF00[])(Thing *t);
 
 /* Idles until its wait ends; when a target comes into range it waits a random reaction time and then goes for it if it
-   is still there. */
-void tick_actor_60f710_idle_animation_and_delayed_target_reaction_candidate(Thing *t) {
+   is still there.
+   Both games. */
+void AlphaHunter_IdleWatchForTarget(Thing *t) {
     s16 n;
 
     switch (t->act[3]) {
     case 0:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
-            if (--t->unkE < 0) {
-                choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(t);
+            if (--t->timer1 < 0) {
+                AlphaHunter_StartIdleOrRoam(t);
             }
         } else if (Thing_PickTarget(t, 0xFA)) {
             t->act[3]++;
 #ifdef VERSION_F2
-            FIELD(t, s16, 0xC) = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->unkC86);
+            t->timer0 = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->waitRow);
 #else
-            t->unkE = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->unkC86);
+            t->timer1 = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->waitRow);
 #endif
         }
         break;
     case 1:
 #ifdef VERSION_F2
-        n = FIELD(t, s16, 0xC) - 1;
-        FIELD(t, s16, 0xC) = n;
+        n = t->timer0 - 1;
+        t->timer0 = n;
 #else
-        n = t->unkE - 1;
-        t->unkE = n;
+        n = t->timer1 - 1;
+        t->timer1 = n;
 #endif
         if (n < 0) {
             if (Thing_PickTarget(t, 0xFA)) {
-                set_actor_60f710_primary_one_secondary_three_and_reseed_candidate(t);
+                AlphaHunter_StartChase(t);
             } else {
                 t->act[3] = 0;
             }
@@ -88,74 +88,78 @@ void tick_actor_60f710_idle_animation_and_delayed_target_reaction_candidate(Thin
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/enemies/alpha_hunter/alpha_hunter_2_f2.c. */
-/* Walks backward five units a frame while turning to face the target. */
-void tick_actor_60f710_secondary_eight_backstep_toward_required_target_candidate(Thing *t) {
+/* NOT USED BY FILE 2: its own is in game/enemies/alpha_hunter/alpha_hunter_steps_f2.c. */
+/* Walks backward five units a frame while turning to face the target.
+   File 1 only. */
+void AlphaHunter_BackAwayStep(Thing *t) {
     Thing *tgt = t->target;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkE = func_00603420(0x16); /* match: the original passes a stray 0x16 in a0 */
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 1);
+        t->timer1 = Enemy_GetRandomLongWait(0x16); /* match: the original passes a stray 0x16 in a0 */
+        AlphaHunter_ChangeMotion(t, 1);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         t->unkC82 = 1;
         t->pos[0] -= 5.0f * func_003400C0(t->rot[1]);
         t->pos[2] -= 5.0f * func_00340100(t->rot[1]);
-        turn_actor_60f710_toward_position_by_signed_halfword_limit_candidate(t, tgt->pos, 0x600);
+        AlphaHunter_TurnTowardPoint(t, tgt->pos, 0x600);
         tick_actor_animation_tracks_candidate(t, 1.0f);
         tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, (u8 *)t + 0xC38);
         break;
     }
 }
 
-/* Stands for 30 frames, turns half round with motion 0x1C and starts over. */
-void tick_actor_60f710_secondary_twelve_repeated_half_turn_animation_candidate(Thing *t) {
+/* Stands for 30 frames, turns half round with motion 0x1C and starts over.
+   File 1 only. */
+void AlphaHunter_TurnInPlaceStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkE = 0x1E;
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0);
+        t->timer1 = 0x1E;
+        AlphaHunter_ChangeMotion(t, 0);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (--t->unkE <= 0) {
+        if (--t->timer1 <= 0) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x1C);
+            AlphaHunter_ChangeMotion(t, 0x1C);
         }
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->act[2] = 1;
-            t->unkE = 0x1E;
+            t->timer1 = 0x1E;
             t->rot[1] += -0x8000;
-            request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 0);
+            AlphaHunter_ChangeMotionNoBlend(t, 0);
             activate_actor_animation_track_banks(t);
         }
         break;
     }
 }
 
-/* Action 2 of a 0x60F710 actor: runs the handler for its sub-action. */
-void dispatch_actor_60f710_primary_two_and_tick_merged_motion12_action_candidate(Thing *t) {
+/* Action 2 (turn): runs the current step.
+   File 1 only. */
+void AlphaHunter_RunTurnAction(Thing *t) {
     jtbl_006DAE90[t->act[1]](t);
 }
 
-/* Turns toward the target: a large turn plays motion 0x1C first, then the actor turns at most 0x800 a frame, plays
-   motion 0x12 and moves to action 1, sub-action 2. */
-void func_005DFD40(Thing *t) {
+/* Turns toward the target: a large turn plays motion 0x1C first, then the hunter turns at most 0x800 a frame, plays
+   motion 0x12 and moves to action 1, step 2.
+   File 1 only. */
+void AlphaHunter_TurnAroundStep0(Thing *t) {
     switch (t->act[2]) {
     case 0:
-        FIELD(t, s16, 0x10) = t->unkBD8 + t->rot[1];
-        if (t->unkBD8 >= 0x5000 || t->unkBD8 < -0x4FFF) {
+        t->timer2 = t->targetAngle + t->rot[1];
+        if (t->targetAngle >= 0x5000 || t->targetAngle < -0x4FFF) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x1C);
+            AlphaHunter_ChangeMotion(t, 0x1C);
         } else {
             t->act[2] += 2;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0);
+            AlphaHunter_ChangeMotion(t, 0);
         }
         t->parts[33] &= 0xFE;
         break;
@@ -163,78 +167,81 @@ void func_005DFD40(Thing *t) {
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->act[2]++;
             t->rot[1] += -0x8000;
-            request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 0);
+            AlphaHunter_ChangeMotionNoBlend(t, 0);
         }
         break;
     case 2:
-        if (Thing_TurnBy(t, FIELD(t, s16, 0x10) - t->rot[1], 0x800)) {
+        if (Thing_TurnBy(t, t->timer2 - t->rot[1], 0x800)) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x12);
+            AlphaHunter_ChangeMotion(t, 0x12);
         }
         break;
     case 3:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->parts[33] |= 1;
-            save_actor_60f710_state_transition_and_select_event_code_candidate(t, 1, 2);
+            AlphaHunter_ChangeAction(t, 1, 2);
         }
         break;
     }
 }
 
-/* Action 3 of a 0x60F710 actor: sets bit 0x10 of its set record and runs the handler for its sub-action. */
-void dispatch_actor_60f710_primary_three_and_tick_merged_recoil_variant_candidate(Thing *t) {
-    D_0071A075[t->set * 0x60] |= 0x10;
+/* Action 3 (hurt): marks its enemy set as hit and runs the current step.
+   File 1 only. */
+void AlphaHunter_RunHurtAction(Thing *t) {
+    gEnemySetsDead[t->set * 0x60] |= 0x10;
     jtbl_006DAEB0[t->act[1]](t);
 }
 
 /* Plays motion 9, or one of motions 6 to 8 at random, then goes for a target in range or goes back to idling or
-   roaming. */
-void func_005E07C0(Thing *t) {
+   roaming.
+   File 1 only. */
+void AlphaHunter_Flinch(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(
+        AlphaHunter_ChangeMotion(
             t, FIELD(t, u8, 0xB1F) != 0 ? 9 : random_number(1) % 3 + 6);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             if (Thing_PickTarget(t, 0xFA)) {
-                choose_actor_60f710_next_target_action_or_secondary_three_candidate(t);
+                AlphaHunter_ChooseNextAction(t);
             } else {
-                choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(t);
+                AlphaHunter_StartIdleOrRoam(t);
             }
         }
         break;
     }
 }
 
-/* Plays reaction motion 0xC or 0xD, then moves the actor to action 4 with a sub-action picked by its health and
-   alignment mode (0xBA3). */
-void tick_actor_60f710_primary_three_secondary_four_exact_completion_recovery_candidate(Thing *t) {
-    t->unkC94 |= VER(1, 0x201);
-    t->unk54A = 4;
+/* Plays reaction motion 0xC or 0xD, then moves the actor to action 4 with a step picked by its health and
+   posture.
+   Both games. */
+void AlphaHunter_FallAfterHit(Thing *t) {
+    t->enemyFlags |= VER(1, 0x201);
+    t->moveFlags = 4;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
 #ifdef VERSION_F2
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005F0C30(t, FIELD(t, u8, 0xB37) ? 0xD : 0xC);
+        AlphaHunter_ChangeMotionF2(t, t->hitWhere ? 0xD : 0xC);
 #else
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, FIELD(t, u8, 0xB1F) ? 0xD : 0xC);
+        AlphaHunter_ChangeMotion(t, t->hitWhere ? 0xD : 0xC);
 #endif
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
             if (t->hp <= 0) {
-                if (t->unkBA3 == 1) {
-                    save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 2);
+                if (t->posture == 1) {
+                    AlphaHunter_ChangeAction(t, 4, 2);
                 } else {
-                    save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 0);
+                    AlphaHunter_ChangeAction(t, 4, 0);
                 }
             } else {
-                if (t->unkBA3 == 1) {
-                    save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 3);
+                if (t->posture == 1) {
+                    AlphaHunter_ChangeAction(t, 4, 3);
                 } else {
-                    save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 1);
+                    AlphaHunter_ChangeAction(t, 4, 1);
                 }
             }
         }
@@ -242,113 +249,121 @@ void tick_actor_60f710_primary_three_secondary_four_exact_completion_recovery_ca
     }
 }
 
-/* Plays reaction motion 0x1E or 0x1D, then moves the actor to action 4 with a sub-action picked by its set record and
-   alignment mode (0xBA3). */
-void tick_actor_60f710_primary_three_secondary_six_motion1e_or1d_terminal_variant_candidate(Thing *t) {
-    t->unkC94 |= 1;
+/* Plays reaction motion 0x1E or 0x1D, then moves the actor to action 4 with a step picked by its set record and
+   posture.
+   File 1 only. */
+void AlphaHunter_FallAfterStrongHit(Thing *t) {
+    t->enemyFlags |= 1;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         if (FIELD(t, u8, 0xB1F) == 0) {
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x1E);
+            AlphaHunter_ChangeMotion(t, 0x1E);
         } else {
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x1D);
+            AlphaHunter_ChangeMotion(t, 0x1D);
         }
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
             if (D_0071A074[t->set * 0x60] == 1) {
-                save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 4);
-            } else if (t->unkBA3 == 1) {
-                save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 2);
+                AlphaHunter_ChangeAction(t, 4, 4);
+            } else if (t->posture == 1) {
+                AlphaHunter_ChangeAction(t, 4, 2);
             } else {
-                save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 0);
+                AlphaHunter_ChangeAction(t, 4, 0);
             }
         }
         break;
     }
 }
 
-/* Action 4 of a 0x60F710 actor: runs the handler for its sub-action. */
-void dispatch_actor_60f710_primary_four_and_tick_merged_direction_two_restore_candidate(Thing *t) {
+/* Action 4 (down): runs the current step.
+   File 1 only. */
+void AlphaHunter_RunDownAction(Thing *t) {
     jtbl_006DAEE0[t->act[1]](t);
 }
 
-/* Holds the first frame of motion 0xF until the actor's D_00386310 entry is 0xFF, then restores its health from its
-   set record and moves it to action 4, sub-action 1. */
-void func_005E1470(Thing *t) {
-    t->unkC94 |= 1;
-    t->unk54A = 4;
+/* Holds the first frame of motion 0xF until the actor's gEnemySetTimer entry is 0xFF, then restores its health from its
+   set record and moves it to action 4, sub-action 1.
+   File 1 only. */
+void AlphaHunter_LieDownPosture2(Thing *t) {
+    t->enemyFlags |= 1;
+    t->moveFlags = 4;
     if (t->hp <= 0) {
-        t->unk32 = 0xFF;
+        t->noHitTimer = 0xFF;
     }
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkBA3 = 2;
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0xF);
+        t->posture = 2;
+        AlphaHunter_ChangeMotion(t, 0xF);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 0.0f);
-        if (D_00386310[t->set] == 0xFF) {
-            D_0071A075[t->set * 0x60] = 0;
+        if (gEnemySetTimer[t->set] == 0xFF) {
+            gEnemySetsDead[t->set * 0x60] = 0;
             t->hp = *(s16 *)&D_0071A04E[t->set * 0x60];
             *(s16 *)&D_0071A04C[t->set * 0x60] = *(s16 *)&D_0071A04E[t->set * 0x60];
-            save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 1);
+            AlphaHunter_ChangeAction(t, 4, 1);
         }
         break;
     }
 }
 
-/* Holds the first frame of motion 0xE until the actor's D_00386310 entry is 0xFF, then restores its health from its
-   set record and moves it to action 4, sub-action 3. */
-void tick_actor_60f710_primary_four_direction_one_restore_candidate(Thing *t) {
-    t->unkC94 |= 1;
-    t->unk54A = 4;
+/* Holds the first frame of motion 0xE until the actor's gEnemySetTimer entry is 0xFF, then restores its health from its
+   set record and moves it to action 4, sub-action 3.
+   File 1 only. */
+void AlphaHunter_LieDownPosture1(Thing *t) {
+    t->enemyFlags |= 1;
+    t->moveFlags = 4;
     if (t->hp <= 0) {
-        t->unk32 = 0xFF;
+        t->noHitTimer = 0xFF;
     }
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkBA3 = 1;
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0xE);
+        t->posture = 1;
+        AlphaHunter_ChangeMotion(t, 0xE);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 0.0f);
-        if (D_00386310[t->set] == 0xFF) {
-            D_0071A075[t->set * 0x60] = 0;
+        if (gEnemySetTimer[t->set] == 0xFF) {
+            gEnemySetsDead[t->set * 0x60] = 0;
             t->hp = *(s16 *)&D_0071A04E[t->set * 0x60];
             *(s16 *)&D_0071A04C[t->set * 0x60] = *(s16 *)&D_0071A04E[t->set * 0x60];
-            save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 3);
+            AlphaHunter_ChangeAction(t, 4, 3);
         }
         break;
     }
 }
 
-/* Runs the enemy's step from jtbl_006DAF00. */
-void dispatch_actor_60f710_primary_five_and_hide_merged_inactive_states_candidate(Thing *t) {
+/* Action 5 (hidden): runs the current step.
+   File 1 only. */
+void AlphaHunter_RunHiddenAction(Thing *t) {
     jtbl_006DAF00[t->act[1]](t);
 }
 
-/* The same as Moth_Hide. */
-void func_005E1AC0(Thing *t) {
+/* Hides the alpha hunter: invisible, off the floor, and unhittable.
+   File 1 only. */
+void AlphaHunter_Hide(Thing *t) {
     t->visible = 0;
-    t->unk54A = 0x1F;
-    t->unk32 = 0xFF;
-    t->unkBA5 = 1;
-    t->unkC94 |= 0x201;
-    t->unkC94 |= 8;
+    t->moveFlags = 0x1F;
+    t->noHitTimer = 0xFF;
+    t->noFloor = 1;
+    t->enemyFlags |= 0x201;
+    t->enemyFlags |= 8;
 }
 
-/* Action 7 of a 0x60F710 actor: runs the handler for its sub-action. */
-void dispatch_actor_60f710_primary_seven_and_tick_merged_interaction_proxy_candidate(Thing *t) {
+/* Action 7 (entrance): runs the current step.
+   File 1 only. */
+void AlphaHunter_RunEntranceAction(Thing *t) {
     jtbl_006DAF30[t->act[1]](t);
 }
 
-/* Runs the handler for the actor's sub-action from jtbl_23AB48. */
-void func_005E3090(Thing *t) {
+/* Action 10 (reset): runs the current step.
+   File 1 only. */
+void AlphaHunter_RunResetAction(Thing *t) {
     (&jtbl_23AB48)[t->act[1]](t);
 }

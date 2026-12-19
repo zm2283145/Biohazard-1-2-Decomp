@@ -11,13 +11,13 @@
 #include "netwk_browser.h"
 
 /* An object of the page. */
-#define PAGE_OBJ(i) ((BrowserObj *)D_0023C08C->unk5FFC0[i])
+#define PAGE_OBJ(i) ((BrowserObj *)D_0023C08C->pageObj[i])
 
-#pragma optimization_level 4
 
 /* Asks for the page's images, PAGE_IMG_MAX at most; the others fail, and an image without an address counts as loaded.
-   The page's state is PAGE_LOAD_IMAGES while some are coming, else PAGE_LOAD_DONE. */
-void func_00565630(void) {
+   The page's state is PAGE_LOAD_IMAGES while some are coming, else PAGE_LOAD_DONE.
+   Both games. */
+void request_page_images(void) {
     u16 i;
     u8 n = 0;
     char *url;

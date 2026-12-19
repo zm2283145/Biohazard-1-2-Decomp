@@ -15,7 +15,7 @@ typedef struct {
 } V6C0A30;
 
 extern s8 D_0023BFFC;
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 void func_006C4300(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006C4410(Thing *t);
 s32 func_006C0BE0(Thing *t);
@@ -27,15 +27,16 @@ extern void (*D_00707B10[])(void);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
 /* Plays the actor's current motion, waits out its timer and the end of the animation, then branches on the result of
-   func_006C0BE0: starts the follow-up action 8, arms the 0xD50 timer, or hands over. */
-void func_006C0A30(Thing *t) {
+   func_006C0BE0: starts the follow-up action 8, arms the 0xD50 timer, or hands over.
+   File 1 only. */
+void Thanatos_WaitStep(Thing *t) {
     V6C0A30 *v = (V6C0A30 *)t;
 
     switch (t->act[2]) {
     case 0xFF:
         t->act[2] = 1;
         func_006C4300(t, t->act[1], 0, 0.0f, 20.0f);
-        t->unkC36 = 0x3D;
+        t->tellOthers = 0x3D;
         break;
     case 0:
         t->act[2] = 1;
@@ -43,7 +44,7 @@ void func_006C0A30(Thing *t) {
         break;
     case 1:
         D_0023BFFC = tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (--t->unkE <= 0) {
+        if (--t->timer1 <= 0) {
             if (D_0023BFFC != 0) {
                 func_006C4410(t);
             } else {
@@ -62,7 +63,7 @@ void func_006C0A30(Thing *t) {
                 break;
             case 2:
             case 3:
-                v->timer = 0x12C / D_0023BF7C;
+                v->timer = 0x12C / gFrameStep;
                 if (func_006C4EE0(t) != 0) {
                     t->act[0] = 1;
                     t->act[1] = 4;
@@ -79,14 +80,16 @@ void func_006C0A30(Thing *t) {
     }
 }
 
-/* Runs the handler for the actor's sub-action and sets player flag 0x50. */
-void func_006C0D50(u8 *o) {
+/* Runs the handler for the actor's sub-action and sets player flag 0x50.
+   File 1 only. */
+void Thanatos_Attack(u8 *o) {
     D_00707B10[o[9]]();
     PlayerFlag_Put(0x50, 1, 0);
 }
 
-/* Tells whether something blocks the line from the actor to its current target (D_0023BFF4). */
-s32 func_006C4AC0(u8 *o) {
+/* Tells whether something blocks the line from the actor to its current target (D_0023BFF4).
+   File 1 only. */
+s32 Thanatos_IsPathToTargetBlocked(u8 *o) {
     s32 hit;
 
     return Coll_IsBlockedOnGrid0((f32 *)(o + 0x38), (f32 *)(D_0023BFF4 + 0x38), 0x20FFFF, 0, &hit) != 0;

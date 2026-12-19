@@ -4,7 +4,6 @@
 #include "common.h"
 #include "ver.h"
 #include "thing.h"
-#include "thanatos.h"
 #include "object.h"
 #include "gamedecl.h"
 
@@ -18,11 +17,13 @@ typedef struct {
     u8 pad0[0xD50];
     s16 timer; /* 0xD50 */
 } ContactView;
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
+s8 Thanatos_GetRoomFloorBand(u16 scenario, f32 *pos);
 
 /* Copies the target's position into the actor and runs the handler for its substate; calls the exit step when it
-   has no target. */
-void func_006C1530(Thing *t) {
+   has no target.
+   File 1 only. */
+void Thanatos_Chase(Thing *t) {
     if ((D_0023BFF4 = t->target) == NULL) {
         func_006C4410(t);
         return;
@@ -35,8 +36,9 @@ void func_006C1530(Thing *t) {
 }
 
 /* Counts up how long the two sides have stood in different zones of the room (scenarios 0x50 and 0x56 only) and
-   clamps the count to three seconds. */
-void func_006C4DB0(Thing *t, u8 slot) {
+   clamps the count to three seconds.
+   File 1 only. */
+void Thanatos_CountTargetApartFrames(Thing *t, u8 slot) {
     ContactView *v = (ContactView *)t;
     s8 mine;
     s8 theirs;
@@ -46,7 +48,7 @@ void func_006C4DB0(Thing *t, u8 slot) {
         v->timer = 0;
         return;
     }
-    if (t->unkBF8[0][slot] < 0xFA) {
+    if (t->interest[0][slot] < 0xFA) {
         v->timer = 0;
         return;
     }
@@ -60,7 +62,7 @@ void func_006C4DB0(Thing *t, u8 slot) {
         v->timer = 0;
         return;
     }
-    limit = 0x12C / D_0023BF7C;
+    limit = 0x12C / gFrameStep;
     if (++v->timer >= limit) {
         v->timer = limit;
     }

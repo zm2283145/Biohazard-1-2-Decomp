@@ -1,5 +1,6 @@
 /* FILE 2 ONLY | game > enemies > dog > dog_f2.c */
-/* Cerberus, the zombie dog (type 2). */
+/* Cerberus, the zombie dog (enemy type 2), File 2: its own versions of the action dispatchers, hurt, down and hidden
+   steps, and the idle step choice and path test. */
 
 #include "common.h"
 #include "ver.h"
@@ -14,25 +15,25 @@
 #include "savedtarget.h"
 #include "actor_f2.h"
 
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 extern void (*jtbl_0071C5D0[])(ActorD *a);
 extern void (*jtbl_0071C5F0[])(ActorD *a);
 extern void (*jtbl_0071C610[])(ActorD *a);
 s32 get_first_room_owner(u16 slot);
 s8 tick_actor_animation_tracks_candidate(ActorD *a, f32 speed);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(ActorD *a, s32 action);
-void func_005DE500(ActorD *a);
-void save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(ActorD *a, s32 x, s32 y);
-void select_health_and_runtime_slot_flag_terminal_transition_candidate(ActorD *a);
-void switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(ActorD *a, s32 motion, f32 start);
+void Dog_ChooseAfterHitF2();
+void Dog_StartAction(ActorD *a, s32 x, s32 y);
+void Dog_StartDown(ActorD *a);
+void Dog_ChangeMotion(ActorD *a, s32 motion, f32 start);
 
 /* The record an actor's link at 0x11C points to. */
 typedef struct LinkTarget {
     u8 pad0[3];
     s8 kind; /* 0x03 */
 } LinkTarget;
-s16 Thing_GetPlayerBackAngle(ActorD *a, s32 kind);
-void clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(ActorD *a);
+u16 Enemy_GetBearingToPlayer();
+void Dog_StartStepTimers(ActorD *a);
 
 /* A relocation record: a heading and a position in whole units. */
 typedef struct RelocDesc {
@@ -42,138 +43,143 @@ typedef struct RelocDesc {
     s32 y; /* 0x08 */
     s32 z; /* 0x0C */
 } RelocDesc;
-extern u8 D_00386310[];
+extern u8 gEnemySetTimer[];
 RelocDesc *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(u16 room, u16 variant, s32 slot);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 
-/* Runs the handler for the actor's current step after flagging its enemy set (0x10), marking it when it has no health
-   left and, on the first tick, showing it with full colour. */
-void dispatch_step_5DCAD0(ActorD *a) {
-    if (a->unk540 <= 0) {
-        a->unk32 = 0xFF;
+/* File 2's version of Dog_RunHurtAction: also marks the dog when it has no health left.
+   File 2 only. */
+void Dog_RunHurtActionF2(ActorD *a) {
+    if (a->hp <= 0) {
+        a->noHitTimer = 0xFF;
     }
-    D_0071A030[a->unkBB0].unk45 |= 0x10;
+    gEnemySets[a->unkBB0].dead |= 0x10;
     if (a->act[2] == 0) {
         a->visible = 1;
         a->unkCE6 = 0xFF;
         a->unkCE5 = 0xFF;
         a->unkCE4 = 0xFF;
         a->unkCE7 = 0xFF;
-        a->unk1A8 = *(s32 *)0x249CB0;
+        a->shadowDef = *(s32 *)0x249CB0;
     }
     jtbl_0071C5D0[a->act[1]](a);
 }
 
-/* Plays a motion chosen by the action's variant, waits for the animation to end, then switches to the follow-up
-   action. */
-void play_variant_motion_then_follow_up(ActorD *a) {
+/* File 2's version of Dog_Flinch: plays a motion chosen by the variant, waits for it to end, then goes to the
+   follow-up action.
+   File 2 only. */
+void Dog_FlinchF2(ActorD *a) {
     switch (a->act[2]) {
     case 0:
         a->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(a, a->act[3] + 0x17, 0.0f);
+        Dog_ChangeMotion(a, a->act[3] + 0x17, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(a, 1.0f) > 0) {
-            func_005DE500(a);
+            Dog_ChooseAfterHitF2(a);
         }
         break;
     }
 }
 
-/* For an actor that holds someone (0x11C): step 0 starts motion 0x1A and turns the actor to that player's back, step 1
-   plays the animation and makes the terminal transition when it ends. */
-void func_005DCBF0(ActorD *a) {
+/* File 2's version of Dog_ThrowBackStep: step 0 starts motion 0x1A and turns the dog to the back of the one who hit
+   it; step 1 plays the animation and makes the exit when it ends.
+   File 2 only. */
+void Dog_TurnBackToAttackerStepF2(ActorD *a) {
     LinkTarget *target = a->unk11C;
 
     if (target != NULL) {
         switch (a->act[2]) {
         case 0:
             a->act[2]++;
-            switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(a, 0x1A, 0.0f);
-            a->rot[1] = Thing_GetPlayerBackAngle(a, target->kind);
+            Dog_ChangeMotion(a, 0x1A, 0.0f);
+            a->rot[1] = Enemy_GetBearingToPlayer(a, target->kind);
             return;
         case 1:
             if (tick_actor_animation_tracks_candidate(a, 1.0f) > 0) {
-                select_health_and_runtime_slot_flag_terminal_transition_candidate(a);
+                Dog_StartDown(a);
             }
             break;
         }
     }
 }
 
-/* Runs the handler for the actor's current step; on the first tick it shows the actor with full colour. An actor with
-   no health left is marked at 0x32. */
-void dispatch_step_5DCFB0(ActorD *a) {
+/* File 2's version of Dog_RunDownAction: also marks the dog when it has no health left.
+   File 2 only. */
+void Dog_RunDownActionF2(ActorD *a) {
     if (a->act[2] == 0) {
         a->visible = 1;
         a->unkCE6 = 0xFF;
         a->unkCE5 = 0xFF;
         a->unkCE4 = 0xFF;
         a->unkCE7 = 0xFF;
-        a->unk1A8 = *(s32 *)0x249CB0;
+        a->shadowDef = *(s32 *)0x249CB0;
     }
-    if (a->unk540 <= 0) {
-        a->unk32 = 0xFF;
+    if (a->hp <= 0) {
+        a->noHitTimer = 0xFF;
     }
     jtbl_0071C5F0[a->act[1]](a);
 }
 
-/* Plays motion 0x1F with the actor's flags set, waits for the animation to end, then picks the health-dependent
-   follow-up. */
-void play_motion_then_pick_follow_up(ActorD *a) {
+/* File 2: plays motion 0x1F with its flags set, waits for the animation to end, then picks the follow-up that its
+   health decides.
+   File 2 only. */
+void Dog_PlayHurtMotionF2(ActorD *a) {
     a->unkCB0 |= 0x201;
-    a->unk546 |= 4;
+    a->moveFlags |= 4;
     switch (a->act[2]) {
     case 0:
         a->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(a, 0x1F, 0.0f);
+        Dog_ChangeMotion(a, 0x1F, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(a, 1.0f) > 0) {
-            select_health_and_runtime_slot_flag_terminal_transition_candidate(a);
+            Dog_StartDown(a);
         }
         break;
     }
 }
 
-/* Plays motion 0x22 with the actor's flags set, waits for the animation to end, then picks the health-dependent
-   follow-up. */
-void play_motion_22_then_pick_follow_up(ActorD *a) {
+/* File 2's copy of Dog_PlayFallMotion: plays the dog's fall motion 0x22 (File 1 plays 0x26), then goes down with
+   Dog_StartDown, which picks the step by its health and its set's flag.
+   File 2 only. */
+void Dog_PlayFallMotion(ActorD *a) {
     a->unkCB0 |= 0x201;
-    a->unk546 |= 4;
+    a->moveFlags |= 4;
     switch (a->act[2]) {
     case 0:
         a->act[2]++;
-        switch_actor_motion_with_state_dependent_blend_or_tick_existing_candidate(a, 0x22, 0.0f);
+        Dog_ChangeMotion(a, 0x22, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(a, 1.0f) > 0) {
-            select_health_and_runtime_slot_flag_terminal_transition_candidate(a);
+            Dog_StartDown(a);
         }
         break;
     }
 }
 
-/* Runs the handler for the actor's current step after setting the actor's flags and, on the first tick, its full
-   colour. */
-void dispatch_step_5DD7D0(ActorD *a) {
-    a->unk32 = 0xFF;
+/* File 2's version of Dog_RunHiddenAction: sets the dog's flags and, on the first tick, its full colour.
+   File 2 only. */
+void Dog_RunHiddenActionF2(ActorD *a) {
+    a->noHitTimer = 0xFF;
     a->unkCB0 |= 0x301;
     if (a->act[2] == 0) {
         a->unkCE6 = 0xFF;
         a->unkCE5 = 0xFF;
         a->unkCE4 = 0xFF;
         a->unkCE7 = 0xFF;
-        a->unk1A8 = *(s32 *)0x249CB0;
+        a->shadowDef = *(s32 *)0x249CB0;
     }
     jtbl_0071C610[a->act[1]](a);
 }
 
-/* Holds the actor hidden: step 0 hides it, step 1 starts action 5 step 1 once we own its room and the flag of its enemy
-   set is raised. */
-void hold_hidden_until_slot_armed(ActorD *a) {
-    a->unk546 |= 5;
+/* File 2's version of Dog_WaitForSignalStep: step 0 hides the dog; step 1 starts action 5, step 1 once this machine
+   owns the room and the flag of its set is raised.
+   File 2 only. */
+void Dog_WaitForSignalStepF2(ActorD *a) {
+    a->moveFlags |= 5;
     a->unkBBC.byte[1] = 1;
     a->unkC9E = 1;
     switch (a->act[2]) {
@@ -182,26 +188,26 @@ void hold_hidden_until_slot_armed(ActorD *a) {
         a->visible = 0;
         break;
     case 1:
-        if (D_0048BF7D[0] == get_first_room_owner(a->unk1E2)) {
-            if (D_0071A030[a->unkBB0].unk2E != 0) {
+        if (gGamePlayerNo[0] == get_first_room_owner(a->room)) {
+            if (gEnemySets[a->unkBB0].released != 0) {
 
                 a->unkC48 = 2;
-                D_0071A030[a->unkBB0].unk2A = 2;
+                gEnemySets[a->unkBB0].hiddenStep = 2;
                 conditionally_encode_actor_action_and_flush_changed_record_candidate(a, 0x32);
-                save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(a, 5, 1);
+                Dog_StartAction(a, 5, 1);
             }
         }
         break;
     }
 }
 
-/* Waits hidden: step 0 hides the actor; step 1, once we own the room and its enemy set's timer (D_00386310) is off,
-   looks up a relocation record for the room, variant and the actor's byte at 0xBCD and moves the actor there; without a
-   record it goes to step 0xFF. */
-void relocate_actor_to_room_record(ActorD *a) {
+/* File 2's version of Dog_HiddenReturnStep: step 0 hides the dog; step 1, once this machine owns the room and the
+   timer of its set is off, finds a place for it in the room and moves it there.
+   File 2 only. */
+void Dog_HiddenReturnStepF2(ActorD *a) {
     RelocDesc *d;
 
-    a->unk546 |= 5;
+    a->moveFlags |= 5;
     a->unkBBC.byte[1] = 1;
     a->unkC9E = 1;
     switch (a->act[2]) {
@@ -211,9 +217,9 @@ void relocate_actor_to_room_record(ActorD *a) {
         a->unkC4C = 0;
         break;
     case 1:
-        if (D_0048BF7D[0] == get_first_room_owner(a->unk1E2) &&
-            D_00386310[a->unkBB0] == 0xFF) {
-            d = lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(a->unk1E2, D_00306590.unk1E,
+        if (gGamePlayerNo[0] == get_first_room_owner(a->room) &&
+            gEnemySetTimer[a->unkBB0] == 0xFF) {
+            d = lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(a->room, gOptions.roomVariant,
                                                                                        a->unkBCD);
             if (d != NULL) {
                 a->pos[0] = d->x;
@@ -221,9 +227,9 @@ void relocate_actor_to_room_record(ActorD *a) {
                 a->pos[2] = d->z;
                 a->rot[1] = d->yaw;
                 a->unkC48 = 4;
-                D_0071A030[a->unkBB0].unk2A = 4;
+                gEnemySets[a->unkBB0].hiddenStep = 4;
                 conditionally_encode_actor_action_and_flush_changed_record_candidate(a, 0x32);
-                save_previous_primary_secondary_and_reset_actor_state_then_seed_timers_candidate(a, 5, 3);
+                Dog_StartAction(a, 5, 3);
                 return;
             }
             a->act[2] = 0xFF;
@@ -232,9 +238,10 @@ void relocate_actor_to_room_record(ActorD *a) {
     }
 }
 
-/* Chooses the actor's next idle step: after step 4 of action 1 it goes to step 5, otherwise to step 0 (7 times in 10)
-   or step 1. Step 0 straight after step 1 starts at phase 10. */
-void func_005DDF60(ActorD *a) {
+/* File 2's version of Dog_PickIdleStep: after step 4 of action 1 it goes to step 5, otherwise to step 0 (7 times in
+   10; its first stage becomes 10 when it comes from step 1) or step 1.
+   File 2 only. */
+void Dog_PickIdleStepF2(ActorD *a) {
     a->unkBFC = a->act[0];
     a->unkBFD = a->act[1];
     a->act[0] = 1;
@@ -251,12 +258,13 @@ void func_005DDF60(ActorD *a) {
     } else {
         a->act[1] = 1;
     }
-    clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate(a);
+    Dog_StartStepTimers(a);
     a->unkC54 = 1;
 }
 
-/* Chooses the actor's random variant byte in step 0: 0 or 1 in action 1, 0 to 2 in action 3. */
-void func_005DE670(ActorD *a) {
+/* File 2's version of Dog_PickStepVariant: the variant is 0 or 1 in action 1 and 0 to 2 in action 3.
+   File 2 only. */
+void Dog_PickStepVariantF2(ActorD *a) {
     if (a->act[0] == 1 && a->act[1] == 0) {
         a->act[3] = random_number(1) & 1;
     } else if (a->act[0] == 3 && a->act[1] == 0) {
@@ -264,9 +272,9 @@ void func_005DE670(ActorD *a) {
     }
 }
 
-/* Tells whether the actor is blocked when it moves `dist` along its direction vector at 0xC0 (the segment is tested on
-   grid 0 with the 0x2FFFF mask); false for no distance or a zero vector. */
-s32 func_005DEE60(ActorD *a, f32 dist) {
+/* File 2's version of Dog_IsPathBlocked: tests the segment on grid 0; false for no distance or no direction.
+   File 2 only. */
+s32 Dog_IsPathBlockedF2(ActorD *a, f32 dist) {
     Vec3 end;
     s32 hit;
     f32 len;
@@ -274,11 +282,11 @@ s32 func_005DEE60(ActorD *a, f32 dist) {
     if (dist == 0.0f) {
         return 0;
     }
-    len = flvecCalcLength(a->unkC0);
+    len = flvecCalcLength(a->vel);
     if (len <= 0.0f) {
         return 0;
     }
-    func_003405D0((f32 *)&end, a->unkC0, dist / len);
+    Vec3_Scale((f32 *)&end, a->vel, dist / len);
     func_003404F0((f32 *)&end, (f32 *)&end, a->pos);
     return Coll_IsBlockedOnGrid0(a->pos, (f32 *)&end, 0x2FFFF, 0, &hit) != 0;
 }

@@ -66,9 +66,9 @@ typedef struct {
 
 extern s16 D_0048BF18[];
 extern u8 D_006D5970[];
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 extern Vec3 D_006D5508;
-void func_00343030(Obj250L *e);
+void Effect_DrawQueuedPart(Obj250L *e);
 extern ThreeOffsetVecs D_006D7D70;
 extern Vec3 D_006D7918;
 extern f32 D_00239CA0;
@@ -83,17 +83,17 @@ void func_00347240(f32 dist, f32 *pos, u16 heading);
 f32 Char_GetFloorDistance(Character *o, f32 *pos);
 void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 total);
 void Angle_Ease(s16 *h, const s16 *from, const s16 *to, f32 t, f32 n);
-s32 random_content_value_by_difficulty(s16 base, u8 index);
-void request_mode2_spk_text(s32 a, s32 c, s32 d);
+s32 Lockpick_RollProgress(s16 base, u8 index);
+void TimedText_ShowMode2Delayed(s32 a, s32 c, s32 d);
 void PlayerFlag_Put(u32 n, s32 on, u8 player);
 void request_bank1_sound_no_owner(f32 *pos, s32 id);
-void update_effect_with_random_yaw(Obj250L *p);
-Obj250L *create_render_work_for_resolved_resource_candidate(s16 id);
-void select_render_work_resource_variant_candidate(Obj250L *p, u16 id, s16 variant);
-void resolve_global_scene_track_header_and_relative_group_pointer(s32 unused, void **out, s32 n);
+void Effect_UpdateSimple(Obj250L *p);
+Obj250L *Effect_AllocForId(s16 id);
+void Effect_SelectVariant(Obj250L *p, u16 id, s16 variant);
+void Effect_FindDefinition(s32 unused, void **out, s32 n);
 void update_child_resource65_delay_follow_and_detach_work_candidate(Obj250L *e);
 void Coll_PutOnFloor(const f32 *p, f32 *out, s32 want);
-void func_00547A50(Obj250L *e);
+void Effect_RunStepByType(Obj250L *e);
 
 s32 ScriptOp_DrawTickTimer(s32 *args);
 void Char_BindFaceMotionSlot(void *owner, u16 kind, u16 group, u16 id);
@@ -106,7 +106,7 @@ void Item_FollowBoneBasis(Character *o, void *fx, s32 bone);
 void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Enemy *o, u8 *counter);
 
 typedef struct { u8 unk0[24]; void *tasks[2]; u8 unk20[8]; u8 count; } CurveJobWork;
-extern u32 D_0048AD90[];
+extern u32 gEventFlags[];
 typedef struct { u8 unk0[2]; u8 serial; u8 tgtKind; u8 tgtId; u8 tgtParentKind; u8 tgtParentId; } HitSendLog;
 typedef struct {
     u8 unk0[44]; u8 atkKind; u8 atkId;
@@ -161,17 +161,17 @@ extern u8 D_00363950[];
 extern f32 D_00239D20;
 extern f32 D_00239D24;
 void build_render_work_matrix_from_short_angles_and_position_candidate(Enemy *t);
-extern u8 D_0071A000[];
+extern u8 gNetMsg[];
 extern u8 D_0071A001[];
 extern u8 D_0071A003[];
 extern u8 D_0071A004[];
 extern u8 D_0071A008[];
 
-void func_0055F870(Enemy *e);
+void Effect_RunSparkStep(Enemy *e);
 void *create_callback_task(void *owner, void *fn);
 u8 resolve_resource_byte_id_table32(u8 id);
-void tick_bound_model_slot_fixed_vertical_curve_with_audio_aa_candidate(void *t);
-void Mat_BuildBasisZY(void *m, const void *dir, const void *up);
+void Task_LiftRoomModelWithSound(void *t);
+void Mat_MakeBasisZAxisZY(void *m, const void *dir, const void *up);
 void flmatMakeLookAt(void *m, const void *eye, const void *at, const void *up);
 void spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(
     Character *owner, f32 *m, Vec3 *pos, s32 kind);
@@ -189,6 +189,6 @@ void Npc_SendRouteArrivePacket(void *rec, s32 node, s32 place, s32 aux);
 void Eff_StepParentDelayedUvGrid(Obj250L *p);
 void Eff_StepSpinShrinkFade(Obj250L *p);
 void Shot_StepDropBelowFloor(LaunchPoseWork *e);
-void Door_InitSlotProgram(u8 slot);
+void start_door_slot_program_from_zone(u8 slot);
 
 #endif

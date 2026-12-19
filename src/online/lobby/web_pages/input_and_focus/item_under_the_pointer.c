@@ -1,101 +1,84 @@
 /* BOTH GAMES | online > lobby > web pages > input and focus > item_under_the_pointer.c */
 /* NETWK.BIN: finds what the browser's pointer rests on.
-   Page_PointAt leaves the scroll bars' strips alone, then looks for the item under the pointer and gives it the
-   focus. */
+   One function, Page_PointAt (a draft that does not match yet): it leaves the scroll bars' strips alone, then looks
+   for the page item under the pointer and gives it the focus. */
 #include "common.h"
-#include "netwk_browser.h"
 #include "web_pages.h"
+#include "capcom/browser.h"
+#include "netwk_browser.h"
 
-
-/* A page item as the pointer test sees it. */
-typedef struct {
-    u8 used;                        /* 0x00 */
-    u8 unk1;
-    u8 type;                        /* 0x02 */
-    u8 unk3[5 - 3];
-    u8 enabled;                     /* 0x05 */
-    u8 unk6[0x34 - 6];
-    f32 x;                          /* 0x34 */
-    f32 y;                          /* 0x38 */
-    u8 unk3C[4];
-    f32 width;                      /* 0x40 */
-    f32 height;                     /* 0x44 */
-    u8 unk48[0x60 - 0x48];
-    u8 *text;                       /* 0x60 */
-} NetBsSpot;
-
-#define PAGE_STYLE (*(u16 *)(D_0023C090 + 0x18)) /* the page's style flags, PAGE_STYLE_* */
-#define CURSOR_X (*(s16 *)(D_0023C094 + 0x10))
-#define CURSOR_Y (*(s16 *)(D_0023C094 + 0x12))
+#define gBrowserState ((BrowserState *)D_0023C090)
+#define gBrowserSub ((BrowserSub *)D_0023C094)
 
 #ifdef NON_MATCHING /* loop registers and strength reduction differ, 152 of 160 words; try level 2 */
 /* Puts the focus on the page item under the pointer; over a scroll bar or over no item the focus stays as it was. Sets
-   the status line's state to 1 when the page has a status bar, and when no item is under the pointer. */
+   the status line to show the page's title when the page has a status bar, and when no item is under the pointer.
+   Both games. */
 void Page_PointAt(void) {
     s32 i;
 
-    if ((PAGE_STYLE & 4) >> 2) {
-        D_0023C08C->unk68E82 = 1;
+    if ((gBrowserState->style & PAGE_STYLE_STATUS_BAR) >> 2) {
+        D_0023C08C->dlgStatusState = BDLG_STATUS_TITLE;
     }
-    if ((PAGE_STYLE & 2) >> 1) {
-        if (CURSOR_X > 0x270 - *(s16 *)(D_0023C090 + 0x20)) {
+    if ((gBrowserState->style & PAGE_STYLE_VSCROLL) >> 1) {
+        if (gBrowserSub->cursorX > 0x270 - gBrowserState->marginRight) {
             return;
         }
-        if ((PAGE_STYLE & 4) >> 2) {
-            if (CURSOR_Y > 0x19C - *(s16 *)(D_0023C090 + 0x1C) && CURSOR_Y < 0x1AC) {
+        if ((gBrowserState->style & PAGE_STYLE_STATUS_BAR) >> 2) {
+            if (gBrowserSub->cursorY > 0x19C - gBrowserState->marginBottom && gBrowserSub->cursorY < 0x1AC) {
                 return;
             }
-        } else if (CURSOR_Y > 0x1B0 - *(s16 *)(D_0023C090 + 0x1C)
-                   && CURSOR_Y < 0x1C0 - *(s16 *)(D_0023C090 + 0x1C)) {
+        } else if (gBrowserSub->cursorY > 0x1B0 - gBrowserState->marginBottom
+                   && gBrowserSub->cursorY < 0x1C0 - gBrowserState->marginBottom) {
             return;
         }
     }
-    for (i = 0; i < 500; i++) {
-        NetBsSpot *item = (NetBsSpot *)D_0023C08C->unk5FFC0[i];
+    for (i = 0; i < PAGE_OBJ_COUNT; i++) {
+        BrowserObj *item = (BrowserObj *)D_0023C08C->pageObj[i];
         f32 dx;
         f32 dy;
 
         if (item == NULL) {
             break;
         }
-        if (item->used == 0) {
+        if (item->active == 0) {
             continue;
         }
-        dx = item->x - *(s32 *)(D_0023C090 + 4);
-        if (CURSOR_X < dx) {
+        dx = item->x - gBrowserState->x;
+        if (gBrowserSub->cursorX < dx) {
             continue;
         }
-        if (!(CURSOR_X <= item->width + dx)) {
+        if (!(gBrowserSub->cursorX <= item->w + dx)) {
             continue;
         }
-        dy = item->y - *(s32 *)(D_0023C090 + 8);
-        if (CURSOR_Y <= dy) {
+        dy = item->y - gBrowserState->y;
+        if (gBrowserSub->cursorY <= dy) {
             continue;
         }
-        if (!(CURSOR_Y < item->height + dy)) {
+        if (!(gBrowserSub->cursorY < item->h + dy)) {
             continue;
         }
-        switch (item->type) {
-        case 2:
-        case 0x11:
-        case 0x12:
-            if (*item->text != 0) {
+        switch (item->kind) {
+        case PAGE_OBJ_LINK:
+        case PAGE_OBJ_STRUCK:
+        case PAGE_OBJ_UNDERLINED:
+            if (*item->s1 != 0) {
                 D_0023C08C->focus = i;
                 return;
             }
             break;
-        case 0xD:
-            if ((item->used == 3 || item->used == 5) && item->enabled != 0) {
+        case PAGE_OBJ_IMAGE:
+            if ((item->active == PAGE_IMG_MAP || item->active == PAGE_IMG_INPUT) && item->sub != 0) {
                 D_0023C08C->focus = i;
                 return;
             }
             break;
-        case 6:
-        case 7:
+        case PAGE_OBJ_TEXT_INPUT:
+        case PAGE_OBJ_PASSWORD:
             D_0023C08C->focus = i;
             return;
         }
     }
-    D_0023C08C->unk68E82 = 1;
+    D_0023C08C->dlgStatusState = BDLG_STATUS_TITLE;
 }
 #endif

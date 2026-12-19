@@ -61,7 +61,7 @@ extern FlTexture flTexture[0x100];     /* textures */
 extern FlTexture gPalRecs[0x100];     /* palettes */
 extern FlVramNode flVramControl[0x200];
 extern FlVramNode *flVramList;          /* first allocation */
-extern s32 D_0023BA68;                  /* VRAM nodes in use */
+extern s32 gVramNodeCount;                  /* VRAM nodes in use */
 extern s16 D_00281DF8;                  /* first VRAM block for textures */
 
 s32 Tex_CreateFromTim2(Tim2File *tim, u32 owner);

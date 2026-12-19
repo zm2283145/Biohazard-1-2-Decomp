@@ -4,7 +4,7 @@
 #include "actor.h"
 
 /* A character someone plays: ours, the other players', and the partners the computer runs. Eight of them, four players
-   and four spare, in D_00476DD0. The end of the struct is the computer partner's thinking (SINGLE.BIN). */
+   and four spare, in gPlayers. The end of the struct is the computer partner's thinking (SINGLE.BIN). */
 #define ACTOR Character
 typedef struct Character {
 #define ACTOR_MODEL ObjModel
@@ -33,7 +33,12 @@ typedef struct Character {
 #endif
     s32 talkWait;                    /* 0xDB0 / 0xDC0: frames before it may talk again */
     s32 talkEntry;                   /* 0xDB4 / 0xDC4: the talk entry it says */
-    u8 unkDB8[0x4];
+    union {
+        u8 unkDB8[0x4];
+        struct {
+            s32 unk_DB8;             /* 0xDB8 / 0xDC8 */
+        };
+    };
     s16 talkTime;                    /* 0xDBC / 0xDCC: frames left of the speech */
     s16 unkDBE;                      /* 0xDBE / 0xDCE */
     s8 talkPicked;                   /* 0xDC0 / 0xDD0 */
@@ -64,7 +69,9 @@ typedef struct Character {
     u8 wayStep;                      /* 0xFB8 / 0xFD4 */
     u8 unkFB9[0x13];
     u8 unkFCC;                       /* 0xFCC / 0xFE8 */
-    u8 unkFCD[0xF];
+    u8 unkFCD[7];
+    s16 unkFD4;                      /* 0xFD4 / 0xFF0 */
+    u8 unkFD6[6];
     f32 walkGoal[3];                 /* 0xFDC / 0xFF8: (way 1) where it walks to */
 #ifdef VERSION_F1
     u8 unk_FE8[0x8];
@@ -100,12 +107,13 @@ typedef struct Character {
     u16 stepFrames;                  /* 0x1044 / 0x1060: a step's frame count */
     u8 unk1046[0x2];
     u32 aiFlags;                     /* 0x1048 / 0x1064 */
-    u8 unk_104C[0x8];
+    u8 unk_104C[6];
+    u16 unk1052;                     /* 0x1052 / 0x106E */
     /* 0x1054 / 0x1070: how it moves (1, 2, 8, 9: climbing...); the zone in the high byte */
     u16 moveWay;
     u16 unk1056;                     /* 0x1056 / 0x1072 */
     u16 goalRoom;                    /* 0x1058 / 0x1074: the room it heads for */
-    s8 unk105A;                      /* 0x105A / 0x1076 */
+    s8 navResult;                      /* 0x105A / 0x1076 */
     u8 unk105B;                      /* 0x105B / 0x1077 */
     u8 unk105C[0x4];
     s32 unk1060;                     /* 0x1060 / 0x107C: frames left */
@@ -116,14 +124,14 @@ typedef struct Character {
     struct Character *watched;       /* 0x1068 / 0x1084: the character it watches */
     u8 dangerNear;                   /* 0x106C / 0x1088: how near the nearest dangerous enemy is (0 to 2, 3 none) */
     u8 prevDangerNear;               /* 0x106D / 0x1089 */
-    s8 dangerEnemy;                  /* 0x106E / 0x108A: that enemy (D_003FFCA0 index, -1 none) */
+    s8 dangerEnemy;                  /* 0x106E / 0x108A: that enemy (gEnemyPool index, -1 none) */
     u8 prevMotionKind;               /* 0x106F / 0x108B: motionKind last frame */
-    u16 unk1070;                     /* 0x1070 / 0x108C */
+    u16 holdTimer;                     /* 0x1070 / 0x108C */
     u16 remarkWait;                  /* 0x1072 / 0x108E: frames to the next idle remark */
     s8 unk1074;                      /* 0x1074 / 0x1090 */
     u8 unk1075;                      /* 0x1075 / 0x1091 */
     u8 unk1076;                      /* 0x1076 / 0x1092: unk1075 last frame */
-    u8 inDanger;                     /* 0x1077 / 0x1093: (by D_00838CD0) */
+    u8 inDanger;                     /* 0x1077 / 0x1093: (by gDangerRules) */
 #ifdef VERSION_F2
     u8 f2_unk1094[0x4];
 #endif
@@ -151,9 +159,9 @@ typedef struct Character {
 #endif
     u8 itemPlace;                    /* 0x1094 / 0x10AE: where the item is */
     u8 itemFound;                    /* 0x1095 / 0x10AF */
-    u16 unk1096;                     /* 0x1096 / 0x10B0 */
+    u16 inventoryEvents;                     /* 0x1096 / 0x10B0 */
 #ifdef VERSION_F2
-    u8 f2_unk10B2[0x2];
+    u16 f2_unk_10B2;                 /* 0x10B2 */
     u16 unk10B4;                     /* 0x10B4 (File 2 only): set: busy */
     u8 f2_unk10B6[0x4];
     u16 unk10BA;                     /* 0x10BA (File 2 only): 0x100: no healing */
@@ -164,7 +172,7 @@ typedef struct Character {
     s32 unk109C;                     /* 0x109C / 0x10C0 */
     s32 unk10A0;                     /* 0x10A0 / 0x10C4 */
 #ifdef VERSION_F2
-    u8 f2_unk10C8[0x4];
+    s32 f2_unk_10C8;                 /* 0x10C8 */
 #endif
     u32 stuckTime;                   /* 0x10A4 / 0x10CC: frames stuck */
     s8 unk10A8;                      /* 0x10A8 / 0x10D0 */
@@ -175,7 +183,13 @@ typedef struct Character {
     u8 weightsNow[8];                /* 0x10B8 / 0x10E0: for the moment */
     u8 weightsItem[8];               /* 0x10C0 / 0x10E8: and a third set; (the name is a guess) */
     u8 weights[8];                   /* 0x10C8 / 0x10F0: their sum */
-    u8 unk10D0[VER(0x10, 0x8)];
+#ifdef VERSION_F2
+    u8 unk10D0[8];
+#else
+    u8 unk10D0[4];
+    u16 unk10D4;                     /* 0x10D4 */
+    u8 unk10D6[10];
+#endif
         };
         /* <old names>: the old struct, until no file uses its names (old_names/drawobjfull.h) */
         struct {

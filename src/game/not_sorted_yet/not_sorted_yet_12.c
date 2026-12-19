@@ -11,13 +11,11 @@
 #include "options.h"
 #include "thing.h"
 #include "vu0.h"
-#include "shot_pose.h"
 
 /* File 2's names for the same functions and data. */
 #ifdef VERSION_F2
 #define D_00341EB0 func_00341EB0
 #define select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390 select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30
-#define D_00343030 func_00343030
 #define configure_all_animation_tracks_from_category_motion_descriptor_candidate func_0057CC60
 #endif
 
@@ -106,57 +104,56 @@ typedef struct {
 
 extern f32 D_00239D50;
 extern f32 D_00239D58;
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 extern f32 D_00239D74;
 extern f32 D_00239D78;
 extern f32 D_00239D7C;
-extern Material D_004BEEF0[];
+extern Material gMaterials[];
 extern f32 D_00239D14;
 extern f32 D_00239D18;
 extern s8 D_006D56E8[][5];
 extern s8 D_006D56E9[][5];
 extern s8 D_006D56EA[][5];
-extern s16 D_0023BDA4;
+extern s16 gFreeShotCount;
 extern u8 D_00341EB0[];
 extern s32 D_006D5690[];
 extern f32 D_00239D1C;
-extern u8 D_00343030[];
+extern u8 Effect_DrawQueuedPart[];
 
-s32 func_00340940(Zone *z, s32 *xz, s32 n);
+s32 Polygon_ContainsPointInt();
 void dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(Zone *z);
 u16 random_number(s32 n);
-Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-                                                                       s32 variant, s32 flags, void *update);
+Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
 void func_00542D00(Obj250L *e);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(void *w);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void add_rotated_local_velocity_to_pose_work_xyz(void *w);
-Obj250L *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-                                                                               s32 variant, s32 flags);
+Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
-void set_render_work_and_children_three_float_parameter_override_candidate(Obj250L *p, f32 r, f32 g, f32 b);
+void Effect_SetTint(Obj250L *p, f32 r, f32 g, f32 b);
 void sample_parent_bound_effect_then_hold_fade_and_emit_type1e_parent_particles(Obj250L *e);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, s32 a, s32 b);
 void func_00554740(Obj250L *p, s32 k, s32 b, DrawObjFull *owner);
 void set_three_model_instance_scale_fields(void *o, f32 x, f32 y, f32 z);
-Obj250L *create_render_work_for_resolved_resource_candidate(s16 id);
+Obj250L *Effect_AllocForId(s16 id);
 void func_00548520(s32 owner, void *w, s32 a, s32 b, s32 c);
 void select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(DrawObjFull *o, s32 motion, f32 start);
 void update_effect_subrecords_candidate(Obj250L *p);
-Shot *func_00551E30(s32 last);
+Shot *Shot_Alloc(s32 last);
 void Shot_Update(Shot *s);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(DrawObjFull *o, s16 motion, f32 start,
                                                                               f32 blend);
 
 /* Finds the first live zone of kind 0x83 and the given sub-kind and, if the point is outside its outline, notes who
-   set it off and runs its function; the search stops there either way. */
+   set it off and runs its function; the search stops there either way.
+   Both games. */
 void dispatch_first_proxy_outside_polygon(const f32 *point, void *who, u8 subKind) {
     s32 xz[2];
     Zone *z;
 
     xz[0] = point[0];
     xz[1] = point[2];
-    z = D_0023BD90;
+    z = gZoneList;
     while (z != NULL) {
         if (z->kind != 0x83) {
             z = z->next;
@@ -170,7 +167,7 @@ void dispatch_first_proxy_outside_polygon(const f32 *point, void *who, u8 subKin
             z = z->next;
             continue;
         }
-        if (func_00340940(z, xz, 4) == 0) {
+        if (Polygon_ContainsPointInt(z, xz, 4) == 0) {
             z->who = who;
             dispatch_linked_collision_proxy_callback_from_type_high_bit_candidate(z);
         }
@@ -179,27 +176,29 @@ void dispatch_first_proxy_outside_polygon(const f32 *point, void *who, u8 subKin
 }
 
 /* Spawns three to six small effects (id 0xB9) at a point, each with a random start of 0 to 7 frames, hanging 5 units
-   above the source's height and following the source. */
+   above the source's height and following the source.
+   File 1 only. */
 void spawn_effect_b9_burst(DrawObjFull *src, f32 *at) {
     Obj250L *e;
     s32 i;
     s32 count = (random_number(1) & 3) + 3;
 
     for (i = 0; i < count; i++) {
-        e = create_child_render_work_and_optional_parent_matrix_candidate(0, at, 0, 0xB9, 0, 0x1A193, func_00542D00);
+        e = Effect_Spawn(0, at, 0, 0xB9, 0, 0x1A193, func_00542D00);
         if (e != NULL) {
             e->kind = 0xB;
             e->unk4 = 0x80;
             e->unk5 = 3;
-            e->unk1 = 0;
-            e->unkE8 = 5.0f + src->unk38[1];
-            e->unkC = random_number(1) & 7;
+            e->visible = 0;
+            e->unkE8 = 5.0f + src->pos[1];
+            e->timer0 = random_number(1) & 7;
             e->target = src;
         }
     }
 }
 
-/* Lifts a pose work for 3 seconds (or until it is hit) with a growing speed, then releases it. */
+/* Lifts a pose work for 3 seconds (or until it is hit) with a growing speed, then releases it.
+   Both games. */
 void tick_rising_pose_work(RisingWork *w) {
     switch (w->state) {
     case 0:
@@ -207,7 +206,7 @@ void tick_rising_pose_work(RisingWork *w) {
         w->visible = 1;
         w->speed = D_00239D50;
         w->accel = D_00239D58;
-        w->timer = 0x3C / D_0023BF7C * 3;
+        w->timer = 0x3C / gFrameStep * 3;
     case 1:
         w->pos[1] += w->speed;
         w->speed += w->accel;
@@ -221,7 +220,8 @@ void tick_rising_pose_work(RisingWork *w) {
 }
 
 /* When the target is within step + slack of the start, writes the step vector toward it (the unit direction times
-   step) and returns 1; otherwise returns 0. */
+   step) and returns 1; otherwise returns 0.
+   File 1 only. */
 s32 step_toward_point(const f32 *from, const f32 *to, f32 *out, f32 step, f32 slack) {
     f32 dir[3];
 
@@ -239,7 +239,8 @@ s32 step_toward_point(const f32 *from, const f32 *to, f32 *out, f32 step, f32 sl
 }
 
 /* Throws a pose work out turned by its own number of quarter turns and lets it fall with a growing speed until it
-   reaches the floor, where it settles and is released. */
+   reaches the floor, where it settles and is released.
+   Both games. */
 void tick_falling_pose_work(FallingWork *w) {
     Mat44 unused;
     u8 kind;
@@ -272,55 +273,57 @@ void tick_falling_pose_work(FallingWork *w) {
 }
 
 /* Puts three linked effects at 5 units above an actor: 0x74 turned a quarter turn from its heading and bound to the
-   actor, and 0x72 and 0x73 unturned, numbered 0, 1 and 2, each with the same colour override. */
+   actor, and 0x72 and 0x73 unturned, numbered 0, 1 and 2, each with the same colour override.
+   Both games. */
 void spawn_linked_effects_72_73_74(DrawObjFull *o) {
     f32 at[3];
     Mat44 m;
     Obj250L *e;
 
-    *(Vec3 *)at = *(Vec3 *)o->unk38;
+    *(Vec3 *)at = *(Vec3 *)o->pos;
     at[1] += 5.0f;
     flmatInit(m.m[0]);
     func_00340310(0x4000, o->unk92, 0, &m);
-    e = create_child_render_work_and_optional_parent_matrix_candidate(
+    e = Effect_Spawn(
         &m, at, 0xFF, 0x74, 0, 0x1A193, sample_parent_bound_effect_then_hold_fade_and_emit_type1e_parent_particles);
     if (e != NULL) {
         e->unk4 = 0;
         e->target = o;
-        set_render_work_and_children_three_float_parameter_override_candidate(e, D_00239D7C, 0.0f, 0.0f);
+        Effect_SetTint(e, D_00239D7C, 0.0f, 0.0f);
     }
-    e = create_child_render_work_with_default_callback_tail_adapter_candidate(0, at, 0, 0x72, 0, 0x1A193);
+    e = Effect_SpawnStandard(0, at, 0, 0x72, 0, 0x1A193);
     if (e != NULL) {
         e->unk4 = 1;
-        set_render_work_and_children_three_float_parameter_override_candidate(e, D_00239D7C, 0.0f, 0.0f);
+        Effect_SetTint(e, D_00239D7C, 0.0f, 0.0f);
     }
-    e = create_child_render_work_with_default_callback_tail_adapter_candidate(0, at, 0, 0x73, 0, 0x1A193);
+    e = Effect_SpawnStandard(0, at, 0, 0x73, 0, 0x1A193);
     if (e != NULL) {
         e->unk4 = 2;
-        set_render_work_and_children_three_float_parameter_override_candidate(e, D_00239D7C, 0.0f, 0.0f);
+        Effect_SetTint(e, D_00239D7C, 0.0f, 0.0f);
     }
 }
 
 /* Creates three effects on an actor (resources 0x70, 0x6E and 0x6F). The first gets the second colour of the model's
    first material and the step per frame that brings the model from its start colour to it in 120 frames; the model
-   then takes the start colour. */
+   then takes the start colour.
+   Both games. */
 void create_three_model_works(DrawObjFull *o, s32 arg) {
     Obj250L *main;
     Obj250L *helper;
     Material *mat;
 
-    if ((main = create_render_work_for_resolved_resource_candidate(0x70)) != NULL) {
-        if ((helper = create_render_work_for_resolved_resource_candidate(0x6E)) != NULL) {
+    if ((main = Effect_AllocForId(0x70)) != NULL) {
+        if ((helper = Effect_AllocForId(0x6E)) != NULL) {
             func_00554740(helper, 1, arg, o);
         }
-        if ((helper = create_render_work_for_resolved_resource_candidate(0x6F)) != NULL) {
+        if ((helper = Effect_AllocForId(0x6F)) != NULL) {
             func_00554740(helper, 2, arg, o);
         }
         func_00554740(main, 0, arg, o);
-        mat = &D_004BEEF0[((Slot1468 *)o->model)->ids[0]];
-        main->unkB4[0] = mat->col2[0];
-        main->unkB4[1] = mat->col2[1];
-        main->unkB4[2] = mat->col2[2];
+        mat = &gMaterials[((Slot1468 *)o->model)->ids[0]];
+        main->velocity[0] = mat->col2[0];
+        main->velocity[1] = mat->col2[1];
+        main->velocity[2] = mat->col2[2];
         ((BurstStep *)main)->step[0] = (mat->col2[0] - D_00239D14) / 120.0f;
         ((BurstStep *)main)->step[1] = (mat->col2[1] - D_00239D18) / 120.0f;
         ((BurstStep *)main)->step[2] = (mat->col2[2] - D_00239D18) / 120.0f;
@@ -329,7 +332,8 @@ void create_three_model_works(DrawObjFull *o, s32 arg) {
 }
 
 /* The second falling pose work: like the first but thrown more upward (4 and 8), and it tells its owner at the
-   start. */
+   start.
+   Both games. */
 void tick_upward_falling_pose_work(FallingWork *w) {
     Mat44 unused;
     u8 kind;
@@ -364,15 +368,16 @@ void tick_upward_falling_pose_work(FallingWork *w) {
 }
 
 /* Looks up the last kind 1 zone with the given id. For a room thing (type 2) of a kind that uses fixed poses, pos
-   gets the zone's place and angle its facing turned half a circle. Returns 1 when the zone exists, else 0. */
+   gets the zone's place and angle its facing turned half a circle. Returns 1 when the zone exists, else 0.
+   Both games. */
 s32 find_fixed_interaction_pose(s32 id, DrawObjFull *o, f32 *pos, s32 *angle) {
     Zone *z;
     Zone *found;
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    z = D_0023BD90;
+    z = gZoneList;
     found = NULL;
     while (z != NULL) {
         if (z->kind != 1) {
@@ -412,7 +417,8 @@ s32 find_fixed_interaction_pose(s32 id, DrawObjFull *o, f32 *pos, s32 *angle) {
 
 /* Moves an effect's local offset by its speed (which accelerates), places the effect at its position plus the offset
    turned by its own angle, and when it falls to the floor level puts it on it, turns it a quarter turn left or right
-   at random and starts its 15-frame end. */
+   at random and starts its 15-frame end.
+   File 1 only. */
 void integrate_local_effect_motion(Obj250L *e) {
     LocalMotionView *v = (LocalMotionView *)e;
     f32 turned[3];
@@ -433,18 +439,19 @@ void integrate_local_effect_motion(Obj250L *e) {
     if (e->ofs[1] <= v->floor) {
         e->ofs[1] = v->floor;
         v->angleZ = !(random_number(1) & 1) ? 0xC000 : 0x4000;
-        e->unk12 = 0xF;
-        e->unk8[0] = 2;
+        e->timer3 = 0xF;
+        e->act[0] = 2;
     }
     update_effect_subrecords_candidate(e);
 }
 
 /* Creates a shot of weapon `item` for an owner at a position, with the matrix it flies by and no end of life: its
-   kind, one byte at 0x30 and the contact descriptor come from the weapon table. */
+   kind, one byte at 0x30 and the contact descriptor come from the weapon table.
+   File 1 only. */
 void create_pose_shot(DrawObjFull *owner, f32 *matrix, f32 *pos, s32 item) {
     Shot *s;
 
-    if ((s = func_00551E30(1)) != NULL) {
+    if ((s = Shot_Alloc(1)) != NULL) {
         s->active = 1;
         s->type = 9;
         s->item = item;
@@ -453,7 +460,7 @@ void create_pose_shot(DrawObjFull *owner, f32 *matrix, f32 *pos, s32 item) {
         s->update = Shot_Update;
         s->draw = D_00341EB0;
         s->owner = owner;
-        s->unk31 = 0x40 - D_0023BDA4;
+        s->unk31 = 0x40 - gFreeShotCount;
         s->life = -1;
         *(Vec3 *)s->pos = *(Vec3 *)pos;
         s->mtx = *(Mat44 *)matrix;
@@ -466,11 +473,12 @@ void create_pose_shot(DrawObjFull *owner, f32 *matrix, f32 *pos, s32 item) {
 
 /* Creates a shot of the given kind and weapon item for an owner, with the optional position and matrix to start from
    and a life in frames, and attaches its contact descriptor (item) with the given mode; returns the shot, or 0 when
-   there is none free. */
+   there is none free.
+   Both games. */
 Shot *create_shot(DrawObjFull *owner, s32 mode, s32 kind, s32 item, f32 *matrix, f32 *pos, s32 life) {
     Shot *s;
 
-    if ((s = func_00551E30(1)) != NULL) {
+    if ((s = Shot_Alloc(1)) != NULL) {
         s->active = 1;
         s->type = 9;
         s->item = item;
@@ -479,7 +487,7 @@ Shot *create_shot(DrawObjFull *owner, s32 mode, s32 kind, s32 item, f32 *matrix,
         s->update = Shot_Update;
         s->draw = D_00341EB0;
         s->owner = owner;
-        s->unk31 = 0x40 - D_0023BDA4;
+        s->unk31 = 0x40 - gFreeShotCount;
         s->life = life;
         if (pos != NULL) {
             *(Vec3 *)s->pos = *(Vec3 *)pos;
@@ -492,24 +500,26 @@ Shot *create_shot(DrawObjFull *owner, s32 mode, s32 kind, s32 item, f32 *matrix,
     return s;
 }
 
+/* Both games. */
 static inline s32 IdS32(s32 v) {
     return v;
 }
 
 /* Starts an effect bound to a joint (by its number) of the actor it follows: visible, step 1, with a copy of the
    joint's matrix, lifted by its table value less 0 to 5, scale 1, for 15 frames. Kinds 1 and 2 get flag 1, the
-   others flags 0x21 and a height of 10. */
+   others flags 0x21 and a height of 10.
+   Both games. */
 /* match: the joint table address goes through an identity inline so the index is added first. */
 void init_model_bound_effect(Obj250L *e) {
     DrawObjFull *parent = e->target;
     ModelBoundView *v = (ModelBoundView *)e;
     f32 speed;
 
-    e->unk1 = 1;
-    e->unk8[0] = 1;
-    e->unk8[2] = 0;
-    e->unk8[3] = 0;
-    if (e->unk32[0] == 0 || e->unk12 != -1) {
+    e->visible = 1;
+    e->act[0] = 1;
+    e->act[2] = 0;
+    e->act[3] = 0;
+    if (e->unk32[0] == 0 || e->timer3 != -1) {
         speed = D_00239D1C;
         e->unkF0 = speed;
         v->speed = speed;
@@ -523,56 +533,18 @@ void init_model_bound_effect(Obj250L *e) {
     v->angle[2] = 0;
     v->angle[1] = 0;
     v->angle[0] = 0;
-    e->unkB4[2] = 1.0f;
-    e->unkB4[1] = 1.0f;
-    e->unkB4[0] = 1.0f;
-    flmatCopy(e->unk50.m[0], (*(Mat44 **)(IdS32((s32)parent->model) + (e->unk5 << 2) + 0x820))->m[0]);
-    e->mtx = &e->unk50;
+    e->velocity[2] = 1.0f;
+    e->velocity[1] = 1.0f;
+    e->velocity[0] = 1.0f;
+    flmatCopy(e->mtxCopy.m[0], (*(Mat44 **)(IdS32((s32)parent->model) + (e->unk5 << 2) + 0x820))->m[0]);
+    e->mtx = &e->mtxCopy;
     if (e->unk4 == 1 || e->unk4 == 2) {
         e->unk23E = 1;
     } else {
         e->unk23E = 0x21;
         v->height = 10.0f;
     }
-    e->unkC = 0xF;
-    e->draw = D_00343030;
+    e->timer0 = 0xF;
+    e->draw = Effect_DrawQueuedPart;
     e->owner = parent;
-}
-
-/* Launches a shot's pose effect by its owner's action, steps its velocity, and frees it once it drops below floor. */
-void Shot_StepDropBelowFloor(LaunchPoseWork *e) {
-    Enemy *o = e->owner;
-    u8 floorKind;
-
-    switch (e->step) {
-    case 0:
-        e->step++;
-        if (o->act[0] == 2 && o->act[1] == 0) {
-            Vec3 local = D_006D5628;
-            flvecApplyMat33(e->vel, &local, &o->mtx);
-        } else if (o->act[0] == 2 && o->act[1] == 2) {
-            e->vel[2] = 0.0f;
-            e->vel[1] = 0.0f;
-            e->vel[0] = 0.0f;
-        } else {
-            e->step = 0xFF;
-            e->flags115 |= 1;
-            e->timer3 = 1;
-            return;
-        }
-        e->acc[1] = D_0030659C[0] != 0 ? -1.0f : -0.5f;
-        func_00548520((s32)o, e, 0, 0, 0);
-        func_00548520((s32)o, e, 1, 0, 0);
-    case 1:
-        func_003404F0(e->pos, e->pos, e->vel);
-        e->vel[1] += e->acc[1];
-        e->floorY = Coll_GetFloorHeight(e->pos, &floorKind, 0xFF);
-        if (e->pos[1] < e->floorY) {
-            request_spatial_actor_sound_bank12(o, 9, 0);
-            e->step++;
-            e->flags115 |= 1;
-            clear_pose_work_active_and_render_flags_then_return_pool_record(e);
-        }
-        break;
-    }
 }

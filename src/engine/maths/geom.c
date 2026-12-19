@@ -8,9 +8,10 @@
 /* Headings between points. */
 
 f32 flArcTan2(f32 y, f32 x);
-extern f32 D_00239CE4;      /* (a tiny x, so the heading of straight up/down is defined) */
+extern f32 kTinyX;      /* (a tiny x, so the heading of straight up/down is defined) */
 
-/* The heading (0x10000 a turn) from a to b, in the x-z plane. */
+/* The heading (0x10000 a turn) from a to b, in the x-z plane.
+   Both games. */
 s16 func_00346C50(const f32 *a, const f32 *b);
 s16 func_00346C50(const f32 *a, const f32 *b) {
     f32 d[3];
@@ -20,21 +21,24 @@ s16 func_00346C50(const f32 *a, const f32 *b) {
     d[1] = b[1] - a[1];
     d[2] = b[2] - a[2];
     if (d[0] == 0.0f) {
-        d[0] = D_00239CE4;
+        d[0] = kTinyX;
     }
     /* match: reading d[2] through a u8 keeps d in memory, as the original does (reloaded after the stores) */
     return flConvertRtoS(flArcTan2(d[0], d[k]));
 }
 
-f32 func_00191B60(f32 x);   /* sin */
-extern f32 D_00239CEC;      /* (a turn of 0x100 in radians) */
+f32 flSin(f32 x);   /* sin */
+extern f32 D_00239CEC;      /* pi / 4: one unit is an eighth of a turn */
 
-/* sin of a 0x100-a-turn angle. */
-f32 sin_byte_angle(u8 a) {
-    return func_00191B60(D_00239CEC * (f32)(u32)a);
+#ifndef VERSION_F2
+/* sin of an angle in eighths of a turn (a * pi / 4 radians).
+   File 1 only. */
+f32 Angle_SinEighthTurns(u8 a) {
+    return flSin(D_00239CEC * (f32)(u32)a);
 }
+#endif
 
-f32 func_00341860(f32 x);
+f32 Math_SafeSqrt(f32 x);
 
 /* Three 16-bit angles (w is left as it is). */
 typedef struct {
@@ -44,10 +48,11 @@ typedef struct {
     s16 w;
 } Ang;
 
-/* The pitch (x) and heading (y) from a point to another, z 0. */
-void func_00346CD0(s16 *ang, const f32 *from, const f32 *to);
+/* The pitch (x) and heading (y) from a point to another, z 0.
+   Both games. */
+void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
 #ifdef NON_MATCHING   /* the original's frame is 0x60 with d at sp+0x50 and &d[2] in s1, set after the first test (like func_00346C50) */
-void func_00346CD0(s16 *ang, const f32 *from, const f32 *to) {
+void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to) {
     f32 d[4];
     Ang a;
     f32 h;
@@ -57,11 +62,11 @@ void func_00346CD0(s16 *ang, const f32 *from, const f32 *to) {
     d[1] = to[1] - from[1];
     d[2] = to[2] - from[2];
     if (d[0] == 0.0f) {
-        d[0] = D_00239CE4;
+        d[0] = kTinyX;
     }
-    h = func_00341860(p[0] * p[0] + p[2] * p[2]);
+    h = Math_SafeSqrt(p[0] * p[0] + p[2] * p[2]);
     if (h == 0.0f) {
-        h = D_00239CE4;
+        h = kTinyX;
     }
     a.y = flConvertRtoS(flArcTan2(p[0], p[2]));
     a.x = flConvertRtoS(flArcTan2(p[1], h));
@@ -70,16 +75,19 @@ void func_00346CD0(s16 *ang, const f32 *from, const f32 *to) {
 }
 #endif
 
-/* The angles from one character to another. */
+/* The angles from one character to another.
+   File 1 only. */
 void func_00346DE0(DrawObjFull *o, DrawObjFull *p, s16 *ang) {
     Ang a;
 
-    func_00346CD0((s16 *)&a, o->unk38, p->unk38);
+    Geom_PitchAndHeadingTo((s16 *)&a, o->pos, p->pos);
     *(Ang *)ang = a;
 }
 
-/* The angles from one character's bone to another's (their positions while they have no bones). */
-void func_00346E40(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang) {
+#ifndef VERSION_F2
+/* The angles from one character's bone to another's (their positions while they have no bones).
+   File 1 only. */
+void get_angles_between_bones(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang) {
     Ang a;
     const f32 *from;
     const f32 *to;
@@ -87,24 +95,27 @@ void func_00346E40(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang
     if (*(FlBone **)&o->model->unk0[0x820] != NULL) {
         from = ((FlBone **)&o->model->unk0[0x820])[bone]->world[3];
     } else {
-        from = o->unk38;
+        from = o->pos;
     }
     if (*(FlBone **)&p->model->unk0[0x820] != NULL) {
         to = ((FlBone **)&p->model->unk0[0x820])[pbone]->world[3];
     } else {
-        to = p->unk38;
+        to = p->pos;
     }
-    func_00346CD0((s16 *)&a, from, to);
+    Geom_PitchAndHeadingTo((s16 *)&a, from, to);
     *(Ang *)ang = a;
 }
+#endif
 
-/* Which way is shorter from heading a to heading b: 1 or -1. */
+/* Which way is shorter from heading a to heading b: 1 or -1.
+   Both games. */
 s16 get_shorter_turn_direction(s16 a, s16 b) {
     return ((b - a) & 0x8000) ? -1 : 1;
 }
 
-/* Turns *cur by step towards to: 1 once it is there. */
-s32 func_00346BB0(s16 *cur, s16 to, s16 step) {
+/* Turns *cur by step towards to: 1 once it is there.
+   Both games. */
+s32 Angle_TurnToward(s16 *cur, s16 to, s16 step) {
     s16 d = to - *cur;
 
     if ((u16)d > 0x8000) {
@@ -123,20 +134,24 @@ s32 func_00346BB0(s16 *cur, s16 to, s16 step) {
     return 0;
 }
 
-/* The heading from a to b the other way round: atan2(dx, dz). */
-u16 func_00340140(const f32 *a, const f32 *b) {
+/* The heading from a to b, atan2(dx, dz), as func_00346C50 gives it. Only the guard differs: this one swaps a zero dz
+   for kTinyX (0.0001), that one a zero dx. The difference shows only when that coordinate is exactly zero, and then by
+   about 0.0001 radians (one unit of the 65,536 to a turn), so it is not a bug.
+   Both games. */
+u16 get_yaw_between_points(const f32 *a, const f32 *b) {
     f32 x = b[0] - a[0];
     f32 z = b[2] - a[2];
 
     if (z == 0.0f) {
-        z = D_00239CE4;
+        z = kTinyX;
     }
     return flConvertRtoS(flArcTan2(x, z));
 }
 
 f32 sqrt_abs(f32 x);
 
-/* The pitch from a to b: atan2(dy, the flat distance). */
+/* The pitch from a to b: atan2(dy, the flat distance).
+   Both games. */
 u16 get_pitch_between_points(const f32 *a, const f32 *b) {
     f32 d[3];
     f32 h;
@@ -146,7 +161,7 @@ u16 get_pitch_between_points(const f32 *a, const f32 *b) {
     d[2] = b[2] - a[2];
     h = sqrt_abs(d[0] * d[0] + d[2] * d[2]);
     if (h == 0.0f) {
-        h = D_00239CE4;
+        h = kTinyX;
     }
     return flConvertRtoS(flArcTan2(d[1], h));
 }
@@ -161,8 +176,9 @@ typedef struct {
 
 extern EffectModels D_00389750;
 
-/* Which loaded effect model id is (-1: none). */
-s16 func_003426E0(s16 id) {
+/* Which loaded effect model id is (-1: none).
+   Both games. */
+s16 Effect_FindModelIndex(s16 id) {
     s32 i;
 
     for (i = 0; i < D_00389750.count; i++) {
@@ -177,7 +193,8 @@ s16 func_003426E0(s16 id) {
 
 extern RoomObjModel D_0039A3D0;
 
-/* Which of the room's object models is id (-1: none). */
+/* Which of the room's object models is id (-1: none).
+   File 1 only. */
 s16 func_00342450(s16 id) {
     s32 i;
 
@@ -192,64 +209,70 @@ s16 func_00342450(s16 id) {
 /* The effect movie asked for (id in D_00320A44), to start on the next frame (D_00320A42: 1 asked, 2 started). */
 extern u8 D_00320A42[];
 extern u16 D_00320A44[];
-void func_001CF620(u16 id);
+void load_effect_movie(s32 id);
 
 #include "options.h"
 
-extern u8 D_003209B0[0x98];
-s32 func_001CF7B0(void);
+extern u8 gMovieWork[0x98];
+void release_effect_movie(void);
 
-/* Asks for effect movie id (0x80 instead in room 0's variant 1) and lets go of the one playing; it starts on the next frame. */
-void func_003419F0(s32 id) {
-    func_001CF7B0();
-    if (D_00306590.scenario == 0 && D_00306590.unk1C == 1) {
+/* Asks for effect movie id (0x80 instead in scenario 0, room 1) and lets go of the one playing; it starts on the next frame.
+   Both games. */
+void EffectMovie_Request(s32 id) {
+    release_effect_movie();
+    if (gOptions.scenario == 0 && gOptions.room == 1) {
         id = 0x80;
     }
-    memset(D_003209B0, 0, sizeof(D_003209B0));
+    memset(gMovieWork, 0, sizeof(gMovieWork));
     D_00320A44[0] = id;
     D_00320A42[0] = 1;
 }
 
-/* Starts the movie asked for, once. */
-void func_00341A70(void) {
+/* Starts the movie asked for, once.
+   Both games. */
+void EffectMovie_StartRequested(void) {
     if (D_00320A42[0] == 1) {
-        func_001CF620(D_00320A44[0]);
+        load_effect_movie(D_00320A44[0]);
         D_00320A42[0] = 2;
     }
 }
 
-void clr_eft_work(void);
+void clear_frame_callbacks(void);
 void register_unique_render_callback_up(void (*fn)(void));
-void clear_ui_render_state_and_register(void);
+void start_message_queue(void);
 void draw_message_screen(void);
 
-void initialize_render_state_if_flag_clear(void);
-void drain_ordering_table_callback_work(void);
-void draw_gated_ui_overlay_blocks(void);
+void begin_render_pass_once(void);
+void DrawCb_RunFrame(void);
+void Backdrop_DrawBarsAndFade(void);
 
-/* The per-frame work while a message is up (installed by func_00341B20/func_00341B50). */
+/* The per-frame work while a message is up (installed by func_00341B20/func_00341B50).
+   Both games. */
 void draw_message_screen(void) {
-    initialize_render_state_if_flag_clear();
-    drain_ordering_table_callback_work();
-    draw_gated_ui_overlay_blocks();
+    begin_render_pass_once();
+    DrawCb_RunFrame();
+    Backdrop_DrawBarsAndFade();
 }
 
-/* Starts the message screen: clears the effects and installs draw_message_screen as its per-frame render callback. */
+/* Starts the message screen: clears the effects and installs draw_message_screen as its per-frame render callback.
+   File 1 only. */
 void func_00341B20(void) {
-    clr_eft_work();
+    clear_frame_callbacks();
     register_unique_render_callback_up(draw_message_screen);
-    clear_ui_render_state_and_register();
+    start_message_queue();
 }
 
-/* The same, when a message comes up (compiles to the same code as func_00341B20). */
+/* The same, when a message comes up (compiles to the same code as func_00341B20).
+   File 1 only. */
 void func_00341B50(void) {
-    clr_eft_work();
+    clear_frame_callbacks();
     register_unique_render_callback_up(draw_message_screen);
-    clear_ui_render_state_and_register();
+    start_message_queue();
 }
 
-/* out = p + s * the direction of dir. */
-void func_00340FC0(f32 s, const f32 *dir, const f32 *p, f32 *out) {
+/* out = p + s * the direction of dir.
+   Both games. */
+void Vec3_AddScaledDirection(f32 s, const f32 *dir, const f32 *p, f32 *out) {
     f32 d[4];
 
     flvecCopy(d, dir);
@@ -262,20 +285,23 @@ void func_00340FC0(f32 s, const f32 *dir, const f32 *p, f32 *out) {
 f32 flCos(f32 x);
 extern f32 D_00239CD4;          /* 2 pi / 65536 */
 
-f32 func_00191B60(f32 x);
+f32 flSin(f32 x);
 
-/* The sine of a game angle (0x10000 a turn). */
+/* The sine of a game angle (0x10000 a turn).
+   File 1 only. */
 f32 func_003400C0(u16 a) {
-    return func_00191B60(D_00239CD4 * (u32)a);
+    return flSin(D_00239CD4 * (u32)a);
 }
 
-/* The cosine of a 16-bit angle. */
+/* The cosine of a 16-bit angle.
+   File 1 only. */
 f32 func_00340100(u16 a) {
     return flCos(D_00239CD4 * (u32)a);
 }
 
-/* The point on the line through a and b nearest p. */
-void func_00341140(const f32 *a, const f32 *b, const f32 *p, f32 *out) {
+/* The point on the line through a and b nearest p.
+   Both games. */
+void find_nearest_point_on_line_3d(const f32 *a, const f32 *b, const f32 *p, f32 *out) {
     f32 dx = b[0] - a[0];
     f32 dy = b[1] - a[1];
     f32 dz = b[2] - a[2];
@@ -288,7 +314,8 @@ void func_00341140(const f32 *a, const f32 *b, const f32 *p, f32 *out) {
     out[2] = a[2] + dz * t;
 }
 
-/* The point on the line through a and b nearest p (x, z pairs). */
+/* The point on the line through a and b nearest p (x, z pairs).
+   Both games. */
 void find_nearest_point_on_line(const f32 *a, const f32 *b, const f32 *p, f32 *out) {
     f32 dx = b[0] - a[0];
     f32 dz = b[1] - a[1];
@@ -301,13 +328,14 @@ void find_nearest_point_on_line(const f32 *a, const f32 *b, const f32 *p, f32 *o
 
 void PointToPoint(f32 *out, const f32 *a, const f32 *b);
 
-/* Whether the segment a-b passes within r of p. */
-s32 func_00341050(f32 r, const f32 *a, const f32 *b, const f32 *p) {
+/* Whether the segment a-b passes within r of p.
+   Both games. */
+s32 Segment_IsNearPoint(f32 r, const f32 *a, const f32 *b, const f32 *p) {
     f32 u[4];
     f32 w[4];
     f32 q[4];
 
-    func_00341140(a, b, p, q);
+    find_nearest_point_on_line_3d(a, b, p, q);
     if (flvecCalcDistance(q, p) > r) {
         return 0;
     }
@@ -322,7 +350,8 @@ s32 func_00341050(f32 r, const f32 *a, const f32 *b, const f32 *p) {
     return flvecCalcDistance(b, p) < r;
 }
 
-/* Moves b towards a until neither its x nor its z is below 0 (then clamps them). */
+/* Moves b towards a until neither its x nor its z is below 0 (then clamps them).
+   Both games. */
 void pull_point_into_positive_xz(const f32 *a, f32 *b) {
     f32 t;
     f32 d;
@@ -357,8 +386,9 @@ void pull_point_into_positive_xz(const f32 *a, f32 *b) {
     }
 }
 
-/* A matrix whose y axis is up and z axis points from to towards from (x = z across y). */
-void func_00341460(const f32 *up, const f32 *from, const f32 *to, f32 *m) {
+/* A matrix whose y axis is up and z axis points from to towards from (x = z across y).
+   Both games. */
+void Mtx_MakeFacing(const f32 *up, const f32 *from, const f32 *to, f32 *m) {
     f32 z[4];
     f32 x[4];
 
@@ -388,8 +418,9 @@ void func_00341460(const f32 *up, const f32 *from, const f32 *to, f32 *m) {
 void bezier_point_xz(f32 t, const f32 *a, const f32 *b, const f32 *c, f32 *out);
 void sub_xz(f32 *out, const f32 *a, const f32 *b);
 
-/* Eases from a to b: y at t along the curve (0, 0) (1 - h, h) (1, 1), h = (1 + k) / 2. */
-f32 func_00341550(f32 a, f32 b, f32 t, f32 k) {
+/* Eases from a to b: y at t along the curve (0, 0) (1 - h, h) (1, 1), h = (1 + k) / 2.
+   Both games. */
+f32 Math_EaseBetween(f32 a, f32 b, f32 t, f32 k) {
     f32 p0[2];
     f32 p1[2];
     f32 p2[2];
@@ -404,8 +435,9 @@ f32 func_00341550(f32 a, f32 b, f32 t, f32 k) {
     return a + out[1] * (b - a);
 }
 
-/* The point at t on the quadratic Bezier curve a b c (out). */
-void func_003415E0(f32 t, const f32 *a, const f32 *b, const f32 *c, f32 *out) {
+/* The point at t on the quadratic Bezier curve a b c (out).
+   Both games. */
+void bezier_point_xyz(f32 t, const f32 *a, const f32 *b, const f32 *c, f32 *out) {
     f32 d[4];
     f32 p[4];
     f32 q[4];
@@ -424,7 +456,8 @@ void func_003415E0(f32 t, const f32 *a, const f32 *b, const f32 *c, f32 *out) {
     out[2] = p[2] + d[2] * t;
 }
 
-/* The same in two dimensions. */
+/* The same in two dimensions.
+   Both games. */
 void bezier_point_xz(f32 t, const f32 *a, const f32 *b, const f32 *c, f32 *out) {
     f32 d[2];
     f32 p[2];
@@ -441,7 +474,9 @@ void bezier_point_xz(f32 t, const f32 *a, const f32 *b, const f32 *c, f32 *out) 
     out[1] = p[1] + d[1] * t;
 }
 
-/* out = a - b */
+/* out = a - b (all three parts)
+   Both games. */
+/* match: VU0 (coprocessor 2) vector instructions, which the compiler does not emit from C, so inline asm. */
 void PointToPoint(f32 *out, const f32 *a, const f32 *b) {
     f32 vb[4];
     f32 va[4];
@@ -460,7 +495,9 @@ void PointToPoint(f32 *out, const f32 *a, const f32 *b) {
 }
 
 void sub_xz(f32 *out, const f32 *a, const f32 *b);
-/* out = a - b (x, z). */
+/* out = a - b (x, z).
+   Both games. */
+/* match: VU0 (coprocessor 2) vector instructions, which the compiler does not emit from C, so inline asm. */
 void sub_xz(f32 *out, const f32 *a, const f32 *b) {
     f32 vb[4];
     f32 va[4];
@@ -479,7 +516,9 @@ void sub_xz(f32 *out, const f32 *a, const f32 *b) {
     out[1] = vb[1];
 }
 
-/* out = a + b */
+/* out = a + b
+   Both games. */
+/* match: VU0 (coprocessor 2) vector instructions, which the compiler does not emit from C, so inline asm. */
 void func_003404F0(f32 *out, const f32 *a, const f32 *b) {
     f32 va[4];
     f32 vb[4];
@@ -497,8 +536,10 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b) {
     *(Vec3 *)out = *(Vec3 *)va;
 }
 
-/* out = a - b */
-void func_00340560(f32 *out, const f32 *a, const f32 *b) {
+/* out = a - b
+   Both games. */
+/* match: VU0 (coprocessor 2) vector instructions, which the compiler does not emit from C, so inline asm. */
+void Vec3_Sub(f32 *out, const f32 *a, const f32 *b) {
     f32 va[4];
     f32 vb[4];
     f32 *pa = va;
@@ -515,8 +556,10 @@ void func_00340560(f32 *out, const f32 *a, const f32 *b) {
     *(Vec3 *)out = *(Vec3 *)va;
 }
 
-/* out = v * s */
-void func_003405D0(f32 *out, const f32 *v, f32 s) {
+/* out = v * s
+   Both games. */
+/* match: VU0 (coprocessor 2) vector instructions, which the compiler does not emit from C, so inline asm. */
+void Vec3_Scale(f32 *out, const f32 *v, f32 s) {
     f32 vv[4];
     f32 *pv = vv;
 
@@ -533,13 +576,15 @@ void func_003405D0(f32 *out, const f32 *v, f32 s) {
 
 /* Point-in-polygon tests in the x-z plane (points are (x, z) pairs). */
 
-/* Twice the signed area of the triangle a, b, c. */
+/* Twice the signed area of the triangle a, b, c.
+   Both games. */
 f32 get_triangle_area_x2(const f32 *a, const f32 *b, const f32 *c) {
     return (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
 }
 
 /* Whether p is in the triangle a, b, c: 1 when it is and the triangle turns clockwise, 2 when
-   it is and it turns the other way, 0 when not (or it is flat). */
+   it is and it turns the other way, 0 when not (or it is flat).
+   Both games. */
 // src: MH1 0x00120A00
 u8 NormalClipCheckF3(const f32 *a, const f32 *b, const f32 *c, const f32 *p) {
     f32 t = get_triangle_area_x2(a, b, c);
@@ -569,8 +614,9 @@ u8 NormalClipCheckF3(const f32 *a, const f32 *b, const f32 *c, const f32 *p) {
 }
 
 /* Whether p is inside the n-sided polygon poly: fans it into triangles from the first point and counts the ones p is in,
-   by their winding against the polygon's. */
-s32 func_00340C50(const f32 (*poly)[2], const f32 *p, s32 n) {
+   by their winding against the polygon's.
+   Both games. */
+s32 Polygon_ContainsPoint(const f32 (*poly)[2], const f32 *p, s32 n) {
     s32 area = 0;
     s32 i;
     s8 score;
@@ -606,7 +652,8 @@ s32 func_00340C50(const f32 (*poly)[2], const f32 *p, s32 n) {
 
 /* Point-in-polygon tests on x-z integer points (a zone's corners). */
 
-/* The cross product of b - a and c - a: > 0 when c is to the left of a to b. */
+/* The cross product of b - a and c - a: > 0 when c is to the left of a to b.
+   Both games. */
 s32 get_turn_side(const s32 *a, const s32 *b, const s32 *c) {
     s32 az = a[1];
     s32 ax = a[0];
@@ -619,7 +666,8 @@ s32 get_turn_side(const s32 *a, const s32 *b, const s32 *c) {
 }
 
 /* Whether p is in the triangle a b c: 1 inside a clockwise one, 2 an anticlockwise one, 0 not
-   (or a degenerate one). */
+   (or a degenerate one).
+   Both games. */
 s32 test_point_in_triangle(const s32 *a, const s32 *b, const s32 *c, const s32 *p) {
     s32 s = get_turn_side(a, b, c);
 
@@ -651,8 +699,9 @@ s32 test_point_in_triangle(const s32 *a, const s32 *b, const s32 *c, const s32 *
 }
 
 /* Whether p is in the polygon of n points pts (x, z pairs): fans it into triangles from the
-   first point and counts the ones p is in, by their winding against the polygon's. */
-s32 func_00340940(s32 (*pts)[2], const s32 *p, s32 n) {
+   first point and counts the ones p is in, by their winding against the polygon's.
+   Both games. */
+s32 Polygon_ContainsPointInt(s32 (*pts)[2], const s32 *p, s32 n) {
     s32 j = 0;
     s32 i;
     s8 score;
@@ -683,14 +732,16 @@ s32 func_00340940(s32 (*pts)[2], const s32 *p, s32 n) {
     return score > 0;
 }
 
-s32 func_00340DB0(s32 (*pts)[2], const s32 *p, s32 n, f32 r);
-/* match: p[i] - v as a helper: it fixes the order the original loads the two operands in. */
+s32 Polygon_IsPointInsideOrNear(s32 (*pts)[2], const s32 *p, s32 n, f32 r);
+/* match: p[i] - v as a helper: it fixes the order the original loads the two operands in.
+   Both games. */
 static inline f32 coord_minus(f32 *p, s32 i, f32 v) {
     return p[i] - v;
 }
 
-/* Whether p is in the 4-point polygon pts or within r of one of its edges. */
-s32 func_00340DB0(s32 (*pts)[2], const s32 *p, s32 n, f32 r) {
+/* Whether p is in the 4-point polygon pts or within r of one of its edges.
+   Both games. */
+s32 Polygon_IsPointInsideOrNear(s32 (*pts)[2], const s32 *p, s32 n, f32 r) {
     f32 pf[2];
     f32 a[2];
     f32 b[2];
@@ -699,7 +750,7 @@ s32 func_00340DB0(s32 (*pts)[2], const s32 *p, s32 n, f32 r) {
     f32 w[2];
     s32 i;
 
-    if (func_00340940(pts, p, n) == 1) {
+    if (Polygon_ContainsPointInt(pts, p, n) == 1) {
         return 1;
     }
     r = r * r;
@@ -728,14 +779,16 @@ s32 func_00340DB0(s32 (*pts)[2], const s32 *p, s32 n, f32 r) {
     return 0;
 }
 
-/* The per-frame turn from heading from to heading to over n frames (the short way round). */
-s16 func_00346F20(u16 from, u16 to, s16 n) {
+/* The per-frame turn from heading from to heading to over n frames (the short way round).
+   Both games. */
+s16 Angle_GetTurnStep(u16 from, u16 to, s16 n) {
     return (s16)(to - from) / n;
 }
 
 void PointToPoint(f32 *out, const f32 *a, const f32 *b);
 
-/* The unit normal of triangle b a p (p - b across a - b) into out; 0 when it is flat. */
+/* The unit normal of triangle b a p (p - b across a - b) into out; 0 when it is flat.
+   Both games. */
 // src: MH1-SYM 0x001208D0
 s32 UnitNormalVectorCCW(const f32 *a, const f32 *b, const f32 *p, f32 *out) {
     f32 u[4];
@@ -748,7 +801,8 @@ s32 UnitNormalVectorCCW(const f32 *a, const f32 *b, const f32 *p, f32 *out) {
     return flvecCalcLength(out) != 0.0f;
 }
 
-/* The unit normal of triangle a b c ((b - c) across (a - c)) into out; 0 when it is flat. */
+/* The unit normal of triangle a b c ((b - c) across (a - c)) into out; 0 when it is flat.
+   File 1 only. */
 s32 get_triangle_normal(const f32 *a, const f32 *b, const f32 *c, f32 *out) {
     f32 u[4];
     f32 w[4];
@@ -760,14 +814,16 @@ s32 get_triangle_normal(const f32 *a, const f32 *b, const f32 *c, f32 *out) {
     return flvecCalcLength(out) != 0.0f;
 }
 
-/* x with its fraction dropped (towards 0). */
+/* x with its fraction dropped (towards 0).
+   Both games. */
 f32 truncate_float(f32 x) {
     return (s32)x;
 }
 
 void func_001CF5A0(void);
 
-/* The angle between the x axis and where the matrix m turns it. */
+/* The angle between the x axis and where the matrix m turns it.
+   Both games. */
 u16 get_matrix_yaw(const f32 *m) {
     f32 out[3];
     f32 axis[3];
@@ -785,20 +841,22 @@ u16 get_matrix_yaw(const f32 *m) {
     return flConvertRtoS(flArcTan2(sqrt_abs(one - c * c), c));
 }
 
-/* Passes on to func_001CF5A0, which sets render state 4 from D_00320A34. */
+/* Passes on to func_001CF5A0, which sets render state 4 from D_00320A34.
+   Both games. */
 void func_003419E0(void) {
     func_001CF5A0();
 }
 void flSetRenderState(s32 cmd, u32 arg);
 
-/* Whether pos is on the screen (640 x 448, depth 0-1). */
-s32 func_00346F60(const f32 *pos);
-/* match: without constant propagation at level 4 each failed test fills its branch with a move of 0; plain
-   -O3 leaves those delay slots empty. */
+s32 Camera_IsPointOnScreen(const f32 *pos);
 #pragma push
 #pragma opt_propagation off
+/* match: without constant propagation at level 4 each failed test fills its branch with a move of 0; plain
+   -O3 leaves those delay slots empty. */
 #pragma optimization_level 4
-s32 func_00346F60(const f32 *pos) {
+/* Whether pos is on the screen (640 x 448, depth 0-1).
+   Both games. */
+s32 Camera_IsPointOnScreen(const f32 *pos) {
     Mat44 m;
     f32 v[4];
 

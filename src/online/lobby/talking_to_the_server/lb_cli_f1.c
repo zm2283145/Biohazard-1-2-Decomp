@@ -9,7 +9,8 @@
 
 extern char PlazaInfo[];
 
-/* Stores the status byte of the room the server has just told about in that room's PlazaInfo entry. */
+/* Stores the status byte of the room the server has just told about in that room's PlazaInfo entry.
+   File 1 only. */
 // src: MH1-SYM 0x005C1530
 void CallBack_Event_RoomStatus(void) {
     u16 sp1E;

@@ -13,10 +13,10 @@ extern NetConnInfo PppStatusv;   /* the PPP status read when the session starts 
 /* +4: the session's socket (-1: none); the lobby code reaches the same word through a symbol of its own */
 extern u8 ConnWork[0x2C];
 extern NetDevice *CurDevice;
-extern s32 D_0023BC30;          /* the first DNS server set by hand (0: none) */
-extern s32 D_0023BC2C;          /* the second */
-extern char D_0031FA70[0x100];  /* the domain name */
-extern s8 D_0023BC38;           /* how the Ethernet address is got: 1 DHCP, 2 PPPoE, 0 fixed */
+extern s32 MyDns1;          /* the first DNS server set by hand (0: none) */
+extern s32 MyDns2;          /* the second */
+extern char MyDomain[0x100];  /* the domain name */
+extern s8 MyEtherInitMode;           /* how the Ethernet address is got: 1 DHCP, 2 PPPoE, 0 fixed */
 extern s32 D_0023BC08[2];       /* the DNS servers DHCP gave */
 #ifdef VERSION_F2
 extern u8 D_0032CE82[];         /* InetGame + 2 */
@@ -32,7 +32,8 @@ int CpInetDnsInitialize();
 s32 InetDnsCacheInitialize(void);
 void CpInetHttpResolvCacheInitialize();
 
-/* Clears the network connection state and marks the socket as unset. */
+/* Clears the network connection state and marks the socket as unset.
+   Both games. */
 // src: MH1 0x0022FE70
 void InetConnectInitialize(void) {
     memset(&InetSys, 0, 16);   /* the first 16 of its 18 bytes */
@@ -44,7 +45,8 @@ void InetConnectInitialize(void) {
 }
 
 /* Stores the lobby's socket for the online session and sets its TCP options. Option 0x2008 is set to 1 and 0x2001 to
-   0, over what it has just read; what the two options do is not known. */
+   0, over what it has just read; what the two options do is not known.
+   Both games. */
 // src: MH1 0x0022FF00
 void LobbyToMcsInitSocket(s32 sock) {
     s32 opt[2];
@@ -66,7 +68,8 @@ void LobbyToMcsInitSocket(s32 sock) {
 
 /* Starts the online session after the lobby: stores the number of players and our player number, the line speed
    (from PPP for modem devices, else 99900 bps) in hundreds, and clears the session's counts. File 1 also calls atoi
-   on name from its sixth character and does not use the result. */
+   on name from its sixth character and does not use the result.
+   Both games. */
 // src: MH1 0x0022FF50
 void LobbyToMcsInit(s8 num, s8 me, char *name) {
     PppStatusv.speed = 99900;
@@ -96,7 +99,8 @@ void LobbyToMcsInit(s8 num, s8 me, char *name) {
 }
 
 /* Empties both host-name caches and starts the DNS resolver with the servers set by hand, or else the ones PPP or
-   DHCP gave. */
+   DHCP gave.
+   Both games. */
 // src: MH1 0x00237DC0
 void InetDnsSetAll(void) {
     s32 out[6];
@@ -108,7 +112,7 @@ void InetDnsSetAll(void) {
     gotFirst = 0;
     gotSecond = 0;
     if (CurDevice != 0) {
-        if (D_0023BC30 == 0 || D_0023BC2C == 0) {
+        if (MyDns1 == 0 || MyDns2 == 0) {
             switch (CurDevice->type) {
             case NET_DEV_MODEM:
                 CpInetPppGetDns(out);
@@ -116,7 +120,7 @@ void InetDnsSetAll(void) {
                 gotSecond = out[3];
                 break;
             case NET_DEV_ETHERNET:
-                switch (D_0023BC38) {
+                switch (MyEtherInitMode) {
                 case 2:
                     CpInetPppGetDns(out);
                     gotFirst = out[2];
@@ -125,7 +129,7 @@ void InetDnsSetAll(void) {
                 case 0:
                     break;
                 case 1:
-                    CpInetDhcpGetDns(D_0031FA70, D_0023BC08);
+                    CpInetDhcpGetDns(MyDomain, D_0023BC08);
                     gotFirst = D_0023BC08[0];
                     gotSecond = D_0023BC08[1];
                     break;
@@ -133,9 +137,9 @@ void InetDnsSetAll(void) {
                 break;
             }
         }
-        first = D_0023BC30 != 0 ? D_0023BC30 : gotFirst;
-        second = D_0023BC2C != 0 ? D_0023BC2C : gotSecond;
-        CpInetDnsInitialize(D_0031FA70, first, second);
+        first = MyDns1 != 0 ? MyDns1 : gotFirst;
+        second = MyDns2 != 0 ? MyDns2 : gotSecond;
+        CpInetDnsInitialize(MyDomain, first, second);
         InetDnsCacheInitialize();
         CpInetHttpResolvCacheInitialize();
     }
@@ -143,7 +147,8 @@ void InetDnsSetAll(void) {
 
 /* Returns 1. A leftover with the same 8-byte body in Monster Hunter: its two callers wait here for 2, 3 or 4,
    but the online library always starts past that step (CnInetNetworkInitialize_online jumps to step 2 and
-   CngSessionStart_online to state 3), so neither wait is ever reached. */
+   CngSessionStart_online to state 3), so neither wait is ever reached.
+   Both games. */
 // src: MH1 0x00230060 (same size)
 s32 InetConnectStart(void) {
     return 1;

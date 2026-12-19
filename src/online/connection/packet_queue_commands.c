@@ -20,8 +20,10 @@ void AQQuickSort(AQNODE **v, int n);
 void AQQuickSortSub(AQNODE **v, int lo, int hi);
 void AQSwap(AQNODE **a, AQNODE **b);
 
-/* The first free node of the list's pool, 0 when there is none. Each node is esize + 8 bytes: prev and next, then
-   the command from its time on. */
+/* AQGetFreeNode: online packet queue, get free node.
+   The first free node of the list's pool, 0 when there is none. Each node is esize + 8 bytes: prev and next, then
+   the command from its time on.
+   Both games. */
 // src: no MH1 symbol; named for what it does
 AQNODE *AQGetFreeNode(AQLIST *l) {
     u8 *p = l->base;
@@ -38,7 +40,8 @@ AQNODE *AQGetFreeNode(AQLIST *l) {
     return 0;
 }
 
-/* Reads one received command from m into a free node of the list the mode's top bit picks; 0 when it is full. */
+/* Reads one received command from m into a free node of the list the mode's top bit picks; 0 when it is full.
+   Both games. */
 // src: MH1 0x0022F2A0
 int CngNetAQdataToObj(AQUNIT *w, void *m, u8 mode) {
     AQNODE *n;
@@ -87,7 +90,8 @@ int CngNetAQdataToObj(AQUNIT *w, void *m, u8 mode) {
 }
 
 /* Takes the next queued command that is due from list a or b (b when bit 7 of mode is set) and returns it, or 0 when
-   none is due. What is returned starts at the command's time; its data is 8 bytes further in. */
+   none is due. What is returned starts at the command's time; its data is 8 bytes further in.
+   Both games. */
 // src: MH1 0x0022F430
 u8 *CngNetAQcommandExec(AQUNIT *w, u8 mode, u32 now) {
     AQLIST *l;
@@ -117,7 +121,9 @@ u8 *CngNetAQcommandExec(AQUNIT *w, u8 mode, u32 now) {
     return 0;
 }
 
-/* 1 while the list that flag's top bit picks has room. */
+/* AQListHasRoom: online packet queue, list has room.
+   1 while the list that flag's top bit picks has room.
+   Both games. */
 // src: no MH1 symbol; named for what it does
 s32 AQListHasRoom(AQUNIT *u, u8 flag) {
     AQLIST *l = (flag & 0x80) ? &u->b : &u->a;
@@ -128,7 +134,8 @@ s32 AQListHasRoom(AQUNIT *u, u8 flag) {
     return 0;
 }
 
-/* Sorts a command list by packet time. */
+/* Sorts a command list by packet time.
+   Both games. */
 // src: MH1 0x0022F4F0
 void CngNetAQcommandSort(AQLIST *l) {
     AQNODE *v[0x100];
@@ -138,7 +145,8 @@ void CngNetAQcommandSort(AQLIST *l) {
     UpdateAQcommandList(l, v);
 }
 
-/* The list's nodes in order, into v. */
+/* The list's nodes in order, into v.
+   Both games. */
 // src: MH1 0x0022F540
 void MakePointerList(AQNODE **v, AQLIST *l) {
     int i = 0;
@@ -149,7 +157,8 @@ void MakePointerList(AQNODE **v, AQLIST *l) {
     }
 }
 
-/* Relinks the list in v's order. */
+/* Relinks the list in v's order.
+   Both games. */
 // src: MH1 0x0022F580
 void UpdateAQcommandList(AQLIST *l, AQNODE **v) {
     int i;
@@ -172,7 +181,9 @@ void UpdateAQcommandList(AQLIST *l, AQNODE **v) {
     }
 }
 
-/* Quick-sorts an array of command nodes. */
+/* AQQuickSort: online packet queue, quick sort.
+   Quick-sorts an array of command nodes.
+   Both games. */
 // src: MH1 0x0022F620
 void AQQuickSort(AQNODE **v, int n) {
     if (n > 1) {
@@ -180,7 +191,8 @@ void AQQuickSort(AQNODE **v, int n) {
     }
 }
 
-/* Sorts v[lo..hi] by packet time (quicksort around the middle element). */
+/* Sorts v[lo..hi] by packet time (quicksort around the middle element).
+   Both games. */
 // src: MH1 0x0022F650
 void AQQuickSortSub(AQNODE **v, int lo, int hi) {
     int i = lo;

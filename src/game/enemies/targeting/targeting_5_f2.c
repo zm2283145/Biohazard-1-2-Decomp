@@ -22,19 +22,20 @@ typedef struct {
     u8 nlayers;         /* 0x1 */
 } MotionSet;
 
-extern ThingMotion6 *D_006F4B70[];
+extern ThingMotion6 *gEnemyMotionTables[];
 void configure_actor_animation_track_candidate(Thing *t, MotionSet *ms, s32 frame, u16 layer, f32 start, f32 blend);
 
-/* Sets up every animation layer that has no mark yet from the enemy type's motion record. */
+/* Sets up every animation layer that has no mark yet from the enemy type's motion record.
+   File 2 only. */
 void initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(Thing *t, s16 motion, s32 blend, f32 start) {
     s16 i;
     s16 *frame;
 
-    frame = &D_006F4B70[t->kind][motion].frame;
+    frame = &gEnemyMotionTables[t->kind][motion].frame;
     for (i = 0; i < t->anims->per; i++) {
         if (t->layers[i].unk10[0xB] == 0) {
             configure_actor_animation_track_candidate(t, (MotionSet *)t->anims, *frame, i, start, blend);
-            t->layers[i].frame = *frame;
+            t->layers[i].motion = *frame;
         }
     }
 }

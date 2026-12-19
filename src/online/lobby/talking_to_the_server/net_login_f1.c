@@ -5,7 +5,9 @@
    mh2-decomp, CC0, src/lobby/net_login.c; the name is Capcom's, from Monster Hunter's symbol table). */
 #include "common.h"
 
-/* The answer to the server's bill estimate (command 0x6189): File 1 does nothing with it. */
+/* _cnet_RecvFromLbs_AnswerBillEstimate: message from the lobby server, answer bill estimate.
+   The answer to the server's bill estimate (command 0x6189): File 1 does nothing with it.
+   File 1 only. */
 // src: MH2 0x00707C80
 // src: MH1-SYM lobby 0x005AAB20
 void _cnet_RecvFromLbs_AnswerBillEstimate(void) {
@@ -25,34 +27,35 @@ typedef struct {
 
 extern char D_005F28A0[];             /* "○ボタンを押して下さい" ("Press the circle button") */
 extern u8 jtbl_005F2930[];
-void timeout_counter_reset(void);
-void timeout_counter_tick(void);
+void start_request_timeout(void);
+s32 wait_request_or_leave(void);
 void func_0054E750(void);
 void cnLBS_Read_TopInformation(void *);
-void cnLBS_Get_TopInformation(void *);
-s32 check_top_information_level(u8);
+int cnLBS_Get_TopInformation();
+s32 check_top_information_level(s32 level);
 void clear_overlay_callback_pool(void);
 void enable_special_black_overlay_pass(void);
-void ui_sound_play_a(s32, s32);
-void ui_sound_play_b(s32, s32);
-s32 ui_sound_is_idle(void);
+void fade_screen_in(s32, s32);
+void fade_screen_out(s32, s32);
+s32 is_fade_idle(void);
 void create_modal_for_tagged_text(s32, char *);
 s32 input_pressed(s32);
 void request_bank12_sound_by_event(s32);
 void ui_draw_set_color(s32);
-void func_00542BF0(s32, s32, s32, char *);
+void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
 
 /* Steps the top information notice: asks the server for it, shows its message when this player's level says so,
-   and waits for the confirm (circle) button. */
+   and waits for the confirm (circle) button.
+   File 1 only. */
 void TopInfo_StepNotice(NetSessionTextWork *w) {
     switch (w->step) {
     case 0:
         w->step++;
-        timeout_counter_reset();
+        start_request_timeout();
         cnLBS_Read_TopInformation(func_0054E750);
         break;
     case 1:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 2:
         w->step++;
@@ -63,13 +66,13 @@ void TopInfo_StepNotice(NetSessionTextWork *w) {
             w->step++;
             clear_overlay_callback_pool();
             enable_special_black_overlay_pass();
-            ui_sound_play_a(0, 0xA);
+            fade_screen_in(0, 0xA);
         } else {
             w->step = 7;
         }
         break;
     case 4:
-        if (ui_sound_is_idle()) {
+        if (is_fade_idle()) {
             w->step++;
             w->timer = 0x4C;
             create_modal_for_tagged_text(0x14, w->message);
@@ -85,14 +88,14 @@ void TopInfo_StepNotice(NetSessionTextWork *w) {
             if (input_pressed(0x20)) {
                 w->step++;
                 request_bank12_sound_by_event(1);
-                ui_sound_play_b(0, 0xA);
+                fade_screen_out(0, 0xA);
             }
             ui_draw_set_color(4);
-            func_00542BF0(0xD2, 0x160, 2, D_005F28A0);
+            draw_lobby_text(0xD2, 0x160, 2, D_005F28A0);
         }
         break;
     case 6:
-        if (ui_sound_is_idle()) {
+        if (is_fade_idle()) {
             clear_overlay_callback_pool();
             enable_special_black_overlay_pass();
             w->unk_0xE = 7;

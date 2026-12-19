@@ -4,295 +4,356 @@
 #include "common.h"
 #include "options.h"
 
-extern s32 D_0021EC20[];
-extern s32 D_0021EC40[];
-extern s32 D_0021ED60[];
-extern s32 D_0021ED80[];
-extern s32 D_0021EDA0[];
-extern s32 D_0021EDC0[];
-extern s32 D_0021EDE0[];
-extern s32 D_0021EE40[];
-extern char **D_0021EE60[];     /* per language: the characters' names */
-extern char **D_0021EE80[];     /* per language: the extras' names */
-extern s32 D_0021EEA0[];
-extern s32 D_0021EEC0[];
-extern s32 D_0021EEE0[];
-extern s32 D_0021EF00[];
-extern s32 D_0021EF20[];
-extern s32 D_0021EF40[];
-extern s32 D_0021EF60[];
-extern s32 D_0021EFA0[];
-extern s32 D_0021EFC0[];
-extern s32 D_0021EFE0[];
-extern s32 D_0021F000[];
-extern s32 D_0021F060[];
+extern char **gCostumeNames[];
+extern char **gCharacterProfileTexts[];
+extern s32 gOptionsMenuTexts[];
+extern char **gButtonActionNames[];
+extern char **gButtonLayoutLists[];
+extern s32 gBrightnessScreenTexts[];
+extern s32 gScreenAdjustTexts[];
+extern s32 gHddSettingsTexts[];
+extern char **gDifficultyNames[];     /* per language: the difficulty names */
+extern char **gExtraRuleNames[];     /* per language: the extra rule names */
+extern s32 gQuitConfirmTexts[];
+extern char **gButtonHintTexts[];
+extern char **gInGameOptionsTexts[];
+extern s32 gSaveConfirmTexts[];
+extern char **gAchievementListTexts[];
+extern char **gCharacterLogBasicTexts[];
+extern s32 gCharacterLogScenarioTexts[];
+extern s32 gCharacterLogAchievementTexts[];
+extern s32 gCharacterLogSpItemTexts[];
+extern s32 gCharacterLogMenuTexts[];
+extern char **gCharacterLogTabTexts[];
+extern char **gViolenceWarningTexts[];
 extern s32 gClays;
 extern s32 D_00281E08[];
-extern s32 f2_D_0021EE00[];
-extern s32 f2_D_0021EE20[];
-extern s32 f2_D_0021EF80[];
+extern s32 gSoundSettingsTexts[];
+extern s32 gSaveLoadSettingsTexts[];
+extern s32 gCharacterLogBattleTexts[];
 extern u8 D_00307FD0[];
 s32 f2_func_001AD420();
 s32 SdrSendReq();
 s32 func_001AD1B0();
 s32 boot_sequence_step();
-void reset_front_end_counters();
+void reset_data_check_state();
 
-/* Stores how many vertical blanks each frame waits for. */
+/* Stores how many vertical blanks each frame waits for.
+   File 2 only. */
 void set_frame_wait(s32 x) {
     D_00281E08[0] = x;
 }
 
-/* Stores a value in a graphics state word. */
+/* Stores a value in a graphics state word.
+   File 2 only. */
 void func_001A0990(s32 x) {
     gClays = x;
 }
 
-/* Returns 1. */
+/* Returns 1.
+   File 2 only. */
 s32 func_001A8A90(void) {
     return 1;
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 2 only. */
 s32 func_001AC0A0(void) {
     return 0;
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001AC0B0(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001AC0C0(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001AC0D0(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001AC0E0(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001AC0F0(void) {
 }
 
-/* Sends the queued sound commands to the driver (calls SdrSendReq). */
+/* Sends the queued sound commands to the driver (calls SdrSendReq).
+   File 2 only. */
 s32 func_001AC140(s32 arg0) {
     return SdrSendReq(arg0);
 }
 
-/* Calls func_001AD1B0 and returns its result. */
+/* Calls func_001AD1B0 and returns its result.
+   File 2 only. */
 s32 func_001AC9C0(void) {
     return func_001AD1B0();
 }
 
-/* Clears byte 0xD of the options. */
+/* Clears byte 0xD of the options.
+   File 2 only. */
 void func_001AEDF0(void) {
-    D_00306590.unkD = 0;
+    gOptions.unkD = 0;
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001AF180(void) {
 }
 
-/* Returns byte 0xB of the options. */
+/* Returns byte 0xB of the options.
+   File 2 only. */
 u8 func_001B0420(void) {
-    return D_00306590.unkB;
+    return gOptions.unkB;
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001B3450(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001B3800(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001B3810(void) {
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 2 only. */
 s32 func_001B3820(void) {
     return 0;
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001B7A80(void) {
 }
 
-/* Calls File 2's stop_stream_channel with the same arguments. */
+/* Calls File 2's stop_stream_channel with the same arguments.
+   File 2 only. */
 s32 func_001B98E0(s32 arg0, s32 arg1, s32 arg2) {
     return f2_func_001AD420(arg0, arg1, arg2);
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001BA950(void) {
 }
 
-/* Returns a boot state byte. */
+/* Returns a boot state byte.
+   File 2 only. */
 u8 func_001BBD90(void) {
     return D_00307FD0[0];
 }
 
-/* Calls reset_front_end_counters. */
+/* Calls reset_data_check_state.
+   File 2 only. */
 void func_001BC1A0(void) {
-    reset_front_end_counters();
+    reset_data_check_state();
 }
 
-/* Runs one step of the boot sequence. */
+/* Runs one step of the boot sequence.
+   File 2 only. */
 s32 func_001BC6C0(s32 arg0) {
     return boot_sequence_step(arg0);
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001BFBE0(void) {
 }
 
-/* Returns the current language's entry of the table at 0x0021ED60. */
-s32 func_001C1BC0(void) {
-    return D_0021ED60[D_00306590.unk3D];
+/* Returns the current language's entry of gOptionsMenuTexts.
+   File 2 only. */
+s32 get_options_menu_text(void) {
+    return gOptionsMenuTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021ED80. */
-s32 func_001C1BE0(void) {
-    return D_0021ED80[D_00306590.unk3D];
+/* Returns the current language's list of the controller settings' action names (appeal shift, reload, move/select
+   ...) (read from the disc).
+   File 2 only. */
+char **get_button_action_names(void) {
+    return gButtonActionNames[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EDA0. */
-s32 func_001C1C00(void) {
-    return D_0021EDA0[D_00306590.unk3D];
+/* Returns the current language's list of six lists of three button actions in different orders (read from the disc).
+   File 2 only. */
+char **get_button_layout_lists(void) {
+    return gButtonLayoutLists[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EDC0. */
-s32 func_001C1C20(void) {
-    return D_0021EDC0[D_00306590.unk3D];
+/* Returns the current language's entry of gBrightnessScreenTexts.
+   File 2 only. */
+s32 get_brightness_screen_text(void) {
+    return gBrightnessScreenTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EDE0. */
-s32 func_001C1C40(void) {
-    return D_0021EDE0[D_00306590.unk3D];
+/* Returns the current language's entry of gScreenAdjustTexts.
+   File 2 only. */
+s32 get_screen_adjust_text(void) {
+    return gScreenAdjustTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EE00. */
-s32 func_001C1C60(void) {
-    return f2_D_0021EE00[D_00306590.unk3D];
+/* Returns the current language's entry of gSoundSettingsTexts.
+   File 2 only. */
+s32 get_sound_settings_text(void) {
+    return gSoundSettingsTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EE20. */
-s32 func_001C1C80(void) {
-    return f2_D_0021EE20[D_00306590.unk3D];
+/* Returns the current language's entry of gSaveLoadSettingsTexts.
+   File 2 only. */
+s32 get_save_load_settings_text(void) {
+    return gSaveLoadSettingsTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EE40. */
-s32 func_001C1CA0(void) {
-    return D_0021EE40[D_00306590.unk3D];
+/* Returns the current language's entry of gHddSettingsTexts.
+   File 2 only. */
+s32 get_hdd_settings_text(void) {
+    return gHddSettingsTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EC20. */
-s32 func_001C1CC0(void) {
-    return D_0021EC20[D_00306590.unk3D];
+/* Returns the current language's list of NORMAL, TYPE-B ... TYPE-F (read from the disc).
+   File 2 only. */
+char **get_costume_names(void) {
+    return gCostumeNames[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EC40. */
-s32 func_001C1CE0(void) {
-    return D_0021EC40[D_00306590.unk3D];
+/* Returns the current language's list of a character's profile (name, job, age, height and weight) (read from the
+   disc).
+   File 2 only. */
+char **get_character_profile_text(void) {
+    return gCharacterProfileTexts[gOptions.unk3D];
 }
 
-/* Returns the characters' names in the current language (the save summary shows the saved one). */
-char **get_character_names(void) {
-    return D_0021EE60[D_00306590.unk3D];
+/* Returns the difficulty names in the current language (the save summary shows the saved one).
+   File 2 only. */
+char **get_difficulty_names(void) {
+    return gDifficultyNames[gOptions.unk3D];
 }
 
-/* Returns the names of the extras a save can hold, in the current language (the save summary lists them). */
-char **get_extra_names(void) {
-    return D_0021EE80[D_00306590.unk3D];
+/* Returns the extra rule names (default, no partner, infinity, nightmare) in the current language.
+   File 2 only. */
+char **get_extra_rule_names(void) {
+    return gExtraRuleNames[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EEA0. */
+/* Returns the current language's entry of gQuitConfirmTexts.
+   File 2 only. */
 s32 func_001C1D40(void) {
-    return D_0021EEA0[D_00306590.unk3D];
+    return gQuitConfirmTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EEC0. */
-s32 func_001C1D60(void) {
-    return D_0021EEC0[D_00306590.unk3D];
+/* Returns the current language's entry of gButtonHintTexts.
+   File 2 only. */
+char **get_button_hint_text(void) {
+    return gButtonHintTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EEE0. */
-s32 func_001C1D80(void) {
-    return D_0021EEE0[D_00306590.unk3D];
+/* Returns the current language's entry of gInGameOptionsTexts.
+   File 2 only. */
+char **get_in_game_options_text(void) {
+    return gInGameOptionsTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EF00. */
+/* Returns the current language's entry of gSaveConfirmTexts.
+   File 2 only. */
 s32 func_001C1DA0(void) {
-    return D_0021EF00[D_00306590.unk3D];
+    return gSaveConfirmTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EF20. */
-s32 func_001C1DC0(void) {
-    return D_0021EF20[D_00306590.unk3D];
+/* Returns the current language's list of achieved items and obtained SP items, CHARACTER, DIFFICULTY, PLAY TIME
+   (read from the disc).
+   File 2 only. */
+char **get_achievement_list_text(void) {
+    return gAchievementListTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EF40. */
-s32 func_001C1DE0(void) {
-    return D_0021EF40[D_00306590.unk3D];
+/* Returns the current language's list of basic data: play time, result points, moved distance, survival rate (read
+   from the disc).
+   File 2 only. */
+char **get_character_log_basic_text(void) {
+    return gCharacterLogBasicTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EF60. */
-s32 func_001C1E00(void) {
-    return D_0021EF60[D_00306590.unk3D];
+/* Returns the current language's entry of gCharacterLogScenarioTexts.
+   File 2 only. */
+s32 get_character_log_scenario_text(void) {
+    return gCharacterLogScenarioTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EF80. */
-s32 func_001C1E20(void) {
-    return f2_D_0021EF80[D_00306590.unk3D];
+/* Returns the current language's entry of gCharacterLogBattleTexts.
+   File 2 only. */
+s32 get_character_log_battle_text(void) {
+    return gCharacterLogBattleTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EFA0. */
-s32 func_001C1E40(void) {
-    return D_0021EFA0[D_00306590.unk3D];
+/* Returns the current language's entry of gCharacterLogAchievementTexts.
+   File 2 only. */
+s32 get_character_log_achievement_text(void) {
+    return gCharacterLogAchievementTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EFC0. */
-s32 func_001C1E60(void) {
-    return D_0021EFC0[D_00306590.unk3D];
+/* Returns the current language's entry of gCharacterLogSpItemTexts.
+   File 2 only. */
+s32 get_character_log_sp_item_text(void) {
+    return gCharacterLogSpItemTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021EFE0. */
-s32 func_001C1E80(void) {
-    return D_0021EFE0[D_00306590.unk3D];
+/* Returns the current language's entry of gCharacterLogMenuTexts.
+   File 2 only. */
+s32 get_character_log_menu_text(void) {
+    return gCharacterLogMenuTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021F000. */
-s32 func_001C1EA0(void) {
-    return D_0021F000[D_00306590.unk3D];
+/* Returns the current language's list of tab names: basic, battle and cooperation, scenario (read from the disc).
+   File 2 only. */
+char **get_character_log_tab_text(void) {
+    return gCharacterLogTabTexts[gOptions.unk3D];
 }
 
-/* Returns the current language's entry of the table at 0x0021F060. */
-s32 func_001C1F20(void) {
-    return D_0021F060[D_00306590.unk3D];
+/* Returns the current language's list of 'this game contains violent scenes and grotesque expressions' (read from
+   the disc).
+   File 2 only. */
+char **get_violence_warning_text(void) {
+    return gViolenceWarningTexts[gOptions.unk3D];
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 2 only. */
 s32 func_001C50A0(void) {
     return 0;
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001CCB60(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001CCB70(void) {
 }
 
-/* Empty function. */
+/* CngExitSession: in-game network library, exit session.
+   Empty function.
+   File 2 only. */
 void CngExitSession(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_001D30E0(void) {
 }

@@ -14,6 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build
+import csource
 import folders
 import functions
 from outbreak_report import CREDIT, is_data_only_source, report, units_for
@@ -38,28 +39,14 @@ def source_index(label):
         aliases = dict(re.findall(r"^#define\s+(\w+)[ \t]+(\w+)$", text, re.M))
         for name in re.findall(r"^(?:static )?asm \w+ (\w+)\(", text, re.M):
             assembly.add((source, aliases.get(name, name)))
-        # Track nested conditional blocks so ordinary version guards aren't treated as drafts.
-        guards = []
-        guarded = set()
-        for number, line in enumerate(text.splitlines(), 1):
-            directive = re.match(r"\s*#\s*(ifn?def|if|else|endif)\b(.*)", line)
-            if directive:
-                op, expr = directive.groups()
-                if op.startswith("if"):
-                    flag = None
-                    if "NON_MATCHING" in expr:
-                        flag = op != "ifndef" and "!" not in expr
-                    guards.append(flag)
-                elif op == "endif" and guards:
-                    guards.pop()
-                elif op == "else" and guards and guards[-1] is not None:
-                    guards[-1] = not guards[-1]
-            if True in guards:
-                guarded.add(number)
-        for match in DEFINITION.finditer(text):
+        # A shared file can have a draft in one game and a matching definition in the other.
+        unit = csource.CFile(source, text, label.split(".")[0])
+        for match in DEFINITION.finditer(unit.code):
+            if csource.inside(unit.with_drafts[0], match.start()):
+                continue
             name = aliases.get(match[1], match[1])
             definitions[name].append(source)
-            if guarded and text.count("\n", 0, match.start()) + 1 in guarded:
+            if unit.is_draft(match.start()):
                 drafts.add((source, name))
     return definitions, assembly, drafts
 
@@ -171,7 +158,7 @@ def input_digest():
     digest = hashlib.sha256()
     files = [ROOT / "config/versions.json", ROOT / "tools/compilers.json", ROOT / "configure.py"]
     files.extend(ROOT / "tools" / (name + ".py") for name in
-                 ("build", "bytematch", "outbreak_report", "eegcc", "mwo_sections", "folders", "functions"))
+                 ("build", "bytematch", "csource", "outbreak_report", "eegcc", "mwo_sections", "folders", "functions"))
     for directory, patterns in [("src", ("*.c", "*.s")), ("libraries", ("*.c", "*.s")), ("include", ("*.h",))]:
         for pattern in patterns:
             files.extend((ROOT / directory).rglob(pattern))

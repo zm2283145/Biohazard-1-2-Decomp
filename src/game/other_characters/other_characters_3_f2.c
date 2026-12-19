@@ -41,7 +41,8 @@ void func_00713CE0(Npc *n);
 void func_00713CF0(Npc *n);
 
 /* State 2 of an NPC: runs its commands and its retry sequence while it lives; dying, it goes to state 3, dead, to
-   state 4 with no health. Either change is sent. */
+   state 4 with no health. Either change is sent.
+   File 2 only. */
 void func_006A0A10(Npc *n) {
     s32 life = Npc_GetLifeState(n);
 
@@ -51,18 +52,19 @@ void func_006A0A10(Npc *n) {
         return;
     }
     if (life == 1) {
-        n->unkFCF = 3;
+        n->state = 3;
     } else {
-        n->unkFCF = 4;
-        n->unk544 = 0;
+        n->state = 4;
+        n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
     pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
 }
 
-/* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it. */
+/* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it.
+   File 2 only. */
 void func_00712D10(Npc *n) {
-    switch (n->unkFCF) {
+    switch (n->state) {
     case 0:
         func_00712E00(n);
         break;
@@ -94,9 +96,10 @@ void func_00712D10(Npc *n) {
     actor_command_post_update_original_noop(n);
 }
 
-/* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it. */
+/* Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it.
+   File 2 only. */
 void func_00713AC0(Npc *n) {
-    switch (n->unkFCF) {
+    switch (n->state) {
     case 0:
         func_00713BB0(n);
         break;
@@ -128,7 +131,8 @@ void func_00713AC0(Npc *n) {
     actor_command_post_update_original_noop(n);
 }
 
-/* Clears the actor's bytes 0xFEC, 0xFEE and 0xFEF and adds one to its counter at 0x1168. */
+/* Clears the actor's bytes 0xFEC, 0xFEE and 0xFEF and adds one to its counter at 0x1168.
+   File 2 only. */
 void func_00713EA0(ActorF2 *a) {
     a->unkFEC = 0;
     a->unk1168++;

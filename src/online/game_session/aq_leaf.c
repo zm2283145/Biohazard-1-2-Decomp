@@ -1,9 +1,11 @@
 /* BOTH GAMES | online > game session > aq_leaf.c */
-/* NETAQ.BIN: small functions of the AQ session layer. */
+/* NETAQ.BIN: small functions of the AQ session layer: the room player table (up to four players for each of 128
+   rooms), the four shop slots, the stored times and the text of result records. */
 #include "common.h"
 #include "capcom/types_4.h"
+#include "aq_shop.h"
 
-/* the AQ session's state at D_00825CF0 (aq_msg.c's AQSTATE), as far as these functions reach it */
+/* the AQ session's state at gAqState (aq_msg.c's AQSTATE), as far as these functions reach it */
 typedef struct { u8 pad0[0x28]; s32 unk28; u8 pad2C[0x14]; s32 unk40; } AQState;
 typedef struct { u8 n; u8 pad1[4]; u8 host; u8 pad6; u8 id; u8 pad8[0x40]; s32 unk48; } AQSession;
 /* a player's pending data (aq_msg.c's AQPENDING) */
@@ -18,32 +20,20 @@ typedef struct {
     u8 val;
     u8 unk3[9];
 } AqItem;
-/* one of the four lbShop entries */
-typedef struct {
-    s8 used;            /* 0x0 */
-    s8 id;              /* 0x1 */
-    s8 unk2;            /* 0x2 */
-    s8 unk3;            /* 0x3 */
-    s8 unk4;            /* 0x4 */
-    s8 unk5;            /* 0x5 */
-    u8 unk6[2];
-    u8 name[8];         /* 0x8 */
-    u8 second[0x14];    /* 0x10 */
-} AQShopEntry;          /* 0x24 */
 
 extern u8 D_0023C278[8];
 extern u8 D_0023C280;
 extern u32 D_0023C284;
 extern s32 D_0023C288;
-extern s32 D_0023B9B8;
-extern AQSlots D_002F88B0;
+extern s32 gAqHandle;
+extern AQSlots gBootInfo;
 extern u8 D_002F88B6[];
-extern u8 D_00301D60[];
-extern u16 D_003065AC[];
+extern u8 gSystemSave[];
+extern u16 gOptionsRoom[];
 extern s8 D_003065CA[];
 extern AqItem D_00358F00[];
-extern AQSLOT D_0035E270[];
-extern u8 D_0048BF7D[];
+extern AQSLOT CNFile[];
+extern u8 gGamePlayerNo[];
 extern u8 D_0048C029[];
 #ifdef VERSION_F2
 s8 D_00824640[64] = {
@@ -66,11 +56,11 @@ extern u8 D_00825410[], D_00825610[];
 extern u8 D_00825810[][4];
 extern u8 D_00825A10[][0xAC];
 extern AQPlTime D_00825CC0[];
-extern u8 D_00825CF0[];
+extern u8 gAqState[];
 extern s8 D_00825CF4[];
 extern s8 D_00825CF5[];
 extern u8 D_00825D28[];
-extern AQShopEntry lbShop[];
+extern AQSHOPSLOT lbShop[];
 extern u8 D_008B4C40[];
 extern s32 D_008B910C[];
 
@@ -80,7 +70,7 @@ char *strcpy(char *, const char *);
 int strncmp(const char *, const char *, u32);
 int sprintf(char *, const char *, ...);
 int read_vblank_counter();
-void CngNetPS2ModuleBootInitialize(int, int);
+void CngNetPS2ModuleBootInitialize();
 u8 *CngNetAQcommandExec();
 void CngNetAQSessionInit_online(int);
 void CngNetAQSessionExit(int);
@@ -96,7 +86,8 @@ char *decode_event_list_text();
 void enqueue_outgoing_net_message(int chan, u8 *msg, int mode, u8 seq);
 void flush_peer_message_accumulators(void);
 
-/* Sends message 0 (7 bytes) from this console's player: three values. */
+/* Sends message 0 (7 bytes) from this console's player: three values.
+   Both games. */
 void send_peer_action_result_message(int a, u8 b, u8 c) {
     u8 m[16];
 
@@ -106,12 +97,13 @@ void send_peer_action_result_message(int a, u8 b, u8 c) {
     m[6] = c;
     m[0] = 0;
     m[3] = 0;
-    m[2] = D_0048BF7D[0];
+    m[2] = gGamePlayerNo[0];
     enqueue_outgoing_net_message(7, m, 0, 4);
 }
 
-/* Hands each gameplay update bundled in msg (after its 4-byte header, each padded to a whole word) to func_0064D140. */
-void apply_aligned_bundled_gameplay_updates(s32 a, u8 *msg) {
+/* Hands each gameplay update bundled in msg (after its 4-byte header, each padded to a whole word) to func_0064D140.
+   Both games. */
+void unpack_bundled_messages(s32 a, u8 *msg) {
     s32 n;
     u8 *p;
 
@@ -128,17 +120,20 @@ void apply_aligned_bundled_gameplay_updates(s32 a, u8 *msg) {
     }
 }
 
-/* The byte D_00825CF5. */
+/* 1 when this console is the session's host: receive_session_packets sets D_00825CF5 when the library says so.
+   Both games. */
 s8 func_00820F20(void) {
     return D_00825CF5[0];
 }
 
-/* Empty. */
+/* Empty.
+   Both games. */
 void func_00820F30(void) {
 }
 
-/* Applies the room owner rows a message carries: each 5-byte entry names a room and gives its four owners. */
-void apply_received_room_owner_row_deltas(u8 *msg) {
+/* Applies the room table update a message carries: each 5-byte entry names a room and gives its four players.
+   Both games. */
+void apply_room_table_update(u8 *msg) {
     u8 *p = msg + 6;
     s32 i;
     s32 n = (msg[1] - 6) / 5;
@@ -153,21 +148,23 @@ void apply_received_room_owner_row_deltas(u8 *msg) {
     }
 }
 
-/* Whether player i (0 to 3) is the first owner listed for the current room (D_003065AC). */
+/* Whether player i (0 to 3) is the first player listed for the current room (gOptionsRoom).
+   Both games. */
 s32 func_008214A0(s32 i) {
     u16 r;
 
     if (i > 3) {
         return 0;
     }
-    r = D_003065AC[0];
+    r = gOptionsRoom[0];
     if (r >= 0x80) {
         return 0;
     }
     return (u8)i == D_00825810[r][0];
 }
 
-/* Whether player i (0 to 3) is one of the four owners listed for the current room. */
+/* Whether player i (0 to 3) is one of the four players listed for the current room.
+   Both games. */
 s32 func_008214F0(s32 i) {
     u16 r;
     u8 *p;
@@ -176,7 +173,7 @@ s32 func_008214F0(s32 i) {
     if (i > 3) {
         return 0;
     }
-    r = D_003065AC[0];
+    r = gOptionsRoom[0];
     if (r >= 0x80) {
         return 0;
     }
@@ -189,12 +186,14 @@ s32 func_008214F0(s32 i) {
     return 0;
 }
 
-/* Byte i of D_00825D28. */
+/* Byte i of D_00825D28.
+   Both games. */
 u8 func_00821570(int i) {
     return D_00825D28[i];
 }
 
-/* The first owner listed for room i, or -1 (none, or i out of range). */
+/* The first player listed for room i, or -1 (none, or i out of range).
+   Both games. */
 s32 func_00821590(s32 i) {
     s32 v;
 
@@ -208,7 +207,8 @@ s32 func_00821590(s32 i) {
     return v;
 }
 
-/* Counts the entries of D_00825400 (of 4) that are in use (not 0xFF). */
+/* Counts the entries of D_00825400 (of 4) that are in use (not 0xFF).
+   Both games. */
 s32 count_nonempty_peer_roster_slots(void) {
     s32 n = 0;
     s32 i;
@@ -221,9 +221,10 @@ s32 count_nonempty_peer_roster_slots(void) {
     return n;
 }
 
-/* Copies the first n of the three-byte entries D_00825400 into the AQ slots D_002F88B0, clears the other slots. */
-void publish_peer_roster_prefix_and_count(s32 n) {
-    AQSlots *s = &D_002F88B0;
+/* Copies the first n of the three-byte entries D_00825400 into the AQ slots gBootInfo, clears the other slots.
+   Both games. */
+void save_players_to_boot_info(s32 n) {
+    AQSlots *s = &gBootInfo;
     s32 i;
 
     for (i = 0; i < n; i++) {
@@ -239,11 +240,13 @@ void publish_peer_roster_prefix_and_count(s32 n) {
     s->n = n;
 }
 
-/* Clears the AQ session's state, player tables and message lists. */
-void reset_network_overlay_state(void) {
+/* reset_aq_session_state: reset online packet queue session state.
+   Clears the AQ session's state, the room player tables (0xFF for no player) and the pending message lists.
+   Both games. */
+void reset_aq_session_state(void) {
     s32 i;
 
-    memset(D_00825CF0, 0, 0x60);
+    memset(gAqState, 0, 0x60);
     memset(D_0023C278, 0, 8);
     memset(D_00825810, 0xFF, 0x200);
     memset(D_00825610, 0xFF, 0x200);
@@ -255,91 +258,103 @@ void reset_network_overlay_state(void) {
     }
 }
 
-/* Joins the online session and counts the attempt. */
+/* Joins the online session and counts the attempt.
+   Both games. */
 void start_online_session(void) {
-    CngNetAQSessionInit_online(D_0023B9B8);
-    D_00825CF0[0]++;
+    CngNetAQSessionInit_online(gAqHandle);
+    gAqState[0]++;
 }
 
-/* Once the session is up, takes its connection id and whether this console hosts it; 1 when up. */
+/* Once the session is up, takes its connection id and whether this console hosts it; 1 when up.
+   Both games. */
 s32 poll_session_up(void) {
     s32 r = 0;
-    AQSession *s = (AQSession *)D_00825CF0;
+    AQSession *s = (AQSession *)gAqState;
 
-    D_00825CF4[0] = CngNetAQSessionCheck(D_0023B9B8);
+    D_00825CF4[0] = CngNetAQSessionCheck(gAqHandle);
     if (D_00825CF4[0] != 0) {
         s->n++;
-        s->id = CngNetAQConnectIdGet(D_0023B9B8);
-        s->host = CngNetAQIsHost(D_0023B9B8);
+        s->id = CngNetAQConnectIdGet(gAqHandle);
+        s->host = CngNetAQIsHost(gAqHandle);
         s->unk48 = read_vblank_counter();
         r = 1;
         D_003065CA[1] = r;
-        D_0048BF7D[0] = s->id;
+        gGamePlayerNo[0] = s->id;
         D_0048C029[0] = r;
     }
     return r;
 }
 
-/* Copies the 0x200-byte table D_00825810 into D_00825610 and D_00825410 */
-void copy_item_table(void) {
+/* Copies the room player table D_00825810 (128 rooms of four players) into its two copies: D_00825410, which joins
+   and leaves change, and D_00825610, which holds what was last sent (send_room_table_changes sends the difference).
+   Both games. */
+void copy_room_table_to_snapshots(void) {
     memcpy(D_00825610, D_00825810, 0x200);
     memcpy(D_00825410, D_00825810, 0x200);
 }
 
-/* Takes the next command due by now from a sender's lists (the second when bit 7 of mode is set); 0 when none is. */
-u8 *run_net_command(void *sender, int mode, int now) {
+/* Fetches the next received command due by now from a sender's lists (the second list when bit 7 of mode is set);
+   0 when none is due. It runs nothing itself.
+   Both games. */
+u8 *get_next_received_command(void *sender, int mode, int now) {
     return CngNetAQcommandExec(sender, mode, now);
 }
 
-/* When the session runs and this frame queued anything: sends the peers' buffers and then the frame's packet. */
+/* When the session runs and this frame queued anything: sends the peers' buffers and then the frame's packet.
+   Both games. */
 void func_00822760(void) {
-    AQPlTime *t = &D_00825CC0[D_0048BF7D[0]];
-    AQState *s = (AQState *)D_00825CF0;
+    AQPlTime *t = &D_00825CC0[gGamePlayerNo[0]];
+    AQState *s = (AQState *)gAqState;
 
     if (D_00825CF4[0] != 0) {
         if (s->unk28 != 0 || t->unk2 != 0) {
             flush_peer_message_accumulators();
             s->unk40 = s->unk28 + t->unk2;
-            CngNetAQPacketSend(D_0023B9B8, 1);
+            CngNetAQPacketSend(gAqHandle, 1);
         }
     }
 }
 
 /* Marks the joined players (the AQ state's bytes 0x38 + i), clears the rest of the four; returns the number
-   joined. */
-s32 publish_connected_peer_prefix_flags(void) {
-    s32 n = (u8)CngNetAQJoinNumGet(D_0023B9B8);
+   joined.
+   Both games. */
+s32 refresh_joined_player_flags(void) {
+    s32 n = (u8)CngNetAQJoinNumGet(gAqHandle);
     s32 i;
 
     for (i = 0; i < n; i++) {
-        D_00825CF0[0x38 + i] = 1;
+        gAqState[0x38 + i] = 1;
     }
     for (; i < 4; i++) {
-        D_00825CF0[0x38 + i] = 0;
+        gAqState[0x38 + i] = 0;
     }
     return n;
 }
 
-/* Leaves the offline session and clears the session flags. */
+/* Leaves the offline session and clears the session flags.
+   Both games. */
 void func_008229C0(void) {
-    CngNetAQSessionExit(D_0023B9B8);
+    CngNetAQSessionExit(gAqHandle);
     D_003065CA[0] = 0;
     D_003065CA[1] = 0;
 }
 
-/* Leaves the online session and clears the session flags. */
-void func_008229F0(void) {
-    CngNetAQSessionExit_online(D_0023B9B8);
+/* Leaves the online session and clears the session flags.
+   Both games. */
+void leave_online_session(void) {
+    CngNetAQSessionExit_online(gAqHandle);
     D_003065CA[0] = 0;
     D_003065CA[1] = 0;
 }
 
-/* Sets the network device module up. */
-void configure_network_backend_mode_1_11(void) {
+/* Sets the network device module up.
+   Both games. */
+void configure_network_backend(void) {
     CngNetPS2ModuleBootInitialize(1, 11);
 }
 
-/* Sets the time D_0023C288, clamped to 0 .. 0x405F76F8. */
+/* Sets the time D_0023C288, clamped to 0 .. 0x405F76F8 (which time it is has not been proven).
+   Both games. */
 void set_session_time_clamped(s32 t) {
     s32 v;
 
@@ -350,12 +365,14 @@ void set_session_time_clamped(s32 t) {
     D_0023C288 = v;
 }
 
-/* Copies the 0x800 bytes at D_008B4C40 to dst. */
+/* Copies the 0x800 bytes at D_008B4C40 to dst.
+   Both games. */
 void func_00822DC0(void *dst) {
     memcpy(dst, D_008B4C40, 0x800);
 }
 
-/* Sets the time D_0023C284, at most 999,999,999. */
+/* Stores t in D_0023C284, at most 999,999,999 (it returns nothing; which value it is has not been proven).
+   Both games. */
 void clamp_time_value(u32 t) {
     if (t > 999999999) {
         t = 999999999;
@@ -363,15 +380,17 @@ void clamp_time_value(u32 t) {
     D_0023C284 = t;
 }
 
-/* Returns the two stored times (D_0023C288, then D_0023C284). */
-void func_00822DA0(s32 *a, u32 *b) {
+/* Returns the two stored times (D_0023C288, then D_0023C284).
+   Both games. */
+void get_stored_times(s32 *a, u32 *b) {
     *a = D_0023C288;
     *b = D_0023C284;
 }
 
 /* Counts over up to 0x80 entries of 16 bytes: 1 for each of kind 1 and the table D_00824640's value for each of
-   kind 2; any other kind ends the list. */
-s32 func_00822DD0(u8 *e) {
+   kind 2; any other kind ends the list.
+   Both games. */
+s32 count_result_record_lines(u8 *e) {
     s32 n = 0;
     s32 i;
 
@@ -384,14 +403,16 @@ s32 func_00822DD0(u8 *e) {
             n += D_00824640[*(u16 *)(e + 4)];
             break;
         default:
-            i = 0x80;
+            i = 0x80;           /* any other kind ends the list */
             break;
         }
     }
     return n;
 }
 
-/* Writes a record as text: hours (at most 99), minutes of the rest, and the name decode_event_list_text gives. */
+/* format_aq_record_text: format online packet queue record text.
+   Writes a record as text: hours (at most 99), minutes of the rest, and the name decode_event_list_text gives.
+   Both games. */
 void format_aq_record_text(AQRecord *r, char *out) {
     u16 h;
     u32 t = r->time;
@@ -404,7 +425,8 @@ void format_aq_record_text(AQRecord *r, char *out) {
     sprintf(out, D_00824BC8, h, (u16)(t / 1800), decode_event_list_text(D_002F88B6[0], r->unk4));
 }
 
-/* Copies the record label of id into dst with its line breaks turned into spaces; empty when there is none. */
+/* Copies the record label of id into dst with its line breaks turned into spaces; empty when there is none.
+   Both games. */
 void copy_record_label_one_line(char *dst, s32 id) {
     char *s = Map_FindLabel((u16)id);
     s32 i;
@@ -421,12 +443,13 @@ void copy_record_label_one_line(char *dst, s32 id) {
     }
 }
 
-/* 1 if the lbShop entry (of 4) whose id byte is id is in use and its byte 4 is set. */
+/* 1 if the shop slot (of 4) whose id byte is id is in use and coded.
+   File 1 only. */
 s32 is_lb_shop_entry_ready(u8 id) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (id == lbShop[i].id && lbShop[i].used != 0 && lbShop[i].unk4 != 0) {
+        if (id == lbShop[i].id && lbShop[i].used != 0 && lbShop[i].coded != 0) {
             return 1;
         }
     }
@@ -436,51 +459,54 @@ s32 is_lb_shop_entry_ready(u8 id) {
 #pragma push
 /* match: -O3 swaps the table base and temporary registers */
 #pragma optimization_level 4
-/* Fills lbShop entry id (0 to 3): marks it used, with the name, the 0x14 bytes after it and its id byte: kind, or with
-   flag set the byte D_00358F00 lists for kind - 1. */
-void func_00823FF0(int id, int kind, int flag, void *name, void *second) {
+/* Fills shop slot id (0 to 3): marks it used, with state 1, its code, the name and the 0x14 bytes after it. Its id
+   byte is the code, or, with `coded` set, the byte D_00358F00 lists for code - 1.
+   Both games. */
+void func_00823FF0(int id, int code, int coded, void *name, void *second) {
     s32 n = (s8)id;
     u16 i;
-    AQShopEntry *e;
+    AQSHOPSLOT *e;
 
     if (n < 4) {
-        if (flag != 0) {
+        if (coded != 0) {
             for (i = 0; D_00358F00[i].id != 999; i++) {
 #ifdef VERSION_F2
                 /* File 2 compares the two as signed bytes */
-                if ((s8)kind - 1 == (s8)D_00358F00[i].id) {
+                if ((s8)code - 1 == (s8)D_00358F00[i].id) {
 #else
-                if ((u8)kind - 1 == D_00358F00[i].id) {
+                if ((u8)code - 1 == D_00358F00[i].id) {
 #endif
                     lbShop[n].id = D_00358F00[i].val;
                     break;
                 }
             }
         } else {
-            lbShop[n].id = kind;
+            lbShop[n].id = code;
         }
         e = &lbShop[n];
         e->used = 1;
-        lbShop[n].unk2 = 1;
-        lbShop[n].unk4 = flag;
-        lbShop[n].unk5 = kind;
+        lbShop[n].state = 1;
+        lbShop[n].coded = coded;
+        lbShop[n].code = code;
         memcpy(e->name, name, 8);
         memcpy(e->second, second, 0x14);
     }
 }
 #pragma pop
 
-/* Copies lbShop entry id's fields out (two bytes, the name and the 0x10 bytes after it); returns its byte 3. */
-s32 func_00824140(s8 id, s8 *a, s8 *b, void *name, void *second) {
-    *a = lbShop[id].unk5;
-    *b = lbShop[id].unk4;
+/* Copies shop slot id's code and coded bytes, its name and the 0x10 bytes after it out; returns its flag.
+   Both games. */
+s32 read_shop_slot(s8 id, s8 *a, s8 *b, void *name, void *second) {
+    *a = lbShop[id].code;
+    *b = lbShop[id].coded;
     memcpy(name, lbShop[id].name, 8);
     memcpy(second, lbShop[id].second, 0x10);
-    return lbShop[id].unk3;
+    return lbShop[id].flag;
 }
 
-/* Finds the lobby shop slot (of 4) in use by id and copies its 8 and 0x10 bytes of data out; 0 when there is none. */
-s32 find_shop_slot_data(s8 id, void *a, void *b) {
+/* Finds the shop slot (of 4) in use by id and copies its name and 0x10 bytes out; 0 when there is none.
+   File 1 only. */
+s32 copy_shop_slot_data_by_id(s8 id, void *a, void *b) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -493,51 +519,57 @@ s32 find_shop_slot_data(s8 id, void *a, void *b) {
     return 0;
 }
 
-/* Writes kind into byte 2 of the in-use lbShop entry (of 4) whose id byte is id. */
-void set_lb_shop_entry_kind(s32 kind, s32 id) {
+/* Writes the state of the in-use shop slot (of 4) whose id byte is id.
+   File 1 only. */
+void set_shop_slot_state_by_id(s32 kind, s32 id) {
     s32 i;
     s8 k = kind;
     s32 want = (u8)id;
 
     for (i = 0; i < 4; i++) {
         if (want == lbShop[i].id && lbShop[i].used != 0) {
-            lbShop[i].unk2 = (s8)k;     /* match: without the cast five instructions use other registers */
+            lbShop[i].state = (s8)k;     /* match: without the cast five instructions use other registers */
         }
     }
 }
 
-/* Byte 2 of the in-use lbShop entry whose id byte is id, or 0 when there is none. */
-s32 get_first_active_peer_state_byte(s8 id) {
+/* The state of the in-use shop slot whose id byte is id, or 0 when there is none.
+   File 1 only. */
+s32 get_shop_slot_state_by_id(s8 id) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
         if (id == lbShop[i].id && lbShop[i].used != 0) {
-            return lbShop[i].unk2;
+            return lbShop[i].state;
         }
     }
     return 0;
 }
 
-/* Sets the byte D_0023C280. */
+/* Stores v in D_0023C280 (only get_network_auxiliary_flag_byte reads it; what it is for is not proven).
+   File 1 only. */
 void set_network_auxiliary_flag_byte(u8 v) {
     D_0023C280 = v;
 }
 
-/* The byte D_0023C280. */
+/* The byte set_network_auxiliary_flag_byte stored in D_0023C280.
+   File 1 only. */
 u8 get_network_auxiliary_flag_byte(void) {
     return D_0023C280;
 }
 
-/* Clears entry i of the 12-byte records at 0x4154 in D_00301D60. */
-void clear_session_auxiliary_record_12_bytes(u8 i) {
-    memset(D_00301D60 + i * 12 + 0x4154, 0, 12);
+/* Clears entry i of the 12-byte records at 0x4154 in gSystemSave.
+   File 1 only. */
+void clear_saved_session_record(u8 i) {
+    memset(gSystemSave + i * 12 + 0x4154, 0, 12);
 }
 
-/* Counts the free rows of the table of 50 names. */
-int count_nonempty_network_identity_entries(void) {
+/* Counts the free rows of the table of 50 names.
+   Both games. */
+int count_free_name_rows(void) {
     int n = 0;
     int i;
-    AQSLOT *p = D_0035E270;
+    AQSLOT *p = CNFile;
 
     for (i = 0; i < 50; i++, p++) {
         if (p->used == 0) {
@@ -548,10 +580,11 @@ int count_nonempty_network_identity_entries(void) {
 }
 
 /* Looks a name up in the table of 50: 1 if its entry's second string matches too, 2 if not, 0 if the name is
-   absent. */
+   absent.
+   Both games. */
 s32 lookup_session_name(const char *name, const char *second) {
     s32 i;
-    AQSLOT *p = D_0035E270;
+    AQSLOT *p = CNFile;
 
     for (i = 0; i < 50; i++, p++) {
         if (p->used != 0 && strncmp((char *)p, name, 8) == 0) {
@@ -561,19 +594,21 @@ s32 lookup_session_name(const char *name, const char *second) {
     return 0;
 }
 
-/* Sets byte 3 of the lbShop entry (of 4) whose id byte is id. */
-void set_lb_shop_entry_flag(s32 id) {
+/* Sets the flag of the shop slot (of 4) whose id byte is id.
+   Both games. */
+void set_shop_slot_flag(s32 id) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
         if (id == lbShop[i].id) {
-            lbShop[i].unk3 = 1;
+            lbShop[i].flag = 1;
             return;
         }
     }
 }
 
-/* Stores v in D_008B910C. */
+/* Stores v in D_008B910C (game_start.c sets it to 1 and the results code to 3; what it means is not proven).
+   Both games. */
 void func_008244F0(s32 v) {
     D_008B910C[0] = v;
 }

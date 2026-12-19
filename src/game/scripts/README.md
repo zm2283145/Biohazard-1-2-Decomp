@@ -14,6 +14,33 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Scr_SetFlagWhenEnemiesInZone` | Op 0x167 raises the event or scene flag for enemies with scene flag args[3] |
 
+### [scr_if_player_count_in_room_f1.c](scr_if_player_count_in_room_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Scr_IfPlayerCountInRoom` | Op 0x153 checks the number of characters in room args[0] |
+
+### [scr_pick_range_action.c](scr_pick_range_action.c)
+
+| Function | What it does |
+|---|---|
+| `Scr_PickRangeAction` | Picks a near or far (>120) action triple from D_007093F0 and sets a random wait from D_0023B3D0 |
+| `Scr_RemapAbsentChars` | Records absent playable character indices in gScript.unkD8 and remaps placeholder NPC and spawn models |
+
+### [scr_step_node_angle_pair.c](scr_step_node_angle_pair.c)
+
+| Function | What it does |
+|---|---|
+| `Scr_StepNodeAnglePair` | Steps up to two scripted bone-angle interpolation slots at 0xCD8/0xCF0 and applies them to model matrices |
+
+### [script_op_draw_tick_timer.c](script_op_draw_tick_timer.c)
+
+| Function | What it does |
+|---|---|
+| `ScriptOp_DrawTickTimer` | Draws the eight-digit MM:SS:CC countdown timer for the selected timer slot using texture 0x2500 |
+
 ### [scripts.c](scripts.c)
 
 | Function | What it does |
@@ -28,17 +55,17 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scr_NextRoutine` | Op 0x07: on to the next routine |
 | `Scr_IfEventFlag` | Op 0x08: if event flag args[0] is (byte) args[1] |
 | `Scr_LoopBackAndYield` | Op 0x0A: back to the loop start |
-| `Scr_FlagOp` | Op 0x0B: args[0] 0: EvFlag_PutAsOurs, 1: sets/clears a scene bit, 2: EvFlag_PutAsScene |
-| `Scr_SetFlag` | Op 0x0C: sets/clears (args[2]) bit args[1] of D_0048ADD0 (args[0] 0) or D_0048ACD0 |
+| `Scr_FlagOp` | Op 0x0B: args[0] 0: EvFlag_PutAsOurs, 1: sets/clears a scene bit, 2: EvFlag_PutAsScenario |
+| `Scr_SetFlag` | Op 0x0C: sets/clears (args[2]) bit args[1] of gGlobalFlags (args[0] 0) or D_0048ACD0 |
 | `Scr_NextRoutineAndYield` | Op 0x0D |
 | `Scr_CameraOn` | Op 0x10 |
 | `Scr_CameraOff` | Op 0x11 |
 | `Scr_AllCamerasOn` | Op 0x12 |
 | `script_op_sequence_parameter_adapter` | Op 0x13 |
 | `Scr_ReleaseCamera` | Op 0x15 |
-| `script_op_condition_sequence_state_four` | Op 0x14: if (D_003AEF50.unk25 != 4) is args[0] |
+| `script_op_condition_sequence_state_four` | Op 0x14: if (gRoomCameras.unk25 != 4) is args[0] |
 | `script_op_sequence_percent_parameter` | Op 0x16: args[3] is a percentage |
-| `Scr_IfCamera` | Op 0x17: if (D_003AEF50.unk3 == args[0]) is args[1] |
+| `Scr_IfCamera` | Op 0x17: if (gRoomCameras.unk3 == args[0]) is args[1] |
 | `Scr_SelectLightSet` | Op 0x20 |
 | `Scr_LightOn` | Op 0x23 |
 | `Scr_LightOff` | Op 0x24 |
@@ -63,15 +90,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Scr_IfPlayerTest` | Op 0x156: if the player picked by slot (args[0] 0, 4: ours) or by character (args[0] 1) passes test args[2] with the value args[3] is (args[4] 1) or isn't (0) ... |
 | `Scr_IfPlayerInRoom` | Op 0x150: if character args[0] (4: ours) is (args[2] != 0) or isn't player args[1], and alive |
 | `Scr_EndIf` | Op 0xE5: endif |
-| `Scr_IfFlagB` | Op 0xE6: if bit args[0] of D_0048ADD0 is args[1] |
+| `Scr_IfFlagB` | Op 0xE6: if bit args[0] of gGlobalFlags is args[1] |
 | `FlagTest` | Is event flag n set in flags? (The word is read into a local first: that is the original's operand order.) |
-| `Scr_IfFlagAB` | Op 0xEC: if event flag args[0] is set and its D_0048ADD0 bit clear, is args[1] |
-| `Scr_IfDifficulty` | Op 0xEE: if D_0048BF60.unkBA compares with (byte) args[0] by (byte) args[1]: ==, !=, >=, &lt;=, >, &lt; |
+| `Scr_IfFlagAB` | Op 0xEC: if event flag args[0] is set and its gGlobalFlags bit clear, is args[1] |
+| `Scr_IfDifficulty` | Op 0xEE: if gGame.unkBA compares with (byte) args[0] by (byte) args[1]: ==, !=, >=, &lt;=, >, &lt; |
 | `script_op_set_room_timer` | Op 0xF2 |
 | `Scr_StartEvent` | Op 0xD0: start job args[1] (kind args[0]) running the room's function with args[2..6], unless it runs |
 | `Scr_SetupEvent` | Op 0xD1 |
 | `script_op_set_strided_halfword_bank` | Op 0xF4 |
-| `Scr_FlagWordSet` | Op 0x40: Flag word bits (D_0048AFB0, column 0): set, clear, and set/clear telling the others |
+| `Scr_FlagWordSet` | Op 0x40: Flag word bits (gRoomState, column 0): set, clear, and set/clear telling the others |
 | `Scr_FlagWordClear` | Op 0x41 |
 | `Scr_FlagWordSetTold` | Op 0x42 |
 | `Scr_FlagWordClearTold` | Op 0x43 |
@@ -105,7 +132,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `script_op_three_byte_adapter_5a8f40` | Op 0x166 |
 | `Scr_IfAllPlayersInRoom` | Op 0x151: if every player still in the game is in room args[0] (args[1] 1) / none is (args[1] 0); false when nobody is left |
 | `script_op_condition_selected_actor_room` | Op 0x158: if we are the player in this room is args[0] |
-| `script_op_condition_session_mode_zero` | Op 0x180: if is_idle (the talk state) is 1 (args[0] 0) or 0 (args[0] 1) |
+| `script_op_condition_session_mode_zero` | Op 0x180: if is_session_offline (the talk state) is 1 (args[0] 0) or 0 (args[0] 1) |
 | `script_op_file1_return_only` | Op 0x190: 0x190 (does nothing in the release) |
 | `script_op_call_1b3c40` | Op 0x191: (does nothing in the release either) |
 | `script_op_set_global_mask_all` | likely: rsSofdecStop (low; automodellista exact match of a single store) |
@@ -205,7 +232,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_00674360` | Script command: runs a routine (calls func_001B3800) |
 | `func_00674380` | Script command: runs a routine (calls func_001B3810) |
 | `func_006CECE0` | Runs the handler for the actor's current substate |
-| `func_006BF790` | Hides the actor and sets its flags at 0x546 and 0x32 |
+| `Thanatos_Hidden` | Hides the actor and sets its flags at 0x546 and 0x32 |
 | `func_006CF640` | Runs the handler for the actor's current substate |
 | `func_006D2F00` | Runs the handler for the actor's current substate |
 | `func_006C4410` | Resets the actor's counters, light vectors and a few flags to their start values |
@@ -214,8 +241,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006D6AD0` | Runs the handler for the actor's current substate |
 | `func_006D6CB0` | Empty function |
 | `func_006D6CC0` | Empty function |
-| `func_006CCC60` | Reads the actor's third action byte when it has a target |
-| `func_006CCC80` | Sets the wait time of the state being entered from the actor's delay, then polls the target |
+| `Enemy60_UnusedStepRead` | Reads the actor's third action byte when it has a target |
+| `Enemy60_SetStepTimers` | Sets the wait time of the state being entered from the actor's delay, then polls the target |
 | `func_006DA2B0` | Runs the handler for the actor's current substate |
 | `func_006DE5A0` | Whether this player owns the actor's room, where the session asks for an owner |
 | `func_006DEF60` | Returns 0 |
@@ -227,7 +254,7 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | Function | What it does |
 |---|---|
 | `script_op_condition_predicate_nonzero` | Script condition: skips the following block unless we hold a timed claim slot (or when we do, with args[1] 0); returns 2 when it skips |
-| `script_op_condition_predicate_equals_one` | Script condition: skips the following block unless a timed claim slot's state is 1, neither ours (0) nor marked in D_0048AE30 (2), or when it is, with args[1] ... |
+| `script_op_condition_predicate_equals_one` | Script condition: skips the following block unless a timed claim slot's state is 1, neither ours (0) nor marked in gClaimTimes (2), or when it is, with args[1] ... |
 | `script_op_set_type_one_packed_parameter` | Script command: sets a packed parameter on every kind 1 zone record with the given id; returns 0 |
 | `script_op_condition_halfword_mask` | Script condition: skips the following block unless a bit of a halfword mask is set (or clear, if negated); returns 2 when it skips |
 | `script_op_set_type_zero_two_word6c` | Script command: sets a word on every kind 0 zone record (and the kind 2 ones with the given sub-id) with the given id; returns 0 |
@@ -248,8 +275,8 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | `script_op_create_callback_task_5d93f0` | Script command: starts a positional sound task at the given position; returns 0 |
 | `script_op_set_record32_flag1` | Script command: sets flag 1 on the numbered record of a table of 32, if it is in use; returns 0 |
 | `script_op_clear_record32_flag1` | Script command: clears flag 1 on the numbered record of a table of 32, if it is in use; returns 0 |
-| `script_op_object_create_default_adapter` | Script command: places an NPC model at (0, 0, 0) (200 and up name one through D_0048BE80); returns 0 |
-| `script_op_object_release_and_notify` | Script command: takes an NPC model out of the room (200 and up name one through D_0048BE80) and removes its entity; returns 0 |
+| `script_op_object_create_default_adapter` | Script command: places an NPC model at (0, 0, 0) (200 and up name one through gRoomNpcIds); returns 0 |
+| `script_op_object_release_and_notify` | Script command: takes an NPC model out of the room (200 and up name one through gRoomNpcIds) and removes its entity; returns 0 |
 | `script_op_remove_object_pairs_all_rows` | Script command: takes a model out of every scenario's list of NPC models; returns 0 |
 | `script_op_remove_object_pairs_row` | Script command: takes a model out of one scenario's list of NPC models; returns 0 |
 | `script_op_create_callback_task_5d8850` | Script command: creates a callback task and gives it the first argument |
@@ -279,7 +306,6 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | `func_006D4330` | Picks a random value for a session variable and puts the actor in action 2, substate 3 |
 | `func_006D4410` | Returns 2 while the actor plays the second of two motions between frames 110 and 240, 1 in the rest of it or in the first motion, else 0 |
 | `dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate` | Plays the sounds and applies the collision and descriptor changes of the 703300 actor's motions as their listed frames pass |
-| `ScriptOp_DrawTickTimer` | Draws the eight-digit MM:SS:CC countdown timer for the selected timer slot using texture 0x2500 |
 
 ### [scripts_3.c](scripts_3.c)
 
@@ -343,7 +369,6 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `Script_SkipElse` | At an else: skips to the matching endif |
 | `Script_StartIdleThreads` | Starts threads 1-3 on the built-in idle script and thread 5 on the empty one |
 | `Script_Load` | Takes the room script (size bytes) into the script buffer at 0x8000, turns its 16 routine offsets into pointers and, online, starts threads 1 and 5 on routines ... |
-| `Scr_StepNodeAnglePair` | Steps up to two scripted bone-angle interpolation slots at 0xCD8/0xCF0 and applies them to model matrices |
 
 ### [scripts_5.c](scripts_5.c)
 
@@ -378,7 +403,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | Function | What it does |
 |---|---|
 | `func_006D3980` | func_006C4410 for another kind (start point D_006F4D2C's second); a kind that has lost 1000 hp since unkD4E staggers (action 2-4) instead of func_006D3A80 |
-| `func_006D4380` | Unless test_actor_room_owner_authority_when_session_submode_requires_it_candidate says so, starts action 5 with a random one of D_0023B3D0's waits |
+| `func_006D4380` | Unless Enemy_IsRunByThisMachine says so, starts action 5 with a random one of D_0023B3D0's waits |
 | `func_006D4040` | Whether player p is hidden from t (Thing_IsPlayerHidden) |
 
 ### [scripts_8_f1.c](scripts_8_f1.c)
@@ -402,8 +427,6 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | Function | What it does |
 |---|---|
 | `func_006D36F0` | func_006C4300 for another kind: func_006D3800, the banks from D_007092A0[set], then func_006D3880 and activate_actor_animation_track_banks |
-| `Scr_PickRangeAction` | Picks a near or far (>120) action triple from D_007093F0 and sets a random wait from D_0023B3D0 |
-| `Scr_RemapAbsentChars` | Records absent playable character indices in D_0048BE70.unkD8 and remaps placeholder NPC and spawn models |
 
 ### [scripts_11_f1.c](scripts_11_f1.c)
 
@@ -452,7 +475,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `func_0066E940` | Script command: marks the start record of each of the four players that has one as used (0xFF); returns 0 |
 | `func_0066EB50` | Script command: ramps the level of stream channel 0 down to 0 over the given frames |
 | `func_0066EB80` | Script command: ramps the level of stream channel 0 to 0x7F over the given frames |
-| `func_0066EF40` | Script command: runs func_006634C0 for NPC args[0] with args[1]; ids from 200 are the room's own (D_0048BE80) |
+| `func_0066EF40` | Script command: runs func_006634C0 for NPC args[0] with args[1]; ids from 200 are the room's own (gRoomNpcIds) |
 | `func_0066F2A0` | Script command: sets a byte of the table that follows the room variants |
 | `func_0066FA80` | Script command: starts one of the two scene effects func_005479C0 knows |
 | `func_0066FAA0` | Script command: ends the effects that have flag 0x20000 |
@@ -515,8 +538,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `script_op_condition_consume_session_counter` | Script condition: takes one from the per-player counter (the local player's while idle, else player 0) and skips the false branch when the test on it fails |
 | `script_op_condition_alternate_flag_transition_pair` | Script condition on a pair of flag banks (D_0048AC10 and D_0048ACD0): with the second word set both bits must be set and clear respectively to continue, ... |
 | `func_00660F70` | Script op: like script_op_restart_type_five_byte_parameter_candidate with the full parameter set |
-| `script_op_condition_any_actor_excluded_predicate` | Script condition over the actors (D_00476DD0, D_0023BE14 of them): with the flag set it skips the false branch as soon as one is out of the game; with the flag ... |
-| `Scr_IfPlayerCountInRoom` | Op 0x153 checks the number of characters in room args[0] |
+| `script_op_condition_any_actor_excluded_predicate` | Script condition over the actors (gPlayers, D_0023BE14 of them): with the flag set it skips the false branch as soon as one is out of the game; with the flag ... |
 | `script_op_update_matching_scene_record_transform` | Script op: rewrites the position and one word of the first scene record that matches the given two bytes |
 | `script_op_set_resource_quantity_with_cap_candidate` | Script op: sets the owned item's count, capped at its maximum; an item that cannot be kept at zero is taken from its holder instead |
 | `script_op_set_session_flag_from_actor_resource_test` | Script op: sets or clears a bit of the session flag words according to Char_FindItemSlot on the local player |
@@ -542,7 +564,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `f2_func_00674260` | Script op: takes item args[1] from the inventory of player args[0] (the local player when it is 4) |
 | `func_006D09B0` | Once past its first phase, an actor with unkD65 clear that finds a target goes on to func_006D4BC0; otherwise runs the handler for its substate and, outside ... |
 | `func_006D35A0` | Moves the actor's record along its route to the next point and updates its position |
-| `func_006C3770` | Puts the actor at the fixed position and heading of scenarios 0x51, 0x53, 0x56 and 0x5B (two of them by an event flag) and returns 0 or 1; any other scenario ... |
+| `Thanatos_PlaceAtRoomEntry` | Puts the actor at the fixed position and heading of scenarios 0x51, 0x53, 0x56 and 0x5B (two of them by an event flag) and returns 0 or 1; any other scenario ... |
 | `func_006D3F40` | Waits 180 frames (scaled by the frame rate), then sets the actor up again; outside scenes 0x15 to 0x17 it keeps player flag 0x50 set |
 | `func_006D5740` | When func_006D57E0 allows it, measures the way from the actor to the saved position (0xCBC) and the turn to the saved heading |
 | `func_006D9610` | Script op: for each computer-controlled partner sets the word at 0x1050 to 1 when args[0] is 1, else to 0 |
@@ -629,7 +651,7 @@ Drafts that do not match the game yet: `script_op_scenario1c_reassign_type1b_roo
 
 | Function | What it does |
 |---|---|
-| `func_006D4B20` | Returns 1 when the enemy is ours to run (func_006D4BB0); otherwise puts it in action 5 with a random wait from D_24A2F8 (over D_24B1D0) and returns 0 |
+| `func_006D4B20` | Returns 1 when the enemy is ours to run (func_006D4BB0); otherwise puts it in action 5 with a random wait from D_24A2F8 (over gFrameStep) and returns 0 |
 | `func_006D5890` | The same steps as func_00679230 with motions 4 and 3; the halfword at 0xBD2 chooses between two motion routines |
 | `func_006D9760` | When the player record named by the first value is in use and its byte 0xBB4 is set, clears its fields at 0x10C4 and 0x10C8 and runs two reset calls |
 | `func_006DC4F0` | Runs the handler for the enemy's current substate with its target in D_24B298 and the target's position in unkC60; func_006D3980 without a target |
@@ -652,7 +674,7 @@ Drafts that do not match the game yet: `script_op_scenario1c_reassign_type1b_roo
 | `func_006720D0` | Clears four bytes of a counter table |
 | `func_00672100` | Script command: sums four counters into a session variable |
 
-Drafts that do not match the game yet: `tick_actor_variant_local_z_curve_matrix_task_and_cleanup_candidate_00692020`.
+Drafts that do not match the game yet: `task_slide_door_slot_along_z`.
 
 ### [scripts_21_f2.c](scripts_21_f2.c)
 
@@ -668,7 +690,7 @@ Drafts that do not match the game yet: `tick_actor_variant_local_z_curve_matrix_
 
 | Function | What it does |
 |---|---|
-| `func_006C4300` | Same as func_00658760 with the tables D_0074CC14 and D_0074C908, after passing the motion to func_006D47F0 |
+| `func_006C4300` | Same as GMutant_SetMotion with the tables D_0074CC14 and D_0074C908, after passing the motion to func_006D47F0 |
 
 ### [scripts_23_f2.c](scripts_23_f2.c)
 

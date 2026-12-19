@@ -13,7 +13,7 @@ extern u8 *D_00719EB8[5];
 extern u8 *D_00719ECC[5];
 extern u8 *D_00719EE0[5];
 extern s8 D_00719EF4[];
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 
 extern u8 D_00470090[];
 void unbind_model_slot_and_clear_external_pose_pointer(s32 slot);
@@ -63,7 +63,8 @@ extern s32 D_007195A4[];
 HistoryPair *find_or_claim_first_free_spk_history(s32 id);
 
 /* After a delay, steps ten keyframe channels one frame at a time to turn and move a model slot's matrix; when every
-   channel is past its last key it ends, writing the matrix back to the slot if asked. */
+   channel is past its last key it ends, writing the matrix back to the slot if asked.
+   File 1 only. */
 void tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate(CurveTask *t) {
     SlotPoses *base = (SlotPoses *)D_00470090;
     f32 rot[16];
@@ -135,12 +136,13 @@ void tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate
             *SLOT_POSE(t->slot) = t->pose;
         }
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
 
-/* Player slot's motion file p (kind 0: its two parts by the offsets at 0x10 and 0x14). */
+/* Player slot's motion file p (kind 0: its two parts by the offsets at 0x10 and 0x14).
+   File 1 only. */
 void bind_actor_or_common_spk_subtables(u8 *p, s32 kind, s32 slot) {
     if (kind == 0) {
         D_00719ECC[slot] = p + *(s32 *)(p + 0x10);
@@ -149,11 +151,12 @@ void bind_actor_or_common_spk_subtables(u8 *p, s32 kind, s32 slot) {
         D_00719EE0[slot] = p;
     }
     if (slot != 4) {
-        D_00719EF4[D_00476DD0[slot].unkB98] = slot;
+        D_00719EF4[gPlayers[slot].character] = slot;
     }
 }
 
-/* Makes the new speech the current history key when it was used less, or as often with a lower key. */
+/* Makes the new speech the current history key when it was used less, or as often with a lower key.
+   File 1 only. */
 void choose_speech_history_key(s32 id) {
     HistoryPair *cur;
     HistoryPair *next;

@@ -6,11 +6,11 @@
 u32 D_006D52D0[12] = {
     (u32)initialize_work_owner_flags_from_random_masks_and_mutable_policy_table_candidate, (u32)Job_Clear,
     (u32)tick_work_four_digit_flag_selected_code_confirmation_candidate,
-    (u32)tick_work_three_choice_flag_dependent_confirmation_and_spatial_sound_candidate,
+    (u32)Job_AskThreeChoicesThenReply,
     (u32)tick_work_confirmation_wait_for_actor_readiness_then_publish_owner_and_bank_flags_candidate,
-    (u32)coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_cancel_flag_candidate,
-    (u32)func_00546210, (u32)func_00544960,
-    (u32)tick_work_player_flag_gated_confirmation_then_numeric_action_and_message_candidate,
+    (u32)Job_SlideTwoDoorSlots,
+    (u32)func_00546210, (u32)Job_SpawnShotAndEffectsFromTables,
+    (u32)Job_AskThenRecoverPlayer,
     (u32)tick_work_confirm_swap_numeric_sequence_signal_flag_and_delayed_message_candidate,
     (u32)tick_work_confirmation_publish_primary_bank_and_session_flags_with_distinct_cleanup_paths_candidate,
     (u32)Job_Clear,
@@ -18,48 +18,48 @@ u32 D_006D52D0[12] = {
 
 u32 D_006D5300[12] = {
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
-    (u32)coordinate_two_scene_curve_children_proxy_visibility_completion_counts_and_cancel_flag_candidate,
+    (u32)Job_SlideTwoDoorSlots,
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
-    (u32)tick_alternate_work_six_room_proxy_return_pose_and_actor_completion_candidate,
+    (u32)Job_ReturnPlayerFromZone,
 };
 
 u32 D_006D5390[20] = {
     0x0000001EU, 0x00190004U, 0x00040000U, 0x00000006U, 0x00160004U, 0x00050001U, 0x00000009U, 0x00220006U,
-    0x00020000U, 0x00000000U, (u32)func_00547A70, (u32)func_00547AA0, (u32)func_00547DE0, 0x00000000U,
-    (u32)Eff_StepSpinShrinkFade, (u32)Effect_UpdateSpinParticle, (u32)release_room_gated_effect_slot,
+    0x00020000U, 0x00000000U, (u32)Effect_StartWithNoMotion, (u32)func_00547AA0, (u32)Effect_FreePartsAndSlotA, 0x00000000U,
+    (u32)Eff_StepSpinShrinkFade, (u32)Effect_UpdateSpinParticle, (u32)Effect_FreePartsAndSlotC,
     0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_006D5480[4] = {
-    (u32)func_005488D0, (u32)func_00548970, (u32)func_005489B0, (u32)release_room_gated_slot,
+    (u32)func_005488D0, (u32)func_00548970, (u32)func_005489B0, (u32)Effect_FreePartsAndSlotD,
 };
 
 u32 D_006D5D30[24] = {
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
-    (u32)func_00571760, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
-    (u32)dispatch_actor_pose_request_task, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
+    (u32)InteractionJob_Run, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
+    (u32)PoseJob_Run, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
     (u32)Job_Clear,
 };
 
 u32 D_006D65A0[24] = {
     (u32)tick_four_decimal_digit_code_menu, (u32)tick_selected_player_request8_message,
-    (u32)tick_selected_player_target_pose_then_room_dependent_countdown_candidate,
+    (u32)Job_StandPlayerThenSetFlag,
     (u32)tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate,
     (u32)tick_message_with_optional_notification,
     (u32)seed_visit_threshold_random_flag_choices_and_player_permutation_candidate,
     (u32)Job_StepRoom18VisitGate, (u32)Job_Clear,
     (u32)tick_channel_one_transition_message_and_flag_cleanup_sequence_candidate,
     (u32)tick_message64_then_flag60, (u32)tick_record_selected_transition_channel,
-    (u32)invoke_selected_player_matrix_position,
+    (u32)Job_SpawnEffectsOnPlayer,
     (u32)spawn_actor_linked_effects_at_transformed_offset_with_per_actor_timers_candidate,
-    (u32)func_00588680, (u32)tick_item135_admission_channel_two_prompt_and_delayed_consumption_candidate,
+    (u32)Job_RunKind1ZoneForLocalPlayer, (u32)tick_item135_admission_channel_two_prompt_and_delayed_consumption_candidate,
     (u32)tick_four_alphanumeric_code_menu,
     (u32)tick_two_counter_driven_child_models_and_complete_flag_pair_candidate,
-    (u32)tick_random_delay_then_set_flag60_except_zero_delay_skip_candidate,
+    (u32)Job_SetPlayerFlagAfterRandomDelay,
     (u32)consume_inventory_content34C2,
-    (u32)choose_flag_owner_from_random_branch_or_admitted_actor_rooms_candidate,
-    (u32)clear_callback_record_category_twenty_tail_adapter_candidate, 0x00000000U, 0x00000000U,
+    (u32)Job_GiveEventToPlayer,
+    (u32)Job_EndKind20, 0x00000000U, 0x00000000U,
     0x00000000U,
 };
 
@@ -71,12 +71,12 @@ u32 D_006D6600[24] = {
 };
 
 u32 D_006D8A70[16] = {
-    (u32)func_005BDD10, (u32)consume_seven_cutscene_entity_streams_at_exact_frame_candidate,
-    (u32)consume_seven_cutscene_model_object_command_streams_candidate,
-    (u32)dispatch_cutscene_actor_resource_event_records_once_candidate, (u32)func_005BEC50,
-    (u32)consume_two_cutscene_effect_streams_per_group_candidate, (u32)apply_cutscene_scene_bit_grid,
-    (u32)func_005BEDD0, (u32)func_005BEF10, (u32)func_005BEE70, (u32)func_005BDD00, (u32)func_005BDD00,
-    (u32)func_005BDD00, (u32)func_005BDD00, (u32)func_005BDD00, (u32)func_005BEFD0,
+    (u32)Msg_RunSectionMoves, (u32)Msg_RunSetMoves,
+    (u32)Msg_RunThingMoves,
+    (u32)Msg_RunEffects, (u32)MsgPlay_StartDueCues,
+    (u32)Msg_RunLightChanges, (u32)MsgPlay_RunDueActions,
+    (u32)MsgPlay_StartDueVibrations, (u32)Msg_RunCameraCuts, (u32)Msg_RunRoomLights, (u32)Msg_RunEmptySlot, (u32)Msg_RunEmptySlot,
+    (u32)Msg_RunEmptySlot, (u32)Msg_RunEmptySlot, (u32)Msg_RunEmptySlot, (u32)Msg_CheckSkipRequest,
 };
 
 u32 D_006DDA80[44] = {
@@ -91,7 +91,7 @@ u32 D_006DDA80[44] = {
     (u32)set_actor_action_one_secondary_2e_variant_2_and_snapshot,
     (u32)set_actor_action_one_secondary_2e_variant_3_and_snapshot,
     (u32)set_actor_action_one_secondary_2e_variant_4_and_snapshot,
-    (u32)enter_actor_action_one_db_and_save_transform, (u32)enter_actor_action_one_d7,
+    (u32)Char_StartStepDB, (u32)enter_actor_action_one_d7,
     (u32)set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate,
     (u32)set_actor_ad5_selected_action_snapshot_and_publish_selector_three_candidate,
     (u32)set_actor_action_one_secondary_70_and_tail_snapshot,
@@ -100,17 +100,17 @@ u32 D_006DDA80[44] = {
     (u32)enter_primary_one_secondary_be_and_publish_state_mode_three,
     (u32)enter_primary_one_secondary_c2_and_publish_state_mode_three,
     (u32)enter_primary_one_secondary_c3_and_publish_state_mode_three,
-    (u32)enter_actor_action_one_dc_save_and_serialize_candidate,
-    (u32)enter_actor_action_one_d9_and_save_transform, (u32)enter_primary_one_secondary12_save,
-    (u32)enter_actor_action_one_df_save_and_serialize_candidate,
+    (u32)Char_StartStepDCSynced,
+    (u32)Char_StartStepD9, (u32)Reaction18_EnterStep12,
+    (u32)Char_StartStepDFSynced,
     (u32)enter_primary_one_secondary_cf_and_publish_state_mode_three,
     (u32)enter_primary_one_secondary_ce_and_publish_state_mode_three,
     (u32)conditionally_set_actor_secondary_e0_from_type2b_and_state6d_candidate,
     (u32)set_actor_action_one_secondary_61_snapshot_and_publish_selector_3,
     (u32)set_actor_action_one_secondary_39_snapshot_and_publish_selector_3,
     (u32)set_actor_action_one_secondary_7f_snapshot_and_publish_selector_3,
-    (u32)set_actor_action_one_secondary_80_and_tail_snapshot, (u32)enter_primary_three_secondary13_save,
-    (u32)enter_actor_action_one_substate_e1, (u32)enter_actor_action_one_da_save_and_serialize_candidate,
+    (u32)set_actor_action_one_secondary_80_and_tail_snapshot, (u32)Reaction21_EnterAction3Step13,
+    (u32)enter_actor_action_one_substate_e1, (u32)Char_StartStepDASynced,
     (u32)set_actor_ba0_transient_command_bit200000, (u32)initialize_actor_zero_health_flags,
     (u32)restore_actor_saved_transform, (u32)set_actor_action_one_secondary_0,
     (u32)set_actor_ba0_command_bit200000_and_pending_byte, (u32)set_actor_action_one_snapshot,
@@ -228,7 +228,7 @@ u32 D_006DED10[228] = {
     (u32)play_d4_d5_two_stage_motion, (u32)play_single_descriptor10_transition,
     (u32)actor_phase_sequence_motion02fc, (u32)actor_phase_sequence_motion02fd,
     (u32)actor_motion02fe_phase_sequence, (u32)actor_align_target_then_motion02ff_and_return_base_candidate,
-    (u32)actor_motion02f8_zero_blend_phase, (u32)func_0054F1C0, (u32)Char_StepReleasePair,
+    (u32)Char_PlayShortMotionThenStand, (u32)Char_WalkToDoorSpotThenPlayMotion, (u32)Char_StepReleasePair,
     (u32)play_descriptor2e3_turn_half_circle, (u32)func_0054F340, (u32)delay_resource_release,
     (u32)advance_actor_alignment_then_resource_flag_motion_action_candidate, 0x00000000U, 0x00000000U,
 };
@@ -240,19 +240,19 @@ u32 D_00707B48[3] = {
 };
 
 u32 D_00708230[24] = {
-    (u32)func_006C77D0, (u32)func_006C7B30, (u32)clear_actor_category_two_record_adapter,
+    (u32)func_006C77D0, (u32)func_006C7B30, (u32)Job_ClearViaTableEntry,
     (u32)tick_actor_category_three_paired_model_slot_visibility_blink_candidate,
-    (u32)tick_actor_category_four_4x4_xor_mask_puzzle_candidate,
-    (u32)tick_actor_category_five_scene_and_actor_vertical_offset_candidate,
-    (u32)start_actor_category_six_selected_player, (u32)emit_actor_category_seven_five_optional,
+    (u32)Job_RunLightPuzzle,
+    (u32)Job_MoveRoomLift,
+    (u32)Zone_StartKind1ForPlayer, (u32)Job_SpawnEffectTripleList,
     (u32)tick_actor_category_eight_four_digit_code_entry_candidate, (u32)signal_category_nine_variant,
     (u32)tick_actor_category_ten_three_condition_model_reveal_sequence_candidate,
     (u32)Job_StepPairVerticalCurve,
     (u32)tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,
     (u32)tick_actor_category_thirteen_binary_model_selection_sequence_candidate,
-    (u32)emit_actor_category_fourteen_two_position_actor_and_effect_bundle_candidate, (u32)func_006CBB10,
-    (u32)func_006CBF00, (u32)func_006CC240, (u32)func_006CC440, (u32)spawn_job_effects,
-    (u32)wait_actor_category_twenty_scene_flag, (u32)Job_Clear, 0x00000000U, 0x00000000U,
+    (u32)Job_SpawnShotEffectAndLight, (u32)func_006CBB10,
+    (u32)func_006CBF00, (u32)func_006CC240, (u32)Job_SpawnEffectListThenSound, (u32)spawn_job_effects,
+    (u32)Job_PlaySoundWhenFlagSet, (u32)Job_Clear, 0x00000000U, 0x00000000U,
 };
 
 u32 D_00708290[24] = {

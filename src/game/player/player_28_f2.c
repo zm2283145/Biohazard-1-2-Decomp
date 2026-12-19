@@ -19,18 +19,18 @@
 #include "rwork.h"
 #include "savedtarget.h"
 
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-void func_005D9DB0(Thing *t, s32 motion, f32 start);
+void Actor_ChangeMotionSlow(Thing *t, s32 motion, f32 start);
 void func_005D8CF0(Thing *t);
 void func_005628D0(Thing *t, s32 motion);
 void func_005625B0(Thing *t, s32 a, s32 b);
 void func_0057A6E0(Thing *t, s32 motion);
 void f2_func_0057A480(Thing *t, s32 a, s32 b);
-void func_00659EA0(Thing *t, s32 motion, f32 start);
+void Actor_ChangeMotion(Thing *t, s32 motion, f32 start);
 void hand_actor_over_to_target(Thing *t);
-void func_006590A0(Thing *t, s32 a, s32 b);
+void Enemy_ChangeAction();
 
 extern void (*D_00717E68[])(Thing *t);
 void activate_actor_animation_track_banks(Thing *t);
@@ -39,7 +39,7 @@ void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(Thing
 void func_0057A790(Thing *t, s32 a);
 void func_00709C60(Thing *t, s32 a, f32 x);
 void func_00709E40(Thing *t, f32 x);
-extern u32 D_0048AD90[];        /* the event flags */
+extern u32 gEventFlags[];        /* the event flags */
 void func_0056A560(Thing *t, s32 id);
 void func_0056A5D0(Thing *t, s32 a, f32 x, f32 y);
 void func_0056A330(Thing *t, s32 a, s32 b);
@@ -48,13 +48,13 @@ void func_006F21E0(Thing *t, s32 a);
 void func_005B29C0(Thing *t, s32 a);
 
 void EvFlag_PutAsOurs(s32 id, s32 on);
-void func_005D9860(Thing *t, s32 a, s32 b);
-void func_006F7030(Thing *t, s32 act, s32 step);
+void Actor_SetAction();
+void Enemy_EnterActionStep(Thing *t, s32 act, s32 step);
 s32 func_0057E600(Thing *t);
-void func_00615C90(Thing *t);
+void Enemy_SetFullColour();
 void func_006F7500(Thing *t, s32 motion, f32 start);
 extern u32 D_0048FFF4[];
-extern u8 D_24B1D0;
+extern u8 gFrameStep;
 
 /* A motion bank of a thing: its second byte is how many layers it drives. */
 typedef struct {
@@ -78,20 +78,20 @@ typedef struct {
     s16 frame1;         /* 0x06 */
 } MotEntry8;
 
-extern MotEntry12 *D_006F4B70[];
+extern MotEntry12 *gEnemyMotionTables[];
 void configure_actor_animation_track_candidate(Thing *t, MotBank *ms, s32 frame, u16 layer, f32 start, f32 blend);
-void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
+void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
 s32 Thing_PickTarget(Thing *t, s32 a);
 extern void (*D_007186E0[])(Thing *t);
 void func_0058D2D0(Thing *t);
-void func_0058D9D0(Thing *t, s32 motion, f32 start);
-void func_006290E0(Thing *t, s32 act, s32 step);
+void Char_StartMotionIfNew(Thing *t, s32 motion, f32 start);
+void Scissortail_SetAction(Thing *t, s32 act, s32 step);
 void request_spatial_actor_sound_bank12(Thing *o, s32 a, s32 b);
 void select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(Thing *t, s32 motion);
 void func_0058D260(Thing *t);
 void func_0062E1D0(Thing *t);
-void func_00658A80(Thing *t);
-extern u8 D_00386310[];
+void Enemy_PickNextAction();
+extern u8 gEnemySetTimer[];
 void func_00701FE0(Thing *t);
 void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 void func_00708360(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
@@ -103,7 +103,7 @@ void func_0070DA60(Thing *t);
 
 void func_00701F10(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_0058D5F0(Thing *t, s32 a, s32 b);
-void dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(Thing *t, u8 kind);
+void Enemy_RunHitReaction(Thing *t, s32 a);
 void reroll_actor_step(Thing *t);
 s32 func_00630940(Thing *t);
 void run_phase_a_motion6_then_clear_phase_after_positive_completion(Thing *o);
@@ -115,7 +115,7 @@ void func_0070DE40(Thing *t, u8 a, u8 b);
 extern s16 D_0071A0D4[];
 extern u8 D_24A590[8];
 extern u8 D_24A5C8[8];
-extern ActorD D_00476DD0[];
+extern ActorD gPlayers[];
 extern Vec3 D_0071C3B0[];
 extern s16 D_249AC8[4];
 extern s16 D_24AFCC;
@@ -127,7 +127,7 @@ s16 func_00346C50(const f32 *from, const f32 *to);
 f32 func_003400C0(s16 a);
 f32 func_00340100(s16 a);
 
-extern u32 D_006E5940[][0x11];
+extern u32 gWeapons[][0x11];
 void serialize_actor_state_message_candidate(ActorD *t, s32 a);
 s8 func_00586FD0(u8 item, ActorD *a);
 s32 func_00631D60(ActorD *a, u8 item);
@@ -135,7 +135,8 @@ void func_00631EE0(ActorD *a, u8 item);
 void request_actor_sound_or_class1_remap(ActorD *a, s32 x);
 
 /* Starts motion 0x12F, then returns the actor to action 1 or moves it to action 4, substate 2 by its health when
-   the animation ends. */
+   the animation ends.
+   File 2 only. */
 void f2_func_00561F90(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -155,7 +156,8 @@ void f2_func_00561F90(Thing *t) {
 }
 
 /* Starts motion 0x130, then returns the actor to action 1 or moves it to action 4, substate 2 by its health when
-   the animation ends. */
+   the animation ends.
+   File 2 only. */
 void func_00562040(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -174,14 +176,15 @@ void func_00562040(Thing *t) {
     }
 }
 
-/* Starts motion 0x132 and clears the actor's counters, then returns it to action 1 when the animation ends. */
+/* Starts motion 0x132 and clears the actor's counters, then returns it to action 1 when the animation ends.
+   File 2 only. */
 void func_00562250(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         func_005628D0(t, 0x132);
-        t->unkC2E = 0;
-        D_0071A030[t->set].unk45 = 0;
+        t->knockDown = 0;
+        gEnemySets[t->set].dead = 0;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -191,7 +194,8 @@ void func_00562250(Thing *t) {
     }
 }
 
-/* Starts motion 0x131 from frame 150 in action 4, or motion 0x64 otherwise, on all tracks. */
+/* Starts motion 0x131 from frame 150 in action 4, or motion 0x64 otherwise, on all tracks.
+   File 2 only. */
 void func_00562920(Thing *t) {
     if (t->act[0] == 4) {
         select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(t, 0x131, 150.0f, 0.0f);
@@ -202,41 +206,43 @@ void func_00562920(Thing *t) {
 }
 
 /* Plays motion 0x96 or 0x97 with model bone 4 squashed to three quarters of its height, then returns the enemy to
-   action 1 when it ends. */
+   action 1 when it ends.
+   File 2 only. */
 void func_00569B70(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         func_0056A560(t, (t->act[3] & 1) + 0x96);
-        func_0056A5D0(t, 0, 100.0f, 4.0f + FIELD(t, f32, 0x1E8));
+        func_0056A5D0(t, 0, 100.0f, 4.0f + t->motionTracks[0].endFrame);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             func_0056A330(t, 1, 0);
         }
-        func_0056A5D0(t, 1, 100.0f, 4.0f + FIELD(t, f32, 0x1E8));
-        flmatScaleFactor33(((FlBone **)t->model->unk820)[4]->local, 1.0f, 0.75f, 1.0f);
+        func_0056A5D0(t, 1, 100.0f, 4.0f + t->motionTracks[0].endFrame);
+        flmatScaleFactor33(((FlBone **)t->model->blockTable)[4]->local, 1.0f, 0.75f, 1.0f);
         break;
     }
 }
 
 /* Starts a motion with a contact descriptor, then moves the actor to its next state, or to a flagged one when its
-   flag is set. */
+   flag is set.
+   File 2 only. */
 void func_00579C50(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         func_0057A6E0(t, 0x15E);
-        t->unkB1E = 0;
+        t->grabAnswer = 0;
         t->parts[33] &= 0xFE;
         attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0xF, 1);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             f2_func_0057A480(t, 1, 0);
-        } else if (t->unkB1E == 1) {
+        } else if (t->grabAnswer == 1) {
             if (func_0057E600(t)) {
-                t->unkC94 |= 0x2000;
+                t->enemyFlags |= 0x2000;
                 f2_func_0057A480(t, 2, 1);
             }
         }
@@ -245,22 +251,24 @@ void func_00579C50(Thing *t) {
 }
 
 /* Sets the actor's byte 0x32 to 0xFF and flags 0x201, runs the handler for its current substate and then
-   func_0057A790. */
+   func_0057A790.
+   File 2 only. */
 void func_00579FA0(Thing *t) {
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x201;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
     D_00717E68[t->act[1]](t);
     func_0057A790(t, 0);
 }
 
-/* Starts motion 0x12D and clears the actor's counters, then returns it to action 1 when the animation ends. */
+/* Starts motion 0x12D and clears the actor's counters, then returns it to action 1 when the animation ends.
+   File 2 only. */
 void func_0057A140(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         func_0057A6E0(t, 0x12D);
-        t->unkC2E = 0;
-        D_0071A030[t->set].unk45 = 0;
+        t->knockDown = 0;
+        gEnemySets[t->set].dead = 0;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -270,7 +278,8 @@ void func_0057A140(Thing *t) {
     }
 }
 
-/* Starts motion 0x12C from frame 110 in action 4, or motion 0x64 otherwise, on all tracks. */
+/* Starts motion 0x12C from frame 110 in action 4, or motion 0x64 otherwise, on all tracks.
+   File 2 only. */
 void func_0057A730(Thing *t) {
     if (t->act[0] == 4) {
         select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(t, 0x12C, 110.0f, 0.0f);
@@ -281,9 +290,10 @@ void func_0057A730(Thing *t) {
 }
 
 /* Starts motion id of the thing's kind on each layer of its bank, each at its start frame (layers past two use the
-   first). */
+   first).
+   File 2 only. */
 void func_0057CB50(Thing *t, s16 id, f32 start, f32 blend) {
-    MotEntry12 *table = D_006F4B70[t->kind];
+    MotEntry12 *table = gEnemyMotionTables[t->kind];
     MotEntry12 *entry;
     s32 frames[2];
     s32 frame;
@@ -294,21 +304,22 @@ void func_0057CB50(Thing *t, s16 id, f32 start, f32 blend) {
         i = 0;
         entry = &table[id];
         bank = t->motions[entry->bank];
-        t->unk520 = id;
+        t->motion = id;
         frames[0] = entry->frame0;
         frames[1] = entry->frame1;
         for (; i < bank->layers; i++) {
             frame = i < 2 ? frames[i] : frames[0];
             configure_actor_animation_track_candidate(t, bank, frame, i, start, blend);
-            t->layers[i].frame = frame;
+            t->layers[i].motion = frame;
         }
     }
 }
 
 /* Starts motion id of the thing's kind on each layer of its bank that is not marked (byte 0x1FF of the layer), each at
-   its start frame; a marked layer is only unmarked. */
+   its start frame; a marked layer is only unmarked.
+   File 2 only. */
 void func_0057CC60(Thing *t, s16 id, f32 start, f32 blend) {
-    MotEntry8 *table = (MotEntry8 *)D_006F4B70[t->kind];
+    MotEntry8 *table = (MotEntry8 *)gEnemyMotionTables[t->kind];
     MotEntry8 *entry;
     s32 frames[2];
     s32 frame;
@@ -321,7 +332,7 @@ void func_0057CC60(Thing *t, s16 id, f32 start, f32 blend) {
         i = 0;
         entry = &table[id];
         bank = t->motions[entry->bank];
-        t->unk520 = id;
+        t->motion = id;
         frames[0] = entry->frame0;
         frames[1] = entry->frame1;
         for (; i < bank->layers; i++) {
@@ -338,9 +349,10 @@ void func_0057CC60(Thing *t, s16 id, f32 start, f32 blend) {
     }
 }
 
-/* Tracks the actor's target, picks a new one in the chase substates and runs the handler for its current substate. */
+/* Tracks the actor's target, picks a new one in the chase substates and runs the handler for its current substate.
+   File 2 only. */
 void func_0058B9D0(Thing *t) {
-    func_00604750(t, t->unkBCC, t->unkC8C, t->unkBD0, 0xC);
+    Enemy_UpdatePlayerInterest(t, t->sightRange, t->sightAngle, t->unkBD0, 0xC);
     if (t->act[1] >= 2 && t->act[1] < 5) {
         Thing_PickTarget(t, 0xFA);
     }
@@ -348,12 +360,13 @@ void func_0058B9D0(Thing *t) {
 }
 
 /* Starts motion 0, then moves the actor on when the animation ends or reacts to a target, with a sound for some
-   actors. */
+   actors.
+   File 2 only. */
 void func_0058BA50(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_0058D9D0(t, 0, 0.0f);
+        Char_StartMotionIfNew(t, 0, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
@@ -361,7 +374,7 @@ void func_0058BA50(Thing *t) {
             func_0058D260(t);
         } else if (Thing_PickTarget(t, 0xFA)) {
             func_0058D2D0(t);
-            if (t->unkBA3 == 0) {
+            if (t->posture == 0) {
                 request_spatial_actor_sound_bank12(t, (random_number(1) & 1) + 4, 0);
             }
         }
@@ -369,16 +382,17 @@ void func_0058BA50(Thing *t) {
     }
 }
 
-/* Plays motion 0 until the actor's timer runs out, then runs func_0058D2D0. */
+/* Plays motion 0 until the actor's timer runs out, then runs func_0058D2D0.
+   File 2 only. */
 void func_0058BCD0(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_0058D9D0(t, 0, 0.0f);
+        Char_StartMotionIfNew(t, 0, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        if (--t->unkE <= 0) {
+        if (--t->timer1 <= 0) {
             func_0058D2D0(t);
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
@@ -386,17 +400,18 @@ void func_0058BCD0(Thing *t) {
     }
 }
 
-/* Starts motion 8 with the actor 108 below the height at 0x184, then runs its next step when the animation ends. */
+/* Starts motion 8 with the actor 108 below the height at 0x184, then runs its next step when the animation ends.
+   File 2 only. */
 void func_0058C260(Thing *t) {
-    t->unkBA5 = 1;
-    t->unk54A |= 8;
-    t->unk32 = 0xFF;
+    t->noFloor = 1;
+    t->moveFlags |= 8;
+    t->noHitTimer = 0xFF;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->pos[1] = FIELD(t, f32, 0x184) - 108.0f;
-        func_0058D9D0(t, 8, 0.0f);
-        t->unkBA3 = 1;
+        t->pos[1] = t->waterY - 108.0f;
+        Char_StartMotionIfNew(t, 8, 0.0f);
+        t->posture = 1;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -406,17 +421,18 @@ void func_0058C260(Thing *t) {
     }
 }
 
-/* Starts motion 7 with the actor 108 below the height at 0x184, then runs its next step when the animation ends. */
+/* Starts motion 7 with the actor 108 below the height at 0x184, then runs its next step when the animation ends.
+   File 2 only. */
 void func_0058C310(Thing *t) {
-    t->unkBA5 = 1;
-    t->unk54A |= 8;
-    t->unk32 = 0xFF;
+    t->noFloor = 1;
+    t->moveFlags |= 8;
+    t->noHitTimer = 0xFF;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->pos[1] = FIELD(t, f32, 0x184) - 108.0f;
-        func_0058D9D0(t, 7, 0.0f);
-        t->unkBA3 = 0;
+        t->pos[1] = t->waterY - 108.0f;
+        Char_StartMotionIfNew(t, 7, 0.0f);
+        t->posture = 0;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -426,16 +442,17 @@ void func_0058C310(Thing *t) {
     }
 }
 
-/* Starts motion 0xF with the actor flagged, then moves it to action 4 when the animation ends. */
+/* Starts motion 0xF with the actor flagged, then moves it to action 4 when the animation ends.
+   File 2 only. */
 void func_0058D080(Thing *t) {
-    t->unk32 = 0xFF;
-    t->unk54A |= 4;
-    t->unkC94 |= 0x301;
+    t->noHitTimer = 0xFF;
+    t->moveFlags |= 4;
+    t->enemyFlags |= 0x301;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_0058D9D0(t, 0xF, 0.0f);
-        t->unkBA3 = 0;
+        Char_StartMotionIfNew(t, 0xF, 0.0f);
+        t->posture = 0;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -445,7 +462,8 @@ void func_0058D080(Thing *t) {
     }
 }
 
-/* Starts motion 0x10 (or motion 0 outside action 4) on all tracks and activates the track banks. */
+/* Starts motion 0x10 (or motion 0 outside action 4) on all tracks and activates the track banks.
+   File 2 only. */
 void func_0058DA60(Thing *t) {
     if (t->act[0] == 4) {
         func_0057CC60(t, 0x10, 0.0f, 0.0f);
@@ -455,45 +473,49 @@ void func_0058DA60(Thing *t) {
     activate_actor_animation_track_banks(t);
 }
 
-/* Plays motion 0xF to its end, then moves the actor to action 1, substate 5. */
+/* Plays motion 0xF to its end, then moves the actor to action 1, substate 5.
+   File 2 only. */
 void func_005D6720(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_005D9DB0(t, 0xF, 0.0f);
+        Actor_ChangeMotionSlow(t, 0xF, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            func_005D9860(t, 1, 5);
+            Actor_SetAction(t, 1, 5);
         }
         break;
     }
 }
 
-/* Plays motion 0x10 to its end, then moves the actor to action 1, substate 5. */
+/* Plays motion 0x10 to its end, then moves the actor to action 1, substate 5.
+   File 2 only. */
 void func_005D67B0(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_005D9DB0(t, 0x10, 0.0f);
+        Actor_ChangeMotionSlow(t, 0x10, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            func_005D9860(t, 1, 5);
+            Actor_SetAction(t, 1, 5);
         }
         break;
     }
 }
 
 /* Attacks with motion 0x11, with contact body 0xCD in scenes 0x15 to 0x17 and in room 0xC of scene 0x28, 0x2E
-   elsewhere; runs the next step when it ends. */
+   elsewhere; runs the next step when it ends.
+   File 2 only. */
 void func_005D6F60(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         t->parts[33] &= 0xFE;
-        func_005D9DB0(t, 0x11, 0.0f);
-        if ((D_00306590.scenario == 0x28 && D_00306590.unk1C == 0xC) || (D_00306590.scenario >= 0x15 && D_00306590.scenario < 0x18)) {
+        Actor_ChangeMotionSlow(t, 0x11, 0.0f);
+        if ((gOptions.scenario == 0x28 && gOptions.room == 0xC) || (gOptions.scenario >= 0x15
+                && gOptions.scenario < 0x18)) {
             attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0xCD, 1);
         } else {
             attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x2E, 1);
@@ -509,18 +531,19 @@ void func_005D6F60(Thing *t) {
 }
 
 /* Attacks with motion 0x12, or 0x13 for variants 3 and 5, with two contact bodies, then runs the enemy's next step when
-   the motion ends. */
+   the motion ends.
+   File 2 only. */
 void func_005D7060(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         t->parts[33] &= 0xFE;
         if (t->unk4 == 3 || t->unk4 == 5) {
-            func_005D9DB0(t, 0x13, 0.0f);
+            Actor_ChangeMotionSlow(t, 0x13, 0.0f);
             attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x31, 1);
             attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x32, 1);
         } else {
-            func_005D9DB0(t, 0x12, 0.0f);
+            Actor_ChangeMotionSlow(t, 0x12, 0.0f);
             attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x2F, 1);
             attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0x30, 1);
         }
@@ -534,13 +557,14 @@ void func_005D7060(Thing *t) {
     }
 }
 
-/* Starts motion 0x14, then runs the actor's next step when the animation ends. */
+/* Starts motion 0x14, then runs the actor's next step when the animation ends.
+   File 2 only. */
 void func_005D7900(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         t->parts[33] &= 0xFE;
-        func_005D9DB0(t, 0x14, 0.0f);
+        Actor_ChangeMotionSlow(t, 0x14, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
@@ -551,22 +575,23 @@ void func_005D7900(Thing *t) {
     }
 }
 
-/* Starts motion 0x16 with a timer and, in room 0x1B, sets event flag 0x3C when the timer ends. */
+/* Starts motion 0x16 with a timer and, in room 0x1B, sets event flag 0x3C when the timer ends.
+   File 2 only. */
 void func_005D7B00(Thing *t) {
-    t->unk32 = 0xFF;
+    t->noHitTimer = 0xFF;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkC2E = 0;
-        func_005D9DB0(t, 0x16, 0.0f);
-        t->unkE = 0x3C / D_24B1D0;
+        t->knockDown = 0;
+        Actor_ChangeMotionSlow(t, 0x16, 0.0f);
+        t->timer1 = 0x3C / gFrameStep;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            func_005D9860(t, 4, 0);
+            Actor_SetAction(t, 4, 0);
         }
         if (t->scenario == 0x1B) {
-            if (--t->unkE == 0) {
+            if (--t->timer1 == 0) {
                 if (!(D_0048FFF4[0] & 0x10000000)) {
                     EvFlag_PutAsOurs(0x3C, 1);
                 }
@@ -576,7 +601,8 @@ void func_005D7B00(Thing *t) {
     }
 }
 
-/* Starts motion 0x17 (or motion 0 outside action 4) on all tracks and activates the track banks. */
+/* Starts motion 0x17 (or motion 0 outside action 4) on all tracks and activates the track banks.
+   File 2 only. */
 void func_005D9E40(Thing *t) {
     if (t->act[0] == 4) {
         func_0057CC60(t, 0x17, 0.0f, 0.0f);
@@ -588,7 +614,8 @@ void func_005D9E40(Thing *t) {
 
 /* Finds which of the four fixed points is closest to any visible player, within 1000 units, and puts the actor there
    with the point's yaw. Stores the distance in `distOut` when it is not NULL and returns the point's number, or -1 when
-   there was none. */
+   there was none.
+   File 2 only. */
 s32 snap_actor_to_nearest_point(ActorD *a, f32 *distOut) {
     s16 i;
     s16 j;
@@ -598,8 +625,8 @@ s32 snap_actor_to_nearest_point(ActorD *a, f32 *distOut) {
     f32 d;
 
     for (i = 0; i < D_24AFCC; i++) {
-        if (D_00476DD0[i].active != 0 && D_00476DD0[i].visible != 0) {
-            epos = D_00476DD0[i].pos;
+        if (gPlayers[i].active != 0 && gPlayers[i].visible != 0) {
+            epos = gPlayers[i].pos;
             for (j = 0; j < 4; j++) {
                 d = flvecCalcDistance(epos, (f32 *)&D_0071C3B0[j]);
                 if (!(best <= d)) {
@@ -621,18 +648,19 @@ s32 snap_actor_to_nearest_point(ActorD *a, f32 *distOut) {
 
 /* Finds the door an enemy takes next: in room 4 with byte 0xBBB clear it is 5, otherwise the one toward the next room
    on its set's route (func_005DA7D0, func_005DA960). Passes it on to func_005DA8D0 and returns it, or 0xFF when there
-   is none. */
+   is none.
+   File 2 only. */
 s32 func_005DA710(ActorD *a, s32 x) {
     s32 result = -1;
     s8 type;
 
-    if (a->unkBB8.byte[3] == 0 && a->unk1E2 == 4) {
+    if (a->unkBB8.byte[3] == 0 && a->room == 4) {
         func_005DA8D0(x, 5);
         return 5;
     }
-    type = func_005DA7D0(&D_0071A030[a->unkBB0]);
+    type = func_005DA7D0(&gEnemySets[a->unkBB0]);
     if (type > 0) {
-        result = func_005DA960(a->unk1E2, type & 0xFF);
+        result = func_005DA960(a->room, type & 0xFF);
         if (result >= 0) {
             func_005DA8D0(x, result & 0xFF);
         }
@@ -641,7 +669,8 @@ s32 func_005DA710(ActorD *a, s32 x) {
 }
 
 /* Loops the motion in act[3] for the actor's count (once unless it is motion 0), then picks another step, or answers a
-   target found meanwhile. */
+   target found meanwhile.
+   File 2 only. */
 void func_0062A330(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -649,12 +678,12 @@ void func_0062A330(Thing *t) {
         select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, t->act[3]);
         activate_actor_animation_track_banks(t);
         if (t->act[3] != 0) {
-            t->unkE = 1;
+            t->timer1 = 1;
         }
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
-            if (--t->unkE <= 0) {
+            if (--t->timer1 <= 0) {
                 reroll_actor_step(t);
             }
         } else if (func_00630940(t)) {
@@ -668,7 +697,8 @@ void func_0062A330(Thing *t) {
     }
 }
 
-/* Plays motion 7 once: picks another step when it ends, or answers a target found meanwhile. */
+/* Plays motion 7 once: picks another step when it ends, or answers a target found meanwhile.
+   File 2 only. */
 void func_0062A430(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -691,29 +721,31 @@ void func_0062A430(Thing *t) {
 }
 
 /* Starts motion 0x28, then runs the actor's next step or moves it to action 4 by its health when the animation
-   ends. */
+   ends.
+   File 2 only. */
 void func_0062D0A0(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(t, 0x28);
-        D_00386310[t->set] = 0xFF;
-        t->unkC2E = 0;
-        D_0071A030[t->set].unk45 = 0;
+        gEnemySetTimer[t->set] = 0xFF;
+        t->knockDown = 0;
+        gEnemySets[t->set].dead = 0;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             if (t->hp > 0) {
                 func_0062E1D0(t);
             } else {
-                func_006290E0(t, 4, 0);
+                Scissortail_SetAction(t, 4, 0);
             }
         }
         break;
     }
 }
 
-/* Starts motion 8 for response 2 or 6, motion 9 for 7 and motion 0 for any other. */
+/* Starts motion 8 for response 2 or 6, motion 9 for 7 and motion 0 for any other.
+   File 2 only. */
 void map_signed_response_kind_to_motion8_9_or_zero_and_activate(Thing *t, s8 k) {
     switch (k) {
     case 2:
@@ -730,17 +762,19 @@ void map_signed_response_kind_to_motion8_9_or_zero_and_activate(Thing *t, s8 k) 
     activate_actor_animation_track_banks(t);
 }
 
-/* Sends our character's state (message 6) once after flag unkFCA is set, when the entry of D_006E5940 for what it holds
-   has bit 8. */
+/* Sends our character's state (message 6) once after flag unkFCA is set, when the entry of gWeapons for what it holds
+   has bit 8.
+   File 2 only. */
 void func_00631CE0(ActorD *t) {
-    if (t->type == 0 && t->kind == D_0048BF60.unk1D && (D_006E5940[t->unkCB8][0] & 8) && t->unkFCA != 0) {
+    if (t->type == 0 && t->kind == gGame.playerNo && (gWeapons[t->unkCB8][0] & 8) && t->unkFCA != 0) {
         serialize_actor_state_message_candidate(t, 6);
         t->unkFCA = 0;
     }
 }
 
 /* Per-frame work of the item in hand (bit 31 of the status word asked for it): clears that bit, then uses the item by
-   the actor's class, whether the actor is the local player and whether the item is eligible. */
+   the actor's class, whether the actor is the local player and whether the item is eligible.
+   File 2 only. */
 void update_held_item(ActorD *a) {
     u8 item = a->unkC8C;
 
@@ -748,12 +782,12 @@ void update_held_item(ActorD *a) {
     if (item == 0) {
         return;
     }
-    if (a->type == 0 && a->kind == D_0048BF7D[0]) {
+    if (a->type == 0 && a->kind == gGamePlayerNo[0]) {
         if (func_00631D60(a, item) != 0) {
             func_00631EE0(a, item);
         }
     } else {
-        if (a->type == 0 && (D_003967D0[item].flags & 0x40) != 0) {
+        if (a->type == 0 && (gRoomItems[item].flags & 0x40) != 0) {
             request_actor_sound_or_class1_remap(a, 1);
             return;
         }
@@ -774,11 +808,12 @@ void update_held_item(ActorD *a) {
 }
 
 /* Heals the actor by mode: restores its full health and/or clears its status bits 1 and 2, then sends the actor state
-   message. */
+   message.
+   File 2 only. */
 void restore_actor_by_mode(ActorD *a, u8 mode) {
     switch (mode) {
     case 1:
-        a->unk540 = a->unk542;
+        a->hp = a->maxHp;
         break;
     case 2:
         a->unkBB8.word &= ~1;
@@ -787,7 +822,7 @@ void restore_actor_by_mode(ActorD *a, u8 mode) {
         a->unkBB8.word &= ~2;
         break;
     case 4:
-        a->unk540 = a->unk542;
+        a->hp = a->maxHp;
         a->unkBB8.word &= ~1;
         a->unkBB8.word &= ~2;
         break;
@@ -796,17 +831,17 @@ void restore_actor_by_mode(ActorD *a, u8 mode) {
         a->unkBB8.word &= ~2;
         break;
     case 6:
-        a->unk540 = a->unk542;
+        a->hp = a->maxHp;
         a->unkBB8.word &= ~1;
         break;
     case 7:
-        a->unk540 = a->unk542;
+        a->hp = a->maxHp;
         a->unkBB8.word &= ~2;
         break;
     case 8:
         return;
     case 9:
-        a->unk540 = a->unk542;
+        a->hp = a->maxHp;
         a->unkBB8.word &= ~1;
         a->unkBB8.word &= ~2;
         break;
@@ -818,7 +853,8 @@ void restore_actor_by_mode(ActorD *a, u8 mode) {
 
 /* Works out where to stand `dist` away from the point at 0x524, along the direction at 0x530, and stores that spot and
    the heading back toward the point (0xABC and 0xAC8). Returns 0 when `range` is not zero and the actor's heading is
-   further than that from the heading back, otherwise 1. */
+   further than that from the heading back, otherwise 1.
+   File 2 only. */
 s32 func_0063ACA0(ActorD *a, s16 range, f32 dist) {
     f32 origin[3];
     s16 ang;
@@ -826,27 +862,28 @@ s32 func_0063ACA0(ActorD *a, s16 range, f32 dist) {
     origin[0] = 0.0f;
     origin[1] = 0.0f;
     origin[2] = 0.0f;
-    ang = func_00346C50(origin, a->unk530);
+    ang = func_00346C50(origin, a->probeNormal);
     if (range != 0) {
         if (!(flAbs((s16)(a->rot[1] - (ang + 0x7FFF + 1))) <= range)) {
             return 0;
         }
     }
-    a->unkABC[0] = a->unk524 + dist * func_003400C0(ang);
-    a->unkABC[2] = a->unk52C + dist * func_00340100(ang);
-    a->unkABC[1] = a->pos[1];
-    a->unkAC8 = ang + 0x7FFF + 1;
+    a->standPos[0] = a->unk524 + dist * func_003400C0(ang);
+    a->standPos[2] = a->unk52C + dist * func_00340100(ang);
+    a->standPos[1] = a->pos[1];
+    a->standHeading = ang + 0x7FFF + 1;
     return 1;
 }
 
 /* Asks f2_func_0068B150 about the point 100 units beyond the spot at 0xABC, in the quarter turn the actor faces, for
-   the room object record 0xCC0, and returns whether it says yes. */
+   the room object record 0xCC0, and returns whether it says yes.
+   File 2 only. */
 s32 func_0063DF80(ActorD *a) {
     f32 p[3];
 
-    p[0] = a->unkABC[0];
+    p[0] = a->standPos[0];
     p[1] = a->pos[1];
-    p[2] = a->unkABC[2];
+    p[2] = a->standPos[2];
     switch (((a->rot[1] + 0x2000) & 0xC000) >> 14) {
     case 0:
         p[2] += 100.0f;
@@ -864,18 +901,19 @@ s32 func_0063DF80(ActorD *a) {
     return f2_func_0068B150(&a->unkCC0, p) != 0;
 }
 
-/* Starts motion 0, counts down the actor's wait and moves it on, or reacts to a target. */
+/* Starts motion 0, counts down the actor's wait and moves it on, or reacts to a target.
+   File 2 only. */
 void func_00654A80(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_00659EA0(t, 0, 0.0f);
+        Actor_ChangeMotion(t, 0, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) == 2) {
-            if (--t->unkE <= 0) {
-                func_00658A80(t);
+            if (--t->timer1 <= 0) {
+                Enemy_PickNextAction(t);
             }
         } else if (Thing_PickTarget(t, 0xFA)) {
             hand_actor_over_to_target(t);
@@ -884,16 +922,17 @@ void func_00654A80(Thing *t) {
     }
 }
 
-/* Plays motion 0 until the actor's timer runs out, then hands it over to its target. */
+/* Plays motion 0 until the actor's timer runs out, then hands it over to its target.
+   File 2 only. */
 void func_00654FD0(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_00659EA0(t, 0, 0.0f);
+        Actor_ChangeMotion(t, 0, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        if (--t->unkE <= 0) {
+        if (--t->timer1 <= 0) {
             hand_actor_over_to_target(t);
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
@@ -901,13 +940,14 @@ void func_00654FD0(Thing *t) {
     }
 }
 
-/* Starts motion 0x1B with a contact descriptor, then runs the actor's next step when the animation ends. */
+/* Starts motion 0x1B with a contact descriptor, then runs the actor's next step when the animation ends.
+   File 2 only. */
 void func_00656BF0(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         t->parts[33] &= 0xFE;
-        func_00659EA0(t, 0x1B, 0.0f);
+        Actor_ChangeMotion(t, 0x1B, 0.0f);
         attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0xB, 1);
         break;
     case 1:
@@ -920,54 +960,57 @@ void func_00656BF0(Thing *t) {
 }
 
 /* Starts motion 0x1E with two contact descriptors, then moves the actor to action 1, substate 0xD when the
-   animation ends. */
+   animation ends.
+   File 2 only. */
 void func_00656E00(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         t->parts[33] &= 0xFE;
-        func_00659EA0(t, 0x1E, 0.0f);
+        Actor_ChangeMotion(t, 0x1E, 0.0f);
         attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0xCA, 1);
         attach_contact_descriptor_from_three_banks_to_owner_packet(t, 0xCB, 1);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->parts[33] |= 1;
-            func_006590A0(t, 1, 0xD);
+            Enemy_ChangeAction(t, 1, 0xD);
         }
         break;
     }
 }
 
-/* Plays motion 0xE to its end, then moves the actor to action 4, substate 0. */
+/* Plays motion 0xE to its end, then moves the actor to action 4, substate 0.
+   File 2 only. */
 void func_00657120(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_00659EA0(t, 0xE, 0.0f);
+        Actor_ChangeMotion(t, 0xE, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            func_006590A0(t, 4, 0);
+            Enemy_ChangeAction(t, 4, 0);
         }
         break;
     }
 }
 
 /* Starts motion 0xC, then runs the actor's next step or moves it to action 3, substate 4 by its health when the
-   animation ends. */
+   animation ends.
+   File 2 only. */
 void func_00657410(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_00659EA0(t, 0xC, 0.0f);
+        Actor_ChangeMotion(t, 0xC, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             if (t->hp > 0) {
                 hand_actor_over_to_target(t);
             } else {
-                func_006590A0(t, 3, 4);
+                Enemy_ChangeAction(t, 3, 4);
             }
         }
         break;
@@ -975,54 +1018,57 @@ void func_00657410(Thing *t) {
 }
 
 /* Starts motion 0xD, then runs the actor's next step or moves it to action 3, substate 4 by its health when the
-   animation ends. */
+   animation ends.
+   File 2 only. */
 void func_006574B0(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_00659EA0(t, 0xD, 0.0f);
+        Actor_ChangeMotion(t, 0xD, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             if (t->hp > 0) {
                 hand_actor_over_to_target(t);
             } else {
-                func_006590A0(t, 3, 4);
+                Enemy_ChangeAction(t, 3, 4);
             }
         }
         break;
     }
 }
 
-/* Plays motion 0xE to its end, then moves the actor to action 4, substate 0. */
+/* Plays motion 0xE to its end, then moves the actor to action 4, substate 0.
+   File 2 only. */
 void f2_func_00657550(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_00659EA0(t, 0xE, 0.0f);
+        Actor_ChangeMotion(t, 0xE, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            func_006590A0(t, 4, 0);
+            Enemy_ChangeAction(t, 4, 0);
         }
         break;
     }
 }
 
 /* Starts motion 0x10, then runs the actor's next step or moves it to action 4, substate 4 by its health when the
-   animation ends. */
+   animation ends.
+   File 2 only. */
 void func_006575E0(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        func_00659EA0(t, 0x10, 0.0f);
+        Actor_ChangeMotion(t, 0x10, 0.0f);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             if (t->hp > 0) {
                 hand_actor_over_to_target(t);
             } else {
-                func_006590A0(t, 4, 4);
+                Enemy_ChangeAction(t, 4, 4);
             }
         }
         break;
@@ -1030,25 +1076,26 @@ void func_006575E0(Thing *t) {
 }
 
 /* Turns the actor by its previous state, starts motion 0x11, then moves it to action 4, substate 1 or 2 by its
-   health when the animation ends. */
+   health when the animation ends.
+   File 2 only. */
 void func_006577B0(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        if (t->unk520 == 0xE) {
+        if (t->motion == 0xE) {
             t->rot[1] += 0x71C7;
-        } else if (t->unk520 == 0xF) {
+        } else if (t->motion == 0xF) {
             t->rot[1] += -0x8000;
         }
-        func_00659EA0(t, 0x11, 0.0f);
+        Actor_ChangeMotion(t, 0x11, 0.0f);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             if (t->hp > 0) {
-                func_006590A0(t, 4, 1);
+                Enemy_ChangeAction(t, 4, 1);
             } else {
-                func_006590A0(t, 4, 2);
+                Enemy_ChangeAction(t, 4, 2);
             }
         }
         break;
@@ -1056,7 +1103,8 @@ void func_006577B0(Thing *t) {
 }
 
 /* Plays motion 0 until event flag 0x55 is set, then motion 1 to its end, and fades the enemy out by 8 a frame into
-   action 4. */
+   action 4.
+   File 2 only. */
 void func_006F20D0(Thing *t) {
     u8 v;
 
@@ -1066,7 +1114,7 @@ void func_006F20D0(Thing *t) {
         func_006F21E0(t, 0);
         break;
     case 1:
-        if (D_0048AD90[2] & 0x200000) {
+        if (gEventFlags[2] & 0x200000) {
             t->act[2]++;
             func_006F21E0(t, 1);
             func_005B29C0(t, 0);
@@ -1093,7 +1141,8 @@ void func_006F20D0(Thing *t) {
     }
 }
 
-/* Starts motion 7, then moves the actor to action 1, substate 8 once it passes frame 20. */
+/* Starts motion 7, then moves the actor to action 1, substate 8 once it passes frame 20.
+   File 2 only. */
 void func_006F3A70(Thing *t) {
     /* match: stored through an integer address, so the later byte stores do not share its register. */
     *(u8 *)((s32)t + 0xC9E) = 1;
@@ -1105,26 +1154,28 @@ void func_006F3A70(Thing *t) {
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (!(t->layers[0].unk0 < 20.0f)) {
+        if (!(t->layers[0].frame < 20.0f)) {
             t->unkC82 = 0;
-            func_006F7030(t, 1, 8);
+            Enemy_EnterActionStep(t, 1, 8);
         }
         break;
     }
 }
 
-/* Moves to the next phase, clears the actor's tilt, sets a countdown and a speed and starts motion 9. */
+/* Moves to the next phase, clears the actor's tilt, sets a countdown and a speed and starts motion 9.
+   File 2 only. */
 void func_006F4DE0(Thing *t) {
     t->act[2]++;
     t->rot[2] = 0;
     t->rot[0] = 0;
-    t->unkE = 30 / D_24B1D0;
+    t->timer1 = 30 / gFrameStep;
     t->unkD0 = 4.0f;
     func_006F7500(t, 9, 0.0f);
     activate_actor_animation_track_banks(t);
 }
 
-/* Starts motion 0x10, then starts motion 7 and moves the actor to action 1, substate 8 when the animation ends. */
+/* Starts motion 0x10, then starts motion 7 and moves the actor to action 1, substate 8 when the animation ends.
+   File 2 only. */
 void func_006F5A60(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -1135,44 +1186,46 @@ void func_006F5A60(Thing *t) {
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             func_006F7500(t, 7, 20.0f);
             activate_actor_animation_track_banks(t);
-            func_006F7030(t, 1, 8);
+            Enemy_EnterActionStep(t, 1, 8);
         }
         break;
     }
 }
 
-/* Shows the actor, sets a wait from its data and starts its motion, then moves it on when the wait ends. */
+/* Shows the actor, sets a wait from its data and starts its motion, then moves it on when the wait ends.
+   File 2 only. */
 void func_006F6C00(Thing *t) {
-    t->unkBA5 = 1;
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x209;
+    t->noFloor = 1;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x209;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         t->visible = 1;
-        t->unkE = t->unkBAC[8] * 10;
+        t->timer1 = t->params[8] * 10;
         FIELD(t, u8, 0xD3F) = 0;
         func_006F7500(t, 7, 20.0f);
         activate_actor_animation_track_banks(t);
-        func_00615C90(t);
+        Enemy_SetFullColour(t);
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (--t->unkE <= 0) {
-            func_006F7030(t, 1, 8);
+        if (--t->timer1 <= 0) {
+            Enemy_EnterActionStep(t, 1, 8);
         }
         break;
     }
 }
 
-/* Waits out the actor's timer in its current motion, then runs func_00701FE0. */
+/* Waits out the actor's timer in its current motion, then runs func_00701FE0.
+   File 2 only. */
 void func_006FE7E0(Thing *t) {
-    t->unk54A = 0xB;
-    t->unk32 = 0xFF;
-    t->unkBA5 = 1;
+    t->moveFlags = 0xB;
+    t->noHitTimer = 0xFF;
+    t->noFloor = 1;
     switch (t->act[2]) {
     case 0:
-        if (--t->unkE <= 0) {
+        if (--t->timer1 <= 0) {
             t->act[2]++;
             t->act[3] = 0;
             FIELD(t, u8, 0xC48) = 0;
@@ -1183,13 +1236,14 @@ void func_006FE7E0(Thing *t) {
     tick_actor_animation_tracks_candidate(t, 1.0f);
 }
 
-/* Starts motion 0x1B on the actor and ticks it until its animation ends, then runs the next step. */
+/* Starts motion 0x1B on the actor and ticks it until its animation ends, then runs the next step.
+   File 2 only. */
 void func_007000E0(Thing *t) {
     switch (t->act[2]) {
     default:
         return;
     case 0xFF:
-        t->unkC36 = 0x43;
+        t->tellOthers = 0x43;
     case 0:
         t->act[2] = 1;
         t->parts[33] |= 1;
@@ -1205,19 +1259,20 @@ void func_007000E0(Thing *t) {
 }
 
 /* Reacts to a hit with the motion D_24A590 gives for its direction (0xB37), turning it half round first when motion
-   D_0071A0D4 was playing, then runs func_00701FE0 when it ends. */
+   D_0071A0D4 was playing, then runs func_00701FE0 when it ends.
+   File 2 only. */
 void func_00701AC0(Thing *t) {
-    t->unk54A = 4;
-    t->unk32 = 0xFF;
+    t->moveFlags = 4;
+    t->noHitTimer = 0xFF;
     switch (t->act[2]) {
     case 0:
-        dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(t, t->kind);
+        Enemy_RunHitReaction(t, t->kind);
     case 0xFF:
         if (t->act[2] == 0xFF) {
-            t->unkC36 = 0x3E;
+            t->tellOthers = 0x3E;
         }
         t->act[2] = 1;
-        if (D_0071A0D4[0] == (u16)t->layers[0].frame) {
+        if (D_0071A0D4[0] == (u16)t->layers[0].motion) {
             t->rot[1] += -0x8000;
             flmatInit33((f32 *)(FIELD(t->model, u8 *, 0x824) + 0x40));
         }
@@ -1231,15 +1286,16 @@ void func_00701AC0(Thing *t) {
     }
 }
 
-/* Counts down the actor's wait and, when it ends, moves it to its next step. */
+/* Counts down the actor's wait and, when it ends, moves it to its next step.
+   File 2 only. */
 void func_00704610(Thing *t) {
-    t->unk54A = 0xB;
-    t->unk32 = 0xFF;
-    t->unkBA5 = 1;
+    t->moveFlags = 0xB;
+    t->noHitTimer = 0xFF;
+    t->noFloor = 1;
     switch (t->act[2]) {
     case 0xFF:
     case 0:
-        if (--t->unkE <= 0) {
+        if (--t->timer1 <= 0) {
             t->act[2] = 1;
             t->act[3] = 0;
             FIELD(t, u8, 0xC48) = 0;
@@ -1250,13 +1306,14 @@ void func_00704610(Thing *t) {
     tick_actor_animation_tracks_candidate(t, 1.0f);
 }
 
-/* Starts motion 0x1B on the actor and ticks it until its animation ends, then runs the next step. */
+/* Starts motion 0x1B on the actor and ticks it until its animation ends, then runs the next step.
+   File 2 only. */
 void func_00705370(Thing *t) {
     switch (t->act[2]) {
     default:
         return;
     case 0xFF:
-        t->unkC36 = 0x3C;
+        t->tellOthers = 0x3C;
     case 0:
         func_00708360(t, 0x1B, 0, 0.0f, 10.0f);
         clear_active_byte_zero_for_both_actor_animation_track_banks(t);
@@ -1271,19 +1328,20 @@ void func_00705370(Thing *t) {
 }
 
 /* Reacts to a hit with the motion D_24A5C8 gives for its direction (0xB37), turning it half round first when motion
-   D_0071A0D4 was playing, then runs func_00708430 when it ends. */
+   D_0071A0D4 was playing, then runs func_00708430 when it ends.
+   File 2 only. */
 void func_00707F10(Thing *t) {
-    t->unk54A = 4;
-    t->unk32 = 0xFF;
+    t->moveFlags = 4;
+    t->noHitTimer = 0xFF;
     switch (t->act[2]) {
     case 0:
-        dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(t, t->kind);
+        Enemy_RunHitReaction(t, t->kind);
     case 0xFF:
         if (t->act[2] == 0xFF) {
-            t->unkC36 = 0x3E;
+            t->tellOthers = 0x3E;
         }
         t->act[2] = 1;
-        if (D_0071A0D4[0] == (u16)t->layers[0].frame) {
+        if (D_0071A0D4[0] == (u16)t->layers[0].motion) {
             t->rot[1] += -0x8000;
             flmatInit33((f32 *)(FIELD(t->model, u8 *, 0x824) + 0x40));
         }
@@ -1297,7 +1355,8 @@ void func_00707F10(Thing *t) {
     }
 }
 
-/* Starts a motion in its first substate and steps the animation in its second. */
+/* Starts a motion in its first substate and steps the animation in its second.
+   File 2 only. */
 void func_00709C00(Thing *t) {
     switch (t->act[1]) {
     case 0:
@@ -1310,7 +1369,8 @@ void func_00709C00(Thing *t) {
     }
 }
 
-/* Starts a motion and ticks it, then moves the actor on when the animation ends or a target appears. */
+/* Starts a motion and ticks it, then moves the actor on when the animation ends or a target appears.
+   File 2 only. */
 void func_0070BA50(Thing *t) {
     switch (t->act[2]) {
     case 0:
@@ -1322,7 +1382,7 @@ void func_0070BA50(Thing *t) {
             func_0070D990(t);
         } else if (Thing_PickTarget(t, 0xFA)) {
             func_0070DA60(t);
-        } else if (t->unkBAC[6] > 0) {
+        } else if (t->params[6] > 0) {
             func_0070DA60(t);
         }
         break;
@@ -1330,7 +1390,8 @@ void func_0070BA50(Thing *t) {
 }
 
 /* Plays motion 0 with motion 0x29 on layers 4 and 5, then turns the actor half a turn and returns it to action 1 in the
-   substate kept in act[3], unless func_0070F9B0 took over. */
+   substate kept in act[3], unless func_0070F9B0 took over.
+   File 2 only. */
 void func_0070C2B0(Thing *t) {
     switch (t->act[2]) {
     case 0:

@@ -72,7 +72,7 @@
 0057BD80	enemies	-	Sorted by what its functions say they do
 0057BEC0	not_sorted_yet	-	Not looked at yet
 0057C230	rooms	-	Sorted by what its functions say they do
-0057C2B0	doors	-	Sorted by what its functions say they do
+0057C2B0	not_sorted_yet	-	Not looked at yet
 0057C6C0	keeping_players_in_step	-	Sorted by what its functions say they do
 0057C7A0	not_sorted_yet	-	Not looked at yet
 0057C900	enemies	-	Sorted by what its functions say they do
@@ -222,7 +222,7 @@
 00678430	not_sorted_yet	-	Not looked at yet
 006784D0	enemies	zombie	Zombie (type 1)
 00678580	player	-	Sorted by what its functions say they do
-00678720	doors	-	Sorted by what its functions say they do
+00678720	enemies	zombie	Zombie (type 1)
 00678820	enemies	zombie	Zombie (type 1)
 00678A10	player	-	Sorted by what its functions say they do
 00678B10	not_sorted_yet	-	Not looked at yet

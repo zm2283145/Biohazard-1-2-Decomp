@@ -12,7 +12,7 @@ void request_network_menu_sound_event_one(void);
 s32 periph_async_poll_sm(u8 *);
 s32 yn_mc_get_current(u8 *);
 void yn_sprite_draw_sub(s32, s32, s32);
-extern u32 D_003063E0[];
+extern u32 gMenuPad[];
 typedef struct { u32 a[0x82]; } NetYnProxy;
 extern u8 D_0035EF00[];
 extern NetYnProxy D_0035F920[];
@@ -27,7 +27,7 @@ void request_net_menu_sound_0a(void);
 s32 offer_stored_settings(void);
 void *memset(void *, s32, u32);
 void reset_card_screen(u8 *);
-s32 yn_mc_ynfile_check(u8 *);
+s32 yn_mc_ynfile_check();
 void yn_mc_set_current(u8 *, s32);
 /* match: the count is taken as a 64-bit value here, which gives the original register use in read_settings_list */
 s64 yn_netcnf_get_num(YnNetcnf *n);
@@ -38,13 +38,15 @@ void yn_netcnf_net_allload(YnNetcnf *n);
 #define YN_U8(field) (*(u8 *)&D_0023C224->field)
 #define W D_0023C224
 
-/* Leaves the settings screens: resets their step and unloads the network configuration modules. */
+/* Leaves the settings screens: resets their step and unloads the network configuration modules.
+   Both games. */
 void end_settings_screens(void) {
     set_yn_font(0);
     yn_netcnf_exit((YnNetcnf *)D_0023C224->unk1180);
 }
 
-/* Goes to settings screen step `v`, remembering the step it came from, with the confirm sound. */
+/* Goes to settings screen step `v`, remembering the step it came from, with the confirm sound.
+   Both games. */
 void go_to_settings_screen(s8 v) {
     D_0023C224->unk21 = D_0023C224->unk20;
     D_0023C224->unk20 = v;
@@ -53,7 +55,8 @@ void go_to_settings_screen(s8 v) {
     request_network_menu_sound_event_one();
 }
 
-/* 1 when the memory card being read is no longer in its slot. */
+/* 1 when the memory card being read is no longer in its slot.
+   Both games. */
 s32 is_card_slot_lost(void) {
     s32 seen = 0;
     u8 *mc;
@@ -68,7 +71,8 @@ s32 is_card_slot_lost(void) {
     return 0;
 }
 
-/* Draws the picture of the current screen's button set. */
+/* Draws the picture of the current screen's button set.
+   Both games. */
 void draw_step_part(void) {
     s8 set = D_0023C224->buttonSet;
 
@@ -95,7 +99,8 @@ void draw_step_part(void) {
 /* Looks on the memory card for the settings used last time and, when found, applies them without asking and waits
    for confirm; returns 1 then. Otherwise -1 when none matches, -2 with no memory card, -3 when the matching
    setting's device cannot be used, -4 when the proxy settings differ from last time and -5 when the card's first
-   setting has the wrong magic number. 0 while working. */
+   setting has the wrong magic number. 0 while working.
+   Both games. */
 s32 offer_stored_settings(void) {
     s32 i;
     s32 r;
@@ -146,7 +151,7 @@ s32 offer_stored_settings(void) {
         D_0023C224->unk4E = 0;
         return -1;
     case 4:
-        if (D_003063E0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             D_0023C224->unk20 = 0;
             D_0023C224->unk4E = 0;
             request_net_menu_sound_0a();
@@ -154,7 +159,7 @@ s32 offer_stored_settings(void) {
         }
         break;
     case 5:
-        if (D_003063E0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             D_0023C224->unk20 = 0;
             D_0023C224->unk4E = 0;
             request_net_menu_sound_0a();
@@ -168,7 +173,8 @@ s32 offer_stored_settings(void) {
 #endif
 
 /* One frame of reading the settings list: finds a memory card, reads its settings files and fills the entries.
-   Returns 0 while busy, 1 when the list is ready, -2 with no card, -1 or -3 when reading fails. */
+   Returns 0 while busy, 1 when the list is ready, -2 with no card, -1 or -3 when reading fails.
+   Both games. */
 s32 read_settings_list(void) {
     s32 found;
     u8 slot;
@@ -263,7 +269,8 @@ s32 read_settings_list(void) {
     return 0;
 }
 
-/* Draws the parts of the screen that the current screen number shows. */
+/* Draws the parts of the screen that the current screen number shows.
+   Both games. */
 void draw_settings_screen(void) {
     switch (W->unk4A) {
     case 1:

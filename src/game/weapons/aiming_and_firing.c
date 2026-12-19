@@ -25,12 +25,12 @@
 #define MOTION_IDLE_AFTER_SHOT VER(0x2050, 0x2051)
 
 /* The aim's elevation; File 1 adds the gun's own (unkCD4). */
-#define AIM_PITCH(o) VER((o)->unkCD4 + (o)->unkBC8, (o)->unkBC8)
+#define AIM_PITCH(o) VER((o)->aimPitchAdd + (o)->aimPitch, (o)->aimPitch)
 
 /* The weapon's hold style (WeaponInfo.hold). */
-#define HOLD_STYLE(o) D_006E5945[(u16)(o)->unkCA8 * 0x44]
+#define HOLD_STYLE(o) D_006E5945[(u16)(o)->weaponKind * 0x44]
 
-extern u32 D_006E5940[][17];    /* per weapon (WeaponInfo): flags first */
+extern u32 gWeapons[][17];    /* per weapon (WeaponInfo): flags first */
 extern u8 D_006E5945[];
 extern s16 D_006F17B8[][16];    /* per hold style: its motions, by the next four names' columns */
 extern s16 D_006F17B2[][16];
@@ -38,7 +38,7 @@ extern u16 D_006F17C0[][16];    /* [0] turning one way, [1] the other */
 extern s16 D_006F17C4[][16];
 extern s16 D_006F17CE[][16];
 extern void *D_006F1710[][2];   /* per character kind and model: the two-handed weapon's part curve */
-extern u8 D_0030659C[];         /* 1: 30 frames a second */
+extern u8 gOptionsHalfRate[];         /* 1: 30 frames a second */
 typedef struct {
     u8 v;
     u8 pad[0x60 - 1];
@@ -52,7 +52,7 @@ typedef struct {
 extern s16 D_006F17B0[][16];    /* per hold style: [8] the motion turning one way, [9] the other */
 extern SetSlotByte D_0071A031[];    /* an enemy set slot's thing */
 extern ThingByte D_004001F1[];      /* a thing's bone others aim at */
-extern Thing D_003FFCA0[50];
+extern Thing gEnemyPool[50];
 extern u16 D_0023ACC8;          /* frames between the volleys of a held shot */
 extern u8 D_006DC478[];
 extern s32 D_00389660[];
@@ -69,7 +69,7 @@ extern u8 D_006DC4C8[];
 extern u8 D_00389695[];         /* shots of our own character since the last check, and their two counts */
 extern s32 D_00389664[];
 extern s32 D_00389658[];
-extern u8 D_0048BF7D[];
+extern u8 gGamePlayerNo[];
 
 s32 Char_TakeMotionChange(DrawObjFull *o);
 void Char_SaveStart(DrawObjFull *o);
@@ -90,20 +90,22 @@ s32 is_locally_controlled_actor(DrawObjFull *o);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 void Char_StartMotionRef(DrawObjFull *o, f32 start, f32 blend, void *ref);
 void select_actor_resource_action_exit_by_locality_and_flag2_candidate(DrawObjFull *o);
-s32 is_idle(void);
+s32 is_session_offline(void);
 #ifdef VERSION_F2
 DrawObjFull *func_0063E0D0(u8 id);
-void func_0034A0E0(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang);
+void get_angles_between_bones(DrawObjFull *o, u16 bone, DrawObjFull *p, u16 pbone, s16 *ang);
 void Angle_Ease(s16 *h, const s16 *from, const s16 *to, f32 t, f32 n);
+#else
+void get_angles_between_bones(DrawObjFull *o, s32 bone, Thing *t, u8 at, s16 *angle);
 #endif
-void func_00346E40(DrawObjFull *o, s32 bone, Thing *t, u8 at, s16 *angle);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, s32 a, s32 b);
 u8 Char_GetItemPlace(DrawObjFull *o, s32 slot);    /* match: s32, so the slot loads into the argument register */
 s16 Char_GetHeldWeaponKind(DrawObjFull *o);
 
-/* Lowers the weapon: back to the free upper body and its idle motion, blended over `blend` frames. */
+/* Lowers the weapon: back to the free upper body and its idle motion, blended over `blend` frames.
+   Both games. */
 static inline void lower_weapon(DrawObjFull *o, s16 idle, f32 blend) {
-    o->unk54F = 0;
+    o->motionKind = 0;
     o->unk548 &= ~1;
     o->act[0] = 1;
     o->act[1] = 0;
@@ -114,7 +116,8 @@ static inline void lower_weapon(DrawObjFull *o, s16 idle, f32 blend) {
     activate_actor_animation_track_banks(o);
 }
 
-/* Picks the motion row for the aim's height: up, level or down. */
+/* Picks the motion row for the aim's height: up, level or down.
+   Both games. */
 static inline void pick_aim_height(DrawObjFull *o) {
     if (flAbs(AIM_PITCH(o)) <= 0x1555) {
         o->unkBCA[3] = 1;
@@ -125,7 +128,8 @@ static inline void pick_aim_height(DrawObjFull *o) {
     }
 }
 
-/* The aim's height for guns, which only fire level at exactly level. */
+/* The aim's height for guns, which only fire level at exactly level.
+   Both games. */
 static inline void pick_exact_height(DrawObjFull *o) {
     s32 pitch = AIM_PITCH(o);
 
@@ -138,7 +142,8 @@ static inline void pick_exact_height(DrawObjFull *o) {
     }
 }
 
-/* Takes the motion's event byte: 0 none, 2 or more when no other event came with it, 1 otherwise. */
+/* Takes the motion's event byte: 0 none, 2 or more when no other event came with it, 1 otherwise.
+   File 1 only. */
 static inline u8 take_motion_event(DrawObjFull *o) {
     u8 event = 0;
 
@@ -155,10 +160,11 @@ static inline u8 take_motion_event(DrawObjFull *o) {
     return event;
 }
 
-/* Puts the hand item away if the character is our own. */
+/* Puts the hand item away if the character is our own.
+   File 1 only. */
 static inline void put_away_if_ours(DrawObjFull *o) {
-    if (o->type == 0 && o->kind == D_0048BF7D[0]) {
-        o->unkBA0 |= 0x80000000;
+    if (o->type == 0 && o->kind == gGamePlayerNo[0]) {
+        o->status |= 0x80000000;
         Player_PutAwayHandItem(o);
     }
 }
@@ -166,9 +172,9 @@ static inline void put_away_if_ours(DrawObjFull *o) {
 /* Returns to aiming once an upper-body step is over: our own character to the aim step, another
    player's to the one that only follows it (File 2: both to the aim step). */
 #ifdef VERSION_F2
-#define IS_AIMED_LOCALLY(o) ((o)->kind == D_0048BF7D[0])
+#define IS_AIMED_LOCALLY(o) ((o)->kind == gGamePlayerNo[0])
 #else
-#define IS_AIMED_LOCALLY(o) ((o)->kind == D_0048BF7D[0] || (o)->type == 1)
+#define IS_AIMED_LOCALLY(o) ((o)->kind == gGamePlayerNo[0] || (o)->type == 1)
 #endif
 /* match: the second arm stores the step through a cast, or File 2's two equal arms fold into one */
 #define RETURN_TO_AIM(o)                        \
@@ -211,7 +217,8 @@ static inline void put_away_if_ours(DrawObjFull *o) {
 #define AIM_STEP(n) VER((n), (n) + 2)
 
 /* Takes aim: readies the weapon in hand, holds the pose for the aim's height and plays the idle fidgets, which a
-   change of height or elevation cuts short. */
+   change of height or elevation cuts short.
+   Both games. */
 void Char_StepAim(DrawObjFull *o) {
     s32 slot;
     u8 place;
@@ -221,17 +228,17 @@ void Char_StepAim(DrawObjFull *o) {
     s32 pitch;
 
     END_STEP_ON_CHANGE(o);
-    slot = o->unkC7C;
-    if (slot != 0 && D_003967D0[(u8)slot].active == 0) {
+    slot = o->handItem;
+    if (slot != 0 && gRoomItems[(u8)slot].active == 0) {
         place = Char_GetItemPlace(o, slot);
-        o->unkC7C = 0;
+        o->handItem = 0;
         if (place != -1) {
-            o->unkC84[place] = 0;
+            o->items[place] = 0;
         }
     }
-    o->unkCA8 = Char_GetHeldWeaponKind(o);
+    o->weaponKind = Char_GetHeldWeaponKind(o);
     style = HOLD_STYLE(o);
-    flags = D_006E5940[(u16)o->unkCA8][0] & 2;
+    flags = gWeapons[(u16)o->weaponKind][0] & 2;
     height = o->unkBCA[3];
     if (flags) {
         pitch = AIM_PITCH(o);
@@ -246,24 +253,24 @@ void Char_StepAim(DrawObjFull *o) {
         pick_aim_height(o);
     }
 #ifdef VERSION_F2
-    if (o->unkB98 != 1 && o->unkBCA[3] != 1) {
+    if (o->character != 1 && o->unkBCA[3] != 1) {
 #else
     if (o->unkBCA[3] != 1) {
 #endif
-        o->unkBA4 &= ~0x800;
+        o->flags &= ~0x800;
     }
     switch (o->act[2]) {
     case 0:
         o->act[2] = 0xA;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        o->unkBA4 &= ~0x800;
+        o->motionSpeed = 1.0f;
+        o->flags &= ~0x800;
 #ifdef VERSION_F2
     case 0xA:
         o->act[2] = 0xC;
-        o->f2_unkFC8 = D_0030659C[0] ? 5 : 10;
+        o->aimWait = gOptionsHalfRate[0] ? 5 : 10;
 #endif
     case AIM_STEP(0xA):
         or_primary_animation_track_flags_82(o);
@@ -286,9 +293,9 @@ void Char_StepAim(DrawObjFull *o) {
         break;
     case AIM_STEP(0xC):
         o->act[2]++;
-        o->unkBC8 = 0;
+        o->aimPitch = 0;
         or_primary_animation_track_flags_82(o);
-        switch (o->unkB98) {
+        switch (o->character) {
         case 0:
             o->act[2] = AIM_STEP(0xD);
             Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC420);
@@ -304,12 +311,12 @@ void Char_StepAim(DrawObjFull *o) {
         }
         break;
     case AIM_STEP(0xD):
-        if (o->unkBC8 != 0) {
+        if (o->aimPitch != 0) {
             o->act[2] = AIM_STEP(0xA);
         }
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
             o->act[2] = AIM_STEP(0xA);
-            o->unkBA4 |= 0x800;
+            o->flags |= 0x800;
             request_actor_sound_or_class1_remap(o, 0x18);
         }
         break;
@@ -320,9 +327,9 @@ void Char_StepAim(DrawObjFull *o) {
         break;
     case AIM_STEP(0xF):
         o->act[2] = AIM_STEP(0x10);
-        o->unkBA4 |= 0x800;
+        o->flags |= 0x800;
         or_primary_animation_track_flags_82(o);
-        switch (o->unkB98) {
+        switch (o->character) {
         case 1:
             Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC468);
             break;
@@ -346,29 +353,30 @@ void Char_StepAim(DrawObjFull *o) {
 }
 
 /* Fires: the volley's motion, then holds it for flagged weapons (one more volley per D_0023ACC8 frames) or goes back
-   to aiming. An empty weapon clicks instead. */
+   to aiming. An empty weapon clicks instead.
+   Both games. */
 void Char_StepFire(DrawObjFull *o) {
 #ifndef VERSION_F2
     u16 style = HOLD_STYLE(o);
 #endif
-    s32 flags = D_006E5940[(u16)o->unkCA8][0];
+    s32 flags = gWeapons[(u16)o->weaponKind][0];
     u8 done;
 
     if (Char_TakeMotionChange(o)) {
         lower_weapon(o, MOTION_IDLE, 10.0f);
         return;
     }
-    if (o->unkBA0 & 0x80000000) {
+    if (o->status & 0x80000000) {
         return;
     }
     pick_exact_height(o);
     switch (o->act[2]) {
     case 0:
         o->act[2] = 0x14;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        if (D_003967D0[o->unkC7C].unk24 == 0 && (o->kind == D_0048BF7D[0] || o->type == 1)) {
+        o->motionSpeed = 1.0f;
+        if (gRoomItems[o->handItem].count == 0 && (o->kind == gGamePlayerNo[0] || o->type == 1)) {
             request_actor_sound_or_class1_remap(o, 1);
             o->act[0] = 2;
             o->act[1] = 1;
@@ -379,28 +387,28 @@ void Char_StepFire(DrawObjFull *o) {
         }
         o->unkD10[0] = 4;
     case 0x14:
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
 #ifndef VERSION_F2
-        if (o->unkB9B == 2 && style == 7) {
-            o->unkBA8 = 0.75f;
+        if (o->condition == 2 && style == 7) {
+            o->motionSpeed = 0.75f;
         }
 #endif
         select_actor_resource_pose_motion_and_secondary_channel_pair_candidate(o, 1);
         if (flags & 8) {
             activate_actor_animation_track_banks(o);
         }
-        o->unkBA0 |= 0x80000000;
+        o->status |= 0x80000000;
         Player_PutAwayHandItem(o);
         o->act[3] = 0;
-        o->unkC = 0;
+        o->timer0 = 0;
         o->act[2]++;
         break;
     case 0x15:
-        done = Char_StepDirectionalPose(o, o->unkBA8);
+        done = Char_StepDirectionalPose(o, o->motionSpeed);
         if (!(flags & 8)) {
             if (done == 1) {
-                o->unkBA8 = 1.0f;
-                if ((D_006E5940[(u16)o->unkCA8][0] & 0x2000) && D_003967D0[o->unkC7C].unk24 != 0) {
+                o->motionSpeed = 1.0f;
+                if ((gWeapons[(u16)o->weaponKind][0] & 0x2000) && gRoomItems[o->handItem].count != 0) {
                     o->act[2]++;
                 } else {
                     RETURN_TO_AIM(o);
@@ -417,8 +425,8 @@ void Char_StepFire(DrawObjFull *o) {
                     break;
                 }
             }
-            if (o->unkC++ >= VER(D_0023ACC8, 3)) {
-                o->unkBA0 |= 0x80000000;
+            if (o->timer0++ >= VER(D_0023ACC8, 3)) {
+                o->status |= 0x80000000;
                 Player_PutAwayHandItem(o);
 #ifdef VERSION_F2
                 if (o->act[3] < 0xFF) {
@@ -427,12 +435,12 @@ void Char_StepFire(DrawObjFull *o) {
 #else
                 o->act[3]++;
 #endif
-                o->unkC = 0;
+                o->timer0 = 0;
             }
         }
         break;
     case 0x16:
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, VER(0x307E, 0x3070), 0.0f, 10.0f);
@@ -440,9 +448,9 @@ void Char_StepFire(DrawObjFull *o) {
         o->unk1EC[0x1F0 - 0x1EC] = 1;
         break;
     case 0x17:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         if ((s8)o->unk204[0x211 - 0x204] == 0x40) {
-            o->unkBC8 = 0;
+            o->aimPitch = 0;
             o->unkBCA[3] = 1;
             select_actor_resource_action_exit_by_locality_and_flag2_candidate(o);
         }
@@ -450,10 +458,10 @@ void Char_StepFire(DrawObjFull *o) {
 #ifdef VERSION_F2
     case 0x1E:    /* File 2: a further volley, the hand item left out */
         o->act[2] = 0x15;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        if (D_003967D0[o->unkC7C].unk24 == 0 && (o->kind == D_0048BF7D[0] || o->type == 1)) {
+        o->motionSpeed = 1.0f;
+        if (gRoomItems[o->handItem].count == 0 && (o->kind == gGamePlayerNo[0] || o->type == 1)) {
             request_actor_sound_or_class1_remap(o, 1);
             o->act[0] = 2;
             o->act[1] = 1;
@@ -463,19 +471,20 @@ void Char_StepFire(DrawObjFull *o) {
             break;
         }
         o->unkD10[0] = 4;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         select_actor_resource_pose_motion_and_secondary_channel_pair_candidate(o, 1);
         if (flags & 8) {
             activate_actor_animation_track_banks(o);
         }
-        o->unkC = 0;
+        o->timer0 = 0;
         break;
 #endif
     }
 }
 
 /* Fires by hold style: steps 3 and 0xE. The motion's event byte sends some styles on to a second part, where the
-   aim's height picks its motion; style 0 can go straight back to aiming while the button is held. */
+   aim's height picks its motion; style 0 can go straight back to aiming while the button is held.
+   File 1 only. */
 void Char_StepStyleShot(DrawObjFull *o) {
     u16 style = HOLD_STYLE(o);
     u8 done;
@@ -485,19 +494,19 @@ void Char_StepStyleShot(DrawObjFull *o) {
         lower_weapon(o, MOTION_IDLE, 10.0f);
         return;
     }
-    if (o->unkBA0 & 0x80000000) {
+    if (o->status & 0x80000000) {
         return;
     }
     pick_aim_height(o);
     switch (o->act[2]) {
     case 0:
         o->act[2] = 0x14;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         if (is_locally_controlled_actor(o) == 1) {
-            if ((u16)o->unkCA8 != 0) {
+            if ((u16)o->weaponKind != 0) {
                 D_00389695[0] = 1;
                 D_00389658[0]++;
             } else {
@@ -505,8 +514,8 @@ void Char_StepStyleShot(DrawObjFull *o) {
             }
         }
     case 0x14:
-        o->unkD32 = 1;
-        o->unkBA8 = 1.0f;
+        o->fired = 1;
+        o->motionSpeed = 1.0f;
         switch (o->act[1]) {
         case 0xE:
             Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC478);
@@ -516,11 +525,11 @@ void Char_StepStyleShot(DrawObjFull *o) {
             break;
         }
         o->act[3] = 0;
-        o->unkC = 0;
+        o->timer0 = 0;
         o->act[2]++;
         break;
     case 0x15:
-        done = tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        done = tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         event = take_motion_event(o);
         switch (style) {
         case 0:
@@ -575,8 +584,8 @@ void Char_StepStyleShot(DrawObjFull *o) {
         if (done == 1) {
             switch (style) {
             case 0:
-                if ((u16)o->unkCA8 == 0) {
-                    if (o->type == 0 && o->kind == D_0048BF7D[0] && (o->ctrl.cur & 0x440)) {
+                if ((u16)o->weaponKind == 0) {
+                    if (o->type == 0 && o->kind == gGamePlayerNo[0] && (o->ctrl.cur & 0x440)) {
                         o->act[0] = 2;
                         o->act[1] = 1;
                         o->act[2] = 0;
@@ -615,26 +624,28 @@ void Char_StepStyleShot(DrawObjFull *o) {
         }
         break;
     case 0x18:
-        if ((u8)tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
+        if ((u8)tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
             RETURN_TO_AIM(o);
         }
         break;
     }
 }
 
-/* One frame of the turn toward the target; back to aiming once the last one is done. */
+/* One frame of the turn toward the target; back to aiming once the last one is done.
+   Both games. */
 static inline void turn_to_target(DrawObjFull *o) {
-    if (o->unkC != 0) {
-        o->unkC--;
+    if (o->timer0 != 0) {
+        o->timer0--;
         o->unk92 += *(s16 *)o->unkC4E;
-        if (o->unkC == 0) {
+        if (o->timer0 == 0) {
             RETURN_TO_AIM(o);
         }
     }
 }
 
 #ifndef VERSION_F2
-/* Turns toward the target over 10 frames (5 at 30 frames a second), with the motion for that side. */
+/* Turns toward the target over 10 frames (5 at 30 frames a second), with the motion for that side.
+   File 1 only. */
 void Char_StepAimAtTarget(DrawObjFull *o) {
     u16 style = HOLD_STYLE(o);
     s16 ang[4];
@@ -647,34 +658,34 @@ void Char_StepAimAtTarget(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         if (o->unkCDC != 0xFF) {
             k = D_0071A031[o->unkCDC].v;
-            func_00346E40(o, 0xB, &D_003FFCA0[k], D_004001F1[k].v, ang);
-            if (o->type == 0 && is_idle() == 1 && o->isNpc) {
-                o->unkBC8 = ang[0];
-                if (o->unkBC8 > 0x2000) {
-                    o->unkBC8 = 0x2000;
+            get_angles_between_bones(o, 0xB, &gEnemyPool[k], D_004001F1[k].v, ang);
+            if (o->type == 0 && is_session_offline() == 1 && o->isNpc) {
+                o->aimPitch = ang[0];
+                if (o->aimPitch > 0x2000) {
+                    o->aimPitch = 0x2000;
                 }
-                if (o->unkBC8 < -0x2000) {
-                    o->unkBC8 = -0x2000;
+                if (o->aimPitch < -0x2000) {
+                    o->aimPitch = -0x2000;
                 }
             }
-            o->unkC = D_0030659C[0] ? 5 : 10;
-            *(s16 *)o->unkC4E = (s16)((u16)ang[1] - (u16)o->unk92) / o->unkC;
+            o->timer0 = gOptionsHalfRate[0] ? 5 : 10;
+            *(s16 *)o->unkC4E = (s16)((u16)ang[1] - (u16)o->unk92) / o->timer0;
         } else {
             *(s16 *)o->unkC4E = 0;
-            o->unkC = 0;
+            o->timer0 = 0;
             RETURN_TO_AIM(o);
             return;    /* match: not break, the two arms meet before leaving */
         }
     case 1:
         o->act[2]++;
         if (o->type == 0) {
-            if (!(is_idle() == 1 && o->isNpc)) {
+            if (!(is_session_offline() == 1 && o->isNpc)) {
                 Char_StartMotion(o, D_006F17B0[style][*(s16 *)o->unkC4E >= 0 ? 9 : 8], 0.0f, 10.0f);
                 activate_actor_animation_track_banks(o);
             }
@@ -686,7 +697,7 @@ void Char_StepAimAtTarget(DrawObjFull *o) {
         break;
     case 2:
         if (o->type == 0) {
-            if (!(is_idle() == 1 && o->isNpc)) {
+            if (!(is_session_offline() == 1 && o->isNpc)) {
                 tick_actor_animation_tracks_candidate(o, 1.0f);
             }
         } else {
@@ -698,8 +709,9 @@ void Char_StepAimAtTarget(DrawObjFull *o) {
 }
 #else
 /* Turns toward the target over 10 frames (5 at 30 frames a second) without a motion of its own. The gun's elevation
-   eases toward the target for another player's character, and for ours when is_idle() holds and it is not a
-   computer-controlled partner. */
+   eases toward the target for another player's character, and for ours when is_session_offline() holds and it is not a
+   computer-controlled partner.
+   File 2 only. */
 void Char_StepAimAtTarget(DrawObjFull *o) {
     Rot4 aim = *(Rot4 *)&o->unk90;
     DrawObjFull *target;
@@ -711,40 +723,40 @@ void Char_StepAimAtTarget(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         if (o->unkCDC != 0xFF) {
             target = func_0063E0D0(o->unkCDC);
             if (target == NULL) {
                 o->unkCDC = 0xFF;
                 *(s16 *)o->unkC4E = 0;
-                o->unkC = 0;
+                o->timer0 = 0;
                 RETURN_TO_AIM(o);
                 return;    /* match: not break, the two arms meet before leaving */
             }
-            func_0034A0E0(o, 0xB, target, target->unk550[1], aim.v);
+            get_angles_between_bones(o, 0xB, target, target->unk550[1], aim.v);
             switch (o->type) {
             case 0:
-                if (!is_idle() || o->isNpc) {
+                if (!is_session_offline() || o->isNpc) {
                     break;
                 }
             case 1:
-                Angle_Ease(&o->unkBC8, &o->unkBC8, aim.v, 1.0f, 4.0f);
-                if (o->unkBC8 > 0x2000) {
-                    o->unkBC8 = 0x2000;
+                Angle_Ease(&o->aimPitch, &o->aimPitch, aim.v, 1.0f, 4.0f);
+                if (o->aimPitch > 0x2000) {
+                    o->aimPitch = 0x2000;
                 }
-                if (o->unkBC8 < -0x2000) {
-                    o->unkBC8 = -0x2000;
+                if (o->aimPitch < -0x2000) {
+                    o->aimPitch = -0x2000;
                 }
                 break;
             }
-            o->unkC = D_0030659C[0] ? 5 : 10;
-            *(s16 *)o->unkC4E = (s16)((u16)aim.v[1] - (u16)o->unk92) / o->unkC;
+            o->timer0 = gOptionsHalfRate[0] ? 5 : 10;
+            *(s16 *)o->unkC4E = (s16)((u16)aim.v[1] - (u16)o->unk92) / o->timer0;
         } else {
             *(s16 *)o->unkC4E = 0;
-            o->unkC = 0;
+            o->timer0 = 0;
             RETURN_TO_AIM(o);
             return;    /* match: as above */
         }
@@ -760,29 +772,30 @@ void Char_StepAimAtTarget(DrawObjFull *o) {
 #endif
 
 /* Uses the held item: plays its hold style's motion, uses the item at frame 32 (36 with the character's own motion
-   set) for hold styles 0, 1, 4 and 5, then stands. */
+   set) for hold styles 0, 1, 4 and 5, then stands.
+   Both games. */
 void Char_StepUseItem(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         lower_weapon(o, MOTION_IDLE, 10.0f);
         return;
     }
-    if (!(o->unkBA0 & 0x80000000)) {
+    if (!(o->status & 0x80000000)) {
         switch (o->act[2]) {
         case 0:
             o->act[2] = 0x14;
-            o->unk54F = 0x80;
+            o->motionKind = 0x80;
             o->unkD10[0] = 1;
             Char_SaveStart(o);
-            o->unkBA8 = 1.0f;
+            o->motionSpeed = 1.0f;
             o->unkBCA[3] = 1;
 #ifdef VERSION_F2
-            o->unkC7F = 0;
+            o->useItem = 0;
 #endif
         case 0x14:
-            o->unkBA8 = 1.0f;
+            o->motionSpeed = 1.0f;
             Char_StartMotion(o, D_006F17CE[HOLD_STYLE(o)][0], 0.0f, 6.0f);
             o->act[3] = 0;
-            o->unkC = 0;
+            o->timer0 = 0;
             o->act[2]++;
             break;
         case 0x15:
@@ -792,24 +805,24 @@ void Char_StepUseItem(DrawObjFull *o) {
             case 5:
             case 0:
                 if (animation_event_crosses_frame_candidate_00543460(
-                        o, 0, (u8)o->unkB99 == 0 ? 32.0f : 36.0f, o->unkBA8)) {
+                        o, 0, (u8)o->motionGroup == 0 ? 32.0f : 36.0f, o->motionSpeed)) {
                     consume_current_actor_resource_with_cross_room_and_parameterized_instance_paths_candidate(o, 0);
                 }
             }
-            if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+            if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
                 o->act[2] = 0x17;
             }
             break;
         case 0x16:
-            if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+            if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
                 o->act[2]++;
             }
             break;
         case 0x17:
 #ifdef VERSION_F2
             /* with uses left on the item, our own character goes on to another step */
-            if (is_locally_controlled_actor(o) == 1 && D_003967D0[o->unkC7F].unk24 > 0) {
-                o->unkD92 |= 0x40;
+            if (is_locally_controlled_actor(o) == 1 && gRoomItems[o->useItem].count > 0) {
+                o->itemEvents |= 0x40;
                 o->act[0] = 1;
                 o->act[1] = 0x2F;
                 o->act[2] = 0;
@@ -825,7 +838,8 @@ void Char_StepUseItem(DrawObjFull *o) {
 }
 
 /* Turns on the spot with the weapon up, heading falling: holds the hold style's turning motion, which styles 0, 1
-   and 6 start at its loop frame and play without moving. */
+   and 6 start at its loop frame and play without moving.
+   Both games. */
 void Char_StepAimTurnNeg(DrawObjFull *o) {
     u16 style = HOLD_STYLE(o);
 
@@ -833,15 +847,15 @@ void Char_StepAimTurnNeg(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2] = 0x32;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        o->unkBC8 = 0;
+        o->motionSpeed = 1.0f;
+        o->aimPitch = 0;
         o->unkBCA[3] = 1;
     case 0x32:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         switch (style) {
         case 1:
         case 0:
@@ -862,7 +876,7 @@ void Char_StepAimTurnNeg(DrawObjFull *o) {
         break;
     case 0x33:
         o->unk92 -= Char_GetTurnSpeed(o);
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         switch (style) {
         case 1:
         case 0:
@@ -879,7 +893,8 @@ void Char_StepAimTurnNeg(DrawObjFull *o) {
     }
 }
 
-/* As Char_StepAimTurnNeg, heading rising. */
+/* As Char_StepAimTurnNeg, heading rising.
+   Both games. */
 void Char_StepAimTurnPos(DrawObjFull *o) {
     u16 style = HOLD_STYLE(o);
 
@@ -887,15 +902,15 @@ void Char_StepAimTurnPos(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2] = 0x3C;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        o->unkBC8 = 0;
+        o->motionSpeed = 1.0f;
+        o->aimPitch = 0;
         o->unkBCA[3] = 1;
     case 0x3C:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         switch (style) {
         case 1:
         case 0:
@@ -916,7 +931,7 @@ void Char_StepAimTurnPos(DrawObjFull *o) {
         break;
     case 0x3D:
         o->unk92 += Char_GetTurnSpeed(o);
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         switch (style) {
         case 1:
         case 0:
@@ -933,10 +948,11 @@ void Char_StepAimTurnPos(DrawObjFull *o) {
     }
 }
 
-/* The shot's recovery: holds the weapon up until its motion ends, then lowers it. */
+/* The shot's recovery: holds the weapon up until its motion ends, then lowers it.
+   Both games. */
 void Char_StepShotEnd(DrawObjFull *o) {
     f32 end = o->unk1E8;
-    u8 model = o->unkB9B;
+    u8 model = o->condition;
 
     if (Char_TakeMotionChange(o)) {
         lower_weapon(o, MOTION_IDLE, 10.0f);
@@ -945,23 +961,23 @@ void Char_StepShotEnd(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2] = 0x14;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
     case 0x14:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         Char_StartMotion(o, D_006F17B8[HOLD_STYLE(o)][0], 0.0f, 4.0f);
         if (HOLD_STYLE(o) == 0xC) {
 #ifdef VERSION_F2
             o->unk548 |= 2;
 #endif
-            evaluate_curve_matrix(D_003967D0[o->unkC7C].obj, D_006F1710[o->unkB9B][(u8)o->unkB99], 0.0f);
+            evaluate_curve_matrix(gRoomItems[o->handItem].obj, D_006F1710[o->condition][(u8)o->motionGroup], 0.0f);
         }
         break;
     case 0x15:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             lower_weapon(o, MOTION_IDLE_AFTER_SHOT, 10.0f);
 #ifdef VERSION_F2
             return;
@@ -971,7 +987,8 @@ void Char_StepShotEnd(DrawObjFull *o) {
 #ifdef VERSION_F2
             o->unk548 |= 2;
 #endif
-            evaluate_curve_matrix(D_003967D0[o->unkC7C].obj, D_006F1710[o->unkB9B][(u8)o->unkB99], *(f32 *)o->unk204);
+            evaluate_curve_matrix(gRoomItems[o->handItem].obj, D_006F1710[o->condition][(u8)o->motionGroup],
+                    *(f32 *)o->unk204);
         }
         switch (HOLD_STYLE(o)) {
         case 1:
@@ -990,10 +1007,11 @@ void Char_StepShotEnd(DrawObjFull *o) {
     }
 }
 
-/* Plays the motion for the aim's height (weapons flagged 2 play their pair of motions) and returns to aiming. */
+/* Plays the motion for the aim's height (weapons flagged 2 play their pair of motions) and returns to aiming.
+   Both games. */
 void Char_StepAimMotion(DrawObjFull *o) {
     s32 style = HOLD_STYLE(o);
-    s32 flags = D_006E5940[(u16)o->unkCA8][0];
+    s32 flags = gWeapons[(u16)o->weaponKind][0];
 
     if (Char_TakeMotionChange(o)) {
         lower_weapon(o, MOTION_IDLE, 10.0f);
@@ -1002,10 +1020,10 @@ void Char_StepAimMotion(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
     case 1:
         o->act[2]++;
         if (flags & 2) {
@@ -1016,7 +1034,7 @@ void Char_StepAimMotion(DrawObjFull *o) {
         break;
     case 2:
         if (flags & 2) {
-            if (Char_StepDirectionalPose(o, o->unkBA8) > 0) {
+            if (Char_StepDirectionalPose(o, o->motionSpeed) > 0) {
                 /* RETURN_TO_AIM spelled out: here each arm leaves the function by itself */
                 if (IS_AIMED_LOCALLY(o)) {
                     o->act[0] = 2;
@@ -1033,14 +1051,15 @@ void Char_StepAimMotion(DrawObjFull *o) {
                 Char_SaveStart(o);
                 return;
             }
-        } else if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        } else if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             RETURN_TO_AIM(o);
         }
         break;
     }
 }
 
-/* As Char_StepAimMotion with its own motions, ending as soon as bit 3 of the motion's event byte drops. */
+/* As Char_StepAimMotion with its own motions, ending as soon as bit 3 of the motion's event byte drops.
+   Both games. */
 void Char_StepAimBlend(DrawObjFull *o) {
     s32 style = HOLD_STYLE(o);
 
@@ -1051,17 +1070,17 @@ void Char_StepAimBlend(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, D_006F17B2[(u16)style][o->unkBCA[3]], 0.0f, 14.0f);
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             RETURN_TO_AIM(o);
         }
         if (!(((s8 *)o->unk1EC)[0x1F1 - 0x1EC] & 8)) {
@@ -1074,7 +1093,8 @@ void Char_StepAimBlend(DrawObjFull *o) {
 /* Not decompiled yet for File 2: func_006502D0 (times the status by a setting and reads event byte 0x116). */
 
 /* A shot with a follow-up: fires at the aim's height, puts the hand item away if it was our own, then plays the
-   recovery (the first weapon adds one more motion before lowering). */
+   recovery (the first weapon adds one more motion before lowering).
+   File 1 only. */
 void Char_StepShotFollowUp(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         lower_weapon(o, MOTION_IDLE, 10.0f);
@@ -1084,26 +1104,26 @@ void Char_StepShotFollowUp(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2] = 0x14;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         if (is_locally_controlled_actor(o) == 1) {
             D_00389695[0] = 1;
             D_00389664[0]++;
         }
     case 0x14:
-        o->unkD32 = 1;
-        o->unkBA8 = 1.0f;
+        o->fired = 1;
+        o->motionSpeed = 1.0f;
         Char_StartMotion(o, D_006F17BA[HOLD_STYLE(o)][o->unkBCA[3]], 0.0f, 4.0f);
         activate_actor_animation_track_banks(o);
         o->act[2]++;
         break;
     case 0x15:
-        if ((u8)tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
+        if ((u8)tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
             o->act[2]++;
-            if (o->type == 0 && o->kind == D_0048BF7D[0]) {
-                o->unkBA0 |= 0x80000000;
+            if (o->type == 0 && o->kind == gGamePlayerNo[0]) {
+                o->status |= 0x80000000;
                 Player_PutAwayHandItem(o);
             }
         }
@@ -1114,8 +1134,8 @@ void Char_StepShotFollowUp(DrawObjFull *o) {
         Char_StartMotion(o, D_006F1884[o->unkBCA[3]], 0.0f, 10.0f);
         break;
     case 0x17:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
-            if ((u16)o->unkCA8 == 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
+            if ((u16)o->weaponKind == 0) {
                 o->act[2]++;
             } else {
                 RETURN_TO_AIM(o);
@@ -1127,74 +1147,8 @@ void Char_StepShotFollowUp(DrawObjFull *o) {
         Char_StartMotion(o, D_006F1878[0], 0.0f, 10.0f);
         break;
     case 0x19:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) > 0) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
             lower_weapon(o, MOTION_IDLE, 10.0f);
-        }
-        break;
-    }
-}
-
-/* Fires a weapon that keeps going while loaded: up to three volleys, then back to aiming. */
-void Char_StepBurstFire(DrawObjFull *o) {
-    s32 pitch;
-
-    if (Char_TakeMotionChange(o)) {
-        lower_weapon(o, MOTION_IDLE, 10.0f);
-        return;
-    }
-    if (o->unkBA0 & 0x80000000) {
-        return;
-    }
-#ifdef VERSION_F2
-    pitch = o->unkBC8;
-#else
-    pitch = o->unkCD4 + o->unkBC8;
-#endif
-    if (pitch == 0) {
-        o->unkBCA[3] = 1;
-    } else if (pitch > 0) {
-        o->unkBCA[3] = 0;
-    } else {
-        o->unkBCA[3] = 2;
-    }
-    switch (o->act[2]) {
-    case 0:
-        o->act[2] = 0x14;
-        o->unk54F = 0x80;
-        o->unkD10[0] = 4;
-        Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        o->unkC = 2;
-    case 0x14:
-        if (D_003967D0[o->unkC7C].unk24 == 0) {
-            if (o->unkC == 2) {
-                request_actor_sound_or_class1_remap(o, 1);
-                RETURN_TO_AIM(o);
-                return;
-            } else {
-                o->act[2] = 0x16;
-                o->unkC = 0;
-            }
-        } else {
-            o->unkBA8 = 1.0f;
-            select_actor_resource_pose_motion_and_secondary_channel_pair_candidate(o, 1);
-            o->unkBA0 |= 0x80000000;
-            Player_PutAwayHandItem(o);
-            o->act[2]++;
-        }
-        break;
-    case 0x15:
-        if (o->unkC != 0) {
-            o->unkC--;
-            o->act[2] = 0x14;
-            Char_StepDirectionalPose(o, 0.1f);
-        } else if (Char_StepDirectionalPose(o, o->unkBA8) == 1) {
-            RETURN_TO_AIM(o);
-        }
-        break;
-    case 0x16:
-        if (Char_StepDirectionalPose(o, o->unkBA8) == 1) {
-            RETURN_TO_AIM(o);
         }
         break;
     }
@@ -1202,7 +1156,8 @@ void Char_StepBurstFire(DrawObjFull *o) {
 
 /* Not decompiled yet for File 2: func_00650B80 (also looks up a per-character table and runs to 0x14 steps). */
 
-/* Up to three shots in a row, each counted; the motion's event byte (0x116) cuts it over to the last part. */
+/* Up to three shots in a row, each counted; the motion's event byte (0x116) cuts it over to the last part.
+   File 1 only. */
 void Char_StepMultiShot(DrawObjFull *o) {
     u16 style = HOLD_STYLE(o);
     s32 event;
@@ -1212,7 +1167,7 @@ void Char_StepMultiShot(DrawObjFull *o) {
         lower_weapon(o, MOTION_IDLE, 10.0f);
         return;
     }
-    if (o->unkBA0 & 0x80000000) {
+    if (o->status & 0x80000000) {
         return;
     }
     pick_aim_height(o);
@@ -1236,11 +1191,11 @@ void Char_StepMultiShot(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2] = 1;
-        o->unk54F = 0x80;
+        o->motionKind = 0x80;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        o->unkD32 = 1;
+        o->motionSpeed = 1.0f;
+        o->fired = 1;
     case 1:
         o->act[2]++;
         row = o->unkBCA[3];
@@ -1254,7 +1209,7 @@ void Char_StepMultiShot(DrawObjFull *o) {
             break;
         }
         o->act[3] = 0;
-        o->unkC = 0;
+        o->timer0 = 0;
         if (is_locally_controlled_actor(o) == 1) {
             D_00389695[0] = 1;
             D_00389658[0]++;
@@ -1262,12 +1217,12 @@ void Char_StepMultiShot(DrawObjFull *o) {
         break;
     case 2:
     case 0xA:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
             select_actor_resource_action_exit_by_locality_and_flag2_candidate(o);
         }
         break;
     case 3:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         if (o->unk1E4 >= 26.0f) {
             o->act[2] = 4;
             serialize_actor_state_message_candidate(o, 1);
@@ -1284,12 +1239,12 @@ void Char_StepMultiShot(DrawObjFull *o) {
         break;
     case 5:
     case 0xB:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
             select_actor_resource_action_exit_by_locality_and_flag2_candidate(o);
         }
         break;
     case 6:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         if (o->unk1E4 >= 24.0f) {
             o->act[2] = 7;
             serialize_actor_state_message_candidate(o, 1);
@@ -1305,7 +1260,7 @@ void Char_StepMultiShot(DrawObjFull *o) {
         }
         break;
     case 8:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
             select_actor_resource_action_exit_by_locality_and_flag2_candidate(o);
         }
         break;

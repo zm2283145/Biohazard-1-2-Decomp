@@ -14,8 +14,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `func_006EF530` | Writes the enemy's action, step and health into the message; its set keeps the health as well |
-| `func_006EF560` | Applies that message to a set's enemy, which begins the step anew |
+| `Enemy_WriteStepHealthMsg72` | Message 72, write: puts the enemy's action, step and health in the message; its set keeps the health too |
+| `Enemy_ApplyStepHealthMsg72` | Message 72, apply: puts a set's enemy in the action and step of the message with its health, and the step starts anew |
 
 ### [enemy_message_send_f1.c](enemy_message_send_f1.c)
 
@@ -23,24 +23,24 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `publish_shared_record_message` | Sends the message at D_0071A000 to the other players, when the enemy is ours to run: with unkB9A set we must own the enemy itself, else the room it is in |
-| `resolve_next_route_edge_pose` | When the enemy's route of rooms leads out of the room it is in, gives the door it takes, and the frame and place to go through it from, and returns 1; 0 ... |
+| `Enemy_PublishNetMessage` | Sends the message at gNetMsg to the other players, when the enemy is ours to run: with its owner-check flag set (unknown, see unknowns.tsv) we must own the ... |
+| `Enemy_FindNextRouteDoorPose` | When the enemy's route of rooms leads out of the room it is in, gives the door it takes, and the frame and place to go through it from, and returns 1; 0 ... |
 
 ### [enemy_messages.c](enemy_messages.c)
 
 | Function | What it does |
 |---|---|
-| `resolve_active_entity_for_snapshot` | The enemy of set, for a message about it: marked (unkC98) and returned when it is in the current room and past its start (action 0) |
+| `Enemy_FindActiveOfSet` | Finds the enemy of a set for a message about it: marks and returns it when it is in the loaded room and past action 0; in another room it only takes the ... |
 | `func_0060DE80` | Does nothing |
-| `func_0060F2B0` | Empty function |
-| `func_0060F2C0` | Empty function |
-| `append_low_order_integer_bits` | Writes the low n (1-32) bits of v into the byte stream at p from bit `bit` (0-7) on; the bit it ends at goes to \*end |
-| `read_low_order_integer_bits` | Reads n (1-32) bits from the byte stream at p from bit `bit` (0-7) on into \*out; the bit it ends at goes to \*end |
-| `test_actor_room_owner_authority_when_session_submode_requires_it_candidate` | Whether enemy t is ours to run: always offline, online when we own its room |
-| `encode_float_xyz` | Writes v's three coordinates as 18-bit integers into the bit stream at p (append_low_order_integer_bits) |
-| `decode_three_signed18bit_xyz_fields_to_integer_words_candidate` | Reads three signed 18-bit integers from the bit stream at p into out (read_low_order_integer_bits) |
-| `dispatch_actor_snapshot_pose_policy` | Runs the handler D_006DC7E0 holds for t's type |
-| `test_actor_c94_bit8_clear` | Whether flag 8 of enemy t is clear |
+| `Enemy_UnusedFrameHookOne` | Does nothing |
+| `Enemy_UnusedFrameHookTwo` | Does nothing |
+| `append_low_order_integer_bits` | Writes the low n bits (1 to 32) of a number into a byte stream from the given bit; the bit it ends at goes to an output and the end of the stream is returned |
+| `read_low_order_integer_bits` | Reads n bits (1 to 32) from a byte stream from the given bit into a number; the bit it ends at goes to an output and the end of the stream is returned |
+| `Enemy_IsRunByThisMachine` | Tells whether this machine runs the enemy: always when playing offline, online only when it owns the enemy's room |
+| `encode_float_xyz` | Writes the three coordinates of a position as 18-bit integers into the bit stream |
+| `decode_int_xyz` | Reads three signed 18-bit integers from the bit stream; the pair of encode_float_xyz |
+| `Enemy_RunKindHandler0` | Runs the handler that a per-type table holds for the enemy's type (File 2 has a table of its own) |
+| `test_actor_c94_bit8_clear` | Tells whether flag 8 of the enemy's flags is clear; what the flag means is not known |
 
 ### [enemy_messages_f2.c](enemy_messages_f2.c)
 
@@ -48,39 +48,38 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `func_00615C30` | Tells whether the point is within `range` of the actor on the ground plane (X and Z) |
-| `func_00615E80` | Motion events of things of kind 0x20: the sounds, attacks and camera shakes of each motion as its listed frames pass |
-| `func_006E9AA0` | Counts a hit by player p[0] on the enemy set record a; returns 0 |
-| `func_006EA670` | Copies the actor's position and heading into a network record and the shared message, its first four scores (0xC00) into the message and its timer, step and ... |
-| `func_006EAD50` | Copies the actor's position as integers into a network record and the shared halfwords at D_0071A004, its heading likewise, its first four scores (0xC00) into ... |
-| `func_006EB050` | Copies the actor's action bytes and two halfword groups into the shared message record, then its target (with bit 0x80 for an NPC) into that record and the ... |
-| `func_006EB120` | Takes a free actor for a network record and fills its action bytes and halfwords from the message, then starts it from the message's byte 0x10 |
-| `func_006EB1F0` | Copies the actor's action bytes and two halfwords into the shared message record, then packs two groups of its values after it |
-| `func_006EB2C0` | Takes a free actor and fills its action bytes and halfwords from the message, then unpacks two groups of values that follow it |
-| `func_006EB630` | Copies the actor's goal (0xC60) as integers and its byte at 0xC48 into a network record and the shared message |
-| `func_006EBC80` | Copies the actor's heading and health into a network record, and with its action bytes, two timers and the record's byte 0x45 into the shared message |
-| `func_006EBD20` | Creates the actor for a network message, with the message's heading, health, action bytes and two timers, and returns it (NULL when none is free) |
-| `func_006EBE40` | Takes a free actor for a network record and fills its action bytes, heading and position from the message; for a record of type 1 it also keeps the position at ... |
-| `func_006EBF20` | Like func_006ED9F0 for a message that also carries a byte at 0xB (kept in the record's byte 0x40) |
-| `func_006ED330` | Copies the actor's two action bytes and two halfwords into the message, its heading and byte 0xB36 into the shared bytes, encodes its position into D_0071A00C ... |
-| `func_006ED5F0` | Reads a position from the message into a network record, keeps the message's two bytes as the record's bytes 0x22 and 0x24, takes a free actor, puts it at that ... |
-| `func_006ED9F0` | Like func_006ED5F0 for a message that carries a halfword at 2 (kept in the record's halfword at 0x3E) and the position from byte 4 |
-| `func_006EDAE0` | Copies the actor's position, heading, goal at 0xC60, timer at 0xE, action bytes, node byte and motion id into a network record and the shared message bytes, ... |
-| `func_006EDE40` | Copies the actor's position and heading into a network record and the shared halfwords, its two action bytes into the shared bytes, packs the rest with ... |
-| `func_006EDF40` | Takes a free actor for a message that carries a position as halfwords: copies the position and heading to the record and the actor, starts the actor from the ... |
-| `func_006EE220` | Copies the actor's position, heading, health, halfword at 0xC4C, step and the bytes at 0xB37, 0x13E, 0x141 and 0x148 to 0x14B into the shared message bytes and ... |
-| `func_006EE350` | Takes a free actor for a message that starts action 3: copies the position, heading and health to the record and the actor, starts it in action 3 and copies ... |
-| `func_006EE470` | Same record copy as func_006EF040, for another kind |
-| `func_006EE890` | Copies the actor's position and heading into a network record and the shared halfwords, with its timer at 0x12, its two action bytes and the route node byte at ... |
-| `func_006EE980` | Takes a free actor for a message that carries a position as halfwords and a route node at 0xE: copies the position and heading, takes the node's position as ... |
-| `func_006EEB60` | Copies the actor's position as integers into a network record and the shared halfwords at D_0071A004, its heading and health likewise, and its four action ... |
-| `func_006EF040` | Copies the actor's position as integers, its heading and its health into a network record, and the health and seven bytes (0xB37, 0x13E, 0x141, 0x148 to 0x14B) ... |
-| `func_006EF170` | Copies the actor's position and heading into a network record, sets the health of both to -1, marks the record's byte 0x45 and copies the actor's step and its ... |
-| `func_006EFA50` | Takes a free actor for a message that starts a player-bound actor: copies the position and heading to the record and the actor, starts it from the message's ... |
-| `func_006EFB60` | Keeps the work record's byte 0x45 and the actor's byte unkC26, then clears bit 0x20 of the record's byte 0x45 |
-| `func_006EFC20` | Takes a free actor for a network record, unless it is already in action 4, and starts it in action 4 with the step and the bytes from the message |
-| `func_006EFCF0` | Like func_006EB630, and also copies the actor's second action byte to the shared bytes at D_0071A00C |
-| `func_006EFF00` | Sets the actor's target: player id & 3 or, when bit 0x80 of the id is set, one of the ten NPCs |
+| `Enemy_IsPointWithinRange` | Tells whether a point is within the given range of another on the ground plane (x and z) |
+| `Enemy_ApplyKillCreditMsg4` | Message 4, apply: counts a kill for the player the message names |
+| `Enemy_WritePlaceScoreMsg14` | Message 14, write: puts the enemy's position and heading in its set and the message, with its interest values, timer, step and four state bytes |
+| `Enemy_WritePlaceScoreStepMsg19` | Message 19, write: puts the enemy's position and heading in its set and the message, with its interest values, step and target |
+| `Enemy_WriteTargetMsg24` | Message 24, write: puts the enemy's action numbers, interest values and timers in the message, then its target (with bit 7 set for an NPC) in the message and ... |
+| `Enemy_ApplyTargetMsg24` | Message 24, apply: takes a free enemy for the set, gives it the action numbers, interest values and timers of the message and makes it follow the target the ... |
+| `Enemy_WriteInterestMsg25` | Message 25, write: puts the enemy's action numbers and two timers in the message, then packs two rows of its interest table after them |
+| `Enemy_ApplyInterestMsg25` | Message 25, apply: takes a free enemy for the set, gives it the action numbers and timers of the message and unpacks two rows of its interest table |
+| `Enemy_WriteGoalMsg30` | Message 30, write: puts the enemy's goal position and hidden step in its set and the message |
+| `Enemy_WriteHealthActionMsg33` | Message 33, write: puts the enemy's heading and health in its set, and with its action numbers, two timers and one set byte in the message |
+| `Enemy_ApplyHealthActionMsg33` | Message 33, apply: takes a free enemy for the set, gives it the heading, health, action numbers and two timers of the message and returns it (NULL when none is ... |
+| `Enemy_ApplyActionPlaceMsg34` | Message 34, apply: takes a free enemy for the set and gives it the action numbers, heading and position of the message; for a set of type 1 it also keeps the ... |
+| `Enemy_ApplyPlaceExtraMsg35` | Message 35, apply: as Enemy_ApplyPlaceValueMsg58, for a message that also carries one more byte, which the set keeps |
+| `Enemy_WriteActionTargetMsg47` | Message 47, write: puts the enemy's two action numbers, two timers and heading in the message, then its packed position and target (with bit 7 set for an NPC), ... |
+| `Enemy_ApplyPlaceRoomMsg51` | Message 51, apply: reads a position from the message into the set, takes a free enemy, puts it at that position in the room variant the message names and ... |
+| `Enemy_ApplyPlaceValueMsg58` | Message 58, apply: as Enemy_ApplyPlaceRoomMsg51, for a message that carries one more value, which the set keeps |
+| `Enemy_WriteRouteMsg59` | Message 59, write: puts the enemy's position, heading, goal, timer, action numbers and route node in its set and the message |
+| `Enemy_WritePlaceActionMsg60` | Message 60, write: puts the enemy's position and heading in its set and the message, with its two action numbers and the interest table; enemy type 43 adds one ... |
+| `Enemy_ApplyPlaceActionMsg60` | Message 60, apply: takes a free enemy for the message's position and heading, starts it from the two action numbers, restores its interest table and, for enemy ... |
+| `Enemy_WriteHurtMsg62` | Message 62, write: puts the enemy's position, heading, health, step and hit bytes in its set and the message |
+| `Enemy_ApplyHurtMsg62` | Message 62, apply: takes a free enemy for a message that starts action 3, gives it the position, heading, health and hit bytes of the message and puts it in ... |
+| `Enemy_WriteHitBytesMsg63` | Message 63, write: puts the enemy's position, heading and health in its set, and its health and hit bytes in the message |
+| `Enemy_WriteRouteStepMsg65` | Message 65, write: puts the enemy's position and heading in its set and the message, with its timer, two action numbers and route node; enemy type 43 adds one ... |
+| `Enemy_ApplyRouteStepMsg65` | Message 65, apply: takes a free enemy for the message's position and heading, gives it the timer and route node, takes the node's position as its goal and ... |
+| `Enemy_WritePlaceHealthActionMsg67` | Message 67, write: puts the enemy's position, heading and health in its set and the message, with its four action numbers |
+| `Enemy_WriteHitBytesSameAsMsg63` | Does what Enemy_WriteHitBytesMsg63 does, for another enemy type |
+| `Enemy_WriteDeadStartBytes` | Puts the enemy's position and heading in its set, sets the health of both to -1 and writes the enemy's step and hit bytes in the message; ... |
+| `Enemy_ApplyTargetActionMsg87` | Message 87, apply: takes a free enemy for a message that starts an enemy bound to a player, gives it the position, heading and action numbers, binds it to the ... |
+| `Enemy_WriteFollowMsg88` | Message 88, write: puts one set byte and the enemy's target number in the message, then clears the set's follow flag |
+| `Enemy_ApplyDeadStartMsg89` | Message 89, apply: takes a free enemy for the set unless it is already in action 4, and starts it in action 4 with the step and hit bytes of the message |
+| `Enemy_WriteGoalStepMsg90` | Message 90, write: as Enemy_WriteGoalMsg30, and also puts the enemy's step in the message |
+| `Enemy_SetTargetByIdF2` | File 2's copy of Enemy_SetTargetById |
 
 ### [item_remove_message_f2.c](item_remove_message_f2.c)
 
@@ -94,9 +93,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate` | Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0 to 13, 18 to 20), neither its 0xBA3 nor its 0xCCB is ... |
-| `enter_actor_61c3e0_primary_one_snapshot_interpolation_state_candidate` | Starts action 1, step 0x15 without saving where it starts |
-| `start_substate_a1_and_publish_related_actor_request_candidate` | Puts o in action 1, substate 0xA1 (step 2 when p is an NPC) and makes the request between o and p known: p is asked by o, and the others are told |
+| `Licker_CheckSavedPose` | Tells whether a licker can glide to the pose another player sent: it has one in action 1 with an allowed step and is more than 10 and less than 500 units away |
+| `Licker_EnterStep15` | Puts the licker in step 0x15 of action 1 without saving where it starts |
+| `start_substate_a1_and_publish_related_actor_request_candidate` | Starts a request between two actors: the first goes into step 0xA1 of action 1 (sub-step 2 when the other is an NPC), the request is recorded on both and the ... |
 
 ### [online_f2.c](online_f2.c)
 
@@ -104,14 +103,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate` | Prepares the way back to the saved position (interpolate_received_actor_transform...): returns 1, with the distance and turn to go and unkCE2 set beyond 200 ... |
-| `func_00601C60` | Puts the actor in action 1, substate 0xB9, saves its start state, picks a random variant and publishes the change |
-| `func_006709C0` | Counts one off the session counter for the current index |
+| `Licker_CheckSavedPose` | Tells whether a licker can glide to the pose another player sent: it has one in action 1 with step 0 to 10 and is more than 10 and less than 500 units away |
+| `Reaction2B_EnterStepB9` | Reaction 0x2B: puts the character in step 0xB9 of action 1, saves where it starts, picks a random variant and sends its state to the other players |
+| `Scr_EndIfF2` | Scr_EndIfF2: room script command end if |
 
 ### [online_2.c](online_2.c)
 
 | Function | What it does |
 |---|---|
-| `initialize_sixteen_category_ten_model_work_records_when_session_gate_enabled` | The message's 16 extra things (0x11A0 bytes each, type 10), cleared, when it has its characters |
+| `initialize_sixteen_category_ten_model_work_records_when_session_gate_enabled` | Clears the 16 extra actors a message uses (each one a full actor record, type 10) and points the message's actor list at them; it does nothing while the ... |
 
 Made by `tools/signs.py`.

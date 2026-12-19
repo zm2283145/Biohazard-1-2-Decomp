@@ -20,32 +20,37 @@ void tagoutprintf2(u8 *text);
     text[gHtml->textLen] = 0;               \
     return 0
 
-/* &lt; */
+/* &lt;
+   File 1 only. */
 // src: MH1 0x005FFD90
-s32 tagAct_500(u8 **cur, u8 *text) {
+s32 add_less_than_entity(u8 **cur, u8 *text) {
     ADD_ENTITY('<');
 }
 
-/* &gt; */
+/* &gt;
+   File 1 only. */
 // src: MH1 0x005FFE00
-s32 tagAct_501(u8 **cur, u8 *text) {
+s32 add_greater_than_entity(u8 **cur, u8 *text) {
     ADD_ENTITY('>');
 }
 
-/* &quot; */
+/* &quot;
+   File 1 only. */
 // src: MH1 0x005FFE70
-s32 tagAct_502(u8 **cur, u8 *text) {
+s32 add_quote_entity(u8 **cur, u8 *text) {
     ADD_ENTITY('"');
 }
 
-/* &amp; */
+/* &amp;
+   File 1 only. */
 // src: MH1 0x005FFEE0
-s32 tagAct_503(u8 **cur, u8 *text) {
+s32 add_ampersand_entity(u8 **cur, u8 *text) {
     ADD_ENTITY('&');
 }
 
-/* &nbsp; */
+/* &nbsp;
+   File 1 only. */
 // src: MH1 0x005FFF50
-s32 tagAct_504(u8 **cur, u8 *text) {
+s32 add_nbsp_entity(u8 **cur, u8 *text) {
     ADD_ENTITY(HTML_CHAR_NBSP);
 }

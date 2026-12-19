@@ -10,12 +10,14 @@ s32 find_archive_name_in_table(char **table, s32 n, const char *name);
 extern char *gRoomPartNames[];
 s32 request_sound_default_params(s32 bank, s32 id, s32 unused);
 
-/* Looks a file name up in the table of 1397 names at gRoomPartNames (the movie player's lookup). */
-s32 func_001AACC0(const char *name) {
+/* Looks a file name up in the table of 1397 names at gRoomPartNames (the movie player's lookup).
+   File 2 only. */
+s32 lookup_room_part_name(const char *name) {
     return find_archive_name_in_table(gRoomPartNames, 1397, name);
 }
 
-/* Plays sound 4 of bank 0 with default settings. */
+/* Plays sound 4 of bank 0 with default settings.
+   File 2 only. */
 void func_001B7FF0(void) {
     request_sound_default_params(0, 4, 0);
 }

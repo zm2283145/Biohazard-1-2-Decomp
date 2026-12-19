@@ -25,7 +25,7 @@ extern CCnNetMsg mcs_recv_que[];
 #ifdef VERSION_F2
 extern s32 D_0024AE1C;
 extern s32 D_00325940[];
-extern u8 D_003065AC[], D_003065AA[], D_003137BD[], D_003137BB[];
+extern u8 gOptionsRoom[], gOptionsScenario[], D_003137BD[], D_003137BB[];
 #endif
 void mcsls_set_error(int err, int errA, int errB);
 void CCnNetMsg_CnWriteU16(CCnNetMsg *m, u16 v);
@@ -54,7 +54,8 @@ int mcsls_check_syncflag(int flag);
 void mcsls_set_status(int st);
 
 /* Once the start hold is released (mcsls_run_game_move, called straight after mcsls_init), tells the others once
-   (sync flag 2), then waits until every live player has said the same. */
+   (sync flag 2), then waits until every live player has said the same.
+   Both games. */
 // src: MH1 0x00231050
 void mcsls_r0_wait_start(void) {
     switch (mcsls_w.step) {
@@ -73,7 +74,8 @@ void mcsls_r0_wait_start(void) {
     }
 }
 
-/* Marks the session as past its start-up and moves it to status 5 (running). */
+/* Marks the session as past its start-up and moves it to status 5 (running).
+   File 1 only. */
 // src: MH1 0x002310D0
 void mcsls_r0_start_init(void) {
     mcsls_w.starting = 0;
@@ -81,7 +83,8 @@ void mcsls_r0_start_init(void) {
 }
 
 /* Sends the queued app messages once enough time has passed since the last send; tries again next time when the
-   send window has no room. */
+   send window has no room.
+   Both games. */
 void mcsls_r0_game_move(void) {
     if (mcsls_w.t_que >= D_00239C90) {
         if (mcsls_app_que_send() != 0) {
@@ -90,7 +93,8 @@ void mcsls_r0_game_move(void) {
     }
 }
 
-/* Tells whether the send queue has room for n bytes of application data. */
+/* Tells whether the send queue has room for n bytes of application data.
+   Both games. */
 // src: MH1 0x00231160
 int mcsls_app_push_is_ready(int n) {
     if (mcsls_w.state == MCSLS_ST_GAME && CCnNetMsg_CnGetMsgSize(&app_send_que) > 200) {
@@ -103,7 +107,8 @@ int mcsls_app_push_is_ready(int n) {
 }
 
 /* Appends an app message (n bytes, tagged with our player number) to the outgoing queue; error 5 when it does
-   not fit. */
+   not fit.
+   Both games. */
 // src: MH1 0x002311E0
 void mcsls_app_push(u8 *data, int n) {
     if (CCnNetMsg_CnGetBuffSizeLeft(&app_send_que) <= n + 2) {
@@ -119,7 +124,8 @@ void mcsls_app_push(u8 *data, int n) {
 
         if (max < size) {
             D_0024AE1C = size;
-            D_00325940[0] = (D_003065AC[0] | (D_003137BD[0] << 8)) + (D_003065AA[0] | (D_003137BB[0] << 8)) * 1000;
+            D_00325940[0] = (gOptionsRoom[0] | (D_003137BD[0] << 8)) + (gOptionsScenario[0]
+                    | (D_003137BB[0] << 8)) * 1000;
         }
     }
 #endif
@@ -127,7 +133,8 @@ void mcsls_app_push(u8 *data, int n) {
 }
 
 /* Moves waiting app messages (up to 200 bytes, splitting a longer one into fragments) into app data packets,
-   when the send window and our own queue have room. */
+   when the send window and our own queue have room.
+   Both games. */
 // src: MH1 0x002312C0
 int mcsls_app_que_send(void) {
     CCnNetMsg q;
@@ -194,7 +201,8 @@ int mcsls_app_que_send(void) {
     return 0;
 }
 
-/* Tells whether any live player has received data waiting. */
+/* Tells whether any live player has received data waiting.
+   Both games. */
 // src: MH1 0x00231570
 int mcsls_app_que_recv_is_stock(void) {
     int i;
@@ -207,7 +215,8 @@ int mcsls_app_que_recv_is_stock(void) {
     return 0;
 }
 
-/* Returns the index of the first live player, who acts as the master, or -1. */
+/* Returns the index of the first live player, who acts as the master, or -1.
+   Both games. */
 // src: MH1 0x002315D0
 int mcsls_calc_master_id(void) {
     int i;
@@ -222,7 +231,8 @@ int mcsls_calc_master_id(void) {
 }
 
 /* Moves the next packet of each player's received queue to the game's queue, joining a fragmented one, and drops a
-   player who left once its last packet is taken; 0 when nothing is ready or a packet is broken. */
+   player who left once its last packet is taken; 0 when nothing is ready or a packet is broken.
+   Both games. */
 // src: MH1 0x00231630
 int mcsls_app_que_recv_rot(void) {
     int i;
@@ -324,7 +334,8 @@ int mcsls_app_que_recv_rot(void) {
 }
 
 /* Takes the next tagged piece of application data from the receive queue: *data points at it inside the
-   queue and *tag gets its 4-bit tag. Returns its length, or 0 when the queue is empty. */
+   queue and *tag gets its 4-bit tag. Returns its length, or 0 when the queue is empty.
+   Both games. */
 // src: MH1 0x00231AC0
 int mcsls_app_pull(u8 **data, int *tag) {
     int h;
@@ -341,29 +352,35 @@ int mcsls_app_pull(u8 **data, int *tag) {
     return n;
 }
 
-/* Drops the application data already read from the receive queue and moves what is left to the front. */
+/* Drops the application data already read from the receive queue and moves what is left to the front.
+   Both games. */
 // src: MH1 0x00231B60
 void mcsls_app_purge(void) {
     CCnNetMsg_CnPurgeData(&app_recv_que, -1);
 }
 
-/* Empty handler for a player dropping out. */
+/* Empty handler for a player dropping out.
+   Both games. */
 // src: MH1 0x00231130
 void mcsls_r0_user_drop(void) {
 }
 
-/* Empty handler for an error. */
+/* Empty handler for an error.
+   File 1 only. */
 // src: MH1 0x00231140
 void mcsls_r0_error(void) {
 }
 
-/* Empty handler for closing the session. */
+/* Empty handler for closing the session.
+   File 1 only. */
 // src: MH1 0x00231150
 void mcsls_r0_close(void) {
 }
 
-/* Sends the queued bytes to the server, as many whole packets as mcsls_send_size_get allows; a keep-alive packet first
-   when nothing has gone out for a second or the server asked for one. */
+/* mcsls_send: keeping online players in step, send.
+   Sends the queued bytes to the server, as many whole packets as mcsls_send_size_get allows; a keep-alive packet first
+   when nothing has gone out for a second or the server asked for one.
+   Both games. */
 // src: MH1 0x00231B70
 void mcsls_send(void) {
     int n;

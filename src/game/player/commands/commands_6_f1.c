@@ -17,7 +17,8 @@ void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 /* Handles the request of a related (linked) actor: enters action 0xAD when there is no linked actor, when that
    actor's action is not 1, or when it is in action 0xA2, 0xB5 or 0xDD; in actions 0xA3 to 0xAB, when one of the
    buttons 0xE3F is pressed, it either announces the state (online) or sets the linked actor back to action 0xA2.
-   Returns 1 when it acted. */
+   Returns 1 when it acted.
+   File 1 only. */
 /* match: the link's action is tested with a one-case switch (the other arm sits after the rest), and `return 1` is
    shared after the if/else. */
 s32 route_related_actor_release(DrawObjFull *o) {

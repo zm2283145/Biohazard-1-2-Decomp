@@ -8,7 +8,8 @@
 extern u8 D_006878A4[];             /* how many users the search found */
 extern u8 D_006878A8[];             /* their records, CNET_USER_SIZE bytes each */
 
-/* Answers the server's message to the players (0x6706). */
+/* Answers the server's message to the players (0x6706).
+   Both games. */
 // src: MH2 0x0070AAD0
 void cnLBS_AnswerAdminMessage(void) {
     SetSendCommand(&send_work, BY_GAME(0xEA, 0xF1));
@@ -16,7 +17,9 @@ void cnLBS_AnswerAdminMessage(void) {
     Write_Socket(&send_work);
 }
 
-/* The answer to requests 0x6709 and 0x670A: the id, handle and mini data of each user found. */
+/* _cnet_RecvFromLbs_AnswerUserSearch: message from the lobby server, answer user search.
+   The answer to requests 0x6709 and 0x670A: the id, handle and mini data of each user found.
+   Both games. */
 void _cnet_RecvFromLbs_AnswerUserSearch(void) {
     if (CnetSys_w.rres == 0) {
         u8 count;

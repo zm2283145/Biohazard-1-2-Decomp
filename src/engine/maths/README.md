@@ -73,52 +73,47 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | Function | What it does |
 |---|---|
 | `func_00346C50` |  |
-| `sin_byte_angle` | sin of a 0x100-a-turn angle |
+| `Angle_SinEighthTurns` | sin of an angle in eighths of a turn (a \* pi / 4 radians) |
 | `func_00346DE0` | The angles from one character to another |
-| `func_00346E40` | The angles from one character's bone to another's (their positions while they have no bones) |
+| `get_angles_between_bones` | The angles from one character's bone to another's (their positions while they have no bones) |
 | `get_shorter_turn_direction` | Which way is shorter from heading a to heading b: 1 or -1 |
-| `func_00346BB0` | Turns \*cur by step towards to: 1 once it is there |
-| `func_00340140` | The heading from a to b the other way round: atan2(dx, dz) |
+| `Angle_TurnToward` | Turns \*cur by step towards to: 1 once it is there |
+| `get_yaw_between_points` | The heading from a to b, atan2(dx, dz), as func_00346C50 gives it |
 | `get_pitch_between_points` | The pitch from a to b: atan2(dy, the flat distance) |
-| `func_003426E0` | Which loaded effect model id is (-1: none) |
+| `Effect_FindModelIndex` | Which loaded effect model id is (-1: none) |
 | `func_00342450` | Which of the room's object models is id (-1: none) |
-| `func_003419F0` | Asks for effect movie id (0x80 instead in room 0's variant 1) and lets go of the one playing; it starts on the next frame |
-| `func_00341A70` | Starts the movie asked for, once |
+| `EffectMovie_Request` | Asks for effect movie id (0x80 instead in scenario 0, room 1) and lets go of the one playing; it starts on the next frame |
+| `EffectMovie_StartRequested` | Starts the movie asked for, once |
 | `draw_message_screen` | The per-frame work while a message is up (installed by func_00341B20/func_00341B50) |
 | `func_00341B20` | Starts the message screen: clears the effects and installs draw_message_screen as its per-frame render callback |
 | `func_00341B50` | The same, when a message comes up (compiles to the same code as func_00341B20) |
-| `func_00340FC0` | out = p + s \* the direction of dir |
+| `Vec3_AddScaledDirection` | out = p + s \* the direction of dir |
 | `func_003400C0` | The sine of a game angle (0x10000 a turn) |
 | `func_00340100` | The cosine of a 16-bit angle |
-| `func_00341140` | The point on the line through a and b nearest p |
+| `find_nearest_point_on_line_3d` | The point on the line through a and b nearest p |
 | `find_nearest_point_on_line` | The point on the line through a and b nearest p (x, z pairs) |
-| `func_00341050` | Whether the segment a-b passes within r of p |
+| `Segment_IsNearPoint` | Whether the segment a-b passes within r of p |
 | `pull_point_into_positive_xz` | Moves b towards a until neither its x nor its z is below 0 (then clamps them) |
-| `func_00341460` | A matrix whose y axis is up and z axis points from to towards from (x = z across y) |
-| `func_00341550` | Eases from a to b: y at t along the curve (0, 0) (1 - h, h) (1, 1), h = (1 + k) / 2 |
-| `func_003415E0` | The point at t on the quadratic Bezier curve a b c (out) |
+| `Mtx_MakeFacing` | A matrix whose y axis is up and z axis points from to towards from (x = z across y) |
+| `Math_EaseBetween` | Eases from a to b: y at t along the curve (0, 0) (1 - h, h) (1, 1), h = (1 + k) / 2 |
+| `bezier_point_xyz` | The point at t on the quadratic Bezier curve a b c (out) |
 | `bezier_point_xz` | The same in two dimensions |
-| `PointToPoint` | out = a - b |
-| `sub_xz` | out = a - b (x, z) |
-| `func_003404F0` | out = a + b |
-| `func_00340560` | out = a - b |
-| `func_003405D0` | out = v \* s |
 | `get_triangle_area_x2` | Twice the signed area of the triangle a, b, c |
 | `NormalClipCheckF3` | Whether p is in the triangle a, b, c: 1 when it is and the triangle turns clockwise, 2 when it is and it turns the other way, 0 when not (or it is flat) |
-| `func_00340C50` | Whether p is inside the n-sided polygon poly: fans it into triangles from the first point and counts the ones p is in, by their winding against the polygon's |
+| `Polygon_ContainsPoint` | Whether p is inside the n-sided polygon poly: fans it into triangles from the first point and counts the ones p is in, by their winding against the polygon's |
 | `get_turn_side` | The cross product of b - a and c - a: > 0 when c is to the left of a to b |
 | `test_point_in_triangle` | Whether p is in the triangle a b c: 1 inside a clockwise one, 2 an anticlockwise one, 0 not (or a degenerate one) |
-| `func_00340940` | Whether p is in the polygon of n points pts (x, z pairs): fans it into triangles from the first point and counts the ones p is in, by their winding against the ... |
-| `func_00340DB0` | Whether p is in the 4-point polygon pts or within r of one of its edges |
-| `func_00346F20` | The per-frame turn from heading from to heading to over n frames (the short way round) |
+| `Polygon_ContainsPointInt` | Whether p is in the polygon of n points pts (x, z pairs): fans it into triangles from the first point and counts the ones p is in, by their winding against the ... |
+| `Polygon_IsPointInsideOrNear` | Whether p is in the 4-point polygon pts or within r of one of its edges |
+| `Angle_GetTurnStep` | The per-frame turn from heading from to heading to over n frames (the short way round) |
 | `UnitNormalVectorCCW` | The unit normal of triangle b a p (p - b across a - b) into out; 0 when it is flat |
 | `get_triangle_normal` | The unit normal of triangle a b c ((b - c) across (a - c)) into out; 0 when it is flat |
 | `truncate_float` | x with its fraction dropped (towards 0) |
 | `get_matrix_yaw` | The angle between the x axis and where the matrix m turns it |
 | `func_003419E0` | Passes on to func_001CF5A0, which sets render state 4 from D_00320A34 |
-| `func_00346F60` |  |
+| `Camera_IsPointOnScreen` | Whether pos is on the screen (640 x 448, depth 0-1) |
 
-Drafts that do not match the game yet: `func_00346CD0`.
+Drafts that do not match the game yet: `Geom_PitchAndHeadingTo`.
 
 ### [geom_f2.c](geom_f2.c)
 
@@ -130,7 +125,7 @@ Drafts that do not match the game yet: `func_00346CD0`.
 | `func_00345610` | Copies object id's set of blocks from the room object model into w; the set (-1: no such object) |
 | `func_00345710` | As SUBMAIN's func_00342450: which of the room's object models is id (-1: none) |
 | `HasBones` |  |
-| `func_0034A0E0` | As SUBMAIN's func_00346E40 (the angles from one character's bone to another's, their positions while they have no bones), for two active characters only |
+| `get_angles_between_bones` | As SUBMAIN's get_angles_between_bones (the angles from one character's bone to another's, their positions while they have no bones), for two active characters ... |
 | `func_00344340` | Where the line from p along d crosses the one from q along e, on the ground plane: 1 with it in out (z 0), 0 when either direction is zero or they are parallel |
 
 ### [mathf.c](mathf.c)
@@ -146,7 +141,7 @@ Drafts that do not match the game yet: `func_00346CD0`.
 | `flArcSin` | The arc sine of x, worked out from the arc tangent of x / sqrt(1 - x^2) |
 | `flArcTan` | The arc tangent of x |
 | `flArcTan2` | The arc tangent of y / x, in the right quarter of the circle |
-| `func_00191B60` | The sine of x, on VU0 |
+| `flSin` | The sine of x, on VU0 |
 | `flCos` | The cosine of x, on VU0 |
 | `flFloor` | x rounded down |
 | `flFraction` | The part of x after the decimal point |

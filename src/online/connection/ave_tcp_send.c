@@ -18,8 +18,10 @@ void *memcpy();
    them. */
 #define AVE_WAIT() __asm__ volatile ("nop\n nop\n nop\n nop\n nop\n nop\n nop")
 
-/* Sends len bytes on a TCP socket, at most 970 per call, and returns the last call's result.
-   match: the wait between parts counts a volatile to 10000, which the compiler would otherwise remove. */
+/* Ave_TcpSend: AVE TCP network module, TCP send.
+   Sends len bytes on a TCP socket, at most 970 per call, and returns the last call's result.
+   match: the wait between parts counts a volatile to 10000, which the compiler would otherwise remove.
+   Both games. */
 // src: MH1 0x00234180
 int Ave_TcpSend(s16 sock, u8 *buf, s16 len) {
     int r;

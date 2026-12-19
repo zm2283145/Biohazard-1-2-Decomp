@@ -22,7 +22,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Talk_FindListener` | Who p talks to: the nearest shown character or NPC in front of it (within a quarter turn each way) in its game, unless the last one (unkDC5) is still within 300 |
 | `read_selected_active_spk_metadata` | For our own player: unkA of the talk entry asked for (D_0071956A), else 0x63 |
 | `Talk_PickReply` | Replies (kind 6): the first p's character may give now; 1 if it is to talk |
-| `Talk_ChooseSpeech` | Says the first talk picked (D_007194C0.unkC4, by kind; kind 3 not for NPCs) that is due and whose listener can hear; once-only talks are used up |
+| `Talk_ChooseSpeech` | Says the first talk picked (gTalkWork.unkC4, by kind; kind 3 not for NPCs) that is due and whose listener can hear; once-only talks are used up |
 | `Talk_Answer` | p answers o when o's last talk was to p (or to everyone): with one of the kind-4 entries o's talk lists as its replies |
 | `Talk_AnswerLast` | Whether p answers someone who talked to it: our player answers the last talker (others answer us); NPCs answer unkB8, then unkB4 |
 | `Talk_UpdateChar` | Each frame, character p's talking: its timers, and when it asks to talk (Talk_CheckInput), picks what to say: a reply, a call, or one of its entries |
@@ -37,7 +37,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Speech_Queue` | Puts a speech entry in a channel's queue of 16, keeping it ordered by timer |
 | `Speech_UpdateAll` | Each frame (not in a replay of a message): ages the speeches, queues them per channel, keeps the one with the highest age on each and plays it, noting who ... |
 | `Talk_CountSaid` | Counts how long each talk entry has been going (0 once it stops) |
-| `Talk_IsSpeaker` | Whether one of the two speaking now (D_007194C0.unkB8, unkB4) is character id (by == 0) or the NPC of model id (+ 1) |
+| `Talk_IsSpeaker` | Whether one of the two speaking now (gTalkWork.unkB8, unkB4) is character id (by == 0) or the NPC of model id (+ 1) |
 | `find_or_claim_first_free_spk_history` | Puts id in D_00717B20 unless it is there already: into the first free (negative) entry |
 
 Drafts that do not match the game yet: `Speech_Update`.
@@ -72,7 +72,7 @@ Drafts that do not match the game yet: `Speech_Update`.
 |---|---|
 | `tick_spk_text_task` | Task for a spoken line: waits its delay, shows the line and holds it for its time; ends early when the speaker display is switched off |
 | `func_00685280` | Clears the scene's work tables and each player's counters |
-| `reset_scene_auxiliary_work_pools` | The same without clearing D_007194C0 |
+| `reset_scene_auxiliary_work_pools` | The same without clearing gTalkWork |
 | `zero_scene_auxiliary_sixteen_record_pool` | Clears the scene's auxiliary pool of sixteen records and its two lists |
 | `copy_selected_spk_history_key_into_pending_category_three_candidate` | Copies the speaker key at 0x7195A4 to the one the history functions use |
 | `increment_selected_spk_history_counter` | Counts one more use in the selected speaker's history, up to 9999 |

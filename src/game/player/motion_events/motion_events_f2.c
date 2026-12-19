@@ -14,56 +14,57 @@ void MotEvent_Attack(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
 void MotEvent_Effect(s32 frame, DrawObjFull *o, s32 a, s32 b, s32 c, f32 speed);
 void MotEvent_Sound(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
 void emit_position_audio_event_on_frame_crossing_candidate(s32 frame, DrawObjFull *o, s32 a, f32 speed);
-void func_0056AB70(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
+void Actor_SoundAtFrame(s32 frame, DrawObjFull *o, s32 a, s32 b, f32 speed);
 void func_0056B5B0(s32 frame, DrawObjFull *o, s32 a, f32 *pos, s32 b, f32 scale, f32 speed);
 void spawn_node41_effect_on_bank_one_animation_crossing_candidate(s32 frame, DrawObjFull *o, s32 a, f32 speed);
 void func_0056AD50(s32 frame, DrawObjFull *o, s32 n, s32 base, f32 speed);
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, s32 layer, f32 frame, f32 speed);
 void update_held_item(DrawObjFull *o);
 
-/* Plays the footsteps, sounds, attacks and effects of the largest group of motions (0xA9 to 0x39E). */
+/* Plays the footsteps, sounds, attacks and effects of the largest group of motions (0xA9 to 0x39E).
+   File 2 only. */
 void MotionEvents_005755B0(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0xA9:
-        func_0056AB70(8, o, 0, 0, speed);
-        func_0056AB70(24, o, 0, 0, speed);
-        func_0056AB70(98, o, 0, 0, speed);
-        func_0056AB70(126, o, 0, 0, speed);
+        Actor_SoundAtFrame(8, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(98, o, 0, 0, speed);
+        Actor_SoundAtFrame(126, o, 0, 0, speed);
         break;
     case 0xAC:
-        func_0056AB70(29, o, 0, 0, speed);
-        func_0056AB70(50, o, 0, 0, speed);
+        Actor_SoundAtFrame(29, o, 0, 0, speed);
+        Actor_SoundAtFrame(50, o, 0, 0, speed);
         break;
     case 0xAD:
-        func_0056AB70(39, o, 0, 0, speed);
-        func_0056AB70(72, o, 0, 0, speed);
-        func_0056AB70(113, o, 0, 0, speed);
-        func_0056AB70(150, o, 0, 0, speed);
+        Actor_SoundAtFrame(39, o, 0, 0, speed);
+        Actor_SoundAtFrame(72, o, 0, 0, speed);
+        Actor_SoundAtFrame(113, o, 0, 0, speed);
+        Actor_SoundAtFrame(150, o, 0, 0, speed);
         break;
     case 0xAE:
-        func_0056AB70(12, o, 0, 0, speed);
-        func_0056AB70(70, o, 0, 0, speed);
-        func_0056AB70(104, o, 0, 0, speed);
-        func_0056AB70(141, o, 0, 0, speed);
+        Actor_SoundAtFrame(12, o, 0, 0, speed);
+        Actor_SoundAtFrame(70, o, 0, 0, speed);
+        Actor_SoundAtFrame(104, o, 0, 0, speed);
+        Actor_SoundAtFrame(141, o, 0, 0, speed);
         break;
     case 0xB9:
-        func_0056AB70(10, o, 0, 0, speed);
-        func_0056AB70(42, o, 0, 0, speed);
+        Actor_SoundAtFrame(10, o, 0, 0, speed);
+        Actor_SoundAtFrame(42, o, 0, 0, speed);
         break;
     case 0xBC:
-        func_0056AB70(44, o, 0, 0, speed);
+        Actor_SoundAtFrame(44, o, 0, 0, speed);
         break;
     case 0xBD:
-        func_0056AB70(6, o, 0, 0, speed);
-        func_0056AB70(51, o, 0, 0, speed);
-        func_0056AB70(84, o, 0, 0, speed);
-        func_0056AB70(134, o, 0, 0, speed);
+        Actor_SoundAtFrame(6, o, 0, 0, speed);
+        Actor_SoundAtFrame(51, o, 0, 0, speed);
+        Actor_SoundAtFrame(84, o, 0, 0, speed);
+        Actor_SoundAtFrame(134, o, 0, 0, speed);
         break;
     case 0xBE:
-        func_0056AB70(55, o, 0, 0, speed);
-        func_0056AB70(82, o, 0, 0, speed);
-        func_0056AB70(134, o, 0, 0, speed);
-        func_0056AB70(163, o, 0, 0, speed);
+        Actor_SoundAtFrame(55, o, 0, 0, speed);
+        Actor_SoundAtFrame(82, o, 0, 0, speed);
+        Actor_SoundAtFrame(134, o, 0, 0, speed);
+        Actor_SoundAtFrame(163, o, 0, 0, speed);
         break;
     case 0xF2:
         MotEvent_Effect(26, o, 0, 12, 1, speed);
@@ -73,197 +74,197 @@ void MotionEvents_005755B0(DrawObjFull *o, f32 speed) {
         MotEvent_Attack(10, o, 0, 122, speed);
         break;
     case 0xD8:
-        func_0056AB70(10, o, 0, 0, speed);
+        Actor_SoundAtFrame(10, o, 0, 0, speed);
         break;
     case 0xD9:
-        func_0056AB70(23, o, 0, 0, speed);
+        Actor_SoundAtFrame(23, o, 0, 0, speed);
         break;
     case 0xF5:
-        func_0056AB70(34, o, 0, 0, speed);
-        func_0056AB70(66, o, 0, 0, speed);
+        Actor_SoundAtFrame(34, o, 0, 0, speed);
+        Actor_SoundAtFrame(66, o, 0, 0, speed);
         break;
     case 0xF6:
-        func_0056AB70(36, o, 0, 0, speed);
-        func_0056AB70(74, o, 0, 0, speed);
-        func_0056AB70(110, o, 0, 0, speed);
-        func_0056AB70(162, o, 0, 0, speed);
+        Actor_SoundAtFrame(36, o, 0, 0, speed);
+        Actor_SoundAtFrame(74, o, 0, 0, speed);
+        Actor_SoundAtFrame(110, o, 0, 0, speed);
+        Actor_SoundAtFrame(162, o, 0, 0, speed);
         MotEvent_Sound(20, o, 0, 21, speed);
         MotEvent_Attack(20, o, 0, 201, speed);
         MotEvent_Sound(42, o, 0, 21, speed);
         MotEvent_Attack(42, o, 0, 202, speed);
         break;
     case 0x160:
-        func_0056AB70(22, o, 0, 0, speed);
-        func_0056AB70(54, o, 0, 0, speed);
+        Actor_SoundAtFrame(22, o, 0, 0, speed);
+        Actor_SoundAtFrame(54, o, 0, 0, speed);
         break;
     case 0x161:
-        func_0056AB70(24, o, 0, 0, speed);
-        func_0056AB70(46, o, 0, 0, speed);
-        func_0056AB70(140, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(46, o, 0, 0, speed);
+        Actor_SoundAtFrame(140, o, 0, 0, speed);
         break;
     case 0x162:
-        func_0056AB70(20, o, 0, 0, speed);
+        Actor_SoundAtFrame(20, o, 0, 0, speed);
         break;
     case 0x164:
-        func_0056AB70(8, o, 0, 0, speed);
-        func_0056AB70(18, o, 0, 0, speed);
-        func_0056AB70(33, o, 0, 0, speed);
+        Actor_SoundAtFrame(8, o, 0, 0, speed);
+        Actor_SoundAtFrame(18, o, 0, 0, speed);
+        Actor_SoundAtFrame(33, o, 0, 0, speed);
         break;
     case 0x169:
-        func_0056AB70(22, o, 0, 0, speed);
-        func_0056AB70(34, o, 0, 0, speed);
-        func_0056AB70(54, o, 0, 0, speed);
-        func_0056AB70(82, o, 0, 0, speed);
+        Actor_SoundAtFrame(22, o, 0, 0, speed);
+        Actor_SoundAtFrame(34, o, 0, 0, speed);
+        Actor_SoundAtFrame(54, o, 0, 0, speed);
+        Actor_SoundAtFrame(82, o, 0, 0, speed);
         break;
     case 0x16D:
-        func_0056AB70(35, o, 0, 0, speed);
-        func_0056AB70(288, o, 0, 0, speed);
+        Actor_SoundAtFrame(35, o, 0, 0, speed);
+        Actor_SoundAtFrame(288, o, 0, 0, speed);
         break;
     case 0x16E:
-        func_0056AB70(34, o, 0, 0, speed);
-        func_0056AB70(230, o, 0, 0, speed);
+        Actor_SoundAtFrame(34, o, 0, 0, speed);
+        Actor_SoundAtFrame(230, o, 0, 0, speed);
         break;
     case 0x185:
-        func_0056AB70(16, o, 0, 0, speed);
-        func_0056AB70(36, o, 0, 0, speed);
+        Actor_SoundAtFrame(16, o, 0, 0, speed);
+        Actor_SoundAtFrame(36, o, 0, 0, speed);
         break;
     case 0x186:
-        func_0056AB70(24, o, 0, 0, speed);
-        func_0056AB70(40, o, 0, 0, speed);
+        Actor_SoundAtFrame(24, o, 0, 0, speed);
+        Actor_SoundAtFrame(40, o, 0, 0, speed);
         break;
     case 0x18D:
         MotEvent_Effect(20, o, 8, 0, 0, speed);
         break;
     case 0x1B5:
-        func_0056AB70(8, o, 0, 0, speed);
-        func_0056AB70(23, o, 0, 0, speed);
+        Actor_SoundAtFrame(8, o, 0, 0, speed);
+        Actor_SoundAtFrame(23, o, 0, 0, speed);
         break;
     case 0x1B8:
-        func_0056AB70(12, o, 0, 0, speed);
-        func_0056AB70(32, o, 0, 0, speed);
+        Actor_SoundAtFrame(12, o, 0, 0, speed);
+        Actor_SoundAtFrame(32, o, 0, 0, speed);
         break;
     case 0x1BD:
-        func_0056AB70(32, o, 0, 0, speed);
-        func_0056AB70(46, o, 0, 0, speed);
+        Actor_SoundAtFrame(32, o, 0, 0, speed);
+        Actor_SoundAtFrame(46, o, 0, 0, speed);
         break;
     case 0x1BE:
-        func_0056AB70(16, o, 0, 0, speed);
-        func_0056AB70(36, o, 0, 0, speed);
+        Actor_SoundAtFrame(16, o, 0, 0, speed);
+        Actor_SoundAtFrame(36, o, 0, 0, speed);
         break;
     case 0x1F4:
-        func_0056AB70(2, o, 2, 0, speed);
-        func_0056AB70(34, o, 0, 0, speed);
-        func_0056AB70(37, o, 0, 0, speed);
+        Actor_SoundAtFrame(2, o, 2, 0, speed);
+        Actor_SoundAtFrame(34, o, 0, 0, speed);
+        Actor_SoundAtFrame(37, o, 0, 0, speed);
         break;
     case 0x34B:
-        func_0056AB70(0, o, 2, 0, speed);
+        Actor_SoundAtFrame(0, o, 2, 0, speed);
         break;
     case 0x2E6:
-        func_0056AB70(22, o, 0, 0, speed);
-        func_0056AB70(34, o, 0, 0, speed);
-        func_0056AB70(88, o, 2, 0, speed);
+        Actor_SoundAtFrame(22, o, 0, 0, speed);
+        Actor_SoundAtFrame(34, o, 0, 0, speed);
+        Actor_SoundAtFrame(88, o, 2, 0, speed);
         break;
     case 0x2E7:
-        func_0056AB70(28, o, 0, 0, speed);
-        func_0056AB70(48, o, 0, 0, speed);
+        Actor_SoundAtFrame(28, o, 0, 0, speed);
+        Actor_SoundAtFrame(48, o, 0, 0, speed);
         break;
     case 0x2E8:
-        func_0056AB70(21, o, 0, 0, speed);
+        Actor_SoundAtFrame(21, o, 0, 0, speed);
         break;
     case 0x2E9:
-        func_0056AB70(218, o, 0, 0, speed);
+        Actor_SoundAtFrame(218, o, 0, 0, speed);
         MotEvent_Sound(96, o, 0, 6, speed);
         break;
     case 0x2EA:
-        func_0056AB70(62, o, 0, 0, speed);
-        func_0056AB70(155, o, 0, 0, speed);
+        Actor_SoundAtFrame(62, o, 0, 0, speed);
+        Actor_SoundAtFrame(155, o, 0, 0, speed);
         break;
     case 0x2EB:
-        func_0056AB70(70, o, 0, 0, speed);
-        func_0056AB70(166, o, 0, 0, speed);
+        Actor_SoundAtFrame(70, o, 0, 0, speed);
+        Actor_SoundAtFrame(166, o, 0, 0, speed);
         break;
     case 0x2EC:
-        func_0056AB70(86, o, 0, 0, speed);
-        func_0056AB70(172, o, 0, 0, speed);
+        Actor_SoundAtFrame(86, o, 0, 0, speed);
+        Actor_SoundAtFrame(172, o, 0, 0, speed);
         break;
     case 0x2ED:
-        func_0056AB70(70, o, 0, 0, speed);
-        func_0056AB70(150, o, 0, 0, speed);
+        Actor_SoundAtFrame(70, o, 0, 0, speed);
+        Actor_SoundAtFrame(150, o, 0, 0, speed);
         break;
     case 0x2EE:
-        func_0056AB70(0, o, 0, 0, speed);
-        func_0056AB70(65, o, 0, 0, speed);
-        func_0056AB70(140, o, 0, 0, speed);
+        Actor_SoundAtFrame(0, o, 0, 0, speed);
+        Actor_SoundAtFrame(65, o, 0, 0, speed);
+        Actor_SoundAtFrame(140, o, 0, 0, speed);
         break;
     case 0x2EF:
-        func_0056AB70(90, o, 0, 0, speed);
+        Actor_SoundAtFrame(90, o, 0, 0, speed);
         break;
     case 0x2F0:
-        func_0056AB70(32, o, 0, 0, speed);
+        Actor_SoundAtFrame(32, o, 0, 0, speed);
         break;
     case 0x2F1:
-        func_0056AB70(10, o, 0, 0, speed);
+        Actor_SoundAtFrame(10, o, 0, 0, speed);
         break;
     case 0x2F2:
-        func_0056AB70(26, o, 0, 0, speed);
+        Actor_SoundAtFrame(26, o, 0, 0, speed);
         break;
     case 0x2F3:
-        func_0056AB70(20, o, 0, 0, speed);
+        Actor_SoundAtFrame(20, o, 0, 0, speed);
         break;
     case 0x2F5:
-        func_0056AB70(78, o, 0, 0, speed);
-        func_0056AB70(136, o, 0, 0, speed);
+        Actor_SoundAtFrame(78, o, 0, 0, speed);
+        Actor_SoundAtFrame(136, o, 0, 0, speed);
         break;
     case 0x2F6:
-        func_0056AB70(18, o, 0, 0, speed);
+        Actor_SoundAtFrame(18, o, 0, 0, speed);
         break;
     case 0x2F7:
-        func_0056AB70(16, o, 0, 0, speed);
+        Actor_SoundAtFrame(16, o, 0, 0, speed);
         break;
     case 0x2F9:
-        func_0056AB70(10, o, 0, 0, speed);
+        Actor_SoundAtFrame(10, o, 0, 0, speed);
         break;
     case 0x2FA:
-        func_0056AB70(10, o, 0, 0, speed);
+        Actor_SoundAtFrame(10, o, 0, 0, speed);
         break;
     case 0x2F8:
-        func_0056AB70(14, o, 0, 0, speed);
-        func_0056AB70(20, o, 0, 0, speed);
-        func_0056AB70(30, o, 0, 0, speed);
+        Actor_SoundAtFrame(14, o, 0, 0, speed);
+        Actor_SoundAtFrame(20, o, 0, 0, speed);
+        Actor_SoundAtFrame(30, o, 0, 0, speed);
         break;
     case 0x2FE:
-        func_0056AB70(54, o, 0, 0, speed);
-        func_0056AB70(60, o, 0, 0, speed);
+        Actor_SoundAtFrame(54, o, 0, 0, speed);
+        Actor_SoundAtFrame(60, o, 0, 0, speed);
         break;
     case 0x2FF:
         MotEvent_Sound(130, o, 0, 6, speed);
         break;
     case 0x318:
-        func_0056AB70(72, o, 0, 0, speed);
-        func_0056AB70(96, o, 0, 0, speed);
-        func_0056AB70(125, o, 0, 0, speed);
+        Actor_SoundAtFrame(72, o, 0, 0, speed);
+        Actor_SoundAtFrame(96, o, 0, 0, speed);
+        Actor_SoundAtFrame(125, o, 0, 0, speed);
         break;
     case 0x319:
-        func_0056AB70(60, o, 0, 0, speed);
-        func_0056AB70(63, o, 0, 0, speed);
+        Actor_SoundAtFrame(60, o, 0, 0, speed);
+        Actor_SoundAtFrame(63, o, 0, 0, speed);
         break;
     case 0x352:
         emit_position_audio_event_on_frame_crossing_candidate(32, o, 50, speed);
         break;
     case 0x355:
-        func_0056AB70(25, o, 0, 0, speed);
+        Actor_SoundAtFrame(25, o, 0, 0, speed);
         break;
     case 0x357:
-        func_0056AB70(25, o, 0, 0, speed);
+        Actor_SoundAtFrame(25, o, 0, 0, speed);
         break;
     case 0x358:
-        func_0056AB70(20, o, 0, 0, speed);
+        Actor_SoundAtFrame(20, o, 0, 0, speed);
         break;
     case 0x35B:
-        func_0056AB70(28, o, 0, 0, speed);
+        Actor_SoundAtFrame(28, o, 0, 0, speed);
         break;
     case 0x35F:
-        func_0056AB70(10, o, 0, 0, speed);
+        Actor_SoundAtFrame(10, o, 0, 0, speed);
         break;
     case 0x394:
         emit_position_audio_event_on_frame_crossing_candidate(68, o, 63, speed);
@@ -272,12 +273,13 @@ void MotionEvents_005755B0(DrawObjFull *o, f32 speed) {
         emit_position_audio_event_on_frame_crossing_candidate(0, o, 63, speed);
         break;
     case 0x39E:
-        func_0056AB70(6, o, 0, 0, speed);
+        Actor_SoundAtFrame(6, o, 0, 0, speed);
         break;
     }
 }
 
-/* Plays the footsteps, sounds, attacks and effects of the motions 4 to 0x20 and their second set, 0x32 higher. */
+/* Plays the footsteps, sounds, attacks and effects of the motions 4 to 0x20 and their second set, 0x32 higher.
+   File 2 only. */
 void MotionEvents_005764C0(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x4:
@@ -292,7 +294,7 @@ void MotionEvents_005764C0(DrawObjFull *o, f32 speed) {
         break;
     case 0x6:
     case 0x38:
-        func_0056AB70(76, o, 2, 0, speed);
+        Actor_SoundAtFrame(76, o, 2, 0, speed);
         break;
     case 0x7:
     case 0x39:
@@ -320,7 +322,7 @@ void MotionEvents_005764C0(DrawObjFull *o, f32 speed) {
         break;
     case 0xD:
     case 0x3F:
-        func_0056AB70(86, o, 2, 0, speed);
+        Actor_SoundAtFrame(86, o, 2, 0, speed);
         break;
     case 0x10:
     case 0x42:
@@ -364,7 +366,8 @@ void MotionEvents_005764C0(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Plays the footsteps, sounds and effects of the motions 2 to 6 and their second set, 0x32 higher. */
+/* Plays the footsteps, sounds and effects of the motions 2 to 6 and their second set, 0x32 higher.
+   File 2 only. */
 void MotionEvents_00576BA0(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x1:
@@ -372,18 +375,18 @@ void MotionEvents_00576BA0(DrawObjFull *o, f32 speed) {
         break;
     case 0x2:
     case 0x34:
-        func_0056AB70(10, o, 0, 0, speed);
+        Actor_SoundAtFrame(10, o, 0, 0, speed);
         MotEvent_Effect(10, o, 7, 0, 0, speed);
-        func_0056AB70(40, o, 0, 0, speed);
-        func_0056AB70(70, o, 0, 0, speed);
+        Actor_SoundAtFrame(40, o, 0, 0, speed);
+        Actor_SoundAtFrame(70, o, 0, 0, speed);
         MotEvent_Effect(70, o, 7, 0, 0, speed);
-        func_0056AB70(100, o, 0, 0, speed);
-        func_0056AB70(140, o, 0, 0, speed);
+        Actor_SoundAtFrame(100, o, 0, 0, speed);
+        Actor_SoundAtFrame(140, o, 0, 0, speed);
         MotEvent_Sound(32, o, 2, 1, speed);
         break;
     case 0x3:
     case 0x35:
-        func_0056AB70(30, o, 0, 0, speed);
+        Actor_SoundAtFrame(30, o, 0, 0, speed);
         MotEvent_Effect(30, o, 7, 0, 0, speed);
         break;
     case 0x4:
@@ -405,7 +408,8 @@ void MotionEvents_00576BA0(DrawObjFull *o, f32 speed) {
 }
 
 /* Plays the footsteps and effects of the motions 1 and 2 and their second set, 0x32 higher. MotionEvents_005777D0 and
-   MotionEvents_00578530 play the same schedule. */
+   MotionEvents_00578530 play the same schedule.
+   File 2 only. */
 void MotionEvents_00576FC0(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x1:
@@ -417,11 +421,11 @@ void MotionEvents_00576FC0(DrawObjFull *o, f32 speed) {
         MotEvent_Effect(60, o, 0, 10, 1, speed);
         MotEvent_Effect(80, o, 0, 10, 1, speed);
         MotEvent_Effect(100, o, 0, 11, 1, speed);
-        func_0056AB70(40, o, 0, 0, speed);
-        func_0056AB70(60, o, 0, 0, speed);
-        func_0056AB70(80, o, 0, 0, speed);
-        func_0056AB70(216, o, 2, 0, speed);
-        func_0056AB70(260, o, 2, 0, speed);
+        Actor_SoundAtFrame(40, o, 0, 0, speed);
+        Actor_SoundAtFrame(60, o, 0, 0, speed);
+        Actor_SoundAtFrame(80, o, 0, 0, speed);
+        Actor_SoundAtFrame(216, o, 2, 0, speed);
+        Actor_SoundAtFrame(260, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(216, o, 0, speed);
         break;
     case 0x2:
@@ -433,34 +437,35 @@ void MotionEvents_00576FC0(DrawObjFull *o, f32 speed) {
         MotEvent_Effect(60, o, 0, 10, 1, speed);
         MotEvent_Effect(80, o, 0, 10, 1, speed);
         MotEvent_Effect(100, o, 0, 11, 1, speed);
-        func_0056AB70(44, o, 0, 0, speed);
-        func_0056AB70(68, o, 0, 0, speed);
-        func_0056AB70(88, o, 0, 0, speed);
-        func_0056AB70(212, o, 2, 0, speed);
-        func_0056AB70(254, o, 2, 0, speed);
+        Actor_SoundAtFrame(44, o, 0, 0, speed);
+        Actor_SoundAtFrame(68, o, 0, 0, speed);
+        Actor_SoundAtFrame(88, o, 0, 0, speed);
+        Actor_SoundAtFrame(212, o, 2, 0, speed);
+        Actor_SoundAtFrame(254, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(212, o, 0, speed);
         break;
     }
 }
 
 /* Plays the footsteps, sounds and effects of the motions 1 to 6 and their second set, 0x32 higher; motion 3 also drops
-   an effect at the character's position. */
+   an effect at the character's position.
+   File 2 only. */
 void MotionEvents_005775B0(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x1:
     case 0x33:
-        func_0056AB70(6, o, 2, 0, speed);
+        Actor_SoundAtFrame(6, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(6, o, 0, speed);
         break;
     case 0x2:
     case 0x34:
-        func_0056AB70(6, o, 2, 0, speed);
+        Actor_SoundAtFrame(6, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(6, o, 0, speed);
         break;
     case 0x3:
     case 0x35:
-        func_0056AB70(158, o, 2, 0, speed);
-        func_0056B5B0(152, o, 146, o->unk38, 0, 1.0f, speed);
+        Actor_SoundAtFrame(158, o, 2, 0, speed);
+        func_0056B5B0(152, o, 146, o->pos, 0, 1.0f, speed);
         MotEvent_Sound(40, o, 0, 5, speed);
         MotEvent_Effect(154, o, 0, 21, 0, speed);
         MotEvent_Effect(156, o, 0, 24, 0, speed);
@@ -468,19 +473,20 @@ void MotionEvents_005775B0(DrawObjFull *o, f32 speed) {
         break;
     case 0x5:
     case 0x6:
-        func_0056AB70(22, o, 2, 0, speed);
+        Actor_SoundAtFrame(22, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(22, o, 0, speed);
         break;
     case 0x37:
     case 0x38:
-        func_0056AB70(24, o, 2, 0, speed);
+        Actor_SoundAtFrame(24, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(24, o, 0, speed);
         break;
     }
 }
 
 /* Plays the footsteps and effects of the motions 1 and 2 and their second set, 0x32 higher. MotionEvents_00576FC0 and
-   MotionEvents_00578530 play the same schedule. */
+   MotionEvents_00578530 play the same schedule.
+   File 2 only. */
 void MotionEvents_005777D0(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x1:
@@ -492,11 +498,11 @@ void MotionEvents_005777D0(DrawObjFull *o, f32 speed) {
         MotEvent_Effect(60, o, 0, 10, 1, speed);
         MotEvent_Effect(80, o, 0, 10, 1, speed);
         MotEvent_Effect(100, o, 0, 11, 1, speed);
-        func_0056AB70(40, o, 0, 0, speed);
-        func_0056AB70(60, o, 0, 0, speed);
-        func_0056AB70(80, o, 0, 0, speed);
-        func_0056AB70(216, o, 2, 0, speed);
-        func_0056AB70(260, o, 2, 0, speed);
+        Actor_SoundAtFrame(40, o, 0, 0, speed);
+        Actor_SoundAtFrame(60, o, 0, 0, speed);
+        Actor_SoundAtFrame(80, o, 0, 0, speed);
+        Actor_SoundAtFrame(216, o, 2, 0, speed);
+        Actor_SoundAtFrame(260, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(216, o, 0, speed);
         break;
     case 0x2:
@@ -508,17 +514,18 @@ void MotionEvents_005777D0(DrawObjFull *o, f32 speed) {
         MotEvent_Effect(60, o, 0, 10, 1, speed);
         MotEvent_Effect(80, o, 0, 10, 1, speed);
         MotEvent_Effect(100, o, 0, 11, 1, speed);
-        func_0056AB70(44, o, 0, 0, speed);
-        func_0056AB70(68, o, 0, 0, speed);
-        func_0056AB70(88, o, 0, 0, speed);
-        func_0056AB70(212, o, 2, 0, speed);
-        func_0056AB70(254, o, 2, 0, speed);
+        Actor_SoundAtFrame(44, o, 0, 0, speed);
+        Actor_SoundAtFrame(68, o, 0, 0, speed);
+        Actor_SoundAtFrame(88, o, 0, 0, speed);
+        Actor_SoundAtFrame(212, o, 2, 0, speed);
+        Actor_SoundAtFrame(254, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(212, o, 0, speed);
         break;
     }
 }
 
-/* Plays the footsteps and effects of the motions 1 to 3 and their second set, 0x32 higher. */
+/* Plays the footsteps and effects of the motions 1 to 3 and their second set, 0x32 higher.
+   File 2 only. */
 void MotionEvents_00577C20(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x1:
@@ -539,21 +546,21 @@ void MotionEvents_00577C20(DrawObjFull *o, f32 speed) {
         MotEvent_Effect(310, o, 0, 10, 1, speed);
         MotEvent_Effect(320, o, 0, 10, 1, speed);
         MotEvent_Effect(330, o, 0, 11, 1, speed);
-        func_0056AB70(50, o, 0, 0, speed);
-        func_0056AB70(94, o, 0, 0, speed);
-        func_0056AB70(158, o, 0, 0, speed);
-        func_0056AB70(202, o, 0, 0, speed);
-        func_0056AB70(326, o, 2, 0, speed);
-        func_0056AB70(360, o, 2, 0, speed);
+        Actor_SoundAtFrame(50, o, 0, 0, speed);
+        Actor_SoundAtFrame(94, o, 0, 0, speed);
+        Actor_SoundAtFrame(158, o, 0, 0, speed);
+        Actor_SoundAtFrame(202, o, 0, 0, speed);
+        Actor_SoundAtFrame(326, o, 2, 0, speed);
+        Actor_SoundAtFrame(360, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(326, o, 0, speed);
         break;
     case 0x2:
-        func_0056AB70(14, o, 0, 0, speed);
-        func_0056AB70(38, o, 0, 0, speed);
+        Actor_SoundAtFrame(14, o, 0, 0, speed);
+        Actor_SoundAtFrame(38, o, 0, 0, speed);
         break;
     case 0x3:
-        func_0056AB70(14, o, 0, 0, speed);
-        func_0056AB70(38, o, 0, 0, speed);
+        Actor_SoundAtFrame(14, o, 0, 0, speed);
+        Actor_SoundAtFrame(38, o, 0, 0, speed);
         break;
     case 0x33:
         MotEvent_Effect(0, o, 0, 11, 1, speed);
@@ -573,57 +580,59 @@ void MotionEvents_00577C20(DrawObjFull *o, f32 speed) {
         MotEvent_Effect(310, o, 0, 10, 1, speed);
         MotEvent_Effect(320, o, 0, 10, 1, speed);
         MotEvent_Effect(330, o, 0, 11, 1, speed);
-        func_0056AB70(44, o, 0, 0, speed);
-        func_0056AB70(122, o, 0, 0, speed);
-        func_0056AB70(212, o, 0, 0, speed);
-        func_0056AB70(262, o, 0, 0, speed);
-        func_0056AB70(278, o, 0, 0, speed);
-        func_0056AB70(336, o, 2, 0, speed);
-        func_0056AB70(354, o, 2, 0, speed);
+        Actor_SoundAtFrame(44, o, 0, 0, speed);
+        Actor_SoundAtFrame(122, o, 0, 0, speed);
+        Actor_SoundAtFrame(212, o, 0, 0, speed);
+        Actor_SoundAtFrame(262, o, 0, 0, speed);
+        Actor_SoundAtFrame(278, o, 0, 0, speed);
+        Actor_SoundAtFrame(336, o, 2, 0, speed);
+        Actor_SoundAtFrame(354, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(336, o, 0, speed);
         break;
     case 0x34:
-        func_0056AB70(20, o, 0, 0, speed);
-        func_0056AB70(44, o, 0, 0, speed);
+        Actor_SoundAtFrame(20, o, 0, 0, speed);
+        Actor_SoundAtFrame(44, o, 0, 0, speed);
         break;
     case 0x35:
-        func_0056AB70(18, o, 0, 0, speed);
-        func_0056AB70(32, o, 0, 0, speed);
+        Actor_SoundAtFrame(18, o, 0, 0, speed);
+        Actor_SoundAtFrame(32, o, 0, 0, speed);
         break;
     }
 }
 
-/* Plays the footstep schedule of the four paired motions 1/0x33, 2/0x34, 3/0x35 and 4/0x36. */
+/* Plays the footstep schedule of the four paired motions 1/0x33, 2/0x34, 3/0x35 and 4/0x36.
+   File 2 only. */
 void MotionEvents_00578280(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x1:
     case 0x33:
-        func_0056AB70(262, o, 2, 0, speed);
-        func_0056AB70(318, o, 2, 0, speed);
+        Actor_SoundAtFrame(262, o, 2, 0, speed);
+        Actor_SoundAtFrame(318, o, 2, 0, speed);
         break;
     case 0x2:
     case 0x34:
-        func_0056AB70(242, o, 2, 0, speed);
-        func_0056AB70(340, o, 2, 0, speed);
+        Actor_SoundAtFrame(242, o, 2, 0, speed);
+        Actor_SoundAtFrame(340, o, 2, 0, speed);
         break;
     case 0x3:
     case 0x35:
-        func_0056AB70(22, o, 2, 0, speed);
+        Actor_SoundAtFrame(22, o, 2, 0, speed);
         break;
     case 0x4:
     case 0x36:
-        func_0056AB70(22, o, 2, 0, speed);
+        Actor_SoundAtFrame(22, o, 2, 0, speed);
         break;
     }
 }
 
-/* Plays the footsteps, sounds and effects of the motions 1, 7, 9 and 0xA and their second set, 0x32 higher. */
+/* Plays the footsteps, sounds and effects of the motions 1, 7, 9 and 0xA and their second set, 0x32 higher.
+   File 2 only. */
 void MotionEvents_005783B0(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x1:
     case 0x33:
         MotEvent_Sound(0, o, 2, 1, speed);
-        func_0056AB70(6, o, 2, 0, speed);
+        Actor_SoundAtFrame(6, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(6, o, 0, speed);
         break;
     case 0x5:
@@ -637,19 +646,20 @@ void MotionEvents_005783B0(DrawObjFull *o, f32 speed) {
         break;
     case 0x9:
     case 0xA:
-        func_0056AB70(22, o, 2, 0, speed);
+        Actor_SoundAtFrame(22, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(22, o, 0, speed);
         break;
     case 0x3B:
     case 0x3C:
-        func_0056AB70(24, o, 2, 0, speed);
+        Actor_SoundAtFrame(24, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(24, o, 0, speed);
         break;
     }
 }
 
 /* Plays the footsteps and effects of the motions 1 and 2 and their second set, 0x32 higher. MotionEvents_00576FC0 and
-   MotionEvents_005777D0 play the same schedule. */
+   MotionEvents_005777D0 play the same schedule.
+   File 2 only. */
 void MotionEvents_00578530(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x1:
@@ -661,11 +671,11 @@ void MotionEvents_00578530(DrawObjFull *o, f32 speed) {
         MotEvent_Effect(60, o, 0, 10, 1, speed);
         MotEvent_Effect(80, o, 0, 10, 1, speed);
         MotEvent_Effect(100, o, 0, 11, 1, speed);
-        func_0056AB70(40, o, 0, 0, speed);
-        func_0056AB70(60, o, 0, 0, speed);
-        func_0056AB70(80, o, 0, 0, speed);
-        func_0056AB70(216, o, 2, 0, speed);
-        func_0056AB70(260, o, 2, 0, speed);
+        Actor_SoundAtFrame(40, o, 0, 0, speed);
+        Actor_SoundAtFrame(60, o, 0, 0, speed);
+        Actor_SoundAtFrame(80, o, 0, 0, speed);
+        Actor_SoundAtFrame(216, o, 2, 0, speed);
+        Actor_SoundAtFrame(260, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(216, o, 0, speed);
         break;
     case 0x2:
@@ -677,17 +687,18 @@ void MotionEvents_00578530(DrawObjFull *o, f32 speed) {
         MotEvent_Effect(60, o, 0, 10, 1, speed);
         MotEvent_Effect(80, o, 0, 10, 1, speed);
         MotEvent_Effect(100, o, 0, 11, 1, speed);
-        func_0056AB70(44, o, 0, 0, speed);
-        func_0056AB70(68, o, 0, 0, speed);
-        func_0056AB70(88, o, 0, 0, speed);
-        func_0056AB70(212, o, 2, 0, speed);
-        func_0056AB70(254, o, 2, 0, speed);
+        Actor_SoundAtFrame(44, o, 0, 0, speed);
+        Actor_SoundAtFrame(68, o, 0, 0, speed);
+        Actor_SoundAtFrame(88, o, 0, 0, speed);
+        Actor_SoundAtFrame(212, o, 2, 0, speed);
+        Actor_SoundAtFrame(254, o, 2, 0, speed);
         spawn_node41_effect_on_bank_one_animation_crossing_candidate(212, o, 0, speed);
         break;
     }
 }
 
-/* Motion 0x65B: does the held item's work at frame 174. */
+/* Motion 0x65B: does the held item's work at frame 174.
+   File 2 only. */
 void motion_event_callback_5a09d0_no_op(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0x65B:
@@ -700,7 +711,8 @@ void motion_event_callback_5a09d0_no_op(DrawObjFull *o, f32 speed) {
     }
 }
 
-/* Motion 0x660, at frame 0x1A: a player character plays sound 0xA or 0xB, any other character sound 3 of bank 13. */
+/* Motion 0x660, at frame 0x1A: a player character plays sound 0xA or 0xB, any other character sound 3 of bank 13.
+   File 2 only. */
 void motion_event_callback_5a0a20_no_op(DrawObjFull *o, f32 speed) {
     switch (o->unk212) {
     case 0:

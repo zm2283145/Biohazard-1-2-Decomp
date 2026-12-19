@@ -5,7 +5,9 @@
 
 s32 __cnet_Send_PatchFinish(void);
 
-/* Tells the server (command 0x6125) that the patch download is finished. */
+/* cnLBS_Answer_PatchFinish: lobby server request, answer patch finish.
+   Tells the server (command 0x6125) that the patch download is finished.
+   File 1 only. */
 // src: MH2 0x0070AFB0
 // src: MH1-SYM lobby 0x005ACF50
 s32 cnLBS_Answer_PatchFinish(void) {

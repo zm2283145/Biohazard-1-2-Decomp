@@ -31,9 +31,10 @@ void MotEvent_Effect(s32 frame, MotionActor *t, s32 a, s32 b, s32 c, f32 speed);
 void MotEvent_Footstep(s32 frame, MotionActor *t, s32 se, f32 speed);
 void MotEvent_Sound(s32 frame, MotionActor *t, s32 n, s32 base, f32 speed);
 
-/* Runs the sound and effect events of eighteen paired motions as their listed frames pass. */
+/* Runs the sound and effect events of eighteen paired motions as their listed frames pass.
+   File 1 only. */
 void dispatch_eighteen_paired_motion_audio_node_effect_schedules_candidate(MotionActor *t, f32 speed) {
-    switch ((u16)t->layers[1].frame) {
+    switch ((u16)t->layers[1].motion) {
     case 4:
     case 0x36:
         MotEvent_Sound(0, t, 2, 3, speed);

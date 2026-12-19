@@ -8,19 +8,32 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 ## Files here
 
+### [kana_conversion.c](kana_conversion.c)
+
+| Function | What it does |
+|---|---|
+| `sk_conv_init` | sk_conv_init: soft keyboard, conversion init |
+| `cmd_henkan` | cmd_henkan: command, henkan (convert) |
+| `cmd_muhenkan` | cmd_muhenkan: command, muhenkan (no conversion) |
+| `handle_convert_key` | handle_convert_key: handle the convert key |
+| `kbd_yn_kigou_kakutei` | kbd_yn_kigou_kakutei: keyboard, symbol settle (kakutei = settle) |
+| `kata_kouho_set` | Runs after every change to the clause (conversion start, revert to hiragana, clause move) |
+| `get_kouho_suu` | get_kouho_suu: get kouho (candidate) count |
+
 ### [kanji_candidates.c](kanji_candidates.c)
 
 | Function | What it does |
 |---|---|
-| `yn_kouho_work_set` | Makes candidate line `line` the symbol number first + line, for choosing a symbol |
-| `yn_kigou_inbuf_set` | For a symbol: copies the candidate chosen into the current clause and into the typed text |
-| `Set_KouhoTableSub` | Fills the three candidate lines from entry start on: forwards (rev 0) or backwards through the dictionary |
-| `Set_KouhoTable` | Fills the first candidate lines of a new conversion |
-| `cmd_prev_kouho` | Steps to the previous candidate, turning the page of three when it leaves it, and copies it out |
-| `cmd_next_kouho` | Steps to the next candidate, turning the page of three when it leaves it, and copies it out |
-| `cmd_prev_bun` | Goes back to the previous clause: settles the current one, converts the previous one again and cuts it off the text before |
-| `cmd_next_bun` | Goes on to the next clause: settles the current one, adds it to the text before and converts the next |
-| `sk_zenkaku_ck` | Whether the keyboard's current board types full-width characters, from a table of one byte per board |
+| `kouhogun_table_set` | kouhogun_table_set: kouhogun (the set of candidates), table set |
+| `yn_kouho_work_set` | yn_kouho_work_set: yn_ (symbol board) candidate work set |
+| `yn_kigou_inbuf_set` | yn_kigou_inbuf_set: yn_ (symbol board) kigou (symbol), input buffer set |
+| `load_page_of_choices` | load_page_of_choices: loads one page of the candidate choices |
+| `load_first_page_of_choices` | load_first_page_of_choices: loads the first page of the candidate choices |
+| `cmd_prev_kouho` | cmd_prev_kouho: command, previous kouho (candidate) |
+| `cmd_next_kouho` | cmd_next_kouho: command, next kouho (candidate) |
+| `cmd_prev_bun` | cmd_prev_bun: command, previous bun (clause) |
+| `cmd_next_bun` | cmd_next_bun: command, next bun (clause) |
+| `sk_zenkaku_ck` | sk_zenkaku_ck: soft keyboard, zenkaku (full-width) check |
 
 ### [symbol_cand_tables_f1.c](symbol_cand_tables_f1.c)
 

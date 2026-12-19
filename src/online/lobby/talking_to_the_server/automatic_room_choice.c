@@ -16,7 +16,8 @@ void func_005D2210();
 s32 func_00542890(void *);
 void dispatch_auto_room_flow(u8 *);
 
-/* Each frame while nothing else holds the screen: runs the automatic room choice. */
+/* Each frame while nothing else holds the screen: runs the automatic room choice.
+   Both games. */
 void service_auto_room_flow(u8 *w) {
     if (func_00542890(w) == 0) {
         switch (((s8 *)w)[1]) {
@@ -28,14 +29,15 @@ void service_auto_room_flow(u8 *w) {
 }
 
 #ifdef VERSION_F2
-void LobbyList_StepChoose(u8 *);
+void LobbyList_StepChoose();
 void softkbd_try_open(void);
-s32 func_005A7CE0(void);
+s32 run_chat_line(void);
 void Room_StepEnterPickedLobby(u8 *);
-void RoomEntry_Run(u8 *);
+void RoomEntry_Run();
 void Room_RunWaiting(u8 *, s32);
 void func_005D2B80();
-/* Runs the stage of the automatic room choice that its work says. */
+/* Runs the stage of the automatic room choice that its work says.
+   File 2 only. */
 void dispatch_auto_room_flow(u8 *o) {
     switch (*(s8 *)(o + 0xe)) {
     case 0:
@@ -43,19 +45,19 @@ void dispatch_auto_room_flow(u8 *o) {
         break;
     case 1:
         softkbd_try_open();
-        func_005A7CE0();
+        run_chat_line();
         Room_StepEnterPickedLobby(o);
         break;
     case 2:
         softkbd_try_open();
-        func_005A7CE0();
+        run_chat_line();
         RoomEntry_Run(o);
         break;
     case 3: {
         s32 r;
 
         softkbd_try_open();
-        r = func_005A7CE0();
+        r = run_chat_line();
         if (r == 0) {
             o[0x98A] = 1;
         }
@@ -68,7 +70,8 @@ void dispatch_auto_room_flow(u8 *o) {
     }
 }
 #else
-/* Runs the stage of the automatic room choice that its work says. */
+/* Runs the stage of the automatic room choice that its work says.
+   File 1 only. */
 void dispatch_auto_room_flow(u8 *o) {
     switch (*(s8 *)(o + 0xe)) {
     case 0:
@@ -84,16 +87,17 @@ void dispatch_auto_room_flow(u8 *o) {
 }
 #endif
 
-void draw_status_sprite(void);
+void Loading_DrawPicture(void);
 void initialize_thirty_rooms_and_start_browse(u8 *);
-void QuickEntry_PickRoom(u8 *);
+void QuickEntry_PickRoom();
 void func_005D1AE0(u8 *);
 void func_005D1CC0(u8 *);
-void func_005D20C0(u8 *);
+void show_notice_then_return_to_menu();
 
-/* Shows the status and runs the step of the room search: list thirty rooms, pick one, then join it. */
+/* Shows the status and runs the step of the room search: list thirty rooms, pick one, then join it.
+   File 1 only. */
 void dispatch_auto_room_search(u8 *w) {
-    draw_status_sprite();
+    Loading_DrawPicture();
     w[0x44A] = 1;
     switch (*(s8 *)(w + 0xF)) {
     case 0:
@@ -109,19 +113,20 @@ void dispatch_auto_room_search(u8 *w) {
         func_005D1CC0(w);
         break;
     case 4:
-        func_005D20C0(w);
+        show_notice_then_return_to_menu(w);
         break;
     }
 }
 
 void func_005D22C0();
 void func_005D2570();
-void skip_joined_room_phase2();
+void do_nothing_a();
 void leave_joined_room_after_fade();
 void update_lobby_avatars(void);
 
 /* Each frame while nothing else holds the screen: runs the step after the room was joined, then updates the lobby's
-   players. */
+   players.
+   File 1 only. */
 void func_005D2210(u8 *w) {
     if (func_00542890(w) == 0) {
         switch (*(s8 *)(w + 0xF)) {
@@ -132,7 +137,7 @@ void func_005D2210(u8 *w) {
             func_005D2570(w);
             break;
         case 2:
-            skip_joined_room_phase2(w);
+            do_nothing_a(w);
             break;
         case 3:
             leave_joined_room_after_fade(w);
@@ -145,7 +150,8 @@ void func_005D2210(u8 *w) {
 s32 cnLbc_CheckInFloorOrder(s32);
 int cnLBS_MatchStart();
 
-/* Starts the match from the joined room, then waits before starting over. */
+/* Starts the match from the joined room, then waits before starting over.
+   File 1 only. */
 void func_005D2570(s8 *w) {
     switch (w[0x10]) {
     case 0:

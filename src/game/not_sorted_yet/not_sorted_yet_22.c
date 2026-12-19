@@ -5,15 +5,15 @@
 #include "ver.h"
 #include "thing.h"
 #include "job.h"
-#include "actor_step.h"
 #include "savedtarget.h"
 #include "vu0.h"
 u16 random_number(s32 n);
 
-void func_340560(f32 *a, f32 *b, f32 *c);
+void Vec3_Sub(f32 *a, f32 *b, f32 *c);
 
 /* Updates the turn error toward the saved target and whether it is in the near band (within 200) or the far band
-   (within 500); tells whether the target is within 500. */
+   (within 500); tells whether the target is within 500.
+   Both games. */
 s32 update_saved_target_band(SavedTargetThing *o) {
     f32 d;
     s32 r = 0;
@@ -44,7 +44,7 @@ s32 update_saved_target_band(SavedTargetThing *o) {
 #ifndef VERSION_F2
         case 22:
 #endif
-            func_340560(o->toTarget, o->savedPos, o->pos);
+            Vec3_Sub(o->toTarget, o->savedPos, o->pos);
             d = flvecCalcLength(o->toTarget);
             o->turnError = o->savedYaw - o->yaw;
             if (d >= 500.0f) {
@@ -68,9 +68,11 @@ typedef struct {
     u8 b[12];
 } EffectRow;
 extern EffectRow D_00708450[];
+void Eff_SpawnTurned5cPairs(void *pos, s32 a, s32 b);
 void Job_Clear(Job *j);
 
-/* Spawns the table effect for each of the job's five selected entries, then clears the job. */
+/* Spawns the table effect for each of the job's five selected entries, then clears the job.
+   File 1 only. */
 void spawn_job_effects(Job *job) {
     s32 i;
     s32 id;
@@ -87,8 +89,10 @@ void spawn_job_effects(Job *job) {
     Job_Clear(job);
 }
 
+void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
-/* Sets one of four completion flags of the job's player by a random pick, then the common flag, and ends the job. */
+/* Sets one of four completion flags of the job's player by a random pick, then the common flag, and ends the job.
+   File 1 only. */
 void signal_category_nine_variant(Job *job) {
     s16 pick = ((u16)random_number(0) >> 6) % 4;
 
@@ -107,41 +111,3 @@ void signal_category_nine_variant(Job *job) {
     PlayerFlag_Put(0x59, 1, job->player);
     Job_Clear(job);
 }
-
-#ifndef VERSION_F2
-/* Spawns two vertical-curve slot tasks once flag 0x2000 in D_0048AD90[5] is set, waits 30 frames, and sets flag 0x83. */
-void Job_StepPairVerticalCurve(void *job) {
-    Job *j = (Job *)job;
-    CurveJobWork *w = (CurveJobWork *)j->args;
-    u8 *task;
-
-    switch (j->step) {
-    case 0:
-        if (D_0048AD90[5] & 0x2000) {
-            j->step++;
-            if ((task = create_callback_task(j, tick_bound_model_slot_fixed_vertical_curve_with_audio_aa_candidate)) != NULL) {
-                task[6] = resolve_resource_byte_id_table32(11);
-                w->tasks[0] = task;
-                w->count++;
-            }
-            if ((task = create_callback_task(j, tick_bound_model_slot_fixed_vertical_curve_with_audio_aa_candidate)) != NULL) {
-                task[6] = resolve_resource_byte_id_table32(13);
-                w->tasks[1] = task;
-                w->count++;
-            }
-            /* @bug: increments w->count for each spawned task, then overwrites w->count with 30. */
-            w->count = 30;
-        }
-        break;
-    case 1:
-        if (--w->count == 0) {
-            j->step++;
-        }
-        break;
-    case 2:
-        EvFlag_PutAsOurs(0x83, 1);
-        Job_Clear(j);
-        break;
-    }
-}
-#endif

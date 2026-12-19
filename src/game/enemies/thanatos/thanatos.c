@@ -8,7 +8,6 @@
 #include "object.h"
 #include "script.h"
 #include "vu0.h"
-#include "thanatos.h"
 
 /* The parts of an actor that the cell counter touches. */
 typedef struct {
@@ -31,15 +30,16 @@ typedef struct {
     s8 count;
 } RampView;
 
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 extern void (*jtbl_00707B20[])(Thing *);
+extern s32 D_0023BFF0;
 
 extern s16 D_00707EBE[];
 extern u8 D_0023B2E8[8];
 extern u8 D_0023B2D8[8];
 extern u8 D_0023B2E0[8];
 s32 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-void dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(Thing *t, u8 kind);
+void Enemy_RunHitReaction(Thing *t, s32 a);
 void func_006C4300(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006C4410(Thing *t);
 
@@ -48,10 +48,11 @@ typedef struct {
     u8 pad[VER(0xD52, 0xD6A)];
     s16 timer; /* 0xD52 */
 } TimerView;
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 
 /* Counts the frames the actor stays inside one 8 by 8 cell of the room grid: the count restarts at 0 when it is not
-   tracked or when it steps into another cell, and the result is kept to 15 bits. */
+   tracked or when it steps into another cell, and the result is kept to 15 bits.
+   Both games. */
 s16 count_frames_in_same_cell(Thing *t) {
     CellCounterView *c = (CellCounterView *)t;
     s32 x, prevX, z, prevZ;
@@ -73,8 +74,9 @@ s16 count_frames_in_same_cell(Thing *t) {
     return c->cellFrames & 0x7FFF;
 }
 
-/* Steps the value at 0x1B4 toward its limit and stops there. */
-void func_006BEDC0(Thing *t) {
+/* Steps the value at 0x1B4 toward its limit and stops there.
+   Both games. */
+void Thanatos_StepRampValue(Thing *t) {
     RampView *r = (RampView *)t;
 
     if (r->active != 0) {
@@ -95,26 +97,27 @@ void func_006BEDC0(Thing *t) {
 }
 
 /* Tests whether the first motion layer is inside the strike window of one of four motions (the frame range where
-   the blow lands). */
-s32 func_006C1150(Thing *t) {
-    switch ((u16)t->layers[0].frame) {
+   the blow lands).
+   Both games. */
+s32 Thanatos_IsInStrikeFrames(Thing *t) {
+    switch ((u16)t->layers[0].motion) {
     case 0x12C:
-        if (t->layers[0].unk0 >= 30.0f && t->layers[0].unk0 <= 44.0f) {
+        if (t->layers[0].frame >= 30.0f && t->layers[0].frame <= 44.0f) {
             return 1;
         }
         break;
     case 0xCB:
-        if (t->layers[0].unk0 >= 16.0f && t->layers[0].unk0 <= 32.0f) {
+        if (t->layers[0].frame >= 16.0f && t->layers[0].frame <= 32.0f) {
             return 1;
         }
         break;
     case 0x12D:
-        if (t->layers[0].unk0 >= 158.0f && t->layers[0].unk0 <= 168.0f) {
+        if (t->layers[0].frame >= 158.0f && t->layers[0].frame <= 168.0f) {
             return 1;
         }
         break;
     case 0x139:
-        if (t->layers[0].unk0 >= 16.0f && t->layers[0].unk0 <= 36.0f) {
+        if (t->layers[0].frame >= 16.0f && t->layers[0].frame <= 36.0f) {
             return 1;
         }
         break;
@@ -123,37 +126,39 @@ s32 func_006C1150(Thing *t) {
 }
 
 /* Sets bit 4 of byte 0x45 of the actor's enemy set, saves its word at 0x11C and runs the handler for its current
-   substate. */
-void func_006C3BD0(Thing *t) {
-    D_0071A030[t->set].unk45 |= 0x10;
-    D_0023BFF0 = t->partner;
+   substate.
+   Both games. */
+void Thanatos_Hurt(Thing *t) {
+    gEnemySets[t->set].dead |= 0x10;
+    D_0023BFF0 = FIELD(t, s32, 0x11C);
     jtbl_00707B20[t->act[1]](t);
 }
 
 /* Reacts to a hit: starts a motion chosen by byte 0xB1F (turning the actor around when one motion had passed frame 40),
-   then plays it and hands over to the next action. */
-void func_006C3C20(Thing *t) {
+   then plays it and hands over to the next action.
+   Both games. */
+void Thanatos_Flinch(Thing *t) {
     switch (t->act[2]) {
     case 0:
-        dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(t, t->kind);
+        Enemy_RunHitReaction(t, t->kind);
     case 0xFF:
-        if (D_00707EBE[0] == (u16)t->layers[0].frame && !(t->layers[0].unk0 < 40.0f)) {
+        if (D_00707EBE[0] == (u16)t->layers[0].motion && !(t->layers[0].frame < 40.0f)) {
             t->rot[1] += (s16)0x8000;
             flmatInit33((f32 *)(FIELD(t->model, u8 *, 0x824) + 0x40));
-            func_006C4300(t, D_0023B2E8[FIELD(t, u8, VER(0xB1F, 0xB37))], 0, 0.0f, 10.0f);
+            func_006C4300(t, D_0023B2E8[t->hitWhere], 0, 0.0f, 10.0f);
         } else {
-            func_006C4300(t, D_0023B2D8[FIELD(t, u8, VER(0xB1F, 0xB37))], 0, 0.0f, 10.0f);
+            func_006C4300(t, D_0023B2D8[t->hitWhere], 0, 0.0f, 10.0f);
         }
         if (t->act[2] == 0xFF) {
-            t->unkC36 = 0x3E;
+            t->tellOthers = 0x3E;
         }
         t->act[2] = 1;
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
         if ((s8)t->layers[0].unk4[9] & 0x40) {
-            if (t->unkC94 & 0x20) {
-                t->unkC36 = 0x58;
+            if (t->enemyFlags & 0x20) {
+                t->tellOthers = 0x58;
             }
             func_006C4410(t);
         }
@@ -162,29 +167,30 @@ void func_006C3C20(Thing *t) {
 }
 
 /* Reacts to a hit: starts a motion chosen by byte 0xB1F (turning the actor around when one motion had passed frame 40),
-   then plays it and hands over to the next action. */
+   then plays it and hands over to the next action.
+   Both games. */
 void tick_actor_6f18a0_alternate_directional(Thing *t) {
     switch (t->act[2]) {
     case 0:
-        dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(t, t->kind);
+        Enemy_RunHitReaction(t, t->kind);
     case 0xFF:
-        if (D_00707EBE[0] == (u16)t->layers[0].frame && !(t->layers[0].unk0 < 40.0f)) {
+        if (D_00707EBE[0] == (u16)t->layers[0].motion && !(t->layers[0].frame < 40.0f)) {
             t->rot[1] += (s16)0x8000;
             flmatInit33((f32 *)(FIELD(t->model, u8 *, 0x824) + 0x40));
-            func_006C4300(t, D_0023B2E8[FIELD(t, u8, VER(0xB1F, 0xB37))], 0, 0.0f, 10.0f);
+            func_006C4300(t, D_0023B2E8[t->hitWhere], 0, 0.0f, 10.0f);
         } else {
-            func_006C4300(t, D_0023B2E0[FIELD(t, u8, VER(0xB1F, 0xB37))], 0, 0.0f, 10.0f);
+            func_006C4300(t, D_0023B2E0[t->hitWhere], 0, 0.0f, 10.0f);
         }
         if (t->act[2] == 0xFF) {
-            t->unkC36 = 0x3E;
+            t->tellOthers = 0x3E;
         }
         t->act[2] = 1;
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
         if ((s8)t->layers[0].unk4[9] & 0x40) {
-            if (t->unkC94 & 0x20) {
-                t->unkC36 = 0x58;
+            if (t->enemyFlags & 0x20) {
+                t->tellOthers = 0x58;
             }
             func_006C4410(t);
         }
@@ -193,15 +199,16 @@ void tick_actor_6f18a0_alternate_directional(Thing *t) {
 }
 
 /* Every five seconds shows the actor's first four model parts, or only three of them once event flag 0x77 or 0x78 is
-   set. */
-/* match: the flags are read by address; as D_0048AD90[3] the address is loaded once and kept, two instructions
+   set.
+   Both games. */
+/* match: the flags are read by address; as gEventFlags[3] the address is loaded once and kept, two instructions
    fewer. */
 void func_006C4B00(Thing *t) {
     TimerView *v = (TimerView *)t;
     s16 i;
 
     if (--v->timer <= 0) {
-        v->timer = 0x12C / D_0023BF7C;
+        v->timer = 0x12C / gFrameStep;
         for (i = 0; i < 4; i++) {
             t->parts[i] = 1;
         }
@@ -214,7 +221,8 @@ void func_006C4B00(Thing *t) {
     }
 }
 
-/* Puts the actor in action 7 or 4 (0xB in File 2) by its definition. */
+/* Puts the actor in action 7 or 4 (0xB in File 2) by its definition.
+   Both games. */
 void enter_actor_6f18a0_primary_four_or_seven(Thing *t) {
     if (t->def != 0) {
         t->act[0] = 7;
@@ -224,72 +232,4 @@ void enter_actor_6f18a0_primary_four_or_seven(Thing *t) {
     t->act[1] = 0;
     t->act[2] = 0;
     t->act[3] = 0;
-}
-
-typedef struct {
-    u8 pad0[0x10];
-    s16 holdTimer;                      /* 0x10: hold countdown in motion 0x19 */
-    u8 pad12[VER(0xC2A, 0xC47) - 0x12];
-    u8 diffParam;                       /* 0xC2A: difficulty timer scale selector */
-    u8 padC2B[VER(0xC36, 0xC54) - VER(0xC2B, 0xC48)];
-    s8 netEvent;                        /* 0xC36: network event code */
-} ThanatosStaggerView;
-
-typedef struct {
-    u8 pad0[0x824];
-    u8 *bone1;                          /* 0x824: skeleton bone 1 */
-} ThanatosBone1Model;
-
-/* Plays stagger motions 0xC and 0x13, holds motion 0x19 for a difficulty-scaled duration, and recovers in 0x18. */
-// src: BEHAVIOUR (action 3 staged stagger and hold)
-void Thanatos_StaggerAndHold(Thing *t) {
-    ThanatosStaggerView *v = (ThanatosStaggerView *)t;
-
-    t->unk32 = 0xFF;
-    switch (t->act[2]) {
-    case 0:
-        dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(t, t->kind);
-    case 0xFF:
-        if (D_00707EBE[0] == (u16)t->layers[0].frame) {
-            if (!(t->layers[0].unk0 < 40.0f)) {
-                t->rot[1] = t->rot[1] - 0x8000;
-                flmatInit33((f32 *)(((ThanatosBone1Model *)t->model)->bone1 + 0x40));
-            }
-        }
-        func_006C4300(t, 0xC, 0, 0.0f, 10.0f);
-        clear_active_byte_zero_for_both_actor_animation_track_banks((DrawObjFull *)t);
-        if (t->act[2] == 0xFF) {
-            v->netEvent = 0x3E;
-        }
-        t->act[2] = 1;
-        break;
-    case 1:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0) {
-            t->act[2]++;
-            func_006C4300(t, 0x13, 0, 0.0f, 10.0f);
-        }
-        break;
-    case 2:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0) {
-            t->act[2]++;
-            v->holdTimer = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
-                t, v->diffParam);
-            func_006C4300(t, 0x19, 0, 0.0f, 10.0f);
-        }
-        break;
-    case 3:
-        tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (--v->holdTimer <= 0) {
-            t->act[2]++;
-            func_006C4300(t, 0x18, 0, 0.0f, 10.0f);
-            clear_active_byte_zero_for_both_actor_animation_track_banks((DrawObjFull *)t);
-        }
-        break;
-    case 4:
-        tick_actor_animation_tracks_candidate(t, 1.0f);
-        if ((s8)t->layers[0].unk4[9] & 0x40) {
-            func_006C4410(t);
-        }
-        break;
-    }
 }

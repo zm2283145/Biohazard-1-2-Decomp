@@ -23,7 +23,9 @@ f32 flArcTan(f32 x);
 extern f32 gPi;           /* pi */
 extern f32 gMinusTwoPi;   /* -2 pi */
 
-/* m = m * (a scale by the vector scale's x, y and z), in the 3x3 part only. */
+/* flmatScaleVector33: matrix maths, scale vector 33.
+   m = m * (a scale by the vector scale's x, y and z), in the 3x3 part only.
+   Both games. */
 void flmatScaleVector33(f32 *m, const f32 *scale) {
     f32 scaleMtx[16];
 
@@ -31,7 +33,9 @@ void flmatScaleVector33(f32 *m, const f32 *scale) {
     flmatMul33_2(m, scaleMtx);
 }
 
-/* Copies a three-float vector. */
+/* flvecCopy: vector maths, copy.
+   Copies a three-float vector.
+   Both games. */
 // src: MH1 0x00173300
 void flvecCopy(void *lpdst, const void *lpsrc) {
     f32 *dst = lpdst;
@@ -39,7 +43,8 @@ void flvecCopy(void *lpdst, const void *lpsrc) {
     *(Vec3f *)dst = *(const Vec3f *)src;
 }
 
-/* A 16-bit angle (0x10000 to a full turn) in radians, from -pi to pi. */
+/* A 16-bit angle (0x10000 to a full turn) in radians, from -pi to pi.
+   Both games. */
 f32 flConvertStoR(u32 angle) {
     f32 rad = 0.0054931640625f * angle; /* 360 / 0x10000: degrees */
 
@@ -50,7 +55,9 @@ f32 flConvertStoR(u32 angle) {
     return rad;
 }
 
-/* The absolute value of x. */
+/* flAbs: Capcom's low-level library, abs.
+   The absolute value of x.
+   Both games. */
 // src: MH1 0x00173540
 f32 flAbs(f32 x) {
     if (x < 0.0f) {
@@ -59,51 +66,65 @@ f32 flAbs(f32 x) {
     return x;
 }
 
-/* The square root of the absolute value of x. */
+/* flAbsSqrt: Capcom's low-level library, abs sqrt.
+   The square root of the absolute value of x.
+   Both games. */
 f32 flAbsSqrt(f32 x) {
     return flSqrt(flAbs(x));
 }
 
-/* The arc cosine of x. */
+/* The arc cosine of x.
+   Both games. */
 // src: MH1-SYM 0x00173560
 f32 flArcCos(f32 x) {
     return acosf(x);
 }
 
-/* The arc sine of x, worked out from the arc tangent of x / sqrt(1 - x^2). */
+/* The arc sine of x, worked out from the arc tangent of x / sqrt(1 - x^2).
+   Both games. */
 // src: MH1 0x00173570
 f32 flArcSin(f32 x) {
     return flArcTan(x / flSqrt(1.0f + -x * x));
 }
 
-/* The arc tangent of x. */
+/* The arc tangent of x.
+   Both games. */
 // src: MH1-SYM 0x001735D0
 f32 flArcTan(f32 x) {
     return atanf(x);
 }
 
-/* The arc tangent of y / x, in the right quarter of the circle. */
+/* The arc tangent of y / x, in the right quarter of the circle.
+   Both games. */
 f32 flArcTan2(f32 y, f32 x) {
     return atan2f(y, x);
 }
 
-/* The sine of x, on VU0. */
-f32 func_00191B60(f32 x) {
+/* flSin: Capcom's low-level library, sin.
+   The sine of x, on VU0.
+   Both games. */
+f32 flSin(f32 x) {
     return func_0018EDB0(x);
 }
 
-/* The cosine of x, on VU0. */
+/* flCos: Capcom's low-level library, cos.
+   The cosine of x, on VU0.
+   Both games. */
 f32 flCos(f32 x) {
     return func_0018EED0(x);
 }
 
-/* x rounded down. */
+/* flFloor: Capcom's low-level library, floor.
+   x rounded down.
+   Both games. */
 // src: MH1-SYM 0x00173660
 f32 flFloor(f32 x) {
     return floorf(x);
 }
 
-/* The part of x after the decimal point. */
+/* flFraction: Capcom's low-level library, fraction.
+   The part of x after the decimal point.
+   Both games. */
 f32 flFraction(f32 x) {
     f32 whole;
 

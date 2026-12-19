@@ -3,8 +3,8 @@
 
 #include "common.h"
 
-/* DEMO.BIN, File 2 only: the Collection menu's work block (D_0024B074) and the point shop's screen's
-   (D_0024B078). */
+/* DEMO.BIN, File 2 only: the Collection menu's work block (gCollectionWork) and the point shop's screen's
+   (gShopWork). */
 
 struct Character;
 
@@ -108,7 +108,7 @@ typedef struct {
     u8 unkCC;               /* 0x00CC */
     u8 unkCD;
     u8 unkCE;
-    u8 unkCF;               /* 0x00CF: a part of the model file's name (func_00547F40) */
+    u8 unkCF;               /* 0x00CF: a part of the model file's name (format_motion_file_name) */
     u8 unkD0;               /* 0x00D0: another, for kinds 1 and 4 of unkD2 */
     u8 unkD1;
     u8 unkD2;               /* 0x00D2: (0-4) */
@@ -120,14 +120,14 @@ typedef struct {
     u8 unkD8;
     u8 unkD9;
     u8 unkDA;
-    u8 unkDB;               /* 0x00DB: which model file (func_00547F40) */
+    u8 unkDB;               /* 0x00DB: which model file (format_motion_file_name) */
     u16 unkDC;              /* 0x00DC */
     u16 unkDE;              /* 0x00DE */
     s16 unkE0;              /* 0x00E0: the models' motion (func_00549290) */
     u16 unkE2;              /* 0x00E2 */
     u16 unkE4;              /* 0x00E4 */
     u8 unkE6[2];
-    s32 unkE8;              /* 0x00E8: set once func_00548210 has the file in */
+    s32 unkE8;              /* 0x00E8: set once load_motion_file has the file in */
     u8 unkEC[0x16C - 0xEC];
     u8 unk16C[0x20B4 - 0x16C];  /* 0x016C: the models' motion memory */
     ModelSlot *slots;       /* 0x20B4: eight of them */
@@ -257,6 +257,6 @@ typedef struct {
     ShopShown shown[0xE];   /* 0xAD8 */
 } ShopWork;
 
-extern CollectionWork *D_0024B074;
+extern CollectionWork *gCollectionWork;
 
 #endif

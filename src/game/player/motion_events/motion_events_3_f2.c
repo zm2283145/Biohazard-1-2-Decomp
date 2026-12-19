@@ -49,7 +49,7 @@ void motion_event_callback_5a09f0_no_op(MotionActor *t, f32 speed);
 void motion_event_callback_5a0a00_no_op(MotionActor *t, f32 speed);
 void motion_event_callback_5a0a10_no_op(MotionActor *t, f32 speed);
 void motion_event_callback_5a0a20_no_op(MotionActor *t, f32 speed);
-void scenario1c_motion64a64b_kind0_audio(MotionActor *t, f32 speed);
+void Char_PlayMotion64A64BFootsteps(MotionActor *t, f32 speed);
 void motion_event_callback_5a0b30_no_op(MotionActor *t, f32 speed);
 void motion_event_callback_5a0b40_no_op(MotionActor *t, f32 speed);
 void motion_event_callback_5a0b50_no_op(MotionActor *t, f32 speed);
@@ -58,7 +58,8 @@ void motion_event_callback_5a0b70_no_op(MotionActor *t, f32 speed);
 void motion_event_callback_5a0b80_no_op(MotionActor *t, f32 speed);
 void motion_event_callback_5a0b90_no_op(MotionActor *t, f32 speed);
 
-/* Motion events of a character on another character's motion set: runs the handler of that set (byte 0xCE9). */
+/* Motion events of a character on another character's motion set: runs the handler of that set (byte 0xCE9).
+   File 2 only. */
 void dispatch_extended_actor_ce_effect_sparse_types_to_fifteen_handlers(MotionActor *t, f32 speed) {
     switch (t->unkCE9) {
     case 0:
@@ -130,7 +131,8 @@ void dispatch_extended_actor_ce_effect_sparse_types_to_fifteen_handlers(MotionAc
     }
 }
 
-/* Plays sound `base`, or one of the n from it, when the motion crosses `frame`. */
+/* Plays sound `base`, or one of the n from it, when the motion crosses `frame`.
+   File 2 only. */
 void func_0056AD50(s32 frame, DrawObjFull *o, s32 n, s32 base, f32 speed) {
     if (animation_event_crosses_frame_candidate_00543460(o, 1, frame, speed)) {
         if (n != 0) {
@@ -141,13 +143,15 @@ void func_0056AD50(s32 frame, DrawObjFull *o, s32 n, s32 base, f32 speed) {
     }
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_00576B10(void) {
 }
 
-/* Motion events of the current room: runs its callback, which is empty for most rooms. */
+/* Motion events of the current room: runs its callback, which is empty for most rooms.
+   File 2 only. */
 void MotionEvents_00570310(MotionActor *t, f32 speed) {
-    switch (D_00306590.scenario) {
+    switch (gOptions.scenario) {
     case 0:
         motion_event_callback_5a0920_no_op(t, speed);
         break;
@@ -185,7 +189,7 @@ void MotionEvents_00570310(MotionActor *t, f32 speed) {
         motion_event_callback_5a0a20_no_op(t, speed);
         break;
     case 28:
-        scenario1c_motion64a64b_kind0_audio(t, speed);
+        Char_PlayMotion64A64BFootsteps(t, speed);
         break;
     case 32:
         motion_event_callback_5a0b30_no_op(t, speed);

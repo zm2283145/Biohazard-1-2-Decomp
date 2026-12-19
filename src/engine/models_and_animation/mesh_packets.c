@@ -112,9 +112,9 @@ u128 *flPS2VIF1CodeAddMscnt(u128 *p);
 u32 *flPS2VIF1CodeAddUnpackr(u128 *p, s32 qwc, s32 addr);
 s32 DmaQueue_AddChain(s32 mode, u32 entry, u32 *tag, DmaQueue *q);
 u32 flPS2GetSystemTmpBuff(u32 size, s32 align);
-s32 ensure_palette_list_resident(s32 n, s32 *handles);
+s32 flPS2ReloadTexture(s32 n, s32 *handles);
 void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n);
-s32 flPS2SetTextureRegister(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64 *mip1, u64 *mip2, u32 flags);
+s32 Gs_BuildTexRegisters(u32 h, u64 *texa, u64 *tex1, u64 *tex0, u64 *clamp, u64 *mip1, u64 *mip2, u32 flags);
 f32 flPS2HalfColorSub(u32 c, s32 unit);
 void flPS2SetMaterialData_sub_mult(s32 tex, GsReg *texa, GsReg *tex1, GsReg *tex0, GsReg *clamp, GsReg *mip1,
                                    GsReg *mip2, s32 tex2, GsReg *tex1b, GsReg *tex0b, GsReg *clampb, GsReg *mip1b,
@@ -209,13 +209,16 @@ s32 flReleaseClayHandle(u32 n);
         (q)[3] = (v)[3];                                                                            \
     }
 
-/* match: reading a size through this loads it before the copy's other arguments, as the original does. */
+/* match: reading a size through this loads it before the copy's other arguments, as the original does.
+   Both games. */
 static inline u32 U32Val(u32 v) {
     return v;
 }
 
-/* Makes a clay from a mesh and returns its handle (its number, from 1), or 0 when its packets couldn't be built.
-   Unless flags has MODEL_NO_COPY it keeps a copy of the mesh, so the packets can be built again. */
+/* flCreateClayHandle: Capcom's low-level library, create clay handle.
+   Makes a clay from a mesh and returns its handle (its number, from 1), or 0 when its packets couldn't be built.
+   Unless flags has MODEL_NO_COPY it keeps a copy of the mesh, so the packets can be built again.
+   Both games. */
 s32 flCreateClayHandle(MeshDesc *mesh, u32 flags) {
     u32 i;
     ModelEntry *entry;
@@ -231,7 +234,7 @@ s32 flCreateClayHandle(MeshDesc *mesh, u32 flags) {
     entry->used = mesh->flags;
     entry->vtxFormat = mesh->format;
     entry->flags = flags;
-    entry->unk50 = 0;
+    entry->radius = 0;
     entry->boneMask = 0;
     if (!(flags & MODEL_NO_COPY)) {
         entry->size = MESH_COPY_HEADER;
@@ -253,8 +256,10 @@ s32 flCreateClayHandle(MeshDesc *mesh, u32 flags) {
     return i + 1;
 }
 
-/* The mesh's primitives batched for the group's VU1 program: the counts, the materials used and the
-   packet memory (its size and layout) for them. */
+/* flPS2GetClaySize: Capcom's PS2 hardware code, get clay size.
+   The mesh's primitives batched for the group's VU1 program: the counts, the materials used and the
+   packet memory (its size and layout) for them.
+   Both games. */
 #ifdef NON_MATCHING /* not matching: register use or instruction order differ; same calls, offsets and constants */
 void flPS2GetClaySize(MeshDesc *mesh, ModelEntry *g, s32 unused) {
     s8 used[CLAY_MATERIALS_MAX];
@@ -371,7 +376,8 @@ void flPS2GetClaySize(MeshDesc *mesh, ModelEntry *g, s32 unused) {
 /* Build the group's packets: per material, a DMA chain of batches (UNPACK of a header and up to
    vp->bufSize bytes of vertices, then MSCNT), each vertex as the VU program wants it (position with
    the ADC bit on a strip's first two, normal with an alternating sign, colour, UV, matrices and
-   weights). */
+   weights).
+   Both games. */
 #ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
    differently from the original */
 void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *g) {
@@ -657,7 +663,8 @@ void flPS2ConvClayData(MeshDesc *mesh, ModelEntry *g) {
    0-1. */
 // src: MH1 0x0016C690
 /* Converts one colour component to the range a lit program wants: a half-intensity value in units of 1 (0xFF gives
-   128), or a fraction of 255 clamped to 0..1. */
+   128), or a fraction of 255 clamped to 0..1.
+   Both games. */
 f32 flPS2HalfColorSub(u32 c, s32 unit) {
     f32 f = 0.0f;
 
@@ -683,8 +690,10 @@ f32 flPS2HalfColorSub(u32 c, s32 unit) {
     return f;
 }
 
-/* A material's part of the group's packet: a DMA call of its chain (chain) after the material's
-   registers and colours for the VU program (by matKind), ending in an MSCNT. */
+/* flPS2SetMaterialData: Capcom's PS2 hardware code, set material data.
+   A material's part of the group's packet: a DMA call of its chain (chain) after the material's
+   registers and colours for the VU program (by matKind), ending in an MSCNT.
+   Both games. */
 #ifdef NON_MATCHING /* not matching: register use or instruction order differ; same calls, offsets and constants */
 void flPS2SetMaterialData(u8 *chain, u32 *dst, s32 kind, s32 mat) {
     MaterialBlock *p = (MaterialBlock *)dst;
@@ -805,7 +814,8 @@ void flPS2SetMaterialData(u8 *chain, u32 *dst, s32 kind, s32 mat) {
 #endif
 
 // src: MH1 0x0016CEC0
-/* Writes the registers of count textures into the material blocks at pkt, one texture to a block. */
+/* Writes the registers of count textures into the material blocks at pkt, one texture to a block.
+   Both games. */
 void flPS2RetouchMaterialTexData(s32 count, u32 kind, u32 pkt, s32 *tex) {
     s32 size = gModelPktSteps[kind];
     s32 i;
@@ -848,10 +858,11 @@ void flPS2RetouchMaterialTexData(s32 count, u32 kind, u32 pkt, s32 *tex) {
 }
 
 // src: MH1 0x0016D0A0
-/* Writes one texture's GS registers into a material block, or zeros when it has none. */
+/* Writes one texture's GS registers into a material block, or zeros when it has none.
+   Both games. */
 void flPS2SetMaterialData_sub(s32 tex, GsReg *texa, GsReg *tex1, GsReg *tex0, GsReg *clamp, GsReg *mip1, GsReg *mip2) {
     if (tex != 0) {
-        flPS2SetTextureRegister(tex, &texa->data, &tex1->data, &tex0->data, &clamp->data, &mip1->data, &mip2->data,
+        Gs_BuildTexRegisters(tex, &texa->data, &tex1->data, &tex0->data, &clamp->data, &mip1->data, &mip2->data,
                                 flSystemRenderOperation);
         texa->addr = GS_TEXA;
         tex1->addr = GS_TEX1_1;
@@ -879,12 +890,13 @@ void flPS2SetMaterialData_sub(s32 tex, GsReg *texa, GsReg *tex1, GsReg *tex0, Gs
 /* Writes the GS registers of two textures into a material block: the first for drawing context 1, the second for
    context 2.
    @bug: with a second texture, its mipmap addresses go to context 1's registers (0x34, 0x36) instead of context 2's
-   (0x35, 0x37), so they replace the first texture's. */
+   (0x35, 0x37), so they replace the first texture's.
+   Both games. */
 void flPS2SetMaterialData_sub_mult(s32 tex, GsReg *texa, GsReg *tex1, GsReg *tex0, GsReg *clamp, GsReg *mip1,
                                    GsReg *mip2, s32 tex2, GsReg *tex1b, GsReg *tex0b, GsReg *clampb, GsReg *mip1b,
                                    GsReg *mip2b) {
     if (tex != 0) {
-        flPS2SetTextureRegister(tex, &texa->data, &tex1->data, &tex0->data, &clamp->data, &mip1->data, &mip2->data,
+        Gs_BuildTexRegisters(tex, &texa->data, &tex1->data, &tex0->data, &clamp->data, &mip1->data, &mip2->data,
                                 flSystemRenderOperation);
         texa->addr = GS_TEXA;
         tex1->addr = GS_TEX1_1;
@@ -907,7 +919,7 @@ void flPS2SetMaterialData_sub_mult(s32 tex, GsReg *texa, GsReg *tex1, GsReg *tex
         mip2->addr = GS_MIPTBP2_1;
     }
     if (tex2 != 0) {
-        flPS2SetTextureRegister(tex2, &texa->data, &tex1b->data, &tex0b->data, &clampb->data, &mip1b->data,
+        Gs_BuildTexRegisters(tex2, &texa->data, &tex1b->data, &tex0b->data, &clampb->data, &mip1b->data,
                                 &mip2b->data,
                                 flSystemRenderOperation);
         texa->addr = GS_TEXA;
@@ -932,7 +944,9 @@ void flPS2SetMaterialData_sub_mult(s32 tex, GsReg *texa, GsReg *tex1, GsReg *tex
     }
 }
 
-/* Repairs the DMA links of every clay after the engine has moved its memory. */
+/* flPS2ClayRetouchMaterialTag: Capcom's PS2 hardware code, clay retouch material tag.
+   Repairs the DMA links of every clay after the engine has moved its memory.
+   Both games. */
 void flPS2ClayRetouchMaterialTag(void) {
     s32 i;
 
@@ -945,7 +959,8 @@ void flPS2ClayRetouchMaterialTag(void) {
     }
 }
 
-/* Moves a group's chains after its memory moved: each NEXT tag's address follows the new base. */
+/* Moves a group's chains after its memory moved: each NEXT tag's address follows the new base.
+   Both games. */
 #ifdef NON_MATCHING   /* not matching: register use or instruction order differ; same calls, offsets and constants */
 void flPS2ClayRetouchMaterialTag_sub(ModelEntry *g) {
     u32 old = (u32)g->dataAddr;
@@ -990,9 +1005,11 @@ void flPS2ClayRetouchMaterialTag_sub(ModelEntry *g) {
 /* Draws packet group n (1-based): its matrices (rebuilt when the drawing flags changed, copied
    or rebuilt when the group keeps none), its textures, then its VU1 program's packets, queued
    for DMA (the program itself first when it changed). */
-/* 13 words differ: in the last else branch the move of the temp buffer into s1 is not placed in the delay slot of the
+/* flExecuteClay: Capcom's low-level library, execute clay.
+   13 words differ: in the last else branch the move of the temp buffer into s1 is not placed in the delay slot of the
    Model_CollectTextures call; the DMA tag constant 0x50000001 is built in a0 instead of v1, which shifts 3 later
-   instruction slots */
+   instruction slots
+   Both games. */
 #ifdef NON_MATCHING
 s32 flExecuteClay(u32 n, s32 unused) {
     MeshDesc mesh;
@@ -1004,7 +1021,7 @@ s32 flExecuteClay(u32 n, s32 unused) {
     u32 *q;
     Vu1ProgInfo *vp;
 
-    if (flPs2State.unk3F4 != 0) {
+    if (flPs2State.drawOff != 0) {
         return 1;
     }
     if (!(g->flags & MODEL_NO_COPY)) {
@@ -1028,21 +1045,21 @@ s32 flExecuteClay(u32 n, s32 unused) {
             Model_CollectTextures(g, 0);
         }
         if (g->texCount != 0) {
-            ensure_palette_list_resident(g->texCount, g->tex);
+            flPS2ReloadTexture(g->texCount, g->tex);
             flPS2RetouchMaterialTexData(g->partCount, g->progInfo->pktKind, buf, g->partTex);
         }
     } else if (g->flags & MODEL_PREBUILT) {
         buf = flPS2GetSystemTmpBuff(g->pktSize, 0x10);
         flPS2_Mem_move16_16A((u128 *)(base + g->pktOfs), (u128 *)buf, (u32)g->pktSize >> 4);
         if (g->texCount != 0) {
-            ensure_palette_list_resident(g->texCount, g->tex);
+            flPS2ReloadTexture(g->texCount, g->tex);
             flPS2RetouchMaterialTexData(g->partCount, g->progInfo->pktKind, buf, g->partTex);
         }
     } else {
         buf = flPS2GetSystemTmpBuff(g->pktSize, 0x10);
         Model_CollectTextures(g, 0);
         if (g->texCount != 0) {
-            ensure_palette_list_resident(g->texCount, g->tex);
+            flPS2ReloadTexture(g->texCount, g->tex);
         }
         Model_BuildPartPackets(g, g->partCount, g->progInfo->pktKind, buf, g->mat);
     }
@@ -1069,7 +1086,9 @@ s32 flExecuteClay(u32 n, s32 unused) {
 }
 #endif
 
-/* Frees a clay and its memory, once the packets being sent are finished. Returns 0 when the handle holds nothing. */
+/* flReleaseClayHandle: Capcom's low-level library, release clay handle.
+   Frees a clay and its memory, once the packets being sent are finished. Returns 0 when the handle holds nothing.
+   Both games. */
 s32 flReleaseClayHandle(u32 handle) {
     ModelEntry *entry = &gClays[handle - 1];
 
@@ -1095,7 +1114,8 @@ s32 flReleaseClayHandle(u32 handle) {
     return 1;
 }
 
-/* Gives one of a clay's materials another texture. */
+/* Gives one of a clay's materials another texture.
+   Both games. */
 void set_clay_texture(u32 handle, s32 material, s32 tex) {
     ModelEntry *entry;
 

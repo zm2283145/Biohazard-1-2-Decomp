@@ -9,19 +9,16 @@
 
 /* The memory card: the save-data screens (SaveScreenWork, one step a frame), their messages in tagged text,
    and the card job (McJob over libmc2) that checks the card and reads or writes the save. */
-#ifdef VERSION_F2   /* File 2's name */
-#define draw_default_font_text func_001B7130
-#endif
 
 
 
 extern char gTagSaveSize[], gTagColour2[], gNumberFmt[], gTagColour7[], gTagRetry[];
-void copy_multibyte_font_pairs(const char *src, char *dst);
-void set_active_font_palette_index_word(s32 clut);
+void Text_WidenToDoubleByte();
+void set_active_font_palette_index(s32 clut);
 
 s32 classify_font_char_span(char *s);
-void set_active_font_draw_order_word78(s32 z);
-void draw_default_font_text(char *s);
+void set_active_font_draw_order(s32 z);
+void draw_text_no_shadow(char *s);
 extern u32 gTagColours[];    /* text colours */
 extern char gFullWidthDigits[];   /* "０１２...９" */
 typedef struct {
@@ -49,7 +46,8 @@ char *copy_angle_tag_contents(char *s, char *tag);
 char *copy_font_char_run(char *s, char *out);
 void apply_color_tag_palette(u8 *tag);
 
-/* Draws the lines of entry id of the message pack D_0030660C; returns its table of lines. */
+/* Draws the lines of entry id of the message pack D_0030660C; returns its table of lines.
+   Both games. */
 s32 *create_resource_message_lines(s32 id) {
     u8 *pack = D_0030660C[0];
     /* match: integer arithmetic; (PackEntry *)(pack + 4) + id folds the 4 into the loads */
@@ -64,12 +62,14 @@ s32 *create_resource_message_lines(s32 id) {
     return lines;
 }
 
-/* An entry of the two-entry table gPowerOffModes. */
+/* An entry of the two-entry table gPowerOffModes.
+   File 1 only. */
 s32 get_item_use_rejection_text_unchecked(s32 i) {
     return gPowerOffModes[i];
 }
 
-/* Returns the group of message lines with the given id for the card screens. */
+/* Returns the group of message lines with the given id for the card screens.
+   File 1 only. */
 char **get_card_message_group(s32 id) {
     return gCardMessages[id];
 }
@@ -77,19 +77,22 @@ char **get_card_message_group(s32 id) {
 #ifdef VERSION_F2
 extern u8 D_003065CD[];         /* (Options) the language */
 
-/* Returns the status message lines with the given id, in the current language in File 2. */
+/* Returns the status message lines with the given id, in the current language in File 2.
+   File 2 only. */
 u32 *get_hdd_status_msg_group(s32 id) {
     return gCardMessagesByLanguage[D_003065CD[0]][id];
 }
 #else
-/* Returns the status message lines with the given id, in the current language in File 2. */
+/* Returns the status message lines with the given id, in the current language in File 2.
+   File 1 only. */
 u32 *get_hdd_status_msg_group(s32 id) {
     return gHddStatusMessages[id];
 }
 #endif
 
 /* Draws a line of tagged text at (x, y); with max > 0 only its first max characters.
-   Returns how many characters were drawn when it stopped early, else 0. */
+   Returns how many characters were drawn when it stopped early, else 0.
+   Both games. */
 s32 draw_color_tagged_text(s32 x, s32 y, char *s, s32 max) {
     char text[0x8C];
     char one[4];
@@ -131,7 +134,8 @@ s32 draw_color_tagged_text(s32 x, s32 y, char *s, s32 max) {
     return 0;
 }
 
-/* The same in front of everything (z -2), for mode 4. */
+/* The same in front of everything (z -2), for mode 4.
+   Both games. */
 s32 draw_tagged_text_front(s32 x, s32 y, char *s, s32 max) {
     char text[0x8C];
     char one[4];
@@ -142,13 +146,13 @@ s32 draw_tagged_text_front(s32 x, s32 y, char *s, s32 max) {
     char *q;
 
     count = 0;
-    set_active_font_draw_order_word78(-2);
+    set_active_font_draw_order(-2);
     set_active_font_cursor_xy(x, y);
     while (*s != 0) {
         if ((p = copy_angle_tag_contents(s, text)) == NULL) {
             s = copy_font_char_run(s, text);
             if (max == 0) {
-                draw_default_font_text(text);
+                draw_text_no_shadow(text);
             } else {
                 p = text;
                 q = one;
@@ -158,7 +162,7 @@ s32 draw_tagged_text_front(s32 x, s32 y, char *s, s32 max) {
                         *q++ = *p++;
                     }
                     *q = 0;
-                    draw_default_font_text(one);
+                    draw_text_no_shadow(one);
                     count++;
                     q = one;
                     if (count >= max) {
@@ -175,6 +179,7 @@ s32 draw_tagged_text_front(s32 x, s32 y, char *s, s32 max) {
 }
 
 /* Text with <tags> ("<Cn>" sets colour n). If s starts with a tag, copies its name to tag and returns what follows it.
+   Both games.
    */
 char *copy_angle_tag_contents(char *s, char *tag) {
     u8 c;
@@ -197,7 +202,8 @@ char *copy_angle_tag_contents(char *s, char *tag) {
     return s;
 }
 
-/* Copies text up to the next tag (whole characters) and returns where it stopped. */
+/* Copies text up to the next tag (whole characters) and returns where it stopped.
+   Both games. */
 char *copy_font_char_run(char *s, char *out) {
     s32 n, i;
     u8 c;
@@ -216,7 +222,8 @@ char *copy_font_char_run(char *s, char *out) {
     return s;
 }
 
-/* Reads a colour tag (C followed by a digit 0 to 7) in a message and switches the font to that palette colour. */
+/* Reads a colour tag (C followed by a digit 0 to 7) in a message and switches the font to that palette colour.
+   Both games. */
 void apply_color_tag_palette(u8 *tag) {
     s32 i;
 
@@ -232,7 +239,8 @@ void apply_color_tag_palette(u8 *tag) {
     }
 }
 
-/* Writes n (0-999) as three full-width digits. */
+/* Writes n (0-999) as three full-width digits.
+   Both games. */
 void copy_three_digit_glyphs(char *buf, s32 n) {
     s32 i;
     s32 div;
@@ -249,7 +257,8 @@ void copy_three_digit_glyphs(char *buf, s32 n) {
 }
 
 /* Draws the lines of a message at x, y, replacing "%a" with the number SAVE_KB (in the full-width digits of
-   language 0) and cutting each line at "%r". */
+   language 0) and cutting each line at "%r".
+   Both games. */
 void draw_message_line_list(char **line, s32 x, s32 y) {
     char digits[0x10];
     char out[0x50];
@@ -257,11 +266,11 @@ void draw_message_line_list(char **line, s32 x, s32 y) {
     char num[0x30];
     char *q;
     char *p;
-    Options *opt = &D_00306590;
+    Options *opt = &gOptions;
     char *s;
 
-    set_font_line_and_advance_size(0x14);
-    set_active_font_palette_index_word(0);
+    set_font_square_size(0x14);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     while ((s = *line++) != NULL) {
         p = src;
@@ -275,7 +284,7 @@ void draw_message_line_list(char **line, s32 x, s32 y) {
                 p = q + 2;
                 if (opt->unk3 == 0) {
                     sprintf(num, gNumberFmt, SAVE_KB);
-                    copy_multibyte_font_pairs(num, digits);
+                    Text_WidenToDoubleByte(num, digits);
                 } else {
                     sprintf(digits, gNumberFmt, SAVE_KB);
                 }

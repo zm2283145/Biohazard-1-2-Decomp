@@ -3,25 +3,28 @@
 /* The item window's page callback, in its own file: it addresses its bytes without gp. */
 #include "common.h"
 
-extern u8 D_00720BE4;
+extern u8 gOpenMenuPage;
 extern s32 D_00723EB4;
 extern s32 D_00723EB8;
 extern s32 D_00723EBC;
 extern s32 D_00723EC0;
 s32 rescache_lookup_current(s32 id);
-void func_006B9390(void);
-void func_006B9300(void);
+void draw_menu_backdrop(void);
+void draw_item_file_pages(void);
 void func_006B72D0(void);
 void draw_options_screen(void);
-void func_006B92B0(void);
-void func_006B7020(void);
+void draw_menu_page_five(void);
+void Inventory_DrawVirusPercent(void);
 
 extern s8 D_0048BF88[];
 
-/* Draws the current item-window page once its four resources are loaded. */
-void registered_ui_render_callback_acquire(void) {
-    if (D_00720BE4 != 5) {
-        func_006B9390();
+/* Every frame while the menu is open: draws the backdrop (not on page 5), loads the four textures (resources 0x2600 to
+   0x2603) and, once all are there, draws the page gOpenMenuPage names: 1 the item or file page, 2 page 2, 4 the options
+   screen, 5 page 5; with no page it draws the virus meter instead.
+   File 2 only. */
+void draw_menu_page(void) {
+    if (gOpenMenuPage != 5) {
+        draw_menu_backdrop();
     }
     D_00723EB4 = rescache_lookup_current(0x2600);
     D_00723EB8 = rescache_lookup_current(0x2601);
@@ -30,9 +33,9 @@ void registered_ui_render_callback_acquire(void) {
     if (D_00723EB4 == 0 || D_00723EB8 == 0 || D_00723EBC == 0 || D_00723EC0 == 0) {
         return;
     }
-    switch (D_00720BE4) {
+    switch (gOpenMenuPage) {
     case 1:
-        func_006B9300();
+        draw_item_file_pages();
         break;
     case 2:
         func_006B72D0();
@@ -41,11 +44,11 @@ void registered_ui_render_callback_acquire(void) {
         draw_options_screen();
         break;
     case 5:
-        func_006B92B0();
+        draw_menu_page_five();
         break;
     default:
         if (D_0048BF88[0] == 0 && *(s8 *)0x4912A0 == 2) {
-            func_006B7020();
+            Inventory_DrawVirusPercent();
         }
         break;
     }

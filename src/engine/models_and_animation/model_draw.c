@@ -38,6 +38,7 @@ extern s32 gModelPktSteps[8];
  * Sets up model entry from its mesh hdr: picks the VU1 program, sizes and allocates its
  * data, builds the VIF and part packets and collects the textures. Returns 1, or 0 when no
  * program fits. Counts the models (flClayNum).
+ * Both games.
  */
 // src: MH2 0x002E88E0
 // src: MH1 0x0016B060
@@ -57,9 +58,10 @@ s32 Model_Setup(ModelEntry *entry, MeshDesc *hdr) {
 }
 
 /*
- * Rebuilds the mesh hdr from model entry's copy of the file (Model_Create): its 36-byte
+ * Rebuilds the mesh hdr from model entry's copy of the file: its 36-byte
  * header, with strips and verts pointed into the copy (the strips at +0x30, the vertices
  * after them, 16-aligned).
+ * Both games.
  */
 // src: MH2 0x002E89A0
 // src: MH1 0x0016B110
@@ -77,7 +79,8 @@ void Model_ReadHeader(ModelEntry *entry, MeshDesc *hdr) {
 }
 
 /* The DMA packets of the n parts mat[] of model e (flPS2SetMaterialData, a step of gModelPktSteps[prog]
- * bytes each) from dst, closed by an END tag. */
+ * bytes each) from dst, closed by an END tag.
+ * Both games. */
 // src: MH2 0x002EA030
 void Model_BuildPartPackets(ModelEntry *entry, s32 n, s32 prog, s32 dst, u8 *mat) {
     s32 i;
@@ -101,7 +104,8 @@ void Model_BuildPartPackets(ModelEntry *entry, s32 n, s32 prog, s32 dst, u8 *mat
     ((u32 *)dst)[7] = 0;
 }
 
-/* The textures of e: partTex[i] = the texture of part i's material, tex[] the distinct ones. */
+/* The textures of e: partTex[i] = the texture of part i's material, tex[] the distinct ones.
+   Both games. */
 // src: MH2 0x002EAC30
 void Model_CollectTextures(ModelEntry *entry, s32 unused) {
     s32 i;

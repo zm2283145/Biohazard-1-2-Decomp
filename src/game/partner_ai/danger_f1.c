@@ -1,0 +1,61 @@
+// cc: mwcps2-3.0b38-030307 -O3 -str readonly
+/* FILE 1 ONLY | game > partner ai > danger_f1.c */
+/* SINGLE.BIN, File 1: which characters count as in danger. Every frame Players_UpdateDanger looks at the eight players
+   and sets each one's danger flag; the partners' ad-lib chances (talking_f1.c) and goals read it. */
+#include "partner_ai.h"
+#include "partner_ai_talking.h"
+
+/* Each frame, for every player: notes whether its ad-lib changed, keeps last frame's motion, health level and virus
+   level, and sets its danger flag from the rules for its character: by health level, by virus level, or by being
+   poisoned or bleeding.
+   File 1 only. */
+void Players_UpdateDanger(void) {
+    s32 i;
+    DrawObjFull *p;
+    DangerRule *rule;
+
+    for (i = 0; i < PLAYER_COUNT; i++) {
+        p = &gPlayers[i];
+        p->unk1082 = 0;
+        p->inDanger = 0;
+        if (p->unk1076 != p->unk1075) {
+            p->unk1082 = 1;
+        }
+        p->unk1076 = p->unk1075;
+        p->prevMotionKind = p->motionKind;
+        p->prevHealthLevel = p->healthLevel;
+        p->prevVirusLevel = p->virusLevel;
+        p->healthLevel = Player_GetHealthLevel(i);
+        p->virusLevel = Player_GetVirusLevel(i);
+        /* match: the table is indexed by adding the NPC flag times 9 and the character times 18, in this order. */
+        rule = (DangerRule *)((u8 *)gDangerRules + (p->isNpc * 9 + p->character * 18));
+        if (rule->byHealthLevel[p->healthLevel]) {
+            p->inDanger = 1;
+        }
+        if (rule->byVirusLevel[p->virusLevel]) {
+            p->inDanger = 1;
+        }
+        if (((p->status & PARTNER_STATUS_ANTIDOTE) || (p->status & PARTNER_STATUS_HEMOSTAT)) && rule->whenHurt) {
+            p->inDanger = 1;
+        }
+    }
+}
+
+DangerRule gDangerRules[8][2] = {
+    { { 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01 },
+    { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 } },
+    { { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00 },
+    { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00 } },
+    { { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 },
+    { 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01 } },
+    { { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01 },
+    { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x01, 0x01, 0x01 } },
+    { { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 },
+    { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } },
+    { { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00 },
+    { 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00 } },
+    { { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00 },
+    { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x00, 0x01 } },
+    { { 0x00, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01 },
+    { 0x00, 0x00, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01, 0x01 } },
+};

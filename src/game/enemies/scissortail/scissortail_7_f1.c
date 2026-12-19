@@ -30,13 +30,14 @@ typedef struct {
 } ActorLerp;
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 void activate_actor_animation_track_banks(DrawObjFull *o);
-void func_340560(f32 *a, f32 *b, f32 *c);
+void Vec3_Sub(f32 *a, f32 *b, f32 *c);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void select_category_motion_with_previous_state_blend_and_special_initial_frame_policy(Thing *t, s32 id);
 
 /* Whether an enemy can glide to the pose another player sent: it has one in action 1 with an allowed step (0 to 11),
    and neither its 0xBA3 nor its 0xCCB is set, less than 500 away. Keeps the way there, the turn and whether it is
-   more than 200 away. */
+   more than 200 away.
+   File 1 only. */
 s32 admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag(SavedTargetThing *t) {
     f32 d;
     s32 r = 0;
@@ -57,7 +58,7 @@ s32 admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag
                 case 9:
                 case 10:
                 case 11:
-                    func_340560(t->toTarget, t->savedPos, t->pos);
+                    Vec3_Sub(t->toTarget, t->savedPos, t->pos);
                     d = flvecCalcLength(t->toTarget);
                     t->turnError = t->savedYaw - t->yaw;
                     if (d >= 500.0f) {
@@ -78,11 +79,12 @@ s32 admit_near_actor_contact_target_and_cache_delta_bearing_and_close_range_flag
 }
 
 /* Glides an enemy to the pose another player sent over 20 frames, walking with motion 8 (9 when it is more than 200
-   away), then takes over the action and timers sent with it. */
+   away), then takes over the action and timers sent with it.
+   File 1 only. */
 void interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_state_tuple(Thing *t) {
     ActorLerp *l = (ActorLerp *)t;
 
-    t->unk54A = 5;
+    t->moveFlags = 5;
     t->unkC82 = 1;
     switch (t->act[2]) {
     case 0:
@@ -112,7 +114,7 @@ void interpolate_actor_to_received_pose_over_twenty_updates_then_restore_saved_s
             t->act[2] = l->saved[2];
             t->act[3] = l->saved[3];
             *(s16 *)t->unkC = l->savedC;
-            t->unkE = l->savedE;
+            t->timer1 = l->savedE;
         }
         break;
     }

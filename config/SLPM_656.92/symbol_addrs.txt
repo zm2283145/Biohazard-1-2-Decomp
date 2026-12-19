@@ -7,16 +7,16 @@ sceCdCallback = 0x00100250; // type:func
 measure_text_width = 0x001B6150; // type:func
 // src: MH1-SYM 0x00234CB0
 Ave_DhcpRequestNb = 0x001C8650; // type:func
-// src: PAL-SERVER 0x001CFB30 GUESS (confidence: high)
-send_op08_message = 0x001D7900; // type:func
+// src: BEHAVIOUR strings objS%02d and %s\objs%02d.mat: the object model, then its picture sets (func_001DA1F0)
+load_object_model_with_pictures = 0x001D7900; // type:func
 // src: PAL-SERVER 0x001D0C90 GUESS (confidence: high)
 load_npc_motion_table_if_allowed = 0x001D8A50; // type:func
 // src: PAL-SERVER 0x001D13D0 GUESS (confidence: medium)
 release_list_channels_and_flush = 0x001D9130; // type:func
-// src: PAL-SERVER 0x001D2E00 GUESS (confidence: high)
-load_costume_asset_31b0 = 0x001DAB30; // type:func
-// src: PAL-SERVER 0x001D3020 GUESS (confidence: high)
-load_stage_asset_variant = 0x001DAD60; // type:func
+// src: BEHAVIOUR string weapon%02d: the bank named for the actor's weapon, loaded at once
+load_weapon_sound_bank = 0x001DAB30; // type:func
+// src: BEHAVIOUR strings pl%02d_voi, pl06_voi and pl%02d_npc: the character's or NPC's voice bank
+load_character_voice_bank = 0x001DAD60; // type:func
 // src: PAL-SERVER 0x001D4170 GUESS (confidence: high)
 register_lobby_texture_slots = 0x001DBD30; // type:func
 // src: MH1-SYM 0x0038A594
@@ -89,10 +89,11 @@ acosf = 0x00122398; // type:func
 // Fields of D_00306590 that File 2's twins read at the same offsets (D_00306590 = 0x003137A0; from 0x3065D0 on
 // File 2 sits 0x10 further)
 D_003065A4 = 0x003137B4;
-D_003065CC = 0x003137DC;
+// src: BEHAVIOUR Options+0x3C: 0 none, 1 or 2 full screen, 3 small
+gOptionsMovieKind = 0x003137DC;
 D_003065E6 = 0x00313806;
 D_0030662C = 0x0031384C;
-// The item camera's field of view (File 1's name), and two floats File 2 adds just before it (func_005A9080).
+// The item camera's field of view (File 1's name), and two floats File 2 adds just before it (RoomCamera_RunItemOrDoorView).
 D_0023A918 = 0x00249808;
 D_00249800 = 0x00249800;
 D_00249804 = 0x00249804;
@@ -526,8 +527,8 @@ flAllocMemoryS = 0x0018DA90; // type:func
 CpInetInitialize = 0x001C8C00; // type:func
 // src: MH1 same body as File 1 tarPADDestroy
 tarPADDestroy = 0x001A5A60; // type:func
-// src: MH1 same C as File 1 Pal_ReleaseKeep
-Pal_ReleaseKeep = 0x0019D230; // type:func
+// src: MH1-SYM MH1 symbol table has flReleaseTextureHandle_NOWAITDMA for this body: releases a texture handle (it uses flTexture and gTexCount) without ending the DMA first (review-46)
+flReleaseTextureHandle_NOWAITDMA = 0x0019D230; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 report_libc_io_error_five_and_return_minus_one_candidate = 0x001149A0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -581,13 +582,18 @@ fill_and_sign_save_image = 0x001C6BE0; // type:func guess
 write_and_sign_save_part = 0x001C6B00; // type:func guess
 draw_list_entries_in_column = 0x001C6030; // type:func guess
 start_save_of_file_n = 0x001BFCB0; // type:func guess
-draw_picture_black_backdrop = 0x001BB890; // type:func guess
-draw_heading_and_two_lines = 0x001C64F0; // type:func guess
-load_menu_list_entry = 0x001C27A0; // type:func guess
-load_init_tex_pictures_by_id = 0x001D9170; // type:func guess
+// src: BEHAVIOUR own3_f2.c comment: File 2's version of File 1's draw_screen_effects
+draw_screen_effects_f2 = 0x001BB890; // type:func
+// src: BEHAVIOUR own3_f2.c: draws the save screen's yes/no choice with the chosen one in red
+draw_save_yes_no_choice = 0x001C64F0; // type:func
+// src: BEHAVIOUR own3_f2.c: loads the next entry of the timed message list (run_timed_text waits for its start and end frames)
+load_next_timed_text = 0x001C27A0; // type:func
+// src: BEHAVIOUR string pit_tex\demo_com.tex: pictures stored by id
+load_demo_common_pictures = 0x001D9170; // type:func
 request_bank0_event_sound = 0x001B82A0; // type:func guess
 count_text_cells = 0x001B6220; // type:func guess
-start_slot_position_sounds = 0x001B90E0; // type:func guess
+// src: BEHAVIOUR same logic as request_room_sound_variants_clear_pool
+end_room_sounds_and_clear_twin = 0x001B90E0; // type:func
 encode_profile_container = 0x001C7050; // type:func guess
 start_object_stream = 0x001B98F0; // type:func guess
 load_archive_pictures_to_memory = 0x001D6FE0; // type:func guess
@@ -600,15 +606,18 @@ load_init_tex_pictures = 0x001D9040; // type:func guess
 release_all_motion_resources = 0x001B1DF0; // type:func guess
 release_list_screen_assets = 0x001BC740; // type:func guess
 release_system_block = 0x001A0A20; // type:func guess
-reset_front_end_counters = 0x001DD9A0; // type:func guess
-reset_snapshot_buffer_pointers = 0x001C69D0; // type:func guess
+// src: BEHAVIOUR zeroes the four variables the DNAS data check steps on, then loads overlay 6 (second reader; own2_f2.c)
+reset_data_check_state = 0x001DD9A0; // type:func
+// src: BEHAVIOUR points gCurrentUpdatePatch* at gUpdatePatch* (own2_f2.c)
+reset_update_patch_pointers = 0x001C69D0; // type:func
 set_frame_wait = 0x001A0980; // type:func guess
 // src: TWIN File 2 twin of CngExitSession_online (cng06.c maps one to the other)
 CngExitSession_online = 0x001CF870; // type:func
 signal_semaphore_from_interrupt = 0x001A7960; // type:func guess
 tick_sync_counter = 0x001A8960; // type:func guess
 verify_and_restore_save_sections = 0x001C6DC0; // type:func guess
-build_snapshot_buffers_once = 0x001BC1B0; // type:func guess
+// src: BEHAVIOUR own1_f2.c: runs the DNAS check on gCurrentUpdatePatch* once
+build_update_patch_buffers_once = 0x001BC1B0; // type:func
 clear_extra_save_block = 0x001C6940; // type:func guess
 MemcardInit = 0x001BEF00; // type:func
 release_room_resources = 0x001AEC20; // type:func guess
@@ -625,14 +634,17 @@ get_message_string_second = 0x001C1B70; // type:func guess
 store_save_sections_to_block = 0x001C6960; // type:func guess
 get_card_job_save_block = 0x001C6AF0; // type:func guess
 set_default_flag_bits = 0x001B0290; // type:func guess
-store_snapshot_buffers_to_block = 0x001C6A10; // type:func guess
+// src: BEHAVIOUR own2_f2.c: copies gCurrentUpdatePatch* into a save block
+store_update_patches_to_block = 0x001C6A10; // type:func
 build_save_summary_text = 0x001C6870; // type:func guess
-load_snapshot_buffers_from_block = 0x001C6D20; // type:func guess
+// src: BEHAVIOUR own2_f2.c: fills gUpdatePatch* from a save block
+load_update_patches_from_block = 0x001C6D20; // type:func
 restore_saved_options_from_block = 0x001C6C80; // type:func guess
 blend_layer_motion = 0x00193210; // type:func guess
 copy_game_state_from_block = 0x001C6CB0; // type:func guess
 verify_save_block_84d0 = 0x001C6E20; // type:func guess
-verify_and_restore_snapshot_block = 0x001C6E50; // type:func guess
+// src: BEHAVIOUR own1_f2.c: verifies a 0x10050 block, restores the update patches
+verify_and_restore_update_patch_block = 0x001C6E50; // type:func
 verify_and_restore_flag_block = 0x001C6EA0; // type:func guess
 draw_transition_panel_10 = 0x001BC200; // type:func guess
 get_session_status_code = 0x001CE5C0; // type:func guess
@@ -642,11 +654,13 @@ run_movie_step_if_mode_one = 0x001D30B0; // type:func guess
 test_bit_in_array = 0x001AFEA0; // type:func guess
 card_confirm_msg37 = 0x001C5B90; // type:func guess
 check_first_pad_ready = 0x001B0720; // type:func guess
-draw_screen_fade_rectangle = 0x001BBDA0; // type:func guess
+// src: BEHAVIOUR own3_f2.c: draws the brightness option's overlay
+draw_brightness_overlay = 0x001BBDA0; // type:func
 free_image_buffer = 0x001B4710; // type:func guess
 get_message_table_entry_text = 0x001C1B20; // type:func guess
 load_event_list = 0x001D6FC0; // type:func guess
-load_item_menu_list_entry = 0x001C28B0; // type:func guess
+// src: BEHAVIOUR own2_f2.c: sets up the timed text of item n and loads its first entry (review-45)
+start_timed_text = 0x001C28B0; // type:func guess
 play_sound_table_entry = 0x001B9B00; // type:func guess
 save_block_has_extra_text = 0x001C7480; // type:func guess
 start_voice_member_5_stream = 0x001B9A70; // type:func guess
@@ -713,8 +727,124 @@ mc_act_save = 0x001C03D0; // type:func guess
 gOptionsUnsaved = 0x0031387C;
 gSaveJustLoaded = 0x00313878;
 get_save_screen_text = 0x001C1980; // type:func guess
-get_character_names = 0x001C1D00; // type:func guess
-get_extra_names = 0x001C1D20; // type:func guess
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of EASY, NORMAL, HARD, VERY HARD; the save panel indexes it with the saved difficulty (strings read from the disc)
+get_difficulty_names = 0x001C1D00; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of DEFAULT, NO PARTNER, INFINITY, NIGHTMARE; the save panel shows [2] and [3] (strings read from the disc)
+get_extra_rule_names = 0x001C1D20; // type:func
 gCurrentUpdatePatch = 0x00313890;
 gCurrentUpdatePatchWork = 0x00313894;
 gCurrentUpdatePatchInfo = 0x00313898;
+// src: BEHAVIOUR reads a count then 8-byte records {id, part, count, colours}, copying each listed material with its colours
+load_model_picture_sets = 0x001DA1F0; // type:func
+// src: BEHAVIOUR own1_f2.c: clears 0x100 bytes of the options and the heap checkpoints
+reset_session_state = 0x001AE540; // type:func
+// src: BEHAVIOUR own2_f2.c: ORs the save block's flag words into the game state and marks completed item groups
+merge_save_flags_into_game_state = 0x001AFF60; // type:func
+// src: BEHAVIOUR own2_f2.c: clears the game state and sets the starting flags of a new game
+start_new_game_state = 0x001AE830; // type:func
+// src: BEHAVIOUR a room sound's function for kind 2 (follows an actor): thingdef.c copy_sound_source_position(def) gives its place
+update_following_room_sound = 0x001B96E0; // type:func
+// src: BEHAVIOUR own3_f2.c: copies each bone's scale and local matrix rows into its saved-pose area
+save_layer_pose = 0x00193000; // type:func
+// src: BEHAVIOUR anim_f2.c: applies save_layer_pose to the first bone of the layer
+save_motion_layer_pose = 0x00192FC0; // type:func
+// src: BEHAVIOUR the table of per-language texts that get_options_menu_text returns: the options menu's item names (OPTIONS, CONTROLLER SETTINGS, SOUND SETTINGS, ...)
+gOptionsMenuTexts = 0x0021ED60;
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of the controller settings' action names (appeal shift, reload, move/select ...) (strings read from the disc)
+get_button_action_names = 0x001C1BE0; // type:func
+// src: BEHAVIOUR the table of per-language texts that get_button_action_names returns: the controller settings' action names (appeal shift, reload, move/select ...)
+gButtonActionNames = 0x0021ED80;
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of six lists of three button actions in different orders (strings read from the disc)
+get_button_layout_lists = 0x001C1C00; // type:func
+// src: BEHAVIOUR the table of per-language texts that get_button_layout_lists returns: six lists of three button actions in different orders
+gButtonLayoutLists = 0x0021EDA0;
+// src: BEHAVIOUR the table of per-language texts that get_brightness_screen_text returns: BRIGHTNESS ADJUST screen text
+gBrightnessScreenTexts = 0x0021EDC0;
+// src: BEHAVIOUR the table of per-language texts that get_screen_adjust_text returns: SCREEN ADJUST screen text
+gScreenAdjustTexts = 0x0021EDE0;
+// src: BEHAVIOUR the table of per-language texts that get_hdd_settings_text returns: HDD SETTING screen text
+gHddSettingsTexts = 0x0021EE40;
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of NORMAL, TYPE-B ... TYPE-F (strings read from the disc)
+get_costume_names = 0x001C1CC0; // type:func
+// src: BEHAVIOUR the table of per-language texts that get_costume_names returns: NORMAL, TYPE-B ... TYPE-F
+gCostumeNames = 0x0021EC20;
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of a character's profile (name, job, age, height and weight) (strings read from the disc)
+get_character_profile_text = 0x001C1CE0; // type:func
+// src: BEHAVIOUR the table of per-language texts that get_character_profile_text returns: a character's profile (name, job, age, height and weight)
+gCharacterProfileTexts = 0x0021EC40;
+// src: BEHAVIOUR the table of per-language texts that get_difficulty_names returns: EASY, NORMAL, HARD, VERY HARD; the save panel indexes it with the saved difficulty
+gDifficultyNames = 0x0021EE60;
+// src: BEHAVIOUR the table of per-language texts that get_extra_rule_names returns: DEFAULT, NO PARTNER, INFINITY, NIGHTMARE; the save panel shows [2] and [3]
+gExtraRuleNames = 0x0021EE80;
+// src: BEHAVIOUR the table of per-language texts that get_quit_confirm_text returns: 'return to the title screen / lobby top?' and yes/no
+gQuitConfirmTexts = 0x0021EEA0;
+// src: BEHAVIOUR the table of per-language texts that get_button_hint_text returns: ': ad-lib', ': cancel/dash', ': confirm/attack'
+gButtonHintTexts = 0x0021EEC0;
+// src: BEHAVIOUR the table of per-language texts that get_in_game_options_text returns: the options list with 'end game'
+gInGameOptionsTexts = 0x0021EEE0;
+// src: BEHAVIOUR the table of per-language texts that get_save_confirm_text returns: 'record the situation so far?', overwrite and DATA CONVERT texts
+gSaveConfirmTexts = 0x0021EF00;
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of achieved items and obtained SP items, CHARACTER, DIFFICULTY, PLAY TIME (strings read from the disc)
+get_achievement_list_text = 0x001C1DC0; // type:func
+// src: BEHAVIOUR the table of per-language texts that get_achievement_list_text returns: achieved items and obtained SP items, CHARACTER, DIFFICULTY, PLAY TIME
+gAchievementListTexts = 0x0021EF20;
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of basic data: play time, result points, moved distance, survival rate (strings read from the disc)
+get_character_log_basic_text = 0x001C1DE0; // type:func
+// src: BEHAVIOUR the table of per-language texts that get_character_log_basic_text returns: basic data: play time, result points, moved distance, survival rate
+gCharacterLogBasicTexts = 0x0021EF40;
+// src: BEHAVIOUR the table of per-language texts that get_character_log_scenario_text returns: scenario play data: clear counts, fastest time
+gCharacterLogScenarioTexts = 0x0021EF60;
+// src: BEHAVIOUR the table of per-language texts that get_character_log_achievement_text returns: scenario achievement items heading
+gCharacterLogAchievementTexts = 0x0021EFA0;
+// src: BEHAVIOUR the table of per-language texts that get_character_log_sp_item_text returns: obtained SP item data heading
+gCharacterLogSpItemTexts = 0x0021EFC0;
+// src: BEHAVIOUR the table of per-language texts that get_character_log_menu_text returns: CHARACTER LOG, SINGLE PLAY DATA, NETWORK PLAY DATA ...
+gCharacterLogMenuTexts = 0x0021EFE0;
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of tab names: basic, battle and cooperation, scenario (strings read from the disc)
+get_character_log_tab_text = 0x001C1EA0; // type:func
+// src: BEHAVIOUR the table of per-language texts that get_character_log_tab_text returns: tab names: basic, battle and cooperation, scenario
+gCharacterLogTabTexts = 0x0021F000;
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of 'this game contains violent scenes and grotesque expressions' (strings read from the disc)
+get_violence_warning_text = 0x001C1F20; // type:func
+// src: BEHAVIOUR the table of per-language texts that get_violence_warning_text returns: 'this game contains violent scenes and grotesque expressions'
+gViolenceWarningTexts = 0x0021F060;
+// src: BEHAVIOUR own2_f2.c: requests voice archive member n for voice slot id and records it
+request_voice_member = 0x001B9C10; // type:func
+// src: BEHAVIOUR own4_f2.c: count_text_cells for other encodings, a per-glyph count for UTF-8
+count_text_cells_by_encoding = 0x001B6350; // type:func
+// src: BEHAVIOUR string pit_tex\cockpit.tex: pictures 0x2600-0x2603 from one packed file
+load_cockpit_pictures = 0x001D8EC0; // type:func
+// src: BEHAVIOUR string pit_tex\select.tex: pictures under ids 0x4200 up
+load_select_pictures = 0x001D9290; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of BRIGHTNESS ADJUST screen text (strings read from the disc)
+get_brightness_screen_text = 0x001C1C20; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of SOUND SETTINGS screen text (strings read from the disc)
+get_sound_settings_text = 0x001C1C60; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of SAVE/LOAD screen text (strings read from the disc)
+get_save_load_settings_text = 0x001C1C80; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of ': ad-lib', ': cancel/dash', ': confirm/attack' (strings read from the disc)
+get_button_hint_text = 0x001C1D60; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of the options list with 'end game' (strings read from the disc)
+get_in_game_options_text = 0x001C1D80; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of scenario play data: clear counts, fastest time (strings read from the disc)
+get_character_log_scenario_text = 0x001C1E00; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of battle and cooperation data (strings read from the disc)
+get_character_log_battle_text = 0x001C1E20; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of scenario achievement items heading (strings read from the disc)
+get_character_log_achievement_text = 0x001C1E40; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of obtained SP item data heading (strings read from the disc)
+get_character_log_sp_item_text = 0x001C1E60; // type:func
+// src: BEHAVIOUR own2_f2.c: one step of the DNAS data check, applies the update patches that pass (its own comment)
+step_dnas_data_check = 0x001DD9C0; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of CHARACTER LOG, SINGLE PLAY DATA, NETWO
+get_character_log_menu_text = 0x001C1E80; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of HDD SETTING screen text (strings read 
+get_hdd_settings_text = 0x001C1CA0; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of the options menu's item names (OPTIONS
+get_options_menu_text = 0x001C1BC0; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of SCREEN ADJUST screen text (strings rea
+get_screen_adjust_text = 0x001C1C40; // type:func
+// src: BEHAVIOUR own2_f2.c: gives a new game state its opening flags
+set_new_game_flags = 0x001B0300; // type:func
+// src: BEHAVIOUR include/drawlist.h: DrawList.unkA4 is the no-shadow switch; the function stores its argume
+set_text_no_shadow = 0x001B5030; // type:func

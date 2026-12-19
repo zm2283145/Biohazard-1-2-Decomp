@@ -38,7 +38,7 @@ typedef struct {
     s16 value, frame, in, out;
 } KeyS3;                /* 0x13 */
 
-extern u8 *D_0023BA10;          /* the current motion's data */
+extern u8 *gMotionData;          /* the current motion's data */
 
 s16 flFCVSeekFcurveKeyLinear(MotionChannel *c, KeyF1 **a, KeyF1 **b, s16 at, f32 frame);
 s16 flFCVSeekFcurveKeyHermite(MotionChannel *c, KeyF2 **a, KeyF2 **b, s16 at, f32 frame);
@@ -54,7 +54,9 @@ f32 flFCVGetValueLinearShort(f32 frame, MotionChannel *c, s16 *state);
 f32 flFCVGetValueHermiteShort(f32 frame, MotionChannel *c, s16 *state);
 f32 flFCVGetValueComplexShort(f32 frame, MotionChannel *c, s16 *state);
 
-/* The channel's value at frame. */
+/* flFCVGetValue2: Capcom's low-level library, animation curve get value 2.
+   The channel's value at frame.
+   Both games. */
 // src: MH1-SYM 0x00170240
 f32 flFCVGetValue2(f32 frame, MotionChannel *c, s16 *state) {
     f32 v;
@@ -82,7 +84,9 @@ f32 flFCVGetValue2(f32 frame, MotionChannel *c, s16 *state) {
     return v;
 }
 
-/* Float keys {value, frame}, linear. */
+/* flFCVGetValueLinear: Capcom's low-level library, animation curve get value linear.
+   Float keys {value, frame}, linear.
+   Both games. */
 // src: MH1 0x00170300
 f32 flFCVGetValueLinear(f32 frame, MotionChannel *c, s16 *state) {
     KeyF1 *a = NULL;
@@ -95,7 +99,9 @@ f32 flFCVGetValueLinear(f32 frame, MotionChannel *c, s16 *state) {
     return flFCVFcurveInterpolateLinear(frame, a->value, a->frame, b->value, b->frame);
 }
 
-/* Float keys {value, frame, in, out}, with tangents. */
+/* flFCVGetValueHermite: Capcom's low-level library, animation curve get value hermite.
+   Float keys {value, frame, in, out}, with tangents.
+   Both games. */
 // src: MH1 0x00170390
 f32 flFCVGetValueHermite(f32 frame, MotionChannel *c, s16 *state) {
     KeyF2 *a = NULL;
@@ -108,7 +114,9 @@ f32 flFCVGetValueHermite(f32 frame, MotionChannel *c, s16 *state) {
     return flFCVFcurveInterpolateHermite(frame, a->value, a->frame, a->out, b->value, b->frame, b->in);
 }
 
-/* Float keys, each linear (0x10000) or with tangents (0x20000). */
+/* flFCVGetValueComplex: Capcom's low-level library, animation curve get value complex.
+   Float keys, each linear (0x10000) or with tangents (0x20000).
+   Both games. */
 // src: MH1 0x00170420
 f32 flFCVGetValueComplex(f32 frame, MotionChannel *c, s16 *state) {
     KeyF3 *a = NULL;
@@ -127,7 +135,9 @@ f32 flFCVGetValueComplex(f32 frame, MotionChannel *c, s16 *state) {
     return 0.0f;
 }
 
-/* 16-bit keys, linear. */
+/* flFCVGetValueLinearShort: Capcom's low-level library, animation curve get value linear short.
+   16-bit keys, linear.
+   Both games. */
 // src: MH1 0x00170500
 f32 flFCVGetValueLinearShort(f32 frame, MotionChannel *c, s16 *state) {
     KeyS1 *a = NULL;
@@ -140,7 +150,9 @@ f32 flFCVGetValueLinearShort(f32 frame, MotionChannel *c, s16 *state) {
     return flFCVFcurveInterpolateLinear(frame, a->value, a->frame, b->value, b->frame);
 }
 
-/* 16-bit keys, with tangents. */
+/* flFCVGetValueHermiteShort: Capcom's low-level library, animation curve get value hermite short.
+   16-bit keys, with tangents.
+   Both games. */
 // src: MH1 0x001705B0
 f32 flFCVGetValueHermiteShort(f32 frame, MotionChannel *c, s16 *state) {
     KeyS2 *a = NULL;
@@ -153,7 +165,9 @@ f32 flFCVGetValueHermiteShort(f32 frame, MotionChannel *c, s16 *state) {
     return flFCVFcurveInterpolateHermite(frame, a->value, a->frame, a->out, b->value, b->frame, b->in);
 }
 
-/* 16-bit keys, each linear (0x10000) or with tangents (0x20000). */
+/* flFCVGetValueComplexShort: Capcom's low-level library, animation curve get value complex short.
+   16-bit keys, each linear (0x10000) or with tangents (0x20000).
+   Both games. */
 // src: MH1 0x00170680
 f32 flFCVGetValueComplexShort(f32 frame, MotionChannel *c, s16 *state) {
     KeyS3 *a = NULL;
@@ -173,10 +187,11 @@ f32 flFCVGetValueComplexShort(f32 frame, MotionChannel *c, s16 *state) {
 }
 
 /* Finds the keys around frame: a the one at or before it, b the next (NULL when frame is on a or
-   outside the keys). Starts from key at (where the last lookup ended) and returns where it is. */
+   outside the keys). Starts from key at (where the last lookup ended) and returns where it is.
+   Both games. */
 // src: MH1 0x001707E0
 s16 flFCVSeekFcurveKeyLinear(MotionChannel *c, KeyF1 **a, KeyF1 **b, s16 at, f32 frame) {
-    KeyF1 *k = (KeyF1 *)(c->keys + (u32)D_0023BA10);
+    KeyF1 *k = (KeyF1 *)(c->keys + (u32)gMotionData);
 
     *a = NULL;
     *b = NULL;
@@ -217,10 +232,11 @@ s16 flFCVSeekFcurveKeyLinear(MotionChannel *c, KeyF1 **a, KeyF1 **b, s16 at, f32
     }
 }
 
-/* Finds the two float keys around a frame in a Hermite curve, starting the search from the last position. */
+/* Finds the two float keys around a frame in a Hermite curve, starting the search from the last position.
+   Both games. */
 // src: MH1 0x00170940
 s16 flFCVSeekFcurveKeyHermite(MotionChannel *c, KeyF2 **a, KeyF2 **b, s16 at, f32 frame) {
-    KeyF2 *k = (KeyF2 *)(c->keys + (u32)D_0023BA10);
+    KeyF2 *k = (KeyF2 *)(c->keys + (u32)gMotionData);
 
     *a = NULL;
     *b = NULL;
@@ -261,10 +277,11 @@ s16 flFCVSeekFcurveKeyHermite(MotionChannel *c, KeyF2 **a, KeyF2 **b, s16 at, f3
     }
 }
 
-/* Finds the two float keys around a frame in a complex curve, starting the search from the last position. */
+/* Finds the two float keys around a frame in a complex curve, starting the search from the last position.
+   Both games. */
 // src: MH1 0x00170AA0
 s16 flFCVSeekFcurveKeyComplex(MotionChannel *c, KeyF3 **a, KeyF3 **b, s16 at, f32 frame) {
-    KeyF3 *k = (KeyF3 *)(c->keys + (u32)D_0023BA10);
+    KeyF3 *k = (KeyF3 *)(c->keys + (u32)gMotionData);
 
     *a = NULL;
     *b = NULL;
@@ -305,10 +322,11 @@ s16 flFCVSeekFcurveKeyComplex(MotionChannel *c, KeyF3 **a, KeyF3 **b, s16 at, f3
     }
 }
 
-/* Finds the two 16-bit keys around a frame in a linear curve, starting the search from the last position. */
+/* Finds the two 16-bit keys around a frame in a linear curve, starting the search from the last position.
+   Both games. */
 // src: MH1 0x00170C10
 s16 flFCVSeekFcurveKeyLinearShort(MotionChannel *c, KeyS1 **a, KeyS1 **b, s16 at, f32 frame) {
-    KeyS1 *k = (KeyS1 *)(c->keys + (u32)D_0023BA10);
+    KeyS1 *k = (KeyS1 *)(c->keys + (u32)gMotionData);
 
     *a = NULL;
     *b = NULL;
@@ -349,10 +367,11 @@ s16 flFCVSeekFcurveKeyLinearShort(MotionChannel *c, KeyS1 **a, KeyS1 **b, s16 at
     }
 }
 
-/* Finds the two 16-bit keys around a frame in a Hermite curve, starting the search from the last position. */
+/* Finds the two 16-bit keys around a frame in a Hermite curve, starting the search from the last position.
+   Both games. */
 // src: MH1 0x00170DA0
 s16 flFCVSeekFcurveKeyHermiteShort(MotionChannel *c, KeyS2 **a, KeyS2 **b, s16 at, f32 frame) {
-    KeyS2 *k = (KeyS2 *)(c->keys + (u32)D_0023BA10);
+    KeyS2 *k = (KeyS2 *)(c->keys + (u32)gMotionData);
 
     *a = NULL;
     *b = NULL;
@@ -393,10 +412,11 @@ s16 flFCVSeekFcurveKeyHermiteShort(MotionChannel *c, KeyS2 **a, KeyS2 **b, s16 a
     }
 }
 
-/* Finds the two 16-bit keys around a frame in a complex curve, starting the search from the last position. */
+/* Finds the two 16-bit keys around a frame in a complex curve, starting the search from the last position.
+   Both games. */
 // src: MH1 0x00170F30
 s16 flFCVSeekFcurveKeyComplexShort(MotionChannel *c, KeyS3 **a, KeyS3 **b, s16 at, f32 frame) {
-    KeyS3 *k = (KeyS3 *)(c->keys + (u32)D_0023BA10);
+    KeyS3 *k = (KeyS3 *)(c->keys + (u32)gMotionData);
 
     *a = NULL;
     *b = NULL;

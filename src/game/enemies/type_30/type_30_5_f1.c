@@ -12,10 +12,11 @@ void spawn_linked_effects_72_73_74(Thing *t);
 void switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(Thing *t, s32 motion);
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
 
-/* Starts motion 0x10 with linked effects, then moves the actor to action 4, substate 3 when the animation ends. */
+/* Starts motion 0x10 with linked effects, then moves the actor to action 4, substate 3 when the animation ends.
+   File 1 only. */
 void tick_actor_60bd20_primary_four_effect(Thing *o) {
-    o->unk32 = 0xFF;
-    o->unkC94 |= 0x201;
+    o->noHitTimer = 0xFF;
+    o->enemyFlags |= 0x201;
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
@@ -30,10 +31,11 @@ void tick_actor_60bd20_primary_four_effect(Thing *o) {
     }
 }
 
-/* Starts motion 0x13 with linked effects, then moves the actor to action 4, substate 7 when the animation ends. */
+/* Starts motion 0x13 with linked effects, then moves the actor to action 4, substate 7 when the animation ends.
+   File 1 only. */
 void tick_actor_60bd20_primary_effect(Thing *o) {
-    o->unk32 = 0xFF;
-    o->unkC94 |= 0x201;
+    o->noHitTimer = 0xFF;
+    o->enemyFlags |= 0x201;
     switch (o->act[2]) {
     case 0:
         o->act[2]++;

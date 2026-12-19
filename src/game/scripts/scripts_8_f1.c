@@ -1,5 +1,5 @@
 /* FILE 1 ONLY | game > scripts > scripts_8_f1.c */
-/* The room's NPCs (survivors and such): 0x1170-byte objects from the pool D_003E8230, placed
+/* The room's NPCs (survivors and such): 0x1170-byte objects from the pool gNpcPool, placed
    from the 64 NPC records D_003614F0. */
 
 #define D_0023AE88_IS_ARRAY
@@ -19,7 +19,7 @@ typedef struct {
     u8 active;          /* 0x00 */
     u8 scenario;        /* 0x01 */
     u8 unk2[2];
-    u16 model;          /* 0x04: its NPC model (D_006E2490) */
+    u16 model;          /* 0x04: its NPC model (gNpcModelTable) */
     u8 mark;            /* 0x06: put a map mark on it */
     u8 flags;           /* 0x07: 1 placed, 8 ..., 0x10 ... */
     f32 pos[3];         /* 0x08 */
@@ -48,7 +48,9 @@ typedef struct {
 
 extern NpcRecord D_003614F0[0x40];
 
-/* Script op: the NPCs of model args[0] hold item args[1] (if they carry it). */
+/* script_op_select_object_resource_candidate: room script command, select object resource.
+   Script op: the NPCs of model args[0] hold item args[1] (if they carry it).
+   File 1 only. */
 s32 script_op_select_object_resource_candidate(u32 *args) {
     s8 model = *(s8 *)&args[0];
     s32 i;
@@ -64,7 +66,7 @@ s32 script_op_select_object_resource_candidate(u32 *args) {
         if (r->active != 0 && r->model == model) {
             for (k = 0; k < 4; k++) {
                 s = r->unk4C[k];
-                if (s != 0 && id == D_003967D0[s].unk6) {
+                if (s != 0 && id == gRoomItems[s].itemId) {
                     r->item = s;
                     return 0;
                 }

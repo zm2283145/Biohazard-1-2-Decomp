@@ -27,7 +27,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 | `flPlayMotionExSI` | Poses root's layer id at frame |
 | `pose_layer_bones_at_frame` | Poses the bones of layer id from b on (its later siblings and their children too) from their motions at frame |
 | `sample_whole_node_tree_tail_adapter` | Poses b's whole tree at frame |
-| `func_00192BD0` | Poses layer id of root's tree at frame |
+| `Anim_PoseLayer` | Poses layer id of root's tree at frame |
 | `compute_node_matrix_at_time` | The matrix m of a node at time: v gets its scale, rotation and translation (the bind pose's, bind, with the channels track animates); last keeps each channel's ... |
 | `pose_all_bones_at_frame` | Poses b's whole tree (every bone, from its motion) at frame: pose_layer_bones_at_frame without the layer test |
 | `bind_motion_offsets_to_nodes` | Puts motion on every node of root's tree, whatever its layer |
@@ -39,7 +39,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 
 | Function | What it does |
 |---|---|
-| `func_00192FC0` | Applies func_00193000 to the first bone of a layer, if the layer exists |
+| `save_motion_layer_pose` | Applies save_layer_pose to the first bone of a layer, if the layer exists |
 
 ### [anim_curve.c](anim_curve.c)
 
@@ -52,7 +52,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 
 | Function | What it does |
 |---|---|
-| `Anim_ChunkKeySize` | The bytes the keys of chunk's curve records take once converted (Anim_ConvertKeys) |
+| `Anim_ChunkKeySize` | The bytes the keys of chunk's curve records take once converted |
 
 ### [chardata.c](chardata.c)
 
@@ -60,7 +60,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 |---|---|
 | `move_pos_by_angle` | Moves pos by dist along angle (0x10000 per turn) around y, from the direction D_00358BB8 |
 | `get_char_data_base` | Looks up the character data blocks' address and keeps it in D_0023BCD0 |
-| `func_00347340` | Loads o's data block (players by character, NPCs, enemies whose type has one); other types: just file D_00358310[table][index] |
+| `Character_LoadDataBlock` | Loads o's data block (players by character, NPCs, enemies whose type has one); other types: just file D_00358310[table][index] |
 | `func_00347580` | An empty function in the original |
 | `attach_char_data_block` | Points o's model at data block i |
 | `func_00347040` | How far v sits off the camera's view, as two shares (sideways and up) of a turn, each scaled by x / y, fractional part kept |
@@ -69,26 +69,26 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 
 | Function | What it does |
 |---|---|
-| `set_default_msg_attributes` | The render state models are loaded under |
+| `set_model_load_render_state` | The render state models are loaded under |
 | `select_actor_texture_list` | The character's textures |
-| `prepare_area_member_update_aux` | The held item's model (only for characters whose kind has one) |
-| `prepare_actor_main_model_record` | The character's model |
+| `reserve_held_item_model_slot` | The held item's model (only for characters whose kind has one) |
+| `load_character_model` | The character's model |
 | `load_model_by_file_name` | Loads a model by its file name (build_texture_file_name; id -1: the current texture id base): the .AMO file sets the model up (1), the .AHI file its motion (2) |
 | `build_model_from_raw_sections` | Sets a model up from its data (and its motion, when there is one) |
-| `func_001D4E00` | Loads kind's motion set file into its place unless it is already filled |
-| `libsnap_send_op04_create_slot` | Sets up the render states and creates a snapshot slot under asset key 0x2000 |
-| `send_op0b_small` | Sets up the render states and loads the small model for a slot into the model at t + 0x70 |
-| `queue_stream_request_2a00_if_online` |  |
-| `construct_object_bank_key_2A00` | The room's object model (objS%02d, textures 0x2A00) |
-| `load_room_geometry_files` | The room's geometry: loose files (textures first, buffered 0/1) |
-| `load_room_object_resources` | Loads the models and textures of a room's objects, or the saved ones when the session flag is set |
-| `send_member_op3_aux` | Load the model of what a character holds into that character's slot |
+| `load_character_motion_set_if_empty` | Loads kind's motion set file into its place unless it is already filled |
+| `load_scenario_effects` | Loads the scenario's effects model (ef%02d) and data file (efdata%02d.bin) into the effects slot (key 0x2000) |
+| `load_slot_small_model` | Sets up the render states and loads the small model for a slot into the model at t + 0x70 |
+| `load_room_object_textures` | Loads the room's object textures (asset key 0x2A00) when the game reads loose files, not archives |
+| `load_room_object_model` | The room's object model (objS%02d, textures 0x2A00) |
+| `load_room_texture_list` | Loads the room's texture list from loose files into buffer a or b; load_room_objects loads the rest |
+| `load_room_objects` | Loads the models and textures of a room's objects, or the saved ones when the session flag is set |
+| `load_held_item_model` | Load the model of what a character holds into that character's slot |
 | `room_collision_load_adapter` | Loads a room's paired data files (collision data) |
-| `func_001D1490` | Loads the model of a held item, its textures already cached for the room's enemies or NPCs; 1 when it was built |
-| `build_and_send_list_screen_msg` | Sets up the screen that lists the files: its model and picture in the work area after the frame's buffers |
-| `send_op08_message` | Loads model n (by number, or by name when the named files are in use) into its slot, then its picture file |
+| `load_held_item_model_file` |  |
+| `load_file_list_screen_model` | Sets up the screen that lists the files: its model and picture in the work area after the frame's buffers |
+| `load_object_model_with_pictures` | Loads model n (by number, or by name when the named files are in use) into its slot, then its picture file |
 
-Drafts that do not match the game yet: `load_room_script_and_event_data`, `load_paired_data_files`.
+Drafts that do not match the game yet: `load_room_effects`, `load_room_collision_files`.
 
 ### [chunk.c](chunk.c)
 
@@ -123,12 +123,12 @@ Drafts that do not match the game yet: `load_room_script_and_event_data`, `load_
 | `GetModelDataAHI` | Returns the data of model chunk n, or NULL |
 | `plGetInitMotionSetSizeFromAHI` | Returns the bytes the initial pose of one bone tree needs: 0x40 per model plus a 0x10-byte header |
 | `plCreateInitMotionSetFromAHI` | Builds root's skeleton in out; hdr gets out's header with word 2 pointing at out |
-| `plAMOGetModelAttribute` | Copies a model's 18-word attribute block out of an AMO file; -1 when the model has none, -2 when its version is not 1 |
+| `plAMOGetModelAttribute` | Copies a model's draw states (the 18-word block, 0x48 bytes) out of an AMO file; -1 when the model has none, -2 when its version is not 1 |
 | `plAMOGetModelNum` | Returns how many models an AMO file holds |
 | `plAMOGetMaterialNum` | Returns how many materials an AMO file holds |
-| `tlv_entryA_payload_ptr` | Returns the data of material n of an AMO file, or NULL when there is none |
+| `plAMOGetMaterialData` | Returns the data of material n of an AMO file, or NULL when there is none |
 | `plAMOGetTextureData` | Returns the pixel data of texture n in a model file, or NULL when it is missing |
-| `plAMOGetMaterialListNum` | Mesh n's bone id count |
+| `plAMOGetMaterialListNum` | The number of entries in mesh n's material list (chunk 0x50000); 0 when it has none |
 | `GetFileHeadAMO` | Returns the file header of a model file (the file itself) |
 | `SearchDirectoryAMO` | 0 when f has a child chunk of the type, else -1 |
 | `GetSubDataAMO` | f's n-th child chunk of the type, or its n-th child of any type for type -1; NULL when there is none |
@@ -147,7 +147,7 @@ Drafts that do not match the game yet: `load_room_script_and_event_data`, `load_
 | `GetVertexColorAMOModelMesh` | Color n |
 | `GetWeightNumAMOModelMesh` | Vertex n's weight count (each vertex: {count, count \* {bone, weight}}) |
 | `GetWeightAMOModelMesh` | Vertex n's k-th weight ({bone, weight}) |
-| `resource_entry_lookup_typed` | Mesh n of the file, converted (only type 4 meshes; 3, 6, 7, 8 are skipped) |
+| `plAMOCreateClayFromImage` | Mesh n of the file, converted (only type 4 meshes; 3, 6, 7, 8 are skipped) |
 | `ConvertModelMeshAMO` | Converts a model mesh to mesh output data, as a plain or a weighted (skinned) model |
 | `CheckMaterialChangeAMO` | 1 when the strips' indices aren't all the same as strip 0's first |
 
@@ -164,7 +164,7 @@ Drafts that do not match the game yet: `ConvertModelMeshAMO_WeightModel`, `Conve
 | `texset_deref_with_flags` | Lets go of a texture slot for mode |
 | `texset_bulk_clear_by_flags` | Lets go of every texture slot of group (-1: all) for mode |
 | `texset_free_contained_handles` | Releases the asset handles held by a texture set (up to six, ended by -1) |
-| `load_model_textures` | Loads a model's textures (up to 7 from its list file; from the archive in the release) |
+| `load_model_textures` | Loads a model's textures: up to 7 from its list file (from the archive in the release) |
 | `modelcache_deref_with_flags` | Lets go of a model slot for mode |
 | `modelcache_find_free_slot` | Returns the first unused slot of the 16 cached enemy models, or NULL when all are in use |
 | `modelcache_decref_and_free` | Drops one reference to a cached enemy model and releases its parts and motions when none are left |
@@ -172,29 +172,29 @@ Drafts that do not match the game yet: `ConvertModelMeshAMO_WeightModel`, `Conve
 | `copy_model_state_buffer` | Gives an object's model a copy of a slot's (only the parts with shared) |
 | `modelcache_bulk_clear_by_flags` | Lets go of every model slot of group (-1: all) for mode |
 | `load_enemy_model_and_textures` | Loads model id with textures tex (or takes the slots that have them) for owner (NULL: just keep them loaded); flags 0x80000000 the scenario holds them, ... |
-| `mark_null_model_acquisition` | The same, held by the scenario when it is for no object |
-| `fill_cached_model_geometry` |  |
-| `actors_share_common_element` | Whether two models share a part group |
-| `roster_id_present_in_any_group` | Whether a scenario model shares part groups with m |
-| `member_list_intersects_active_group_dup` | The same test as roster_id_present_in_any_group, a second copy in the original |
-| `group_slot_free_by_ids` | Motion buffers |
-| `group_table_free_all` | Frees every enemy motion slot in use (there are four) |
-| `group_slot_find_empty` | Returns the first unused enemy motion slot, or NULL when all four are in use |
-| `group_slot_find_by_id_pair` | Finds the loaded enemy motion slot with the given type and kind |
-| `group_slot_find_by_id` | Finds the loaded enemy motion slot with the given type, whatever its kind |
-| `group_roster_update_by_id` | A copy of type's motions |
+| `acquire_model_and_textures` | The same, held by the scenario when it is for no object |
+| `load_cached_model_files` |  |
+| `models_share_part_group` | Whether two models share a part group |
+| `scenario_model_shares_part_group` | Whether a scenario model shares part groups with m |
+| `scenario_model_shares_part_group_twin` | The same test as scenario_model_shares_part_group, a second copy in the original |
+| `free_enemy_motion_slot` | Motion buffers |
+| `release_all_enemy_motion_slots` | Frees every enemy motion slot in use (there are four) |
+| `find_empty_enemy_motion_slot` | Returns the first unused enemy motion slot, or NULL when all four are in use |
+| `find_enemy_motion_slot` | Finds the loaded enemy motion slot with the given type and kind |
+| `find_enemy_motion_slot_by_type` | Finds the loaded enemy motion slot with the given type, whatever its kind |
+| `copy_enemy_motion_slot` | A copy of type's motions |
 | `load_enemy_motion_variant` | Loads type's motion file kind into a free buffer |
-| `member_id_present_in_any_group_roster` | Whether a motion handle is in a buffer |
-| `collect_state1_entity_ids` | What the scenario holds now: model kinds, texture kinds and motion buffers {type, kind} |
-| `collect_state2_entity_ids` | The model and texture ids of the entries in group 2 |
-| `reconcile_state2_roster` | Releases the models and texture sets that neither the area's characters nor the room itself need |
-| `broadcast_state2_members` | The scenario's NPC models (texture ids 0x1400..) |
-| `construct_room_descriptor_model` | A model of enemy type n (kind 0) or NPC type n (kind 1, D_00357E60), variant sub, into slot (textures from 0x1200/0x1300 + slot \* 4); shared models (D_0023BB98 ... |
-| `decode_roster_grid8_state2` | Decodes a motion roster file in the 500-entry layout and marks it as state 2 |
+| `enemy_motion_is_cached` | Whether a motion handle is in a buffer |
+| `collect_enemy_cache_ids` | What the scenario holds now: model kinds, texture kinds and motion buffers {type, kind} |
+| `collect_npc_cache_ids` | The model and texture ids of the entries in group 2 |
+| `release_unused_npc_models` | Releases the models and texture sets that neither the area's characters nor the room itself need |
+| `load_room_npc_models` | The scenario's NPC models (texture ids 0x1400..) |
+| `load_thing_slot_model` | A model of enemy type n (kind 0) or NPC type n (kind 1, D_00357E60), variant sub, into slot (textures from 0x1200/0x1300 + slot \* 4); shared models (D_0023BB98 ... |
+| `decode_enemy_extra_motions` | Decodes a motion roster file in the 500-entry layout and marks it as state 2 |
 | `owner_with_model` | A record pool owner: the model number above the owner kind |
-| `send_room_member_op` | Loads an NPC's model into its slot and starts its animation; kind 1 also gets the held item |
+| `load_slot_character_model` | Loads an NPC's model into its slot; kind 1 also gets the held item |
 
-Drafts that do not match the game yet: `reconcile_mode1_asset_caches`.
+Drafts that do not match the game yet: `reconcile_enemy_asset_caches`.
 
 ### [keyframe.c](keyframe.c)
 
@@ -234,7 +234,7 @@ Drafts that do not match the game yet: `flPS2GetClaySize`, `flPS2ConvClayData`, 
 | Function | What it does |
 |---|---|
 | `Model_Setup` | Sets up model entry from its mesh hdr: picks the VU1 program, sizes and allocates its data, builds the VIF and part packets and collects the textures |
-| `Model_ReadHeader` | Rebuilds the mesh hdr from model entry's copy of the file (Model_Create): its 36-byte header, with strips and verts pointed into the copy (the strips at +0x30, ... |
+| `Model_ReadHeader` | Rebuilds the mesh hdr from model entry's copy of the file: its 36-byte header, with strips and verts pointed into the copy (the strips at +0x30, the vertices ... |
 | `Model_BuildPartPackets` | The DMA packets of the n parts mat[] of model e (flPS2SetMaterialData, a step of gModelPktSteps[prog] bytes each) from dst, closed by an END tag |
 | `Model_CollectTextures` | The textures of e: partTex[i] = the texture of part i's material, tex[] the distinct ones |
 
@@ -243,7 +243,7 @@ Drafts that do not match the game yet: `flPS2GetClaySize`, `flPS2ConvClayData`, 
 | Function | What it does |
 |---|---|
 | `ModelFile_GetPartList` | The list in MODEL_CHUNK_MTX_LIST of part partIdx of modelFile (a mesh part) into out: the count, then the entries as s16 |
-| `ModelFile_GetPart` | Part partIdx of modelFile, or NULL. The bound test lets partIdx equal the count |
+| `ModelFile_GetPart` | Part partIdx of modelFile, or NULL. The test against the count lets partIdx equal the count, but that is harmless: ModelChunk_Get with MODEL_CHUNK_ANY refuses ... |
 | `ModelFile_GetMat` | Material matIdx's chunk in modelFile, or NULL (as ModelFile_GetPart) |
 | `ModelFile_GetTex` | Texture texIdx's chunk in modelFile, or NULL (as ModelFile_GetPart) |
 | `ModelFile_GetPartMats` | The words of MODEL_CHUNK_PART_MATS of part partIdx of modelFile into outMatIds; 1, or 0 |
@@ -262,39 +262,39 @@ Drafts that do not match the game yet: `flPS2GetClaySize`, `flPS2ConvClayData`, 
 
 | Function | What it does |
 |---|---|
-| `decode_roster_into_grid20` | Motion file: {u16 count, u16 per, ...} then the groups at 8 |
-| `decode_dual_roster_grids20` |  |
+| `decode_motion_file_20_groups` | Motion file: {u16 count, u16 per, ...} then the groups at 8 |
+| `decode_player_motion_file` |  |
 | `load_common_player_motion_once` | Loads the common player motion file the first time it is needed |
-| `load_character_motion_banks` | File 2 loads only the character set's own motions |
+| `load_character_motion_banks` |  |
 | `load_scenario_motion_table` | The room's motions |
 | `convert_raw_curve_set` | Builds a motion set from a raw animation curve file |
-| `stream_decode_loop` | Loads the code of the room's enemy types |
-| `pack_raw_model_forest` | The skeleton of a motion file's root 0 |
-| `load_model_archive` | The model's skeleton from its motion file (kept in memory of its own), and a 0x190-byte block per bone for it |
-| `finalize_model_archive` | Blocks for the model's second set too |
-| `model_load_dispatch_by_id` | Set a model's motion up by its texture id range: characters (0x1800-, 0x2000-, 0x2100-, 0x2400-), things 0x2A00-, others the plain way |
-| `precompute_root_matrix_caches` | The room objects' bones (a skeleton root each): for each, its root bone's id and the world and bind-pose matrices of the bones under it |
-| `build_root_palette_index_lists` | Builds, for each body part of a character, its root bone id and the list of bone ids it holds |
-| `load_model_records_single` | Models 0x2100-0x23FF: the world matrices of root 0's numbered bones (unk174) into Options.unk68 |
-| `decode_member_grid_8row` | Another motion file layout: up to 8 groups {count, offset of count motion offsets}; group k's motions go to anims[base + k \* stride + i] |
-| `decode_roster_into_grid8` | That file: {u16 count, u16 per, ...}, the groups at 8 |
-| `load_demo_motion_triple` | Loads the demo characters' three motion files: room's and a's set, its second, and the third |
+| `load_enemy_type_sounds` | Loads the sounds of the room's enemy types |
+| `create_init_motion_set` | The skeleton of a motion file's root 0 |
+| `load_model_skeleton` | The model's skeleton from its motion file (kept in memory of its own), and a 0x190-byte block per bone for it |
+| `load_model_skeleton_second_set` | Blocks for the model's second set too |
+| `load_model_motion_by_id` | Set a model's motion up by its texture id range: characters (0x1800-, 0x2000-, 0x2100-, 0x2400-), things 0x2A00-, others the plain way |
+| `load_object_model_skeletons` | The room objects' bones (a skeleton root each): for each, its root bone's id and the world and bind-pose matrices of the bones under it |
+| `load_body_part_bone_ids` | Builds, for each body part of a character, its root bone id and the list of bone ids it holds |
+| `load_effects_bone_matrices` | Models 0x2100-0x23FF: the world matrices of root 0's numbered bones (unk174) into Options.unk68 |
+| `decode_motion_groups_8` | Another motion file layout: up to 8 groups {count, offset of count motion offsets}; group k's motions go to anims[base + k \* stride + i] |
+| `decode_motion_file_8_groups` | That file: {u16 count, u16 per, ...}, the groups at 8 |
+| `load_demo_motions` | Loads the demo characters' three motion files: room's and a's set, its second, and the third |
 | `func_001D5100` | Empty function |
 | `func_001D50F0` | Empty function |
 | `load_demo_bg_motion` | Reads the file D_00238490 names for (a, b) into the work buffer and decodes it into D_48C070 |
 
-Drafts that do not match the game yet: `construct_sparse_motion_rows`, `precompute_rooted_skeleton_matrices`, `func_001DA1F0`.
+Drafts that do not match the game yet: `decode_motion_groups_20`, `load_door_skeleton_matrices`, `load_model_picture_sets`.
 
 ### [skel.c](skel.c)
 
 | Function | What it does |
 |---|---|
-| `func_00346810` | Each frame, for the eight player slots in play: puts the skeleton at the player's position and scale, poses it from its motion and puts the items in its hands |
-| `func_00346900` | The same for each NPC in play, with one item in hand |
-| `func_00346990` | The same for each enemy thing in play, with the extra work some kinds need (the floor-height adjustment, the kind 0x38 effect, File 2's kinds 0x0F and 0x2A) |
-| `func_00346AD0` | One character's skeleton (when it is active) |
-| `func_00346B90` | The character's point at 0x1AC through its matrix, into 0x1CC |
-| `func_00346B30` | Poses o's skeleton from its matrix (0x50) and its motion |
+| `Players_PoseSkeletons` | Each frame, for the eight player slots in play: puts the skeleton at the player's position and scale, poses it from its motion and puts the items in its hands |
+| `Npcs_PoseSkeletons` | The same for each NPC in play, with one item in hand |
+| `Enemies_PoseSkeletons` | The same for each enemy thing in play, with the extra work some kinds need (the floor-height adjustment, the kind 0x38 effect, File 2's kinds 0x0F and 0x2A) |
+| `Character_PoseSkeleton` | One character's skeleton (when it is active) |
+| `Character_TurnSphereCentre` | The character's point at 0x1AC through its matrix, into 0x1CC |
+| `Actor_PoseSkeleton` | Poses o's skeleton from its matrix (0x50) and its motion |
 
 ### [skeleton.c](skeleton.c)
 
@@ -329,12 +329,12 @@ Drafts that do not match the game yet: `construct_sparse_motion_rows`, `precompu
 
 | Function | What it does |
 |---|---|
-| `test_actor_resource_byte6_nonzero` | Tells whether byte 6 of the actor's resource definition is set |
-| `read_actor_resource_signed_byte7` | Returns the variant byte of the actor's resource definition |
+| `test_thing_def_flag_nonzero` | Tells whether byte 6 of the actor's resource definition is set |
+| `read_thing_variant_signed` | Returns the variant byte of the actor's resource definition |
 | `init_room_sound_records_and_cue` | Sets the room's up to four sounds up from the room data, and the reverb; hangs when a sound's kind has no function |
 | `service_active_room_sounds` | Once a frame: runs the function of each of the room's sounds |
 | `clear_one_room_sound_work_record` | Clears one 0x3C-byte room sound work record |
-| `request_room_sound_variants_clear_pool` | Leaving the room: the sounds that don't loop play their end, then all are cleared |
+| `end_room_sounds_and_clear` | Leaving the room: the sounds that don't loop play their end, then all are cleared |
 | `copy_sound_source_position` | Where an object is, by its type: the position of types 0-3 and 9, type 5's at 0x70; 0 (and zeros) for the rest |
 
 ### [vu1_headers.c](vu1_headers.c)

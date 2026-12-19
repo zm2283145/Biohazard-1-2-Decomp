@@ -12,9 +12,8 @@
 #include "ver.h"
 #include "gamedecl.h"
 #include "vu0.h"
-#include "actor_step.h"
 
-extern ItemSlot D_003967D0[];
+extern ItemSlot gRoomItems[];
 
 s16 Char_GetHeldWeaponKind(void *o);
 void Char_SaveStart(DrawObjFull *o);
@@ -73,7 +72,7 @@ typedef struct {
     u8 pad550[0xCA8 - 0x550];
     u16 unkCA8;                 /* 0xCA8: the weapon in hand */
 } MotionActor;
-void request_actor_sound_on_primary_animation_frame_crossing_candidate(s32 frame, MotionActor *t, s32 sound, s32 range, f32 speed);
+void Enemy_PlaySoundAtFrame(s32 frame, MotionActor *t, s32 sound, s32 range, f32 speed);
 
 /* The slot update message: the slot, whether it is set, and how often it was set. */
 typedef struct {
@@ -87,9 +86,9 @@ typedef struct {
     u8 tail[0x28];
 } ClaimMsg;
 
-extern u8 D_0048AE20[];
-extern s16 D_0048AE30[];
-extern s16 D_0048AE70[];
+extern u8 gClaimHolders[];
+extern s16 gClaimTimes[];
+extern s16 gClaimCounts[];
 s32 is_session_submode_1_or_2(void);
 void func_001AF000(s32 type, void *msg, s32 a, s32 b);
 
@@ -99,11 +98,11 @@ typedef struct {
     void *parts[16];
 } PartTable;
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
-void release_render_work_child_matrix_records_candidate(Obj250L *e);
-void func_00620530(Obj250L *e);
+void Effect_ReleaseParts(Obj250L *e);
+s32 Effect_Free(Obj250L *p);
 s8 evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment(Obj250L *e, void *part, s16 id, s16 arg);
 extern Thing *D_0023BE00;
-extern Thing *D_0023BE04;
+extern Thing *gNpcList;
 extern Thing *D_00386BA0[];
 
 typedef struct {
@@ -124,7 +123,7 @@ void Npc_WalkTo(Npc *n, f32 *pos);
 f32 Char_GetDistance(void *a, void *b);
 void pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, u8 kind);
 void advance_class64_script_phase(Npc *n);
-void func_005F3C90(Npc *n);
+void Npc_FindWantedTarget(Npc *n);
 
 typedef struct {
     Vec3 v[5];
@@ -133,15 +132,16 @@ typedef struct {
 extern Pos5 D_006FB800;
 
 /* Combines two held items: a recipe that applies at once is done on the spot, anything else starts the combine action
-   on the actor. Returns 1 when nothing further is waiting, 0 when the action started. */
+   on the actor. Returns 1 when nothing further is waiting, 0 when the action started.
+   File 1 only. */
 s32 combine_items(DrawObjFull *o, u8 first, u8 second) {
     s32 kind;
     u8 pending;
 
-    if (D_003967D0[first].active == 0) {
+    if (gRoomItems[first].active == 0) {
         return 1;
     }
-    if (D_003967D0[second].active == 0) {
+    if (gRoomItems[second].active == 0) {
         return 1;
     }
     kind = Item_GetCombineKind(first, second) & 0xFF;
@@ -155,7 +155,7 @@ s32 combine_items(DrawObjFull *o, u8 first, u8 second) {
             remove_actor_inventory_reference_and_detach_selected_instances_candidate(o, second);
             break;
         }
-        o->unkCA8 = Char_GetHeldWeaponKind(o);
+        o->weaponKind = Char_GetHeldWeaponKind(o);
         return 1;
     }
     pending = classify_ordered_resource_pair_deferred_action_and_reorder_id_bytes_candidate(o, &first, &second);
@@ -165,7 +165,7 @@ s32 combine_items(DrawObjFull *o, u8 first, u8 second) {
         return 1;
     }
 
-    o->unk54F = 0x1C;
+    o->motionKind = 0x1C;
     o->act[0] = 1;
     o->act[1] = 0x40;
     o->act[2] = 0;
@@ -178,17 +178,18 @@ s32 combine_items(DrawObjFull *o, u8 first, u8 second) {
 }
 
 /* Starts a scripted actor's motion on its first step and advances it afterwards, applying a pending second track
-   motion. */
+   motion.
+   File 1 only. */
 void initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion(DrawObjFull *o) {
     s32 pending;
     ScriptedView *v = (ScriptedView *)o;
 
-    o->unk54A |= 0x17;
+    o->moveFlags |= 0x17;
     switch (v->step) {
     case 0:
         v->step++;
-        o->unk54F = 0x14;
-        o->unkBA8 = 1.0f;
+        o->motionKind = 0x14;
+        o->motionSpeed = 1.0f;
         o->motions[0] = o->unkB40 == 1 ? D_0048D990 : D_004B9AF0;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
@@ -201,220 +202,225 @@ void initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_mot
         break;
     }
     pending = v->pendingTrack;
-    if (pending != 0 && o->unk54D != 1) {
+    if (pending != 0 && o->form != 1) {
         configure_actor_animation_track_candidate(o, D_0048CD00, (s16)pending, 2, 0.0f, 0.0f);
         v->pendingTrack = 0;
     }
 }
 
-/* (empty) */
+/* (empty)
+   File 1 only. */
 void func_0064A660(void) {
 }
 
-/* Calls advance_face_motion_weights_and_apply_node_matrices_candidate. */
+/* Calls advance_face_motion_weights_and_apply_node_matrices_candidate.
+   File 1 only. */
 void func_0064A6E0(void) {
     advance_face_motion_weights_and_apply_node_matrices_candidate();
 }
 
-/* Plays the sounds of the primary motions of the 67d440 actor family as their listed frames pass. */
+/* Plays the sounds of the primary motions of the 67d440 actor family as their listed frames pass.
+   File 1 only. */
 void request_sound_crossings_for_primary_clip67d440_family_candidate(MotionActor *t, f32 speed) {
-    switch ((u16)t->layers[0].frame) {
+    switch ((u16)t->layers[0].motion) {
     case 0x68:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0, t, 8, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x40, t, 8, 2, speed);
+        Enemy_PlaySoundAtFrame(0, t, 8, 2, speed);
+        Enemy_PlaySoundAtFrame(0x40, t, 8, 2, speed);
         break;
     case 0x69:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x46, t, 8, 2, speed);
+        Enemy_PlaySoundAtFrame(0x46, t, 8, 2, speed);
         break;
     case 0x96:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xA, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1A, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x3A, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0xA, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x1A, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x3A, t, 0, 2, speed);
         break;
     case 0x97:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x14, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x20, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x2A, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x36, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x40, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x50, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x5C, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x14, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x20, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x2A, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x36, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x40, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x50, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x5C, t, 0, 2, speed);
         break;
     case 0x98:
     case 0x99:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(8, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x12, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x20, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x2C, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(8, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x12, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x20, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x2C, t, 0, 2, speed);
         break;
     case 0x9A:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xA, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x16, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x22, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0xA, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x16, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x22, t, 0, 2, speed);
         break;
     case 0x9B:
     case 0x9C:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(6, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xC, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x18, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x20, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(6, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0xC, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x18, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x20, t, 0, 2, speed);
         break;
     case 0x9E:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(4, t, 2, 0, speed);
+        Enemy_PlaySoundAtFrame(4, t, 2, 0, speed);
         break;
     case 0x9D:
     case 0x9F:
     case 0xA0:
     case 0xA1:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(2, t, 3, 0, speed);
+        Enemy_PlaySoundAtFrame(2, t, 3, 0, speed);
         break;
     case 0xA2:
     case 0xA5:
     case 0xA7:
     case 0xA9:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0, t, 0xE, 0, speed);
+        Enemy_PlaySoundAtFrame(0, t, 0xE, 0, speed);
         break;
     case 0xA4:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0, t, 2, 0, speed);
+        Enemy_PlaySoundAtFrame(0, t, 2, 0, speed);
         break;
     case 0xAB:
     case 0xAC:
     case 0xAD:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x14, t, 2, 0, speed);
+        Enemy_PlaySoundAtFrame(0x14, t, 2, 0, speed);
         break;
     case 0xAE:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x10, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1A, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x22, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x30, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x3C, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x42, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x10, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x1A, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x22, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x30, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x3C, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x42, t, 0, 2, speed);
         break;
     case 0xC8:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xA, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x18, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x24, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x2E, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x3A, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0xA, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x18, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x24, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x2E, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x3A, t, 0, 2, speed);
         break;
     case 0xC9:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x10, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1A, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x24, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x2E, t, 0, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x3C, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x10, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x1A, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x24, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x2E, t, 0, 2, speed);
+        Enemy_PlaySoundAtFrame(0x3C, t, 0, 2, speed);
         break;
     case 0xFA:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(6, t, 0xA, 0, speed);
+        Enemy_PlaySoundAtFrame(6, t, 0xA, 0, speed);
         break;
     case 0xFC:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x38, t, 2, 0, speed);
+        Enemy_PlaySoundAtFrame(0x38, t, 2, 0, speed);
         break;
     case 0xFD:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x28, t, 0xC, 0, speed);
+        Enemy_PlaySoundAtFrame(0x28, t, 0xC, 0, speed);
         break;
     case 0x136:
     case 0x141:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(4, t, 4, 0, speed);
+        Enemy_PlaySoundAtFrame(4, t, 4, 0, speed);
         break;
     case 0x137:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1A, t, 2, 0, speed);
+        Enemy_PlaySoundAtFrame(0x1A, t, 2, 0, speed);
         break;
     case 0x138:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x22, t, 4, 0, speed);
+        Enemy_PlaySoundAtFrame(0x22, t, 4, 0, speed);
         break;
     case 0x139:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x14, t, 2, 0, speed);
+        Enemy_PlaySoundAtFrame(0x14, t, 2, 0, speed);
         break;
     case 0x13B:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xA, t, 7, 0, speed);
+        Enemy_PlaySoundAtFrame(0xA, t, 7, 0, speed);
         break;
     case 0x13C:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x46, t, 7, 0, speed);
+        Enemy_PlaySoundAtFrame(0x46, t, 7, 0, speed);
         break;
     case 0x192:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x32, t, 0xC, 0, speed);
+        Enemy_PlaySoundAtFrame(0x32, t, 0xC, 0, speed);
         break;
     case 0x196:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(4, t, 0xA, 0, speed);
+        Enemy_PlaySoundAtFrame(4, t, 0xA, 0, speed);
         break;
     case 0x1F6:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1E, t, 0xC, 0, speed);
+        Enemy_PlaySoundAtFrame(0x1E, t, 0xC, 0, speed);
         break;
     case 0x1FE:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0, t, 0xA, 0, speed);
+        Enemy_PlaySoundAtFrame(0, t, 0xA, 0, speed);
         break;
     }
 }
 
-/* Claims or releases a player's timed slot and, in a running session, sends the new state to the other players. */
+/* Claims or releases a player's timed slot and, in a running session, sends the new state to the other players.
+   File 1 only. */
 void claim_timed_slot(s32 slot, s32 set, s16 time, u8 owner) {
     ClaimMsg msg;
     u8 *claimed;
     u8 held;
 
-    if (is_session_submode_1_or_2() == 1 && is_idle() == 0) {
+    if (is_session_submode_1_or_2() == 1 && is_session_offline() == 0) {
         if (set != 0) {
-            held = D_0048AE20[slot];
-            if (held != 0xFF && held != D_0048BF7D[0]) {
-                D_0048AE30[slot] = 0;
+            held = gClaimHolders[slot];
+            if (held != 0xFF && held != gGamePlayerNo[0]) {
+                gClaimTimes[slot] = 0;
             }
-            D_0048AE30[slot] = time;
-            D_0048AE70[slot]++;
+            gClaimTimes[slot] = time;
+            gClaimCounts[slot]++;
         } else {
-            D_0048AE30[slot] = time;
+            gClaimTimes[slot] = time;
         }
         msg.slot = slot;
         msg.kind = 2;
         msg.size = 8;
         msg.type = 3;
         msg.set = set;
-        msg.count = D_0048AE70[slot];
+        msg.count = gClaimCounts[slot];
         func_001AF000(5, &msg, 1, 4);
         return;
     }
     if (set != 0) {
-        claimed = &D_0048AE20[slot];
+        claimed = &gClaimHolders[slot];
         held = *claimed;
         if (held != 0xFF && held != owner) {
-            D_0048AE30[slot] = 0;
+            gClaimTimes[slot] = 0;
             return;
         }
         *claimed = owner;
         return;
     }
-    D_0048AE20[slot] = 0xFF;
+    gClaimHolders[slot] = 0xFF;
 }
 
 /* Tick of an effect that follows a matrix and carries parts: copies the followed matrix, applies the offset, restarts
-   when asked and evaluates the parts' scalar tracks until its lifetime (counted down by two) runs out. */
+   when asked and evaluates the parts' scalar tracks until its lifetime (counted down by two) runs out.
+   File 1 only. */
 void tick_follow_effect(Obj250L *e) {
     Mat44 m;
     PartTable *pt;
     s32 i;
 
-    if (e->unk8[0] == 0) {
-        e->unk8[0] = 1;
-        e->unk1 = 1;
+    if (e->act[0] == 0) {
+        e->act[0] = 1;
+        e->visible = 1;
     }
     if (e->unk23C & 1) {
-        e->unk50 = *(Mat44 *)e->target;
+        e->mtxCopy = *(Mat44 *)e->target;
         if (e->unk23C & 8) {
             flmatInit((f32 *)&m);
             func_00340310(*(s16 *)e->unk90, e->unk92, *(s16 *)e->unk94, (f32 *)&m);
-            flmatMul33_2((f32 *)&e->unk50, (f32 *)&m);
+            flmatMul33_2((f32 *)&e->mtxCopy, (f32 *)&m);
         }
-        flvecApplyMat33(e->ofs, (f32 *)&e->unkC0[0x18], (f32 *)&e->unk50);
+        flvecApplyMat33(e->ofs, (f32 *)&e->unkC0[0x18], (f32 *)&e->mtxCopy);
     }
-    if (e->unkE < 0 && (e->unk23C & 2)) {
-        e->unkE = e->unk240;
-        e->unk10 = 0;
+    if (e->timer1 < 0 && (e->unk23C & 2)) {
+        e->timer1 = e->unk240;
+        e->timer2 = 0;
     }
     pt = (PartTable *)e->partIds;
-    if (e->unkE < 0) {
+    if (e->timer1 < 0) {
         if (!(e->unk23C & 4)) {
-            release_render_work_child_matrix_records_candidate(e);
-            func_00620530(e);
+            Effect_ReleaseParts(e);
+            Effect_Free(e);
         }
     } else {
         for (i = 0; i < e->nparts; i++) {
@@ -423,13 +429,14 @@ void tick_follow_effect(Obj250L *e) {
             e->unkF4[i] = evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment(
                 e, pt->parts[i], id, e->unk23E);
         }
-        e->unkE -= 2;
-        e->unk10 += 2;
+        e->timer1 -= 2;
+        e->timer2 += 2;
     }
 }
 
 /* Takes one thing out of the room's thing list, queues it in D_00386BA0 (up to 10) and clears its 0x1170 bytes,
-   keeping its kind. Returns 0 when the queue is full. */
+   keeping its kind. Returns 0 when the queue is full.
+   File 1 only. */
 s32 func_006511E0(Thing *t) {
     u8 kind;
 
@@ -439,13 +446,13 @@ s32 func_006511E0(Thing *t) {
     kind = t->kind;
     D_00386BA0[D_0023BDFC] = t;
     D_0023BDFC++;
-    if (D_0023BE04 == t) {
+    if (gNpcList == t) {
         if (t->next == NULL) {
             D_0023BE00 = NULL;
-            D_0023BE04 = NULL;
+            gNpcList = NULL;
         } else {
             t->next->prev = NULL;
-            D_0023BE04 = t->next;
+            gNpcList = t->next;
         }
         memset(t, 0, 0x1170);
         t->kind = kind;
@@ -453,7 +460,7 @@ s32 func_006511E0(Thing *t) {
     } else if (D_0023BE00 == t) {
         if (t->prev == NULL) {
             D_0023BE00 = NULL;
-            D_0023BE04 = NULL;
+            gNpcList = NULL;
         } else {
             t->prev->next = NULL;
             D_0023BE00 = t->prev;
@@ -471,109 +478,118 @@ s32 func_006511E0(Thing *t) {
 }
 
 /* Marks the actor's record (D_003614F0) with flags 9, clears the action bytes and the held state, and selects the
-   script start from the byte-0x1040 word: 0x28 for 9, 0x14 for 6, 0 otherwise. */
+   script start from the byte-0x1040 word: 0x28 for 9, 0x14 for 6, 0 otherwise.
+   File 1 only. */
 void initialize_command_state_one(Npc *n) {
     Actor78F *a;
 
     a = &D_003614F0[n->slot];
     a->flags |= 9;
-    n->unkFD0[3] = 0;
-    n->unkFD0[2] = 0;
-    n->unkFD0[1] = 0;
-    n->unkFD0[0] = 0;
+    n->scriptStep[3] = 0;
+    n->scriptStep[2] = 0;
+    n->scriptStep[1] = 0;
+    n->scriptStep[0] = 0;
     n->act[0] = 0;
     n->act[1] = 0;
     n->act[2] = 0;
     n->act[3] = 0;
-    n->unkFB8[0] = 0;
-    n->unkFB7 = 0;
-    n->unkFCF = 1;
-    if (!(n->unkBA0 & 0x80000)) {
-        if (n->unkFB7 != 0) {
+    n->wayStep[0] = 0;
+    n->way = 0;
+    n->state = 1;
+    if (!(n->status & 0x80000)) {
+        if (n->way != 0) {
             n->act[0] = 0;
             n->act[1] = 0;
             n->act[2] = 0;
             n->act[3] = 0;
-            n->unkFB8[0] = 0;
+            n->wayStep[0] = 0;
         }
-        n->unkFB7 = 0;
+        n->way = 0;
         n->visible = 1;
     }
     switch (n->unk1040[0]) {
     case 3:
     default:
-        n->unk1150 = 0;
+        n->phase = 0;
         break;
     case 6:
-        n->unk1150 = 0x14;
+        n->phase = 0x14;
         break;
     case 9:
-        n->unk1150 = 0x28;
+        n->phase = 0x28;
         break;
     }
 }
 
-/* Sets the NPC's command state to 2, shows it and runs its related record retry sequence. */
+/* Sets the NPC's command state to 2, shows it and runs its related record retry sequence.
+   File 1 only. */
 void enter_command_state_two(Npc *n) {
-    n->unkFCF = 2;
+    n->state = 2;
     n->visible = 1;
     tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
 }
 
-/* Calls tick_actor_saved_transform_restore_sequence_candidate with its arguments. */
+/* Calls tick_actor_saved_transform_restore_sequence_candidate with its arguments.
+   File 1 only. */
 void tail_enter_command_625930_without(Npc *n) {
     tick_actor_saved_transform_restore_sequence_candidate(n);
 }
 
-/* Calls tick_actor_route_endpoint_and_room_transfer_sequence_candidate with its arguments. */
+/* Calls tick_actor_route_endpoint_and_room_transfer_sequence_candidate with its arguments.
+   File 1 only. */
 void tail_enter_command_625c50_from_6bda50(Npc *n) {
     tick_actor_route_endpoint_and_room_transfer_sequence_candidate(n);
 }
 
-/* Calls poll_actor_command_transition_and_route_primary_state_candidate with its arguments. */
+/* Calls poll_actor_command_transition_and_route_primary_state_candidate with its arguments.
+   File 1 only. */
 void tail_enter_command_625670_from_6bda50(Npc *n) {
     poll_actor_command_transition_and_route_primary_state_candidate(n);
 }
 
-/* Runs the NPC's related record retry sequence. */
+/* Runs the NPC's related record retry sequence.
+   File 1 only. */
 void tail_route_actor_motion_10a4_from_6bda50(Npc *n) {
     tick_actor_related_record_retry_sequence_candidate(n, (NpcCycle *)((u8 *)n + 0x10A4));
 }
 
-/* (empty) */
+/* (empty)
+   File 1 only. */
 void actor_6bda50_command_state_four_noop(Npc *n) {
 }
 
-/* Moves an NPC's script on one phase and clears its sub-phase state. */
+/* Moves an NPC's script on one phase and clears its sub-phase state.
+   File 1 only. */
 void advance_class64_script_phase(Npc *n) {
-    n->unkFD0[0] = 0;
-    n->unk1150++;
-    n->unkFD0[2] = 0;
-    n->unkFD0[3] = 0;
+    n->scriptStep[0] = 0;
+    n->phase++;
+    n->scriptStep[2] = 0;
+    n->scriptStep[3] = 0;
 }
 
 /* Puts the actor in action 2, mode 9 and, when its partner is within 300 units, tells the others and moves the
-   script on. */
+   script on.
+   File 1 only. */
 void select_motion_nine(Npc *n) {
     DrawObjFull *p;
 
-    switch (n->unkFD0[2]) {
+    switch (n->scriptStep[2]) {
     case 0:
-        if (n->unkFB7 != 9) {
+        if (n->way != 9) {
             n->act[0] = 2;
             n->act[1] = 0;
             n->act[2] = 0;
             n->act[3] = 0;
-            n->unkFB8[0] = 0;
+            n->wayStep[0] = 0;
         }
         n->visible = 1;
-        n->unkFB7 = 9;
-        n->unkFCD = 8;
-        n->unkFD0[2]++;
+        n->way = 9;
+        n->findKind = 8;
+        n->scriptStep[2]++;
     case 1:
-        func_005F3C90(n);
-        p = n->unk1024;
-        if (p != NULL && !(300.0f <= Char_GetDistance(n, p->unk38))) {
+        Npc_FindWantedTarget(n);
+        p = n->found;
+        if (p != NULL && !(300.0f <= Char_GetDistance(n, p->pos))) {
             pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 1);
             advance_class64_script_phase(n);
         }
@@ -582,7 +598,8 @@ void select_motion_nine(Npc *n) {
 }
 
 /* Walks to one of five fixed script positions chosen by idx; when within 100 units, publishes the
-   transition message and advances the class 64 script phase. */
+   transition message and advances the class 64 script phase.
+   File 1 only. */
 void steer_motion_seven(Npc *n, s32 idx) {
     Pos5 p = D_006FB800;
     GoalView *g = (GoalView *)n;
@@ -591,15 +608,15 @@ void steer_motion_seven(Npc *n, s32 idx) {
     g->goal.y = p.v[idx].y;
     g->goal.z = p.v[idx].z;
     Npc_WalkTo(n, (f32 *)&p.v[idx]);
-    if (!(n->unkBA0 & 0x80000)) {
-        if (n->unkFB7 != 7) {
+    if (!(n->status & 0x80000)) {
+        if (n->way != 7) {
             n->act[0] = 0;
             n->act[1] = 0;
             n->act[2] = 0;
             n->act[3] = 0;
-            n->unkFB8[0] = 0;
+            n->wayStep[0] = 0;
         }
-        n->unkFB7 = 7;
+        n->way = 7;
         n->visible = 1;
     }
     /* match: the guard is written `100.0f > distance` (c.le.s with the constant first, branch over the calls);
@@ -612,7 +629,8 @@ void steer_motion_seven(Npc *n, s32 idx) {
 }
 
 /* Walks to the fixed script position (D_006FB840); within 100 units it publishes the transition message and advances
-   the class 64 script phase. */
+   the class 64 script phase.
+   File 1 only. */
 void steer_motion_two(Npc *n) {
     Vec3 p = D_006FB840;
     GoalView *g = (GoalView *)n;
@@ -622,15 +640,15 @@ void steer_motion_two(Npc *n) {
     g->goal.y = p.y;
     g->goal.z = p.z;
     Npc_WalkTo(n, (f32 *)&p);
-    if (!(n->unkBA0 & 0x80000)) {
-        if (n->unkFB7 != 2) {
+    if (!(n->status & 0x80000)) {
+        if (n->way != 2) {
             n->act[0] = 0;
             n->act[1] = 0;
             n->act[2] = 0;
             n->act[3] = 0;
-            n->unkFB8[0] = 0;
+            n->wayStep[0] = 0;
         }
-        n->unkFB7 = 2;
+        n->way = 2;
         n->visible = 1;
     }
     if (100.0f > Char_GetDistance(n, &g->goal)) {
@@ -640,48 +658,8 @@ void steer_motion_two(Npc *n) {
     }
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 1 only. */
 s32 return_zero_o2_terminal_adapter(void) {
     return 0;
-}
-
-#define SET_NPC_WAY_F1(n, w) \
-    do { \
-        if (!((n)->status & 0x80000)) { \
-            if ((n)->way != (w)) { \
-                (n)->act[0] = 0; \
-                (n)->act[1] = 0; \
-                (n)->act[2] = 0; \
-                (n)->act[3] = 0; \
-                (n)->wayStep[0] = 0; \
-            } \
-            (n)->way = (w); \
-            (n)->visible = 1; \
-        } \
-    } while (0)
-
-/* Starts movement way 8 with request 0x640 when the NPC's 0x114C flag is set, then returns to way 0 once done. */
-void Npc_StepMotionEightIdle(Thing *t) {
-    Npc *n = (Npc *)t;
-
-    switch (n->scriptStep[2]) {
-    case 0:
-        if (n->unk_113D[0xF] != 0) {
-            n->scriptStep[2] = 1;
-            n->scriptRequest = 0x640;
-            n->demoQueued = 1;
-            n->scriptKind = 1;
-            SET_NPC_WAY_F1(n, 8);
-            pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 1);
-        } else {
-            SET_NPC_WAY_F1(n, 0);
-        }
-        break;
-    case 1:
-        if (n->scriptKind == 0) {
-            n->scriptStep[2]++;
-            SET_NPC_WAY_F1(n, 0);
-        }
-        break;
-    }
 }

@@ -10,7 +10,8 @@ typedef struct {
     s32 t;
 } KeyPair;
 
-/* Linear interpolation over n (value, time) pairs at time t; past the last pair it returns the last value and sets *end. */
+/* Linear interpolation over n (value, time) pairs at time t; past the last pair it returns the last value and sets *end.
+   File 1 only. */
 f32 evaluate_float_time_pairs_linear_and_mark_end_candidate(KeyPair *k, s32 t, s32 n, s32 *end) {
     s32 i;
     s32 j;

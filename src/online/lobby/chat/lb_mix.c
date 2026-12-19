@@ -6,13 +6,15 @@
  * belongs to the item mixing menu. */
 #include "capcom/common_9.h"
 
-extern s8 D_0062E777[];             /* set while the chat window is shown (func_005A7CE0) */
+extern s8 D_0062E777[];             /* set while the chat window is shown (run_chat_line) */
 
-void Lb_shop_tag_init(void);
+void clear_chat_log(void);
 
-/* Closes the chat window and clears its lines. */
+/* Lb_mix_init_member: lobby code from Monster Hunter, mix set up member.
+   Closes the chat window and clears its lines.
+   Both games. */
 // src: MH1 0x00535240
 void Lb_mix_init_member(void) {
     D_0062E777[0] = 0;
-    Lb_shop_tag_init();
+    clear_chat_log();
 }

@@ -12,21 +12,21 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `func_006631B0` | Empties the table of figures and the four work areas beside it, and their counters |
+| `Crowd_ClearFigures` | Empties the table of figures and the four work areas beside it, and their counters |
 
-### [crowd_f1.c](crowd_f1.c)
+### [crowd_figures_f1.c](crowd_figures_f1.c)
 
 **File 1 only.**
 
 | Function | What it does |
 |---|---|
-| `tick_simple_component_sinusoidal_x_displacements` | Sways every figure of enemy t along x, by a sine of its phase |
-| `func_00663240` | Takes the next of the 32 figures, cleared and with its type set; NULL when all are used |
+| `Crowd_SwayFigures` | Sways every figure of the crowd along x, by a sine of its phase |
+| `Crowd_TakeFigure` | Takes the next of the 32 figures, cleared and with its type set; NULL when all are used |
 
-### [crowd_2_f1.c](crowd_2_f1.c)
+### [crowd_update_f1.c](crowd_update_f1.c)
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `tick_table_sway_actor`.
+Drafts that do not match the game yet: `Crowd_Update`.
 
 Made by `tools/signs.py`.

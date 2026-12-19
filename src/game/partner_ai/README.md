@@ -40,7 +40,6 @@ Drafts that do not match the game yet: `AngleRad`, `send_partner_near_enemy`.
 
 | Function | What it does |
 |---|---|
-| `refresh_eight_single_actor_status_snapshots_candidate` | Every player's per-frame AI inputs: what changed since last frame and whether it is in danger (unk1077) |
 | `reevaluate_goal_from_weights` | The partner picks what to think about (set_single_actor_goal_and_clear_nested_state_candidate's step) when it may: the urgent cases first, then its strongest ... |
 | `test_single_actor_goal_interruption_mask` | Whether something in `mask` happened that should stop the partner's thinking step (0: it is busy and can't be stopped) |
 | `dispatch_goal_with_reentry` | A partner's thinking: its steps until one says stop |
@@ -73,6 +72,22 @@ Drafts that do not match the game yet: `AngleRad`, `send_partner_near_enemy`.
 | `update_partner_frame` | A partner's frame: its controls cleared, then (unless paused or held) its AI drives them (File 2's copy of ... |
 | `run_partner_step_0b` | The partner's thinking step 0xB: waits for unkFF8 to clear, then picks by 0xCBE |
 
+### [danger_f1.c](danger_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Players_UpdateDanger` | Each frame, for every player: notes whether its ad-lib changed, keeps last frame's motion, health level and virus level, and sets its danger flag from the ... |
+
+### [danger_f2.c](danger_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Players_UpdateDanger` | Each frame, for every player: notes whether its ad-lib changed, keeps last frame's motion, health level and virus level, and sets its two danger flags |
+
 ### [fighting_plans.c](fighting_plans.c)
 
 | Function | What it does |
@@ -90,7 +105,7 @@ Drafts that do not match the game yet: `AngleRad`, `send_partner_near_enemy`.
 | `run_policy_cat1_bucket1` | The same with another state 0x32 |
 | `run_policy_cat1_random` | The same, timed: states 0x32/0x96/0xA0 pick 0x33 or 0x34 at random |
 | `run_policy_fallback_bucket3` | Thinking step: timed; goes straight to step 0xC8 when select_single_reference_state_five_task lets it |
-| `run_policy_cat2_bucket1` | Thinking step: when test_actor_current_player_target_score_against_class_threshold_candidate lets it at the watched character, step 0xC8 |
+| `run_policy_cat2_bucket1` | Thinking step: when Enemy_IsInterestedInPlayerTarget lets it at the watched character, step 0xC8 |
 | `run_policy_cat3_bucket0` | Thinking step: idle (mode 0), state 0x32 by run_nested_random_cond12_16 |
 | `run_policy_cat5_bucket0` | Thinking step: idle (mode 0), the attack states by run_nested_target_relation_conds |
 | `run_policy_cat5_bucket1` | The same as run_policy_cat5_bucket0 |
@@ -157,7 +172,7 @@ Drafts that do not match the game yet: `ZoneAtHeight`, `find_nearest_kind7_zone`
 | `eft01_set` | The same with the caller's kind |
 | `single_task_step_route_mode_zero_thunk` | eft01_set kind 0 |
 | `single_task_step_route_mode_one_thunk` | eft01_set kind 1 |
-| `func_007E0410` | eft01_set kind 2 |
+| `Partner_FightStepKind2` | eft01_set kind 2 |
 | `single_task_step_request_823040_and_wait` | Sub-step: start_route_to_unvisited_link, then wait for poll_navigation_status |
 | `task_step_reference_target_action6` | Sub-step: watch the nearest thing and attack it (step 6) once, or five times with flag 8 |
 | `task_step_action4_1_or_5_units_alt` | Sub-step: one attack (five with flag 8) through step 4 |
@@ -173,14 +188,6 @@ Drafts that do not match the game yet: `ZoneAtHeight`, `find_nearest_kind7_zone`
 | `alt_task_resume_waypoint_a` | Sub-step: moving step 2 until poll_navigation_status gives a result |
 | `alt_task_resume_waypoint_b` | The same |
 | `alt_task_resume_waypoint_c` | The same |
-
-### [fighting_steps_f1.c](fighting_steps_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `em07_local_init` | eft01_set kind 2: one of the partner's fighting steps (File 2's is func_007E0410) |
 
 ### [finding_the_way.c](finding_the_way.c)
 
@@ -215,14 +222,14 @@ Drafts that do not match the game yet: `ZoneAtHeight`, `find_nearest_kind7_zone`
 |---|---|
 | `roll_random_counter_times_30` | A random wait: 1-hi (at least lo) half-seconds, in frames |
 | `run_reference_state_goal` | Thinking step following the first player, by unkFFF as maintain_reference_interaction by unk100B: walks to it (to select_position_node_query_mode's place when ... |
-| `run_flag8_reference_nav_goal` | The partner's step to the player's place: every 90 frames counts unkFFC[1] up (queue_single_actor_reaction_from_policy 4 once it has), starts toward the ... |
+| `run_flag8_reference_nav_goal` | The partner's step to the player's place: every 90 frames counts unkFFC[1] up (Partner_QueueAdLib 4 once it has), starts toward the player's nearest place when ... |
 | `func_00823FF0` | Thinking step: go to a place (0: pick and set off, 1: on the way, 2: wait there) |
 | `run_reference_offset_follow_goal` | @bug: mask is not set when unk1000[0] has just run out; test_single_actor_goal_interruption_mask gets what the register held |
 | `run_room_wander_follow_goal` | The partner's step to the player: starts for a place in its own room, or for the player's nearest place from another room; walks there, giving up when the ... |
 | `maintain_reference_interaction` | Following step toward the first player, by unk100B: 0 (and others) while the status 8 holds, 1 while that player is in action 0x30 with flag 0x1000000, 2 while ... |
 | `run_single_actor_timed_local_wander_goal` | Thinking step: wait, walk to another of the room's places (not unk100C), and repeat until the step's time (unk1000[1]) is used up or something calls for ... |
 | `turn_actor_toward_reference_actor` | While in our room (not action 0x3B): turns until it faces away enough from player 0 |
-| `run_state3b_reaction_goal` | Thinking step while down (action 0x3B): every 180 frames (first after 10) queue_single_actor_reaction_from_policy 2, then 3 |
+| `run_state3b_reaction_goal` | Thinking step while down (action 0x3B): every 180 frames (first after 10) Partner_QueueAdLib 2, then 3 |
 
 ### [following_and_waiting_f2.c](following_and_waiting_f2.c)
 
@@ -256,7 +263,7 @@ Drafts that do not match the game yet: `classify_single_node_reverse_edge_action
 | `request_reference_facing_669340` | Fetching step: (0) goes to the first player while it faces it, until Char_StartPickUp stops asking for item unk1090, (1) once the item's owner isn't that ... |
 | `select_single_character_seven_item_for_other_actor_candidate` | Which item the partner obj (a medic, 7) would use on player: its own healing item (slot 0x1C, item 0x131) when the player is in danger with health under that ... |
 | `request_reference_facing_669270` | Moving step: admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate (action 0x15) facing player 0 |
-| `run_single_reference_request_6694c0` | Moving step: admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate on player 0 (action 0x12) with queue_single_actor_reaction_from_policy ... |
+| `run_single_reference_request_6694c0` | Moving step: admit_target_actor_resource_use_set_turn_delta_and_apply_effect_candidate on player 0 (action 0x12) with Partner_QueueAdLib 0xC |
 | `run_char_reference_item_goal` | The partner's step following the player: walks to it while it can (select_single_character_seven_item_for_other_actor_candidate), waits near it (within 80) for ... |
 
 ### [helping_the_player_f2.c](helping_the_player_f2.c)
@@ -269,6 +276,14 @@ Drafts that do not match the game yet: `classify_single_node_reverse_edge_action
 | `run_partner_bring_item_step` | The partner's step bringing the lead his item (unk10AC): walks to him (and back to where he was), waits within 200, and hands over; gives up when the lead is ... |
 
 Drafts that do not match the game yet: `pick_partner_item_for_request`.
+
+### [partner_items_f2.c](partner_items_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `Partner_ChooseCapsuleMedicine` | Which item the partner loads an empty capsule shooter with: the hemostat when the player bleeds, else the recovery medicine when the player's health is at or ... |
 
 ### [partner_zone_tables_f1.c](partner_zone_tables_f1.c)
 
@@ -283,7 +298,7 @@ Drafts that do not match the game yet: `pick_partner_item_for_request`.
 | Function | What it does |
 |---|---|
 | `plan_single_inventory_keep_or_replace` | With no room for item: which of the partner's items to give up for it |
-| `take_item_into_slot` | Takes item into a free slot (Char_AddItem), or character 6's extra slots; with none free first gives up one of its own it need not keep (the last usable one) |
+| `Partner_TakeItem` | Takes item into a free slot (Char_AddItem), or character 6's extra slots; with none free first gives up one of its own it need not keep (the last usable one) |
 | `classify_single_item_combine_or_consume` | Whether the partner wants item: for an item with flag 2, 2 (and \*at) when it has a stack of it that isn't full; for flag 4 (a cure), 1 when it helps what ails ... |
 | `does_cure_help_partner` | 1 when a cure (item flag 4) helps what ails the partner (bleeding, status 1, the virus level, or health under its character's share) |
 | `find_weapon_taking_ammo` | For ammunition (item flags 0xC02): when the weapon picked from what the partner holds takes it (Item_GetCombineKind 1, 7, 0xC or 0x16), 2 with the weapon in ... |
@@ -333,25 +348,17 @@ Drafts that do not match the game yet: `S32Val`, `classify_item_capacity_or_comb
 
 Drafts that do not match the game yet: `choose_weighted_admitted_room_node`, `estimate_actor_travel_units`, `collect_matching_region_objects`, `select_position_node_query_mode`.
 
-### [talking.c](talking.c)
+### [talking_f1.c](talking_f1.c)
+
+**File 1 only.**
 
 | Function | What it does |
 |---|---|
-| `queue_single_actor_reaction_from_policy` | Queues a remark (what, 0-12) for the partner, by chance: 0x109A frames on, it says 0x1099 |
-| `func_00822EC0` | Rolls a percent chance: unless mine, the character's D_0023B908 (scaled down when either is in danger); else D_0023B910, once per room (unk107C), 1 when it ... |
+| `Partner_QueueAdLib` | Queues the ad-lib for a situation, by the chance (in 100) for the partner's character |
 
 ### [talking_f2.c](talking_f2.c)
 
 **File 2 only.**
-
-| Function | What it does |
-|---|---|
-| `get_partner_reaction_to_item` | How a partner reacts to the lead's item (0xFF: not): 0xF at low health, 0x10-0x11 by status, 0x12 by unkBAC against the lead's D_00728500 |
-| `say_partner_line` | The partner says kind's line (unkB98 6 has a second set): with none left, first reloads the item that gives it; sound, when set, plays after |
-| `get_partner_advice_for_item` | What the first player is told about item (its D_003967F4 count 0 or less) by status and health |
-| `update_player_remarks` | Once a frame, every player: remembers its states and sets what it has to say (f2_unk1094) |
-| `roll_partner_request_kind` | Whether the partner takes up kind k about other, by chance (D_007F15E0, scaled by its two flags); kind 3 once per room |
-| `make_partner_remark` | Has the partner make remark id (bit 0x80: remark 9 straight away), by chance for its character and danger level; with a gesture (7) when the entry's kind asks |
 
 ### [using_items.c](using_items.c)
 

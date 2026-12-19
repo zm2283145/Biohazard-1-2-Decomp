@@ -6,14 +6,15 @@
 #include "item.h"
 #include "gamedecl.h"
 
-/* Counts the items with the given id that lie in the given room: in use, with flag 1 and carried by nobody. */
+/* Counts the items with the given id that lie in the given room: in use, with flag 1 and carried by nobody.
+   File 2 only. */
 s8 func_0058AC30(u8 room, u16 id) {
     s8 n = 0;
     s32 i;
-    ItemSlot *it = D_003967D0;
+    ItemSlot *it = gRoomItems;
 
     for (i = 0; i < 256; i++, it++) {
-        if (it->active != 0 && it->owner == 0 && (it->flags & 1) && (u8)it->unk1 == room && it->unk6 == id &&
+        if (it->active != 0 && it->owner == 0 && (it->flags & 1) && (u8)it->room == room && it->itemId == id &&
             it->owner == 0) {
             n++;
         }

@@ -1,7 +1,7 @@
 /* FILE 1 ONLY | game > items > room items > room_items_f1.c */
-/* GAME.BIN: File 1's seven copies of one function: each runs release_render_work_child_matrix_records_candidate
+/* GAME.BIN: File 1's seven copies of one function: each runs Effect_ReleaseParts
    (effects.c)
-   and then func_00620530 (pools.c) on the object given, the shape of a matched decomp.me scratch
+   and then Effect_Free (pools.c) on the object given, the shape of a matched decomp.me scratch
    (decomp.me/scratch/27Fn0). */
 
 #include "common.h"
@@ -38,7 +38,8 @@ void flSetRenderState(s32 cmd, u32 arg);
 void publish_base_lighting_block(void);
 void select_top_two_eligible_lights(f32 *p, s32 group);
 
-/* Draws a queued effect with the lighting it needs: a white copy of the first light, or the lights nearest it. */
+/* Draws a queued effect with the lighting it needs: a white copy of the first light, or the lights nearest it.
+   File 1 only. */
 void render_queued_resource_instance_with_position_state_candidate(RenderQueueEntry *q) {
     Light l;
     RenderEffect *e;
@@ -86,9 +87,10 @@ extern f32 D_006E76E0[];
 
 s32 test_resource_contact_actor_selector_and_expected_boolean_candidate(ItemSpotActor *z, DrawObjFull *o);
 s32 Item_CanTake(u8 who, u8 item);
-void request_mode0_spk_text_with_explicit_lifetime_priority_and_zero_delay(u16 msg, s32 a, s32 b);
+void TimedText_ShowMode0WithPriority(u16 msg, s32 a, s32 b);
 
-/* Sets the pending pick-up and its height band on the character in an item spot. */
+/* Sets the pending pick-up and its height band on the character in an item spot.
+   File 1 only. */
 void publish_actor_resource_contact_candidate_and_height_band_candidate(ItemSpotActor *a);
 #ifdef NON_MATCHING   /* 4 words in the prologue: the original tests a0 for NULL and copies it to s1 after loading a->who; this copies first and tests s1 */
 void publish_actor_resource_contact_candidate_and_height_band_candidate(ItemSpotActor *a) {
@@ -102,21 +104,21 @@ void publish_actor_resource_contact_candidate_and_height_band_candidate(ItemSpot
     o = a->who;
     if (!test_resource_contact_actor_selector_and_expected_boolean_candidate(a, o)) {
         if (a->msg != 0xFFFF) {
-            request_mode0_spk_text_with_explicit_lifetime_priority_and_zero_delay(a->msg, 0x3C, 3);
+            TimedText_ShowMode0WithPriority(a->msg, 0x3C, 3);
         }
         return;
     }
-    o->unkC78 = 1;
-    o->unkC7A = a->item;
-    h = 0.5f * (f32)(a->bottom + a->top) - o->unk38[1];
+    o->pickUpAsked = 1;
+    o->pickUpItem = a->item;
+    h = 0.5f * (f32)(a->bottom + a->top) - o->pos[1];
     for (i = 0; i < 4; i++) {
         if (h < D_006E76E0[i]) {
             break;
         }
     }
-    o->unkC79 = i;
+    o->pickUpHeight = i;
     if (!Item_CanTake(o->kind, a->item)) {
-        o->unkC78 = 3;
+        o->pickUpAsked = 3;
     }
 }
 #endif
@@ -129,7 +131,8 @@ s16 func_00342450(s16 id);
 void func_00341EB0(void *o);
 void activate_delayed_resource_instance_only_at_exact_zero_counter_candidate(void *o);
 
-/* Starts an item thing for model id with a delayed update, its animation frame halved at the game's slow speed. */
+/* Starts an item thing for model id with a delayed update, its animation frame halved at the game's slow speed.
+   File 1 only. */
 ItemObj *allocate_resource_instance_with_delayed_update_callback_candidate(s32 id, s32 frame) {
     ItemObj *o;
 
@@ -144,7 +147,7 @@ ItemObj *allocate_resource_instance_with_delayed_update_callback_candidate(s32 i
     o->unk238 = 0xFF;
     o->update = activate_delayed_resource_instance_only_at_exact_zero_counter_candidate;
     o->model = func_00342450(id);
-    o->unk1 = 0;
+    o->modelLoaded = 0;
     o->frame = *(u8 *)0x30659C != 0 ? (s16)frame / 2 : (s16)frame;
     o->pos[2] = 0.0f;
     o->pos[1] = 0.0f;
@@ -167,7 +170,8 @@ extern void *D_006D5C30[];
 ItemInfo *ItemSlot_GetInfo(u8 i);
 s16 func_00342450(s16 id);
 
-/* Points an item's thing at an item id: its update function and its bone matrices from the room's model. */
+/* Points an item's thing at an item id: its update function and its bone matrices from the room's model.
+   File 1 only. */
 void rebind_resource_instance_content_and_indexed_blocks_candidate(ItemObj *o, u16 id) {
     s32 i;
 
@@ -176,13 +180,13 @@ void rebind_resource_instance_content_and_indexed_blocks_candidate(ItemObj *o, u
         o->update = D_006D5C30[ItemSlot_GetInfo(o->index)->unk14];
         o->model = func_00342450(id);
         if (o->model >= 0) {
-            o->unk1 = 1;
+            o->modelLoaded = 1;
             for (i = 0; i < D_0039A3D0.count[o->model]; i++) {
                 o->partOn[i] = 1;
                 o->parts[i] = D_0039A3D0.world[o->model][i];
             }
         } else {
-            o->unk1 = 0;
+            o->modelLoaded = 0;
         }
     }
 }

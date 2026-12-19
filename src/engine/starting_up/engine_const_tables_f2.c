@@ -10,7 +10,7 @@ char adxps2_rt_ver5[32] = " Build:Jul 28 2003 17:49:59\n";
 
 SfdAdxCfg mwsfd_adxtpara = { 24012, 288, 0, 2, 48000, 33216, 0 };
 
-PadMap D_002135A0[16] = {
+PadMap gAnalogPadMap[16] = {
     { 0x1000, 1 },
     { 0x4000, 1 },
     { 0x8000, 1 },
@@ -29,7 +29,7 @@ PadMap D_002135A0[16] = {
     { 0x800, 0 },
 };
 
-PadMap D_00213620[16] = {
+PadMap gDigitalPadMap[16] = {
     { 0x400, 0 },
     { 0x1000, 0 },
     { 0x2000, 0 },

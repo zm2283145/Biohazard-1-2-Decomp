@@ -1,7 +1,7 @@
 {
-  "inputs": "82164594e31d1401864422481b89de2c065f4f05b3b244a531b2314269c32cf6",
+  "inputs": "6b4ed7ea15a634e9bc1a0d00b7cda0e24b36f4ca2f3d5f75974ad13a37700942",
   "tools": {
-    "us_gameplay.py": "ca8380a4a2e3d5771f9689e078eecf743bce71f303f694c894d7b549e0a07157",
+    "us_gameplay.py": "596c02a4412abc91dd0d75a8fb85e069c03daf7d21223f28473a5cd26fe386bb",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "79ce888b04e76a2dbb18b657247553f80f59fc13fb89394fb2f1f45218054f4f",
-    "objects": "03bd6a634792fc83e0519735a655a32e238d076ea9f32bcf1dc6282c75150189",
-    "report": "99b98f90bebef02dcb37fa97d63fd5ed304c51380d447402e12fa8e26b703053",
+    "audit": "acc9c4bdaf3183b3d7460011db257dd538639eef459727a88e63714828dcc846",
+    "objects": "38505cea7294b1d75a3d209c572ce6b9391e5de2a83884d102f8c37e734e70ce",
+    "report": "1d1d07ac4e02fb224a8f0fc8604b815cb832801c40adc57b5573b70e9a97b857",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -39,12 +39,12 @@
         "size": 24
       },
       {
-        "name": "advance_sixteen_bit_grid_toggle_interaction_task_candidate",
+        "name": "Job_RunLightPuzzleB",
         "address": 7594112,
         "size": 56
       },
       {
-        "name": "advance_three_digit_rotary_input_interaction_task_candidate",
+        "name": "Job_RunDialLock",
         "address": 7594176,
         "size": 40
       },
@@ -54,7 +54,7 @@
         "size": 24
       },
       {
-        "name": "func_005802C0",
+        "name": "RegisLicker_FallToFloorStep",
         "address": 7594432,
         "size": 24
       },
@@ -124,7 +124,7 @@
         "size": 36
       },
       {
-        "name": "prepare_variant_f_saved_transform_interpolation_if_near_candidate",
+        "name": "TentacleTip_CheckSavedPose",
         "address": 7596512,
         "size": 36
       },
@@ -249,7 +249,7 @@
         "size": 24
       },
       {
-        "name": "clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate",
+        "name": "Dog_StartStepTimers",
         "address": 7600032,
         "size": 52
       },
@@ -259,27 +259,27 @@
         "size": 60
       },
       {
-        "name": "func_005DD730",
+        "name": "Enemy30_SetStepTimers",
         "address": 7600224,
         "size": 32
       },
       {
-        "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
+        "name": "Licker_PickIdleStep",
         "address": 7600496,
         "size": 24
       },
       {
-        "name": "func_005F0900",
+        "name": "Licker_SetStepTimers",
         "address": 7600528,
         "size": 80
       },
       {
-        "name": "prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate",
+        "name": "Licker_CheckSavedPose",
         "address": 7600608,
         "size": 84
       },
       {
-        "name": "func_005F3C90",
+        "name": "Npc_FindWantedTarget",
         "address": 7600752,
         "size": 44
       },
@@ -299,7 +299,7 @@
         "size": 24
       },
       {
-        "name": "func_00629340",
+        "name": "Scissortail_SetStepTimers",
         "address": 7602016,
         "size": 76
       },
@@ -359,57 +359,57 @@
         "size": 36
       },
       {
-        "name": "func_00665240",
+        "name": "Zombie_ReadScriptCommand",
         "address": 7603824,
         "size": 32
       },
       {
-        "name": "func_0066E160",
+        "name": "Zombie_LieDowned",
         "address": 7603888,
         "size": 28
       },
       {
-        "name": "tick_recover_to_state_4_3",
+        "name": "Zombie_LieThenGetUp",
         "address": 7603920,
         "size": 28
       },
       {
-        "name": "func_0066F9B0",
+        "name": "Zombie_WaitForRelease",
         "address": 7603952,
         "size": 28
       },
       {
-        "name": "func_006707D0",
+        "name": "Zombie_SetFlagAndLeave",
         "address": 7603984,
         "size": 28
       },
       {
-        "name": "run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit",
+        "name": "Zombie_RunMotionChain",
         "address": 7604048,
         "size": 28
       },
       {
-        "name": "func_00672D00",
+        "name": "Zombie_DropToFloor",
         "address": 7604080,
         "size": 32
       },
       {
-        "name": "func_00673030",
+        "name": "Zombie_HideThenWalkAndGetUp",
         "address": 7604112,
         "size": 24
       },
       {
-        "name": "tick_motion_zero_and_reenter_bound_wait",
+        "name": "Zombie_WaitAtDoorByStatus",
         "address": 7604144,
         "size": 28
       },
       {
-        "name": "probe_forward_proxy_guard",
+        "name": "Zombie_ProbeBlockedZoneAhead",
         "address": 7604176,
         "size": 32
       },
       {
-        "name": "advance_actor_animation",
+        "name": "Zombie_WaitForDoorSwitch",
         "address": 7604208,
         "size": 28
       },
@@ -429,12 +429,12 @@
         "size": 24
       },
       {
-        "name": "GiantBee_TurnOnSurface",
+        "name": "GiantBee_ChangeSurfaceStep",
         "address": 7605360,
         "size": 28
       },
       {
-        "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
+        "name": "GiantBee_SinkToFloor",
         "address": 7605392,
         "size": 24
       },
@@ -444,7 +444,7 @@
         "size": 24
       },
       {
-        "name": "advance_actor_6d_surface_transition_motion_and_restore_substate_candidate",
+        "name": "GiantSpider_TurnOntoSurface",
         "address": 7605536,
         "size": 28
       },
@@ -454,7 +454,7 @@
         "size": 24
       },
       {
-        "name": "append_item_message_alpha_mode_state",
+        "name": "append_sprite_blend_state",
         "address": 7611792,
         "size": 24
       },
@@ -464,7 +464,7 @@
         "size": 28
       },
       {
-        "name": "tick_actor_category_four_4x4_xor_mask_puzzle_candidate",
+        "name": "Job_RunLightPuzzle",
         "address": 7613584,
         "size": 56
       }
@@ -474,9 +474,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "03250823639c23acb19654ad6cea0a4937cbad22d16bb44ee413e876477fc6aa",
-    "objects": "82fef18bbbec3cb881a5b286b2cb17c813381698e6faf4dff9edda53c7cf422c",
-    "report": "a311db0f528fa6a276dcfe9810603e5782be507a9653673ffb92eea415c06980",
+    "audit": "a48a50f85e8e298ea3b18b4f8068c993ccbb4c211a59f7185d24438b39780056",
+    "objects": "987c66ff21f2e8c9502eb428932b4f2186d871e00c9f34d82c978d232d1efde7",
+    "report": "586bbd40bfa2af10b98af567e53294a40b8cdb12337959b030773823010b15ce",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -504,12 +504,12 @@
         "size": 24
       },
       {
-        "name": "advance_sixteen_bit_grid_toggle_interaction_task_candidate",
+        "name": "Job_RunLightPuzzleB",
         "address": 7594880,
         "size": 56
       },
       {
-        "name": "advance_three_digit_rotary_input_interaction_task_candidate",
+        "name": "Job_RunDialLock",
         "address": 7594944,
         "size": 40
       },
@@ -519,7 +519,7 @@
         "size": 24
       },
       {
-        "name": "func_005802C0",
+        "name": "RegisLicker_FallToFloorStep",
         "address": 7595200,
         "size": 24
       },
@@ -589,7 +589,7 @@
         "size": 36
       },
       {
-        "name": "prepare_variant_f_saved_transform_interpolation_if_near_candidate",
+        "name": "TentacleTip_CheckSavedPose",
         "address": 7597280,
         "size": 36
       },
@@ -714,7 +714,7 @@
         "size": 24
       },
       {
-        "name": "clear_and_seed_actor_state_countdowns_then_choose_action_variant_candidate",
+        "name": "Dog_StartStepTimers",
         "address": 7600800,
         "size": 52
       },
@@ -724,27 +724,27 @@
         "size": 60
       },
       {
-        "name": "func_005DD730",
+        "name": "Enemy30_SetStepTimers",
         "address": 7600992,
         "size": 32
       },
       {
-        "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
+        "name": "Licker_PickIdleStep",
         "address": 7601264,
         "size": 24
       },
       {
-        "name": "func_005F0900",
+        "name": "Licker_SetStepTimers",
         "address": 7601296,
         "size": 80
       },
       {
-        "name": "prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate",
+        "name": "Licker_CheckSavedPose",
         "address": 7601376,
         "size": 84
       },
       {
-        "name": "func_005F3C90",
+        "name": "Npc_FindWantedTarget",
         "address": 7601520,
         "size": 44
       },
@@ -764,7 +764,7 @@
         "size": 24
       },
       {
-        "name": "func_00629340",
+        "name": "Scissortail_SetStepTimers",
         "address": 7602784,
         "size": 76
       },
@@ -824,57 +824,57 @@
         "size": 36
       },
       {
-        "name": "func_00665240",
+        "name": "Zombie_ReadScriptCommand",
         "address": 7604592,
         "size": 32
       },
       {
-        "name": "func_0066E160",
+        "name": "Zombie_LieDowned",
         "address": 7604656,
         "size": 28
       },
       {
-        "name": "tick_recover_to_state_4_3",
+        "name": "Zombie_LieThenGetUp",
         "address": 7604688,
         "size": 28
       },
       {
-        "name": "func_0066F9B0",
+        "name": "Zombie_WaitForRelease",
         "address": 7604720,
         "size": 28
       },
       {
-        "name": "func_006707D0",
+        "name": "Zombie_SetFlagAndLeave",
         "address": 7604752,
         "size": 28
       },
       {
-        "name": "run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit",
+        "name": "Zombie_RunMotionChain",
         "address": 7604816,
         "size": 28
       },
       {
-        "name": "func_00672D00",
+        "name": "Zombie_DropToFloor",
         "address": 7604848,
         "size": 32
       },
       {
-        "name": "func_00673030",
+        "name": "Zombie_HideThenWalkAndGetUp",
         "address": 7604880,
         "size": 24
       },
       {
-        "name": "tick_motion_zero_and_reenter_bound_wait",
+        "name": "Zombie_WaitAtDoorByStatus",
         "address": 7604912,
         "size": 28
       },
       {
-        "name": "probe_forward_proxy_guard",
+        "name": "Zombie_ProbeBlockedZoneAhead",
         "address": 7604944,
         "size": 32
       },
       {
-        "name": "advance_actor_animation",
+        "name": "Zombie_WaitForDoorSwitch",
         "address": 7604976,
         "size": 28
       },
@@ -894,12 +894,12 @@
         "size": 24
       },
       {
-        "name": "GiantBee_TurnOnSurface",
+        "name": "GiantBee_ChangeSurfaceStep",
         "address": 7606128,
         "size": 28
       },
       {
-        "name": "run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate",
+        "name": "GiantBee_SinkToFloor",
         "address": 7606160,
         "size": 24
       },
@@ -909,7 +909,7 @@
         "size": 24
       },
       {
-        "name": "advance_actor_6d_surface_transition_motion_and_restore_substate_candidate",
+        "name": "GiantSpider_TurnOntoSurface",
         "address": 7606304,
         "size": 28
       },
@@ -919,7 +919,7 @@
         "size": 24
       },
       {
-        "name": "append_item_message_alpha_mode_state",
+        "name": "append_sprite_blend_state",
         "address": 7612560,
         "size": 24
       },
@@ -929,7 +929,7 @@
         "size": 28
       },
       {
-        "name": "tick_actor_category_four_4x4_xor_mask_puzzle_candidate",
+        "name": "Job_RunLightPuzzle",
         "address": 7614352,
         "size": 56
       }
@@ -939,9 +939,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "18e9a631c3073a2f0fdd8cd568c9170c1c95b12a0d917d98bb6de9c10502a2fc",
-    "objects": "f8b26647610589b453b89f93c32853a4bcfe64c83cd7d315d47ae1361f866a89",
-    "report": "2e83a7ee7dec8393ab8c2a90cc13759619128b1df12476b33fce35d9b06cb56e",
+    "audit": "b82b4b68589eb8825cd90a70eaba7f0fb7463d2dedd332c73ac037ac4ce6f1c0",
+    "objects": "5390805cc515ea244de29181ec9bbe17d613a303ab9656f5a245999993071286",
+    "report": "b313880d8085e5a241b8587b37d4e6cbfe2e868af402e68c9b4dba94587f90e2",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -992,6 +992,11 @@
         "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
         "address": 7998032,
         "size": 24
+      },
+      {
+        "name": "tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate",
+        "address": 7998064,
+        "size": 36
       },
       {
         "name": "RoomCam_SetUp",
@@ -1109,12 +1114,12 @@
         "size": 24
       },
       {
-        "name": "func_005DA9C0",
+        "name": "Enemy32_CheckSavedPose",
         "address": 8001840,
         "size": 72
       },
       {
-        "name": "func_005DD730",
+        "name": "Enemy30_SetStepTimers",
         "address": 8002208,
         "size": 32
       },
@@ -1124,12 +1129,12 @@
         "size": 24
       },
       {
-        "name": "select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate",
+        "name": "Licker_PickIdleStep",
         "address": 8002656,
         "size": 24
       },
       {
-        "name": "prepare_actor_61c3e0_saved_snapshot_interpolation_when_distance_admitted_candidate",
+        "name": "Licker_CheckSavedPose",
         "address": 8002736,
         "size": 44
       },
@@ -1184,37 +1189,37 @@
         "size": 24
       },
       {
-        "name": "func_0067E8D0",
+        "name": "Zombie_WaitForRelease",
         "address": 8007248,
         "size": 28
       },
       {
-        "name": "func_006707D0",
+        "name": "Zombie_SetFlagAndLeave",
         "address": 8007280,
         "size": 28
       },
       {
-        "name": "run_triggered_motion_36_8_57_58_chain_then_publish_flag_and_exit",
+        "name": "Zombie_RunMotionChain",
         "address": 8007312,
         "size": 28
       },
       {
-        "name": "func_00681470",
+        "name": "Zombie_FadeOutAfterMotions",
         "address": 8007344,
         "size": 24
       },
       {
-        "name": "func_00672D00",
+        "name": "Zombie_DropToFloor",
         "address": 8007376,
         "size": 32
       },
       {
-        "name": "func_00673030",
+        "name": "Zombie_HideThenWalkAndGetUp",
         "address": 8007408,
         "size": 24
       },
       {
-        "name": "func_00683340",
+        "name": "Zombie_DoorRecheck",
         "address": 8007440,
         "size": 28
       },
@@ -1224,27 +1229,27 @@
         "size": 24
       },
       {
-        "name": "GiantBee_TurnOnSurface",
+        "name": "GiantBee_ChangeSurfaceStep",
         "address": 8008288,
         "size": 28
       },
       {
-        "name": "func_006A8750",
+        "name": "GiantBee_SinkToFloor",
         "address": 8008320,
         "size": 24
       },
       {
-        "name": "func_006ADC00",
+        "name": "GiantSpider_TurnOntoSurface",
         "address": 8008448,
         "size": 28
       },
       {
-        "name": "init_action_wait_timers",
+        "name": "GiantSpider_SetStepTimers",
         "address": 8008480,
         "size": 24
       },
       {
-        "name": "append_item_message_alpha_mode_state",
+        "name": "append_sprite_blend_state",
         "address": 8013152,
         "size": 24
       },

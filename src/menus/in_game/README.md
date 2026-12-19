@@ -40,6 +40,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
+### [glyph_menus_f2.c](glyph_menus_f2.c)
+
+**File 2 only.**
+
+| Function | What it does |
+|---|---|
+| `update_three_digit_menu_glyphs` | Writes the mark (selected or not) and the glyph of the digit into each of the three entries of the menu's table |
+| `update_code_menu_glyphs` | Writes the mark (selected or not) and the glyph of the digit into each of the four entries of the code menu's table |
+
 ### [hud_param_tables_f1.c](hud_param_tables_f1.c)
 
 **File 1 only.**
@@ -56,14 +65,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 **File 2 only.**
 
-### [menus_f2.c](menus_f2.c)
-
-**File 2 only.**
+### [message_demo_streams.c](message_demo_streams.c)
 
 | Function | What it does |
 |---|---|
-| `func_006E6A20` | Builds the three entries of a menu table: a mark that shows the selected one and a glyph for each |
-| `func_00711910` | Builds the four entries of the code menu's table: a mark that shows the selected one and a glyph for each digit |
+| `prepare_message_demo_stream` | Starts the demo stream of the message that plays: builds its key from the message numbers and speaker, finds the stream's file name and prepares channel 1 to ... |
+| `find_demo_stream_name` | Returns the file name of the demo stream for a message key in the current scenario (NULL when there is none) |
+| `select_demo_streams_for_messages` | Selects the demo stream of every message in the game's message list on channel 1, then restarts the channel and pauses it so all the streams are ready to start ... |
 
 ### [npc_item_tables_f1.c](npc_item_tables_f1.c)
 
@@ -72,15 +80,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 ### [npc_item_tables_f2.c](npc_item_tables_f2.c)
 
 **File 2 only.**
-
-### [screens.c](screens.c)
-
-Menu screens: files, item messages, map; also music loading.
-
-| Function | What it does |
-|---|---|
-| `prepare_current_scene_adx_stream_from_scenario_name_table_candidate` | Looks up the current scene's music file name and starts preparing its stream |
-| `lookup_scene_adx_basename_by_scenario` | The demo stream for key in this room (NULL: none) |
 
 ### [sprite_tables.c](sprite_tables.c)
 

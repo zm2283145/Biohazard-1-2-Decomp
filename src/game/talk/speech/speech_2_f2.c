@@ -57,6 +57,7 @@ typedef struct PoseCopy {
     f32 m[16];
 } PoseCopy;
 
+/* File 2 only. */
 static inline void ClearBytes(void *dst, s32 n) {
     u8 *p = dst;
     s32 left = n;
@@ -68,7 +69,8 @@ static inline void ClearBytes(void *dst, s32 n) {
     }
 }
 
-/* match: the sum as a call keeps the matrix height as the first operand. */
+/* match: the sum as a call keeps the matrix height as the first operand.
+   File 2 only. */
 static inline f32 Raised(f32 height, f32 rise) {
     return height + rise;
 }
@@ -84,7 +86,7 @@ extern u8 *D_007604B8[5];
 extern u8 *D_007604CC[5];
 extern u8 *D_007604E0[5];
 extern s8 D_007604F4[];
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 
 typedef struct {
     s16 key;
@@ -96,11 +98,12 @@ extern s32 D_007195A4[];
 HistoryPair *find_or_claim_first_free_spk_history(s32 id);
 
 /* Task of a delayed text display: waits the delay, applies the bank's layout, keeps the text up for its timer, and
-   ends the task early when the global flag byte clears or the other flag byte is set. */
+   ends the task early when the global flag byte clears or the other flag byte is set.
+   File 2 only. */
 void tick_spk_text_task(TextShowTask *t) {
-    if ((u8)D_0048BF60.unk3A == 0 || D_0048BF60.unk1E[0] != 0) {
+    if ((u8)gGame.unk3A == 0 || gGame.unk1E[0] != 0) {
         remove_text_bank_messages(t->unkE, t->unk12);
-        D_0048BF60.unk3A = 0;
+        gGame.unk3A = 0;
         t->step = 2;
     }
     switch (t->step) {
@@ -116,17 +119,18 @@ void tick_spk_text_task(TextShowTask *t) {
     case 1:
         if (--t->timer <= 0) {
             t->step++;
-            D_0048BF60.unk3A = 0;
+            gGame.unk3A = 0;
         }
         break;
     case 2:
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
 
 /* Drives a model slot's matrix from ten scripted curves (three rotations, a position offset and a sound on the last
-   channel), and ends once every curve has reached its last key. */
+   channel), and ends once every curve has reached its last key.
+   File 2 only. */
 void tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate(ChannelTask *t) {
     u8 *base = D_00470090;
     f32 rot[16];
@@ -197,13 +201,14 @@ void tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate(C
             *(PoseCopy *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(PoseCopy *)t->mat;
         }
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
 
 /* Keeps where a loaded motion file p is for slot: its two tables (at the offsets in 0x10 and 0x14) for kind 0, the file
-   itself otherwise; then notes which slot the player's kind uses (slot 4 is nobody's). */
+   itself otherwise; then notes which slot the player's kind uses (slot 4 is nobody's).
+   File 2 only. */
 void func_006927D0(u8 *p, s32 kind, s32 slot) {
     if (kind == 0) {
         D_007604CC[slot] = p + *(s32 *)(p + 0x10);
@@ -212,15 +217,17 @@ void func_006927D0(u8 *p, s32 kind, s32 slot) {
         D_007604E0[slot] = p;
     }
     if (slot != 4) {
-        D_007604F4[D_00476DD0[slot].kind] = slot;
+        D_007604F4[gPlayers[slot].kind] = slot;
     }
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_00693D30(void) {
 }
 
-/* Makes the new speech the current history key when it was used less, or as often with a lower key. */
+/* Makes the new speech the current history key when it was used less, or as often with a lower key.
+   File 2 only. */
 void choose_speech_history_key(s32 id) {
     HistoryPair *cur;
     HistoryPair *next;

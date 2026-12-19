@@ -12,31 +12,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `tick_idle_motion_one_then_choose_next` | Starts idle motion 1, then chooses the actor's next idle substate when the animation ends or a related target appears |
-| `tick_idle_wait` | Counts its calls, waits in idle, and reselects the attack, approach or wait policy when the timer ends |
 | `Leechman_ChaseTarget` | Action 1, step 5 |
-| `rotate_idle_motion_four` | Starts motion 4 and turns the actor 273 (1.5 degrees) per 60th of a second, then chooses its next move when the animation ends |
-| `tick_idle_motion_nine` | Starts idle motion 9, then chooses the actor's next attack, approach or wait when the animation ends |
 | `Leechman_ChaseItem` | Action 1, step 8 |
 | `Leechman_ReachItem` | Action 1, step 9 |
-| `func_0059C560` | Starts motion 0x25 and takes the nearest pickup away, then chooses an idle substate when the animation ends |
 | `Leechman_WalkToPoint` | Action 1, step 11 |
-| `func_0059D060` | Sets the actor's 0xC37 byte, shows it on the first step and runs the handler for its sub-action from jtbl_006D6F80 |
 | `Leechman_SwipeTarget` | Action 2, step 0 |
-| `dispatch_secondary_actor_reactions_and_tick_low_bit_selected_motion_seventeen_candidate` | Sets bit 0x10 of the actor's set record and its 0xC37 byte, shows it on the first step and runs the reaction handler for its sub-action |
-| `func_0059DA00` | Plays motion 0x17 or 0x18 (by the low bit of 0xB1F), then moves the actor to action 1, sub-action 4, step 0xA |
-| `dispatch_secondary_actor_recovery_and_pause_resume_motion_one_f_by_random_timer_candidate` | Clears the actor's 0xC37 byte, shows it on the first step and runs the recovery handler for its sub-action |
-| `func_0059DC50` | Keeps the actor down in motion 0x1F, switching between holding still and moving at random times, until its wait ends and it moves to action 4, sub-action 1 |
-| `tick_pause_recovery` | Lies in motion 0x20 until the state's own timer ends (then action 4, substate 3): the motion is held for half a second to a second, runs through once, and is ... |
-| `dispatch_secondary_actor_hidden_states_and_clear_root_delta_on_initial_hidden_phase_candidate` | Sets the flags of an enemy out of play and runs its step from jtbl_006D6FB0 |
-| `func_0059E5A0` | Hides the enemy, and on its first frame stops its movement |
 | `Leechman_EnterAtPlace` | Action 5, step 1 |
-| `switch_secondary_actor_to_target_policy_or_substate_seven_candidate` | Goes for the actor's target, or starts action 1, step 7 when the target has status 2; nothing in step 8 or without a target |
-| `randomize_actor_6d_phase_b_for_state_one_two_candidate_0059F1A0` | In action 1, substate 2, sets the actor's phase byte to a random 0 or 1 |
-| `select_secondary_actor_initial_motion` | Starts the secondary actor's first motion for its current action and substate |
-| `copy_room_position_candidate_when_signed_index_in_range_candidate` | Copies a point of the room's point table to out; returns 1, or 0 when the room has no such point |
-| `update_actor_peer_flag_mask_and_last_new_flagged_slot` | Notes in byte 0xD31, a bit each, which active players have status 2, and in 0xD32 the last one to get it (-1 when that one lost it) |
-| `update_phase_fractions` | Counts the two wrapped phase counters down and publishes each as a fraction of its period on the owning actor |
 
 ### [leechman_f1.c](leechman_f1.c)
 
@@ -44,40 +25,13 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `follow_heading_route_goal_with_limited_turn_and_timed_behavior_refresh_candidate` | Action 1, step 3 |
-| `update_secondary_actor` | Runs the leechman for one frame: remembers where it was, answers a hit, sends it to action 5 when it is past step 0 in another room than its set says, runs its ... |
-| `probe_forward_interaction_for_numeric_scenario_28_room_32_and_resource_one` | In scenario 0x1C, room 0x20, on the machine that runs the room: whether the leechman walks into the room's object with entry 1 of the model table |
-| `decide_room_resource_action_from_owner_peer_presence_and_candidate_rooms` | Whether it should leave its room (action 1, step 11); only the machine that runs the room decides |
-| `reenter_secondary_actor_from_cached_room_point_selector_after_policy_delay_candidate` | Action 5, step 3 |
-| `initialize_secondary_actor_5cb710_material_motion_defaults_and_room_restore_candidate` | Action 0 |
-| `Leechman_RunAction1` | Action 1 |
-| `tick_idle_motion_zero_with_boundary_timer_and_target_refresh_candidate` | Action 1, step 0 |
-
-### [leechman_2_f1.c](leechman_2_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `tick_motion_twenty_one` | Starts motion 0x21, then sends the actor to action 4 when the animation ends |
-| `tick_motion_twenty_two` | Starts motion 0x22, then sends the actor to action 4 when the animation ends |
-| `restore_secondary_actor_health_slot` | Starts motion 0x1E and restores the actor's health slot, then returns it to action 1 when the animation ends |
-| `restore_secondary_actor_health_slot_d` | Starts motion 0x1D and restores the actor's health slot, then returns it to action 1 when the animation ends |
-| `quarter_turn_into_motion_twenty_one` | Turns the actor a quarter turn and starts motion 0x21, then moves it to action 4, substate 5 when its wait runs out |
-| `reverse_quarter_turn` | Turns the actor a quarter turn the other way and starts motion 0x22, then moves it to action 4, substate 7 when its wait runs out |
-| `wait_hidden_for_room_authority_slot` | Keeps the actor hidden until its room's owner is this player and its record is active, then sends it to action 5, substate 3 |
-
-### [leechman_3_f1.c](leechman_3_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `func_0059CEB0` | Glides an enemy to the pose another player sent over 20 frames, walking with motion 2 (3 when it is more than 200 away), then takes over the action and timers ... |
-| `hide_secondary_actor_until_long_room_wait_then_publish_reentry_state_two_candidate` | An enemy hidden for a minute (3600 frames) in a room that has positions, then told to the others as set state 2 and put in action 5 step 1 |
-| `refresh_related_target_and_resource_choice_then_return_either_success_candidate` | Looks for a target (within 250) and for an item to go for; returns whether it found either |
-| `choose_nearest_resource_action_or_cached_same_room_related_actor` | An enemy that goes for the nearest item on the floor (action 1 step 8), or else for the player it remembers when they are in the room |
-| `remove_first_room_unowned_resource_3200_if_nonzero_slot_candidate` | Removes the first type 0x3200 item lying in a room; returns 1 when there was one |
+| `Leechman_WalkAlongRouteStep` | Action 1, step 3: walks along the room's route points until its wait ends, it finds a target or an item to go for, or it runs into what step 13 is for |
+| `Leechman_Update` | Runs the leechman for one frame: remembers where it was, answers a hit, hides it when it is in another room than its set says, runs its action, moves it by its ... |
+| `Leechman_IsFacingDoor` | In scenario 0x1C, room 0x20, on the machine that runs the room: tells whether the leechman walks into the room's door |
+| `Leechman_ShouldLeaveRoom` | Tells whether the leechman should leave its room (action 1, step 11) |
+| `Leechman_EmergeAtSpawnPoint` | Action 5, step 3: comes out in a room: hidden above one of the room's points for a while, then appears with one motion and idles |
+| `Leechman_Init` | Action 0 |
+| `Leechman_IdleStep` | Action 1, step 0: stands still until its wait ends or it finds a target or an item to go for; from some entry points it plays one of two other motions first |
 
 ### [leechman_4_f1.c](leechman_4_f1.c)
 
@@ -85,25 +39,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `tick_secondary_idle_turn_wait` | A secondary actor turning on the spot while idle: it starts turn motion 7 or 8 (by act[3]) and turns 273 (1.5 degrees) per 60th of a second until its wait runs ... |
-| `tick_actor_enter_and_leave_room_point` | An actor that arrives at the room point nearest to it, plays its motion and then leaves: step 0 starts motion 6, finds the nearest point and moves the actor ... |
 | `Leechman_UseDoorAction29` | Action 1, step 13 |
 | `Leechman_StrikeDoor` | Action 1, step 14 |
-| `tick_secondary_attack_turn_state` | A secondary actor's attack turn: it starts motion 14 and turns toward its target by the clamped step while it plays; at the end it picks its next approach or ... |
-| `func_0059F200` | Sets the timers an enemy starts its action and step with: action 1 by step (step 0 from D_006D7020), action 4's even steps below 8 by the difficulty; then ... |
 | `Leechman_TakeHit` | Applies hit damage to a leechman, releases or interrupts a grab, and starts its stagger or knockdown reaction |
-| `find_nearest_room_point` | Finds the point of the current room's point table that is nearest to an actor, within 10000 units, copies it to `out` and returns its number; returns -1 for a ... |
-
-### [leechman_5_f1.c](leechman_5_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `switch_secondary_actor_motion_with_blend_policy_or_tick_existing_motion_candidate` | Starts a motion, blending into it over 40 frames except into 5 (and from it into 6), 0xF to 0x16, 0x21 and 0x22 |
-| `choose_secondary_actor_idle_substate_from_cached_route_and_random_nibble_candidate` | Idles (action 1), or leaves its room (step 11) when it should |
-| `choose_secondary_actor_attack_approach_or_wait_policy_from_current_target_candidate` | Picks the next action toward its target: an attack (action 2) when it may and the target is in reach, else going for it (action 1, step 5, or 4 within 100), ... |
-| `save_actor_primary_state_replace_it_and_initialize_new_state_timer` | Starts an action at a step |
 
 ### [leechman_6_f1.c](leechman_6_f1.c)
 
@@ -111,18 +49,94 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `reject_room_1b_or_nonvariant_two_room20` | Whether the leechman may not come out in a room |
 | `Leechman_Grab` | It moves into place over five frames, alternates two motions four times, then lets go |
 | `Leechman_GrabMotion15` | The grab that starts at motion 15 |
 | `Leechman_GrabMotion19` | The grab that starts at motion 19 |
 | `Leechman_ReactToHit` | Leechman plays a hit reaction, then takes the recovery step for that same hit |
 
-### [leechman_7_f1.c](leechman_7_f1.c)
+### [leechman_choose_action_f1.c](leechman_choose_action_f1.c)
 
 **File 1 only.**
 
 | Function | What it does |
 |---|---|
-| `choose_room_position_candidate_nearest_resource_actor_or_random_candidate` | Picks the point of a room where a leechman comes out: the nearest to an item of kind 0x3200 (modes 0 and 1), to a player in danger (2) or to any player (3), or ... |
+| `Leechman_PlayMotion` | Starts a motion, blending into it over 40 frames except into 5 (and from it into 6), 0xF to 0x16, 0x21 and 0x22 |
+| `Leechman_ChooseIdleStep` | Idles (action 1), or leaves its room (step 11) when it should |
+| `Leechman_ChooseAction` | Picks the next action toward its target: an attack (action 2) when it may and the target is in reach, else going for it (action 1, step 5, or 4 within 100), ... |
+| `Leechman_StartAction` | Starts an action at a step |
+| `Leechman_IsRoomClosed` | Whether the leechman may not come out in a room |
+
+### [leechman_down_steps_f1.c](leechman_down_steps_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Leechman_PlayTurnedMotionStep` | Action 4, step 5: plays that motion to its end, then goes to action 4, step 0 |
+| `Leechman_PlayTurnedOtherWayMotionStep` | Action 4, step 7: plays that motion to its end, then goes to action 4, step 0 |
+| `Leechman_GetUpStep` | Action 4, step 1: gets up with its first get-up motion, refilling its health if it had none, and goes back to idling (action 1, step 0) when the motion ends |
+| `Leechman_GetUpAfterLieStillStep` | Action 4, step 3: gets up with its second get-up motion, refilling its health if it had none, and goes back to idling (action 1, step 0) when the motion ends |
+| `Leechman_HoldTurnedStep` | Action 4, step 4: turns a quarter turn and holds the first frame of a motion until its wait runs out, then goes to action 4, step 5 |
+| `Leechman_HoldTurnedOtherWayStep` | Action 4, step 6: turns a quarter turn the other way and holds the first frame of a motion until its wait runs out, then goes to action 4, step 7 |
+| `Leechman_WaitToEmergeStep` | Action 5, step 2: stays hidden until its enemy set releases it and this machine runs the room, tells the other players, then goes to action 5, step 3 to come ... |
+
+### [leechman_find_target_f1.c](leechman_find_target_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Leechman_GlideStep` | Glides an enemy to the pose another player sent over 20 frames, walking with motion 2 (3 when it is more than 200 away), then takes over the action and timers ... |
+| `Leechman_HideForAWhileStep` | Action 5, step 4: stays hidden for a minute in a room that has leechman points, then tells the other players and goes to action 5, step 1 |
+| `Leechman_FindTargetOrItem` | Looks for a target within 250 units and for an item to go for; returns whether it found either |
+| `Leechman_ChooseItemOrPlayer` | Goes for the nearest item lying about (action 1, step 8) or, when there is none, for the player it remembers when that player is in the room; returns whether ... |
+| `Room_RemoveFirstResource3200` | Removes the first unowned resource of type 0x3200 in a room; returns 1 when there was one |
+
+### [leechman_leave_room_f1.c](leechman_leave_room_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Leechman_TurnWhileIdleStep` | Action 1, step 2: turns on the spot while idle, 1.5 degrees a frame, until its wait runs out (then it picks an idle step) or it finds a target or an item to go ... |
+| `Leechman_LeaveRoomStep` | Action 1, step 12: leaves its room: moves to the room's nearest leechman point, plays one motion, tells the other players it has moved to room 0x23 and goes to ... |
+| `Leechman_GrabAttackStep` | Action 2, step 1: reaches for its target with one motion, turning toward it; when the motion ends it chooses its next action, and when the target answers the ... |
+| `Leechman_SetStepTimers` | Sets the timers an enemy starts its action and step with: action 1 by step (step 0 from D_006D7020), action 4's even steps below 8 by the difficulty; then ... |
+| `Leechman_FindNearestRoomPoint` | Finds the room's leechman point nearest to the leechman, within 10000 units, copies it to `out` and returns its number; returns -1 for a room that is closed or ... |
+| `Leechman_PickSpawnPoint` | Picks the point of a room where a leechman comes out: nearest to a certain item (modes 0 and 1), to a player (2 and 3), or at random; returns its number, or ... |
+
+### [leechman_run_action1_f1.c](leechman_run_action1_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Leechman_RunAction1` | Action 1 |
+
+### [leechman_steps_f1.c](leechman_steps_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Leechman_ListenStep` | Plays its first idle motion, then chooses its next idle step when the motion ends or a target appears |
+| `Leechman_WaitStep` | Waits in idle; when its wait ends it chooses between attacking, approaching and waiting again |
+| `Leechman_TurnInPlaceStep` | Turns on the spot, 1.5 degrees a frame, while its turning motion plays; when the motion ends it chooses its next move |
+| `Leechman_LungeStep` | Plays one motion (probably an attack) and, when it ends, chooses between attacking, approaching and waiting |
+| `Leechman_TakeItemStep` | Plays one motion and takes the nearest item lying around, then chooses an idle step when the motion ends |
+| `Leechman_Attack` | Action 2, attacking: sets its unkC37 byte to 1 (meaning not known), shows the leechman on its first step and runs the attack step it is in |
+| `Leechman_Hurt` | Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte and its unkC37 byte to 1 (meanings not known), shows the leechman on its first step and runs ... |
+| `Leechman_Flinch` | Action 3, step 0: flinches with one of two motions (by the side it was hit on), then goes back to moving: action 1, step 4, in its sub-phase 10 |
+| `Leechman_Down` | Action 4, being down: clears its unkC37 byte (meaning not known), shows the leechman on its first step and runs the step it is in |
+| `Leechman_LieDownStep` | Action 4, step 0: lies down, switching between holding still and moving at random times, until its wait ends; then goes to action 4, step 1 |
+| `Leechman_LieStillStep` | Lies in one motion, holding it still for a second or so, running it once and holding it again for a few seconds, until its timer ends; then goes to action 4, ... |
+| `Leechman_Hidden` | Action 5, hidden: takes the leechman out of play and runs the step it is in |
+| `Leechman_StayHidden` | Hides the enemy, and on its first frame stops its movement |
+| `Leechman_NoticeTarget` | Goes for its target, or starts action 1, step 7 when the target is in the state the leechman reacts to; does nothing without a target |
+| `Leechman_RollTurnSide` | In action 1, step 2, picks at random which way it turns (0 or 1) |
+| `Leechman_SetStartMotion` | Starts the first motion the leechman plays for its current action and step |
+| `Leechman_GetSpawnPoint` | Copies one of the room's points where a leechman can come out; returns 1, or 0 when the room has no such point |
+| `Leechman_TrackFlaggedPlayers` | Notes, one bit per player, which active players are in the state the leechman reacts to, and which one entered it last |
+| `Leechman_UpdatePulses` | Counts two repeating timers down and publishes each as a fraction of its period |
 
 Made by `tools/signs.py`.

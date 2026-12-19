@@ -158,10 +158,19 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `net_screens_start_stop` | Mode 0 resets the network screens and loads the web page program; modes 1 and 2 call the main program's f2_func_001A9030 with 0 or 1 |
+| `net_screens_start_stop` | Mode 0 resets the network screens and loads the web page program; modes 1 and 2 call the main program's load_overlay_4_or_6 with 0 or 1 |
 | `count_held_button` | Returns 1 once one button (bit 0x8000, not identified) has been held for 30 calls in a row; frames counts them |
 | `stub_return_zero` | Always returns 0: a stand-in the game keeps |
 | `start_net_screens` | Clears the network screens' work and loads their pictures: File 2's start_net_screens |
+
+### [network_screens_start_and_close_f1.c](network_screens_start_and_close_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `func_005982C0` | Opens the netcnf library and reads the settings list; -1 on failure, 1 once done |
+| `func_00597410` | Closes the netcnf screens and, once the network is ready, resets the sequence's state |
 
 ### [network_text.c](network_text.c)
 
@@ -250,7 +259,7 @@ Drafts that do not match the game yet: `draw_sprites`.
 |---|---|
 | `yn_connect_font_sub` | Draws the two settings entries shown (greyed when not usable) and, once there are two or more, the device chosen |
 | `yn_dialog_font_setting` | The summary of the chosen connection settings: its name, kind, login or addresses |
-| `yn_print_slot_line` | Draws a message line; a D_005FC9A8 mark in it is replaced by the card slot's number (converted unless D_00306590.unk3D is set) between two wrappers |
+| `yn_print_slot_line` | Draws a message line; a D_005FC9A8 mark in it is replaced by the card slot's number (converted unless gOptions.unk3D is set) between two wrappers |
 | `yn_copy_shortened` | Copies src to dst for display, doubling %, and ends it with ".." once it passes max - 3 characters |
 
 ### [settings_files.c](settings_files.c)

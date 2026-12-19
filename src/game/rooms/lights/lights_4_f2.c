@@ -51,7 +51,8 @@ f32 query_floor_height_and_return_class_with_local_scratch_candidate(const f32 *
 
 /* Binds a cutscene light's key record in list 0 (or just remembers it for list 1): the colours as 0 to 1 values, the
    position, the floor class under it and a kind chosen by the record's low bit. The value at 0x2C is zeroed when the
-   byte at 1 is 0. */
+   byte at 1 is 0.
+   File 2 only. */
 /* match: the position's address is kept in a local, as the original computes it once for the copy and the floor query. */
 void bind_cutscene_light_key_record_and_initialize_normalized_color_core_candidate(LightKey *m, s8 i) {
     LightStart start;

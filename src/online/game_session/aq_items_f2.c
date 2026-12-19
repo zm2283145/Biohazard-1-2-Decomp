@@ -1,38 +1,30 @@
 /* FILE 2 ONLY | online > game session > aq_items_f2.c */
-/* NETAQ.BIN (File 2 only): the item rows and the shop slots that File 2's AQ session keeps per item code. A code's
-   low 12 bits name a coded item; when they are zero the slot is found by player instead. */
+/* NETAQ.BIN (File 2 only): File 2's own copies and extras for the AQ session's room player table (up to four players
+   for each of 128 rooms) and for its shop slots (aq_shop.h). A shop slot is found by an item code: the code's low
+   12 bits name a coded slot, and when they are zero the slot is found by the player in the code's top 4 bits. */
 #include "common.h"
+#include "aq_shop.h"
 
 void *memcpy(void *, const void *, int);
 
-/* lbShop's entry as File 2's item code reads it. */
-typedef struct {
-    s8 used;      /* 0x0 */
-    s8 id;        /* 0x1 */
-    s8 unk2;      /* 0x2 */
-    s8 unk3;      /* 0x3 */
-    s8 coded;     /* 0x4 */
-    s8 code;      /* 0x5 */
-    u8 unk6[2];   /* 0x6 */
-    u8 name[8];   /* 0x8 */
-    u8 second[0x14]; /* 0x10 */
-} AqCodedSlot; /* 0x24 */
 
-extern AqCodedSlot lbShop[];
+extern AQSHOPSLOT lbShop[];
 extern s8 D_00825CF5[];
 extern u8 D_00825410[][4];
 extern u8 D_00825810[][4];
-extern u16 D_003065AC[];
-extern u8 D_0048BF7D[];
-extern s8 D_0048BF60[];
+extern u16 gOptionsRoom[];
+extern u8 gGamePlayerNo[];
+extern s8 gGame[];
 extern u8 D_00476FB2[][0x1100];
 extern s32 D_0024B528;
 
 void enqueue_outgoing_net_message(int chan, u8 *msg, int mode, u8 seq);
 
-/* With on clear, sends message 4 (8 bytes) with player a's value D_00476FB2 when it is under 0x80 and a is this
-   console. With on set (and D_00825CF5), puts player a in row's first free place of the table D_00825410 and takes
-   a out of every other row, closing the gap. */
+/* Moves player a into room `row` (File 1's copy in aq_msg.c does the same). With `on` clear it tells the other
+   consoles: when a is this console's player and its room value is under 0x80, it sends message 4 (8 bytes) with
+   that value. With `on` set, on the host only, it puts a in the room's first free place of the room table D_00825410
+   and takes a out of every other room, closing the gap.
+   File 2 only. */
 void func_007D3170(int a, int row, int on) {
     u8 m[16];
     s32 i;
@@ -46,13 +38,13 @@ void func_007D3170(int a, int row, int on) {
         if (on == 0) {
             u16 v = *(u16 *)D_00476FB2[a];
 
-            if (v < 0x80 && a == D_0048BF7D[0]) {
+            if (v < 0x80 && a == gGamePlayerNo[0]) {
                 m[0] = 4;
                 m[1] = 8;
-                m[2] = D_0048BF7D[0];
+                m[2] = gGamePlayerNo[0];
                 m[3] = 4;
                 m[4] = 0;
-                m[5] = D_0048BF7D[0];
+                m[5] = gGamePlayerNo[0];
                 m[6] = v;
                 m[7] = 0;
                 enqueue_outgoing_net_message(7, m, 0, 4);
@@ -88,9 +80,11 @@ void func_007D3170(int a, int row, int on) {
     }
 }
 
-/* The first byte of the current id's (D_003065AC) entry in D_00825810, or 0 when there is none. */
-s32 get_current_item_entry_byte(void) {
-    u16 id = D_003065AC[0];
+/* The first player listed for the current room (gOptionsRoom) in the room table D_00825810. 0 when there is none,
+   which is also what player 0 gives.
+   File 2 only. */
+s32 get_room_first_player(void) {
+    u16 id = gOptionsRoom[0];
     u8 r;
 
     if (id >= 0x80) {
@@ -103,16 +97,17 @@ s32 get_current_item_entry_byte(void) {
     return r;
 }
 
-/* While D_0048BF60 is 2, D_0048BF60+0x28 is clear and the current id has no entry, sends this console's value once
-   every 0x3C calls. */
-void send_console_value_tick(void) {
-    if (D_00825CF5[0] != 0 && D_0048BF60[0x28] == 0) {
-        if (D_0048BF60[0] != 2) {
+/* While gGame is 2, gGame+0x28 is clear and the current room has no player listed, announces this console's room
+   (the call to func_007D3170 with `on` clear) once every 0x3C calls.
+   File 2 only. */
+void repeat_room_announcement(void) {
+    if (D_00825CF5[0] != 0 && gGame[0x28] == 0) {
+        if (gGame[0] != 2) {
             return;
         }
-        if (get_current_item_entry_byte() == 0) {
+        if (get_room_first_player() == 0) {
             if (D_0024B528 == 0) {
-                func_007D3170(D_0048BF7D[0], D_003065AC[0], 0);
+                func_007D3170(gGamePlayerNo[0], gOptionsRoom[0], 0);
                 D_0024B528 = 0x3C;
             } else {
                 D_0024B528--;
@@ -125,9 +120,13 @@ void send_console_value_tick(void) {
     }
 }
 
-/* Whether the item code can be taken: an uncoded one unless a used slot holds it for the player in the top 4 bits,
-   a coded one only when a used slot holds it. */
-s32 can_take_item_code(u16 code) {
+/* 1 when the code's low 12 bits are not zero and a used coded shop slot holds the code's low byte; the result text
+   then reads the slot's values. 0 otherwise. For a code whose low bits are zero it searches the used uncoded slots
+   for the player in the top 4 bits but gives 0 whether it finds one or not: the loop changes nothing, and the code
+   matches only this way. Its sibling copy_shop_slot_data_by_code returns 1 for the same test, so the original may have
+   meant 1 here; that is not proven, so it is not marked as a bug.
+   File 2 only. */
+s32 is_item_code_in_shop(u16 code) {
     s8 player = (code & 0xF000) >> 12;
     u16 item = code & 0xFFF;
     s32 i;
@@ -148,9 +147,10 @@ s32 can_take_item_code(u16 code) {
     return 0;
 }
 
-/* Copies the name and the 0x10 bytes after it from the used slot for code (by player id when code is 0); 1 when
-   found. */
-s32 copy_item_slot_name(s32 id, s32 code, void *name, void *second) {
+/* Copies the name and the 0x10 bytes after it from the used shop slot found by code (by player id when code is 0);
+   1 when found.
+   File 2 only. */
+s32 copy_shop_slot_data_by_code(s32 id, s32 code, void *name, void *second) {
     s32 i;
 
     if ((u16)code == 0) {
@@ -173,45 +173,47 @@ s32 copy_item_slot_name(s32 id, s32 code, void *name, void *second) {
     return 0;
 }
 
-/* Writes kind into byte 2 of every used slot for code (by player id when code is 0). */
-void set_item_slot_kind(s32 kind, s32 code, s32 id) {
+/* Writes the state of every used shop slot found by code (by player id when code is 0).
+   File 2 only. */
+void set_shop_slot_state_by_code(s32 state, s32 code, s32 id) {
     s32 i;
 
     if ((u16)code == 0) {
         s32 want = (s8)id;
-        s32 k = (s8)kind;
+        s32 k = (s8)state;
 
         for (i = 0; i < 4; i++) {
             if (lbShop[i].coded == 0 && want == lbShop[i].id && lbShop[i].used != 0) {
-                lbShop[i].unk2 = k;
+                lbShop[i].state = k;
             }
         }
     } else {
         s32 want = (s8)code;
-        s32 k = (s8)kind;
+        s32 k = (s8)state;
 
         for (i = 0; i < 4; i++) {
             if (lbShop[i].coded != 0 && want == lbShop[i].code && lbShop[i].used != 0) {
-                lbShop[i].unk2 = k;
+                lbShop[i].state = k;
             }
         }
     }
 }
 
-/* Byte 2 of the used slot for code (by player id when code is 0), or 0. */
-s32 get_item_slot_kind(s32 id, s32 code) {
+/* The state of the used shop slot found by code (by player id when code is 0), or 0.
+   File 2 only. */
+s32 get_shop_slot_state_by_code(s32 id, s32 code) {
     s32 i;
 
     if ((u16)code == 0) {
         for (i = 0; i < 4; i++) {
             if (lbShop[i].coded == 0 && (s8)id == lbShop[i].id && lbShop[i].used != 0) {
-                return lbShop[i].unk2;
+                return lbShop[i].state;
             }
         }
     } else {
         for (i = 0; i < 4; i++) {
             if (lbShop[i].coded != 0 && (s8)code == lbShop[i].code && lbShop[i].used != 0) {
-                return lbShop[i].unk2;
+                return lbShop[i].state;
             }
         }
     }

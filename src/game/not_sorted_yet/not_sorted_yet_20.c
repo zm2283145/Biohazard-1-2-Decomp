@@ -1,5 +1,5 @@
 /* BOTH GAMES | game > not sorted yet > not_sorted_yet_20.c */
-/* The room's NPCs (survivors and such): 0x1170-byte objects from the pool D_003E8230, placed
+/* The room's NPCs (survivors and such): 0x1170-byte objects from the pool gNpcPool, placed
    from the 64 NPC records D_003614F0. */
 
 #define D_0023AE88_IS_ARRAY
@@ -23,7 +23,8 @@ void Char_SetUpPush(Npc *n);
 void pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, s32 a);
 
 /* An NPC being pushed (0xD80 a frame for 0xD90 frames, ending at 0xD74): 2 while it lasts, 1
-   on its last frame, 0 when there's none (or it can't be pushed now, which cancels it). */
+   on its last frame, 0 when there's none (or it can't be pushed now, which cancels it).
+   Both games. */
 s32 apply_nonlocal_class_one_actor_position_correction_until_D90_expires_candidate(Npc *n) {
     f32 *vy;
     f32 *vz;
@@ -34,40 +35,41 @@ s32 apply_nonlocal_class_one_actor_position_correction_until_D90_expires_candida
     if (n->type != 1) {
         return 0;
     }
-    if (test_registry_entity_owned_by_current_local_actor(1, n->slot) || (n->unk54A & 0x4000)) {
-        n->unkD90 = 0;
-        n->unkD80[0] = 0.0f;
-        n->unkD80[1] = 0.0f;
-        n->unkD80[2] = 0.0f;
-        n->unkD8E = 0;
+    if (test_registry_entity_owned_by_current_local_actor(1, n->slot) || (n->moveFlags & 0x4000)) {
+        n->pushTime = 0;
+        n->pushStep[0] = 0.0f;
+        n->pushStep[1] = 0.0f;
+        n->pushStep[2] = 0.0f;
+        n->pushTurn = 0;
         return 0;
     }
     Char_SetUpPush(n);
-    vy = &n->unkD80[1];
-    vz = &n->unkD80[2];
-    n->unkD80[1] = 0.0f;
-    n->unk38[0] += n->unkD80[0];
-    n->unk38[1] += *vy;
-    n->unk38[2] += *vz;
-    if (n->unkD90 == 0) {
+    vy = &n->pushStep[1];
+    vz = &n->pushStep[2];
+    n->pushStep[1] = 0.0f;
+    n->pos[0] += n->pushStep[0];
+    n->pos[1] += *vy;
+    n->pos[2] += *vz;
+    if (n->pushTime == 0) {
         return 0;
     }
-    if (--n->unkD90 != 0) {
-        n->unk54A |= 1;
+    if (--n->pushTime != 0) {
+        n->moveFlags |= 1;
         return 2;
     }
-    *(Vec3 *)n->unk38 = *(Vec3 *)n->unkD74;
-    if (n->unkD90 == 0) {
-        n->unkD80[0] = 0.0f;
+    *(Vec3 *)n->pos = *(Vec3 *)n->pushEnd;
+    if (n->pushTime == 0) {
+        n->pushStep[0] = 0.0f;
         *vy = 0.0f;
         *vz = 0.0f;
-        n->unkD8E = 0;
+        n->pushTurn = 0;
     }
     return 1;
 }
 
 /* Every 30 (2-frame) ticks, in its kind's slot: the NPC's idle pack_actor_transition_selector_message_and_update_local_record_mirror_candidate requests (3 in the
-   slot 15 later; 5 when 0xBA0 has 0x80000, else 7 in action 1 and 0 in most of action 2). */
+   slot 15 later; 5 when 0xBA0 has 0x80000, else 7 in action 1 and 0 in most of action 2).
+   Both games. */
 void schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action_candidate(Npc *n) {
     s32 f = D_0048BF93[0] >> 1;
     u8 k = n->kind;
@@ -79,9 +81,9 @@ void schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action
     }
     if (t == k) {
 #ifdef VERSION_F2
-        if (n->unkBA0 & 0x8000000) {
+        if (n->status & 0x8000000) {
 #else
-        if (n->unkBA0 & 0x80000) {
+        if (n->status & 0x80000) {
 #endif
             pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 5);
         } else {
@@ -130,7 +132,8 @@ void schedule_actor_transition_messages_by_half_counter_modulo_thirty_and_action
 }
 
 /* Where the direction ang lies from o's heading: 3 within w either side, 1 behind-left (from
-   0xA000), 2 right (below 0x6000), 0x15 straight behind. */
+   0xA000), 2 right (below 0x6000), 0x15 straight behind.
+   Both games. */
 s32 classify_explicit_target_yaw_against_actor_into_four_action_codes_candidate(DrawObjFull *o, s16 ang, s16 w) {
     u16 d = ang - o->unk92;
 

@@ -1,5 +1,6 @@
 /* FILE 2 ONLY | engine > not sorted yet > helpers_own1_f2.c */
-/* File 2's own functions in this overlay (no File 1 twin). A function whose role is unknown keeps its address name. */
+/* File 2's copies of File 1 functions of this overlay, whose bytes differ, and the functions only File 2 has. A
+   function whose role is unknown keeps its address name. */
 #include "common.h"
 #include "model.h"
 #include "object.h"
@@ -23,27 +24,27 @@ typedef struct {
 } StageNames;
 
 extern StageNames f2_D_00359CD0[];
-extern u16 D_003137BA[];
+extern u16 gOptionsScenario[];
 char D_0035F820[] = "demo\\s062600a.adx";
 char D_0035F840[] = "%ss062500%s.adx";
 extern char D_0035F850[];
-extern u8 D_0030A530[];
+extern u8 gSuspendedGame[];
 void *memset(void *p, s32 c, u32 n);
 char *strcpy(char *d, const char *s);
 s32 strcmp(const char *a, const char *b);
 s32 sprintf(char *s, const char *fmt, ...);
 void prepare_stream_channel_afs_start(s32 a, s32 b, char *name, s32 c);
-void load_item_menu_list_entry(s32 n);
-void func_00346CD0(s16 *ang, const f32 *from, const f32 *to);
+void start_timed_text(s32 n);
+void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
 
 extern s32 D_0024B044;
-s32 clr_eft_work();
+void clear_frame_callbacks(void);
 s32 register_unique_render_callback_up(s32 *);
-s32 clear_ui_render_state_and_register();
+s32 start_message_queue();
 extern s32 draw_message_screen[];
 extern s32 func_00344CB0[];
-s32 func_00345480();
-s32 clear_queued_effects();
+void Camera_SetDefaults(void);
+void clear_shadow_queue(void);
 s32 func_003478F0();
 void play_movie_sound(s32 n);
 s32 play_ending_movie(s32);
@@ -57,14 +58,15 @@ void func_0034DC50(s32 arg0);
 extern u8 D_00389696[];
 extern u8 D_00308076[];
 
-/* The value of name in the stage's list, -1 when it isn't there. */
+/* The value of name in the stage's list, -1 when it isn't there.
+   File 2 only. */
 s32 get_stage_list_value(char *name) {
     char buf[0x100];
     StageNames *s;
     NameValue *e;
 
     for (s = f2_D_00359CD0, e = NULL; s->stage >= 0; s++) {
-        if (s->stage == D_003137BA[0]) {
+        if (s->stage == gOptionsScenario[0]) {
             e = s->list;
             break;
         }
@@ -81,34 +83,42 @@ s32 get_stage_list_value(char *name) {
     return -1;
 }
 
-/* Runs func_1D30E0, an empty function in File 2's main code (File 2's copy of func_003419D0). */
+/* Runs func_1D30E0, an empty function in File 2's main code (File 2's copy of func_003419D0).
+   File 2 only. */
 void func_00344AE0(void) {
     func_1D30E0();
 }
 
+/* File 2's copy of AdxDelete__Fv (the start of in-game drawing): clears the effect work and shadow queue, registers
+   File 2's frame callback and resets the interface and camera.
+   File 2 only. */
 void func_00344BC0(void) {
-    clr_eft_work();
-    clear_queued_effects();
+    clear_frame_callbacks();
+    clear_shadow_queue();
     func_003478F0();
     register_unique_render_callback_up(func_00344CB0);
-    clear_ui_render_state_and_register();
-    func_00345480();
+    start_message_queue();
+    Camera_SetDefaults();
 }
 
+/* File 2's start of the message screen's drawing: clears the effect work and shadow queue, registers
+   draw_message_screen and resets the interface.
+   File 2 only. */
 void func_00344C40(void) {
-    clr_eft_work();
-    clear_queued_effects();
+    clear_frame_callbacks();
+    clear_shadow_queue();
     func_003478F0();
     register_unique_render_callback_up(draw_message_screen);
-    clear_ui_render_state_and_register();
+    start_message_queue();
 }
 
-/* The angles from a to b (while both are active). */
+/* The angles from a to b (while both are active).
+   File 2 only. */
 void get_angles_between_actors(DrawObjFull *a, DrawObjFull *b, s16 *ang) {
     Angles4 out;
 
     if (a != NULL && b != NULL && a->active != 0 && b->active != 0) {
-        func_00346CD0((s16 *)&out, a->unk38, b->unk38);
+        Geom_PitchAndHeadingTo((s16 *)&out, a->pos, b->pos);
         *(Angles4 *)ang = out;
     }
 }
@@ -126,13 +136,14 @@ typedef struct {
 
 extern QueuedObj D_00541470[0x10];
 
-/* Remakes obj's drop shadow normals and queues it at D_003134D0's position; 0 when off or the queue is full. */
+/* Remakes obj's drop shadow normals and queues it at D_003134D0's position; 0 when off or the queue is full.
+   File 2 only. */
 s32 queue_drop_shadow(void *obj) {
     if (D_003137B2[0] != 0) {
         return 0;
     }
-    if (D_0048BF60.state == 4) {
-        if (D_0048BF60.step == 0 || D_0048BF60.step == 1) {
+    if (gGame.state == 4) {
+        if (gGame.step == 0 || gGame.step == 1) {
             return 0;
         }
     }
@@ -148,7 +159,8 @@ s32 queue_drop_shadow(void *obj) {
     return 0;
 }
 
-/* Plays movie n's sound (n 8 while D_0024B044 is set): D_0035F820's name for 8, else one from its letter. */
+/* Plays movie n's sound (n 8 while D_0024B044 is set): D_0035F820's name for 8, else one from its letter.
+   File 2 only. */
 void play_movie_sound(s32 n) {
     char letter[8];
     char name[0x100];
@@ -167,10 +179,11 @@ void play_movie_sound(s32 n) {
         path = name;
     }
     prepare_stream_channel_afs_start(0, 0, path, 0);
-    load_item_menu_list_entry(n);
+    start_timed_text(n);
 }
 
-/* Plays ending movie arg0 (0: the default) after starting its sound, and remembers whether it was 9. */
+/* Plays ending movie arg0 (0: the default) after starting its sound, and remembers whether it was 9.
+   File 2 only. */
 void func_0034DC50(s32 arg0) {
     if (arg0 == 9) {
         D_0024B044 = 1;
@@ -183,19 +196,21 @@ void func_0034DC50(s32 arg0) {
     play_ending_movie(arg0);
 }
 
-/* Whether n is one of 0x15, 0x16, 0x17, 0x1B, 0x1D and 0x1E. */
+/* Whether n is one of 0x15, 0x16, 0x17, 0x1B, 0x1D and 0x1E.
+   File 2 only. */
 s32 func_0034E530(s32 n) {
     return n == 0x15 ? 1 : n == 0x16 ? 1 : n == 0x17 ? 1 : n == 0x1B ? 1 : n == 0x1D ? 1 : n == 0x1E;
 }
 
 /* Whether o is the character id names: model (id & 0xFFF) - 1, or without one the kind (id >> 12). */
 extern SavedRecord D_00866EC0[];
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern s32 D_0024B544;
 s32 does_object_match_char_id(DrawObjFull *o, u16 id);
 
 /* File 2's record log copy: as File 1's copy_record_log, but a character's id 0xC entry is kept only
-   once, and of the id 0xD or else the id 0x26 entries (level 2) only the last, put at the end. */
+   once, and of the id 0xD or else the id 0x26 entries (level 2) only the last, put at the end.
+   File 2 only. */
 void func_00351000(void) {
     RecordNode *n;
     RecordNode *last26;
@@ -212,8 +227,8 @@ void func_00351000(void) {
     found26 = 0;
     foundD = 0;
     seen[0] = seen[1] = seen[2] = seen[3] = 0;
-    if (D_0023BD30 != 0x80) {
-        n = D_0023BD38;
+    if (gRecordFreeCount != 0x80) {
+        n = gRecordFirst;
         while (n != NULL) {
             if (n->id == 0x26 && n->used == 2) {
                 last26 = n;
@@ -224,7 +239,7 @@ void func_00351000(void) {
             if (n->id == 0xC) {
                 again = 0;
                 for (i = 0; i < 4; i++) {
-                    if (D_00476DD0[i].active != 0 && does_object_match_char_id(&D_00476DD0[i], n->unk12)) {
+                    if (gPlayers[i].active != 0 && does_object_match_char_id(&gPlayers[i], n->unk12)) {
                         if (seen[i] != 0) {
                             again = 1;
                         } else {
@@ -259,28 +274,31 @@ void func_00351000(void) {
     }
 }
 
-/* Whether o is the character id names: model (id & 0xFFF) - 1, or without one, the kind (id >> 12). */
+/* Whether o is the character id names: model (id & 0xFFF) - 1, or without one, the kind (id >> 12).
+   File 2 only. */
 s32 does_object_match_char_id(DrawObjFull *o, u16 id) {
     u8 kind = (id & 0xF000) >> 12;
     s32 n = id & 0xFFF;
     u16 held;
 
     if (n == 0) {
-        if (o->unkBB4 == 0 && o->unkB98 == kind) {
+        if (o->npcModel == 0 && o->character == kind) {
             return 1;
         }
-    } else if ((held = o->unkBB4) != 0 && held == n) {
+    } else if ((held = o->npcModel) != 0 && held == n) {
         return 1;
     }
     return 0;
 }
 
-/* Clears D_0030A530's 0x7800 bytes. */
+/* Clears gSuspendedGame's 0x7800 bytes.
+   File 2 only. */
 void func_00351EF0(void) {
-    memset(D_0030A530, 0, 0x7800);
+    memset(gSuspendedGame, 0, 0x7800);
 }
 
-/* 1 unless D_00389696 is set, stage 5 is chosen and player 1's hits there sum to exactly 1. */
+/* 1 unless D_00389696 is set, stage 5 is chosen and player 1's hits there sum to exactly 1.
+   File 2 only. */
 s32 func_0034FD70(void) {
     s32 i;
     s32 sum;
@@ -292,7 +310,7 @@ s32 func_0034FD70(void) {
         return 1;
     }
     for (sum = 0, i = 0; i < 4; i++) {
-        sum += D_00301D60.player[1].stage[D_00308076[0]].hits[i];
+        sum += gSystemSave.player[1].stage[D_00308076[0]].hits[i];
     }
     return sum != 1;
 }
@@ -304,10 +322,10 @@ typedef struct {
     u8 unk45;
 } ScoreRecords;
 
-extern ScoreRecords D_00389650;
-extern u32 D_003896A0[];            /* (inside D_00389650) the points scored */
+extern ScoreRecords gScoreRecords;
+extern u32 D_003896A0[];            /* (inside gScoreRecords) the points scored */
 extern u8 D_00490109[];             /* facts collected */
-extern f32 f2_D_0035B6D0[];         /* per D_0048BF60.unkBA % 4 */
+extern f32 f2_D_0035B6D0[];         /* per gGame.unkBA % 4 */
 extern f32 f2_D_0035B6B0[];         /* per flags: unk44 and unk45 still clear */
 extern f32 D_002492C0;
 extern u8 D_0049010C[];             /* per player */
@@ -316,7 +334,7 @@ f32 flFraction(f32 x);
 extern u32 D_00389698[];            /* events done */
 f32 func_00350DC0(u8 mode, u8 k);
 
-extern f32 f2_D_0035B6C0[];         /* per D_0048BF60.unkBA % 4 */
+extern f32 f2_D_0035B6C0[];         /* per gGame.unkBA % 4 */
 extern f32 f2_D_0035B6E0[];         /* per players down */
 extern f32 f2_D_0035B6A0[];         /* per flags: unk44 and unk45 still clear */
 extern u8 D_00308075[];
@@ -328,10 +346,11 @@ u32 Char_IsOutOfGame(DrawObjFull *p, s32 a);
 s32 func_001B0420(void);
 
 /* File 2's version of func_0034CAD0's score: facts worth 10 each, 100 instead of 500 for k 3 after an
-   event, players down counted for its own stages, doubled by D_0048BF60.unkC6 bit 3, nothing for k 0,
-   and 10 a point of D_0049010C for k 6 to 8. */
+   event, players down counted for its own stages, doubled by gGame.unkC6 bit 3, nothing for k 0,
+   and 10 a point of D_0049010C for k 6 to 8.
+   File 2 only. */
 s32 func_0034FDF0(u8 k) {
-    ScoreRecords *rec = &D_00389650;
+    ScoreRecords *rec = &gScoreRecords;
     f32 bonus;
     f32 share;
     f32 group;
@@ -350,7 +369,7 @@ s32 func_0034FDF0(u8 k) {
 
     points = D_003896A0[0];
     facts = 10.0f * D_00490109[0];
-    scale = f2_D_0035B6C0[D_0048BF60.unkBA % 4];
+    scale = f2_D_0035B6C0[gGame.difficulty % 4];
     extra = 0.0f;
     flags = 0;
     if (D_00389696[0] != 0) {
@@ -398,15 +417,15 @@ s32 func_0034FDF0(u8 k) {
     group = f2_D_0035B6E0[down];
     share = f2_D_0035B6A0[flags];
     time = func_00350DC0(1, k);
-    rate = (D_0048BF60.unkC6 & 1) ? D_00249154 : 1.0f;
-    if (D_0048BF60.unkC6 & 8) {
+    rate = (gGame.unkC6 & 1) ? D_00249154 : 1.0f;
+    if (gGame.unkC6 & 8) {
         rate *= 2.0f;
     }
     if (k == 0) {
         rate *= 0.0f;
     }
     if ((u32)(k - 6) <= 1 || k == 8) {
-        bonus = 10.0f * (f32)(u32)D_0049010C[D_0048BF60.unk1D];
+        bonus = 10.0f * (f32)(u32)D_0049010C[gGame.playerNo];
     } else {
         bonus = 0.0f;
     }
@@ -420,10 +439,11 @@ s32 func_0034FDF0(u8 k) {
 }
 
 /* File 2's version of calc_scenario_score's score: facts worth 10 each, 100 instead of 500 for k 3 after
-   an event, 10 a point of D_0049010C for k 6 to 8, doubled by D_0048BF60.unkC6 bit 3, and
-   D_00308095 tenths. */
+   an event, 10 a point of D_0049010C for k 6 to 8, doubled by gGame.unkC6 bit 3, and
+   D_00308095 tenths.
+   File 2 only. */
 s32 func_003501F0(u8 k) {
-    ScoreRecords *rec = &D_00389650;
+    ScoreRecords *rec = &gScoreRecords;
     f32 facts;
     f32 extra;
     f32 scale;
@@ -439,7 +459,7 @@ s32 func_003501F0(u8 k) {
 
     points = D_003896A0[0];
     facts = 10.0f * D_00490109[0];
-    scale = f2_D_0035B6D0[D_0048BF60.unkBA % 4];
+    scale = f2_D_0035B6D0[gGame.difficulty % 4];
     extra = 0.0f;
     flags = 0;
     if (D_00389696[0] != 0) {
@@ -455,13 +475,13 @@ s32 func_003501F0(u8 k) {
         }
     }
     time = func_00350DC0(0, k);
-    rate = (D_0048BF60.unkC6 & 1) ? D_002492C0 : 1.0f;
+    rate = (gGame.unkC6 & 1) ? D_002492C0 : 1.0f;
     share = f2_D_0035B6B0[flags];
-    if (D_0048BF60.unkC6 & 8) {
+    if (gGame.unkC6 & 8) {
         rate *= 2.0f;
     }
     if ((u32)(k - 6) <= 1 || k == 8) {
-        bonus = 10.0f * (f32)(u32)D_0049010C[D_0048BF60.unk1D];
+        bonus = 10.0f * (f32)(u32)D_0049010C[gGame.playerNo];
     } else {
         bonus = 0.0f;
     }
@@ -474,7 +494,8 @@ s32 func_003501F0(u8 k) {
     return score;
 }
 
-/* Player's hits per 100 shots over the sixteen stages (0 without shots). */
+/* Player's hits per 100 shots over the sixteen stages (0 without shots).
+   File 2 only. */
 s8 get_hits_per_100_shots(u8 player) {
     s32 shots;
     s8 rate;
@@ -487,8 +508,8 @@ s8 get_hits_per_100_shots(u8 player) {
     shots = 0;
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 4; j++) {
-            shots += D_00301D60.player[player].stage[i].shots[j];
-            hits += D_00301D60.player[player].stage[i].hits[j];
+            shots += gSystemSave.player[player].stage[i].shots[j];
+            hits += gSystemSave.player[player].stage[i].hits[j];
         }
     }
     if (shots != 0) {
@@ -497,7 +518,8 @@ s8 get_hits_per_100_shots(u8 player) {
     return rate;
 }
 
-/* The player's shots over the sixteen stages, with a halfword counter. */
+/* The player's shots over the sixteen stages, with a halfword counter.
+   File 2 only. */
 static inline u32 ShotsShort(u8 player) {
     u32 shots = 0;
     s16 i;
@@ -505,19 +527,20 @@ static inline u32 ShotsShort(u8 player) {
 
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 4; j++) {
-            shots += D_00301D60.player[player].stage[i].shots[j];
+            shots += gSystemSave.player[player].stage[i].shots[j];
         }
     }
     return shots;
 }
 
 /* The player's eight unk900 tallies as percentages into out[1..7]; out[0] gets what is left of 100.
-   All stay 0 without shots. */
+   All stay 0 without shots.
+   File 2 only. */
 void get_shot_tally_percents(u8 player, u8 *out) {
     u32 total;
     s16 rest;
     s16 i;
-    SystemSave *save = &D_00301D60;
+    SystemSave *save = &gSystemSave;
 
     memset(out, 0, 8);
     if (ShotsShort(player) != 0) {
@@ -538,11 +561,12 @@ void get_shot_tally_percents(u8 player, u8 *out) {
 }
 
 /* The player's nine unk948 counts as percentages of their sum; what the rounding leaves of 100 goes
-   to one of them. */
+   to one of them.
+   File 2 only. */
 void get_count_percents(u8 player, u8 *out) {
     s32 total = 0;
     s32 i;
-    SystemSave *save = &D_00301D60;
+    SystemSave *save = &gSystemSave;
     u8 rest;
     u8 k;
 
@@ -570,11 +594,12 @@ void get_count_percents(u8 player, u8 *out) {
     }
 }
 
-/* The player's four unk924 tallies as percentages of their sum, the fourth getting what is left of 100. */
+/* The player's four unk924 tallies as percentages of their sum, the fourth getting what is left of 100.
+   File 2 only. */
 void func_00350A70(u8 player, u8 *out) {
     u32 total = 0;
     s32 i;
-    SystemSave *save = &D_00301D60;
+    SystemSave *save = &gSystemSave;
     u8 rest;
 
     for (i = 0; i < 4; i++) {
@@ -594,12 +619,13 @@ void func_00350A70(u8 player, u8 *out) {
     }
 }
 
-/* The player's shots over the sixteen stages. */
+/* The player's shots over the sixteen stages.
+   File 2 only. */
 static inline u32 Shots(u8 player) {
     u32 shots = 0;
     s32 i;
     s32 j;
-    SystemSave *save = &D_00301D60;
+    SystemSave *save = &gSystemSave;
 
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 4; j++) {
@@ -609,13 +635,14 @@ static inline u32 Shots(u8 player) {
     return shots;
 }
 
-/* The player's unk920 count per shot, at most 100. */
+/* The player's unk920 count per shot, at most 100.
+   File 2 only. */
 u8 get_count_per_shot(u8 player) {
     u32 shots = Shots(player);
     u8 r = 0;
 
     if (shots != 0) {
-        r = D_00301D60.player[player].unk920 / shots;
+        r = gSystemSave.player[player].unk920 / shots;
         r = PERCENT(r);
     }
     return r;
@@ -625,15 +652,16 @@ extern u8 D_003896A7[];             /* the time band reached */
 extern u8 D_00389696[];
 extern u32 D_00389698[];            /* events done */
 extern u8 gFilesFromHddOption[];
-extern s32 *f2_D_0035BD00[];        /* per D_0048BF60.unkBA % 4: rows of six band times (mode 1) */
+extern s32 *f2_D_0035BD00[];        /* per gGame.unkBA % 4: rows of six band times (mode 1) */
 extern s32 *D_0035C2D0[];           /* (the other modes) */
 extern s32 *D_0035C8A0[];           /* (the other modes, while gFilesFromHddOption) */
-f32 f2_D_0035B700[8] = { 1.0f, 1.5f, 1.70000005f, 1.79999995f, 2.0f, 2.20000005f, 2.5f, 0.0f };
+f32 f2_D_0035B700[8] = { 1.0f, 1.5f, 1.70000005f, 1.79999995f, 2.0f, 2.20000005f, 2.5f, 0.0f };         /* per band, mode 1 */
 f32 f2_D_0035B720[8] = { 1.0f, 2.5f, 2.79999995f, 3.0f, 3.5f, 4.5f, 6.0f, 0.0f };
 
 /* The factor of the time played (frames) for mode and k, File 2's way: k picks a row of band times
    (rows 12-14, 0x18 bytes each, instead for k 2, 3 and 5 after some events); the band is the first whose time the frames
-   reach. */
+   reach.
+   File 2 only. */
 f32 func_00350DC0(u8 mode, u8 k) {
     s32 *p;
 
@@ -641,11 +669,11 @@ f32 func_00350DC0(u8 mode, u8 k) {
     if (D_00389696[0] != 0) {
         D_003896A7[0]++;
         if (mode == 1) {
-            p = f2_D_0035BD00[D_0048BF60.unkBA % 4];
+            p = f2_D_0035BD00[gGame.difficulty % 4];
         } else if (gFilesFromHddOption[0] != 0) {
-            p = D_0035C8A0[D_0048BF60.unkBA % 4];
+            p = D_0035C8A0[gGame.difficulty % 4];
         } else {
-            p = D_0035C2D0[D_0048BF60.unkBA % 4];
+            p = D_0035C2D0[gGame.difficulty % 4];
         }
         switch (k) {
         case 2:
@@ -673,7 +701,7 @@ f32 func_00350DC0(u8 mode, u8 k) {
             p += k * 6;
             break;
         }
-        while (D_0048BF60.unk18 < *p) {
+        while (gGame.playFrames < *p) {
             p++;
             D_003896A7[0]++;
         }
@@ -684,7 +712,10 @@ f32 func_00350DC0(u8 mode, u8 k) {
 extern s32 D_0024B044;          /* which message set these two leave behind */
 
 /* Replaces the shown messages before first with two headers (0x1E, then 0x16 with first's speaker) and moves
-   those after first up behind them (it copies one past the end). */
+   those after first up behind them.
+   @bug: the copy loop runs one time too many, so it also copies rest[j], which nothing set (the stack's old bytes), to
+   the entry after the last moved one. The count is then set to 2, so the moved messages are not counted either.
+   File 2 only. */
 void func_0034CFD0(s32 first, s32 n) {
     u8 rest[16][3];
     s32 i;
@@ -692,27 +723,28 @@ void func_0034CFD0(s32 first, s32 n) {
     u8 who;
 
     for (j = 0, i = first + 1; i < n; i++, j++) {
-        rest[j][0] = D_0048BF60.msgs[i][0];
-        rest[j][1] = D_0048BF60.msgs[i][1];
-        rest[j][2] = D_0048BF60.msgs[i][2];
+        rest[j][0] = gGame.msgs[i][0];
+        rest[j][1] = gGame.msgs[i][1];
+        rest[j][2] = gGame.msgs[i][2];
     }
-    who = D_0048BF60.msgs[first][2];
-    D_0048BF60.msgs[0][0] = 0x1E;
-    D_0048BF60.msgs[0][1] = 0;
-    D_0048BF60.msgs[0][2] = 0;
-    D_0048BF60.msgs[1][0] = 0x16;
-    D_0048BF60.msgs[1][1] = 0;
-    D_0048BF60.msgs[1][2] = who;
+    who = gGame.msgs[first][2];
+    gGame.msgs[0][0] = 0x1E;
+    gGame.msgs[0][1] = 0;
+    gGame.msgs[0][2] = 0;
+    gGame.msgs[1][0] = 0x16;
+    gGame.msgs[1][1] = 0;
+    gGame.msgs[1][2] = who;
     for (i = 0; i < j + 1; i++) {
-        D_0048BF60.msgs[i + 2][0] = rest[i][0];
-        D_0048BF60.msgs[i + 2][1] = rest[i][1];
-        D_0048BF60.msgs[i + 2][2] = rest[i][2];
+        gGame.msgs[i + 2][0] = rest[i][0];
+        gGame.msgs[i + 2][1] = rest[i][1];
+        gGame.msgs[i + 2][2] = rest[i][2];
     }
-    D_0048BF60.unk3B = 2;
+    gGame.msgCount = 2;
     D_0024B044 = 1;
 }
 
-/* The same with a third header: 0x1E, 0x16 (first's speaker) and 0x1E. */
+/* The same with a third header: 0x1E, 0x16 (first's speaker) and 0x1E.
+   File 2 only. */
 void func_0034D0F0(s32 first, s32 n) {
     u8 rest[16][3];
     s32 i;
@@ -720,27 +752,29 @@ void func_0034D0F0(s32 first, s32 n) {
     u8 who;
 
     for (j = 0, i = first + 1; i < n; i++, j++) {
-        rest[j][0] = D_0048BF60.msgs[i][0];
-        rest[j][1] = D_0048BF60.msgs[i][1];
-        rest[j][2] = D_0048BF60.msgs[i][2];
+        rest[j][0] = gGame.msgs[i][0];
+        rest[j][1] = gGame.msgs[i][1];
+        rest[j][2] = gGame.msgs[i][2];
     }
-    who = D_0048BF60.msgs[first][2];
-    D_0048BF60.msgs[0][0] = 0x1E;
-    D_0048BF60.msgs[0][1] = 0;
-    D_0048BF60.msgs[0][2] = 0;
-    D_0048BF60.msgs[1][0] = 0x16;
-    D_0048BF60.msgs[1][1] = 0;
-    D_0048BF60.msgs[1][2] = who;
-    D_0048BF60.msgs[2][0] = 0x1E;
-    D_0048BF60.msgs[2][1] = 1;
-    D_0048BF60.msgs[2][2] = 0;
+    who = gGame.msgs[first][2];
+    gGame.msgs[0][0] = 0x1E;
+    gGame.msgs[0][1] = 0;
+    gGame.msgs[0][2] = 0;
+    gGame.msgs[1][0] = 0x16;
+    gGame.msgs[1][1] = 0;
+    gGame.msgs[1][2] = who;
+    gGame.msgs[2][0] = 0x1E;
+    gGame.msgs[2][1] = 1;
+    gGame.msgs[2][2] = 0;
+    /* @bug: the same extra copy of the unset rest[j] as in func_0034CFD0, and a count of 3 below that leaves the moved
+       messages out. */
     for (i = 0; i < j + 1; i++) {
-        D_0048BF60.msgs[i + 3][0] = rest[i][0];
-        D_0048BF60.msgs[i + 3][1] = rest[i][1];
-        D_0048BF60.msgs[i + 3][2] = rest[i][2];
+        gGame.msgs[i + 3][0] = rest[i][0];
+        gGame.msgs[i + 3][1] = rest[i][1];
+        gGame.msgs[i + 3][2] = rest[i][2];
     }
     D_0024B044 = 0;
-    D_0048BF60.unk3B = 3;
+    gGame.msgCount = 3;
 }
 
 /* The unlock files (D_0035A080, id 999 ends them). */
@@ -869,8 +903,10 @@ extern u8 D_0035DB30[][5];          /* and from 0x16 on: up to five unlock files
 extern u16 D_0038AE28[];
 void func_7D4ED0(s8 *kind, s8 *num);
 
-/* Gets the entry func_7D4ED0 names: marks it, and gives what kinds 1 and 4 give. */
-void func_00351B60(EntryRecord *r) {
+/* Unlocks the collection entry func_7D4ED0 names (kind and number): sets its got bit and, if new, its fresh bit,
+   then the flags that kind 1 (items, with unlock files) and kind 4 give. Does nothing when no entry is named.
+   File 2 only. */
+void unlock_collection_entry(EntryRecord *r) {
     u8 arg;
     s8 kind;
     s8 num;
@@ -941,7 +977,7 @@ void func_00351B60(EntryRecord *r) {
                         }
                     }
                     if (u->id != 999) {
-                        D_00301D60.unk10[k >> 5] |= 1 << (k % 32);
+                        gSystemSave.unk10[k >> 5] |= 1 << (k % 32);
                     }
                 }
             }

@@ -2,7 +2,8 @@
 /* Pad memory. */
 #include "common.h"
 
-/* Clears size bytes of memory starting at dst. */
+/* Clears size bytes of memory starting at dst.
+   Both games. */
 // src: MH1 0x0018E430
 void flpad_ram_clear(u32 *dst, s32 size) {
     s32 i;

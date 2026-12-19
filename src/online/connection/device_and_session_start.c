@@ -36,19 +36,20 @@ void mcsls_run_game_move(void);
 
 void DeviceSelectInitialize();
 
-void DeviceUpdateStatus();
+s32 DeviceUpdateStatus(void);
 
 void bind_rpc_blocking();
 
 void module_load_00232F60();
 
-void module_loadhigh();
+s32 module_loadhigh();
 
 int sceSifSearchModuleByName();
 
 /* Sets up the network devices at start-up: resets all network settings, loads the AVE TCP module, copies Sony's
    device list into the device table when its module is loaded, loads the USB device searcher, binds its RPC
-   server and reads the device list. Waits for each step. Returns 0. */
+   server and reads the device list. Waits for each step. Returns 0.
+   Both games. */
 // src: MH1 0x00233A00
 int DeviceModuleInitialize_blocking(void) {
     InetSramInitialize();
@@ -76,7 +77,8 @@ extern u8 aRecvBuff[], aSendBuff[], aRecvUserBuff[];
 void f2_func_001CC130(void);
 #endif
 
-/* Sets up the three message buffers of a peer-to-peer session (8 KiB each) and resets its state. */
+/* Sets up the three message buffers of a peer-to-peer session (8 KiB each) and resets its state.
+   Both games. */
 // src: MH1 0x0022E2D0
 void CngNetMcsP2PInit(CNGP2P *p) {
 #ifdef VERSION_F2
@@ -91,7 +93,9 @@ void CngNetMcsP2PInit(CNGP2P *p) {
     p->x17C = 0;
 }
 
-/* Joins the session the server set up: the members in order, ourselves, and the mcs session on its socket. */
+/* CngSessionStart_online: in-game network library, session start online.
+   Joins the session the server set up: the members in order, ourselves, and the mcs session on its socket.
+   Both games. */
 // src: MH1 0x0022E350
 #ifdef NON_MATCHING /* 3 differ: the original sets the host flag with li and movn, this compiles to a compare */
 #pragma push

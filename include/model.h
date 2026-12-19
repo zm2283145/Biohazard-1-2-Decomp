@@ -3,14 +3,14 @@
 
 #include "common.h"
 
-/* A loaded model: 16 slots of 0x1468 bytes (the characters' are D_0047F4D0[4]), each with a
+/* A loaded model: 16 slots of 0x1468 bytes (the characters' are gCharacterModelSlots[4]), each with a
    0x1300-byte buffer after them. */
 typedef struct {
-    u32 *unk0;          /* 0x000: nblocks blocks (-> unk820) */
+    u32 *blocks;          /* 0x000: nblocks blocks (-> unk820) */
     u32 *unk4;          /* 0x004: (-> unkA20) */
-    u16 ids[0x400];     /* 0x008: nids entries of D_004BDA90 / D_004BEEF0 */
+    u16 ids[0x400];     /* 0x008: nids entries of gMaterialInUse / gMaterials */
     u8 *buf;            /* 0x808: nparts entries of 0x98 bytes (word 0: a packet group) */
-    s32 unk80C;         /* 0x80C: a memory handle */
+    s32 motionHandle;         /* 0x80C: a memory handle */
     u16 unk810;
     u16 nparts;         /* 0x812 */
     u16 nids;           /* 0x814 */
@@ -18,7 +18,7 @@ typedef struct {
     u8 *unk818;         /* -> unkC20 */
     u8 unk81C;          /* 0x81C: 1: unk4's blocks are shared */
     u8 unk81D[3];
-    u8 unk820[0x200];
+    u8 blockTable[0x200];
     u8 unkA20[0x200];
     u8 unkC20[0x1460 - 0xC20];
     u8 *unk1460;        /* 0x1460: (characters) their D_0023BCD0 block */
@@ -38,7 +38,7 @@ typedef struct {
     u8 unk129A4[0xC];
 } RoomObjModel;             /* 0x129B0 */
 
-/* Materials: 0x258 of them (D_004BEEF0; D_004BDA90 says which are in use), a model's listed in
+/* Materials: 0x258 of them (gMaterials; gMaterialInUse says which are in use), a model's listed in
    Slot1468.ids. Colours as in the model file, in another order. */
 typedef struct {
     s32 unk0;
@@ -55,7 +55,7 @@ typedef struct FlBone {
     f32 world[4][4];    /* 0x000: (BONE_POS reads its translation) */
     f32 local[4][4];    /* 0x040: from its rotation and translation */
     f32 pose[4][4];     /* 0x080: the bind pose, from the root */
-    u8 unkC0[2];
+    u8 desc[2];
     s16 nbones;         /* 0x0C2: in the skeleton */
     s16 id;             /* 0x0C4 */
     u16 layer;          /* 0x0C6: its motion layer */
@@ -68,10 +68,10 @@ typedef struct FlBone {
     u8 unk100[4];
     f32 cur[3][3];      /* 0x104: the same, as posed */
     u8 unk128[0x15C - 0x128];
-    u8 unk15C[0x174 - 0x15C]; /* 0x15C */
-    s32 unk174;         /* 0x174 */
-    s32 unk178;
-    s32 unk17C;
+    u16 lastKey[12];    /* 0x15C: per motion channel: the key flFCVGetValue2 found last */
+    s32 modelDataId;         /* 0x174 */
+    s32 cnsFunc;
+    s32 cnsData;
     s16 nextIdx;        /* 0x180: -1: none */
     s16 childIdx;       /* 0x182 */
     u8 unk184[0x190 - 0x184];
@@ -122,6 +122,6 @@ typedef struct {
     u8 unk2D8[0x33C - 0x2D8];
 } GameWork;
 
-extern GameWork D_0029B140;
+extern GameWork gModelPartPool;
 
 #endif

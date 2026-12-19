@@ -12,21 +12,22 @@ int strncmp(const char *, const char *, unsigned int);
 void create_predefined_modal_text_callback(s32);
 void create_modal_with_choice_cursor(s32, void *);
 void func_00543610(u8 *, s32, s32);
-s32 input_pressed_L(void);
-s32 input_pressed_R(void);
+s32 input_confirm_pressed(void);
+s32 input_cancel_pressed(void);
 void request_bank12_sound_by_event(s32);
 void request_modal_close_by_id_or_all_marker(s32);
 s32 func_005AB210(void *, char *, char *);
-void func_00542E30(void);
+void copy_temp_friends_to_cnfile(void);
 s32 func_00595450(void);
-void func_00542E70(void);
-void func_00542E50(void);
-void FriendMarks_Update(void *);
+void FriendData_CopyToTemp(void);
+void restore_friends_from_temp(void);
+void FriendMarks_Update(NetF2Friend *list);
 
 /* Adds the sender of the message being read to the friend list, one step a frame. A friend already listed under the
    same name gets a message saying so. Otherwise the player answers yes or no; yes puts the friend in a free row (a
    full list gets its own message), then waits for a step that answers success or failure (not traced yet) and
-   updates the friend marks. */
+   updates the friend marks.
+   File 2 only. */
 s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
     s32 i;
     s32 r;
@@ -43,9 +44,9 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
         break;
     case 1:
         d->step++;
-        w->unk43C = 1;
+        w->yesNoCursor = 1;
         d->timer = 0x10;
-        create_modal_with_choice_cursor(0x20, &w->unk43C);
+        create_modal_with_choice_cursor(0x20, &w->yesNoCursor);
         break;
     case 2:
         d->timer--;
@@ -54,13 +55,13 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
         }
         break;
     case 3:
-        func_00543610((u8 *)&w->unk43C, 1, 3);
-        if (input_pressed_L() != 0) {
+        func_00543610((u8 *)&w->yesNoCursor, 1, 3);
+        if (input_confirm_pressed() != 0) {
             d->step++;
-            w->unk43F = 1;
+            w->questionUp = 1;
             d->timer = 8;
             request_bank12_sound_by_event(1);
-        } else if (input_pressed_R() != 0) {
+        } else if (input_cancel_pressed() != 0) {
             d->state = 2;
             d->step = 0;
             request_bank12_sound_by_event(2);
@@ -71,7 +72,7 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
         d->timer--;
         if (d->timer < 0) {
             request_modal_close_by_id_or_all_marker(0x20);
-            if (w->unk43C == 0) {
+            if (w->yesNoCursor == 0) {
                 d->step++;
                 d->timer = 0x10;
             } else {
@@ -93,7 +94,7 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
     case 6:
         d->step++;
         d->sub = 0;
-        func_00542E30();
+        copy_temp_friends_to_cnfile();
         break;
     case 7:
         switch (d->sub) {
@@ -101,10 +102,10 @@ s32 Mailbox_StepAddSenderToFriends(NetF2Work *w, NetF2Dialog *d) {
             r = func_00595450();
             if (r != 0) {
                 if (r < 0) {
-                    func_00542E70();
+                    FriendData_CopyToTemp();
                     d->sub = 1;
                 } else {
-                    func_00542E50();
+                    restore_friends_from_temp();
                     d->sub = 2;
                 }
             }

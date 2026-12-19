@@ -12,7 +12,7 @@
 #include "capcom/html.h"
 
 void rescache2_release_by_handle(s32);
-extern s32 D_003065DC[];            /* the loading buffer */
+extern s32 gOptionsWorkMemory[];            /* the loading buffer */
 s32 gfx_decode_image_dispatch(char *name, s32 work, s32 format, s32 d);
 void rescache_alloc_load_variantA(s32 id, s32 work);
 void rescache_alloc_load_variantB(s32 id, s32 work);
@@ -23,8 +23,9 @@ extern char gPathNowConnecting[], gPathNowConnectingB[], gPathBrowserSkin[], gPa
 #pragma push
 /* match: the function below comes out at optimisation level 4 only. */
 #pragma optimization_level 4
-/* Releases the cached textures the page holds. */
-void func_005763A0(void) {
+/* Releases the cached textures the page holds.
+   Both games. */
+void release_page_textures(void) {
     s32 i;
 
     for (i = 0; i < D_0023C08C->pageTexCount; i++) {
@@ -38,7 +39,8 @@ void func_005763A0(void) {
 
 #pragma pop
 
-/* Page texture i, or -1 when there is no such one. */
+/* Page texture i, or -1 when there is no such one.
+   Both games. */
 u32 PageTex_Get(s8 i) {
     if (i < 0 || D_0023C08C->pageTexCount <= i) {
         return -1;
@@ -46,13 +48,14 @@ u32 PageTex_Get(s8 i) {
     return D_0023C08C->pageTex[i];
 }
 
-/* Decodes the picture name into the work buffer and files it as the next page texture (up to 0x80), kind 0 or 1. */
+/* Decodes the picture name into the work buffer and files it as the next page texture (up to 0x80), kind 0 or 1.
+   Both games. */
 void PageTex_Add(char *name, s32 kind) {
     s32 work;
     u32 tex;
 
     if (D_0023C08C->pageTexCount != 0x80) {
-        work = D_003065DC[0];
+        work = gOptionsWorkMemory[0];
         gfx_decode_image_dispatch(name, work, 0x10001, 0);
         switch (kind) {
         case 0:
@@ -68,7 +71,8 @@ void PageTex_Add(char *name, s32 kind) {
     }
 }
 
-/* Loads the browser's own pictures: the pair every page needs (mode 1 or 2), or one of the two further sets. */
+/* Loads the browser's own pictures: the pair every page needs (mode 1 or 2), or one of the two further sets.
+   Both games. */
 void load_browser_static_graphics(s32 mode) {
     switch (mode) {
     case 1:

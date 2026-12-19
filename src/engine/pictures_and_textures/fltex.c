@@ -1,7 +1,12 @@
 // cc: mwcps2-3.0b38-030307 -O3 -str readonly
 /* BOTH GAMES | engine > pictures and textures > fltex.c */
-/* Capcom's flPS2 texture manager (the error messages name it): loading TIM2 pictures into
-   textures and palettes, VRAM allocation and the GS upload packets. */
+/* Capcom's flPS2 texture manager (its error messages name it). In the order of the file: the DMA and VIF tag
+   writers that build upload packets; finding a free texture or palette slot and releasing one; how much video
+   memory (VRAM) a texture or palette needs; putting textures into VRAM (flPS2GetVramFreeArea,
+   flPS2ReloadTexture); describing a texture's pixels; and converting pixel formats when a texture is filled
+   (flPS2ConvertTextureFromContext, flPS2ConvertContext). A handle holds the texture's slot + 1 in its low 16 bits
+   and its palette's slot + 1 in the high 16. Creating and uploading handles is texture.c; the VRAM list is vram.c
+   and vr01.c. */
 #include "fltex.h"
 #include "sce.h"
 
@@ -9,7 +14,7 @@ typedef struct DmaQueue DmaQueue;
 extern DmaQueue flPs2VIF1Control;
 extern s32 gTexCount;      /* textures registered */
 extern s32 gPalCount;      /* palettes registered */
-extern s32 D_0023BA68;      /* VRAM nodes in use */
+extern s32 gVramNodeCount;      /* VRAM nodes in use */
 
 s32 flPS2GetSystemMemoryHandle(u32 size, s32 unused);
 u32 flPS2GetSystemBuffAdrs(s32 handle);
@@ -23,7 +28,7 @@ u128 *flPS2DmaAddRefeTag(u128 *p, s32 qwc, u32 addr, s32 irq);
 u32 *flPS2DmaAddEndTag(u32 *tag, s32 qwc, s32 irq, s32 unused);
 u128 *Dma_BuildLoadImage(u128 *p, s32 irq, u32 src, u32 size, s16 dbp, s16 dbw, s16 psm, s16 dsax, s16 dsay, s16 w,
                          s16 h);
-void flPS2VIF1MakeEndLoadImage(u128 *p, s32 irq);
+void Dma_BuildTexFlushPacket(u128 *p, s32 irq);
 void flMemcpy(void *dst, void *src, u32 size);
 s16 flPS2GetTextureBuffWidth(s16 n);
 s32 flPS2GetTextureSize(s32 psm, s16 w, s16 h, s32 mips);
@@ -44,9 +49,10 @@ s32 flPS2DeleteVramList(FlTexture *t);
 s32 flPS2ReleaseSystemMemory(s32 handle);
 s32 flPS2DmaTerminate(void);
 void flPS2PushVramWork(FlVramNode *e);
-extern void *D_0023BA10;
+extern void *gMotionData;
 
-/* DMA cnt tag: qwc quadwords follow. */
+/* DMA cnt tag: qwc quadwords follow.
+   Both games. */
 // src: MH1 0x0016D9C0
 u128 *flPS2DmaAddCntTag(u128 *p, s32 qwc, s32 irq, s32 unused) {
     *p = U128_ZERO;
@@ -57,7 +63,9 @@ u128 *flPS2DmaAddCntTag(u128 *p, s32 qwc, s32 irq, s32 unused) {
     return p + 1;
 }
 
-/* DMA next tag: qwc quadwords follow, then the chain goes on at next. */
+/* flPS2DmaAddNextTag: Capcom's PS2 hardware code, DMA copy add next tag.
+   DMA next tag: qwc quadwords follow, then the chain goes on at next.
+   Both games. */
 // src: MH1 0x0016D9F0
 u128 *flPS2DmaAddNextTag(u128 *p, s32 qwc, u128 *next, s32 irq) {
     u32 addr = (u32)next & 0x0FFFFFFF;
@@ -75,7 +83,9 @@ u128 *flPS2DmaAddNextTag(u128 *p, s32 qwc, u128 *next, s32 irq) {
     return p + 1;
 }
 
-/* DMA call tag: qwc quadwords follow, then the chain at addr runs and comes back. */
+/* flPS2DmaAddCallTag: Capcom's PS2 hardware code, DMA copy add call tag.
+   DMA call tag: qwc quadwords follow, then the chain at addr runs and comes back.
+   Both games. */
 // src: MH1 0x0016DB00
 u128 *flPS2DmaAddCallTag(u128 *p, s32 qwc, u32 addr, s32 irq) {
     u32 a = addr & 0x0FFFFFFF;
@@ -93,7 +103,8 @@ u128 *flPS2DmaAddCallTag(u128 *p, s32 qwc, u32 addr, s32 irq) {
     return p + 1;
 }
 
-/* DMA ret tag: qwc quadwords follow, then back to the caller. */
+/* DMA ret tag: qwc quadwords follow, then back to the caller.
+   Both games. */
 // src: MH1 0x0016DB60
 u128 *flPS2DmaAddRetTag(u128 *p, s32 qwc, s32 irq, s32 unused) {
     *p = U128_ZERO;
@@ -104,7 +115,8 @@ u128 *flPS2DmaAddRetTag(u128 *p, s32 qwc, s32 irq, s32 unused) {
     return p + 1;
 }
 
-/* VIF MSCNT (run the VU1 program from where it stopped), after three NOPs. */
+/* VIF MSCNT (run the VU1 program from where it stopped), after three NOPs.
+   Both games. */
 // src: MH1 0x0016DBC0
 u128 *flPS2VIF1CodeAddMscnt(u128 *p) {
     ((u32 *)p)[0] = 0x17000000;
@@ -114,7 +126,8 @@ u128 *flPS2VIF1CodeAddMscnt(u128 *p) {
     return p + 1;
 }
 
-/* VIF STCYCL 4/4 and UNPACK V4-32 of qwc quadwords to VU address addr (relative to TOPS). */
+/* VIF STCYCL 4/4 and UNPACK V4-32 of qwc quadwords to VU address addr (relative to TOPS).
+   Both games. */
 // src: MH1 0x0016DBE0
 u32 *flPS2VIF1CodeAddUnpackr(u128 *p, s32 qwc, s32 addr) {
     ((u32 *)p)[0] = 0;
@@ -124,7 +137,8 @@ u32 *flPS2VIF1CodeAddUnpackr(u128 *p, s32 qwc, s32 addr) {
     return (u32 *)(p + 1);
 }
 
-/* VIF DIRECT of n quadwords (after three NOPs). */
+/* VIF DIRECTHL (code 0x51) of n quadwords (after three NOPs).
+   Both games. */
 // src: MH1 0x0016DC20
 u128 *flPS2VIF1CodeAddDirectHL(u128 *p, s32 n) {
     ((u32 *)p)[0] = 0;
@@ -134,7 +148,8 @@ u128 *flPS2VIF1CodeAddDirectHL(u128 *p, s32 n) {
     return p + 1;
 }
 
-/* Bytes of upload packet for an image of size bytes (0x70000 bytes a transfer). */
+/* Bytes of upload packet for an image of size bytes (0x70000 bytes a transfer).
+   Both games. */
 // src: MH1 0x0016DC40
 s32 flPS2VIF1CalcLoadImageSize(u32 size) {
     u32 n = size / 0x70000;
@@ -145,17 +160,19 @@ s32 flPS2VIF1CalcLoadImageSize(u32 size) {
     return n << 7;
 }
 
-/* Returns the fixed size (0x40) of the packet that ends an image load. */
+/* Returns the fixed size (0x40) of the packet that ends an image load.
+   Both games. */
 // src: MH1 0x0016DC90
 s32 flPS2VIF1CalcEndLoadImageSize(u32 size) {
     return 0x40;
 }
 
-/* Dma_BuildLoadImage (GS image upload, declared above) is matched in the sf3 library (flps2dma.c). */
+/* Dma_BuildLoadImage, the GS image upload that these packets use, is in engine/drawing/flps2dma.c. */
 
 /* --- textures --- */
 
-/* PS2 alpha is 0-128: halves 32-bit pixels' alpha (255 becomes 128, others at least 1). */
+/* PS2 alpha is 0-128: halves 32-bit pixels' alpha (255 becomes 128, others at least 1).
+   Both games. */
 void Tex_AlphaToGs(u8 *p, s32 w, s32 h) {
     s32 x, y;
     u8 a;
@@ -177,7 +194,9 @@ void Tex_AlphaToGs(u8 *p, s32 w, s32 h) {
     }
 }
 
-/* A free texture slot (+1; 0x101 when full). */
+/* Tex_FindFree: textures, find free.
+   A free texture slot (+1; 0x101 when full).
+   Both games. */
 s32 Tex_FindFree(void) {
     s32 i;
 
@@ -189,7 +208,9 @@ s32 Tex_FindFree(void) {
     return i + 1;
 }
 
-/* Free texture handle tex: out of VRAM, its pixels released, its slot cleared. */
+/* flReleaseTextureHandle: Capcom's low-level library, release texture handle.
+   Free texture handle tex: out of VRAM, its pixels released, its slot cleared.
+   Both games. */
 s32 flReleaseTextureHandle(u32 tex) {
     FlTexture *t = &flTexture[tex - 1];
 
@@ -212,7 +233,9 @@ s32 flReleaseTextureHandle(u32 tex) {
     return 1;
 }
 
-/* Free palette slot pal (1-based), the same way. */
+/* flReleasePaletteHandle: Capcom's low-level library, release palette handle.
+   Free palette slot pal (1-based), the same way.
+   Both games. */
 s32 flReleasePaletteHandle(u32 pal) {
     FlTexture *t = &gPalRecs[pal - 1];
 
@@ -235,7 +258,9 @@ s32 flReleasePaletteHandle(u32 pal) {
     return 1;
 }
 
-/* A free palette slot, as a handle's high half (0x101 << 16 when full). */
+/* Pal_FindFree: palettes, find free.
+   A free palette slot, as a handle's high half (0x101 << 16 when full).
+   Both games. */
 s32 Pal_FindFree(void) {
     s32 i;
 
@@ -247,7 +272,9 @@ s32 Pal_FindFree(void) {
     return (i + 1) << 16;
 }
 
-/* VRAM blocks a texture needs: whole pages per mipmap level. */
+/* flPS2GetTextureVramBlock: Capcom's PS2 hardware code, get texture graphics memory block.
+   VRAM blocks a texture needs: whole pages per mipmap level.
+   Both games. */
 // src: MH1 0x00189FF0
 s16 flPS2GetTextureVramBlock(FlTexture *t) {
     s16 pw, ph;
@@ -286,7 +313,9 @@ s16 flPS2GetTextureVramBlock(FlTexture *t) {
     return n;
 }
 
-/* VRAM blocks a palette needs. */
+/* flPS2GetPaletteVramBlock: Capcom's PS2 hardware code, get palette graphics memory block.
+   VRAM blocks a palette needs.
+   Both games. */
 // src: MH1 0x0018A490
 s16 flPS2GetPaletteVramBlock(FlTexture *t) {
     if (t->h == 1) {
@@ -303,7 +332,9 @@ s16 flPS2GetPaletteVramBlock(FlTexture *t) {
 
 /* --- VRAM --- */
 
-/* Gives each handle's texture and palette VRAM if they haven't any. */
+/* flPS2GetVramFreeArea: Capcom's PS2 hardware code, get graphics memory free area.
+   Gives each handle's texture and palette VRAM if they haven't any.
+   Both games. */
 // src: MH1 0x0018B8A0
 s32 flPS2GetVramFreeArea(s32 *handles, s32 n) {
     s32 h;
@@ -343,7 +374,8 @@ s32 flPS2GetVramFreeArea(s32 *handles, s32 n) {
     return 1;
 }
 
-/* Describes a texture's pixels. */
+/* Describes a texture's pixels.
+   Both games. */
 s32 flRetrieveTextureInfo(PixFormat *fmt, s32 handle) {
     FlTexture *t = &flTexture[(handle & 0xFFFF) - 1];
 
@@ -421,9 +453,11 @@ s32 flRetrieveTextureInfo(PixFormat *fmt, s32 handle) {
     return 1;
 }
 
-/* Makes the textures and palettes of n handles resident in VRAM (uploading what isn't).
-   Returns how many were uploaded. */
-s32 ensure_palette_list_resident(s32 n, s32 *handles) {
+/* flPS2ReloadTexture: Capcom's PS2 hardware code, reload texture.
+   Makes the textures and palettes of n handles resident in VRAM (uploading what isn't).
+   Returns how many were uploaded.
+   Both games. */
+s32 flPS2ReloadTexture(s32 n, s32 *handles) {
     FlTexture *last = NULL;
     FlTexture *t;
     FlTexture *texture;
@@ -471,25 +505,33 @@ s32 ensure_palette_list_resident(s32 n, s32 *handles) {
     }
     if (last != NULL) {
         p = (u128 *)flPS2GetSystemTmpBuff(flPS2VIF1CalcEndLoadImageSize(0), 0x10);
-        flPS2VIF1MakeEndLoadImage(p, 1);
+        Dma_BuildTexFlushPacket(p, 1);
         DmaQueue_AddChain(0, (u32)p & 0x0FFFFFFF, (u32 *)p, &flPs2VIF1Control);
     }
     return count;
 }
 
-/* Makes sure the palettes of the listed textures are in VRAM. */
-s32 admit_texture_palette_residency(s32 n, s32 *handles) {
-    return ensure_palette_list_resident(n, handles);
+/* flReloadTexture: Capcom's low-level library, reload texture.
+   Makes sure the textures and palettes of the n listed handles are in VRAM; it only calls
+   flPS2ReloadTexture.
+   Both games. */
+s32 flReloadTexture(s32 n, s32 *handles) {
+    return flPS2ReloadTexture(n, handles);
 }
 
-/* Sets D_0023BA10 (the current motion's data). */
+/* flFCVSetBaseAddress: Capcom's low-level library, animation curve set base address.
+   Sets gMotionData (the current motion's data).
+   Both games. */
 // src: MH1-SYM 0x00170230
 void flFCVSetBaseAddress(void *p) {
-    D_0023BA10 = p;
+    gMotionData = p;
 }
 
-/* flReleasePaletteHandle without the wait for the DMA queue (MH1 calls its texture twin ..._NOWAITDMA). */
-s32 release_palette_index(u32 pal) {
+/* Frees palette handle pal like flReleasePaletteHandle, but without ending the DMA first. MH1 calls it
+   flReleasePaletteHandle_NOWAITDMA; its texture twin is flReleaseTextureHandle_NOWAITDMA (texture_f1.c and
+   texture_f2.c).
+   Both games. */
+s32 flReleasePaletteHandle_NOWAITDMA(u32 pal) {
     FlTexture *t = &gPalRecs[pal - 1];
 
     if (pal == 0) {
@@ -513,9 +555,10 @@ s32 release_palette_index(u32 pal) {
 s32 read_bmp_header(PixFormat *fmt, u8 *bmp);   /* the pixel format of a BMP file */
 u8 *plBMPGetPixelAddressFromImage(u8 *bmp);
 
-/* A texture from a 24-bit BMP file in memory (stored bottom-up, B G R); 0 for any other depth. */
+/* A texture from a 24-bit BMP file in memory (stored bottom-up, B G R); 0 for any other depth.
+   Both games. */
 // src: sf3-3s-decomp flps2etc.c flCreateTextureFromBMP_mem
-u32 create_texture_from_bm_24bit(u8 *bmp, u32 flag) {
+u32 flCreateTextureFromBMP_mem(u8 *bmp, u32 flag) {
     s32 x;
     s32 y;
     FlTexture *t;
@@ -559,12 +602,15 @@ u32 create_texture_from_bm_24bit(u8 *bmp, u32 flag) {
     return th;
 }
 
-s32 convert_image_channel_descs(PixFormat *lpSrc, PixFormat *lpDst, u32 direction, u32 type);
+s32 flPS2ConvertContext(PixFormat *lpSrc, PixFormat *lpDst, u32 direction, u32 type);
 
 char *mflTemporaryUse(s32 size);
-extern char D_00223A80[];   /* "Not supported texture bit depth @flPS2ConvertTextureFromContext" */
+extern char gTextureBitDepthMsg[];   /* "Not supported texture bit depth @flPS2ConvertTextureFromContext" */
 
-/* Fills the texture's memory from its mip levels' contexts, converting pixel formats and swizzling. */
+/* flPS2ConvertTextureFromContext: Capcom's PS2 hardware code, convert texture from context.
+   Fills the texture's pixel memory from the pixel format of each of its mipmap levels, converting the pixels to the
+   texture's GS format and swizzling 4- and 8-bit ones.
+   Both games. */
 // src: sf3-3s-decomp flps2vram.c flPS2ConvertTextureFromContext
 s32 flPS2ConvertTextureFromContext(PixFormat *lpcontext, FlTexture *t, u32 type) {
     u32 lp0;
@@ -586,7 +632,7 @@ s32 flPS2ConvertTextureFromContext(PixFormat *lpcontext, FlTexture *t, u32 type)
         tcon.pitch = tcon.width * tcon.bpp;
         switch (t->psm) {
         default:
-            flLogOut(D_00223A80);
+            flLogOut(gTextureBitDepthMsg);
             break;
         case 0x14:
             tex_size = (dw * dh) >> 1;
@@ -627,7 +673,7 @@ s32 flPS2ConvertTextureFromContext(PixFormat *lpcontext, FlTexture *t, u32 type)
             tcon.b.shift = 0xA;
             tcon.g.bits = 5;
             tcon.g.mask = 0x1F;
-            convert_image_channel_descs(lpcontext, &tcon, 0, type);
+            flPS2ConvertContext(lpcontext, &tcon, 0, type);
             break;
         case 1:
             tex_size = dw * dh * 4;
@@ -646,7 +692,7 @@ s32 flPS2ConvertTextureFromContext(PixFormat *lpcontext, FlTexture *t, u32 type)
             tcon.a.mask = 0;
             tcon.r.shift = 0;
             tcon.b.shift = 0x10;
-            convert_image_channel_descs(lpcontext, &tcon, 0, type);
+            flPS2ConvertContext(lpcontext, &tcon, 0, type);
             break;
         case 0:
             tex_size = dw * dh * 4;
@@ -665,7 +711,7 @@ s32 flPS2ConvertTextureFromContext(PixFormat *lpcontext, FlTexture *t, u32 type)
             tcon.a.mask = 0xFF;
             tcon.r.shift = 0;
             tcon.b.shift = 0x10;
-            convert_image_channel_descs(lpcontext, &tcon, 0, type);
+            flPS2ConvertContext(lpcontext, &tcon, 0, type);
             break;
         }
         dst_ptr = &dst_ptr[tex_size];
@@ -676,12 +722,14 @@ s32 flPS2ConvertTextureFromContext(PixFormat *lpcontext, FlTexture *t, u32 type)
     return 1;
 }
 
-extern u8 D_00212CE0[32];   /* a 256-colour palette's entry order in GS memory (CSM1) */
+extern u8 gPaletteEntryOrder[32];   /* a 256-colour palette's entry order in GS memory (CSM1) */
 
-/* Converts a context's pixels to another's format: direction 0 to GS alpha (0-0x80), else back;
-   type 1 reorders a 256-colour palette. */
+/* flPS2ConvertContext: Capcom's PS2 hardware code, convert context.
+   Converts a context's pixels to another's format: direction 0 to GS alpha (0-0x80), else back;
+   type 1 reorders a 256-colour palette.
+   Both games. */
 // src: sf3-3s-decomp flps2vram.c flPS2ConvertContext
-s32 convert_image_channel_descs(PixFormat *lpSrc, PixFormat *lpDst, u32 direction, u32 type) {
+s32 flPS2ConvertContext(PixFormat *lpSrc, PixFormat *lpDst, u32 direction, u32 type) {
     s32 x;
     s32 y;
     u32 r;
@@ -705,7 +753,7 @@ s32 convert_image_channel_descs(PixFormat *lpSrc, PixFormat *lpDst, u32 directio
         for (x = 0; x < lpDst->width; x++) {
             if ((type == 1) && (direction == 1)) {
                 src = keep_src;
-                src += lpSrc->bpp * ((wk0 & 0xE0) + D_00212CE0[wk0 & 0x1F]);
+                src += lpSrc->bpp * ((wk0 & 0xE0) + gPaletteEntryOrder[wk0 & 0x1F]);
             } else {
                 src = keep_src + wk1;
                 wk1 += lpSrc->bpp;
@@ -732,7 +780,7 @@ s32 convert_image_channel_descs(PixFormat *lpSrc, PixFormat *lpDst, u32 directio
 
             if ((type == 1) && (direction == 0)) {
                 dst = keep_dst;
-                dst += lpDst->bpp * ((wk0 & 0xE0) + D_00212CE0[wk0 & 0x1F]);
+                dst += lpDst->bpp * ((wk0 & 0xE0) + gPaletteEntryOrder[wk0 & 0x1F]);
             } else {
                 dst = keep_dst + (lpDst->pitch * y) + (lpDst->bpp * x);
             }

@@ -25,7 +25,8 @@ char *strcpy(char *, const char *);
 
 #ifdef NON_MATCHING   /* registers: the file pointer, the record number and the last record take each other's */
 /* The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not
-   loaded or has no such item. */
+   loaded or has no such item.
+   Both games. */
 char *lookup_grouped_obfuscated_item_label_or_scenario_item_literal(u16 id) {
     s32 group;
     s32 i;

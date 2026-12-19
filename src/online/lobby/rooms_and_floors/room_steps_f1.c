@@ -6,38 +6,39 @@
 extern s32 D_0062EB84[], D_0062EB88[], D_0062EB80[];
 extern u8 D_0062EB7D[], D_0062EB7F[];
 extern s8 D_0062E680[];
-void func_005B3C00();
+void handle_room_member_slots_answer();
 void func_005D3210();
 void func_005D32A0();
-void func_005D3320();
+void handle_room_count_answer();
 void func_005D3380();
 void Lb_mix_init_member(void);
-void func_00542840(u8 *);
-extern s8 D_0062E230[], D_0062E23E[], D_0062E23F[], D_0062E240[], D_0062E241[];
-extern u8 D_0062DCC0[];
+void NetFront_ResetBackground(u8 *);
+extern s8 gNetFront[], gNetFrontStep[], gNetFrontStep2[], gNetFrontStep3[], gNetFrontStep4[];
+extern u8 gLobbyFloor[];
 void cnLBS_Read_RoomMemberList(u8, void (*)());
 extern u16 D_0062E682[], D_0062E684[];
 void func_005B3DB0();
-void func_005B3D30();
-void func_005B3E10();
-void func_005B3F00();
-void func_0055C6A0(u16, void (*)());
+void handle_room_user_count_answer();
+void handle_match_entry_answer();
+void handle_room_join_info_answer();
+void Lobby_AskRoomTimeLeft(u16, void (*)());
 void LobbyReq_Level2Name(u16, void (*)());
-void func_0055F0E0(u16, void (*)());
-void func_0055AB90(u16, void (*)());
+void cnLBS_Read_MatchEntryJoinUser(u16, void (*)());
+void cnLBS_Read_RoomJoinInfo(u16, void (*)());
 
 /* Enters the room screen (screen 4) and asks the server for the chosen room's members, its name and three more
-   lists. */
+   lists.
+   File 1 only. */
 void Room_EnterScreen(void) {
     s32 id;
 
-    D_0062E23E[0] = 0;
-    D_0062E23F[0] = 0;
-    D_0062E230[0] = 4;
-    D_0062E240[0] = 0;
-    D_0062E241[0] = 0;
+    gNetFrontStep[0] = 0;
+    gNetFrontStep2[0] = 0;
+    gNetFront[0] = 4;
+    gNetFrontStep3[0] = 0;
+    gNetFrontStep4[0] = 0;
     Lb_mix_init_member();
-    func_00542840((u8 *)D_0062E230);
+    NetFront_ResetBackground((u8 *)gNetFront);
     D_0062E684[0] = 0;
     D_0062E682[0] = 0;
     D_0062EB7D[0] = 1;
@@ -46,23 +47,24 @@ void Room_EnterScreen(void) {
     D_0062E680[0] = 1;
     D_0062EB80[0] = 0;
     D_0062EB7F[0] = 0;
-    id = D_0062DCC0[0];
-    cnLBS_Read_RoomMemberList(id, func_005B3C00);
-    LobbyReq_Level2Name(id, func_005B3D30);
-    func_0055C6A0(id, func_005B3DB0);
-    func_0055F0E0(id, func_005B3E10);
-    func_0055AB90(id, func_005B3F00);
+    id = gLobbyFloor[0];
+    cnLBS_Read_RoomMemberList(id, handle_room_member_slots_answer);
+    LobbyReq_Level2Name(id, handle_room_user_count_answer);
+    Lobby_AskRoomTimeLeft(id, func_005B3DB0);
+    cnLBS_Read_MatchEntryJoinUser(id, handle_match_entry_answer);
+    cnLBS_Read_RoomJoinInfo(id, handle_room_join_info_answer);
 }
 
-/* Moves to screen part 2 and asks for the room's lists: members, name and two more. */
+/* Moves to screen part 2 and asks for the room's lists: members, name and two more.
+   File 1 only. */
 void Room_RequestLists(void) {
     s32 id;
 
-    D_0062E23F[0] = 0;
-    D_0062E240[0] = 0;
-    D_0062E23E[0] = 2;
-    D_0062E241[0] = 0;
-    func_00542840((u8 *)D_0062E230);
+    gNetFrontStep2[0] = 0;
+    gNetFrontStep3[0] = 0;
+    gNetFrontStep[0] = 2;
+    gNetFrontStep4[0] = 0;
+    NetFront_ResetBackground((u8 *)gNetFront);
     D_0062E684[0] = 0;
     D_0062E682[0] = 0;
     D_0062EB7D[0] = 1;
@@ -71,11 +73,11 @@ void Room_RequestLists(void) {
     D_0062E680[0] = 1;
     D_0062EB80[0] = 0;
     D_0062EB7F[0] = 0;
-    id = D_0062DCC0[0];
+    id = gLobbyFloor[0];
     cnLBS_Read_RoomMemberList(id, func_005D3210);
     LobbyReq_Level2Name(id, func_005D32A0);
-    func_0055C6A0(id, func_005D3320);
-    func_0055F0E0(id, func_005D3380);
+    Lobby_AskRoomTimeLeft(id, handle_room_count_answer);
+    cnLBS_Read_MatchEntryJoinUser(id, func_005D3380);
 }
 
 typedef struct RoomSlot {
@@ -107,7 +109,8 @@ extern s32 D_0062EAFC[];
 extern u8 D_00306645[];
 extern u8 D_003065A1[];
 
-/* Picks the first open room that suits the player and moves to the next step; with none, counts down the retries. */
+/* Picks the first open room that suits the player and moves to the next step; with none, counts down the retries.
+   File 1 only. */
 void QuickEntry_PickRoom(RoomStepWork *w);
 #ifdef NON_MATCHING   /* same instructions and control flow; 15 of 112 words differ, only registers (the loop pointer, flags, bit mask and counters sit in other registers) */
 void QuickEntry_PickRoom(RoomStepWork *w) {
@@ -138,7 +141,7 @@ void QuickEntry_PickRoom(RoomStepWork *w) {
             bits >>= 4;
         }
         if (found) continue;
-        D_0062DCC0[0] = r->id;
+        gLobbyFloor[0] = r->id;
         w->step = 2;
         w->sub = 0;
         w->searching = 0;
@@ -147,7 +150,7 @@ void QuickEntry_PickRoom(RoomStepWork *w) {
     for (i = 0; i < D_0062DCC2[0]; i++) {
         r = &PlazaInfo[i];
         if (r->state == 1) {
-            D_0062DCC0[0] = r->id;
+            gLobbyFloor[0] = r->id;
             w->step = 3;
             w->sub = 0;
             w->searching = 0;
@@ -186,24 +189,25 @@ extern SavedMember tmp_friend_data[];
 extern SavedMember D_005FF530;
 void *memset(void *, s32, u32);
 void *memcpy(void *, const void *, u32);
-char *strncpy(char *, const char *, u32);
+void *strncpy(void *dst, const void *src, u32 n);
 void create_modal_with_payload(s32, u8 *, SavedMember *);
 void create_predefined_modal_text_callback(s32);
 void request_modal_close_by_id_or_all_marker(s32);
 void request_bank12_sound_by_event(s32);
-s32 input_pressed_L(void);
-s32 input_pressed_R(void);
+s32 input_confirm_pressed(void);
+s32 input_cancel_pressed(void);
 void func_00543610(u8 *, s32, s32);
-void func_00542E30();
-void func_00542E50();
-void func_00542E70();
+void copy_temp_friends_to_cnfile();
+void restore_friends_from_temp();
+void FriendData_CopyToTemp();
 s32 func_00595450();
-void func_005B9490();
-s32 func_005B94A0(u8 *, SavedMemberMenu *);
-s32 func_005B9550(u8 *, SavedMemberMenu *);
+void MatchEntry_Reset();
+s32 MatchEntry_Cancel(u8 *, SavedMemberMenu *);
+s32 MatchEntry_Enter(u8 *, SavedMemberMenu *);
 void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m);
 #ifdef NON_MATCHING   /* 1 word: the sum of top and cursor adds in the other order */
-/* The delete question of the friend list: asks, removes the friend, saves, and moves the cursor back. */
+/* The delete question of the friend list: asks, removes the friend, saves, and moves the cursor back.
+   File 1 only. */
 void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
     s32 r;
     s32 pos;
@@ -224,14 +228,14 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
         }
         break;
     case 2:
-        if (input_pressed_R() != 0) {
+        if (input_cancel_pressed() != 0) {
             request_bank12_sound_by_event(2);
             w[0x456] = 1;
             m->step = 1;
             m->sub = 0;
             m->wait = 6;
             request_modal_close_by_id_or_all_marker(0x3C);
-        } else if (input_pressed_L() != 0) {
+        } else if (input_confirm_pressed() != 0) {
             m->sub++;
             w[0x43F] = 1;
             m->wait = 8;
@@ -260,18 +264,18 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
         memset(&D_005FF530, 0, 0x30);
         m->sub++;
         w[0x456] = 0;
-        func_00542E30();
+        copy_temp_friends_to_cnfile();
         break;
     case 5:
         switch (m->part) {
         case 0:
             m->part++;
-            func_005B9490(w, m);
+            MatchEntry_Reset(w, m);
         case 1: {
-            r = func_005B94A0(w, m);
+            r = MatchEntry_Cancel(w, m);
             if (r != 0) {
                 if (r < 0) {
-                    func_00542E70();
+                    FriendData_CopyToTemp();
                     m->step = 1;
                     m->sub = 0;
                     m->part = 0;
@@ -284,20 +288,20 @@ void SavedMembers_StepDelete(u8 *w, SavedMemberMenu *m) {
         }
         case 2: {
             if ((r = func_00595450()) != 0) {
-                func_005B9490(w, m);
+                MatchEntry_Reset(w, m);
                 if (r < 0) {
                     m->part = 10;
-                    func_00542E70();
+                    FriendData_CopyToTemp();
                 } else {
                     m->part = 3;
-                    func_00542E50();
+                    restore_friends_from_temp();
                 }
             }
             break;
         }
         case 3:
         case 10:
-            if (func_005B9550(w, m) != 0) {
+            if (MatchEntry_Enter(w, m) != 0) {
                 m->part++;
             }
             break;

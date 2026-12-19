@@ -35,6 +35,7 @@ void Tex_AlphaToGs(u8 *pixels, s32 width, s32 height);
  * Tex_SetupRec, Tex_Upload and the palette calls. Returns the texture
  * handle in the low 16 bits and the palette handle (0 if none) in the
  * high 16; 0 when the file is not TIM2.
+ * Both games.
  */
 // src: MH2 0x00180210
 u32 Tex_CreateFromTim2(u8 *file, s32 mode) {

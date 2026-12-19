@@ -11,10 +11,11 @@ void switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(Thing
 void spawn_linked_effects_72_73_74(void *o);
 void save_actor_60bd20_previous_state_and_reset_seed_transition_candidate(Thing *t, s32 act, s32 step);
 
-/* Starts motion 0x10 with linked effects, then moves the actor to action 4, substate 3 when the animation ends. */
-void func_005E3240(Thing *t) {
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x201;
+/* Starts motion 0x10 with linked effects, then moves the actor to action 4, substate 3 when the animation ends.
+   File 2 only. */
+void Enemy30_FallWithEffectsStep(Thing *t) {
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -29,10 +30,11 @@ void func_005E3240(Thing *t) {
     }
 }
 
-/* Starts motion 0x13 with linked effects, then moves the actor to action 4, substate 7 when the animation ends. */
-void func_005E34F0(Thing *t) {
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x201;
+/* Starts motion 0x13 with linked effects, then moves the actor to action 4, substate 7 when the animation ends.
+   File 2 only. */
+void Enemy30_FallOtherWayStep(Thing *t) {
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;

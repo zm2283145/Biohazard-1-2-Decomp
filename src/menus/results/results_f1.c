@@ -11,7 +11,6 @@ typedef struct {
 } StatsCopy;
 
 extern StatsCopy D_0023B9A8;
-extern SglText *D_0023C268;
 extern char *D_0023B998;                /* the last line's text */
 extern s32 D_0023BE14;
 extern u32 D_0083A830[];
@@ -65,11 +64,11 @@ extern SglSprite D_0083ABB8[];
 SglPos D_0083ABD0[12] = {
     { 80, 138 }, { 80, 162 }, { 80, 186 }, { 80, 210 }, { 80, 234 }, { 80, 258 },
     { 86, 282 }, { 288, 282 }, { 200, 332 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
-};
+};             /* the headings' places */
 SglPos D_0083AC00[12] = {
     { 464, 138 }, { 464, 162 }, { 464, 186 }, { 464, 210 }, { 474, 234 }, { 424, 235 },
     { 464, 234 }, { 464, 258 }, { 348, 332 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
-};
+};             /* the values' places */
 extern char D_0083B6B8[];
 extern char D_0083B6C0[];
 char D_0083B6D0[] = "RANK %c  %02d:%02d:%02d";
@@ -79,7 +78,7 @@ char D_0083B700[] = "    %1d\220l";
 extern char D_0083B710[];
 char D_0083B718[] = "%8d pts.";
 extern s8 D_0048C007[];
-extern u8 D_0048C01A[];
+extern u8 gGameDifficulty[];
 extern u8 D_0048AEA9[];
 extern u8 D_00477968[];
 extern u16 D_00477984[];
@@ -89,15 +88,15 @@ extern u8 D_003896A5[];
 extern u8 D_003896A6[];
 extern u8 D_003896A7[];
 extern s32 D_00389654[];
-extern s32 D_003063E0[];                /* the pad's buttons pressed */
+extern s32 gMenuPad[];                /* the pad's buttons pressed */
 extern s32 D_003063F8[];                /* and repeating */
 extern s32 D_00306500[];
-extern u16 D_003065AA[];                /* the stage's number */
+extern u16 gOptionsScenario[];                /* the stage's number */
 s32 D_0083B030[20] = {
     1, 35, 28, 2, 41, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-};
-extern u32 D_00389650[];
+};                /* the chapters' stage numbers */
+extern u32 gScoreRecords[];
 extern s32 D_0048BF78[];                /* the play time in frames */
 extern u16 D_0048AC10[];
 
@@ -105,16 +104,16 @@ u32 strlen(const char *s);
 s32 sprintf(char *s, const char *fmt, ...);
 void flSetRenderState(s32 state, u32 value);
 void draw_single_sprites(SglSprite *s, s32 n, u32 color, s32 opaque);
-void draw_ui_background_then_fixed_border_candidate(void);
-void get_single_cursor_frame(void);
-void set_font_line_and_advance_size(s32 size);
+void draw_menu_backdrop_and_border(void);
+void draw_animated_cursor(void);
+void set_font_square_size(s32 size);
 void set_active_font_cursor_xy(s32 x, s32 y);
-void set_active_font_draw_order_word78(s32 z);
-void set_active_font_palette_index_word(s32 clut);
+void set_active_font_draw_order(s32 z);
+void set_active_font_palette_index(s32 clut);
 void set_active_font_packed_rgba(u32 color);
 void draw_text_at_cursor(char *s);
 char **get_results_heading_group(s32 a);
-char *get_default_char_name_table_2(u8 a);
+char *get_scenario_name(u8 a);
 char *get_alternate_character_name(u16 a);
 char *get_mode_and_difficulty_label(s32 a);
 u16 find_single_picture_index(u16 a);
@@ -124,10 +123,11 @@ void start_ADXT_archive_member(s32 ch, s32 member, s32 c);
 void request_bank_twelve_sound_by_event(s32 event);
 void stop_three_stream_channels(void);
 void release_assets_by_key_range(s32 lo, s32 n);
-void draw_single_results_screen(void);
+void draw_single_item_list_page(void);
 void draw_results_note(void);
 
-/* Draws the stats page: its pictures, the six headings and two more by whether they are on, and nine values. */
+/* Draws the stats page: its pictures, the six headings and two more by whether they are on, and nine values.
+   File 1 only. */
 void draw_single_stats_page(void) {
     /* match: the declaration order sets the stack layout and the registers. */
     s32 i;
@@ -145,14 +145,14 @@ void draw_single_stats_page(void) {
     copy = D_0023B9A8;                  /* the 7-byte copy is made through the register that holds copy's address */
     flSetRenderState(0x6C, 0);
     draw_single_sprites(D_0083ABB8, 1, 0x30000060, 0);
-    draw_ui_background_then_fixed_border_candidate();
+    draw_menu_backdrop_and_border();
     flSetRenderState(0x6C, 0);
     draw_single_sprites(D_0083ABB8, 1, 0, 0);
     draw_single_sprites(D_0083A8B0, 0x16, 0xFFFFFFFF, 0);
-    draw_single_sprites(&D_0083A840[D_0023C268->chapter], 1, 0xFFFFFFFF, 1);
+    draw_single_sprites(&D_0083A840[gSglText->chapter], 1, 0xFFFFFFFF, 1);
     draw_single_sprites(D_0083A9C0, 8, 0xFF2006C0, 0);
     draw_single_sprites(D_0083AA20, 0x18, 0xFFFFFFFF, 0);
-    get_single_cursor_frame();
+    draw_animated_cursor();
     if (D_0048C007[0] != 0) {
         draw_single_sprites(D_0083AB4C, 1, 0xFFFFFFFF, 0);
     } else {
@@ -165,9 +165,9 @@ void draw_single_stats_page(void) {
     if (D_003896A5[0] != 0) {
         draw_single_sprites(D_0083ABA8, 1, 0xFFFFFFFF, 0);
     }
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x14);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x14);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(D_0083A834[0]);
     head = get_results_heading_group(0);
     pos = D_0083ABD0;
@@ -193,7 +193,7 @@ void draw_single_stats_page(void) {
     }
     set_active_font_cursor_xy(pos[1].x, pos[1].y);
     draw_text_at_cursor(head[1]);
-    set_font_line_and_advance_size(0x18);
+    set_font_square_size(0x18);
     set_active_font_packed_rgba(D_0083A830[0]);
     text = D_0023B998;
     set_active_font_cursor_xy(pos[2].x, pos[2].y);
@@ -205,7 +205,7 @@ void draw_single_stats_page(void) {
         x = at->x;
         y = at->y;
         at++;
-        set_font_line_and_advance_size(0x14);
+        set_font_square_size(0x14);
         set_active_font_packed_rgba(D_0083A830[0]);
         switch (j) {
         case 0:
@@ -218,11 +218,11 @@ void draw_single_stats_page(void) {
                     sprintf(text = buf, D_0083B6B8);
                 }
             } else {
-                text = get_default_char_name_table_2(D_00477968[0]);
+                text = get_scenario_name(D_00477968[0]);
             }
             break;
         case 1:
-            text = get_mode_and_difficulty_label(D_0048C01A[0] + 0xA);
+            text = get_mode_and_difficulty_label(gGameDifficulty[0] + 0xA);
             break;
         case 2:
             text = buf;
@@ -230,8 +230,8 @@ void draw_single_stats_page(void) {
             break;
         case 3:
             text = buf;
-            sprintf(text, D_0083B6D0, copy.v[D_003896A7[0]], D_0023C268->hours, D_0023C268->minutes,
-                    D_0023C268->seconds);
+            sprintf(text, D_0083B6D0, copy.v[D_003896A7[0]], gSglText->hours, gSglText->minutes,
+                    gSglText->seconds);
             if (D_003896A6[0] != 0) {
                 set_active_font_packed_rgba(D_0083A838[0]);
             }
@@ -241,7 +241,7 @@ void draw_single_stats_page(void) {
             sprintf(text, D_0083B6E8, func_0034CF90());
             break;
         case 5:
-            set_font_line_and_advance_size(0x12);
+            set_font_square_size(0x12);
             text = buf;
             sprintf(text, D_0083B6F8);
             break;
@@ -254,7 +254,7 @@ void draw_single_stats_page(void) {
             sprintf(text, D_0083B710, D_0048AEA9[0]);
             break;
         case 8:
-            set_font_line_and_advance_size(0x18);
+            set_font_square_size(0x18);
             text = buf;
             sprintf(text, D_0083B718, D_00389654[0]);
             if (D_003896A5[0] != 0) {
@@ -272,7 +272,8 @@ void draw_single_stats_page(void) {
 }
 
 /* One step of the results screen after a game: the stats and item pages (scrolled with up and down), then each note
-   found, then the close (1 when it is done). */
+   found, then the close (1 when it is done).
+   File 1 only. */
 /* match: only -O4 allocates the CSE'd work pointer's register as the original does. */
 #pragma push
 #pragma optimization_level 4
@@ -283,148 +284,149 @@ s32 run_results_screen(void) {
     s32 t;
     u32 bits;
 
-    D_0023C268->pressed = D_003063E0[0];
-    D_0023C268->repeat = D_003063F8[0];
+    gSglText->pressed = gMenuPad[0];
+    gSglText->repeat = D_003063F8[0];
     if (D_00306500[0] & 0x100) {
         for (i = 0; i < 27; i++) {
-            D_0023C268->items[i] = i;
+            gSglText->items[i] = i;
         }
-        D_0023C268->nitems = 0x1B;
-        D_0023C268->top = 0;
-        D_0023C268->nfound = 0xF;
-        D_0023C268->note = 0;
+        gSglText->nitems = 0x1B;
+        gSglText->top = 0;
+        gSglText->nfound = 0xF;
+        gSglText->note = 0;
         for (i = 0; i < 15; i++) {
-            D_0023C268->found[i] = 1;
+            gSglText->found[i] = 1;
         }
         D_0048AEA9[0] = 8;
         for (i = 7; i >= 0; i--) {
             D_0048AC10[0x11F2 / 2 + i] = i;
         }
     }
-    switch (D_0023C268->state) {
+    switch (gSglText->state) {
     case 0:
         for (i = 0; i < 5; i++) {
-            if (D_003065AA[0] == D_0083B030[i]) {
+            if (gOptionsScenario[0] == D_0083B030[i]) {
                 break;
             }
         }
-        D_0023C268->chapter = i;
+        gSglText->chapter = i;
         n = 0;
         for (k = 0; k < 64; k++) {
-            D_0023C268->items[k] = -1;
+            gSglText->items[k] = -1;
         }
         for (k = 0; k < 64; k++) {
-            bits = D_00389650[0x12 + (k >> 5)];
+            bits = gScoreRecords[0x12 + (k >> 5)];
             if (bits & (1 << (k & 0x1F))) {
-                D_0023C268->items[n] = k;
+                gSglText->items[n] = k;
                 n++;
             }
         }
-        D_0023C268->nitems = n;
-        D_0023C268->top = 0;
+        gSglText->nitems = n;
+        gSglText->top = 0;
         t = D_0048BF78[0];
-        D_0023C268->hours = t / 108000;
-        if (D_0023C268->hours > 0x3E7) {
-            D_0023C268->hours = 0x3E7;
-            D_0023C268->minutes = 0x3B;
-            D_0023C268->seconds = 0x3B;
+        gSglText->hours = t / 108000;
+        if (gSglText->hours > 0x3E7) {
+            gSglText->hours = 0x3E7;
+            gSglText->minutes = 0x3B;
+            gSglText->seconds = 0x3B;
         } else {
-            t = t - D_0023C268->hours * 108000;
-            D_0023C268->minutes = t / 1800;
-            D_0023C268->seconds = (t - D_0023C268->minutes * 1800) / 30;
+            t = t - gSglText->hours * 108000;
+            gSglText->minutes = t / 1800;
+            gSglText->seconds = (t - gSglText->minutes * 1800) / 30;
         }
-        D_0023C268->nfound = 0;
-        D_0023C268->note = 0;
+        gSglText->nfound = 0;
+        gSglText->note = 0;
         for (i = 0; i < 16; i++) {
-            D_0023C268->found[i] = -1;
+            gSglText->found[i] = -1;
         }
         for (i = 0; i < 15; i++) {
-            /* match: the notes found (D_003896A8), read through D_00389650; read by its own name it leaves the loop. */
-            if (((u16 *)(D_00389650 + 0x16))[0] & (1 << i)) {
-                D_0023C268->found[i] = 1;
-                D_0023C268->nfound++;
+            /* match: the notes found (D_003896A8), read through gScoreRecords; read by its own name it leaves the
+               loop. */
+            if (((u16 *)(gScoreRecords + 0x16))[0] & (1 << i)) {
+                gSglText->found[i] = 1;
+                gSglText->nfound++;
             }
         }
-        if (D_00306590.scenario == 0x29) {
+        if (gOptions.scenario == 0x29) {
             start_ADXT_archive_member(0, 0x3B, 0);
         } else {
             start_ADXT_archive_member(0, 0x3A, 0);
         }
-        D_0023C268->state++;
-        D_0023C268->step = 0;
-        D_0023C268->sub = 0;
-        D_0023C268->wait = 0x1E;
+        gSglText->state++;
+        gSglText->step = 0;
+        gSglText->sub = 0;
+        gSglText->wait = 0x1E;
         break;
     case 1:
-        if (D_0023C268->wait > 0) {
-            D_0023C268->wait--;
+        if (gSglText->wait > 0) {
+            gSglText->wait--;
         }
-        switch (D_0023C268->sub) {
+        switch (gSglText->sub) {
         case 0:
-            if (D_0023C268->wait <= 0 && D_0023C268->pressed == 0x20) {
+            if (gSglText->wait <= 0 && gSglText->pressed == 0x20) {
                 request_bank_twelve_sound_by_event(3);
-                if (D_0023C268->nfound == 0) {
-                    D_0023C268->state = 3;
-                    D_0023C268->timer = 10;
+                if (gSglText->nfound == 0) {
+                    gSglText->state = 3;
+                    gSglText->timer = 10;
                     stop_three_stream_channels();
                 } else {
                     for (i = 0; i < 16; i++) {
-                        if (D_0023C268->found[i] != -1) {
-                            D_0023C268->note = i;
+                        if (gSglText->found[i] != -1) {
+                            gSglText->note = i;
                             break;
                         }
                     }
-                    D_0023C268->sub++;
-                    D_0023C268->timer = 10;
+                    gSglText->sub++;
+                    gSglText->timer = 10;
                 }
             }
-            switch (D_0023C268->step) {
+            switch (gSglText->step) {
             case 0:
-                if (D_0023C268->pressed == 0x200) {
-                    D_0023C268->step++;
-                    D_0023C268->unk4 = 0;
+                if (gSglText->pressed == 0x200) {
+                    gSglText->step++;
+                    gSglText->unk4 = 0;
                     request_bank_twelve_sound_by_event(4);
                 }
                 draw_single_stats_page();
                 break;
             case 1:
-                if (D_0023C268->pressed == 0x200) {
-                    D_0023C268->step--;
+                if (gSglText->pressed == 0x200) {
+                    gSglText->step--;
                     request_bank_twelve_sound_by_event(4);
                 }
-                if (D_0023C268->top + 5 < D_0023C268->nitems && (D_0023C268->repeat & 2)) {
-                    D_0023C268->top++;
+                if (gSglText->top + 5 < gSglText->nitems && (gSglText->repeat & 2)) {
+                    gSglText->top++;
                     request_bank_twelve_sound_by_event(2);
-                } else if (D_0023C268->top != 0 && (D_0023C268->repeat & 1)) {
-                    D_0023C268->top--;
+                } else if (gSglText->top != 0 && (gSglText->repeat & 1)) {
+                    gSglText->top--;
                     request_bank_twelve_sound_by_event(2);
                 }
-                draw_single_results_screen();
+                draw_single_item_list_page();
                 break;
             }
             break;
         case 1:
-            switch (D_0023C268->step) {
+            switch (gSglText->step) {
             case 0:
                 draw_single_stats_page();
                 break;
             case 1:
-                draw_single_results_screen();
+                draw_single_item_list_page();
                 break;
             }
-            if (--D_0023C268->timer <= 0) {
-                D_0023C268->state++;
-                D_0023C268->step = 0;
+            if (--gSglText->timer <= 0) {
+                gSglText->state++;
+                gSglText->step = 0;
             }
             break;
         }
         break;
     case 2:
-        switch (D_0023C268->step) {
+        switch (gSglText->step) {
         case 0:
-            if (--D_0023C268->timer <= 0) {
-                D_0023C268->step++;
-                if (D_0023C268->nfound > 1) {
+            if (--gSglText->timer <= 0) {
+                gSglText->step++;
+                if (gSglText->nfound > 1) {
                     request_bank_twelve_sound_by_event(1);
                 } else {
                     request_bank_twelve_sound_by_event(0);
@@ -432,29 +434,29 @@ s32 run_results_screen(void) {
             }
             break;
         case 1:
-            if (D_0023C268->pressed == 0x20) {
-                D_0023C268->step++;
-                D_0023C268->timer = 10;
+            if (gSglText->pressed == 0x20) {
+                gSglText->step++;
+                gSglText->timer = 10;
                 request_bank_twelve_sound_by_event(3);
             }
             break;
         case 2:
-            if (--D_0023C268->timer <= 0) {
-                D_0023C268->found[D_0023C268->note] = -1;
+            if (--gSglText->timer <= 0) {
+                gSglText->found[gSglText->note] = -1;
                 for (i = 0; i < 16; i++) {
-                    if (D_0023C268->found[i] != -1) {
-                        D_0023C268->note = i;
+                    if (gSglText->found[i] != -1) {
+                        gSglText->note = i;
                         break;
                     }
                 }
-                D_0023C268->nfound--;
-                if (D_0023C268->nfound == 0) {
-                    D_0023C268->state = 3;
-                    D_0023C268->timer = 10;
+                gSglText->nfound--;
+                if (gSglText->nfound == 0) {
+                    gSglText->state = 3;
+                    gSglText->timer = 10;
                     stop_three_stream_channels();
                 } else {
-                    D_0023C268->step = 0;
-                    D_0023C268->timer = 0;
+                    gSglText->step = 0;
+                    gSglText->timer = 0;
                 }
             }
             break;
@@ -462,9 +464,9 @@ s32 run_results_screen(void) {
         draw_results_note();
         break;
     case 3:
-        if (--D_0023C268->timer == 0) {
+        if (--gSglText->timer == 0) {
             release_assets_by_key_range(0x2600, 5);
-            D_0023C268 = NULL;
+            gSglText = NULL;
             return 1;
         }
         break;

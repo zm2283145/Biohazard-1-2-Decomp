@@ -38,7 +38,8 @@ s32 wrap_index_mod(u8 *o, s32 i);
 s32 lookup_id_to_byte(s32 id);
 
 /* Moves the cursor one step (left goes back, any other direction goes on), passing over the choices another
-   player holds. */
+   player holds.
+   File 1 only. */
 void CharChoice_MoveCursor(NetPickList *list) {
     s32 i;
     s32 cur;

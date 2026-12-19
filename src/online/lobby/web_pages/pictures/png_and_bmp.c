@@ -50,17 +50,18 @@ u8 gClutOrder[32] = {
 /* The palette of an 8-bit BMP as a palette handle (256 colours in the
  * GS's CLUT order, from BGRA). */
 #ifdef VERSION_F2
-void release_palette_index(u32 no);
+s32 flReleasePaletteHandle_NOWAITDMA(u32 no);
 #endif
 
 extern TexRec flTexture[];       /* the texture records (mh2/texture.h gTexRecs) */
-void func_19CCB0(u32 handle);
+s32 flReleasePaletteHandle_NOWAITDMA(u32 handle);
 
 #ifdef VERSION_F2
 void gs_free_texture_handle(u32 handle);
 #endif
 
-/* Finds a free cell of the image heap, which has 64; NULL when all are used. */
+/* Finds a free cell of the image heap, which has 64; NULL when all are used.
+   Both games. */
 static ObPoolSlot *pool_find_free_slot(void) {
     s32 i;
 
@@ -72,7 +73,8 @@ static ObPoolSlot *pool_find_free_slot(void) {
     return NULL;
 }
 
-/* Unlinks the image heap cell with the given id (the browser's BsMemFree, for this heap). */
+/* Unlinks the image heap cell with the given id (the browser's BsMemFree, for this heap).
+   Both games. */
 void pool_free(s32 a0, s32 id) {
     ObPoolSlot *prev = gImageHeapCells;
     ObPoolSlot *c = prev;
@@ -93,14 +95,16 @@ void pool_free(s32 a0, s32 id) {
     }
 }
 
-/* match: reading the cell's address through this makes the call load it before the size */
+/* match: reading the cell's address through this makes the call load it before the size
+   Both games. */
 static inline u32 U32Val(u32 v) {
     return v;
 }
 
 /* zlib's allocator for the image heap: the first gap between two cells of the list (in address order) that holds n
    bytes, rounded up to a multiple of 16 and always at least one byte more, gets a new cell; cleared. NULL when the
-   list is full or no gap is big enough. */
+   list is full or no gap is big enough.
+   Both games. */
 void *zcalloc(void *opaque, u32 items, u32 size) {
     u32 n;
     ObPoolSlot *c;
@@ -134,7 +138,8 @@ void *zcalloc(void *opaque, u32 items, u32 size) {
     }
 }
 
-/* n bytes from the image heap, cleared. */
+/* n bytes from the image heap, cleared.
+   Both games. */
 // src: MH2 0x007513D0
 // src: MH1 0x005ED930
 void *_png_malloc(u32 n) {
@@ -142,7 +147,8 @@ void *_png_malloc(u32 n) {
 }
 
 /* Reads n bytes of the file (fewer at its end) into dst; err -3 when
- * nothing is left. Returns the bytes read. */
+ * nothing is left. Returns the bytes read.
+ * Both games. */
 // src: MH2 0x007513F0
 s32 Png_ReadInto(PngState *s, u8 *dst, s32 n) {
     s32 left = s->left;
@@ -160,7 +166,8 @@ s32 Png_ReadInto(PngState *s, u8 *dst, s32 n) {
 }
 
 /* Reads n bytes of the file (fewer at its end): s->ptr points at them;
- * err -3 when nothing is left. Returns the bytes read. */
+ * err -3 when nothing is left. Returns the bytes read.
+ * Both games. */
 // src: MH2 0x00751480
 // src: MH1 0x005ED9E0
 s32 _png_read_chunk(PngState *s, s32 n) {
@@ -179,7 +186,8 @@ s32 _png_read_chunk(PngState *s, s32 n) {
 }
 
 /* Undoes a row's filter (the row's first byte): 1 Sub, 2 Up, 3 Average,
- * 4 Paeth; prev is the row above (zeros for the first row). */
+ * 4 Paeth; prev is the row above (zeros for the first row).
+ * Both games. */
 // src: MH2 0x007514E0
 void Png_FilterRow(PngRowInfo *info, u8 *row, u8 *prev, s32 filter) {
     switch (filter) {
@@ -266,7 +274,8 @@ void Png_FilterRow(PngRowInfo *info, u8 *row, u8 *prev, s32 filter) {
 }
 
 /* Sets up the rows: the row buffer (32 bytes of room before it) and the
- * previous row (zeros). */
+ * previous row (zeros).
+ * Both games. */
 // src: MH2 0x00751C60
 // src: MH1-SYM lobby 0x005EE1C0
 void _png_read_start_row(void) {
@@ -287,7 +296,8 @@ void _png_read_start_row(void) {
     gPng.started = 1;
 }
 
-/* The next row: after the last one, zlib is reset. */
+/* The next row: after the last one, zlib is reset.
+   Both games. */
 // src: MH2 0x00751D50
 // src: MH1-SYM lobby 0x005EE2B0
 void _png_read_finish_row(void) {
@@ -298,7 +308,8 @@ void _png_read_finish_row(void) {
 }
 
 /* A texture width for an image w wide (see Img_TexSize); 8-bit images
- * not 32 or 64 high are at least 128 wide. */
+ * not 32 or 64 high are at least 128 wide.
+ * Both games. */
 // src: MH2 0x007520C0
 s32 Img_TexWidth(s32 w, s32 h) {
     s32 r;
@@ -323,7 +334,8 @@ s32 Img_TexWidth(s32 w, s32 h) {
     }
 }
 
-/* A texture size for n: n itself for 32 .. 512, else the next of them. */
+/* A texture size for n: n itself for 32 .. 512, else the next of them.
+   Both games. */
 // src: MH2 0x00752860
 static s32 Img_TexSize(s32 n) {
     s32 r;
@@ -351,7 +363,8 @@ static s32 Img_TexSize(s32 n) {
     }
 }
 
-/* Describes a BMP (8-bit palette or 24-bit RGB) in img; 0 when it is neither. */
+/* Describes a BMP (8-bit palette or 24-bit RGB) in img; 0 when it is neither.
+   Both games. */
 // src: MH2 0x00753040
 s32 plBMPSetContextFromImage(Image *img, BmpHeader *bmp) {
     u16 bits;
@@ -392,7 +405,8 @@ s32 plBMPSetContextFromImage(Image *img, BmpHeader *bmp) {
     return 1;
 }
 
-/* The pixels of the BMP at p; NULL when it is not one. */
+/* The pixels of the BMP at p; NULL when it is not one.
+   Both games. */
 u8 *bmp_pixel_data_offset(u8 *p) {
     if (((BmpHeader *)p)->type != 0x4D42) {
         return NULL;
@@ -401,7 +415,8 @@ u8 *bmp_pixel_data_offset(u8 *p) {
 }
 
 /* Copies a BMP's bottom-up pixels (24-bit BGR as RGB, or 8-bit indices) into img, rows padded to 4 bytes; zeros
-   past the source's w by h. */
+   past the source's w by h.
+   Both games. */
 void copy_bmp_rows_bottom_up(Image *img, u8 *dst, u8 *src, s32 depth, u16 w, u16 h, BmpHeader *bmp) {
     s32 pad;
     s32 x;
@@ -476,7 +491,8 @@ void copy_bmp_rows_bottom_up(Image *img, u8 *dst, u8 *src, s32 depth, u16 w, u16
 }
 
 /* Copies a BMP picture's palette into a free palette slot in video memory; returns the slot's handle, 0 when none is
-   free. */
+   free.
+   Both games. */
 u32 upload_bmp_palette_to_clut(s32 mode, u8 *bmp) {
     Image img;
     u32 handle;
@@ -487,6 +503,8 @@ u32 upload_bmp_palette_to_clut(s32 mode, u8 *bmp) {
     u8 *p;
 
     handle = Pal_FindFree();
+    /* @bug: Pal_FindFree gives 0x101 << 16 when all 256 palette records are in use, never 0, so this test cannot catch
+       a full table (as in flCreateTextureHandle). */
     if (handle == 0) {
         return handle;
     }
@@ -502,7 +520,7 @@ u32 upload_bmp_palette_to_clut(s32 mode, u8 *bmp) {
     t->mem = flPS2GetSystemMemoryHandle(t->size, 2);
 #ifdef VERSION_F2
     if (t->mem == NULL) {
-        release_palette_index((handle & 0xFFFF0000) >> 16);
+        flReleasePaletteHandle_NOWAITDMA((handle & 0xFFFF0000) >> 16);
         return 0;
     }
 #endif
@@ -524,8 +542,10 @@ u32 upload_bmp_palette_to_clut(s32 mode, u8 *bmp) {
 }
 
 /* Makes a texture (and, for an 8-bit picture, a palette) from a BMP picture and returns its handle: -1 when none is
-   free or the picture cannot be used, -2 when it is not a BMP, -3 when there is no texture information. */
-/* match: Img_TexSize is static above, so mwcc keeps &img.height in t0 across its call. */
+   free or the picture cannot be used, -2 when it is not a BMP, -3 when there is no texture information.
+   Both games. */
+/* match: Img_TexSize is static above, so mwcc keeps &img.height in t0 across its call.
+   Both games. */
 s32 load_bmp_texture(u8 *bmp, s32 mode, u16 *w, u16 *h) {
     Image img;
     u16 width;
@@ -536,6 +556,8 @@ s32 load_bmp_texture(u8 *bmp, s32 mode, u16 *w, u16 *h) {
     u32 pal;
 
     handle = Tex_FindFree();
+    /* @bug: Tex_FindFree gives 0x101 when all 256 texture records are in use, never 0, so this test cannot catch a
+       full table (as in flCreateTextureHandle). */
     if (handle == 0) {
         return -1;
     }
@@ -577,10 +599,10 @@ s32 load_bmp_texture(u8 *bmp, s32 mode, u16 *w, u16 *h) {
     }
     Mem_Free(t->mem);
     if (t->mode == 4) {
-        Pal_ReleaseKeep(handle & 0xFFFF);
+        flReleaseTextureHandle_NOWAITDMA(handle & 0xFFFF);
         pal = (handle & 0xFFFF0000) >> 16;
         if (pal != 0) {
-            func_19CCB0(pal);
+            flReleasePaletteHandle_NOWAITDMA(pal);
         }
         return -1;
     }

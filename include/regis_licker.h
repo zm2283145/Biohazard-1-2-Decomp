@@ -51,23 +51,23 @@ typedef struct {
     u8 unkD32;              /* 0xD32 */
 } RegisView;
 
-extern f32 D_00239E18;
+extern f32 kTwoPi;
 extern f32 D_00239E44;
 extern u8 D_0023A858[8];
-extern u8 D_0023BF7C;
-extern DrawObjFull D_00476DD0[];
+extern u8 gFrameStep;
+extern DrawObjFull gPlayers[];
 extern RegisVec3 D_006D64F0;
 extern RegisVec3 D_006D6500;
-extern void (*D_006F74F0[])(Thing *, s32);
-extern EnemySet D_0071A030[];
+extern void (*gHitEffects[])(Thing *, s32);
+extern EnemySet gEnemySets[];
 
-void *Thing_GetHeldObject(Thing *t);
+void *Enemy_FindAttacker(Thing *t);
 void clear_class_zero_actor_d2c_word_candidate(DrawObjFull *o);
 void Net_ReportHit(DrawObjFull *o);
-void initialize_two_twenty_byte_slots_from_one_of_four_byte_pairs_candidate(u8 *args, Knock *ks);
-void func_00340410(f32 *out, const f32 *a, const f32 *b);
+void Knockback_StartRandomPair(u8 *args, Knock *ks);
+void PointToPoint(f32 *out, const f32 *a, const f32 *b);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-void func_00346CD0(s16 *ang, const f32 *from, const f32 *to);
+void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
 void initialize_animation_channel(f32 start, DrawObjFull *o, s32 motion, s32 layer, s32 d);
 void blend_actor_primary_and_secondary_channel_nodes_candidate(DrawObjFull *o, u16 layer, f32 w, f32 inv);
 s32 Thing_TakeCandidateTarget(Thing *t);
@@ -77,7 +77,7 @@ void flmatMul33_2(void *lpsrc1andres, const void *lpsrc2);
 s16 S16_ClampAbs(s16 v, s16 lim);
 void *create_callback_task(void *owner, void *fn);
 void task_copy_anchor_matrices_and_delay_offset_for_f6_motion_windows_candidate(DrawObjFull *o);
-void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
+void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
 s32 Thing_PickTarget(Thing *t, s32 range);
 #ifdef VERSION_F2
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
@@ -85,11 +85,11 @@ void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
                                                                               f32 blend);
 #endif
-void initialize_related_actor_transition_counter_or_random_variant_candidate(Thing *t);
-void set_related_actor_action_and_initialize_transition_candidate(Thing *t, s32 act, s32 step);
-void finish_related_actor_reaction_by_health_candidate(Thing *t);
+void RegisLicker_SetStepTimers(Thing *t);
+void RegisLicker_SetAction(Thing *t, s32 act, s32 step);
+void RegisLicker_AfterHitStep(Thing *t);
 s32 test_and_apply_related_actor_interaction_admission_candidate(Thing *t, DrawObjFull *p, u32 range, s32 a, f32 far);
-s32 apply_actor_damage_and_classify_authorized_death_or_accumulated_response_candidate(Thing *t, void *p, s16 lim);
+s32 Enemy_ApplyHitDamage(Thing *t, void *p, s16 lim);
 
 void RegisLicker_ChooseNextAction(Thing *t);
 u8 RegisLicker_TakeHit(Thing *t);

@@ -1,5 +1,23 @@
 /* BOTH GAMES | menus > inventory map and files > files_and_map.c */
-/* The file, map, message and inventory screens. */
+/* The in-game menu: the item and file pages, the map, the options page and the virus meter, and how they load.
+
+   gameplay_ui_update_dispatch runs once a frame and acts on the menu state (D_00720BE0.open):
+     0  closed: waits for the open buttons and opens the item or file page (or, online, the page asked for)
+     1  the item and file pages: cycle_ui_subpage and update_files_background_tint first, then the page D_00723F9E
+     names:
+        0 update_item_page, 1 update_special_item_list_page, 2 update_file_reader_page; any other page waits for cancel
+        (closes it) or the
+        two page buttons
+     2  func_006B38E0
+     3  nothing
+     4  the options page: update_options_screen
+     5  func_006BA610
+   close_status_menu closes whichever page is open. draw_menu_page (files_and_map_21_f1.c, files_and_map_27_f2.c)
+   draws the open page every frame. update_virus_meter shows the virus percent when it reaches 95 or one of the marks
+   of D_006FFCB0. Loading: open_map_view reads the room's map file, load_files_screen_data the files screen background,
+   load_item_message_files the item message files. File 2's own versions of several of these are in the *_f2.c files of
+   this
+   folder. */
 
 #include "common.h"
 #include "options.h"
@@ -9,16 +27,9 @@
 #include "message.h"
 #include "gamedecl.h"
 #include "map_state.h"
+#include "files_background.h"
 
-typedef struct {
-    s32 loaded;         /* 0x00 */
-    u8 *end;            /* 0x04 */
-    s32 *rooms;         /* 0x08 */
-    u8 unkC[0x18 - 0xC];
-    u8 *seen;           /* 0x18: per room */
-} MapData;
-
-/* The map screen's state (D_0023BFB8). */
+/* The map screen's state (gMapDefinition). */
 typedef struct {
     u8 unk0[0x14];
     u8 floor;           /* 0x14: the floor shown */
@@ -44,42 +55,6 @@ typedef struct {
     u8 level[16];       /* 0x58: per floor record, its level (0xFF: not shown) */
 } MapView;
 
-/* The files screen's background (0x594 bytes; its start is laid out as MapState's). */
-typedef struct {
-    u8 unk0[0x14];
-    u32 nclut;          /* 0x14 */
-    u8 *src;            /* 0x18: the image file */
-    u8 *clut;           /* 0x1C */
-    u8 *pkt[2];         /* 0x20 */
-    u8 *pktEnd[2];      /* 0x28 */
-    s32 unk30;          /* 0x30 */
-    u8 *unk34;          /* 0x34 */
-    s32 tbp;            /* 0x38 */
-    s32 tbp2;           /* 0x3C */
-    s32 used;           /* 0x40 */
-    s32 unk44;          /* 0x44 */
-    u8 unk48[0x68 - 0x48];
-    s32 unk68[6];       /* 0x68 */
-    u8 unk80[0xAC - 0x80];
-    u32 ang[32];        /* 0xAC: the sparks' */
-    f32 vel[32][2];     /* 0x12C */
-    s32 unk22C[32][2];  /* 0x22C */
-    f32 pos[32][2];     /* 0x32C */
-    s32 unk42C[32];     /* 0x42C */
-    s32 unk4AC[32];     /* 0x4AC */
-    s8 ofs[32][2];      /* 0x52C */
-    s8 unk56C[32];      /* 0x56C */
-    u8 unk58C[0x594 - 0x58C];
-} FileBg;
-
-/* An upload of part of the image: where in the file, its size and where in VRAM. */
-typedef struct {
-    s32 ofs;
-    s32 w;
-    s32 h;
-    s32 tbp;
-} FileBgPart;
-
 typedef struct {
     u8 unk0[4];
     u8 open;            /* 0x04: 0 closed, 1 the menu, 2 ..., 4, 5 */
@@ -102,28 +77,17 @@ typedef struct {
     u8 unk2[10];
 } Entry358F00;
 
-extern MapData D_00720990;
 extern char D_0070D9B0[];   /* "data\\rom\\scene\\item_msg\\" */
-extern char D_0070DAB8[];   /* "%sitmsg.dat" */
-extern char D_0070DAC8[];   /* "%sitmsge.dat" */
-extern char D_0070DAE0[];   /* "%sitmsg%03d.dat" */
-extern char D_0070DAF0[];   /* "%sitmsg%03de.dat" */
-extern char D_0070DB08[];   /* "itmsg%03d.dat" */
-extern char D_0070DB18[];   /* "itmsg%03de.dat" */
-extern char D_0070DB30[];   /* "data\\rom\\scene\\item_msg\\spitem.dat" */
-extern char D_0070DB58[];   /* "%sspitem.dat" */
-extern void *D_0023BFB8;
+extern void *gMapDefinition;
 extern s32 D_0023BFB4;
-extern u8 *D_0023BFC0;      /* the common messages */
-extern u8 *D_0023BFD0;      /* the special items' */
 extern char D_0070DA38[];   /* "%smap%03d.dat" */
 extern char D_0070DA48[];   /* "map%03d.dat" */
-extern DrawObjFull D_00476DD0[8];
-extern MapState D_00720AA0;
+extern DrawObjFull gPlayers[8];
+extern MapState gMapScreen;
 extern char D_0070D970[];   /* "data\\rom\\scene\\item_msg\\cp_back.img" */
 extern char D_0070D998[];   /* "%sfile%03d.dat" */
 extern char D_0070D9D0[];   /* "%sfile%03de.dat" */
-extern FileBg *D_0023BFD4;      /* the files screen's background */
+extern FilesBackground *gFilesBackground;      /* the files screen's background */
 extern u32 D_006FF680[]; /* palettes 0-2 (16 words each), then for 3-12 a colour and the one for the other 15 */
 extern u8 D_006FF790[32]; /* palettes 13-15: alphas */
 extern FileBgPart D_006FF7C0[]; /* ended by w 0 */
@@ -136,11 +100,11 @@ extern u8 D_00720B81[];
 extern u8 D_00723F9E;
 extern f32 D_006FFCB0[12];
 #ifdef VERSION_F2
-extern DrawObjFull D_00476DD0[8];
+extern DrawObjFull gPlayers[8];
 #else
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 #endif
-extern Ctrl D_003063E0;
+extern Ctrl gMenuPad;
 extern s32 D_006FFC90[][2]; /* per button setting: the two buttons swapped */
 extern s32 D_006FFC94[][2];
 extern s32 D_0048C020[];
@@ -156,67 +120,63 @@ extern u8 *D_00720B84[];
 extern s16 D_006FFC30[][5];
 extern u8 D_007205E0[];
 
-void func_006AB4B0(void);
-void func_006A7BE0(s32 room, s32 *parts);
-void admit_map_room_and_mark_its_door_record_groups_candidate(s32 room);
+void reload_map_if_loaded(void);
+void list_room_map_parts(s32 room, s32 *parts);
 s32 sprintf(char *dst, const char *fmt, ...);
-s32 func_006A5BA0(s32 which, s32 a);
 void *memset(void *p, s32 c, u32 n);
-f32 func_00191B60(f32 x);
-u8 *append_item_message_16_color_clut_upload(MapState *st, u8 *p);
+f32 flSin(f32 x);
+u8 *append_palette_uploads(MapState *st, u8 *p);
 u32 *append_gs_image_upload_dma_packet(u32 *p, u32 src, s32 dbp, s32 dbw, s32 psm, s32 dx, s32 dy, s32 w, s32 h);
-void func_006A6140(s32 a, u8 *img, s32 count, s32 tbp, s32 size);
-s32 func_006A5A30(void);
+void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size);
+s32 load_files_screen_data(void);
 void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m);
-s32 find_map_view_containing_room_with_height_layer_admission_candidate(u8 room, s16 y);
+s32 find_floor_of_room(u8 room, s16 y);
 s32 get_session_mode_byte(void);
 u32 strlen(const char *s);
 
 /* The map screen. */
 void unregister_render_callback(void (*fn)(void));
 
-void func_006B7020(void);
+void Inventory_DrawVirusPercent(void);
 void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(void *p, s32 a, u8 b);
-void clear_scene_text_counter_and_first_byte_candidate(void);
+void clear_item_message(void);
 void request_bank_zero_sound_event_one(void);
-void disable_shared_ui_render_callback_when_registered_flag_one_candidate(void);
+void unregister_menu_draw(void);
 
-/* Each frame: the virus gauge opens the map at 95% and at the marks of D_006FFCB0 (when nothing
-   holds the virus back), and closes it again below 95% once its time is up. */
 f32 Player_GetVirusPercent(void);
 
-void func_006AA8A0(void);
+void update_files_background_tint(void);
 s32 is_session_submode_1_or_2(void);
-void tick_actor_stat_threshold_notification(u8 mode);
+void update_virus_meter(u8 mode);
 void Char_TidyItems(DrawObjFull *p);
 void cycle_ui_subpage(void);
-void func_006AF010(void);
-void func_006B3600(void);
-void func_006B32D0(void);
+void update_item_page(void);
+void update_special_item_list_page(void);
+void update_file_reader_page(void);
 void func_006B38E0(void);
-void tick_original_options_edit_defaults_quit(void);
+void update_options_screen(void);
 void func_006BA610(void);
-s32 test_byte_bank_flag_unbounded(u32 n);
+s32 FlagBank_Test(u32 n);
 #ifdef VERSION_F2
 void flSetRenderState(s32 cmd, u32 arg);
 #else
-int flSetRenderState(int state, u32 value);
+void flSetRenderState(s32 cmd, u32 arg);
 #endif
-void emit_full_viewport_color_packet(s32 a, s32 b);
-void ItemMsg_StepBackground(s32 onlySpark);
+s32 Sprite2D_FillScreenRect(u8 mode, u32 c);
+void queue_menu_background(u8 *w);
 void Loading_Request(void);
-void func_006ADE30(s32 a, u8 *out);
+void fill_item_cell_text(s32 a, u8 *out);
 
 extern char D_0070DB70[];
 extern char D_0070DB98[];
 s32 func_005C1060(DrawObjFull *p);
 
 #ifdef VERSION_F2
-void publish_combined_render_mode(s32 a, s32 b);
+void set_blend_mode(s32 a, s32 b);
 extern u8 *D_24B22C;
 #endif
 
-extern u8 D_00720BE4[]; /* the menu page that is open (4: the options screen, draw_options_screen) */
+extern u8 gOpenMenuPage[]; /* the menu page that is open (4: the options screen, draw_options_screen) */
 
 /* A 2D sprite (12 bytes): its picture, or (kind not 0) a plain box. */
 typedef struct {
@@ -237,43 +197,45 @@ typedef struct {
 
 extern Pos16 D_006FEDA0[];
 
-void draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(Sprite2 *s, s32 n, u32 color);
-void func_006AA0E0(void);
+void draw_ui_sprites(Sprite2 *s, s32 n, u32 color);
+void set_files_background_draw_list(void);
 void copy_up_to_sixteen_map_view_identifier(u8 *out);
 f32 read_selected_map_view_float_scale(s32 n);
 u8 *append_map_psm4_texture_upload_reference(MapState *st, u8 *p);
-void func_006AE930(void);
+void close_status_menu(void);
 
-/* (empty) */
-void timed_message_expiry_cleanup_original(void) {
+/* An empty hook the original calls when a text window ends (clear_text_window and the message subtitle code call it).
+   Both games. */
+void on_text_window_ended(void) {
 }
 
 /* Loads the files screen's background (once, into VRAM) and the room's file texts after it,
-   past the map in the map buffer: where they are, or 0. */
+   past the map in the map buffer: where they are, or 0.
+   File 1 only. */
 #ifdef NON_MATCHING /* memset's argument is reloaded from the global in the original */
-s32 func_006A5A30(void) {
+s32 load_files_screen_data(void) {
     char name[0x100];
     u8 *buf;
     s32 n;
 
-    if (D_0048BF60.unkAE == 0) {
-        D_0023BFD4 = (FileBg *)(buf = (u8 *)(((s32)D_00306590.mapBuf + 0x8003F) / 64 * 64));
-        memset(D_0023BFD4, 0, 0x594);
+    if (gGame.filesScreenLoaded == 0) {
+        gFilesBackground = (FilesBackground *)(buf = (u8 *)(((s32)gOptions.mapBuf + 0x8003F) / 64 * 64));
+        memset(gFilesBackground, 0, 0x594);
         buf = (u8 *)(((s32)buf + 0x5D3) / 64 * 64);
         n = gfx_decode_image_dispatch(D_0070D970, buf, 1, 0);
         if (n == 0) {
-            D_0023BFD4 = NULL;
+            gFilesBackground = NULL;
         } else {
-            func_006A6140(0, buf, 0x20, FIELD(&D_00306590, u16, 0x56) + 0x400, n);
-            D_0048BF60.unkAE = 1;
+            init_files_background(0, buf, 0x20, gOptions.unk_56 + 0x400, n);
+            gGame.filesScreenLoaded = 1;
         }
-        if (D_0023BFD4 != NULL) {
-            buf += (D_0023BFD4->used + 0x3F) & ~0x3F;
+        if (gFilesBackground != NULL) {
+            buf += (gFilesBackground->used + 0x3F) & ~0x3F;
         }
-        if (D_00306590.unk3D == 0) {
-            sprintf(name, D_0070D998, D_0070D9B0, D_00306590.scenario);
+        if (gOptions.unk3D == 0) {
+            sprintf(name, D_0070D998, D_0070D9B0, gOptions.scenario);
         } else {
-            sprintf(name, D_0070D9D0, D_0070D9B0, D_00306590.scenario);
+            sprintf(name, D_0070D9D0, D_0070D9B0, gOptions.scenario);
         }
         if (gfx_decode_image_dispatch(name, buf, 0x10001, 0) == 0) {
             buf = NULL;
@@ -286,10 +248,11 @@ s32 func_006A5A30(void) {
 #endif
 
 /* Sets the files screen's background up from its image file: 16 palettes after the image, two
-   upload packets after them, and 32 sparks at random. */
+   upload packets after them, and 32 sparks at random.
+   Both games. */
 #ifdef NON_MATCHING /* frame and loop code match; the tbp argument is kept in s1 and the packet pointer in s2 (original: s2 and s1), and the colour table loops compare into v1 where the original uses at */
-void func_006A6140(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
-    FileBg *bg = D_0023BFD4;
+void init_files_background(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
+    FilesBackground *bg = gFilesBackground;
     u32 *src;
     u8 *b;
     u8 *q;
@@ -342,7 +305,7 @@ void func_006A6140(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
     bg->tbp2 = tbp + 0x140;
     for (i = 0; i < 2; i++) {
         bg->pkt[i] = p;
-        q = append_item_message_16_color_clut_upload((MapState *)bg, p);
+        q = append_palette_uploads((MapState *)bg, p);
         p += 0x8000;
         for (e = D_006FF7C0, vtbp = bg->tbp, vsrc = bg->src; e->w != 0; e++) {
             bw = e->w / 64;
@@ -353,16 +316,16 @@ void func_006A6140(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
         }
         bg->pktEnd[i] = q;
     }
-    func_006AA0E0();
-    bg->unk30 = 0;
+    set_files_background_draw_list();
+    bg->uvSlot = 0;
     bg->unk34 = bg->pktEnd[0];
     bg->used = (p - bg->src + 0x612) & ~0x3F;
     bg->unk68[0] = 0x7F0;
     bg->unk68[1] = 0x3F0;
     bg->unk68[2] = 0x9D0;
     bg->unk68[3] = 0x5A0;
-    bg->unk68[4] = 0x1F0;
-    bg->unk68[5] = -0x40;
+    bg->scrollU = 0x1F0;
+    bg->unk7C = -0x40;
     for (i = 0; i < 32; i++) {
         bg->ang[i] = (u16)((random_number(1) & 0xFFFF) % 16 << 12);
         bg->unk42C[i] = 0;
@@ -370,13 +333,13 @@ void func_006A6140(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
         bg->unk22C[i][0] = 0;
         bg->unk22C[i][1] = 0;
         bg->unk56C[i] = (random_number(1) & 0xFFFF) % 2;
-        bg->vel[i][0] = 0.5f * func_00191B60(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f);
-        bg->vel[i][1] = 0.5f * flCos(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f);
-        bg->ofs[i][0] = (s32)(16.0f * func_00191B60(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f)) + 4;
+        bg->vel[i].x = 0.5f * flSin(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f);
+        bg->vel[i].y = 0.5f * flCos(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f);
+        bg->ofs[i][0] = (s32)(16.0f * flSin(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f)) + 4;
         bg->ofs[i][1] = (s32)(16.0f * flCos(D_00239D30 * (random_number(1) & 0xFFFF) / 65536.0f)) - 8;
         x = 0x21E;
-        bg->pos[i][0] = x + bg->ofs[i][0];
-        bg->pos[i][1] = 368.0f + bg->ofs[i][1];
+        bg->pos[i].x = x + bg->ofs[i][0];
+        bg->pos[i].y = 368.0f + bg->ofs[i][1];
     }
 }
 #endif
@@ -384,20 +347,21 @@ void func_006A6140(s32 a, u8 *img, s32 count, s32 tbp, s32 size) {
 /* The item messages (itmsg, and the English patch's itmsg...e files), the room's, and the
    special items'. */
 
-/* Loads the room's map file into buf: its size, or 0 if it is missing or over 0x78000 bytes. */
+/* Loads the room's map file into buf: its size, or 0 if it is missing or over 0x78000 bytes.
+   File 1 only. */
 s32 Map_LoadFile(void *buf) {
     char name[0x100];
     s32 size;
 
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_0070DA38, D_0070D9B0, D_00306590.scenario);
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_0070DA38, D_0070D9B0, gOptions.scenario);
         size = flFileLength(name);
         if (size <= 0 || size > 0x78000) {
             return 0;
         }
         gfx_decode_image_dispatch(name, buf, 1, size);
     } else {
-        sprintf(name, D_0070DA48, D_00306590.scenario);
+        sprintf(name, D_0070DA48, gOptions.scenario);
         size = read_room_file(name, buf);
         if (size <= 0 || size > 0x78000) {
             return 0;
@@ -407,8 +371,9 @@ s32 Map_LoadFile(void *buf) {
 }
 
 /* Opens the map: loads its file (once per room), reads its header, and sets up the floors
-   with the one we are on shown. */
-s32 load_map_definition_bind_relative(MapView *m) {
+   with the one we are on shown.
+   File 1 only. */
+s32 open_map_view(MapView *m) {
     u8 cnt[16];
     u8 *buf;
     MapFloor *r;
@@ -419,16 +384,16 @@ s32 load_map_definition_bind_relative(MapView *m) {
     s32 f;
 
     func_003478F0();
-    if (D_00306590.unk45 != 1) {
+    if (gOptions.unk45 != 1) {
         return 0;
     }
-    buf = D_00306590.mapBuf;
-    memset(&D_00720AA0, 0, 0xD4);
-    if (D_0048BF60.unkAD == 0) {
+    buf = gOptions.mapBuf;
+    memset(&gMapScreen, 0, 0xD4);
+    if (gGame.mapLoaded == 0) {
         if (Map_LoadFile(buf) == 0) {
             return 0;
         }
-        D_0048BF60.unkAD = 1;
+        gGame.mapLoaded = 1;
     }
     m->file = buf;
     hdr = (s32 *)buf;
@@ -440,8 +405,8 @@ s32 load_map_definition_bind_relative(MapView *m) {
     m->unk40 = hdr[5];
     m->unk42 = hdr[6];
     m->unk44 = m->file + hdr[7];
-    initialize_map_texture_three_palettes(0, q, FIELD(&D_00306590, u16, 0x56), m);
-    r = D_00720AA0.floors;
+    initialize_map_texture_three_palettes(0, q, gOptions.unk_56, m);
+    r = gMapScreen.floors;
     m->nused = 0;
     for (i = 0; i < m->nfloors; r++, i++) {
         if (Map_IsLevelShown(r->level) == 1) {
@@ -467,7 +432,8 @@ s32 load_map_definition_bind_relative(MapView *m) {
             m->nused++;
         }
     }
-    f = find_map_view_containing_room_with_height_layer_admission_candidate(D_00476DD0[D_0048BF60.unk1D].unk1E2, D_00476DD0[D_0048BF60.unk1D].unk38[1]);
+    f = find_floor_of_room(gPlayers[gGame.playerNo].room,
+            gPlayers[gGame.playerNo].pos[1]);
     if (f < 0) {
         f = 0;
     }
@@ -481,17 +447,18 @@ s32 load_map_definition_bind_relative(MapView *m) {
     m->scroll[3] = 0;
     copy_up_to_sixteen_map_view_identifier(m->unk48);
     m->unk20 = read_selected_map_view_float_scale(m->floor);
-    r = D_00720AA0.floors;
+    r = gMapScreen.floors;
     r += m->floor;
     m->unk37 = r->level;
-    return func_006A5A30();
+    return load_files_screen_data();
 }
 
 /* Sets the map module up from the opened map: its tables, its palettes (the second colour
-   lit in the two other copies) and its two draw packets after them in p. */
+   lit in the two other copies) and its two draw packets after them in p.
+   File 1 only. */
 #ifdef NON_MATCHING /* register allocation */
 void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m) {
-    MapState *st = &D_00720AA0;
+    MapState *st = &gMapScreen;
     u8 *c;
     u32 *src;
     u8 *q;
@@ -500,13 +467,13 @@ void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m) {
     s32 k;
     s32 size;
 
-    D_00720AA0.nfloors = m->nfloors;
-    D_00720AA0.unk70 = m->unk34;
-    D_00720AA0.rooms = (MapRoom *)m->unk38;
-    D_00720AA0.floors = (MapFloor *)m->unk3C;
-    D_00720AA0.width = (u16)m->unk40 << 8;
-    D_00720AA0.height = (u16)m->unk42 << 8;
-    switch (D_00720AA0.width) {
+    gMapScreen.nfloors = m->nfloors;
+    gMapScreen.unk70 = m->unk34;
+    gMapScreen.rooms = (MapRoom *)m->unk38;
+    gMapScreen.floors = (MapFloor *)m->unk3C;
+    gMapScreen.width = (u16)m->unk40 << 8;
+    gMapScreen.height = (u16)m->unk42 << 8;
+    switch (gMapScreen.width) {
     case 0x100:
         st->tw = 8;
         break;
@@ -586,7 +553,7 @@ void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m) {
         ((u64 *)q)[5] = 0x42;
         ((u64 *)q)[6] = 5;
         ((u64 *)q)[7] = 8;
-        st->pktEnd[k] = append_map_psm4_texture_upload_reference(st, append_item_message_16_color_clut_upload(st, q + 0x40));
+        st->pktEnd[k] = append_map_psm4_texture_upload_reference(st, append_palette_uploads(st, q + 0x40));
     }
     st->unk30 = 0;
     st->unk34 = st->pktEnd[0];
@@ -601,9 +568,10 @@ void initialize_map_texture_three_palettes(s32 a, u8 *p, u16 tbp, MapView *m) {
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* The map parts (byte 1 of each) of the floor room is on that belong to this scenario's
-   variant of it, for the rooms with such parts. */
-void func_006A7BE0(s32 room, s32 *parts) {
-    MapState *st = &D_00720AA0;
+   variant of it, for the rooms with such parts.
+   File 1 only. */
+void list_room_map_parts(s32 room, s32 *parts) {
+    MapState *st = &gMapScreen;
     MapFloor *f;
     DrawObjFull *p;
     u8 *q;
@@ -612,28 +580,28 @@ void func_006A7BE0(s32 room, s32 *parts) {
     s32 cnt;
     u8 id;
 
-    if (D_00720AA0.unk18 == NULL) {
+    if (gMapScreen.unk18 == NULL) {
         return;
     }
-    if (D_00306590.scenario == 1 || D_00306590.scenario == 0x1C || D_00306590.scenario == 2 ||
-        D_00306590.scenario == 0x29 ||
-        D_00306590.scenario == 0 || D_00306590.scenario == 0x23) {
+    if (gOptions.scenario == 1 || gOptions.scenario == 0x1C || gOptions.scenario == 2 ||
+        gOptions.scenario == 0x29 ||
+        gOptions.scenario == 0 || gOptions.scenario == 0x23) {
         if (get_session_mode_byte() == 1) {
-            p = &D_00476DD0[D_0048BF60.unk1D];
+            p = &gPlayers[gGame.playerNo];
         } else {
-            p = &D_00476DD0[0];
+            p = &gPlayers[0];
         }
         f = st->floors;
-        n = find_map_view_containing_room_with_height_layer_admission_candidate(room, p->unk38[1]);
+        n = find_floor_of_room(room, p->pos[1]);
         if (n == -1) {
             return;
         }
         f += n;
-        q = (u8 *)(f->parts + (s32)D_00306590.mapBuf);
+        q = (u8 *)(f->parts + (s32)gOptions.mapBuf);
         cnt = f->nparts;
         for (k = 0; k < cnt; k++, q += 6) {
             id = st->rooms[q[0]].id;
-            if (id != 0 && D_00306590.unk1C == id) {
+            if (id != 0 && gOptions.room == id) {
                 *parts++ = q[1];
             }
         }
@@ -641,12 +609,13 @@ void func_006A7BE0(s32 room, s32 *parts) {
 }
 
 /* The floor of room at height y: the first whose parts include the room, among those of its
-   group y is below the next one of; -1 if none. */
+   group y is below the next one of; -1 if none.
+   Both games. */
 #ifdef NON_MATCHING /* the next floor is recomputed from its index in the original */
-s32 find_map_view_containing_room_with_height_layer_admission_candidate(u8 room, s16 y) {
-    u8 *buf = D_00306590.mapBuf;
-    MapState *st = &D_00720AA0;
-    u32 n = D_00720AA0.nfloors;
+s32 find_floor_of_room(u8 room, s16 y) {
+    u8 *buf = gOptions.mapBuf;
+    MapState *st = &gMapScreen;
+    u32 n = gMapScreen.nfloors;
     MapFloor *f;
     u8 *p;
     u32 i;
@@ -668,11 +637,12 @@ s32 find_map_view_containing_room_with_height_layer_admission_candidate(u8 room,
 }
 #endif
 
-/* The floors' levels, at most 16. */
+/* The floors' levels, at most 16.
+   Both games. */
 void copy_up_to_sixteen_map_view_identifier(u8 *out) {
     u32 i;
-    MapFloor *f = D_00720AA0.floors;
-    MapState *st = &D_00720AA0;
+    MapFloor *f = gMapScreen.floors;
+    MapState *st = &gMapScreen;
 
     for (i = 0; i < st->nfloors; i++, f++) {
         *out++ = f->level;
@@ -682,18 +652,21 @@ void copy_up_to_sixteen_map_view_identifier(u8 *out) {
     }
 }
 
-/* Floor n's scale. */
+/* Floor n's scale.
+   Both games. */
 f32 read_selected_map_view_float_scale(s32 n) {
     s32 i;
-    MapFloor *f = D_00720AA0.floors;
+    MapFloor *f = gMapScreen.floors;
 
     for (i = 0; i < n; i++, f++) {
     }
     return f->scale;
 }
 
-/* Packets uploading the map's palettes. */
-u8 *append_item_message_16_color_clut_upload(MapState *st, u8 *p) {
+/* Appends one upload packet for each palette of the map or of the files screen background and returns the next free
+   byte.
+   Both games. */
+u8 *append_palette_uploads(MapState *st, u8 *p) {
     u32 i;
 
     for (i = 0; i < st->nclut; i++) {
@@ -702,19 +675,22 @@ u8 *append_item_message_16_color_clut_upload(MapState *st, u8 *p) {
     return p;
 }
 
-/* And its texture. */
+/* And its texture.
+   Both games. */
 u8 *append_map_psm4_texture_upload_reference(MapState *st, u8 *p) {
     return (u8 *)append_gs_image_upload_dma_packet((u32 *)p, *(u32 *)&st->unk18, st->tbp, st->width >> 6, 0x14, 0, 0, st->width,
                                st->height);
 }
 
-/* Points a pointer at 0x50 bytes into the map block. */
-void func_006AA0E0(void) {
-    D_006FF8A4[0] = (u8 *)D_0023BFD4 + 0x50;
+/* Remembers where the files screen background's draw list starts (0x50 bytes into the background).
+   Both games. */
+void set_files_background_draw_list(void) {
+    D_006FF8A4[0] = (u8 *)gFilesBackground + 0x50;
 }
 
-/* The index of id in D_00358F00; -1 when it is not there. */
-s32 func_006AAFC0(s32 id) {
+/* The index of id in D_00358F00; -1 when it is not there.
+   Both games. */
+s32 find_npc_model_name_index(s32 id) {
     Entry358F00 *e = D_00358F00;
     s32 i = 0;
 
@@ -730,191 +706,19 @@ s32 func_006AAFC0(s32 id) {
     }
 }
 
-/* Marks room (and the map parts it shows) seen. */
-#ifdef NON_MATCHING /* not matching: 66 instructions differ (original: 89) */
-void admit_map_room_and_mark_its_door_record_groups_candidate(s32 room) {
-    s32 parts[16];
-    MapData *m;
-    s32 *r;
-    u8 *e;
-    s32 n;
-    s32 i;
-    s32 k;
-
-    func_006AB4B0();
-    n = 0;
-    m = &D_00720990;
-    if (D_00720990.loaded == 0) {
-        return;
-    }
-    m->seen[room] = 1;
-    for (i = 15; i >= 0; i--) {
-        parts[i] = -1;
-    }
-    func_006A7BE0(room, parts);
-    for (i = 0; i < 16; i++) {
-        if (parts[i] != -1) {
-            n++;
-        }
-    }
-    for (i = 0; i < 16; i++) {
-        if (parts[i] == -1) {
-            continue;
-        }
-        r = m->rooms;
-        for (k = 0; k < parts[i]; k++) {
-            r = (s32 *)((u8 *)(r + 1) + r[0] * 8);
-        }
-        if ((u8 *)r >= m->end) {
-            continue;
-        }
-        e = (u8 *)(r + 1);
-        if (e != NULL && *(s16 *)e != -1) {
-            for (k = 0; k < r[0]; k++, e += 8) {
-                e[6] = 1;
-            }
-        }
-    }
-}
-#endif
-
-/* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/files_and_map_12_f2.c. */
-/* Reloads the map, when there is one. */
-void func_006AB4B0(void) {
-    if (D_0023BFB8 != NULL) {
-        Map_LoadFile(D_00306590.mapBuf);
-        load_map_definition_bind_relative(D_0023BFB8);
+/* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/map_screen_loading_f2.c. */
+/* Reloads the map, when there is one.
+   File 1 only. */
+void reload_map_if_loaded(void) {
+    if (gMapDefinition != NULL) {
+        Map_LoadFile(gOptions.mapBuf);
+        open_map_view(gMapDefinition);
     }
 }
 
-/* Loads the item messages (which -1: as the state says). */
-#ifdef NON_MATCHING /* not matching: File 1: 342 instructions differ (original: 286), File 2: 267 instructions differ (original: 25) */
-void func_006AB4E0(s32 which) {
-    char name[0x100];
-    u8 *buf;
-    s32 size;
-
-    if (D_0048BF60.unk28 != 0) {
-        return;
-    }
-    if (which == -1) {
-        if (D_0048BF60.unkAC == 0 && D_0048BF60.unkAD == 0) {
-            which = 0;
-        } else if (D_0048BF60.unkAC != 0) {
-            which = 0;
-        } else {
-            which = 1;
-        }
-        D_0048BF60.unkAC = 0;
-        D_0048BF60.unkAD = 0;
-        FIELD(&D_0048BF60, s8, 0xAE) = 0;
-    }
-    switch (which) {
-    case 1:
-        D_0048BF60.unkAC = 0;
-        break;
-    case 0:
-    case 2:
-    case 3:
-        D_0048BF60.unkAD = 0;
-        break;
-    }
-    if (which == 1) {
-        if (D_0023BFB8 != NULL) {
-            D_0023BFB4 = load_map_definition_bind_relative(D_0023BFB8);
-        }
-        FIELD(D_0023BFB8, s16, 0x2C) = 0;
-        FIELD(D_0023BFB8, s16, 0x2E) = 0;
-        if (D_0023BFB4 == 0) {
-            D_0048BF60.unkAD = 0;
-            return;
-        }
-        D_0023BFC0 = NULL;
-        buf = (u8 *)FIELD(&D_00306590, s32, 0x80);
-        D_0023BFC4 = NULL;
-        if (D_00306590.unk3D == 0) {
-            sprintf(name, D_0070DAB8, D_0070D9B0);
-        } else {
-            sprintf(name, D_0070DAC8, D_0070D9B0);
-        }
-        size = gfx_decode_image_dispatch(name, buf, 1, 0);
-        if (size != 0) {
-            D_0023BFC0 = buf;
-        }
-        buf += size;
-        if (D_00306590.unk17 == 0) {
-            if (D_00306590.unk3D == 0) {
-                sprintf(name, D_0070DAE0, D_0070D9B0, D_00306590.scenario);
-            } else {
-                sprintf(name, D_0070DAF0, D_0070D9B0, D_00306590.scenario);
-            }
-            size = gfx_decode_image_dispatch(name, buf, 1, 0);
-        } else {
-            if (D_00306590.unk3D == 0) {
-                sprintf(name, D_0070DB08, D_00306590.scenario);
-            } else {
-                sprintf(name, D_0070DB18, D_00306590.scenario);
-            }
-            size = read_room_file(name, buf);
-        }
-        if (size != 0) {
-            D_0023BFC4 = buf;
-        }
-        buf += size;
-        if (gfx_decode_image_dispatch(D_0070DB30, buf, 1, 0) != 0) {
-            D_0023BFD0 = buf;
-        }
-        D_0048BF60.unkAD = 1;
-        return;
-    }
-    if (D_0048BF60.unkAC != 0) {
-        D_0023BFB4 = func_006A5BA0(which, -1);
-        return;
-    }
-    D_0023BFC0 = NULL;
-    buf = (u8 *)FIELD(&D_00306590, s32, 0x80);
-    D_0023BFC4 = NULL;
-    if (D_00306590.unk3D == 0) {
-        sprintf(name, D_0070DAB8, D_0070D9B0);
-    } else {
-        sprintf(name, D_0070DAC8, D_0070D9B0);
-    }
-    size = gfx_decode_image_dispatch(name, buf, 1, 0);
-    if (size != 0) {
-        D_0023BFC0 = buf;
-    }
-    buf += size;
-    if (D_00306590.unk17 == 0) {
-        if (D_00306590.unk3D == 0) {
-            sprintf(name, D_0070DAE0, D_0070D9B0, D_00306590.scenario);
-        } else {
-            sprintf(name, D_0070DAF0, D_0070D9B0, D_00306590.scenario);
-        }
-        size = gfx_decode_image_dispatch(name, buf, 1, 0);
-    } else {
-        if (D_00306590.unk3D == 0) {
-            sprintf(name, D_0070DB08, D_00306590.scenario);
-        } else {
-            sprintf(name, D_0070DB18, D_00306590.scenario);
-        }
-        size = read_room_file(name, buf);
-    }
-    if (size != 0) {
-        D_0023BFC4 = buf;
-    }
-    buf += size;
-    sprintf(name, D_0070DB58, D_0070D9B0);
-    if (gfx_decode_image_dispatch(name, buf, 1, 0) != 0) {
-        D_0023BFD0 = buf;
-    }
-    D_0023BFB4 = func_006A5BA0(which, -1);
-}
-#endif
-
-/* Copies src to dst with every byte inverted (at most its length), then a 0. */
-/* likely: Str_CopyInverted (high; copies a string with every byte inverted;
-   not applied: src/online/lobby/chat/pl78.c mentions it) */
-void func_006AB960(s8 *src, s8 *dst) {
+/* Copies src to dst with every byte inverted (at most its length), then a 0.
+   File 1 only. */
+void String_CopyInverted(s8 *src, s8 *dst) {
     s32 n = strlen((char *)src);
     s32 i;
 
@@ -929,8 +733,8 @@ void func_006AB960(s8 *src, s8 *dst) {
 
 /* Points the load message area (D_0023BFC8) at the room's dlmsg%03d.dat (1 to 0x2000 bytes, from the disc or the scenario
    archive) in mode 0, or at the room's map in any other mode, and sets the text window area D_0023BFCC. The original reads
-   the options by absolute address. */
-/* match: D_00306590's members are read at their absolute addresses (the original has no symbol there) */
+   the options by absolute address.
+   File 1 only. */
 void load_loading_message(s32 mode) {
     char name[0x100];
     u8 *buf;
@@ -939,12 +743,12 @@ void load_loading_message(s32 mode) {
 
     if (D_0023BB98 != 1) {
         memset(D_007209B0, 0, sizeof(D_007209B0));
-        base = *(s32 *)0x3065D8;
+        base = gOptions.unk48;
         D_0023BFCC = base + 0x236000;
         if (mode == 0) {
             buf = (u8 *)(base + 0x214000);
-            if (*(s8 *)0x3065A7 == 0) {
-                sprintf(name, D_0070DB70, *(u16 *)0x3065AA);
+            if (gOptions.useArchives == 0) {
+                sprintf(name, D_0070DB70, gOptions.scenario);
                 size = gfx_decode_image_dispatch(name, buf, 1, 0);
                 if (size != 0 && (u32)size <= 0x2000) {
                     D_0023BFC8 = (s32)buf;
@@ -952,7 +756,7 @@ void load_loading_message(s32 mode) {
                     D_0023BFC8 = 0;
                 }
             } else {
-                sprintf(name, D_0070DB98, *(u16 *)0x3065AA);
+                sprintf(name, D_0070DB98, gOptions.scenario);
                 size = read_room_file(name, buf);
                 if (size != 0 && (u32)size <= 0x2000) {
                     D_0023BFC8 = (s32)buf;
@@ -961,7 +765,7 @@ void load_loading_message(s32 mode) {
                 }
             }
         } else {
-            D_0023BFC8 = *(s32 *)0x3065DC;
+            D_0023BFC8 = gOptions.workMemory;
             if (Map_LoadFile((void *)D_0023BFC8) == 0) {
                 D_0023BFC8 = 0;
             }
@@ -969,17 +773,22 @@ void load_loading_message(s32 mode) {
     }
 }
 
-/* Clears the text window. */
-void func_006ABBA0(void) {
+/* Clears the text window.
+   Both games. */
+void clear_text_window(void) {
     D_0023BFCC = 0;
     D_0023BFC8 = 0;
     memset(D_007209B0, 0, sizeof(D_007209B0));
-    D_00306590.unk2A = 0;
-    timed_message_expiry_cleanup_original();
-    D_00306590.unk3E = 0;
+    gOptions.unk2A = 0;
+    on_text_window_ended();
+    gOptions.unk3E = 0;
 }
 
-void func_006AC230(void) {
+/* copy_controller_to_menu_input: copy controller to menu state.
+   Copies the pad's held buttons, repeats and both sticks into the menu state (D_00720BE0), first swapping the two
+   buttons that the chosen button layout (gOptions.buttonType) swaps.
+   File 1 only. */
+void copy_controller_to_menu_input(void) {
     Ctrl *c;
     MapScreen *m;
     u32 b;
@@ -987,11 +796,11 @@ void func_006AC230(void) {
     s32 y;
     u32 r;
 
-    b = D_003063E0.cur;
+    b = gMenuPad.cur;
     m = &D_00720BE0;
-    c = &D_003063E0;
-    x = D_006FFC90[D_00306590.unk2C][0];
-    y = D_006FFC94[D_00306590.unk2C][0];
+    c = &gMenuPad;
+    x = D_006FFC90[gOptions.buttonType][0];
+    y = D_006FFC94[gOptions.buttonType][0];
     r = 0;
 
     if (x != 0 || y != 0) {
@@ -1014,7 +823,8 @@ void func_006AC230(void) {
     m->lmag = c->lmag;
 }
 
-/* In modes 0 to 2 (D_00723F9F): clears the map screen's first four bytes and its unk33B4. */
+/* In modes 0 to 2 (D_00723F9F): clears the first four bytes and byte 0x33B4 of the menu state (D_00720BE0).
+   Both games. */
 void reset_ui_state_for_previous_subpage(void) {
     u8 *m = (u8 *)&D_00720BE0;
 
@@ -1031,59 +841,60 @@ void reset_ui_state_for_previous_subpage(void) {
     }
 }
 
-/* Whether the map screen is up (with 0x63 on; open 2 only when unk1E is set). */
-/* likely: Map_IsScreenUp (high; reads the map screen state;
-   not applied: src/engine/text/font.c calls it) */
+/* Whether a menu page is open: never while gGame.unk63 is 0, and the page with state 2 only when gGame.unk1E is set.
+   Both games. */
 s32 func_006AC490(void) {
     u8 open;
 
-    if ((u8)D_0048BF60.unk63 == 0) {
+    if ((u8)gGame.unk63 == 0) {
         return 0;
     }
     open = D_00720BE0.open;
     if (open == 0) {
         return 0;
     }
-    if (open == 2 && D_0048BF60.unk1E[0] == 0) {
+    if (open == 2 && gGame.unk1E[0] == 0) {
         return 0;
     }
     return 1;
 }
 
-/* Whether the options screen is the open menu page. */
+/* Whether the options screen is the open menu page.
+   Both games. */
 // src: MH2 0x008FE980
-s32 QuestNet_IsRunning(void) {
-    return D_00720BE4[0] == 4;
+s32 Menu_IsOptionsPageOpen(void) {
+    return gOpenMenuPage[0] == 4;
 }
 
-/* Once a frame: the in-game menu (opened with its buttons when it is closed). */
+/* Once a frame: the in-game menu (opened with its buttons when it is closed).
+   Both games. */
 #ifdef NON_MATCHING /* 6 extra instructions: the original fills the branch delay slots (lui of the pointer table, the first argument of func_005C1060, the reload of 1 before the session-mode test) that ours leaves as nops or moves into the call's slot; the registers, jump table and frame match */
 void gameplay_ui_update_dispatch(void) {
     MapScreen *m = &D_00720BE0;
     DrawObjFull *p;
     s32 r;
 
-    if ((u8)D_0048BF60.unk63 == 0) {
+    if ((u8)gGame.unk63 == 0) {
         return;
     }
-    func_006AC230();
+    copy_controller_to_menu_input();
     if (is_session_submode_1_or_2() == 1) {
-        p = &D_00476DD0[D_0048BF60.unk1D];
+        p = &gPlayers[gGame.playerNo];
     } else {
-        p = D_00476DD0;
+        p = gPlayers;
     }
     if (m->open != 1 && m->open < 4) {
-        tick_actor_stat_threshold_notification(m->open);
+        update_virus_meter(m->open);
     }
     switch (m->open) {
     case 0:
-        if (D_0048BF60.unk1E[0] != 0) {
+        if (gGame.unk1E[0] != 0) {
             break;
         }
         r = (u8)func_005C1060(p);
         if (get_session_mode_byte() == 1 && (m->pad & 0x4000)) {
             if (r != 0) {
-                func_006AE420(4, D_0048BF60.unk1D);
+                func_006AE420(4, gGame.playerNo);
             }
             return;
         }
@@ -1091,14 +902,14 @@ void gameplay_ui_update_dispatch(void) {
             break;
         }
         if (m->pad & 0x200) {
-            D_0048BF60.unk38 = 0;
-            D_0048BF60.unk1E[0] = p->kind + 1;
+            gGame.unk38 = 0;
+            gGame.unk1E[0] = p->kind + 1;
             memset(D_00389740, 0, sizeof(D_00389740));
             func_006AE420(1, p->kind);
         } else if (m->pad & 0x8000) {
             m->pad &= 0x7FFF;
-            D_0048BF60.unk38 = 0;
-            D_0048BF60.unk1E[0] = p->kind + 1;
+            gGame.unk38 = 0;
+            gGame.unk1E[0] = p->kind + 1;
             memset(D_00389740, 0, sizeof(D_00389740));
             Char_TidyItems(p);
             func_006AE420(0, p->kind);
@@ -1107,11 +918,11 @@ void gameplay_ui_update_dispatch(void) {
         break;
     case 1:
         cycle_ui_subpage();
-        func_006AA8A0();
+        update_files_background_tint();
         switch (D_00723F9E) {
         default:
             if (m->pad & 0x10) {
-                func_006AE930();
+                close_status_menu();
             } else if (D_00720BE0.pad & 0x400) {
                 m->unk33C0 = 1;
             } else if (m->pad & 0x800) {
@@ -1119,13 +930,13 @@ void gameplay_ui_update_dispatch(void) {
             }
             break;
         case 0:
-            func_006AF010();
+            update_item_page();
             break;
         case 1:
-            func_006B3600();
+            update_special_item_list_page();
             break;
         case 2:
-            func_006B32D0();
+            update_file_reader_page();
             break;
         }
         break;
@@ -1135,7 +946,7 @@ void gameplay_ui_update_dispatch(void) {
     case 3:
         break;
     case 4:
-        tick_original_options_edit_defaults_quit();
+        update_options_screen();
         break;
     case 5:
         func_006BA610();
@@ -1144,64 +955,61 @@ void gameplay_ui_update_dispatch(void) {
 }
 #endif
 
-/* Removes the interface callback and clears two interface flags. */
-void reset_ui_aux_flags_and_callback(void) {
-    unregister_render_callback(func_006B7020);
-    D_0048BF60.unkB0 = 0;
-    D_0048BF60.unkB1 = 0;
+/* Hides the virus meter: unregisters its draw callback and clears its two state flags.
+   Both games. */
+void hide_virus_meter(void) {
+    unregister_render_callback(Inventory_DrawVirusPercent);
+    gGame.unkB0 = 0;
+    gGame.unkB1 = 0;
 }
 
-void tick_actor_stat_threshold_notification(u8 mode) {
-    GameState *g = &D_0048BF60;
+/* Each frame: shows the virus meter when the virus percent reaches 95 or one of the marks of D_006FFCB0 (when nothing
+   holds the virus back), and hides it again below 95 once its time is up.
+   Both games. */
+void update_virus_meter(u8 mode) {
+    GameState *g = &gGame;
     f32 v = Player_GetVirusPercent();
     s16 pct = v;
     s32 i;
     u32 t;
 
-    if (D_0048BF60.unkBD != 0) {
-        reset_ui_aux_flags_and_callback();
+    if (gGame.unkBD != 0) {
+        hide_virus_meter();
         return;
     }
     t = 10.0f * v;
     switch (g->unkB1) {
     case 0:
         if (!(v < 95.0f)) {
-#ifdef VERSION_F2
-            func_006BC0C0();
-#else
-            start_or_extend_actor_stat_notification_candidate();
-#endif
+            show_virus_meter();
             return;
         }
         for (i = 0; i < 12; i++) {
             if (t == (u32)(10.0f * D_006FFCB0[i])) {
-                if (D_00476DD0[D_0048BF60.unk1D].unkBB6 != 0 || D_00476DD0[D_0048BF60.unk1D].unkBB8 != 0 ||
-                    D_00476DD0[D_0048BF60.unk1D].unkBBA != 0) {
+                if (gPlayers[gGame.playerNo].virusHold1 != 0
+                        || gPlayers[gGame.playerNo].virusHold2 != 0 ||
+                    gPlayers[gGame.playerNo].virusHold3 != 0) {
                     return;
                 }
-#ifdef VERSION_F2
-                func_006BC0C0();
-#else
-                start_or_extend_actor_stat_notification_candidate();
-#endif
+                show_virus_meter();
                 return;
             }
         }
         break;
     case 1:
-        func_006AA8A0();
+        update_files_background_tint();
         if (D_00720BE0.open == 2) {
             g->unkB2 = 1;
             return;
         } else if (D_00720BE0.open != 1 && pct < 0x5F) {
             g->unkB2--;
             if (g->unkB2 <= 0) {
-                reset_ui_aux_flags_and_callback();
+                hide_virus_meter();
             }
         }
         break;
     case 2:
-        func_006AA8A0();
+        update_files_background_tint();
         if (D_00720BE0.open == 2) {
             g->unkB2 = 1;
             return;
@@ -1214,52 +1022,57 @@ void tick_actor_stat_threshold_notification(u8 mode) {
     }
     return;
 close:
-    unregister_render_callback(func_006B7020);
+    unregister_render_callback(Inventory_DrawVirusPercent);
     g->unkB0 = 0;
     g->unkB1 = 0;
 }
 
-/* Closes the map screen. */
-/* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/files_and_map_20_f2.c. */
-/* likely: Map_Close (high; closes the map screen;
-   not applied: src/engine/text/font.c calls it) */
-void func_006AE930(void) {
+/* NOT USED BY FILE 2: its own is in menus/inventory_map_and_files/item_notices_f2.c. */
+/* Closes the open item menu page: frees the picked-up item, clears the screen flag and resets the shared menu state.
+   Page 1 is the item screen with its file tabs; page 2 is not known (it plays a sound unless
+   scenario_silences_map_close answers).
+   Called by the item confirm screens, the file pages menu, the room change and the font code.
+   File 1 only. */
+void close_status_menu(void) {
     MapScreen *m;
-    s32 k = D_0048BF60.unk1D;
+    s32 k = gGame.playerNo;
 
     m = &D_00720BE0;
-    D_00476DD0[k].unkBA0 &= ~0x8000;
+    gPlayers[k].status &= ~0x8000;
     switch (m->open) {
     case 0:
         return;
     case 1:
-        if (D_0023BFBC[0x310D] != 0) {
-            clear_actor_action_latches_and_send_compact_sequenced_event_candidate((u8 *)&D_00476DD0[k], 2, D_00476DD0[k].unkC7A);
+        if (D_0023BFBC->unk310D != 0) {
+            clear_actor_action_latches_and_send_compact_sequenced_event_candidate((u8 *)&gPlayers[k], 2,
+                    gPlayers[k].pickUpItem);
         }
         D_00723F94[0] = 0;
-        clear_scene_text_counter_and_first_byte_candidate();
+        clear_item_message();
         request_bank_zero_sound_event_one();
-        FIELD(&D_0048BF60, s8, 0xB0) = 0;
+        gGame.unkB0 = 0;
         break;
     case 2:
         request_bank_zero_sound_event_one();
         break;
     }
     m->open = 0;
-    disable_shared_ui_render_callback_when_registered_flag_one_candidate();
-    FIELD(&D_0048BF60, s8, 0x1E) = 0;
-    set_item_message_cache_control_word_when_allocated_candidate(0);
-    reset_ui_aux_flags_and_callback();
+    unregister_menu_draw();
+    gGame.unk_1E = 0;
+    set_item_icon_drawing(0);
+    hide_virus_meter();
 }
 
-/* func_006ADE30 into D_007205E0; returns that buffer's part at 0x54. */
-u8 *func_006AEF10(s32 a) {
-    func_006ADE30(a, D_007205E0);
+/* fill_item_cell_text into D_007205E0; returns that buffer's part at 0x54.
+   Both games. */
+u8 *get_item_cell_text(s32 a) {
+    fill_item_cell_text(a, D_007205E0);
     return D_007205E0 + 0x54;
 }
 
-/* How many of row n's first four entries of D_006FFC30 are in use (not -1). */
-s32 count_four_non_sentinel_action_table(s32 n) {
+/* How many of row n's first four entries of D_006FFC30 are in use (not -1).
+   Both games. */
+s32 count_row_entries_in_use(s32 n) {
     s16 *p = D_006FFC30[n];
     s32 c = 0;
     s32 i;
@@ -1272,14 +1085,16 @@ s32 count_four_non_sentinel_action_table(s32 n) {
     return c;
 }
 
-/* Clears D_00720B98 and sets D_00720B81. */
-void enable_inventory_ui_selection_flag(void) {
+/* Clears D_00720B98 and sets D_00720B81.
+   Both games. */
+void start_item_selection(void) {
     D_00720B98[0] = 0;
     D_00720B81[0] = 1;
 }
 
-/* Whether D_00720B84's record differs from (a, b, c): its bytes 0 and 1 and its word at 2. */
-s32 func_006B1CB0(s32 a, s32 b, s32 c) {
+/* Whether D_00720B84's record differs from (a, b, c): its bytes 0 and 1 and its word at 2.
+   Both games. */
+s32 selected_cell_differs(s32 a, s32 b, s32 c) {
     u8 *p = D_00720B84[0];
 
     if (p[0] != a) {
@@ -1291,8 +1106,9 @@ s32 func_006B1CB0(s32 a, s32 b, s32 c) {
     return p[1] != b;
 }
 
-/* Draws a 40 by 16 sprite at the position the table gives for entry n. */
-void func_006B5440(s32 n) {
+/* Draws a 40 by 16 sprite at the position the table gives for entry n.
+   Both games. */
+void draw_held_item_marker(s32 n) {
     Sprite2 s;
 
     s.id = 0x12;
@@ -1302,34 +1118,37 @@ void func_006B5440(s32 n) {
     s.y = D_006FEDA0[n].y;
     s.w = 0x28;
     s.h = 0x10;
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(&s, 1, -1);
+    draw_ui_sprites(&s, 1, -1);
 }
 
-/* The text for D_0023BFBC's unk3040 (formatted from its string at 8, or D_0070DDE8 when there
-   is none) in D_007204E0; clears unk3073. */
-char *format_inventory_item_use_confirmation_in_shared_buffer_candidate(void) {
-    if (FIELD(D_0023BFBC, u8 *, 0x3040) != NULL) {
-        sprintf(D_007204E0, D_0070DDD0, FIELD(D_0023BFBC, u8 *, 0x3040) + 8);
+/* The text for D_0023BFBC's selectedRecord (formatted from its string at 8, or D_0070DDE8 when there
+   is none) in D_007204E0; clears unk3073.
+   Both games. */
+char *format_selected_item_text(void) {
+    if (D_0023BFBC->selectedRecord != NULL) {
+        sprintf(D_007204E0, D_0070DDD0, D_0023BFBC->selectedRecord + 8);
     } else {
         strcpy(D_007204E0, D_0070DDE8);
     }
-    FIELD(D_0023BFBC, u8, 0x3073) = 0;
+    D_0023BFBC->unk3073 = 0;
     return D_007204E0;
 }
 
-/* Takes the count from D_0023BFB4's first byte into the map work's unk3078 and counts how many
-   of that many flags are set (all of them while flag 0x5B is). */
-s32 func_006B6C00(void) {
+/* Counts how many of the room's files the player has found: the first byte of the file texts (D_0023BFB4) is the
+   number of files, and the count of that many flags that are set is the answer (all of them while feature 0x5B is
+   on). The number of files is also kept in the item screen state (fileCount).
+   Both games. */
+s32 count_found_files(void) {
     s32 n;
     s32 i;
 
     if (D_0023BFB4 == 0) {
         return 0;
     }
-    FIELD(D_0023BFBC, s16, 0x3078) = *(u8 *)D_0023BFB4;
-    for (i = 0, n = 0; i < FIELD(D_0023BFBC, s16, 0x3078); i++) {
+    D_0023BFBC->fileCount = *(u8 *)D_0023BFB4;
+    for (i = 0, n = 0; i < D_0023BFBC->fileCount; i++) {
         if (disabled_feature_query_zero(0x5B) == 0) {
-            if (test_byte_bank_flag_unbounded(i) == 1) {
+            if (FlagBank_Test(i) == 1) {
                 n++;
             }
         } else {
@@ -1339,18 +1158,20 @@ s32 func_006B6C00(void) {
     return n;
 }
 
-/* Draws the map work (ItemMsg_StepBackground) and the loading request with their render states. */
-void func_006B9390(void) {
+/* Draws the menu backdrop: a full-screen colour and the scrolling background, then queues the Loading request, each
+   with its render states.
+   Both games. */
+void draw_menu_backdrop(void) {
     flSetRenderState(0x6C, 1);
-    emit_full_viewport_color_packet(0, 0);
+    Sprite2D_FillScreenRect(0, 0);
     flSetRenderState(0xD, 0);
     flSetRenderState(0x5F, 5);
     flSetRenderState(0x60, 0);
     flSetRenderState(0x6C, 0);
 #ifdef VERSION_F2
-    ItemMsg_StepBackground((s32)D_24B22C);
+    queue_menu_background(D_24B22C);
 #else
-    ItemMsg_StepBackground((s32)D_0023BFBC);
+    queue_menu_background((u8 *)D_0023BFBC);
     flSetRenderState(0x6C, 1);
 #endif
     Loading_Request();
@@ -1361,6 +1182,6 @@ void func_006B9390(void) {
     flSetRenderState(0x60, 0);
 #ifdef VERSION_F2
     flSetRenderState(0x6C, 1);
-    publish_combined_render_mode(4, 5);
+    set_blend_mode(4, 5);
 #endif
 }

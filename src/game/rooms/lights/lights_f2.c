@@ -18,7 +18,7 @@
 #define D_003134CD (*(s8 *)0x3134CD)
 extern s8 D_3134E4[];
 extern u8 D_3134E8[];
-extern u8 D_00712320[];
+extern u8 gRoomLights[];
 extern u8 D_007131A0[];
 extern u8 D_007123A0[];
 extern u8 D_3134A0[];
@@ -46,7 +46,7 @@ typedef struct {
     s32 primary; /* 0x28 */
 } LightTask;
 
-/* A list of D_003AD380: its id, how many entries it has and the entries of 0x34 bytes. */
+/* A list of gRoomLightSets: its id, how many entries it has and the entries of 0x34 bytes. */
 typedef struct {
     s16 id; /* 0x00 */
     u16 count; /* 0x02 */
@@ -54,7 +54,7 @@ typedef struct {
 } ItemListF2;
 extern LightDef D_0072DA80;
 extern LightDef D_0072DAC0;
-extern ItemListF2 D_003AD380[];
+extern ItemListF2 gRoomLightSets[];
 s32 allocate_lighting_primary_record(LightDef *def, u8 group, u8 kind);
 void *allocate_lighting_auxiliary_record(LightDef *def, u8 group);
 void func_005A8F20(void);
@@ -68,13 +68,14 @@ void func_005A90B0(void);
 extern s8 D_0023BF64;
 
 /* Resets the queued slot tables and counters: zeroes the work tables, sets the four slot bytes at 0x3134E4 to -1 and
-   their four flag bytes to 0. */
+   their four flag bytes to 0.
+   File 2 only. */
 void func_0068D570(void) {
     s32 i;
 
     D_003134CE = -1;
     D_24B1B4 = 0;
-    memset(D_00712320, 0, 0x80);
+    memset(gRoomLights, 0, 0x80);
     memset(D_007131A0, 0, 0xE00);
     D_24B1BC = 0;
     memset(D_007123A0, 0, 0xE00);
@@ -98,8 +99,9 @@ void func_0068D570(void) {
     D_3134E8[0] = 0;
 }
 
-/* Loads a block of item lists into D_003AD380: clears the table, copies each list's id, count and 0x34 byte entries
-   when the block's type is 4, then resets the slot tables. */
+/* Loads a block of item lists into gRoomLightSets: clears the table, copies each list's id, count and 0x34 byte entries
+   when the block's type is 4, then resets the slot tables.
+   File 2 only. */
 void func_0068D6B0(s32 *data) {
     s32 i;
     s32 j;
@@ -108,7 +110,7 @@ void func_0068D6B0(s32 *data) {
     u8 *src;
     ItemListF2 *list;
 
-    list = D_003AD380;
+    list = gRoomLightSets;
     memset(list, 0, 0x1A20);
     count = data[1];
     offsets = data + 2;
@@ -127,7 +129,8 @@ void func_0068D6B0(s32 *data) {
 }
 
 /* Starts a light task at the given position: unless feature 0xAE is off, with the preset D_0072D980 and a primary and
-   an auxiliary light for the actor's group. */
+   an auxiliary light for the actor's group.
+   File 2 only. */
 void func_0068DCC0(ActorF2 *a, Vec3 *pos) {
     LightDef def;
     LightTask *task;
@@ -136,14 +139,15 @@ void func_0068DCC0(ActorF2 *a, Vec3 *pos) {
     if (disabled_feature_query_zero(0xAE) == 0) {
         def.pos = *pos;
         if ((task = create_callback_task(NULL, func_005A8F20)) != NULL) {
-            task->primary = allocate_lighting_primary_record(&def, a->unk175, 0);
-            task->aux = allocate_lighting_auxiliary_record(&def, a->unk175);
+            task->primary = allocate_lighting_primary_record(&def, a->floorSubKind, 0);
+            task->aux = allocate_lighting_auxiliary_record(&def, a->floorSubKind);
         }
     }
 }
 
 /* Starts a light task at the given position: unless feature 0xAE is off, with the preset D_0072DA40 and a primary light
-   for the actor's group, and links it to the actor. */
+   for the actor's group, and links it to the actor.
+   File 2 only. */
 void func_0068DF60(ActorF2 *a, Vec3 *pos) {
     LightDef def;
     LightTask *task;
@@ -152,14 +156,15 @@ void func_0068DF60(ActorF2 *a, Vec3 *pos) {
     if (disabled_feature_query_zero(0xAE) == 0) {
         def.pos = *pos;
         if ((task = create_callback_task(NULL, func_005A90B0)) != NULL) {
-            task->primary = allocate_lighting_primary_record(&def, a->unk175, 0);
+            task->primary = allocate_lighting_primary_record(&def, a->floorSubKind, 0);
             task->aux = a;
         }
     }
 }
 
 /* Starts a light at a position, unless feature 0xAE is switched off: a callback task with a primary and an auxiliary
-   light record for the floor group there. */
+   light record for the floor group there.
+   File 2 only. */
 void func_0068E020(Vec3 *pos) {
     LightDef def;
     LightTask *task;
@@ -177,7 +182,8 @@ void func_0068E020(Vec3 *pos) {
 }
 
 /* Starts a light at a position for an actor in action 2 step 0x12, or for none: a callback task that keeps the actor
-   and has a primary light record for the actor's floor group. */
+   and has a primary light record for the actor's floor group.
+   File 2 only. */
 void func_0068E100(ActorF2 *a, Vec3 *pos) {
     LightDef def;
     LightTask *task;
@@ -195,13 +201,14 @@ void func_0068E100(ActorF2 *a, Vec3 *pos) {
         }
         def.pos = *pos;
         if ((task = create_callback_task(NULL, func_005A92B0)) != NULL) {
-            task->primary = allocate_lighting_primary_record(&def, a->unk175, 0);
+            task->primary = allocate_lighting_primary_record(&def, a->floorSubKind, 0);
             task->aux = a;
         }
     }
 }
 
-/* Clears one 0x38-byte record and counts it off, when it exists and is in use. */
+/* Clears one 0x38-byte record and counts it off, when it exists and is in use.
+   File 2 only. */
 s32 func_0068E550(u8 *p) {
     if (D_0023BF64 <= 0) {
         return 0;

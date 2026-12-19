@@ -17,7 +17,7 @@ extern u32 D_005E6AA0[];            /* the text colours */
 extern s8 D_0035EEEE[];
 extern s8 gDefaultLoginId[];
 
-s32 ncm_center_x(char *text, s32 size);
+s32 ncm_center_x(u8 *s, s32 width);
 void set_font_glyph_sizes(s32 width, s32 height);
 void set_active_font_cursor_xy_second_entry(s32 x, s32 y);
 void set_second_font_clut(s32);
@@ -25,8 +25,9 @@ void set_second_font_color(u32);
 void draw_formatted_default_font_text(char *);
 
 #ifdef NON_MATCHING /* right length, 31 of 177 words differ: three registers in the row loads */
-/* Draws a page's lines. On page 1 the lines of options the player does not have are greyed. */
-void func_005969D0(u32 page) {
+/* Draws a page's lines. On page 1 the lines of options the player does not have are greyed.
+   Both games. */
+void draw_menu_page_lines(u32 page) {
     NetPageRow *row;
     char *text;
     s32 i;

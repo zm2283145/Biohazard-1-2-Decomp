@@ -14,7 +14,7 @@ typedef struct {
     u8 unkBE9;
 } SavedActionView;
 
-extern f32 D_00239E18;
+extern f32 kTwoPi;
 extern Vec3 D_006DADE0;
 extern Vec3 D_006DADF0;
 
@@ -25,7 +25,8 @@ void switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(DrawO
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
 /* Plays motion 0xE, then picks the exit its health allows; coming from action 3, substate 1 or 2, it first moves by a
-   fixed offset turned to its heading. */
+   fixed offset turned to its heading.
+   Both games. */
 void tick_offset_start(DrawObjFull *o) {
     SavedActionView *v = (SavedActionView *)o;
     Vec3 first;
@@ -38,14 +39,14 @@ void tick_offset_start(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         if (v->unkBE8 == 3 && v->unkBE9 == 1) {
             first = D_006DADE0;
-            flvecRotY((f32 *)&first, D_00239E18 * (f32)(s32)(u16)o->unk92 / 65536.0f);
-            func_3404F0(o->unk38, o->unk38, (f32 *)&first);
-            *(Vec3 *)o->unk44 = *(Vec3 *)o->unk38;
+            flvecRotY((f32 *)&first, kTwoPi * (f32)(s32)(u16)o->unk92 / 65536.0f);
+            func_3404F0(o->pos, o->pos, (f32 *)&first);
+            *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
         } else if (v->unkBE8 == 3 && v->unkBE9 == 2) {
             second = D_006DADF0;
-            flvecRotY((f32 *)&second, D_00239E18 * (f32)(s32)(u16)o->unk92 / 65536.0f);
-            func_3404F0(o->unk38, o->unk38, (f32 *)&second);
-            *(Vec3 *)o->unk44 = *(Vec3 *)o->unk38;
+            flvecRotY((f32 *)&second, kTwoPi * (f32)(s32)(u16)o->unk92 / 65536.0f);
+            func_3404F0(o->pos, o->pos, (f32 *)&second);
+            *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
         }
         break;
     case 1:

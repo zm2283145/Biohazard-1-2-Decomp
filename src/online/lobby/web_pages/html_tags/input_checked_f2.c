@@ -12,9 +12,10 @@
 #include "capcom/browser.h"
 #include "capcom/libc.h"
 
-/* <INPUT CHECKED> */
+/* <INPUT CHECKED>
+   File 2 only. */
 // src: MH2 0x00746280
-s32 Html_AttrInputChecked(u8 **cur, u8 *text) {
+s32 read_input_checked_attribute(u8 **cur, u8 *text) {
     gHtml->input.checked = 1;
     return 0;
 }

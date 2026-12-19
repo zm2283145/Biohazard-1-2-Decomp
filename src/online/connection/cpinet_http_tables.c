@@ -20,7 +20,9 @@ extern s32 Inet_http_static_sema[4];
 
 extern s32 Inet_http_thread_sema[4];
 
-/* Creates the HTTP layer's two semaphores the first time, and clears its tables and error codes. */
+/* CpInetHttpInitialize: network layer, HTTP initialize.
+   Creates the HTTP layer's two semaphores the first time, and clears its tables and error codes.
+   Both games. */
 // src: MH1 0x002377F0
 void CpInetHttpInitialize(void) {
     struct SemaParam sp;

@@ -7,10 +7,10 @@
 #include "ctrl.h"
 #include "object.h"
 
-extern s8 D_0023BB90;           /* players */
-extern Ctrl D_003063E0;         /* menus: player 1 with repeat */
+extern s8 gPlayerCount;           /* players */
+extern Ctrl gMenuPad;         /* menus: player 1 with repeat */
 extern Ctrl D_00306410[4];
-extern Ctrl D_003064D0[4];
+extern Ctrl gCtrl[4];
 extern f32 gSinCosPi;          /* pi */
 extern f32 D_00239CA4;          /* 0x10000 / 360 */
 
@@ -39,13 +39,14 @@ extern PadHalf D_00306430[], D_00306432[], D_00306434[], D_00306436[], D_0030643
     D_0030643E[];
 
 s32 get_session_mode_byte(void);
-s32 is_idle(void);
-extern s8 D_0023BB38[8];        /* per character: its pad */
-extern u8 D_0048BF7D[];         /* our player number */
+s32 is_session_offline(void);
+extern s8 gCharacterPads[8];        /* per character: its pad */
+extern u8 gGamePlayerNo[];         /* our player number */
 
 extern u32 D_48C020[];          /* (SUBMAIN.BIN) menu buttons */
 
-/* Radians to the game's angle units (0x10000 a turn). */
+/* Radians to the game's angle units (0x10000 a turn).
+   Both games. */
 // src: MH1 0x00173320
 u32 flConvertRtoS(f32 rad) {
     f32 deg = (180.0f * rad) / gSinCosPi;
@@ -56,14 +57,16 @@ u32 flConvertRtoS(f32 rad) {
     return D_00239CA4 * deg;
 }
 
-/* Gives player i's three dead zones (what flPADConfigSetACRtoXX stored). */
+/* Gives player i's three dead zones (what flPADConfigSetACRtoXX stored).
+   Both games. */
 void get_player_dead_zones(s32 i, s16 *x, s16 *y, s16 *z) {
-    *x = D_0023BAE8[i].x;
-    *y = D_0023BAE8[i].y;
-    *z = D_0023BAE8[i].z;
+    *x = gPadDeadZones[i].x;
+    *y = gPadDeadZones[i].y;
+    *z = gPadDeadZones[i].z;
 }
 
-/* An axis past the dead zone, rescaled to reach 127. */
+/* An axis past the dead zone, rescaled to reach 127.
+   Both games. */
 s16 rescale_axis_past_dead_zone(f32 scale, s16 v, s16 dead) {
     s16 sign = 1;
 
@@ -83,7 +86,8 @@ s16 rescale_axis_past_dead_zone(f32 scale, s16 v, s16 dead) {
     return v;
 }
 
-/* A stick with the player's dead zone applied. */
+/* A stick with the player's dead zone applied.
+   Both games. */
 void apply_stick_dead_zone(s32 player, s32 which, PadStick *out) {
     s16 unused;
     s16 dead;
@@ -106,7 +110,8 @@ void apply_stick_dead_zone(s32 player, s32 which, PadStick *out) {
 }
 
 #ifdef NON_MATCHING /* 4 words fewer than the original: it keeps the address of the second stick in s0 and the loop counter in s1, and reuses s3 for both Ctrl pointers; here the counter is in s0 and the pointers differ */
-/* Clears a controller's buttons, stick magnitudes, angles and positions. */
+/* Clears a controller's buttons, stick magnitudes, angles and positions.
+   Both games. */
 static inline void ctrl_clear(Ctrl *c) {
     c->cur = 0;
     c->pressed = 0;
@@ -121,7 +126,8 @@ static inline void ctrl_clear(Ctrl *c) {
     c->ly = 0;
 }
 
-/* Shifts the controller's button history and copies the new input into it. */
+/* Shifts the controller's button history and copies the new input into it.
+   Both games. */
 static inline void ctrl_update(Ctrl *c, Input *in) {
     c->prev[2] = c->prev[1];
     c->prev[1] = c->prev[0];
@@ -139,17 +145,20 @@ static inline void ctrl_update(Ctrl *c, Input *in) {
     c->langle = (flConvertRtoS(in->left.rad) & 0xFFFF) - 0x4000;
 }
 
-/* Updates every player's controller from the pad input, clearing the ones that are not connected. */
-void func_001AF820(void) {
+/* Updates every player's Ctrl from the pad input; a pad that is not connected is cleared first, but its fields are
+   overwritten from the empty port right after, so only the button history ends up zero. The two apply_stick_dead_zone
+   calls fill a local array that nothing reads (an oddity of the original, kept for the match).
+   Both games. */
+void update_player_ctrls(void) {
     s32 i;
     PadStick st[2];
 
-    for (i = 0; i < D_0023BB90; i++) {
-        if (D_0023BAB8[i].status != 1) {
-            ctrl_clear(&D_003064D0[i]);
+    for (i = 0; i < gPlayerCount; i++) {
+        if (gPadInputPorts[i].status != 1) {
+            ctrl_clear(&gCtrl[i]);
             ctrl_clear(&D_00306410[i]);
         }
-        ctrl_update(&D_003064D0[i], &D_0023BAB8[i]);
+        ctrl_update(&gCtrl[i], &gPadInputPorts[i]);
         apply_stick_dead_zone(i, 0, &st[0]);
         apply_stick_dead_zone(i, 1, &st[1]);
         ctrl_update(&D_00306410[i], &D_0023BABC[i]);
@@ -157,7 +166,8 @@ void func_001AF820(void) {
 }
 #endif
 
-/* Menu auto-repeat for the directions (0xF000F): 12 frames, then every 3. */
+/* Menu auto-repeat for the directions (0xF000F): 13 frames after the press, then every 3.
+   Both games. */
 void repeat_menu_directions(Ctrl *c) {
     c->repeat = 0;
     if (c->pressed & 0xF000F) {
@@ -176,8 +186,10 @@ void repeat_menu_directions(Ctrl *c) {
     c->repeat = c->repeat | (c->pressed & 0x8FF0);
 }
 
-/* A player's controls for this frame (at 0xF78): online ours from pad 0, offline from the
-   character's pad (partners have none); confirm/cancel/... mapped by the button layout. */
+/* Copies a player's controls for this frame into the player's Ctrl, mapping confirm/cancel/... by the button layout.
+   Online (mode 1) only our own character is driven, from pad 0. Offline (mode 0) characters use pad 0 and NPC partners
+   are skipped. In any other mode the pad comes from the per-character table gCharacterPads.
+   Both games. */
 void copy_mapped_input_to_actor(DrawObjFull *p) {
     Ctrl *c;
     u32 cur;
@@ -190,11 +202,11 @@ void copy_mapped_input_to_actor(DrawObjFull *p) {
 
     pad = 0;
     if (get_session_mode_byte() == 1) {
-        if (p->kind != D_0048BF7D[0]) {
+        if (p->kind != gGamePlayerNo[0]) {
             return;
         }
-    } else if (is_idle() == 0) {
-        pad = D_0023BB38[p->kind];
+    } else if (is_session_offline() == 0) {
+        pad = gCharacterPads[p->kind];
     } else if (p->isNpc) {
         return;
     }
@@ -208,9 +220,9 @@ void copy_mapped_input_to_actor(DrawObjFull *p) {
     c->prev[0] = c->cur;
     cur = D_00306418[n].v;
     mapped = 0;
-    act100 = D_002168C0[D_00306590.unk2C].v;
-    act10 = D_002168C4[D_00306590.unk2C].v;
-    act20 = D_002168C8[D_00306590.unk2C].v;
+    act100 = D_002168C0[gOptions.buttonType].v;
+    act10 = D_002168C4[gOptions.buttonType].v;
+    act20 = D_002168C8[gOptions.buttonType].v;
     if (cur & 0x100) {
         mapped |= act100;
     }
@@ -233,7 +245,9 @@ void copy_mapped_input_to_actor(DrawObjFull *p) {
     c->langle = D_0030643A[n].v;
 }
 
-/* Builds the shared menu controller state from the pads, keeping three frames of history. */
+/* Builds the shared menu controller state from player 1's Ctrl, keeping three frames of history, folds the stick
+   direction bits (16 to 19) into the d-pad bits and writes the menu button word at D_48C020 (SUBMAIN.BIN).
+   Both games. */
 void build_menu_input_snapshot(void) {
     u32 v;
     u32 pressed;
@@ -241,28 +255,28 @@ void build_menu_input_snapshot(void) {
     u32 t0;
     u32 t1;
 
-    D_003063E0.prev[2] = D_003063E0.prev[1];
-    D_003063E0.prev[1] = D_003063E0.prev[0];
-    D_003063E0.prev[0] = D_003063E0.cur;
-    D_003063E0.cur = D_003064D0[0].cur;
-    D_003063E0.rx = D_003064D0[0].rx;
-    D_003063E0.ry = D_003064D0[0].ry;
-    D_003063E0.pressed = D_003063E0.cur & ~D_003063E0.prev[0];
-    D_003063E0.released = D_003063E0.prev[0] & ~D_003063E0.cur;
-    D_003063E0.lx = D_003064D0[0].lx;
-    D_003063E0.ly = D_003064D0[0].ly;
-    D_003063E0.rmag = D_003064D0[0].rmag;
-    D_003063E0.lmag = D_003064D0[0].lmag;
-    D_003063E0.rangle = D_003064D0[0].rangle;
-    D_003063E0.langle = D_003064D0[0].langle;
-    repeat_menu_directions(&D_003063E0);
-    D_003063E0.pressed |= (D_003063E0.pressed & 0xF0000) >> 16;
-    D_003063E0.cur |= (D_003063E0.cur & 0xF0000) >> 16;
-    pressed = D_003063E0.pressed;
-    D_003063E0.repeat |= (D_003063E0.repeat & 0xF0000) >> 16;
-    t0 = D_002168C0[D_00306590.unk2C].v;
-    t1 = D_002168C4[D_00306590.unk2C].v;
-    t2 = D_002168C8[D_00306590.unk2C].v;
+    gMenuPad.prev[2] = gMenuPad.prev[1];
+    gMenuPad.prev[1] = gMenuPad.prev[0];
+    gMenuPad.prev[0] = gMenuPad.cur;
+    gMenuPad.cur = gCtrl[0].cur;
+    gMenuPad.rx = gCtrl[0].rx;
+    gMenuPad.ry = gCtrl[0].ry;
+    gMenuPad.pressed = gMenuPad.cur & ~gMenuPad.prev[0];
+    gMenuPad.released = gMenuPad.prev[0] & ~gMenuPad.cur;
+    gMenuPad.lx = gCtrl[0].lx;
+    gMenuPad.ly = gCtrl[0].ly;
+    gMenuPad.rmag = gCtrl[0].rmag;
+    gMenuPad.lmag = gCtrl[0].lmag;
+    gMenuPad.rangle = gCtrl[0].rangle;
+    gMenuPad.langle = gCtrl[0].langle;
+    repeat_menu_directions(&gMenuPad);
+    gMenuPad.pressed |= (gMenuPad.pressed & 0xF0000) >> 16;
+    gMenuPad.cur |= (gMenuPad.cur & 0xF0000) >> 16;
+    pressed = gMenuPad.pressed;
+    gMenuPad.repeat |= (gMenuPad.repeat & 0xF0000) >> 16;
+    t0 = D_002168C0[gOptions.buttonType].v;
+    t1 = D_002168C4[gOptions.buttonType].v;
+    t2 = D_002168C8[gOptions.buttonType].v;
     v = 0;
     if (pressed & 0x100) {
         v |= t0;

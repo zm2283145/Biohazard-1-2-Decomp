@@ -13,29 +13,35 @@ typedef struct {
     s8 step;            /* 0x02 */
 } ScreenWork;
 
-f32 func_00191B60(f32 x);   /* sin */
+f32 flSin(f32 x);   /* sin */
 extern f32 D_002491B4;      /* a turn of 0x10000 in radians */
 void request_bank_twelve_sound_by_event(s32 snd);
 s32 disabled_feature_query_zero(s32 key);
-void func_0034E220(void);
-void clr_eft_work(void);
+void Movie_StartOptionsLoop(void);
+void clear_frame_callbacks(void);
 void func_00551840(ScreenWork *w);
 void func_00552660(ScreenWork *w);
 void func_0055BAE0(ScreenWork *w);
 void func_0055BC70(ScreenWork *w);
 
-/* As func_00541240. */
+/* Starts the main menu's background movie loop (Movie_StartOptionsLoop) unless feature 0xE is disabled; File 2's twin
+   of
+   start_menu_movie_if_enabled.
+   File 2 only. */
 void func_0054FAD0(void) {
     if (disabled_feature_query_zero(0xE) == 0) {
-        func_0034E220();
+        Movie_StartOptionsLoop();
     }
 }
 
-/* A screen task step (as func_00541FB0). */
+/* A screen's task step: step 0 clears the effect work and sets the screen up (func_00551840), step 1 runs it every
+   frame
+   (func_00552660). The same shape as the select screen's load_then_run_select_screen.
+   File 2 only. */
 void func_00550C20(ScreenWork *w) {
     switch (w->step) {
     case 0:
-        clr_eft_work();
+        clear_frame_callbacks();
         func_00551840(w);
         w->step++;
         break;
@@ -45,11 +51,13 @@ void func_00550C20(ScreenWork *w) {
     }
 }
 
-/* The same for another screen. */
+/* A task step like func_00550C20's for another screen: step 0 sets it up (func_0055BAE0), step 1 runs it every frame
+   (func_0055BC70).
+   File 2 only. */
 void func_00550C90(ScreenWork *w) {
     switch (w->step) {
     case 0:
-        clr_eft_work();
+        clear_frame_callbacks();
         func_0055BAE0(w);
         w->step++;
         break;
@@ -91,7 +99,8 @@ s16 D_005594A0[35] = {
 };
 
 /* Lays the wheel out from the picked entry (those off screen hidden, the picked one in its own colour), and
-   shows the entry before it when it reaches onto the screen. Static: func_0055AAF0 keeps w in t9 over it. */
+   shows the entry before it when it reaches onto the screen. Static: func_0055AAF0 keeps w in t9 over it.
+   File 2 only. */
 static void func_0055A1B0(WheelWork *w) {
     UiElem *e;
     s32 i;
@@ -142,7 +151,10 @@ static void func_0055A1B0(WheelWork *w) {
     }
 }
 
-/* Fades element 0x24 or 0x25 in and out (as func_005440C0). */
+/* Fades element 0x24 or 0x25 (the scenario wheel's arrows) in, holds it and fades it out again, over and over; File
+   2's twin
+   of fade_scenario_wheel_arrow.
+   File 2 only. */
 void func_0055A8A0(UiElem *e, s32 n) {
     if (n == 0x24 || n == 0x25) {
         switch (e->anim) {
@@ -153,7 +165,7 @@ void func_0055A8A0(UiElem *e, s32 n) {
             e->anim++;
             break;
         case 1:
-            e->alpha = 255.0f * func_00191B60(D_002491B4 * (f32)(u16)e->phase / 65536.0f);
+            e->alpha = 255.0f * flSin(D_002491B4 * (f32)(u16)e->phase / 65536.0f);
             if (e->alpha >= 0xFF) {
                 e->alpha = 0xFF;
                 e->timer = 0x10;
@@ -169,7 +181,7 @@ void func_0055A8A0(UiElem *e, s32 n) {
             }
             break;
         case 3:
-            e->alpha = 255.0f * func_00191B60(D_002491B4 * (f32)(u16)e->phase / 65536.0f);
+            e->alpha = 255.0f * flSin(D_002491B4 * (f32)(u16)e->phase / 65536.0f);
             if (e->alpha <= 0) {
                 e->alpha = 0;
                 e->phase = 0;
@@ -184,7 +196,8 @@ void func_0055A8A0(UiElem *e, s32 n) {
 }
 
 /* Lays the wheel out, then shows entries 0x24 on for as many as there are, 0x23-0x3D, and hides 0x3E-0x63
-   and the two fading ones (0x24, 0x25). */
+   and the two fading ones (0x24, 0x25).
+   File 2 only. */
 void func_0055AAF0(WheelWork *w) {
     s32 i;
     UiElem *e;
@@ -213,7 +226,10 @@ void func_0055AAF0(WheelWork *w) {
     w->elems[37].visible = 0;
 }
 
-/* The same for element 0x18 or 0x19. */
+/* Fades element 0x18 or 0x19 (the character wheel's arrows) in, holds it and fades it out again, over and over; File
+   2's
+   twin of fade_character_arrow (whose elements are 0x17 and 0x18 in File 1).
+   File 2 only. */
 void func_0055B870(UiElem *e, s32 n) {
     if (n == 0x18 || n == 0x19) {
         switch (e->anim) {
@@ -224,7 +240,7 @@ void func_0055B870(UiElem *e, s32 n) {
             e->anim++;
             break;
         case 1:
-            e->alpha = 255.0f * func_00191B60(D_002491B4 * (f32)(u16)e->phase / 65536.0f);
+            e->alpha = 255.0f * flSin(D_002491B4 * (f32)(u16)e->phase / 65536.0f);
             if (e->alpha >= 0xFF) {
                 e->alpha = 0xFF;
                 e->timer = 0x10;
@@ -240,7 +256,7 @@ void func_0055B870(UiElem *e, s32 n) {
             }
             break;
         case 3:
-            e->alpha = 255.0f * func_00191B60(D_002491B4 * (f32)(u16)e->phase / 65536.0f);
+            e->alpha = 255.0f * flSin(D_002491B4 * (f32)(u16)e->phase / 65536.0f);
             if (e->alpha <= 0) {
                 e->alpha = 0;
                 e->phase = 0;
@@ -254,7 +270,10 @@ void func_0055B870(UiElem *e, s32 n) {
     }
 }
 
-/* Moves a cursor by step with buttons 1 and 2, within 0 to n - 1. */
+/* Moves cursor cur back by step on pad bit 1 and forward on bit 2, within 0 to n - 1, and sounds when it moved; the
+   same code
+   as File 1's func_0054A610.
+   File 2 only. */
 s32 func_0055D3C0(u16 pad, s32 cur, s32 n, s32 step) {
     s32 old = cur;
 
@@ -270,7 +289,10 @@ s32 func_0055D3C0(u16 pad, s32 cur, s32 n, s32 step) {
     return cur;
 }
 
-/* The same with buttons 4 and 8. */
+/* Moves cursor cur back by step on pad bit 4 and forward on bit 8, within 0 to n - 1, and sounds when it moved. File 1
+   has no such
+   function (its func_0054A680 wraps round at the ends).
+   File 2 only. */
 s32 func_0055D4B0(u16 pad, s32 cur, s32 n, s32 step) {
     s32 old = cur;
 

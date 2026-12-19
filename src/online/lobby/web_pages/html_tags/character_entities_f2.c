@@ -6,75 +6,53 @@
    contributors; LICENSES/borrowed-mh1.txt): src/lobby/f/lb_aq.c.
 
    The names are those projects'; a #define gives the one the game's symbol lists use. */
-#define bsw D_0023C0A8
+#define gHtml D_0023C0A8
 
-#include "capcom/lobby_f.h"
+#include "capcom/html.h"
 
-extern u8 *bsw;
-void tagoutprintf2();
+void tagoutprintf2(u8 *text);
 
-// src: MH1 0x005FFD90
-s32 func_00581D60(int arg0, char *buf) {
-    int c;
-    if (*(s32 *)(bsw + 4) > 0x7D) {
-        tagoutprintf2(bsw + 0xD8E4);
-    }
-    buf[(*(s32 *)(bsw + 4))++] = 60;
-    buf[*(s32 *)(bsw + 4)] = 0;
-    return 0;
+/* Adds character c to the waiting text, which is laid out first when it is full. */
+#define ADD_ENTITY(c)                       \
+    if (gHtml->textLen > HTML_TEXT_FULL) {  \
+        tagoutprintf2(gHtml->text);         \
+    }                                       \
+    text[gHtml->textLen++] = (c);           \
+    text[gHtml->textLen] = 0;               \
+    return 0
+
+/* &lt;
+   File 2 only. */
+s32 add_less_than_entity(u8 **cur, u8 *text) {
+    ADD_ENTITY('<');
 }
 
-// src: MH1 0x005FFD90
-s32 func_00581DD0(int arg0, char *buf) {
-    int c;
-    if (*(s32 *)(bsw + 4) > 0x7D) {
-        tagoutprintf2(bsw + 0xD8E4);
-    }
-    buf[(*(s32 *)(bsw + 4))++] = 62;
-    buf[*(s32 *)(bsw + 4)] = 0;
-    return 0;
+/* &gt;
+   File 2 only. */
+s32 add_greater_than_entity(u8 **cur, u8 *text) {
+    ADD_ENTITY('>');
 }
 
-// src: MH1 0x005FFD90
-s32 func_00581E40(int arg0, char *buf) {
-    int c;
-    if (*(s32 *)(bsw + 4) > 0x7D) {
-        tagoutprintf2(bsw + 0xD8E4);
-    }
-    buf[(*(s32 *)(bsw + 4))++] = 34;
-    buf[*(s32 *)(bsw + 4)] = 0;
-    return 0;
+/* &quot;
+   File 2 only. */
+s32 add_quote_entity(u8 **cur, u8 *text) {
+    ADD_ENTITY('"');
 }
 
-// src: MH1 0x005FFD90
-s32 func_00581EB0(int arg0, char *buf) {
-    int c;
-    if (*(s32 *)(bsw + 4) > 0x7D) {
-        tagoutprintf2(bsw + 0xD8E4);
-    }
-    buf[(*(s32 *)(bsw + 4))++] = 38;
-    buf[*(s32 *)(bsw + 4)] = 0;
-    return 0;
+/* &amp;
+   File 2 only. */
+s32 add_ampersand_entity(u8 **cur, u8 *text) {
+    ADD_ENTITY('&');
 }
 
-// src: MH1 0x005FFD90
-s32 func_00581F20(int arg0, char *buf) {
-    int c;
-    if (*(s32 *)(bsw + 4) > 0x7D) {
-        tagoutprintf2(bsw + 0xD8E4);
-    }
-    buf[(*(s32 *)(bsw + 4))++] = 7;
-    buf[*(s32 *)(bsw + 4)] = 0;
-    return 0;
+/* &nbsp;
+   File 2 only. */
+s32 add_nbsp_entity(u8 **cur, u8 *text) {
+    ADD_ENTITY(HTML_CHAR_NBSP);
 }
 
-// src: MH1 0x005FFD90
-s32 func_00581F90(int arg0, char *buf) {
-    int c;
-    if (*(s32 *)(bsw + 4) > 0x7D) {
-        tagoutprintf2(bsw + 0xD8E4);
-    }
-    buf[(*(s32 *)(bsw + 4))++] = 39;
-    buf[*(s32 *)(bsw + 4)] = 0;
-    return 0;
+/* &#039;
+   File 2 only. */
+s32 add_apostrophe_entity(u8 **cur, u8 *text) {
+    ADD_ENTITY('\'');
 }

@@ -1,9 +1,25 @@
 /* BOTH GAMES | game > enemies > licker > licker.c */
-/* Licker (type 0).
+/* Licker (type 0), both games: it moves on the floor, the walls and the ceiling, and attacks players.
  *
- * t->unkBA3 says what it holds on to: 0 the floor, 1 a wall, 2 the ceiling. Its actions are in D_006DBBA0: 1 moving
- * (steps in D_006DBBC0), 2 attacking (steps in jtbl_006DBC20), 3 hurt (steps in jtbl_006DBC30), 4 down or
- * dead (steps in jtbl_006DBC50), 5 hidden until its enemy set may start (steps in jtbl_006DBC80). */
+ * t->posture says what it holds on to: 0 the floor, 1 a wall, 2 the ceiling. One function runs each action (the table
+ * D_006DBBA0) and calls the step in act[1] from that action's own table; act[2] is the phase inside a step and act[3]
+ * the step's variant. File 1's steps are listed here and File 2's in licker_steps_f2.c.
+ *   Action 1, moving (Licker_RunMovingAction): 0 Licker_IdleStep, 1 WalkRouteStep, 2 LookAroundStep, 3 SpinStep,
+ *     4 TurnToFaceTargetStep, 5 and 6 chase its target (licker_5_f1.c), 7 SideStepTurnStep, 8 IdleThenChooseStep,
+ *     9 SideStepOppositeStep, 10 TurnAwayStep, 11 BackAwayStep, 12 SideStepTurnRepeatStep, 13 CrouchWaitStep,
+ *     14 JumpDownStep, 17 WalkOntoCeilingStep, 19 RestWhileFlagStep, 20 ReachForGoalStep.
+ *   Action 2, attacking (Licker_RunAttackAction): 0 MeleeAttackStep, 1 ReachForTargetStep, 2 PounceStep,
+ *     3 HoldTargetStep.
+ *   Action 3, hurt (Licker_RunHurtAction): 0 Flinch, 1 RecoilStep, 2 RecoilFallStep, 3 KnockedOffSurfaceStep (a draft),
+ *     4 FallFromSurfaceStep.
+ *   Action 4, down or dead (Licker_RunDownAction): 0 FallDownStep, 3 LieStep, 4 LieDownStep, 7 LieOtherSideStep,
+ *     8 FadeOutStep; steps 1, 2, 5 and 6 get up and lie down (licker_5_f1.c).
+ *   Action 5, hidden until its enemy set may start (Licker_RunHiddenAction): 0 WaitToComeOutStep,
+ *     1 ReturnFromHidingStep, 2 DropInStep, 3 WalkInStep, 4 HiddenSignalStep, 5 HideStep.
+ * Where to look: choosing the next action and starting actions and motions is in licker_choose_and_start.c. The
+ * routines that start an action and a motion, and Licker_ChooseNextAction, are used by other enemies too (alpha hunter,
+ * tentacle tip, scissortail). This file holds the moving action's dispatcher and the steps that need no file of their
+ * own. */
 
 #include "common.h"
 #include "ver.h"
@@ -22,32 +38,11 @@
 #include "options.h"
 #include "task.h"
 
-extern void (*D_006DBBC0[])(Thing *t); /* the steps of action 1 */
-extern Vec3 D_006F4DC4[];
-s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed); /* > 0: the motion has ended */
-void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(Thing *t, s32 motion, f32 start);
-void route_actor_61c3e0_health_or_motion_completion_candidate(Thing *t);
-void route_actor_61c3e0_secondary_zero_or_four_by_health_candidate(Thing *t);
-void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(Thing *t, s32 act, s32 step);
 s32 Thing_PickTarget(Thing *t, s32 a);
-void func_00604750(Thing *t, f32 c, s32 a, f32 d, s32 b);
-void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *t, u8 *counter);
-void activate_actor_animation_track_banks(Thing *t);
 s32 S16_ClampAbs(s16 v, s16 lim);
-void select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate(Thing *t);
-void tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate(Thing *t);
-void choose_actor_61c3e0_descriptor_action_with_near_bearing_interposition_candidate(Thing *t);
-void steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(Thing *t);
-void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s32 motion, f32 start,
-                                                                              f32 blend);
 
-extern u8 D_00386310[]; /* per enemy set: a timer (0xFF: off) */
-void func_006050D0(Thing *t);
-void refresh_actor_control_and_snapshot_current_substate_candidate(Thing *t);
-extern u8 D_0023BF7C;
-s16 func_00603480(void);
-s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 p);
-void seed_actor_61c3e0_phase_variant_by_action_and_bearing_candidate(Thing *t);
+extern u8 gEnemySetTimer[]; /* per enemy set: a timer (0xFF: off) */
+extern u8 gFrameStep;
 
 /* The licker's own fields, which thing.h does not have yet. */
 typedef struct {
@@ -59,7 +54,6 @@ typedef struct {
     f32 unkD28;              /* 0xD28 (File 2: 0xD40) */
 } Licker;
 
-void func_3404F0(f32 *out, f32 *a, f32 *b);
 s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
@@ -92,27 +86,52 @@ typedef struct {
     void *anim;
     AnimRoot *root;     /* 0x4 */
 } ObjAnim;
+
+extern void (*D_006DBBC0[])(Thing *t);
+extern Vec3 gEnemySpeedsColumn1[];
+s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
+void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(Thing *t, s32 motion, f32 start);
+void Licker_AfterHitStep(Thing *t);
+void Licker_ChooseLieStepByHealth(Thing *t);
+void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(Thing *t, s32 act, s32 step);
+void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
+void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *t, u8 *counter);
+void activate_actor_animation_track_banks(Thing *t);
+void Licker_PickIdleStep(Thing *t);
+void Licker_LeaveRestingPoseStep(Thing *t);
+void Licker_ChooseNextAction(Thing *t);
+void steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(Thing *t);
+void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s32 motion, f32 start,
+                                                                              f32 blend);
+void Enemy_ForgetTargets(Thing *t);
+void refresh_actor_control_and_snapshot_current_substate_candidate(Thing *t);
+s16 Enemy_RandomWaitFrames(void);
+s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 p);
+void Licker_PickStepVariant(Thing *t);
+void func_3404F0(f32 *out, f32 *a, f32 *b);
 void consume_model_root_translation_delta(DrawObjFull *o, ObjAnim *a);
 void blend_actor_primary_and_secondary_channel_nodes_candidate(DrawObjFull *o, u16 layer, f32 w, f32 inv);
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
 s32 advance_actor_animation_track_and_extract_motion_candidate(DrawObjFull *o, u16 layer, f32 speed);
 s8 advance_and_evaluate_actor_animation_channel_in_bank_candidate(DrawObjFull *o, u16 layer, f32 speed, s32 which);
 
-/* Action 1. Looks at the players and the enemies (further and all round from the ceiling), picks a target in steps 4 to
-   14, shows the licker on the first frame of a step and runs the step. */
-void dispatch_actor_61c3e0_primary_one(Thing *t) {
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_move_and_heading_f2.c. */
+/* Action 1 (moving): looks for players and enemies (all round when it is on the ceiling), picks a target in steps 4
+   to 14, shows the licker on a step's first frame and runs the step.
+   File 1 only. */
+void Licker_RunMovingAction(Thing *t) {
     f32 d;
     s32 a;
     s32 k;
 
-    if (t->unkBA3 == 2) {
+    if (t->posture == 2) {
         d = 200.0f + ((Licker *)t)->unkD28;
         a = 0xFFFF;
     } else {
         d = t->unkBD0;
-        a = t->unkC8C;
+        a = t->sightAngle;
     }
-    func_00604750(t, t->unkBCC, a, d, 0x10);
+    Enemy_UpdatePlayerInterest(t, t->sightRange, a, d, 0x10);
     if (t->act[1] >= 4 && t->act[1] < 15) {
         Thing_PickTarget(t, 250);
     }
@@ -131,8 +150,9 @@ void dispatch_actor_61c3e0_primary_one(Thing *t) {
 }
 
 /* Action 1, step 11. Backs away from its target (motion 7), steering clear of edges and walls, until its wait is over,
-   then picks the next action. */
-void func_005EC6A0(Thing *t) {
+   then picks the next action.
+   File 1 only. */
+void Licker_BackAwayStep(Thing *t) {
     s16 n;
 
     switch (t->act[2]) {
@@ -142,22 +162,23 @@ void func_005EC6A0(Thing *t) {
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        n = t->unkE - 1;
-        t->unkE = n;
+        n = t->timer1 - 1;
+        t->timer1 = n;
         if (n < 0) {
-            choose_actor_61c3e0_descriptor_action_with_near_bearing_interposition_candidate(t);
+            Licker_ChooseNextAction(t);
         } else {
-            t->rot[1] = t->rot[1] + S16_ClampAbs(t->unkBD8 + 0x8000, t->unkBDC);
+            t->rot[1] = t->rot[1] + S16_ClampAbs(t->targetAngle + 0x8000, t->turnSpeed2);
             steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(t);
         }
-        tick_actor_animation_tracks_candidate(t, D_006F4DC4[t->unkBA1].x);
+        tick_actor_animation_tracks_candidate(t, gEnemySpeedsColumn1[t->speedRow].x);
         break;
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_3_f2.c. */
-/* Action 1, step 17 (File 2: step 14). Walks on (motion 7) until it has reached the ceiling, then idles. */
-void func_005ED1A0(Thing *t) {
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_start_and_recoil_f2.c. */
+/* Action 1, step 17 (File 2: step 14). Walks on (motion 7) until it has reached the ceiling, then idles.
+   File 1 only. */
+void Licker_WalkOntoCeilingStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -165,20 +186,22 @@ void func_005ED1A0(Thing *t) {
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        if (t->unkBA3 == 2) {
-            select_actor_61c3e0_primary_one_idle_variant_and_reseed_candidate(t);
+        if (t->posture == 2) {
+            Licker_PickIdleStep(t);
         }
-        tick_actor_animation_tracks_candidate(t, D_006F4DC4[t->unkBA1].x);
+        tick_actor_animation_tracks_candidate(t, gEnemySpeedsColumn1[t->speedRow].x);
         break;
     case 0xA:
     case 0xB:
-        tick_actor_61c3e0_intermediate_motion15_16_17_phases_candidate(t);
+        Licker_LeaveRestingPoseStep(t);
         break;
     }
 }
 
-/* Action 3, step 1. Plays motion 0x22, then gets over the hit or goes down. */
-void tick_actor_61c3e0_primary_three_motion22(Thing *t) {
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_move_and_heading_f2.c. */
+/* Action 3, step 1. Plays the recoil (motion 0x22), then gets over the hit or goes down.
+   File 1 only. */
+void Licker_RecoilStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -186,15 +209,16 @@ void tick_actor_61c3e0_primary_three_motion22(Thing *t) {
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            route_actor_61c3e0_health_or_motion_completion_candidate(t);
+            Licker_AfterHitStep(t);
         }
         break;
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_3_f2.c. */
-/* Action 3, step 2. Plays motion 0x23, then goes down (action 4). */
-void tick_actor_61c3e0_primary_three_motion23(Thing *t) {
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_start_and_recoil_f2.c. */
+/* Action 3, step 2. Plays the falling recoil (motion 0x23), then goes down (action 4).
+   File 1 only. */
+void Licker_RecoilFallStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -208,36 +232,38 @@ void tick_actor_61c3e0_primary_three_motion23(Thing *t) {
     }
 }
 
-/* Action 4, step 3. Lies there (motion 0x2C) until its wait is over, then gets up (step 1). A dead one waits for its
-   set's timer. From act[2] 5 it lies there at once. */
-void tick_actor_61c3e0_primary_four_motion2c(Thing *t) {
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_steps_f2.c. */
+/* Action 4, step 3. Lies there (motion 0x2C) until its wait is over, then gets up (step 1). A dead one waits for
+   its set's timer. From act[2] 5 it lies there at once.
+   File 1 only. */
+void Licker_LieStep(Thing *t) {
     s16 n;
 
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x201;
-    t->unk54A |= 4;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
+    t->moveFlags |= 4;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0x2C, 0.0f);
         activate_actor_animation_track_banks(t);
-        func_006050D0(t);
-        if (t->unkE < 0 || t->hp <= 0) {
+        Enemy_ForgetTargets(t);
+        if (t->timer1 < 0 || t->hp <= 0) {
             refresh_actor_control_and_snapshot_current_substate_candidate(t);
             t->act[2] = 2;
             t->hp = 0;
         }
         break;
     case 1:
-        n = t->unkE - 1;
-        t->unkE = n;
+        n = t->timer1 - 1;
+        t->timer1 = n;
         if (n < 0) {
             transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 4, 1);
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
         break;
     case 2:
-        if (D_00386310[t->set] == 0xFF) {
+        if (gEnemySetTimer[t->set] == 0xFF) {
             transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 4, 1);
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
@@ -250,8 +276,10 @@ void tick_actor_61c3e0_primary_four_motion2c(Thing *t) {
     }
 }
 
-/* Action 4, step 4. Plays motion 0x2D, then lies there or is dead. */
-void tick_actor_61c3e0_primary_four_motion2d(Thing *t) {
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_start_and_recoil_f2.c. */
+/* Action 4, step 4. Plays motion 0x2D (settling on the floor), then lies there or is dead, by its health.
+   File 1 only. */
+void Licker_LieDownStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
@@ -259,42 +287,44 @@ void tick_actor_61c3e0_primary_four_motion2d(Thing *t) {
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            route_actor_61c3e0_secondary_zero_or_four_by_health_candidate(t);
+            Licker_ChooseLieStepByHealth(t);
         }
         break;
     }
 }
 
-/* Action 4, step 7. Lies there (motion 0x30) until its wait is over, then gets up (step 5). A dead one waits for its
-   set's timer. From act[2] 5 it lies there at once. */
-void tick_actor_61c3e0_primary_four_motion30(Thing *t) {
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_steps_f2.c. */
+/* Action 4, step 7. Lies there (motion 0x30) until its wait is over, then gets up (step 5). A dead one waits for
+   its set's timer. From act[2] 5 it lies there at once.
+   File 1 only. */
+void Licker_LieOtherSideStep(Thing *t) {
     s16 n;
 
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x201;
-    t->unk54A |= 4;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
+    t->moveFlags |= 4;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0x30, 0.0f);
         activate_actor_animation_track_banks(t);
-        func_006050D0(t);
-        if (t->unkE < 0 || t->hp <= 0) {
+        Enemy_ForgetTargets(t);
+        if (t->timer1 < 0 || t->hp <= 0) {
             refresh_actor_control_and_snapshot_current_substate_candidate(t);
             t->act[2] = 2;
             t->hp = 0;
         }
         break;
     case 1:
-        n = t->unkE - 1;
-        t->unkE = n;
+        n = t->timer1 - 1;
+        t->timer1 = n;
         if (n < 0) {
             transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 4, 5);
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
         break;
     case 2:
-        if (D_00386310[t->set] == 0xFF) {
+        if (gEnemySetTimer[t->set] == 0xFF) {
             transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 4, 5);
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
@@ -307,17 +337,19 @@ void tick_actor_61c3e0_primary_four_motion30(Thing *t) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_f2.c. */
-/* Action 5, step 5. Hides the licker and takes it out of play. */
-void hide_actor_with_flags(Thing *t) {
-    t->unk54A |= 0x1F;
-    t->unkBA5 = 1;
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_steps_f2.c. */
+/* Action 5, step 5. Hides the licker and takes it out of play.
+   File 1 only. */
+void Licker_HideStep(Thing *t) {
+    t->moveFlags |= 0x1F;
+    t->noFloor = 1;
     t->unkC82 = 1;
     t->visible = 0;
 }
 
-/* Goes on from falling down at step 0 or 4 of action 4: to step 2 or 6 without health, else to step 3 or 7. */
-void route_actor_61c3e0_secondary_zero_or_four_by_health_candidate(Thing *t) {
+/* Goes on from falling down (action 4, step 0 or 4): to step 2 or 6 when it has no health left, else to step 3 or 7.
+   File 1 only. */
+void Licker_ChooseLieStepByHealth(Thing *t) {
     if (t->hp <= 0) {
         if (t->act[1] == 0) {
             transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 4, 2);
@@ -333,39 +365,40 @@ void route_actor_61c3e0_secondary_zero_or_four_by_health_candidate(Thing *t) {
     }
 }
 
-/* Picks the variant of a step (act[3]): at random, by the side its target is on, or 2 in action 3 step 0 after one of
-   six motions. */
+/* Picks the variant of a step (act[3]): at random, by the side its target is on, or 2 in action 3 step 0 after one
+   of six motions.
+   File 1 only. */
 /* match: the action-two and action-three seeds end in `return`, which makes the original's jump to the end (and its
    kept action byte). */
-void seed_actor_61c3e0_phase_variant_by_action_and_bearing_candidate(Thing *t) {
+void Licker_PickStepVariant(Thing *t) {
     if (t->act[0] == 1) {
         switch (t->act[1]) {
         case 3:
             t->act[3] = random_number(1) & 1;
             break;
         case 7:
-            if (t->unkBD8 < 0) {
+            if (t->targetAngle < 0) {
                 t->act[3] = 1;
             } else {
                 t->act[3] = 0;
             }
             break;
         case 9:
-            if (t->unkBD8 < 0) {
+            if (t->targetAngle < 0) {
                 t->act[3] = 1;
             } else {
                 t->act[3] = 0;
             }
             break;
         case 10:
-            if (t->unkBD8 > 0) {
+            if (t->targetAngle > 0) {
                 t->act[3] = 1;
             } else {
                 t->act[3] = 0;
             }
             break;
         case 12:
-            if (t->unkBD8 < 0) {
+            if (t->targetAngle < 0) {
                 t->act[3] = 1;
             } else {
                 t->act[3] = 0;
@@ -381,7 +414,7 @@ void seed_actor_61c3e0_phase_variant_by_action_and_bearing_candidate(Thing *t) {
         }
         if (t->act[0] == 3) {
             if (t->act[1] == 0) {
-                s32 m = t->unk520;
+                s32 m = t->motion;
 
                 if (m == 4 || m == 5 || m == 0x1A || m == 0x1B || m == 0x1D || m == 0x1E) {
                     t->act[3] = 2;
@@ -400,62 +433,64 @@ void seed_actor_61c3e0_phase_variant_by_action_and_bearing_candidate(Thing *t) {
 }
 
 /* Sets the timers a step starts with, then picks its variant. Lying down (action 4, steps 3 and 7) takes longer or
-   shorter by the difficulty, and has no end (-1) for a dead licker. */
-void func_005F0900(Thing *t) {
-    t->unkE = 0;
+   shorter by the difficulty, and has no end (-1) for a dead licker.
+   File 1 only. */
+void Licker_SetStepTimers(Thing *t) {
+    t->timer1 = 0;
     switch (t->act[0]) {
     case 1:
         switch (t->act[1]) {
         case 0:
-            t->unkE = func_00603480();
+            t->timer1 = Enemy_RandomWaitFrames();
             break;
         case 1:
         case 5:
-            t->unkE = (random_number(1) % 480 + 120) / D_0023BF7C;
+            t->timer1 = (random_number(1) % 480 + 120) / gFrameStep;
             break;
         case 2:
-            t->unkE = (random_number(1) & 1) + 2;
+            t->timer1 = (random_number(1) & 1) + 2;
             break;
         case 3:
-            t->unkE = (random_number(1) % 15 + 15) / D_0023BF7C;
+            t->timer1 = (random_number(1) % 15 + 15) / gFrameStep;
             break;
         case 4:
         case 10:
-            t->unkE = (random_number(1) % 30 + 30) / D_0023BF7C;
+            t->timer1 = (random_number(1) % 30 + 30) / gFrameStep;
             break;
         case 6:
         case 11:
         case 13:
-            t->unkE = (random_number(1) % 60 + 60) / D_0023BF7C;
+            t->timer1 = (random_number(1) % 60 + 60) / gFrameStep;
             break;
         case 7:
         case 9:
         case 12:
-            t->unkE = (random_number(1) % 180 + 120) / D_0023BF7C;
+            t->timer1 = (random_number(1) % 180 + 120) / gFrameStep;
             break;
         case 19:
-            t->unkE = (random_number(1) % 180 + 120) / D_0023BF7C;
+            t->timer1 = (random_number(1) % 180 + 120) / gFrameStep;
             break;
         }
         break;
     case 4:
         if (t->act[1] == 3 || t->act[1] == 7) {
             if (t->hp > 0) {
-                t->unkE = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
+                t->timer1 = sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(
                     t, t->unkC2A);
             } else {
-                t->unkE = -1;
+                t->timer1 = -1;
             }
         }
         break;
     }
-    seed_actor_61c3e0_phase_variant_by_action_and_bearing_candidate(t);
+    Licker_PickStepVariant(t);
 }
 
-/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_12_f2.c. */
-/* Keeps it on its surface: looks 50 out from it and 100 into it and moves the licker onto the point hit, when that has
-   bits 0 and 20 of its kind set. */
-void snap_actor_to_surface(DrawObjFull *o) {
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_move_and_heading_f2.c. */
+/* Keeps the licker on its surface: looks 50 units out from it and 100 into it and moves the licker onto the point
+   hit, when that is a floor, wall or ceiling that it may hold on to.
+   File 1 only. */
+void Licker_SnapToSurface(DrawObjFull *o) {
     s32 kind;
     f32 hit[3];
     f32 normal[3];
@@ -463,34 +498,37 @@ void snap_actor_to_surface(DrawObjFull *o) {
     f32 from[3];
     Licker *licker = (Licker *)o;
 
-    from[0] = o->unk38[0] + 50.0f * licker->normal[0];
-    from[1] = o->unk38[1] + licker->normal[1];
-    from[2] = o->unk38[2] + 50.0f * licker->normal[2];
-    to[0] = o->unk38[0] - 100.0f * licker->normal[0];
-    to[1] = o->unk38[1] - licker->normal[1];
-    to[2] = o->unk38[2] - 100.0f * licker->normal[2];
+    from[0] = o->pos[0] + 50.0f * licker->normal[0];
+    from[1] = o->pos[1] + licker->normal[1];
+    from[2] = o->pos[2] + 50.0f * licker->normal[2];
+    to[0] = o->pos[0] - 100.0f * licker->normal[0];
+    to[1] = o->pos[1] - licker->normal[1];
+    to[2] = o->pos[2] - 100.0f * licker->normal[2];
     if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
             from, to, hit, normal, -1, 0, &kind) != 0 && (kind & 1) && (kind & 0x100000)) {
-        func_3404F0(o->unk38, hit, licker->normal);
-        *(Vec3 *)o->unk44 = *(Vec3 *)o->unk38;
+        func_3404F0(o->pos, hit, licker->normal);
+        *(Vec3 *)o->prevPos = *(Vec3 *)o->pos;
     }
 }
 
-/* Starts a jump: keeps its speed and gravity and sets unkE to how many frames it takes to come down height below. */
-void set_ballistic_timer(Thing *t, f32 height, f32 speed) {
-    f32 accel = (f32)(u32)D_0023BF7C;
+/* Starts a fall: stores the fall speed and the gravity for one frame, and sets timer1 to the number of frames the
+   fall of the given height takes.
+   Both games. */
+void Licker_StartFall(Thing *t, f32 height, f32 speed) {
+    f32 accel = (f32)(u32)gFrameStep;
 
     ((Licker *)t)->fallSpeed = speed;
     t->unkD0 = accel;
-    t->unkE = (s32)((speed + func_00341860(speed * speed + 2.0f * accel * height)) / accel);
-    if (t->unkE == 0) {
-        t->unkE = 1;
+    t->timer1 = (s32)((speed + Math_SafeSqrt(speed * speed + 2.0f * accel * height)) / accel);
+    if (t->timer1 == 0) {
+        t->timer1 = 1;
     }
 }
 
-/* A frame of o's motion with two layers at speed: both layers advance, layer 0 is mixed in by
-   its blend position, and the pose is rebuilt; the result is layer 0's. */
-u8 tick_related_actor_blended_motion(DrawObjFull *o, f32 speed) {
+/* Plays one frame of the licker's motion with two layers: both advance, layer 0 is mixed in by its blend position,
+   and the model's root movement is used up. Returns layer 0's result.
+   Both games. */
+u8 Licker_TickBlendedMotion(DrawObjFull *o, f32 speed) {
     u8 r;
 
     dispatch_actor_category_cleanup_candidate(o, speed);
@@ -503,10 +541,11 @@ u8 tick_related_actor_blended_motion(DrawObjFull *o, f32 speed) {
     return r;
 }
 
-/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_3_f2.c. */
+/* NOT USED BY FILE 2: its own is in game/enemies/licker/licker_start_and_recoil_f2.c. */
 /* Starts the motion of a licker that has just been set up: lying down in action 4 (0x2C in step 3, else 0x30), else
-   0. */
-void initialize_actor_61c3e0_motion(Thing *t) {
+   motion 0.
+   File 1 only. */
+void Licker_StartFirstMotion(Thing *t) {
     f32 z = 0.0f;
 
     if (t->act[0] == 4) {

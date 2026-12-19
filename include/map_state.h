@@ -23,7 +23,7 @@ typedef struct {
     u8 unk2[0x58 - 2];
 } MapRoom;
 
-/* The map screen's state (D_00720AA0, 0xD4 bytes, cleared when the map opens): its texture, its draw packets and
+/* The map screen's state (gMapScreen, 0xD4 bytes, cleared when the map opens): its texture, its draw packets and
    the sprite being drawn. */
 typedef struct {
     s32 unk0;

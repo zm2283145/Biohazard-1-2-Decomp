@@ -6,7 +6,7 @@
 #endif
 #include "task.h"
 
-extern s8 D_0023BB90;
+extern s8 gPlayerCount;
 extern s32 D_0023BBB0;      /* func_001D99C0's answer (0: still working) */
 
 void load_overlay(u32 ovl);
@@ -26,39 +26,41 @@ void load_common_sound_bank(void);
 s32 func_001D99C0(void);
 void load_netdnas_overlay(void);
 void PatchLoadinDNAS_Init(void);
-void start_system_after_save_check(void);
+void reset_front_end_graphics(void);
 void load_demo_shared_textures(void);
-s32 wait_for_controller_identify(void);
+s32 poll_pad_identify(void);
 s32 run_hdd_check_screen(Task *t);
 void func_001C0940(s32 a, s32 b);
 s32 func_001C0C20(void);
-void func_001BA7A0(s16 id);
-s32 usbkbdm_init(void);
+void AreaFade_Start(s32 id);
+s32 UsbKb_RunSetupStep(void);
 void flSetRenderState(s32 cmd, u32 arg);
-void draw_transition_panel(s32 logo);
-void draw_gated_ui_overlay_blocks(void);
+void Logo_Draw(s32 logo);
+void Backdrop_DrawBarsAndFade(void);
 void start_session_options(void);
-void cancel_profile_fade_clear_fullscreen(void);
-void init_slot4_and_request_primary(void);
+void AreaFade_ResetAndClearPause(void);
+void start_front_end_task(void);
 
-void start_front_end_transition(Task *t);
-void forward_frontend_transition_task(Task *t);
+void init_boot_task(Task *t);
+void run_boot_step(Task *t);
 
-/* The task's function: the set-up on the first frame, then the boot sequence. */
-void run_frontend_transition_task(Task *t) {
+/* The task's function: the set-up on the first frame, then the boot sequence.
+   Both games. */
+void run_boot_task(Task *t) {
     switch (t->step) {
     case 0:
-        start_front_end_transition(t);
+        init_boot_task(t);
         break;
     case 1:
-        forward_frontend_transition_task(t);
+        run_boot_step(t);
         break;
     }
 }
 
 /* Loads SUBMAIN.BIN (overlay 0) and starts the memory card, the text and the common sounds; File 1 also starts the
-   vibration task. */
-void start_front_end_transition(Task *t) {
+   vibration task.
+   Both games. */
+void init_boot_task(Task *t) {
     t->step++;
     t->sub = 0;
     load_overlay(0);
@@ -70,7 +72,7 @@ void start_front_end_transition(Task *t) {
     MemcardInit();
     Tsk_Execute(run_vibration_task, 14);
 #endif
-    D_0023BB90 = 1;
+    gPlayerCount = 1;
     select_font6_reset_text_workspace();
     load_common_sound_bank();
 #ifdef VERSION_F2
@@ -78,31 +80,35 @@ void start_front_end_transition(Task *t) {
 #endif
 }
 
-/* Runs a step of loading the DNAS patch until it answers, and keeps the answer. */
+/* Runs a step of loading the DNAS patch until it answers, and keeps the answer.
+   File 1 only. */
 void func_001BAE50(void) {
     if (D_0023BBB0 == 0) {
         D_0023BBB0 = func_001D99C0();
     }
 }
 
-/* Loads overlay 4 and resets the DNAS patch loading. */
-void begin_transition_completion_service_pair(void) {
+/* Loads overlay 4 and resets the DNAS patch loading.
+   File 1 only. */
+void load_dnas_overlay_and_reset_patch(void) {
     load_netdnas_overlay();
     PatchLoadinDNAS_Init();
 }
 
-/* Starts the front end and loads the demo's shared textures. */
+/* Starts the front end and loads the demo's shared textures.
+   Both games. */
 void init_transition_frontend(void) {
-    start_system_after_save_check();
+    reset_front_end_graphics();
     load_demo_shared_textures();
 }
 
 /* NOT USED BY FILE 2: its own is in engine/not_sorted_yet/stubs_f2.c. */
-/* The boot sequence: controllers, memory card, hard disk, then the logos, then the title (DEMO.BIN). */
+/* The boot sequence: controllers, memory card, hard disk, then the logos, then the title (DEMO.BIN).
+   File 1 only. */
 void run_boot_sequence(Task *t) {
     switch (t->sub) {
     case 0:
-        if ((s8)wait_for_controller_identify() != -1) {
+        if ((s8)poll_pad_identify() != -1) {
             t->sub++;
         }
         break;
@@ -121,59 +127,59 @@ void run_boot_sequence(Task *t) {
     case 4:
         if (func_001C0C20() == 0) {
             t->count = 0x80;
-            func_001BA7A0(8);
+            AreaFade_Start(8);
             t->sub++;
         }
         break;
     case 5:
         init_transition_frontend();
-        begin_transition_completion_service_pair();
+        load_dnas_overlay_and_reset_patch();
         D_0023BBB0 = 0;
         t->sub++;
-        func_001BA7A0(8);
+        AreaFade_Start(8);
         break;
     case 6:
-        if (usbkbdm_init() == 0) {
+        if (UsbKb_RunSetupStep() == 0) {
             t->sub++;
         }
         break;
     case 7:
         if (--t->count != 0) {
             if (t->count == 20) {
-                func_001BA7A0(7);
+                AreaFade_Start(7);
             }
             flSetRenderState(0x14, 0xFF000000);
-            draw_transition_panel(3);
-            draw_gated_ui_overlay_blocks();
+            Logo_Draw(3);
+            Backdrop_DrawBarsAndFade();
         } else {
             t->sub++;
             t->count = 0x80;
-            func_001BA7A0(8);
+            AreaFade_Start(8);
         }
         break;
     case 8:
         if (--t->count != 0) {
             if (t->count == 20) {
-                func_001BA7A0(7);
+                AreaFade_Start(7);
             }
             flSetRenderState(0x14, 0xFF000000);
-            draw_transition_panel(1);
-            draw_gated_ui_overlay_blocks();
+            Logo_Draw(1);
+            Backdrop_DrawBarsAndFade();
         } else {
             t->sub++;
             t->count = 0x80;
             flSetRenderState(0x14, -1);
-            func_001BA7A0(8);
+            AreaFade_Start(8);
         }
         break;
     case 9:
         if (--t->count != 0) {
             if (t->count == 20) {
-                func_001BA7A0(7);
+                AreaFade_Start(7);
             }
             flSetRenderState(0x14, -1);
-            draw_transition_panel(2);
-            draw_gated_ui_overlay_blocks();
+            Logo_Draw(2);
+            Backdrop_DrawBarsAndFade();
         } else {
             flSetRenderState(0x14, 0xFF000000);
             t->sub++;
@@ -186,8 +192,8 @@ void run_boot_sequence(Task *t) {
         }
         start_session_options();
         flSetRenderState(0x14, 0xFF000000);
-        cancel_profile_fade_clear_fullscreen();
-        init_slot4_and_request_primary();
+        AreaFade_ResetAndClearPause();
+        start_front_end_task();
         remove_resident_callback_slot(0);
         break;
     }
@@ -196,7 +202,8 @@ void run_boot_sequence(Task *t) {
     }
 }
 
-/* Runs the boot sequence for the task. */
-void forward_frontend_transition_task(Task *t) {
+/* Runs the boot sequence for the task.
+   Both games. */
+void run_boot_step(Task *t) {
     run_boot_sequence(t);
 }

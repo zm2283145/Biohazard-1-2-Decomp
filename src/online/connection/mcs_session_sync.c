@@ -18,7 +18,8 @@ extern char D_00243950[];
 /* Returns 1 when every live player has sent sync flag `flag`. For flag 4 the session's needed sync level n counts
    instead: 1 when exactly the player count less n of the players are alive, heard from and at level n or above.
    The counts are also passed to the log, which is compiled out.
-   match: the two counts are read into locals, need first, and read again after the print. */
+   match: the two counts are read into locals, need first, and read again after the print.
+   File 2 only. */
 // src: MH1 0x00232680
 int mcsls_check_syncflag(int flag) {
     int i;
@@ -52,7 +53,8 @@ int mcsls_check_syncflag(int flag) {
 }
 #else
 /* Returns 1 when every live player has sent sync flag `flag`; for flag 4, when all players but sync_need of them are
-   live, at sync level sync_need and heard from. */
+   live, at sync level sync_need and heard from.
+   File 1 only. */
 // src: MH1 0x00232680
 int mcsls_check_syncflag(int flag) {
     int i;
@@ -81,7 +83,8 @@ int mcsls_check_syncflag(int flag) {
 }
 #endif
 
-/* Sends the session command that tells the other players this player reached a sync point. */
+/* Sends the session command that tells the other players this player reached a sync point.
+   Both games. */
 // src: MH1 0x00232780
 void mcsls_send_command_syncfrag(int flag) {
     int k;
@@ -96,7 +99,9 @@ void mcsls_send_command_syncfrag(int flag) {
     }
 }
 
-/* Sends the session ping command with an id and the current network time. */
+/* mcsls_send_command_ping: keeping online players in step, send command ping.
+   Sends the session ping command with an id and the current network time.
+   Both games. */
 // src: MH1 0x00232850
 void mcsls_send_command_ping(int id) {
     CCnNetMsg_CnWriteU8(&tcp_send_buff, 7);
@@ -107,7 +112,8 @@ void mcsls_send_command_ping(int id) {
 }
 
 /* Queues an app data packet (length, tag with our player number, data) for ourselves and sends it to the others;
-   a 40-byte packet is padded by one byte and its tag marked as padded. */
+   a 40-byte packet is padded by one byte and its tag marked as padded.
+   Both games. */
 // src: MH1 0x00232900
 void mcsls_send_command_app_data(u8 *data, int n, int tag) {
     int len = n;

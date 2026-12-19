@@ -23,7 +23,8 @@ ItemSlot *ItemSlot_New(s8 a, u16 place, u16 id);
 void func_0058A830(u8 index);
 
 /* Loads the room's random placement file for a random variant and, for each group of three {id, count, weight}, rolls
-   once and creates the one entry its weight range covers. */
+   once and creates the one entry its weight range covers.
+   File 2 only. */
 s32 func_00565B10(u16 room) {
     s32 table;
     s32 left;
@@ -66,10 +67,10 @@ s32 func_00565B10(u16 room) {
                 if (*(u16 *)pick != 0xFFFF) {
                     e = ItemSlot_New(0, i + 1, 0);
                     if (e != NULL) {
-                        e->unk6 = *(u16 *)pick;
-                        e->unk24 = pick[2];
+                        e->itemId = *(u16 *)pick;
+                        e->count = pick[2];
                         e->flags = 0x800;
-                        if (e->unk6 == 0xA0) {
+                        if (e->itemId == 0xA0) {
                             *(s16 *)e->unk26 = *(u8 *)0x3137AC != 0 ? 0x12C : 0x258;
                         }
                     }
@@ -82,7 +83,8 @@ s32 func_00565B10(u16 room) {
 }
 
 /* Loads the room's fixed placement file and creates an item slot for every entry that names an item; stops when the
-   slots run out. */
+   slots run out.
+   File 2 only. */
 s32 func_00565CF0(u16 room) {
     char name[0x40];
     ItemSlot *e;
@@ -114,10 +116,10 @@ s32 func_00565CF0(u16 room) {
             if (e == NULL) {
                 break;
             }
-            e->unk6 = *(u16 *)spot;
-            e->unk24 = spot[2];
+            e->itemId = *(u16 *)spot;
+            e->count = spot[2];
             e->flags = 0x800;
-            if (e->unk6 == 0xA0) {
+            if (e->itemId == 0xA0) {
                 *(s16 *)e->unk26 = *(u8 *)0x3137AC != 0 ? 0x12C : 0x258;
             }
         }
@@ -126,19 +128,20 @@ s32 func_00565CF0(u16 room) {
 }
 
 /* In scene 0xF, counts down each item 0x2CF7 that lies in a room and runs func_0058A830 on it at 0 while the session is
-   up. */
+   up.
+   File 2 only. */
 void func_00566DA0(void) {
     s32 i;
     ItemSlot *a;
 
-    if (D_00306590.scenario == 0xF) {
-        a = D_003967D0;
+    if (gOptions.scenario == 0xF) {
+        a = gRoomItems;
         for (i = 0; i < 256; i++, a++) {
-            if (a->active != 0 && (a->flags & 1) && a->unk6 == 0x2CF7) {
-                if (a->unk24 > 0) {
-                    a->unk24--;
+            if (a->active != 0 && (a->flags & 1) && a->itemId == 0x2CF7) {
+                if (a->count > 0) {
+                    a->count--;
                 }
-                if (is_session_up() != 0 && a->unk24 == 0) {
+                if (is_session_up() != 0 && a->count == 0) {
                     func_0058A830(i);
                 }
             }

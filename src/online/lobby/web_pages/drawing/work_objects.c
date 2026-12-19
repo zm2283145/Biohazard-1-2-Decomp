@@ -14,7 +14,8 @@
 
 void *memset(void *dst, s32 c, u32 n);
 
-/* Strings the browser's work objects into the free list. */
+/* Strings the browser's work objects into the free list.
+   Both games. */
 void link_browser_free_node_pool(void) {
     NetBsWork *w;
     s32 i;
@@ -26,8 +27,10 @@ void link_browser_free_node_pool(void) {
     }
 }
 
-/* Takes the first work object off the browser's free list and returns it. */
-/* match: static, so that PageObj_Alloc keeps its arguments in a1 and a2 across the call. */
+/* Takes the first work object off the browser's free list and returns it.
+   Both games. */
+/* match: static, so that PageObj_Alloc keeps its arguments in a1 and a2 across the call.
+   Both games. */
 static NetBsWork *pop_browser_fixed_node_pool_head(void) {
     NetBsWork **head = &D_0023C08C->freeWorks;
     NetBsWork *w = *head;
@@ -38,14 +41,16 @@ static NetBsWork *pop_browser_fixed_node_pool_head(void) {
     return w;
 }
 
-/* Clears work object w and puts it back on the browser's free list. */
+/* Clears work object w and puts it back on the browser's free list.
+   Both games. */
 void PageObj_ReturnToPool(NetBsWork *w) {
     memset(w, 0, sizeof(NetBsWork));
     w->next = D_0023C08C->freeWorks;
     D_0023C08C->freeWorks = w;
 }
 
-/* Takes a free work object and puts it on layer's list, at the front or (atTail != 0) at the end. */
+/* Takes a free work object and puts it on layer's list, at the front or (atTail != 0) at the end.
+   Both games. */
 BrowserObj *PageObj_Alloc(s32 layer, s32 atTail) {
     NetBsWork *w = pop_browser_fixed_node_pool_head();
     NetBsWork *old;
@@ -78,7 +83,8 @@ BrowserObj *PageObj_Alloc(s32 layer, s32 atTail) {
     return (BrowserObj *)w;
 }
 
-/* Takes work object w off its layer's list and gives it back to the free list. */
+/* Takes work object w off its layer's list and gives it back to the free list.
+   Both games. */
 void PageObj_Free(BrowserObj *obj) {
     NetBsWork *w = (NetBsWork *)obj;
     NetBsWork *prev = w->prev;
@@ -102,7 +108,8 @@ void PageObj_Free(BrowserObj *obj) {
     PageObj_ReturnToPool(w);
 }
 
-/* Runs the step of every active work object of a layer. */
+/* Runs the step of every active work object of a layer.
+   Both games. */
 void BsWorkMove(s32 layer) {
     NetBsWork *w = D_0023C08C->layers[layer];
 
@@ -116,7 +123,8 @@ void BsWorkMove(s32 layer) {
     }
 }
 
-/* Draws every visible work object of a layer. */
+/* Draws every visible work object of a layer.
+   Both games. */
 void PageObj_DrawLayer(s32 layer) {
     NetBsWork *w = D_0023C08C->layers[layer];
 

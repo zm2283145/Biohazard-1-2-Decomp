@@ -15,17 +15,18 @@ extern char *D_005DCF50[], *f2_D_005DCF40[];
 extern NetF2Friend tmp_friend_data[];
 extern F2Mark f2_D_006AE420[];
 
-void draw_displaylist_loop(u8 *);
-void draw_displaylist_entry(u8 *, char *);
+void draw_text_items();
+void draw_text_item();
 int sprintf(char *, const char *, ...);
 void ui_draw_set_size(s32);
 void ui_draw_set_color(s32);
-void func_00542BF0(s32, s32, s32, char *);
+void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
 void *memset(void *, int, unsigned int);
-char *strncpy(char *, const char *, unsigned int);
+void *strncpy(void *dst, const void *src, u32 n);
 
 /* Widget task: draws seven rows of the friend list from the first row shown: each friend's id, name, row number, a
-   count (at most 9999) and state; a list with no friends shows its empty-list caption. */
+   count (at most 9999) and state; a list with no friends shows its empty-list caption.
+   File 2 only. */
 void FriendPicker_DrawRows(NetWidget *w) {
     s32 i;
     NetF2Dialog *d = w->unk10;
@@ -33,13 +34,13 @@ void FriendPicker_DrawRows(NetWidget *w) {
     char buf[0x80];
 
     l = D_005DC3A4[0];
-    draw_displaylist_loop(l);
+    draw_text_items(l);
     sprintf(buf, D_005FD050, *(s32 *)(l + 0x44), d->count, *(s32 *)(l + 0x50));
-    draw_displaylist_entry(l + 0x3C, buf);
+    draw_text_item(l + 0x3C, buf);
     ui_draw_set_size(0x12);
     ui_draw_set_color(0);
     if (d->count == 0) {
-        func_00542BF0(0xF8, 0xC8, 0, *D_005DCD9C[0]);
+        draw_lobby_text(0xF8, 0xC8, 0, *D_005DCD9C[0]);
         return;
     }
     for (i = 0; i < 7; i++) {
@@ -50,24 +51,24 @@ void FriendPicker_DrawRows(NetWidget *w) {
             ui_draw_set_color(0x10);
             memset(buf, 0, 0x40);
             strncpy(buf, tmp_friend_data[i + d->top].id, 8);
-            func_00542BF0(0x70, D_005EBAE0[i], 0, buf);
+            draw_lobby_text(0x70, D_005EBAE0[i], 0, buf);
             ui_draw_set_color(0x11);
             memset(buf, 0, 0x40);
             strncpy(buf, tmp_friend_data[i + d->top].name, 0x10);
-            func_00542BF0(0xD8, D_005EBAE0[i], 0, buf);
+            draw_lobby_text(0xD8, D_005EBAE0[i], 0, buf);
             if (d->sel == i) {
                 ui_draw_set_color(0xF);
             } else {
                 ui_draw_set_color(0);
             }
             sprintf(buf, D_005FD058, i + 1 + d->top);
-            func_00542BF0(0x40, D_005EBAE0[i], 0, buf);
+            draw_lobby_text(0x40, D_005EBAE0[i], 0, buf);
             n = *(s32 *)&tmp_friend_data[i + d->top].name[16];
             if (n > 9999) {
                 n = 9999;
             }
             sprintf(buf, f2_D_005FD060, n, *D_005DCDA0[0]);
-            func_00542BF0(0x194, D_005EBAE0[i], 0, buf);
+            draw_lobby_text(0x194, D_005EBAE0[i], 0, buf);
             k = f2_D_006AE420[i + d->top].unk9;
             if (k < 0) {
                 sprintf(buf, D_005FD068, D_005DCF50[0]);
@@ -80,7 +81,7 @@ void FriendPicker_DrawRows(NetWidget *w) {
                     ui_draw_set_color(0);
                 }
             }
-            func_00542BF0(0x1F4, D_005EBAE0[i], 0, buf);
+            draw_lobby_text(0x1F4, D_005EBAE0[i], 0, buf);
         }
     }
 }

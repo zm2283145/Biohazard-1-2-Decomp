@@ -9,7 +9,6 @@
    Names: Capcom's, from Monster Hunter's symbol list, where the same functions come in the same order. The code was
    first written from Monster Hunter's decomp (mh1-xbox, MIT licence: LICENSES/borrowed-mh1.txt), src/main/sk/f_sk.c. */
 #define lpSKey D_0023C050
-#define softkeyboard D_0064AF90
 #include "common.h"
 #include "capcom/types_4.h"
 #include "keyboard_functions.h"
@@ -23,7 +22,8 @@ char *strcat(char *, const char *);
 void request_bank12_sound_by_event(s32);
 
 /* Enter on the fixed-phrase palette (reibun, Capcom's word for example phrases): types the phrase under the cursor,
-   unless the cursor is on the palette's own row (where its palette key sits: palette_set_tbl). */
+   unless the cursor is on the palette's own row (where its palette key sits: palette_set_tbl).
+   Both games. */
 void kbd_reibun_input_sub() {
     u8 row = lpSKey->row;
 
@@ -35,7 +35,9 @@ void kbd_reibun_input_sub() {
 
 /* match: static, so sk_zen_han_chg's call keeps the registers the original keeps. The twin is read once as an int
    (what is returned) and once as a byte (the bit tested), as Capcom's code does. */
-/* The full-width or half-width twin of a board, or -1 when it has none or the input mode bars it. */
+/* sk_zen_han_check: soft keyboard, check full-width and half-width.
+   The full-width or half-width twin of a board, or -1 when it has none or the input mode bars it.
+   Both games. */
 static s8 sk_zen_han_check(u8 board) {
     int twin = han_zen_tbl_671[board];
     s8 twin8 = twin;
@@ -52,7 +54,8 @@ static s8 sk_zen_han_check(u8 board) {
 /* Switches to palette pal (KBD_MODE_*) if the input mode allows one of its boards: the palette's own, then those
    tied to it (pal | 8, pal + 5, pal + 13 or the digit board); *palette gets pal and *board that board, and 0 comes
    back. 0 at once when pal is already shown; 1 when no board is allowed. The free-key and phrase palettes also need
-   the entry kind to have texts for them. */
+   the entry kind to have texts for them.
+   Both games. */
 s32 palette_ng_sub(s32 pal, u8 *palette, u8 *board) {
     u8 dummy;
     u8 a;
@@ -177,8 +180,10 @@ u8 *board; {
 }
 
 #ifdef VERSION_F2
-/* Enter: enters the letters typed, or, with none, enters the text and closes the keyboard; not while the keyboard
-   holds Enter back (submitWait). A chat line stays open: SoftKeyboard_move clears the text. */
+/* sk_speaking: soft keyboard, speaking.
+   Enter: enters the letters typed, or, with none, enters the text and closes the keyboard; not while the keyboard
+   holds Enter back (submitWait). A chat line stays open: SoftKeyboard_move clears the text.
+   File 2 only. */
 void sk_speaking(void) {
     SoftKeyboard *k = lpSKey;
     s32 *hold;
@@ -201,8 +206,10 @@ void sk_speaking(void) {
     request_bank12_sound_by_event(1);
 }
 #else
-/* Enter: enters the letters typed, or, with none, enters the text and closes the keyboard (a chat line stays open:
-   SoftKeyboard_move clears the text). */
+/* sk_speaking: soft keyboard, speaking.
+   Enter: enters the letters typed, or, with none, enters the text and closes the keyboard (a chat line stays open:
+   SoftKeyboard_move clears the text).
+   File 1 only. */
 void sk_speaking(void) {
     SoftKeyboard *k = lpSKey;
 
@@ -214,8 +221,10 @@ void sk_speaking(void) {
 }
 #endif
 
-/* Switches the board to its full-width or half-width twin, keeping the cursor where it is, and enters the letters
-   typed (cmd_kakutei_all); the refusal sound when it has no twin. */
+/* sk_zen_han_chg: soft keyboard, change full-width and half-width.
+   Switches the board to its full-width or half-width twin, keeping the cursor where it is, and enters the letters
+   typed (cmd_kakutei_all); the refusal sound when it has no twin.
+   Both games. */
 void sk_zen_han_chg(void) {
     s32 se = 5;
     s8 twin = sk_zen_han_check(lpSKey->board);
@@ -242,9 +251,11 @@ void sk_zen_han_chg(void) {
    the sound) between the two branches, as Capcom's code does. */
 #pragma push
 #pragma optimization_level 4
-/* Backspace: while converting, stops converting; else removes the character before the cursor, of the letters typed
+/* sk_backspace: soft keyboard, backspace.
+   Backspace: while converting, stops converting; else removes the character before the cursor, of the letters typed
    or of the text. With both empty it enters the text and closes the keyboard, except in the input modes that keep it
-   open. */
+   open.
+   Both games. */
 void sk_backspace(s32 unused) {
     s32 n;
     s32 len;
@@ -301,8 +312,10 @@ void sk_backspace(s32 unused) {
 }
 #pragma pop
 
-/* Steps to the next palette (back: the one before) of the four the pad cycles through that the input mode allows;
-   sound 5 when none is. */
+/* sk_pltchange: soft keyboard, change palette.
+   Steps to the next palette (back: the one before) of the four the pad cycles through that the input mode allows;
+   sound 5 when none is.
+   Both games. */
 void sk_pltchange(s32 back) {
     s32 tries = 0;
     s32 ok = 0;
@@ -343,14 +356,16 @@ void sk_pltchange(s32 back) {
     sk_set_etc_data();
     sk_set_yn_kigou_f();
     if (lpSKey->symbolMode != 0) {
-        sk_henkan_sub();
+        handle_convert_key();
         sk_key_repeat(0, 0);
     }
 }
 
 /* match: the twin is read once as an int and once as a byte, as in sk_zen_han_check. */
-/* The twin of a board in big and small (daisyo, Capcom's word for big and small): small or big kana, or small letters
-   or capitals (KBD_SET_SHIFTED); -1 when it has none or the input mode bars it. */
+/* sk_daisyo_check: soft keyboard, check big and small.
+   The twin of a board in big and small (daisyo, Capcom's word for big and small): small or big kana, or small letters
+   or capitals (KBD_SET_SHIFTED); -1 when it has none or the input mode bars it.
+   Both games. */
 s8 sk_daisyo_check(u8 board) {
     int twin = daisyo_tbl_1423[board];
     s8 twin8 = twin;
@@ -363,7 +378,8 @@ s8 sk_daisyo_check(u8 board) {
 
 /* Picks the layout shown for the board: names (SK_INPUT_NAME_*) and input modes SK_INPUT_CAPITALS and SK_INPUT_DIAL
    have layouts of their own; in a name the full-width symbol board becomes the half-width one. (A free-key palette
-   with freeKeysFailed set would show the first layout, but nothing in Outbreak sets it.) */
+   with freeKeysFailed set would show the first layout, but nothing in Outbreak sets it.)
+   Both games. */
 void sk_board_ptr_replace(void) {
     u8 mode = lpSKey->inputMode;
     u8 board;
@@ -413,7 +429,8 @@ void sk_board_ptr_replace(void) {
 }
 
 /* Going to the free-key palette: enters the letters typed, then asks Softkey_free_0 for the free keys. In Outbreak
-   that is an empty stub that returns 0, so no free keys are made and freeKeysFailed is never set. */
+   that is an empty stub that returns 0, so no free keys are made and freeKeysFailed is never set.
+   Both games. */
 void kbd_free_set(void) {
     cmd_kakutei_all();
     if (Softkey_free_0(lpSKey->text, &lpSKey->textPos) < 0) {
@@ -423,14 +440,16 @@ void kbd_free_set(void) {
 
 extern SoftKeyboard softkeyboard;  /* the keyboard itself, where lpSKey points (Monster Hunter's name) */
 
-/* Lets kbdExecServer read the USB keyboard again: the front end clears the flag once a frame. */
+/* Lets kbdExecServer read the USB keyboard again: the front end clears the flag once a frame.
+   Both games. */
 void kbdExecServer_flag_clear(void) {
     softkeyboard.polled = 0;
 }
 
 /* True for a key a name may not use (sk_moji_input asks while a name is typed): on the hiragana and katakana boards,
    the keys drawn with eleven glyphs (KbdKey.glyph 0x98, 0x99, 0xA8, 0xB5 to 0xB9, 0xE0, 0xE1 and 0xF3). Which
-   characters those glyphs show is not yet worked out. */
+   characters those glyphs show is not yet worked out.
+   File 1 only. */
 s32 yn_mask_char_check(u8 *key) {
     s32 r = 0;
     u8 board = lpSKey->board;
@@ -456,13 +475,14 @@ s32 yn_mask_char_check(u8 *key) {
 }
 
 #ifdef VERSION_F2
-s32 softkbd_char_refused(KbdKey *key);     /* File 2's yn_mask_char_check */
+s32 softkbd_char_refused();     /* File 2's yn_mask_char_check */
 s32 softkbd_stub_check_zero(KbdKey *key);
 
 /* File 2 only: whether a key may not be used in the current input mode: no key at all; a palette key whose palette
    the mode bars (palette_ng_sub2); in a name, the convert key or a key yn_mask_char_check refuses; in input mode 15,
    what softkbd_stub_check_zero refuses; in modes 1, 2 and 5, the percent-sign key. The keyboard's drawing (func_00554E60)
-   asks it for each key it draws. */
+   asks it for each key it draws.
+   File 2 only. */
 s32 SoftKeyboard_IsKeyRefused(KbdKey *key) {
     s32 r = 0;
 

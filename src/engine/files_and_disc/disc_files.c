@@ -40,11 +40,14 @@ extern char gDiscFileVersion[];   /* ";1" */
 extern s32 gDiscLockOn;      /* non-zero: hold the disc lock around file access */
 /* The file functions of the Capcom library (the same order and sizes as in Monster Hunter's symbol list). */
 
-/* Does nothing with the path (the file calls below make it before opening a file). */
+/* Does nothing with the path (the file calls below make it before opening a file).
+   Both games. */
 void empty_hook_before_file_open(char *path) {
 }
 
-/* Reads size bytes of a disc file into buf: 1, or 0 when it can't be opened. */
+/* flFileRead: Capcom's low-level library, file read.
+   Reads size bytes of a disc file into buf: 1, or 0 when it can't be opened.
+   Both games. */
 int flFileRead(char *name, void *buf, int size) {
     char path[2048];
     char *p;
@@ -68,7 +71,9 @@ int flFileRead(char *name, void *buf, int size) {
     return 1;
 }
 
-/* Appends a buffer to the end of a named file under the game's folder. */
+/* flFileAppend: Capcom's low-level library, file append.
+   Appends a buffer to the end of a named file under the game's folder.
+   Both games. */
 // src: MH1 0x0016F440
 int flFileAppend(char *name, void *buf, int size) {
     char path[2048];
@@ -92,7 +97,9 @@ int flFileAppend(char *name, void *buf, int size) {
     return 1;
 }
 
-/* The size of a disc file (0 when it can't be opened). */
+/* flFileLength: Capcom's low-level library, file length.
+   The size of a disc file (0 when it can't be opened).
+   Both games. */
 int flFileLength(char *name) {
     char path[2048];
     char *p;
@@ -116,7 +123,8 @@ int flFileLength(char *name) {
     return size;
 }
 
-/* Size in bytes of a file on the disc, 0 if it doesn't exist. */
+/* Size in bytes of a file on the disc, 0 if it doesn't exist.
+   Both games. */
 s32 get_file_length(const char *name) {
     char path[2048];
     char *p;

@@ -29,7 +29,8 @@ typedef struct {
     s32 size;
 } PatchRec;
 
-/* Copies the patch data for overlay id into place once the patch set is loaded. */
+/* Copies the patch data for overlay id into place once the patch set is loaded.
+   Both games. */
 void apply_overlay_patch(s32 id) {
     u8 *p;
     s32 n;

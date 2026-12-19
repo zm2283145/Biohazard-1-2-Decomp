@@ -28,7 +28,7 @@ typedef struct {
 } LaunchPoseWork;
 
 extern Vec3 D_006D5628;
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 
 void Shot_StepDropBelowFloor(LaunchPoseWork *e);
 

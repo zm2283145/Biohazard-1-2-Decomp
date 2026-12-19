@@ -8,7 +8,9 @@
 #define gLobbyNet CnetSys_w
 #include "capcom/lobby_net.h"
 
-/* Asks for the number of lobbies (0x6301); onReply gets the answer. Returns the request's slot, -1 if none is free. */
+/* cnLBS_Read_LobbyCount: lobby server request, read lobby count.
+   Asks for the number of lobbies (0x6301); onReply gets the answer. Returns the request's slot, -1 if none is free.
+   Both games. */
 // src: MH2 0x00703410
 s32 cnLBS_Read_LobbyCount(void (*onReply)(NetMsg, NetMsg *)) {
     s32 i;
@@ -21,8 +23,10 @@ s32 cnLBS_Read_LobbyCount(void (*onReply)(NetMsg, NetMsg *)) {
     return -1;
 }
 
-/* Asks for the name of lobby id (request 0x6302); onReply gets the reply. Returns the request's slot, -1 if none is
-   free. */
+/* cnLBS_Read_LobbyName: lobby server request, read lobby name.
+   Asks for the name of lobby id (request 0x6302); onReply gets the reply. Returns the request's slot, -1 if none is
+   free.
+   Both games. */
 // src: MH2 0x007034E0
 s32 cnLBS_Read_LobbyName(u16 id, void (*onReply)(NetMsg, NetMsg *)) {
     s32 i;

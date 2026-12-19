@@ -3,7 +3,8 @@
    renamed and pointed at File 2's own callees and data. The declarations and notes below are that file's. */
 #include "system.h"
 
-/* Marks the end of the loading phase of the graphics system. */
+/* Marks the end of the loading phase of the graphics system.
+   File 2 only. */
 // src: MH1 0x0018D890
 void func_001A0970(void) {
     flPs2State.bufState = 2;

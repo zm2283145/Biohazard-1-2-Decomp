@@ -18,7 +18,8 @@ void Notice_StepMessage(NetF2Work *);
 void Dialog_EndToFrontEnd(NetF2Work *);
 s32 reset_to_frontend_mode_11(NetF2Work *);
 
-/* Runs the server notice box when one is waiting and the screen allows it. */
+/* Runs the server notice box when one is waiting and the screen allows it.
+   File 2 only. */
 s32 NoticeDialog_Run(NetF2Work *w) {
     if (w->unk76B0 != 0) {
         return 0;
@@ -62,7 +63,8 @@ s32 NoticeDialog_Run(NetF2Work *w) {
     return 1;
 }
 
-/* Closes the notice box: clears its request flag and its steps. */
+/* Closes the notice box: clears its request flag and its steps.
+   File 2 only. */
 void Dialog_ClearSteps(NetF2Work *work) {
     work->unk76BC = 0;
     work->unk79CE = 0;
@@ -71,7 +73,8 @@ void Dialog_ClearSteps(NetF2Work *work) {
     work->unk79D0[2] = 0;
 }
 
-/* Runs the file download box when one is waiting and the screen allows it. */
+/* Runs the file download box when one is waiting and the screen allows it.
+   File 2 only. */
 s32 DownloadDialog_Run(NetF2Work *w) {
     if (w->unk76B0 == 0) {
         return 0;
@@ -115,7 +118,8 @@ s32 DownloadDialog_Run(NetF2Work *w) {
     return 1;
 }
 
-/* Ends the dialogs over the screen and goes back to the front end's lobby state. */
+/* Ends the dialogs over the screen and goes back to the front end's lobby state.
+   File 2 only. */
 void Dialog_EndToFrontEnd(NetF2Work *work) {
     work->unk76B0 = 0;
     work->unk76B1 = 0;
@@ -129,7 +133,8 @@ void Dialog_EndToFrontEnd(NetF2Work *work) {
     reset_to_frontend_mode_11(work);
 }
 
-/* While on, counts 1800 frames (a minute at 30 a second), then raises a flag and starts again. */
+/* While on, counts 1800 frames (a minute at 30 a second), then raises a flag and starts again.
+   File 2 only. */
 void tick_minute_flag(NetF2Work *w) {
     if (w->unk13F7 != 0) {
         w->unk13F4--;

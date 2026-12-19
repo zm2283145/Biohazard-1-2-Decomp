@@ -16,11 +16,11 @@ extern NetDevice *CurDevice;
 extern NetDevice DeviceWork[NET_DEV_COUNT];
 extern s32 UsbDeviceNum, TotalDeviceNum;
 extern u8 LoadedDeviceType, MyDialType, PppRecognize;
-extern s8 D_0023BC38;
-extern u8 D_0023BC44, D_0023BC28;
-extern u16 D_0023BC3C;
-extern s32 D_0023BC40, D_0023BC30, D_0023BC2C, D_0023BC20, D_0023BC1C, D_0023BC18, D_0023BC14;
-extern u8 D_0031FC70[], D_0031FB80[], D_0031FB70[], D_0031FA70[], D_0031F970[], D_0031F870[];
+extern s8 MyEtherInitMode;
+extern u8 SrvType, NdgNegoMode;
+extern u16 SrvPort;
+extern s32 SrvIPAddress, MyDns1, MyDns2, MyIPAddr, MyNetmask, MyGateway, D_0023BC14;
+extern u8 SrvDomain[], MyDialNumber[], MyDialOutline[], MyDomain[], MyUserName[], MyPassword[];
 void *memset(void *, int, u32);
 void InetConnectInitialize(void);
 int InetConnectStart(void);
@@ -33,20 +33,23 @@ extern s32 MySnapHandle, MySnapPerformance;
 extern u8 MySnapRegWeb[];
 #endif
 
-/* Stores this machine's local IP address. */
+/* Stores this machine's local IP address.
+   Both games. */
 // src: MH1 0x0022E000
 void CpInetSetLocalIpAddr(int a) {
     _local_ip_address = a;
 }
 
-/* Sets the step CnInetNetworkAveTcpPoll runs next (2 skips straight to watching the link, 5 closes). */
+/* Sets the step CnInetNetworkAveTcpPoll runs next (2 skips straight to watching the link, 5 closes).
+   Both games. */
 // src: MH1 0x0022E010
 void CnInetNetworkAveTcpEnvSet(s8 v) {
     ave_env[0] = v;
 }
 
 /* One step of bringing the network up from the menu: 0 starts, 1 waits for the connection, 2 watches the link,
-   3 disconnects; 4 and 5 are the failed and closed states. */
+   3 disconnects; 4 and 5 are the failed and closed states.
+   Both games. */
 // src: MH1 0x0022E090
 int CnInetNetworkAveTcpPoll(void) {
     switch (ave_env[0]) {
@@ -57,7 +60,7 @@ int CnInetNetworkAveTcpPoll(void) {
     case 1:
         switch (InetConnectStart()) {
         case 2:
-            CpInetSetLocalIpAddr(D_0023BC20);
+            CpInetSetLocalIpAddr(MyIPAddr);
             ave_env[0]++;
             break;
         case 4:
@@ -74,7 +77,7 @@ int CnInetNetworkAveTcpPoll(void) {
             return 4;
         }
 #else
-        if (CpInetInterfaceProblem(CurDevice->type, D_0023BC38 == 1) != 0) {
+        if (CpInetInterfaceProblem(CurDevice->type, MyEtherInitMode == 1) != 0) {
             ave_env[0] = 4;
             return 4;
         }
@@ -93,13 +96,16 @@ int CnInetNetworkAveTcpPoll(void) {
     return ave_env[0];
 }
 
-/* Loads the network modules and reads the device list at boot, waiting for each step. */
+/* CngNetPS2ModuleBootInitialize: in-game network library, net PS2 module boot initialize.
+   Loads the network modules and reads the device list at boot, waiting for each step.
+   Both games. */
 // src: MH1 0x0022E1B0
 void CngNetPS2ModuleBootInitialize(void) {
     DeviceModuleInitialize_blocking();
 }
 
-/* Clears the online library's device table and connection settings. */
+/* Clears the online library's device table and connection settings.
+   Both games. */
 // src: MH1 0x0022E1C0
 void InetSramInitialize(void) {
     CurDevice = 0;
@@ -107,27 +113,27 @@ void InetSramInitialize(void) {
     UsbDeviceNum = -1;
     TotalDeviceNum = -1;
     LoadedDeviceType = 0;
-    D_0023BC44 = 0;
-    memset(D_0031FC70, 0, 256);
-    D_0023BC40 = 0;
-    D_0023BC3C = 0;
-    D_0023BC38 = 0;
+    SrvType = 0;
+    memset(SrvDomain, 0, 256);
+    SrvIPAddress = 0;
+    SrvPort = 0;
+    MyEtherInitMode = 0;
     MyDialType = 0;
-    memset(D_0031FB80, 0, 240);
-    memset(D_0031FB70, 0, 16);
-    memset(D_0031FA70, 0, 256);
-    D_0023BC30 = 0;
-    D_0023BC2C = 0;
-    memset(D_0031F970, 0, 256);
-    memset(D_0031F870, 0, 256);
+    memset(MyDialNumber, 0, 240);
+    memset(MyDialOutline, 0, 16);
+    memset(MyDomain, 0, 256);
+    MyDns1 = 0;
+    MyDns2 = 0;
+    memset(MyUserName, 0, 256);
+    memset(MyPassword, 0, 256);
 #ifdef VERSION_F2
     MySnapHandle = -1;
 #endif
-    D_0023BC28 = 0;
+    NdgNegoMode = 0;
     PppRecognize = 0;
-    D_0023BC20 = 0;
-    D_0023BC1C = 0;
-    D_0023BC18 = 0;
+    MyIPAddr = 0;
+    MyNetmask = 0;
+    MyGateway = 0;
 #ifdef VERSION_F2
     MySnapPerformance = 0;
     memset(MySnapRegWeb, 0, 256);

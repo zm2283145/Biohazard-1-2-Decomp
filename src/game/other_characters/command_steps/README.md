@@ -30,9 +30,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_00692250` | (empty) |
 | `advance_demo_room_script_phase` | Moves a demo room script to its next phase and clears its sub-phase state |
 | `start_motion_six_then_wait_fcc` | Starts mode 6 and a notification, then waits for a sound bank and moves the demo script on |
-| `Npc_StepRoom8DemoTalk` | Plays room 8 demo phase 2 gestures, timed SPK speech lines and notices, then advances the demo phase |
-| `Npc_StepRoom8DemoExit` | Turns and walks the room 8 demo NPC out, sets event flag 3, and saves its record in room 11 |
-| `Npc_StepRoom11Patrol` | Walks the room 11 NPC back and forth across three patrol points, pausing 90 frames at flagged stops |
 | `dispatch_6c52a0_eight_command_states_and_common_post_steps_candidate` | Runs the handler for the NPC's current command state, then its common updates |
 | `enter_related_command_two_enable` | Sets the NPC's command state to 2, shows it and runs its related record retry sequence |
 | `func_00692ED0` | Calls tick_actor_saved_transform_restore_sequence_candidate with its arguments |
@@ -53,6 +50,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006A5640` | Steps the actor's retry sequence |
 | `func_006A5660` | State 2 of an NPC: runs its commands and its retry sequence while it lives; dying, it goes to state 3, dead, to state 4 with no health |
 | `admit_actor_6c_command_sequence` | For a few scenarios, starts the actor's command phase |
+| `request_command_phase_move` | Starts command request 0x64D: the NPC takes way 8 (restarting its action when it was not on it yet) unless it is in the state 0x8000000, and the request is ... |
+| `Npc_HoldCommandPhaseMove` | Holds an NPC in its command's movement, asking for it again each time it ends, until the scenario lets it move on |
 
 ### [command_steps_2_f1.c](command_steps_2_f1.c)
 
@@ -63,6 +62,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `classify_command_admission_or_tick_room8` | Runs the room 8 demo phases while the NPC lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
 | `dispatch_room8_four_demo_phases` | Room 8 runs one of four demo phase steps by the phase word at 0x1150; room 11 runs its waypoint cycle step |
 | `gate_actor_6c_command_adapter` | Runs the NPC's command sequence while it lives; when it is hurt or dead, sets its state, zeroes its health and sends the change |
+| `initialize_actor_6c_command_phase` | Keeps an NPC at request 0x64D (way 8), asking again each time it ends, and moves to the next phase once scenario halfword 0 is not 1, the NPC's 0xBB4 is 0x79 ... |
 
 ### [command_steps_3_f1.c](command_steps_3_f1.c)
 
@@ -83,11 +83,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `func_006A5630` | State 3 of an NPC (dying): looks for a change of its command |
 | `func_006A5650` | Empty function |
 
-### [start_command.c](start_command.c)
+### [npc_step_room11patrol_f1.c](npc_step_room11patrol_f1.c)
+
+**File 1 only.**
 
 | Function | What it does |
 |---|---|
-| `request_6c_command` |  |
-| `initialize_actor_6c_command_phase` | Repeat the request until the scenario flag advances actor 0x79 to phase 2 |
+| `Npc_StepRoom8DemoTalk` | Plays room 8 demo phase 2 gestures, timed SPK speech lines and notices, then advances the demo phase |
+| `Npc_StepRoom8DemoExit` | Turns and walks the room 8 demo NPC out, sets event flag 3, and saves its record in room 11 |
+| `Npc_StepRoom11Patrol` | Walks the room 11 NPC back and forth across three patrol points, pausing 90 frames at flagged stops |
 
 Made by `tools/signs.py`.

@@ -1,14 +1,13 @@
 // symbols that live in the single overlay
-
 // Names from other decomps' C for the same code, added by a script that is not part of this repository
-// src: MH1 0x0022D740
-set_other_data = 0x00820E70; // type:func
+// src: BEHAVIOUR wraps a received control message as a kind 1 record and hands it to the host sync for its sender (callers in single.c) (review-50)
+Single_ForwardControlMsg = 0x00820E70; // type:func
 // src: MH1 0x0022D810
 sync_host_sub = 0x00821030; // type:func
 // src: MH1 0x00102B00
 eft01_set = 0x008300F0; // type:func
-// src: MH1 0x0058F500
-em07_local_init = 0x008301C0; // type:func
+// src: BEHAVIOUR the same step as File 2's at 0x007E0410: eft01_set kind 2 (what kind 2 is is not known); Monster Hunter's decomp calls it em07_local_init
+Partner_FightStepKind2 = 0x008301C0; // type:func
 // src: MH1-SYM 0x0028A3B0
 SaveNetFile_init = 0x00820AA0; // type:func
 // called here, defined in game
@@ -81,14 +80,14 @@ drain_nine_single_local_channels = 0x008207B0; // type:func guess
 append_single_packet_to_fixed_local_slot = 0x00820860; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 wrap_and_append_single_outgoing_message = 0x00820940; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-set_single_peer_prefix_flags_unbounded = 0x00820A60; // type:func guess
+// src: BEHAVIOUR sets the first D_0023BE14 entries of gPartnerWork.unk38, the per-player in-session bytes, to 1 and returns that count
+mark_players_in_session = 0x00820A60; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 dispatch_single_gameplay_message = 0x00820AC0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 dispatch_single_control_channel = 0x00820EF0; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-enqueue_single_peer_action_result = 0x00820FD0; // type:func guess
+// src: BEHAVIOUR its comment: answers player to's item request (review-52)
+send_item_request_reply = 0x00820FD0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 coalesce_single_outgoing_peer_message = 0x00821390; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -101,20 +100,22 @@ apply_single_received_owner_deltas = 0x008218D0; // type:func guess
 enqueue_single_local_actor_transform = 0x00821F40; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 apply_single_addressed_actor_transform = 0x00821FE0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-single_peer_roster_update_noop = 0x00822090; // type:func guess
+// src: BEHAVIOUR its body is empty; its only caller is channel 6, kind 1, in state 7
+ignore_channel6_roster_message = 0x00822090; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 reset_single_actor_ai_session_state_candidate = 0x008220A0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 refresh_single_actor_active_room_transition_candidate = 0x00822150; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-refresh_eight_single_actor_status_snapshots_candidate = 0x00822290; // type:func guess
+// src: BEHAVIOUR every frame, for the eight players: keeps last frame's levels and sets the danger flag from the health level, virus level and status
+Players_UpdateDanger = 0x00822290; // type:func
 // src: COMMUNITY unverified community label (probable)
 select_single_actor_weight_profile_candidate = 0x008223C0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 update_single_actor_observations_goal_and_action_candidate = 0x00822440; // type:func guess
-// src: COMMUNITY unverified community label (probable)
-queue_single_actor_reaction_from_policy = 0x00823090; // type:func guess
+// src: BEHAVIOUR its caller rolls it for each ad-lib the player calls and, on success, switches the partner's wishes to that ad-lib's set; chance per character, up 30% when the player is in danger
+Partner_RollObeyAdLib = 0x00822EC0; // type:func
+// src: BEHAVIOUR Talk_Update turns a partner's queued ad-lib number into its talk command; this fills the number and its delay for a situation, by chance per character
+Partner_QueueAdLib = 0x00823090; // type:func
 // src: COMMUNITY unverified community label (probable)
 dispatch_goal_with_reentry = 0x008232F0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
@@ -171,40 +172,40 @@ single_actor_goal_support_no_op = 0x00825DA0; // type:func guess
 publish_single_actor_control_byte = 0x00825DB0; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 clear_single_room_navigation_banks = 0x00825DF0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_section_a_base = 0x00825FC0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_section_b_base = 0x00825FE0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_section_a_count = 0x00826000; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_section_a_records = 0x00826020; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_section_a_record_end = 0x00826040; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_section_a_tail = 0x00826080; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_section_b_count = 0x008260C0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_section_b_record = 0x008260E0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-find_single_resource_record_by_ids = 0x00826130; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-resolve_single_resource_record_data = 0x008261A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_data_count = 0x008261E0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_data_array = 0x00826210; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_data_array_end = 0x00826240; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_tail_count_word = 0x00826280; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_tail_payload = 0x008262D0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-get_single_resource_tail_aligned_base = 0x00826320; // type:func guess
-// src: COMMUNITY unverified community label (confirmed/static)
-resolve_single_resource_relative_ptr = 0x00826370; // type:func guess
+// src: BEHAVIOUR returns the address of the link table: word 1 of the script is its offset
+get_script_link_table = 0x00825FC0; // type:func guess
+// src: BEHAVIOUR returns the address of the room table: word 2 of the script is its offset
+get_script_room_table = 0x00825FE0; // type:func guess
+// src: BEHAVIOUR returns the first word of the link table, the number of links
+get_script_link_count = 0x00826000; // type:func guess
+// src: BEHAVIOUR returns where the 12-byte link records start, after the count
+get_script_links = 0x00826020; // type:func guess
+// src: BEHAVIOUR returns the end of the link records: start plus count times 12
+get_script_links_end = 0x00826040; // type:func guess
+// src: BEHAVIOUR returns the end of the link records plus count squared bytes, rounded up to whole words
+get_script_link_matrix = 0x00826080; // type:func guess
+// src: BEHAVIOUR returns the first word of the room table, the number of rooms
+get_script_room_count = 0x008260C0; // type:func guess
+// src: BEHAVIOUR returns entry i of the 12-byte entries after the room count
+get_script_room_entry = 0x008260E0; // type:func guess
+// src: BEHAVIOUR searches the room table for the entry with the given room and variant
+find_script_room_entry = 0x00826130; // type:func guess
+// src: BEHAVIOUR returns the data block an entry of the room table points to
+get_script_room_block = 0x008261A0; // type:func guess
+// src: BEHAVIOUR returns word 2 of a room block, the number of 64-byte place records
+get_script_place_count = 0x008261E0; // type:func guess
+// src: BEHAVIOUR returns 12 bytes into a room block, where its 64-byte place records start
+get_script_places = 0x00826210; // type:func guess
+// src: BEHAVIOUR returns the start of the places plus place count times 64
+get_script_places_end = 0x00826240; // type:func guess
+// src: BEHAVIOUR reads the word after the first part of a room block, whose size is its first word
+get_script_switch_count = 0x00826280; // type:func guess
+// src: BEHAVIOUR returns the address two words after the first part of a room block
+get_script_switches = 0x008262D0; // type:func guess
+// src: BEHAVIOUR returns the address where the first part of a room block ends
+get_script_second_part = 0x00826320; // type:func guess
+// src: BEHAVIOUR returns the table of 16 offsets a room block points to with its second word
+get_script_room_offset_table = 0x00826370; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 select_single_resource_variant = 0x00826420; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -672,7 +673,8 @@ count_category_special_bank_capacity_for_active_resource_content_candidate = 0x0
 // called here, defined in game
 decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate = 0x00609590; // type:func
 // called here, defined in game
-test_actor_current_player_target_score_against_class_threshold_candidate = 0x0060F2D0; // type:func
+// src: BEHAVIOUR the current player target scores against its class threshold (call sites: fighting_plans.c) (review-17)
+Enemy_IsInterestedInPlayerTarget = 0x0060F2D0; // type:func
 // called here, defined in game
 gate_actor_health_adjustment_and_refresh_remote_class_candidate = 0x0062E5B0; // type:func
 // called here, defined in game
@@ -712,21 +714,82 @@ claim_room_grid_object_secondary_direction_when_input_gate_allows_candidate = 0x
 // called here, defined in game
 clear_room_grid_object_secondary = 0x0067E290; // type:func guess
 // called here, defined in game
-draw_ui_background_then_fixed_border_candidate = 0x006B9420; // type:func
+// src: BEHAVIOUR calls draw_menu_backdrop and draw_menu_border
+draw_menu_backdrop_and_border = 0x006B9420; // type:func
 // called here, defined in game
-initialize_actor_room_and_dispatch_matching_scene_placement_candidate = 0x006C6170; // type:func
+// src: BEHAVIOUR when the room matches, places by data kind, stores the id and refreshes the room transition
+Actor_PlaceFromRoomData = 0x006C6170; // type:func
 draw_single_stats_page = 0x008377A0; // type:func guess
 send_partner_near_enemy = 0x008327C0; // type:func guess
-take_item_into_slot = 0x00836C40; // type:func guess
+// src: BEHAVIOUR puts an item into a free item slot or Yoko's extra slots, discarding one of its own first when none is free
+Partner_TakeItem = 0x00836C40; // type:func
 find_link_route_via_adjacency = 0x008277E0; // type:func guess
 init_single_text_screen = 0x00836F70; // type:func guess
-draw_single_results_screen = 0x00837D00; // type:func guess
+// src: BEHAVIOUR it draws only the item list page (item share, five items with arrows, facts); run_results_screen_f2 runs the whole screen (review-52)
+draw_single_item_list_page = 0x00837D00; // type:func guess
 get_results_chapter_line = 0x00837FF0; // type:func guess
 draw_results_note = 0x00838070; // type:func guess
 get_results_note_text = 0x008381D0; // type:func guess
 draw_single_sprites = 0x00838260; // type:func guess
 draw_single_sprites_one_picture = 0x00838490; // type:func guess
 find_single_picture_index = 0x008386B0; // type:func guess
-get_single_cursor_frame = 0x00838710; // type:func guess
+// src: BEHAVIOUR it draws two sprite lists and advances the animation counter; every caller drops the result (review-52)
+draw_animated_cursor = 0x00838710; // type:func guess
 run_results_screen = 0x00837040; // type:func guess
 Player_RoomStartOwn = 0x006391E0; // type:func
+// src: BEHAVIOUR WeaponInfo per weapon kind
+gWeapons = 0x006E5940;
+// src: BEHAVIOUR partner AI rooms: places, routes, switches
+gPartnerRooms = 0x0084E2B0;
+// src: BEHAVIOUR the partner AI's buffers: a size and the links
+gPartnerBufs = 0x0084E2A0;
+// src: BEHAVIOUR SingleWork, the partner AI's work
+gPartnerWork = 0x0084E040;
+// src: BEHAVIOUR EnemySet+0x45 (include/enemy.h: dead)
+gEnemySetsDead = 0x0071A075;
+// src: BEHAVIOUR ItemInfo, indexed by an item's type
+gItemInfo = 0x00716980;
+// src: BEHAVIOUR code: logs an event id with two values; log_event_record logs the id alone; call site in gamedecl.h (review-49)
+Log_EventRecordWithValues = 0x0034B7D0; // type:func
+// src: BEHAVIOUR Partner_QueueAdLib reads, per situation, a row of eight chances (in 100), one per character
+gAdLibChance = 0x00839200;
+// src: BEHAVIOUR first byte of each three-byte entry Partner_QueueAdLib reads: the frames before the ad-lib is called
+gAdLibDelay = 0x008391D0;
+// src: BEHAVIOUR second byte of each three-byte entry: the ad-lib's number, stored for the talk code (Talk_Update)
+gAdLibNumber = 0x008391D1;
+// src: BEHAVIOUR third byte of each three-byte entry: a chance (in 100) in situations 0 to 4 and 9 to 11, a wish number in 5 to 8
+gAdLibExtra = 0x008391D2;
+// src: BEHAVIOUR Partner_RollObeyAdLib's chance (in 100) per character, 90 70 25 60 40 40 90 70
+gObeyPercent = 0x0023B908;
+// src: BEHAVIOUR the chance Partner_RollObeyAdLib uses when it may try once in each room, per character
+gObeyOncePerRoomPercent = 0x0023B910;
+// src: BEHAVIOUR Players_UpdateDanger (File 1) indexes it by character and NPC flag and tests the health level, virus level and status against its nine flags
+gDangerRules = 0x00838CD0;
+// src: BEHAVIOUR its text: "S=%3d / R=%3d", printed on the offline session's debug line
+gSingleSentReceivedFmt = 0x0083B080;
+// src: BEHAVIOUR its text: "FLAG %d , SIZE %d (%d)", printed on the offline session's debug line
+gSingleFlagSizeFmt = 0x0083B090;
+// src: BEHAVIOUR its text: "%d %d %d %d", printed with the four bytes of a room's flag entry
+gSingleFourNumbersFmt = 0x0083B0A8;
+// src: BEHAVIOUR its text: "***"
+gSingleStarsMsg = 0x0083B0B8;
+// src: BEHAVIOUR its text: "AQ buff full (%d)"
+gSingleAqBufferFullFmt = 0x0083B150;
+// src: BEHAVIOUR its text: "!!Send data full (%d)!!"
+gSingleSendDataFullFmt = 0x0083B170;
+// src: BEHAVIOUR its text: "!!PL DATA full (%d)!!"
+gSinglePlayerDataFullFmt = 0x0083B190;
+// src: BEHAVIOUR func_00820200 keeps the largest value of the frame's byte count (unk28) in it and prints it as the third number of the SIZE line
+gSingleLargestFrameSize = 0x0023C25C;
+// src: BEHAVIOUR func_00820200 adds 1.0 to it each frame while the session runs and stores it in frames2
+gSingleFrameCounter = 0x0023C260;
+// src: BEHAVIOUR body: same with integer x-z points; called by Zone_Contains and Zone_CheckFloorSwitches
+Polygon_ContainsPointInt = 0x00340940; // type:func
+// src: BEHAVIOUR body: inside the 4 point polygon or within r of an edge
+Polygon_IsPointInsideOrNear = 0x00340DB0; // type:func
+// src: BEHAVIOUR body: atan2(dx, dz) of two points; twin of get_pitch_between_points, called by the environment-map and view code (review-49)
+get_yaw_between_points = 0x00340140; // type:func
+// src: BEHAVIOUR clears the offline session's state, sets the three flag tables to 0xFF and gives each message queue its buffer (review-52)
+reset_offline_session = 0x00820080; // type:func
+// src: BEHAVIOUR reads itmsg.dat, itmsg%03d.dat and spitem.dat into the item message buffers and the map; State comes from gGame flags
+load_item_message_files = 0x006AB4E0; // type:func

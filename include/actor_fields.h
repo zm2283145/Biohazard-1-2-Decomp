@@ -4,7 +4,7 @@
     s8 visible;                      /* 0x001 */
     /* 0x002: 0 player character, 1 NPC, 2 enemy, 6 and 7 effects, 9 the thing of an item */
     u8 type;
-    u8 kind;                         /* 0x003: a player's number, an NPC's model type, an enemy's type (D_00357500) */
+    u8 kind;                         /* 0x003: a player's number, an NPC's model type, an enemy's type (gThingKinds) */
     u8 unk_4;                        /* 0x004: (enemies) from its set's unk46; per type it picks a table of handlers */
     u8 unk5;                         /* 0x005: (enemies) from its set's unk47; as unk4 */
     u8 index;                        /* 0x006: its place in its pool */
@@ -60,7 +60,7 @@
     u8 hitMotion;                    /* 0x13E: which reaction (the name is a guess) */
     u8 hitPending;                   /* 0x13F: it has a hit to answer */
     u8 hitStrength;                  /* 0x140: 0 to 2: row of the reaction motions */
-    u8 hitKind;                      /* 0x141: row of D_006F74F0 */
+    u8 hitKind;                      /* 0x141: row of gHitEffects */
     u8 hitWeapon;                    /* 0x142: the kind of weapon that hit it */
     u8 hitFlags;                     /* 0x143: 8: no damage; 1, 0x40 other */
     u8 unk144[0x4];
@@ -105,7 +105,9 @@
     MotionTrack motionTracks[12];    /* 0x1E4: its motions, blended; [0] is the main one */
     MotionTrack motionTracks2[12];   /* 0x364: the second copy, for the motion being blended in */
     f32 rootMove[3];                 /* 0x4E4: its motion's own move this frame */
-    u8 unk4F0[0x24];
+    u8 unk4F0[24];
+    f32 unk508;                      /* 0x508 / 0x508 */
+    u8 unk50C[8];
     /* 0x514: its motion sets (characters: shared, player's and own; enemies: [2] is the type's, EnemyMotions) */
     union {
         void *motions[3];
@@ -113,7 +115,7 @@
     };
     s16 motion;                      /* 0x520: the motion it plays */
 #ifdef VERSION_F1
-    u8 unk522[0x2];
+    s16 unk_522;                     /* 0x522 */
 #endif
     s8 layerCount;                   /* 0x524 / 0x522: how many of layers it uses */
     u8 unk525[VER(0x3, 0x1)];
@@ -160,5 +162,6 @@
     u8 unkAD2[0x2];
     u8 reactionPending;              /* 0xAD4 */
     u8 reaction;                     /* 0xAD5: which (D_006DDA80) */
-    u8 unkAD6[0x16];
+    u8 unkAD6[20];
+    s16 unkAEA;                      /* 0xAEA / 0xAEA */
     u8 unk_AEC[0x30];                /* 0xAEC */

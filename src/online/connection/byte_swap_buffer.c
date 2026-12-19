@@ -4,7 +4,8 @@
    contributors; LICENSES/borrowed-mh1.txt): src/main/net/cngmsg07.c. */
 #include "capcom/types_4.h"
 
-/* Reverses the order of n bytes in a buffer. */
+/* Reverses the order of n bytes in a buffer.
+   Both games. */
 // src: MH1 0x0022C9E0
 void swapb(u8 *buf, int n) {
     int i = 0;

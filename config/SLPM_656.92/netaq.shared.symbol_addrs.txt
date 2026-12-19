@@ -9,44 +9,61 @@ sync_host_sub = 0x007D2760; // type:func
 route_outgoing_gameplay_message = 0x007D28A0; // type:func guess
 coalesce_outgoing_peer_message = 0x007D2AC0; // type:func guess
 flush_peer_message_accumulators = 0x007D2D00; // type:func guess
-apply_aligned_bundled_gameplay_updates = 0x007D2ED0; // type:func guess
+// src: BEHAVIOUR body: walks the messages a packet bundles, each padded to a word, and hands each on
+unpack_bundled_messages = 0x007D2ED0; // type:func guess
 func_00820F20 = 0x007D2F60; // type:func
 func_00820F30 = 0x007D2F70; // type:func
-emit_changed_room_owner_rows = 0x007D2F80; // type:func guess
-apply_received_room_owner_row_deltas = 0x007D30F0; // type:func guess
+// src: BEHAVIOUR body: sends message 4 with the entries of D_00825410 that differ from the snapshot D_00825610
+send_room_table_changes = 0x007D2F80; // type:func guess
+// src: BEHAVIOUR body: sets the four player bytes of each room a message names
+apply_room_table_update = 0x007D30F0; // type:func guess
 func_008214A0 = 0x007D34C0; // type:func
 func_008214F0 = 0x007D3560; // type:func
 func_00821570 = 0x007D35E0; // type:func
 func_00821590 = 0x007D3600; // type:func
-dispatch_authority_checked_peer_action = 0x007D36E0; // type:func guess
-send_local_actor_transform_to_peer_candidate = 0x007D38C0; // type:func guess
+// src: BEHAVIOUR body: kinds 1-6 reserve, release, claim and count shared room objects for the player and answer; call site in item_request_f2.c (review-53)
+handle_shared_object_request = 0x007D36E0; // type:func guess
+// src: BEHAVIOUR body: sends message 2: this console's player's position, its short at 0x92 and an argument
+send_my_position = 0x007D38C0; // type:func guess
 count_nonempty_peer_roster_slots = 0x007D39F0; // type:func guess
-publish_peer_roster_prefix_and_count = 0x007D3A40; // type:func guess
-reset_network_overlay_state = 0x007D3AD0; // type:func guess
+// src: BEHAVIOUR body: copies the first n roster entries into the boot info and clears the rest; call site func_8219F0 in room_change_2.c (review-53)
+save_players_to_boot_info = 0x007D3A40; // type:func guess
+// src: BEHAVIOUR body: clears the AQ state, the player tables and the pending message lists
+reset_aq_session_state = 0x007D3AD0; // type:func guess
 func_00821B50 = 0x007D3BA0; // type:func
 init_AQWork = 0x007D3D00; // type:func
 start_online_session = 0x007D4370; // type:func guess
 poll_session_up = 0x007D43A0; // type:func guess
-copy_item_table = 0x007D44E0; // type:func guess
-run_net_command = 0x007D4530; // type:func guess
-drain_nine_channel_receive_descriptors = 0x007D4700; // type:func guess
+// src: BEHAVIOUR body: copies the 128 x 4 byte room player table D_00825810 into D_00825610 and D_00825410
+copy_room_table_to_snapshots = 0x007D44E0; // type:func guess
+// src: BEHAVIOUR body: only calls CngNetAQcommandExec, which returns the next command due from a sender's list
+get_next_received_command = 0x007D4530; // type:func guess
+// src: BEHAVIOUR body: takes one received block for each of the nine other senders and hands it on
+process_received_messages = 0x007D4700; // type:func guess
 func_00822760 = 0x007D4860; // type:func
 enqueue_outgoing_net_message = 0x007D4900; // type:func guess
-publish_connected_peer_prefix_flags = 0x007D4A40; // type:func guess
-configure_network_backend_mode_1_11 = 0x007D4B20; // type:func guess
+// src: BEHAVIOUR body: sets flag bytes 0x38+i for the players the library says joined and clears the rest of the four; call site func_822940 in room_change_2.c (review-53)
+refresh_joined_player_flags = 0x007D4A40; // type:func guess
+// src: BEHAVIOUR body: CngNetPS2ModuleBootInitialize(1, 11); call sites in title_wait_f2.c and boottask_f2.c (review-53)
+configure_network_backend = 0x007D4B20; // type:func guess
 clamp_time_value = 0x007D4EF0; // type:func guess
 set_session_time_clamped = 0x007D4F10; // type:func guess
-func_00822DA0 = 0x007D4F50; // type:func
+// src: BEHAVIOUR body: returns D_0023C288 and D_0023C284, the two times set_session_time_clamped and clamp_time_value store
+get_stored_times = 0x007D4F50; // type:func
 func_00822DC0 = 0x007D4F70; // type:func
-func_00822DD0 = 0x007D4F80; // type:func
+// src: BEHAVIOUR body: counts the lines of the 16-byte result records the way get_result_text_line does: 1 for kind 1, D_00824640[id] for kind 2
+count_result_record_lines = 0x007D4F80; // type:func
 get_result_text_line = 0x007D4FF0; // type:func guess
 format_aq_record_text = 0x007D5140; // type:func guess
 func_00823050 = 0x007D5200; // type:func
 copy_record_label_one_line = 0x007D6650; // type:func guess
-func_00824140 = 0x007D6990; // type:func
-count_nonempty_network_identity_entries = 0x007D6D60; // type:func guess
+// src: BEHAVIOUR body: copies a shop slot's code, coded, name and 0x10 bytes out, returns its flag; call site in end_of_netwk_short.c (review-53)
+read_shop_slot = 0x007D6990; // type:func
+// src: BEHAVIOUR body: counts the rows of the table of 50 whose used byte is 0, so free rows; the old name said the opposite
+count_free_name_rows = 0x007D6D60; // type:func guess
 lookup_session_name = 0x007D6DA0; // type:func guess
-set_lb_shop_entry_flag = 0x007D6E40; // type:func guess
+// src: BEHAVIOUR body: sets byte 3 of the slot whose id byte is id to 1
+set_shop_slot_flag = 0x007D6E40; // type:func guess
 func_008244F0 = 0x007D6EA0; // type:func
 recv_buf_adrs = 0x007D6F30;
 recv_buf_one = 0x007D6F60;
@@ -69,7 +86,8 @@ D_00825610 = 0x007D7890;
 D_00825810 = 0x007D7A90;
 D_00825A10 = 0x007D7C90;
 D_00825CC0 = 0x007D7F40;
-D_00825CF0 = 0x007D7F70;
+// src: BEHAVIOUR aq_msg.c declares it as AQSTATE; reset_network_overlay_state clears it ('the AQ session's state, player tables and message lists')
+gAqState = 0x007D7F70;
 D_00825CF3 = 0x007D7F73;
 D_00825CF4 = 0x007D7F74;
 D_00825CF5 = 0x007D7F75;
@@ -90,24 +108,29 @@ D_008B4BB4 = 0x00866E34;
 D_008B4BB5 = 0x00866E35;
 D_008B4C40 = 0x00866EC0;
 D_008B910C = 0x0086BDBC;
-D_0035E270 = 0x0035FA80;
+// src: BEHAVIOUR MH1-SYM CNFile (2 paired instructions, high); the table of 50 friend names saved with the account: memcpy 0x960, memset 0x1BEC
+CNFile = 0x0035FA80;
 Map_FindLabel = 0x00594740;
 Net_RecvFlagMsg = 0x0065CCD0;
 func_0064D140 = 0x0065DE20;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 D_002F88B6 = 0x00308076;
-D_0048BF7D = 0x004912BD;
+// src: BEHAVIOUR GameState+0x1D: our player number, indexes the players
+gGamePlayerNo = 0x004912BD;
 D_0048C029 = 0x0049136D;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
-D_00476DD0 = 0x0047BD30;
+// src: BEHAVIOUR the player structs, indexed by player number
+gPlayers = 0x0047BD30;
 // File 2 twins of File 1's AQ functions (online branch)
 func_00821400 = 0x007D3430; // type:func
 apply_addressed_peer_actor_transform = 0x007D3950; // type:func guess
 func_008212F0 = 0x007D3320; // type:func
-remove_actor_from_owner_row = 0x007D3640; // type:func guess
+// src: BEHAVIOUR body: takes the player out of the list of its room in D_00825810 and closes the gap
+remove_player_from_room = 0x007D3640; // type:func guess
 receive_session_packets = 0x007D4540; // type:func guess
 func_00822180 = 0x007D41D0; // type:func
-func_008229F0 = 0x007D4AF0; // type:func
+// src: BEHAVIOUR body: CngNetAQSessionExit_online and clears the session flags; call site in boottask_f2.c (review-53)
+leave_online_session = 0x007D4AF0; // type:func
 func_008229C0 = 0x007D4AC0; // type:func
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 CngNetAQSessionExit = 0x001CBCA0;
@@ -136,7 +159,8 @@ func_00823FF0 = 0x007D6830; // type:func
 D_00358F00 = 0x0035A080;
 D_008B4BB1 = 0x00866E31;
 D_008B4BB2 = 0x00866E32;
-D_0048BF60 = 0x004912A0;
+// src: BEHAVIOUR include/game.h GameState at this address
+gGame = 0x004912A0;
 
 // File 2 twin of File 1's session step with its debug display (online run 9)
 func_00821D60 = 0x007D3DB0; // type:func

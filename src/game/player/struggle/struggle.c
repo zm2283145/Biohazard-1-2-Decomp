@@ -54,7 +54,7 @@ extern s8 D_006E7840[];
 extern s8 D_006E78C8[];
 extern s8 D_006E7870[];
 extern s8 D_006E7868[];
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 extern s8 D_006E78D8[];
 extern s8 D_006E78B8[];
 extern s8 D_006E78B0[];
@@ -65,12 +65,13 @@ void remap_item_content(DrawObjFull *o, s32 a, s32 b);
 void Char_RunAction(DrawObjFull *o);
 s8 reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(DrawObjFull *o);
 
-/* Runs a character's action 5 by its step, unless a motion change is pending. */
+/* Runs a character's action 5 by its step, unless a motion change is pending.
+   File 1 only. */
 s32 actor_action_five_primary_dispatch(DrawObjFull *o) {
     s32 r;
 
     if ((r = Char_TakeMotionChange(o)) != 0) {
-        o->unkBA4 |= 4;
+        o->flags |= 4;
         return r;
     }
     if (is_locally_controlled_actor(o) == 1) {
@@ -129,12 +130,13 @@ s32 actor_action_five_primary_dispatch(DrawObjFull *o) {
     }
 }
 
-/* In sub-step 0, turns the special item in hand into what it becomes; returns 0. */
+/* In sub-step 0, turns the special item in hand into what it becomes; returns 0.
+   Both games. */
 s32 actor_action_three_state64_resource_adapter(DrawObjFull *o) {
     /* match: a one-case switch gives the original's beq-over-jump layout; an if gives a short branch. */
     switch (o->act[2]) {
     case 0:
-        remap_item_content(o, 0, o->unkC7C);
+        remap_item_content(o, 0, o->handItem);
         break;
     }
     return 0;
@@ -142,18 +144,19 @@ s32 actor_action_three_state64_resource_adapter(DrawObjFull *o) {
 
 /* Action 5 control: step 0 loads the button-mash count (0xCDD) from D_006E7840 and marks whether only 1 health was
    left; steps 2 to 4 lower it. Unless marked, once it is used up in step 4, step 5 follows. In step 7 a held button
-   past the motion's cancel frame ends the action. Returns 1 on either change. */
+   past the motion's cancel frame ends the action. Returns 1 on either change.
+   File 1 only. */
 s32 service_action_five_metric_variant_71b990_and_recovery_state_seven(DrawObjFull *o) {
     u8 flags;
 
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E7840[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E7840[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     case 2:
@@ -161,9 +164,9 @@ s32 service_action_five_metric_variant_71b990_and_recovery_state_seven(DrawObjFu
         reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
         break;
     case 4:
-        if (!(o->unkBA4 & 0x200)) {
+        if (!(o->flags & 0x200)) {
             if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0) {
-                if (o->unk544 > 1) {
+                if (o->hp > 1) {
                     o->act[2] = 5;
                     serialize_actor_state_message_candidate(o, 1);
                     return 1;
@@ -172,10 +175,10 @@ s32 service_action_five_metric_variant_71b990_and_recovery_state_seven(DrawObjFu
         }
         break;
     case 7:
-        flags = o->unkCE2;
+        flags = o->motionPassed;
         if ((flags & 0x80) && (flags & 0x40)) {
-            o->unk31[1] = D_0030659C[0] ? 0x1E : 0x3C;
-            o->unkCE2 |= 0x20;
+            o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;
+            o->motionPassed |= 0x20;
             ENTER_ACTION_ONE(o, 0);
             Char_SaveStart(o);
             Char_RunAction(o);
@@ -186,18 +189,19 @@ s32 service_action_five_metric_variant_71b990_and_recovery_state_seven(DrawObjFu
     return 0;
 }
 
-/* The same with the counts in D_006E7868, ending from step 8. */
+/* The same with the counts in D_006E7868, ending from step 8.
+   File 1 only. */
 s32 service_action_five_metric_71b9b8_and_recovery_state_eight(DrawObjFull *o) {
     u8 flags;
 
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E7868[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E7868[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     case 2:
@@ -205,9 +209,9 @@ s32 service_action_five_metric_71b9b8_and_recovery_state_eight(DrawObjFull *o) {
         reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
         break;
     case 4:
-        if (!(o->unkBA4 & 0x200)) {
+        if (!(o->flags & 0x200)) {
             if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0) {
-                if (o->unk544 > 1) {
+                if (o->hp > 1) {
                     o->act[2] = 5;
                     serialize_actor_state_message_candidate(o, 1);
                     return 1;
@@ -216,10 +220,10 @@ s32 service_action_five_metric_71b9b8_and_recovery_state_eight(DrawObjFull *o) {
         }
         break;
     case 8:
-        flags = o->unkCE2;
+        flags = o->motionPassed;
         if ((flags & 0x80) && (flags & 0x40)) {
-            o->unk31[1] = D_0030659C[0] ? 0x1E : 0x3C;
-            o->unkCE2 |= 0x20;
+            o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;
+            o->motionPassed |= 0x20;
             ENTER_ACTION_ONE(o, 0);
             Char_SaveStart(o);
             Char_RunAction(o);
@@ -230,18 +234,19 @@ s32 service_action_five_metric_71b9b8_and_recovery_state_eight(DrawObjFull *o) {
     return 0;
 }
 
-/* The same with the counts in D_006E7870, ending from step 7. */
+/* The same with the counts in D_006E7870, ending from step 7.
+   File 1 only. */
 s32 service_action_five_metric_71b9c0_and_recovery_state_seven(DrawObjFull *o) {
     u8 flags;
 
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E7870[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E7870[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     case 2:
@@ -249,9 +254,9 @@ s32 service_action_five_metric_71b9c0_and_recovery_state_seven(DrawObjFull *o) {
         reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
         break;
     case 4:
-        if (!(o->unkBA4 & 0x200)) {
+        if (!(o->flags & 0x200)) {
             if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0) {
-                if (o->unk544 > 1) {
+                if (o->hp > 1) {
                     o->act[2] = 5;
                     serialize_actor_state_message_candidate(o, 1);
                     return 1;
@@ -260,10 +265,10 @@ s32 service_action_five_metric_71b9c0_and_recovery_state_seven(DrawObjFull *o) {
         }
         break;
     case 7:
-        flags = o->unkCE2;
+        flags = o->motionPassed;
         if ((flags & 0x80) && (flags & 0x40)) {
-            o->unk31[1] = D_0030659C[0] ? 0x1E : 0x3C;
-            o->unkCE2 |= 0x20;
+            o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;
+            o->motionPassed |= 0x20;
             ENTER_ACTION_ONE(o, 0);
             Char_SaveStart(o);
             Char_RunAction(o);
@@ -275,50 +280,53 @@ s32 service_action_five_metric_71b9c0_and_recovery_state_seven(DrawObjFull *o) {
 }
 
 /* Action 5 control: step 0 loads the button-mash count (0xCDD) from D_006E7878 and marks (0xBA4 & 0x200) whether
-   only 1 health was left; returns 0. */
+   only 1 health was left; returns 0.
+   File 1 only. */
 s32 initialize_action_five_metric_from_71b9c8_and_latch_544_one_flag(DrawObjFull *o) {
     /* match: a one-case switch gives the original's beq-over-jump layout; an if gives a short branch. */
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E7878[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E7878[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     }
     return 0;
 }
 
-/* The same with the counts in D_006E7880. */
+/* The same with the counts in D_006E7880.
+   File 1 only. */
 s32 initialize_action_five_metric_from_71b9d0_and_latch_544_one_flag(DrawObjFull *o) {
     /* match: a one-case switch gives the original's beq-over-jump layout; an if gives a short branch. */
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E7880[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E7880[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     }
     return 0;
 }
 
-/* The same with the counts in D_006E78A0, without a step that ends the action here. */
+/* The same with the counts in D_006E78A0, without a step that ends the action here.
+   File 1 only. */
 s32 service_action_five_metric_71b9f0_until_state_five_publication(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E78A0[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E78A0[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     case 2:
@@ -326,9 +334,9 @@ s32 service_action_five_metric_71b9f0_until_state_five_publication(DrawObjFull *
         reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
         break;
     case 4:
-        if (!(o->unkBA4 & 0x200)) {
+        if (!(o->flags & 0x200)) {
             if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0) {
-                if (o->unk544 > 1) {
+                if (o->hp > 1) {
                     o->act[2] = 5;
                     serialize_actor_state_message_candidate(o, 1);
                     return 1;
@@ -340,33 +348,35 @@ s32 service_action_five_metric_71b9f0_until_state_five_publication(DrawObjFull *
     return 0;
 }
 
-/* The same with the counts in D_006E78A8. */
+/* The same with the counts in D_006E78A8.
+   File 1 only. */
 s32 initialize_action_five_metric_from_71b9f8_and_latch_544_one_flag(DrawObjFull *o) {
     /* match: a one-case switch gives the original's beq-over-jump layout; an if gives a short branch. */
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E78A8[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E78A8[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     }
     return 0;
 }
 
-/* The same with the counts in D_006E78B0. */
+/* The same with the counts in D_006E78B0.
+   File 1 only. */
 s32 service_action_five_metric_71ba00_until_state_five_publication(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E78B0[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E78B0[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     case 2:
@@ -374,9 +384,9 @@ s32 service_action_five_metric_71ba00_until_state_five_publication(DrawObjFull *
         reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
         break;
     case 4:
-        if (!(o->unkBA4 & 0x200)) {
+        if (!(o->flags & 0x200)) {
             if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0) {
-                if (o->unk544 > 1) {
+                if (o->hp > 1) {
                     o->act[2] = 5;
                     serialize_actor_state_message_candidate(o, 1);
                     return 1;
@@ -388,16 +398,17 @@ s32 service_action_five_metric_71ba00_until_state_five_publication(DrawObjFull *
     return 0;
 }
 
-/* The same with the counts in D_006E78B8. */
+/* The same with the counts in D_006E78B8.
+   File 1 only. */
 s32 service_action_five_metric_71ba08_until_state_five_publication(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E78B8[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E78B8[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     case 2:
@@ -405,9 +416,9 @@ s32 service_action_five_metric_71ba08_until_state_five_publication(DrawObjFull *
         reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
         break;
     case 4:
-        if (!(o->unkBA4 & 0x200)) {
+        if (!(o->flags & 0x200)) {
             if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0) {
-                if (o->unk544 > 1) {
+                if (o->hp > 1) {
                     o->act[2] = 5;
                     serialize_actor_state_message_candidate(o, 1);
                     return 1;
@@ -419,18 +430,19 @@ s32 service_action_five_metric_71ba08_until_state_five_publication(DrawObjFull *
     return 0;
 }
 
-/* The same with the counts in D_006E78C8, ending from step 6. */
+/* The same with the counts in D_006E78C8, ending from step 6.
+   File 1 only. */
 s32 service_action_five_metric_71ba18_and_recovery_state_six(DrawObjFull *o) {
     u8 flags;
 
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E78C8[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E78C8[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     case 2:
@@ -438,9 +450,9 @@ s32 service_action_five_metric_71ba18_and_recovery_state_six(DrawObjFull *o) {
         reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
         break;
     case 4:
-        if (!(o->unkBA4 & 0x200)) {
+        if (!(o->flags & 0x200)) {
             if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0) {
-                if (o->unk544 > 1) {
+                if (o->hp > 1) {
                     o->act[2] = 5;
                     serialize_actor_state_message_candidate(o, 1);
                     return 1;
@@ -449,10 +461,10 @@ s32 service_action_five_metric_71ba18_and_recovery_state_six(DrawObjFull *o) {
         }
         break;
     case 6:
-        flags = o->unkCE2;
+        flags = o->motionPassed;
         if ((flags & 0x80) && (flags & 0x40)) {
-            o->unk31[1] = D_0030659C[0] ? 0x1E : 0x3C;
-            o->unkCE2 |= 0x20;
+            o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;
+            o->motionPassed |= 0x20;
             ENTER_ACTION_ONE(o, 0);
             Char_SaveStart(o);
             Char_RunAction(o);
@@ -463,16 +475,17 @@ s32 service_action_five_metric_71ba18_and_recovery_state_six(DrawObjFull *o) {
     return 0;
 }
 
-/* The same with the counts in D_006E78D8. */
+/* The same with the counts in D_006E78D8.
+   File 1 only. */
 s32 service_action_five_metric_71ba28_until_state_five_publication(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
-        o->unkBA4 &= ~0x800000;
-        o->unkCDD = D_006E78D8[o->unkB98];
-        if (o->unk544 == 1) {
-            o->unkBA4 |= 0x200;
+        o->flags &= ~0x800000;
+        o->unkCDD = D_006E78D8[o->character];
+        if (o->hp == 1) {
+            o->flags |= 0x200;
         } else {
-            o->unkBA4 &= ~0x200;
+            o->flags &= ~0x200;
         }
         break;
     case 2:
@@ -480,9 +493,9 @@ s32 service_action_five_metric_71ba28_until_state_five_publication(DrawObjFull *
         reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o);
         break;
     case 4:
-        if (!(o->unkBA4 & 0x200)) {
+        if (!(o->flags & 0x200)) {
             if (reduce_actor_cdd_low_seven_bit_metric_preserving_high_bit_candidate(o) <= 0) {
-                if (o->unk544 > 1) {
+                if (o->hp > 1) {
                     o->act[2] = 5;
                     serialize_actor_state_message_candidate(o, 1);
                     return 1;

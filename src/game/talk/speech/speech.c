@@ -11,7 +11,7 @@
 #include "gamedecl.h"
 #include "vu0.h"
 
-/* The character's talk entries (Talk_GetEntry: id, then kind); D_007194C0 seen from here. */
+/* The character's talk entries (Talk_GetEntry: id, then kind); gTalkWork seen from here. */
 typedef struct {
     s16 id;             /* 0x0: (negative: none) */
     s8 kind;            /* 0x2 */
@@ -81,16 +81,16 @@ typedef struct {
     s16 b;
 } Pair16;
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern u32 D_0023BE14;          /* players */
-extern Npc *D_0023BE04;
+extern Npc *gNpcList;
 extern s16 D_006EF7B0[];
-extern Ctrl D_003063E0;
+extern Ctrl gMenuPad;
 extern u8 D_0023AFA8[8];
 extern u8 D_0023AFB0[8];
 extern DrawObjFull *D_00719578[];   /* the player talking */
 extern DrawObjFull *D_00719574[];   /* the NPC talking */
-extern TalkWork D_007194C0;
+extern TalkWork gTalkWork;
 extern s32 *D_00719EB8[5];      /* per speech slot: its entries' offsets */
 extern s32 *D_00719ECC[5];      /* the same, the other set */
 extern u8 D_00719EF4[];         /* per character: its speech slot */
@@ -133,7 +133,8 @@ void deactivate_queued_messages_by_text(u8 *buf);
 void create_priority1_text_message_alpha(s32 x, s32 y, s32 timer, s32 size, u8 *text, u8 alpha);
 
 /* Whether our player p asks for an ad-lib this frame (L2 or a right-stick direction), and
-   which (the second set while R1 is held; online, not the 0x82 one). */
+   which (the second set while R1 is held; online, not the 0x82 one).
+   File 1 only. */
 s32 Talk_CheckInput(DrawObjFull *p) {
     s32 r;
     u32 dir;
@@ -142,21 +143,21 @@ s32 Talk_CheckInput(DrawObjFull *p) {
         return 0;
     }
     r = 0;
-    if (D_003063E0.pressed & 0x2000) {
+    if (gMenuPad.pressed & 0x2000) {
         r = 1;
         dir = 4;
         p->talk = r;
-    } else if (D_003063E0.pressed & 0xF00000) {
+    } else if (gMenuPad.pressed & 0xF00000) {
         r = 1;
-        dir = (u32)(u16)(D_003063E0.langle + 0x2000) >> 14;
+        dir = (u32)(u16)(gMenuPad.langle + 0x2000) >> 14;
         p->talk = r;
     }
     if (p->talk != 0) {
-        if (D_003063E0.cur & 0x80) {
+        if (gMenuPad.cur & 0x80) {
             p->talkCmd = D_0023AFB0[dir];
         } else {
             p->talkCmd = D_0023AFA8[dir];
-            if (is_idle() == 1 && p->talkCmd == 0x82) {
+            if (is_session_offline() == 1 && p->talkCmd == 0x82) {
                 p->talkCmd = 0;
                 r = 0;
             }
@@ -167,23 +168,24 @@ s32 Talk_CheckInput(DrawObjFull *p) {
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* Each frame: our player (online: each) asks to talk or not (a computer partner by its unk1098),
-   then the kind-3 entries, every character's talking, and the speeches. */
+   then the kind-3 entries, every character's talking, and the speeches.
+   File 1 only. */
 void Talk_Update(void) {
     DrawObjFull *p;
     Npc *n;
     u32 i;
     s8 v;
 
-    if (is_idle() == 0) {
-        p = &D_00476DD0[D_0048BF60.unk1D];
-        if (Talk_CheckInput(p) == 0 && (FIELD(&D_0048BF60, u32, 0xC0) & 0x100)) {
-            D_00476DD0[D_0048BF60.unk1D].talk = 1;
-            D_00476DD0[D_0048BF60.unk1D].talkCmd = 0;
+    if (is_session_offline() == 0) {
+        p = &gPlayers[gGame.playerNo];
+        if (Talk_CheckInput(p) == 0 && (FIELD(&gGame, u32, 0xC0) & 0x100)) {
+            gPlayers[gGame.playerNo].talk = 1;
+            gPlayers[gGame.playerNo].talkCmd = 0;
         }
     } else {
-        for (i = 0, p = D_00476DD0; i < D_0023BE14; i++, p++) {
+        for (i = 0, p = gPlayers; i < D_0023BE14; i++, p++) {
             if (p->kind == 0) {
-                if (Talk_CheckInput(p) == 0 && (FIELD(&D_0048BF60, u32, 0xC0) & 0x100)) {
+                if (Talk_CheckInput(p) == 0 && (FIELD(&gGame, u32, 0xC0) & 0x100)) {
                     p->talk = 1;
                     p->talkCmd = 0;
                 }
@@ -200,18 +202,18 @@ void Talk_Update(void) {
         }
     }
     Talk_RunKind3();
-    if (is_idle() == 1) {
-        for (i = 0, p = D_00476DD0; i < D_0023BE14; i++, p++) {
+    if (is_session_offline() == 1) {
+        for (i = 0, p = gPlayers; i < D_0023BE14; i++, p++) {
             Talk_UpdateChar(p);
             Talk_SayPicked(p);
         }
     } else {
-        Talk_UpdateChar(&D_00476DD0[D_0048BF60.unk1D]);
-        for (i = 0, p = D_00476DD0; i < D_0023BE14; i++, p++) {
+        Talk_UpdateChar(&gPlayers[gGame.playerNo]);
+        for (i = 0, p = gPlayers; i < D_0023BE14; i++, p++) {
             Talk_SayPicked(p);
         }
     }
-    for (n = D_0023BE04; n != NULL; n = n->next) {
+    for (n = gNpcList; n != NULL; n = n->next) {
         Talk_UpdateChar((DrawObjFull *)n);
         Talk_SayPicked((DrawObjFull *)n);
     }
@@ -219,32 +221,35 @@ void Talk_Update(void) {
     Talk_CountSaid();
 }
 
-/* The one talking (which: 1 the player, 2 the NPC) as model, when its 0xDC7 >= 0 is a. */
+/* The one talking (which: 1 the player, 2 the NPC) as model, when its 0xDC7 >= 0 is a.
+   Both games. */
 void *Talk_FindTalker(s32 a, s32 model, s32 which) {
     DrawObjFull *o;
 
     if (which & 1) {
         o = D_00719578[0];
-        if (o != NULL && (o->unkDC7 >= 0) == a && o->unkDC2 == model) {
+        if (o != NULL && (o->listenerPlayer >= 0) == a && o->listener == model) {
             return o;
         }
     }
     if (which & 2) {
         o = D_00719574[0];
-        if (o != NULL && (o->unkDC7 >= 0) == a && o->unkDC2 == model) {
+        if (o != NULL && (o->listenerPlayer >= 0) == a && o->listener == model) {
             return o;
         }
     }
     return NULL;
 }
 
-/* Read through a call so the value is added last. */
+/* Read through a call so the value is added last.
+   File 1 only. */
 static inline s32 S32Val(s32 v) {
     return v;
 }
 
 /* Talk entry i of character who (8: the room's own, slot 4), from the room's speech data.
-   (Static: its caller keeps a value in a register it does not touch.) */
+   (Static: its caller keeps a value in a register it does not touch.)
+   File 1 only. */
 static TalkEntry *Talk_GetEntry(s32 who, s32 i, s32 alt) {
     s32 *tbl;
     TalkEntry *r;
@@ -260,7 +265,7 @@ static TalkEntry *Talk_GetEntry(s32 who, s32 i, s32 alt) {
         } else if ((who = tbl[i]) == 0) {
             r = NULL;
         } else {
-            r = (TalkEntry *)((s32)D_00306590.speech + 0x50000 + who);
+            r = (TalkEntry *)((s32)gOptions.speech + 0x50000 + who);
         }
     } else {
         who = D_00719EF4[who];
@@ -274,7 +279,7 @@ static TalkEntry *Talk_GetEntry(s32 who, s32 i, s32 alt) {
         } else if ((i = tbl[i]) == 0) {
             r = NULL;
         } else {
-            r = (TalkEntry *)((s32)D_00306590.speech + 0x6000 + who * 0x12800 + S32Val(i));
+            r = (TalkEntry *)((s32)gOptions.speech + 0x6000 + who * 0x12800 + S32Val(i));
         }
     }
     return r;
@@ -282,7 +287,8 @@ static TalkEntry *Talk_GetEntry(s32 who, s32 i, s32 alt) {
 
 /* Whether talk entry e may be said by p: its conditions (anded or ored as e->ops say), not
    blocked by its entry for p's character, and (unk3 2) not said to this player before; the
-   kind's slot gets e->id + 1 then, else 0. */
+   kind's slot gets e->id + 1 then, else 0.
+   File 1 only. */
 void Talk_CheckEntry(DrawObjFull *p, TalkEntry *e) {
     TalkEntry *c;
     s32 i;
@@ -302,7 +308,7 @@ void Talk_CheckEntry(DrawObjFull *p, TalkEntry *e) {
         }
     }
     if (p->type == 0) {
-        c = Talk_GetEntry(p->unkB98, e->id, 1);
+        c = Talk_GetEntry(p->character, e->id, 1);
     } else {
         c = Talk_GetEntry(8, e->id, 1);
     }
@@ -314,35 +320,37 @@ void Talk_CheckEntry(DrawObjFull *p, TalkEntry *e) {
             ok = 0;
         }
     }
-    if (e->unk3 == 2 && p->unkDC7 < 0 && p->unkDC2 >= 0 && (e->unk2C & (1 << p->unkDC2))) {
+    if (e->unk3 == 2 && p->listenerPlayer < 0 && p->listener >= 0 && (e->unk2C & (1 << p->listener))) {
         ok = 0;
     }
     if (ok == 0) {
-        D_007194C0.unkC4[e->kind] = 0;
+        gTalkWork.unkC4[e->kind] = 0;
     } else {
-        D_007194C0.unkC4[e->kind] = e->id + 1;
+        gTalkWork.unkC4[e->kind] = e->id + 1;
     }
 }
 
-/* Runs our character's kind-3 talk entries. */
+/* Runs our character's kind-3 talk entries.
+   File 1 only. */
 void Talk_RunKind3(void) {
     TalkEntry *e;
     s32 i;
 
-    D_007194C0.unkE4[0] = -1;
+    gTalkWork.unkE4[0] = -1;
     for (i = 0; i < 5000; i++) {
-        e = Talk_GetEntry(D_00476DD0[D_0048BF60.unk1D].unkB98, i, 0);
+        e = Talk_GetEntry(gPlayers[gGame.playerNo].character, i, 0);
         if (e != NULL && e->id >= 0 && e->kind == 3) {
-            Talk_CheckEntry(&D_00476DD0[D_0048BF60.unk1D], e);
-            if (D_007194C0.unkC4[e->kind] != 0) {
-                choose_speech_history_key(D_007194C0.unkC4[e->kind]);
+            Talk_CheckEntry(&gPlayers[gGame.playerNo], e);
+            if (gTalkWork.unkC4[e->kind] != 0) {
+                choose_speech_history_key(gTalkWork.unkC4[e->kind]);
             }
         }
     }
 }
 
 /* Who p talks to: the nearest shown character or NPC in front of it (within a quarter turn
-   each way) in its game, unless the last one (unkDC5) is still within 300. */
+   each way) in its game, unless the last one (unkDC5) is still within 300.
+   File 1 only. */
 void Talk_FindListener(DrawObjFull *p) {
     s16 n;
     DrawObjFull *o;
@@ -354,12 +362,12 @@ void Talk_FindListener(DrawObjFull *p) {
     DrawObjFull *list[20];
 
     for (i = 0, n = 0; i < 8; i++) {
-        o = &D_00476DD0[i];
+        o = &gPlayers[i];
         if (o->active != 0 && o->visible != 0) {
             list[n++] = o;
         }
     }
-    for (o = (DrawObjFull *)D_0023BE04; o != NULL; o = o->next) {
+    for (o = (DrawObjFull *)gNpcList; o != NULL; o = o->next) {
         if (o->active != 0 && o->visible != 0) {
             list[n++] = o;
         }
@@ -375,48 +383,48 @@ void Talk_FindListener(DrawObjFull *p) {
         if (q->type == 0 && q->kind == p->kind) {
             continue;
         }
-        if (q->unk1E2 != p->unk1E2) {
+        if (q->room != p->room) {
             continue;
         }
-        if (flAbs((s16)(func_00346C50(p->unk38, q->unk38) - p->unk92)) < 24576.0f) {
-            f32 d = Char_GetDistance(p, q->unk38);
+        if (flAbs((s16)(func_00346C50(p->pos, q->pos) - p->unk92)) < 24576.0f) {
+            f32 d = Char_GetDistance(p, q->pos);
 
             if (!(best <= d)) {
                 best = d;
                 if (q->type == 0) {
-                    who = q->unkB98;
+                    who = q->character;
                     pl = 0xFFFF;
                 } else {
-                    who = q->unkBB4;
+                    who = q->npcModel;
                     pl = p->kind;
                 }
             }
         }
     }
-    if (p->unkDC5 != 0) {
-        if (p->unkDC7 < 0) {
-            if (p->unkDC2 >= 0 && Char_GetDistance(p, D_00476DD0[p->unkDC2].unk38) < 300.0f) {
+    if (p->keepListener != 0) {
+        if (p->listenerPlayer < 0) {
+            if (p->listener >= 0 && Char_GetDistance(p, gPlayers[p->listener].pos) < 300.0f) {
                 return;
             }
         } else {
-            for (o = (DrawObjFull *)D_0023BE04; o != NULL; o = o->next) {
-                if (o->active != 0 && o->unkBB4 == p->unkDC2 && Char_GetDistance(p, o->unk38) < 300.0f) {
+            for (o = (DrawObjFull *)gNpcList; o != NULL; o = o->next) {
+                if (o->active != 0 && o->npcModel == p->listener && Char_GetDistance(p, o->pos) < 300.0f) {
                     return;
                 }
             }
         }
     }
-    p->unkDC5 = 0;
+    p->keepListener = 0;
     if (who < 0) {
-        p->unkDC2 = -1;
-        p->unkDC7 = -1;
+        p->listener = -1;
+        p->listenerPlayer = -1;
     } else {
-        p->unkDC2 = who;
-        p->unkDC7 = pl;
+        p->listener = who;
+        p->listenerPlayer = pl;
     }
     if (p->type != 0) {
-        p->unkDC2 = -1;
-        p->unkDC7 = -1;
+        p->listener = -1;
+        p->listenerPlayer = -1;
     }
 }
 
@@ -429,14 +437,15 @@ extern TalkWhoView D_47BD33[];
 TalkEntry *func_00692990(s32 who, s32 i, s32 alt);
 TalkEntry *func_00692990(s32 who, s32 i, s32 alt);
 #endif
-/* For our own player: unkA of the talk entry asked for (D_0071956A), else 0x63. */
+/* For our own player: unkA of the talk entry asked for (D_0071956A), else 0x63.
+   Both games. */
 s32 read_selected_active_spk_metadata(DrawObjFull *p) {
     TalkEntry *e;
     u8 me;
     s32 n;
 
     if (p->type == 0) {
-        me = D_0048BF60.unk1D;
+        me = gGame.playerNo;
         if (p->kind != me) {
             return 0x63;
         }
@@ -450,7 +459,7 @@ s32 read_selected_active_spk_metadata(DrawObjFull *p) {
 #ifdef VERSION_F2
     e = func_00692990(D_47BD33[me].who, (s16)n - 1, 1);
 #else
-    e = Talk_GetEntry(D_00476DD0[me].unkB98, (s16)n - 1, 1);
+    e = Talk_GetEntry(gPlayers[me].character, (s16)n - 1, 1);
 #endif
     if (e == NULL) {
         return 0x63;
@@ -458,7 +467,8 @@ s32 read_selected_active_spk_metadata(DrawObjFull *p) {
     return e->unkA;
 }
 
-/* Replies (kind 6): the first p's character may give now; 1 if it is to talk. */
+/* Replies (kind 6): the first p's character may give now; 1 if it is to talk.
+   File 1 only. */
 s32 Talk_PickReply(DrawObjFull *p) {
     TalkEntry *e;
     s32 i;
@@ -470,21 +480,21 @@ s32 Talk_PickReply(DrawObjFull *p) {
         if (p->type != 0) {
             continue;
         }
-        e = Talk_GetEntry(p->unkB98, i, 0);
+        e = Talk_GetEntry(p->character, i, 0);
         if (e == NULL || e->id < 0 || e->kind != 6) {
             continue;
         }
         if (p->type == 0) {
-            f = Talk_GetEntry(p->unkB98, e->id, 1);
+            f = Talk_GetEntry(p->character, e->id, 1);
         } else {
             f = Talk_GetEntry(8, e->id, 1);
         }
         if (f == NULL || read_selected_active_spk_metadata(p) > f->unkA) {
             Talk_CheckEntry(p, e);
-            if (D_007194C0.unkC4[6] != 0) {
-                p->unkDB4 = D_007194C0.unkC4[6];
-                D_007194C0.unkC4[6] = 0;
-                p->unkDC0 = 1;
+            if (gTalkWork.unkC4[6] != 0) {
+                p->talkEntry = gTalkWork.unkC4[6];
+                gTalkWork.unkC4[6] = 0;
+                p->talkPicked = 1;
                 p->unkDBE = 0;
                 p->talk = 1;
                 break;
@@ -497,8 +507,9 @@ s32 Talk_PickReply(DrawObjFull *p) {
     return r;
 }
 
-/* Says the first talk picked (D_007194C0.unkC4, by kind; kind 3 not for NPCs) that is due and
-   whose listener can hear; once-only talks are used up. 1 if one was said. */
+/* Says the first talk picked (gTalkWork.unkC4, by kind; kind 3 not for NPCs) that is due and
+   whose listener can hear; once-only talks are used up. 1 if one was said.
+   File 1 only. */
 s32 Talk_ChooseSpeech(DrawObjFull *p) {
     TalkEntry *e;
     s32 k;
@@ -511,13 +522,13 @@ s32 Talk_ChooseSpeech(DrawObjFull *p) {
     s8 once;
 
     for (k = 0, r = 0; k < 5; k++) {
-        c = &D_007194C0.unkC4[k];
+        c = &gTalkWork.unkC4[k];
         if (*c <= 0) {
             continue;
         }
         if (p->type == 0) {
-            e = Talk_GetEntry(p->unkB98, *c - 1, 0);
-            f = Talk_GetEntry(p->unkB98, *c - 1, 1);
+            e = Talk_GetEntry(p->character, *c - 1, 0);
+            f = Talk_GetEntry(p->character, *c - 1, 1);
         } else {
             if (k == 3) {
                 continue;
@@ -531,7 +542,7 @@ s32 Talk_ChooseSpeech(DrawObjFull *p) {
         if (e == NULL) {
             continue;
         }
-        if (p->unkDC7 < 0 && (D_00476DD0[p->unkDC2].unkBA0 & 0x20)) {
+        if (p->listenerPlayer < 0 && (gPlayers[p->listener].status & 0x20)) {
             continue;
         }
         if (e->kind != 4) {
@@ -539,17 +550,17 @@ s32 Talk_ChooseSpeech(DrawObjFull *p) {
             if (!once) {
                 e->id = -1;
             } else if (once == 1 && k != 1) {
-                if (p->unkDC7 < 0 && p->unkDC2 >= 0) {
-                    e->unk2C |= 1 << p->unkDC2;
+                if (p->listenerPlayer < 0 && p->listener >= 0) {
+                    e->unk2C |= 1 << p->listener;
                 }
                 for (j = 0, m = 0; j < 8; j++) {
-                    o = &D_00476DD0[j];
-                    if (D_0048BF60.unk1D != o->kind && o->active != 0) {
+                    o = &gPlayers[j];
+                    if (gGame.playerNo != o->kind && o->active != 0) {
                         m |= 1 << j;
                     }
                 }
                 if (m != 0) {
-                    m &= ~(1 << D_0048BF60.unk1D);
+                    m &= ~(1 << gGame.playerNo);
                     if ((e->unk2C ^ m) == 0) {
                         e->id = -1;
                     }
@@ -561,10 +572,10 @@ s32 Talk_ChooseSpeech(DrawObjFull *p) {
         if (k == 3) {
             increment_selected_spk_history_counter();
         }
-        p->unkDB4 = D_007194C0.unkC4[k];
-        D_007194C0.unkC4[k] = 0;
+        p->talkEntry = gTalkWork.unkC4[k];
+        gTalkWork.unkC4[k] = 0;
         r = 1;
-        p->unkDC0 = r;
+        p->talkPicked = r;
         p->unkDBE = 0;
         p->talk = r;
         break;
@@ -573,7 +584,8 @@ s32 Talk_ChooseSpeech(DrawObjFull *p) {
 }
 
 /* p answers o when o's last talk was to p (or to everyone): with one of the kind-4 entries
-   o's talk lists as its replies. */
+   o's talk lists as its replies.
+   File 1 only. */
 s32 Talk_Answer(DrawObjFull *p, DrawObjFull *o) {
     s32 r;
     u8 match;
@@ -592,37 +604,37 @@ s32 Talk_Answer(DrawObjFull *p, DrawObjFull *o) {
         return 0;
     }
     match = 0;
-    if (o->unkDC2 < 0 && o->unkDC7 < 0) {
+    if (o->listener < 0 && o->listenerPlayer < 0) {
         match = 1;
     } else if (p->type == 0) {
-        if (o->unkDC7 < 0) {
-            if (o->unkDC2 == p->unkB98) {
+        if (o->listenerPlayer < 0) {
+            if (o->listener == p->character) {
                 match = 1;
             }
         } else {
             match = 0;
         }
     } else {
-        if (o->unkDC7 < 0) {
+        if (o->listenerPlayer < 0) {
             match = 0;
-        } else if (o->unkDC2 == p->unkBB4) {
+        } else if (o->listener == p->npcModel) {
             match = 1;
         }
     }
     if (match) {
-        r = o->unkDB4;
+        r = o->talkEntry;
         if (r == 0) {
             return 0;
         }
         if (p->type == 0) {
             if (o->type == 0) {
-                f = Talk_GetEntry(o->unkB98, r - 1, 1);
+                f = Talk_GetEntry(o->character, r - 1, 1);
             } else {
                 f = Talk_GetEntry(8, r - 1, 1);
             }
         } else {
             if (o->type == 0) {
-                f = Talk_GetEntry(o->unkB98, r - 1, 1);
+                f = Talk_GetEntry(o->character, r - 1, 1);
             } else {
                 return 0;
             }
@@ -636,31 +648,31 @@ s32 Talk_Answer(DrawObjFull *p, DrawObjFull *o) {
                 continue;
             }
             if (p->type == 0) {
-                e = Talk_GetEntry(p->unkB98, id & 0xFFFF, 0);
+                e = Talk_GetEntry(p->character, id & 0xFFFF, 0);
             } else {
                 e = Talk_GetEntry(8, id & 0xFFFF, 0);
             }
-            if (e != NULL && e->id >= 0 && e->kind == 4 && D_007194C0.unkC4[e->kind] == 0) {
+            if (e != NULL && e->id >= 0 && e->kind == 4 && gTalkWork.unkC4[e->kind] == 0) {
                 Talk_CheckEntry(p, e);
             }
         }
-        if (D_007194C0.unkC4[4] != 0) {
-            D_007194C0.unkC4[7] = 0;
-            D_007194C0.unkC4[6] = 0;
-            D_007194C0.unkC4[5] = 0;
-            D_007194C0.unkC4[3] = 0;
-            D_007194C0.unkC4[2] = 0;
-            D_007194C0.unkC4[1] = 0;
-            D_007194C0.unkC4[0] = 0;
-            if (is_idle() == 1) {
-                o->unkDB4 = 0;
+        if (gTalkWork.unkC4[4] != 0) {
+            gTalkWork.unkC4[7] = 0;
+            gTalkWork.unkC4[6] = 0;
+            gTalkWork.unkC4[5] = 0;
+            gTalkWork.unkC4[3] = 0;
+            gTalkWork.unkC4[2] = 0;
+            gTalkWork.unkC4[1] = 0;
+            gTalkWork.unkC4[0] = 0;
+            if (is_session_offline() == 1) {
+                o->talkEntry = 0;
             }
         }
         Talk_ChooseSpeech(p);
-        if (p->unkDC0) {
-            p->unkDC0 = 2;
+        if (p->talkPicked) {
+            p->talkPicked = 2;
         }
-        return p->unkDC0;
+        return p->talkPicked;
     }
     return 0;
 }
@@ -669,36 +681,37 @@ s32 Talk_Answer(DrawObjFull *p, DrawObjFull *o) {
 s32 func_00694270(DrawObjFull *p, DrawObjFull *o);
 #endif
 /* Whether p answers someone who talked to it: our player answers the last talker (others
-   answer us); NPCs answer unkB8, then unkB4. */
+   answer us); NPCs answer unkB8, then unkB4.
+   Both games. */
 s32 Talk_AnswerLast(DrawObjFull *p) {
     if (p->type == 0) {
-        if (p->kind == D_0048BF60.unk1D) {
+        if (p->kind == gGame.playerNo) {
 #ifdef VERSION_F2
-            if (func_00694270(p, D_007194C0.unkB4) != 0) {
+            if (func_00694270(p, gTalkWork.unkB4) != 0) {
 #else
-            if (Talk_Answer(p, D_007194C0.unkB4) != 0) {
+            if (Talk_Answer(p, gTalkWork.unkB4) != 0) {
 #endif
                 return 1;
             }
 #ifdef VERSION_F2
-        } else if (func_00694270(p, &D_00476DD0[D_0048BF60.unk1D]) != 0) {
+        } else if (func_00694270(p, &gPlayers[gGame.playerNo]) != 0) {
 #else
-        } else if (Talk_Answer(p, &D_00476DD0[D_0048BF60.unk1D]) != 0) {
+        } else if (Talk_Answer(p, &gPlayers[gGame.playerNo]) != 0) {
 #endif
             return 1;
         }
     } else {
 #ifdef VERSION_F2
-        if (func_00694270(p, D_007194C0.unkB8) != 0) {
+        if (func_00694270(p, gTalkWork.unkB8) != 0) {
 #else
-        if (Talk_Answer(p, D_007194C0.unkB8) != 0) {
+        if (Talk_Answer(p, gTalkWork.unkB8) != 0) {
 #endif
             return 1;
         }
 #ifdef VERSION_F2
-        if (func_00694270(p, D_007194C0.unkB4) != 0) {
+        if (func_00694270(p, gTalkWork.unkB4) != 0) {
 #else
-        if (Talk_Answer(p, D_007194C0.unkB4) != 0) {
+        if (Talk_Answer(p, gTalkWork.unkB4) != 0) {
 #endif
             return 1;
         }
@@ -707,7 +720,8 @@ s32 Talk_AnswerLast(DrawObjFull *p) {
 }
 
 /* Each frame, character p's talking: its timers, and when it asks to talk (Talk_CheckInput),
-   picks what to say: a reply, a call, or one of its entries. */
+   picks what to say: a reply, a call, or one of its entries.
+   File 1 only. */
 void Talk_UpdateChar(DrawObjFull *p) {
     s32 i;
     s32 k;
@@ -716,8 +730,8 @@ void Talk_UpdateChar(DrawObjFull *p) {
     TalkEntry *e;
 
     if (p->type == 0) {
-        if (D_0048BF60.unk1D == p->kind) {
-            if (D_0048BF60.unkA7 != 0) {
+        if (gGame.playerNo == p->kind) {
+            if (gGame.unkA7 != 0) {
                 return;
             }
             p->talkWait--;
@@ -732,8 +746,8 @@ void Talk_UpdateChar(DrawObjFull *p) {
             p->others[i] = -1;
         }
         for (j = 0, k = 0; j < D_0023BE14; j++) {
-            if (p->unkB98 != D_00476DD0[j].unkB98) {
-                p->others[k] = D_00476DD0[j].unkB98;
+            if (p->character != gPlayers[j].character) {
+                p->others[k] = gPlayers[j].character;
                 k++;
             }
         }
@@ -741,12 +755,12 @@ void Talk_UpdateChar(DrawObjFull *p) {
     if (p->active == 0) {
         return;
     }
-    if (p->unkDBC != 0) {
-        p->unkDBC--;
-        if (p->unkDBC == 0) {
-            p->unkDC0 = 0;
+    if (p->talkTime != 0) {
+        p->talkTime--;
+        if (p->talkTime == 0) {
+            p->talkPicked = 0;
             p->unkDAA = 0;
-            p->unkDC5 = 0;
+            p->keepListener = 0;
         }
     }
     if (p->unkDBE != 0) {
@@ -755,10 +769,10 @@ void Talk_UpdateChar(DrawObjFull *p) {
             p->unkDC1 = 0;
         }
     }
-    if (p->unkDC8 != 0) {
-        p->unkDD0++;
+    if (p->hasTalked != 0) {
+        p->sinceTalk++;
     }
-    if (p->type == 0 && is_idle() == 0 && p->kind != D_0048BF60.unk1D) {
+    if (p->type == 0 && is_session_offline() == 0 && p->kind != gGame.playerNo) {
         return;
     }
     if (p->talk == 0) {
@@ -770,31 +784,31 @@ void Talk_UpdateChar(DrawObjFull *p) {
         return;
     }
     Talk_FindListener(p);
-    D_007194C0.unkC4[7] = 0;
-    D_007194C0.unkC4[6] = 0;
-    D_007194C0.unkC4[5] = 0;
-    D_007194C0.unkC4[4] = 0;
-    D_007194C0.unkC4[3] = 0;
-    D_007194C0.unkC4[2] = 0;
-    D_007194C0.unkC4[1] = 0;
-    D_007194C0.unkC4[0] = 0;
-    p->unkDC0 = 0;
-    p->unkDC8 = 1;
-    p->unkDCC = p->unkDD0;
-    p->unkDD0 = 0;
+    gTalkWork.unkC4[7] = 0;
+    gTalkWork.unkC4[6] = 0;
+    gTalkWork.unkC4[5] = 0;
+    gTalkWork.unkC4[4] = 0;
+    gTalkWork.unkC4[3] = 0;
+    gTalkWork.unkC4[2] = 0;
+    gTalkWork.unkC4[1] = 0;
+    gTalkWork.unkC4[0] = 0;
+    p->talkPicked = 0;
+    p->hasTalked = 1;
+    p->talkGap = p->sinceTalk;
+    p->sinceTalk = 0;
     if (Talk_PickReply(p) == 0) {
-        if (p->kind == D_0048BF60.unk1D) {
+        if (p->kind == gGame.playerNo) {
             copy_selected_spk_history_key_into_pending_category_three_candidate();
         }
         if (Talk_AnswerLast(p) == 0) {
             n = p->type == 0 ? 5000 : 6000;
             for (i = 0; i < n; i++) {
                 if (p->type == 0) {
-                    e = Talk_GetEntry(p->unkB98, i, 0);
+                    e = Talk_GetEntry(p->character, i, 0);
                 } else {
                     e = Talk_GetEntry(8, i, 0);
                 }
-                if (e != NULL && e->id >= 0 && e->kind < 3 && D_007194C0.unkC4[e->kind] == 0) {
+                if (e != NULL && e->id >= 0 && e->kind < 3 && gTalkWork.unkC4[e->kind] == 0) {
                     Talk_CheckEntry(p, e);
                 }
             }
@@ -804,35 +818,38 @@ void Talk_UpdateChar(DrawObjFull *p) {
     p->talk = 0;
 }
 
-/* Empty (called with 1 or 2 by Talk_SayPicked). */
+/* Empty (called with 1 or 2 by Talk_SayPicked).
+   File 1 only. */
 void return_without_actor_spk_trigger_side(DrawObjFull *p, s32 n) {
 }
 
 /* Each frame after the talk is picked: says it (Talk_StartSpeech) when one was chosen; our player
-   then waits a second (half online) before the next. */
+   then waits a second (half online) before the next.
+   File 1 only. */
 void Talk_SayPicked(DrawObjFull *p) {
     s32 r;
 
-    if (p->unkDC0) {
-        if (p->unkDC0 == 2) {
+    if (p->talkPicked) {
+        if (p->talkPicked == 2) {
             p->unkDC1 = 1;
         }
         return_without_actor_spk_trigger_side(p, 2);
         r = Talk_StartSpeech(p);
         if (p->type == 0) {
-            if (p->kind == D_0048BF60.unk1D && r != 0) {
-                p->talkWait = D_00306590.unkC != 0 ? 30 : 60;
+            if (p->kind == gGame.playerNo && r != 0) {
+                p->talkWait = gOptions.halfRate != 0 ? 30 : 60;
                 serialize_actor_state_message_candidate(p, 0xB);
             }
         }
         p->unkDAA = 1;
-        p->unkDC0 = 0;
+        p->talkPicked = 0;
     } else {
         return_without_actor_spk_trigger_side(p, 1);
     }
 }
 
-/* A free speech (marked in use, reset), or NULL. */
+/* A free speech (marked in use, reset), or NULL.
+   Both games. */
 Speech *Speech_Alloc(void) {
     s32 i;
 
@@ -850,7 +867,8 @@ Speech *Speech_Alloc(void) {
 }
 
 /* Applies the eight flag changes text kind lists in the speech data (top bit: set, else
-   clear). */
+   clear).
+   File 1 only. */
 static inline void Talk_ApplyFlags(u8 *base, s32 kind) {
     s32 i;
     u16 *ids = (u16 *)(base + *(s32 *)base);
@@ -871,7 +889,8 @@ static inline void Talk_ApplyFlags(u8 *base, s32 kind) {
 
 /* Starts p's chosen talk entry (0xDB4) as a speech: near enough our player (800, a room apart
    only within 200 in height), its text from the room's speech data (players' or NPCs' part),
-   its colour and name; 1 unless the text starts with D_0070BF08's mark. */
+   its colour and name; 1 unless the text starts with D_0070BF08's mark.
+   File 1 only. */
 s32 Talk_StartSpeech(DrawObjFull *p) {
     TalkEntry *e;
     Speech *s;
@@ -885,26 +904,26 @@ s32 Talk_StartSpeech(DrawObjFull *p) {
     if (D_0048BF88[0] != 0) {
         return 0;
     }
-    if (D_0048BF60.unkBD != 0) {
+    if (gGame.unkBD != 0) {
         return 0;
     }
-    if (D_0048BF60.unkB9 & 4) {
+    if (gGame.unkB9 & 4) {
         return 0;
     }
     if (!p->active) {
         return 0;
     }
-    if (800.0f < Char_GetDistance(p, D_00476DD0[D_0048BF60.unk1D].unk38)) {
+    if (800.0f < Char_GetDistance(p, gPlayers[gGame.playerNo].pos)) {
         return 0;
     }
-    if (p->unk1E2 != D_00476DD0[D_0048BF60.unk1D].unk1E2 &&
-        !(flAbs(p->unk38[1] - D_00476DD0[D_0048BF60.unk1D].unk38[1]) <= 200.0f)) {
+    if (p->room != gPlayers[gGame.playerNo].room &&
+        !(flAbs(p->pos[1] - gPlayers[gGame.playerNo].pos[1]) <= 200.0f)) {
         return 0;
     }
     if (p->type == 0) {
-        e = Talk_GetEntry(p->unkB98, p->unkDB4 - 1, 1);
+        e = Talk_GetEntry(p->character, p->talkEntry - 1, 1);
     } else {
-        e = Talk_GetEntry(8, p->unkDB4 - 1, 1);
+        e = Talk_GetEntry(8, p->talkEntry - 1, 1);
     }
     if (e == NULL) {
         return 0;
@@ -912,16 +931,16 @@ s32 Talk_StartSpeech(DrawObjFull *p) {
     if ((s = Speech_Alloc()) == NULL) {
         return 0;
     }
-    p->unkDBC = *(s16 *)e->unk4;
+    p->talkTime = *(s16 *)e->unk4;
     s->unk4 = *(s16 *)e->unk4;
     s->unk6 = *(s16 *)e->unk4;
     /* match: textOfs is set in both branches; the casts of t and unkB99 below give the original's
        load signs */
     if (p->type == 0) {
-        base = (u8 *)((s32)D_00306590.speech + 0x5C000 + p->kind * 0x5C00);
+        base = (u8 *)((s32)gOptions.speech + 0x5C000 + p->kind * 0x5C00);
         textOfs = (s32 *)(base + 4);
     } else {
-        base = (u8 *)((s32)D_00306590.speech + 0x73000);
+        base = (u8 *)((s32)gOptions.speech + 0x73000);
         textOfs = (s32 *)(base + 4);
     }
     t = base + *(s32 *)(base + textOfs[*(u16 *)&e->kind * 2]);
@@ -936,9 +955,9 @@ s32 Talk_StartSpeech(DrawObjFull *p) {
         s->unk92 = 1;
     }
     s->text = t + 8;
-    s->unk60 = p->unkDB4;
+    s->unk60 = p->talkEntry;
     s->unkD = 0;
-    if (p->type == 0 && p->kind == D_0048BF60.unk1D) {
+    if (p->type == 0 && p->kind == gGame.playerNo) {
         s->unkD = 1;
     }
     s->unk58 = -1;
@@ -959,13 +978,13 @@ s32 Talk_StartSpeech(DrawObjFull *p) {
     sprintf(s->name, D_0070BF10);
     name = (char *)s->name;
     if (name != NULL) {
-        if ((u8)p->unkB99 == 0) {
+        if ((u8)p->motionGroup == 0) {
             name[2] = 0x3B;
         } else {
             name[2] = 0x3C;
         }
-        if (p->type == 0 && p->kind == D_0048BF60.unk1D) {
-            if ((u8)p->unkB99 == 0) {
+        if (p->type == 0 && p->kind == gGame.playerNo) {
+            if ((u8)p->motionGroup == 0) {
                 name[2] = 0x39;
             } else {
                 name[2] = 0x3A;
@@ -976,7 +995,8 @@ s32 Talk_StartSpeech(DrawObjFull *p) {
     return r;
 }
 
-/* The start of line n of text. */
+/* The start of line n of text.
+   Both games. */
 u8 *Talk_FindLine(u8 *text, s32 n) {
     s32 i = 0;
     u8 c;
@@ -994,7 +1014,8 @@ loop:
     return text;
 }
 
-/* The bytes of a line (to its end, '\n' or '\r'). */
+/* The bytes of a line (to its end, '\n' or '\r').
+   Both games. */
 s32 Talk_GetLineLength(u8 *line) {
     s32 n = 0;
     u8 c;
@@ -1009,7 +1030,8 @@ s32 Talk_GetLineLength(u8 *line) {
     return n;
 }
 
-/* 0 for the first byte of a two-byte (Shift-JIS) letter, else 1. */
+/* 0 for the first byte of a two-byte (Shift-JIS) letter, else 1.
+   Both games. */
 s32 check_code(u8 c) {
     if (c >= 0x80 && c < 0xA0) {
         return 0;
@@ -1022,7 +1044,8 @@ s32 check_code(u8 c) {
 
 /* Plays speech s on channel ch (0 ours, 1 the other's): fades in each line of its text, shows it
    letter by letter (some letters garbled when the speaker's unkDB8 is set), holds it, fades it out,
-   and goes on to the next line. */
+   and goes on to the next line.
+   Both games. */
 #ifdef NON_MATCHING /* registers and scheduling differ throughout (405 vs 409) */
 void Speech_Update(Speech *s, s32 ch) {
     DrawObjFull *who = s->who;
@@ -1061,9 +1084,9 @@ void Speech_Update(Speech *s, s32 ch) {
         s->x = 0x140 - s->len * 10 / 2;
         if (ch == 1) {
             request_actor_voice_stream(s->who, 0, s->unk58);
-        } else if (D_007194C0.unkB8 == NULL) {
+        } else if (gTalkWork.unkB8 == NULL) {
             request_actor_voice_stream(s->who, 0, s->unk58);
-        } else if (*(s16 *)((u8 *)D_007194C0.unkB8 + 0x58) >= 0) {
+        } else if (*(s16 *)((u8 *)gTalkWork.unkB8 + 0x58) >= 0) {
             request_actor_voice_stream(s->who, 0, s->unk58);
         }
         p = s->text;
@@ -1212,7 +1235,8 @@ void Speech_Update(Speech *s, s32 ch) {
 
 #pragma optimization_level 4
 
-/* Puts a speech entry in a channel's queue of 16, keeping it ordered by timer. */
+/* Puts a speech entry in a channel's queue of 16, keeping it ordered by timer.
+   Both games. */
 void Speech_Queue(Speech *s, s32 ch) {
     s16 *n;
     s32 i;
@@ -1244,13 +1268,14 @@ void Speech_Queue(Speech *s, s32 ch) {
 }
 
 /* Each frame (not in a replay of a message): ages the speeches, queues them per channel, keeps the
-   one with the highest age on each and plays it, noting who speaks. */
+   one with the highest age on each and plays it, noting who speaks.
+   Both games. */
 void Speech_UpdateAll(void) {
     s32 i;
     s32 j;
     Speech *s;
 
-    if (D_0048BF88[0] == 0 && D_0048BF60.unkBD == 0 && !(D_0048BF60.unkB9 & 4)) {
+    if (D_0048BF88[0] == 0 && gGame.unkBD == 0 && !(gGame.unkB9 & 4)) {
         D_0023BF7A = 0;
         D_0023BF78 = 0;
         for (i = 0; i < 2; i++) {
@@ -1273,51 +1298,53 @@ void Speech_UpdateAll(void) {
                 D_00718AC0[i][j] = NULL;
             }
         }
-        D_007194C0.unkB4 = NULL;
-        D_007194C0.unkA8 = 0;
+        gTalkWork.unkB4 = NULL;
+        gTalkWork.unkA8 = 0;
         if ((s = D_00718AC0[0][0]) != NULL) {
             Speech_Update(s, 0);
-            D_007194C0.unkA8 = s->unk60;
-            D_007194C0.unkB4 = s->who;
+            gTalkWork.unkA8 = s->unk60;
+            gTalkWork.unkB4 = s->who;
         }
-        D_007194C0.unkB8 = NULL;
-        D_007194C0.unkAA = 0;
+        gTalkWork.unkB8 = NULL;
+        gTalkWork.unkAA = 0;
         if ((s = D_00718AC0[1][0]) != NULL) {
             Speech_Update(s, 1);
-            D_007194C0.unkAA = s->unk60;
-            D_007194C0.unkB8 = s->who;
+            gTalkWork.unkAA = s->unk60;
+            gTalkWork.unkB8 = s->who;
         }
     }
 }
 
-/* Counts how long each talk entry has been going (0 once it stops). */
+/* Counts how long each talk entry has been going (0 once it stops).
+   Both games. */
 void Talk_CountSaid(void) {
     s32 i;
 
     for (i = 0; i < 512; i++) {
-        if (D_007194C0.said[i / 32] & (1 << (i % 32))) {
-            D_007194C0.since[i]++;
+        if (gTalkWork.said[i / 32] & (1 << (i % 32))) {
+            gTalkWork.since[i]++;
         } else {
-            D_007194C0.since[i] = 0;
+            gTalkWork.since[i] = 0;
         }
     }
 }
 
-/* Whether one of the two speaking now (D_007194C0.unkB8, unkB4) is character id (by == 0) or the
-   NPC of model id (+ 1). */
+/* Whether one of the two speaking now (gTalkWork.unkB8, unkB4) is character id (by == 0) or the
+   NPC of model id (+ 1).
+   Both games. */
 s32 Talk_IsSpeaker(s32 by, s32 id) {
     if (by == 0) {
-        if (D_007194C0.unkB8 != NULL && D_007194C0.unkB8->unkB98 == id) {
+        if (gTalkWork.unkB8 != NULL && gTalkWork.unkB8->character == id) {
             return 1;
         }
-        if (D_007194C0.unkB4 != NULL && D_007194C0.unkB4->unkB98 == id) {
+        if (gTalkWork.unkB4 != NULL && gTalkWork.unkB4->character == id) {
             return 1;
         }
     } else {
-        if (D_007194C0.unkB8 != NULL && D_007194C0.unkB8->unkBB4 == id) {
+        if (gTalkWork.unkB8 != NULL && gTalkWork.unkB8->npcModel == id) {
             return 1;
         }
-        if (D_007194C0.unkB4 != NULL && D_007194C0.unkB4->unkBB4 == id) {
+        if (gTalkWork.unkB4 != NULL && gTalkWork.unkB4->npcModel == id) {
             return 1;
         }
     }
@@ -1325,7 +1352,8 @@ s32 Talk_IsSpeaker(s32 by, s32 id) {
 }
 
 /* Puts id in D_00717B20 unless it is there already: into the first free (negative) entry.
-   Returns its entry (NULL when the table is full). */
+   Returns its entry (NULL when the table is full).
+   Both games. */
 Pair16 *find_or_claim_first_free_spk_history(s32 id) {
     Pair16 *slot = NULL;
     s32 i;

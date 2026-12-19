@@ -16,8 +16,8 @@ typedef struct {
     f32 col1;
     f32 unk8;
 } SpeedRow;
-extern SpeedRow D_006F4DC0[];
-extern EnemySet D_0071A030[];
+extern SpeedRow gEnemySpeeds[];
+extern EnemySet gEnemySets[];
 void activate_actor_animation_track_banks(void *o);   /* a DrawObjFull or a Thing */
 void choose_variant_f_random_primary_one_state_zero_to_two_candidate(Thing *t);
 void choose_variant_f_target_action_or_turn_from_relationship_candidate(Thing *t);
@@ -29,11 +29,12 @@ void select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30(Th
 void set_variant_f_action_state_and_initialize_counters_candidate(Thing *t, s32 act, s32 step);
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);   /* a DrawObjFull or a Thing */
 u8 ItemObj_FindNearestPickup(f32 *pos, f32 *out);
-void func_006050D0(Thing *o);
+void Enemy_ForgetTargets(Thing *o);
 void request_spatial_actor_sound_bank12(Thing *o, s32 a, s32 b);
 void spawn_linked_effects_72_73_74(Thing *o);
 
-/* Plays motion 0, counts waits at each animation loop, then picks a random state or reacts to a target. */
+/* Plays motion 0, counts waits at each animation loop, then picks a random state or reacts to a target.
+   Both games. */
 void variant_f_motion0_boundary_count(Thing *o) {
     s16 t;
 
@@ -49,8 +50,8 @@ void variant_f_motion0_boundary_count(Thing *o) {
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 2) {
-            t = o->unkE - 1;
-            o->unkE = t;
+            t = o->timer1 - 1;
+            o->timer1 = t;
             if (t < 0) {
                 choose_variant_f_random_primary_one_state_zero_to_two_candidate(o);
             }
@@ -61,7 +62,8 @@ void variant_f_motion0_boundary_count(Thing *o) {
     }
 }
 
-/* Plays motion 1, counts down the actor's wait, then picks a random state or reacts to a target. */
+/* Plays motion 1, counts down the actor's wait, then picks a random state or reacts to a target.
+   Both games. */
 void variant_f_motion1_countdown(Thing *o) {
     s16 t;
 
@@ -76,25 +78,26 @@ void variant_f_motion1_countdown(Thing *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 1:
-        t = o->unkE - 1;
-        o->unkE = t;
+        t = o->timer1 - 1;
+        o->timer1 = t;
         if (t < 0) {
             choose_variant_f_random_primary_one_state_zero_to_two_candidate(o);
         } else if (refresh_variant_f_contact_and_priority_target_returning_boolean_candidate(o)) {
             choose_variant_f_target_action_or_turn_from_relationship_candidate(o);
         }
-        tick_actor_animation_tracks_candidate(o, D_006F4DC0[o->unkBA1].col0);
+        tick_actor_animation_tracks_candidate(o, gEnemySpeeds[o->speedRow].col0);
         break;
     }
 }
 
-/* Starts motion 0xA with linked effects and a sound, then sends the actor to action 4 when the animation ends. */
+/* Starts motion 0xA with linked effects and a sound, then sends the actor to action 4 when the animation ends.
+   File 1 only. */
 void variant_f_motion_terminal_effect(Thing *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
         select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(o, 0xA, 0.0f);
-        func_006050D0(o);
+        Enemy_ForgetTargets(o);
         spawn_linked_effects_72_73_74(o);
         request_spatial_actor_sound_bank12(o, 0xC, 0);
         o->hp = 0;
@@ -107,13 +110,14 @@ void variant_f_motion_terminal_effect(Thing *o) {
     }
 }
 
-/* Starts motion 0xB with linked effects and a sound, then sends the actor to action 4 when the animation ends. */
+/* Starts motion 0xB with linked effects and a sound, then sends the actor to action 4 when the animation ends.
+   File 1 only. */
 void variant_f_motion_b_terminal_effect(Thing *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
         select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(o, 0xB, 0.0f);
-        func_006050D0(o);
+        Enemy_ForgetTargets(o);
         spawn_linked_effects_72_73_74(o);
         request_spatial_actor_sound_bank12(o, 0xC, 0);
         o->hp = 0;
@@ -127,20 +131,21 @@ void variant_f_motion_b_terminal_effect(Thing *o) {
 }
 
 /* Hides the actor until its room's owner is this player and its record is active, then sends the actor to action
-   5. */
+   5.
+   File 1 only. */
 void variant_f_hide_until_room_class_gate(Thing *o) {
-    o->unk54A |= 1;
-    o->unkBA5 = 1;
+    o->moveFlags |= 1;
+    o->noFloor = 1;
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
         o->visible = 0;
         break;
     case 1:
-        if (D_0048BF60.unk1D == get_first_room_owner(o->scenario)) {
-            if (D_0071A030[o->set].unk2E != 0) {
+        if (gGame.playerNo == get_first_room_owner(o->scenario)) {
+            if (gEnemySets[o->set].released != 0) {
                 o->unkC2B = 2;
-                D_0071A030[o->set].unk2A = 2;
+                gEnemySets[o->set].hiddenStep = 2;
                 conditionally_encode_actor_action_and_flush_changed_record_candidate(o, 0x32);
                 set_variant_f_action_state_and_initialize_counters_candidate(o, 5, 1);
             }
@@ -150,20 +155,21 @@ void variant_f_hide_until_room_class_gate(Thing *o) {
 }
 
 /* Hides the actor until its room's owner is this player and its record is active, then sends the actor to action
-   5, substate 3. */
+   5, substate 3.
+   File 1 only. */
 void variant_f_hide(Thing *o) {
-    o->unk54A |= 1;
-    o->unkBA5 = 1;
+    o->moveFlags |= 1;
+    o->noFloor = 1;
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
         o->visible = 0;
         break;
     case 1:
-        if (D_0048BF60.unk1D == get_first_room_owner(o->scenario)) {
-            if (D_0071A030[o->set].unk2E != 0) {
+        if (gGame.playerNo == get_first_room_owner(o->scenario)) {
+            if (gEnemySets[o->set].released != 0) {
                 o->unkC2B = 4;
-                D_0071A030[o->set].unk2A = 4;
+                gEnemySets[o->set].hiddenStep = 4;
                 conditionally_encode_actor_action_and_flush_changed_record_candidate(o, 0x32);
                 set_variant_f_action_state_and_initialize_counters_candidate(o, 5, 3);
             }
@@ -173,7 +179,8 @@ void variant_f_hide(Thing *o) {
 }
 
 /* While the actor is in an early substate, looks for the nearest pickup and, when one is found, sends the actor to
-   fetch it. */
+   fetch it.
+   File 1 only. */
 void enter_variant_f_resource_seek(Thing *o) {
     u8 found;
 

@@ -4,7 +4,8 @@
 
 #include "tentacle_tip.h"
 
-/* Plays windup motion 5, launches in motion 6, claims an attachment node on contact, and lands. */
+/* Plays windup motion 5, launches in motion 6, claims an attachment node on contact, and lands.
+   Both games. */
 // src: BEHAVIOUR (action 2, step 0 leap attack)
 void TentacleTip_LeapAtTarget(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
@@ -41,7 +42,7 @@ void TentacleTip_LeapAtTarget(Thing *t) {
                 t->contactFlags &= ~1;
                 attach_contact_descriptor_from_three_banks_to_owner_packet((SndOwner *)t, 0x40, 1);
             } else if (t->motionTracks[0].frame >= 20.0f &&
-                       (s8)test_entity_reference_descriptor_resolves_to_object_candidate(t) != 0) {
+                       (s8)Enemy_HasTouchedCharacter(t) != 0) {
                 if (TentacleTip_PickAttachNode(t) != 0) {
                     t->contactFlags |= 1;
                     set_variant_f_action_state_and_initialize_counters_candidate(t, 2, 1);
@@ -49,7 +50,7 @@ void TentacleTip_LeapAtTarget(Thing *t) {
                 }
             } else if (t->motionTracks[0].frame == 50.0f) {
                 tt->fallVel[1] = t->rootMove[1];
-                t->accel[1] = (u32)D_0023BF7C;
+                t->accel[1] = (u32)gFrameStep;
             } else if (t->motionTracks[0].frame > 50.0f && t->pos[1] - t->floorY > 5.0f) {
                 tt->fallVel[1] -= t->accel[1];
                 t->pos[1] += tt->fallVel[1];
@@ -63,7 +64,8 @@ void TentacleTip_LeapAtTarget(Thing *t) {
     }
 }
 
-/* Clings to the target node across 6 sub-steps, dealing periodic bite hits until released. */
+/* Clings to the target node across 6 sub-steps, dealing periodic bite hits until released.
+   Both games. */
 // src: BEHAVIOUR (action 2, step 1 cling and bite)
 void TentacleTip_ClingAndBite(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
@@ -127,7 +129,7 @@ void TentacleTip_ClingAndBite(Thing *t) {
         if (t->timer1 > 0) {
             f32 r = 20.0f;
 
-            r /= (u32)D_0023BF7C;
+            r /= (u32)gFrameStep;
             t->unkC40 = r / t->timer1;
         } else {
             t->unkC40 = 1.0f;
@@ -162,7 +164,8 @@ void TentacleTip_ClingAndBite(Thing *t) {
     }
 }
 
-/* Launches away from t->partner in motion 0xC, falls to the floor, and finishes dying in motion 0xD. */
+/* Launches away from t->partner in motion 0xC, falls to the floor, and finishes dying in motion 0xD.
+   Both games. */
 // src: BEHAVIOUR (action 3 recoil and death)
 void TentacleTip_RecoilAndDie(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
@@ -178,12 +181,12 @@ void TentacleTip_RecoilAndDie(Thing *t) {
     case 0:
         t->act[2]++;
         t->noFloor = 1;
-        t->rot[1] = Thing_GetPlayerBackAngle(t, (s8)src->kind);
+        t->rot[1] = Enemy_GetBearingToPlayer(t, (s8)src->kind);
         TentacleTip_SelectMotion(t, 0xC, 0.0f);
-        func_00340410(&dir.x, t->pos, src->pos);
+        PointToPoint(&dir.x, t->pos, src->pos);
         len = flvecCalcLength(&dir.x);
         if (len > 0.0f) {
-            func_003405D0(&dir.x, &dir.x, 10.0f / len);
+            Vec3_Scale(&dir.x, &dir.x, 10.0f / len);
         }
         *(Vec3 *)tt->fallVel = dir;
         h = t->pos[1] - t->floorY;
@@ -196,7 +199,7 @@ void TentacleTip_RecoilAndDie(Thing *t) {
         } else {
             t->unkC40 = 1.0f;
         }
-        func_006050D0(t);
+        Enemy_ForgetTargets(t);
         t->hp = 0;
         break;
     case 1:

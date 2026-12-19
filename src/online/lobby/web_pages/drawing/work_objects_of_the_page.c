@@ -12,7 +12,8 @@ void func_00560F80(void);
 /* match: Page_AllocObjs comes out at optimisation level 4 only. */
 #pragma optimization_level 4
 
-/* Empties the page's texture list and takes up to 500 work objects for the page's items. */
+/* Empties the page's texture list and takes up to 500 work objects for the page's items.
+   Both games. */
 void Page_AllocObjs(void) {
     u16 i;
 
@@ -20,15 +21,15 @@ void Page_AllocObjs(void) {
     memset(D_0023C08C->texWidth, 0, sizeof(D_0023C08C->texWidth));
     memset(D_0023C08C->texHeight, 0, sizeof(D_0023C08C->texHeight));
     for (i = 0; i < 500; i++) {
-        if ((D_0023C08C->unk5FFC0[i] = (s32)PageObj_Alloc(1, 0)) == 0) {
+        if ((D_0023C08C->pageObj[i] = (s32)PageObj_Alloc(1, 0)) == 0) {
             break;
         }
-        ((BrowserObj *)D_0023C08C->unk5FFC0[i])->active = 0;
-        ((BrowserObj *)D_0023C08C->unk5FFC0[i])->tex = 0;
-        ((BrowserObj *)D_0023C08C->unk5FFC0[i])->update = (BrowserObjFunc)func_00560F80;
-        ((BrowserObj *)D_0023C08C->unk5FFC0[i])->draw = (BrowserObjFunc)func_00560F80;
-        ((BrowserObj *)D_0023C08C->unk5FFC0[i])->visible = 0;
-        ((BrowserObj *)D_0023C08C->unk5FFC0[i])->tex = 0;
-        ((BrowserObj *)D_0023C08C->unk5FFC0[i])->sub = 0;
+        ((BrowserObj *)D_0023C08C->pageObj[i])->active = 0;
+        ((BrowserObj *)D_0023C08C->pageObj[i])->tex = 0;
+        ((BrowserObj *)D_0023C08C->pageObj[i])->update = (BrowserObjFunc)func_00560F80;
+        ((BrowserObj *)D_0023C08C->pageObj[i])->draw = (BrowserObjFunc)func_00560F80;
+        ((BrowserObj *)D_0023C08C->pageObj[i])->visible = 0;
+        ((BrowserObj *)D_0023C08C->pageObj[i])->tex = 0;
+        ((BrowserObj *)D_0023C08C->pageObj[i])->sub = 0;
     }
 }

@@ -6,8 +6,8 @@
 #include "netwk_f2.h"
 #include "options.h"
 
-extern s8 D_0062E230[];
-extern s8 D_0062E23E[], D_0062E23F[], D_0062E240[], D_0062E241[];
+extern s8 gNetFront[];
+extern s8 gNetFrontStep[], gNetFrontStep2[], gNetFrontStep3[], gNetFrontStep4[];
 extern s32 D_0062EBA0[];
 extern NetF2Friend tmp_friend_data[];
 extern char **f2_D_005DCED0[];
@@ -17,8 +17,8 @@ extern s16 D_0024AB10[4];
 typedef struct { u8 unk0[8]; u8 on; u8 unk9; s16 frames; } F2Timer;
 extern F2Timer f2_D_006AE420[];
 
-void timeout_counter_reset(void);
-void timeout_counter_tick(void);
+void start_request_timeout(void);
+s32 wait_request_or_leave(void);
 void release_overlay_callback_record(void);
 void request_modal_close_by_id_or_all_marker(s32);
 void create_modal_for_tagged_text(s32, char *);
@@ -27,54 +27,56 @@ void create_modal_with_choice_cursor(s32, s16 *);
 void request_bank12_sound_by_event(s32);
 void func_0055B020(void *);
 void func_005D3450();
-void func_00542840(NetF2Work *);
+void NetFront_ResetBackground();
 void ui_draw_set_size(s32);
 void ui_draw_set_color(s32);
-void func_00542BF0(s32, s32, s32, char *);
+void draw_lobby_text(s32 x, s32 y, s8 align, void *s);
 s32 count_nonempty_names(void *, s32);
 s32 input_pressed(s32);
-s32 input_pressed_L(void);
-s32 input_pressed_R(void);
+s32 input_confirm_pressed(void);
+s32 input_cancel_pressed(void);
 s32 cursor_nav_byte(s16 *, s32, s32);
-s16 Mailbox_ClampCursor(u8, u8);
+s32 Mailbox_ClampCursor(u8 idx, u8 cur);
 void func_00543840(s16 *, s32, s32);
-void func_00543AC0(s16 *, s16 *, u8, s32, s32);
+void Menu_MoveListCursor(s16 *, s16 *, u8, s32, s32);
 void FriendCheck_SetNext(void *, s32);
 void FriendCheck_Run(void);
-void WriteMail_Open(NetF2Work *);
-void UserSearch_Open(NetF2Work *);
+void WriteMail_Open();
+void UserSearch_Open();
 u8 PlazaTable_GetKind(u16);
-u8 PlazaTable_GetEntryBar(u16);
+s8 PlazaTable_GetEntryBar(u16 i);
 s8 PlazaTable_GetByte2(u16);
 void *memset(void *, int, unsigned int);
-char *strncpy(char *, const char *, unsigned int);
+void *strncpy(void *dst, const void *src, u32 n);
 char *strcpy(char *, const char *);
 
-/* Widget task: draws the two captions under a list while the dialog is of the first two kinds. */
+/* Widget task: draws the two captions under a list while the dialog is of the first two kinds.
+   File 2 only. */
 void MsgDialog_DrawCaptions(NetWidget *w) {
     u8 *kind = w->unk10;
 
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk26 = 0xCE;
-        w->unk28 = 0x165;
-        w->unk1 = 1;
+        w->x = 0xCE;
+        w->y = 0x165;
+        w->drawn = 1;
     case 1:
         if (*kind < 2) {
             ui_draw_set_size(0x12);
             ui_draw_set_color(0);
-            func_00542BF0(0x2C, 0x168, 0, *D_005DCEC8[0]);
-            func_00542BF0(0xE6, 0x168, 0, *D_005DCECC[0]);
-            w->unk1 = 1;
+            draw_lobby_text(0x2C, 0x168, 0, *D_005DCEC8[0]);
+            draw_lobby_text(0xE6, 0x168, 0, *D_005DCECC[0]);
+            w->drawn = 1;
         } else {
-            w->unk1 = 0;
+            w->drawn = 0;
         }
         break;
     }
 }
 
 /* Steps the list of received mails (8), then write mail and user search; OK on a mail opens its menu. Returns -2 on
-   cancel, -1 otherwise. */
+   cancel, -1 otherwise.
+   File 2 only. */
 s32 Mailbox_StepList(NetF2Work *w, NetF2Dialog *d) {
     u8 old = d->sel;
 
@@ -112,10 +114,11 @@ s32 Mailbox_StepList(NetF2Work *w, NetF2Dialog *d) {
 }
 
 /* The menu on the mail picked: block the sender, reply (writes a mail to them) or add the sender as a friend; cancel
-   goes back to the list. */
+   goes back to the list.
+   File 2 only. */
 s32 Mailbox_StepMessageMenu(NetF2Work *w, NetF2Dialog *d) {
     func_00543840(&d->top, 2, 3);
-    if (input_pressed_L() != 0) {
+    if (input_confirm_pressed() != 0) {
         switch (d->top) {
         case 0:
             d->state = 7;
@@ -140,7 +143,7 @@ s32 Mailbox_StepMessageMenu(NetF2Work *w, NetF2Dialog *d) {
             d->sub = 0;
             break;
         }
-    } else if (input_pressed_R() != 0) {
+    } else if (input_cancel_pressed() != 0) {
         request_bank12_sound_by_event(2);
         d->state = 0;
         d->step = 0;
@@ -148,12 +151,13 @@ s32 Mailbox_StepMessageMenu(NetF2Work *w, NetF2Dialog *d) {
     return -1;
 }
 
-/* Once the request's result is in, picks the dialog's next step and sound: 1, 2 or another failure. */
+/* Once the request's result is in, picks the dialog's next step and sound: 1, 2 or another failure.
+   File 2 only. */
 void MsgDialog_TakeResult(NetF2Work *w, NetF2Dialog *d) {
     u8 r;
 
     if (w->unk1044 == 0) {
-        timeout_counter_tick();
+        wait_request_or_leave();
         return;
     }
     d->sub = 0;
@@ -176,7 +180,8 @@ void MsgDialog_TakeResult(NetF2Work *w, NetF2Dialog *d) {
 }
 
 /* The dialog's timed message: waits, shows the message for 136 frames, then leaves; sub 3 shows the result's own
-   text. */
+   text.
+   File 2 only. */
 void MsgDialog_ShowResult(NetF2Work *w, NetF2Dialog *d) {
     switch (d->sub) {
     case 0:
@@ -207,7 +212,8 @@ void MsgDialog_ShowResult(NetF2Work *w, NetF2Dialog *d) {
 }
 
 /* What stops the player entering the chosen lobby: 0 nothing, 1 to 4 a reason from its records and the options.
-   The class test is the same as PlazaList_CheckEntry's; the game has it in both places. */
+   The class test is the same as PlazaList_CheckEntry's; the game has it in both places.
+   File 2 only. */
 s32 Lobby_FindBlocker(NetF2Work *w) {
     u8 n;
     s32 kind;
@@ -232,76 +238,79 @@ s32 Lobby_FindBlocker(NetF2Work *w) {
     }
     kind = (s8)PlazaTable_GetKind(w->cur.cls - 1);
     if (kind == 2) {
-        if (D_00306590.unk10[1] != 2) {
-            return D_00306590.unk10[1] != 0 ? 4 : 2;
+        if (gOptions.unk10[1] != 2) {
+            return gOptions.unk10[1] != 0 ? 4 : 2;
         }
     } else if (kind == 1) {
-        if (D_00306590.unk10[1] == 2) {
+        if (gOptions.unk10[1] == 2) {
             return 3;
         }
     }
     return 0;
 }
 
-/* Widget task: places and sizes the frame around the dialog's chosen line; the second widget scrolls it. */
+/* Widget task: places and sizes the frame around the dialog's chosen line; the second widget scrolls it.
+   File 2 only. */
 void MsgDialog_PlaceFrame(NetWidget *w) {
     NetF2Dialog *d = w->unk10;
 
-    if (w->unk4 == 0) {
-        w->unk4++;
+    if (w->step == 0) {
+        w->step++;
         if (w->unk3 != 0) {
-            w->unk24 |= 0x400;
-            w->unk2C = 0xFF804000;
-            w->unk3A = 1;
+            w->flags |= 0x400;
+            w->colour = 0xFF804000;
+            w->fadeSpeed = 1;
         }
     }
-    w->unk1 = 1;
-    w->unk26 = 0x28;
+    w->drawn = 1;
+    w->x = 0x28;
     switch (d->sel) {
     case 0:
     case 1:
     case 2:
-        w->unk22 = 0x101;
+        w->pic = 0x101;
         break;
     case 3:
-        w->unk26 = 0x100;
-        w->unk22 = 0x7B;
+        w->x = 0x100;
+        w->pic = 0x7B;
         break;
     }
-    w->unk28 = D_0024AB10[d->sel];
+    w->y = D_0024AB10[d->sel];
     if (w->unk3 != 0) {
-        w->unk22 = (u16)w->unk22 + 1;
+        w->pic = (u16)w->pic + 1;
         w->unk42 = 0;
         w->unk44 = 0x40;
         w->unk46 = 0x40;
-        w->unk40 = w->unk40 - w->unk3A;
-        w->unk40 &= 0x3F;
-        w->unk2C = 0xFF804000;
+        w->fade = w->fade - w->fadeSpeed;
+        w->fade &= 0x3F;
+        w->colour = 0xFF804000;
     }
 }
 
-/* Widget task: draws the two button captions at the foot of the screen until the screen changes to 4. */
+/* Widget task: draws the two button captions at the foot of the screen until the screen changes to 4.
+   File 2 only. */
 void MsgDialog_DrawButtons(NetWidget *w) {
-    if (D_0062E230[0] == 4) {
+    if (gNetFront[0] == 4) {
         release_overlay_callback_record();
         return;
     }
-    switch (w->unk4) {
+    switch (w->step) {
     case 0:
-        w->unk26 = 0x15E;
-        w->unk28 = 0x195;
-        w->unk1 = 1;
+        w->x = 0x15E;
+        w->y = 0x195;
+        w->drawn = 1;
         w->unk34 = -0x1A;
     case 1:
         ui_draw_set_size(0x12);
         ui_draw_set_color(0);
-        func_00542BF0(0x50, 0x198, 2, *f2_D_005DCED0[0]);
-        func_00542BF0(0x176, 0x198, 2, *D_005DCED4[0]);
+        draw_lobby_text(0x50, 0x198, 2, *f2_D_005DCED0[0]);
+        draw_lobby_text(0x176, 0x198, 2, *D_005DCED4[0]);
         break;
     }
 }
 
-/* Steps the yes/no question about the friend list (up to 50 entries); returns 1 when it is cancelled. */
+/* Steps the yes/no question about the friend list (up to 50 entries); returns 1 when it is cancelled.
+   File 2 only. */
 s32 FriendList_StepQuestion(NetF2Work *w, NetF2Dialog *d) {
     switch (d->step) {
     case 0:
@@ -339,7 +348,8 @@ s32 FriendList_StepQuestion(NetF2Work *w, NetF2Dialog *d) {
 }
 
 /* Steps the friend picker: moves the cursor, and on confirm copies the friend's id and name into to. Returns 1
-   when the picker is done. */
+   when the picker is done.
+   File 2 only. */
 s32 FriendPicker_Step(NetF2Work *w, NetF2Dialog *d, NetF2Target *to) {
     s32 i;
     s32 m;
@@ -362,7 +372,7 @@ s32 FriendPicker_Step(NetF2Work *w, NetF2Dialog *d, NetF2Target *to) {
         return 0;
     }
     if (n != 0) {
-        func_00543AC0(&d->top, &d->sel, n, 7, 0);
+        Menu_MoveListCursor(&d->top, &d->sel, n, 7, 0);
     }
     if (input_pressed(0x20) != 0) {
         memset(to, 0, sizeof(NetF2Target));
@@ -380,26 +390,27 @@ s32 FriendPicker_Step(NetF2Work *w, NetF2Dialog *d, NetF2Target *to) {
 }
 
 /* Screen step: asks the server to let the player leave the room, waits for the answer, then starts the next part
-   of the screen with a one-minute countdown. */
+   of the screen with a one-minute countdown.
+   File 2 only. */
 void Room_StepLeave(NetF2Work *w) {
-    switch (w->unk10) {
+    switch (w->step3) {
     case 0:
-        timeout_counter_reset();
-        w->unk42B = 0x19;
+        start_request_timeout();
+        w->request = 0x19;
         func_0055B020(func_005D3450);
-        w->unk10++;
+        w->step3++;
         break;
     case 1:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 2:
         w->unk13F7 = 0;
-        D_0062E23E[0] = 2;
+        gNetFrontStep[0] = 2;
         D_0062EBA0[0] = 0x708;
-        D_0062E23F[0] = 0;
-        D_0062E240[0] = 0;
-        D_0062E241[0] = 0;
-        func_00542840(w);
+        gNetFrontStep2[0] = 0;
+        gNetFrontStep3[0] = 0;
+        gNetFrontStep4[0] = 0;
+        NetFront_ResetBackground(w);
         break;
     }
 }

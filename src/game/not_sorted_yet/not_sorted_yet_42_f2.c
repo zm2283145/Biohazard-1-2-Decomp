@@ -30,15 +30,16 @@ extern u8 D_00719020[][8];
 extern u8 D_007190C0[][8];
 void Char_DropHeldItems(DrawObjFull *o, s32 a);
 
-/* Kills a character with an attack: turns it toward or away from the attacker, plays the motion D_00718EE0 gives for
-   that side, then drops its items and leaves it dead (action 4, substate 4). Without an attacker it goes back to
-   standing. */
-void func_0059F690(DrawObjFull *o) {
+/* Kills a character with an attack: turns it toward or away from the attacker, plays the motion its own table gives
+   for that side, then drops its items and leaves it dead (action 4, step 4). Without an attacker it goes back to
+   standing. One of five copies that differ only in that table (A to E, in address order).
+   File 2 only. */
+void Char_DieFromAttackA(DrawObjFull *o) {
     DrawObjFull *attacker;
     s16 yaw;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -46,12 +47,12 @@ void func_0059F690(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        attacker = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        attacker = Char_Get(o->hitterType, o->hitterIndex);
         if (attacker == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -61,12 +62,12 @@ void func_0059F690(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         } else {
-            yaw = func_00346C50(o->unk38, attacker->unk38);
+            yaw = func_00346C50(o->pos, attacker->pos);
             if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
-                idx = (u8)o->unkB99 * 2;
+                idx = (u8)o->motionGroup * 2;
                 o->unk92 = yaw;
             } else {
-                idx = (u8)o->unkB99 * 2 + 1;
+                idx = (u8)o->motionGroup * 2 + 1;
                 o->unk92 = yaw + 0x8000;
             }
             Char_StartMotionRef(o, 0.0f, 10.0f, D_00718EE0[idx]);
@@ -80,10 +81,10 @@ void func_0059F690(DrawObjFull *o) {
         }
         break;
     case 2:
-        o->unkBA0 |= 0x140;
-        o->unk544 = 0;
+        o->status |= 0x140;
+        o->hp = 0;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 4;
         o->act[2] = 0;
@@ -97,15 +98,14 @@ void func_0059F690(DrawObjFull *o) {
     }
 }
 
-/* Kills a character with an attack: turns it toward or away from the attacker, plays the motion D_00718F50 gives for
-   that side, then drops its items and leaves it dead (action 4, substate 4). Without an attacker it goes back to
-   standing. */
-void func_0059FE70(DrawObjFull *o) {
+/* Kills a character with an attack, the same as Char_DieFromAttackA with the motion table of the second copy.
+   File 2 only. */
+void Char_DieFromAttackB(DrawObjFull *o) {
     DrawObjFull *attacker;
     s16 yaw;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -113,12 +113,12 @@ void func_0059FE70(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        attacker = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        attacker = Char_Get(o->hitterType, o->hitterIndex);
         if (attacker == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -128,12 +128,12 @@ void func_0059FE70(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         } else {
-            yaw = func_00346C50(o->unk38, attacker->unk38);
+            yaw = func_00346C50(o->pos, attacker->pos);
             if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
-                idx = (u8)o->unkB99 * 2;
+                idx = (u8)o->motionGroup * 2;
                 o->unk92 = yaw;
             } else {
-                idx = (u8)o->unkB99 * 2 + 1;
+                idx = (u8)o->motionGroup * 2 + 1;
                 o->unk92 = yaw + 0x8000;
             }
             Char_StartMotionRef(o, 0.0f, 10.0f, D_00718F50[idx]);
@@ -147,10 +147,10 @@ void func_0059FE70(DrawObjFull *o) {
         }
         break;
     case 2:
-        o->unkBA0 |= 0x140;
-        o->unk544 = 0;
+        o->status |= 0x140;
+        o->hp = 0;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 4;
         o->act[2] = 0;
@@ -164,15 +164,14 @@ void func_0059FE70(DrawObjFull *o) {
     }
 }
 
-/* Kills a character with an attack: turns it toward or away from the attacker, plays the motion D_00718FD0 gives for
-   that side, then drops its items and leaves it dead (action 4, substate 4). Without an attacker it goes back to
-   standing. */
-void f2_func_005A0720(DrawObjFull *o) {
+/* Kills a character with an attack, the same as Char_DieFromAttackA with the motion table of the third copy.
+   File 2 only. */
+void Char_DieFromAttackC(DrawObjFull *o) {
     DrawObjFull *attacker;
     s16 yaw;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -180,12 +179,12 @@ void f2_func_005A0720(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        attacker = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        attacker = Char_Get(o->hitterType, o->hitterIndex);
         if (attacker == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -195,12 +194,12 @@ void f2_func_005A0720(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         } else {
-            yaw = func_00346C50(o->unk38, attacker->unk38);
+            yaw = func_00346C50(o->pos, attacker->pos);
             if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
-                idx = (u8)o->unkB99 * 2;
+                idx = (u8)o->motionGroup * 2;
                 o->unk92 = yaw;
             } else {
-                idx = (u8)o->unkB99 * 2 + 1;
+                idx = (u8)o->motionGroup * 2 + 1;
                 o->unk92 = yaw + 0x8000;
             }
             Char_StartMotionRef(o, 0.0f, 10.0f, D_00718FD0[idx]);
@@ -214,10 +213,10 @@ void f2_func_005A0720(DrawObjFull *o) {
         }
         break;
     case 2:
-        o->unkBA0 |= 0x140;
-        o->unk544 = 0;
+        o->status |= 0x140;
+        o->hp = 0;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 4;
         o->act[2] = 0;
@@ -231,15 +230,14 @@ void f2_func_005A0720(DrawObjFull *o) {
     }
 }
 
-/* Kills a character with an attack: turns it toward or away from the attacker, plays the motion D_00719020 gives for
-   that side, then drops its items and leaves it dead (action 4, substate 4). Without an attacker it goes back to
-   standing. */
-void func_005A1530(DrawObjFull *o) {
+/* Kills a character with an attack, the same as Char_DieFromAttackA with the motion table of the fourth copy.
+   File 2 only. */
+void Char_DieFromAttackD(DrawObjFull *o) {
     DrawObjFull *attacker;
     s16 yaw;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -247,12 +245,12 @@ void func_005A1530(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        attacker = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        attacker = Char_Get(o->hitterType, o->hitterIndex);
         if (attacker == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -262,12 +260,12 @@ void func_005A1530(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         } else {
-            yaw = func_00346C50(o->unk38, attacker->unk38);
+            yaw = func_00346C50(o->pos, attacker->pos);
             if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
-                idx = (u8)o->unkB99 * 2;
+                idx = (u8)o->motionGroup * 2;
                 o->unk92 = yaw;
             } else {
-                idx = (u8)o->unkB99 * 2 + 1;
+                idx = (u8)o->motionGroup * 2 + 1;
                 o->unk92 = yaw + 0x8000;
             }
             Char_StartMotionRef(o, 0.0f, 10.0f, D_00719020[idx]);
@@ -281,10 +279,10 @@ void func_005A1530(DrawObjFull *o) {
         }
         break;
     case 2:
-        o->unkBA0 |= 0x140;
-        o->unk544 = 0;
+        o->status |= 0x140;
+        o->hp = 0;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 4;
         o->act[2] = 0;
@@ -298,15 +296,14 @@ void func_005A1530(DrawObjFull *o) {
     }
 }
 
-/* Kills a character with an attack: turns it toward or away from the attacker, plays the motion D_007190C0 gives for
-   that side, then drops its items and leaves it dead (action 4, substate 4). Without an attacker it goes back to
-   standing. */
-void func_005A1C60(DrawObjFull *o) {
+/* Kills a character with an attack, the same as Char_DieFromAttackA with the motion table of the fifth copy.
+   File 2 only. */
+void Char_DieFromAttackE(DrawObjFull *o) {
     DrawObjFull *attacker;
     s16 yaw;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -314,12 +311,12 @@ void func_005A1C60(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        attacker = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        attacker = Char_Get(o->hitterType, o->hitterIndex);
         if (attacker == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -329,12 +326,12 @@ void func_005A1C60(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         } else {
-            yaw = func_00346C50(o->unk38, attacker->unk38);
+            yaw = func_00346C50(o->pos, attacker->pos);
             if (flAbs((s16)(yaw - o->unk92)) < 16384.0f) {
-                idx = (u8)o->unkB99 * 2;
+                idx = (u8)o->motionGroup * 2;
                 o->unk92 = yaw;
             } else {
-                idx = (u8)o->unkB99 * 2 + 1;
+                idx = (u8)o->motionGroup * 2 + 1;
                 o->unk92 = yaw + 0x8000;
             }
             Char_StartMotionRef(o, 0.0f, 10.0f, D_007190C0[idx]);
@@ -348,10 +345,10 @@ void func_005A1C60(DrawObjFull *o) {
         }
         break;
     case 2:
-        o->unkBA0 |= 0x140;
-        o->unk544 = 0;
+        o->status |= 0x140;
+        o->hp = 0;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 4;
         o->act[2] = 0;

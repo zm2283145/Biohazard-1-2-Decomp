@@ -8,74 +8,72 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
-### [flags_and_messages.c](flags_and_messages.c)
+### [door_flags.c](door_flags.c)
 
 | Function | What it does |
 |---|---|
-| `request_mode2_spk_text` | request_priority_spk_text_task_with_delay_lifetime_and_previous_text_cleanup for a with c, d, mode 2 |
-| `request_mode0_spk_text_with_explicit_lifetime_priority_one` | request_priority_spk_text_task_with_delay_lifetime_and_previous_text_cleanup for a with d and mode 1 |
-| `request_mode0_spk_text_with_explicit_lifetime_priority_and_zero_delay` | request_priority_spk_text_task_with_delay_lifetime_and_previous_text_cleanup for a with d and e |
-| `select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate` | Only passes on to admit_actor_scene_slot_and_choose_interaction_matrix_program_candidate |
-| `create_actor_bound_callback_task` | For a player (type 0): a job (tick_actor_variant_yaw_curve_matrix_task_with_owner_and_binding_cleanup_candidate) holding room model `model` with b |
+| `FlagWord_Clear` | Clears bit `bit` of column `col` of the room's flag words |
+| `FlagWord_Set` | Sets bit `bit` of column `col` of the room's flag words |
+| `Door_SetLockedTold` | Sets (on) or clears door `bit`'s lock bit (column 2) in room `row` and tells the other players |
+| `FlagWord_SetTold` | Sets bit `bit` of column `col` and tells the other players |
+| `FlagWord_ClearTold` | Clears bit `bit` of column `col` and tells the other players |
+| `Door_ClearInUseTold` | Clears the in-use bit (column 3) of door `bit` in room `row` and tells the other players |
+| `func_00540750` | For character o leaving the door it stood at (o->doorId): when it is our player, clears the in-use bit of that door in the current room and, when the door's ... |
+| `Actor_QueueReaction` | Queues reaction `code` for the actor: Char_StartReaction (player.c) runs the reaction table's function for it |
+| `Door_EndInteraction` | Ends a character's interaction at a door when the door has a record: clears the in-use bits of the door and of the one it leads to (as func_00540750 does), ... |
+| `Door_EndInteractionAdapter` | Calls Door_EndInteraction and nothing else (the original has this one-line function between two others) |
+| `Actor_QueueDoorReaction` | Queues reaction 0x12 when the actor's door has a record, otherwise 0x27 when the door is not open; does nothing when the actor's door action is 0x2A, 0x2B or ... |
+| `Switch_ShowState` | Plays switch `chan` of the room as its flag says (bit `chan` of column 4): animation 0x1D when it is set, 0xC when it is clear |
+| `Door_ChooseSoundCode` | Returns the sound code for a door model slot (0: 0xB, 1: 0xD), plus 8 when the model's kind (D_00472F10) is 1 |
+| `Lockpick_RollProgress` | How far one use of a lock-pick wears a lock down: a random number from 0 up to the limit that table D_006E3850 gives for the game's difficulty (the low 2 ... |
+
+### [event_flags.c](event_flags.c)
+
+| Function | What it does |
+|---|---|
 | `EvFlag_Set` | Sets event flag n |
 | `EvFlag_Clear` | Clears event flag n |
-| `EvFlag_PutAsOurs` | likely: EvFlag_PutAsOurs (high; sets or clears an event flag and sends it to the others as our player; not applied: another overlay has its own function at ... |
-| `EvFlag_PutAsScene` | likely: EvFlag_PutAsScene (high; sets or clears an event flag and sends it to the others as the scene; not applied: another overlay has its own function at ... |
-| `PlayerFlag_Set` | likely: PlayerFlag_Set (high; sets bit n of a player flag block D_0048AC10; not applied: another overlay has its own function at this address) |
-| `PlayerFlag_Clear` | Clears a player's flag (online; offline the one set) |
-| `PlayerFlag_Put` | Sets (on) or clears a player's flag |
-| `FlagWord_Clear` | Clears bit of flag word (row, col) |
-| `FlagWord_Set` | Sets bit of flag word (row, col) |
-| `set_room_flag_channel_two` | Sets or clears a bit of row's word 2 and tells the others |
-| `FlagWord_SetTold` | Sets bit of flag word (row, col) and tells the others |
-| `FlagWord_ClearTold` | Clears bit of flag word (row, col) and tells the others |
-| `test_byte_bank_flag_unbounded` | Whether flag n of D_0048AE10 is set |
-| `set_bounded_byte_bank_flag` | Sets flag n of D_0048AE10 (0 to 0x7F) |
-| `Map_IsLevelShown` | Whether the map shows level n |
-| `func_00540750` | For character o leaving zone unkAD0: when it is our player, clear_room_flag_slot_three_and_notify with the room and the zone, and again with the zone record's ... |
-| `Map_ShowLevel` | Shows map level n (0 to 15) |
+| `EvFlag_PutAsOurs` | Sets (on) or clears an event flag and tells the other players it was our player who did |
+| `EvFlag_PutAsScenario` | Sets (on) or clears an event flag and tells the other players it came from the scenario, not from a player |
+| `PlayerFlag_Set` | Sets flag n in the flag block of a player (offline) or in block 0 (online) |
+| `PlayerFlag_Clear` | Clears flag n in the flag block of a player (offline) or in block 0 (online) |
+| `PlayerFlag_Put` | Sets (on) or clears flag n of a player |
+| `FlagBank_Test` | Whether flag n of the 128-flag bank D_0048AE10 is set |
+| `FlagBank_Set` | Sets flag n of the 128-flag bank D_0048AE10; a number of 128 or more is ignored |
+| `Map_IsLevelShown` | Whether the map shows level n (the low 4 bits of n pick one of 16) |
+| `Map_ShowLevel` | Makes the map show level n (0 to 15); a larger number is ignored |
 
-### [flags_and_messages_f1.c](flags_and_messages_f1.c)
+### [model_pose_tasks.c](model_pose_tasks.c)
+
+| Function | What it does |
+|---|---|
+| `Actor_StartDoorModelProgram` | Passes the actor and a door's model slot on to the function that chooses the model's program (its own name is not settled; File 2's copy is still func_00690E30) |
+| `Player_StartYawModelTask` | For a player (type 0): creates a task that binds model slot `model` to its own pose and follows the player |
+| `Player_StartZModelTask` | Like Player_StartYawModelTask, with the task for the local z curve |
+
+### [room_counters_f1.c](room_counters_f1.c)
 
 **File 1 only.**
 
 | Function | What it does |
 |---|---|
-| `decrement_room_object_counter_with_flag_gates_and_reload_scene_program_on_expiry` | Counts down one of a room's counters by `amount` frames (slots 0 to 15 are the ones that end an event): at zero it restarts the counter, reloads the scene ... |
+| `RoomCounter_Decrease` | Counts counter `slot` of room `room` down by `amount` frames |
 
-### [flags_and_messages_f2.c](flags_and_messages_f2.c)
-
-**File 2 only.**
+### [timed_text.c](timed_text.c)
 
 | Function | What it does |
 |---|---|
-| `func_005438E0` | Ends the actor's interaction |
+| `TimedText_Request` | Starts the task that shows line `text` of text kind `mode`, after `delay` frames and for `life` frames |
 
-### [flags_and_messages_2.c](flags_and_messages_2.c)
-
-| Function | What it does |
-|---|---|
-| `request_mode2_spk_text_with_sixty_lifetime_and_priority_one` | Shows message text `text` (mode 2) for 60 frames, priority 1 |
-| `request_mode2_spk_text_with_explicit_lifetime_priority_and_zero_delay` | Shows message text `text` (mode 2) for life frames |
-| `request_mode0_spk_text_with_explicit_delay_lifetime_and_priority` | Shows message text `text` (mode 0) after delay frames, for life frames |
-| `create_class_zero_actor_bound_model_slot` | For a class 0 actor, creates a task that binds a model slot to the actor's pose |
-| `clear_room_flag_slot_three_and_notify` | Clears a bit of flag word 3 of a row and tells the others |
-| `finish_actor_interaction_adapter_candidate` | Ends the character's interaction at a door |
-| `refresh_current_room_object_scene_program_from_flag_channel_four` | Shows switch chan of our room as its flag says: animation 0x1D when it is on, 0xC when it is off |
-| `publish_actor_pending_interaction_code_candidate` | Asks the character for interaction `code` (0xAD4, 0xAD5) |
-| `select_object_scene_program_code` | Returns the scene program code for the object slot (0xB or 0xD), plus 8 for the second kind |
-
-### [flags_and_messages_3.c](flags_and_messages_3.c)
+### [timed_text_shortcuts.c](timed_text_shortcuts.c)
 
 | Function | What it does |
 |---|---|
-| `request_priority_spk_text_task_with_delay_lifetime_and_previous_text_cleanup` | Starts the task that shows spoken line a for c frames after a delay of d; a line already up is taken down, unless its priority number is lower (it then stays) |
-
-### [flags_and_messages_4.c](flags_and_messages_4.c)
-
-| Function | What it does |
-|---|---|
-| `finish_actor_interaction_and_clear_room_flags_candidate` | Ends an interaction at a door: clears the room flag slots, and publishes interaction code 0x12 |
-| `actor_interaction_completion_dispatch` | Publishes interaction code 0x12 or 0x27 for the actor, depending on its door's state, unless the actor is in one of three special states |
+| `TimedText_ShowMode2For60` | Shows line `text` of mode 2 for 60 frames at priority 1 |
+| `TimedText_ShowMode2Delayed` | Shows line `text` of mode 2 for `life` frames after `delay` frames, at priority 1 |
+| `TimedText_ShowMode2WithPriority` | Shows line `text` of mode 2 for `life` frames at priority `prio` |
+| `TimedText_ShowMode0` | Shows line `text` of mode 0 for `life` frames at priority 1 |
+| `TimedText_ShowMode0Delayed` | Shows line `text` of mode 0 after `delay` frames for `life` frames at priority `prio` |
+| `TimedText_ShowMode0WithPriority` | Shows line `text` of mode 0 for `life` frames at priority `prio` |
 
 Made by `tools/signs.py`.

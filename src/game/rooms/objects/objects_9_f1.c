@@ -27,15 +27,15 @@ typedef struct {
     u8 pad2C[0x3C - 0x2C];
 } GridObj3C;
 
-extern GridObj3C D_00395720[];
-extern u16 D_003065AC[];
+extern GridObj3C gRoomObjects[];
+extern u16 gOptionsRoom[];
 
 GridObj3C *RoomObj_FindById(s8 id);
 void RoomObj_MakeThing(GridObj3C *o);
 void RoomObj_AddAllCollision(void);
 s32 is_session_submode_1_or_2(void);
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 
 /* The front of every actor record (players, NPCs, things): in use, visible, and where it stands. */
 typedef struct {
@@ -53,8 +53,8 @@ extern FootprintOffsets D_006E5880;     /* the eight points around an actor that
 extern u32 D_00710C00[][3];             /* the room grid's cells in use this frame: a bit per row cell */
 extern u32 D_00711080[96][3];           /* the room grid's cells the room itself takes */
 extern f32 D_00395EA4[];                /* the room's floor height */
-extern u8 D_003E8230[10][0x1170];
-extern u8 D_003FFCA0[50][0xD90];
+extern u8 gNpcPool[10][0x1170];
+extern u8 gEnemyPool[50][0xD90];
 s32 RoomObj_GetCell(s32 *xy, f32 *pos);
 void *memcpy(void *dst, const void *src, u32 n);
 
@@ -79,7 +79,8 @@ void *memcpy(void *dst, const void *src, u32 n);
     } while (0)
 
 /* Marks the grid object with the given id as placed and, when it belongs to the current room and has no thing yet,
-   makes its thing; then rebuilds the collision. */
+   makes its thing; then rebuilds the collision.
+   File 1 only. */
 void enable_room_grid_object_by_id_and_rebuild_collision_candidate(s8 id) {
     GridObj3C *o;
 
@@ -88,14 +89,15 @@ void enable_room_grid_object_by_id_and_rebuild_collision_candidate(s8 id) {
         return;
     }
     o->flags |= 1;
-    if (o->room == D_003065AC[0] && o->obj == NULL) {
+    if (o->room == gOptionsRoom[0] && o->obj == NULL) {
         RoomObj_MakeThing(o);
     }
     RoomObj_AddAllCollision();
 }
 
 /* Each frame, starts the combined room grid from the room's own cells and adds the cells every player, NPC and thing
-   stands on. */
+   stands on.
+   File 1 only. */
 void rebuild_room_grid_combined_object_and_actor_occupancy_candidate(void) {
     FootprintOffsets offsets = D_006E5880;
     s32 i;
@@ -108,18 +110,19 @@ void rebuild_room_grid_combined_object_and_actor_occupancy_candidate(void) {
     memcpy(D_00710C00, D_00711080, 0x480);
     /* match: pointers to probe z and the cell column, set with the first loop's counter */
     for (i = 0, pz = &probe[2], row = &cell[1]; i < 8; i++) {
-        MARK_OCCUPIED_CELLS(&D_00476DD0[i]);
+        MARK_OCCUPIED_CELLS(&gPlayers[i]);
     }
     for (i = 0; i < 10; i++) {
-        MARK_OCCUPIED_CELLS(D_003E8230[i]);
+        MARK_OCCUPIED_CELLS(gNpcPool[i]);
     }
     for (i = 0; i < 50; i++) {
-        MARK_OCCUPIED_CELLS(D_003FFCA0[i]);
+        MARK_OCCUPIED_CELLS(gEnemyPool[i]);
     }
 }
 
 /* Claims the object's secondary direction for the heading angle when the session mode allows it and the object is
-   free (neither flag 0x10 nor 0x20): returns 1 when the claim is held. */
+   free (neither flag 0x10 nor 0x20): returns 1 when the claim is held.
+   File 1 only. */
 s8 claim_room_grid_object_secondary_direction_when_input_gate_allows_candidate(u8 id, u16 angle) {
     GridObj3C *o;
     s8 r;
@@ -129,7 +132,7 @@ s8 claim_room_grid_object_secondary_direction_when_input_gate_allows_candidate(u
     if (is_session_submode_1_or_2() == 0) {
         return 0;
     }
-    o = &D_00395720[id & 0x1F];
+    o = &gRoomObjects[id & 0x1F];
     if (o->used == 0) {
         return 0;
     }
@@ -150,12 +153,13 @@ s8 claim_room_grid_object_secondary_direction_when_input_gate_allows_candidate(u
 }
 
 /* Counts one more frame of a push on the object's primary direction for the heading angle (quarter turns, rounded),
-   latching the direction on the first frame. */
+   latching the direction on the first frame.
+   File 1 only. */
 void accumulate_room_grid_object_primary_direction_request_candidate(u8 id, u16 angle) {
     GridObj3C *o;
     u8 m;
 
-    o = &D_00395720[id & 0x1F];
+    o = &gRoomObjects[id & 0x1F];
     if (o == NULL || o->used == 0) {
         return;
     }
@@ -169,11 +173,12 @@ void accumulate_room_grid_object_primary_direction_request_candidate(u8 id, u16 
 }
 
 /* Lets the object's push count run down by one frame; when it reaches zero (or flag 2 is set) clears flag 2 and the
-   latched direction. */
+   latched direction.
+   File 1 only. */
 void decay_room_grid_object_request_and_clear_transition_direction_candidate(u8 id) {
     GridObj3C *o;
 
-    o = &D_00395720[id & 0x1F];
+    o = &gRoomObjects[id & 0x1F];
     if (o == NULL || o->used == 0) {
         return;
     }

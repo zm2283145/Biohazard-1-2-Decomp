@@ -11,7 +11,8 @@ void LobbyRecv_Reset(void);
 
 /* Opens a TCP connection to addr and port and clears the receive state. Its callers keep the result as the socket.
    @bug: nothing is returned. The socket reaches the callers only because CpInetTcpOpen leaves it in v0 and
-   LobbyRecv_Reset does not touch v0; a port has to return CpInetTcpOpen's value. */
+   LobbyRecv_Reset does not touch v0; a port has to return CpInetTcpOpen's value.
+   Both games. */
 // src: MH2 0x007AF690
 // src: MH1 0x005B53F0
 s32 connect_ps2(u32 addr, u16 port, s32 openArg) {
@@ -29,7 +30,8 @@ extern s32 D_0023C20C;          /* its size still to come */
 extern s8 D_0023C210;           /* the part's number, from 1 */
 extern s8 D_0023C214;        /* 1 once the header is in */
 
-/* Clears the receive state: the next message starts with its header. */
+/* Clears the receive state: the next message starts with its header.
+   Both games. */
 // src: MH2 0x007AF660
 void LobbyRecv_Reset(void) {
     D_0023C208 = 0;

@@ -20,8 +20,8 @@ typedef struct PromptJob {
 } PromptJob;
 
 extern u8 D_0048C01D[];         /* nonzero: close the prompt now */
-extern u8 D_0048BF7D[];         /* our player number */
-extern DrawObjFull D_00476DD0[];    /* the players */
+extern u8 gGamePlayerNo[];         /* our player number */
+extern DrawObjFull gPlayers[];    /* the players */
 
 void set_callback_cancel_phase(PromptJob *j, s32 phase, s32 mode);
 void initialize_confirmation_selection_and_register_draw_callback_candidate(PromptJob *j, s8 side);
@@ -30,14 +30,15 @@ void display_two_cached_confirmation_strings(u16 color);
 void create_resource_message_lines(s32 msg);
 char *get_interaction_prompt_string(s32 n);
 void create_text_message_unless_suppressed(s32 a, s32 x, s32 y, s32 color, s32 size, char *text);
-void publish_actor_pending_interaction_code_candidate(DrawObjFull *o, u8 code);
-void func_006AE910(s32 flag);
-void set_bounded_byte_bank_flag(s32 flag);
-void request_mode2_spk_text_with_explicit_lifetime_priority_and_zero_delay(s32 text, s32 life, s32 prio);
+void Actor_QueueReaction(DrawObjFull *o, u8 code);
+void show_obtained_file(s32 flag);
+void FlagBank_Set(s32 flag);
+void TimedText_ShowMode2WithPriority(s32 text, s32 life, s32 prio);
 void Job_Clear(PromptJob *j);
 
 /* Shows the question until the player answers: yes sets the story flag, no shows the "nothing happened" line; either
-   way our player is released. */
+   way our player is released.
+   Both games. */
 void tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate(PromptJob *j) {
     s32 *args = j->args;
     DrawObjFull *player;
@@ -47,7 +48,7 @@ void tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate
         j->step = 4;
     }
     j->unk3 = 4;
-    player = &D_00476DD0[D_0048BF7D[0]];
+    player = &gPlayers[gGamePlayerNo[0]];
     switch (j->step) {
     case 0:
         j->step = 1;
@@ -58,20 +59,20 @@ void tick_item_ui_mode_three_confirmation_and_bounded_flag_publication_candidate
         display_two_cached_confirmation_strings(1);
         create_resource_message_lines(args[1]);
         create_text_message_unless_suppressed(0, 0x50, 0x198, 1, 0x18, get_interaction_prompt_string(0x1A));
-        publish_actor_pending_interaction_code_candidate(&D_00476DD0[D_0048BF7D[0]], 5);
-        D_00476DD0[D_0048BF7D[0]].unkAD4 = 2;
+        Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 5);
+        gPlayers[gGamePlayerNo[0]].reactionPending = 2;
         break;
     case 2:
         j->step = 4;
-        func_006AE910(args[0]);
-        set_bounded_byte_bank_flag(args[0]);
+        show_obtained_file(args[0]);
+        FlagBank_Set(args[0]);
         break;
     case 3:
         j->step = 4;
-        request_mode2_spk_text_with_explicit_lifetime_priority_and_zero_delay(0x18, 0x3C, 2);
+        TimedText_ShowMode2WithPriority(0x18, 0x3C, 2);
         break;
     case 4:
-        publish_actor_pending_interaction_code_candidate(player, 0);
+        Actor_QueueReaction(player, 0);
         Job_Clear(j);
         break;
     }

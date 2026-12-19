@@ -43,7 +43,7 @@ typedef struct {
     void (*stop)(MwPly *ply);           /* 0x1C */
     s32 (*getStat)(MwPly *ply);         /* 0x20: 0 stop, 1 prep, 2 playing, 3 end, 4 error */
     void (*getTime)(MwPly *ply, s32 *time, s32 *tunit); /* 0x24 */
-    void (*unk28)(MwPly *ply, s32 a);   /* 0x28: (func_0034A320 passes 1 before stopping everything) */
+    void (*unk28)(MwPly *ply, s32 a);   /* 0x28: (Movie_StopAndSilence passes 1 before stopping everything) */
 } MwPlyVtbl;
 
 struct MwPly {

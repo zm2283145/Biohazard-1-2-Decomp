@@ -1,5 +1,5 @@
 /* FILE 2 ONLY | game > enemies > gamma hunter > gamma_hunter_f2.c */
-/* Gamma hunter (type 23). */
+/* Gamma hunter (type 23), File 2: getting up from the water, starting to move and picking a random variant. */
 
 #include "common.h"
 #include "object.h"
@@ -14,48 +14,54 @@
 #include "vu0.h"
 #include "message.h"
 #include "actor_f2.h"
+#include "gamma_hunter.h"
 
-void choose_actor_family_next_state_from_contact_policy_and_target_geometry_candidate(Thing *o);
+void GammaHunter_PlayMotion(Thing *t, s32 motion, f32 start);
+
+void GammaHunter_ChooseAction(Thing *o);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
-void select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(Thing *t, s32 motion, f32 start);
 s8 tick_actor_animation_tracks_candidate(Thing *o, f32 speed);
 
-extern EnemySet D_0071A030[];
-extern u8 D_00386310[];
-void func_0057D780(Thing *t);
+extern EnemySet gEnemySets[];
+extern u8 gEnemySetTimer[];
 
-/* Starts motion 0x34 (restoring the actor's health if it was gone), then chooses its next state when the animation
-   ends. */
-void func_00581CB0(Thing *t) {
+/* Action 4, step 7: gets up with the last of its three get-up motions, refilling its health if it had none; when
+   the motion ends it chooses its next action.
+   File 2 only. */
+void GammaHunter_GetUpLastStep(Thing *t) {
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        select_actor_family_motion_descriptor_with_transition_specific_blend_candidate(t, 0x34, 0.0f);
+        GammaHunter_PlayMotion(t, 0x34, 0.0f);
         if (t->hp <= 0) {
             t->hp = t->maxHp;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 8);
         }
-        D_00386310[t->set] = 0xFF;
-        t->unkC2E = 0;
-        D_0071A030[t->set].unk45 = 0;
+        gEnemySetTimer[t->set] = 0xFF;
+        t->knockDown = 0;
+        gEnemySets[t->set].dead = 0;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            choose_actor_family_next_state_from_contact_policy_and_target_geometry_candidate(t);
+            GammaHunter_ChooseAction(t);
         }
         break;
     }
 }
 
-/* Saves the actor's state and moves it to action 1, picking its idle substate at random. */
-void reset_actor_family_to_primary_one_with_random_idle_choice_candidate(Thing *t) {
-    t->unkBE8[0] = t->act[0];
-    t->unkBE8[1] = t->act[1];
+/* Starts action 1, step 0 or 1 by chance (File 2 tests the action it has just set, so the test only looks at the
+   step).
+   File 2 only. */
+void GammaHunter_StartMoving(Thing *t) {
+    t->prevAct[0] = t->act[0];
+    t->prevAct[1] = t->act[1];
     t->act[0] = 1;
     t->act[2] = 0;
     t->act[3] = 0;
+    /* @bug: act[0] was set to 1 just above, so this test only looks at the step; File 1 tests the action it had
+       before. */
     if (t->act[0] == 1 && t->act[1] == 0) {
-        if (FIELD(t, u8, 0x188) != 0) {
+        if (t->inWater != 0) {
             if (random_number(1) % 10 < 3) {
                 t->act[1] = 0;
             } else {
@@ -71,12 +77,13 @@ void reset_actor_family_to_primary_one_with_random_idle_choice_candidate(Thing *
     } else {
         t->act[1] = 0;
     }
-    func_0057D780(t);
-    t->unkC36 = 1;
+    GammaHunter_SetStepTimers(t);
+    t->tellOthers = 1;
 }
 
-/* Sets the actor's variant byte to a random 0 or 1 in a few selected states. */
-void randomize_actor_family_secondary_variant_for_selected_states_candidate(DrawObjFull *o) {
+/* Picks at random which of its two motion variants a step will use (action 1 steps 0, 2 and 6, and action 3 step 0).
+   File 2 only. */
+void GammaHunter_RollVariant(DrawObjFull *o) {
     if (o->act[0] == 1) {
         switch (o->act[1]) {
         case 0:

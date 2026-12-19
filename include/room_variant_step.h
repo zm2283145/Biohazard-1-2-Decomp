@@ -65,16 +65,16 @@ extern void (*D_006D7F90[])(Thing *t);
 extern KnockDef D_006D7F78[];
 
 void Thing_UpdateTargetRelation(Thing *t, ObjHead *target);
-void decrement_actor_c2e_timer(Thing *t);
+void Enemy_DecayKnockDown(Thing *t);
 s32 Crow_TakeHit(Thing *t);
-void initialize_variant_e_transition_counters_candidate(Thing *t);
+void Crow_StartStepTimers(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 se);
 s32 Coll_IsLineBlocked(const f32 *from, const f32 *to, s32 kind, s32 skip);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
-void set_variant_e_flags(Thing *t);
+void Crow_ShowModelParts(Thing *t);
 void build_rotated_actor_displacement_candidate_0062CA30(DrawObjFull *o);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
-void func_00577870(Thing *t, KnockDef *defs, Knock *ks);
+void Enemy_RunKnockbacks(Thing *t, KnockDef *defs, Knock *ks);
 void apply_variant_e_deltas(DrawObjFull *o);
 void Room_StepVariantEActor(Thing *actor);
 

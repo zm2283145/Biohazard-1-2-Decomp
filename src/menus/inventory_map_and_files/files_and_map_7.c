@@ -5,7 +5,7 @@
 
 #include "common.h"
 
-/* The files screen state (D_00720AA0): the icon texture's stride and pixels and the packet cursor. */
+/* The files screen state (gMapScreen): the icon texture's stride and pixels and the packet cursor. */
 typedef struct {
     u8 pad0[0x9C];
     s32 stride; /* 0x9C */
@@ -19,22 +19,24 @@ typedef struct {
 
 extern s32 D_00720B44[];
 extern u8 D_003065D5[];
-extern FileWin D_00720AA0;
+extern FileWin gMapScreen;
 u32 *build_file_icon_packet(FileWin *w, u32 *p, u32 src, s32 clutIndex);
 
-/* The pixel row y of the file icon's picture. */
-static u8 *address_file_icon_pixels_by_texture_stride(FileWin *w, s32 y) {
+/* The pixel row y of the file icon's picture.
+   Both games. */
+static u8 *get_file_icon_row(FileWin *w, s32 y) {
     return w->pixels + w->stride * y;
 }
 
-/* Appends the packets that upload file icon row y and draw it, and marks the icon ready. */
+/* Appends the packets that upload file icon row y and draw it, and marks the icon ready.
+   Both games. */
 void append_file_icon_sprite(s32 y) {
-    FileWin *w = &D_00720AA0;
+    FileWin *w = &gMapScreen;
 
     if (D_00720B44[0] != 0 && D_003065D5[0] == 1) {
         u32 *p = w->cursor;
 
-        w->cursor = build_file_icon_packet(w, p, (u32)address_file_icon_pixels_by_texture_stride(w, y), y);
+        w->cursor = build_file_icon_packet(w, p, (u32)get_file_icon_row(w, y), y);
         w->ready = 1;
     }
 }

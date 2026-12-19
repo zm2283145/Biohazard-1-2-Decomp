@@ -22,26 +22,31 @@ typedef struct {
 
 extern NetCommonWork net_common_w;
 
-/* Always 1. */
+/* Always 1.
+   File 1 only. */
 s32 func_00591C00(void) {
     return 1;
 }
 
-/* Empty. */
+/* Empty.
+   File 1 only. */
 void func_00591C10(void) {
 }
 
-/* Empty. */
+/* Empty.
+   File 1 only. */
 void func_00591C20(void) {
 }
 
-/* Always 1. */
+/* Always 1.
+   Both games. */
 s32 func_00593730(void) {
     return 1;
 }
 
 /* Runs the main program's memory card check and save screens for the network: 0 while they run, 1 when they ended
-   well, -1 when the card reported an error. */
+   well, -1 when the card reported an error.
+   File 1 only. */
 s32 run_card_screen(void) {
     s32 r = 0;
 
@@ -68,7 +73,8 @@ s32 run_card_screen(void) {
 }
 
 /* Opens a dialog on the save screen: remembers which step comes afterwards and which message to show, then moves to
-   the step that opens the dialog. */
+   the step that opens the dialog.
+   Both games. */
 // src: MH1 0x0028A110
 void dialog_open_set(s8 step, s8 message) {
     net_common_w.unk7D = step;
@@ -78,7 +84,8 @@ void dialog_open_set(s8 step, s8 message) {
     net_common_w.unk6 = 0x3A2;
 }
 
-/* Closes the save screen's dialog, then goes on to `step`. */
+/* Closes the save screen's dialog, then goes on to `step`.
+   Both games. */
 // src: MH2 0x007D2890
 // src: MH1 0x0028A150
 void dialog_close_set(s8 step) {
@@ -87,7 +94,8 @@ void dialog_close_set(s8 step) {
 }
 
 /* Turns a message number of the save screen's dialog into the browser's error number; 0 for the messages that have
-   none. The name is Capcom's (Monster Hunter's symbols). */
+   none. The name is Capcom's (Monster Hunter's symbols).
+   Both games. */
 // src: MH2 0x007D3370
 // src: MH1 0x0028B210
 s32 mc_bs_chg(s8 message) {

@@ -41,11 +41,12 @@ int strncmp(const char *, const char *, u32);
 s32 func_005BA160(char *name);
 s32 find_first_name_row(void *list, u8 count, char *name);
 s32 find_empty_name_slot(void *list, u8 count);
-void alloc_chat_member_rows(u8 *screen);
+void spawn_friend_list_widgets(u8 *screen);
 
 #pragma optimization_level 4 /* match: the loop only comes out this way at level 4 */
 /* Fills the member list with everyone who has a line in the chat window, once each, leaving the player out, then
-   draws its rows. */
+   draws its rows.
+   Both games. */
 void func_005B98C0(u8 *screen) {
     s32 i;
     ChatLogSenders *log;
@@ -81,5 +82,5 @@ void func_005B98C0(u8 *screen) {
     } else {
         list->freeFriendRows = 0x32 - found;
     }
-    alloc_chat_member_rows(screen);
+    spawn_friend_list_widgets(screen);
 }

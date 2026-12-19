@@ -28,19 +28,21 @@ extern char *gNetErrorDialogTexts[2];
    original does; with it on, the argument is passed straight through. */
 #pragma push
 #pragma opt_propagation off
-/* Takes work as the browser's work area: clears it and points the browser's other pointers into it. */
-void func_005749A0(NetBrowserWork *work) {
+/* Takes work as the browser's work area: clears it and points the browser's other pointers into it.
+   Both games. */
+void Browser_SetWorkArea(NetBrowserWork *work) {
     D_0023C08C = work;
     memset(D_0023C08C, 0, sizeof(NetBrowserWork));
     D_0023C098 = gAccountTexts;
-    D_0023C090 = (u8 *)D_0023C08C + 0x4F980;
-    D_0023C094 = (u8 *)D_0023C08C + 0x4FF48;
-    gPersonalDataEdit = (u8 *)D_0023C08C + 0x60BC4;
+    D_0023C090 = D_0023C08C->urlWork + 4;
+    D_0023C094 = D_0023C08C->urlWork + 0x5CC;
+    gPersonalDataEdit = D_0023C08C->personalEdit;
 }
 
 #pragma pop
 
-/* String idx of table kind (2 to 8), or 0. */
+/* String idx of table kind (2 to 8), or 0.
+   Both games. */
 // src: MH1 0x005B6B90 (the code of BsStrtblGet)
 char *BsStrtblGet(int kind, int idx) {
     switch (kind) {
@@ -62,7 +64,8 @@ char *BsStrtblGet(int kind, int idx) {
     return 0;
 }
 
-/* Sets up the browser's heap in the first 0x1A000 bytes of its work: one list from the first cell to the last. */
+/* Sets up the browser's heap in the first 0x1A000 bytes of its work: one list from the first cell to the last.
+   Both games. */
 void Browser_InitHeap(void) {
     memset(D_0023C08C->cells, 0, sizeof(D_0023C08C->cells));
     D_0023C08C->cells[0].used = 0x10;
@@ -75,7 +78,8 @@ void Browser_InitHeap(void) {
 }
 
 /* The first unused cell of the browser's heap list.
-   match: static in the same file, so BsMemAlloc keeps its values in temporary registers across the call */
+   match: static in the same file, so BsMemAlloc keeps its values in temporary registers across the call
+   Both games. */
 static NetMemCell *find_free_browser_arena_desc(void) {
     s32 i;
     NetBrowserWork *w = D_0023C08C;
@@ -88,7 +92,8 @@ static NetMemCell *find_free_browser_arena_desc(void) {
     return 0;
 }
 
-/* The heap list cell of the block at address id; 0 when there is none. */
+/* The heap list cell of the block at address id; 0 when there is none.
+   Both games. */
 NetMemCell *_inet_mem_get_this_cell(s32 id) {
     NetMemCell *c = D_0023C08C->cells;
     NetMemCell *end = &D_0023C08C->cells[511];
@@ -102,7 +107,8 @@ NetMemCell *_inet_mem_get_this_cell(s32 id) {
     return 0;
 }
 
-/* Takes size bytes (rounded up to 16) from the first gap in the browser's heap; returns the address or 0. */
+/* Takes size bytes (rounded up to 16) from the first gap in the browser's heap; returns the address or 0.
+   Both games. */
 s32 BsMemAlloc(u32 size) {
     NetMemCell *c;
     NetMemCell *end;
@@ -135,7 +141,8 @@ s32 BsMemAlloc(u32 size) {
     }
 }
 
-/* Unlinks the heap list cell with the given id. */
+/* Unlinks the heap list cell with the given id.
+   Both games. */
 void BsMemFree(s32 id) {
     NetMemCell *prev = D_0023C08C->cells;
     NetMemCell *c = prev;

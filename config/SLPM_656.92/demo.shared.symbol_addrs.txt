@@ -2,38 +2,63 @@
 // functions and variables that are the same as File 1's, so the same C builds for both games; f2_ marks a
 // File 2 symbol whose address name File 1 also uses for something else.
 func_00540080 = 0x00543080; // type:func
-func_005400D0 = 0x005430D0; // type:func
-func_00540220 = 0x00543230; // type:func
-func_00540340 = 0x00543350; // type:func
-func_005403B0 = 0x005433D0; // type:func
-func_00540450 = 0x00543420; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+init_title_task = 0x005430D0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_title_frame = 0x00543230; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_title_intro = 0x00543350; // type:func
+// src: BEHAVIOUR sets state 1 (the main menu), keeps the cursor as the saved choice; used by collection_f1.c, collection_f2.c, lists_f2.c, own1_f2.c (review-61)
+return_to_main_menu = 0x005433D0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_main_menu = 0x00543420; // type:func
 func_00540940 = 0x00543940; // type:func
-func_00540A50 = 0x00543A50; // type:func
-func_00540B10 = 0x00543B10; // type:func
-func_00540C10 = 0x00543C10; // type:func
-f2_func_00544370 = 0x00544370; // type:func
-f2_func_00549AC0 = 0x00549AC0; // type:func
-func_00557AF0 = 0x0054E3B0; // type:func
-func_00540CB0 = 0x0054F250; // type:func
-func_00540CD0 = 0x0054F270; // type:func
-func_00540D00 = 0x0054F2A0; // type:func
-func_00540E30 = 0x0054F650; // type:func
-func_005411F0 = 0x0054FA50; // type:func
-func_005415E0 = 0x005500E0; // type:func
-func_00541680 = 0x00550180; // type:func
-func_00541800 = 0x00550300; // type:func
-func_00542020 = 0x00550D50; // type:func
-func_005423B0 = 0x00551060; // type:func
-func_00542490 = 0x00551370; // type:func
-func_00542540 = 0x00551670; // type:func
-func_00542550 = 0x00551680; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_chosen_menu_entry = 0x00543A50; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+start_chosen_game = 0x00543B10; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+release_title_keys_and_effects = 0x00543C10; // type:func
+// src: BEHAVIOUR task: sets up the work, then runs the screen the mode picks
+Collection_RunTask = 0x00544370; // type:func
+// src: BEHAVIOUR body: draws n boxes shaded with four corner colours
+draw_shaded_boxes = 0x0054E3B0; // type:func
+// src: BEHAVIOUR title.c description: start pressed? body tests the pressed bit 0x8000 and sets the skip flag
+check_and_latch_start_pressed = 0x0054F250; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+enter_main_menu_state = 0x0054F270; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_press_start = 0x0054F2A0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_splash_screen = 0x0054F650; // type:func
+// src: BEHAVIOUR title.c description: stops the movie, waits 10 frames for it, or 1 if none is running; body calls Movie_Destroy
+stop_movie_and_set_wait = 0x0054FA50; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_title_picture = 0x005500E0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_title_logo = 0x00550180; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_main_menu_entries = 0x00550300; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_single_player_entry = 0x00550D50; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+request_launch_of_entry_one = 0x00551060; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_menu_entry_2 = 0x00551370; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_menu_entry_4 = 0x00551670; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_menu_entry_3 = 0x00551680; // type:func
 func_00542F70 = 0x00552630; // type:func
 f2_func_00552C10 = 0x00552C10; // type:func
 f2_func_00552CF0 = 0x00552CF0; // type:func
-func_00548A00 = 0x00559A80; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_select_pictures = 0x00559A80; // type:func
 func_00548EB0 = 0x00559F30; // type:func
-func_00543B40 = 0x0055A310; // type:func
-func_00544370 = 0x0055AAD0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+start_scenario_wheel_turn = 0x0055A310; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+hide_scenario_wheel_arrows = 0x0055AAD0; // type:func
 func_00545A70 = 0x0055BAA0; // type:func
 func_00549AC0 = 0x0055C790; // type:func
 func_0054A0C0 = 0x0055CDD0; // type:func
@@ -43,9 +68,12 @@ func_0054C240 = 0x0055F9E0; // type:func
 func_0054C370 = 0x0055FB10; // type:func
 func_0054CBB0 = 0x005603B0; // type:func
 func_0054D050 = 0x005608D0; // type:func
-func_0054D2A0 = 0x00560B20; // type:func
-func_0054D4A0 = 0x00560D20; // type:func
-func_005525D0 = 0x005631E0; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+slide_puzzle_tile = 0x00560B20; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_sliding_puzzle = 0x00560D20; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+draw_text_with_colour_tags = 0x005631E0; // type:func
 f2_D_00564480 = 0x00564480;
 f2_D_00564580 = 0x00564580;
 f2_D_00564680 = 0x00564680;
@@ -56,7 +84,8 @@ D_00558071 = 0x00568961;
 D_00558072 = 0x00568962;
 D_00558073 = 0x00568963;
 D_0055807D = 0x0056896D;
-D_00558080 = 0x00568970;
+// src: BEHAVIOUR title.c comment: the menu pictures, 0 the logo and 13 'PRESS START'; Sprite2D[14] drawn with DrawPicAt
+gTitleSprites = 0x00568970;
 D_00558094 = 0x00568984;
 D_005580A8 = 0x00568998;
 D_005580BC = 0x005689AC;
@@ -78,39 +107,55 @@ f2_D_00580010 = 0x00580010;
 f2_D_00580098 = 0x00580098;
 f2_D_005800A0 = 0x005800A0;
 f2_D_00580148 = 0x00580148;
-func_00349E20 = 0x0034D560;
-func_0054D800 = 0x00561080; // type:func
+// src: BEHAVIOUR body: stops and destroys the movie player
+Movie_Destroy = 0x0034D560; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_entry_three_page = 0x00561080; // type:func
 D_00239CB0 = 0x002491B4;
-func_00540C60 = 0x0054F230; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+restart_intro_at_opening_movie = 0x0054F230; // type:func
 D_002F88D1 = 0x0030809A;
 D_003065C2 = 0x003137D2;
 D_0023BB98 = 0x0024ADA8;
 func_00549690 = 0x0055C340; // type:func
-func_00540F30 = 0x0054F750; // type:func
-func_005412A0 = 0x0054FB00; // type:func
-func_00543DA0 = 0x0055A570; // type:func
-func_00540BB0 = 0x00543BB0; // type:func
-D_0048BF60 = 0x004912A0;
-func_00340210 = 0x00343210; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_opening_movie_and_title = 0x0054F750; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+run_attract_movies = 0x0054FB00; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+step_scenario_wheel_turn = 0x0055A570; // type:func
+// src: BEHAVIOUR read in title.c: see the comment above each function and its callers
+open_select_screen_directly = 0x00543BB0; // type:func
+// src: BEHAVIOUR include/game.h GameState at this address
+gGame = 0x004912A0;
+// src: BEHAVIOUR body: flmatRotXYZ33 from three 16-bit angles
+Mtx_RotAngles = 0x00343210; // type:func
 func_00340310 = 0x00343310; // type:func
-func_00346B30 = 0x00349DB0; // type:func
-func_0034A290 = 0x0034D9D0; // type:func
-func_0034A2F0 = 0x0034DA30; // type:func
+// src: BEHAVIOUR skel.c description: poses o's skeleton from its matrix and its motion; called for each player and NPC in play each frame
+Actor_PoseSkeleton = 0x00349DB0; // type:func
+// src: BEHAVIOUR body: Sofdec state of the running movie, 2 when none (review-49)
+Movie_GetState = 0x0034D9D0; // type:func
+// src: BEHAVIOUR movie.c description: a movie is loaded and running; body checks the player exists and its state is not 0
+Movie_IsRunning = 0x0034DA30; // type:func
 func_0034E310 = 0x0034E310; // type:func
 load_overlay_4_or_6 = 0x001A9030; // type:func guess
 func_001DAC60 = 0x001DAC60; // type:func
-D_0024B074 = 0x0024B074;
-D_003137FC = 0x003137FC;
+// src: BEHAVIOUR CollectionWork pointer
+gCollectionWork = 0x0024B074;
+// src: BEHAVIOUR Options+0x4C, the big work area loaders use
+gOptionsWorkMemory = 0x003137FC;
 D_003065C3 = 0x003137D3;
 D_00306659 = 0x00313879;
 load_demo_common_textures = 0x001D9170; // type:func guess
 D_0035A080 = 0x0035A080;
-D_0024B078 = 0x0024B078;
+// src: BEHAVIOUR collection_f2.c declares ShopWork *; func_005448B0 sets it to the task's memory ('the shop's work') and clears it
+gShopWork = 0x0024B078;
 D_00311D34 = 0x00311D34;
 D_00311D53 = 0x00311D53;
 D_00311D55 = 0x00311D55;
 open_archive_member_by_name = 0x001A9770; // type:func guess
-func_001AEFE0 = 0x001AEFE0; // type:func
+// src: BEHAVIOUR second reader (blind) and the code: own1_f2.c: calls set_frame_wait and stores the number in the options (review-45)
+set_frame_wait_and_remember = 0x001AEFE0; // type:func
 D_00311D40 = 0x00311D40;
 D_00311D58 = 0x00311D58;
 D_00311D80 = 0x00311D80;
@@ -120,19 +165,318 @@ D_003130D8 = 0x003130D8;
 D_0031313C = 0x0031313C;
 D_0024B084 = 0x0024B084;
 D_0024B090 = 0x0024B090;
-func_001B0300 = 0x001B0300; // type:func
-func_00345740 = 0x003489A0; // type:func
+// src: BEHAVIOUR own2_f2.c: gives a new game state its opening flags
+set_new_game_flags = 0x001B0300; // type:func
+// src: BEHAVIOUR ingame.c description 'hands the camera to the renderer'; body fills the default fov and width and passes the camera to the renderer
+Camera_SendToRenderer = 0x003489A0; // type:func
 play_sound_table_entry = 0x001B9B00; // type:func guess
 draw_transition_panel_10 = 0x001BC200; // type:func guess
 func_001C2A50 = 0x001C2A50; // type:func
 func_001C2E20 = 0x001C2E20; // type:func
-func_00345480 = 0x00348800; // type:func
+// src: BEHAVIOUR ingame.c description 'the camera's defaults'; body sets D_00306320's target, position, fov and height to fixed values
+Camera_SetDefaults = 0x00348800; // type:func
 func_001AA1F0 = 0x001AA1F0; // type:func
-func_001B5030 = 0x001B5030; // type:func
-func_001C1CA0 = 0x001C1CA0; // type:func
-func_001C1E80 = 0x001C1E80; // type:func
-func_00349D00 = 0x0034D440; // type:func
-func_001C1BC0 = 0x001C1BC0; // type:func
-func_001C1C40 = 0x001C1C40; // type:func
+// src: BEHAVIOUR include/drawlist.h: DrawList.unkA4 is the no-shadow switch; the function stores its argument there
+set_text_no_shadow = 0x001B5030; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of HDD SETTING screen text (strings read from the disc)
+get_hdd_settings_text = 0x001C1CA0; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of CHARACTER LOG, SINGLE PLAY DATA, NETWORK PLAY DATA ... (strings read from the disc)
+get_character_log_menu_text = 0x001C1E80; // type:func
+// src: BEHAVIOUR body: queues PS2opening.sfd or PS2opening_Evl.sfd and plays it once (string proven) (review-49)
+Movie_PlayOpening = 0x0034D440; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of the options menu's item names (OPTIONS, CONTROLLER SETTINGS, SOUND SETTINGS, ...) (strings read from the disc)
+get_options_menu_text = 0x001C1BC0; // type:func
+// src: BEHAVIOUR stubs_f2.c: returns the current language's table of SCREEN ADJUST screen text (strings read from the disc)
+get_screen_adjust_text = 0x001C1C40; // type:func
 draw_text_at_cursor = 0x001B5090; // type:func
 step_options_menu = 0x0055C7D0; // type:func
+// src: BEHAVIOUR MH1 code 91% alike, 50 words as yn_scecom_reboot (yn 0x53AC90); same calls DisableDmac,DisableIntc; same string 'cdrom0:\NTGUI2\YN_FILEJ.'
+yn_scecom_reboot = 0x0055F650; // type:func
+// src: BEHAVIOUR body: draws the picture under key 9 at the two scroll offsets; registered by the options, install, shop and records screens; call site in collection_f2.c (review-60)
+draw_scrolling_menu_background = 0x005442B0; // type:func
+// src: BEHAVIOUR flags_f2.c description (File 2, collection menu): tells whether bit n of a row of the second flag table is set
+Collection_IsFlagSet = 0x00549A20; // type:func
+// src: BEHAVIOUR listscreen_f2.c description (File 2): the shop screen's drawing callback: its frame, then by state the lists, the picked entry's text and cost, or the windows over them
+Shop_DrawScreen = 0x00549DA0; // type:func
+// src: BEHAVIOUR collection menu: File 1's draw_collection_layout_sprites takes D_0055CA80 and File 2's twin func_0054BDB0 takes D_00565540 as its font table (MenuFont[])
+gCollectionFonts = 0x00565540;
+// src: BEHAVIOUR collection_f1.c comment 'the menus' texts' (MenuText[]); File 2's matching code reads D_005658C0[22] as the digit entry just as File 1 reads D_0055CE00[22]
+gCollectionLayout = 0x005658C0;
+// src: BEHAVIOUR movie.c description: the options screen's movie (small), looping
+Movie_StartOptionsLoop = 0x0034E220; // type:func
+// src: BEHAVIOUR starts the menu in the task's memory: shop work, own work, draw buffers, list file
+Collection_Start = 0x005448B0; // type:func
+// src: BEHAVIOUR sets mode 1 and the task step 2
+Collection_ReturnToList = 0x00544690; // type:func
+// src: BEHAVIOUR clears counters, reserves video memory, registers the picture draw callback
+CollectionPictures_Setup = 0x00544C40; // type:func
+// src: BEHAVIOUR builds the file name of entry i's picture from its name; nothing is searched
+Collection_BuildPictureFileName = 0x00544DA0; // type:func
+// src: BEHAVIOUR left stick as d-pad bits
+Collection_ReadStick = 0x00544E20; // type:func
+// src: BEHAVIOUR picture screen: load, fade, zoom, scroll, previous/next, leave
+CollectionPictures_Run = 0x005450A0; // type:func
+// src: BEHAVIOUR moves the second list to the first one's selection, restores callbacks
+CollectionPictures_Leave = 0x00544D10; // type:func
+// src: BEHAVIOUR the menu's frame boxes and lines at (x, y)
+CollectionFrame_Draw = 0x00545700; // type:func
+// src: BEHAVIOUR sets up the entry list and registers its draw callback
+CollectionPreview_Setup = 0x00545940; // type:func
+// src: BEHAVIOUR moves the second list to the first one's selection, removes two draw callbacks
+CollectionPreview_Leave = 0x005459A0; // type:func
+// src: BEHAVIOUR takes the picked entry's items into the menu, returns how many
+CollectionPreview_LoadItems = 0x00545A20; // type:func
+// src: BEHAVIOUR preview screen: loads items one model at a time, turns them, previous/next, leave
+CollectionPreview_Run = 0x00545B20; // type:func
+// src: BEHAVIOUR prints the picked entry's text
+CollectionEntry_DrawText = 0x00545EE0; // type:func
+// src: BEHAVIOUR moves the queued file request on: open, background read, copy
+Collection_PumpFileRequest = 0x00546290; // type:func
+// src: BEHAVIOUR draws the picture's GS packet, two buffers in turn
+CollectionPicture_DrawPackets = 0x005466E0; // type:func
+// src: BEHAVIOUR starts a request for a slot unless one runs
+Collection_RequestFile = 0x005461D0; // type:func
+// src: BEHAVIOUR state of a slot's request: 0 loading, 1 loaded, -1 none
+Collection_FileStatus = 0x00546240; // type:func
+// src: BEHAVIOUR tests pad bit 0x10, the button that leaves every screen
+Collection_CancelPressed = 0x005463F0; // type:func
+// src: BEHAVIOUR GS packet that sends the 256-colour CLUT
+CollectionPicture_AddClutPacket = 0x005467E0; // type:func
+// src: BEHAVIOUR GS packet that sends the pixels (PSMT8)
+CollectionPicture_AddPixelsPacket = 0x00546820; // type:func
+// src: BEHAVIOUR builds both draw packets for the loaded picture
+CollectionPicture_BuildPackets = 0x00546590; // type:func
+// src: BEHAVIOUR passes the colour to both packets
+CollectionPicture_SetTint = 0x005467A0; // type:func
+// src: BEHAVIOUR reads a packed file's header into a table
+SubtitlePack_ReadHeader = 0x0054EE50; // type:func
+// src: BEHAVIOUR once a frame: shows the next subtitle on its frame and ends the box
+MovieSubtitles_RunFrame = 0x0054EED0; // type:func
+// src: BEHAVIOUR body: sets byte 0xC of every motion track in both banks to 1; step_motion_track reads it as the loop flag and start_track_motion fills it from flGetMotionSetLoopInfo
+set_motion_tracks_to_loop = 0x00547B20; // type:func
+// src: BEHAVIOUR glossary: a motion track is one motion being played on an actor; body advances its frame
+advance_motion_track = 0x00547300; // type:func
+// src: BEHAVIOUR glossary: motion track; body blends the saved pose into the live bones
+blend_motion_track = 0x00547860; // type:func
+// src: BEHAVIOUR glossary: motion track; body steps one track by speed
+step_motion_track = 0x005474E0; // type:func
+// src: BEHAVIOUR glossary: motion track; body steps every track
+step_motion_tracks = 0x00547710; // type:func
+// src: BEHAVIOUR body: copies the track's live bones (m->blocks) into the saved set (m->unk4) that blend_motion_track mixes from; called just before a blended motion starts
+save_track_pose_for_blend = 0x00547B60; // type:func
+// src: BEHAVIOUR body: sets active, kind, model, position of the viewer characters from the rows D_00568730/D_005687A0
+place_viewer_characters = 0x00547E10; // type:func
+// src: BEHAVIOUR body: the loaded file's contents become motions[0] through construct_sparse_motion_rows after release_char_motion_record
+format_motion_file_name = 0x00547F40; // type:func
+// src: BEHAVIOUR body: as format_motion_file_name, the file loaded is a motion file
+pick_motion_file_kind = 0x005480C0; // type:func
+// src: BEHAVIOUR body: loads the motion file into motions[0] through construct_sparse_motion_rows and decode_roster_into_grid8
+load_motion_file = 0x00548210; // type:func
+// src: BEHAVIOUR body: saves pos and rotation, runs the step and the matrix update
+update_viewer_character = 0x00548BA0; // type:func
+// src: BEHAVIOUR body: act[2] 0 starts motion 0x64, 0x63 plays it
+step_viewer_character = 0x00548C30; // type:func
+// src: BEHAVIOUR body: sets skin matrix list and draws each shown part with flExecuteClay
+draw_viewer_model_parts = 0x00548E00; // type:func
+// src: BEHAVIOUR body: as Model_GetSkinWorkArea with the current pass in the demo work
+get_viewer_skin_work_area = 0x00548FF0; // type:func
+// src: BEHAVIOUR body: builds the world matrix at 0x50 from angles and position, applies pushes
+update_viewer_matrix = 0x00549180; // type:func
+// src: BEHAVIOUR body: sets the root delta y from the height of bone 21 above the ground
+lift_viewer_root = 0x005490B0; // type:func
+// src: BEHAVIOUR body: puts the eye dist away from the row and sets gCameraPos/gCameraTarget
+aim_viewer_camera = 0x00549480; // type:func
+// src: BEHAVIOUR body: flmatMakeScale on the first block by the model's scale
+scale_viewer_first_block = 0x00549610; // type:func
+// src: BEHAVIOUR glossary: motion track; body starts a motion on one track
+start_track_motion = 0x00546DB0; // type:func
+// src: BEHAVIOUR glossary: motion track; body starts a motion on every track
+start_track_motions = 0x00547230; // type:func
+// src: BEHAVIOUR body: state machine on w->next, calls the browsing, buying, items, settings, leaving and applying steps
+Shop_RunState = 0x00549C50; // type:func
+// src: BEHAVIOUR body: moves w->unk10 to the next or previous of the five lists and keeps the pick and page in range
+Shop_ChangeList = 0x0054A000; // type:func
+// src: BEHAVIOUR body: pad moves the pick, changes the list, opens the entry or leaves
+Shop_BrowseStep = 0x0054A460; // type:func
+// src: BEHAVIOUR body: opens the window, asks, counts the points down, closes
+Shop_BuyStep = 0x0054A7F0; // type:func
+// src: BEHAVIOUR body: yes/no cursor; buys when points cover the cost, else sets the not-enough notice
+Shop_ConfirmPurchase = 0x0054A950; // type:func
+// src: BEHAVIOUR body: subtracts speed from the points until the new total and records the flag of the bought entry
+Shop_CountPointsDown = 0x0054AAF0; // type:func
+// src: BEHAVIOUR body: opening or closing animation of a window; returns 1 when done
+Shop_AnimateWindow = 0x0054AB90; // type:func
+// src: BEHAVIOUR body: draws three prompts along the bottom
+Shop_DrawPrompts = 0x0054AD70; // type:func
+// src: BEHAVIOUR body: draws a scroll bar knob from layout record 103
+Shop_DrawScrollBar = 0x0054AE10; // type:func
+// src: BEHAVIOUR body: yes/no window with the three lines of D_00568488 and the cursor
+Shop_DrawLeavePrompt = 0x0054AF20; // type:func
+// src: BEHAVIOUR body: dims the five list tabs and lights the picked one
+Shop_DrawTabs = 0x0054B150; // type:func
+// src: BEHAVIOUR body: yes/no question over the picked entry, its two lines and the cost, and the not-enough-points notice
+Shop_DrawBuyWindow = 0x0054B990; // type:func
+// src: BEHAVIOUR body: opens, picks a group, then a row, shows it, closes
+Shop_PicturesStep = 0x0054C590; // type:func
+// src: BEHAVIOUR body: shows the picked row's picture or movie until a button or its end, then returns to the list
+Shop_ShowItem = 0x0054C930; // type:func
+// src: BEHAVIOUR body: lists the unlocked sounds, left and right pick a version, confirm plays it (play_sound_table_entry); nothing is applied
+Shop_SoundPlayerStep = 0x0054CCB0; // type:func
+// src: BEHAVIOUR body: draws that sound list and the picked sound
+Shop_DrawSoundPlayer = 0x0054D1B0; // type:func
+// src: BEHAVIOUR body: leaving prompt: yes fades out, no goes back
+Shop_LeaveStep = 0x0054D550; // type:func
+// src: BEHAVIOUR body: applies the bought items of rows 1 and 4, saves if anything changed and fades out
+Shop_ApplyAndLeave = 0x0054DA50; // type:func
+// src: BEHAVIOUR body: draws the groups or the picked group's rows with cursor, scroll bar and prompts
+Shop_DrawPictures = 0x0054DCE0; // type:func
+// src: BEHAVIOUR body: sets bit n of a row of the flag table when on is 1, else clears it; sibling of Collection_IsFlagSet
+Collection_SetFlag = 0x00549B70; // type:func
+// src: BEHAVIOUR body: filled rectangle packet at depth z, as the textured rectangle function without a texture
+draw_filled_rectangle = 0x0054E4B0; // type:func
+// src: BEHAVIOUR body: as GAME's publish_scene_secondary_color_adjusted mode 2, clamps color2 plus offset2 and hands over the three lights
+publish_secondary_scene_color = 0x00548690; // type:func
+// src: BEHAVIOUR body: returns entry i of a row of the picked lists
+get_pick_list_entry = 0x005553D0; // type:func
+// src: BEHAVIOUR body: index in the unlock file table of the file whose id is n - 1, or -1
+find_unlock_file_index = 0x005553F0; // type:func
+// src: BEHAVIOUR body: copies the screen's saved options back into the game options
+copy_options_from_screen = 0x0055C710; // type:func
+// src: BEHAVIOUR body: draws the hard disk install screens (messages from get_hdd_install_msg_group)
+draw_install_overlay = 0x00560350; // type:func
+// src: BEHAVIOUR body: draws the options menu's list; its only registration is step_options_menu's, with the same cursor and item count
+draw_options_menu = 0x0055CB80; // type:func
+// src: BEHAVIOUR body: moves adjustX and adjustY with the pad and keeps them on leaving
+step_screen_position_screen = 0x0055E310; // type:func
+// src: BEHAVIOUR body: draws its boxes, title lines and the position across and down
+draw_screen_position_screen = 0x0055E5B0; // type:func
+// src: BEHAVIOUR body: moves brightness between 0x39 and 0xA3 with the pad and keeps it on leaving
+step_brightness_screen = 0x0055CE10; // type:func
+// src: BEHAVIOUR body: picks sound output, music and effect volume and applies them at once
+step_sound_screen = 0x0055DC20; // type:func
+// src: BEHAVIOUR body: two lines, buttonType and vibration, changed with left and right and kept on leaving
+step_pad_settings_screen = 0x0055D520; // type:func
+// src: BEHAVIOUR body: three lines: two ask about the system data, the third switches autosave
+step_data_screen = 0x0055E7F0; // type:func
+// src: BEHAVIOUR body: draws the data screen's answer boxes and lines, or the asked question
+draw_data_screen = 0x0055EB50; // type:func
+// src: BEHAVIOUR body: draws the confirmation boxes and lines, the second set when gFilesFromHddOption is 1
+draw_file_source_prompt = 0x0055F0D0; // type:func
+// src: BEHAVIOUR body: the yes/no screen; Yes loads the disc's guide program (cdrom0:\NTGUI2\YN_FILEJ) and leaves the game
+draw_quit_confirm_screen = 0x0055F250; // type:func
+// src: BEHAVIOUR body: steps that yes/no screen; Yes leaves the game
+step_quit_confirm_screen = 0x0055F4C0; // type:func
+// src: BEHAVIOUR body: draws the boxes of the install pages
+draw_install_prompt = 0x00560630; // type:func
+// src: BEHAVIOUR body: draws an install page with its progress bar fed by percent
+draw_install_progress = 0x00560730; // type:func
+// src: BEHAVIOUR body: draws the value at offset 0x24 as digits right to left using layout record 22
+Shop_DrawPoints = 0x0054B8E0; // type:func
+// src: BEHAVIOUR body: per row lists the entries whose bit the system save has
+build_row_entry_lists = 0x00552250; // type:func
+// src: BEHAVIOUR body: when the wheel's row has no picks steps to the next row and starts the move
+skip_empty_wheel_row = 0x00558EB0; // type:func
+// src: BEHAVIOUR body: takes id out of a row's picked list and closes the gap
+remove_picked_id = 0x00558FB0; // type:func
+// src: BEHAVIOUR body: moves each wheel entry a frame eased by a sine
+move_wheel_entries = 0x0055B570; // type:func
+// src: BEHAVIOUR body: sets element n of the wheel visible, hidden or sized
+setup_wheel_element = 0x0055AF60; // type:func
+// src: BEHAVIOUR body: puts the wheel's n entries at their places from entry 0
+place_wheel_entries = 0x0055B7C0; // type:func
+// src: BEHAVIOUR body: sets a list element from a definition; nothing starts
+set_choice_picture = 0x00551FC0; // type:func
+// src: BEHAVIOUR body: hides and sets up the screen's own elements for the picked entry's rank
+setup_rank_elements = 0x0055ABE0; // type:func
+// src: BEHAVIOUR body: sets up the choice screen's elements for the picked entry's rank
+setup_choice_rank_elements = 0x0055ADF0; // type:func
+// src: BEHAVIOUR body: fills the wheel's pictures from two entries before the picked one around to it
+fill_wheel_pictures = 0x0055B260; // type:func
+// src: BEHAVIOUR body: steps the wheel off an entry that should not stay picked, 1 when it moved
+step_wheel_off_entry = 0x00555E70; // type:func
+// src: BEHAVIOUR body: draws the 15 pieces of D_0056A030 with picture 0xC
+draw_screen_pieces = 0x0055BB20; // type:func
+// src: BEHAVIOUR body: starts the music for a scene kind and notes how in D_0024B084
+start_scene_music = 0x0055BE10; // type:func
+// src: BEHAVIOUR body: starts a recorded scene from its record: music or message and voice file
+start_recorded_scene = 0x0055BF40; // type:func
+// src: BEHAVIOUR body: the caller uses it as the test that the movie has ended; the music stop happens as a side effect
+finish_scene_when_movie_ends = 0x0055C190; // type:func
+// src: BEHAVIOUR body: rebuilds the pick lists for a mode and counts the rows
+rebuild_pick_lists = 0x00556020; // type:func
+// src: BEHAVIOUR body: fills the menu lines with a player's records for a character and entry
+fill_character_records_menu = 0x00561850; // type:func
+// src: BEHAVIOUR body: fills the menu with a character's name line and the entry titles the player opened
+fill_character_entries_menu = 0x00561C30; // type:func
+// src: BEHAVIOUR body: fills the menu with the player's record counts
+fill_player_records_menu = 0x005620F0; // type:func
+// src: BEHAVIOUR body: lists a player's opened entries 1-0xB into the work's list
+list_opened_entries = 0x00562490; // type:func
+// src: BEHAVIOUR body: fills the picked list by kind and sets its scroll bar
+fill_picked_list = 0x00562550; // type:func
+// src: BEHAVIOUR body: draws the records menu boxes, the picked line lit, title and prompts
+draw_records_menu = 0x00563000; // type:func
+// src: BEHAVIOUR draws the title and the two entries (COLLECTION / DATA CONVERT) with the picked one lit
+CollectionChoice_Draw = 0x00543C40; // type:func
+// src: BEHAVIOUR sets mode 2 (the picture screen func_005450A0)
+CollectionPictures_Enter = 0x005445E0; // type:func
+// src: BEHAVIOUR sets mode 3 (the preview screen func_00545B20)
+CollectionPreview_Enter = 0x00544630; // type:func
+// src: BEHAVIOUR L1 (0x800) and R1 (0x400) move between screens 2 to 6
+Collection_SwitchScreen = 0x005446C0; // type:func
+// src: BEHAVIOUR marks the files the entry's items unlock in the system save
+CollectionEntry_MarkUnlockedFiles = 0x0054D7E0; // type:func
+// src: BEHAVIOUR lists the unlocked items of the second screen keeping the picked one in view
+UnlockList_Build = 0x0054E2C0; // type:func
+// src: BEHAVIOUR loads a movie's subtitle files and its text file
+MovieSubtitles_Start = 0x0054EA60; // type:func
+// src: BEHAVIOUR appends records moving their offsets
+SubtitlePack_Append = 0x0054ED50; // type:func
+// src: BEHAVIOUR counts frames and runs the notice's timer
+MovieSubtitles_Tick = 0x0054F130; // type:func
+// src: BEHAVIOUR clears a bit in the table that Collection_IsFlagSet reads
+Collection_ClearFlag = 0x00549AC0; // type:func
+// src: BEHAVIOUR task: fades in, waits for the choice (0x20 takes, 0x10 leaves), fades out; referenced from func_00542490
+CollectionChoice_RunTask = 0x00543F50; // type:func
+// src: BEHAVIOUR message box pieces and its three lines; referenced from func_00550D00
+CardMessageBox_Draw = 0x0054F480; // type:func
+// src: BEHAVIOUR sets the task's step to 4 (shutdown), clears the effect work, loads font 6
+Collection_RequestExit = 0x005445A0; // type:func
+// src: BEHAVIOUR zooms the picture from shown toward zoom about its middle (a NON_MATCHING draft)
+CollectionPicture_ZoomAboutCentre = 0x00544EB0; // type:func
+// src: BEHAVIOUR draw callback of the picture screen: draws the picture in steps 5, 10 and 11, then the frame
+CollectionPictures_Draw = 0x005458B0; // type:func
+// src: BEHAVIOUR draw callback of the preview screen, registered by CollectionPreview_Setup: list, black bars, items in step 4, arrows, text
+CollectionPreview_Draw = 0x00545F80; // type:func
+// src: BEHAVIOUR takes the slot's loaded picture: size, pixels and the CLUT with halved alphas (static)
+CollectionPicture_PrepareSlot = 0x00546480; // type:func
+// src: BEHAVIOUR tests bit n of a row of the first flag table
+CollectionFlagsA_IsSet = 0x005499D0; // type:func
+// src: BEHAVIOUR the first table's bit test as a signed byte, for the list screen
+CollectionFlagsA_IsSetByte = 0x00549B10; // type:func
+// src: BEHAVIOUR the second table's bit test as a signed byte, for the list screen
+CollectionFlagsB_IsSetByte = 0x00549B40; // type:func
+// src: BEHAVIOUR returns the masked word of bit n of a row of the third flag table
+CollectionFlagsC_Test = 0x00551700; // type:func
+// src: BEHAVIOUR returns the masked word of bit n of a flag array
+CollectionFlagsD_Test = 0x005517C0; // type:func
+// src: BEHAVIOUR a halfword of a flag record by row, block, entry and index
+CollectionRecord_GetEntryValue = 0x00551740; // type:func
+// src: BEHAVIOUR a halfword of a flag record by row, block and index
+CollectionRecord_GetValue = 0x00551780; // type:func
+// src: BEHAVIOUR sets a bit in the table that Collection_IsFlagSet reads
+Collection_SetFlagBit = 0x00549A70; // type:func
+// src: BEHAVIOUR body: waits until the scene's stream or movie is ready to start (func_0034A290 == 2, or the stream's start-ready state), releases the held start and gives 1; its caller waits up to 150 frames on it
+wait_scene_stream_ready = 0x0055C210; // type:func
+// src: BEHAVIOUR comment+body: loads the screen's pictures (rescache 0x2600 on) from its packed file; call site in collection_f2.c (review-60)
+Collection_LoadPictures = 0x005447E0; // type:func
+// src: BEHAVIOUR comment+body: frees the screen's models (those it made when keep is 0) and its textures; call site in collection_f2.c (review-60)
+Collection_FreeModels = 0x005485F0; // type:func
+// src: BEHAVIOUR body: the view's start, eye 550 back looking at 105 up; call site in collection_f2.c (review-60)
+Collection_ResetView = 0x00548840; // type:func
+// src: BEHAVIOUR body: reads the picked entry's two text lines, its cost and the two flags; call sites in collection_f2.c (review-60)
+Shop_ReadPickedEntry = 0x0054A190; // type:func
+// src: BEHAVIOUR body: draws five pictures and the shop's title text centred at the top; call site in collection_f2.c (review-60)
+Shop_DrawTitle = 0x0054B0A0; // type:func
+// src: BEHAVIOUR body: as the scrolling background but not on page 5 steps 2 and 3 (review-60)
+draw_scrolling_menu_background_part = 0x00564340; // type:func

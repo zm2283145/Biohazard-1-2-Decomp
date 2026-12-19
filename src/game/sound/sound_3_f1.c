@@ -15,7 +15,7 @@
 s32 animation_event_crosses_frame_candidate_00543460(Thing *t, s32 layer, f32 frame, f32 speed);
 
 void request_spatial_actor_sound_bank12(Thing *t, s32 sound, s32 a);
-void request_actor_surface_sound(Thing *t, s8 kind);
+void play_footstep_sound(Thing *t, s8 kind);
 /* Starts motion from frame start: blend -5 (action 1 step 11) or 5 (action 1) per game frame,
    none otherwise. */
 #ifdef NON_MATCHING   /* 7 words: the original also loads 5 for a last act[0] test that does nothing */
@@ -24,16 +24,17 @@ void request_actor_surface_sound(Thing *t, s8 kind);
 #endif
 
 /* A footstep on frame: its sound effect by kind (unless def 9), then step sound 9 (kind 4), 4
-   (kind 2) or 2-3 at random. */
+   (kind 2) or 2-3 at random.
+   File 1 only. */
 void crossing_gated_surface_audio_and_bank_one_variant_candidate(s32 frame, Thing *t, s32 kind, f32 speed) {
     s32 sound;
 
     if (animation_event_crosses_frame_candidate_00543460(t, 0, frame, speed)) {
         if (t->def != 9) {
             if (kind == 4) {
-                request_actor_surface_sound(t, 2);
+                play_footstep_sound(t, 2);
             } else {
-                request_actor_surface_sound(t, kind);
+                play_footstep_sound(t, kind);
             }
         }
         if (kind == 4) {

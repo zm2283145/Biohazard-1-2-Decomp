@@ -17,8 +17,11 @@ u8 *BsMemAlloc(u32 size);
 void BsMemFree(u8 *p);
 
 /* Gives block p a new size (rounded up to 16 bytes, and 16 more when it already is): a new block with the old one's
-   contents. Returns it, or 0 when p is not a block or the memory is used up. */
-/* @bug: the old block is freed before its contents are copied. */
+   contents. Returns it, or 0 when p is not a block or the memory is used up.
+   @bug: the old block is freed before its contents are copied.
+   @bug: the size is rounded up before the test for size 0, so the test never fires and a size of 0 gets a 16-byte
+   block instead of freeing p.
+   Both games. */
 // src: MH1 0x005E8590
 u8 *BsMemRealloc(u8 *p, u32 size) {
     u8 *q;

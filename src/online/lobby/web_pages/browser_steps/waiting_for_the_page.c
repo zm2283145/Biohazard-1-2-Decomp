@@ -1,59 +1,72 @@
 /* BOTH GAMES | online > lobby > web pages > browser steps > waiting_for_the_page.c */
-/* NETWK.BIN: two of the browser's per-frame states while a page is loading. */
-#include "common.h"
-#include "netwk_browser.h"
-#include "web_pages.h"
+/* NETWK.BIN: two of the browser's per-frame steps while a page loads: waiting for the page to arrive, then reading it.
 
-/* The page's <GAME-STYLE> has CANCEL: bit 5 of the style flags (PAGE_STYLE_CANCEL). */
-#define PAGE_ALLOWS_CANCEL ((*(u16 *)(D_0023C090 + 0x18) & 0x20) >> 5)
+   The browser runs one step a frame (gBrowserState->step). While the page is requested, Browser_WaitForPage asks
+   CheckHTMLSource what has arrived. When the page's source is in, the next step is BsBody03_PrsSrc, which runs the HTML
+   parser a step each frame until it reports the page read. Both call MoveAndTransSet each frame to draw the browser.
+
+   Page steps 1 and 3 (BrowserState.step while BrowserState.mode is BMODE_RUN): 1 Browser_WaitForPage,
+   3 BsBody03_PrsSrc.
+   Browser_WaitForPage calls retry_page_load (loading_and_cache/asking_for_a_page.c). */
+#define gBrowserState D_0023C090
+#define gBrowserSub D_0023C094
+
+#include "common.h"
+#include "libc/string_3.h"
+#include "capcom/browser.h"
+#include "capcom/html.h"
+#include "netwk_browser.h"
+
+/* The page's <GAME-STYLE> has CANCEL: the page allows the player to cancel its load. */
+#define PAGE_ALLOWS_CANCEL ((gBrowserState->style & PAGE_STYLE_CANCEL) >> 5)
+
+/* The pad bits of NetBrowserWork.padPressed that these steps test. */
+#define LOAD_PAD_CANCEL 0x8000      /* seen: cancels a load (a button pressed) */
+#define LOAD_PAD_STOP 0x10
 
 extern char D_005F2F60[];           /* the prefix of the game's own pages */
 
-void MoveAndTransSet(void);
-s32 CheckHTMLSource();
-void To_NetErrorDialog(s32);
-void To_QuitMain_Init(s32);
-void To_ReqCancelWait(s32);
-void To_BodyMain_ActDsp(void);
-char *BsRouteCurrent(void);
-void SetNextURL(char *);
-void func_0056D090(void);
-u16 *func_00574890(s32);
-void BsParseCancel(void);
-int strlen(const char *);
+void retry_page_load(void);
+u16 *run_html_parser_slice(s32);
 int memcmp(const void *, const void *, u32);
 
-#ifdef NON_MATCHING   /* the original leaves the delay slots of both switches' compares empty */
-/* A frame of waiting for the page: acts on what CheckHTMLSource says about what has arrived. */
-void func_00562340(void) {
+#ifdef NON_MATCHING
+/* One frame of waiting for the requested page: asks CheckHTMLSource what has arrived and acts on its answer.
+   -2: the request failed: shows the network error dialog and moves to the next step. -1: tries the page's route
+   again (or, on the game's own pages, quits the browser), unless the page is a data page (sign-in, account) that
+   takes another way. 0: still waiting: when the page allows it, a button press stops the load. 1: the source is
+   in: moves to the next step with the page marked as being parsed. 2: nothing yet.
+   Draft: the original leaves the delay slots of both switches' compares empty.
+   Both games. */
+void Browser_WaitForPage(void) {
     u16 flags;
 
-    if ((s8)D_0023C090[0x36] != 0 && (s8)D_0023C090[0x3A] < 0) {
+    if ((s8)gBrowserState->initMode != 0 && (s8)gBrowserState->fade < 0) {
         MoveAndTransSet();
         return;
     }
-    D_0023C08C->unk68E85 = 2;
+    D_0023C08C->dlgBoxKind = BDLG_KIND_LOADING;
     MoveAndTransSet();
     switch ((s8)CheckHTMLSource()) {
     case -2:
-        D_0023C08C->unk60DCA = 2;
+        D_0023C08C->endReason = 2;
         To_NetErrorDialog(0);
-        D_0023C094[2] = 1;
-        D_0023C090[2]++;
+        gBrowserSub->dlgCursor = 1;
+        gBrowserState->step++;
         break;
     case -1:
-        if (D_0023C08C->unk60DCB[0] != 0
-            && memcmp(D_0023C090 + 0x3B, D_005F2F60, strlen(D_005F2F60)) == 0) {
+        if (D_0023C08C->firstPage != 0
+            && memcmp(gBrowserState->url, D_005F2F60, strlen(D_005F2F60)) == 0) {
             To_QuitMain_Init(0);
             break;
         }
-        switch (D_0023C090[0x30]) {
-        case 6:
-        case 7:
+        switch (gBrowserState->pageMode) {
+        case CSV_KIND_MENU:
+        case CSV_KIND_PORTAL:
             break;
-        case 1:
-        case 2:
-            func_0056D090();
+        case CSV_KIND_SESSION:
+        case CSV_KIND_ACCOUNT:
+            retry_page_load();
             return;
         }
         SetNextURL(BsRouteCurrent());
@@ -61,16 +74,17 @@ void func_00562340(void) {
         break;
     case 0:
         if (PAGE_ALLOWS_CANCEL) {
-            flags = D_0023C08C->unk4F8A4;
-            if (((flags & 0x8000) || (flags & 0x10)) && D_0023C08C->unk60DCB[0] == 0 && D_0023C090[0x34] == 0) {
-                D_0023C090[0x2E] = 2;
+            flags = D_0023C08C->padPressed;
+            if (((flags & LOAD_PAD_CANCEL) || (flags & LOAD_PAD_STOP)) && D_0023C08C->firstPage == 0
+                && gBrowserState->plain == 0) {
+                gBrowserState->page = PAGE_LOAD_STOPPED;
                 To_ReqCancelWait(6);
             }
         }
         break;
     case 1:
-        D_0023C090[2]++;
-        D_0023C090[0x2E] = 3;
+        gBrowserState->step++;
+        gBrowserState->page = PAGE_LOAD_PARSING;
         break;
     case 2:
         break;
@@ -78,55 +92,61 @@ void func_00562340(void) {
 }
 #endif
 
-/* A frame of parsing the page: runs a step of the HTML parser (func_00574890) and moves on by what it reports. */
-void func_00562670(void) {
+/* One frame of reading the page: runs a step of the HTML parser (run_html_parser_slice) and moves on by what it
+   reports. 0: the page is being parsed (the player may stop it when the page allows cancel: the parse is cancelled and
+   the browser goes back to step 6 of mode 1). 1: the parse goes on (the small loading mark shows). 2: the parse ended:
+   data pages of the sign-in kinds are read again by retry_page_load; any other goes on to the next step. 3: the parse
+   failed; goes on.
+   Both games. */
+void BsBody03_PrsSrc(void) {
     u16 *reply;
     s32 kind;
 
     MoveAndTransSet();
-    reply = func_00574890(0);
+    reply = run_html_parser_slice(0);
     if (reply == NULL) {
         return;
     }
     switch (*reply) {
     case 0:
-        D_0023C090[0x2E] = 3;
-        D_0023C08C->unk68E85 = 2;
-        if (D_0023C090[0x37] != 0 && PAGE_ALLOWS_CANCEL
-            && (D_0023C08C->unk4F8A4 & 0x8000) && D_0023C08C->unk60DCB[0] == 0 && D_0023C090[0x34] == 0) {
-            D_0023C090[0x2E] = 4;
+        gBrowserState->page = PAGE_LOAD_PARSING;
+        D_0023C08C->dlgBoxKind = BDLG_KIND_LOADING;
+        if (gBrowserState->styled != 0 && PAGE_ALLOWS_CANCEL
+            && (D_0023C08C->padPressed & LOAD_PAD_CANCEL) && D_0023C08C->firstPage == 0 && gBrowserState->plain == 0) {
+            gBrowserState->page = PAGE_LOAD_PARSE_STOPPED;
             BsParseCancel();
-            D_0023C090[1] = 1;
-            D_0023C090[2] = 6;
+            gBrowserState->mode = 1;
+            gBrowserState->step = 6;
         }
         break;
     case 1:
-        D_0023C090[0x2E] = 5;
-        D_0023C08C->unk68E85 = 3;
+        gBrowserState->page = PAGE_LOAD_PARSING_ON;
+        D_0023C08C->dlgBoxKind = BDLG_KIND_LOADING_SMALL;
         break;
     case 2:
-        D_0023C090[0x2E] = 6;
-        switch (D_0023C08C->unk68E85) {
+        gBrowserState->page = PAGE_LOAD_PARSED;
+        switch (D_0023C08C->dlgBoxKind) {
         case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 12:
-            D_0023C08C->unk68E85 = 2;
+        case BDLG_KIND_NONE:
+        case BDLG_KIND_LOADING:
+        case BDLG_KIND_LOADING_SMALL:
+        case BDLG_KIND_CLOSE:
+            D_0023C08C->dlgBoxKind = BDLG_KIND_LOADING;
             break;
         }
-        kind = D_0023C090[0x2F];
-        if ((kind == 1 && D_0023C090[0x30] == 1) || (kind == 2 && D_0023C090[0x30] == 2)) {
-            func_0056D090();
+        kind = gBrowserState->prevPageMode;
+        if ((kind == CSV_KIND_SESSION && gBrowserState->pageMode == CSV_KIND_SESSION)
+            || (kind == CSV_KIND_ACCOUNT && gBrowserState->pageMode == CSV_KIND_ACCOUNT)) {
+            retry_page_load();
             return;
         }
-        D_0023C08C->unk60DCB[1] = 0;
-        D_0023C090[2]++;
+        D_0023C08C->tries = 0;
+        gBrowserState->step++;
         break;
     case 3:
-        D_0023C090[0x2E] = 6;
-        D_0023C08C->unk68E85 = 2;
-        D_0023C090[2]++;
+        gBrowserState->page = PAGE_LOAD_PARSED;
+        D_0023C08C->dlgBoxKind = BDLG_KIND_LOADING;
+        gBrowserState->step++;
         break;
     }
 }

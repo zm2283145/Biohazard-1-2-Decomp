@@ -9,7 +9,9 @@ void *memcpy(void *, const void *, int);
 
 int mcsls_critical_error();
 
-/* Appends n bytes to a message, and raises a session error when they do not fit. */
+/* CngNet_MSG_Write: in-game network library, message write.
+   Appends n bytes to a message, and raises a session error when they do not fit.
+   Both games. */
 // src: MH1 0x0022C760
 void CngNet_MSG_Write(CNGMSG *m, u8 *src, int n) {
     int wr = m->wr;

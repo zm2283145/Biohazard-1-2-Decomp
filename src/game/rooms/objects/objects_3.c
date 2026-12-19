@@ -9,12 +9,13 @@
 #include "object.h"
 #include "effect.h"
 #include "gamedecl.h"
-extern u8 D_00395EA0[0x930];
-extern s8 D_0023BF50;
+extern u8 gRoomGrid[0x930];
+extern s8 gRoomObjectsActive;
 
-/* Clears a table of records and resets its two counters. */
+/* Clears a table of records and resets its two counters.
+   Both games. */
 void func_0067B520(void) {
-    memset(D_00395EA0, 0, sizeof(D_00395EA0));
-    D_0023BF50 = 0;
-    D_0023BF4C = 0;
+    memset(gRoomGrid, 0, sizeof(gRoomGrid));
+    gRoomObjectsActive = 0;
+    gRoomObjectsPlaced = 0;
 }

@@ -12,15 +12,15 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `func_00565630` | Asks for the page's images, PAGE_IMG_MAX at most; the others fail, and an image without an address counts as loaded |
+| `request_page_images` | Asks for the page's images, PAGE_IMG_MAX at most; the others fail, and an image without an address counts as loaded |
 
 ### [image_heap.c](image_heap.c)
 
 | Function | What it does |
 |---|---|
-| `zcalloc` | zlib's allocation callback |
-| `zcfree` | zlib's free callback |
-| `Img_InitHeap` | Empties the image heap, the 0x10000 bytes at the browser work's 0x1A000: a first cell of 0x10 bytes before it, linked to the last cell, which marks its end |
+| `zcalloc` | zlib's allocation callback: the picture decoder takes its memory from the browser's own pool, not the system's |
+| `zcfree` | zlib's free callback: gives the memory back to that pool |
+| `Img_InitHeap` | Empties the image heap (the 64 KiB at NetBrowserWork.imgHeap) and sets it up as one free block: the cell list has a first cell that marks 16 bytes just before ... |
 
 ### [image_heap_f1.c](image_heap_f1.c)
 
@@ -34,7 +34,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `func_005763A0` | Releases the cached textures the page holds |
+| `release_page_textures` | Releases the cached textures the page holds |
 | `PageTex_Get` | Page texture i, or -1 when there is no such one |
 | `PageTex_Add` | Decodes the picture name into the work buffer and files it as the next page texture (up to 0x80), kind 0 or 1 |
 | `load_browser_static_graphics` | Loads the browser's own pictures: the pair every page needs (mode 1 or 2), or one of the two further sets |

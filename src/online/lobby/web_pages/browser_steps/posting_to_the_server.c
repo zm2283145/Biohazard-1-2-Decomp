@@ -5,7 +5,13 @@
    From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox contributors;
    LICENSES/borrowed-mh1.txt): src/lobby/f/lb_z50.c.
 
-   The names are those projects'; a #define gives the one the game's symbol lists use. */
+   The names are those projects'; a #define gives the one the game's symbol lists use.
+
+   Poster steps (the poster's own step table; step = BrowserState.step):
+     File 1: 0 BsPoster00_PostData0 (talking_to_the_server/page_poster.c), 1 skip_post_step_one, 2 skip_post_step_two,
+             3 skip_post_step_three, 4 skip_post_step_four, 5 wait_for_post_answer, 6 wait_for_last_post_answer
+     File 2: 0 BsPoster00_PostData0, 1 skip_post_step_two, 2 BsPoster_NextStep (browser_dialog_steps_f2.c), 3 to 6 as
+             in File 1 */
 #define gBrowserState D_0023C090
 
 #include "capcom/common_9.h"
@@ -17,52 +23,54 @@
 extern u8 f2_D_0024B328;            /* File 2 only: cleared when a browser request answers, set while idle */
 #endif
 
-extern s32 D_0023C05C;              /* the browser's result: BROWSER_* */
+extern s32 gBrowserResult;              /* the browser's result: BROWSER_* */
 
-/* What func_0056ED60 returns once a request has its answer. */
-typedef struct {
-    char *url;
-    s8 unk4;
-    s8 unk5;
-} NetBsResult;
+/* What func_0056ED60 returns once a request has its answer (as MH2's BrowserReq_Poll, which fills BrowserResult). */
+BrowserResult *func_0056ED60(void *work);
 
-NetBsResult *func_0056ED60(void *work);
-
-/* Steps 1 to 4 only go on to the next. */
+/* Post step 1 does nothing but go on to the next step.
+   File 1 only. */
 // src: MH1 0x005F2940
-void BsPoster01_PostData1(void) {
+void skip_post_step_one(void) {
     gBrowserState->step++;
 }
 
+/* Post step 2 does nothing but go on to the next step.
+   Both games. */
 // src: MH1 0x005F2960
-void BsPoster02_PostData2(void) {
+void skip_post_step_two(void) {
     gBrowserState->step++;
 }
 
+/* Post step 3 does nothing but go on to the next step.
+   Both games. */
 // src: MH1 0x005F2980
-void BsPoster03_PostData3(void) {
+void skip_post_step_three(void) {
     gBrowserState->step++;
 }
 
+/* Post step 4 does nothing but go on to the next step.
+   Both games. */
 // src: MH1 0x005F29A0
-void BsPoster04_PostData4(void) {
+void skip_post_step_four(void) {
     gBrowserState->step++;
 }
 
 /* Waits for the answer, then ends. Answer 0 with detail 9 starts over instead, until the third try (File 2: the
-   second). */
-void func_00561880(void) {
-    NetBsResult *r = func_0056ED60(D_0023C08C->unk4F97C);
+   second).
+   Both games. */
+void wait_for_post_answer(void) {
+    BrowserResult *r = func_0056ED60(D_0023C08C->urlWork);
 
     if (r != NULL) {
 #ifdef VERSION_F2
         f2_D_0024B328 = 0;
 #endif
-        switch (r->unk4) {
-        case 0:
-            if (r->unk5 == 9) {
-                if (++D_0023C08C->unk60DCB[1] != BY_GAME(3, 2)) {
-                    D_0023C05C = BROWSER_RUNNING;
+        switch (r->result) {
+        case BRES_OK:
+            if (r->errStep == 9) {
+                if (++D_0023C08C->tries != BY_GAME(3, 2)) {
+                    gBrowserResult = BROWSER_RUNNING;
                     gBrowserState->mode = BMODE_START;
                     gBrowserState->step = 0;
                 } else {
@@ -79,13 +87,14 @@ void func_00561880(void) {
     }
 }
 
-/* Waits for the last answer, then leaves the browser as failed. */
-void func_00561950(void) {
-    if (func_0056ED60(D_0023C08C->unk4F97C) != NULL) {
+/* Waits for the last answer, then leaves the browser as failed.
+   Both games. */
+void wait_for_last_post_answer(void) {
+    if (func_0056ED60(D_0023C08C->urlWork) != NULL) {
 #ifdef VERSION_F2
         f2_D_0024B328 = 0;
 #endif
-        D_0023C05C = BROWSER_FAILED;
+        gBrowserResult = BROWSER_FAILED;
         gBrowserState->mode = BMODE_DONE;
     }
 }

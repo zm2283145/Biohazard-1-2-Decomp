@@ -15,34 +15,35 @@ ItemInfo *ItemSlot_TypeInfo(ItemSlot *a);
 u8 Char_FindItemSlot(DrawObjFull *obj, u16 a);
 void func_00589360(u8 slot, DrawObjFull *who);
 
-extern u8 D_003137AC[];
+extern u8 gOptionsHalfRate[];
 extern u8 D_00491366[];
 
 /* A room item of kind 0x19A being tended: sets the item (c) on b, gives b its timer (kind 0x17 clears it; 0xA0 sets 300
    or 600 by the byte at 0x3137AC), arms it when bit 0 of 0x491366 is set, and counts a's own timer down: 1 while it
-   runs, 2 when it ends. 0 when not a 0x19A actor or no item. */
+   runs, 2 when it ends. 0 when not a 0x19A actor or no item.
+   File 2 only. */
 s32 func_00587DC0(ItemSlot *a, ItemSlot *b, s32 c) {
     s32 r = 0;
     s16 item;
 
-    switch (a->unk6) {
+    switch (a->itemId) {
     case 0x19A:
         item = c;
         if (item >= 0) {
             ItemSlot_SetItem(b, c);
             r = 1;
             if (item == 0x17) {
-                b->unk24 = 0;
+                b->count = 0;
             } else if (item == 0xA0) {
-                *(s16 *)b->unk26 = D_003137AC[0] != 0 ? 0x12C : 0x258;
+                *(s16 *)b->unk26 = gOptionsHalfRate[0] != 0 ? 0x12C : 0x258;
             }
             if (D_00491366[0] & 1) {
-                if (b->unk24 <= 0) {
-                    b->unk24 = 1;
+                if (b->count <= 0) {
+                    b->count = 1;
                 }
             }
-            a->unk24--;
-            if (a->unk24 <= 0) {
+            a->count--;
+            if (a->count <= 0) {
                 ItemSlot_UseUp(a->index);
                 r = 2;
             }
@@ -54,7 +55,8 @@ s32 func_00587DC0(ItemSlot *a, ItemSlot *b, s32 c) {
 
 /* How a room item is dealt with this frame: 2 (nothing) while bit 0 of 0x491366 is set; otherwise its count drops by 2
    (4 without item 0x1A3) for types with flag 0x2000000, and at a count under 2 a type with flag 0x80000 is used up
-   (3). 1 for types with flag 0x1000000 or 0x100000, else 2. */
+   (3). 1 for types with flag 0x1000000 or 0x100000, else 2.
+   File 2 only. */
 s32 func_00586CC0(ItemSlot *a, DrawObjFull *who) {
     u32 flags = ItemSlot_TypeInfo(a)->flags;
 
@@ -63,17 +65,17 @@ s32 func_00586CC0(ItemSlot *a, DrawObjFull *who) {
     }
     if (flags & 0x2000000) {
         if (Char_FindItemSlot(who, 0x1A3) != 0) {
-            a->unk24 -= 2;
+            a->count -= 2;
         } else {
-            a->unk24 -= 4;
+            a->count -= 4;
         }
-        if (a->unk24 <= 0) {
-            a->unk24 = 1;
+        if (a->count <= 0) {
+            a->count = 1;
         }
     }
-    if (a->unk24 < 2) {
+    if (a->count < 2) {
         if (flags & 0x80000) {
-            a->unk24 = 0;
+            a->count = 0;
             func_00589360(a->index, who);
             return 3;
         }

@@ -1,0 +1,167 @@
+/* FILE 1 ONLY | game > enemies > licker > licker_goal_and_heading_f1.c */
+/* Licker (type 0), File 1: reaching for a goal point (Licker_ReachForGoalStep), moving by the motion's own movement
+   and finding
+   which way it faces. */
+
+#include "common.h"
+#include "object.h"
+#include "enemy.h"
+#include "game.h"
+#include "effect.h"
+#include "item.h"
+#include "options.h"
+#include "thing.h"
+#include "gamedecl.h"
+#include "vu0.h"
+
+/* An enemy as the root motion reads it: its posture (what it holds on to: floor, wall or ceiling) and the alignment
+   quaternion that
+   overlaps pushB there. */
+typedef struct {
+    u8 pad0[0xBA3];
+    u8 posture;
+    u8 padBA4[0xD18 - 0xBA4];
+    f32 alignQuat[4];
+} RootView;
+
+/* A model as the goal move sees it: its bones' matrices. */
+typedef struct {
+    u8 pad0[0x890];
+    Mat44 *unk890;
+} GoalModel;
+
+/* match: the identity wrapper keeps the compiler's operand order of the vertical and depth position adds.
+   File 1 only. */
+static inline f32 IdF32(f32 v) {
+    return v;
+}
+
+/* match: passing the table word through a parameter keeps the compiler's operand order of the bit test.
+   File 1 only. */
+static inline s32 BitSet(u32 word, s32 bit) {
+    return word & (1 << bit);
+}
+
+extern f32 gEnemySpeedsColumn2[][3];
+extern u8 D_006DBCB0[];
+extern u32 gEventFlags[];
+void func_340310(s32 x, s32 y, s32 z, f32 *m);
+void prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate(DrawObjFull *o, void *goal);
+void Licker_PickIdleStep(DrawObjFull *o, s32 a);
+s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
+u8 Licker_TickBlendedMotion(DrawObjFull *o, f32 speed);
+void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(DrawObjFull *t, s32 a, s32 b);
+
+/* An actor as the heading function reads it. */
+typedef struct {
+    u8 pad0[0x92];
+    s16 yaw;                /* 0x092 */
+    u8 pad94[0xBA3 - 0x94];
+    u8 posture;           /* 0xBA3: its alignment mode (as in e_mid_f1k.c) */
+    u8 padBA4[0xD18 - 0xBA4];
+    f32 quat[4];            /* 0xD18 */
+} FacingActor;
+
+extern Vec3 D_006DBDA0;
+s32 func_00346C50(const f32 *a, const f32 *b);
+
+/* Action 1, step 20. Reaches for a fixed goal point (the table entry numbered by act[3]), stretching one bone of
+   its model; when the motion ends it rests (step 19) while that event flag is up, else it picks an idle step.
+   File 1 only. */
+void Licker_ReachForGoalStep(DrawObjFull *o) {
+    Thing *t = (Thing *)o;
+
+    switch (o->act[2]) {
+    case 0:
+        o->act[2]++;
+        t->pickup = o->act[3];
+        prepare_actor_61c3e0_goal_distance_scale_and_pitch_blended_action_candidate(
+            o, D_006DBCB0 + (t->pickup - 0x85) * 0xC);
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(o, gEnemySpeedsColumn2[t->speedRow][0]) > 0) {
+            if (!BitSet(gEventFlags[t->pickup >> 5], t->pickup & 0x1F)) {
+                Licker_PickIdleStep(o, 1);
+            } else {
+                transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(o, 1, 0x13);
+                o->act[3] = t->pickup;
+            }
+        }
+        if (t->unkC40 != 1.0f) {
+            flmatScaleFactor33(((GoalModel *)o->model)->unk890 + 1, 1.0f, 1.0f, t->unkC40);
+        }
+        break;
+    case 2:
+        if (Licker_TickBlendedMotion(o, gEnemySpeedsColumn2[t->speedRow][0]) > 0) {
+            if (!BitSet(gEventFlags[t->pickup >> 5], t->pickup & 0x1F)) {
+                Licker_PickIdleStep(o, 1);
+            } else {
+                transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(o, 1, 0x13);
+                o->act[3] = t->pickup;
+            }
+        }
+        if (t->unkC40 != 1.0f) {
+            flmatScaleFactor33(((GoalModel *)o->model)->unk890 + 1, 1.0f, 1.0f, t->unkC40);
+        }
+        break;
+    case 10:
+        o->act[2] = 0;
+        break;
+    }
+}
+
+/* Moves the licker by its motion's movement this frame, turned and scaled as the licker is, and tilted with the
+   wall or ceiling it holds on to.
+   File 1 only. */
+void Licker_ApplyMotionMovement(DrawObjFull *o) {
+    RootView *v = (RootView *)o;
+    f32 rot[16];
+    f32 quat[16];
+    f32 scale[16];
+
+    if (v->posture == 0) {
+        flmatInit(rot);
+        func_340310(o->unk90, o->unk92, o->unk94, rot);
+    } else if (o->act[0] == 1 && o->act[1] == 0xF) {
+        flmatCopy((Mat44 *)rot, (Mat44 *)o->unk50);
+    } else if (v->posture == 1) {
+        flmatInit(rot);
+        func_340310(o->unk90, o->unk92, o->unk94, rot);
+        flQuatCnv(v->alignQuat, quat);
+        flmatMul33_2(rot, quat);
+    } else if (v->posture == 2) {
+        flmatInit(rot);
+        func_340310(o->unk90, o->unk92, o->unk94, rot);
+        flQuatCnv(v->alignQuat, quat);
+        flmatMul33_2(rot, quat);
+    }
+    if (!(o->moveFlags & 8)) {
+        flmatMakeScale(scale, o->scale[0], 1.0f, o->scale[2]);
+        flmatMul33_2(rot, scale);
+    }
+    o->moveFlags &= ~8;
+    flvecApplyMat33(o->vel, (f32 *)o->unk4E4, rot);
+    o->vel[0] *= o->moveScale;
+    o->vel[1] *= o->moveScale;
+    o->vel[2] *= o->moveScale;
+    o->pos[0] += o->vel[0];
+    o->pos[1] = IdF32(o->pos[1] + o->vel[1]);
+    o->pos[2] = IdF32(o->pos[2] + o->vel[2]);
+}
+
+/* Returns which way it faces: its yaw, or on the ceiling a fixed direction turned by its yaw and its tilt.
+   File 1 only. */
+s16 Licker_GetFacingAngle(FacingActor *a) {
+    Vec3 dir = D_006DBDA0;
+    Vec3 target = {0.0f, 0.0f, 0.0f};
+    Mat44 mat;
+
+    switch (a->posture) {
+    case 2:
+        flvecRotY((f32 *)&dir, D_00239D30 * (s32)(u16)a->yaw / 65536.0f);
+        flQuatCnv(a->quat, (f32 *)&mat);
+        flvecApplyMat33_2((f32 *)&dir, (f32 *)&mat);
+        return func_00346C50((f32 *)&target, (f32 *)&dir);
+    }
+    return a->yaw;
+}

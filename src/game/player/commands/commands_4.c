@@ -23,10 +23,11 @@ extern u8 D_0048AEA8[];
    (when 0xBD0 held the controls) the buttons let go. */
 
 /* NOT USED BY FILE 2: its own is in game/player/commands/commands_f2.c. */
-/* likely: Player_CancelForReaction (medium; clears 0x200000 and lets the buttons go before a reaction) */
+/* likely: Player_CancelForReaction (medium; clears 0x200000 and lets the buttons go before a reaction)
+   File 1 only. */
 void clear_actor_transient_command_and_restore_saved_word_candidate(DrawObjFull *o) {
     D_0048AEA8[0] = 0;
-    o->unkBA0 &= ~0x200000;
+    o->status &= ~0x200000;
     if (o->unkBD0) {
         o->unkBD0 = 0;
         o->ctrl.prev[0] = o->ctrl.cur;

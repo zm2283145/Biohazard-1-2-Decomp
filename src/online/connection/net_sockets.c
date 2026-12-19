@@ -11,7 +11,8 @@
 
 s32 ipaddr_from_string(s8 *str);
 
-/* htons(): x's low 16 bits with the two bytes swapped. */
+/* htons(): x's low 16 bits with the two bytes swapped.
+   Both games. */
 // src: MH2 0x00308DE0
 // src: MH1-SYM 0x00236B00
 s32 sceNetGlueHtons(s32 host16) {
@@ -23,6 +24,7 @@ s32 sceNetGlueHtons(s32 host16) {
 
 /*
  * inet_aton(): *out = ipaddr_from_string(str). Returns 1 when that is non-zero, else 0.
+ * Both games.
  */
 // src: MH2 0x00308E00
 // src: MH1-SYM 0x00236B20

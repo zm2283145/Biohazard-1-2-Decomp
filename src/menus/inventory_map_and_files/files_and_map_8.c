@@ -33,15 +33,16 @@ extern MenuState D_00720BE0;
 extern s8 D_00720BA4[];
 extern u8 D_0048AEA9[];
 
-s32 func_006AEF40(void);
-void func_006AE930(void);
+s32 close_menu_if_not_usable(void);
+void close_status_menu(void);
 void request_bank_zero_sound_event_zero(void);
 void request_bank_zero_sound_event_one(void);
 void request_bank_zero_sound_event_two(void);
 s32 disabled_feature_query_zero(s32 id);
 
 /* Returns the index of the first empty slot of one group in an actor's extra item bytes, or -1 when the group is
-   full: groups 0 to 2 have three slots each (from 1, 10 and 19), group 3 is the single slot 28. */
+   full: groups 0 to 2 have three slots each (from 1, 10 and 19), group 3 is the single slot 28.
+   Both games. */
 /* match: the group number arrives in the second parameter, which then walks the slots, as in the original; the
    original's default path would read the number as an address. */
 s32 find_free_extra_item_slot(DrawObjFull *o, u8 *group) {
@@ -50,7 +51,7 @@ s32 find_free_extra_item_slot(DrawObjFull *o, u8 *group) {
     s32 first;
 
     first = 0;
-    slots = o->unkC88;
+    slots = o->extraItems;
     switch ((s32)group) {
     case 0:
         group = slots + 1;
@@ -76,8 +77,9 @@ s32 find_free_extra_item_slot(DrawObjFull *o, u8 *group) {
 }
 
 /* Runs one step of the file list page: sets the list up (step 0), waits for its entries (1), moves the selection
-   and scrolls after row 5 (2), and goes back or on with the other buttons (3). */
-void func_006B3600(void) {
+   and scrolls after row 5 (2), and goes back or on with the other buttons (3).
+   Both games. */
+void update_special_item_list_page(void) {
     u8 *rowUp;
     s16 *scrollUp;
     u32 repeat;
@@ -88,7 +90,7 @@ void func_006B3600(void) {
     s32 step;
     MenuState *menu = &D_00720BE0;
 
-    if (func_006AEF40() != 1) {
+    if (close_menu_if_not_usable() != 1) {
         step = menu->step;
         if (step == 1 || step == 2) {
             if (menu->pressed & 0x400) {
@@ -122,7 +124,7 @@ void func_006B3600(void) {
                 break;
             }
             if (menu->pressed & 0x8010) {
-                func_006AE930();
+                close_status_menu();
             }
             break;
         case 2:
@@ -168,7 +170,7 @@ void func_006B3600(void) {
                 }
             }
             if (menu->pressed & 0x8010) {
-                func_006AE930();
+                close_status_menu();
                 return;
             }
             if (menu->pressed & 0x20) {
@@ -180,7 +182,7 @@ void func_006B3600(void) {
             break;
         case 3:
             if (menu->pressed & 0x8000) {
-                func_006AE930();
+                close_status_menu();
                 return;
             }
             if (menu->pressed & 0x10) {

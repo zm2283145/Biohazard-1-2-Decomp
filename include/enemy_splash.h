@@ -6,7 +6,7 @@
 #include "vu0.h"
 #include "enemy_knock.h"
 
-void Actor_SpawnFloorSplashOnFrame(s32 frame, Thing *t, s32 kind, s32 unused, s32 part, f32 speed);
+void Enemy_SpawnFloorEffectAtFrame(s32 frame, Thing *t, s32 kind, s32 unused, s32 part, f32 speed);
 
 #ifdef VERSION_F1
 extern void *D_0023AB68[];
@@ -14,19 +14,19 @@ extern void *D_0023AB6C[];
 extern Vec4f *D_0023AB70[];
 extern void (*D_006D6230[])(Thing *t);
 extern KnockDef D_006D62D8[];
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 
-void decrement_actor_c2e_timer(Thing *t);
+void Enemy_DecayKnockDown(Thing *t);
 s32 GammaHunter_TakeHit(Thing *t);
-void func_0057D780(Thing *t);
+void GammaHunter_SetStepTimers(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 se);
 void GammaHunter_UpdateWaterFloor(Thing *t);
 void GammaHunter_ApplyRootMotion(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
-void func_00577870(Thing *t, KnockDef *defs, Knock *ks);
+void Enemy_RunKnockbacks(Thing *t, KnockDef *defs, Knock *ks);
 s32 is_session_submode_1_or_2(void);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
-void select_actor_resume_motion(DrawObjFull *o);
+void GammaHunter_RestartMotion(DrawObjFull *o);
 void construct_actor_attached_type32_effect_unless_definition_excludes_candidate(Thing *t, s8 n);
 
 void GammaHunter_Update(Thing *t);

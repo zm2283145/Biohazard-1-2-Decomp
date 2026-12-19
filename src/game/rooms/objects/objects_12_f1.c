@@ -30,50 +30,54 @@ typedef struct {
     u8 pad[2];
 } GridType;
 
-extern GridSlot D_00395720[];
+extern GridSlot gRoomObjects[];
 extern u16 D_00395E68[];
-extern GridType D_00716000[];
+extern GridType gRoomObjTypes[];
 
-/* Returns the request threshold of a room grid object's type. */
+/* Returns the request threshold of a room grid object's type.
+   File 1 only. */
 s8 get_room_grid_object_type_primary_request_threshold_candidate(u8 id) {
     u16 type;
 
     if (id < 0x20) {
-        type = D_00395720[id].type;
+        type = gRoomObjects[id].type;
     } else {
         type = D_00395E68[0];
     }
-    return D_00716000[type].b2;
+    return gRoomObjTypes[type].b2;
 }
 
-/* Returns the fourth parameter of a room grid object's type. */
+/* Returns the fourth parameter of a room grid object's type.
+   File 1 only. */
 s8 get_room_grid_object_type_signed_parameter4_candidate(u8 id) {
     u16 type;
 
     if (id < 0x20) {
-        type = D_00395720[id].type;
+        type = gRoomObjects[id].type;
     } else {
         type = D_00395E68[0];
     }
-    return D_00716000[type].b4;
+    return gRoomObjTypes[type].b4;
 }
 
-/* Returns the fifth parameter of a room grid object's type. */
+/* Returns the fifth parameter of a room grid object's type.
+   File 1 only. */
 u8 get_room_grid_object_type_param5(u8 id) {
     u16 type;
 
     if (id < 0x20) {
-        type = D_00395720[id].type;
+        type = gRoomObjects[id].type;
     } else {
         type = D_00395E68[0];
     }
-    return D_00716000[type].b5;
+    return gRoomObjTypes[type].b5;
 }
 
-/* Sets where an actor stands, and the heading it takes, to go through a room grid object, by the side it faces. */
+/* Sets where an actor stands, and the heading it takes, to go through a room grid object, by the side it faces.
+   File 1 only. */
 void set_actor_room_grid_object_approach_coordinate_and_facing_candidate(DrawObjFull *o, u8 id);
 void set_actor_room_grid_object_approach_coordinate_and_facing_candidate(DrawObjFull *o, u8 id) {
-    GridSlot *g = &D_00395720[id & 0x1F];
+    GridSlot *g = &gRoomObjects[id & 0x1F];
     f32 hw, hd;
 
     if (g == NULL || g->used == 0) {
@@ -83,20 +87,20 @@ void set_actor_room_grid_object_approach_coordinate_and_facing_candidate(DrawObj
     hd = 0.5f * (50.0f * g->halfD);
     switch ((1 << ((((u16)o->unk92 + 0x2000) / 0x4000) & 3)) & 0xFF) {
     case 2:
-        o->unkABC[0] = g->x - (50.0f + hw);
-        o->unkAC8 = 0x4000;
+        o->standPos[0] = g->x - (50.0f + hw);
+        o->standHeading = 0x4000;
         break;
     case 8:
-        o->unkABC[0] = g->x + (50.0f + hw);
-        o->unkAC8 = 0xC000;
+        o->standPos[0] = g->x + (50.0f + hw);
+        o->standHeading = 0xC000;
         break;
     case 1:
-        o->unkABC[2] = g->z - (50.0f + hd);
-        o->unkAC8 = 0;
+        o->standPos[2] = g->z - (50.0f + hd);
+        o->standHeading = 0;
         break;
     case 4:
-        o->unkABC[2] = g->z + (50.0f + hd);
-        o->unkAC8 = 0x8000;
+        o->standPos[2] = g->z + (50.0f + hd);
+        o->standHeading = 0x8000;
         break;
     }
 }

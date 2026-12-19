@@ -5,7 +5,8 @@
 #include "enemy_zone.h"
 
 /* Op 0x167 raises the event or scene flag for enemies with scene flag args[3].
-   Mode 0 needs any one inside. Mode 1 needs at least one present and none outside. */
+   Mode 0 needs any one inside. Mode 1 needs at least one present and none outside.
+   Both games. */
 s32 Scr_SetFlagWhenEnemiesInZone(u32 *args) {
     s32 id;
     u32 flag;
@@ -22,15 +23,15 @@ s32 Scr_SetFlagWhenEnemiesInZone(u32 *args) {
     sceneFlag = args[3];
     all = args[4];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (z = D_0023BD90; z != NULL; z = z->next) {
+    for (z = gZoneList; z != NULL; z = z->next) {
         if (z->kind == 12 && z->u.id == 0 && z->unk44 == id) {
             z->on = 1;
             /* match: the script must name a zone in this room. Only that zone initializes found. */
             found = 0;
-            for (enemy = D_0023BDF4; enemy != NULL; enemy = enemy->next) {
+            for (enemy = gEnemyList; enemy != NULL; enemy = enemy->next) {
                 if (enemy->active && enemy->sceneFlag == sceneFlag) {
                     if (Zone_Contains(z, enemy->pos) == 1) {
                         if (all == 0) {

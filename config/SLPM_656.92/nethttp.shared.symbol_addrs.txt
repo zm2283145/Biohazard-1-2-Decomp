@@ -2233,7 +2233,8 @@ D_007208B0 = 0x0070F8B0;
 D_00720910 = 0x0070F910;
 SetSendCommand = 0x00558650;
 SetSendCommandLen = 0x00558800;
-D_00558D10 = 0x00558850;
+// src: BEHAVIOUR MH2's name, which a #define mapped to the symbol; the C and include/capcom/lobby_net.h now use the symbol's name (review-7, read-09b file item 1)
+SetSendData16 = 0x00558850;
 SetSendStringData = 0x005588D0;
 SetSendStringData2 = 0x00558930;
 Write_Socket = 0x00558A70;

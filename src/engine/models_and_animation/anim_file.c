@@ -11,7 +11,8 @@
 #include "capcom/anim_file.h"
 #include "capcom/engine_util.h"
 
-/* The bytes the keys of chunk's curve records take once converted (Anim_ConvertKeys). */
+/* The bytes the keys of chunk's curve records take once converted.
+   Both games. */
 // src: MH2 0x002F5380
 // src: MH1 0x0018F260
 s32 Anim_ChunkKeySize(AnimFileChunk *chunk) {

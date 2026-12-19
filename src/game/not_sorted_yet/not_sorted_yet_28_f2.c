@@ -1,5 +1,9 @@
 /* FILE 2 ONLY | game > not sorted yet > not_sorted_yet_28_f2.c */
-/* Not sorted yet. */
+/* File 2 code that has no folder of its own yet. It holds, in this order: per-frame functions of enemies and characters
+ * (Enemy_RunFrameByAction and the checks that choose no action in steps 0xD9 and 0xDA), small tasks that play a sound or end a
+ * job, the text task of special items, the step and motion helpers of characters, and the effect starters
+ * that the other files of this group call. The crow's attack and move helpers at the
+ * end belong to the crow (crow.c in File 1). */
 
 #include "common.h"
 #include "object.h"
@@ -44,28 +48,27 @@ typedef struct {
 } TurnView;
 
 void func_005B8020(TurnView *t);
-void func_005B9AF0(TurnView *t, s32 act, s32 step);
+void Crow_StartActionF2(TurnView *t, s32 act, s32 step);
 s8 tick_actor_animation_tracks_candidate(TurnView *t, f32 speed);
-void func_005B9FC0(TurnView *t, s32 a, f32 b);
+void Crow_SetMotion(TurnView *t, s32 a, f32 b);
 void activate_actor_animation_track_banks(TurnView *t);
 void func_005BA1A0(f32 *v, f32 a, f32 b, f32 c);
 extern f32 D_00239D7C;
 
-f32 Thing_UpdateTargetDistance(Thing *t, void *target);
+f32 Enemy_MeasureTargetDistance();
 s16 Thing_GetTargetAngle(Thing *t, void *target);
 extern void (*D_00715C60[])(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 
 void func_00551560(Thing *t);
 void func_00551360(Thing *t);
 s32 get_first_room_owner(u16 room);
 
-Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-    s32 variant, s32 flags, void *update);
+Obj250L *Effect_Spawn();
 Obj250L *func_005B2910(s32 id, Mat44 *m, f32 *ofs, s16 life);
-void set_render_work_and_children_three_float_parameter_override_candidate(Obj250L *fx, f32 a, f32 b, f32 c);
+void Effect_SetTint(Obj250L *fx, f32 a, f32 b, f32 c);
 
 extern u32 D_00718828[];
 void func_00590010(Job *j, Thing *t);
@@ -86,13 +89,12 @@ typedef struct {
     u8 trigger;         /* 0x116 */
 } FlagSoundFx;
 
-extern u32 D_0048AD90[];
+extern u32 gEventFlags[];
 void clear_pose_work_active_and_render_flags_then_return_pool_record(void *w);
 
-Obj250L *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-    s32 variant, s32 flags);
-Obj250L *create_render_work_for_resolved_resource_candidate(s32 id);
-void update_sampled_effect(Obj250L *e);
+Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
+Obj250L *Effect_AllocForId(s16 id);
+void Effect_UpdateStandard(Obj250L *e);
 void func_00563A60(Obj250L *e);
 void func_00341EB0(void *e);
 extern u8 D_0071F5AD[];
@@ -115,13 +117,13 @@ typedef struct {
     f32 floor;          /* 0x170 */
 } FallTask;
 
-void func_005B3640(FallTask *t);
+void Effect_StartBelowActor(FallTask *t);
 void request_spatial_actor_sound_bank12(Thing *t, s32 id, s32 a);
 void Job_Clear(Job *job);
 void func_0059D490(void *o, u8 model);
 void func_005A7D80(void *task);
-s32 test_actor_room_owner_authority_when_session_submode_requires_it_candidate(Thing *t);
-void update_effect_with_random_yaw(Obj250L *e);
+s32 Enemy_IsRunByThisMachine(Thing *t);
+void Effect_UpdateSimple(Obj250L *e);
 
 /* A callback task that follows an owner thing. */
 typedef struct {
@@ -168,9 +170,9 @@ typedef struct {
     u8 flags;           /* 0x143 */
 } HitView;
 
-void count_down_effect_callback_delay(Obj250L *e);
+void Effect_WaitThenStart(Obj250L *e);
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern u8 D_0048C01D[];
 
 /* What the special item's text task shows and clears. */
@@ -196,13 +198,13 @@ char *get_message_table_entry_text(s32 id);
 char *get_interaction_prompt_string(s32 id);
 s32 sprintf(char *out, const char *format, ...);
 void create_text_message_unless_suppressed(s32 a, s32 x, s32 y, s32 d, s32 e, char *text);
-void publish_actor_pending_interaction_code_candidate(DrawObjFull *o, s32 code);
-void request_mode2_spk_text_with_explicit_lifetime_priority_and_zero_delay(s32 a, s32 b, s32 c);
+void Actor_QueueReaction(DrawObjFull *o, s32 code);
+void TimedText_ShowMode2WithPriority(s32 a, s32 b, s32 c);
 
 void func_005A36D0(Thing *t);
 u8 Char_IsFloorKind1Ahead(DrawObjFull *o, f32 *out);
 void Coll_PutOnFloor(const f32 *p, f32 *m, s32 want);
-extern f32 D_00239CE4;
+extern f32 kTinyX;
 extern u16 D_0023A8E8[2];
 void blend_actor_primary_and_secondary_channel_nodes_candidate(DrawObjFull *o, u16 layer, f32 w, f32 inv);
 
@@ -219,11 +221,11 @@ typedef struct {
     s32 obj;            /* 0x2C */
 } OwnerItemFx;
 
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 s32 lookup_resource_compatibility_type_and_extra_halfword_candidate(void *slot, s16 id, s16 *out);
 s8 Item_TypeOfId(s16 id);
 s32 ItemObj_New(u16 id, s32 a);
-void Item_FollowBoneBasis(DrawObjFull *o, void *fx, s32 bone);
+void Item_FollowBoneBasis(DrawObjFull *o, void *fx, s32 joint);
 void resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate(OwnerItemFx *fx);
 
 void dispatch_actor_category_cleanup_candidate(DrawObjFull *o, f32 speed);
@@ -258,23 +260,23 @@ typedef struct {
 } FollowTask;
 
 Obj250L *func_005ABAA0(u8 id);
-void func_005BA250(Obj250L *fx);
+void Effect_SetDefaultTint(Obj250L *fx);
 
 void func_00628840(void *fx);
 extern f32 D_00239CF0;
 extern f32 D_00239D80;
 extern f32 D_00239CCC;
 
-void func_1B85B0(void *t, s32 id, s32 arg);
+void Actor_PlayKindSound();
 
 extern void (*D_0071A1C8[])(Thing *);
 void func_005B29C0(Thing *t, s32 a);
 
 s32 Thing_Notices(Thing *t, void *p, s32 range, s32 b, f32 far);
-void func_005B9B90(Thing *t);
+void Crow_StartStepTimersF2(Thing *t);
 
-s16 func_00603480(void);
-extern void (*D_0071ED30[])(ActorD *);
+s16 Enemy_RandomWaitFrames(void);
+extern void (*gActionOneStepChecks[])(ActorD *);
 void func_00631CE0(void);
 extern void (*D_00726600[])(ActorF2 *);
 
@@ -287,7 +289,7 @@ void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(Actor
 
 extern void (*D_00726820[])(ActorF2 *a);
 s32 Thing_PickTarget(ActorF2 *a, s32 range);
-void func_00604750(ActorF2 *a, f32 x, f32 y, s32 n, u8 m);
+void Enemy_UpdatePlayerInterest(ActorF2 *a, f32 x, f32 y, s32 n, u8 m);
 extern void (*jtbl_00726850[])(Thing *t);
 extern void (*jtbl_007268B0[])(Thing *t);
 extern void (*jtbl_0074EE20[])(Thing *t);
@@ -295,75 +297,82 @@ extern void (*jtbl_00750F80[])(Thing *t);
 s32 Char_IsOutOfGame(DrawObjFull *t, s32 a);
 s32 test_actor_category_two_substate_forty_one_candidate(DrawObjFull *t);
 
-/* Starts a thing's action group: refreshes its distance and direction to its target, runs the action's handler, and
-   flags it by whether it still has hp. */
-void func_00548740(Thing *t) {
+/* Runs one frame of this enemy: finds the distance and angle to its target, runs the handler for its current
+   action, marks it as down once its health is gone and sends what changed to the other players.
+   File 2 only. */
+void Enemy_RunFrameByAction(Thing *t) {
     void *target;
 
-    t->unk54A = 0x17;
-    t->unkBA5 = 1;
-    t->unk32 = 0xFF;
-    t->unkC36 = 0;
+    t->moveFlags = 0x17;
+    t->noFloor = 1;
+    t->noHitTimer = 0xFF;
+    t->tellOthers = 0;
     target = t->target;
     if (target != NULL) {
-        t->unkBD4 = Thing_UpdateTargetDistance(t, target);
-        t->unkBD8 = Thing_GetTargetAngle(t, target);
+        t->targetDist = Enemy_MeasureTargetDistance(t, target);
+        t->targetAngle = Thing_GetTargetAngle(t, target);
     }
     D_00715C60[t->act[0]](t);
     if (t->hp <= 0) {
-        t->unkC94 |= 0x201;
+        t->enemyFlags |= 0x201;
     } else {
-        t->unkC94 &= ~0x201;
+        t->enemyFlags &= ~0x201;
     }
-    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->unkC36);
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
 }
 
-/* Enters action state `state`, remembering the previous one; in action 1 it also picks a random variant and wait. */
+/* Switches the enemy to a new action and remembers the old one. Action 1 also picks a random variant and a wait of
+   one to two seconds.
+   File 2 only. */
 void func_00548D70(Thing *t, u8 state) {
-    t->unkBE8[0] = t->act[0];
+    t->prevAct[0] = t->act[0];
     t->act[0] = state;
     t->act[1] = 0;
     t->act[2] = 0;
     t->act[3] = 0;
-    t->unkE = 0;
+    t->timer1 = 0;
     *(s16 *)t->unkC = 0;
     if (t->act[0] == 1) {
         t->act[3] = random_number(1) & 3;
         *(s16 *)t->unkC = ((t->act[3] >> 1) & 1) + 1;
-        t->unkE = (random_number(1) % 0x3C + 0x3C) / D_0023BF7C;
+        t->timer1 = (random_number(1) % 0x3C + 0x3C) / gFrameStep;
     }
-    t->unkC36 = 0x18;
+    t->tellOthers = 0x18;
 }
 
-/* Returns 0. */
-s32 func_0054D870(void) {
+/* Step 0xD9 of action 1 never chooses a new action: it always returns 0.
+   File 2 only. */
+s32 Char_ChooseNoActionInStepD9(void) {
     return 0;
 }
 
-/* Returns 0. */
-s32 func_0054D880(void) {
+/* Step 0xDA of action 1 never chooses a new action: it always returns 0.
+   File 2 only. */
+s32 Char_ChooseNoActionInStepDA(void) {
     return 0;
 }
 
-/* While this machine owns the enemy's room, counts its wait down and then runs func_00551360 and starts a new one of 3
-   to 5 seconds. */
-void func_005510E0(Thing *t) {
+/* Counts down this enemy's idle wait on the machine that owns its room. When the wait ends it makes the enemy's
+   next move and sets a new wait of three to five seconds.
+   File 2 only. */
+void Enemy_TickWaitAsRoomOwner(Thing *t) {
     u8 me;
 
-    t->unk32 = 0xFF;
+    t->noHitTimer = 0xFF;
     func_00551560(t);
-    me = D_0048BF60.unk1D;
+    me = gGame.playerNo;
     if (me == get_first_room_owner(t->scenario) && t->act[1] == 0) {
         if (--*(s16 *)t->unk10 < 0) {
             func_00551360(t);
-            *(s16 *)t->unk10 = (random_number(1) % 0x78 + 0xB4) / D_0023BF7C;
-            t->unkC36 = 1;
+            *(s16 *)t->unk10 = (random_number(1) % 0x78 + 0xB4) / gFrameStep;
+            t->tellOthers = 1;
         }
     }
 }
 
-/* Drops a task by 51 units a frame, with the effect of func_005B3640 at the start; once it is below the floor, plays
-   sound 1 there (moving its owner for the moment) and ends. */
+/* A task that drops an effect 51 units a frame. When it is below the floor it plays sound 1 where it landed and
+   ends.
+   File 2 only. */
 void func_00553FE0(FallTask *t) {
     Thing *owner = t->owner;
     u8 kind;
@@ -371,7 +380,7 @@ void func_00553FE0(FallTask *t) {
     switch (t->state) {
     case 0:
         t->state++;
-        func_005B3640(t);
+        Effect_StartBelowActor(t);
     case 1:
         t->pos[1] -= 51.0f;
         t->floor = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
@@ -387,7 +396,9 @@ void func_00553FE0(FallTask *t) {
     }
 }
 
-/* Plays sound 0x36 when triggered (at most every 15 frames) and ends when its event flag bit is set. */
+/* A task that plays a sound each time it is triggered, at most once every quarter of a second, and ends when its
+   event flag is set.
+   File 2 only. */
 void func_005540D0(FlagSoundFx *fx) {
     s16 id;
     u32 word;
@@ -408,14 +419,15 @@ void func_005540D0(FlagSoundFx *fx) {
         fx->wait = 0xF;
     }
     id = fx->flag;
-    word = D_0048AD90[id >> 5];
+    word = gEventFlags[id >> 5];
     if (word & (1 << (id & 0x1F))) {
         fx->flags |= 1;
         clear_pose_work_active_and_render_flags_then_return_pool_record(fx);
     }
 }
 
-/* Plays sound 0x88 or 0x89, at random, at its position each time it is triggered, and ends when its timer runs out. */
+/* A task that plays one of two sounds, picked at random, each time it is triggered and ends when its time is up.
+   File 2 only. */
 void func_005541A0(SoundFx *fx) {
     switch (fx->state) {
     case 0:
@@ -427,25 +439,29 @@ void func_005541A0(SoundFx *fx) {
         fx->trigger = 0;
         request_bank2_sound_remapped(fx->pos, (random_number(1) & 1) + 0x88);
     }
+    /* @bug: the trigger was cleared just above, so its test here never holds and only the timer ends the task. */
     if (fx->trigger != 0 || --fx->timer <= 0) {
         fx->flags |= 1;
         clear_pose_work_active_and_render_flags_then_return_pool_record(fx);
     }
 }
 
-/* Ends the job. */
-void func_0058E210(Job *job) {
+/* Ends this job at once. It is slot 0 of a job table that does nothing else.
+   File 2 only. */
+void Job_EndAtOnceA(Job *job) {
     Job_Clear(job);
 }
 
-/* Ends the job. */
-void func_0058E220(Job *job) {
+/* Ends this job at once. It is slot 1 of a job table that does nothing else.
+   File 2 only. */
+void Job_EndAtOnceB(Job *job) {
     Job_Clear(job);
 }
 
-/* Task of a special item's text (File 1's update_item_text_task): asks for confirmation with the item's name and
-   prompts shown; on yes it notes the item among the facts collected and deactivates it. */
-void func_0058F830(Job *task) {
+/* The task of a special item's text. It asks the player to confirm with the item's name and a prompt. On yes it
+   files the item among the facts collected and takes the item's marker away.
+   File 2 only. */
+void Item_RunTextTask(Job *task) {
     ItemTextData *d = (ItemTextData *)task->args;
     char text[0x100];
     DrawObjFull *player;
@@ -456,7 +472,7 @@ void func_0058F830(Job *task) {
         task->step = 3;
     }
     task->unk3 = 3;
-    player = &D_00476DD0[D_0048BF7D[0]];
+    player = &gPlayers[gGamePlayerNo[0]];
     switch (task->step) {
     case 0:
         task->step = 1;
@@ -471,31 +487,31 @@ void func_0058F830(Job *task) {
         }
         create_text_message_unless_suppressed(0, 0x50, 0x17C, 1, 0x18, text);
         create_text_message_unless_suppressed(0, 0x50, 0x198, 1, 0x18, get_interaction_prompt_string(0x1E));
-        publish_actor_pending_interaction_code_candidate(&D_00476DD0[D_0048BF7D[0]], 5);
-        D_00476DD0[D_0048BF7D[0]].unkAD4 = 2;
+        Actor_QueueReaction(&gPlayers[gGamePlayerNo[0]], 5);
+        gPlayers[gGamePlayerNo[0]].reactionPending = 2;
         break;
     case 2:
         D_00491166[D_00490109[0]] = d->itemId;
         D_00490109[0]++;
         d->target->unk3C = 0;
         task->step = 3;
-        request_mode2_spk_text_with_explicit_lifetime_priority_and_zero_delay(0x1F, 0x3C, 2);
+        TimedText_ShowMode2WithPriority(0x1F, 0x3C, 2);
         break;
     case 3:
-        publish_actor_pending_interaction_code_candidate(player, 0);
+        Actor_QueueReaction(player, 0);
         Job_Clear(task);
         break;
     }
 }
 
-/* Finds the character's job that runs the function at D_00718828, marks it (unk7[0]) and steps it with
-   func_00590010. */
+/* Finds the job of this character that runs the function in the table slot D_00718828, marks it and steps it once.
+   File 2 only. */
 void func_00590380(Thing *t) {
     Job *j;
     s32 i;
     u32 fn;
 
-    j = D_00387670[is_idle() == 1 ? t->kind : 0];
+    j = gJobs[is_session_offline() == 1 ? t->kind : 0];
     fn = D_00718828[0];
     for (i = 0; i < 10; j++, i++) {
         if (j->active != 0 && (u32)j->fn == fn && t->kind == j->player) {
@@ -506,20 +522,21 @@ void func_00590380(Thing *t) {
     }
 }
 
-/* Ends the job. */
-void func_005905F0(Job *job) {
+/* Ends this job at once. It fills most slots of a job table that has one real entry.
+   File 2 only. */
+void Job_EndAtOnceC(Job *job) {
     Job_Clear(job);
 }
 
-/* Ends the job in the character's slot 7 when it is of kind 1 (offline each character has its own jobs, online ours are
-   the first). */
-void func_00590760(Thing *o) {
+/* Ends the character's kind-1 job in slot 7. Offline each character has its own jobs; online ours are the first.
+   File 2 only. */
+void Char_EndSlot7Job(Thing *o) {
     Job *j;
 
-    if (is_idle() == 1) {
-        j = &D_00387670[o->kind][7];
+    if (is_session_offline() == 1) {
+        j = &gJobs[o->kind][7];
     } else {
-        j = &D_00387670[0][7];
+        j = &gJobs[0][7];
     }
     if (o->kind == j->player && j->active != 0 && j->slot == 7 && j->kind == 1) {
         j->count = 1;
@@ -527,23 +544,25 @@ void func_00590760(Thing *o) {
     }
 }
 
-/* Empty function. */
-void func_0059BBC0(void) {
+/* Does nothing: it is the handler of collision proxy type 10.
+   File 2 only. */
+void CollisionProxy_DoNothingForType10(void) {
 }
 
-/* Kills a character: puts it down (action 4), drops what it holds and tells the others. */
-void func_0059E380(DrawObjFull *o) {
+/* Kills a character: puts it down (action 4), makes it drop what it holds and tells the other players.
+   File 2 only. */
+void Char_KillAndDropItems(DrawObjFull *o) {
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o) != 0) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unkBA0 |= 0x210000;
-        o->unk544 = 0;
-        o->unkBA0 |= 0x40;
+        o->status |= 0x210000;
+        o->hp = 0;
+        o->status |= 0x40;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 0;
         o->act[2] = 0;
@@ -554,12 +573,14 @@ void func_0059E380(DrawObjFull *o) {
     }
 }
 
-/* Passes its arguments on to func_0059D490. */
-void func_0059F680(void *o, u8 model) {
+/* Passes the character and a model number straight on to the function that sets the model.
+   File 2 only. */
+void Char_ForwardSetModel(void *o, u8 model) {
     func_0059D490(o, model);
 }
 
-/* Runs a step for the actor in action 1, substate 0xBA or action 4, substate 9. */
+/* Runs one helper in two steps of a character: action 1 step 0xBA and action 4 step 9.
+   File 2 only. */
 void func_005A39E0(Thing *t) {
     switch (t->act[0]) {
     case 1:
@@ -579,10 +600,11 @@ void func_005A39E0(Thing *t) {
     }
 }
 
-/* Turns six of the reactions to a hit into the plain one (0) for a character that carries item 0x1A4, or for everyone
-   on difficulty 0 while bit 8 of unkC6 is off; the hit then also loses flag 8 of 0x143. */
+/* Makes a hit harmless when the character holds the charm, or when the difficulty is the lowest and a game option
+   is off. Six reactions are turned into the plain one.
+   File 2 only. */
 void func_005A3A60(HitView *o) {
-    if (Char_FindItemSlot((DrawObjFull *)o, 0x1A4) != 0 || (!(D_0048BF60.unkC6 & 8) && D_0048BF60.unkBA == 0)) {
+    if (Char_FindItemSlot((DrawObjFull *)o, 0x1A4) != 0 || (!(gGame.unkC6 & 8) && gGame.difficulty == 0)) {
         switch (o->reaction) {
         case 0x45:
         case 0x48:
@@ -598,7 +620,9 @@ void func_005A3A60(HitView *o) {
     }
 }
 
-/* Advances the four motion channels of an actor by a speed, blends them and sets its motion flags. */
+/* Moves the four motion tracks of an actor on by one step, blends them by the weight given and, for a character,
+   notes whether its motion has passed its marked frame.
+   File 2 only. */
 s32 advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motion_flags_candidate(DrawObjFull *o, f32 speed, f32 w) {
     s32 r;
     dispatch_actor_category_cleanup_candidate(o, speed);
@@ -611,19 +635,21 @@ s32 advance_four_animation_bank_channels_then_blend_and_publish_class_zero_motio
     blend_actor_primary_and_secondary_channel_nodes_candidate(o, 1, w, 1.0f - w);
     blend_actor_primary_and_secondary_channel_nodes_candidate(o, 0, o->unk1F8, 1.0f - o->unk1F8);
     if (o->type == 0) {
-        if (o->unkCE3 != 0) {
-            o->unkCE2 = o->unk1E4 >= o->unkCE3 ? 0x80 : 0;
-            if (o->kind == D_0048BF7D[0]) {
-                o->unkCE2 |= (o->ctrl.cur & 0xF3F) ? 0x40 : 0;
+        if (o->motionMark != 0) {
+            o->motionPassed = o->unk1E4 >= o->motionMark ? 0x80 : 0;
+            if (o->kind == gGamePlayerNo[0]) {
+                o->motionPassed |= (o->ctrl.cur & 0xF3F) ? 0x40 : 0;
             }
         } else {
-            o->unkCE2 = 0;
+            o->motionPassed = 0;
         }
     }
     return r;
 }
 
-/* The slope of the floor ahead of the actor against its heading: 0xFF with no kind-1 floor ahead, else 2, 0 or 1 by the turn between them. */
+/* Tells which way the floor ahead slopes against the character's heading: 0xFF when there is no suitable floor
+   ahead, otherwise 2, 0 or 1 by the turn between them.
+   File 2 only. */
 u8 classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate(DrawObjFull *o) {
     f32 n[4];
     f32 p[4];
@@ -640,7 +666,7 @@ u8 classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate(D
         v[2] = 0.0f;
         flvecApplyMat33(n, v, m);
         if (n[0] == 0.0f) {
-            n[0] = D_00239CE4;
+            n[0] = kTinyX;
         }
         d = (s16)flAbs((s16)(o->unk92 - (s16)flConvertRtoS(flArcTan2(n[0], n[2])))) & 0xFFFF;
         for (i = 0; i < 2; i++) {
@@ -663,15 +689,16 @@ u8 classify_actor_yaw_relative_to_queried_surface_up_axis_projection_candidate(D
     return r;
 }
 
-/* Takes the character's forward step (at most 10) from its motion. Character 0's motion 0x67 moves the root bone, so
-   the bone's travel since the last frame is added to the step (kept at 0 to 10) and the bone's z is cleared. */
+/* Limits the character's forward step to 10 units. For character 0 in motion 0x67 the root bone moves the
+   character, so the bone's travel since the last frame is added first.
+   File 2 only. */
 void Char_TakeStepMove(DrawObjFull *o) {
     StepView *v = (StepView *)o;
     FlBone *root = (FlBone *)o->model->unk828;
     f32 z = root->local[3][2];
     f32 *t = root->local[3];
 
-    if (o->unkB98 != 0) {
+    if (o->character != 0) {
         if (!(v->move < 10.0f)) {
             v->move = 10.0f;
         }
@@ -687,7 +714,7 @@ void Char_TakeStepMove(DrawObjFull *o) {
         if (!(v->pos <= v->end)) {
             break;
         }
-        if (v->pos < 3.0f - (D_00306590.unkC != 0 ? 1 : 2)) {
+        if (v->pos < 3.0f - (gOptions.halfRate != 0 ? 1 : 2)) {
             v->start = z;
         }
         if (v->flags & 2) {
@@ -707,11 +734,15 @@ void Char_TakeStepMove(DrawObjFull *o) {
     }
 }
 
-/* Passes its argument on to func_005A7D80. */
+/* Passes the task on to the cleanup function for tasks.
+   File 2 only. */
 void func_005A90B0(void *task) {
     func_005A7D80(task);
 }
 
+/* Shows the item a character holds in its hand. It waits a few frames (3 or 6, or 13 or 26 for the second kind of
+   item), makes the item object and then keeps it on the character's hand joint every frame.
+   File 2 only. */
 void resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate(OwnerItemFx *fx) {
     DrawObjFull *owner = fx->owner;
     s16 id;
@@ -721,18 +752,18 @@ void resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_
     switch (fx->step) {
     case 0:
         fx->step++;
-        id = lookup_resource_compatibility_type_and_extra_halfword_candidate(&D_003967D0[owner->unkC7C], 0xC, &extra);
+        id = lookup_resource_compatibility_type_and_extra_halfword_candidate(&gRoomItems[owner->handItem], 0xC, &extra);
         if (id <= 0) {
             fx->step = 0xFF;
             return;
         }
         fx->item = id;
-        flags = D_00716980[Item_TypeOfId(id)].flags;
+        flags = gItemInfo[Item_TypeOfId(id)].flags;
         if (flags & 0x400) {
-            fx->delay = D_0030659C[0] != 0 ? 3 : 6;
+            fx->delay = gOptionsHalfRate[0] != 0 ? 3 : 6;
             fx->unk4 = 0;
         } else if (flags & 0x800) {
-            fx->delay = D_0030659C[0] != 0 ? 0xD : 0x1A;
+            fx->delay = gOptionsHalfRate[0] != 0 ? 0xD : 0x1A;
             fx->unk4 = 1;
         } else {
             fx->step = 0xFF;
@@ -748,9 +779,10 @@ void resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_
     }
 }
 
-/* Follows effect `id`; when the effect's height first drops to the watched level, plays one of two sounds at its
-   position. */
-void func_005AB090(FollowTask *t) {
+/* A task that follows an effect and, the first time its height falls to the watched level, plays one of two sounds
+   where it is.
+   File 2 only. */
+void Task_SoundWhenEffectDrops(FollowTask *t) {
     Obj250L *fx;
     Vec3 at;
 
@@ -772,13 +804,15 @@ void func_005AB090(FollowTask *t) {
         t->prevY = fx->pos.y;
         break;
     default:
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
 
-/* Follows effect `id`; plays one of two sounds when the halfword at 0xF6 of the effect equals the watched number. */
-void func_005AB650(FollowTask *t) {
+/* A task that follows an effect and plays one of two sounds when the effect's stage counter reaches the watched
+   number.
+   File 2 only. */
+void Task_SoundAtEffectStage(FollowTask *t) {
     Vec3 at;
 
     switch (t->state) {
@@ -792,13 +826,14 @@ void func_005AB650(FollowTask *t) {
         }
         break;
     default:
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
 
-/* Takes one off the counter of the owner's kind and, once that runs out, ends the task on the next frame; ends it at
-   once when the owner is gone or dead, or D_003AEF75 is set. */
+/* A task that counts down the allowance of its owner's kind and ends one frame after it runs out. It ends at once
+   when the owner is gone or has no health.
+   File 2 only. */
 void func_005ABAE0(OwnerTask *t) {
     Thing *owner = t->owner;
     s8 *counter;
@@ -814,30 +849,32 @@ void func_005ABAE0(OwnerTask *t) {
         }
         break;
     default:
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
 
-/* Starts effect 0x41 at bone bone's position (and o's height), scaled by scale unless that is 1. */
+/* Starts effect 0x41 at a bone of the actor at the actor's own height, scaled by `scale` unless that is 1.
+   File 2 only. */
 void func_005B0640(Thing *o, s32 bone, f32 scale) {
     f32 at[3];
     Obj250L *fx;
     Slot1468 *model = o->model;
 
-    at[0] = ((FlBone **)model->unk820)[bone]->world[3][0];
+    at[0] = ((FlBone **)model->blockTable)[bone]->world[3][0];
     at[1] = o->pos[1];
-    at[2] = ((FlBone **)model->unk820)[bone]->world[3][2];
-    fx = create_child_render_work_and_optional_parent_matrix_candidate(NULL, at, -1, 0x41, 0, 0x1A193,
-        update_effect_with_random_yaw);
+    at[2] = ((FlBone **)model->blockTable)[bone]->world[3][2];
+    fx = Effect_Spawn(NULL, at, -1, 0x41, 0, 0x1A193,
+        Effect_UpdateSimple);
     if (fx != NULL && scale != 1.0f) {
-        fx->unkB4[2] = scale;
-        fx->unkB4[1] = scale;
-        fx->unkB4[0] = scale;
+        fx->velocity[2] = scale;
+        fx->velocity[1] = scale;
+        fx->velocity[0] = scale;
     }
 }
 
-/* Puts effect 0x89 2 units above the floor of kind 0x81 found from 300 above pos, when there is one. */
+/* Puts effect 0x89 just above the floor below a point, but only where that floor is of kind 0x81.
+   File 2 only. */
 void spawn_surface_effect89(f32 *pos) {
     Vec3 p;
     u8 kind;
@@ -848,18 +885,19 @@ void spawn_surface_effect89(f32 *pos) {
     p.y = Coll_GetFloorHeight((f32 *)&p, &kind, 0x81);
     if (kind == 0x81) {
         p.y += 2.0f;
-        fx = create_child_render_work_and_optional_parent_matrix_candidate(NULL, (f32 *)&p, 0xFF, 0x89, 0, 0x1A193,
-            update_effect_with_random_yaw);
+        fx = Effect_Spawn(NULL, (f32 *)&p, 0xFF, 0x89, 0, 0x1A193,
+            Effect_UpdateSimple);
         if (fx != NULL) {
             fx->unk23E = 0x80;
-            func_005BA250(fx);
+            Effect_SetDefaultTint(fx);
         }
     }
 }
 
-/* Puts effect 0x1E for 300 frames 3 units above the floor of kind 0x81 found from 200 above pos, when there is one and
-   the character is at or below it. */
-void func_005B1E80(DrawObjFull *t, f32 *pos) {
+/* Puts a tinted effect (0x1E, 300 frames) just above the floor of kind 0x81 below a point, when the character
+   stands at or below that floor.
+   File 2 only. */
+void Effect_SpawnTintedAtSurface(DrawObjFull *t, f32 *pos) {
     Vec3 p;
     u8 kind;
     Obj250L *fx;
@@ -867,36 +905,36 @@ void func_005B1E80(DrawObjFull *t, f32 *pos) {
     p = *(Vec3 *)pos;
     p.y += 200.0f;
     p.y = Coll_GetFloorHeight((f32 *)&p, &kind, 0x81);
-    if (kind == 0x81 && t->unk38[1] <= p.y) {
+    if (kind == 0x81 && t->pos[1] <= p.y) {
         p.y += 3.0f;
-        fx = create_child_render_work_and_optional_parent_matrix_candidate(NULL, (f32 *)&p, 0xFF, 0x1E, 0, 0x1A193,
+        fx = Effect_Spawn(NULL, (f32 *)&p, 0xFF, 0x1E, 0, 0x1A193,
             func_00628840);
         if (fx != NULL) {
-            set_render_work_and_children_three_float_parameter_override_candidate(fx, D_00239CF0, 0.0f, 0.0f);
+            Effect_SetTint(fx, D_00239CF0, 0.0f, 0.0f);
             fx->scale = D_00239D80;
             fx->unk23E |= 0x100;
-            fx->unkC = 0;
-            fx->unk12 = 0x12C;
+            fx->timer0 = 0;
+            fx->timer3 = 0x12C;
             fx->unkF0 = D_00239CCC;
         }
     }
 }
 
-/* Starts effect id as func_005B2910 does, scaled by scale unless that is 1 and tinted by tint when given: three values,
-   then a size that is used unless it is 1. */
-void func_005B2850(s32 id, Mat44 *m, f32 *ofs, s16 life, f32 scale, f32 *tint) {
+/* Starts an effect like func_005B2910 and then scales it and tints it, each only when asked.
+   File 2 only. */
+void Effect_StartScaledAndTinted(s32 id, Mat44 *m, f32 *ofs, s16 life, f32 scale, f32 *tint) {
     Obj250L *fx;
 
     fx = func_005B2910(id, m, ofs, life);
     if (fx != NULL) {
         if (scale != 1.0f) {
-            fx->unkB4[2] = scale;
-            fx->unkB4[1] = scale;
-            fx->unkB4[0] = scale;
+            fx->velocity[2] = scale;
+            fx->velocity[1] = scale;
+            fx->velocity[0] = scale;
             fx->unk23E = 4;
         }
         if (tint != NULL) {
-            set_render_work_and_children_three_float_parameter_override_candidate(fx, tint[0], tint[1], tint[2]);
+            Effect_SetTint(fx, tint[0], tint[1], tint[2]);
             if (tint[3] != 1.0f) {
                 fx->unk23E |= 0x100;
                 fx->scale = tint[3];
@@ -905,7 +943,9 @@ void func_005B2850(s32 id, Mat44 *m, f32 *ofs, s16 life, f32 scale, f32 *tint) {
     }
 }
 
-/* Starts effect id at ofs from matrix m, or at the origin, after `life` frames when that is not 0; returns it. */
+/* Starts effect `id` at an offset from a matrix, or at the origin. A `life` other than 0 delays the start by that
+   many frames. Returns the effect.
+   File 2 only. */
 Obj250L *func_005B2910(s32 id, Mat44 *m, f32 *ofs, s16 life) {
     f32 zero[3] = {0.0f, 0.0f, 0.0f};
     Obj250L *fx;
@@ -913,115 +953,118 @@ Obj250L *func_005B2910(s32 id, Mat44 *m, f32 *ofs, s16 life) {
     if (ofs == NULL) {
         ofs = zero;
     }
-    fx = create_child_render_work_and_optional_parent_matrix_candidate(m, ofs, D_006DE480[id], id, 0, 0x1A193,
-        life != 0 ? (void *)count_down_effect_callback_delay : (void *)update_effect_with_random_yaw);
+    fx = Effect_Spawn(m, ofs, gEffectMasks[id], id, 0, 0x1A193,
+        life != 0 ? (void *)Effect_WaitThenStart : (void *)Effect_UpdateSimple);
     if (fx != NULL) {
-        fx->unkC = life;
+        fx->timer0 = life;
     }
     return fx;
 }
 
-/* Starts effect 0x6D at pos, and a second effect made from resource 0x75 (kind 0x35) with a random wait of up to 9. */
-void f2_func_005B3980(f32 *pos) {
+/* Starts effect 0x6D at a point and, with it, a second effect that waits a random 0 to 9 frames.
+   File 2 only. */
+void Effect_StartPairAtPoint(f32 *pos) {
     Obj250L *fx;
 
-    create_child_render_work_and_optional_parent_matrix_candidate(NULL, pos, D_0071F5AD[0], 0x6D, 0, 0x1A193,
-        update_sampled_effect);
-    if ((fx = create_render_work_for_resolved_resource_candidate(0x75)) != NULL) {
-        fx->unk0 = 1;
-        fx->unk1 = 0;
+    Effect_Spawn(NULL, pos, D_0071F5AD[0], 0x6D, 0, 0x1A193,
+        Effect_UpdateStandard);
+    if ((fx = Effect_AllocForId(0x75)) != NULL) {
+        fx->active = 1;
+        fx->visible = 0;
         fx->update = func_00563A60;
         fx->draw = func_00341EB0;
         fx->kind = 0x35;
         fx->pos = *(Vec3 *)pos;
-        fx->unkC = fx->unkE = random_number(1) % 10;
+        fx->timer0 = fx->timer1 = random_number(1) % 10;
     }
 }
 
-/* Starts three effects around pos: one 30 above it (0x87) and two at it (0x92), the last held for 3 frames. */
-void func_005B3E80(f32 *pos) {
+/* Starts three effects around a point: one 30 units above it and two at it, the second held back for 3 frames.
+   File 2 only. */
+void Effect_StartThreeAroundPoint(f32 *pos) {
     Vec3 high;
     Obj250L *fx;
 
     high = *(Vec3 *)pos;
     high.y += 30.0f;
-    create_child_render_work_with_default_callback_tail_adapter_candidate(NULL, (f32 *)&high, D_0071F5C7[0], 0x87, 0,
+    Effect_SpawnStandard(NULL, (f32 *)&high, D_0071F5C7[0], 0x87, 0,
         0x1A193);
-    create_child_render_work_with_default_callback_tail_adapter_candidate(NULL, pos, D_0071F5D2[0], 0x92, 0, 0x1A193);
-    fx = create_child_render_work_with_default_callback_tail_adapter_candidate(NULL, pos, D_0071F5D2[0], 0x92, 0,
+    Effect_SpawnStandard(NULL, pos, D_0071F5D2[0], 0x92, 0, 0x1A193);
+    fx = Effect_SpawnStandard(NULL, pos, D_0071F5D2[0], 0x92, 0,
         0x1A193);
     if (fx != NULL) {
-        fx->unkC = 3;
+        fx->timer0 = 3;
     }
 }
 
-/* Motion events of things of kind 0x29: the sounds, footsteps and attacks of each motion as its listed frames pass;
-   variant 1 (0xBD2) has sounds of its own and no footsteps. */
-void MotionEvents_005B4070(MotionActor *t, f32 speed) {
+/* Plays the sounds, footsteps and attacks that go with each motion of enemy type 41 as its listed frames pass.
+   Variant 1 has sounds of its own and no footsteps.
+   File 2 only. */
+void Enemy41_PlayMotionEvents(MotionActor *t, f32 speed) {
     if (t->unkBD2 != 1) {
-        switch ((u16)t->layers[0].frame) {
+        switch ((u16)t->layers[0].motion) {
         case 0x64:
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x5A, t, 0x35, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x5A, t, 0x35, 1, speed);
             break;
         case 0x6E:
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x20, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x20, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x36, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x36, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x5A, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x5A, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x94, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x94, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0x6F:
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x3A, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x3A, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x5E, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x5E, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x78, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x78, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0x70:
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xE, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0xE, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x24, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x24, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0x73:
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xC, t, 2, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0xC, t, 2, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x20, t, 2, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x20, t, 2, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x78, t, 2, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x78, t, 2, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x94, t, 2, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x94, t, 2, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0x7B:
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(8, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(8, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x28, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x28, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x4A, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x4A, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x6A, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x6A, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0x82:
@@ -1030,27 +1073,27 @@ void MotionEvents_005B4070(MotionActor *t, f32 speed) {
             } else {
                 crossing_gated_collision_flag_and_descriptor_update_candidate(0x14, t, 0, 0x2B, speed);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x4A, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x4A, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x6E, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x6E, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x16, t, 0x33, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x14, t, 6, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x16, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x14, t, 6, 0, speed);
             break;
         case 0x83:
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x44, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x44, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x98, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x98, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xE8, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0xE8, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x110, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x110, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0x89:
@@ -1058,94 +1101,94 @@ void MotionEvents_005B4070(MotionActor *t, f32 speed) {
             break;
         case 0x8A:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0, t, 2, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0, t, 0x1B, 0, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xF8, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            Enemy_PlaySoundAtFrame(0, t, 0x1B, 0, speed);
+            if (Enemy_PlayVariedSoundAtFrame(0xF8, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0xC8:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x22, t, 0, 0xA1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x20, t, 7, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x14, t, 0x33, 1, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x24, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            Enemy_PlaySoundAtFrame(0x20, t, 7, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x14, t, 0x33, 1, speed);
+            if (Enemy_PlayVariedSoundAtFrame(0x24, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x72, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x72, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x82, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x82, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0xC9:
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x16, t, 0x37, 0, speed);
+            Enemy_PlaySoundAtFrame(0x16, t, 0x37, 0, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x3C, t, 0, 0xA3, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x3A, t, 7, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x8A, t, 0x33, 0, speed);
+            Enemy_PlaySoundAtFrame(0x3A, t, 7, 0, speed);
+            Enemy_PlaySoundAtFrame(0x8A, t, 0x33, 0, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x88, t, 0, 0xA4, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x86, t, 7, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x82, t, 0x34, 0, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(8, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            Enemy_PlaySoundAtFrame(0x86, t, 7, 0, speed);
+            Enemy_PlaySoundAtFrame(0x82, t, 0x34, 0, speed);
+            if (Enemy_PlayVariedSoundAtFrame(8, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x2C, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x2C, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x74, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x74, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x10A, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x10A, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x122, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x122, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0xCA:
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x84, t, 0x37, 0, speed);
+            Enemy_PlaySoundAtFrame(0x84, t, 0x37, 0, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0xA0, t, 0, 0xA2, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x8E, t, 7, 0, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x30, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            Enemy_PlaySoundAtFrame(0x8E, t, 7, 0, speed);
+            if (Enemy_PlayVariedSoundAtFrame(0x30, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xA0, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0xA0, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x114, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x114, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0xCC:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0, t, 0, 0xB1, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xE, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0xE, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x1A, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x1A, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x4C, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x4C, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x5A, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x5A, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0xD2:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x12, t, 0, 0xAE, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x34, t, 0, 0xC8, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x38, t, 0, 0xAF, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xE, t, 0x33, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x14, t, 7, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x3C, t, 0x33, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x3C, t, 7, 0, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x1E, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            Enemy_PlayVariedSoundAtFrame(0xE, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x14, t, 7, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x3C, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x3C, t, 7, 0, speed);
+            if (Enemy_PlayVariedSoundAtFrame(0x1E, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x46, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x46, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xA0, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0xA0, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0xD3:
@@ -1161,100 +1204,100 @@ void MotionEvents_005B4070(MotionActor *t, f32 speed) {
             crossing_gated_collision_flag_and_descriptor_update_candidate(0xCC, t, 2, 0, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0xEC, t, 2, 0, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x10E, t, 2, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x44, t, 0x37, 0, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x196, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            Enemy_PlaySoundAtFrame(0x44, t, 0x37, 0, speed);
+            if (Enemy_PlayVariedSoundAtFrame(0x196, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x1DE, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0x1DE, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x92, t, 7, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0xB4, t, 7, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0xDA, t, 7, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0xF8, t, 7, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x126, t, 7, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x92, t, 0x33, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xB6, t, 0x33, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xD6, t, 0x33, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xFA, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x92, t, 7, 0, speed);
+            Enemy_PlaySoundAtFrame(0xB4, t, 7, 0, speed);
+            Enemy_PlaySoundAtFrame(0xDA, t, 7, 0, speed);
+            Enemy_PlaySoundAtFrame(0xF8, t, 7, 0, speed);
+            Enemy_PlaySoundAtFrame(0x126, t, 7, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x92, t, 0x33, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xB6, t, 0x33, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xD6, t, 0x33, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xFA, t, 0x33, 1, speed);
             break;
         case 0xD4:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x44, t, 0, 0xA6, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x40, t, 7, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x2A, t, 0x33, 1, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x36, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            Enemy_PlaySoundAtFrame(0x40, t, 7, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x2A, t, 0x33, 1, speed);
+            if (Enemy_PlayVariedSoundAtFrame(0x36, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xAE, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            if (Enemy_PlayVariedSoundAtFrame(0xAE, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         case 0xCB:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x12, t, 0, 0xA5, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x16, t, 0x33, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x16, t, 7, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x24, t, 0, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x44, t, 0, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xA0, t, 0, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x16, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x16, t, 7, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x24, t, 0, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x44, t, 0, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xA0, t, 0, 1, speed);
             break;
         case 0x14A:
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0xE, t, 0x32, 0, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x114, t, 4, 0, speed)) {
-                func_1B85B0(t, 0, 2);
+            Enemy_PlaySoundAtFrame(0xE, t, 0x32, 0, speed);
+            if (Enemy_PlayVariedSoundAtFrame(0x114, t, 4, 0, speed)) {
+                Actor_PlayKindSound(t, 0, 2);
             }
             break;
         case 0x14B:
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x18, t, 0x30, 1, speed);
-            if (crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x28, t, 0, 1, speed)) {
-                func_1B85B0(t, 0, 0);
+            Enemy_PlayVariedSoundAtFrame(0x18, t, 0x30, 1, speed);
+            if (Enemy_PlayVariedSoundAtFrame(0x28, t, 0, 1, speed)) {
+                Actor_PlayKindSound(t, 0, 0);
             }
             break;
         }
     } else {
-        switch ((u16)t->layers[0].frame) {
+        switch ((u16)t->layers[0].motion) {
         case 0x64:
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x5A, t, 0x35, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x5A, t, 0x35, 1, speed);
             break;
         case 0x6E:
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x20, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x54, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x92, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x20, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x54, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x92, t, 0x10, 1, speed);
             break;
         case 0x6F:
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x36, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x58, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x76, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x36, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x58, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x76, t, 0x10, 1, speed);
             break;
         case 0x73:
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xC, t, 0x12, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x20, t, 0x12, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x78, t, 0x12, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x94, t, 0x12, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xC, t, 0x12, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x20, t, 0x12, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x78, t, 0x12, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x94, t, 0x12, 1, speed);
             break;
         case 0x82:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x14, t, 0, 0x2B, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x4A, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x6E, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x16, t, 0x33, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x14, t, 0x16, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x4A, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x6E, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x16, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x14, t, 0x16, 0, speed);
             break;
         case 0xCC:
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xE, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x1A, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x4C, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x5A, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xE, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x1A, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x4C, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x5A, t, 0x10, 1, speed);
             break;
         case 0xD2:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x12, t, 0, 0xAE, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x34, t, 0, 0xC8, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x38, t, 0, 0xAF, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xE, t, 0x33, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x14, t, 0x17, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x3C, t, 0x33, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x3C, t, 0x17, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x1E, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x46, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xA8, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xE, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x14, t, 0x17, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x3C, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x3C, t, 0x17, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x1E, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x46, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xA8, t, 0x10, 1, speed);
             break;
         case 0xD3:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x94, t, 0, 0xB4, speed);
@@ -1269,56 +1312,58 @@ void MotionEvents_005B4070(MotionActor *t, f32 speed) {
             crossing_gated_collision_flag_and_descriptor_update_candidate(0xCC, t, 2, 0, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0xEC, t, 2, 0, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x10E, t, 2, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x44, t, 0x37, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x196, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x1DE, t, 0x10, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x92, t, 0x17, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0xB4, t, 0x17, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0xDA, t, 0x17, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0xF8, t, 0x17, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x126, t, 0x17, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x92, t, 0x33, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xB6, t, 0x33, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xD6, t, 0x33, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xFA, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x44, t, 0x37, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x196, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x1DE, t, 0x10, 1, speed);
+            Enemy_PlaySoundAtFrame(0x92, t, 0x17, 0, speed);
+            Enemy_PlaySoundAtFrame(0xB4, t, 0x17, 0, speed);
+            Enemy_PlaySoundAtFrame(0xDA, t, 0x17, 0, speed);
+            Enemy_PlaySoundAtFrame(0xF8, t, 0x17, 0, speed);
+            Enemy_PlaySoundAtFrame(0x126, t, 0x17, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x92, t, 0x33, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xB6, t, 0x33, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xD6, t, 0x33, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xFA, t, 0x33, 1, speed);
             break;
         case 0xD4:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x44, t, 0, 0xA6, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x2A, t, 0x33, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x36, t, 0x10, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x40, t, 0x17, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xAE, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x2A, t, 0x33, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x36, t, 0x10, 1, speed);
+            Enemy_PlaySoundAtFrame(0x40, t, 0x17, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0xAE, t, 0x10, 1, speed);
             break;
         case 0xCB:
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x12, t, 0, 0xA5, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x16, t, 0x33, 1, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x16, t, 0x17, 0, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x24, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x44, t, 0x10, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xA0, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x16, t, 0x33, 1, speed);
+            Enemy_PlaySoundAtFrame(0x16, t, 0x17, 0, speed);
+            Enemy_PlayVariedSoundAtFrame(0x24, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x44, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0xA0, t, 0x10, 1, speed);
             break;
         case 0x14A:
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0xE, t, 0x32, 0, speed);
-            request_actor_sound_on_primary_animation_frame_crossing_candidate(0x114, t, 0x14, 0, speed);
+            Enemy_PlaySoundAtFrame(0xE, t, 0x32, 0, speed);
+            Enemy_PlaySoundAtFrame(0x114, t, 0x14, 0, speed);
             break;
         case 0x14B:
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x18, t, 0x30, 1, speed);
-            crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x28, t, 0x10, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x18, t, 0x30, 1, speed);
+            Enemy_PlayVariedSoundAtFrame(0x28, t, 0x10, 1, speed);
             break;
         }
     }
 }
 
-/* Runs the handler for the actor's current substate when it has a target. */
-void func_005B78E0(Thing *t) {
+/* Action 2 of the crow, attacking: when it has a target it runs the function of its current step.
+   File 2 only. */
+void Crow_AttackF2(Thing *t) {
     if (t->target != NULL) {
         D_0071A1C8[t->act[1]](t);
     }
 }
 
-/* Moves a thing by its velocity and acceleration and spins it about X; when its time is up, stops it, starts
-   motion 0xC and goes to the next step. */
-void func_005B7EA0(TurnView *t) {
+/* Attack sub-step 4 of the crow: it moves by its velocity and acceleration and spins; when the time is up it stops,
+   starts motion 0xC and goes to the next sub-step.
+   File 2 only. */
+void Crow_AttackSpinFall(TurnView *t) {
     tick_actor_animation_tracks_candidate(t, 1.0f);
     func_003404F0(t->pos, t->pos, t->velocity);
     func_003404F0(t->velocity, t->velocity, t->accel);
@@ -1329,51 +1374,53 @@ void func_005B7EA0(TurnView *t) {
         t->rot[0] = 0;
         func_005BA1A0(t->accel, 0.0f, D_00239D7C, 0.0f);
         func_005BA1A0(t->velocity, 0.0f, 0.0f, 0.0f);
-        func_005B9FC0(t, 0xC, 0.0f);
+        Crow_SetMotion(t, 0xC, 0.0f);
         activate_actor_animation_track_banks(t);
     }
 }
 
-/* Moves a thing by its velocity and acceleration and, when its motion ends, turns it round, starts motion 7 and
-   sends it to action 1, substate 8. */
-void func_005B7F70(TurnView *t) {
+/* Attack sub-step 5 of the crow: it keeps moving; when its motion ends it turns round, starts motion 7 and goes to
+   action 1, step 8.
+   File 2 only. */
+void Crow_AttackTurnAway(TurnView *t) {
     func_003404F0(t->pos, t->pos, t->velocity);
     func_003404F0(t->velocity, t->velocity, t->accel);
     func_005B8020(t);
     if (tick_actor_animation_tracks_candidate(t, 1.0f) == 1) {
         t->rot[1] = t->rot[1] + 0x8000;
-        func_005B9FC0(t, 7, 20.0f);
+        Crow_SetMotion(t, 7, 20.0f);
         activate_actor_animation_track_banks(t);
-        func_005B9AF0(t, 1, 8);
+        Crow_StartActionF2(t, 1, 8);
     }
 }
 
-/* When the actor's timer is set and it has fallen to its resting height, runs its landing step and clears the
-   timer. */
-void func_005B8F80(Thing *t) {
+/* When the crow's timer is set and it has fallen to its resting height, it runs its landing and clears the timer.
+   File 2 only. */
+void Crow_LandWhenOnFloor(Thing *t) {
     /* match: the test reads through an integer address, so the store does not share its base register. */
     if (*(s16 *)((s32)t + 0xC) != 0 && t->pos[1] <= FIELD(t, f32, 0xD40)) {
         func_005B29C0(t, 0);
-        FIELD(t, s16, 0xC) = 0;
+        t->timer0 = 0;
     }
 }
 
-/* Picks the next action of an enemy that has a target: action 1, substate 0xA, while its countdown runs; substate 8
-   when its interest is under 250, the target's status rules it out or it does not notice it within 800 units; otherwise
-   action 2, substate 0 ten times out of sixteen, else 1. */
-void func_005B99D0(Thing *t) {
+/* Chooses what the crow does about its target: it keeps flying (action 1, step 8) when the target is in a state it
+   ignores, is not noticed within 800 units or interests it little; otherwise it attacks (action 2), with step 0 ten
+   times in 16. With its timer set it climbs away.
+   File 2 only. */
+void Crow_ChooseActionF2(Thing *t) {
     DrawObjFull *target = t->target;
 
     if (target != NULL) {
-        t->unkBE8[0] = t->act[0];
-        t->unkBE8[1] = t->act[1];
+        t->prevAct[0] = t->act[0];
+        t->prevAct[1] = t->act[1];
         t->act[2] = 0;
         t->act[3] = 0;
-        if (t->unk12 != 0) {
+        if (t->timer3 != 0) {
             t->act[0] = 1;
             t->act[1] = 0xA;
         } else {
-            if (t->unkBF8[(u8)t->unkC25][t->unkC26] < 250 || (target->unkBA0 & 0x8DC8)) {
+            if (t->interest[(u8)t->unkC25][t->targetIndex] < 250 || (target->status & 0x8DC8)) {
                 t->act[0] = 1;
                 t->act[1] = 8;
             } else if (Thing_Notices(t, target, 0x10000, 10, 800.0f) == 0) {
@@ -1387,14 +1434,15 @@ void func_005B99D0(Thing *t) {
                 t->act[1] = 1;
             }
         }
-        func_005B9B90(t);
-        t->unkC36 = 1;
+        Crow_StartStepTimersF2(t);
+        t->tellOthers = 1;
     }
 }
 
-/* Reads the enemy's step when it has a target and is in action 1; nothing uses it.
-   match: volatile keeps the unused load; an empty switch or if on the step compiles to nothing. */
-static void func_005B9B60(Thing *t) {
+/* Reads the step of a flying crow with a target and drops it. The read only keeps the registers as the original had
+   them.
+   File 2 only. */
+static void Crow_ReadStepForMatchF2(Thing *t) {
     if (t->target != NULL) {
         if (t->act[0] == 1) {
             *(volatile u8 *)&t->act[2];
@@ -1402,22 +1450,22 @@ static void func_005B9B60(Thing *t) {
     }
 }
 
-/* Sets the actor's timer from its action: the preset wait in action 1 step 0, or a random two to ten seconds scaled by
-   the frame rate in step 8. */
-void func_005B9B90(Thing *t) {
+/* Sets the timers a step starts with: in action 1 a random wait at step 0 and two to ten seconds at step 8.
+   File 2 only. */
+void Crow_StartStepTimersF2(Thing *t) {
     u8 phase;
 
-    t->unkE = 0;
+    t->timer1 = 0;
     *(s16 *)t->unkC = 0;
     switch (t->act[0]) {
     case 1:
         phase = t->act[1];
         switch (phase) {
         case 0:
-            t->unkE = func_00603480();
+            t->timer1 = Enemy_RandomWaitFrames();
             break;
         case 8:
-            t->unkE = ((random_number(1) & 0xFFFF) % 9 + 2) * 0x3C / D_0023BF7C;
+            t->timer1 = ((random_number(1) & 0xFFFF) % 9 + 2) * 0x3C / gFrameStep;
             break;
         }
         break;
@@ -1428,12 +1476,13 @@ void func_005B9B90(Thing *t) {
     case 4:
         break;
     }
-    func_005B9B60(t);
+    Crow_ReadStepForMatchF2(t);
 }
 
-/* Shows either model part 0 or part 1 by the second motion: part 1 in motions 0x64 to 0x6A, in 0x12C and 0x12D before
-   frame 1 and in 0x96 before frame 10; part 0 from those frames on and in every other motion. */
-void func_005BA0A0(DrawObjFull *o) {
+/* Shows one of the crow's first two model parts and hides the other, by the motion and, for three motions, by the
+   frame.
+   File 2 only. */
+void Crow_ShowModelPartsF2(DrawObjFull *o) {
     switch (o->unk1F2) {
     case 0x96:
         if (o->unk1E4 < 10.0f) {
@@ -1471,16 +1520,18 @@ void func_005BA0A0(DrawObjFull *o) {
     }
 }
 
-/* Runs the actor's per-step handler (the table entry for its second action byte) unless flag 4 of its status is set. */
-void func_006200B0(ActorD *a) {
+/* Runs the step check of the character's action 1 step, unless a status bit that blocks it is set.
+   File 2 only. */
+void Char_RunActionOneChecks(ActorD *a) {
     if (!(a->unkBBC.word & 4)) {
         func_00631CE0();
-        D_0071ED30[a->act[1]](a);
+        gActionOneStepChecks[a->act[1]](a);
     }
 }
 
-/* Sends the one-shot actor event 2 when the actor is of type 0 or 8 and has byte 0xBBF set, event 0 otherwise. */
-void func_00674F70(ActorF2 *a) {
+/* Tells the other players about the zombie once, with an event number that depends on its type.
+   File 2 only. */
+void Zombie_SendEventOnceF2(ActorF2 *a) {
     if (a->unk4 == 0 || a->unk4 == 8) {
         if (a->unkBBF != 0) {
             send_once_actor_event_from_four_scenario_tables_candidate(a, 2);
@@ -1490,38 +1541,44 @@ void func_00674F70(ActorF2 *a) {
     send_once_actor_event_from_four_scenario_tables_candidate(a, 0);
 }
 
-/* Starts the actor going for a target: unless its byte at 0xBB4 is 1 it calls func_00604750 with its values at 0xBE4,
-   0xBE8, 0xCA8 and 0xD6D, shows the actor, picks a target within 4000 units and calls the handler its byte at 4
-   selects. */
-void func_00675690(ActorF2 *a) {
+/* Action 1 of the zombie, moving: looks for a target (unless its flag says not to), shows the zombie and runs the
+   handler for its kind.
+   File 2 only. */
+void Zombie_Move(ActorF2 *a) {
     if (a->unkBB4 != 1) {
-        func_00604750(a, a->unkBE4, a->unkBE8, a->unkCA8, a->unkD6D);
+        Enemy_UpdatePlayerInterest(a, a->unkBE4, a->unkBE8, a->unkCA8, a->unkD6D);
     }
     a->visible = 1;
     Thing_PickTarget(a, 0xFA0);
     D_00726820[a->unk4](a);
 }
 
-/* Runs the handler for the actor's current phase. */
-void func_006757D0(Thing *t) {
+/* Action 1, step 0 (idling): runs the function of its current sub-step. Steps 0x15 and 0x16 use it as well.
+   File 2 only. */
+void Zombie_Idle(Thing *t) {
     jtbl_00726850[t->act[2]](t);
 }
 
-/* Empty function. */
-void func_00675C80(void) {
+/* Action 1, step 2 (walking up a slope): File 2 does nothing here.
+   File 2 only. */
+void Zombie_WalkSlopePlus(void) {
 }
 
-/* Empty function. */
-void func_00675C90(void) {
+/* Action 1, step 3 (walking down a slope): File 2 does nothing here.
+   File 2 only. */
+void Zombie_WalkSlopeMinus(void) {
 }
 
-/* Runs the handler for the actor's current phase. */
-void func_00675CA0(Thing *t) {
+/* Action 1, step 4 (chasing its target): runs the function of its current sub-step.
+   File 2 only. */
+void Zombie_Chase(Thing *t) {
     jtbl_007268B0[t->act[2]](t);
 }
 
-/* Shows the actor and runs its per-state handler, but only for state 0xB or when it has a target. */
-void func_006793E0(ActorF2 *a) {
+/* Action 2 of the zombie, grabbing: shows the zombie and runs the handler for its step, but only for step 0xB or
+   when it has a target.
+   File 2 only. */
+void Zombie_RunGrab(ActorF2 *a) {
     u8 state;
     void *target = a->target;
 
@@ -1532,64 +1589,73 @@ void func_006793E0(ActorF2 *a) {
     }
 }
 
-/* Whether a character is still a target: not in status 8 or 0x400, not out of the game, and not in the state
-   test_actor_category_two_substate_forty_one_candidate finds. */
-u8 func_006B3500(DrawObjFull *t) {
-    if ((u32)t->unkBA0 & 0x400) {
+/* Tells whether a character is still in play for the enemy that asks: not in status 8 or 0x400, not out of the game
+   and not in one special state. The name is a guess: the caller is not named yet.
+   File 2 only. */
+u8 Char_IsAvailableToEnemy(DrawObjFull *t) {
+    if ((u32)t->status & 0x400) {
         return 0;
     }
     if (Char_IsOutOfGame(t, 0)) {
         return 0;
     }
-    if ((u32)t->unkBA0 & 8) {
+    if ((u32)t->status & 8) {
         return 0;
     }
     return !test_actor_category_two_substate_forty_one_candidate(t);
 }
 
-/* Whether this player owns the actor's room, where the session asks for an owner. */
-s32 func_006B37F0(Thing *t) {
-    return test_actor_room_owner_authority_when_session_submode_requires_it_candidate(t);
+/* Tells whether this machine owns the enemy's room, where the session asks for an owner.
+   File 2 only. */
+s32 Enemy_IsRoomOwnedHere(Thing *t) {
+    return Enemy_IsRunByThisMachine(t);
 }
 
-/* Ends the job. */
-void func_006E6F10(Job *job) {
+/* Ends this effect job at once. It is one slot of the effect job table and does nothing else.
+   File 2 only. */
+void EffectJob_EndAtOnce(Job *job) {
     Job_Clear(job);
 }
 
-/* Runs the handler for the actor's type. */
-void func_006FA230(Thing *t) {
+/* Runs the handler for the task's type from a table (one of the scenario tasks).
+   File 2 only. */
+void ScenarioTask_RunTypeHandlerA(Thing *t) {
     jtbl_0074EE20[t->type](t);
 }
 
-/* In step 0 advances the step, hides the actor and starts motion 0x66 on all tracks. */
-void func_0070A270(ActorF2 *a) {
+/* In step 0 hides the enemy, stops its shadow and starts motion 0x66 on all tracks.
+   File 2 only. */
+void Enemy_HideAtStart(ActorF2 *a) {
     switch (a->act[1]) {
     case 0:
         a->act[1]++;
         a->unkCE7 = 0xFF;
         a->visible = 0;
-        a->unk54F = 0;
+        a->castsShadow = 0;
         select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(a, 0x66, 0.0f, 0.0f);
         break;
     }
 }
 
-/* Ends the job. */
-void func_007120D0(Job *job) {
+/* Ends this job at once. It is slot 7 of a job table.
+   File 2 only. */
+void Job_EndAtOnceD(Job *job) {
     Job_Clear(job);
 }
 
-/* Ends the job. */
-void func_00712780(Job *job) {
+/* Ends this job at once. It is slot 9 of a job table.
+   File 2 only. */
+void Job_EndAtOnceE(Job *job) {
     Job_Clear(job);
 }
 
-/* Runs the handler for the actor's type. */
-void func_00713EC0(Thing *t) {
+/* Runs the handler for the task's type from a second table (scenario tasks of types 27, 29 and 30).
+   File 2 only. */
+void ScenarioTask_RunTypeHandlerB(Thing *t) {
     jtbl_00750F80[t->type](t);
 }
 
-/* Empty function. */
-void func_007147F0(void) {
+/* Does nothing: the handler of the job slots that need none.
+   File 2 only. */
+void Job_DoNothing(void) {
 }

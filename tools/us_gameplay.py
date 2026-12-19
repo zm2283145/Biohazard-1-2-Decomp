@@ -47,17 +47,25 @@ def regional_flags(source):
     # The JP record buffer and the array of 0x60-byte actor records share
     # one label. On the regional discs their bases differ by 16 bytes.
     if source == "src/game/player/player_5.c":
-        return " -DD_0071A000=actor_records"
+        return " -DgNetMsg=actor_records"
     # JP pools these two floats. The regional overlay keeps private copies
     # beside the 6D actor's other constants.
-    if source == "src/game/enemies/giant_spider/surface.c":
+    if source == "src/game/enemies/giant_spider/giant_spider.c":
         return " -DD_00239E14=enemy6d_min_drop -DD_00239D7C=enemy6d_turn_step"
+    # The Japanese linker pooled full turns across enemies. Regional builds
+    # keep distinct copies, each corroborated by calls within its own group.
+    if source.startswith("src/game/enemies/zombie/"):
+        return " -DkTwoPi=zombie_full_turn"
+    if source.startswith("src/game/enemies/giant_bee/"):
+        return " -DkTwoPi=giant_bee_full_turn"
     # Both Leechman grabs share the same local copy of 2 pi on each regional disc.
     if source == "src/game/enemies/leechman/leechman_6_f1.c":
-        return " -DD_00239E18=leechman_full_turn"
+        return " -DkTwoPi=leechman_full_turn"
     # The 60BD20 actor has its own minimum drop and full turn on regional discs.
     if source == "src/game/enemies/type_30/flight.c":
-        return " -DD_00239E14=flight_min_drop -DD_00239E18=flight_full_turn"
+        return " -DD_00239E14=flight_min_drop -DkTwoPi=flight_full_turn"
+    if source.startswith("src/game/enemies/type_30/"):
+        return " -DkTwoPi=enemy30_full_turn"
     return ""
 
 
@@ -101,7 +109,7 @@ def compile_gameplay(game, manifest, *, pal_actors=False):
         if pal_actors:
             if not source.startswith(PAL_GAMEPLAY):
                 continue
-            if source != "src/game/enemies/leechman/leechman_6_f1.c" and "D_00476DD0" not in (ROOT / source).read_text():
+            if source != "src/game/enemies/leechman/leechman_6_f1.c" and "gPlayers" not in (ROOT / source).read_text():
                 continue
         cc, flags = build.compiler_for(ROOT / source, game)
         # The regional overlays use absolute loads for small globals that the JP
@@ -419,20 +427,27 @@ def field_addresses(game, uses, symbols):
     # (scripts.c). File 2 inserts 16 bytes into Options and names some fields by its own address.
     f2 = game == "f2"
     layouts = [
-        ("D_0071A030", "D_0071A075", 0x45,
+        ("gEnemySets", "gEnemySetsDead", 0x45,
          {"D_0071A044": 0x14, "D_0071A069": 0x39, "D_0071A074": 0x44}),
-        ("D_00306590", "D_003065AA", 0x1A,
+        ("gOptions", "gOptionsScenario", 0x1A,
          {"D_003065A8": 0x18, "D_003065B2": 0x22, "D_003065F8": 0x78 if f2 else 0x68}),
-        ("D_0048BF60", "D_0048C01A", 0xBA,
+        ("gGame", "gGameDifficulty", 0xBA,
          {"D_0048BF9A": 0x3A, "D_0048C007": 0xA7, ("D_0049135E" if f2 else "D_0048C01E"): 0xBE}),
-        ("D_0048AC10", "D_0048AD90", 0x180,
+        ("D_0048AC10", "gEventFlags", 0x180,
          {"D_0048FE74": 4, "D_0048FFFC": 0x18C} if f2 else {"D_0048AC14": 4, "D_0048AD9C": 0x18C}),
     ]
+
+    # In File 1 several record labels now carry names instead of their addresses.
+    file1 = {
+        "gEnemySets": 0x71A030, "gEnemySetsDead": 0x71A075,
+        "gOptions": 0x306590, "gOptionsScenario": 0x3065AA,
+        "gGame": 0x48BF60, "gGameDifficulty": 0x48C01A, "gEventFlags": 0x48AD90,
+    }
 
     def japanese(name):
         if f2 and name not in {"D_0049135E", "D_0048FE74", "D_0048FFFC"}:
             return symbols.get(name)
-        return int(name[2:], 16)
+        return file1[name] if name in file1 else int(name[2:], 16)
 
     for base, anchor, offset, fields in layouts:
         jp = japanese(base)
@@ -555,9 +570,12 @@ def retail_evidence(game, overlay, load, size, uses):
     text = range(jload + 64, jload + 64 + jsize)
     targets = action_targets(game_starts(jload + 64, jp_text), starts, {**anchors, **helpers})
     for name, seen in uses.items():
-        if not re.fullmatch(r"D_[0-9A-F]{6,8}", name) or len(seen) != 1 or name in known:
+        if len(seen) != 1 or name in known or name in functions:
             continue
-        src = symbols.get(name) if game == "f2" else int(name[2:], 16)
+        # Named tables use the same address and uniqueness checks as D_ labels.
+        src = symbols.get(name)
+        if game == "f1" and src is None and re.fullmatch(r"D_[0-9A-F]{6,8}", name):
+            src = int(name[2:], 16)
         if src is None or not jload + 64 + jsize <= src <= jload + len(jp) - 64:
             continue
         record = jp[src - jload:src - jload + 64]
@@ -590,7 +608,7 @@ def retail_evidence(game, overlay, load, size, uses):
     # alone occurs repeatedly, so require the whole table and its adjacent 2pi.
     speed = "D_00239D4C" if game == "f1" else "D_249198"
     floats = literal("D_00239D4C", 4) + bytes(4) + literal("D_00239E18", 4)
-    switches = uses.get("func_0068EBF0", {})
+    switches = uses.get("QueenLeech_StepJointSwing", {})
     if len(switches) == 1 and len(floats) == 12:
         oscillator = next(iter(switches))
         branches = (0x44, 0x70, 0xe0, 0x160, 0x1c4, 0x220)
@@ -613,8 +631,8 @@ def retail_evidence(game, overlay, load, size, uses):
             ids = literal("D_0023A7B4", 4)
             if (us_text[u:u + 4] == jp_text[j:j + 4] and us_text[u + 24:u + 28] == jp_text[j + 4:j + 8]
                     and pair_address(us_text, u + 4, u + 12) == unique(ids)
-                    and pair_address(us_text, u + 36, u + 44) - 0x1a == known.get("D_00306590")
-                    and pair_address(us_text, u + 52, u + 60) - 0x1c == known.get("D_00306590")
+                    and pair_address(us_text, u + 36, u + 44) - 0x1a == known.get("gOptions")
+                    and pair_address(us_text, u + 52, u + 60) - 0x1c == known.get("gOptions")
                     and call_address(us_text, u + 100) == known.get("EvFlag_PutAsOurs")):
                 yield name, load + 64 + u
     elif game == "f2" and "func_00587840" in functions and "func_005877E0" in functions:

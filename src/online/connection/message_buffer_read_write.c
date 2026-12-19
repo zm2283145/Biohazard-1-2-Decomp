@@ -11,7 +11,9 @@ int mcsls_critical_error();
 
 void CngNet_MSG_Write(CNGMSG *m, u8 *src, int n);
 
-/* Reads n bytes from a message into dst, and raises a session error when fewer are left. */
+/* CngNet_MSG_Read: in-game network library, message read.
+   Reads n bytes from a message into dst, and raises a session error when fewer are left.
+   Both games. */
 // src: MH1 0x0022C7D0
 void CngNet_MSG_Read(CNGMSG *m, u8 *dst, int n) {
     if (m->wr < m->rd + n) {
@@ -25,13 +27,16 @@ void CngNet_MSG_Read(CNGMSG *m, u8 *dst, int n) {
     m->rd = m->rd + n;
 }
 
-/* Moves a message's read position back to the start. */
+/* CngNet_MSG_ReadTop: in-game network library, message read top.
+   Moves a message's read position back to the start.
+   Both games. */
 // src: MH1 0x0022C850
 void CngNet_MSG_ReadTop(CNGMSG *m) {
     m->rd = 0;
 }
 
-/* Appends one byte to a message. */
+/* Appends one byte to a message.
+   Both games. */
 // src: MH1 0x0022C860
 void CngNet_MSG_WriteU8(CNGMSG *m, u8 v) {
     u8 b = v;
@@ -39,7 +44,8 @@ void CngNet_MSG_WriteU8(CNGMSG *m, u8 v) {
     CngNet_MSG_Write(m, &b, 1);
 }
 
-/* Reads one byte from a message. */
+/* Reads one byte from a message.
+   Both games. */
 // src: MH1 0x0022C890
 u8 CngNet_MSG_ReadU8(CNGMSG *m) {
     u8 b;
@@ -48,7 +54,8 @@ u8 CngNet_MSG_ReadU8(CNGMSG *m) {
     return b;
 }
 
-/* Reads a 32-bit value from a message. */
+/* Reads a 32-bit value from a message.
+   Both games. */
 // src: MH1 0x0022C8C0
 u32 CngNet_MSG_ReadU32(CNGMSG *m) {
     u32 v;
@@ -57,7 +64,8 @@ u32 CngNet_MSG_ReadU32(CNGMSG *m) {
     return v;
 }
 
-/* Appends a 16-bit value to a message. */
+/* Appends a 16-bit value to a message.
+   Both games. */
 // src: MH1 0x0022C8F0
 void CngNet_MSG_WriteU16(CNGMSG *m, u16 v) {
     u16 b = v;
@@ -65,7 +73,8 @@ void CngNet_MSG_WriteU16(CNGMSG *m, u16 v) {
     CngNet_MSG_Write(m, (u8 *)&b, 2);
 }
 
-/* Reads a 16-bit value from a message. */
+/* Reads a 16-bit value from a message.
+   Both games. */
 // src: MH1 0x0022C920
 u16 CngNet_MSG_ReadU16(CNGMSG *m) {
     u16 v;

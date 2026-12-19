@@ -1,7 +1,7 @@
 /* FILE 1 ONLY | game > player > player_29_f1.c */
-/* GAME.BIN: File 1's seven copies of one function: each runs release_render_work_child_matrix_records_candidate
+/* GAME.BIN: File 1's seven copies of one function: each runs Effect_ReleaseParts
    (effects.c)
-   and then func_00620530 (pools.c) on the object given, the shape of a matched decomp.me scratch
+   and then Effect_Free (pools.c) on the object given, the shape of a matched decomp.me scratch
    (decomp.me/scratch/27Fn0). */
 
 #include "common.h"
@@ -14,7 +14,7 @@
 typedef struct Obj250L Obj250L;
 #include "effect.h"
 #include "effect.h"
-s32 func_00620530(Obj250L *p);
+s32 Effect_Free(Obj250L *p);
 
 #include "game.h"
 #include "item.h"
@@ -27,7 +27,8 @@ typedef struct {
     u16 entry[0x7D0];       /* 0x04 */
     u16 start[0x8000];      /* 0xFA4 */
 } MotionVariantTable;
-/* Returns the first nonzero entry of an actor's motion variant list, or the entry read last. */
+/* Returns the first nonzero entry of an actor's motion variant list, or the entry read last.
+   File 1 only. */
 #ifdef NON_MATCHING   /* 3 words: one mult runs on the other pipeline and one add has its operands swapped */
 u16 lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate(u8 *actor, MotionVariantTable *t, u16 id) {
     u8 i;
@@ -86,23 +87,24 @@ extern u8 D_23A7FB[4];
 void advance_uv_grid(void *owner, void *grid);
 void initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(Obj250L *p, void *scratch);
 
-/* Update of a delayed effect: a scalar ramps from 0 to 1 over 60 frames after a variant-set delay, while a 2 by 4 texture sheet steps. Stage 2 ends the effect. */
+/* Update of a delayed effect: a scalar ramps from 0 to 1 over 60 frames after a variant-set delay, while a 2 by 4 texture sheet steps. Stage 2 ends the effect.
+   File 1 only. */
 void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250L *p, SheetGrid *g) {
     s16 age;
     s16 life;
 
-    switch (p->unk8[0]) {
+    switch (p->act[0]) {
     case 0:
         initialize_parentless_follow_work_render_fields_and_clear_twenty_two_byte_scratch(p, g);
         p->flags |= 0x240;
-        p->unkE = p->unk4 * 200;
+        p->timer1 = p->unk4 * 200;
         g->cols = 2;
         g->rows = 4;
         g->interval = 2;
         g->delay = D_23A7FB[p->unk4];
     case 1:
-        life = p->unkE;
-        age = p->unkC;
+        life = p->timer1;
+        age = p->timer0;
         if (age <= life - 1) {
             ((RampFx *)p)->ramp = 0.0f;
         } else if (age <= life + 0x3C) {
@@ -110,18 +112,18 @@ void apply_variant_delayed_render_scalar_ramp_and_two_by_four_uv_sequence(Obj250
         } else {
             ((RampFx *)p)->ramp = 1.0f;
         }
-        if (p->unkC < 0x4B1) {
-            p->unkC++;
+        if (p->timer0 < 0x4B1) {
+            p->timer0++;
         }
         advance_uv_grid(p, g);
         break;
     case 2:
-        p->unk8[0]++;
-        p->unk1 = 0;
+        p->act[0]++;
+        p->visible = 0;
         break;
     case 3:
     default:
-        func_00620530(p);
+        Effect_Free(p);
         break;
     }
 }
@@ -151,14 +153,16 @@ void initialize_scalar_frame_record_bind(f32 frame, s32 *model, void *track, u16
 s8 tick_track_frame(f32 step, s32 *model, void *track);
 void evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles(TimelineObj *o);
 void add_matrix_translation_xyz(f32 x, f32 y, f32 z, f32 *m);
-void flCalcTransSI(s32 *model, f32 *m);
+void flCalcTransSI();
 
-/* match: reading the bank's model through this accessor gives the original's registers */
+/* match: reading the bank's model through this accessor gives the original's registers
+   File 1 only. */
 static inline s32 *Model(s32 **bank) {
     return *bank;
 }
 
-/* Starts the requested motion on its timeline, updates the pose and rebuilds the model's node matrices. */
+/* Starts the requested motion on its timeline, updates the pose and rebuilds the model's node matrices.
+   File 1 only. */
 void bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree(TimelineObj *o) {
     s32 ***mp = o->model;
 
@@ -171,7 +175,7 @@ void bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree(Time
     o->flags ^= 2;
     evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles(o);
     flmatInit(o->mtx);
-    func_00340210(o->rot[0], o->rot[1], o->rot[2], o->mtx);
+    Mtx_RotAngles(o->rot[0], o->rot[1], o->rot[2], o->mtx);
     add_matrix_translation_xyz(o->pos[0], o->pos[1], o->pos[2], o->mtx);
     if (o->flags & 4) {
         o->flags ^= 4;

@@ -6,12 +6,12 @@
 #include "gamedecl.h"
 #include "vu0.h"
 extern f32 D_2491B0;
-extern s32 D_24B128;
+extern s32 gNavNodeCount;
 extern f32 D_00750850[];
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 void func_006F5440(ActorF2 *a);
-void func_006F7030(ActorF2 *a, s32 act, s32 step);
+void Enemy_EnterActionStep();
 void func_006F7500(ActorF2 *a, s32 motion, f32 start);
 void func_006F76E0(f32 *p, f32 x, f32 y, f32 z);
 s32 func_00346C50(const f32 *a, const f32 *b);
@@ -21,7 +21,8 @@ s8 tick_actor_animation_tracks_candidate(ActorF2 *a, f32 speed);
 void activate_actor_animation_track_banks(ActorF2 *a);
 
 /* Returns whether the straight path from a point 20 units above the actor to the other actor is blocked on the first
-   collision grid. */
+   collision grid.
+   File 2 only. */
 s8 func_007025B0(ActorF2 *a, ActorF2 *b) {
     Vec3 from;
     s32 hit;
@@ -37,7 +38,8 @@ s8 func_007025B0(ActorF2 *a, ActorF2 *b) {
 }
 
 /* Returns whether the straight path from a point 20 units above the actor to the other actor is blocked on the first
-   collision grid. */
+   collision grid.
+   File 2 only. */
 s8 func_00708A50(ActorF2 *a, ActorF2 *b) {
     Vec3 from;
     s32 hit;
@@ -53,7 +55,8 @@ s8 func_00708A50(ActorF2 *a, ActorF2 *b) {
 }
 
 /* Moves the actor by its velocity (0xD18) and the velocity by its acceleration (0xCC); when the animation ends, turns
-   it half a circle and starts the next motion. */
+   it half a circle and starts the next motion.
+   File 2 only. */
 void func_006F5390(ActorF2 *a) {
     func_003404F0(a->pos, a->pos, &a->unkD18);
     func_003404F0(&a->unkD18, &a->unkD18, (f32 *)&a->unkCC);
@@ -62,19 +65,20 @@ void func_006F5390(ActorF2 *a) {
         a->rot[1] = a->rot[1] + 0x7FFF + 1; /* match: adding 0x8000 in one step takes 1 instruction more */
         func_006F7500(a, 7, 20.0f);
         activate_actor_animation_track_banks(a);
-        func_006F7030(a, 1, 8);
+        Enemy_EnterActionStep(a, 1, 8);
     }
 }
 
 /* Moves the actor by its velocity (0xD18) and the velocity by its acceleration (0xCC) and tips it by its pitch step;
-   when the count at 0xE runs out it levels the actor, sets new vectors and starts motion 12. */
+   when the count at 0xE runs out it levels the actor, sets new vectors and starts motion 12.
+   File 2 only. */
 void func_006F52C0(ActorF2 *a) {
     tick_actor_animation_tracks_candidate(a, 1.0f);
     func_003404F0(a->pos, a->pos, &a->unkD18);
     func_003404F0(&a->unkD18, &a->unkD18, (f32 *)&a->unkCC);
     func_006F5440(a);
     a->rot[0] += a->unk98;
-    if (--a->unkE <= 0) {
+    if (--a->timer1 <= 0) {
         a->act[2]++;
         a->rot[0] = 0;
         func_006F76E0((f32 *)&a->unkCC, 0.0f, D_2491B0, 0.0f);
@@ -84,12 +88,14 @@ void func_006F52C0(ActorF2 *a) {
     }
 }
 
-/* Sends the actor to func_0070D990 when D_24B128 is not above 0 or it is within 500 units of the fixed point; otherwise
-   starts step 4 when the point is within a quarter turn ahead of its heading, else step 5. */
+/* Sends the actor to func_0070D990 when gNavNodeCount is not above 0 or it is within 500 units of the fixed point;
+   otherwise
+   starts step 4 when the point is within a quarter turn ahead of its heading, else step 5.
+   File 2 only. */
 void func_0070DD70(ActorF2 *a) {
     s16 diff;
 
-    if (D_24B128 <= 0) {
+    if (gNavNodeCount <= 0) {
         func_0070D990(a);
         return;
     }

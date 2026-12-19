@@ -21,7 +21,8 @@ s32 ModelChunk_Check(ModelChunk *parent, s32 type);
 ModelChunk *ModelChunk_Get(ModelChunk *parent, s32 type, s32 idx);
 
 /* The list in MODEL_CHUNK_MTX_LIST of part partIdx of modelFile (a mesh part) into out: the
- * count, then the entries as s16. 0, or -1. */
+ * count, then the entries as s16. 0, or -1.
+ * Both games. */
 // src: MH2 0x002F6770
 s32 ModelFile_GetPartList(s16 *out, u8 *modelFile, s32 partIdx) {
     ModelChunk *part;
@@ -48,7 +49,10 @@ s32 ModelFile_GetPartList(s16 *out, u8 *modelFile, s32 partIdx) {
     return 0;
 }
 
-/* Part partIdx of modelFile, or NULL. The bound test lets partIdx equal the count. */
+/* Part partIdx of modelFile, or NULL. The test against the count lets partIdx equal the count, but that is harmless:
+   ModelChunk_Get with MODEL_CHUNK_ANY refuses an index that is not below the count, so it still gives NULL. The same
+   holds for the material and texture lookups below.
+   Both games. */
 // src: MH2 0x002F6A30
 // src: MH1 0x001908C0
 ModelChunk *ModelFile_GetPart(u8 *modelFile, u32 partIdx) {
@@ -72,7 +76,8 @@ ModelChunk *ModelFile_GetPart(u8 *modelFile, u32 partIdx) {
     return chunk;
 }
 
-/* Material matIdx's chunk in modelFile, or NULL (as ModelFile_GetPart). */
+/* Material matIdx's chunk in modelFile, or NULL (as ModelFile_GetPart).
+   Both games. */
 // src: MH2 0x002F6B50
 // src: MH1 0x001909E0
 ModelChunk *ModelFile_GetMat(u8 *modelFile, u32 matIdx) {
@@ -96,7 +101,8 @@ ModelChunk *ModelFile_GetMat(u8 *modelFile, u32 matIdx) {
     return chunk;
 }
 
-/* Texture texIdx's chunk in modelFile, or NULL (as ModelFile_GetPart). */
+/* Texture texIdx's chunk in modelFile, or NULL (as ModelFile_GetPart).
+   Both games. */
 // src: MH2 0x002F6D30
 // src: MH1 0x00190BC0
 ModelChunk *ModelFile_GetTex(u8 *modelFile, u32 texIdx) {
@@ -120,7 +126,8 @@ ModelChunk *ModelFile_GetTex(u8 *modelFile, u32 texIdx) {
     return chunk;
 }
 
-/* The words of MODEL_CHUNK_PART_MATS of part partIdx of modelFile into outMatIds; 1, or 0. */
+/* The words of MODEL_CHUNK_PART_MATS of part partIdx of modelFile into outMatIds; 1, or 0.
+   Both games. */
 // src: MH2 0x002F6E70
 // src: MH1 0x00190D00
 s32 ModelFile_GetPartMats(u8 *modelFile, u32 partIdx, s32 *outMatIds) {

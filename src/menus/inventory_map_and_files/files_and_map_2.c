@@ -1,22 +1,24 @@
 /* BOTH GAMES | menus > inventory map and files > files_and_map_2.c */
-/* The file, map, message and inventory screens. */
+/* The menu's icon drawing switches and palette settings, the floor lookup for NPCs, the scrolling backdrop and the
+   file icon packet, the virus tint, the position records of the other players and the menu pages' draw entry points.
+   Several of these have a File 2 twin in the *_f2.c files of this folder. */
 
 #include "common.h"
 #include "ver.h"
 #include "gamedecl.h"
+#include "files_background.h"
 #include "thing.h"
 #include "object.h"
 #include "options.h"
 #include "game.h"
 #include "item.h"
-#include "item_msg_bg.h"
 
-extern s32 D_00720AA0[];
+extern s32 gMapScreen[];
 extern s32 D_00720AB8[];
 extern s32 D_00720B04[];
 extern s32 D_00720B08[];
 extern u8 D_00720B81[];
-s32 find_map_view_containing_room_with_height_layer_admission_candidate(u8 room, s32 y);
+s32 find_floor_of_room(u8 room, s32 y);
 
 /* An item icon's texture. */
 typedef struct {
@@ -36,7 +38,7 @@ typedef struct {
 } MapViews;
 
 extern s32 D_00281DB4[];    /* 0 when the display draws half the lines */
-extern MapViews *D_0023BFB8;
+extern MapViews *gMapDefinition;
 
 /* The item message window's background (its picture scrolls by scroll, a 0x200 wide wrap). */
 typedef struct {
@@ -57,18 +59,7 @@ extern s32 D_00281DC0[];    /* screen height */
 /* match: declared without a prototype, as the original callers see it (the arguments are passed as plain ints). */
 u32 *append_gs_image_upload_dma_packet();
 
-/* The files screen's background (the same block as FileBg in mapdata.c). */
-typedef struct {
-    u8 pad0[0x1C];
-    u32 *clut;          /* 0x1C: the palettes after the image */
-    u8 pad20[0x84 - 0x20];
-    s32 sparkFrame;     /* 0x84 */
-    u8 pad88[0x58C - 0x88];
-    s32 tintSteps;      /* 0x58C: how many steps the tint takes, from the virus level */
-    s32 virusLevel;     /* 0x590 */
-} FileBgTint;
-
-extern FileBgTint *D_0023BFD4;
+extern FilesBackground *gFilesBackground;
 extern u32 D_006FFC00[];    /* the tint colour per virus level */
 
 s32 Player_GetVirusLevel(s32 player);
@@ -83,7 +74,7 @@ typedef struct {
     s32 size;           /* 0x14 */
     u8 *end;            /* 0x18: 0x80 bytes cleared after the file */
 } DoorData;
-extern DoorData D_00720990;
+extern DoorData gMapData;
 extern char D_0070DA80[];   /* "data\rom\scene\item_msg\door%03d.dat" */
 extern char D_0070DAA8[];   /* "door%03d.dat" */
 s32 sprintf(char *buf, const char *fmt, ...);
@@ -112,9 +103,9 @@ extern s16 D_0023B218;
 extern s16 D_0023B21A;
 
 void request_bank_zero_sound_event_two(void);
-void func_006B4400(s32 a, s32 x, s32 y, u8 *cell, s32 e, s32 mode);
-void set_active_font_draw_order_word78(s32 a);
-void set_font_line_and_advance_size(s32 a);
+void draw_item_icon_entry(s32 a, s32 x, s32 y, u8 *cell, s32 e, s32 mode);
+void set_active_font_draw_order(s32 a);
+void set_font_square_size(s32 a);
 void set_active_font_packed_rgba(u32 a);
 void set_active_font_cursor_xy(s32 x, s32 y);
 void draw_text_at_cursor(char *s);
@@ -122,7 +113,7 @@ extern u8 D_00720BE1[];
 extern u8 D_00720BE5[];
 extern u8 D_00389744[];
 
-/* A record of D_00724030 (8 bytes): its top bit marks it in use, then an id and three halfwords. */
+/* A record of gPositionRecords (8 bytes): its top bit marks it in use, then an id and three halfwords. */
 typedef struct {
     u8 flags;
     u8 id;
@@ -134,54 +125,60 @@ typedef struct {
 extern u8 D_00723F95[];
 extern u8 D_00723F9E[];
 extern u8 D_006FF560[];
-extern PositionRecord D_00724030[];
+extern PositionRecord gPositionRecords[];
 
-void registered_ui_render_callback_acquire(void);
+void draw_menu_page(void);
 void unregister_render_callback(void *fn);
-s32 count_cbyte_ui_descriptors(u8 *d);
-void draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(u8 *d, s32 n, s32 x);
-void flSetRenderState(s32 a, s32 b);
-void func_006B60E0(void);
-void func_006B8670(void);
-void func_006B66F0(void);
-void draw_four_sixteen_pixel_ui_border_rectangles_candidate(void);
+s32 count_sprites();
+void draw_ui_sprites(u8 *d, s32 n, s32 x);
+void flSetRenderState(s32 cmd, u32 arg);
+void draw_inventory_screen(void);
+void draw_special_item_list_page(void);
+void draw_file_reader_page(void);
+void draw_menu_border(void);
 
-/* Sets the item message cache control word, or zero when the cache is not allocated. */
-void set_item_message_cache_control_word_when_allocated_candidate(s32 v) {
+/* Switches the item icon drawing on (1) or off (0); it stays off when the icon buffer was never allocated.
+   Both games. */
+void set_item_icon_drawing(s32 v) {
     if (D_00720AB8[0] == 0) {
         v = 0;
     }
-    D_00720AA0[0] = v;
+    gMapScreen[0] = v;
 }
 
-/* Sets the palette the item message's packet uses. */
-void set_item_message_packet_palette_selection_candidate(s32 v) {
+/* Sets the palette the item message's packet uses.
+   Both games. */
+void set_item_icon_palette(s32 v) {
     D_00720B04[0] = v;
 }
 
-/* Sets the colour the item message's packet uses. */
-void set_item_message_packet_rgba_word_candidate(s32 v) {
+/* Sets the colour the item message's packet uses.
+   Both games. */
+void set_item_icon_color(s32 v) {
     D_00720B08[0] = v;
 }
 
-/* The pixel row y of an item icon's picture. */
-u8 *address_item_icon_pixels_by_texture_stride(IconTex *tex, s32 y) {
+/* The pixel row y of an item icon's picture.
+   Both games. */
+u8 *get_item_icon_row(IconTex *tex, s32 y) {
     return tex->pixels + tex->stride * y;
 }
 
-/* Finds the map view that shows the NPC's room at its height. */
-void find_map_view_for_actor_room_and_rounded_height_candidate(Npc *n) {
-    find_map_view_containing_room_with_height_layer_admission_candidate(*(u8 *)&n->unk1E2, (s32)n->unk38[1]);
+/* Looks up the floor that shows the NPC's room at its height. The original drops the answer, so this does nothing.
+   Both games. */
+void find_npc_floor(Npc *n) {
+    find_floor_of_room(*(u8 *)&n->room, (s32)n->pos[1]);
 }
 
-/* Returns the index of the next map view that is set and differs from the current one, or -1. */
+/* Returns the index of the next map view that is set and differs from the current one, or -1.
+   Both games. */
 s32 find_next_map_view(void) {
     s32 idx;
     s32 i;
     u8 *curId;
     MapViews *m;
 
-    m = D_0023BFB8;
+    m = gMapDefinition;
     idx = m->cur;
     curId = &m->curId;
     for (i = 0; i < 16; i++) {
@@ -196,14 +193,15 @@ s32 find_next_map_view(void) {
     return -1;
 }
 
-/* Writes the scrolling texture coordinates of the item message background. */
-void write_item_message_background_uv_scroll(Thing *t, s64 *out) {
+/* Writes the scrolling texture coordinates of the item message background.
+   Both games. */
+void write_background_scroll_uv(FilesBackground *t, s64 *out) {
     s32 u;
     s32 u2;
     s32 a;
     s32 b;
 
-    u = FIELD(t, s32, 0x78);
+    u = t->scrollU;
     a = 0;
     b = 0x200;
     u2 = u + 0x200;
@@ -215,15 +213,17 @@ void write_item_message_background_uv_scroll(Thing *t, s64 *out) {
     out[2] = (s64)u2 | ((s64)b << 16);
 }
 
-/* Scrolls the item message background by 16 and wraps it at 0x200. */
-void advance_item_message_background_uv(ItemMsgBg *o) {
+/* Scrolls the item message background by 16 and wraps it at 0x200.
+   Both games. */
+void advance_background_scroll(ItemMsgBg *o) {
     o->scroll += 0x10;
     if (o->scroll > 0x200) {
         o->scroll -= 0x200;
     }
 }
 
-/* Builds the packet that uploads a file icon's 128 by 128 texture and draws it; clutIndex picks the palette. */
+/* Builds the packet that uploads a file icon's 128 by 128 texture and draws it; clutIndex picks the palette.
+   Both games. */
 u32 *build_file_icon_packet(FileIcon *icon, u32 *p, u32 src, s32 clutIndex) {
     s32 i;
     s32 offsetY;
@@ -291,26 +291,29 @@ u32 *build_file_icon_packet(FileIcon *icon, u32 *p, u32 src, s32 clutIndex) {
     return p + 36;
 }
 
-/* Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command. */
-void patch_guest_dma(u32 *p, u32 n) {
+/* write_dma_tag: write DMA copy tag.
+   Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command.
+   Both games. */
+void write_dma_tag(u32 *p, u32 n) {
     p[0] = n | 0x10000000;
     p[1] = 0;
     p[2] = 0;
     p[3] = n | 0x51000000;
 }
 
-/* Sets the tint for the local player's virus level and recolours the palette only when the tint steps changed. */
-void func_006AA8A0(void) {
-    FileBgTint *bg;
+/* Sets the tint for the local player's virus level and recolours the palette only when the tint steps changed.
+   Both games. */
+void update_files_background_tint(void) {
+    FilesBackground *bg;
     s32 before;
     s32 level;
     u32 *clut;
     u32 *tint;
     s32 i;
 
-    bg = D_0023BFD4;
+    bg = gFilesBackground;
     before = bg->tintSteps;
-    level = Player_GetVirusLevel(D_0048BF7D[0]);
+    level = Player_GetVirusLevel(gGamePlayerNo[0]);
     switch (level) {
     case 3:
         bg->tintSteps = 0x20;
@@ -337,17 +340,18 @@ void func_006AA8A0(void) {
     }
 }
 
-/* Sets the background's tint steps and colour for the local player's virus level and restarts the sparks' count. */
-void func_006AA980(void) {
-    FileBgTint *bg;
+/* Sets the background's tint steps and colour for the local player's virus level and restarts the sparks' count.
+   Both games. */
+void reset_files_background_tint(void) {
+    FilesBackground *bg;
     s32 level;
     s32 i;
     u32 *clut;
     u32 *tint;
 
-    bg = D_0023BFD4;
+    bg = gFilesBackground;
     bg->sparkFrame = 0;
-    level = Player_GetVirusLevel(D_0048BF7D[0]);
+    level = Player_GetVirusLevel(gGamePlayerNo[0]);
     switch (level) {
     case 3:
         bg->tintSteps = 0x20;
@@ -372,27 +376,28 @@ void func_006AA980(void) {
     }
 }
 
-/* Loads the scenario's door file (door%03d.dat, by D_00306590.scenario) into D_00306590.door and makes its offsets
-   pointers. */
-void load_scenario_door_records_and_initialize_admission_bytes_candidate(void) {
+/* Loads the scenario's door file (door%03d.dat, by gOptions.scenario) into gOptions.door and makes its offsets
+   pointers.
+   File 1 only. */
+void load_door_records(void) {
     char name[0x100];
     DoorData *d;
     u8 *buf;
     s32 size;
 
-    if (D_00306590.door == NULL) {
+    if (gOptions.door == NULL) {
         return;
     }
-    memset(D_00306590.door, 0, 0x4000);
-    memset(&D_00720990, 0, sizeof(D_00720990));
-    D_00720990.buf = D_00306590.door;
-    d = &D_00720990;
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_0070DA80, D_00306590.scenario);
-        size = gfx_decode_image_dispatch(name, D_00720990.buf, 1, 0);
+    memset(gOptions.door, 0, 0x4000);
+    memset(&gMapData, 0, sizeof(gMapData));
+    gMapData.buf = gOptions.door;
+    d = &gMapData;
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_0070DA80, gOptions.scenario);
+        size = gfx_decode_image_dispatch(name, gMapData.buf, 1, 0);
     } else {
-        sprintf(name, D_0070DAA8, D_00306590.scenario);
-        size = read_room_file(name, D_00720990.buf);
+        sprintf(name, D_0070DAA8, gOptions.scenario);
+        size = read_room_file(name, gMapData.buf);
     }
     d->size = size;
     buf = d->buf;
@@ -405,13 +410,14 @@ void load_scenario_door_records_and_initialize_admission_bytes_candidate(void) {
 }
 
 /* Clears three bytes and three halfwords of the screen state; when `reset` is 0 it first turns byte 0x303B of
-   D_0023BFBC from 3 into 2 and anything else into 0. */
-void func_006AE370(s32 reset) {
+   D_0023BFBC from 3 into 2 and anything else into 0.
+   Both games. */
+void reset_item_screen_marks(s32 reset) {
     s32 i;
     u8 *p;
 
     if (reset == 0) {
-        p = D_0023BFBC + 0x303B;
+        p = &D_0023BFBC->unk303B;
         if (*p == 3) {
             *p = 2;
         } else {
@@ -424,18 +430,21 @@ void func_006AE370(s32 reset) {
     }
 }
 
-/* Calls func_006AE420 in mode 3 for our player, with the argument in the upper half. */
-void func_006AE910(s32 a) {
-    func_006AE420((a << 16) | 3, D_0048BF7D[0]);
+/* Calls func_006AE420 in mode 3 for our player, with the argument in the upper half.
+   Both games. */
+void show_obtained_file(s32 a) {
+    func_006AE420((a << 16) | 3, gGamePlayerNo[0]);
 }
 
-/* Ends the inventory screen's selection mode. */
-void clear_inventory_ui_selection_flag_candidate(void) {
+/* Ends the inventory screen's selection mode.
+   Both games. */
+void end_item_selection(void) {
     D_00720B81[0] = 0;
 }
 
-/* Resets the inventory screen's state and plays a menu sound. */
-void func_006B1C60(void) {
+/* Resets the inventory screen's state and plays a menu sound.
+   Both games. */
+void reset_item_screen_state(void) {
     D_00389740[0] = 0;
     D_00723F9A[0] = 0;
     D_00720BA2[0] = 1;
@@ -447,15 +456,17 @@ void func_006B1C60(void) {
     request_bank_zero_sound_event_two();
 }
 
-/* Draws the icon of the first extra storage cell when the character is ours and no selection is being made. */
+/* Draws the icon of the first extra storage cell when the character is ours and no selection is being made.
+   Both games. */
 void draw_local_extra_storage_icon(DrawObjFull *o) {
-    if (D_00720B81[0] == 0 && o->kind == D_0048BF7D[0]) {
-        func_006B4400(0, D_0023B218, D_0023B21A, D_0023BFBC + 0x1D38, 0, 1);
+    if (D_00720B81[0] == 0 && o->kind == gGamePlayerNo[0]) {
+        draw_item_icon_entry(0, D_0023B218, D_0023B21A, (u8 *)D_0023BFBC->storage, 0, 1);
     }
 }
 
-/* Tells whether the inventory screen is in its main mode with all its flags set. */
-s32 test_inventory_primary_modal_action(void) {
+/* Tells whether the inventory screen is in its main mode with all its flags set.
+   Both games. */
+s32 is_item_page_ready(void) {
     if (D_00720BE1[0] != 1) {
         return 0;
     }
@@ -468,8 +479,9 @@ s32 test_inventory_primary_modal_action(void) {
     return D_00720BE5[0] == 0x10;
 }
 
-/* Whether a content id is one of the numeric ones the detail view takes (ranges and singles). */
-s32 test_numeric_inventory_content_subset(s32 id) {
+/* Whether a content id is one of the numeric ones the detail view takes (ranges and singles).
+   Both games. */
+s32 is_countable_item(s32 id) {
     if (id >= 0x198 && id < 0x19B) {
         return 1;
     }
@@ -488,13 +500,14 @@ s32 test_numeric_inventory_content_subset(s32 id) {
     return id == 0x1C;
 }
 
-/* Draws the inventory screen's temporary message and clears it when its time runs out. */
-void draw_and_count_down_inventory_transient(void) {
+/* Draws the inventory screen's temporary message and clears it when its time runs out.
+   Both games. */
+void draw_item_message(void) {
     InvScreen *m = &D_00720BE0;
 
     if (D_00723EE0[0] != 0) {
-        set_active_font_draw_order_word78(-2);
-        set_font_line_and_advance_size(0x14);
+        set_active_font_draw_order(-2);
+        set_font_square_size(0x14);
         set_active_font_packed_rgba(0x80808080);
         set_active_font_cursor_xy(0x9A, 0x172);
         draw_text_at_cursor(m->text);
@@ -505,48 +518,52 @@ void draw_and_count_down_inventory_transient(void) {
     }
 }
 
-/* Draws the interface's sprites and solid rectangles from a table and sets the render mode for what follows. */
-void func_006B92B0(void) {
-    s32 n = count_cbyte_ui_descriptors(D_006FF560);
+/* Draws the interface's sprites and solid rectangles from a table and sets the render mode for what follows.
+   Both games. */
+void draw_menu_page_five(void) {
+    s32 n = count_sprites(D_006FF560);
 
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FF560, n, -1);
+    draw_ui_sprites(D_006FF560, n, -1);
     flSetRenderState(0x6C, 1);
-    publish_combined_render_mode(4, 5);
+    set_blend_mode(4, 5);
 }
 
-/* Draws the inventory page the screen is on and its border rectangles. */
-void func_006B9300(void) {
+/* Draws the inventory page the screen is on and its border rectangles.
+   Both games. */
+void draw_item_file_pages(void) {
     switch (D_00723F9E[0]) {
     case 0:
-        func_006B60E0();
+        draw_inventory_screen();
         break;
     case 1:
-        func_006B8670();
+        draw_special_item_list_page();
         break;
     case 2:
-        func_006B66F0();
+        draw_file_reader_page();
         break;
     }
-    draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+    draw_menu_border();
     flSetRenderState(0x6C, 1);
-    publish_combined_render_mode(4, 5);
+    set_blend_mode(4, 5);
 }
 
-/* Removes the interface page's draw callback when it is registered and clears the flag. */
-void disable_shared_ui_render_callback_when_registered_flag_one_candidate(void) {
+/* Removes the interface page's draw callback when it is registered and clears the flag.
+   Both games. */
+void unregister_menu_draw(void) {
     if (D_00723F95[0] == 1) {
         D_00723F95[0] = 0;
-        unregister_render_callback(registered_ui_render_callback_acquire);
+        unregister_render_callback(draw_menu_page);
     }
 }
 
-/* Removes the first position record with the given id from the list of 64 and shifts the rest up. */
+/* Removes the first position record with the given id from the list of 64 and shifts the rest up.
+   Both games. */
 void remove_first_position_record_id(s32 id) {
     PositionRecord *dst;
     PositionRecord *src;
     s32 i;
 
-    for (i = 0, dst = D_00724030; i < 64; i++, dst++) {
+    for (i = 0, dst = gPositionRecords; i < 64; i++, dst++) {
         if ((dst->flags & 0x80) && dst->id == id) {
             dst->flags &= 0x7F;
             break;
@@ -554,75 +571,5 @@ void remove_first_position_record_id(s32 id) {
     }
     for (src = dst + 1; i < 63; i++, src++, dst++) {
         *dst = *src;
-    }
-}
-
-/* Scrolls and draws the item-message or file-screen background packet, submits it to VIF1, and flips its buffer. */
-void ItemMsg_StepBackground(s32 onlySpark) {
-    ItemMsgBgDraw *bg = (ItemMsgBgDraw *)D_0023BFD4;
-    s32 i;
-    u8 (*spr)[36];
-    u64 *uv;
-    s32 v0;
-    s32 v1;
-    u32 *p;
-
-    if (bg != NULL) {
-        if (D_003065D5[0] != 1) {
-            D_00720AA0[0] = 0;
-        } else {
-            if (D_00720AA0[0] != 0) {
-                if (onlySpark == 1) {
-                    return;
-                }
-            }
-            if (onlySpark == 1) {
-                func_006AAE20();
-            } else {
-                bg->scroll -= 2;
-                if (bg->scroll < 0) {
-                    bg->scroll += 0x800;
-                }
-                for (i = 0, spr = D_006FF860; i < 4; i++, spr++) {
-                    func_006A9E20((FileBgSprite *)spr);
-                }
-                uv = bg->uv[bg->side];
-                if (uv != NULL) {
-                    v0 = bg->scroll;
-                    v1 = v0 + 0x1800;
-                    if (D_00281DB4[0] == 0) {
-                        v0 >>= 1;
-                        v1 >>= 1;
-                    }
-                    uv[0] = (s64)v0 << 16;
-                    uv[2] = ((s64)v1 << 16) | 0x1800;
-                }
-                if (D_00720BE4[0] == 1) {
-                    switch (D_00723F9E[0]) {
-                    case 0:
-                        func_006AA210(onlySpark);
-                        func_006AAE20();
-                        break;
-                    case 1:
-                    case 2:
-                        break;
-                    }
-                    func_006AA100();
-                    advance_item_message_background_uv((ItemMsgBg *)bg);
-                }
-            }
-            if (bg->count != 0) {
-                func_006A9E20((FileBgSprite *)D_006FFB40);
-                p = bg->cur;
-                p[0] = 0xF0000000;
-                p[1] = 0;
-                p[2] = 0;
-                p[3] = 0;
-                flPS2DmaAddQueue(bg->tag[bg->side] & 0x0FFFFFFF, (DmaQueue *)flPs2VIF1Control);
-            }
-        }
-        bg->side ^= 1;
-        bg->cur = bg->buf[bg->side];
-        bg->count = 0;
     }
 }

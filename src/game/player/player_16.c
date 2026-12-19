@@ -10,6 +10,7 @@
 #include "model.h"
 #include "gamedecl.h"
 #include "thing.h"
+#include "hit_shapes.h"
 
 typedef struct {
     f32 v[3];
@@ -39,14 +40,14 @@ typedef struct {
     u8 unk2E;           /* 0x2E */
     u8 unk2F[0x10C - 0x2F];
 } SavedChar;
-extern Slot1468 D_0047F4D0[];
+extern Slot1468 gCharacterModelSlots[];
 #ifdef VERSION_F2
-extern u8 D_004A8180[][0x1F48];
+extern u8 gCharacterMotionSets[][0x1F48];
 #else
-extern u8 D_004A8180[][0x1F44];
+extern u8 gCharacterMotionSets[][0x1F44];
 #endif
 extern f32 D_00712280[];
-extern NpcModelInfo D_006E2490[];
+extern NpcModelInfo gNpcModelTable[];
 extern s8 D_0023AE78[];
 extern u8 D_0023AE80[];
 extern s16 D_006E6ED0[];
@@ -66,18 +67,18 @@ void initialize_custom_actor(DrawObjFull *obj);
 s16 Char_GetHeldWeaponKind(DrawObjFull *obj);
 s32 refresh_actor_b9b_class_from_flags_and_percentage_candidate(DrawObjFull *obj);
 void func_005A5FC0(DrawObjFull *obj);
-u8 select_actor_collision_numeric_mask_by_category_and_session_mode_candidate(DrawObjFull *obj);
 
-/* Resets an active actor's progress and temporary modifiers from its category table and, offline, its AI state. */
+/* Resets an active actor's progress and temporary modifiers from its category table and, offline, its AI state.
+   File 1 only. */
 void reset_active_actor_progression_and_temporary_modifiers_from_runtime_category_table_candidate(DrawObjFull *obj) {
     if (obj->active != 0) {
         obj->unkD2C = -1;
         obj->unkD28 = -1;
-        obj->unkBB0 = D_00712280[obj->unkB98];
-        obj->unkBAC = 0;
-        obj->unkBB6 = 0;
-        obj->unkBB8 = 0;
-        if (is_idle() == 1) {
+        obj->critChance = D_00712280[obj->character];
+        obj->virus = 0;
+        obj->virusHold1 = 0;
+        obj->virusHold2 = 0;
+        if (is_session_offline() == 1) {
             reset_single_actor_ai_session_state_candidate(obj);
         }
     }
@@ -85,124 +86,127 @@ void reset_active_actor_progression_and_temporary_modifiers_from_runtime_categor
 
 /* Sets up actor obj as a character of the given type: its slot's model and parts, health, size, speeds and motions.
    Once the room's actors are set up, only its saved start position is restored.
-   match: the head's part mask loop counts unsigned, and three-float and four-float groups are copied as blocks. */
+   match: the head's part mask loop counts unsigned, and three-float and four-float groups are copied as blocks.
+   Both games. */
 void initialize_or_restore_actor_slot_models(DrawObjFull *obj, u8 kind) {
     u8 slot = obj->kind;
     f32 *p;
     u32 i;
     u32 k;
 
-    if (D_0048BF60.unk2B == 0 || D_0048BF60.unk28 != 0) {
+    if (gGame.unk2B == 0 || gGame.unk28 != 0) {
         obj->active = 1;
         obj->kind = slot;
-        obj->unk6 = slot;
-        obj->unkB98 = kind;
+        obj->index = slot;
+        obj->character = kind;
         obj->type = 0;
         obj->update = Player_Step;
         obj->draw = (void (*)(DrawObjFull *))func_00341EB0;
-        obj->model = (ObjModel *)&D_0047F4D0[obj->kind];
-        obj->unk30 = obj->unkB98;
+        obj->model = (ObjModel *)&gCharacterModelSlots[obj->kind];
+        obj->unk30 = obj->character;
         for (i = 0; i < ((Slot1468 *)obj->model)->nparts; i++) {
             obj->unkF4[i] = 1;
         }
-        if (obj->unk54D != 1) {
+        if (obj->form != 1) {
             obj->unkF4[1] = 0;
-            if (obj->unkBB4 != 0) {
+            if (obj->npcModel != 0) {
                 for (k = 0; k < 32; k++) {
-                    if ((1 << k) & D_006E2490[obj->unkBB4 - 1].hidden) {
+                    if ((1 << k) & gNpcModelTable[obj->npcModel - 1].hidden) {
                         obj->unkF4[k] = 0;
                     }
                 }
             }
         }
-        if (obj->unkBB4 != 0) {
+        if (obj->npcModel != 0) {
             initialize_custom_actor(obj);
         } else {
-            obj->unkB99 = D_0023AE78[obj->unkB98];
+            obj->motionGroup = D_0023AE78[obj->character];
 #ifdef VERSION_F2 /* File 2 has no unkB9A, and its difficulty scales the health */
-            obj->unk546 = D_006E6ED0[obj->unkB98];
+            obj->maxHp = D_006E6ED0[obj->character];
             if (get_session_mode_byte() == 1) {
-                obj->unk546 = obj->unk546 * D_00728450[D_002F88D0[1] & 3];
+                obj->maxHp = obj->maxHp * D_00728450[D_002F88D0[1] & 3];
             }
-            obj->unk544 = obj->unk546;
+            obj->hp = obj->maxHp;
 #else
-            obj->unkB9A = D_0023AE80[obj->unkB98];
-            obj->unk544 = D_006E6ED0[obj->unkB98];
-            obj->unk546 = D_006E6ED0[obj->unkB98];
+            obj->unkB9A = D_0023AE80[obj->character];
+            obj->hp = D_006E6ED0[obj->character];
+            obj->maxHp = D_006E6ED0[obj->character];
 #endif
-            *(Vec3w *)obj->unkB4 = *(Vec3w *)D_006E6CB0[obj->unkB98];
-            obj->unkAA8 = D_006E6D10[obj->unkB98];
-            obj->unkBC4 = 1.0f;
-            obj->unkBC0 = 1.0f;
+            *(Vec3w *)obj->scale = *(Vec3w *)gCharacterScales[obj->character];
+            obj->gravity = D_006E6D10[obj->character];
+            obj->damageScale = 1.0f;
+            obj->walkScale = 1.0f;
         }
         if (D_002F88D0[0] != 0) {
-            obj->unk544 = D_002FC4D0[obj->kind].unkA;
-            obj->unkB9B = D_002FC4D0[obj->kind].unkD;
-            obj->unkC7C = D_002FC4D0[obj->kind].unk2E;
-            obj->unkCA8 = Char_GetHeldWeaponKind(obj);
+            obj->hp = D_002FC4D0[obj->kind].unkA;
+            obj->condition = D_002FC4D0[obj->kind].unkD;
+            obj->handItem = D_002FC4D0[obj->kind].unk2E;
+            obj->weaponKind = Char_GetHeldWeaponKind(obj);
         }
 #ifdef VERSION_F2
         obj->unk550[1] = 0xB;
-        obj->unk552 = 0x15;
+        obj->lookBone = 0x15;
 #endif
         refresh_actor_b9b_class_from_flags_and_percentage_candidate(obj);
-        obj->unkB9C = obj->unkB9B;
+        obj->prevCondition = obj->condition;
         obj->unkA8 = 0;
         obj->unkAC = 0;
         obj->unkB0 = 0;
         obj->motions[0] = D_004BBA40;
-        obj->motions[1] = (u8)obj->unkB99 != 0 ? D_004B7BA0 : D_004B9AF0;
-        obj->motions[2] = D_004A8180[obj->unkB98];
+        obj->motions[1] = (u8)obj->motionGroup != 0 ? D_004B7BA0 : D_004B9AF0;
+        obj->motions[2] = gCharacterMotionSets[obj->character];
         obj->motions2[0] = D_004BBA40;
-        obj->motions2[1] = (u8)obj->unkB99 != 0 ? D_004B7BA0 : D_004B9AF0;
-        obj->motions2[2] = D_004A8180[obj->unkB98];
-        obj->unk524 = 5;
-        obj->unkD8[2] = 0;
-        obj->unkD8[1] = 0;
-        obj->unkD8[0] = 0;
-        obj->unkE4[2] = 0;
-        obj->unkE4[1] = 0;
-        obj->unkE4[0] = 0;
-        obj->unkF0 = 1.0f;
-        obj->unk1A8 = (s32)D_006E7C30[obj->unkB98];
-        p = *D_006E7C50[obj->unkB98];
+        obj->motions2[1] = (u8)obj->motionGroup != 0 ? D_004B7BA0 : D_004B9AF0;
+        obj->motions2[2] = gCharacterMotionSets[obj->character];
+        obj->layerCount = 5;
+        obj->pushLocal[2] = 0;
+        obj->pushLocal[1] = 0;
+        obj->pushLocal[0] = 0;
+        obj->pushWorld[2] = 0;
+        obj->pushWorld[1] = 0;
+        obj->pushWorld[0] = 0;
+        obj->moveScale = 1.0f;
+        obj->unk1A8 = (s32)D_006E7C30[obj->character];
+        p = *D_006E7C50[obj->character];
         *(Vec4f *)obj->unk1AC = *(Vec4f *)p;
         *(Vec4f *)obj->unk1BC = *(Vec4f *)obj->unk1AC;
-        obj->unkCB8 = (s32)*D_006E7C50[obj->unkB98];
+        obj->unkCB8 = (s32)*D_006E7C50[obj->character];
         obj->unkAB0 = D_0023AE88[0];
-        obj->unk1D8 = *D_006E7C70[obj->unkB98];
+        obj->unk1D8 = *D_006E7C70[obj->character];
         obj->unk1DC = obj->unkAEC;
-        obj->unkD90 = 0;
+        obj->pushTime = 0;
 #ifdef VERSION_F2
-        obj->unkD80[0] = 0.0f;
-        obj->unkD80[1] = 0.0f;
-        obj->unkD80[2] = 0.0f;
-        obj->unkD8E = 0;
+        obj->pushStep[0] = 0.0f;
+        obj->pushStep[1] = 0.0f;
+        obj->pushStep[2] = 0.0f;
+        obj->pushTurn = 0;
 #endif
         func_005A5FC0(obj);
-        obj->unk199 = select_actor_collision_numeric_mask_by_category_and_session_mode_candidate(obj);
-    } else if (D_00306590.unk18 == 0) {
+        obj->weight = get_actor_weight(obj);
+    } else if (gOptions.unk18 == 0) {
         func_005A5FC0(obj);
-        if (obj->unkD94[0] != 0.0f || obj->unkD94[1] != 0.0f || obj->unkD94[2] != 0.0f || obj->unkDA0 != 0) {
-            *(Vec3w *)obj->unk38 = *(Vec3w *)obj->unkD94;
-            obj->unk92 = obj->unkDA0;
+        if (obj->startPos[0] != 0.0f || obj->startPos[1] != 0.0f || obj->startPos[2] != 0.0f
+                || obj->startHeading != 0) {
+            *(Vec3w *)obj->pos = *(Vec3w *)obj->startPos;
+            obj->unk92 = obj->startHeading;
         }
 #ifdef VERSION_F2
-        obj->unkD90 = 0;
-        obj->unkD80[0] = 0.0f;
-        obj->unkD80[1] = 0.0f;
-        obj->unkD80[2] = 0.0f;
-        obj->unkD8E = 0;
+        obj->pushTime = 0;
+        obj->pushStep[0] = 0.0f;
+        obj->pushStep[1] = 0.0f;
+        obj->pushStep[2] = 0.0f;
+        obj->pushTurn = 0;
 #endif
     }
-    obj->unkBA4 |= 2;
-    obj->unkBA4 &= ~0xC000;
-    obj->unkCEC = 0;
-    obj->unkCF0 = 0;
-    obj->unkCE8 = -1;
+    obj->flags |= 2;
+    obj->flags &= ~0xC000;
+    obj->fadeStep = 0;
+    obj->fadeTime = 0;
+    obj->fadeColor = -1;
 }
 
-/* Sets the actor's health class (0 to 3) from its flags and its health percentage; returns 0. */
+/* Sets the actor's health class (0 to 3) from its flags and its health percentage; returns 0.
+   Both games. */
 s32 refresh_actor_b9b_class_from_flags_and_percentage_candidate(DrawObjFull *obj) {
     u8 i;
     f32 r;
@@ -210,21 +214,21 @@ s32 refresh_actor_b9b_class_from_flags_and_percentage_candidate(DrawObjFull *obj
     if (obj->type > 1) {
         return 0;
     }
-    if (obj->unkBA0 & 8) {
-        obj->unkB9B = 3;
+    if (obj->status & 8) {
+        obj->condition = 3;
         return 0;
     }
-    if (obj->unkBA0 & 2) {
-        obj->unkB9B = 2;
+    if (obj->status & 2) {
+        obj->condition = 2;
         return 0;
     }
-    r = 100.0f * obj->unk544 / obj->unk546;
+    r = 100.0f * obj->hp / obj->maxHp;
     for (i = 0; i < 2; i++) {
         if (!(r < D_006E6EE0[i])) {
-            obj->unkB9B = i;
+            obj->condition = i;
             return 0;
         }
     }
-    obj->unkB9B = 2;
+    obj->condition = 2;
     return 0;
 }

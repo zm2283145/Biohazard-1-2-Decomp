@@ -15,7 +15,9 @@ extern s32 Inet_interface_status[4];
 
 int Ave_SifBindRpc();
 
-/* Resets the network interface state and binds to the network library's RPC server. */
+/* CpInetInitialize: network layer, initialize.
+   Resets the network interface state and binds to the network library's RPC server.
+   Both games. */
 // src: MH1 0x00235260
 int CpInetInitialize(void) {
     Inet_device_change_flag[0] = 0;

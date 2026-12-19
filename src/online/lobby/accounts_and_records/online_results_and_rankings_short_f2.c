@@ -4,56 +4,62 @@
    renamed and pointed at File 2's own callees and data. The declarations and notes below are that file's. */
 /* NETWK.BIN: short functions of the online results and rankings. */
 #include "capcom/types_4.h"
-extern u8 D_0062E65B[];
-extern s8 D_0062E240[];
-extern s8 D_0062E230[];
+extern u8 gNetFrontAwaitedRequest[];
+extern s8 gNetFrontStep3[];
+extern s8 gNetFront[];
 extern s8 D_0062E242[];
 extern s8 D_006354A2[];
 
-/* Request callbacks: D_0062E230 is the screen (6 ignores late answers), D_0062E65B the request awaited. */
+/* Request callbacks: gNetFront is the screen (6 ignores late answers), gNetFrontAwaitedRequest the request awaited. */
 
-/* The file download's answer (Download_StepFiles in lobby_entry_f2.c): moves its sub-step on. */
-void func_00545B30(void) {
-    if (D_0062E230[0] != 6) {
+/* The file download's answer (Download_StepFiles in lobby_entry_f2.c): moves its sub-step on.
+   File 2 only. */
+void advance_download_sub_step(void) {
+    if (gNetFront[0] != 6) {
         D_006354A2[0] += 1;
     }
 }
 
-/* Request 0xC's answer: moves the screen's step (D_0062E240) on. */
+/* Request 0xC's answer: moves the screen's step (gNetFrontStep3) on.
+   File 2 only. */
 void func_005AA770(void) {
-    if ((D_0062E230[0] != 6) && (D_0062E65B[0] == 0xc)) {
-        D_0062E65B[0] = 0;
-        D_0062E240[0] += 1;
+    if ((gNetFront[0] != 6) && (gNetFrontAwaitedRequest[0] == 0xc)) {
+        gNetFrontAwaitedRequest[0] = 0;
+        gNetFrontStep3[0] += 1;
     }
 }
 
-/* Request 0xE's answer: moves the screen's step on. */
+/* Request 0xE's answer: moves the screen's step on.
+   File 2 only. */
 void func_005AA7C0(void) {
-    if ((D_0062E230[0] != 6) && (D_0062E65B[0] == 0xe)) {
-        D_0062E65B[0] = 0;
-        D_0062E240[0] += 1;
+    if ((gNetFront[0] != 6) && (gNetFrontAwaitedRequest[0] == 0xe)) {
+        gNetFrontAwaitedRequest[0] = 0;
+        gNetFrontStep3[0] += 1;
     }
 }
 
-/* Moves the screen's sub-step (D_0062E242) on. */
-void func_005AE320(void) {
-    if (D_0062E230[0] != 6) {
+/* Moves the screen's sub-step on. File 2 only.
+   File 2 only. */
+void advance_lobby_sub_step(void) {
+    if (gNetFront[0] != 6) {
         D_0062E242[0] += 1;
     }
 }
 
-/* As func_005AA770, for another screen. */
+/* As func_005AA770, for another screen.
+   File 2 only. */
 void func_005D2EA0(void) {
-    if ((D_0062E230[0] != 6) && (D_0062E65B[0] == 0xc)) {
-        D_0062E65B[0] = 0;
-        D_0062E240[0] += 1;
+    if ((gNetFront[0] != 6) && (gNetFrontAwaitedRequest[0] == 0xc)) {
+        gNetFrontAwaitedRequest[0] = 0;
+        gNetFrontStep3[0] += 1;
     }
 }
 
-/* As func_005AA7C0, for another screen. */
+/* As func_005AA7C0, for another screen.
+   File 2 only. */
 void func_005D2EF0(void) {
-    if ((D_0062E230[0] != 6) && (D_0062E65B[0] == 0xe)) {
-        D_0062E65B[0] = 0;
-        D_0062E240[0] += 1;
+    if ((gNetFront[0] != 6) && (gNetFrontAwaitedRequest[0] == 0xe)) {
+        gNetFrontAwaitedRequest[0] = 0;
+        gNetFrontStep3[0] += 1;
     }
 }

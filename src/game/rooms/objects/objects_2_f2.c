@@ -59,14 +59,14 @@ typedef struct {
     void *obj;          /* 0x2C: its thing */
     u8 pad30[0x40 - 0x30];
 } GridObjF2;
-extern u16 D_003065AC[];
+extern u16 gOptionsRoom[];
 
 GridObjF2 *RoomObj_FindById(s8 id);
 void RoomObj_MakeThing(GridObjF2 *o);
 void RoomObj_AddAllCollision(void);
 extern u32 D_24AFCC;
-extern u8 D_00476DD0[];
-extern RoomObjRec D_00395720[];
+extern u8 gPlayers[];
+extern RoomObjRec gRoomObjects[];
 #define D_0039721C (*(s16 *)0x39721C)
 #define D_0039721E (*(s16 *)0x39721E)
 extern u32 D_00396330[][3];
@@ -74,18 +74,20 @@ extern u32 D_00396330[][3];
 s32 func_0068BDF0();
 s32 world_position_to_grid_cell(s32 *out, f32 *pos);
 
-/* The bit of cell z in its word of the grid. */
+/* The bit of cell z in its word of the grid.
+   File 2 only. */
 static inline s32 CellBit(s32 z) {
     return 1 << (z & 0x1F);
 }
 
-/* Empties the occupant mask of every room object record in use. */
+/* Empties the occupant mask of every room object record in use.
+   File 2 only. */
 static inline void Rooms_ClearOccupants(void) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if (D_00395720[i].used != 0) {
-            D_00395720[i].unk19 = 0;
+        if (gRoomObjects[i].used != 0) {
+            gRoomObjects[i].unk19 = 0;
         }
     }
 }
@@ -101,7 +103,8 @@ void func_00688950(RoomObjRec *r);
 
 /* OTHER | 74 words off (144 vs 136) | confidence medium | next: the original uses the EE multiply-add (adda.s / madd.s) for the ten-times terms; the C form has the same value but not the same rounding of the product.
    Builds the two offset quads (four corners each, as integer x and z pairs) around a room grid object: the corner offsets are scaled by the object's
-   size in 50-unit cells, turned by its yaw and added to its position plus the offset tables. */
+   size in 50-unit cells, turned by its yaw and added to its position plus the offset tables.
+   File 2 only. */
 void build_room_grid_object_pair_of_offset_quads_candidate(RoomObjView *obj, s32 (*quadA)[2], s32 (*quadB)[2]) {
     f32 corner[8];
     f32 tableC[4];
@@ -144,7 +147,8 @@ void build_room_grid_object_pair_of_offset_quads_candidate(RoomObjView *obj, s32
 #endif
 
 /* Marks the grid object with the given id as placed and, when it belongs to the current room and has no thing yet,
-   makes its thing; then rebuilds the collision. */
+   makes its thing; then rebuilds the collision.
+   File 2 only. */
 void enable_room_grid_object_by_id_and_rebuild_collision_candidate(s8 id) {
     GridObjF2 *o;
 
@@ -153,20 +157,21 @@ void enable_room_grid_object_by_id_and_rebuild_collision_candidate(s8 id) {
         return;
     }
     o->flags |= 1;
-    if (o->room == D_003065AC[0] && o->obj == NULL) {
+    if (o->room == gOptionsRoom[0] && o->obj == NULL) {
         RoomObj_MakeThing(o);
     }
     RoomObj_AddAllCollision();
 }
 
-/* Returns 1 when a room object is in use, not flagged 2 or 0x40, its limit at 0x24 is not below what func_0068BDF0 reports, and the grid cell of the given position (when it has one) is free in the table at D_00396330; otherwise 0. */
+/* Returns 1 when a room object is in use, not flagged 2 or 0x40, its limit at 0x24 is not below what func_0068BDF0 reports, and the grid cell of the given position (when it has one) is free in the table at D_00396330; otherwise 0.
+   File 2 only. */
 s32 func_0068ABA0(s32 id, f32 *pos, s32 slot) {
     s32 cell[2];
     s32 x;
     s32 z;
     RoomObjRec *r;
 
-    r = &D_00395720[(u8)id & 0x1F];
+    r = &gRoomObjects[(u8)id & 0x1F];
     if (r->used == 0) {
         return 0;
     }
@@ -190,7 +195,8 @@ s32 func_0068ABA0(s32 id, f32 *pos, s32 slot) {
 }
 
 /* Half of byte 0x1E of the room object record at 0xCC0, when the record is in use and its byte 0x19 is set; otherwise
-   0. */
+   0.
+   File 2 only. */
 s8 func_0068AED0(ActorF2 *a) {
     s32 id = ((ActorAltF2 *)a)->unkCC0;
     RoomObjRec *r;
@@ -198,14 +204,15 @@ s8 func_0068AED0(ActorF2 *a) {
     if (id < 0) {
         return 0;
     }
-    r = &D_00395720[id & 0x1F];
+    r = &gRoomObjects[id & 0x1F];
     if (r->used == 0 || r->unk19 == 0) {
         return 0;
     }
     return r->value / 2;
 }
 
-/* Returns the number of the room object record of the current room that covers the grid cell (x, y), or -1 when there is none or the cell lies outside the grid. */
+/* Returns the number of the room object record of the current room that covers the grid cell (x, y), or -1 when there is none or the cell lies outside the grid.
+   File 2 only. */
 s8 func_0068B020(s8 x, s8 y) {
     s32 i;
     RoomObjRec *r;
@@ -217,9 +224,9 @@ s8 func_0068B020(s8 x, s8 y) {
     if (x < 0 || x >= D_0039721C || y < 0 || y >= D_0039721E) {
         return -1;
     }
-    r = D_00395720;
+    r = gRoomObjects;
     for (i = 0; i < 16; i++, r++) {
-        if (r->used != 0 && (r->flags & 1) && r->room == D_003065AC[0]) {
+        if (r->used != 0 && (r->flags & 1) && r->room == gOptionsRoom[0]) {
             x0 = r->unk16;
             x1 = x0 + r->unk1D - 1;
             y0 = r->unk17;
@@ -232,9 +239,10 @@ s8 func_0068B020(s8 x, s8 y) {
     return -1;
 }
 
-/* Clears one player's bit in a room object record, then releases the object when flag 2 is set or no bits are left. */
+/* Clears one player's bit in a room object record, then releases the object when flag 2 is set or no bits are left.
+   File 2 only. */
 void func_0068BB30(u8 id, BitMsg *msg) {
-    RoomObjRec *r = &D_00395720[id & 0x1F];
+    RoomObjRec *r = &gRoomObjects[id & 0x1F];
 
     if (r == NULL || r->used == 0) {
         return;
@@ -246,9 +254,10 @@ void func_0068BB30(u8 id, BitMsg *msg) {
     }
 }
 
-/* Returns byte 5 of a room object's record, 0 when it is not in use. */
+/* Returns byte 5 of a room object's record, 0 when it is not in use.
+   File 2 only. */
 u8 func_0068C420(u8 i) {
-    RoomObjRec *r = &D_00395720[i];
+    RoomObjRec *r = &gRoomObjects[i];
 
     if (r->used == 0) {
         return 0;
@@ -257,9 +266,10 @@ u8 func_0068C420(u8 i) {
 }
 
 /* Puts a room object in use back at rest: clears flags 0x82 and its counters, hands it to func_00688950 when it is in
-   the room we see, and builds the collision of all objects again. */
+   the room we see, and builds the collision of all objects again.
+   File 2 only. */
 void func_0068C460(u8 i) {
-    RoomObjRec *r = &D_00395720[i];
+    RoomObjRec *r = &gRoomObjects[i];
 
     if (r->used != 0) {
         r->flags &= ~0x82;
@@ -267,17 +277,18 @@ void func_0068C460(u8 i) {
         r->unk1C = 0;
         r->unk27 = 0;
         r->unk28 = 0;
-        if ((r->flags & 1) && r->room == D_00306590.unk1C) {
+        if ((r->flags & 1) && r->room == gOptions.room) {
             func_00688950(r);
         }
         RoomObj_AddAllCollision();
     }
 }
 
-/* Rebuilds the room objects' mask of which actors stand in them: clears it on every used record, then sets one bit per flagged actor in the record named by the actor's byte at 0xCC0. */
+/* Rebuilds the room objects' mask of which actors stand in them: clears it on every used record, then sets one bit per flagged actor in the record named by the actor's byte at 0xCC0.
+   File 2 only. */
 void func_0068C4F0(void) {
     RoomObjRec *r;
-    u8 *p = D_00476DD0;
+    u8 *p = gPlayers;
     s32 n;
     u32 count;
     u32 j;
@@ -288,23 +299,24 @@ void func_0068C4F0(void) {
         if (((ActorF2 *)p)->active != 0 && (((ActorF2 *)p)->unkBB8 & 0x01000000)) {
             n = ((ActorAltF2 *)p)->unkCC0;
             if (n > 0) {
-                r = &D_00395720[n & 0x1F];
+                r = &gRoomObjects[n & 0x1F];
                 r->unk19 |= 1 << j;
             }
         }
     }
 }
 
-/* Clears flags 0x82 and the counters of every room object whose room no player is in. */
+/* Clears flags 0x82 and the counters of every room object whose room no player is in.
+   File 2 only. */
 void func_0068C5B0(void) {
     s32 i;
     u32 j;
-    RoomObjRec *r = D_00395720;
+    RoomObjRec *r = gRoomObjects;
 
     for (i = 0; i < 16; i++, r++) {
         if (r->used != 0) {
             for (j = 0; j < D_24AFCC; j++) {
-                if (r->room == ((ActorF2 *)(D_00476DD0 + j * 0x1100))->unk1E2) {
+                if (r->room == ((ActorF2 *)(gPlayers + j * 0x1100))->room) {
                     break;
                 }
             }

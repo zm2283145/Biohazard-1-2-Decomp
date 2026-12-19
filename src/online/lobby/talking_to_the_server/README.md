@@ -62,33 +62,33 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `cnetGet_Login_UserHandle` | Copies a login user's handle name |
 | `cnetGet_Login_UserMiniData` | Copies a login user's mini data |
 | `cnetGet_Login_DecideUserMiniData` | Copies out the details of the player chosen to log in with (the chosen user's entry of the login users) |
-| `func_00558210` | One frame of the lobby connection: takes up to four packets from the socket and runs the requests; 1 when a packet came in |
+| `cnLBS_RecvData` | One frame of the lobby connection: takes up to four packets from the socket and runs the requests; 1 when a packet came in |
 | `cnLBS_Get_ServerMessage` | Copies the server's last message |
 | `cnLBS_RequestPersonalDataChange` | Asks the server to change the player's personal data; cb gets the answer |
 | `_cnet_CallBack_Result_PersonalDataChange` | Burst job 9's callback: the answer to changing or registering the personal data moves the job on |
 | `__cnet_bgProg_RegistPersonalData` | Burst job 9's steps: asks to change the personal data, sends each part of it, then tells the job's callback how it went |
 | `func_005596D0` | Starts burst job 2, which reads what was asked for (val's bits) about every plaza; cb hears each step |
 | `_cnet_RecvFromLbs_AnswerPlazaNumOfPlaza` | The server answers with the number of plazas |
-| `func_005599A0` | Copies out the number of players in a plaza |
+| `Lobby_ReadPlazaJoinedUsers` | Copies out the number of players in a plaza |
 | `_cnet_RecvFromLbs_BothPlazaJoinUser` | The server tells how many users a plaza has |
 | `func_00559DC0` | Refreshes the lobby list: starts burst job 3 for the items the bit mask asks for; the callback gets the result |
 | `_cnet_RecvFromLbs_AnswerLobbyNumOfLobby` | The server answers with the number of lobbies |
-| `func_0055A090` | Joined users of a lobby from its table entry (n - 1) |
+| `Lobby_ReadLobbyJoinedUsers` | Joined users of a lobby from its table entry (n - 1) |
 | `_cnet_RecvFromLbs_BothLobbyJoinUser` | The server tells how many users a lobby has |
 | `func_0055A1D0` | A lobby's status from its table entry (n - 1) |
 | `func_0055A310` | Copies out a lobby's explanation text |
 | `_cnet_RecvFromLbs_AnswerRoomNumOfRoom` | The server answers with the number of rooms |
-| `func_0055A700` | Joined users of a room from its table entry (n - 1) |
+| `Lobby_ReadRoomJoinedUsers` | Joined users of a room from its table entry (n - 1) |
 | `_cnet_RecvFromLbs_BothRoomJoinUser` | The server tells how many users a room has |
 | `cnLBS_Read_PlazaName` | Copies out a room's status byte (the name is wrong and waits for the callers' owner: Capcom's is cnLBS_Get_RoomStatus) |
-| `func_0055A980` | Copies a room's name from its table entry (n - 1) |
-| `func_0055AB90` | Asks the server how full a room is (its five counts); the callback gets the answer |
-| `func_0055B230` | Asks the server to set the property of the room the player made; the callback gets the answer |
+| `Lobby_ReadRoomName` | Copies a room's name from its table entry (n - 1) |
+| `cnLBS_Read_RoomJoinInfo` | Asks the server how full a room is (its five counts); the callback gets the answer |
+| `cnLBS_Set_RoomProperty` | Asks the server to set the property of the room the player made; the callback gets the answer |
 | `cnLBS_Read_RoomRuleCount` | Asks the server how many rules a room has; the callback gets the answer |
 | `cnLBS_Read_RoomNamePermission` | Asks the server whether a room's name may be changed; the callback gets the answer |
 | `cnLBS_Get_LobbyStatus` | Copies out whether a room has a password (the name is wrong and waits for the callers' owner: Capcom's is cnLBS_Get_RoomPasswordInfo) |
 | `_cnet_RecvFromLbs_BothRoomPasswordInfo` | A room's password information from the lobby server: kept in the room's entry (marked received with flag 0x10) and as the last item received |
-| `func_0055BA20` | Copies member idx of the room's list: id, handle name and mini data |
+| `cnLBS_Get_RoomMemberList` | Copies member idx of the room's list: id, handle name and mini data |
 | `_cnet_RecvFromLbs_AnswerRoomMember` | The server's answer with a room's members: reads them and reports to the request's callback |
 | `func_0055BD80` | Asks the server for the caption of one of a room's rules; the callback gets the answer |
 | `func_0055BE00` | Asks the server how many choices one of a room's rules has; the callback gets the answer |
@@ -96,7 +96,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `_cnet_RecvFromLbs_AnswerRoomNumOfRule` | The answer with the number of rules in the room: keeps it and reports to the request's callback |
 | `_cnet_RecvFromLbs_AnswerRuleListHeadWord` | The server's answer with a rule's caption: keeps it in the rule table and reports to the request's callback |
 | `_cnet_RecvFromLbs_AnswerRoomSetFinish` | The server's answer to finishing a new room's settings: gives the result to the request's callback |
-| `func_0055C6A0` | Asks the server how much time a room has left; the callback gets the answer |
+| `Lobby_AskRoomTimeLeft` | Asks the server how much time a room has left; the callback gets the answer |
 | `__cnet_SendReq_RoomRestTime` | Asks how much time the room has left (0x6409); returns the packet's sequence number |
 | `__cnet_CallBack_Result_Plaza_NumOfPlaza` | Burst job 2's callback for the plaza count: moves the job on |
 | `func_0055EDC0` | Copies member idx of the annex's list: id, handle name and mini data |
@@ -149,7 +149,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `_cnet_RecvFromLbs_AnswerPersonalDataRegisted` | The answer to the registration of the personal data: reports the result to the request's callback |
 | `cnLBS_Read_RoomStatus` | Asks for a room's status; cb is the callback |
 | `func_0055B020` | Sends request 0x6501, which leaves the room; cb is the callback |
-| `func_0055B090` | Asks for a room's property; cb is the callback |
+| `cnLBS_Read_RoomProperty` | Asks for a room's property; cb is the callback |
 | `cnLBS_Read_RoomPasswordInfo` | Asks for a room's password information; cb is the callback |
 | `_cnet_RecvFromLbs_AnswerRuleListName` | The name of one choice of a room's rule: stores it in the rule table and marks it received |
 | `func_0055C7C0` | Gives the time the room has left; a is not used |
@@ -252,7 +252,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `_cnet_RecvFromLbs_RequestConnectionPair` | The server asks for the login key: keeps its number and answers with the encoded key and password |
 | `_cnet_RecvFromLbs_RequestFirstData` | The server asks for the login's first data: sends echoes first when the line is to be timed, else the data |
 | `cnLBS_Send_UserMiniData` | Registers the player's mini data with the server |
-| `func_0055F0E0` | Asks the server which users wait to enter a room's match; the callback gets the answer |
+| `cnLBS_Read_MatchEntryJoinUser` | Asks the server which users wait to enter a room's match; the callback gets the answer |
 | `__cnet_bgProg_RoomSetRule` | Burst job 6's steps: sends the new room's name, its password (when there is one and the server allows it) and each rule the server allows to be set, then says ... |
 | `LobbyPkt_TownMsgTo` | Asks for the name of one of a rule's choices (0x6608); returns the packet's sequence number |
 | `__cnet_SendReq_RoomSetPassword` | Sends the new room's password (request 0x660A); returns the packet's sequence number |
@@ -306,7 +306,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `__cnet_SendReq_EchoPacket` | Sends an echo (request 0x600E) and restarts the count until it comes back |
 | `__cnet_Recv_UserIDandHandle` | Reads the users the login server returned, three at most: the id, handle and mini data of each |
 | `_cnet_RecvFromLbs_AnswerPersonalDataChange` | The answer to request 0x6181: reports the result to the request's callback |
-| `func_0055FA80` | Enters the room's match (enter 1) or takes the entry back (enter 0); the callback gets the server's answer |
+| `Lobby_AskMatchEntry` | Enters the room's match (enter 1) or takes the entry back (enter 0); the callback gets the server's answer |
 | `_cnet_RecvFromLbs_MatchBattleCode` | The match's answer 0x6915: keeps its string and asks for the game rule |
 | `_cnet_RecvFromLbs_MatchGameRule` | The match's game rule (0x6914): keeps its string and asks for the game server |
 | `_cnet_RecvFromLbs_AnswerChatMessageTU` | The answer to a chat message to one user: reports the result to the request's callback |
@@ -553,7 +553,7 @@ Drafts that do not match the game yet: `draw_id_and_handle_windows`.
 | `copy_lobby_halfword` | Copies a halfword of the lobby work to D_006294A2 |
 | `Cnet_SendConnPair` | Reads the connection pair from the reply, sends it back and asks for the next step |
 | `Cnet_TakeEcho` | Takes the server's echo, as Monster Hunter's network library does, then answers it |
-| `func_00556290` | Does nothing: an empty function the game keeps |
+| `_cnet_RecvFromLbs_AnswerBillEstimate` | Does nothing: an empty function the game keeps |
 | `Cnet_SendPhone` | Sends the telephone number (cnet) |
 | `func_005565B0` | Does nothing: an empty function the game keeps |
 | `Lbs_SendMatchRecord` | Answers the server's request 0x6138 with the match record |
@@ -649,7 +649,7 @@ Drafts that do not match the game yet: `func_0056B5B0`, `func_0056B6F0`, `func_0
 
 | Function | What it does |
 |---|---|
-| `func_0055A4B0` | Leaves the lobby (request 0x6408); onReply gets the reply |
+| `cnLBS_LobbyExit` | Leaves the lobby (request 0x6408); onReply gets the reply |
 | `cnLBS_Read_RoomCount` | Asks for the number of rooms (request 0x6401); onReply gets the reply |
 | `__cnet_SendReq_MatchEntryUser` | Asks who has entered a room's match; returns the packet's sequence number |
 | `LobbyReq_Level2Name` | Asks how many players are in a room; onReply gets the answer |
@@ -725,18 +725,18 @@ Drafts that do not match the game yet: `func_0056B5B0`, `func_0056B6F0`, `func_0
 
 | Function | What it does |
 |---|---|
-| `func_00561990` | Ends the page poster with success (the same code as MH1's BsPosterQuit) |
+| `BsPosterQuit` | Ends the page poster with success (the same code as MH1's BsPosterQuit) |
 | `func_00561A70` | Waits for the browser's answer: on success keeps the page it points to and goes on a step, else ends the page reader with a failure |
 | `func_00561B10` | Starts reading the page the answer pointed to and goes on a step |
 | `func_00561B50` | Waits for the page to be read; when it says so, moves the page reader to its last stage |
 | `func_00561BB0` | Waits for the browser's answer, then ends the page reader with a failure |
 | `func_00561BF0` | Ends the page reader with success (the same code as MH1's BsPosterQuit) |
 | `func_005616A0` | Runs the page poster's stage (the first of its two step counters) |
-| `func_005616D0` | Starts the page poster: clears the form and goes on to its next stage |
-| `func_00561710` | Runs the step within the page poster's first stage |
-| `func_00561740` | Fills the post's two fields and sends it to its address; when a field or the address is empty, goes to the last stage instead |
+| `BsPosterInit` | Starts the page poster: clears the form and goes on to its next stage |
+| `BsPosterMain` | Runs the step within the page poster's first stage |
+| `BsPoster00_PostData0` | Fills the post's two fields and sends it to its address; when a field or the address is empty, goes to the last stage instead |
 | `func_005619A0` | The browser's mode 2 (the third entry of gBrowserTopModes, the browser's mode table; the page poster is mode 1): runs the current stage of the page reader, a ... |
-| `func_005619D0` | The page reader's first stage: clears D_0023C05C and goes on to its next stage, step 0 |
+| `func_005619D0` | The page reader's first stage: clears gBrowserResult and goes on to its next stage, step 0 |
 | `func_005619F0` | The page reader's second stage: runs its current step |
 | `func_00561A20` | The page reader's first step: asks the browser for the page whose address the browser keeps at offset 0x4F7A0 of its work, then goes on a step |
 

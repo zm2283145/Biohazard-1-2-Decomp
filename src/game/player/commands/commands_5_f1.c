@@ -16,14 +16,15 @@ void Char_TouchZones(DrawObjFull *o, s32 a, s32 b);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 
 /* Runs a zone action and tells the other players, starts standing on control bit 0x10, or on bit 0x20 takes the
-   remembered item and sets off the zones at the player. */
+   remembered item and sets off the zones at the player.
+   File 1 only. */
 s32 route_control_request(DrawObjFull *o) {
     if (Char_DoZoneAction(o, 0)) {
         serialize_actor_state_message_candidate(o, 3);
         return 1;
     }
     if (o->ctrl.pressed & 0x10) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -35,7 +36,7 @@ s32 route_control_request(DrawObjFull *o) {
         return 1;
     }
     if (o->ctrl.pressed & 0x20) {
-        o->unkC82 = o->unkC7F;
+        o->usedSlot = o->useItem;
         Char_TouchZones(o, 1, 6);
         o->act[2] = 1;
     }

@@ -35,12 +35,12 @@ So to read one game's code, read the files with no ending and the files with tha
 
 | What changes with the difficulty | Where |
 |---|---|
-| Which enemies a room gets, and their hit points | [game/enemies/placement/placement_3.c](game/enemies/placement/placement_3.c) |
-| How long an enemy waits between actions | `draw_difficulty_bucket_value` in [game/enemies/common_update/common_update.c](game/enemies/common_update/common_update.c); [game/enemies/targeting/targeting_3.c](game/enemies/targeting/targeting_3.c) |
+| Which enemies a room gets, and their hit points | [game/enemies/placement/placement_enemy_list.c](game/enemies/placement/placement_enemy_list.c) |
+| How long an enemy waits between actions | `EnemySet_StartRandomTimer` in [game/enemies/common_update/common_update.c](game/enemies/common_update/common_update.c); [game/enemies/targeting/targeting_3.c](game/enemies/targeting/targeting_3.c) |
 | The items in a room | [game/items/room_items/room_items.c](game/items/room_items/room_items.c) |
 | How much damage a player takes | `D_006F9BE0` in [game/player/player.c](game/player/player.c) |
 | A player's health (File 2) | [game/player/player_16.c](game/player/player_16.c) |
-| Random amounts by difficulty | `random_content_value_by_difficulty` in [game/game_flow/game_flow.c](game/game_flow/game_flow.c) |
+| How far a lock-pick gets, by difficulty | `Lockpick_RollProgress` in [game/game_flow/flags_and_messages/door_flags.c](game/game_flow/flags_and_messages/door_flags.c) |
 | The difficulty's name on screen | `get_mode_and_difficulty_label` in [engine/text/text.c](engine/text/text.c) |
 
 **Mixing herbs and other items** is in [game/items/inventory/carried_items_and_combining.c](game/items/inventory/carried_items_and_combining.c).

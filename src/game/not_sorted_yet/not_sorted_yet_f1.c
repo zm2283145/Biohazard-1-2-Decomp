@@ -32,7 +32,7 @@ typedef struct HitThing {
     s32 unk138;             /* 0x138 */
     u8 pad13C[4];
     u8 unk140;              /* 0x140: how it was hit: 1 or 2 count as a hard hit */
-    u8 handler;             /* 0x141: its entry in D_006F74F0 */
+    u8 handler;             /* 0x141: its entry in gHitEffects */
     u8 pad142;
     u8 unk143;              /* 0x143: bit 4 raises the alarm */
     u8 pad144[0x544 - 0x144];
@@ -43,7 +43,7 @@ typedef struct HitThing {
     u8 padB20[0xB24 - 0xB20];
     struct HitThing *unkB24;    /* 0xB24: the one that hit it */
     u8 padB28[0xB98 - 0xB28];
-    u8 set;                 /* 0xB98: its entry in D_0071A030 */
+    u8 set;                 /* 0xB98: its entry in gEnemySets */
     u8 padB99[2];
     u8 unkB9B;              /* 0xB9B */
     u8 padB9C[2];
@@ -96,8 +96,8 @@ typedef struct {
     f32 reach;                  /* 0xACC */
 } DoorActor;
 
-extern DoorTrigger *D_0023BD90;
-extern s16 D_0023BD88;
+extern DoorTrigger *gZoneList;
+extern s16 gFreeZoneCount;
 extern u8 D_0023A8F0[];         /* per door shape: its first motion */
 extern u8 D_00470090[];
 extern u8 D_0048BFC4[];
@@ -107,32 +107,36 @@ extern u16 D_0048AFB4[][6];
 extern f32 D_006D7600[][3];
 extern f32 D_006D7630[][3];
 extern f32 D_006D76C0[][3];
-extern u16 D_003065AA[];
+extern u16 gOptionsScenario[];
 void FlagWord_ClearTold(s32 row, s32 bit, s32 col);
-void func_00590B40(s32 a);
+void RoomCamera_SetOverride(s32 a);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 
 #define DOOR_MATRIX(d) ((f32 *)(D_00470090 + ((d)->model << 6) + 0xB20))
 #define DOOR_REACH 168.0f
 
-/* Starts `a` walking through the door whose switch is `doorId`: picks its motion and the offset it starts from by
-   the door's state and shape, and remembers where it began. `opener` 5 is a player opening the door. */
+/* Gives the bits of a flag word that are in the mask. A helper, not a plain `&`: written this way it gives the
+   original's operand order.
+   File 1 only. */
 /* match: a helper, not a plain "&": it gives the original's operand order */
 static inline s32 IsFlagged(u16 set, s32 mask) {
     return set & mask;
 }
 
+/* Starts character `a` walking through the door whose switch is `doorId`: picks its motion and the offset it starts
+   from by the door's state and shape, and remembers where it began. `opener` 5 is a player opening the door.
+   File 1 only. */
 void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
     DoorTrigger *z;
     DoorTrigger *door;
     f32 offset[3]; /* left unset for an actor type above 2, as in the original */
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return;
     }
     door = NULL;
     /* match: the loop advances in each branch, as the original does */
-    z = D_0023BD90;
+    z = gZoneList;
     while (z != NULL) {
         if (z->kind != 0) {
             z = z->next;
@@ -157,44 +161,44 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
             break;
         }
         a->doorModel = door->model;
-        if (a->character == D_0048BF60.unk1D) {
-            D_0048AFB2[D_003065AA[1]][0] |= (u16)(1 << door->id);
+        if (a->character == gGame.playerNo) {
+            D_0048AFB2[gOptionsScenario[1]][0] |= (u16)(1 << door->id);
         }
         switch (door->state) {
         case 0:
-            FlagWord_ClearTold(D_003065AA[1], door->id, 3);
+            FlagWord_ClearTold(gOptionsScenario[1], door->id, 3);
             FlagWord_ClearTold(door->room2, door->id2, 3);
-            if (IsFlagged(D_0048AFB4[D_003065AA[1]][0], 1 << door->id)) {
+            if (IsFlagged(D_0048AFB4[gOptionsScenario[1]][0], 1 << door->id)) {
                 a->reach = DOOR_REACH;
                 a->motion = D_0023A8F0[door->shape] + 0x1F;
-            } else if (opener == 5 && a->character == D_0048BF60.unk1D) {
+            } else if (opener == 5 && a->character == gGame.playerNo) {
                 a->reach = DOOR_REACH;
                 a->motion = D_0023A8F0[door->shape] + 0x1F;
             } else {
                 a->motion = D_0023A8F0[door->shape] + 1;
-                func_00590B40(2);
+                RoomCamera_SetOverride(2);
             }
             break;
         case 1:
-            if (opener == 5 && a->character == D_0048BF60.unk1D) {
+            if (opener == 5 && a->character == gGame.playerNo) {
                 a->reach = DOOR_REACH;
                 a->motion = 0x2F;
             } else {
                 a->reach = DOOR_REACH;
                 a->motion = 0x1A;
-                func_00590B40(2);
+                RoomCamera_SetOverride(2);
             }
             break;
         case 2:
             break;
         case 3:
-            if (opener == 5 && a->character == D_0048BF60.unk1D) {
+            if (opener == 5 && a->character == gGame.playerNo) {
                 a->reach = DOOR_REACH;
                 a->motion = 0x30;
             } else {
                 a->reach = DOOR_REACH;
                 a->motion = 0x29;
-                func_00590B40(2);
+                RoomCamera_SetOverride(2);
             }
             break;
         }
@@ -217,7 +221,7 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
         switch (door->state) {
         case 0:
             if (D_004747C1[door->id * 0x60] != 0 || opener == 5
-                || IsFlagged(D_0048AFB4[D_003065AA[1]][0], 1 << door->id)) {
+                || IsFlagged(D_0048AFB4[gOptionsScenario[1]][0], 1 << door->id)) {
                 a->motion = 7;
                 a->reach = DOOR_REACH;
             } else {
@@ -253,7 +257,7 @@ void func_00550220(u8 opener, s32 doorId, DoorActor *a) {
     a->atDoor = 1;
 }
 u16 random_number(s32 n);
-extern u16 D_003065AA[];
+extern u16 gOptionsScenario[];
 
 /* A player character as the ready-weapon action sees it. */
 typedef struct {
@@ -291,10 +295,10 @@ typedef struct {
     u8 pad6[0x44 - 6];
 } WeaponInfo;
 
-extern WeaponInfo D_006E5940[];
+extern WeaponInfo gWeapons[];
 extern f32 D_006D5700[];
-extern ItemSlot D_003967D0[];
-extern u8 D_0030659C[];
+extern ItemSlot gRoomItems[];
+extern u8 gOptionsHalfRate[];
 s32 Char_CheckZonesAndIdle(ReadyActor *o);
 void Char_SaveStart(ReadyActor *o);
 void Char_TakeOutItem(ReadyActor *o, u8 item);
@@ -312,8 +316,11 @@ void update_local_actor_resource_pose_pitch_candidate(ReadyActor *o, s32 aiming)
         (o)->act[3] = 0; \
         Char_SaveStart(o); \
     } while (0)
-/* The standing ready-weapon action of a player: takes the weapon out, starts the aim, the fire or the reload
-   from the buttons, and counts down the repeat delay. Returns 1 when it started another action. */
+/* The standing ready-weapon action of a player: takes the weapon out, starts the aim, the fire or the reload from
+   the buttons, and counts down the repeat delay. Returns 1 when it started another action.
+   A draft: 16 more instructions in the original (a nop after the step test and an explicit branch after the
+   character test).
+   File 1 only. */
 #ifdef NON_MATCHING /* the first 0x16c bytes match; after that the original has 16 more words: a nop in the delay slot after the act[1] test and an explicit branch after the character == 0 test, which ours folds away */
 s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(ReadyActor *o) {
     s32 character;
@@ -328,7 +335,7 @@ s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(Re
         return 1;
     }
     item = o->item;
-    if (item != 0 && D_003967D0[(u8)item].active == 0) {
+    if (item != 0 && gRoomItems[(u8)item].active == 0) {
         Char_TakeOutItem(o, item);
         o->item = 0;
     }
@@ -351,14 +358,15 @@ s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(Re
     if (o->act[1] == 1 && (character == 5 || character == 1 || character == 0)) {
         switch (o->act[2]) {
         case 0:
-            o->repeat = D_0030659C[0] != 0 ? D_006D5700[character] / 2.0f : D_006D5700[character];
+            o->repeat = gOptionsHalfRate[0] != 0 ? D_006D5700[character] / 2.0f : D_006D5700[character];
             break;
         case 0xB:
             if (character == 1) {
-                if (o->unkBCD != 1 || !(D_006E5940[o->weapon].flags & 0x10000)) {
+                if (o->unkBCD != 1 || !(gWeapons[o->weapon].flags & 0x10000)) {
                     break;
                 }
-            } else if (o->unkBCD != 1 || o->condition >= 2 || !(D_006E5940[o->weapon].flags & 0x800) || D_003967D0[o->item].unk24 == 0) {
+            } else if (o->unkBCD != 1 || o->condition >= 2 || !(gWeapons[o->weapon].flags & 0x800)
+                    || gRoomItems[o->item].count == 0) {
                 break;
             }
             if (o->repeat > 0) {
@@ -378,7 +386,7 @@ s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(Re
         START_ACTION(o, 6);
         return 1;
     default:
-        weapon = &D_006E5940[o->weapon];
+        weapon = &gWeapons[o->weapon];
         if (weapon->kind != 0xC) {
             update_local_actor_resource_pose_pitch_candidate(o, (weapon->flags & 2) ? 1 : 0);
         }
@@ -432,9 +440,10 @@ extern u8 D_00470090[];
 void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);
 void unbind_model_slot_and_clear_external_pose_pointer(s32 slot);
 void request_bank2_sound_remapped(f32 *pos, s32 a);
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 
-/* match: a helper, not a plain sum: it gives the original's operand order */
+/* match: a helper, not a plain sum: it gives the original's operand order
+   File 1 only. */
 static inline f32 Offset(f32 base, f32 by) {
     return base + by;
 }
@@ -465,9 +474,10 @@ typedef struct {
 extern s16 *D_00707390[];       /* per attacker kind: its table by hit code and distance band (value, class) */
 extern s16 D_00700090[];        /* per hit code: its base percentage */
 
-/* Works out the damage value of a hit `rec` from `attacker` on `victim` (scaled by `scale`) and the class of
-   reaction it asks for (0 to 2, written to `reactionOut`). */
-s32 compute_category_and_distance_scaled_contact_value_candidate(ContactActor *attacker, ContactActor *victim,
+/* Works out the damage of a hit `rec` from `attacker` on `victim` (scaled by `scale`) and the class of reaction it
+   asks for (0 to 2, written to `reactionOut`).
+   File 1 only. */
+s32 Hit_ComputeDamage(ContactActor *attacker, ContactActor *victim,
                                                                 ContactRecord *rec, u8 *reactionOut, f32 scale) {
     f32 dist;
     f32 value;
@@ -572,10 +582,12 @@ void route_packed_sound_byte(PoseShot *o, u8 sound);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(PoseShot *o, s32 descriptor, s32 mode);
 void construct_dual_pool_white_transient_light_from_point_surface_query_candidate(f32 *pos);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(PoseShot *o);
-/* Flies a thrown pose effect forward 50 units a frame; when its time runs out or it hits, it picks the descriptor that
-   replaces it (a white flash for 0x6B) or is released. */
+/* Flies a thrown pose effect forward 50 units a frame; when its time runs out or it hits, it is replaced by the
+   effect a table names (a white flash for 0x6B) or is released.
+   A draft: 123 of the original's instructions differ (the loop's early exit and the vector zeroing).
+   File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 123 words off, confidence high: asm read in full; the loop's early exit and the vector zeroing are laid out differently; next: try a pointer walk over the replacement table */
-void advance_fifty_unit_pose_projectile_then_select_contact_replacement_and_release(PoseShot *o) {
+void Shot_FlyStraightThenReplace(PoseShot *o) {
     f32 step[3] = { 0.0f, 0.0f, 0.0f };
     u8 i;
 
@@ -687,15 +699,17 @@ typedef struct {
 extern u8 D_006D6D70[];         /* per zone kind: its motion */
 extern f32 D_006D7740[][3];
 extern f32 D_006D7760[][3];
-extern u16 D_003065AA[];
+extern u16 gOptionsScenario[];
 s32 is_locally_controlled_actor(void *o);
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 void set_missing_session_flag(s32 kind, s32 number);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-/* Hands the one standing in a door's trigger zone its door: the door's id, motion, direction and where to start, and
-   (when it is our own character) raises the zone's session flag once. */
+/* Hands the character standing in a door's zone its door: the door's id, motion, facing and where to start; for
+   this machine's own character it also notes the room it goes to, and raises the zone's flag once.
+   A draft: 42 of the original's instructions differ (the order of the door stores per case).
+   File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 42 words off, confidence high: asm and jump table read in full; the original writes the repeated door-actor stores per case in a different order; next: reorder the four stores of the first switch */
-void collision_proxy_publish_kind_one_interaction_and_optional_room_transition_candidate(ProxyZone *z) {
+void Zone_StartDoorWalkFromKind1(ProxyZone *z) {
     ZoneActor *a = z->who;
     f32 mat[16];
     f32 offset[3];
@@ -708,10 +722,10 @@ void collision_proxy_publish_kind_one_interaction_and_optional_room_transition_c
         a->motion = D_006D6D70[z->kind];
         a->unkABA = 1;
         if (is_locally_controlled_actor(a) != 0) {
-            D_0048BF60.unk35 = z->id2;
-            D_0048BF60.unk37 = 2;
-            D_003065AA[3] = D_003065AA[0];
-            D_003065AA[4] = z->room2;
+            gGame.unk35 = z->id2;
+            gGame.unk37 = 2;
+            gOptionsScenario[3] = gOptionsScenario[0];
+            gOptionsScenario[4] = z->room2;
         }
         break;
     case 1:
@@ -769,7 +783,7 @@ void collision_proxy_publish_kind_one_interaction_and_optional_room_transition_c
         break;
     }
 
-    if (a->type == 0 && a->kind == D_0048BF60.unk1D && z->unk88 == 1) {
+    if (a->type == 0 && a->kind == gGame.playerNo && z->unk88 == 1) {
         z->unk88 = -1;
         set_missing_session_flag((s32)(z->flagRef & 0xF000) >> 12, z->flagRef & 0x1FF);
     }
@@ -817,23 +831,24 @@ typedef struct {
     s32 shape;                  /* 0x54: its entry in D_0023A8F0 */
 } DoorProxyZone;
 
-/* Hands the one standing in a door's trigger zone the door's motion and direction; our own character also marks the
-   door as seen and notes the room it is going to. Others do nothing. */
+/* Hands the character standing in a door's trigger zone the door's motion and facing; this machine's own character
+   also marks the door as seen and notes the room it is going to. Other types do nothing.
+   File 1 only. */
 void DoorZone_TouchPrompt(DoorProxyZone *z) {
     DoorDef *door = z->door;
     DoorZoneActor *a = z->who;
 
     switch (a->type) {
     case 0:
-        if (a->kind != D_0048BF60.unk1D) {
+        if (a->kind != gGame.playerNo) {
             return;
         }
         if (is_locally_controlled_actor(a) != 0) {
-            D_003065AA[3] = D_003065AA[0];
-            D_003065AA[4] = door->room2;
-            D_0048BF60.unk35 = door->id2;
-            D_0048BF60.unk37 = 5;
-            D_0048AFB2[D_003065AA[1]][0] |= (u16)(1 << door->id);
+            gOptionsScenario[3] = gOptionsScenario[0];
+            gOptionsScenario[4] = door->room2;
+            gGame.unk35 = door->id2;
+            gGame.unk37 = 5;
+            D_0048AFB2[gOptionsScenario[1]][0] |= (u16)(1 << door->id);
         }
         a->reach = 168.0f;
         a->motion = D_0023A8F0[z->shape] + 0x1F;
@@ -853,46 +868,47 @@ void DoorZone_TouchPrompt(DoorProxyZone *z) {
     }
     a->doorYaw = (u16)(door->yaw - 0x8000);
     a->doorModel = door->model;
-    if (a->type == 0 && a->kind == D_0048BF60.unk1D && door->call == 1) {
+    if (a->type == 0 && a->kind == gGame.playerNo && door->call == 1) {
         door->call = -1;
         set_missing_session_flag((door->flagRef & 0xF000) >> 12, door->flagRef & 0x1FF);
     }
 }
 
-extern u8 D_0071A000[];
+extern u8 gNetMsg[];
 extern u8 D_006DC780[];
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 s32 is_session_submode_1_or_2();
 void encode_float_xyz(f32 *xyz, u8 *out, s32 a, u8 *b);
-void publish_shared_record_message(Thing *t);
+void Enemy_PublishNetMessage(Thing *t);
 
-/* Records a change to an enemy's set entry (its new room, and for kind 0x33 the position it was last at) in the
-   shared message buffer and publishes it; only in the modes where the session shares actors. */
-void update_actor_record_state_and_optional_type33_payload_candidate(Thing *t, s32 room, s8 kind) {
+/* Records a change to an enemy's set entry (its new room, and for event 0x33 the position it was last at) in the
+   shared message and tells the other players; only in an online game when the enemy is not scripted.
+   File 1 only. */
+void EnemySet_RecordRoomChangeAndTell(Thing *t, s32 room, s8 kind) {
     EnemySet *rec;
     f32 pos[3];
     u8 spare;
 
-    if (is_session_submode_1_or_2() != 0 && t->unkB9C != 1) {
-        D_0071A000[0] = kind;
-        D_0071A000[1] = D_006DC780[kind];
-        D_0071A000[3] = t->set;
-        rec = &D_0071A030[t->set];
+    if (is_session_submode_1_or_2() != 0 && t->scripted != 1) {
+        gNetMsg[0] = kind;
+        gNetMsg[1] = D_006DC780[kind];
+        gNetMsg[3] = t->set;
+        rec = &gEnemySets[t->set];
         pos[0] = rec->pos[0];
         pos[1] = rec->pos[1];
         pos[2] = rec->pos[2];
         switch (kind) {
         case 0x33:
-            D_0071A000[4] = room;
-            D_0071A000[5] = 0;
+            gNetMsg[4] = room;
+            gNetMsg[5] = 0;
             spare = 0;
-            encode_float_xyz(pos, &D_0071A000[6], 0, &spare);
+            encode_float_xyz(pos, &gNetMsg[6], 0, &spare);
             break;
         }
         rec->room = room;
         rec->unk23[1] = 0;
         rec->unk39 = 0;
-        publish_shared_record_message(t);
+        Enemy_PublishNetMessage(t);
     }
 }
 
@@ -933,15 +949,15 @@ typedef struct {
     f32 scale[3];           /* 0x38 */
 } EffectPiece;
 
-void sample_scene_track_group_into_piece_scale_translation_and_angle_channels(JointProgram *p, PieceChannels *out, u16 group, s32 index);
-typedef struct Obj250L Obj250L;
-typedef struct PieceScalePart PieceScalePart;
-void Eff_SamplePieceChannels(Obj250L *e, PieceScalePart *st);
-void sample_texture_offsets(JointProgram *p, EffectPiece *piece, u16 group, s32 index);
-void adjust_child_position_relative_to_camera_candidate(JointProgram *p, EffectPiece *piece, f32 distance);
-/* Fills a piece of a joint effect from the effect's scene track at `index` (counted from 1): its position (with the
-   effect's own offset), colour, angles and scale, shifted to face the camera unless the piece follows its own angles.
-   Returns 1 when it filled the piece. */
+void Effect_SampleTrackPose(JointProgram *p, PieceChannels *out, u16 group, s32 index);
+void Eff_SamplePieceChannels(JointProgram *p, EffectPiece *piece);
+void Effect_SampleTextureOffsets(JointProgram *p, EffectPiece *piece, u16 group, s32 index);
+void Effect_PushPartTowardCamera();
+/* Fills a part of a joint effect from the effect's track at `index` (counted from 1): its position (with the
+   effect's own offset), colour, angles and scale, pushed toward the camera unless the part follows its own angles.
+   Returns 1 when it filled the part.
+   A draft: 109 of the original's instructions differ (the original copies the offset as a doubleword and a word).
+   File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 109 words off, confidence high: asm read in full; the original keeps the piece and program pointers in saved registers and copies the vector as a doubleword and a word; next: copy the offset with a struct assignment */
 s32 apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate(JointProgram *p, EffectPiece *piece, s32 index) {
     PieceChannels ch;
@@ -958,9 +974,9 @@ s32 apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_ca
     for (i = 0; i < 4; i++) {
         ch.angle[i] = 0;
     }
-    sample_scene_track_group_into_piece_scale_translation_and_angle_channels(p, &ch, p->trackGroup, index - 1);
-    Eff_SamplePieceChannels((Obj250L *)p, (PieceScalePart *)piece);
-    sample_texture_offsets(p, piece, p->trackGroup, index - 1);
+    Effect_SampleTrackPose(p, &ch, p->trackGroup, index - 1);
+    Eff_SamplePieceChannels(p, piece);
+    Effect_SampleTextureOffsets(p, piece, p->trackGroup, index - 1);
     if (!(p->matrix != NULL)) {
         offset[0] = ch.translation[0];
         offset[1] = ch.translation[1];
@@ -978,7 +994,7 @@ s32 apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_ca
         piece->pos[0] += p->camOffset[0];
         piece->pos[1] += p->camOffset[1];
         piece->pos[2] += p->camOffset[2];
-        adjust_child_position_relative_to_camera_candidate(p, piece, 20.0f);
+        Effect_PushPartTowardCamera(p, piece, 20.0f);
         piece->pos[0] -= p->camOffset[0];
         piece->pos[1] -= p->camOffset[1];
         piece->pos[2] -= p->camOffset[2];
@@ -1027,16 +1043,20 @@ typedef struct {
 
 extern SceneWork *D_003065F4[];
 extern RoomPair D_006D5240[0x22];
-extern u32 D_0048ADD0[];
+extern u32 gGlobalFlags[];
 extern void *D_0023A7A0[];      /* per kind: the curve channels */
 void *create_callback_task(void *arg, void *fn);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void request_bank1_sound_no_owner(f32 *pos, s32 sound);
 void tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate(void *t);
-/* The first time a player enters one of the listed room pairs, raises its event flag and starts the scene's matrix
-   curve task and sound; returns the kind it started (2 when the pair was already done, 0 when it is not listed). */
+/* The first time a player enters one of the listed room pairs, raises the pair's event flag and starts a task that
+   moves a room model along a curve, with a sound; returns the kind it started (2 when the pair was already done, 0
+   when it is not listed).
+   @bug: when no task can be made the sound call still reads the task's pose through a NULL pointer.
+   A draft: the table-scan loop is laid out differently (2 instructions more).
+   File 1 only. */
 #ifdef NON_MATCHING /* 123 words here against 121: logic and constants match, the table-scan loop does not. The original enters the loop with a jump to its test and keeps the index in a saved register (s2) with the kind in s3; here the compiler drops the first test and puts the index in a temporary, which shifts every register after it. */
-s8 admit_room_pair_policy_once_and_spawn_scene_matrix_text_work_candidate(s8 room, s8 other) {
+s8 Room_StartPairCurveOnce(s8 room, s8 other) {
     CurveSpawn *task;
     u32 i;
     s8 model = -1;
@@ -1055,11 +1075,11 @@ s8 admit_room_pair_policy_once_and_spawn_scene_matrix_text_work_candidate(s8 roo
         return kind;
     }
     bit = 1 << (((s32)i + 0x60) & 0x1F);
-    if ((D_0048ADD0[((s32)i + 0x60) >> 5] & bit) || room != D_003065AA[1]) {
+    if ((gGlobalFlags[((s32)i + 0x60) >> 5] & bit) || room != gOptionsScenario[1]) {
         return 2;
     }
     EvFlag_PutAsOurs((s32)i + 0x60, 1);
-    D_0048ADD0[((s32)i + 0x60) / 32] |= bit;
+    gGlobalFlags[((s32)i + 0x60) / 32] |= bit;
     if (kind >= 2) {
         kind = 0;
     }
@@ -1082,10 +1102,11 @@ typedef struct {
 } Pose16;
 
 extern MoveKey *D_0023B328[2];     /* by move index */
-f32 func_00341850(f32 degrees);
+f32 truncate_float(f32 degrees);
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 
-/* Degrees to the 16-bit turn units, rounded. */
+/* Degrees to the 16-bit turn units, rounded.
+   File 1 only. */
 /* match: the constant in a local and the count in a second one give the original's order and registers. */
 static inline s16 Turn16(u32 deg) {
     f32 turn = 65536.0f;
@@ -1094,12 +1115,13 @@ static inline s16 Turn16(u32 deg) {
     return 0.5f + turn * count / 360.0f;
 }
 
-/* Turns a bound model slot about its vertical axis, 10 degrees less each frame from -12, and writes the matrix back to
-   the slot when the task is released. */
-/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 #pragma push
 #pragma opt_loop_invariants off
-void tick_bound_model_slot_rounded_yaw_task_and_commit_pose_candidate(SlotTask *t) {
+/* Turns a bound room model about its vertical axis (10 degrees less each frame, starting from -12) and writes the
+   matrix back to the model when the task is released.
+   File 1 only. */
+/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
+void Task_TurnRoomModelAboutY(SlotTask *t) {
     f32 rot[16];
     s8 i;
     u8 *base = D_00470090;
@@ -1114,9 +1136,9 @@ void tick_bound_model_slot_rounded_yaw_task_and_commit_pose_candidate(SlotTask *
         bind_model_slot_to_external_pose_and_copy_current_pose(t->slot, t->pose);
         break;
     case 1:
-        for (i = 0; i < D_0030659C[0] + 1; i++) {
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
             angle[0] += angle[1];
-            func_00340310(0, (u16)Turn16((u32)func_00341850(angle[0]) & 0xFFFF), 0, rot);
+            func_00340310(0, (u16)Turn16((u32)truncate_float(angle[0]) & 0xFFFF), 0, rot);
             flmatMul33(t->pose, (f32 *)(base + (t->slot << 6) + 0xB20), rot);
             t->pose[12] = ((f32 *)(base + (t->slot << 6)))[0xB50 / 4];
             t->pose[13] = ((f32 *)(base + (t->slot << 6)))[0xB54 / 4];
@@ -1127,22 +1149,25 @@ void tick_bound_model_slot_rounded_yaw_task_and_commit_pose_candidate(SlotTask *
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
         *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
 #pragma pop
 
-/* match: the sum as a call keeps the matrix height as the first operand. */
+/* match: the sum as a call keeps the matrix height as the first operand.
+   File 1 only. */
 static inline f32 Raised(f32 height, f32 rise) {
     return height + rise;
 }
 
-/* Lifts a bound model slot along keyframes (up and down), ends the task at the last key and releases the slot. */
-/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 #pragma push
 #pragma opt_loop_invariants off
-void tick_bound_model_slot_selected_vertical_curve_task_and_commit_candidate(SlotTask *t) {
+/* Lifts a bound room model along a curve of key frames picked by the task (up and down), ends the task at the last
+   key and releases the model.
+   File 1 only. */
+/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
+void Task_LiftRoomModelByCurve(SlotTask *t) {
     u8 *base = D_00470090;
     MoveKey *key;
     f32 y;
@@ -1158,7 +1183,7 @@ void tick_bound_model_slot_selected_vertical_curve_task_and_commit_candidate(Slo
         bind_model_slot_to_external_pose_and_copy_current_pose(t->slot, t->pose);
         break;
     case 1:
-        for (i = 0, curves = D_0023B328; i < D_0030659C[0] + 1; i++) {
+        for (i = 0, curves = D_0023B328; i < gOptionsHalfRate[0] + 1; i++) {
             key = &curves[t->moveIndex][t->key];
             y = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
             y += key[0].offset;
@@ -1179,7 +1204,7 @@ void tick_bound_model_slot_selected_vertical_curve_task_and_commit_candidate(Slo
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
         *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
@@ -1197,23 +1222,25 @@ typedef struct {
 } DigitEntry;
 
 extern u32 D_003063F8[];        /* the buttons pressed this frame */
-extern u32 D_003063E0[];        /* the buttons pressed, with repeat */
+extern u32 gMenuPad[];        /* the buttons pressed, with repeat */
 extern u32 D_0048C020[];        /* the confirm and cancel buttons */
 extern u8 *D_0070E2A4[];
-s32 DemoCameraRequest(s32 kind, s32 arg);
+void play_bank_sound_default(s32 id, s32 bank);
 void display_indexed_task_message_without_extra_parameter_candidate(s32 msg, u16 color);
 void display_at_most_two_resource_pointer_lines_at_coordinates_candidate(u8 **lines, u16 color, u8 n, s32 x, s32 y);
-void rewrite_code_line(DigitEntry *j);
-void write_four_digit_template_glyphs(DigitEntry *j);
+void CodeEntry_RedrawLine(DigitEntry *j);
+void CodeEntry_WriteGlyphs(DigitEntry *j);
 #ifdef NON_MATCHING /* 106 against 104 instructions, about 68 words differ (the second function has its body written out): the original turns the digit-down and cursor-left tests into a set-less-than plus branch with the subtract in the delay slot, where this compiles a branch-on-greater-than with an empty delay slot (2 extra nops), and the digit address adds its operands in the other order (3 words) */
 /* Reads the pad for a four-digit entry (up and down change the digit under the cursor, left and right move it, one
    button confirms and another cancels to step `cancelStep`), then redraws the digits with `redraw` and shows the
-   message. */
-static void edit_digits(DigitEntry *j, s32 max, s32 cancelStep, s32 msg, void (*redraw)(DigitEntry *)) {
+   message.
+   A draft: 2 more instructions in the original (the digit-down and cursor-left tests).
+   File 1 only. */
+static void CodeEntry_EditDigitsWithRedraw(DigitEntry *j, s32 max, s32 cancelStep, s32 msg, void (*redraw)(DigitEntry *)) {
     s16 *digit;
 
     if (D_003063F8[0] & 0xF) {
-        DemoCameraRequest(0xB, 0);
+        play_bank_sound_default(0xB, 0);
     }
     if (D_003063F8[0] & 1) {
         digit = &j->digit[j->cursor];
@@ -1221,13 +1248,13 @@ static void edit_digits(DigitEntry *j, s32 max, s32 cancelStep, s32 msg, void (*
     } else if (D_003063F8[0] & 2) {
         digit = &j->digit[j->cursor];
         *digit = *digit <= 0 ? (s16)max : *digit - 1;
-    } else if (D_003063E0[0] & 4) {
+    } else if (gMenuPad[0] & 4) {
         j->cursor = j->cursor <= 0 ? 0 : j->cursor - 1;
-    } else if (D_003063E0[0] & 8) {
+    } else if (gMenuPad[0] & 8) {
         j->cursor = j->cursor >= 3 ? 3 : j->cursor + 1;
     } else if (D_0048C020[0] & 0x20) {
         j->step++;
-        DemoCameraRequest(0xC, 0);
+        play_bank_sound_default(0xC, 0);
         return;
     } else if (D_0048C020[0] & 0x10) {
         j->step = cancelStep;
@@ -1237,35 +1264,39 @@ static void edit_digits(DigitEntry *j, s32 max, s32 cancelStep, s32 msg, void (*
     display_at_most_two_resource_pointer_lines_at_coordinates_candidate(D_0070E2A4, 1, 1, 0x50, 0x198);
 }
 
-void edit_four_digit_task_values_and_cursor_from_input_candidate(DigitEntry *j, s32 max, s32 cancelStep, s32 msg) {
+/* The same as CodeEntry_EditDigitsWithRedraw, redrawing with CodeEntry_RedrawLine.
+   File 1 only. */
+void CodeEntry_EditDigitsAndRedrawLine(DigitEntry *j, s32 max, s32 cancelStep, s32 msg) {
     if (D_003063F8[0] & 0xF) {
-        DemoCameraRequest(0xB, 0);
+        play_bank_sound_default(0xB, 0);
     }
     if (D_003063F8[0] & 1) {
         j->digit[j->cursor] = j->digit[j->cursor] >= (s16)max ? 0 : j->digit[j->cursor] + 1;
     } else if (D_003063F8[0] & 2) {
         j->digit[j->cursor] = j->digit[j->cursor] > 0 ? j->digit[j->cursor] - 1 : (s16)max;
-    } else if (D_003063E0[0] & 4) {
+    } else if (gMenuPad[0] & 4) {
         j->cursor = j->cursor <= 0 ? 0 : j->cursor - 1;
-    } else if (D_003063E0[0] & 8) {
+    } else if (gMenuPad[0] & 8) {
         j->cursor = j->cursor >= 3 ? 3 : j->cursor + 1;
     } else if (D_0048C020[0] & 0x20) {
         j->step++;
-        DemoCameraRequest(0xC, 0);
+        play_bank_sound_default(0xC, 0);
         return;
     } else if (D_0048C020[0] & 0x10) {
         j->step = cancelStep;
     }
-    rewrite_code_line(j);
+    CodeEntry_RedrawLine(j);
     display_indexed_task_message_without_extra_parameter_candidate(msg, 1);
     display_at_most_two_resource_pointer_lines_at_coordinates_candidate(D_0070E2A4, 1, 1, 0x50, 0x198);
 }
 
-void edit_four_task_digits_and_cursor_with_repeat_and_confirm_candidate(DigitEntry *j, s32 max, s32 cancelStep, s32 msg) {
+/* The same as CodeEntry_EditDigitsWithRedraw, redrawing with CodeEntry_WriteGlyphs.
+   File 1 only. */
+void CodeEntry_EditDigitsAndWriteGlyphs(DigitEntry *j, s32 max, s32 cancelStep, s32 msg) {
     s16 *digit;
 
     if (D_003063F8[0] & 0xF) {
-        DemoCameraRequest(0xB, 0);
+        play_bank_sound_default(0xB, 0);
     }
     if (D_003063F8[0] & 1) {
         digit = &j->digit[j->cursor];
@@ -1273,18 +1304,18 @@ void edit_four_task_digits_and_cursor_with_repeat_and_confirm_candidate(DigitEnt
     } else if (D_003063F8[0] & 2) {
         digit = &j->digit[j->cursor];
         *digit = *digit <= 0 ? (s16)max : *digit - 1;
-    } else if (D_003063E0[0] & 4) {
+    } else if (gMenuPad[0] & 4) {
         j->cursor = j->cursor <= 0 ? 0 : j->cursor - 1;
-    } else if (D_003063E0[0] & 8) {
+    } else if (gMenuPad[0] & 8) {
         j->cursor = j->cursor >= 3 ? 3 : j->cursor + 1;
     } else if (D_0048C020[0] & 0x20) {
         j->step++;
-        DemoCameraRequest(0xC, 0);
+        play_bank_sound_default(0xC, 0);
         return;
     } else if (D_0048C020[0] & 0x10) {
         j->step = cancelStep;
     }
-    write_four_digit_template_glyphs(j);
+    CodeEntry_WriteGlyphs(j);
     display_indexed_task_message_without_extra_parameter_candidate(msg, 1);
     display_at_most_two_resource_pointer_lines_at_coordinates_candidate(D_0070E2A4, 1, 1, 0x50, 0x198);
 }
@@ -1295,12 +1326,13 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 
 extern MoveKey *D_0023B330;         /* the fixed lift keys */
 
-/* Lifts a bound model slot along the fixed keyframes, sounding 0xAA at the start, ends the task at the last key and
-   releases the slot. */
-/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 #pragma push
 #pragma opt_loop_invariants off
-void tick_bound_model_slot_fixed_vertical_curve_with_audio_aa_candidate(SlotTask *t) {
+/* Lifts a bound room model along a fixed curve of key frames, sounds 170 at the start, ends the task at the last
+   key and releases the model.
+   File 1 only. */
+/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
+void Task_LiftRoomModelWithSound(SlotTask *t) {
     u8 *base = D_00470090;
     MoveKey *key;
     f32 y;
@@ -1316,7 +1348,7 @@ void tick_bound_model_slot_fixed_vertical_curve_with_audio_aa_candidate(SlotTask
         request_bank2_sound_remapped(NULL, 0xAA);
         break;
     case 1:
-        for (i = 0; i < D_0030659C[0] + 1; i++) {
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
             key = &D_0023B330[t->key];
             y = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
             y += key[0].offset;
@@ -1337,7 +1369,7 @@ void tick_bound_model_slot_fixed_vertical_curve_with_audio_aa_candidate(SlotTask
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
         *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
@@ -1346,12 +1378,13 @@ void tick_bound_model_slot_fixed_vertical_curve_with_audio_aa_candidate(SlotTask
 extern MoveKey *D_0023B334;        /* the radian yaw keys */
 void EvFlag_PutAsOurs(s32 id, s32 on);
 
-/* Turns a bound model slot's matrix about the vertical axis along the keyed radian angles; its start raises event flag
-   0x86 and sounds 0xA7, its end writes the matrix back to the slot and releases the task. */
-/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 #pragma push
 #pragma opt_loop_invariants off
-void tick_bound_model_slot_radian_yaw_curve_with_scene_flag_candidate(SlotTask *t) {
+/* Turns a bound room model about its vertical axis along a curve of key angles (in radians); at the start it sets
+   event flag 134 and sounds 167, at the end it writes the matrix back to the model and releases the task.
+   File 1 only. */
+/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
+void Task_TurnRoomModelByCurve(SlotTask *t) {
     f32 rot[16];
     MoveKey *key;
     f32 yaw;
@@ -1370,7 +1403,7 @@ void tick_bound_model_slot_radian_yaw_curve_with_scene_flag_candidate(SlotTask *
         bind_model_slot_to_external_pose_and_copy_current_pose(t->slot, t->pose);
         break;
     case 1:
-        for (i = 0; i < D_0030659C[0] + 1; i++) {
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
             key = &D_0023B334[t->key];
             yaw = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
             yaw += key[0].offset;
@@ -1394,7 +1427,7 @@ void tick_bound_model_slot_radian_yaw_curve_with_scene_flag_candidate(SlotTask *
     case 2:
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
         *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
@@ -1404,9 +1437,14 @@ extern Vec3 D_006D6210;
 extern Vec3 D_006D6220;
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 
-/* Mirrors an enemy's heading across the horizontal line whose direction comes from the given vector. */
-void reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate(HitThing *t, f32 *vec);
-void reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate(HitThing *t, f32 *vec) {
+/* Mirrors an enemy's heading across the horizontal line whose direction comes from the given vector.
+   File 1 only. */
+void Char_BounceHeadingOffWall(HitThing *t, f32 *vec);
+/* Bounces a character's heading off a wall: the wall's direction is the cross product of up and the given normal
+   vector, and the character's forward direction is mirrored across it to give its new heading. Does nothing when
+   the vector is straight up.
+   File 1 only. */
+void Char_BounceHeadingOffWall(HitThing *t, f32 *vec) {
     Vec3 fwd = D_006D6210;
     f32 spare[3] = {0};
     Vec3 up = D_006D6220;
@@ -1448,31 +1486,32 @@ void reflect_entity_yaw_across_horizontal_axis_derived_from_vector_candidate(Hit
     t->yaw = func_00346C50(out, spare);
 }
 
-extern u8 D_003FFCA0[][0xD90];
-s8 sample_first_route_point_with_unrestricted_following_node_candidate(f32 *out, s8 node, s8 scen);
+extern u8 gEnemyPool[][0xD90];
+s8 Enemy_PickRoutePoint(f32 *out, s8 node, s8 scen);
 void func_001AF000(s32 kind, u8 *buf, s32 a, s32 size);
-void apply_record_state_to_entity_when_record_room_matches_candidate(Thing *entity, EnemySet *rec);
+void EnemySet_ApplyToEnemy(Thing *entity, EnemySet *rec);
 
-/* Moves an enemy's set entry to a room and sends where it is (kind 0x33) to the other players; then refreshes the
-   thing the entry is linked to. */
-void send_type33_record_position_event_and_refresh_linked_entity_candidate(EnemySet *rec, s32 room, s32 kind) {
+/* Moves an enemy's set entry to a room and tells the other players where it is (event 0x33); then refreshes the
+   enemy the entry is linked to. Only in an online game when the enemy is not scripted.
+   File 1 only. */
+void EnemySet_MoveToRoomOnline(EnemySet *rec, s32 room, s32 kind) {
     f32 pos[3];
     u8 spare;
 
-    if (is_session_submode_1_or_2() != 0 && rec->unk2B != 1) {
-        if (sample_first_route_point_with_unrestricted_following_node_candidate(pos, room, rec->room) < 0) {
+    if (is_session_submode_1_or_2() != 0 && rec->scripted != 1) {
+        if (Enemy_PickRoutePoint(pos, room, rec->room) < 0) {
             pos[0] = rec->pos[0];
             pos[1] = rec->pos[1];
             pos[2] = rec->pos[2];
         }
-        D_0071A000[0] = 0x33;
-        D_0071A000[1] = 0xE;
-        D_0071A000[3] = rec->index;
+        gNetMsg[0] = 0x33;
+        gNetMsg[1] = 0xE;
+        gNetMsg[3] = rec->index;
         spare = 0;
-        D_0071A000[4] = room;
-        D_0071A000[5] = kind;
-        encode_float_xyz(pos, &D_0071A000[6], 0, &spare);
-        func_001AF000(8, D_0071A000, 0, 4);
+        gNetMsg[4] = room;
+        gNetMsg[5] = kind;
+        encode_float_xyz(pos, &gNetMsg[6], 0, &spare);
+        func_001AF000(8, gNetMsg, 0, 4);
         rec->pos[0] = pos[0];
         rec->pos[1] = pos[1];
         rec->pos[2] = pos[2];
@@ -1480,7 +1519,7 @@ void send_type33_record_position_event_and_refresh_linked_entity_candidate(Enemy
         rec->unk23[1] = kind;
         rec->unk39 = 0;
         if (rec->obj != 0xFF) {
-            apply_record_state_to_entity_when_record_room_matches_candidate((Thing *)D_003FFCA0[rec->obj], rec);
+            EnemySet_ApplyToEnemy((Thing *)gEnemyPool[rec->obj], rec);
         }
     }
 }
@@ -1510,7 +1549,7 @@ typedef struct {
     u8 player;              /* 0x100 */
 } RotaryJob;
 
-extern u8 D_0048BF7D[];
+extern u8 gGamePlayerNo[];
 #define SCENE_BITS ((u32 *)&D_0048AC10)
 extern u32 D_0048ADCC[];
 extern u32 D_00477970[][0x10E0 / 4];
@@ -1529,9 +1568,10 @@ u16 random_number(s32 n);
     j->slot = resolve_resource_byte_id_table32(id); \
     m[0x8A0 + j->slot] &= 0x7F;
 
-/* The three-digit dial lock: picks one of eight codes, turns the dial on the model as the player steps through digits
-   against a time limit, and routes the job on success, failure or cancel. */
-void advance_three_digit_rotary_input_interaction_task_candidate(RotaryJob *job) {
+/* The three-digit dial lock: picks one of eight codes, turns the dial on the model as the player steps through the
+   digits against a time limit (9000 frames), and routes the job on success, failure or cancel.
+   File 1 only. */
+void Job_RunDialLock(RotaryJob *job) {
     RotaryState *j = &job->st;
     u8 *m = D_00470090;
     f32 rot[16];
@@ -1543,7 +1583,8 @@ void advance_three_digit_rotary_input_interaction_task_candidate(RotaryJob *job)
     s32 *dst;
     s32 n;
 
-    if ((D_00477970[D_0048BF7D[0]][0] & 0x20000) || test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
+    if ((D_00477970[gGamePlayerNo[0]][0] & 0x20000)
+            || test_selected_control_lock_byte_or_player_BA0_mask80000_candidate()) {
         job->step = 6;
     }
     switch (job->step) {
@@ -1632,14 +1673,14 @@ void advance_three_digit_rotary_input_interaction_task_candidate(RotaryJob *job)
             display_at_most_two_indexed_resource(0x21, 0x28, 4);
             return;
         }
-        if (D_003063E0[0] & 4) {
+        if (gMenuPad[0] & 4) {
             digit = j->dial - 1;
             j->dial = digit;
             if (digit >= 10) {
                 j->dial = 9;
             }
             request_bank2_sound_remapped(0, 0xBA);
-        } else if (D_003063E0[0] & 8) {
+        } else if (gMenuPad[0] & 8) {
             digit = j->dial + 1;
             j->dial = digit;
             if (digit >= 10) {
@@ -1757,10 +1798,14 @@ typedef struct {
 
 void set_remapped_model_slot_style_word(u8 slot, s32 word);
 void reset_all_128_model_slot_style_words_to_minus_one(void);
-extern u8 D_0048C01A[];
+extern u8 gGameDifficulty[];
 
-void advance_sixteen_bit_grid_toggle_interaction_task_candidate(GridJob *job);
-void advance_sixteen_bit_grid_toggle_interaction_task_candidate(GridJob *job) {
+void Job_RunLightPuzzleB(GridJob *job);
+/* The 4 by 4 light puzzle of Job_RunLightPuzzle with other start patterns, other toggle masks and other event
+   flags (0x1EF and 0x11C when solved). Pad presses move a cursor and flip the lights around it; all 16 lit solves
+   it.
+   File 1 only. */
+void Job_RunLightPuzzleB(GridJob *job) {
     GridState *j = &job->st;
     u8 *m = D_00470090;
     u16 a;
@@ -1772,7 +1817,7 @@ void advance_sixteen_bit_grid_toggle_interaction_task_candidate(GridJob *job) {
     u16 t;
     s16 i;
 
-    if (D_00477970[D_0048BF7D[0]][0] & 0x20000) {
+    if (D_00477970[gGamePlayerNo[0]][0] & 0x20000) {
         job->step = 7;
     }
     if (SCENE_BITS[0x6F] & 0x8000) {
@@ -1839,7 +1884,7 @@ void advance_sixteen_bit_grid_toggle_interaction_task_candidate(GridJob *job) {
         }
         break;
     case 3:
-        i = D_0048C01A[0] * 2;
+        i = gGameDifficulty[0] * 2;
         j->lights = j->sol[(s16)(i + (random_number(0) & 1))];
         a = j->lights;
         if (++job->tick < 0xF) {
@@ -1862,7 +1907,7 @@ void advance_sixteen_bit_grid_toggle_interaction_task_candidate(GridJob *job) {
         j->lights = 0;
         j->before = 0;
         j->cursor = j->mask[j->cell[job->row][job->col]];
-        i = D_0048C01A[0] * 2;
+        i = gGameDifficulty[0] * 2;
         j->lights = j->sol[(s16)(i +(random_number(0) & 1))];
         j->unk48 = j->cursor;
         j->time = 0x384;
@@ -1905,40 +1950,40 @@ void advance_sixteen_bit_grid_toggle_interaction_task_candidate(GridJob *job) {
             request_bank2_sound_remapped(0, 0x9E);
             return;
         }
-        if (D_003063E0[0] & 1) {
+        if (gMenuPad[0] & 1) {
             n = job->row - 1;
             job->row = n;
             if (n <= -1) {
                 job->row = 0;
             } else {
-                DemoCameraRequest(0xB, 0);
+                play_bank_sound_default(0xB, 0);
             }
             j->cursor = j->mask[j->cell[job->row][job->col]];
-        } else if (D_003063E0[0] & 2) {
+        } else if (gMenuPad[0] & 2) {
             n = job->row + 1;
             job->row = n;
             if (n >= 4) {
                 job->row = 3;
             } else {
-                DemoCameraRequest(0xB, 0);
+                play_bank_sound_default(0xB, 0);
             }
             j->cursor = j->mask[j->cell[job->row][job->col]];
-        } else if (D_003063E0[0] & 4) {
+        } else if (gMenuPad[0] & 4) {
             n = job->col - 1;
             job->col = n;
             if (n <= -1) {
                 job->col = 0;
             } else {
-                DemoCameraRequest(0xB, 0);
+                play_bank_sound_default(0xB, 0);
             }
             j->cursor = j->mask[j->cell[job->row][job->col]];
-        } else if (D_003063E0[0] & 8) {
+        } else if (gMenuPad[0] & 8) {
             n = job->col + 1;
             job->col = n;
             if (n >= 4) {
                 job->col = 3;
             } else {
-                DemoCameraRequest(0xB, 0);
+                play_bank_sound_default(0xB, 0);
             }
             j->cursor = j->mask[j->cell[job->row][job->col]];
         }
@@ -1982,7 +2027,7 @@ void advance_sixteen_bit_grid_toggle_interaction_task_candidate(GridJob *job) {
         j->time = left;
         if (left <= 0) {
             job->step = 0xA;
-            DemoCameraRequest(0x9E, 0);
+            play_bank_sound_default(0x9E, 0);
             EvFlag_PutAsOurs(0x1EF, 1);
             EvFlag_PutAsOurs(0x11C, 1);
             return;
@@ -2041,15 +2086,17 @@ void advance_sixteen_bit_grid_toggle_interaction_task_candidate(GridJob *job) {
     }
 }
 
-extern u16 D_003065AC[];
+extern u16 gOptionsRoom[];
 void clear_entity_control_and_assign_category_reset_code_candidate(Thing *t);
-/* Loads a set entry's state into its thing when the entry is in the current room, otherwise clears the thing. */
-void apply_record_state_to_entity_when_record_room_matches_candidate(Thing *t, EnemySet *rec) {
+/* Loads an enemy set entry's state into its enemy when the entry is in the current room (health, posture and the
+   action its type starts in); otherwise hides the enemy and sets its reset code.
+   File 1 only. */
+void EnemySet_ApplyToEnemy(Thing *t, EnemySet *rec) {
     if (t != NULL) {
-        if (rec->room == D_003065AC[0]) {
+        if (rec->room == gOptionsRoom[0]) {
             t->visible = 0;
             t->hp = rec->hp;
-            t->unkBA3 = rec->unk20;
+            t->posture = rec->posture;
             memset(&t->act[0], 0, 4);
             memset(&t->unkC[0], 0, 8);
             switch (t->kind) {

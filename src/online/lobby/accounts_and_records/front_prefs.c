@@ -16,13 +16,13 @@ void *memset(void *, int, unsigned int);
 char *strcpy(char *, const char *);
 #endif
 s32 memcmp(const void *, const void *, u32);
-void ui_sound_play_a(s32, s32);
-void ui_sound_play_b(s32, s32);
-s32 ui_sound_is_idle(void);
+void fade_screen_in(s32, s32);
+void fade_screen_out(s32, s32);
+s32 is_fade_idle(void);
 s32 input_pressed(s32);
 void clear_overlay_callback_pool(void);
-void timeout_counter_reset();
-s32 timeout_counter_tick();
+void start_request_timeout();
+s32 wait_request_or_leave();
 void cnLBS_RegistPersonalData();
 void create_modal_for_tagged_text(u8 kind, void *arg);
 void func_0054EC70();
@@ -33,23 +33,24 @@ void func_0059A740(s32, s32);
 s32 load_lobby_dictionary_into_workspace(void);
 
 /* Saves a copy of the personal data, runs its steps (func_00540FA0) and, if the data changed, sends it to the
-   server; then shows message 0x14 for up to 300 frames and goes on to load the lobby dictionary. */
-void update_prefs_and_rebind_dictionary(NetFrontWork *w) {
+   server; then shows message 0x14 for up to 300 frames and goes on to load the lobby dictionary.
+   Both games. */
+void save_personal_data_and_load_dictionary(NetFrontWork *w) {
     s32 r;
 
     w->unk964 = 1;
-    switch (w->unkF) {
+    switch (w->step2) {
     case 0:
-        w->unkF++;
-        ui_sound_play_b(0, 0xA);
+        w->step2++;
+        fade_screen_out(0, 0xA);
         break;
     case 1:
-        if (ui_sound_is_idle() != 0) {
+        if (is_fade_idle() != 0) {
 #ifdef VERSION_F2
-            w->unkF = 3;
+            w->step2 = 3;
             D_0064A810 = D_008B59E0;
 #else
-            w->unkF++;
+            w->step2++;
             D_0064A810 = D_008B59E0;
             memset(D_0068C4A0, 0, 0x100);
             strcpy(D_0068C4A0, D_005F29D8);
@@ -63,46 +64,46 @@ void update_prefs_and_rebind_dictionary(NetFrontWork *w) {
             break;
         case 1:
         case -1:
-            w->unkF++;
+            w->step2++;
             w->unk963 = 0;
             break;
         }
         break;
     case 3:
         if (memcmp(&D_0064A810, &D_008B59E0, sizeof(NetPersonalData)) != 0) {
-            timeout_counter_reset();
-            w->unkF++;
+            start_request_timeout();
+            w->step2++;
             cnLBS_RegistPersonalData(&D_008B59E0, func_0054EC70);
         } else {
-            w->unkF = 8;
+            w->step2 = 8;
         }
         func_0034AA60();
         break;
     case 4:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 5:
-        w->unkF++;
-        w->unk16 = 0;
+        w->step2++;
+        w->countdown = 0;
         create_modal_for_tagged_text(0x14, w->unk5C8);
-        ui_sound_play_a(0, 0xA);
+        fade_screen_in(0, 0xA);
         break;
     case 6:
-        if (w->unk16++ >= 0x12C || (w->unk16 >= 0x1E && input_pressed(0x30) != 0)) {
-            w->unkF++;
-            ui_sound_play_b(0, 0xA);
+        if (w->countdown++ >= 0x12C || (w->countdown >= 0x1E && input_pressed(0x30) != 0)) {
+            w->step2++;
+            fade_screen_out(0, 0xA);
         }
         break;
     case 7:
-        if (ui_sound_is_idle() != 0) {
-            w->unkF++;
+        if (is_fade_idle() != 0) {
+            w->step2++;
             clear_overlay_callback_pool();
         }
         break;
     case 8:
-        w->unkE = 3;
-        w->unkF = 1;
-        w->unk10 = 0;
+        w->step = 3;
+        w->step2 = 1;
+        w->step3 = 0;
         func_0059A980();
         r = load_lobby_dictionary_into_workspace();
         if (r != 0) {

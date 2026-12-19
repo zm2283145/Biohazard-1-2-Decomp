@@ -12,7 +12,8 @@ s32 actor_action_three_substate_two_flag(void *t);
 s32 actor_action_three_state64_resource_adapter(void *t);
 
 /* Per-frame step of an action: takes a requested motion change, checks the zones, then runs the handler of the action's
-   step. Most steps share func_00567830, which does nothing. */
+   step. Most steps share func_00567830, which does nothing.
+   File 2 only. */
 void func_00567840(MotionActor *t) {
     if (Char_TakeMotionChange(t)) {
         t->unkBBC |= 4;

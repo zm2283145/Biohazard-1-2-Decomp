@@ -2,6 +2,7 @@
 #define ACTOR_F2_H
 
 #include "common.h"
+#include "reloc_record.h"
 
 /* An actor (DrawObjFull) as File 2 lays it out: the members File 2-only code reads, named by offset until their meaning is known. */
 typedef struct ActorF2 {
@@ -13,22 +14,22 @@ typedef struct ActorF2 {
     u8 unk5; /* 0x005 */
     u8 pad006[0x8 - 0x6];
     u8 act[4]; /* 0x008: action, its step and sub-steps */
-    s16 unkC; /* 0x00C */
-    s16 unkE; /* 0x00E */
-    s16 unk10; /* 0x010 */
-    s16 unk12; /* 0x012 */
+    s16 timer0; /* 0x00C */
+    s16 timer1; /* 0x00E */
+    s16 timer2; /* 0x010 */
+    s16 timer3; /* 0x012 */
     u8 pad014[0x18 - 0x14];
     void *update; /* 0x018 */
     void *next; /* 0x01C */
     u8 pad020[0x24 - 0x20];
     void *target; /* 0x024: the player or enemy it goes for */
     u8 pad028[0x32 - 0x28];
-    u8 unk32; /* 0x032 */
-    u8 unk33; /* 0x033 */
-    void *unk34; /* 0x034 */
+    u8 noHitTimer; /* 0x032 */
+    u8 variant; /* 0x033 */
+    void *model; /* 0x034 */
     f32 pos[3]; /* 0x038: position */
     f32 prevPos[3]; /* 0x044: position when the frame began */
-    f32 unk50[16]; /* 0x050: matrix */
+    f32 mtx[16]; /* 0x050: matrix */
     s16 rot[3]; /* 0x090: rotation */
     s16 unk96; /* 0x096 */
     s16 unk98; /* 0x098 */
@@ -46,46 +47,46 @@ typedef struct ActorF2 {
     f32 unkD0; /* 0x0D0 */
     s32 unkD4; /* 0x0D4 */
     u8 pad0D8[0xF0 - 0xD8];
-    f32 unkF0; /* 0x0F0 */
+    f32 moveScale; /* 0x0F0 */
     u8 pad0F4[0x115 - 0xF4];
-    u8 unk115; /* 0x115 */
-    u8 unk116; /* 0x116 */
+    u8 contactFlags; /* 0x115 */
+    u8 touched; /* 0x116 */
     u8 pad117[0x11C - 0x117];
     s32 unk11C; /* 0x11C */
     u8 pad120[0x138 - 0x120];
-    s32 unk138; /* 0x138 */
+    s32 damage; /* 0x138 */
     u8 pad13C[0x13E - 0x13C];
-    u8 unk13E; /* 0x13E */
-    s8 unk13F; /* 0x13F */
-    u8 unk140; /* 0x140 */
-    u8 unk141; /* 0x141 */
+    u8 hitMotion; /* 0x13E */
+    s8 hitPending; /* 0x13F */
+    u8 hitStrength; /* 0x140 */
+    u8 hitKind; /* 0x141 */
     u8 pad142[0x143 - 0x142];
-    u8 unk143; /* 0x143 */
+    u8 hitFlags; /* 0x143 */
     u8 pad144[0x148 - 0x144];
-    u8 unk148; /* 0x148 */
-    u8 unk149; /* 0x149 */
-    u8 unk14A; /* 0x14A */
-    u8 unk14B; /* 0x14B */
+    u8 hitterType; /* 0x148 */
+    u8 hitterIndex; /* 0x149 */
+    u8 hitterOwnerType; /* 0x14A */
+    u8 hitterOwnerIndex; /* 0x14B */
     u8 pad14C[0x154 - 0x14C];
-    f32 unk154[3]; /* 0x154 */
+    f32 wallNormal[3]; /* 0x154 */
     u8 pad160[0x16C - 0x160];
-    u8 unk16C; /* 0x16C */
+    u8 wallFlags; /* 0x16C */
     u8 pad16D[0x170 - 0x16D];
-    f32 unk170; /* 0x170 */
-    u8 unk174; /* 0x174 */
-    u8 unk175; /* 0x175 */
+    f32 floorY; /* 0x170 */
+    u8 floorKind; /* 0x174 */
+    u8 floorSubKind; /* 0x175 */
     u8 pad176[0x198 - 0x176];
-    u8 unk198; /* 0x198 */
-    u8 unk199; /* 0x199 */
+    u8 drawn; /* 0x198 */
+    u8 weight; /* 0x199 */
     u8 pad19A[0x1A8 - 0x19A];
-    s32 unk1A8; /* 0x1A8 */
-    f32 unk1AC[4]; /* 0x1AC */
-    f32 unk1BC[4]; /* 0x1BC */
+    s32 shadowDef; /* 0x1A8 */
+    f32 sphere[4]; /* 0x1AC */
+    f32 prevSphere[4]; /* 0x1BC */
     u8 pad1CC[0x1D8 - 0x1CC];
-    s32 unk1D8; /* 0x1D8 */
+    s32 hitShape; /* 0x1D8 */
     u8 pad1DC[0x1E2 - 0x1DC];
-    u16 unk1E2; /* 0x1E2 */
-    f32 unk1E4; /* 0x1E4 */
+    u16 room; /* 0x1E2 */
+    f32 motionTracks; /* 0x1E4 */
     f32 unk1E8; /* 0x1E8 */
     f32 unk1EC; /* 0x1EC */
     s8 unk1F0; /* 0x1F0 */
@@ -97,34 +98,34 @@ typedef struct ActorF2 {
     s8 unk211; /* 0x211 */
     u16 unk212; /* 0x212: the motion's id */
     u8 pad214[0x4E4 - 0x214];
-    f32 unk4E4[3]; /* 0x4E4 */
+    f32 rootMove[3]; /* 0x4E4 */
     u8 pad4F0[0x518 - 0x4F0];
     s32 unk518; /* 0x518 */
-    void *unk51C; /* 0x51C */
-    s16 unk520; /* 0x520 */
+    void *anims; /* 0x51C */
+    s16 motion; /* 0x520 */
     u8 pad522[0x540 - 0x522];
-    s16 unk540; /* 0x540 */
-    s16 unk542; /* 0x542 */
+    s16 hp; /* 0x540 */
+    s16 maxHp; /* 0x542 */
     s16 unk544; /* 0x544 */
-    u16 unk546; /* 0x546 */
+    u16 moveFlags; /* 0x546 */
     u8 pad548[0x549 - 0x548];
-    u8 unk549; /* 0x549 */
+    u8 form; /* 0x549 */
     u8 pad54A[0x54B - 0x54A];
-    u8 unk54B; /* 0x54B */
+    u8 motionKind; /* 0x54B */
     u8 pad54C[0x54F - 0x54C];
-    u8 unk54F; /* 0x54F */
+    u8 castsShadow; /* 0x54F */
     u8 unk550; /* 0x550 */
     u8 pad551[0xAB8 - 0x551];
-    u8 unkAB8; /* 0xAB8 */
-    u8 unkAB9; /* 0xAB9 */
-    u8 unkABA; /* 0xABA */
+    u8 doorPending; /* 0xAB8 */
+    u8 doorAction; /* 0xAB9 */
+    u8 atDoor; /* 0xABA */
     u8 padABB[0xABC - 0xABB];
-    f32 unkABC[3]; /* 0xABC */
-    s32 unkAC8; /* 0xAC8 */
-    f32 unkACC; /* 0xACC */
-    u8 unkAD0; /* 0xAD0 */
+    f32 standPos[3]; /* 0xABC */
+    s32 standHeading; /* 0xAC8 */
+    f32 walkOn; /* 0xACC */
+    u8 doorId; /* 0xAD0 */
     u8 padAD1[0xAD4 - 0xAD1];
-    u8 unkAD4; /* 0xAD4 */
+    u8 reactionPending; /* 0xAD4 */
     u8 padAD5[0xAEA - 0xAD5];
     s16 unkAEA; /* 0xAEA */
     u8 padAEC[0xB36 - 0xAEC];
@@ -143,7 +144,7 @@ typedef struct ActorF2 {
     u8 padBB6[0xBB8 - 0xBB6];
     u32 unkBB8; /* 0xBB8 */
     u8 padBBC[0xBBD - 0xBBC];
-    u8 unkBBD; /* 0xBBD */
+    u8 noFloor; /* 0xBBD */
     u8 padBBE[0xBBF - 0xBBE];
     u8 unkBBF; /* 0xBBF */
     f32 unkBC0; /* 0xBC0 */
@@ -176,7 +177,7 @@ typedef struct ActorF2 {
     u8 padC08[0xC41 - 0xC08];
     u8 unkC41; /* 0xC41 */
     u8 unkC42; /* 0xC42 */
-    u8 unkC43; /* 0xC43 */
+    u8 targetIndex; /* 0xC43 */
     u8 padC44[0xC47 - 0xC44];
     u8 unkC47; /* 0xC47 */
     u8 unkC48; /* 0xC48 */
@@ -204,7 +205,7 @@ typedef struct ActorF2 {
     u8 padCA3[0xCA8 - 0xCA3];
     s32 unkCA8; /* 0xCA8 */
     u8 padCAC[0xCB0 - 0xCAC];
-    u32 unkCB0; /* 0xCB0 */
+    u32 enemyFlags; /* 0xCB0 */
     u8 padCB4[0xCB6 - 0xCB4];
     u8 unkCB6; /* 0xCB6 */
     u8 unkCB7; /* 0xCB7 */
@@ -220,7 +221,7 @@ typedef struct ActorF2 {
     s16 unkCDE; /* 0xCDE */
     s16 unkCE0; /* 0xCE0 */
     u8 unkCE2; /* 0xCE2 */
-    u8 padCE3[0xCE4 - 0xCE3];
+    u8 unkCE3;                       /* 0xCE3 / 0xCE3 */
     u8 unkCE4; /* 0xCE4 */
     u8 unkCE5; /* 0xCE5 */
     u8 unkCE6; /* 0xCE6 */
@@ -355,7 +356,7 @@ typedef struct ActorF2 {
 /* Members that sit inside members of ActorF2: the kinds that reuse that memory read them through this view (File 2 layout; same actor). */
 typedef struct ActorAltF2 {
     u8 pad000[0xCC - 0x0];
-    f32 unkCC[3]; /* 0x0CC: the speed vector, read as floats */
+    f32 accel[3]; /* 0x0CC: the speed vector, read as floats */
     u8 pad0D8[0x1E2 - 0xD8];
     u8 unk1E2; /* 0x1E2: byte view of the u16 at 0x1E2 */
     u8 pad1E3[0x1F1 - 0x1E3];
@@ -419,6 +420,8 @@ typedef struct {
 
 /* Puts the actor into the given state: when it is not frozen (flag 0x8000000), a change of state restarts its action
    steps, and it is shown. */
+
+/* File 2 only. */
 static inline void ActorF2_EnterState(ActorF2 *a, u8 state) {
     if (!(a->unkBB8 & 0x08000000)) {
         if (a->unkFD3 != state) {
@@ -462,10 +465,10 @@ typedef struct NetRecord {
     u8 pad003[0x7 - 0x3];
     u8 unk7; /* 0x007 */
     u8 pad008[0xC - 0x8];
-    s32 unkC; /* 0x00C */
-    s32 unk10; /* 0x010 */
-    s32 unk14; /* 0x014 */
-    s32 unk18; /* 0x018 */
+    s32 heading; /* 0x00C */
+    s32 posX; /* 0x010 */
+    s32 posY; /* 0x014 */
+    s32 posZ; /* 0x018 */
     s16 unk1C; /* 0x01C */
     u8 pad01E[0x20 - 0x1E];
     u8 unk20; /* 0x020 */
@@ -485,21 +488,14 @@ typedef struct NetRecord {
     u8 unk46; /* 0x046 */
 } NetRecord;
 
-/* A row of the animation speed table at D_006F4DC0, 12 bytes per entry. */
+/* A row of the animation speed table at gEnemySpeeds, 12 bytes per entry. */
 typedef struct {
     f32 speed; /* 0x00 */
     u8 pad4[8];
 } SpeedRow;
 
-/* A record of the relocation table the lookup function returns: a state, a heading and a position. */
-typedef struct {
-    u8 state; /* 0x00 */
-    u8 pad1;
-    u16 yaw; /* 0x02 */
-    s32 pos[3]; /* 0x04 */
-} RelocRecord;
 
-/* A 0x40 byte record of the room object table at D_00395720. */
+/* A 0x40 byte record of the room object table at gRoomObjects. */
 typedef struct {
     s8 used; /* 0x00 */
     u8 room; /* 0x01 */

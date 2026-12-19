@@ -3,8 +3,10 @@
 
 #include "giant_bee.h"
 
-/* Action 1, step 7. Changes to another surface and restores the saved step and motion. */
-void GiantBee_TurnOnSurface(Thing *t) {
+/* Action 1, step 7. Changes to another surface and restores the saved step and motion.
+   File 1 only. */
+#ifdef VERSION_F1
+void GiantBee_ChangeSurfaceStep(Thing *t) {
     GiantBeeWork *bee = (GiantBeeWork *)t;
 
     t->noFloor = 1;
@@ -12,22 +14,22 @@ void GiantBee_TurnOnSurface(Thing *t) {
     case 0:
         t->act[2] = 4;
         t->unkC82 = 1;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 9, 0.0f);
+        GiantBee_PlayMotion(t, 9, 0.0f);
         break;
     case 1:
         t->act[2] = 4;
         t->unkC82 = 1;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 0xA, 0.0f);
+        GiantBee_PlayMotion(t, 0xA, 0.0f);
         break;
     case 2:
         t->act[2] = 5;
         t->unkC82 = 1;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 9, 0.0f);
+        GiantBee_PlayMotion(t, 9, 0.0f);
         break;
     case 3:
         t->act[2] = 6;
         t->unkC82 = 1;
-        select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, 9, 0.0f);
+        GiantBee_PlayMotion(t, 9, 0.0f);
         break;
     case 4:
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
@@ -37,7 +39,7 @@ void GiantBee_TurnOnSurface(Thing *t) {
             t->act[1] = t->act[3];
             t->act[2] = 1;
             t->act[3] = 0;
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, bee->oldMotion, 0.0f);
+            GiantBee_PlayMotion(t, bee->oldMotion, 0.0f);
             activate_actor_animation_track_banks((DrawObjFull *)t);
             build_up_alignment_quaternion_for_one_or_two_modes_candidate(bee->tilt, bee->normal, (s8)t->posture);
             t->tellOthers = 7;
@@ -56,7 +58,7 @@ void GiantBee_TurnOnSurface(Thing *t) {
             } else {
                 t->posture = 1;
             }
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, bee->oldMotion, 0.0f);
+            GiantBee_PlayMotion(t, bee->oldMotion, 0.0f);
             activate_actor_animation_track_banks((DrawObjFull *)t);
             build_up_alignment_quaternion_for_one_or_two_modes_candidate(bee->tilt, bee->normal, (s8)t->posture);
             t->tellOthers = 7;
@@ -75,7 +77,7 @@ void GiantBee_TurnOnSurface(Thing *t) {
             } else {
                 t->posture = 1;
             }
-            select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate(t, bee->oldMotion, 0.0f);
+            GiantBee_PlayMotion(t, bee->oldMotion, 0.0f);
             activate_actor_animation_track_banks((DrawObjFull *)t);
             build_up_alignment_quaternion_for_one_or_two_modes_candidate(bee->tilt, bee->normal, (s8)t->posture);
             t->tellOthers = 7;
@@ -86,4 +88,5 @@ void GiantBee_TurnOnSurface(Thing *t) {
     t->mtx[13] = t->pos[1];
     t->mtx[14] = t->pos[2];
 }
+#endif
 

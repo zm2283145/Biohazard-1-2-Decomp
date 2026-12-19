@@ -7,7 +7,7 @@
 #include "options.h"
 #include "enemy.h"
 
-/* A 12-byte entry of the UI atlas tables (draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate). */
+/* A 12-byte entry of the UI atlas tables (draw_ui_sprites). */
 typedef struct {
     s16 id;
     s8 kind;
@@ -79,7 +79,7 @@ extern MenuState D_00720BE0;
 extern s8 D_00720BA4[];
 extern u8 *D_0023BFB4;
 extern u8 D_0048C024[];
-extern u8 D_0048BF7D[];
+extern u8 gGamePlayerNo[];
 extern FlagsView D_00477974[];
 extern u8 D_00723F95[];
 extern s32 D_00723EB4[];
@@ -88,43 +88,44 @@ extern s32 D_00723EBC[];
 extern s32 D_00723EC0[];
 extern u8 D_0070DE08[];
 
-s32 count_cbyte_ui_descriptors(UiSprite *s);
-void draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(UiSprite *s, s32 n, u32 color);
-void set_font_line_and_advance_size(s32 n);
+s32 count_sprites(UiSprite *s);
+void draw_ui_sprites(UiSprite *s, s32 n, u32 color);
+void set_font_square_size(s32 n);
 void set_active_font_packed_rgba(u32 rgba);
 void set_active_font_cursor_xy(s32 x, s32 y);
 void append_file_icon_sprite(s32 n);
 void enqueue_file_icon_packet(void);
-void func_006B6330(void *a, u8 *src, s32 from, s32 to);
+void decode_message_text_range(void *a, u8 *src, s32 from, s32 to);
 void draw_text_at_cursor(char *s);
 s32 disabled_feature_query_zero(s32 id);
-s32 test_byte_bank_flag_unbounded(u32 n);
+s32 FlagBank_Test(u32 n);
 void flSetRenderState(s32 cmd, u32 arg);
-void publish_combined_render_mode(s32 a, s32 b);
-void ItemMsg_StepBackground(s32 onlySpark);
+void set_blend_mode(s32 a, s32 b);
+void queue_menu_background(s32 n);
 s32 rescache_lookup_current(s32 id);
 f32 Player_GetVirusPercent(void);
 s32 fptodp(f32 v);
 s32 sprintf(void *buf, void *fmt, ...);
 s32 strlen(void *s);
 void *memcpy(void *dst, void *src, u32 n);
-void draw_four_sixteen_pixel_ui_border_rectangles_candidate(void);
+void draw_menu_border(void);
 u8 *func_006AB9D0(s32 id);
-u8 *func_006ABA20(s32 id);
-void func_006AB960(void *src, void *dst);
-void set_active_font_draw_order_word78(s32 n);
-void set_active_font_palette_index_word(s32 n);
-s32 func_006AEF40(void);
-void func_006AE930(void);
-s32 func_006B6C00(void);
-void func_006B69D0(s32 n);
-void DemoCameraRequest(s32 id, s32 bank);
+u8 *copy_special_item_description(s32 id);
+void String_CopyInverted();
+void set_active_font_draw_order(s32 n);
+void set_active_font_palette_index(s32 n);
+s32 close_menu_if_not_usable(void);
+void close_status_menu(void);
+s32 count_found_files(void);
+void open_found_file(s32 n);
+void play_bank_sound_default(s32 id, s32 bank);
 void request_bank_zero_sound_event_zero(void);
 void request_bank_zero_sound_event_one(void);
 void request_bank_zero_sound_event_two(void);
 
 /* Draws the open file's text page: the title, the page counter, then the page body with its line breaks and the
-   <c0> and <c1> colour tags, and the arrows for the neighbouring pages. */
+   <c0> and <c1> colour tags, and the arrows for the neighbouring pages.
+   File 1 only. */
 void draw_file_text_page(void) {
     char line[0x100];
     char text[0x100];
@@ -145,7 +146,7 @@ void draw_file_text_page(void) {
     s32 tx;
     s32 ty;
 
-    if (D_00306590.unk3D == 0) {
+    if (gOptions.unk3D == 0) {
         height = 0x14;
     } else {
         height = 0x12;
@@ -163,19 +164,19 @@ void draw_file_text_page(void) {
     start = entry[0];
     len = end - start;
     if (len < 0x100) {
-        set_active_font_draw_order_word78(-2);
+        set_active_font_draw_order(-2);
         set_active_font_packed_rgba(0x80808080);
-        set_active_font_palette_index_word(0);
-        set_font_line_and_advance_size(height);
+        set_active_font_palette_index(0);
+        set_font_square_size(height);
         set_active_font_cursor_xy(0x90, 0x88);
         sprintf(line, D_0070DDF8, LIST->title);
         draw_text_at_cursor(line);
-        if (D_00306590.unk3D == 0) {
-            set_font_line_and_advance_size(height);
+        if (gOptions.unk3D == 0) {
+            set_font_square_size(height);
             x = 0x1D8;
             y = 0x80;
         } else {
-            set_font_line_and_advance_size(height - 2);
+            set_font_square_size(height - 2);
             x = 0x1D8;
             y = 0x78;
         }
@@ -188,15 +189,15 @@ void draw_file_text_page(void) {
         draw_text_at_cursor(line);
         memcpy(line, (u8 *)(start + (s32)base), len);   /* match: the offset is added first */
         line[len] = 0;
-        set_font_line_and_advance_size(height);
+        set_font_square_size(height);
         tx = 0x80;
-        if (D_00306590.unk3D == 0) {
+        if (gOptions.unk3D == 0) {
             tx = 0x8C;
             ty = 0xB8;
         } else {
             ty = 0xB8;
         }
-        func_006AB960(line, text);
+        String_CopyInverted(line, text);
         set_active_font_cursor_xy(tx, ty);
         set_active_font_packed_rgba(0x80808080);
         src = text;
@@ -238,17 +239,18 @@ void draw_file_text_page(void) {
         *dst = 0;
         draw_text_at_cursor(line);
         if (LIST->page != 0) {
-            draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FF188, 1, -1);
+            draw_ui_sprites(D_006FF188, 1, -1);
         }
         if (LIST->page != LIST->page_count - 1) {
-            draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FF194, 1, -1);
+            draw_ui_sprites(D_006FF194, 1, -1);
         }
     }
 }
 
 /* Draws the file reader page: the frame, then the open file's icon and text, or else up to six names from the
-   text bank at D_0023BFB4 with the selection bars on the chosen row and the scroll arrows. */
-void func_006B66F0(void) {
+   text bank at D_0023BFB4 with the selection bars on the chosen row and the scroll arrows.
+   File 1 only. */
+void draw_file_reader_page(void) {
     UiSprite s;
     u8 text[0x100];
     UiSprite *q;
@@ -262,16 +264,16 @@ void func_006B66F0(void) {
     s32 i;
     s32 count;
 
-    set_font_line_and_advance_size(0x14);
+    set_font_square_size(0x14);
     set_active_font_packed_rgba(0x80808080);
     q = D_006FEAD0;
-    i = count_cbyte_ui_descriptors(q) - 1;
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(q, i, -1);
+    i = count_sprites(q) - 1;
+    draw_ui_sprites(q, i, -1);
     q += i;
     s = *q;
     s.x = D_0023B20C;
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(&s, 1, -1);
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FF060, count_cbyte_ui_descriptors(D_006FF060), -1);
+    draw_ui_sprites(&s, 1, -1);
+    draw_ui_sprites(D_006FF060, count_sprites(D_006FF060), -1);
     if (D_00720BE0.step == 3) {
         append_file_icon_sprite(LIST->unk3108);
         enqueue_file_icon_packet();
@@ -281,7 +283,7 @@ void func_006B66F0(void) {
     p = (s32 *)D_0023BFB4;
     base = (u8 *)p;
     if (p != NULL) {
-        set_font_line_and_advance_size(0x14);
+        set_font_square_size(0x14);
         count = p[0];
         ys = D_006FF160;
         shown = 0;
@@ -290,19 +292,19 @@ void func_006B66F0(void) {
         p++;
         for (; i < count; i++) {
             size = *p;
-            if (disabled_feature_query_zero(0x5B) != 0 || test_byte_bank_flag_unbounded(i) != 0) {
+            if (disabled_feature_query_zero(0x5B) != 0 || FlagBank_Test(i) != 0) {
                 if (shown >= LIST->scroll) {
                     if (shown > LIST->scroll + 5) {
                         break;
                     }
-                    func_006B6330(text, base, p[2], p[3]);
+                    decode_message_text_range(text, base, p[2], p[3]);
                     set_active_font_cursor_xy(0x90, *ys++);
                     draw_text_at_cursor((char *)text);
                     if (shown == LIST->row + LIST->scroll) {
                         for (j = 0; j < 3; j++) {
                             s = D_006FF1B0[j];
                             *py = D_006FF1E0[LIST->row];
-                            draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(&s, 1, -1);
+                            draw_ui_sprites(&s, 1, -1);
                         }
                     }
                 }
@@ -311,17 +313,18 @@ void func_006B66F0(void) {
             p = (s32 *)(base + size);
         }
         if (LIST->scroll != 0) {
-            draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FF170, 1, -1);
+            draw_ui_sprites(D_006FF170, 1, -1);
         }
         if (shown < LIST->count && shown != 0) {
-            draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FF17C, 1, -1);
+            draw_ui_sprites(D_006FF17C, 1, -1);
         }
     }
 }
 
 /* Draws the selected player's virus percentage as sprite digits, unless the player's flag 0x1000 is set or the
-   item message textures are missing. */
-void func_006B7020(void) {
+   item message textures are missing.
+   File 1 only. */
+void Inventory_DrawVirusPercent(void) {
     UiSprite s;
     u8 text[0x20];
     s32 len;
@@ -336,13 +339,13 @@ void func_006B7020(void) {
     s32 pad;
     s8 c;
 
-    if (D_0048C024[0] == 0 && !(D_00477974[D_0048BF7D[0]].flags & 0x1000)) {
+    if (D_0048C024[0] == 0 && !(D_00477974[gGamePlayerNo[0]].flags & 0x1000)) {
         flSetRenderState(0x6C, 1);
         if (D_00723F95[0] == 0) {
-            ItemMsg_StepBackground(1);
+            queue_menu_background(1);
         }
         flSetRenderState(0x6C, 0);
-        publish_combined_render_mode(4, 5);
+        set_blend_mode(4, 5);
         D_00723EB4[0] = rescache_lookup_current(0x2600);
         D_00723EB8[0] = rescache_lookup_current(0x2601);
         D_00723EBC[0] = rescache_lookup_current(0x2602);
@@ -350,7 +353,7 @@ void func_006B7020(void) {
         if (D_00723EB4[0] == 0 || D_00723EB8[0] == 0 || D_00723EBC[0] == 0 || D_00723EC0[0] == 0) {
             return;
         }
-        draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FEDEC, 1, -1);
+        draw_ui_sprites(D_006FEDEC, 1, -1);
         sprintf(text, D_0070DE08, fptodp(Player_GetVirusPercent()));
         len = strlen(text);
         x = 0x214;
@@ -386,7 +389,7 @@ void func_006B7020(void) {
                 *ph = 0x10;
                 *py = 0x198;
             }
-            draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(&s, 1, -1);
+            draw_ui_sprites(&s, 1, -1);
             if (dot == 0) {
                 x += 0xE;
             } else {
@@ -395,14 +398,15 @@ void func_006B7020(void) {
         }
         s.id = 0x31;
         *px = x;
-        draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(&s, 1, -1);
+        draw_ui_sprites(&s, 1, -1);
         flSetRenderState(0x6C, 1);
     }
 }
 
 /* Runs one step of the file reader page: sets the list up (step 0), waits for its entries (1), moves the selection
-   and scrolls after row 5 and opens the chosen file (2), and turns the pages of the open file (3). */
-void func_006B32D0(void) {
+   and scrolls after row 5 and opens the chosen file (2), and turns the pages of the open file (3).
+   File 1 only. */
+void update_file_reader_page(void) {
     u8 *row_ptr;
     s16 *scroll_ptr;
     u32 repeat;
@@ -413,7 +417,7 @@ void func_006B32D0(void) {
     s32 step;
     MenuState *menu = &D_00720BE0;
 
-    if (func_006AEF40() != 1) {
+    if (close_menu_if_not_usable() != 1) {
         step = menu->step;
         if (step == 1 || step == 2) {
             if (menu->pressed & 0x400) {
@@ -433,7 +437,7 @@ void func_006B32D0(void) {
             LIST->unk3074 = 0;
             LIST->unk3075 = 0;
             LIST->row = 0;
-            LIST->count = (u8)func_006B6C00();
+            LIST->count = (u8)count_found_files();
             LIST->scroll = 0;
             menu->step++;
             return;
@@ -443,7 +447,7 @@ void func_006B32D0(void) {
                 break;
             }
             if (menu->pressed & 0x8010) {
-                func_006AE930();
+                close_status_menu();
             }
             break;
         case 2:
@@ -482,20 +486,20 @@ void func_006B32D0(void) {
                 }
             }
             if (menu->pressed & 0x8010) {
-                func_006AE930();
+                close_status_menu();
                 return;
             }
             if (menu->pressed & 0x20) {
                 LIST->page = 0;
                 menu->step++;
-                func_006B69D0(LIST->row + LIST->scroll);
+                open_found_file(LIST->row + LIST->scroll);
                 request_bank_zero_sound_event_zero();
                 return;
             }
             break;
         case 3:
             if (menu->pressed & 0x8000) {
-                func_006AE930();
+                close_status_menu();
                 return;
             }
             if (menu->pressed & 0x10) {
@@ -506,14 +510,14 @@ void func_006B32D0(void) {
             if (menu->repeat & 8) {
                 if (LIST->page != LIST->page_count - 1) {
                     LIST->page++;
-                    DemoCameraRequest(0xA, 0);
+                    play_bank_sound_default(0xA, 0);
                     return;
                 }
             }
             if (menu->repeat & 4) {
                 if (LIST->page != 0) {
                     LIST->page--;
-                    DemoCameraRequest(0xA, 0);
+                    play_bank_sound_default(0xA, 0);
                 }
             }
             break;
@@ -522,8 +526,9 @@ void func_006B32D0(void) {
 }
 
 /* Draws the file list page: the frame, then either the chosen entry's name and description or up to six names of
-   the list from the scroll position with the selection bars and the scroll arrows. */
-void func_006B8670(void) {
+   the list from the scroll position with the selection bars and the scroll arrows.
+   File 1 only. */
+void draw_special_item_list_page(void) {
     UiSprite s;
     UiSprite *q;
     s16 *py;
@@ -534,32 +539,32 @@ void func_006B8670(void) {
     s32 j;
     s16 *ys;
 
-    set_font_line_and_advance_size(0x14);
+    set_font_square_size(0x14);
     set_active_font_packed_rgba(0x80808080);
     q = D_006FEAD0;
-    count = count_cbyte_ui_descriptors(q) - 1;
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(q, count, -1);
+    count = count_sprites(q) - 1;
+    draw_ui_sprites(q, count, -1);
     q += count;
     s = *q;
     s.x = D_0023B20A;
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(&s, 1, -1);
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FF060, count_cbyte_ui_descriptors(D_006FF060), -1);
+    draw_ui_sprites(&s, 1, -1);
+    draw_ui_sprites(D_006FF060, count_sprites(D_006FF060), -1);
     if (D_00720BE0.step == 3) {
         id = LIST->row + LIST->scroll;
         if (disabled_feature_query_zero(0x5B) == 0) {
             id = D_0048BE02[id];
         }
-        set_font_line_and_advance_size(0x14);
+        set_font_square_size(0x14);
         set_active_font_packed_rgba(0x80808080);
         set_active_font_cursor_xy(0x8C, 0x8C);
         draw_text_at_cursor((char *)func_006AB9D0(id));
         set_active_font_cursor_xy(0x8C, 0xB4);
-        draw_text_at_cursor((char *)func_006ABA20(id));
+        draw_text_at_cursor((char *)copy_special_item_description(id));
     } else {
         if (LIST->count == 0) {
             return;
         }
-        set_font_line_and_advance_size(0x14);
+        set_font_square_size(0x14);
         ys = D_006FF160;
         k = 0;
         count = LIST->count;
@@ -577,19 +582,19 @@ void func_006B8670(void) {
                     for (j = 0; j < 3; j++) {
                         s = D_006FF1B0[j];
                         *py = D_006FF1E0[LIST->row];
-                        draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(&s, 1, -1);
+                        draw_ui_sprites(&s, 1, -1);
                     }
                 }
             }
         }
         if (LIST->scroll != 0) {
-            draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FF170, 1, -1);
+            draw_ui_sprites(D_006FF170, 1, -1);
         }
         if (k > 6) {
-            draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(D_006FF17C, 1, -1);
+            draw_ui_sprites(D_006FF17C, 1, -1);
         }
     }
-    draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+    draw_menu_border();
     flSetRenderState(0x6C, 1);
-    publish_combined_render_mode(4, 5);
+    set_blend_mode(4, 5);
 }

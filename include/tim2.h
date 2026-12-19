@@ -49,9 +49,9 @@ typedef struct {
 
 s32 validate_single_picture_tim2_header(Tim2File *tim);
 
-Tim2Picture *walk_tim2_picture_records(Tim2File *tim, s32 index);
-u8 *locate_tim2_first_mip_payload(Tim2File *tim, s32 index, s32 mip);
-u8 *locate_tim2_first_palette(Tim2File *tim, s32 index);
+Tim2Picture *get_tim2_picture_header(Tim2File *tim, s32 index);
+u8 *locate_tim2_mip_pixels(Tim2File *tim, s32 index, s32 mip);
+u8 *locate_tim2_palette(Tim2File *tim, s32 index);
 s32 plTIM2GetMipmapTextureNum(Tim2File *tim, s32 unused);
 s32 plTIM2SetContextFromImage(PixFormat *fmt, Tim2File *tim);
 s32 plTIM2SetPaletteContextFromImage(PixFormat *fmt, Tim2File *tim, s32 unused);

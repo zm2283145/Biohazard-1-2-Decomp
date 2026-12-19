@@ -11,10 +11,11 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
 
 /* Starts the given motion with a blend that fits the actor's action, or ticks its animation when the motion is
-   already playing. */
+   already playing.
+   File 2 only. */
 void switch_actor_60bd20_motion_with_zero_offset_and_state_blend_candidate(Thing *t, s32 motion) {
     f32 blend = 0.0f;
-    s16 cur = t->unk520;
+    s16 cur = t->motion;
 
     if (cur != motion) {
         if (t->act[0] == 1) {

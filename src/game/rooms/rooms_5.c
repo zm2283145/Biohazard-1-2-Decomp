@@ -14,7 +14,7 @@
 
 extern s8 *D_006D8EB0[];
 static s8 *find_route_graph_node_list_by_signed_id_candidate(s8 from, s8 *tbl);
-s8 func_005CCF30(s8 from, s8 to, s8 *tbl, s32 depth, s32 *steps);
+s8 search_room_route(s8 from, s8 to, s8 *tbl, s32 depth, s32 *steps);
 
 extern s8 D_0070E650[];
 
@@ -34,15 +34,16 @@ typedef struct {
     s32 unk40[2];
 } CollGrids;
 
-extern CollGrids D_003938A8;
+extern CollGrids gCollGrids;
 
 /* The next room on the way from room `from` to `to` (scenario table D_006D8EB0): a direct link
-   (3-byte entries, -1 ends) gives its door in *next; else a search (func_005CCF30). -1 when
-   already there. */
+   (3-byte entries, -1 ends) gives its door in *next; else a search (search_room_route). -1 when
+   already there.
+   Both games. */
 s8 lookup_direct_or_recursive_route_neighbor_and_edge_candidate(s8 from, s8 to, s8 *next) {
     /* match: the loop is written with gotos because that form compiles to the original. */
     s32 steps;
-    s8 *tbl = D_006D8EB0[D_003065AA[0]];
+    s8 *tbl = D_006D8EB0[gOptionsScenario[0]];
     s8 *p;
     s8 r;
 
@@ -63,16 +64,17 @@ s8 lookup_direct_or_recursive_route_neighbor_and_edge_candidate(s8 from, s8 to, 
             goto loop;
         }
     }
-    r = func_005CCF30(from, to, tbl, 0, &steps);
+    r = search_room_route(from, to, tbl, 0, &steps);
     *next = steps - 1;
     return r;
 }
 
-/* NOT USED BY FILE 2: its own is in game/rooms/rooms_f2.c. */
+/* NOT USED BY FILE 2: its own is in game/rooms/enemy_set_routes_f2.c. */
 /* Depth-first search of the scenario's route graph from room `from` to `to`: D_0070E650 holds the rooms on the way, so a
    room already on it is not entered again. Gives the neighbour to take next, and in *steps the door to use plus one
-   (0 while nothing is found). */
-s8 func_005CCF30(s8 from, s8 to, s8 *tbl, s32 depth, s32 *steps) {
+   (0 while nothing is found).
+   File 1 only. */
+s8 search_room_route(s8 from, s8 to, s8 *tbl, s32 depth, s32 *steps) {
     s32 i;
     s8 *p;
 
@@ -87,7 +89,7 @@ s8 func_005CCF30(s8 from, s8 to, s8 *tbl, s32 depth, s32 *steps) {
             if (to == p[0]) {
                 *steps = p[1] + 1;
             } else if (depth + 1 < 0x80) {
-                func_005CCF30(p[0], to, tbl, depth + 1, steps);
+                search_room_route(p[0], to, tbl, depth + 1, steps);
             }
         }
         if (*steps != 0) {
@@ -99,7 +101,8 @@ s8 func_005CCF30(s8 from, s8 to, s8 *tbl, s32 depth, s32 *steps) {
 }
 
 /* The byte after the first byte of the first string in list (NULL ends it) that starts with v;
-   NULL when none does. */
+   NULL when none does.
+   Both games. */
 static s8 *find_route_graph_node_list_by_signed_id_candidate(s8 v, s8 *strings) {
     s8 **list = (s8 **)strings;
     s8 *p;
@@ -113,9 +116,10 @@ static s8 *find_route_graph_node_list_by_signed_id_candidate(s8 v, s8 *strings) 
 }
 
 /* Whether the node list of from (in the scenario's route table) names the neighbour id. The callee above is static
-   so that its registers are known here (the original keeps id in a2 across the call). */
+   so that its registers are known here (the original keeps id in a2 across the call).
+   Both games. */
 s32 test_scene_route_node_edges_for_signed_byte_neighbor_candidate(s8 from, s8 id) {
-    s8 *p = find_route_graph_node_list_by_signed_id_candidate(from, D_006D8EB0[D_003065AA[0]]);
+    s8 *p = find_route_graph_node_list_by_signed_id_candidate(from, D_006D8EB0[gOptionsScenario[0]]);
 
     if (p != NULL) {
         for (; p[0] != -1; p += 3) {
@@ -127,7 +131,9 @@ s32 test_scene_route_node_edges_for_signed_byte_neighbor_candidate(s8 from, s8 i
     return 0;
 }
 
-/* Which quarter of its grid-0 cell p is in: +1 in the far half along x, +2 along z. */
+/* Coll_CellQuarter: collision, cell quarter.
+   Which quarter of its grid-0 cell p is in: +1 in the far half along x, +2 along z.
+   Both games. */
 s32 Coll_CellQuarter(const f32 *p) {
     s32 cz;
     f32 dx;
@@ -140,11 +146,11 @@ s32 Coll_CellQuarter(const f32 *p) {
     s32 grid = 0;     /* a variable in the original: the loads keep its order */
 
     r = 0;
-    dz = p[2] - D_003938A8.g[grid].unk14;
-    d = D_003938A8.g[grid].unk4;
+    dz = p[2] - gCollGrids.g[grid].unk14;
+    d = gCollGrids.g[grid].unk4;
     cz = dz / d;
-    w = D_003938A8.g[grid].unk0;
-    dx = p[0] - D_003938A8.g[grid].unk10;
+    w = gCollGrids.g[grid].unk0;
+    dx = p[0] - gCollGrids.g[grid].unk10;
     cx = dx / w;
     if (!(dx < w / 2 + cx * w)) {
         r = 1;
@@ -155,14 +161,16 @@ s32 Coll_CellQuarter(const f32 *p) {
     return r;
 }
 
-/* Whether p is over grid 0. */
+/* Coll_IsOverGrid0: collision, is over grid 0.
+   Whether p is over grid 0.
+   Both games. */
 s32 Coll_IsOverGrid0(const f32 *p) {
     s32 r;
 
-    if (p[0] < D_003938A8.g[0].unk10 || p[2] < D_003938A8.g[0].unk14) {
+    if (p[0] < gCollGrids.g[0].unk10 || p[2] < gCollGrids.g[0].unk14) {
         r = 0;
-    } else if (p[0] < D_003938A8.g[0].unk10 + D_003938A8.g[0].unk0 * D_003938A8.g[0].ny &&
-               p[2] < D_003938A8.g[0].unk14 + D_003938A8.g[0].unk4 * D_003938A8.g[0].nx) {
+    } else if (p[0] < gCollGrids.g[0].unk10 + gCollGrids.g[0].unk0 * gCollGrids.g[0].ny &&
+               p[2] < gCollGrids.g[0].unk14 + gCollGrids.g[0].unk4 * gCollGrids.g[0].nx) {
         r = 1;
     } else {
         r = 0;

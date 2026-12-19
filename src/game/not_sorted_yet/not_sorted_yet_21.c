@@ -28,25 +28,28 @@ extern s32 D_00472D10[];        /* a value per flag */
 
 void initialize_128_room_shared_counter_rows(void);
 
-/* Fills every room's 0x18 entries from the difficulty's table. */
+/* Fills every room's 0x18 entries from the difficulty's table.
+   File 1 only. */
 void initialize_128_room_shared_counter_rows(void) {
     s32 i;
     s32 j;
 
     for (i = 0; i < 128; i++) {
         for (j = 23; j >= 0; j--) {
-            D_00470090.unk2F00[i][j] = D_006E36D0[D_0048C01A[0]].unk8;
+            D_00470090.unk2F00[i][j] = D_006E36D0[gGameDifficulty[0]].unk8;
         }
     }
 }
 
 /* Sets the script variable that entry i of the script's variable map (its header word 0x8004)
-   names. */
+   names.
+   File 1 only. */
 void set_remapped_model_slot_style_word(u8 i, s32 v) {
-    D_004709B0[(*(u8 **)(D_00306590.script + 0x8004))[i]] = v;
+    D_004709B0[(*(u8 **)(gOptions.script + 0x8004))[i]] = v;
 }
 
-/* Clears flag n and its value. */
+/* Clears flag n and its value.
+   Both games. */
 void unbind_model_slot_and_clear_external_pose_pointer(u8 n) {
     D_00472D00[n >> 5] &= ~(1 << (n & 0x1F));
     D_00472D10[n] = 0;

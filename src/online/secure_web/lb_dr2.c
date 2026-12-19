@@ -18,7 +18,8 @@ int is_sjis(CpHttp *http, unsigned char *s, int n);
 void KanjiEuc2SjisEx();
 
 /* State 6: copies the response body into the transfer's buffer, converted to Shift-JIS when asked and the page is not
-   already in it. */
+   already in it.
+   Both games. */
 // src: MH1 0x005DA880
 void http_test_06(CpHttp *http) {
     CpResponse *response;
@@ -59,7 +60,8 @@ void http_test_06(CpHttp *http) {
     http->state = http->state + 1;
 }
 
-/* State 1: parses the request's URL, and the proxy URLs the flags ask for. */
+/* State 1: parses the request's URL, and the proxy URLs the flags ask for.
+   Both games. */
 // src: MH1 0x005D9B20
 void http_test_01(CpHttp *http) {
     int flags;

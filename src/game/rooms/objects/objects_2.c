@@ -87,12 +87,12 @@ typedef struct {
     s32 z;
 } GridXY;               /* a cell of the objects' grid */
 
-extern RoomObj D_00395720[0x20];
-extern ObjGridAll D_00395EA0;
-extern RoomObjType D_00716000[0x20];
+extern RoomObj gRoomObjects[0x20];
+extern ObjGridAll gRoomGrid;
+extern RoomObjType gRoomObjTypes[0x20];
 extern s16 D_00715FC0[0x20];
 extern s16 D_0023BF68;          /* object types */
-extern s8 D_0023BF50;           /* objects are on */
+extern s8 gRoomObjectsActive;           /* objects are on */
 extern s8 D_0023BF44;
 extern ObjModelInfo D_006EF480[];
 extern char D_0070BE60[];   /* "%s/r%03d.sto" */
@@ -123,9 +123,10 @@ s32 RoomObj_GetCell(s32 *xy, f32 *pos);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 s8 RoomObj_ProbeGrid(GridXY *out, f32 *pos);
 
-/* The cells object o takes for its turn: resolve_room_grid_object_rotated by another view of the record, for the drafts here. */
+/* The cells object o takes for its turn: resolve_room_grid_object_rotated by another view of the record, for the drafts here.
+   Both games. */
 static s8 *RoomObj_TurnedCells(RoomObj *o) {
-    return (s8 *)&D_006EF480[D_00716000[(u16)o->type].model] + ((u16)o->unk14 & 3) * 4;
+    return (s8 *)&D_006EF480[gRoomObjTypes[(u16)o->type].model] + ((u16)o->unk14 & 3) * 4;
 }
 
 typedef struct {
@@ -149,16 +150,17 @@ extern s8 D_007160FC[];
 void RoomObj_ClearAll(void);
 void RoomObj_LoadTypes(u16 room);
 
-/* Clears the room objects, their types and the grid. */
+/* Clears the room objects, their types and the grid.
+   File 1 only. */
 void RoomObj_ClearAll(void) {
-    memset(D_00395720, 0, sizeof(D_00395720));
-    memset(&D_00395EA0, 0, sizeof(D_00395EA0));
+    memset(gRoomObjects, 0, sizeof(gRoomObjects));
+    memset(&gRoomGrid, 0, sizeof(gRoomGrid));
     D_0023BF54 = 0;
-    memset(D_00716000, 0, sizeof(D_00716000));
+    memset(gRoomObjTypes, 0, sizeof(gRoomObjTypes));
     memset(D_00715FC0, -1, sizeof(D_00715FC0));
     D_0023BF68 = 0;
-    D_0023BF50 = 0;
-    D_0023BF4C = 0;
+    gRoomObjectsActive = 0;
+    gRoomObjectsPlaced = 0;
     D_0023BF44 = 0;
 }
 
@@ -176,7 +178,7 @@ s16 type;
         return NULL;
     }
     for (i = 1; i < 32; i++) {
-        o = &D_00395720[i];
+        o = &gRoomObjects[i];
         if (o->active == 0) {
             memset(o, 0, sizeof(RoomObj));
             o->active = 1;
@@ -196,7 +198,8 @@ s16 type;
 #pragma optimization_level 4
 
 /* Makes the room object of placement s: its cell, heading, size (the type's, or with flag 4 its
-   own, as type 0x1F) and flags. */
+   own, as type 0x1F) and flags.
+   File 1 only. */
 RoomObj *RoomObj_Place(RoomObjSpot *s) {
     u16 type;
     RoomObj *o;
@@ -218,25 +221,26 @@ RoomObj *RoomObj_Place(RoomObjSpot *s) {
     if (s->flags & 4) {
         memcpy(o->unk1F, s->size, 3);
     } else {
-        memcpy(o->unk1F, D_006EF480[D_00716000[type].model].size, 3);
+        memcpy(o->unk1F, D_006EF480[gRoomObjTypes[type].model].size, 3);
     }
-    if (D_00716000[type].unk1 == 0) {
+    if (gRoomObjTypes[type].unk1 == 0) {
         o->unk1F[1] = 7;
     }
-    o->flags |= D_00716000[type].flags;
-    o->unk22 = D_00716000[type].unk4;
+    o->flags |= gRoomObjTypes[type].flags;
+    o->unk22 = gRoomObjTypes[type].unk4;
     return o;
 }
 
 #pragma pop
 
-/* The room's objects when the room starts. */
+/* The room's objects when the room starts.
+   File 1 only. */
 void RoomObj_SetUpRoom(void) {
     s32 i;
     RoomObj *o;
 
     func_005E8600();
-    for (i = 0, o = D_00395720; i < 32; i++, o++) {
+    for (i = 0, o = gRoomObjects; i < 32; i++, o++) {
         if (o->active == 0) {
             continue;
         }
@@ -249,35 +253,37 @@ void RoomObj_SetUpRoom(void) {
         o->unk1C = 0;
         o->unk1D = 0;
         o->unk1E = 0;
-        if (D_0023BF50 != 0 && (o->flags & 1) && (u8)o->unk1 == D_00306590.unk1C) {
+        if (gRoomObjectsActive != 0 && (o->flags & 1) && (u8)o->unk1 == gOptions.room) {
             RoomObj_MakeThing(o);
             RoomObj_AddCollision(o);
-            D_0023BF4C++;
+            gRoomObjectsPlaced++;
         }
     }
 }
 
-/* Resets the room's objects, loads their types for the current room and loads their placements. */
+/* Resets the room's objects, loads their types for the current room and loads their placements.
+   File 1 only. */
 void func_0067B2C0(void) {
     RoomObj_ClearAll();
-    RoomObj_LoadTypes(D_00306590.scenario);
+    RoomObj_LoadTypes(gOptions.scenario);
     D_007160FA[0] = 0;
     D_007160F9[0] = 4;
     D_007160FC[0] = 0;
     RoomObj_LoadPlacements();
 }
 
-/* Loads the room's placements (r%03d.sto: {2, n, n spots of 0x10}). */
+/* Loads the room's placements (r%03d.sto: {2, n, n spots of 0x10}).
+   File 1 only. */
 void RoomObj_LoadPlacements(void) {
     char name[0x40];
-    s32 *buf = (s32 *)D_00306590.unk4C;
+    s32 *buf = (s32 *)gOptions.workMemory;
     s32 size;
     s32 n;
     s32 i;
     RoomObjSpot *spot;
 
-    if (D_00306590.unk17 == 0) {
-        sprintf(name, D_0070BE60, D_0070BE70, D_00306590.scenario);
+    if (gOptions.useArchives == 0) {
+        sprintf(name, D_0070BE60, D_0070BE70, gOptions.scenario);
         if ((size = flFileLength(name)) == 0) {
             return;
         }
@@ -285,7 +291,7 @@ void RoomObj_LoadPlacements(void) {
             return;
         }
     } else {
-        sprintf(name, D_0070BE88, D_00306590.scenario);
+        sprintf(name, D_0070BE88, gOptions.scenario);
         if (read_room_file(name, buf) == 0) {
             return;
         }
@@ -300,16 +306,17 @@ void RoomObj_LoadPlacements(void) {
     }
 }
 
-/* Types: {?, n, offset of n types, offset of n s16}. */
+/* Types: {?, n, offset of n types, offset of n s16}.
+   File 1 only. */
 void RoomObj_LoadTypes(u16 room) {
     char name[0x40];
     s32 size;
     s32 n;
-    s32 *p = (s32 *)D_00306590.unk4C;
+    s32 *p = (s32 *)gOptions.workMemory;
     s32 off;
     s32 *buf;
 
-    if (D_00306590.unk17 == 0) {
+    if (gOptions.useArchives == 0) {
         sprintf(name, D_0070BEA0, room);
         if ((size = flFileLength(name)) == 0) {
             return;
@@ -328,14 +335,15 @@ void RoomObj_LoadTypes(u16 room) {
     D_0023BF68 = n;
     p += 2;
     if ((off = *p++) != 0) {
-        memcpy(D_00716000, (u8 *)buf + off, n * 8);
+        memcpy(gRoomObjTypes, (u8 *)buf + off, n * 8);
     }
     if ((off = *p++) != 0) {
         memcpy(D_00715FC0, (u8 *)buf + off, n * 2);
     }
 }
 
-/* A new thing for a room object of type. */
+/* A new thing for a room object of type.
+   File 1 only. */
 ItemObj *RoomObj_NewThing(u16 type) {
     RoomObjFns fns = D_006E57F0;
     ItemObj *o;
@@ -344,11 +352,11 @@ ItemObj *RoomObj_NewThing(u16 type) {
         return NULL;
     }
     o->active = 1;
-    o->unk1 = 0;
+    o->modelLoaded = 0;
     o->unk2 = 8;
     o->id = type;
     o->unk4 = 2;
-    o->update = fns.fn[D_00716000[type].unk2[1]];
+    o->update = fns.fn[gRoomObjTypes[type].unk2[1]];
     o->draw = D_00341EB0;
     o->model = (u8)D_00715FC0[type];
     o->flags = 0;
@@ -366,7 +374,8 @@ ItemObj *RoomObj_NewThing(u16 type) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/rooms/objects/objects_11_f2.c. */
-/* Makes room object o's thing, turned and set up. */
+/* Makes room object o's thing, turned and set up.
+   File 1 only. */
 ItemObj *RoomObj_MakeThing(RoomObj *r) {
     ItemObj *o;
     u8 k;
@@ -383,7 +392,7 @@ ItemObj *RoomObj_MakeThing(RoomObj *r) {
     o->flags = r->flags;
     o->index = r->index;
     if (o->flags & 8) {
-        o->unk1 = 0;
+        o->modelLoaded = 0;
         k = resolve_resource_byte_id_table32(o->model);
         D_00470930[k] = 1;
         if (k != 0xFF) {
@@ -396,6 +405,7 @@ ItemObj *RoomObj_MakeThing(RoomObj *r) {
     return o;
 }
 
+/* Both games. */
 void build_room_grid_object_pair_of_offset_quads_candidate(RoomObj *o, s32 (*quadA)[2], s32 (*quadB)[2]) {
     Vec3 off;
     Vec3 pos;
@@ -435,7 +445,8 @@ void build_room_grid_object_pair_of_offset_quads_candidate(RoomObj *o, s32 (*qua
 }
 
 /* A character moved from object prev onto now (-1: none): counts it off the one and onto the other (up to
-   the type's limit). */
+   the type's limit).
+   File 1 only. */
 void RoomObj_MoveChar(s8 now, s8 prev) {
     RoomObj *o;
 
@@ -443,16 +454,16 @@ void RoomObj_MoveChar(s8 now, s8 prev) {
         return;
     }
     if (now >= 0) {
-        o = &D_00395720[now & 0x1F];
+        o = &gRoomObjects[now & 0x1F];
         if (o == NULL || o->active == 0) {
             return;
         }
-        if (o->unk1B < D_00716000[(u16)o->type].unk1) {
+        if (o->unk1B < gRoomObjTypes[(u16)o->type].unk1) {
             o->unk1B++;
         }
     }
     if (prev >= 0) {
-        o = &D_00395720[prev & 0x1F];
+        o = &gRoomObjects[prev & 0x1F];
         if (o == NULL || o->active == 0) {
             return;
         }
@@ -462,7 +473,8 @@ void RoomObj_MoveChar(s8 now, s8 prev) {
     }
 }
 
-/* The object (area) under pos, when pos is on top of one. */
+/* The object (area) under pos, when pos is on top of one.
+   File 1 only. */
 s32 RoomObj_FindUnder(s8 *out, f32 *pos) {
     s32 xy[2];
     s32 r = 0;
@@ -471,7 +483,7 @@ s32 RoomObj_FindUnder(s8 *out, f32 *pos) {
     if (pos == NULL) {
         return 0;
     }
-    if (pos[1] - D_00395EA0.y < 50.0f) {
+    if (pos[1] - gRoomGrid.y < 50.0f) {
         return 0;
     }
     if (RoomObj_GetCell(xy, pos) != 0) {
@@ -484,9 +496,10 @@ s32 RoomObj_FindUnder(s8 *out, f32 *pos) {
     return r;
 }
 
-/* How high the object (area) i lifts who stands on it. */
+/* How high the object (area) i lifts who stands on it.
+   File 1 only. */
 f32 RoomObj_GetLift(u8 i) {
-    RoomObj *o = &D_00395720[i & 0x1F];
+    RoomObj *o = &gRoomObjects[i & 0x1F];
 
     if (o->active == 0) {
         return 0.0f;
@@ -501,6 +514,7 @@ f32 RoomObj_GetLift(u8 i) {
 
 #pragma optimization_level 4
 
+/* File 1 only. */
 s8 RoomObj_ProbeGrid(GridXY *out, f32 *pos) {
     s8 r = 0;
     s8 k = -1;
@@ -512,7 +526,7 @@ s8 RoomObj_ProbeGrid(GridXY *out, f32 *pos) {
     if (pos == NULL) {
         return k;
     }
-    lvl = (s32)(1.0f + (pos[1] - D_00395EA0.y)) / 50;
+    lvl = (s32)(1.0f + (pos[1] - gRoomGrid.y)) / 50;
     if (D_0023BF48 == 0) {
         k = 0;
         lvl = 0;
@@ -534,7 +548,7 @@ s8 RoomObj_ProbeGrid(GridXY *out, f32 *pos) {
             r = 2;
         }
     } else if (lvl > 0) {
-        if (lvl == (s8)((s32)(1.0f + (Coll_GetFloorHeight(pos, &kind, 0xFF) - D_00395EA0.y)) / 50)) {
+        if (lvl == (s8)((s32)(1.0f + (Coll_GetFloorHeight(pos, &kind, 0xFF) - gRoomGrid.y)) / 50)) {
             r = 0;
         } else {
             r = 3;
@@ -549,7 +563,8 @@ s8 RoomObj_ProbeGrid(GridXY *out, f32 *pos) {
 #pragma pop
 
 /* RoomObj_ProbeGrid, where a cell (1) taken by an object other than skip that is full (as many
-   characters on it as its type allows) counts as 2. */
+   characters on it as its type allows) counts as 2.
+   File 1 only. */
 s8 RoomObj_ProbeGridFor(GridXY *out, f32 *pos, s8 skip) {
     s8 r = RoomObj_ProbeGrid(out, pos);
     s8 n;
@@ -557,9 +572,9 @@ s8 RoomObj_ProbeGridFor(GridXY *out, f32 *pos, s8 skip) {
 
     if (r == 1) {
         n = RoomObj_AtCell(out->x, out->z);
-        o = &D_00395720[n];
+        o = &gRoomObjects[n];
         if (skip != n) {
-            if (D_00716000[(u16)o->type].unk1 <= o->unk1B) {
+            if (gRoomObjTypes[(u16)o->type].unk1 <= o->unk1B) {
                 r = 2;
             }
         }

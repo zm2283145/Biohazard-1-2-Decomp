@@ -1,27 +1,32 @@
 /* FILE 2 ONLY | online > lobby > menus > message_tags_f2.c */
-/* NETWK.BIN, File 2: tag substitution in message text. */
+/* NETWK.BIN, File 2: cleaning the formatting tags out of a message's text.
+
+   A message's text can hold tags in angle brackets, such as <br>. Message_StripTags copies the text and drops the tags
+   that only format it; Message_ReadTag reads one tag. */
 #include "common.h"
+#include "libc/string_3.h"
 #include "capcom/types_4.h"
 
-extern char D_006AE3C0[0x20];
-extern char *D_005EBE50[];
-void *memset(void *, int, unsigned int);
-char *strstr(const char *, const char *);
-char *strcat(char *, const char *);
-unsigned int strlen(const char *);
-char *copy_tag_until_gt(char *src);
+#define MESSAGE_TAG_COUNT 11        /* the tags in D_005EBE50 */
+#define MESSAGE_TAG_END 8           /* the tag that ends the text */
 
-/* Copies src to dst, replacing the tags it knows (D_005EBE50): tags 2 to 4 and unknown ones are kept, tag 8 ends
-   the text. */
-void text_tag_substitute(char *src, char *dst) {
+extern char D_006AE3C0[0x20];       /* the tag being read (at most 31 characters and its end) */
+extern char *D_005EBE50[];          /* the names of the tags */
+char *Message_ReadTag(char *src);
+
+/* Copies the message text src to dst, dropping the tags that only format it (tags 0, 1, 5, 6 and 7) and stopping at
+   the end tag (tag 8). Every other tag (2 to 4, 9, 10 and any it does not know) is copied. It appends with strcat and
+   never writes the closing 0, so dst must be zeroed before the call.
+   File 2 only. */
+void Message_StripTags(char *src, char *dst) {
     s32 i;
     s8 done = 0;
 
     while (!done) {
         if (*src == '<') {
             memset(D_006AE3C0, 0, sizeof(D_006AE3C0));
-            src = copy_tag_until_gt(src);
-            for (i = 0; i < 11; i++) {
+            src = Message_ReadTag(src);
+            for (i = 0; i < MESSAGE_TAG_COUNT; i++) {
                 if (strstr(D_006AE3C0, D_005EBE50[i]) != NULL) {
                     break;
                 }
@@ -33,7 +38,7 @@ void text_tag_substitute(char *src, char *dst) {
             case 6:
             case 7:
                 break;
-            case 8:
+            case MESSAGE_TAG_END:
                 done = 1;
                 break;
             default:
@@ -49,8 +54,11 @@ void text_tag_substitute(char *src, char *dst) {
     }
 }
 
-/* Copies the tag at src into D_006AE3C0, through its closing bracket, and returns the character after it. */
-char *copy_tag_until_gt(char *src) {
+/* Copies the tag at src, up to and including its closing bracket, into the tag buffer and returns the character after
+   it. @bug: it does not limit the length: a tag longer than 31 characters writes past the 32-byte buffer, and text
+   without a closing bracket runs on.
+   File 2 only. */
+char *Message_ReadTag(char *src) {
     char *p = D_006AE3C0;
     s8 done = 0;
 

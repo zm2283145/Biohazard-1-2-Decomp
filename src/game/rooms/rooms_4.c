@@ -1,5 +1,5 @@
 /* BOTH GAMES | game > rooms > rooms_4.c */
-/* GAME.BIN: setting up a game from what the select screens chose (D_002F88B0). */
+/* GAME.BIN: setting up a game from what the select screens chose (gBootInfo). */
 
 #include "common.h"
 #include "ver.h"
@@ -111,7 +111,7 @@ typedef struct {
     s16 unk16;          /* 0x16 */
     u8 unk18;           /* 0x18 */
 } EnemyPlace;
-extern u8 D_00386310[0x100];
+extern u8 gEnemySetTimer[0x100];
 extern s8 **D_006FD570[];           /* by scenario: by model index: by unk5D: rooms (-1 ends) */
 extern s16 D_006FD620[];        /* per enemy type */
 extern s8 D_0048BF88[];
@@ -121,7 +121,8 @@ void write_record_pose(EnemyRec *e, f32 *pos, s32 a, s32 b, s8 c);
 void initialize_record_route_from_integer_xyz(void);
 u16 lookup_halfword_from_one_two_matching(s8 type, s16 room);
 
-/* Returns the route list of an enemy slot's type and room for the current scenario, or NULL when there is none. */
+/* Returns the route list of an enemy slot's type and room for the current scenario, or NULL when there is none.
+   Both games. */
 s8 *lookup_record_route_sequence_for_type_bank_and_selector_candidate(EnemySlot *s) {
     u16 m = lookup_halfword_from_one_two_matching((s8)s->type, s->room);
     s8 **t;
@@ -130,7 +131,7 @@ s8 *lookup_record_route_sequence_for_type_bank_and_selector_candidate(EnemySlot 
     if (m == 0xFFFF) {
         return NULL;
     }
-    t = (s8 **)D_006FD570[D_00306590.scenario][m];
+    t = (s8 **)D_006FD570[gOptions.scenario][m];
     if (t == NULL) {
         return NULL;
     }
@@ -144,7 +145,8 @@ s8 *lookup_record_route_sequence_for_type_bank_and_selector_candidate(EnemySlot 
     return list;
 }
 
-/* Returns the position of a room in a list that ends at a negative value, or -1 when it is not in it. */
+/* Returns the position of a room in a list that ends at a negative value, or -1 when it is not in it.
+   Both games. */
 s8 find_signed_byte(s8 room, s8 *list) {
     s8 i;
     s8 r;
@@ -161,7 +163,8 @@ s8 find_signed_byte(s8 room, s8 *list) {
 }
 
 /* The rooms either side of `at` in ring (out[0] before, out[2] after, out[1] o's own 0x22), with
-   wrap-around and 0 meaning o's own. */
+   wrap-around and 0 meaning o's own.
+   Both games. */
 void build_previous_current_next_route_node(u8 *o, s8 *ring, s8 at, s8 *out) {
     s8 i;
 
@@ -187,7 +190,8 @@ void build_previous_current_next_route_node(u8 *o, s8 *ring, s8 at, s8 *out) {
     }
 }
 
-/* Sets t's countdown (unk12) to ten times the slot's unk3C, or 150 when that is not positive. */
+/* Sets t's countdown (unk12) to ten times the slot's unk3C, or 150 when that is not positive.
+   Both games. */
 void seed_record_route_work_timer(EnemySlot *e, EnemyPlace *t) {
     s16 n = e->unk3C * 10;
 
@@ -197,12 +201,14 @@ void seed_record_route_work_timer(EnemySlot *e, EnemyPlace *t) {
     }
 }
 
-/* The slot's type's entry in D_006FD620. */
+/* The slot's type's entry in D_006FD620.
+   Both games. */
 s16 read_record_type_route_wait_parameter_candidate(EnemySlot *e) {
     return D_006FD620[e->type];
 }
 
-/* Whether the slot's unk44 is 1. */
+/* Whether the slot's unk44 is 1.
+   Both games. */
 s8 test_record_byte44_equals_one(EnemySlot *e) {
     s8 r = 0;
 
@@ -213,7 +219,8 @@ s8 test_record_byte44_equals_one(EnemySlot *e) {
 }
 
 /* Places t from record e: its unk10 and unk16 from the record's position and v (find_nearest_route_point_index_for_neighbor_filters_candidate,
-   sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate), its countdown, then write_record_pose. */
+   sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate), its countdown, then write_record_pose.
+   Both games. */
 void initialize_record_route_work(EnemyRec *e, EnemyPlace *t, s32 a, s32 b, s8 *v, s32 c) {
     f32 pos[3];
 
@@ -228,7 +235,8 @@ void initialize_record_route_work(EnemyRec *e, EnemyPlace *t, s32 a, s32 b, s8 *
 }
 
 /* Sets t's unk18 from record e: 8 when its unk2E is 0; 0x14 or 0x15 (by test_record_byte44_equals_one) with bit
-   0 of unk45, 0x16 with bit 1; otherwise 10 when D_0048BF88 is set, after initialize_record_route_from_integer_xyz. */
+   0 of unk45, 0x16 with bit 1; otherwise 10 when D_0048BF88 is set, after initialize_record_route_from_integer_xyz.
+   Both games. */
 s32 initialize_record_route_work_phase_from_flags_candidate(EnemyRec *e, EnemyPlace *t) {
     if (e->unk27[7] == 0) {
         t->unk18 = 8;
@@ -249,7 +257,8 @@ s32 initialize_record_route_work_phase_from_flags_candidate(EnemyRec *e, EnemyPl
     return 0;
 }
 
-/* Steps e's unk40 through list; back to 0 at a negative entry. */
+/* Steps e's unk40 through list; back to 0 at a negative entry.
+   Both games. */
 void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(EnemyRec *e, s8 *list) {
     e->unk3B[5]++;
     if (list[e->unk3B[5]] < 0) {
@@ -257,11 +266,12 @@ void advance_record_route_cursor_and_wrap_at_negative_sentinel_candidate(EnemyRe
     }
 }
 
-/* Whether record e has bit 0 of unk45, unk44 at 1 and its set's timer off (0xFF). */
+/* Whether record e has bit 0 of unk45, unk44 at 1 and its set's timer off (0xFF).
+   Both games. */
 s8 test_record_route_flag(EnemyRec *e) {
     s8 r = 0;
 
-    if ((e->unk45[0] & 1) && e->unk44 == 1 && D_00386310[e->unk0[0]] == 0xFF) {
+    if ((e->unk45[0] & 1) && e->unk44 == 1 && gEnemySetTimer[e->unk0[0]] == 0xFF) {
         r = 1;
     }
     return r;

@@ -78,7 +78,7 @@ extern u8 *D_0031381C[];
 extern u8 D_00311D53[];                 /* unlock flags */
 extern u8 D_00311D55[];
 extern u32 D_00312758[][0x964 / 4];
-MenuFont D_00565540[74] = {
+MenuFont gCollectionFonts[74] = {
     { 1, 0, 0, 512, 384 },
     { 0, 160, 16, 16, 40 },
     { 0, 176, 16, 48, 40 },
@@ -235,100 +235,107 @@ MenuFont D_0056A160[72] = {
 
 void *memset(void *dst, s32 c, u32 n);
 void flSetRenderState(s32 state, u32 value);
-void admit_texture_palette_residency(s32 n, s32 *tex);
-void emit_textured_sprite_from_desc(Sprite2D *s);
-void emit_four_color_screen_rectangle_as_gouraud_triangle_strip(Box4 *b);
-void net_flps0004(Box2D *b);
+s32 flReloadTexture(s32 n, s32 *handles);
+s32 Sprite2D_DrawTexRectScreen(Sprite2D *s);
+s32 Sprite2D_DrawGradientRect();
+s32 Sprite2D_DrawRectScreen();
 void stop_stream_channel(s32 n);
 void stop_three_stream_channels(void);
 void stop_stream_channel_after_backend_noop(s32 n);
-void initialize_render_state_if_flag_clear(void);
-void publish_combined_render_mode(s32 a, s32 b);
-void set_palette_entry_opaque(s32 n);
+void begin_render_pass_once(void);
+void set_blend_mode(s32 a, s32 b);
+void set_background_colour(s32 n);
 void unregister_render_callback(void (*fn)(void));
 void load_font_and_start_text_list(u32 mode);
-void set_font_line_and_advance_size(s32 size);
+void set_font_square_size(s32 size);
 void set_active_font_cursor_xy(s32 x, s32 y);
-void set_active_font_draw_order_word78(s32 z);
-void set_active_font_palette_index_word(s32 clut);
+void set_active_font_draw_order(s32 z);
+void set_active_font_palette_index(s32 clut);
 void set_active_font_packed_rgba(u32 color);
 s32 measure_text_width(char *s);
 s32 rescache_lookup_current(s32 id);
 s32 disabled_feature_query_zero(s32 id);
-void cancel_profile_fade_clear_fullscreen(void);
+void AreaFade_ResetAndClearPause(void);
 void func_001B5090(char *s);
-void func_001B9140(s32 frames);
+void Frame_RunSystemFrames(s32 frames);
 void func_001DAC60(void);
 void func_0034E0C0(void);
-void func_00349E20(void);
-void func_005403B0(void *w);
+void Movie_Destroy(void);
+void return_to_main_menu();
 void func_00542F70(void *w);
-void func_00543C40(void);
-void func_005442B0(void);
-void func_00549A70(s32 row, s32 n);
-void f2_func_00549AC0(s32 row, s32 n);
+void CollectionChoice_Draw(void);
+void draw_scrolling_menu_background(void);
+void Collection_SetFlagBit(s32 row, s32 n);
+void Collection_ClearFlag(s32 row, s32 n);
 void func_0054BDB0(MenuText2 *t, MenuFont *font, s32 n, u32 color);
 void func_0054D8C0(s32 n);
 void func_0054D8F0(s32 n);
 void func_0054D910(s32 n);
-void func_0054E4B0(Box2D *b, s32 z);
+void draw_filled_rectangle();
 void func_00553420(void);
 void func_00554870(void);
 void func_00557110(void);
 void func_00557DC0(void);
 
-/* Loads font 6, removes two draw callbacks, ends the profile fade and runs the exit step. */
+/* Loads font 6, removes two draw callbacks, ends the profile fade and runs the exit step.
+   File 2 only. */
 void func_00544250(void *w) {
     load_font_and_start_text_list(6);
     func_001DAC60();
-    unregister_render_callback(func_005442B0);
-    unregister_render_callback(func_00543C40);
-    cancel_profile_fade_clear_fullscreen();
-    func_005403B0(w);
+    unregister_render_callback(draw_scrolling_menu_background);
+    unregister_render_callback(CollectionChoice_Draw);
+    AreaFade_ResetAndClearPause();
+    return_to_main_menu(w);
 }
 
-/* Sends the shop to its state 4, at its first step. */
+/* Sends the shop to its state 4, at its first step.
+   File 2 only. */
 void func_00544650(ShopWork *w) {
     w->next = 4;
     w->sub = 0;
     w->subStep = 0;
 }
 
-/* Sends the shop to its state 5, at its first step. */
+/* Sends the shop to its state 5, at its first step.
+   File 2 only. */
 void func_00544670(ShopWork *w) {
     w->next = 5;
     w->sub = 0;
     w->subStep = 0;
 }
 
-/* Sends the shop to its state 2, at step 2. */
+/* Sends the shop to its state 2, at step 2.
+   File 2 only. */
 void func_005447C0(ShopWork *w) {
     w->next = 2;
     w->sub = 2;
     w->subStep = 0;
 }
 
-/* Sets bit n of a row of the second flag table when on is 1, else clears it. */
-void func_00549B70(s32 row, s32 n, s32 on) {
+/* Sets bit n of a row of the second flag table when on is 1, else clears it.
+   File 2 only. */
+void Collection_SetFlag(s32 row, s32 n, s32 on) {
     if (on == 1) {
-        func_00549A70(row, n);
+        Collection_SetFlagBit(row, n);
         return;
     }
-    f2_func_00549AC0(row, n);
+    Collection_ClearFlag(row, n);
 }
 
-/* Draws five pictures and the shop's title text, centred at the top. */
-void func_0054B0A0(void) {
-    func_0054BDB0(D_005658CE, D_00565540, 5, -1);
-    set_active_font_draw_order_word78(-2);
-    set_active_font_palette_index_word(0);
+/* Draws five pictures and the shop's title text, centred at the top.
+   File 2 only. */
+void Shop_DrawTitle(void) {
+    func_0054BDB0(D_005658CE, gCollectionFonts, 5, -1);
+    set_active_font_draw_order(-2);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
-    set_font_line_and_advance_size(0x18);
+    set_font_square_size(0x18);
     set_active_font_cursor_xy((0x280 - measure_text_width(D_00568480[0]) * 0x18 / 2) / 2, 0x2A);
     func_001B5090(D_00568480[0]);
 }
 
-/* Passes the number that belongs to entry n (0 to 10) to the function for its group. */
+/* Passes the number that belongs to entry n (0 to 10) to the function for its group.
+   File 2 only. */
 void func_0054D970(u32 n) {
     switch (n) {
     case 0:
@@ -367,7 +374,8 @@ void func_0054D970(u32 n) {
     }
 }
 
-/* Sends the title screen to sub-state 3 and clears its steps and timers. */
+/* Sends the title screen to sub-state 3 and clears its steps and timers.
+   File 2 only. */
 void func_0054F1C0(TitleHead *w) {
     w->sub = 3;
     w->step = 0;
@@ -377,7 +385,8 @@ void func_0054F1C0(TitleHead *w) {
     w->unk60 = 0;
 }
 
-/* Sends the title screen to sub-state 1 and clears its steps, timers and the skip flag. */
+/* Sends the title screen to sub-state 1 and clears its steps, timers and the skip flag.
+   File 2 only. */
 void func_0054F1E0(TitleHead *w) {
     w->sub = 1;
     w->step = 0;
@@ -388,7 +397,8 @@ void func_0054F1E0(TitleHead *w) {
     w->skip = 0;
 }
 
-/* Sends the title screen to sub-state 2 and clears its steps and timers. */
+/* Sends the title screen to sub-state 2 and clears its steps and timers.
+   File 2 only. */
 void func_0054F210(TitleHead *w) {
     w->sub = 2;
     w->step = 0;
@@ -398,98 +408,111 @@ void func_0054F210(TitleHead *w) {
     w->unk60 = 0;
 }
 
-/* Draws two sprites of the picture loaded under key 0xB. */
+/* Draws two sprites of the picture loaded under key 0xB.
+   File 2 only. */
 void func_0054F3D0(void) {
     s32 tex;
 
     tex = rescache_lookup_current(0xB);
     if (tex != 0) {
-        initialize_render_state_if_flag_clear();
+        begin_render_pass_once();
         flSetRenderState(0xD, 0);
         flSetRenderState(0x5F, 5);
         flSetRenderState(0x60, 0);
         flSetRenderState(0x63, 0);
         flSetRenderState(0x6C, 0);
-        admit_texture_palette_residency(1, &tex);
+        flReloadTexture(1, &tex);
         flSetRenderState(4, tex);
-        publish_combined_render_mode(4, 5);
-        emit_textured_sprite_from_desc(&D_00568AB0);
-        emit_textured_sprite_from_desc(&D_00568AC4);
+        set_blend_mode(4, 5);
+        Sprite2D_DrawTexRectScreen(&D_00568AB0);
+        Sprite2D_DrawTexRectScreen(&D_00568AC4);
     }
 }
 
-/* Runs func_0034E0C0 unless feature 0xE is on. */
+/* Runs func_0034E0C0 unless feature 0xE is on.
+   File 2 only. */
 void func_0054FAA0(void) {
     if (disabled_feature_query_zero(0xE) == 0) {
         func_0034E0C0();
     }
 }
 
-/* Bit `bit` of row `row` of a bit table (0x964 bytes a row). */
+/* Bit `bit` of row `row` of a bit table (0x964 bytes a row).
+   File 2 only. */
 s32 func_00551690(s32 row, s32 bit) {
     u32 w = D_00312758[row][bit >> 5];
 
     return w & (1 << (bit % 32));
 }
 
-/* Returns bit n of the second unlock byte. */
+/* Returns bit n of the second unlock byte.
+   File 2 only. */
 s32 func_005516E0(s32 n) {
     return D_00311D55[0] & (1 << n);
 }
 
-/* Returns bit 0 of the first unlock byte. */
+/* Returns bit 0 of the first unlock byte.
+   File 2 only. */
 s32 func_00551810(void) {
     return D_00311D53[0] & 1;
 }
 
-/* Returns bit 2 of the first unlock byte. */
+/* Returns bit 2 of the first unlock byte.
+   File 2 only. */
 s32 func_00551830(void) {
     return D_00311D53[0] & 4;
 }
 
-/* Sends the list screen to state 8, at its first step. */
+/* Sends the list screen to state 8, at its first step.
+   File 2 only. */
 void func_00552B50(ListWork *w) {
     w->state = 8;
     w->unk9 = 0;
     w->unkA = 0;
 }
 
-/* Sends the list screen to state 0xB, at its first step. */
+/* Sends the list screen to state 0xB, at its first step.
+   File 2 only. */
 void func_00552BB0(ListWork *w) {
     w->state = 0xB;
     w->unk9 = 0;
     w->unkA = 0;
 }
 
-/* Sends the list screen to state 0xF, at its first step. */
+/* Sends the list screen to state 0xF, at its first step.
+   File 2 only. */
 void func_00552C60(ListWork *w) {
     w->state = 0xF;
     w->unk9 = 0;
     w->unkA = 0;
 }
 
-/* Removes four draw callbacks, runs three system frames, cancels the profile fade and runs the exit step. */
+/* Removes four draw callbacks, runs three system frames, cancels the profile fade and runs the exit step.
+   File 2 only. */
 void func_00552C80(void *w) {
     unregister_render_callback(func_00553420);
     unregister_render_callback(func_00554870);
     unregister_render_callback(func_00557110);
     unregister_render_callback(func_00557DC0);
-    func_001B9140(3);
-    cancel_profile_fade_clear_fullscreen();
+    Frame_RunSystemFrames(3);
+    AreaFade_ResetAndClearPause();
     func_00542F70(w);
 }
 
-/* Hides the screen's element 0x59. */
+/* Hides the screen's element 0x59.
+   File 2 only. */
 void func_0055ADA0(ListWork *w) {
     w->elems[89].visible = 0;
 }
 
-/* Shows the screen's element 0x59. */
+/* Shows the screen's element 0x59.
+   File 2 only. */
 void func_0055ADB0(ListWork *w) {
     w->elems[89].visible = 1;
 }
 
-/* Hides the choice screen's elements 0x39 to 0x5D and 0x6A. */
+/* Hides the choice screen's elements 0x39 to 0x5D and 0x6A.
+   File 2 only. */
 void func_0055ADC0(ListWork *w) {
     s32 i;
     UiElem *e = &w->choice[57];
@@ -500,22 +523,25 @@ void func_0055ADC0(ListWork *w) {
     w->choice[106].visible = 0;
 }
 
-/* Hides the choice screen's element 0x54. */
+/* Hides the choice screen's element 0x54.
+   File 2 only. */
 void func_0055AF40(ListWork *w) {
     w->choice[84].visible = 0;
 }
 
-/* Clears palette entry 0 and the 0xAD00-byte work area at D_0031381C, and keeps the area's address. */
+/* Clears palette entry 0 and the 0xAD00-byte work area at D_0031381C, and keeps the area's address.
+   File 2 only. */
 void func_0055BAE0(void) {
     u8 *work;
 
-    set_palette_entry_opaque(0);
+    set_background_colour(0);
     work = D_0031381C[0];
     memset(work, 0, 0xAD00);
     D_0024B080 = (s32)work;
 }
 
-/* Stops stream channel 0 in the way the music's state asks for, then runs func_00349E20. */
+/* Stops stream channel 0 in the way the music's state asks for, then runs Movie_Destroy.
+   File 2 only. */
 void func_0055C2F0(void) {
     s32 state = D_0024B084;
 
@@ -525,18 +551,20 @@ void func_0055C2F0(void) {
         D_0024B084 = 0;
         stop_stream_channel_after_backend_noop(0);
     }
-    func_00349E20();
+    Movie_Destroy();
 }
 
-/* Drops the title menu's work, stops the three stream channels and loads font 6. */
+/* Drops the title menu's work, stops the three stream channels and loads font 6.
+   File 2 only. */
 void func_0055F720(void) {
     D_0024B08C = 0;
     stop_three_stream_channels();
     load_font_and_start_text_list(6);
 }
 
-/* Draws n boxes (the items' places) shaded with four corner colours. */
-void func_00557AF0(MenuText2 *t, s32 unused, s32 n, u32 c0, u32 c1, u32 c2, u32 c3) {
+/* Draws n boxes (the items' places) shaded with four corner colours.
+   File 2 only. */
+void draw_shaded_boxes(MenuText2 *t, s32 unused, s32 n, u32 c0, u32 c1, u32 c2, u32 c3) {
     Box4 b;
     s32 i;
     s16 *y0;
@@ -557,13 +585,14 @@ void func_00557AF0(MenuText2 *t, s32 unused, s32 n, u32 c0, u32 c1, u32 c2, u32 
         *p1 = c1;
         *p2 = c2;
         *p3 = c3;
-        emit_four_color_screen_rectangle_as_gouraud_triangle_strip(&b);
+        Sprite2D_DrawGradientRect(&b);
     }
 }
 
 /* File 2's take on File 1's title menu drawing (collection_f1.c func_0054BFF0): fonts D_0056A160, textures from
    the demo work's list at 0x20, entry 0x3B left out, and bilinear filtering (state 0x63) only for pictures
-   drawn at their own width (the id ranges the test names can never all hold). */
+   drawn at their own width (the id ranges the test names can never all hold).
+   File 2 only. */
 void func_0054BFF0(MenuText *t, s32 n, u32 color) {
     s32 tex;
     Box2D b;
@@ -590,14 +619,14 @@ void func_0054BFF0(MenuText *t, s32 n, u32 color) {
             if (tex == 0) {
                 continue;
             }
-            publish_combined_render_mode(4, 5);
+            set_blend_mode(4, 5);
             if (t->w != f->w && t->id < 3 && t->id > 5 && t->id < 0x17 && t->id > 0x1D) {
                 flSetRenderState(0x63, 0);
             } else {
                 flSetRenderState(0x63, 0x10000);
             }
             flSetRenderState(0x6C, 0);
-            admit_texture_palette_residency(1, &tex);
+            flReloadTexture(1, &tex);
             flSetRenderState(4, tex);
             sp->x = t->x;
             sp->y = t->y;
@@ -615,20 +644,21 @@ void func_0054BFF0(MenuText *t, s32 n, u32 color) {
                 sp->v0 = f->v;
                 sp->v1 = f->v + f->h - 1;
             }
-            emit_textured_sprite_from_desc(sp);
+            Sprite2D_DrawTexRectScreen(sp);
         } else {
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
-            net_flps0004(&b);
+            Sprite2D_DrawRectScreen(&b);
         }
     }
 }
 
 /* File 2's draw_collection_layout_sprites: n items of 0xE bytes, pictures from font, plain boxes (kind 1) or boxes
-   drawn by func_0054E4B0 (kind 2), then bilinear filtering back on. */
+   drawn by draw_filled_rectangle (kind 2), then bilinear filtering back on.
+   File 2 only. */
 void func_0054BDB0(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
     s32 tex;
     Box2D b;
@@ -650,10 +680,10 @@ void func_0054BDB0(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
             if (tex == 0) {
                 break;
             }
-            publish_combined_render_mode(4, 5);
+            set_blend_mode(4, 5);
             flSetRenderState(0x63, 0);
             flSetRenderState(0x6C, 0);
-            admit_texture_palette_residency(1, &tex);
+            flReloadTexture(1, &tex);
             flSetRenderState(4, tex);
             sp->x = t->x;
             sp->y = t->y;
@@ -671,34 +701,35 @@ void func_0054BDB0(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
                 sp->v0 = f->v;
                 sp->v1 = f->v + f->h - 1;
             }
-            emit_textured_sprite_from_desc(sp);
+            Sprite2D_DrawTexRectScreen(sp);
             break;
         case 1:
-            publish_combined_render_mode(4, 5);
+            set_blend_mode(4, 5);
             flSetRenderState(0x6C, 0);
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
-            net_flps0004(&b);
+            Sprite2D_DrawRectScreen(&b);
             break;
         case 2:
-            publish_combined_render_mode(4, 1);
+            set_blend_mode(4, 1);
             flSetRenderState(0x6C, 1);
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
-            func_0054E4B0(&b, -16);
+            draw_filled_rectangle(&b, -16);
             break;
         }
     }
     flSetRenderState(0x63, 0x10000);
 }
 
-/* func_0054BDB0 with the font's texture ids as given (not from 0x2600). */
+/* func_0054BDB0 with the font's texture ids as given (not from 0x2600).
+   File 2 only. */
 void func_0054C050(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
     s32 tex;
     Box2D b;
@@ -720,10 +751,10 @@ void func_0054C050(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
             if (tex == 0) {
                 break;
             }
-            publish_combined_render_mode(4, 5);
+            set_blend_mode(4, 5);
             flSetRenderState(0x6C, 0);
             flSetRenderState(0x63, 0);
-            admit_texture_palette_residency(1, &tex);
+            flReloadTexture(1, &tex);
             flSetRenderState(4, tex);
             sp->x = t->x;
             sp->y = t->y;
@@ -741,27 +772,27 @@ void func_0054C050(MenuText2 *t, MenuFont *font, s32 n, u32 color) {
                 sp->v0 = f->v;
                 sp->v1 = f->v + f->h - 1;
             }
-            emit_textured_sprite_from_desc(sp);
+            Sprite2D_DrawTexRectScreen(sp);
             break;
         case 1:
-            publish_combined_render_mode(4, 5);
+            set_blend_mode(4, 5);
             flSetRenderState(0x6C, 0);
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
-            net_flps0004(&b);
+            Sprite2D_DrawRectScreen(&b);
             break;
         case 2:
-            publish_combined_render_mode(4, 1);
+            set_blend_mode(4, 1);
             flSetRenderState(0x6C, 1);
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
-            func_0054E4B0(&b, -16);
+            draw_filled_rectangle(&b, -16);
             break;
         }
     }

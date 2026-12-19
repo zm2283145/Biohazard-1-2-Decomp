@@ -25,12 +25,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Thing_Notices` | Whether t notices player or NPC p: within far, inside t's view of width range and not hidden (unless it is within 300 and has status 0x20000000) |
 | `Thing_RotateVector` | Turns v by t's angles into out |
 | `Thing_PickTarget` | Picks t's target among those it knows well enough (unkBF8 above range): a player (unkBA4 0), a player before an NPC (1) or an NPC before a player (2) |
-| `func_006050D0` | Makes t forget everyone it knows about (unkBF8, and unkC30) |
+| `Enemy_ForgetTargets` | Makes t forget everyone it knows about (unkBF8, and unkC30) |
 | `Thing_IsInView` | Whether the point to is inside t's view, range wide (0x10000: all round) |
 | `periodically_recompute_target_heading_and_return_limited_turn_step_candidate` | How far t turns towards pos now: every `frames` calls, or at once when pos is out of its view (unkC83) or byte 0x16C is set, a step that is smaller the further ... |
 | `gate_related_actor_admission_by_room_owner_authority_candidate` | Whether t notices p, when t is ours to run; 0 otherwise |
 | `flip_cached_target_bearing_half_turn_and_return_signed16_candidate` | The direction from player target to t: the relation table's, turned round |
-| `func_00603420` | One of D_006F78C0's waits at random, in game frames (at least 1) |
+| `Enemy_GetRandomLongWait` | One of D_006F78C0's waits at random, in game frames (at least 1) |
 | `func_00605490` | Whether entry i of D_0023AC78 has any of mask's bits |
 | `write_length10_yaw_forward_xz_leaving_y_unchanged_candidate` | Writes a step of 10 units in direction ang to out's x and z; y stays as it was |
 
@@ -40,10 +40,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `compute_signed_horizontal_bearing_to_float_target_via_normalized_dot_candidate` | The angle, seen from above, from the enemy's heading to the direction of (x, z): positive one way round, negative the other |
-| `func_00604520` | Looks through the ten NPCs for the nearest one that t knows well enough (unkBF8 above range) and keeps it as the best target |
+| `Enemy_GetAngleToPoint` | The angle, seen from above, from the enemy's heading to the direction of (x, z): positive one way round, negative the other |
+| `Enemy_PickNpcTarget` | Looks through the ten NPCs for the nearest one that t knows well enough (its interest in the NPC above range) and keeps it as the best target; a nearer one ... |
 
-Drafts that do not match the game yet: `decay_group_slot_score_by_divisor_selected_step_candidate`.
+Drafts that do not match the game yet: `Enemy_DecayInterest`.
 
 ### [targeting_f2.c](targeting_f2.c)
 
@@ -51,17 +51,17 @@ Drafts that do not match the game yet: `decay_group_slot_score_by_divisor_select
 
 | Function | What it does |
 |---|---|
-| `compute_signed_horizontal_bearing_to_float_target_via_normalized_dot_candidate` | The angle, seen from above, from the enemy's heading to the direction of (x, z): positive one way round, negative the other |
-| `func_00611600` | How far to turn from one angle towards another this time: step, or a single unit once less than step is left; 0 when they are equal |
+| `Enemy_GetAngleToPoint` | The angle, seen from above, from the enemy's heading to the direction of (x, z): positive one way round, negative the other |
+| `Enemy_GetTurnStep` | How far to turn from one angle towards another this time: step, or a single unit once less than step is left; 0 when they are equal |
 | `gate_related_actor_admission_by_room_owner_authority_candidate` | Whether t notices p, when t is ours to run; 0 otherwise |
 | `func_00612140` | Empty function |
 | `update_nearest_npc_choice` | Looks through the ten NPCs for the nearest one that a knows well enough (0xC14 above limit) and keeps it as the best target (its number in D_24B148, its ... |
-| `func_00612870` | Takes another enemy as the best target when a knows it well enough (0xC28 above limit): kind 2 and the enemy of set 0xC43 |
+| `Enemy_PickEnemyTarget` | Takes another enemy as the best target when a knows it well enough (0xC28 above limit): kind 2 and the enemy of set 0xC43 |
 | `func_006128C0` | Whether enemy a can pick player slot: 1 when they are in the same room and the player is in the game, without status 8 or flag 0x10000, not in motion 10 or (as ... |
-| `func_00613330` | Lists the enemies in use: the numbers of the first ten at D_00766730, and 0xFF in the rest of its 40 bytes |
-| `func_00613CA0` | Whether the direction from a to the point, plus half of range, is within range: a view range wide round heading 0 (a's own heading is left out) |
+| `Enemy_ListActive` | Lists the enemies in use: the numbers of the first ten at D_00766730, and 0xFF in the rest of its 40 bytes |
+| `Enemy_IsPointInHeadingRange` | Whether the direction from a to the point, plus half of range, is within range: a view range wide round heading 0 (a's own heading is left out) |
 
-Drafts that do not match the game yet: `func_00613B60`, `func_00613D80`.
+Drafts that do not match the game yet: `Enemy_FadeAwareness`, `Enemy_GetViewSide`.
 
 ### [targeting_2.c](targeting_2.c)
 
@@ -82,9 +82,9 @@ Drafts that do not match the game yet: `draw_signed_byte_row_value_divide_clock`
 
 | Function | What it does |
 |---|---|
-| `func_00604750` | Runs func_00604870, which works out how well t knows each player (unkBF8) |
+| `Enemy_UpdatePlayerInterest` | Runs func_00604870, which works out how well t knows each player (unkBF8) |
 | `sample_factor_scaled_actor_timer_from_eight_value_row_candidate` | One of kind's eight frame counts (D_006F7840) at random, in game frames (at least 1) |
-| `func_00603480` | One of D_006F78D0's frame counts at random, in game frames (at least 1) |
+| `Enemy_RandomWaitFrames` | One of D_006F78D0's frame counts at random, in game frames (at least 1) |
 | `initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate` | Starts motion from frame start on every layer of t that isn't held (byte 0x1B of the layer), blending by blend |
 
 Drafts that do not match the game yet: `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate`.

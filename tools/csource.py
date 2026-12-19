@@ -25,6 +25,9 @@ KNOWN = {*GAMES.values(), *DRAFT}
 # comments for the tools or about the compiler: they do not say what a function does
 FOR_TOOLS = re.compile(r"\s*(?:(?:FILE [12] ONLY|BOTH GAMES) \||NOT USED BY FILE [12]\b|src:|cc:|match:|likely:)")
 MATCH_NOTE = re.compile(r"\s*match:")
+# the last line of a function's comment says which games build it (tools/game_lines.py); it is not a description
+GAME_SAYS = {("f1", "f2"): "Both games.", ("f1",): "File 1 only.", ("f2",): "File 2 only."}
+GAME_LINE = re.compile(rf"\s*(?:{'|'.join(re.escape(says) for says in GAME_SAYS.values())})\s*$")
 
 
 def is_library(path):
@@ -65,12 +68,25 @@ class Function:
     @cached_property
     def description(self):
         """What the comment right above the function says it does; "" when nothing does."""
-        return description_above(self.file.text[:self.start], "inline" in self.returns)
+        return description_above(self.file.text[:self.start], "inline" in self.returns, self.name)
 
 
-def description_above(above, helper=False):
+def without_labels(words, name=None):
+    """The words of a comment less the two lines tools write: the game line at its end and, when the function's name is
+    given, the line at its start that spells the name out (tools/name_lines.py), if it is that line and not a sentence
+    that happens to begin with the name."""
+    words = GAME_LINE.sub("", words)
+    if name:
+        import name_lines                                    # only here: name_lines needs this file
+        spelt = name_lines.line(name)
+        if spelt and words.startswith(spelt):
+            words = words[len(spelt):].lstrip()
+    return words
+
+
+def description_above(above, helper=False, name=None):
     """The words of the comment that ends `above`. helper: a small inline function that exists to get the original's
-    bytes, where the `match:` note is what there is to say."""
+    bytes, where the `match:` note is what there is to say. name: the function's, so that its spelt-out line is left out."""
     said = []
     while True:
         above = above.rstrip()
@@ -88,6 +104,7 @@ def description_above(above, helper=False):
             continue
         else:
             return " ".join(said)
+        words = without_labels(words, name)
         if re.search(r"\w", words) and (not FOR_TOOLS.match(words) or helper and MATCH_NOTE.match(words)):
             said.insert(0, words)
         above = above[:start]

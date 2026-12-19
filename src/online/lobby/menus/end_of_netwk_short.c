@@ -6,34 +6,34 @@
 #include "netwk_browser.h"
 #include "netwk_ver.h"
 
-extern s8 D_0062E230[];
-extern s8 D_0062E240[];
-extern u8 D_0062E65B[];
+extern s8 gNetFront[];
+extern s8 gNetFrontStep3[];
+extern u8 gNetFrontAwaitedRequest[];
 int stop_three_stream_channels();
 int load_font_and_start_text_list();
-int free_channel_slots_4200_and_flush();
+void release_selection_textures(s32 n);
 
 void enter_auto_frontend_mode13(void);
 void request_modal_close_by_id_or_all_marker(s32);
 void reset_to_frontend_mode_11();
 
-extern s8 D_0062E230[], D_0062E23E[], D_0062E23F[], D_0062E240[], D_0062E241[];
-extern u8 D_0062DCBC[], D_0062DCC0[];
+extern s8 gNetFront[], gNetFrontStep[], gNetFrontStep2[], gNetFrontStep3[], gNetFrontStep4[];
+extern u8 gLobbyArea[], gLobbyFloor[];
 extern NetPlazaInfo PlazaInfo[];
-void func_00542840(u8 *);
+void NetFront_ResetBackground(u8 *);
 void *memset(void *, int, unsigned int);
 
 extern s16 D_0062E23C[];
 extern s8 D_0062E238[];
 extern u8 D_00306645[], D_005FFF42[];
-void timeout_counter_reset(void);
-void timeout_counter_tick(void);
-void func_00822A30(void *);
+void start_request_timeout(void);
+void wait_request_or_leave(void);
+void build_play_statistics();
 void cnLBS_Send_UserMiniData();
-void func_005D2E90(NetResult);
+void on_user_mini_data_answer(NetResult);
 s32 cnLbc_CheckInFloorOrder(s32);
 void cnLBS_RoomEntry();
-void func_005D2F00(NetResult);
+void on_room_entry_answer(NetResult);
 void Room_RequestLists(void);
 void func_0055B020(void (*)(NetResult));
 void func_005D2F90(NetResult);
@@ -41,38 +41,39 @@ s32 cnLBS_Read_RoomAllocation();
 void func_005D2D10(NetResult);
 
 /* Step 2 of the quick entry (screen 13): sends our short record, enters the chosen room (up to 0x708 frames for the
-   answer in unk979), asks for func_0055B020's answer and reads the plaza list again. */
+   answer in unk979), asks for func_0055B020's answer and reads the plaza list again.
+   File 1 only. */
 void func_005D1AE0(u8 *b) {
     NetFrontWork *w = (NetFrontWork *)b;
     NetMiniData *d;
 
-    switch (w->unk10) {
+    switch (w->step3) {
     case 0:
-        timeout_counter_reset();
-        w->unk42B = 0xC;
+        start_request_timeout();
+        w->awaitedRequest = 0xC;
         d = (NetMiniData *)(b + 0x19F8);
         memset(d, 0, sizeof(NetMiniData));
-        func_00822A30(d);
+        build_play_statistics(d);
         d->id = D_0062E23C[0];
         d->sub = D_0062E238[0];
         d->kind = 0;
         d->scenario = D_00306645[0];
-        cnLBS_Send_UserMiniData(d, sizeof(NetMiniData), func_005D2E90);
-        w->unk10++;
+        cnLBS_Send_UserMiniData(d, sizeof(NetMiniData), on_user_mini_data_answer);
+        w->step3++;
         w->unk456 = 0;
         break;
     case 1:
     case 3:
     case 6:
     case 8:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 2:
-        timeout_counter_reset();
-        w->unk42B = 0x10;
+        start_request_timeout();
+        w->awaitedRequest = 0x10;
         w->unk979 = -1;
-        cnLBS_RoomEntry((u16)cnLbc_CheckInFloorOrder(2), D_005FFF42, func_005D2F00);
-        w->unk10++;
+        cnLBS_RoomEntry((u16)cnLbc_CheckInFloorOrder(2), D_005FFF42, on_room_entry_answer);
+        w->step3++;
         w->unk974 = 0x708;
         break;
     case 4:
@@ -80,97 +81,99 @@ void func_005D1AE0(u8 *b) {
         if (!w->unk979) {
             Room_RequestLists();
         } else if (w->unk979 == 1) {
-            w->unk10++;
+            w->step3++;
         } else if (w->unk974 <= 0) {
-            w->unk10++;
+            w->step3++;
         }
         break;
     case 5:
-        w->unk10++;
-        timeout_counter_reset();
-        w->unk42B = 0x13;
+        w->step3++;
+        start_request_timeout();
+        w->awaitedRequest = 0x13;
         func_0055B020(func_005D2F90);
         break;
     case 7:
-        w->unk10++;
-        timeout_counter_reset();
-        w->unk42B = 8;
+        w->step3++;
+        start_request_timeout();
+        w->awaitedRequest = 8;
         cnLBS_Read_RoomAllocation(0, 0xB7, func_005D2D10);
         break;
     }
 }
 
-void ui_sound_play_a(s32, s32);
+void fade_screen_in(s32, s32);
 void clear_overlay_callback_pool(void);
 void clear_lobby_avatar_slots(void);
 void create_predefined_modal_text_callback(s32);
-s32 ui_sound_is_idle(void);
+s32 is_fade_idle(void);
 s32 input_pressed(s32);
 void request_modal_close_by_id_or_all_marker(s32);
 
-/* Waits for the message's sound, then up to 0x708 frames or a button, and returns to screen 11. */
+/* Waits for the message's sound, then up to 0x708 frames or a button, and returns to screen 11.
+   File 1 only. */
 #ifdef VERSION_F2
 /* File 2 does not wait for the message sounds. */
 void SoftKeyboard_exit(void);
-void func_005D20C0(NetFrontWork *w) {
-    switch (w->unk10) {
+/* File 2 only. */
+void show_notice_then_return_to_menu(NetFrontWork *w) {
+    switch (w->step3) {
     case 0:
         SoftKeyboard_exit();
         create_predefined_modal_text_callback(-0x52);
-        w->unk10++;
+        w->step3++;
         break;
     case 1:
-        w->unk10++;
-        w->unk16 = 8;
+        w->step3++;
+        w->countdown = 8;
         break;
     case 2:
-        if (--w->unk16 < 0) {
-            w->unk10++;
-            w->unk16 = 0x708;
+        if (--w->countdown < 0) {
+            w->step3++;
+            w->countdown = 0x708;
         }
         break;
     case 3:
-        if (--w->unk16 < 0 || input_pressed(0x30) != 0) {
-            w->unk10++;
+        if (--w->countdown < 0 || input_pressed(0x30) != 0) {
+            w->step3++;
         }
         break;
     case 4:
         request_modal_close_by_id_or_all_marker(0x4C);
-        reset_to_frontend_mode_11((NetFrontWork *)D_0062E230);
+        reset_to_frontend_mode_11((NetFrontWork *)gNetFront);
         break;
     }
 }
 #else
-void func_005D20C0(NetFrontWork *w) {
-    switch (w->unk10) {
+void show_notice_then_return_to_menu(NetFrontWork *w) {
+    switch (w->step3) {
     case 0:
-        ui_sound_play_a(0, 0xA);
+        fade_screen_in(0, 0xA);
         clear_overlay_callback_pool();
         clear_lobby_avatar_slots();
         create_predefined_modal_text_callback(-0x52);
-        w->unk10++;
+        w->step3++;
         break;
     case 1:
-        if (ui_sound_is_idle() != 0) {
-            w->unk10++;
-            w->unk16 = 8;
+        if (is_fade_idle() != 0) {
+            w->step3++;
+            w->countdown = 8;
         }
         break;
     case 2:
-        if (--w->unk16 < 0) {
-            w->unk10++;
-            w->unk16 = 0x708;
+        if (--w->countdown < 0) {
+            w->step3++;
+            w->countdown = 0x708;
         }
         break;
     case 3:
-        if (--w->unk16 < 0 || input_pressed(0x30) != 0) {
-            w->unk10++;
+        if (--w->countdown < 0 || input_pressed(0x30) != 0) {
+            w->step3++;
         }
         break;
     case 4:
-        if (ui_sound_is_idle() != 0) {
+        if (is_fade_idle() != 0) {
             request_modal_close_by_id_or_all_marker(0x4C);
-            reset_to_frontend_mode_11((NetFrontWork *)D_0062E230);
+            reset_to_frontend_mode_11((NetFrontWork *)gNetFront);
         }
         break;
     }
@@ -181,24 +184,25 @@ void func_005D20C0(NetFrontWork *w) {
 /* One song of the lobby's table, as far as its id. */
 typedef struct { s32 id; u8 unk4[20]; } NetSong;
 extern NetSong D_005DB040[];
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 extern NetPlazaInfo PlazaInfo[];
 s32 cnLbc_CheckInFloorOrder(s32);
-void ui_sound_play_a(s32, s32);
-void ui_sound_play_b(s32, s32);
+void fade_screen_in(s32, s32);
+void fade_screen_out(s32, s32);
 void configure_stream_channel_level_ramp(s32, s32, s32);
-void timeout_counter_reset(void);
-void timeout_counter_tick(void);
-void func_0055FA80(s32, void (*)(NetResult));
-void func_005D33E0(NetResult);
+void start_request_timeout(void);
+s32 wait_request_or_leave(void);
+int Lobby_AskMatchEntry(int enter, int cb);
+void on_match_entry_answer(NetResult);
 void func_00549200(s32);
 void create_overlay_draw_item_26(s32);
 void start_ADXT_archive_member(s32, s32, s32);
 void activate_lobby_avatar_slot(s32, s32, s32);
-void create_avatar_event_debounce_cb(void);
+void create_avatar_hold_task(void);
 #define PLAYER_ID(i) (((NetMiniData *)((NetListedView *)w)->rec[i].info)->id)
 /* The match-start steps (unk10): fades out, asks the server, plays the floor's music and speaks the lines of the
-   other players, then ours, and arms the countdown (unk95C) when waiting. */
+   other players, then ours, and arms the countdown (unk95C) when waiting.
+   File 1 only. */
 #pragma push
 #pragma optimization_level 4
 void func_005D22C0(NetFrontWork *w) {
@@ -206,28 +210,28 @@ void func_005D22C0(NetFrontWork *w) {
     u16 *count;
     s32 floor;
 
-    switch (w->unk10) {
+    switch (w->step3) {
     case 0:
-        ui_sound_play_b(0, 1);
+        fade_screen_out(0, 1);
         configure_stream_channel_level_ramp(0, 0, 0x10);
-        w->unk16 = 0x10;
-        w->unk10++;
+        w->countdown = 0x10;
+        w->step3++;
         w->unk49C = 0;
         /* fallthrough */
     case 1:
-        if (--w->unk16 < 0) {
-            w->unk16 = 0;
-            w->unk10++;
+        if (--w->countdown < 0) {
+            w->countdown = 0;
+            w->step3++;
         }
         break;
     case 2:
-        timeout_counter_reset();
-        w->unk42B = 0x16;
-        func_0055FA80(1, func_005D33E0);
-        w->unk10++;
+        start_request_timeout();
+        w->awaitedRequest = 0x16;
+        Lobby_AskMatchEntry(1, on_match_entry_answer);
+        w->step3++;
         break;
     case 3:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 4:
         func_00549200(w->unk6);
@@ -241,13 +245,13 @@ void func_005D22C0(NetFrontWork *w) {
                 activate_lobby_avatar_slot(-1, PLAYER_ID(i), 0);
             }
         }
-        w->unk10++;
-        w->unk16 = 0x3C;
-        create_avatar_event_debounce_cb();
+        w->step3++;
+        w->countdown = 0x3C;
+        create_avatar_hold_task();
         /* fallthrough */
     case 5:
-        if (--w->unk16 < 0) {
-            ui_sound_play_a(0, 0x10);
+        if (--w->countdown < 0) {
+            fade_screen_in(0, 0x10);
             floor = cnLbc_CheckInFloorOrder(2) - 1;
             for (i = 0; i < PlazaInfo[floor].unk2; i++) {
                 if (w->unkC == PLAYER_ID(i)) {
@@ -255,18 +259,18 @@ void func_005D22C0(NetFrontWork *w) {
                     break;
                 }
             }
-            w->unk10++;
-            w->unk16 = 0xB4;
+            w->step3++;
+            w->countdown = 0xB4;
         }
         break;
     case 6:
         if (w->unk94E != 0) {
-            w->unk95C = (D_0030659C[0] != 0 ? 0x708 : 0xE10) * 2;
-            w->unkF++;
+            w->unk95C = (gOptionsHalfRate[0] != 0 ? 0x708 : 0xE10) * 2;
+            w->step2++;
         } else {
-            w->unkF++;
+            w->step2++;
         }
-        w->unk10 = 0;
+        w->step3 = 0;
         w->unk456 = 1;
         break;
     case 7:
@@ -276,32 +280,41 @@ void func_005D22C0(NetFrontWork *w) {
 #pragma pop
 #endif
 
+/* Restarts the front end on screen 13 at its first step, clearing its step counters, the background, the lobby
+   area and floor and the plaza list.
+   File 1 only. */
 void init_auto_frontend_mode13(void) {
-    D_0062E23E[0] = 0;
-    D_0062E23F[0] = 0;
-    D_0062E230[0] = 0xD;
-    D_0062E240[0] = 0;
-    D_0062E241[0] = 0;
-    func_00542840((u8 *)D_0062E230);
-    D_0062DCBC[0] = 0;
-    D_0062DCC0[0] = 0;
+    gNetFrontStep[0] = 0;
+    gNetFrontStep2[0] = 0;
+    gNetFront[0] = 0xD;
+    gNetFrontStep3[0] = 0;
+    gNetFrontStep4[0] = 0;
+    NetFront_ResetBackground((u8 *)gNetFront);
+    gLobbyArea[0] = 0;
+    gLobbyFloor[0] = 0;
     memset(PlazaInfo, 0, 0x28C8);
 }
 
+/* Moves the front end to screen 13 at step 1 (the lobby area stays), clearing the step counters, the floor and the
+   plaza list.
+   File 1 only. */
 void enter_auto_frontend_mode13(void) {
-    D_0062E23F[0] = 0;
-    D_0062E240[0] = 0;
-    D_0062E230[0] = 0xD;
-    D_0062E23E[0] = 1;
-    D_0062E241[0] = 0;
-    func_00542840((u8 *)D_0062E230);
-    D_0062DCC0[0] = 0;
+    gNetFrontStep2[0] = 0;
+    gNetFrontStep3[0] = 0;
+    gNetFront[0] = 0xD;
+    gNetFrontStep[0] = 1;
+    gNetFrontStep4[0] = 0;
+    NetFront_ResetBackground((u8 *)gNetFront);
+    gLobbyFloor[0] = 0;
     memset(PlazaInfo, 0, 0x28C8);
 }
 
 void clear_task_busy_flag(u8 *);
 void SoftKeyboard_exit(void);
 
+/* Sets up the room exit: clears the background and the busy flag, closes the keyboard and marks state 2; with
+   reopen it also sets two more flags.
+   File 1 only. */
 void init_auto_room_exit(s8 *w, s32 reopen) {
     if (reopen == 0) {
         w[1] = 0;
@@ -318,7 +331,7 @@ void init_auto_room_exit(s8 *w, s32 reopen) {
         w[0x443] = 1;
         w[0x49C] = 1;
     }
-    func_00542840((u8 *)w);
+    NetFront_ResetBackground((u8 *)w);
     clear_task_busy_flag((u8 *)w);
     w[0x43D] = -1;
     w[0x43E] = 0;
@@ -326,38 +339,40 @@ void init_auto_room_exit(s8 *w, s32 reopen) {
     w[0x459] = 2;
 }
 
+/* File 1 only. */
 void func_005D2AF0(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == 5) {
-        D_0062E65B[0] = 0;
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 5) {
+        gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
             enter_auto_frontend_mode13();
         } else {
             request_modal_close_by_id_or_all_marker(0x4C);
-            reset_to_frontend_mode_11(D_0062E230);
+            reset_to_frontend_mode_11(gNetFront);
         }
     }
 }
 
-extern s8 D_0062E230[], D_0062E23F[], D_0062E240[];
-extern u8 D_0062E65B[];
+extern s8 gNetFront[], gNetFrontStep2[], gNetFrontStep3[];
+extern u8 gNetFrontAwaitedRequest[];
 extern s32 D_0062EBA0[];
-extern u8 D_0062E7F8[], D_0062DCC2[];
+extern u8 gNetFrontServerMessage[], D_0062DCC2[];
 void cnLBS_Get_AllocationProgressCount(s32 *);
 void func_0055A630(u16 *);
 void cnLBS_Read_PlazaName(u16, u8 *);
-void func_0055A700(u16, u8 *);
-void func_0055A980(u16, u8 *);
+void Lobby_ReadRoomJoinedUsers(u16, u8 *);
+void Lobby_ReadRoomName(u16, u8 *);
 void cnLBS_Get_RoomJoinInfo(u16, u16 *, u16 *, u16 *, u16 *, u16 *);
 void cnLBS_Get_LobbyStatus(u16, u8 *);
 void cnLBS_Get_RoomProperty(u16, s32 *);
 void cnLBS_Get_ServerMessage(void *);
 
 /* As consume_room_browse_results, for the plaza list shown with a wait: done or failed, it goes on to the next screen step
-   (D_0062E23F) with D_0062EBA0 at 0x708. */
+   (gNetFrontStep2) with D_0062EBA0 at 0x708.
+   Both games. */
 void func_005D2B60(NetResult res) {
     s8 sub = res.unk1[0];
 
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(8, 9)) {
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(8, 9)) {
         if (res.val == 2) {
             switch ((s8)sub) {
             case 10: {
@@ -378,45 +393,46 @@ void func_005D2B60(NetResult res) {
 
                 p->unk0 = i + 1;
                 cnLBS_Read_PlazaName(i + 1, &p->unkE);
-                func_0055A700(i + 1, (u8 *)&p->unk2);
-                func_0055A980(i + 1, p->unk18);
+                Lobby_ReadRoomJoinedUsers(i + 1, (u8 *)&p->unk2);
+                Lobby_ReadRoomName(i + 1, p->unk18);
                 cnLBS_Get_RoomJoinInfo(i + 1, &p->unk4, &p->unk6, &p->unk8, &p->unkA, &p->unkC);
                 cnLBS_Get_LobbyStatus(i + 1, &p->unkF);
                 cnLBS_Get_RoomProperty(i + 1, &p->unk14);
             }
-            D_0062E65B[0] = 0;
-            D_0062E23F[0] = 1;
+            gNetFrontAwaitedRequest[0] = 0;
+            gNetFrontStep2[0] = 1;
             D_0062EBA0[0] = 0x708;
-            D_0062E240[0] = 0;
+            gNetFrontStep3[0] = 0;
         } else {
-            D_0062E65B[0] = 0;
-            D_0062E23F[0] = 1;
+            gNetFrontAwaitedRequest[0] = 0;
+            gNetFrontStep2[0] = 1;
             D_0062EBA0[0] = 0x708;
-            D_0062E240[0] = 0;
-            cnLBS_Get_ServerMessage(D_0062E7F8);
+            gNetFrontStep3[0] = 0;
+            cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         }
     }
 }
 
-extern s8 D_0062E230[], D_0062E23F[], D_0062E240[], D_0062E241[];
-extern u8 D_0062E65B[];
+extern s8 gNetFront[], gNetFrontStep2[], gNetFrontStep3[], gNetFrontStep4[];
+extern u8 gNetFrontAwaitedRequest[];
 extern s32 D_0062EBA0[];
-extern u8 D_0062E7F8[], D_0062DCC2[];
+extern u8 gNetFrontServerMessage[], D_0062DCC2[];
 void cnLBS_Get_AllocationProgressCount(s32 *);
 void func_0055A630(u16 *);
 void cnLBS_Read_PlazaName(u16, u8 *);
-void func_0055A700(u16, u8 *);
-void func_0055A980(u16, u8 *);
+void Lobby_ReadRoomJoinedUsers(u16, u8 *);
+void Lobby_ReadRoomName(u16, u8 *);
 void cnLBS_Get_RoomJoinInfo(u16, u16 *, u16 *, u16 *, u16 *, u16 *);
 void cnLBS_Get_LobbyStatus(u16, u8 *);
 void cnLBS_Get_RoomProperty(u16, s32 *);
 void cnLBS_Get_ServerMessage(void *);
 
-/* As func_005D2B60, reading less of each plaza's entry, and clearing D_0062E241 too. */
+/* As func_005D2B60, reading less of each plaza's entry, and clearing gNetFrontStep4 too.
+   Both games. */
 void func_005D2D10(NetResult res) {
     s8 sub = res.unk1[0];
 
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(8, 9)) {
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(8, 9)) {
         if (res.val == 2) {
             switch ((s8)sub) {
             case 10: {
@@ -440,53 +456,55 @@ void func_005D2D10(NetResult res) {
 
                 p->unk0 = i + 1;
 #ifdef VERSION_F2
-                func_0055A700(i + 1, counts);
+                Lobby_ReadRoomJoinedUsers(i + 1, counts);
 #endif
                 cnLBS_Read_PlazaName(i + 1, &p->unkE);
                 cnLBS_Get_LobbyStatus(i + 1, &p->unkF);
                 cnLBS_Get_RoomProperty(i + 1, &p->unk14);
 #ifdef VERSION_F2
-                func_0055A700(i + 1, counts);
+                Lobby_ReadRoomJoinedUsers(i + 1, counts);
 #endif
             }
-            D_0062E65B[0] = 0;
-            D_0062E23F[0] = 1;
+            gNetFrontAwaitedRequest[0] = 0;
+            gNetFrontStep2[0] = 1;
             D_0062EBA0[0] = 0x708;
-            D_0062E240[0] = 0;
-            D_0062E241[0] = 0;
+            gNetFrontStep3[0] = 0;
+            gNetFrontStep4[0] = 0;
         } else {
-            D_0062E65B[0] = 0;
-            D_0062E23F[0] = 1;
+            gNetFrontAwaitedRequest[0] = 0;
+            gNetFrontStep2[0] = 1;
             D_0062EBA0[0] = 0x708;
-            D_0062E240[0] = 0;
-            D_0062E241[0] = 0;
-            cnLBS_Get_ServerMessage(D_0062E7F8);
+            gNetFrontStep3[0] = 0;
+            gNetFrontStep4[0] = 0;
+            cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         }
     }
 }
 
-void func_005D2E90(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(0xC, 0xD)) {
+/* Both games. */
+void on_user_mini_data_answer(NetResult res) {
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0xC, 0xD)) {
         if (res.val == 0 || res.val == -1) {
-            D_0062E65B[0] = 0;
-            D_0062E240[0]++;
+            gNetFrontAwaitedRequest[0] = 0;
+            gNetFrontStep3[0]++;
         }
     }
 }
 
-extern s8 D_0062E241[];
-extern u8 D_0062E7F8[];
+extern s8 gNetFrontStep4[];
+extern u8 gNetFrontServerMessage[];
 void cnLBS_Get_ServerMessage(void *);
 
-void func_005D2F00(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(0x10, 0x11)) {
-        D_0062E65B[0] = 0;
+/* Both games. */
+void on_room_entry_answer(NetResult res) {
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x10, 0x11)) {
+        gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
-            D_0062E240[0]++;
+            gNetFrontStep3[0]++;
         } else {
-            cnLBS_Get_ServerMessage(D_0062E7F8);
-            D_0062E241[0] = 0;
-            D_0062E240[0] = 5;
+            cnLBS_Get_ServerMessage(gNetFrontServerMessage);
+            gNetFrontStep4[0] = 0;
+            gNetFrontStep3[0] = 5;
         }
     }
 }
@@ -494,12 +512,13 @@ void func_005D2F00(NetResult res) {
 extern s8 D_0062EBA9[];
 void enter_screen_mode(s32);
 
+/* Both games. */
 void func_005D2F90(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(0x13, 0x14)) {
-        D_0062E65B[0] = 0;
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x13, 0x14)) {
+        gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
-            D_0062E241[0] = 0;
-            D_0062E240[0] = 7;
+            gNetFrontStep4[0] = 0;
+            gNetFrontStep3[0] = 7;
             D_0062EBA9[0] = -1;
         } else {
             enter_screen_mode(4);
@@ -507,53 +526,57 @@ void func_005D2F90(NetResult res) {
     }
 }
 
-extern s8 D_0062E23F[];
+extern s8 gNetFrontStep2[];
 extern u8 D_0062EB7E[];
 extern s32 D_0062EBA0[];
 
+/* Both games. */
 void func_005D3010(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(9, 10)) {
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(9, 10)) {
         if (res.val == 0) {
-            D_0062E65B[0] = 0;
+            gNetFrontAwaitedRequest[0] = 0;
             D_0062EB7E[0] = 1;
-            D_0062E240[0]++;
+            gNetFrontStep3[0]++;
         } else if (res.val == -1) {
-            D_0062E65B[0] = 0;
-            cnLBS_Get_ServerMessage(D_0062E7F8);
-            D_0062E240[0] = 0;
-            D_0062E23F[0] = 1;
+            gNetFrontAwaitedRequest[0] = 0;
+            cnLBS_Get_ServerMessage(gNetFrontServerMessage);
+            gNetFrontStep3[0] = 0;
+            gNetFrontStep2[0] = 1;
             D_0062EBA0[0] = 0x708;
-            D_0062E241[0] = 0;
+            gNetFrontStep4[0] = 0;
         }
     }
 }
 
+/* Both games. */
 void func_005D30D0(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(0xA, 0xB)) {
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0xA, 0xB)) {
         if (res.val == 0) {
-            D_0062E65B[0] = 0;
-            D_0062E240[0]++;
+            gNetFrontAwaitedRequest[0] = 0;
+            gNetFrontStep3[0]++;
         } else if (res.val == -1) {
-            D_0062E65B[0] = 0;
-            D_0062E23F[0] = 1;
+            gNetFrontAwaitedRequest[0] = 0;
+            gNetFrontStep2[0] = 1;
             D_0062EBA0[0] = 0x708;
-            D_0062E240[0] = 0;
-            D_0062E241[0] = 0;
+            gNetFrontStep3[0] = 0;
+            gNetFrontStep4[0] = 0;
         }
     }
 }
 
+/* File 1 only. */
 void func_005D3170(void) {
-    if ((D_0062E230[0] != 6) && (D_0062E65B[0] == 0xB)) {
-        D_0062E65B[0] = 0;
-        D_0062E240[0] += 1;
+    if ((gNetFront[0] != 6) && (gNetFrontAwaitedRequest[0] == 0xB)) {
+        gNetFrontAwaitedRequest[0] = 0;
+        gNetFrontStep3[0] += 1;
     }
 }
 
+/* File 1 only. */
 void func_005D31C0(void) {
-    if ((D_0062E230[0] != 6) && (D_0062E65B[0] == 0xD)) {
-        D_0062E65B[0] = 0;
-        D_0062E240[0] += 1;
+    if ((gNetFront[0] != 6) && (gNetFrontAwaitedRequest[0] == 0xD)) {
+        gNetFrontAwaitedRequest[0] = 0;
+        gNetFrontStep3[0] += 1;
     }
 }
 
@@ -561,42 +584,46 @@ extern u16 D_0062E682[], D_0062E684[];
 void cnetGet_Room_LastRecvNumber(u16 *);
 void cnLBS_Get_MatchEntryJoinUser(u16, u16 *, u16 *);
 
-extern u8 D_0062DCC0[];
+extern u8 gLobbyFloor[];
 typedef struct { u16 unk0; u8 unk2[0x15A]; } NetPlazaMark;
 extern NetPlazaMark D_006294A6[];
-void func_0055A700(u16, u8 *);
+void Lobby_ReadRoomJoinedUsers(u16, u8 *);
 
 extern u8 D_00630BD4[];
 typedef struct { u8 unk0[0x2C24]; u8 unk2C24[8]; u8 unk2C2C[0x14]; u8 unk2C40[0x3A8 - 0x1C]; } NetFrontRoom;
-void func_0055BA20(u16, u8 *, u8 *, u8 *);
+void cnLBS_Get_RoomMemberList(u16, u8 *, u8 *, u8 *);
 
+/* Both games. */
 void func_005D3210(NetResult res) {
     s32 i;
 
-    if (D_0062E230[0] != 6) {
+    if (gNetFront[0] != 6) {
         memset(D_00630BD4, 0, 0xEA0);
         if (res.val == 0) {
             for (i = 0; i < 4; i++) {
-                u8 *r = (u8 *)D_0062E230 + i * 0x3A8;
+                u8 *r = (u8 *)gNetFront + i * 0x3A8;
 
-                func_0055BA20(i, r + BY_GAME(0x2C24, 0x2E6C), r + BY_GAME(0x2C2C, 0x2E74), r + BY_GAME(0x2C40, 0x2E88));
+                cnLBS_Get_RoomMemberList(i, r + BY_GAME(0x2C24, 0x2E6C), r + BY_GAME(0x2C2C, 0x2E74),
+                        r + BY_GAME(0x2C40, 0x2E88));
             }
         }
     }
 }
 
+/* Both games. */
 void func_005D32A0(NetResult res) {
-    if (D_0062E230[0] != 6) {
-        s32 n = D_0062DCC0[0];
+    if (gNetFront[0] != 6) {
+        s32 n = gLobbyFloor[0];
 
         if (res.val == 0) {
-            func_0055A700(n, (u8 *)&PlazaInfo[n - 1].unk2);
+            Lobby_ReadRoomJoinedUsers(n, (u8 *)&PlazaInfo[n - 1].unk2);
         } else {
             D_006294A6[n].unk0 = 0;
         }
     }
 }
 
+/* Both games. */
 void func_005D3380(NetResult res) {
     if (res.val == 0) {
         cnetGet_Room_LastRecvNumber((u16 *)((u8 *)&res + 6));
@@ -607,45 +634,49 @@ void func_005D3380(NetResult res) {
     }
 }
 
-void func_005D33E0(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(0x16, 0x17)) {
-        D_0062E65B[0] = 0;
+/* Both games. */
+void on_match_entry_answer(NetResult res) {
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x16, 0x17)) {
+        gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
-            D_0062E240[0]++;
+            gNetFrontStep3[0]++;
         } else {
-            D_0062E240[0] = 0;
-            D_0062E23F[0] = 3;
+            gNetFrontStep3[0] = 0;
+            gNetFrontStep2[0] = 3;
         }
     }
 }
 
+/* Both games. */
 void func_005D3450(NetResult res) {
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == BY_GAME(0x18, 0x19)) {
-        D_0062E65B[0] = 0;
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == BY_GAME(0x18, 0x19)) {
+        gNetFrontAwaitedRequest[0] = 0;
         if (res.val == 0) {
-            D_0062E241[0] = 0;
-            D_0062E240[0]++;
+            gNetFrontStep4[0] = 0;
+            gNetFrontStep3[0]++;
         } else {
             enter_screen_mode(4);
         }
     }
 }
 
+/* Stops the three music streams, frees the character selection's textures and reloads the lobby font.
+   File 1 only. */
 void release_char_selection_assets(void) {
     stop_three_stream_channels();
-    free_channel_slots_4200_and_flush(0x1B);
+    release_selection_textures(0x1B);
     load_font_and_start_text_list(7);
 }
 
-void publish_combined_render_mode(s32 a, s32 b);
-void initialize_render_state_if_flag_clear(void);
-void admit_texture_palette_residency(s32 n, s32 *handles);
+void set_blend_mode(s32 a, s32 b);
+void begin_render_pass_once(void);
+s32 flReloadTexture(s32 n, s32 *handles);
 typedef struct {
     s16 x, y, w, h;
     u32 color;
     s16 u0, v0, u1, v1;
 } Sprite2D;
-s32 emit_textured_sprite_from_desc(Sprite2D *s);
+s32 Sprite2D_DrawTexRectScreen(Sprite2D *s);
 void flSetRenderState(s32 cmd, u32 arg);
 
 typedef struct { u8 pad0[0xBE]; s16 unkBE; u8 unkC0; } ObRowView;
@@ -657,7 +688,8 @@ extern NetSlotPos D_005ED2C0[];
 typedef struct { u8 unk0[4]; s32 first; u8 unk8[0x22A4 - 8]; s32 order[8]; } NetSlotWork;
 
 extern s16 D_005ED2C2[], D_005ED2C8[], D_005ED2CA[];
-/* Sets the mark's shown flag (w + 2) and place (w + 0x3C) for row n; rows 23 and 24 only set its size. */
+/* Sets the mark's shown flag (w + 2) and place (w + 0x3C) for row n; rows 23 and 24 only set its size.
+   File 1 only. */
 void init_sprite_layout(u8 *w, s32 n) {
     switch (n) {
     case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 7:
@@ -712,7 +744,8 @@ typedef struct { u8 unk0[0x24]; s16 width; } NetSlidePic;
 #pragma push
 #pragma optimization_level 4
 /* Starts the carousel's slide by one slot: each room's old and new x (D_005ED2C0) and its speed for 8 frames; the
-   one going round the end also crosses its own width and the screen's 640. */
+   one going round the end also crosses its own width and the screen's 640.
+   File 1 only. */
 void init_char_carousel(NetSlideWork *w) {
     s32 i;
     s32 k;
@@ -774,10 +807,11 @@ typedef struct {
     f32 speed[9];                   /* 0x2358 */
 } NetSwingWork;
 
-extern f32 D_00239E18;
-f32 func_00191B60(f32);
+extern f32 kTwoPi;
+f32 flSin(f32);
 /* One frame of the carousel's slide: moves each room by its speed times the sine of its swing, wrapping the end one
-   round the screen, and stops each at its new place. */
+   round the screen, and stops each at its new place.
+   File 1 only. */
 void advance_char_carousel(NetSwingWork *w) {
     s32 i;
     NetSwingPic *o;
@@ -791,7 +825,7 @@ void advance_char_carousel(NetSwingWork *w) {
         w->angle[i] = (w->angle[i] + *turn) & 0x7FFF;
         speed = &w->speed[i];
         from = &w->from[i];
-        *from += *speed * func_00191B60(D_00239E18 * (u32)*(u16 *)&w->angle[i] / 65536.0f);
+        *from += *speed * flSin(kTwoPi * (u32)*(u16 *)&w->angle[i] / 65536.0f);
         if (w->back == 0) {
             if (w->order[i] == 7 && 640.0f <= *from) {
                 *from = -1.0f * o->width;
@@ -817,6 +851,7 @@ void advance_char_carousel(NetSwingWork *w) {
     }
 }
 
+/* File 1 only. */
 void restore_char_carousel(NetSlotWork *w) {
     s32 i;
     s32 k;
@@ -847,10 +882,11 @@ typedef struct {
     u8 unk18[0x44 - 0x18];
     s32 color;                      /* 0x44 */
 } NetGlowPic;
-extern f32 D_00239E18;
-f32 func_00191B60(f32);
+extern f32 kTwoPi;
+f32 flSin(f32);
 
-/* Pictures 0x17 and 0x18 glow in a sine: up to full, held for 16 frames, down to nothing, and again. */
+/* Pictures 0x17 and 0x18 glow in a sine: up to full, held for 16 frames, down to nothing, and again.
+   File 1 only. */
 void func_005D3E30(NetGlowPic *p, s32 n) {
     if (n == 0x17 || n == 0x18) {
         switch (p->step) {
@@ -861,7 +897,7 @@ void func_005D3E30(NetGlowPic *p, s32 n) {
             p->step++;
             break;
         case 1:
-            p->alpha = 255.0f * func_00191B60(D_00239E18 * (u32)*(u16 *)&p->angle / 65536.0f);
+            p->alpha = 255.0f * flSin(kTwoPi * (u32)*(u16 *)&p->angle / 65536.0f);
             if (p->alpha >= 0xFF) {
                 p->alpha = 0xFF;
                 p->wait = 0x10;
@@ -877,7 +913,7 @@ void func_005D3E30(NetGlowPic *p, s32 n) {
             }
             break;
         case 3:
-            p->alpha = 255.0f * func_00191B60(D_00239E18 * (u32)*(u16 *)&p->angle / 65536.0f);
+            p->alpha = 255.0f * flSin(kTwoPi * (u32)*(u16 *)&p->angle / 65536.0f);
             if (p->alpha <= 0) {
                 p->alpha = 0;
                 p->angle = 0;
@@ -891,6 +927,7 @@ void func_005D3E30(NetGlowPic *p, s32 n) {
     }
 }
 
+/* File 1 only. */
 void func_005D4060(u8 *w) {
     s32 i;
 
@@ -907,6 +944,7 @@ void func_005D4060(u8 *w) {
 extern u8 *D_003065FC[];
 void load_demo_common_textures(void *);
 
+/* File 1 only. */
 void func_005D4A10(s32 v) {
     u8 *w = D_003065FC[0];
 
@@ -933,17 +971,19 @@ void func_005D4C70(NetBootWork *);
 s32 func_0034B080(u8);
 void func_0034ABF0(s32);
 void func_0034AAE0(void);
-void func_001BA7A0(s32);
+void AreaFade_Start(s32);
 void release_common_ui_keys_1_to_6(void);
-void cancel_profile_fade_clear_fullscreen(void);
+void AreaFade_ResetAndClearPause(void);
+/* File 1 only. */
 static inline void StartFadeOut(NetBootWork *w) {
     w->step++;
     w->frames = 0;
     func_0034ABF0(func_0034B080(D_002F88B3[0]));
-    func_001BA7A0(0xA);
+    AreaFade_Start(0xA);
 }
 
-/* A screen's steps: waits for its menu (unless skipped) to choose 5, plays out for 0x78 frames and returns 1. */
+/* A screen's steps: waits for its menu (unless skipped) to choose 5, plays out for 0x78 frames and returns 1.
+   File 1 only. */
 s32 func_005D4A70(void) {
     NetBootWork *w = (NetBootWork *)D_003065FC[0];
 
@@ -961,7 +1001,7 @@ s32 func_005D4A70(void) {
     case 1:
         w->frames++;
         if (w->frames == 0x6E) {
-            func_001BA7A0(9);
+            AreaFade_Start(9);
         }
         if (w->frames >= 0x78) {
             func_0034AAE0();
@@ -975,25 +1015,26 @@ s32 func_005D4A70(void) {
         w->step++;
         /* fallthrough */
     case 3:
-        cancel_profile_fade_clear_fullscreen();
+        AreaFade_ResetAndClearPause();
         return 1;
     }
     return 0;
 }
 
-/* The same code as func_005415E0, other symbols. */
+/* The same code as draw_title_picture, other symbols.
+   File 1 only. */
 void func_005D4BD0(s32 tex, Sprite2D *s) {
     if (tex != 0) {
-        initialize_render_state_if_flag_clear();
+        begin_render_pass_once();
         flSetRenderState(0xD, 0);
         flSetRenderState(0x5F, 5);
         flSetRenderState(0x60, 0);
         flSetRenderState(0x63, 0);
         flSetRenderState(0x6C, 0);
-        admit_texture_palette_residency(1, &tex);
+        flReloadTexture(1, &tex);
         flSetRenderState(4, tex);
-        publish_combined_render_mode(4, 5);
-        emit_textured_sprite_from_desc(s);
+        set_blend_mode(4, 5);
+        Sprite2D_DrawTexRectScreen(s);
     }
 }
 
@@ -1012,8 +1053,9 @@ extern char D_005FEBF8[];
 char *strcpy(char *, const char *);
 #define ACCOUNT ((NetAccountPage *)D_0023C090)
 
-/* Sets up the new account fields from the typed ones for the page chosen (unk68E7A); page 0x52 clears them all. */
-void func_005D57A0(void) {
+/* Sets up the new account fields from the typed ones for the page chosen (unk68E7A); page 0x52 clears them all.
+   Both games. */
+void BsMcSetupIDPW(void) {
     switch (D_0023C08C->unk68E7A) {
     case 0xB:
         strcpy(ACCOUNT->newId, ACCOUNT->id);
@@ -1049,17 +1091,18 @@ void func_005D57A0(void) {
     }
 }
 
-extern u8 D_0035E270[];
+extern u8 CNFile[];
 extern u8 D_006BF0C0[], D_006BF0D0[];
 void *memcpy(void *, const void *, unsigned int);
-void func_005D57A0(void);
+void BsMcSetupIDPW(void);
 s32 func_00595B30(void);
 void Dialog_ResetBoxState(void);
 
 /* Writes the changed account into the save file (at 0x960 and 0x96B), keeping the old fields to put back if the
-   save (func_00595B30) fails. */
+   save (func_00595B30) fails.
+   Both games. */
 void func_005D5960(void) {
-    u8 *file = D_0035E270;
+    u8 *file = CNFile;
 
     switch (D_0023C08C->unk68E7B) {
     case 0:
@@ -1074,7 +1117,7 @@ void func_005D5960(void) {
     case 3:
         memcpy(D_006BF0D0, file + 0x960, 0xB);
         memcpy(D_006BF0C0, file + 0x96B, 9);
-        func_005D57A0();
+        BsMcSetupIDPW();
         memcpy(file + 0x960, D_0023C090 + 0x57F, 0xB);
         memcpy(file + 0x96B, D_0023C090 + 0x590, 9);
         D_0023C08C->unk68E7B++;
@@ -1105,8 +1148,9 @@ void func_005D5960(void) {
     }
 }
 
+/* Both games. */
 void func_005D5B30(u8 v) {
-    D_0023C08C->unk68E85 = 4;
+    D_0023C08C->dlgBoxKind = 4;
     D_0023C08C->unk68E87 = v;
 }
 
@@ -1117,6 +1161,7 @@ void func_005AB2F0(u8 *, u8 *);
 
 #ifdef VERSION_F2
 void FriendTimers_Fill(void);
+/* File 2 only. */
 s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
     s32 i;
     s32 found = 0;
@@ -1138,6 +1183,7 @@ s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
     return 0;
 }
 #else
+/* File 1 only. */
 s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
     s32 i;
 
@@ -1153,22 +1199,23 @@ s32 upsert_pending_contact_rows(u8 *w, s8 *s) {
 }
 #endif
 
-void func_00542E30(void);
-void func_00542E50(void);
-void func_00542E70(void);
+void copy_temp_friends_to_cnfile(void);
+void restore_friends_from_temp(void);
+void FriendData_CopyToTemp(void);
 s32 func_00595450(void);
 
 /* A friend list row (0x30 bytes). */
 typedef struct { char name[8]; char comment[0x10]; s32 unk18; u8 unk1C[0x14]; } NetFriend;
 typedef struct { s8 step; u8 unk1[4]; s8 count; } NetFriendStep;
 extern char D_008B9120[];
-s32 func_00824140(s8, s8 *, s8 *, char *, char *);
+s32 read_shop_slot(s8 id, s8 *a, s8 *b, void *name, void *second);
 s32 find_first_name_row(void *, u8, char *);
 int strcmp(const char *, const char *);
-char *strncpy(char *, const char *, int);
+void *strncpy(void *dst, const void *src, u32 n);
 
 /* Takes in the four players of the match: their comment into the friend list (counting the meeting), or, for a new
-   one that func_00824140 allows, a row of the new-friend list D_006BF0E0. */
+   one that read_shop_slot allows, a row of the new-friend list D_006BF0E0.
+   Both games. */
 s32 collect_contact_identities(void *front, NetFriendStep *s) {
     s8 a;
     s8 b;
@@ -1178,10 +1225,10 @@ s32 collect_contact_identities(void *front, NetFriendStep *s) {
     s32 n;
     s32 add;
 
-    func_00542E70();
+    FriendData_CopyToTemp();
     s->count = 0;
     for (i = 0; i < 4; i++) {
-        add = func_00824140(i, &a, &b, name, comment);
+        add = read_shop_slot(i, &a, &b, name, comment);
         if (name[0] != 0 && strcmp(D_008B9120, name) != 0) {
             n = find_first_name_row(tmp_friend_data, 0x32, name);
             if (n != -1) {
@@ -1205,13 +1252,14 @@ s32 collect_contact_identities(void *front, NetFriendStep *s) {
     return 0;
 }
 
-/* Waits for func_00595450 and closes the window as it answered; 1 once done. */
+/* Waits for func_00595450 and closes the window as it answered; 1 once done.
+   Both games. */
 s32 presence_list_net_tick(s32 unused, s8 *state) {
     s32 result;
 
     switch (state[1]) {
     case 0:
-        func_00542E30();
+        copy_temp_friends_to_cnfile();
         state[1]++;
         break;
     case 1:
@@ -1219,9 +1267,9 @@ s32 presence_list_net_tick(s32 unused, s8 *state) {
         if (result != 0) {
             state[1]++;
             if (result < 0) {
-                func_00542E70();
+                FriendData_CopyToTemp();
             } else {
-                func_00542E50();
+                restore_friends_from_temp();
             }
         }
         break;
@@ -1232,8 +1280,9 @@ s32 presence_list_net_tick(s32 unused, s8 *state) {
 }
 
 void create_predefined_modal_text_callback(s32);
-/* Plays a sound, waits a second, plays another and moves on. */
-s32 presence_list_delay_sfx(s32 unused, s8 *state) {
+/* Shows modal message 0x7A, waits 60 frames, closes the modal (id 0x4C) and moves on to the next step.
+   Both games. */
+s32 show_notice_one_second(s32 unused, s8 *state) {
     switch (state[1]) {
     case 0:
         create_predefined_modal_text_callback(0x7A);
@@ -1262,68 +1311,70 @@ void func_00559E90();
 extern s8 D_0062DCBE[];
 extern u8 D_0062BED0[];
 void func_0055A1D0(u16, u8 *);
-void func_0055A090(u16, u8 *);
+void Lobby_ReadLobbyJoinedUsers(u16, u8 *);
 void func_0055A310(u16, u8 *);
-/* The lobby list's reply: asks for each lobby's status, name and explanation, or shows the server's message. */
+/* The lobby list's reply: asks for each lobby's status, name and explanation, or shows the server's message.
+   File 1 only. */
 void func_005D29E0(NetResult res) {
     s32 i;
     u8 *lobby;
 
-    if (D_0062E230[0] != 6 && D_0062E65B[0] == 7 && res.val != 2) {
+    if (gNetFront[0] != 6 && gNetFrontAwaitedRequest[0] == 7 && res.val != 2) {
         if (res.val == 0) {
             func_00559E90(D_0062DCBE);
             for (i = 0; i < *(u16 *)D_0062DCBE; i++) {
                 lobby = D_0062BED0 + i * 0x15C;
                 *(u16 *)lobby = i + 1;
                 func_0055A1D0(i + 1, lobby + 0xE);
-                func_0055A090(i + 1, lobby + 2);
+                Lobby_ReadLobbyJoinedUsers(i + 1, lobby + 2);
                 func_0055A310(i + 1, lobby + 0x59);
             }
-            D_0062E65B[0] = 0;
-            D_0062E240[0] = 0;
-            D_0062E23F[0]++;
+            gNetFrontAwaitedRequest[0] = 0;
+            gNetFrontStep3[0] = 0;
+            gNetFrontStep2[0]++;
         } else {
-            D_0062E65B[0] = 0;
-            cnLBS_Get_ServerMessage(D_0062E7F8);
+            gNetFrontAwaitedRequest[0] = 0;
+            cnLBS_Get_ServerMessage(gNetFrontServerMessage);
         }
     }
 }
 
-void draw_status_sprite(void);
-void timeout_counter_reset(void);
+void Loading_DrawPicture(void);
+void start_request_timeout(void);
 void func_00559DC0();
 void func_0034AAE0(void);
 void clear_overlay_callback_pool(void);
 void clear_lobby_avatar_slots(void);
-void ui_sound_play_a(s32, s32);
-void timeout_counter_tick();
+void fade_screen_in(s32, s32);
+void wait_request_or_leave();
 s32 read_profile_record_byte_two_when_valid(s32);
 s32 cnLbc_CheckInFloorOrder(s32);
 int cnLBS_LobbyEntry();
 int cnLBS_Read_RoomAllocation();
 void func_005D2B60();
-/* The lobby list screen: asks for the lobbies, waits, then enters the chosen one. */
+/* The lobby list screen: asks for the lobbies, waits, then enters the chosen one.
+   File 1 only. */
 void request_dir2_then_join_option(s8 *w) {
-    draw_status_sprite();
+    Loading_DrawPicture();
     w[0x44A] = 1;
     switch (w[0xF]) {
     case 0:
-        timeout_counter_reset();
+        start_request_timeout();
         w[0x42B] = 7;
         func_00559DC0(0, 0xB, func_005D29E0);
         w[0xF]++;
         func_0034AAE0();
         clear_overlay_callback_pool();
         clear_lobby_avatar_slots();
-        ui_sound_play_a(0, 1);
+        fade_screen_in(0, 1);
         break;
     case 1:
     case 3:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     case 2:
-        D_0062DCBC[0] = read_profile_record_byte_two_when_valid(w[6]);
-        timeout_counter_reset();
+        gLobbyArea[0] = read_profile_record_byte_two_when_valid(w[6]);
+        start_request_timeout();
         w[0x42B] = 5;
         cnLBS_LobbyEntry((u16)cnLbc_CheckInFloorOrder(1), func_005D2AF0);
         w[0xF]++;
@@ -1333,7 +1384,8 @@ void request_dir2_then_join_option(s8 *w) {
     }
 }
 
-/* Opens the plaza list: clears the 30 entries, numbers them and asks the server for them. */
+/* Opens the plaza list: clears the 30 entries, numbers them and asks the server for them.
+   File 1 only. */
 void initialize_thirty_rooms_and_start_browse(s8 *w) {
     s32 i;
 
@@ -1353,12 +1405,12 @@ void initialize_thirty_rooms_and_start_browse(s8 *w) {
         for (i = 29; i >= 0; i--) {
             PlazaInfo[i].unk0 = i + 1;
         }
-        timeout_counter_reset();
+        start_request_timeout();
         w[0x42B] = 8;
         cnLBS_Read_RoomAllocation(0, 0xB7, func_005D2B60);
         break;
     case 2:
-        timeout_counter_tick();
+        wait_request_or_leave();
         break;
     }
 }

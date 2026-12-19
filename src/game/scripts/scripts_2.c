@@ -12,13 +12,11 @@
 #include "options.h"
 #include "game.h"
 #include "item.h"
-#include "actor_step.h"
-#include "actor_motion_step.h"
 
 extern s16 D_0048B5B0[][0x80];
 
 void request_or_release_timed_claim_slot_using_local_session_owner(u32 i, u8 take, u32 value);
-void request_mode0_spk_text_with_explicit_lifetime_priority_and_zero_delay(u16 msg, s32 a, s32 b);
+void TimedText_ShowMode0WithPriority(u16 msg, s32 a, s32 b);
 void *ItemPlace_PutBack(s32 place, s32 a);
 
 extern u16 D_0048BDE0[];
@@ -36,7 +34,7 @@ extern SoundSrcRec D_003941A0[];
 
 extern u32 D_0048BFA0[];
 void set_control_gate_4bae8d(void);
-void clear_control_gates_and_tail_cleanup_candidate(void);
+void reset_screen_load_flags_and_reload(void);
 
 extern s32 D_00470924[];
 extern u8 D_0048AEA7[];
@@ -56,7 +54,8 @@ typedef struct {
     f32 y;
     f32 z;
 } CallbackTask;
-extern u8 D_0048BE80[];
+extern u8 gRoomNpcIds[];
+void Task_StepColorFade(void);
 
 /* An entry of D_003614F0 (0x78 bytes), the NPCs' records. */
 typedef struct {
@@ -146,7 +145,7 @@ typedef struct {
     u8 unk5D;
     u8 unk5E[2];
 } EnemySlot;            /* 0x60 */
-extern EnemySlot D_0071A030[0x100];
+extern EnemySlot gEnemySets[0x100];
 void func_00825E30(s32 a);
 extern u8 D_0023C02C;
 
@@ -157,7 +156,7 @@ s32 func_00346C50(const f32 *a, const f32 *b);
 s32 Thing_IsInView(Thing *t, f32 *to, u32 range);
 void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 
 /* Turns the actor towards its route point: picks the left or right turn motion, then spins until the point is in view. */
 void func_006D0A80(Thing *t);
@@ -173,24 +172,28 @@ extern DrawObjFull *D_0023C028;   /* the target */
 
 extern s16 D_0070951C[];
 extern s16 D_0070958E[];
-s32 crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(s32 frame, Thing *t, s32 sound, s32 vary,
+s32 Enemy_PlayVariedSoundAtFrame(s32 frame, Thing *t, s32 sound, s32 vary,
     f32 speed);
 s32 crossing_gated_collision_flag_and_descriptor_update_candidate(s32 frame, Thing *t, s8 mode, s32 sound, f32 speed);
 
-/* Script command: requests or releases a timed claim slot for the local session owner. */
+/* script_op_three_argument_message_adapter: room script command, three argument message adapter.
+   Script command: requests or releases a timed claim slot for the local session owner.
+   Both games. */
 /* match: without the cast of the last argument the three load in another order. */
 s32 script_op_three_argument_message_adapter(u32 *args) {
     request_or_release_timed_claim_slot_using_local_session_owner(args[0], *(u8 *)&args[1], (s32)args[2]);
     return 0;
 }
 
-/* Script condition: skips the following block unless we hold a timed claim slot (or when we do, with args[1] 0);
-   returns 2 when it skips. */
+/* script_op_condition_predicate_nonzero: room script command, condition predicate nonzero.
+   Script condition: skips the following block unless we hold a timed claim slot (or when we do, with args[1] 0);
+   returns 2 when it skips.
+   Both games. */
 s32 script_op_condition_predicate_nonzero(u32 *args) {
     u32 n = args[0];
     s32 v = args[1];
 
-    D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
+    gScript.ifDepth[(u8)gScript.cur]++;
     if (v != 0) {
         if (classify_timed_claim_slot_against_local(n) != 0) {
             Script_SkipFalseIf();
@@ -205,13 +208,15 @@ s32 script_op_condition_predicate_nonzero(u32 *args) {
     return 0;
 }
 
-/* Script condition: skips the following block unless a timed claim slot's state is 1, neither ours (0) nor marked in
-   D_0048AE30 (2), or when it is, with args[1] 0; returns 2 when it skips. */
+/* script_op_condition_predicate_equals_one: room script command, condition predicate equals one.
+   Script condition: skips the following block unless a timed claim slot's state is 1, neither ours (0) nor marked in
+   gClaimTimes (2), or when it is, with args[1] 0; returns 2 when it skips.
+   Both games. */
 s32 script_op_condition_predicate_equals_one(u32 *args) {
     u32 n = args[0];
     s32 v = args[1];
 
-    D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
+    gScript.ifDepth[(u8)gScript.cur]++;
     if (v != 0) {
         if (classify_timed_claim_slot_against_local(n) != 1) {
             Script_SkipFalseIf();
@@ -226,17 +231,19 @@ s32 script_op_condition_predicate_equals_one(u32 *args) {
     return 0;
 }
 
-/* Script command: sets a packed parameter on every kind 1 zone record with the given id; returns 0. */
+/* script_op_set_type_one_packed_parameter: room script command, set type one packed parameter.
+   Script command: sets a packed parameter on every kind 1 zone record with the given id; returns 0.
+   Both games. */
 s32 script_op_set_type_one_packed_parameter(u32 *args) {
     ZoneRec *a;
     u32 id = args[0];
     u32 hi = args[1];
     u32 lo = args[2];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL; a = a->prev) {
+    for (a = gZoneList; a != NULL; a = a->prev) {
         if (a->kind == 1 && a->id == id) {
             a->unk88 = 1;
             a->unk84 = (hi << 12) | lo;
@@ -245,13 +252,15 @@ s32 script_op_set_type_one_packed_parameter(u32 *args) {
     return 0;
 }
 
-/* Script condition: skips the following block unless a bit of a halfword mask is set (or clear, if negated);
-   returns 2 when it skips. */
+/* script_op_condition_halfword_mask: room script command, condition halfword mask.
+   Script condition: skips the following block unless a bit of a halfword mask is set (or clear, if negated);
+   returns 2 when it skips.
+   Both games. */
 s32 script_op_condition_halfword_mask(u32 *args) {
     u32 n = args[0];
     s32 v = args[1];
 
-    D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
+    gScript.ifDepth[(u8)gScript.cur]++;
     if (v != 0) {
         if ((D_0048BDE0[0] & (1 << n)) == 0) {
             Script_SkipFalseIf();
@@ -267,7 +276,8 @@ s32 script_op_condition_halfword_mask(u32 *args) {
 }
 
 /* Script command: sets a word on every kind 0 zone record (and the kind 2 ones with the given sub-id) with the
-   given id; returns 0. */
+   given id; returns 0.
+   Both games. */
 s32 script_op_set_type_zero_two_word6c(u32 *args) {
     ZoneRec *a;
     s32 v;
@@ -277,10 +287,10 @@ s32 script_op_set_type_zero_two_word6c(u32 *args) {
     id = args[0];
     v = args[1];
     sub = args[2];
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 0) {
             if (a->id == id) {
                 a->unk6C = v;
@@ -299,16 +309,18 @@ s32 script_op_set_type_zero_two_word6c(u32 *args) {
     return 0;
 }
 
-/* Script command: sets a halfword on every kind 1 zone record with the given id; returns 0. */
+/* script_op_set_type_one_halfword86: room script command, set type one halfword 86.
+   Script command: sets a halfword on every kind 1 zone record with the given id; returns 0.
+   Both games. */
 s32 script_op_set_type_one_halfword86(s32 *args) {
     ZoneRec *a;
     s32 id = args[0];
     s32 v = args[1];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL; a = a->prev) {
+    for (a = gZoneList; a != NULL; a = a->prev) {
         if (a->kind == 1 && a->id == id) {
             a->unk86 = v;
         }
@@ -316,7 +328,8 @@ s32 script_op_set_type_one_halfword86(s32 *args) {
     return 0;
 }
 
-/* Script command: the same for second ids 0 and 2, and a word at 0x64 of 0; returns 0. */
+/* Script command: the same for second ids 0 and 2, and a word at 0x64 of 0; returns 0.
+   Both games. */
 s32 func_0065C830(s32 *args) {
     ZoneRec *a;
     s32 id;
@@ -325,10 +338,10 @@ s32 func_0065C830(s32 *args) {
 
     id = args[0];
     v = args[1];
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    a = D_0023BD90;
+    a = gZoneList;
     while (a != NULL) {
         if (a->kind == 3 && ((mode = a->at44.id2) == 0 || mode == 2)) {
             if (a->id == id) {
@@ -351,15 +364,16 @@ s32 func_0065C830(s32 *args) {
 }
 
 /* Script command: disables the kind 3 zones with the given id and second id 0 or 2, and the kind 4 ones whose word at
-   0x64 is 0; returns 0. */
+   0x64 is 0; returns 0.
+   Both games. */
 s32 func_0065C8F0(u32 *args) {
     ZoneRec *a;
     s32 id = args[0];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 3 && (a->at44.id2 == 0 || a->at44.id2 == 2)) {
             if (a->id == id) {
                 a->enabled = 0;
@@ -377,17 +391,18 @@ s32 func_0065C8F0(u32 *args) {
     return 0;
 }
 
-/* Script command: sets a value and a byte on every kind 0 zone record with the given id; returns 0. */
+/* Script command: sets a value and a byte on every kind 0 zone record with the given id; returns 0.
+   Both games. */
 s32 func_0065C9A0(u32 *args) {
     ZoneRec *a;
     s32 id = args[0];
     s32 v = args[1];
     u8 b = args[2];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 0) {
             if (a->id == id) {
                 a->unk6C = v;
@@ -401,8 +416,10 @@ s32 func_0065C9A0(u32 *args) {
     return 0;
 }
 
-/* Script command: enables the kind 3 zones with the given id and second id 1 or 3 (3 also gets the halfword at 0x58),
-   and the kind 4 ones whose word at 0x64 is 1; returns 0. */
+/* script_op_enable_type_three_four_odd: room script command, enable type three four odd.
+   Script command: enables the kind 3 zones with the given id and second id 1 or 3 (3 also gets the halfword at 0x58),
+   and the kind 4 ones whose word at 0x64 is 1; returns 0.
+   Both games. */
 s32 script_op_enable_type_three_four_odd(s32 *args) {
     ZoneRec *a;
     s32 id;
@@ -411,10 +428,10 @@ s32 script_op_enable_type_three_four_odd(s32 *args) {
 
     id = args[0];
     v = args[1];
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    a = D_0023BD90;
+    a = gZoneList;
     while (a != NULL) {
         if (a->kind == 3 && ((mode = a->at44.id2) == 1 || mode == 3)) {
             if (a->id == id) {
@@ -436,15 +453,17 @@ s32 script_op_enable_type_three_four_odd(s32 *args) {
     return 0;
 }
 
-/* Script command: the same for second ids 1 and 3, and a word at 0x64 of 1; returns 0. */
+/* script_op_disable_type_three_four_odd: room script command, disable type three four odd.
+   Script command: the same for second ids 1 and 3, and a word at 0x64 of 1; returns 0.
+   Both games. */
 s32 script_op_disable_type_three_four_odd(u32 *args) {
     ZoneRec *a;
     s32 id = args[0];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 3 && (a->at44.id2 == 1 || a->at44.id2 == 3)) {
             if (a->id == id) {
                 a->enabled = 0;
@@ -462,15 +481,16 @@ s32 script_op_disable_type_three_four_odd(u32 *args) {
     return 0;
 }
 
-/* Script command: enables every kind 1 zone record with the given id; returns 0. */
+/* Script command: enables every kind 1 zone record with the given id; returns 0.
+   Both games. */
 s32 func_0065CD90(s32 *args) {
     ZoneRec *a;
     s32 id = args[0];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 1) {
             if (a->id == id) {
                 a->enabled = 1;
@@ -483,15 +503,16 @@ s32 func_0065CD90(s32 *args) {
     return 0;
 }
 
-/* Script command: disables every kind 1 zone record with the given id; returns 0. */
+/* Script command: disables every kind 1 zone record with the given id; returns 0.
+   Both games. */
 s32 func_0065CDF0(s32 *args) {
     ZoneRec *a;
     s32 id = args[0];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 1) {
             if (a->id == id) {
                 a->enabled = 0;
@@ -504,15 +525,16 @@ s32 func_0065CDF0(s32 *args) {
     return 0;
 }
 
-/* Script command: enables every kind 0 and kind 2 zone record with the given id; returns 0. */
+/* Script command: enables every kind 0 and kind 2 zone record with the given id; returns 0.
+   Both games. */
 s32 func_0065CE50(u32 *args) {
     ZoneRec *a;
     s32 id = args[0];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 0) {
             if (a->id == id) {
                 a->enabled = 1;
@@ -530,15 +552,16 @@ s32 func_0065CE50(u32 *args) {
     return 0;
 }
 
-/* Script command: disables every kind 0 and kind 2 zone record with the given id; returns 0. */
+/* Script command: disables every kind 0 and kind 2 zone record with the given id; returns 0.
+   Both games. */
 s32 func_0065CED0(u32 *args) {
     ZoneRec *a;
     s32 id = args[0];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 0) {
             if (a->id == id) {
                 a->enabled = 0;
@@ -556,38 +579,43 @@ s32 func_0065CED0(u32 *args) {
     return 0;
 }
 
-/* Script command: sets the control gate, or clears the gates when the argument is 0; returns 0. */
+/* script_op_select_paired_control_action: room script command, select paired control action.
+   Script command: sets the control gate, or clears the gates when the argument is 0; returns 0.
+   Both games. */
 s32 script_op_select_paired_control_action(s32 *args) {
     if (args[0] != 0) {
         set_control_gate_4bae8d();
     } else {
-        clear_control_gates_and_tail_cleanup_candidate();
+        reset_screen_load_flags_and_reload();
     }
     return 0;
 }
 
-/* Script command: stores the byte at 0x48AEA7; returns 0. */
+/* Script command: stores the byte at 0x48AEA7; returns 0.
+   Both games. */
 s32 script_op_store_global_byte_4b9d17(u32 *args) {
     D_0048AEA7[0] = args[0];
     return 0;
 }
 
-/* Script command: stops stream channel 0; returns 0. */
+/* Script command: stops stream channel 0; returns 0.
+   Both games. */
 s32 script_op_call_1ae190_zero(u32 *args) {
     stop_stream_channel(0);
     return 0;
 }
 
-/* Script command: enables every kind 9 zone record with the given id and sets its second id; returns 0. */
+/* Script command: enables every kind 9 zone record with the given id and sets its second id; returns 0.
+   Both games. */
 s32 func_0065D640(u32 *args) {
     ZoneRec *a;
     s32 id = args[0];
     s32 v = args[1];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 9) {
             if (a->id == id) {
                 a->enabled = 1;
@@ -601,7 +629,8 @@ s32 func_0065D640(u32 *args) {
     return 0;
 }
 
-/* Script command: starts a positional sound task at the given position; returns 0. */
+/* Script command: starts a positional sound task at the given position; returns 0.
+   Both games. */
 s32 script_op_create_callback_task_5d93f0(u32 *args) {
     CallbackTask *task;
 
@@ -615,7 +644,9 @@ s32 script_op_create_callback_task_5d93f0(u32 *args) {
     return 0;
 }
 
-/* Script command: sets flag 1 on the numbered record of a table of 32, if it is in use; returns 0. */
+/* script_op_set_record32_flag1: room script command, set record 32 flag 1.
+   Script command: sets flag 1 on the numbered record of a table of 32, if it is in use; returns 0.
+   Both games. */
 s32 script_op_set_record32_flag1(u32 *args) {
     u32 n = args[0];
 
@@ -629,7 +660,9 @@ s32 script_op_set_record32_flag1(u32 *args) {
     return 0;
 }
 
-/* Script command: clears flag 1 on the numbered record of a table of 32, if it is in use; returns 0. */
+/* script_op_clear_record32_flag1: room script command, clear record 32 flag 1.
+   Script command: clears flag 1 on the numbered record of a table of 32, if it is in use; returns 0.
+   Both games. */
 s32 script_op_clear_record32_flag1(u32 *args) {
     u32 n = args[0];
 
@@ -643,26 +676,30 @@ s32 script_op_clear_record32_flag1(u32 *args) {
     return 0;
 }
 
-/* Script command: places an NPC model at (0, 0, 0) (200 and up name one through D_0048BE80); returns 0. */
+/* script_op_object_create_default_adapter: room script command, object create default adapter.
+   Script command: places an NPC model at (0, 0, 0) (200 and up name one through gRoomNpcIds); returns 0.
+   Both games. */
 s32 script_op_object_create_default_adapter(u32 *args) {
     u32 model = args[0];
 
     if (model >= 0xC8) {
-        model = D_0048BE80[model] + 0xC8;
+        model = gRoomNpcIds[model] + 0xC8;
     }
     Npc_PlaceModel(model, 0, 0, 0);
     return 0;
 }
 
-/* Script command: takes an NPC model out of the room (200 and up name one through D_0048BE80) and removes its entity;
-   returns 0. */
+/* script_op_object_release_and_notify: room script command, object release and notify.
+   Script command: takes an NPC model out of the room (200 and up name one through gRoomNpcIds) and removes its entity;
+   returns 0.
+   Both games. */
 s32 script_op_object_release_and_notify(u32 *args) {
     u32 model = args[0];
     NpcRecord *e;
     s32 i;
 
     if (model >= 0xC8) {
-        model = D_0048BE80[model] + 0xC8;
+        model = gRoomNpcIds[model] + 0xC8;
     }
     Npc_UnplaceModel(model);
     for (i = 0, e = D_003614F0; i < 64; i++, e++) {
@@ -674,7 +711,9 @@ s32 script_op_object_release_and_notify(u32 *args) {
     return 0;
 }
 
-/* Script command: takes a model out of every scenario's list of NPC models; returns 0. */
+/* script_op_remove_object_pairs_all_rows: room script command, remove object pairs all rows.
+   Script command: takes a model out of every scenario's list of NPC models; returns 0.
+   Both games. */
 s32 script_op_remove_object_pairs_all_rows(u32 *args) {
     u16 id = args[0];
     s32 i;
@@ -691,7 +730,9 @@ s32 script_op_remove_object_pairs_all_rows(u32 *args) {
     return 0;
 }
 
-/* Script command: takes a model out of one scenario's list of NPC models; returns 0. */
+/* script_op_remove_object_pairs_row: room script command, remove object pairs row.
+   Script command: takes a model out of one scenario's list of NPC models; returns 0.
+   Both games. */
 s32 script_op_remove_object_pairs_row(u32 *args) {
     s32 row = args[0];
     u16 id = args[1];
@@ -706,7 +747,8 @@ s32 script_op_remove_object_pairs_row(u32 *args) {
     return 0;
 }
 
-/* Script command: creates a callback task and gives it the first argument. */
+/* Script command: creates a callback task and gives it the first argument.
+   Both games. */
 s32 script_op_create_callback_task_5d8850(u32 *args) {
     u8 *task = create_callback_task(NULL, Task_StepColorFade);
 
@@ -716,13 +758,16 @@ s32 script_op_create_callback_task_5d8850(u32 *args) {
     return 0;
 }
 
-/* Script command: stores the word at 0x470924; returns 0. */
+/* Script command: stores the word at 0x470924; returns 0.
+   Both games. */
 s32 script_op_store_global_word_49f784(u32 *args) {
     D_00470924[0] = args[0];
     return 0;
 }
 
-/* Script command: creates a type 5 linked task with the scenario's callback for the given id; returns 0. */
+/* script_op_create_linked_task_type_five: room script command, create linked task type five.
+   Script command: creates a type 5 linked task with the scenario's callback for the given id; returns 0.
+   Both games. */
 s32 script_op_create_linked_task_type_five(u32 *args) {
     void *cb;
     u8 id = args[0];
@@ -746,25 +791,31 @@ s32 script_op_create_linked_task_type_five(u32 *args) {
     return 0;
 }
 
-/* Script command: sets one bit of the global mask. */
+/* Script command: sets one bit of the global mask.
+   Both games. */
 s32 script_op_set_global_mask_bit_4b9d0c(u32 *args) {
-    D_0048AE9C[0] |= 1 << args[0];
+    gScriptGlobalMask[0] |= 1 << args[0];
     return 0;
 }
 
-/* Script command: clears one bit of the global mask. */
+/* Script command: clears one bit of the global mask.
+   Both games. */
 s32 script_op_clear_global_mask_bit_4b9d0c(u32 *args) {
-    D_0048AE9C[0] &= ~(1 << args[0]);
+    gScriptGlobalMask[0] &= ~(1 << args[0]);
     return 0;
 }
 
-/* Script command: clears the mask at 0x48AE9C; returns 0. */
+/* script_op_clear_global_mask_all: room script command, clear global mask all.
+   Script command: clears the mask at 0x48AE9C; returns 0.
+   Both games. */
 s32 script_op_clear_global_mask_all(u32 *args) {
-    D_0048AE9C[0] = 0;
+    gScriptGlobalMask[0] = 0;
     return 0;
 }
 
-/* Script command: clears one bit of the flag words at 0x48BFA0; returns 0. */
+/* script_op_clear_extended_flag_bit: room script command, clear extended flag bit.
+   Script command: clears one bit of the flag words at 0x48BFA0; returns 0.
+   Both games. */
 s32 script_op_clear_extended_flag_bit(u32 *args) {
     u32 n = args[0];
 
@@ -772,8 +823,10 @@ s32 script_op_clear_extended_flag_bit(u32 *args) {
     return 0;
 }
 
-/* Script command: sets four scene parameters from thousandths and starts the effect for each fixed actor; returns
-   0. */
+/* script_op_set_scaled_parameters: room script command, set scaled parameters.
+   Script command: sets four scene parameters from thousandths and starts the effect for each fixed actor; returns
+   0.
+   Both games. */
 s32 script_op_set_scaled_parameters(u32 *args) {
     switch (args[0]) {
     case 1:
@@ -790,14 +843,16 @@ s32 script_op_set_scaled_parameters(u32 *args) {
     return 0;
 }
 
-/* Script command: stores a value in counter n of our player (offline) or of player 0 (online); returns 0. */
+/* script_op_store_session_counter: room script command, store session counter.
+   Script command: stores a value in counter n of our player (offline) or of player 0 (online); returns 0.
+   Both games. */
 s32 script_op_store_session_counter(u32 *args) {
     s32 n = args[0];
     s32 v = args[1];
     s32 p;
 
-    if (is_idle() == 1) {
-        p = D_0048BF7D[0];
+    if (is_session_offline() == 1) {
+        p = gGamePlayerNo[0];
     } else {
         p = 0;
     }
@@ -805,7 +860,9 @@ s32 script_op_store_session_counter(u32 *args) {
     return 0;
 }
 
-/* Script command: sets the halfword at 0x66 of a door zone (kind 0), or of both zones of a kind 2 door; returns 0. */
+/* script_op_set_linked_actor_halfword66: room script command, set linked actor halfword 66.
+   Script command: sets the halfword at 0x66 of a door zone (kind 0), or of both zones of a kind 2 door; returns 0.
+   Both games. */
 s32 script_op_set_linked_actor_halfword66(u32 *args) {
     ZoneRec *z;
     u32 id = args[0];
@@ -825,16 +882,17 @@ s32 script_op_set_linked_actor_halfword66(u32 *args) {
     return 0;
 }
 
-/* Script command: enables every kind 13 zone with the given second id and sets its halfword at 0x62; returns 0. */
+/* Script command: enables every kind 13 zone with the given second id and sets its halfword at 0x62; returns 0.
+   Both games. */
 s32 func_0065FF50(u32 *args) {
     s32 id = args[0];
     s16 v = args[1];
     ZoneRec *a;
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->kind == 0xD) {
             if (a->at44.id2 == id) {
                 a->enabled = 1;
@@ -848,16 +906,18 @@ s32 func_0065FF50(u32 *args) {
     return 0;
 }
 
-/* Script command: enables every zone record with the given id and second id; returns 0. */
+/* script_op_enable_records_matching_words: room script command, enable records matching words.
+   Script command: enables every zone record with the given id and second id; returns 0.
+   Both games. */
 s32 script_op_enable_records_matching_words(s32 *args) {
     ZoneRec *a;
     s32 id = args[0];
     s32 id2 = args[1];
 
-    if (D_0023BD88 == 0x80) {
+    if (gFreeZoneCount == 0x80) {
         return 0;
     }
-    for (a = D_0023BD90; a != NULL;) {
+    for (a = gZoneList; a != NULL;) {
         if (a->id == id) {
             if (a->at44.id2 == id2) {
                 a->enabled = 1;
@@ -870,19 +930,22 @@ s32 script_op_enable_records_matching_words(s32 *args) {
     return 0;
 }
 
-/* Script command: stores a byte in the shared control byte table at its own number; returns 0. */
+/* Script command: stores a byte in the shared control byte table at its own number; returns 0.
+   Both games. */
 s32 script_op_duplicate_byte_adapter_63f370(u8 *args) {
     store_shared_control_byte_by_low8_index_candidate(args[0], args[0]);
     return 0;
 }
 
-/* Script command: sets a word on every kind 4 zone record with the given second id; returns 0. */
+/* script_op_set_type_four_word68: room script command, set type four word 68.
+   Script command: sets a word on every kind 4 zone record with the given second id; returns 0.
+   Both games. */
 s32 script_op_set_type_four_word68(s32 *args) {
     s32 id = args[0];
     s32 v = args[1];
     ZoneRec *a;
 
-    for (a = D_0023BD90; a != NULL; a = a->prev) {
+    for (a = gZoneList; a != NULL; a = a->prev) {
         if (a->kind == 4 && a->at44.id2 == id) {
             a->unk68 = v;
         }
@@ -890,28 +953,34 @@ s32 script_op_set_type_four_word68(s32 *args) {
     return 0;
 }
 
-/* Script command: sets bit 0 of the byte at 0x48C019; returns 0. */
+/* Script command: sets bit 0 of the byte at 0x48C019; returns 0.
+   Both games. */
 s32 script_op_set_global_byte_4bae89_bit1(u32 *args) {
     D_0048C019[0] |= 1;
     return 0;
 }
 
-/* Script command: shows a text message for 60 frames. */
+/* script_op_halfword_adapter_570120: room script command, halfword adapter 570120.
+   Script command: shows a text message for 60 frames.
+   Both games. */
 s32 script_op_halfword_adapter_570120(u16 *args) {
-    request_mode0_spk_text_with_explicit_lifetime_priority_and_zero_delay(args[0], 0x3C, 1);
+    TimedText_ShowMode0WithPriority(args[0], 0x3C, 1);
     return 0;
 }
 
-/* Script command: stores a halfword in the banked table. */
+/* Script command: stores a halfword in the banked table.
+   Both games. */
 s32 script_op_store_banked_halfword_4ba420(u32 *args) {
     D_0048B5B0[args[0]][args[1]] = args[2];
     return 0;
 }
 
-/* Script op: enemy group args[0] back (its bit in D_0048BBC0 cleared; the marks of its enemies
-   gone). */
+/* script_op_clear_flag: room script command, clear flag.
+   Script op: enemy group args[0] back (its bit in D_0048BBC0 cleared; the marks of its enemies
+   gone).
+   Both games. */
 s32 script_op_clear_flag(u32 *args) {
-    EnemySlot *s = D_0071A030;
+    EnemySlot *s = gEnemySets;
     u32 n = args[0];
     s32 i;
 
@@ -924,25 +993,30 @@ s32 script_op_clear_flag(u32 *args) {
     return 0;
 }
 
-/* Script command: puts an item back in its place. */
+/* script_op_resource_two_halfword_adapter: room script command, resource two halfword adapter.
+   Script command: puts an item back in its place.
+   Both games. */
 s32 script_op_resource_two_halfword_adapter(s16 *args) {
     ItemPlace_PutBack(args[0], args[2]);
     return 0;
 }
 
-/* Script command: sets a room's variant and runs func_00825E30(2); returns 0. */
+/* Script command: sets a room's variant and runs func_00825E30(2); returns 0.
+   Both games. */
 s32 func_006CE2C0(s32 *args) {
-    D_0048AEB0[args[0]] = args[1];
+    gRoomVariant[args[0]] = args[1];
     func_00825E30(2);
     return 0;
 }
 
-/* Sends the actor's one-time event for the scenario and runs the handler for its current substate. */
+/* Sends the actor's one-time event for the scenario and runs the handler for its current substate.
+   Both games. */
 void func_006D0360(Thing *t) {
     send_once_actor_event_from_four_scenario_tables_candidate(t, 0);
     D_00709230[t->act[1]](t);
 }
 
+/* Both games. */
 void func_006D0A80(Thing *t) {
     u32 diff;
     u32 rot;
@@ -959,10 +1033,10 @@ void func_006D0A80(Thing *t) {
         }
         diff -= rot;
         if (diff > 0x8000) {
-            t->unk9A = -(D_0023BF7C * 0xB6);
+            t->unk9A = -(gFrameStep * 0xB6);
             func_006D36F0(t, 7, 0, 0.0f, 10.0f);
         } else {
-            t->unk9A = D_0023BF7C * 0xB6;
+            t->unk9A = gFrameStep * 0xB6;
             func_006D36F0(t, 8, 0, 0.0f, 10.0f);
         }
         break;
@@ -978,7 +1052,7 @@ void func_006D0A80(Thing *t) {
             t->act[1] = 0;
             t->act[2] = 1;
             t->act[3] = 0;
-            if ((u16)t->layers[0].frame != 0xC8) {
+            if ((u16)t->layers[0].motion != 0xC8) {
                 func_006D36F0(t, 3, 0, 0.0f, 10.0f);
             }
             break;
@@ -988,7 +1062,8 @@ void func_006D0A80(Thing *t) {
 }
 
 /* Runs the handler for the actor's current substate and counts down the timer at 0xD56; byte 0x32 stays 0xFF until it
-   runs out. */
+   runs out.
+   Both games. */
 void func_006D12F0(Thing *t) {
     TimerView *v = (TimerView *)t;
     s16 n;
@@ -998,7 +1073,7 @@ void func_006D12F0(Thing *t) {
         n = v->timer - 1;
         v->timer = n;
         if (n > 0) {
-            t->unk32 = 0xFF;
+            t->noHitTimer = 0xFF;
             return;
         }
         v->timer = 0;
@@ -1006,18 +1081,20 @@ void func_006D12F0(Thing *t) {
 }
 
 /* Tells whether the target is close enough: within 200 units when its condition is 2 or 3 or the actor's byte 0xD6B is
-   set, otherwise within 150. */
+   set, otherwise within 150.
+   Both games. */
 s32 func_006D2C20(Thing *t) {
-    if ((((u32)(D_0023C028->unkB9B - 2) <= 1U) || FIELD(t, u8, VER(0xD6B, 0xD87)) != 0) && t->unkBD4 <= 200.0f) {
+    if ((((u32)(D_0023C028->condition - 2) <= 1U) || FIELD(t, u8, VER(0xD6B, 0xD87)) != 0) && t->targetDist <= 200.0f) {
         return 1;
     }
-    if (t->unkBD4 <= 150.0f) {
+    if (t->targetDist <= 150.0f) {
         return 1;
     }
     return 0;
 }
 
-/* Picks a random value for a session variable and puts the actor in action 2, substate 3. */
+/* Picks a random value for a session variable and puts the actor in action 2, substate 3.
+   Both games. */
 void func_006D4330(Thing *t) {
     D_0023C02C = random_number(1) & 0xF;
     t->act[0] = 2;
@@ -1026,16 +1103,17 @@ void func_006D4330(Thing *t) {
 }
 
 /* Returns 2 while the actor plays the second of two motions between frames 110 and 240, 1 in the rest of it or in the
-   first motion, else 0. */
+   first motion, else 0.
+   Both games. */
 s32 func_006D4410(Thing *t) {
-    u16 motion = (u16)t->layers[0].frame;
+    u16 motion = (u16)t->layers[0].motion;
     f32 frame;
 
     if (D_0070951C[0] == motion) {
         return 1;
     }
     if (D_0070958E[0] == motion) {
-        frame = t->layers[0].unk0;
+        frame = t->layers[0].frame;
         if (frame >= 110.0f && frame <= 240.0f) {
             return 2;
         }
@@ -1046,125 +1124,75 @@ s32 func_006D4410(Thing *t) {
 #ifndef VERSION_F2 /* File 2 has its own copy of this function */
 
 /* Plays the sounds and applies the collision and descriptor changes of the 703300 actor's motions as their listed
-   frames pass. */
+   frames pass.
+   File 1 only. */
 void dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate(Thing *t, f32 speed) {
-    switch ((u16)t->layers[0].frame) {
+    switch ((u16)t->layers[0].motion) {
     case 0xD2:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x38, t, 0, 1, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x60, t, 0, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0x38, t, 0, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0x60, t, 0, 1, speed);
         break;
     case 0xD3:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x18, t, 0, 1, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x2A, t, 0, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0x18, t, 0, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0x2A, t, 0, 1, speed);
         break;
     case 0xCB:
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x14, t, 0, 0x6E, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x16, t, 7, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0x16, t, 7, 0, speed);
         break;
     case 0x136:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x24, t, 3, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0x24, t, 3, 0, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x3C, t, 0, 0x83, speed);
         break;
     case 0x137:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0, t, 2, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0, t, 2, 0, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(8, t, 2, 0, speed);
         break;
     case 0x140:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0, t, 0x33, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0, t, 0x33, 1, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x32, t, 0, 0x7A, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x32, t, 0, 0x7E, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x38, t, 8, 0, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x46, t, 0, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0x38, t, 8, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0x46, t, 0, 1, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x48, t, 2, 0, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x5E, t, 0, 0x7A, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x5E, t, 0, 0x7E, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x6C, t, 8, 0, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x70, t, 0, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0x6C, t, 8, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0x70, t, 0, 1, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x7C, t, 2, 0, speed);
         break;
     case 0x141:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0, t, 0x33, 1, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x2E, t, 8, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0, t, 0x33, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0x2E, t, 8, 0, speed);
         crossing_gated_collision_flag_and_descriptor_update_candidate(0x5E, t, 0, 0x7C, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x6C, t, 0xC, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0x6C, t, 0xC, 0, speed);
         break;
     case 0x190:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xA, t, 0x30, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0xA, t, 0x30, 1, speed);
         break;
     case 0x191:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(6, t, 0x30, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(6, t, 0x30, 1, speed);
         break;
     case 0x192:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(6, t, 0x30, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(6, t, 0x30, 1, speed);
         break;
     case 0x193:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xA, t, 0x30, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(0xA, t, 0x30, 1, speed);
         break;
     case 0x194:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(8, t, 0x30, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(8, t, 0x30, 1, speed);
         break;
     case 0x195:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(4, t, 0x30, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(4, t, 0x30, 1, speed);
         break;
     case 0x196:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(6, t, 0x30, 1, speed);
+        Enemy_PlayVariedSoundAtFrame(6, t, 0x30, 1, speed);
         break;
     case 0x199:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0, t, 0x32, 0, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0x4A, t, 5, 0, speed);
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(0xFE, t, 4, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0, t, 0x32, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0x4A, t, 5, 0, speed);
+        Enemy_PlayVariedSoundAtFrame(0xFE, t, 4, 0, speed);
         break;
     }
 }
 #endif
-
-/* Draws the eight-digit MM:SS:CC countdown timer for the selected timer slot using texture 0x2500. */
-s32 ScriptOp_DrawTickTimer(s32 *args) {
-    u32 tex;
-    s32 ticks;
-    s32 mins;
-    s32 secs;
-    s32 csecs;
-
-    if (D_0048BF7E[0] != 0) {
-        return 0;
-    }
-    tex = rescache_lookup_current(0x2500);
-    flSetRenderState(0x6C, 1);
-    publish_combined_render_mode(4, 5);
-    admit_texture_palette_residency(1, &tex);
-    flSetRenderState(4, tex);
-    SetFilterMode(0);
-    ticks = D_0048BF18[args[2]];
-    mins = ticks / 1800;
-    secs = (ticks % 1800) / 30;
-    csecs = ((ticks % 30) * 100) / 30;
-    if (mins > 99) {
-        mins = 99;
-    }
-    if (mins < 0) {
-        mins = 0;
-    }
-    if (secs > 59) {
-        secs = 59;
-    }
-    if (secs < 0) {
-        secs = 0;
-    }
-    if (csecs > 99) {
-        csecs = 99;
-    }
-    if (csecs < 0) {
-        csecs = 0;
-    }
-    emit_table_selected_timer_digit(0, mins / 10);
-    emit_table_selected_timer_digit(1, mins % 10);
-    emit_table_selected_timer_digit(2, 10);
-    emit_table_selected_timer_digit(3, secs / 10);
-    emit_table_selected_timer_digit(4, secs % 10);
-    emit_table_selected_timer_digit(5, 10);
-    emit_table_selected_timer_digit(6, csecs / 10);
-    emit_table_selected_timer_digit(7, csecs % 10);
-    flSetRenderState(0x6C, 0);
-    return 0;
-}

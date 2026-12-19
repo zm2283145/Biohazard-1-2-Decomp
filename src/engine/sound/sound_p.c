@@ -1,6 +1,7 @@
 // cc: mwcps2-3.0b52-030722 -O3,p -sdatathreshold 0 -str readonly
 /* BOTH GAMES | engine > sound > sound_p.c */
-/* Sound banks: copying a .snd file's header and sample data into the staging areas.
+/* Sound banks: Sound_StageBank copies a loaded .snd file's header and sample data into the staging areas that
+   sebank.c's merge reads. The file's layout is described there.
    From Monster Hunter 2's decomp (mh2-decomp, CC0): src/main/sound.c. */
 /* The donor's names for symbols the game's lists name otherwise. */
 #define gSndStageCount hdpack
@@ -38,7 +39,8 @@ extern u8 *gSndStageBodyBase;
 
 void *memcpy(void *dst, void *src, u32 n);
 
-/* Copies a .snd file's bank header and sample data to the staging areas. */
+/* Copies a .snd file's bank header and sample data to the staging areas.
+   Both games. */
 // src: MH2 0x0018FAC0
 // src: MH1 0x002162F0
 void Sound_StageBank(SndFile *file) {

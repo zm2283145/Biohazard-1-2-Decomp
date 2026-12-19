@@ -37,12 +37,12 @@ typedef struct {
     u8 unkCE9; /* 0xCE9 */
 } MotionActor;
 
-void request_actor_sound_on_primary_animation_frame_crossing_candidate(s32 key, void *t, s32 a, s32 b, f32 speed);
+void Enemy_PlaySoundAtFrame(s32 key, void *t, s32 a, s32 b, f32 speed);
 s32 crossing_gated_collision_flag_and_descriptor_update_candidate(s32 frame, void *t, s8 mode, s32 sound, f32 speed);
-s32 crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(s32 frame, void *t, s32 sound, s32 vary, f32 speed);
-void crossing_gated_actor_audio_by_predicate_and_global_bit_candidate(s32 frame, void *t, s32 sound2, s32 sound, s32 alt, f32 speed);
+s32 Enemy_PlayVariedSoundAtFrame(s32 frame, void *t, s32 sound, s32 vary, f32 speed);
+void Enemy_PlayEitherSoundAtFrame(s32 frame, void *t, s32 sound2, s32 sound, s32 alt, f32 speed);
 
-void crossing_gated_actor_action_from_saved_abb_byte_candidate(s32 frame, void *t, f32 speed);
+void Enemy_SelectDoorModelAtFrame(s32 frame, void *t, f32 speed);
 
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 

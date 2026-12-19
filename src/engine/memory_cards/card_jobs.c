@@ -27,13 +27,17 @@ void mc_act_return(McJob *mc);
 #define SAVE_DIR_NAME d->files[0].name
 #endif
 
-/* 0 when the last memory card command has finished, -1 while it runs. */
+/* mc_sync: memory card step, sync.
+   0 when the last memory card command has finished, -1 while it runs.
+   Both games. */
 s32 mc_sync(McJob *mc) {
     return -(sceMc2CheckAsync(&mc->mcCmd, &mc->mcResult) == 0);
 }
 
-/* Is there a card in the port? Returns -1 while checking, else the card state: 0 none, 1 there, 2 just put in,
-   3 not formatted (then it counts the card as empty, 8000 clusters). */
+/* mc_check_card: memory card step, check card.
+   Is there a card in the port? Returns -1 while checking, else the card state: 0 none, 1 there, 2 just put in,
+   3 not formatted (then it counts the card as empty, 8000 clusters).
+   Both games. */
 s32 mc_check_card(McJob *mc) {
     s32 st;
 
@@ -103,7 +107,9 @@ s32 mc_check_card(McJob *mc) {
     return -1;
 }
 
-/* Looks for the save's file: 0 found, 1 not there, 3 no save directory, 2 error. */
+/* mc_check_file: memory card step, check file.
+   Looks for the save's file: 0 found, 1 not there, 3 no save directory, 2 error.
+   Both games. */
 s32 mc_check_file(McJob *mc) {
     s32 r;
 
@@ -141,7 +147,9 @@ s32 mc_check_file(McJob *mc) {
     return -1;
 }
 
-/* Reads the save's file into mc->buf: 0 done, 1 error. */
+/* mc_read_file: memory card step, read file.
+   Reads the save's file into mc->buf: 0 done, 1 error.
+   Both games. */
 s32 mc_read_file(McJob *mc) {
     switch (mc->sub) {
     case 0:
@@ -163,8 +171,10 @@ s32 mc_read_file(McJob *mc) {
     return -1;
 }
 
-/* Makes the save directory (an existing one is fine), then sets its attributes when the save's layout asks for it
-   (McJob.setAttributes). */
+/* mc_mkdir: memory card step, mkdir.
+   Makes the save directory (an existing one is fine), then sets its attributes when the save's layout asks for it
+   (McJob.setAttributes).
+   Both games. */
 s32 mc_mkdir(McJob *mc) {
     /* match: the gotos are blocks the cases share, as in the original; written out again the function grows
        (tried: 87 instructions instead of 81) */
@@ -211,7 +221,9 @@ s32 mc_mkdir(McJob *mc) {
     return -1;
 }
 
-/* Creates the file mc->path: 0 done, 1 failed, -1 while busy. */
+/* mc_create_file: memory card step, create file.
+   Creates the file mc->path: 0 done, 1 failed, -1 while busy.
+   Both games. */
 s32 mc_create_file(McJob *mc) {
     switch (mc->sub) {
     case 0:
@@ -233,7 +245,9 @@ s32 mc_create_file(McJob *mc) {
     return -1;
 }
 
-/* Writes mc->size bytes at mc->buf to the file mc->path. */
+/* mc_write_file: memory card step, write file.
+   Writes mc->size bytes at mc->buf to the file mc->path.
+   Both games. */
 s32 mc_write_file(McJob *mc) {
     switch (mc->sub) {
     case 0:
@@ -255,7 +269,9 @@ s32 mc_write_file(McJob *mc) {
     return -1;
 }
 
-/* Deletes the file mc->path. */
+/* mc_delete_file: memory card step, delete file.
+   Deletes the file mc->path.
+   Both games. */
 s32 mc_delete_file(McJob *mc) {
     switch (mc->sub) {
     case 0:
@@ -277,7 +293,9 @@ s32 mc_delete_file(McJob *mc) {
     return -1;
 }
 
-/* Formats the card: 0 done, 1 failed, -1 while busy. The other one-command jobs below answer the same way. */
+/* mc_format: memory card step, format.
+   Formats the card: 0 done, 1 failed, -1 while busy. The other one-command jobs below answer the same way.
+   Both games. */
 s32 mc_format(McJob *mc) {
     switch (mc->sub) {
     case 0:
@@ -299,7 +317,9 @@ s32 mc_format(McJob *mc) {
     return -1;
 }
 
-/* Unformats the card. */
+/* mc_unformat: memory card step, unformat.
+   Unformats the card.
+   Both games. */
 s32 mc_unformat(McJob *mc) {
     switch (mc->sub) {
     case 0:
@@ -321,7 +341,8 @@ s32 mc_unformat(McJob *mc) {
     return -1;
 }
 
-/* Deletes the save directory: its files one at a time (while deleteFiles is set), then the directory. */
+/* Deletes the save directory: its files one at a time (while deleteFiles is set), then the directory.
+   Both games. */
 s32 mc_delete_dir(McJob *mc) {
     /* match: the gotos are blocks the cases share, as in the original. Not tried here without them; mc_mkdir,
        written out, grew from 81 to 87 instructions. */
@@ -380,7 +401,8 @@ s32 mc_delete_dir(McJob *mc) {
     return -1;
 }
 
-/* Lists the directory mc->path into mc->buf: 0 done, 1 the call or the command failed, -1 while busy. */
+/* Lists the directory mc->path into mc->buf: 0 done, 1 the call or the command failed, -1 while busy.
+   Both games. */
 s32 mc_get_dir(McJob *mc) {
     switch (mc->sub) {
     case 0:
@@ -404,7 +426,9 @@ s32 mc_get_dir(McJob *mc) {
 }
 
 #ifdef VERSION_F2
-/* File 2 also keeps the layout's fifth file's name (the directory it works in). */
+/* McActInit: memory card job, set up.
+   File 2 also keeps the layout's fifth file's name (the directory it works in).
+   File 2 only. */
 void McActInit(s32 layout) {
     MemcardWork.step = 0;
     MemcardWork.sub = 0;
@@ -414,7 +438,9 @@ void McActInit(s32 layout) {
     strcpy((char *)MemcardWork.f2_unk50, mc_file_tbl[layout]->files[4].name);
 }
 #else
-/* Prepares the memory card work for the given save layout, with no job running. */
+/* McActInit: memory card job, set up.
+   Prepares the memory card work for the given save layout, with no job running.
+   File 1 only. */
 void McActInit(s32 layout) {
     MemcardWork.layout = layout;
     MemcardWork.step = 0;
@@ -423,26 +449,32 @@ void McActInit(s32 layout) {
 }
 #endif
 
-/* Runs one step of the current memory card job. */
+/* McActMain: memory card job, main.
+   Runs one step of the current memory card job.
+   Both games. */
 void McActMain(void) {
     adxm_lock_counted();
     mc_act_jmp[MemcardWork.job](&MemcardWork);
     adxm_unlock_counted();
 }
 
-/* Ends the current memory card job. */
+/* McActStopSet: memory card job, stop set.
+   Ends the current memory card job.
+   Both games. */
 // src: MH1-SYM 0x0027FEA0
 void McActStopSet(s32 result) {
     MemcardWork.job = 0;
     MemcardWork.writing = 0;
 }
 
-/* Job 0: idle. */
+/* Job 0: idle.
+   File 1 only. */
 // src: MH1-SYM 0x0027FEC0
 void mc_act_stop(McJob *mc) {
 }
 
-/* Ends the memory card job once its result is set (a result of -1 means still running). */
+/* Ends the memory card job once its result is set (a result of -1 means still running).
+   Both games. */
 // src: MH1 0x0027FED0
 void mc_act_return(McJob *mc) {
     if (mc->result != -1) {
@@ -450,7 +482,9 @@ void mc_act_return(McJob *mc) {
     }
 }
 
-/* Starts job 1 (check the card in port 0). */
+/* McActCheckSet: memory card job, check set.
+   Starts job 1 (check the card in port 0).
+   Both games. */
 void McActCheckSet(void) {
     MemcardWork.step = 0;
     MemcardWork.sub = 0;
@@ -459,7 +493,8 @@ void McActCheckSet(void) {
     MemcardWork.port = 0;
 }
 
-/* Job 1: checks the card in each port in turn. It never ends. */
+/* Job 1: checks the card in each port in turn. It never ends.
+   Both games. */
 // src: MH2 0x003DF6E0
 // src: MH1-SYM 0x0027FF40
 void mc_act_check(McJob *mc) {
@@ -470,7 +505,9 @@ void mc_act_check(McJob *mc) {
     }
 }
 
-/* Starts job 2: load the save from the card in port into buf. */
+/* McActLoadSet: memory card job, load set.
+   Starts job 2: load the save from the card in port into buf.
+   File 1 only. */
 void McActLoadSet(s32 port, s32 buf) {
     SaveDesc *d = mc_file_tbl[MemcardWork.layout];
 
@@ -484,7 +521,8 @@ void McActLoadSet(s32 port, s32 buf) {
     MemcardWork.size = d->files[0].size;
 }
 
-/* Job: checks that the save file is there with the right size and reads it. */
+/* Job: checks that the save file is there with the right size and reads it.
+   Both games. */
 void mc_act_load(McJob *mc) {
     switch (mc->step) {
     case 0:
@@ -543,7 +581,9 @@ void mc_act_load(McJob *mc) {
 }
 
 #ifdef VERSION_F2
-/* Starts job 3: check for the save and read it into buf. */
+/* McActSave0Set: memory card job, save 0 set.
+   Starts job 3: check for the save and read it into buf.
+   File 2 only. */
 // src: MH1-SYM 0x00280180
 void McActSave0Set(s32 port, s32 buf, s32 flags) {
     SaveDesc *d = mc_file_tbl[MemcardWork.layout];
@@ -560,7 +600,9 @@ void McActSave0Set(s32 port, s32 buf, s32 flags) {
     memset((void *)MemcardWork.buf, 0, MemcardWork.size);
 }
 #else
-/* Starts job 3: check for the save and read it into buf. */
+/* McActSave0Set: memory card job, save 0 set.
+   Starts job 3: check for the save and read it into buf.
+   File 1 only. */
 // src: MH1-SYM 0x00280180
 void McActSave0Set(s32 port, s32 buf, s32 flags) {
     SaveDesc *d = mc_file_tbl[MemcardWork.layout];
@@ -578,7 +620,8 @@ void McActSave0Set(s32 port, s32 buf, s32 flags) {
 #endif
 
 #ifdef VERSION_F2
-/* Job (File 2): reads the save file if there is one, and if not, checks that the card has room to make it. */
+/* Job (File 2): reads the save file if there is one, and if not, checks that the card has room to make it.
+   File 2 only. */
 void mc_act_read_or_check_room(McJob *mc) {
     SaveDesc *d = mc_file_tbl[mc->layout];
 
@@ -672,7 +715,8 @@ void mc_act_read_or_check_room(McJob *mc) {
 }
 #endif
 
-/* Job 3: load the save (with flags 0 only check it's there). */
+/* Job 3: load the save (with flags 0 only check it's there).
+   File 1 only. */
 void mc_act_save0(McJob *mc) {
     SaveDesc *d = mc_file_tbl[mc->layout];
 
@@ -750,9 +794,11 @@ void mc_act_save0(McJob *mc) {
 }
 
 #ifdef VERSION_F2
-/* Starts job 4, which writes each used file of the save layout to the card (mc_act_save). In File 2, buf holds
+/* McActSaveSet: memory card job, save set.
+   Starts job 4, which writes each used file of the save layout to the card (mc_act_save). In File 2, buf holds
    files 4 to 6 one after another.
-   match: the loop and the last store go through a pointer, the first stores through the name. */
+   match: the loop and the last store go through a pointer, the first stores through the name.
+   File 2 only. */
 void McActSaveSet(s32 port, s32 buf) {
     s32 i;
     McJob *mc = &MemcardWork;
@@ -775,8 +821,10 @@ void McActSaveSet(s32 port, s32 buf) {
     mc->writing = 1;
 }
 #else
-/* Starts job 4, which writes each used file of the save layout to the card (mc_act_save). In File 1, file 0 is
-   written from buf. */
+/* McActSaveSet: memory card job, save set.
+   Starts job 4, which writes each used file of the save layout to the card (mc_act_save). In File 1, file 0 is
+   written from buf.
+   File 1 only. */
 void McActSaveSet(s32 port, s32 buf) {
     SaveDesc *d = mc_file_tbl[MemcardWork.layout];
 
@@ -793,7 +841,8 @@ void McActSaveSet(s32 port, s32 buf) {
 }
 #endif
 
-/* Job 4: writes the save: the directory, then each of the layout's files (replacing one of the wrong size). */
+/* Job 4: writes the save: the directory, then each of the layout's files (replacing one of the wrong size).
+   Both games. */
 void mc_act_save(McJob *mc) {
     /* match: the loop over the files is goto file / goto next, and the gotos are blocks the cases share, as in the
        original. Not tried here without them; mc_mkdir, written out, grew from 81 to 87 instructions. */
@@ -918,7 +967,9 @@ void mc_act_save(McJob *mc) {
     mc_act_return(mc);
 }
 
-/* Starts job 5: format the card in port. */
+/* McActFormatSet: memory card job, format set.
+   Starts job 5: format the card in port.
+   Both games. */
 void McActFormatSet(s32 port) {
     MemcardWork.port = port;
     MemcardWork.step = 0;
@@ -928,7 +979,8 @@ void McActFormatSet(s32 port) {
     MemcardWork.sub = 0;
 }
 
-/* Job 5: formats the card; the result is 0 when done, MC_BROKEN when it failed. */
+/* Job 5: formats the card; the result is 0 when done, MC_BROKEN when it failed.
+   Both games. */
 void mc_act_format(McJob *mc) {
     switch (mc->step) {
     case 0:
@@ -945,7 +997,8 @@ void mc_act_format(McJob *mc) {
     mc_act_return(mc);
 }
 
-/* Job 6: unformats the card; the result is 0 when done, MC_BROKEN when it failed. */
+/* Job 6: unformats the card; the result is 0 when done, MC_BROKEN when it failed.
+   Both games. */
 void mc_act_unformat(McJob *mc) {
     switch (mc->step) {
     case 0:
@@ -962,7 +1015,8 @@ void mc_act_unformat(McJob *mc) {
     mc_act_return(mc);
 }
 
-/* Job 7: deletes a save: checks the card, finds the save's file and deletes its directory. Nothing starts it. */
+/* Job 7: deletes a save: checks the card, finds the save's file and deletes its directory. Nothing starts it.
+   Both games. */
 // src: MH2 0x003E0370
 void mc_act_delete(McJob *mc) {
     switch (mc->step) {
@@ -1015,7 +1069,8 @@ void mc_act_delete(McJob *mc) {
     mc_act_return(mc);
 }
 
-/* Memory card job that deletes the save directory and reports success or failure. */
+/* Memory card job that deletes the save directory and reports success or failure.
+   Both games. */
 void mc_act_remove(McJob *mc) {
     switch (mc->step) {
     case 0:
@@ -1032,7 +1087,9 @@ void mc_act_remove(McJob *mc) {
     mc_act_return(mc);
 }
 
-/* Starts job 9: list the directory dir of the card in port into buf. */
+/* McActListSet: memory card job, list set.
+   Starts job 9: list the directory dir of the card in port into buf.
+   Both games. */
 void McActListSet(s32 port, char *dir, s32 buf) {
     MemcardWork.step = 0;
     MemcardWork.sub = 0;
@@ -1043,7 +1100,8 @@ void McActListSet(s32 port, char *dir, s32 buf) {
     MemcardWork.buf = buf;
 }
 
-/* Job step: lists the directory once the card is there; the result is the number of entries. */
+/* Job step: lists the directory once the card is there; the result is the number of entries.
+   Both games. */
 void mc_act_list(McJob *mc) {
     switch (mc->step) {
     case 0:
@@ -1089,25 +1147,31 @@ void mc_act_list(McJob *mc) {
     mc_act_return(mc);
 }
 
-/* Returns the result code of the current memory card job. */
+/* McActResult: memory card job, result.
+   Returns the result code of the current memory card job.
+   Both games. */
 // src: MH1-SYM 0x00280CF0
 s32 McActResult(void) {
     return MemcardWork.result;
 }
 
-/* The state of the card in a port: 0 none, 1 ok, 2 just put in, 3 unformatted. */
+/* The state of the card in a port: 0 none, 1 ok, 2 just put in, 3 unformatted.
+   Both games. */
 // src: MH1-SYM 0x00280D00
 s32 McActConChk(s32 port) {
     return MemcardWork.card[port];
 }
 
-/* Forgets which ports had a card put in. */
+/* McActNewClr: memory card job, clear new.
+   Forgets which ports had a card put in.
+   Both games. */
 // src: MH1-SYM 0x00280D20
 void McActNewClr(void) {
     MemcardWork.newCards = 0;
 }
 
-/* Nonzero when the card in a port was changed since McActNewClr. */
+/* Nonzero when the card in a port was changed since McActNewClr.
+   File 1 only. */
 // src: MH2 0x003E0720
 // src: MH1-SYM 0x00280D30
 s32 McActNewChk(s32 port) {
@@ -1115,7 +1179,8 @@ s32 McActNewChk(s32 port) {
 }
 
 /* Takes the file offsets and sizes from a packed file (a count, then {offset, size} pairs) into the current layout's
-   files 1-4 (File 2: 0-3) and returns the save's size in clusters. */
+   files 1-4 (File 2: 0-3) and returns the save's size in clusters.
+   Both games. */
 s32 compute_card_clusters_needed(s32 *pack) {
     s32 blocks;
     s32 base;
@@ -1168,7 +1233,8 @@ s32 compute_card_clusters_needed(s32 *pack) {
 }
 
 /* When the layout uses file 4, fills in the save's icon.sys (file 4 in File 1, file 0 in File 2): title, icon file
-   names, background and lights. */
+   names, background and lights.
+   Both games. */
 void fill_card_icon_sys(McJob *mc) {
     McIconSys *icon;
     SaveDesc *d = mc_file_tbl[mc->layout];
@@ -1201,7 +1267,8 @@ void fill_card_icon_sys(McJob *mc) {
     }
 }
 
-/* Deletes each port's sceMc2 socket and ends the library. */
+/* Deletes each port's sceMc2 socket and ends the library.
+   Both games. */
 void close_card_sockets(void) {
     McJob *mc = &MemcardWork;
     s32 i;
@@ -1211,7 +1278,6 @@ void close_card_sockets(void) {
     }
     sceMc2End();
 }
-
 
 f32 gIconLightDirs[3][4] = {
     { -1.0f, 1.0f, -1.0f, 0.0f },

@@ -15,7 +15,7 @@ typedef struct {
     u8 padBA4[0x10E0 - 0xBA4];
 } PlayerRecord;
 
-extern PlayerRecord D_00476DD0[];
+extern PlayerRecord gPlayers[];
 extern u8 D_00720BC9[];     /* per player: the pose icon */
 extern s8 D_00720BCD[];     /* per player: the health level */
 extern s8 D_00720BD1[];     /* per player: the virus level */
@@ -23,14 +23,15 @@ extern s8 D_00720BD1[];     /* per player: the virus level */
 s8 Player_GetHealthLevel(s32 player);
 s8 Player_GetVirusLevel(s32 player);
 
-/* Sets a player's pose icon, health level and virus level from the actor's status bits. */
+/* Sets a player's pose icon, health level and virus level from the actor's status bits.
+   File 1 only. */
 void refresh_player_ui_status_bytes(s32 player) {
     PlayerRecord *rec;
     u32 flags;
     s32 pose;
     u8 health;
 
-    rec = &D_00476DD0[player];
+    rec = &gPlayers[player];
     flags = rec->status;
     if (flags & 0x4A0) {
         D_00720BCD[player] = 4;
@@ -56,30 +57,31 @@ void refresh_player_ui_status_bytes(s32 player) {
 }
 
 extern u32 D_0023BE14;      /* how many players */
-extern u8 D_0048BF7D[];     /* our player number */
-extern u16 D_003065AC[];    /* the current room id */
+extern u8 gGamePlayerNo[];     /* our player number */
+extern u16 gOptionsRoom[];    /* the current room id */
 
 s32 get_session_mode_byte(void);
 s32 test_any_room_owner_by_session_mode(s32 player);
 
-/* Rebuilds the menu's player list: our player first, then the others who are shown, 0xFF for the rest. */
-void rebuild_visible_player_ui_list_with_local_player_first_candidate(void) {
+/* Rebuilds the menu's player list: our player first, then the others who are shown, 0xFF for the rest.
+   File 1 only. */
+void rebuild_menu_player_list(void) {
     s32 n;
     s32 i;
     PlayerRecord *rec;
 
     n = 0;
-    D_0023BFBC->players[n] = D_0048BF7D[0];
-    refresh_player_ui_status_bytes(D_0048BF7D[0]);
+    D_0023BFBC->players[n] = gGamePlayerNo[0];
+    refresh_player_ui_status_bytes(gGamePlayerNo[0]);
     n++;
     for (i = 0; i < D_0023BE14; i++) {
-        rec = &D_00476DD0[i];
-        if (i == D_0048BF7D[0]) {
+        rec = &gPlayers[i];
+        if (i == gGamePlayerNo[0]) {
             continue;
         }
         if (get_session_mode_byte() == 1) {
             if (rec->status & 0x4A0) {
-                if (rec->room == D_003065AC[0]) {
+                if (rec->room == gOptionsRoom[0]) {
                     D_0023BFBC->players[n] = i;
                     refresh_player_ui_status_bytes(i);
                     n++;
@@ -89,7 +91,7 @@ void rebuild_visible_player_ui_list_with_local_player_first_candidate(void) {
                 refresh_player_ui_status_bytes(i);
                 n++;
             }
-        } else if (rec->room == D_003065AC[0]) {
+        } else if (rec->room == gOptionsRoom[0]) {
             D_0023BFBC->players[n] = i;
             refresh_player_ui_status_bytes(i);
             n++;

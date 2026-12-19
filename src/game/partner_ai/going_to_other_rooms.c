@@ -27,22 +27,22 @@ void apply_room_transition_effects(void *p, s32 room, s32 here);
         if ((at = query_or_execute_single_cross_room_action_candidate(obj, 0)) != -1) { \
             through = 0; \
             apply_room_transition_effects(obj, room, at); \
-            if (obj->unk544 != 0) { \
+            if (obj->hp != 0) { \
                 query_or_execute_single_cross_room_action_candidate(obj, 1); \
-                if (obj->unk105A == 0 && obj->unk1E2 == obj->unk1058) { \
-                    obj->unk105A = 1; \
-                    obj->unk1054 = 0; \
+                if (obj->navResult == 0 && obj->room == obj->goalRoom) { \
+                    obj->navResult = 1; \
+                    obj->moveWay = 0; \
                 } \
             } else { \
                 relocate_single_actor_to_admitted_plain_node_candidate(obj); \
-                obj->unk105A = 1; \
+                obj->navResult = 1; \
             } \
         } \
     } while (0)
 
 s32 lookup_policy_value(s32 key, s32 a, s32 b, s32 col);
-extern u16 D_003065AA[];
-extern u8 D_0048C01A[];
+extern u16 gOptionsScenario[];
+extern u8 gGameDifficulty[];
 extern s8 D_0023B978[4];         /* by unk10A8: the step gate_actor_health_adjustment_and_refresh_remote_class_candidate counts */
 
 #ifdef VERSION_F2
@@ -67,27 +67,28 @@ typedef struct {
 } WayTable;
 
 extern WayTable D_008391A0[];
-void initialize_actor_room_and_dispatch_matching_scene_placement_candidate(DrawObjFull *obj, u16 room, u8 id, u8 kind);
+void Actor_PlaceFromRoomData(DrawObjFull *obj, u16 room, u8 id, u8 kind);
 void Player_RoomStartOwn(DrawObjFull *obj);
 
 /* A partner entering (in our scenario's room) or leaving the room; mode 1 also resets its AI
-   (func_006CCDA0). */
+   (func_006CCDA0).
+   Both games. */
 void refresh_single_actor_active_room_transition_candidate(DrawObjFull *obj, s32 mode) {
 #ifdef VERSION_F2   /* File 2 also calls func_00635950 at the end, and tests other status bits */
     /* match: the saved flag held as u16 (passed on unwidened) and the room read first */
     u16 old = obj->unk105B;
-    u16 room = obj->unk1E2;
+    u16 room = obj->room;
 
-    if (room != D_00306590.unk1C) {
+    if (room != gOptions.room) {
 #else
     u8 old = obj->unk105B;
 
-    if (obj->unk1E2 != D_00306590.unk1C) {
+    if (obj->room != gOptions.room) {
 #endif
         obj->unk105B = 1;
         if ((u8)old == 0) {
             obj->unk1060 = 0x1C2;
-            if (!(obj->unkBA0 & STATUS_HELD)) {
+            if (!(obj->status & STATUS_HELD)) {
                 relocate_single_actor_to_admitted_plain_node_candidate(obj);
             }
             clear_substates_and_snap_to_node(obj);
@@ -96,10 +97,10 @@ void refresh_single_actor_active_room_transition_candidate(DrawObjFull *obj, s32
         obj->unk105B = 0;
         if ((u8)old == 1) {
             if (mode == 0) {
-                if (!(obj->unkBA0 & STATUS_HELD)) {
+                if (!(obj->status & STATUS_HELD)) {
                     relocate_single_actor_to_admitted_plain_node_candidate(obj);
                 }
-                start_action_one_for_request(obj, obj->unk54F);
+                start_action_one_for_request(obj, obj->motionKind);
             } else {
                 clear_single_actor_action_substates(obj, old);
             }
@@ -107,17 +108,17 @@ void refresh_single_actor_active_room_transition_candidate(DrawObjFull *obj, s32
     }
     if (mode == 1) {
         func_006CCDA0(obj);
-        if (obj->unk105A == 1) {
+        if (obj->navResult == 1) {
             set_single_actor_action_and_clear_substates(obj, 0);
         }
     }
     obj->unk1064 = 1;
     obj->unk103A = 0;
     obj->unkBD0 = 0;
-    obj->unkBA0 &= STATUS_KEEP;
+    obj->status &= STATUS_KEEP;
     obj->unk548 &= ~1;
-    obj->unkB90 = 0.0f;
-    obj->unk520 = 0;
+    obj->tilt = 0.0f;
+    obj->motion = 0;
 #ifdef VERSION_F2
     func_00635950(obj);
 #endif
@@ -125,7 +126,8 @@ void refresh_single_actor_active_room_transition_candidate(DrawObjFull *obj, s32
 
 /* The moving step: waits the move's frames (estimate_actor_travel_units) out, arrives on unk101C's point at unk100E,
    and for a door (unk1054 4, 5, 8, 9, 11, 12) goes through it (query_or_execute_single_cross_room_action_candidate), then takes the way on's
-   kind. */
+   kind.
+   Both games. */
 void advance_off_room_waypoint_timer(DrawObjFull *obj) {
     s32 room;
     s32 through = 0;
@@ -133,19 +135,19 @@ void advance_off_room_waypoint_timer(DrawObjFull *obj) {
     SglPlace *pl;
     s32 i;
 
-    if (obj->unk1008[0] == 0) {
-        *(s32 *)obj->unk105C = estimate_actor_travel_units(obj, obj->unk54F, obj->unk38, obj->unk101C);
-        obj->unk1008[0]++;
+    if (obj->moveSubStep[0] == 0) {
+        *(s32 *)obj->unk105C = estimate_actor_travel_units(obj, obj->motionKind, obj->pos, obj->nextPos);
+        obj->moveSubStep[0]++;
     }
     if (*(s32 *)obj->unk105C <= 0) {
-        obj->unk1008[0] = 0;
-        *(F3 *)obj->unk38 = *(F3 *)obj->unk101C;
-        obj->unk100C = obj->unk100E;
-        if (obj->unk1E2 == obj->unk1058 && obj->unk100C == obj->unk100D) {
-            obj->unk105A = 1;
+        obj->moveSubStep[0] = 0;
+        *(F3 *)obj->pos = *(F3 *)obj->nextPos;
+        obj->waitPlace = obj->nextPlace;
+        if (obj->room == obj->goalRoom && obj->waitPlace == obj->goalPlace) {
+            obj->navResult = 1;
         }
-        room = obj->unk1E2;
-        switch ((u8)obj->unk1054) {
+        room = obj->room;
+        switch ((u8)obj->moveWay) {
         case 4:
         case 5:
         case 8:
@@ -157,11 +159,11 @@ void advance_off_room_waypoint_timer(DrawObjFull *obj) {
             GO_THROUGH();
             break;
         }
-        if (obj->unk105A != 1) {
-            pl = &D_0084E2B0[obj->unk1E2].places[obj->unk100C];
+        if (obj->navResult != 1) {
+            pl = &gPartnerRooms[obj->room].places[obj->waitPlace];
             for (i = 0; i < pl->n; i++) {
-                if (pl->next[i] == obj->unk100F) {
-                    obj->unk1054 = pl->kind[i];
+                if (pl->next[i] == obj->prevNextPlace) {
+                    obj->moveWay = pl->kind[i];
                     break;
                 }
             }
@@ -169,42 +171,44 @@ void advance_off_room_waypoint_timer(DrawObjFull *obj) {
     } else {
         (*(s32 *)obj->unk105C)--;
     }
-    if (obj->unk105A == 1 && !through) {
+    if (obj->navResult == 1 && !through) {
         set_single_actor_action_and_clear_substates(obj, 0);
     }
 }
 
-/* Sets the action that goes with moving step 2 (by unk1054's low byte). */
+/* Sets the action that goes with moving step 2 (by unk1054's low byte).
+   Both games. */
 void synthesize_off_room_state_code(DrawObjFull *obj) {
-    if (obj->unkFF8 != 2) {
-        obj->unk54F = 0;
+    if (obj->aiStep != 2) {
+        obj->motionKind = 0;
         return;
     }
-    switch ((u8)obj->unk1054) {
+    switch ((u8)obj->moveWay) {
     default:
         if ((s8)obj->unkFF2[0] == 0) {
-            obj->unk54F = 1;
+            obj->motionKind = 1;
         } else {
-            obj->unk54F = 3;
+            obj->motionKind = 3;
         }
         break;
     case 1:
     case 2:
     case 8:
     case 9:
-        obj->unk54F = 0x1A;
+        obj->motionKind = 0x1A;
         break;
     case 6:
     case 7:
-        obj->unk54F = 0x27;
+        obj->motionKind = 0x27;
         break;
     case 13:
-        obj->unk54F = 0x31;
+        obj->motionKind = 0x31;
         break;
     }
 }
 
-/* A random number below n (0 when n is). */
+/* A random number below n (0 when n is).
+   Both games. */
 static inline s32 RandBelow(s32 n) {
     if (n != 0) {
         s32 r = random_number(1) & 0xFFFF;
@@ -219,7 +223,8 @@ static inline s32 RandBelow(s32 n) {
 }
 
 /* The partner on entering room (unless it is the room we're in and unk1060 holds it): takes a random
-   few of its things there, loses a random amount of health, and sorts out the item in its hand. */
+   few of its things there, loses a random amount of health, and sorts out the item in its hand.
+   Both games. */
 /* match: the object taken from a void * and declared second, which gives it s0 and the count s1. */
 void apply_room_transition_effects(void *p, s32 room, s32 here) {
     s32 n;
@@ -227,10 +232,10 @@ void apply_room_transition_effects(void *p, s32 room, s32 here) {
     s32 v;
     s32 step;
 
-    if (D_003065AC[0] == here && obj->unk1060 != 0) {
+    if (gOptionsRoom[0] == here && obj->unk1060 != 0) {
         return;
     }
-    n = lookup_policy_value(D_003065AA[0], room, D_0048AEB0[room], D_0048C01A[0]) * 2 + 1;
+    n = lookup_policy_value(gOptionsScenario[0], room, gRoomVariant[room], gGameDifficulty[0]) * 2 + 1;
     if ((v = RandBelow(n)) > 1) {
         repeat_item_operation_bounded(obj, v - 1);
     }
@@ -239,30 +244,31 @@ void apply_room_transition_effects(void *p, s32 room, s32 here) {
         gate_actor_health_adjustment_and_refresh_remote_class_candidate(obj, (n - 1) * step, 0);
     }
     service_inventory_auto_actions(obj);
-    if ((s8)select_single_current_inventory_item(obj, (u8 *)&obj->unk1090)) {
-        change_single_actor_current_item(obj, (u8)obj->unk1090);
+    if ((s8)select_single_current_inventory_item(obj, (u8 *)&obj->wantItem)) {
+        change_single_actor_current_item(obj, (u8)obj->wantItem);
     }
-    if ((s8)select_item_partner_action(obj, &obj->unkC7C, &obj->unk1094)) {
-        apply_item_partner_operation(obj, obj->unk1094);
+    if ((s8)select_item_partner_action(obj, &obj->handItem, &obj->itemPlace)) {
+        apply_item_partner_operation(obj, obj->itemPlace);
     }
 }
 
-/* Asks collect_sorted_room_link_bytes for a way from the nearest place; moves to the link it gives (1: no way). */
+/* Asks collect_sorted_room_link_bytes for a way from the nearest place; moves to the link it gives (1: no way).
+   Both games. */
 s32 start_route_to_unvisited_link(DrawObjFull *obj, s32 unused) {
     F3 pos;
     u8 link[16];
 #ifdef VERSION_F2
-    s8 place = find_group_zero_node_with_segment_filter(obj->unk38, obj->unk1E2, 0);
+    s8 place = find_group_zero_node_with_segment_filter(obj->pos, obj->room, 0);
 #else
-    s8 place = find_group_zero_node_with_segment_filter(obj->unk38, obj->unk1E2);
+    s8 place = find_group_zero_node_with_segment_filter(obj->pos, obj->room);
 #endif
     u8 *buf = get_single_actor_cross_room_visit_mask(obj->kind);
     SglLink *l;
 
-    if (!collect_sorted_room_link_bytes(obj, obj->unk1E2, D_0048AEB0[obj->unk1E2], place, link, 0, 0, 0, 0, buf, 0, 1)) {
+    if (!collect_sorted_room_link_bytes(obj, obj->room, gRoomVariant[obj->room], place, link, 0, 0, 0, 0, buf, 0, 1)) {
         return 1;
     }
-    l = &D_0084E2A0.links[link[0]];
+    l = &gPartnerBufs.links[link[0]];
     copy_single_room_node_xyz(pos.v, l->room, l->place);
     if (set_single_actor_navigation_destination(obj, pos.v, l->room) == -1) {
         return 1;
@@ -271,7 +277,8 @@ s32 start_route_to_unvisited_link(DrawObjFull *obj, s32 unused) {
     return 0;
 }
 
-/* The value in column col of the first row from r that is for (a, b); 0 when there is none. */
+/* The value in column col of the first row from r that is for (a, b); 0 when there is none.
+   Both games. */
 /* match: kept apart as an inline; written in one body, 0xFF isn't loaded once before the loop */
 static inline s32 WayValue(WayRow *r, s32 a, s32 b, s32 col) {
     while (r->a != 0xFF) {
@@ -283,7 +290,8 @@ static inline s32 WayValue(WayRow *r, s32 a, s32 b, s32 col) {
     return 0;
 }
 
-/* The value in column col for (a, b) under key; 0 when there is none. */
+/* The value in column col for (a, b) under key; 0 when there is none.
+   Both games. */
 s32 lookup_policy_value(s32 key, s32 a, s32 b, s32 col) {
     WayTable *t;
     WayRow *r = NULL;
@@ -301,13 +309,14 @@ s32 lookup_policy_value(s32 key, s32 a, s32 b, s32 col) {
 }
 
 /* What the way into place of room is: 4, 5, 8, 9 or 11 from the ways of the places it leads to, else by its
-   switch; -1 when nothing. */
+   switch; -1 when nothing.
+   Both games. */
 #ifdef NON_MATCHING   /* registers in the address arithmetic differ (50 words off, 100 instructions for 101) */
 s32 classify_single_node_reverse_edge_action(s32 room, s32 place) {
     s32 i;
     s32 j;
     s32 r = -1;
-    SglPlace *p = &D_0084E2B0[room].places[place];
+    SglPlace *p = &gPartnerRooms[room].places[place];
     SglPlace *q;
     SglSwitch *sw;
 
@@ -318,7 +327,7 @@ s32 classify_single_node_reverse_edge_action(s32 room, s32 place) {
         if (r != -1) {
             break;
         }
-        q = &D_0084E2B0[room].places[p->next[i]];
+        q = &gPartnerRooms[room].places[p->next[i]];
         for (j = 0; j < q->n; j++) {
             if (q->next[j] == place) {
                 switch ((u8)q->kind[j]) {
@@ -346,7 +355,7 @@ s32 classify_single_node_reverse_edge_action(s32 room, s32 place) {
         }
     }
     if (r == -1 && p->sw != -1) {
-        sw = &D_0084E2B0[room].sw[p->sw];
+        sw = &gPartnerRooms[room].sw[p->sw];
         switch (sw->kind) {
         case 0:
             return 4;
@@ -369,7 +378,8 @@ s32 classify_single_node_reverse_edge_action(s32 room, s32 place) {
 
 /* Takes the way from the partner's place by what it is (classify_single_node_reverse_edge_action: 4 and 5 doors, 8 and 9 passages,
    11 a pair of places): how 1 goes through it into the other room, how 0 only asks. The room it leads to,
-   -1 when it can't. */
+   -1 when it can't.
+   Both games. */
 s32 query_or_execute_single_cross_room_action_candidate(DrawObjFull *obj, s32 how) {
     s32 room;
     s32 id;
@@ -378,21 +388,23 @@ s32 query_or_execute_single_cross_room_action_candidate(DrawObjFull *obj, s32 ho
     SglLink *l;
     s32 dest;
 
-    if (obj->unkBA0 & 8) {
+    if (obj->status & 8) {
         return -1;
     }
-    if (obj->unkBA0 & PARTNER_NO_LINKS) {
+    if (obj->status & PARTNER_NO_LINKS) {
         return -1;
     }
 #ifdef VERSION_F2
-    switch ((u8)classify_single_node_reverse_edge_action(obj->unk1E2, find_nearest_group_zero_room_node(obj->unk38, obj->unk1E2, 0))) {
+    switch ((u8)classify_single_node_reverse_edge_action(obj->room, find_nearest_group_zero_room_node(obj->pos,
+            obj->room, 0))) {
 #else
-    switch ((u8)classify_single_node_reverse_edge_action(obj->unk1E2, find_nearest_group_zero_room_node(obj->unk38, obj->unk1E2))) {
+    switch ((u8)classify_single_node_reverse_edge_action(obj->room, find_nearest_group_zero_room_node(obj->pos,
+            obj->room))) {
 #endif
     default:
         return -1;
     case 8:
-        l = find_admitted_single_cross_room_link(obj, obj->unk1E2, D_0048AEB0[obj->unk1E2], obj->unk100C);
+        l = find_admitted_single_cross_room_link(obj, obj->room, gRoomVariant[obj->room], obj->waitPlace);
         if (l == NULL) {
             return -1;
         }
@@ -402,7 +414,7 @@ s32 query_or_execute_single_cross_room_action_candidate(DrawObjFull *obj, s32 ho
         at = l->toPlace;
         break;
     case 9:
-        l = find_admitted_single_cross_room_link(obj, obj->unk1E2, D_0048AEB0[obj->unk1E2], obj->unk100C);
+        l = find_admitted_single_cross_room_link(obj, obj->room, gRoomVariant[obj->room], obj->waitPlace);
         if (l == NULL) {
             return -1;
         }
@@ -412,14 +424,14 @@ s32 query_or_execute_single_cross_room_action_candidate(DrawObjFull *obj, s32 ho
         type = 4;
         break;
     case 4:
-        l = find_admitted_single_cross_room_link(obj, obj->unk1E2, D_0048AEB0[obj->unk1E2], obj->unk100C);
+        l = find_admitted_single_cross_room_link(obj, obj->room, gRoomVariant[obj->room], obj->waitPlace);
         if (l == NULL) {
             return -1;
         }
         room = l->toRoom;
         id = l->unk8;
         at = l->toPlace;
-        if (room == D_003065AC[0]) {
+        if (room == gOptionsRoom[0]) {
             switch (classify_interaction_status_from_room_masks_and_scene_slot_state_candidate((u16)id)) {
 #ifdef VERSION_F2
             default:        /* File 2 also turns down any other status */
@@ -439,7 +451,7 @@ s32 query_or_execute_single_cross_room_action_candidate(DrawObjFull *obj, s32 ho
         }
         break;
     case 5:
-        l = find_admitted_single_cross_room_link(obj, obj->unk1E2, D_0048AEB0[obj->unk1E2], obj->unk100C);
+        l = find_admitted_single_cross_room_link(obj, obj->room, gRoomVariant[obj->room], obj->waitPlace);
         if (l == NULL) {
             return -1;
         }
@@ -450,7 +462,7 @@ s32 query_or_execute_single_cross_room_action_candidate(DrawObjFull *obj, s32 ho
         break;
     case 11:
         dest = get_actor_destination_node(obj);
-        l = find_admitted_single_cross_room_link(obj, obj->unk1E2, D_0048AEB0[obj->unk1E2], dest);
+        l = find_admitted_single_cross_room_link(obj, obj->room, gRoomVariant[obj->room], dest);
         if (l == NULL) {
             return -1;
         }
@@ -464,18 +476,18 @@ s32 query_or_execute_single_cross_room_action_candidate(DrawObjFull *obj, s32 ho
     case 0:
         break;
     case 1:
-        obj->unk100C = at;
-        initialize_actor_room_and_dispatch_matching_scene_placement_candidate(obj, room, id, type);
-        if (type == 6 && obj->unk1E2 == obj->unk1058) {
-            obj->unk105A = 1;
+        obj->waitPlace = at;
+        Actor_PlaceFromRoomData(obj, room, id, type);
+        if (type == 6 && obj->room == obj->goalRoom) {
+            obj->navResult = 1;
         }
-        if (obj->unk1E2 == D_003065AC[0]) {
+        if (obj->room == gOptionsRoom[0]) {
             Player_RoomStartOwn(obj);
         } else {
-            copy_single_room_node_xyz(obj->unk38, obj->unk1E2, obj->unk100C);
+            copy_single_room_node_xyz(obj->pos, obj->room, obj->waitPlace);
         }
         func_006CCDA0(obj);
-        obj->unk1054 = 0;
+        obj->moveWay = 0;
         break;
     }
     return room;

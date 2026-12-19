@@ -8,7 +8,8 @@ extern s8 MyDialType;
 
 extern s16 Ppp_dial_param;
 
-/* Fixes the dial type to the one that worked. */
+/* Fixes the dial type to the one that worked.
+   Both games. */
 // src: MH1 0x00238060
 int _decide_dialtype(void) {
     MyDialType = Ppp_dial_param;

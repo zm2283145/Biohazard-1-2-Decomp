@@ -20,10 +20,10 @@ s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 void request_random_actor_sound_variant(DrawObjFull *o);
-void save_actor_height_in_four_slot_bookmark_candidate(DrawObjFull *o);
+void Effect_RecordHeight(DrawObjFull *o);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
-void request_actor_surface_sound(DrawObjFull *o, s32 a);
-void Eff_SpawnWaterSplash(DrawObjFull *o, s32 which);
+void play_footstep_sound(DrawObjFull *o, s8 kind);
+void Eff_SpawnWaterSplash(DrawObjFull *o, s32 a);
 void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
 
 /* The model's root part, whose offset the sinking sequence moves. */
@@ -37,7 +37,8 @@ extern u8 D_006DC208[];
 extern u8 D_006DC210[];
 
 /* Runs a character's drop onto a surface: it looks at the floor under it to choose a fall, a landing or a sinking
-   motion, plays it, and ends with the character knocked down. */
+   motion, plays it, and ends with the character knocked down.
+   File 1 only. */
 #ifdef NON_MATCHING /* DELAY-SLOT, about 40 words off: the original fills every other delay slot of the case chain with the next case value and loads the vector copies and float constants in a different order; next: find what makes the chain fill (default placement and case order tried) */
 void tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_candidate(DrawObjFull *o) {
     u8 floorKind = 0;
@@ -45,34 +46,34 @@ void tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_cand
     Vec3 below;
     ModelRoot *root;
 
-    o->unk54A |= 0x1E;
+    o->moveFlags |= 0x1E;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x31;
+        o->motionKind = 0x31;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        if (o->unk188 != 0) {
+        if (o->inWater != 0) {
             ahead = D_006D6F00;
             flvecRotY(&ahead.x, D_00239D30 * (f32)(u16)o->unk92 / 65536.0f);
-            ahead.x += o->unk38[0];
-            ahead.y += o->unk38[1];
-            ahead.z += o->unk38[2];
+            ahead.x += o->pos[0];
+            ahead.y += o->pos[1];
+            ahead.z += o->pos[2];
             Coll_GetFloorHeight(&ahead.x, &floorKind, 0x81);
             o->act[3] = floorKind != 0x81;
             o->act[2] = 0xA;
         } else {
-            below.x = o->unk38[0];
-            below.y = o->unk38[1];
-            below.z = o->unk38[2];
+            below.x = o->pos[0];
+            below.y = o->pos[1];
+            below.z = o->pos[2];
             below.y -= 200.0f;
             Coll_GetFloorHeight(&below.x, &floorKind, 0xFF);
             if (floorKind != 0xFF) {
@@ -82,7 +83,7 @@ void tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_cand
             }
         }
         request_random_actor_sound_variant(o);
-        save_actor_height_in_four_slot_bookmark_candidate(o);
+        Effect_RecordHeight(o);
         or_primary_animation_track_flags_82(o);
         switch (o->act[2]) {
         case 0x1E:
@@ -99,7 +100,7 @@ void tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_cand
         activate_actor_animation_track_banks(o);
         return;
     case 0xA:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
             o->act[2]++;
         }
         if (o->act[3] != 0) {
@@ -109,18 +110,18 @@ void tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_cand
     case 0xB:
         o->act[2]++;
         o->unk4E4[0] = 0;
-        *(f32 *)&o->unk4E4[1] = -18.0f / (f32)(D_00306590.unkC ? 1 : 2);
+        *(f32 *)&o->unk4E4[1] = -18.0f / (f32)(gOptions.halfRate ? 1 : 2);
         o->unk4E4[2] = 0;
         return;
     case 0xC:
-        *(f32 *)&o->unk4E4[1] += -5.0f / (f32)(D_00306590.unkC ? 1 : 2);
-        if (o->unk38[1] + *(f32 *)&o->unk4E4[1] <= o->unk184) {
+        *(f32 *)&o->unk4E4[1] += -5.0f / (f32)(gOptions.halfRate ? 1 : 2);
+        if (o->pos[1] + *(f32 *)&o->unk4E4[1] <= o->waterY) {
             o->unk4E4[0] = 0;
             *(f32 *)&o->unk4E4[1] = 0.0f;
             o->unk4E4[2] = 0;
-            o->unk38[1] = o->unk184;
+            o->pos[1] = o->waterY;
             o->act[2]++;
-            request_actor_surface_sound(o, 2);
+            play_footstep_sound(o, 2);
         }
         return;
     case 0xD:
@@ -131,7 +132,7 @@ void tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_cand
         Eff_SpawnWaterSplash(o, 1);
         return;
     case 0xE:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8) == 1) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) == 1) {
             o->act[2]++;
         }
         return;
@@ -144,7 +145,7 @@ void tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_cand
         serialize_actor_state_message_candidate(o, 1);
         return;
     case 0x14:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8)) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
             o->act[2]++;
         }
         return;
@@ -153,54 +154,54 @@ void tick_secondary_three_surface_selected_fall_land_or_model_sink_sequence_cand
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, 0x1042, 2.0f, 0.0f);
         spawn_effect41_at_actor_node_xz_and_actor_height_candidate(o);
-        o->unk54A &= ~2;
+        o->moveFlags &= ~2;
         return;
     case 0x16:
         if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
             o->act[2]++;
         }
-        o->unk54A &= ~2;
+        o->moveFlags &= ~2;
         return;
     case 0x17:
         Char_KnockDown(o);
-        o->unk54A &= ~2;
+        o->moveFlags &= ~2;
         return;
     case 0x1E:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
             o->act[2]++;
-            o->unkC = D_00306590.unkC ? 0x3C : 0x78;
-            o->unkCC[0] = 0.0f;
-            o->unkCC[1] = -8.0f / (f32)(D_00306590.unkC ? 1 : 2);
-            o->unkCC[2] = 0.0f;
+            o->timer0 = gOptions.halfRate ? 0x3C : 0x78;
+            o->accel[0] = 0.0f;
+            o->accel[1] = -8.0f / (f32)(gOptions.halfRate ? 1 : 2);
+            o->accel[2] = 0.0f;
             root = (ModelRoot *)o->model->unk828;
-            root->offset[0] += o->unkCC[0];
-            root->offset[1] += o->unkCC[1];
-            root->offset[2] += o->unkCC[2];
-            o->unkCC[1] += -2.0f / (f32)(D_00306590.unkC ? 1 : 2);
+            root->offset[0] += o->accel[0];
+            root->offset[1] += o->accel[1];
+            root->offset[2] += o->accel[2];
+            o->accel[1] += -2.0f / (f32)(gOptions.halfRate ? 1 : 2);
         }
         return;
     case 0x1F:
-        if (--o->unkC != 0) {
+        if (--o->timer0 != 0) {
             root = (ModelRoot *)o->model->unk828;
-            root->offset[0] += o->unkCC[0];
-            root->offset[1] += o->unkCC[1];
-            root->offset[2] += o->unkCC[2];
-            o->unkCC[1] += -2.0f / (f32)(D_00306590.unkC ? 1 : 2);
+            root->offset[0] += o->accel[0];
+            root->offset[1] += o->accel[1];
+            root->offset[2] += o->accel[2];
+            o->accel[1] += -2.0f / (f32)(gOptions.halfRate ? 1 : 2);
             return;
         }
         o->unk4E4[0] = 0;
         *(f32 *)&o->unk4E4[1] = 0.0f;
         o->unk4E4[2] = 0;
-        o->unkBA0 |= 0x120;
-        o->unk544 = 0;
+        o->status |= 0x120;
+        o->hp = 0;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 5;
         o->act[2] = 0;
         o->act[3] = 0;
         Char_SaveStart(o);
-        o->unkBA0 |= 0x1000;
+        o->status |= 0x1000;
         serialize_actor_state_message_candidate(o, 1);
         break;
     default:

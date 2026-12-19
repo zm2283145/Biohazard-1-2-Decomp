@@ -1,21 +1,23 @@
 /* FILE 2 ONLY | engine > text > textwidth_f2.c */
-/* File 2's own: a string's width in half-width cells on the main draw list. */
+/* File 2 only: how wide a string is on screen, counted in half-width cells of the main draw list, for UTF-8 text. */
 #include "drawlist.h"
 
 s32 strlen(const char *s);
 s32 utf82unicode(const u8 **str);
 s32 lookup_font_codepoint(DrawList *dl, u32 c);
-s32 glyph_in_draw_list(DrawList *dl, u32 glyph);
+s32 is_glyph_in_range(DrawList *dl, u32 glyph);
 
-/* Width of s: its length unless the font is UTF-8; then 2 for a control character, 1 for ASCII (when the
-   font doesn't map all of Unicode), else 1 for a glyph the font has and 2 for one it doesn't. */
+/* Returns how many cells wide s is: its length unless the font is UTF-8; then 2 for a control character, 1 for
+   ASCII (when the font does not map all of Unicode), else 1 when the glyph number is below the glyph count and 2
+   when it is not. File 2 only.
+   File 2 only. */
 s32 measure_text_width(const u8 *s) {
     s32 w;
-    DrawList *dl = &D_0029CD80;
+    DrawList *dl = &gDrawList;
     const u8 *p;
     s32 c;
 
-    if (D_0029CD80.encoding != 2) {
+    if (gDrawList.encoding != 2) {
         return strlen((const char *)s);
     }
     p = s;
@@ -35,7 +37,7 @@ s32 measure_text_width(const u8 *s) {
                 continue;
             }
         }
-        w += glyph_in_draw_list(dl, lookup_font_codepoint(dl, c)) == 0 ? 2 : 1;
+        w += is_glyph_in_range(dl, lookup_font_codepoint(dl, c)) == 0 ? 2 : 1;
     }
     return w;
 }

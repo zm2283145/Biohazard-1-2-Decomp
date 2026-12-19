@@ -23,13 +23,13 @@ extern void (*D_0023B258[2])(Thing *t);
 extern u8 D_0023B260[8];
 extern void (*D_0023B270[2])(Thing *t);
 extern void (*D_0023B278[2])(Thing *t);
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 extern void (*jtbl_006FFFB8[])(Thing *t);
 
 /* match: empty parameter list accepts Thing * while agreeing with player_3.c. */
 void activate_actor_animation_track_banks();
 void func_006BBB60(Thing *t, s32 a, s32 b);
-void func_006BBF30(Thing *t, s32 motion);
+void SeveredArms_SetMotion(Thing *t, s32 motion);
 s32 Thing_PickTarget(Thing *t, s32 range);
 void enter_actor_6edec0_primary_four_clear_secondary_and_phase_candidate(Thing *t);
 s32 enter_actor_6edec0_primary_three_and_classify_byte140_candidate(Thing *t);

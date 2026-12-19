@@ -10,8 +10,14 @@
 typedef struct {
     s8 used;
     u8 room;            /* 0x01 */
-    u8 unk2[2];
-    u16 kind;           /* 0x04: D_00716000 entry */
+    union {
+        u8 unk2[0x2];
+        struct {
+            u8 unk_2;                /* 0x2 / 0x2 */
+            u8 unk3[1];
+        };
+    };
+    u16 kind;           /* 0x04: gRoomObjTypes entry */
     u8 unk6[2];
     f32 pos[3];         /* 0x08 */
     u16 dir;            /* 0x14: its turn (& 3) */

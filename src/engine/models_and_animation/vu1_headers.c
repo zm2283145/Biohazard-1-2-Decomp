@@ -171,7 +171,8 @@ typedef struct {
 
 /* The VU1 program for the group: by its drawing flags (the low 24 bits; none above) and its mesh
    (flags | format: 0x21035/0x121035 plain, 0x221135/0x321135 with bone weights). unk48 stays -1
-   when there's none. */
+   when there's none.
+   Both games. */
 #ifdef NON_MATCHING /* not matching, and not checked instruction by instruction: some offsets, constants or calls read
    differently from the original */
 void Vu1_SelectProgram(ModelEntry *g) {
@@ -312,7 +313,8 @@ void Vu1_SelectProgram(ModelEntry *g) {
 
 /* clang-format on */
 
-/* out = a * b (4x4, rows). */
+/* out = a * b (4x4, rows).
+   Both games. */
 static void flPS2matMul(f32 *out, const f32 *a, const f32 *b) {
     /* match: VU0 instructions, which the compiler cannot emit */
     /* clang-format off */
@@ -353,7 +355,8 @@ static void flPS2matMul(f32 *out, const f32 *a, const f32 *b) {
 /* clang-format off */
 /* ab = a * b, dst = ab * c (4x4): the model-view matrix and model to clip space in one. Static and
    defined before its callers, so they keep values in caller-saved registers across the call (as do the
-   other static VU0 helpers below). Was MH2's Vu1_MtxMulChain in vu1_packets.c. */
+   other static VU0 helpers below). Was MH2's Vu1_MtxMulChain in vu1_packets.c.
+   Both games. */
 // src: MH2 0x002F1840
 // src: MH1-SYM 0x0017BEA0
 static asm void flPS2matMul2(f32 *dst, f32 *ab, f32 *a, f32 *b, f32 *c) {
@@ -414,7 +417,8 @@ static asm void flPS2matMul2(f32 *dst, f32 *ab, f32 *a, f32 *b, f32 *c) {
     nop
 }
 
-/* m = a * b; n = m's 3x3 rows normalized (w 0). */
+/* m = a * b; n = m's 3x3 rows normalized (w 0).
+   Both games. */
 // src: MH1-SYM 0x0017C000
 static void flPS2matMulNormalize33(f32 *n, f32 *m, const f32 *a, const f32 *b) {
     /* match: VU0 instructions, which the compiler cannot emit */
@@ -480,7 +484,8 @@ static void flPS2matMulNormalize33(f32 *n, f32 *m, const f32 *a, const f32 *b) {
 /* Takes the three light directions dirs[0..2] into model space (each times the transpose
  * of the 3x3 part of model, the model's matrix, which undoes its rotation), normalises them
  * and stores them transposed in dst, so that the VU1 program gets the three N.L with
- * one matrix product. */
+ * one matrix product.
+ * Both games. */
 // src: MH2 0x002F1920
 // src: MH1-SYM 0x0017C0E0
 static asm void PS2SHADER_ADD_LIGHTVECD3(f32 *dst, f32 *model, f32 *dirs) {
@@ -543,7 +548,8 @@ static asm void PS2SHADER_ADD_LIGHTVECD3(f32 *dst, f32 *model, f32 *dirs) {
     nop
 }
 
-/* The point v in m's inverse, as three rows (x, 0, 0, 1), (y, ...), (z, ...); *f its scale. */
+/* The point v in m's inverse, as three rows (x, 0, 0, 1), (y, ...), (z, ...); *f its scale.
+   Both games. */
 // src: MH1-SYM 0x0017C1C0
 static void PS2SHADER_ADD_LIGHTVECP1(f32 *out, f32 *f, const f32 *m, const f32 *v) {
     f32 inv[16];
@@ -581,7 +587,8 @@ static void PS2SHADER_ADD_LIGHTVECP1(f32 *out, f32 *f, const f32 *m, const f32 *
 /* clang-format on */
 
 /* Three lights into m's frame, as columns: the first a direction (normalized, through the transpose of the
-   3x3 part), the other two through m's inverse; f the lighting constants. */
+   3x3 part), the other two through m's inverse; f the lighting constants.
+   Both games. */
 // src: MH1-SYM 0x0017C3E0 GUESS (confidence: high; PS2SHADER_ADD_LIGHTVECD1P2_2 with an inverse)
 static void PS2SHADER_ADD_LIGHTVECD1P2(f32 *out, f32 *f, const f32 *m, const f32 *l) {
     f32 inv[16];
@@ -649,7 +656,8 @@ static void PS2SHADER_ADD_LIGHTVECD1P2(f32 *out, f32 *f, const f32 *m, const f32
 }
 
 /* Three lights into m's frame, as columns: the first a direction (normalized, through the 3x3
-   part), the other two through all of m; f the lighting constants. */
+   part), the other two through all of m; f the lighting constants.
+   Both games. */
 // src: MH1-SYM 0x0017C5D0
 static void PS2SHADER_ADD_LIGHTVECD1P2_2(f32 *out, f32 *f, const f32 *m, const f32 *l) {
     /* match: VU0 instructions, which the compiler cannot emit */
@@ -700,7 +708,8 @@ static void PS2SHADER_ADD_LIGHTVECD1P2_2(f32 *out, f32 *f, const f32 *m, const f
 }
 
 /* The three lights' colours folded into one: the ambient parts (w 0), then the ambient plus light times s, at
-   most s (alpha 128). */
+   most s (alpha 128).
+   Both games. */
 // src: MH1-SYM 0x0017C8A0 GUESS (confidence: medium; PS2SHADER_ADD_LIGHTCOL3_2's one-colour form)
 static void PS2SHADER_ADD_LIGHTCOL3(f32 *out, f32 s) {
     FLColor v[6];
@@ -741,7 +750,8 @@ static void PS2SHADER_ADD_LIGHTCOL3(f32 *out, f32 s) {
 }
 
 /* The three lights' colours: the ambient parts (w 0), then the light parts times s, at most s
-   (alpha 128). */
+   (alpha 128).
+   Both games. */
 // src: MH1-SYM 0x0017C960
 static void PS2SHADER_ADD_LIGHTCOL3_2(f32 *out, f32 s) {
     FLColor v[6];
@@ -789,7 +799,8 @@ static void PS2SHADER_ADD_LIGHTCOL3_2(f32 *out, f32 s) {
     out[15] = 128.0f;
 }
 
-/* The ambient colour into a, the light's (times s, at most s; alpha 128) into b. */
+/* The ambient colour into a, the light's (times s, at most s; alpha 128) into b.
+   Both games. */
 static void PS2SHADER_ADD_LIGHTCOL1(f32 *a, f32 *b, f32 s) {
     a[0] = flLIGHT[0].diffuse.r;
     a[1] = flLIGHT[0].diffuse.g;
@@ -810,7 +821,8 @@ static void PS2SHADER_ADD_LIGHTCOL1(f32 *a, f32 *b, f32 s) {
     }
 }
 
-/* Rows 0, 1 and 3 of the scratchpad matrix at 0x3FC0. */
+/* Rows 0, 1 and 3 of the scratchpad matrix at 0x3FC0.
+   Both games. */
 static void PS2SHADER_ADD_UVSCROLL(f32 *out) {
     f32 *m = (f32 *)UV_SCROLL;
 
@@ -830,7 +842,8 @@ static void PS2SHADER_ADD_UVSCROLL(f32 *out) {
 
 /* Copies the scratchpad matrices (from 0x70003700) whose bit is set in mask to out. match: hand-written assembly in the
    original (no compiler form comes close), kept as assembly like flPS2matMul2 above. Static and defined before its
-   caller, so Vu1Pkt_Dir3ScrollFogBones keeps its packet in v0 across the call. */
+   caller, so Vu1Pkt_Dir3ScrollFogBones keeps its packet in v0 across the call.
+   Both games. */
 static asm void PS2SHADER_FLMATRIX_COPY(u128 *out, u32 mask) {
     .set noreorder
     lui $v1, 0x7000
@@ -857,7 +870,9 @@ L_skip:
     nop
 }
 
-/* Packet header for the simplest unlit program: the ambient colour (scaled) and the matrices. */
+/* Vu1Pkt_Plain: VU1 drawing packet, plain.
+   Packet header for the simplest unlit program: the ambient colour (scaled) and the matrices.
+   Both games. */
 u32 Vu1Pkt_Plain(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -874,7 +889,8 @@ u32 Vu1Pkt_Plain(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* Three directional lights: ambient, matrices, light directions and colour, UV scroll. */
+/* Three directional lights: ambient, matrices, light directions and colour, UV scroll.
+   Both games. */
 u32 Vu1Pkt_Dir3Scroll(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -898,7 +914,9 @@ u32 Vu1Pkt_Dir3Scroll(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The smallest header (the shadow programs): the light scale, the matrices, no Mat44 copy. */
+/* Vu1Pkt_Scroll: VU1 drawing packet, scroll.
+   The smallest header (the shadow programs): the light scale, the matrices, no Mat44 copy.
+   Both games. */
 u32 Vu1Pkt_Scroll(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -917,7 +935,8 @@ u32 Vu1Pkt_Scroll(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The same with fog. */
+/* The same with fog.
+   Both games. */
 u32 Vu1Pkt_Dir3ScrollFog(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -943,7 +962,9 @@ u32 Vu1Pkt_Dir3ScrollFog(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The same with the fade colour. */
+/* Vu1Pkt_Fade: VU1 drawing packet, fade.
+   The same with the fade colour.
+   Both games. */
 u32 Vu1Pkt_Fade(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -962,7 +983,9 @@ u32 Vu1Pkt_Fade(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* Fade colour, matrices and the UV scroll. */
+/* Vu1Pkt_FadeScroll: VU1 drawing packet, fade scroll.
+   Fade colour, matrices and the UV scroll.
+   Both games. */
 u32 Vu1Pkt_FadeScroll(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -983,7 +1006,9 @@ u32 Vu1Pkt_FadeScroll(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* Fade colour, matrices, UV scroll and fog. */
+/* Vu1Pkt_FadeScrollFog: VU1 drawing packet, fade scroll fog.
+   Fade colour, matrices, UV scroll and fog.
+   Both games. */
 u32 Vu1Pkt_FadeScrollFog(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1006,7 +1031,9 @@ u32 Vu1Pkt_FadeScrollFog(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* Fade colour, matrices, UV scroll, fog and the viewport. */
+/* Vu1Pkt_FadeScrollFogView: VU1 drawing packet, fade scroll fog view.
+   Fade colour, matrices, UV scroll, fog and the viewport.
+   Both games. */
 u32 Vu1Pkt_FadeScrollFogView(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1031,7 +1058,9 @@ u32 Vu1Pkt_FadeScrollFogView(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* Fade colour, matrices and the viewport. */
+/* Vu1Pkt_FadeView: VU1 drawing packet, fade view.
+   Fade colour, matrices and the viewport.
+   Both games. */
 u32 Vu1Pkt_FadeView(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1052,7 +1081,9 @@ u32 Vu1Pkt_FadeView(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* A directional and two point lights: fog, matrices, light vectors and colours. */
+/* Vu1Pkt_LitFog: VU1 drawing packet, lit fog.
+   A directional and two point lights: fog, matrices, light vectors and colours.
+   Both games. */
 u32 Vu1Pkt_LitFog(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1076,7 +1107,9 @@ u32 Vu1Pkt_LitFog(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* Skinned, a directional and two point lights: fog, matrices and up to 32 bones with their normal matrices. */
+/* Vu1Pkt_LitFogBones: VU1 drawing packet, lit fog bones.
+   Skinned, a directional and two point lights: fog, matrices and up to 32 bones with their normal matrices.
+   Both games. */
 u32 Vu1Pkt_LitFogBones(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1103,7 +1136,9 @@ u32 Vu1Pkt_LitFogBones(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The same with the viewport matrix. */
+/* Vu1Pkt_LitFogView: VU1 drawing packet, lit fog view.
+   The same with the viewport matrix.
+   Both games. */
 u32 Vu1Pkt_LitFogView(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1129,7 +1164,9 @@ u32 Vu1Pkt_LitFogView(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The same with the viewport matrix. */
+/* Vu1Pkt_LitFogViewBones: VU1 drawing packet, lit fog view bones.
+   The same with the viewport matrix.
+   Both games. */
 u32 Vu1Pkt_LitFogViewBones(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1158,7 +1195,9 @@ u32 Vu1Pkt_LitFogViewBones(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The same as Vu1Pkt_LitFog with the fade colour. */
+/* Vu1Pkt_LitFadeFog: VU1 drawing packet, lit fade fog.
+   The same as Vu1Pkt_LitFog with the fade colour.
+   Both games. */
 u32 Vu1Pkt_LitFadeFog(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1184,7 +1223,9 @@ u32 Vu1Pkt_LitFadeFog(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The same as Vu1Pkt_LitFogBones with the fade colour. */
+/* Vu1Pkt_LitFadeFogBones: VU1 drawing packet, lit fade fog bones.
+   The same as Vu1Pkt_LitFogBones with the fade colour.
+   Both games. */
 u32 Vu1Pkt_LitFadeFogBones(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1213,7 +1254,9 @@ u32 Vu1Pkt_LitFadeFogBones(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The same with the fade colour and UV scroll. */
+/* Vu1Pkt_LitFadeFogScroll: VU1 drawing packet, lit fade fog scroll.
+   The same with the fade colour and UV scroll.
+   Both games. */
 u32 Vu1Pkt_LitFadeFogScroll(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1241,8 +1284,10 @@ u32 Vu1Pkt_LitFadeFogScroll(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The skinned lit programs' header: as Vu1Pkt_PointFadeFogScrollView's, with up to 32 bone matrices (and their
-   normal matrices) and three lights. */
+/* Vu1Pkt_LitFadeFogScrollBones: VU1 drawing packet, lit fade fog scroll bones.
+   The skinned lit programs' header: as Vu1Pkt_PointFadeFogScrollView's, with up to 32 bone matrices (and their
+   normal matrices) and three lights.
+   Both games. */
 u32 Vu1Pkt_LitFadeFogScrollBones(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1273,8 +1318,10 @@ u32 Vu1Pkt_LitFadeFogScrollBones(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The draw packets' header for the lit VU1 programs: the matrices, the light and the fog, then
-   a call into buf and the program's start (MSCAL code). */
+/* Vu1Pkt_PointFadeFogScrollView: VU1 drawing packet, point fade fog scroll view.
+   The draw packets' header for the lit VU1 programs: the matrices, the light and the fog, then
+   a call into buf and the program's start (MSCAL code).
+   Both games. */
 u32 Vu1Pkt_PointFadeFogScrollView(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1307,7 +1354,9 @@ u32 Vu1Pkt_PointFadeFogScrollView(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The lit programs' header without fog. */
+/* Vu1Pkt_PointFadeScrollView: VU1 drawing packet, point fade scroll view.
+   The lit programs' header without fog.
+   Both games. */
 u32 Vu1Pkt_PointFadeScrollView(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1338,7 +1387,8 @@ u32 Vu1Pkt_PointFadeScrollView(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* Skinned, three directional lights: the bones' matrices, light directions and colour, fog and UV scroll. */
+/* Skinned, three directional lights: the bones' matrices, light directions and colour, fog and UV scroll.
+   Both games. */
 u32 Vu1Pkt_Dir3ScrollFogBones(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1364,7 +1414,9 @@ u32 Vu1Pkt_Dir3ScrollFogBones(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The same as Vu1Pkt_LitFogBones with UV scroll. */
+/* Vu1Pkt_LitFogScrollBones: VU1 drawing packet, lit fog scroll bones.
+   The same as Vu1Pkt_LitFogBones with UV scroll.
+   Both games. */
 u32 Vu1Pkt_LitFogScrollBones(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;
@@ -1393,7 +1445,9 @@ u32 Vu1Pkt_LitFogScrollBones(ModelEntry *g, u32 start, u32 buf) {
     return (u32)h;
 }
 
-/* The same for the unlit programs: the matrices only. */
+/* Vu1Pkt_FadeScrollView: VU1 drawing packet, fade scroll view.
+   The same for the unlit programs: the matrices only.
+   Both games. */
 u32 Vu1Pkt_FadeScrollView(ModelEntry *g, u32 start, u32 buf) {
     typedef struct {
         VuHeaderStart start;

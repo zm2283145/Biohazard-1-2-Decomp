@@ -38,11 +38,11 @@ s8 find_nearest_group_zero_room_node(f32 *pos, s32 id);
 
 void memcpy(void *dst, const void *src, s32 n);
 void *memset(void *p, s32 c, u32 n);
-extern DrawObjFull D_00476DD0[8];   /* the players */
+extern DrawObjFull gPlayers[8];   /* the players */
 s32 Player_GetHealthLevel(s32 player);
 s32 Player_GetVirusLevel(s32 player);
 u16 random_number(s32 n);
-extern u16 D_003065AC[];        /* the room we're in */
+extern u16 gOptionsRoom[];        /* the room we're in */
 u8 *ItemSlot_GetInfo(u8 item);
 s32 Item_GetCombineKind(u8 a, u8 b);
 s32 ItemSlot_TestFlags(u8 item, s32 flag);
@@ -74,14 +74,14 @@ typedef struct {
 
 extern PartnerPlan D_00839500[];
 typedef s32 (*PartnerStep)(DrawObjFull *obj, s32 k);
-extern u8 D_0048AEB0[];
+extern u8 gRoomVariant[];
 
 typedef struct {
     u32 flags;          /* 0x00: 0x10 needs to be loaded */
     u8 unk4[0x40];
-} PartnerWeapon;        /* (D_006E5940, 0x44 bytes) */
+} PartnerWeapon;        /* (gWeapons, 0x44 bytes) */
 
-extern PartnerWeapon D_006E5940[];   /* (GAME.BIN) per weapon */
+extern PartnerWeapon gWeapons[];   /* (GAME.BIN) per weapon */
 s16 func_00346C50(const f32 *a, const f32 *b);
 extern s8 D_00838D60[][4];      /* danger by enemy class: three distances (in 100s), priority */
 extern u8 D_00839AB0[];         /* each enemy kind's class */
@@ -111,16 +111,16 @@ f32 Player_GetVirusPercent(void);
 u8 Char_GetItemPlace(DrawObjFull *obj, u8 slot);
 void ItemSlot_PutAway(u8 slot);
 s32 is_locally_controlled_actor(DrawObjFull *o);
-void func_0034B7D0(s32 a, u16 b, s32 c);
+void Log_EventRecordWithValues(u16 id, u16 a, u16 b);
 extern u16 D_0038968E[];        /* (file notes) items taken from others */
 s8 func_00584800(u8 slot);
 extern s16 D_0083A1F0[];         /* per character: the range to keep from its enemy */
 extern s8 D_0023B980[8];        /* per character: rounds below which to reload with the enemy near */
-u16 func_00340140(const f32 *from, const f32 *to);
+u16 get_yaw_between_points(const f32 *from, const f32 *to);
 s32 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(s32 id);
 s32 Char_StartPickUp(DrawObjFull *obj, u8 item);
-extern Thing D_003FFCA0[50];
-extern ItemSlot D_003967D0[];
+extern Thing gEnemyPool[50];
+extern ItemSlot gRoomItems[];
 
 /* game/partner_ai/choosing_a_goal.c */
 void set_single_actor_goal_and_clear_nested_state_candidate(DrawObjFull *obj, u16 v);
@@ -232,8 +232,8 @@ s32 run_nested_random_cond12_16(DrawObjFull *obj);
 s32 send_partner_near_enemy(DrawObjFull *obj, s32 kind);
 s32 poll_navigation_status(DrawObjFull *obj, s32 quick);
 
-/* game/partner_ai/talking.c */
-void queue_single_actor_reaction_from_policy(DrawObjFull *obj, u32 what);
-s32 func_00822EC0(DrawObjFull *obj, DrawObjFull *player, s32 a);
+/* game/partner_ai/talking_f1.c */
+void Partner_QueueAdLib(DrawObjFull *obj, u32 what);
+s32 Partner_RollObeyAdLib(DrawObjFull *obj, DrawObjFull *player, s32 a);
 
 #endif

@@ -34,16 +34,17 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(Thing *t, s32 id, f32 blend);
 
-extern u16 D_003065AC[];
+extern u16 gOptionsRoom[];
 extern u32 D_0048ADA0[];
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(DrawObjFull *o, s32 act, s32 step);
 
 /* Glides an enemy to the pose another player sent over 20 frames, walking with motion 6 (7 when it is more than 200
-   away), then takes over the action and timers sent with it. */
+   away), then takes over the action and timers sent with it.
+   File 1 only. */
 void tick_actor_61c3e0_primary_one_secondary_twenty_one_twenty_step_snapshot_restore_candidate(Thing *t) {
     ActorLerp *l = (ActorLerp *)t;
 
-    t->unk54A = 5;
+    t->moveFlags = 5;
     t->unkC82 = 1;
     switch (t->act[2]) {
     case 0:
@@ -73,19 +74,20 @@ void tick_actor_61c3e0_primary_one_secondary_twenty_one_twenty_step_snapshot_res
             t->act[2] = l->saved[2];
             t->act[3] = l->saved[3];
             *(s16 *)t->unkC = l->savedC;
-            t->unkE = l->savedE;
+            t->timer1 = l->savedE;
         }
         break;
     }
 }
 
 /* In scenario 2, room 0x23, event flag 0x85, 0x86 or 0x87 puts an actor in action 1, substate 0x12 with the flag's
-   number in act[3], unless it is busy (act[1] 0xF or 0x12 and up); returns 1 when it did. */
+   number in act[3], unless it is busy (act[1] 0xF or 0x12 and up); returns 1 when it did.
+   File 1 only. */
 s32 start_room23_mask_action(DrawObjFull *o) {
-    if (D_003065AA[0] != 2 || D_003065AC[0] != 0x23) {
+    if (gOptionsScenario[0] != 2 || gOptionsRoom[0] != 0x23) {
         return 0;
     }
-    if (((u8 *)&o->unkBA0)[3] == 0) {
+    if (((u8 *)&o->status)[3] == 0) {
         if (o->act[1] != 0xF && o->act[1] < 0x12) {
             if ((D_0048ADA0[0] & 0x20) || (D_0048ADA0[0] & 0x40) || (D_0048ADA0[0] & 0x80)) {
                 transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(o, 1, 0x12);

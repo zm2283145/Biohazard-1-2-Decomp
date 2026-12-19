@@ -23,7 +23,7 @@ typedef struct {
 } AnimTrack;
 
 extern AnimMotion *gMotionBase;  /* the motion being set */
-extern s32 D_00239F00;          /* its handle */
+extern s32 gCurrentMotionHandle;          /* its handle */
 extern f32 gFixedAngleToRadian;          /* 2 pi / 0x10000 */
 
 AnimMotion *flPS2GetSystemBuffAdrs(s32 handle);
@@ -41,14 +41,17 @@ s32 compute_node_matrix_at_time(AnimTrack *t, f32 *bind, f32 time, f32 *v, f32 *
 s32 pose_all_bones_at_frame(FlBone *b, f32 frame);
 s32 bind_sequential_motion_offsets(FlBone *n, u32 *data);
 
-/* Makes motion the current one. */
+/* flMotionSetBaseAddress: Capcom's low-level library, motion set base address.
+   Makes motion the current one.
+   Both games. */
 // src: MH1 0x00173A50
 void flMotionSetBaseAddress(s32 motion) {
     gMotionBase = flPS2GetSystemBuffAdrs(motion);
     flFCVSetBaseAddress(gMotionBase);
 }
 
-/* How far bone b's own motion moves it from time t0 to time t1 (its matrices' translations). */
+/* How far bone b's own motion moves it from time t0 to time t1 (its matrices' translations).
+   Both games. */
 // src: MH1 0x00173BD0
 s32 flCalcTransVelocity(f32 t0, f32 t1, f32 *out, FlBone *b) {
     f32 m0[16];
@@ -58,15 +61,16 @@ s32 flCalcTransVelocity(f32 t0, f32 t1, f32 *out, FlBone *b) {
 
     flMotionSetBaseAddress(b->motion);
     track = (AnimTrack *)(b->track + (u32)gMotionBase);
-    compute_node_matrix_at_time(track, b->bind[0], t0, tmp, m0, (u16 *)b->unk15C);
-    compute_node_matrix_at_time(track, b->bind[0], t1, tmp, m1, (u16 *)b->unk15C);
+    compute_node_matrix_at_time(track, b->bind[0], t0, tmp, m0, b->lastKey);
+    compute_node_matrix_at_time(track, b->bind[0], t1, tmp, m1, b->lastKey);
     out[0] = m1[12] - m0[12];
     out[1] = m1[13] - m0[13];
     out[2] = m1[14] - m0[14];
     return 1;
 }
 
-/* Blends the pose of layer id of tree src into tree dst: dst's by weight a, src's by weight b. */
+/* Blends the pose of layer id of tree src into tree dst: dst's by weight a, src's by weight b.
+   Both games. */
 // src: MH1 0x00173CA0
 s32 flBlendMotionEx(FlBone *dst, FlBone *src, u16 id, f32 a, f32 b) {
     flBlendMotionExSub(flFindGroupRoot(dst, id), flFindGroupRoot(src, id), a, b, id);
@@ -74,7 +78,8 @@ s32 flBlendMotionEx(FlBone *dst, FlBone *src, u16 id, f32 a, f32 b) {
 }
 
 /* n = n * a + m * b over the nodes of layer id from n on (and m's matching ones): their scales
-   and local matrices. */
+   and local matrices.
+   Both games. */
 // src: MH1 0x00173D20
 s32 flBlendMotionExSub(FlBone *n, FlBone *m, f32 a, f32 b, u16 id) {
     FlBone *root = n;
@@ -110,7 +115,8 @@ top:
     return 1;
 }
 
-/* Takes the motions off all of root's tree. */
+/* Takes the motions off all of root's tree.
+   Both games. */
 s32 clear_motion_links_over_node_tree(FlBone *n) {
     FlBone *root = n;
 
@@ -135,7 +141,8 @@ top:
     return 1;
 }
 
-/* Takes the motions off layer id of root's tree. */
+/* Takes the motions off layer id of root's tree.
+   Both games. */
 s32 find_and_clear_animation_track_links(FlBone *root, u16 id) {
     FlBone *n = flFindGroupRoot(root, id);
 
@@ -145,7 +152,8 @@ s32 find_and_clear_animation_track_links(FlBone *root, u16 id) {
     return 1;
 }
 
-/* Takes the motion off the nodes of layer id from root on (descending only into those). */
+/* Takes the motion off the nodes of layer id from root on (descending only into those).
+   Both games. */
 s32 clear_anim_links_in_subtree(FlBone *n, u16 id) {
     FlBone *root = n;
 
@@ -174,7 +182,8 @@ top:
     return 1;
 }
 
-/* Puts motion on root's nodes in layer id. */
+/* Puts motion on root's nodes in layer id.
+   Both games. */
 // src: MH1 0x001740F0
 s32 flSetMotionEx(FlBone *root, s32 motion, u16 id) {
     u32 *data;
@@ -183,7 +192,7 @@ s32 flSetMotionEx(FlBone *root, s32 motion, u16 id) {
 
     gMotionBase = m = flPS2GetSystemBuffAdrs(motion);
     data = (u32 *)(m->tracks + (u32)gMotionBase);
-    D_00239F00 = motion;
+    gCurrentMotionHandle = motion;
     n = flFindGroupRoot(root, id);
     if (n != NULL) {
         flSetMotionExSub(n, data, id);
@@ -192,14 +201,15 @@ s32 flSetMotionEx(FlBone *root, s32 motion, u16 id) {
 }
 
 /* Gives the nodes of layer id from root on (descending only into those) the current motion and
-   its tracks, in order. */
+   its tracks, in order.
+   Both games. */
 // src: MH1 0x00174170
 s32 flSetMotionExSub(FlBone *n, u32 *data, u16 id) {
     FlBone *root = n;
 
 top:
     if (n->layer == id) {
-        n->motion = D_00239F00;
+        n->motion = gCurrentMotionHandle;
         n->track = *data++;
         if (n->child != NULL) {
             n = n->child;
@@ -222,7 +232,9 @@ top:
     return 1;
 }
 
-/* The first node in layer id under root (depth first), or NULL. */
+/* flFindGroupRoot: Capcom's low-level library, find group root.
+   The first node in layer id under root (depth first), or NULL.
+   Both games. */
 // src: MH1 0x00174210
 FlBone *flFindGroupRoot(FlBone *n, u16 id) {
     FlBone *root = n;
@@ -249,13 +261,16 @@ top:
     return NULL;
 }
 
-/* A motion's length in frames. */
+/* flGetMotionSetTime: Capcom's low-level library, get motion set time.
+   A motion's length in frames.
+   Both games. */
 // src: MH1 0x00174290
 f32 flGetMotionSetTime(s32 motion) {
     return flPS2GetSystemBuffAdrs(motion)->length;
 }
 
-/* A motion's unkC (and 1), or 0 when it has none. */
+/* A motion's unkC (and 1), or 0 when it has none.
+   Both games. */
 // src: MH1 0x001742B0
 s8 flGetMotionSetLoopInfo(s32 motion, f32 *out) {
     AnimMotion *m = flPS2GetSystemBuffAdrs(motion);
@@ -268,7 +283,8 @@ s8 flGetMotionSetLoopInfo(s32 motion, f32 *out) {
     return 0;
 }
 
-/* Poses root's layer id at frame. */
+/* Poses root's layer id at frame.
+   Both games. */
 // src: MH1 0x00174550
 s32 flPlayMotionExSI(FlBone *root, u16 id, f32 frame) {
     FlBone *b = flFindGroupRoot(root, id);
@@ -277,7 +293,8 @@ s32 flPlayMotionExSI(FlBone *root, u16 id, f32 frame) {
     return 1;
 }
 
-/* Poses the bones of layer id from b on (its later siblings and their children too) from their motions at frame. */
+/* Poses the bones of layer id from b on (its later siblings and their children too) from their motions at frame.
+   Both games. */
 s32 pose_layer_bones_at_frame(f32 frame, FlBone *b, u16 id) {
     s32 i;
 
@@ -288,7 +305,7 @@ s32 pose_layer_bones_at_frame(f32 frame, FlBone *b, u16 id) {
         }
         if (b->motion != 0) {
             flGetFcurveValue((AnimTrack *)(b->track + (u32)gMotionBase), b->bind[0], b->cur[0], frame,
-                             (u16 *)b->unk15C);
+                             b->lastKey);
         }
         flGetMatrixWithoutScale(b->local[0], b->cur[0]);
         if (b->child != NULL) {
@@ -301,18 +318,21 @@ s32 pose_layer_bones_at_frame(f32 frame, FlBone *b, u16 id) {
     return 1;
 }
 
-/* Poses b's whole tree at frame. */
+/* Poses b's whole tree at frame.
+   Both games. */
 s32 sample_whole_node_tree_tail_adapter(FlBone *b, f32 frame) {
     return pose_all_bones_at_frame(b, frame);
 }
 
-/* Poses layer id of root's tree at frame. */
-s32 func_00192BD0(FlBone *root, u16 id, f32 frame) {
+/* Poses layer id of root's tree at frame.
+   Both games. */
+s32 Anim_PoseLayer(FlBone *root, u16 id, f32 frame) {
     return flPlayMotionExSI(root, id, frame);
 }
 
 /* The matrix m of a node at time: v gets its scale, rotation and translation (the bind pose's,
-   bind, with the channels track animates); last keeps each channel's last key. */
+   bind, with the channels track animates); last keeps each channel's last key.
+   Both games. */
 s32 compute_node_matrix_at_time(AnimTrack *t, f32 *bind, f32 time, f32 *v, f32 *m, u16 *last) {
     s32 i;
     u8 *c;
@@ -362,7 +382,8 @@ s32 compute_node_matrix_at_time(AnimTrack *t, f32 *bind, f32 time, f32 *v, f32 *
     return 1;
 }
 
-/* Poses b's whole tree (every bone, from its motion) at frame: pose_layer_bones_at_frame without the layer test. */
+/* Poses b's whole tree (every bone, from its motion) at frame: pose_layer_bones_at_frame without the layer test.
+   Both games. */
 s32 pose_all_bones_at_frame(FlBone *b, f32 frame) {
     s32 i;
 
@@ -372,7 +393,7 @@ s32 pose_all_bones_at_frame(FlBone *b, f32 frame) {
     if (b->motion != 0) {
         flMotionSetBaseAddress(b->motion);
         flGetFcurveValue((AnimTrack *)(b->track + (u32)gMotionBase), b->bind[0], b->cur[0], frame,
-                         (u16 *)b->unk15C);
+                         b->lastKey);
     }
     flGetMatrixWithoutScale(b->local[0], b->cur[0]);
     if (b->child != NULL) {
@@ -384,26 +405,28 @@ s32 pose_all_bones_at_frame(FlBone *b, f32 frame) {
     return 1;
 }
 
-/* Puts motion on every node of root's tree, whatever its layer. */
+/* Puts motion on every node of root's tree, whatever its layer.
+   Both games. */
 s32 bind_motion_offsets_to_nodes(FlBone *root, s32 motion) {
     u32 *data;
     AnimMotion *m;
 
     gMotionBase = m = flPS2GetSystemBuffAdrs(motion);
     data = (u32 *)(m->tracks + (u32)gMotionBase);
-    D_00239F00 = motion;
+    gCurrentMotionHandle = motion;
     bind_sequential_motion_offsets(root, data);
     return 1;
 }
 
 /* Gives every node from root on the current motion and its tracks, in order (flSetMotionExSub without the
-   layer test). */
+   layer test).
+   Both games. */
 s32 bind_sequential_motion_offsets(FlBone *n, u32 *data) {
     FlBone *root = n;
 
 top:
     n->track = *data++;
-    n->motion = D_00239F00;
+    n->motion = gCurrentMotionHandle;
     if (n->child != NULL) {
         n = n->child;
         goto top;

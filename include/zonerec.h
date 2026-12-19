@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* A zone of the room's list D_0023BD90, as the script ops that walk it by prev (from the last zone) see it. aots.c's
+/* A zone of the room's list gZoneList, as the script ops that walk it by prev (from the last zone) see it. aots.c's
    Aot is the same record (collision and door views); this one holds the fields the ops use. */
 typedef struct ZoneRec {
     u8 unk0[0x28];
@@ -37,7 +37,7 @@ typedef struct ZoneRec {
     u8 unk88;               /* 0x88 */
 } ZoneRec;
 
-extern s16 D_0023BD88;      /* 0x80: the list is empty */
-extern ZoneRec *D_0023BD90; /* the list's last zone */
+extern s16 gFreeZoneCount;      /* 0x80: the list is empty */
+extern ZoneRec *gZoneList; /* the list's last zone */
 
 #endif

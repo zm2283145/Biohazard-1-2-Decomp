@@ -17,7 +17,8 @@ typedef struct {
 } Obj40b;
 extern Obj40b D_00394F20[0x20];    /* the route nodes (navnodes.c) */
 
-/* Clears the 32 route point records, marks each one's link as unset and resets the count. */
+/* Clears the 32 route point records, marks each one's link as unset and resets the count.
+   Both games. */
 void reset_runtime_route_point_records_and_count_candidate(void) {
     s8 i;
 
@@ -25,5 +26,5 @@ void reset_runtime_route_point_records_and_count_candidate(void) {
     for (i = 0; i < 32; i++) {
         memset(&D_00394F20[i].unk14, -1, 4);
     }
-    D_0023BED8 = 0;
+    gNavNodeCount = 0;
 }

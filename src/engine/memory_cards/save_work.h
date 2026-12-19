@@ -100,7 +100,7 @@ s32 save_block_has_extra_text(s32 block);
 s32 verify_and_restore_flag_block(SaveScreenWork *w);
 s32 verify_and_restore_save_block(SaveScreenWork *w);
 s32 verify_and_restore_save_sections(void *work);
-s32 verify_and_restore_snapshot_block(void *work);
+s32 verify_and_restore_update_patch_block(void *work);
 s32 verify_save_block_84d0(SaveScreenWork *w);
 void fill_and_sign_save_image(SaveScreenWork *w);
 void draw_save_summary_panel(void);
@@ -119,14 +119,14 @@ extern u8 gOptionsUnsaved[];
 extern u8 gAutosaveOn[];            /* the autosave switch (an option) */
 extern u8 gUnsavedChanges[];        /* set when something changed since the last save */
 extern u8 gHasSuspendedGame[];      /* 1 when gSuspendedGame holds a game left part-way */
-extern u8 gSuspendedGame[];         /* the game left part-way (SavedGame in charsel.c) */
+extern u8 gSuspendedGame[];         /* the game left part-way (SavedGame in scores_stats_and_restore.c) */
 extern u8 gUpdatePatch[], gUpdatePatchInfo[];   /* the downloaded update patch and its header */
-extern u8 D_00306390[];             /* the options as saved */
-extern u8 D_00301D60[];             /* the game records (GameState) */
-extern u8 D_002F88B0[];             /* the game setup choices */
+extern u8 gSavedOptions[];             /* the options as saved */
+extern u8 gSystemSave[];             /* the game records (GameState) */
+extern u8 gBootInfo[];             /* the game setup choices */
 extern u8 gLoadedSuspendedGame[];   /* 1 when the save just loaded held a suspended game */
-extern s32 D_003065DC[];            /* (Options) work memory */
-extern s32 D_003063E0[];            /* the pad: buttons just pressed */
+extern s32 gOptionsWorkMemory[];            /* (Options) work memory */
+extern s32 gMenuPad[];            /* the pad: buttons just pressed */
 extern s32 D_003063E8[];            /* the pad: buttons held */
 extern s32 D_003063F8[];            /* the pad: more buttons, added to the pressed ones as the trigger */
 extern u32 D_48C020[];
@@ -141,7 +141,7 @@ extern char gCardTagPressButton[];  /* "%r" */
 void apply_saved_options(void);
 u16 random_number(s32 which);       /* a random number */
 void set_active_font_packed_rgba(u32 color);
-void set_font_line_and_advance_size(s32 size);
+void set_font_square_size(s32 size);
 void set_active_font_cursor_xy(s32 x, s32 y);
 void draw_text_at_cursor(char *s);
 s32 draw_color_tagged_text(s32 x, s32 y, char *s, s32 max);
@@ -153,8 +153,8 @@ extern s32 gCurrentUpdatePatchWork[];
 extern s32 gCurrentUpdatePatchInfo[];
 extern char gTagTimeF2[];
 char **get_save_screen_text(s32 n);
-char **get_character_names(void);
-char **get_extra_names(void);
+char **get_difficulty_names(void);
+char **get_extra_rule_names(void);
 #endif
 
 /* The card screens' messages (tagged_text.c reads them): groups of lines of text, each NULL-terminated, by number. */

@@ -5,7 +5,8 @@
 #include "tentacle_tip.h"
 
 /* Crawls in motion 2 toward the nearest room item, updating its target item if a closer one appears, and enters step 8
-   once within 20 units (or falls back to target selection if no item remains). */
+   once within 20 units (or falls back to target selection if no item remains).
+   File 1 only. */
 void TentacleTip_SeekItem(Thing *t) {
     u8 pick;
     f32 dx;
@@ -33,7 +34,7 @@ void TentacleTip_SeekItem(Thing *t) {
         }
         dx = t->goalPos[0] - t->pos[0];
         dz = t->goalPos[2] - t->pos[2];
-        dist = func_00341860(dx * dx + dz * dz);
+        dist = Math_SafeSqrt(dx * dx + dz * dz);
         ang = func_00346C50(t->pos, t->goalPos) - t->rot[1];
         if (dist < 20.0f) {
             set_variant_f_action_state_and_initialize_counters_candidate(t, 1, 8);
@@ -41,27 +42,28 @@ void TentacleTip_SeekItem(Thing *t) {
         } else {
             t->rot[1] += S16_ClampAbs(ang, t->turnSpeed);
         }
-        tick_actor_animation_tracks_candidate((DrawObjFull *)t, D_006F4DC0[t->speedRow][1]);
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, gEnemySpeeds[t->speedRow][1]);
         break;
     case 2:
         if (--t->timer1 < 0) {
             choose_variant_f_target_action_or_turn_from_relationship_candidate(t);
         }
-        tick_actor_animation_tracks_candidate((DrawObjFull *)t, D_006F4DC0[t->speedRow][1]);
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, gEnemySpeeds[t->speedRow][1]);
         break;
     }
 }
 
 /* In scenario 0x1C, rooms 0x1D and 0x21, keeps the tentacle tip riding 3 units below a kind 0x81 water surface without
-   a shadow, or restores its floor height and shadow when over dry ground. */
+   a shadow, or restores its floor height and shadow when over dry ground.
+   File 1 only. */
 void TentacleTip_CheckPoolFloor(Thing *t) {
     Vec3 probe;
     u8 kind;
 
-    if (D_003065AA[0] != 0x1C) {
+    if (gOptionsScenario[0] != 0x1C) {
         return;
     }
-    if (D_003065AA[1] != 0x1D && D_003065AA[1] != 0x21) {
+    if (gOptionsScenario[1] != 0x1D && gOptionsScenario[1] != 0x21) {
         return;
     }
     probe = *(Vec3 *)t->pos;
@@ -90,7 +92,8 @@ void TentacleTip_CheckPoolFloor(Thing *t) {
 }
 
 /* Launches the killed tentacle tip along +x in motion 0xC until it hits the floor, plays splash effects and sound 0xC
-   in motion 0xD, and enters action 4, step 3 to fade out. */
+   in motion 0xD, and enters action 4, step 3 to fade out.
+   File 1 only. */
 void TentacleTip_FallDead(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
     f32 h;
@@ -118,7 +121,7 @@ void TentacleTip_FallDead(Thing *t) {
         } else {
             t->unkC40 = 1.0f;
         }
-        func_006050D0(t);
+        Enemy_ForgetTargets(t);
         t->hp = 0;
         break;
     case 1:
@@ -149,7 +152,8 @@ void TentacleTip_FallDead(Thing *t) {
 }
 
 /* Plays climb-out motion 0xE, drops in motion 0xF to the floor, lands in motion 0x10, clears its set's respawn byte,
-   and enters a random idle step of action 1. */
+   and enters a random idle step of action 1.
+   File 1 only. */
 void TentacleTip_ClimbOutAndDrop(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
     f32 h;
@@ -179,7 +183,7 @@ void TentacleTip_ClimbOutAndDrop(Thing *t) {
         if (t->timer1 > 0) {
             f32 r = 16.0f;
 
-            r /= (u32)D_0023BF7C;
+            r /= (u32)gFrameStep;
             t->unkC40 = r / t->timer1;
         } else {
             t->unkC40 = 1.0f;
@@ -199,7 +203,7 @@ void TentacleTip_ClimbOutAndDrop(Thing *t) {
     case 4:
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
             t->unkC2B = 0;
-            D_0071A030[t->set].unk2A = 0;
+            gEnemySets[t->set].hiddenStep = 0;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
             choose_variant_f_random_primary_one_state_zero_to_two_candidate(t);
         }
@@ -208,7 +212,8 @@ void TentacleTip_ClimbOutAndDrop(Thing *t) {
 }
 
 /* Plays ceiling-entry motion 6 until frame 50, drops to the floor if still above it, finishes motion 6, and enters
-   action 1, step 0. */
+   action 1, step 0.
+   File 1 only. */
 void TentacleTip_DropFromCeiling(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
 
@@ -246,7 +251,7 @@ void TentacleTip_DropFromCeiling(Thing *t) {
     case 3:
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
             t->unkC2B = 0;
-            D_0071A030[t->set].unk2A = 0;
+            gEnemySets[t->set].hiddenStep = 0;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
             set_variant_f_action_state_and_initialize_counters_candidate(t, 1, 0);
         }
@@ -255,7 +260,8 @@ void TentacleTip_DropFromCeiling(Thing *t) {
 }
 
 /* Restores full health, drops into the room in motion 0xF, lands in motion 0x10, clears its set's respawn byte, and
-   enters a random idle step of action 1. */
+   enters a random idle step of action 1.
+   File 1 only. */
 void TentacleTip_DropAndEnterRoom(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
     f32 h;
@@ -266,7 +272,7 @@ void TentacleTip_DropAndEnterRoom(Thing *t) {
         t->act[2]++;
         t->visible = 1;
         t->hp = t->maxHp;
-        D_0071A030[t->set].unk45 = 0;
+        gEnemySets[t->set].unk45 = 0;
         select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(t, 0xF, 0.0f);
         tt->fallVel[2] = 0.0f;
         tt->fallVel[0] = 0.0f;
@@ -278,7 +284,7 @@ void TentacleTip_DropAndEnterRoom(Thing *t) {
         if (t->timer1 > 0) {
             f32 r = 16.0f;
 
-            r /= (u32)D_0023BF7C;
+            r /= (u32)gFrameStep;
             t->unkC40 = r / t->timer1;
         } else {
             t->unkC40 = 1.0f;
@@ -298,7 +304,7 @@ void TentacleTip_DropAndEnterRoom(Thing *t) {
     case 2:
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
             t->unkC2B = 0;
-            D_0071A030[t->set].unk2A = 0;
+            gEnemySets[t->set].hiddenStep = 0;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
             choose_variant_f_random_primary_one_state_zero_to_two_candidate(t);
         }
@@ -306,7 +312,8 @@ void TentacleTip_DropAndEnterRoom(Thing *t) {
     }
 }
 
-/* Turns toward its resource goal in motion 5, leaps in motion 6, and re-enters action 1, step 7. */
+/* Turns toward its resource goal in motion 5, leaps in motion 6, and re-enters action 1, step 7.
+   File 1 only. */
 // src: BEHAVIOUR (action 5 resource leap entry)
 void TentacleTip_LeapToItem(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
@@ -363,7 +370,7 @@ void TentacleTip_LeapToItem(Thing *t) {
     case 5:
         if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
             t->unkC2B = 0;
-            D_0071A030[t->set].unk2A = 0;
+            gEnemySets[t->set].hiddenStep = 0;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
             set_variant_f_action_state_and_initialize_counters_candidate(t, 1, 7);
             t->act[3] = t->pickup;
@@ -372,7 +379,8 @@ void TentacleTip_LeapToItem(Thing *t) {
     }
 }
 
-/* Picks the nearest unoccupied D_006D8040 attachment node on t->target and claims it. */
+/* Picks the nearest unoccupied D_006D8040 attachment node on t->target and claims it.
+   File 1 only. */
 // src: BEHAVIOUR (attachment node selection)
 s8 TentacleTip_PickAttachNode(Thing *t) {
     s8 found = 0;
@@ -395,7 +403,7 @@ s8 TentacleTip_PickAttachNode(Thing *t) {
     if (test_actor_and_related_flag176_bit_zero_candidate(t) == 0) {
         return 0;
     }
-    for (other = D_0023BDF4; other != NULL; other = other->next) {
+    for (other = gEnemyList; other != NULL; other = other->next) {
         /* @bug: checks t->act[1] == 1 instead of other->act[1] == 1 when scanning other tentacle tips. */
         if (other != t && other->active != 0 && other->visible != 0 && other->kind == 0x37 &&
             other->act[0] == 2 && t->act[1] == 1 && ((TentacleTipActor *)other)->attachPlayer - 1 == target->kind) {
@@ -419,7 +427,7 @@ s8 TentacleTip_PickAttachNode(Thing *t) {
             TentacleAttachNode *node = &D_006D8040[i];
 
             worldPos = node->offset;
-            flvecRotY(&worldPos.x, D_00239E18 * (s32)(u16)target->rot[1] / 65536.0f);
+            flvecRotY(&worldPos.x, kTwoPi * (s32)(u16)target->rot[1] / 65536.0f);
             func_003404F0(&worldPos.x, &worldPos.x, ((TentacleModelView *)target->model)->bones[node->bone]->world[3]);
             dist = flvecCalcDistance(t->pos, &worldPos.x);
             if (bestDist > dist) {
@@ -436,7 +444,8 @@ s8 TentacleTip_PickAttachNode(Thing *t) {
     return found;
 }
 
-/* Positions and orients the tentacle tip at its claimed D_006D8040 bone or limb bone pair. */
+/* Positions and orients the tentacle tip at its claimed D_006D8040 bone or limb bone pair.
+   File 1 only. */
 // src: BEHAVIOUR (cling bone tracking)
 s8 TentacleTip_FollowAttachNode(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
@@ -454,26 +463,26 @@ s8 TentacleTip_FollowAttachNode(Thing *t) {
     }
     node = &D_006D8040[tt->attachNode];
     if (tt->attachNode < 6) {
-        func_003405D0(&rotOfs.x, &node->offset.x, target->scale[2]);
-        flvecRotY(&rotOfs.x, D_00239E18 * (s32)(u16)target->rot[1] / 65536.0f);
-        func_003404F0(t->pos, &rotOfs.x, ((FlBone **)target->model->unk820)[node->bone]->world[3]);
+        Vec3_Scale(&rotOfs.x, &node->offset.x, target->scale[2]);
+        flvecRotY(&rotOfs.x, kTwoPi * (s32)(u16)target->rot[1] / 65536.0f);
+        func_003404F0(t->pos, &rotOfs.x, ((FlBone **)target->model->blockTable)[node->bone]->world[3]);
     } else {
         flvecApplyMat33(&rotOfs.x, &node->offset.x, ((TentacleModelView *)target->model)->bones[node->bone]->world);
         func_003404F0(&mid.x,
-                      ((FlBone **)target->model->unk820)[pairBones.b[tt->attachNode - 6]]->world[3],
-                      ((FlBone **)target->model->unk820)[node->bone]->world[3]);
-        func_003405D0(&mid.x, &mid.x, 0.5f);
+                      ((FlBone **)target->model->blockTable)[pairBones.b[tt->attachNode - 6]]->world[3],
+                      ((FlBone **)target->model->blockTable)[node->bone]->world[3]);
+        Vec3_Scale(&mid.x, &mid.x, 0.5f);
         func_003404F0(t->pos, &rotOfs.x, &mid.x);
-        func_00340410(&axis.x,
-                      ((FlBone **)target->model->unk820)[node->bone]->world[3],
-                      ((FlBone **)target->model->unk820)[pairBones.b[tt->attachNode - 6]]->world[3]);
-        flvecRotY(&axis.x, D_00239E18 * (s32)(u16)(-target->rot[1]) / 65536.0f);
+        PointToPoint(&axis.x,
+                      ((FlBone **)target->model->blockTable)[node->bone]->world[3],
+                      ((FlBone **)target->model->blockTable)[pairBones.b[tt->attachNode - 6]]->world[3]);
+        flvecRotY(&axis.x, kTwoPi * (s32)(u16)(-target->rot[1]) / 65536.0f);
         if (axis.y != 0.0f && axis.z != 0.0f) {
             axis.x = 0.0f;
             flvecNormalize(&axis.x);
-            t->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(axis.y, axis.z) / D_00239E18);
+            t->rot[0] = 0x4000 - (u16)(s16)(s32)(0.5f + 65536.0f * flArcTan2(axis.y, axis.z) / kTwoPi);
         }
     }
-    t->rot[1] = Thing_GetPlayerBackAngle(t, (s8)target->kind);
+    t->rot[1] = Enemy_GetBearingToPlayer(t, (s8)target->kind);
     return 1;
 }

@@ -5,13 +5,13 @@
    MH1's name CNFile stands for the address name until its users in other parts take the name. */
 #include "capcom/lobby_f.h"
 
-#define CNFile D_0035E270
 
 extern char CNFile[];           /* the friend list in the save data (50 friends) */
 extern char Friend_data[];
 extern char tmp_friend_data[];
 
-/* Copies the friend list from the save data into the lobby's list and into a second copy to edit. */
+/* Copies the friend list from the save data into the lobby's list and into a second copy to edit.
+   Both games. */
 // src: MH1 0x005B25B0
 void cpn_GetCNData(void) {
     memcpy(Friend_data, CNFile, 2400);

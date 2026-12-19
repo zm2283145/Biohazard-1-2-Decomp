@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-/* The room's trigger zones (a list from D_0023BD90, next at 0x28; D_0023BD88 0x80: none). */
+/* The room's trigger zones (a list from gZoneList, next at 0x28; gFreeZoneCount 0x80: none). */
 typedef struct Zone {
     s32 corner[4][2];   /* 0x00: x, z */
     s32 top;            /* 0x20 */
@@ -42,7 +42,7 @@ typedef struct Zone {
     s32 unk74;          /* 0x74: (kind 5) */
 } Zone;
 
-extern Zone *D_0023BD90;
-extern s16 D_0023BD88;
+extern Zone *gZoneList;
+extern s16 gFreeZoneCount;
 
 #endif

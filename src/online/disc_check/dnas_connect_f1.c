@@ -17,14 +17,14 @@ typedef struct NetInfo {
     s32 unk8;
 } NetInfo;
 
-extern s32 *D_0023BC54;
-extern NetInfo *D_0023BAB8;
+extern s32 *CurDevice;
+extern NetInfo *gPadInputPorts;
 extern u8 D_0023B8F0[8];
 extern s8 D_0023C0B8;
 extern s32 D_0023C238;     /* calls spent in the current step */
 extern s32 D_0023C240;     /* the DNS client was set up here */
 extern s32 D_0023C244;     /* last error */
-extern char D_0031FA70[];
+extern char MyDomain[];
 extern u8 D_00764CE0[];
 extern char D_0080C730[]; /* proxy "host:port" */
 extern u8 D_0080C830[];   /* the last status seen */
@@ -35,7 +35,7 @@ extern char D_0068B967[];
 void *memset(void *dst, int c, u32 n);
 void *memcpy(void *dst, const void *src, u32 n);
 int memcmp(const void *a, const void *b, u32 n);
-char *strncpy(char *dst, const char *src, u32 n);
+void *strncpy(void *dst, const void *src, u32 n);
 u32 strlen(const char *s);
 int atoi(const char *s);
 s32 sceCdDiskReady(s32 mode);
@@ -56,7 +56,8 @@ s32 sceDNAS2GetStatus(DnasStatus *status);
 s32 sceDNAS2SetProxy(s32 mode, const char *host, u16 port);
 
 /* One step of the connection: 1 when done, -1 once it has failed and cleaned up, 0 otherwise. `step` is the state,
-   `time` the seconds spent so far and `progress` the 0 to 100 shown to the player. */
+   `time` the seconds spent so far and `progress` the 0 to 100 shown to the player.
+   File 1 only. */
 s32 func_007437E0(s8 *step, s16 *time, s16 *progress, s8 install) {
     DnasInitArg arg;
     DnasStatus status;
@@ -66,7 +67,7 @@ s32 func_007437E0(s8 *step, s16 *time, s16 *progress, s8 install) {
     case 0:
         D_0023C244 = 0;
         D_0023C240 = 0;
-        if (*D_0023BC54 == 2 && D_0023BAB8->unk8 == 0x4300) {
+        if (*CurDevice == 2 && gPadInputPorts->unk8 == 0x4300) {
             D_0023C240 = 1;
         }
         if (D_0023C240 != 0) {
@@ -98,7 +99,7 @@ s32 func_007437E0(s8 *step, s16 *time, s16 *progress, s8 install) {
         break;
     case 1:
         if (D_0023C240 != 0) {
-            CpInetDnsInitialize(D_0031FA70, 0x79F3D5CA, 0);
+            CpInetDnsInitialize(MyDomain, 0x79F3D5CA, 0);
         }
         if (install == 0) {
             CpInetHttpResolvCacheInitialize();

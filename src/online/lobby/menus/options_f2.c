@@ -9,39 +9,33 @@
 #include "object.h"
 void Layout_Image(void);
 void Layout_InputEnd(void);
-void __cnet_SendAns_WarningMessage(int answer);
-void __cnet_SendSet_LoginFinish(void);
 int __cnet_Send_PatchFinish(void);
 #define ADX_WORK(nch, ibuf) ((nch) * 0x40C0 + (((ibuf) + 0x800) / 0x800) * 0x800 + 0x24 + 0x40)
 
-s32 func_005561F0(s32 answer);
-s32 func_00556270(s32 unused);
 s32 cnLBS_Answer_PatchFinish(s32 unused);
-s32 func_00580810(s32 unused);
-s32 func_00580F80(s32 unused);
+s32 tagAct_103(s32 unused);
+s32 tagAct_140(s32 unused);
 
-s32 func_005561F0(s32 answer) {
-    __cnet_SendAns_WarningMessage(answer);
-    return 0;
-}
-
-s32 func_00556270(s32 unused) {
-    __cnet_SendSet_LoginFinish();
-    return 0;
-}
-
-/* The server's end of patch command: answers it. */
+/* cnLBS_Answer_PatchFinish: lobby server request, answer patch finish.
+   The server's end of patch command: answers it.
+   File 2 only. */
 s32 cnLBS_Answer_PatchFinish(s32 unused) {
     __cnet_Send_PatchFinish();
     return 0;
 }
 
-s32 func_00580810(s32 unused) {
+/* tagAct_103: web page, handle HTML tag 103.
+   The server's layout tag 103: has the layout draw an image.
+   File 2 only. */
+s32 tagAct_103(s32 unused) {
     Layout_Image();
     return 0;
 }
 
-s32 func_00580F80(s32 unused) {
+/* tagAct_140: web page, handle HTML tag 140.
+   The server's layout tag 140: tells the layout an input field ends.
+   File 2 only. */
+s32 tagAct_140(s32 unused) {
     Layout_InputEnd();
     return 0;
 }

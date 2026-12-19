@@ -4,6 +4,7 @@
    have in hand, and the parts of a fight that turn on what it holds: a plan picked at random, the reach, and pulling
    the trigger. They share classify_record_empty_state, which the compiler has to see as this file's own. */
 #include "partner_ai.h"
+#include "partner_ai_talking.h"
 
 typedef struct {
     u8 unk0[0x820];
@@ -11,76 +12,20 @@ typedef struct {
 } PartnerModel;
 
 static s32 classify_record_empty_state(DrawObjFull *obj);
-extern u8 D_006E594B[][0x44];       /* (D_006E5940 + 0xB) a weapon's reach, in hundreds */
-PartnerPlan D_00839500[28] = {
-    { { { 10.0f, 5.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 10.0f, 10.0f, 5.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xB4, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 30.0f, 30.0f, 10.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xA0, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 90.0f, 60.0f, 30.0f, 0.0f }, { 95.0f, 90.0f, 50.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
-    { { { 90.0f, 60.0f, 30.0f, 0.0f }, { 95.0f, 90.0f, 50.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
-    { { { 70.0f, 50.0f, 30.0f, 0.0f }, { 90.0f, 80.0f, 50.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
-    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 90.0f, 60.0f, 30.0f, 0.0f }, { 95.0f, 90.0f, 50.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
-    { { { 50.0f, 10.0f, 30.0f, 0.0f }, { 90.0f, 80.0f, 50.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x20, 0x41 } },
-    { { { 80.0f, 50.0f, 30.0f, 0.0f }, { 90.0f, 80.0f, 50.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x20, 0x42 } },
-    { { { 100.0f, 0.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 100.0f, 100.0f, 100.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 20.0f, 60.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
-    { { { 20.0f, 60.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0xA0, 0x41 } },
-    { { { 60.0f, 60.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
-    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
-        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
-        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
-};
+extern u8 D_006E594B[][0x44];       /* (gWeapons + 0xB) a weapon's reach, in hundreds */
 extern PartnerOdds D_00839530[];     /* (D_00839500 + 0x30) */
+
+#ifdef VERSION_F2
+/* match: declared with a byte for the slot, though the function takes an int, so that the call passes the byte as
+   it is. */
+u8 Partner_RankCapsuleShooter(DrawObjFull *obj, u8 item);
+#endif
 
 typedef struct {
     s32 v[4];
 } RangeBits;
 
-RangeBits D_0083A290 = { { -0x13100309, 0x44634400, 0x4020400, 0x4000000 } };
-
-#ifdef VERSION_F2
-s32 get_partner_advice_for_item(DrawObjFull *obj, u8 w);     /* (File 2) */
-#endif
+RangeBits D_0083A290 = { { -0x13100309, 0x44634400, 0x4020400, 0x4000000 } };    /* per rounds left (0-3): bit character * 4 + range */
 
 typedef struct {
     u16 id;             /* 0xFFFF ends */
@@ -147,7 +92,7 @@ WeaponRank D_00839D50[26] = {
     { 0x009B, 1, 255, 91, 1 },
     { 0xFFFF, 0, 0, 0, 0 },
 };
-#endif
+#endif     /* by weapon class (ItemSlot_TestFlags 0xF000): 0x1000 */
 #ifdef VERSION_F2
 WeaponRank D_00839DF0[35] = {
     { 0x0190, 1, 255, 15, 60 },
@@ -224,7 +169,7 @@ WeaponRank D_00839DF0[35] = {
     { 0x0006, 1, 3, 135, 0 },
     { 0xFFFF, 0, 0, 0, 0 },
 };
-#endif
+#endif     /* 0x2000 */
 #ifdef VERSION_F2
 WeaponRank D_00839ED0[32] = {
     { 0x000B, 4, 255, 41, 50 },
@@ -305,7 +250,7 @@ WeaponRank D_00839ED0[42] = {
     { 0x000D, 0, 0, 176, 0 },
     { 0xFFFF, 0, 0, 0, 0 },
 };
-#endif
+#endif     /* 0x4000 */
 #ifdef VERSION_F2
 WeaponRank D_00839FD0[22] = {
     { 0x000F, 6, 255, 27, 0 },
@@ -346,7 +291,7 @@ WeaponRank D_00839FD0[12] = {
     { 0x001D, 0, 0, 174, 0 },
     { 0xFFFF, 0, 0, 0, 0 },
 };
-#endif
+#endif     /* 0x8000 */
 #ifdef VERSION_F2
 WeaponRank D_0083A020[18] = {
     { 0x012C, 1, 255, 134, 0 },
@@ -391,7 +336,7 @@ WeaponRank D_0083A020[20] = {
     { 0x013E, 1, 255, 106, 0 },
     { 0xFFFF, 0, 0, 0, 0 },
 };
-#endif
+#endif     /* not a weapon: flag 4 */
 #ifdef VERSION_F2
 WeaponRank D_0083A0A0[38] = {
     { 0x00FA, 1, 14, 114, 0 },
@@ -473,7 +418,7 @@ WeaponRank D_0083A0A0[37] = {
     { 0x00FF, 1, 255, 129, 0 },
     { 0xFFFF, 0, 0, 0, 0 },
 };
-#endif
+#endif     /* flag 0xC02 */
 #ifdef VERSION_F2
 WeaponRank D_0083A180[13] = {
     { 0x01A2, 1, 255, 12, 0 },
@@ -501,25 +446,22 @@ WeaponRank D_0083A180[8] = {
     { 0x01C5, 1, 255, 162, 0 },
     { 0xFFFF, 0, 0, 0, 0 },
 };
-#endif
+#endif     /* others */
 s16 sum_compatible_item_quantities(DrawObjFull *obj, u8 slot);
-
-#ifdef VERSION_F2
-u8 get_partner_reaction_to_item(DrawObjFull *obj, u8 item);     /* (defined taking an s32) */
-#endif
 
 /* Picks the next thinking step by the character's odds (the facing row when mode is 1 and the watched character
    looks our way): step 1 for 50 frames, or step 2 for 200 (1), or with D_00839530's odds and nothing usable in
-   hand step 6 for 60. */
+   hand step 6 for 60.
+   Both games. */
 s32 select_policy_task_random(DrawObjFull *obj, s32 mode) {
     f32 *odds = D_00839500[obj->unk103E].unk0[0];
     DrawObjFull *t;
     s16 a;
 
     if (mode == 1) {
-        t = obj->unk1068;
+        t = obj->watched;
         if (t != NULL) {
-            a = func_00346C50(obj->unk38, t->unk38);
+            a = func_00346C50(obj->pos, t->pos);
             /* match: the byte cast keeps 0x8001 and the result in ordinary registers (a plain test uses $at) */
             if ((u8)((u16)(s16)(t->unk92 - a + 0x4000) < 0x8001)) {
                 odds = D_00839500[obj->unk103E].unk0[1];
@@ -529,40 +471,41 @@ s32 select_policy_task_random(DrawObjFull *obj, s32 mode) {
     if ((f32)((random_number(1) & 0xFFFF) % 100) < odds[obj->unk104C[4]]) {
         if ((f32)((random_number(1) & 0xFFFF) % 100) < D_00839530[obj->unk103E].chance && !classify_record_empty_state(obj)) {
             obj->unk103B = 6;
-            obj->unkFFC[1] = 0x3C;
+            obj->thinkStep[1] = 0x3C;
             return 0;
         }
         obj->unk103B = 2;
-        obj->unkFFC[1] = 0xC8;
+        obj->thinkStep[1] = 0xC8;
         return 1;
     }
     obj->unk103B = 1;
-    obj->unkFFC[1] = 0x32;
+    obj->thinkStep[1] = 0x32;
     return 0;
 }
 
 /* The attack step (sub-step unk1008[2]): holds button 0x400, presses 0x800 when ready, then by what is in hand
-   (classify_record_empty_state) 0x20 or 0x10, and keeps 0x20 held for unk1042 frames with a loaded weapon. 1 when done. */
+   (classify_record_empty_state) 0x20 or 0x10, and keeps 0x20 held for unk1042 frames with a loaded weapon. 1 when done.
+   Both games. */
 s32 run_control_400_trigger_repeat(DrawObjFull *obj) {
     s32 k;
 
-    switch (obj->unk1008[2]) {
+    switch (obj->moveSubStep[2]) {
     case 0:
-        obj->unk1008[2]++;
+        obj->moveSubStep[2]++;
     case 1:
         obj->ctrl.cur |= 0x400;
-        if (obj->unk54F == 0x80) {
-            if (obj->act[1] == 1 || (obj->act[1] == 0 && !(D_006E5940[(u16)obj->unkCA8].flags & 2))) {
-                obj->unk1008[2]++;
+        if (obj->motionKind == 0x80) {
+            if (obj->act[1] == 1 || (obj->act[1] == 0 && !(gWeapons[(u16)obj->weaponKind].flags & 2))) {
+                obj->moveSubStep[2]++;
                 obj->ctrl.pressed |= 0x800;
             }
         }
         break;
     case 2:
         obj->ctrl.cur |= 0x400;
-        if (obj->unk54F == 0x80) {
-            if (obj->act[1] == 1 || (obj->act[1] != 10 && !(D_006E5940[(u16)obj->unkCA8].flags & 2))) {
-                obj->unk1008[2]++;
+        if (obj->motionKind == 0x80) {
+            if (obj->act[1] == 1 || (obj->act[1] != 10 && !(gWeapons[(u16)obj->weaponKind].flags & 2))) {
+                obj->moveSubStep[2]++;
                 k = classify_record_empty_state(obj);
                 if (obj->unkCDC == 0xFF) {
                     k = 2;
@@ -578,32 +521,32 @@ s32 run_control_400_trigger_repeat(DrawObjFull *obj) {
                     break;
                 case 2:
                 default:
-                    obj->unk1070 = 0;
+                    obj->holdTimer = 0;
                     obj->unk1042 = 0;
-                    obj->unk1008[2] = 0xFF;
+                    obj->moveSubStep[2] = 0xFF;
                     break;                }
             }
         }
         break;
     case 3:
         obj->ctrl.cur |= 0x400;
-        if ((D_006E5940[(u16)obj->unkCA8].flags & 8) && D_003967D0[obj->unkC7C].unk24 != 0) {
+        if ((gWeapons[(u16)obj->weaponKind].flags & 8) && gRoomItems[obj->handItem].count != 0) {
             if (obj->unk1042 != 0) {
                 obj->ctrl.cur |= 0x20;
             }
-            if (obj->unkC == 0 && obj->unk1042 != 0) {
+            if (obj->timer0 == 0 && obj->unk1042 != 0) {
                 obj->unk1042--;
             }
         }
-        if (obj->unk54F != 0x80 || obj->act[1] != 1) {
+        if (obj->motionKind != 0x80 || obj->act[1] != 1) {
             break;
         }
     default:
-        obj->unk1008[2] = 0xFF;
+        obj->moveSubStep[2] = 0xFF;
         break;
     }
-    if (obj->unk1008[2] == 0xFF) {
-        obj->unk1008[2] = 0;
+    if (obj->moveSubStep[2] == 0xFF) {
+        obj->moveSubStep[2] = 0;
         return 1;
     }
     return 0;
@@ -611,9 +554,10 @@ s32 run_control_400_trigger_repeat(DrawObjFull *obj) {
 
 /* Whether the watched character (unk1068) is within reach: 100 for classify_record_empty_state's 1, else the weapon's reach
    (at least 200 for character kind 0x13; 100 more in thinking step 6 with a weapon that needn't be loaded);
-   1 at once when it is the target already (unkC53, unkC54). */
+   1 at once when it is the target already (unkC53, unkC54).
+   Both games. */
 s32 single_target_within_descriptor_reach(DrawObjFull *obj) {
-    DrawObjFull *t = obj->unk1068;
+    DrawObjFull *t = obj->watched;
     s32 k = classify_record_empty_state(obj);
     f32 *b;
     f32 lim;
@@ -624,19 +568,19 @@ s32 single_target_within_descriptor_reach(DrawObjFull *obj) {
     u8 **bones;
 #endif
 
-    if (obj->unkC53 != 0 && obj->unkC54 == (s32)obj->unk1068) {
+    if (obj->hasTarget != 0 && obj->targetId == (s32)obj->watched) {
         return 1;
     }
     step = 100.0f;
     if (k == 1) {
         lim = step;
     } else {
-        lim = 100.0f * (f32)(u32)D_006E594B[(u16)obj->unkCA8][0];
+        lim = 100.0f * (f32)(u32)D_006E594B[(u16)obj->weaponKind][0];
     }
     if (t->kind == 0x13 && lim < 200.0f) {
         lim = 200.0f;
     }
-    if (obj->unk103B == 6 && k == 0 && !(D_006E5940[(u16)obj->unkCA8].flags & 0x10)) {
+    if (obj->unk103B == 6 && k == 0 && !(gWeapons[(u16)obj->weaponKind].flags & 0x10)) {
         lim += step;
     }
 #ifdef VERSION_F2
@@ -644,11 +588,11 @@ s32 single_target_within_descriptor_reach(DrawObjFull *obj) {
     m = (PartnerModel *)t->model;
     bones = m->bone;
     if (m == NULL) {
-        b = t->unk38;
+        b = t->pos;
     } else if (m->bone[0] != NULL) {
         b = (f32 *)(bones[t->unk550[1]] + 0x30);
     } else {
-        b = t->unk38;
+        b = t->pos;
     }
     if (lim > flvecCalcDistance((f32 *)(((PartnerModel *)obj->model)->bone[11] + 0x30), b)) {
         return 1;
@@ -663,7 +607,7 @@ s32 single_target_within_descriptor_reach(DrawObjFull *obj) {
     if (m->bone[0] != NULL) {
         b = (f32 *)(*(u8 **)((s32)b + t->unk550[1] * 4) + 0x30);
     } else {
-        b = t->unk38;
+        b = t->pos;
     }
     if (lim > flvecCalcDistance((f32 *)(a + 0x30), b)) {
         return 1;
@@ -673,17 +617,18 @@ s32 single_target_within_descriptor_reach(DrawObjFull *obj) {
 }
 
 /* What the partner can do with the item in hand: 0 nothing in hand, or one with a count (unk24) left; else 1 for
-   characters 0 and 3, 2 for the others. */
+   characters 0 and 3, 2 for the others.
+   Both games. */
 static s32 classify_record_empty_state(DrawObjFull *obj) {
-    s32 item = obj->unkC7C;
+    s32 item = obj->handItem;
 
     if (item == 0) {
         return 0;
     }
-    if (D_003967D0[(u8)item].unk24 != 0) {
+    if (gRoomItems[(u8)item].count != 0) {
         return 0;
     }
-    switch (obj->unkB98) {
+    switch (obj->character) {
     case 0:
         return 1;
     case 3:
@@ -696,18 +641,20 @@ static s32 classify_record_empty_state(DrawObjFull *obj) {
     return 2;
 }
 
-/* When classify_record_empty_state gives 2: step 2 for 200 frames */
+/* When classify_record_empty_state gives 2: step 2 for 200 frames
+   Both games. */
 s32 select_single_empty_record_fallback_task(DrawObjFull *obj) {
     if (classify_record_empty_state(obj) == 2) {
         obj->unk103B = 2;
-        obj->unkFFC[1] = 0xC8;
+        obj->thinkStep[1] = 0xC8;
         return 1;
     }
     return 0;
 }
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
-/* File 2: 23 instructions differ (saved registers), so File 2 still links its assembly. */
+/* File 2: 23 instructions differ (saved registers), so File 2 still links its assembly.
+   File 1 only. */
 u8 find_compatible_partner_id(DrawObjFull *obj, u8 w) {
     u8 slots[8];
     s16 have;
@@ -720,10 +667,10 @@ u8 find_compatible_partner_id(DrawObjFull *obj, u8 w) {
     s16 boxes = 0;
 
     k = func_00584800(w);
-    if (k == 0 || !(D_006E5940[k].flags & 0x10)) {
+    if (k == 0 || !(gWeapons[k].flags & 0x10)) {
         return 0;
     }
-    have = D_003967D0[w].unk24;
+    have = gRoomItems[w].count;
     if (!(have < (s16)ItemSlot_GetFullCount(w))) {
         return 0;
     }
@@ -733,24 +680,24 @@ u8 find_compatible_partner_id(DrawObjFull *obj, u8 w) {
     n = flatten_single_actor_carried_item_ids(obj, slots);
 #endif
 #ifdef VERSION_F2   /* File 2 handles items 0xF to 0x12 apart */
-    if (D_003967D0[w].unk6 >= 0xF && D_003967D0[w].unk6 < 0x13) {
-        return get_partner_advice_for_item(obj, w);
+    if (gRoomItems[w].itemId >= 0xF && gRoomItems[w].itemId < 0x13) {
+        return Partner_ChooseCapsuleMedicine(obj, w);
     }
 #endif
     for (i = 0; i < n; i++) {
         ItemSlot *e;
         u8 *p = &slots[i];
         if (*p != 0 && *p != w) {
-            e = &D_003967D0[*p];
+            e = &gRoomItems[*p];
             if (e != NULL && e->active != 0) {
                 s16 c = Item_GetCombineKind(w, *p);
-                if (c == 12 && have < e->unk24 && most < e->unk24) {
+                if (c == 12 && have < e->count && most < e->count) {
                     gun = *p;
-                    most = e->unk24;
+                    most = e->count;
                 } else if (c == 1 || c == 0x16) {
-                    if (boxes < e->unk24) {
+                    if (boxes < e->count) {
                         box = *p;
-                        boxes = e->unk24;
+                        boxes = e->count;
                     }
                 }
             }
@@ -765,7 +712,8 @@ u8 find_compatible_partner_id(DrawObjFull *obj, u8 w) {
 }
 
 /* How good the item in slot is to the partner in hand (lower better, 0xFF never): breakable
-   ones by what's left of them, others by D_00839D50's tables of id and rounds. */
+   ones by what's left of them, others by D_00839D50's tables of id and rounds.
+   Both games. */
 u8 get_single_inventory_priority_byte(DrawObjFull *obj, u8 slot) {
     u8 rank;
     ItemSlot *e;
@@ -773,29 +721,29 @@ u8 get_single_inventory_priority_byte(DrawObjFull *obj, u8 slot) {
     WeaponRank *t;
 
     rank = 0xFF;
-    e = &D_003967D0[slot];
+    e = &gRoomItems[slot];
     if (e == NULL || e->active == 0) {
         return 0xFF;
     }
-    if (e->unk6 >= 10000 || ItemSlot_GetInfo(slot)[0x15] > 0) {
+    if (e->itemId >= 10000 || ItemSlot_GetInfo(slot)[0x15] > 0) {
         if ((u16)e->owner > 0) {
             return 3 - ItemSlot_GetInfo(slot)[0x15];
         }
         return 0xFF;
     }
 #ifdef VERSION_F2   /* File 2: one more such item, and other ranks for the two special ones */
-    if (func_00584800(slot) == 0 || e->unk6 == 0x135 || e->unk6 == 0x1C2) {
-        if (obj != NULL && obj->unkB98 == 0) {
-            if (e->unk6 == 0x106) {
+    if (func_00584800(slot) == 0 || e->itemId == 0x135 || e->itemId == 0x1C2) {
+        if (obj != NULL && obj->character == 0) {
+            if (e->itemId == 0x106) {
                 return 0x35;
             }
-            if (e->unk6 == 0xD2) {
+            if (e->itemId == 0xD2) {
                 return 0x36;
             }
         }
 #else
-    if (func_00584800(slot) == 0 || e->unk6 == 0x135) {
-        if (obj != NULL && obj->unkB98 == 0 && e->unk6 == 0x106) {
+    if (func_00584800(slot) == 0 || e->itemId == 0x135) {
+        if (obj != NULL && obj->character == 0 && e->itemId == 0x106) {
             return 0x6B;
         }
 #endif
@@ -830,7 +778,7 @@ u8 get_single_inventory_priority_byte(DrawObjFull *obj, u8 slot) {
     }
 #endif
     for (i = 0; t[i].id != 0xFFFF; i++) {
-        if (e->unk6 == t[i].id && !(e->unk24 < (s16)t[i].min) && !(e->unk24 > (s16)t[i].max)) {
+        if (e->itemId == t[i].id && !(e->count < (s16)t[i].min) && !(e->count > (s16)t[i].max)) {
             rank = t[i].rank;
             break;
         }
@@ -839,7 +787,8 @@ u8 get_single_inventory_priority_byte(DrawObjFull *obj, u8 slot) {
 }
 
 /* With its enemy out of D_0083A1F0's range: the best (get_single_inventory_priority_byte) of the partner's other
-   weapons that can be loaded (find_compatible_partner_id) into *item, 1; else 0. */
+   weapons that can be loaded (find_compatible_partner_id) into *item, 1; else 0.
+   Both games. */
 s32 func_008356E0(DrawObjFull *obj, u8 *item) {
     u8 rank = 0xFF;
     u8 slots[8];
@@ -849,10 +798,10 @@ s32 func_008356E0(DrawObjFull *obj, u8 *item) {
     f32 dist = 10000;
     u8 c;
 
-    if ((u8)obj->unk106E != 0xFF) {
-        dist = D_00385490[obj->kind][(u8)obj->unk106E].dist;
+    if ((u8)obj->dangerEnemy != 0xFF) {
+        dist = gPlayerRelations[obj->kind][(u8)obj->dangerEnemy].dist;
     }
-    if (dist <= D_0083A1F0[obj->unkB98]) {
+    if (dist <= D_0083A1F0[obj->character]) {
         return 0;
     }
 #ifdef VERSION_F2
@@ -860,19 +809,19 @@ s32 func_008356E0(DrawObjFull *obj, u8 *item) {
 #else
     n = flatten_single_actor_carried_item_ids(obj, slots);
 #endif
-    c = obj->unkB98;
+    c = obj->character;
     if (c == 0 || c == 1) {
-        if (obj->unkC88[0] != 0 && obj->unkC88[0] != obj->unkC7C) {
-            slots[n] = obj->unkC88[0];
+        if (obj->extraItems[0] != 0 && obj->extraItems[0] != obj->handItem) {
+            slots[n] = obj->extraItems[0];
             n++;
         }
     }
     for (i = 0; i < n; i++) {
         u8 *p = &slots[i];
-        if (*p != 0 && *p != obj->unkC7C) {
+        if (*p != 0 && *p != obj->handItem) {
             u8 w = find_compatible_partner_id(obj, *p);
             if (w != 0) {
-                if ((u8)obj->unk106E != 0xFF && D_003967D0[*p].unk24 > D_0023B980[obj->unkB98]) {
+                if ((u8)obj->dangerEnemy != 0xFF && gRoomItems[*p].count > D_0023B980[obj->character]) {
                     continue;
                 }
                 {
@@ -894,7 +843,8 @@ s32 func_008356E0(DrawObjFull *obj, u8 *item) {
 
 /* The weapon the partner should hold (the best get_single_inventory_priority_byte ranks of the weapons it has, not
    0x135 or 0x20) into *item: 1 to change to it, 2 an empty one it keeps in hand at the range of its
-   enemy (D_0083A290), 0 none. */
+   enemy (D_0083A290), 0 none.
+   Both games. */
 s32 select_single_current_inventory_item(DrawObjFull *obj, u8 *item) {
     u8 slots[8];
     RangeBits bits;
@@ -911,15 +861,15 @@ s32 select_single_current_inventory_item(DrawObjFull *obj, u8 *item) {
     r = 0;
     best = 0;
 #ifdef VERSION_F2   /* File 2: not with flag 0x2000000 or its unk10BA 4; it leaves out items 0x13 and 0x6C instead
-                       of 0x20, and ranks items 0xF-0x12 by get_partner_reaction_to_item */
-    if (obj->unkBA4 & 0x2000000) {
+                       of 0x20, and ranks items 0xF-0x12 by Partner_RankCapsuleShooter */
+    if (obj->flags & 0x2000000) {
         return 0;
     }
     if (obj->f2_unk10BA & 4) {
         return 0;
     }
 #endif
-    *item = obj->unkC7C;
+    *item = obj->handItem;
     if ((s8)func_008356E0(obj, item) != 0) {
         return 1;
     }
@@ -928,16 +878,16 @@ s32 select_single_current_inventory_item(DrawObjFull *obj, u8 *item) {
 #else
     n = flatten_single_actor_carried_item_ids(obj, slots);
 #endif
-    c = obj->unkB98;
+    c = obj->character;
     if (c == 0 || c == 1) {
-        if (obj->unkC88[0] != 0) {
-            slots[n] = obj->unkC88[0];
+        if (obj->extraItems[0] != 0) {
+            slots[n] = obj->extraItems[0];
             n++;
         }
     } else if (c == 4) {
         for (i = 0; i < 4; i++) {
-            u8 x = obj->unkC88[1 + i];
-            if (x != 0 && D_003967D0[x].unk6 == 0x197) {
+            u8 x = obj->extraItems[1 + i];
+            if (x != 0 && gRoomItems[x].itemId == 0x197) {
                 slots[n] = x;
                 n++;
             }
@@ -946,13 +896,13 @@ s32 select_single_current_inventory_item(DrawObjFull *obj, u8 *item) {
     for (i = 0; i < n; i++) {
         u8 *p = &slots[i];
         if (*p != 0 && ItemSlot_TestFlags(*p, 1) != 0) {
-            u16 id = D_003967D0[*p].unk6;
+            u16 id = gRoomItems[*p].itemId;
 #ifdef VERSION_F2
             if (id != 0x135 && id != 0x13 && id != 0x6C) {
                 u8 v;
 
                 if (id >= 0xF && id < 0x13) {
-                    v = get_partner_reaction_to_item(obj, *p);
+                    v = Partner_RankCapsuleShooter(obj, *p);
                 } else {
                     v = get_single_inventory_priority_byte(obj, *p);
                 }
@@ -970,13 +920,13 @@ s32 select_single_current_inventory_item(DrawObjFull *obj, u8 *item) {
     if (best == 0) {
         return 0;
     }
-    if (D_003967D0[best].unk24 <= 0) {
+    if (gRoomItems[best].count <= 0) {
         k = func_00584800(best);
-        if (k != 0 && (D_006E5940[k].flags & 0x10)) {
+        if (k != 0 && (gWeapons[k].flags & 0x10)) {
             dist = 10000;
             bits = D_0083A290;
-            if ((u8)obj->unk106E != 0xFF) {
-                dist = D_00385490[obj->kind][(u8)obj->unk106E].dist;
+            if ((u8)obj->dangerEnemy != 0xFF) {
+                dist = gPlayerRelations[obj->kind][(u8)obj->dangerEnemy].dist;
             }
             {
                 s16 q = sum_compatible_item_quantities(obj, best);
@@ -984,33 +934,34 @@ s32 select_single_current_inventory_item(DrawObjFull *obj, u8 *item) {
                 k = q < 3 ? q : 3;
             }
             if (dist == 10000) {
-                bit = obj->unkB98 * 4 + 3;
+                bit = obj->character * 4 + 3;
             } else if (!(dist <= 500.0f)) {
-                bit = obj->unkB98 * 4 + 2;
+                bit = obj->character * 4 + 2;
             } else if (!(dist <= 200.0f)) {
-                bit = obj->unkB98 * 4 + 1;
+                bit = obj->character * 4 + 1;
             } else {
-                bit = obj->unkB98 * 4;
+                bit = obj->character * 4;
             }
             if ((1 << bit) & bits.v[k]) {
                 r = 2;
             }
             if ((s8)r == 2) {     /* match: r held as a word and read as its low byte */
-                return obj->unkC7C != 0 ? 2 : 0;
+                return obj->handItem != 0 ? 2 : 0;
             }
-            if (obj->unkC7C == 0) {
+            if (obj->handItem == 0) {
                 return 0;
             }
         }
     }
-    if (obj->unkC7C != best) {
+    if (obj->handItem != best) {
         *item = best;
         return 1;
     }
     return r;
 }
 
-/* The bonus for the item in hand: by its class (ItemSlot_TestFlags 0xF000) and count; 5 with nothing. */
+/* The bonus for the item in hand: by its class (ItemSlot_TestFlags 0xF000) and count; 5 with nothing.
+   Both games. */
 s8 get_single_item_signed_policy_score(u8 item) {
     s8 r = 0;
     ItemSlot *it;
@@ -1020,7 +971,7 @@ s8 get_single_item_signed_policy_score(u8 item) {
     if (item == 0) {
         return 5;
     }
-    it = &D_003967D0[item];
+    it = &gRoomItems[item];
     if (it == NULL || !it->active) {
         return 0;
     }
@@ -1041,7 +992,7 @@ s8 get_single_item_signed_policy_score(u8 item) {
         return 0;
     }
     for (i = 0; t[i].id != 0xFFFF; i++) {
-        if (it->unk6 == t[i].id && it->unk24 >= (s16)t[i].min && it->unk24 <= (s16)t[i].max) {
+        if (it->itemId == t[i].id && it->count >= (s16)t[i].min && it->count <= (s16)t[i].max) {
             r = t[i].unk5;
             break;
         }
@@ -1049,7 +1000,8 @@ s8 get_single_item_signed_policy_score(u8 item) {
     return r;
 }
 
-/* get_single_inventory_priority_byte's score of weapon item (0xFF: none or no weapon). */
+/* get_single_inventory_priority_byte's score of weapon item (0xFF: none or no weapon).
+   Both games. */
 u8 get_item_priority_no_actor(u8 item) {
     u8 score = 0xFF;
 
@@ -1062,7 +1014,8 @@ u8 get_item_priority_no_actor(u8 item) {
     return score;
 }
 
-/* The rounds the partner carries that go with item (Item_GetCombineKind 1 or 12). */
+/* The rounds the partner carries that go with item (Item_GetCombineKind 1 or 12).
+   Both games. */
 s16 sum_compatible_item_quantities(DrawObjFull *obj, u8 item) {
     u8 slots[8];
     s32 i;
@@ -1081,14 +1034,15 @@ s16 sum_compatible_item_quantities(DrawObjFull *obj, u8 item) {
         if (slots[i] != 0 && slots[i] != item) {
             k = Item_GetCombineKind(item, slots[i]);
             if (k == 1 || k == 0xC) {
-                sum += D_003967D0[slots[i]].unk24;
+                sum += gRoomItems[slots[i]].count;
             }
         }
     }
     return sum;
 }
 
-/* The best weapon among items (not 0x135, 0x20): those with weapon flag 0x10 first; -1 when none. */
+/* The best weapon among items (not 0x135, 0x20): those with weapon flag 0x10 first; -1 when none.
+   Both games. */
 s8 select_index_by_compat_priority(DrawObjFull *obj, u8 *items, s32 n) {
     s32 i;
     s8 k;
@@ -1101,7 +1055,7 @@ s8 select_index_by_compat_priority(DrawObjFull *obj, u8 *items, s32 n) {
 
     for (i = 0; i < n; i++) {
         if (items[i] != 0 && ItemSlot_TestFlags(items[i], 1)) {
-            id = D_003967D0[items[i]].unk6;
+            id = gRoomItems[items[i]].itemId;
 #ifdef VERSION_F2
             if (id != 0x135) {
 #else
@@ -1110,7 +1064,7 @@ s8 select_index_by_compat_priority(DrawObjFull *obj, u8 *items, s32 n) {
                 k = func_00584800(items[i]);
                 if (k != 0) {
                     score = get_single_inventory_priority_byte(obj, items[i]);
-                    if (D_006E5940[k].flags & 0x10) {
+                    if (gWeapons[k].flags & 0x10) {
                         if (score < bestShot) {
                             bestShot = score;
                             shot = i;
@@ -1131,7 +1085,8 @@ s8 select_index_by_compat_priority(DrawObjFull *obj, u8 *items, s32 n) {
     return shot;
 }
 
-/* The best weapon among items (not 0x135, 0x20) by get_single_inventory_priority_byte; -1 when none. */
+/* The best weapon among items (not 0x135, 0x20) by get_single_inventory_priority_byte; -1 when none.
+   Both games. */
 s8 select_single_mask_one_index_by_priority(DrawObjFull *obj, u8 *items, s32 n) {
     s32 i;
     s8 found = -1;
@@ -1141,7 +1096,7 @@ s8 select_single_mask_one_index_by_priority(DrawObjFull *obj, u8 *items, s32 n) 
 
     for (i = 0; i < n; i++) {
         if (items[i] != 0 && ItemSlot_TestFlags(items[i], 1)) {
-            id = D_003967D0[items[i]].unk6;
+            id = gRoomItems[items[i]].itemId;
 #ifdef VERSION_F2
             if (id != 0x135) {
 #else
@@ -1158,7 +1113,8 @@ s8 select_single_mask_one_index_by_priority(DrawObjFull *obj, u8 *items, s32 n) 
     return found;
 }
 
-/* The best of items with flag 4 by get_single_inventory_priority_byte; -1 when none. */
+/* The best of items with flag 4 by get_single_inventory_priority_byte; -1 when none.
+   Both games. */
 s8 select_mask4_index_by_priority(DrawObjFull *obj, u8 *items, s32 n) {
     s32 i;
     s8 found = -1;
@@ -1177,7 +1133,8 @@ s8 select_mask4_index_by_priority(DrawObjFull *obj, u8 *items, s32 n) {
     return found;
 }
 
-/* The best loaded one of items with flags 0xC02. */
+/* The best loaded one of items with flags 0xC02.
+   Both games. */
 s8 select_single_nonempty_mask_c02_index(DrawObjFull *obj, u8 *items, s32 n) {
     s32 i;
     s8 found = -1;
@@ -1185,7 +1142,7 @@ s8 select_single_nonempty_mask_c02_index(DrawObjFull *obj, u8 *items, s32 n) {
     u8 score;
 
     for (i = 0; i < n; i++) {
-        if (items[i] != 0 && D_003967D0[items[i]].unk24 != 0 && ItemSlot_TestFlags(items[i], 0xC02)) {
+        if (items[i] != 0 && gRoomItems[items[i]].count != 0 && ItemSlot_TestFlags(items[i], 0xC02)) {
             score = get_single_inventory_priority_byte(obj, items[i]);
             if (score < best) {
                 best = score;
@@ -1196,7 +1153,8 @@ s8 select_single_nonempty_mask_c02_index(DrawObjFull *obj, u8 *items, s32 n) {
     return found;
 }
 
-/* The best of items with flags 0x218. */
+/* The best of items with flags 0x218.
+   Both games. */
 s8 select_single_mask_218_index_by_priority(DrawObjFull *obj, u8 *items, s32 n) {
     s32 i;
     s8 found = -1;
@@ -1214,3 +1172,62 @@ s8 select_single_mask_218_index_by_priority(DrawObjFull *obj, u8 *items, s32 n) 
     }
     return found;
 }
+
+PartnerPlan D_00839500[28] = {
+    { { { 10.0f, 5.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 10.0f, 10.0f, 5.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xB4, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 30.0f, 30.0f, 10.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xA0, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 90.0f, 60.0f, 30.0f, 0.0f }, { 95.0f, 90.0f, 50.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
+    { { { 90.0f, 60.0f, 30.0f, 0.0f }, { 95.0f, 90.0f, 50.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
+    { { { 70.0f, 50.0f, 30.0f, 0.0f }, { 90.0f, 80.0f, 50.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
+    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 90.0f, 60.0f, 30.0f, 0.0f }, { 95.0f, 90.0f, 50.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
+    { { { 50.0f, 10.0f, 30.0f, 0.0f }, { 90.0f, 80.0f, 50.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x20, 0x41 } },
+    { { { 80.0f, 50.0f, 30.0f, 0.0f }, { 90.0f, 80.0f, 50.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x20, 0x42 } },
+    { { { 100.0f, 0.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 100.0f, 100.0f, 100.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 20.0f, 60.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
+    { { { 20.0f, 60.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 50.0f, 10.0f, 15.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0xA0, 0x41 } },
+    { { { 60.0f, 60.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0xF0, 0x41 } },
+    { { { 100.0f, 100.0f, 100.0f, 100.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00,
+        0x00, 0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+    { { { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } }, 100.0f, 0.0f, 0.0f, { 0x00, 0x00,
+        0xC8, 0x42, 0x00, 0x00, 0x00, 0x00 } },
+};

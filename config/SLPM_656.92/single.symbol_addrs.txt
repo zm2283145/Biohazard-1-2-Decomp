@@ -5,31 +5,41 @@ jtbl_00839C10 = 0x007EF930;
 jtbl_00839C70 = 0x007EF990;
 jtbl_00839CA0 = 0x007EF9C0;
 D_006E594B = 0x00726F9B;
-load_single_textures = 0x007D40A0; // type:func guess
-init_single_work_and_textures = 0x007D4190; // type:func guess
-run_single_screen_step = 0x007D4890; // type:func guess
+// src: BEHAVIOUR unpacks the textures of result.tex into the rescache and keeps their handles in the results work
+ResultsScreen_LoadTextures = 0x007D40A0; // type:func
+// src: BEHAVIOUR clears the results work, loads the chapters lines and the notes (evelist.dat, newfact.dat) and the textures
+ResultsScreen_Init = 0x007D4190; // type:func
+// src: BEHAVIOUR the results screen's render callback: draws the stats page, the results screen or the note by the work's state (review-50)
+ResultsScreen_Draw = 0x007D4890; // type:func guess
 run_partner_go_to_place_step = 0x007E0BC0; // type:func guess
 mark_partner_watching_other = 0x007E2270; // type:func guess
 can_partner_use_item_entry = 0x007E4B20; // type:func guess
 load_partner_carried_items = 0x007E5A60; // type:func guess
 pick_lowest_priority_item = 0x007E85E0; // type:func guess
 pick_lowest_priority_room_item = 0x007E8790; // type:func guess
-get_partner_reaction_to_item = 0x007E8930; // type:func guess
+// src: BEHAVIOUR its caller ranks the weapons the partner could hold by it, lowest first; for the four capsule shooters it ranks by what the player needs
+Partner_RankCapsuleShooter = 0x007E8930; // type:func
 choose_partner_item_to_load = 0x007E6EF0; // type:func guess
 choose_partner_item_for_lead = 0x007E7060; // type:func guess
-say_partner_line = 0x007E9040; // type:func guess
-get_partner_advice_for_item = 0x007E8AD0; // type:func guess
+// src: BEHAVIOUR File 2's twin of Partner_TakeItem in File 1: the same steps and calls, its last argument is the place passed to ItemPlace_Take
+Partner_TakeItem = 0x007E9040; // type:func
+// src: BEHAVIOUR its caller (find_compatible_partner_id) returns it as the item that loads weapon w; it picks hemostat, recovery medicine or antidote by the player's state
+Partner_ChooseCapsuleMedicine = 0x007E8AD0; // type:func
 pick_partner_item_for_request = 0x007E8BA0; // type:func guess
 reset_partner_ai = 0x007E9290; // type:func guess
 set_players_area_mode = 0x007E98E0; // type:func guess
-update_player_remarks = 0x007E9620; // type:func guess
-roll_partner_request_kind = 0x007EA580; // type:func guess
+// src: BEHAVIOUR File 2's twin: the same per-frame work, with two danger flags (the player's and its own)
+Players_UpdateDanger = 0x007E9620; // type:func
+// src: BEHAVIOUR File 2's twin of the File 1 roll: the same chances, now by the player's character, the ad-lib kind and a level
+Partner_RollObeyAdLib = 0x007EA580; // type:func
 run_partner_step_0b = 0x007EDB70; // type:func guess
 find_nearest_kind7_zone = 0x007E37F0; // type:func guess
 run_partner_beside_lead_step = 0x007EC8F0; // type:func guess
 run_partner_bring_item_step = 0x007ECFC0; // type:func guess
-make_partner_remark = 0x007EDED0; // type:func guess
-draw_single_results_screen_f2 = 0x007D50F0; // type:func guess
+// src: BEHAVIOUR called by File 2's Partner_QueueAdLib; rolls the chance for the partner's character and fills its ad-lib queue (two slots and their delays)
+Partner_QueueAdLibEntry = 0x007EDED0; // type:func
+// src: BEHAVIOUR File 2 twin of draw_single_item_list_page (review-52)
+draw_single_item_list_page_f2 = 0x007D50F0; // type:func guess
 draw_single_stats_page_f2 = 0x007D4900; // type:func guess
 does_cure_help_partner = 0x007E4640; // type:func guess
 find_weapon_taking_ammo = 0x007E4960; // type:func guess
@@ -38,4 +48,19 @@ run_results_screen_f2 = 0x007D4240; // type:func guess
 update_partner_frame = 0x007E99D0; // type:func guess
 check_yaw_opposite_heading = 0x0063ABF0; // type:func
 // this console's player byte (item_request.c)
-D_0048BF7D = 0x004912BD;
+// src: BEHAVIOUR GameState+0x1D: our player number, indexes the players
+gGamePlayerNo = 0x004912BD;
+// src: BEHAVIOUR Players_UpdateDanger indexes it by the partner's and the player's characters and tests the player's health level, virus level and status against it
+gPlayerDangerRules = 0x007F1370;
+// src: BEHAVIOUR the same rules by the partner's own character, tested against its own levels
+gOwnDangerRules = 0x007F1320;
+// src: BEHAVIOUR Partner_RollObeyAdLib's chance (in 100), by the player's character, the ad-lib kind and the partner's level
+gObeyPercent = 0x007F15E0;
+// src: BEHAVIOUR Partner_QueueAdLibEntry's table: per situation a lead-in, a delay, three ad-libs per level and a chance per level and character
+gAdLibEntries = 0x007F1640;
+// src: BEHAVIOUR the file name ResultsScreen_Init hands to the image loader for the result textures: "data\rom\scene\pit_tex\result.tex"
+gResultTexturePath = 0x007F2650;
+// src: BEHAVIOUR evelist.dat: the chapters lines, the same file File 1 loads into SglText.text
+gChapterTextPath = 0x007F2680;
+// src: BEHAVIOUR newfact.dat: the notes, loaded straight after the chapters lines into SglText.notes
+gNotesPath = 0x007F26B0;

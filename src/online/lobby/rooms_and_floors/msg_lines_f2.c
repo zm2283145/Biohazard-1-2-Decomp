@@ -9,7 +9,7 @@ extern char D_005F1ED0[], D_005F1ED8[], D_005F1EE0[], D_005F1EE8[];  /* "%s", "<
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 char *strstr(const char *, const char *);
-void copy_multibyte_font_pairs(char *, char *);
+void Text_WidenToDoubleByte();
 void draw_tagged_text_line(s32, s32, char *, s32);
 void func_001B5F00(s32);
 void func_001B5F10(void);
@@ -20,7 +20,8 @@ void set_second_font_color(u32);
 s32 measure_text_width(char *);
 
 /* Draws a message line; a "%s" in it is replaced by the text "1" (passed through the text converter unless an
-   option turns that off), between two wrapper strings. */
+   option turns that off), between two wrapper strings.
+   File 2 only. */
 void MsgText_DrawLine(s16 x, s16 y, char *msg) {
     char name[0x10];
     char word[0x10];
@@ -38,8 +39,8 @@ void MsgText_DrawLine(s16 x, s16 y, char *msg) {
         strcat(out, D_005F1ED8);
         rest = p + 2;
         strcpy(word, D_005F1EE0);
-        if (D_00306590.unk3D == 0) {
-            copy_multibyte_font_pairs(word, name);
+        if (gOptions.unk3D == 0) {
+            Text_WidenToDoubleByte(word, name);
         } else {
             strcpy(name, word);
         }
@@ -50,7 +51,8 @@ void MsgText_DrawLine(s16 x, s16 y, char *msg) {
     draw_tagged_text_line(x, y, out, 0);
 }
 
-/* Draws the lines (a list ended by NULL) centred, 20 pixels apart, from y down. */
+/* Draws the lines (a list ended by NULL) centred, 20 pixels apart, from y down.
+   File 2 only. */
 void MsgText_DrawCentred(char **lines, s32 y) {
     s32 w;
     s32 x;

@@ -8,7 +8,8 @@ int Ave_TcpRecv();
 
 int common_error(int);
 
-/* Receives up to len bytes from a TCP socket into buf; AVE's result is passed back unchanged. */
+/* Receives up to len bytes from a TCP socket into buf; AVE's result is passed back unchanged.
+   Both games. */
 // src: MH1 0x00235850
 int CpInetTcpRecv(int sock, void *buf, int len) {
     return common_error((s16)Ave_TcpRecv((s16)sock, buf, len));

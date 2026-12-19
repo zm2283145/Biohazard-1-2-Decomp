@@ -57,7 +57,7 @@ extern s8 D_0023AD24[8];
 extern s8 D_0023BF3C;
 extern LowZombieRec D_00386BD0[32];
 extern CrowdPart D_003873D0[32];
-extern Material D_004BEEF0[];
+extern Material gMaterials[];
 extern LowZombiePlace D_006E3FF0[][12];
 extern NodeCurves D_006E4930[6];
 extern LowZombieQuad D_006E49C0;
@@ -68,8 +68,8 @@ extern Vec3 D_00710A80[32];
 
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
-s32 func_00344AB0(u8 n);
-void func_00346B30(void *p);
+s32 Model_GetSkinWorkArea(u8 n);
+void Actor_PoseSkeleton(void *p);
 void flSetRenderState(s32 cmd, u32 arg);
 void flSetSkinTransMatrixList(f32 *out, FlBone *b);
 void flSetMatrixList(s16 *list, f32 *mats);
@@ -78,8 +78,8 @@ void publish_base_lighting_block(void);
 
 
 #ifdef VERSION_F1
-s8 *func_006632D0(s8 id);
-void generate_random_radius_heading_offset_with_uninitialized_local_y(s32 heading, f32 *out, f32 radius);
+s8 *Crowd_TakeRecord(s8 id);
+void Crowd_PickRandomPointAhead(s32 heading, f32 *out, f32 radius);
 void LowZombie_UpdateCrowd(Enemy *t);
 void tick_six_node_curve_phases_and_random_heading_wander(Enemy *t);
 #endif

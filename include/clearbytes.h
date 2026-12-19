@@ -3,7 +3,8 @@
 
 #include "common.h"
 
-/* Zeroes a buffer a byte at a time, skipping a null one. */
+/* Zeroes a buffer a byte at a time, skipping a null one.
+   Both games. */
 /* match: the count in its own local gives the original's registers. */
 static inline void ClearBytes(void *dst, s32 n) {
     u8 *p = dst;

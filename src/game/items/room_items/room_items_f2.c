@@ -46,7 +46,7 @@ void func_005B1910(ItemObj *o, void *x);
 
 void *memset(void *dst, s32 c, u32 n);
 
-/* One entry of the 0x81-entry table at D_00716100 (8 bytes). */
+/* One entry of the 0x81-entry table at gItemTypeProps (8 bytes). */
 typedef struct {
     s16 value;          /* 0x00 */
     s16 unk2;
@@ -56,15 +56,16 @@ typedef struct {
 
 extern s32 D_0023BE5C;
 extern s16 D_0023BF6C;
-extern u8 D_007177A0[];
+extern u8 gItemCombos[];
 extern u8 D_007175A0[];
 extern u8 D_00716770[];
-extern u8 D_00716510[];
-extern ItemValue D_00716100[];
+extern u8 gItemTypeById[];
+extern ItemValue gItemTypeProps[];
 extern u8 D_491146[];
 extern u16 D_00491190[];
 
-/* Draws a queued effect with the lighting it needs: a white copy of the first light, or the lights nearest it. */
+/* Draws a queued effect with the lighting it needs: a white copy of the first light, or the lights nearest it.
+   File 2 only. */
 void render_queued_resource_instance_with_position_state_candidate(RenderQueueEntry *q) {
     Light l;
     RenderEffect *e;
@@ -97,7 +98,8 @@ void render_queued_resource_instance_with_position_state_candidate(RenderQueueEn
 }
 
 /* Makes the thing of an item in a room: model id, update func_005677F0, its animation at `frame` (half of it at 30
-   frames a second), and x for func_005B1910. Returns NULL when there is no thing free. */
+   frames a second), and x for func_005B1910. Returns NULL when there is no thing free.
+   File 2 only. */
 ItemObj *func_00565220(s32 id, s32 frame, void *x) {
     ItemObj *o;
 
@@ -113,8 +115,8 @@ ItemObj *func_00565220(s32 id, s32 frame, void *x) {
     o->update = func_005677F0;
     o->unk218 = 0.0f;
     func_00345610(o, id);
-    o->unk1 = 0;
-    o->frame = D_00306590.unkC != 0 ? (s16)frame / 2 : (s16)frame;
+    o->modelLoaded = 0;
+    o->frame = gOptions.halfRate != 0 ? (s16)frame / 2 : (s16)frame;
     o->pos[2] = 0.0f;
     o->pos[1] = 0.0f;
     o->pos[0] = 0.0f;
@@ -130,23 +132,24 @@ ItemObj *func_00565220(s32 id, s32 frame, void *x) {
 }
 
 /* Clears the room's item tables for a new scene: the items, the item type and combination tables, the 0x81 default
-   values (0x32 each), and the fact words; then marks the last-picked id (0x491190) as none. */
+   values (0x32 each), and the fact words; then marks the last-picked id (0x491190) as none.
+   File 2 only. */
 void func_005657C0(void) {
     s32 i;
 
-    memset(D_003967D0, 0, 0x3C00);
+    memset(gRoomItems, 0, 0x3C00);
     D_0023BE5C = 0;
     D_0023BF6C = 0;
-    memset(D_007177A0, 0, 0x300);
+    memset(gItemCombos, 0, 0x300);
     memset(D_007175A0, 0, 0x40);
-    memset(D_00716980, 0, 0xC18);
+    memset(gItemInfo, 0, 0xC18);
     memset(D_00716770, 0, 0x204);
-    memset(D_00716510, 0xFF, 0x258);
+    memset(gItemTypeById, 0xFF, 0x258);
     for (i = 0; i < 129; i++) {
-        D_00716100[i].value = 0x32;
-        D_00716100[i].unk4 = 0;
-        D_00716100[i].unk2 = 0;
-        D_00716100[i].unk6 = 0;
+        gItemTypeProps[i].value = 0x32;
+        gItemTypeProps[i].unk4 = 0;
+        gItemTypeProps[i].unk2 = 0;
+        gItemTypeProps[i].unk6 = 0;
     }
     memset(D_491146, 0, 0x20);
     for (i = 3; i >= 0; i--) {
@@ -155,6 +158,7 @@ void func_005657C0(void) {
     D_00491190[0] = 0xFFFF;
 }
 
-/* Empty function. */
+/* Empty function.
+   File 2 only. */
 void func_00566D90(void) {
 }

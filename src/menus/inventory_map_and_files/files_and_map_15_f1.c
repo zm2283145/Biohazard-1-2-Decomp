@@ -1,6 +1,7 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 /* FILE 1 ONLY | menus > inventory map and files > files_and_map_15_f1.c */
-/* The file, map, message and inventory screens. */
+/* File 1's menu sprite packets (alpha mode, texture, geometry), the backdrop sprite drawing and the item pickup
+   prompt. */
 
 #include "common.h"
 #include "ver.h"
@@ -9,7 +10,8 @@
 #include "uiscreen.h"
 #include "vu0.h"
 
-#ifdef NON_MATCHING /* func_006A9E20: 1 word (the two operands of the add that forms the texture base are swapped). To link it
+#ifdef NON_MATCHING /* append_background_sprite: 1 word (the two operands of the add that forms the texture base are
+                       swapped). To link it
                        the four builders must move here as statics. */
 /* What the sprite drawn before it left behind. */
 typedef struct {
@@ -59,12 +61,12 @@ typedef struct {
     s32 tbp;
 } FileBgPart;
 
-extern FileBgDraw *D_0023BFD4;
+extern FileBgDraw *gFilesBackground;
 extern FileBgPart D_006FF7C0[];
 extern s32 D_00281DBC[];
 extern s32 D_00281DC0[];
 
-static void patch_guest_dma(u32 *p, u32 n);
+static void write_dma_tag(u32 *p, u32 n);
 #endif
 
 /* The model slot that shows an item: its place, scale and turn, and a matrix per bone. */
@@ -120,15 +122,17 @@ u16 get_content_property_unsigned_half_four(u16 id);
 f32 get_content_property_signed_half_six(u16 id);
 s16 func_00342450(s16 id);
 void func_005C3950(DrawObjFull *o, s32 a);
-void DemoCameraRequest(s32 id, s32 bank);
+void play_bank_sound_default(s32 id, s32 bank);
 void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(DrawObjFull *o, s32 a, u8 b);
 void Item_TakeConfirmed(DrawObjFull *o, u8 item);
 
-#ifdef NON_MATCHING /* func_006A9E20: 1 word (the two operands of the add that forms the texture base are swapped). To link it
+#ifdef NON_MATCHING /* append_background_sprite: 1 word (the two operands of the add that forms the texture base are
+                       swapped). To link it
                        the four builders must move here as statics. */
 
-/* Sets the alpha blend for the item message: mode selects the clamp/test setup, blend (0 to 5) the ALPHA register value. */
-static u64 *append_item_message_alpha_mode_state(u64 *p, u32 blend, s32 mode) {
+/* Sets the alpha blend for the item message: mode selects the clamp/test setup, blend (0 to 5) the ALPHA register value.
+   File 1 only. */
+static u64 *append_sprite_blend_state(u64 *p, u32 blend, s32 mode) {
     switch (mode) {
     case 0:
         ((u32 *)p)[0] = 0x10000004;
@@ -210,8 +214,9 @@ static u64 *append_item_message_alpha_mode_state(u64 *p, u32 blend, s32 mode) {
 }
 
 /* Writes the TEX0 and TEX1 registers for a picture of width w and height h at texture base tbp, with its
-   palette at cbp, optionally preceded by a texture flush; the log2 sizes are worked out from w and h. */
-static u64 *append_item_message_texture(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flush, s32 filter) {
+   palette at cbp, optionally preceded by a texture flush; the log2 sizes are worked out from w and h.
+   File 1 only. */
+static u64 *append_sprite_texture_setup(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, s32 flush, s32 filter) {
     s32 tw;
     s32 th;
     s32 tbw;
@@ -257,8 +262,9 @@ static u64 *append_item_message_texture(u64 *p, s32 tbp, s32 cbp, s32 w, s32 h, 
     return p + 4;
 }
 
-/* Appends the draw packet for one item message sprite's geometry and returns the next packet. */
-static u64 *append_item_message_sprite_geometry(u64 *p, s32 *s, void **uv) {
+/* Appends the draw packet for one item message sprite's geometry and returns the next packet.
+   File 1 only. */
+static u64 *append_sprite_geometry(u64 *p, s32 *s, void **uv) {
     p[0] = 0x8001 | ((u64)0x64000000 << 32);
     p[1] = 0x535310;
     p[2] = 0x156;
@@ -273,15 +279,20 @@ static u64 *append_item_message_sprite_geometry(u64 *p, s32 *s, void **uv) {
     return p + 8;
 }
 
-/* Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command. */
-static void patch_guest_dma(u32 *p, u32 n) {
+/* write_dma_tag: write DMA copy tag.
+   Fills in a DMA header for n quadwords: a cnt tag and a DIRECT command.
+   File 1 only. */
+static void write_dma_tag(u32 *p, u32 n) {
     p[0] = n | 0x10000000;
     p[1] = 0;
     p[2] = 0;
     p[3] = n | 0x51000000;
 }
 
-void func_006A9E20(FileBgSprite *spr) {
+/* Appends one sprite of the files background to its draw packet: the alpha mode, the texture upload and the textured
+   quad, scaled to the screen width.
+   File 1 only. */
+void append_background_sprite(FileBgSprite *spr) {
     FileBgDraw *bg;
     FileBgPart *part;
     FileBgPrev *prev;
@@ -300,7 +311,7 @@ void func_006A9E20(FileBgSprite *spr) {
     s32 offY;
     void **uv;
 
-    bg = D_0023BFD4;
+    bg = gFilesBackground;
     p = bg->cursor;
     part = &D_006FF7C0[spr->part];
     prev = &bg->prev;
@@ -311,8 +322,8 @@ void func_006A9E20(FileBgSprite *spr) {
     if (bg->frame == 0) {
         prev->blend = spr->blend;
         prev->mode = 0;
-        body = (tag = append_item_message_alpha_mode_state(p, spr->blend, 0)) + 2;
-        end = append_item_message_texture(body, tbp, cbp, w, h, spr->flush, 0);
+        body = (tag = append_sprite_blend_state(p, spr->blend, 0)) + 2;
+        end = append_sprite_texture_setup(body, tbp, cbp, w, h, spr->flush, 0);
     } else {
         if (prev->mode == spr->mode) {
             mode = 1;
@@ -323,8 +334,8 @@ void func_006A9E20(FileBgSprite *spr) {
         }
         prev->blend = spr->blend;
         prev->mode = spr->mode;
-        body = (tag = append_item_message_alpha_mode_state(p, spr->blend, mode)) + 2;
-        end = append_item_message_texture(body, tbp, cbp, w, h, spr->flush, 1);
+        body = (tag = append_sprite_blend_state(p, spr->blend, mode)) + 2;
+        end = append_sprite_texture_setup(body, tbp, cbp, w, h, spr->flush, 1);
     }
     scale = (f32)D_00281DBC[0] / 640.0f;
     offX = (0x1000 - D_00281DBC[0]) / 2;
@@ -348,16 +359,17 @@ void func_006A9E20(FileBgSprite *spr) {
     if (uv != NULL) {
         uv += bg->uvSlot;
     }
-    end = append_item_message_sprite_geometry(end, box, uv);
-    patch_guest_dma((u32 *)tag, (u32)((u8 *)end - (u8 *)body) >> 4);
+    end = append_sprite_geometry(end, box, uv);
+    write_dma_tag((u32 *)tag, (u32)((u8 *)end - (u8 *)body) >> 4);
     bg->cursor = end;
     bg->frame++;
 }
 #endif
 
-/* Runs the item pickup prompt: mode 0 waits for the confirm button and reports whether it was pressed, mode 1 takes
-   the chosen extra item through the pickup route and clears the pending state. */
-s32 func_006AFA90(DrawObjFull *o, s32 mode) {
+/* The item pickup prompt. Mode 0 returns 1 when the player cancels it (cancel pressed, and confirm not), and 0 otherwise.
+   Mode 1 gives the player the chosen item through the pickup route, clears the pending pickup and ends the prompt.
+   File 1 only. */
+s32 update_item_prompt(DrawObjFull *o, s32 mode) {
     s32 item;
     u8 picked;
     s32 flags;
@@ -369,38 +381,39 @@ s32 func_006AFA90(DrawObjFull *o, s32 mode) {
             flags = o->ctrl.pressed;
             if (!(flags & 0x20)) {
                 if (flags & 0x10) {
-                    clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->unkC7A);
+                    clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
                     return 1;
                 }
                 return 0;
             }
         }
         if (D_00723EA0[0] & 0x10) {
-            clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->unkC7A);
+            clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
             return 1;
         }
         break;
     case 1:
         if (D_0048C015[0] == 1) {
-            DemoCameraRequest(5, 0);
+            play_bank_sound_default(5, 0);
         } else {
-            DemoCameraRequest(8, 0);
+            play_bank_sound_default(8, 0);
         }
-        picked = o->unkC84[D_00389740[0]];
+        picked = o->items[D_00389740[0]];
         item = picked;
         Item_TakeConfirmed(o, picked);
-        if (item != 0 && item == o->unkC84[D_00389740[0]]) {
+        if (item != 0 && item == o->items[D_00389740[0]]) {
             clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, item);
         }
-        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->unkC7A);
+        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
         D_0048C014[0] = 0;
         return 1;
     }
     return 0;
 }
 
-/* Sets up the model slot that shows an item: its bone matrices, scale, tilt and turn from the item's properties. */
-void func_006B6CA0(ModelSlotObj *o, ItemRef *item, s8 mode) {
+/* Sets up the model slot that shows an item: its bone matrices, scale, tilt and turn from the item's properties.
+   File 1 only. */
+void setup_item_preview_model(ModelSlotObj *o, ItemRef *item, s8 mode) {
     Mat44 m;
     u16 id;
     s32 rx;
@@ -428,7 +441,7 @@ void func_006B6CA0(ModelSlotObj *o, ItemRef *item, s8 mode) {
         o->on[i] = 1;
         o->bone[i] = D_0039A3D0.world[o->root][i];
     }
-    scale_all_matrix_components_in_place((f32 *)&o->base, scale);
+    Mat_ScaleAll((f32 *)&o->base, scale);
     flmatRotXZY33((f32 *)&o->base, (D_00239D30 * (f32)(s32)(u16)rx) / 65536.0f, 0.0f,
                   (D_00239D30 * (f32)(s32)(u16)rz) / 65536.0f);
     flmatInit((f32 *)&m);

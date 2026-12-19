@@ -18,20 +18,22 @@ extern char D_0064A9E0[];
 extern char D_005F2A38[];
 extern u8 D_0064AF81[];
 
-void markup_tag_apply_attrs(NetHtmlRun *);
-void extract_bounded_angle_bracket_markup_token_or_end_error(void);
+void apply_markup_tag(NetHtmlRun *);
+void copy_markup_tag(void);
 void *memset(void *, int, u32);
 char *strcpy(char *, const char *);
 
-/* a lead byte of a two-byte Shift-JIS character */
+/* a lead byte of a two-byte Shift-JIS character
+   Both games. */
 static inline int is_kanji_lead(u8 c) {
     return (c >= 0x80 && c < 0xA0) || (c >= 0xE0 && c < 0x100);
 }
 
 /* Reads the markup tags that follow one another at the text cursor, stopping after a tag that sets a line break, a feed
-   or the end flag. */
+   or the end flag.
+   Both games. */
 /* match: the return in the taken arm leaves the branch delay slots empty */
-void consume_adjacent_markup_tags_until_layout_or_end_flag(NetHtmlRun *run) {
+void read_markup_tags(NetHtmlRun *run) {
     if (*D_0064AF7C[0] != '\\' && *D_0064AF7C[0] == '<') {
         do {
             u8 c = *D_0064AF7C[0];
@@ -40,16 +42,17 @@ void consume_adjacent_markup_tags_until_layout_or_end_flag(NetHtmlRun *run) {
                 break;
             }
             D_0064AF7C[0]++;
-            extract_bounded_angle_bracket_markup_token_or_end_error();
-            markup_tag_apply_attrs(run);
+            copy_markup_tag();
+            apply_markup_tag(run);
         } while (!(run->flags & 0x188));
         return;
     }
 }
 
 /* Copies the text up to the next closing angle bracket into D_0064A9E0 and steps past the bracket; with no bracket
-   within 0x19 bytes or at a two-byte character it stores the fixed text D_005F2A38 and sets error code 2 in D_0064AF81. */
-void extract_bounded_angle_bracket_markup_token_or_end_error(void) {
+   within 0x19 bytes or at a two-byte character it stores the fixed text D_005F2A38 and sets error code 2 in D_0064AF81.
+   Both games. */
+void copy_markup_tag(void) {
     char *dst = D_0064A9E0;
     u16 n;
     s8 c;
@@ -92,9 +95,10 @@ char *strstr(const char *, const char *);
         (to) = (c) - 'A' + 10;                  \
     }
 
-/* Finds which tag the text in D_0064A9E0 is and records it in run: its flag bit and its colour, size or line count. */
+/* Finds which tag the text in D_0064A9E0 is and records it in run: its flag bit and its colour, size or line count.
+   Both games. */
 // src: MH1 lobby/f/lb_cli.c Analysis_TagCode
-void markup_tag_apply_attrs(NetHtmlRun *run) {
+void apply_markup_tag(NetHtmlRun *run) {
     char spare[8];      /* cleared for a colour tag and never read */
     s32 i;
 

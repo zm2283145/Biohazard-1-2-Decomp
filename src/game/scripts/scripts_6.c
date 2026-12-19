@@ -42,7 +42,7 @@ s32 configure_actor_animation_track_candidate(Thing *t, EnemyMotions *ms, s32 mo
 
 void Script_SkipFalseIf();
 
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 extern void (*jtbl_00709270[])(Thing *);
 extern s32 D_0023C024;
 extern s16 D_00709540[];
@@ -52,10 +52,12 @@ extern u8 D_0023B3C0[8];
 void func_006D36F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006D3980(Thing *t);
 s32 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
-void dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(Thing *t, u8 kind);
+void Enemy_RunHitReaction(Thing *t, s32 a);
 
-/* Script condition: tests one bit of flag bank 0 to 2 and skips the false branch when it is set (or clear, with
-   the third word set). */
+/* script_op_condition_flag_bank: room script command, condition flag bank.
+   Script condition: tests one bit of flag bank 0 to 2 and skips the false branch when it is set (or clear, with
+   the third word set).
+   Both games. */
 s32 script_op_condition_flag_bank(u32 *args) {
     u32 n = args[1];
     u32 bank = args[0];
@@ -65,7 +67,7 @@ s32 script_op_condition_flag_bank(u32 *args) {
     if (bank >= 3) {
         return 0;
     }
-    D_0048BE70.unk78[(u8)D_0048BE70.cur]++;
+    gScript.ifDepth[(u8)gScript.cur]++;
     if (flag != 0) {
         word = (u32 *)((u8 *)&D_0048AC10 + (bank << 6)) + (n >> 5);
         if (!((1 << (n & 0x1F)) & *word)) {
@@ -83,7 +85,8 @@ s32 script_op_condition_flag_bank(u32 *args) {
 }
 
 /* Moves the actor to the next waypoint of its route, or to its target when it has none, and wraps the step counter
-   after 16. */
+   after 16.
+   Both games. */
 void func_006D1FC0(Thing *t) {
     RouteView *v = (RouteView *)t;
     s8 wp;
@@ -112,36 +115,38 @@ void func_006D1FC0(Thing *t) {
 }
 
 /* Sets bit 4 of byte 0x45 of the actor's enemy set, saves its word at 0x11C and runs the handler for its current
-   substate. */
+   substate.
+   Both games. */
 void func_006D3320(Thing *t) {
-    D_0071A030[t->set].unk45 |= 0x10;
+    gEnemySets[t->set].dead |= 0x10;
     D_0023C024 = FIELD(t, s32, 0x11C);
     jtbl_00709270[t->act[1]](t);
 }
 
 /* Reacts to a hit: starts a motion chosen by byte 0xB1F (turning the actor around when one motion had passed frame 40),
-   then plays it and hands over to the next action. */
+   then plays it and hands over to the next action.
+   Both games. */
 void func_006D3370(Thing *t) {
     switch (t->act[2]) {
     case 0:
-        dispatch_contact_effect_for_stored_reference_and_clear_target_class_word_candidate(t, t->kind);
+        Enemy_RunHitReaction(t, t->kind);
     case 0xFF:
-        if (D_00709540[0] == (u16)t->layers[0].frame && !(t->layers[0].unk0 < 40.0f)) {
+        if (D_00709540[0] == (u16)t->layers[0].motion && !(t->layers[0].frame < 40.0f)) {
             t->rot[1] += (s16)0x8000;
             flmatInit33((f32 *)(FIELD(t->model, u8 *, 0x824) + 0x40));
-            func_006D36F0(t, D_0023B3C8[FIELD(t, u8, VER(0xB1F, 0xB37)) & 7], 0, 0.0f, 10.0f);
+            func_006D36F0(t, D_0023B3C8[t->hitWhere & 7], 0, 0.0f, 10.0f);
             break;
         }
-        func_006D36F0(t, D_0023B3C0[FIELD(t, u8, VER(0xB1F, 0xB37)) & 7], 0, 0.0f, 20.0f);
+        func_006D36F0(t, D_0023B3C0[t->hitWhere & 7], 0, 0.0f, 20.0f);
         if (t->act[2] == 0xFF) {
-            t->unkC36 = 0x3E;
+            t->tellOthers = 0x3E;
         }
         t->act[2] = 1;
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0) {
-            if (t->unkC94 & 0x20) {
-                t->unkC36 = 0x58;
+            if (t->enemyFlags & 0x20) {
+                t->tellOthers = 0x58;
             }
             func_006D3980(t);
         }
@@ -149,7 +154,8 @@ void func_006D3370(Thing *t) {
     }
 }
 
-/* Starts the motion a table row names on every animation track of the actor that has no active bank. */
+/* Starts the motion a table row names on every animation track of the actor that has no active bank.
+   Both games. */
 void func_006D3880(Thing *t, s32 motion, u32 blend, f32 start) {
     s16 i;
     s16 *id = &D_00709500[(s16)motion].motion;
@@ -157,7 +163,7 @@ void func_006D3880(Thing *t, s32 motion, u32 blend, f32 start) {
     for (i = 0; i < t->anims->per; i++) {
         if (t->layers[i].unk10[0xB] == 0) {
             configure_actor_animation_track_candidate(t, t->anims, *id, i, start, (f32)blend);
-            t->layers[i].frame = *id;
+            t->layers[i].motion = *id;
         }
     }
 }

@@ -12,7 +12,8 @@ extern s32 gDrawCallbackSpare;
 extern s32 gDrawCallbackCount;              /* callbacks in gDrawCallbacks */
 extern void (*gDrawCallbacks[])(void);
 
-/* Empties the list of draw callbacks. */
+/* Empties the list of draw callbacks.
+   Both games. */
 void TransReset(void) {
     s32 i;
 
@@ -23,7 +24,8 @@ void TransReset(void) {
     }
 }
 
-/* Adds a draw callback to the list (up to 0x80) unless it is there already. */
+/* Adds a draw callback to the list (up to 0x80) unless it is there already.
+   Both games. */
 void TransSet(void (*fn)(void)) {
     s32 i;
 

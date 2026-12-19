@@ -13,9 +13,9 @@
 #define HELD_APART 0x5E4
 #endif
 
-extern u8 D_0048BF7D[];         /* our player number */
-extern DrawObjFull D_00476DD0[];    /* the players */
-extern u16 D_003967D6[][30];    /* a room item's id first */
+extern u8 gGamePlayerNo[];         /* our player number */
+extern DrawObjFull gPlayers[];    /* the players */
+extern u16 gRoomItemId[][30];    /* a room item's id first */
 
 s8 ItemSlot_PickUp(s32 i, u16 who);
 void remove_resource_id_and_regroup_auxiliary_list_candidate(s8, s32);
@@ -27,19 +27,20 @@ void report_item_transfer(DrawObjFull *o, s32 owner, s32 item);
 
 /* Player `o` picks up room item `item`, which player number `owner` (1-based, 0 nobody) was holding: the holder
    loses it. `mode` 0 acts only for our own player, 1 only for the others. Returns 1 once taken, 0 when the slot
-   refuses, -1 when it isn't for us. */
+   refuses, -1 when it isn't for us.
+   Both games. */
 s32 assign_resource_owner_then_remove_previous_owner_references_candidate(DrawObjFull *o, u8 mode, s32 owner, s32 item) {
     if (o->type != 0) {
         return -1;
     }
     switch (mode) {
     case 0:
-        if (o->kind != D_0048BF7D[0]) {
+        if (o->kind != gGamePlayerNo[0]) {
             return -1;
         }
         break;
     case 1:
-        if (o->kind == D_0048BF7D[0]) {
+        if (o->kind == gGamePlayerNo[0]) {
             return -1;
         }
         break;
@@ -49,19 +50,19 @@ s32 assign_resource_owner_then_remove_previous_owner_references_candidate(DrawOb
         return 0;
     case 1:
         if (owner != 0) {
-            if (D_00476DD0[(u8)owner - 1].unkBA0 & HELD_APART) {
+            if (gPlayers[(u8)owner - 1].status & HELD_APART) {
                 remove_resource_id_and_regroup_auxiliary_list_candidate((u8)owner - 1, item);
                 regroup_active_auxiliary_resource_list_and_return_count_candidate((u8)owner - 1);
             } else {
                 DrawObjFull *p;
 
-                o->unk54F = 0x3E;
-                p = &D_00476DD0[(u8)owner - 1];
+                o->motionKind = 0x3E;
+                p = &gPlayers[(u8)owner - 1];
                 remove_actor_inventory_reference_and_detach_selected_instances_candidate(p, item);
                 Char_TidyItems(p);
             }
         }
-        show_local_player_obtained_item_text(D_003967D6[(u8)item][0], o->kind);
+        show_local_player_obtained_item_text(gRoomItemId[(u8)item][0], o->kind);
         break;
     case 2:
         return 0;
@@ -70,8 +71,8 @@ s32 assign_resource_owner_then_remove_previous_owner_references_candidate(DrawOb
     if (mode == 1) {
         return 1;
     }
-    o->unkD92 |= 1;
-    o->unkDA2 = item;
-    o->unkDA3 = owner;
+    o->itemEvents |= 1;
+    o->itemA = item;
+    o->itemB = owner;
     return 1;
 }

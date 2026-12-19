@@ -17,7 +17,8 @@ s32 test_resource_below_capacity_and_available_compatible_inventory_quantity(Dra
 void Char_SaveStart(DrawObjFull *o);
 void serialize_actor_state_message_candidate(DrawObjFull *o, s32 a);
 
-/* Starts action 1 sub-action `sub` for the player. */
+/* Starts action 1 sub-action `sub` for the player.
+   Both games. */
 static inline void StartAction(DrawObjFull *o, s8 sub) {
     o->act[0] = 1;
     o->act[1] = sub;
@@ -28,7 +29,8 @@ static inline void StartAction(DrawObjFull *o, s8 sub) {
 }
 
 /* Draws *item (or keeps it, if already in hand) and waits for that animation. Returns 1 when the sequence is over:
-   there is no use for the item, or something stopped it. */
+   there is no use for the item, or something stopped it.
+   Both games. */
 s32 sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate(DrawObjFull *o, u8 *item) {
     if (test_actor_flags_and_mode_specific_resource_action_blocking_candidate(o, 3)) {
         D_00389745[0] = 0xFF;
@@ -38,10 +40,10 @@ s32 sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate(
         if (!test_resource_below_capacity_and_available_compatible_inventory_quantity(o, *item)) {
             return 1;
         }
-        if (o->unkC7C != *item) {
-            o->unkC7F = *item;
+        if (o->handItem != *item) {
+            o->useItem = *item;
             D_00389745[0]++;
-            o->unkD92 |= 0x40;
+            o->itemEvents |= 0x40;
 #ifdef VERSION_F2
             /* File 2 names the animation that follows in the fourth state byte, after the save began */
             o->act[0] = 1;
@@ -54,15 +56,15 @@ s32 sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate(
 #else
             StartAction(o, 0x2F);
 #endif
-            o->unk54F = 0x17;
+            o->motionKind = 0x17;
         } else {
             D_00389745[0] = 2;
-            o->unk54F = 0x1C;
+            o->motionKind = 0x1C;
             StartAction(o, 0x3E);
         }
         break;
     case 1:
-        if (o->unk54F != 0x17) {
+        if (o->motionKind != 0x17) {
             D_00389745[0]++;
 #ifndef VERSION_F2
             StartAction(o, 0x3E);
@@ -70,7 +72,7 @@ s32 sequence_selected_resource_pre_action_then_actor_substate_three_e_candidate(
         }
         break;
     case 2:
-        if (o->unk54F != 0x1C) {
+        if (o->motionKind != 0x1C) {
             D_00389745[0] = 0xFF;
         }
         break;

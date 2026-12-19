@@ -43,8 +43,8 @@ Drafts that do not match the game yet: `Layout_SpreadColumns`.
 
 | Function | What it does |
 |---|---|
-| `set_MAX_Y_SIZE` | On the drawing pass, lowers the page's bottom to the pen's when that is further down |
-| `get_center_data` | The x offset that centres the line while &lt;CENTER> or a centred &lt;DIV> is open, else 0 |
+| `lower_page_bottom` | On the drawing pass, lowers the page's bottom to the pen's when that is further down |
+| `get_centre_offset` | The x offset that centres the line while &lt;CENTER> or a centred &lt;DIV> is open, else 0 |
 
 ### [inputs_and_lists.c](inputs_and_lists.c)
 
@@ -60,32 +60,32 @@ Drafts that do not match the game yet: `Layout_SpreadColumns`.
 
 | Function | What it does |
 |---|---|
-| `DispFontSize` | The widths of a full and a half-width character at the current font size, bold or not |
-| `ck_line_no_add` | Goes to the next line; the page stays on the last of its 1000 |
-| `ck_line_no_add2` | The same, moving \*linePtr with it |
-| `tagprintf_cr2` | Wraps to the next line and returns the x it starts at; the second pass keeps the finished line's width, its left edge plus x |
-| `tag_button_x_over_check` | Before something w dots wide at (\*xPtr, \*yPtr): in a table, the cell's own version decides; on the drawing pass, moves \*xPtr by the line's left edge and ... |
-| `tagprintf_cr` | Breaks the line of text on the page: lays out the buffer and goes to the next line |
-| `set_2byte_lineBuf` | Adds the two-byte character at \*src to the line; leaves \*src at its second byte |
-| `set_1byte_lineBuf_nbsp` | Adds a space for &nbsp; to the line and moves the pen by a half-width character |
-| `set_1byte_lineBuf` | Adds the one-byte character at \*src to the line, a tab as a space |
-| `lineBuf_print` | Places the text collected for the line, if there is any, and starts the next run where it ends |
-| `tagoutprintf3` | Lays out the waiting text; what follows goes on from its end |
-| `tagoutprintf4` | Lays out the waiting text and ends the line |
-| `tagoutprintf6` | Lays out the waiting text and ends the line unless it is empty |
-| `tagprintf_t_cr2` | As tagprintf_cr2, with the pen and the indent of the table cell |
-| `lineBuf_print_t` | As lineBuf_print, with the pen of the table cell |
-| `tagoutprintf_cr_t` | Ends the line in a table cell; an empty one is as high as a character |
-| `tagoutprintf3_t` | tagoutprintf3 in a table cell: also keeps the height of the cell's text |
-| `tagoutprintf4_t` | tagoutprintf4 in a table cell |
-| `tagoutprintf6_t` | tagoutprintf6 in a table cell |
+| `set_font_widths` | The widths of a full and a half-width character at the current font size, bold or not |
+| `next_line` | Goes to the next line; the page stays on the last of its 1000 |
+| `next_line_at` | The same, moving \*linePtr with it |
+| `wrap_to_next_line` | Wraps to the next line and returns the x it starts at; the second pass keeps the finished line's width, its left edge plus x |
+| `wrap_before_item` | Before something w dots wide at (\*xPtr, \*yPtr): in a table, the cell's own version decides; on the drawing pass, moves \*xPtr by the line's left edge and ... |
+| `break_text_line` | Breaks the line of text on the page: lays out the buffer and goes to the next line |
+| `add_two_byte_char` | Adds the two-byte character at \*src to the line; leaves \*src at its second byte |
+| `add_nbsp_char` | Adds a space for &nbsp; to the line and moves the pen by a half-width character |
+| `add_one_byte_char` | Adds the one-byte character at \*src to the line, a tab as a space |
+| `place_line_text` | Places the text collected for the line, if there is any, and starts the next run where it ends |
+| `lay_out_text` | Lays out the waiting text; what follows goes on from its end |
+| `lay_out_text_and_end_line` | Lays out the waiting text and ends the line |
+| `lay_out_text_and_end_nonempty_line` | Lays out the waiting text and ends the line unless it is empty |
+| `wrap_to_next_line_in_cell` | As wrap_to_next_line, with the pen and the indent of the table cell |
+| `place_line_text_in_cell` | As place_line_text, with the pen of the table cell |
+| `end_line_in_cell` | Ends the line in a table cell; an empty one is as high as a character |
+| `lay_out_text_in_cell` | lay_out_text in a table cell: also keeps the height of the cell's text |
+| `lay_out_text_and_end_cell_line` | lay_out_text_and_end_line in a table cell |
+| `lay_out_text_and_end_nonempty_cell_line` | lay_out_text_and_end_nonempty_line in a table cell |
 
 ### [page_size.c](page_size.c)
 
 | Function | What it does |
 |---|---|
-| `stockDrawEndpoint` | Grows the page to reach x, y |
-| `UpdateEndpoint` | Grows the page to reach x, y, and works out the scroll bars' scale; a page larger than the view gets the bar of that direction |
+| `grow_page_size_to_u16` | Grows the page to reach x, y |
+| `grow_page_size` | Grows the page to reach x, y, and works out the scroll bars' scale; a page larger than the view gets the bar of that direction |
 | `Page_IsDataPage` | True for a page whose &lt;CSV> block holds the lobby's data, which draws no form fields |
 | `Page_SetMargins` | Sets the page's margins: wide ones at the top and bottom for a page with a front label, else by its style flags |
 
@@ -97,15 +97,15 @@ Drafts that do not match the game yet: `Layout_SpreadColumns`.
 | `Layout_OpenCell` | Opens a table, row or cell of the kind (1 &lt;TABLE>, 2 &lt;TR>, 3 &lt;TH>, 4 &lt;TD>): the next of cells[], pushed on the cell stack and (measuring) linked as its ... |
 | `Layout_TableFromAttrs` | A table takes &lt;TABLE>'s attributes (measuring) |
 | `Layout_TableOrigin` | A table's origin: on the page at the pen (centred in &lt;CENTER>), or in its cell, aligned by the cell's ALIGN and VALIGN |
-| `set_TR_data_1st` | While measuring, gives a new row its number and its table's settings, &lt;TR>'s attributes and the table's width less its border and spacing |
+| `start_row_layout` | While measuring, gives a new row its number and its table's settings, &lt;TR>'s attributes and the table's width less its border and spacing |
 | `Layout_RowOrigin` | A row's origin: its table's origin and the rows so far |
-| `set_TH_TD_data_1st` | Gives a new cell the next column of its row; while measuring, also the row's settings, with &lt;TD>'s own ALIGN and VALIGN first |
+| `start_cell_layout` | Gives a new cell the next column of its row; while measuring, also the row's settings, with &lt;TD>'s own ALIGN and VALIGN first |
 | `Layout_CellSize` | A cell's size from &lt;TD WIDTH HEIGHT COLSPAN ROWSPAN> (measuring), or at least its row's height |
 | `Layout_CellOrigin` | A cell's origin in its row |
-| `set_TH_TD_disp_data` | Puts the cell pen at the cell's top left corner, with the cell's width to wrap at; on the drawing pass also works out the cell's VALIGN and ALIGN |
-| `check_upTD_rowspan` | The cell that this cell continues, or NULL: while measuring, the cell in the same column of the row above if its ROWSPAN reaches here; later the one spanPrev ... |
-| `check_rowspan2` | Opens a cell in the row for each cell above that spans into it, from above on |
-| `check_rowspan` | After the current cell opens: while a cell above spans into its place, makes it that cell's continuation and opens the next one |
+| `position_cell_pen` | Puts the cell pen at the cell's top left corner, with the cell's width to wrap at; on the drawing pass also works out the cell's VALIGN and ALIGN |
+| `find_rowspan_cell_above` | The cell that this cell continues, or NULL: while measuring, the cell in the same column of the row above if its ROWSPAN reaches here; later the one spanPrev ... |
+| `open_cells_spanned_from_above` | Opens a cell in the row for each cell above that spans into it, from above on |
+| `continue_rowspan_cells` | After the current cell opens: while a cell above spans into its place, makes it that cell's continuation and opens the next one |
 
 ### [text_and_images.c](text_and_images.c)
 
@@ -124,18 +124,10 @@ Drafts that do not match the game yet: `Layout_SpreadColumns`.
 | `Html_PushFont` | Pushes a font (&lt;FONT>, &lt;Hn>, &lt;SMALL>, &lt;BIG>): the colour and size read, or the current ones |
 | `Html_PopFont` | Pops a font (&lt;/FONT>, &lt;/Hn>, &lt;/SMALL>, &lt;/BIG>) |
 
-Drafts that do not match the game yet: `Layout_TextFull`.
-
-### [text_and_images_f1.c](text_and_images_f1.c)
-
-**File 1 only.**
-
-Drafts that do not match the game yet: `Layout_TextFull`.
-
 ### [text_before_a_tag.c](text_before_a_tag.c)
 
 | Function | What it does |
 |---|---|
-| `tagoutprintf2` | Flushes the buffered text to tagoutprintf3, holding back a last byte that is only the first half of a two-byte character so it starts the next buffer |
+| `tagoutprintf2` | Hands the text the tag parser has buffered (text, gTagParser->len bytes) on to lay_out_text to be laid out, as the parser reaches a tag |
 
 Made by `tools/signs.py`.

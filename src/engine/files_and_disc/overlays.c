@@ -38,7 +38,8 @@ extern u8 gLastNetOverlay[];     /* the network overlay last loaded (4 to 6), al
 
 s32 sprintf(char *dst, const char *fmt, ...);
 
-/* Copy a loaded overlay to where it runs and start it. */
+/* Copy a loaded overlay to where it runs and start it.
+   Both games. */
 s32 load_mwo_image_and_init(OvlHeader *h) {
     s32 size;
     u32 load;
@@ -56,7 +57,8 @@ s32 load_mwo_image_and_init(OvlHeader *h) {
     return 1;
 }
 
-/* Read a whole file from the disc into buf. */
+/* Read a whole file from the disc into buf.
+   Both games. */
 s32 read_whole_file_polled(const char *name, void *buf) {
     char path[2048];
     ADXF adxf;
@@ -73,7 +75,8 @@ s32 read_whole_file_polled(const char *name, void *buf) {
 
 /* Loads the program overlay with the given number into its slot (task.c lists the numbers). Number 0 is SUBMAIN: it
    also clears the slot records. NETDNAS (and File 2's INSDNAS) loads only while GAME doesn't cover its range, NETHTTP
-   only with NETWK. */
+   only with NETWK.
+   Both games. */
 void load_overlay(u32 ovl) {
     s8 *slot;
     void *buf;
@@ -136,16 +139,17 @@ void load_overlay(u32 ovl) {
     }
 }
 
-/* Is overlay `id` loaded in range `slot` (0: 0x540000, 1: 0x820000, 2: the network overlay last loaded)? */
+/* Is overlay `id` loaded in range `slot` (0: 0x540000, 1: 0x820000, 2: the network overlay last loaded)?
+   Both games. */
 s32 is_overlay_loaded(s32 id, s32 slot) {
     switch (slot) {
     case 0:
-        if (D_00306590.ovl54 == id) {
+        if (gOptions.ovl54 == id) {
             return 1;
         }
         break;
     case 1:
-        if (D_00306590.ovl82 == id) {
+        if (gOptions.ovl82 == id) {
             return 1;
         }
         break;
@@ -158,13 +162,15 @@ s32 is_overlay_loaded(s32 id, s32 slot) {
     return 0;
 }
 
-/* Loads overlay 4 (NETDNAS) and records it as the one to come back to. */
+/* Loads overlay 4 (NETDNAS) and records it as the one to come back to.
+   File 1 only. */
 void load_netdnas_overlay(void) {
     load_overlay(4);
     gLastNetOverlay[0] = 4;
 }
 
-/* Loads overlay 5 (NETHTTP) and records it as the one to come back to. */
+/* Loads overlay 5 (NETHTTP) and records it as the one to come back to.
+   Both games. */
 void load_overlay_5_and_record(void) {
     load_overlay(5);
     gLastNetOverlay[0] = 5;

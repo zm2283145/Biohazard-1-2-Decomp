@@ -17,15 +17,16 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
 extern s16 D_0074CC14[][3];
 extern u8 D_0074C908[][5];
-extern s16 D_24B270;
+extern s16 gSharedLoopCounter;
 void func_006D47F0(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 
-/* Same as func_00658760 with the tables D_0074CC14 and D_0074C908, after passing the motion to func_006D47F0. */
+/* Same as GMutant_SetMotion with the tables D_0074CC14 and D_0074C908, after passing the motion to func_006D47F0.
+   File 2 only. */
 void func_006C4300(Thing *t, s32 motion, u8 set, f32 start, f32 blend) {
     func_006D47F0(t, motion, set, start, blend);
     if (((DrawObjFull *)t)->unk1F2 != D_0074CC14[motion][0]) {
-        for (D_24B270 = 0; D_24B270 < t->anims->per; D_24B270++) {
-            t->layers[D_24B270].unk10[0xB] = D_0074C908[set][D_24B270];
+        for (gSharedLoopCounter = 0; gSharedLoopCounter < t->anims->per; gSharedLoopCounter++) {
+            t->layers[gSharedLoopCounter].unk10[0xB] = D_0074C908[set][gSharedLoopCounter];
         }
         initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(t, motion, blend, start);
         activate_actor_animation_track_banks(t);

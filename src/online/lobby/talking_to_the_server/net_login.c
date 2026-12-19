@@ -21,7 +21,9 @@ typedef struct {
 
 void *memcpy(void *, const void *, unsigned int);
 
-/* The server's notice 0x6131, with the account's users: event 1 for the login's callback. */
+/* _cnet_RecvFromLbs_NoticeUserId: message from the lobby server, notice user ID.
+   The server's notice 0x6131, with the account's users: event 1 for the login's callback.
+   Both games. */
 // src: MH2 0x007072D0
 // src: MH1 0x005AA690
 void _cnet_RecvFromLbs_NoticeUserId(void) {
@@ -35,7 +37,8 @@ void _cnet_RecvFromLbs_NoticeUserId(void) {
     }
 }
 
-/* The server's notice 0x6104: the login is over. */
+/* The server's notice 0x6104: the login is over.
+   Both games. */
 // src: MH2 0x00707730
 void LobbyNotify_LoginDone(void) {
     if (CnetSys_w.burst[0].state != 0) {
@@ -43,7 +46,9 @@ void LobbyNotify_LoginDone(void) {
     }
 }
 
-/* Ends the login, with event 0 for its callback. */
+/* __cnet_Login_Return: lobby client, login return.
+   Ends the login, with event 0 for its callback.
+   Both games. */
 // src: MH2 0x00707C30
 // src: MH1 0x005AADE0
 void __cnet_Login_Return(void) {
@@ -58,8 +63,10 @@ void __cnet_Login_Return(void) {
     }
 }
 
-/* The answer to request 0x614C: gathers its parts (up to 1,536 bytes each; the last is marked) and, once it is
-   whole, takes a byte and a string out of it. */
+/* _cnet_RecvFromLbs_AnswerTopInformation: message from the lobby server, answer top information.
+   The answer to request 0x614C: gathers its parts (up to 1,536 bytes each; the last is marked) and, once it is
+   whole, takes a byte and a string out of it.
+   Both games. */
 void _cnet_RecvFromLbs_AnswerTopInformation(void) {
     NetLoginInfo *info;
     u16 n;
@@ -90,9 +97,11 @@ void _cnet_RecvFromLbs_AnswerTopInformation(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* The server's request 0x6105 during the login: gathers its parts as above and, once it is whole, takes a byte, a
+/* _cnet_RecvFromLbs_RequestWarningMessage: message from the lobby server, request warning message.
+   The server's request 0x6105 during the login: gathers its parts as above and, once it is whole, takes a byte, a
    halfword and two strings out of it, the second over the first; then event 4 for the login's callback.
-   match: n is built in three statements; as one expression it is computed in other registers. */
+   match: n is built in three statements; as one expression it is computed in other registers.
+   Both games. */
 void _cnet_RecvFromLbs_RequestWarningMessage(void) {
     NetLoginNotice *notice;
     u16 n;

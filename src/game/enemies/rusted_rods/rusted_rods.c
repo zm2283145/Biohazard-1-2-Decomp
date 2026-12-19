@@ -1,5 +1,7 @@
 /* BOTH GAMES | game > enemies > rusted rods > rusted_rods.c */
-/* Cluster of rusted steel rods (type 56). */
+/* Cluster of rusted steel rods (type 56): rods that another thing (the one named by D_0023BE58) spawns.
+   RustedRods_Update runs
+   them each frame; the step tables are run by RustedRods_RunFirstStepTable and the second step table. */
 
 #include "common.h"
 #include "ver.h"
@@ -16,7 +18,11 @@
 #include "options.h"
 #include "camera.h"
 #include "talkcond.h"
-#include "rusted_rods.h"
+
+extern void (*D_006D5B70[])(Thing *t);
+extern DrawObjFull *D_0023BF98;
+extern DrawObjFull *D_0023BE58;
+void RustedRods_SendActionOnline(Thing *t);
 
 /* The two variant numbers of an actor. */
 typedef struct {
@@ -24,36 +30,41 @@ typedef struct {
     u8 variantA;
     u8 variantB;
 } VariantView;
+extern s32 D_0023A7F4[];
+void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(DrawObjFull *o, s32 bank,
+                                                                                         s32 slot, f32 start);
+void activate_actor_animation_track_banks(DrawObjFull *o);
+extern void (*D_0023A808[1])(DrawObjFull *o);
+extern void (*D_0023A80C[1])(DrawObjFull *o);
 
-/* match: s32 avoids sign shifts on RustedRods_FallAndStrike */
-s32 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
-
-/* When the current actor (D_0023BF98) is a thing of kind 0x13, sets the flags of t, runs the handler for its current
-   action and passes its event on to the other players. */
-void func_0055EAB0(Thing *t) {
+/* When the thing that spawned the rods is a thing of the right kind, sets the rods' flags, runs the handler for
+   their current action and passes the event on to the other players.
+   Both games. */
+void RustedRods_Update(Thing *t) {
     DrawObjFull *p;
 
     if ((D_0023BE58 = D_0023BF98) != NULL) {
         p = D_0023BE58;
         if (p->type == 2 && p->kind == 0x13) {
             if (t->unk4 == 0) {
-                t->unkC94 |= 4;
+                t->enemyFlags |= 4;
             }
-            t->unkC94 |= 0x100;
-            t->unk54A = 0x17;
-            t->unkBA5 = 1;
-            t->unkC36 = 0;
-            t->unkC94 |= 0x201;
+            t->enemyFlags |= 0x100;
+            t->moveFlags = 0x17;
+            t->noFloor = 1;
+            t->tellOthers = 0;
+            t->enemyFlags |= 0x201;
             D_006D5B70[t->act[0]](t);
-            func_0055F430(t);
+            RustedRods_SendActionOnline(t);
         }
     }
 }
 
-/* Sets up an actor spawned from another one (D_0023BE58): when its first byte is 0 it shows with the shared motion
-   setup; otherwise it is hidden, turned to its own angles with the first angle set to -0x2000, given a random pair
-   of variant numbers and the motion bank 1, and takes the parent's flags and byte values. */
-void init_actor_variant_placement(DrawObjFull *o) {
+/* Sets up a rod spawned from another thing: it is shown with the shared motion setup, or hidden, turned to its own
+   angles, given random variant numbers and the parent's flags.
+   Both games. */
+void RustedRods_SetUpFromParent(DrawObjFull *o) {
     if (o->unk4[0] == 0) {
         o->act[0] = 1;
         o->visible = 1;
@@ -73,11 +84,14 @@ void init_actor_variant_placement(DrawObjFull *o) {
         o->unk554[0] = D_0023BE58->unk554[0];
         o->unk31[2] = D_0023BE58->unk31[2];
     }
-    *((u8 *)&o->unkBA0 + 1) = *((u8 *)&D_0023BE58->unkBA0 + 1);
+    *((u8 *)&o->status + 1) = *((u8 *)&D_0023BE58->status + 1);
 }
 
-/* Runs the actor's step from D_0023A808 while the actor D_0023BE58 is shown; otherwise hides it and starts action 5. */
-void func_0055EC70(DrawObjFull *o) {
+/* NOT USED BY FILE 2: its own is in game/enemies/rusted_rods/rusted_rods_f2.c. */
+/* Runs the step of the first step table while the thing that spawned the rods is shown; otherwise hides the rods
+   and starts action 5.
+   File 1 only. */
+void RustedRods_RunFirstStepTable(DrawObjFull *o) {
     if (D_0023BE58->visible == 0) {
         o->act[0] = 5;
         o->visible = 0;
@@ -86,62 +100,16 @@ void func_0055EC70(DrawObjFull *o) {
     }
 }
 
-/* Enters action 4 when Queen Leech does, or switches to and advances the rod motion matching Queen Leech's frame. */
-void RustedRods_SyncMotion(DrawObjFull *o) {
-    Thing *t = (Thing *)o;
-
-    if (D_0023BE58->act[0] == 4) {
-        o->act[0] = 4;
-        o->act[1] = 0;
-        o->act[2] = 0;
-        o->act[3] = 0;
-    }
-    switch ((u8)func_0055F500(o)) {
-    case 0:
-        if (o->motionTracks[0].motion != 0x64) {
-            initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(o, 0, 10, 0.0f);
-            activate_actor_animation_track_banks(o);
-            return;
-        }
-        break;
-    case 2:
-        if (o->motionTracks[0].motion != 0x71) {
-            initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(o, 2, 10, 0.0f);
-            activate_actor_animation_track_banks(o);
-            return;
-        }
-        break;
-    case 3:
-        if (o->motionTracks[0].motion != 0x6F) {
-            initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(o, 3, 10, 0.0f);
-            activate_actor_animation_track_banks(o);
-            return;
-        }
-        break;
-    case 4:
-        if (o->motionTracks[0].motion != 0x70) {
-            initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(o, 4, 0, 0.0f);
-            activate_actor_animation_track_banks(o);
-            return;
-        }
-        break;
-    case 5:
-        if (o->motionTracks[0].motion != 0x72) {
-            initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(o, 5, 0, 0.0f);
-            activate_actor_animation_track_banks(o);
-            return;
-        }
-        break;
-    }
-    tick_actor_animation_tracks_candidate(o, D_006F4DC0[t->speedRow].speed);
-}
-
-/* Hides the actor. */
-void func_0055EF10(DrawObjFull *o) {
+/* NOT USED BY FILE 2: its own is in game/enemies/rusted_rods/rusted_rods_f2.c. */
+/* Hides the rods.
+   File 1 only. */
+void RustedRods_Hide(DrawObjFull *o) {
     o->visible = 0;
 }
 
-/* The same with the steps in D_0023A80C. */
+/* Runs the step of the second step table while the thing that spawned the rods is shown; otherwise hides the rods
+   and starts action 5.
+   File 1 only. */
 void func_0055EF20(DrawObjFull *o) {
     if (D_0023BE58->visible == 0) {
         o->act[0] = 5;
@@ -149,52 +117,4 @@ void func_0055EF20(DrawObjFull *o) {
     } else {
         D_0023A80C[o->act[1]](o);
     }
-}
-
-/* Counts down, drops a visible rod cluster with hit collision 0x48 and landing sound while Queen Leech stays in phase
-   1, then hides it again in action 3. */
-void RustedRods_FallAndStrike(DrawObjFull *o) {
-    RodsCluster *v = (RodsCluster *)o;
-    RodsCluster *owner = (RodsCluster *)D_0023BE58;
-
-    if (owner->step3Phase != 1 || D_0023BE58->act[0] == 4) {
-        o->act[0] = 3;
-        o->visible = 0;
-        o->contactFlags |= 1;
-        return;
-    }
-    switch (o->act[2]) {
-    case 0xFF:
-        o->act[2] = 0;
-        /* fall through */
-    case 0:
-        o->act[2] = 1;
-        o->timer0 = 60 / D_0023BF7C;
-        v->step = 0;
-        break;
-    case 1:
-        if (--o->timer0 <= 0) {
-            o->act[2]++;
-            o->visible = 1;
-            initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(o, 1, 0, 0.0f);
-            v->step = 1;
-            v->timer = 10 / D_0023BF7C;
-        }
-        break;
-    case 2:
-        tick_actor_animation_tracks_candidate(o, 1.0f);
-        if (crossing_gated_collision_flag_and_descriptor_update_candidate(2, o, 0, 0x48, 1.0f) != 0) {
-            o->act[2]++;
-        }
-        break;
-    case 3:
-        crossing_gated_actor_audio_variant_with_global_parity_or_rng_candidate(4, o, 0, 1, 1.0f);
-        if (tick_actor_animation_tracks_candidate(o, 1.0f) != 0) {
-            o->act[0] = 3;
-            o->visible = 0;
-            o->contactFlags |= 1;
-        }
-        break;
-    }
-    func_0055F130((LandingFx *)o);
 }

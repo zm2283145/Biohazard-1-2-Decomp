@@ -8,11 +8,11 @@
 
 void plplInit(s32 count, u32 *items);   /* ordering_table.c */
 
-extern u32 D_002FAAE0[0xA0];
+extern u32 gDrawCallbackBuckets[0xA0];
 extern u8 D_0023BB7C;
-extern u16 *D_0023BB70;          /* top of the id stack */
-extern DrawCb D_002F8AE0[0x100]; /* the callbacks; the id stack grows down from here */
-extern s16 D_0023BB78;           /* ids on the stack */
+extern u16 *gCallbackIdTop;          /* top of the id stack */
+extern DrawCb gDrawCallbackPool[0x100]; /* the callbacks; the id stack grows down from here */
+extern s16 gCallbackIdCount;           /* ids on the stack */
 
 extern s32 D_0023BB30;           /* per-frame callbacks registered */
 extern void (*D_0029B0D0[])(void);
@@ -20,34 +20,38 @@ extern s16 D_0023BB74;
 u32 plplNext(u32 *list);  /* ordering_table.c */
 void plplAdd(u32 *item, u32 *list);  /* ordering_table.c */
 extern f32 D_00239CD0;
-DrawCb *take_callback_from_pool(void);
-void return_callback_to_pool(void);
-void insert_callback_by_distance(DrawCb *e, u32 *head);
+DrawCb *DrawCb_Take(void);
+void DrawCb_Return(void);
+void DrawCb_InsertByDistance(DrawCb *e, u32 *head);
 
 typedef struct {
     f32 v[4];
 } F4;
 
-/* Fills the free list of 0x100 callback ids (from 0xFF down) and starts the pool. */
-void func_001B1360(void) {
+/* DrawCb_Init: draw callback, set up.
+   Fills the free list of 0x100 callback ids (from 0xFF down) and starts the pool.
+   Both games. */
+void DrawCb_Init(void) {
     s32 id;
     s32 i;
 
-    plplInit(0xA0, D_002FAAE0);
+    plplInit(0xA0, gDrawCallbackBuckets);
     D_0023BB7C = 1;
-    D_0023BB70 = (u16 *)D_002F8AE0;
+    gCallbackIdTop = (u16 *)gDrawCallbackPool;
     for (id = 255, i = 0; i < 256; i++, id--) {
-        *--D_0023BB70 = id;
+        *--gCallbackIdTop = id;
     }
-    D_0023BB78 = 0x100;
+    gCallbackIdCount = 0x100;
 }
 
-/* Resets the callback pool, then runs every registered render callback. */
-void reset_render_work_run_callbacks(void) {
+/* DrawCb_ResetAndRun: draw callback, reset and run.
+   Resets the callback pool, then runs every registered render callback.
+   Both games. */
+void DrawCb_ResetAndRun(void) {
     void (**cb)(void);
     s32 n;
 
-    func_001B1360();
+    DrawCb_Init();
     n = D_0023BB30;
     cb = D_0029B0D0;
     while (n != 0) {
@@ -57,72 +61,82 @@ void reset_render_work_run_callbacks(void) {
     }
 }
 
-/* Fills the free list of callback ids as func_001B1360 does, and clears the callbacks.
-   @bug: it clears the first callback 256 times and leaves the other 255 as they were. */
-void func_001B13D0(void) {
+/* DrawCb_Reset: draw callback, reset.
+   Fills the free list of callback ids as DrawCb_Init does, and clears the callbacks.
+   @bug: it clears the first callback 256 times and leaves the other 255 as they were.
+   Both games. */
+void DrawCb_Reset(void) {
     s32 i;
     u16 id;
 
     for (i = 0; i < 256; i++) {
-        memset(D_002F8AE0, 0, sizeof(DrawCb));
+        memset(gDrawCallbackPool, 0, sizeof(DrawCb));
     }
-    D_0023BB70 = (u16 *)D_002F8AE0;
+    gCallbackIdTop = (u16 *)gDrawCallbackPool;
     for (id = 255, i = 0; i < 256; i++, id--) {
-        *--D_0023BB70 = id;
+        *--gCallbackIdTop = id;
     }
     D_0023BB74 = 0;
-    D_0023BB78 = 0x100;
+    gCallbackIdCount = 0x100;
 }
 
-/* Depth-sorted draw callbacks: 0xA0 buckets threaded into one list (D_002FAAE0); an entry is
+/* Depth-sorted draw callbacks: 0xA0 buckets threaded into one list (gDrawCallbackBuckets); an entry is
    linked in after its bucket (plplAdd), so walking the list visits them far to near. */
 
-/* Queues fn(arg) in bucket 0x9F - depth: depth, or -1 when depth is 0x100 or more or the pool is empty.
-   @bug: depths 0xA0-0xFF pass the check and index before the buckets. */
-s32 enqueue_callback_work_by_explicit_order(void *fn, void *arg, s32 depth) {
+/* DrawCb_AddByDepth: draw callback, add by depth.
+   Queues fn(arg) in bucket 0x9F - depth: depth, or -1 when depth is 0x100 or more or the pool is empty.
+   @bug: depths 0xA0-0xFF pass the check and index before the buckets.
+   Both games. */
+s32 DrawCb_AddByDepth(void *fn, void *arg, s32 depth) {
     DrawCb *e;
 
-    if ((e = take_callback_from_pool()) == NULL) {
+    if ((e = DrawCb_Take()) == NULL) {
         return -1;
     }
     if (depth >= 0x100) {
-        return_callback_to_pool();
+        DrawCb_Return();
         return -1;
     }
     e->fn = (void (*)(DrawCb *))fn;
     e->arg = arg;
     e->depth = depth;
     e->pos[2] = D_00239CD0;
-    plplAdd((u32 *)e, &D_002FAAE0[0x9F - depth]);
+    plplAdd((u32 *)e, &gDrawCallbackBuckets[0x9F - depth]);
     return depth;
 }
 
-/* Queues fn(arg) at distance dist (0 to 50000) from the camera: its bucket, or -1. */
-s32 enqueue_callback_by_distance(void *fn, void *arg, f32 dist) {
+/* DrawCb_AddByDistance: draw callback, add by distance.
+   Queues fn(arg) at distance dist (0 to 50000) from the camera. Returns its depth 0-128 (a share of 128 of the range),
+   or -1 when dist is over 50000 or the pool is empty.
+   @bug: a distance of exactly 50000 gives depth 128, so its bucket (127 - depth) is -1, the word before the buckets.
+   Both games. */
+s32 DrawCb_AddByDistance(void *fn, void *arg, f32 dist) {
     DrawCb *e;
     s32 far = 50000;
 
-    if ((e = take_callback_from_pool()) == NULL) {
+    if ((e = DrawCb_Take()) == NULL) {
         return -1;
     }
     if (dist < 0.0f) {
         dist = 0.0f;
     }
     if (!(dist <= (f32)far)) {
-        return_callback_to_pool();
+        DrawCb_Return();
         return -1;
     }
     e->fn = (void (*)(DrawCb *))fn;
     e->arg = arg;
     e->pos[2] = dist;
     e->depth = 128.0f * (dist / (f32)far);
-    insert_callback_by_distance(e, &D_002FAAE0[127 - e->depth]);
+    DrawCb_InsertByDistance(e, &gDrawCallbackBuckets[127 - e->depth]);
     return e->depth;
 }
 
-/* Runs this frame's draw callbacks. */
-void drain_ordering_table_callback_work(void) {
-    u32 p = (u32)D_002FAAE0;
+/* DrawCb_RunFrame: draw callback, run frame.
+   Runs this frame's draw callbacks.
+   Both games. */
+void DrawCb_RunFrame(void) {
+    u32 p = (u32)gDrawCallbackBuckets;
 
     for (;;) {
         p = plplNext(&p);
@@ -133,31 +147,38 @@ void drain_ordering_table_callback_work(void) {
     }
 }
 
-/* Takes a callback from the pool (cleared), NULL when none is left. */
-DrawCb *take_callback_from_pool(void) {
+/* DrawCb_Take: draw callback, take.
+   Takes a callback from the pool (cleared), NULL when none is left.
+   Both games. */
+DrawCb *DrawCb_Take(void) {
     DrawCb *e;
     u16 id;
 
-    if (D_0023BB78 == 0) {
+    if (gCallbackIdCount == 0) {
         return NULL;
     }
-    id = *D_0023BB70++;
-    D_0023BB78--;
-    e = &D_002F8AE0[id];
+    id = *gCallbackIdTop++;
+    gCallbackIdCount--;
+    e = &gDrawCallbackPool[id];
     memset(e, 0, sizeof(DrawCb));
     return e;
 }
 
-/* Gives back the one just taken. */
-void return_callback_to_pool(void) {
-    if (D_0023BB78 < 0x100) {
-        D_0023BB70--;
-        D_0023BB78++;
+/* DrawCb_Return: draw callback, return.
+   Gives back the callback just taken: it steps the id stack back, so only the latest take can be returned.
+   Both games. */
+void DrawCb_Return(void) {
+    if (gCallbackIdCount < 0x100) {
+        gCallbackIdTop--;
+        gCallbackIdCount++;
     }
 }
 
-/* Links e into the list at head, before the first farther-or-equal one. */
-void insert_callback_by_distance(DrawCb *e, u32 *head) {
+/* DrawCb_InsertByDistance: draw callback, insert by distance.
+   Links e into the list at head, before the first entry that is nearer than it or as near (the list runs far to
+   near).
+   Both games. */
+void DrawCb_InsertByDistance(DrawCb *e, u32 *head) {
     u32 t;
     DrawCb *n;
 
@@ -178,21 +199,24 @@ void insert_callback_by_distance(DrawCb *e, u32 *head) {
     }
 }
 
-/* Queues fn(arg) to be drawn back to front by the distance of pos from the camera (within
-   50000): its bucket, or -1. */
-s32 enqueue_callback_work_by_camera_distance(void *fn, void *arg, f32 *pos) {
+/* DrawCb_AddByCameraDistance: draw callback, add by camera distance.
+   Queues fn(arg) to be drawn back to front by the distance of pos from the camera (within 50000). Returns its depth
+   0-128, or -1 when it is over 50000 away or the pool is empty.
+   @bug: a distance of exactly 50000 gives depth 128 and a bucket of -1, as the by-distance queue above does.
+   Both games. */
+s32 DrawCb_AddByCameraDistance(void *fn, void *arg, f32 *pos) {
     F4 d;
     f32 c[3];
     f32 p[3];
     DrawCb *e;
     s32 far = 50000;
 
-    if ((e = take_callback_from_pool()) == NULL) {
+    if ((e = DrawCb_Take()) == NULL) {
         return -1;
     }
-    c[0] = D_00306320.pos.x;
-    c[1] = D_00306320.pos.y;
-    c[2] = D_00306320.pos.z;
+    c[0] = gCamera.pos.x;
+    c[1] = gCamera.pos.y;
+    c[2] = gCamera.pos.z;
     p[0] = pos[0];
     p[1] = pos[1];
     p[2] = pos[2];
@@ -201,13 +225,13 @@ s32 enqueue_callback_work_by_camera_distance(void *fn, void *arg, f32 *pos) {
         d.v[2] = 0.0f;
     }
     if (!(d.v[2] <= (f32)far)) {
-        return_callback_to_pool();
+        DrawCb_Return();
         return -1;
     }
     e->fn = (void (*)(DrawCb *))fn;
     e->arg = arg;
     *(F4 *)e->pos = d;
     e->depth = 128.0f * (d.v[2] / (f32)far);
-    insert_callback_by_distance(e, &D_002FAAE0[127 - e->depth]);
+    DrawCb_InsertByDistance(e, &gDrawCallbackBuckets[127 - e->depth]);
     return e->depth;
 }

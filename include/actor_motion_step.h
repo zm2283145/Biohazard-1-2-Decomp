@@ -86,7 +86,7 @@ typedef struct {
 
 extern BreathKey D_006D75A0[];
 extern BreathKey D_006D75D0[];
-extern f32 D_00239CE4;
+extern f32 kTinyX;
 extern f32 D_00239CF0;
 extern f32 D_00239D80;
 extern s16 D_0023A800[4];
@@ -100,7 +100,7 @@ extern f32 D_007081F8[];
 
 typedef struct NpcCycle NpcCycle;
 
-void publish_actor_pending_interaction_code_candidate(DrawObjFull *o, u8 code);
+void Actor_QueueReaction(DrawObjFull *o, u8 code);
 s32 Npc_GetLifeState(Npc *n);
 void route_actor_command_transition_result_or_retry_related_record_candidate(Npc *o);
 void tick_actor_related_record_retry_sequence_candidate(Npc *n, NpcCycle *b);

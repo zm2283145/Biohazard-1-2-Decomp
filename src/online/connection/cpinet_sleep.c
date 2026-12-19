@@ -16,14 +16,17 @@ int CancelWakeupThread();
 void interrupt_wakeup_thread_or_defer_current_thread_candidate(int thread);
 
 
-/* The alarm handler: wakes the thread whose id arg points to. */
+/* The alarm handler: wakes the thread whose id arg points to.
+   Both games. */
 // src: MH1 0x002378D0
 void al_cbfunc(int alarm, unsigned short ticks, int *arg) {
     interrupt_wakeup_thread_or_defer_current_thread_candidate(*arg);
     SYNC_EI();
 }
 
-/* Sleeps for ms ticks of the alarm clock; al_cbfunc wakes the thread. */
+/* CpInetDelayThread: network layer, delay thread.
+   Sleeps for ms ticks of the alarm clock; al_cbfunc wakes the thread.
+   Both games. */
 // src: MH1 0x00237900
 void CpInetDelayThread(int ms) {
     int id;

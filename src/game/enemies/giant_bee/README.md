@@ -18,15 +18,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GiantBee_DieInAir` | Action 3, step 10 |
 | `GiantBee_TakeHit` | Answers a hit, starts the hurt or death reaction, and marks its enemy set dead when killed |
 
-### [contact.c](contact.c)
-
-| Function | What it does |
-|---|---|
-| `func_006A9F50` |  |
-| `select_actor_6c_contact_action_from_route_and_response_policy_candidate` |  |
-| `func_006A8750` |  |
-| `run_actor_6c_six_phase_floor_descent_or_short_delay_reaction_candidate` |  |
-
 ### [flight.c](flight.c)
 
 | Function | What it does |
@@ -39,32 +30,47 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `wait_actor_6c_motion_zero_cycles` | Plays motion 0 a number of times |
-| `walk_actor_6c_until_timer_route_policy` | Moves the actor in motion 1, steering it off floors, ceilings and walls, until its wait ends or a target appears |
-| `play_actor_6c_motion_two_to_frame_48` | Plays motion 2 and, from frame 48, moves the actor to action 1, substate 4 |
-| `play_actor_6c_mode_three_motion` | Plays motion 3, then turns the actor around and sends it to action 1, substate 4 when the animation ends |
-| `play_actor_6c_alternate_shape_motion_then_enter_alignment_one_candidate` | Plays motion 5 holding the pose, then saves its state and builds the alignment quaternion when the motion ends |
-| `rotate_actor_6c_yaw_by_signed_100` | Plays motion 1 while turning the actor 0x100 units a frame to one side, then saves its state when its wait ends |
-| `wait_actor_6c_policy` | Holds motion 2 from frame 48; when the wait is over and a target is in reach, waits 10 frames per unit of byte 0xBB1 and goes to the next action |
-| `play_actor_6c_motion_zero` | Plays motion 0, counts down the actor's wait and chooses its path action when a target appears |
-| `func_00694C90` | Flies the actor up or down 8 units a frame in motion 8 to 150 units above the height D_006FC1EC, plays motion 0x17 and saves its state |
-| `func_00694E10` | Hovers in motion 2 around the point D_006FC1E8: turns toward it, moves 5 units a frame up or down to stay 200 to 250 above its height and, when the wait runs ... |
-| `func_00695640` | Runs the handler for the actor's current substate |
-| `mark_actor_6c_record_reaction_bit` | Sets bit 4 of byte 0x45 of the actor's enemy set and runs the handler for its current substate |
-| `func_00695D10` | Plays motions 0x12 and 0x13 one after the other, then moves the actor on |
-| `play_actor_6c_motions_12_13` | Plays motions 0x12 and 0x13 one after the other, then moves the actor to action 3, substate 6 |
-| `play_actor_6c_motion_e_with_floor_clamp` | Plays motion 0xE, keeps the actor from sinking below the floor height, and moves it to action 1, substate 4 when the animation ends |
-| `play_actor_6c_motion_15_and_return` | Plays motion 0x15, then returns the actor to its state when the animation ends |
-| `dispatch_actor_6c_fade_secondary` | Sets the actor's flags, puts 0xFF in its byte 0x32 and runs the handler for its current substate |
-| `func_00696AA0` | Fades the actor out: holds motion 0x14 for 20 frames, then lowers its colour by 8 a frame and hides it |
-| `func_00696F70` | Hides the actor until byte 0x2E of its enemy set is set, then moves it to action 1, substate 9 with the set's seconds to wait |
-| `func_00697360` | Runs the handler for the actor's current substate |
-| `func_00697380` | Shows the actor in white, 400 units above the height at D_006FC1EC, and puts it in action 1, substate 0xD |
-| `save_actor_6c_state` | Saves the actor's action and substate, resets the rest and runs the handler for its variant |
-| `func_00697430` | Picks the actor's next mode (at random unless it came from certain states), puts it in action 1 and sets its timers |
-| `choose_actor_6c_primary_one_secondary_e` | Puts the actor in action 1, substate 0xE and resets its timers |
-| `ensure_actor_6c_motion_without_blend` | Starts the given motion without a blend when it is not playing already, then ticks the animation |
-| `calculate_actor_6c_target_heading` | Returns the heading from the actor to a point: in the world on the floor (mode 0), else in the frame turned by the rotation from the actor's surface to the ... |
+| `GiantBee_IdleStep` | Action 1, step 0: idles for a number of cycles |
+| `GiantBee_WalkAboutStep` | Action 1, step 1: walks about, steering clear of floors, ceilings and walls, until its wait ends (then it picks another idle action) or a target comes into ... |
+| `GiantBee_TakeOffStep` | Action 1, step 2: takes off: plays the take-off motion and, from its frame 48, starts flying (action 1, step 4) |
+| `GiantBee_TakeOffFromWallStep` | Action 1, step 3: takes off from a wall, plays its turn motion, then turns half way round and starts flying (action 1, step 4) when the motion ends |
+| `adjust_pursuit_height` | Raises or lowers the bee toward its target: below the ceiling when it flies (unkBA7), else clear of the floor and of the target |
+| `GiantBee_ChaseTarget` | Action 1, step 4: flies after its target, turning toward it and bobbing up and down, until it loses the target or its time runs out |
+| `descend_to_floor` | Lowers the bee 5 units, not below the floor of the room |
+| `GiantBee_Descend` | Action 1, step 6: moves forward while sinking, plays its landing motion near the floor, or turns onto a wall it meets on the way |
+| `GiantBee_EmergeOntoWallStep` | Plays motion 5, then puts the bee on a wall (clinging to it) and starts action 1, step 0 |
+| `GiantBee_TurnInPlaceStep` | Action 1, step 8: walks on the spot while turning to one side (which side is set by its timer) until its wait ends, then picks another idle action |
+| `GiantBee_WaitUnhittableStep` | Holds its pose where it hangs, unhittable, until its wait ends and a target is in reach; then waits ten frames for each unit of its set's wait setting and ... |
+| `GiantBee_StandStep` | Plays its standing motion and counts down its wait; once the wait is over and a target is in reach, picks how to go for it |
+| `GiantBee_FlyToPointHeightStep` | Action 1, step 13: flies up or down, 8 units a frame, to 150 units above the height of the point the bees of type 1 hover near, then plays one more motion and ... |
+| `GiantBee_HoverNearPointStep` | Action 1, step 14: hovers near the point this type of bee stays by: turns toward it, keeps 200 to 250 units above its height, and when the wait runs out ... |
+| `GiantBee_Attack` | Action 2, attacking: runs the attack step the bee is in |
+| `GiantBee_Hurt` | Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte (meaning not known) and runs the hurt step it is in |
+| `GiantBee_FallAndLandStep` | Plays its fall motion and then its landing motion, then goes to action 3, step 6 |
+| `GiantBee_FallAndLandStepCopy` | An exact second copy of the fall-and-land step, reached from another entry of the original's step tables |
+| `GiantBee_FlinchInAirStep` | Flinches in the air without sinking below the floor of the room, then flies on (action 1, step 4) |
+| `GiantBee_StaggerStep` | Staggers with one motion, then flies on (action 1, step 4) |
+| `GiantBee_Down` | Action 4, being down: makes the bee unhittable and runs the step it is in |
+| `GiantBee_FadeAwayStep` | Fades the bee out: holds one motion for 20 frames, then darkens it by 8 a frame until it is gone and hides it |
+| `GiantBee_Respawn` | Fades the bee out, waits hidden until the room's respawn record can place it again, then brings it back at full health at the place and in the step that record ... |
+| `GiantBee_WaitToAppearStep` | Action 5, step 2: hides the bee until its enemy set's `released` flag is set, then moves it to action 1, step 9 with the set's seconds to wait |
+| `GiantBee_Respawned` | Action 10 (set by the respawn step): runs the step the bee is in |
+| `GiantBee_ReturnFromAboveStep` | Shows the bee in white, 400 units above the height of the point the bees of type 1 hover near, and puts it in action 1, step 13 |
+| `GiantBee_ChooseIdle` | Remembers the action it was in and chooses its next idle action, the way its type does |
+| `GiantBee_PickNextMove` | Chooses its next idle step (from walls and ceilings always step 0; otherwise at random step 0, 1 or 8), starts action 1 there and sets its timers |
+| `GiantBee_StartHover` | Starts action 1, step 14 (hovering near its point) and sets its timers |
+| `GiantBee_PlayMotionNoBlend` | Starts a motion without blending when it is not playing yet, then runs the animation for the frame |
+| `GiantBee_SteerOffSurface` | Turns the bee aside when its path would leave the range between floor and ceiling or meet a wall |
+| `save_surface_turn` | Remembers what the bee was doing and starts action 1, step 7 (turning onto another surface) |
+| `start_surface_turn` | As save_surface_turn, at the given sub-step |
+| `GiantBee_FollowSurfaceEdge` | Follows the surface the bee clings to round a corner, or goes back to the last place that held it |
+| `turn_onto_wall` | Puts the bee on the wall it touched: turns it to face along it (turned half way round when it hangs on a ceiling and the wall runs across its normal), stands ... |
+| `GiantBee_TurnOntoWall` | Looks a short way ahead along its path and turns the bee onto a wall it meets there |
+| `GiantBee_FindWall` | Looks for a wall around the bee with four sideways probes and returns the turn toward the nearest one, with the wall's normal and the point where the probe hit ... |
+| `surface_rotation` | Turns the matrix m by the bee's yaw and then by its alignment to the surface it holds on to |
+| `apply_root_motion` | Moves the bee by the root motion of its animation, turned by m and scaled as the bee is |
+| `GiantBee_MoveByMotion` | Moves the bee by the movement its motion gives this frame, tilted to the wall or ceiling it clings to |
+| `GiantBee_GetYawToPoint` | Returns the heading from the bee to a point: in the world when the bee is on the floor, otherwise in the frame turned to the surface it clings to |
 
 ### [giant_bee_f1.c](giant_bee_f1.c)
 
@@ -72,20 +78,22 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `evaluate_actor_6c_primary_one_policy` | Action 1 |
-| `func_00694B70` | Action 1, step 12 |
-| `func_00696270` | Action 3, step 7 |
-| `func_00696450` | Action 3, step 8 |
-| `func_00696620` | Action 3, step 9 |
-| `play_actor_6c_motion_15` | Action 4, step 1 |
-| `dispatch_actor_6c_secondary_restore` | Action 5 |
-| `hide_actor_6c_and_set_restore_flags` | Action 5, steps 0 and 1 |
-| `start_surface_alignment` | Action 5, step 3 |
-| `enter_surface_alignment_wait` | Action 5, step 4 |
-| `choose_actor_6c_path_action` | Starts the way to its target: action 1, step 3 from a wall, else step 2 |
-| `select_actor_6c_variant_contact_action_after_peer_policy_gate_candidate` | Picks the next action of a bee that stays near one point (unk4 is 1): attacks a target in reach, at random in one of two ways, unless that is a player in a ... |
-| `variant_e_transition_field_reads` | Does nothing: what is left of it only reads t->act[2] |
-| `select_hit_reaction` | Starts action 3 at the step for a hit it survives, by what it holds on to and, on the floor or in the air, how hard the hit was (parts2[0], 0 to 2) |
+| `GiantBee_Move` | Action 1, moving about: updates how interested the bee is in each player, then runs the step it is in |
+| `GiantBee_DescendAndWatchStep` | Action 1, step 12: lets itself down, 10 a frame, until its wait is over and it sees a target |
+| `GiantBee_SinkToFloor` | The giant bee sinks to the floor and lands, or waits briefly when there is no floor below it |
+| `GiantBee_FallFromWallStep` | Action 3, step 7: is hit on a wall: lets go of it (motion 0x11), drops to the floor and lands (motion 0x13), then goes to action 4: step 1 alive, else step 0, ... |
+| `GiantBee_FallFromCeilingStep` | Action 3, step 8: is hit on the ceiling: lets go (motion 4), turns over, drops to the floor and lands (motion 0x13), then goes to action 4 as after step 7 |
+| `GiantBee_DieOnFloorStep` | Action 3, step 9: dies on the floor: plays motions 0x12, 0x13 and 0x16, then goes to action 4, step 0, or step 2 when unk43[1] of its enemy set is 1 (meaning ... |
+| `GiantBee_GetUpStep` | Action 4, step 1: gets up with one motion, then picks an idle action |
+| `GiantBee_Hidden` | Action 5, hidden until its set releases it: runs the step it is in, then sets bit 0x100 of its enemy flags (meaning not known) |
+| `GiantBee_StayHidden` | Action 5, steps 0 and 1 |
+| `GiantBee_AppearOnWallNowStep` | Action 5, step 3: stays hidden until its set releases it, then appears on the nearest wall and goes to action 1, step 10; with no wall near, to action 1, step 0 |
+| `GiantBee_AppearOnWallStep` | Action 5, step 4: stays hidden until its set releases it and the set's wait is over, then appears on the nearest wall and goes to action 1, step 12; with no ... |
+| `GiantBee_StartApproach` | Starts the way to its target: action 1, step 3 from a wall, otherwise step 2; idles instead when the target holds too little of its interest |
+| `GiantBee_PickAttackOrMove` | Chooses what to do once its target is in reach: keep moving, or attack in one of two ways; keeps moving when the target holds too little of its interest |
+| `GiantBee_PickAttackNearPoint` | Chooses the next action of the bee type that stays near one point: attacks a target in reach in one of two ways (not a player in a state it leaves alone), ... |
+| `GiantBee_ReadStepOnly` | Does nothing: all that is left of it is a read of the bee's step |
+| `GiantBee_StartHitReaction` | Starts action 3 at the step for a hit it survives, by what the bee clings to and, on the floor or in the air, by how hard the hit was |
 
 ### [giant_bee_f2.c](giant_bee_f2.c)
 
@@ -93,113 +101,103 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `func_00694B70` | Action 1, step 12 |
-| `func_006A8960` | Remembers the height of the kind 0x81 floor below a falling bee, and in unkC whether there is one |
-| `func_006A89E0` | Plays sound 0xD once when the bee reaches the floor func_006A8960 found |
-| `func_00696620` | Action 3, step 9 |
-| `func_006A94F0` | Action 4, step 1 |
-| `func_006A97D0` | Action 5 |
-| `func_006A9820` | Action 5, steps 0 and 1 |
-| `func_006A9AC0` | Action 5, step 4 |
-| `choose_actor_6c_path_action` | Starts the way to its target: action 1, step 3 from a wall, else step 2 |
-| `func_006ABD90` | Builds its tilt from the surface it holds on to and moves it for this frame |
+| `GiantBee_DescendAndWatchStep` | Action 1, step 12: lets itself down, 10 a frame, until its wait is over and it sees a target |
+| `GiantBee_SinkToFloor` | The giant bee sinks to the floor and lands, or waits briefly when there is no floor below it; File 2 also notes the floor it lands on, for the landing sound |
+| `GiantBee_NoteWaterBelow` | Remembers the height of the water below a falling bee, and whether there is any, for the landing sound |
+| `GiantBee_PlaySplashSound` | Plays a sound once when the falling bee reaches the water level found by GiantBee_NoteWaterBelow |
+| `GiantBee_DieOnFloorStep` | Action 3, step 9: dies on the floor: plays motions 0x12, 0x13 and 0x16, then goes to action 4, step 0, or step 2 when unk43[1] of its enemy set is 1 (meaning ... |
+| `GiantBee_GetUpStep` | Action 4, step 1: gets up with motion 0x15, then picks an idle action |
+| `GiantBee_Hidden` | Action 5, hidden until its set releases it: runs the step it is in, then sets bit 0x100 of its enemy flags (meaning not known) |
+| `GiantBee_StayHidden` | Action 5, steps 0 and 1 |
+| `GiantBee_AppearOnWallStep` | Action 5, step 4: hidden until its set may start and the set's wait is over |
+| `GiantBee_StartApproach` | Starts the way to its target: action 1, step 3 from a wall, otherwise step 2; idles instead when the target holds too little of its interest |
+| `GiantBee_PickAttackOrMove` | Chooses what to do once its target is in reach: keep moving, or attack in one of two ways; File 2 judges the target by its flags alone |
+| `GiantBee_ApplyTiltAndMove` | Builds its tilt from the surface it holds on to and moves it for this frame |
 
-### [giant_bee_2.c](giant_bee_2.c)
-
-| Function | What it does |
-|---|---|
-| `select_actor_6c_motion_with_state_dependent_blend_or_advance_existing_candidate` | Starts a motion, blending into it over 10 frames except in action 0 and, in action 1, from motions 5, 9 and 10 and into 3 |
-| `save_actor_6c_state_and_initialize_requested_action_candidate` | Starts an action at a step |
-| `turn_actor_6c_toward_fixed_point_for_variant_one_or_cached_bearing_candidate` | Turns it toward the point D_006FC1E8 when unk4 is 1, else toward its target |
-| `add_actor_6c_yaw_delta_clamped_ccd_outside_deadband_candidate` | Turns it by the angle a, at most 0xCCD a call; an angle of 0x38E (5 degrees) or less is left |
-| `select_actor_6c_primary_three_special_alignment_reaction_candidate` | Starts action 3 at step 9 from the floor, 7 from a wall and 10 from the ceiling or in the air (unkBA3) |
-| `save_actor_6c_state_and_dispatch_variant_contact_action_candidate` | Picks the next action toward its target, in the way unk4 says |
-| `select_actor_6c_primary_one_variant_default_four_or_e_candidate` | Flies on: action 1, step 14 when unk4 is 1, else step 4 |
-
-Drafts that do not match the game yet: `initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate`.
-
-### [giant_bee_2_f2.c](giant_bee_2_f2.c)
-
-**File 2 only.**
+### [giant_bee_actions.c](giant_bee_actions.c)
 
 | Function | What it does |
 |---|---|
-| `func_006A6050` | Action 1 |
-| `consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate` | Turns its matrix as the enemy is turned (with the wall or ceiling it holds on to, when it does), moves it by its own and the outside movement stored for this ... |
-| `trace_actor_6c_pitch_yaw_offset_ray_for_surface_normal_and_point_candidate` | Looks for a wall within len of the enemy, at an angle to its heading |
+| `GiantBee_PlayMotion` | Starts a motion, blending into it over 10 frames (no blend in action 0, and none in action 1 after some motions or into one motion); a motion that is already ... |
+| `GiantBee_StartAction` | Starts the given action at the given step and sets that step's timers |
+| `GiantBee_TurnTowardTarget` | Turns the bee toward the point its type stays near (type 1) or toward its target |
+| `GiantBee_TurnBy` | Turns the bee by the given angle, at most 18 degrees at a time; an angle of 5 degrees or less is left alone |
+| `GiantBee_ChooseHitStep` | Starts action 3 at the step that fits what the bee clings to: step 9 on the floor, 7 on a wall, 10 in the air, and (an original bug) 10 on the ceiling instead ... |
+| `GiantBee_ChooseAttack` | Picks its next action toward its target, the way its type does |
+| `GiantBee_FlyOn` | Flies on: hovers near its point when its type is 1, otherwise chases (action 1, step 4) |
 
-Drafts that do not match the game yet: `initialize_actor_6c_action_timers_and_saved_yaw_parameter_candidate`.
+Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
 
-### [giant_bee_3_f1.c](giant_bee_3_f1.c)
+### [giant_bee_dart_and_swoop_f1.c](giant_bee_dart_and_swoop_f1.c)
 
 **File 1 only.**
 
 | Function | What it does |
 |---|---|
-| `refresh_actor_6c_alignment_quaternion_and_commit_movement_candidate` | Builds its tilt from the surface it holds on to and moves it for this frame |
-| `integrate_actor_6c_rotated_oscillating_local_displacement_candidate` | Swoops: moves it along its heading by an offset that swings up and down every 12 frames and speeds up to 40 a frame, but not through the floor below it |
+| `GiantBee_ApplyTiltAndMove` | Builds the bee's tilt from the surface it clings to and moves it for this frame; while it changes surface (action 1, step 7) its matrix takes its new place ... |
+| `GiantBee_MoveInSwoop` | Moves the bee along its heading in a swoop: the offset swings up and down every 12 frames and speeds up to 40 units a frame, but never goes through the floor |
+| `GiantBee_DartAttackStep` | Action 2 |
 
-### [giant_bee_4_f1.c](giant_bee_4_f1.c)
-
-**File 1 only.**
-
-| Function | What it does |
-|---|---|
-| `func_00695660` | Class 6C ground-strike sequence (act[2] 0 to 4): rises and turns toward its target, launches along its heading, then turns around when the last motion ends |
-
-### [giant_bee_4_f2.c](giant_bee_4_f2.c)
+### [giant_bee_dart_and_swoop_f2.c](giant_bee_dart_and_swoop_f2.c)
 
 **File 2 only.**
 
 | Function | What it does |
 |---|---|
-| `func_00695660` | Action 2 |
-| `integrate_actor_6c_rotated_oscillating_local_displacement_candidate` | Swoops: moves it along its heading by an offset that swings up and down every 12 frames and speeds up to 40 a frame, but not through the floor below it |
+| `GiantBee_DartAttackStep` | Action 2 |
+| `GiantBee_MoveInSwoop` | Moves the bee along its heading in a swoop: the offset swings up and down every 12 frames and speeds up to 40 units a frame, but never goes through the floor |
 
-### [giant_bee_5_f2.c](giant_bee_5_f2.c)
+### [giant_bee_move_f2.c](giant_bee_move_f2.c)
 
 **File 2 only.**
 
 | Function | What it does |
 |---|---|
-| `F32Val` | Returns v; only there for the order in which the caller loads it |
-| `advance_actor_6c_horizontal_heading_parameter_toward_target_candidate` | Flies on level, in the direction unk9A, and turns that by at most 0x3D7 toward the target unless the target is near or almost ahead |
-| `func_006998C0` | Bobs up and down: mode 0 starts it from row idx of D_0023B088 and D_0023B080, any other mode moves it one frame on |
+| `GiantBee_Move` | Action 1, moving about: updates how interested the bee is in each player, then runs the step it is in |
+| `GiantBee_ChangeSurfaceStep` | Action 1, step 7: changes to another surface: starts the turn motion, waits for it to end, then goes back to the step it was in with the motion it had, now ... |
+| `GiantBee_CommitMovement` | Builds the bee's matrix from its heading and the surface it clings to, moves it by its own and by the outside movement stored for this frame, and clears both |
+| `GiantBee_FindWallAhead` | Looks for a wall within the given distance ahead at the given angle to its heading; returns 1 with the wall's normal and the point hit when there is one |
 
-### [giant_bee_6_f1.c](giant_bee_6_f1.c)
+Drafts that do not match the game yet: `GiantBee_SetStepTimers`.
+
+### [giant_bee_steering_f1.c](giant_bee_steering_f1.c)
 
 **File 1 only.**
 
 | Function | What it does |
 |---|---|
 | `F32Val` | Returns v; only there for the order in which the caller loads it |
-| `consume_actor_6c_alignment_local_world_deltas_and_commit_matrix_candidate` | Turns its matrix as the enemy is turned (with the wall or ceiling it holds on to, when it does), moves it by its own and the outside movement stored for this ... |
-| `trace_actor_6c_pitch_yaw_offset_ray_for_surface_normal_and_point_candidate` | Looks for a wall within len of the enemy, at an angle to its heading |
-| `advance_actor_6c_horizontal_heading_parameter_toward_target_candidate` | Flies on level, in the direction unk9A, and turns that by at most 0x3D7 toward the target unless the target is near or almost ahead |
-| `func_006998C0` | Bobs up and down: mode 0 starts it from row idx of D_0023B088 and D_0023B080, any other mode moves it one frame on |
+| `GiantBee_CommitMovement` | Builds the bee's matrix from its heading and the surface it clings to, moves it by its own and by the outside movement stored for this frame, and clears both |
+| `GiantBee_FindWallAhead` | Looks for a wall within the given distance ahead at the given angle to its heading; returns 1 with the wall's normal and the point hit when there is one |
+| `GiantBee_SteerTowardPoint` | Flies on level in its flight heading and turns that heading toward the given point, unless the point is near or almost straight ahead |
+| `GiantBee_Bob` | Bobs up and down: mode 0 starts it from the given row of its bob tables, any other mode moves it one frame on; it never sinks through the floor and reverses ... |
 
-### [giant_bee_7_f2.c](giant_bee_7_f2.c)
+### [giant_bee_steering_f2.c](giant_bee_steering_f2.c)
 
 **File 2 only.**
 
 | Function | What it does |
 |---|---|
-| `func_006A8AC0` | Action 3, step 7 |
-| `func_006A8CB0` | Action 3, step 8 |
-| `start_surface_alignment` | Action 5, step 3 |
-| `select_hit_reaction` | Starts action 3 at the step for a hit it survives, by what it holds on to and, on the floor or in the air, how hard the hit was (parts2[0], 0 to 2) |
+| `F32Val` | Returns v; only there for the order in which the caller loads it |
+| `GiantBee_SteerTowardPoint` | Flies on level in its flight heading and turns that heading toward the given point, unless the point is near or almost straight ahead |
+| `GiantBee_Bob` | Bobs up and down: mode 0 starts it from the given row of its bob tables, any other mode moves it one frame on; it never sinks through the floor and reverses ... |
 
-### [relocate.c](relocate.c)
+### [giant_bee_wall_falls_f2.c](giant_bee_wall_falls_f2.c)
+
+**File 2 only.**
 
 | Function | What it does |
 |---|---|
-| `fade_actor_6c_then_wait_for_record_relocation_and_restore_health_candidate` | Fade out, then wait for the room's relocation record before restoring health and resuming the action |
+| `GiantBee_FallFromWallStep` | Action 3, step 7: is hit on a wall: lets go of it (motion 0x11), drops to the floor and lands (motion 0x13), then goes to action 4: step 1 alive, else step 0, ... |
+| `GiantBee_FallFromCeilingStep` | Action 3, step 8: is hit on the ceiling: lets go (motion 4), turns over, drops to the floor and lands (motion 0x13), then goes to action 4 as after step 7 |
+| `GiantBee_AppearOnWallNowStep` | Action 5, step 3: stays hidden until its set releases it, then appears on the nearest wall and goes to action 1, step 10; with no wall near, to action 1, step 0 |
+| `GiantBee_StartHitReaction` | Starts action 3 at the step for a hit it survives, by what the bee clings to and, on the floor or in the air, by how hard the hit was |
 
 ### [turn_surface.c](turn_surface.c)
 
 | Function | What it does |
 |---|---|
-| `GiantBee_TurnOnSurface` | Action 1, step 7 |
+| `GiantBee_ChangeSurfaceStep` |  |
 
 ### [update_f1.c](update_f1.c)
 
@@ -209,21 +207,5 @@ Drafts that do not match the game yet: `initialize_actor_6c_action_timers_and_sa
 |---|---|
 | `GiantBee_Update` | Runs one frame of the giant bee: updates target tracking, answers pending hits, dispatches the current action, clamps wall and ceiling height limits, commits ... |
 | `GiantBee_Init` | Places the giant bee in the room: sets its collision sphere, floor and ceiling bounds, posture alignment on walls or ceilings, or dead/hidden state from its ... |
-
-### [wall.c](wall.c)
-
-| Function | What it does |
-|---|---|
-| `steer_actor_6c_from_vertical_bounds_or_normal_flagged_surface_candidate` | Scale the lookahead by the actor's size and limit each turn to its current turn rate |
-| `save_surface_turn` |  |
-| `start_surface_turn` |  |
-| `resolve_actor_6c_aligned_surface_edges_or_restore_previous_position_candidate` | Follow the surface around a corner, or return to the last supported position |
-| `turn_onto_wall` |  |
-| `enter_actor_6c_primary_seven_on_forward_surface_contact_candidate` | Probe one unit inside the actor's radius before committing to the turn |
-| `find_actor_6c_nearest_horizontal_flagged_surface_heading_delta_candidate` | Trace along both horizontal axes |
-| `descend_to_floor` |  |
-| `descend_actor_6c_with_forward_root_motion_until_ground_or_surface_candidate` | Move forward while descending |
-| `adjust_pursuit_height` |  |
-| `pursue_actor_6c_related_target_with_alignment_oscillation_and_height_policy_candidate` | Steer toward the target while bobbing between the floor and the ceiling |
 
 Made by `tools/signs.py`.

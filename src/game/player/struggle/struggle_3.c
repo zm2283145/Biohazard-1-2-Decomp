@@ -15,20 +15,22 @@ void Char_SaveStart(DrawObjFull *o);
 void Char_RunAction(DrawObjFull *o);
 s32 actor_action_three_substate_two_flag(DrawObjFull *o);
 
-/* (Does nothing.) */
+/* (Does nothing.)
+   File 1 only. */
 s32 actor_action_three_default_zero_stub(void) {
     return 0;
 }
 
 /* For a character in sub-step 2 whose unkCE2 has 0x80 and 0x40: sets 0x20, a count of 60 (120
-   at 60 fps) in unk31[1], and starts action 1; returns whether it did. */
+   at 60 fps) in unk31[1], and starts action 1; returns whether it did.
+   Both games. */
 s32 actor_action_three_substate_two_flag(DrawObjFull *o) {
     /* match: a switch, as its branches to the shared return show. */
     switch (o->act[2]) {
     case 2:
-        if ((o->unkCE2 & 0x80) && (o->unkCE2 & 0x40)) {
-            o->unk31[1] = D_00306590.unkC != 0 ? 0x3CU : 0x78U;
-            o->unkCE2 |= 0x20;
+        if ((o->motionPassed & 0x80) && (o->motionPassed & 0x40)) {
+            o->unk31[1] = gOptions.halfRate != 0 ? 0x3CU : 0x78U;
+            o->motionPassed |= 0x20;
             o->act[0] = 1;
             o->act[1] = 0;
             o->act[2] = 0;

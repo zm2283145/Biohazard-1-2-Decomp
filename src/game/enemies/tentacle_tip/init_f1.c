@@ -3,13 +3,15 @@
 
 #include "tentacle_tip.h"
 
-/* Identity helper that keeps t->pos[1] and t->pos[2] as the left add.s operand like g_mutant_f1.c. */
+/* Identity helper that keeps t->pos[1] and t->pos[2] as the left add.s operand like g_mutant_f1.c.
+   File 1 only. */
 static inline f32 TentacleTip_F32Val(f32 v) {
     return v;
 }
 
 /* Sets up the tentacle tip's matrix, collision spheres, scale, visibility, and starting action (hidden in action 5 or
-   active in action 1). */
+   active in action 1).
+   File 1 only. */
 void TentacleTip_Init(Thing *t) {
     f32 s;
 
@@ -50,7 +52,7 @@ void TentacleTip_Init(Thing *t) {
             func_005B7E40(t);
             t->tellOthers = 1;
         }
-    } else if (D_0071A030[t->set].unk45 & 1) {
+    } else if (gEnemySets[t->set].unk45 & 1) {
         t->act[0] = 5;
         t->act[1] = 8;
         t->act[2] = 0;
@@ -73,7 +75,8 @@ void TentacleTip_Init(Thing *t) {
 }
 
 /* Rotates and scales the current animation frame's root displacement for attacks, climbs, or normal movement and adds
-   it to t->pos. */
+   it to t->pos.
+   File 1 only. */
 void TentacleTip_ApplyRootMotion(Thing *t) {
     f32 py;
     f32 pz;
@@ -86,7 +89,7 @@ void TentacleTip_ApplyRootMotion(Thing *t) {
         f32 z = t->unkC40;
         f32 y = z;
 
-        if (D_003065AA[0] == 0x1C && D_003065AC[0] == 0x21) {
+        if (gOptionsScenario[0] == 0x1C && gOptionsRoom[0] == 0x21) {
             y *= 0.5f;
         }
         flmatMakeScale(scaleMat, 1.0f, y, z);

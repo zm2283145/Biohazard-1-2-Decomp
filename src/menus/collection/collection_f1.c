@@ -35,14 +35,14 @@ typedef struct {
 
 void draw_collection_layout_sprites(MenuText *t, MenuFont *font, s32 n, u32 color);
 s32 rescache_lookup_current(s32 id);
-void publish_combined_render_mode(s32 a, s32 b);
+void set_blend_mode(s32 a, s32 b);
 void flSetRenderState(s32 cmd, u32 arg);
-void admit_texture_palette_residency(s32 n, s32 *handles);
-s32 emit_textured_sprite_from_desc(Sprite2D *s);
-void net_flps0004(Box2D *b);
+s32 flReloadTexture(s32 n, s32 *handles);
+s32 Sprite2D_DrawTexRectScreen(Sprite2D *s);
+s32 Sprite2D_DrawRectScreen();
 void create_text_message_unless_suppressed(s32 a, s32 x, s32 y, s32 b, s32 c, const char *text);
 
-MenuFont D_0055CA80[74] = {
+MenuFont gCollectionFonts[74] = {
     { 1, 0, 0, 512, 384 },
     { 0, 160, 16, 16, 40 },
     { 0, 176, 16, 48, 40 },
@@ -118,7 +118,7 @@ MenuFont D_0055CA80[74] = {
     { 1, 336, 440, 56, 40 },
     { 0, 336, 136, 32, 17 },
 };
-MenuText D_0055CE00[126] = {
+MenuText gCollectionLayout[126] = {
     { 0, 0, 0, 0, 32, 640, 384 },
     { 1, 0, 0, 0, 32, 144, 40 },
     { 2, 0, 0, 144, 32, 48, 40 },
@@ -245,16 +245,18 @@ MenuText D_0055CE00[126] = {
     { 53, 0, 0, 136, 232, 368, 16 },
     { 56, 0, 0, 136, 208, 368, 24 },
     { 0, 1, 0, 320, 170, 176, 17 },
-};
-extern char *D_0055FAA0[];
+};     /* the menus' texts */
+extern char *gCollectionStrings[];
 
-/* Draws the collection menu's background sprites and its heading text. */
+/* Draws the collection menu's background sprites and its heading text.
+   File 1 only. */
 void draw_collection_background_and_heading(void *m) {
-    draw_collection_layout_sprites(&D_0055CE00[1], D_0055CA80, 5, -1);
-    create_text_message_unless_suppressed(0, 0x140, 0x2A, 1, 0x18, D_0055FAA0[0]);
+    draw_collection_layout_sprites(&gCollectionLayout[1], gCollectionFonts, 5, -1);
+    create_text_message_unless_suppressed(0, 0x140, 0x2A, 1, 0x18, gCollectionStrings[0]);
 }
 
-/* A menu cursor's reset: state 2, step 2, frame 0. */
+/* A menu cursor's reset: state 2, step 2, frame 0.
+   File 1 only. */
 void return_collection_to_interactive(u8 *c) {
     c[1] = 2;
     c[2] = 2;
@@ -266,9 +268,10 @@ typedef struct {
     s32 value;          /* 0xC */
 } MenuNum;
 
-/* value as decimal digits (strings 0x15 on), right to left from D_0055CF08's place. */
+/* value as decimal digits (strings 0x15 on), right to left from D_0055CF08's place.
+   File 1 only. */
 void draw_collection_reward_points_decimal(MenuNum *m) {
-    MenuText t = D_0055CE00[22];
+    MenuText t = gCollectionLayout[22];
     s32 v;
     s16 *x = &t.x;
 
@@ -278,13 +281,14 @@ void draw_collection_reward_points_decimal(MenuNum *m) {
     }
     do {
         t.id = v % 10 + 0x15;
-        draw_collection_layout_sprites(&t, D_0055CA80, 1, -1);
+        draw_collection_layout_sprites(&t, gCollectionFonts, 1, -1);
         *x -= 0x10;
         v /= 10;
     } while (v > 0);
 }
 
-/* Draws n menu items: pictures from font, or boxes, in color. */
+/* Draws n menu items: pictures from font, or boxes, in color.
+   File 1 only. */
 void draw_collection_layout_sprites(MenuText *t, MenuFont *font, s32 n, u32 color) {
     s32 tex;
     Box2D b;
@@ -305,10 +309,10 @@ void draw_collection_layout_sprites(MenuText *t, MenuFont *font, s32 n, u32 colo
             if (tex == 0) {
                 continue;
             }
-            publish_combined_render_mode(4, 5);
+            set_blend_mode(4, 5);
             flSetRenderState(0x63, 0x10000);
             flSetRenderState(0x6C, 0);
-            admit_texture_palette_residency(1, &tex);
+            flReloadTexture(1, &tex);
             flSetRenderState(4, tex);
             sp->x = t->x;
             sp->y = t->y;
@@ -326,14 +330,14 @@ void draw_collection_layout_sprites(MenuText *t, MenuFont *font, s32 n, u32 colo
                 sp->v0 = f->v;
                 sp->v1 = f->v + f->h - 1;
             }
-            emit_textured_sprite_from_desc(sp);
+            Sprite2D_DrawTexRectScreen(sp);
         } else {
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
-            net_flps0004(&b);
+            Sprite2D_DrawRectScreen(&b);
         }
     }
 }
@@ -342,13 +346,15 @@ extern void *D_0023BE40;        /* the demo work */
 void stop_three_stream_channels(void);
 void request_bank_twelve_sound_by_event(s32 id);
 
-/* Clears the music stream pointer and stops the three stream channels. */
+/* Clears the music stream pointer and stops the three stream channels.
+   File 1 only. */
 void func_0054BFE0(void) {
     D_0023BE40 = NULL;
     stop_three_stream_channels();
 }
 
-/* A menu cursor moved by up (4) or down (8) step at a time within 0..max-1; a sound when it moves. */
+/* A menu cursor moved by up (4) or down (8) step at a time within 0..max-1; a sound when it moves.
+   File 1 only. */
 s32 func_0054A700(u16 keys, s32 cur, s32 max, s32 step) {
     s32 old = cur;
 
@@ -367,11 +373,12 @@ s32 func_0054A700(u16 keys, s32 cur, s32 max, s32 step) {
 /* A menu's per-frame step: state D_005A4420[0] 0 runs dispatch_collection_state on it, 1 advances c[1]. */
 extern u8 D_005A4420[];
 void dispatch_collection_state(u8 *s);
-void clear_resident_text_queue_work_only(void);
+void clear_message_queue(void);
 
-/* Collection menu task: clears the text queue and runs the menu's current state. */
+/* Collection menu task: clears the text queue and runs the menu's current state.
+   File 1 only. */
 void run_collection_menu_task(s8 *c) {
-    clear_resident_text_queue_work_only();
+    clear_message_queue();
     switch (D_005A4420[0]) {
     case 0:
         dispatch_collection_state(D_005A4420);
@@ -388,7 +395,7 @@ typedef struct {
     u8 unk1;            /* 0x01: the screen (D_0055FAF0) */
     u8 step;            /* 0x02 */
     u8 sub;             /* 0x03 */
-    s8 unk4;            /* 0x04: which list (D_0055C080) */
+    s8 unk4;            /* 0x04: which list (gRecordLists) */
     s8 unk5;            /* 0x05 */
     s16 unk6;           /* 0x06: the entry picked */
     s16 wait;           /* 0x08: frames left */
@@ -439,8 +446,8 @@ typedef struct {
     u16 unk2;
 } RecordLine;
 
-extern u32 D_00305E54[][8];             /* D_00301D60.seen */
-extern s32 D_003063E0[];                /* buttons pressed */
+extern u32 D_00305E54[][8];             /* gSystemSave.seen */
+extern s32 gMenuPad[];                /* buttons pressed */
 RecordEntry D_0055BEF0[16] = {
     { 0, 0, 0x9B, 1000, { 0x9E, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, 1, { 0x00, 0x00 } },
     { 0, 0, 0x9C, 1000, { 0x9F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, 2, { 0x00, 0x00 } },
@@ -459,7 +466,7 @@ RecordEntry D_0055BEF0[16] = {
     { 0, 0, 0xA9, 2000, { 0xAC, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, 15, { 0x00, 0x00 } },
     { 0, 0, 0xAA, 2000, { 0xAD, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, 16, { 0x00, 0x00 } },
 };
-extern RecordEntry *D_0055C080[];       /* per list */
+extern RecordEntry *gRecordLists[];       /* per list */
 extern RecordLine D_005A4080[];
 extern void (*D_0055FAF0[])(u8 *s);     /* the screens' steps */
 extern void (*D_0055FB80[])(MenuState *m);
@@ -491,7 +498,7 @@ MenuText D_0055A5F0[9] = {
     { 37, 0, 0, 272, 418, 16, 16 },
     { 0, 1, 0, 160, 176, 320, 32 },
     { 0, 1, 0, 160, 216, 320, 32 },
-};
+};     /* the records menu's boxes and lines (the title's fonts) */
 extern MenuPos D_0055A5A0[];
 extern char *D_0055A5D0[];
 extern u32 D_0023A448;            /* a box's colour, and the picked one's */
@@ -499,15 +506,15 @@ extern u32 D_0023A44C;
 s32 strlen(const char *s);
 extern void *D_0023BE40;        /* the demo work */
 void func_0054BFF0(MenuText *t, s32 n, u32 color);
-void set_font_line_and_advance_size(s32 a);
+void set_font_square_size(s32 a);
 void set_active_font_cursor_xy(s32 x, s32 y);
-void set_active_font_draw_order_word78(s32 a);
-void set_active_font_palette_index_word(s32 a);
+void set_active_font_draw_order(s32 a);
+void set_active_font_palette_index(s32 a);
 void set_active_font_packed_rgba(u32 color);
 void draw_text_at_cursor(char *s);
-void func_0034ABE0(void);
+void Movie_StopAndDestroy(void);
 void switch_file_source_hdd_or_disc(s32 install);
-void func_001BA7A0(s32 n);
+void AreaFade_Start(s32 n);
 void stop_three_stream_channels(void);
 void request_bank_twelve_sound_by_event(s32 id);
 extern MenuPos D_0055A4A0[];        /* where each line's text goes */
@@ -519,7 +526,7 @@ extern MenuText D_0055A51C[];
 char *D_0055B1E0[4] = {
     "HDD SETTINGS", "DVD-ROM",
     "HDD", ":EXIT",
-};
+};          /* the lines' text */
 extern char *D_0055B1F0[][2];       /* per setting: the two prompt lines (first) ... */
 extern char *D_0055B1F4[][2];       /* ... and (second) */
 extern u8 gFilesFromHddOption[];             /* the setting this screen changes */
@@ -552,7 +559,8 @@ typedef struct {
 #define SUB ((SettingsScreenWork *)D_0023BE40)
 
 /* Clears the sub-screen's step and cursor, back to the menu (static, defined before its callers: they keep v0
-   free of their own temporaries across the call). */
+   free of their own temporaries across the call).
+   File 1 only. */
 static void func_00549AC0(void) {
     SUB->unk3 = 0;
     SUB->step = 0;
@@ -563,7 +571,8 @@ static void func_00549AC0(void) {
 }
 
 /* The disc or hard disk screen (where the game reads its files): fades in, Circle (0x10) takes the choice, left and
-   right (4, 8) switch it, fades out and leaves; draws itself. */
+   right (4, 8) switch it, fades out and leaves; draws itself.
+   File 1 only. */
 void step_disc_source_screen(void *unused, u16 pressed);
 void step_disc_source_screen(void *unused, u16 pressed) {
     s32 i;
@@ -571,11 +580,11 @@ void step_disc_source_screen(void *unused, u16 pressed) {
 
     switch (w->step) {
     case 0:
-        func_0034ABE0();
+        Movie_StopAndDestroy();
         stop_three_stream_channels();
         SUB->unk15C = 0;
         SUB->timer = 10;
-        func_001BA7A0(10);
+        AreaFade_Start(10);
         SUB->step++;
         break;
     case 1:
@@ -602,7 +611,7 @@ void step_disc_source_screen(void *unused, u16 pressed) {
         break;
     case 3:
         w->timer = 10;
-        func_001BA7A0(9);
+        AreaFade_Start(9);
         SUB->step++;
         break;
     case 4:
@@ -620,9 +629,9 @@ void step_disc_source_screen(void *unused, u16 pressed) {
         func_0054BFF0(D_0055A510, 1, -1);
     }
     func_0054BFF0(D_0055A51C, 0xA, -1);
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x18);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x18);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     for (i = 0; i < 4; i++) {
         if (gFilesFromHddOption[0] == 1) {
@@ -635,7 +644,7 @@ void step_disc_source_screen(void *unused, u16 pressed) {
         set_active_font_cursor_xy(D_0055A4A0[i].x, D_0055A4A0[i].y);
         draw_text_at_cursor(D_0055B1E0[i]);
     }
-    set_font_line_and_advance_size(0x14);
+    set_font_square_size(0x14);
     set_active_font_cursor_xy(0x88, 0xD4);
     draw_text_at_cursor(D_0055B1F0[gFilesFromHddOption[0]][0]);
     draw_text_at_cursor(D_0055B1F4[gFilesFromHddOption[0]][0]);
@@ -643,7 +652,8 @@ void step_disc_source_screen(void *unused, u16 pressed) {
 
 
 /* The records menu drawn: its boxes, the picked line lit, title and prompts (as File 2's
-   func_00563000). */
+   draw_records_menu).
+   File 1 only. */
 void func_00552410(void *work) {
     MenuText box;
     s32 i;
@@ -660,9 +670,9 @@ void func_00552410(void *work) {
             func_0054BFF0(&box, 1, D_0023A448);
         }
     }
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x18);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x18);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     set_active_font_cursor_xy(D_0055A5A0[0].x, D_0055A5A0[0].y);
     draw_text_at_cursor(D_0055A5D0[0]);
@@ -681,32 +691,37 @@ void func_00552410(void *work) {
     draw_text_at_cursor(D_0055A5D0[6]);
 }
 
-/* Clears the collection menu's state. */
+/* Clears the collection menu's state.
+   File 1 only. */
 void clear_collection_menu_context(void) {
     memset(D_005A4420, 0, sizeof(MenuState));
 }
 
-/* Steps of the menu's state machine. */
+/* Steps of the menu's state machine.
+   File 1 only. */
 void begin_collection_catalogue_ten_update(MenuState *m) {
     m->step++;
     m->wait = 10;
 }
 
-/* Counts a wait down and moves the collection menu to its next step when it ends. */
+/* Counts a wait down and moves the collection menu to its next step when it ends.
+   File 1 only. */
 void finish_collection_catalogue_delay(MenuState *m) {
     if (--m->wait <= 0) {
         m->step++;
     }
 }
 
-/* Moves the collection menu to the next step and sets a one-frame wait. */
+/* Moves the collection menu to the next step and sets a one-frame wait.
+   File 1 only. */
 void initialize_collection_purchase_dialogue(MenuState *m) {
     m->step++;
     m->wait = 1;
     m->unk35 = 0;
 }
 
-/* Counts a wait down and, when it ends, moves the purchase dialogue on with "no" as the default answer. */
+/* Counts a wait down and, when it ends, moves the purchase dialogue on with "no" as the default answer.
+   File 1 only. */
 void finish_collection_purchase_delay(MenuState *m) {
     if (--m->wait <= 0) {
         m->step++;
@@ -715,7 +730,8 @@ void finish_collection_purchase_delay(MenuState *m) {
     }
 }
 
-/* Counts a wait down and then returns the menu to step 3 once the not-enough-points notice has been shown. */
+/* Counts a wait down and then returns the menu to step 3 once the not-enough-points notice has been shown.
+   File 1 only. */
 void finish_collection_insufficient_points(MenuState *m) {
     if (--m->wait <= 0) {
         m->step = 3;
@@ -723,7 +739,8 @@ void finish_collection_insufficient_points(MenuState *m) {
     }
 }
 
-/* Counts a wait down and moves the purchase dialogue on to its next step. */
+/* Counts a wait down and moves the purchase dialogue on to its next step.
+   File 1 only. */
 void finish_collection_purchase_close_delay(MenuState *m) {
     if (--m->wait <= 0) {
         m->step++;
@@ -731,7 +748,8 @@ void finish_collection_purchase_close_delay(MenuState *m) {
     }
 }
 
-/* Counts the cursor's blink timer down to zero. */
+/* Counts the cursor's blink timer down to zero.
+   File 1 only. */
 void tick_collection_cursor_blink_countdown(MenuState *m) {
     if (m->unk12 != 0) {
         if (--m->unk12 <= 0) {
@@ -751,6 +769,7 @@ typedef struct {
     u8 mode;            /* 0x35 */
 } MenuFade;
 
+/* File 1 only. */
 u8 animate_collection_modal_open_or_close(MenuFade *f, s32 in) {
     u8 done = 0;
 
@@ -886,6 +905,7 @@ MenuFont D_00559690[58] = {
     { 0, 280, 432, 16, 16 },
 };
 
+/* File 1 only. */
 void func_0054BFF0(MenuText *t, s32 n, u32 color) {
     s32 tex;
     Box2D b;
@@ -912,10 +932,10 @@ void func_0054BFF0(MenuText *t, s32 n, u32 color) {
             if (tex == 0) {
                 continue;
             }
-            publish_combined_render_mode(4, 5);
+            set_blend_mode(4, 5);
             flSetRenderState(0x63, 0x10000);
             flSetRenderState(0x6C, 0);
-            admit_texture_palette_residency(1, &tex);
+            flReloadTexture(1, &tex);
             flSetRenderState(4, tex);
             sp->x = t->x;
             sp->y = t->y;
@@ -933,14 +953,14 @@ void func_0054BFF0(MenuText *t, s32 n, u32 color) {
                 sp->v0 = f->v;
                 sp->v1 = f->v + f->h - 1;
             }
-            emit_textured_sprite_from_desc(sp);
+            Sprite2D_DrawTexRectScreen(sp);
         } else {
             b.r[0] = t->x;
             *y0 = t->y;
             *x1 = b.r[0] + t->w;
             *y1 = *y0 + t->h;
             *c = color;
-            net_flps0004(&b);
+            Sprite2D_DrawRectScreen(&b);
         }
     }
 }
@@ -965,10 +985,10 @@ MenuText D_0055A250[16] = {
     { 0, 0, 0, 0, 0, 0, 0 },
 };
 extern char *D_0023A780;        /* the page's heading */
-void set_font_line_and_advance_size(s32 a);
+void set_font_square_size(s32 a);
 void set_active_font_cursor_xy(s32 x, s32 y);
-void set_active_font_draw_order_word78(s32 a);
-void set_active_font_palette_index_word(s32 a);
+void set_active_font_draw_order(s32 a);
+void set_active_font_palette_index(s32 a);
 void set_active_font_packed_rgba(u32 color);
 void draw_text_at_cursor(char *s);
 s32 strlen(const char *s);
@@ -987,14 +1007,14 @@ typedef struct {
     u8 unk5C[0x224 - 0x5C];
     u8 demo[0x188];     /* 0x224: D_0023BE40 */
 } DemoTask;
-extern u8 *D_003065DC[];            /* (Options) work buffer */
-void func_001BA7A0(s32 n);
-void func_001D6CE0(void);
-void func_001D6CD0(void);
+extern u8 *gOptionsWorkMemory[];            /* (Options) work buffer */
+void AreaFade_Start(s32 n);
+void load_download_sound_bank(void);
+void load_start_sound_bank(void);
 void flSndAllStop(void);
-void cancel_profile_fade_clear_fullscreen(void);
+void AreaFade_ResetAndClearPause(void);
 void clear_session_byte_3243CD(void);
-void func_005403B0(DemoTask *w);
+void return_to_main_menu();
 void func_0054BFE0(void);
 
 /* The options screen's work (D_0023BE40, at the task's 0x224). */
@@ -1028,14 +1048,15 @@ extern u8 gUnsavedChanges[];
 s32 disabled_feature_query_zero(s32 id);
 void func_001C0940(s32 a, s32 b);
 s32 func_001C0C20(void);
-void func_00349E20(void);
-void func_0034AB10(void);
+void Movie_Destroy(void);
+void Movie_StartOptionsLoop(void);
 void func_005498E0(void);
 void step_options_menu(DemoTask *w, u16 pressed, u16 held);
 
 /* The options screen: sets its work up from the task (picking itemCount and extended by flag 0x52 and D_003065A1),
-   runs it (step_options_menu); while unk15C is set it counts frames, calling func_00349E20 after 108000 and
-   func_0034AB10 ten later, over again. It leaves through func_001C0940 when gUnsavedChanges is set. */
+   runs it (step_options_menu); while unk15C is set it counts frames, calling Movie_Destroy after 108000 and
+   Movie_StartOptionsLoop ten later, over again. It leaves through func_001C0940 when gUnsavedChanges is set.
+   File 1 only. */
 void func_00549690(DemoTask *w) {
     u16 pressed = w->pressed;
     u16 held = w->held;
@@ -1070,13 +1091,13 @@ void func_00549690(DemoTask *w) {
                 switch (OPT->unk180) {
                 case 0:
                     if (OPT->unk17C >= 108000) {
-                        func_00349E20();
+                        Movie_Destroy();
                         OPT->unk180 = 1;
                     }
                     break;
                 case 1:
                     if (OPT->unk17C >= 108010) {
-                        func_0034AB10();
+                        Movie_StartOptionsLoop();
                         OPT->unk17C = 0;
                         OPT->unk180 = 0;
                     }
@@ -1094,13 +1115,13 @@ void func_00549690(DemoTask *w) {
             func_001C0940(1, 1);
         } else {
             func_0054BFE0();
-            func_005403B0(w);
+            return_to_main_menu(w);
         }
         break;
     case 3:
         if (func_001C0C20() == 0) {
             func_0054BFE0();
-            func_005403B0(w);
+            return_to_main_menu(w);
         }
         break;
     }
@@ -1141,20 +1162,23 @@ char *D_0055B070[8] = {
     "SCREEN ADJUST", "SAVE/LOAD",
     "EXIT", 0,
 };
-void func_001B9140(s32 n);
-void func_0034ABE0(void);
+void Frame_RunSystemFrames(s32 n);
+void Movie_StopAndDestroy(void);
 void step_pad_settings_screen(DemoTask *w, u16 pressed, u16 held);
 void step_sound_settings_screen(DemoTask *w, u16 pressed, u16 held);
 void step_brightness_screen(DemoTask *w, u16 pressed, u16 held);
 void step_position_screen(DemoTask *w, u16 pressed, u16 held);
 void step_save_data_screen(DemoTask *w, u16 pressed, u16 held);
 
+extern MenuText D_00559950[];
+extern s16 D_005599B0[][4];
+extern s16 D_00559A00[][4];
 extern s16 D_005599E0[][2];
 extern s16 D_00559A40[][2];
 extern char *D_0055B050[];
 extern char *D_0055B070[];
-void func_001B9140(s32 n);
-void func_0034ABE0(void);
+void Frame_RunSystemFrames(s32 n);
+void Movie_StopAndDestroy(void);
 void step_pad_settings_screen(DemoTask *w, u16 pressed, u16 held);
 void step_sound_settings_screen(DemoTask *w, u16 pressed, u16 held);
 void step_brightness_screen(DemoTask *w, u16 pressed, u16 held);
@@ -1163,7 +1187,8 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held);
 
 /* The options screen's step: fades in, lets the player pick a line (0x10 jumps to the last line or takes it, 0x20 backs
    out, up and down move), fades out, then runs the picked line's own screen. Steps 2 to 4 draw the lines and their
-   texts. */
+   texts.
+   File 1 only. */
 /* match: level 4 for the delay slots; goto draw shares the one copy of the drawing between steps 2 to 4; the empty
    last cases make the jump tables one entry longer; the cast copies the template a halfword pair at a time. */
 #pragma push
@@ -1176,14 +1201,14 @@ void step_options_menu(DemoTask *w, u16 pressed, u16 held) {
     switch (OPT->step) {
     case 0:
         if (OPT->unk15C == 0) {
-            func_0034AB10();
+            Movie_StartOptionsLoop();
             OPT->unk15C = 1;
-            func_001BA7A0(8);
+            AreaFade_Start(8);
             OPT->timer = 16;
             OPT->step++;
             return;
         } else {
-            func_001BA7A0(10);
+            AreaFade_Start(10);
             OPT->timer = 10;
             OPT->step += 2;
             return;
@@ -1193,7 +1218,7 @@ void step_options_menu(DemoTask *w, u16 pressed, u16 held) {
             OPT->timer = 20;
             OPT->step++;
         }
-        func_001BA7A0(8);
+        AreaFade_Start(8);
         return;
     case 2:
         if (--OPT->timer == 0) {
@@ -1207,7 +1232,7 @@ void step_options_menu(DemoTask *w, u16 pressed, u16 held) {
                 OPT->cursor = OPT->itemCount - 1;
             } else {
                 OPT->timer = 20;
-                func_001BA7A0(7);
+                AreaFade_Start(7);
                 OPT->step++;
                 OPT->unk2 = 0;
                 goto draw;
@@ -1216,7 +1241,7 @@ void step_options_menu(DemoTask *w, u16 pressed, u16 held) {
         if (pressed & 0x20) {
             request_bank_twelve_sound_by_event(4);
             OPT->timer = 10;
-            func_001BA7A0(9);
+            AreaFade_Start(9);
             OPT->step++;
             OPT->unk2 = 0;
         } else {
@@ -1245,9 +1270,9 @@ void step_options_menu(DemoTask *w, u16 pressed, u16 held) {
                 func_0054BFF0(&label, 1, D_0023A448);
             }
         }
-        set_active_font_draw_order_word78(-2);
-        set_font_line_and_advance_size(0x18);
-        set_active_font_palette_index_word(0);
+        set_active_font_draw_order(-2);
+        set_font_square_size(0x18);
+        set_active_font_palette_index(0);
         set_active_font_packed_rgba(0x80808080);
         if (OPT->extended == 0) {
             for (i = 0; i < OPT->itemCount + 1; i++) {
@@ -1265,10 +1290,10 @@ void step_options_menu(DemoTask *w, u16 pressed, u16 held) {
     case 4:
         if (--OPT->timer == 0) {
             if (OPT->cursor == OPT->itemCount - 1) {
-                func_0034ABE0();
+                Movie_StopAndDestroy();
                 OPT->unk15C = 0;
-                func_001B9140(3);
-                cancel_profile_fade_clear_fullscreen();
+                Frame_RunSystemFrames(3);
+                AreaFade_ResetAndClearPause();
                 w->sub++;
                 return;
             } else {
@@ -1387,7 +1412,7 @@ MenuText D_00559AE0[52] = {
     { 51, 0, 0, 164, 116, 20, 16 },
     { 52, 0, 0, 456, 116, 20, 16 },
     { 0, 0, 0, 0, 0, 0, 0 },
-};
+};       /* the screen's boxes */
 extern u32 D_00559D50[];            /* the layout diagram's colour, per layout */
 TextSpan D_00559A60[21] = {
     { 157, 92, 148 },
@@ -1411,7 +1436,7 @@ TextSpan D_00559A60[21] = {
     { 392, 368, 146 },
     { 130, 414, 146 },
     { 320, 414, 146 },
-};
+};       /* each line's place */
 extern char *D_0055B090[];          /* the lines */
 extern char **D_0055B140[];         /* each layout's three button lines */
 
@@ -1420,8 +1445,10 @@ s32 func_0054A680(u16 pad, s32 cur, s32 n, s32 step);
 void func_0054A0C0(void);
 void start_vibration_pattern_ungated(s32 a, s32 b);
 
-/* The controller settings screen: Circle (0x10) accepts, 0x4000 restores the defaults, up and down pick a line,
-   left and right change it (turning vibration on rumbles the pad); on leaving, changes are kept and applied. */
+/* step_pad_settings_screen: step controller settings screen.
+   The controller settings screen: Circle (0x10) accepts, 0x4000 restores the defaults, up and down pick a line,
+   left and right change it (turning vibration on rumbles the pad); on leaving, changes are kept and applied.
+   File 1 only. */
 void step_pad_settings_screen(DemoTask *w, u16 pressed, u16 held) {
     char **line;
     s32 off;
@@ -1437,7 +1464,7 @@ void step_pad_settings_screen(DemoTask *w, u16 pressed, u16 held) {
     switch (*step) {
     case 0:
         SUB->timer = 10;
-        func_001BA7A0(10);
+        AreaFade_Start(10);
         SUB->step++;
         break;
     case 1:
@@ -1482,7 +1509,7 @@ void step_pad_settings_screen(DemoTask *w, u16 pressed, u16 held) {
         break;
     case 3:
         SUB->timer = 10;
-        func_001BA7A0(9);
+        AreaFade_Start(9);
         SUB->step++;
         break;
     case 4:
@@ -1493,9 +1520,9 @@ void step_pad_settings_screen(DemoTask *w, u16 pressed, u16 held) {
             cur = SUB;
             x = cur->padType;
 
-            if (D_00306590.unk2C != x || D_00306590.vibration != cur->vibration) {
-                D_00306590.unk2C = x;
-                D_00306590.vibration = cur->vibration;
+            if (gOptions.buttonType != x || gOptions.vibration != cur->vibration) {
+                gOptions.buttonType = x;
+                gOptions.vibration = cur->vibration;
                 func_0054A0C0();
                 gUnsavedChanges[0] = 1;
                 func_00549AC0();
@@ -1523,9 +1550,9 @@ void step_pad_settings_screen(DemoTask *w, u16 pressed, u16 held) {
             func_0054BFF0(t, 1, D_0023A448);
         }
     }
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x14);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x14);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     for (i = 0; i < 8; i++) {
         s = D_0055B090[i];
@@ -1558,7 +1585,7 @@ void step_pad_settings_screen(DemoTask *w, u16 pressed, u16 held) {
         set_active_font_cursor_xy(x + off, y + 2);
         draw_text_at_cursor(s);
     }
-    set_font_line_and_advance_size(0x18);
+    set_font_square_size(0x18);
     for (; i < 21; i++) {
         char letter[8];
 
@@ -1610,7 +1637,7 @@ MenuText D_00559FA0[22] = {
     { 13, 0, 0, 464, 176, 8, 32 },
     { 37, 0, 0, 112, 418, 16, 16 },
     { 53, 0, 0, 272, 418, 40, 16 },
-};
+};       /* the sound screen's boxes: 13 lines, 7 volume bar steps, 2 more */
 MenuPos D_0055A0B0[12] = {
     { 242, 50 },
     { 206, 132 },
@@ -1624,7 +1651,7 @@ MenuPos D_0055A0B0[12] = {
     { 480, 232 },
     { 130, 414 },
     { 320, 414 },
-};
+};        /* each line's place */
 extern char *D_0055B190[];          /* the lines */
 
 s32 request_stream_or_prior_transition(s32 a, s32 b, s32 c);
@@ -1634,7 +1661,8 @@ void apply_bgm_volume(s32 vol);
 void apply_se_volume(s32 vol);
 
 /* The sound screen: Circle (0x10) accepts, 0x4000 restores the defaults; up and down pick output, music and
-   effect volume, left and right change them (applied at once); on leaving, changes are kept. */
+   effect volume, left and right change them (applied at once); on leaving, changes are kept.
+   File 1 only. */
 /* match: the pointer to the step and boxY's place among the locals fix the register order, as does x declared
    before cur in the last step. */
 void step_sound_settings_screen(DemoTask *w, u16 pressed, u16 held) {
@@ -1647,7 +1675,7 @@ void step_sound_settings_screen(DemoTask *w, u16 pressed, u16 held) {
     switch (*step) {
     case 0:
         SUB->timer = 0x14;
-        func_001BA7A0(8);
+        AreaFade_Start(8);
         request_stream_or_prior_transition(0, 0x3C, 0);
         SUB->step++;
         break;
@@ -1709,7 +1737,7 @@ void step_sound_settings_screen(DemoTask *w, u16 pressed, u16 held) {
         break;
     case 4:
         SUB->timer = 10;
-        func_001BA7A0(9);
+        AreaFade_Start(9);
         SUB->step++;
         break;
     case 5:
@@ -1720,10 +1748,10 @@ void step_sound_settings_screen(DemoTask *w, u16 pressed, u16 held) {
             stop_three_stream_channels();
             cur = SUB;
             x = cur->sound;
-            if (D_00306590.sound != x || D_00306590.seVol != cur->seVol || D_00306590.bgmVol != cur->bgmVol) {
-                D_00306590.sound = x;
-                D_00306590.seVol = SUB->seVol;
-                D_00306590.bgmVol = SUB->bgmVol;
+            if (gOptions.sound != x || gOptions.seVol != cur->seVol || gOptions.bgmVol != cur->bgmVol) {
+                gOptions.sound = x;
+                gOptions.seVol = SUB->seVol;
+                gOptions.bgmVol = SUB->bgmVol;
                 func_0054A0C0();
                 gUnsavedChanges[0] = 1;
                 func_00549AC0();
@@ -1766,9 +1794,9 @@ void step_sound_settings_screen(DemoTask *w, u16 pressed, u16 held) {
         box = *(BoxPairs *)t;
         func_0054BFF0((MenuText *)&box, 1, -1);
     }
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x18);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x18);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     for (i = 0; i < 12; i++) {
         if (i == 2 && SUB->sound != 0) {
@@ -1784,7 +1812,7 @@ void step_sound_settings_screen(DemoTask *w, u16 pressed, u16 held) {
 
 s32 sprintf(char *buf, const char *fmt, ...);
 void func_0054C240(void);
-void draw_brightness_tint(void);
+void Brightness_DrawTint(void);
 void step_brightness_screen(DemoTask *w, u16 pressed, u16 held);
 
 #ifdef NON_MATCHING   /* 7 words: below 0x80 the marker's x is loaded after the multiply, not before it */
@@ -1809,21 +1837,23 @@ MenuText D_00559D70[20] = {
     { 18, 0, 0, 310, 320, 24, 24 },
     { 37, 0, 0, 112, 418, 16, 16 },
     { 53, 0, 0, 272, 418, 40, 16 },
-};
+};       /* the brightness screen's boxes */
 extern MenuPos D_00559E60[];        /* each line's place */
 extern char *D_0055B160[];          /* the lines */
 extern f32 D_00239CC4;              /* how far the marker moves per step */
 extern char D_00560E88[], D_00560E90[], D_00560E98[];
 
-void func_0034ABE0(void);
+void Movie_StopAndDestroy(void);
 
-/* How far the brightness marker moves for v steps. */
+/* How far the brightness marker moves for v steps.
+   File 1 only. */
 static inline s16 MarkerTravel(s32 v) {
     return D_00239CC4 * v;
 }
 
 /* The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above),
-   shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80. */
+   shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80.
+   File 1 only. */
 void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
     s32 i;
     BoxPairs box;
@@ -1836,10 +1866,10 @@ void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
 
     switch (*step) {
     case 0:
-        func_0034ABE0();
+        Movie_StopAndDestroy();
         SUB->unk15C = 0;
         SUB->timer = 10;
-        func_001BA7A0(10);
+        AreaFade_Start(10);
         SUB->step++;
         break;
     case 1:
@@ -1849,7 +1879,7 @@ void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
         break;
     case 2:
         SUB->unk15 = 0;
-        SUB->savedBrightness = D_00306590.brightness;
+        SUB->savedBrightness = gOptions.brightness;
         SUB->step++;
         break;
     case 3:
@@ -1902,27 +1932,27 @@ void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
         break;
     case 4:
         SUB->timer = 10;
-        func_001BA7A0(9);
+        AreaFade_Start(9);
         SUB->step++;
         break;
     case 5:
         if (--SUB->timer == 0) {
             SettingsScreenWork *cur = SUB;
 
-            if (cur->savedBrightness != D_00306590.brightness) {
-                D_00306590.brightness = cur->brightness;
+            if (cur->savedBrightness != gOptions.brightness) {
+                gOptions.brightness = cur->brightness;
                 func_0054A0C0();
                 gUnsavedChanges[0] = 1;
                 func_00549AC0();
                 return;
             }
-            D_00306590.brightness = cur->savedBrightness;
+            gOptions.brightness = cur->savedBrightness;
             func_00549AC0();
             return;
         }
         break;
     }
-    D_00306590.brightness = SUB->brightness;
+    gOptions.brightness = SUB->brightness;
     for (t = D_00559D70, i = 0; i < 17; i++, t++) {
         if (t->kind == 0) {
             func_0054BFF0(t, 1, -1);
@@ -1951,9 +1981,9 @@ void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
         func_0054BFF0(t, 1, -1);
     }
     func_0054C240();
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x18);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x18);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     for (i = 0; i < 5; i++) {
         set_active_font_cursor_xy(D_00559E60[i].x, D_00559E60[i].y);
@@ -1968,7 +1998,7 @@ void step_brightness_screen(DemoTask *w, u16 pressed, u16 held) {
     }
     set_active_font_cursor_xy(0x20C, 0x158);
     draw_text_at_cursor(buf);
-    draw_brightness_tint();
+    Brightness_DrawTint();
 }
 #endif
 
@@ -1995,17 +2025,18 @@ MenuText D_00559E80[22] = {
     { 22, 0, 0, 312, 296, 16, 16 },
     { 37, 0, 0, 112, 418, 16, 16 },
     { 53, 0, 0, 272, 418, 40, 16 },
-};
+};       /* the screen position screen's boxes */
 extern MenuPos D_00559F88[];        /* each line's place */
 extern char *D_0055B178[];          /* the lines */
 extern char D_00560ED8[], D_00560EE0[], D_00560EE8[];   /* the sideways offset: zero, positive, negative */
 extern char D_00560EF0[], D_00560EF8[], D_00560F00[];   /* the same, up and down */
 
 char *strcpy(char *dst, const char *src);
-void tail_adapter_to_198C60(s32 x, s32 y);
+void set_screen_adjust(s32 x, s32 y);
 
 /* The screen position screen: the directions (held: 8 right, 4 left, 2 down, 1 up) move the picture, 0x4000 centres
-   it, Circle (0x10) keeps it. */
+   it, Circle (0x10) keeps it.
+   File 1 only. */
 void step_position_screen(DemoTask *w, u16 pressed, u16 held) {
     s32 i;
     MenuText *t;
@@ -2014,10 +2045,10 @@ void step_position_screen(DemoTask *w, u16 pressed, u16 held) {
 
     switch (SUB->step) {
     case 0:
-        func_0034ABE0();
+        Movie_StopAndDestroy();
         SUB->unk15C = 0;
         SUB->timer = 10;
-        func_001BA7A0(10);
+        AreaFade_Start(10);
         SUB->step++;
         break;
     case 1:
@@ -2059,12 +2090,12 @@ void step_position_screen(DemoTask *w, u16 pressed, u16 held) {
                     request_bank_twelve_sound_by_event(2);
                 }
             }
-            tail_adapter_to_198C60(SUB->adjustX, SUB->adjustY);
+            set_screen_adjust(SUB->adjustX, SUB->adjustY);
         }
         break;
     case 3:
         SUB->timer = 10;
-        func_001BA7A0(9);
+        AreaFade_Start(9);
         SUB->step++;
         break;
     case 4:
@@ -2073,9 +2104,9 @@ void step_position_screen(DemoTask *w, u16 pressed, u16 held) {
             SettingsScreenWork *cur = SUB;
 
             x = cur->adjustX;
-            if (x != D_00306590.adjustX || cur->adjustY != D_00306590.adjustY) {
-                D_00306590.adjustX = x;
-                D_00306590.adjustY = cur->adjustY;
+            if (x != gOptions.adjustX || cur->adjustY != gOptions.adjustY) {
+                gOptions.adjustX = x;
+                gOptions.adjustY = cur->adjustY;
                 func_0054A0C0();
                 gUnsavedChanges[0] = 1;
                 func_00549AC0();
@@ -2093,9 +2124,9 @@ void step_position_screen(DemoTask *w, u16 pressed, u16 held) {
             func_0054BFF0(t, 1, D_0023A448);
         }
     }
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x18);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x18);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     for (i = 0; i < 3; i++) {
         set_active_font_cursor_xy(D_00559F88[i].x, D_00559F88[i].y);
@@ -2130,7 +2161,7 @@ MenuText D_0055A0E0[6] = {
     { 5, 0, 0, 192, 32, 256, 56 },
     { 4, 0, 1, 448, 32, 48, 56 },
     { 3, 0, 0, 496, 32, 144, 56 },
-};
+};       /* the save data screen's boxes, then its three line boxes, */
 extern MenuText D_0055A128[];
 extern MenuText D_0055A14C[], D_0055A158[], D_0055A164[];   /* the auto save mark, on or off, and the frame */
 MenuText D_0055A170[16] = {
@@ -2150,7 +2181,7 @@ MenuText D_0055A170[16] = {
     { 26, 0, 0, 112, 280, 416, 16 },
     { 29, 0, 0, 112, 144, 416, 136 },
     { 0, 0, 0, 0, 0, 0, 0 },
-};
+};       /* the message's boxes */
 extern MenuPos D_0055A230[];        /* each line's place */
 extern char *D_0055B1C0[];          /* the lines */
 extern u8 gAutosaveOn[];             /* auto save is on */
@@ -2160,17 +2191,18 @@ s32 func_001C0C20(void);
 void func_005498E0(void);
 
 /* The save data screen: save, load, or auto save on and off (left and right on the third line); Circle (0x10)
-   leaves. Saving and loading show a message while the memory card task runs. */
+   leaves. Saving and loading show a message while the memory card task runs.
+   File 1 only. */
 void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
     s32 i;
     MenuText *t;
 
     switch (SUB->step) {
     case 0:
-        func_0034ABE0();
+        Movie_StopAndDestroy();
         SUB->unk15C = 0;
         SUB->timer = 10;
-        func_001BA7A0(10);
+        AreaFade_Start(10);
         SUB->step++;
         break;
     case 1:
@@ -2251,7 +2283,7 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
         break;
     case 8:
         SUB->timer = 10;
-        func_001BA7A0(9);
+        AreaFade_Start(9);
         SUB->step++;
         break;
     case 9:
@@ -2281,9 +2313,9 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
             func_0054BFF0(D_0055A158, 1, -1);
         }
         func_0054BFF0(D_0055A164, 1, -1);
-        set_active_font_draw_order_word78(-2);
-        set_font_line_and_advance_size(0x18);
-        set_active_font_palette_index_word(0);
+        set_active_font_draw_order(-2);
+        set_font_square_size(0x18);
+        set_active_font_palette_index(0);
         set_active_font_packed_rgba(0x80808080);
         for (i = 0; i < 7; i++) {
             if (gAutosaveOn[0] == 1) {
@@ -2303,9 +2335,9 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
     case 6:
     case 7:
         func_0054BFF0(D_0055A170, 0xF, -1);
-        set_active_font_draw_order_word78(-2);
-        set_font_line_and_advance_size(0x18);
-        set_active_font_palette_index_word(0);
+        set_active_font_draw_order(-2);
+        set_font_square_size(0x18);
+        set_active_font_palette_index(0);
         set_active_font_packed_rgba(0x80808080);
         set_active_font_cursor_xy(D_0055A230[0].x, D_0055A230[0].y);
         draw_text_at_cursor(D_0055B1C0[SUB->line + 1]);
@@ -2314,7 +2346,8 @@ void step_save_data_screen(DemoTask *w, u16 pressed, u16 held) {
 }
 
 /* The demo screen's pages: sets its work up, runs the pages (func_0054C370) until page 100, then
-   goes back to the title. */
+   goes back to the title.
+   File 1 only. */
 void func_0054CBB0(DemoTask *w) {
     u16 pressed = w->pressed;
 
@@ -2328,15 +2361,15 @@ void func_0054CBB0(DemoTask *w) {
         ((MenuWork *)D_0023BE40)->tex[3] = w->tex[3];
         ((MenuWork *)D_0023BE40)->unk58 = 0;
         ((MenuWork *)D_0023BE40)->unk60 = 0;
-        func_001BA7A0(10);
+        AreaFade_Start(10);
         ((MenuWork *)D_0023BE40)->wait = 10;
         w->sub++;
         break;
     case 1:
         if (--((MenuWork *)D_0023BE40)->wait == 0) {
-            func_001D6CE0();
+            load_download_sound_bank();
             request_bank_twelve_sound_by_event(0);
-            D_0023BE44 = (DemoPages *)D_003065DC[0];
+            D_0023BE44 = (DemoPages *)gOptionsWorkMemory[0];
             memset(D_0023BE44, 0, 0x30);
             w->sub++;
         }
@@ -2349,17 +2382,17 @@ void func_0054CBB0(DemoTask *w) {
         }
         break;
     case 3:
-        func_001BA7A0(9);
+        AreaFade_Start(9);
         ((MenuWork *)D_0023BE40)->wait = 10;
         w->sub++;
         break;
     case 4:
         if (--((MenuWork *)D_0023BE40)->wait == 0) {
             flSndAllStop();
-            cancel_profile_fade_clear_fullscreen();
-            func_001D6CD0();
+            AreaFade_ResetAndClearPause();
+            load_start_sound_bank();
             clear_session_byte_3243CD();
-            func_005403B0(w);
+            return_to_main_menu(w);
             func_0054BFE0();
             return;
         }
@@ -2374,7 +2407,8 @@ void func_0054CBB0(DemoTask *w) {
     }
 }
 
-/* Draws the page's boxes (6 once past page 10, 15 before) and its heading centred. */
+/* Draws the page's boxes (6 once past page 10, 15 before) and its heading centred.
+   File 1 only. */
 void func_0054CDD0(void) {
     MenuText *t;
     s32 i;
@@ -2390,9 +2424,9 @@ void func_0054CDD0(void) {
             func_0054BFF0(t, 1, -1);
         }
     }
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x18);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x18);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     width = strlen(D_0023A780);
     set_active_font_cursor_xy((0x280 - width * 12) / 2, 0x32);
@@ -2433,7 +2467,8 @@ extern char *D_0023A784;
 char **get_hdd_install_msg_group(s32 a);
 void func_0054D050(void);
 
-/* A page of the demo: its boxes, the bar (page 10 has none), the two prompts and the heading. */
+/* A page of the demo: its boxes, the bar (page 10 has none), the two prompts and the heading.
+   File 1 only. */
 void func_0054CEC0(void) {
     MenuText bar;
     MenuText *t;
@@ -2442,9 +2477,9 @@ void func_0054CEC0(void) {
     s32 width;
     char **msg;
 
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x12);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x12);
+    set_active_font_palette_index(0);
     set_active_font_packed_rgba(0x80808080);
     func_0054BFF0(D_0055A310, 0xF, -1);
     if (D_0023BE44->page != 10) {
@@ -2465,27 +2500,28 @@ void func_0054CEC0(void) {
         set_active_font_cursor_xy(D_0023A450[1].x, D_0023A450[1].y);
         draw_text_at_cursor(msg[1]);
     }
-    set_font_line_and_advance_size(0x18);
+    set_font_square_size(0x18);
     width = strlen(D_0023A784);
     set_active_font_cursor_xy((0x280 - width * 12) / 2, 0x32);
     draw_text_at_cursor(D_0023A784);
 }
 
-/* A count as a page shows it (at most 9999). */
+/* A count as a page shows it (at most 9999).
+   File 1 only. */
 static inline s32 PageCount(s32 n) {
     /* match: written as a self-assigning ternary the branch keeps its delay slot empty. */
     n = n > 9999 ? 9999 : n;
     return n;
 }
 
-extern char D_00563F80[][0x100];    /* the record page's lines */
+extern char gRecordPageLines[][0x100];    /* the record page's lines */
 extern char *D_002167B0[];           /* per scenario, two pieces of its name */
 extern char *D_00216790[];
 extern char *D_00216770[];
 char *D_0055B200[4] = {
     "(EASY)", "(NORMAL)",
     "(HARD)", "(VERY HARD)",
-};
+};           /* the four columns' headings */
 extern u8 D_00306645[];
 extern f32 D_00239CC0;
 char D_00560FA0[] = "<c1>\201y\212\356\226{\203f\201[\203^(\221\215\215\207)\201z<c0>";
@@ -2559,7 +2595,7 @@ char D_005618B0[] = "<c3>YOKO<c0>";
 char D_005618C0[] = "<c3>CINDY<c0>";
 s32 sprintf(char *s, const char *f, ...);
 char *decode_event_list_text(s32 file, s32 item);  /* an item's name */
-char *decode_special_item_text(s32 n);                /* a description's name */
+char *decode_description_name(s32 n);                /* a description's name */
 void func_0034D2B0(u8 n, u8 *out);
 void func_0034D3C0(u8 n, u8 *out);
 void func_0034D120(u8 n, u8 *out);
@@ -2570,21 +2606,22 @@ u8 func_0034D4C0(u8 n);
 #define CAP9999(n) ((n) > 9999 ? 9999 : (n))
 
 /* A bit per description found, for D_00306645. */
-#define FOUND(n) (D_00301D60.unk24[D_00306645[0]][(n) / 32] & (1 << ((n) % 32)))
+#define FOUND(n) (gSystemSave.unk24[D_00306645[0]][(n) / 32] & (1 << ((n) % 32)))
 
 /* A group of 20 descriptions: its heading, then the ones found. */
 #define FOUND_GROUP(heading, first)                                                 \
-    strcpy(D_00563F80[line], heading);                                              \
+    strcpy(gRecordPageLines[line], heading);                                              \
     for (j = (first); j < (first) + 20; j++) {                                      \
         if (FOUND(j)) {                                                             \
             line++;                                                                 \
-            sprintf(D_00563F80[line], D_005613A0, decode_special_item_text(j));                \
+            sprintf(gRecordPageLines[line], D_005613A0, decode_description_name(j));                \
         }                                                                           \
     }
 
-/* The record pages, each filling D_00563F80's lines for one file's block of the save and returning how
+/* The record pages, each filling gRecordPageLines's lines for one file's block of the save and returning how
    many there are. First: the play time, the money, the share of each kind of enemy beaten, the
-   distance, the items, the shares of func_0034D120 and func_0034D4C0. */
+   distance, the items, the shares of func_0034D120 and func_0034D4C0.
+   File 1 only. */
 #pragma push
 #pragma optimization_level 4
 static inline s32 PlayPage(s32 file) {
@@ -2595,50 +2632,52 @@ static inline s32 PlayPage(s32 file) {
     u32 money;
     f32 dist;
 
-    memset(D_00563F80, 0, 0x40000);
-    strcpy(D_00563F80[0], D_00560FA0);
-    strcpy(D_00563F80[1], D_00560FC0);
-    t = D_00301D60.file[file].unk0;
+    memset(gRecordPageLines, 0, 0x40000);
+    strcpy(gRecordPageLines[0], D_00560FA0);
+    strcpy(gRecordPageLines[1], D_00560FC0);
+    t = gSystemSave.file[file].unk0;
     t = t > 0x405F7DFFU ? 0x405F7DFF : t;
     h = (s32)t / 108000;
     m = (s32)(t - h * 108000) / 1800;
-    sprintf(D_00563F80[2], D_00560FD8, h, m);
-    strcpy(D_00563F80[4], D_00560FF0);
-    money = D_00301D60.unk41B4;
+    sprintf(gRecordPageLines[2], D_00560FD8, h, m);
+    strcpy(gRecordPageLines[4], D_00560FF0);
+    money = gSystemSave.unk41B4;
     money = money > 9999999U ? 9999999 : money;
-    sprintf(D_00563F80[5], D_00561010, money);
-    strcpy(D_00563F80[7], D_00561020);
+    sprintf(gRecordPageLines[5], D_00561010, money);
+    strcpy(gRecordPageLines[7], D_00561020);
     func_0034D2B0(file, pct);
-    sprintf(D_00563F80[8], D_00561040, pct[0], pct[1], pct[2]);
-    sprintf(D_00563F80[9], D_00561080, pct[3], pct[4], pct[5]);
-    sprintf(D_00563F80[10], D_005610C0, pct[6], pct[7], pct[8]);
-    strcpy(D_00563F80[12], D_00561100);
-    dist = (f32)D_00301D60.file[file].unk4 / (f32)100000;
+    sprintf(gRecordPageLines[8], D_00561040, pct[0], pct[1], pct[2]);
+    sprintf(gRecordPageLines[9], D_00561080, pct[3], pct[4], pct[5]);
+    sprintf(gRecordPageLines[10], D_005610C0, pct[6], pct[7], pct[8]);
+    strcpy(gRecordPageLines[12], D_00561100);
+    dist = (f32)gSystemSave.file[file].unk4 / (f32)100000;
     if (dist > 9999.999f) {
         dist = 9999.999f;
     }
-    sprintf(D_00563F80[13], D_00561118, dist);
-    strcpy(D_00563F80[15], D_00561120);
-    sprintf(D_00563F80[16], D_00561138, func_0034D020(file));
-    strcpy(D_00563F80[18], D_00561140);
+    sprintf(gRecordPageLines[13], D_00561118, dist);
+    strcpy(gRecordPageLines[15], D_00561120);
+    sprintf(gRecordPageLines[16], D_00561138, func_0034D020(file));
+    strcpy(gRecordPageLines[18], D_00561140);
     func_0034D120(file, pct);
-    sprintf(D_00563F80[19], D_00561158, pct[0]);
-    sprintf(D_00563F80[20], D_00561168, pct[1]);
-    sprintf(D_00563F80[21], D_00561178, pct[2]);
-    sprintf(D_00563F80[22], D_00561188, pct[3]);
-    sprintf(D_00563F80[23], D_00561198, pct[4]);
-    strcpy(D_00563F80[25], D_005611B0);
-    sprintf(D_00563F80[26], D_00561138, func_0034D4C0(file));
+    sprintf(gRecordPageLines[19], D_00561158, pct[0]);
+    sprintf(gRecordPageLines[20], D_00561168, pct[1]);
+    sprintf(gRecordPageLines[21], D_00561178, pct[2]);
+    sprintf(gRecordPageLines[22], D_00561188, pct[3]);
+    sprintf(gRecordPageLines[23], D_00561198, pct[4]);
+    strcpy(gRecordPageLines[25], D_005611B0);
+    sprintf(gRecordPageLines[26], D_00561138, func_0034D4C0(file));
     return 27;
 }
 
-/* Returns the first play-record page (calls PlayPage with 1). */
+/* Returns the first play-record page (calls PlayPage with 1).
+   File 1 only. */
 s32 func_0054D8D0(void) {
     return PlayPage(1);
 }
 #pragma pop
 
-/* Each of the five scenarios' two counts, its records' nine counts in four columns, and its items. */
+/* Each of the five scenarios' two counts, its records' nine counts in four columns, and its items.
+   File 1 only. */
 static inline s32 ScenarioPage(s32 file) {
     s32 v[9];
     s32 line;
@@ -2646,51 +2685,51 @@ static inline s32 ScenarioPage(s32 file) {
     s32 j;
     s32 k;
 
-    memset(D_00563F80, 0, 0x40000);
+    memset(gRecordPageLines, 0, 0x40000);
     line = 0;
-    strcpy(D_00563F80[0], D_005611E0);
+    strcpy(gRecordPageLines[0], D_005611E0);
     line++;
-    strcpy(D_00563F80[line], D_00561210);
+    strcpy(gRecordPageLines[line], D_00561210);
     for (i = 0; i <= 4; i++) {
-        if (D_00301D60.file[file].unk1CC8[i >> 5] & (1 << (i % 32))) {
+        if (gSystemSave.file[file].unk1CC8[i >> 5] & (1 << (i % 32))) {
             s32 a;
             s32 b;
 
             line++;
-            a = CAP9999(D_00301D60.file[file].record[i].unk2);
-            b = CAP9999(D_00301D60.file[file].record[i].unk0);
-            sprintf(D_00563F80[line], D_00561240, D_002167B0[i], D_00216790[i], a, b);
+            a = CAP9999(gSystemSave.file[file].record[i].unk2);
+            b = CAP9999(gSystemSave.file[file].record[i].unk0);
+            sprintf(gRecordPageLines[line], D_00561240, D_002167B0[i], D_00216790[i], a, b);
         }
     }
     line += 2;
-    strcpy(D_00563F80[line], D_00561260);
+    strcpy(gRecordPageLines[line], D_00561260);
     for (i = 0; i <= 4; i++) {
-        if (D_00301D60.file[file].unk1CC8[i >> 5] & (1 << (i % 32))) {
+        if (gSystemSave.file[file].unk1CC8[i >> 5] & (1 << (i % 32))) {
             for (j = 0; j < 4; j++) {
                 for (k = 0; k < 9; k++) {
-                    v[k] = CAP9999(D_00301D60.file[file].record[i].count[k][j]);
+                    v[k] = CAP9999(gSystemSave.file[file].record[i].count[k][j]);
                 }
                 line++;
-                sprintf(D_00563F80[line], D_00561290, D_002167B0[i], D_00216770[i], D_0055B200[j]);
+                sprintf(gRecordPageLines[line], D_00561290, D_002167B0[i], D_00216770[i], D_0055B200[j]);
                 line++;
-                sprintf(D_00563F80[line], D_005612B0, v[0], v[1], v[2]);
+                sprintf(gRecordPageLines[line], D_005612B0, v[0], v[1], v[2]);
                 line++;
-                sprintf(D_00563F80[line], D_005612F0, v[3], v[4], v[5]);
+                sprintf(gRecordPageLines[line], D_005612F0, v[3], v[4], v[5]);
                 line++;
-                sprintf(D_00563F80[line], D_00561330, v[6], v[7], v[8]);
+                sprintf(gRecordPageLines[line], D_00561330, v[6], v[7], v[8]);
             }
             line++;
         }
     }
-    strcpy(D_00563F80[line + 2], D_00561370);
+    strcpy(gRecordPageLines[line + 2], D_00561370);
     line += 3;
     for (i = 0; i <= 4; i++) {
-        if (D_00301D60.file[file].unk1CC8[i >> 5] & (1 << (i % 32))) {
-            sprintf(D_00563F80[line], D_00561390, D_002167B0[i], D_00216770[i]);
+        if (gSystemSave.file[file].unk1CC8[i >> 5] & (1 << (i % 32))) {
+            sprintf(gRecordPageLines[line], D_00561390, D_002167B0[i], D_00216770[i]);
             line++;
             for (j = 0; j < 64; j++) {
-                if (D_00301D60.itemBits[i][j >> 5] & (1 << (j & 0x1F))) {
-                    sprintf(D_00563F80[line], D_005613A0, decode_event_list_text(i, j));
+                if (gSystemSave.itemBits[i][j >> 5] & (1 << (j & 0x1F))) {
+                    sprintf(gRecordPageLines[line], D_005613A0, decode_event_list_text(i, j));
                     line++;
                 }
             }
@@ -2700,38 +2739,41 @@ static inline s32 ScenarioPage(s32 file) {
     return line;
 }
 
-/* Returns the single-player scenario clear records page. */
+/* Returns the single-player scenario clear records page.
+   File 1 only. */
 s32 format_single_play_scenario_clear(void) {
     return ScenarioPage(1);
 }
 
-/* The use of items (func_0034D3C0's shares) and the file's six counts. */
+/* The use of items (func_0034D3C0's shares) and the file's six counts.
+   File 1 only. */
 static inline s32 ItemPage(s32 file) {
     u8 pct[4];
 
-    memset(D_00563F80, 0, 0x40000);
-    strcpy(D_00563F80[0], D_005613B0);
-    strcpy(D_00563F80[1], D_005613E0);
-    sprintf(D_00563F80[2], D_00561408, PageCount(D_00301D60.file[file].unk1CBC[0]));
-    strcpy(D_00563F80[4], D_00561410);
+    memset(gRecordPageLines, 0, 0x40000);
+    strcpy(gRecordPageLines[0], D_005613B0);
+    strcpy(gRecordPageLines[1], D_005613E0);
+    sprintf(gRecordPageLines[2], D_00561408, PageCount(gSystemSave.file[file].unk1CBC[0]));
+    strcpy(gRecordPageLines[4], D_00561410);
     func_0034D3C0(file, pct);
-    sprintf(D_00563F80[5], D_00561438, pct[0]);
-    sprintf(D_00563F80[6], D_00561448, pct[1]);
-    sprintf(D_00563F80[7], D_00561458, pct[2]);
-    sprintf(D_00563F80[8], D_00561468, pct[3]);
-    strcpy(D_00563F80[10], D_00561480);
-    sprintf(D_00563F80[11], D_00561408, PageCount(D_00301D60.file[file].unk1CBC[1]));
-    strcpy(D_00563F80[13], D_005614B0);
-    sprintf(D_00563F80[14], D_00561408, PageCount(D_00301D60.file[file].unk1CBC[2]));
-    strcpy(D_00563F80[16], D_005614E0);
-    sprintf(D_00563F80[17], D_00561500, PageCount(D_00301D60.file[file].unk1CBC[3]));
-    sprintf(D_00563F80[18], D_00561520, PageCount(D_00301D60.file[file].unk1CBC[4]));
-    strcpy(D_00563F80[20], D_00561540);
-    sprintf(D_00563F80[21], D_00561408, PageCount(D_00301D60.file[file].unk1CBC[5]));
+    sprintf(gRecordPageLines[5], D_00561438, pct[0]);
+    sprintf(gRecordPageLines[6], D_00561448, pct[1]);
+    sprintf(gRecordPageLines[7], D_00561458, pct[2]);
+    sprintf(gRecordPageLines[8], D_00561468, pct[3]);
+    strcpy(gRecordPageLines[10], D_00561480);
+    sprintf(gRecordPageLines[11], D_00561408, PageCount(gSystemSave.file[file].unk1CBC[1]));
+    strcpy(gRecordPageLines[13], D_005614B0);
+    sprintf(gRecordPageLines[14], D_00561408, PageCount(gSystemSave.file[file].unk1CBC[2]));
+    strcpy(gRecordPageLines[16], D_005614E0);
+    sprintf(gRecordPageLines[17], D_00561500, PageCount(gSystemSave.file[file].unk1CBC[3]));
+    sprintf(gRecordPageLines[18], D_00561520, PageCount(gSystemSave.file[file].unk1CBC[4]));
+    strcpy(gRecordPageLines[20], D_00561540);
+    sprintf(gRecordPageLines[21], D_00561408, PageCount(gSystemSave.file[file].unk1CBC[5]));
     return 22;
 }
 
-/* Returns the single-player battle records page. */
+/* Returns the single-player battle records page.
+   File 1 only. */
 s32 format_single_play_battle(void) {
     return ItemPage(1);
 }
@@ -2759,10 +2801,10 @@ char D_00561790[] =
 /* A line per scenario of file f listed whose records have any of mask's flags. */
 #define FLAG_LINES(f, mask)                                                         \
     for (i = 0; i <= 4; i++) {                                                      \
-        if (D_00301D60.file[f].unk1CC8[i >> 5] & (1 << (i % 32))) {                 \
-            if (D_00301D60.file[f].record[i].unk94 & (mask)) {                      \
+        if (gSystemSave.file[f].unk1CC8[i >> 5] & (1 << (i % 32))) {                 \
+            if (gSystemSave.file[f].record[i].unk94 & (mask)) {                      \
                 line++;                                                             \
-                sprintf(D_00563F80[line], D_005615C0, D_002167B0[i], D_00216770[i]); \
+                sprintf(gRecordPageLines[line], D_005615C0, D_002167B0[i], D_00216770[i]); \
             }                                                                       \
         }                                                                           \
     }
@@ -2770,16 +2812,16 @@ char D_00561790[] =
 /* A heading, then each of file f's listed scenarios' time k, column c, as hours, minutes and seconds (at most 99 hours). */
 #define TIME_LINES(f, heading, k, c)                                                \
     line += 2;                                                                      \
-    strcpy(D_00563F80[line], heading);                                              \
+    strcpy(gRecordPageLines[line], heading);                                              \
     for (i = 0; i <= 4; i++) {                                                      \
-        if (D_00301D60.file[f].unk1CC8[i >> 5] & (1 << (i % 32))) {                 \
-            t = D_00301D60.file[f].record[i].unk4[k][c];                            \
+        if (gSystemSave.file[f].unk1CC8[i >> 5] & (1 << (i % 32))) {                 \
+            t = gSystemSave.file[f].record[i].unk4[k][c];                            \
             t = t > 100 * 108000 - 1U ? 100 * 108000 - 1 : t;                       \
             h = (s32)t / 108000;                                                    \
             t -= h * 108000;                                                        \
             m = (s32)t / 1800;                                                      \
             line++;                                                                 \
-            sprintf(D_00563F80[line], D_00561630, D_002167B0[i], D_00216790[i], h, m, \
+            sprintf(gRecordPageLines[line], D_00561630, D_002167B0[i], D_00216790[i], h, m, \
                     (s32)(t - m * 1800) / 30);                                      \
         }                                                                           \
     }
@@ -2787,18 +2829,19 @@ char D_00561790[] =
 /* A heading, then each of file f's listed scenarios' amount k, column c (at most 9999999). */
 #define AMOUNT_LINES(f, heading, k, c)                                              \
     line += 2;                                                                      \
-    strcpy(D_00563F80[line], heading);                                              \
+    strcpy(gRecordPageLines[line], heading);                                              \
     for (i = 0; i <= 4; i++) {                                                      \
-        if (D_00301D60.file[f].unk1CC8[i >> 5] & (1 << (i % 32))) {                 \
-            t = D_00301D60.file[f].record[i].unk24[k][c];                           \
+        if (gSystemSave.file[f].unk1CC8[i >> 5] & (1 << (i % 32))) {                 \
+            t = gSystemSave.file[f].record[i].unk24[k][c];                           \
             t = t > 9999999U ? 9999999 : t;                                         \
             line++;                                                                 \
-            sprintf(D_00563F80[line], D_00561710, D_002167B0[i], D_00216790[i], t); \
+            sprintf(gRecordPageLines[line], D_00561710, D_002167B0[i], D_00216790[i], t); \
         }                                                                           \
     }
 
 /* Page 4 of file 1's records: the scenarios with either set of flags, their four times and four
-   amounts. */
+   amounts.
+   File 1 only. */
 s32 format_single_play_special_achievement(void) {
     s32 line;
     s32 i;
@@ -2806,14 +2849,14 @@ s32 format_single_play_special_achievement(void) {
     s32 h;
     s32 m;
 
-    memset(D_00563F80, 0, 0x40000);
+    memset(gRecordPageLines, 0, 0x40000);
     line = 0;
-    strcpy(D_00563F80[line], D_00561570);
+    strcpy(gRecordPageLines[line], D_00561570);
     line++;
-    strcpy(D_00563F80[line], D_00561590);
+    strcpy(gRecordPageLines[line], D_00561590);
     FLAG_LINES(1, 0xF);
     line += 2;
-    strcpy(D_00563F80[line], D_005615D0);
+    strcpy(gRecordPageLines[line], D_005615D0);
     FLAG_LINES(1, 0xF0);
     TIME_LINES(1, D_00561600, 0, 0);
     TIME_LINES(1, D_00561650, 1, 0);
@@ -2826,33 +2869,34 @@ s32 format_single_play_special_achievement(void) {
     return line + 1;
 }
 
-/* The descriptions found: each scenario's 20 (from 160), then the first 160 in eight groups. */
+/* The descriptions found: each scenario's 20 (from 160), then the first 160 in eight groups.
+   File 1 only. */
 static inline s32 FoundPage(s32 file) {
     s32 line;
     s32 i;
     s32 j;
     s32 first;
 
-    memset(D_00563F80, 0, 0x40000);
+    memset(gRecordPageLines, 0, 0x40000);
     line = 0;
-    strcpy(D_00563F80[0], D_005617C0);
-    strcpy(D_00563F80[1], D_005617F0);
+    strcpy(gRecordPageLines[0], D_005617C0);
+    strcpy(gRecordPageLines[1], D_005617F0);
     line += 2;
     for (i = 0; i <= 4; i++) {
-        if (D_00301D60.file[file].unk1CC8[i >> 5] & (1 << (i % 32))) {
-            sprintf(D_00563F80[line], D_00561390, D_002167B0[i], D_00216770[i]);
+        if (gSystemSave.file[file].unk1CC8[i >> 5] & (1 << (i % 32))) {
+            sprintf(gRecordPageLines[line], D_00561390, D_002167B0[i], D_00216770[i]);
             line++;
             first = i * 20 + 160;
             for (j = first; j < first + 20; j++) {
                 if (FOUND(j)) {
-                    sprintf(D_00563F80[line], D_005613A0, decode_special_item_text(j));
+                    sprintf(gRecordPageLines[line], D_005613A0, decode_description_name(j));
                     line++;
                 }
             }
             line++;
         }
     }
-    strcpy(D_00563F80[line], D_00561820);
+    strcpy(gRecordPageLines[line], D_00561820);
     line++;
     FOUND_GROUP(D_00561850, 0);
     line += 2;
@@ -2872,12 +2916,14 @@ static inline s32 FoundPage(s32 file) {
     return line + 1;
 }
 
-/* Returns the single-player special item records page. */
+/* Returns the single-player special item records page.
+   File 1 only. */
 s32 format_single_play_special_item(void) {
     return FoundPage(1);
 }
 
-/* File 0's pages. */
+/* File 0's pages.
+   File 1 only. */
 #pragma push
 #pragma optimization_level 4
 s32 func_0054F660(void) {
@@ -2885,12 +2931,14 @@ s32 func_0054F660(void) {
 }
 #pragma pop
 
-/* Returns the network-play scenario clear records page. */
+/* Returns the network-play scenario clear records page.
+   File 1 only. */
 s32 format_network_play_scenario_clear(void) {
     return ScenarioPage(0);
 }
 
-/* Returns the network-play battle records page. */
+/* Returns the network-play battle records page.
+   File 1 only. */
 s32 format_network_play_battle(void) {
     return ItemPage(0);
 }
@@ -2944,7 +2992,8 @@ char D_00561C70[] =
     "<c2>\201\203\215\305\215\202\203\212\203U\203\213\203g\203|\203C\203\223\203g(\203V\203i\203\212\203I\203\202"
     "\201[\203h:VERY HARD)\201\204<c0>";
 
-/* Page 4 of file 0's records: as format_single_play_special_achievement, with each time and amount in two columns. */
+/* Page 4 of file 0's records: as format_single_play_special_achievement, with each time and amount in two columns.
+   File 1 only. */
 s32 format_network_play_special_records(void) {
     s32 line;
     s32 i;
@@ -2952,14 +3001,14 @@ s32 format_network_play_special_records(void) {
     s32 h;
     s32 m;
 
-    memset(D_00563F80, 0, 0x40000);
+    memset(gRecordPageLines, 0, 0x40000);
     line = 0;
-    strcpy(D_00563F80[line], D_00561570);
+    strcpy(gRecordPageLines[line], D_00561570);
     line++;
-    strcpy(D_00563F80[line], D_00561590);
+    strcpy(gRecordPageLines[line], D_00561590);
     FLAG_LINES(0, 0xF);
     line += 2;
-    strcpy(D_00563F80[line], D_005615D0);
+    strcpy(gRecordPageLines[line], D_005615D0);
     FLAG_LINES(0, 0xF0);
     TIME_LINES(0, D_005618D0, 0, 1);
     TIME_LINES(0, D_00561900, 1, 1);
@@ -2980,7 +3029,8 @@ s32 format_network_play_special_records(void) {
     return line + 1;
 }
 
-/* Returns the network-play special item records page. */
+/* Returns the network-play special item records page.
+   File 1 only. */
 s32 format_network_play_special_item(void) {
     return FoundPage(0);
 }
@@ -2989,7 +3039,8 @@ s32 format_network_play_special_item(void) {
 extern u32 D_00305DF4[][8];
 extern u32 D_00305E54[][8];
 
-/* 1 when who (-1: the first) has bit in D_00305DF4. */
+/* 1 when who (-1: the first) has bit in D_00305DF4.
+   File 1 only. */
 s32 test_collection_entry_available_bit(s8 who, u16 bit) {
     u8 w;
     u32 word;
@@ -3016,7 +3067,8 @@ s32 test_collection_entry_available_bit(s8 who, u16 bit);
 
 /* The records list's controls: up and down move the entry (a page of 16 from unk10), left and right jump
    eight, L1 and R1 change the list; 0x20 opens the record seen or the one bought (a window of its own per
-   list), 0x10 leaves. */
+   list), 0x10 leaves.
+   File 1 only. */
 void handle_collection_grid_category(MenuState *m) {
     s16 to;
     s16 top;
@@ -3024,7 +3076,7 @@ void handle_collection_grid_category(MenuState *m) {
     s32 repeat;         /* match: read inside the first test, then reused */
     RecordEntry *list;
 
-    if (D_003063E0[0] & 4 || (repeat = D_003063F8[0]) & 4) {
+    if (gMenuPad[0] & 4 || (repeat = D_003063F8[0]) & 4) {
         if (--m->unk6 < 0) {
             m->unk6 = 0;
         } else {
@@ -3033,7 +3085,7 @@ void handle_collection_grid_category(MenuState *m) {
         if (m->unk10 > m->unk6) {
             m->unk10 -= 8;
         }
-    } else if (D_003063E0[0] & 8 || repeat & 8) {
+    } else if (gMenuPad[0] & 8 || repeat & 8) {
         if (++m->unk6 >= D_0055B2F0[m->unk4]) {
             m->unk6 = D_0055B2F0[m->unk4] - 1;
         } else {
@@ -3042,7 +3094,7 @@ void handle_collection_grid_category(MenuState *m) {
         if (m->unk10 + 0x10 <= m->unk6) {
             m->unk10 += 8;
         }
-    } else if (D_003063E0[0] & 1 || repeat & 1) {
+    } else if (gMenuPad[0] & 1 || repeat & 1) {
         to = m->unk6 - 8;
         if (to < 0) {
             to = 0;
@@ -3058,7 +3110,7 @@ void handle_collection_grid_category(MenuState *m) {
         if (m->unk10 > m->unk6) {
             m->unk10 -= 8;
         }
-    } else if (D_003063E0[0] & 2 || repeat & 2) {
+    } else if (gMenuPad[0] & 2 || repeat & 2) {
         n = D_0055B2F0[m->unk4];
         to = m->unk6 + 8;
         if (to >= n) {
@@ -3075,7 +3127,7 @@ void handle_collection_grid_category(MenuState *m) {
         if (m->unk10 + 0x10 <= m->unk6) {
             m->unk10 += 8;
         }
-    } else if (D_003063E0[0] & 0x800) {
+    } else if (gMenuPad[0] & 0x800) {
         request_bank_twelve_sound_by_event(2);
         if (--m->unk4 < 0) {
             m->unk4 = 4;
@@ -3098,7 +3150,7 @@ void handle_collection_grid_category(MenuState *m) {
                 m->unk10 = top;
             }
         }
-    } else if (D_003063E0[0] & 0x400) {
+    } else if (gMenuPad[0] & 0x400) {
         request_bank_twelve_sound_by_event(2);
         if (++m->unk4 > 4) {
             m->unk4 = 0;
@@ -3122,8 +3174,8 @@ void handle_collection_grid_category(MenuState *m) {
             }
         }
     }
-    if (D_003063E0[0] & 0x20) {
-        list = D_0055C080[m->unk4];
+    if (gMenuPad[0] & 0x20) {
+        list = gRecordLists[m->unk4];
         if (test_collection_entry_purchased_bit(list[m->unk6].who, list[m->unk6].bit)) {
             switch (m->unk4) {
             case 0:
@@ -3147,7 +3199,7 @@ void handle_collection_grid_category(MenuState *m) {
             m->sub = 0;
         }
         request_bank_twelve_sound_by_event(1);
-    } else if (D_003063E0[0] & 0x10) {
+    } else if (gMenuPad[0] & 0x10) {
         m->unk1 = 8;
         m->step = 0;
         request_bank_twelve_sound_by_event(7);
@@ -3166,7 +3218,7 @@ typedef struct {
 } RecordPage;
 extern RecordPics *D_0055CA30[];
 extern RecordPage D_005A4082[];
-void play_collection_audio_descriptor(s32 pic);
+s32 play_collection_picture_sound(s32 i);
 void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m);
 void build_purchased_sound_collection_rows(MenuState *m);
 void draw_collection_sound_browser_track_rows(MenuState *m);
@@ -3175,11 +3227,12 @@ u8 animate_collection_modal_open_or_close(MenuFade *f, s32 in);
 void request_bank_twelve_sound_by_event(s32 id);
 void start_ADXT_archive_member(s32 a, s32 b, s32 c);
 void configure_stream_channel_level_ramp(s32 a, s32 b, s32 c);
-extern s32 D_003063E0[];
+extern s32 gMenuPad[];
 extern s32 D_003063F8[];
 
 /* The record window: opens, picks a record (unk2D from unk2E) and turns its pages (D_005A4082), shows one
-   (a movie or a picture) with 0x20, and closes. */
+   (a movie or a picture) with 0x20, and closes.
+   File 1 only. */
 void run_collection_purchased_soundtrack(MenuState *m) {
     s32 pad;
     RecordPics *r;
@@ -3213,7 +3266,7 @@ void run_collection_purchased_soundtrack(MenuState *m) {
     case 3:
         switch (m->sub) {
         case 0:
-            pad = D_003063E0[0] | D_003063F8[0];
+            pad = gMenuPad[0] | D_003063F8[0];
             if (pad & 1) {
                 if (m->cursor > 0) {
                     m->cursor--;
@@ -3238,7 +3291,7 @@ void run_collection_purchased_soundtrack(MenuState *m) {
                 }
             }
             r = D_0055CA30[(s16)D_005A4080[m->cursor].id];
-            pad = D_003063E0[0] | D_003063F8[0];
+            pad = gMenuPad[0] | D_003063F8[0];
             if (pad & 4) {
                 request_bank_twelve_sound_by_event(2);
                 if (--D_005A4082[m->cursor].page < 0) {
@@ -3250,7 +3303,7 @@ void run_collection_purchased_soundtrack(MenuState *m) {
                     D_005A4082[m->cursor].page = 0;
                 }
             }
-            if (D_003063E0[0] & 0x20) {
+            if (gMenuPad[0] & 0x20) {
                 request_bank_twelve_sound_by_event(1);
                 m->unk30[4] = 1;
                 r = D_0055CA30[(s16)D_005A4080[m->cursor].id];
@@ -3260,9 +3313,9 @@ void run_collection_purchased_soundtrack(MenuState *m) {
                     configure_stream_channel_level_ramp(0, 0, 0xA);
                     m->wait = 0xF;
                 } else {
-                    play_collection_audio_descriptor(r->pic[D_005A4082[m->cursor].page]);
+                    play_collection_picture_sound(r->pic[D_005A4082[m->cursor].page]);
                 }
-            } else if (D_003063E0[0] & 0x10) {
+            } else if (gMenuPad[0] & 0x10) {
                 request_bank_twelve_sound_by_event(7);
                 m->step++;
                 m->sub = 0;
@@ -3272,11 +3325,12 @@ void run_collection_purchased_soundtrack(MenuState *m) {
         case 1:
             if (--m->wait <= 0) {
                 m->sub++;
-                play_collection_audio_descriptor(D_0055CA30[(s16)D_005A4080[m->cursor].id]->pic[D_005A4082[m->cursor].page]);
+                play_collection_picture_sound(D_0055CA30[(
+                        s16)D_005A4080[m->cursor].id]->pic[D_005A4082[m->cursor].page]);
             }
             break;
         case 2:
-            if (D_003063E0[0] & 0x30) {
+            if (gMenuPad[0] & 0x30) {
                 m->sub++;
                 m->wait = 0xF;
                 configure_stream_channel_level_ramp(0, 0, 0x14);
@@ -3295,7 +3349,7 @@ void run_collection_purchased_soundtrack(MenuState *m) {
             m->step++;
             m->sub = 0;
             if (m->unk30[4]) {
-                play_collection_audio_descriptor(0);
+                play_collection_picture_sound(0);
             }
         }
         break;
@@ -3352,21 +3406,23 @@ s16 D_0055C410[32][5] = {
     { 68, 69, 70, 71, 84 },
     { 85, 86, 87, 88, 89 },
     { 0, 0, 0, 0, 0 },
-};
+};     /* per record id: for bits below 0xC a bit and its byte in gSystemSave.unk4; else
+                                   up to five bits of the words at unk4 + 8 (-1 ends) */
 /* The save's words from 0xC, as the records mark them. */
 typedef struct {
     u8 unk0[0xC];
     u32 unkC[6];
 } SaveWords;
 
-void func_001D6CD0(void);
-void cancel_profile_fade_clear_fullscreen(void);
+void load_start_sound_bank(void);
+void AreaFade_ResetAndClearPause(void);
 void unregister_render_callback(void (*fn)(void));
 void draw_queued_messages(void);
 void func_001C0940(s32 a, s32 b);
 s32 func_001C0C20(void);
 
-/* Leaving the records: marks what the records seen unlock (the second and fifth lists), then saves. */
+/* Leaving the records: marks what the records seen unlock (the second and fifth lists), then saves.
+   File 1 only. */
 void apply_purchased_collection_unlocks(MenuState *m) {
     RecordEntry *list;
     u16 *bit;
@@ -3379,13 +3435,13 @@ void apply_purchased_collection_unlocks(MenuState *m) {
 
     switch (m->step) {
     case 0:
-        list = D_0055C080[1];
+        list = gRecordLists[1];
         for (i = 0; i < 31; i++) {
             e = &list[i];
             bit = &e->bit;      /* match: bit and id read through pointers */
             if (test_collection_entry_purchased_bit(e->who, e->bit)) {
                 if (*bit < 0xC) {
-                    D_00301D60.unk4[D_0055C410[e->id][1]] |= (u8)(1 << D_0055C410[e->id][0]);
+                    gSystemSave.unk4[D_0055C410[e->id][1]] |= (u8)(1 << D_0055C410[e->id][0]);
                 } else {
                     for (id = &e->id, k = 0; k < 5; k++) {
                         v = D_0055C410[*id][k];
@@ -3393,28 +3449,28 @@ void apply_purchased_collection_unlocks(MenuState *m) {
                             break;
                         }
                         n = v;
-                        ((SaveWords *)&D_00301D60)->unkC[n >> 5] |= 1 << (n % 32);
+                        ((SaveWords *)&gSystemSave)->unkC[n >> 5] |= 1 << (n % 32);
                     }
                 }
             }
         }
-        list = D_0055C080[4];
+        list = gRecordLists[4];
         for (i = 0; i < 4; i++) {
             e = &list[i];
             bit = &e->bit;
             if (test_collection_entry_purchased_bit(e->who, e->bit)) {
                 switch (*bit) {
                 case 0xAB:
-                    D_00301D60.unk4[0x1F] |= 4;
+                    gSystemSave.unk4[0x1F] |= 4;
                     break;
                 case 0xAC:
-                    D_00301D60.unk4[0x1F] |= 8;
+                    gSystemSave.unk4[0x1F] |= 8;
                     break;
                 case 0xAF:
-                    D_00301D60.unk4[0x1B] |= 4;
+                    gSystemSave.unk4[0x1B] |= 4;
                     break;
                 case 0xB0:
-                    D_00301D60.unk4[0x1B] |= 1;
+                    gSystemSave.unk4[0x1B] |= 1;
                     break;
                 }
             }
@@ -3426,9 +3482,9 @@ void apply_purchased_collection_unlocks(MenuState *m) {
         }
         m->wait = 0xA;
         stop_three_stream_channels();
-        func_001D6CD0();
+        load_start_sound_bank();
         unregister_render_callback(draw_queued_messages);
-        cancel_profile_fade_clear_fullscreen();
+        AreaFade_ResetAndClearPause();
         break;
     case 1:
         if (--m->wait == 0) {
@@ -3449,7 +3505,8 @@ void apply_purchased_collection_unlocks(MenuState *m) {
 }
 
 /* The same in D_00305E54 (the records seen). Static in the original (its callers keep registers over it); the
-   callers still in asm reach it at its address. */
+   callers still in asm reach it at its address.
+   File 1 only. */
 static s32 test_collection_entry_purchased_bit(s8 who, u16 bit) {
     u8 w;
     u32 word;
@@ -3471,9 +3528,10 @@ typedef struct {
     s16 r[4];           /* x0, y0, x1, y1 */
     u32 c[4];
 } Box4;
-void emit_four_color_screen_rectangle_as_gouraud_triangle_strip(Box4 *b);
+s32 Sprite2D_DrawGradientRect();
 
-/* Draws a coloured rectangle for each of n menu text boxes. */
+/* Draws a coloured rectangle for each of n menu text boxes.
+   File 1 only. */
 void func_00557AF0(MenuText *t, MenuFont *unused, s32 n, u32 c0, u32 c1, u32 c2, u32 c3) {
     Box4 b;
     s32 i;
@@ -3495,7 +3553,7 @@ void func_00557AF0(MenuText *t, MenuFont *unused, s32 n, u32 c0, u32 c1, u32 c2,
         *p1 = c1;
         *p2 = c2;
         *p3 = c3;
-        emit_four_color_screen_rectangle_as_gouraud_triangle_strip(&b);
+        Sprite2D_DrawGradientRect(&b);
     }
 }
 
@@ -3506,30 +3564,32 @@ typedef struct {
 } MenuRect;
 extern MenuRect D_0055FBC0[];
 
-/* The yes/no window over the records (unk35 2: with the cursor and the question). */
+/* The yes/no window over the records (unk35 2: with the cursor and the question).
+   File 1 only. */
 void draw_collection_return(MenuState *m) {
     MenuText t;
 
     switch ((u8)m->unk35) {
     case 1:
-        draw_collection_layout_sprites(&D_0055CE00[116], D_0055CA80, 9, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[116], gCollectionFonts, 9, -1);
         break;
     case 2:
-        draw_collection_layout_sprites(&D_0055CE00[116], D_0055CA80, 9, -1);
-        t = D_0055CE00[63];
+        draw_collection_layout_sprites(&gCollectionLayout[116], gCollectionFonts, 9, -1);
+        t = gCollectionLayout[63];
         t.y = 0xDC;
         if (m->unk5 != 0) {
             t.x += 0x80;
         }
-        draw_collection_layout_sprites(&t, D_0055CA80, 1, -1);
-        create_text_message_unless_suppressed(0, 0x80, 0xC8, 1, 0x14, D_0055FAA0[2]);
-        create_text_message_unless_suppressed(0, 0xEE, 0xDC, 1, 0x14, D_0055FAA0[3]);
-        create_text_message_unless_suppressed(0, 0x16E, 0xDC, 1, 0x14, D_0055FAA0[4]);
+        draw_collection_layout_sprites(&t, gCollectionFonts, 1, -1);
+        create_text_message_unless_suppressed(0, 0x80, 0xC8, 1, 0x14, gCollectionStrings[2]);
+        create_text_message_unless_suppressed(0, 0xEE, 0xDC, 1, 0x14, gCollectionStrings[3]);
+        create_text_message_unless_suppressed(0, 0x16E, 0xDC, 1, 0x14, gCollectionStrings[4]);
         break;
     }
 }
 
-/* Draws the collection screen's popup frame, growing it from a thin line to its full size as it opens. */
+/* Draws the collection screen's popup frame, growing it from a thin line to its full size as it opens.
+   File 1 only. */
 #pragma push
 #pragma optimization_level 4
 void draw_collection_animated_modal_frame(MenuFade *f, u8 k) {
@@ -3561,7 +3621,7 @@ void draw_collection_animated_modal_frame(MenuFade *f, u8 k) {
         t.id = 0;
         t.kind = 1;
         t.flip = 0;
-        draw_collection_layout_sprites(&t, D_0055CA80, 1, (f->alpha << 24) | 0xFFFFFF);
+        draw_collection_layout_sprites(&t, gCollectionFonts, 1, (f->alpha << 24) | 0xFFFFFF);
     }
 }
 #pragma pop
@@ -3581,7 +3641,8 @@ s32 format_single_play_scenario_clear(void);
 s32 format_single_play_special_achievement(void);
 s32 format_single_play_special_item(void);
 
-/* Builds the records page of a single-play category and sets its scroll bar from the number of lines. */
+/* Builds the records page of a single-play category and sets its scroll bar from the number of lines.
+   File 1 only. */
 void build_single_play_record_page(MenuList *l, s32 kind) {
     s32 n;
     f32 r;
@@ -3621,9 +3682,10 @@ void build_single_play_record_page(MenuList *l, s32 kind) {
 /* A list's scroll bar: n = shown - total lines (at least 1) pieces of text 103, 8 apart, from y plus pos's
    share of the free height. */
 
-/* Draws the collection screen's scrollbar as a stack of segments at the scroll position. */
+/* Draws the collection screen's scrollbar as a stack of segments at the scroll position.
+   File 1 only. */
 void draw_collection_segmented_scrollbar(void *w, s16 x, s16 y, s16 shown, s16 total, s16 pos, s16 height) {
-    MenuText t = D_0055CE00[103];
+    MenuText t = gCollectionLayout[103];
     s16 n;
     s16 i;
     s16 *ty;
@@ -3637,7 +3699,7 @@ void draw_collection_segmented_scrollbar(void *w, s16 x, s16 y, s16 shown, s16 t
     *ty = pos * ((f32)(height - n * 8) / total);
     *ty += y;
     for (i = 0; i < n; i++) {
-        draw_collection_layout_sprites(&t, D_0055CA80, 1, -1);
+        draw_collection_layout_sprites(&t, gCollectionFonts, 1, -1);
         *ty += 8;
     }
 }
@@ -3655,7 +3717,7 @@ char *D_0055FA50[18] = {
     "\203f\203r\203b\203g  VOICE", "\203A\203\212\203b\203T  VOICE",
     " \203\210\201[\203R\201@ VOICE", "\203V\203\223\203f\203B  VOICE",
     " \202d\202s\202b   VOICE", 0,
-};
+};          /* per record id: its name */
 char *strcpy(char *to, const char *from);
 char *strcat(char *to, const char *from);
 
@@ -3798,7 +3860,8 @@ MenuFont D_0055DCA0[62] = {
     { 35, 0, 256, 512, 256 },
 };
 
-/* A record's page drawn, with the page's number and the pages in all. */
+/* A record's page drawn, with the page's number and the pages in all.
+   File 1 only. */
 void draw_record_page_fraction(MenuState *m) {
     MenuText t;
     s32 v;
@@ -3807,9 +3870,9 @@ void draw_record_page_fraction(MenuState *m) {
 
     draw_collection_layout_sprites(&D_0055DF90[D_0055C0A0[m->unk24].page[m->unk26].id], D_0055DCA0,
                   D_0055C0A0[m->unk24].page[m->unk26].n, -1);
-    draw_collection_layout_sprites(&D_0055CE00[84], D_0055CA80, 2, -1);
-    draw_collection_layout_sprites(&D_0055CE00[86], D_0055CA80, 2, -1);
-    t = D_0055CE00[102];
+    draw_collection_layout_sprites(&gCollectionLayout[84], gCollectionFonts, 2, -1);
+    draw_collection_layout_sprites(&gCollectionLayout[86], gCollectionFonts, 2, -1);
+    t = gCollectionLayout[102];
     x = &t.x;
     v = m->unk20;
     x0 = *x;
@@ -3818,7 +3881,7 @@ void draw_record_page_fraction(MenuState *m) {
     }
     do {
         t.id = v % 10 + 0x15;
-        draw_collection_layout_sprites(&t, D_0055CA80, 1, -1);
+        draw_collection_layout_sprites(&t, gCollectionFonts, 1, -1);
         *x -= 0x10;
         v /= 10;
     } while (v > 0);
@@ -3830,7 +3893,7 @@ void draw_record_page_fraction(MenuState *m) {
     }
     do {
         t.id = v % 10 + 0x15;
-        draw_collection_layout_sprites(&t, D_0055CA80, 1, -1);
+        draw_collection_layout_sprites(&t, gCollectionFonts, 1, -1);
         *x -= 0x10;
         v /= 10;
     } while (v > 0);
@@ -3869,7 +3932,7 @@ MenuText D_0055E400[32] = {
     { 29, 0, 0, 76, 112, 256, 256 },
     { 30, 0, 0, 76, 112, 256, 256 },
     { 0, 0, 0, 0, 0, 0, 0 },
-};
+};       /* per record: its picture */
 MenuFont D_0055E280[32] = {
     { 37, 0, 0, 256, 256 },
     { 38, 0, 0, 256, 256 },
@@ -3915,7 +3978,8 @@ char *strcpy(char *to, const char *from);
 char *strcat(char *to, const char *from);
 
 /* The record's window over the records (unk35 2: with the yes/no cursor, the question, the record's text and
-   cost), and the not-enough-points message (unk36). */
+   cost), and the not-enough-points message (unk36).
+   File 1 only. */
 void draw_collection_purchase_yes_no_price(MenuState *m) {
     MenuText t;
     char tmp[0x100];
@@ -3927,25 +3991,25 @@ void draw_collection_purchase_yes_no_price(MenuState *m) {
 
     switch ((u8)m->unk35) {
     case 1:
-        draw_collection_layout_sprites(&D_0055CE00[48], D_0055CA80, 9, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[48], gCollectionFonts, 9, -1);
         break;
     case 2:
-        draw_collection_layout_sprites(&D_0055CE00[48], D_0055CA80, 9, -1);
-        t = D_0055CE00[63];
+        draw_collection_layout_sprites(&gCollectionLayout[48], gCollectionFonts, 9, -1);
+        t = gCollectionLayout[63];
         if (m->unk5) {
             t.x += 0x80;
         }
-        draw_collection_layout_sprites(&t, D_0055CA80, 1, -1);
-        create_text_message_unless_suppressed(0, 0x80, 0xE8, 1, 0x14, D_0055FAA0[6]);
-        create_text_message_unless_suppressed(0, 0xEE, 0xFC, 1, 0x14, D_0055FAA0[3]);
-        create_text_message_unless_suppressed(0, 0x16E, 0xFC, 1, 0x14, D_0055FAA0[4]);
-        list = D_0055C080[m->unk4];
+        draw_collection_layout_sprites(&t, gCollectionFonts, 1, -1);
+        create_text_message_unless_suppressed(0, 0x80, 0xE8, 1, 0x14, gCollectionStrings[6]);
+        create_text_message_unless_suppressed(0, 0xEE, 0xFC, 1, 0x14, gCollectionStrings[3]);
+        create_text_message_unless_suppressed(0, 0x16E, 0xFC, 1, 0x14, gCollectionStrings[4]);
+        list = gRecordLists[m->unk4];
         for (line = D_0055F0B0[list[m->unk6].bit], y = 0xA8; *line != NULL; line++, y += 0x14) {
             strcpy(D_005A3F80, D_0055FB28[0]);
             strcat(D_005A3F80 + 4, *line);
             create_text_message_unless_suppressed(0, 0x78, y, 1, 0x14, D_005A3F80);
         }
-        create_text_message_unless_suppressed(0, 0x1E0, 0xA8, 1, 0x14, D_0055FAA0[13]);
+        create_text_message_unless_suppressed(0, 0x1E0, 0xA8, 1, 0x14, gCollectionStrings[13]);
         cost = list[m->unk6].cost;
         x = 0x1CC;
         if (cost <= 0) {
@@ -3966,25 +4030,26 @@ void draw_collection_purchase_yes_no_price(MenuState *m) {
         break;
     }
     if (m->unk36) {
-        draw_collection_layout_sprites(&D_0055CE00[57], D_0055CA80, 6, -1);
-        create_text_message_unless_suppressed(0, 0x148, 0x114, 1, 0x14, D_0055FAA0[1]);
+        draw_collection_layout_sprites(&gCollectionLayout[57], gCollectionFonts, 6, -1);
+        create_text_message_unless_suppressed(0, 0x148, 0x114, 1, 0x14, gCollectionStrings[1]);
     }
 }
 
-/* The record window drawn (unk35 1: without its text). */
+/* The record window drawn (unk35 1: without its text).
+   File 1 only. */
 void draw_collection_costume_preview(MenuState *m) {
     char **line;
     s16 y;
 
     switch ((u8)m->unk35) {
     case 1:
-        draw_collection_layout_sprites(&D_0055CE00[64], D_0055CA80, 0xB, -1);
-        draw_collection_layout_sprites(&D_0055CE00[129], D_0055CA80, 1, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[64], gCollectionFonts, 0xB, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[129], gCollectionFonts, 1, -1);
         draw_collection_layout_sprites(&D_0055E400[m->unk6], D_0055E280, 1, -1);
         break;
     case 2:
-        draw_collection_layout_sprites(&D_0055CE00[64], D_0055CA80, 0xB, -1);
-        draw_collection_layout_sprites(&D_0055CE00[129], D_0055CA80, 1, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[64], gCollectionFonts, 0xB, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[129], gCollectionFonts, 1, -1);
         draw_collection_layout_sprites(&D_0055E400[m->unk6], D_0055E280, 1, -1);
         for (line = D_0055F610[m->unk6], y = 0x74; *line != NULL; line++, y += 0x14) {
             create_text_message_unless_suppressed(0, 0x158, y, 1, 0x14, *line);
@@ -4000,7 +4065,8 @@ void draw_collection_costume_preview(MenuState *m) {
 }
 
 /* The record list window (unk35 1: without its list): the picked line lit with its scroll bar,
-   four records with the number of times each was seen, and the prompts. */
+   four records with the number of times each was seen, and the prompts.
+   File 1 only. */
 #pragma push
 #pragma opt_loop_invariants off
 void draw_collection_sound_browser_track_rows(MenuState *m) {
@@ -4016,19 +4082,19 @@ void draw_collection_sound_browser_track_rows(MenuState *m) {
 
     switch ((u8)m->unk35) {
     case 1:
-        draw_collection_layout_sprites(&D_0055CE00[88], D_0055CA80, 0xB, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[88], gCollectionFonts, 0xB, -1);
         break;
     case 2:
-        draw_collection_layout_sprites(&D_0055CE00[88], D_0055CA80, 3, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[88], gCollectionFonts, 3, -1);
         if (m->unk39 == 0) {
-            t = D_0055CE00[105];
+            t = gCollectionLayout[105];
             t.y += (s16)((m->cursor - m->first) * 24);
-            func_00557AF0(&t, D_0055CA80, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
-            t = D_0055CE00[125];
+            func_00557AF0(&t, gCollectionFonts, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
+            t = gCollectionLayout[125];
             t.y += (s16)((m->cursor - m->first) * 24);
-            func_00557AF0(&t, D_0055CA80, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
+            func_00557AF0(&t, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
         }
-        draw_collection_layout_sprites(&D_0055CE00[91], D_0055CA80, 8, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[91], gCollectionFonts, 8, -1);
         total = m->lines - 4;
         if (total < 0) {
             total = 0;
@@ -4061,11 +4127,11 @@ void draw_collection_sound_browser_track_rows(MenuState *m) {
             strcat(D_005A3F80, num);
             create_text_message_unless_suppressed(0, x, y, 0, 0x14, D_005A3F80);
         }
-        draw_collection_layout_sprites(&D_0055CE00[110], D_0055CA80, 4, -1);
-        create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, D_0055FAA0[7]);
-        create_text_message_unless_suppressed(0, 0x128, 0x108, 1, 0x12, D_0055FAA0[8]);
-        create_text_message_unless_suppressed(0, 0xBC, 0x118, 1, 0x12, D_0055FAA0[18]);
-        create_text_message_unless_suppressed(0, 0x154, 0x118, 1, 0x12, D_0055FAA0[10]);
+        draw_collection_layout_sprites(&gCollectionLayout[110], gCollectionFonts, 4, -1);
+        create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, gCollectionStrings[7]);
+        create_text_message_unless_suppressed(0, 0x128, 0x108, 1, 0x12, gCollectionStrings[8]);
+        create_text_message_unless_suppressed(0, 0xBC, 0x118, 1, 0x12, gCollectionStrings[18]);
+        create_text_message_unless_suppressed(0, 0x154, 0x118, 1, 0x12, gCollectionStrings[10]);
         break;
     }
 }
@@ -4078,7 +4144,8 @@ s32 format_network_play_scenario_clear(void);
 s32 format_network_play_special_records(void);
 s32 format_network_play_special_item(void);
 
-/* Builds the records page of a network-play category and sets its scroll bar from the number of lines. */
+/* Builds the records page of a network-play category and sets its scroll bar from the number of lines.
+   File 1 only. */
 void build_network_play_record_page(MenuList *l, s32 kind) {
     s32 n;
     f32 r;
@@ -4130,10 +4197,11 @@ typedef struct {
 #define RECORDS ((RecordsScreenWork *)D_0023BE40)
 
 void func_00552840(void *work);
-void set_active_font_shadow_suppression_word(s32 a);
+void set_active_font_no_shadow(s32 a);
 
 /* The records screen: the menu of the three record kinds (left and right pick, 0x20 opens, Circle (0x10) leaves),
-   then the chosen page: 0x400 and 0x800 change the category, up and down scroll, Circle returns to the menu. */
+   then the chosen page: 0x400 and 0x800 change the category, up and down scroll, Circle returns to the menu.
+   File 1 only. */
 void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
     s32 pad;
     u8 *step = &RECORDS->step;
@@ -4145,8 +4213,8 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
     case 1:
         if (pressed & 0x10) {
             request_bank_twelve_sound_by_event(1);
-            set_active_font_shadow_suppression_word(0);
-            func_005403B0(w);
+            set_active_font_no_shadow(0);
+            return_to_main_menu(w);
             break;
         }
         if (pressed & 0x20) {
@@ -4253,7 +4321,8 @@ void func_00551F80(DemoTask *w, u16 pressed, u16 held) {
     }
 }
 
-/* A menu screen's step: fades in (state 0x30), then goes on. */
+/* A menu screen's step: fades in (state 0x30), then goes on.
+   File 1 only. */
 void open_collection_purchase_modal_animation(MenuState *m) {
     if (m->sub == 0) {
         m->sub++;
@@ -4265,7 +4334,8 @@ void open_collection_purchase_modal_animation(MenuState *m) {
     }
 }
 
-/* Fades out, then resets the cursor. */
+/* Fades out, then resets the cursor.
+   File 1 only. */
 void close_collection_purchase_modal(MenuState *m) {
     if (m->sub == 0) {
         m->sub++;
@@ -4278,12 +4348,13 @@ void close_collection_purchase_modal(MenuState *m) {
 
 extern MenuText D_0055D3E8[];
 
-/* The help line: three texts and three button pictures. */
+/* The help line: three texts and three button pictures.
+   File 1 only. */
 void draw_collection_catalogue_navigation(MenuState *m) {
-    draw_collection_layout_sprites(D_0055D3E8, D_0055CA80, 3, -1);
-    create_text_message_unless_suppressed(0, 0xC8, 0x1A8, 1, 0x12, D_0055FAA0[15]);
-    create_text_message_unless_suppressed(0, 0x160, 0x1A8, 1, 0x12, D_0055FAA0[16]);
-    create_text_message_unless_suppressed(0, 0x1B8, 0x1A8, 1, 0x12, D_0055FAA0[17]);
+    draw_collection_layout_sprites(D_0055D3E8, gCollectionFonts, 3, -1);
+    create_text_message_unless_suppressed(0, 0xC8, 0x1A8, 1, 0x12, gCollectionStrings[15]);
+    create_text_message_unless_suppressed(0, 0x160, 0x1A8, 1, 0x12, gCollectionStrings[16]);
+    create_text_message_unless_suppressed(0, 0x1B8, 0x1A8, 1, 0x12, gCollectionStrings[17]);
 }
 
 extern void (*D_0055FB68[])(MenuState *m);
@@ -4295,7 +4366,8 @@ char *strcat(char *to, const char *from);
 void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m);
 
 /* The record's page: its step, the menu's drawing, the record's text when it is bought or seen, a note
-   when seen, and otherwise its cost in full width digits (up to six). */
+   when seen, and otherwise its cost in full width digits (up to six).
+   File 1 only. */
 void update_collection_catalogue(MenuState *m) {
     char **line;
     RecordEntry *list;
@@ -4312,7 +4384,7 @@ void update_collection_catalogue(MenuState *m) {
     draw_collection_sixteen_entry_grid_with_lock_and_price_state(m);
     draw_collection_reward_points_decimal((MenuNum *)m);
     draw_collection_catalogue_navigation(m);
-    list = D_0055C080[m->unk4];
+    list = gRecordLists[m->unk4];
     line = D_0055F0B0[list[m->unk6].bit];
     if (!test_collection_entry_available_bit(list[m->unk6].who, list[m->unk6].bit) && !test_collection_entry_purchased_bit(list[m->unk6].who, list[m->unk6].bit)) {
         return;
@@ -4345,10 +4417,10 @@ void update_collection_catalogue(MenuState *m) {
 
 void clear_voice_archive_slot_bytes(void);
 void start_ADXT_archive_member(s32 a, s32 b, s32 c);
-void clear_ui_render_state_and_register(void);
-void func_001BA7A0(s32 n);
-void func_0034AB10(void);
-void func_0034ABE0(void);
+void start_message_queue(void);
+void AreaFade_Start(s32 n);
+void Movie_StartOptionsLoop(void);
+void Movie_StopAndDestroy(void);
 void func_005549E0(void);
 void build_purchased_picture_page_counts(MenuState *m);
 void step_purchased_picture_pages(MenuState *m, s32 up);
@@ -4359,7 +4431,8 @@ void set_collection_entry_purchased_bit(s8 who, u16 bit);
 void draw_collection_animated_modal_frame(MenuFade *f, u8 k);
 static s32 test_collection_entry_purchased_bit(s8 who, u16 bit);
 
-/* Runs the screen's step, and while it shows the records (screens 2-7) restarts the movie every 30 minutes. */
+/* Runs the screen's step, and while it shows the records (screens 2-7) restarts the movie every 30 minutes.
+   File 1 only. */
 void dispatch_collection_state(u8 *s) {
     MenuState *m = (MenuState *)s;
 
@@ -4370,11 +4443,11 @@ void dispatch_collection_state(u8 *s) {
             m->frames++;
             if (!m->paused) {
                 if (m->frames >= 0x1A5E0) {
-                    func_0034ABE0();
+                    Movie_StopAndDestroy();
                     m->paused = 1;
                 }
             } else if (m->frames >= 0x1A5EA) {
-                func_0034AB10();
+                Movie_StartOptionsLoop();
                 m->frames = 0;
                 m->paused = 0;
             }
@@ -4385,22 +4458,24 @@ void dispatch_collection_state(u8 *s) {
     }
 }
 
-/* Screen 0: starts the records: 30 frames, the save's number, sound and movie. */
+/* Screen 0: starts the records: 30 frames, the save's number, sound and movie.
+   File 1 only. */
 void initialize_collection_menu_points(MenuState *m) {
     m->unk1++;
     m->wait = 30;
     m->unk3A = 0;
-    m->value = D_00301D60.value;
+    m->value = gSystemSave.value;
     clear_voice_archive_slot_bytes();
     start_ADXT_archive_member(0, 0x43, 0);
-    clear_ui_render_state_and_register();
-    func_001BA7A0(8);
-    func_0034AB10();
+    start_message_queue();
+    AreaFade_Start(8);
+    Movie_StartOptionsLoop();
     m->music = 1;
     m->frames = 0;
 }
 
-/* Screen 1: draws while the wait runs. */
+/* Screen 1: draws while the wait runs.
+   File 1 only. */
 void advance_collection_opening_delay(MenuState *m) {
     if (--m->wait <= 0) {
         m->unk1++;
@@ -4408,11 +4483,12 @@ void advance_collection_opening_delay(MenuState *m) {
     draw_collection_background_and_heading(m);
     draw_collection_sixteen_entry_grid_with_lock_and_price_state(m);
     draw_collection_reward_points_decimal((MenuNum *)m);
-    func_001BA7A0(8);
+    AreaFade_Start(8);
 }
 
 /* Runs the purchase dialogue's current step and draws the menu: background, heading, entry grid, points and, from
-   step 2, the yes/no price box. */
+   step 2, the yes/no price box.
+   File 1 only. */
 void dispatch_collection_purchase_dialogue(MenuState *m) {
     D_0055FB80[m->step](m);
     draw_collection_background_and_heading(m);
@@ -4424,17 +4500,18 @@ void dispatch_collection_purchase_dialogue(MenuState *m) {
     }
 }
 
-/* Counts value down to low (button 0x20 at once); then marks the record picked as seen. */
+/* Counts value down to low (button 0x20 at once); then marks the record picked as seen.
+   File 1 only. */
 void animate_collection_points_deduction(MenuState *m) {
     RecordEntry *e;
 
-    if ((m->value -= m->rate) <= m->low || (D_003063E0[0] & 0x20)) {
+    if ((m->value -= m->rate) <= m->low || (gMenuPad[0] & 0x20)) {
         m->step = 6;
         m->wait = 10;
-        D_00301D60.value = m->low;
+        gSystemSave.value = m->low;
         m->value = m->low;
         /* match: the address as integers keeps the original's operand order. */
-        e = (RecordEntry *)((s32)D_0055C080[m->unk4] + m->unk6 * (s32)sizeof(RecordEntry));
+        e = (RecordEntry *)((s32)gRecordLists[m->unk4] + m->unk6 * (s32)sizeof(RecordEntry));
         set_collection_entry_purchased_bit(e->who, e->bit);
         m->unk3A = 1;
     }
@@ -4446,20 +4523,21 @@ void draw_collection_costume_preview(MenuState *m);
 u8 animate_collection_modal_open_or_close(MenuFade *f, s32 in);
 
 /* The records' buying question: left/right moves, 0x20 buys the entry when the points cover it
-   (setting the count down's speed) or says they don't, 0x20 on "no" and 0x10 go back. */
+   (setting the count down's speed) or says they don't, 0x20 on "no" and 0x10 go back.
+   File 1 only. */
 void handle_collection_purchase_yes_no(MenuState *m) {
-    if (D_003063E0[0] & 0xC) {
+    if (gMenuPad[0] & 0xC) {
         m->unk5 ^= 1;
         request_bank_twelve_sound_by_event(0);
     }
-    if (D_003063E0[0] & 0x20) {
+    if (gMenuPad[0] & 0x20) {
         if (m->unk5 == 0) {
-            RecordEntry *list = D_0055C080[m->unk4];
+            RecordEntry *list = gRecordLists[m->unk4];
 
             if (m->value >= list[m->unk6].cost) {
                 m->step++;
-                m->low = D_00301D60.value - list[m->unk6].cost;
-                m->value = D_00301D60.value;
+                m->low = gSystemSave.value - list[m->unk6].cost;
+                m->value = gSystemSave.value;
                 m->rate = list[m->unk6].cost / 37;
                 if (m->rate < 7) {
                     m->rate = 7;
@@ -4479,7 +4557,7 @@ void handle_collection_purchase_yes_no(MenuState *m) {
             m->wait = 5;
             request_bank_twelve_sound_by_event(7);
         }
-    } else if (D_003063E0[0] & 0x10) {
+    } else if (gMenuPad[0] & 0x10) {
         m->step = 6;
         m->sub = 0;
         m->wait = 5;
@@ -4487,7 +4565,8 @@ void handle_collection_purchase_yes_no(MenuState *m) {
     }
 }
 
-/* The records' message window: opens, waits for 0x10, closes, then back to screen 2. */
+/* The records' message window: opens, waits for 0x10, closes, then back to screen 2.
+   File 1 only. */
 void run_collection_costume_information_modal(MenuState *m) {
     switch (m->step) {
     case 0:
@@ -4512,7 +4591,7 @@ void run_collection_costume_information_modal(MenuState *m) {
         }
         break;
     case 3:
-        if (D_003063E0[0] & 0x10) {
+        if (gMenuPad[0] & 0x10) {
             m->step++;
             m->sub = 0;
             m->wait = 5;
@@ -4550,17 +4629,17 @@ void draw_collection_return(MenuState *m);
 void draw_collection_animated_modal_frame(MenuFade *f, u8 k);
 u8 animate_collection_modal_open_or_close(MenuFade *f, s32 in);
 void request_bank_twelve_sound_by_event(s32 id);
-void func_001BA7A0(s32 n);
+void AreaFade_Start(s32 n);
 void start_ADXT_archive_member(s32 a, s32 b, s32 c);
 void configure_stream_channel_level_ramp(s32 a, s32 b, s32 c);
 s32 func_00549210(s32 id);
-s32 func_00549550(void);
+s32 is_demo_stream_ready(void);
 void func_00549640(void);
-s32 func_00549470(void);
-void func_0034AB10(void);
-void func_0034ABE0(void);
+s32 is_demo_cutscene_done(void);
+void Movie_StartOptionsLoop(void);
+void Movie_StopAndDestroy(void);
 extern s32 D_003063F8[];            /* buttons repeating */
-extern u16 D_003065AA[];            /* the room */
+extern u16 gOptionsScenario[];            /* the room */
 /* The records' list window's lists (0x7A bytes each). */
 typedef struct {
     s16 n;
@@ -4580,13 +4659,14 @@ char *D_0055F910[8] = {
     "<p1>\227\353\201@\201@\211\272", "<p1>\221\203\201@\201@\214A",
     "<p1>\215\226\201@\201@\211\212", "<p1>\214\210\201@\201@\210\323",
     "<p1>\203G\203s\203\215\201[\203O", 0,
-};
+};      /* per record group: its name */
 extern char *D_0055F930[];      /* per record in a group: its name */
 void draw_collection_segmented_scrollbar(void *w, s16 x, s16 y, s16 shown, s16 total, s16 pos, s16 height);
 void func_00557AF0(MenuText *t, MenuFont *unused, s32 n, u32 c0, u32 c1, u32 c2, u32 c3);
 
 /* The grouped records' window (unk35 2): while picking a group (steps 3 and 10), four groups' names, the
-   cursor and the two prompts; while picking a record (step 8), four of the group's records. */
+   cursor and the two prompts; while picking a record (step 8), four of the group's records.
+   File 1 only. */
 void draw_collection_movie_group_or_clip_list(MenuState *m) {
     MenuText t;
     s16 total;
@@ -4599,10 +4679,10 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
 
     switch ((u8)m->unk35) {
     case 1:
-        draw_collection_layout_sprites(&D_0055CE00[99], D_0055CA80, 3, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[99], gCollectionFonts, 3, -1);
         break;
     case 2:
-        draw_collection_layout_sprites(&D_0055CE00[99], D_0055CA80, 3, -1);
+        draw_collection_layout_sprites(&gCollectionLayout[99], gCollectionFonts, 3, -1);
         if (m->step == 3 || m->step == 0xA) {
             total = m->unk2C - 4;
             if (total < 0) {
@@ -4617,15 +4697,15 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
                 }
                 create_text_message_unless_suppressed(0, 0x12E, i * 24 + 0xA8, 1, 0x14, D_0055F910[(s16)id]);
             }
-            t = D_0055CE00[105];
+            t = gCollectionLayout[105];
             t.y += (s16)((m->unk28 - m->unk2A) * 24);
-            func_00557AF0(&t, D_0055CA80, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
-            t = D_0055CE00[125];
+            func_00557AF0(&t, gCollectionFonts, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
+            t = gCollectionLayout[125];
             t.y += (s16)((m->unk28 - m->unk2A) * 24);
-            func_00557AF0(&t, D_0055CA80, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
-            draw_collection_layout_sprites(&D_0055CE00[106], D_0055CA80, 2, -1);
-            create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x14, D_0055FAA0[11]);
-            create_text_message_unless_suppressed(0, 0x128, 0x108, 1, 0x14, D_0055FAA0[8]);
+            func_00557AF0(&t, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
+            draw_collection_layout_sprites(&gCollectionLayout[106], gCollectionFonts, 2, -1);
+            create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x14, gCollectionStrings[11]);
+            create_text_message_unless_suppressed(0, 0x128, 0x108, 1, 0x14, gCollectionStrings[8]);
         } else if (m->step == 8) {
             total = D_005A40C2[m->unk28].n - 4;
             if (total < 0) {
@@ -4640,24 +4720,25 @@ void draw_collection_movie_group_or_clip_list(MenuState *m) {
                 }
                 create_text_message_unless_suppressed(0, 0x100, k * 24 + 0xA8, 1, 0x14, D_0055F930[D_005A40C0[m->unk28].line[n]]);
             }
-            t = D_0055CE00[105];
+            t = gCollectionLayout[105];
             t.y += (s16)((m->unk29 - m->unk2B) * 24);
-            func_00557AF0(&t, D_0055CA80, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
-            t = D_0055CE00[125];
+            func_00557AF0(&t, gCollectionFonts, 1, 0, 0xFFFF0000, 0, 0xFFFF0000);
+            t = gCollectionLayout[125];
             t.y += (s16)((m->unk29 - m->unk2B) * 24);
-            func_00557AF0(&t, D_0055CA80, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
-            draw_collection_layout_sprites(&D_0055CE00[108], D_0055CA80, 4, -1);
-            create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, D_0055FAA0[7]);
-            create_text_message_unless_suppressed(0, 0x128, 0x108, 1, 0x12, D_0055FAA0[12]);
-            create_text_message_unless_suppressed(0, 0xE0, 0x118, 1, 0x12, D_0055FAA0[9]);
-            create_text_message_unless_suppressed(0, 0x154, 0x118, 1, 0x12, D_0055FAA0[10]);
+            func_00557AF0(&t, gCollectionFonts, 1, 0xFFFF0000, 0, 0xFFFF0000, 0);
+            draw_collection_layout_sprites(&gCollectionLayout[108], gCollectionFonts, 4, -1);
+            create_text_message_unless_suppressed(0, 0x98, 0x108, 1, 0x12, gCollectionStrings[7]);
+            create_text_message_unless_suppressed(0, 0x128, 0x108, 1, 0x12, gCollectionStrings[12]);
+            create_text_message_unless_suppressed(0, 0xE0, 0x118, 1, 0x12, gCollectionStrings[9]);
+            create_text_message_unless_suppressed(0, 0x154, 0x118, 1, 0x12, gCollectionStrings[10]);
         }
         break;
     }
 }
 
 /* The records' list window: opens, picks a list (unk28, shown from unk2A), then one of its records
-   (unk29 from unk2B), plays it (run_collection_prerecorded_movie), closes. */
+   (unk29 from unk2B), plays it (run_collection_prerecorded_movie), closes.
+   File 1 only. */
 void run_collection_purchased_movie_group(MenuState *m) {
     s32 pad;
 
@@ -4687,7 +4768,7 @@ void run_collection_purchased_movie_group(MenuState *m) {
         }
         break;
     case 3:
-        pad = D_003063E0[0] | D_003063F8[0];
+        pad = gMenuPad[0] | D_003063F8[0];
         if (pad & 1) {
             if (m->unk28 > 0) {
                 m->unk28--;
@@ -4711,12 +4792,12 @@ void run_collection_purchased_movie_group(MenuState *m) {
                 m->unk2A++;
             }
         }
-        if (D_003063E0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             m->step = 8;
             m->unk2B = 0;
             m->unk29 = 0;
             request_bank_twelve_sound_by_event(1);
-        } else if (D_003063E0[0] & 0x10) {
+        } else if (gMenuPad[0] & 0x10) {
             request_bank_twelve_sound_by_event(7);
             m->step = 10;
             m->sub = 0;
@@ -4724,7 +4805,7 @@ void run_collection_purchased_movie_group(MenuState *m) {
         }
         break;
     case 8:
-        pad = D_003063E0[0] | D_003063F8[0];
+        pad = gMenuPad[0] | D_003063F8[0];
         if (pad & 1) {
             if (m->unk29 > 0) {
                 m->unk29--;
@@ -4748,12 +4829,12 @@ void run_collection_purchased_movie_group(MenuState *m) {
                 m->unk2B++;
             }
         }
-        if (D_003063E0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             m->step++;
             m->sub = 0;
             m->unk30[4] = 1;
             request_bank_twelve_sound_by_event(1);
-        } else if (D_003063E0[0] & 0x10) {
+        } else if (gMenuPad[0] & 0x10) {
             m->step = 3;
             m->sub = 0;
             request_bank_twelve_sound_by_event(7);
@@ -4791,14 +4872,15 @@ void run_collection_purchased_movie_group(MenuState *m) {
 }
 
 /* The records' sound and movie player: stops the menu's movie, plays record unk28/unk29's, waits
-   for it (or buttons 0x10 or 0x20), then restarts the menu's movie, back at screen 8. */
+   for it (or buttons 0x10 or 0x20), then restarts the menu's movie, back at screen 8.
+   File 1 only. */
 void run_collection_prerecorded_movie(MenuState *m) {
     s32 id = D_005A40C2[m->unk28].id[m->unk29];
 
     switch (m->sub) {
     case 0:
         stop_three_stream_channels();
-        func_0034ABE0();
+        Movie_StopAndDestroy();
         m->music = 0;
         m->frames = 0;
         m->sub++;
@@ -4818,7 +4900,7 @@ void run_collection_prerecorded_movie(MenuState *m) {
         }
         break;
     case 3:
-        if (func_00549550()) {
+        if (is_demo_stream_ready()) {
             m->sub++;
         } else {
             m->wait++;
@@ -4830,10 +4912,10 @@ void run_collection_prerecorded_movie(MenuState *m) {
         }
         break;
     case 4:
-        if (func_00549470()) {
+        if (is_demo_cutscene_done()) {
             m->wait = 10;
             m->sub++;
-        } else if (D_003063E0[0] & 0x30) {
+        } else if (gMenuPad[0] & 0x30) {
             func_00549640();
             m->wait = 10;
             m->sub++;
@@ -4843,13 +4925,13 @@ void run_collection_prerecorded_movie(MenuState *m) {
         if (--m->wait == 0) {
             m->sub++;
             m->wait = 0x10;
-            func_0034AB10();
+            Movie_StartOptionsLoop();
             m->music = 1;
         }
         break;
     case 6:
         if (--m->wait == 0) {
-            D_003065AA[0] = 0xFFFF;
+            gOptionsScenario[0] = 0xFFFF;
             m->step = 8;
             m->sub = 0;
         }
@@ -4858,7 +4940,8 @@ void run_collection_prerecorded_movie(MenuState *m) {
 }
 
 /* The records' yes/no screen: opens, moves between the answers, on "yes" goes on (else plays the
-   leaving sound and goes back to screen 9 after 30 frames), closes on 0x10. */
+   leaving sound and goes back to screen 9 after 30 frames), closes on 0x10.
+   File 1 only. */
 void run_collection_exit_yes_no_modal(MenuState *m) {
     switch (m->step) {
     case 0:
@@ -4883,11 +4966,11 @@ void run_collection_exit_yes_no_modal(MenuState *m) {
         }
         break;
     case 3:
-        if (D_003063E0[0] & 0xC) {
+        if (gMenuPad[0] & 0xC) {
             m->unk5 ^= 1;
             request_bank_twelve_sound_by_event(0);
         }
-        if (D_003063E0[0] & 0x20) {
+        if (gMenuPad[0] & 0x20) {
             if (m->unk5 != 0) {
                 m->step++;
                 m->sub = 0;
@@ -4899,9 +4982,9 @@ void run_collection_exit_yes_no_modal(MenuState *m) {
                 m->wait = 30;
                 configure_stream_channel_level_ramp(0, 0, 10);
                 request_bank_twelve_sound_by_event(1);
-                func_001BA7A0(7);
+                AreaFade_Start(7);
             }
-        } else if (D_003063E0[0] & 0x10) {
+        } else if (gMenuPad[0] & 0x10) {
             m->step++;
             m->sub = 0;
             m->wait = 5;
@@ -4928,7 +5011,7 @@ void run_collection_exit_yes_no_modal(MenuState *m) {
             m->unk1 = 9;
             m->step = 0;
             m->sub = 0;
-            func_0034ABE0();
+            Movie_StopAndDestroy();
         }
         break;
     }
@@ -4939,7 +5022,8 @@ void run_collection_exit_yes_no_modal(MenuState *m) {
     draw_collection_animated_modal_frame((MenuFade *)m, 1);
 }
 
-/* The records list: up (8) and down (4) move, 0x10 goes back. */
+/* The records list: up (8) and down (4) move, 0x10 goes back.
+   File 1 only. */
 void run_collection_purchased_picture_viewer(MenuState *m) {
     switch (m->step) {
     case 0:
@@ -4947,13 +5031,13 @@ void run_collection_purchased_picture_viewer(MenuState *m) {
         build_purchased_picture_page_counts(m);
         break;
     case 1:
-        if (D_003063E0[0] & 8) {
+        if (gMenuPad[0] & 8) {
             request_bank_twelve_sound_by_event(4);
             step_purchased_picture_pages(m, 0);
-        } else if (D_003063E0[0] & 4) {
+        } else if (gMenuPad[0] & 4) {
             request_bank_twelve_sound_by_event(4);
             step_purchased_picture_pages(m, 1);
-        } else if (D_003063E0[0] & 0x10) {
+        } else if (gMenuPad[0] & 0x10) {
             request_bank_twelve_sound_by_event(7);
             return_collection_to_interactive((u8 *)m);
         }
@@ -4962,13 +5046,14 @@ void run_collection_purchased_picture_viewer(MenuState *m) {
     draw_record_page_fraction(m);
 }
 
-/* Marks record bit as seen by who (-1: all three). */
+/* Marks record bit as seen by who (-1: all three).
+   File 1 only. */
 void set_collection_entry_purchased_bit(s8 who, u16 bit) {
     u16 i;
 
     if (who == -1) {
         for (i = 0; i < 3; i++) {
-            D_00301D60.seen[i][(u32)bit >> 5] |= 1 << (bit & 0x1F);
+            gSystemSave.seen[i][(u32)bit >> 5] |= 1 << (bit & 0x1F);
         }
     } else {
         D_00305E54[who][bit / 32] |= 1 << (bit & 0x1F);
@@ -5043,7 +5128,8 @@ RecordEntry D_0055B300[62] = {
 };
 
 /* Counts the pages of the records seen (unk20), and places the page shown (unk22) and record (unk24) on
-   entry unk6, or on the first one seen. */
+   entry unk6, or on the first one seen.
+   File 1 only. */
 void build_purchased_picture_page_counts(MenuState *m) {
     u16 pages = 0;
     u16 before = 0;
@@ -5078,7 +5164,8 @@ void build_purchased_picture_page_counts(MenuState *m) {
     m->unk20 = pages;
 }
 
-/* Turns to the page before (up) or after, moving to the next record seen when the record's pages run out. */
+/* Turns to the page before (up) or after, moving to the next record seen when the record's pages run out.
+   File 1 only. */
 void step_purchased_picture_pages(MenuState *m, s32 up) {
     RecordEntry *e;
     u16 k;
@@ -5257,7 +5344,8 @@ RecordPlace D_0055C550[59] = {
 };
 
 /* Groups the unlocked entries of D_0055BA50, and places the cursor on entry unk6's line, four groups and
-   four lines shown. */
+   four lines shown.
+   File 1 only. */
 #pragma push
 #pragma optimization_level 4
 void build_purchased_movie_groups(MenuState *m) {
@@ -5336,7 +5424,8 @@ void build_purchased_movie_groups(MenuState *m) {
 #pragma pop
 #endif
 
-/* Lists the unlocked entries of D_0055BEF0 and places the cursor on unk6, four lines shown. */
+/* Lists the unlocked entries of D_0055BEF0 and places the cursor on unk6, four lines shown.
+   File 1 only. */
 void build_purchased_sound_collection_rows(MenuState *m) {
     u16 i;
     u16 n;
@@ -5543,13 +5632,15 @@ MenuFont D_0055D420[179] = {
     { 1, 280, 440, 56, 40 },
     { 1, 392, 440, 56, 40 },
     { 1, 448, 440, 56, 40 },
-};
+};       /* the entries' pictures */
 
 void draw_collection_category_tabs(MenuState *m);
 
-#ifdef NON_MATCHING   /* 7 words: the list pointer's index and base take each other's registers in &D_0055C080[unk4][k] */
+#ifdef NON_MATCHING   /* 7 words: the list pointer's index and base take each other's registers in
+                         &gRecordLists[unk4][k] */
 /* The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it
-   is open), its number and its price, under the list's tabs, scroll bar and blinking cursor. */
+   is open), its number and its price, under the list's tabs, scroll bar and blinking cursor.
+   File 1 only. */
 void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m) {
     MenuText icon;
     MenuText frame;
@@ -5566,11 +5657,11 @@ void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m) 
     s32 n;
     RecordEntry *e;
 
-    draw_collection_layout_sprites(&D_0055CE00[6], D_0055CA80, 3, -1);
+    draw_collection_layout_sprites(&gCollectionLayout[6], gCollectionFonts, 3, -1);
     draw_collection_category_tabs(m);
-    draw_collection_layout_sprites(&D_0055CE00[9], D_0055CA80, 4, -1);
-    draw_collection_layout_sprites(&D_0055CE00[m->unk4 + 0x11], D_0055CA80, 1, -1);
-    draw_collection_layout_sprites(&D_0055CE00[13], D_0055CA80, 4, -1);
+    draw_collection_layout_sprites(&gCollectionLayout[9], gCollectionFonts, 4, -1);
+    draw_collection_layout_sprites(&gCollectionLayout[m->unk4 + 0x11], gCollectionFonts, 1, -1);
+    draw_collection_layout_sprites(&gCollectionLayout[13], gCollectionFonts, 4, -1);
     if ((s16)D_0055B2F0[m->unk4] > 0) {
         s32 count = (s16)D_0055B2F0[m->unk4];
         s16 n = count;
@@ -5582,20 +5673,20 @@ void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m) 
         draw_collection_segmented_scrollbar(m, 0x25C, 0x8E, 0xC, rows, m->unk10 / 8, 0x60);
     }
     if (D_0055B2F0[m->unk4] > 0 && !(m->unk12 & 1)) {
-        MenuText cursor = D_0055CE00[47];
+        MenuText cursor = gCollectionLayout[47];
         s32 at = m->unk6 - m->unk10;
 
         if (at / 8 != 0) {
             cursor.y += 0x48;
         }
         cursor.x += (s16)(at % 8 * 0x48);
-        draw_collection_layout_sprites(&cursor, D_0055CA80, 1, -1);
+        draw_collection_layout_sprites(&cursor, gCollectionFonts, 1, -1);
     }
     icon = D_0055DC88;
-    frame = D_0055CE00[43];
-    number = D_0055CE00[44];
-    mark = D_0055CE00[45];
-    price = D_0055CE00[46];
+    frame = gCollectionLayout[43];
+    number = gCollectionLayout[44];
+    mark = gCollectionLayout[45];
+    price = gCollectionLayout[46];
     for (i = 0, k = m->unk10; i < 16; i++, k++) {
 
         if (k >= D_0055B2F0[m->unk4]) {
@@ -5604,30 +5695,30 @@ void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m) 
         if (i == 8) {
             icon = D_0055DC88;
             icon.y += 0x48;
-            frame = D_0055CE00[43];
+            frame = gCollectionLayout[43];
             frame.y += 0x48;
-            number = D_0055CE00[44];
+            number = gCollectionLayout[44];
             number.y += 0x48;
-            mark = D_0055CE00[45];
+            mark = gCollectionLayout[45];
             mark.y += 0x48;
-            price = D_0055CE00[46];
+            price = gCollectionLayout[46];
             price.y += 0x48;
         }
-        e = &D_0055C080[m->unk4][k];
+        e = &gRecordLists[m->unk4][k];
         flag = &e->bit;
         if (test_collection_entry_available_bit(e->who, e->bit) || test_collection_entry_purchased_bit(e->who, *flag)) {
             icon.id = *flag;
             draw_collection_layout_sprites(&icon, D_0055D420, 1, -1);
         } else {
             icon.id = 0x48;
-            draw_collection_layout_sprites(&icon, D_0055CA80, 1, -1);
+            draw_collection_layout_sprites(&icon, gCollectionFonts, 1, -1);
         }
         icon.x += 0x48;
         if (test_collection_entry_purchased_bit(e->who, *flag)) {
-            draw_collection_layout_sprites(&mark, D_0055CA80, 1, -1);
+            draw_collection_layout_sprites(&mark, gCollectionFonts, 1, -1);
         }
         mark.x += 0x48;
-        draw_collection_layout_sprites(&frame, D_0055CA80, 1, -1);
+        draw_collection_layout_sprites(&frame, gCollectionFonts, 1, -1);
         frame.x += 0x48;
         n = k + 1;
         if (n >= 999) {
@@ -5637,7 +5728,7 @@ void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m) 
         left = number.x;
         for (j = 0; j < 3; j++) {
             number.id = n / div % 10 + 0x24;
-            draw_collection_layout_sprites(&number, D_0055CA80, 1, -1);
+            draw_collection_layout_sprites(&number, gCollectionFonts, 1, -1);
             div /= 10;
             number.x += 8;
         }
@@ -5648,11 +5739,11 @@ void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m) 
             s32 cost = e->cost;
 
             price.id = 0x2E;
-            draw_collection_layout_sprites(&price, D_0055CA80, 1, -1);
+            draw_collection_layout_sprites(&price, gCollectionFonts, 1, -1);
             *px -= 8;
             do {
                 price.id = cost % 10 + 0x24;
-                draw_collection_layout_sprites(&price, D_0055CA80, 1, -1);
+                draw_collection_layout_sprites(&price, gCollectionFonts, 1, -1);
                 *px -= 8;
                 cost /= 10;
             } while (cost > 0);
@@ -5666,15 +5757,16 @@ extern u8 D_0055FBA0[][2];      /* the list tabs' two pictures */
 extern u8 D_0055FBAA[][2];      /* per list: the lit ones */
 extern u8 D_0055FBAB[][2];
 
-/* The list tabs: all five dim, then the picked list's two pictures lit. */
+/* The list tabs: all five dim, then the picked list's two pictures lit.
+   File 1 only. */
 void draw_collection_category_tabs(MenuState *m) {
     s8 i;
 
     for (i = 4; i >= 0; i--) {
-        draw_collection_layout_sprites(&D_0055CE00[D_0055FBA0[i][0]], D_0055CA80, 1, 0xFF808080);
-        draw_collection_layout_sprites(&D_0055CE00[D_0055FBA0[i][1]], D_0055CA80, 1, 0xFF808080);
+        draw_collection_layout_sprites(&gCollectionLayout[D_0055FBA0[i][0]], gCollectionFonts, 1, 0xFF808080);
+        draw_collection_layout_sprites(&gCollectionLayout[D_0055FBA0[i][1]], gCollectionFonts, 1, 0xFF808080);
     }
-    draw_collection_layout_sprites(&D_0055CE00[D_0055FBAA[m->unk4][0]], D_0055CA80, 1, -1);
-    draw_collection_layout_sprites(&D_0055CE00[D_0055FBAB[m->unk4][0]], D_0055CA80, 1, -1);
+    draw_collection_layout_sprites(&gCollectionLayout[D_0055FBAA[m->unk4][0]], gCollectionFonts, 1, -1);
+    draw_collection_layout_sprites(&gCollectionLayout[D_0055FBAB[m->unk4][0]], gCollectionFonts, 1, -1);
 }
 

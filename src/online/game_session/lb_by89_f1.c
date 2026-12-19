@@ -10,6 +10,8 @@
 #include "capcom/lbsys_g.h"
 
 
+/* Lb_shop_init: lobby code from Monster Hunter, shop set up.
+   File 1 only. */
 // src: MH1 0x00536710
 void Lb_shop_init(void) {
     memset(&lbShop, 0, LBSHOP_SIZE);

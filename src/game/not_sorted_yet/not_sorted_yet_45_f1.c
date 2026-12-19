@@ -23,8 +23,8 @@ typedef struct {
     CompSet *set;
 } CompOwner;
 
-/* Copies the parameters of the model component with the given id into the matching slot of the instance's component
-   bank. */
+/* Copies the parameters of the model part with the given id into the matching slot of the instance's part bank.
+   File 1 only. */
 void copy_matching_model_component_parameters_into_instance_component_bank_candidate(CompOwner *o, u16 id) {
     CompSet *s = o->set;
     CompBank **models = s->models;

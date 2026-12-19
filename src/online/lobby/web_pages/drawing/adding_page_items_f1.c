@@ -1,22 +1,25 @@
 /* FILE 1 ONLY | online > lobby > web pages > drawing > adding_page_items_f1.c */
 /* NETWK.BIN: adds a choice to a drop-down list. File 1's own; those that both games share are in src/. */
-#define bsw D_0023C0A8
+#define gHtml D_0023C0A8
 
-#include "capcom/lobby_f.h"
+#include "common.h"
+#include "capcom/html.h"
 
 extern u8 gAttrCharClass[]; /* the character classes: bit 1 is white space */
-extern u8 *bsw;
 int strlen(const char *);
 void stockMiddlePulldown(u8 *name, char *value, u8 selected);
 
+/* Tells whether c is white space, by the character class table: bit 1 of a character's class.
+   File 1 only. */
 static inline s32 IsSpace(u8 c) {
     return gAttrCharClass[c] & 2;
 }
 
 /* Skips the white space at the start of an option's text and cuts it off at the end, remembers the longest text
-   (bsw + 0x18) and, when nothing is blocked, adds the option with its value (bsw + 0x7F1) and its selected flag
-   (bsw + 0x8F1), then clears the flag. */
-void Disp_Send_PullDown(u8 *text) {
+   of the list and, when this is the drawing pass outside a frame, adds the option with its value and its selected flag,
+   then clears the flag.
+   File 1 only. */
+void add_dropdown_option_text(u8 *text) {
     u8 *end;
     u16 len;
     u8 c;
@@ -35,11 +38,11 @@ void Disp_Send_PullDown(u8 *text) {
         }
     }
     len = strlen((char *)text);
-    if (F(u16, bsw, 0x18) < len) {
-        F(u16, bsw, 0x18) = len;
+    if (gHtml->selectWidth < len) {
+        gHtml->selectWidth = len;
     }
-    if (F(s8, bsw, 0x186) == 0 && F(u8, bsw, 0xE96B) == 0) {
-        stockMiddlePulldown(text, (char *)bsw + 0x7F1, F(u8, bsw, 0x8F1));
-        F(u8, bsw, 0x8F1) = 0;
+    if (gHtml->measure == HTML_PASS_DRAW && gHtml->inFrame == 0) {
+        stockMiddlePulldown(text, gHtml->option.value, gHtml->option.selected);
+        gHtml->option.selected = 0;
     }
 }

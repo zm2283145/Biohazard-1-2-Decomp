@@ -1,15 +1,20 @@
 /* BOTH GAMES | engine > pictures and textures > vr01.c */
-/* Capcom's flPS2 VRAM list: inserting textures and finding space.
+/* Capcom's flPS2 VRAM list: inserting textures and finding space (flPS2AddVramList, flPS2RewriteVramList,
+   flPS2SearchVramSpace). The record list and its stack of blocks are in vram.c, the eviction choice in vram_slots.c.
    From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox
    contributors; LICENSES/borrowed-mh1.txt): src/main/fl/vr01.c. */
 #include "system.h"
 
-/* vram.c: the record table and its size are passed, though the function reads neither */
+/* vram.c's definition takes no arguments.
+   match: the calls below pass the record table and its size (0x200) anyway, as the original does; without the two
+   arguments the compiled calls are shorter and the function no longer matches. */
 TexEntry *flPS2PullVramWork();
 void flPS2PushVramWork(TexEntry *w);
 void flPS2ChainVramWork(TexEntry *after, TexEntry *w);
 
-/* Adds a texture's video memory record to the list after the given record. */
+/* flPS2AddVramList: Capcom's PS2 hardware code, add graphics memory list.
+   Adds a texture's video memory record to the list after the given record.
+   Both games. */
 // src: MH1 0x0018B5F0
 s32 flPS2AddVramList(TexEntry *after, FlTexture *t) {
     TexEntry *w;
@@ -42,7 +47,8 @@ s32 flPS2AddVramList(TexEntry *after, FlTexture *t) {
     return 1;
 }
 
-/* Rewrites a video memory record for a texture, taking a new one when none is given. */
+/* Rewrites a video memory record for a texture, taking a new one when none is given.
+   Both games. */
 // src: MH1 0x0018B6F0
 s32 flPS2RewriteVramList(TexEntry *at, FlTexture *t) {
     if (at == NULL) {
@@ -75,8 +81,10 @@ s32 flPS2RewriteVramList(TexEntry *at, FlTexture *t) {
     return 1;
 }
 
-/* Searches the video memory list for a gap of len blocks at the given alignment. Returns the record the gap follows,
-   NULL when the list is empty or the gap is before its first record, or -1 when there is none. */
+/* flPS2SearchVramSpace: Capcom's PS2 hardware code, search graphics memory space.
+   Searches the video memory list for a gap of len blocks at the given alignment. Returns the record the gap follows,
+   NULL when the list is empty or the gap is before its first record, or -1 when there is none.
+   Both games. */
 // src: MH1 0x0018BA00
 TexEntry *flPS2SearchVramSpace(u32 len, s32 align) {
     TexEntry *p = flVramList;

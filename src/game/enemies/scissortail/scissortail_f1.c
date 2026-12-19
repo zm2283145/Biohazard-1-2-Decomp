@@ -41,40 +41,40 @@ typedef struct {
 extern void (*D_006DE5C0[])(Thing *t);  /* its actions */
 extern u8 D_006DE6A8[];
 extern f32 D_00239E34;
-extern ActionWeaponRow D_006E5940[];
+extern ActionWeaponRow gWeapons[];
 extern u8 D_00389695[];
 extern s32 D_0038965C[];
-extern u8 D_0023BF7C;                   /* frames per game frame */
-extern EnemySet D_0071A030[];
+extern u8 gFrameStep;                   /* frames per game frame */
+extern EnemySet gEnemySets[];
 extern f32 D_00239D80;
 extern f32 D_00239D14;
 extern f32 D_00239D7C;
-extern u8 D_00386310[];
+extern u8 gEnemySetTimer[];
 extern Vec3 D_006DE7B0;
 extern f32 D_006DE6C0[];
 extern f32 D_006DE6C8[];
 
 void accumulate_aligned_root_translation(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
-void decrement_actor_c2e_timer(Thing *t);
+void Enemy_DecayKnockDown(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
-void func_00577870(Thing *t, void *defs, void *ks);
-void func_00629340(Thing *t);
+void Enemy_RunKnockbacks();
+void Scissortail_SetStepTimers(Thing *t);
 s32 func_006295B0(Thing *t);
-void func_00629B30(Thing *t);
+void Scissortail_BuildMatrixAndMove(Thing *t);
 void func_00629C30(Thing *t);
 void func_00629F70(Thing *t);
 void Scissortail_PitchToSlope(Thing *t);
 s16 heading_to_target_aligned(void *v, f32 *target);
 void hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate(Thing *t);
 void *memset(void *p, s32 c, u32 n);
-f32 Thing_UpdateTargetDistance(Thing *t, void *target);
+f32 Enemy_MeasureTargetDistance();
 s8 func_00581A00(s32 item, DrawObjFull *o);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 s32 Char_TakeOutItem(DrawObjFull *o, u8 slot);
 s16 Char_GetHeldWeaponKind(DrawObjFull *o);
 void Char_TidyItems(DrawObjFull *o);
-void func_006290E0(Thing *t, s32 act, s32 step);
+void Scissortail_SetAction(Thing *t, s32 act, s32 step);
 void request_actor_sound_or_class1_remap(DrawObjFull *o, s32 n);
 void request_spatial_actor_sound_bank12(Thing *t, s32 a, s32 b);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
@@ -92,43 +92,44 @@ s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type
 
 /* The scissortail's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of
    its current action, moves it and keeps it above the floor. Outside scenario 6 a live one of variant 0 also has bones
-   41 and 42 scaled. */
+   41 and 42 scaled.
+   File 1 only. */
 void update_aligned_actor(Thing *t) {
     DrawObjFull *target;
     s32 r;
     s32 step;
     f32 lowest;
 
-    *(f32 *)&t->unkD1C[0xC] = t->unk170;
+    *(f32 *)&t->unkD1C[0xC] = t->floorY;
     *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
     *(Angles *)t->prevRot = *(Angles *)t->rot;
-    t->unk54A = 0x10;
-    t->unkBA5 = 0;
+    t->moveFlags = 0x10;
+    t->noFloor = 0;
     t->unkC82 = 0;
-    t->unk32 = 0;
-    t->unkC36 = 0;
-    t->unkC94 &= ~0x100;
+    t->noHitTimer = 0;
+    t->tellOthers = 0;
+    t->enemyFlags &= ~0x100;
     target = t->target;
     if (target != NULL) {
-        t->unkBD4 = Thing_UpdateTargetDistance(t, target);
-        t->unkBD8 = heading_to_target_aligned(t, target->unk38) - t->rot[1];
+        t->targetDist = Enemy_MeasureTargetDistance(t, target);
+        t->targetAngle = heading_to_target_aligned(t, target->pos) - t->rot[1];
     }
-    decrement_actor_c2e_timer(t);
-    if (t->unk13F != 0) {
+    Enemy_DecayKnockDown(t);
+    if (t->hitPending != 0) {
         r = func_006295B0(t) & 0xFF;
         if (r != 0) {
             if (r == 1) {
-                func_00629340(t);
+                Scissortail_SetStepTimers(t);
             }
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
         }
     }
     if (t->hp <= 0 || t->unkC37 != 0) {
-        t->unkC94 |= 0x301;
+        t->enemyFlags |= 0x301;
     } else {
-        t->unkC94 &= ~0x201;
+        t->enemyFlags &= ~0x201;
     }
-    t->unkC29 = t->unkBA3;
+    t->unkC29 = t->posture;
     D_006DE5C0[t->act[0]](t);
     if (t->unkC82 == 0) {
         accumulate_aligned_root_translation(t);
@@ -142,19 +143,19 @@ void update_aligned_actor(Thing *t) {
     }
     Scissortail_PitchToSlope(t);
     hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate(t);
-    if (t->unkBA3 == 1) {
-        t->unk54A |= 4;
+    if (t->posture == 1) {
+        t->moveFlags |= 4;
     }
     enqueue_work_pointer_with_tags2_7(t);
-    func_00577870(t, D_006DE6A8, t->unkCD8);
-    if (t->unkBA3 != 0) {
-        t->unkBA5 = 1;
+    Enemy_RunKnockbacks(t, D_006DE6A8, t->unkCD8);
+    if (t->posture != 0) {
+        t->noFloor = 1;
     }
     /* match: steps 6 and 7, and 0xA and 0xB, as ranges; plain tests compile another way. */
     if (t->act[0] == 1 &&
         (t->act[1] == 2 || (u32)(t->act[1] - 6) <= 1 || (u32)(t->act[1] - 0xA) <= 1 || t->act[1] == 0x10) &&
         t->act[2] != 0) {
-        switch (t->unkBA3) {
+        switch (t->posture) {
         case 0:
             func_00629C30(t);
             break;
@@ -164,7 +165,7 @@ void update_aligned_actor(Thing *t) {
         }
     }
     if (t->act[1] != 0xF) {
-        step = t->unkBA3;
+        step = t->posture;
         if (step != 2) {
             if (step == 1) {
                 lowest = *(f32 *)&t->unkD1C[0xC] + 50.0f * t->scale[2];
@@ -172,38 +173,39 @@ void update_aligned_actor(Thing *t) {
                     t->pos[1] = lowest;
                 }
             }
-            func_00629B30(t);
+            Scissortail_BuildMatrixAndMove(t);
         }
     }
-    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->unkC36);
-    if (D_003065AA[0] != 6 && t->hp > 0 && t->def == 0) {
-        flmatScale33(((FlBone **)t->model->unk820)[41]->local[0], D_00239E34);
-        flmatScale33(((FlBone **)t->model->unk820)[42]->local[0], D_00239E34);
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
+    if (gOptionsScenario[0] != 6 && t->hp > 0 && t->def == 0) {
+        flmatScale33(((FlBone **)t->model->blockTable)[41]->local[0], D_00239E34);
+        flmatScale33(((FlBone **)t->model->blockTable)[42]->local[0], D_00239E34);
     }
 }
 
 /* Fades it out over a second, with sound 0x11; then starts action 5, step 6, notes 7 in its enemy set and tells the
-   others. */
+   others.
+   File 1 only. */
 void fade_actor_out_with_sound(Thing *t) {
     s32 fade;
 
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x201;
-    t->unk54A |= 4;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x201;
+    t->moveFlags |= 4;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkE = *(s16 *)t->unkC = 0x3C / D_0023BF7C;
+        t->timer1 = *(s16 *)t->unkC = 0x3C / gFrameStep;
         request_spatial_actor_sound_bank12(t, 0x11, 0);
         break;
     case 1:
-        if (--t->unkE <= 0) {
-            func_006290E0(t, 5, 6);
+        if (--t->timer1 <= 0) {
+            Scissortail_SetAction(t, 5, 6);
             t->unkC2B = 7;
-            D_0071A030[t->set].unk2A = 7;
+            gEnemySets[t->set].hiddenStep = 7;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
         } else {
-            fade = t->unkE * 0xFF / *(s16 *)t->unkC;
+            fade = t->timer1 * 0xFF / *(s16 *)t->unkC;
             t->color[3] = t->color[0] = t->color[1] = t->color[2] = fade;
         }
         break;
@@ -211,14 +213,15 @@ void fade_actor_out_with_sound(Thing *t) {
     tick_actor_animation_tracks_candidate(t, 0.0f);
 }
 
-/* Hides it with full health, then, once D_00386310 has no entry for its set, puts it at its respawn point (number
-   0xBB5) and starts the step of action 5 that point's kind asks for. */
+/* Hides it with full health, then, once gEnemySetTimer has no entry for its set, puts it at its respawn point (number
+   0xBB5) and starts the step of action 5 that point's kind asks for.
+   File 1 only. */
 void relocate_actor_to_room_slot(Thing *t) {
     ProbeView *v = (ProbeView *)t;
     RelocDescriptor *desc;
     s8 state;
 
-    t->unkBA5 = 1;
+    t->noFloor = 1;
     t->unkC82 = 1;
     switch (t->act[2]) {
     case 0:
@@ -229,16 +232,17 @@ void relocate_actor_to_room_slot(Thing *t) {
         t->color[0] = 0xFF;
         t->color[3] = 0xFF;
         t->hp = t->maxHp;
-        t->unkC2E = 0;
-        D_0071A030[t->set].unk45 = 0;
+        t->knockDown = 0;
+        gEnemySets[t->set].dead = 0;
         refresh_actor_control_and_snapshot_current_substate_candidate(t);
         v->unkD2F = 0;
         v->unkD2E = 0;
         break;
     case 1:
-        if (D_00386310[t->set] == 0xFF) {
-            desc = lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(D_00306590.unk1C,
-                                                                                      D_00306590.unk1E, t->unkBAC[9]);
+        if (gEnemySetTimer[t->set] == 0xFF) {
+            desc = lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(gOptions.room,
+                                                                                      gOptions.roomVariant,
+                                                                                              t->params[9]);
             if (desc != NULL) {
                 t->pos[0] = desc->pos[0];
                 t->pos[1] = desc->pos[1];
@@ -246,10 +250,10 @@ void relocate_actor_to_room_slot(Thing *t) {
                 t->rot[1] = desc->yaw;
                 switch (desc->kind) {
                 case 2:
-                    func_006290E0(t, 5, 7);
+                    Scissortail_SetAction(t, 5, 7);
                     break;
                 case 4:
-                    func_006290E0(t, 5, 8);
+                    Scissortail_SetAction(t, 5, 8);
                     break;
                 default:
                     t->act[2]++;
@@ -258,7 +262,7 @@ void relocate_actor_to_room_slot(Thing *t) {
                 if (t->act[0] == 5) {
                     state = t->act[1] + 1;
                     t->unkC2B = state;
-                    D_0071A030[t->set].unk2A = state;
+                    gEnemySets[t->set].hiddenStep = state;
                     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
                 }
             } else {
@@ -272,7 +276,8 @@ void relocate_actor_to_room_slot(Thing *t) {
 }
 
 /* Picks the next action from what it can do to its target: come closer, wait near it or attack, at random for some of
-   the answers. Returns the answer, 0 with no target. */
+   the answers. Returns the answer, 0 with no target.
+   File 1 only. */
 s32 choose_state_from_response(Thing *t) {
     DrawObjFull *target = t->target;
     s32 code;
@@ -283,7 +288,7 @@ s32 choose_state_from_response(Thing *t) {
     t->act[2] = 0;
     t->act[3] = 0;
     code = (s8)select_interaction_response_code_from_actor_policy_and_contact_candidate(t, 0x2AA8, 0x19,
-                                                                                        ((DrawObjFull *)t)->unkBC0);
+                                                                                        ((DrawObjFull *)t)->walkScale);
     switch (code) {
     case 1:
         t->act[0] = 1;
@@ -298,9 +303,9 @@ s32 choose_state_from_response(Thing *t) {
         t->act[1] = 9;
         break;
     case 3:
-        if ((random_number(1) & 0xF) < 0xA && !(target->unkBA0 & 0x02000000) && t->unkBE8[0] != 2) {
+        if ((random_number(1) & 0xF) < 0xA && !(target->status & 0x02000000) && t->prevAct[0] != 2) {
             Scissortail_ChooseTargetAction(t);
-        } else if (t->unkBD4 <= t->unkBBC) {
+        } else if (t->targetDist <= t->chaseRange) {
             t->act[0] = 1;
             t->act[1] = 5;
         } else {
@@ -320,12 +325,13 @@ s32 choose_state_from_response(Thing *t) {
 }
 
 /* On the floor with byte 0xC38 set, one that is ours to run sometimes starts action 1, step 0xD: 4, 8, 20 or 80 times
-   in 100, more often the less health it has left. Otherwise it picks what to do about its target. */
+   in 100, more often the less health it has left. Otherwise it picks what to do about its target.
+   File 1 only. */
 void flinch_when_wounded(Thing *t) {
     f32 ratio;
     u16 chance;
 
-    if (D_0048BF60.unk1D == get_first_room_owner(t->scenario) && t->unkC38 != 0 && t->unkBA3 == 0) {
+    if (gGame.playerNo == get_first_room_owner(t->scenario) && t->pickup != 0 && t->posture == 0) {
         ratio = (f32)t->hp / (f32)t->maxHp;
         if (ratio >= D_00239D80) {
             chance = 4;
@@ -337,8 +343,8 @@ void flinch_when_wounded(Thing *t) {
             chance = 0x50;
         }
         if ((random_number(1) % 100) < chance) {
-            func_006290E0(t, 1, 0xD);
-            if (t->unk520 == 0x1E || t->unk520 == 0x1F) {
+            Scissortail_SetAction(t, 1, 0xD);
+            if (t->motion == 0x1E || t->motion == 0x1F) {
                 t->act[2] = 2;
             }
             return;
@@ -348,7 +354,8 @@ void flinch_when_wounded(Thing *t) {
 }
 
 /* Picks act[3], the variant of the current action and step: at random for most, by which side its target is on for
-   action 1 step 9, by the distance to its target for action 2 step 1, and by its motion when hurt. */
+   action 1 step 9, by the distance to its target for action 2 step 1, and by its motion when hurt.
+   File 1 only. */
 void select_variant_for_step(Thing *t) {
     if (t->act[0] == 1) {
         switch (t->act[1]) {
@@ -363,12 +370,12 @@ void select_variant_for_step(Thing *t) {
             break;
         case 5:
             /* match: motions 3 and 4 as one range; three plain tests, or 3 to 5, compile another way. */
-            if ((u32)(t->unk520 - 3) <= 1 || t->unk520 == 5) {
+            if ((u32)(t->motion - 3) <= 1 || t->motion == 5) {
                 t->act[3] = random_number(1) % 3;
             }
             break;
         case 9:
-            if (t->unkBD8 > 0) {
+            if (t->targetAngle > 0) {
                 t->act[3] = 1;
             } else {
                 t->act[3] = 0;
@@ -377,14 +384,14 @@ void select_variant_for_step(Thing *t) {
         }
     } else if (t->act[0] == 2) {
         if (t->act[1] == 1) {
-            if (t->unkBD4 > 300.0f) {
+            if (t->targetDist > 300.0f) {
                 t->act[3] = 1;
             } else {
                 t->act[3] = 0;
             }
         }
     } else if (t->act[0] == 3 && t->act[1] == 0) {
-        if (t->unk520 >= 3 && t->unk520 < 6) {
+        if (t->motion >= 3 && t->motion < 6) {
             t->act[3] = (random_number(1) & 1) + 2;
         } else {
             t->act[3] = random_number(1) & 1;
@@ -395,7 +402,8 @@ void select_variant_for_step(Thing *t) {
 }
 
 /* Looks for a wall a quarter turn to one side of yaw. When there is one it starts step 8 of action 1 (from steps 4 to
-   8) or step 3, turning to the other side, and returns 1. */
+   8) or step 3, turning to the other side, and returns 1.
+   File 1 only. */
 s32 probe_sideways_and_turn(Thing *t, s32 yaw, s8 side) {
     s32 kind;
     Vec3 dir = D_006DE7B0;
@@ -403,22 +411,22 @@ s32 probe_sideways_and_turn(Thing *t, s32 yaw, s8 side) {
     f32 normal[3];
     s32 angle;
 
-    func_003405D0(&dir.x, &dir.x, t->scale[2]);
+    Vec3_Scale(&dir.x, &dir.x, t->scale[2]);
     if (side == 0) {
         angle = (s16)((s16)yaw + 0x4000);
     } else {
         angle = (s16)((s16)yaw - 0x4000);
     }
     /* match: the angle is narrowed to 16 bits here as well, both signed and unsigned. */
-    flvecRotY(&dir.x, D_00239E18 * (f32)(s32)(u16)(s16)angle / 65536.0f);
+    flvecRotY(&dir.x, kTwoPi * (f32)(s32)(u16)(s16)angle / 65536.0f);
     func_003404F0(&dir.x, &dir.x, t->pos);
     if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(t->pos, &dir.x, hit,
                                                                                                normal, 0x20FFFF, 0,
                                                                                           &kind) != 0) {
         if (t->act[1] >= 4 && t->act[1] < 9) {
-            func_006290E0(t, 1, 8);
+            Scissortail_SetAction(t, 1, 8);
         } else {
-            func_006290E0(t, 1, 3);
+            Scissortail_SetAction(t, 1, 3);
             t->act[3] = side ^ 1;
         }
         return 1;
@@ -426,7 +434,8 @@ s32 probe_sideways_and_turn(Thing *t, s32 yaw, s8 side) {
     return 0;
 }
 
-/* When it has reached a probe point, starts action 1 at step 0x12 (within 100 of the point) or 0x11 and returns 1. */
+/* When it has reached a probe point, starts action 1 at step 0x12 (within 100 of the point) or 0x11 and returns 1.
+   File 1 only. */
 s32 enter_probe_state_by_distance(Thing *t) {
     ProbeView *v = (ProbeView *)t;
     f32 dx;
@@ -438,10 +447,10 @@ s32 enter_probe_state_by_distance(Thing *t) {
         idx = v->unkD2E;
         dx = D_006DE6C0[idx * 4 + idx * 2] - t->pos[0];
         dz = D_006DE6C8[idx * 4 + idx * 2] - t->pos[2];
-        if (func_00341860(dx * dx + dz * dz) < 100.0f) {
-            func_006290E0(t, 1, 0x12);
+        if (Math_SafeSqrt(dx * dx + dz * dz) < 100.0f) {
+            Scissortail_SetAction(t, 1, 0x12);
         } else {
-            func_006290E0(t, 1, 0x11);
+            Scissortail_SetAction(t, 1, 0x11);
         }
         return 1;
     }
@@ -449,10 +458,11 @@ s32 enter_probe_state_by_distance(Thing *t) {
 }
 
 /* Character o uses an item. Counts the use for our own player's results; a use with result 0 only sounds, and result 2
-   uses the held item up, which empties the hand. Returns the result. */
+   uses the held item up, which empties the hand. Returns the result.
+   File 1 only. */
 s32 apply_item_use_result(DrawObjFull *o, s32 item) {
     s32 result;
-    u8 *held = &o->unkC7C;
+    u8 *held = &o->handItem;
 
     if ((u8)item == 0) {
         return 0;
@@ -460,7 +470,7 @@ s32 apply_item_use_result(DrawObjFull *o, s32 item) {
     result = func_00581A00(item, o);
     if (is_locally_controlled_actor(o) == 1 && result != 0) {
         D_00389695[0] = 1;
-        if (D_006E5940[(u16)o->unkCA8].flags & 0x10) {
+        if (gWeapons[(u16)o->weaponKind].flags & 0x10) {
             D_0038965C[0]++;
         }
     }
@@ -473,7 +483,7 @@ s32 apply_item_use_result(DrawObjFull *o, s32 item) {
     case 2:
         Char_TakeOutItem(o, *held);
         *held = 0;
-        o->unkCA8 = Char_GetHeldWeaponKind(o);
+        o->weaponKind = Char_GetHeldWeaponKind(o);
         Char_TidyItems(o);
         break;
     case 3:

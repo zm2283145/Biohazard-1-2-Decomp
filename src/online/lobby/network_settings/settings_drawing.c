@@ -103,7 +103,7 @@ void SoftKeyboard_set(s32 type, u8 mode, u16 maxLength, char *text);
 s32 SoftKeyboard_move(u8 *, s32, s32);
 void SoftKeyboard_exit(void);
 void to_half_width(u8 *src, u8 *dst);
-extern u32 D_003063E0[];
+extern u32 gMenuPad[];
 extern s16 D_003063E8[];
 extern s32 D_0023C228;
 u8 D_005ECAF0[120] = {
@@ -115,11 +115,11 @@ u8 D_005ECAF0[120] = {
     0x24, 0x20, 0x20, 0x25, 0x23, 0x26, 0x2A, 0x40, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x50, 0x73, 0x49, 0x49, 0x6E, 0x65, 0x74, 0x63,
     0x6E, 0x66, 0x69, 0x66, 0x32, 0x38, 0x31, 0x30,
-};
-void flSetRenderState(s32 state, s32 value);
+};    /* the half-width form of each full-width symbol from 0x8140 */
+void flSetRenderState(s32 cmd, u32 arg);
 void func_005CD370(void);
 void set_yn_state(s32 z);
-void admit_texture_palette_residency();
+s32 flReloadTexture(s32 n, s32 *handles);
 void yn_sprite_draw_sub(s32 part, s32 x, s32 y);
 void draw_settings_screen(void);
 void draw_step_part(void);
@@ -340,7 +340,7 @@ YnSprite D_005EB380[193] = {
 };
 extern YnPart D_005EBC90[];
 extern f32 D_00239EB0;          /* pi, kept as data in small data */
-f32 func_00191B60(f32 angle);
+f32 flSin(f32 angle);
 void draw_sprites(YnSprite *sprite, s32 count, s32 x, s32 y, s32 colour);
 
 typedef struct YnRect {
@@ -382,7 +382,7 @@ s16 D_005EB1E0[208] = {
     1, 129, 20, 20, 23, 129, 20, 20,
     45, 129, 20, 20, 67, 129, 20, 20,
     0, 0, 511, 447, 0, 0, 0, 0,
-};
+};        /* each picture's left, top, width and height in the texture */
 void emit_scaled_browser_textured_sprite_packet_with_caller_depth(YnRect *rect, s32 arg);
 
 /* The proxy settings, kept at 0xED0 in the network settings work area. */
@@ -394,17 +394,17 @@ typedef struct ObProxy {
     u8 secureHost[0x100];
 } ObProxy;
 
-extern char D_0031F870[], D_0031F970[], D_0031FA70[];     /* the connection's password, user name and DHCP host name */
-extern char D_0031FB70[], D_0031FB80[], D_0031FC70[];
-extern s32 D_0023BC18, D_0023BC1C, D_0023BC20;      /* the fixed gateway, netmask and address */
+extern char MyPassword[], MyUserName[], MyDomain[];     /* the connection's password, user name and DHCP host name */
+extern char MyDialOutline[], MyDialNumber[], SrvDomain[];
+extern s32 MyGateway, MyNetmask, MyIPAddr;      /* the fixed gateway, netmask and address */
 extern s8 PppRecognize;
-extern s8 D_0023BC28;                               /* the kind of connection */
-extern s32 D_0023BC2C, D_0023BC30;                  /* the second and first name servers */
+extern s8 NdgNegoMode;                               /* the kind of connection */
+extern s32 MyDns2, MyDns1;                  /* the second and first name servers */
 extern s8 MyDialType;
-extern s8 D_0023BC38;                               /* how the address is got: 0 fixed, 1 DHCP, 2 PPPoE */
-extern s16 D_0023BC3C;
-extern s32 D_0023BC40;
-extern s8 D_0023BC44;
+extern s8 MyEtherInitMode;                               /* how the address is got: 0 fixed, 1 DHCP, 2 PPPoE */
+extern s16 SrvPort;
+extern s32 SrvIPAddress;
+extern s8 SrvType;
 extern s8 D_0023C0B8;                               /* BsProxyUseFlag: 1 use the proxy, 2 and the secure one */
 extern char BsProxyUrlstr[0x100], BsProxyUrlstr_S[0x100];
 extern char D_005FE0F8[], D_005FE108[];             /* "http://%s:%d", "https://%s:%d" */
@@ -417,7 +417,7 @@ extern NetYnProxy2 D_0035EBE4[];
 extern s32 flPs2VIF1Control[];        /* the DMA channel's handler record */
 extern s32 D_0023BA70;          /* the GS handler's ID */
 extern char *D_0023B8E0[2];     /* the next program's arguments */
-char D_005FE140[] = "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1";       /* "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1" */
+char D_005FE140[] = "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1";       /* "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;       /* "cdrom0:\\NTGUI2\\YN_FILEJ.BIN;1" */
 void stop_three_stream_channels(void);
 void func_001A83F0(void);
 void flPS2DmaWait(void);
@@ -445,7 +445,8 @@ void LoadExecPS2(char *path, s32 argc, char **argv);
 #define PROXY_HTTPS_PORT ((u16 *)((u8 *)D_0023C224 + 0xED6))
 #define PROXY_HTTPS_NAME ((u8 *)D_0023C224 + 0xFD8)
 
-/* Prints the names of the buttons the screen shows. */
+/* Prints the names of the buttons the screen shows.
+   Both games. */
 // src: MH1 yn_button_font
 void yn_button_font(void) {
     char **tbl = D_005EBD30;
@@ -477,7 +478,8 @@ void yn_button_font(void) {
     }
 }
 
-/* Draws the current screen's title, centred at the top in the title colour. */
+/* Draws the current screen's title, centred at the top in the title colour.
+   Both games. */
 void yn_title_font(void) {
     char *s;
 
@@ -488,7 +490,8 @@ void yn_title_font(void) {
 }
 
 /* Draws the current screen's fields, chosen by the screen's number (the work's byte 0x4D), then that screen's own
-   lines. */
+   lines.
+   Both games. */
 void yn_message_font(void) {
     s32 n;
     s32 i;
@@ -562,7 +565,8 @@ void yn_message_font(void) {
 
 #pragma push
 #pragma optimization_level 4
-/* Prints the current screen's lines. */
+/* Prints the current screen's lines.
+   Both games. */
 void yn_message_font_sub(void) {
     YnLine *l;
     s8 n;
@@ -583,7 +587,8 @@ void yn_message_font_sub(void) {
 #pragma pop
 
 /* NOT USED BY FILE 2: its own is in online/lobby/network_settings/settings_drawing_f2.c. */
-/* The rows of the connection settings list, and the entry in use. */
+/* The rows of the connection settings list, and the entry in use.
+   File 1 only. */
 // src: MH1 yn_connect_font_sub
 void yn_connect_font_sub(void) {
     char name[0x100];
@@ -625,7 +630,8 @@ void yn_connect_font_sub(void) {
     }
 }
 
-/* Prints the network devices from the first one shown, the ones that are ready. */
+/* Prints the network devices from the first one shown, the ones that are ready.
+   Both games. */
 // src: MH1 yn_hard_font_sub
 void yn_hard_font_sub(void) {
     char text[0x100];
@@ -656,7 +662,8 @@ void yn_hard_font_sub(void) {
 
 #pragma push
 #pragma optimization_level 4
-/* Prints the three kinds of connection the list shows. */
+/* Prints the three kinds of connection the list shows.
+   Both games. */
 void yn_hard_more_font_sub(void) {
     s8 i;
 
@@ -665,7 +672,8 @@ void yn_hard_more_font_sub(void) {
     }
 }
 
-/* Prints the two memory card slots, dark when no card is in them. */
+/* Prints the two memory card slots, dark when no card is in them.
+   Both games. */
 void yn_memcard_font_sub(void) {
     s8 i;
 
@@ -682,7 +690,8 @@ void yn_memcard_font_sub(void) {
 
 #pragma pop
 
-/* Prints the user ID, and the password as asterisks, each cut at 22 characters with two dots. */
+/* Prints the user ID, and the password as asterisks, each cut at 22 characters with two dots.
+   Both games. */
 // src: MH1 yn_userid_font_sub
 void yn_userid_font_sub(void) {
     char shown[0x40];
@@ -718,7 +727,8 @@ void yn_userid_font_sub(void) {
     }
 }
 
-/* The four numbers of an address, each in three columns with leading blanks, separated by dots. */
+/* The four numbers of an address, each in three columns with leading blanks, separated by dots.
+   Both games. */
 // src: MH1 yn_ipadrs_font_sub
 void yn_ipadrs_font_sub(u8 *ip, s16 x, s16 y) {
     char text[0x40];
@@ -754,7 +764,8 @@ void yn_ipadrs_font_sub(u8 *ip, s16 x, s16 y) {
     yn_printf(x, y, text);
 }
 
-/* Prints a port number: right-aligned, or all five digits while it is being edited. */
+/* Prints a port number: right-aligned, or all five digits while it is being edited.
+   Both games. */
 // src: MH1 yn_port_font_sub
 void yn_port_font_sub(u16 *port, s16 x, s16 y) {
     s8 d[8];
@@ -802,7 +813,8 @@ void yn_port_font_sub(u16 *port, s16 x, s16 y) {
 
 #pragma push
 #pragma optimization_level 4
-/* Prints row n of the settings list: its number and name (cut to len bytes), or that it is not set. */
+/* Prints row n of the settings list: its number and name (cut to len bytes), or that it is not set.
+   Both games. */
 void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len) {
     char text[0x100];
     char line[0x100];
@@ -821,7 +833,8 @@ void yn_prname_font_sub(u8 *src, s32 n, s16 x, s16 y, s32 len) {
     }
 }
 
-/* Prints text at (x, y) cut to w bytes, or label when text is empty. */
+/* Prints text at (x, y) cut to w bytes, or label when text is empty.
+   Both games. */
 // src: MH2 0x00ACCB70
 // src: MH1 0x00539140
 void yn_adname_font_sub(u8 *text, char *label, s16 x, s16 y, s32 w) {
@@ -837,7 +850,8 @@ void yn_adname_font_sub(u8 *text, char *label, s16 x, s16 y, s32 w) {
 
 #pragma pop
 
-/* Draws the current dialog's box and, where it has a choice, the cursor on it. */
+/* Draws the current dialog's box and, where it has a choice, the cursor on it.
+   Both games. */
 // src: MH1 yn_dialog_draw
 void yn_dialog_draw(void) {
     switch ((u8)D_0023C224->unk4E) {
@@ -865,7 +879,8 @@ void yn_dialog_draw(void) {
     }
 }
 
-/* Prints the current dialog's text; yn_dialog_font_memcard gets the line that names the memory card slot. */
+/* Prints the current dialog's text; yn_dialog_font_memcard gets the line that names the memory card slot.
+   Both games. */
 // src: MH1 yn_dialog_font_sub
 void yn_dialog_font_sub(void) {
     yn_set_z(-0x10);
@@ -929,7 +944,8 @@ void yn_dialog_font_sub(void) {
 
 #pragma push
 #pragma optimization_level 4
-/* Prints the current message's lines. */
+/* Prints the current message's lines.
+   Both games. */
 void print_message_lines(void) {
     YnLine *l;
     s8 n;
@@ -949,7 +965,8 @@ void print_message_lines(void) {
 
 #pragma pop
 
-/* Prints the dialog's lines without the last three, its buttons. */
+/* Prints the dialog's lines without the last three, its buttons.
+   Both games. */
 // src: MH1 yn_dialog_font_without_yesno
 void yn_dialog_font_without_yesno(void) {
     YnLine *l = D_005EC740[(u8)D_0023C224->unk4E];
@@ -966,7 +983,8 @@ void yn_dialog_font_without_yesno(void) {
     }
 }
 
-/* Prints one line of the dialog. */
+/* Prints one line of the dialog.
+   Both games. */
 // src: MH1 yn_dialog_font_once
 void yn_dialog_font_once(s32 line) {
     YnLine *l = D_005EC740[(u8)D_0023C224->unk4E];
@@ -982,7 +1000,8 @@ void yn_dialog_font_once(s32 line) {
 
 #pragma push
 #pragma optimization_level 4
-/* Prints the current message's lines; File 1 puts the memory card slot's number (1 or 2) in line sel. */
+/* Prints the current message's lines; File 1 puts the memory card slot's number (1 or 2) in line sel.
+   Both games. */
 void yn_dialog_font_memcard(s32 sel) {
 #ifndef VERSION_F2
     char buf[256];
@@ -1013,7 +1032,8 @@ void yn_dialog_font_memcard(s32 sel) {
 #pragma pop
 
 /* NOT USED BY FILE 2: its own is in online/lobby/network_settings/settings_drawing_f2.c. */
-/* The summary of the chosen connection settings: its name, kind, login or addresses. */
+/* The summary of the chosen connection settings: its name, kind, login or addresses.
+   File 1 only. */
 // src: MH1 yn_dialog_font_setting
 void yn_dialog_font_setting(void) {
     char raw[0x200];
@@ -1110,7 +1130,8 @@ void yn_dialog_font_setting(void) {
 
 #pragma push
 #pragma optimization_level 4
-/* Copies the dotted address src to dst with each of its four numbers right-aligned in three characters. */
+/* Copies the dotted address src to dst with each of its four numbers right-aligned in three characters.
+   Both games. */
 // src: MH2 0x00ACD840
 // src: MH1 0x00539B60
 void yn_dialog_font_ip_sub(u8 *dst, u8 *src) {
@@ -1135,7 +1156,8 @@ void yn_dialog_font_ip_sub(u8 *dst, u8 *src) {
     *dst = 0;
 }
 
-/* Prints the current help text's lines. */
+/* Prints the current help text's lines.
+   Both games. */
 void yn_help_font(void) {
     YnLine *l;
     s8 n;
@@ -1156,22 +1178,26 @@ void yn_help_font(void) {
 #pragma pop
 
 
-/* Sets the width and height of the glyphs printed after it. */
+/* Sets the width and height of the glyphs printed after it.
+   Both games. */
 void yn_set_size(s16 a, s16 b) {
     set_font_glyph_sizes(a, b);
 }
 
-/* Sets the draw order of the text printed after it. */
+/* Sets the draw order of the text printed after it.
+   Both games. */
 void yn_set_z(s32 z) {
     set_active_font_draw_order_second_entry(z);
 }
 
-/* Takes a half-width type and ignores it: it only runs a font routine that does nothing. */
+/* Takes a half-width type and ignores it: it only runs a font routine that does nothing.
+   Both games. */
 void yn_set_halftype(s32 type) {
     func_001B5F00();
 }
 
-/* Always 1: the half-width type the text routines ask for. */
+/* Always 1: the half-width type the text routines ask for.
+   Both games. */
 s32 yn_get_halftype(void) {
     return 1;
 }
@@ -1179,7 +1205,8 @@ s32 yn_get_halftype(void) {
 #pragma push
 #pragma optimization_level 4
 /* The x that centres the Shift-JIS string str on the 640-pixel screen: w pixels for each two-byte character and w / 2
-   for each one-byte character. */
+   for each one-byte character.
+   Both games. */
 s16 yn_center_x(char *str, s32 w) {
     u8 *text;
     s32 i;
@@ -1206,7 +1233,8 @@ s16 yn_center_x(char *str, s32 w) {
 
 #pragma pop
 
-/* The length of s. */
+/* The length of s.
+   Both games. */
 s32 yn_strlen(char *s) {
     return strlen(s);
 }
@@ -1215,7 +1243,8 @@ s32 yn_strlen(char *s) {
 #pragma optimization_level 4
 /* Copies src to dst for printing: doubles each % sign, keeps two-byte characters whole and, when src is over max
    bytes, cuts it near max - 3 and ends it with dots: File 1 fills up to max, File 2 (as in MH2) puts two. A NULL
-   src gives an empty dst. */
+   src gives an empty dst.
+   Both games. */
 // src: MH2 0x00ACDBF0
 void Yn_CopyForPrint(char *dst, u8 *src, s32 max) {
     s32 cut;
@@ -1264,7 +1293,8 @@ void Yn_CopyForPrint(char *dst, u8 *src, s32 max) {
     *dst = 0;
 }
 
-/* strcpy that gives an empty dst when src is NULL. */
+/* strcpy that gives an empty dst when src is NULL.
+   Both games. */
 // src: MH2 0x00ACDD00
 // src: MH1 0x0053A100
 void yn_strcpy(char *dst, char *src) {
@@ -1277,7 +1307,8 @@ void yn_strcpy(char *dst, char *src) {
 
 #pragma pop
 
-/* Starts editing a port number: keeps a pointer to it and a copy of its value, with the cursor on the first digit. */
+/* Starts editing a port number: keeps a pointer to it and a copy of its value, with the cursor on the first digit.
+   Both games. */
 void yn_port_init(u16 *value) {
     D_0023C224->numTarget = value;
     D_0023C224->numBackup = *value;
@@ -1285,12 +1316,14 @@ void yn_port_init(u16 *value) {
     D_0023C224->numDigitPos = 0;
 }
 
-/* Keeps this frame's repeating button presses in the settings screens' work (what for is not worked out). */
+/* Keeps this frame's repeating button presses in the settings screens' work (what for is not worked out).
+   Both games. */
 void yn_keep_repeat(ObUnk18 *p) {
     D_0023C224->unk30 = p->unk18;
 }
 
-/* Opens the soft keyboard on a copy of text; kind picks its character set. */
+/* Opens the soft keyboard on a copy of text; kind picks its character set.
+   Both games. */
 void yn_keyboard_init(s32 kind, char *text) {
     char *copy = (char *)D_0023C224 + 0x58;
 
@@ -1314,9 +1347,10 @@ void yn_keyboard_init(s32 kind, char *text) {
 }
 
 /* One frame of the on-screen keyboard over the settings screens. Returns 1 once it is closed, writing what was typed
-   back in half-width characters when it was entered, and 0 while it is up. */
+   back in half-width characters when it was entered, and 0 while it is up.
+   Both games. */
 s32 run_soft_keyboard(void) {
-    switch ((s8)SoftKeyboard_move((u8 *)D_0023C224 + 0x58, D_003063E8[0], (s16)(D_003063E0[0] % 0xFFFF))) {
+    switch ((s8)SoftKeyboard_move((u8 *)D_0023C224 + 0x58, D_003063E8[0], (s16)(gMenuPad[0] % 0xFFFF))) {
     case 0:
         D_0023C228 = 1;
         break;
@@ -1331,12 +1365,14 @@ s32 run_soft_keyboard(void) {
     return 0;
 }
 
-/* Marks the on-screen keyboard as not up, so that it is not drawn this frame. */
+/* Marks the on-screen keyboard as not up, so that it is not drawn this frame.
+   Both games. */
 void clear_keyboard_shown(void) {
     D_0023C228 = 0;
 }
 
-/* Full-width symbols, digits and letters become their half-width forms; the long-vowel dash and others stay. */
+/* Full-width symbols, digits and letters become their half-width forms; the long-vowel dash and others stay.
+   Both games. */
 void to_half_width(u8 *src, u8 *dst) {
     u8 c2;
     s32 c;
@@ -1379,7 +1415,8 @@ void to_half_width(u8 *src, u8 *dst) {
     *dst = 0;
 }
 
-/* Draws the current screen's picture parts: the backdrop (File 1), the parts and buttons, and the dialog over them. */
+/* Draws the current screen's picture parts: the backdrop (File 1), the parts and buttons, and the dialog over them.
+   Both games. */
 void draw_screen_pictures(void) {
     flSetRenderState(0x61, 0x01000000);
     flSetRenderState(0x5E, 0x32);
@@ -1390,11 +1427,11 @@ void draw_screen_pictures(void) {
     func_005CD370();
     set_yn_state(-0x30);
 #ifndef VERSION_F2
-    admit_texture_palette_residency(1, &D_0023C224->unkC);
+    flReloadTexture(1, &D_0023C224->unkC);
     flSetRenderState(4, D_0023C224->unkC);
     yn_sprite_draw_sub(0x20, 0, -0x20);
 #endif
-    admit_texture_palette_residency(1, &D_0023C224->unk8);
+    flReloadTexture(1, &D_0023C224->unk8);
     flSetRenderState(4, D_0023C224->unk8);
     draw_settings_screen();
     draw_step_part();
@@ -1403,16 +1440,19 @@ void draw_screen_pictures(void) {
     yn_set_z(-0x10);
 }
 
-/* Sets the work's state. */
+/* Sets the work's state.
+   Both games. */
 void set_yn_state(s32 state) {
     D_0023C224->state = state;
 }
 
-/* Does nothing: an empty function the sprite step calls. */
+/* Does nothing: an empty function the sprite step calls.
+   Both games. */
 void func_005CD370(void) {
 }
 
-/* A screen part: its sprites, then the ones that pulse. */
+/* A screen part: its sprites, then the ones that pulse.
+   Both games. */
 void yn_sprite_draw_sub(s32 part, s32 x, s32 y) {
     YnSprite *sprite;
     u32 frame;
@@ -1426,14 +1466,15 @@ void yn_sprite_draw_sub(s32 part, s32 x, s32 y) {
         flSetRenderState(0x5E, 0x12);
         sprite = &D_005EB380[D_005EBC90[part].pulseFirst];
         frame = D_0023C224->unk29;
-        level = 128.0f + 127.0f * func_00191B60(D_00239EB0 * (f32)frame / 2.0f / 16.0f);
+        level = 128.0f + 127.0f * flSin(D_00239EB0 * (f32)frame / 2.0f / 16.0f);
         draw_sprites(sprite, count, x, y, ((u8)(u32)level << 24) | 0xFFFFFF);
         flSetRenderState(0x5E, 0x32);
     }
 }
 
 #ifdef NON_MATCHING   /* 10 instructions short: the original stores the rectangle's members through computed addresses */
-/* Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks. */
+/* Draws count sprites moved by x and y in one colour, mirroring each one's picture as its flip asks.
+   Both games. */
 void draw_sprites(YnSprite *sprite, s32 count, s32 x, s32 y, s32 colour) {
     YnRect rect;
     s32 i;
@@ -1489,61 +1530,62 @@ void draw_sprites(YnSprite *sprite, s32 count, s32 x, s32 y, s32 colour) {
 #endif
 
 /* Clears the start-up's settings, then copies the chosen ones: how the address is got with its login, host name or
-   fixed addresses, the name servers, the kind of connection, and the proxy's addresses when it is used. */
+   fixed addresses, the name servers, the kind of connection, and the proxy's addresses when it is used.
+   Both games. */
 void yn_setup_allwork(NetcnfData *config) {
     ObProxy *proxy = (ObProxy *)((u8 *)D_0023C224 + 0xED0);
 
-    D_0023BC44 = 0;
-    memset(D_0031FC70, 0, 0x100);
-    D_0023BC40 = 0;
-    D_0023BC3C = 0;
-    memset(D_0031FA70, 0, 0x100);
-    memset(D_0031F970, 0, 0x100);
-    memset(D_0031F870, 0, 0x100);
-    D_0023BC20 = 0;
-    D_0023BC1C = 0;
-    D_0023BC18 = 0;
-    D_0023BC30 = 0;
-    D_0023BC2C = 0;
-    memset(D_0031FB80, 0, 0xF0);
-    memset(D_0031FB70, 0, 0x10);
+    SrvType = 0;
+    memset(SrvDomain, 0, 0x100);
+    SrvIPAddress = 0;
+    SrvPort = 0;
+    memset(MyDomain, 0, 0x100);
+    memset(MyUserName, 0, 0x100);
+    memset(MyPassword, 0, 0x100);
+    MyIPAddr = 0;
+    MyNetmask = 0;
+    MyGateway = 0;
+    MyDns1 = 0;
+    MyDns2 = 0;
+    memset(MyDialNumber, 0, 0xF0);
+    memset(MyDialOutline, 0, 0x10);
     MyDialType = 0;
     PppRecognize = 3;
     if (config->dhcp == 1) {
-        D_0023BC38 = 1;
-        strcpy(D_0031FA70, config->dhcpHostname);
+        MyEtherInitMode = 1;
+        strcpy(MyDomain, config->dhcpHostname);
     } else if (config->pppoe == 1) {
-        D_0023BC38 = 2;
-        strcpy(D_0031F970, config->authName);
-        strcpy(D_0031F870, config->authKey);
+        MyEtherInitMode = 2;
+        strcpy(MyUserName, config->authName);
+        strcpy(MyPassword, config->authKey);
     } else {
-        D_0023BC38 = 0;
-        D_0023BC20 = parse_ipv4_string(config->address);
-        D_0023BC1C = parse_ipv4_string(config->netmask);
-        D_0023BC18 = parse_ipv4_string(config->gateway);
+        MyEtherInitMode = 0;
+        MyIPAddr = parse_ipv4_string(config->address);
+        MyNetmask = parse_ipv4_string(config->netmask);
+        MyGateway = parse_ipv4_string(config->gateway);
     }
     if (config->dns1Address[0] != 0) {
-        D_0023BC30 = parse_ipv4_string(config->dns1Address);
+        MyDns1 = parse_ipv4_string(config->dns1Address);
     }
     if (config->dns2Address[0] != 0) {
-        D_0023BC2C = parse_ipv4_string(config->dns2Address);
+        MyDns2 = parse_ipv4_string(config->dns2Address);
     }
     switch (config->phyConfig) {
     default:
     case 1:
-        D_0023BC28 = 0;
+        NdgNegoMode = 0;
         break;
     case 2:
-        D_0023BC28 = 1;
+        NdgNegoMode = 1;
         break;
     case 3:
-        D_0023BC28 = 0;
+        NdgNegoMode = 0;
         break;
     case 5:
-        D_0023BC28 = 3;
+        NdgNegoMode = 3;
         break;
     case 6:
-        D_0023BC28 = 4;
+        NdgNegoMode = 4;
         break;
     }
     D_0023C0B8 = 0;
@@ -1559,7 +1601,8 @@ void yn_setup_allwork(NetcnfData *config) {
     }
 }
 
-/* Copies the chosen settings, with their proxy settings, into the work the start-up code keeps. */
+/* Copies the chosen settings, with their proxy settings, into the work the start-up code keeps.
+   Both games. */
 void yn_backup_allwork(NetcnfData *data) {
     char err[4];
 
@@ -1569,18 +1612,21 @@ void yn_backup_allwork(NetcnfData *data) {
     D_0035F920[0] = *(NetYnProxy *)((u8 *)D_0023C224 + 0xED0);
 }
 
-/* Copies the saved proxy settings into the settings screens' work. */
+/* Copies the saved proxy settings into the settings screens' work.
+   Both games. */
 void yn_proxy_wk_load(void) {
     *(NetYnProxy2 *)((u8 *)D_0023C224 + 0xED0) = D_0035EBE4[0];
 }
 
-/* Copies the screens' proxy settings back into the saved ones. */
+/* Copies the screens' proxy settings back into the saved ones.
+   Both games. */
 void yn_proxy_wk_save(void) {
     D_0035EBE4[0] = *(NetYnProxy2 *)((u8 *)D_0023C224 + 0xED0);
 }
 
 /* Shuts the game down (sound, pads, card sockets, interrupts, movies, the IOP link) and starts the disc's guide to the
-   network settings. */
+   network settings.
+   Both games. */
 void yn_scecom_reboot(void) {
     stop_three_stream_channels();
     func_001A83F0();

@@ -7,8 +7,10 @@ extern char plReportMessage[];
 
 s32 vsprintf(char *buf, const char *fmt, va_list ap);
 
-/* Formats a message into plReportMessage and prints nothing; returns 1. The lobby's picture loaders send it their
-   error messages. */
+/* plReport: Capcom's shared library, report.
+   Formats a message into plReportMessage and prints nothing; returns 1. The lobby's picture loaders send it their
+   error messages.
+   Both games. */
 // src: MH2 0x001832E0
 // src: MH1 0x00193EF0
 s32 plReport(const char *fmt, ...) {
@@ -19,7 +21,9 @@ s32 plReport(const char *fmt, ...) {
     return 1;
 }
 
-/* Fills size bytes with a value. */
+/* plMemset: Capcom's shared library, memset.
+   Fills size bytes with a value.
+   Both games. */
 void plMemset(void *p, u8 value, s32 size) {
     u8 *dst = p;
     s32 i;
@@ -29,9 +33,11 @@ void plMemset(void *p, u8 value, s32 size) {
     }
 }
 
-/* Copies size bytes from src to dst, safely when they overlap (the heap's own memmove): backwards when dst lies inside
+/* plMemmove: Capcom's shared library, memmove.
+   Copies size bytes from src to dst, safely when they overlap (the heap's own memmove): backwards when dst lies inside
    the source. match: the empty `if` on each byte read keeps the source pointer's old value in a register of its own
-   before every step, as in the game; the test of the byte compiles to nothing. */
+   before every step, as in the game; the test of the byte compiles to nothing.
+   Both games. */
 // src: MH2 0x001833E0
 void plMemmove(void *dst, void *src, s32 size) {
     s32 i;

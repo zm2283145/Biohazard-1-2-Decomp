@@ -1,8 +1,14 @@
 // symbols that live in the netaq overlay
-get_current_item_entry_byte = 0x007D3510; // type:func guess
-send_console_value_tick = 0x007D4440; // type:func guess
-can_take_item_code = 0x007D66F0; // type:func guess
-copy_item_slot_name = 0x007D6A40; // type:func guess
-set_item_slot_kind = 0x007D6B80; // type:func guess
-get_item_slot_kind = 0x007D6C60; // type:func guess
+// src: BEHAVIOUR body: first byte of the entry of table D_00825810 for room gOptionsRoom, 0 when none; the table lists up to four players per room
+get_room_first_player = 0x007D3510; // type:func guess
+// src: BEHAVIOUR body: while the room has no player listed, calls the room announcement (func_007D3170 mode 0) once every 0x3C calls
+repeat_room_announcement = 0x007D4440; // type:func guess
+// src: BEHAVIOUR body: 1 only when a used coded slot holds the code's low byte; its caller (the result text) uses 1 to read the slot's values
+is_item_code_in_shop = 0x007D66F0; // type:func guess
+// src: BEHAVIOUR body: copies the name and 0x10 bytes of the used slot found by code (by player id when code is 0)
+copy_shop_slot_data_by_code = 0x007D6A40; // type:func guess
+// src: BEHAVIOUR body: writes byte 2 of every used slot found by code (by player id when code is 0)
+set_shop_slot_state_by_code = 0x007D6B80; // type:func guess
+// src: BEHAVIOUR body: byte 2 of the used slot found by code (by player id when code is 0)
+get_shop_slot_state_by_code = 0x007D6C60; // type:func guess
 reset_lobby_shop = 0x007D67E0; // type:func guess

@@ -34,6 +34,7 @@ u32 strlen(const char *);
 /* Stores one text of the account form; a text longer than a short field is cut to it. */
 //! @bug The length is kept in a byte, so a text of 256 characters or more counts as its length modulo 256: the copy
 //! stops short of the closing zero, and the long fields' test `len > 0x100` can never be true.
+// Both games.
 void AccountForm_SetText(s8 kind, u8 index, const char *text) {
     u8 len = strlen(text);
 

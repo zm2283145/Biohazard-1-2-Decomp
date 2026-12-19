@@ -19,10 +19,10 @@
 
 #define CUR (*(u8 *)0x491291)
 
-extern s32 D_0048BEE8[];
+extern s32 gScriptIfDepth[];
 extern u16 D_003065B2[];
 s32 Char_IsOutOfGame(DrawObjFull *p, s32 a);
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern s8 D_0023BE14;
 
 extern u8 D_00750000[][5];
@@ -36,7 +36,8 @@ void activate_actor_animation_track_banks(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
 /* Op 0x156 (File 2): as File 1's, with one more test: 8 passes when the player is in the game and the room that
-   D_003065B2 names is args[3], else it falls into test 4; test 6 reads status bit 0x40 where File 1 reads 0x20. */
+   D_003065B2 names is args[3], else it falls into test 4; test 6 reads status bit 0x40 where File 1 reads 0x20.
+   File 2 only. */
 s32 Scr_IfPlayerTestF2(u32 *args) {
     u32 by = args[0];
     u32 key = args[1];
@@ -48,15 +49,15 @@ s32 Scr_IfPlayerTestF2(u32 *args) {
     DrawObjFull *p;
     s32 hit;
 
-    D_0048BEE8[CUR]++;
+    gScriptIfDepth[CUR]++;
     if (by == 0) {
         idx = key;
         if (key == 4) {
-            idx = D_0048BF60.unk1D;
+            idx = gGame.playerNo;
         }
     } else if (by == 1) {
         for (i = 0; i < *(u32 *)&D_0023BE14; i++) {
-            if (key == D_00476DD0[i].unkB98) {
+            if (key == gPlayers[i].character) {
                 idx = i;
                 break;
             }
@@ -64,7 +65,7 @@ s32 Scr_IfPlayerTestF2(u32 *args) {
     }
     hit = 0;
     if (idx < *(u32 *)&D_0023BE14) {
-        p = &D_00476DD0[idx];
+        p = &gPlayers[idx];
         switch (test) {
         case 0:
             if (val & 0x80000000) {
@@ -77,24 +78,24 @@ s32 Scr_IfPlayerTestF2(u32 *args) {
             break;
         case 1:
             if (val & 0x80000000) {
-                if ((val & 0xFF) & (1 << p->unkB98)) {
+                if ((val & 0xFF) & (1 << p->character)) {
                     hit = 1;
                 }
-            } else if (p->unkB98 == val) {
+            } else if (p->character == val) {
                 hit = 1;
             }
             break;
         case 2:
-            if ((u8)p->unkB99 == val) {
+            if ((u8)p->motionGroup == val) {
                 hit = 1;
             }
             break;
         case 6:
-            if (is_idle() == 1) {
-                if (p->unkBA0 & 0x40) {
+            if (is_session_offline() == 1) {
+                if (p->status & 0x40) {
                     hit = 1;
                 }
-            } else if (p->unkBA0 & 0x100) {
+            } else if (p->status & 0x100) {
                 hit = 1;
             }
             break;
@@ -104,12 +105,12 @@ s32 Scr_IfPlayerTestF2(u32 *args) {
                 break;
             }
         case 4:
-            if ((u8)Char_IsOutOfGame(p, 0) == 0 && p->unk1E2 == val) {
+            if ((u8)Char_IsOutOfGame(p, 0) == 0 && p->room == val) {
                 hit = 1;
             }
             break;
         case 5:
-            if (p->kind + 1 == D_0048BBE0[val]) {
+            if (p->kind + 1 == gEventFlagOwners[val]) {
                 hit = 1;
             }
             break;
@@ -117,12 +118,12 @@ s32 Scr_IfPlayerTestF2(u32 *args) {
             if (Char_IsOutOfGame(p, 0) != 0) {
                 hit = 1;
             }
-            if (val == 1 && hit == 0 && (p->unkBA0 & 8)) {
+            if (val == 1 && hit == 0 && (p->status & 8)) {
                 hit = 1;
             }
             break;
         case 7:
-            if (is_idle() == 1 && p->isNpc != 0) {
+            if (is_session_offline() == 1 && p->isNpc != 0) {
                 hit = 1;
             }
             break;
@@ -138,7 +139,8 @@ s32 Scr_IfPlayerTestF2(u32 *args) {
 }
 
 /* Starts the motion on the actor with the given blend, or only advances it if it already plays that motion; same as
-   func_00658760 with the tables D_0071A0A4 and D_00750000. */
+   GMutant_SetMotion with the tables D_0071A0A4 and D_00750000.
+   File 2 only. */
 void func_00701F10(Thing *t, s32 motion, u8 set, f32 start, f32 blend) {
     if (((DrawObjFull *)t)->unk1F2 != D_0071A0A4[motion][0]) {
         for (D_24B2D0 = 0; D_24B2D0 < t->anims->per; D_24B2D0++) {
@@ -151,7 +153,8 @@ void func_00701F10(Thing *t, s32 motion, u8 set, f32 start, f32 blend) {
     }
 }
 
-/* Same as func_00701F10 with the layer table D_007501F0. */
+/* Same as func_00701F10 with the layer table D_007501F0.
+   File 2 only. */
 void func_00708360(Thing *t, s32 motion, u8 set, f32 start, f32 blend) {
     if (((DrawObjFull *)t)->unk1F2 != D_0071A0A4[motion][0]) {
         for (D_24B2F8 = 0; D_24B2F8 < t->anims->per; D_24B2F8++) {

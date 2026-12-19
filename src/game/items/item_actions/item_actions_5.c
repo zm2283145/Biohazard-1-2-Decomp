@@ -26,9 +26,9 @@ void publish_unowned_item_position(void *unused, u8 slot);
 void Char_AddItem(DrawObjFull *o, u8 slot);
 void Char_AddExtraItem(DrawObjFull *o, u8 slot);
 s8 get_resource_template_signed_byte(u8 item);
-void set_bounded_byte_bank_flag(s32 flag);
+void FlagBank_Set(s32 flag);
 s32 is_locally_controlled_actor(DrawObjFull *o);
-void DemoCameraRequest(s32 id, s32 bank);
+void play_bank_sound_default(s32 id, s32 bank);
 
 /* Sets the event flag of an item that has one, when our own character gets it. A macro: the original reads the
    item's id from its slot again for each call. */
@@ -36,25 +36,26 @@ void DemoCameraRequest(s32 id, s32 bank);
     if (is_locally_controlled_actor(o) == 1 && ItemSlot_TestFlags(item, 0x10)) {    \
         s8 flag = get_resource_template_signed_byte(item);                          \
         if (flag != -1) {                                                           \
-            set_bounded_byte_bank_flag(flag);                                       \
+            FlagBank_Set(flag);                                       \
         }                                                                           \
     }
 
 /* Takes the room item `o` confirmed: straight into a free slot when `held` is 0, else combined with or swapped for
-   the carried item `held`. Returns 0 when there is no room for it. */
+   the carried item `held`. Returns 0 when there is no room for it.
+   Both games. */
 s32 Item_TakeConfirmed(DrawObjFull *o, u8 held) {
-    ItemSlot *slot = &D_003967D0[o->unkC7A];
+    ItemSlot *slot = &gRoomItems[o->pickUpItem];
     u32 needed;
     u32 freed;
     u32 room;
 
-    o->unkC7F = held;
+    o->useItem = held;
     o->unkC80[0] = slot->index;
     if (o->type == 1) {
         return 0;
     }
     if (held == 0) {
-        if (D_00389740[0] < 4 || o->unkB98 < 6) {
+        if (D_00389740[0] < 4 || o->character < 6) {
             needed = ItemSlot_TestFlags(slot->index, 0x20000) ? 2 : 1;
             if (Char_GetItemRoom(o) < needed) {
                 return 0;
@@ -67,7 +68,7 @@ s32 Item_TakeConfirmed(DrawObjFull *o, u8 held) {
             return 1;
         }
         if (is_locally_controlled_actor(o) == 1) {
-            DemoCameraRequest(7, 0);
+            play_bank_sound_default(7, 0);
         }
         remove_resource_position_marker(o, slot->index);
         goto give;
@@ -79,7 +80,7 @@ s32 Item_TakeConfirmed(DrawObjFull *o, u8 held) {
             remove_resource_position_marker(o, slot->index);
         case 1:
             if (is_locally_controlled_actor(o) == 1) {
-                DemoCameraRequest(5, 0);
+                play_bank_sound_default(5, 0);
             }
         case 0:
             return 1;
@@ -98,7 +99,7 @@ s32 Item_TakeConfirmed(DrawObjFull *o, u8 held) {
         remove_resource_position_marker(o, slot->index);
         publish_unowned_item_position(o, held);
         if (is_locally_controlled_actor(o) == 1) {
-            DemoCameraRequest(8, 0);
+            play_bank_sound_default(8, 0);
         }
     } else {
         if (swap_owned_resource_contents_with_peer_claims_and_authority_reporting_candidate(o, 0, slot->owner,
@@ -106,12 +107,12 @@ s32 Item_TakeConfirmed(DrawObjFull *o, u8 held) {
             return 1;
         }
         if (is_locally_controlled_actor(o) == 1) {
-            DemoCameraRequest(8, 0);
+            play_bank_sound_default(8, 0);
         }
         goto swapped;
     }
 give:
-    if (D_00389740[0] >= 4 && o->unkB98 >= 6) {
+    if (D_00389740[0] >= 4 && o->character >= 6) {
         Char_AddExtraItem(o, slot->index);
     } else {
         Char_AddItem(o, slot->index);
@@ -125,8 +126,8 @@ swapped:
 
 #ifdef NON_MATCHING    /* 8 words off (both switch operand registers): the original sign-extends the recipe's answer once for
                           the switch and again in each case, which this compiler only does with the odd (s8)(u8) */
-extern u8 D_0048BF7D[];         /* our character */
-extern DrawObjFull D_00476DD0[];
+extern u8 gGamePlayerNo[];         /* our character */
+extern DrawObjFull gPlayers[];
 
 s32 apply_active_resource_pair_recipe_types_three_four_candidate(u8 a, u8 b);
 void ItemSlot_RemoveObj(u8 i);
@@ -138,23 +139,25 @@ void remove_actor_inventory_reference_and_detach_selected_instances_candidate(Dr
 void report_item_transfer(DrawObjFull *o, s32 owner, u8 item);
 void show_local_player_obtained_item_text(s32 item, u8 slot);
 
-/* Takes `item` away from the player who had it (`owner` is their number plus one). */
+/* Takes `item` away from the player who had it (`owner` is their number plus one).
+   Both games. */
 static inline void take_from_owner(DrawObjFull *o, s32 owner, u8 item) {
     DrawObjFull *other;
 
-    if (D_00476DD0[(u8)owner - 1].unkBA0 & 0x5E4) {
+    if (gPlayers[(u8)owner - 1].status & 0x5E4) {
         remove_resource_id_and_regroup_auxiliary_list_candidate((u8)owner - 1, item);
         regroup_active_auxiliary_resource_list_and_return_count_candidate((u8)owner - 1);
     } else {
-        o->unk54F = 0x3E;
-        other = &D_00476DD0[(u8)owner - 1];
+        o->motionKind = 0x3E;
+        other = &gPlayers[(u8)owner - 1];
         remove_actor_inventory_reference_and_detach_selected_instances_candidate(other, item);
         Char_TidyItems(other);
     }
 }
 
 /* Combines the room item `item` with the carried item `held`. `mode` 0 is our own character's request and 1 another
-   player's. Returns 0 when the two do not combine, -1 when the request is not ours to run. */
+   player's. Returns 0 when the two do not combine, -1 when the request is not ours to run.
+   Both games. */
 s8 apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate(DrawObjFull *o, u8 mode, s32 owner,
                                                                               u8 held, u8 item) {
     s8 result = 0;
@@ -165,12 +168,12 @@ s8 apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate
     }
     switch (mode) {
     case 0:
-        if (o->kind != D_0048BF7D[0]) {
+        if (o->kind != gGamePlayerNo[0]) {
             return -1;
         }
         break;
     case 1:
-        if (o->kind == D_0048BF7D[0]) {
+        if (o->kind == gGamePlayerNo[0]) {
             return -1;
         }
         break;
@@ -181,7 +184,7 @@ s8 apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate
         return 0;
     case 1:
         result = (s8)kind;
-        o->unk54F = 0x3E;
+        o->motionKind = 0x3E;
         if (Char_GetItemRoom(o) == 0) {
             if (owner != 0) {
                 ItemSlot_RemoveObj(item);
@@ -200,17 +203,17 @@ s8 apply_resource_pair_quantity_operation_then_acquire_or_detach_owner_candidate
         if (owner != 0) {
             take_from_owner(o, owner, item);
         }
-        show_local_player_obtained_item_text(D_003967D0[held].unk6, o->kind);
+        show_local_player_obtained_item_text(gRoomItems[held].itemId, o->kind);
         report_item_transfer(o, owner, held);
         break;
     }
     if (mode == 1) {
         return result;
     }
-    o->unkD92 |= 0x100;
-    o->unkDA2 = held;
-    o->unkDA3 = item;
-    o->unkDA4 = owner;
+    o->itemEvents |= 0x100;
+    o->itemA = held;
+    o->itemB = item;
+    o->itemHolder = owner;
     return result;
 }
 #endif

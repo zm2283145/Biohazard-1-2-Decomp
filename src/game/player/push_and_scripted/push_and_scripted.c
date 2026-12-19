@@ -23,7 +23,7 @@
 #include "doormot.h"
 
 s32 Char_CheckZonesAndIdle(DrawObjFull *o);
-void request_mode2_spk_text_with_sixty_lifetime_and_priority_one(s32 id);
+void TimedText_ShowMode2For60(s32 id);
 
 /* The members of a routed actor that object.h does not name yet. */
 typedef struct {
@@ -55,7 +55,7 @@ extern u8 D_006DC3B8[];
 extern u8 D_006DC270[];
 extern u8 D_006DC220[];
 extern u8 D_006DC378[];
-extern RoomGridObject D_00395720[];
+extern RoomGridObject gRoomObjects[];
 extern u8 D_006DC388[];
 extern u8 D_006DC368[];
 extern u8 D_006DC360[];
@@ -94,8 +94,8 @@ void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Char_StartMotion(DrawObjFull *o, s16 id, f32 start, f32 blend);
 void or_primary_animation_track_flags_82(DrawObjFull *o);
-void actor_interaction_completion_dispatch(DrawObjFull *o);
-void finish_actor_interaction_adapter_candidate(void *o);
+void Actor_QueueDoorReaction(DrawObjFull *o);
+void Door_EndInteractionAdapter(void *o);
 void func_00540750(DrawObjFull *o);
 void clear_actor_action_latches_and_send_compact_sequenced_event_candidate(DrawObjFull *o, s32 a, u8 b);
 void decay_room_grid_object_request_and_clear_transition_direction_candidate(u8 slot);
@@ -103,7 +103,7 @@ void publish_room_grid_object_center(u8 slot);
 s32 get_room_grid_object_type_param5(u8 slot);
 void request_bank2_sound_unremapped(f32 *pos, s32 bank, s32 tag);
 s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
-void create_actor_bound_callback_task(DrawObjFull *o, u8 a, s32 b);
+void Player_StartYawModelTask(DrawObjFull *o, u8 a, s32 b);
 void set_resource_instance_high_flag(u8 a, s32 b);
 s32 is_locally_controlled_actor(DrawObjFull *o);
 void request_matching_category_three_callback_phase_seven_candidate(DrawObjFull *o);
@@ -113,27 +113,30 @@ s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, u8 layer, f
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
 void consume_actor_content_one_nine_eight_with_parameterized_instance_paths_candidate(DrawObjFull *o, s32 a);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(DrawObjFull *o, s32 id, s32 a);
-void create_class_zero_actor_bound_model_slot(DrawObjFull *o, u8 a, s32 b);
+void Player_StartZModelTask(DrawObjFull *o, u8 a, s32 b);
 
 DrawObjFull *Char_GetLinked(DrawObjFull *o);
 void choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate(s32 unused, u8 n);
 extern u8 D_006DC2D8[];
 
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern u32 D_0023BE14;
 
-/* Returns 0. */
+/* Returns 0.
+   File 1 only. */
 s32 func_005F7770(void) {
     return 0;
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 1 only. */
 s32 func_005F7780(void) {
     return 0;
 }
 
 /* In its third step an actor either gains 15 on its gauge (up to 100) and says line 0x16, or loses the gauge and
-   says line 0x17, on a coin flip; returns 1 when the zone and idle check ends the state at once. */
+   says line 0x17, on a coin flip; returns 1 when the zone and idle check ends the state at once.
+   File 1 only. */
 s32 roll_gauge_boost_or_reset(DrawObjFull *o) {
     u8 boost;
 
@@ -144,24 +147,25 @@ s32 roll_gauge_boost_or_reset(DrawObjFull *o) {
     case 3:
         boost = !(random_number(1) & 1);
         if (boost) {
-            o->unkBB0 += 15.0f;
-            if (o->unkBB0 > 100.0f) {
-                o->unkBB0 = 100.0f;
+            o->critChance += 15.0f;
+            if (o->critChance > 100.0f) {
+                o->critChance = 100.0f;
             }
         } else {
-            o->unkBB0 = 0.0f;
+            o->critChance = 0.0f;
         }
         if (boost) {
-            request_mode2_spk_text_with_sixty_lifetime_and_priority_one(0x16);
+            TimedText_ShowMode2For60(0x16);
         } else {
-            request_mode2_spk_text_with_sixty_lifetime_and_priority_one(0x17);
+            TimedText_ShowMode2For60(0x17);
         }
         break;
     }
     return 0;
 }
 
-/* A player's zone and idle checks; returns 1 when they started an action. */
+/* A player's zone and idle checks; returns 1 when they started an action.
+   File 1 only. */
 s32 actor_category_zero_transition_predicate_candidate_005F7CA0(DrawObjFull *o) {
     if (o->type == 0) {
         if (Char_CheckZonesAndIdle(o)) {
@@ -171,7 +175,8 @@ s32 actor_category_zero_transition_predicate_candidate_005F7CA0(DrawObjFull *o) 
     return 0;
 }
 
-/* A player's zone and idle checks; returns 1 when they started an action. */
+/* A player's zone and idle checks; returns 1 when they started an action.
+   File 1 only. */
 s32 actor_category_zero_transition_predicate_candidate_005F7CE0(DrawObjFull *o) {
     if (o->type == 0) {
         if (Char_CheckZonesAndIdle(o)) {
@@ -181,7 +186,8 @@ s32 actor_category_zero_transition_predicate_candidate_005F7CE0(DrawObjFull *o) 
     return 0;
 }
 
-/* A player's zone and idle checks; returns 1 when they started an action. */
+/* A player's zone and idle checks; returns 1 when they started an action.
+   File 1 only. */
 s32 actor_category_zero_transition_predicate_candidate_005F7D20(DrawObjFull *o) {
     if (o->type == 0) {
         if (Char_CheckZonesAndIdle(o)) {
@@ -191,7 +197,8 @@ s32 actor_category_zero_transition_predicate_candidate_005F7D20(DrawObjFull *o) 
     return 0;
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 1 only. */
 s32 func_005F7D60(void) {
     return 0;
 }
@@ -199,7 +206,8 @@ s32 func_005F7D60(void) {
 /* NOT USED BY FILE 2: its own is in game/player/push_and_scripted/push_and_scripted_f2.c. */
 /* Moves the character through phases 2 to 4: leaves phase 2 on button 0x80 or once the stick's y is above -0x40, ends
    phase 3 at frame 10 of the second motion, and in phase 4 starts action 1 as soon as a direction is pressed. Returns 1
-   when it started the action or the zone check handled the character. */
+   when it started the action or the zone check handled the character.
+   File 1 only. */
 s32 route_actor_by_stick(DrawObjFull *o) {
     RouteView *v = (RouteView *)o;
 
@@ -233,7 +241,8 @@ s32 route_actor_by_stick(DrawObjFull *o) {
     return 0;
 }
 
-/* A player's zone and idle checks; returns 1 when they started an action. */
+/* A player's zone and idle checks; returns 1 when they started an action.
+   File 1 only. */
 s32 actor_category_zero_transition_predicate_candidate_005F7E80(DrawObjFull *o) {
     if (o->type == 0) {
         if (Char_CheckZonesAndIdle(o)) {
@@ -243,7 +252,8 @@ s32 actor_category_zero_transition_predicate_candidate_005F7E80(DrawObjFull *o) 
     return 0;
 }
 
-/* A player's zone and idle checks; returns 1 when they started an action. */
+/* A player's zone and idle checks; returns 1 when they started an action.
+   File 1 only. */
 s32 actor_category_zero_transition_predicate_candidate_005F7EC0(DrawObjFull *o) {
     if (o->type == 0) {
         if (Char_CheckZonesAndIdle(o)) {
@@ -255,7 +265,8 @@ s32 actor_category_zero_transition_predicate_candidate_005F7EC0(DrawObjFull *o) 
 
 /* NOT USED BY FILE 2: its own is in game/player/push_and_scripted/push_and_scripted_f2.c. */
 /* In phases 0xA and 0xB turns the character by the left and right buttons (bits 8 and 4) and ends the phase when a held
-   button is released; returns 1 when the zone check already handled the character. */
+   button is released; returns 1 when the zone check already handled the character.
+   File 1 only. */
 s32 steer_actor_yaw(DrawObjFull *o) {
     s16 step = 0x16C;
 
@@ -265,7 +276,7 @@ s32 steer_actor_yaw(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0xA:
     case 0xB:
-        step *= (D_00306590.unkC != 0 ? 2 : 1);
+        step *= (gOptions.halfRate != 0 ? 2 : 1);
         if (o->ctrl.cur & 8) {
             o->unk92 -= step;
         }
@@ -281,7 +292,8 @@ s32 steer_actor_yaw(DrawObjFull *o) {
 }
 
 /* Ends a held action whose count reaches the character's limit or whose control is let go; in sub-step 5, below the
-   limit, lets o walk off once the motion allows it. */
+   limit, lets o walk off once the motion allows it.
+   Both games. */
 s32 gate_actor_phase4_5_exit_by_gauge_cap_and_ce2_pair_candidate(DrawObjFull *o) {
     u8 f;
 
@@ -290,17 +302,17 @@ s32 gate_actor_phase4_5_exit_by_gauge_cap_and_ce2_pair_candidate(DrawObjFull *o)
     }
     switch (o->act[2]) {
     case 4:
-        if ((u32)o->unkBAC >= D_006E6C70[o->unkB98]) {
+        if ((u32)o->virus >= gVirusMax[o->character]) {
             o->act[2] = 0xFF;
         } else if (!(o->ctrl.cur & 0x10)) {
             o->act[2] = 0xFF;
         }
         break;
     case 5:
-        if ((u32)o->unkBAC < D_006E6C70[o->unkB98]) {
-            f = o->unkCE2;
+        if ((u32)o->virus < gVirusMax[o->character]) {
+            f = o->motionPassed;
             if ((f & 0x80) && (f & 0x40)) {
-                o->unkCE2 = f | 0x20;
+                o->motionPassed = f | 0x20;
                 o->act[0] = 1;
                 o->act[1] = 0;
                 o->act[2] = 0;
@@ -316,7 +328,8 @@ s32 gate_actor_phase4_5_exit_by_gauge_cap_and_ce2_pair_candidate(DrawObjFull *o)
 }
 
 /* When control 0x10 or 0x440 is let go, ends the held action: from sub-step 2 with its closing motion, from sub-step
-   3 with step 0xF. */
+   3 with step 0xF.
+   File 1 only. */
 s32 route_actor_phase2_3_request_release_to_phase5_or_action2f_candidate_005F8110(DrawObjFull *o) {
     u32 f;
 
@@ -345,7 +358,8 @@ s32 route_actor_phase2_3_request_release_to_phase5_or_action2f_candidate_005F811
     return 0;
 }
 
-/* A player's zone and idle checks; returns 1 when they started an action. */
+/* A player's zone and idle checks; returns 1 when they started an action.
+   File 1 only. */
 s32 actor_category_zero_transition_predicate_candidate_005F81F0(DrawObjFull *o) {
     if (o->type == 0) {
         if (Char_CheckZonesAndIdle(o)) {
@@ -355,7 +369,8 @@ s32 actor_category_zero_transition_predicate_candidate_005F81F0(DrawObjFull *o) 
     return 0;
 }
 
-/* A player's zone and idle checks; returns 1 when they started an action. */
+/* A player's zone and idle checks; returns 1 when they started an action.
+   File 1 only. */
 s32 actor_category_zero_transition_predicate_candidate_005F8230(DrawObjFull *o) {
     if (o->type == 0) {
         if (Char_CheckZonesAndIdle(o)) {
@@ -366,7 +381,8 @@ s32 actor_category_zero_transition_predicate_candidate_005F8230(DrawObjFull *o) 
 }
 
 /* In step 4, letting go of button 0x10 ends the state (step 0xFF). A player's zone and idle checks come first;
-   returns 1 when those started an action. */
+   returns 1 when those started an action.
+   Both games. */
 /* match: a one-case switch for the original's branch over the return */
 s32 end_actor_phase4_when_f80_bit10_released_candidate(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
@@ -382,7 +398,8 @@ s32 end_actor_phase4_when_f80_bit10_released_candidate(DrawObjFull *o) {
     return 0;
 }
 
-/* A player's zone and idle checks; returns 1 when they started an action. */
+/* A player's zone and idle checks; returns 1 when they started an action.
+   File 1 only. */
 s32 actor_category_zero_transition_predicate_candidate_005F82E0(DrawObjFull *o) {
     if (o->type == 0) {
         if (Char_CheckZonesAndIdle(o)) {
@@ -393,14 +410,15 @@ s32 actor_category_zero_transition_predicate_candidate_005F82E0(DrawObjFull *o) 
 }
 
 /* Goes to a door's spot, plays motion D_006DC110 and starts the door's model at the frame the door type's row gives,
-   then goes on to step 0x70. */
+   then goes on to step 0x70.
+   File 1 only. */
 /* match: the two blend values come from a two-label switch (the original tests 0x201C, then 0x201B, and shares the
    -10.0 call). */
 void align_actor_then_play_descriptor2d3(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -413,16 +431,16 @@ void align_actor_then_play_descriptor2d3(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x2B;
+        o->motionKind = 0x2B;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkC34[0] = o->unkABC[0];
-        o->unkC34[2] = o->unkABC[2];
-        o->unkC34[1] = o->unk38[1];
-        o->unkC4C = o->unkAC8;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
         Char_StepToDoorSpot(o, 1);
     default:
         if (Char_StepToDoorSpot(o, 1)) {
@@ -432,7 +450,7 @@ void align_actor_then_play_descriptor2d3(DrawObjFull *o) {
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
-        switch (o->unk520) {
+        switch (o->motion) {
         case 0x201B:
         case 0x201C:
             Char_StartMotionRef(o, 0.0f, -10.0f, D_006DC110);
@@ -443,8 +461,9 @@ void align_actor_then_play_descriptor2d3(DrawObjFull *o) {
         }
         break;
     case 2:
-        if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F4[o->unkAB9][(u8)o->unkB99], 1.0f)) {
-            create_actor_bound_callback_task(o, o->unkABB, 1);
+        if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F4[o->doorAction][(u8)o->motionGroup],
+                1.0f)) {
+            Player_StartYawModelTask(o, o->doorModel, 1);
         }
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
             o->act[0] = 1;
@@ -452,22 +471,23 @@ void align_actor_then_play_descriptor2d3(DrawObjFull *o) {
             o->act[2] = 0;
             o->act[3] = 0;
             Char_SaveStart(o);
-            o->unkABC[0] = o->unk38[0];
-            o->unkABC[2] = o->unk38[2];
-            o->unkAC8 = o->unk92;
+            o->standPos[0] = o->pos[0];
+            o->standPos[2] = o->pos[2];
+            o->standHeading = o->unk92;
         }
         break;
     }
 }
 
 /* Plays motion D_006DC118 with the door's model moving along and the top flag of the item in hand's object set, then
-   turns half round and goes on to step 0x6D. Our player logs event 0x10. */
+   turns half round and goes on to step 0x6D. Our player logs event 0x10.
+   File 1 only. */
 void play_resource_flagged_descriptor2d5(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
-    o->unkBA0 |= 0x20000000;
+    o->status |= 0x20000000;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -480,23 +500,23 @@ void play_resource_flagged_descriptor2d5(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x2B;
+        o->motionKind = 0x2B;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        set_resource_instance_high_flag(o->unkC7C, 0);
+        set_resource_instance_high_flag(o->handItem, 0);
         if (is_locally_controlled_actor(o) == 1) {
-            func_0034B7D0(0x10, 0, 0);
+            Log_EventRecordWithValues(0x10, 0, 0);
         }
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC118);
         activate_actor_animation_track_banks(o);
-        create_actor_bound_callback_task(o, o->unkABB, 4);
+        Player_StartYawModelTask(o, o->doorModel, 4);
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
@@ -518,31 +538,32 @@ void play_resource_flagged_descriptor2d5(DrawObjFull *o) {
 }
 
 /* Plays motion D_006DC120 with the door's model moving along and the top flag of the item in hand's object cleared,
-   turns half round with motion D_006DC140 and stands. */
+   turns half round with motion D_006DC140 and stands.
+   File 1 only. */
 void play_resource_release_descriptors2d7_26e(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
-    o->unkBA4 |= 0x40;
+    o->moveFlags |= 0x1F;
+    o->flags |= 0x40;
     o->unk31[1] = 0xFF;
-    o->unkBA0 |= 0x20000000;
+    o->status |= 0x20000000;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x2B;
+        o->motionKind = 0x2B;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBA0 |= 0x20000;
-        set_resource_instance_high_flag(o->unkC7C, 1);
+        o->status |= 0x20000;
+        set_resource_instance_high_flag(o->handItem, 1);
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, 0.0f, 0.0f, D_006DC120);
-        create_actor_bound_callback_task(o, o->unkABB, 5);
+        Player_StartYawModelTask(o, o->doorModel, 5);
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
@@ -563,9 +584,9 @@ void play_resource_release_descriptors2d7_26e(DrawObjFull *o) {
     case 0xFF:
         request_matching_category_three_callback_phase_seven_candidate(o);
         if (is_locally_controlled_actor(o) == 1) {
-            o->unkFAA = 0;
+            o->keepDirection = 0;
         }
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -578,12 +599,13 @@ void play_resource_release_descriptors2d7_26e(DrawObjFull *o) {
     }
 }
 
-/* Puts o at the door's spot and heading at once and holds motion D_006DC130 there. */
+/* Puts o at the door's spot and heading at once and holds motion D_006DC130 there.
+   File 1 only. */
 void snap_saved_target_and_loop_descriptor2d4(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -596,16 +618,16 @@ void snap_saved_target_and_loop_descriptor2d4(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x2B;
+        o->motionKind = 0x2B;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unk38[0] = o->unkABC[0];
-        o->unk38[2] = o->unkABC[2];
-        o->unk92 = o->unkAC8;
+        o->pos[0] = o->standPos[0];
+        o->pos[2] = o->standPos[2];
+        o->unk92 = o->standHeading;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -619,33 +641,34 @@ void snap_saved_target_and_loop_descriptor2d4(DrawObjFull *o) {
 }
 
 /* Waits 30 frames, then plays motion D_006DC148 with the top flag of the item in hand's object cleared and a sound
-   at frame 16, and stands. Our player logs event 0x11. */
+   at frame 16, and stands. Our player logs event 0x11.
+   File 1 only. */
 void delay_resource_release(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
-    o->unkBA4 |= 0x40;
+    o->moveFlags |= 0x1F;
+    o->flags |= 0x40;
     o->unk31[1] = 0xFF;
-    o->unkBA0 |= 0x20000000;
+    o->status |= 0x20000000;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x2B;
+        o->motionKind = 0x2B;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBA0 |= 0x20000;
-        o->unkC = D_00306590.unkC ? 0xFU : 0x1EU;
-        set_resource_instance_high_flag(o->unkC7C, 1);
+        o->status |= 0x20000;
+        o->timer0 = gOptions.halfRate ? 0xFU : 0x1EU;
+        set_resource_instance_high_flag(o->handItem, 1);
         if (is_locally_controlled_actor(o) == 1) {
-            func_0034B7D0(0x11, 0, 0);
+            Log_EventRecordWithValues(0x11, 0, 0);
         }
     case 1:
-        if (o->unkC != 0) {
-            o->unkC--;
+        if (o->timer0 != 0) {
+            o->timer0--;
             tick_actor_animation_tracks_candidate(o, 1.0f);
         } else {
             o->act[2]++;
@@ -656,10 +679,10 @@ void delay_resource_release(DrawObjFull *o) {
         break;
     case 2:
         if (!(o->unk1E4 < 40.0f)) {
-            o->unk54A &= ~1;
+            o->moveFlags &= ~1;
         }
-        if (animation_event_crosses_frame_candidate_00543460(o, 1, 16.0f, o->unkBA8)) {
-            FIELD(o, u8, 0x115) &= ~1;
+        if (animation_event_crosses_frame_candidate_00543460(o, 1, 16.0f, o->motionSpeed)) {
+            o->contactFlags &= ~1;
             attach_contact_descriptor_from_three_banks_to_owner_packet(o, 0x7A, 0);
         }
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
@@ -667,11 +690,11 @@ void delay_resource_release(DrawObjFull *o) {
         }
         break;
     case 0xFF:
-        o->unk54A &= ~1;
+        o->moveFlags &= ~1;
         if (is_locally_controlled_actor(o) == 1) {
-            o->unkFAA = 0;
+            o->keepDirection = 0;
         }
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -684,15 +707,16 @@ void delay_resource_release(DrawObjFull *o) {
     }
 }
 
-/* Goes to a door's spot, starts the door's model and the motion of step 0x71 or 0x72, then stands. */
+/* Goes to a door's spot, starts the door's model and the motion of step 0x71 or 0x72, then stands.
+   File 1 only. */
 /* match: k is left unset for the other values of act[1] (the original reads an unset register there too). */
 void align_states71_72(DrawObjFull *o) {
     u16 k;
 
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -705,16 +729,16 @@ void align_states71_72(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x2C;
+        o->motionKind = 0x2C;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkC34[0] = o->unkABC[0];
-        o->unkC34[2] = o->unkABC[2];
-        o->unkC34[1] = o->unk38[1];
-        o->unkC4C = o->unkAC8;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
         Char_StepToDoorSpot(o, 0);
         break;
     default:
@@ -728,14 +752,14 @@ void align_states71_72(DrawObjFull *o) {
         switch (o->act[1]) {
         case 0x71:
             k = 0;
-            create_class_zero_actor_bound_model_slot(o, o->unkABB, 0);
+            Player_StartZModelTask(o, o->doorModel, 0);
             break;
         case 0x72:
             k = 1;
-            create_actor_bound_callback_task(o, o->unkABB, 0);
+            Player_StartYawModelTask(o, o->doorModel, 0);
             break;
         }
-        switch (o->unk520) {
+        switch (o->motion) {
         case 0x201B:
         case 0x201C:
             Char_StartMotionRef(o, 0.0f, -10.0f, D_006DC150 + k * 8);
@@ -751,7 +775,7 @@ void align_states71_72(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -766,9 +790,10 @@ void align_states71_72(DrawObjFull *o) {
 
 /* NOT USED BY FILE 2: its own is in game/player/push_and_scripted/push_and_scripted_f2.c. */
 /* Steps 0x77 to 0x79 of action 1: holds the moving motion D_006DC188 going straight on (0x77) or turning one way or
-   the other (0x78, 0x79); interrupted, it goes to step 0x74. */
+   the other (0x78, 0x79); interrupted, it goes to step 0x74.
+   File 1 only. */
 void steer_states77_78_79(DrawObjFull *o) {
-    o->unk54A |= 0x14;
+    o->moveFlags |= 0x14;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[0] = 1;
@@ -793,10 +818,10 @@ void steer_states77_78_79(DrawObjFull *o) {
         o->act[2]++;
     case 1:
         o->act[2]++;
-        o->unk54F = 0x2E;
+        o->motionKind = 0x2E;
         o->unkD10[0] = 1;
         Char_ClearStart(o);
-        if (o->unk520 != 0x2DE) {
+        if (o->motion != 0x2DE) {
             Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC188);
             activate_actor_animation_track_banks(o);
         }
@@ -807,9 +832,10 @@ void steer_states77_78_79(DrawObjFull *o) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/player/push_and_scripted/push_and_scripted_f2.c. */
-/* As steer_states77_78_79, for steps 0x7A to 0x7C and motion D_006DC190. */
+/* As steer_states77_78_79, for steps 0x7A to 0x7C and motion D_006DC190.
+   File 1 only. */
 void steer_states7a_7b_7c(DrawObjFull *o) {
-    o->unk54A |= 0x14;
+    o->moveFlags |= 0x14;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[0] = 1;
@@ -834,10 +860,10 @@ void steer_states7a_7b_7c(DrawObjFull *o) {
         o->act[2]++;
     case 1:
         o->act[2]++;
-        o->unk54F = 0x2F;
+        o->motionKind = 0x2F;
         o->unkD10[0] = 1;
         Char_ClearStart(o);
-        if (o->unk520 != 0x2DF) {
+        if (o->motion != 0x2DF) {
             Char_StartMotionRef(o, 0.0f, 20.0f, D_006DC190);
             activate_actor_animation_track_banks(o);
         }
@@ -847,27 +873,28 @@ void steer_states7a_7b_7c(DrawObjFull *o) {
     }
 }
 
-/* Goes to a spot, plays motion D_006DC1D0 without a shadow and goes on to step 0x81. */
+/* Goes to a spot, plays motion D_006DC1D0 without a shadow and goes on to step 0x81.
+   File 1 only. */
 void align_then_play_descriptor399(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
-    o->unkBA0 |= 0x800000;
+    o->moveFlags |= 0x1F;
+    o->status |= 0x800000;
     o->unk31[1] = 0xFF;
-    o->unk553 = 0;
+    o->castsShadow = 0;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x31;
+        o->motionKind = 0x31;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkC34[0] = o->unkABC[0];
-        o->unkC34[2] = o->unkABC[2];
-        o->unkC34[1] = o->unk38[1];
-        o->unkC4C = o->unkAC8;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
         Char_StepToDoorSpot(o, 0);
         break;
     default:
@@ -876,7 +903,7 @@ void align_then_play_descriptor399(DrawObjFull *o) {
         }
         break;
     case 1:
-        o->unk54F = 0x31;
+        o->motionKind = 0x31;
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, 0.0f, -10.0f, D_006DC1D0);
@@ -896,18 +923,19 @@ void align_then_play_descriptor399(DrawObjFull *o) {
     }
 }
 
-/* Plays motions D_006DC1F0 and D_006DC200 without a shadow, then stands. */
+/* Plays motions D_006DC1F0 and D_006DC200 without a shadow, then stands.
+   File 1 only. */
 void play_descriptors39c_39e_clear_mask2(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
-    o->unkBA0 |= 0x800000;
+    o->moveFlags |= 0x1F;
+    o->status |= 0x800000;
     o->unk31[1] = 0xFF;
-    o->unk553 = 0;
+    o->castsShadow = 0;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x31;
+        o->motionKind = 0x31;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -926,21 +954,21 @@ void play_descriptors39c_39e_clear_mask2(DrawObjFull *o) {
         }
         break;
     case 5:
-        o->unk54A &= ~2;
+        o->moveFlags &= ~2;
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, 0.0f, 0.0f, D_006DC200);
         activate_actor_animation_track_banks(o);
         break;
     case 6:
-        o->unk54A &= ~2;
+        o->moveFlags &= ~2;
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
             o->act[2] = 0xFF;
         }
         break;
     case 0xFF:
-        o->unk54A &= ~2;
-        o->unk54F = 0;
+        o->moveFlags &= ~2;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -954,18 +982,19 @@ void play_descriptors39c_39e_clear_mask2(DrawObjFull *o) {
 }
 
 /* Moves sideways (step 0x82 to one side, others to the other) without a shadow; what the probe to that side finds
-   stops the movement or sends o on to step 0x80. */
+   stops the movement or sends o on to step 0x80.
+   File 1 only. */
 void play_side_motion_and_classify_collision(DrawObjFull *o) {
     s32 angle;
 
-    o->unk54A |= 0x17;
-    o->unk553 = 0;
+    o->moveFlags |= 0x17;
+    o->castsShadow = 0;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x31;
+        o->motionKind = 0x31;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1009,14 +1038,15 @@ void play_side_motion_and_classify_collision(DrawObjFull *o) {
     }
 }
 
-/* Ends an interaction and holds its waiting motion, one for door type 0x18 and one for the others. */
+/* Ends an interaction and holds its waiting motion, one for door type 0x18 and one for the others.
+   File 1 only. */
 void finish_interaction_then_loop_ab9_pair(DrawObjFull *o) {
     u8 base;
 
-    base = o->unkAB9 == 0x18 ? 0 : 5;
-    o->unk54A |= 0x1F;
+    base = o->doorAction == 0x18 ? 0 : 5;
+    o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1027,10 +1057,10 @@ void finish_interaction_then_loop_ab9_pair(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         return;
     }
-    finish_actor_interaction_adapter_candidate(o);
+    Door_EndInteractionAdapter(o);
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x32;
+        o->motionKind = 0x32;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1050,18 +1080,19 @@ void finish_interaction_then_loop_ab9_pair(DrawObjFull *o) {
 }
 
 /* Leaves the zone it was using, plays the second motion of finish_interaction_then_loop_ab9_pair's two sets and
-   stands. */
+   stands.
+   Both games. */
 void clear_interaction_flags_play_ab9_pair(DrawObjFull *o) {
     u8 base;
 
-    base = o->unkAB9 == 0x18 ? 0 : 5;
-    o->unk54A |= 0x1F;
+    base = o->doorAction == 0x18 ? 0 : 5;
+    o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x32;
+        o->motionKind = 0x32;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1081,7 +1112,7 @@ void clear_interaction_flags_play_ab9_pair(DrawObjFull *o) {
         }
         break;
     case 0xFF:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1094,14 +1125,15 @@ void clear_interaction_flags_play_ab9_pair(DrawObjFull *o) {
     }
 }
 
-/* Holds the third motion of the same two sets. */
+/* Holds the third motion of the same two sets.
+   Both games. */
 void loop_ab9_pair_descriptor_plus_three(DrawObjFull *o) {
     u8 base;
 
-    base = o->unkAB9 == 0x18 ? 0 : 5;
-    o->unk54A |= 0x1F;
+    base = o->doorAction == 0x18 ? 0 : 5;
+    o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1114,7 +1146,7 @@ void loop_ab9_pair_descriptor_plus_three(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x32;
+        o->motionKind = 0x32;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1133,18 +1165,19 @@ void loop_ab9_pair_descriptor_plus_three(DrawObjFull *o) {
     }
 }
 
-/* Plays the fourth motion of the same two sets, then stands. */
+/* Plays the fourth motion of the same two sets, then stands.
+   Both games. */
 void play_ab9_pair_descriptor_plus_four(DrawObjFull *o) {
     u8 base;
 
-    base = o->unkAB9 == 0x18 ? 0 : 5;
-    o->unk54A |= 0x1C;
+    base = o->doorAction == 0x18 ? 0 : 5;
+    o->moveFlags |= 0x1C;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x32;
+        o->motionKind = 0x32;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1163,7 +1196,7 @@ void play_ab9_pair_descriptor_plus_four(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1176,14 +1209,15 @@ void play_ab9_pair_descriptor_plus_four(DrawObjFull *o) {
     }
 }
 
-/* Plays motion D_0023AC48, then stands. */
+/* Plays motion D_0023AC48, then stands.
+   Both games. */
 void func_005FABC0(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x1D;
+        o->motionKind = 0x1D;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1202,7 +1236,7 @@ void func_005FABC0(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1215,13 +1249,14 @@ void func_005FABC0(DrawObjFull *o) {
     }
 }
 
-/* Ends an interaction and holds a motion for 3600 frames, then goes from step 0x90 to 0x94, or from 0x91 to 0x95. */
+/* Ends an interaction and holds a motion for 3600 frames, then goes from step 0x90 to 0x94, or from 0x91 to 0x95.
+   File 1 only. */
 /* match: Char_StartMotionRef is declared with the motion last, so the float arguments are evaluated before the table
    index. */
 void complete_interaction_and_wait_timed(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1232,17 +1267,17 @@ void complete_interaction_and_wait_timed(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         return;
     }
-    actor_interaction_completion_dispatch(o);
+    Actor_QueueDoorReaction(o);
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x33;
+        o->motionKind = 0x33;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkC = D_00306590.unkC ? 0x708U : 0xE10U;
+        o->timer0 = gOptions.halfRate ? 0x708U : 0xE10U;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -1250,11 +1285,11 @@ void complete_interaction_and_wait_timed(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 2:
-        if (o->unkC != 0) {
-            o->unkC--;
+        if (o->timer0 != 0) {
+            o->timer0--;
         }
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
-            if (o->unkC == 0) {
+            if (o->timer0 == 0) {
                 o->act[0] = 1;
                 o->act[1] = o->act[1] == 0x90 ? 0x94 : 0x95;
                 o->act[2] = 0;
@@ -1266,14 +1301,15 @@ void complete_interaction_and_wait_timed(DrawObjFull *o) {
     }
 }
 
-/* Releases a paired actor: plays the release motion and clears the hold flag on both characters. */
+/* Releases a paired actor: plays the release motion and clears the hold flag on both characters.
+   Both games. */
 void Char_StepReleasePair(DrawObjFull *o) {
     DrawObjFull *link;
 
     link = Char_GetLinked(o);
-    o->unk54A |= 0x1C;
+    o->moveFlags |= 0x1C;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1284,43 +1320,43 @@ void Char_StepReleasePair(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         return;
     }
-    o->unk54A |= 0x4000;
+    o->moveFlags |= 0x4000;
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x16;
-        o->unkBA0 |= VER(0x80000, 0x8000000);
+        o->motionKind = 0x16;
+        o->status |= VER(0x80000, 0x8000000);
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         if (link != NULL && link->type == 1) {
-            link->unkBA0 &= ~VER(0x80000, 0x8000000);
+            link->status &= ~VER(0x80000, 0x8000000);
         }
         if (o->act[1] == 0xDD) {
-            switch (o->unkAB9) {
+            switch (o->doorAction) {
             case 0x1A:
             case 0x1F:
             case 0x20:
             case 0x29:
             case 0x2F:
             case 0x30:
-                choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate((s32)o, o->unkAD0);
+                choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate((s32)o, o->doorId);
                 break;
             }
         }
     case 1:
         o->act[2]++;
         Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC2D8);
-        o->unkBA0 |= VER(0x80000, 0x8000000);
+        o->status |= VER(0x80000, 0x8000000);
         break;
     case 2:
-        o->unkBA0 |= VER(0x80000, 0x8000000);
+        o->status |= VER(0x80000, 0x8000000);
         if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
             o->act[2]++;
-            o->unkBA0 &= ~VER(0x80000, 0x8000000);
+            o->status &= ~VER(0x80000, 0x8000000);
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1334,9 +1370,9 @@ void Char_StepReleasePair(DrawObjFull *o) {
     case 0x46:
         o->act[2] = 0x47;
         Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC2D8);
-        o->unkBA0 &= ~VER(0x80000, 0x8000000);
+        o->status &= ~VER(0x80000, 0x8000000);
         if (link != NULL && link->type == 1) {
-            link->unkBA0 &= ~VER(0x80000, 0x8000000);
+            link->status &= ~VER(0x80000, 0x8000000);
         }
         break;
     case 0x47:
@@ -1345,7 +1381,7 @@ void Char_StepReleasePair(DrawObjFull *o) {
         }
         break;
     case 0x48:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1358,14 +1394,15 @@ void Char_StepReleasePair(DrawObjFull *o) {
     }
 }
 
-/* Turns o square to the grid and holds motion D_006DC360 at a room grid object; when the object is gone o stands. */
+/* Turns o square to the grid and holds motion D_006DC360 at a room grid object; when the object is gone o stands.
+   File 1 only. */
 void validate_room_object(DrawObjFull *o) {
     u8 slot;
 
-    o->unk54A |= 0xC;
+    o->moveFlags |= 0xC;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1377,8 +1414,8 @@ void validate_room_object(DrawObjFull *o) {
         return;
     }
     slot = o->unkCB0;
-    if (D_00395720[slot].active == 0 || !(D_00395720[slot].flags & 1) || D_00395720[slot].unk28 == 0) {
-        o->unk54F = 0;
+    if (gRoomObjects[slot].active == 0 || !(gRoomObjects[slot].flags & 1) || gRoomObjects[slot].unk28 == 0) {
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1391,7 +1428,7 @@ void validate_room_object(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 8;
+        o->motionKind = 8;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1411,15 +1448,16 @@ void validate_room_object(DrawObjFull *o) {
     }
 }
 
-/* Plays motion D_006DC368 at a room grid object; when the object is gone o stands. */
+/* Plays motion D_006DC368 at a room grid object; when the object is gone o stands.
+   File 1 only. */
 void validate_room_object_play_descriptor21c(DrawObjFull *o) {
     u8 slot;
 
-    o->unk54A |= 0xC;
+    o->moveFlags |= 0xC;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->unkBA0 &= ~0x4000000;
-        o->unk54F = 0;
+        o->status &= ~0x4000000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1431,9 +1469,9 @@ void validate_room_object_play_descriptor21c(DrawObjFull *o) {
         return;
     }
     slot = o->unkCB0;
-    if (D_00395720[slot].active == 0 || !(D_00395720[slot].flags & 1) || D_00395720[slot].unk28 == 0) {
-        o->unkBA0 &= ~0x4000000;
-        o->unk54F = 0;
+    if (gRoomObjects[slot].active == 0 || !(gRoomObjects[slot].flags & 1) || gRoomObjects[slot].unk28 == 0) {
+        o->status &= ~0x4000000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1446,7 +1484,7 @@ void validate_room_object_play_descriptor21c(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 8;
+        o->motionKind = 8;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1470,16 +1508,17 @@ void validate_room_object_play_descriptor21c(DrawObjFull *o) {
     }
 }
 
-/* Plays the room grid object's sound and motion D_006DC370, sends request 4 about the object, then stands. */
+/* Plays the room grid object's sound and motion D_006DC370, sends request 4 about the object, then stands.
+   File 1 only. */
 void request_room_object_sound(DrawObjFull *o) {
     u8 slot;
     s32 param;
 
-    o->unk54A |= 0xC;
+    o->moveFlags |= 0xC;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->unkBA0 &= ~0x4000000;
-        o->unk54F = 0;
+        o->status &= ~0x4000000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1491,9 +1530,9 @@ void request_room_object_sound(DrawObjFull *o) {
         return;
     }
     slot = o->unkCB0;
-    if (D_00395720[slot].active == 0 || !(D_00395720[slot].flags & 1) || D_00395720[slot].unk28 == 0) {
-        o->unkBA0 &= ~0x4000000;
-        o->unk54F = 0;
+    if (gRoomObjects[slot].active == 0 || !(gRoomObjects[slot].flags & 1) || gRoomObjects[slot].unk28 == 0) {
+        o->status &= ~0x4000000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1506,7 +1545,7 @@ void request_room_object_sound(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 8;
+        o->motionKind = 8;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1514,7 +1553,7 @@ void request_room_object_sound(DrawObjFull *o) {
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
         param = get_room_grid_object_type_param5(o->unkCB0);
-        request_bank2_sound_unremapped(D_00395720[o->unkCB0].pos, 0x1C, (u8)param);
+        request_bank2_sound_unremapped(gRoomObjects[o->unkCB0].pos, 0x1C, (u8)param);
     case 1:
         o->act[2]++;
         clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 4, o->unkCB0);
@@ -1527,8 +1566,8 @@ void request_room_object_sound(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->unkBA0 &= ~0x4000000;
-        o->unk54F = 0;
+        o->status &= ~0x4000000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1541,13 +1580,14 @@ void request_room_object_sound(DrawObjFull *o) {
     }
 }
 
-/* Sends request 4 about the room grid object o uses, plays motion D_006DC378, then stands. */
+/* Sends request 4 about the room grid object o uses, plays motion D_006DC378, then stands.
+   File 1 only. */
 void send_object_action4_play_descriptor21d(DrawObjFull *o) {
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->unkBA0 &= ~0x4000000;
-        o->unk54F = 0;
+        o->status &= ~0x4000000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1560,7 +1600,7 @@ void send_object_action4_play_descriptor21d(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 8;
+        o->motionKind = 8;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1579,8 +1619,8 @@ void send_object_action4_play_descriptor21d(DrawObjFull *o) {
         }
         break;
     case 0xFF:
-        o->unkBA0 &= ~0x4000000;
-        o->unk54F = 0;
+        o->status &= ~0x4000000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1594,15 +1634,16 @@ void send_object_action4_play_descriptor21d(DrawObjFull *o) {
 }
 
 /* Ends o's push of a room grid object: turns o square to the grid and holds motion D_006DC388; when the object is
-   gone o stands. */
+   gone o stands.
+   File 1 only. */
 void finish_shared_room_object_descriptor21b(DrawObjFull *o) {
     u8 slot;
 
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
-        o->unkBA0 &= ~0x4000000;
-        o->unk54F = 0;
+        o->status &= ~0x4000000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1614,9 +1655,9 @@ void finish_shared_room_object_descriptor21b(DrawObjFull *o) {
         return;
     }
     slot = o->unkCB0;
-    if (D_00395720[slot].active == 0 || !(D_00395720[slot].flags & 1) || D_00395720[slot].unk28 == 0) {
-        o->unkBA0 &= ~0x4000000;
-        o->unk54F = 0;
+    if (gRoomObjects[slot].active == 0 || !(gRoomObjects[slot].flags & 1) || gRoomObjects[slot].unk28 == 0) {
+        o->status &= ~0x4000000;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1629,14 +1670,14 @@ void finish_shared_room_object_descriptor21b(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 8;
+        o->motionKind = 8;
         o->unkD10[0] = 1;
         Char_ClearStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        if (o->unkBA0 & 0x4000000) {
+        if (o->status & 0x4000000) {
             decay_room_grid_object_request_and_clear_transition_direction_candidate(o->unkCB0);
             publish_room_grid_object_center(o->unkCB0);
             serialize_actor_state_message_candidate(o, 9);
@@ -1657,23 +1698,24 @@ void finish_shared_room_object_descriptor21b(DrawObjFull *o) {
     }
 }
 
-/* Goes to a door's spot, plays motion D_006DC390, turns half round with motion D_006DC3A0 and goes on to step 0x34. */
+/* Goes to a door's spot, plays motion D_006DC390, turns half round with motion D_006DC3A0 and goes on to step 0x34.
+   Both games. */
 /* match: the turn of half a circle is `+= -0x8000` (the plain `-= 0x8000` splits into two adds). */
 void align_state64_play_two_descriptors_turn(DrawObjFull *o) {
-    o->unk54A |= 0xF;
+    o->moveFlags |= 0xF;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x1A;
+        o->motionKind = 0x1A;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkC34[0] = o->unkABC[0];
-        o->unkC34[2] = o->unkABC[2];
-        o->unkC34[1] = o->unk38[1];
-        o->unkC4C = o->unkAC8;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
         Char_StepToDoorSpot(o, 2);
         break;
     default:
@@ -1720,11 +1762,12 @@ void align_state64_play_two_descriptors_turn(DrawObjFull *o) {
     }
 }
 
-/* Plays motions D_006DC3B0 and D_006DC3B8 one after the other, then stands. */
+/* Plays motions D_006DC3B0 and D_006DC3B8 one after the other, then stands.
+   Both games. */
 void play_visual36_descriptors125_126(DrawObjFull *o) {
-    o->unk54A |= 7;
+    o->moveFlags |= 7;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1737,7 +1780,7 @@ void play_visual36_descriptors125_126(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x36;
+        o->motionKind = 0x36;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1764,7 +1807,7 @@ void play_visual36_descriptors125_126(DrawObjFull *o) {
         }
         break;
     case 5:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1778,12 +1821,13 @@ void play_visual36_descriptors125_126(DrawObjFull *o) {
 }
 
 /* Holds motion D_006DC410 on top of the standing one until sub-step 0xFF, then plays D_006DC418 and stands; the
-   standing motion is the unhurt one whatever its condition. */
+   standing motion is the unhurt one whatever its condition.
+   Both games. */
 void hold_visual1e_secondary_descriptor(DrawObjFull *o) {
-    u8 saved = o->unkB9B;
+    u8 saved = o->condition;
 
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1797,33 +1841,33 @@ void hold_visual1e_secondary_descriptor(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x1E;
+        o->motionKind = 0x1E;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
     case 1:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
-        o->unkB9B = 0;
+        o->motionSpeed = 1.0f;
+        o->condition = 0;
         Char_StartMotion(o, 0x2051, 0.0f, -12.0f);
-        o->unkB9B = saved;
+        o->condition = saved;
         Char_StartMotionRef(o, 0.0f, -12.0f, D_006DC410);
         activate_actor_animation_track_banks(o);
         break;
     case 2:
     case 3:
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         break;
     case 0xFF:
         o->act[2] = 4;
-        o->unkBA8 = 1.0f;
-        o->unkB9B = 0;
+        o->motionSpeed = 1.0f;
+        o->condition = 0;
         Char_StartMotion(o, 0x2051, 0.0f, 0.0f);
-        o->unkB9B = saved;
+        o->condition = saved;
         Char_StartMotionRef(o, 0.0f, 0.0f, D_006DC418);
         break;
     case 4:
         tick_actor_animation_tracks_candidate(o, 1.0f);
-        if (FIELD(o, s8, 0x211) & 0x40) {
+        if (o->motionTracks[1].event & 0x40) {
             o->act[2]++;
         }
         break;
@@ -1841,10 +1885,11 @@ void hold_visual1e_secondary_descriptor(DrawObjFull *o) {
 }
 
 /* Plays the blow D_006DC428 and, when it hit something (0x116), the follow-up D_006DC430, then stands. Counts our
-   player's blows in D_00389660. */
+   player's blows in D_00389660.
+   File 1 only. */
 void actor_action_two_state14_event_followup(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1857,14 +1902,14 @@ void actor_action_two_state14_event_followup(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x41;
+        o->motionKind = 0x41;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBC8 = 0;
+        o->aimPitch = 0;
         if (is_locally_controlled_actor(o) == 1) {
             D_00389660[0]++;
         }
@@ -1875,7 +1920,7 @@ void actor_action_two_state14_event_followup(DrawObjFull *o) {
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -1885,9 +1930,9 @@ void actor_action_two_state14_event_followup(DrawObjFull *o) {
             Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
         }
-        if (FIELD(o, u8, 0x116) != 0) {
+        if (o->touched != 0) {
             *(u8 *)((s32)o + 0x116) = 0;
-            FIELD(o, u8, 0x115) |= 1;
+            o->contactFlags |= 1;
             o->act[2] = 3;
         }
         break;
@@ -1898,7 +1943,7 @@ void actor_action_two_state14_event_followup(DrawObjFull *o) {
         break;
     case 4:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -1913,14 +1958,15 @@ void actor_action_two_state14_event_followup(DrawObjFull *o) {
 }
 
 /* Plays motion D_006DC440, then holds D_006DC448 with the gun level until sub-step 0xFF asks for the closing motion
-   D_006DC450, and stands. */
+   D_006DC450, and stands.
+   Both games. */
 void actor_action_two_state15_descriptor_hold(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x41;
+        o->motionKind = 0x41;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
@@ -1938,14 +1984,14 @@ void actor_action_two_state15_descriptor_hold(DrawObjFull *o) {
         }
         break;
     case 0xA:
-        o->unk54F = 0x41;
+        o->motionKind = 0x41;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBC8 = 0;
+        o->aimPitch = 0;
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, 0.0f, 10.0f, D_006DC448);
         activate_actor_animation_track_banks(o);
@@ -1964,7 +2010,7 @@ void actor_action_two_state15_descriptor_hold(DrawObjFull *o) {
         }
         break;
     case 6:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1977,10 +2023,11 @@ void actor_action_two_state15_descriptor_hold(DrawObjFull *o) {
     }
 }
 
-/* Plays motion D_006DC4B0, uses up the carried item 0x198 at frame 16 and stands. */
+/* Plays motion D_006DC4B0, uses up the carried item 0x198 at frame 16 and stands.
+   Both games. */
 void actor_action_two_state18_frame16(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -1993,14 +2040,14 @@ void actor_action_two_state18_frame16(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x41;
+        o->motionKind = 0x41;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBC8 = 0;
+        o->aimPitch = 0;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -2017,7 +2064,7 @@ void actor_action_two_state18_frame16(DrawObjFull *o) {
         }
         break;
     case 0xB:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -2030,11 +2077,12 @@ void actor_action_two_state18_frame16(DrawObjFull *o) {
     }
 }
 
-/* As actor_action_two_state1b, with motion D_006DC4D0 and 10 frames (24 in File 2; half at double speed). */
+/* As actor_action_two_state1b, with motion D_006DC4D0 and 10 frames (24 in File 2; half at double speed).
+   Both games. */
 void actor_action_two_state19_short(DrawObjFull *o) {
-    o->unk54A |= 0x10;
+    o->moveFlags |= 0x10;
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -2047,15 +2095,15 @@ void actor_action_two_state19_short(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x41;
+        o->motionKind = 0x41;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBC8 = 0;
-        o->unk31[1] = D_00306590.unkC ? VER(5U, 12U) : VER(0xAU, 24U);
+        o->aimPitch = 0;
+        o->unk31[1] = gOptions.halfRate ? VER(5U, 12U) : VER(0xAU, 24U);
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -2068,7 +2116,7 @@ void actor_action_two_state19_short(DrawObjFull *o) {
         }
         break;
     case 0xFF:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -2081,10 +2129,11 @@ void actor_action_two_state19_short(DrawObjFull *o) {
     }
 }
 
-/* Levels the gun and plays motion D_0023AC50, with 0x32 set to 60 frames (30 at double speed), then stands. */
+/* Levels the gun and plays motion D_0023AC50, with 0x32 set to 60 frames (30 at double speed), then stands.
+   Both games. */
 void actor_action_two_state1b(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -2097,15 +2146,15 @@ void actor_action_two_state1b(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x41;
+        o->motionKind = 0x41;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
-        o->unkBC8 = 0;
-        o->unk31[1] = D_00306590.unkC ? 0x1EU : 0x3CU;
+        o->aimPitch = 0;
+        o->unk31[1] = gOptions.halfRate ? 0x1EU : 0x3CU;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
@@ -2117,7 +2166,7 @@ void actor_action_two_state1b(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -2131,10 +2180,11 @@ void actor_action_two_state1b(DrawObjFull *o) {
 }
 
 /* NOT USED BY FILE 2: its own is in game/player/push_and_scripted/push_and_scripted_f2.c. */
-/* Plays motion D_0023AC58, then stands. */
+/* Plays motion D_0023AC58, then stands.
+   File 1 only. */
 void play_visual_42_then_return(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -2148,12 +2198,12 @@ void play_visual_42_then_return(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x42;
+        o->motionKind = 0x42;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
     case 1:
         o->act[2]++;
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         Char_StartMotionRef(o, 0.0f, 10.0f, &D_0023AC58);
         break;
     case 2:
@@ -2162,7 +2212,7 @@ void play_visual_42_then_return(DrawObjFull *o) {
         }
         break;
     case 3:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -2175,7 +2225,8 @@ void play_visual_42_then_return(DrawObjFull *o) {
     }
 }
 
-/* Counts the other players whose action code (unk54F) is 8 and whose unkCB0 is this actor's. */
+/* Counts the other players whose action code (unk54F) is 8 and whose unkCB0 is this actor's.
+   File 1 only. */
 u8 count_other_visual_state8_actors_sharing_room_object_id_candidate(DrawObjFull *o) {
     u8 n = 0;
     u8 i;
@@ -2183,8 +2234,8 @@ u8 count_other_visual_state8_actors_sharing_room_object_id_candidate(DrawObjFull
 
     for (i = 0; i < D_0023BE14; i++) {
         if (o->kind != i) {
-            p = &D_00476DD0[i];
-            if (p->unk54F == 8 && o->unkCB0 == p->unkCB0) {
+            p = &gPlayers[i];
+            if (p->motionKind == 8 && o->unkCB0 == p->unkCB0) {
                 n++;
             }
         }

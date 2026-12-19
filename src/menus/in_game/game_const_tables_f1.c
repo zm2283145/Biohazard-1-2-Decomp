@@ -169,13 +169,13 @@ Vec3 gRoom8DemoExitPos = { 5743.0f, 800.0f, 2655.0f };
 
 char D_006FD4E0[24] = "PNPQRQSTUV[YXWXY\377";
 
-u8 D_006FFFF0[16] = {
+u8 gEnemyWeightsOnline[16] = {
     0xA, 0xA, 0xA, 0xA, 0xA, 0xA, 0xA, 0xA, 0xA, 0xA, 0xA, 0x64, 0x64, 0x64, 0x64, 0xA,
 };
 
 char D_00700000[64] = "\n\n\n2d\n\n\n\n\n\n\n\n2\n\n22dd\n\n\n\n22222\n\n\n\n\nddddd\ndddddddddddddd";
 
-u32 D_00700040[12] = {
+u32 gEnemyWeightsOffline[12] = {
     0x01010101U, 0x32010101U, 0x64010101U, 0x01646464U, 0x32010101U, 0x01010164U, 0x01010101U, 0x01013201U,
     0x64643232U, 0x01010101U, 0x32323232U, 0x01010132U,
 };

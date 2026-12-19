@@ -25,7 +25,7 @@ typedef struct {
     u8 pad1130[0x1150 - 0x1130];
     s32 state;
 } ExitView;
-extern u8 D_0048BF7D[];
+extern u8 gGamePlayerNo[];
 extern Vec3 D_006FBAE8;
 extern Vec3 D_006FBAF8;
 extern u32 D_00477970[][0x10E0 / 4];
@@ -49,7 +49,8 @@ extern Vec3 D_006FBB68;
 extern NpcRec78 D_003614F0[];
 
 /* Walks the NPC to a fixed exit and, once it is within 50 units, hides it, moves it away and moves the room script
-   on. */
+   on.
+   File 1 only. */
 void approach_fixed_exit_then_deactivate(Thing *t) {
     ExitView *g = (ExitView *)t;
     Vec3 goal;
@@ -72,7 +73,7 @@ void approach_fixed_exit_then_deactivate(Thing *t) {
         g->mode = 1;
         t->visible = 1;
     }
-    if (!(50.0f <= Char_GetDistance(t, &g->goal.x)) || (D_00477970[D_0048BF7D[0]][0] & 0x10000)) {
+    if (!(50.0f <= Char_GetDistance(t, &g->goal.x)) || (D_00477970[gGamePlayerNo[0]][0] & 0x10000)) {
         t->visible = 0;
         t->scenario = 2;
         *(Vec3 *)t->pos = dest;
@@ -85,7 +86,8 @@ void approach_fixed_exit_then_deactivate(Thing *t) {
 }
 
 /* Puts the NPC at its entry point and walks it to the wait point, moving the script on to state 1 once it is within 50
-   units; global flag 0x400 skips straight to state 2. */
+   units; global flag 0x400 skips straight to state 2.
+   File 1 only. */
 void place_room_two_actor_then_approach_wait_point_or_skip_on_global400_candidate(Thing *t) {
     ExitView *g = (ExitView *)t;
     Vec3 pos;
@@ -159,39 +161,40 @@ void place_room_two_actor_then_approach_wait_point_or_skip_on_global400_candidat
 
 /* Scripted relocation: phase 0 holds the actor (action bytes cleared) and starts its turn, phase 1 waits for the
    0xFCC flag to drop and hides it, phase 2 moves it to the fixed position D_006FBB68 with heading -0x4370 and
-   mirrors that into its D_003614F0 record (kind 0x4C). */
+   mirrors that into its D_003614F0 record (kind 0x4C).
+   File 1 only. */
 void rotate_then_relocate_actor(Npc *n) {
     Vec3 dest = D_006FBB68;
     NpcRec78 *r = &D_003614F0[n->slot];
 
-    switch (n->unkFD0[2]) {
+    switch (n->scriptStep[2]) {
     case 0:
-        if (!(n->unkBA0 & 0x80000)) {
-            if (n->unkFB7 != 3) {
+        if (!(n->status & 0x80000)) {
+            if (n->way != 3) {
                 n->act[0] = 0;
                 n->act[1] = 0;
                 n->act[2] = 0;
                 n->act[3] = 0;
-                n->unkFB8[0] = 0;
+                n->wayStep[0] = 0;
             }
-            n->unkFB7 = 3;
+            n->way = 3;
             n->visible = 1;
         }
-        n->unkFD0[2]++;
+        n->scriptStep[2]++;
         n->unkFCC = 1;
-        n->unkFF4 = 0x4000;
+        n->walkHeading = 0x4000;
         return;
     case 1:
         if (FIELD(n, s8, 0xFCC) == 0) {
-            n->unkFD0[2]++;
+            n->scriptStep[2]++;
             n->visible = 0;
             return;
         }
         break;
     case 2:
-        *(Vec3 *)n->unk38 = dest;
-        n->unkFD0[2]++;
-        r->pos = *(Vec3 *)n->unk38;
+        *(Vec3 *)n->pos = dest;
+        n->scriptStep[2]++;
+        r->pos = *(Vec3 *)n->pos;
         n->unk92 = -0x4370;
         r->unk14 = -0x4370;
         r->unk1 = 0x4C;

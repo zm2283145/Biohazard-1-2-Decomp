@@ -53,12 +53,13 @@ typedef struct {
 
 extern u8 D_0067E7C4[];
 
-char *strncpy(char *, const char *, u32);
+void *strncpy(void *dst, const void *src, u32 n);
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* Copies the player's record, as cnLBS_Read_PersonalRecord asked for it, into table: the number of entries, each
    entry's two parts (kind, values and state), then the players listed under each entry's second part. The name waits
-   for its caller's owner. */
+   for its caller's owner.
+   File 1 only. */
 s32 func_00557500(NetLobbyTable *table) {
     NetLobbyRecord *record = (NetLobbyRecord *)D_0067E7C4;
     s32 i;

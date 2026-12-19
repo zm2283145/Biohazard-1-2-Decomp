@@ -1,27 +1,29 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
 /* BOTH GAMES | online > game session > keeping players in step > enemy_messages.c */
-/* Enemies online: finding the enemy a message is about, who runs it, and packing numbers into a message bit by bit. */
+/* Enemies online: finding the enemy a message is about (Enemy_FindActiveOfSet), whether this machine runs an enemy,
+   and packing numbers into a message bit by bit. */
 
 #include "common.h"
 #include "options.h"
 #include "game.h"
 #include "enemy.h"
 #include "thing.h"
+#include "enemy_update.h"
 
-extern Thing D_003FFCA0[50];            /* the enemies */
+extern Thing gEnemyPool[50];            /* the enemies */
 extern void (*D_006DC7E0[])(Thing *t);  /* per enemy type */
 
 s32 get_first_room_owner(u16 room);
-s32 is_session_submode_1_or_2(void);
 
-/* The enemy of set, for a message about it: marked (unkC98) and returned when it is in the current room and past its
-   start (action 0). In another room it only takes the place the set gives. NULL when there is none. */
-Thing *resolve_active_entity_for_snapshot(EnemySet *set) {
+/* Finds the enemy of a set for a message about it: marks and returns it when it is in the loaded room and past action
+   0; in another room it only takes the position the set gives. NULL when there is none.
+   File 1 only. */
+Thing *Enemy_FindActiveOfSet(EnemySet *set) {
     Thing *found;
     s8 i;
     Thing *t;
 
-    if (D_00306590.unk10[2] == 1) {
+    if (gOptions.unk10[2] == 1) {
         return NULL;
     }
     if (set->obj == 0xFF) {
@@ -29,7 +31,7 @@ Thing *resolve_active_entity_for_snapshot(EnemySet *set) {
     }
     found = NULL;
     for (i = 0; i < 50; i++) {
-        t = &D_003FFCA0[i];
+        t = &gEnemyPool[i];
         if (t->active != 0 && set->index == t->set) {
             found = t;
             break;
@@ -38,7 +40,7 @@ Thing *resolve_active_entity_for_snapshot(EnemySet *set) {
     if (found == NULL) {
         return NULL;
     }
-    if (D_00306590.unk1C != set->room) {
+    if (gOptions.room != set->room) {
         found->pos[0] = set->pos[0];
         found->pos[1] = set->pos[1];
         found->pos[2] = set->pos[2];
@@ -51,20 +53,24 @@ Thing *resolve_active_entity_for_snapshot(EnemySet *set) {
     return found;
 }
 
-/* Does nothing. */
+/* Does nothing.
+   File 1 only. */
 void func_0060DE80(void) {
 }
 
-/* Empty function. */
-void func_0060F2B0(void) {
+/* Does nothing.
+   File 1 only. */
+void Enemy_UnusedFrameHookOne(void) {
 }
 
-/* Empty function. */
-void func_0060F2C0(void) {
+/* Does nothing.
+   File 1 only. */
+void Enemy_UnusedFrameHookTwo(void) {
 }
 
-/* Writes the low n (1-32) bits of v into the byte stream at p from bit `bit` (0-7) on; the bit
-   it ends at goes to *end. Returns where it ends. */
+/* Writes the low n bits (1 to 32) of a number into a byte stream from the given bit; the bit it ends at goes to an
+   output and the end of the stream is returned.
+   Both games. */
 u8 *append_low_order_integer_bits(s32 v, u8 *p, s8 bit, s8 n, s8 *end) {
     s8 done;
     s8 pos;
@@ -97,8 +103,9 @@ u8 *append_low_order_integer_bits(s32 v, u8 *p, s8 bit, s8 n, s8 *end) {
     return p;
 }
 
-/* Reads n (1-32) bits from the byte stream at p from bit `bit` (0-7) on into *out; the bit it
-   ends at goes to *end. Returns where it ends. */
+/* Reads n bits (1 to 32) from a byte stream from the given bit into a number; the bit it ends at goes to an output and
+   the end of the stream is returned.
+   Both games. */
 u8 *read_low_order_integer_bits(s32 *out, u8 *p, s8 bit, s8 n, s8 *end) {
     s8 pos;
     s8 done;
@@ -134,20 +141,22 @@ u8 *read_low_order_integer_bits(s32 *out, u8 *p, s8 bit, s8 n, s8 *end) {
     return p;
 }
 
-/* Whether enemy t is ours to run: always offline, online when we own its room. */
-s32 test_actor_room_owner_authority_when_session_submode_requires_it_candidate(Thing *t) {
+/* Tells whether this machine runs the enemy: always when playing offline, online only when it owns the enemy's room.
+   Both games. */
+s32 Enemy_IsRunByThisMachine(Thing *t) {
     s32 p;
 
     if (is_session_submode_1_or_2() == 1) {
         p = get_first_room_owner(t->scenario);
-        if (D_0048BF60.unk1D != p) {
+        if (gGame.playerNo != p) {
             return 0;
         }
     }
     return 1;
 }
 
-/* Writes v's three coordinates as 18-bit integers into the bit stream at p (append_low_order_integer_bits). */
+/* Writes the three coordinates of a position as 18-bit integers into the bit stream.
+   Both games. */
 u8 *encode_float_xyz(f32 *v, u8 *p, s8 bit, s8 *end) {
     s8 b = bit;
 
@@ -158,8 +167,9 @@ u8 *encode_float_xyz(f32 *v, u8 *p, s8 bit, s8 *end) {
     return p;
 }
 
-/* Reads three signed 18-bit integers from the bit stream at p into out (read_low_order_integer_bits). */
-u8 *decode_three_signed18bit_xyz_fields_to_integer_words_candidate(s32 *out, u8 *p, s8 bit, s8 *end) {
+/* Reads three signed 18-bit integers from the bit stream; the pair of encode_float_xyz.
+   Both games. */
+u8 *decode_int_xyz(s32 *out, u8 *p, s8 bit, s8 *end) {
     s8 b = bit;
     s32 v;
     u16 i;
@@ -176,12 +186,15 @@ u8 *decode_three_signed18bit_xyz_fields_to_integer_words_candidate(s32 *out, u8 
 }
 
 /* NOT USED BY FILE 2: its own is in game/enemies/common_update/common_update_f2.c. */
-/* Runs the handler D_006DC7E0 holds for t's type. */
-void dispatch_actor_snapshot_pose_policy(Thing *t) {
+/* Runs the handler that a per-type table holds for the enemy's type (File 2 has a table of its own). Which phase of
+   the enemy's update it is is not known.
+   File 1 only. */
+void Enemy_RunKindHandler0(Thing *t) {
     D_006DC7E0[t->kind](t);
 }
 
-/* Whether flag 8 of enemy t is clear. */
+/* Tells whether flag 8 of the enemy's flags is clear; what the flag means is not known.
+   Both games. */
 s8 test_actor_c94_bit8_clear(Thing *t) {
-    return !((t->unkC94 & 8) != 0);
+    return !((t->enemyFlags & 8) != 0);
 }

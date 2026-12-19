@@ -6,7 +6,8 @@
 
 void swapb(u8 *buf, int n);
 
-/* Returns a 16-bit value with its two bytes swapped. */
+/* Returns a 16-bit value with its two bytes swapped.
+   Both games. */
 // src: MH1 0x0022CB50
 u16 CngNetSwapByteU16(u16 v) {
     u16 b = v;

@@ -16,12 +16,12 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `Dialog_CloseMenu` | Closes the menu of three choices: back to dialog step 0 with the pointer in state 1 |
 | `Dialog_ResetBoxState` | Closes the account dialog: back to dialog step 0 with the box and the pointer in state 1 |
 | `Dialog_SaveLogin` | Dialog step: saves the changed account |
-| `Dialog_Register` | Dialog step with two choices: 1 leaves the browser (a page still loading is stopped first), 2 and cancel close it |
+| `BsCsMove05_CapRegist` | Dialog step with two choices: 1 leaves the browser (a page still loading is stopped first), 2 and cancel close it |
 | `Dialog_Ok` | Dialog step with nothing to choose: confirm and cancel both close it |
 | `Dialog_NoStep` | Empty |
 | `Browser_ClearKeepAccount` | Clears D_0023BD3C |
 | `To_NetErrorDialog` | Puts up the network error dialog (dialog step 7) |
-| `Dialog_RunStep` | Runs the current dialog step through its table, indexed by D_0023C094[1] |
+| `Dialog_RunStep` | Runs the current dialog step through its table, indexed by BrowserSub.dlgMode |
 
 ### [error_page.c](error_page.c)
 
@@ -34,7 +34,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `BsCsMain` | Runs the dialogs' step (BrowserSub.dlgStep, DLG_STEP_\*) |
+| `run_dialog_step` | Runs the dialogs' step (BrowserSub.dlgStep, DLG_STEP_\*) |
 | `Dialog_Close` | Closes the dialog with the sound of its answer (1 yes, 0 no) and gives the pad back to the page |
 | `Form_SetLoginId` | Keeps the login id a sign-up page gives in its comment (MH2's Form_SetLoginId, without the second copy) |
 | `Browser_OpenDialog` | Opens the dialog box of a kind (BDLG_KIND_\*) with the choice cursor on choice number cursor (MH2's Browser_OpenDialog) |
@@ -44,6 +44,6 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `func_0056CCC0` | Puts up the error page for the sign-in error code: 1 when it did, 0 on the data page modes 1 and 2, -1 when there is no code (under 8 characters) or the page's ... |
+| `Portal_ShowErrorPage` | Turns the sign-in error code into an error page and makes it the next page: returns 1 when it did, 0 when the page is a session or account data page (it leaves ... |
 
 Made by `tools/signs.py`.

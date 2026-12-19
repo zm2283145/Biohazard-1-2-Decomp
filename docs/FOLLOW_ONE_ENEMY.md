@@ -29,18 +29,18 @@ are things.
 that places the enemies, in [placement.c](../src/game/enemies/placement/placement.c). That function goes through the room's list of enemies, and
 for each one:
 
-1. `Thing_Alloc` takes a free thing and adds it to the list of enemies (`D_0023BDF4` is the first one).
+1. `Enemy_Alloc` takes a free thing and adds it to the list of enemies (`D_0023BDF4` is the first one).
 2. `t->kind` becomes the enemy's type. The moth is type 9.
 3. `t->update` becomes the enemy's own function. Two tables give it: `D_006D7040` turns the type into a row, and
    `D_006D7110` holds the function in that row. For type 9 it is `Moth_Update`.
-4. `Thing_SetUpFromSet` copies in its health, place and direction.
+4. `Enemy_SetUpFromSet` copies in its health, place and direction.
 
 C for this function exists but does not match the original yet, so the game is still built from the original's assembly there.
 
 ## 2. Every frame
 
-`service_scenario_gameplay_workers_with_signed_control_flag_and_late_phase_gate_candidate`, in
-[room_change_2.c](../src/game/game_flow/room_change/room_change_2.c), is one frame of the game: the room's script, the players, then the enemies, then the
+`Game_UpdateFrame`, in
+[game_phase_playing.c](../src/game/game_flow/room_change/game_phase_playing.c), is one frame of the game: the room's script, the players, then the enemies, then the
 camera and the rest. The enemies' turn is `func_006897A0`. It goes through the list and calls each one's `t->update`.
 
 ## 3. The moth's own function

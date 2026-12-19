@@ -65,8 +65,8 @@ typedef struct F2MenuText {
 
 extern SoundTableEntry *D_564900[];
 extern char gCardPathFmt[];
-extern LevelFade D_002F8890;
-extern AlphaFade D_002F8820;
+extern LevelFade gLevelFade;
+extern AlphaFade gAlphaFade;
 extern s32 D_0024AD78;
 extern char D_00243830[];
 extern char D_00243838[];
@@ -75,28 +75,29 @@ void flSndAllStop(void);
 void stop_three_stream_channels(void);
 void request_bank_twelve_sound_by_event(s32 event);
 void f2_func_001AD420(s32 a, s32 b, s32 c);
-void func_001B9C10(s32 id, s32 n);
+void request_voice_member(s32 id, s32 n);
 s32 disabled_feature_query_zero(s32 id);
-void flSetRenderState(s32 state, s32 value);
-void publish_combined_render_mode(s32 a, s32 b);
-void net_flps0004(Rect2D *r);
+void flSetRenderState(s32 cmd, u32 arg);
+void set_blend_mode(s32 a, s32 b);
+s32 Sprite2D_DrawRectScreen(Rect2D *r);
 void Loading_Request();
 void set_alpha_render_state_two();
-void func_00195970();
+s32 Render_ApplyState(u8 cmd, u32 arg);
 void draw_fullscreen_fade_rect(void);
-void emit_full_viewport_color_packet();
+s32 Sprite2D_FillScreenRect(u8 mode, u32 c);
 void decode_ff_xor_message_string(s32 src, char *dst);
 void func_001C2A50(s32 a, s32 b);
 s32 get_session_mode_byte(void);
 
-/* Draws the lines of card message group 0x48, one under the other, below the save screen's own text. */
+/* Draws the lines of card message group 0x48, one under the other, below the save screen's own text.
+   File 2 only. */
 void draw_list_entries_in_column(void) {
     SaveScreenWork *w = gSaveScreenWorkF2;
     s32 x;
     s32 y;
     char **line;
 
-    set_font_line_and_advance_size(0x14);
+    set_font_square_size(0x14);
     set_active_font_packed_rgba(0x80808080);
     y = w->y + 0x50;
     x = w->x;
@@ -110,8 +111,9 @@ void draw_list_entries_in_column(void) {
 }
 
 /* Keeps the pose of every bone of layer id from n on: its scale and its local matrix's first two rows and translation
-   are copied to 0x12C to 0x158 of the bone. Always 1. */
-s32 func_00193000(FlBone *n, u16 id) {
+   are copied to 0x12C to 0x158 of the bone. Always 1.
+   File 2 only. */
+s32 save_layer_pose(FlBone *n, u16 id) {
     if (n->layer == id) {
         ((f32 *)n->unk128)[1] = n->cur[0][0];
         ((f32 *)n->unk128)[2] = n->cur[0][1];
@@ -126,17 +128,18 @@ s32 func_00193000(FlBone *n, u16 id) {
         ((f32 *)n->unk128)[11] = n->local[1][1];
         ((f32 *)n->unk128)[12] = n->local[1][2];
         if (n->child != NULL) {
-            func_00193000(n->child, id);
+            save_layer_pose(n->child, id);
         }
     }
     if (n->next != NULL) {
-        func_00193000(n->next, id);
+        save_layer_pose(n->next, id);
     }
     return 1;
 }
 
 /* Stops the sound on the channels, then plays what entry b of table a says: a bank sound (1), a stream (3), or one of
-   eight others (4 to 11) that need the matching bank loaded first. A negative table only stops. Always 0. */
+   eight others (4 to 11) that need the matching bank loaded first. A negative table only stops. Always 0.
+   File 2 only. */
 s32 play_sound_table_entry(s32 a, s32 b) {
     SoundTableEntry *entry;
     s16 kind;
@@ -168,7 +171,7 @@ s32 play_sound_table_entry(s32 a, s32 b) {
     case 11:
         cur = *(u8 *)0x491341;
         if (cur == 0 || cur != kind - 3) {
-            func_001B9C10(0, kind - 4);
+            request_voice_member(0, kind - 4);
         }
         f2_func_001AD420(1, entry->id, 5);
         break;
@@ -177,7 +180,8 @@ s32 play_sound_table_entry(s32 a, s32 b) {
 }
 
 /* Sets the card job to extra file n of its save layout (entry n + 4): its path and size, and a bit in f2_unkE4 for each
-   of the other extra files. With clear set, the job's buffer is wiped. */
+   of the other extra files. With clear set, the job's buffer is wiped.
+   File 2 only. */
 void start_save_of_file_n(s32 n, s32 clear) {
     SaveDesc *d;
     s32 idx = n + 4;
@@ -200,12 +204,13 @@ void start_save_of_file_n(s32 n, s32 clear) {
 }
 
 /* Draws the full-screen fade in its colour with its level as the alpha, when it is shown and not
-   zero (File 1's draw_fullscreen_overlay). */
+   zero (File 1's LevelFade_Draw).
+   File 2 only. */
 void draw_fade_overlay(void) {
-    LevelFade *f = &D_002F8890;
+    LevelFade *f = &gLevelFade;
     u32 a;
 
-    if (disabled_feature_query_zero(0x58) == 0 && D_002F8890.wait != 0) {
+    if (disabled_feature_query_zero(0x58) == 0 && gLevelFade.wait != 0) {
         a = (u32)(255.0f * f->level);
         if (a != 0) {
             flSetRenderState(0x6C, 0);
@@ -213,26 +218,27 @@ void draw_fade_overlay(void) {
             flSetRenderState(0x5F, 5);
             flSetRenderState(0x60, 0);
             f->rect.color = (f->color & 0xFFFFFF) | ((a & 0xFF) << 24);
-            publish_combined_render_mode(4, 5);
-            net_flps0004(&D_002F8890.rect);
+            set_blend_mode(4, 5);
+            Sprite2D_DrawRectScreen(&gLevelFade.rect);
         }
     }
 }
 
 /* The brightness option: above 0x80 the screen is brightened (added white, alpha level - 0x80), below it darkened
-   (black, alpha (0x80 - level) * 2); 0x80 draws nothing. */
-void draw_screen_fade_rectangle(void) {
+   (black, alpha (0x80 - level) * 2); 0x80 draws nothing.
+   File 2 only. */
+void draw_brightness_overlay(void) {
     Rect2D r;
-    u32 v = D_00306590.brightness;
+    u32 v = gOptions.brightness;
     s32 c;
 
     if (v != 0x80) {
         if (v > 0x80) {
-            publish_combined_render_mode(4, 1);
+            set_blend_mode(4, 1);
             v -= 0x80;
             c = 0xFF;
         } else {
-            publish_combined_render_mode(4, 5);
+            set_blend_mode(4, 5);
             c = 0;
             v = 0x80 - v;
             v *= 2;
@@ -246,16 +252,17 @@ void draw_screen_fade_rectangle(void) {
         flSetRenderState(0x5F, 5);
         flSetRenderState(0x60, 0);
         flSetRenderState(0x6C, 0);
-        publish_combined_render_mode(4, 5);
-        net_flps0004(&r);
+        set_blend_mode(4, 5);
+        Sprite2D_DrawRectScreen(&r);
     }
 }
 
-/* The frame's screen effects (File 1's draw_screen_effects): clears the screen to black, draws the fade to black when
-   the first option is 0, then the coloured fade over its area, or a rectangle with no alpha when there is none. */
-void draw_picture_black_backdrop(void) {
+/* The frame's screen effects (File 1's Fade_DrawFullAndArea): clears the screen to black, draws the fade to black when
+   the first option is 0, then the coloured fade over its area, or a rectangle with no alpha when there is none.
+   File 2 only. */
+void draw_screen_effects_f2(void) {
     Rect2D r;
-    AlphaFade *f = &D_002F8820;
+    AlphaFade *f = &gAlphaFade;
 
     D_0024AD78 = 0;
     set_alpha_render_state_two();
@@ -263,14 +270,14 @@ void draw_picture_black_backdrop(void) {
     flSetRenderState(0xD, 0);
     flSetRenderState(0x5F, 5);
     flSetRenderState(0x60, 0);
-    publish_combined_render_mode(4, 5);
+    set_blend_mode(4, 5);
     if (D_0024AD78 == 0) {
-        func_00195970(0x6C, 1);
-        emit_full_viewport_color_packet(0, 0);
-        func_00195970(0x6C, 0);
+        Render_ApplyState(0x6C, 1);
+        Sprite2D_FillScreenRect(0, 0);
+        Render_ApplyState(0x6C, 0);
         D_0024AD78 = 1;
     }
-    if (D_00306590.unk0 == 0) {
+    if (gOptions.inGame == 0) {
         draw_fullscreen_fade_rect();
     }
     if (disabled_feature_query_zero(0x58) == 0) {
@@ -287,20 +294,21 @@ void draw_picture_black_backdrop(void) {
             r.y1 = r.y0 + f->target->h;
             r.color = f->color;
         }
-        net_flps0004(&r);
+        Sprite2D_DrawRectScreen(&r);
     }
 }
 
 /* Draws the save screen's yes/no choice, the chosen one in red (File 1's draw_yes_no_choice), after the string
-   D_00243830 or D_00243838. */
-void draw_heading_and_two_lines(void) {
+   D_00243830 or D_00243838.
+   File 2 only. */
+void draw_save_yes_no_choice(void) {
     SaveScreenWork *w = gSaveScreenWorkF2;
     char **text;
 
     if (w->yesNo != 0) {
         text = get_save_screen_text(1);
-        set_font_line_and_advance_size(0x14);
-        if (D_00306590.unk3 == 2) {
+        set_font_square_size(0x14);
+        if (gOptions.unk3 == 2) {
             draw_text_at_cursor(D_00243830);
         } else {
             draw_text_at_cursor(D_00243838);
@@ -323,8 +331,9 @@ void draw_heading_and_two_lines(void) {
 }
 
 /* Loads the next entry of a menu's list: its two numbers, and up to two of its message strings. The lines' offsets
-   depend on how many strings it has. */
-void load_menu_list_entry(F2MenuText *m) {
+   depend on how many strings it has.
+   File 2 only. */
+void load_next_timed_text(F2MenuText *m) {
     s32 n;
 
     m->unk10 = m->unkC->unk0;
@@ -361,7 +370,8 @@ extern F2MenuText D_003160B0;
 void create_text_message_unless_suppressed(s32 a, s32 x, s32 y, s32 c, s32 d, void *s);
 
 /* Runs the timed message list one frame: waits for the entry's start frame, shows its lines until its end frame,
-   then loads the next one. */
+   then loads the next one.
+   File 2 only. */
 void func_001C2930(void) {
     F2MenuText *m = &D_003160B0;
 
@@ -380,7 +390,7 @@ void func_001C2930(void) {
                 m->unk0 = 0;
                 break;
             }
-            load_menu_list_entry(m);
+            load_next_timed_text(m);
             m->unk0 = 1;
             goto wait;
         }
@@ -398,13 +408,14 @@ void func_001C2930(void) {
 }
 
 /* Save screen: asks whether to try again (message 0x37 or 0x35 by the first option; File 1's
-   save_screen_ask_quit_unsaved), then starts job kind 1 on yes. Returns 0 on no. */
+   save_screen_ask_quit_unsaved), then starts job kind 1 on yes. Returns 0 on no.
+   File 2 only. */
 s32 card_confirm_msg37(SaveScreenWork *w) {
     u16 pressed;
 
     switch (w->step) {
     case 0:
-        if (D_00306590.unk0 == 0) {
+        if (gOptions.inGame == 0) {
             w->msg = 0x37;
         } else {
             w->msg = 0x35;
@@ -436,13 +447,14 @@ s32 card_confirm_msg37(SaveScreenWork *w) {
     return 1;
 }
 
-/* Save screen: the same code as card_confirm_msg37, for another of the work's states. */
+/* Save screen: the same code as card_confirm_msg37, for another of the work's states.
+   File 2 only. */
 s32 card_confirm_msg37_twin(SaveScreenWork *w) {
     u16 pressed;
 
     switch (w->step) {
     case 0:
-        if (D_00306590.unk0 == 0) {
+        if (gOptions.inGame == 0) {
             w->msg = 0x37;
         } else {
             w->msg = 0x35;
@@ -474,7 +486,8 @@ s32 card_confirm_msg37_twin(SaveScreenWork *w) {
     return 1;
 }
 
-/* Save screen: as card_confirm_msg37 with message 0x38 and job kind 2 (File 1's save_screen_ask_quit_unloaded). */
+/* Save screen: as card_confirm_msg37 with message 0x38 and job kind 2 (File 1's save_screen_ask_quit_unloaded).
+   File 2 only. */
 s32 card_confirm_msg38(SaveScreenWork *w) {
     u16 pressed;
 
@@ -508,7 +521,8 @@ s32 card_confirm_msg38(SaveScreenWork *w) {
     return 1;
 }
 
-/* Save screen: the same code as card_confirm_msg38, for another of the work's states. */
+/* Save screen: the same code as card_confirm_msg38, for another of the work's states.
+   File 2 only. */
 s32 card_confirm_msg38_twin(SaveScreenWork *w) {
     u16 pressed;
 
@@ -543,7 +557,8 @@ s32 card_confirm_msg38_twin(SaveScreenWork *w) {
 }
 
 /* Save screen: asks message 0x47, with the lines of group 0x48 drawn below it when offline; starts job kind 1 on no and
-   returns 0 on yes. */
+   returns 0 on yes.
+   File 2 only. */
 s32 card_confirm_msg47_with_list(SaveScreenWork *w) {
     u16 pressed;
 

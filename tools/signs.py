@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import csource  # noqa: E402
 import folders  # noqa: E402
 import where  # noqa: E402
 
@@ -34,7 +35,7 @@ def part_titles():
     return out
 
 
-def says(text, at):
+def says(text, at, name=None):
     """The first sentence of the comment that ends right above the function at `at`.
     One-line `//` notes (such as `// src:` evidence) may sit between the comment and the function."""
     above = text[:at].rstrip()
@@ -43,7 +44,7 @@ def says(text, at):
     start = above.rfind("/*")
     if not above.endswith("*/") or start < 0 or SIGN.match(above[start:] + "\n"):
         return ""
-    words = re.sub(r"\s*\n\s*\*?\s*", " ", above[start + 2:-2]).strip(" *")
+    words = csource.without_labels(re.sub(r"\s*\n\s*\*?\s*", " ", above[start + 2:-2]).strip(" *"), name)
     words = re.split(r"(?<=[a-z0-9)\]])\.\s", words + " ")[0].strip().rstrip(".")
     if len(words) > 160:
         words = words[:words.rfind(" ", 0, 160)] + " ..."
@@ -56,7 +57,7 @@ def functions(path):
     seen, drafts = {}, {}
     for out, code in ((seen, where.DRAFT.sub("", text)), (drafts, "\n".join(m[0] for m in where.DRAFT.finditer(text)))):
         for m in where.DEFINITION.finditer(code):
-            what = says(code, m.start())
+            what = says(code, m.start(), m[1])
             if m[1] not in ("if", "while", "for", "switch") and not what.startswith("match:"):    # a helper for the compiler
                 out.setdefault(m[1], what)
     return list(seen.items()), [n for n in drafts if n not in seen]

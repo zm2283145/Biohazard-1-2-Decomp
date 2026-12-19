@@ -83,7 +83,7 @@ typedef struct AuxActor {
     s8 unkFF5; /* 0xFF5 */
 } AuxActor;
 
-/* One 0x14-byte record of the auxiliary actor table at D_006E2490. */
+/* One 0x14-byte record of the auxiliary actor table at gNpcModelTable. */
 typedef struct AuxRecord {
     u8 pad00[2];
     u8 variant; /* 0x02: 0 or 1 */
@@ -96,7 +96,7 @@ typedef struct AuxRecord {
     u8 pad10[0x14 - 0x10];
 } AuxRecord;
 
-extern AuxRecord D_006E2490[];
+extern AuxRecord gNpcModelTable[];
 extern s32 D_00724130[];
 extern s32 D_00729430;
 extern f32 **D_00729450;
@@ -104,10 +104,10 @@ extern u8 D_003F3090[];
 extern u8 D_0048D990[];
 extern u8 D_004B7BA0[];
 extern u8 D_004B9AF0[];
-extern u8 D_004A8180[];
+extern u8 gCharacterMotionSets[];
 AuxActor *Npc_Alloc(s32 back);
 u8 claim_first_of_four_auxiliary_actor_attachment_slots(void);
-void compact_resource_heap_around_two_parameterized_load_calls_candidate(u8 slot, u8 model, u8 a, u8 b);
+void Npc_LoadModelSlot(u8 slot, u8 model, u8 a, u8 b);
 void reset_player_frame_and_step(AuxActor *a);
 void func_00341EB0(AuxActor *a);
 #endif
@@ -177,9 +177,9 @@ extern u8 D_0048AC10[];
 extern u8 D_007530B2[];
 void initialize_each_bank_track_and_store_motion_selector_candidate(DrawObjFull *o, void *ms, s32 motion, f32 start, f32 blend);
 s32 is_session_submode_1_or_2(void);
-s32 test_local_scene_acknowledgement_bit(u8 slot);
+s32 Msg_TestLocalAck(u8 slot);
 void func_001AF000(s32 kind, u8 *buf, s32 a, s32 size);
-void mark_player_has_item(u8 slot, u16 *ack);
+void Msg_MarkPlayerAcknowledged(u8 slot, u16 *ack);
 
 /* The code menu's work: which digit is selected, and the digits. */
 typedef struct {
@@ -194,7 +194,7 @@ extern u8 D_24A418[2];
 
 void Job_Clear(void *j);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
-void publish_actor_pending_interaction_code_candidate(void *o, u8 code);
+void Actor_QueueReaction(void *o, u8 code);
 extern void (*D_0074FDB0[])(Job *j);
 extern void (*D_00750B30[])(Job *j);
 extern void (*D_007510B0[])(Job *j);
@@ -219,7 +219,8 @@ extern SavedRec D_003614F0[];
 /* Draft, 2 words off: the original leaves the delay slot of the 130 test empty.
    For an actor in step 2 of its action: with the chance table active (byte 0xBB4), rolls against the chance for its health level (or levels 4 and 5 by flags)
    and goes to phase 3 or 4; otherwise, inside the frame window 120 to 130 with flag 0x20 set, goes to phase 3 (or 4 below 120) and sends its state.
-   Returns 1 when it sent the state. */
+   Returns 1 when it sent the state.
+   File 2 only. */
 s32 choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window(ActorM *a) {
     s32 level;
 
@@ -255,7 +256,8 @@ s32 choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input
 
 /* Action 0x30 of an actor: walks it to a saved goal position and yaw (the goal moved on by the first motion's travel)
    over 10 or 20 frames, then plays out the motion and returns it to the idle action. A motion change in between ends it
-   at once. */
+   at once.
+   File 2 only. */
 /* match: the goal is moved on through x, y, z members, which gives the original's operand order. */
 void Char_AlignAction30ToGoal(ActorAlign *a) {
     f32 delta[3];
@@ -319,13 +321,15 @@ void Char_AlignAction30ToGoal(ActorAlign *a) {
     }
 }
 
-/* Starts the motion on every track of the actor's bank. */
+/* Starts the motion on every track of the actor's bank.
+   File 2 only. */
 void select_all_track_motion_from_actor_bank51c_adapter_candidate_0055E740(DrawObjFull *o, s32 motion, f32 start,
                                                                            f32 blend) {
     initialize_each_bank_track_and_store_motion_selector_candidate(o, o->motions[2], motion, start, blend);
 }
 
-/* Returns the sum of four 16-bit counters. */
+/* Returns the sum of four 16-bit counters.
+   File 2 only. */
 u16 func_0058B600(void) {
     u16 total = 0;
     s32 i;
@@ -336,7 +340,8 @@ u16 func_0058B600(void) {
     return total;
 }
 
-/* Returns entry i (0 to 11) of a halfword table, or 0 when out of range. */
+/* Returns entry i (0 to 11) of a halfword table, or 0 when out of range.
+   File 2 only. */
 s32 func_005DA920(u8 i) {
     if ((s32)i >= 0 && i < 0xC) {
         return *(s16 *)(D_007530B2 + i * 16);
@@ -345,11 +350,12 @@ s32 func_005DA920(u8 i) {
 }
 
 /* Sends the scene acknowledgement tuple (kind 0x10 and five halfwords) when the session sub-mode is 1 or 2 and the
-   local slot has not acknowledged, then applies the acknowledgement locally. */
+   local slot has not acknowledged, then applies the acknowledgement locally.
+   File 2 only. */
 void optionally_send_scene_ack_tuple_then_apply_local_ack_candidate(u16 *ack) {
     u8 m[0x10];
 
-    if (is_session_submode_1_or_2() == 1 && test_local_scene_acknowledgement_bit(D_0048BF7D[0]) == 0) {
+    if (is_session_submode_1_or_2() == 1 && Msg_TestLocalAck(gGamePlayerNo[0]) == 0) {
         m[0] = 0;
         m[1] = 0x10;
         *(u16 *)(m + 4) = ack[0];
@@ -359,13 +365,14 @@ void optionally_send_scene_ack_tuple_then_apply_local_ack_candidate(u16 *ack) {
         *(u16 *)(m + 12) = ack[4];
         func_001AF000(6, m, 0, 4);
     }
-    mark_player_has_item(D_0048BF7D[0], ack);
+    Msg_MarkPlayerAcknowledged(gGamePlayerNo[0], ack);
 }
 #ifdef NON_MATCHING
 
 /* REWRITE | 60 words off (176 vs 176) | confidence high | next: the original re-reads the table record for every field and keeps two copies of the four-float block (reads it back from the actor).
    Builds an auxiliary actor of a table record (kind 5 or 3 by its variant byte), with its model, resources, flags,
-   zeroed pose and the shared tables; returns NULL when no actor is free. */
+   zeroed pose and the shared tables; returns NULL when no actor is free.
+   File 2 only. */
 AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot(u16 id, u8 attachFlag) {
     AuxActor *a = Npc_Alloc(1);
     AuxRecord *rec;
@@ -375,7 +382,7 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     if (a == NULL) {
         return NULL;
     }
-    rec = &D_006E2490[id];
+    rec = &gNpcModelTable[id];
     a->active = 1;
     a->unkBB0 = rec->variant ? 5 : 3;
     a->unkBC8 = id;
@@ -390,7 +397,7 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     } else {
         a->unkFD0 = 0xFF;
     }
-    compact_resource_heap_around_two_parameterized_load_calls_candidate(a->kind, a->unkBC8, a->unk549, a->unkFD0);
+    Npc_LoadModelSlot(a->kind, a->unkBC8, a->unk549, a->unkFD0);
     a->unkBB1 = rec->variant;
     a->unk540 = rec->unk6;
     a->unk542 = a->unk540;
@@ -432,14 +439,15 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     a->unk514 = D_0048D990;
     a->unk518 = a->unkBB1 ? D_004B7BA0 : D_004B9AF0;
     a->unk522 = 1;
-    a->unk51C = D_004A8180 + a->unk4 * 0x1F48;
+    a->unk51C = gCharacterMotionSets + a->unk4 * 0x1F48;
     a->unk1E2 = *(u16 *)0x3137BC;
     a->unkFF5 = 1;
     return a;
 }
 #endif
 
-/* Sets the two flags that tell whether the actor is far from or close to its target, by its motion and the distance. */
+/* Sets the two flags that tell whether the actor is far from or close to its target, by its motion and the distance.
+   File 2 only. */
 void func_006F75E0(DrawObjFull *o) {
     switch (o->unk1F2) {
     case 0x96:
@@ -478,7 +486,8 @@ void func_006F75E0(DrawObjFull *o) {
     }
 }
 
-/* Builds the four entries of the code menu's table: a mark that shows the selected one and a glyph for each digit. */
+/* Builds the four entries of the code menu's table: a mark that shows the selected one and a glyph for each digit.
+   File 2 only. */
 void func_006FA8A0(CodeMenu *m) {
     s32 i;
     u8 *tbl;
@@ -511,73 +520,79 @@ void func_006FA8A0(CodeMenu *m) {
 }
 
 /* Ends a job: tells the actor it is done when the job's count is 0, clears the player flags it set and clears
-   the job. */
+   the job.
+   File 2 only. */
 void func_005719B0(Job *j, void *o) {
     if (j->count == 0) {
-        publish_actor_pending_interaction_code_candidate(o, 0);
+        Actor_QueueReaction(o, 0);
     }
     PlayerFlag_Put(j->args[0], 0, j->player);
     PlayerFlag_Put(j->args[1], 0, j->player);
     Job_Clear(j);
 }
 
-/* Runs the job's handler for its kind: from the second table offline for players other than the first. */
+/* Runs the job's handler for its kind: from the second table offline for players other than the first.
+   File 2 only. */
 void func_006FD2F0(Job *j) {
-    if (is_idle() == 1 && j->player != 0) {
+    if (is_session_offline() == 1 && j->player != 0) {
         D_0074FDB0[j->kind](j);
     } else {
         D_0074FDA0[j->kind](j);
     }
 }
 
-/* Clears the NPC's counters and command bytes, puts it in action 0 and shows it. */
+/* Clears the NPC's counters and command bytes, puts it in action 0 and shows it.
+   File 2 only. */
 void func_00703650(Npc *n) {
-    n->unkFD0[3] = 0;
-    n->unkFD0[2] = 0;
-    n->unkFD0[1] = 0;
-    n->unkFD0[0] = 0;
+    n->scriptStep[3] = 0;
+    n->scriptStep[2] = 0;
+    n->scriptStep[1] = 0;
+    n->scriptStep[0] = 0;
     n->act[0] = 0;
     n->act[1] = 0;
     n->act[2] = 0;
     n->act[3] = 0;
-    n->unkFB8[0] = 0;
-    n->unkFB7 = 0;
-    n->unkFCF = 1;
-    if (!(n->unkBA0 & 0x8000000)) {
-        if (n->unkFB7 != 0) {
+    n->wayStep[0] = 0;
+    n->way = 0;
+    n->state = 1;
+    if (!(n->status & 0x8000000)) {
+        if (n->way != 0) {
             n->act[0] = 0;
             n->act[1] = 0;
             n->act[2] = 0;
             n->act[3] = 0;
-            n->unkFB8[0] = 0;
+            n->wayStep[0] = 0;
         }
-        n->unkFB7 = 0;
+        n->way = 0;
         n->visible = 1;
     }
 }
 
-/* Saves the NPC's position, facing, room and value unk1150 in its D_003614F0 record. */
+/* Saves the NPC's position, facing, room and value unk1150 in its D_003614F0 record.
+   File 2 only. */
 void func_00703A60(Npc *n) {
     SavedRec *r = &D_003614F0[n->slot];
 
-    r->pos = *(Vec3 *)n->unk38;
+    r->pos = *(Vec3 *)n->pos;
     r->yaw = n->unk92;
-    r->room = n->unk1E2;
-    r->unk28 = n->unk1150;
+    r->room = n->room;
+    r->unk28 = n->phase;
 }
 
-/* Runs the job's handler for its kind: from the second table offline for players other than the first. */
+/* Runs the job's handler for its kind: from the second table offline for players other than the first.
+   File 2 only. */
 void func_00710E20(Job *j) {
-    if (is_idle() == 1 && j->player != 0) {
+    if (is_session_offline() == 1 && j->player != 0) {
         D_00750B30[j->kind](j);
     } else {
         D_00750AF0[j->kind](j);
     }
 }
 
-/* Runs the job's handler for its kind: from the second table offline for players other than the first. */
+/* Runs the job's handler for its kind: from the second table offline for players other than the first.
+   File 2 only. */
 void func_00714760(Job *j) {
-    if (is_idle() == 1 && j->player != 0) {
+    if (is_session_offline() == 1 && j->player != 0) {
         D_007510B0[j->kind](j);
     } else {
         D_00751090[j->kind](j);

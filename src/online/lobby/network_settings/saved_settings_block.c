@@ -7,18 +7,19 @@
 #include "capcom/texture.h"
 #include "capcom/heap.h"
 
-extern s32 D_003065DC[];
+extern s32 gOptionsWorkMemory[];
 void apply_saved_options(void);
-extern u8 D_00306390[];
+extern u8 gSavedOptions[];
 extern u8 gAutosaveOn[];
 extern u8 gHasSuspendedGame[];
-extern u8 D_00301D60[];
+extern u8 gSystemSave[];
 extern u8 gSuspendedGame[];
-extern u8 D_002F88B0[];
+extern u8 gBootInfo[];
 extern u8 gUpdatePatch[];
 extern u8 gUpdatePatchInfo[];
 
-/* Returns -1 when one of the 16 option bytes from 0xC7D of the saved network settings is not 0, 1 or 2, else 0. */
+/* Returns -1 when one of the 16 option bytes from 0xC7D of the saved network settings is not 0, 1 or 2, else 0.
+   Both games. */
 s32 check_option_flags(s8 *p) {
     s32 i;
 
@@ -30,7 +31,8 @@ s32 check_option_flags(s8 *p) {
     return 0;
 }
 
-/* Undoes the scrambling of a saved data block in place; returns -1 for a wrong mark and -2 for a wrong sum. */
+/* Undoes the scrambling of a saved data block in place; returns -1 for a wrong mark and -2 for a wrong sum.
+   File 1 only. */
 s32 NetSettings_Unscramble(u16 *block) {
     u16 key;
     s32 i;
@@ -60,26 +62,27 @@ s32 NetSettings_Unscramble(u16 *block) {
 }
 
 /* Unscrambles the save data loaded into the work memory and copies its parts into the game's settings and caches; -1
-   when the block is bad. */
+   when the block is bad.
+   File 1 only. */
 s32 NetSettings_Unpack(void) {
-    u8 *block = (u8 *)(D_003065DC[0] + 0x31F000);
+    u8 *block = (u8 *)(gOptionsWorkMemory[0] + 0x31F000);
     u8 *header = block + 8;
     u8 *data = block + 0x108;
 
     if (NetSettings_Unscramble((u16 *)block) < 0) {
         return -1;
     }
-    memcpy(D_00306390, header + 8, 0x10);
+    memcpy(gSavedOptions, header + 8, 0x10);
     apply_saved_options();
     gAutosaveOn[0] = ((s8 *)header)[0x18];
     gHasSuspendedGame[0] = ((s8 *)header)[0x19];
-    memcpy(D_00301D60, data, 0x4234);
+    memcpy(gSystemSave, data, 0x4234);
     if (gHasSuspendedGame[0] != 0) {
         memcpy(gSuspendedGame, data + 0x10000, 0x7000);
-        memcpy(D_002F88B0, data + 0x17000, 0x30);
+        memcpy(gBootInfo, data + 0x17000, 0x30);
     } else {
         memset(gSuspendedGame, 0, 0x7000);
-        memset(D_002F88B0, 0, 0x30);
+        memset(gBootInfo, 0, 0x30);
     }
     memcpy(gUpdatePatch, data + 0x2FBC0, 0x8000);
     memcpy(gUpdatePatchInfo, data + 0x37BC0, 0x40);

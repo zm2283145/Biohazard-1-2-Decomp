@@ -1,21 +1,26 @@
 /* FILE 1 ONLY | game > enemies > alpha hunter > alpha_hunter_f1.c */
-/* The alpha hunter, MA-124 (enemy type 22).
+/* The alpha hunter, MA-124 (enemy type 22): the steps of its move, turn, hurt, down and reset actions that
+ * File 1 keeps in this file.
  *
- * t->act[0] is its action, t->act[1] the step of that action and t->act[2] where in the step it is. This file holds:
+ * t->act[0] is its action, t->act[1] the step of that action and t->act[2] where in the step it is. Which function
+ * runs each step here:
  *
- *   action 1, moving     step 1 tick_roam_along_route, 3 tick_approach_by_distance, 4 tick_close_approach,
- *                        6 tick_forward_hop
- *   action 2, attacking  step 1 tick_turn_around, 3 tick_turn_around_yaw_offset, 5 tick_turn_around_response
- *   action 3, hurt       step 2 tick_hit_recovery
- *   action 4, down       step 4 tick_fade_out_and_relocate
- *   action 10, arriving  step 2 tick_alpha_activation, 3 tick_wait_for_scene_bit
+ *   action 1, moving     step 1 AlphaHunter_Roam, 3 AlphaHunter_ChaseTarget, 4 AlphaHunter_ApproachTarget,
+ *                        6 AlphaHunter_HopForward
+ *   action 2, turning    step 1 AlphaHunter_TurnAroundStep1, 3 AlphaHunter_TurnAroundStep3,
+ *                        5 AlphaHunter_TurnAroundStep5
+ *   action 3, hurt       step 2 AlphaHunter_RecoverFromHit
+ *   action 4, down       step 4 AlphaHunter_FadeOutAndRelocate
+ *   action 10, reset     step 2 AlphaHunter_AppearAfterDelay, 3 AlphaHunter_WaitForEventFlag
  *
- * The tables of steps are D_006DAE50 (action 1) and those after it. How it chooses a step and changes its motion is in
- * src/game/enemies/alpha_hunter/alpha_hunter_2.c. */
+ * The steps of action 1 are in one table and those of the later actions in the tables after it. How it chooses a step
+ * and changes its motion is in src/game/enemies/alpha_hunter/alpha_hunter_choose_and_aim.c. */
 
 #include "common.h"
 #include "thing.h"
 #include "enemy.h"
+#include "alpha_hunter.h"
+#include "hit_shapes.h"
 
 /* The speeds of a walk. */
 typedef struct {
@@ -38,39 +43,34 @@ typedef struct {
     Vec4f *pose;
 } PoseSource;
 
-extern u8 D_0023BF7C;           /* frames per game frame */
+extern u8 gFrameStep;           /* frames per game frame */
 extern f32 D_00239E3C;          /* the pull of gravity on a hop */
-extern u8 D_00386310[];         /* per enemy set: a timer (0xFF: off) */
-extern u32 D_0048AD90[];        /* the scene's flags */
-extern u8 D_0048AEB0[];         /* per room: its variant */
+extern u8 gEnemySetTimer[];         /* per enemy set: a timer (0xFF: off) */
+extern u32 gEventFlags[];        /* the scene's flags */
+extern u8 gRoomVariant[];         /* per room: its variant */
 extern PoseSource *D_006F4CD8[];
-extern SpeedRow D_006F4DC0[];
-extern EnemySet D_0071A030[];
+extern SpeedRow gEnemySpeeds[];
+extern EnemySet gEnemySets[];
 
 void activate_actor_animation_track_banks(Thing *t);
-void choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(Thing *t);
-void choose_actor_60f710_next_target_action_or_secondary_three_candidate(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 void func_005AF150(Thing *t);
-void func_005E3A90(Thing *t);
-void func_005E3AF0(Thing *t, s32 aim);
+void AlphaHunter_ClearAim();
 s32 AlphaHunter_TryStartAttack(Thing *t);
-void func_006050D0(Thing *t);
+void Enemy_ForgetTargets(Thing *t);
 RelocRecord *lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(u16 a, u16 b, u16 slot);
-void maintain_target_chase_goal_with_periodic_proxy_and_ray_admission_candidate(Thing *t, s32 a);
-void refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(Thing *t, s32 restart, s8 group);
-void request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(Thing *t, s32 a);
+void Enemy_UpdateChaseGoal(Thing *t, s32 a);
+void Enemy_UpdateRouteGoal(Thing *t, s32 restart, s8 group);
+void AlphaHunter_ChangeMotionNoBlend(Thing *t, s32 a);
 s16 sample_factor_scaled_actor_timer_from_eight_value_row_candidate(u8 row);
-void save_actor_60f710_state_transition_and_select_event_code_candidate(Thing *t, s32 a, s32 b);
-s8 select_actor_collision_numeric_mask_by_category_and_session_mode_candidate(Thing *t);
-void set_actor_60f710_primary_one_secondary_three_and_reseed_candidate(Thing *t);
-void switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(Thing *t, s32 motion);
+void AlphaHunter_ChangeAction(Thing *t, s32 a, s32 b);
+void AlphaHunter_ChangeMotion(Thing *t, s32 motion);
 s32 Thing_PickTarget(Thing *t, s32 range);
 s32 Thing_TurnBy(Thing *t, s16 diff, s16 step);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(Thing *t, u8 *counter);
-void turn_actor_60f710_toward_position_by_signed_halfword_limit_candidate(Thing *t, f32 *to, s32 limit);
-void turn_actor_toward_xyz_via_signed_heading_error_and_bounded_step_candidate(Thing *t, f32 *to, s16 step);
+void AlphaHunter_TurnTowardPoint(Thing *t, f32 *to, s32 limit);
+void Actor_TurnTowardPoint(Thing *t, f32 *to, s16 step);
 
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 f32 func_003400C0(s32 angle);
@@ -78,73 +78,77 @@ f32 func_00340100(s32 angle);
 void func_003404F0(f32 *out, f32 *a, f32 *b);
 
 /* Whether flag `bit` of a word is set. match: passing the table word through a parameter keeps the compiler's operand
-   order of the bit test. */
+   order of the bit test.
+   File 1 only. */
 static inline s32 BitSet(u32 word, s32 bit) {
     return word & (1 << bit);
 }
 
 /* Action 1, step 1. Walks along its route until its timer ends, then chooses to idle or roam again. When it notices
-   someone it waits out a reaction time, and goes for them if they are still there. */
-void tick_roam_along_route(Thing *t) {
+   someone it waits out a reaction time, and goes for them if they are still there.
+   File 1 only. */
+void AlphaHunter_Roam(Thing *t) {
     s32 frames;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 1);
+        AlphaHunter_ChangeMotion(t, 1);
         activate_actor_animation_track_banks(t);
-        refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(t, 0, t->unkB9D);
+        Enemy_UpdateRouteGoal(t, 0, t->unkB9D);
         break;
     case 1:
-        frames = t->unkE - 1;
-        t->unkE = frames;
+        frames = t->timer1 - 1;
+        t->timer1 = frames;
         if ((s16)frames <= 0) {
-            choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(t);
+            AlphaHunter_StartIdleOrRoam(t);
         } else {
-            refresh_heading_selected_route_goal_on_initialize_or_arrival_candidate(t, 1, t->unkB9D);
-            turn_actor_toward_xyz_via_signed_heading_error_and_bounded_step_candidate(t, (f32 *)t->unkC44, t->unkBDA);
+            Enemy_UpdateRouteGoal(t, 1, t->unkB9D);
+            Actor_TurnTowardPoint(t, (f32 *)t->unkC44,
+                    t->turnSpeed);
             if (Thing_PickTarget(t, 0xFA) != 0) {
                 t->act[2]++;
-                *(s16 *)t->unkC = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->unkC86);
+                *(s16 *)t->unkC = sample_factor_scaled_actor_timer_from_eight_value_row_candidate(t->waitRow);
             }
         }
-        tick_actor_animation_tracks_candidate(t, D_006F4DC0[t->unkBA1].speed);
+        tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);
         break;
     case 2:
         frames = *(s16 *)t->unkC - 1;
         *(s16 *)t->unkC = frames;
         if ((s16)frames <= 0) {
             if (Thing_PickTarget(t, 0xFA) != 0) {
-                set_actor_60f710_primary_one_secondary_three_and_reseed_candidate(t);
+                AlphaHunter_StartChase(t);
             } else {
                 t->act[2] = 1;
             }
         }
-        tick_actor_animation_tracks_candidate(t, D_006F4DC0[t->unkBA1].speed);
+        tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);
         break;
     }
 }
 
 /* Action 1, step 3. Closes in on its target, with motion 1 from more than 200 away and motion 2 nearer; it does not
    change between them in the first half second. Goes to step 0 when it loses the target and to step 4 when the timer
-   runs out. */
-void tick_approach_by_distance(Thing *t) {
+   runs out.
+   File 1 only. */
+void AlphaHunter_ChaseTarget(Thing *t) {
     s32 frames;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        maintain_target_chase_goal_with_periodic_proxy_and_ray_admission_candidate(t, 0);
-        *(s16 *)t->unk10 = 30 / D_0023BF7C;
-        if (t->unkBD4 <= 200.0f) {
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 2);
+        Enemy_UpdateChaseGoal(t, 0);
+        *(s16 *)t->unk10 = 30 / gFrameStep;
+        if (t->targetDist <= 200.0f) {
+            AlphaHunter_ChangeMotion(t, 2);
             *(s16 *)t->pad098 = 1;
         } else {
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 1);
+            AlphaHunter_ChangeMotion(t, 1);
             *(s16 *)t->pad098 = 0;
         }
         activate_actor_animation_track_banks(t);
-        func_005E3A90(t);
+        AlphaHunter_ClearAim(t);
         break;
     case 1:
         if (*(s16 *)t->unkC != 0) {
@@ -154,23 +158,23 @@ void tick_approach_by_distance(Thing *t) {
                 *(s16 *)t->unkC = 0;
             }
         } else if (AlphaHunter_TryStartAttack(t) != 0) {
-            func_005E3A90(t);
+            AlphaHunter_ClearAim(t);
             break;
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        maintain_target_chase_goal_with_periodic_proxy_and_ray_admission_candidate(t, 1);
-        turn_actor_60f710_toward_position_by_signed_halfword_limit_candidate(t, (f32 *)t->unkC44, 0x200);
-        func_005E3AF0(t, 1);
-        tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, &t->unkC38);
+        Enemy_UpdateChaseGoal(t, 1);
+        AlphaHunter_TurnTowardPoint(t, (f32 *)t->unkC44, 0x200);
+        AlphaHunter_AimBodyAtTarget(t, 1);
+        tick_signed_byte_counter_and_emit_actor_node_effect69_candidate(t, &t->pickup);
         if (*(s16 *)t->unk10 == 0) {
             if (*(s16 *)t->pad098 != 0) {
-                if (!(t->unkBD4 <= 200.0f)) {
-                    switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 1);
+                if (!(t->targetDist <= 200.0f)) {
+                    AlphaHunter_ChangeMotion(t, 1);
                     activate_actor_animation_track_banks(t);
                     *(s16 *)t->pad098 = 0;
                 }
-            } else if (t->unkBD4 <= 200.0f) {
-                switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 2);
+            } else if (t->targetDist <= 200.0f) {
+                AlphaHunter_ChangeMotion(t, 2);
                 activate_actor_animation_track_banks(t);
                 *(s16 *)t->pad098 = 1;
             }
@@ -182,30 +186,31 @@ void tick_approach_by_distance(Thing *t) {
             }
         }
         if (!(Thing_PickTarget(t, 0xFA) & 0xFF)) {
-            save_actor_60f710_state_transition_and_select_event_code_candidate(t, 1, 0);
+            AlphaHunter_ChangeAction(t, 1, 0);
             break;
         }
-        frames = t->unkE - 1;
-        t->unkE = frames;
+        frames = t->timer1 - 1;
+        t->timer1 = frames;
         if ((s16)frames <= 0) {
-            save_actor_60f710_state_transition_and_select_event_code_candidate(t, 1, 4);
+            AlphaHunter_ChangeAction(t, 1, 4);
         }
         break;
     }
 }
 
 /* Action 1, step 4. Closes in on its target with motion 3, with a half turn first when the target is within 200 and
-   almost behind it. Goes to step 0 when it loses the target and to step 3 when the timer runs out. */
-void tick_close_approach(Thing *t) {
+   almost behind it. Goes to step 0 when it loses the target and to step 3 when the timer runs out.
+   File 1 only. */
+void AlphaHunter_ApproachTarget(Thing *t) {
     s32 frames;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        maintain_target_chase_goal_with_periodic_proxy_and_ray_admission_candidate(t, 0);
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 3);
+        Enemy_UpdateChaseGoal(t, 0);
+        AlphaHunter_ChangeMotion(t, 3);
         activate_actor_animation_track_banks(t);
-        func_005E3A90(t);
+        AlphaHunter_ClearAim(t);
         break;
     case 1:
         if (*(s16 *)t->unkC != 0) {
@@ -215,62 +220,63 @@ void tick_close_approach(Thing *t) {
                 *(s16 *)t->unkC = 0;
             }
         } else if (AlphaHunter_TryStartAttack(t) != 0) {
-            func_005E3A90(t);
+            AlphaHunter_ClearAim(t);
             break;
         }
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        maintain_target_chase_goal_with_periodic_proxy_and_ray_admission_candidate(t, 1);
-        turn_actor_60f710_toward_position_by_signed_halfword_limit_candidate(t, (f32 *)t->unkC44, 0x200);
-        func_005E3AF0(t, 1);
+        Enemy_UpdateChaseGoal(t, 1);
+        AlphaHunter_TurnTowardPoint(t, (f32 *)t->unkC44, 0x200);
+        AlphaHunter_AimBodyAtTarget(t, 1);
         if (!(Thing_PickTarget(t, 0xFA) & 0xFF)) {
-            save_actor_60f710_state_transition_and_select_event_code_candidate(t, 1, 0);
+            AlphaHunter_ChangeAction(t, 1, 0);
             break;
         }
-        frames = t->unkE - 1;
-        t->unkE = frames;
+        frames = t->timer1 - 1;
+        t->timer1 = frames;
         if ((s16)frames <= 0) {
-            save_actor_60f710_state_transition_and_select_event_code_candidate(t, 1, 3);
+            AlphaHunter_ChangeAction(t, 1, 3);
             break;
         }
-        if (t->unkBD4 <= 200.0f && (t->unkBD8 >= 0x6000 || t->unkBD8 < -0x5FFF)) {
+        if (t->targetDist <= 200.0f && (t->targetAngle >= 0x6000 || t->targetAngle < -0x5FFF)) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x1C);
-            func_005E3A90(t);
+            AlphaHunter_ChangeMotion(t, 0x1C);
+            AlphaHunter_ClearAim(t);
         }
         break;
     case 2:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->act[2] = 1;
             t->rot[1] = t->rot[1] - 0x8000;
-            request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 3);
+            AlphaHunter_ChangeMotionNoBlend(t, 3);
             activate_actor_animation_track_banks(t);
-            func_005E3A90(t);
+            AlphaHunter_ClearAim(t);
         }
         break;
     }
 }
 
 /* Action 1, step 6. A hop: plays the take-off, leaves the ground on frame 18 at 20 a frame along its heading and 32
-   up, falls until it lands, plays the landing and chooses what to do next. */
-void tick_forward_hop(Thing *t) {
+   up, falls until it lands, plays the landing and chooses what to do next.
+   File 1 only. */
+void AlphaHunter_HopForward(Thing *t) {
     f32 floorY;
     u8 kind;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 4);
-        t->unk32 = 0xFF;
+        AlphaHunter_ChangeMotion(t, 4);
+        t->noHitTimer = 0xFF;
         break;
     case 1:
-        t->unk32 = 0xFF;
+        t->noHitTimer = 0xFF;
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (!(t->layers[0].unk0 < 18.0f)) {
+        if (!(t->layers[0].frame < 18.0f)) {
             t->act[2]++;
             t->unkCC = 20.0f * func_003400C0(t->rot[1]);
             t->unkD0 = 32.0f;
             t->unkD4 = 20.0f * func_00340100(t->rot[1]);
-            t->unkBA5 = 1;
+            t->noFloor = 1;
         }
         break;
     case 2:
@@ -295,31 +301,32 @@ void tick_forward_hop(Thing *t) {
         if (!(floorY < t->pos[1])) {
             t->act[2]++;
             t->pos[1] = floorY;
-            t->unkBA5 = 0;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 5);
+            t->noFloor = 0;
+            AlphaHunter_ChangeMotion(t, 5);
         }
         break;
     case 4:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            choose_actor_60f710_next_target_action_or_secondary_three_candidate(t);
+            AlphaHunter_ChooseNextAction(t);
         }
         break;
     }
 }
 
 /* Action 2, step 1. Turns to its target, with a half turn (motion 0x1C) first when the target is far behind, then
-   plays motion 0x13 and chooses what to do next. */
-void tick_turn_around(Thing *t) {
+   plays motion 0x13 and chooses what to do next.
+   File 1 only. */
+void AlphaHunter_TurnAroundStep1(Thing *t) {
 
     switch (t->act[2]) {
     case 0:
-        *(s16 *)t->unk10 = t->unkBD8 + t->rot[1];
-        if (t->unkBD8 >= 0x5000 || t->unkBD8 < -0x4FFF) {
+        *(s16 *)t->unk10 = t->targetAngle + t->rot[1];
+        if (t->targetAngle >= 0x5000 || t->targetAngle < -0x4FFF) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x1C);
+            AlphaHunter_ChangeMotion(t, 0x1C);
         } else {
             t->act[2] += 2;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0);
+            AlphaHunter_ChangeMotion(t, 0);
         }
         t->parts[33] &= 0xFE;
         break;
@@ -327,36 +334,37 @@ void tick_turn_around(Thing *t) {
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->act[2]++;
             t->rot[1] = t->rot[1] - 0x8000;
-            request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 0);
+            AlphaHunter_ChangeMotionNoBlend(t, 0);
         }
         break;
     case 2:
         if (Thing_TurnBy(t, *(s16 *)t->unk10 - t->rot[1], 0x800) != 0) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x13);
+            AlphaHunter_ChangeMotion(t, 0x13);
         }
         break;
     case 3:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->parts[33] |= 1;
-            choose_actor_60f710_next_target_action_or_secondary_three_candidate(t);
+            AlphaHunter_ChooseNextAction(t);
         }
         break;
     }
 }
 
-/* Action 2, step 3. As step 1, but plays motion 0x15, which leaves it turned 0x5000 further. */
-void tick_turn_around_yaw_offset(Thing *t) {
+/* Action 2, step 3. As step 1, but plays motion 0x15, which leaves it turned 0x5000 further.
+   File 1 only. */
+void AlphaHunter_TurnAroundStep3(Thing *t) {
 
     switch (t->act[2]) {
     case 0:
-        *(s16 *)t->unk10 = t->unkBD8 + t->rot[1];
-        if (t->unkBD8 >= 0x5000 || t->unkBD8 < -0x4FFF) {
+        *(s16 *)t->unk10 = t->targetAngle + t->rot[1];
+        if (t->targetAngle >= 0x5000 || t->targetAngle < -0x4FFF) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x1C);
+            AlphaHunter_ChangeMotion(t, 0x1C);
         } else {
             t->act[2] += 2;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0);
+            AlphaHunter_ChangeMotion(t, 0);
         }
         t->parts[33] &= 0xFE;
         break;
@@ -364,38 +372,39 @@ void tick_turn_around_yaw_offset(Thing *t) {
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->act[2]++;
             t->rot[1] = t->rot[1] - 0x8000;
-            request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 0);
+            AlphaHunter_ChangeMotionNoBlend(t, 0);
         }
         break;
     case 2:
         if (Thing_TurnBy(t, *(s16 *)t->unk10 - t->rot[1], 0x800) != 0) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x15);
+            AlphaHunter_ChangeMotion(t, 0x15);
         }
         break;
     case 3:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->parts[33] |= 1;
-            request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 0);
+            AlphaHunter_ChangeMotionNoBlend(t, 0);
             t->rot[1] = t->rot[1] + 0x5000;
-            choose_actor_60f710_next_target_action_or_secondary_three_candidate(t);
+            AlphaHunter_ChooseNextAction(t);
         }
         break;
     }
 }
 
-/* Action 2, step 5. As step 1, but plays motion 0x1F and then goes to action 1, step 2 (standing). */
-void tick_turn_around_response(Thing *t) {
+/* Action 2, step 5. As step 1, but plays motion 0x1F and then goes to action 1, step 2 (standing).
+   File 1 only. */
+void AlphaHunter_TurnAroundStep5(Thing *t) {
 
     switch (t->act[2]) {
     case 0:
-        *(s16 *)t->unk10 = t->unkBD8 + t->rot[1];
-        if (t->unkBD8 >= 0x5000 || t->unkBD8 < -0x4FFF) {
+        *(s16 *)t->unk10 = t->targetAngle + t->rot[1];
+        if (t->targetAngle >= 0x5000 || t->targetAngle < -0x4FFF) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x1C);
+            AlphaHunter_ChangeMotion(t, 0x1C);
         } else {
             t->act[2] += 2;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0);
+            AlphaHunter_ChangeMotion(t, 0);
         }
         t->parts[33] &= 0xFE;
         break;
@@ -403,55 +412,56 @@ void tick_turn_around_response(Thing *t) {
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->act[2]++;
             t->rot[1] = t->rot[1] - 0x8000;
-            request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 0);
+            AlphaHunter_ChangeMotionNoBlend(t, 0);
         }
         break;
     case 2:
         if (Thing_TurnBy(t, *(s16 *)t->unk10 - t->rot[1], 0x800) != 0) {
             t->act[2]++;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x1F);
+            AlphaHunter_ChangeMotion(t, 0x1F);
         }
         break;
     case 3:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             t->parts[33] |= 1;
-            save_actor_60f710_state_transition_and_select_event_code_candidate(t, 1, 2);
+            AlphaHunter_ChangeAction(t, 1, 2);
         }
         break;
     }
 }
 
-/* Action 3, step 2. Plays motion 0xC, or 0xD when unkB1F is set, then goes to action 4: to step 1 or 3 while it
-   lives; when dead to step 0 or 2, or to 4 when byte 0x44 of its set is 1. */
-void tick_hit_recovery(Thing *t) {
+/* Action 3, step 2. Plays motion 0xC, or 0xD when it is set to fall, then goes to action 4: to step 1 or 3 while it
+   lives; when dead to step 0 or 2, or to 4 when its set is set to keep it dead.
+   File 1 only. */
+void AlphaHunter_RecoverFromHit(Thing *t) {
     u8 direction;
 
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        direction = t->unkB1F;
+        direction = t->hitWhere;
         *(s16 *)t->unk10 = direction;
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t,
+        AlphaHunter_ChangeMotion(t,
             (s16)direction != 0 ? 0xDU : 0xCU);
         break;
     case 1:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
             if (t->hp <= 0) {
                 if (*(s16 *)t->unk10 != 0) {
-                    if (D_0071A030[t->set].unk43[1] == 1) {
-                        save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 4);
+                    if (gEnemySets[t->set].unk43[1] == 1) {
+                        AlphaHunter_ChangeAction(t, 4, 4);
                     } else {
-                        save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 2);
+                        AlphaHunter_ChangeAction(t, 4, 2);
                     }
-                } else if (D_0071A030[t->set].unk43[1] == 1) {
-                    save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 4);
+                } else if (gEnemySets[t->set].unk43[1] == 1) {
+                    AlphaHunter_ChangeAction(t, 4, 4);
                 } else {
-                    save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 0);
+                    AlphaHunter_ChangeAction(t, 4, 0);
                 }
             } else if (*(s16 *)t->unk10 != 0) {
-                save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 3);
+                AlphaHunter_ChangeAction(t, 4, 3);
             } else {
-                save_actor_60f710_state_transition_and_select_event_code_candidate(t, 4, 1);
+                AlphaHunter_ChangeAction(t, 4, 1);
             }
         }
         break;
@@ -459,29 +469,30 @@ void tick_hit_recovery(Thing *t) {
 }
 
 /* Action 4, step 4. Dead: lies still, fades out and is hidden. Once its set's timer is off and there is a place for
-   it to come back, it goes there with full health and starts action 10. */
-void tick_fade_out_and_relocate(Thing *t) {
+   it to come back, it goes there with full health and starts action 10.
+   File 1 only. */
+void AlphaHunter_FadeOutAndRelocate(Thing *t) {
     RelocRecord *record;
     u8 level;
     s32 frames;
 
-    t->unk54A = 4;
-    t->unkC94 |= 0x209;
-    t->unk32 = 0xFF;
+    t->moveFlags = 4;
+    t->enemyFlags |= 0x209;
+    t->noHitTimer = 0xFF;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
-        t->unkE = 0x14;
-        func_006050D0(t);
-        if (t->unkBA3 == 1) {
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0xE);
+        t->timer1 = 0x14;
+        Enemy_ForgetTargets(t);
+        if (t->posture == 1) {
+            AlphaHunter_ChangeMotion(t, 0xE);
         } else {
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0xF);
+            AlphaHunter_ChangeMotion(t, 0xF);
         }
         break;
     case 1:
-        frames = t->unkE - 1;
-        t->unkE = frames;
+        frames = t->timer1 - 1;
+        t->timer1 = frames;
         if ((s16)frames <= 0) {
             t->act[2]++;
         }
@@ -501,21 +512,21 @@ void tick_fade_out_and_relocate(Thing *t) {
         tick_actor_animation_tracks_candidate(t, 0.0f);
         break;
     case 3:
-        t->unk54A |= 1;
+        t->moveFlags |= 1;
         t->visible = 0;
-        if (D_00386310[t->set] == 0xFF) {
+        if (gEnemySetTimer[t->set] == 0xFF) {
             record = lookup_record_relocation_descriptor_by_two_keys_and_slot_candidate(t->scenario,
-                D_0048AEB0[t->scenario], t->unkBAC[9]);
+                gRoomVariant[t->scenario], t->params[9]);
             if (record != NULL) {
-                D_0071A030[t->set].unk45 = 0;
-                D_0071A030[t->set].unk43[0] = record->unk1;
+                gEnemySets[t->set].dead = 0;
+                gEnemySets[t->set].unk43[0] = record->unk1;
                 t->pos[0] = record->pos[0];
                 t->pos[1] = record->pos[1];
                 t->pos[2] = record->pos[2];
                 t->rot[1] = record->yaw;
                 t->hp = t->maxHp;
-                t->unkBA5 = 1;
-                save_actor_60f710_state_transition_and_select_event_code_candidate(t, 0xA, record->unk0);
+                t->noFloor = 1;
+                AlphaHunter_ChangeAction(t, 0xA, record->unk0);
             }
         }
         break;
@@ -523,25 +534,26 @@ void tick_fade_out_and_relocate(Thing *t) {
 }
 
 /* Action 10, step 2. Waits until its set starts and then as many seconds as the set says, plays motion 0x19 and then
-   0x18 while its alpha (unkCA1) runs down from 0xFF, and chooses to idle or roam. */
-void tick_alpha_activation(Thing *t) {
+   0x18 while its alpha runs down from 0xFF, and chooses to idle or roam.
+   File 1 only. */
+void AlphaHunter_AppearAfterDelay(Thing *t) {
     s32 frames;
 
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x209;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x209;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         t->visible = 1;
-        t->unkBA3 = 0;
-        t->unk199 = 0x64;
-        switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0);
+        t->posture = 0;
+        t->weight = 0x64;
+        AlphaHunter_ChangeMotion(t, 0);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
-        if (D_0071A030[t->set].unk2E != 0) {
+        if (gEnemySets[t->set].released != 0) {
             t->act[2]++;
-            t->unkE = (s16)D_0071A030[t->set].unk41 * 60 / D_0023BF7C;
+            t->timer1 = (s16)gEnemySets[t->set].startDelay * 60 / gFrameStep;
             t->unkC2B = 0;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
         }
@@ -549,14 +561,14 @@ void tick_alpha_activation(Thing *t) {
         break;
     case 2:
         tick_actor_animation_tracks_candidate(t, 0.0f);
-        frames = t->unkE - 1;
-        t->unkE = frames;
+        frames = t->timer1 - 1;
+        t->timer1 = frames;
         if ((s16)frames <= 0) {
             t->act[2]++;
-            t->unkE = 0x1E;
+            t->timer1 = 0x1E;
             t->unkCA0 = 1;
             t->unkCA1 = 0xFF;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x19);
+            AlphaHunter_ChangeMotion(t, 0x19);
             func_005AF150(t);
         }
         break;
@@ -566,8 +578,8 @@ void tick_alpha_activation(Thing *t) {
         } else {
             t->unkCA1 = 0;
         }
-        frames = t->unkE - 1;
-        t->unkE = frames;
+        frames = t->timer1 - 1;
+        t->timer1 = frames;
         if ((s16)frames <= 0) {
             t->act[2]++;
         }
@@ -576,7 +588,7 @@ void tick_alpha_activation(Thing *t) {
             t->parts[1] = 0;
             t->unkCA0 = -1;
             t->unkCA1 = 0xFF;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x18);
+            AlphaHunter_ChangeMotion(t, 0x18);
         }
         break;
     case 4:
@@ -590,40 +602,41 @@ void tick_alpha_activation(Thing *t) {
             t->parts[1] = 0;
             t->unkCA0 = -1;
             t->unkCA1 = 0xFF;
-            switch_actor_60f710_motion_with_primary_scaled_blend_or_tick_candidate_005E3ED0(t, 0x18);
-            t->unk199 = select_actor_collision_numeric_mask_by_category_and_session_mode_candidate(t);
+            AlphaHunter_ChangeMotion(t, 0x18);
+            t->weight = get_actor_weight(t);
         }
         break;
     case 5:
         if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
-            choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(t);
+            AlphaHunter_StartIdleOrRoam(t);
         }
         break;
     }
 }
 
-/* Action 10, step 3. Waits until its set starts, then until the scene flag in unkBAC[5] is set (0: none), then as
-   many seconds as the set says, and chooses to idle or roam. */
-void tick_wait_for_scene_bit(Thing *t) {
+/* Action 10, step 3. Waits until its set starts, then until the scene flag in its parameters is set (0: none), then as
+   many seconds as the set says, and chooses to idle or roam.
+   File 1 only. */
+void AlphaHunter_WaitForEventFlag(Thing *t) {
     u8 bit;
     s32 sbit;
 
-    t->unk54A = 5;
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x209;
+    t->moveFlags = 5;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x209;
     switch (t->act[2]) {
     case 0:
         t->act[2]++;
         t->visible = 1;
-        request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 0);
+        AlphaHunter_ChangeMotionNoBlend(t, 0);
         activate_actor_animation_track_banks(t);
         break;
     case 1:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (D_0071A030[t->set].unk2E != 0) {
-            t->unkE = (s16)D_0071A030[t->set].unk41 * 60 / D_0023BF7C;
-            sbit = t->unkBAC[5];
-            if (sbit == 0 || BitSet(D_0048AD90[(u8)sbit >> 5], (u8)sbit & 0x1F)) {
+        if (gEnemySets[t->set].released != 0) {
+            t->timer1 = (s16)gEnemySets[t->set].startDelay * 60 / gFrameStep;
+            sbit = t->params[5];
+            if (sbit == 0 || BitSet(gEventFlags[(u8)sbit >> 5], (u8)sbit & 0x1F)) {
                 t->act[2] = 3;
             } else {
                 t->act[2]++;
@@ -634,15 +647,15 @@ void tick_wait_for_scene_bit(Thing *t) {
         break;
     case 2:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        bit = t->unkBAC[5];
-        if (BitSet(D_0048AD90[bit >> 5], bit & 0x1F)) {
+        bit = t->params[5];
+        if (BitSet(gEventFlags[bit >> 5], bit & 0x1F)) {
             t->act[2]++;
         }
         break;
     case 3:
         tick_actor_animation_tracks_candidate(t, 1.0f);
-        if (--t->unkE <= 0) {
-            choose_actor_60f710_idle_or_roam_secondary_with_rng_candidate(t);
+        if (--t->timer1 <= 0) {
+            AlphaHunter_StartIdleOrRoam(t);
         }
         break;
     }

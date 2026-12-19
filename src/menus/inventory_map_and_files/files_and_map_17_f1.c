@@ -1,8 +1,9 @@
 // cc: mwcps2-3.0b52-030722 -O3 -sdatathreshold 0 -str readonly
 /* FILE 1 ONLY | menus > inventory map and files > files_and_map_17_f1.c */
 /* GAME.BIN (File 1 only): the item message window's icon upload loop and the file-local functions above it (the
-   screen offset setter, two packet setting stubs and the icon pixel address). All five share one unit in the original;
-   the callers keep arguments in t registers across the stub calls only because the stubs are static and defined above. */
+   screen offset setter, two packet setting stubs and the icon pixel address). All five share one unit in the
+   original; the callers keep arguments in t registers across the stub calls only because the stubs are static and
+   defined above. */
 
 #include "common.h"
 #include "ver.h"
@@ -16,7 +17,7 @@ extern s32 D_00720B04[];
 extern s32 D_00720B08[];
 extern s32 D_00720B44[];
 
-/* The item message window's state (D_00720AA0). */
+/* The item message window's state (gMapScreen). */
 typedef struct {
     u8 pad0[0x10];
     s32 stride;         /* 0x10 */
@@ -32,55 +33,62 @@ typedef struct {
     s32 y;              /* 0x58 */
 } ItemMsg;
 
-extern ItemMsg D_00720AA0;
+extern ItemMsg gMapScreen;
 
-void *append_item_icon_texture_upload_and_textured_sprite_packet_candidate();
+void *append_item_icon_sprite();
 
-/* Sets the screen position adjustment. */
+/* flAdjustScreen: Capcom's low-level library, adjust screen.
+   Sets the screen position adjustment.
+   File 1 only. */
 static void flAdjustScreen(s32 x, s32 y) {
     gSysDispAdjX = x;
     gSysDispAdjY = y;
 }
 
-/* Sets the palette choice for item message packets. */
-static void set_item_message_packet_palette_selection_candidate(s32 v) {
+/* Sets the palette choice for item message packets.
+   File 1 only. */
+static void set_item_icon_palette(s32 v) {
     D_00720B04[0] = v;
 }
 
-/* Sets the colour word for item message packets. */
-static void set_item_message_packet_rgba_word_candidate(s32 v) {
+/* Sets the colour word for item message packets.
+   File 1 only. */
+static void set_item_icon_color(s32 v) {
     D_00720B08[0] = v;
 }
 
-/* Returns the address of row y of a texture's pixels. */
-static u8 *address_item_icon_pixels_by_texture_stride(ItemMsg *tex, s32 y) {
+/* Returns the address of row y of a texture's pixels.
+   File 1 only. */
+static u8 *get_item_icon_row(ItemMsg *tex, s32 y) {
     return tex->pixels + tex->stride * y;
 }
 
+/* File 1 only. */
 static inline s32 Value(s32 v) {
     return v;
 }
 
-/* Adds the packets for a run of item icons to the item message, one after the other. */
+/* Adds the packets for a run of item icons to the item message, one after the other.
+   File 1 only. */
 void append_consecutive_item_icon_uploads(s32 first, s32 palette, s32 count, s32 adjX, s32 adjY, s32 flag) {
     s32 i;
-    ItemMsg *m = &D_00720AA0;
+    ItemMsg *m = &gMapScreen;
     u32 *cur;
     u32 *p;
     u8 *src;
 
     if (D_00720AB8[0] != 0 && *(u8 *)0x3065D5 == 1) {
-        set_item_message_packet_palette_selection_candidate(palette);
+        set_item_icon_palette(palette);
         flAdjustScreen(adjX, adjY);
         if (flag == 1) {
-            set_item_message_packet_rgba_word_candidate(0x80808080);
+            set_item_icon_color(0x80808080);
         } else {
-            set_item_message_packet_rgba_word_candidate(0x40808080);
+            set_item_icon_color(0x40808080);
         }
         for (i = 0; i < count; i++) {
             cur = m->cursor;
-            src = address_item_icon_pixels_by_texture_stride(m, first);
-            p = append_item_icon_texture_upload_and_textured_sprite_packet_candidate(m, cur, src, 0);
+            src = get_item_icon_row(m, first);
+            p = append_item_icon_sprite(m, cur, src, 0);
             first++;
             m->count++;
             m->y += Value(m->yStep); /* match: the helper loads the step before y */

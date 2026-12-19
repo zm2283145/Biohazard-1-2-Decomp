@@ -15,7 +15,9 @@ void *memset(void *, int, u32);
 extern NetDevice Modem_device_list[];   /* the USB modems the game knows, ended by a zero entry */
 extern NetDevice Ether_device_list[];   /* the USB Ethernet adaptors, ended by a zero entry */
 
-/* Sends a command to the device search RPC server and returns its result, or -1 on failure. */
+/* search_sif_call_rpc: search processor link (SIF) call remote call (RPC).
+   Sends a command to the device search RPC server and returns its result, or -1 on failure.
+   Both games. */
 // src: MH1 0x00233130
 int search_sif_call_rpc(int cmd) {
     int r;
@@ -28,7 +30,8 @@ int search_sif_call_rpc(int cmd) {
 }
 
 /* Fills out from the table entry for this USB vendor and product (the modems, then the Ethernet adaptors), with
-   the given status; marks it unknown when neither table has it. */
+   the given status; marks it unknown when neither table has it.
+   Both games. */
 // src: MH1 0x00233180
 s32 set_device_no(NetDevice *out, s32 vendor, s32 product, s32 unused, s32 status) {
     NetDevice *p;

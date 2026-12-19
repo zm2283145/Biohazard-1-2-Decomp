@@ -13,9 +13,9 @@
 extern NetListLine *D_005DB930[];
 extern char D_005F1338[], D_005F1398[], f2_D_005F13A0[], D_005F13A8[];
 
-void set_active_font_control_word_a0(s32);
+void set_active_font_render_flag(s32);
 void set_active_font_draw_order_second_entry(s32);
-void copy_multibyte_font_pairs(char *, char *);
+void Text_WidenToDoubleByte();
 void draw_tagged_text_line(s32, s32, char *, s32);
 void ui_draw_set_color(s32);
 void ui_draw_set_size(s32);
@@ -27,7 +27,8 @@ void MsgLine_SetColour(s32 kind);
 void MsgLine_Draw(s16 x, s16 y, char *msg);
 void MsgPage_DrawCentredShifted(s32 page, s32 dy);
 
-/* Draws message page id moved down by dy, for the pages listed. */
+/* Draws message page id moved down by dy, for the pages listed.
+   File 2 only. */
 void MsgPage_DrawShifted(s32 id, s32 dy) {
     switch ((u8)id) {
     case 0x31:
@@ -75,12 +76,13 @@ u8 kind;
         color = -0x1E;
         break;
     }
-    set_active_font_control_word_a0(1);
+    set_active_font_render_flag(1);
     set_active_font_draw_order_second_entry(color);
 }
 
 /* Draws a message line. A "%s" in it is replaced by a fixed text ("1" in the game's data) drawn in another colour,
-   converted to full-width characters unless the "u" message files are in use. */
+   converted to full-width characters unless the "u" message files are in use.
+   File 2 only. */
 void MsgLine_Draw(s16 x, s16 y, char *msg) {
     char name[0x10];
     char mark[0x10];
@@ -98,8 +100,8 @@ void MsgLine_Draw(s16 x, s16 y, char *msg) {
         strcat(out, f2_D_005F13A0);
         rest = p + 2;
         strcpy(mark, D_005F1338);
-        if (D_00306590.unk3D == 0) {
-            copy_multibyte_font_pairs(mark, name);
+        if (gOptions.unk3D == 0) {
+            Text_WidenToDoubleByte(mark, name);
         } else {
             strcpy(name, mark);
         }
@@ -110,7 +112,8 @@ void MsgLine_Draw(s16 x, s16 y, char *msg) {
     draw_tagged_text_line(x, y, out, 0);
 }
 
-/* Draws the lines of a message page centred on the screen. */
+/* Draws the lines of a message page centred on the screen.
+   File 2 only. */
 /* match: with copy propagation on, y is read again after measure_text_width */
 #pragma push
 #pragma opt_propagation off
@@ -138,7 +141,8 @@ void MsgPage_DrawCentred(s32 page) {
 }
 #pragma pop
 
-/* As MsgPage_DrawCentred, moved down by dy, with MessageLine_SetDrawOrder's colours. */
+/* As MsgPage_DrawCentred, moved down by dy, with MessageLine_SetDrawOrder's colours.
+   File 2 only. */
 /* match: with copy propagation on, y is read again after measure_text_width */
 #pragma push
 #pragma opt_propagation off
@@ -166,7 +170,8 @@ void MsgPage_DrawCentredShifted(s32 page, s32 dy) {
 }
 #pragma pop
 
-/* Sets the second font's draw order by kind: 0 at -0x22, 1 at -0x12, 2 at -2. */
+/* Sets the second font's draw order by kind: 0 at -0x22, 1 at -0x12, 2 at -2.
+   File 2 only. */
 void MessageLine_SetDrawOrder(s32 kind) {
     switch ((u8)kind) {
     case 0:

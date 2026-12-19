@@ -13,7 +13,8 @@ import unittest
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
-NEEDED = ("ratchet.py", "problems.py", "duplicates.py", "csource.py", "names.py", "folders.py")
+NEEDED = ("ratchet.py", "problems.py", "duplicates.py", "csource.py", "names.py", "folders.py",
+          "name_lines.py")
 HEADER = """typedef struct {
     s32 health;
     s32 unk54;

@@ -63,7 +63,8 @@ extern u8 *D_007122A0[32];              /* the light works */
 void *memcpy(void *dst, const void *src, u32 n);
 
 /* Builds a light from the preset at D_006EC0F0 placed at pos and creates the callback task holding its primary and
-   auxiliary records for the actor's surface group (byte 0x175). */
+   auxiliary records for the actor's surface group (byte 0x175).
+   File 1 only. */
 void construct_positioned_dual_pool_transient(Thing *t, f32 *pos) {
     LightDef l = D_006EC0F0;
     u8 *task;
@@ -72,11 +73,12 @@ void construct_positioned_dual_pool_transient(Thing *t, f32 *pos) {
     if ((task = create_callback_task(0, func_005A7B30)) != NULL) {
         /* match: the group is read through two forms; one form for both is loaded only once */
         *(s32 *)(task + 0x28) = allocate_lighting_primary_record(&l, ((GroupView *)t)->group, 0);
-        *(s32 *)(task + 0x24) = allocate_lighting_auxiliary_record(&l, FIELD(t, u8, 0x175));
+        *(s32 *)(task + 0x24) = allocate_lighting_auxiliary_record(&l, t->floorSubKind);
     }
 }
 
-/* Same as the blue variant with the preset at D_006EC130. */
+/* Same as the blue variant with the preset at D_006EC130.
+   File 1 only. */
 void construct_dual_pool_white_transient_light_from_point_surface_query_candidate(f32 *pos) {
     LightDef l = D_006EC130;
     u8 *task;
@@ -91,20 +93,22 @@ void construct_dual_pool_white_transient_light_from_point_surface_query_candidat
 }
 
 /* Builds a light from the preset at D_006EC1B0 placed at pos, binds it to the actor's surface group (byte 0x175)
-   and creates the callback task that holds the light record and the actor. */
+   and creates the callback task that holds the light record and the actor.
+   File 1 only. */
 void construct_actor_surface_tagged_orange(Thing *t, f32 *pos) {
     LightDef l = D_006EC1B0;
     u8 *task;
 
     *(Vec3 *)l.pos = *(Vec3 *)pos;
     if ((task = create_callback_task(0, func_005A7D70)) != NULL) {
-        *(s32 *)(task + 0x28) = allocate_lighting_primary_record(&l, FIELD(t, u8, 0x175), 0);
+        *(s32 *)(task + 0x28) = allocate_lighting_primary_record(&l, t->floorSubKind, 0);
         *(Thing **)(task + 0x24) = t;
     }
 }
 
 /* Builds a light from the preset at D_006EC1F0 placed at pos, looks up the surface class under pos and creates the
-   callback task holding its primary and auxiliary records. */
+   callback task holding its primary and auxiliary records.
+   File 1 only. */
 void construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidate(f32 *pos) {
     LightDef l = D_006EC1F0;
     u8 *task;
@@ -118,7 +122,8 @@ void construct_dual_pool_blue_tinted_transient_light_from_surface_query_candidat
     }
 }
 
-/* Clears one 0x38-byte record and counts it off, when it exists and is in use. */
+/* Clears one 0x38-byte record and counts it off, when it exists and is in use.
+   File 1 only. */
 s32 func_006808F0(u8 *p) {
     if (D_0023BF64 <= 0) {
         return 0;
@@ -132,7 +137,8 @@ s32 func_006808F0(u8 *p) {
 }
 
 /* Binds a light's key record in list 0 (or just remembers it for list 1): the colours as 0 to 1 values, the position,
-   the floor class under it and a kind chosen by the record's low bit. */
+   the floor class under it and a kind chosen by the record's low bit.
+   File 1 only. */
 void bind_cutscene_light_key_record_and_initialize_normalized_color_core_candidate(LightKey *m, s8 i) {
     LightStart start;
     u8 floorClass;

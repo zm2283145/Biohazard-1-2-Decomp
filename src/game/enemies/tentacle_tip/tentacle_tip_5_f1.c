@@ -27,8 +27,8 @@ typedef struct {
     s16 savedE;         /* 0xCC8 */
     u8 flag;            /* 0xCCA */
 } ActorLerp;
-extern u8 D_003AEF55[];
-extern EnemySet D_0071A030[];
+extern u8 gRoomCamerasCurrent[];
+extern EnemySet gEnemySets[];
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
@@ -36,16 +36,17 @@ void select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390(Th
 void set_variant_f_action_state_and_initialize_counters_candidate(Thing *t, s32 a, s32 b);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 
-/* In scenario 0x1C, room 0x21, at stage 6 of the timer, hides the enemy (action 5 step 0xA) and tells the others. */
+/* In scenario 0x1C, room 0x21, at stage 6 of the timer, hides the enemy (action 5 step 0xA) and tells the others.
+   File 1 only. */
 void hide_variant_f_actor_on_scenario1c_room21_phase6_candidate(Thing *t) {
     if (t->visible != 0) {
         if (t->act[0] == 5 && t->act[1] == 0xA) {
             return;
         }
-        if (D_00306590.scenario == 0x1C && D_00306590.unk1C == 0x21 && D_003AEF55[0] == 6) {
+        if (gOptions.scenario == 0x1C && gOptions.room == 0x21 && gRoomCamerasCurrent[0] == 6) {
             t->visible = 0;
             FIELD(t, u8, VER(0xC2B, 0xC48)) = 0xB;
-            D_0071A030[t->set].unk2A = 0xB;
+            gEnemySets[t->set].hiddenStep = 0xB;
             conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
             set_variant_f_action_state_and_initialize_counters_candidate(t, 5, 0xA);
         }
@@ -53,11 +54,12 @@ void hide_variant_f_actor_on_scenario1c_room21_phase6_candidate(Thing *t) {
 }
 
 /* Glides an enemy to the pose another player sent over 20 frames, walking with motion 1 (2 when it is more than 200
-   away), then takes over the action and timers sent with it. */
+   away), then takes over the action and timers sent with it.
+   File 1 only. */
 void variant_f_twenty_update_saved_transform_interpolation_candidate(Thing *t) {
     ActorLerp *l = (ActorLerp *)t;
 
-    t->unk54A = 5;
+    t->moveFlags = 5;
     t->unkC82 = 1;
     switch (t->act[2]) {
     case 0:
@@ -87,7 +89,7 @@ void variant_f_twenty_update_saved_transform_interpolation_candidate(Thing *t) {
             t->act[2] = l->saved[2];
             t->act[3] = l->saved[3];
             *(s16 *)t->unkC = l->savedC;
-            t->unkE = l->savedE;
+            t->timer1 = l->savedE;
         }
         break;
     }

@@ -60,48 +60,48 @@ typedef struct {
 } EnemySetWaitRow;
 
 extern ZombieShortVec *D_0023AD48[2];
-extern f32 D_00239E18;
-extern u8 D_0023BF7C;
+extern f32 kTwoPi;
+extern u8 gFrameStep;
 extern ZombieShortVec *D_006E4E60[];
 extern Vec3 D_006E5548;
-extern f32 D_006F4DC0[][3];
-extern u32 D_0048AD90[];
+extern f32 gEnemySpeeds[][3];
+extern u32 gEventFlags[];
 extern s16 D_006E5650[];
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 extern EnemySetWaitRow D_0071A06E[];
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
 /* match: empty parameter list passes u8 link without pointer cast disagreement. */
-void advance_actor_route_and_publish_randomized_interaction_transition_candidate();
+void Zombie_FinishRouteToDoor();
 s32 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(s32 id);
 /* match: empty parameter list preserves C89 s16 sign-extension while agreeing with geom.c. */
 f32 func_003400C0();
 f32 func_00340100();
-f32 func_00341860(f32 x);
+f32 Math_SafeSqrt(f32 x);
 s16 func_00346C50(const f32 *from, const f32 *to);
-void func_006651B0(Thing *t);
-void func_006782F0(WaitThing *t);
-void func_00678E60(Thing *t, s32 motion, s8 start);
-void maintain_target_chase_goal_with_periodic_proxy_and_ray_admission_candidate(Thing *t, s32 a);
-void publish_actor_category_dependent_c36_event_selector_candidate(Thing *t, s32 a);
+void Zombie_RunScriptCommand(Thing *t);
+void Zombie_SetWait(WaitThing *t);
+void Zombie_SetMotionBlend(Thing *t, s32 motion, s8 start);
+void Enemy_UpdateChaseGoal(Thing *t, s32 a);
+void Enemy_SetEventCode(Thing *t, s32 a);
 /* match: empty parameter list preserves C89 s16 sign-extension while agreeing with collision.c. */
 s32 query_actor_rotated_probe_and_dynamic_two_bit_state_candidate();
 u16 random_number(s32 n);
 /* match: empty parameter list passes the third zero argument ignored by sebank.c while agreeing with its definition. */
 void request_spatial_actor_sound_bank12();
 s32 resolve_interaction_pose_through_two_id_banks_candidate(u8 id, Character *t, f32 *pos, s32 *yaw, s32 mode);
-void route_actor_authority_to_category_control_handler_or_local_default_state_candidate_00677260(Thing *t);
+void Enemy_EndAction(Thing *t);
 void sample_two_actor_joint_surface_heights_and_approach_incline_angles_candidate();
-void save_previous_actor_state_enter_requested_state_and_initialize_parameters_candidate_00678180(
+void Enemy_EnterState(
     Thing *t, s32 act, s32 step);
-s32 select_actor_height_and_related_flag_action_transition_candidate(Enemy *t);
-void select_actor_substate(Thing *t);
-s32 test_actor_nonpositive_health_and_roster_status_one_candidate(Thing *t);
-s32 test_actor_related_target_vertical_and_state_action_admission_candidate(Thing *t);
+s32 Zombie_ChooseActionByTargetHeight(Enemy *t);
+void Zombie_ChooseGoToTargetStep(Thing *t);
+s32 Enemy_HasNoHealthAndSetFlagged(Thing *t);
+s32 Zombie_CanChaseTarget(Thing *t);
 void Thing_RotateVector(Thing *t, f32 *in, f32 *out);
 s32 Thing_TakeCandidateTarget(Thing *t);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
-void turn_actor_toward_world_position_with_bounded_step_candidate(Thing *t, f32 *pos, s16 step);
+void Enemy_TurnTowardPoint(Thing *t, f32 *pos, s16 step);
 s32 unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(u8 id, u8 *a, u8 *b, u8 *c);
 void Zone_Trigger(f32 r, f32 *pos, DrawObjFull *o, s32 mask);
 
@@ -113,9 +113,9 @@ s32 Zombie_RunScriptOp(Thing *t);
 void Zombie_ChaseInHomeCircle(Thing *t);
 void Zombie_HoldDoorAndStepToSpot(Thing *t);
 void Zombie_WaitSlopeAndCrossDoor(Thing *t);
-void func_00679370(Thing *t, s32 motion, s8 start);
-void reset_actor_four_target_selection_bytes_to_ff_candidate_0067A880(Thing *t);
-void save_actor_prior_state_then_route_initial_authority_bank_candidate(Thing *t);
+void Zombie_SetMotion(Thing *t, s32 motion, s8 start);
+void Enemy_ResetColour(Thing *t);
+void Enemy_SaveStateAndEndAction(Thing *t);
 
 void Zombie_ChooseBaseAction(Thing *t);
 void Zombie_TickScriptWait(Thing *t);

@@ -14,7 +14,8 @@ extern u8 D_006E5948[];
 extern u8 D_006DEC68[];
 
 /* Authority actor's controller vibration: selector 3 by a value of the actor's (0xC8 and 0x2BC thresholds), 4 and 6
-   to 8 fixed patterns, 5 from the held weapon's table. */
+   to 8 fixed patterns, 5 from the held weapon's table.
+   File 1 only. */
 /* match: the three-way pattern is one ternary chain feeding a single call, as the original does. */
 void request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate(DrawObjFull *o, s32 a) {
     s32 v;
@@ -25,35 +26,36 @@ void request_authority_actor_controller_vibration_pattern_from_selector_or_resou
     if (is_locally_controlled_actor(o)) {
         switch ((u8)a) {
         case 3:
-            v = FIELD(o, s32, 0x138);
+            v = o->damage;
             p = v < 0xC9 ? 1 : v < 0x2BC ? 2 : 3;
-            request_port0_vibration_gated(p);
+            start_pad0_vibration(p);
             break;
         case 4:
-            request_port0_vibration_gated(4);
+            start_pad0_vibration(4);
             break;
         case 5:
             k = Char_GetHeldWeaponKind(o);
             t = D_006E5948[k * 0x44];
             if (t != 0) {
-                request_port0_vibration_gated(D_006DEC68[t]);
+                start_pad0_vibration(D_006DEC68[t]);
             }
             break;
         case 6:
-            request_port0_vibration_gated(1);
+            start_pad0_vibration(1);
             break;
         case 7:
-            request_port0_vibration_gated(2);
+            start_pad0_vibration(2);
             break;
         case 8:
-            request_port0_vibration_gated(3);
+            start_pad0_vibration(3);
             break;
         }
     }
 }
 
 /* An action request (kind 1) for action 0xA2 or 0xAD: 3 when the actor's byte 0x54F is not 0x16 (0x3B) or it already
-   runs that action, else 1; 0 for every other request. */
+   runs that action, else 1; 0 for every other request.
+   File 1 only. */
 s32 classify_actor_action_A2(Thing *t, u8 *req) {
     s32 r = 1;
 

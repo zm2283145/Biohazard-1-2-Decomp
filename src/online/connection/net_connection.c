@@ -26,14 +26,15 @@ typedef s32 (*NetMsgFn)(s8 *handler, s8 *step, s8 *discStep, s16 *timer, u16 *ca
 
 u32 parse_ipv4_string(const char *s);
 int strncmp(const char *a, const char *b, u32 n);
-char *strncpy(char *d, const char *s, u32 n);
+void *strncpy(void *dst, const void *src, u32 n);
 s32 CpInetDnsGetTicket(const char *name);
 void CpInetDnsReleaseTicket(s32 ticket);
 extern s16 D_0023BC5C;    /* the DNS query's ticket */
 extern char lit_365_0036CF10[33];   /* "%03x NETR:%02d %02d %02d  ERR:%d" */
 extern NetMsgFn gNetMsgHandlers[4];
 
-/* Empties the cache of the last eight host names InetDnsGetIPAddress looked up. Returns 0. */
+/* Empties the cache of the last eight host names InetDnsGetIPAddress looked up. Returns 0.
+   Both games. */
 // src: MH2 0x0030B0C0
 // src: MH1 0x00237B70
 s32 InetDnsCacheInitialize(void) {
@@ -43,7 +44,8 @@ s32 InetDnsCacheInitialize(void) {
 }
 
 /* Resolves name to an address, a step a call: a dotted address or one of the last eight looked up at once, else a
-   DNS query. *state and *timer are the caller's; 1 with *addr set, 0 while waiting, -1 on failure. */
+   DNS query. *state and *timer are the caller's; 1 with *addr set, 0 while waiting, -1 on failure.
+   Both games. */
 // src: MH1 0x00237BA0
 s32 InetDnsGetIPAddress(s8 *state, s16 *timer, u32 *addr, char *name) {
     s32 ip;
@@ -108,6 +110,7 @@ s32 InetDnsGetIPAddress(s8 *state, s16 *timer, u32 *addr, char *name) {
  * and AVE accepts the new device, its id is stored in the device's status. Returns 0 if all is
  * well (always 0 for other device types), -1 when the record can't be read or the device isn't
  * accepted (status becomes -1) or the check fails.
+ * Both games.
  */
 // src: MH2 0x0030B530
 // src: MH1 0x00237F40
@@ -139,6 +142,7 @@ s32 _device_check(void) {
  * Logs (InetDbgPrint, compiled out) and runs the connection handler for *handler
  * (NET_HANDLER_*: prot_00 to prot_02), passing it the connection's step, disconnect step, timer, cancel count, two
  * retry counts and error code. Returns the handler's value (0 busy, NET_STEP_*).
+ * Both games.
  */
 // src: MH2 0x0030B720
 // src: MH1 0x00238110

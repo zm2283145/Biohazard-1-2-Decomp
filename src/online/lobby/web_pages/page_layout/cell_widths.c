@@ -18,7 +18,8 @@ void Layout_SpreadColumns(HtmlCell *table, HtmlCol *minCols, HtmlCol *maxCols, s
 #pragma push
 #pragma optimization_level 4
 /* The cell of the row above in the same column that spans down into this
- * row (ROWSPAN >= 2), or NULL. */
+ * row (ROWSPAN >= 2), or NULL.
+ * Both games. */
 // src: MH2 0x0074D9C0
 // src: MH1 0x00606000
 HtmlCell *Layout_CellAbove(HtmlCell *cell) {
@@ -43,7 +44,8 @@ HtmlCell *Layout_CellAbove(HtmlCell *cell) {
 }
 
 /* Merges a row's column edges into the table's (both n long): a fixed
- * (WIDTH) edge wins, and the columns after a moved edge move with it. */
+ * (WIDTH) edge wins, and the columns after a moved edge move with it.
+ * Both games. */
 // src: MH2 0x0074EDD0
 void Layout_MergeColumns(HtmlCol *acc, HtmlCol *row, s32 n) {
     s32 i;
@@ -126,7 +128,8 @@ void Layout_MergeColumns(HtmlCol *acc, HtmlCol *row, s32 n) {
 }
 
 /* From a table's first row, on the pass given by measure: works out the column widths from what is in the cells, sets
-   each cell's place and width, and returns the columns' total width; else returns 0. */
+   each cell's place and width, and returns the columns' total width; else returns 0.
+   Both games. */
 u16 Layout_MeasureColumns(HtmlCell *row, s32 measure) {
     HtmlCol minCols[HTML_COLS];
     HtmlCol maxCols[HTML_COLS];
@@ -260,7 +263,8 @@ u16 Layout_MeasureColumns(HtmlCell *row, s32 measure) {
 }
 
 /* Places a form field w wide in the current table cell: while the page is measured, adds the field's box to the cell's
-   widest and narrowest widths; after that, lays the field out. */
+   widest and narrowest widths; after that, lays the field out.
+   Both games. */
 void Layout_CellInput(u16 w) {
     u16 base = 0;
     u16 x;
@@ -322,7 +326,8 @@ void Layout_CellInput(u16 w) {
 }
 
 #ifdef NON_MATCHING   /* 12 words differ: the third and fourth loops take other registers for the two width pointers */
-/* MH2's Layout_SpreadColumns: gives a table's spare width to its columns by their widest and narrowest content. */
+/* MH2's Layout_SpreadColumns: gives a table's spare width to its columns by their widest and narrowest content.
+   Both games. */
 void Layout_SpreadColumns(HtmlCell *table, HtmlCol *minCols, HtmlCol *maxCols, s32 n)
 {
     u16 widest;

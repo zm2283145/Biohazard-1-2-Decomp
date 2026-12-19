@@ -2340,7 +2340,7 @@ int func_00220D50(int id);
 int AtelSetCurrentCtrl(int a); /* DEBT(TYPE): swaps D_0058E3D8 and returns the old one */
 int AtelChangeCurrentCtrl(int a);
 int func_00142688(int a, int b, int c, int d, int e);
-void *start_system_after_save_check(int a);
+void *reset_front_end_graphics(int a);
 OfsTbl *MsGetComData(int id, int *base);
 int MsCalcWeakLevel(); /* DEBT(TYPE): some callers pass no arguments */
 int MsMenuGetHelp(int kind, int id, int val);

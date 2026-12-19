@@ -16,19 +16,32 @@ u32 strlen(const void *s);
 s32 strncmp(const char *, const char *, s32);
 
 extern char gStrAmpersand[];                   /* "&" */
+#ifdef VERSION_F2
 char *gEntityNames[ENTITY_COUNT] = {
     "lt;", "gt;", "quot;", "amp;", "nbsp;",
 #ifdef VERSION_F2
     "#034;", "#34;", "#039;", "#39;",
 #endif
 };
+#else
+char *gEntityNames[ENTITY_COUNT] = {
+    "lt;", "gt;", "quot;", "amp;", "nbsp;",
+#ifdef VERSION_F2
+#endif
+};
+#endif      /* the text after each "&" */
+#ifdef VERSION_F2
 #ifdef VERSION_F2
 char gEntityChars[9] = { 0x3C, 0x3E, 0x22, 0x26, 0x20, 0x22, 0x22, 0x27, 0x27 };
+#else
+extern char gEntityChars[9];
+#endif                   /* the character for each entry above */
 #else
 extern char gEntityChars[5];
 #endif
 
-/* Replaces each entity in s by its character, in place. */
+/* Replaces each entity in s by its character, in place.
+   Both games. */
 void check_special_character(char *s) {
     char *p;
     char *e;

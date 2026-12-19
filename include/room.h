@@ -28,7 +28,7 @@ typedef struct {
     u8 nGroups;         /* 0x0003 */
     u8 groupCount[0x1C]; /* 0x0004 */
     u8 unk20[0x68 - 0x20];
-    u16 texId[0x400];   /* 0x0068: texture slots (into D_004BEEF0, 0x4C each) */
+    u16 texId[0x400];   /* 0x0068: texture slots (into gMaterials, 0x4C each) */
     RoomPart *parts;    /* 0x0868 */
     u8 unk86C[0x872 - 0x86C];
     u16 nParts;         /* 0x0872 */

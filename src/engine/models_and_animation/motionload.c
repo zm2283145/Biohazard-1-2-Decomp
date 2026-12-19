@@ -28,7 +28,7 @@ typedef struct {
     u8 unk18[0x20 - 0x18];
 } MotionTmp;
 
-extern u8 *D_003065DC[];     /* (one pointer; an array so it is not gp-addressed) */
+extern u8 *gOptionsWorkMemory[];     /* (one pointer; an array so it is not gp-addressed) */
 typedef struct {
     u16 index;
     u16 anim;
@@ -39,7 +39,7 @@ void convert_raw_curve_set(MotionTmp *tmp, u8 *work, s32 *src);
 s32 flReleaseMotionSetHandle(s32 handle);
 void plCreateMotionSetFromAAN(MotionTmp *tmp, u8 *work, s32 *src);
 
-void construct_sparse_motion_rows(u8 *base, MotionSet *set, MotionGroup *g, s32 size, u8 mode);
+void decode_motion_groups_20(u8 *base, MotionSet *set, MotionGroup *g, s32 size, u8 mode);
 
 extern MotionSet D_004B9AF0;
 extern MotionSet D_0048D990;
@@ -47,7 +47,7 @@ extern MotionSet D_0048CD00;
 extern char D_00238400[];
 extern char D_00238430[];
 extern char D_00238460[];
-void decode_roster_into_grid8(u16 *file, MotionSet *set, s32 size, s32 stride, s32 base);
+void decode_motion_file_8_groups(u16 *file, MotionSet *set, s32 size, s32 stride, s32 base);
 extern MotionSet D_004B7BA0;
 void load_common_player_motion_once(void);
 extern char D_00238350[];   /* "data\\rom\\motion\\player\\pc_000.bin" */
@@ -57,32 +57,32 @@ s32 gfx_decode_image_dispatch(const char *name, void *buf, s32 flags, s32 unused
 void load_scenario_motion_table(u8 room);
 extern char D_00238380[];   /* "data\\rom\\motion\\player\\pc_%03d.bin" */
 extern char D_002383B0[];   /* "data\\rom\\motion\\player\\pl%02d_pc_%03d.bin" */
-extern DrawObjFull D_00476DD0[];
-extern MotionSet D_004A8180[8];
+extern DrawObjFull gPlayers[];
+extern MotionSet gCharacterMotionSets[8];
 extern char D_002383E0[];   /* "data\\rom\\motion\\rn%02d_tbl.bin" */
 extern MotionSet D_004948D0;
 void cmdring_push_byte(s32 a);
 void clear_enemy_sound_state(void);
 s32 load_enemy_sounds_step(u8 *types);
-void rpc_call_sync_3arg(void *a, void *b, s32 c);
+s32 install_merged_sound_bank_and_wait(u8 *data, u8 *work, u32 slot);
 extern Mat44 D_00470BB0[];
 extern Mat44 D_00474DC0[];
 s32 plCreateInitMotionSetFromAHI(void *hdr, void *out, void *motion, s32 root);
 s32 flCreateInitMotionSetHandle(u32 *hdr);
-void handle_table64_add(s32 handle);
+void add_memory_handle_in_use(s32 handle);
 s32 get_skeleton_bone_count(s32 h);
-u8 *take_stack_block_190(void);
+u8 *take_node_block(void);
 s32 build_bone_list_maya(FlBone **bones, s32 skel);
-void precompute_rooted_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 *pose);
-void load_model_records_single(Slot1468 *m, void *motion);
-void precompute_root_matrix_caches(Slot1468 *m, void *motion);
-void build_root_palette_index_lists(Slot1468 *m, void *motion, s32 kind);
+void load_door_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 *pose);
+void load_effects_bone_matrices(Slot1468 *m, void *motion);
+void load_object_model_skeletons(Slot1468 *m, void *motion);
+void load_body_part_bone_ids(Slot1468 *m, void *motion, s32 kind);
 extern RoomObjModel D_0039A3D0;
 s32 plAHIGetModelNum(void *p);
 s32 plAHIGetTreeNum(void *f);
 s32 plAHIGetTreeRootModel(void *f, u32 n);
 s32 flReleaseInitMotionSetHandle(s32 handle);
-void handle_table64_remove(s32 handle);
+void remove_memory_handle_in_use(s32 handle);
 s32 build_bone_run_maya(FlBone *bones, s32 skel);
 void flCalcTransSI(FlBone *b, f32 *parent);
 
@@ -98,7 +98,7 @@ typedef struct {
 } BodyParts;
 
 extern u8 D_00389750[];
-/* Per-door results of precompute_rooted_skeleton_matrices, inside the room work area. */
+/* Per-door results of load_door_skeleton_matrices, inside the room work area. */
 typedef struct {
     u8 unk0[3];
     u8 nroots;                /* 0x003 */
@@ -110,8 +110,9 @@ typedef struct {
 extern DoorWork D_00470090;
 
 #ifdef NON_MATCHING   /* not matching: register use or instruction order differ; same calls, offsets and constants */
-/* Reads a roster file's motion groups and builds the table of motion rows in a motion set. */
-void construct_sparse_motion_rows(u8 *base, MotionSet *set, MotionGroup *g, s32 size, u8 mode) {
+/* Reads a roster file's motion groups and builds the table of motion rows in a motion set.
+   Both games. */
+void decode_motion_groups_20(u8 *base, MotionSet *set, MotionGroup *g, s32 size, u8 mode) {
     MotionTmp tmp;
     u16 h;
     u16 *slot;
@@ -133,7 +134,7 @@ void construct_sparse_motion_rows(u8 *base, MotionSet *set, MotionGroup *g, s32 
     index = D_00218E40[mode].index;
     anim = D_00218E40[mode].anim;
     end = base + g->offs;
-    work = (u8 *)(((u32)D_003065DC[0] + size + 0x3F) & ~0x3F);
+    work = (u8 *)(((u32)gOptionsWorkMemory[0] + size + 0x3F) & ~0x3F);
     for (; grp < 20; g++, grp++) {
         if ((u8 *)g >= end) {
             return;
@@ -177,21 +178,23 @@ void construct_sparse_motion_rows(u8 *base, MotionSet *set, MotionGroup *g, s32 
 }
 #endif
 
-/* Motion file: {u16 count, u16 per, ...} then the groups at 8. */
+/* Motion file: {u16 count, u16 per, ...} then the groups at 8.
+   Both games. */
 // src: PAL-SERVER 0x001D09C0 GUESS (confidence: high)
-void decode_roster_into_grid20(u16 *file, MotionSet *set, s32 size, u8 mode) {
+void decode_motion_file_20_groups(u16 *file, MotionSet *set, s32 size, u8 mode) {
     u8 per = file[2];
 
     set->count = file[0];
     set->per = per;
-    construct_sparse_motion_rows((u8 *)file, set, (MotionGroup *)(file + 4), size, mode);
+    decode_motion_groups_20((u8 *)file, set, (MotionGroup *)(file + 4), size, mode);
 }
 
-/* The player motion file: the player's groups at 8, the shared ones at 0xA8. */
+/* The player motion file: the player's groups at 8, the shared ones at 0xA8.
+   Both games. */
 // src: PAL-SERVER 0x001D0A50 GUESS (confidence: high)
 #pragma push
 #pragma opt_propagation off
-void decode_dual_roster_grids20(s32 *file, s32 size, u8 mode) {
+void decode_player_motion_file(s32 *file, s32 size, u8 mode) {
     s32 count = file[0];
     s32 per = file[1];
     MotionSet *g;
@@ -199,11 +202,11 @@ void decode_dual_roster_grids20(s32 *file, s32 size, u8 mode) {
     g = &D_004B9AF0;
     g->count = (u16)count;
     g->per = (u16)per;
-    construct_sparse_motion_rows((u8 *)file, g, (MotionGroup *)(file + 2), size, mode);
+    decode_motion_groups_20((u8 *)file, g, (MotionGroup *)(file + 2), size, mode);
     g = &D_004B7BA0;
     g->count = (u16)count;
     g->per = (u16)per;
-    construct_sparse_motion_rows((u8 *)file, g, (MotionGroup *)((u8 *)file + 0xA8), size, mode);
+    decode_motion_groups_20((u8 *)file, g, (MotionGroup *)((u8 *)file + 0xA8), size, mode);
 }
 #pragma pop
 
@@ -212,58 +215,61 @@ void decode_dual_roster_grids20(s32 *file, s32 size, u8 mode) {
 extern char D_00247680[];
 void f2_func_001B29F0(void);
 
-/* Loads the common player motion file the first time it is needed. */
+/* Loads the common player motion file the first time it is needed.
+   File 2 only. */
 void load_common_player_motion_once(void) {
     char name[0x80];
     u8 *buf;
 
-    if (D_0048BF60.unk3F == 0) {
+    if (gGame.playerMotionsLoaded == 0) {
         release_motion_family0();
-        buf = D_003065DC[0];
-        sprintf(name, D_00247680, D_00306590.scenario);
-        decode_dual_roster_grids20((s32 *)buf, gfx_decode_image_dispatch(name, buf, 0x20001, 0), 0);
+        buf = gOptionsWorkMemory[0];
+        sprintf(name, D_00247680, gOptions.scenario);
+        decode_player_motion_file((s32 *)buf, gfx_decode_image_dispatch(name, buf, 0x20001, 0), 0);
         f2_func_001B29F0();
-        D_0048BF60.unk3F = 1;
+        gGame.playerMotionsLoaded = 1;
     }
 }
 #else
-/* Loads the common player motion file the first time it is needed. */
+/* Loads the common player motion file the first time it is needed.
+   File 1 only. */
 void load_common_player_motion_once(void) {
     char name[0x80];
     u8 *buf;
 
-    if (D_0048BF60.unk3F == 0) {
+    if (gGame.playerMotionsLoaded == 0) {
         release_motion_family0();
-        buf = D_003065DC[0];
+        buf = gOptionsWorkMemory[0];
         sprintf(name, D_00238350);
-        decode_dual_roster_grids20((s32 *)buf, gfx_decode_image_dispatch(name, buf, 0x20001, 0), 0);
+        decode_player_motion_file((s32 *)buf, gfx_decode_image_dispatch(name, buf, 0x20001, 0), 0);
         clear_two_shared_motion_bank_cursors();
-        D_0048BF60.unk3F = 1;
+        gGame.playerMotionsLoaded = 1;
     }
 }
 #endif
 
-/* A player motion set: the shared one, then each character's own. */
+/* Loads a player motion set: File 1 the shared one, then each character's own; File 2 only the character set's own. */
 #ifdef VERSION_F2
 extern char D_002476B0[];
 
-/* File 2 loads only the character set's own motions. */
+/* File 2 only. */
 void load_character_motion_banks(u16 id) {
     char name[0x80];
     u8 *buf;
 
     if (id != 0) {
-        buf = D_003065DC[0];
+        buf = gOptionsWorkMemory[0];
         sprintf(name, D_002476B0, id);
-        decode_dual_roster_grids20((s32 *)buf, gfx_decode_image_dispatch(name, buf, 0x20001, 0), 1);
+        decode_player_motion_file((s32 *)buf, gfx_decode_image_dispatch(name, buf, 0x20001, 0), 1);
     }
 }
 #else
-/* Loads the motion banks of one character id from its file and installs them in the character's slots. */
+/* Loads the motion banks of one character id from its file and installs them in the character's slots.
+   File 1 only. */
 void load_character_motion_banks(u16 id) {
     char name[0x80];
     s32 size;
-    u8 *buf = (u8 *)D_00306590.unk4C;
+    u8 *buf = (u8 *)gOptions.workMemory;
     s32 i;
     char *n;
     u8 *kind;
@@ -272,37 +278,40 @@ void load_character_motion_banks(u16 id) {
     sprintf(name, D_00238380, id);
     n = name;
     size = gfx_decode_image_dispatch(n, buf, 0x20001, 0);
-    decode_dual_roster_grids20((s32 *)buf, size, 1);
+    decode_player_motion_file((s32 *)buf, size, 1);
     for (i = 0; i < 8; i++) {
-        obj = &D_00476DD0[i];
+        obj = &gPlayers[i];
         if (obj->active != 0) {
-            kind = &obj->unkB98;
+            kind = &obj->character;
             sprintf(name, D_002383B0, *kind);
             size = gfx_decode_image_dispatch(n, buf, 0x20001, size);
-            decode_roster_into_grid20((u16 *)buf, &D_004A8180[*kind], size, 1);
+            decode_motion_file_20_groups((u16 *)buf, &gCharacterMotionSets[*kind], size, 1);
         }
     }
 }
 #endif
 
-/* The room's motions. */
+/* The room's motions.
+   File 1 only. */
 void load_scenario_motion_table(u8 room) {
     char name[0x80];
-    u8 *buf = D_003065DC[0];
+    u8 *buf = gOptionsWorkMemory[0];
 
     sprintf(name, D_002383E0, room);
-    decode_roster_into_grid20((u16 *)buf, &D_004948D0, gfx_decode_image_dispatch(name, buf, 0x20001, 0), 2);
+    decode_motion_file_20_groups((u16 *)buf, &D_004948D0, gfx_decode_image_dispatch(name, buf, 0x20001, 0), 2);
 }
 
-/* Builds a motion set from a raw animation curve file. */
+/* Builds a motion set from a raw animation curve file.
+   Both games. */
 void convert_raw_curve_set(MotionTmp *tmp, u8 *work, s32 *src) {
     plCreateMotionSetFromAAN(tmp, work, src);
 }
 
-/* Loads the code of the room's enemy types. */
+/* Loads the sounds of the room's enemy types.
+   Both games. */
 // src: PAL-SERVER 0x001D3130 GUESS (confidence: medium)
-void stream_decode_loop(u8 *types) {
-    u8 *buf = (u8 *)D_00306590.unk4C;
+void load_enemy_type_sounds(u8 *types) {
+    u8 *buf = (u8 *)gOptions.workMemory;
     s32 r;
 
     cmdring_push_byte(0xC);
@@ -310,81 +319,86 @@ void stream_decode_loop(u8 *types) {
     while (!(r = load_enemy_sounds_step(types))) {
     }
     if (r >= 0) {
-        rpc_call_sync_3arg(buf, (u8 *)D_00306590.unk4C + 0x4000, 0xC);
+        install_merged_sound_bank_and_wait(buf, (u8 *)gOptions.workMemory + 0x4000, 0xC);
     }
 }
 
-/* The skeleton of a motion file's root 0. */
-s32 pack_raw_model_forest(void *hdr, void *out, void *motion, s32 root) {
+/* The skeleton of a motion file's root 0.
+   Both games. */
+s32 create_init_motion_set(void *hdr, void *out, void *motion, s32 root) {
     return plCreateInitMotionSetFromAHI(hdr, out, motion, root);
 }
 
 /* The model's skeleton from its motion file (kept in memory of its own), and a 0x190-byte block
-   per bone for it. */
+   per bone for it.
+   Both games. */
 // src: PAL-SERVER 0x001D1D90 GUESS (confidence: high)
-void load_model_archive(Slot1468 *m, void *motion) {
+void load_model_skeleton(Slot1468 *m, void *motion) {
     u32 hdr[4];
     s32 i;
-    u32 *blocks = m->unk0;
+    u32 *blocks = m->blocks;
 
-    pack_raw_model_forest(hdr, (void *)(D_00306590.unk4C + 0x200000), motion, 0);
-    m->unk80C = flCreateInitMotionSetHandle(hdr);
-    handle_table64_add(m->unk80C);
-    m->nblocks = get_skeleton_bone_count(m->unk80C);
+    create_init_motion_set(hdr, (void *)(gOptions.workMemory + 0x200000), motion, 0);
+    m->motionHandle = flCreateInitMotionSetHandle(hdr);
+    add_memory_handle_in_use(m->motionHandle);
+    m->nblocks = get_skeleton_bone_count(m->motionHandle);
     for (i = 0; i < m->nblocks; i++) {
-        *blocks++ = (u32)take_stack_block_190();
+        *blocks++ = (u32)take_node_block();
     }
-    build_bone_list_maya((FlBone **)m->unk0, m->unk80C);
+    build_bone_list_maya((FlBone **)m->blocks, m->motionHandle);
 }
 
-/* Blocks for the model's second set too. */
+/* Blocks for the model's second set too.
+   Both games. */
 // src: PAL-SERVER 0x001D2900 GUESS (confidence: high)
-void finalize_model_archive(Slot1468 *m) {
+void load_model_skeleton_second_set(Slot1468 *m) {
     s32 i;
     u32 *blocks = m->unk4;
 
     if (blocks != NULL) {
         for (i = 0; i < m->nblocks; i++) {
-            *blocks++ = (u32)take_stack_block_190();
+            *blocks++ = (u32)take_node_block();
         }
-        build_bone_list_maya((FlBone **)m->unk4, m->unk80C);
+        build_bone_list_maya((FlBone **)m->unk4, m->motionHandle);
     }
 }
 
 /* Set a model's motion up by its texture id range: characters (0x1800-, 0x2000-, 0x2100-,
-   0x2400-), things 0x2A00-, others the plain way. */
+   0x2400-), things 0x2A00-, others the plain way.
+   Both games. */
 // src: PAL-SERVER 0x001CCD50 GUESS (confidence: high)
-void model_load_dispatch_by_id(s32 id, Slot1468 *m, void *motion) {
+void load_model_motion_by_id(s32 id, Slot1468 *m, void *motion) {
     if (id >= 0x2000 && id < 0x2100) {
-        build_root_palette_index_lists(m, motion, 0);
+        load_body_part_bone_ids(m, motion, 0);
         return;
     }
     if (id >= 0x2400 && id < 0x2500) {
-        build_root_palette_index_lists(m, motion, 1);
+        load_body_part_bone_ids(m, motion, 1);
         return;
     }
     if (id >= 0x2A00 && id < 0x3000) {
-        precompute_root_matrix_caches(m, motion);
+        load_object_model_skeletons(m, motion);
         return;
     }
     if (id >= 0x1800 && id < 0x2000) {
-        precompute_rooted_skeleton_matrices(m, motion, D_00470BB0, D_00474DC0);
+        load_door_skeleton_matrices(m, motion, D_00470BB0, D_00474DC0);
         return;
     }
     if (id >= 0x2100 && id < 0x2400) {
-        load_model_records_single(m, motion);
+        load_effects_bone_matrices(m, motion);
         return;
     }
-    load_model_archive(m, motion);
+    load_model_skeleton(m, motion);
     if (m->unk4 != NULL && m->unk81C != 1) {
-        finalize_model_archive(m);
+        load_model_skeleton_second_set(m);
     }
 }
 
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* The room objects' bones (a skeleton root each): for each, its root bone's id and the world and
-   bind-pose matrices of the bones under it. */
-void precompute_root_matrix_caches(Slot1468 *m, void *motion) {
+   bind-pose matrices of the bones under it.
+   File 1 only. */
+void load_object_model_skeletons(Slot1468 *m, void *motion) {
     u16 first[0x61];
     u32 hdr[4];
     f32 ident[4][4];
@@ -399,13 +413,13 @@ void precompute_root_matrix_caches(Slot1468 *m, void *motion) {
         first[r] = plAHIGetTreeRootModel(motion, r);
     }
     first[r] = m->nblocks;
-    buf = (FlBone *)(D_00306590.unk4C + 0x200000);
+    buf = (FlBone *)(gOptions.workMemory + 0x200000);
     flmatInit((f32 *)ident);
     for (r = 0; r < D_0039A3D0.nroots; r++) {
-        pack_raw_model_forest(hdr, buf, motion, r);
-        m->unk80C = flCreateInitMotionSetHandle(hdr);
-        handle_table64_add(m->unk80C);
-        build_bone_run_maya(buf, m->unk80C);
+        create_init_motion_set(hdr, buf, motion, r);
+        m->motionHandle = flCreateInitMotionSetHandle(hdr);
+        add_memory_handle_in_use(m->motionHandle);
+        build_bone_run_maya(buf, m->motionHandle);
         flCalcTransSI(buf, (f32 *)ident);
         D_0039A3D0.count[r] = 0;
         b = buf;
@@ -418,14 +432,15 @@ void precompute_root_matrix_caches(Slot1468 *m, void *motion) {
                 D_0039A3D0.count[r]++;
             }
         }
-        flReleaseInitMotionSetHandle(m->unk80C);
-        handle_table64_remove(m->unk80C);
-        m->unk80C = 0;
+        flReleaseInitMotionSetHandle(m->motionHandle);
+        remove_memory_handle_in_use(m->motionHandle);
+        m->motionHandle = 0;
     }
 }
 
-/* Builds, for each body part of a character, its root bone id and the list of bone ids it holds. */
-void build_root_palette_index_lists(Slot1468 *m, void *motion, s32 kind) {
+/* Builds, for each body part of a character, its root bone id and the list of bone ids it holds.
+   Both games. */
+void load_body_part_bone_ids(Slot1468 *m, void *motion, s32 kind) {
     u16 k;
     FlBone *b;
     FlBone *buf;
@@ -440,7 +455,7 @@ void build_root_palette_index_lists(Slot1468 *m, void *motion, s32 kind) {
     if (kind == 0) {
         bp = (BodyParts *)D_00389750;
     } else {
-        bp = (BodyParts *)((u32)D_003065DC[0] + 0x2FF000);
+        bp = (BodyParts *)((u32)gOptionsWorkMemory[0] + 0x2FF000);
     }
     m->nblocks = plAHIGetModelNum(motion);
     bp->nroots = plAHIGetTreeNum(motion);
@@ -448,12 +463,12 @@ void build_root_palette_index_lists(Slot1468 *m, void *motion, s32 kind) {
         first[r] = plAHIGetTreeRootModel(motion, r);
     }
     first[r] = m->nblocks;
-    buf = (FlBone *)((u32)D_003065DC[0] + 0x200000);
+    buf = (FlBone *)((u32)gOptionsWorkMemory[0] + 0x200000);
     for (r = 0; r < bp->nroots; r++) {
-        pack_raw_model_forest(hdr, buf, motion, r);
-        m->unk80C = flCreateInitMotionSetHandle(hdr);
-        handle_table64_add(m->unk80C);
-        build_bone_run_maya(buf, m->unk80C);
+        create_init_motion_set(hdr, buf, motion, r);
+        m->motionHandle = flCreateInitMotionSetHandle(hdr);
+        add_memory_handle_in_use(m->motionHandle);
+        build_bone_run_maya(buf, m->motionHandle);
         boneCount = &bp->count[r];
         rootStart = &first[r];
         rootId = &bp->rootId[r];
@@ -462,22 +477,23 @@ void build_root_palette_index_lists(Slot1468 *m, void *motion, s32 kind) {
         for (k = *rootStart, b = buf; k < *(u16 *)((u8 *)&first[1] + (r << 1)); k++, b++) {
             if (k == *rootStart) {
                 *rootId = b->layer;
-            } else if (b->unk174 >= 0) {
-                bp->bones[r][*boneCount] = b->unk174;
+            } else if (b->modelDataId >= 0) {
+                bp->bones[r][*boneCount] = b->modelDataId;
                 (*boneCount)++;
             }
         }
-        flReleaseInitMotionSetHandle(m->unk80C);
-        handle_table64_remove(m->unk80C);
-        m->unk80C = 0;
+        flReleaseInitMotionSetHandle(m->motionHandle);
+        remove_memory_handle_in_use(m->motionHandle);
+        m->motionHandle = 0;
     }
 }
 
 /* The room's door models (textures 0x1800-0x1FFF): for each skeleton root (door), its first
    bone, a number from the first unnumbered bone's scale, its position, and the world and pose
-   matrices of its numbered bones (unk174) into world/pose. */
+   matrices of its numbered bones (unk174) into world/pose.
+   Both games. */
 #ifdef NON_MATCHING /* 48 words off: r, k, b and the saved pointers sit in each other's registers */
-void precompute_rooted_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 *pose) {
+void load_door_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world, Mat44 *pose) {
     u16 first[0x20];
     Mat44 *poseOut = pose;
     u32 hdr[4];
@@ -500,16 +516,16 @@ void precompute_rooted_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world
         D_00470090.firstBone[r] = first[r] - r * 2;
     }
     first[r] = m->nblocks;
-    buf = (FlBone *)(D_00306590.unk4C + 0x200000);
+    buf = (FlBone *)(gOptions.workMemory + 0x200000);
     flmatInit((f32 *)ident);
     for (r = 0; r < D_00470090.nroots; r++) {
-        pack_raw_model_forest(hdr, buf, motion, r);
-        m->unk80C = flCreateInitMotionSetHandle(hdr);
-        handle_table64_add(m->unk80C);
-        build_bone_run_maya(buf, m->unk80C);
+        create_init_motion_set(hdr, buf, motion, r);
+        m->motionHandle = flCreateInitMotionSetHandle(hdr);
+        add_memory_handle_in_use(m->motionHandle);
+        build_bone_run_maya(buf, m->motionHandle);
         end = (u16 *)((u8 *)&first[1] + (r << 1));
         for (b = buf + 1, j = first[r] + 1; j < *end; j++, b++) {
-            if (b->unk174 < 0) {
+            if (b->modelDataId < 0) {
                 D_00470090.scale[r] = (u32)b->bind[0][0];
                 break;
             }
@@ -523,23 +539,24 @@ void precompute_rooted_skeleton_matrices(Slot1468 *m, void *motion, Mat44 *world
             if (k == *start) {
                 flmatGetTrans(pos, b);
             }
-            if (b->unk174 >= 0) {
-                worldOut[b->unk174] = *(Mat44 *)b->world;
-                poseOut[b->unk174] = *(Mat44 *)b->pose;
+            if (b->modelDataId >= 0) {
+                worldOut[b->modelDataId] = *(Mat44 *)b->world;
+                poseOut[b->modelDataId] = *(Mat44 *)b->pose;
                 (*count)++;
             }
         }
-        flReleaseInitMotionSetHandle(m->unk80C);
-        handle_table64_remove(m->unk80C);
-        m->unk80C = 0;
+        flReleaseInitMotionSetHandle(m->motionHandle);
+        remove_memory_handle_in_use(m->motionHandle);
+        m->motionHandle = 0;
     }
 }
 #endif
 
 /* Models 0x2100-0x23FF: the world matrices of root 0's numbered bones (unk174) into
-   Options.unk68. */
+   Options.unk68.
+   Both games. */
 // src: PAL-SERVER 0x001D2170 GUESS (confidence: high)
-void load_model_records_single(Slot1468 *m, void *motion) {
+void load_effects_bone_matrices(Slot1468 *m, void *motion) {
     u32 hdr[4];
     f32 ident[4][4];
     s32 i;
@@ -547,30 +564,31 @@ void load_model_records_single(Slot1468 *m, void *motion) {
     FlBone *b;
     Mat44 *out;
 
-    out = (Mat44 *)D_00306590.unk68;
+    out = (Mat44 *)gOptions.unk68;
     n = plAHIGetModelNum(motion);
-    b = (FlBone *)(D_00306590.unk4C + 0x200000);
+    b = (FlBone *)(gOptions.workMemory + 0x200000);
 
     flmatInit((f32 *)ident);
-    pack_raw_model_forest(hdr, b, motion, 0);
-    m->unk80C = flCreateInitMotionSetHandle(hdr);
-    handle_table64_add(m->unk80C);
-    build_bone_run_maya(b, m->unk80C);
+    create_init_motion_set(hdr, b, motion, 0);
+    m->motionHandle = flCreateInitMotionSetHandle(hdr);
+    add_memory_handle_in_use(m->motionHandle);
+    build_bone_run_maya(b, m->motionHandle);
     flCalcTransSI(b, (f32 *)ident);
     for (i = 0; i < n; i++, b++) {
-        if (b->unk174 >= 0) {
-            out[b->unk174] = *(Mat44 *)b->world;
+        if (b->modelDataId >= 0) {
+            out[b->modelDataId] = *(Mat44 *)b->world;
         }
     }
-    flReleaseInitMotionSetHandle(m->unk80C);
-    handle_table64_remove(m->unk80C);
-    m->unk80C = 0;
+    flReleaseInitMotionSetHandle(m->motionHandle);
+    remove_memory_handle_in_use(m->motionHandle);
+    m->motionHandle = 0;
 }
 
 /* Another motion file layout: up to 8 groups {count, offset of count motion offsets}; group k's
-   motions go to anims[base + k * stride + i]. */
+   motions go to anims[base + k * stride + i].
+   Both games. */
 // src: PAL-SERVER 0x001D0510 GUESS (confidence: medium)
-void decode_member_grid_8row(u8 *file, MotionSet *set, s32 stride, MotionGroup *g, s32 size, s32 base) {
+void decode_motion_groups_8(u8 *file, MotionSet *set, s32 stride, MotionGroup *g, s32 size, s32 base) {
     MotionTmp tmp;
     s32 *offs;
     u8 *end;
@@ -585,7 +603,7 @@ void decode_member_grid_8row(u8 *file, MotionSet *set, s32 stride, MotionGroup *
     u32 old; /* match: kept wider than the slot and cast at the call, as the original masks it there */
 
     end = (u8 *)(g->offs + (u32)file);
-    work = (u8 *)(((u32)D_003065DC[0] + size + 0x3F) & ~0x3F);
+    work = (u8 *)(((u32)gOptionsWorkMemory[0] + size + 0x3F) & ~0x3F);
     for (k = 0; k < 8; k++, g++) {
         if ((u8 *)g >= end) {
             return;
@@ -619,63 +637,68 @@ void decode_member_grid_8row(u8 *file, MotionSet *set, s32 stride, MotionGroup *
     }
 }
 
-/* That file: {u16 count, u16 per, ...}, the groups at 8. */
+/* That file: {u16 count, u16 per, ...}, the groups at 8.
+   Both games. */
 // src: PAL-SERVER 0x001D09E0 GUESS (confidence: high)
-void decode_roster_into_grid8(u16 *file, MotionSet *set, s32 size, s32 stride, s32 base) {
+void decode_motion_file_8_groups(u16 *file, MotionSet *set, s32 size, s32 stride, s32 base) {
     u8 per = file[2];
     u8 count = file[0];
 
     set->count = count;
     set->per = per;
     set->loaded = 0;
-    decode_member_grid_8row((u8 *)file, set, stride, (MotionGroup *)(file + 4), size, base);
+    decode_motion_groups_8((u8 *)file, set, stride, (MotionGroup *)(file + 4), size, base);
 }
 
-/* Loads the demo characters' three motion files: room's and a's set, its second, and the third. */
-void load_demo_motion_triple(s32 room, s32 a) {
+/* Loads the demo characters' three motion files: room's and a's set, its second, and the third.
+   Both games. */
+void load_demo_motions(s32 room, s32 a) {
     char name[0x80];
     u8 *buf;
     s32 n;
     char *path;
 
-    D_0048BF60.unk3F = 0;
-    buf = D_003065DC[0];
+    gGame.playerMotionsLoaded = 0;
+    buf = gOptionsWorkMemory[0];
     sprintf(name, D_00238400, room, a);
     path = name;
     n = gfx_decode_image_dispatch(path, buf, 1, 0);
     if (n > 0) {
-        decode_roster_into_grid8((u16 *)buf, &D_0048D990, n, 0xC8, 0);
+        decode_motion_file_8_groups((u16 *)buf, &D_0048D990, n, 0xC8, 0);
     }
     sprintf(name, D_00238430, room, a);
     n = gfx_decode_image_dispatch(path, buf, 1, 0);
     if (n > 0) {
-        decode_roster_into_grid8((u16 *)buf, &D_0048CD00, n, 0xC8, 0);
+        decode_motion_file_8_groups((u16 *)buf, &D_0048CD00, n, 0xC8, 0);
     }
     sprintf(name, D_00238460, room, a);
     n = gfx_decode_image_dispatch(path, buf, 1, 0);
     if (n > 0) {
-        decode_roster_into_grid8((u16 *)buf, &D_004B9AF0, n, 0xC8, 0);
+        decode_motion_file_8_groups((u16 *)buf, &D_004B9AF0, n, 0xC8, 0);
     }
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void func_001D5100(void) {
 }
 
-/* Empty function. */
+/* Empty function.
+   Both games. */
 void func_001D50F0(void) {
 }
 
-/* Reads the file D_00238490 names for (a, b) into the work buffer and decodes it into D_48C070. */
+/* Reads the file D_00238490 names for (a, b) into the work buffer and decodes it into D_48C070.
+   Both games. */
 void load_demo_bg_motion(s32 a, s32 b) {
     char name[0x80];
-    u8 *buf = (u8 *)D_003065DC[0];
+    u8 *buf = (u8 *)gOptionsWorkMemory[0];
     s32 n;
 
     sprintf(name, D_00238490, a, b);
     n = gfx_decode_image_dispatch(name, buf, 1, 0);
     if (n > 0) {
-        decode_roster_into_grid8((u16 *)buf, (MotionSet *)D_48C070, n, 0xC8, 0);
+        decode_motion_file_8_groups((u16 *)buf, (MotionSet *)D_48C070, n, 0xC8, 0);
     }
 }
 
@@ -698,14 +721,15 @@ typedef struct {
 } PictureModel;
 
 extern PictureModel D_39B740;
-extern Material D_004BEEF0[];
-u16 slot_alloc_bitmap600(void);
+extern Material gMaterials[];
+u16 take_material_slot(void);
 
 /* Reads the model's picture sets from data (a count, then from 0x10 one 8-byte record a set: id, part, number of
    materials, offset of the colours): makes a copy of each listed material with the set's two colours. */
 #ifdef NON_MATCHING
-/* 84 words differ: the original keeps data on the stack and &D_39B740 in a saved register. */
-void func_001DA1F0(u8 *data) {
+/* 84 words differ: the original keeps data on the stack and &D_39B740 in a saved register.
+   File 2 only. */
+void load_model_picture_sets(u8 *data) {
     u8 *rec;
     f32 *col;
     Material *m;
@@ -721,9 +745,10 @@ void func_001DA1F0(u8 *data) {
         if (D_39B740.sets[i].n != 0) {
             col = (f32 *)(data + *(s32 *)(rec + 4));
             for (j = 0; j < D_39B740.sets[i].n; j++, col += 8) {
-                D_39B740.mats[i][j] = slot_alloc_bitmap600();
-                m = &D_004BEEF0[D_39B740.mats[i][j]];
-                *m = D_004BEEF0[D_39B740.slot.ids[*(s32 *)(D_39B740.slot.buf + D_39B740.sets[i].mat * 0x98 + j * 4 + 8)]];
+                D_39B740.mats[i][j] = take_material_slot();
+                m = &gMaterials[D_39B740.mats[i][j]];
+                *m = gMaterials[D_39B740.slot.ids[*(s32 *)(D_39B740.slot.buf + D_39B740.sets[i].mat * 0x98 + j * 4
+                        + 8)]];
                 m->col1[0] = col[0];
                 m->col1[1] = col[1];
                 m->col1[2] = col[2];

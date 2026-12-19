@@ -44,8 +44,8 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 |---|---|
 | `Browser_PostLogin` | Posts the user ID (the one typed in the page's form when it differs from the account's) and the connection ID to the page's address |
 | `SetNextURL` | Makes url the page asked for |
-| `func_0056CFD0` | After the first page failed, goes back to the start address: sends the ids again when it is the session's, else loads it again, and returns 2 |
-| `func_0056D090` | Reads the page's data again and returns 1 when that worked |
+| `return_to_start_address` | After the first page failed, goes back to the start address: sends the ids again when it is the session's, else loads it again, and returns 2 |
+| `retry_page_load` | Reads the page's data again and returns 1 when that worked |
 
 ### [browser_dialog_tables_f2.c](browser_dialog_tables_f2.c)
 
@@ -55,7 +55,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `func_005749A0` | Takes work as the browser's work area: clears it and points the browser's other pointers into it |
+| `Browser_SetWorkArea` | Takes work as the browser's work area: clears it and points the browser's other pointers into it |
 | `BsStrtblGet` | String idx of table kind (2 to 8), or 0 |
 | `Browser_InitHeap` | Sets up the browser's heap in the first 0x1A000 bytes of its work: one list from the first cell to the last |
 | `find_free_browser_arena_desc` | The first unused cell of the browser's heap list |
@@ -99,7 +99,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `ImgCache_Free` | Frees a node of the image cache and its texture |
 | `ImgCache_Clear` | Frees every image of the cache |
 | `BsRouteReloadCheck` | Returns 0 when the current page came from a form post (BTAG_POSTED), as a post is not sent again; else 1 |
-| `func_0056E280` | Clears the form's query |
+| `clear_form_query` | Clears the form's query |
 | `drain_used_browser_decoded_resource` | Frees the used nodes of an image cache list, the least recently used first |
 | `bs_request_set_task_core` | Fills an HttpReq for a request: the URL, the proxy mode and the two proxy URLs, no-cache, the reply buffer and its size, the user names and passwords, POST ... |
 | `BsRequestCancelHtml` | The history moves back to where it was before a page that failed to load |
@@ -118,8 +118,8 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `bs_request_queue_free_node` | Clears a node of the queue that starts at head and moves it to the queue's end, where it is free again |
 | `BsRouteCurrent` | The address of the page shown |
 | `BrowserReq_Page` | Queues the load of the page at \*url |
-| `func_0056E9D0` | Starts a queued page request: resolves its URL against the current page, takes the page cache node and, unless it is cached already, an HTTP request to fill it |
-| `bs_request_set_task_image` | Starts a queued image request, as func_0056E9D0 does a page's; without a cache node it stays queued |
+| `start_page_request` | Starts a queued page request: resolves its URL against the current page, takes the page cache node and, unless it is cached already, an HTTP request to fill it |
+| `bs_request_set_task_image` | Starts a queued image request, as start_page_request does a page's; without a cache node it stays queued |
 | `BrowserReq_UpdateAll` | Runs the request queue for a frame: steps each running request and takes what came of it, and starts the queued ones while an HTTP request is free |
 | `BsRequestCancelAll` | Cancels every request: running ones are told to stop, queued and finished ones fail with result 7 |
 
@@ -127,7 +127,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `BsMemRealloc` | @bug: the old block is freed before its contents are copied |
+| `BsMemRealloc` | Gives block p a new size (rounded up to 16 bytes, and 16 more when it already is): a new block with the old one's contents |
 
 ### [setting_up_the_lists.c](setting_up_the_lists.c)
 
@@ -139,7 +139,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 
 | Function | What it does |
 |---|---|
-| `percent_encode_every_nonzero_source_byte` | Writes every byte of s as %XX to d; returns the length written |
+| `percent_encode_text` | Writes every byte of s as %XX to d; returns the length written |
 | `sjis_pair_to_euc_row_cell` | A double-byte character from Shift-JIS to EUC-JP. File 2 also turns a second byte of 0xA0 into 0xFE of the row before |
 | `euc2sjis_sub` | Converts one double-byte character from EUC-JP to Shift-JIS |
 | `sjis_string_to_euc_in_place` | Converts s from Shift-JIS to EUC-JP in place; half-width katakana become '_' |

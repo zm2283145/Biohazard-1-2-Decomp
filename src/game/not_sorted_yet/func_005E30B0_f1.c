@@ -22,33 +22,34 @@ typedef struct {
     s16 v;
     u8 pad2[0x5E];
 } EnemySetHalf3E;
-extern EnemySet D_0071A030[];
+extern EnemySet gEnemySets[];
 extern EnemySetHalf3E D_0071A06E[];
 void activate_actor_animation_track_banks(DrawObjFull *o);
-void request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(Thing *t, s32 a);
+void AlphaHunter_ChangeMotionNoBlend(Thing *t, s32 a);
 s32 flGetHierarchySI(const f32 *pos, s8 group);
 void Nav_GetNodePos(u8 *route, u8 node);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
 
 /* On its first step resets an enemy with its first motion: white, on the route node nearest to it, its enemy set's
-   bytes set again, the others told; then starts action 7 step 3. */
+   bytes set again, the others told; then starts action 7 step 3.
+   File 1 only. */
 /* match: `switch (act[2]) { default: return; case 0: ... }` gives the original's early-return layout (branch over a
    jump with the epilogue load in its delay slot). */
-void func_005E30B0(Thing *t) {
-    t->unk54A = 5;
-    t->unkBA5 = 1;
-    t->unk32 = 0xFF;
-    t->unkC94 |= 0x209;
+void AlphaHunter_ResetStep(Thing *t) {
+    t->moveFlags = 5;
+    t->noFloor = 1;
+    t->noHitTimer = 0xFF;
+    t->enemyFlags |= 0x209;
     switch (t->act[2]) {
     default:
         return;
     case 0:
         t->act[2]++;
-        t->unkBA3 = 0;
+        t->posture = 0;
         t->visible = 0;
-        D_0071A030[t->set].unk23[1] = D_0071A030[t->set].unk43[0];
-        D_0071A06E[t->set].v = D_0071A030[t->set].unk41 % 8;
-        request_actor_motion_without_blend_or_advance_when_already_current_candidate_005E3FB0(t, 0);
+        gEnemySets[t->set].unk23[1] = gEnemySets[t->set].unk43[0];
+        D_0071A06E[t->set].v = gEnemySets[t->set].startDelay % 8;
+        AlphaHunter_ChangeMotionNoBlend(t, 0);
         activate_actor_animation_track_banks((DrawObjFull *)t);
         FIELD(t, u8, VER(0xC2B, 0xC48)) = 0;
         Nav_GetNodePos(t->unkC44, flGetHierarchySI(t->pos, -1));

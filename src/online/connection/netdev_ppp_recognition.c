@@ -9,7 +9,8 @@ extern u8 PppRecognize;
 extern s16 Ppp_connection_param[8];
 
 /* Moves the PPP connection parameter on (1, 3, 2, 0, then 1 again) after a failed attempt; returns -1 once it is back
-   at PppRecognize, so every value has been tried. */
+   at PppRecognize, so every value has been tried.
+   Both games. */
 // src: MH1 0x00238070
 int _reset_recognize(void) {
     switch (Ppp_connection_param[0]) {

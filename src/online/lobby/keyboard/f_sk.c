@@ -11,10 +11,7 @@
    first written from Monster Hunter's decomp (mh1-xbox, MIT licence: LICENSES/borrowed-mh1.txt), src/main/sk/f_sk.c. */
 #define lpSKey D_0023C050
 #define inp_mask_tbl D_005DF450
-#define key_size_tbl D_005DF490
 #ifdef VERSION_F2
-#define softkey_setup f2_D_005DE100
-#define kbd_wait_timer f2_D_0024B308
 #define kbd_replay_key f2_D_0024B30C
 #define kbd_replay_mods f2_D_0024B310
 #else
@@ -32,8 +29,6 @@
 #else
 #define lit_628_0036E5C0 D_005F2DC0
 #endif
-#define fmt_text D_005FAAA0
-#define fmt_page D_005FAAA8
 #include "common.h"
 #include "capcom/types_4.h"
 #include "netwk_ver.h"
@@ -43,7 +38,7 @@ void *memset(void *, int, int);
 char *strcpy(char *, const char *);
 int strlen(const char *);
 int strncmp(const char *, const char *, int);
-char *strncpy(char *, const char *, int);
+void *strncpy(void *dst, const void *src, u32 n);
 void request_bank12_sound_by_event(s32);
 void request_bank1_sound_no_owner(f32 *pos, s32 id);
 void set_second_font_clut(s32);
@@ -60,8 +55,10 @@ extern u8 dakuten_1257[2];             /* ゛, the voicing mark (dakuten) */
 extern u8 handakuten_1258[2];          /* ゜, the p-sound mark (handakuten) */
 extern char lit_628_0036E5C0[];        /* "　", the full-width space */
 
-/* Sets the input mode (SK_INPUT_*; modes 0 to 3, 5 and 14 are known only by the board they start on): the boards it
-   bars, the board it starts on and what the text accepts (modeFlags, KBD_ACCEPT_*), then shows the palette. */
+/* sk_init_mode: soft keyboard, set up mode.
+   Sets the input mode (SK_INPUT_*; modes 0 to 3, 5 and 14 are known only by the board they start on): the boards it
+   bars, the board it starts on and what the text accepts (modeFlags, KBD_ACCEPT_*), then shows the palette.
+   Both games. */
 void sk_init_mode(u8 mode) {
     lpSKey->inputMode = mode;
     lpSKey->barredBoards = inp_mask_tbl[mode];
@@ -126,8 +123,10 @@ void sk_init_mode(u8 mode) {
 
 #define SK_KANA ((u32)((SoftKeyboard *)0)->kana)    /* the offset of SoftKeyboard.kana */
 
-/* Adds a voicing mark to the kana before the cursor: finds it in a table of pairs (the kana, then the marked kana)
-   and swaps it. Returns 1 when it did. */
+/* dakuten_ck: check voicing mark.
+   Adds a voicing mark to the kana before the cursor: finds it in a table of pairs (the kana, then the marked kana)
+   and swaps it. Returns 1 when it did.
+   Both games. */
 s32 dakuten_ck(char *pairs) {
     s8 *table = (s8 *)pairs;
     s8 *c;
@@ -161,7 +160,9 @@ s32 dakuten_ck(char *pairs) {
 }
 
 
-/* Draws the box of the key under the cursor, scaled by the keyboard's scale, its size by the key's kind. */
+/* disp_keybase: draw key base.
+   Draws the box of the key under the cursor, scaled by the keyboard's scale, its size by the key's kind.
+   Both games. */
 void disp_keybase(s16 y, s32 color, f32 x) {
     SkQuad q;
     SoftKeyboard *w = lpSKey;
@@ -177,13 +178,16 @@ void disp_keybase(s16 y, s32 color, f32 x) {
     emit_scaled_browser_solid_rectangle_packet_with_caller_depth(&q, -0x1C);
 }
 
-/* Picks the layout for the board, then the key under the cursor. */
+/* sk_set_etc_data: soft keyboard, set etc data.
+   Picks the layout for the board, then the key under the cursor.
+   Both games. */
 void sk_set_etc_data() {
     sk_board_ptr_replace();
     sk_get_key_code();
 }
 
-/* Whether a key types a voicing mark: KBD_MARK_DAKUTEN for ゛, KBD_MARK_HANDAKUTEN for ゜, 0 for any other. */
+/* Whether a key types a voicing mark: KBD_MARK_DAKUTEN for ゛, KBD_MARK_HANDAKUTEN for ゜, 0 for any other.
+   Both games. */
 s32 dakuten_ck_sub(u8 *key) {
     u8 c = ((KbdKey *)key)->ch.b[1];
 
@@ -196,23 +200,29 @@ s32 dakuten_ck_sub(u8 *key) {
     return 0;
 }
 
-/* Adds the dakuten (゛) to the kana before the cursor; 1 when it did. */
+/* dakuten_ck_ten: voicing mark check ten.
+   Adds the dakuten (゛) to the kana before the cursor; 1 when it did.
+   Both games. */
 s32 dakuten_ck_ten(void) {
     return dakuten_ck(ten_moji);
 }
 
-/* Adds the handakuten (゜) to the kana before the cursor; 1 when it did. */
+/* dakuten_ck_han: voicing mark check half-width.
+   Adds the handakuten (゜) to the kana before the cursor; 1 when it did.
+   Both games. */
 s32 dakuten_ck_han(void) {
     return dakuten_ck(maru_moji);
 }
 
-/* True while the keyboard is open. */
+/* True while the keyboard is open.
+   Both games. */
 s8 SoftKeyboard_alive_check(void) {
     return lpSKey->open;
 }
 
 /* Closes the keyboard, cancelling the entry, and keeps the lobby's system menu from taking the same button press
-   (Lb_eat_to_eat). */
+   (Lb_eat_to_eat).
+   Both games. */
 void SoftKeyboard_exit(void) {
     if (SoftKeyboard_alive_check() != 0) {
         sk_kbd_act_kill();
@@ -223,42 +233,53 @@ void SoftKeyboard_exit(void) {
     }
 }
 
-/* Places the keyboard on the screen. */
+/* Places the keyboard on the screen.
+   Both games. */
 void SoftKeyboard_pos_set(f32 x, s16 y) {
     lpSKey->x = x;
     lpSKey->y = y;
 }
 
-/* Gives the keyboard to the pad: SoftKeyboard_move calls it on the first pad press after the USB keyboard was used,
-   and the key cursor comes back onto the grid. */
+/* sk_skb_exec: run soft keyboard.
+   Gives the keyboard to the pad: SoftKeyboard_move calls it on the first pad press after the USB keyboard was used,
+   and the key cursor comes back onto the grid.
+   Both games. */
 void sk_skb_exec(void) {
     lpSKey->skbActive = 1;
     lpSKey->offGrid = 0;
 }
 
-/* Gives the keyboard to the USB keyboard: hk_kbd_input calls it on a USB key press, and the key cursor leaves the
-   grid. While it is so, sk_cmd_input types the USB key instead of the on-screen key. */
+/* sk_skb_kill: remove soft keyboard.
+   Gives the keyboard to the USB keyboard: hk_kbd_input calls it on a USB key press, and the key cursor leaves the
+   grid. While it is so, sk_cmd_input types the USB key instead of the on-screen key.
+   Both games. */
 void sk_skb_kill() {
     lpSKey->skbActive = 0;
     lpSKey->offGrid = 1;
 }
 
-/* Marks the keyboard open. */
+/* Marks the keyboard open.
+   Both games. */
 void sk_kbd_act_exec(void) {
     lpSKey->open = 1;
 }
 
-/* Marks the keyboard closed. */
+/* Marks the keyboard closed.
+   Both games. */
 void sk_kbd_act_kill() {
     lpSKey->open = 0;
 }
 
-/* Sets the palette to the one the board belongs to. */
+/* sk_disp_palette_set: soft keyboard, draw palette set.
+   Sets the palette to the one the board belongs to.
+   Both games. */
 void sk_disp_palette_set(void) {
     lpSKey->mode = disp_plt_tbl_1413[lpSKey->board];
 }
 
-/* On the free-key and fixed-phrase palettes, puts the key cursor where the palette starts. */
+/* sk_palette_cursor_set: soft keyboard, set palette cursor.
+   On the free-key and fixed-phrase palettes, puts the key cursor where the palette starts.
+   Both games. */
 void sk_palette_cursor_set(void) {
     u8 palette = lpSKey->mode;
 
@@ -274,8 +295,10 @@ set:
     }
 }
 
-/* Switches the board to its twin (daisyo: big and small): small and big kana, or small letters and capitals
-   (sk_daisyo_check, KBD_SET_SHIFTED), keeping the key cursor where it is; the refusal sound when it has none. */
+/* sk_daisyo_chg: soft keyboard, change big and small.
+   Switches the board to its twin (daisyo: big and small): small and big kana, or small letters and capitals
+   (sk_daisyo_check, KBD_SET_SHIFTED), keeping the key cursor where it is; the refusal sound when it has none.
+   Both games. */
 void sk_daisyo_chg(void) {
     int se = 5;
     s8 twin = sk_daisyo_check(lpSKey->board);
@@ -307,7 +330,8 @@ extern u8 kbd_replay_mods;
 s32 sceUsbKbSetRepeat(s32, s32, s32);
 
 /* Opens the keyboard for a kind of entry and an input mode, with the longest text allowed and the text to start
-   with; resets everything else. */
+   with; resets everything else.
+   File 2 only. */
 void SoftKeyboard_set(int type, u8 mode, u16 maxLen, char *text) {
     /* match: the entry's offset stays in a register, which sk_kbd_act_kill is handed and never reads */
     int o = type * sizeof(SoftKeyboardSetup);
@@ -372,7 +396,8 @@ void SoftKeyboard_set(int type, u8 mode, u16 maxLen, char *text) {
 }
 #else
 /* Opens the keyboard for a kind of entry and an input mode, with the longest text allowed and the text to start
-   with; resets everything else. */
+   with; resets everything else.
+   File 1 only. */
 void SoftKeyboard_set(int type, u8 mode, u16 maxLen, char *text) {
     /* match: the entry's offset stays in a register, which sk_kbd_act_kill is handed and never reads */
     int o = type * sizeof(SoftKeyboardSetup);
@@ -478,7 +503,8 @@ void kbd_plt1_move(key) KbdKey *key; {
 /* The pad's direction buttons (keys, with key repeat): on the key grid, move the key cursor (off the grid past the
    top or bottom row); while converting, Up and Down step through the candidates and Left and Right make the clause
    shorter or longer (hk_key_l_cursor, hk_key_r_cursor), or with the clause button held (in held) move between the
-   clauses; off the grid, Up and Down come back onto it, Left and Right move along the text. */
+   clauses; off the grid, Up and Down come back onto it, Left and Right move along the text.
+   File 1 only. */
 void sk_cursor_mv(s32 keys, s32 held) {
     s8 cur = lpSKey->keyIdx;
 
@@ -568,8 +594,10 @@ void sk_cursor_mv(s32 keys, s32 held) {
    conversion (cmd_kakutei_all). The full-width space goes into the text when nothing is typed and enters the
    conversion while converting; otherwise it is ignored. In a name, the keys names may not use are refused
    (yn_mask_char_check); File 2 also refuses the percent-sign key in input modes 1, 2 and 5. */
+// sk_moji_input: soft keyboard, input text character.
 //! @bug sk_moji_input reads `added` without setting it when a voicing mark is joined or a key enters the conversion.
 //! The cursor blink then resets or not by whatever the register held. The same in both games.
+// File 2 only.
 void sk_moji_input(u8 *key) {
     char buf[4];
     s32 n;
@@ -665,8 +693,10 @@ done:
    joins its mark to the kana before the cursor, and enters nothing when it does; any other key only enters the
    conversion (cmd_kakutei_all). The full-width space goes into the text when nothing is typed; otherwise it is
    ignored. In a name, the keys names may not use are refused (yn_mask_char_check). */
+// sk_moji_input: soft keyboard, input text character.
 //! @bug sk_moji_input reads `added` without setting it when a voicing mark is joined or a key enters the conversion.
 //! The cursor blink then resets or not by whatever the register held. The same in both games.
+// File 1 only.
 void sk_moji_input(u8 *key) {
     char buf[4];
     s32 n;
@@ -752,7 +782,8 @@ void sceUsbKbClearRbuf(s32);
 /* Runs the keyboard for one frame: the USB keyboard, then the pad (held: the buttons held; pressed: those newly
    pressed). Returns 1 when the player enters the text (copied to out), -1 when they cancel, 0 while the keyboard stays
    open. A chat line (SK_INPUT_CHAT) copies the text to out on Enter, clears it and stays open, returning 0; a cancel
-   still returns -1. */
+   still returns -1.
+   File 2 only. */
 s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
     s32 k;
     s32 f;
@@ -815,7 +846,7 @@ s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
                         if (f != 0) {
                             sk_cmd_input();
                         } else {
-                            sk_henkan_sub(c, f, c);
+                            handle_convert_key(c, f, c);
                         }
                         break;
                     case KBD_CMD_SUBMIT:
@@ -891,7 +922,8 @@ s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
 /* Runs the keyboard for one frame: the USB keyboard, then the pad (held: the buttons held; pressed: those newly
    pressed). Returns 1 when the player enters the text (copied to out), -1 when they cancel, 0 while the keyboard stays
    open. A chat line (SK_INPUT_CHAT) copies the text to out on Enter, clears it and stays open; it returns 0 after
-   Enter and after a cancel alike. */
+   Enter and after a cancel alike.
+   File 1 only. */
 s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
     s32 k;
     u8 f;
@@ -941,7 +973,7 @@ s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
                             /* match: no argument written; a0 already holds c from the branch's delay slot */
                             sk_cmd_input();
                         } else {
-                            sk_henkan_sub(c, f, c);
+                            handle_convert_key(c, f, c);
                         }
                         break;
                     case KBD_CMD_SUBMIT:
@@ -1007,7 +1039,6 @@ s8 SoftKeyboard_move(char *out, s32 held, s32 pressed) {
 }
 #endif
 
-extern char kouhogun[3][0x100];     /* the three candidates shown */
 extern char fmt_text[];             /* "%s" */
 extern char fmt_page[];             /* "%d/%d" */
 void set_font_glyph_sizes(s32, s32);
@@ -1017,7 +1048,8 @@ void set_active_font_draw_order_second_entry(s32);
 void draw_formatted_default_font_text(char *, ...);
 int sprintf(char *, const char *, ...);
 
-/* Draws the kanji candidate box while converting: three candidates, the chosen one in colour, and "n/total". */
+/* Draws the kanji candidate box while converting: three candidates, the chosen one in colour, and "n/total".
+   Both games. */
 void kbd_Disp_KouhoGun(f32 x, f32 y) {
     SkQuad rc;
     char buf[0x80];
@@ -1064,7 +1096,7 @@ void kbd_Disp_KouhoGun(f32 x, f32 y) {
             }
             set_active_font_cursor_xy_second_entry(tx, (s16)(26.0f + (20.0f * (f32)i + y)));
             set_active_font_draw_order_second_entry(-0x18);
-            draw_formatted_default_font_text(fmt_text, kouhogun[i]);
+            draw_formatted_default_font_text(fmt_text, (char *)kouhogun + i * CAND_LINE_SIZE);
         }
         set_second_font_clut(0);
         ui_draw_set_color(0);

@@ -486,7 +486,7 @@ Drafts that do not match the game yet: `CngSessionStart_online`.
 
 | Function | What it does |
 |---|---|
-| `func_0034C200` | Waits for the DMA to end, runs func_001B9140(1) and empties the list of textures in video memory |
+| `flush_dma_and_frames` | Waits for the DMA to end, runs Frame_RunSystemFrames(1) and empties the list of textures in video memory |
 
 ### [online_library_address.c](online_library_address.c)
 

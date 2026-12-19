@@ -846,8 +846,8 @@ ASM_GAME_TABLES = {
     "f1.game": {"Player_RoomStartOther", "classify_actor_action_A2",
                 "place_actor_from_last_matching_category_one_scene_record_candidate"},
     "f1.netwk": {"TopInfo_StepNotice"},
-    "f2.game": {"func_005E4A60", "update_saved_target_band"},
-    "f2.netwk": {"func_005A9690"},
+    "f2.game": {"Enemy30_CheckSavedPose", "update_saved_target_band"},
+    "f2.netwk": {"ConnectionEnded_RunLeaveSteps"},
 }
 
 

@@ -26,7 +26,7 @@ typedef struct {
     s32 unk58[10];
 } NbdBundleHeader;
 
-extern u8 *D_003065DC[];        /* (Options.unk4C) work memory */
+extern u8 *gOptionsWorkMemory[];        /* (Options.unk4C) work memory */
 extern u8 *D_00306640[];        /* (Options) */
 extern u8 *D_0023BCD0;
 extern char gPlayerHpNbdFmt[];   /* "%sPL\\HP%02d.NBD" */
@@ -35,15 +35,15 @@ extern char gNpcNbdFmt[];   /* "%sNPC\\N%02d.NBD" */
 extern char gNpcNbdShortFmt[];   /* "%sNPC\\N%d.NBD" */
 extern char gPlayerNbdFmt[];   /* "%sPL\\P%02d_%02d.NBD" */
 extern char gPlayerExtraNbdFmt[];   /* "%sPL\\EP%02d_%02d.NBD" */
-extern Slot1468 D_0047F4D0[];
+extern Slot1468 gCharacterModelSlots[];
 extern u8 D_003BB520[][0x824];
 void lz_decompress_halfwords(void *src, void *dst);
 s32 register_texture_bytes(u32 tim, s32 id);
 void set_current_asset_registry_key(s32 base);
 void flCompact(void);
 void flMemcpy(void *dst, void *src, s32 size);
-void prepare_actor_main_model_record(DrawObjFull *obj, u8 kind, u8 costume);
-void prepare_area_member_update_aux(DrawObjFull *obj, u8 kind);
+void load_character_model(DrawObjFull *obj, u8 kind, u8 costume);
+void reserve_held_item_model_slot(DrawObjFull *obj, u8 kind);
 s32 build_model_from_raw_sections(Slot1468 *m, s32 mode, void *model, void *motion, s16 *tex);
 void func_638C00(DrawObjFull *obj, u8 kind); /* the game overlay's initialize_or_restore_actor_slot_models */
 void load_actor_nbd_textures_and_model(s32 slot, DrawObjFull *obj);
@@ -85,12 +85,13 @@ void load_room_nbd_bundle(u8 room, u8 a, u8 b);
 void load_nbd_texture_bundle(const char *name, s16 *ids, s32 base);
 
 /* Loads a room's bundle: its textures into the next of the two key ranges, its model, and its object
-   model if it has one. */
+   model if it has one.
+   Both games. */
 void load_room_nbd_bundle(u8 room, u8 a, u8 b) {
     s32 i;
     Slot1468 *m;
     Slot1468 *om;
-    u8 *buf = (u8 *)D_00306590.unk4C;
+    u8 *buf = (u8 *)gOptions.workMemory;
     u8 *packed;
     u8 *out;
     s32 *list;
@@ -105,7 +106,7 @@ void load_room_nbd_bundle(u8 room, u8 a, u8 b) {
     }
     memcpy(&hdr, buf, sizeof(hdr));
     D_0023BE2C ^= 1;
-    packed = (u8 *)(D_00306590.unk4C + 0x180000);
+    packed = (u8 *)(gOptions.workMemory + 0x180000);
     out = (u8 *)((s32)packed + 0xC0000);
     list = (s32 *)(buf + hdr.tex);
     n = *list++;
@@ -143,7 +144,8 @@ void load_room_nbd_bundle(u8 room, u8 a, u8 b) {
 }
 
 /* A character's model file (the release: *.NBD in ROMDATA.AFS): its textures (LZ packed, ids
-   0x1000 + 8 * kind, 0x1100 for the high detail), model, motion and what it holds. */
+   0x1000 + 8 * kind, 0x1100 for the high detail), model, motion and what it holds.
+   Both games. */
 void load_actor_nbd_textures_and_model(s32 slot, DrawObjFull *obj) {
     NbdBundleHeader hdr;
     char name[256];
@@ -165,14 +167,14 @@ void load_actor_nbd_textures_and_model(s32 slot, DrawObjFull *obj) {
         ((Slot1468 *)obj->model)->unk1460 = NULL;
         ((Slot1468 *)obj->model)->unk1464 = NULL;
     }
-    buf = D_003065DC[0];
-    if (obj->unkBB4 != 0) {
-        switch (obj->unk54D) {
+    buf = gOptionsWorkMemory[0];
+    if (obj->npcModel != 0) {
+        switch (obj->form) {
         case 1:
-            sprintf(name, gPlayerHpNbdFmt, gCommonFolder, obj->unkB98);
+            sprintf(name, gPlayerHpNbdFmt, gCommonFolder, obj->character);
             break;
         default:
-            n = obj->unkBB4 - 1;
+            n = obj->npcModel - 1;
             if (n < 10) {
                 sprintf(name, gNpcNbdFmt, gCommonFolder, n);
             } else {
@@ -181,15 +183,15 @@ void load_actor_nbd_textures_and_model(s32 slot, DrawObjFull *obj) {
             break;
         }
     } else {
-        switch (obj->unk54D) {
+        switch (obj->form) {
         case 1:
-            sprintf(name, gPlayerHpNbdFmt, gCommonFolder, obj->unkB98);
+            sprintf(name, gPlayerHpNbdFmt, gCommonFolder, obj->character);
             break;
         case 0:
-            sprintf(name, gPlayerNbdFmt, gCommonFolder, obj->unkB98, obj->costume);
+            sprintf(name, gPlayerNbdFmt, gCommonFolder, obj->character, obj->costume);
             break;
         default:
-            sprintf(name, gPlayerExtraNbdFmt, gCommonFolder, obj->unkB98, obj->costume);
+            sprintf(name, gPlayerExtraNbdFmt, gCommonFolder, obj->character, obj->costume);
             break;
         }
     }
@@ -197,7 +199,7 @@ void load_actor_nbd_textures_and_model(s32 slot, DrawObjFull *obj) {
         return;
     }
     memcpy(&hdr, buf, sizeof(hdr));
-    if (obj->unk54D == 1) {
+    if (obj->form == 1) {
         id = slot * 8 + 0x1100;
     } else {
         id = slot * 8 + 0x1000;
@@ -210,7 +212,7 @@ void load_actor_nbd_textures_and_model(s32 slot, DrawObjFull *obj) {
     }
     p = buf + tex;
     /* match: the (u32) sums keep the original's add order */
-    out = (u8 *)((u32)D_003065DC[0] + 0x180000);
+    out = (u8 *)((u32)gOptionsWorkMemory[0] + 0x180000);
     for (i = 0; i < ntex; i++) {
         size = *(s32 *)p;
         lz_decompress_halfwords(p + 4, out);
@@ -228,11 +230,11 @@ void load_actor_nbd_textures_and_model(s32 slot, DrawObjFull *obj) {
     if (*motion == 0) {
         return;
     }
-    prepare_actor_main_model_record(obj, obj->unkB98, obj->costume);
-    build_model_from_raw_sections(&D_0047F4D0[obj->kind], 2, buf + *model, buf + *motion, NULL);
+    load_character_model(obj, obj->character, obj->costume);
+    build_model_from_raw_sections(&gCharacterModelSlots[obj->kind], 2, buf + *model, buf + *motion, NULL);
     flCompact();
-    func_638C00(obj, obj->unkB98);
-    if (obj->unkBB4 != 0) {
+    func_638C00(obj, obj->character);
+    if (obj->npcModel != 0) {
         return;
     }
     D_0023BCD0 = D_00306640[0];
@@ -245,8 +247,8 @@ void load_actor_nbd_textures_and_model(s32 slot, DrawObjFull *obj) {
             ((Slot1468 *)obj->model)->unk1464 = p + 0x74;
         }
     }
-    if (obj->unk54D == 1 && hdr.held != 0) {
-        prepare_area_member_update_aux(obj, obj->unkB98);
+    if (obj->form == 1 && hdr.held != 0) {
+        reserve_held_item_model_slot(obj, obj->character);
         held = D_003BB520[obj->kind];
         if (*(s8 *)held == 1) {
             build_model_from_raw_sections((Slot1468 *)(held + 4), 2, buf + hdr.held, NULL, NULL);
@@ -269,7 +271,8 @@ typedef struct {
 
 /* Loads the NBD bundle NAME.NBD (from the room archive with flag 0x10000, else from COMMON\ in ROMDATA.AFS), or with
    no name the bundle of entry id, then takes in its textures and model. */
-/* 107 differ: the original keeps name in a0 and places the indexed branch right after the name test */
+/* 107 differ: the original keeps name in a0 and places the indexed branch right after the name test
+   Both games. */
 #ifdef NON_MATCHING
 // src: PAL-SERVER 0x001A1750 GUESS (confidence: medium)
 void load_nbd_bundle_by_name(const char *name, Slot1468 *m, s32 id, u32 flags) {
@@ -284,7 +287,7 @@ void load_nbd_bundle_by_name(const char *name, Slot1468 *m, s32 id, u32 flags) {
     s32 i;
     s32 ntex;
 
-    buf = D_003065DC[0];
+    buf = gOptionsWorkMemory[0];
     if (name != NULL) {
         if (id == -1) {
             return;
@@ -332,7 +335,7 @@ void load_nbd_bundle_by_name(const char *name, Slot1468 *m, s32 id, u32 flags) {
         return;
     }
     p = buf + hdr.tex;
-    out = D_003065DC[0] + 0x180000;
+    out = gOptionsWorkMemory[0] + 0x180000;
     ntex = hdr.ntex;
     for (i = 0; i < ntex; i++) {
         size = *(s32 *)p;
@@ -361,7 +364,8 @@ typedef struct {
 #pragma push
 #pragma optimization_level 4 /* match: only level 4 gives this function's code */
 /* The pictures of COMMON\name.NBD as textures from base; ids gets their ids (up to 7, -1
-   ends). */
+   ends).
+   Both games. */
 void load_nbd_texture_bundle(const char *name, s16 *ids, s32 base) {
     NbdTexHeader hdr;
     char path[256];
@@ -379,7 +383,7 @@ void load_nbd_texture_bundle(const char *name, s16 *ids, s32 base) {
     if (base == -1) {
         return;
     }
-    buf = (u8 *)D_00306590.unk4C;
+    buf = (u8 *)gOptions.workMemory;
     sprintf(path, gNbdPathFmt, gCommonFolder, name);
     if (read_default_archive_member(path, buf) > 0) {
         memcpy(&hdr, buf, 0x30);
@@ -389,7 +393,7 @@ void load_nbd_texture_bundle(const char *name, s16 *ids, s32 base) {
             return;
         }
         p = buf + hdr.off;
-        tim = (u8 *)(D_00306590.unk4C + 0x180000);
+        tim = (u8 *)(gOptions.workMemory + 0x180000);
         for (i = 0; i < base; i++) {
             s32 *id = (s32 *)(tim + 8);
 
@@ -412,7 +416,8 @@ void load_nbd_texture_bundle(const char *name, s16 *ids, s32 base) {
 #pragma push
 #pragma optimization_level 4 /* match: only level 4 gives this function's code */
 /* A model from COMMON\name.NBD (textures from id): its parts unless flags & 0x7F < 2, its motion
-   when asked (and not flags & 0x80). */
+   when asked (and not flags & 0x80).
+   Both games. */
 void load_nbd_model_sections(const char *name, Slot1468 *m, s16 *tex, s32 id, s32 mode, u32 flags, s32 motion) {
     s32 hdr[12];        /* match: the header as words ([5] the model, [9] the motion); as NbdHeadShort three
                            stack offsets differ (tried) */
@@ -422,7 +427,7 @@ void load_nbd_model_sections(const char *name, Slot1468 *m, s16 *tex, s32 id, s3
     if (id == -1) {
         return;
     }
-    buf = (u8 *)D_00306590.unk4C;
+    buf = (u8 *)gOptions.workMemory;
     sprintf(path, gNbdPathFmt, gCommonFolder, name);
     if (read_default_archive_member(path, buf) <= 0) {
         return;
@@ -441,14 +446,15 @@ void load_nbd_model_sections(const char *name, Slot1468 *m, s16 *tex, s32 id, s3
         flCompact();
     }
     if (motion != 0 && !(flags & 0x80) && hdr[9] != 0) {
-        model_load_dispatch_by_id(id, m, buf + hdr[9]);
+        load_model_motion_by_id(id, m, buf + hdr[9]);
     }
 }
 #pragma pop
 
 #pragma push
 #pragma optimization_level 4 /* match: only level 4 gives this function's code */
-/* Sets up the model of an NBD file already in memory (no motion). */
+/* Sets up the model of an NBD file already in memory (no motion).
+   Both games. */
 void build_model_from_nbd_header(Slot1468 *m, void *buf, u8 mode, s16 *tex) {
     u8 *data;
     NbdBundleHeader hdr;

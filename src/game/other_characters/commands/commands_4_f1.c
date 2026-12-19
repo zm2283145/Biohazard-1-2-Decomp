@@ -16,7 +16,8 @@ typedef struct {
     u8 padFB9[0x1124 - 0xFB9];
     Vec3 goal;
 } GoalView;
-/* Walks the NPC to a fixed position and, once it is within 50 units, moves the room script on. */
+/* Walks the NPC to a fixed position and, once it is within 50 units, moves the room script on.
+   File 1 only. */
 void approach_scenario29_fixed_position(Thing *t) {
     GoalView *g = (GoalView *)t;
     Vec3 v;

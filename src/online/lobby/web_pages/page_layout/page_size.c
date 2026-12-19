@@ -11,18 +11,20 @@
 #include "capcom/html.h"
 #include "netwk_browser.h"
 
-void UpdateEndpoint(s32 x, s32 y);
+void grow_page_size(s32 x, s32 y);
 
-/* Grows the page to reach x, y. */
+/* Grows the page to reach x, y.
+   Both games. */
 // src: MH1 0x005E2A20
-void stockDrawEndpoint(s32 x, s32 y) {
-    UpdateEndpoint(x & 0xFFFF, y & 0xFFFF);
+void grow_page_size_to_u16(s32 x, s32 y) {
+    grow_page_size(x & 0xFFFF, y & 0xFFFF);
 }
 
 /* Grows the page to reach x, y, and works out the scroll bars' scale; a page larger than the view gets the bar of that
-   direction. */
+   direction.
+   Both games. */
 // src: MH1 0x005E2C00
-void UpdateEndpoint(s32 x, s32 y) {
+void grow_page_size(s32 x, s32 y) {
     if (gBrowserState->pageH < y) {
         gBrowserState->pageH = y;
         gBrowserState->vThumbLen = 0x20490 / gBrowserState->pageH;
@@ -39,7 +41,8 @@ void UpdateEndpoint(s32 x, s32 y) {
     }
 }
 
-/* True for a page whose <CSV> block holds the lobby's data, which draws no form fields. */
+/* True for a page whose <CSV> block holds the lobby's data, which draws no form fields.
+   Both games. */
 s32 Page_IsDataPage(void) {
     switch (gBrowserState->pageMode) {
     case CSV_KIND_SESSION:
@@ -52,7 +55,8 @@ s32 Page_IsDataPage(void) {
 }
 
 /* Sets the page's margins: wide ones at the top and bottom for a page with a front label, else by its style flags. A
-   page with a label, a vertical scroll bar and scroll 1 (both from <GAME-STYLE>) also sets unk68E81. */
+   page with a label, a vertical scroll bar and scroll 1 (both from <GAME-STYLE>) also sets dlgHScrollState.
+   Both games. */
 void Page_SetMargins(u8 frontLabel, u8 scroll) {
     gBrowserState->marginTop = 0x10;
     gBrowserState->marginBottom = 0x10;
@@ -64,7 +68,7 @@ void Page_SetMargins(u8 frontLabel, u8 scroll) {
         gBrowserState->marginLeft = 0x14;
         gBrowserState->marginRight = 0x14;
         if ((gBrowserState->style & PAGE_STYLE_VSCROLL) >> 1 && scroll == 1) {
-            D_0023C08C->unk68E81 = 1;
+            D_0023C08C->dlgHScrollState = 1;
         }
     } else if (gBrowserState->style & PAGE_STYLE_POINTER) {
         if ((gBrowserState->style & PAGE_STYLE_VSCROLL) >> 1) {

@@ -10,8 +10,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [command_steps/](command_steps) | Steps of the commands of computer-run characters | 37 |
-| [commands/](commands) | Command states of computer-run characters | 55 |
+| [command_steps/](command_steps) | Steps of the commands of computer-run characters | 38 |
+| [commands/](commands) | Command states of computer-run characters | 99 |
 | [scripted_jobs/](scripted_jobs) | Scripted jobs of computer-run characters | 53 |
 
 ## Files here
@@ -22,7 +22,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `func_00559620` | Runs the job's handler for its kind; offline (is_idle) the partners' jobs have a table of their own |
+| `func_00559620` | Runs the job's handler for its kind; offline (is_session_offline) the partners' jobs have a table of their own |
 | `func_00601D80` | Ends in action 1 step 0x6E. An offline partner waits out the timer at 0x12; a player waits for flag 0x20 in the buttons pressed, and any press sets byte 0xD14 ... |
 | `func_006A07D0` | Per-frame update of an NPC: the handler of its state, its common resources and pose, then the messages about it |
 | `func_006A09A0` | Shows the actor, sets its state to 2 and steps its retry sequence |

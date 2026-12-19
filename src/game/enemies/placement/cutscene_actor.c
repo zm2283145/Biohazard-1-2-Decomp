@@ -4,8 +4,10 @@
 #include "enemy_placement.h"
 
 /* Runs an actor owned by a cutscene: shows it on step 1, switches to action 0x23 when flagged, steps its scripted
-   translation and yaw over moveFrames, and advances its motion matrix. */
-void CutsceneActor_Update(CutsceneActor *a) {
+   translation and yaw over moveFrames, and advances its motion matrix.
+   File 1 only. */
+#ifdef VERSION_F1
+void ScriptedEnemy_Update(CutsceneActor *a) {
     f32 mat[16];
     f32 moved[3];
     f32 step[3];
@@ -15,7 +17,7 @@ void CutsceneActor_Update(CutsceneActor *a) {
         return;
     }
 #else
-    if ((s8)D_0048BF60.unk28 == 0) {
+    if ((s8)gGame.unk28 == 0) {
         return;
     }
 #endif
@@ -68,3 +70,4 @@ void CutsceneActor_Update(CutsceneActor *a) {
         break;
     }
 }
+#endif

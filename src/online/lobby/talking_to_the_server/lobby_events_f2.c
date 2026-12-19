@@ -14,9 +14,9 @@ typedef struct {
     char name[0x14];                /* 0x2E74 */
     u8 data[0xF0];                  /* 0x2E88 */
 } F2RoomAt;
-#define F2_ROOM(i) ((F2RoomAt *)(D_0062E230 + (i) * 0x3A8))
+#define F2_ROOM(i) ((F2RoomAt *)(gNetFront + (i) * 0x3A8))
 
-extern s8 D_0062E230[];
+extern s8 gNetFront[];
 extern s8 D_0062EB7E[];
 extern char D_0063194C[], D_00631954[];
 extern u8 D_00631968[];
@@ -26,7 +26,7 @@ int strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
 void *memset(void *, int, unsigned int);
 void *memcpy(void *, const void *, unsigned int);
-void func_0055B230(u32, s32);
+int cnLBS_Set_RoomProperty(int property, int cb);
 
 /* a received message as cnLBS_Get_RecvMessage fills it */
 typedef struct {
@@ -60,7 +60,8 @@ void cnLBS_Get_ChatMessage(F2Chat *);
 void func_005A31F0(char *, char *, char *, s32, s32, s32, s32);
 
 /* Shows a pushed chat line unless its kind does not belong on the screen: on screen 4 only a line of kind 4 from one
-   of the four listed players. */
+   of the four listed players.
+   File 2 only. */
 void func_0054C9F0(NetResult res) {
     F2Chat m;
     s32 i;
@@ -69,7 +70,7 @@ void func_0054C9F0(NetResult res) {
     cnLBS_Get_ChatMessage(&m);
     kind = m.kind;
     if (kind != 0) {
-        if (D_0062E230[0] == 4) {
+        if (gNetFront[0] == 4) {
             if ((u8)kind != 4) {
                 return;
             }
@@ -89,8 +90,10 @@ show:
 
 /* A message from another player: unless the sender is in D_008B5440, moves the kept message lines down one (up to
    8), puts the new one first and plays the arrival sound. D_008B5440 holds up to 30 senders whose messages are not
-   kept; the player adds a message's sender to it after a yes/no question (func_00542EB0, called from name_entry_f2.c),
-   so it works as a block list. */
+   kept; the player adds a message's sender to it after a yes/no question (add_name_to_first_free_slot, called from
+   name_entry_f2.c),
+   so it works as a block list.
+   File 2 only. */
 void func_0054CAC0(NetResult res) {
     F2Recv m;
     s32 j;
@@ -100,7 +103,7 @@ void func_0054CAC0(NetResult res) {
     cnLBS_Get_RecvMessage(m.id, m.name, m.text);
     if (find_first_name_row(D_008B5440, 0x1E, m.id) == -1) {
         for (j = 6, i = 7; i > 0; i--, j--) {
-            ((NetF2Work *)D_0062E230)->line[i] = ((NetF2Work *)D_0062E230)->line[j];
+            ((NetF2Work *)gNetFront)->line[i] = ((NetF2Work *)gNetFront)->line[j];
         }
         strncpy(D_0062EBB4 + 1, m.id, 8);
         strncpy(D_0062E7C3, m.name, 0x10);
@@ -117,14 +120,15 @@ void func_0054CAC0(NetResult res) {
     }
 }
 
-/* A player left: drops them from the four member slots, moves the others up and clears the last. */
+/* A player left: drops them from the four member slots, moves the others up and clears the last.
+   File 2 only. */
 void func_0054D2D0(NetResult res) {
     char id[0x110];
     s32 i;
     s32 j;
     u32 flags;
 
-    if (D_0062E230[0] == 4 || D_0062E230[0] == 0xE) {
+    if (gNetFront[0] == 4 || gNetFront[0] == 0xE) {
         cnLBS_Get_RoomLeaveUser(id);
         for (i = 0; i < 4; i++) {
             F2RoomAt *r = F2_ROOM(i);
@@ -148,9 +152,9 @@ void func_0054D2D0(NetResult res) {
         memset(D_00631954, 0, 0x10);
         memset(D_00631968, 0, 0xF0);
         flags = 0;
-        if (D_0062E230[0] == 0xE && D_0062EB7E[0] != 0) {
-            flags |= D_00306590.unk10[1] == 2 ? 0x20000 : 0x10000;
-            func_0055B230(flags, 0);
+        if (gNetFront[0] == 0xE && D_0062EB7E[0] != 0) {
+            flags |= gOptions.unk10[1] == 2 ? 0x20000 : 0x10000;
+            cnLBS_Set_RoomProperty(flags, 0);
         }
     }
 }
@@ -158,7 +162,8 @@ void func_0054D2D0(NetResult res) {
 extern s32 D_003065F4[];
 
 /* A member leaving the room (screen 0xC): removes it from the room's member list and from the 0x820-byte records at
-   0xC3048 of the data D_003065F4 points to, closing the gap. */
+   0xC3048 of the data D_003065F4 points to, closing the gap.
+   File 2 only. */
 void func_0054E9D0(NetResult res) {
     char id[0x110];
     s32 i;
@@ -166,7 +171,7 @@ void func_0054E9D0(NetResult res) {
     u8 *p;
     u8 *q;
 
-    if (D_0062E230[0] == 0xC) {
+    if (gNetFront[0] == 0xC) {
         cnLBS_Get_RoomLeaveUser(id);
         for (i = 0; i < 4; i++) {
             F2RoomAt *r = F2_ROOM(i);

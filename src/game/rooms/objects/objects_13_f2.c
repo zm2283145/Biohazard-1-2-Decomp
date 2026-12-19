@@ -61,7 +61,7 @@ extern u8 D_00470BB0[];
 GridObject *RoomObj_FindById(s8 id);
 u8 resolve_resource_byte_id_table32(u8 model);
 void unbind_model_slot_and_clear_external_pose_pointer(u8 n);
-void func_00590CC0(s32 h);
+s32 Zone_Free();
 s32 ItemObj_Free(void *o);
 void RoomObj_AddAllCollision(void);
 
@@ -75,9 +75,10 @@ typedef struct {
     u8 unk28;
     u8 unk29[0x17];
 } Slot40;
-extern Slot40 D_00395720[16];
+extern Slot40 gRoomObjects[16];
 
-/* Builds the four corners of a grid object's footprint, turned by its heading, as map coordinates. */
+/* Builds the four corners of a grid object's footprint, turned by its heading, as map coordinates.
+   File 2 only. */
 void build_grid_object_quad(QuadObject *obj, MapPoint *out) {
     f32 offset[3];
     f32 pos[3];
@@ -109,7 +110,8 @@ void build_grid_object_quad(QuadObject *obj, MapPoint *out) {
     }
 }
 
-/* Switches a grid object off, frees its model and sounds, and rebuilds the room's collision. */
+/* Switches a grid object off, frees its model and sounds, and rebuilds the room's collision.
+   File 2 only. */
 void disable_grid_object(s8 id) {
     GridObject *obj;
     u8 slot;
@@ -128,13 +130,13 @@ void disable_grid_object(s8 id) {
             *(Mat44 *)(D_00470BB0 + (slot << 6)) = model->pose;
         }
         if (obj->soundA != 0) {
-            func_00590CC0(obj->soundA);
+            Zone_Free(obj->soundA);
         }
         if (obj->soundB != 0) {
-            func_00590CC0(obj->soundB);
+            Zone_Free(obj->soundB);
         }
         if (obj->soundC != 0) {
-            func_00590CC0(obj->soundC);
+            Zone_Free(obj->soundC);
         }
         ItemObj_Free(obj->model);
         obj->model = NULL;
@@ -142,12 +144,13 @@ void disable_grid_object(s8 id) {
     RoomObj_AddAllCollision();
 }
 
-/* Clears two counters of every active room object. */
+/* Clears two counters of every active room object.
+   File 2 only. */
 void func_0068B8E0(void) {
     s32 i;
     Slot40 *s;
 
-    for (i = 0, s = D_00395720; i < 16; i++, s++) {
+    for (i = 0, s = gRoomObjects; i < 16; i++, s++) {
         if (s->active != 0) {
             s->unk1C = 0;
             s->unk28 = 0;
@@ -155,9 +158,10 @@ void func_0068B8E0(void) {
     }
 }
 
-/* Sets flag 0x80 on an active room slot. */
+/* Sets flag 0x80 on an active room slot.
+   File 2 only. */
 void func_0068BBD0(u8 i) {
-    Slot40 *s = &D_00395720[i & 0x1F];
+    Slot40 *s = &gRoomObjects[i & 0x1F];
 
     if (s->active != 0) {
         s->flags |= 0x80;

@@ -36,18 +36,19 @@ typedef struct CondRec {
     s32 value; /* 0x04 */
 } CondRec;
 
-extern ActorD D_00476DD0[];
-extern ActorD *D_24AFAC;
-ActorD *func_00651300(s32 i);
+extern ActorD gPlayers[];
+extern ActorD *gEnemyList;
+ActorD *Npc_FindByModel(s32 i);
 
-extern DrawObjFull *D_0023BE04;     /* the NPCs in use */
+extern DrawObjFull *gNpcList;     /* the NPCs in use */
 
 #define WORDS_D38(p) ((u32 *)((u8 *)(p) + 0xD38))
 #define WORDS_D58(p) ((u32 *)((u8 *)(p) + 0xD58))
 s32 func_006BBCB0(void);
-s32 func_006BBD10(void);
+s32 get_open_file_page(void);
 
-/* Compares the u16 at 0xD18 of p with val, by the comparison the condition names (==, !=, <, >, <=, >=). */
+/* Compares the u16 at 0xD18 of p with val, by the comparison the condition names (==, !=, <, >, <=, >=).
+   File 2 only. */
 s32 func_005CB440(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0:
@@ -67,7 +68,8 @@ s32 func_005CB440(TalkCond *c, DrawObjFull *p) {
     }
 }
 
-/* Compares the u16 at 0xD1A of p with val, by the comparison the condition names (==, !=, <, >, <=, >=). */
+/* Compares the u16 at 0xD1A of p with val, by the comparison the condition names (==, !=, <, >, <=, >=).
+   File 2 only. */
 s32 func_005CB4F0(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0:
@@ -87,7 +89,8 @@ s32 func_005CB4F0(TalkCond *c, DrawObjFull *p) {
     }
 }
 
-/* Script condition: counts the other visible actors in this actor's room and compares the count with the record's value by the record's operator. */
+/* Script condition: counts the other visible actors in this actor's room and compares the count with the record's value by the record's operator.
+   File 2 only. */
 s32 func_005CB690(CondRec *rec) {
     u8 count = 0;
     ActorD *actor;
@@ -96,12 +99,12 @@ s32 func_005CB690(CondRec *rec) {
     u16 *localRoom;
 
     localKind = *(u8 *)0x4912BD;
-    localRoom = &D_00476DD0[localKind].unk1E2;
+    localRoom = &gPlayers[localKind].room;
 
     for (i = 0; i < 8; i++) {
-        actor = &D_00476DD0[i];
+        actor = &gPlayers[i];
         if (actor->active != 0) {
-            if (actor->visible != 0 && localKind != actor->kind && actor->unk1E2 == *localRoom) {
+            if (actor->visible != 0 && localKind != actor->kind && actor->room == *localRoom) {
                 count++;
             }
         }
@@ -124,7 +127,8 @@ s32 func_005CB690(CondRec *rec) {
 }
 
 /* Script condition: compares the record's value with the character of the player the actor talks to (0xDD2); fails for
-   an NPC (0xDD7 not negative) and for nobody. */
+   an NPC (0xDD7 not negative) and for nobody.
+   File 2 only. */
 s32 func_005CB9C0(CondRecord *r, ActorD *a) {
     s16 slot;
 
@@ -136,15 +140,16 @@ s32 func_005CB9C0(CondRecord *r, ActorD *a) {
         return 0;
     }
     if (r->invert == 0) {
-        return r->value == D_00476DD0[slot].unkBB0;
+        return r->value == gPlayers[slot].unkBB0;
     }
     if (r->invert == 1) {
-        return r->value != D_00476DD0[slot].unkBB0;
+        return r->value != gPlayers[slot].unkBB0;
     }
     return 0;
 }
 
-/* The same condition as func_005CB9C0, for the second kind of script record. */
+/* The same condition as func_005CB9C0, for the second kind of script record.
+   File 2 only. */
 s32 func_005CBA60(CondRecord *r, ActorD *a) {
     s16 slot;
 
@@ -156,31 +161,32 @@ s32 func_005CBA60(CondRecord *r, ActorD *a) {
         return 0;
     }
     if (r->invert == 0) {
-        return r->value == D_00476DD0[slot].unkBB0;
+        return r->value == gPlayers[slot].unkBB0;
     }
     if (r->invert == 1) {
-        return r->value != D_00476DD0[slot].unkBB0;
+        return r->value != gPlayers[slot].unkBB0;
     }
     return 0;
 }
 
-/* Kind 0xB: p talks to an NPC (unkDC2 its model + 1) whose model is val (or not). */
+/* Kind 0xB: p talks to an NPC (unkDC2 its model + 1) whose model is val (or not).
+   File 2 only. */
 s32 func_005CBB00(TalkCond *c, DrawObjFull *p) {
     DrawObjFull *q;
     s16 m;
 
-    if (p->unkDC7 < 0) {
+    if (p->listenerPlayer < 0) {
         return 0;
     }
-    m = p->unkDC2;
+    m = p->listener;
     if (m < 0) {
         return 0;
     }
-    q = D_0023BE04;
+    q = gNpcList;
     while (q != NULL) {
         /* @bug: next is read only for an active one, so an inactive one in the list hangs the game here. */
         if (q->active != 0) {
-            if (q->unkBB4 == m) {
+            if (q->npcModel == m) {
                 break;
             }
             q = q->next;
@@ -190,31 +196,32 @@ s32 func_005CBB00(TalkCond *c, DrawObjFull *p) {
         return 0;
     }
     if (c->not == 0) {
-        return c->val == q->unkBB4;
+        return c->val == q->npcModel;
     }
     if (c->not == 1) {
-        return c->val != q->unkBB4;
+        return c->val != q->npcModel;
     }
     return 0;
 }
 
-/* Kind 0xB: p talks to an NPC (unkDC2 its model + 1) whose model is val (or not). */
+/* Kind 0xB: p talks to an NPC (unkDC2 its model + 1) whose model is val (or not).
+   File 2 only. */
 s32 func_005CBBB0(TalkCond *c, DrawObjFull *p) {
     DrawObjFull *q;
     s16 m;
 
-    if (p->unkDC7 < 0) {
+    if (p->listenerPlayer < 0) {
         return 0;
     }
-    m = p->unkDC2;
+    m = p->listener;
     if (m < 0) {
         return 0;
     }
-    q = D_0023BE04;
+    q = gNpcList;
     while (q != NULL) {
         /* @bug: next is read only for an active one, so an inactive one in the list hangs the game here. */
         if (q->active != 0) {
-            if (q->unkBB4 == m) {
+            if (q->npcModel == m) {
                 break;
             }
             q = q->next;
@@ -224,15 +231,16 @@ s32 func_005CBBB0(TalkCond *c, DrawObjFull *p) {
         return 0;
     }
     if (c->not == 0) {
-        return c->val == q->unkBB4;
+        return c->val == q->npcModel;
     }
     if (c->not == 1) {
-        return c->val != q->unkBB4;
+        return c->val != q->npcModel;
     }
     return 0;
 }
 
-/* Compares the frame count at 0xD2C of p, in seconds, with val, by the comparison the condition names. */
+/* Compares the frame count at 0xD2C of p, in seconds, with val, by the comparison the condition names.
+   File 2 only. */
 s32 func_005CC6C0(TalkCond *c, DrawObjFull *p) {
     u32 seconds = (u32)p->unkD28 / 60;
 
@@ -254,7 +262,8 @@ s32 func_005CC6C0(TalkCond *c, DrawObjFull *p) {
     }
 }
 
-/* Compares the frame count at 0xD30 of p, in seconds, with val, by the comparison the condition names. */
+/* Compares the frame count at 0xD30 of p, in seconds, with val, by the comparison the condition names.
+   File 2 only. */
 s32 func_005CC760(TalkCond *c, DrawObjFull *p) {
     u32 seconds = (u32)p->unkD2C / 60;
 
@@ -276,17 +285,19 @@ s32 func_005CC760(TalkCond *c, DrawObjFull *p) {
     }
 }
 
-/* Whether byte 0x54B of p is arg (val set), or is not arg (val 0). */
+/* Whether byte 0x54B of p is arg (val set), or is not arg (val 0).
+   File 2 only. */
 s32 func_005CC800(TalkCond *c, DrawObjFull *p) {
     if (c->val != 0) {
-        return c->arg == p->unk54F;
+        return c->arg == p->motionKind;
     }
-    return c->arg != p->unk54F;
+    return c->arg != p->motionKind;
 }
 
 /* Script condition: compares the record's value with byte 0x54B of the character the actor talks to (a player by 0xDD2,
-   or an NPC through func_00651300 when 0xDD7 is not negative). Passes on equal when the word at 4 is set and on
-   different when it is clear; fails when there is nobody. */
+   or an NPC through Npc_FindByModel when 0xDD7 is not negative). Passes on equal when the word at 4 is set and on
+   different when it is clear; fails when there is nobody.
+   File 2 only. */
 s32 func_005CC840(CondRecordW *r, ActorD *a) {
     ActorD *e;
 
@@ -296,20 +307,21 @@ s32 func_005CC840(CondRecordW *r, ActorD *a) {
         if (slot < 0) {
             return 0;
         }
-        e = &D_00476DD0[slot];
+        e = &gPlayers[slot];
     } else {
-        e = func_00651300(a->unkDD2);
+        e = Npc_FindByModel(a->unkDD2);
         if (e == NULL) {
             return 0;
         }
     }
     if (r->equal != 0) {
-        return r->value == e->unk54B;
+        return r->value == e->motionKind;
     }
-    return r->value != e->unk54B;
+    return r->value != e->motionKind;
 }
 
-/* Compares the u16 at 0xD34 of p with val, by the comparison the condition names (==, !=, <, >, <=, >=). */
+/* Compares the u16 at 0xD34 of p with val, by the comparison the condition names (==, !=, <, >, <=, >=).
+   File 2 only. */
 s32 func_005CC9D0(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
     case 0:
@@ -330,6 +342,7 @@ s32 func_005CC9D0(TalkCond *c, DrawObjFull *p) {
 }
 
 /* Compares word arg of the array at 0xD38 of p with val, by the comparison the condition names (==, !=, <, >, <=, >=).
+   File 2 only.
    */
 /* match: the word is read into a local for == and != (the original's xor operand order). */
 s32 func_005CCFD0(TalkCond *c, DrawObjFull *p) {
@@ -357,7 +370,8 @@ s32 func_005CCFD0(TalkCond *c, DrawObjFull *p) {
     }
 }
 
-/* The same for the array at 0xD58 of p. */
+/* The same for the array at 0xD58 of p.
+   File 2 only. */
 /* match: the word is read into a local for == and !=, as above. */
 s32 func_005CD0C0(TalkCond *c, DrawObjFull *p) {
     switch (c->not) {
@@ -386,13 +400,14 @@ s32 func_005CD0C0(TalkCond *c, DrawObjFull *p) {
 
 /* Packs a character's state into one number: 0x100 plus its range of the u16 at 0xD18 (below 400, below 600 or above),
    plus 3, 6 or 9 for its health (below 20%, below 50% or above; nothing below 2%), with 0x10 for status 1 or 0x20 for
-   status 2. */
+   status 2.
+   File 2 only. */
 s32 pack_actor_health_d14_and_ba0_status(DrawObjFull *o) {
     s32 r;
     s32 pct;
     u32 w;
 
-    pct = (s32)(100.0f * ((f32)o->unk544 / (f32)o->unk546));
+    pct = (s32)(100.0f * ((f32)o->hp / (f32)o->maxHp));
     if (FIELD(o, u16, 0xD18) < 400) {
         r = 0x100;
     } else if (FIELD(o, u16, 0xD18) < 600) {
@@ -402,7 +417,7 @@ s32 pack_actor_health_d14_and_ba0_status(DrawObjFull *o) {
     }
     /* match: the status is read in both arms; read once after them, two instructions go. */
     if (pct < 2) {
-        w = o->unkBA0;
+        w = o->status;
     } else {
         if (pct < 20) {
             r += 3;
@@ -411,7 +426,7 @@ s32 pack_actor_health_d14_and_ba0_status(DrawObjFull *o) {
         } else {
             r += 9;
         }
-        w = o->unkBA0;
+        w = o->status;
     }
     if (w & 1) {
         r |= 0x10;
@@ -423,13 +438,14 @@ s32 pack_actor_health_d14_and_ba0_status(DrawObjFull *o) {
 
 /* Packs a character's state into one number: 0x200 plus its range of the u16 at 0xD18 (below 200, below 800 or above),
    plus 3, 6 or 9 for its health (below 20%, below 50% or above; nothing below 2%), with 0x10 for status 1 or 0x20 for
-   status 2. */
+   status 2.
+   File 2 only. */
 s32 pack_actor_health_d14(DrawObjFull *o) {
     s32 r;
     s32 pct;
     u32 w;
 
-    pct = (s32)(100.0f * ((f32)o->unk544 / (f32)o->unk546));
+    pct = (s32)(100.0f * ((f32)o->hp / (f32)o->maxHp));
     if (FIELD(o, u16, 0xD18) < 200) {
         r = 0x200;
     } else if (FIELD(o, u16, 0xD18) < 800) {
@@ -439,7 +455,7 @@ s32 pack_actor_health_d14(DrawObjFull *o) {
     }
     /* match: the status is read in both arms; read once after them, two instructions go. */
     if (pct < 2) {
-        w = o->unkBA0;
+        w = o->status;
     } else {
         if (pct < 20) {
             r += 3;
@@ -448,7 +464,7 @@ s32 pack_actor_health_d14(DrawObjFull *o) {
         } else {
             r += 9;
         }
-        w = o->unkBA0;
+        w = o->status;
     }
     if (w & 1) {
         r |= 0x10;
@@ -460,13 +476,14 @@ s32 pack_actor_health_d14(DrawObjFull *o) {
 
 /* Packs a character's state into one number: 0x300 plus its range of the u16 at 0xD18 (below 400, below 800 or above),
    plus 3, 6 or 9 for its health (below 20%, below 50% or above; nothing below 2%), with 0x10 for status 1 or 0x20 for
-   status 2. */
+   status 2.
+   File 2 only. */
 s32 pack_actor_health_d14_and_ba0_hundred(DrawObjFull *o) {
     s32 r;
     s32 pct;
     u32 w;
 
-    pct = (s32)(100.0f * ((f32)o->unk544 / (f32)o->unk546));
+    pct = (s32)(100.0f * ((f32)o->hp / (f32)o->maxHp));
     if (FIELD(o, u16, 0xD18) < 400) {
         r = 0x300;
     } else if (FIELD(o, u16, 0xD18) < 800) {
@@ -476,7 +493,7 @@ s32 pack_actor_health_d14_and_ba0_hundred(DrawObjFull *o) {
     }
     /* match: the status is read in both arms; read once after them, two instructions go. */
     if (pct < 2) {
-        w = o->unkBA0;
+        w = o->status;
     } else {
         if (pct < 20) {
             r += 3;
@@ -485,7 +502,7 @@ s32 pack_actor_health_d14_and_ba0_hundred(DrawObjFull *o) {
         } else {
             r += 9;
         }
-        w = o->unkBA0;
+        w = o->status;
     }
     if (w & 1) {
         r |= 0x10;
@@ -496,7 +513,8 @@ s32 pack_actor_health_d14_and_ba0_hundred(DrawObjFull *o) {
 }
 
 /* Whether p's packed state (its counter at 0xD18 by 300 and 700, its health and its status; 0x40 added when one of
-   the item tests 2, 3 and 4 passes) is val. */
+   the item tests 2, 3 and 4 passes) is val.
+   File 2 only. */
 s32 func_005CD590(TalkCond *c, DrawObjFull *p) {
     s32 hasItem;
     s32 state;
@@ -515,7 +533,8 @@ s32 func_005CD590(TalkCond *c, DrawObjFull *p) {
 }
 
 /* Whether p's packed state (its counter at 0xD18 by 400 and 600, its health and its status; 0x40 added when one of
-   the item tests 2, 3 and 4 passes) is val. */
+   the item tests 2, 3 and 4 passes) is val.
+   File 2 only. */
 s32 func_005CD640(TalkCond *c, DrawObjFull *p) {
     s32 hasItem;
     s32 state;
@@ -534,7 +553,8 @@ s32 func_005CD640(TalkCond *c, DrawObjFull *p) {
 }
 
 /* Whether p's packed state (its counter at 0xD18 by 200 and 800, its health and its status; 0x40 added when one of
-   the item tests 2, 3 and 4 passes) is val. */
+   the item tests 2, 3 and 4 passes) is val.
+   File 2 only. */
 s32 func_005CD6F0(TalkCond *c, DrawObjFull *p) {
     s32 hasItem;
     s32 state;
@@ -553,7 +573,8 @@ s32 func_005CD6F0(TalkCond *c, DrawObjFull *p) {
 }
 
 /* Whether p's packed state (its counter at 0xD18 by 400 and 800, its health and its status; 0x40 added when one of
-   the item tests 2, 3 and 4 passes) is val. */
+   the item tests 2, 3 and 4 passes) is val.
+   File 2 only. */
 s32 func_005CD7A0(TalkCond *c, DrawObjFull *p) {
     s32 hasItem;
     s32 state;
@@ -571,15 +592,17 @@ s32 func_005CD7A0(TalkCond *c, DrawObjFull *p) {
     return 0;
 }
 
-/* Returns 0. */
+/* Returns 0.
+   File 2 only. */
 s32 func_005CDB80(void) {
     return 0;
 }
 
 /* Script condition: whether an active, visible enemy of the record's kind is in the list (those with flag 1 at 0xCB0 do
-   not count). */
+   not count).
+   File 2 only. */
 s32 f2_func_005CDB90(CondRecord *r) {
-    ActorD *e = D_24AFAC;
+    ActorD *e = gEnemyList;
     s32 found = 0;
 
     for (; e != NULL; e = e->next) {
@@ -594,9 +617,10 @@ s32 f2_func_005CDB90(CondRecord *r) {
     return !(found != 0);
 }
 
-/* Script condition: the same test on the high 16 bits of the word. */
+/* Script condition: the same test on the high 16 bits of the word.
+   File 2 only. */
 s32 func_005CDC10(CondRecord *r) {
-    s32 id = func_006BBD10();
+    s32 id = get_open_file_page();
     s32 ok;
 
     if (id != -1) {
@@ -611,7 +635,8 @@ s32 func_005CDC10(CondRecord *r) {
     return ok;
 }
 
-/* Script condition: compares the record's value with what func_006BBCB0 returns; fails when that is negative. */
+/* Script condition: compares the record's value with what func_006BBCB0 returns; fails when that is negative.
+   File 2 only. */
 s32 func_005CDC80(CondRecord *r) {
     s32 id = func_006BBCB0();
     s32 ok;
@@ -629,7 +654,8 @@ s32 func_005CDC80(CondRecord *r) {
 }
 
 /* Whether the halfword at 0x3B31FC is val (or not, with `not` set); never while it is 0, nor for a computer-controlled
-   partner. */
+   partner.
+   File 2 only. */
 /* match: the casts give the original's two masks of the value already loaded. */
 s32 func_005CDCE0(TalkCond *c, DrawObjFull *p) {
     s32 now = *(u16 *)0x3B31FC;
@@ -646,10 +672,12 @@ s32 func_005CDCE0(TalkCond *c, DrawObjFull *p) {
     return 0;
 }
 
-/* Script condition: compares the record's value with the low 16 bits of the word func_006BBD10 returns; fails when
-   there is none (-1). */
+/* Script condition: compares the record's value with the low 16 bits of the word get_open_file_page returns; fails
+   when
+   there is none (-1).
+   File 2 only. */
 s32 func_005CDD50(CondRecord *r) {
-    s32 id = func_006BBD10();
+    s32 id = get_open_file_page();
     s32 ok;
 
     if (id != -1) {

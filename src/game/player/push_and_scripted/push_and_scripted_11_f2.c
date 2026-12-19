@@ -14,16 +14,17 @@ void or_primary_animation_track_flags_82(DrawObjFull *o);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(void *o, f32 speed);
 
-/* Plays the looping motion of action 0x31 and ticks its animation. */
+/* Plays the looping motion of action 0x31 and ticks its animation.
+   File 2 only. */
 void func_00607050(DrawObjFull *o) {
-    o->unk54A |= 0x1F;
-    o->unk553 = 0;
+    o->moveFlags |= 0x1F;
+    o->castsShadow = 0;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x31;
+        o->motionKind = 0x31;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;

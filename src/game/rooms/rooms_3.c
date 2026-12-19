@@ -18,7 +18,6 @@
 #include "vu0.h"
 #include "task.h"
 #include "model.h"
-#include "route_packet.h"
 
 /* Where an actor is going along a route. */
 typedef struct RouteCursor {
@@ -50,9 +49,10 @@ s8 lookup_direct_or_recursive_route_neighbor_and_edge_candidate(s8 from, s8 to, 
 s32 test_route_edge_bit_in_node_halfword_offset_six_candidate(u16 row, u8 bit);
 s32 test_route_edge_bit_in_node_halfword_offset_zero_candidate(u16 row, u8 bit);
 s16 read_record_type_route_wait_parameter_candidate(void *e);
-s32 write_actor_roster_status_selected_scenario_flag_candidate(s32 a, s32 b);
-s8 sample_first_route_point_with_unrestricted_following_node_candidate(f32 *pos, s8 to, s8 from);
-s32 read_record_type_route_auxiliary_parameter_candidate(EnemySet *e);
+s32 Enemy_SetScenarioEventFlag(s32 a, s32 b);
+s8 Enemy_PickRoutePoint(f32 *pos, s8 to, s8 from);
+void Npc_SendRouteArrivePacket(void *e, s32 to, s32 edge, s32 r);
+s32 get_enemy_type_route_value(EnemySet *e);
 void apply_route_edge_auxiliary_value_and_serialize_type30_candidate(u8 id, u8 edge, s32 value);
 s32 choose_record_interaction_substate_or_prepare_route_relocation(void *a, void *b);
 s32 func_005A1250(void);
@@ -63,7 +63,7 @@ s32 advance_record_work_timer_then_latch_class_selected_flag_and_clear_active_by
 s32 publish_fixed_scenario_spawn_xyz_once_when_work_substate_zero(void *a, void *b);
 s32 advance_record_route_work_phase_and_select_next_segment_candidate(void *a, void *b);
 extern u8 *D_006D71F0[];
-extern u32 D_0048AD90[];
+extern u32 gEventFlags[];
 void EvFlag_PutAsOurs(s32 id, s32 on);
 
 /* The room's switches (16 of 0x60 bytes at D_00470090 + 0x4730), each worked by a zone of
@@ -132,14 +132,14 @@ typedef struct {
 
 /* The room's animated textures and such (D_00470090). */
 extern u8 D_00470090[0x6D40];
-extern u16 D_0048AFB4[][6];      /* (D_0048AFB0 column 2: the room's switches) */
+extern u16 D_0048AFB4[][6];      /* (gRoomState column 2: the room's switches) */
 extern u8 *D_006ED840[];        /* the switch animations */
 extern u8 D_006ED780[][2];
 extern u8 D_006ED800[];
 extern SwitchKey *D_006ED8D0[];
 extern SwitchEv *D_006EDD70[];
 void *Zone_FindDoor(u8 id);
-void evaluate_scene_slot_first_curve_segment_into_matrix_without_advancement_candidate(RoomSwitch *e, u8 *anim);
+void set_door_slot_pose_from_first_key(RoomSwitch *e, u8 *anim);
 void tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate(u8 i);
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void request_position_sound_with_scenario_slot_byte_or_event_half_candidate(f32 *pos, u8 a, u16 b);
@@ -147,7 +147,8 @@ void bind_model_slot_to_external_pose_and_copy_current_pose(u8 k, Mat44 *m);
 
 /* Sets an entry's route cursor: the route point of its room nearest to its position, an end point sampled near it,
    and the wait (the halfword at 0x3C, in seconds). The position is then written with byte 0x2A cleared, or only that
-   byte when publish is 0. */
+   byte when publish is 0.
+   File 1 only. */
 void prepare_route_cursor(EnemySet *rec, RouteCursor *w, s32 publish) {
     f32 pos[3];
     s8 count;
@@ -175,7 +176,8 @@ void prepare_route_cursor(EnemySet *rec, RouteCursor *w, s32 publish) {
     w->unk18 = 0;
 }
 
-/* Whether an enemy's way past node n is open: node 2 always, nodes 1, 5, 0xB and 0xD by an event flag each. */
+/* Whether an enemy's way past node n is open: node 2 always, nodes 1, 5, 0xB and 0xD by an event flag each.
+   File 1 only. */
 s8 admit_route_node_progress_from_numeric_node_and_scenario_flag_mask(s8 n) {
     s8 r = 0;
 
@@ -208,7 +210,8 @@ s8 admit_route_node_progress_from_numeric_node_and_scenario_flag_mask(s8 n) {
 }
 
 /* Returns the byte a route table gives for the actor's current point (0 past its end), and in one case sets three
-   event flags. */
+   event flags.
+   File 1 only. */
 /* match: `goto done` for the out-of-range return: the original returns the register that holds r (a plain `return r`
    folds to the constant 0). */
 u8 lookup_route_point_progress_byte(DrawObjFull *o, s8 node) {
@@ -219,14 +222,14 @@ u8 lookup_route_point_progress_byte(DrawObjFull *o, s8 node) {
 
     tbl = D_006D71F0[node];
     if (tbl != NULL) {
-        idx = FIELD(o, u16, 0x10);
+        idx = (u16)o->timer2;
         if (idx >= tbl[0]) {
             r = 0;
             goto done;
         }
         r = tbl[idx + 1];
         if (node == 5 && idx == 3) {
-            f = D_0048AD90[0];
+            f = gEventFlags[0];
             if ((f & 8) && !(f & 0x10) && !(f & 0x10000) && !(f & 0x20000)) {
                 EvFlag_PutAsOurs(4, 1);
                 EvFlag_PutAsOurs(0x10, 1);
@@ -241,7 +244,8 @@ done:
 }
 
 /* Sends an enemy set into room to: finds the door, picks the points to enter by and tells the others. Returns 0 when
-   there is no way. */
+   there is no way.
+   File 1 only. */
 s32 publish_next_route_node_transition_after_edge_lookup_and_optional_resampling(EnemySet *e, RouteEdgeWork *w, s8 to) {
     f32 pos[3];
     s8 edge;
@@ -252,21 +256,22 @@ s32 publish_next_route_node_transition_after_edge_lookup_and_optional_resampling
         return 0;
     }
     w->unk18 = 0;
-    write_actor_roster_status_selected_scenario_flag_candidate(e->index, 1);
+    Enemy_SetScenarioEventFlag(e->index, 1);
     from = e->room;
     a = D_006D71B0[to];
-    w->unk16 = sample_first_route_point_with_unrestricted_following_node_candidate(pos, to, from);
+    w->unk16 = Enemy_PickRoutePoint(pos, to, from);
     if (a >= 0 && w->unk16 >= 0) {
         w->unk10 = find_nearest_route_point_index_for_neighbor_filters_candidate(pos, to, a, from);
         w->unk16 = sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate(
             pos, to, a, from, (s8)w->unk10);
     }
-    Npc_SendRouteArrivePacket((EnemySet *)e, (u8)to, (u8)edge, (s16)(random_number(1) & 7));
+    Npc_SendRouteArrivePacket(e, (u8)to, (u8)edge, (s16)(random_number(1) & 7));
     return 1;
 }
 
 /* When its wait is over, sends an enemy set into room to and returns 1, or waits again and returns -1 while the
-   door's bit in word 0 or 3 of the room's flags is set. */
+   door's bit in word 0 or 3 of the room's flags is set.
+   File 1 only. */
 s32 wait_for_route_edge_then_transition_or_return_blocked_with_type_wait(EnemySet *e, RouteEdgeWork *w, s8 to) {
     s8 from = e->room;
     s32 r = 0;
@@ -288,7 +293,8 @@ s32 wait_for_route_edge_then_transition_or_return_blocked_with_type_wait(EnemySe
 }
 
 /* An enemy set held up by a door: each time its wait is over it applies its type's value to both sides of the door,
-   and it goes through once the door's bits in words 0 and 3 are clear. */
+   and it goes through once the door's bits in words 0 and 3 are clear.
+   File 1 only. */
 s32 service_bidirectional_route_edge_auxiliary_updates_before_node_transition(EnemySet *e, RouteEdgeWork *w, s8 to) {
     s8 from = e->room;
     s32 r = 0;
@@ -303,7 +309,7 @@ s32 service_bidirectional_route_edge_auxiliary_updates_before_node_transition(En
         return 0;
     }
     if (--w->unk12 <= 0) {
-        aux = (s16)read_record_type_route_auxiliary_parameter_candidate(e);
+        aux = (s16)get_enemy_type_route_value(e);
         w->unk12 = read_record_type_route_wait_parameter_candidate(e);
         apply_route_edge_auxiliary_value_and_serialize_type30_candidate(from, edgeA, aux);
         apply_route_edge_auxiliary_value_and_serialize_type30_candidate(to, edgeB, aux);
@@ -317,7 +323,8 @@ s32 service_bidirectional_route_edge_auxiliary_updates_before_node_transition(En
     return r;
 }
 
-/* Runs the route work of an enemy set by its kind: mode 0 starts it, mode 1 moves it on. */
+/* Runs the route work of an enemy set by its kind: mode 0 starts it, mode 1 moves it on.
+   File 1 only. */
 s32 dispatch_actor_resource_operation_by_family_and_mode_candidate(void *a, void *b, u8 kind, u8 mode) {
     s32 r = 0;
 
@@ -356,11 +363,13 @@ s32 dispatch_actor_resource_operation_by_family_and_mode_candidate(void *a, void
     return r;
 }
 
+/* Both games. */
 void func_00602160(void) {
 }
 
 /* Runs switch i's animation: its matrix is its model's, turned or moved by the keyframed
-   value as its kind (unkA) says, once or twice a frame (D_00306590.unkC). */
+   value as its kind (unkA) says, once or twice a frame (gOptions.unkC).
+   Both games. */
 #ifdef NON_MATCHING   /* s-register numbering and add.s operand order */
 void tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate(u8 i) {
     u8 *r = D_00470090;
@@ -390,7 +399,7 @@ void tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate(u8 i) {
     case 2:
         break;
     }
-    n = D_00306590.unkC != 0 ? 2 : 1;
+    n = gOptions.halfRate != 0 ? 2 : 1;
     vz = &v[2];
     vy = &v[1];
     oz = &out[2];
@@ -457,7 +466,8 @@ void tick_scene_slot_matrix_curve_and_scheduled_position_sound_candidate(u8 i) {
 #endif
 
 /* Sets switch n up as its zone (kind 0 or 2) says, in state 1: its animation by type, its model
-   and first key. */
+   and first key.
+   Both games. */
 void choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate(s32 unused, u8 n) {
     RoomSwitch *e;
     SwitchZone *z;
@@ -506,7 +516,8 @@ void choose_scene_program_from_resource_type_and_descriptor_first_byte_candidate
     e->unk9 = a[e->step] << 2;
 }
 
-/* Starts switch n (when the room has it) as its zone says. */
+/* Starts switch n (when the room has it) as its zone says.
+   Both games. */
 #ifdef NON_MATCHING   /* regalloc in the flag test; kind 0's loads scheduled differently */
 void commit_admitted_scene_program_terminal_first_segment_matrix_candidate(u8 n) {
     RoomSwitch *e;
@@ -517,7 +528,7 @@ void commit_admitted_scene_program_terminal_first_segment_matrix_candidate(u8 n)
     u8 dir;
     u8 *a;
 
-    if (!(D_0048AFB4[D_00306590.unk1C][0] & (1 << n))) {
+    if (!(D_0048AFB4[gOptions.room][0] & (1 << n))) {
         return;
     }
     e = (RoomSwitch *)(D_00470090 + n * 0x60 + 0x4730);
@@ -565,10 +576,11 @@ void commit_admitted_scene_program_terminal_first_segment_matrix_candidate(u8 n)
     e->step++;
     e->unk1 = D_006ED780[a[e->step]][0];
     e->unk9 = a[e->step] << 2;
-    evaluate_scene_slot_first_curve_segment_into_matrix_without_advancement_candidate(e, a);
+    set_door_slot_pose_from_first_key(e, a);
 }
 #endif
 
+/* Both games. */
 void restart_current_scene_program_curve_group_at_existing_cursor_candidate(u8 i) {
     RoomSwitch *e = SWITCH(i);
 
@@ -576,94 +588,10 @@ void restart_current_scene_program_curve_group_at_existing_cursor_candidate(u8 i
     e->unk9 = D_006ED840[e->anim][e->step] << 2;
 }
 
+/* Both games. */
 void restart_scene_slot_curve_from_direct_remap_selector_candidate(u8 v, u8 i) {
     RoomSwitch *e = SWITCH(i);
 
     e->unk4 = 1;
     e->unk9 = D_006ED800[v] << 2;
-}
-
-/* Samples an enemy set's arrival point, sends packet 0x3A to other players, and refreshes its active enemy. */
-void Npc_SendRouteArrivePacket(EnemySet *rec, s32 node, s32 place, s16 aux) {
-    f32 pos[3];
-    s8 spare;
-
-    if (is_session_submode_1_or_2() != 0 && rec->unk2B != 1) {
-        if (sample_first_route_point_with_unrestricted_following_node_candidate(pos, (s8)node, rec->room) < 0) {
-            pos[0] = (f32)rec->pos[0];
-            pos[1] = (f32)rec->pos[1];
-            pos[2] = (f32)rec->pos[2];
-        }
-        D_0071A000[0] = 0x3A;
-        D_0071A000[1] = 0x10;
-        D_0071A000[3] = rec->index;
-        spare = 0;
-        D_0071A000[4] = node;
-        D_0071A000[5] = place;
-        D_0071A006[0] = aux;
-        encode_float_xyz(pos, &D_0071A000[8], 0, &spare);
-        func_001AF000(8, D_0071A000, 0, 4);
-        rec->pos[0] = (s32)pos[0];
-        rec->pos[1] = (s32)pos[1];
-        rec->pos[2] = (s32)pos[2];
-        rec->room = node;
-        rec->unk23[1] = place;
-        ((RouteSetAux *)rec)->msgAux = aux;
-        rec->unk39 = 0;
-        if (rec->obj != 0xFF) {
-#ifdef VERSION_F2
-            func_0057D4E0((Enemy *)D_003FFCA0[rec->obj], rec);
-#else
-            apply_record_state_to_entity_when_record_room_matches_candidate((Enemy *)D_003FFCA0[rec->obj], rec);
-#endif
-        }
-    }
-}
-
-/* Chooses a room door slot's program sequence from its door zone, binds its pose, and primes step 1. */
-void Door_InitSlotProgram(u8 slot) {
-    DoorSlotEntry *s = &((DoorSlotWork *)D_00470090)->entries[slot];
-    DoorRec *z = (DoorRec *)Zone_FindDoor(slot);
-    u8 model;
-    u8 var;
-    u8 *seq;
-    u16 f;
-
-    if (z != NULL) {
-        /* @bug: leaves model and var uninitialized unless z->kind is 0 or 2, and s->prog unchanged for var 2. */
-        switch (z->kind) {
-        case 0:
-            model = z->model0;
-            var = z->var0;
-            break;
-        case 2:
-            model = z->model2;
-            var = z->var2;
-            break;
-        }
-        switch (var) {
-        case 0:
-            s->prog = 0x10;
-            break;
-        case 1:
-        case 3:
-            s->prog = 0x1C;
-            break;
-        }
-        bind_model_slot_to_external_pose_and_copy_current_pose(model, &s->pose);
-        s->doorModel = model;
-        s->active = 1;
-        s->visible = 1;
-        seq = D_006ED840[s->prog];
-        s->step = 0;
-        s->motion = seq[s->step];
-        s->step++;
-        s->model = D_006ED780[seq[s->step]][0];
-        f = D_0048AFB0[D_003065AA[1]][3];
-        if (f & (1 << slot)) {
-            s->flags9 = (seq[s->step] << 2) + 2;
-        } else {
-            s->flags9 = seq[s->step] << 2;
-        }
-    }
 }

@@ -63,14 +63,13 @@ typedef struct {
 } CharView;
 #define V(o) ((CharView *)(o))
 /* The character index, as a row number. */
-#define CHAR_KIND(o) ((u8)(o)->unkB99)
+#define CHAR_KIND(o) ((u8)(o)->motionGroup)
 
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 void refresh_actor_b9b_class_from_flags_and_percentage_candidate(DrawObjFull *o);
 
 s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, s32 layer, f32 frame, f32 speed);
-void select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(DrawObjFull *o, u8 model);
 void spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate(u8 model);
 void construct_positioned_dual_pool_transient(Thing *t, f32 *pos);
 void request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate(DrawObjFull *o, s32 a);
@@ -87,7 +86,8 @@ s32 func_00346C50(const f32 *a, const f32 *b);
 extern u8 D_006D6ED0[];
 void func_00596850(void *o);
 
-/* Sets up an actor forced to zero health: flags it, drops its held items and moves it to action 4. */
+/* Sets up an actor forced to zero health: flags it, drops its held items and moves it to action 4.
+   File 1 only. */
 void enter_secondary_three_forced_zero_health(DrawObjFull *o) {
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
@@ -95,11 +95,11 @@ void enter_secondary_three_forced_zero_health(DrawObjFull *o) {
     }
     switch (o->act[2]) {
     case 0:
-        o->unkBA0 |= 0x40000800;
-        o->unk544 = 0;
-        o->unkBA0 |= 0x20;
+        o->status |= 0x40000800;
+        o->hp = 0;
+        o->status |= 0x20;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 0;
         o->act[2] = 0;
@@ -110,11 +110,12 @@ void enter_secondary_three_forced_zero_health(DrawObjFull *o) {
     }
 }
 
-/* Clears the character's status (Char_Recover 3) and puts it back in action 1, step 0 with motion 0x2050. */
+/* Clears the character's status (Char_Recover 3) and puts it back in action 1, step 0 with motion 0x2050.
+   File 1 only. */
 void restore_action_one_base_motion_after_actor_status_helper_three_candidate(DrawObjFull *o) {
     o->unk31[1] = 0xFF;
     Char_Recover(o, 3);
-    o->unk54F = 0;
+    o->motionKind = 0;
     o->unk548 &= ~1;
     o->act[0] = 1;
     o->act[1] = 0;
@@ -125,43 +126,44 @@ void restore_action_one_base_motion_after_actor_status_helper_three_candidate(Dr
     activate_actor_animation_track_banks(o);
 }
 
-/* Plays the get-up motion after a fall, cut short when in danger, and returns to the idle state. */
+/* Plays the get-up motion after a fall, cut short when in danger, and returns to the idle state.
+   File 1 only. */
 void Char_StepGetUp(DrawObjFull *o) {
     f32 d;
 
-    o->unk54A |= 0x10;
+    o->moveFlags |= 0x10;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
-    o->unkBA0 |= 0x2000000;
+    o->status |= 0x2000000;
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x1F;
+        o->motionKind = 0x1F;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
+        o->motionSpeed = 1.0f;
         o->act[2]++;
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, o->act[1] == 0x11 ? 0x103F : 0x1041, 0.0f, 10.0f);
         o->unk548 |= 1;
-        o->unkB90 = 1.0f;
-        if (D_0030659C[0] != 0) {
+        o->tilt = 1.0f;
+        if (gOptionsHalfRate[0] != 0) {
             d = V(o)->motionLength / 2.0f;
         } else {
             d = V(o)->motionLength;
         }
-        o->unkB94 = -1.0f * (1.0f / d);
+        o->tiltStep = -1.0f * (1.0f / d);
         refresh_actor_b9b_class_from_flags_and_percentage_candidate(o);
-        o->unkB9C = o->unkB9B;
+        o->prevCondition = o->condition;
         break;
     case 2:
-        if (tick_actor_animation_tracks_candidate(o, o->unkBA8)) {
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed)) {
             o->act[2] = 0xFF;
         }
-        switch (o->unkB9B) {
+        switch (o->condition) {
         case 2:
             if (o->act[1] == 0x11) {
                 if (!(o->unk1E4 < (CHAR_KIND(o) != 0 ? 190.0f : 170.0f))) {
@@ -177,8 +179,8 @@ void Char_StepGetUp(DrawObjFull *o) {
         break;
     case 0xFF:
     default:
-        o->unk31[1] = D_0030659C[0] ? 0x1E : 0x3C;
-        o->unk54F = 0;
+        o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;
+        o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;
         o->act[1] = 0;
@@ -191,39 +193,40 @@ void Char_StepGetUp(DrawObjFull *o) {
     }
 }
 
-/* Walks to the door spot, plays the door motion and applies the knock and damage on its hit frame. */
+/* Walks to the door spot, plays the door motion and applies the knock and damage on its hit frame.
+   File 1 only. */
 void Char_StepDoorHit(DrawObjFull *o) {
     s16 hp;
 
-    o->unk54A |= 0xD;
+    o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x38;
+        o->motionKind = 0x38;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
-        o->unkBA8 = 1.0f;
-        o->unkC34[0] = o->unkABC[0];
-        o->unkC34[2] = o->unkABC[2];
-        o->unkC34[1] = o->unk38[1];
-        o->unkC4C = o->unkAC8;
+        o->motionSpeed = 1.0f;
+        o->moveStart[0] = o->standPos[0];
+        o->moveStart[2] = o->standPos[2];
+        o->moveStart[1] = o->pos[1];
+        o->moveHeading = o->standHeading;
         Char_StepToDoorSpot(o, 1);
         break;
     default:
         if (Char_StepToDoorSpot(o, 1)) {
             o->act[2] = 1;
-            o->unk54F = 0xA;
+            o->motionKind = 0xA;
         }
         break;
     case 1:
         o->act[2]++;
-        o->unk54F = 0xA;
-        *(Vec3 *)o->unk38 = *(Vec3 *)o->unkC34;
-        o->unk92 = o->unkC4C;
-        o->unkBA8 = 1.0f;
+        o->motionKind = 0xA;
+        *(Vec3 *)o->pos = *(Vec3 *)o->moveStart;
+        o->unk92 = o->moveHeading;
+        o->motionSpeed = 1.0f;
         or_primary_animation_track_flags_82(o);
         Char_StartMotion(o, 0x202D, 0.0f, -10.0f);
         o->unk4E4[0] = 0;
@@ -231,13 +234,13 @@ void Char_StepDoorHit(DrawObjFull *o) {
         o->unk4E4[2] = 0;
         break;
     case 2:
-        if (animation_event_crosses_frame_candidate_00543460(o, 0, 0.0f, o->unkBA8)) {
-            select_actor_scene_matrix_program_argument_preserving_tail_adapter_candidate(o, o->unkABB);
+        if (animation_event_crosses_frame_candidate_00543460(o, 0, 0.0f, o->motionSpeed)) {
+            Actor_StartDoorModelProgram(o, o->doorModel);
         }
-        if (animation_event_crosses_frame_candidate_00543460(o, 0, 10.0f, o->unkBA8)) {
-            spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate(o->unkABB);
+        if (animation_event_crosses_frame_candidate_00543460(o, 0, 10.0f, o->motionSpeed)) {
+            spawn_matrix_index_effect54_52_and_ten_randomized_53_parts_candidate(o->doorModel);
             construct_positioned_dual_pool_transient(
-                (Thing *)o, D_00470090.partMtx[(u8)o->unkABB].m[3]);
+                (Thing *)o, D_00470090.partMtx[(u8)o->doorModel].m[3]);
             V(o)->knockLatch = 0;
             V(o)->contact[0] = 0xFF;
             V(o)->contact[1] = 0xFF;
@@ -245,7 +248,7 @@ void Char_StepDoorHit(DrawObjFull *o) {
             V(o)->contact[3] = 0xFF;
             /* match: the damage and the next state are written through integer addresses (a view member makes an
                address register). */
-            *(s32 *)((s32)o + 0x138) = (s32)(D_00239DD4 * (f32)o->unk546);
+            *(s32 *)((s32)o + 0x138) = (s32)(D_00239DD4 * (f32)o->maxHp);
             *(u8 *)((s32)o + 0x13D) = 0;
             V(o)->knockPower = 2;
             V(o)->knockKind = 0xB;
@@ -255,12 +258,12 @@ void Char_StepDoorHit(DrawObjFull *o) {
             *(f32 *)((u8 *)o + 0x130) = 0.0f;
             *(f32 *)((u8 *)o + 0x134) = 1.0f;
             flvecRotY(V(o)->knockDir, D_00239D30 * (f32)(s32)(u16)(o->unk92 + 0x8000) / 65536.0f);
-            hp = o->unk544;
+            hp = o->hp;
             request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate(o, 3);
             if (gate_actor_health_adjustment_and_refresh_remote_class_candidate(o, *(u16 *)&V(o)->knockDamage, 0)) {
-                o->unk544 = 0;
+                o->hp = 0;
                 if (hp > 1) {
-                    o->unk544 = 1;
+                    o->hp = 1;
                 }
             }
             o->act[0] = 3;
@@ -269,18 +272,19 @@ void Char_StepDoorHit(DrawObjFull *o) {
             o->act[3] = 0;
             Char_SaveStart(o);
         }
-        tick_actor_animation_tracks_candidate(o, o->unkBA8);
+        tick_actor_animation_tracks_candidate(o, o->motionSpeed);
         break;
     }
 }
 
 /* Turns with or against the actor in contact, plays the drop motions for its front or back and ends in substate
-   0x4A. */
+   0x4A.
+   Both games. */
 void Char_StepSideDrop(DrawObjFull *o) {
     DrawObjFull *t;
     f32 d;
 
-    o->unk54A |= 0x1F;
+    o->moveFlags |= 0x1F;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -288,12 +292,12 @@ void Char_StepSideDrop(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         t = Char_Get(V(o)->contact[0], V(o)->contact[1]);
         if (t == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -330,15 +334,15 @@ void Char_StepSideDrop(DrawObjFull *o) {
             o->unk4E4[0] = 0;
             o->unk4E4[1] = 0;
             o->unk4E4[2] = 0;
-            d = D_0030659C[0] ? 15.0f : 30.0f;
-            o->unkD8[1] = -52.0f / d;
+            d = gOptionsHalfRate[0] ? 15.0f : 30.0f;
+            o->pushLocal[1] = -52.0f / d;
         }
         if (tick_actor_animation_tracks_candidate(o, 1.0f)) {
             o->act[2] = 0xFF;
         }
         break;
     case 0xFF:
-        o->unk31[1] = D_0030659C[0] ? 0x1E : 0x3C;
+        o->unk31[1] = gOptionsHalfRate[0] ? 0x1E : 0x3C;
         o->act[0] = 1;
         o->act[1] = 0x4A;
         o->act[2] = 0;
@@ -348,14 +352,15 @@ void Char_StepSideDrop(DrawObjFull *o) {
     }
 }
 
-/* Turns to face the actor in contact, plays the shove reaction for its side, then knocks the character down. */
+/* Turns to face the actor in contact, plays the shove reaction for its side, then knocks the character down.
+   File 1 only. */
 void Char_StepShoved(DrawObjFull *o) {
     s16 side;
     s16 yaw;
     u8 *t;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -363,12 +368,12 @@ void Char_StepShoved(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         t = Char_Get(V(o)->contact[0], V(o)->contact[1]);
         if (t == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -380,7 +385,7 @@ void Char_StepShoved(DrawObjFull *o) {
             return;
         }
         side = !(V(o)->facingFlags & 0x80);
-        yaw = func_346C50(o->unk38, (f32 *)(t + 0x38));
+        yaw = func_346C50(o->pos, (f32 *)(t + 0x38));
         if (flAbs((f32)(s16)(yaw - o->unk92)) < 16384.0f) {
             side = !side;
             idx = (side & 1) + CHAR_KIND(o) * 2;
@@ -413,12 +418,13 @@ void Char_StepShoved(DrawObjFull *o) {
     }
 }
 
+/* File 1 only. */
 void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate(DrawObjFull *o) {
     u8 *p;
     s16 d;
     s16 idx;
 
-    o->unk54A |= 8;
+    o->moveFlags |= 8;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -426,12 +432,12 @@ void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candida
     switch (o->act[2]) {
     case 0:
         o->act[2]++;
-        o->unk54F = 0x90;
+        o->motionKind = 0x90;
         FIELD(o, u8, 0xD10) = 1;
         Char_SaveStart(o);
-        p = Char_Get(FIELD(o, u8, 0x148), FIELD(o, u8, 0x149));
+        p = Char_Get(o->hitterType, o->hitterIndex);
         if (p == NULL) {
-            o->unk54F = 0;
+            o->motionKind = 0;
             FIELD(o, s16, 0x548) &= ~1;
             o->act[0] = 1;
             o->act[1] = 0;
@@ -462,7 +468,7 @@ void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candida
         }
         break;
     case 2:
-        FIELD(o, u8, 0x32) = D_0030659C[0] ? 0x1E : 0x3C;
+        o->noHitTimer = gOptionsHalfRate[0] ? 0x1E : 0x3C;
         if (o->act[3] == 0) {
             o->unk92 -= 0x4000;
             flmatRotY33((f32 *)(FIELD(o->model, u32, 0x824) + 0x40), D_00239CDC);
@@ -475,11 +481,12 @@ void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candida
     }
 }
 
-/* Plays the fall of a character without health, then its lying motion; our own also plays a sound. */
+/* Plays the fall of a character without health, then its lying motion; our own also plays a sound.
+   Both games. */
 void Char_StepDeathFall(DrawObjFull *o) {
     f32 d;
 
-    o->unk54A |= 0x14;
+    o->moveFlags |= 0x14;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -488,21 +495,21 @@ void Char_StepDeathFall(DrawObjFull *o) {
         switch (o->act[2]) {
         case 0:
             o->act[2]++;
-            o->unk54F = 0xA0;
-            o->unkBA0 |= VER(0x120, 0x140);
+            o->motionKind = 0xA0;
+            o->status |= VER(0x120, 0x140);
             o->unkD10[0] = 1;
-            o->unk544 = 0;
+            o->hp = 0;
             Char_SaveStart(o);
             o->unk4E4[0] = 0;
             o->unk4E4[1] = 0;
             o->unk4E4[2] = 0;
             if (o->type == 0) {
-                request_room_owner_by_session_mode(o->kind);
+                announce_own_player_left_room(o->kind);
             }
         case 1:
             o->act[2]++;
             or_primary_animation_track_flags_82(o);
-            switch (o->unk520) {
+            switch (o->motion) {
             case 0x1043:
                 o->act[3] = 0;
                 Char_StartMotion(o, 0x1026, 0.0f, 10.0f);
@@ -513,7 +520,7 @@ void Char_StepDeathFall(DrawObjFull *o) {
                 break;
             default:
                 o->act[3] = 0;
-                switch (o->unkB9B) {
+                switch (o->condition) {
                 case 0:
                 case 1:
                     Char_StartMotion(o, 0x1024, 0.0f, 10.0f);
@@ -528,13 +535,13 @@ void Char_StepDeathFall(DrawObjFull *o) {
                 break;
             }
             o->unk548 |= 1;
-            o->unkB90 = 0.0f;
-            if (D_0030659C[0] != 0) {
+            o->tilt = 0.0f;
+            if (gOptionsHalfRate[0] != 0) {
                 d = V(o)->motionLength / 2.0f;
             } else {
                 d = V(o)->motionLength;
             }
-            o->unkB94 = 1.0f / d;
+            o->tiltStep = 1.0f / d;
             break;
         case 2:
             if (tick_actor_animation_tracks_candidate(o, 1.0f) > 0) {
@@ -548,7 +555,7 @@ void Char_StepDeathFall(DrawObjFull *o) {
             Char_StartMotion(o, o->act[3] ? 0x1044 : 0x1043, 0.0f, 10.0f);
             activate_actor_animation_track_banks(o);
             if (is_locally_controlled_actor(o) == 1) {
-                D_0048BF60.unkA7 = 1;
+                gGame.unkA7 = 1;
                 request_class0_actor_sound(o, 0);
             }
             break;
@@ -560,7 +567,8 @@ void Char_StepDeathFall(DrawObjFull *o) {
 }
 
 /* A player dying as if hit from behind: leaves its room, plays our own player's sound 0, sets the hit's direction to
-   half a turn off its heading and leaves the motion to func_00596850. */
+   half a turn off its heading and leaves the motion to func_00596850.
+   File 1 only. */
 void delegate_terminal_actor_motion_to_directional_response_with_reverse_yaw_vector_candidate(DrawObjFull *o) {
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
@@ -569,29 +577,29 @@ void delegate_terminal_actor_motion_to_directional_response_with_reverse_yaw_vec
     if (o->visible != 0) {
         switch (o->act[2]) {
         case 0:
-            o->unk54F = 0xA0;
-            o->unkBA0 |= 0x120;
+            o->motionKind = 0xA0;
+            o->status |= 0x120;
             o->unkD10[0] = 1;
             Char_SaveStart(o);
             o->unk4E4[0] = 0;
             o->unk4E4[1] = 0;
             o->unk4E4[2] = 0;
             if (o->type == 0) {
-                request_room_owner_by_session_mode(o->kind);
+                announce_own_player_left_room(o->kind);
             }
             if (is_locally_controlled_actor(o) == 1) {
-                D_0048BF60.unkA7 = 1;
+                gGame.unkA7 = 1;
                 request_class0_actor_sound(o, 0);
             }
-            FIELD(o, u8, 0x148) = 0xFF;
-            FIELD(o, u8, 0x149) = 0xFF;
-            FIELD(o, u8, 0x14A) = 0xFF;
-            FIELD(o, u8, 0x14B) = 0xFF;
-            FIELD(o, u8, 0x140) = 2;
-            FIELD(o, u8, 0x13E) = 0xB;
-            FIELD(o, f32, 0x12C) = 0.0f;
-            FIELD(o, f32, 0x130) = 0.0f;
-            FIELD(o, f32, 0x134) = 1.0f;
+            o->hitterType = 0xFF;
+            o->hitterIndex = 0xFF;
+            o->hitterOwnerType = 0xFF;
+            o->hitterOwnerIndex = 0xFF;
+            o->hitStrength = 2;
+            o->hitMotion = 0xB;
+            o->hitDir[0] = 0.0f;
+            o->hitDir[1] = 0.0f;
+            o->hitDir[2] = 1.0f;
             /* match: the integer address; a plain &FIELD() keeps o + 0x12C in a register from the stores above on. */
             flvecRotY((f32 *)((s32)o + 0x12C), D_00239D30 * (f32)(s32)(u16)(o->unk92 + 0x8000) / 65536.0f);
             break;
@@ -602,7 +610,7 @@ void delegate_terminal_actor_motion_to_directional_response_with_reverse_yaw_vec
         if (o->act[2] != 0xFF) {
             func_00596850(o);
         }
-        o->unk54F = 0xA0;
-        o->unkBA0 |= 0x120;
+        o->motionKind = 0xA0;
+        o->status |= 0x120;
     }
 }

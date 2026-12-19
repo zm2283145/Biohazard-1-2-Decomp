@@ -85,8 +85,10 @@ extern u8 *gMotionBase; /* the motion being played: the offsets in its tracks co
 extern f32 gFixedAngleToRadian; /* 2 pi / 16384: fixed-point motion angles to radians */
 f32 flFCVGetValue2(f32 frame, MotionChannel *c, u16 *state);
 
-/* A skeleton (see chunk.c: hdr's word 2 points at it, word 3 is its size) copied to memory of its
-   own: the handle. */
+/* flCreateInitMotionSetHandle: Capcom's low-level library, create set up motion set handle.
+   A skeleton (see chunk.c: hdr's word 2 points at it, word 3 is its size) copied to memory of its
+   own: the handle.
+   Both games. */
 // src: MH1 0x00173A80
 s32 flCreateInitMotionSetHandle(u32 *hdr) {
     SkelFile *skel = (SkelFile *)hdr[2];
@@ -101,7 +103,9 @@ s32 flCreateInitMotionSetHandle(u32 *hdr) {
     return h;
 }
 
-/* Copies a motion's data block into new memory and returns its handle. */
+/* flCreateMotionSetHandle: Capcom's low-level library, create motion set handle.
+   Copies a motion's data block into new memory and returns its handle.
+   Both games. */
 // src: PAL-SERVER 0x00188A30 GUESS (confidence: medium)
 s32 flCreateMotionSetHandle(MotionTmp *tmp) {
     MotionData *d = tmp->data;
@@ -116,14 +120,18 @@ s32 flCreateMotionSetHandle(MotionTmp *tmp) {
     return h;
 }
 
-/* Frees the memory block behind an initial motion set handle. */
+/* flReleaseInitMotionSetHandle: Capcom's low-level library, release set up motion set handle.
+   Frees the memory block behind an initial motion set handle.
+   Both games. */
 // src: MH1-SYM 0x00173B90
 s32 flReleaseInitMotionSetHandle(s32 handle) {
     flPS2ReleaseSystemMemory(handle);
     return 1;
 }
 
-/* Frees the memory block behind a motion set handle. */
+/* flReleaseMotionSetHandle: Capcom's low-level library, release motion set handle.
+   Frees the memory block behind a motion set handle.
+   Both games. */
 // src: MH1-SYM 0x00173BB0
 s32 flReleaseMotionSetHandle(s32 handle) {
     flPS2ReleaseSystemMemory(handle);
@@ -131,7 +139,8 @@ s32 flReleaseMotionSetHandle(s32 handle) {
 }
 
 /* Puts each bone's skinning matrix (its bind pose's inverse times its world matrix) into the scratchpad, where the
-   VU1 headers read them. */
+   VU1 headers read them.
+   Both games. */
 /* match: the walk through the tree is written with goto; a loop with the same steps compiles two instructions longer.
    */
 void flSetSkinTrans(FlBone *b) {
@@ -158,7 +167,8 @@ top:
 
 /* match: the same walk as flSetSkinTrans. */
 /* Each bone's skinning matrix (its bind pose's inverse times its world matrix) into out, by its
-   number, for the tree from root. */
+   number, for the tree from root.
+   Both games. */
 // src: MH1 0x00173FB0
 void flSetSkinTransMatrixList(f32 *out, FlBone *b) {
     FlBone *root = b;
@@ -182,7 +192,9 @@ top:
     }
 }
 
-/* The matrices a part uses (list: a count, then their numbers) into the scratchpad's area. */
+/* flSetMatrixList: Capcom's low-level library, set matrix list.
+   The matrices a part uses (list: a count, then their numbers) into the scratchpad's area.
+   Both games. */
 void flSetMatrixList(s16 *list, f32 *mats) {
     s32 i = 0;
     s32 n = list[0];
@@ -193,7 +205,8 @@ void flSetMatrixList(s16 *list, f32 *mats) {
     }
 }
 
-/* A skeleton handle's bone count. */
+/* A skeleton handle's bone count.
+   Both games. */
 // src: PAL-SERVER 0x00189530 GUESS (confidence: medium)
 s32 get_skeleton_bone_count(s32 h) {
     SkelFile *s = (SkelFile *)flPS2GetSystemBuffAdrs(h);
@@ -204,13 +217,15 @@ s32 get_skeleton_bone_count(s32 h) {
     return 0;
 }
 
-/* World matrices of the tree from b at scale 1, under parent. */
+/* World matrices of the tree from b at scale 1, under parent.
+   Both games. */
 void flCalcTransSI(FlBone *b, f32 *parent) {
     flCalcTransSISub(b, parent, 1.0f, 1.0f, 1.0f);
 }
 
 /* Each bone's world matrix: its scale, the inverse of the parents' scale, its local translation,
-   times its parent's. */
+   times its parent's.
+   Both games. */
 void flCalcTransSISub(FlBone *b, f32 *parent, f32 sx, f32 sy, f32 sz) {
     f32 t[4][4];
     f32 x = b->cur[0][0];
@@ -236,12 +251,15 @@ void flCalcTransSISub(FlBone *b, f32 *parent, f32 sx, f32 sy, f32 sz) {
     }
 }
 
-/* The same into a run of bones. */
+/* The same into a run of bones.
+   Both games. */
 s32 build_bone_run_maya(FlBone *bones, s32 skel) {
     return flGetHierarchy3(bones, skel, 0, 1);
 }
 
-/* build_bone_list for a run of bones. */
+/* flGetHierarchy3: Capcom's low-level library, get hierarchy 3.
+   build_bone_list for a run of bones.
+   Both games. */
 s32 flGetHierarchy3(FlBone *bones, s32 skel, s32 unused, s32 mode) {
     s16 n;
     u8 *s;
@@ -257,8 +275,8 @@ s32 flGetHierarchy3(FlBone *bones, s32 skel, s32 unused, s32 mode) {
         bones[i].child = NULL;
         bones[i].motion = 0;
         bones[i].track = 0;
-        bones[i].unk178 = 0;
-        bones[i].unk17C = 0;
+        bones[i].cnsFunc = 0;
+        bones[i].cnsData = 0;
         flmatInit((f32 *)bones[i].local);
     }
     for (i = 0; i < n; i++) {
@@ -276,7 +294,8 @@ s32 flGetHierarchy3(FlBone *bones, s32 skel, s32 unused, s32 mode) {
     return 1;
 }
 
-/* link_bone_list for a run of bones. */
+/* link_bone_list for a run of bones.
+   Both games. */
 // src: MH1 0x00174940
 void flGetHierarchy3_sub(FlBone *bones, FlBone *b, FlBone *parent) {
     if (parent != NULL) {
@@ -292,13 +311,15 @@ void flGetHierarchy3_sub(FlBone *bones, FlBone *b, FlBone *parent) {
     }
 }
 
-/* Set the skeleton's bones up in blocks. */
+/* Set the skeleton's bones up in blocks.
+   Both games. */
 s32 build_bone_list_maya(FlBone **bones, s32 skel) {
     return build_bone_list(bones, skel, 0, 1);
 }
 
 /* The bones from a skeleton handle: cleared, read from the skeleton, linked, and posed (mode 0 or
-   1) from the root. */
+   1) from the root.
+   Both games. */
 s32 build_bone_list(FlBone **bones, s32 skel, s32 unused, s32 mode) {
     s16 n;
     u8 *s;
@@ -314,8 +335,8 @@ s32 build_bone_list(FlBone **bones, s32 skel, s32 unused, s32 mode) {
         bones[i]->child = NULL;
         bones[i]->motion = 0;
         bones[i]->track = 0;
-        bones[i]->unk178 = 0;
-        bones[i]->unk17C = 0;
+        bones[i]->cnsFunc = 0;
+        bones[i]->cnsData = 0;
         flmatInit((f32 *)bones[i]->local);
     }
     for (i = 0; i < n; i++) {
@@ -333,7 +354,8 @@ s32 build_bone_list(FlBone **bones, s32 skel, s32 unused, s32 mode) {
     return 1;
 }
 
-/* Link bone b (and, through it, its children and siblings) to its parent. */
+/* Link bone b (and, through it, its children and siblings) to its parent.
+   Both games. */
 void link_bone_list(FlBone **bones, FlBone *b, FlBone *parent) {
     if (parent != NULL) {
         b->parent = parent;
@@ -348,14 +370,16 @@ void link_bone_list(FlBone **bones, FlBone *b, FlBone *parent) {
     }
 }
 
-/* Pose the tree from b at scale 1 (the two ways). */
+/* Pose the tree from b at scale 1 (the two ways).
+   Both games. */
 // src: MH1-SYM 0x00174A00
 s32 flInitPostureHierarchySI(FlBone *b) {
     return flInitPostureHierarchySISub(b, 1.0f, 1.0f, 1.0f, (f32 *)flPS2INITMATRIX);
 }
 
 /* The bind pose of the tree from b: each bone's matrix (scale from the parents' scales) times its
-   parent's. */
+   parent's.
+   Both games. */
 s32 flInitPostureHierarchySISub(FlBone *b, f32 sx, f32 sy, f32 sz, f32 *parent) {
     f32 m[4][4];
     s32 i;
@@ -375,13 +399,15 @@ s32 flInitPostureHierarchySISub(FlBone *b, f32 sx, f32 sy, f32 sz, f32 *parent) 
     return 1;
 }
 
-/* Sets up a bone tree's rest pose with unit scale, for skeletons in Maya format. */
+/* Sets up a bone tree's rest pose with unit scale, for skeletons in Maya format.
+   Both games. */
 // src: MH1-SYM 0x00174B40
 s32 flInitPostureHierarchyMAYA(FlBone *b) {
     return flInitPostureHierarchyMAYASub(b, 1.0f, 1.0f, 1.0f, (f32 *)flPS2INITMATRIX);
 }
 
-/* The same with the local matrix only rotation and translation (the scale applied separately). */
+/* The same with the local matrix only rotation and translation (the scale applied separately).
+   Both games. */
 s32 flInitPostureHierarchyMAYASub(FlBone *b, f32 sx, f32 sy, f32 sz, f32 *parent) {
     f32 m[4][4];
     f32 t[4][4];
@@ -403,7 +429,9 @@ s32 flInitPostureHierarchyMAYASub(FlBone *b, f32 sx, f32 sy, f32 sz, f32 *parent
     return 1;
 }
 
-/* Rotation (v[3..5]) and translation (v[6..8]). */
+/* flGetMatrixWithoutScale: Capcom's low-level library, get matrix without scale.
+   Rotation (v[3..5]) and translation (v[6..8]).
+   Both games. */
 // src: MH1 0x00174C90
 s32 flGetMatrixWithoutScale(f32 *m, f32 *v) {
     flmatInit(m);
@@ -414,7 +442,8 @@ s32 flGetMatrixWithoutScale(f32 *m, f32 *v) {
     return 1;
 }
 
-/* Scale (v[0..2] times s), rotation, then translation, the parents' scale taken back out. */
+/* Scale (v[0..2] times s), rotation, then translation, the parents' scale taken back out.
+   Both games. */
 // src: MH1 0x00174CF0
 s32 flGetMatrixSI(f32 *m, f32 *v, f32 sx, f32 sy, f32 sz) {
     f32 r[4][4];
@@ -435,7 +464,8 @@ s32 flGetMatrixSI(f32 *m, f32 *v, f32 sx, f32 sy, f32 sz) {
     return 1;
 }
 
-/* The same without the parents' scale on this bone's own. */
+/* The same without the parents' scale on this bone's own.
+   Both games. */
 // src: MH1 0x00174DE0
 s32 flGetMatrixMAYA(f32 *m, f32 *v, f32 sx, f32 sy, f32 sz) {
     f32 r[4][4];
@@ -456,14 +486,16 @@ s32 flGetMatrixMAYA(f32 *m, f32 *v, f32 sx, f32 sy, f32 sz) {
     return 1;
 }
 
-/* Bone i of the skeleton: its ids, links and vectors. */
+/* flGetHierarchyData2: Capcom's low-level library, get hierarchy data 2.
+   Bone i of the skeleton: its ids, links and vectors.
+   Both games. */
 // src: MH1-SYM 0x00174EC0
 s32 flGetHierarchyData2(FlBone *b, u8 *skel, s32 i) {
     SkelFileBone *e = ((SkelFile *)skel)->bones;
 
     e += i;
 
-    b->unk174 = e->unkA;
+    b->modelDataId = e->unkA;
     b->id = e->id;
     b->layer = e->layer;
     b->childIdx = e->child;
@@ -482,7 +514,8 @@ s32 flGetHierarchyData2(FlBone *b, u8 *skel, s32 i) {
     return 1;
 }
 
-/* Evaluates track at frame into cur (fixed-point tracks: angles to radians, the rest / 16). */
+/* Evaluates track at frame into cur (fixed-point tracks: angles to radians, the rest / 16).
+   Both games. */
 s32 flGetFcurveValue(MotionTrack *t, f32 *bind, f32 *cur, f32 frame, u16 *state) {
     if (t != NULL) {
         switch (t->flags & MOTION_KIND) {

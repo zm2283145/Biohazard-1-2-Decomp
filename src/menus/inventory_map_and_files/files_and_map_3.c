@@ -1,5 +1,6 @@
 /* BOTH GAMES | menus > inventory map and files > files_and_map_3.c */
-/* The file, map, message and inventory screens. */
+/* The options screen (drawing and input), the map's room marks, the message subtitle, the storage cells of the item
+   screen and the position records. File 2 draws the options screen from here too. */
 
 #include "common.h"
 #include "ver.h"
@@ -36,7 +37,7 @@ typedef struct {
 } MapView;
 
 extern s32 D_00720B18[];
-extern MapScreen D_00720AA0;
+extern MapScreen gMapScreen;
 
 /* One marker entry (8 bytes); the map screen shows it once marked. */
 typedef struct {
@@ -60,12 +61,12 @@ typedef struct {
     u8 *admitted;        /* 0x18 */
 } MarkerTable;
 
-extern MarkerTable D_00720990[];
-extern void func_006AB4B0(void);
-extern void func_006A7BE0(s32 room, s32 *groups);
+extern MarkerTable gMapData[];
+extern void reload_map_if_loaded(void);
+extern void list_room_map_parts(s32 room, s32 *groups);
 
 /* Admits the map room and marks every entry of the marker groups its door records point to. */
-s32 admit_map_room_and_mark_its_door_record_groups_candidate(s32 room);
+s32 mark_room_seen(s32 room);
 
 /* The subtitle window: how long it is still shown, the glyph buffers of its two lines and their texts. */
 typedef struct {
@@ -82,13 +83,13 @@ typedef struct {
 extern TextWindowState D_007209B0;
 
 char *strchr(const char *s, s32 c);
-void timed_message_expiry_cleanup_original(void);
-void set_active_font_draw_order_word78(s32 order);
-void set_font_line_and_advance_size(s32 size);
-void set_active_font_palette_index_word(s32 index);
+void on_text_window_ended(void);
+void set_active_font_draw_order(s32 order);
+void set_font_square_size(s32 size);
+void set_active_font_palette_index(s32 index);
 void set_active_font_packed_rgba(u32 rgba);
 void set_active_font_cursor_xy(s32 x, s32 y);
-s32 append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(char *text, s32 buf,
+s32 draw_expanded_glyphs_with_shadow(char *text, s32 buf,
                                                                                        s32 vertical);
 
 /* One cell of the extra storage panel (stride 0x98). */
@@ -136,7 +137,8 @@ typedef struct {
     u32 flags;          /* 0x48 */
 } InvEntry;
 
-/* A record of the 64-entry position pool at D_00724030: the first halfword holds the type (bit 7 set while the record
+/* A record of the 64-entry position pool at gPositionRecords: the first halfword holds the type (bit 7 set while the
+   record
    is in use) and the id, then three coordinates. */
 typedef struct {
     s16 head;
@@ -152,12 +154,12 @@ typedef struct {
     u8 pad[6];
 } PosRecordBytes;
 
-extern PosRecord D_00724030[];
+extern PosRecord gPositionRecords[];
 void deactivate_first_position_record(s32 id);
-extern u8 D_003967D0[];
+extern u8 gRoomItems[];
 
 ItemInfo *ItemSlot_GetInfo(u8 id);
-void func_006ADE30(u8 *a, StorageCell *out);
+void fill_item_cell_text(u8 *a, StorageCell *out);
 
 /* One 2D UI sprite (12 bytes): a picture of the UI atlas, or (kind not 0) a plain box. */
 typedef struct {
@@ -180,18 +182,18 @@ typedef struct {
 
 /* An array so that the compiler addresses it as ordinary data, not as small data. */
 extern OptionsMenu D_00720BE0[];
-extern Ctrl D_003063E0;
+extern Ctrl gMenuPad;
 extern s32 D_0048C020[];   /* button bits (0x20: confirm) */
 extern u8 D_00306659[];
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 
-void reset_ui_aux_flags_and_callback(void);
-void enable_shared_ui_render_callback_once(void);
+void hide_virus_meter(void);
+void register_menu_draw(void);
 void request_bank_zero_sound_event_zero(void);
 void request_bank_zero_sound_event_one(void);
 void request_bank_zero_sound_event_two(void);
 s32 get_session_mode_byte(void);
-void func_006AE930(void);
+void close_status_menu(void);
 #ifdef VERSION_F2
 void func_0063DA40(void *player);
 s32 func_1B3820(s32 a);
@@ -202,10 +204,10 @@ void copy_saved_settings(void);
 void apply_stereo_mono_option(s32 sound);
 void apply_se_volume(s32 vol);
 void apply_bgm_volume(s32 vol);
-void tail_adapter_to_198C60(s32 x, s32 y);
+void set_screen_adjust(s32 x, s32 y);
 void draw_text_at_cursor(char *text);
-void draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(UiSprite *list, s32 count, u32 color);
-void draw_four_sixteen_pixel_ui_border_rectangles_candidate(void);
+void draw_ui_sprites(UiSprite *list, s32 count, u32 color);
+void draw_menu_border(void);
 void flSetRenderState(s32 cmd, u32 arg);
 
 #ifdef VERSION_F2
@@ -228,8 +230,8 @@ extern char D_00755290[]; /* screen Y offset at zero */
 extern char D_00755298[]; /* screen Y offset down */
 extern char D_007552A0[]; /* screen Y offset up */
 char **func_1C1D40(void); /* the quit question's lines */
-char **func_1C1D60(void); /* the button names */
-char **func_1C1D80(void); /* the row labels and setting names */
+char **get_button_hint_text(void); /* the button names */
+char **get_in_game_options_text(void); /* the row labels and setting names */
 char *get_plain_yes_no_label_unchecked(s32 n);
 #else
 extern UiSprite D_006FF1F0[]; /* the screen's frame sprites */
@@ -263,9 +265,10 @@ extern char D_0070DF40[]; /* screen Y offset up */
 #endif
 
 /* Turns a world position into the map view's units, from the scale and origin of the map it shows; returns 0 when the
-   map screen is off or that map has no origin. */
+   map screen is off or that map has no origin.
+   Both games. */
 s32 project_integer_world_xz(MapView *view, s32 x, s32 z, f32 *out) {
-    MapScreen *screen = &D_00720AA0;
+    MapScreen *screen = &gMapScreen;
     MapInfo *map;
     s16 originX;
     u8 i;
@@ -286,8 +289,9 @@ s32 project_integer_world_xz(MapView *view, s32 x, s32 z, f32 *out) {
     return 1;
 }
 
-/* Writes the drawing packet of an item message sprite from its geometry and returns the end of the packet. */
-void *append_item_message_sprite_geometry(u8 *p, s32 *s, void **uv) {
+/* Writes the drawing packet of an item message sprite from its geometry and returns the end of the packet.
+   Both games. */
+void *append_sprite_geometry(u8 *p, s32 *s, void **uv) {
     ((u64 *)p)[0] = 0x8001 | ((u64)0x64000000 << 32);
     ((u64 *)p)[1] = 0x535310;
     ((u64 *)p)[2] = 0x156;
@@ -303,11 +307,12 @@ void *append_item_message_sprite_geometry(u8 *p, s32 *s, void **uv) {
 }
 
 /* Finds the index-th marker group. With countOut it returns the group's entries and stores how many there are;
-   without, it marks every entry of the group and returns NULL. */
-void *select_marker_group(s32 index, s32 *countOut) {
+   without, it marks every entry of the group and returns NULL.
+   Both games. */
+void *get_or_mark_marker_group(s32 index, s32 *countOut) {
     s32 count;
     s32 i;
-    MarkerTable *tab = D_00720990;
+    MarkerTable *tab = gMapData;
     MarkerGroup *g;
     MarkerEntry *e;
     s32 j;
@@ -343,7 +348,10 @@ void *select_marker_group(s32 index, s32 *countOut) {
 }
 #ifdef NON_MATCHING   /* same 89 instructions; 52 words differ only in register choice: the loop counters and temporaries sit in other registers (a0/v0 instead of a1/v1) and the zero of the count starts in another slot */
 
-s32 admit_map_room_and_mark_its_door_record_groups_candidate(s32 room) {
+/* Marks a room as admitted on the map (reloading the map first if it is loaded) and marks every entry of the door
+   record groups that belong to the room. Returns how many groups the room has.
+   Both games. */
+s32 mark_room_seen(s32 room) {
     s32 groups[16];
     s32 i;
     s32 used;
@@ -354,15 +362,15 @@ s32 admit_map_room_and_mark_its_door_record_groups_candidate(s32 room) {
     s32 k;
     MarkerTable *tab;
 
-    func_006AB4B0();
-    tab = D_00720990;
+    reload_map_if_loaded();
+    tab = gMapData;
     used = 0;
-    if (D_00720990[0].loaded != 0) {
+    if (gMapData[0].loaded != 0) {
         tab->admitted[room] = 1;
         for (i = 15; i >= 0; i--) {
             groups[i] = -1;
         }
-        func_006A7BE0(room, groups);
+        list_room_map_parts(room, groups);
         for (i = 0; i < 16; i++) {
             if (groups[i] != -1) {
                 used++;
@@ -392,7 +400,8 @@ s32 admit_map_room_and_mark_its_door_record_groups_candidate(s32 room) {
 #endif
 
 /* Draws the current message as subtitles: one or two centred lines at the bottom, the second text in vertical
-   layout on the right, fading out in the last 20 frames. */
+   layout on the right, fading out in the last 20 frames.
+   Both games. */
 void draw_message_subtitle(void) {
     char line[0x100];
     TextWindowState *w;
@@ -404,19 +413,19 @@ void draw_message_subtitle(void) {
     w = &D_007209B0;
     if (w->active != 0) {
         if (w->timer == 0) {
-            timed_message_expiry_cleanup_original();
-            D_00306590.unk2A = 0;
-            D_00306590.unk3E = 0;
+            on_text_window_ended();
+            gOptions.unk2A = 0;
+            gOptions.unk3E = 0;
             return;
         }
         w->timer--;
-        if (D_00306590.unk2A == 0) {
+        if (gOptions.unk2A == 0) {
             w->timer = 0;
             return;
         }
-        set_active_font_draw_order_word78(-2);
-        set_font_line_and_advance_size(0x18);
-        set_active_font_palette_index_word(0);
+        set_active_font_draw_order(-2);
+        set_font_square_size(0x18);
+        set_active_font_palette_index(0);
         if (w->timer >= 0x15) {
             set_active_font_packed_rgba(0x80808080);
         } else {
@@ -430,39 +439,40 @@ void draw_message_subtitle(void) {
             len = strlen(line);
             width = 0x280 - len * 0xC;
             set_active_font_cursor_xy(width / 2, 0x150);
-            next = append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(
+            next = draw_expanded_glyphs_with_shadow(
                     line, w->speakerGlyphs, 0);
             strcpy(line, strchr(w->speaker, 0xA) + 1);
             len = strlen(line);
             width = 0x280 - len * 0xC;
             set_active_font_cursor_xy(width / 2, 0x168);
-            append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(line, next, 0);
+            draw_expanded_glyphs_with_shadow(line, next, 0);
         } else {
             len = strlen(w->speaker);
             width = 0x280 - len * 0xC;
             set_active_font_cursor_xy(width / 2, 0x150);
-            append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(
+            draw_expanded_glyphs_with_shadow(
                     w->speaker, w->speakerGlyphs, 0);
         }
         set_active_font_cursor_xy(0x228, 0x40);
-        append_preexpanded_text_bitmap_glyphs_with_horizontal_or_vertical_layout_candidate(w->text, w->textGlyphs, 1);
+        draw_expanded_glyphs_with_shadow(w->text, w->textGlyphs, 1);
     }
 }
 
-/* Copies the local player's thirty-two storage items into the panel's cells, with their item information. */
-void snapshot_local_actor_thirty_two_storage(StorageOwner *owner) {
+/* Copies the local player's thirty-two storage items into the panel's cells, with their item information.
+   Both games. */
+void load_storage_cells(StorageOwner *owner) {
     StorageCell *cell;
     s32 i;
     ItemInfo *info;
     s32 mark;
 
-    if (owner->player == D_0048BF7D[0]) {
-        cell = (StorageCell *)(D_0023BFBC + 0x1D38);
+    if (owner->player == gGamePlayerNo[0]) {
+        cell = (StorageCell *)D_0023BFBC->storage;
         for (i = 0; i < 32; i++, cell++) {
             cell->flags = owner->items[i] != 0;
             if (cell->flags != 0) {
                 cell->itemId = owner->items[i];
-                func_006ADE30(D_003967D0 + cell->itemId * 0x3C, cell);
+                fill_item_cell_text(gRoomItems + cell->itemId * 0x3C, cell);
                 info = ItemSlot_GetInfo(cell->itemId);
                 if (info == NULL) {
                     cell->flags = 0;
@@ -485,7 +495,8 @@ void snapshot_local_actor_thirty_two_storage(StorageOwner *owner) {
     }
 }
 
-/* Tells whether the two inventory entries hold the same content in a way that lets them stack or pair up. */
+/* Tells whether the two inventory entries hold the same content in a way that lets them stack or pair up.
+   Both games. */
 s32 test_same_content_inventory_pair(InvEntry *a, InvEntry *b) {
     s32 id;
 
@@ -515,8 +526,9 @@ s32 test_same_content_inventory_pair(InvEntry *a, InvEntry *b) {
 }
 
 /* How many sprites there are in the list (it ends with a negative id). Static and defined before its caller:
-   the original keeps the caller's sprite list in a2 across the call. */
-static s32 count_cbyte_ui_descriptors(UiSprite *s) {
+   the original keeps the caller's sprite list in a2 across the call.
+   Both games. */
+static s32 count_sprites(UiSprite *s) {
     s32 n = 0;
 
     while (s->id >= 0) {
@@ -528,7 +540,8 @@ static s32 count_cbyte_ui_descriptors(UiSprite *s) {
 
 #ifdef VERSION_F2
 /* Draws the options screen: the frame, the row labels and each setting's value, the row under the cursor in
-   bright colours. While the quit question is up (or the screen is closing) it draws the question's lines instead. */
+   bright colours. While the quit question is up (or the screen is closing) it draws the question's lines instead.
+   File 2 only. */
 void draw_options_screen(void) {
     char text[0x88];
     char letter[8]; /* match: the buffer's size sets where it sits in the frame */
@@ -545,17 +558,17 @@ void draw_options_screen(void) {
     UiSprite *frame;
     s32 value;
 
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x14);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x14);
+    set_active_font_palette_index(0);
     if ((D_00720BE0->row == 9 && D_00720BE0->phase != 0) || D_00720BE0->row == 0xB) {
         if (get_session_mode_byte() == 1) {
             frame = D_00740160;
         } else {
             frame = D_00740000;
         }
-        draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(frame, count_cbyte_ui_descriptors(frame) - 3, -1);
-        draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+        draw_ui_sprites(frame, count_sprites(frame) - 3, -1);
+        draw_menu_border();
         set_active_font_packed_rgba(0x80808080);
         y = 0xB4;
         /* match: the loop counter is set before the loop, not in its head */
@@ -567,7 +580,7 @@ void draw_options_screen(void) {
             if (line == 1 && get_session_mode_byte() == 0) {
                 continue;
             }
-            if (line >= 3 && D_00306590.scenario == 0x14) {
+            if (line >= 3 && gOptions.scenario == 0x14) {
                 y += 0x14;
                 continue;
             }
@@ -603,8 +616,8 @@ void draw_options_screen(void) {
     } else {
         frame = D_00740000;
     }
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(frame, count_cbyte_ui_descriptors(frame), -1);
-    draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+    draw_ui_sprites(frame, count_sprites(frame), -1);
+    draw_menu_border();
     labelPos = D_007402C0[0];
     /* match: the row counter is set before the label index, outside the loop head, and the position goes through x and
        y */
@@ -662,7 +675,7 @@ void draw_options_screen(void) {
         } else {
             set_active_font_packed_rgba(0x80404040);
         }
-        draw_text_at_cursor(func_1C1D80()[label]);
+        draw_text_at_cursor(get_in_game_options_text()[label]);
         label++;
     }
     layoutPos = D_007402E0;
@@ -672,31 +685,31 @@ void draw_options_screen(void) {
     } else {
         set_active_font_packed_rgba(0x80404040);
     }
-    strcpy(text, func_1C1D80()[8]);
+    strcpy(text, get_in_game_options_text()[8]);
     letter[0] = ' ';
     letter[2] = 0;
-    letter[1] = (s8)D_00306590.unk2C + 'A';
+    letter[1] = (s8)gOptions.buttonType + 'A';
     draw_text_at_cursor(text);
     draw_text_at_cursor(letter);
-    buttons = D_00740320[D_00306590.unk2C];
+    buttons = D_00740320[gOptions.buttonType];
     set_active_font_cursor_xy(layoutPos[2], layoutPos[3]);
-    draw_text_at_cursor(func_1C1D60()[buttons[0]]);
+    draw_text_at_cursor(get_button_hint_text()[buttons[0]]);
     set_active_font_cursor_xy(layoutPos[4], layoutPos[5]);
-    draw_text_at_cursor(func_1C1D60()[buttons[1]]);
+    draw_text_at_cursor(get_button_hint_text()[buttons[1]]);
     set_active_font_cursor_xy(layoutPos[6], layoutPos[7]);
-    draw_text_at_cursor(func_1C1D60()[buttons[2]]);
+    draw_text_at_cursor(get_button_hint_text()[buttons[2]]);
     set_active_font_cursor_xy(layoutPos[8], layoutPos[9]);
     if (D_00720BE0->row == 1) {
         set_active_font_packed_rgba(0x80808080);
     } else {
         set_active_font_packed_rgba(0x80404040);
     }
-    draw_text_at_cursor(func_1C1D80()[15]);
+    draw_text_at_cursor(get_in_game_options_text()[15]);
     set_active_font_cursor_xy(layoutPos[10], layoutPos[11]);
-    if (D_00306590.vibration != 0) {
-        draw_text_at_cursor(func_1C1D80()[9]);
+    if (gOptions.vibration != 0) {
+        draw_text_at_cursor(get_in_game_options_text()[9]);
     } else {
-        draw_text_at_cursor(func_1C1D80()[10]);
+        draw_text_at_cursor(get_in_game_options_text()[10]);
     }
     valuePos = D_00740300;
     set_active_font_cursor_xy(D_00740300[0], D_00740302[0]);
@@ -705,9 +718,9 @@ void draw_options_screen(void) {
     } else {
         set_active_font_packed_rgba(0x80404040);
     }
-    draw_text_at_cursor(func_1C1D80()[13]);
+    draw_text_at_cursor(get_in_game_options_text()[13]);
     set_active_font_cursor_xy(valuePos[2], valuePos[3]);
-    sprintf(text, D_00755260, D_00306590.bgmVol);
+    sprintf(text, D_00755260, gOptions.bgmVol);
     draw_text_at_cursor(text);
     set_active_font_cursor_xy(valuePos[4], valuePos[5]);
     if (D_00720BE0->row == 4) {
@@ -715,9 +728,9 @@ void draw_options_screen(void) {
     } else {
         set_active_font_packed_rgba(0x80404040);
     }
-    draw_text_at_cursor(func_1C1D80()[14]);
+    draw_text_at_cursor(get_in_game_options_text()[14]);
     set_active_font_cursor_xy(valuePos[6], valuePos[7]);
-    sprintf(text, D_00755260, D_00306590.seVol);
+    sprintf(text, D_00755260, gOptions.seVol);
     draw_text_at_cursor(text);
     if (D_00720BE0->row == 5) {
         set_active_font_packed_rgba(0x80808080);
@@ -725,7 +738,7 @@ void draw_options_screen(void) {
         set_active_font_packed_rgba(0x80404040);
     }
     set_active_font_cursor_xy(valuePos[8], valuePos[9]);
-    value = D_00306590.brightness - 0x80;
+    value = gOptions.brightness - 0x80;
     if (value == 0) {
         sprintf(text, D_00755268, value);
     } else if (value > 0) {
@@ -740,12 +753,12 @@ void draw_options_screen(void) {
         set_active_font_packed_rgba(0x80404040);
     }
     set_active_font_cursor_xy(valuePos[10], valuePos[11]);
-    if (D_00306590.adjustX == 0) {
-        sprintf(text, D_00755278, D_00306590.adjustX);
-    } else if (D_00306590.adjustX > 0) {
-        sprintf(text, D_00755280, D_00306590.adjustX);
+    if (gOptions.adjustX == 0) {
+        sprintf(text, D_00755278, gOptions.adjustX);
+    } else if (gOptions.adjustX > 0) {
+        sprintf(text, D_00755280, gOptions.adjustX);
     } else {
-        sprintf(text, D_00755288, D_00306590.adjustX);
+        sprintf(text, D_00755288, gOptions.adjustX);
     }
     draw_text_at_cursor(text);
     if (D_00720BE0->row == 7) {
@@ -754,7 +767,7 @@ void draw_options_screen(void) {
         set_active_font_packed_rgba(0x80404040);
     }
     set_active_font_cursor_xy(valuePos[12], valuePos[13]);
-    value = D_00306590.adjustY / 2;
+    value = gOptions.adjustY / 2;
     if (value == 0) {
         sprintf(text, D_00755290, value);
     } else if (value > 0) {
@@ -764,11 +777,12 @@ void draw_options_screen(void) {
     }
     draw_text_at_cursor(text);
     flSetRenderState(0x6C, 1);
-    publish_combined_render_mode(4, 5);
+    set_blend_mode(4, 5);
 }
 #else
 /* Draws the options screen: the frame, the row labels and each setting's value, the row under the cursor in
-   bright colours. While the quit question is up (or the screen is closing) it draws the question's lines instead. */
+   bright colours. While the quit question is up (or the screen is closing) it draws the question's lines instead.
+   File 1 only. */
 void draw_options_screen(void) {
     /* match: the order of the locals' declarations decides the saved registers */
     char text[0x80];
@@ -787,17 +801,17 @@ void draw_options_screen(void) {
     UiSprite *frame;
     s32 value;
 
-    set_active_font_draw_order_word78(-2);
-    set_font_line_and_advance_size(0x14);
-    set_active_font_palette_index_word(0);
+    set_active_font_draw_order(-2);
+    set_font_square_size(0x14);
+    set_active_font_palette_index(0);
     if ((D_00720BE0->row == 9 && D_00720BE0->phase != 0) || D_00720BE0->row == 0xB) {
         if (get_session_mode_byte() == 1) {
             frame = D_006FF350;
         } else {
             frame = D_006FF1F0;
         }
-        draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(frame, count_cbyte_ui_descriptors(frame) - 3, -1);
-        draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+        draw_ui_sprites(frame, count_sprites(frame) - 3, -1);
+        draw_menu_border();
         set_active_font_packed_rgba(0x80808080);
         x = 0x96;
         y = 0xB4;
@@ -845,8 +859,8 @@ void draw_options_screen(void) {
     } else {
         frame = D_006FF1F0;
     }
-    draw_counted_ui_atlas_sprites_or_solid_rectangles_candidate(frame, count_cbyte_ui_descriptors(frame), -1);
-    draw_four_sixteen_pixel_ui_border_rectangles_candidate();
+    draw_ui_sprites(frame, count_sprites(frame), -1);
+    draw_menu_border();
     labelPos = D_006FF4B0[0];
     /* match: the row counter is set before the label index, outside the loop head, and the position goes through x and
        y */
@@ -916,9 +930,9 @@ void draw_options_screen(void) {
     }
     strcpy(text, D_0070DEA0);
     text[6] = 0;
-    text[5] = (s8)D_00306590.unk2C + 'A';
+    text[5] = (s8)gOptions.buttonType + 'A';
     draw_text_at_cursor(text);
-    buttons = D_006FF540[D_00306590.unk2C];
+    buttons = D_006FF540[gOptions.buttonType];
     set_active_font_cursor_xy(layoutPos[2], layoutPos[3]);
     draw_text_at_cursor(D_006FF530[buttons[0]]);
     set_active_font_cursor_xy(layoutPos[4], layoutPos[5]);
@@ -933,7 +947,7 @@ void draw_options_screen(void) {
     }
     draw_text_at_cursor(D_0070DEA8);
     set_active_font_cursor_xy(layoutPos[10], layoutPos[11]);
-    if (D_00306590.vibration != 0) {
+    if (gOptions.vibration != 0) {
         draw_text_at_cursor(D_0070DEB8);
     } else {
         draw_text_at_cursor(D_0070DEC0);
@@ -945,7 +959,7 @@ void draw_options_screen(void) {
     } else {
         set_active_font_packed_rgba(0x80404040);
     }
-    if (D_00306590.sound == 0) {
+    if (gOptions.sound == 0) {
         draw_text_at_cursor(D_0070DEC8);
     } else {
         draw_text_at_cursor(D_0070DED0);
@@ -958,7 +972,7 @@ void draw_options_screen(void) {
     }
     draw_text_at_cursor(D_0070DEE0);
     set_active_font_cursor_xy(valuePos[4], valuePos[5]);
-    sprintf(text, D_0070DEF0, D_00306590.bgmVol);
+    sprintf(text, D_0070DEF0, gOptions.bgmVol);
     draw_text_at_cursor(text);
     set_active_font_cursor_xy(valuePos[6], valuePos[7]);
     if (D_00720BE0->row == 4) {
@@ -968,7 +982,7 @@ void draw_options_screen(void) {
     }
     draw_text_at_cursor(D_0070DEF8);
     set_active_font_cursor_xy(valuePos[8], valuePos[9]);
-    sprintf(text, D_0070DEF0, D_00306590.seVol);
+    sprintf(text, D_0070DEF0, gOptions.seVol);
     draw_text_at_cursor(text);
     if (D_00720BE0->row == 5) {
         set_active_font_packed_rgba(0x80808080);
@@ -976,7 +990,7 @@ void draw_options_screen(void) {
         set_active_font_packed_rgba(0x80404040);
     }
     set_active_font_cursor_xy(valuePos[10], valuePos[11]);
-    value = D_00306590.brightness - 0x80;
+    value = gOptions.brightness - 0x80;
     if (value == 0) {
         sprintf(text, D_0070DF08, value);
     } else if (value > 0) {
@@ -991,12 +1005,12 @@ void draw_options_screen(void) {
         set_active_font_packed_rgba(0x80404040);
     }
     set_active_font_cursor_xy(valuePos[12], valuePos[13]);
-    if (D_00306590.adjustX == 0) {
-        sprintf(text, D_0070DF18, D_00306590.adjustX);
-    } else if (D_00306590.adjustX > 0) {
-        sprintf(text, D_0070DF20, D_00306590.adjustX);
+    if (gOptions.adjustX == 0) {
+        sprintf(text, D_0070DF18, gOptions.adjustX);
+    } else if (gOptions.adjustX > 0) {
+        sprintf(text, D_0070DF20, gOptions.adjustX);
     } else {
-        sprintf(text, D_0070DF28, D_00306590.adjustX);
+        sprintf(text, D_0070DF28, gOptions.adjustX);
     }
     draw_text_at_cursor(text);
     if (D_00720BE0->row == 7) {
@@ -1005,7 +1019,7 @@ void draw_options_screen(void) {
         set_active_font_packed_rgba(0x80404040);
     }
     set_active_font_cursor_xy(valuePos[14], valuePos[15]);
-    value = D_00306590.adjustY / 2;
+    value = gOptions.adjustY / 2;
     if (value == 0) {
         sprintf(text, D_0070DF30, value);
     } else if (value > 0) {
@@ -1015,11 +1029,12 @@ void draw_options_screen(void) {
     }
     draw_text_at_cursor(text);
     flSetRenderState(0x6C, 1);
-    publish_combined_render_mode(4, 5);
+    set_blend_mode(4, 5);
 }
 #endif
 
-/* Frees every type-four record, then packs the pool so that the used records come first. */
+/* Frees every type-four record, then packs the pool so that the used records come first.
+   Both games. */
 void deactivate_type_four_position_records(void) {
     PosRecord *src;
     PosRecord *dst;
@@ -1028,13 +1043,13 @@ void deactivate_type_four_position_records(void) {
     s32 i;
     PosRecord *slot;
 
-    entry = (PosRecordBytes *)D_00724030;
+    entry = (PosRecordBytes *)gPositionRecords;
     for (i = 0; i < 64; i++, entry++) {
         if ((entry->type & 0x80) && (entry->type & 0x7F) == 4) {
             deactivate_first_position_record(entry->id);
         }
     }
-    slot = D_00724030;
+    slot = gPositionRecords;
     for (i = 0; i < 64; i++, slot++) {
         dst = slot;
         if (!(((PosRecordBytes *)slot)->type & 0x80)) {
@@ -1048,8 +1063,9 @@ void deactivate_type_four_position_records(void) {
 }
 
 /* Runs one frame of the options screen: moves between rows, changes the selected setting, resets all
-   settings to their defaults, and handles the quit question and the closing countdown. */
-void tick_original_options_edit_defaults_quit(void) {
+   settings to their defaults, and handles the quit question and the closing countdown.
+   Both games. */
+void update_options_screen(void) {
     OptionsMenu *menu;
     u16 pressed;
     u16 buttons;
@@ -1061,22 +1077,22 @@ void tick_original_options_edit_defaults_quit(void) {
 
     menu = D_00720BE0;
     /* match: buttons is built before pressed is read into its own variable. */
-    buttons = (u16)D_003063E0.repeat | (u16)D_003063E0.pressed;
-    pressed = D_003063E0.pressed;
+    buttons = (u16)gMenuPad.repeat | (u16)gMenuPad.pressed;
+    pressed = gMenuPad.pressed;
     action = D_0048C020[0];
     switch (D_00720BE0->step) {
     case 0:
-        reset_ui_aux_flags_and_callback();
+        hide_virus_meter();
         menu->step++;
         menu->row = 10;
         menu->phase = 0;
-        enable_shared_ui_render_callback_once();
+        register_menu_draw();
         break;
     case 1:
         if (get_session_mode_byte() == 1 && (pressed & 0x4000)) {
-            func_006AE930();
-            D_0048BF60.unkC4 = 0;
-            func_006AB4E0(0);
+            close_status_menu();
+            gGame.mapOpen = 0;
+            load_item_message_files(0);
             return;
         }
         phase = menu->phase;
@@ -1113,146 +1129,146 @@ void tick_original_options_edit_defaults_quit(void) {
         switch (menu->row) {
         case 0:
             if (buttons & 8) {
-                if (D_00306590.unk2C == 5) {
-                    D_00306590.unk2C = 0;
+                if (gOptions.buttonType == 5) {
+                    gOptions.buttonType = 0;
                 } else {
-                    D_00306590.unk2C++;
+                    gOptions.buttonType++;
                 }
                 request_bank_zero_sound_event_two();
             } else if (buttons & 4) {
-                if (D_00306590.unk2C == 0) {
-                    D_00306590.unk2C = 5;
+                if (gOptions.buttonType == 0) {
+                    gOptions.buttonType = 5;
                 } else {
-                    D_00306590.unk2C--;
+                    gOptions.buttonType--;
                 }
                 request_bank_zero_sound_event_two();
             }
             break;
         case 1:
-            before = D_00306590.vibration;
+            before = gOptions.vibration;
             if (buttons & 8) {
-                D_00306590.vibration = (before + 1) & 1;
+                gOptions.vibration = (before + 1) & 1;
                 request_bank_zero_sound_event_two();
             } else if (buttons & 4) {
-                D_00306590.vibration = (before - 1) & 1;
+                gOptions.vibration = (before - 1) & 1;
                 request_bank_zero_sound_event_two();
             }
-            if (before != D_00306590.vibration && D_00306590.vibration == 1) {
-                request_port0_vibration_gated(2);
+            if (before != gOptions.vibration && gOptions.vibration == 1) {
+                start_pad0_vibration(2);
             }
             break;
         case 2:
             if (buttons & 8) {
-                D_00306590.sound = (D_00306590.sound + 1) & 1;
-                apply_stereo_mono_option(D_00306590.sound);
+                gOptions.sound = (gOptions.sound + 1) & 1;
+                apply_stereo_mono_option(gOptions.sound);
                 request_bank_zero_sound_event_two();
             } else if (buttons & 4) {
-                D_00306590.sound = (D_00306590.sound - 1) & 1;
-                apply_stereo_mono_option(D_00306590.sound);
+                gOptions.sound = (gOptions.sound - 1) & 1;
+                apply_stereo_mono_option(gOptions.sound);
                 request_bank_zero_sound_event_two();
             }
             break;
         case 3:
-            if ((buttons & 8) && D_00306590.bgmVol != 7) {
-                D_00306590.bgmVol++;
-                apply_bgm_volume(D_00306590.bgmVol);
+            if ((buttons & 8) && gOptions.bgmVol != 7) {
+                gOptions.bgmVol++;
+                apply_bgm_volume(gOptions.bgmVol);
                 request_bank_zero_sound_event_two();
-            } else if ((buttons & 4) && D_00306590.bgmVol != 0) {
-                D_00306590.bgmVol--;
-                apply_bgm_volume(D_00306590.bgmVol);
+            } else if ((buttons & 4) && gOptions.bgmVol != 0) {
+                gOptions.bgmVol--;
+                apply_bgm_volume(gOptions.bgmVol);
                 request_bank_zero_sound_event_two();
             }
             break;
         case 4:
-            if ((buttons & 8) && D_00306590.seVol != 7) {
-                D_00306590.seVol++;
-                apply_se_volume(D_00306590.seVol);
+            if ((buttons & 8) && gOptions.seVol != 7) {
+                gOptions.seVol++;
+                apply_se_volume(gOptions.seVol);
                 request_bank_zero_sound_event_two();
-            } else if ((buttons & 4) && D_00306590.seVol != 0) {
-                D_00306590.seVol--;
-                apply_se_volume(D_00306590.seVol);
+            } else if ((buttons & 4) && gOptions.seVol != 0) {
+                gOptions.seVol--;
+                apply_se_volume(gOptions.seVol);
                 request_bank_zero_sound_event_two();
             }
             break;
         case 5:
             if (buttons & 8) {
-                value = D_00306590.brightness;
+                value = gOptions.brightness;
                 fromDefault = value - 0x80;
                 if (fromDefault == 0) {
                     value++;
-                    D_00306590.brightness = value;
+                    gOptions.brightness = value;
                 } else if (fromDefault > 0) {
                     value++;
                     if (value < 0xA4) {
-                        D_00306590.brightness = value;
+                        gOptions.brightness = value;
                     }
                 } else {
                     value += 2;
                     if (value < 0xA4) {
-                        D_00306590.brightness = value;
+                        gOptions.brightness = value;
                     }
                 }
-                if (fromDefault != D_00306590.brightness - 0x80) {
+                if (fromDefault != gOptions.brightness - 0x80) {
                     request_bank_zero_sound_event_two();
                 }
             } else if (buttons & 4) {
-                value = D_00306590.brightness;
+                value = gOptions.brightness;
                 fromDefault = value - 0x80;
                 if (fromDefault == 0) {
                     value -= 2;
-                    D_00306590.brightness = value;
+                    gOptions.brightness = value;
                 } else if (fromDefault > 0) {
                     value--;
                     if (value > 0x38) {
-                        D_00306590.brightness = value;
+                        gOptions.brightness = value;
                     }
                 } else {
                     value -= 2;
                     if (value > 0x38) {
-                        D_00306590.brightness = value;
+                        gOptions.brightness = value;
                     }
                 }
-                if (fromDefault != D_00306590.brightness - 0x80) {
+                if (fromDefault != gOptions.brightness - 0x80) {
                     request_bank_zero_sound_event_two();
                 }
             }
             break;
         case 6:
-            if ((buttons & 8) && D_00306590.adjustX < 10) {
-                D_00306590.adjustX++;
-                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+            if ((buttons & 8) && gOptions.adjustX < 10) {
+                gOptions.adjustX++;
+                set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
                 request_bank_zero_sound_event_two();
-            } else if ((buttons & 4) && D_00306590.adjustX > -10) {
-                D_00306590.adjustX--;
-                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+            } else if ((buttons & 4) && gOptions.adjustX > -10) {
+                gOptions.adjustX--;
+                set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
                 request_bank_zero_sound_event_two();
             }
             break;
         case 7:
-            if ((buttons & 8) && D_00306590.adjustY < 10) {
-                D_00306590.adjustY += 2;
-                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+            if ((buttons & 8) && gOptions.adjustY < 10) {
+                gOptions.adjustY += 2;
+                set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
                 request_bank_zero_sound_event_two();
-            } else if ((buttons & 4) && D_00306590.adjustY > -10) {
-                D_00306590.adjustY -= 2;
-                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+            } else if ((buttons & 4) && gOptions.adjustY > -10) {
+                gOptions.adjustY -= 2;
+                set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
                 request_bank_zero_sound_event_two();
             }
             break;
         case 8:
             if (action & 0x20) {
-                D_00306590.unk2C = 0;
-                D_00306590.vibration = 1;
-                D_00306590.sound = 0;
-                D_00306590.bgmVol = 7;
-                D_00306590.brightness = 0x80;
-                D_00306590.seVol = 7;
-                D_00306590.adjustX = 0;
-                D_00306590.adjustY = 0;
-                apply_stereo_mono_option(D_00306590.sound);
-                apply_bgm_volume(D_00306590.bgmVol);
-                apply_se_volume(D_00306590.seVol);
-                tail_adapter_to_198C60(D_00306590.adjustX, D_00306590.adjustY);
+                gOptions.buttonType = 0;
+                gOptions.vibration = 1;
+                gOptions.sound = 0;
+                gOptions.bgmVol = 7;
+                gOptions.brightness = 0x80;
+                gOptions.seVol = 7;
+                gOptions.adjustX = 0;
+                gOptions.adjustY = 0;
+                apply_stereo_mono_option(gOptions.sound);
+                apply_bgm_volume(gOptions.bgmVol);
+                apply_se_volume(gOptions.seVol);
+                set_screen_adjust(gOptions.adjustX, gOptions.adjustY);
                 request_bank_zero_sound_event_zero();
             }
             break;
@@ -1297,24 +1313,24 @@ void tick_original_options_edit_defaults_quit(void) {
             if (action & 0x20) {
                 D_0048C020[0] &= ~0x20;
                 request_bank_zero_sound_event_zero();
-                func_006AE930();
-                D_0048BF60.unkC4 = 0;
-                func_006AB4E0(0);
+                close_status_menu();
+                gGame.mapOpen = 0;
+                load_item_message_files(0);
             }
             break;
         case 11:
             if (--menu->phase == 0) {
 #ifdef VERSION_F2
-                func_0063DA40(&D_00476DD0[D_0048BF60.unk1D]);
+                func_0063DA40(&gPlayers[gGame.playerNo]);
 #else
-                func_00637ED0(&D_00476DD0[D_0048BF60.unk1D]);
+                func_00637ED0(&gPlayers[gGame.playerNo]);
 #endif
-                D_0048BF60.unkA7 = 1;
-                D_0048BF60.unkA6 = 1;
+                gGame.unkA7 = 1;
+                gGame.unkA6 = 1;
 #ifdef VERSION_F2
-                D_0048BF60.unk2A = 1;
+                gGame.unk2A = 1;
 #endif
-                func_006AE930();
+                close_status_menu();
                 if (get_session_mode_byte() == 0) {
                     D_00306659[0] = 1;
                 }

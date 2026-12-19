@@ -22,7 +22,8 @@ void or_primary_animation_track_flags_82(DrawObjFull *o);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 
-/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action.
+   File 2 only. */
 s32 func_00604AC0(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
@@ -30,7 +31,8 @@ s32 func_00604AC0(DrawObjFull *o) {
     return 0;
 }
 
-/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action.
+   File 2 only. */
 s32 func_00604B00(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
@@ -38,7 +40,8 @@ s32 func_00604B00(DrawObjFull *o) {
     return 0;
 }
 
-/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action.
+   File 2 only. */
 s32 func_00604B40(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
@@ -46,7 +49,8 @@ s32 func_00604B40(DrawObjFull *o) {
     return 0;
 }
 
-/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action.
+   File 2 only. */
 s32 func_00604CA0(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
@@ -54,7 +58,8 @@ s32 func_00604CA0(DrawObjFull *o) {
     return 0;
 }
 
-/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action.
+   File 2 only. */
 s32 func_00604E00(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
@@ -63,7 +68,8 @@ s32 func_00604E00(DrawObjFull *o) {
 }
 
 /* Ends a held action once button 0x10, or both buttons of 0x440, are let go: step 2 goes on to step 5 and tells the
-   others, step 3 goes to action 2, substate 0xF. */
+   others, step 3 goes to action 2, substate 0xF.
+   File 2 only. */
 s32 route_actor_phase2_3_request_release(DrawObjFull *o) {
     u32 f;
 
@@ -92,7 +98,8 @@ s32 route_actor_phase2_3_request_release(DrawObjFull *o) {
     return 0;
 }
 
-/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action.
+   File 2 only. */
 s32 func_00605130(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
@@ -100,7 +107,8 @@ s32 func_00605130(DrawObjFull *o) {
     return 0;
 }
 
-/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action.
+   File 2 only. */
 s32 func_00605170(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
@@ -108,7 +116,8 @@ s32 func_00605170(DrawObjFull *o) {
     return 0;
 }
 
-/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action. */
+/* For a player (type 0), runs the zone and idle checks; returns 1 when they start an action.
+   File 2 only. */
 s32 func_00605220(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
@@ -117,7 +126,8 @@ s32 func_00605220(DrawObjFull *o) {
 }
 
 /* Ends a held action once button 0x20, or both buttons of 0x440, are let go: step 2 goes on to step 5 and tells the
-   others, step 3 goes to action 2, substate 0x13. */
+   others, step 3 goes to action 2, substate 0x13.
+   File 2 only. */
 s32 func_00605260(DrawObjFull *o) {
     u32 f;
 
@@ -146,16 +156,17 @@ s32 func_00605260(DrawObjFull *o) {
     return 0;
 }
 
-/* Plays the looping motion of action 0x2D and ticks its animation. */
+/* Plays the looping motion of action 0x2D and ticks its animation.
+   File 2 only. */
 void func_00606390(DrawObjFull *o) {
-    o->unk54A |= 0x14;
+    o->moveFlags |= 0x14;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0x2D;
+        o->motionKind = 0x2D;
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;

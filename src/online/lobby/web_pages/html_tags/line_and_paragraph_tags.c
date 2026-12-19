@@ -12,32 +12,30 @@
 
 #include "capcom/common_9.h"
 #include "capcom/html.h"
+#include "html_tag_handlers.h"
 
-void tagoutprintf4(u8 *text);
-void tagoutprintf6(u8 *text);
 void set_align_data(HtmlCell *cell);
 void DISP_HR_LINE(s32 center);
-void get_tag_in_parameter(u8 **cur, char *buf, s32 size);
-s32 get_numeric_parameter2(char *str);
-void tagoutprintf3(u8 *text);
 extern HtmlKeyword tr_align_dat[4];
 
-/* <BR>: ends the line. */
-// src: MH1 0x005FE580 (the same code as tagAct_030, other symbols)
-s32 tagAct_047(u8 **cur, u8 *text) {
-    tagoutprintf4(text);
+/* <BR>: ends the line.
+   Both games. */
+// src: MH1 0x005FE580 (the same code as lay_out_text_for_tag, other symbols)
+s32 end_line_tag(u8 **cur, u8 *text) {
+    lay_out_text_and_end_line(text);
     return 0;
 }
 
-/* <CENTER>: lays out the text so far and centres what follows, in the table cell or on the page. */
+/* <CENTER>: lays out the text so far and centres what follows, in the table cell or on the page.
+   Both games. */
 // src: MH1 0x005FDFE0
-s32 tagAct_043(u8 **cur, u8 *text) {
+s32 start_center_tag(u8 **cur, u8 *text) {
     HtmlState *html;
     HtmlCell *cell;
     u8 center;
     u8 depth;
 
-    tagoutprintf6(text);
+    lay_out_text_and_end_nonempty_line(text);
     html = gHtml;
     if (html->tableDepth != 0) {
         cell = &html->cells[html->curCell];
@@ -59,15 +57,16 @@ s32 tagAct_043(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* </CENTER>: lays out the text so far and takes one <CENTER> back. */
+/* </CENTER>: lays out the text so far and takes one <CENTER> back.
+   Both games. */
 // src: MH1 0x005FE0A0
-s32 tagAct_044(u8 **cur, u8 *text) {
+s32 end_center_tag(u8 **cur, u8 *text) {
     HtmlState *html;
     HtmlCell *cell;
     u8 center;
     u8 depth;
 
-    tagoutprintf6(text);
+    lay_out_text_and_end_nonempty_line(text);
     html = gHtml;
     if (html->tableDepth != 0) {
         cell = &html->cells[html->curCell];
@@ -88,44 +87,48 @@ s32 tagAct_044(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <DL>: ends the text before it, with an empty line unless the line above is one. */
+/* <DL>: ends the text before it, with an empty line unless the line above is one.
+   Both games. */
 // src: MH1 0x005FE200
-s32 tagAct_060(u8 **cur, u8 *text) {
-    tagoutprintf6(text);
+s32 start_definition_list_tag(u8 **cur, u8 *text) {
+    lay_out_text_and_end_nonempty_line(text);
     if (gHtml->lines[gHtml->lineNo - 1].w != 0) {
-        tagoutprintf4(text);
+        lay_out_text_and_end_line(text);
     }
     return 0;
 }
 
-/* <P>: as <DL>, unless a paragraph is open; opens one. */
+/* <P>: as <DL>, unless a paragraph is open; opens one.
+   Both games. */
 // src: MH1 0x005FE340
-s32 tagAct_063(u8 **cur, u8 *text) {
-    tagoutprintf6(text);
+s32 start_paragraph_tag(u8 **cur, u8 *text) {
+    lay_out_text_and_end_nonempty_line(text);
     if (gHtml->paragraph == 0) {
         if (gHtml->lines[gHtml->lineNo - 1].w != 0) {
-            tagoutprintf4(text);
+            lay_out_text_and_end_line(text);
         }
         gHtml->paragraph = 1;
     }
     return 0;
 }
 
-/* </P>: closes the paragraph, then as <DL>. */
+/* </P>: closes the paragraph, then as <DL>.
+   Both games. */
 // src: MH1 0x005FE3B0
-s32 tagAct_064(u8 **cur, u8 *text) {
+s32 end_paragraph_tag(u8 **cur, u8 *text) {
     gHtml->paragraph = 0;
-    tagoutprintf6(text);
+    lay_out_text_and_end_nonempty_line(text);
     if (gHtml->lines[gHtml->lineNo - 1].w != 0) {
-        tagoutprintf4(text);
+        lay_out_text_and_end_line(text);
     }
     return 0;
 }
 
-/* </DL>: ends the text before it and the indent of <DD>. */
+/* </DL>: ends the text before it and the indent of <DD>.
+   Both games. */
 // src: MH1 0x005FE410
-s32 tagAct_041(u8 **cur, u8 *text) {
-    tagoutprintf4(text);
+s32 end_definition_list_tag(u8 **cur, u8 *text) {
+    lay_out_text_and_end_line(text);
     if (gHtml->tableDepth != 0) {
         gHtml->cells[gHtml->curCell].indent = 0;
     } else {
@@ -134,12 +137,13 @@ s32 tagAct_041(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <DD>: ends the text before it and indents what follows by 60 dots. */
+/* <DD>: ends the text before it and indents what follows by 60 dots.
+   Both games. */
 // src: MH1 0x005FE480
-s32 tagAct_045(u8 **cur, u8 *text) {
+s32 start_definition_tag(u8 **cur, u8 *text) {
     HtmlCell *cell;
 
-    tagoutprintf4(text);
+    lay_out_text_and_end_line(text);
     if (gHtml->tableDepth != 0) {
         cell = &gHtml->cells[gHtml->curCell];
         set_align_data(cell);
@@ -150,41 +154,45 @@ s32 tagAct_045(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <DT>: ends the indent of <DD> and the text before it. */
+/* <DT>: ends the indent of <DD> and the text before it.
+   Both games. */
 // src: MH1 0x005FE510
-s32 tagAct_061(u8 **cur, u8 *text) {
+s32 start_term_tag(u8 **cur, u8 *text) {
     if (gHtml->tableDepth != 0) {
         gHtml->cells[gHtml->curCell].indent = 0;
     } else {
         gHtml->indent = 0;
     }
-    tagoutprintf6(text);
+    lay_out_text_and_end_nonempty_line(text);
     return 0;
 }
 
-/* <HR>: a rule 4 dots thick across the page. */
+/* <HR>: a rule 4 dots thick across the page.
+   Both games. */
 // src: MH1 0x005FF380
-s32 tagAct_183(u8 **cur, u8 *text) {
-    tagoutprintf6(text);
+s32 start_rule_tag(u8 **cur, u8 *text) {
+    lay_out_text_and_end_nonempty_line(text);
     gHtml->hrSize = 4;
     gHtml->hrWidth = 0;
     DISP_HR_LINE(0);
     return 0;
 }
 
-/* <HR ...>: the same thickness and width until its attributes say otherwise. */
+/* <HR ...>: the same thickness and width until its attributes say otherwise.
+   Both games. */
 // src: MH1 0x005FF3C0
-s32 tagAct_062(u8 **cur, u8 *text) {
-    tagoutprintf6(text);
+s32 start_rule_with_attributes_tag(u8 **cur, u8 *text) {
+    lay_out_text_and_end_nonempty_line(text);
     gHtml->hrSize = 4;
     gHtml->hrWidth = 0;
     return 0;
 }
 
-/* <HR ...>'s ">": draws the rule, centred when a WIDTH was given. */
+/* <HR ...>'s ">": draws the rule, centred when a WIDTH was given.
+   Both games. */
 // src: MH1 0x005FF400
-s32 tagAct_180(u8 **cur, u8 *text) {
-    tagoutprintf6(text);
+s32 finish_rule_tag(u8 **cur, u8 *text) {
+    lay_out_text_and_end_nonempty_line(text);
     if (gHtml->hrWidth != 0) {
         DISP_HR_LINE(1);
     } else {
@@ -193,9 +201,10 @@ s32 tagAct_180(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <HR SIZE=...>: 4 dots at the least. */
+/* <HR SIZE=...>: 4 dots at the least.
+   Both games. */
 // src: MH1 0x005FF450
-s32 tagAct_181(u8 **cur, u8 *text) {
+s32 read_rule_size_attribute(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
 
     get_tag_in_parameter(cur, buf, HTML_ATTR_MAX);
@@ -206,9 +215,10 @@ s32 tagAct_181(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <HR WIDTH=...>: 2 dots at the least. */
+/* <HR WIDTH=...>: 2 dots at the least.
+   Both games. */
 // src: MH1 0x005FF4B0
-s32 tagAct_182(u8 **cur, u8 *text) {
+s32 read_rule_width_attribute(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
 
     get_tag_in_parameter(cur, buf, HTML_ATTR_MAX);
@@ -219,24 +229,26 @@ s32 tagAct_182(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <PRE> */
+/* <PRE>
+   Both games. */
 // src: MH2 0x00746C30
 s32 Html_TagPre(u8 **cur, u8 *text) {
-    tagoutprintf4(text);
+    lay_out_text_and_end_line(text);
     if (gHtml->tableDepth != 0) {
         gHtml->cells[gHtml->curCell].flags |= HTML_FLAG_PRE;
     } else {
         gHtml->flags |= HTML_FLAG_PRE;
     }
     gHtml->pre = 1;
-    tagoutprintf4(text);
+    lay_out_text_and_end_line(text);
     return 0;
 }
 
-/* </PRE> */
+/* </PRE>
+   Both games. */
 // src: MH2 0x00746CE0
 s32 Html_TagEndPre(u8 **cur, u8 *text) {
-    tagoutprintf4(text);
+    lay_out_text_and_end_line(text);
     if (gHtml->tableDepth != 0) {
         gHtml->cells[gHtml->curCell].flags &= ~HTML_FLAG_PRE;
     } else {
@@ -246,16 +258,18 @@ s32 Html_TagEndPre(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* <DIV>: one deeper, with no ALIGN yet; the text so far is laid out. */
+/* <DIV>: one deeper, with no ALIGN yet; the text so far is laid out.
+   Both games. */
 // src: MH1 0x005FF9C0
-s32 tagAct_604(u8 **cur, u8 *text) {
+s32 start_div_tag(u8 **cur, u8 *text) {
     gHtml->divAlign[gHtml->divDepth] = 0;
     gHtml->divDepth++;
-    tagoutprintf3(text);
+    lay_out_text(text);
     return 0;
 }
 
-/* <DIV ALIGN=...> */
+/* <DIV ALIGN=...>
+   Both games. */
 // src: MH2 0x00746DE0
 s32 Html_AttrDivAlign(u8 **cur, u8 *text) {
     char buf[HTML_ATTR_MAX + 1];
@@ -292,7 +306,8 @@ s32 Html_AttrDivAlign(u8 **cur, u8 *text) {
     return 0;
 }
 
-/* </DIV> */
+/* </DIV>
+   Both games. */
 // src: MH2 0x00746F30
 s32 Html_TagEndDiv(u8 **cur, u8 *text) {
     HtmlCell *cell;
@@ -328,5 +343,12 @@ s32 Html_TagEndDiv(u8 **cur, u8 *text) {
     } else {
         gHtml->center &= HTML_CENTER_DEPTH;
     }
+    return 0;
+}
+
+/* </DT>, </DD>, <SCRIPT> and <STYLE>: lays out the text read so far, without ending the line.
+   Both games. */
+s32 lay_out_text_for_tag(u8 **cur, u8 *text) {
+    lay_out_text(text);
     return 0;
 }

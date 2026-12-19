@@ -51,46 +51,45 @@ typedef struct {
 } Slider;
 extern f32 D_006D75A0[];
 extern f32 D_006D75D0[];
-extern f32 D_00306338[];
-extern f32 D_00306344[];
+extern f32 gCameraPos[];
+extern f32 gCameraTarget[];
 extern f32 D_006D5F38[];
 extern u8 D_00341EB0[];
 extern u8 D_00363950[];
 extern Vec3 D_006D7DF0;
-extern u8 D_006DE480[];
+extern u8 gEffectMasks[];
 extern s16 D_006D7D08[][2];
 extern s16 D_006D7D0A[][2];
 extern f32 D_00239CF0;
 extern f32 D_00239D80;
 extern f32 D_00239CCC;
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
-Obj250L *create_child_render_work_and_optional_parent_matrix_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-                                                                       s32 variant, s32 flags, void *update);
-void func_005BA250(Obj250L *p);
-void update_effect_with_random_yaw(Obj250L *e);
-void set_render_work_and_children_three_float_parameter_override_candidate(Obj250L *p, f32 r, f32 g, f32 b);
-void update_sampled_effect_fade_out(Obj250L *e);
+Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
+void Effect_SetDefaultTint(Obj250L *p);
+void Effect_UpdateSimple(Obj250L *e);
+void Effect_SetTint(Obj250L *p, f32 r, f32 g, f32 b);
+void Effect_UpdateThenFadeOut(Obj250L *e);
 void request_bank2_sound_remapped(f32 *pos, s32 a);
 s32 resolve_resource_byte_id_table16_00551650(s32 id);
-void tick_flag_fade_effect(Obj250L *e);
-Obj250L *create_render_work_for_resolved_resource_candidate(s16 id);
+void Effect_UpdateThenFadeOnEventFlag(Obj250L *e);
+Obj250L *Effect_AllocForId(s16 id);
 void func_3404F0(f32 *out, f32 *a, f32 *b);
 void queue_camera_mode_five_task_parameters_and_clear_phase_candidate(s16 a, u8 b, s16 c, f32 d);
-void request_port0_vibration_gated(s32 pattern);
+void start_pad0_vibration(s32 pattern);
 void apply_x_displacement_to_bound_pose_and_linked_entity_candidate(void *o);
 u16 random_number(s32 n);
-void func_00340410(f32 *out, const f32 *a, const f32 *b);
-Obj250L *create_child_render_work_with_default_callback_tail_adapter_candidate(Mat44 *m, f32 *ofs, s32 mask, s32 id,
-                                                                               s32 variant, s32 flags);
+void PointToPoint(f32 *out, const f32 *a, const f32 *b);
+Obj250L *Effect_SpawnStandard(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags);
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
 s32 test_actor_below_surface_type81_query(DrawObjFull *o);
-s16 func_003426E0(s32 id);
+s16 Effect_FindModelIndex(s16 id);
 f32 flConvertStoR(u16 a);
 void tick_surface_mark(Obj250L *e);
 
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_28_f2.c. */
 /* Puts effect 0x89 on the floor under a point when that floor, looked for from 300 units above, is of kind 0x81: 2
-   units above it, with a random heading. */
+   units above it, with a random heading.
+   File 1 only. */
 void spawn_surface_effect89(const f32 *at) {
     f32 p[3];
     u8 kind;
@@ -101,17 +100,18 @@ void spawn_surface_effect89(const f32 *at) {
     p[1] = Coll_GetFloorHeight(p, &kind, 0x81);
     if (kind == 0x81) {
         p[1] += 2.0f;
-        e = create_child_render_work_and_optional_parent_matrix_candidate(0, p, 0xFF, 0x89, 0, 0x1A193,
-                                                                          update_effect_with_random_yaw);
+        e = Effect_Spawn(0, p, 0xFF, 0x89, 0, 0x1A193,
+                                                                          Effect_UpdateSimple);
         if (e != NULL) {
             e->unk23E = 0x80;
-            func_005BA250(e);
+            Effect_SetDefaultTint(e);
         }
     }
 }
 
 /* Puts effect 0x1E on the floor under a point when that floor, looked for from 200 units above, is of kind 0x81: 3
-   units above it, with its own colour override and scale, for 300 frames before it fades. */
+   units above it, with its own colour override and scale, for 300 frames before it fades.
+   File 1 only. */
 void spawn_surface_effect1e(void *unused, const f32 *at) {
     f32 p[3];
     u8 kind;
@@ -122,33 +122,34 @@ void spawn_surface_effect1e(void *unused, const f32 *at) {
     p[1] = Coll_GetFloorHeight(p, &kind, 0x81);
     if (kind == 0x81) {
         p[1] += 3.0f;
-        e = create_child_render_work_and_optional_parent_matrix_candidate(0, p, 0xFF, 0x1E, 0, 0x1A193,
-                                                                          update_sampled_effect_fade_out);
+        e = Effect_Spawn(0, p, 0xFF, 0x1E, 0, 0x1A193,
+                                                                          Effect_UpdateThenFadeOut);
         if (e != NULL) {
-            set_render_work_and_children_three_float_parameter_override_candidate(e, D_00239CF0, 0.0f, 0.0f);
+            Effect_SetTint(e, D_00239CF0, 0.0f, 0.0f);
             e->scale = D_00239D80;
             e->unk23E |= 0x100;
-            e->unkC = 0;
-            e->unk12 = 0x12C;
+            e->timer0 = 0;
+            e->timer3 = 0x12C;
             e->unkF0 = D_00239CCC;
         }
     }
 }
 
 /* Starts the effect the table D_006D7D08 names for index at a point, scaled unless scale is 1, and plays the sound
-   beside it in the table (-1: none). */
+   beside it in the table (-1: none).
+   Both games. */
 void spawn_scaled_effect_by_table(f32 *pos, s32 index, f32 scale) {
     s16 effectId = D_006D7D08[index][0];
     s16 soundId = D_006D7D0A[index][0];
     Obj250L *e;
 
-    e = create_child_render_work_and_optional_parent_matrix_candidate(0, pos, D_006DE480[effectId], effectId, 0,
-                                                                      0x1A193, update_effect_with_random_yaw);
+    e = Effect_Spawn(0, pos, gEffectMasks[effectId], effectId, 0,
+                                                                      0x1A193, Effect_UpdateSimple);
     if (e != NULL) {
         if (scale != 1.0f) {
-            e->unkB4[2] = scale;
-            e->unkB4[1] = scale;
-            e->unkB4[0] = scale;
+            e->velocity[2] = scale;
+            e->velocity[1] = scale;
+            e->velocity[0] = scale;
             e->unk23E = 4;
         }
     }
@@ -158,7 +159,8 @@ void spawn_scaled_effect_by_table(f32 *pos, s32 index, f32 scale) {
 }
 
 /* Starts effect 0x51 at a fixed offset from a room model's matrix, to fade out once event flag `flag` is set, and
-   plays its sound at that place. */
+   plays its sound at that place.
+   File 1 only. */
 /* match: the model number reuses the id variable. */
 void spawn_fade_effect51(s32 id, s16 flag) {
     Vec3 at = D_006D7DF0;
@@ -168,11 +170,11 @@ void spawn_fade_effect51(s32 id, s16 flag) {
     id = resolve_resource_byte_id_table16_00551650(id) & 0xFF;
     pose = &D_00470090.partMtx[id];
     flvecApplyMat33_2(&at.x, pose->m[0]);
-    e = create_child_render_work_and_optional_parent_matrix_candidate(pose, &at.x, -1, 0x51, 0, 0x1A193,
-                                                                      tick_flag_fade_effect);
+    e = Effect_Spawn(pose, &at.x, -1, 0x51, 0, 0x1A193,
+                                                                      Effect_UpdateThenFadeOnEventFlag);
     if (e != NULL) {
         e->unk1FF = 0;
-        e->unk12 = flag;
+        e->timer3 = flag;
         at.x += pose->m[3][0];
         at.y += pose->m[3][1];
         at.z += pose->m[3][2];
@@ -181,7 +183,8 @@ void spawn_fade_effect51(s32 id, s16 flag) {
 }
 
 /* One step of a sliding model: moves it by its speed, speeds it up by the acceleration up to the limit, and puts the
-   panel's bounds half the distance from the anchor either side. */
+   panel's bounds half the distance from the anchor either side.
+   File 1 only. */
 void integrate_slider_velocity(Slider *s) {
     s->x += s->speed;
     s->speed += s->accel;
@@ -199,7 +202,8 @@ void integrate_slider_velocity(Slider *s) {
 
 /* A sliding model brought to a stop: the first frame sets its speed limit and acceleration to 0, starts a 20-frame
    timer and a sound (with a camera shake and rumble if one was pending). It slides on until it reaches x 2255, the
-   timer runs out or its speed is 0, then goes to mode 4 for 45 frames. */
+   timer runs out or its speed is 0, then goes to mode 4 for 45 frames.
+   File 1 only. */
 void slide_door_to_stop(Slider *s) {
     s16 left;
 
@@ -211,7 +215,7 @@ void slide_door_to_stop(Slider *s) {
         request_bank2_sound_remapped(&s->x, 0x7B);
         if (s->shake != 0) {
             queue_camera_mode_five_task_parameters_and_clear_phase_candidate(0, 0, 10, 5.0f);
-            request_port0_vibration_gated(1);
+            start_pad0_vibration(1);
             s->shake = 0;
         }
     }
@@ -231,18 +235,19 @@ void slide_door_to_stop(Slider *s) {
 }
 
 /* 0 for a point behind the camera or nearer than `near`, 1 beyond `far`, and in between a ramp from 0 to 1 over the
-   distance. */
+   distance.
+   Both games. */
 f32 camera_halfspace_ramp(f32 *point, f32 far, f32 near) {
     f32 forward[4];
     f32 toPoint[4];
     f32 dist;
 
-    func_00340410(forward, D_00306338, D_00306344);
-    func_00340410(toPoint, D_00306338, point);
+    PointToPoint(forward, gCameraPos, gCameraTarget);
+    PointToPoint(toPoint, gCameraPos, point);
     if (flvecInnerProduct(forward, toPoint) < 0.0f) {
         return 0.0f;
     }
-    dist = flvecCalcDistance(point, D_00306338);
+    dist = flvecCalcDistance(point, gCameraPos);
     if (dist < near) {
         return 0.0f;
     }
@@ -253,62 +258,65 @@ f32 camera_halfspace_ramp(f32 *point, f32 far, f32 near) {
 }
 
 /* Puts three effects 2 units above an actor's position, turned to its heading: 0x72, 0x73, and 0x74, which is also
-   turned a quarter turn about x and lasts 300 frames before it fades. */
+   turned a quarter turn about x and lasts 300 frames before it fades.
+   File 1 only. */
 void spawn_yaw_effects_72_73_74(DrawObjFull *o) {
     f32 at[3];
     Mat44 m;
     Obj250L *e;
 
-    *(Vec3 *)at = *(Vec3 *)o->unk38;
+    *(Vec3 *)at = *(Vec3 *)o->pos;
     at[1] += 2.0f;
     flmatInit(m.m[0]);
     func_00340310(0, o->unk92, 0, &m);
-    create_child_render_work_with_default_callback_tail_adapter_candidate(&m, at, 0, 0x72, 0, 0x1A193);
-    create_child_render_work_with_default_callback_tail_adapter_candidate(&m, at, 0, 0x73, 0, 0x1A193);
+    Effect_SpawnStandard(&m, at, 0, 0x72, 0, 0x1A193);
+    Effect_SpawnStandard(&m, at, 0, 0x73, 0, 0x1A193);
     func_00340310(0x4000, o->unk92, 0, &m);
-    e = create_child_render_work_and_optional_parent_matrix_candidate(&m, at, 0xFF, 0x74, 0, 0x1A193,
-                                                                      update_sampled_effect_fade_out);
+    e = Effect_Spawn(&m, at, 0xFF, 0x74, 0, 0x1A193,
+                                                                      Effect_UpdateThenFadeOut);
     if (e != NULL) {
-        e->unk12 = 0x12C;
+        e->timer3 = 0x12C;
         e->unkF0 = D_00239CCC;
     }
 }
 
 /* Lays a surface mark (resource 6) at an actor's position, turned by a random number of quarter turns, unless the
-   actor is below a kind 0x81 surface. */
+   actor is below a kind 0x81 surface.
+   Both games. */
 /* match: the angle function is declared with a u16 parameter, so the argument is masked at the call. */
 void create_random_surface_mark(DrawObjFull *o) {
     Obj250L *e;
 
     if (test_actor_below_surface_type81_query(o) == 0) {
-        if ((e = create_render_work_for_resolved_resource_candidate(6)) != NULL) {
-            e->unk0 = 1;
+        if ((e = Effect_AllocForId(6)) != NULL) {
+            e->active = 1;
             e->unk2 = 6;
             e->kind = 8;
             e->unk4 = 0xB;
             e->update = tick_surface_mark;
             e->draw = D_00341EB0;
             e->id = 6;
-            e->unk23A = func_003426E0(e->id);
+            e->unk23A = Effect_FindModelIndex(e->id);
             e->unk30 = 0;
             e->unk1F4 = D_00363950;
-            flmatInit(e->unk50.m[0]);
-            flmatRotY33(&e->unk50, flConvertStoR((random_number(1) & 0xFFFF) & 0xC000));
-            flmatSetTrans(&e->unk50, o->unk38[0], o->unk38[1], o->unk38[2]);
-            e->mtx = &e->unk50;
+            flmatInit(e->mtxCopy.m[0]);
+            flmatRotY33(&e->mtxCopy, flConvertStoR((random_number(1) & 0xFFFF) & 0xC000));
+            flmatSetTrans(&e->mtxCopy, o->pos[0], o->pos[1], o->pos[2]);
+            e->mtx = &e->mtxCopy;
             e->flags = 0x18193;
         }
     }
 }
 
 /* Sets the height (local y) of the model's bones 24 and 26 by mode: 0 and 3 the table's first value, 2 its third, 1
-   halfway between; mode 3 also shows the second model part. Nothing when byte 0x54D is set. */
+   halfway between; mode 3 also shows the second model part. Nothing when byte 0x54D is set.
+   Both games. */
 void set_head_node_height_by_mode(DrawObjFull *o, u8 mode) {
     f32 *heights;
     FlBone **bones;
 
-    if (o->unk54D == 0) {
-        switch (o->unkB98) {
+    if (o->form == 0) {
+        switch (o->character) {
         case 0:
             heights = D_006D75A0;
             break;
@@ -339,7 +347,8 @@ void set_head_node_height_by_mode(DrawObjFull *o, u8 mode) {
 }
 
 /* The average of up to two points fixed to joints: each offset is turned by its joint's matrix and moved to the
-   joint; joints below 0 are skipped. Returns how many joints were used (out is 0 for none). */
+   joint; joints below 0 are skipped. Returns how many joints were used (out is 0 for none).
+   File 1 only. */
 s32 average_joint_points(DrawObjFull *o, s8 *joints, f32 (*offsets)[3], f32 *out) {
     f32 point[3];
     s32 used = 0;

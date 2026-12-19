@@ -10,7 +10,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CHECKS = (("firewall.py",), ("ratchet.py",), ("names.py", "--check"), ("bugs.py", "--check"))
+# The labels over every function's comment (docs/CHECKS.md, "Labels"). Switch this on in the commit that runs
+# tools/game_lines.py --mark and tools/name_lines.py --mark on the whole tree: before that they would all fail.
+CHECK_LABELS = True
+CHECKS = (("firewall.py",), ("ratchet.py",), ("names.py", "--check"), ("bugs.py", "--check"),
+          *((("game_lines.py", "--check"), ("name_lines.py", "--check")) if CHECK_LABELS else ()))
 
 
 def main():

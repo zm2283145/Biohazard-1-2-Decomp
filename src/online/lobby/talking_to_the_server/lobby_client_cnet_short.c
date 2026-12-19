@@ -16,17 +16,21 @@ extern u8 D_0067E7C4[];             /* the player's record: the number of entrie
 
 void func_00556C90(void);
 void __cnet_bgProg_ReadPersonalRecord(int);
-void __cnet_bgProg_RoomSetRule(int);
-/* The server's request 0x6138: sends the record of the match just played, during the login only. */
+void __cnet_bgProg_RoomSetRule();
+/* _cnet_RecvFromLbs_RequestBattleResult: message from the lobby server, request battle result.
+   The server's request 0x6138: sends the record of the match just played, during the login only.
+   File 1 only. */
 void _cnet_RecvFromLbs_RequestBattleResult(void) {
     if (CnetSys_w.burst[0].state != 0) {
         func_00556C90();
     }
 }
 
-/* Asks for up to 48 entries (File 2: 11) of the player's record by their numbers, reporting to cb; -1 while this is
+/* cnLBS_Read_PersonalRecord: lobby server request, read personal record.
+   Asks for up to 48 entries (File 2: 11) of the player's record by their numbers, reporting to cb; -1 while this is
    already going on.
-   match: D_006876D9 is filled through CnetSys_w; by its own name the store is two instructions shorter. */
+   match: D_006876D9 is filled through CnetSys_w; by its own name the store is two instructions shorter.
+   Both games. */
 s32 cnLBS_Read_PersonalRecord(u8 n, u8 *numbers, void (*cb)()) {
     s32 i;
 
@@ -50,7 +54,9 @@ s32 cnLBS_Read_PersonalRecord(u8 n, u8 *numbers, void (*cb)()) {
     return -1;
 }
 
-/* Asks for one entry of a part of the player's record (request 0x6145). */
+/* __cnet_SendReq_PersonalRecord: request to the lobby server, personal record.
+   Asks for one entry of a part of the player's record (request 0x6145).
+   Both games. */
 void __cnet_SendReq_PersonalRecord(s32 part, s32 entry) {
     SetSendCommand(&send_work, BY_GAME(0x25, 0x29));
     SetSendData8(&send_work, part);
@@ -59,7 +65,8 @@ void __cnet_SendReq_PersonalRecord(s32 part, s32 entry) {
     Write_Socket(&send_work);
 }
 
-/* Clears the start of the lobby work, the request slots and the jobs. */
+/* Clears the start of the lobby work, the request slots and the jobs.
+   Both games. */
 s32 reset_net_session_state(void) {
     CnetSys_w.active = 0;
     CnetSys_w.x14 = 0;
@@ -74,7 +81,9 @@ s32 reset_net_session_state(void) {
     return 0;
 }
 
-/* The answer to request 0x6207: the player is in the plaza asked for. */
+/* _cnet_RecvFromLbs_AnswerPlazaEntry: message from the lobby server, answer plaza entry.
+   The answer to request 0x6207: the player is in the plaza asked for.
+   Both games. */
 void _cnet_RecvFromLbs_AnswerPlazaEntry(void) {
     if (CnetSys_w.rres == 0) {
         __cnet_SetEntryFloorInfo(0);
@@ -82,7 +91,9 @@ void _cnet_RecvFromLbs_AnswerPlazaEntry(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* The answer to request 0x6306: the player has left the plaza. */
+/* _cnet_RecvFromLbs_AnswerPlazaExit: message from the lobby server, answer plaza exit.
+   The answer to request 0x6306: the player has left the plaza.
+   Both games. */
 void _cnet_RecvFromLbs_AnswerPlazaExit(void) {
     if (CnetSys_w.rres == 0) {
         __cnet_ClearEntryFloorInfo(0);
@@ -90,7 +101,9 @@ void _cnet_RecvFromLbs_AnswerPlazaExit(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* The answer to request 0x6305: the player is in the lobby asked for. */
+/* _cnet_RecvFromLbs_AnswerLobbyEntry: message from the lobby server, answer lobby entry.
+   The answer to request 0x6305: the player is in the lobby asked for.
+   Both games. */
 void _cnet_RecvFromLbs_AnswerLobbyEntry(void) {
     if (CnetSys_w.rres == 0) {
         __cnet_SetEntryFloorInfo(1);
@@ -98,7 +111,9 @@ void _cnet_RecvFromLbs_AnswerLobbyEntry(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* The answer to request 0x6407: the player is in the room made. */
+/* _cnet_RecvFromLbs_AnswerRoomCreate: message from the lobby server, answer room create.
+   The answer to request 0x6407: the player is in the room made.
+   Both games. */
 void _cnet_RecvFromLbs_AnswerRoomCreate(void) {
     if (CnetSys_w.rres == 0) {
         __cnet_SetEntryFloorInfo(2);
@@ -107,7 +122,8 @@ void _cnet_RecvFromLbs_AnswerRoomCreate(void) {
 }
 
 /* Keeps the settings of the room to make and starts the job that sends them, reporting to cb; -1 while it is already
-   going on. */
+   going on.
+   Both games. */
 s32 create_slot_sm_arm(NetSlotName *settings, void (*cb)()) {
     D_0064CA2A[0] = *settings;
     if (CnetSys_w.burst[6].state == 0) {
@@ -120,7 +136,9 @@ s32 create_slot_sm_arm(NetSlotName *settings, void (*cb)()) {
     return -1;
 }
 
-/* The answer to request 0x6406: the player is in the room asked for. */
+/* _cnet_RecvFromLbs_AnswerRoomEntry: message from the lobby server, answer room entry.
+   The answer to request 0x6406: the player is in the room asked for.
+   Both games. */
 void _cnet_RecvFromLbs_AnswerRoomEntry(void) {
     if (CnetSys_w.rres == 0) {
         __cnet_SetEntryFloorInfo(2);
@@ -128,7 +146,9 @@ void _cnet_RecvFromLbs_AnswerRoomEntry(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* The answer to request 0x6601: keeps its byte as the permission for a room's name. */
+/* _cnet_RecvFromLbs_AnswerRoomNamePermission: message from the lobby server, answer room name permission.
+   The answer to request 0x6601: keeps its byte as the permission for a room's name.
+   File 1 only. */
 void _cnet_RecvFromLbs_AnswerRoomNamePermission(void) {
     u8 permission;
 
@@ -139,7 +159,9 @@ void _cnet_RecvFromLbs_AnswerRoomNamePermission(void) {
     _cnet_Return_CallBack(0);
 }
 
-/* The answer to request 0x6602: keeps its byte as the permission for a room's password. */
+/* _cnet_RecvFromLbs_AnswerRoomPasswordPermission: message from the lobby server, answer room password permission.
+   The answer to request 0x6602: keeps its byte as the permission for a room's password.
+   File 1 only. */
 void _cnet_RecvFromLbs_AnswerRoomPasswordPermission(void) {
     u8 permission;
 
@@ -151,7 +173,8 @@ void _cnet_RecvFromLbs_AnswerRoomPasswordPermission(void) {
 }
 
 /* The job cnLBS_Read_PersonalRecord starts. Step 1 asks for one entry a frame: both parts of it in File 1; File 2 asks for part 0
-   only and by its place in the list. Step 2 waits for all the answers, which res counts, and step 3 reports. */
+   only and by its place in the list. Step 2 waits for all the answers, which res counts, and step 3 reports.
+   Both games. */
 void __cnet_bgProg_ReadPersonalRecord(int slot) {
     CNET_RES res;
     s32 i;

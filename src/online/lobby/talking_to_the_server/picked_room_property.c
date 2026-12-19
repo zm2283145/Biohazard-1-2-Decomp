@@ -6,9 +6,10 @@
  * MH2's, where they belong to its dialog box. */
 #include "capcom/common_9.h"
 
-extern s16 gLobbyDialogGrow;        /* the first property byte of the room picked (func_005B3C90) */
+extern s16 gLobbyDialogGrow;        /* the first property byte of the room picked (handle_room_property_answer) */
 
-/* Returns the first property byte of the room picked, which the return to the offline game uses. */
+/* Returns the first property byte of the room picked, which the return to the offline game uses.
+   Both games. */
 // src: MH2 0x007B18A0
 s16 LobbyDialog_GetGrow(void) {
     return gLobbyDialogGrow;

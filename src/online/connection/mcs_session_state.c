@@ -8,7 +8,9 @@
 
 
 
-/* Moves the online session to a status and clears its step counters. */
+/* mcsls_set_status: keeping online players in step, set status.
+   Moves the online session to a status and clears its step counters.
+   Both games. */
 // src: MH1 0x002324A0
 void mcsls_set_status(int st) {
     mcsls_w.state = st;
@@ -20,7 +22,9 @@ void mcsls_set_status(int st) {
     mcsls_w.t_que = 0;
 }
 
-/* Records an error code and moves the session to the error status, unless it is already there. */
+/* mcsls_set_error: keeping online players in step, set error.
+   Records an error code and moves the session to the error status, unless it is already there.
+   Both games. */
 // src: MH1 0x002324E0
 void mcsls_set_error(int err, int errA, int errB) {
     if (mcsls_w.state != MCSLS_ST_ERROR) {
@@ -31,8 +35,10 @@ void mcsls_set_error(int err, int errA, int errB) {
     }
 }
 
-/* How many bytes of whole packets in q fit the socket's free send window (keeping 7,682 bytes spare), at most
-   200; a 40-byte packet in it is reported as error 5. */
+/* mcsls_send_size_get: keeping online players in step, send size get.
+   How many bytes of whole packets in q fit the socket's free send window (keeping 7,682 bytes spare), at most
+   200; a 40-byte packet in it is reported as error 5.
+   Both games. */
 // src: MH1 0x00232530
 int mcsls_send_size_get(CCnNetMsg *q) {
     NetTcpStatus st;

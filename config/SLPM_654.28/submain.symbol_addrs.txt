@@ -16,26 +16,27 @@ Char_IsOutOfGame = 0x00634640; // type:func
 // called here, defined in game
 Char_PlaceHandItem = 0x006313A0; // type:func
 // called here, defined in game
-test_byte_bank_flag_unbounded = 0x005409B0; // type:func
+// src: BEHAVIOUR reads bit n of the 128-bit bank D_0048AE10 (the same in both games; who sets them is not read)
+FlagBank_Test = 0x005409B0; // type:func
 // called here, defined in game
-run_enabled_secondary_task_callbacks = 0x00543860; // type:func
+// src: BEHAVIOUR walks D_0023BDE8 and calls the draw of each active visible one
+Actor_DrawSecondaryList = 0x00543860; // type:func
 // called here, defined in game
 render_or_enqueue_active_resource = 0x00560B60; // type:func guess
 // called here, defined in game
 adjust_model_root_y_from_reference_joint_height_and_actor_scale_parameter_candidate = 0x005A6720; // type:func
 // called here, defined in game
-enqueue_both_render_work_banks = 0x00620740; // type:func guess
+// src: BEHAVIOUR calls the list 0 and list 1 queues (pool_reset_free_and_queue.c)
+Effect_QueueBothLists = 0x00620740; // type:func
 // called here, defined in game
-compose_child_matrix_from_parent_camera_flags_and_pose_candidate = 0x00621370; // type:func
+// src: BEHAVIOUR builds a part's matrix from scale, angles, position and the parent matrix (pool_f1.c, pool_place_part_f2.c)
+Effect_BuildPartMatrix = 0x00621370; // type:func
 // called here, defined in game
 select_actor_attached_resource_candidate = 0x00635390; // type:func
 // called here, defined in game
 copy_entire_room_entity_registry_state = 0x00650000; // type:func guess
 // called here, defined in game
 draw_visible_auxiliary_actor_callbacks = 0x00651720; // type:func guess
-// called here, defined in game
-// src: BEHAVIOUR ingame.c kind 0x11 swaying crowd prop group renderer
-CrowdProp_DrawSwayGroup = 0x00663350; // type:func
 // called here, defined in game
 // src: BEHAVIOUR ingame.c kind 0x25 low-detail zombie crowd curve and skin renderer
 LowZombie_DrawCrowd = 0x00663DC0; // type:func
@@ -54,14 +55,15 @@ sample_position_sector = 0x00681F90; // type:func guess
 // called here, defined in game
 walk_actor_list_tail_to_head = 0x00688010; // type:func guess
 // called here, defined in game
-rebuild_actor_horizontal_collision = 0x006BE3B0; // type:func guess
+set_shadow_from_shadow_def = 0x006BE3B0; // type:func guess
 // called here, defined in single
 select_single_actor_weight_profile_candidate = 0x008223C0; // type:func
 // called here, defined in single
 select_single_resource_variant = 0x00826420; // type:func guess
 // called here, defined in single
 get_single_resource_variant_or_minus_one = 0x008264C0; // type:func
-sin_byte_angle = 0x00340080; // type:func guess
+// src: BEHAVIOUR body: sin(a * pi/4); the constant D_00239CEC is pi/4 (0x3F490FDB), one eighth of a turn per unit
+Angle_SinEighthTurns = 0x00340080; // type:func guess
 get_shorter_turn_direction = 0x00346EF0; // type:func guess
 get_pitch_between_points = 0x00340190; // type:func guess
 find_nearest_point_on_line = 0x003411E0; // type:func guess
@@ -73,8 +75,10 @@ get_triangle_normal = 0x003406C0; // type:func guess
 truncate_float = 0x00341850; // type:func guess
 get_matrix_yaw = 0x003413D0; // type:func guess
 build_view_matrix = 0x00345870; // type:func guess
-reset_world_matrix = 0x00344FF0; // type:func guess
-get_room_part_render_state = 0x00344960; // type:func guess
+// src: BEHAVIOUR code: sets render state 0x19 to the identity; the draw code sets the world matrix with 0x1A (draw_room_parts, item bones) and 0x19 gets the env map u, v offsets and the effect uv, uvScale, uvRot
+reset_texture_matrix = 0x00344FF0; // type:func guess
+// src: BEHAVIOUR code: returns nothing, it sets render states 0x5E, 0xD, 0x5F, 0x60, 0x67, 0x63 and 0x6C from the part
+apply_part_render_state = 0x00344960; // type:func guess
 draw_room_parts = 0x003421D0; // type:func guess
 draw_object_shadow = 0x00345020; // type:func guess
 draw_enemy_shadow = 0x00345170; // type:func guess
@@ -83,17 +87,22 @@ open_shadow_packet = 0x00348680; // type:func guess
 compute_shadow_normals = 0x003475C0; // type:func guess
 draw_drop_shadow = 0x00347BB0; // type:func guess
 set_model_render_defaults = 0x00344A40; // type:func guess
-draw_other_player_effects = 0x00345390; // type:func guess
+// src: BEHAVIOUR code: draws the shadows of players, NPCs and enemies, sends the shadow packet, then draws the online players
+draw_online_players_and_shadows = 0x00345390; // type:func guess
 draw_character_and_held_item = 0x00345210; // type:func guess
 sqrt_abs = 0x00341890; // type:func guess
 build_zyx_rotation_matrix = 0x00340390; // type:func guess
-set_world_matrix_translation = 0x00344FA0; // type:func guess
+// src: BEHAVIOUR code: puts the translation in render state 0x19, the texture matrix (0x1A is the world matrix)
+set_texture_matrix_translation = 0x00344FA0; // type:func guess
 get_env_map_offsets = 0x00344B00; // type:func guess
-set_env_map_world_matrix = 0x00344DB0; // type:func guess
-set_env_map_world_matrix_at = 0x00344D50; // type:func guess
+// src: BEHAVIOUR code: a translation of two fractions (u, v) from the camera angles, set as render state 0x19, the texture matrix
+set_env_map_texture_matrix = 0x00344DB0; // type:func guess
+// src: BEHAVIOUR code: a translation of the u, v that get_env_map_offsets gives, set as render state 0x19, the texture matrix
+set_env_map_texture_matrix_at = 0x00344D50; // type:func guess
 draw_sorted_part = 0x00344190; // type:func guess
 draw_sorted_skinned_part = 0x003443A0; // type:func guess
-draw_object = 0x003445C0; // type:func guess
+// src: BEHAVIOUR code: draws only the objects with their own model (type 10); func_00341EB0 draws one by its kind
+draw_own_model_object = 0x003445C0; // type:func guess
 draw_object_model = 0x003446E0; // type:func guess
 draw_object_model_cb = 0x003446D0; // type:func guess
 alloc_movie_gs_memory = 0x00348DB0; // type:func guess
@@ -102,11 +111,15 @@ point_movie_upload_at_frame = 0x00349070; // type:func guess
 build_movie_sprite_packet = 0x003490F0; // type:func guess
 rebuild_movie_packets = 0x003493B0; // type:func guess
 upload_and_draw_movie_frame = 0x00349530; // type:func guess
-get_movie_player_memory = 0x00349780; // type:func guess
+// src: BEHAVIOUR code: clears the area and lays out the work and upload areas of the movie player
+setup_movie_player_memory = 0x00349780; // type:func guess
 create_movie_player = 0x003498B0; // type:func guess
-show_next_movie_frame = 0x00349EC0; // type:func guess
-start_movie_once = 0x0034A600; // type:func guess
-start_continue_movie = 0x0034A6F0; // type:func guess
+// src: BEHAVIOUR code: shows the next frame and runs the player state (error counter, destroys the player after 300 error frames or at the end); call sites in misc2.c, own1_f2.c (review-49)
+update_movie = 0x00349EC0; // type:func guess
+// src: BEHAVIOUR string: PS2youdead.sfd and demo\Died.adx
+Movie_PlayGameOver = 0x0034A600; // type:func guess
+// src: BEHAVIOUR string: PS2continue.sfd and demo/continue.adx
+Movie_PlayContinue = 0x0034A6F0; // type:func guess
 write_movie_frame_to_texture = 0x0034AD80; // type:func guess
 release_record_node = 0x0034B9F0; // type:func guess
 calc_scenario_score = 0x0034CD10; // type:func guess
@@ -122,10 +135,14 @@ get_char_data_base = 0x00347320; // type:func guess
 attach_char_data_block = 0x00347590; // type:func guess
 test_event_condition = 0x0034B410; // type:func guess
 alloc_record_node = 0x0034B950; // type:func guess
-drop_old_records = 0x0034BAC0; // type:func guess
-log_record_event = 0x0034B720; // type:func guess
-award_room_event = 0x0034BB70; // type:func guess
-clear_queued_effects = 0x003478E0; // type:func guess
+// src: BEHAVIOUR code: raises the dropped level D_0023BD2C and releases every record whose level is at or below it
+drop_low_level_records = 0x0034BAC0; // type:func guess
+// src: BEHAVIOUR code: logs an event id only (used 1, level 9); Log_RecordEvent logs id with two values
+log_event_record = 0x0034B720; // type:func guess
+// src: BEHAVIOUR code: marks the event done and adds its points; its caller picks the tables by D_00306590.scenario
+award_scenario_event = 0x0034BB70; // type:func guess
+// src: BEHAVIOUR body: zeroes the count read by the drop shadow drawing
+clear_shadow_queue = 0x003478E0; // type:func guess
 pull_point_into_positive_xz = 0x00341250; // type:func guess
 bezier_point_xz = 0x00341740; // type:func guess
 release_movie_gs_memory = 0x00348E60; // type:func guess
@@ -134,3 +151,131 @@ redraw_movie_frame = 0x00349700; // type:func guess
 copy_movie_frame_blocks = 0x0034AC80; // type:func guess
 draw_message_screen = 0x00341AF0; // type:func guess
 Char_GetHeldWeaponKind = 0x005C1240; // type:func
+// src: BEHAVIOUR body: flmatRotXYZ33 from three 16-bit angles
+Mtx_RotAngles = 0x00340210; // type:func
+// src: BEHAVIOUR ItemInfo, indexed by an item's type
+gItemInfo = 0x00716980;
+// src: BEHAVIOUR code: logs an event id with two values; log_event_record logs the id alone; call site in gamedecl.h (review-49)
+Log_EventRecordWithValues = 0x0034B7D0; // type:func
+// src: BEHAVIOUR function: Puts a thing at one bone of the queen leech, turned as the bone is. (C name func_0055F470; src/both_games/game/enemies/enemies.c:21)
+QueenLeech_AttachAtBone = 0x0055F470; // type:func
+// src: BEHAVIOUR geom.c description: out = p + s * the direction of dir; body normalises dir and adds it scaled
+Vec3_AddScaledDirection = 0x00340FC0; // type:func
+// src: BEHAVIOUR geom.c description: which loaded effect model id is (-1: none); body searches D_00389750.ids for id
+Effect_FindModelIndex = 0x003426E0; // type:func
+// src: BEHAVIOUR ingame.c description 'the camera's defaults'; body sets D_00306320's target, position, fov and height to fixed values
+Camera_SetDefaults = 0x00345480; // type:func
+// src: BEHAVIOUR ingame.c description 'hands the camera to the renderer'; body fills the default fov and width and passes the camera to the renderer
+Camera_SendToRenderer = 0x00345740; // type:func
+// src: BEHAVIOUR skel.c description: poses o's skeleton from its matrix and its motion; called for each player and NPC in play each frame
+Actor_PoseSkeleton = 0x00346B30; // type:func
+// src: BEHAVIOUR geom.c description: the pitch (x) and heading (y) from a point to another, z 0; body computes both with flArcTan2
+Geom_PitchAndHeadingTo = 0x00346CD0; // type:func
+// src: BEHAVIOUR movie.c description: a movie is loaded and running; body checks the player exists and its state is not 0
+Movie_IsRunning = 0x0034A2F0; // type:func
+// src: BEHAVIOUR movie.c description: the options screen's movie (small), looping
+Movie_StartOptionsLoop = 0x0034AB10; // type:func
+// src: BEHAVIOUR code: its whole body is Movie_Destroy, which stops and destroys the player and frees its memory
+Movie_StopAndDestroy = 0x0034ABE0; // type:func
+// src: BEHAVIOUR body: turns a heading by step toward a target heading; 1 when it arrives. Called by update_local_actor_resource_pose_pitch_candidate
+Angle_TurnToward = 0x00346BB0; // type:func
+// src: BEHAVIOUR body: (to - from) as a short angle divided by n frames; called by Char_GetTurnStepTo
+Angle_GetTurnStep = 0x00346F20; // type:func
+// src: BEHAVIOUR body: stops the movie playing, clears the movie work and notes the id to start next frame; called by initialize_scene_texture_frame_workers
+EffectMovie_Request = 0x003419F0; // type:func
+// src: BEHAVIOUR body: closest point on the line a-b to p; called by RoomCam_CalcEnd; sibling of find_nearest_point_on_line (x,z)
+find_nearest_point_on_line_3d = 0x00341140; // type:func
+// src: BEHAVIOUR body: whether the segment a-b passes within r of p
+Segment_IsNearPoint = 0x00341050; // type:func
+// src: BEHAVIOUR body: matrix with y axis up and z axis from-to; called by Coll_FindFloor
+Mtx_MakeFacing = 0x00341460; // type:func
+// src: BEHAVIOUR body: quadratic bezier ease from a to b; called by MsgCam_UpdateKeys
+Math_EaseBetween = 0x00341550; // type:func
+// src: BEHAVIOUR body: quadratic bezier of three 3D points; twin of bezier_point_xz; called by MsgCam_UpdateKeys and RoomCam_SetPath
+bezier_point_xyz = 0x003415E0; // type:func
+// src: BEHAVIOUR body: fan of triangles, float x-z points; called by Coll_FindFloor
+Polygon_ContainsPoint = 0x00340C50; // type:func
+// src: BEHAVIOUR body: same with integer x-z points; called by Zone_Contains and Zone_CheckFloorSwitches
+Polygon_ContainsPointInt = 0x00340940; // type:func
+// src: BEHAVIOUR body: inside the 4 point polygon or within r of an edge
+Polygon_IsPointInsideOrNear = 0x00340DB0; // type:func
+// src: BEHAVIOUR body: copy of v with each part under 0.001 set to 0
+Vec3_ZeroTinyParts = 0x003408A0; // type:func
+// src: BEHAVIOUR body: projects pos and tests 640 x 448 and depth 0-1
+Camera_IsPointOnScreen = 0x00346F60; // type:func
+// src: BEHAVIOUR body: 45 degree projection and a look-at matrix from three constant vectors
+Camera_SetFixedView = 0x00345800; // type:func
+// src: BEHAVIOUR body: 8 KiB block n of the work memory; handle given to flSetSkinTransMatrixList
+Model_GetSkinWorkArea = 0x00344AB0; // type:func
+// src: BEHAVIOUR body: queues the parts of what a character holds for sorted drawing; called by draw_character_and_held_item
+Character_QueueHeldItemParts = 0x00343E10; // type:func
+// src: BEHAVIOUR body: turns n points about a centre by three angles; called by func_00345E50
+Points_RotateAboutCenter = 0x00345960; // type:func
+// src: BEHAVIOUR body: queues func_00345E50, which draws through draw_picture_with_texture, by distance
+Effect_QueuePictureDraw = 0x00345D00; // type:func
+// src: BEHAVIOUR body: flmatRotZYX33 from three 16-bit angles
+Mtx_RotAnglesZYX = 0x00340290; // type:func
+// src: BEHAVIOUR body: pitch and heading from one actor's bone to another's; the File 2 copy also tests that both are active
+get_angles_between_bones = 0x00346E40; // type:func
+// src: BEHAVIOUR body: shadow normals then queue the actor; called by choose_actor_auxiliary_geometry; the File 2 copy is named so already
+queue_drop_shadow = 0x00347830; // type:func
+// src: BEHAVIOUR code: walks the scenario's second event table (D_00359AF0[D_00359AC0[scenario]][1]) and awards the events whose condition 1 argument is op
+trigger_scenario_event = 0x0034B330; // type:func
+// src: BEHAVIOUR body: finds the documents the items got show, flags the ones new to the system save in D_003896A8 and adds them to it
+add_found_documents_to_save = 0x0034DFD0; // type:func
+// src: BEHAVIOUR body: atan2(dx, dz) of two points; twin of get_pitch_between_points, called by the environment-map and view code (review-49)
+get_yaw_between_points = 0x00340140; // type:func
+// src: BEHAVIOUR body: starts the requested movie once (func_001CF620) and marks it started; called by the per-frame gameplay worker (review-49)
+EffectMovie_StartRequested = 0x00341A70; // type:func
+// src: BEHAVIOUR body: vector unit subtract, out = a - b (review-49)
+Vec3_Sub = 0x00340560; // type:func
+// src: BEHAVIOUR body: adds the local offset turned by the camera angles to the camera position, puts the target ahead (review-49)
+Camera_MoveAndAim = 0x00345620; // type:func
+// src: BEHAVIOUR body: draws one queued part of an effect with its scroll, materials and matrix (review-49)
+Effect_DrawQueuedPart = 0x00343030; // type:func
+// src: BEHAVIOUR body: draws the shadow model part under a character scaled by its shadow size (review-49)
+Character_DrawBlobShadow = 0x00343340; // type:func
+// src: BEHAVIOUR body: loops the eight player slots, scales and poses each active skeleton and puts its hand items; called by room-loading and the gameplay worker (review-49)
+Players_PoseSkeletons = 0x00346810; // type:func
+// src: BEHAVIOUR body: same loop over the NPC list; called beside the player one (review-49)
+Npcs_PoseSkeletons = 0x00346900; // type:func
+// src: BEHAVIOUR body: same loop over the enemy list with per-type extras (review-49)
+Enemies_PoseSkeletons = 0x00346990; // type:func
+// src: BEHAVIOUR body: scales and poses one active character's skeleton (review-49)
+Character_PoseSkeleton = 0x00346AD0; // type:func
+// src: BEHAVIOUR body: applies the actor matrix to the sphere centre; called by Players_Update (review-49)
+Character_TurnSphereCentre = 0x00346B90; // type:func
+// src: BEHAVIOUR body: loads a character's data file into its block of D_0023BCD0 and points its model at it; called when actor models are allocated (review-49)
+Character_LoadDataBlock = 0x00347340; // type:func
+// src: BEHAVIOUR body: clears the score records, the record log and the event-done tables, counts item kinds; called by prepare_current_scenario_resource_subsystems (review-49)
+Records_ClearForScenario = 0x0034B100; // type:func
+// src: BEHAVIOUR body: finds a message movie name in the scenario's table and returns its AFS file id (review-49)
+Movie_FindMessageMovieId = 0x003418C0; // type:func
+// src: BEHAVIOUR body: queues PS2continue.sfd (review-49)
+Movie_QueueContinue = 0x00349AF0; // type:func
+// src: BEHAVIOUR body: queues the movie of each shown message by its name text, then starts them (review-49)
+Movie_PlayMessageMovies = 0x00349B40; // type:func
+// src: BEHAVIOUR body: calls the player's stop function without destroying it (review-49)
+Movie_StopPlayback = 0x00349DE0; // type:func
+// src: BEHAVIOUR body: queues PS2opening.sfd or PS2opening_Evl.sfd and plays it once (string proven) (review-49)
+Movie_PlayOpening = 0x00349D00; // type:func
+// src: BEHAVIOUR body: Sofdec state of the running movie, 2 when none (review-49)
+Movie_GetState = 0x0034A290; // type:func
+// src: BEHAVIOUR body: queues PS2title1 then PS2title2 five times (strings) (review-49)
+Movie_PlayTitle = 0x0034A7E0; // type:func
+// src: BEHAVIOUR body: loops PS2title2 as the menu background (review-49)
+Movie_StartMenuLoop = 0x0034A970; // type:func
+// src: BEHAVIOUR body: loops PS2select.sfd (review-49)
+Movie_StartSelectLoop = 0x0034A3D0; // type:func
+// src: BEHAVIOUR body: plays PS2demo01 or PS2demo02 (strings) (review-49)
+Movie_PlayDemo = 0x0034AFB0; // type:func
+// src: BEHAVIOUR body: plays PS2ending.sfd or PS2end2.sfd (strings), once (review-49)
+Movie_PlayEnding = 0x0034A480; // type:func
+// src: BEHAVIOUR body: calls flPS2DeleteAllVramList (review-49)
+Vram_DeleteAllTextures = 0x00348DA0; // type:func
+// src: BEHAVIOUR comment+code: takes the first three players and the scene flags back from the saved game state; call site in room_change.c (review-49)
+restore_saved_players = 0x0034E9E0; // type:func
+// src: BEHAVIOUR code: takes the flags, room things, enemies, items, doors and the three players unk3A back from the saved state; call site in room_change_2.c (review-49)
+restore_saved_world = 0x0034EBC0; // type:func
+// src: BEHAVIOUR ingame.c kind 0x11 swaying crowd prop group renderer
+CrowdProp_DrawSwayGroup = 0x00663350; // type:func

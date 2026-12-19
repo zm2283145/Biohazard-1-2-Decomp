@@ -24,9 +24,9 @@ typedef struct EmBone {
     f32 pose[10];               /* 0x104: the current pose */
     u8 pad12C[0x15C - 0x12C];
     s16 keyHint[12];            /* 0x15C: per pose value, the key found last (Anim_EvalCurve) */
-    s32 unk174;                 /* 0x174 */
-    s32 unk178;                 /* 0x178 */
-    s32 unk17C;                 /* 0x17C */
+    s32 modelDataId;                 /* 0x174 */
+    s32 cnsFunc;                 /* 0x178 */
+    s32 cnsData;                 /* 0x17C */
     s16 siblingIdx;             /* 0x180: -1 none */
     s16 childIdx;               /* 0x182: -1 none */
     u8 pad184[0x190 - 0x184];
@@ -75,7 +75,7 @@ typedef struct ModelMatSet {
  */
 typedef struct Model {
     u8 active;          /* 0x00 */
-    u8 unk01;           /* 0x01 */
+    u8 type;           /* 0x01 */
     u8 unk02[0x04 - 0x02];
     u8 *file;          /* 0x04: the model file (Model_SetupWithPack and the like; Model_InitMatSets reads it) */
     s16 texCount;       /* 0x08: the textures of its pack (Tex_LoadPack's result: Tex_RegisterPack's count; *pack for a loaded pack) */
@@ -471,7 +471,7 @@ typedef struct ModelEntry {
     s32 matRunCount;            /* 0x44: changes of material between strips */
     s32 prog;                   /* 0x48: VU1 program (Vu1_SelectProgram), -1 none */
     Vu1ProgInfo *progInfo;      /* 0x4C: its program's descriptor */
-    s32 unk50;                  /* 0x50: only cleared (Model_Create) */
+    s32 radius;                  /* 0x50: only cleared (Model_Create) */
     s32 boneMask;               /* 0x54: a bit per bone the skinned strips use (flPS2ConvClayData); the VU1 packets copy those matrix slots */
     u8 pad58[0x60 - 0x58];
     u8 mat[0x20];               /* 0x60: per part, a material of gRsMaterials */

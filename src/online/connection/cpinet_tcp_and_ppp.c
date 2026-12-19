@@ -26,9 +26,11 @@ s16 Ave_TcpStat(s16 sock, u16 *state, u16 *sendSpace, u16 *recvLen);
 
 
 
-/* Brings the network interface up for the device in use: its type (NET_DEV_*) and driver pick the pair passed to
+/* CpInetTcpInitialize: network layer, TCP initialize.
+   Brings the network interface up for the device in use: its type (NET_DEV_*) and driver pick the pair passed to
    Ave_TcpInitialize. Returns the AVE result; a type other than the three would return an unset value (the
-   original's own gap; not checked whether any caller can pass one). */
+   original's own gap; not checked whether any caller can pass one).
+   Both games. */
 // src: MH1 0x002354C0
 int CpInetTcpInitialize(int devType, int driver) {
     int r;
@@ -63,7 +65,9 @@ int CpInetTcpInitialize(int devType, int driver) {
     return r;
 }
 
-/* Starts the PPP module and sets its initialised flag. */
+/* CpInetPppInitialize: network layer, dial-up connection (PPP) initialize.
+   Starts the PPP module and sets its initialised flag.
+   Both games. */
 // src: MH1 0x00235BF0
 s16 CpInetPppInitialize(void) {
     s16 r = Ave_PppInit();
@@ -72,7 +76,9 @@ s16 CpInetPppInitialize(void) {
     return r;
 }
 
-/* Reads a TCP socket's two options into buf; returns the first error. */
+/* CpInetTcpGetOption: network layer, TCP get option.
+   Reads a TCP socket's two options into buf; returns the first error.
+   Both games. */
 // src: MH1 0x00235600
 int CpInetTcpGetOption(int sock, s32 *buf) {
     int r;
@@ -86,7 +92,9 @@ int CpInetTcpGetOption(int sock, s32 *buf) {
     return common_error((s16)Ave_GetOpt(sock, 0x2001, 4, buf + 1));
 }
 
-/* Sets a TCP socket's options from buf; returns the first error. */
+/* CpInetTcpSetOption: network layer, TCP set option.
+   Sets a TCP socket's options from buf; returns the first error.
+   Both games. */
 // src: MH1 0x00235690
 int CpInetTcpSetOption(int sock, s32 *buf) {
     int r;
@@ -99,7 +107,9 @@ int CpInetTcpSetOption(int sock, s32 *buf) {
     return common_error((s16)Ave_SetOpt(sock, 0x2001, 4, buf + 1));
 }
 
-/* Asks the IOP for a socket's state and maps its code (-1, 0..10) to the game's 0..11. */
+/* CpInetTcpGetStatus: network layer, TCP get status.
+   Asks the IOP for a socket's state and maps its code (-1, 0..10) to the game's 0..11.
+   Both games. */
 // src: MH1 0x00235720
 int CpInetTcpGetStatus(int sock, s16 *st) {
     int r;
@@ -150,7 +160,9 @@ int CpInetTcpGetStatus(int sock, s16 *st) {
     return r;
 }
 
-/* Reads the IOP's PPP status into o and maps its phase (0..9) and detail (0..13) codes to the game's numbering. */
+/* CpInetPppGetStatus: network layer, dial-up connection (PPP) get status.
+   Reads the IOP's PPP status into o and maps its phase (0..9) and detail (0..13) codes to the game's numbering.
+   Both games. */
 // src: MH1 0x00236160
 s32 CpInetPppGetStatus(NetConnInfo *o) {
     AveInfo st;

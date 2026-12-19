@@ -11,19 +11,21 @@
 
 #define R(o) ((f32 *)(o)->unk4E4)
 
-void func_00547B20(DrawObjFull *o);
+void set_motion_tracks_to_loop(DrawObjFull *o);
 
-/* Marks every motion layer of o (both copies, 0x1F0 and 0x370) to start over. */
-void func_00547B20(DrawObjFull *o) {
+/* Makes every motion track of o loop when it reaches its end: sets the loop flag (byte 0xC of the track, in both
+   banks, 0x1F0 and 0x370) to 1.
+   File 2 only. */
+void set_motion_tracks_to_loop(DrawObjFull *o) {
     u32 i;
 
-    for (i = 0; i < (u8)o->unk524; i++) {
+    for (i = 0; i < (u8)o->layerCount; i++) {
         ((u8 *)o)[0x1F0 + i * 0x20] = 1;
         ((u8 *)o)[0x370 + i * 0x20] = 1;
     }
 }
 
-/* A character's motion layer (0x20 bytes from 0x1E4). */
+/* A character's motion track (0x20 bytes from 0x1E4). */
 typedef struct {
     f32 start;          /* 0x00: the frame it started on */
     f32 unk4;           /* 0x04: the motion's length */
@@ -53,8 +55,9 @@ typedef struct {
     AnimRoot *root;     /* 0x4 */
 } ObjAnim;
 
-/* As GAME's advance_animation_track_frame_and_boundary_flags: moves a motion layer on by speed frames. */
-s8 func_00547300(ObjLayer *l, f32 speed) {
+/* As GAME's advance_animation_track_frame_and_boundary_flags: moves a motion track on by speed frames.
+   File 2 only. */
+s8 advance_motion_track(ObjLayer *l, f32 speed) {
     f32 over;
 
     l->flags &= ~0x60;
@@ -120,12 +123,13 @@ typedef struct {
     ObjLayer l[4];
 } ObjLayers;
 
-void func_00192BD0(void *anim, f32 frame, u16 layer);
+void Anim_PoseLayer(void *anim, f32 frame, u16 layer);
 void flCalcTransVelocity(f32 from, f32 to, f32 *out, AnimRoot *root);
-u8 func_00547860(DrawObjFull *o, u16 layer);
+u8 blend_motion_track(DrawObjFull *o, u16 layer);
 void func_00547AA0(DrawObjFull *o, ObjAnim *a);
 
-/* match: x itself. Reading a value through it makes MW load that operand first (the original's order). */
+/* match: x itself. Reading a value through it makes MW load that operand first (the original's order).
+   File 2 only. */
 static inline f32 Value(f32 x) {
     return x;
 }
@@ -133,9 +137,11 @@ static inline f32 Value(f32 x) {
 f32 plFCVFcurveInterpolateHermite(f32 t, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f);
 void flBlendMotionEx(void *anim, void *other, u16 layer, f32 w, f32 inv);
 
-/* As GAME's func_0055C190: mixes layer's blend in (and, on layer 0, the root's place, from the saved place
-   while 0x10 is set) and counts its frames down. Returns the frames left (0 when not blending). */
-u8 func_00547860(DrawObjFull *o, u16 layer) {
+/* As GAME's blend_actor_animation_track: mixes track's blend in (and, on track 0, the root's place, from the saved
+   place
+   while 0x10 is set) and counts its frames down. Returns the frames left (0 when not blending).
+   File 2 only. */
+u8 blend_motion_track(DrawObjFull *o, u16 layer) {
     void **m;
     ObjLayer *l;
     f32 w;
@@ -178,9 +184,10 @@ u8 func_00547860(DrawObjFull *o, u16 layer) {
     return l->blendFrames;
 }
 
-/* As GAME's func_0055BE60; in File 2's demo, a motion running past its end while the demo work's
-   0xD5 is set also puts the character back at its starting place. */
-s32 func_005474E0(DrawObjFull *o, u16 layer, f32 speed) {
+/* As GAME's advance_actor_animation_track_and_extract_motion_candidate; in File 2's demo, a motion running past
+   its end while the demo work's 0xD5 is set also puts the character back at its starting place.
+   File 2 only. */
+s32 step_motion_track(DrawObjFull *o, u16 layer, f32 speed) {
     f32 end;
     ObjAnim **m;
     ObjLayer *l;
@@ -191,23 +198,23 @@ s32 func_005474E0(DrawObjFull *o, u16 layer, f32 speed) {
     l = &((ObjLayers *)o)->l[layer];
     m = (ObjAnim **)o->model;
 
-    if (D_00306590.unkC) {
+    if (gOptions.halfRate) {
         speed *= 2.0f;
     }
     end = l->start + speed;
-    if (end >= l->unk4 && layer == 0 && D_0024B074->unkD5 != 0 && end > l->unk4) {
-        o->unk38[2] = 0.0f;
-        o->unk38[0] = 0.0f;
-        o->unk38[1] = -110.0f;
+    if (end >= l->unk4 && layer == 0 && gCollectionWork->unkD5 != 0 && end > l->unk4) {
+        o->pos[2] = 0.0f;
+        o->pos[0] = 0.0f;
+        o->pos[1] = -110.0f;
         R(o)[0] = 0.0f;
         R(o)[1] = 0.0f;
         R(o)[2] = 0.0f;
     }
     prev = l->start;
-    r = func_00547300(l, speed);
+    r = advance_motion_track(l, speed);
     if (r >= 2 && layer == 0) {
         if (l->start != 0.0f) {
-            func_00192BD0((*m)->anim, l->start, layer);
+            Anim_PoseLayer((*m)->anim, l->start, layer);
             flCalcTransVelocity(prev, l->unk4, &tmp.x, (*m)->root);
             flCalcTransVelocity(l->unk8, l->start, R(o), (*m)->root);
             R(o)[0] += tmp.x;
@@ -217,50 +224,53 @@ s32 func_005474E0(DrawObjFull *o, u16 layer, f32 speed) {
             (*m)->root->delta.x = 0.0f;
             (*m)->root->delta.y = 0.0f;
             (*m)->root->delta.z = 0.0f;
-            func_00547860(o, layer);
+            blend_motion_track(o, layer);
             return r;
         }
         R(o)[9] = 0.0f;
         R(o)[10] = 0.0f;
         R(o)[11] = 0.0f;
     }
-    func_00192BD0((*m)->anim, l->start, layer);
+    Anim_PoseLayer((*m)->anim, l->start, layer);
     if (layer == 0) {
         func_00547AA0(o, *m);
     }
-    func_00547860(o, layer);
+    blend_motion_track(o, layer);
     return r;
 }
 
-/* As GAME's tick_actor_animation_tracks_candidate, without its first call: advances o's motion layers by speed (layer 0 last). */
-s8 func_00547710(DrawObjFull *o, f32 speed) {
+/* As GAME's tick_actor_animation_tracks_candidate, without its first call: advances o's motion tracks by speed
+   (track 0 last).
+   File 2 only. */
+s8 step_motion_tracks(DrawObjFull *o, f32 speed) {
     s8 i;
     s8 r;
 
-    for (i = 1; i < (u8)o->unk524; i++) {
+    for (i = 1; i < (u8)o->layerCount; i++) {
         if (!(((u8 *)o)[0x1FE + i * 0x20] & 1)) {
-            func_005474E0(o, i, speed);
+            step_motion_track(o, i, speed);
         }
     }
     if (((u8 *)o)[0x1FE] & 1) {
         r = -1;
     } else {
-        r = func_005474E0(o, 0, speed);
+        r = step_motion_track(o, 0, speed);
     }
     if (o->type == 0) {
-        if (o->unkCE3 != 0) {
-            o->unkCE2 = (o->unk1E4 >= (f32)(u32)o->unkCE3) ? 0x80 : 0;
-            if (o->kind == D_0048BF60.unk1D) {
-                o->unkCE2 |= (u8)((o->ctrl.cur & 0xF3F) ? 0x40 : 0);
+        if (o->motionMark != 0) {
+            o->motionPassed = (o->unk1E4 >= (f32)(u32)o->motionMark) ? 0x80 : 0;
+            if (o->kind == gGame.playerNo) {
+                o->motionPassed |= (u8)((o->ctrl.cur & 0xF3F) ? 0x40 : 0);
             }
         } else {
-            o->unkCE2 = 0;
+            o->motionPassed = 0;
         }
     }
     return r;
 }
 
-/* As GAME's consume_model_root_translation_delta: the root bone's motion since last frame into R(o)[0-2]. */
+/* As GAME's consume_model_root_translation_delta: the root bone's motion since last frame into R(o)[0-2].
+   File 2 only. */
 void func_00547AA0(DrawObjFull *o, ObjAnim *a) {
     R(o)[0] = a->root->delta.x - R(o)[9];
     R(o)[1] = a->root->delta.y - R(o)[10];
@@ -271,10 +281,13 @@ void func_00547AA0(DrawObjFull *o, ObjAnim *a) {
     a->root->delta.z = 0.0f;
 }
 
-/* As GAME's copy_track_specific_model_node_transforms_to_secondary_bank_candidate: copies the layer's bones from the second set to the first. */
+/* As GAME's Char_CopyMotionTrackBones: copies the track's live bones into
+   the saved set that blend_motion_track mixes from. start_track_motion calls it just before a blended motion starts.
+   match: needs `optimization_level 4` to reproduce the original's code.
+   File 2 only. */
 #pragma push
 #pragma optimization_level 4
-void func_00547B60(DrawObjFull *o, u16 layer) {
+void save_track_pose_for_blend(DrawObjFull *o, u16 layer) {
     u8 i;
     Slot1468 *m;
     FlBone **src;
@@ -282,7 +295,7 @@ void func_00547B60(DrawObjFull *o, u16 layer) {
 
     m = (Slot1468 *)o->model;
     dst = (FlBone **)m->unk4;
-    src = (FlBone **)m->unk0;
+    src = (FlBone **)m->blocks;
     if (*dst == NULL) {
         return;
     }
@@ -297,19 +310,20 @@ void func_00547B60(DrawObjFull *o, u16 layer) {
 }
 #pragma pop
 
-extern s32 D_003137FC[];        /* File 2's D_00306590 (Options) at 0x5C; include/options.h lacks File 2's layout */
+extern s32 gOptionsWorkMemory[];        /* File 2's gOptions (Options) at 0x5C; include/options.h lacks File 2's
+                                           layout */
 typedef struct {
     s16 a, b, c, d;
 } Angles4;
 
-extern u8 D_0047F4D0[][0x1468];
-extern u8 D_004912BD[];
+extern u8 gCharacterModelSlots[][0x1468];
+extern u8 gGamePlayerNo[];
 extern u8 D_00491359[];
-extern u8 D_004C4290[][0x4C];
+extern u8 gMaterials[][0x4C];
 extern f32 D_00249214;
 extern f32 D_00249218;
-extern f32 D_00313548[];
-extern f32 D_00313554[];
+extern f32 gCameraPos[];
+extern f32 gCameraTarget[];
 extern f32 D_00313590[];
 extern f32 D_00568730[][5];
 f32 D_005687A0[5][5] = {
@@ -329,27 +343,27 @@ f32 D_00568810[8][3] = {
     { 0.949999988f, 0.949999988f, 0.949999988f },
     { 1.00999999f, 1.00999999f, 1.00999999f },
 };
-void flCalcTransSI(void *anim, f32 *out);
+void flCalcTransSI(FlBone *b, f32 *parent);
 void clear_motion_links_over_node_tree(void *anim);
 void flSetSkinTransMatrixList(s32 h, u32 a);
-void flSetSkinTrans(u32 a);
-void flSetMatrixList(void *p, s32 h);
+void flSetSkinTrans();
+void flSetMatrixList();
 s32 flExecuteClay(u32 n, s32 unused);
 void flSetRenderState(s32 cmd, u32 arg);
-void initialize_render_state_if_flag_clear(void);
-void func_00345740(void);
-void func_00548690(void);
+void begin_render_pass_once(void);
+void Camera_SendToRenderer(void);
+void publish_secondary_scene_color(void);
 s32 disabled_feature_query_zero(s32 flag);
 void *memset(void *p, s32 c, u32 n);
-void func_00547230(DrawObjFull *o, s32 motion, f32 start, f32 blend);
-s8 func_00547710(DrawObjFull *o, f32 speed);
-s32 func_00548FF0(u8 n);
-void func_00548BA0(DrawObjFull *o);
-void func_00548C30(DrawObjFull *o);
-void func_00548E00(DrawObjFull *o, u8 *shown, s32 a, s32 b, s32 color);
-void func_00549180(DrawObjFull *o);
-void func_00549480(void);
-void func_00549610(DrawObjFull *o);
+void start_track_motions(DrawObjFull *o, s32 motion, f32 start, f32 blend);
+s8 step_motion_tracks(DrawObjFull *o, f32 speed);
+s32 get_viewer_skin_work_area(u8 n);
+void update_viewer_character(DrawObjFull *o);
+void step_viewer_character(DrawObjFull *o);
+void draw_viewer_model_parts(DrawObjFull *o, u8 *shown, s32 a, s32 b, s32 color);
+void update_viewer_matrix(DrawObjFull *o);
+void aim_viewer_camera(void);
+void scale_viewer_first_block(DrawObjFull *o);
 
 char D_0056BC90[] = "data/edit/test/mp%03d_tbl.bin";       /* the model files' path formats */
 char D_0056BCB0[] = "data/rom/motion/player/pl%02d_pc_%03d.bin";
@@ -360,84 +374,86 @@ char D_0056BD70[] = "data/rom/motion/player/pl%02d_sm_%03d.bin";
 char D_0056BDA0[] = "data/rom/motion/npc/rn%02d_tbl.bin";
 char D_0056BDD0[] = "data/edit/test/e%02d/mp%03d_tbl.bin";
 char D_0056BE00[] = "data/rom/motion/enemy/e%02d_%03d.bin";
-extern u8 D_0047BD30[];         /* eight viewer characters */
+extern u8 gPlayers[];         /* eight viewer characters */
 int sprintf(char *s, const char *fmt, ...);
 s32 gfx_decode_image_dispatch(char *name, void *buf, s32 flags, s32 unused);
 void release_char_motion_record(void *p);
 void flCompact(void);
-void construct_sparse_motion_rows(void *file, void *out, void *data, s32 size, s32 base);
-void decode_roster_into_grid8(void *file, void *out, s32 size, s32 per, s32 base);
-void init_model_pointer_cache_700(void);
-void init_motion_token_cache_64(void);
+void decode_motion_groups_20(void *file, void *out, void *data, s32 size, s32 base);
+void decode_motion_file_8_groups(void *file, void *out, s32 size, s32 per, s32 base);
+void reset_packet_groups_in_use(void);
+void reset_memory_handles_in_use(void);
 void func_001B0230(void);
 void func_001B02B0(void);
 void zero_motion_stores_reset_id_map(void);
-void func_00548840(void);
-void func_00547E10(s32 all);
-void func_00547F40(s32 k);
-void func_005480C0(void);
-s32 func_00548210(void);
+void Collection_ResetView(void);
+void place_viewer_characters(s32 all);
+void format_motion_file_name(s32 k);
+void pick_motion_file_kind(void);
+s32 load_motion_file(void);
 
-/* Starts the viewer: all 1 only resets it; else its choices, models (D_0047F4D0), characters
-   (D_0047BD30) and the first file. */
+/* Starts the viewer: all 1 only resets it; else its choices, models (gCharacterModelSlots), characters
+   (gPlayers) and the first file.
+   File 2 only. */
 void func_00547C50(s32 all) {
     s32 i;
     DrawObjFull *o;
 
-    if (D_0024B074 != NULL) {
+    if (gCollectionWork != NULL) {
         if (all == 1) {
-            init_model_pointer_cache_700();
-            init_motion_token_cache_64();
+            reset_packet_groups_in_use();
+            reset_memory_handles_in_use();
             func_001B0230();
             func_001B02B0();
-            func_00345480();
+            Camera_SetDefaults();
             func_00549650();
-            for (o = D_0024B074->objs, i = 0; i < 8; i++, o++) {
+            for (o = gCollectionWork->objs, i = 0; i < 8; i++, o++) {
                 o->unk92 = 0;
             }
-            func_00547E10(all);
+            place_viewer_characters(all);
         } else {
-            D_0024B074->unkCC = 0;
-            D_0024B074->unkCD = 0;
-            D_0024B074->unkCE = 0;
-            D_0024B074->unkCF = 0;
-            D_0024B074->unkD0 = 0;
-            D_0024B074->unkD3 = 0;
-            D_0024B074->unkDE = 0;
-            D_0024B074->unkD1 = 0;
-            D_0024B074->unkD2 = 0;
-            D_0024B074->unkD4 = 0;
-            D_0024B074->unkD5 = 0;
-            D_0024B074->unkD6 = 0;
-            D_0024B074->unkD7 = 0;
-            D_0024B074->unkD8 = 0;
-            D_0024B074->unkD9 = 0;
-            D_0024B074->unkE2 = 1;
-            D_0024B074->unkDA = 1;
-            D_0024B074->unkE4 = 1;
-            func_00548840();
-            D_0024B074->slots = (ModelSlot *)D_0047F4D0;
-            memset(D_0024B074->slots, 0, 0xA340);
+            gCollectionWork->unkCC = 0;
+            gCollectionWork->unkCD = 0;
+            gCollectionWork->unkCE = 0;
+            gCollectionWork->unkCF = 0;
+            gCollectionWork->unkD0 = 0;
+            gCollectionWork->unkD3 = 0;
+            gCollectionWork->unkDE = 0;
+            gCollectionWork->unkD1 = 0;
+            gCollectionWork->unkD2 = 0;
+            gCollectionWork->unkD4 = 0;
+            gCollectionWork->unkD5 = 0;
+            gCollectionWork->unkD6 = 0;
+            gCollectionWork->unkD7 = 0;
+            gCollectionWork->unkD8 = 0;
+            gCollectionWork->unkD9 = 0;
+            gCollectionWork->unkE2 = 1;
+            gCollectionWork->unkDA = 1;
+            gCollectionWork->unkE4 = 1;
+            Collection_ResetView();
+            gCollectionWork->slots = (ModelSlot *)gCharacterModelSlots;
+            memset(gCollectionWork->slots, 0, 0xA340);
             zero_motion_stores_reset_id_map();
-            init_model_pointer_cache_700();
-            init_motion_token_cache_64();
+            reset_packet_groups_in_use();
+            reset_memory_handles_in_use();
             func_001B0230();
             func_001B02B0();
-            func_00345480();
+            Camera_SetDefaults();
             func_00549650();
-            D_0024B074->objs = (DrawObjFull *)D_0047BD30;
-            memset(D_0024B074->objs, 0, 0x8800);
-            func_00547E10(all);
-            func_00548210();
+            gCollectionWork->objs = (DrawObjFull *)gPlayers;
+            memset(gCollectionWork->objs, 0, 0x8800);
+            place_viewer_characters(all);
+            load_motion_file();
         }
     }
 }
 
-/* Sets up the Collection viewer's characters (D_0024B074's objs): all of them, or only the first
-   (the rest hidden), standing at their places of row unk3E - 1 (D_00568730's x, D_005687A0's z). */
-void func_00547E10(s32 all) {
-    DrawObjFull *o = D_0024B074->objs;
-    s32 n = D_0024B074->unk3E;
+/* Sets up the Collection viewer's characters (gCollectionWork's objs): all of them, or only the first
+   (the rest hidden), standing at their places of row unk3E - 1 (D_00568730's x, D_005687A0's z).
+   File 2 only. */
+void place_viewer_characters(s32 all) {
+    DrawObjFull *o = gCollectionWork->objs;
+    s32 n = gCollectionWork->unk3E;
     f32 *x;
     f32 *z;
     s32 k;
@@ -466,70 +482,73 @@ void func_00547E10(s32 all) {
             o->active = 0;
         }
         o->kind = i;
-        o->model = (ObjModel *)D_0047F4D0[i];
-        o->motions[0] = D_0024B074->unk16C;
-        o->unk38[0] = x[j];
-        o->unk38[1] = 0.0f;
-        o->unk38[2] = z[j];
-        o->unkF0 = 1.0f;
-        o->unkB4[0] = 1.0f;
-        o->unkB4[1] = 1.0f;
-        o->unkB4[2] = 1.0f;
-        o->unkAA8 = 0.0f;
+        o->model = (ObjModel *)gCharacterModelSlots[i];
+        o->motions[0] = gCollectionWork->unk16C;
+        o->pos[0] = x[j];
+        o->pos[1] = 0.0f;
+        o->pos[2] = z[j];
+        o->moveScale = 1.0f;
+        o->scale[0] = 1.0f;
+        o->scale[1] = 1.0f;
+        o->scale[2] = 1.0f;
+        o->gravity = 0.0f;
     }
     for (; i < 8; i++, o++) {
         o->active = 0;
     }
 }
 
-/* The picked model file's name (into name) by unkDB. */
-void func_00547F40(s32 k) {
-    char *name = D_0024B074->name;
+/* The picked motion file's name (into name) by unkDB.
+   File 2 only. */
+void format_motion_file_name(s32 k) {
+    char *name = gCollectionWork->name;
 
     switch (k) {
     case 0:
     case 1:
-        sprintf(name, D_0056BC90, D_0024B074->unkDC);
+        sprintf(name, D_0056BC90, gCollectionWork->unkDC);
         break;
     case 2:
         {
-            s32 other = D_0024B074->unkD2 == 1 || D_0024B074->unkD2 == 4;
+            s32 other = gCollectionWork->unkD2 == 1 || gCollectionWork->unkD2 == 4;
 
-            sprintf(name, D_0056BCB0, other ? (s32)D_0024B074->unkD0 : (s32)D_0024B074->unkCF, D_0024B074->unkDE);
+            sprintf(name, D_0056BCB0, other ? (s32)gCollectionWork->unkD0 : (s32)gCollectionWork->unkCF,
+                    gCollectionWork->unkDE);
         }
         break;
     case 3:
     case 4:
-        sprintf(name, D_0056BCE0, D_0024B074->unkDE);
+        sprintf(name, D_0056BCE0, gCollectionWork->unkDE);
         break;
     case 5:
-        sprintf(name, D_0056BD10, D_0024B074->unkCF, D_0024B074->unkDE);
+        sprintf(name, D_0056BD10, gCollectionWork->unkCF, gCollectionWork->unkDE);
         break;
     case 6:
     case 7:
-        sprintf(name, D_0056BD40, D_0024B074->unkE4);
+        sprintf(name, D_0056BD40, gCollectionWork->unkE4);
         break;
     case 8:
-        sprintf(name, D_0056BD70, D_0024B074->unkCF, D_0024B074->unkE4);
+        sprintf(name, D_0056BD70, gCollectionWork->unkCF, gCollectionWork->unkE4);
         break;
     case 10:
-        sprintf(name, D_0056BDA0, D_0024B074->unkE2);
+        sprintf(name, D_0056BDA0, gCollectionWork->unkE2);
         break;
     case 11:
-        sprintf(name, D_0056BDD0, D_0024B074->unkCF, D_0024B074->unkDC);
+        sprintf(name, D_0056BDD0, gCollectionWork->unkCF, gCollectionWork->unkDC);
         break;
     case 12:
-        sprintf(name, D_0056BE00, D_0024B074->unkCF, D_0024B074->unkDE);
+        sprintf(name, D_0056BE00, gCollectionWork->unkCF, gCollectionWork->unkDE);
         break;
     }
 }
 
-/* Picks unkDB from unkD2 and unkD3 and hands it to func_00547F40. */
-void func_005480C0(void) {
+/* Picks unkDB (which motion file) from unkD2 and unkD3 and hands it to format_motion_file_name.
+   File 2 only. */
+void pick_motion_file_kind(void) {
     CollectionWork *w;
 
-    D_0024B074->name[0] = 0;
-    w = D_0024B074;
+    gCollectionWork->name[0] = 0;
+    w = gCollectionWork;
     switch (w->unkD2) {
     case 0:
     case 3:
@@ -583,33 +602,34 @@ void func_005480C0(void) {
     default:
         return;
     }
-    func_00547F40(D_0024B074->unkDB);
+    format_motion_file_name(gCollectionWork->unkDB);
 }
 
-/* Loads the picked model file and gives the first five characters its motions and (by unkDB) its
-   roster; 1 once it is in. */
-s32 func_00548210(void) {
+/* Loads the picked motion file and gives the first five characters its motions and (by unkDB) its
+   roster; 1 once it is in.
+   File 2 only. */
+s32 load_motion_file(void) {
     DrawObjFull *o;
     s32 size;
     s32 i;
     s32 *head;
 
-    if (D_0024B074->unkE8 != 0) {
+    if (gCollectionWork->unkE8 != 0) {
         return 1;
     }
     size = 0;
-    func_005480C0();
-    if (D_0024B074->name[0] != 0) {
-        size = gfx_decode_image_dispatch(D_0024B074->name, D_0024B074->unk2270, 0x10001, 0);
+    pick_motion_file_kind();
+    if (gCollectionWork->name[0] != 0) {
+        size = gfx_decode_image_dispatch(gCollectionWork->name, gCollectionWork->unk2270, 0x10001, 0);
         if (size > 0) {
-            release_char_motion_record(D_0024B074->unk16C);
+            release_char_motion_record(gCollectionWork->unk16C);
             flCompact();
-            for (i = 0, o = D_0024B074->objs; i < 5; i++, o++) {
-                head = (s32 *)D_0024B074->unk2270;
+            for (i = 0, o = gCollectionWork->objs; i < 5; i++, o++) {
+                head = (s32 *)gCollectionWork->unk2270;
                 ((u8 *)o->motions[0])[0] = head[0];
                 ((u8 *)o->motions[0])[1] = head[1];
-                o->unk524 = ((u8 *)o->motions[0])[1];
-                switch (D_0024B074->unkDB) {
+                o->layerCount = ((u8 *)o->motions[0])[1];
+                switch (gCollectionWork->unkDB) {
                 case 0:
                 case 2:
                 case 3:
@@ -617,20 +637,20 @@ s32 func_00548210(void) {
                 case 6:
                 case 8:
                 case 10:
-                    construct_sparse_motion_rows(head, o->motions[0], head + 2, size, 0);
+                    decode_motion_groups_20(head, o->motions[0], head + 2, size, 0);
                     break;
                 case 1:
                 case 4:
                 case 7:
-                    construct_sparse_motion_rows(head, o->motions[0], head + 0x2A, size, 0);
+                    decode_motion_groups_20(head, o->motions[0], head + 0x2A, size, 0);
                     break;
                 case 11:
                 case 12:
-                    decode_roster_into_grid8(head, o->motions[0], size, 0xC8, 0);
+                    decode_motion_file_8_groups(head, o->motions[0], size, 0xC8, 0);
                     break;
                 }
             }
-            D_0024B074->unkE8 = 1;
+            gCollectionWork->unkE8 = 1;
         }
     }
     return size;
@@ -870,7 +890,8 @@ void func_001AA1F0(s32 file, DrawObjFull *o);
 void func_00549290(s32 d, DrawObjFull *o);
 
 /* Gives a viewer character the picked model (unkA9: its costume and file, 0xFF the kind's own), its
-   size, slot and render states, then its first motion; -1 for the kinds with unkD2 set. */
+   size, slot and render states, then its first motion; -1 for the kinds with unkD2 set.
+   File 2 only. */
 s32 func_00548370(DrawObjFull *o) {
     ViewSize *e;
     Slot1468 *m;
@@ -880,19 +901,19 @@ s32 func_00548370(DrawObjFull *o) {
     s32 i;
 
     id = (o->kind << 3) + 0x1000;
-    o->costume = D_0024B074->unkA9[0];
-    if (D_0024B074->unkA9[1] == 0xFF) {
-        o->unkBB4 = 0;
-        o->unk30 = D_0024B074->unkA8;
+    o->costume = gCollectionWork->unkA9[0];
+    if (gCollectionWork->unkA9[1] == 0xFF) {
+        o->npcModel = 0;
+        o->unk30 = gCollectionWork->unkA8;
         file = o->unk30;
-        D_0024B074->unkD2 = 0;
-        e = &D_00567EA0[D_0024B074->unkA8];
+        gCollectionWork->unkD2 = 0;
+        e = &D_00567EA0[gCollectionWork->unkA8];
     } else {
-        file = D_0024B074->unkA9[1] | 0x8000;
-        o->unk30 = D_0024B074->unkA8;
-        o->unkBB4 = D_0024B074->unkA9[1] + 1;
-        D_0024B074->unkD2 = 0;
-        for (e = D_005674C0; e->id != D_0024B074->unkA9[1];) {
+        file = gCollectionWork->unkA9[1] | 0x8000;
+        o->unk30 = gCollectionWork->unkA8;
+        o->npcModel = gCollectionWork->unkA9[1] + 1;
+        gCollectionWork->unkD2 = 0;
+        for (e = D_005674C0; e->id != gCollectionWork->unkA9[1];) {
             e++;
             if (e->id == -1) {
                 e = NULL;
@@ -900,15 +921,15 @@ s32 func_00548370(DrawObjFull *o) {
         }
     }
     if (e != NULL) {
-        o->unkB4[0] = e->scale;
-        o->unkB4[1] = e->scale;
-        o->unkB4[2] = e->scale;
-        o->unkAA8 = e->unk8;
+        o->scale[0] = e->scale;
+        o->scale[1] = e->scale;
+        o->scale[2] = e->scale;
+        o->gravity = e->unk8;
     }
-    m = (Slot1468 *)&D_0024B074->slots[o->kind];
-    m->unk0 = (u32 *)m->unk820;
-    m->unk4 = (u32 *)((Slot1468 *)&D_0024B074->slots[o->kind])->unkA20;
-    m->unk818 = ((Slot1468 *)&D_0024B074->slots[o->kind])->unkC20;
+    m = (Slot1468 *)&gCollectionWork->slots[o->kind];
+    m->blocks = (u32 *)m->blockTable;
+    m->unk4 = (u32 *)((Slot1468 *)&gCollectionWork->slots[o->kind])->unkA20;
+    m->unk818 = ((Slot1468 *)&gCollectionWork->slots[o->kind])->unkC20;
     flSetRenderState(0x15, 2);
     flSetRenderState(1, 0x800);
     flSetRenderState(0x12, 0x8000);
@@ -917,120 +938,126 @@ s32 func_00548370(DrawObjFull *o) {
     flSetRenderState(0x62, 1);
     flSetRenderState(0, 0);
     flSetRenderState(2, 0);
-    if (D_0024B074->unkD2 != 0) {
+    if (gCollectionWork->unkD2 != 0) {
         return -1;
     }
-    o->unk54D = 0;
+    o->form = 0;
     set_current_asset_registry_key(id);
     func_001AA1F0(file, o);
-    D_0024B074->unkCC = 0;
-    D_0024B074->unkCC = 0;
+    gCollectionWork->unkCC = 0;
+    gCollectionWork->unkCC = 0;
     memset((u8 *)o + 0x1E4, 0, 0x180);
     for (shown = o->unkF4, i = 0; i < ((Slot1468 *)o->model)->nparts; i++) {
         *shown++ = 1;
     }
     o->unkF4[1] = 0;
-    D_0024B074->unkE0 = D_0024B074->unkD2 == 6 ? 1 : 0x65;
+    gCollectionWork->unkE0 = gCollectionWork->unkD2 == 6 ? 1 : 0x65;
     func_00549290(-1, o);
     return 0;
 }
 
-/* Raises a value to low when it is below it. */
+/* Raises a value to low when it is below it.
+   File 2 only. */
 static inline void ClampLow(f32 *v, f32 low) {
     if (*v < low) {
         *v = low;
     }
 }
 
-/* Lowers a value to high when it is above it. */
+/* Lowers a value to high when it is above it.
+   File 2 only. */
 static inline void ClampHigh(f32 *v, f32 high) {
     if (!(*v <= high)) {
         *v = high;
     }
 }
 
-/* The viewer's camera: the stick moves in and out, the held buttons shift it. */
+/* The viewer's camera: the stick moves in and out, the held buttons shift it.
+   File 2 only. */
 void func_005488F0(void) {
-    if (D_0024B074->stick & 1) {
-        D_0024B074->dist -= 2.0f;
-        ClampLow(&D_0024B074->dist, 200.0f);
+    if (gCollectionWork->stick & 1) {
+        gCollectionWork->dist -= 2.0f;
+        ClampLow(&gCollectionWork->dist, 200.0f);
     }
-    if (D_0024B074->stick & 2) {
-        D_0024B074->dist += 2.0f;
-        ClampHigh(&D_0024B074->dist, 900.0f);
+    if (gCollectionWork->stick & 2) {
+        gCollectionWork->dist += 2.0f;
+        ClampHigh(&gCollectionWork->dist, 900.0f);
     }
-    if (D_0024B074->unk36 & 1) {
-        D_0024B074->unk20E4[1] += 1.0f;
-        ClampHigh(&D_0024B074->unk20E4[1], 65.0f);
+    if (gCollectionWork->unk36 & 1) {
+        gCollectionWork->unk20E4[1] += 1.0f;
+        ClampHigh(&gCollectionWork->unk20E4[1], 65.0f);
     }
-    if (D_0024B074->unk36 & 2) {
-        D_0024B074->unk20E4[1] -= 1.0f;
-        ClampLow(&D_0024B074->unk20E4[1], -75.0f);
+    if (gCollectionWork->unk36 & 2) {
+        gCollectionWork->unk20E4[1] -= 1.0f;
+        ClampLow(&gCollectionWork->unk20E4[1], -75.0f);
     }
-    if (D_0024B074->unk36 & 8) {
-        D_0024B074->unk20E4[0] += 1.0f;
-        ClampHigh(&D_0024B074->unk20E4[0], 50.0f);
+    if (gCollectionWork->unk36 & 8) {
+        gCollectionWork->unk20E4[0] += 1.0f;
+        ClampHigh(&gCollectionWork->unk20E4[0], 50.0f);
     }
-    if (D_0024B074->unk36 & 4) {
-        D_0024B074->unk20E4[0] -= 1.0f;
-        ClampLow(&D_0024B074->unk20E4[0], -50.0f);
+    if (gCollectionWork->unk36 & 4) {
+        gCollectionWork->unk20E4[0] -= 1.0f;
+        ClampLow(&gCollectionWork->unk20E4[0], -50.0f);
     }
 }
 
-/* Resets a viewer's character: its draw flags, status and the camera, then its first step. */
+/* Resets a viewer's character: its draw flags, status and the camera, then its first step.
+   File 2 only. */
 void func_00548AC0(DrawObjFull *o) {
-    o->unk190 = 0x1FFFF;
+    o->collMask = 0x1FFFF;
     *(s32 *)o->unk194 = 0;
-    o->unkC82 = 0;
-    o->unkD92 = 0;
+    o->usedSlot = 0;
+    o->itemEvents = 0;
     o->unkBB5[1] = 0;
-    o->unk54A = 0;
-    o->unkBDC[0] = 0;
-    o->unkBDC[1] = 0;
-    o->unkBA0 &= 0xFBFF77FF;
-    o->unkBA4 &= ~0x40;
-    o->unk553 = 0;
+    o->moveFlags = 0;
+    o->headAngleSet[0] = 0;
+    o->headAngleSet[1] = 0;
+    o->status &= 0xFBFF77FF;
+    o->flags &= ~0x40;
+    o->castsShadow = 0;
     o->unk31[1] = 0;
-    D_004912BD[0] = 0;
-    o->unkBA4 &= 0xFA9DFFFF;
-    func_00548BA0(o);
-    o->unkC53 = 0;
+    gGamePlayerNo[0] = 0;
+    o->flags &= 0xFA9DFFFF;
+    update_viewer_character(o);
+    o->hasTarget = 0;
     o->unk10A9 = 0;
-    o->unkBA0 |= 0x10000000;
+    o->status |= 0x10000000;
     D_00491359[0] = 0;
-    func_00549610(o);
+    scale_viewer_first_block(o);
     flCalcTransSI(((ObjAnim *)((u8 *)o->model + 0x820))->anim, (f32 *)o->unk50);
-    func_00549480();
+    aim_viewer_camera();
 }
 
-/* A viewer character's frame: keeps where it was, then its step and func_00549180. */
-void func_00548BA0(DrawObjFull *o) {
-    *(Vec3f *)o->unk44 = *(Vec3f *)o->unk38;
-    *(Angles4 *)o->unkA0 = *(Angles4 *)&o->unk90;
-    o->unkBA0 &= ~0x2000;
-    o->unkBA4 &= ~0x10100;
-    func_00548C30(o);
-    func_00549180(o);
+/* A viewer character's frame: keeps where it was, then its step and update_viewer_matrix.
+   File 2 only. */
+void update_viewer_character(DrawObjFull *o) {
+    *(Vec3f *)o->prevPos = *(Vec3f *)o->pos;
+    *(Angles4 *)o->prevRot = *(Angles4 *)&o->unk90;
+    o->status &= ~0x2000;
+    o->flags &= ~0x10100;
+    step_viewer_character(o);
+    update_viewer_matrix(o);
 }
 
 /* The character's step (act[2]): the first starts motion 0x64, the next (0x63) plays it on unless
-   flag 0x37 is set or unkCC holds it. */
-void func_00548C30(DrawObjFull *o) {
+   flag 0x37 is set or unkCC holds it.
+   File 2 only. */
+void step_viewer_character(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
-        o->unk54F = 0;
+        o->motionKind = 0;
         o->unkD10[0] = 0;
-        o->unkC0[0] = 0.0f;
-        o->unkC0[1] = 0.0f;
-        o->unkC0[2] = 0.0f;
-        o->unkBA8 = 1.0f;
+        o->vel[0] = 0.0f;
+        o->vel[1] = 0.0f;
+        o->vel[2] = 0.0f;
+        o->motionSpeed = 1.0f;
         o->act[2] = 0x63;
-        func_00547230(o, 0x64, 0.0f, 0.0f);
-        func_00547B20(o);
+        start_track_motions(o, 0x64, 0.0f, 0.0f);
+        set_motion_tracks_to_loop(o);
         break;
     case 0x63:
-        if (disabled_feature_query_zero(0x37) == 0 && D_0024B074->unkCC == 0) {
-            func_00547710(o, 1.0f);
+        if (disabled_feature_query_zero(0x37) == 0 && gCollectionWork->unkCC == 0) {
+            step_motion_tracks(o, 1.0f);
         }
         break;
     }
@@ -1039,20 +1066,21 @@ void func_00548C30(DrawObjFull *o) {
 /* The draw buffers: eight passes of 0x2000 bytes a block. */
 typedef u8 PassBlock[8][0x2000];
 
-/* Draws the viewer's characters (the drawing callback). */
+/* Draws the viewer's characters (the drawing callback).
+   File 2 only. */
 void func_00548CE0(void) {
     f32 pos[4];
     DrawObjFull *o;
     s32 i;
 
-    D_0024B074->unk20BC = 0;
-    D_0024B074->unk20C0 = 0;
+    gCollectionWork->unk20BC = 0;
+    gCollectionWork->unk20C0 = 0;
     /* match: the second block after the passes; as one sum MW folds the two offsets together. */
-    D_0024B074->unk20C4 = (s32)&((PassBlock *)(D_003137FC[0] + 0x2BF000))[1];
-    initialize_render_state_if_flag_clear();
-    func_00548690();
+    gCollectionWork->unk20C4 = (s32)&((PassBlock *)(gOptionsWorkMemory[0] + 0x2BF000))[1];
+    begin_render_pass_once();
+    publish_secondary_scene_color();
     D_00313590[0] = 35.0f;
-    func_00345740();
+    Camera_SendToRenderer();
     flSetRenderState(0x5E, 0x32);
     flSetRenderState(0xD, 0);
     flSetRenderState(0x5F, 5);
@@ -1060,15 +1088,16 @@ void func_00548CE0(void) {
     flSetRenderState(0x67, -1);
     flSetRenderState(0x63, 0);
     flSetRenderState(0x6C, 1);
-    for (i = 0, o = D_0024B074->objs; i < D_0024B074->unk3E; i++, o++) {
+    for (i = 0, o = gCollectionWork->objs; i < gCollectionWork->unk3E; i++, o++) {
         flmatGetTrans(pos, (void *)o->model->unk82C);
-        func_00548E00(o, o->unkF4, 0, 0, -1);
+        draw_viewer_model_parts(o, o->unkF4, 0, 0, -1);
     }
 }
 
 /* Draws o's shown model parts (as SUBMAIN's func_003435F0, without its sorted and env parts);
-   a, b and color aren't used. */
-void func_00548E00(DrawObjFull *o, u8 *shown, s32 a, s32 b, s32 color) {
+   a, b and color aren't used.
+   File 2 only. */
+void draw_viewer_model_parts(DrawObjFull *o, u8 *shown, s32 a, s32 b, s32 color) {
     Mat44 m;
     s32 i;
     s32 h;
@@ -1080,18 +1109,18 @@ void func_00548E00(DrawObjFull *o, u8 *shown, s32 a, s32 b, s32 color) {
     flmatSetXYZ33((f32 *)&m, 0.0f, 0.0f, 0.0f);
     flSetRenderState(0x19, (u32)&m);
     flSetRenderState(0x5E, 0x32);
-    h = func_00548FF0(0xFF);
+    h = get_viewer_skin_work_area(0xFF);
     if (model->unk818 != NULL) {
-        flSetSkinTransMatrixList(h, *model->unk0);
+        flSetSkinTransMatrixList(h, *model->blocks);
         part = (ModelPart *)model->buf;
     } else {
-        flSetSkinTrans(*model->unk0);
+        flSetSkinTrans(*model->blocks);
         part = (ModelPart *)model->buf;
     }
     for (i = 0; i < model->nparts; i++, part++, shown++) {
         if (part->group != -1 && part->group != 0 && *shown != 0) {
             for (k = 0; k < part->nmats; k++) {
-                flSetRenderState((u8)(k + 0x3A), (u32)D_004C4290[model->ids[part->mats[k]]]);
+                flSetRenderState((u8)(k + 0x3A), (u32)gMaterials[model->ids[part->mats[k]]]);
             }
             flSetRenderState(0x5E, 0x32);
             flSetRenderState(0xD, 0);
@@ -1108,36 +1137,39 @@ void func_00548E00(DrawObjFull *o, u8 *shown, s32 a, s32 b, s32 color) {
     }
 }
 
-void func_005490B0(DrawObjFull *o);
-void func_00346B30(void *o);
+void lift_viewer_root(DrawObjFull *o);
+void Actor_PoseSkeleton(void *o);
 
-/* As SUBMAIN's func_00344AB0, with the current pass in the demo work. */
-s32 func_00548FF0(u8 n) {
-    n = n == 0xFF ? (u8)D_0024B074->unk20BC : n;
+/* As SUBMAIN's Model_GetSkinWorkArea, with the current pass in the demo work.
+   File 2 only. */
+s32 get_viewer_skin_work_area(u8 n) {
+    n = n == 0xFF ? (u8)gCollectionWork->unk20BC : n;
     if (n >= 8) {
         return 0;
     }
-    return D_003137FC[0] + 0x2BF000 + (n << 13);
+    return gOptionsWorkMemory[0] + 0x2BF000 + (n << 13);
 }
 
-/* As SUBMAIN's func_00346AD0, also keeping the position at 0x80. */
+/* As SUBMAIN's Character_PoseSkeleton, also keeping the position at 0x80.
+   File 2 only. */
 void func_00549040(DrawObjFull *o) {
     if (o->active != 0) {
-        o->unk80[0] = o->unk38[0];
-        o->unk80[1] = o->unk38[1];
-        o->unk80[2] = o->unk38[2];
-        flmatMakeScale((f32 *)(*(u8 **)((u8 *)o->model + 0x820) + 0x40), o->unkB4[0], o->unkB4[1], o->unkB4[2]);
-        func_005490B0(o);
-        func_00346B30(o);
+        o->unk80[0] = o->pos[0];
+        o->unk80[1] = o->pos[1];
+        o->unk80[2] = o->pos[2];
+        flmatMakeScale((f32 *)(*(u8 **)((u8 *)o->model + 0x820) + 0x40), o->scale[0], o->scale[1], o->scale[2]);
+        lift_viewer_root(o);
+        Actor_PoseSkeleton(o);
     }
 }
 
-void func_00340210(s32 rx, s32 ry, s32 rz, f32 *m);
+void Mtx_RotAngles();
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
 
 /* As GAME's Char_UpdateMatrix, without its pose call: the character's world matrix (at 0x50) from its angles
-   and position, with the frame's pushes applied. */
-void func_00549180(DrawObjFull *o) {
+   and position, with the frame's pushes applied.
+   File 2 only. */
+void update_viewer_matrix(DrawObjFull *o) {
     f32 d[4];
     f32 z[4];
     f32 r[16];
@@ -1150,42 +1182,43 @@ void func_00549180(DrawObjFull *o) {
     z[0] = 0.0f;
     z[1] = 0.0f;
     flvecApplyMat33((f32 *)&o->unkA8, z, r);
-    func_00340210(o->unk90, o->unk92, o->unk94, m);
-    flvecApplyMat33(d, o->unkD8, m);
-    o->unk38[0] += d[0] + o->unkE4[0];
-    o->unk38[1] += d[1] + o->unkE4[1];
-    o->unk38[2] += d[2] + o->unkE4[2];
-    o->unkD8[2] = 0.0f;
-    o->unkD8[1] = 0.0f;
-    o->unkD8[0] = 0.0f;
-    o->unkE4[2] = 0.0f;
-    o->unkE4[1] = 0.0f;
-    o->unkE4[0] = 0.0f;
-    m[12] = o->unk38[0];
-    m[13] = o->unk38[1];
-    m[14] = o->unk38[2];
+    Mtx_RotAngles(o->unk90, o->unk92, o->unk94, m);
+    flvecApplyMat33(d, o->pushLocal, m);
+    o->pos[0] += d[0] + o->pushWorld[0];
+    o->pos[1] += d[1] + o->pushWorld[1];
+    o->pos[2] += d[2] + o->pushWorld[2];
+    o->pushLocal[2] = 0.0f;
+    o->pushLocal[1] = 0.0f;
+    o->pushLocal[0] = 0.0f;
+    o->pushWorld[2] = 0.0f;
+    o->pushWorld[1] = 0.0f;
+    o->pushWorld[0] = 0.0f;
+    m[12] = o->pos[0];
+    m[13] = o->pos[1];
+    m[14] = o->pos[2];
 }
 
 /* Moves a viewer character's root up while its bone 21 is above it (by its model's height, or
-   unkAA8 alone for type 2). */
-void func_005490B0(DrawObjFull *o) {
+   `gravity` alone for type 2).
+   File 2 only. */
+void lift_viewer_root(DrawObjFull *o) {
     ObjAnim *a = (ObjAnim *)((u8 *)o->model + 0x820);
     FlBone *b = ((FlBone **)a)[21];
     f32 lift;
     f32 scale;
     f32 v;
 
-    lift = (b->world[3][1] - o->unk38[1]) - D_00249214;
+    lift = (b->world[3][1] - o->pos[1]) - D_00249214;
     if (lift <= 0.0f) {
         return;
     }
     switch (o->type) {
     case 0:
     case 1:
-        scale = o->unkAA8 * (o->unkB4[1] / D_00568810[o->unkB98][0]);
+        scale = o->gravity * (o->scale[1] / D_00568810[o->character][0]);
         break;
     case 2:
-        scale = o->unkAA8;
+        scale = o->gravity;
         break;
     default:
         scale = 0.0f;
@@ -1199,7 +1232,8 @@ void func_005490B0(DrawObjFull *o) {
 }
 
 /* A motion set: byte 1 its layers; at 0xFA4 each motion's first track (bit 15 apart). Whether any
-   of the layers has a track for motion. */
+   of the layers has a track for motion.
+   File 2 only. */
 static inline s32 HasTracks(u8 *set, s32 motion) {
     s16 all = 0;
     s16 i;
@@ -1211,40 +1245,41 @@ static inline s32 HasTracks(u8 *set, s32 motion) {
 }
 
 /* Steps the viewer's motion by d (100 steps become one) to the next one o has; past either end
-   twice, the motion is cleared. */
+   twice, the motion is cleared.
+   File 2 only. */
 #ifdef NON_MATCHING   /* the original keeps the loop's constants (100, -100, 1999) in registers */
 void func_00549290(s32 d, DrawObjFull *o) {
     u8 *set = o->motions[0];
     u8 ends = 0;
     s16 i;
 
-    switch (D_0024B074->unkD2) {
+    switch (gCollectionWork->unkD2) {
     case 0:
     case 3:
     case 1:
         ends = 0;
     case 4:
         for (;;) {
-            D_0024B074->unkE0 += (s16)d;
+            gCollectionWork->unkE0 += (s16)d;
             if (d == 100 || d == -100) {
                 d /= 100;
             }
-            if (D_0024B074->unkE0 >= 0x7CF) {
-                D_0024B074->unkE0 = 0x7CF;
+            if (gCollectionWork->unkE0 >= 0x7CF) {
+                gCollectionWork->unkE0 = 0x7CF;
                 d = -1;
                 ends++;
             }
-            if (D_0024B074->unkE0 <= 0) {
-                D_0024B074->unkE0 = 0;
+            if (gCollectionWork->unkE0 <= 0) {
+                gCollectionWork->unkE0 = 0;
                 d = 1;
                 ends++;
             }
             if (ends < 2) {
-                if (!HasTracks(set, D_0024B074->unkE0)) {
+                if (!HasTracks(set, gCollectionWork->unkE0)) {
                     continue;
                 }
-                func_00547230(o, D_0024B074->unkE0, 0.0f, 0.0f);
-                func_00547B20(o);
+                start_track_motions(o, gCollectionWork->unkE0, 0.0f, 0.0f);
+                set_motion_tracks_to_loop(o);
             } else {
                 clear_motion_links_over_node_tree(((ObjAnim *)((u8 *)o->model + 0x820))->anim);
                 o->unk4E4[0] = 0;
@@ -1262,41 +1297,43 @@ void func_00549290(s32 d, DrawObjFull *o) {
 #endif
 
 /* Puts the viewer's eye dist away from D_00568730 (level with it) and points the camera
-   (D_00313548, D_00313554) from there. */
-void func_00549480(void) {
+   (gCameraPos, gCameraTarget) from there.
+   File 2 only. */
+void aim_viewer_camera(void) {
     f32 d[3];
     f32 *y = &d[1];
     f32 *z = &d[2];
     u8 j = 2;
 
-    d[0] = D_0024B074->eye[0] - D_00568730[0][0];
-    *y = D_0024B074->eye[1] - D_00568730[0][1];
-    *z = D_0024B074->eye[2] - D_00568730[0][2];
+    d[0] = gCollectionWork->eye[0] - D_00568730[0][0];
+    *y = gCollectionWork->eye[1] - D_00568730[0][1];
+    *z = gCollectionWork->eye[2] - D_00568730[0][2];
     /* match: indexing d through a u8 keeps the compiler from turning these into reads and writes through y and z */
     d[(u8)1] = 0.0f;
     flvecNormalize(d);
-    d[0] *= D_0024B074->dist;
-    *y *= D_0024B074->dist;
-    *z *= D_0024B074->dist;
-    D_0024B074->eye[0] = D_00568730[0][0] + d[0];
-    D_0024B074->eye[2] = D_00568730[0][2] + d[j];
-    D_0024B074->unk20CC[0] = D_0024B074->eye[0];
-    D_0024B074->unk20CC[2] = D_0024B074->eye[2] - 100.0f;
-    D_0024B074->unk20CC[1] = D_0024B074->eye[1];
-    D_00313554[0] = D_0024B074->unk20CC[0] + D_0024B074->unk20E4[0];
-    D_00313554[1] = D_0024B074->unk20CC[1] + D_0024B074->unk20E4[1];
-    D_00313554[2] = D_0024B074->unk20CC[2] + D_0024B074->unk20E4[2];
-    D_00313548[0] = D_0024B074->eye[0] + D_0024B074->unk20E4[0];
-    D_00313548[1] = D_0024B074->eye[1] + D_0024B074->unk20E4[1];
-    D_00313548[2] = D_0024B074->eye[2] + D_0024B074->unk20E4[2];
+    d[0] *= gCollectionWork->dist;
+    *y *= gCollectionWork->dist;
+    *z *= gCollectionWork->dist;
+    gCollectionWork->eye[0] = D_00568730[0][0] + d[0];
+    gCollectionWork->eye[2] = D_00568730[0][2] + d[j];
+    gCollectionWork->unk20CC[0] = gCollectionWork->eye[0];
+    gCollectionWork->unk20CC[2] = gCollectionWork->eye[2] - 100.0f;
+    gCollectionWork->unk20CC[1] = gCollectionWork->eye[1];
+    gCameraTarget[0] = gCollectionWork->unk20CC[0] + gCollectionWork->unk20E4[0];
+    gCameraTarget[1] = gCollectionWork->unk20CC[1] + gCollectionWork->unk20E4[1];
+    gCameraTarget[2] = gCollectionWork->unk20CC[2] + gCollectionWork->unk20E4[2];
+    gCameraPos[0] = gCollectionWork->eye[0] + gCollectionWork->unk20E4[0];
+    gCameraPos[1] = gCollectionWork->eye[1] + gCollectionWork->unk20E4[1];
+    gCameraPos[2] = gCollectionWork->eye[2] + gCollectionWork->unk20E4[2];
 }
 
-/* As SUBMAIN's skeleton scaling, when the model has its first block. */
-void func_00549610(DrawObjFull *o) {
-    u8 *block = ((Slot1468 *)o->model)->unk820;
+/* As SUBMAIN's skeleton scaling, when the model has its first block.
+   File 2 only. */
+void scale_viewer_first_block(DrawObjFull *o) {
+    u8 *block = ((Slot1468 *)o->model)->blockTable;
 
     if (block != NULL) {
-        flmatMakeScale((f32 *)(*(u8 **)block + 0x40), o->unkB4[0], o->unkB4[1], o->unkB4[2]);
+        flmatMakeScale((f32 *)(*(u8 **)block + 0x40), o->scale[0], o->scale[1], o->scale[2]);
     }
 }
 
@@ -1309,7 +1346,7 @@ typedef struct {
     u16 ids[1];         /* 0x4 */
 } MotionSet;
 
-void func_00547B60(DrawObjFull *o, u16 layer);
+void save_track_pose_for_blend(DrawObjFull *o, u16 layer);
 void find_and_clear_animation_track_links(void *anim, u16 layer);
 void flSetMotionEx(void *anim, s32 id, u16 layer);
 f32 flGetMotionSetTime(s32 id);
@@ -1318,16 +1355,16 @@ void *memset(void *dst, s32 c, u32 n);
 
 /* Starts motion on layer of o from frame start, blending over blend frames. 1 when there's no such motion (the
    layer is then cleared). */
-s32 func_00546DB0(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 start, f32 blend);
+s32 start_track_motion(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 start, f32 blend);
 void flBlendMotionEx(void *anim, void *other, u16 layer, f32 w, f32 inv);
-void MotionEvents_005661C0(DrawObjFull *o, f32 speed);
-void MotionEvents_0056A440(DrawObjFull *o, f32 speed);
-void MotionEvents_005BB880(DrawObjFull *o, f32 speed);
+void Char_PlayMotionSet0Events(DrawObjFull *o, f32 speed);
+void Char_PlayMotionSet1Events(DrawObjFull *o, f32 speed);
+void MotionEvents_Set2(DrawObjFull *o, f32 speed);
 void dispatch_ce_three_motion_indexed_surface(DrawObjFull *o, f32 speed);
 void dispatch_ce_four_motion_indexed_surface(DrawObjFull *o, f32 speed);
 void dispatch_ce_five_motion_events(DrawObjFull *o, f32 speed);
 void dispatch_ce_six_primary(DrawObjFull *o, f32 speed);
-void emit_motion212_specific_frame_events_set(DrawObjFull *o, f32 speed);
+void MotionEvents_Set7(DrawObjFull *o, f32 speed);
 void dispatch_ce_eight_motion_surface(DrawObjFull *o, f32 speed);
 void dispatch_ce_nine_motion_indexed_surface(DrawObjFull *o, f32 speed);
 void MotionEvents_00570310(DrawObjFull *o, f32 speed);
@@ -1351,11 +1388,12 @@ void emit_position_audio_event_on_frame_crossing_candidate(s32 frame, DrawObjFul
 void dispatch_actor_6b4420_control_on_frame_crossing_candidate(s32 frame, DrawObjFull *o, s32 a, s32 unused, f32 speed);
 void dispatch_additional_bank_one_motion_audio_and_effect_schedules_candidate(DrawObjFull *o, f32 speed);
 
-/* Starts motion (in ms) on layer of o from frame start, blending over blend frames. 1 when
-   there's no such motion (layer 2's is then cleared).
+/* Starts motion (a number in the motion set ms) on track `layer` of o from frame start, blending over blend
+   frames. 1 when there is no such motion (the track passed in is then cleared).
    match: the layer's address and the index-table read (the 0x7D0 entries behind ids) are written as byte-address sums so the
-   operands join in the original's order; the type test is a switch. */
-s32 func_00546DB0(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 start, f32 blend) {
+   operands join in the original's order; the type test is a switch.
+   File 2 only. */
+s32 start_track_motion(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 start, f32 blend) {
     ObjLayer *l = (ObjLayer *)((s32)o + ((u32)layer << 5) + 0x1E4);
     ObjAnim *a = *(ObjAnim **)o->model;
     f32 speed;
@@ -1384,7 +1422,7 @@ s32 func_00546DB0(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 star
     }
     l->motion = motion;
     l->start = start;
-    if (D_00306590.unkC) {
+    if (gOptions.halfRate) {
         speed = 2.0f;
     } else {
         speed = 1.0f;
@@ -1402,14 +1440,14 @@ s32 func_00546DB0(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 star
         l->flags |= 8;
         l->blendStep = 1.0f / (1.0f + blend);
         l->blendPos = 0.0f;
-        func_00547B60(o, layer);
+        save_track_pose_for_blend(o, layer);
         if (layer == 0) {
             *(Vec3f *)&R(o)[6] = *(Vec3f *)&R(o)[0];
         }
     }
     id = (u16)id;
     flSetMotionEx(a->anim, id, layer);
-    func_00192BD0(a->anim, start, layer);
+    Anim_PoseLayer(a->anim, start, layer);
     if (layer == 0) {
         if (start < speed) {
             R(o)[9] = 0.0f;
@@ -1420,7 +1458,7 @@ s32 func_00546DB0(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 star
             switch (o->type) {
             case 0:
             case 1:
-                scale = o->unkBA8;
+                scale = o->motionSpeed;
                 break;
             default:
                 scale = 1.0f;
@@ -1433,7 +1471,7 @@ s32 func_00546DB0(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 star
         }
         *(Vec3f *)&R(o)[3] = *(Vec3f *)&R(o)[0];
     }
-    func_00547860(o, layer);
+    blend_motion_track(o, layer);
     l->unk4 = flGetMotionSetTime(id);
     l->unkC = flGetMotionSetLoopInfo(id, &l->unk8);
     if (l->unk8 < 0.0f) {
@@ -1448,8 +1486,9 @@ s32 func_00546DB0(DrawObjFull *o, MotionSet *ms, s32 motion, u16 layer, f32 star
     return 0;
 }
 
-/* Starts motion on o's layers from its first motion set (both for kinds 3 and 4: 2). */
-void func_00547230(DrawObjFull *o, s32 motion, f32 start, f32 blend) {
+/* Starts motion on o's tracks from its first motion set (two tracks for kinds 3 and 4).
+   File 2 only. */
+void start_track_motions(DrawObjFull *o, s32 motion, f32 start, f32 blend) {
     u32 i;
     u32 n;
 
@@ -1463,7 +1502,7 @@ void func_00547230(DrawObjFull *o, s32 motion, f32 start, f32 blend) {
         break;
     }
     for (i = 0; i < n; i++) {
-        func_00546DB0(o, o->motions[0], motion, i, start, blend);
+        start_track_motion(o, o->motions[0], motion, i, start, blend);
         *(s16 *)((u8 *)o + 0x1F2 + i * 0x20) = motion;
     }
 }

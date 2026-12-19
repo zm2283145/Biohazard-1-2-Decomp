@@ -50,7 +50,7 @@ typedef struct Hit {
 } Hit;
 
 #define TICK(x)                                 \
-    if (D_00306590.unkC != 0) {                 \
+    if (gOptions.halfRate != 0) {                 \
         (x) -= 2;                               \
         if ((x) == 0xFF) {                      \
             (x) = 0;                            \
@@ -63,7 +63,7 @@ typedef struct Hit {
 #define ADD_DAMAGE(h, k, div)                                                              \
     do {                                                                                   \
         if ((k) < 0x10 &&                                                                  \
-            (D_0048AC10.scenario[D_00306590.unk1C].damageDivided & (1 << (k)))) {          \
+            (D_0048AC10.scenario[gOptions.room].damageDivided & (1 << (k)))) {          \
             D_00470090.total[k] += (h)->def2->damage / (div);                              \
         } else {                                                                           \
             D_00470090.total[k] += (s16)(h)->def2->damage;                                 \
@@ -95,10 +95,11 @@ s32 query_owner_bound_segment_with_actor_region_margin_and_scene_effects_candida
 s32 query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate(Hit *h, u8 *o, HitDef *d, s32 *k, s32 *done);
 void restore_packet_response_serial(Hit *h);
 void route_packed_sound_byte(u8 *o, u8 sound);
-s32 test_related_actor_flag_clear(u8 *o);
+s32 is_owner_active();
 void apply_pending_route_edge_values(void);
 
-/* Once a frame: runs each attack's hit test, books its damage and ends the spent ones. */
+/* Once a frame: runs each attack's hit test, books its damage and ends the spent ones.
+   Both games. */
 #if !defined(VERSION_F2) || defined(NON_MATCHING) /* File 2: 331 of 445 instructions differ */
 void service_linked_contact_packets_dispatch(void) {
     Hit *h = D_0023BDA0;
@@ -197,7 +198,7 @@ void service_linked_contact_packets_dispatch(void) {
                 if (o != NULL) {
                     switch (o[2]) {
                     case 0:
-                        if (o[3] == D_0048BF60.unk1D) {
+                        if (o[3] == gGame.playerNo) {
                             ADD_DAMAGE(h, k, 2.0f);
                         }
                         break;
@@ -207,19 +208,19 @@ void service_linked_contact_packets_dispatch(void) {
                             break;
                         }
                         if (t[2] == 0) {
-                            if (t[3] == D_0048BF60.unk1D) {
+                            if (t[3] == gGame.playerNo) {
                                 ADD_DAMAGE(h, k, 2.0f);
                             }
                             break;
                         }
                     default:
-                        if (test_first_room_owner_by_session_mode(D_0048BF60.unk1D) != 0) {
+                        if (test_first_room_owner_by_session_mode(gGame.playerNo) != 0) {
                             ADD_DAMAGE(h, k, 5.0f);
                         }
                         break;
                     }
                 }
-            } else if (h->result == 0 && test_related_actor_flag_clear(o) != 0) {
+            } else if (h->result == 0 && is_owner_active(o) != 0) {
                 route_packed_sound_byte(o, h->def2->missSound);
             }
             if (h->def2->hits < h->hits) {
@@ -241,7 +242,8 @@ void service_linked_contact_packets_dispatch(void) {
 
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
 /* Clears o's hits for the frame and, unless it is still in its hit wait (0x32; 0xFF: never),
-   lists it among the targets (when it has a hit shape, 0x1D8). */
+   lists it among the targets (when it has a hit shape, 0x1D8).
+   File 1 only. */
 void reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate(u8 *o) {
     u8 w;
 
@@ -264,7 +266,8 @@ void reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candid
     }
 }
 
-/* Where o's hit spheres are this frame (into 0x1DC, their number into 0x1E0), by its bones. */
+/* Where o's hit spheres are this frame (into 0x1DC, their number into 0x1E0), by its bones.
+   Both games. */
 void transform_terminated_model_joint_collision_points_into_world_xyz_candidate(u8 *o) {
     HitSphere *h = *(HitSphere **)(o + 0x1D8);
     f32 *out;
@@ -305,7 +308,8 @@ void transform_terminated_model_joint_collision_points_into_world_xyz_candidate(
     o[0x1E0] = n;
 }
 
-/* The same for a thing, by its own matrix (0x50). */
+/* The same for a thing, by its own matrix (0x50).
+   Both games. */
 void transform_terminated_collision_points_by_actor_matrix50_candidate(u8 *o) {
     HitSphere *h = *(HitSphere **)(o + 0x1D8);
     f32 *out;

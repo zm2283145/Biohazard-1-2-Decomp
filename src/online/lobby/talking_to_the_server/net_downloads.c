@@ -28,7 +28,8 @@ extern u32 D_0068789C[], D_006878A0[];
 int __cnet_SendReq_DlData(u8 file, int off, int n); /* the definition takes int */
 
 /* Asks for n bytes of a file from off on (request 0x6882); done gets the reply. Returns the request's slot, -1 if none
-   is free. */
+   is free.
+   Both games. */
 // src: MH2 0x007018F0
 int cnLBS_Read_DlData(u8 file, int off, int n, void (*done)()) {
     int slot = __cnetSub_Set_BgProcess(1, 0, done);
@@ -41,7 +42,8 @@ int cnLBS_Read_DlData(u8 file, int off, int n, void (*done)()) {
 }
 
 /* The answer to request 0x6882: puts the part of the file in its place and counts it.
-   match: the table is reached from CnetSys_w; by its own address the code is three instructions shorter. */
+   match: the table is reached from CnetSys_w; by its own address the code is three instructions shorter.
+   Both games. */
 void _cnet_RecvFromLbs_AnswerDlData(void) {
     u8 file;
     u32 off;
@@ -67,7 +69,8 @@ void _cnet_RecvFromLbs_AnswerDlData(void) {
 }
 
 /* The answer to the request for the list of files to download: tells the download job the list has arrived (1), so it
-   goes on to download the files, or that the request failed (2). */
+   goes on to download the files, or that the request failed (2).
+   Both games. */
 void __cnet_CallBack_Result_DlFileList(CNET_RES res) {
     if (res.val == 0) {
         CnetSys_w.burst[11].res = 1;
@@ -76,7 +79,8 @@ void __cnet_CallBack_Result_DlFileList(CNET_RES res) {
     CnetSys_w.burst[11].res = 2;
 }
 
-/* The answer to one part of a file being downloaded: counts the part, or sets the count to 100 when it failed. */
+/* The answer to one part of a file being downloaded: counts the part, or sets the count to 100 when it failed.
+   Both games. */
 void __cnet_CallBack_Result_DlData(NetResult res) {
     if (res.val == 0) {
         CnetSys_w.burst[11].res++;

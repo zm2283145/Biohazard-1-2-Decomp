@@ -29,7 +29,7 @@ typedef struct ConfigList {
 } ConfigList;
 
 extern ConfigList D_0062DCF0;
-extern s32 D_0062DCD0[], D_0062DCD8[], D_0062DCE0[];
+extern s32 gNetPad[], D_0062DCD8[], D_0062DCE0[];
 void clear_overlay_callback_pool(void);
 void create_overlay_layout_lists(s32);
 void spawn_room_header_widget(s32);
@@ -54,13 +54,14 @@ void request_bank12_sound_by_event(s32);
 void spawn_menu_widgets_from_table(s32, s32, void *, s32);
 void func_0054F080(s32, s32, void *);
 void request_modal_close_by_id_or_all_marker(s32);
-s32 error_notice_timeout_widget(NameEditor *);
+s32 show_notice_then_finish();
 char *strcpy(char *, const char *);
 extern char D_0062E124[];
-s32 create_select_confirm_widget(NameScreen *, NameEditor *, u8, u8);
+s32 run_confirm_choice_box(NameScreen *, NameEditor *, u8, u8);
 
 /* Runs the name editor for one configuration: builds its page, shows the keyboard, stores the accepted name after
-   censoring it, and returns 1 two frames later. */
+   censoring it, and returns 1 two frames later.
+   Both games. */
 s32 run_configuration_name_editor_then_two_update_finish_delay(NameEditor *w, s32 page) {
     s8 answer;
 
@@ -78,7 +79,7 @@ s32 run_configuration_name_editor_then_two_update_finish_delay(NameEditor *w, s3
         SoftKeyboard_set(1, 0, 0x10, D_0062DCF0.names[w->slot]);
         break;
     case 2:
-        answer = SoftKeyboard_move(D_0062DCF0.names[w->slot], D_0062DCD0[0], D_0062DCD8[0] | D_0062DCE0[0]);
+        answer = SoftKeyboard_move(D_0062DCF0.names[w->slot], gNetPad[0], D_0062DCD8[0] | D_0062DCE0[0]);
         switch (answer) {
         case 0:
             break;
@@ -112,7 +113,8 @@ s32 run_configuration_name_editor_then_two_update_finish_delay(NameEditor *w, s3
 }
 
 /* Asks to confirm a configuration (yes or back), then opens its name editor when it can be renamed. Returns 1 when
-   the configuration already has a name and is to be used as it is. */
+   the configuration already has a name and is to be used as it is.
+   Both games. */
 s32 run_named_configuration_confirmation_and_name_edit_candidate(NameScreen *screen, NameEditor *w) {
     switch (w->step) {
     case 0:
@@ -173,7 +175,7 @@ s32 run_named_configuration_confirmation_and_name_edit_candidate(NameScreen *scr
             } else {
                 return 1;
             }
-        } else if (error_notice_timeout_widget(w)) {
+        } else if (show_notice_then_finish(w)) {
             w->step = 0;
         }
         break;
@@ -193,7 +195,7 @@ s32 run_named_configuration_confirmation_and_name_edit_candidate(NameScreen *scr
                 w->step = 0;
                 w->part = 0;
             }
-        } else if (error_notice_timeout_widget(w)) {
+        } else if (show_notice_then_finish(w)) {
             w->step = 0;
             w->part = 0;
             strcpy(D_0062DCF0.names[w->slot], D_0062E124);
@@ -204,7 +206,8 @@ s32 run_named_configuration_confirmation_and_name_edit_candidate(NameScreen *scr
 }
 
 /* Names a new configuration from scratch: name it, choose to keep or retype it, and on cancel ask what to do with the
-   ones already saved. Returns 1 when the screen is done, else -1. */
+   ones already saved. Returns 1 when the screen is done, else -1.
+   Both games. */
 s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen, NameEditor *w) {
     switch (w->step) {
     case 0:
@@ -237,7 +240,7 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
                 w->part = 0;
                 w->state = 0;
             }
-        } else if (error_notice_timeout_widget(w)) {
+        } else if (show_notice_then_finish(w)) {
             w->step = 0;
             w->part = 0;
         }
@@ -255,7 +258,7 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
             enable_special_black_overlay_pass();
             break;
         case 1:
-            if (create_select_confirm_widget(screen, w, 2, D_0062DCF0.used ? 0 : 2)) {
+            if (run_confirm_choice_box(screen, w, 2, D_0062DCF0.used ? 0 : 2)) {
                 w->part++;
             }
             break;
@@ -294,7 +297,7 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
             enable_special_black_overlay_pass();
             break;
         case 1:
-            if (create_select_confirm_widget(screen, w, 2, D_0062DCF0.used ? 0 : 2)) {
+            if (run_confirm_choice_box(screen, w, 2, D_0062DCF0.used ? 0 : 2)) {
                 w->part++;
             }
             break;
@@ -332,7 +335,7 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
             } else {
                 return 1;
             }
-        } else if (error_notice_timeout_widget(w)) {
+        } else if (show_notice_then_finish(w)) {
             w->step = 4;
             w->part = 0;
         }
@@ -345,7 +348,7 @@ s32 run_default_configuration_name_and_confirmation_candidate(NameScreen *screen
             } else {
                 return 1;
             }
-        } else if (error_notice_timeout_widget(w)) {
+        } else if (show_notice_then_finish(w)) {
             w->step = 4;
             w->part = 0;
         }

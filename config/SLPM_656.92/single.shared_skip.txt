@@ -4,6 +4,5 @@
 acquire_or_replace_single_inventory_item  # try.py: 146 of 202 instructions differ (184 here)
 find_compatible_partner_id  # try.py: 23 of 146 instructions differ
 func_00821D60  # try.py: 85 of 120 instructions differ (119 here)
-queue_single_actor_reaction_from_policy  # try.py: 163 of 167 instructions differ (151 here)
 reevaluate_goal_from_weights  # try.py: 413 of 418 instructions differ (252 here)
 service_inventory_event_mask  # try.py: 282 of 283 instructions differ (125 here)

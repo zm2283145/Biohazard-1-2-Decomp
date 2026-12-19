@@ -364,14 +364,14 @@ u32 D_005DE5B0[4] = {
 };
 
 u32 D_005DE5C0[12] = {
-    0x0001000FU, 0x00000000U, (u32)widget_tick_cursor_enable, 0x0002000FU, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x0001000FU, 0x00000000U, (u32)show_unchosen_entry_marker, 0x0002000FU, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
     0x00000000U,
 };
 
 u32 D_005DE5F0[12] = {
-    0x00330034U, 0x00000000U, (u32)widget_tick_cursor_enable, 0x00340034U, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x00350034U, 0x00000200U, (u32)widget_tick_cursor_enable, 0x0000FFFFU,
+    0x00330034U, 0x00000000U, (u32)show_unchosen_entry_marker, 0x00340034U, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x00350034U, 0x00000200U, (u32)show_unchosen_entry_marker, 0x0000FFFFU,
     0x00000000U, 0x00000000U,
 };
 
@@ -384,10 +384,10 @@ u32 D_005DE620[12] = {
 u32 D_005DE650[32] = {
     0x002400C2U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002500C3U,
     0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x0006003DU, 0x00000000U,
-    (u32)widget_tick_cursor_enable, 0x0007003DU, 0x00000100U, (u32)widget_tick_cursor_enable, 0x0008003DU,
-    0x00000200U, (u32)widget_tick_cursor_enable, 0x0009003DU, 0x00000300U, (u32)widget_tick_cursor_enable,
-    0x000A003DU, 0x00000400U, (u32)widget_tick_cursor_enable, 0x000B003DU, 0x00000500U,
-    (u32)widget_tick_cursor_enable, 0x000C003DU, 0x00000600U, (u32)widget_tick_cursor_enable, 0x0000FFFFU,
+    (u32)show_unchosen_entry_marker, 0x0007003DU, 0x00000100U, (u32)show_unchosen_entry_marker, 0x0008003DU,
+    0x00000200U, (u32)show_unchosen_entry_marker, 0x0009003DU, 0x00000300U, (u32)show_unchosen_entry_marker,
+    0x000A003DU, 0x00000400U, (u32)show_unchosen_entry_marker, 0x000B003DU, 0x00000500U,
+    (u32)show_unchosen_entry_marker, 0x000C003DU, 0x00000600U, (u32)show_unchosen_entry_marker, 0x0000FFFFU,
     0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
@@ -400,69 +400,69 @@ u32 D_005DE6D0[12] = {
 u32 D_005DE700[16] = {
     0x002200C2U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002600C3U,
     0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002700C4U, 0x00000000U,
-    (u32)animate_chat_member_selection, 0x002800C5U, 0x00000100U, (u32)animate_chat_member_selection,
+    (u32)animate_friend_cursor, 0x002800C5U, 0x00000100U, (u32)animate_friend_cursor,
     0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_005DE740[12] = {
-    0x00360015U, 0x00000000U, (u32)widget_tick_cursor_enable, 0x00370015U, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x00380015U, 0x00000200U, (u32)widget_tick_cursor_enable, 0x0000FFFFU,
+    0x00360015U, 0x00000000U, (u32)show_unchosen_entry_marker, 0x00370015U, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x00380015U, 0x00000200U, (u32)show_unchosen_entry_marker, 0x0000FFFFU,
     0x00000000U, 0x00000000U,
 };
 
 u32 D_005DE770[12] = {
-    0x001F0058U, 0x00000000U, (u32)widget_tick_cursor_enable, 0x00200059U, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x0021005AU, 0x00000200U, (u32)widget_tick_cursor_enable, 0x0000FFFFU,
+    0x001F0058U, 0x00000000U, (u32)show_unchosen_entry_marker, 0x00200059U, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x0021005AU, 0x00000200U, (u32)show_unchosen_entry_marker, 0x0000FFFFU,
     0x00000000U, 0x00000000U,
 };
 
 u32 D_005DE7A0[16] = {
-    0x001E0057U, 0x00000000U, (u32)widget_tick_cursor_enable, 0x001F0058U, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x00200059U, 0x00000200U, (u32)widget_tick_cursor_enable, 0x0021005AU,
-    0x00000300U, (u32)widget_tick_cursor_enable, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x001E0057U, 0x00000000U, (u32)show_unchosen_entry_marker, 0x001F0058U, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x00200059U, 0x00000200U, (u32)show_unchosen_entry_marker, 0x0021005AU,
+    0x00000300U, (u32)show_unchosen_entry_marker, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_005DE7E0[16] = {
-    0x00290072U, 0x00000000U, (u32)widget_tick_cursor_enable, 0x002A0072U, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x002B0072U, 0x00000200U, (u32)widget_tick_cursor_enable, 0x002C0072U,
-    0x00000300U, (u32)widget_tick_cursor_enable, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00290072U, 0x00000000U, (u32)show_unchosen_entry_marker, 0x002A0072U, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x002B0072U, 0x00000200U, (u32)show_unchosen_entry_marker, 0x002C0072U,
+    0x00000300U, (u32)show_unchosen_entry_marker, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_005DE820[16] = {
     0x002200C2U, 0x00000000U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002600C3U,
     0x00000100U, (u32)animate_choice_arrow_visibility_and_alpha_phase, 0x002A0074U, 0x00000000U,
-    (u32)widget_tick_cursor_enable, 0x002B0074U, 0x00000100U, (u32)widget_tick_cursor_enable, 0x0000FFFFU,
+    (u32)show_unchosen_entry_marker, 0x002B0074U, 0x00000100U, (u32)show_unchosen_entry_marker, 0x0000FFFFU,
     0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_005DE860[12] = {
-    0x002A0073U, 0x00000000U, (u32)widget_tick_cursor_enable, 0x002B0073U, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x002C0073U, 0x00000200U, (u32)widget_tick_cursor_enable, 0x0000FFFFU,
+    0x002A0073U, 0x00000000U, (u32)show_unchosen_entry_marker, 0x002B0073U, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x002C0073U, 0x00000200U, (u32)show_unchosen_entry_marker, 0x0000FFFFU,
     0x00000000U, 0x00000000U,
 };
 
 u32 D_005DE890[12] = {
-    0x002A0074U, 0x00000000U, (u32)widget_tick_cursor_enable, 0x002B0074U, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x002A0074U, 0x00000000U, (u32)show_unchosen_entry_marker, 0x002B0074U, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
     0x00000000U,
 };
 
 u32 D_005DE8C0[12] = {
-    0x002D0013U, 0x00000000U, (u32)widget_tick_cursor_enable, 0x002E0013U, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x002D0013U, 0x00000000U, (u32)show_unchosen_entry_marker, 0x002E0013U, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U,
     0x00000000U,
 };
 
 u32 D_005DE8F0[12] = {
-    0x00390082U, 0x00000000U, (u32)widget_tick_cursor_enable, 0x003A0082U, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x003B0082U, 0x00000200U, (u32)widget_tick_cursor_enable, 0x0000FFFFU,
+    0x00390082U, 0x00000000U, (u32)show_unchosen_entry_marker, 0x003A0082U, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x003B0082U, 0x00000200U, (u32)show_unchosen_entry_marker, 0x0000FFFFU,
     0x00000000U, 0x00000000U,
 };
 
 u32 D_005DE920[16] = {
-    0x002F008CU, 0x00000000U, (u32)widget_tick_cursor_enable, 0x0030008CU, 0x00000100U,
-    (u32)widget_tick_cursor_enable, 0x0031008CU, 0x00000200U, (u32)widget_tick_cursor_enable, 0x0032008CU,
-    0x00000300U, (u32)widget_tick_cursor_enable, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x002F008CU, 0x00000000U, (u32)show_unchosen_entry_marker, 0x0030008CU, 0x00000100U,
+    (u32)show_unchosen_entry_marker, 0x0031008CU, 0x00000200U, (u32)show_unchosen_entry_marker, 0x0032008CU,
+    0x00000300U, (u32)show_unchosen_entry_marker, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_005DE960[12] = {
@@ -762,16 +762,16 @@ u32 gBrowserTopModes[4] = {
 };
 
 u32 normal_browser_jmp_383[4] = {
-    (u32)BsInitMain, (u32)Browser_RunLobbyStep, (u32)Browser_RunEnd, (u32)BsRetValOnly,
+    (u32)BsInitMain, (u32)Browser_RunLobbyStep, (u32)BsQuitMain, (u32)BsRetValOnly,
 };
 
 u32 D_005E1940[4] = {
-    (u32)func_005616D0, (u32)func_00561710, (u32)func_00561990, (u32)BsRetValOnly,
+    (u32)BsPosterInit, (u32)BsPosterMain, (u32)BsPosterQuit, (u32)BsRetValOnly,
 };
 
 u32 D_005E1950[8] = {
-    (u32)func_00561740, (u32)BsPoster01_PostData1, (u32)BsPoster02_PostData2, (u32)BsPoster03_PostData3,
-    (u32)BsPoster04_PostData4, (u32)func_00561880, (u32)func_00561950, 0x00000000U,
+    (u32)BsPoster00_PostData0, (u32)skip_post_step_one, (u32)skip_post_step_two, (u32)skip_post_step_three,
+    (u32)skip_post_step_four, (u32)wait_for_post_answer, (u32)wait_for_last_post_answer, 0x00000000U,
 };
 
 u32 D_005E1970[4] = {
@@ -784,24 +784,24 @@ u32 D_005E1980[8] = {
 };
 
 u32 gBrowserLobbySteps[16] = {
-    (u32)Page_RequestStep, (u32)func_00562340, (u32)Page_ParseStep, (u32)func_00562670, (u32)func_00562880,
-    (u32)Page_ShownStep, (u32)BsBody06_WaitCancel1, (u32)BsBody07_WaitCancel2,
-    (u32)route_browser_dialog_reset_action, (u32)route_browser_dialog_url_request_action,
-    (u32)route_browser_dialog_confirm_to_5940c0, (u32)BsBody11_WaitCancel6, (u32)BsBody12_WaitCancel7,
-    (u32)func_005630E0, (u32)BsBody14_WaitCancel9, (u32)Page_WaitPostThenLeave,
+    (u32)Page_RequestStep, (u32)Browser_WaitForPage, (u32)Page_ParseStep, (u32)BsBody03_PrsSrc, (u32)lay_out_arrived_page,
+    (u32)run_shown_page, (u32)wait_for_cancel_then_show_page, (u32)wait_for_cancel_then_go_in_history,
+    (u32)end_wait_and_reset_browser, (u32)end_wait_and_request_url,
+    (u32)end_wait_and_reload_page, (u32)wait_for_cancel_then_quit_one, (u32)wait_for_cancel_then_quit_two,
+    (u32)wait_for_answer_then_show_error, (u32)wait_for_cancel_then_show_error, (u32)Page_WaitPostThenLeave,
 };
 
 u32 gBrowserEndSteps[4] = {
-    (u32)func_00565CD0, (u32)BsQuit01_Push1, (u32)func_00565E90, (u32)func_00565F10,
+    (u32)reset_page_object_states, (u32)move_layers_before_quit, (u32)free_page_objects_on_quit, (u32)release_page_for_quit,
 };
 
 u32 gDialogRunSteps[4] = {
-    (u32)BsCsInit, (u32)Dialog_RunStep, (u32)Dialog_EmptyStep, 0x00000000U,
+    (u32)reset_pointer_and_dialog, (u32)Dialog_RunStep, (u32)Dialog_EmptyStep, 0x00000000U,
 };
 
 u32 gDialogModeSteps[12] = {
-    (u32)func_00566050, (u32)Dialog_InputStep, (u32)func_00566820, (u32)func_00566C00,
-    (u32)Dialog_SaveLogin, (u32)Dialog_Register, (u32)Dialog_Ok, (u32)func_00567780, (u32)Dialog_NoStep,
+    (u32)Dialog_PageStep, (u32)Dialog_InputStep, (u32)func_00566820, (u32)Dialog_ChoiceStep,
+    (u32)Dialog_SaveLogin, (u32)BsCsMove05_CapRegist, (u32)Dialog_Ok, (u32)func_00567780, (u32)Dialog_NoStep,
     0x00000000U, 0x00000000U, 0x00000000U,
 };
 
@@ -812,100 +812,100 @@ u32 UrlSchemeList[8] = {
 
 u32 D_005E2FC0[48] = {
     (u32)D_005F3840, 0x00000005U, 0x00000000U, (u32)Html_TagIgnore, (u32)D_005F3848, 0x00000007U,
-    0x00000013U, (u32)Html_TagIgnore, (u32)D_005F3850, 0x00000007U, 0x00000001U, (u32)tagAct_001,
-    (u32)D_005F3858, 0x00000008U, 0x00000001U, (u32)tagAct_040, (u32)D_005F3860, 0x00000007U, 0x00000001U,
-    (u32)tagAct_002, (u32)D_005F3868, 0x00000008U, 0x00000001U, (u32)tagAct_002, (u32)D_005F3870,
-    0x00000007U, 0x0000000DU, (u32)tagAct_300, (u32)D_005F3878, 0x00000008U, 0x00000002U, (u32)tagAct_002,
-    (u32)D_005F3880, 0x00000007U, 0x00000003U, (u32)tagAct_002, (u32)D_005F3888, 0x00000007U, 0x00000001U,
-    (u32)tagAct_002, (u32)D_005F3890, 0x00000007U, 0x00000004U, (u32)tagAct_002, (u32)D_005F3898,
-    0x00000007U, 0x00000002U, (u32)tagAct_125,
+    0x00000013U, (u32)Html_TagIgnore, (u32)D_005F3850, 0x00000007U, 0x00000001U, (u32)start_html_tag,
+    (u32)D_005F3858, 0x00000008U, 0x00000001U, (u32)end_html_tag, (u32)D_005F3860, 0x00000007U, 0x00000001U,
+    (u32)discard_text_read, (u32)D_005F3868, 0x00000008U, 0x00000001U, (u32)discard_text_read, (u32)D_005F3870,
+    0x00000007U, 0x0000000DU, (u32)start_meta_tag, (u32)D_005F3878, 0x00000008U, 0x00000002U, (u32)discard_text_read,
+    (u32)D_005F3880, 0x00000007U, 0x00000003U, (u32)discard_text_read, (u32)D_005F3888, 0x00000007U, 0x00000001U,
+    (u32)discard_text_read, (u32)D_005F3890, 0x00000007U, 0x00000004U, (u32)discard_text_read, (u32)D_005F3898,
+    0x00000007U, 0x00000002U, (u32)start_body_tag,
 };
 
 u32 D_005E3080[340] = {
     (u32)D_005F3840, 0x00000005U, 0x00000000U, (u32)Html_TagIgnore, (u32)D_005F38A0, 0x00000005U,
-    0x00000011U, (u32)tagAct_053, (u32)D_005F38A8, 0x00000005U, 0x00000002U, (u32)tagAct_349,
+    0x00000011U, (u32)start_cell_with_attributes_tag, (u32)D_005F38A8, 0x00000005U, 0x00000002U, (u32)start_cell_tag,
     (u32)D_005F38B0, 0x00000006U, 0x00000002U, (u32)Html_TagEndTd, (u32)D_005F38B8, 0x00000005U,
-    0x0000000FU, (u32)tagAct_051, (u32)D_005F38C0, 0x00000005U, 0x00000002U, (u32)tagAct_324,
+    0x0000000FU, (u32)start_row_with_attributes_tag, (u32)D_005F38C0, 0x00000005U, 0x00000002U, (u32)start_row_tag,
     (u32)D_005F38C8, 0x00000006U, 0x00000002U, (u32)Html_TagEndTr, (u32)D_005F38D0, 0x00000005U,
-    0x00000010U, (u32)tagAct_052, (u32)D_005F38D8, 0x00000005U, 0x00000002U, (u32)tagAct_339,
+    0x00000010U, (u32)start_heading_cell_with_attributes_tag, (u32)D_005F38D8, 0x00000005U, 0x00000002U, (u32)start_heading_cell_tag,
     (u32)D_005F38E0, 0x00000006U, 0x00000002U, (u32)Html_TagEndTd, (u32)D_005F38E8, 0x00000008U,
-    0x0000000EU, (u32)tagAct_050, (u32)D_005F38F0, 0x00000008U, 0x00000002U, (u32)tagAct_318,
+    0x0000000EU, (u32)start_table_with_attributes_tag, (u32)D_005F38F0, 0x00000008U, 0x00000002U, (u32)start_table_tag,
     (u32)D_005F38F8, 0x00000009U, 0x00000002U, (u32)Html_TagEndTable, (u32)D_005F3908, 0x00000005U,
-    0x0000000AU, (u32)tagAct_062, (u32)D_005F3910, 0x00000005U, 0x00000002U, (u32)tagAct_183,
-    (u32)D_005F3918, 0x00000004U, 0x0000000BU, (u32)tagAct_031, (u32)D_005F3920, 0x00000007U, 0x00000006U,
-    (u32)tagAct_032, (u32)D_005F3928, 0x00000007U, 0x00000002U, (u32)tagAct_193, (u32)D_005F3930,
-    0x00000008U, 0x00000002U, (u32)tagAct_033, (u32)D_005F3938, 0x00000009U, 0x00000002U, (u32)tagAct_043,
-    (u32)D_005F3948, 0x0000000AU, 0x00000002U, (u32)tagAct_044, (u32)D_005F3958, 0x00000005U, 0x00000002U,
-    (u32)tagAct_060, (u32)D_005F3960, 0x00000006U, 0x00000002U, (u32)tagAct_041, (u32)D_005F3968,
-    0x00000005U, 0x00000002U, (u32)tagAct_061, (u32)D_005F3970, 0x00000006U, 0x00000002U, (u32)tagAct_030,
-    (u32)D_005F3978, 0x00000005U, 0x00000002U, (u32)tagAct_045, (u32)D_005F3980, 0x00000006U, 0x00000002U,
-    (u32)tagAct_030, (u32)D_005F3988, 0x00000007U, 0x00000005U, (u32)tagAct_133, (u32)D_005F3990,
-    0x00000008U, 0x00000002U, (u32)tagAct_065, (u32)D_005F3998, 0x00000006U, 0x0000000CU, (u32)tagAct_046,
-    (u32)D_005F39A0, 0x00000006U, 0x00000002U, (u32)tagAct_105, (u32)D_005F39A8, 0x00000005U, 0x00000002U,
-    (u32)tagAct_047, (u32)D_005F39B0, 0x00000004U, 0x00000002U, (u32)tagAct_063, (u32)D_005F39B8,
-    0x00000005U, 0x00000002U, (u32)tagAct_064, (u32)D_005F39C0, 0x00000004U, 0x00000002U, (u32)tagAct_bon,
+    0x0000000AU, (u32)start_rule_with_attributes_tag, (u32)D_005F3910, 0x00000005U, 0x00000002U, (u32)start_rule_tag,
+    (u32)D_005F3918, 0x00000004U, 0x0000000BU, (u32)start_link_tag, (u32)D_005F3920, 0x00000007U, 0x00000006U,
+    (u32)start_font_with_attributes_tag, (u32)D_005F3928, 0x00000007U, 0x00000002U, (u32)start_font_tag, (u32)D_005F3930,
+    0x00000008U, 0x00000002U, (u32)end_font_tag, (u32)D_005F3938, 0x00000009U, 0x00000002U, (u32)start_center_tag,
+    (u32)D_005F3948, 0x0000000AU, 0x00000002U, (u32)end_center_tag, (u32)D_005F3958, 0x00000005U, 0x00000002U,
+    (u32)start_definition_list_tag, (u32)D_005F3960, 0x00000006U, 0x00000002U, (u32)end_definition_list_tag, (u32)D_005F3968,
+    0x00000005U, 0x00000002U, (u32)start_term_tag, (u32)D_005F3970, 0x00000006U, 0x00000002U, (u32)lay_out_text_for_tag,
+    (u32)D_005F3978, 0x00000005U, 0x00000002U, (u32)start_definition_tag, (u32)D_005F3980, 0x00000006U, 0x00000002U,
+    (u32)lay_out_text_for_tag, (u32)D_005F3988, 0x00000007U, 0x00000005U, (u32)start_form_with_attributes_tag, (u32)D_005F3990,
+    0x00000008U, 0x00000002U, (u32)end_form_tag, (u32)D_005F3998, 0x00000006U, 0x0000000CU, (u32)start_image_with_attributes_tag,
+    (u32)D_005F39A0, 0x00000006U, 0x00000002U, (u32)start_image_tag, (u32)D_005F39A8, 0x00000005U, 0x00000002U,
+    (u32)end_line_tag, (u32)D_005F39B0, 0x00000004U, 0x00000002U, (u32)start_paragraph_tag, (u32)D_005F39B8,
+    0x00000005U, 0x00000002U, (u32)end_paragraph_tag, (u32)D_005F39C0, 0x00000004U, 0x00000002U, (u32)start_bold_tag,
     (u32)D_005F39C8, 0x00000005U, 0x00000002U, (u32)Html_TagEndB, (u32)D_005F39D0, 0x00000008U, 0x00000007U,
-    (u32)tagAct_034, (u32)D_005F39D8, 0x00000009U, 0x00000008U, (u32)tagAct_037, (u32)D_005F39E8,
-    0x00000009U, 0x00000002U, (u32)tagAct_203, (u32)D_005F39F8, 0x0000000AU, 0x00000002U, (u32)tagAct_201,
-    (u32)D_005F3A08, 0x00000009U, 0x00000009U, (u32)tagAct_162, (u32)D_005F3A18, 0x00000009U, 0x00000002U,
-    (u32)tagAct_163, (u32)D_005F3A28, 0x0000000AU, 0x00000002U, (u32)tagAct_202, (u32)D_005F3A38,
-    0x00000005U, 0x00000002U, (u32)Html_TagEndA, (u32)D_005F3A40, 0x00000009U, 0x00000002U, (u32)tagAct_038,
-    (u32)D_005F3A50, 0x0000000AU, 0x00000002U, (u32)tagAct_039, (u32)D_005F3A60, 0x00000004U, 0x00000002U,
-    (u32)tagAct_038, (u32)D_005F3A68, 0x00000005U, 0x00000002U, (u32)tagAct_039, (u32)D_005F3A70,
-    0x00000004U, 0x00000002U, (u32)tagAct_028, (u32)D_005F3A78, 0x00000005U, 0x00000002U, (u32)tagAct_029,
-    (u32)D_005F3A80, 0x00000009U, 0x00000002U, (u32)tagAct_bon, (u32)D_005F3A90, 0x0000000AU, 0x00000002U,
-    (u32)Html_TagEndB, (u32)D_005F3AA0, 0x00000005U, 0x00000002U, (u32)tagAct_500, (u32)D_005F3AA8,
-    0x00000005U, 0x00000002U, (u32)tagAct_501, (u32)D_005F3AB0, 0x00000007U, 0x00000002U, (u32)tagAct_502,
-    (u32)D_005F3AB8, 0x00000006U, 0x00000002U, (u32)tagAct_503, (u32)D_005F3AC0, 0x00000007U, 0x00000002U,
-    (u32)tagAct_504, (u32)D_005F3AC8, 0x00000008U, 0x00000001U, (u32)tagAct_040, (u32)D_005F3AD0,
-    0x00000004U, 0x00000002U, (u32)tagAct_042, (u32)D_005F3AD8, 0x00000004U, 0x00000002U, (u32)tagAct_042,
-    (u32)D_005F3AE0, 0x00000004U, 0x00000002U, (u32)tagAct_042, (u32)D_005F3AE8, 0x00000004U, 0x00000002U,
-    (u32)tagAct_042, (u32)D_005F3AF0, 0x00000004U, 0x00000002U, (u32)tagAct_042, (u32)D_005F3AF8,
-    0x00000004U, 0x00000002U, (u32)tagAct_042, (u32)D_005F3B00, 0x00000006U, 0x00000002U,
-    (u32)func_0057EDF0, (u32)D_005F3B08, 0x00000006U, 0x00000002U, (u32)func_0057EDF0, (u32)D_005F3B10,
-    0x00000006U, 0x00000002U, (u32)func_0057EDF0, (u32)D_005F3B18, 0x00000006U, 0x00000002U,
-    (u32)func_0057EDF0, (u32)D_005F3B20, 0x00000006U, 0x00000002U, (u32)func_0057EDF0, (u32)D_005F3B28,
-    0x00000006U, 0x00000002U, (u32)func_0057EDF0, (u32)D_005F3B30, 0x00000005U, 0x00000002U,
-    (u32)func_0057EDF0, (u32)D_005F3B38, 0x00000009U, 0x00000001U, (u32)tagAct_210, (u32)D_005F3B48,
+    (u32)start_input_tag, (u32)D_005F39D8, 0x00000009U, 0x00000008U, (u32)start_select_with_attributes_tag, (u32)D_005F39E8,
+    0x00000009U, 0x00000002U, (u32)start_select_tag, (u32)D_005F39F8, 0x0000000AU, 0x00000002U, (u32)end_select_tag,
+    (u32)D_005F3A08, 0x00000009U, 0x00000009U, (u32)start_option_with_attributes_tag, (u32)D_005F3A18, 0x00000009U, 0x00000002U,
+    (u32)start_option_tag, (u32)D_005F3A28, 0x0000000AU, 0x00000002U, (u32)end_option_tag, (u32)D_005F3A38,
+    0x00000005U, 0x00000002U, (u32)end_link_tag, (u32)D_005F3A40, 0x00000009U, 0x00000002U, (u32)start_strike_tag,
+    (u32)D_005F3A50, 0x0000000AU, 0x00000002U, (u32)end_strike_tag, (u32)D_005F3A60, 0x00000004U, 0x00000002U,
+    (u32)start_strike_tag, (u32)D_005F3A68, 0x00000005U, 0x00000002U, (u32)end_strike_tag, (u32)D_005F3A70,
+    0x00000004U, 0x00000002U, (u32)start_underline_tag, (u32)D_005F3A78, 0x00000005U, 0x00000002U, (u32)end_underline_tag,
+    (u32)D_005F3A80, 0x00000009U, 0x00000002U, (u32)start_bold_tag, (u32)D_005F3A90, 0x0000000AU, 0x00000002U,
+    (u32)Html_TagEndB, (u32)D_005F3AA0, 0x00000005U, 0x00000002U, (u32)add_less_than_entity, (u32)D_005F3AA8,
+    0x00000005U, 0x00000002U, (u32)add_greater_than_entity, (u32)D_005F3AB0, 0x00000007U, 0x00000002U, (u32)add_quote_entity,
+    (u32)D_005F3AB8, 0x00000006U, 0x00000002U, (u32)add_ampersand_entity, (u32)D_005F3AC0, 0x00000007U, 0x00000002U,
+    (u32)add_nbsp_entity, (u32)D_005F3AC8, 0x00000008U, 0x00000001U, (u32)end_html_tag, (u32)D_005F3AD0,
+    0x00000004U, 0x00000002U, (u32)start_heading_tag, (u32)D_005F3AD8, 0x00000004U, 0x00000002U, (u32)start_heading_tag,
+    (u32)D_005F3AE0, 0x00000004U, 0x00000002U, (u32)start_heading_tag, (u32)D_005F3AE8, 0x00000004U, 0x00000002U,
+    (u32)start_heading_tag, (u32)D_005F3AF0, 0x00000004U, 0x00000002U, (u32)start_heading_tag, (u32)D_005F3AF8,
+    0x00000004U, 0x00000002U, (u32)start_heading_tag, (u32)D_005F3B00, 0x00000006U, 0x00000002U,
+    (u32)end_heading_tag, (u32)D_005F3B08, 0x00000006U, 0x00000002U, (u32)end_heading_tag, (u32)D_005F3B10,
+    0x00000006U, 0x00000002U, (u32)end_heading_tag, (u32)D_005F3B18, 0x00000006U, 0x00000002U,
+    (u32)end_heading_tag, (u32)D_005F3B20, 0x00000006U, 0x00000002U, (u32)end_heading_tag, (u32)D_005F3B28,
+    0x00000006U, 0x00000002U, (u32)end_heading_tag, (u32)D_005F3B30, 0x00000005U, 0x00000002U,
+    (u32)end_heading_tag, (u32)D_005F3B38, 0x00000009U, 0x00000001U, (u32)end_title_tag, (u32)D_005F3B48,
     0x00000006U, 0x00000002U, (u32)Html_TagPre, (u32)D_005F3B50, 0x00000007U, 0x00000002U,
-    (u32)Html_TagEndPre, (u32)D_005F3B58, 0x00000005U, 0x00000014U, (u32)tagAct_604, (u32)D_005F3B60,
+    (u32)Html_TagEndPre, (u32)D_005F3B58, 0x00000005U, 0x00000014U, (u32)start_div_tag, (u32)D_005F3B60,
     0x00000007U, 0x00000002U, (u32)Html_TagEndDiv, (u32)D_005F3B68, 0x00000008U, 0x00000002U,
-    (u32)tagAct_602, (u32)D_005F3B70, 0x00000009U, 0x00000002U, (u32)tagAct_033, (u32)D_005F3B80,
-    0x00000006U, 0x00000002U, (u32)tagAct_603, (u32)D_005F3B88, 0x00000007U, 0x00000002U, (u32)tagAct_033,
-    (u32)D_005F3B90, 0x00000008U, 0x00000015U, (u32)tagAct_030, (u32)D_005F3B98, 0x00000007U, 0x00000016U,
-    (u32)tagAct_030, (u32)D_005F3BA0, 0x00000005U, 0x00000017U, (u32)Html_TagIgnore, (u32)D_005F3BA8,
-    0x00000007U, 0x00000002U, (u32)tagAct_701, (u32)D_005F3BB0, 0x00000006U, 0x00000018U, (u32)tagAct_710,
+    (u32)start_small_tag, (u32)D_005F3B70, 0x00000009U, 0x00000002U, (u32)end_font_tag, (u32)D_005F3B80,
+    0x00000006U, 0x00000002U, (u32)start_big_tag, (u32)D_005F3B88, 0x00000007U, 0x00000002U, (u32)end_font_tag,
+    (u32)D_005F3B90, 0x00000008U, 0x00000015U, (u32)lay_out_text_for_tag, (u32)D_005F3B98, 0x00000007U, 0x00000016U,
+    (u32)lay_out_text_for_tag, (u32)D_005F3BA0, 0x00000005U, 0x00000017U, (u32)Html_TagIgnore, (u32)D_005F3BA8,
+    0x00000007U, 0x00000002U, (u32)end_map_tag, (u32)D_005F3BB0, 0x00000006U, 0x00000018U, (u32)start_area_tag,
 };
 
 u32 D_005E35D0[20] = {
     (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)Html_TagAreaEnd, (u32)D_005F3BC0, 0x00000006U,
-    0x00000018U, (u32)tagAct_711, (u32)D_005F3BC8, 0x00000007U, 0x00000018U, (u32)func_0057F3F0,
-    (u32)D_005F3BD0, 0x00000005U, 0x00000018U, (u32)tagAct_713, (u32)D_005F3BD8, 0x00000004U, 0x00000018U,
-    (u32)tagAct_714,
+    0x00000018U, (u32)read_area_shape_attribute, (u32)D_005F3BC8, 0x00000007U, 0x00000018U, (u32)read_area_coords_attribute,
+    (u32)D_005F3BD0, 0x00000005U, 0x00000018U, (u32)read_area_href_attribute, (u32)D_005F3BD8, 0x00000004U, 0x00000018U,
+    (u32)read_area_alt_attribute,
 };
 
 u32 D_005E3620[8] = {
     (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)Html_TagIgnore, (u32)D_005F3BE0, 0x00000005U,
-    0x00000017U, (u32)tagAct_700,
+    0x00000017U, (u32)start_map_tag,
 };
 
 u32 D_005E3640[12] = {
     (u32)D_005F3840, 0x00000005U, 0x00000000U, (u32)Html_TagIgnore, (u32)D_005F3BB8, 0x00000002U,
-    0x00000016U, (u32)tagAct_002, (u32)D_005F3BE8, 0x00000009U, 0x00000002U, (u32)tagAct_002,
+    0x00000016U, (u32)discard_text_read, (u32)D_005F3BE8, 0x00000009U, 0x00000002U, (u32)discard_text_read,
 };
 
 u32 D_005E3670[12] = {
     (u32)D_005F3840, 0x00000005U, 0x00000000U, (u32)Html_TagIgnore, (u32)D_005F3BB8, 0x00000002U,
-    0x00000015U, (u32)tagAct_002, (u32)D_005F3BF8, 0x0000000AU, 0x00000002U, (u32)tagAct_002,
+    0x00000015U, (u32)discard_text_read, (u32)D_005F3BF8, 0x0000000AU, 0x00000002U, (u32)discard_text_read,
 };
 
 u32 D_005E36A0[8] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_002, (u32)D_005F3C08, 0x00000006U, 0x00000014U,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)discard_text_read, (u32)D_005F3C08, 0x00000006U, 0x00000014U,
     (u32)Html_AttrDivAlign,
 };
 
 u32 D_005E36C0[4] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000001U, (u32)tagAct_001,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000001U, (u32)start_html_tag,
 };
 
 u32 D_005E36D0[4] = {
@@ -913,100 +913,100 @@ u32 D_005E36D0[4] = {
 };
 
 u32 D_005E36E0[36] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_310, (u32)D_005F3C10, 0x0000000CU, 0x0000000EU,
-    (u32)tagAct_317, (u32)D_005F3C20, 0x00000007U, 0x0000000EU, (u32)tagAct_311, (u32)D_005F3C28,
-    0x0000000CU, 0x0000000EU, (u32)tagAct_312, (u32)D_005F3C38, 0x0000000CU, 0x0000000EU, (u32)tagAct_313,
-    (u32)D_005F3C48, 0x00000006U, 0x0000000EU, (u32)tagAct_314, (u32)D_005F3C50, 0x00000007U, 0x0000000EU,
-    (u32)tagAct_315, (u32)D_005F3C58, 0x00000008U, 0x0000000EU, (u32)tagAct_316, (u32)D_005F3C60,
-    0x0000000BU, 0x0000000EU, (u32)tagAct_319,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)finish_table_tag, (u32)D_005F3C10, 0x0000000CU, 0x0000000EU,
+    (u32)read_table_bordercolor_attribute, (u32)D_005F3C20, 0x00000007U, 0x0000000EU, (u32)read_table_border_attribute, (u32)D_005F3C28,
+    0x0000000CU, 0x0000000EU, (u32)read_table_cellpadding_attribute, (u32)D_005F3C38, 0x0000000CU, 0x0000000EU, (u32)read_table_cellspacing_attribute,
+    (u32)D_005F3C48, 0x00000006U, 0x0000000EU, (u32)read_table_width_attribute, (u32)D_005F3C50, 0x00000007U, 0x0000000EU,
+    (u32)read_table_height_attribute, (u32)D_005F3C58, 0x00000008U, 0x0000000EU, (u32)read_table_bgcolor_attribute, (u32)D_005F3C60,
+    0x0000000BU, 0x0000000EU, (u32)read_table_background_attribute,
 };
 
 u32 D_005E3770[16] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_320, (u32)D_005F3C08, 0x00000006U, 0x0000000FU,
-    (u32)tagAct_321, (u32)D_005F3C70, 0x00000007U, 0x0000000FU, (u32)tagAct_322, (u32)D_005F3C58,
-    0x00000008U, 0x0000000FU, (u32)tagAct_323,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)finish_row_tag, (u32)D_005F3C08, 0x00000006U, 0x0000000FU,
+    (u32)read_row_align_attribute, (u32)D_005F3C70, 0x00000007U, 0x0000000FU, (u32)read_row_valign_attribute, (u32)D_005F3C58,
+    0x00000008U, 0x0000000FU, (u32)read_row_bgcolor_attribute,
 };
 
 u32 D_005E37B0[40] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_340, (u32)D_005F3C08, 0x00000006U, 0x00000010U,
-    (u32)tagAct_341, (u32)D_005F3C70, 0x00000007U, 0x00000010U, (u32)tagAct_342, (u32)D_005F3C48,
-    0x00000006U, 0x00000010U, (u32)tagAct_343, (u32)D_005F3C50, 0x00000007U, 0x00000010U, (u32)tagAct_344,
-    (u32)D_005F3C78, 0x00000008U, 0x00000010U, (u32)tagAct_345, (u32)D_005F3C80, 0x00000008U, 0x00000010U,
-    (u32)tagAct_346, (u32)D_005F3C58, 0x00000008U, 0x00000010U, (u32)tagAct_347, (u32)D_005F3C88,
-    0x00000007U, 0x00000010U, (u32)tagAct_348, (u32)D_005F3C60, 0x0000000BU, 0x00000010U, (u32)tagAct_3401,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)finish_cell_tag, (u32)D_005F3C08, 0x00000006U, 0x00000010U,
+    (u32)read_cell_align_attribute, (u32)D_005F3C70, 0x00000007U, 0x00000010U, (u32)read_cell_valign_attribute, (u32)D_005F3C48,
+    0x00000006U, 0x00000010U, (u32)read_cell_width_attribute, (u32)D_005F3C50, 0x00000007U, 0x00000010U, (u32)read_cell_height_attribute,
+    (u32)D_005F3C78, 0x00000008U, 0x00000010U, (u32)read_cell_rowspan_attribute, (u32)D_005F3C80, 0x00000008U, 0x00000010U,
+    (u32)read_cell_colspan_attribute, (u32)D_005F3C58, 0x00000008U, 0x00000010U, (u32)read_cell_bgcolor_attribute, (u32)D_005F3C88,
+    0x00000007U, 0x00000010U, (u32)read_cell_nowrap_attribute, (u32)D_005F3C60, 0x0000000BU, 0x00000010U, (u32)read_cell_background_attribute,
 };
 
 u32 D_005E3850[40] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_340, (u32)D_005F3C08, 0x00000006U, 0x00000011U,
-    (u32)tagAct_341, (u32)D_005F3C70, 0x00000007U, 0x00000011U, (u32)tagAct_342, (u32)D_005F3C48,
-    0x00000006U, 0x00000011U, (u32)tagAct_343, (u32)D_005F3C50, 0x00000007U, 0x00000011U, (u32)tagAct_344,
-    (u32)D_005F3C78, 0x00000008U, 0x00000011U, (u32)tagAct_345, (u32)D_005F3C80, 0x00000008U, 0x00000011U,
-    (u32)tagAct_346, (u32)D_005F3C58, 0x00000008U, 0x00000011U, (u32)tagAct_347, (u32)D_005F3C88,
-    0x00000007U, 0x00000011U, (u32)tagAct_348, (u32)D_005F3C60, 0x0000000BU, 0x00000011U, (u32)tagAct_3401,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)finish_cell_tag, (u32)D_005F3C08, 0x00000006U, 0x00000011U,
+    (u32)read_cell_align_attribute, (u32)D_005F3C70, 0x00000007U, 0x00000011U, (u32)read_cell_valign_attribute, (u32)D_005F3C48,
+    0x00000006U, 0x00000011U, (u32)read_cell_width_attribute, (u32)D_005F3C50, 0x00000007U, 0x00000011U, (u32)read_cell_height_attribute,
+    (u32)D_005F3C78, 0x00000008U, 0x00000011U, (u32)read_cell_rowspan_attribute, (u32)D_005F3C80, 0x00000008U, 0x00000011U,
+    (u32)read_cell_colspan_attribute, (u32)D_005F3C58, 0x00000008U, 0x00000011U, (u32)read_cell_bgcolor_attribute, (u32)D_005F3C88,
+    0x00000007U, 0x00000011U, (u32)read_cell_nowrap_attribute, (u32)D_005F3C60, 0x0000000BU, 0x00000011U, (u32)read_cell_background_attribute,
 };
 
 u32 D_005E38F0[8] = {
     (u32)D_005F3BB8, 0x00000002U, 0x00000001U, (u32)Html_TagIgnore, (u32)D_005F3BD0, 0x00000005U,
-    0x00000003U, (u32)tagAct_110,
+    0x00000003U, (u32)read_base_href_attribute,
 };
 
 u32 D_005E3910[16] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000001U, (u32)tagAct_301, (u32)D_005F3C90, 0x0000000BU, 0x0000000DU,
-    (u32)tagAct_302, (u32)D_005F3CA0, 0x00000008U, 0x0000000DU, (u32)tagAct_303, (u32)D_005F3CA8,
-    0x00000004U, 0x0000000DU, (u32)tagAct_304,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000001U, (u32)finish_meta_tag, (u32)D_005F3C90, 0x0000000BU, 0x0000000DU,
+    (u32)read_meta_http_equiv_attribute, (u32)D_005F3CA0, 0x00000008U, 0x0000000DU, (u32)read_meta_content_attribute, (u32)D_005F3CA8,
+    0x00000004U, 0x0000000DU, (u32)read_meta_url_attribute,
 };
 
 u32 D_005E3950[20] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_120, (u32)D_005F3C58, 0x00000008U, 0x00000004U,
-    (u32)tagAct_121, (u32)D_005F3C60, 0x0000000BU, 0x00000004U, (u32)tagAct_122, (u32)D_005F3CB0,
-    0x00000005U, 0x00000004U, (u32)tagAct_123, (u32)D_005F3CB8, 0x00000005U, 0x00000004U, (u32)tagAct_124,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)finish_body_tag, (u32)D_005F3C58, 0x00000008U, 0x00000004U,
+    (u32)read_body_bgcolor_attribute, (u32)D_005F3C60, 0x0000000BU, 0x00000004U, (u32)read_body_background_attribute, (u32)D_005F3CB0,
+    0x00000005U, 0x00000004U, (u32)read_body_text_color_attribute, (u32)D_005F3CB8, 0x00000005U, 0x00000004U, (u32)read_body_link_color_attribute,
 };
 
 u32 D_005E39A0[12] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_132, (u32)D_005F3CC0, 0x00000007U, 0x00000005U,
-    (u32)tagAct_130, (u32)D_005F3CC8, 0x00000007U, 0x00000005U, (u32)tagAct_131,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)finish_form_tag, (u32)D_005F3CC0, 0x00000007U, 0x00000005U,
+    (u32)read_form_action_attribute, (u32)D_005F3CC8, 0x00000007U, 0x00000005U, (u32)read_form_method_attribute,
 };
 
 u32 D_005E39D0[12] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_190, (u32)D_005F3CD0, 0x00000006U, 0x00000006U,
-    (u32)tagAct_191, (u32)D_005F3CD8, 0x00000005U, 0x00000006U, (u32)tagAct_192,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)finish_font_tag, (u32)D_005F3CD0, 0x00000006U, 0x00000006U,
+    (u32)read_font_color_attribute, (u32)D_005F3CD8, 0x00000005U, 0x00000006U, (u32)read_font_size_attribute,
 };
 
 u32 D_005E3A00[44] = {
     (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)Html_TagInputEnd, (u32)D_005F3CE0, 0x00000005U,
-    0x00000007U, (u32)tagAct_141, (u32)D_005F3BE0, 0x00000005U, 0x00000007U, (u32)tagAct_142,
-    (u32)D_005F3CE8, 0x00000006U, 0x00000007U, (u32)tagAct_143, (u32)D_005F3CD8, 0x00000005U, 0x00000007U,
-    (u32)tagAct_144, (u32)D_005F3CF0, 0x0000000AU, 0x00000007U, (u32)tagAct_145, (u32)D_005F3D00,
-    0x00000008U, 0x00000007U, (u32)Html_AttrInputChecked, (u32)D_005F3D08, 0x00000004U, 0x00000007U,
-    (u32)tagAct_1401, (u32)D_005F3C48, 0x00000006U, 0x00000007U, (u32)tagAct_1402, (u32)D_005F3C50,
-    0x00000007U, 0x00000007U, (u32)tagAct_1403, (u32)D_005F3BD8, 0x00000004U, 0x00000007U, (u32)tagAct_1404,
+    0x00000007U, (u32)read_input_type_attribute, (u32)D_005F3BE0, 0x00000005U, 0x00000007U, (u32)read_input_name_attribute,
+    (u32)D_005F3CE8, 0x00000006U, 0x00000007U, (u32)read_input_value_attribute, (u32)D_005F3CD8, 0x00000005U, 0x00000007U,
+    (u32)read_input_size_attribute, (u32)D_005F3CF0, 0x0000000AU, 0x00000007U, (u32)read_input_maxlength_attribute, (u32)D_005F3D00,
+    0x00000008U, 0x00000007U, (u32)read_input_checked_attribute, (u32)D_005F3D08, 0x00000004U, 0x00000007U,
+    (u32)read_input_src_attribute, (u32)D_005F3C48, 0x00000006U, 0x00000007U, (u32)read_input_width_attribute, (u32)D_005F3C50,
+    0x00000007U, 0x00000007U, (u32)read_input_height_attribute, (u32)D_005F3BD8, 0x00000004U, 0x00000007U, (u32)read_input_alt_attribute,
 };
 
 u32 D_005E3AB0[8] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_200, (u32)D_005F3BE0, 0x00000005U, 0x00000008U,
-    (u32)tagAct_150,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)finish_select_tag, (u32)D_005F3BE0, 0x00000005U, 0x00000008U,
+    (u32)read_select_name_attribute,
 };
 
 u32 D_005E3AD0[12] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_002, (u32)D_005F3CE8, 0x00000006U, 0x00000009U,
-    (u32)tagAct_160, (u32)D_005F3D10, 0x00000009U, 0x00000009U, (u32)Html_AttrOptionSelected,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)discard_text_read, (u32)D_005F3CE8, 0x00000006U, 0x00000009U,
+    (u32)read_option_value_attribute, (u32)D_005F3D10, 0x00000009U, 0x00000009U, (u32)Html_AttrOptionSelected,
 };
 
 u32 D_005E3B00[12] = {
-    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)tagAct_180, (u32)D_005F3CD8, 0x00000005U, 0x0000000AU,
-    (u32)tagAct_181, (u32)D_005F3C48, 0x00000006U, 0x0000000AU, (u32)tagAct_182,
+    (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)finish_rule_tag, (u32)D_005F3CD8, 0x00000005U, 0x0000000AU,
+    (u32)read_rule_size_attribute, (u32)D_005F3C48, 0x00000006U, 0x0000000AU, (u32)read_rule_width_attribute,
 };
 
 u32 D_005E3B30[12] = {
     (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)Html_TagAEnd, (u32)D_005F3BD0, 0x00000005U, 0x0000000BU,
-    (u32)tagAct_171, (u32)D_005F3BE0, 0x00000005U, 0x0000000BU, (u32)tagAct_172,
+    (u32)read_link_href_attribute, (u32)D_005F3BE0, 0x00000005U, 0x0000000BU, (u32)read_link_name_attribute,
 };
 
 u32 D_005E3B60[24] = {
     (u32)D_005F3BB8, 0x00000002U, 0x00000002U, (u32)Html_TagImgEnd, (u32)D_005F3D08, 0x00000004U,
-    0x0000000CU, (u32)tagAct_100, (u32)D_005F3C48, 0x00000006U, 0x0000000CU, (u32)tagAct_101,
-    (u32)D_005F3C50, 0x00000007U, 0x0000000CU, (u32)tagAct_102, (u32)D_005F3BD8, 0x00000004U, 0x0000000CU,
-    (u32)tagAct_104, (u32)D_005F3D20, 0x00000007U, 0x0000000CU, (u32)tagAct_106,
+    0x0000000CU, (u32)read_image_src_attribute, (u32)D_005F3C48, 0x00000006U, 0x0000000CU, (u32)read_image_width_attribute,
+    (u32)D_005F3C50, 0x00000007U, 0x0000000CU, (u32)read_image_height_attribute, (u32)D_005F3BD8, 0x00000004U, 0x0000000CU,
+    (u32)read_image_alt_attribute, (u32)D_005F3D20, 0x00000007U, 0x0000000CU, (u32)read_image_usemap_attribute,
 };
 
 u32 gHtmlModeTags[76] = {
@@ -1197,7 +1197,7 @@ u32 D_005E9860[40] = {
     (u32)func_005B0EF0, 0x00050049U, 0x00000400U, (u32)func_005B0EF0, 0x00060049U, 0x00000500U,
     (u32)func_005B0EF0, 0x00070049U, 0x00000600U, (u32)func_005B0EF0, 0x00080049U, 0x00000700U,
     (u32)func_005B0EF0, 0x00090049U, 0x00000800U, (u32)func_005B0EF0, 0x000E0095U, 0x00000000U,
-    (u32)enable_frontend_record, 0x00000060U, 0x00000000U, (u32)place_scenario_icon_in_summary, 0x0000FFFFU,
+    (u32)show_widget_and_reset_slide, 0x00000060U, 0x00000000U, (u32)place_scenario_icon_in_summary, 0x0000FFFFU,
     0x00000000U, 0x00000000U, 0x00000000U,
 };
 
@@ -1210,15 +1210,15 @@ u32 D_005E9900[28] = {
 };
 
 u32 D_005E9970[36] = {
-    0x00000046U, 0x0000FF00U, (u32)draw_editable_room_name_password_rules_and_character_summary,
-    0x00010049U, 0x00000000U, (u32)draw_editable_room_name_password_rules_and_character_summary,
-    0x00020049U, 0x00000100U, (u32)draw_editable_room_name_password_rules_and_character_summary,
-    0x00030049U, 0x00000200U, (u32)draw_editable_room_name_password_rules_and_character_summary,
-    0x00040049U, 0x00000300U, (u32)draw_editable_room_name_password_rules_and_character_summary,
-    0x00050049U, 0x00000400U, (u32)draw_editable_room_name_password_rules_and_character_summary,
-    0x00060049U, 0x00000500U, (u32)draw_editable_room_name_password_rules_and_character_summary,
-    0x00070049U, 0x00000600U, (u32)draw_editable_room_name_password_rules_and_character_summary,
-    0x00080049U, 0x00000700U, (u32)draw_editable_room_name_password_rules_and_character_summary,
+    0x00000046U, 0x0000FF00U, (u32)draw_room_entry_page,
+    0x00010049U, 0x00000000U, (u32)draw_room_entry_page,
+    0x00020049U, 0x00000100U, (u32)draw_room_entry_page,
+    0x00030049U, 0x00000200U, (u32)draw_room_entry_page,
+    0x00040049U, 0x00000300U, (u32)draw_room_entry_page,
+    0x00050049U, 0x00000400U, (u32)draw_room_entry_page,
+    0x00060049U, 0x00000500U, (u32)draw_room_entry_page,
+    0x00070049U, 0x00000600U, (u32)draw_room_entry_page,
+    0x00080049U, 0x00000700U, (u32)draw_room_entry_page,
     0x00000060U, 0x00000000U, (u32)place_scenario_icon_in_summary, 0x0000FFFFU, 0x00000000U, 0x00000000U,
     0x00000000U, 0x00000000U, 0x00000000U,
 };
@@ -1228,7 +1228,7 @@ u32 D_005E9A00[4] = {
 };
 
 u32 D_005E9C90[16] = {
-    0x00000005U, 0x00000000U, 0x00000000U, 0x0000001EU, 0x00000000U, (u32)switch_endpoint_picker_marker,
+    0x00000005U, 0x00000000U, 0x00000000U, 0x0000001EU, 0x00000000U, (u32)switch_account_marker,
     0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U, (u32)D_005FA960, (u32)D_005FA968, (u32)D_005FA970,
     0x00000000U, 0x00000000U, 0x00000000U,
 };
@@ -1239,13 +1239,13 @@ u32 D_005E9D80[8] = {
 };
 
 u32 D_005E9DA0[48] = {
-    0x0080008BU, 0x00000000U, (u32)func_005BFD40, 0x0080008BU, 0x00000100U, (u32)func_005BFD40, 0x0081008BU,
-    0x00000000U, (u32)func_005BFD40, 0x0081008BU, 0x00000100U, (u32)func_005BFD40, 0x0082008BU, 0x00000000U,
-    (u32)func_005BFD40, 0x0082008BU, 0x00000100U, (u32)func_005BFD40, 0x0083008BU, 0x00000000U,
-    (u32)func_005BFD40, 0x0083008BU, 0x00000100U, (u32)func_005BFD40, 0x0084008BU, 0x00000000U,
-    (u32)func_005BFD40, 0x0084008BU, 0x00000100U, (u32)func_005BFD40, 0x0085008BU, 0x00000000U,
-    (u32)func_005BFD40, 0x0085008BU, 0x00000100U, (u32)func_005BFD40, 0x0000008FU, 0x00000000U, 0x00000000U,
-    0x00000090U, 0x00000000U, (u32)func_005C0ED0, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x0080008BU, 0x00000000U, (u32)Lobby_RunRankingLine, 0x0080008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0081008BU,
+    0x00000000U, (u32)Lobby_RunRankingLine, 0x0081008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0082008BU, 0x00000000U,
+    (u32)Lobby_RunRankingLine, 0x0082008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0083008BU, 0x00000000U,
+    (u32)Lobby_RunRankingLine, 0x0083008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0084008BU, 0x00000000U,
+    (u32)Lobby_RunRankingLine, 0x0084008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0085008BU, 0x00000000U,
+    (u32)Lobby_RunRankingLine, 0x0085008BU, 0x00000100U, (u32)Lobby_RunRankingLine, 0x0000008FU, 0x00000000U, 0x00000000U,
+    0x00000090U, 0x00000000U, (u32)Lobby_RunScrollBar, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
     0x00000000U, 0x00000000U,
 };
 
@@ -1259,7 +1259,7 @@ u32 D_005E9E60[64] = {
     (u32)func_005C04F0, 0x0084008BU, 0x00000100U, (u32)func_005C04F0, 0x0084008BU, 0x00000200U,
     (u32)func_005C04F0, 0x0085008BU, 0x00000000U, (u32)func_005C04F0, 0x0085008BU, 0x00000100U,
     (u32)func_005C04F0, 0x0085008BU, 0x00000200U, (u32)func_005C04F0, 0x0000008FU, 0x00000000U, 0x00000000U,
-    0x00000090U, 0x00000000U, (u32)func_005C0ED0, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
+    0x00000090U, 0x00000000U, (u32)Lobby_RunScrollBar, 0x0000FFFFU, 0x00000000U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_005E9F60[12] = {

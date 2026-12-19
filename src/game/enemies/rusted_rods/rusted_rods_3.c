@@ -5,15 +5,9 @@
 #include "common.h"
 #include "rusted_rods.h"
 
-#ifdef VERSION_F2
-s32 is_session_submode_1_or_2();
-#else
-s32 is_session_submode_1_or_2(void);
-#endif
-void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 se);
-
 /* Places a waiting rod cluster ahead of Queen Leech during phase 2, spawns surface effect 89 and sound 15, and starts
-   action 2. */
+   action 2.
+   Both games. */
 void RustedRods_StartDropAhead(RodsCluster *o) {
     f32 off[3];
     f32 rot[3];
@@ -54,12 +48,5 @@ void RustedRods_StartDropAhead(RodsCluster *o) {
         }
         spawn_surface_effect89(fx);
         request_spatial_actor_sound_bank12((Thing *)o, 15, 0);
-    }
-}
-
-/* Online, tells the others about this frame's event (unkC36). */
-void func_0055F430(Thing *t) {
-    if (is_session_submode_1_or_2() == 1) {
-        conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->unkC36);
     }
 }

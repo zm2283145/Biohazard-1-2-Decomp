@@ -5,7 +5,7 @@
 #include "ver.h"
 #include "thing.h"
 
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 /* File 2 has this function at 0x57CB50. */
 #ifdef VERSION_F2
@@ -14,11 +14,12 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
                                                                               f32 blend);
 
-/* Starts the given motion (with a blend unless the actor is in action 0) or ticks it when it is already playing. */
-void func_006BBF30(Thing *t, s32 motion) {
-    f32 blend = 10.0f * (f32)D_0023BF7C;
+/* Starts the given motion (with a blend unless the actor is in action 0) or ticks it when it is already playing.
+   Both games. */
+void SeveredArms_SetMotion(Thing *t, s32 motion) {
+    f32 blend = 10.0f * (f32)gFrameStep;
 
-    if (t->unk520 != motion) {
+    if (t->motion != motion) {
         if (t->act[0] == 0) {
             blend = 0.0f;
         }

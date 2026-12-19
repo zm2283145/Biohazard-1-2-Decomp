@@ -8,9 +8,11 @@
 
 extern CNGLIB cng_net_lib_w;
 
-int CnInetNetworkAveTcpEnvSet();
+void CnInetNetworkAveTcpEnvSet(s8 v);
 
-/* Switches the online network library on and sets its status to 2. */
+/* CnInetNetworkInitialize_online: in-game network, network initialize online.
+   Switches the online network library on and sets its status to 2.
+   Both games. */
 // src: MH1 0x0022C670
 void CnInetNetworkInitialize_online(void) {
     cng_net_lib_w.x02 = 1;

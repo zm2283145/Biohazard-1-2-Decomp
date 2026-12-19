@@ -7,15 +7,16 @@
 #include "options.h"
 #include "actor_f2.h"
 #include "gamedecl.h"
-extern s8 D_24B1A8;
-extern f32 D_00397210[];
+extern s8 gRoomObjectsActive;
+extern f32 gRoomGrid[];
 extern f32 D_00397218[];
 extern s16 D_0039721C[];
 extern s16 D_0039721E[];
 
-/* Turns a world position into a cell of the grid (50 units wide, from the origin D_00397210, D_00397218), stores
+/* Turns a world position into a cell of the grid (50 units wide, from the origin gRoomGrid, D_00397218), stores
    the cell in out when given, and returns 1 when the cell lies inside the grid; 0 when there is no position, no grid
-   or the cell is outside. */
+   or the cell is outside.
+   File 2 only. */
 s32 world_position_to_grid_cell(s32 *out, f32 *pos) {
     f32 col;
     f32 row;
@@ -23,10 +24,10 @@ s32 world_position_to_grid_cell(s32 *out, f32 *pos) {
     if (pos == NULL) {
         return 0;
     }
-    if (D_24B1A8 == 0) {
+    if (gRoomObjectsActive == 0) {
         return 0;
     }
-    col = (pos[0] - D_00397210[0]) / 50.0f;
+    col = (pos[0] - gRoomGrid[0]) / 50.0f;
     row = (pos[2] - D_00397218[0]) / 50.0f;
     if (out != NULL) {
         out[0] = col;

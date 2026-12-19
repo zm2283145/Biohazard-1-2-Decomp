@@ -33,14 +33,15 @@ static void bs_page_status_flag_set(BrowserNodeFlags *tag, u8 bit, s32 on);
 extern BrowserNode *BcRoute_cur;                 /* the history's current page */
 extern u8 BcCurrentPage[];                      /* the last navigation: enum BrowserNav */
 extern u8 gPageLoadSerial[];                         /* the load serial */
-#define HIST_LIST ((BrowserNode *)D_0023C08C->unk4F588)
-#define REQ_LIST ((BrowserNode *)D_0023C08C->unk4F694)
+#define HIST_LIST ((BrowserNode *)D_0023C08C->histList)
+#define REQ_LIST ((BrowserNode *)D_0023C08C->reqList)
 
 /*
  * Takes the first free node of a name list without moving it, copies the
  * URL name into it and marks it taken (BNODE_TAKEN). Returns the node, or NULL
  * when every node is in use. The request queue's makers (BrowserReq_Page,
  * BrowserReq_Post, BrowserReq_Image, the history moves) use it.
+ * Both games.
  */
 // src: MH2 0x00722360
 // src: MH1 0x005E5F90
@@ -62,9 +63,10 @@ BrowserNode *bs_request_queue_add(BrowserNode *list, char *name) {
     return node;
 }
 
-/* Takes a request off the queue and clears it. */
+/* Takes a request off the queue and clears it.
+   Both games. */
 void reset_browser_request_slot(BrowserReqNode *reqNode) {
-    bs_request_queue_free_node(D_0023C08C->unk4F694, reqNode);
+    bs_request_queue_free_node(D_0023C08C->reqList, reqNode);
     reqNode->loadKind = 0;
     reqNode->type = 0;
     reqNode->referer = NULL;
@@ -80,6 +82,7 @@ void reset_browser_request_slot(BrowserReqNode *reqNode) {
  * moves it to the front, copies the URL name into it and marks it taken.
  * Returns the node. bs_route_commit uses it to add a page to the
  * history.
+ * Both games.
  */
 // src: MH2 0x007224B0
 // src: MH1 0x005E60D0
@@ -108,6 +111,7 @@ BrowserNode *bs_route_queue_add(BrowserNode *list, char *name) {
  * Returns the node before node in the list (in the history: the next
  * newer page), or node itself when it is the first. The node must be in
  * the list: the walk does not stop otherwise.
+ * Both games.
  */
 // src: MH2 0x00722520
 // src: MH1 0x005E6140
@@ -126,6 +130,7 @@ static BrowserNode *bs_route_queue_forward(BrowserNode *list, BrowserNode *node)
 /*
  * Returns the node after node when there is one and it is in use (in the
  * history: the next older page), else node itself.
+ * Both games.
  */
 // src: MH2 0x00722560
 // src: MH1 0x005E6180
@@ -142,6 +147,7 @@ static BrowserNode *bs_route_queue_back(BrowserNode *list, BrowserNode *node) {
  * Frees the first node of a name list: moves it to the end of the chain
  * and clears its name, status and tag. Returns cur, or the new first node
  * when cur was the one freed.
+ * Both games.
  */
 // src: MH2 0x00722590
 BrowserNode *NameList_DropFirst(BrowserNode *list, BrowserNode *cur) {
@@ -178,6 +184,7 @@ BrowserNode *NameList_DropFirst(BrowserNode *list, BrowserNode *cur) {
  * Frees every node in front of cur (in the history: the pages newer than
  * cur, the forward history) with NameList_DropFirst, and returns cur. The
  * goto loop is the form whose code matches the game's.
+ * Both games.
  */
 // src: MH2 0x00722640
 // src: MH1 0x005E6260
@@ -192,7 +199,8 @@ loop:
 
 void bs_route_commit(BrowserNode *list, BrowserReqNode *reqNode, char *name);
 
-/* Sets bit in a node's tag flags when on is non-zero, else clears it. */
+/* Sets bit in a node's tag flags when on is non-zero, else clears it.
+   Both games. */
 // src: MH2 0x007227F0
 // src: MH1 0x005E6380
 static void bs_page_status_flag_set(BrowserNodeFlags *tag, u8 bit, s32 on) {
@@ -206,6 +214,7 @@ static void bs_page_status_flag_set(BrowserNodeFlags *tag, u8 bit, s32 on) {
 /*
  * Returns the tag's flags masked by flag (non-zero when one of those bits
  * is set).
+ * Both games.
  */
 // src: MH2 0x00722830
 // src: MH1 0x005E63C0
@@ -219,6 +228,7 @@ s32 BsUrlCompare_SS(char *a, char *b);
  * Looks up a cache list (pages or images) for the node in use whose URL
  * matches name (BsUrlCompare_SS) and moves it to the front, so that the front
  * is the most recently used. Returns the node, or NULL when none matches.
+ * Both games.
  */
 // src: MH2 0x00722850
 // src: MH1 0x005E63E0
@@ -264,6 +274,7 @@ BrowserNode *bs_cache_queue_check(BrowserNode *list, char *name) {
  * Returns the last node in use of a cache list (the least recently used),
  * or NULL when the list holds nothing. The page and image caches free it
  * to make room.
+ * Both games.
  */
 // src: MH2 0x00722920
 // src: MH1 0x005E64B0
@@ -289,6 +300,7 @@ BrowserNode *bs_cache_queue_get_last(BrowserNode *list) {
  * Frees a node of a cache list: moves it to the end of the chain and
  * clears its name, status and tag, as NameList_Release does for the other
  * lists. Does nothing when the node is not in the list.
+ * Both games.
  */
 // src: MH2 0x00722960
 void NameCache_Release(BrowserNode *list, BrowserNode *node) {
@@ -321,6 +333,7 @@ void NameCache_Release(BrowserNode *list, BrowserNode *node) {
  * Takes the first free node of a cache list, moves it to the front, copies
  * the URL name into it and marks it taken (BNODE_TAKEN). Returns the node, or
  * NULL when every node is in use.
+ * Both games.
  */
 // src: MH2 0x007229F0
 // src: MH1 0x005E6580
@@ -354,6 +367,7 @@ BrowserNode *bs_cache_queue_get(BrowserNode *list, char *name) {
  * Moves the history for a request that has finished (or failed in a way that still counts): forward and back move
  * the current page one step, a reload gives it the request's new tag, and any other load drops the forward history
  * and adds name as the new current page with the request's tag. list is the history list.
+ * Both games.
  */
 // src: MH2 bs_route_commit
 void bs_route_commit(BrowserNode *list, BrowserReqNode *reqNode, char *name) {
@@ -375,8 +389,10 @@ void bs_route_commit(BrowserNode *list, BrowserReqNode *reqNode, char *name) {
     }
 }
 
-/* Queues the load of the next newer page of the history, or a reload of the current one when there is none.
- * Returns the URL to load. */
+/* BsRouteForward: lobby web browser, route forward.
+ * Queues the load of the next newer page of the history, or a reload of the current one when there is none.
+ * Returns the URL to load.
+ * Both games. */
 // src: MH2 BsRouteForward
 char *BsRouteForward(void) {
     BrowserNode *dest;
@@ -401,7 +417,9 @@ char *BsRouteForward(void) {
     return dest->name;
 }
 
-/* 1 when the history has a page newer than the current one. */
+/* BsRouteForwardCheck: lobby web browser, route forward check.
+   1 when the history has a page newer than the current one.
+   Both games. */
 // src: MH2 BsRouteForwardCheck
 s32 BsRouteForwardCheck(void) {
     BrowserNode *cur = BcRoute_cur;
@@ -410,7 +428,8 @@ s32 BsRouteForwardCheck(void) {
 }
 
 /* Queues the load of the next older page of the history, or a reload of the current one when there is none.
- * Returns the URL to load. */
+ * Returns the URL to load.
+ * Both games. */
 // src: MH2 BrowserHist_Back
 char *BrowserHist_Back(void) {
     BrowserNode *dest;
@@ -435,7 +454,8 @@ char *BrowserHist_Back(void) {
     return dest->name;
 }
 
-/* 1 when the history has a page older than the current one. */
+/* 1 when the history has a page older than the current one.
+   Both games. */
 // src: MH2 BrowserHist_CanBack
 s32 BrowserHist_CanBack(void) {
     BrowserNode *cur = BcRoute_cur;
@@ -443,13 +463,16 @@ s32 BrowserHist_CanBack(void) {
     return cur != bs_route_queue_back(HIST_LIST, cur);
 }
 
-/* The current history page's tag. */
+/* The current history page's tag.
+   Both games. */
 // src: MH1 0x005E6C60
 static BrowserNodeFlags *bs_route_current_page_status(void) {
     return &BcRoute_cur->tag;
 }
 
-/* Queues a reload of the current history page with a new load serial and the page's flags. Returns its URL. */
+/* BrowserReq_Reload: browser request, reload.
+   Queues a reload of the current history page with a new load serial and the page's flags. Returns its URL.
+   Both games. */
 // src: MH2 BrowserReq_Reload
 char *BrowserReq_Reload(void) {
     BrowserReqNode *reqNode;
@@ -465,18 +488,20 @@ char *BrowserReq_Reload(void) {
     return BcRoute_cur->name;
 }
 
-/* Frees a node of the page cache and clears its page. */
+/* Frees a node of the page cache and clears its page.
+   Both games. */
 void PageCache_Free(BrowserPageNode *page) {
-    NameCache_Release((BrowserNode *)D_0023C08C->unk4F370, &page->node);
+    NameCache_Release((BrowserNode *)D_0023C08C->pageList, &page->node);
     memset(page->buf, 0, 0x8000);
     page->size = 0;
 }
 
-/* Frees a node of the image cache and its texture. */
+/* Frees a node of the image cache and its texture.
+   Both games. */
 void ImgCache_Free(BrowserNode *node) {
     BrowserImgNode *img = (BrowserImgNode *)node;
 
-    NameCache_Release((BrowserNode *)D_0023C08C->unk4F47C, node);
+    NameCache_Release((BrowserNode *)D_0023C08C->imgList, node);
     if (img->handles != 0) {
         resource_release_low_high_handles(img->handles);
     }
@@ -487,15 +512,18 @@ void ImgCache_Free(BrowserNode *node) {
     img->h = 0;
 }
 
-/* Frees every image of the cache. */
+/* Frees every image of the cache.
+   Both games. */
 void ImgCache_Clear(void) {
-    drain_used_browser_decoded_resource((BrowserNode *)D_0023C08C->unk4F47C);
+    drain_used_browser_decoded_resource((BrowserNode *)D_0023C08C->imgList);
 }
 
 /*
+ * BsRouteReloadCheck: lobby web browser, route reload check.
  * Returns 0 when the current page came from a form post (BTAG_POSTED), as
  * a post is not sent again; else 1. It also tests tag flag 2 and drops the
  * answer, as the game's code does.
+ * Both games.
  */
 // src: MH2 0x00723830
 // src: MH1 0x005E6D00
@@ -509,7 +537,7 @@ s32 BsRouteReloadCheck(void) {
 
 
 s32 strlen(const char *s);
-char *strncpy(char *dst, const char *src, u32 n);
+void *strncpy(void *dst, const void *src, u32 n);
 
 s32 BrowserForm_Add(char *name, char *value);
 
@@ -521,12 +549,14 @@ BrowserNode *ImgCache_Get(char *name, s32 unused, BrowserNodeFlags *reqTag);
 s32 ImgCache_MakeTexture(BrowserImgNode *img);
 
 
-/* Clears the form's query. */
-void func_0056E280(void) {
-    memset(D_0023C08C->unk4BF5C, 0, sizeof(D_0023C08C->unk4BF5C));
+/* Clears the form's query.
+   Both games. */
+void clear_form_query(void) {
+    memset(D_0023C08C->formData, 0, sizeof(D_0023C08C->formData));
 }
 
-/* Frees the used nodes of an image cache list, the least recently used first. */
+/* Frees the used nodes of an image cache list, the least recently used first.
+   Both games. */
 void drain_used_browser_decoded_resource(BrowserNode *list) {
     BrowserNode *n = bs_cache_queue_get_last(list);
 
@@ -544,7 +574,8 @@ void drain_used_browser_decoded_resource(BrowserNode *list) {
  * proxy URLs, no-cache, the reply buffer and its size, the user names and
  * passwords, POST with the post data or GET, and whether to convert the
  * reply to Shift-JIS. The referer is kept only when it is an http:// or
- * https:// URL. func_0056E9D0 (a page) and bs_request_set_task_image call it.
+ * https:// URL. start_page_request (a page) and bs_request_set_task_image call it.
+ * Both games.
  */
 // src: MH2 0x00724310
 // src: MH1 0x005E76A0
@@ -593,7 +624,7 @@ void bs_request_set_task_core(HttpReq *http, char *targetUrl, s8 proxyMode, char
 
 
 void sjis_string_to_euc_in_place(u8 *);
-s32 percent_encode_every_nonzero_source_byte(char *, u8 *);
+s32 percent_encode_text(char *, u8 *);
 char *BsRouteCurrent(void);
 #ifdef VERSION_F2
 /* File 2's lists name these two */
@@ -601,7 +632,9 @@ char *BsRouteCurrent(void);
 s32 load_png_texture(s32, s32, s32, s16 *, s16 *);
 s32 load_bmp_texture(u8 *bmp, s32 mode, u16 *w, u16 *h);
 
-/* The history moves back to where it was before a page that failed to load. */
+/* BsRequestCancelHtml: lobby web browser, request cancel HTML.
+   The history moves back to where it was before a page that failed to load.
+   Both games. */
 // src: MH2 BsRequestCancelHtml
 void BsRequestCancelHtml(void) {
     switch (BcCurrentPage[0]) {
@@ -623,11 +656,12 @@ void BsRequestCancelHtml(void) {
 }
 
 /* Adds name=value to the form's query, converted to EUC unless the page came in Shift-JIS. Returns the query's
- * new length, or -1 when it does not fit. */
+ * new length, or -1 when it does not fit.
+ * Both games. */
 // src: MH2 BrowserForm_Add
 s32 BrowserForm_Add(char *name, char *value) {
     char converted[256];
-    s32 queryLen = strlen((char *)D_0023C08C->unk4BF5C);
+    s32 queryLen = strlen((char *)D_0023C08C->formData);
     s32 nameLen = strlen(name);
     s32 valueLen = strlen(value);
 
@@ -638,7 +672,7 @@ s32 BrowserForm_Add(char *name, char *value) {
         return -1;
     }
     if (queryLen != 0) {
-        D_0023C08C->unk4BF5C[queryLen] = '&';
+        D_0023C08C->formData[queryLen] = '&';
         queryLen++;
     }
     if (bs_page_status_flag_get(bs_route_current_page_status(), BTAG_SJIS) == 0) {
@@ -646,25 +680,27 @@ s32 BrowserForm_Add(char *name, char *value) {
         strncpy(converted, name, sizeof(converted));
         sjis_string_to_euc_in_place((u8 *)converted);
         nameLen = strlen(converted);
-        memcpy(D_0023C08C->unk4BF5C + queryLen, converted, nameLen);
+        memcpy(D_0023C08C->formData + queryLen, converted, nameLen);
         queryLen += nameLen;
-        D_0023C08C->unk4BF5C[queryLen] = '=';
+        D_0023C08C->formData[queryLen] = '=';
         queryLen++;
         memset(converted, 0, sizeof(converted));
         strncpy(converted, value, sizeof(converted));
         sjis_string_to_euc_in_place((u8 *)converted);
-        queryLen += percent_encode_every_nonzero_source_byte((char *)&D_0023C08C->unk4BF5C[queryLen], (u8 *)converted);
+        queryLen += percent_encode_text((char *)&D_0023C08C->formData[queryLen], (u8 *)converted);
     } else {
-        memcpy(D_0023C08C->unk4BF5C + queryLen, name, nameLen);
+        memcpy(D_0023C08C->formData + queryLen, name, nameLen);
         queryLen += nameLen;
-        D_0023C08C->unk4BF5C[queryLen] = '=';
+        D_0023C08C->formData[queryLen] = '=';
         queryLen++;
-        queryLen += percent_encode_every_nonzero_source_byte((char *)&D_0023C08C->unk4BF5C[queryLen], (u8 *)value);
+        queryLen += percent_encode_text((char *)&D_0023C08C->formData[queryLen], (u8 *)value);
     }
     return queryLen;
 }
 
-/* Queues the load of an image of the current page; it fails at once when the URL is of no known file type. */
+/* BrowserReq_Image: browser request, image.
+   Queues the load of an image of the current page; it fails at once when the URL is of no known file type.
+   Both games. */
 // src: MH2 BrowserReq_Image
 void BrowserReq_Image(char **url) {
     BrowserReqNode *reqNode;
@@ -684,7 +720,8 @@ void BrowserReq_Image(char **url) {
 }
 
 /* Finds or makes the page cache node for url; NULL when a posted page is no longer cached on a history move or
- * a reload. */
+ * a reload.
+ * Both games. */
 // src: MH2 PageCache_Get
 BrowserPageNode *PageCache_Get(char *url, s32 loadKind, BrowserNodeFlags *reqTag) {
     BrowserPageNode *page;
@@ -696,13 +733,14 @@ BrowserPageNode *PageCache_Get(char *url, s32 loadKind, BrowserNodeFlags *reqTag
         }
         break;
     }
-    page = (BrowserPageNode *)bs_cache_queue_check((BrowserNode *)D_0023C08C->unk4F370, url);
+    page = (BrowserPageNode *)bs_cache_queue_check((BrowserNode *)D_0023C08C->pageList, url);
     switch (loadKind) {
     case BLOAD_FORWARD:
     case BLOAD_BACK:
         if (page == NULL && bs_page_status_flag_get(reqTag, BTAG_POSTED)) {
             return NULL;
         }
+        /* falls through: a page that is cached is used as it is */
     case BLOAD_PAGE:
         if (page != NULL) {
             page->node.status = BNODE_CACHED;
@@ -713,16 +751,17 @@ BrowserPageNode *PageCache_Get(char *url, s32 loadKind, BrowserNodeFlags *reqTag
         if (bs_page_status_flag_get(reqTag, BTAG_POSTED)) {
             return NULL;
         }
+        /* falls through: a page that is not posted is fetched again like the cases below */
     case 0:
     case BLOAD_REFETCH:
     case BLOAD_POST:
     default:
     make:
         if (page == NULL) {
-            page = (BrowserPageNode *)bs_cache_queue_get((BrowserNode *)D_0023C08C->unk4F370, url);
+            page = (BrowserPageNode *)bs_cache_queue_get((BrowserNode *)D_0023C08C->pageList, url);
             if (page == NULL) {
-                PageCache_Free((BrowserPageNode *)bs_cache_queue_get_last((BrowserNode *)D_0023C08C->unk4F370));
-                page = (BrowserPageNode *)bs_cache_queue_get((BrowserNode *)D_0023C08C->unk4F370, url);
+                PageCache_Free((BrowserPageNode *)bs_cache_queue_get_last((BrowserNode *)D_0023C08C->pageList));
+                page = (BrowserPageNode *)bs_cache_queue_get((BrowserNode *)D_0023C08C->pageList, url);
             }
         }
         page->node.status = BNODE_LOADING;
@@ -730,7 +769,8 @@ BrowserPageNode *PageCache_Get(char *url, s32 loadKind, BrowserNodeFlags *reqTag
     }
 }
 
-/* Makes the texture of a loaded image, freeing older images while texture memory runs out. */
+/* Makes the texture of a loaded image, freeing older images while texture memory runs out.
+   Both games. */
 // src: MH2 ImgCache_MakeTexture
 s32 ImgCache_MakeTexture(BrowserImgNode *img) {
     s32 texResult;
@@ -748,7 +788,7 @@ retry:
     }
     switch (texResult) {
     case -1:
-        oldest = bs_cache_queue_get_last((BrowserNode *)D_0023C08C->unk4F47C);
+        oldest = bs_cache_queue_get_last((BrowserNode *)D_0023C08C->imgList);
         if (oldest == NULL) {
             img->node.status = BNODE_FAILED;
             img->handles = 0;
@@ -789,8 +829,10 @@ typedef struct NetHttpReply {
     s8 used;                    /* 0x68: 2 = finished */
 } NetHttpReply;
 
-/* Queues a form post with a new load serial and BTAG_POSTED, so that the page is not fetched again from the
- * history. */
+/* BrowserReq_Post: browser request, post.
+ * Queues a form post with a new load serial and BTAG_POSTED, so that the page is not fetched again from the
+ * history.
+ * Both games. */
 // src: MH2 BrowserReq_Post
 void BrowserReq_Post(char **url) {
     BrowserReqNode *reqNode;
@@ -806,7 +848,9 @@ void BrowserReq_Post(char **url) {
     BcCurrentPage[0] = BNAV_POST;
 }
 
-/* Takes the outcome of a request's HTTP request once it has finished. */
+/* BrowserReq_TakeHttpResult: browser request, take HTTP result.
+   Takes the outcome of a request's HTTP request once it has finished.
+   Both games. */
 // src: MH2 BrowserReq_TakeHttpResult
 void BrowserReq_TakeHttpResult(BrowserReqNode *reqNode) {
     NetHttpReply *http = (NetHttpReply *)reqNode->req;
@@ -885,12 +929,13 @@ void BrowserReq_TakeHttpResult(BrowserReqNode *reqNode) {
 }
 
 /* Finds or makes the image cache node for name: a loaded image, or NULL while another request is loading it or
- * when a reload finds it from an older load. */
+ * when a reload finds it from an older load.
+ * Both games. */
 // src: MH2 ImgCache_Get
 BrowserNode *ImgCache_Get(char *name, s32 unused, BrowserNodeFlags *reqTag) {
     BrowserNode *img;
 
-    img = bs_cache_queue_check((BrowserNode *)D_0023C08C->unk4F47C, name);
+    img = bs_cache_queue_check((BrowserNode *)D_0023C08C->imgList, name);
     if (img != NULL) {
         if (img->status == BNODE_DONE) {
             if (BcCurrentPage[0] == BNAV_RELOAD && img->tag.serial != reqTag->serial) {
@@ -903,10 +948,10 @@ BrowserNode *ImgCache_Get(char *name, s32 unused, BrowserNodeFlags *reqTag) {
         return NULL;
     }
     if (img == NULL) {
-        img = bs_cache_queue_get((BrowserNode *)D_0023C08C->unk4F47C, name);
+        img = bs_cache_queue_get((BrowserNode *)D_0023C08C->imgList, name);
         if (img == NULL) {
-            ImgCache_Free(bs_cache_queue_get_last((BrowserNode *)D_0023C08C->unk4F47C));
-            img = bs_cache_queue_get((BrowserNode *)D_0023C08C->unk4F47C, name);
+            ImgCache_Free(bs_cache_queue_get_last((BrowserNode *)D_0023C08C->imgList));
+            img = bs_cache_queue_get((BrowserNode *)D_0023C08C->imgList, name);
         }
     }
     img->status = BNODE_LOADING;

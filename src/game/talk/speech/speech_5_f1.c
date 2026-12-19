@@ -11,7 +11,7 @@
 #include "thing.h"
 #include "vu0.h"
 extern u8 D_00470090[];
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 
 /* A key of a move: the offset it reaches and the frame it is reached at (a negative frame ends the list). */
 typedef struct {
@@ -57,7 +57,7 @@ struct SlotTask {
 extern u8 D_00470090[];
 void unbind_model_slot_and_clear_external_pose_pointer(s32 slot);
 void request_bank2_sound_remapped(f32 *pos, s32 a);
-extern u8 D_0030659C[];
+extern u8 gOptionsHalfRate[];
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 
 /* The scene work memory D_003065F4 points to: its resident data and the table of model slots by scene model. */
@@ -75,7 +75,8 @@ typedef struct {
 } Pose16;
 void func_00340310(s32 rx, s32 ry, s32 rz, f32 *m);
 
-/* match: the sum as a call keeps the matrix height as the first operand. */
+/* match: the sum as a call keeps the matrix height as the first operand.
+   File 1 only. */
 static inline f32 Raised(f32 height, f32 rise) {
     return height + rise;
 }
@@ -104,7 +105,8 @@ typedef struct {
 } SceneCurveTask;
 
 /* After a delay, steps ten keyframe channels one frame at a time to turn and move a model slot's matrix; when every
-   channel is past its last key it ends, writing the matrix back to the slot if asked. */
+   channel is past its last key it ends, writing the matrix back to the slot if asked.
+   File 1 only. */
 void tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate(SceneCurveTask *t) {
     u8 *base = D_00470090;
     f32 rot[16];
@@ -176,7 +178,7 @@ void tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate(S
             *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
         }
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
@@ -198,6 +200,7 @@ extern u8 D_0023AFA0[4];           /* per mode: write the matrix back to the slo
 #define MATS_SLOT(slot) ((f32 *)(mats + ((slot) << 6) + 0xB20))
 void tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate(SlotTask *t);
 #ifdef NON_MATCHING   /* 11 words differ, all registers: the key pointer and the loop count have each other's saved register (s0 and s1) */
+/* File 1 only. */
 void tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candidate(SlotTask *t) {
     f32 rot[16];
     s32 count;
@@ -218,7 +221,7 @@ void tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candid
         }
         /* fall through */
     case 1:
-        count = D_0030659C[0] != 0 ? 2 : 1;
+        count = gOptionsHalfRate[0] != 0 ? 2 : 1;
         for (i = 0; i < count; i++) {
             key = &D_006EF070[t->moveIndex][t->key];
             x = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
@@ -253,7 +256,7 @@ void tick_four_mode_axis_rotation_curve_task_with_packed_sound_and_commit_candid
             ((Mat4 *)(mats + 0xB20))[t->slot] = *(Mat4 *)t->pose;
         }
         unbind_model_slot_and_clear_external_pose_pointer(t->slot);
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }

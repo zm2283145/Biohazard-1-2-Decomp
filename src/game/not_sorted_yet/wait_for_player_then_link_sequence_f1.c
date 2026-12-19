@@ -14,15 +14,16 @@
 #include "options.h"
 #include "job.h"
 
-extern DrawObjFull D_00476DD0[];
-extern u32 D_0048AD90[];
+extern DrawObjFull gPlayers[];
+extern u32 gEventFlags[];
 extern u32 D_0048AC18[];
 void activate_actor_animation_track_banks(DrawObjFull *o);
 void select_linked_sequence_motion_with_signed_selector_and_zero_blend_arguments(Thing *t, s32 a);
 void dispatch_linked_sequence_or_timed_fallback_by_secondary_byte(Thing *t);
 
 /* Waits until a player enters step 0xD7 or 0xD8 and takes hold of them (action 2 step 0); without one, event flag
-   0x8000000 starts action 2 step 1. */
+   0x8000000 starts action 2 step 1.
+   File 1 only. */
 void wait_for_actor_states_d7_d8_then_link_model_sequence_or_start_global_fallback(Thing *t) {
     DrawObjFull *p;
 
@@ -31,7 +32,7 @@ void wait_for_actor_states_d7_d8_then_link_model_sequence_or_start_global_fallba
     } else {
         t->visible = 1;
     }
-    for (p = D_00476DD0; p < &D_00476DD0[4]; p++) {
+    for (p = gPlayers; p < &gPlayers[4]; p++) {
         if (p->act[0] == 1 && (p->act[1] == 0xD7 || p->act[1] == 0xD8)) {
             t->visible = 1;
             t->target = p;
@@ -44,12 +45,12 @@ void wait_for_actor_states_d7_d8_then_link_model_sequence_or_start_global_fallba
             return;
         }
     }
-    if (D_0048AD90[0] & 0x8000000) {
+    if (gEventFlags[0] & 0x8000000) {
         t->act[0] = 2;
         t->act[1] = 1;
         t->act[2] = 0;
-        t->unkE = 0x88;
-        FIELD(t, s16, 0x10) = 0x41;
+        t->timer1 = 0x88;
+        t->timer2 = 0x41;
         select_linked_sequence_motion_with_signed_selector_and_zero_blend_arguments(t, 2);
     }
 }

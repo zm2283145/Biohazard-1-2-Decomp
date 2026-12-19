@@ -54,20 +54,22 @@ f32 Char_GetFloorDistance(ActorSaved *a, f32 *to);
 #endif
 
 /* Whether a target is fit for the NPC: 2 when it is gone, hidden or has a flag of 0x1E0, 1 when the NPC is frozen,
-   else 0. */
+   else 0.
+   File 2 only. */
 static s32 classify_actor_command_target_active_and_saved_link_policy_candidate(Npc *n, DrawObjFull *p) {
     if (p->active && p->visible) {
-        if (n->unkBA0 & 0x8000000) {
+        if (n->status & 0x8000000) {
             return 1;
         }
-        return (p->unkBA0 & 0x1E0) ? 2 : 0;
+        return (p->status & 0x1E0) ? 2 : 0;
     }
     return 2;
 }
 
-/* Returns 2 when the NPC is dead (flag 0x40), 1 when it is knocked down in a late action, and 0 otherwise. */
+/* Returns 2 when the NPC is dead (flag 0x40), 1 when it is knocked down in a late action, and 0 otherwise.
+   File 2 only. */
 s32 Npc_GetLifeState(DrawObjFull *n) {
-    s32 f = n->unkBA0;
+    s32 f = n->status;
 
     if (f & 0x40) {
         return 2;
@@ -84,7 +86,8 @@ s32 Npc_GetLifeState(DrawObjFull *n) {
 
 /* Restore sequence of an actor that goes back to its saved pose: puts it at the saved position and yaw, waits five
    frames, then waits until the floor under it is within 20 units (or the 0x08000000 flag is set), and ends by clearing
-   its work bytes. */
+   its work bytes.
+   File 2 only. */
 void tick_actor_saved_transform_restore_sequence_candidate(ActorSaved *a) {
     f32 distance;
 
@@ -152,10 +155,11 @@ void tick_actor_saved_transform_restore_sequence_candidate(ActorSaved *a) {
     }
 }
 
-/* Clears the actor's transient command flag and resets its pad state so that no button reads as pressed. */
+/* Clears the actor's transient command flag and resets its pad state so that no button reads as pressed.
+   File 2 only. */
 void clear_actor_transient_command_and_restore_saved_word_candidate(DrawObjFull *o) {
     *(u8 *)0x490108 = 0;
-    o->unkBA0 &= ~0x1000;
+    o->status &= ~0x1000;
     if (o->unkBD0) {
         o->unkBD0 = 0;
         o->ctrl.prev[0] = o->ctrl.cur;

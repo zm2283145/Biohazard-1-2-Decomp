@@ -17,7 +17,7 @@
 #include "motionm.h"
 
 extern s16 D_00249E28[];
-extern DrawObjFull D_00476DD0[];
+extern DrawObjFull gPlayers[];
 extern s8 D_0038AE14[];
 extern s8 D_0048BF88[];
 extern u8 D_0048C01D[];
@@ -37,7 +37,7 @@ void func_0063A420(void *o);
 void func_0063AAE0(void *o);
 void func_0063E180(DrawObjFull *o);
 void Char_ChangeVirusGauge(DrawObjFull *o, s32 amount, s8 mode);
-void func_006BC0C0(void);
+void show_virus_meter(void);
 void func_0063CA10(DrawObjFull *o);
 s32 func_00634500(DrawObjFull *o);
 void func_005A3A60(DrawObjFull *o);
@@ -99,7 +99,7 @@ typedef struct Pair {
 } Pair;
 
 extern Pair D_0024A610;
-extern u8 D_24B1D0;
+extern u8 gFrameStep;
 
 s32 animation_event_crosses_frame_candidate_00543460(void *o, s32 layer, f32 frame, f32 speed);
 void request_spatial_actor_sound_bank12(void *o, s32 a, s32 b);
@@ -111,7 +111,8 @@ void func_00710C80(s32 frame, CharActor *o, s32 kind, s32 second, f32 speed);
 /* Applies the hit this character took this frame: a fall into a pit kills it, a bleeding character loses reserve
    health, otherwise it takes the damage and reacts with action 3 (action 5 for strong hits). File 2 adds the virus
    gauge change and the extra effect bits.
-   match: the attacker tests are switches and the early returns are separate ifs. */
+   match: the attacker tests are switches and the early returns are separate ifs.
+   File 2 only. */
 void Char_TakePendingHit(DrawObjFull *o) {
     HitView *hit = (HitView *)o;
     s16 hp;
@@ -127,11 +128,11 @@ void Char_TakePendingHit(DrawObjFull *o) {
     hit->hitPending = 0;
     hit->syncFlags |= 1;
     if (o->type == 0 && hit->floorKind == 2 && hit->reaction == 9) {
-        o->unkBA0 |= 0x210000;
-        o->unk544 = 0;
-        o->unkBA0 |= 0x40;
+        o->status |= 0x210000;
+        o->hp = 0;
+        o->status |= 0x40;
         Char_DropHeldItems(o, 0);
-        o->unk54F = 0xA0;
+        o->motionKind = 0xA0;
         o->act[0] = 4;
         o->act[1] = 0;
         o->act[2] = 0;
@@ -141,10 +142,10 @@ void Char_TakePendingHit(DrawObjFull *o) {
         serialize_actor_state_message_candidate(o, 5);
         return;
     }
-    if (o->unkBA0 & 0x1008) {
+    if (o->status & 0x1008) {
         return;
     }
-    if (o->type == 1 && test_first_room_owner_by_session_mode(D_0048BF60.unk1D) == 0) {
+    if (o->type == 1 && test_first_room_owner_by_session_mode(gGame.playerNo) == 0) {
         return;
     }
     if (o->unkBD0 != 0 && hit->attackerKind == 0) {
@@ -165,7 +166,7 @@ void Char_TakePendingHit(DrawObjFull *o) {
     if (hit->reaction >= 0x10 && hit->reaction < 0x40) {
         hit->reaction = 0;
     }
-    if (o->unkBA0 & 0x20) {
+    if (o->status & 0x20) {
         if ((s16)hit->bleedHealth - D_00249E28[hit->hitStrength] <= 0) {
             hit->bleedHealth = 1;
         } else {
@@ -182,13 +183,15 @@ void Char_TakePendingHit(DrawObjFull *o) {
         hit->syncFlags |= 1;
         return;
     }
-    if (hit->attackerKind == 0 && is_locally_controlled_actor(o) == 1 && (D_00476DD0[hit->attackerSlot & 3].unkBA0 & 0x20)) {
-        func_0034B7D0(0x25, (u16)(((D_00476DD0[hit->attackerSlot].unkB98 & 0xF) << 12) | (D_00476DD0[hit->attackerSlot].unkBB4 & 0xFFF)), 0);
+    if (hit->attackerKind == 0 && is_locally_controlled_actor(o) == 1
+            && (gPlayers[hit->attackerSlot & 3].status & 0x20)) {
+        Log_EventRecordWithValues(0x25, (u16)(((gPlayers[hit->attackerSlot].character & 0xF) << 12)
+                | (gPlayers[hit->attackerSlot].npcModel & 0xFFF)), 0);
     }
-    if ((hit->hitFlags & 2) && !(o->unkBA0 & 0x10000000)) {
+    if ((hit->hitFlags & 2) && !(o->status & 0x10000000)) {
         set_actor_ba0_state_bit_and_initialize_mode_two_random_counters_candidate(o, 1);
     }
-    if ((hit->hitFlags & 4) && !(o->unkBA0 & 0x10000000) && Char_FindItemSlot(o, 0x1A2) == 0) {
+    if ((hit->hitFlags & 4) && !(o->status & 0x10000000) && Char_FindItemSlot(o, 0x1A2) == 0) {
         set_actor_ba0_state_bit_and_initialize_mode_two_random_counters_candidate(o, 2);
     }
     if (hit->effectBits & 1) {
@@ -200,15 +203,15 @@ void Char_TakePendingHit(DrawObjFull *o) {
         func_0068FCB0(o, 2);
     }
     if (hit->effectBits & 4) {
-        o->unkBA4 |= 8;
+        o->flags |= 8;
         func_0068FCB0(o, 0);
     }
     if (hit->damage < 0) {
         func_0068FCB0(o, 3);
     }
     o->unkC64 = 0;
-    o->unkAB8 = 0;
-    o->unkAD4 = 0;
+    o->doorPending = 0;
+    o->reactionPending = 0;
     if (is_locally_controlled_actor(o) == 1) {
         clear_gameplay_ui_owner_gate_and_close_candidate();
     }
@@ -216,23 +219,23 @@ void Char_TakePendingHit(DrawObjFull *o) {
         if (o->type == 0) {
             id = o->kind + 1;
         } else {
-            id = o->unkBB4 + 5;
+            id = o->npcModel + 5;
         }
         {
             /* match: compared through a local; read in the test itself, the branch's operands swap. */
-            u16 owner = D_003967D0[o->unkC7A].owner;
+            u16 owner = gRoomItems[o->pickUpItem].owner;
 
             if (owner != id) {
-                clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->unkC7A);
+                clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 2, o->pickUpItem);
             }
         }
     }
     if (o->type == 0 && o->act[0] == 1 && o->act[1] == 0x24) {
-        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 1, o->unkC7F);
-        remove_item_object_for_actor(o, 0, o->unkC7F);
+        clear_actor_action_latches_and_send_compact_sequenced_event_candidate(o, 1, o->useItem);
+        remove_item_object_for_actor(o, 0, o->useItem);
     }
     if (o->type == 0 && o->act[0] == 2 && o->act[1] == 0xB) {
-        o->unkBA0 |= 0x80000000;
+        o->status |= 0x80000000;
         func_00631C50(o);
     }
     func_0063A420(o);
@@ -243,7 +246,7 @@ void Char_TakePendingHit(DrawObjFull *o) {
     }
     if (disabled_feature_query_zero(0xAD) == 0) {
         if (is_locally_controlled_actor(o) == 1) {
-            func_006BC0C0();
+            show_virus_meter();
         }
     }
     func_0063CA10(o);
@@ -251,10 +254,10 @@ void Char_TakePendingHit(DrawObjFull *o) {
         if (is_locally_controlled_actor(o) == 1 && !(hit->hitFlags & 1)) {
             D_0038AE14[0] = 1;
         }
-        if (o->unkBA0 & 0x2000) {
+        if (o->status & 0x2000) {
             return;
         }
-        if (o->unkBA0 & 0x68) {
+        if (o->status & 0x68) {
             return;
         }
         if (func_00634500(o) != 0) {
@@ -267,7 +270,7 @@ void Char_TakePendingHit(DrawObjFull *o) {
         Char_SaveStart(o);
         memset(o->unkB1C, 0, sizeof(o->unkB1C));
     } else {
-        hp = o->unk544;
+        hp = o->hp;
         if (hit->damage > 0) {
             if (is_locally_controlled_actor(o) == 1) {
                 D_0038AE14[0] = 1;
@@ -279,13 +282,13 @@ void Char_TakePendingHit(DrawObjFull *o) {
             }
         }
         if (gate_actor_health_adjustment_and_refresh_remote_class_candidate(o, (s16)hit->damage, 0) != 0) {
-            o->unk544 = 0;
+            o->hp = 0;
             if (func_00634500(o) != 0) {
                 return;
             }
             func_005A3A60(o);
             if (hp > 1) {
-                o->unk544 = 1;
+                o->hp = 1;
             }
             o->act[0] = 3;
             o->act[1] = hit->reaction;
@@ -308,20 +311,21 @@ void Char_TakePendingHit(DrawObjFull *o) {
     }
     hit->syncFlags |= 1;
     if (is_session_submode_1_or_2() == 1 && o->type == 1) {
-        o->unkBA0 |= 0x80000;
+        o->status |= 0x80000;
         serialize_actor_state_message_candidate(o, 5);
-        o->unkBA0 &= ~0x80000;
+        o->status &= ~0x80000;
     }
 }
 
 /* Motion events of things of kind 0x2C (D_00718320): the sounds, attacks, effects and camera shakes of each motion as
-   its listed frames pass, then, while it lives, the sounds of motions 0x12D and 0x192 on its layers 3 to 5. */
+   its listed frames pass, then, while it lives, the sounds of motions 0x12D and 0x192 on its layers 3 to 5.
+   File 2 only. */
 void MotionEvents_007102B0(CharActor *t, f32 speed) {
-    switch ((u16)t->layers[0].frame) {
+    switch ((u16)t->layers[0].motion) {
     case 0x64:
     case 0x65:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xC8, t, 0x35, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x186, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0xC8, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0x186, t, 0x35, 2, speed);
         break;
     case 0x66:
         if (t->unk540 > t->unk542 / 2) {
@@ -333,24 +337,24 @@ void MotionEvents_007102B0(CharActor *t, f32 speed) {
             func_00710C80(0x8E, t, 1, 1, speed);
             crossing_gated_collision_flag_and_descriptor_update_candidate(0x9E, t, 0, 0x1F, speed);
         }
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x46, t, 0x35, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x9E, t, 1, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xD2, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0x46, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0x9E, t, 1, 0, speed);
+        Enemy_PlaySoundAtFrame(0xD2, t, 0x35, 2, speed);
         func_00710C10(0x9E, t, 0, speed);
         func_00710D60(0x9E, t, 0xC2, 0xC, speed);
         break;
     case 0x67:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x46, t, 0x35, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xA6, t, 0, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xD2, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0x46, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0xA6, t, 0, 0, speed);
+        Enemy_PlaySoundAtFrame(0xD2, t, 0x35, 2, speed);
         func_00710C10(0xA6, t, 0, speed);
         func_00710D60(0xA6, t, 0x92, 6, speed);
         break;
     case 0x68:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x30, t, 2, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x40, t, 0, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x4A, t, 2, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x54, t, 1, 0, speed);
+        Enemy_PlaySoundAtFrame(0x30, t, 2, 2, speed);
+        Enemy_PlaySoundAtFrame(0x40, t, 0, 0, speed);
+        Enemy_PlaySoundAtFrame(0x4A, t, 2, 2, speed);
+        Enemy_PlaySoundAtFrame(0x54, t, 1, 0, speed);
         func_00710C10(0x54, t, 0, speed);
         func_00710C10(0x40, t, 0, speed);
         func_00710D60(0x30, t, 0x92, 0x26, speed);
@@ -360,10 +364,10 @@ void MotionEvents_007102B0(CharActor *t, f32 speed) {
         func_00710D60(0x54, t, 0xC2, 0xC, speed);
         break;
     case 0x69:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x30, t, 2, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x40, t, 1, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x4A, t, 2, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x54, t, 0, 0, speed);
+        Enemy_PlaySoundAtFrame(0x30, t, 2, 2, speed);
+        Enemy_PlaySoundAtFrame(0x40, t, 1, 0, speed);
+        Enemy_PlaySoundAtFrame(0x4A, t, 2, 2, speed);
+        Enemy_PlaySoundAtFrame(0x54, t, 0, 0, speed);
         func_00710C10(0x40, t, 0, speed);
         func_00710C10(0x54, t, 0, speed);
         func_00710D60(0x30, t, 0x92, 0x26, speed);
@@ -374,91 +378,91 @@ void MotionEvents_007102B0(CharActor *t, f32 speed) {
         break;
     case 0x6A:
     case 0x6B:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x14, t, 0x12, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x64, t, 0x12, 0, speed);
+        Enemy_PlaySoundAtFrame(0x14, t, 0x12, 0, speed);
+        Enemy_PlaySoundAtFrame(0x64, t, 0x12, 0, speed);
         func_00710D60(0x14, t, 0xC2, 0, speed);
         break;
     case 0x6C:
     case 0x6D:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x34, t, 0x14, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x72, t, 0x14, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xC8, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0x34, t, 0x14, 0, speed);
+        Enemy_PlaySoundAtFrame(0x72, t, 0x14, 0, speed);
+        Enemy_PlaySoundAtFrame(0xC8, t, 0x35, 2, speed);
         func_00710D60(0x34, t, 0xC2, 0, speed);
         break;
     case 0x6E:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x12, t, 0x35, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x70, t, 0, 0, speed);
+        Enemy_PlaySoundAtFrame(0x12, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0x70, t, 0, 0, speed);
         func_00710C10(0x70, t, 0, speed);
         func_00710D60(0x70, t, 0x92, 6, speed);
         break;
     case 0x6F:
         func_00710C80(0, t, 2, 0, speed);
         func_00710C80(0, t, 2, 1, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x68, t, 4, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x7C, t, 4, 0, speed);
+        Enemy_PlaySoundAtFrame(0x68, t, 4, 0, speed);
+        Enemy_PlaySoundAtFrame(0x7C, t, 4, 0, speed);
         func_00710C10(0x68, t, 1, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x92, t, 0x11, 0, speed);
+        Enemy_PlaySoundAtFrame(0x92, t, 0x11, 0, speed);
         break;
     case 0x71:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x24, t, 1, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x64, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0x24, t, 1, 0, speed);
+        Enemy_PlaySoundAtFrame(0x64, t, 0x35, 2, speed);
         func_00710C10(0x24, t, 0, speed);
         func_00710D60(0x24, t, 0xC2, 0xC, speed);
         break;
     case 0x78:
     case 0x79:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(2, t, 0x33, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x6E, t, 9, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xC8, t, 8, 0, speed);
+        Enemy_PlaySoundAtFrame(2, t, 0x33, 2, speed);
+        Enemy_PlaySoundAtFrame(0x6E, t, 9, 0, speed);
+        Enemy_PlaySoundAtFrame(0xC8, t, 8, 0, speed);
         break;
     case 0x7A:
     case 0x7B:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(2, t, 0x33, 2, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x9C, t, 0x17, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xAE, t, 0xB, 0, speed);
+        Enemy_PlaySoundAtFrame(2, t, 0x33, 2, speed);
+        Enemy_PlaySoundAtFrame(0x9C, t, 0x17, 0, speed);
+        Enemy_PlaySoundAtFrame(0xAE, t, 0xB, 0, speed);
         func_00710C10(0xAE, t, 1, speed);
         func_00710D60(0xAE, t, 0x81, 0x1E, speed);
         func_00710D60(0xAE, t, 0x81, 0x22, speed);
         break;
     case 0x7C:
     case 0x7D:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1E, t, 0x16, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x6E, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0x1E, t, 0x16, 0, speed);
+        Enemy_PlaySoundAtFrame(0x6E, t, 0x35, 2, speed);
         break;
     case 0x7E:
     case 0x7F:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0xA, t, 0x12, 0, speed);
+        Enemy_PlaySoundAtFrame(0xA, t, 0x12, 0, speed);
         break;
     case 0x80:
     case 0x81:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(2, t, 0x37, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x1E, t, 0x11, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x3C, t, 0x11, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x5A, t, 0x11, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x6E, t, 0x11, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x82, t, 0x11, 0, speed);
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x92, t, 0x11, 0, speed);
+        Enemy_PlaySoundAtFrame(2, t, 0x37, 0, speed);
+        Enemy_PlaySoundAtFrame(0x1E, t, 0x11, 0, speed);
+        Enemy_PlaySoundAtFrame(0x3C, t, 0x11, 0, speed);
+        Enemy_PlaySoundAtFrame(0x5A, t, 0x11, 0, speed);
+        Enemy_PlaySoundAtFrame(0x6E, t, 0x11, 0, speed);
+        Enemy_PlaySoundAtFrame(0x82, t, 0x11, 0, speed);
+        Enemy_PlaySoundAtFrame(0x92, t, 0x11, 0, speed);
         break;
     case 0x82:
     case 0x83:
-        request_actor_sound_on_primary_animation_frame_crossing_candidate(0x5A, t, 0x35, 2, speed);
+        Enemy_PlaySoundAtFrame(0x5A, t, 0x35, 2, speed);
         break;
     }
 
     if (t->unk540 > 0) {
-        if ((u16)t->layers[3].frame == 0x12D) {
+        if ((u16)t->layers[3].motion == 0x12D) {
             if (animation_event_crosses_frame_candidate_00543460(t, 3, 34.0f, speed)) {
                 request_spatial_actor_sound_bank12(t, 0x13, 0);
             }
         }
-        if ((u16)t->layers[4].frame == 0x192) {
+        if ((u16)t->layers[4].motion == 0x192) {
             if (animation_event_crosses_frame_candidate_00543460(t, 4, 12.0f, speed)) {
                 request_spatial_actor_sound_bank12(t, 0x17, 0);
             } else if (animation_event_crosses_frame_candidate_00543460(t, 4, 26.0f, speed)) {
                 request_spatial_actor_sound_bank12(t, 0x17, 0);
             }
         }
-        if ((u16)t->layers[5].frame == 0x192) {
+        if ((u16)t->layers[5].motion == 0x192) {
             if (animation_event_crosses_frame_candidate_00543460(t, 5, 12.0f, speed)) {
                 request_spatial_actor_sound_bank12(t, 0x17, 0);
             } else if (animation_event_crosses_frame_candidate_00543460(t, 5, 26.0f, speed)) {
@@ -468,7 +472,8 @@ void MotionEvents_007102B0(CharActor *t, f32 speed) {
     }
 }
 
-/* Shakes the camera by entry idx of D_0024A610 when the thing's motion passes the frame. */
+/* Shakes the camera by entry idx of D_0024A610 when the thing's motion passes the frame.
+   File 2 only. */
 void func_00710C10(s32 frame, void *o, s32 idx, f32 speed) {
     Pair p;
 
@@ -479,7 +484,8 @@ void func_00710C10(s32 frame, void *o, s32 idx, f32 speed) {
 }
 
 /* Moves the first or second phase of the thing into its next mode when its motion passes the frame:
-   kinds 0 and 1 start mode 2 (when it was in mode 1), kind 2 starts mode 4. */
+   kinds 0 and 1 start mode 2 (when it was in mode 1), kind 2 starts mode 4.
+   File 2 only. */
 void func_00710C80(s32 frame, CharActor *o, s32 kind, s32 second, f32 speed) {
     Phase *p;
 
@@ -495,7 +501,7 @@ void func_00710C80(s32 frame, CharActor *o, s32 kind, s32 second, f32 speed) {
                     p->mode = 2;
                     p->step = 0;
                     p->sub = kind;
-                    p->timer = 0x78 / D_24B1D0;
+                    p->timer = 0x78 / gFrameStep;
                 }
             } else if (kind == 2) {
                 p->mode = 4;

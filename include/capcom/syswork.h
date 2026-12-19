@@ -56,7 +56,7 @@ typedef struct SysWork {
     /* 0x050 */ s32 curBuf;             /* frame buffer shown (0/1), flipped by the VBlank handler */
     /* 0x054 */ s32 flipAt;             /* VBlank count at which the pending flip happens */
     /* 0x058 */ s32 nextFlipAt;
-    /* 0x05C */ s32 vblanks;            /* VBlanks counted by VBlankHandler */
+    /* 0x05C */ s32 vblanks;            /* VBlanks counted by flPS2VSyncCallback */
     /* 0x060 */ s32 flipPending;
     /* 0x064 */ u8 unk064[0x3A0 - 0x064];
     /* 0x3A0 */ u32 bgColor;            /* 0xAARRGGBB, the clear colour (Gs_SetBgColor) */

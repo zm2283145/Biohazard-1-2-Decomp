@@ -3504,4 +3504,14 @@ clear_browser_base_url_scratch_buffer = 0x00575190; // type:func
 euc_string_to_sjis_in_place = 0x00575FC0; // type:func guess
 // src: BEHAVIOUR the netwk function this program calls (netwk.symbol_addrs.txt)
 Browser_InitHeap = 0x00574AF0; // type:func
+// src: BEHAVIOUR MH2's name, which a #define mapped to the symbol; the C and include/capcom/lobby_net.h now use the symbol's name (review-7, read-09b file item 1)
+SetSendCommand = 0x00558B10; // type:func
+// src: BEHAVIOUR MH2's name, which a #define mapped to the symbol; the C and include/capcom/lobby_net.h now use the symbol's name (review-7, read-09b file item 1)
+SetSendCommandLen = 0x00558CC0; // type:func
+// src: BEHAVIOUR MH2's name, which a #define mapped to the symbol; the C and include/capcom/lobby_net.h now use the symbol's name (review-7, read-09b file item 1)
+SetSendStringData = 0x00558D90; // type:func
+// src: BEHAVIOUR MH2's name, which a #define mapped to the symbol; the C and include/capcom/lobby_net.h now use the symbol's name (review-7, read-09b file item 1)
+Write_Socket = 0x00558F30; // type:func
+// src: MH1-SYM MH1 0x005E9350 (review-8: source and header call the list name)
+BsUrlSchemeGet = 0x00575AB0; // type:func
 D_0071D670 = 0x0071D670;

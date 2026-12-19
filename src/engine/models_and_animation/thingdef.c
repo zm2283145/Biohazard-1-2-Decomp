@@ -1,5 +1,7 @@
 /* BOTH GAMES | engine > models and animation > thingdef.c */
-/* A thing's entry in its type's table, and the room's sounds and reverb. */
+/* Two getters over a thing's entry in its kind's table (thing definition), then most of the file: the room's sounds
+   and reverb. They are set up from the room data, run once a frame, and ended when the player leaves the room. The
+   file name covers only the two getters; the sound code sits here because it follows them in the program. */
 #include "common.h"
 #include "enemy.h"
 #include "thing.h"
@@ -30,7 +32,7 @@ typedef struct RoomSound {
     u8 unk3A[2];
 } RoomSound;            /* 0x3C */
 
-extern RoomSound D_003938F0[4];
+extern RoomSound gRoomSounds[4];
 
 /* The sound work (pools.c's Work3941A0): the room's sounds and reverb. */
 typedef struct {
@@ -54,18 +56,21 @@ s32 flSndSetRev(u32 core, u32 mode, s32 depth, s32 delay, s32 feedback);
 void attenuate_spatial_sound_and_request(s32 bank, s32 id, s32 unused, f32 *pos, s32 k, s32 once, s32 flag);
 s32 copy_sound_source_position(void *obj, f32 *pos);
 
-/* Tells whether byte 6 of the actor's resource definition is set. */
-s32 test_actor_resource_byte6_nonzero(Thing *t) {
-    return D_00357500[t->kind].defs[t->def].unk6 != 0;
+/* Tells whether byte 6 of the actor's resource definition is set.
+   Both games. */
+s32 test_thing_def_flag_nonzero(Thing *t) {
+    return gThingKinds[t->kind].defs[t->def].unk6 != 0;
 }
 
-/* Returns the variant byte of the actor's resource definition. */
-s8 read_actor_resource_signed_byte7(Thing *t) {
-    return D_00357500[t->kind].defs[t->def].variant;
+/* Returns the variant byte of the actor's resource definition.
+   Both games. */
+s8 read_thing_variant_signed(Thing *t) {
+    return gThingKinds[t->kind].defs[t->def].variant;
 }
 
 /* Sets the room's up to four sounds up from the room data, and the reverb; hangs when a sound's kind has no function.
-   Returns 0. */
+   Returns 0.
+   Both games. */
 s32 init_room_sound_records_and_cue(void) {
     RoomSound *s;
     RoomSoundDef *d;
@@ -73,7 +78,7 @@ s32 init_room_sound_records_and_cue(void) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        s = &D_003938F0[i];
+        s = &gRoomSounds[i];
         d = &D_003941A0.amb[i];
         s->active = 0;
         s->unk4[3] = 0;
@@ -107,32 +112,35 @@ s32 init_room_sound_records_and_cue(void) {
     return 0;
 }
 
-/* Once a frame: runs the function of each of the room's sounds. */
+/* Once a frame: runs the function of each of the room's sounds.
+   Both games. */
 void service_active_room_sounds(void) {
     RoomSound *s;
     s32 i;
 
-    for (s = D_003938F0, i = 0; i < 4; i++, s++) {
+    for (s = gRoomSounds, i = 0; i < 4; i++, s++) {
         if (s->active != 0) {
             s->fn(s);
         }
     }
 }
 
-/* Clears one 0x3C-byte room sound work record. */
+/* Clears one 0x3C-byte room sound work record.
+   Both games. */
 void clear_one_room_sound_work_record(void *p) {
     memset(p, 0, sizeof(RoomSound));
 }
 
-/* Leaving the room: the sounds that don't loop play their end, then all are cleared. */
-void request_room_sound_variants_clear_pool(void) {
+/* Leaving the room: the sounds that don't loop play their end, then all are cleared.
+   File 1 only. */
+void end_room_sounds_and_clear(void) {
     f32 pos[4];
     s32 i;
     RoomSound *s;
     s32 k;
 
     for (i = 0; i < 4; i++) {
-        s = &D_003938F0[i];
+        s = &gRoomSounds[i];
         if (s->active != 0 && s->loop == 0) {
             k = s->kind;
             if (k == 0) {
@@ -150,30 +158,31 @@ void request_room_sound_variants_clear_pool(void) {
             }
         }
     }
-    memset(D_003938F0, 0, sizeof(D_003938F0));
+    memset(gRoomSounds, 0, sizeof(gRoomSounds));
 }
 
-/* Where an object is, by its type: the position of types 0-3 and 9, type 5's at 0x70; 0 (and zeros) for the rest. */
+/* Where an object is, by its type: the position of types 0-3 and 9, type 5's at 0x70; 0 (and zeros) for the rest.
+   Both games. */
 s32 copy_sound_source_position(void *obj, f32 *pos) {
     DrawObjFull *o = obj;
     s32 found = 1;
 
     switch (o->type) {
     case 0:
-        *(Vec3 *)pos = *(Vec3 *)o->unk38;
+        *(Vec3 *)pos = *(Vec3 *)o->pos;
         break;
     case 1:
-        *(Vec3 *)pos = *(Vec3 *)o->unk38;
+        *(Vec3 *)pos = *(Vec3 *)o->pos;
         break;
     case 2:
     case 3:
-        *(Vec3 *)pos = *(Vec3 *)o->unk38;
+        *(Vec3 *)pos = *(Vec3 *)o->pos;
         break;
     case 5:
         *(Vec3 *)pos = *(Vec3 *)((u8 *)o + 0x70);
         break;
     case 9:
-        *(Vec3 *)pos = *(Vec3 *)o->unk38;
+        *(Vec3 *)pos = *(Vec3 *)o->pos;
         break;
     case 4:
     case 6:

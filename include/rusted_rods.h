@@ -38,18 +38,18 @@ extern s32 D_0023A7F4[];
 extern void (*D_0023A808[1])(DrawObjFull *o);
 extern void (*D_0023A80C[1])(DrawObjFull *o);
 extern DrawObjFull *D_0023BE58;
-extern u8 D_0023BF7C;
+extern u8 gFrameStep;
 extern DrawObjFull *D_0023BF98;
 extern void (*D_006D5B70[])(Thing *t);
 extern u8 D_006D5B90[][8];
-extern RodsSpeed D_006F4DC0[];
+extern RodsSpeed gEnemySpeeds[];
 
 void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
 void initialize_unmarked_bank_tracks_from_slot_selected_six_byte_motion_record_candidate(DrawObjFull *o, s32 bank,
                                                                                          s32 slot, f32 start);
 void activate_actor_animation_track_banks(DrawObjFull *o);
-void func_0055F130(LandingFx *t);
-void func_0055F430(Thing *t);
+void RustedRods_SpawnLandingEffect(LandingFx *t);
+void RustedRods_SendActionOnline(Thing *t);
 s32 func_0055F500(DrawObjFull *o);
 void Thing_RotateVector(Thing *t, f32 *v, f32 *out);
 void spawn_surface_effect89(const f32 *at);

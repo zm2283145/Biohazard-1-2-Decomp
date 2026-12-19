@@ -29,14 +29,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `ItemSlot_Remove` | Removes item slot i: an owned one through ItemSlot_UseUp; else frees its room object and unk20 and clears the slot |
 | `Combine_MergeStacks` | Combine kind: two stacks of one item become one (a filled first, the rest left in b); 1, or 2 when b is emptied and removed |
 | `Combine_ChangeRemove` | Combine kind: a becomes item arg and b is removed (2) |
-| `ItemSlot_TypeInfo` | Slot e's item type (the empty one, D_00716980[0x80], for none) |
+| `ItemSlot_TypeInfo` | Slot e's item type (the empty one, gItemInfo[0x80], for none) |
 | `consume_matching_primary_inventory` | Uses one of the item the actor holds in its four hand slots when the item can be used up, and tells the others |
 | `destroy_first_matching_inventory_content` | Takes the first copy of an item out of an actor's inventory, tells the others and frees its slot |
 | `transform_resource_to_template_half` | Turns an item slot into the item named in its type when its type allows it; returns 1 if it did |
 | `replace_depleted_owned_resource` | Turns a used-up item into its replacement item with a full count, plays a sound and returns 1 |
 | `remove_resource_id_and_regroup_auxiliary_list_candidate` | Takes id out of bank's list of 8 resource ids and regroups the rest by kind (4 kinds, at most 12 kept) |
 | `regroup_active_auxiliary_resource_list_and_return_count_candidate` | Regroups bank's 8 resource ids by kind (kinds 3 down to 0, at most 12) and returns how many there are |
-| `Item_AppendOwnedToBank` | Appends eligible owned item ids from extra into bank's 8-slot list and regroups them by category |
+| `Item_AppendOwnedToBank` |  |
 
 ### [inventory.c](inventory.c)
 
@@ -60,7 +60,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `get_content_property_zero_scaled` | The same for the unsigned property at 0, over 100; 0.5 for ids out of range |
 | `get_content_property_unsigned_half_two` | Returns the halfword at 2 of the property record of an item type, found from the item id (ids of 10000 and up map to 500 plus the last two digits) |
 | `get_content_property_unsigned_half_four` | Returns the halfword at 4 of the property record of an item type, found from the item id (ids of 10000 and up map to 500 plus the last two digits) |
-| `get_content_property_signed_half_six` | Returns a content's signed property at 6 in D_00716100, over 100 (ids from 10000 up map to 500 + id % 100); 0 for ids out of range |
+| `get_content_property_signed_half_six` | Returns a content's signed property at 6 in gItemTypeProps, over 100 (ids from 10000 up map to 500 + id % 100); 0 for ids out of range |
 | `route_resource_operation_message_with_xyz_candidate` | In an online session, sends a type 9 message with an item slot, two operation bytes and a position |
 | `dispatch_routed_resource_operation` | In an online session, runs the item operation (use, transform, remove, convert) for the player the message names |
 | `remove_type3200_and_route_operation_four_candidate` | Frees an item slot if it holds a type 0x3200 item and passes operation 4 on for it |
@@ -89,8 +89,8 @@ Drafts that do not match the game yet: `consume_or_transform_resource_by_templat
 | `func_00588340` | Moves up to a given amount from one item slot to another within the second slot's capacity; returns 0, 1, or 3 when the source is used up |
 | `func_00588F90` | Uses the item once: some turn into another item, some count down and go when empty |
 | `func_00589150` | Takes a carried item away for good, counting it for the player when it is the counted one |
-| `func_00589890` | Returns unk2 of the D_00716100 entry for an item id (ids from 10000 on use 500 plus their last two digits); 0 when the id has none |
-| `func_00589920` | Returns unk4 of the D_00716100 entry for an item id (ids from 10000 on use 500 plus their last two digits); 0 when the id has none |
+| `func_00589890` | Returns unk2 of the gItemTypeProps entry for an item id (ids from 10000 on use 500 plus their last two digits); 0 when the id has none |
+| `func_00589920` | Returns unk4 of the gItemTypeProps entry for an item id (ids from 10000 on use 500 plus their last two digits); 0 when the id has none |
 | `func_0058A4D0` | The point in front of the actor where an item is put down, on the floor there |
 | `func_0058A5D0` | Puts a used item 0xA0, 0x2B02 or 0x2CF4 down in the room at a point, turned into its placed form (File 1's convert_item_3201_to_3200, with three items) |
 | `f2_func_0058A9A0` | Sets off a placed item 0xA1: its sound, flash and light, once |
@@ -108,7 +108,7 @@ Drafts that do not match the game yet: `consume_or_transform_resource_by_templat
 | `func_005870F0` | Whether the character can use an item, for the three that are limited by what lies in its room: 0xA0 while there are under ten 0xA1, 0x2B02 under ten 0x2B01 ... |
 | `func_005871D0` | Returns 1 |
 | `func_005877E0` | Changes an item slot into the given item (setting its count to 5 for item 0x72); returns 1 when the item is valid |
-| `func_00588650` | Places a room item on its owner (a player, or the one func_00651300 finds), 90 above it, and makes it an area |
+| `func_00588650` | Places a room item on its owner (a player, or the one Npc_FindByModel finds), 90 above it, and makes it an area |
 | `destroy_first_matching_inventory_content` | Takes the first copy of an item out of an actor's inventory, tells the others and frees its slot |
 | `get_resource_template_signed_byte` | Returns a byte of an in-use item slot's type, or -1 when the slot is not usable |
 | `func_0058A920` | When the slot holds item 0xA1, tells the others (operation 6) and runs f2_func_0058A9A0 on it |

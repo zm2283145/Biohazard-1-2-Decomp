@@ -80,12 +80,12 @@ typedef struct {
     u8 unkDC8[0x10E0 - 0xDC8];
 } PlayerDB0;
 
-extern DrawObjFull D_00476DD0[8];   /* the players */
+extern DrawObjFull gPlayers[8];   /* the players */
 extern u32 D_0023BE14;              /* characters in the game */
 extern u8 D_00718B40[0x980];
 extern u8 D_0023BF78[2];
 extern s32 D_00718AC0[2][0x10];
-extern Work7194C0 D_007194C0;
+extern Work7194C0 gTalkWork;
 extern Pair16 D_00717B20[0x3E8];
 extern s32 D_0023BF74;
 extern s32 D_0023BF70;
@@ -97,7 +97,8 @@ void zero_scene_auxiliary_sixteen_record_pool(void);
 
 /* NOT USED BY FILE 2: its own is in game/talk/speech/speech_2_f2.c. */
 /* Task for a spoken line: waits its delay, shows the line and holds it for its time; ends early when the speaker
-   display is switched off. */
+   display is switched off.
+   File 1 only. */
 void tick_spk_text_task(SpkTask *t) {
     if (D_0048BF9A[0] == 0 || D_0048BF7E[0] != 0) {
         remove_text_bank_messages(VER(0, t->unkE), t->unk12);
@@ -120,22 +121,23 @@ void tick_spk_text_task(SpkTask *t) {
         }
         break;
     case 2:
-        func_005436F0(t);
+        Task_Free(t);
         break;
     }
 }
 
-/* Clears the scene's work tables and each player's counters. */
+/* Clears the scene's work tables and each player's counters.
+   File 1 only. */
 void func_00685280(void) {
     s32 i;
     PlayerDB0 *p;
     u32 cnt;
     u32 n;
 
-    memset(&D_007194C0, 0, sizeof(D_007194C0));
+    memset(&gTalkWork, 0, sizeof(gTalkWork));
     zero_scene_auxiliary_sixteen_record_pool();
     for (i = 31; i >= 0; i--) {
-        D_007194C0.unkE4[i] = -1;
+        gTalkWork.unkE4[i] = -1;
     }
     for (i = 0; i < 1000; i++) {
         D_00717B20[i].a = -1;
@@ -145,7 +147,7 @@ void func_00685280(void) {
     D_0023BF74 = 0;
     D_0023BF70 = 0;
     for (n = 0; n < cnt; n++) {
-        p = &((PlayerDB0 *)D_00476DD0)[n];
+        p = &((PlayerDB0 *)gPlayers)[n];
         p->unkDB4 = 0;
         p->unkDB8 = 0;
         p->unkDBC = 0;
@@ -161,7 +163,8 @@ void func_00685280(void) {
     }
 }
 
-/* The same without clearing D_007194C0. */
+/* The same without clearing gTalkWork.
+   File 1 only. */
 void reset_scene_auxiliary_work_pools(void) {
     s32 i;
     PlayerDB0 *p;
@@ -170,7 +173,7 @@ void reset_scene_auxiliary_work_pools(void) {
 
     zero_scene_auxiliary_sixteen_record_pool();
     for (i = 31; i >= 0; i--) {
-        D_007194C0.unkE4[i] = -1;
+        gTalkWork.unkE4[i] = -1;
     }
     for (i = 0; i < 1000; i++) {
         D_00717B20[i].a = -1;
@@ -180,7 +183,7 @@ void reset_scene_auxiliary_work_pools(void) {
     D_0023BF74 = 0;
     D_0023BF70 = 0;
     for (n = 0; n < cnt; n++) {
-        p = &((PlayerDB0 *)D_00476DD0)[n];
+        p = &((PlayerDB0 *)gPlayers)[n];
         p->unkDB4 = 0;
         p->unkDB8 = 0;
         p->unkDBC = 0;
@@ -196,7 +199,8 @@ void reset_scene_auxiliary_work_pools(void) {
     }
 }
 
-/* Clears the scene's auxiliary pool of sixteen records and its two lists. */
+/* Clears the scene's auxiliary pool of sixteen records and its two lists.
+   Both games. */
 void zero_scene_auxiliary_sixteen_record_pool(void) {
     s32 i;
     s32 j;
@@ -210,12 +214,14 @@ void zero_scene_auxiliary_sixteen_record_pool(void) {
     }
 }
 
-/* Copies the speaker key at 0x7195A4 to the one the history functions use. */
+/* Copies the speaker key at 0x7195A4 to the one the history functions use.
+   Both games. */
 void copy_selected_spk_history_key_into_pending_category_three_candidate(void) {
     D_00719590[0] = D_007195A4[0];
 }
 
-/* Counts one more use in the selected speaker's history, up to 9999. */
+/* Counts one more use in the selected speaker's history, up to 9999.
+   Both games. */
 void increment_selected_spk_history_counter(void) {
     s16 *e = find_or_claim_first_free_spk_history(D_00719590[0]);
 
@@ -228,7 +234,8 @@ void increment_selected_spk_history_counter(void) {
 }
 
 /* Removes the queued messages of every line of entry n of text bank 0 or 1, or (mode 2) of the one line the id
-   resolves to. */
+   resolves to.
+   Both games. */
 void remove_text_bank_messages(s32 mode, s32 n) {
     u8 *pack;
     PackEntry *table;
@@ -258,7 +265,8 @@ void remove_text_bank_messages(s32 mode, s32 n) {
 }
 
 /* Queues every line of entry d->n of text bank 0 or 1, one gap below the last, or (mode 2) the one line the id
-   resolves to; returns the entry's table of line offsets. */
+   resolves to; returns the entry's table of line offsets.
+   Both games. */
 s32 *draw_text_bank_entries(TextDraw *d, s32 layer) {
     u8 *pack;
     PackEntry *table;

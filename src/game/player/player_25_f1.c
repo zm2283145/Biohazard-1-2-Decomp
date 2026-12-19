@@ -44,10 +44,10 @@ typedef struct {
     u8 pad0[0x140];
     s8 heightClass;
 } HitView;
-extern ActionWeaponRow D_006E5940[];
-extern s16 D_003967F4[][0x1E];
+extern ActionWeaponRow gWeapons[];
+extern s16 gRoomItemCount[][0x1E];
 void Char_SaveStart(DrawObjFull *o);
-s32 is_idle(void);
+s32 is_session_offline(void);
 
 /* A custom actor's record: its id and the table indexes of its health, size and speed bands. */
 typedef struct {
@@ -94,7 +94,7 @@ extern CustomRecord D_00358F00[];
 extern HealthBand D_006E6C10[];
 extern f32 D_0023AE68[];
 extern f32 D_006E6BD0[];
-extern CustomIdRow D_006E2490[];
+extern CustomIdRow gNpcModelTable[];
 u16 random_number(s32 n);
 f32 plFCVFcurveInterpolateHermite(f32 t, f32 p0, f32 t0, f32 m0, f32 p1, f32 t1, f32 m1);
 
@@ -117,7 +117,7 @@ void *memset(void *p, s32 c, u32 n);
 
 extern s16 D_0023BF0C;
 extern s8 D_0048BF88[];
-extern u8 D_0048BF7D[];
+extern u8 gGamePlayerNo[];
 
 /* The player members that object.h does not name. */
 typedef struct {
@@ -125,7 +125,7 @@ typedef struct {
     s32 unk194;
 } PlayerFrameView;
 
-void remove_actor_room_owner_by_session_mode(u8 player);
+void announce_player_left_room(s32 player);
 void ItemSlot_ClearReservations(u8 p);
 void reset_room_grid_object_request_state(u8 id);
 s32 RoomObj_FindUnder(u8 *area, f32 *pos);
@@ -133,11 +133,11 @@ void decrement_room_grid_object_capacity(u8 id);
 void Char_DropHeldItems(DrawObjFull *o, s32 a);
 void Char_Recover(DrawObjFull *o, s32 what);
 s32 is_locally_controlled_actor(DrawObjFull *o);
-void request_room_owner_by_session_mode(u8 player);
+void announce_own_player_left_room(s32 player);
 void send_local_player_actor_full_or_auxiliary_state_event_candidate(DrawObjFull *o, s32 what);
 
 extern u8 D_00477A80[][0x10E0];
-extern u32 D_006E6C70[];
+extern u32 gVirusMax[];
 /* The play record: distance moved and frames spent in each condition. */
 typedef struct {
     s32 dist;           /* 0x00 */
@@ -149,8 +149,8 @@ typedef struct {
     s32 status2;        /* 0x28 */
 } PlayRecord;
 
-extern DrawObjFull D_00476DD0[];
-extern PlayRecord D_00389650;
+extern DrawObjFull gPlayers[];
+extern PlayRecord gScoreRecords;
 void Zone_CheckFloorSwitches(void *o);
 void remap_actor_substate_after_surface_type_change_candidate(void *o);
 void Char_UpdateHeldItem(void *o);
@@ -177,8 +177,8 @@ extern u8 D_0048C02B[];
 
 void func_001AF000(s32 kind, u8 *buf, s32 a, s32 size);
 s16 find_resource_id(s32 id);
-void *func_00620280(void *at, u8 list, s8 where);
-void initialize_render_work_resource_and_unit_parameters(void *p, s16 kind);
+Obj250L *Effect_Alloc(Obj250L *at, u8 list, s8 where);
+void Effect_ResetScaleAndColour(Obj250L *e, s16 model);
 
 /* One member of each player's 0x10E0-byte record, as an array over the players. */
 typedef struct {
@@ -200,7 +200,7 @@ extern SlotHalf D_00476FB2[];
 extern SlotByte D_00477DC0[];
 extern SlotHalf D_00477E5A[];
 extern SlotValue D_00477E5C[];
-void func_006ACE70(u16 a, u8 b, u8 c);
+void show_item_notice_lines(u16 a, u8 b, u8 c);
 
 void actor_6bda50_command_state_four_noop(Npc *n);
 void classify_command_admission(Npc *n);
@@ -225,6 +225,7 @@ s32 func_0069C4C0(s32 a, s32 b);
 
 #ifdef NON_MATCHING   /* 1 word differs: after the first switch the original jumps to a shared return-0 with a nop, mine fills the delay slot with the return-0 load */
 
+/* File 1 only. */
 s32 is_motion_resource_node_layout_compatible_candidate(Thing *t, s64 slot) {
     MotionSlots *set = t->motions[0];
     s16 *m;
@@ -238,7 +239,7 @@ s32 is_motion_resource_node_layout_compatible_candidate(Thing *t, s64 slot) {
     if (t->type != 1 && t->type != 0) {
         return 0;
     }
-    if (t->unk54D == 1) {
+    if (t->form == 1) {
         switch (m[1]) {
         case 0x16:
         case 0x49:
@@ -254,8 +255,11 @@ s32 is_motion_resource_node_layout_compatible_candidate(Thing *t, s64 slot) {
     return 0;
 }
 #endif
-#ifdef NON_MATCHING   /* 3 of 59 words: the original keeps the step result in v0 across the restore call. It matches when restore_model_node_track_ids_from_kind_table is a static function of this file, so it belongs in that function's unit (src/shared/game/thingmot.c) */
+#ifdef NON_MATCHING   /* 3 of 59 words: the original keeps the step result in v0 across the restore call. It matches
+when restore_model_node_track_ids_from_kind_table is a static function of this file, so it belongs in that function's
+unit */
 
+/* File 1 only. */
 s8 advance_actor_motion_with_temporary_node_track_ids_candidate(f32 tick, DrawObjFull *o) {
     u8 *set = o->motions[0];
     s32 i;
@@ -278,9 +282,10 @@ s8 advance_actor_motion_with_temporary_node_track_ids_candidate(f32 tick, DrawOb
 #endif
 
 /* Replaces the pending hit reaction of some hit classes with a fixed action (a fall, a recoil or a stagger), returning
-   1 when it did; class 0x28 just clears the health. */
+   1 when it did; class 0x28 just clears the health.
+   File 1 only. */
 s32 override_hit_reaction(DrawObjFull *o) {
-    switch (o->unk54F) {
+    switch (o->motionKind) {
     case 0xB:
         if (o->act[1] == 0x47) {
             ((HitView *)o)->heightClass = 2;
@@ -325,7 +330,7 @@ s32 override_hit_reaction(DrawObjFull *o) {
         }
         break;
     case 0x28:
-        o->unk544 = 0;
+        o->hp = 0;
         return 1;
     case 0x1A:
         o->act[0] = 3;
@@ -339,22 +344,23 @@ s32 override_hit_reaction(DrawObjFull *o) {
 }
 
 /* While in action 5, presses the 0x440 buttons for a computer-controlled partner, and when the held item's row allows
-   it sets the 0x80 bit of unkCDD and returns 1. */
+   it sets the 0x80 bit of unkCDD and returns 1.
+   File 1 only. */
 s32 ready_held_item_use(DrawObjFull *o) {
     s32 item;
 
     if (o->act[0] != 5) {
         return 0;
     }
-    if (!(o->unkBA4 & 0x800000)) {
+    if (!(o->flags & 0x800000)) {
         return 0;
     }
-    if (o->type == 0 && is_idle() == 1 && o->isNpc != 0 && (o->unkBA4 & 0x800000)) {
+    if (o->type == 0 && is_session_offline() == 1 && o->isNpc != 0 && (o->flags & 0x800000)) {
         o->ctrl.cur |= 0x440;
     }
     if (o->ctrl.cur & 0x440) {
-        item = o->unkC7C;
-        if (item != 0 && (D_006E5940[(u16)o->unkCA8].flags & 0x800) && D_003967F4[(u8)item][0] != 0) {
+        item = o->handItem;
+        if (item != 0 && (gWeapons[(u16)o->weaponKind].flags & 0x800) && gRoomItemCount[(u8)item][0] != 0) {
             *(s8 *)&o->unkCDD |= ~0x7F;   /* match: the original loads the byte signed */
             return 1;
         }
@@ -363,7 +369,8 @@ s32 ready_held_item_use(DrawObjFull *o) {
 }
 #ifdef NON_MATCHING   /* 35 words (the original keeps the element addresses of both vectors in saved registers); next: try pointer locals for the three components */
 
-/* Moves a point from one position toward another along a smooth curve: elapsed over total time picks the fraction along the line between them. */
+/* Moves a point from one position toward another along a smooth curve: elapsed over total time picks the fraction along the line between them.
+   File 1 only. */
 void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 total) {
     f32 delta[3];
     f32 progress;
@@ -389,7 +396,8 @@ void interpolate_position_smooth(f32 *out, f32 *from, f32 *to, f32 elapsed, f32 
 }
 #endif
 
-/* Prepares an alignment target at the given radius from the contact point, facing the contact normal's direction; with a tolerance it refuses (returning 0) when the actor's heading is farther than that from the opposite direction. */
+/* Prepares an alignment target at the given radius from the contact point, facing the contact normal's direction; with a tolerance it refuses (returning 0) when the actor's heading is farther than that from the opposite direction.
+   File 1 only. */
 s32 prepare_contact_alignment(DrawObjFull *o, s32 tolerance, f32 radius) {
     AlignView *v = (AlignView *)o;
     s32 zero[3];
@@ -398,21 +406,22 @@ s32 prepare_contact_alignment(DrawObjFull *o, s32 tolerance, f32 radius) {
     zero[0] = 0;
     zero[1] = 0;
     zero[2] = 0;
-    yaw = func_346C50((f32 *)zero, o->unk534);
+    yaw = func_346C50((f32 *)zero, o->probeNormal);
     if ((s16)tolerance != 0) {
         if (!(flAbs((f32)(s16)(o->unk92 - ((s16)yaw + 0x8000))) <= (f32)tolerance)) {
             return 0;
         }
     }
-    v->target[0] = o->unk528[0] + radius * func_3400C0(yaw);
-    v->target[2] = o->unk528[2] + radius * func_340100(yaw);
-    v->target[1] = o->unk38[1];
+    v->target[0] = o->probeHit[0] + radius * func_3400C0(yaw);
+    v->target[2] = o->probeHit[2] + radius * func_340100(yaw);
+    v->target[1] = o->pos[1];
     v->targetYaw = (s16)yaw + 0x8000;
     return 1;
 }
 #ifdef NON_MATCHING   /* 78 words (the original keeps five saved registers for the record walk and the table rows); next: try the table rows as pointers advanced with the record */
 
-/* Gives an NPC with a custom id its health, modifiers, size and speeds from the record of its id: the health is drawn at random from the record's band. */
+/* Gives an NPC with a custom id its health, modifiers, size and speeds from the record of its id: the health is drawn at random from the record's band.
+   File 1 only. */
 void initialize_custom_actor(DrawObjFull *o) {
     CustomView *v = (CustomView *)o;
     CustomRecord *rec = D_00358F00;
@@ -422,16 +431,16 @@ void initialize_custom_actor(DrawObjFull *o) {
     CustomIdRow *row;
     f32 size;
 
-    if (o->unkBB4 != 0) {
-        id = o->unkBB4 - 1;
+    if (o->npcModel != 0) {
+        id = o->npcModel - 1;
         while (rec->id != 0x3E7 && rec->id != id) {
             rec++;
         }
         lo = D_006E6C10[rec->healthBand & 7].lo;
         hi = D_006E6C10[rec->healthBand & 7].hi;
-        row = &D_006E2490[id];
-        o->unk546 = lo + random_number(0) % (hi - lo + 1);
-        o->unk544 = (f32)o->unk546 * D_0023AE68[rec->healthFraction & 7];
+        row = &gNpcModelTable[id];
+        o->maxHp = lo + random_number(0) % (hi - lo + 1);
+        o->hp = (f32)o->maxHp * D_0023AE68[rec->healthFraction & 7];
         v->unkBBE = rec->flagByte;
         v->unkBC0 = D_006E6BD0[rec->speedBand & 7];
         v->unkBC4 = rec->turnRate;
@@ -439,72 +448,73 @@ void initialize_custom_actor(DrawObjFull *o) {
         v->unkB9A = row->byte3;
         v->unkAA8 = row->value;
         size = row->size;
-        o->unkB4[2] = size;
-        o->unkB4[1] = size;
-        o->unkB4[0] = size;
+        o->scale[2] = size;
+        o->scale[1] = size;
+        o->scale[0] = size;
     }
 }
 #endif
 
-/* Takes a player out of play: releases its room ownership and held grid object, then starts its down action (dropping its held items), and announces the state when the player is local. */
+/* Takes a player out of play: releases its room ownership and held grid object, then starts its down action (dropping its held items), and announces the state when the player is local.
+   File 1 only. */
 void func_00637ED0(DrawObjFull *o) {
     u8 area;
 
     if (is_locally_controlled_actor(o) == 0) {
-        remove_actor_room_owner_by_session_mode(o->kind);
+        announce_player_left_room(o->kind);
         ItemSlot_ClearReservations(o->kind);
-        if (o->unk54F == 8) {
+        if (o->motionKind == 8) {
             s32 held = o->unkCB0;
             if (held != 0) {
-                u8 me = D_0048BF7D[0];
+                u8 me = gGamePlayerNo[0];
                 u8 *slot = D_00477A80[me];
                 if ((u8)held == *slot) {
                     *slot = 0;
                 }
                 reset_room_grid_object_request_state(o->unkCB0);
                 o->unkCB0 = 0;
-                o->unkBA0 &= ~0x04000000;
+                o->status &= ~0x04000000;
             }
         }
-        if (o->unkBA0 & 0x4000) {
-            o->unkBA0 &= ~0x4000;
+        if (o->status & 0x4000) {
+            o->status &= ~0x4000;
             o->unkCB0 = 0;
-            if (o->unk1E2 == D_00306590.unk1C) {
-                if (RoomObj_FindUnder(&area, o->unk38) != 0) {
+            if (o->room == gOptions.room) {
+                if (RoomObj_FindUnder(&area, o->pos) != 0) {
                     decrement_room_grid_object_capacity(area);
                 }
             }
         }
     }
-    if (!(o->unkBA0 & 4)) {
-        o->unkBA0 &= ~0x18;
+    if (!(o->status & 4)) {
+        o->status &= ~0x18;
         Char_Recover(o, 5);
-        o->unkBA0 &= ~0x80;
-        o->unkBA0 |= 0x40000020;
-        o->unkBA0 |= 4;
-        o->unkBAC = D_006E6C70[o->unkB98];
+        o->status &= ~0x80;
+        o->status |= 0x40000020;
+        o->status |= 4;
+        o->virus = gVirusMax[o->character];
         if (is_locally_controlled_actor(o) == 0) {
             Char_DropHeldItems(o, 1);
         }
-        if (o->unk1E2 == D_00306590.unk1C) {
-            if (o->unkBA4 & 0x100) {
+        if (o->room == gOptions.room) {
+            if (o->flags & 0x100) {
                 Char_DropHeldItems(o, 0);
-                o->unk54F = 0xA0;
+                o->motionKind = 0xA0;
                 o->act[0] = 4;
                 o->act[1] = 0;
                 o->act[2] = 0;
                 o->act[3] = 0;
                 Char_SaveStart(o);
             } else {
-                o->unkBA0 |= 0x1000;
+                o->status |= 0x1000;
                 Char_DropHeldItems(o, 0);
-                o->unk54F = 0xA0;
+                o->motionKind = 0xA0;
                 o->act[0] = 4;
                 o->act[1] = 8;
                 o->act[2] = 0;
                 o->act[3] = 0;
                 Char_SaveStart(o);
-                o->unkBA0 |= 0x1000;
+                o->status |= 0x1000;
             }
         } else {
             switch (o->act[0]) {
@@ -524,7 +534,7 @@ void func_00637ED0(DrawObjFull *o) {
                 case 11:
                 case 21:
                     Char_DropHeldItems(o, 0);
-                    o->unk54F = 0xA0;
+                    o->motionKind = 0xA0;
                     o->act[0] = 4;
                     o->act[1] = 0;
                     o->act[2] = 0;
@@ -532,57 +542,58 @@ void func_00637ED0(DrawObjFull *o) {
                     Char_SaveStart(o);
                     break;
                 default:
-                    o->unkBA0 |= 0x1000;
+                    o->status |= 0x1000;
                     Char_DropHeldItems(o, 0);
-                    o->unk54F = 0xA0;
+                    o->motionKind = 0xA0;
                     o->act[0] = 4;
                     o->act[1] = 8;
                     o->act[2] = 0;
                     o->act[3] = 0;
                     Char_SaveStart(o);
-                    o->unkBA0 |= 0x1000;
+                    o->status |= 0x1000;
                     break;
                 }
                 break;
             case 4:
                 break;
             default:
-                o->unkBA0 |= 0x1000;
+                o->status |= 0x1000;
                 Char_DropHeldItems(o, 0);
-                o->unk54F = 0xA0;
+                o->motionKind = 0xA0;
                 o->act[0] = 4;
                 o->act[1] = 8;
                 o->act[2] = 0;
                 o->act[3] = 0;
                 Char_SaveStart(o);
-                o->unkBA0 |= 0x1000;
+                o->status |= 0x1000;
                 break;
             }
         }
         if (is_locally_controlled_actor(o) == 1) {
-            request_room_owner_by_session_mode(o->kind);
+            announce_own_player_left_room(o->kind);
             send_local_player_actor_full_or_auxiliary_state_event_candidate(o, 1);
             send_local_player_actor_full_or_auxiliary_state_event_candidate(o, 7);
         }
     }
 }
 
-/* Clears the transient per-frame fields of a player (draw flags, held item slot, item action, hit counters), gives it a shadow unless the room has none, wipes a remote player's controls, then runs its step, displacement and matrix updates. */
+/* Clears the transient per-frame fields of a player (draw flags, held item slot, item action, hit counters), gives it a shadow unless the room has none, wipes a remote player's controls, then runs its step, displacement and matrix updates.
+   File 1 only. */
 void reset_player_frame_and_step(DrawObjFull *o) {
     D_0023BF0C = 0;
-    o->unk190 = 0x1FFFF;
+    o->collMask = 0x1FFFF;
     ((PlayerFrameView *)o)->unk194 = 0;
-    o->unkC82 = 0;
-    o->unkD92 = 0;
+    o->usedSlot = 0;
+    o->itemEvents = 0;
     o->unkB9D[1] = 0;
-    o->unk54A = 0;
-    o->unkBDC[0] = 0;
-    o->unkBDC[1] = 0;
+    o->moveFlags = 0;
+    o->headAngleSet[0] = 0;
+    o->headAngleSet[1] = 0;
     if (D_0048BF88[0] == 0) {
-        o->unk553 = 1;
+        o->castsShadow = 1;
     }
     if (is_session_submode_1_or_2() == 1) {
-        if (o->type == 0 && o->kind != D_0048BF7D[0]) {
+        if (o->type == 0 && o->kind != gGamePlayerNo[0]) {
             memset(&o->ctrl, 0, 0x30);
         }
     }
@@ -593,32 +604,33 @@ void reset_player_frame_and_step(DrawObjFull *o) {
 }
 
 /* Once a frame, after the players' update: their motions, and the play record.
-   match: the head calls with one argument rely on the 1 left in a1 by the act[0] test, as in the original. */
+   match: the head calls with one argument rely on the 1 left in a1 by the act[0] test, as in the original.
+   File 1 only. */
 void postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_candidate(void) {
     DrawObjFull *p;
     f32 h;
     u32 i;
 
     for (i = 0; i < 8; i++) {
-        p = &D_00476DD0[i];
+        p = &gPlayers[i];
         if (p->active == 0) {
             continue;
         }
-        if (is_idle() == 1) {
-            D_0048BF60.unk1D = p->kind;
+        if (is_session_offline() == 1) {
+            gGame.playerNo = p->kind;
         }
-        p->unkBA4 &= ~0x80;
-        if (p->unkBA0 & 0x80000000) {
+        p->flags &= ~0x80;
+        if (p->status & 0x80000000) {
             Char_UpdateHeldItem(p);
         }
-        if (p->unk1E2 != D_00306590.unk1C) {
+        if (p->room != gOptions.room) {
             continue;
         }
         Zone_CheckFloorSwitches(p);
         remap_actor_substate_after_surface_type_change_candidate(p);
         if (p->type == 0) {
-            if (p->act[0] == 1 && !(p->unkBA0 & 0x80)) {
-                switch (p->unk54F) {
+            if (p->act[0] == 1 && !(p->status & 0x80)) {
+                switch (p->motionKind) {
                 case 0:
                     if (p->act[1] != 0) {
                         Char_ReadHeadTurn(p);
@@ -632,7 +644,7 @@ void postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_ca
                     Char_UpdateHeadLook(p, 1);
                     break;
                 case 2:
-                    switch (p->unk520) {
+                    switch (p->motion) {
                     case 0x2011:
                     case 0x2014:
                         Char_ReadHeadTurn(p);
@@ -651,48 +663,49 @@ void postprocess_eight_actor_slots_room_motion_state_and_authority_statistics_ca
             }
         }
         Char_UpdateFace(p);
-        if (is_locally_controlled_actor(p) == 1 && !(p->unkBA0 & 4)) {
-            D_00389650.dist += flAbs(*(f32 *)&p->unk4E4[2]);
-            if (p->unkBA0 & 1) {
-                D_00389650.status1++;
-            } else if (p->unkBA0 & 2) {
-                D_00389650.status2++;
+        if (is_locally_controlled_actor(p) == 1 && !(p->status & 4)) {
+            gScoreRecords.dist += flAbs(*(f32 *)&p->unk4E4[2]);
+            if (p->status & 1) {
+                gScoreRecords.status1++;
+            } else if (p->status & 2) {
+                gScoreRecords.status2++;
             } else {
-                h = (f32)p->unk544 / (f32)(p->unk546 >= p->unk544 ? p->unk546 : p->unk544);
+                h = (f32)p->hp / (f32)(p->maxHp >= p->hp ? p->maxHp : p->hp);
                 if (h >= 0.75f) {
-                    D_00389650.fine++;
+                    gScoreRecords.fine++;
                 } else if (h >= 0.5f) {
-                    D_00389650.caution++;
+                    gScoreRecords.caution++;
                 } else if (h >= 0.25f) {
-                    D_00389650.caution++;
+                    gScoreRecords.caution++;
                 } else {
-                    D_00389650.danger++;
+                    gScoreRecords.danger++;
                 }
             }
         }
     }
-    if (is_idle() == 1) {
-        D_0048BF60.unk1D = 0;
+    if (is_session_offline() == 1) {
+        gGame.playerNo = 0;
     }
 }
 
-/* Uses the held item when the use animation reaches its event frame, then ends the action early once the item stack is full or its use is done. */
+/* Uses the held item when the use animation reaches its event frame, then ends the action early once the item stack is full or its use is done.
+   File 1 only. */
 void advance_item_use_phase_a(DrawObjFull *o, ItemSlot *it, s8 nextAct) {
     MotionView *v = (MotionView *)o;
 
     if (animation_event_crosses_frame_candidate_00543460(o, 1, v->unk20C, 1.0f) != 0) {
-        switch (Char_UseItem(o, 0, it->index, o->unkC84[o->unkC83], 1)) {
+        switch (Char_UseItem(o, 0, it->index, o->items[o->unkC83], 1)) {
         case 3:
             o->act[3] = 0xFF;
             break;
         }
     }
-    tick_actor_animation_tracks_candidate(o, o->unkBA8);
+    tick_actor_animation_tracks_candidate(o, o->motionSpeed);
     if (v->unk211 & 0x40) {
-        if (it->unk24 == ItemSlot_GetInfo(it->index)->max || o->act[3] == 0xFF) {
+        if (it->count == ItemSlot_GetInfo(it->index)->max || o->act[3] == 0xFF) {
             o->act[3] = 0xFF;
             o->act[2] = nextAct;
-        } else if (o->kind == D_0048BF60.unk1D && !(o->ctrl.cur & 0x800)) {
+        } else if (o->kind == gGame.playerNo && !(o->ctrl.cur & 0x800)) {
             o->act[3] = 0xFF;
             o->act[2] = nextAct;
             return;   /* match: the original leaves this arm through its own jump */
@@ -701,7 +714,8 @@ void advance_item_use_phase_a(DrawObjFull *o, ItemSlot *it, s8 nextAct) {
 }
 
 /* Copies the actor's position into its matrix when it is in action 1, substate 0xF, and rebuilds its up-direction
-   alignment. */
+   alignment.
+   File 1 only. */
 void refresh_scripted_actor_up_alignment_and_commit_local_world_motion(Thing *t) {
     if (t->act[0] == 1 && t->act[1] == 0xF) {
         t->mtx[12] = t->pos[0];
@@ -713,16 +727,17 @@ void refresh_scripted_actor_up_alignment_and_commit_local_world_motion(Thing *t)
 }
 
 /* Offline, applies a resource notice; online, sends our own player's notices to the others and, when the link is idle
-   and the other player is in the same room, keeps the value in that player's record for 150 frames. */
+   and the other player is in the same room, keeps the value in that player's record for 150 frames.
+   File 1 only. */
 void route_or_apply_selected_actor_resource_notification_and_peer_cache(s32 actor, s32 other, s32 id, s32 value,
                                                                           s32 extra) {
     u8 m[8];
 
     if (is_session_submode_1_or_2() == 0) {
-        func_006ACE70(id, actor, extra);
+        show_item_notice_lines(id, actor, extra);
         return;
     }
-    if (actor == D_0048BF7D[0]) {
+    if (actor == gGamePlayerNo[0]) {
         m[0] = 0xD;
         m[1] = 8;
         *(s16 *)&m[4] = id;
@@ -730,7 +745,7 @@ void route_or_apply_selected_actor_resource_notification_and_peer_cache(s32 acto
         m[2] = 0;
         m[3] = other;
         func_001AF000(actor + 1, m, 0, 4);
-        if (is_idle() == 1) {
+        if (is_session_offline() == 1) {
             if (D_00477DC0[other].v != 0 && D_00476FB2[actor].v == D_00476FB2[other].v) {
                 D_00477E5A[other].v = 0x96;
                 D_00477E5C[other].v = value;
@@ -739,19 +754,21 @@ void route_or_apply_selected_actor_resource_notification_and_peer_cache(s32 acto
     }
 }
 
-/* Sends a type-1 member state notice for our player. */
+/* Sends a type-1 member state notice for our player.
+   File 1 only. */
 void route_registry_member_state_type_one_notice(void) {
     u8 m[8];
 
     m[0] = 1;
     m[1] = 8;
-    m[2] = D_0048BF7D[0];
+    m[2] = gGamePlayerNo[0];
     m[3] = 0;
-    m[4] = D_0048BF7D[0];
+    m[4] = gGamePlayerNo[0];
     func_001AF000(6, m, 0, 4);
 }
 
-/* Sets one member's bit in the session mask. */
+/* Sets one member's bit in the session mask.
+   File 1 only. */
 void mark_member_bit(u8 *p) {
     u16 bit = 1 << p[4];
 
@@ -759,23 +776,25 @@ void mark_member_bit(u8 *p) {
     D_0048C02B[0] |= bit;
 }
 
-/* Creates a render work item for an effect resource id and returns it, or NULL when the resource is not found. */
+/* Creates a render work item for an effect resource id and returns it, or NULL when the resource is not found.
+   File 1 only. */
 void *allocate_render_work(s16 id) {
     void *r;
     s16 k = find_resource_id(id);
 
     if (k != -1) {
-        if ((r = func_00620280(NULL, 0, 1)) != NULL) {
-            initialize_render_work_resource_and_unit_parameters(r, k);
+        if ((r = Effect_Alloc(NULL, 0, 1)) != NULL) {
+            Effect_ResetScaleAndColour(r, k);
         }
         return r;
     }
     return NULL;
 }
 
-/* Runs the handler for the NPC's current command state, then its common updates. */
+/* Runs the handler for the NPC's current command state, then its common updates.
+   File 1 only. */
 void dispatch_actor_6bda50_eight_command_states_and_common_post_steps_candidate(Npc *n) {
-    switch (n->unkFCF) {
+    switch (n->state) {
     case 0:
         initialize_command_state_one(n);
         break;
@@ -808,7 +827,8 @@ void dispatch_actor_6bda50_eight_command_states_and_common_post_steps_candidate(
 }
 
 /* Runs the NPC's script phases while it lives; when it is hurt or dead, sets its state, zeroes its health and
-   sends the change. */
+   sends the change.
+   File 1 only. */
 void classify_command_admission(Npc *n) {
     s32 life = Npc_GetLifeState(n);
 
@@ -818,17 +838,18 @@ void classify_command_admission(Npc *n) {
         return;
     }
     if (life == 1) {
-        n->unkFCF = 3;
+        n->state = 3;
     } else {
-        n->unkFCF = 4;
-        n->unk544 = 0;
+        n->state = 4;
+        n->hp = 0;
         publish_zero_actor_transition_payload_candidate(n->slot);
     }
     pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(n, 0);
 }
 
 /* While the gate byte is 0, mode 0 rolls the relocation timers and mode 1 runs func_0069C4C0; returns the result, or
-   0. */
+   0.
+   File 1 only. */
 s32 dispatch_record_relocation_queries_when_auxiliary_gate_zero_candidate(s32 a, s32 b, s32 gate, s32 mode) {
     s32 ret = 0;
     s32 m = mode & 0xFF;
