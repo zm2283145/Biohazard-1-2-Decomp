@@ -46,7 +46,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `AddHealthBand` | Adds the health band to a status class: nothing under 2 percent, then 3, 6 or 9 from 2, 20 and 50 percent |
-| `pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate` |  |
+| `pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate` | Packs the actor's counter class (thresholds 300 and 700), health class (thresholds 2, 20 and 50) and status bits into one value |
 
 ### [conditions_f2.c](conditions_f2.c)
 

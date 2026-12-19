@@ -659,10 +659,10 @@ extern char D_0056C0D0[];
 #define ATTRACT_ADX1 D_0055FC80
 #endif
 
+/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Attract mode: plays the two demo movies in turn, each with its own sound, then goes back to the intro. It is sub 1
    in File 1 and sub 2 in File 2; both games compile this copy.
    File 1 only. */
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* match: File 2: 5 instructions differ (the registers after unregister_render_callback in step 3), so File 2 still
    links
    its assembly. */

@@ -32,10 +32,10 @@ void QueenLeech_ChooseStep(Thing *t);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 s32 QueenLeech_YieldToRoomOwner(Thing *t);
 
+/* NOT USED BY FILE 2: its own is in game/enemies/queen_leech/queen_leech_helpers_f2.c. */
 /* Starts a motion with a blend of the given length from a frame (a motion that is playing already plays on) and
    turns its tracks on.
    File 1 only. */
-/* NOT USED BY FILE 2: its own is in game/enemies/queen_leech/queen_leech_helpers_f2.c. */
 /* match: the empty loop is the original's. */
 void QueenLeech_StartMotion(Thing *t, s32 motion, u32 blend, f32 start) {
     for (D_0023BF94 = 0; D_0023BF94 < t->anims->per; D_0023BF94++) {

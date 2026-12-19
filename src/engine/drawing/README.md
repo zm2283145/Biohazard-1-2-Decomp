@@ -151,7 +151,7 @@ Drafts that do not match the game yet: `Backdrop_UpdateColour`.
 | `build_view_matrix` | The view matrix from the camera |
 | `Camera_SendToRenderer` | Hands the camera to the renderer |
 | `AdxDelete__Fv` | Clears the effect work and starts the in-game screen's per-frame work: registers its render callbacks and resets the user interface |
-| `Model_GetSkinWorkArea` |  |
+| `Model_GetSkinWorkArea` | The glow pass n's 8 KiB of the work area (0xFF: the current pass); 0 past 8 |
 | `Camera_SetFixedView` | A fixed camera (D_00358B90 looking at D_00358B9C) |
 | `Character_QueueHeldItemParts` | Queues what a character holds (held + 4) for sorted drawing: each part with a packet group, placed by the bone of the character that anim->alphaXf names for it |
 | `reset_texture_matrix` | Resets the texture matrix (render state 0x19) to the identity |

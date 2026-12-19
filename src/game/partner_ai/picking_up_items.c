@@ -625,11 +625,10 @@ s32 find_weapon_taking_ammo(DrawObjFull *obj, u8 item, u8 *ammo, u8 *at) {
 /* File 1 only. */
 static inline u16 U16Val(u16 v) { return v; }
 
-/* The partner takes item (at 0) or combines it with at: from the floor or from the player who
-   holds it (unkD92 says which, for the others online). */
-/* NOT USED BY FILE 2: its own is not finished yet.
-   File 1 only. */
 /* NOT USED BY FILE 2: its own is not finished yet. */
+/* The partner takes item (at 0) or combines it with at: from the floor or from the player who
+   holds it (unkD92 says which, for the others online).
+   File 1 only. */
 /* match: the result is an s8 (callers cast it anyway), the owner is read through U16Val (a load before the item's other
    reads), and Log_EventRecordWithValues takes its second argument as u16. */
 s8 acquire_or_replace_single_inventory_item(DrawObjFull *obj, u8 item, u8 at) {

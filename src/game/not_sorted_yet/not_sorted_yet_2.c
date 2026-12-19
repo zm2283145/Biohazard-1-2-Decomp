@@ -840,7 +840,6 @@ void dispatch_ce_four_motion_indexed_surface(DrawObjFull *o, f32 speed) {
 }
 #endif
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c.
    File 1 only. */
 void tick_FB7_two_point_approach_using_substate_six_candidate(DrawObjFull *o) {
@@ -989,7 +988,6 @@ void tick_FB7_six_interaction_request_and_substate_completion_candidate(DrawObjF
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c.
    File 1 only. */
 void tick_FB7_seven_reverse_point_approach_then_face_away_candidate(DrawObjFull *o) {
@@ -1304,7 +1302,6 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c.
    File 1 only. */
 void tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_candidate(DrawObjFull *o) {
@@ -1367,7 +1364,6 @@ void tick_FB7_thirteen_align_explicit_command_yaw_and_clear_acknowledgement_cand
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c.
    File 1 only. */
 void tick_FB7_fifteen_classify_command_yaw_then_point_steer_substate_six_candidate(DrawObjFull *o) {
@@ -1887,7 +1883,6 @@ void service_deferred_actor_cleanup_and_sixteen_scripted_interactions_candidate(
 
 #pragma pop
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_41_f2.c. */
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_41_f2.c.
    File 1 only. */
 void apply_model_style_override_and_advance_interaction_records_candidate(void) {
@@ -2042,7 +2037,6 @@ void Zone_RunPeriodicEffect(ZoneTask *t) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c. */
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_f2.c.
    File 1 only. */
 void func_005A9D20(void) {

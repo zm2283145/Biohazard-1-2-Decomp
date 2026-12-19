@@ -277,7 +277,7 @@ void Angle_Ease(s16 *out, s16 *v, s16 *to, f32 a, f32 b);
    instead, within +-0x2000. File 2 aims that way at the target for our player too while button 0x800 is held,
    easing toward it (from the model's bone 0x84C to the thing's bone 0x551, 80 lower for weapons with flag
    0x1000000).
-   File 2 only. */
+   Both games. */
 #ifdef VERSION_F2
 void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth) {
     f32 from[3];
@@ -355,9 +355,6 @@ void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth
     }
 }
 #else
-/* NOT USED BY FILE 2: its own is in game/player/player_38_f2.c. */
-/* NOT USED BY FILE 2: its own is in game/player/player_38_f2.c.
-   File 1 only. */
 void update_local_actor_resource_pose_pitch_candidate(DrawObjFull *o, s32 smooth) {
     s16 angle[4];
 

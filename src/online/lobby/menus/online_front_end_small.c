@@ -2593,7 +2593,6 @@ s32 input_pressed(s32 mask) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is in online/lobby/menus/menu_input_f2.c. */
 /* NOT USED BY FILE 2: its own is in online/lobby/menus/menu_input_f2.c.
    File 1 only. */
 s32 test_requested_held_menu_input_mask(s32 arg0) {
@@ -5616,7 +5615,6 @@ void create_modal_with_payload(s32 kind, s32 arg, s32 obj) {
 
 void update_modal_choice_cursor(s8 *);
 
-/* NOT USED BY FILE 2: its own is in online/lobby/menus/screen_widgets_f2.c. */
 /* NOT USED BY FILE 2: its own is in online/lobby/menus/screen_widgets_f2.c.
    File 1 only. */
 void create_two_modal_choice_cursor_callbacks(s32 owner, s32 kind, s32 obj) {
@@ -5760,7 +5758,6 @@ void release_overlay_callback_record(void *);
 extern u16 D_005DF1B0[];
 extern u8 D_008B90AC[];
 
-/* NOT USED BY FILE 2: its own is in online/lobby/rooms_and_floors/room_header_f2.c. */
 /* NOT USED BY FILE 2: its own is in online/lobby/rooms_and_floors/room_header_f2.c.
    File 1 only. */
 void draw_header_label(u8 *obj) {

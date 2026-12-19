@@ -1396,13 +1396,12 @@ typedef struct {
 } DrawObjByte;
 extern DrawObjByte D_00476FB2[];
 
+/* NOT USED BY FILE 2: its own is in offline_mode/item_request_f2.c. */
 /* (Offline, standing in for the server) an item request from player to, of the kind in the message (1 reserve an
    item, 2 release it, 3 to 6 the room grid object's claims and counts), answered with
-   send_item_request_reply (1 yes, 2 no); with c, ours is only granted when func_00821C30 says. */
-void func_00821D60(ForwardMsg *f, s32 to, s32 c);
-/* NOT USED BY FILE 2: its own is in offline_mode/item_request_f2.c. */
-/* NOT USED BY FILE 2: its own is in offline_mode/item_request_f2.c.
+   send_item_request_reply (1 yes, 2 no); with c, ours is only granted when func_00821C30 says.
    File 1 only. */
+void func_00821D60(ForwardMsg *f, s32 to, s32 c);
 void func_00821D60(ForwardMsg *f, s32 to, s32 c) {
     s32 r;
     s32 kind;

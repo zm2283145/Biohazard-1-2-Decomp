@@ -503,7 +503,6 @@ void actor_action_one_state20_motion204d(DrawObjFull *o) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is in game/player/player_47_f2.c. */
 /* NOT USED BY FILE 2: its own is in game/player/player_47_f2.c.
    File 1 only. */
 void actor_action_one_states21_22_motion(DrawObjFull *o) {

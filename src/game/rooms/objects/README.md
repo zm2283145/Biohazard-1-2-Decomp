@@ -204,7 +204,7 @@ Drafts that do not match the game yet: `test_room_grid_object_direction_against_
 | `get_room_grid_object_type_primary_request_threshold_candidate` | Returns the request threshold of a room grid object's type |
 | `get_room_grid_object_type_signed_parameter4_candidate` | Returns the fourth parameter of a room grid object's type |
 | `get_room_grid_object_type_param5` | Returns the fifth parameter of a room grid object's type |
-| `set_actor_room_grid_object_approach_coordinate_and_facing_candidate` |  |
+| `set_actor_room_grid_object_approach_coordinate_and_facing_candidate` | Sets where an actor stands, and the heading it takes, to go through a room grid object, by the side it faces |
 
 ### [objects_13_f2.c](objects_13_f2.c)
 

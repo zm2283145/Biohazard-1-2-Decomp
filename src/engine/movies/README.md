@@ -29,7 +29,7 @@ Built into SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 o
 | `Movie_PlayOpening` |  |
 | `Movie_FindMessageMovieId` | The AFS file id of this scenario's message movie name (-1: none; scenario 6: 0) |
 | `Movie_QueueContinue` | Queue the continue movie |
-| `Movie_PlayMessageMovies` |  |
+| `Movie_PlayMessageMovies` | Play the movies of the messages being shown ("&lt;text>_&lt;text>_&lt;speaker>"; kind 0x63: the continue movie); none found stops the player |
 | `Movie_StopPlayback` | Tells the movie player to stop; the player stays loaded (Movie_Destroy removes it) |
 | `Movie_Destroy` | Stops and destroys the player |
 | `update_movie` | Every frame while a movie plays: shows its next frame and runs the player's state (counts frames that fail, and destroys the player after 300 of them or when ... |

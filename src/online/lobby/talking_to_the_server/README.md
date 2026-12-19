@@ -27,7 +27,7 @@ Built into NETWK.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or 
 | `func_00597570` | One frame of a notice dialogue over the title picture: after 10 frames it waits for the player to accept it (is_confirm_pressed) or to cancel it |
 | `func_00598B80` | One frame of the connection error message: after 20 frames it puts up the dialogue box and shows the message for the error code in D_0031F86F (-2, -3, -5 and ... |
 | `Value` |  |
-| `func_00591AE0` |  |
+| `func_00591AE0` | Draws count sprite definitions, shifting each down by dy and trimming one pixel off the right texture edge |
 
 ### [cnf_work_f2.c](cnf_work_f2.c)
 

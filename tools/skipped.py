@@ -18,10 +18,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import csource  # noqa: E402
 import folders  # noqa: E402
+import game_lines  # noqa: E402
 import todo  # noqa: E402
 import where  # noqa: E402
 
-MARK = re.compile(r"/\* NOT USED BY FILE [12]: [^\n]* \*/\n")
+# A skip note can be the function's only comment. game_lines then ends it with the game that uses this copy.
+MARK = re.compile(r"/\* NOT USED BY FILE [12]: [^\n]*?(?:\n   File [12] only\.)? \*/\n")
 
 SHOWN = 10
 
@@ -60,8 +62,21 @@ def marked(path, text, lines):
     """The file's text with the lines above its functions, and no others."""
     text = MARK.sub("", text)
     places = []
+    rows = text.split("\n")
     for f in csource.parse(path, text).functions:
-        places += [(above(text, f.start), line) for name, line in lines if name == f.name]
+        for name, line in lines:
+            if name != f.name:
+                continue
+            at = above(text, f.start)
+            # Keep the skip note above the description, including when a compiler note separates it from the code.
+            block = game_lines.comment_above(rows, text.count("\n", 0, f.start), name)
+            if block:
+                start = sum(len(row) + 1 for row in rows[:block[0]])
+                at = min(at, start)
+            if not block or game_lines.TRICK_NOTE.match(rows[block[0]].strip()):
+                other = "f1" if line.startswith("/* NOT USED BY FILE 2:") else "f2"
+                line = "\n".join(game_lines.ended([line.rstrip()], game_lines.SAYS[other,])) + "\n"
+            places.append((at, line))
     for at, line in sorted(set(places), reverse=True):
         text = text[:at] + line + text[at:]
     return text

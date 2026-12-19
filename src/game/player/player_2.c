@@ -830,10 +830,9 @@ void set_actor_flag400_and_reset_motion_candidate(DrawObjFull *o) {
     Char_DropHeldItems(o, 0);
 }
 
-/* Sets a state flag on the actor for mode 1, or for mode 2 starts a random-length countdown and an effect, once. */
-/* NOT USED BY FILE 2: its own is in game/player/player_45_f2.c.
-   File 1 only. */
 /* NOT USED BY FILE 2: its own is in game/player/player_45_f2.c. */
+/* Sets a state flag on the actor for mode 1, or for mode 2 starts a random-length countdown and an effect, once.
+   File 1 only. */
 /* match: each range bound is written out as its own ternary (the original evaluates the low bound twice), the
    remainder is a u16. */
 void set_actor_ba0_state_bit_and_initialize_mode_two_random_counters_candidate(DrawObjFull *o, s32 mode) {

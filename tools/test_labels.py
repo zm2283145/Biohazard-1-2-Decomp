@@ -16,6 +16,7 @@ import csource  # noqa: E402
 import game_lines  # noqa: E402
 import name_lines  # noqa: E402
 import signs  # noqa: E402
+import skipped  # noqa: E402
 
 BOTH, ONE, TWO = {"f1", "f2"}, {"f1"}, {"f2"}
 
@@ -57,6 +58,27 @@ class GameLines(unittest.TestCase):
         text = "/* NOT USED BY FILE 2: its own is in x_f2.c. */\nvoid a(void) {\n}\n"
         out = games_of(text, {"a": ONE})
         self.assertEqual(out, "/* NOT USED BY FILE 2: its own is in x_f2.c.\n   File 1 only. */\nvoid a(void) {\n}\n")
+
+    def test_skip_note_and_game_line_can_be_regenerated_together(self):
+        note = "/* NOT USED BY FILE 2: its own is in x_f2.c. */\n"
+        tagged = "/* NOT USED BY FILE 2: its own is in x_f2.c.\n   File 1 only. */\n"
+        code = "void a(void) {\n}\n"
+        description = "/* Does it.\n   File 1 only. */\n"
+        match = "/* match: keep this loop. */\n"
+
+        def mark(text):
+            return skipped.marked("src/game/test.c", text, [("a", note)])
+
+        for before, expected in ((note + tagged + code, tagged + code),
+                                 (description + note + match + code, note + description + match + code)):
+            self.assertEqual(mark(before), expected)
+            self.assertEqual(games_of(expected, {"a": ONE}), expected)
+            self.assertEqual(mark(expected), expected)
+
+    def test_description_before_own_prototype(self):
+        text = "/* Takes an item.\n   File 1 only. */\nvoid take(int n);\n"
+        self.assertEqual(signs.says(text, len(text), "take"), "Takes an item")
+        self.assertEqual(signs.says(text, len(text), "drop"), "")
 
     def test_the_line_is_not_a_description(self):
         text = "void a(void) {\n}\n\n/* Does it. */\nvoid b(void) {\n}\n"

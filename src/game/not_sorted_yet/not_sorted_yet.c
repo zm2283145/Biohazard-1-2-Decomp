@@ -1446,7 +1446,6 @@ void set_flag60_for_record_owner(Job *j) {
     Job_Clear(j);
 }
 
-/* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_31_f2.c. */
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_31_f2.c.
    File 1 only. */
 void dispatch_ce_three_motion_indexed_surface(DrawObjFull *o, f32 speed) {

@@ -41,6 +41,11 @@ def says(text, at, name=None):
     above = text[:at].rstrip()
     while above.rsplit("\n", 1)[-1].lstrip().startswith("//"):
         above = above[:above.rfind("\n") + 1].rstrip()
+    # Some functions have their own prototype between the description and the definition.
+    if name and above.endswith(");"):
+        before, _, prototype = above.rpartition("\n")
+        if re.fullmatch(rf"[\w \t*]+\b{re.escape(name)}\s*\([^;{{}}]*\);", prototype):
+            above = before.rstrip()
     start = above.rfind("/*")
     if not above.endswith("*/") or start < 0 or SIGN.match(above[start:] + "\n"):
         return ""

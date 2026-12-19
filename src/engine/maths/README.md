@@ -72,7 +72,7 @@ Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or 
 
 | Function | What it does |
 |---|---|
-| `func_00346C50` |  |
+| `func_00346C50` | The heading (0x10000 a turn) from a to b, in the x-z plane |
 | `Angle_SinEighthTurns` | sin of an angle in eighths of a turn (a \* pi / 4 radians) |
 | `func_00346DE0` | The angles from one character to another |
 | `get_angles_between_bones` | The angles from one character's bone to another's (their positions while they have no bones) |

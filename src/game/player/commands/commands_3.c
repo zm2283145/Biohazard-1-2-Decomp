@@ -128,7 +128,6 @@ void Npc_SetState(Npc *n, s8 s) {
    (0xBA0 & 0x80000), 0 yes. */
 static s32 classify_actor_command_target_active_and_saved_link_policy_candidate(Npc *n, DrawObjFull *p);
 
-/* NOT USED BY FILE 2: its own is in game/player/commands/commands_f2.c. */
 /* NOT USED BY FILE 2: its own is in game/player/commands/commands_f2.c.
    File 1 only. */
 static s32 classify_actor_command_target_active_and_saved_link_policy_candidate(Npc *n, DrawObjFull *p) {

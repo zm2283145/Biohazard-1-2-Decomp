@@ -28,10 +28,10 @@ Built into GAME.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is fo
 | Function | What it does |
 |---|---|
 | `TestBit` | The same test as BIT through a word pointer: the event conditions use one form for the items' flags and the other for the scene flags |
-| `test_event_condition` |  |
+| `test_event_condition` | Whether one of event e's two conditions holds now: always (0), an item held by this player (2, 7, 12), a scene flag (3, 4, 13, 14), a flag bank bit (5), the ... |
 | `alloc_record_node` | Takes a free node, clears it and adds it to the end of the log; NULL when none is free |
-| `drop_low_level_records` |  |
-| `log_event_record` |  |
+| `drop_low_level_records` | Makes room in the log: raises the dropped level by one (up to 9) and releases every record at or below it, the lowest levels first |
+| `log_event_record` | Logs event id at the time played so far, at level 9 |
 | `Log_EventRecordWithValues` | Logs event id now with two values, unless the log already dropped its level |
 | `award_scenario_event` | Marks event e done and adds its points to the score |
 | `func_0034B260` | Once a frame: the scenario's events whose two conditions hold now, awarded once |
