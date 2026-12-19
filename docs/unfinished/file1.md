@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-751 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+750 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -499,7 +499,6 @@ The scripts that run a room's events.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `script_op_arm_type33_records_in_two_pools` | `game` 00661F20 | 109 | [scripts_f1.c](../../src/game/scripts/scripts_f1.c) | Its name says: script op arm type33 records in two pools |
 | `script_op_room_event_flag_trigger_candidate` | `game` 0065E1B0 | 125 | [scripts_2.c](../../src/game/scripts/scripts_2.c) | Its name says: script op room event flag trigger |
 | `func_006D0150` | `game` 006D0150 | 132 | [scripts_11_f1.c](../../src/game/scripts/scripts_11_f1.c) | Calls Enemy\_FindFirstPlayerInPlay, func\_006D36F0, func\_006D3980 |
 | `func_006D0840` | `game` 006D0840 | 141 | [scripts_2.c](../../src/game/scripts/scripts_2.c) | Called by func\_006D03B0, func\_006D11C0, func\_006D2160. Calls Enemy\_IsRunByThisMachine, func\_00604690 |

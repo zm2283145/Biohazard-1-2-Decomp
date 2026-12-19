@@ -3114,7 +3114,7 @@ game	00661930	191	Scr_IfPlayerTest	C	634640 65AAF0
 game	00661C30	107	Scr_SetFlagWhenInZone	C	634640 5AC010 5403E0
 game	00661DE0	41	script_op_condition_selected_actor_room	C	65AAF0
 game	00661E90	35	script_op_condition_selected_actor	C	65AAF0
-game	00661F20	109	script_op_arm_type33_records_in_two_pools	left	
+game	00661F20	109	script_op_arm_type33_records_in_two_pools	C	
 game	006620E0	50	script_op_disarm_type33_records	C	
 game	006621B0	54	script_op_set_armed_type33_toggle	C	
 game	00662290	60	script_op_arm_type35_records	C	

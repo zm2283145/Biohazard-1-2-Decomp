@@ -1,5 +1,5 @@
 {
-  "inputs": "6b4ed7ea15a634e9bc1a0d00b7cda0e24b36f4ca2f3d5f75974ad13a37700942",
+  "inputs": "630bb66da14ea056a906a882f2c4d89cfb2b921cb12d087cd1aacabe2f00a11f",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "94e89c772751dce4689552106ee52b45752ed591b1215af6f665979cb2d3da5c",
-    "audit": "741030ca420af775b12dcce6890f6ce68f75a5aa2c67370259350e2acb25e07c",
+    "report": "b2885694305f2e3c631ed0cad465b31c0cc241479e64324b93c8891c1daaf0a1",
+    "audit": "e782e746afde310dc21d56501d8794377dca0e8158f0d1806c9412b8578b8fec",
     "tables": {
       "main": [
         {
@@ -41080,6 +41080,12 @@
           "size": 4
         },
         {
+          "source": "src/game/enemies/common/animation_speeds.c",
+          "section": ".data",
+          "address": 7294400,
+          "size": 384
+        },
+        {
           "source": "src/game/weapons/damage_tables_f1.c",
           "section": ".data",
           "address": 7294784,
@@ -41090,6 +41096,24 @@
           "section": ".data",
           "address": 7298752,
           "size": 3968
+        },
+        {
+          "source": "src/game/enemies/targeting/random_waits.c",
+          "section": ".data",
+          "address": 7305280,
+          "size": 128
+        },
+        {
+          "source": "src/game/enemies/targeting/random_waits.c",
+          "section": ".data",
+          "address": 7305408,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/targeting/random_waits.c",
+          "section": ".data",
+          "address": 7305424,
+          "size": 16
         },
         {
           "source": "src/game/weapons/damage_tables_f1.c",
@@ -77533,7 +77557,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "810f8e20f7d9a1eb46548cdd48565c1fa83b3be2ee8bb4ba439eab4fde460b04",
+    "report": "04b56bffba16baef04bdf8896469480b29c8c03f40b4285655df206d3e64b8e0",
     "audit": "a5edad03d0ce6980068f50dd2ccc60de7d0de41bddc2de50a6423c0758d5f438",
     "tables": {
       "main": [
@@ -127890,6 +127914,12 @@
           "size": 6304
         },
         {
+          "source": "src/game/enemies/common/animation_speeds.c",
+          "section": ".data",
+          "address": 7557520,
+          "size": 384
+        },
+        {
           "source": "src/game/weapons/damage_tables_f2.c",
           "section": ".data",
           "address": 7557904,
@@ -127900,6 +127930,24 @@
           "section": ".data",
           "address": 7562128,
           "size": 4224
+        },
+        {
+          "source": "src/game/enemies/targeting/random_waits.c",
+          "section": ".data",
+          "address": 7567280,
+          "size": 128
+        },
+        {
+          "source": "src/game/enemies/targeting/random_waits.c",
+          "section": ".data",
+          "address": 7567408,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/targeting/random_waits.c",
+          "section": ".data",
+          "address": 7567424,
+          "size": 16
         },
         {
           "source": "src/game/weapons/damage_tables_f2.c",

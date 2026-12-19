@@ -3095,7 +3095,7 @@ address,size,name,source
 0x693bd0,436,Scr_SetFlagWhenInZone,src/game/scripts/scripts.c
 0x693d90,164,script_op_condition_selected_actor_room,src/game/scripts/scripts.c
 0x693e40,140,script_op_condition_selected_actor,src/game/scripts/scripts_f1.c
-0x693ed0,448,,
+0x693ed0,436,script_op_arm_type33_records_in_two_pools,src/game/scripts/scripts_f1.c
 0x694090,200,script_op_disarm_type33_records,src/game/scripts/scripts_11_f1.c
 0x694160,216,script_op_set_armed_type33_toggle,src/game/scripts/scripts_f1.c
 0x694240,240,script_op_arm_type35_records,src/game/scripts/scripts_11_f1.c

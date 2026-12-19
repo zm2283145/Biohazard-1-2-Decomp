@@ -8836,7 +8836,7 @@ game,Scr_IfPlayerTest,0x661930,764,shared,src/game/scripts/scripts.c,False,False
 game,Scr_SetFlagWhenInZone,0x661c30,428,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_condition_selected_actor_room,0x661de0,164,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_condition_selected_actor,0x661e90,140,version,src/game/scripts/scripts_f1.c,False,False,True
-game,script_op_arm_type33_records_in_two_pools,0x661f20,436,original,,False,False,True
+game,script_op_arm_type33_records_in_two_pools,0x661f20,436,version,src/game/scripts/scripts_f1.c,False,False,True
 game,script_op_disarm_type33_records,0x6620e0,200,version,src/game/scripts/scripts_11_f1.c,False,False,True
 game,script_op_set_armed_type33_toggle,0x6621b0,216,version,src/game/scripts/scripts_f1.c,False,False,True
 game,script_op_arm_type35_records,0x662290,240,version,src/game/scripts/scripts_11_f1.c,False,False,True

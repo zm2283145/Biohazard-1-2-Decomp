@@ -16,6 +16,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `dispatch_sliding_model_controller_and_two_stage_initialization_candidate` | Keeps the sliding model's last position and runs the handler for its action |
 
+### [animation_speeds.c](animation_speeds.c)
+
 ### [common.c](common.c)
 
 | Function | What it does |

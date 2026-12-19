@@ -17,6 +17,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_PickBestPlayer` | Picks a player target in t->unkBB6 order, or locks onto a close unflagged player when unkC32 is 0 |
 | `Enemy_ScoreTargetInView` | Updates t's interest in target from proximity, sight cone and close range, or decays it when unseen |
 
+### [random_waits.c](random_waits.c)
+
 ### [targeting.c](targeting.c)
 
 | Function | What it does |

@@ -475,6 +475,51 @@ s32 script_op_condition_selected_actor(u32 *args) {
     return 0;
 }
 
+/* script_op_arm_type33_records_in_two_pools: room script command, arm type 33 records in two pools.
+   Arms the type 0x33 enemies with this owner id in the room records and on the actors already in play.
+   File 1 only. */
+s32 script_op_arm_type33_records_in_two_pools(u32 *args) {
+    u16 id;
+    u32 value;
+    u16 hp;
+    f32 radius;
+    u32 mode;
+    Thing *t;
+    u16 i;
+    EnemySet *r;
+
+    value = args[1];
+    hp = args[2];
+    radius = args[3];
+    id = args[0];
+    mode = args[4];
+    if (id <= 0 || hp <= 0) {
+        return 0;
+    }
+
+    r = gEnemySets;
+    for (i = 0; i < 256; i++, r++) {
+        if (r->hiddenStep == id && r->type == 0x33 && r->params[0] == 0) {
+            r->hp = hp;
+            r->params[0] = radius;
+            r->params[1] = mode;
+            r->params[2] = value;
+        }
+    }
+    t = gEnemyPool;
+    for (i = 0; i < 50; i++, t++) {
+        if (t->active != 0 && t->unkC2B == id && t->kind == 0x33 && t->params[0] == 0) {
+            t->hp = (s16)hp;
+            t->params[0] = radius;
+            t->params[1] = mode;
+            t->params[2] = value;
+            ((f32 *)t->hitShape)[3] = radius; /* first hit sphere */
+            t->act[0] = 1;
+        }
+    }
+    return 0;
+}
+
 /* script_op_set_armed_type33_toggle: room script command, set armed type 33 toggle.
    Script command: switches the armed type 0x33 enemies with the given id on or off, in the room's records and in the
    things placed from them.
