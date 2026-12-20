@@ -5764,7 +5764,7 @@ game,service_active_category_ten_model_records_in_fixed_sixteen_slot_bank,0x5410
 game,initialize_category_ten_work_matrix_then_service_state_one_model_update,0x5410f0,96,shared,src/game/player/player_15.c,False,False,True
 game,bind_requested_timeline_motion_update_pose_and_rebuild_model_node_tree,0x541150,372,version,src/game/player/player_29_f1.c,False,False,True
 game,evaluate_timeline_pose_as_single_key_or_quadratic_position_and_degree_angles,0x5412d0,1264,original,,False,False,True
-game,Msg_AttachThing,0x5417c0,516,original,,False,False,True
+game,Msg_AttachThing,0x5417c0,516,draft,src/game/game_flow/messages/message_attach_f1.c,False,True,True
 game,create_traced_surface_mark_with_forward_and_downward_fallback_candidate,0x5419d0,1020,original,,False,False,True
 game,tick_surface_mark,0x541dd0,228,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,Effect_CreateOwnedByMode,0x541ec0,368,version,src/game/not_sorted_yet/not_sorted_yet_27_f1.c,False,False,True
