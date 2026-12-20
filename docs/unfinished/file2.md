@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,622 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,619 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -410,7 +410,6 @@ Code whose place nobody has worked out yet.
 | `func_005B8020` | `game` 005B8020 | 48 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Called by Crow\_AttackSpinFall, Crow\_AttackTurnAway, func\_005B7C80. Calls Coll\_GetFloorHeight, func\_005B29C0 |
 | `func_0070AC80` | `game` 0070AC80 | 48 | [not_sorted_yet_30_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c) | Called by func\_0070A2C0 |
 | `func_00714B80` | `game` 00714B80 | 48 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls EvFlag\_PutAsOurs, func\_00715040 |
-| `func_0058FEA0` | `game` 0058FEA0 | 53 | [not_sorted_yet_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_f2.c) | Calls claim\_timed\_slot, classify\_timed\_claim\_slot\_with\_explicit\_owner\_fallback, TimedText\_ShowMode0WithPriority |
 | `func_00714230` | `game` 00714230 | 55 | [not_sorted_yet_33_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_33_f2.c) | Calls Actor\_QueueReaction |
 | `func_0058FD90` | `game` 0058FD90 | 56 | [not_sorted_yet_30_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c) | Calls request\_or\_release\_timed\_claim\_slot\_using\_local\_session\_owner, Actor\_QueueReaction |
 | `func_00590440` | `game` 00590440 | 56 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls set\_callback\_cancel\_phase, Actor\_QueueReaction, show\_obtained\_file |
@@ -521,8 +520,6 @@ Code whose place nobody has worked out yet.
 | `func_005AE690` | `game` 005AE690 | 158 | [not_sorted_yet_2.c](../../src/game/not_sorted_yet/not_sorted_yet_2.c) | Called by func\_005AE270. Calls Zone\_ItemAllows, func\_00598D10 |
 | `choose_forward_xz_rectangle_exit_side_and_inset_target_candidate` | `game` 0054BC30 | 159 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Its name says: choose forward xz rectangle exit side and inset target |
 | `func_0054D2E0` | `game` 0054D2E0 | 159 | [not_sorted_yet_13.c](../../src/game/not_sorted_yet/not_sorted_yet_13.c) | Calls Task\_Free |
-| `func_005A19E0` | `game` 005A19E0 | 160 | [not_sorted_yet_42_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_42_f2.c) | Called by func\_0059CC00. Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_Get |
-| `f2_func_005A2130` | `game` 005A2130 | 160 | [not_sorted_yet_42_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_42_f2.c) | Called by func\_0059CC00. Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_Get |
 | `func_0057E910` | `game` 0057E910 | 161 | [not_sorted_yet_31_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_31_f2.c) | Calls GammaHunter\_SetStepTimers, GammaHunter\_RestartMotion, construct\_actor\_attached\_type32\_effect\_unless\_definition\_excludes\_candidate |
 | `func_005A1EA0` | `game` 005A1EA0 | 161 | [not_sorted_yet_42_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_42_f2.c) | Called by func\_0059CC00. Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_Get |
 | `func_0059E4B0` | `game` 0059E4B0 | 167 | [not_sorted_yet_37_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_37_f2.c) | Called by func\_0059CC00. Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
@@ -597,7 +594,6 @@ Code whose place nobody has worked out yet.
 | `func_005A5000` | `game` 005A5000 | 326 | [motions_shots_and_room_part_tasks.c](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c) | Called by Char\_StartMotion, Char\_StartMotionRef, func\_005A5520. Calls Char\_UnpackMotionRef, Char\_OrMotionTrackEvents, Char\_GetMotionSet |
 | `func_005A8320` | `game` 005A8320 | 326 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Called by func\_00651A50. Calls Char\_GetMotionLoopFrame, Char\_GetMotionRef, activate\_actor\_animation\_track\_banks |
 | `render_registered_timer_digits_or_pulsing_status_glyph_candidate` | `game` 0058EEE0 | 341 | [not_sorted_yet_11.c](../../src/game/not_sorted_yet/not_sorted_yet_11.c) | Its name says: render registered timer digits or pulsing status glyph |
-| `func_005A23B0` | `game` 005A23B0 | 349 | [not_sorted_yet_42_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_42_f2.c) | Called by func\_0059D250. Calls Char\_TakeMotionChange, Char\_SaveStart, set\_head\_node\_height\_by\_mode |
 | `func_0054E290` | `game` 0054E290 | 355 | [not_sorted_yet_35_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_35_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `apply_ordered_action_two_control_resource_target_and_repeat_timing_policy` | `game` 005551A0 | 359 | [item_use_and_interaction_jobs.c](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c) | Its name says: apply ordered action two control resource target and repeat timing policy |
 | `func_005AD410` | `game` 005AD410 | 371 | [not_sorted_yet_31_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_31_f2.c) | Called by service\_linked\_contact\_packets\_dispatch. Calls shorten\_segment\_endpoint\_across\_grid\_lists\_and\_global\_list\_copy\_contact\_type\_candidate, ... |
@@ -816,7 +812,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0070BD50` | `game` 0070BD50 | 112 | [player_37_f2.c](../../src/game/player/player_37_f2.c) | Calls Enemy\_UpdateChaseGoal, S16\_ClampAbs, func\_0070E890 |
 | `func_0070E6D0` | `game` 0070E6D0 | 112 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Called by func\_0070BA50, func\_0070BB10, func\_0070BCC0. Calls func\_0070E4B0 |
 | `func_005D5340` | `game` 005D5340 | 113 | [player_37_f2.c](../../src/game/player/player_37_f2.c) | Calls Actor\_ChangeMotionSlow, activate\_actor\_animation\_track\_banks, S16\_ClampAbs |
-| `func_0063C500` | `game` 0063C500 | 113 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Called by Char\_StepShoved, func\_0059D490, func\_0059E750. Calls Char\_DropHeldItems, Char\_SaveStart, select\_terminal\_or\_recovery\_action\_from\_ba0\_and\_actor143\_flags\_candidate |
+| `func_0063C500` | `game` 0063C500 | 113 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Called by Char\_StepShoved, Char\_StepShoved2, Char\_StepShoved3. Calls Char\_DropHeldItems, Char\_SaveStart, select\_terminal\_or\_recovery\_action\_from\_ba0\_and\_actor143\_flags\_candidate |
 | `func_0070E9D0` | `game` 0070E9D0 | 113 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Called by func\_0070B660. Calls func\_0070E4B0 |
 | `func_00555AE0` | `game` 00555AE0 | 114 | [player_f2.c](../../src/game/player/player_f2.c) | Called by func\_00554C20. Calls Char\_CheckZonesAndIdle, Char\_SaveStart, apply\_ordered\_action\_two\_control\_resource\_target\_and\_repeat\_timing\_policy |
 | `func_00555CB0` | `game` 00555CB0 | 114 | [player_f2.c](../../src/game/player/player_f2.c) | Called by func\_00554C20. Calls Char\_CheckZonesAndIdle, Char\_SaveStart, apply\_ordered\_action\_two\_control\_resource\_target\_and\_repeat\_timing\_policy |
@@ -1096,6 +1092,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0060BE10` | `game` 0060BE10 | 344 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
 | `func_006487D0` | `game` 006487D0 | 344 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
 | `func_0063F060` | `game` 00645860 | 347 | [player_5.c](../../src/game/player/player_5.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, set\_actor\_flag\_10000\_and\_local\_status\_byte\_on\_authority\_candidate |
+| `func_005A23B0` | `game` 005A23B0 | 349 | [shove_copies_f2.c](../../src/game/player/hurt/shove_copies_f2.c) | Called by func\_0059D250. Calls Char\_TakeMotionChange, Char\_SaveStart, set\_head\_node\_height\_by\_mode |
 | `func_0064D5C0` | `game` 0064D5C0 | 351 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Calls Char\_GetHeldWeaponKind, Char\_TakeMotionChange, Char\_SaveStart |
 | `Coll_SphereCapsule` | `game` 005F7070 | 353 | [draft](../../src/game/player/player.c#L1211) | Whether a sphere at p of radius r touches capsule c; if so out is where p is pushed out to (c's radius from its axis, or from the end it is past) |
 | `func_0060B880` | `game` 0060B880 | 353 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |

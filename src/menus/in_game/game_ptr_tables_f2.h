@@ -399,7 +399,7 @@ void func_0058F690();
 void Item_RunTextTask();
 void func_0058FA30();
 void func_0058FD90();
-void func_0058FEA0();
+void InteractionJob_ClaimItemSlot();
 void Job_PlaceCharacterAtStandPoint();
 void func_00590010();
 void func_005901D0();

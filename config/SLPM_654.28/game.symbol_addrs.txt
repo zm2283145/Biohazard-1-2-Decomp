@@ -8695,3 +8695,4 @@ gInteractionPositions = 0x006D5DD0;
 gInteractionHeadings = 0x0023A814;
 gInteractionReactions = 0x0023A818;
 gPoseShotPosition = 0x006D5DE8;
+InteractionJob_ClaimItemSlot = 0x00571820; // type:func

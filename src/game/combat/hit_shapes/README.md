@@ -44,7 +44,7 @@ Drafts that do not match the game yet: `resolve_body_overlap`.
 | Function | What it does |
 |---|---|
 | `test_sphere_overlap` | Tests two spheres; when they overlap, writes in `push` the move that takes sphere A out of sphere B (nothing when the centres coincide) and returns 1 |
-| `test_capsule_sphere_overlap` | Tests a capsule against a sphere (given by its radius and centre); when they overlap, writes in `push` the move that takes the capsule out of the sphere: ... |
+| `test_capsule_sphere_overlap` |  |
 | `scale_push_to_depth` | Makes `push` the vector `direction` (which is `distance` long) stretched to the depth of the overlap, `reach` - `distance`. Leaves `push` alone when `distance` ... |
 | `find_closest_point_on_segment` | Gives the point of the segment from `start` to `end` (along `dir`, `length` long) that lies closest to `point` |
 | `get_push_past_sphere` | get_push_past_sphere: collision, push out of sphere along |

@@ -719,7 +719,6 @@ f2_func_0059F8D0 = 0x0059F8D0; // type:func
 Char_StepSideDrop = 0x0059F8E0; // type:func guess
 // src: BEHAVIOUR the same body as Char_DieFromAttackA with another motion table
 Char_DieFromAttackC = 0x005A0720; // type:func
-f2_func_005A2130 = 0x005A2130; // type:func
 // src: BEHAVIOUR starts terminal death motion 0x1043 or 0x1044 by torso facing and ticks tracks
 Char_StepTerminalMotion = 0x005A2930; // type:func
 enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate = 0x005A2B00; // type:func
@@ -5544,3 +5543,4 @@ script_op_1a6_set_single_actor = 0x006D9680; // type:func
 set_single_actor_action_and_clear_substates = 0x007DA650; // type:func
 set_single_actor_goal_and_clear_nested_state_candidate = 0x007EA9E0; // type:func
 Npc_GetFollowedPlayer = 0x006F9780; // type:func
+InteractionJob_ClaimItemSlot = 0x0058FEA0; // type:func

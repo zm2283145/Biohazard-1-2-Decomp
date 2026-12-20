@@ -540,7 +540,7 @@ address,size,name,source
 0x5a18c0,656,,
 0x5a1b50,240,,
 0x5a1c40,44,InteractionJob_Start,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x5a1c70,212,func_00571820,src/game/not_sorted_yet/not_sorted_yet.c
+0x5a1c70,212,InteractionJob_ClaimItemSlot,src/game/not_sorted_yet/not_sorted_yet.c
 0x5a1d50,144,,
 0x5a1de0,272,,
 0x5a1ef0,136,InteractionJob_WaitForClaim,src/game/not_sorted_yet/item_use_and_interaction_jobs.c

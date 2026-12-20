@@ -387,7 +387,7 @@ s32 func_00559010();
 void func_00570960();
 void InteractionJob_Run();
 void InteractionJob_Start();
-void func_00571820();
+void InteractionJob_ClaimItemSlot();
 void InteractionJob_QueueMarker();
 void func_005719B0();
 void func_00573F40();

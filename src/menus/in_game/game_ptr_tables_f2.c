@@ -97,7 +97,7 @@ u32 D_006D67D0[12] = {
 };
 
 u32 D_007188F0[8] = {
-    (u32)InteractionJob_BeginAtStep1, (u32)func_0058FEA0, (u32)Job_PlaceCharacterAtStandPoint, (u32)func_00590010,
+    (u32)InteractionJob_BeginAtStep1, (u32)InteractionJob_ClaimItemSlot, (u32)Job_PlaceCharacterAtStandPoint, (u32)func_00590010,
     (u32)InteractionJob_WaitForClaim, (u32)func_005901D0, 0x00000000U, 0x00000000U,
 };
 

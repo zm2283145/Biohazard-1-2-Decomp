@@ -1223,10 +1223,11 @@ void func_0055F560(Thing *t) {
 }
 
 /* Job step: claims the item's slot for o for 300 frames, then waits for the answer: step 3 when o got it, step 2
-   (with a message for our player) when somebody else has it.
-   File 1 only. */
+   (with a message for our player) when somebody else has it. File 1 shows message args[4] when args[0] is 10, File 2
+   shows message args[3] unless it is -1.
+   Both games. */
 /* match: the claim slot is read into a local before the first test (the original loads it in the branch delay slot). */
-void func_00571820(Job *job, DrawObjFull *o) {
+void InteractionJob_ClaimItemSlot(Job *job, DrawObjFull *o) {
     s32 slot = job->args[2];
 
     if (*(s8 *)&job->unk5 == 0) {
@@ -1239,9 +1240,15 @@ void func_00571820(Job *job, DrawObjFull *o) {
     case 0:
         job->step = 2;
         job->unk5 = 0;
+#ifdef VERSION_F2
+        if (o->isNpc == 0 && job->args[3] != -1) {
+            TimedText_ShowMode0WithPriority(job->args[3], 0x3C, 0);
+        }
+#else
         if (o->isNpc == 0 && job->args[0] == 10) {
             TimedText_ShowMode0WithPriority(job->args[4], 0x3C, 0);
         }
+#endif
         break;
     case 1:
         job->step = 3;

@@ -6268,7 +6268,7 @@ game,Job_WatchRoomCounterWithBurstsA,0x5711f0,724,draft,src/game/not_sorted_yet/
 game,Job_WatchRoomCounterWithBurstsB,0x5714d0,648,draft,src/game/not_sorted_yet/not_sorted_yet_29_f1.c,False,True,True
 game,InteractionJob_Run,0x571760,132,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,InteractionJob_Start,0x5717f0,44,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
-game,func_00571820,0x571820,212,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
+game,InteractionJob_ClaimItemSlot,0x571820,212,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,InteractionJob_QueueMarker,0x571900,172,version,src/game/player/interaction_marker_f1.c,False,False,True
 game,func_005719B0,0x5719b0,256,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,InteractionJob_WaitForClaim,0x571ab0,136,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True

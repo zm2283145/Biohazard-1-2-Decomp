@@ -11,9 +11,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Folder | What it is | Functions in C |
 |---|---|---|
 | [commands/](commands) | Starting, refusing and cancelling a character's actions | 79 |
-| [hurt/](hurt) | Falling, getting up, being shoved and dying | 25 |
+| [hurt/](hurt) | Falling, getting up, being shoved and dying | 27 |
 | [motion_events/](motion_events) | Sounds, attacks and effects that go with each character motion | 88 |
-| [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 79 |
+| [movement/](movement) | Standing, walking, running, turning and aiming from the controls | 80 |
 | [push_and_scripted/](push_and_scripted) | Pushing objects, holding and releasing others, scripted walking | 99 |
 | [struggle/](struggle) | Breaking free of a grab (button mashing) | 40 |
 

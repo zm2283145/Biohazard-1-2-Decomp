@@ -903,7 +903,7 @@ address,size,name,source
 0x5da530,128,,
 0x5da5b0,224,,
 0x5da690,44,InteractionJob_BeginAtStep1,src/game/not_sorted_yet/not_sorted_yet_f2.c
-0x5da6c0,224,,
+0x5da6c0,212,InteractionJob_ClaimItemSlot,src/game/not_sorted_yet/not_sorted_yet.c
 0x5da7a0,144,,
 0x5da830,304,,
 0x5da960,136,InteractionJob_WaitForClaim,src/game/not_sorted_yet/item_use_and_interaction_jobs.c

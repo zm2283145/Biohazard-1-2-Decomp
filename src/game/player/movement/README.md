@@ -108,9 +108,8 @@ Drafts that do not match the game yet: `Char_DoZoneAction`.
 
 | Function | What it does |
 |---|---|
+| `Char_WaitForServerAnswer` | Step table entry 0x36: takes the server's answer (serverAnswer, for request requestId) |
 | `Char_CheckBackAwayRelease` | Back is let go while backing away: turns left (8) or right (4) with the entry of the floor's step set when a turn button is held, otherwise ends the move ... |
-
-Drafts that do not match the game yet: `Char_WaitForServerAnswer`.
 
 ### [step_check_chains_f2.c](step_check_chains_f2.c)
 

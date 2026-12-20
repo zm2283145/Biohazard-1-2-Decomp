@@ -6865,7 +6865,7 @@ game,func_0058FA30,0x58fa30,728,original,,False,False,True
 game,EnemySet_StepCounter,0x58fd10,120,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
 game,func_0058FD90,0x58fd90,224,original,,False,False,True
 game,InteractionJob_BeginAtStep1,0x58fe70,44,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
-game,func_0058FEA0,0x58fea0,212,original,,False,False,True
+game,InteractionJob_ClaimItemSlot,0x58fea0,212,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,Job_PlaceCharacterAtStandPoint,0x58ff80,144,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
 game,func_00590010,0x590010,304,original,,False,False,True
 game,InteractionJob_WaitForClaim,0x590140,136,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
@@ -7003,10 +7003,10 @@ game,func_005A0960,0x5a0960,2124,original,,False,False,True
 game,func_005A11B0,0x5a11b0,884,original,,False,False,True
 game,Char_DieFromAttackD,0x5a1530,568,version,src/game/not_sorted_yet/not_sorted_yet_42_f2.c,False,False,True
 game,func_005A1770,0x5a1770,612,original,,False,False,True
-game,func_005A19E0,0x5a19e0,640,original,,False,False,True
+game,Char_StepShoved2,0x5a19e0,640,version,src/game/player/hurt/shove_copies_f2.c,False,False,True
 game,Char_DieFromAttackE,0x5a1c60,568,version,src/game/not_sorted_yet/not_sorted_yet_42_f2.c,False,False,True
 game,func_005A1EA0,0x5a1ea0,644,original,,False,False,True
-game,f2_func_005A2130,0x5a2130,640,original,,False,False,True
+game,Char_StepShoved3,0x5a2130,640,version,src/game/player/hurt/shove_copies_f2.c,False,False,True
 game,func_005A23B0,0x5a23b0,1396,original,,False,False,True
 game,Char_StepTerminalMotion,0x5a2930,464,shared,src/game/player/hurt/char_step_terminal_motion.c,False,False,True
 game,enter_zero_health_action_four_and_publish_authority_event_zero_once_candidate,0x5a2b00,228,shared,src/game/player/hurt/hurt_5.c,False,False,True

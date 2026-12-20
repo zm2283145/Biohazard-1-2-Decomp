@@ -70,7 +70,7 @@ u32 D_006D5CD0[24] = {
 };
 
 u32 D_006D5DB0[8] = {
-    (u32)InteractionJob_Start, (u32)func_00571820, (u32)InteractionJob_QueueMarker, (u32)func_005719B0,
+    (u32)InteractionJob_Start, (u32)InteractionJob_ClaimItemSlot, (u32)InteractionJob_QueueMarker, (u32)func_005719B0,
     (u32)InteractionJob_WaitForClaim, (u32)InteractionJob_ResumeOrCancel, 0x00000000U, 0x00000000U,
 };
 
