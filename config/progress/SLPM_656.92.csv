@@ -11373,7 +11373,7 @@ netwk,func_0054D2D0,0x54d2d0,424,version,src/online/lobby/talking_to_the_server/
 netwk,RoomScreen_ReadJoinCount,0x54d480,80,version,src/online/lobby/rooms_and_floors/room_list_records_f2.c,False,False,True
 netwk,func_0054E4C0,0x54d4d0,116,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,PlazaSettings_TakeChanged,0x54d550,76,version,src/online/lobby/menus/screen_widgets_f2.c,False,False,True
-netwk,func_0054D5A0,0x54d5a0,664,original,,False,False,True
+netwk,CallBack_Event_Login,0x54d5a0,664,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_0054E750,0x54d840,80,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,Download_TakeFiles,0x54d890,376,version,src/online/lobby/talking_to_the_server/lobby_server_requests_f2.c,False,False,True
 netwk,copy_lobby_halfword,0x54da10,12,version,src/online/lobby/talking_to_the_server/lobby_server_requests_f2.c,False,False,True

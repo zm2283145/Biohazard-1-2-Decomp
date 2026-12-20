@@ -1416,7 +1416,7 @@ address,size,name,source
 0x5a9140,624,,
 0x5a93b0,320,,
 0x5a94f0,1072,,
-0x5a9920,392,MsgPlay_End,src/game/game_flow/game_setup/event_message_scene_f1.c
+0x5a9920,392,MsgPlay_End,src/game/game_flow/game_setup/event_message_scene_end.c
 0x5a9ab0,320,,
 0x5a9bf0,1040,,
 0x5aa000,568,MsgFile_Append,src/game/game_flow/game_setup/event_messages.c

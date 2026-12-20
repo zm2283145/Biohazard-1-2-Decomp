@@ -1382,9 +1382,9 @@ u32 D_005F2950[8] = {
     0x0054BC30U, 0x0054BD54U, 0x0054BD88U, 0x0054BD98U, 0x0054BE08U, 0x0054BE18U, 0x0054BE4CU, 0x0054BF40U,
 };
 
-u32 D_005F2A20[8] = {
-    0x0054E68CU, 0x0054E5B0U, 0x0054E600U, 0x0054E674U, 0x0054E588U, 0x0054E65CU, 0x00444E45U, 0x00000000U,
-};
+/* The text message_markup stores in place of a tag that is too long. (The six words before it are
+   CallBack_Event_Login's switch table, which its C now makes.) */
+u8 D_005F2A38[8] = "END";
 
 u32 D_005F2E00[8] = {
     0x005558BCU, 0x005558D4U, 0x005558F4U, 0x00555914U, 0x0055592CU, 0x00555948U, 0x2A2A2A2AU, 0x00002A2AU,

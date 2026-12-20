@@ -128,6 +128,8 @@ mark_mode_five_session_notice_state_one = 0x0054CC60; // type:func guess
 mark_mode5_notice_state2 = 0x0054CC90; // type:func guess
 CallBack_Event_RoomCapacity = 0x0054CE60; // type:func
 latch_mode_3_4_13_event = 0x0054CFD0; // type:func guess
+// src: BEHAVIOUR the lobby client's login callback: answers 0 to 5 and refusals 7 to 9 move the login steps, ask for the login warning and keep the decided user ID and handle
+CallBack_Event_Login = 0x0054D5A0; // type:func
 func_0054E4C0 = 0x0054D4D0; // type:func
 func_0054E750 = 0x0054D840; // type:func
 func_0054E8E0 = 0x0054DA20; // type:func

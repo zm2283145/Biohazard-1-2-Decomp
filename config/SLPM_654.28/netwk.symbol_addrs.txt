@@ -1227,6 +1227,8 @@ store_plaza_joined_users = 0x0054DC70; // type:func guess
 start_request_timeout = 0x0054ECE0; // type:func guess
 // src: BEHAVIOUR read the code and its callers (review 57 fixes) (review-57)
 wait_request_or_leave = 0x0054ED00; // type:func guess
+// src: BEHAVIOUR fills the match record (memset 0x84, the shop slots' IDs and handles) and passes it to cnLBS_Set_BattleResult
+record_battle_result = 0x0054ED50; // type:func
 // src: PAL-SERVER netwk 0x005B6F90 GUESS (confidence: medium)
 // src: BEHAVIOUR menus: the comment above it and the body say what it does
 apply_markup_tag = 0x0054F2C0; // type:func guess
@@ -3219,6 +3221,8 @@ empty_registered_session_callback = 0x0054DE80; // type:func guess
 latch_mode3_event = 0x0054DE90; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 latch_mode_3_4_13_event = 0x0054DEE0; // type:func guess
+// src: BEHAVIOUR the lobby client's login callback: answers 0 to 5 and refusals 7 to 9 move the login steps, ask for the login warning and keep the decided user ID and handle
+CallBack_Event_Login = 0x0054E540; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 // src: BEHAVIOUR menus: the comment above it and the body say what it does
 copy_markup_tag = 0x0054F1A0; // type:func guess

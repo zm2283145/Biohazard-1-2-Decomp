@@ -61,16 +61,23 @@ void RoomSearch_UpdateRanges(void) {
 
 void RoomSearch_UpdateRanges(void);
 
-#ifdef NON_MATCHING   /* the offset and the addresses take other registers */
+#ifdef NON_MATCHING   /* 15 words: n and the offset take other registers, so the four addresses do too */
 /* Moves the cursor of list n one place left or right, keeping it between its range's ends.
    Both games. */
 void RoomSearch_StepChoice(u8 n) {
-    u8 lov = D_005FFFDB[n * 0x14A8];
-    u8 *cur = &D_005FFFDA[n * 0x14A8];
-    u8 hiv = D_005FFFDC[n * 0x14A8];
-    u8 c = *cur;
+    s32 k;
+    u8 c;
+    u8 lov;
+    u8 hiv;
+    u8 *cur;
 
-    if (D_005FFFD8[n * 0x14A8] != 0) {
+    k = n * 0x14A8;
+    lov = D_005FFFDB[k];
+    hiv = D_005FFFDC[k];
+    cur = &D_005FFFDA[k];
+    c = *cur;
+
+    if (D_005FFFD8[k] != 0) {
         if (input_pressed(0x40004) != 0) {
             c--;
             if ((s8)c < (s32)lov) {

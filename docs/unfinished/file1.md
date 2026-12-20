@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-719 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+717 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -164,9 +164,9 @@ Starting a game, changing rooms, event flags, record points, the results.
 |---|---|---|---|---|
 | `func_00540040` | `game` 00540040 | 2 | a new file | Nothing known yet |
 | `CharModel_ClearSlot` | `game` 005BB710 | 42 | [draft](../../src/game/game_flow/game_setup/model_loading.c#L207) | Releases the model and the motion set held in a character slot and marks the slot empty |
-| `MsgSet_LoadMoves` | `game` 005BFE90 | 42 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L128) | 20 of 42 words differ, registers and address order only: the original keeps the entry pointer in $t2 and reuses the slot offset for the output base Copies up to 15 (value, extra) entries of a ... |
+| `MsgSet_LoadMoves` | `game` 005BFE90 | 42 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L127) | 20 of 42 words differ, registers and address order only: the original keeps the entry pointer in $t2 and reuses the slot offset for the output base Copies up to 15 (value, extra) entries of a ... |
 | `Msg_RunSetMoves` | `game` 005BDEA0 | 84 | [draft](../../src/game/game_flow/messages/message_frame.c#L97) | Each frame of a message: runs the moves of the sets that are due now |
-| `configure_scene_actor` | `game` 005C0720 | 102 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L161) | Its name says: configure scene actor |
+| `configure_scene_actor` | `game` 005C0720 | 102 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L160) | Its name says: configure scene actor |
 | `Msg_AttachThing` | `game` 005417C0 | 129 | [draft](../../src/game/game_flow/messages/message_attach_f1.c#L26) | Puts a thing on node n of what it attaches to (a set's or another thing's model; category 10 keeps its node matrices in another list) |
 | `GamePhase_Playing` | `game` 005CDB90 | 171 | [draft](../../src/game/game_flow/room_change/game_phase_playing_f1.c#L31) | Phase 2: plays the game, or the map while it is open: runs the frame, counts the play time, and leaves for the message (4), the room change (3), the end of the scenario (12) or the exit (15) when ... |
 | `Msg_BeginNext` | `game` 005BC140 | 185 | [draft](../../src/game/game_flow/messages/message_play.c#L255) | Takes the next queued message: collects the players it is for (those in the room of its item's owner, or all), loads it and starts the fade |
@@ -666,7 +666,7 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `store_position_record` | `game` 006B9A20 | 76 | [draft](../../src/menus/inventory_map_and_files/files_and_map_13_f1.c#L374) | Puts a position record into the table of 64 position records: a type 5 record is stored as type 4, a used slot with the same id is replaced, and when the table is full the oldest record is dropped to ... |
 | `mark_room_seen` | `game` 006AB300 | 89 | [draft](../../src/menus/inventory_map_and_files/files_and_map_3.c#L354) | Marks a room as admitted on the map (reloading the map first if it is loaded) and marks every entry of the door record groups that belong to the room |
 | `load_files_screen_data` | `game` 006A5A30 | 92 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L216) | Loads the files screen's background (once, into VRAM) and the room's file texts after it, past the map in the map buffer: where they are, or 0 |
-| `func_006AAE20` | `game` 006AAE20 | 103 | [files_and_map_f1.c](../../src/menus/inventory_map_and_files/files_and_map_f1.c) | Called by queue\_menu\_background. Calls append\_background\_sprite, func\_006AAB60 |
+| `func_006AAE20` | `game` 006AAE20 | 103 | [draft](../../src/menus/inventory_map_and_files/files_and_map_f1.c#L382) | Queues the files screen's four background sprites (D\_006FFB70) after func\_006AAB60, unless D\_0048C00E is clear or this player's flag 0x1000 is set: the second with the picture for the virus level ... |
 | `func_006AE0F0` | `game` 006AE0F0 | 159 | [files_and_map_23_f1.c](../../src/menus/inventory_map_and_files/files_and_map_23_f1.c) | Called by func\_006B1D00. Calls fill\_item\_cell\_text |
 | `func_006ABD70` | `game` 006ABD70 | 165 | [files_and_map_4.c](../../src/menus/inventory_map_and_files/files_and_map_4.c) | Called by Msg\_ShowNext, GamePhase\_ChangeRoom. Calls load\_loading\_message, set\_window\_text\_en, set\_window\_text\_jp |
 | `func_006AAB60` | `game` 006AAB60 | 175 | [files_and_map_f1.c](../../src/menus/inventory_map_and_files/files_and_map_f1.c) | Called by func\_006AAE20. Calls bounce\_spark\_in\_box |
@@ -797,18 +797,16 @@ The lobby's menus and options.
 |---|---|---|---|---|
 | `lookup_grouped_obfuscated_item_label_or_scenario_item_literal` | `netwk` 00599D00 | 77 | [draft](../../src/online/lobby/menus/item_label.c#L30) | The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not loaded or has no such item |
 | `func_005BCE30` | `netwk` 005BCE30 | 82 | [draft](../../src/online/lobby/menus/mail_wait_f1.c#L34) | 11 words differ: the countdown and the two flag tests use $v0 where the original uses $v1; the rest is the same |
-| `choose_session_variant_avoiding_previous_choices_candidate` | `netwk` 00552C80 | 104 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6066) | Picks the next session variant into D\_002F88B6 for the selected slot list: with nothing chosen, D\_00306645 \* 16; at the list's last step, a random one of the chosen record's last ids; else a random ... |
-| `func_0054E540` | `netwk` 0054E540 | 131 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls cnLBS\_Get\_LoginWarningMessage, cnetGet\_Login\_DecideUserID, cnetGet\_Login\_DecideUserHandle |
+| `choose_session_variant_avoiding_previous_choices_candidate` | `netwk` 00552C80 | 104 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6291) | Picks the next session variant into D\_002F88B6 for the selected slot list: with nothing chosen, D\_00306645 \* 16; at the list's last step, a random one of the chosen record's last ids; else a random ... |
 | `run_auxiliary_resource_transition_and_restore_render_callback` | `netwk` 0054B250 | 138 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: run auxiliary resource transition and restore render callback |
 | `initialize_eight_character_selection_ui_and_sixty_sprite_records` | `netwk` 005D34D0 | 138 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Its name says: initialize eight character selection ui and sixty sprite records |
 | `blend_actor_animation_track_and_root_motion_candidate_00545810` | `netwk` 00545810 | 141 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: blend actor animation track and root motion candidate 00545810 |
 | `func_00549CE0` | `netwk` 00549CE0 | 155 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by submit\_visible\_lobby\_avatars. Calls memset, flSetRenderState, func\_00549C10 |
 | `func_0054AFE0` | `netwk` 0054AFE0 | 155 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by run\_startup\_step. Calls test\_notice\_priority, start\_request\_timeout, cnLBS\_Answer\_LoginWarningMessage |
-| `func_0054ED50` | `netwk` 0054ED50 | 160 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by bootstrap\_callback\_registry\_and\_local\_identity\_request. Calls memset, memcpy, mcsls\_get\_error\_code |
 | `func_005D22C0` | `netwk` 005D22C0 | 171 | [draft](../../src/online/lobby/menus/end_of_netwk_short.c#L208) | Called by func\_005D2210. Calls fade\_screen\_out, configure\_stream\_channel\_level\_ramp, start\_request\_timeout |
 | `draw_menu_page_lines` | `netwk` 005969D0 | 177 | [draft](../../src/online/lobby/menus/menu_page_lines.c#L30) | Draws a page's lines |
 | `func_0054DF50` | `netwk` 0054DF50 | 180 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls cnLBS\_Get\_RoomLeaveUser, memcpy, lookup\_id\_to\_byte |
-| `split_text_into_segments` | `netwk` 0054F690 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6658) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
+| `split_text_into_segments` | `netwk` 0054F690 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6883) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
 | `dispatch_avatar_animation_frame_events_and_thresholds` | `netwk` 005452C0 | 192 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: dispatch avatar animation frame events and thresholds |
 | `Prim_Tri` | `netwk` 00599240 | 194 | [draft](../../src/online/lobby/menus/countdown_and_sprites.c#L183) | Draws a flat triangle at the far plane (zMax), x scaled to the screen's width; always 1 |
 | `func_005D46E0` | `netwk` 005D46E0 | 203 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by func\_005D40A0. Calls set\_active\_font\_draw\_order, set\_active\_font\_palette\_index, set\_font\_square\_size |
@@ -875,7 +873,7 @@ Choosing an area and a room, and waiting in it.
 | `AvatarScene_MoveDebugCamera` | `netwk` 005493C0 | 270 | [draft](../../src/online/lobby/rooms_and_floors/avatar_scene_f1.c#L411) | A developer camera: with the camera pad's buttons it moves and turns the lobby camera, faster with one button held and slower with another; one button combination puts it back where it started |
 | `func_005B4890` | `netwk` 005B4890 | 306 | [joined_room_screens.c](../../src/online/lobby/rooms_and_floors/joined_room_screens.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, cnLbc\_CheckInFloorOrder |
 | `draw_room_browser_rows_status_details_and_selection_highlight` | `netwk` 005AF010 | 323 | [room_list_and_entry_widgets.c](../../src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c) | Its name says: draw room browser rows status details and selection highlight |
-| `SavedMembers_StepDelete` | `netwk` 005B6FD0 | 324 | [draft](../../src/online/lobby/rooms_and_floors/room_steps_f1.c#L211) | The delete question of the friend list: asks, removes the friend, saves, and moves the cursor back |
+| `SavedMembers_StepDelete` | `netwk` 005B6FD0 | 324 | [draft](../../src/online/lobby/rooms_and_floors/room_steps_f1.c#L210) | The delete question of the friend list: asks, removes the friend, saves, and moves the cursor back |
 | `func_005B0EF0` | `netwk` 005B0EF0 | 459 | [room_list_and_entry_widgets.c](../../src/online/lobby/rooms_and_floors/room_list_and_entry_widgets.c) | Calls release\_overlay\_callback\_record, resolve\_profile\_record\_name, ui\_draw\_set\_size |
 | `func_005B5420` | `netwk` 005B5420 | 1,030 | [joined_room_screens.c](../../src/online/lobby/rooms_and_floors/joined_room_screens.c) | Called by func\_005B2040, func\_005B31B0. Calls sprintf, emit\_display\_list\_line, memset |
 
@@ -887,12 +885,12 @@ The messages to and from the lobby server.
 |---|---|---|---|---|
 | `func_0056B5B0` | `netwk` 0056B5B0 | 79 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L103) | Called by func\_00569700 |
 | `service_six_phase_legacy_blob_chunk_controller` | `netwk` 005D1380 | 138 | [net_downloads.c](../../src/online/lobby/talking_to_the_server/net_downloads.c) | Its name says: service six phase legacy blob chunk controller |
-| `func_0056C450` | `netwk` 0056C450 | 154 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L517) | Called by lay\_out\_arrived\_page, retry\_page\_load. Calls strncmp, clear\_form\_query, strcmp |
+| `func_0056C450` | `netwk` 0056C450 | 154 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L516) | Called by lay\_out\_arrived\_page, retry\_page\_load. Calls strncmp, clear\_form\_query, strcmp |
 | `coordinate_profile_dictionary_and_avatar_scene_entry` | `netwk` 0054BBF0 | 230 | [net_login_f1.c](../../src/online/lobby/talking_to_the_server/net_login_f1.c) | Its name says: coordinate profile dictionary and avatar scene entry |
 | `draw_id_and_handle_windows` | `netwk` 0054D3A0 | 331 | [draft](../../src/online/lobby/talking_to_the_server/lobby_events_f1.c#L95) | Its name says: draw id and handle windows |
 | `func_0058B3D0` | `netwk` 0058B3D0 | 354 | [net_setup_patch_f1.c](../../src/online/lobby/talking_to_the_server/net_setup_patch_f1.c) | Calls Net\_LoadOverlay, Net\_setBGcolor, Net\_fade\_kill |
 | `func_00597740` | `netwk` 00597740 | 736 | [cnf_work_f1.c](../../src/online/lobby/talking_to_the_server/cnf_work_f1.c) | Calls Ncm\_mssage\_disp\_req, init\_card\_work, start\_card\_save |
-| `func_0056B6F0` | `netwk` 0056B6F0 | 854 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L242) | Called by func\_00569700. Calls SetNextURL, Browser\_ResetToModeOne, memset |
+| `func_0056B6F0` | `netwk` 0056B6F0 | 854 | [draft](../../src/online/lobby/talking_to_the_server/net_level1_list_f1.c#L241) | Called by func\_00569700. Calls SetNextURL, Browser\_ResetToModeOne, memset |
 
 ## Online: lobby, web pages
 

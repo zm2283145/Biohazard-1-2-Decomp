@@ -72,7 +72,7 @@ void flSetRenderState(s32 cmd, u32 arg);
 /* Loads a scene's fog file and applies its first record to the render state.
    File 1 only. */
 void AvatarScene_LoadFog(s32 scene);
-#ifdef NON_MATCHING   /* 11 words: the original adds the 0x24 after the clear and sets up the render call's pointer before its number; next: a record struct whose fog part starts at 0x24 */
+#ifdef NON_MATCHING   /* 9 words: the original tests the type with bne and the record count with bnez then b (as AvatarScene_LoadLights does), and loads the offset before the base */
 void AvatarScene_LoadFog(s32 scene) {
     Vec3 axis = D_005DE368;
     char name[64];
@@ -97,7 +97,7 @@ void AvatarScene_LoadFog(s32 scene) {
             memcpy(fog.color, rec, 0x10);
             func_00340310(*(s32 *)(rec + 0x30), *(s32 *)(rec + 0x34), 0, mat);
             flvecApplyMat33(fog.dir, &axis.x, mat);
-            flSetRenderState(0x5A, &fog);
+            flSetRenderState(0x5A, (u32)&fog);
             break;
         }
     }

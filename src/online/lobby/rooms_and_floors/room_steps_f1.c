@@ -112,7 +112,7 @@ extern u8 D_003065A1[];
 /* Picks the first open room that suits the player and moves to the next step; with none, counts down the retries.
    File 1 only. */
 void QuickEntry_PickRoom(RoomStepWork *w);
-#ifdef NON_MATCHING   /* same instructions and control flow; 15 of 112 words differ, only registers (the loop pointer, flags, bit mask and counters sit in other registers) */
+#ifdef NON_MATCHING   /* same instructions and control flow; 13 of 112 words differ, only registers (the original keeps the record count in s0 and the record pointer in t9) */
 void QuickEntry_PickRoom(RoomStepWork *w) {
     s32 i;
     s32 j;
@@ -132,8 +132,7 @@ void QuickEntry_PickRoom(RoomStepWork *w) {
             continue;
         }
         bits = r->flags & 0xFFF;
-        found = 0;
-        for (j = 0; j < r->count; j++) {
+        for (j = 0, found = 0; j < r->count; j++) {
             if ((bits & 0xF) == w->wanted) {
                 found = 1;
                 break;

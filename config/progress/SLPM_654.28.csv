@@ -9871,7 +9871,7 @@ game,update_files_background_tint,0x6aa8a0,224,shared,src/menus/inventory_map_an
 game,reset_files_background_tint,0x6aa980,208,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
 game,bounce_spark_in_box,0x6aaa50,260,version,src/menus/inventory_map_and_files/files_and_map_f1.c,False,False,True
 game,func_006AAB60,0x6aab60,700,original,,False,False,True
-game,func_006AAE20,0x6aae20,412,original,,False,False,True
+game,func_006AAE20,0x6aae20,412,draft,src/menus/inventory_map_and_files/files_and_map_f1.c,False,True,True
 game,find_npc_model_name_index,0x6aafc0,72,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,func_006AB010,0x6ab010,172,version,src/menus/inventory_map_and_files/files_and_map_f1.c,False,False,True
 game,func_006AB0C0,0x6ab0c0,92,version,src/menus/inventory_map_and_files/files_and_map_f1.c,False,False,True
@@ -10513,7 +10513,7 @@ netwk,func_0054DF50,0x54df50,720,original,,False,False,True
 netwk,Room_RemoveLeaver,0x54e220,580,version,src/online/lobby/rooms_and_floors/member_leave_f1.c,False,False,True
 netwk,func_0054E470,0x54e470,72,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_0054E4C0,0x54e4c0,116,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,func_0054E540,0x54e540,524,original,,False,False,True
+netwk,CallBack_Event_Login,0x54e540,524,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_0054E750,0x54e750,80,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_0054E7A0,0x54e7a0,292,shared,src/online/lobby/menus/online_front_end_short.c,False,False,True
 netwk,func_0054E8D0,0x54e8d0,12,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
@@ -10523,7 +10523,7 @@ netwk,func_0054EBE0,0x54ebe0,140,shared,src/online/lobby/menus/online_front_end_
 netwk,func_0054EC70,0x54ec70,100,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,start_request_timeout,0x54ece0,24,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,wait_request_or_leave,0x54ed00,80,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,func_0054ED50,0x54ed50,640,original,,False,False,True
+netwk,record_battle_result,0x54ed50,640,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_0054EFD0,0x54efd0,172,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_0054F080,0x54f080,92,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,func_0054F0E0,0x54f0e0,36,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True

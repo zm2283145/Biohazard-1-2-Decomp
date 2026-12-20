@@ -5058,6 +5058,116 @@ void func_0054E4C0(CNET_RES res) {
     }
 }
 
+#ifdef VERSION_F2
+extern u8 D_0063449C[], D_0062FC0C[], D_0062FA1C[], D_0062FA30[], D_008B9120[], D_008B9128[];
+extern s8 D_0062E762[];
+extern s32 D_0062E344[], D_0062E348[], D_0062E34C[];
+void func_00557750(s32 *out);
+void func_00557760(s32 *out);
+#define LOGIN_WARNING D_0063449C
+#define LOGIN_HANDLE D_0062FA1C
+#define LOGIN_MINI D_0062FA30
+#define LOGIN_ID_COPY D_008B9120
+#define LOGIN_HANDLE_COPY D_008B9128
+#define LOGIN_NOTICE D_0062E762
+#else
+extern u8 D_006387A8[], D_0062FC0C[], D_0062FC14[], D_0062FC28[], D_008B9120[], D_008B9128[];
+extern s8 D_0062EB7A[];
+#define LOGIN_WARNING D_006387A8
+#define LOGIN_HANDLE D_0062FC14
+#define LOGIN_MINI D_0062FC28
+#define LOGIN_ID_COPY D_008B9120
+#define LOGIN_HANDLE_COPY D_008B9128
+#define LOGIN_NOTICE D_0062EB7A
+#endif
+void enter_screen_mode(s32 mode);
+
+/* The lobby server's answers while logging in (res.val -1 for a refusal, res.id which answer). Answer 4 asks for the
+   login warning, 1 moves on to step 3 (straight on, or by step 7 when the account state D_008B90A5 is set), 2 keeps
+   the decided user ID, handle and mini data and copies the ID and handle aside, 5, 3 and 0 move to steps 1, 8 and 5.
+   File 2 also takes answer 12: the two values of the server's notice, as counts of half seconds (x 30 frames, not
+   below 0), around func_005BE050. A refusal with id 7 or 8 shows the server's message (the notice kind 1 or 2) and
+   id 9 goes to screen mode 4.
+   Both games: File 2 adds answer 12, which makes its switch a chain of tests instead of a jump table. */
+void CallBack_Event_Login(CNET_RES res) {
+#ifdef VERSION_F2
+    s32 t;
+#endif
+
+    if (res.val != -1) {
+        switch (res.id) {
+        case 4:
+            gNetFrontStep2[0] = 0;
+            gNetFrontStep[0] = 2;
+            cnLBS_Get_LoginWarningMessage(LOGIN_WARNING);
+            break;
+        case 1:
+            if (D_008B90A5[0] == 0) {
+                gNetFrontStep2[0] = 0;
+                gNetFrontStep[0] = 3;
+                gNetFrontStep3[0] = 0;
+            } else {
+                gNetFrontStep3[0] = 0;
+                gNetFrontStep[0] = 3;
+                gNetFrontStep2[0] = 7;
+            }
+            break;
+        case 2:
+            cnetGet_Login_DecideUserID(D_0062FC0C);
+            cnetGet_Login_DecideUserHandle(LOGIN_HANDLE);
+            cnetGet_Login_DecideUserMiniData(LOGIN_MINI);
+            memcpy(LOGIN_ID_COPY, D_0062FC0C, 8);
+            memcpy(LOGIN_HANDLE_COPY, LOGIN_HANDLE, 0x11);
+            break;
+        case 5:
+            gNetFrontStep2[0] = 0;
+            gNetFrontStep[0] = 1;
+            break;
+        case 3:
+            gNetFrontStep2[0] = 0;
+            gNetFrontStep[0] = 8;
+            break;
+        case 0:
+            gNetFrontStep[0] = 5;
+            gNetFrontStep2[0] = 1;
+            break;
+#ifdef VERSION_F2
+        case 12:
+            func_00557750(&t);
+            D_0062E348[0] = t * 30;
+            if (D_0062E348[0] < 0) {
+                D_0062E348[0] = 0;
+            }
+            func_005BE050(D_0062E344);
+            func_00557760(&t);
+            D_0062E34C[0] = t * 30;
+            if (D_0062E34C[0] < 0) {
+                D_0062E34C[0] = 0;
+            }
+            break;
+#endif
+        }
+    } else {
+        switch (res.id) {
+        case 7:
+            gNetFrontStep2[0] = 0;
+            gNetFrontStep[0] = 4;
+            LOGIN_NOTICE[0] = 1;
+            cnLBS_Get_ServerMessage(gNetFrontServerMessage);
+            break;
+        case 8:
+            gNetFrontStep2[0] = 0;
+            gNetFrontStep[0] = 4;
+            LOGIN_NOTICE[0] = 2;
+            cnLBS_Get_ServerMessage(gNetFrontServerMessage);
+            break;
+        case 9:
+            enter_screen_mode(4);
+            break;
+        }
+    }
+}
+
 /* Both games. */
 void func_0054E750(CNET_RES res) {
     if (gNetFront[0] != 6) {
@@ -5156,6 +5266,121 @@ s32 wait_request_or_leave(void) {
     }
     return 0;
 }
+
+#ifndef VERSION_F2
+/* The record of a finished match that the lobby server asks for: played when there is a stored time, the stage
+   numbers, the session's name, the memory card error and, for the other players in the four shop slots (not this
+   player's ID), each one's character slot (+8 for a second costume, with the costume's base slot looked up in
+   D_00358F00, which ends at 999), whether that slot is in use, ID and handle. */
+typedef struct BattleResult {
+    u8 played;
+    s8 unk1;
+    s8 unk2;
+    u8 unk3;
+    s32 time0;
+    u32 time1;
+    u8 kind[3];
+    u8 slot[3];
+    char id[3][8];
+    char handle[3][17];
+    char name[16];
+    u8 unk6D;
+    u8 pad6E[4];
+    s16 error;
+    u8 pad74[0x10];
+} BattleResult;
+typedef struct SlotMap { u16 from; u8 to; u8 pad[9]; } SlotMap;
+typedef struct ResultScreen { u8 pad0[8]; u8 unk8; s8 unk9; u8 padA[2]; s16 unkC; u8 padE[0x42B]; u8 unk439; } ResultScreen;
+extern SlotMap D_00358F00[];
+extern s32 D_008B910C[];
+extern u8 D_008B9110[], D_008B9120[];
+extern s8 D_008B90AA[], D_008B90AB[];
+extern u8 D_008B90A7[];
+extern s16 D_008B90A8[];
+/* GAME.BIN's get_stored_times, get_shop_slot_state_by_id and get_network_auxiliary_flag_byte, which NETWK.BIN's link
+   knows only by address. */
+#define get_stored_times func_822DA0
+#define get_shop_slot_state_by_id func_8242F0
+#define get_network_auxiliary_flag_byte func_824370
+void get_stored_times(s32 *a, u32 *b);
+s32 read_shop_slot(s8 id, s8 *a, s8 *b, void *name, void *second);
+s8 get_shop_slot_state_by_id(s8 id);
+s32 get_network_auxiliary_flag_byte(void);
+s16 mcsls_get_error_code(void);
+void cnLBS_Set_BattleResult(void *src);
+
+/* Fills in the record of the match just played (BattleResult) and hands it to the lobby client to send; also copies
+   the stage numbers to the screen (w) and sets unk439 when, in account state 3, a time is stored and
+   get_network_auxiliary_flag_byte is 0.
+   File 1 only: File 2's twin (f2_func_0054DE90) also checks the boot information and fills more fields. */
+void record_battle_result(ResultScreen *w) {
+    BattleResult r;
+    char handle[17];
+    char id[9];
+    s8 a;
+    s8 b;
+    s32 i;
+    s32 n;
+    s32 k;
+
+    memset(&r, 0, sizeof(r));
+    r.unk6D = D_008B910C[0];
+    memcpy(r.name, D_008B9110, 16);
+    get_stored_times(&r.time0, &r.time1);
+    r.played = r.time0 != 0;
+    r.unk1 = D_008B90A3[0];
+    w->unkC = r.unk3 = D_008B90A8[0];
+    w->unk9 = D_008B90AA[0];
+    if (D_008B90AA[0] != 0) {
+        r.unk3 += 8;
+    }
+    w->unk8 = D_008B90A7[0];
+    r.unk2 = D_008B90AB[0];
+    r.error = mcsls_get_error_code();
+    for (i = 0, n = 0; i < 4; i++) {
+        memset(id, 0, 9);
+        memset(handle, 0, 17);
+        read_shop_slot(i, &a, &b, id, handle);
+        if (id[0] != 0 && strcmp(id, (char *)D_008B9120) != 0) {
+            r.slot[n] = a;
+            if (b != 0) {
+                r.slot[n] += 8;
+                k = 0;
+                while (1) {
+                    if (D_00358F00[k].from == 999) {
+                        break;
+                    }
+                    if (a - 1 == D_00358F00[k].from) {
+                        a = D_00358F00[k].to;
+                        break;
+                    }
+                    k++;
+                }
+            }
+            if (get_shop_slot_state_by_id(a) != 0) {
+                r.kind[n] = 1;
+            } else {
+                r.kind[n] = 2;
+            }
+            strcpy(r.id[n], id);
+            strcpy(r.handle[n], handle);
+            n++;
+        }
+    }
+    cnLBS_Set_BattleResult(&r);
+    w->unk439 = 0;
+    if (D_008B90A5[0] == 3) {
+        if (r.time0 == 0) {
+            w->unk439 = 0;
+        } else if (get_network_auxiliary_flag_byte() == 0) {
+            w->unk439 = 1;
+        }
+    }
+}
+#endif
+#undef get_stored_times
+#undef get_shop_slot_state_by_id
+#undef get_network_auxiliary_flag_byte
 
 extern u8 D_0023C0C0;
 extern u8 D_0068BA70[];

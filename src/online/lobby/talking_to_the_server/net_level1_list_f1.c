@@ -99,11 +99,11 @@ void LobbyReply_Level1GroupInfo(void);
 /* Walks the page list after the last type 0x13 item before item n, and cuts the string of each type 6 and 7 item back to its start.
    File 1 only. */
 void func_0056B5B0(s32 n);
-#ifdef NON_MATCHING   /* 37 words, registers only: the list, start, item and counter are in others (ours a3, t0, t1) */
+#ifdef NON_MATCHING   /* 23 words, registers only: a3 and t0 trade places (the list and item of the first loop, the counter and item of the second) */
 void func_0056B5B0(s32 n) {
     s32 i;
-    NetBsItem *item;
     s32 start;
+    NetBsItem *item;
     u8 *p;
 
     for (i = 0; i < 500; i++) {
@@ -136,8 +136,7 @@ found:
                 do {
                     p--;
                 } while (*p != 0);
-                p++;
-                *p = 0;
+                *++p = 0;
                 ((NetBsItem *)D_0023C08C->pageObj[i])->text = p;
             }
             break;

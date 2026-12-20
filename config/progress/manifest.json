@@ -1,5 +1,5 @@
 {
-  "inputs": "2b6099a24ceedb9ffad9528e2299642dd2b85b3f7181058f0857985c28b3a4d2",
+  "inputs": "b231c588fad1b939c739047dd629a5f5a2267cdabb2d4c06ba3440293bdc5d29",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "3b5c342546ec4f375765b8aa72c560581a6a6a4860738bff64e0edf9e860ef5b",
-    "audit": "962f6e10772d3fde4d30645f78fd6923facca76112e6d575cfc6533c759d1261",
+    "report": "df0c5f20caefc84b8a183a4d848f9f3c6ae6482d7493afb6b3877325db992ac2",
+    "audit": "f7cc0695d2ec56405c629baa03c9e78906eae622754ceeffaa6e4c8fd2d2441c",
     "tables": {
       "main": [
         {
@@ -60726,10 +60726,15 @@
           "size": 36
         },
         {
-          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "CallBack_Event_Login",
           "address": 6236704,
-          "size": 32
+          "size": 24
+        },
+        {
+          "source": "src/online/lobby/menus/lobby_ptr_tables_f1.c",
+          "section": ".sdata",
+          "address": 6236728,
+          "size": 8
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f1.c",
@@ -81713,8 +81718,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "2a4f7cf1c7e6f7fb7daea39c74f09c6601821a297ac35c483a7fcf87f5ec6531",
-    "audit": "469d65a26e3223aad1b215679bb0d5225fefeb999709f4bb1f7387de34dfdd1f",
+    "report": "7717a37f9aed3c239d8021d9feea0c62b0ddf3c4bfb69521ce694fdd21a88e32",
+    "audit": "8656dfc12eb650c43865f9adf0f3c6a07d087fada814c49ab696acdfa6e07aa5",
     "tables": {
       "main": [
         {

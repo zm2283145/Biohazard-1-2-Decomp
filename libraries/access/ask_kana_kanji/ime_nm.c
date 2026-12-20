@@ -1264,7 +1264,7 @@ int setmean(u16 *out, u16 c, int kind) {
     return 2;
 }
 
-#ifdef NON_MATCHING   /* 45 words off: the original sign-extends off >> 12 before reading temp_page, saves off in s4 after the test and copies the page pointer twice */
+#ifdef NON_MATCHING   /* 23 words off: only the saved registers differ (the original keeps dst, src, len, the key length and off in s0 to s4 and the record in s5) */
 /* Moves a record out of the temporary page that is being replaced into the new page's free space. */
 // src: MH1 main/ime/ime_nm.c shift_temp
 void shift_temp(s32 off)
@@ -1286,11 +1286,10 @@ void shift_temp(s32 off)
         if (pg != temp_page) {
             pg = src[2];
             strncpy(key, src + 3, pg);
-            key[pg] = 0;
+            key[(s16)pg] = 0;
             srch_node(key, pg, &nd);
             if (nd->rec == src) {
                 nd->rec = dst;
-                len--;
                 while (len-- != 0) {
                     *dst++ = *src++;
                 }

@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,317 functions are unfinished: 719 in File 1 and 1,598 in File 2.** 548 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,314 functions are unfinished: 717 in File 1 and 1,597 in File 2.** 549 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -43,7 +43,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Menus: character select | [2](unfinished/file1.md#menus-character-select) | 0 | 1 | 24 | 8% |
 | Menus: collection | [3](unfinished/file1.md#menus-collection) | [25](unfinished/file2.md#menus-collection) | 12 | 244 | 16% |
 | Menus: in game | 0 | [7](unfinished/file2.md#menus-in-game) | 0 | 5 | 0% |
-| Menus: inventory map and files | [30](unfinished/file1.md#menus-inventory-map-and-files) | [51](unfinished/file2.md#menus-inventory-map-and-files) | 22 | 222 | 27% |
+| Menus: inventory map and files | [30](unfinished/file1.md#menus-inventory-map-and-files) | [51](unfinished/file2.md#menus-inventory-map-and-files) | 23 | 222 | 27% |
 | Menus: title screen | [8](unfinished/file1.md#menus-title-screen) | [10](unfinished/file2.md#menus-title-screen) | 8 | 183 | 16% |
 | Online: connection | [7](unfinished/file1.md#online-connection) | [8](unfinished/file2.md#online-connection) | 5 | 301 | 92% |
 | Online: game session | [3](unfinished/file1.md#online-game-session) | [4](unfinished/file2.md#online-game-session) | 1 | 77 | 27% |
@@ -53,7 +53,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Online: lobby, chat | [2](unfinished/file1.md#online-lobby-chat) | [4](unfinished/file2.md#online-lobby-chat) | 2 | 19 | 37% |
 | Online: lobby, friends and mail | [3](unfinished/file1.md#online-lobby-friends-and-mail) | [3](unfinished/file2.md#online-lobby-friends-and-mail) | 2 | 154 | 19% |
 | Online: lobby, keyboard | [5](unfinished/file1.md#online-lobby-keyboard) | [6](unfinished/file2.md#online-lobby-keyboard) | 5 | 108 | 94% |
-| Online: lobby, menus | [33](unfinished/file1.md#online-lobby-menus) | [26](unfinished/file2.md#online-lobby-menus) | 14 | 406 | 25% |
+| Online: lobby, menus | [31](unfinished/file1.md#online-lobby-menus) | [25](unfinished/file2.md#online-lobby-menus) | 14 | 408 | 25% |
 | Online: lobby, network settings | [16](unfinished/file1.md#online-lobby-network-settings) | [13](unfinished/file2.md#online-lobby-network-settings) | 6 | 212 | 46% |
 | Online: lobby, rooms and floors | [20](unfinished/file1.md#online-lobby-rooms-and-floors) | [17](unfinished/file2.md#online-lobby-rooms-and-floors) | 13 | 292 | 16% |
 | Online: lobby, talking to the server | [8](unfinished/file1.md#online-lobby-talking-to-the-server) | [5](unfinished/file2.md#online-lobby-talking-to-the-server) | 6 | 494 | 69% |
@@ -65,7 +65,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,379 of the games' own 11,699 finished functions are readable (37.4%).
+Over the whole game: 4,379 of the games' own 11,701 finished functions are readable (37.4%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 
