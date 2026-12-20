@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,394 functions are unfinished: 734 in File 1 and 1,660 in File 2.** 553 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,393 functions are unfinished: 734 in File 1 and 1,659 in File 2.** 553 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -15,7 +15,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: camera | [2](unfinished/file1.md#game-camera) | [1](unfinished/file2.md#game-camera) | 3 | 13 | 38% |
 | Game: combat | [9](unfinished/file1.md#game-combat) | [10](unfinished/file2.md#game-combat) | 9 | 20 | 50% |
 | Game: effects | [6](unfinished/file1.md#game-effects) | [18](unfinished/file2.md#game-effects) | 4 | 107 | 25% |
-| Game: enemies | [107](unfinished/file1.md#game-enemies) | [261](unfinished/file2.md#game-enemies) | 41 | 2,146 | 36% |
+| Game: enemies | [107](unfinished/file1.md#game-enemies) | [260](unfinished/file2.md#game-enemies) | 41 | 2,146 | 36% |
 | Game: game flow | [19](unfinished/file1.md#game-game-flow) | [37](unfinished/file2.md#game-game-flow) | 16 | 201 | 26% |
 | Game: items | [14](unfinished/file1.md#game-items) | [25](unfinished/file2.md#game-items) | 7 | 237 | 32% |
 | Game: not sorted yet | [110](unfinished/file1.md#game-not-sorted-yet) | [232](unfinished/file2.md#game-not-sorted-yet) | 45 | 833 | 25% |

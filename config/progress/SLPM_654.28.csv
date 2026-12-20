@@ -2166,7 +2166,7 @@ main,MPVM2V_Finish,0x15b548,20,shared,libraries/cri/mpeg_video/func_00BD9840.c,F
 main,MPVM2V_Create,0x15b560,20,shared,libraries/cri/mpeg_video/func_00BD9840_1.c,False,False,True
 main,MPVM2V_Destroy,0x15b578,24,shared,libraries/cri/mpeg_video/func_00BD9840_1.c,False,False,True
 main,MPVM2V_DecodePicAtr,0x15b590,192,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
-main,mpv_GetLowerInf,0x15b650,340,draft,libraries/cri/mpeg_video/mpvhdr_scan.c,False,True,True
+main,MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate,0x15b650,340,original,,False,False,True
 main,mpv_MulDiv,0x15b7a8,20,shared,libraries/cri/mpeg_video/mpv.c,False,False,True
 main,UTY_MulDiv,0x15b7c0,108,version,libraries/cri/system/UTY_MulDiv_f1.c,False,False,True
 main,UTY_MulDivRound,0x15b830,176,version,libraries/cri/system/UTY_MulDivRound_f1.c,False,False,True
@@ -6355,7 +6355,7 @@ game,refresh_actor_control_and_store_explicit_substate_candidate,0x577ca0,220,sh
 game,build_direction_pair_quaternion_from_normalized_sum_candidate,0x577d80,124,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,build_up_alignment_quaternion_for_one_or_two_modes_candidate,0x577e00,216,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,Enemy_AlignToFloorByType,0x577ee0,152,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
-game,Char_BounceHeadingOffWall,0x577f80,360,version,src/game/not_sorted_yet/not_sorted_yet_f1.c,False,False,True
+game,Char_BounceHeadingOffWall,0x577f80,360,shared,src/game/not_sorted_yet/bounce_heading_off_wall.c,False,False,True
 game,Enemy_HasTouchedCharacter,0x5780f0,96,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,configure_all_animation_tracks_from_category_motion_descriptor_candidate,0x578150,256,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,Enemy_StartMotionOnTrack,0x578250,176,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True

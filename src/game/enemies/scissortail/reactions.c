@@ -48,7 +48,7 @@ void Scissortail_LaunchOffWall(Thing *t) {
                 t->unkC40 = D_00239E14;
             }
             t->unkBA3 = 0;
-            Char_BounceHeadingOffWall((HitThing *)t, scis->surfaceNormal);
+            Char_BounceHeadingOffWall(t, scis->surfaceNormal);
             derive_actor_ballistic_duration_from_global_acceleration_height_and_initial_velocity(
                 t, t->unkC40, t->forward[1]);
         }

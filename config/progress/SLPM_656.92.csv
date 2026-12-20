@@ -6590,7 +6590,7 @@ game,refresh_actor_control_and_store_explicit_substate_candidate,0x57c6c0,220,sh
 game,build_direction_pair_quaternion_from_normalized_sum_candidate,0x57c7a0,124,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,build_up_alignment_quaternion_for_one_or_two_modes_candidate,0x57c820,216,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,Enemy_ApplyTiltAndMoveByType,0x57c900,128,version,src/game/enemies/enemies_f2.c,False,False,True
-game,Char_BounceHeadingOffWall,0x57c980,360,original,,False,False,True
+game,Char_BounceHeadingOffWall,0x57c980,360,shared,src/game/not_sorted_yet/bounce_heading_off_wall.c,False,False,True
 game,Enemy_HasTouchedCharacter,0x57caf0,96,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,Enemy_StartMotionLayers,0x57cb50,260,version,src/game/player/player_28_f2.c,False,False,True
 game,func_0057CC60,0x57cc60,280,version,src/game/player/player_28_f2.c,False,False,True

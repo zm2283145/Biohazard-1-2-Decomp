@@ -102,7 +102,7 @@ void Licker_RecoilAndFall(Thing *t) {
         }
         if (--v->fallTimer < 0) {
             v->alignStep = 0;
-            Char_BounceHeadingOffWall((HitThing *)t, v->refVec);
+            Char_BounceHeadingOffWall(t, v->refVec);
             t->pos[1] = v->surfaceOfs;
             Licker_SetAction(t, 4, 0);
         }

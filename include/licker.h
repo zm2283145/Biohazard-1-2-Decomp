@@ -56,7 +56,7 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 void Vec3_Scale(f32 *out, const f32 *in, f32 scale);
 s16 func_00346C50(const f32 *from, const f32 *to);
 s32 Licker_ProbeSurfaces(Thing *t, f32 *normalOut, f32 *pointOut);
-void Char_BounceHeadingOffWall(HitThing *t, f32 *vec);
+void Char_BounceHeadingOffWall(Thing *t, f32 *vec);
 #ifdef VERSION_F2
 void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005FEA40(Thing *t, s32 motion, f32 start);
 void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950(Thing *t, u8 act, u8 step);

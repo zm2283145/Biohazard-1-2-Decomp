@@ -1433,59 +1433,6 @@ void Task_TurnRoomModelByCurve(SlotTask *t) {
 }
 #pragma pop
 
-extern Vec3 D_006D6210;
-extern Vec3 D_006D6220;
-void func_00340310(s32 x, s32 y, s32 z, f32 *m);
-
-/* Mirrors an enemy's heading across the horizontal line whose direction comes from the given vector.
-   File 1 only. */
-void Char_BounceHeadingOffWall(HitThing *t, f32 *vec);
-/* Bounces a character's heading off a wall: the wall's direction is the cross product of up and the given normal
-   vector, and the character's forward direction is mirrored across it to give its new heading. Does nothing when
-   the vector is straight up.
-   File 1 only. */
-void Char_BounceHeadingOffWall(HitThing *t, f32 *vec) {
-    Vec3 fwd = D_006D6210;
-    f32 spare[3] = {0};
-    Vec3 up = D_006D6220;
-    f32 m[16];
-    f32 side[3];
-    f32 out[3];
-    /* match: one declaration each, in this order: it gives the original's float registers */
-    f32 a;
-    f32 c;
-    f32 d;
-    f32 n;
-    f32 k;
-    f32 fx;
-    f32 aa;
-    f32 cc;
-    f32 fz;
-    f32 ac;
-
-    func_00340310(0, t->yaw, 0, m);
-    flvecApplyMat33_2(&fwd.x, m);
-    flvecOuterProduct(side, &up.x, vec);
-    if (side[0] == 0.0f && side[1] == 0.0f && side[2] == 0.0f) {
-        return;
-    }
-    flvecNormalize(side);
-    out[1] = 0.0f;
-    a = side[0];
-    c = side[2];
-    fz = fwd.z;
-    fx = fwd.x;
-    cc = c * c;
-    ac = a * c;
-    aa = a * a;
-    n = aa + cc;
-    k = ac * -2.0f;
-    d = aa - cc;
-    out[0] = (k * fz - d * fx) / n;
-    out[2] = (k * fx + d * fz) / n;
-    t->yaw = func_00346C50(out, spare);
-}
-
 extern u8 gEnemyPool[][0xD90];
 s8 Enemy_PickRoutePoint(f32 *out, s8 node, s8 scen);
 void func_001AF000(s32 kind, u8 *buf, s32 a, s32 size);

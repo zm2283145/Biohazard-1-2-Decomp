@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,660 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,659 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -107,7 +107,6 @@ One folder or file per enemy, and what they share.
 | `func_005BC090` | `game` 005BC090 | 88 | [tentacle_tip.c](../../src/game/enemies/tentacle_tip/tentacle_tip.c) | Calls read\_category\_resource\_float\_at\_bba\_index, lookup\_record\_relocation\_descriptor\_by\_two\_keys\_and\_slot\_candidate, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate |
 | `func_006EB870` | `game` 006EB870 | 89 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, EnemySet\_FindThing |
 | `func_006ECA70` | `game` 006ECA70 | 89 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate, Enemy\_WritePlaceByteFullMsg41. Calls encode\_float\_xyz, append\_low\_order\_integer\_bits, Enemy\_PackInterest |
-| `Char_BounceHeadingOffWall` | `game` 0057C980 | 90 | [enemies_f2.c](../../src/game/enemies/enemies_f2.c) | As in the other game: Bounces a character's heading off a wall: the wall's direction is the cross product of up and the given normal vector, and the character's forward direction is mirrored across ... |
 | `func_0065A670` | `game` 0065A670 | 90 | [enemy_action_steps_f2.c](../../src/game/enemies/common/enemy_action_steps_f2.c) | Called by func\_006544C0, func\_00654900, func\_00655F50 |
 | `f2_func_005E7280` | `game` 005E7280 | 91 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls Enemy\_ForgetTargets, lookup\_record\_relocation\_descriptor\_by\_two\_keys\_and\_slot\_candidate, Enemy45\_SetStep |
 | `func_006ED1C0` | `game` 006ED1C0 | 91 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, EnemySet\_FindThing, read\_low\_order\_integer\_bits |

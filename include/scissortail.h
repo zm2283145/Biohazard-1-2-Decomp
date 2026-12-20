@@ -63,7 +63,7 @@ void Scissortail_BuildMatrixAndMove(Thing *t);
 void func_0062A8A0(Thing *t);
 s16 heading_to_target_aligned(HeadingView *v, f32 *target);
 u16 random_number(s32 n);
-void Char_BounceHeadingOffWall(HitThing *t, f32 *v);
+void Char_BounceHeadingOffWall(Thing *t, f32 *v);
 void Enemy_UpdateRouteGoal(Thing *t, s32 restart, s8 group);
 void run_phase_a_motion6_then_clear_phase_after_positive_completion(Thing *t);
 s16 S16_ClampAbs(s16 v, s16 lim);
