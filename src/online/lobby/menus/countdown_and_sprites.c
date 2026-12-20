@@ -122,6 +122,116 @@ void emit_scaled_browser_textured_sprite_packet_with_caller_depth(NetSprDesc *s,
     emit_scaled_sprite(s, z, gSpritePacket);
 }
 
+/* An untextured rectangle from (x0, y0) to (x1, y1) in the colour, x scaled to the screen's width. */
+typedef struct {
+    s16 x0, y0, x1, y1;
+    s32 color;
+} NetRectDesc;
+
+extern u32 D_005E6BC0[];        /* the solid rectangle's packet header */
+
+/* Draws a scaled browser rectangle in one colour at the depth the caller gives (0 is the far plane, negative wraps
+   to the near end).
+   Both games. */
+void emit_scaled_browser_solid_rectangle_packet_with_caller_depth(NetRectDesc *r, s32 z) {
+    s32 ox;
+    s32 oy;
+    s32 x0;
+    s32 y0;
+    s32 x1;
+    s32 y1;
+    f32 sx;
+    u32 c;
+
+    if (flPs2State.drawOff == 0) {
+        ox = (0x1000 - flPs2State.width) / 2 * 16;
+        oy = (0x1000 - flPs2State.dispHeight) / 2 * 16;
+        sx = flPs2State.width / 640.0f;
+        x0 = 16.0f * (r->x0 * sx);
+        y0 = r->y0 * 16;
+        x1 = 16.0f * (r->x1 * sx);
+        y1 = r->y1 * 16;
+        if (flPs2State.field == 0) {
+            y0 >>= 1;
+            y1 >>= 1;
+        }
+        x0 += ox;
+        x1 += ox;
+        y0 += oy;
+        y1 += oy;
+        flPS2_Mem_move16_16A((u128 *)D_005E6BC0, (u128 *)PS2_SPR(0x70000000), 3);
+        c = convert_color_to_half_intensity(r->color, 1);
+        *(u64 *)PS2_SPR(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
+                                       ((u64)(c & 0xFF) << 16) | ((u64)((c >> 24) & 0xFF) << 24)) | ((u64)1 << 32);
+        *(u64 *)PS2_SPR(0x70000030) = ((u64)(u32)z << 32) | ((s64)x0 | ((s64)y0 << 16));
+        *(u64 *)PS2_SPR(0x70000038) = ((u64)(u32)z << 32) | ((s64)x1 | ((s64)y1 << 16));
+        flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
+    }
+}
+
+/* A flat triangle in the colour (Prim_Tri; BsDrawTriangle fills it in). */
+typedef struct {
+    s16 x0, y0, x1, y1, x2, y2;
+    u32 color;
+} NetTriDesc;
+
+extern u32 D_005E6C00[];        /* the triangle's packet header */
+
+/* Draws a flat triangle at the far plane (zMax), x scaled to the screen's width; always 1.
+   Both games. */
+#ifdef NON_MATCHING   /* 2 words: the last packet word is built in a1, the original builds it in v0 */
+s32 Prim_Tri(NetTriDesc *t) {
+    s32 x0;
+    s32 y0;
+    s32 ox;
+    s32 oy;
+    s32 x1;
+    s32 y1;
+    s32 x2;
+    s32 y2;
+    f32 sx;
+    u32 c;
+    u64 z;
+
+    if (flPs2State.drawOff != 0) {
+        return 1;
+    }
+    flPS2_Mem_move16_16A((u128 *)D_005E6C00, (u128 *)PS2_SPR(0x70000000), 3);
+    c = convert_color_to_half_intensity(t->color, 1);
+    *(u64 *)PS2_SPR(0x70000028) = ((u64)((c >> 16) & 0xFF) | ((u64)((c >> 8) & 0xFF) << 8) |
+                                   ((u64)(c & 0xFF) << 16) | ((u64)((c >> 24) & 0xFF) << 24)) | ((u64)1 << 32);
+    ox = (0x1000 - flPs2State.width) / 2 * 16;
+    oy = (0x1000 - flPs2State.dispHeight) / 2 * 16;
+    sx = flPs2State.width / 640.0f;
+    x0 = 16.0f * (t->x0 * sx);
+    y0 = t->y0 * 16;
+    x1 = 16.0f * (t->x1 * sx);
+    y1 = t->y1 * 16;
+    x2 = 16.0f * (t->x2 * sx);
+    y2 = t->y2 * 16;
+    if (flPs2State.field == 0) {
+        y0 >>= 1;
+        y1 >>= 1;
+        y2 >>= 1;
+    }
+    x0 += ox;
+    y0 += oy;
+    x1 += ox;
+    y1 += oy;
+    x2 += ox;
+    y2 += oy;
+    z = (u64)(u32)flPs2State.zMax << 32;
+    *(u64 *)PS2_SPR(0x70000030) = z | ((s64)x0 | ((s64)y0 << 16));
+    z = (u64)(u32)flPs2State.zMax << 32;
+    *(u64 *)PS2_SPR(0x70000038) = z | ((s64)x1 | ((s64)y1 << 16));
+    z = (u64)(u32)flPs2State.zMax << 32;
+    z |= (s64)x2 | ((s64)y2 << 16);
+    *(u64 *)PS2_SPR(0x70000040) = z;
+    flPS2psAddQueue((u32 *)PS2_SPR(0x70000000));
+    return 1;
+}
+#endif
+
 #ifndef VERSION_F2
 /* The same rectangle with the second packet header; only File 1 has this copy.
    File 1 only. */

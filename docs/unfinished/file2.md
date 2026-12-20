@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,613 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,609 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1692,7 +1692,7 @@ The on-screen and USB keyboards.
 |---|---|---|---|---|
 | `palette_ng_sub` | `netwk` 00555080 | 112 | [draft](../../src/online/lobby/keyboard/f_sk_2.c#L59) | about 80 words off: the original keeps the switch value (andi v1) apart from the default value (andi t2) |
 | `roma_ck_sub` | `netwk` 005A1ED0 | 191 | [draft](../../src/online/lobby/keyboard/f_hk_2.c#L550) | Takes the romaji typed just before the cursor and, when it spells a syllable in roma\_tbl, replaces it in the letters typed with that syllable's kana in the form asked for (KBD\_KANA\_\*) |
-| `SoftKeyboard_move` | `netwk` 00552F10 | 278 | [draft](../../src/online/lobby/keyboard/f_sk.c#L787) | Runs the keyboard for one frame: the USB keyboard, then the pad (held: the buttons held; pressed: those newly pressed) |
+| `SoftKeyboard_move` | `netwk` 00552F10 | 278 | [draft](../../src/online/lobby/keyboard/f_sk.c#L786) | Runs the keyboard for one frame: the USB keyboard, then the pad (held: the buttons held; pressed: those newly pressed) |
 | `func_005A5610` | `netwk` 005A04B0 | 379 | [f_hk_2.c](../../src/online/lobby/keyboard/f_hk_2.c) | Called by sk\_cmd\_input. Calls cmd\_kakutei\_all, hk\_shift\_key\_ck, sk\_zenkaku\_ck |
 | `func_005A2680` | `netwk` 005A2680 | 392 | [f_hk_2.c](../../src/online/lobby/keyboard/f_hk_2.c) | Called by func\_00554E60. Calls set\_font\_glyph\_sizes, strlen, sk\_letlenU |
 | `func_00554E60` | `netwk` 005546F0 | 420 | [f_sk_d.c](../../src/online/lobby/keyboard/f_sk_d.c) | Called by draw\_overlay\_pool\_and\_avatars, Browser\_RunKeyboard, run\_settings\_screens. Calls emit\_scaled\_browser\_solid\_rectangle\_packet\_with\_caller\_depth, SetFilterMode, hk\_cursor\_check |
@@ -1706,7 +1706,6 @@ The lobby's menus and options.
 | `lookup_grouped_obfuscated_item_label_or_scenario_item_literal` | `netwk` 005947C0 | 77 | [draft](../../src/online/lobby/menus/item_label.c#L30) | The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not loaded or has no such item |
 | `NetScreens_LoadTextures` | `netwk` 00594410 | 96 | [draft](../../src/online/lobby/menus/netwk_textures_f2.c#L33) | Loads netwk.tex (D\_005F6C50) into the work memory, unpacks its nine pictures into the resource cache (ids from 0x4000 on) and gives the first seven handles to a and the last two to b |
 | `TopInfo_StepNotice` | `netwk` 0054AC20 | 113 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | As in the other game: Steps the top information notice: asks the server for it, shows its message when this player's level says so, and waits for the confirm (circle) button |
-| `emit_scaled_browser_solid_rectangle_packet_with_caller_depth` | `netwk` 00593B20 | 126 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Its name says: emit scaled browser solid rectangle packet with caller depth |
 | `load_png_texture` | `netwk` 005BD980 | 134 | [front_end_setup_f2.c](../../src/online/lobby/menus/front_end_setup_f2.c) | Its name says: load png texture |
 | `func_005BDBA0` | `netwk` 005BDBA0 | 134 | [front_end_setup_f2.c](../../src/online/lobby/menus/front_end_setup_f2.c) | Called by load\_png\_texture. Calls Pal\_FindFree, flPS2GetPaletteInfoFromContext, flPS2GetSystemMemoryHandle |
 | `run_auxiliary_resource_transition_and_restore_render_callback` | `netwk` 0054A4B0 | 137 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: run auxiliary resource transition and restore render callback |
@@ -1714,8 +1713,8 @@ The lobby's menus and options.
 | `func_0054D040` | `netwk` 0054D040 | 163 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls cnLBS\_Get\_RoomLeaveUser, LobbyReq\_ChatData, memcpy |
 | `func_0054D5A0` | `netwk` 0054D5A0 | 166 | [screen_widgets_f2.c](../../src/online/lobby/menus/screen_widgets_f2.c) | Calls cnLBS\_Get\_LoginWarningMessage, cnetGet\_Login\_DecideUserID, cnetGet\_Login\_DecideUserHandle |
 | `draw_menu_page_lines` | `netwk` 005935D0 | 177 | [draft](../../src/online/lobby/menus/menu_page_lines.c#L30) | Draws a page's lines |
-| `split_text_into_segments` | `netwk` 0054E8D0 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6595) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
-| `Prim_Tri` | `netwk` 00593D20 | 194 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Its name says: Prim Tri |
+| `split_text_into_segments` | `netwk` 0054E8D0 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6658) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
+| `Prim_Tri` | `netwk` 00593D20 | 194 | [draft](../../src/online/lobby/menus/countdown_and_sprites.c#L183) | Draws a flat triangle at the far plane (zMax), x scaled to the screen's width; always 1 |
 | `func_005B01C0` | `netwk` 005B01C0 | 199 | [menu_screens_f2.c](../../src/online/lobby/menus/menu_screens_f2.c) | Calls ui\_draw\_set\_size, ui\_draw\_set\_color, sprintf |
 | `f2_func_00553370` | `netwk` 00553370 | 200 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by SoftKeyboard\_move. Calls sk\_get\_key\_code, cmd\_prev\_bun, cmd\_next\_bun |
 | `f2_func_0054DE90` | `netwk` 0054DE90 | 206 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Called by bootstrap\_callback\_registry\_and\_local\_identity\_request. Calls memset, memcpy, get\_session\_status\_code |
@@ -1796,9 +1795,7 @@ The small web browser that shows the lobby's pages.
 | `add_dropdown_option_text` | `netwk` 00585370 | 65 | [adding_page_items.c](../../src/online/lobby/web_pages/drawing/adding_page_items.c) | As in the other game: Skips the white space at the start of an option's text and cuts it off at the end, remembers the longest text of the list and, when this is the drawing pass outside a frame, ... |
 | `func_0056B5B0` | `netwk` 0056C660 | 79 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_0056A2F0 |
 | `Browser_ColorSlot` | `netwk` 005633F0 | 80 | [draft](../../src/online/lobby/web_pages/drawing/text_colours.c#L28) | The browser's text colour as a palette slot: finds the one already made for color (0 means 1) and flag, else makes one in a free slot (2 to 15); 1 if none is free |
-| `Page_DrawTextLine` | `netwk` 00575450 | 108 | [draft](../../src/online/lobby/web_pages/drawing/one_line_of_text.c#L28) | Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the given size |
-| `finish_cell_tag` | `netwk` 00582EA0 | 109 | [table_tags.c](../../src/online/lobby/web_pages/html_tags/table_tags.c) | Its name says: finish cell tag |
-| `DlgMenu_Draw` | `netwk` 00573950 | 116 | [draft](../../src/online/lobby/web_pages/drawing/page_objects_and_small_menu.c#L69) | The menu window's draw task: its frame, its three lines and a box around the chosen one |
+| `Page_DrawTextLine` | `netwk` 00575450 | 108 | [draft](../../src/online/lobby/web_pages/drawing/one_line_of_text.c#L32) | Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the given size |
 | `MoveAndTransSet` | `netwk` 00563140 | 128 | [draft](../../src/online/lobby/web_pages/drawing/queueing_the_passes.c#L38) | Each frame: sets the background colour (the page's own, or black while a dialog or fade has the screen) and queues the browser's draw layers in order: background, page objects, scroll bars and title, ... |
 | `func_00568010` | `netwk` 00568010 | 133 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_00568230. Calls play\_cursor\_sound |
 | `func_005678E0` | `netwk` 005678E0 | 136 | [dialog_steps.c](../../src/online/lobby/web_pages/dialogs/dialog_steps.c) | Calls strcmp, List\_MoveCursor, play\_confirm\_sound |
@@ -1811,7 +1808,6 @@ The small web browser that shows the lobby's pages.
 | `decode_png_rows_to_padded_rgb_alpha_or_eight_bit_indices` | `netwk` 005BD670 | 175 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: decode png rows to padded rgb alpha or eight bit indices |
 | `DlgBox_Draw` | `netwk` 00574EF0 | 179 | [the other game's C](../../src/online/lobby/web_pages/drawing/windows_and_scroll_bars.c#L143) | File 2 has a different copy of this function that is not matched yet |
 | `Portal_ShowErrorPage` | `netwk` 0056DD90 | 182 | [the other game's C](../../src/online/lobby/web_pages/dialogs/signin_error.c#L52) | Turns the sign-in error code into an error page and makes it the next page: returns 1 when it did, 0 when the page is a session or account data page (it leaves those alone), -1 when there is no code ... |
-| `Prim_Sprite` | `netwk` 00575600 | 182 | [rectangles_and_sprites.c](../../src/online/lobby/web_pages/drawing/rectangles_and_sprites.c) | Its name says: Prim Sprite |
 | `func_0057C8D0` | `netwk` 0057C8D0 | 185 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls drawDialogMenu, PageTex\_Get, Prim\_DrawSprite |
 | `png_decode_idat` | `netwk` 005BCB80 | 192 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: png decode idat |
 | `CheckHTMLSource` | `netwk` 00565200 | 195 | [text_colours.c](../../src/online/lobby/web_pages/drawing/text_colours.c) | Its name says: CheckHTMLSource |

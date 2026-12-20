@@ -12124,7 +12124,7 @@ netwk,DlgStatus_Draw,0x573600,568,shared,src/online/lobby/web_pages/drawing/wind
 netwk,BsToolMenuTrans,0x573840,8,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,DlgMenu_Create,0x573850,160,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,DlgMenu_Update,0x5738f0,84,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
-netwk,DlgMenu_Draw,0x573950,464,draft,src/online/lobby/web_pages/drawing/page_objects_and_small_menu.c,False,True,True
+netwk,DlgMenu_Draw,0x573950,464,shared,src/online/lobby/web_pages/drawing/page_objects_and_small_menu.c,False,False,True
 netwk,Browser_OpenKeyboard,0x573b20,176,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,Browser_RunKeyboard,0x573bd0,236,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,BsSoftKbdTrans,0x573cc0,8,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
@@ -12144,7 +12144,7 @@ netwk,BsDrawTriangle,0x575200,200,shared,src/online/lobby/web_pages/drawing/shap
 netwk,Prim_DrawRect,0x5752d0,152,shared,src/online/lobby/web_pages/drawing/rectangles_and_sprites.c,False,False,True
 netwk,Prim_DrawSprite,0x575370,220,shared,src/online/lobby/web_pages/drawing/rectangles_and_sprites.c,False,False,True
 netwk,Page_DrawTextLine,0x575450,432,draft,src/online/lobby/web_pages/drawing/one_line_of_text.c,False,True,True
-netwk,Prim_Sprite,0x575600,728,original,,False,False,True
+netwk,Prim_Sprite,0x575600,728,shared,src/online/lobby/web_pages/drawing/one_line_of_text.c,False,False,True
 netwk,MsgText_DrawLine,0x5758e0,268,version,src/online/lobby/rooms_and_floors/msg_lines_f2.c,False,False,True
 netwk,MsgText_DrawCentred,0x5759f0,200,version,src/online/lobby/rooms_and_floors/msg_lines_f2.c,False,False,True
 netwk,BsParseInitialize,0x575ac0,20,shared,src/online/lobby/web_pages/reading_html/clearing_and_stopping.c,False,False,True
@@ -12365,7 +12365,7 @@ netwk,start_heading_cell_with_attributes_tag,0x582c70,152,shared,src/online/lobb
 netwk,start_heading_cell_tag,0x582d10,176,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,start_cell_with_attributes_tag,0x582dc0,88,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,start_cell_tag,0x582e20,120,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
-netwk,finish_cell_tag,0x582ea0,436,original,,False,False,True
+netwk,finish_cell_tag,0x582ea0,436,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,read_cell_align_attribute,0x583060,88,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,read_cell_valign_attribute,0x5830c0,88,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,read_cell_width_attribute,0x583120,144,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
@@ -12557,8 +12557,8 @@ netwk,draw_help_page,0x5932f0,368,shared,src/online/lobby/network_settings/netwo
 netwk,draw_short_help_page,0x593460,368,shared,src/online/lobby/network_settings/network_text.c,False,False,True
 netwk,draw_menu_page_lines,0x5935d0,708,draft,src/online/lobby/menus/menu_page_lines.c,False,True,True
 netwk,emit_scaled_browser_textured_sprite_packet_with_caller_depth,0x5938a0,632,shared,src/online/lobby/menus/countdown_and_sprites.c,False,False,True
-netwk,emit_scaled_browser_solid_rectangle_packet_with_caller_depth,0x593b20,504,original,,False,False,True
-netwk,Prim_Tri,0x593d20,776,original,,False,False,True
+netwk,emit_scaled_browser_solid_rectangle_packet_with_caller_depth,0x593b20,504,shared,src/online/lobby/menus/countdown_and_sprites.c,False,False,True
+netwk,Prim_Tri,0x593d20,776,draft,src/online/lobby/menus/countdown_and_sprites.c,False,True,True
 netwk,open_lobby_afs,0x594030,28,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
 netwk,func_00594050,0x594050,76,version,src/online/lobby/menus/boottask_f2.c,False,False,True
 netwk,Lobby_WaitThenStartOnline,0x5940a0,320,version,src/online/lobby/menus/title_wait_f2.c,False,False,True

@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-724 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+719 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -784,7 +784,6 @@ The on-screen and USB keyboards.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `palette_ng_sub` | `netwk` 00555860 | 116 | [draft](../../src/online/lobby/keyboard/f_sk_2.c#L59) | about 80 words off: the original keeps the switch value (andi v1) apart from the default value (andi t2) |
-| `sk_cursor_mv` | `netwk` 00553BB0 | 186 | [draft](../../src/online/lobby/keyboard/f_sk.c#L508) | 22 words off: the original loads the keyboard pointer into v1 first; a2, a3 and the loop's temporaries shift |
 | `roma_ck_sub` | `netwk` 005A6EB0 | 191 | [draft](../../src/online/lobby/keyboard/f_hk_2.c#L550) | Takes the romaji typed just before the cursor and, when it spells a syllable in roma\_tbl, replaces it in the letters typed with that syllable's kana in the form asked for (KBD\_KANA\_\*) |
 | `func_005A5610` | `netwk` 005A5610 | 314 | [f_hk_2.c](../../src/online/lobby/keyboard/f_hk_2.c) | Called by sk\_cmd\_input. Calls cmd\_kakutei\_all, hk\_shift\_key\_ck, sk\_zenkaku\_ck |
 | `func_005A7660` | `netwk` 005A7660 | 389 | [f_hk_2.c](../../src/online/lobby/keyboard/f_hk_2.c) | Called by func\_00554E60. Calls set\_font\_glyph\_sizes, strlen, sk\_letlenU |
@@ -798,8 +797,7 @@ The lobby's menus and options.
 |---|---|---|---|---|
 | `lookup_grouped_obfuscated_item_label_or_scenario_item_literal` | `netwk` 00599D00 | 77 | [draft](../../src/online/lobby/menus/item_label.c#L30) | The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not loaded or has no such item |
 | `func_005BCE30` | `netwk` 005BCE30 | 82 | [draft](../../src/online/lobby/menus/mail_wait_f1.c#L34) | 11 words differ: the countdown and the two flag tests use $v0 where the original uses $v1; the rest is the same |
-| `choose_session_variant_avoiding_previous_choices_candidate` | `netwk` 00552C80 | 104 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: choose session variant avoiding previous choices |
-| `emit_scaled_browser_solid_rectangle_packet_with_caller_depth` | `netwk` 00599040 | 126 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Its name says: emit scaled browser solid rectangle packet with caller depth |
+| `choose_session_variant_avoiding_previous_choices_candidate` | `netwk` 00552C80 | 104 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6066) | Picks the next session variant into D\_002F88B6 for the selected slot list: with nothing chosen, D\_00306645 \* 16; at the list's last step, a random one of the chosen record's last ids; else a random ... |
 | `func_0054E540` | `netwk` 0054E540 | 131 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls cnLBS\_Get\_LoginWarningMessage, cnetGet\_Login\_DecideUserID, cnetGet\_Login\_DecideUserHandle |
 | `run_auxiliary_resource_transition_and_restore_render_callback` | `netwk` 0054B250 | 138 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: run auxiliary resource transition and restore render callback |
 | `initialize_eight_character_selection_ui_and_sixty_sprite_records` | `netwk` 005D34D0 | 138 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Its name says: initialize eight character selection ui and sixty sprite records |
@@ -810,9 +808,9 @@ The lobby's menus and options.
 | `func_005D22C0` | `netwk` 005D22C0 | 171 | [draft](../../src/online/lobby/menus/end_of_netwk_short.c#L208) | Called by func\_005D2210. Calls fade\_screen\_out, configure\_stream\_channel\_level\_ramp, start\_request\_timeout |
 | `draw_menu_page_lines` | `netwk` 005969D0 | 177 | [draft](../../src/online/lobby/menus/menu_page_lines.c#L30) | Draws a page's lines |
 | `func_0054DF50` | `netwk` 0054DF50 | 180 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls cnLBS\_Get\_RoomLeaveUser, memcpy, lookup\_id\_to\_byte |
-| `split_text_into_segments` | `netwk` 0054F690 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6595) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
+| `split_text_into_segments` | `netwk` 0054F690 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6658) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
 | `dispatch_avatar_animation_frame_events_and_thresholds` | `netwk` 005452C0 | 192 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: dispatch avatar animation frame events and thresholds |
-| `Prim_Tri` | `netwk` 00599240 | 194 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Its name says: Prim Tri |
+| `Prim_Tri` | `netwk` 00599240 | 194 | [draft](../../src/online/lobby/menus/countdown_and_sprites.c#L183) | Draws a flat triangle at the far plane (zMax), x scaled to the screen's width; always 1 |
 | `func_005D46E0` | `netwk` 005D46E0 | 203 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by func\_005D40A0. Calls set\_active\_font\_draw\_order, set\_active\_font\_palette\_index, set\_font\_square\_size |
 | `enumerate_select_and_submit_configuration_identity_records_candidate` | `netwk` 0054B480 | 222 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: enumerate select and submit configuration identity records |
 | `animate_choice_arrow_visibility_and_alpha_phase` | `netwk` 00550500 | 222 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: animate choice arrow visibility and alpha phase |
@@ -903,9 +901,7 @@ The small web browser that shows the lobby's pages.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `Browser_ColorSlot` | `netwk` 005634A0 | 80 | [draft](../../src/online/lobby/web_pages/drawing/text_colours.c#L28) | The browser's text colour as a palette slot: finds the one already made for color (0 means 1) and flag, else makes one in a free slot (2 to 15); 1 if none is free |
-| `Page_DrawTextLine` | `netwk` 005743A0 | 108 | [draft](../../src/online/lobby/web_pages/drawing/one_line_of_text.c#L28) | Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the given size |
-| `finish_cell_tag` | `netwk` 00581930 | 109 | [table_tags.c](../../src/online/lobby/web_pages/html_tags/table_tags.c) | Its name says: finish cell tag |
-| `DlgMenu_Draw` | `netwk` 005728B0 | 116 | [draft](../../src/online/lobby/web_pages/drawing/page_objects_and_small_menu.c#L69) | The menu window's draw task: its frame, its three lines and a box around the chosen one |
+| `Page_DrawTextLine` | `netwk` 005743A0 | 108 | [draft](../../src/online/lobby/web_pages/drawing/one_line_of_text.c#L32) | Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the given size |
 | `upload_png_palette_with_clut_swizzle_and_binary_transparency` | `netwk` 005C5CE0 | 127 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: upload png palette with clut swizzle and binary transparency |
 | `MoveAndTransSet` | `netwk` 005631F0 | 128 | [draft](../../src/online/lobby/web_pages/drawing/queueing_the_passes.c#L38) | Each frame: sets the background colour (the page's own, or black while a dialog or fade has the screen) and queues the browser's draw layers in order: background, page objects, scroll bars and title, ... |
 | `load_png_texture` | `netwk` 005C5AD0 | 132 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: load png texture |
@@ -915,7 +911,6 @@ The small web browser that shows the lobby's pages.
 | `Page_PointAt` | `netwk` 00569360 | 160 | [draft](../../src/online/lobby/web_pages/input_and_focus/item_under_the_pointer.c#L17) | Puts the focus on the page item under the pointer; over a scroll bar or over no item the focus stays as it was |
 | `Page_DrawFocus` | `netwk` 0057ABD0 | 169 | [draft](../../src/online/lobby/web_pages/input_and_focus/drawing_the_focus.c#L36) | Marks the focused item: a button gets its skin piece, anything else a blinking frame cut off at the foot |
 | `decode_png_rows_to_padded_rgb_alpha_or_eight_bit_indices` | `netwk` 005C5810 | 175 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: decode png rows to padded rgb alpha or eight bit indices |
-| `Prim_Sprite` | `netwk` 00574550 | 179 | [rectangles_and_sprites.c](../../src/online/lobby/web_pages/drawing/rectangles_and_sprites.c) | Its name says: Prim Sprite |
 | `BrowserDlg_DrawOk` | `netwk` 0057B760 | 191 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: BrowserDlg DrawOk |
 | `png_decode_idat` | `netwk` 005C4D20 | 192 | [png_and_bmp.c](../../src/online/lobby/web_pages/pictures/png_and_bmp.c) | Its name says: png decode idat |
 | `CheckAllImages` | `netwk` 00565760 | 220 | [asking_for_page_images.c](../../src/online/lobby/web_pages/pictures/asking_for_page_images.c) | Its name says: CheckAllImages |

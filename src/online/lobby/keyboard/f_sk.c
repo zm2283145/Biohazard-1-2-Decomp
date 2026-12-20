@@ -498,8 +498,6 @@ void kbd_plt1_move(key) KbdKey *key; {
 }
 
 #ifndef VERSION_F2   /* File 2's own copy is f2_func_00553370, not yet in C */
-/* 22 words off: the original loads the keyboard pointer into v1 first; a2, a3 and the loop's temporaries shift. */
-#ifdef NON_MATCHING
 /* The pad's direction buttons (keys, with key repeat): on the key grid, move the key cursor (off the grid past the
    top or bottom row); while converting, Up and Down step through the candidates and Left and Right make the clause
    shorter or longer (hk_key_l_cursor, hk_key_r_cursor), or with the clause button held (in held) move between the
@@ -523,23 +521,25 @@ void sk_cursor_mv(s32 keys, s32 held) {
                 }
             }
             if (keys & SK_PAD_UP) {
-                if (lpSKey->row == 0) {
-                    lpSKey->offGrid = 1;
-                    lpSKey->blink = 0;
-                    return;
-                }
                 {
                     u8 *p = &lpSKey->row;
+
+                    if (*p == 0) {
+                        lpSKey->offGrid = 1;
+                        lpSKey->blink = 0;
+                        return;
+                    }
                     *p = *p - 1;
                 }
             } else if (keys & SK_PAD_DOWN) {
-                if (lpSKey->row == 3) {
-                    lpSKey->offGrid = 1;
-                    lpSKey->blink = 0;
-                    return;
-                }
                 {
                     u8 *p = &lpSKey->row;
+
+                    if (*p == 3) {
+                        lpSKey->offGrid = 1;
+                        lpSKey->blink = 0;
+                        return;
+                    }
                     *p = *p + 1;
                 }
             }
@@ -582,7 +582,6 @@ void sk_cursor_mv(s32 keys, s32 held) {
         }
     }
 }
-#endif
 #endif
 
 /* match: the gotos are Capcom's shared tails (typing into the text, joining a mark, settling); written as plain ifs

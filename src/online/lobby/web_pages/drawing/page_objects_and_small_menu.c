@@ -63,7 +63,6 @@ void DlgPage_Draw(BrowserObj *obj) {
     func_001B5F10();
 }
 
-#ifdef NON_MATCHING   /* the three lines' loop loads its constants in another order */
 /* The menu window's draw task: its frame, its three lines and a box around the chosen one.
    Both games. */
 void DlgMenu_Draw(BrowserObj *obj) {
@@ -87,11 +86,10 @@ void DlgMenu_Draw(BrowserObj *obj) {
     obj->h = 110.0f;
     drawDialogMenu(obj->x, obj->y - 20.0f, obj->x + obj->w, obj->y + obj->h);
     for (i = 0; i < 3; i++) {
-        y = 20.0f + obj->y + (i * 20);
+        y = 20.0f + obj->y + (s32)i * 20;
         Page_DrawTextLine(0, -1, 0, 0x14, 40.0f + obj->x, y, BsStrtblGet(3, i));
     }
     func_001B5F10();
     y = obj->y + (gBrowserSub->dlgCursor * 20);
     Page_DrawThinFrame(-1, 40.0f + obj->x - 2.0f, y - 2.0f, 2.0f + (160.0f + obj->x), 2.0f + (20.0f + y));
 }
-#endif

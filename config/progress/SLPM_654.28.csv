@@ -10570,7 +10570,7 @@ netwk,read_profile_record_byte_one_when_valid,0x552ba0,84,shared,src/online/lobb
 netwk,resolve_profile_label_record,0x552c00,56,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,read_profile_blob_signed_mode_byte,0x552c40,32,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,read_session_selection_count,0x552c60,32,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,choose_session_variant_avoiding_previous_choices_candidate,0x552c80,416,original,,False,False,True
+netwk,choose_session_variant_avoiding_previous_choices_candidate,0x552c80,416,draft,src/online/lobby/menus/online_front_end_small.c,False,True,True
 netwk,resolve_current_selection_entry,0x552e20,92,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,read_first_selection_entry_signed_byte,0x552e80,40,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,classify_member_field,0x552eb0,276,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
@@ -10585,7 +10585,7 @@ netwk,SoftKeyboard_set,0x553470,412,shared,src/online/lobby/keyboard/f_sk.c,Fals
 netwk,sk_init_mode,0x553610,372,shared,src/online/lobby/keyboard/f_sk.c,False,False,True
 netwk,sk_key_repeat,0x553790,140,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,SoftKeyboard_move,0x553820,904,shared,src/online/lobby/keyboard/f_sk.c,False,False,True
-netwk,sk_cursor_mv,0x553bb0,744,draft,src/online/lobby/keyboard/f_sk.c,False,True,True
+netwk,sk_cursor_mv,0x553bb0,744,shared,src/online/lobby/keyboard/f_sk.c,False,False,True
 netwk,sk_cmd_input,0x553ea0,144,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,sk_moji_input,0x553f30,596,shared,src/online/lobby/keyboard/f_sk.c,False,False,True
 netwk,sk_reibun_input,0x554190,132,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
@@ -11230,7 +11230,7 @@ netwk,DlgStatus_Draw,0x572560,568,shared,src/online/lobby/web_pages/drawing/wind
 netwk,BsToolMenuTrans,0x5727a0,8,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,DlgMenu_Create,0x5727b0,160,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,DlgMenu_Update,0x572850,84,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
-netwk,DlgMenu_Draw,0x5728b0,464,draft,src/online/lobby/web_pages/drawing/page_objects_and_small_menu.c,False,True,True
+netwk,DlgMenu_Draw,0x5728b0,464,shared,src/online/lobby/web_pages/drawing/page_objects_and_small_menu.c,False,False,True
 netwk,Browser_OpenKeyboard,0x572a80,176,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,Browser_RunKeyboard,0x572b30,236,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
 netwk,BsSoftKbdTrans,0x572c20,8,shared,src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c,False,False,True
@@ -11250,7 +11250,7 @@ netwk,BsDrawTriangle,0x574140,200,shared,src/online/lobby/web_pages/drawing/shap
 netwk,Prim_DrawRect,0x574210,152,shared,src/online/lobby/web_pages/drawing/rectangles_and_sprites.c,False,False,True
 netwk,Prim_DrawSprite,0x5742b0,228,shared,src/online/lobby/web_pages/drawing/rectangles_and_sprites.c,False,False,True
 netwk,Page_DrawTextLine,0x5743a0,432,draft,src/online/lobby/web_pages/drawing/one_line_of_text.c,False,True,True
-netwk,Prim_Sprite,0x574550,716,original,,False,False,True
+netwk,Prim_Sprite,0x574550,716,shared,src/online/lobby/web_pages/drawing/one_line_of_text.c,False,False,True
 netwk,BsParseInitialize,0x574820,20,shared,src/online/lobby/web_pages/reading_html/clearing_and_stopping.c,False,False,True
 netwk,BsParseStart,0x574840,64,shared,src/online/lobby/web_pages/reading_html/starting_and_running.c,False,False,True
 netwk,BsParseCancel,0x574880,8,shared,src/online/lobby/web_pages/reading_html/clearing_and_stopping.c,False,False,True
@@ -11468,7 +11468,7 @@ netwk,start_heading_cell_with_attributes_tag,0x581700,152,shared,src/online/lobb
 netwk,start_heading_cell_tag,0x5817a0,176,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,start_cell_with_attributes_tag,0x581850,88,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,start_cell_tag,0x5818b0,120,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
-netwk,finish_cell_tag,0x581930,436,original,,False,False,True
+netwk,finish_cell_tag,0x581930,436,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,read_cell_align_attribute,0x581af0,88,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,read_cell_valign_attribute,0x581b50,88,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
 netwk,read_cell_width_attribute,0x581bb0,144,shared,src/online/lobby/web_pages/html_tags/table_tags.c,False,False,True
@@ -11693,8 +11693,8 @@ netwk,start_card_format,0x598b60,8,shared,src/online/lobby/network_settings/netw
 netwk,measure_save_size,0x598b70,8,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
 netwk,func_00598B80,0x598b80,572,version,src/online/lobby/talking_to_the_server/cnf_work_f1.c,False,False,True
 netwk,emit_scaled_browser_textured_sprite_packet_with_caller_depth,0x598dc0,632,shared,src/online/lobby/menus/countdown_and_sprites.c,False,False,True
-netwk,emit_scaled_browser_solid_rectangle_packet_with_caller_depth,0x599040,504,original,,False,False,True
-netwk,Prim_Tri,0x599240,776,original,,False,False,True
+netwk,emit_scaled_browser_solid_rectangle_packet_with_caller_depth,0x599040,504,shared,src/online/lobby/menus/countdown_and_sprites.c,False,False,True
+netwk,Prim_Tri,0x599240,776,draft,src/online/lobby/menus/countdown_and_sprites.c,False,True,True
 netwk,open_lobby_afs,0x599550,28,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
 netwk,run_front_end_task,0x599570,76,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
 netwk,init_front_end_task,0x5995c0,224,shared,src/online/lobby/network_settings/network_front_end.c,False,False,True
