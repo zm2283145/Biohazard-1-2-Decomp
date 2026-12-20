@@ -3490,7 +3490,7 @@ main,sfxzmv_MakeOrgZ32TblByDirect,0x17d7c8,316,shared,libraries/cri/sofdec/sfxz.
 main,func_0017D988,0x17d908,536,original,,False,False,True
 main,SFXZ_MakeCnvZ16Tbl,0x17db20,80,shared,libraries/cri/sofdec/sfxz.c,False,False,True
 main,sfxzmv_MakeCnvZ16Tbl,0x17db70,76,shared,libraries/cri/sofdec/sfxz.c,False,False,True
-main,sfxzmv_MakeZ16TblFromOrgZ32,0x17dbc0,464,original,,False,False,True
+main,sfxzmv_MakeZ16TblFromOrgZ32,0x17dbc0,464,shared,libraries/cri/sofdec/sfxz.c,False,False,True
 main,SFXZ_MakeCnvZ32Tbl,0x17dd90,80,shared,libraries/cri/sofdec/sfxz.c,False,False,True
 main,sfxzmv_MakeCnvZ32Tbl,0x17dde0,76,shared,libraries/cri/sofdec/sfxz.c,False,False,True
 main,sfxzmv_MakeZ32TblFromOrgZ32,0x17de30,324,shared,libraries/cri/sofdec/sfxz.c,False,False,True

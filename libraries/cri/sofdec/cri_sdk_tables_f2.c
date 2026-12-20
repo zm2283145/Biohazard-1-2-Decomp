@@ -272,6 +272,7 @@ extern char D_00223048[];
 extern char D_00223078[];
 extern char D_00223098[];
 extern char D_002230B8[];
+extern char D_00223118[];
 extern unsigned int D_002231B8[];
 extern unsigned int D_002231D0[];
 extern unsigned int D_002231E0[];
@@ -3195,6 +3196,8 @@ char D_00223078[32] = "E201281: SfxZHn: can't create.";
 char D_00223098[32] = "E202011: SfxAHn: can't create.";
 
 char D_002230B8[8] = "SFXZ";
+
+char D_00223118[104] = "E201314: SFXZ_SetZclip : zclip is invalid.\0\0\0\0\0\0\nCRI SUD/PS2EE Ver.0.03 Build:Jul 29 2003 15:13:53\n\0\0\0\0";
 
 unsigned int f2_D_00229DB0[2] = {
     0x00000044U, 0x00000000U,

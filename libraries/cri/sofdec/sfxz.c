@@ -275,3 +275,38 @@ void SFXZ_MakeCnvZ32Tbl(SfxZHn *zhn, int frame, int *out) {
     SFXZ_GetZfrmRange(zhn, frame, &lo, &hi);
     sfxzmv_MakeCnvZ32Tbl(zhn, lo, hi, (unsigned int *)out);
 }
+
+/* Turns the stream's 32-bit depths into 16-bit Z. With the Z buffer type set to 1 it keeps the top bits; otherwise it
+   maps each depth through the Z clip range as 65535 * zmax / (zmax - zmin) * (1 - zmin / z), first raising a zero
+   depth to 1. DW4's leaves this case as "not support yet". */
+// src: DW4 src/cri/sfxz.c sfxzmv_MakeZ16TblFromOrgZ32
+void sfxzmv_MakeZ16TblFromOrgZ32(SfxZHn *zhn, unsigned int *src, unsigned short *dst) {
+    float zmin = zhn->zmin;
+    float zmax = zhn->zmax;
+    int i;
+    double dmin;
+    double dmax;
+    double inv;
+    double a;
+    double b;
+    unsigned short *p;
+
+    if (SFXZ_GetZbufType() == 1) {
+        for (i = 0; i < 256; i++) {
+            dst[i] = src[i] >> 15;
+        }
+    } else {
+        p = dst;
+        dmin = zmin;
+        dmax = zmax;
+        inv = 1.0 / (dmax - dmin);
+        a = dmax * 65535.0 * inv;
+        b = inv * 65535.0 * dmin * dmax;
+        for (i = 0; i < 256; i++, src++, p++) {
+            if (*src == 0) {
+                *src = 1;
+            }
+            *p = a - b / (dmax * *src / 2147483647.0);
+        }
+    }
+}

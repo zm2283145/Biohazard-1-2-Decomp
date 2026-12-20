@@ -39,8 +39,8 @@ About a tenth of File 1 and a seventh of File 2 is left, and it is the hard part
 <!-- progress -->
 | Game | Functions | Hand-written | Matching | Left |
 |---|---|---|---|---|
-| File 1 | 14,645 | 154 | 13,754 (94.9%) | 737 |
-| File 2 | 15,609 | 155 | 13,801 (89.3%) | 1,653 |
+| File 1 | 14,645 | 154 | 13,755 (94.9%) | 736 |
+| File 2 | 15,609 | 155 | 13,802 (89.3%) | 1,652 |
 
 Hand-written functions were never C (Sony's kernel call stubs, kernel-register routines, the start code).
 They're counted apart: percentages are of the other functions, so 100% can be reached.
@@ -49,7 +49,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 
 | Part | Contents | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|---|
-| main | engine, sound, video, system libraries | 5,123 / 5,206 (98.4%) | 83 | 5,187 / 5,304 (97.8%) | 117 | 154 / 155 |
+| main | engine, sound, video, system libraries | 5,124 / 5,206 (98.4%) | 82 | 5,188 / 5,304 (97.8%) | 116 | 154 / 155 |
 | game | gameplay: enemies, items, scenarios | 4,113 / 4,559 (90.2%) | 446 | 3,940 / 5,238 (75.2%) | 1,298 | 0 / 0 |
 | netwk | online lobby and networking | 2,237 / 2,386 (93.8%) | 149 | 2,252 / 2,395 (94.0%) | 143 | 0 / 0 |
 | nethttp | HTTPS library | 1,534 / 1,552 (98.8%) | 18 | 1,534 / 1,552 (98.8%) | 18 | 0 / 0 |
@@ -65,7 +65,7 @@ They're counted apart: percentages are of the other functions, so 100% can be re
 | Kind | File 1 matching | File 1 left | File 2 matching | File 2 left | Hand-written (File 1 / File 2) |
 |---|---|---|---|---|---|
 | Capcom game code | 8,641 / 9,320 (92.7%) | 679 | 8,616 / 10,186 (84.6%) | 1,570 | 2 / 4 |
-| CRI ADX and Sofdec | 2,865 / 2,892 (99.1%) | 27 | 2,867 / 2,895 (99.0%) | 28 | 0 / 0 |
+| CRI ADX and Sofdec | 2,866 / 2,892 (99.1%) | 26 | 2,868 / 2,895 (99.1%) | 27 | 0 / 0 |
 | HTTPS library | 1,534 / 1,552 (98.8%) | 18 | 1,534 / 1,552 (98.8%) | 18 | 0 / 0 |
 | Sony runtime libraries | 649 / 661 (98.2%) | 12 | 636 / 663 (95.9%) | 27 | 154 / 155 |
 | Sony DNAS | 28 / 29 (96.6%) | 1 | 39 / 42 (92.9%) | 3 | 0 / 0 |
