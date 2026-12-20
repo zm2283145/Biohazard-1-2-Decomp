@@ -585,9 +585,8 @@ void send_or_apply_scenario_flag_owner_byte(s32 id, u8 on, s32 player) {
 
 /* Who holds each of 8 shared things (online: told to the others). */
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Takes or releases a timed claim slot for this player and, in an online session, sends the change to the others.
-   File 1 only. */
+   Both games. */
 void request_or_release_timed_claim_slot_using_local_session_owner(s32 i, s32 take, s16 value) {
     LockMsg m;
 
@@ -619,7 +618,14 @@ void request_or_release_timed_claim_slot_using_local_session_owner(s32 i, s32 ta
         gClaimHolders[i] = gGame.playerNo;
         return;
     }
+#ifdef VERSION_F2
+    /* File 2 lets go only of a thing this player holds. */
+    if (gClaimHolders[i] == gGame.playerNo) {
+        gClaimHolders[i] = 0xFF;
+    }
+#else
     gClaimHolders[i] = 0xFF;
+#endif
 }
 
 /* Online: tells the others about a thing's holder.

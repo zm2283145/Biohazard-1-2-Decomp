@@ -102,9 +102,8 @@ void register_menu_draw(void) {
 
 #pragma optimize_for_size off
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Draws n sprites in color.
-   File 1 only. */
+   Both games. */
 void draw_ui_sprites(Sprite2 *s, s32 n, u32 color) {
     /* match: the loop is written with gotos because that form compiles to the original. */
     u32 tex;
@@ -124,7 +123,11 @@ loop: {
         qp = &q;
         if (tex != 0) {
             set_blend_mode(4, 5);
+#ifdef VERSION_F2
+            flSetRenderState(0x63, 0);
+#else
             flSetRenderState(0x63, 0x10000);
+#endif
             flSetRenderState(0x6C, 0);
             flReloadTexture(1, &tex);
             flSetRenderState(4, tex);
@@ -161,6 +164,10 @@ test:
     if (i < n) {
         goto loop;
     }
+#ifdef VERSION_F2
+    /* File 2 turns state 0x63 back on once, after the sprites. */
+    flSetRenderState(0x63, 0x10000);
+#endif
 }
 
 #pragma pop

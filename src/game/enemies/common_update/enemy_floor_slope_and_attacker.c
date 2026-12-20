@@ -202,10 +202,9 @@ void EnemySet_ClearFollowFlag(EnemySet *set) {
     set->dead &= ~0x20;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Returns the player, NPC, enemy or object that hit the enemy, named by the hit's kind and number (a player, an NPC,
    the enemy of a set, or an object of two pools); falls back to the hit before it. NULL when it is gone.
-   File 1 only. */
+   Both games. */
 void *Enemy_FindAttacker(Thing *t) {
     void *p = NULL;
     u8 i;

@@ -2351,7 +2351,7 @@ address,size,name,source
 0x6655f0,384,Enemy_FollowPendingTargetF2,src/game/enemies/common_update/common_update_f2.c
 0x665770,16,,
 0x665780,464,,
-0x665950,640,,
+0x665950,640,Enemy_FindAttacker,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c
 0x665bd0,284,Enemy_MoveAllOntoFloor,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c
 0x665cf0,356,Enemy_UpdateFloorAndSlope,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c
 0x665e60,368,,
@@ -2948,7 +2948,7 @@ address,size,name,source
 0x6af6a0,5456,,
 0x6b0bf0,548,clear_actor_action_latches_and_send_compact_sequenced_event_candidate,src/game/player/player_6.c
 0x6b0e20,100,func_0065F590,src/game/player/player_32_f2.c
-0x6b0e90,432,,
+0x6b0e90,424,request_or_release_timed_claim_slot_using_local_session_owner,src/game/player/player_4.c
 0x6b1040,408,claim_timed_slot,src/game/player/player_30_f2.c
 0x6b11e0,164,route_claim_slot_owner_timer_update,src/game/player/player_4.c
 0x6b1290,336,,

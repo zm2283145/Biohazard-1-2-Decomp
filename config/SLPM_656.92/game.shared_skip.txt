@@ -48,7 +48,6 @@ Scr_IfKindInGame  # link: multiple definition of `Scr_IfKindInGame'; build/SLPM_
 Scr_IfOurKind  # link: multiple definition of `Scr_IfOurKind'; build/SLPM_656.92/game/c/src_shared_game_scriptops.c.o:(.tex
 Script_Update  # try.py: 31 of 34 instructions differ (29 here)
 Talk_Update  # try.py: 180 of 203 instructions differ (140 here)
-Enemy_FindAttacker  # try.py: 154 of 160 instructions differ (170 here)
 Thing_IsInView  # try.py: 27 of 34 instructions differ (40 here)
 Thing_Notices  # try.py: 111 of 117 instructions differ (90 here)
 Thing_PickTarget  # try.py: 144 of 175 instructions differ (134 here)
@@ -81,7 +80,6 @@ dispatch_ce_nine_motion_indexed_surface  # try.py: 153 of 189 instructions diffe
 dispatch_ce_three_motion_indexed_surface  # try.py: 378 of 420 instructions differ (290 here)
 dispatch_scene_record_operation  # try.py: 45 of 40 instructions differ (53 here)
 Enemy_RunMotionEvents  # try.py: 154 of 18 instructions differ (158 here)
-draw_ui_sprites  # try.py: 34 of 132 instructions differ (130 here)
 enter_actor_6edec0_primary_three_and_classify_byte140_candidate  # try.py: 18 of 7 instructions differ (18 here)
 Licker_FadeOutStep  # link: multiple definition of `Licker_FadeOutStep'; build/SLPM_656.92/game/c/src_shared_game_a_more20.c.
 Effect_FollowParentAndPlaySound  # link: multiple definition of `Effect_FollowParentAndPlaySound'; build/SLPM_656.92/game/c/src_shared_game_e_mid1.c.o:(
@@ -155,7 +153,6 @@ refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate  # t
 refresh_variant_f_contact_and_priority_target_returning_boolean_candidate  # link: undefined reference to `TentacleTip_PickNearestPlayer'
 remove_bank_item  # link: multiple definition of `remove_bank_item'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_d_more1.c.o
 remove_item_object_for_actor  # link: multiple definition of `remove_item_object_for_actor'; build/SLPM_656.92/game/c/src_SLPM_656.92_game
-request_or_release_timed_claim_slot_using_local_session_owner  # try.py: 19 of 106 instructions differ (102 here)
 reset_actor_contact_result_and_enqueue_collision_shape_with_cooldown_candidate  # try.py: 29 of 34 instructions differ (33 here)
 GammaHunter_StartMoving  # try.py: 28 of 60 instructions differ (64 here)
 reset_camera_notification_duration  # try.py: 4 of 7 instructions differ (5 here)

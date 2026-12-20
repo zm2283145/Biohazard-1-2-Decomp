@@ -2303,7 +2303,7 @@ game	006140B0	156	Enemy_SwitchTargetToAttacker	C	6159E0 639F10 63C9E0 613780
 game	00614320	95	Enemy_FollowPendingTargetF2	C	613780
 game	006144A0	4	EnemySet_ClearFollowFlag	C	
 game	006144B0	114	Enemy_TakeNoticedTarget	C	6159E0 611720 613780
-game	00614680	160	Enemy_FindAttacker	left	
+game	00614680	160	Enemy_FindAttacker	C	
 game	00614900	70	Enemy_MoveAllOntoFloor	C	5ABF00 614A20 5F2B10 5F2B60
 game	00614A20	89	Enemy_UpdateFloorAndSlope	C	5F2B10 5F2B60 611CF0 614B90
 game	00614B90	91	Enemy_ClassifySlopeFacing	C	5F2B60 5F2BE0
@@ -2901,7 +2901,7 @@ game	0065DB60	175	send_local_player_actor_full_or_auxiliary_state_event_candidat
 game	0065DE20	1359	func_0065DE20	left	63A440 637960 638950 661080 63CCE0 5C5B30 585BE0 63B140 63C6D0 5A4BF0 55EFB0 586650 586060 585EA0 5C9090 5C8EC0 5C9280 588D30 5896A0 5439A0 5867A0 5C5D10 5C5F40 586500 588720 5871E0 5C8BB0 5C9740 5C9CE0 5C9670 5C8A20 5CA1F0 5CA3C0 5CA4D0 68BBD0 6BCE70 6604F0
 game	0065F360	137	clear_actor_action_latches_and_send_compact_sequenced_event_candidate	C	
 game	0065F590	25	func_0065F590	C	
-game	0065F600	106	request_or_release_timed_claim_slot_using_local_session_owner	left	
+game	0065F600	106	request_or_release_timed_claim_slot_using_local_session_owner	C	
 game	0065F7B0	102	claim_timed_slot	C	
 game	0065F950	41	route_claim_slot_owner_timer_update	C	
 game	0065FA00	83	func_0065FA00	C	639F10 65F950
@@ -4330,7 +4330,7 @@ game	006C8F70	9	draw_menu_backdrop_and_border	C	6C8EC0 6C55E0
 game	006C8FA0	89	draw_menu_page	C	6C8EC0 6C8E30 6C6DD0 6C8510 6C8DE0 6C6B20
 game	006C9110	17	register_menu_draw	C	6B53B0
 game	006C9160	14	unregister_menu_draw	C	
-game	006C91A0	132	draw_ui_sprites	left	
+game	006C91A0	132	draw_ui_sprites	C	
 game	006C93B0	21	find_room_message_block	C	
 game	006C9410	18	set_item_message	C	
 game	006C9460	5	clear_item_message	C	

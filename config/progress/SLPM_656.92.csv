@@ -8265,7 +8265,7 @@ game,Enemy_SwitchTargetToAttacker,0x6140b0,624,version,src/game/enemies/common_u
 game,Enemy_FollowPendingTargetF2,0x614320,380,version,src/game/enemies/common_update/common_update_f2.c,False,False,True
 game,EnemySet_ClearFollowFlag,0x6144a0,16,shared,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c,False,False,True
 game,Enemy_TakeNoticedTarget,0x6144b0,456,shared,src/game/enemies/common_update/common_update_3.c,False,False,True
-game,Enemy_FindAttacker,0x614680,640,skipped,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c,True,False,True
+game,Enemy_FindAttacker,0x614680,640,shared,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c,False,False,True
 game,Enemy_MoveAllOntoFloor,0x614900,280,shared,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c,False,False,True
 game,Enemy_UpdateFloorAndSlope,0x614a20,356,shared,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c,False,False,True
 game,Enemy_ClassifySlopeFacing,0x614b90,364,shared,src/game/enemies/common_update/enemy_floor_slope_and_attacker.c,False,False,True
@@ -8863,7 +8863,7 @@ game,send_local_player_actor_full_or_auxiliary_state_event_candidate,0x65db60,70
 game,func_0065DE20,0x65de20,5436,original,,False,False,True
 game,clear_actor_action_latches_and_send_compact_sequenced_event_candidate,0x65f360,548,shared,src/game/player/player_6.c,False,False,True
 game,func_0065F590,0x65f590,100,version,src/game/player/player_32_f2.c,False,False,True
-game,request_or_release_timed_claim_slot_using_local_session_owner,0x65f600,424,skipped,src/game/player/player_4.c,True,False,True
+game,request_or_release_timed_claim_slot_using_local_session_owner,0x65f600,424,shared,src/game/player/player_4.c,False,False,True
 game,claim_timed_slot,0x65f7b0,408,version,src/game/player/player_30_f2.c,False,False,True
 game,route_claim_slot_owner_timer_update,0x65f950,164,shared,src/game/player/player_4.c,False,False,True
 game,func_0065FA00,0x65fa00,332,version,src/game/player/player_34_f2.c,False,False,True
@@ -10292,7 +10292,7 @@ game,draw_menu_backdrop_and_border,0x6c8f70,36,version,src/menus/inventory_map_a
 game,draw_menu_page,0x6c8fa0,356,version,src/menus/inventory_map_and_files/files_and_map_27_f2.c,False,False,True
 game,register_menu_draw,0x6c9110,68,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
 game,unregister_menu_draw,0x6c9160,56,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
-game,draw_ui_sprites,0x6c91a0,528,skipped,src/menus/inventory_map_and_files/files_and_map_4.c,True,False,True
+game,draw_ui_sprites,0x6c91a0,528,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
 game,find_room_message_block,0x6c93b0,84,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
 game,set_item_message,0x6c9410,72,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
 game,clear_item_message,0x6c9460,20,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
