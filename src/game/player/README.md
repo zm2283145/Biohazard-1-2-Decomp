@@ -380,7 +380,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 
 | Function | What it does |
 |---|---|
-| `U8Val` | A u8 read into a local: the call loads it before m->unk8 (as the original does) |
+| `U8Val` | A u8 read into a local: the call loads it before m->targetRoom (as the original does) |
 | `play_single_descriptor10_transition` | Plays the motion D_006D5820 of action 0x27, then puts the actor in action 1, substate 0xCD |
 | `play_numeric_action2a_descriptor` | Plays the motion D_006D5920 of action 0x2A, then puts the actor in action 1, substate 0xBA |
 | `initialize_action3b_then_play` | Plays the motion D_006DC328 of action 0x3B and holds its last frame |
@@ -404,12 +404,12 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `derive_entity_registry_owner` | Returns the owner of a room entity (its room's first owner plus 1), 0xFF when it has none, or 0 for unknown types |
 | `find_entity_registry_index_matching_kind` | The mark (type, id) of a player (-1: none), or -1 |
 | `enqueue_four_byte_entity_payload_for_matching_registry_owner` | Queues a 5-byte message about that mark: its index and b[0..3] |
-| `RoomMark_ApplyUpdate` | One mark's state from a message: kind 0 the four state bytes, kind 1 (unless is_session_up) unk3 |
+| `RoomMark_ApplyUpdate` | One mark's state from a message: kind 0 the four state bytes, kind 1 (unless is_session_up) the owner |
 | `RoomMark_ReadMessage` | A mark-state message: kind 0 carries one mark, otherwise pairs of (id, byte) fill the rest |
-| `test_registry_entity_owned_by_current_local_actor` | Whether (type, id) is marked by us (unk3: the player + 1) |
+| `test_registry_entity_owned_by_current_local_actor` | Whether (type, id) is marked by us (owner is the player number plus one) |
 | `invalidate_registry_owner` | Player's marks lose their owner (0xFF) when it leaves |
 | `publish_changed_local_actor_action` | Once a frame: tells (serialize_actor_state_message_candidate) when our character's effects change |
-| `test_registry_kind_two_actor_id_owned_locally` | Whether o's enemy slot (type 2, id unkB98) has a mark of our player's (unk3: player + 1) |
+| `test_registry_kind_two_actor_id_owned_locally` | Whether o's enemy slot (type 2, id unkB98) has a mark of our player's (owner is the player number plus one) |
 | `invalidate_local_registry_ownership` | (Online) tells the others we are leaving the game |
 | `find_resource_id` | Where id is in the frame scratch's list of s16s (count at 0x820, ids from 0x824); -1 when it is not there |
 | `pack_actor_transition_selector_message_and_update_local_record_mirror_candidate` | Sends an NPC's state (kinds 0-7) to the other players, keeping its D_3614F0 record up to date |

@@ -88,6 +88,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `crossing_gated_descriptor_update_excluding_actions3_and4_candidate` | Attaches contact descriptor `sound` to the enemy when the motion passes frame, unless it is hurt or down (action 3 or 4) |
 | `Enemy_PlaySoundAtPointAtFrame` | Plays sound at pos, or one of the range sounds from it on at random, when the motion passes frame |
 
+### [motion_events_f2.c](motion_events_f2.c)
+
+**File 2 only.**
+
 ### [motion_events_unidentified_enemy_f2.c](motion_events_unidentified_enemy_f2.c)
 
 **File 2 only.**

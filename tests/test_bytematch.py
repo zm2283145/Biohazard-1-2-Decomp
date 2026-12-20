@@ -286,6 +286,15 @@ class ReportTests(unittest.TestCase):
                     {field: {0x4018: {5}}}, {field: {0x4014: {5}, 0x4018: {6}}}):
             self.assertEqual(evidence(bad), {})
 
+    def test_mark_queue_needs_two_independent_anchors(self):
+        slots, queue, marks = "D_0070F7B0", "D_0070F8B0", "gRoomEntityRegistry"
+        refs = {slots: {0x4000: {1, 2}}, queue: {0x4100: {3}}, marks: {0x4248: {4, 5}}}
+        symbols = {slots: 0x6000, queue: 0x6100, marks: 0x6248}
+        self.assertEqual(dict(us_gameplay.field_addresses("f2", refs, symbols)), {queue: 0x4100})
+        for bad in ({slots: {0x4000: {1, 3}}}, {marks: {0x4248: {4}}}, {queue: {0x4104: {3}}},
+                    {marks: {0x424C: {4, 5}}}, {queue: {0x4100: {3}, 0x4104: {6}}}):
+            self.assertEqual(list(us_gameplay.field_addresses("f2", refs | bad, symbols)), [])
+
     def test_options_layout_depends_on_game(self):
         base, anchor, field = "gOptions", "gOptionsScenario", "D_003065F8"
         refs = {base: {0x5000: {1, 2}}, anchor: {0x501A: {3, 4}}, field: {0x5078: {5}}}
@@ -355,6 +364,22 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(selected, [pal])
         with self.assertRaises(ValueError):
             list(us_gameplay.compile_gameplay("f2", {}, pal_actors=True))
+
+    def test_file2_pal_uses_one_object_per_source(self):
+        def variant(name, src, obj):
+            return us_gameplay.Function(name, src, Path(obj), bytes(32), [], b"", set())
+
+        src = "src/game/player/player_4.c"
+        us = variant("update", src, "us.o")
+        other = variant("other", "src/game/player/player.c", "other.o")
+        caller = variant("caller", src, "us.o")
+        pal = variant("update", src, "pal.o")
+        with patch.object(us_gameplay, "compile_gameplay", return_value=[pal]) as compile_pal:
+            chosen = us_gameplay.file2_pal([us, caller, other], {})
+        compile_pal.assert_called_once_with("f2", {}, pal_sources={src})
+        self.assertEqual(chosen, [other, pal])
+        with self.assertRaises(ValueError):
+            list(us_gameplay.compile_gameplay("f1", {}, pal_sources={src}))
 
     def test_regional_gameplay_donors(self):
         row = dict(source="src/game/player/player.c", status="shared", draft="False")

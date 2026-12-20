@@ -89,7 +89,9 @@ class Function:
     ro_symbols: tuple = ()
 
 
-def compile_gameplay(game, manifest, *, pal_actors=False):
+def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=()):
+    if pal_sources and game != "f2":
+        raise ValueError("the PAL source overrides are specific to File 2")
     if pal_actors and game != "f1":
         raise ValueError("the PAL actor layout is specific to File 1")
     elf = build.VERSIONS[game]["elf"]
@@ -103,9 +105,11 @@ def compile_gameplay(game, manifest, *, pal_actors=False):
             files[row["source"]].add(row["name"])
 
     compilers = ROOT / "tools/compilers"
-    output = ROOT / "build/pal/f1" if pal_actors else OUT / game
+    output = ROOT / "build/pal" / game if pal_actors or pal_sources else OUT / game
     output.mkdir(parents=True, exist_ok=True)
     for source, names in sorted(files.items()):
+        if pal_sources and source not in pal_sources:
+            continue
         if pal_actors:
             if not source.startswith(PAL_GAMEPLAY):
                 continue
@@ -119,6 +123,8 @@ def compile_gameplay(game, manifest, *, pal_actors=False):
         flags += regional_flags(source)
         if pal_actors:
             flags += " -DVERSION_F1_PAL"
+        elif pal_sources:
+            flags += " -DVERSION_F2_PAL"
         exe = compilers / cc / "mwccps2.exe"
         obj = output / (source.replace("/", "_") + ".o")
         raw = obj.with_suffix(".raw.o")
@@ -436,6 +442,11 @@ def field_addresses(game, uses, symbols):
         ("D_0048AC10", "gEventFlags", 0x180,
          {"D_0048FE74": 4, "D_0048FFFC": 0x18C} if f2 else {"D_0048AC14": 4, "D_0048AD9C": 0x18C}),
     ]
+
+    # Eight face motion slots precede the 0x148-byte MarkQueue. The registry follows it.
+    # Require independent callers for both ends of this layout on the regional disc.
+    if f2:
+        layouts.append(("D_0070F7B0", "gRoomEntityRegistry", 0x248, {"D_0070F8B0": 0x100}))
 
     # In File 1 several record labels now carry names instead of their addresses.
     file1 = {
@@ -854,6 +865,13 @@ def verify(version, functions, inputs, later=(), actors=()):
     print(f"{version}: OK {len(matches)} functions, {sum(m['size'] for m in matches):,} code bytes")
 
 
+def file2_pal(functions, manifest):
+    """Replace whole translation units so PAL and US sections never mix within a file."""
+    sources = {"src/game/player/player_4.c"}
+    other = [f for f in functions if f.source not in sources]
+    return other + list(compile_gameplay("f2", manifest, pal_sources=sources))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--all-regions", action="store_true", help="link all three US and both PAL builds")
@@ -878,6 +896,8 @@ def main():
         if version == "SLES_515.89":
             actors = list(compile_gameplay("f1", manifest, pal_actors=True))
             verify(version, functions, inputs, compiled["f2"], actors)
+        elif version == "SLES_533.19":
+            verify(version, file2_pal(functions, manifest), inputs)
         else:
             verify(version, functions, inputs)
 

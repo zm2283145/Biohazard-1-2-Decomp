@@ -852,3 +852,6 @@ D_006FD190 = 0x0073E100;
 D_006FD1C0 = 0x0073E130;
 D_006FD1F0 = 0x0073E160;
 D_006FD200 = 0x0073E170;
+
+// func_00631EE0 indexes the offset by weapon hold style and character before calling Shot_Fire.
+D_006E6D30 = 0x007285C0;

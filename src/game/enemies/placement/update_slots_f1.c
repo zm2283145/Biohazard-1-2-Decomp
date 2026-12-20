@@ -3,6 +3,7 @@
    Unlisted types use the default update in slot zero. */
 #include "common.h"
 #include "enemy_types.h"
+#include "enemy_room_update.h"
 
 s16 D_006D7040[62] = {
     [ENEMY_LICKER] = 1,
@@ -34,4 +35,37 @@ s16 D_006D7040[62] = {
     [ENEMY_SEVERED_ARMS] = 27,
     [60] = 28,
     [ENEMY_TYPEWRITER] = 29,
+};
+
+EnemyStep D_006D7110[30] = {
+    /* Default */               initialize_model_work_bank_motion64_then_advance_unit_step_candidate,
+    /* Licker */                dispatch_actor_61c3e0_root_with_surface_modes_and_collision_admission_candidate,
+    /* Zombie */                Zombie_Update,
+    /* Dog */                   Dog_Update,
+    /* Rat */                   Enemy_RunActionByParity,
+    /* Crow */                  Room_StepVariantEActor,
+    /* Giant bee */             GiantBee_Update,
+    /* Giant spider */          update_actor_6cf0c0_alignment_contacts_state_and_root_motion_candidate,
+    /* Giant moth */            Moth_Update,
+    /* Caterpillar */           Caterpillar_Update,
+    /* Crowd */                 Crowd_Update,
+    /* Queen leech */           QueenLeech_Update,
+    /* Regis licker */          RegisLicker_Update,
+    /* Alpha hunter */          func_005DE430,
+    /* Gamma hunter */          GammaHunter_Update,
+    /* Neptune */               Neptune_Update,
+    /* Leechman */              Leechman_Update,
+    /* G mutant */              func_00655B10,
+    /* Type 30 */               tick_enemy_updated_by_action,
+    /* Scissortail */           update_aligned_actor,
+    /* Low detail zombie */     LowZombie_UpdateCrowd,
+    /* Cocoon */                (EnemyStep)dispatch_five_linked_actor_visibility_sequence_states,
+    /* Thanatos */              func_006BE760,
+    /* Sliding model */         SlidingModel_Run,
+    /* Tentacle tip */          TentacleTip_Update,
+    /* Rusted rods */           RustedRods_Update,
+    /* Type 58 */               update_actor_6d75d0_response_state,
+    /* Severed arms */          SeveredArms_Update,
+    /* Type 60 */               tick_actor_6ffca0_saved_pose_primary,
+    /* Typewriter */            StaticProp_InitZoneAndQueue,
 };

@@ -23,12 +23,13 @@ typedef struct {
     u8 used;            /* 0x00 */
     u8 type;            /* 0x01 */
     u8 unk2;
-    u8 unk3;            /* 0x03 */
+    u8 owner;           /* 0x03: player + 1, or 0xFF */
     s16 id;             /* 0x04 */
     u8 state;           /* 0x06 */
-    u8 unk7;            /* 0x07 */
-    s8 unk8;            /* 0x08 */
-    u8 unk9[0x10 - 9];
+    u8 operation;       /* 0x07 */
+    s8 targetRoom;      /* 0x08 */
+    u8 delaySeconds;    /* 0x09 */
+    u8 padA[0x10 - 0xA];
     u16 unk10;
     s16 unk12;
     s16 unk14;
@@ -273,7 +274,7 @@ void func_1AF000(s32 type, void *msg, s32 a, s32 b);
 void Char_StartPush(Npc *n, Vec3 *to, s32 a);
 void show_item_notice_lines(u16 a, u8 b, u8 c);
 
-/* A u8 read into a local: the call loads it before m->unk8 (as the original does).
+/* A u8 read into a local: the call loads it before m->targetRoom (as the original does).
    Both games. */
 static inline u32 U8Val(u8 v) {
     return v;
@@ -388,7 +389,7 @@ void initialize_action3b_then_play(DrawObjFull *o) {
     }
 }
 
-/* match: the unk7 == 1 test is a one-case switch (the original branches over a jump).
+/* match: the operation == 1 test is a one-case switch (the original branches over a jump).
    Both games. */
 void initialize_auxiliary_descriptor_route(Mark *m) {
     Rec3614F0 *r = &D_003614F0[m->id];
@@ -397,9 +398,9 @@ void initialize_auxiliary_descriptor_route(Mark *m) {
     case 0:
         break;
     case 1:
-        switch (m->unk7) {
+        switch (m->operation) {
         case 1:
-            m->unk12 = m->unk9[0] * 30;
+            m->unk12 = m->delaySeconds * 30;
             break;
         }
         break;
@@ -410,7 +411,7 @@ void initialize_auxiliary_descriptor_route(Mark *m) {
     case 3:
         m->unk10 = 0;
         m->unk12 = 0;
-        dispatch_scene_record_operation((EnemySetRoom *)r, m, m->unk7, 0);
+        dispatch_scene_record_operation((EnemySetRoom *)r, m, m->operation, 0);
         break;
     }
 }
@@ -424,9 +425,9 @@ void initialize_compact_resource_record_route(Mark *m) {
     case 0:
         break;
     case 1:
-        switch (m->unk7) {
+        switch (m->operation) {
         case 1:
-            m->unk12 = m->unk9[0] * 30;
+            m->unk12 = m->delaySeconds * 30;
             break;
         }
         break;
@@ -437,7 +438,7 @@ void initialize_compact_resource_record_route(Mark *m) {
     case 3:
         m->unk10 = 0;
         m->unk12 = 0;
-        dispatch_scene_record_operation(r, m, m->unk7, 0);
+        dispatch_scene_record_operation(r, m, m->operation, 0);
         break;
     }
 }
@@ -468,11 +469,11 @@ void service_auxiliary_descriptor_delayed(Mark *m) {
     case 0:
         break;
     case 1:
-        switch (m->unk7) {
+        switch (m->operation) {
         case 1:
             if (m->unk12 <= 0) {
-                if (lookup_direct_or_recursive_route_neighbor_and_edge_candidate((s8)t->room, m->unk8, &r) >= 0) {
-                    route_auxiliary_descriptor_room_and_parameter_type_eight_message(t, m->unk8, U8Val(r));
+                if (lookup_direct_or_recursive_route_neighbor_and_edge_candidate((s8)t->room, m->targetRoom, &r) >= 0) {
+                    route_auxiliary_descriptor_room_and_parameter_type_eight_message(t, m->targetRoom, U8Val(r));
                 }
                 m->state = 0;
             } else {
@@ -492,7 +493,7 @@ void service_auxiliary_descriptor_delayed(Mark *m) {
         }
         break;
     case 3:
-        dispatch_scene_record_operation((EnemySetRoom *)t, m, m->unk7, 1);
+        dispatch_scene_record_operation((EnemySetRoom *)t, m, m->operation, 1);
         break;
     }
 }
@@ -507,11 +508,11 @@ void service_compact_record_delayed_route(Mark *m) {
     case 0:
         break;
     case 1:
-        switch (m->unk7) {
+        switch (m->operation) {
         case 1:
             if (m->unk12 <= 0) {
-                lookup_direct_or_recursive_route_neighbor_and_edge_candidate((s8)e->room, m->unk8, &r);
-                EnemySet_MoveToRoomOnline(e, m->unk8, U8Val(r));
+                lookup_direct_or_recursive_route_neighbor_and_edge_candidate((s8)e->room, m->targetRoom, &r);
+                EnemySet_MoveToRoomOnline(e, m->targetRoom, U8Val(r));
                 m->state = 0;
             } else {
                 m->unk12--;
@@ -522,7 +523,7 @@ void service_compact_record_delayed_route(Mark *m) {
     case 2:
         break;
     case 3:
-        dispatch_scene_record_operation(e, m, m->unk7, 1);
+        dispatch_scene_record_operation(e, m, m->operation, 1);
         break;
     }
 }
@@ -866,7 +867,7 @@ void register_unique_room_entity_kind_and_id_in_first_free_slot(u8 type, s16 id)
             m->unk14 = 0;
             m->unk12 = 0;
             m->unk10 = 0;
-            m->unk3 = 0xFF;
+            m->owner = 0xFF;
             return;
         }
     }
@@ -933,7 +934,7 @@ void service_room_entity_owner_changes_and_flush_queued_payloads(void) {
             if (m->used != 0) {
                 if (m->unk2 == 0) {
                     m->unk2 = 1;
-                } else if (m->unk3 == 0xFF) {
+                } else if (m->owner == 0xFF) {
                     service_scene_record_request(m);
                 }
             }
@@ -962,8 +963,8 @@ void service_room_entity_owner_changes_and_flush_queued_payloads(void) {
             continue;
         }
         s = derive_entity_registry_owner(m);
-        if (m->unk3 != s) {
-            m->unk3 = s;
+        if (m->owner != s) {
+            m->owner = s;
             out[0] = i;
             out[1] = s;
             out += 2;
@@ -995,7 +996,7 @@ static s32 find_entity_registry_index_matching_kind(Mark *m, s32 type, s32 id, s
         p = (u8)player + 1;
     }
     for (i = 0; i < 64; i++, m++) {
-        if (m->used != 0 && m->type == type && m->id == id && m->unk3 == p) {
+        if (m->used != 0 && m->type == type && m->id == id && m->owner == p) {
             return i;
         }
     }
@@ -1020,19 +1021,27 @@ void enqueue_four_byte_entity_payload_for_matching_registry_owner(s32 type, s32 
     }
 }
 
-/* One mark's state from a message: kind 0 the four state bytes, kind 1 (unless is_session_up) unk3.
+/* One mark's state from a message: kind 0 the four state bytes, kind 1 (unless is_session_up) the owner.
    Both games. */
 void RoomMark_ApplyUpdate(u8 id, u8 *data, u8 sender, u8 kind) {
     s32 r = is_session_up();
     Mark *m = (Mark *)((u8 *)&((Mark *)D_0070F8B0)[id & 0x3F] + 0x148);
 
     if (kind == 0) {
+#ifdef VERSION_F2_PAL
+        /* match: the PAL File 2 reader advances the pointer between the two pairs. */
+        m->state = *data++;
+        m->operation = *data++;
+        m->targetRoom = *data++;
+        m->delaySeconds = *data;
+#else
         m->state = data[0];
-        m->unk7 = data[1];
-        m->unk8 = data[2];
-        m->unk9[0] = data[3];
+        m->operation = data[1];
+        m->targetRoom = data[2];
+        m->delaySeconds = data[3];
+#endif
     } else if (kind == 1 && r == 0) {
-        m->unk3 = data[0];
+        m->owner = data[0];
     }
 }
 
@@ -1055,14 +1064,14 @@ void RoomMark_ReadMessage(u8 channel, void *data, s32 unused) {
     }
 }
 
-/* Whether (type, id) is marked by us (unk3: the player + 1).
+/* Whether (type, id) is marked by us (owner is the player number plus one).
    Both games. */
 s32 test_registry_entity_owned_by_current_local_actor(s32 type, s32 id) {
     Mark *m;
     s32 i;
 
     for (m = gRoomEntityRegistry, i = 0; i < 64; i++, m++) {
-        if (m->used == 1 && m->type == type && m->id == id && m->unk3 == gGamePlayerNo[0] + 1) {
+        if (m->used == 1 && m->type == type && m->id == id && m->owner == gGamePlayerNo[0] + 1) {
             return 1;
         }
     }
@@ -1076,8 +1085,8 @@ void invalidate_registry_owner(u8 player) {
     s32 i;
 
     for (m = gRoomEntityRegistry, i = 0; i < 64; i++, m++) {
-        if (m->used == 1 && m->unk3 == player + 1) {
-            m->unk3 = 0xFF;
+        if (m->used == 1 && m->owner == player + 1) {
+            m->owner = 0xFF;
         }
     }
 }
@@ -1116,7 +1125,7 @@ void publish_changed_local_actor_action(void) {
     FIELD(&gGame, u8, 0xA0) = 0;
 }
 
-/* Whether o's enemy slot (type 2, id unkB98) has a mark of our player's (unk3: player + 1).
+/* Whether o's enemy slot (type 2, id unkB98) has a mark of our player's (owner is the player number plus one).
    Both games. */
 s32 test_registry_kind_two_actor_id_owned_locally(DrawObjFull *o) {
     u8 me = gGame.playerNo;
@@ -1131,7 +1140,7 @@ s32 test_registry_kind_two_actor_id_owned_locally(DrawObjFull *o) {
         p = (me & 0xFF) + 1;
     }
     for (i = 0; i < 64; i++, m++) {
-        if (m->used != 0 && m->id == o->character && m->type == 2 && m->unk3 == p) {
+        if (m->used != 0 && m->id == o->character && m->type == 2 && m->owner == p) {
             found = 1;
             break;
         }

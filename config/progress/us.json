@@ -1,7 +1,7 @@
 {
-  "inputs": "c034ed82c424f7b1ecc7796d3e0375535af512e62eb1baa0021009d4418897f9",
+  "inputs": "c31f57b14ef06cddd269494d01bff7ddca983592139ee47f8ae477db9310cfad",
   "tools": {
-    "us_gameplay.py": "596c02a4412abc91dd0d75a8fb85e069c03daf7d21223f28473a5cd26fe386bb",
+    "us_gameplay.py": "a2b65a3ea4aca45bedc2913b0a49d88bb4977f7c550371fbdaf6dc0a415a2515",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -10,7 +10,7 @@
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "7a5302fd6d5d8656c92a3f55c208912d9f3cb107877c8f1a5eb399444acbd683",
-    "objects": "03c6aed52a1c710172ef5305ca1b1a339b44187e7699798a3cc5b096d52dfb5c",
+    "objects": "ddda71c431dfb3c5b69b1b109e1ffd60d76b6deef08b6488f5ec4462a06dd602",
     "report": "c15bdee1bca6eedd4ad9275cd70756f6f9aa90c1f6a0b20dd2975f19b6c6789a",
     "tables": [
       {
@@ -475,7 +475,7 @@
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "ce00458307be204fb30e2eb1fcbc385b11cac46966d499220a3d6601a44a9308",
-    "objects": "2f804410df2d6b323a18cbd0da12d9a91ec9919f666391f7d8739a383e964468",
+    "objects": "2ce20d8b221deb7bfdaba62ab070683c3b6c8c6a0032ab255af8e84e24f75abd",
     "report": "aeefbecac1320ba308faa86232038c36d04285b0540ff9bedea36fa0d0a31612",
     "tables": [
       {
@@ -940,7 +940,7 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "b5cfbfaad494cae9bff0d420056ab0e3188f341e365dc13fa5f08738edee865c",
-    "objects": "8112a15f85144b5f14a1f88e520542e817793fb04f4c6b8c14c8d3788851772b",
+    "objects": "7585f61f5ccda52f87ceb25d4f1ee0e843c844922057f57fa62f84a48aecc809",
     "report": "4887ef46b65ad33976f6c89eabd76ab892a88bf7b799c131c37d3fc68942ebdc",
     "tables": [
       {

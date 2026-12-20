@@ -1,5 +1,5 @@
 {
-  "inputs": "c034ed82c424f7b1ecc7796d3e0375535af512e62eb1baa0021009d4418897f9",
+  "inputs": "c31f57b14ef06cddd269494d01bff7ddca983592139ee47f8ae477db9310cfad",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "b998e6548df3c40b4b8f14be52594ac8b4651ec2899716fc55fe3b4a7294150d",
+    "report": "6bdc7f94a0a3bd2d7d714c6b58a88a2ea8090e687002f1a0aadd1c47349874d5",
     "audit": "db2b0f6431a021789981041f5db90a89e8295017a6e6b3ab8640630e7810b2c6",
     "tables": {
       "main": [
@@ -36952,6 +36952,12 @@
           "size": 124
         },
         {
+          "source": "src/game/enemies/placement/update_slots_f1.c",
+          "section": ".data",
+          "address": 7172368,
+          "size": 120
+        },
+        {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
           "section": ".data",
           "address": 7172496,
@@ -37016,6 +37022,36 @@
           "section": ".data",
           "address": 7173264,
           "size": 16
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f1.c",
+          "section": ".data",
+          "address": 7173280,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f1.c",
+          "section": ".data",
+          "address": 7173296,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f1.c",
+          "section": ".data",
+          "address": 7173312,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f1.c",
+          "section": ".data",
+          "address": 7173376,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f1.c",
+          "section": ".data",
+          "address": 7173440,
+          "size": 15
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -41096,6 +41132,12 @@
           "section": ".data",
           "address": 7236880,
           "size": 32
+        },
+        {
+          "source": "src/game/weapons/shot_offsets.c",
+          "section": ".data",
+          "address": 7236912,
+          "size": 416
         },
         {
           "source": "src/game/player/player_param_tables_f1.c",
@@ -79951,7 +79993,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "738919df52960c30d94047f6352e39babba97a0a944c0759474bb1b3623c21ab",
+    "report": "1894a8bc4b29ef0867b732f45391a98aa9d148bcff9f36a14a00c458ee0e1569",
     "audit": "16f63eeed1eb20dfbaad36e864c2c94370906022a43c81213f7b575d2cc6d419",
     "tables": {
       "main": [
@@ -125538,6 +125580,12 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/common/motion_events_f2.c",
+          "section": ".data",
+          "address": 7439136,
+          "size": 264
+        },
+        {
           "source": "src/game/enemies/gamma_hunter/step_tables_f2.c",
           "section": ".data",
           "address": 7439424,
@@ -126070,6 +126118,12 @@
           "section": ".data",
           "address": 7442768,
           "size": 132
+        },
+        {
+          "source": "src/game/enemies/placement/update_slots_f2.c",
+          "section": ".data",
+          "address": 7442976,
+          "size": 188
         },
         {
           "source": "src/game/player/player_param_tables_f2.c",
@@ -130392,7 +130446,7 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/weapons/shot_offsets.c",
           "section": ".data",
           "address": 7505344,
           "size": 416
@@ -132418,6 +132472,18 @@
           "section": ".data",
           "address": 7587424,
           "size": 20
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f2.c",
+          "section": ".data",
+          "address": 7587456,
+          "size": 204
+        },
+        {
+          "source": "src/game/enemies/caterpillar/action_data_f2.c",
+          "section": ".data",
+          "address": 7587664,
+          "size": 56
         },
         {
           "source": "src/game/enemies/caterpillar/move_choices_f2.c",

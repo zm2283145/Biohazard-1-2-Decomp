@@ -149,6 +149,12 @@ whole-file placement rules apply, and the NPC layout stays unchanged.
 Both tools accept individual release IDs. Without arguments, `us_gameplay.py` builds the
 three US versions and `region_objects.py` checks all five regional versions.
 
+PAL File #2 advances the message pointer while reading the four state bytes of a room
+mark. The verifier builds the whole `player_4.c` file with `VERSION_F2_PAL` for that disc.
+It checks the mark queue address against the eight face motion slots before the queue
+and the mark registry after it. Both must have at least two other callers. The queue
+occupies 0x148 bytes on both discs. Only the linked code earns credit for this check.
+
 The private evidence is under `build/us/`, `build/pal/` and `build/regions/`. Staging reads
 the corresponding discs and evidence. It writes function metadata and hashes to the regional
 CSVs, `*.objects.json`, `us.json` and `pal.json` under `config/progress/`. The Japanese and

@@ -83,7 +83,7 @@ typedef struct Phase {
 } Phase;
 
 /* A thing of kind 0x2C as its motion events read it: its motion layers, its health and its two phases. */
-typedef struct {
+typedef struct CharActor {
     u8 pad0[0x1E4];
     ThingLayer layers[6]; /* 0x1E4 */
     u8 pad2A4[0x540 - 0x2A4];

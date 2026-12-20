@@ -3,6 +3,7 @@
    Unlisted types use the default update in slot zero. */
 #include "common.h"
 #include "enemy_types.h"
+#include "enemy_room_update.h"
 
 s16 D_00719150[66] = {
     [ENEMY_LICKER] = 1,
@@ -51,4 +52,54 @@ s16 D_00719150[66] = {
     [63] = 44,
     [64] = 45,
     [65] = 46,
+};
+
+EnemyStep D_00719220[47] = {
+    /* Default */               (EnemyStep)func_0060FFA0,
+    /* Licker */                func_005F8070,
+    /* Zombie */                func_00674C50,
+    /* Dog */                   Dog_Update,
+    /* Rat */                   Enemy_RunActionByParity,
+    /* Crow */                  func_005B5760,
+    /* Giant bee */             func_006A58C0,
+    /* Giant spider */          func_006ACB10,
+    /* Type 11 */               func_0060FB40,
+    /* Type 12 */               func_00569650,
+    /* Type 13 */               func_00561940,
+    /* Type 14 */               func_0060FB40,
+    /* Type 15 */               Enemy_RunFrameUnhittable,
+    /* Type 16 */               func_0058B640,
+    /* Type 18 */               func_006541C0,
+    /* Queen leech */           QueenLeech_Update,
+    /* Regis licker */          func_00583B20,
+    /* Alpha hunter */          func_005EA0E0,
+    /* Gamma hunter */          func_0057E750,
+    /* G mutant */              func_00666FE0,
+    /* Type 30 */               (EnemyStep)update_actor_frame,
+    /* Type 32 */               func_005D4540,
+    /* Type 33 */               func_006985B0,
+    /* Type 34 */               Enemy_RunFrameByAction,
+    /* Type 35 */               func_00579560,
+    /* Scissortail */           func_00629A80,
+    /* Type 41 */               func_00703AB0,
+    /* Type 42 */               Enemy_RunFrameUnhittable,
+    /* Thanatos */              func_006CE5B0,
+    /* Type 44 */               func_0070B4E0,
+    /* Type 45 */               func_005E4B60,
+    /* Type 46 */               Enemy_RunFrameFlagged,
+    /* Type 48 */               func_006F0950,
+    /* Type 49 */               func_006F2B70,
+    /* Type 51 */               Enemy_RunActionTableAndTell,
+    /* Type 54 */               run_enemy_action_handler,
+    /* Tentacle tip */          func_005BA620,
+    /* Rusted rods */           RustedRods_Update,
+    /* Type 57 */               (EnemyStep)Enemy_RunFrameByActionWithMessage,
+    /* Type 58 */               Enemy_RunActionAndRestorePos,
+    /* Severed arms */          SeveredArms_Update,
+    /* Type 60 */               tick_actor_6ffca0_saved_pose_primary,
+    /* Typewriter */            StaticProp_InitZoneAndQueue,
+    /* Type 62 */               (EnemyStep)Enemy_RunFrameSavingPlace,
+    /* Type 63 */               func_00653730,
+    /* Type 64 */               func_006541C0,
+    /* Type 65 */               Dog_Update,
 };

@@ -3431,13 +3431,13 @@ address,size,name,source
 0x6fc3d0,32,,
 0x6fc3f0,128,find_entity_registry_index_matching_kind,src/game/player/player_4.c
 0x6fc470,160,,
-0x6fc510,176,,
-0x6fc5c0,160,,
+0x6fc510,172,RoomMark_ApplyUpdate,src/game/player/player_4.c
+0x6fc5c0,152,RoomMark_ReadMessage,src/game/player/player_4.c
 0x6fc660,120,test_registry_entity_owned_by_current_local_actor,src/game/player/player_4.c
 0x6fc6e0,80,invalidate_registry_owner,src/game/player/player_4.c
 0x6fc730,320,,
 0x6fc870,160,test_registry_kind_two_actor_id_owned_locally,src/game/player/player_4.c
-0x6fc910,80,,
+0x6fc910,76,copy_entire_room_entity_registry_state,src/game/player/player_3.c
 0x6fc960,88,invalidate_local_registry_ownership,src/game/player/player_4.c
 0x6fc9c0,96,,
 0x6fca20,96,,
