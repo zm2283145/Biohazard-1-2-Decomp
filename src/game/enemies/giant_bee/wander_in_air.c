@@ -5,7 +5,8 @@
 #include "giant_bee.h"
 
 /* Action 1, step 9. Flies and turns at random until it spots a target or finds a wall to cling to. File 2 looks
-   for a wall only when its unk5 is 0. */
+   for a wall only when its unk5 is 0.
+   Both games. */
 void GiantBee_WanderInAir(Thing *t) {
     GiantBeeWork *bee = (GiantBeeWork *)t;
     f32 zero[3] = { 0.0f, 0.0f, 0.0f };
@@ -55,13 +56,8 @@ void GiantBee_WanderInAir(Thing *t) {
             GiantBee_StartAction(t, 1, 4);
             return;
         }
-#ifdef VERSION_F2
-        if (t->unk5 == 0 && GiantBee_FindWallAhead(
+        if (VER(1, t->unk5 == 0) && GiantBee_FindWallAhead(
                 t, (Vec3 *)bee->normal, (Vec3 *)bee->point, 0, D_00239E60) != 0) {
-#else
-        if (GiantBee_FindWallAhead(
-                t, (Vec3 *)bee->normal, (Vec3 *)bee->point, 0, D_00239E60) != 0) {
-#endif
             t->rot[1] = func_00346C50(bee->normal, zero);
             GiantBee_StartAction(t, 1, 6);
         } else if (--t->timer1 <= 0) {

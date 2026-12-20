@@ -202,18 +202,14 @@ void Thanatos_PauseAfterEntryStep(Thing *t) {
 #endif
 
 /* Picks a new four-step action for the actor from the table row the dice choose and arms its wait, unless the actor's
-   state check refuses. File 2 uses its own check and its own look behind. */
+   state check refuses. File 2 uses its own check and its own look behind.
+   Both games. */
 void Thanatos_PickCalmAction(Thing *t) {
     s32 i;
 
-#ifdef VERSION_F2
     /* File 2 asks its own check, which answers the other way round, and looks behind with its own routine */
-    if (func_006D4B20(t) != 0) {
-        func_006D4F90(t);
-#else
-    if (Thanatos_WaitIfNotRoomOwner(t) == 0) {
-        Thanatos_FindPlayerBehind(t);
-#endif
+    if (VER(Thanatos_WaitIfNotRoomOwner(t) == 0, func_006D4B20(t) != 0)) {
+        VER(Thanatos_FindPlayerBehind, func_006D4F90)(t);
         D_0023BFF8 = random_number(1) & 0xF;
         /* match: the index is copied in the condition; using the counter itself loads it again */
         for (gSharedLoopCounter = 0; (i = gSharedLoopCounter) < 4; gSharedLoopCounter++) {
@@ -227,7 +223,8 @@ void Thanatos_PickCalmAction(Thing *t) {
 
 /* As Thanatos_PickCalmAction for a three-step row: also copies the row's fourth byte into the actor and clears the
    last step.
-   File 2 uses its own check first, as in Thanatos_PickCalmAction. */
+   File 2 uses its own check first, as in Thanatos_PickCalmAction.
+   Both games. */
 void Thanatos_PickSpottedAction(Thing *t) {
     s32 i;
 
@@ -247,7 +244,8 @@ void Thanatos_PickSpottedAction(Thing *t) {
 /* As Thanatos_PickSpottedAction, also timing its next move from the actor's step row; for a player in danger
    (condition 2) step 2
    becomes step 1.
-   File 2 uses its own check first, as in Thanatos_PickCalmAction. */
+   File 2 uses its own check first, as in Thanatos_PickCalmAction.
+   Both games. */
 void Thanatos_PickAttack(Thing *t) {
     s32 i;
 

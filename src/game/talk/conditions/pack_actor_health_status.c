@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > talk > conditions > conditions_f1.c */
+/* BOTH GAMES | game > talk > conditions > pack_actor_health_status.c */
 /* GAME.BIN (File 1): actor update, setup and wall probe routines. */
 
 #include "common.h"
@@ -12,12 +12,11 @@
 
 /* The member of an actor that object.h does not name yet: the counter at 0xD14. */
 typedef struct {
-    u8 pad0[0xD14];
+    u8 pad0[VER(0xD14, 0xD18)];   /* the counter is at 0xD18 in File 2 */
     u16 counter;
 } CounterView;
 
-/* Adds the health band to a status class: nothing under 2 percent, then 3, 6 or 9 from 2, 20 and 50 percent.
-   File 1 only. */
+/* Adds the health band to a status class: nothing under 2 percent, then 3, 6 or 9 from 2, 20 and 50 percent. */
 static inline s32 AddHealthBand(s32 result, s32 percent) {
     if (percent < 2) {
         return result;
@@ -29,8 +28,9 @@ static inline s32 AddHealthBand(s32 result, s32 percent) {
     return result + 9;
 }
 
-/* Packs the actor's counter class (thresholds 300 and 700), health class (thresholds 2, 20 and 50) and status bits into one value.
-   File 1 only. */
+/* Packs the actor's counter class (thresholds 300 and 700), health class (thresholds 2, 20 and
+   50) and status bits into one value.
+   Both games. */
 s32 pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate(DrawObjFull *o);
 s32 pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate(DrawObjFull *o) {
     CounterView *v = (CounterView *)o;

@@ -38,18 +38,15 @@ void Thanatos_Chase(Thing *t) {
 #endif
 
 /* Counts up how long the two sides have stood in different zones of the room (scenarios 0x50 and 0x56 only) and
-   clamps the count to three seconds. File 2 also counts in scenario 4, laid out as 0x50. */
+   clamps the count to three seconds. File 2 also counts in scenario 4, laid out as 0x50.
+   Both games. */
 void Thanatos_CountTargetApartFrames(Thing *t, u8 slot) {
     ContactView *v = (ContactView *)t;
     s8 mine;
     s8 theirs;
     s32 limit;
 
-#ifdef VERSION_F2
-    if (t->scenario != 0x50 && t->scenario != 0x56 && t->scenario != 4) {
-#else
-    if (t->scenario != 0x50 && t->scenario != 0x56) {
-#endif
+    if (t->scenario != 0x50 && t->scenario != 0x56 && VER(1, t->scenario != 4)) {
         v->timer = 0;
         return;
     }
@@ -63,7 +60,8 @@ void Thanatos_CountTargetApartFrames(Thing *t, u8 slot) {
         v->timer = 0;
         return;
     }
-    if (VER(t->scenario == 0x50, (t->scenario == 0x50 || t->scenario == 4)) && ((mine == 1 && theirs == 2) || (mine == 2 && theirs == 1))) {
+    if (VER(t->scenario == 0x50, (t->scenario == 0x50 || t->scenario == 4)) &&
+        ((mine == 1 && theirs == 2) || (mine == 2 && theirs == 1))) {
         v->timer = 0;
         return;
     }

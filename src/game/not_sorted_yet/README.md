@@ -763,12 +763,6 @@ Drafts that do not match the game yet: `select_admitted_response_motion_avoiding
 |---|---|
 | `Bone_InitTreeRoot` | @note: the donor's types and parameter names; see the file comment |
 
-### [not_sorted_yet_26.c](not_sorted_yet_26.c)
-
-| Function | What it does |
-|---|---|
-| `Display_SetOffset` | Moves the picture by (x, y) |
-
 ### [not_sorted_yet_27_f1.c](not_sorted_yet_27_f1.c)
 
 **File 1 only.**

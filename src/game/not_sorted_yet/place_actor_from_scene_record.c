@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > not sorted yet > not_sorted_yet_29_f1.c */
+/* BOTH GAMES | game > not sorted yet > place_actor_from_scene_record.c */
 /* Not sorted yet. */
 
 #include "common.h"
@@ -157,8 +157,8 @@ typedef struct {
     Vec3 target;            /* 0xABC */
     s32 unkAC8;             /* 0xAC8 */
     f32 unkACC;             /* 0xACC */
-    u8 padAD0[0xB99 - 0xAD0];
-    u8 unkB99;              /* 0xB99 */
+    u8 padAD0[VER(0xB99, 0xBB1) - 0xAD0];
+    u8 unkB99;              /* 0xB99 / 0xBB1 */
 } PlacedActor;
 
 extern SceneRec *gZoneList;
@@ -343,6 +343,7 @@ extern u8 D_0023B370[2];
 
 #ifdef NON_MATCHING /* draft, same behaviour: registers match; the original tests value <= 0x50 once in the delay slot of the first branch, the draft tests it again (186 against 181 instructions) */
 
+#ifdef VERSION_F1
 /* A job that watches one of the room's counters. Each time it drops it makes a burst of effects and a sound; at 80
    or below it warns once and sets event flag 16; at 0 it sets event flag 17, makes a bigger burst and ends.
    File 1 only. */
@@ -413,11 +414,13 @@ void Job_WatchRoomCounterWithBurstsA(BurstJob_11F0 *j) {
     }
 }
 #endif
+#endif
 
 /* The same job as Job_WatchRoomCounterWithBurstsA with another set of effects, sounds and event flags (0x105 at 80,
    0x104 at 0). A draft: 5 instructions more than the original.
    File 1 only. */
 #ifdef NON_MATCHING /* same behaviour, 167 against 162 instructions: the original fills five branch delay slots (the switch compares, the effect call's pointer argument) that ours leaves as nops */
+#ifdef VERSION_F1
 void Job_WatchRoomCounterWithBurstsB(BurstJob *j) {
     BurstTail *a = &j->t;
     Vec3 pos = D_006D5DA0;
@@ -480,7 +483,9 @@ void Job_WatchRoomCounterWithBurstsB(BurstJob *j) {
     }
 }
 #endif
+#endif
 
+#ifdef VERSION_F1
 /* Follows one counter of the room: starts two child tasks, wakes them whenever the counter changes (the second one
    also sounds 0x8C), and when they are done sets its event flag and ends.
    File 1 only. */
@@ -528,9 +533,11 @@ void Job_FollowRoomCounterWithTwoTasks(CounterJob *job) {
         break;
     }
 }
+#endif
 #ifdef NON_MATCHING /* draft, same behaviour: the flag blocks and compare chain match with -O3,p, which pads case
    labels the original does not pad; the unpadded 3.0.1b103 gets the labels but copies `forward` another way */
 
+#ifdef VERSION_F1
 /* Starts what a zone of a given kind asks of the character that steps into it: kinds 3 and 4 start a timed job;
    kinds 2, 13, 14, 26, 27, 31, 33 and 34 aim the character at the zone (some also set flags); every kind but 3 and
    4 then queues the kind as the character's reaction.
@@ -659,7 +666,9 @@ void Zone_StartInteractionForCharacter(ProxyCmd *c) {
     Actor_QueueReaction(a, (u8)c->kind);
 }
 #endif
+#endif
 
+#ifdef VERSION_F1
 /* Puts the character in action 7, step 1 when its door id is 16 or more and step 0 otherwise.
    File 1 only. */
 void Char_StartAction7ByDoorId(Thing *t) {
@@ -706,10 +715,11 @@ void GiantSpider_StartAction1Step8(Thing *t) {
     t->act[2] = 0;
     t->act[3] = 0;
 }
+#endif
 
 /* Places a character where the last kind-1 zone of a category says (position, facing, action and timer by the
    zone's own kind) and sets the zone's event flag; zone kind 6 also queues reaction 11.
-   File 1 only. */
+   Both games. */
 void place_actor_from_last_matching_category_one_scene_record_candidate(PlacedActor *o, s32 category) {
     SceneRec *rec;
     SceneRec *last;
@@ -759,7 +769,7 @@ void place_actor_from_last_matching_category_one_scene_record_candidate(PlacedAc
         o->unkABB = last->pose;
         break;
     case 2:
-    case 3:
+    case VER(3, 4):   /* File 2 pairs kinds 2 and 4, and 3 and 5 */
         o->yaw = o->unkAC8 = last->yaw;
         func_00340310(0, o->yaw, 0, mat);
         flvecApplyMat33(dir, &D_006D7780[o->unkB99].x, mat);
@@ -767,7 +777,7 @@ void place_actor_from_last_matching_category_one_scene_record_candidate(PlacedAc
         o->target = o->pos;
         o->unkACC = last->timer;
         break;
-    case 4:
+    case VER(4, 3):
     case 5:
         o->yaw = o->unkAC8 = last->yaw;
         func_00340310(0, o->yaw, 0, mat);
@@ -791,6 +801,7 @@ void place_actor_from_last_matching_category_one_scene_record_candidate(PlacedAc
 /* A task that slides one room model along its x axis by a fixed curve (as many steps a frame as the half-rate
    option asks for), then gives its pose back.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
 void Task_SlideRoomModelAlongX(CurveTask *task) {
     PoseTab *poses = &D_470090;
@@ -837,6 +848,7 @@ void Task_SlideRoomModelAlongX(CurveTask *task) {
         break;
     }
 }
+#endif
 #pragma pop
 
 extern CurveKey *D_0023B33C;
@@ -846,6 +858,7 @@ extern CurveKey *D_0023B33C;
 /* A task that slides one room model along its y axis by a fixed curve (D_0023B33C, as many steps a frame as the
    half-rate option asks for), with sound 0xB2 when it starts, then gives its pose back.
    File 1 only. */
+#ifdef VERSION_F1
 /* match: as in Task_SlideRoomModelAlongX, the step limit is read again on every pass. */
 void Task_SlideRoomModelAlongY(CurveTask *task) {
     PoseTab *poses = &D_470090;
@@ -893,12 +906,14 @@ void Task_SlideRoomModelAlongY(CurveTask *task) {
         break;
     }
 }
+#endif
 #pragma pop
 
 /* Runs the lift of a puzzle room while a player is in room 62: it raises or lowers the room's models, and when its
    time is up sets its event flag and ends. A draft: the same instructions, other registers.
    File 1 only. */
 #ifdef NON_MATCHING /* REG-ONLY, 17 words off: same 193 instructions; in the group loop the original keeps the group counter in a2, the constant 5 in a1 and the model offset in a0, mine uses t0, a0 and a1 */
+#ifdef VERSION_F1
 void Job_MoveRoomLift(LiftJob *job) {
     s32 *args = job->args;
     u8 *scene = D_00470090;
@@ -970,7 +985,9 @@ void Job_MoveRoomLift(LiftJob *job) {
     }
 }
 #endif
+#endif
 
+#ifdef VERSION_F1
 /* Starts the link between this actor and the player: closes the status menu, plays sound 184, stores the actor and
    the player in the zone of kind 1 with id 0, sets a player flag and runs the zone's function.
    File 1 only. */
@@ -1057,6 +1074,7 @@ void Job_PlaySoundWhenFlagSet(Job *j) {
         break;
     }
 }
+#endif
 
 /* A room's entry in D_007082F0: the room and the interaction proxy (kind 1) to walk out by. */
 typedef struct {
@@ -1085,6 +1103,7 @@ s32 Zone_Contains(void *z, f32 *p);
 void func_829640(f32 *out, DrawObjFull *o); /* copy_actor_destination_xyz, in SINGLE.BIN */
 void set_actor_xyz_and_clear_delta(DrawObjFull *o, f32 *pos);
 
+#ifdef VERSION_F1
 /* Job: walks our player out of this room. Step 0 looks the room up in D_007082F0 and has the player walk to its
    interaction proxy (stand spot, heading and walk-on from the proxy; reaction 0x1D). Step 1 waits until the player
    is inside the proxy's zone, then puts the player at their destination node (reaction 0x27) and ends. A busy
@@ -1132,3 +1151,4 @@ void Job_WalkPlayerOutOfRoom(Job *j) {
         break;
     }
 }
+#endif

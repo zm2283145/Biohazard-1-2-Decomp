@@ -92,8 +92,8 @@ void Licker_TurnToSurface(Thing *t);
 void Licker_StepHeadTrack(Thing *t, s16 *angles);
 void Licker_PitchToSlope(Thing *t);
 typedef struct {
-    u8 pad0[0xBA0];
-    u32 targetFlags;
+    u8 pad0[VER(0xBA0, 0xBB8)];
+    u32 targetFlags;   /* 0xBA0 / 0xBB8 */
 } LickerTargetFlags;
 
 typedef struct {

@@ -188,7 +188,8 @@
     u8 unkC9B; /* 0xC9B */
     u8 o_unkC9C; /* 0xC9C */
     s8 unkC9D; /* 0xC9D: frames to the next look at its target */
-    u8 f2padCBA[0x2];
+    s8 unkCBA; /* 0xCBA (File 2 only): the alpha hunter keeps its appearance fade here */
+    u8 unkCBB; /* 0xCBB (File 2 only) */
     s8 unkCA0; /* 0xCA0 */
     u8 unkCA1; /* 0xCA1 */
     u8 f2padCBE[0x26];

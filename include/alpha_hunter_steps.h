@@ -93,7 +93,7 @@ void AlphaHunter_IdleF2(Thing *t);
 void AlphaHunter_Roam(ActorD *a);
 void AlphaHunter_StandAndAimF2(ActorD *a);
 void func_005EAAD0(Thing *t);
-void func_005EAD30(Thing *t);
+void AlphaHunter_ApproachTarget(Thing *t);
 void AlphaHunter_RunAfterTargetF2(Thing *t);
 void func_005EAFE0(Thing *t);
 void func_005EB2D0(Thing *t);
@@ -124,7 +124,7 @@ void func_005EDBF0(ActorD *a);
 
 /* Hidden. */
 void AlphaHunter_HideF2(ActorD *a);
-void func_005EDEC0(ActorD *a);
+void AlphaHunter_AppearAfterDelay(ActorD *a);
 void AlphaHunter_WaitForEventFlag(ActorM *a);
 void func_005EE380(ActorD *a);
 void func_005EE6E0(ActorD *a);

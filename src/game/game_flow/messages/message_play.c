@@ -28,6 +28,11 @@ s32 LevelFade_IsDone(void);
 void stop_stream_channel(s32 n);
 void Letterbox_Start(s32 a, s32 b);
 void func_005BC7D0(void);
+#ifdef VERSION_F2
+void func_005C10C0(void);
+void func_005C1F60(void);   /* File 2's own Msg_Play */
+s32 func_1BB080(void);       /* File 2's LevelFade_IsDone */
+#endif
 void prepare_message_demo_stream(void);
 void select_demo_streams_for_messages(void);
 void Movie_StopPlayback(void);
@@ -190,8 +195,13 @@ void Msg_Play(void) {
     }
 }
 
+/* The byte Msg_PlayQueued clears when the message loads: gGame.unkCA in File 1, the byte at 0xD0 in File 2, past
+   the end of File 1's GameState. */
+#define MSG_SKIP_BYTE VER(gGame.unkCA, ((s8 *)&gGame)[0xD0])
+
 /* During a room change: plays the queued messages one after the other. Returns 1 when the queue is empty.
-   File 1 only. */
+   File 2 calls its own message player and stops stream channels 0 and 1, not 1 and 2.
+   Both games. */
 s32 Msg_PlayQueued(void) {
     s32 r;
 
@@ -202,7 +212,7 @@ s32 Msg_PlayQueued(void) {
         gMsgWorkPtr->step++;
         break;
     case 1:
-        Msg_Play();
+        VER(Msg_Play, func_005C1F60)();
         break;
     case 2:
         if (gMsgQueueReadPos == gMsgQueueWritePos) {
@@ -218,11 +228,12 @@ s32 Msg_PlayQueued(void) {
         gMsgWorkPtr->sub3 = 0;
         break;
     case 3:
-        if (LevelFade_IsDone() == 0) {
+        if (VER(LevelFade_IsDone, func_1BB080)() == 0) {
             break;
         }
-        stop_stream_channel(1);
-        stop_stream_channel(2);
+        /* File 2 stops channels 0 and 1 */
+        stop_stream_channel(VER(1, 0));
+        stop_stream_channel(VER(2, 1));
         Msg_ShowNext();
         if (gMsgWork.item == 0) {
             gMsgWork.owner = 0;
@@ -230,11 +241,11 @@ s32 Msg_PlayQueued(void) {
             gMsgWork.owner = gEventFlagOwners[gMsgWork.item];
         }
         memset(gMsgWork.sets, 0, 0x9D8);
-        func_005BC7D0();
+        VER(func_005BC7D0, func_005C10C0)();
         Room_ClearForLeaving();
         if (Msg_LoadResources() != 0) {
             gGame.unk28 = 0;
-            gGame.unkCA = 0;
+            MSG_SKIP_BYTE = 0;
         } else {
             gGame.unk28 = 1;
         }

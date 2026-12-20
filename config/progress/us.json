@@ -1,5 +1,5 @@
 {
-  "inputs": "84e44bd9c518568be94d66a5977901411555002b41f6371017782b39c4117f09",
+  "inputs": "c8d307ed88ff6badc00cbb1a677760bae2fb8e3073818f85a4f8633c73c022dc",
   "tools": {
     "us_gameplay.py": "d2cbf0cccfb2a1592da5b2ba65c92f5d9b8de78fcc21957f615b88ebbfa4622e",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "80b03d4fd0c0d63071cca309238f4d80ed7c41150fcbf37d2173263d6628fdde",
-    "objects": "32259d971e8af881bab99899ae88acbf3aacae74f91a5eb467ee6901feb4411b",
-    "report": "dcc23cfa9cc840ddd5a41e80dcd7ff16e9d729a30abf86d155d6201e0328fe12",
+    "audit": "54ad6e57a8b591dc29544f1fa83ecd8de0d928f54e8037ba1b7817ee2c186f99",
+    "objects": "264965ed191292871fcf31b392f17feffc23bf27d183e1d75495a72a4b884243",
+    "report": "3b9d9b0aff93645cd3ee08d5bc4395a2f15058a923c022642a2a1221a395521e",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -609,9 +609,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "643e647437f5610b77884683b723f18ce6d1d72de16f76d162c1991ae3c4aa84",
-    "objects": "12b75cc5b99f19654b837f42828f5f64528d0bd656806f8ddc1966f90b0d30b6",
-    "report": "fd87627f32f6523cbc89feded0f959f450166b8da1f13f0776c29034019ba7d9",
+    "audit": "39043a10f8c25ac891d274b37d22a925db7b401a2b62aae3e516a3d1c76c84ea",
+    "objects": "ec4af7277b9931acc05a98619def171a52f7a083e69d8ddf9d017f6cd993ed4b",
+    "report": "1e98b6f4ba6643008da411b33c6426731641c11378f85008b4c1f83e920c0d52",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -1209,9 +1209,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "7176090a7e7a115c71b9be4df22b086c51174e8b1933426dd78751eca29ef59f",
-    "objects": "8d06d544382d87942a2bffcf19c43dc89e9f8a9f12420ab1bf09036b8069ac76",
-    "report": "f3ffddd4e0e59b123591c48b072082479c961277d517a2ca56cd72b59b53e6dc",
+    "audit": "15cc8b9c6e96013a3f3475d5d3f19c2613dc438651ffcb033e2dc8c830b33fb6",
+    "objects": "8103cf222923cee7e2a8551d4c406e885b76bca24cba4628b631498b49af5527",
+    "report": "1e62e34e3b3accfde6c66ed154e6b383a8e48c17807e7eff59b022e580337073",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1444,6 +1444,11 @@
         "size": 24
       },
       {
+        "name": "AlphaHunter_AppearAfterDelay",
+        "address": 8002384,
+        "size": 24
+      },
+      {
         "name": "Licker_PickIdleStep",
         "address": 8002656,
         "size": 24
@@ -1596,6 +1601,11 @@
       {
         "name": "Npc65_Update",
         "address": 8013984,
+        "size": 32
+      },
+      {
+        "name": "place_actor_from_last_matching_category_one_scene_record_candidate",
+        "address": 8014144,
         "size": 32
       },
       {

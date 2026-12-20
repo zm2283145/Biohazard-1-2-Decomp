@@ -49,7 +49,8 @@ void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F
 #pragma optimize_for_size on
 /* Action 2, step 2. Pounces on its target with motion 0x1C, stretched or shortened to reach the target's height.
    When it gets hold of a player or partner it goes to step 3, otherwise it crouches (action 1, step 13; step 10 in
-   File 2). File 2 also sets enemy flag 0x2000 when it takes the target. */
+   File 2). File 2 also sets enemy flag 0x2000 when it takes the target.
+   Both games. */
 void Licker_PounceStep(Thing *t) {
     Licker *licker = (Licker *)t;
     DrawObjFull *target = t->target;

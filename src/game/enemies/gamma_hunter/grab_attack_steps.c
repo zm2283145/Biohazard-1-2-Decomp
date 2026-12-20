@@ -28,8 +28,8 @@ s32 func_0057E600(Thing *t);
 #endif
 
 /* Action 2, step 3: reaches for its target with one attack motion and its sound; when the motion ends it goes back
-   to idling, and when the target answers the grab it takes the target and goes to action 2, step 4. File 2 also sets enemy
-   flag 0x2000 when it takes the target.
+   to idling, and when the target answers the grab it takes the target and goes to action 2, step 4. File 2 also
+   sets enemy flag 0x2000 when it takes the target.
    Both games. */
 void GammaHunter_GrabAttackStep(Thing *o) {
     if (o->target != NULL) {

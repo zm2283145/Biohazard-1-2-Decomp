@@ -1,5 +1,5 @@
 // cc: mwcps2-3.0b52-030722 -O3 -sdatathreshold 0 -str readonly
-/* FILE 1 ONLY | menus > inventory map and files > files_and_map_17_f1.c */
+/* BOTH GAMES | menus > inventory map and files > item_icon_uploads.c */
 /* GAME.BIN (File 1 only): the item message window's icon upload loop and the file-local functions above it (the
    screen offset setter, two packet setting stubs and the icon pixel address). All five share one unit in the
    original; the callers keep arguments in t registers across the stub calls only because the stubs are static and
@@ -36,8 +36,8 @@ extern ItemMsg gMapScreen;
 void *append_item_icon_sprite();
 
 /* flAdjustScreen: Capcom's low-level library, adjust screen.
-   Sets the screen position adjustment. File 2 builds it from game/not_sorted_yet/not_sorted_yet_26.c.
-   File 1 only. */
+   Sets the screen position adjustment.
+   Both games. */
 // src: MH2 0x00186D10
 static void flAdjustScreen(s32 x, s32 y) {
     gSysDispAdjX = x;
@@ -45,19 +45,19 @@ static void flAdjustScreen(s32 x, s32 y) {
 }
 
 /* Sets the palette choice for item message packets.
-   File 1 only. */
+   Both games. */
 static void set_item_icon_palette(s32 v) {
     D_00720B04[0] = v;
 }
 
 /* Sets the colour word for item message packets.
-   File 1 only. */
+   Both games. */
 static void set_item_icon_color(s32 v) {
     D_00720B08[0] = v;
 }
 
 /* Returns the address of row y of a texture's pixels.
-   File 1 only. */
+   Both games. */
 static u8 *get_item_icon_row(ItemMsg *tex, s32 y) {
     return tex->pixels + tex->stride * y;
 }
@@ -68,7 +68,7 @@ static inline s32 Value(s32 v) {
 }
 
 /* Adds the packets for a run of item icons to the item message, one after the other.
-   File 1 only. */
+   Both games. */
 void append_consecutive_item_icon_uploads(s32 first, s32 palette, s32 count, s32 adjX, s32 adjY, s32 flag) {
     s32 i;
     ItemMsg *m = &gMapScreen;
@@ -76,7 +76,7 @@ void append_consecutive_item_icon_uploads(s32 first, s32 palette, s32 count, s32
     u32 *p;
     u8 *src;
 
-    if (D_00720AB8[0] != 0 && *(u8 *)0x3065D5 == 1) {
+    if (D_00720AB8[0] != 0 && *(u8 *)VER(0x3065D5, 0x3137F5) == 1) {
         set_item_icon_palette(palette);
         flAdjustScreen(adjX, adjY);
         if (flag == 1) {

@@ -735,7 +735,7 @@ address,size,name,source
 0x5b07c0,368,RegisLicker_FallToFloorStep,src/game/enemies/regis_licker/regis_licker_update.c
 0x5b0930,304,RegisLicker_CollapseStep,src/game/enemies/regis_licker/regis_licker_update.c
 0x5b0a60,112,reset_related_actor_action,src/game/enemies/regis_licker/regis_licker_3_f1.c
-0x5b0ad0,384,RegisLicker_ChooseNextAction,src/game/enemies/regis_licker/regis_licker_choose_next_action_f1.c
+0x5b0ad0,384,RegisLicker_ChooseNextAction,src/game/enemies/regis_licker/regis_licker_choose_next_action.c
 0x5b0c50,68,RegisLicker_AfterHitStep,src/game/enemies/regis_licker/regis_licker_actions.c
 0x5b0ca0,76,RegisLicker_SetAction,src/game/enemies/regis_licker/regis_licker_actions.c
 0x5b0cf0,184,RegisLicker_SetStepTimers,src/game/enemies/regis_licker/regis_licker_actions.c
@@ -1135,7 +1135,7 @@ address,size,name,source
 0x5d40f0,24,Caterpillar_BeginGlide,src/game/enemies/caterpillar/caterpillar.c
 0x5d4110,396,Caterpillar_GlideToSentPose,src/game/enemies/caterpillar/caterpillar_f1.c
 0x5d42a0,228,Char_CopyMotionTrackBones,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
-0x5d4390,172,copy_matching_model_component_parameters_into_instance_component_bank_candidate,src/game/not_sorted_yet/not_sorted_yet_45_f1.c
+0x5d4390,172,copy_matching_model_component_parameters_into_instance_component_bank_candidate,src/game/not_sorted_yet/model_component_parameters.c
 0x5d4440,256,Char_NoteMotionSource,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x5d4540,336,Char_UnpackMotionRef,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x5d4690,328,Char_GetMotionRef,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
@@ -1563,7 +1563,7 @@ address,size,name,source
 0x5f9590,236,condition_compare_indexed_actor_d54,src/game/talk/conditions/conditions.c
 0x5f9680,148,condition_compare_inventory_selector,src/game/talk/conditions/conditions.c
 0x5f9720,52,condition_compare_actor_d33_to_word,src/game/talk/conditions/conditions.c
-0x5f9760,188,pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate,src/game/talk/conditions/conditions_f1.c
+0x5f9760,188,pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate,src/game/talk/conditions/pack_actor_health_status.c
 0x5f9820,188,pack_actor_health_d14_and_hundred,src/game/talk/conditions/conditions_3.c
 0x5f98e0,188,pack_actor_health_d14_hundred,src/game/talk/conditions/conditions_3.c
 0x5f99a0,188,pack_actor_health_hundred,src/game/talk/conditions/conditions_3.c
@@ -1812,7 +1812,7 @@ address,size,name,source
 0x60fe00,384,AlphaHunter_Roam,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x60ff80,244,AlphaHunter_StandAndAim,src/game/enemies/alpha_hunter/alpha_hunter_move_action.c
 0x610080,584,AlphaHunter_ChaseTarget,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
-0x6102d0,520,AlphaHunter_ApproachTarget,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
+0x6102d0,520,AlphaHunter_ApproachTarget,src/game/enemies/alpha_hunter/alpha_hunter_approach.c
 0x6104e0,160,AlphaHunter_RunAfterTarget,src/game/enemies/alpha_hunter/alpha_hunter_steps.c
 0x610580,704,AlphaHunter_HopForward,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x610840,712,AlphaHunter_BackHop,src/game/enemies/alpha_hunter/hops_f1.c
@@ -1847,7 +1847,7 @@ address,size,name,source
 0x612b30,548,AlphaHunter_FadeOutAndRelocate,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x612d60,32,,
 0x612d80,56,AlphaHunter_Hide,src/game/enemies/alpha_hunter/alpha_hunter.c
-0x612dc0,712,AlphaHunter_AppearAfterDelay,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
+0x612dc0,712,AlphaHunter_AppearAfterDelay,src/game/enemies/alpha_hunter/alpha_hunter_approach.c
 0x613090,508,AlphaHunter_WaitForEventFlag,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x613290,880,,
 0x613600,1424,,
@@ -1973,7 +1973,7 @@ address,size,name,source
 0x621040,352,Licker_HiddenSignalStep,src/game/enemies/licker/licker_turn_and_hidden_steps.c
 0x6211a0,32,Licker_HideStep,src/game/enemies/licker/licker.c
 0x6211c0,268,Licker_PickIdleStep,src/game/enemies/licker/licker_choose_and_start.c
-0x6212d0,724,Licker_ChooseCloseAttack,src/game/enemies/licker/actions_f1.c
+0x6212d0,724,Licker_ChooseCloseAttack,src/game/enemies/licker/licker_choose_close_attack.c
 0x6215b0,500,Licker_PickResponseAction,src/game/enemies/licker/licker_steps_f1.c
 0x6217b0,392,Licker_ReactToTarget,src/game/enemies/licker/licker_steps_f1.c
 0x621940,400,Licker_ChooseNextAction,src/game/enemies/licker/licker_choose_and_start.c
@@ -3521,8 +3521,8 @@ address,size,name,source
 0x6acd80,76,select_actor_action_one_variant_from_session_mode_zero_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x6acdd0,192,update_saved_target_band,src/game/not_sorted_yet/not_sorted_yet_22.c
 0x6ace90,24,Char_StartAction1Step37,src/game/not_sorted_yet/not_sorted_yet_36_f1.c
-0x6aceb0,44,Char_StartAction7ByDoorId,src/game/not_sorted_yet/not_sorted_yet_29_f1.c
-0x6acee0,64,Zombie_StartAction3IfFlagZero,src/game/not_sorted_yet/not_sorted_yet_29_f1.c
+0x6aceb0,44,Char_StartAction7ByDoorId,src/game/not_sorted_yet/place_actor_from_scene_record.c
+0x6acee0,64,Zombie_StartAction3IfFlagZero,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6acf20,140,RoomObj_ClearAll,src/game/rooms/objects/objects_2.c
 0x6acfb0,220,RoomObj_New,src/game/rooms/objects/objects_2.c
 0x6ad090,364,RoomObj_Place,src/game/rooms/objects/objects_2.c
@@ -4004,9 +4004,9 @@ address,size,name,source
 0x6d3a10,116,GiantSpider_PlayWalkOrStandMotion,src/game/enemies/giant_spider/giant_spider_actions.c
 0x6d3a90,376,GiantSpider_GetYawToPoint,src/game/enemies/giant_spider/giant_spider.c
 0x6d3c10,184,GiantSpider_SetFallTimer,src/game/enemies/giant_spider/giant_spider_f1.c
-0x6d3cd0,108,GiantSpider_AlignAndMove,src/game/not_sorted_yet/not_sorted_yet_29_f1.c
+0x6d3cd0,108,GiantSpider_AlignAndMove,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6d3d40,180,GiantSpider_CheckSavedPose,src/game/enemies/giant_spider/saved_pose.c
-0x6d3e00,28,GiantSpider_StartAction1Step8,src/game/not_sorted_yet/not_sorted_yet_29_f1.c
+0x6d3e00,28,GiantSpider_StartAction1Step8,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6d3e20,1680,dispatch_actor_6d_motion_primary_track_sound_crossings_candidate,src/game/sound/sound.c
 0x6d44b0,140,run_hellfire_enemy_set_operation,src/game/rooms/enemy_set_routes_f1.c
 0x6d4540,176,,
@@ -4089,10 +4089,10 @@ address,size,name,source
 0x6d9420,508,center_map_view_on_player,src/menus/inventory_map_and_files/files_and_map_6.c
 0x6d9620,280,project_player_to_map_view,src/menus/inventory_map_and_files/files_and_map_12_f1.c
 0x6d9740,240,project_integer_world_xz,src/menus/inventory_map_and_files/files_and_map_3.c
-0x6d9830,20,flAdjustScreen,src/menus/inventory_map_and_files/files_and_map_17_f1.c
+0x6d9830,20,flAdjustScreen,src/menus/inventory_map_and_files/item_icon_uploads.c
 0x6d9850,16,,
 0x6d9860,16,,
-0x6d9870,20,get_item_icon_row,src/menus/inventory_map_and_files/files_and_map_17_f1.c
+0x6d9870,20,get_item_icon_row,src/menus/inventory_map_and_files/item_icon_uploads.c
 0x6d9890,256,,
 0x6d9990,20,get_file_icon_row,src/menus/inventory_map_and_files/files_and_map_7.c
 0x6d99b0,112,append_file_icon_sprite,src/menus/inventory_map_and_files/files_and_map_7.c
@@ -4405,9 +4405,9 @@ address,size,name,source
 0x6fb7e0,2900,Job_RunLightPuzzle,src/game/not_sorted_yet/not_sorted_yet_36_f1.c
 0x6fc340,784,,
 0x6fc650,192,,
-0x6fc710,152,Job_SpawnEffectTripleList,src/game/not_sorted_yet/not_sorted_yet_29_f1.c
+0x6fc710,152,Job_SpawnEffectTripleList,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6fc7b0,816,,
-0x6fcae0,84,CodeEntry_DigitsMatch,src/game/not_sorted_yet/not_sorted_yet_29_f1.c
+0x6fcae0,84,CodeEntry_DigitsMatch,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6fcb40,416,,
 0x6fcce0,128,,
 0x6fcd60,180,Job_ReleaseCameraAndPlayerFlag,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
@@ -4422,7 +4422,7 @@ address,size,name,source
 0x6ff4d0,504,Job_WatchRoomCounterAlarm,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x6ff6d0,144,,
 0x6ff760,152,spawn_job_effects,src/game/not_sorted_yet/not_sorted_yet_22.c
-0x6ff800,104,Job_PlaySoundWhenFlagSet,src/game/not_sorted_yet/not_sorted_yet_29_f1.c
+0x6ff800,104,Job_PlaySoundWhenFlagSet,src/game/not_sorted_yet/place_actor_from_scene_record.c
 0x6ff870,496,,
 0x6ffa60,204,tick_actor_6ffca0_saved_pose_primary,src/game/enemies/type_60/type_60.c
 0x6ffb30,300,init_admitted_actor_state,src/game/enemies/type_60/type_60.c

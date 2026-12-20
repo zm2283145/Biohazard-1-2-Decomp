@@ -13,12 +13,14 @@ void Enemy_EnterActionStep(Thing *t, s32 act, s32 step);
 #define SetVector func_006F76E0
 #define Crow_StartAction Enemy_EnterActionStep
 
-/* match: the AND through a helper keeps the original's operand order. */
+/* match: the AND through a helper keeps the original's operand order.
+   File 2 only. */
 static inline u32 CrowFlagBit(u32 word, u32 mask) {
     return word & mask;
 }
 
-/* The second copy of Crow_DescendAndLand. */
+/* The second copy of Crow_DescendAndLand.
+   File 2 only. */
 void Crow_DescendAndLand2(Thing *t) {
     u8 kind;
     f32 floorY;
@@ -61,7 +63,8 @@ void Crow_DescendAndLand2(Thing *t) {
     }
 }
 
-/* The second copy of Crow_DiveAndLand. */
+/* The second copy of Crow_DiveAndLand.
+   File 2 only. */
 void Crow_DiveAndLand2(Thing *t) {
     CrowWork *cw = (CrowWork *)t;
     f32 groundY;
@@ -116,7 +119,8 @@ void Crow_DiveAndLand2(Thing *t) {
     }
 }
 
-/* The second copy of Crow_WaitReleaseTakeOff. */
+/* The second copy of Crow_WaitReleaseTakeOff.
+   File 2 only. */
 void Crow_WaitReleaseTakeOff2(Thing *t) {
     u8 flag;
 

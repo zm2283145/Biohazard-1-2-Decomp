@@ -1,5 +1,5 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
-/* FILE 1 ONLY | game > not sorted yet > not_sorted_yet_45_f1.c */
+/* BOTH GAMES | game > not sorted yet > model_component_parameters.c */
 /* GAME.BIN: model component parameters. Its own unit because it matches only with -O4,s. */
 #include "common.h"
 
@@ -24,7 +24,7 @@ typedef struct {
 } CompOwner;
 
 /* Copies the parameters of the model part with the given id into the matching slot of the instance's part bank.
-   File 1 only. */
+   Both games. */
 void copy_matching_model_component_parameters_into_instance_component_bank_candidate(CompOwner *o, u16 id) {
     CompSet *s = o->set;
     CompBank **models = s->models;

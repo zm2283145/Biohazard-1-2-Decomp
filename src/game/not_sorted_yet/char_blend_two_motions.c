@@ -39,7 +39,8 @@ void func_005A5000(DrawObjFull *o, void *ref, s32 a, f32 b, f32 c);
 #endif
 
 /* Applies motion ref1 on the primary channel, unpacks ref2 across the secondary channels, and blends both by w.
-   File 2 applies ref1 with its own routine, passing 0xFF as well. */
+   File 2 applies ref1 with its own routine, passing 0xFF as well.
+   Both games. */
 void Char_BlendTwoMotions(DrawObjFull *o, void *ref1, void *ref2, f32 w) {
     MotInfoCopy info;
     void *set;

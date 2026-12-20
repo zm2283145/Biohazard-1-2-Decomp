@@ -429,7 +429,8 @@ void Char_StepShoved(DrawObjFull *o) {
 }
 
 /* File 2 sets move flag 0x10 too, keeps its fields 0x18 later (two fewer at 0x544) and knocks down with its own
-   routine. */
+   routine.
+   Both games. */
 void tick_related_actor_facing_motion_then_inverse_quarter_turn_response_candidate(DrawObjFull *o) {
     u8 *p;
     s16 d;

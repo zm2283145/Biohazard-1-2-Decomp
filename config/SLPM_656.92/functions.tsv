@@ -738,7 +738,7 @@ game	00584D90	32	RegisLicker_FlinchThirdStep	C	5855F0 55EB00 585240
 game	00584E10	92	func_00584E10	left	5855F0 55EB00 585290
 game	00584F80	52	RegisLicker_CollapseStep	C	5855F0 55EB00 55EFB0
 game	00585050	27	RegisLicker_ChooseAttackOrMove	C	5852E0
-game	005850C0	95	RegisLicker_ChooseNextAction	left	585050 5852E0
+game	005850C0	95	RegisLicker_ChooseNextAction	C	585050 5852E0
 game	00585240	17	RegisLicker_AfterHitStep	C	585290 5850C0
 game	00585290	19	RegisLicker_SetAction	C	5852E0
 game	005852E0	46	RegisLicker_SetStepTimers	C	
@@ -747,7 +747,7 @@ game	005855F0	28	RegisLicker_StartMotion	C	57CC60 55EB00
 game	00585660	25	RegisLicker_StartFirstMotion	C	57CC60 55EFB0
 game	005856D0	153	RegisLicker_AimTongueSlash	C	57CC60 55F640 55F600
 game	00585940	41	RegisLicker_TickBlendedMotion	C	545530 55F8F0 55E930 55F600 55EEA0
-game	005859F0	100	func_005859F0	left	6129C0 612150 57B050 585290 55EB00
+game	005859F0	100	RegisLicker_TryCloseSnare	C	6129C0 612150 57B050 585290 55EB00
 game	00585B80	24	func_00585B80	C	
 game	00585BE0	21	ItemSlot_Release	C	
 game	00585C40	22	ItemSlot_IsReservedByOther	C	
@@ -1066,7 +1066,7 @@ game	005A3CF0	30	restore_model_node_track_ids_from_kind_table	C
 game	005A3D70	200	configure_actor_motion_with_node_layout_admission_candidate	left	5A3B10 5A3C40 55E190 5A3CF0 55F170
 game	005A4090	59	advance_actor_motion_with_temporary_node_track_ids_candidate	left	5A3B10 5A3C40 55E930 5A3CF0 55F480
 game	005A4180	57	Char_CopyMotionTrackBones	C	
-game	005A4270	43	copy_matching_model_component_parameters_into_instance_component_bank_candidate	left	
+game	005A4270	43	copy_matching_model_component_parameters_into_instance_component_bank_candidate	C	
 game	005A4320	64	Char_NoteMotionSource	C	6372C0
 game	005A4420	84	Char_UnpackMotionRef	C	
 game	005A4570	82	Char_GetMotionRef	C	
@@ -1379,7 +1379,7 @@ game	005C1780	243	Msg_LoadShown	left	5C1D90 5C1B50
 game	005C1B50	142	MsgFile_Append	C	
 game	005C1D90	113	MsgFile_GetTables	C	
 game	005C1F60	252	func_005C1F60	left	6B49C0 6B4A60 5C0800 5C5600 5C5460 5C0810 5C5670 596C40 68F4A0 5970E0 5C3CB0
-game	005C2350	106	func_005C2350	left	5C1F60 5C3EF0 5C10C0 5BF400 5C0D20
+game	005C2350	106	Msg_PlayQueued	C	5C1F60 5C3EF0 5C10C0 5BF400 5C0D20
 game	005C2500	21	Msg_StartCuePlayback	C	5C1780
 game	005C2560	29	Msg_RunFrame	C	5C3890 5C3AD0 5C3A30 5C3CB0
 game	005C25E0	2	func_005C25E0	C	
@@ -1511,7 +1511,7 @@ game	005CCFD0	59	func_005CCFD0	C
 game	005CD0C0	59	func_005CD0C0	C	
 game	005CD1B0	37	condition_compare_inventory_selector	C	589C10
 game	005CD250	13	condition_compare_actor_d33_to_word	C	
-game	005CD290	47	pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate	left	
+game	005CD290	47	pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate	C	
 game	005CD350	47	pack_actor_health_d14_and_ba0_status	C	
 game	005CD410	47	pack_actor_health_d14	C	
 game	005CD4D0	47	pack_actor_health_d14_and_ba0_hundred	C	
@@ -1864,7 +1864,7 @@ game	005EA730	66	AlphaHunter_IdleWatchForTarget	C	55EB00 5F05B0 612150 611470 5F
 game	005EA840	97	AlphaHunter_Roam	C	5F0C30 55EFB0 615370 5F05B0 614D70 612150 611470 55EB00 5F0660
 game	005EA9D0	62	AlphaHunter_StandAndAimF2	C	5F0C30 55EFB0 5F0850 5F1230 55EB00 5F06E0
 game	005EAAD0	150	func_005EAAD0	left	6154C0 5F0C30 55EFB0 5F07F0 5F1230 55EB00 5F1080 5F0850 5B0370 612150 5F1010
-game	005EAD30	131	func_005EAD30	left	6154C0 5F0C30 55EFB0 5F07F0 5F1230 55EB00 5F1080 5F0850 612150 5F1010 5F0D10
+game	005EAD30	131	AlphaHunter_ApproachTarget	C	6154C0 5F0C30 55EFB0 5F07F0 5F1230 55EB00 5F1080 5F0850 612150 5F1010 5F0D10
 game	005EAF40	37	AlphaHunter_RunAfterTargetF2	C	6154C0 5F0C30 55EFB0 55EB00 5B0370
 game	005EAFE0	187	func_005EAFE0	left	5F0C30 55EB00 5F2B60 5F0D10 5F06E0
 game	005EB2D0	189	func_005EB2D0	left	5F0C30 55EB00 5F2B60 5F0D10 5F06E0
@@ -1899,7 +1899,7 @@ game	005EDAD0	71	AlphaHunter_GetUpPosture1F2	C	5F0C30 5F0D10 55EB00 5F1010 5F1D5
 game	005EDBF0	152	func_005EDBF0	left	613780 5F0C30 5F0D10 55EB00 610F90 5F1010
 game	005EDE50	9	AlphaHunter_RunHiddenActionF2	C	
 game	005EDE80	14	AlphaHunter_HideF2	C	
-game	005EDEC0	175	func_005EDEC0	left	5F0C30 55EFB0 57B350 55EB00 6CC840 5F05B0
+game	005EDEC0	175	AlphaHunter_AppearAfterDelay	C	5F0C30 55EFB0 57B350 55EB00 6CC840 5F05B0
 game	005EE180	126	AlphaHunter_WaitForEventFlag	C	5F0D10 55EFB0 55EB00 57B350 5F05B0
 game	005EE380	213	func_005EE380	left	57B350 5F0D10 55EB00 54BB80 5F2B60 5F05B0
 game	005EE6E0	176	func_005EE6E0	left	5F0D60 55EB00 5433F0 5F1950 5F0D10 5F05B0
@@ -2028,7 +2028,7 @@ game	005FBEB0	2	Licker_HiddenStepEmptyThree	C
 game	005FBEC0	87	Licker_HiddenSignalStep	C	5FEA40 55EFB0 57B350 55EB00
 game	005FC020	8	Licker_HideStep	C	
 game	005FC040	60	Licker_PickIdleStep	C	5FCB30
-game	005FC130	180	func_005FC130	left	57E130 57E660
+game	005FC130	180	Licker_ChooseCloseAttack	C	57E130 57E660
 game	005FC400	116	Licker_PickResponseAction	left	57A8E0 5FC130
 game	005FC5D0	94	Licker_ReactToTarget	C	5FC040 5FC400 5FCB30
 game	005FC750	96	Licker_ChooseNextAction	left	5FC040 5FC400 5FCB30
@@ -4175,7 +4175,7 @@ game	006B6890	5	flAdjustScreen	C
 game	006B68B0	3	set_item_icon_palette	C	
 game	006B68C0	3	set_item_icon_color	C	
 game	006B68D0	5	get_item_icon_row	C	
-game	006B68F0	64	append_consecutive_item_icon_uploads	left	6B68B0 6B6890 6B68C0 6B68D0 6B88A0
+game	006B68F0	64	append_consecutive_item_icon_uploads	C	6B68B0 6B6890 6B68C0 6B68D0 6B88A0
 game	006B69F0	5	get_file_icon_row	C	
 game	006B6A10	28	append_file_icon_sprite	C	6B69F0 6B8BA0
 game	006B6A80	32	scenario_silences_map_close	C	
@@ -4485,7 +4485,7 @@ game	006D5860	11	enter_actor_6f18a0_primary_four_or_seven	C
 game	006D5890	134	func_006D5890	C	6DDBE0 6D4870 55EFB0 55EB00
 game	006D5AB0	307	MotionEvents_006C5480	C	6DEAD0 57DC40 57D840
 game	006D5F80	180	func_006C5950	left	
-game	006D6250	227	place_actor_from_last_matching_category_one_scene_record_candidate	left	5433F0 543DC0
+game	006D6250	227	place_actor_from_last_matching_category_one_scene_record_candidate	C	5433F0 543DC0
 game	006D65E0	111	Zone_PlaceActorAtSide	C	
 game	006D67A0	52	Actor_PlaceFromRoomData	C	6D5F80 6D6250 6D65E0
 game	006D6870	51	tick_actor_6ffca0_saved_pose_primary	C	57E430 57B350

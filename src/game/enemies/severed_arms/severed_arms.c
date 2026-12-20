@@ -268,7 +268,8 @@ void SeveredArms_ResetStep(Thing *t) {
 }
 
 /* Action 1: keeps track of its target and runs the function of its current step. File 2 does not
-   pick a target here. */
+   pick a target here.
+   Both games. */
 void tick_actor_6edec0_primary_one_tracking(Thing *t) {
     if (t->scripted != 1) {
         Enemy_UpdatePlayerInterest(t, t->sightRange, t->sightAngle, t->unkBD0, t->unkD55);
@@ -287,7 +288,8 @@ s32 func_0057E600(Thing *t);
 
 /* Plays its motion until it touches someone, whom it then grabs (action 2, step 1). When its target stays 500 or more
    away for 300 frames it gives up (action 3). File 2 also sets enemy flag 0x2000 when it grabs, and takes the target
-   with its own routine. */
+   with its own routine.
+   Both games. */
 void tick_actor_6edec0_link_response(Thing *t) {
     tick_actor_animation_tracks_candidate(t, 1.0f);
     if (t->grabAnswer == 1) {

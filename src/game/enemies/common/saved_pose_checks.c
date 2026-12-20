@@ -27,7 +27,7 @@ void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);
 /* NOT USED BY FILE 2: its own is not finished yet. */
 /* Crow, table slot 5: whether the saved pose is less than 500 units away and the saved step is 8, 9, 12 or 13. Keeps
    the way and the turn there.
-   File 1 only. */
+   Both games. */
 s32 Crow_CheckSavedPose(DrawObjFull *o) {
     SavedTargetThing *v = (SavedTargetThing *)o;
     s32 result = 0;

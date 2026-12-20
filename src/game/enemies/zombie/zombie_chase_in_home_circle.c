@@ -24,7 +24,8 @@ s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Enemy_TurnTowardPoint(Thing *t, f32 *pos, s16 step);
 
 /* Chases the target while enforcing the variant's D_006E5380 home-circle radius. The script argument it
-   tests sits at 0xD7A in File 2, which tests it against 2, not 5. */
+   tests sits at 0xD7A in File 2, which tests it against 2, not 5.
+   Both games. */
 // src: BEHAVIOUR (action 1, step 0x13 home-limited chase)
 void Zombie_ChaseInHomeCircle(Thing *t) {
     ChaseArgView *v = (ChaseArgView *)t;

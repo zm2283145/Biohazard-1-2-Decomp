@@ -37,7 +37,8 @@ s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 void Licker_LeaveRestingPoseStep(Thing *t);
 
 /* Action 1, step 1. Walks along the route points (motion 6), steering clear of edges and walls, until its wait is
-   over or it sees a target. File 2 steers with its own routine, and not in the frame it reacts to a target. */
+   over or it sees a target. File 2 steers with its own routine, and not in the frame it reacts to a target.
+   Both games. */
 void Licker_WalkRouteStep(Thing *t) {
     s32 frames;
 

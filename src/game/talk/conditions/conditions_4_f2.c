@@ -162,34 +162,3 @@ s32 func_005CCC30(TalkCond *c, DrawObjFull *me) {
     }
     return found != 0;
 }
-#ifdef NON_MATCHING /* branch layout: the original's empty first arm becomes a jump to the flag test with its load in the delay slot; 27 words off */
-
-/* Packs the actor's health class (the 0xD18 counter in thresholds of 300 and 700, then its health percentage in thresholds of 2, 20 and 50) and its two status bits into one value.
-   File 2 only. */
-s32 pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate(ActorD *a) {
-    s32 result;
-    s32 percent = 100.0f * ((f32)a->hp / (f32)a->maxHp);
-
-    if (*(u16 *)a->unkD18 < 300) {
-        result = 0;
-    } else if (*(u16 *)a->unkD18 < 700) {
-        result = 1;
-    } else {
-        result = 2;
-    }
-    if (percent < 2) {
-    } else if (percent < 20) {
-        result += 3;
-    } else if (percent < 50) {
-        result += 6;
-    } else {
-        result += 9;
-    }
-    if (a->unkBB8.word & 1) {
-        result |= 0x10;
-    } else if (a->unkBB8.word & 2) {
-        result |= 0x20;
-    }
-    return result;
-}
-#endif

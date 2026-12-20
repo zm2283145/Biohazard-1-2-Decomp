@@ -1,5 +1,5 @@
 {
-  "inputs": "84e44bd9c518568be94d66a5977901411555002b41f6371017782b39c4117f09",
+  "inputs": "c8d307ed88ff6badc00cbb1a677760bae2fb8e3073818f85a4f8633c73c022dc",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "f5dab28dab239ceb9f6e1e231b4da1040c0002af3d1a41ca2dfa30b7701d7448",
-    "audit": "b59ee62dcbd6f0738cc77eb139cca48f9c86e5c4b582c5950613f89cc449b18e",
+    "report": "56108750073a32307fae5438d225117aa592b79abfcb6939498e05d61e202b86",
+    "audit": "12bef344a7ce2794eb29292c803049081e74b40c6b98b361efc09c64d6efd224",
     "tables": {
       "main": [
         {
@@ -81716,8 +81716,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "d3a0947179091ce0c513d83da3e685d980002f6208331a9d8d4abfa2f7392cbc",
-    "audit": "ac31fb9c1d1740b011be32bf37d1e7a6dc5b3c00883c702362f45eddd2aad911",
+    "report": "1001be19c215ef9f4a50f1150a9ed46fc55d8ceee1f69b4fb6f52e7a0b6ccd84",
+    "audit": "073fc233f7826431e57d25c54d3a08f7a735108adeda62e3ed48b582d6939263",
     "tables": {
       "main": [
         {
@@ -139335,10 +139335,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "AlphaHunter_AppearAfterDelay",
           "address": 7678304,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -142354,8 +142353,7 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "place_actor_from_last_matching_category_one_scene_record_candidate",
           "address": 7689104,
           "size": 32
         },

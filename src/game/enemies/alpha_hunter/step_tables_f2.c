@@ -23,7 +23,7 @@ EnemyStep D_0071CEB0[12] = {
     (EnemyStep)AlphaHunter_Roam,
     (EnemyStep)AlphaHunter_StandAndAimF2,
     func_005EAAD0,
-    func_005EAD30,
+    AlphaHunter_ApproachTarget,
     AlphaHunter_RunAfterTargetF2,
     func_005EAFE0,
     func_005EB2D0,
@@ -70,7 +70,7 @@ ActorDStep jtbl_0071CF50[5] = {
 ActorDStep jtbl_0071CF70[7] = {
     AlphaHunter_HideF2,
     AlphaHunter_HideF2,
-    func_005EDEC0,
+    AlphaHunter_AppearAfterDelay,
     (ActorDStep)AlphaHunter_WaitForEventFlag,
     func_005EE380,
     func_005EE6E0,

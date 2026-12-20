@@ -28,7 +28,7 @@ u8 RegisLicker_TakeHit(Thing *t);
 void RegisLicker_SetStepTimers(Thing *t);
 s32 RegisLicker_TryCloseSnare(Thing *t);
 #ifdef VERSION_F2
-s32 func_005859F0(Thing *t);
+s32 RegisLicker_TryCloseSnare(Thing *t);
 #endif
 void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
@@ -111,7 +111,7 @@ void RegisLicker_Update(Thing *t) {
     t->unkC29 = t->posture;
 #ifdef VERSION_F2
     /* File 2's Regis Licker has its own close-snare check. */
-    if (func_005859F0(t) == 0) {
+    if (RegisLicker_TryCloseSnare(t) == 0) {
 #else
     if (RegisLicker_TryCloseSnare(t) == 0) {
 #endif

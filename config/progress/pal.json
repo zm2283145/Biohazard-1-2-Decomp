@@ -1,5 +1,5 @@
 {
-  "inputs": "84e44bd9c518568be94d66a5977901411555002b41f6371017782b39c4117f09",
+  "inputs": "c8d307ed88ff6badc00cbb1a677760bae2fb8e3073818f85a4f8633c73c022dc",
   "tools": {
     "us_gameplay.py": "d2cbf0cccfb2a1592da5b2ba65c92f5d9b8de78fcc21957f615b88ebbfa4622e",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "72c82a076fe4726b2dcc3f4034e58a5d855b6219f3f5222b8c25777977c78ebf",
-    "objects": "15abec09c9bbe60ef9cf6266b21eefb389f0920b38f03899a90c3df6891dd5c0",
-    "report": "481070bbbe79943a30648734ec80be097f6e8848f58d888df01b706371902f4a",
+    "audit": "174ff509c27ea8531f5a26cd6c5fff260f8e8348ae17ce43810ccf5bdaa08073",
+    "objects": "c7b66ddc90391510bacf51cfe15152ad2c2e367eb563bc6676f6dbd704cfe89c",
+    "report": "8f76770f3cc70bb56de4ec579b93dd171a32eb59da6b9804c5269706ef5ed42a",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -424,9 +424,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "768aea8e9fb97a1c917bb706e70d78af51e539f1a52736150accf523d64c96a1",
-    "objects": "cd69d114d747e5761e8b4c5efd86ad6665c321c8c5ed09be9d33ee2a1dbacadb",
-    "report": "68e74ffa10b236aab37573fb9514b199125a6b886df7ddf44f810f82f19c86b3",
+    "audit": "ed88944718dc1dc7dd736dd8954ced025799eeb46b3b3333ec92753164d4094c",
+    "objects": "e1e2e5b609cf91cc8873d70095ec02e8e499f23ad20b08e7769330c18229e90b",
+    "report": "6494f33d8110c04eba5fcecd10c572dc9a2547f1e1af1862a85f540d91298593",
     "tables": [
       {
         "name": "func_007100D0",
@@ -649,6 +649,11 @@
         "size": 24
       },
       {
+        "name": "AlphaHunter_AppearAfterDelay",
+        "address": 8139120,
+        "size": 24
+      },
+      {
         "name": "Licker_PickIdleStep",
         "address": 8139392,
         "size": 24
@@ -781,6 +786,11 @@
       {
         "name": "Npc65_Update",
         "address": 8144544,
+        "size": 32
+      },
+      {
+        "name": "place_actor_from_last_matching_category_one_scene_record_candidate",
+        "address": 8144704,
         "size": 32
       }
     ]

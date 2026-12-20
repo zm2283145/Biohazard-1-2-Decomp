@@ -225,14 +225,16 @@ void Crow_DiveAndLand(Thing *t) {
     }
 }
 
-/* match: the AND through a helper keeps the original's operand order. */
+/* match: the AND through a helper keeps the original's operand order.
+   Both games. */
 static inline u32 CrowFlagBit(u32 word, u32 mask) {
     return word & mask;
 }
 
 /* Keeps the crow hidden until its enemy set is released and its start delay runs out, then sets its event flag, starts
    motion 7 from frame 20, picks a route node, and enters action 1, step 8. File 2 also keeps it hidden every frame
-   it waits for the release. */
+   it waits for the release.
+   Both games. */
 void Crow_WaitReleaseTakeOff(Thing *t) {
     u8 flag;
 

@@ -1,9 +1,10 @@
 // cc: mwcps2-3.0b52-030722 -O4,s -str readonly
-/* FILE 1 ONLY | game > enemies > licker > actions_f1.c */
+/* BOTH GAMES | game > enemies > licker > licker_choose_close_attack.c */
 /* Ground slope pitch alignment for the File 1 Licker (type 0). */
 
 #include "licker.h"
 
+#ifdef VERSION_F1
 /* Pitches rot[0] to match the floor slope ahead while walking on the ground.
    File 1 only. */
 // src: BEHAVIOUR (ground slope pitch)
@@ -61,19 +62,21 @@ void Licker_PitchToSlope(Thing *t) {
         t->rot[0] = (s16)(s32)(0.5f + 65536.0f * angle / kTwoPi);
     }
 }
+#endif
 
 /* Selects the licker's attack or reposition step from its posture (floor, wall, ceiling), bearing, and vertical gap.
-   File 1 only. */
+   File 2 tests other bits of the target's flags and crouches with step 10, not 13.
+   Both games. */
 void Licker_ChooseCloseAttack(Thing *t) {
     Thing *target = t->target;
 
     if (target == NULL) {
         return;
     }
-    if ((((LickerTargetFlags *)target)->targetFlags & 0x02000000) ||
+    if ((((LickerTargetFlags *)target)->targetFlags & VER(0x02000000, 0x8DC8)) ||
         !(flAbs(target->pos[1] - t->pos[1]) <= 310.0f)) {
         t->act[0] = 1;
-        t->act[1] = 13;
+        t->act[1] = VER(13, 10);
         return;
     }
     switch (t->posture) {
@@ -90,7 +93,7 @@ void Licker_ChooseCloseAttack(Thing *t) {
             t->act[1] = (random_number(1) & 1) + 5;
         } else {
             t->act[0] = 1;
-            t->act[1] = 13;
+            t->act[1] = VER(13, 10);
         }
         break;
     case 1:
@@ -102,7 +105,7 @@ void Licker_ChooseCloseAttack(Thing *t) {
             t->act[1] = (random_number(1) & 1) + 5;
         } else {
             t->act[0] = 1;
-            t->act[1] = 13;
+            t->act[1] = VER(13, 10);
         }
         break;
     case 2:
@@ -114,7 +117,7 @@ void Licker_ChooseCloseAttack(Thing *t) {
             t->act[1] = 1;
         } else {
             t->act[0] = 1;
-            t->act[1] = 13;
+            t->act[1] = VER(13, 10);
         }
         break;
     }

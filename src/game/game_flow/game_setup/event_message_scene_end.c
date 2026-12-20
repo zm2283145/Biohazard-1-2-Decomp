@@ -78,7 +78,8 @@ void CharModel_ClearSlot(s32 slot, DrawObjFull *obj);
 
 /* Ends a played message: releases the models of its characters, gives the room and our player back to the scenario
    and clears the staging, the text queue and the vibration. When our player has no saved room, File 2 also
-   copies the room it takes to gOptionsScenario[4]. */
+   copies the room it takes to gOptionsScenario[4].
+   Both games. */
 void MsgPlay_End(void) {
     s32 i;
     u32 n;

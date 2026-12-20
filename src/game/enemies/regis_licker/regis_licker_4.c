@@ -9,7 +9,7 @@
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
 /* Checks whether a target below the Regis Licker is within 100 units and starts the tongue snare (action 2, step 1).
-   File 1 only. */
+   Both games. */
 s32 RegisLicker_TryCloseSnare(Thing *t) {
     DrawObjFull *target = t->target;
     s32 i;
