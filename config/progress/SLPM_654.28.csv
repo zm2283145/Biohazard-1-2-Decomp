@@ -7001,13 +7001,13 @@ game,Crow_MoveStep1,0x5b05f0,336,shared,src/game/enemies/crow/crow.c,False,False
 game,Crow_MoveStep2,0x5b0740,336,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_MoveStep3,0x5b0890,340,shared,src/game/enemies/crow/crow_idle_steps_and_helpers.c,False,False,True
 game,Crow_MoveStep4,0x5b09f0,340,shared,src/game/enemies/crow/crow_idle_steps_and_helpers.c,False,False,True
-game,Crow_IdlePeckOrLook,0x5b0b50,396,version,src/game/enemies/crow/actions_f1.c,False,False,True
+game,Crow_IdlePeckOrLook,0x5b0b50,396,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
 game,Crow_MoveStep6,0x5b0ce0,380,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_TakeOffStep,0x5b0e60,160,shared,src/game/enemies/crow/crow.c,False,False,True
 game,func_005B0F00,0x5b0f00,1388,original,,False,False,True
-game,Crow_DescendAndLand,0x5b1470,400,version,src/game/enemies/crow/actions_f1.c,False,False,True
+game,Crow_DescendAndLand,0x5b1470,400,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
 game,Crow_ClimbAwayStep,0x5b1600,380,shared,src/game/enemies/crow/crow.c,False,False,True
-game,Crow_DropAndTakeOff,0x5b1780,376,version,src/game/enemies/crow/actions_f1.c,False,False,True
+game,Crow_DropAndTakeOff,0x5b1780,376,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
 game,func_005B1900,0x5b1900,1380,original,,False,False,True
 game,Crow_GlideToSentPose,0x5b1e70,388,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_Attack,0x5b2000,32,shared,src/game/enemies/crow/crow.c,False,False,True
@@ -7019,8 +7019,8 @@ game,Crow_TargetContactActor,0x5b2ef0,156,shared,src/game/enemies/crow/crow.c,Fa
 game,Crow_RunHurtAction,0x5b2f90,72,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_TakeOffAfterHitStep,0x5b2fe0,164,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_HurtAndTakeOffStep,0x5b3090,320,shared,src/game/enemies/crow/crow.c,False,False,True
-game,Crow_RecoilAndFlyOff,0x5b31d0,400,version,src/game/enemies/crow/actions_f1.c,False,False,True
-game,Crow_DiveAndLand,0x5b3360,640,version,src/game/enemies/crow/actions_f1.c,False,False,True
+game,Crow_RecoilAndFlyOff,0x5b31d0,400,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
+game,Crow_DiveAndLand,0x5b3360,640,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
 game,tick_variant_e_stand_sequence,0x5b35e0,288,version,src/game/not_sorted_yet/variant_e_motion_chain_f1.c,False,False,True
 game,func_005B3700,0x5b3700,636,original,,False,False,True
 game,Crow_Down,0x5b3980,60,shared,src/game/enemies/crow/crow.c,False,False,True

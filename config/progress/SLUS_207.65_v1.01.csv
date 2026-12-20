@@ -1270,11 +1270,11 @@ address,size,name,source
 0x5e1110,336,Crow_MoveStep2,src/game/enemies/crow/crow.c
 0x5e1260,340,Crow_MoveStep3,src/game/enemies/crow/crow_idle_steps_and_helpers.c
 0x5e13c0,340,Crow_MoveStep4,src/game/enemies/crow/crow_idle_steps_and_helpers.c
-0x5e1520,396,Crow_IdlePeckOrLook,src/game/enemies/crow/actions_f1.c
+0x5e1520,396,Crow_IdlePeckOrLook,src/game/enemies/crow/perch_and_landing.c
 0x5e16b0,380,Crow_MoveStep6,src/game/enemies/crow/crow.c
 0x5e1830,160,Crow_TakeOffStep,src/game/enemies/crow/crow.c
 0x5e18d0,1408,,
-0x5e1e50,400,Crow_DescendAndLand,src/game/enemies/crow/actions_f1.c
+0x5e1e50,400,Crow_DescendAndLand,src/game/enemies/crow/perch_and_landing.c
 0x5e1fe0,380,Crow_ClimbAwayStep,src/game/enemies/crow/crow.c
 0x5e2160,384,,
 0x5e22e0,1408,,
@@ -1287,7 +1287,7 @@ address,size,name,source
 0x5e3990,80,,
 0x5e39e0,164,Crow_TakeOffAfterHitStep,src/game/enemies/crow/crow.c
 0x5e3a90,320,Crow_HurtAndTakeOffStep,src/game/enemies/crow/crow.c
-0x5e3bd0,408,Crow_RecoilAndFlyOff,src/game/enemies/crow/actions_f1.c
+0x5e3bd0,408,Crow_RecoilAndFlyOff,src/game/enemies/crow/perch_and_landing.c
 0x5e3d70,656,,
 0x5e4000,288,tick_variant_e_stand_sequence,src/game/not_sorted_yet/variant_e_motion_chain_f1.c
 0x5e4120,640,,

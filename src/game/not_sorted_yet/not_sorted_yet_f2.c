@@ -1131,14 +1131,6 @@ void Char_StartAction3ByFlag(DrawObjFull *o) {
     }
 }
 
-/* Stores x, y and z in a vector.
-   File 2 only. */
-void func_005BA1A0(f32 *v, f32 x, f32 y, f32 z) {
-    v[0] = x;
-    v[1] = y;
-    v[2] = z;
-}
-
 /* Updates the enemy's interest in the players (reach 4), looks for a target in steps 3 to 6, shows the enemy in
    white at its type's scale on its first frame and runs the function for its current step.
    File 2 only. */

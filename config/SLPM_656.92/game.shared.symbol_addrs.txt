@@ -838,7 +838,6 @@ Effect_StartPairAtPoint = 0x005B3980; // type:func
 Effect_LinkRandomPairToActor = 0x005B3B70; // type:func
 // src: BEHAVIOUR Starts effect 0x8B at one actor's position, turned to the other actor's heading, and links it to both actors.
 Effect_LinkTurnedToActor = 0x005B3E00; // type:func
-f2_func_005B6D10 = 0x005B6D10; // type:func
 f2_func_005B92F0 = 0x005B92F0; // type:func
 // src: BEHAVIOUR rotation matrix for three angles, 0x10000 to a turn (call sites: not_sorted_yet_39_f2.c,player_41_f2.c) (review-17)
 Actor_BuildRotationFromTurns = 0x005BA2B0; // type:func
@@ -5508,3 +5507,9 @@ D_0023AC40 = 0x00249C30;
 // src: BEHAVIOUR File 2 twin of StaticProp_InitZoneAndQueue creating a type-0x86 quad zone and queueing work
 StaticProp_InitZoneAndQueue = 0x0060FDE0; // type:func
 D_0023AFC8 = 0x00249F90;
+Crow_IdlePeckOrLook = 0x005B6340; // type:func
+Crow_DiveAndLand = 0x005B88A0; // type:func
+Crow_DropAndTakeOff = 0x005B7020; // type:func
+Crow_RecoilAndFlyOff = 0x005B8710; // type:func
+Crow_DescendAndLand = 0x005B6D10; // type:func
+SetVector = 0x005BA1A0; // type:func

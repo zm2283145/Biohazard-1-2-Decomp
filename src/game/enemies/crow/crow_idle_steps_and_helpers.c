@@ -118,7 +118,7 @@ f32 Crow_FindFloorBelow(DrawObjFull *o) {
 }
 
 /* Sets the x, y and z of a vector.
-   File 1 only. */
+   Both games. */
 // src: MH1 0x001207D0
 void SetVector(Vec3 *v, f32 x, f32 y, f32 z) {
     v->x = x;

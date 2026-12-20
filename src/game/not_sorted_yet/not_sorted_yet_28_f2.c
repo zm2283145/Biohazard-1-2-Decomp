@@ -52,7 +52,7 @@ void Crow_StartActionF2(TurnView *t, s32 act, s32 step);
 s8 tick_actor_animation_tracks_candidate(TurnView *t, f32 speed);
 void Crow_SetMotion(TurnView *t, s32 a, f32 b);
 void activate_actor_animation_track_banks(TurnView *t);
-void func_005BA1A0(f32 *v, f32 a, f32 b, f32 c);
+void SetVector(Vec3 *v, f32 x, f32 y, f32 z);
 extern f32 D_00239D7C;
 
 f32 Enemy_MeasureTargetDistance();
@@ -1372,8 +1372,8 @@ void Crow_AttackSpinFall(TurnView *t) {
     if (--t->timer <= 0) {
         t->act[2]++;
         t->rot[0] = 0;
-        func_005BA1A0(t->accel, 0.0f, D_00239D7C, 0.0f);
-        func_005BA1A0(t->velocity, 0.0f, 0.0f, 0.0f);
+        SetVector((Vec3 *)t->accel, 0.0f, D_00239D7C, 0.0f);
+        SetVector((Vec3 *)t->velocity, 0.0f, 0.0f, 0.0f);
         Crow_SetMotion(t, 0xC, 0.0f);
         activate_actor_animation_track_banks(t);
     }

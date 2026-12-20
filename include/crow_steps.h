@@ -55,13 +55,13 @@ void Crow_MoveStep1F2(Thing *t);
 void Crow_MoveStep2F2(Thing *t);
 void Crow_MoveStep3F2(DrawObjFull *o);
 void Crow_MoveStep4F2(DrawObjFull *o);
-void func_005B6340(Thing *t);
+void Crow_IdlePeckOrLook(Thing *t);
 void Crow_MoveStep6F2(Thing *t);
 void Crow_TakeOffStepF2(Thing *t);
 void func_005B66F0(Thing *t);
-void f2_func_005B6D10(Thing *t);
+void Crow_DescendAndLand(Thing *t);
 void Crow_ClimbAwayStepF2(Thing *t);
-void func_005B7020(Thing *t);
+void Crow_DropAndTakeOff(Thing *t);
 void func_005B71A0(Thing *t);
 #endif
 

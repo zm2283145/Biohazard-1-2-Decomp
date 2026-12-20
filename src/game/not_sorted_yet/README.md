@@ -471,7 +471,6 @@ Drafts that do not match the game yet: `apply_ordered_action_two_control_resourc
 | `Effect_SpawnWithCounter` | Spawns an effect by id with the given matrix, offset and counter |
 | `Enemy_StepWithInterest10` | Updates the enemy's interest in the players (reach 10), then runs the function for its current step |
 | `Char_StartAction3ByFlag` | Puts the character in action 3, step 7 when a flag is set and step 6 otherwise |
-| `func_005BA1A0` | Stores x, y and z in a vector |
 | `Enemy_StepWithInterest4` | Updates the enemy's interest in the players (reach 4), looks for a target in steps 3 to 6, shows the enemy in white at its type's scale on its first frame and ... |
 | `choose_variant_f_random_primary_one_state_zero_to_two_candidate` | Saves the enemy's action and moves it to action 1 with a random step from 0 to 2, and tells the other players |
 | `Effect_FreePartsAndSlotDF2` | Releases an effect's matrix records and returns its slot to the pool |

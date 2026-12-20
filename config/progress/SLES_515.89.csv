@@ -1269,7 +1269,7 @@ address,size,name,source
 0x59d760,384,,
 0x59d8e0,160,,
 0x59d980,1408,,
-0x59df00,400,,
+0x59df00,400,Crow_DescendAndLand,src/game/enemies/crow/perch_and_landing.c
 0x59e090,384,,
 0x59e210,384,,
 0x59e390,1408,,
@@ -1282,7 +1282,7 @@ address,size,name,source
 0x59fa40,80,,
 0x59fa90,164,Crow_TakeOffAfterHitStep,src/game/enemies/crow/crow.c
 0x59fb40,320,Crow_HurtAndTakeOffStep,src/game/enemies/crow/crow.c
-0x59fc80,416,,
+0x59fc80,408,Crow_RecoilAndFlyOff,src/game/enemies/crow/perch_and_landing.c
 0x59fe20,656,,
 0x5a00b0,288,tick_variant_e_stand_sequence,src/game/not_sorted_yet/variant_e_motion_chain_f1.c
 0x5a01d0,640,,
@@ -1302,7 +1302,7 @@ address,size,name,source
 0x5a10b0,64,,
 0x5a10f0,228,Crow_SetMotion,src/game/enemies/crow/crow_motion_and_next_step.c
 0x5a11e0,256,Crow_ShowModelParts,src/game/enemies/crow/crow.c
-0x5a12e0,16,,
+0x5a12e0,16,SetVector,src/game/enemies/crow/crow_idle_steps_and_helpers.c
 0x5a12f0,244,Crow_MoveByMotionStep,src/game/enemies/crow/crow.c
 0x5a13f0,128,,
 0x5a1470,252,apply_variant_e_deltas,src/game/not_sorted_yet/variant_e_motion_chain_f1.c
