@@ -6408,9 +6408,9 @@ game,GammaHunter_Attack,0x57b020,32,shared,src/game/enemies/gamma_hunter/gamma_h
 game,GammaHunter_BehindAttackStep,0x57b040,256,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,func_0057B140,0x57b140,928,original,,False,False,True
 game,GammaHunter_StepSwallowPull,0x57b4e0,844,version,src/game/enemies/gamma_hunter/actions_f1.c,False,False,True
-game,GammaHunter_GrabAttackStep,0x57b830,276,version,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c,False,False,True
+game,GammaHunter_GrabAttackStep,0x57b830,276,shared,src/game/enemies/gamma_hunter/grab_attack_steps.c,False,False,True
 game,GammaHunter_GrabSwallowFront,0x57b950,620,version,src/game/enemies/gamma_hunter/actions_f1.c,False,False,True
-game,GammaHunter_GrabAttackOtherStep,0x57bbc0,276,version,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c,False,False,True
+game,GammaHunter_GrabAttackOtherStep,0x57bbc0,276,shared,src/game/enemies/gamma_hunter/grab_attack_steps.c,False,False,True
 game,GammaHunter_GrabSwallowJump,0x57bce0,620,version,src/game/enemies/gamma_hunter/actions_f1.c,False,False,True
 game,GammaHunter_SwipeStep,0x57bf50,160,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_Hurt,0x57bff0,72,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True

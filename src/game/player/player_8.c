@@ -116,6 +116,10 @@ extern NpcPlaceS32 D_00361518[0x40];    /* .unk28 */
 
 void *memset(void *p, s32 c, u32 n);
 void Player_Step(Npc *n);
+#ifdef VERSION_F2
+void func_00640410(Npc *n);
+extern u8 func_00341EB0[];
+#endif
 void Npc_LoadModelSlot(u8 slot, u8 model, u8 a, u8 b);
 void refresh_actor_b9b_class_from_flags_and_percentage_candidate(void *o);
 u8 get_actor_weight(void *actor);
@@ -186,8 +190,9 @@ Npc *Npc_Alloc(s32 back) {
 }
 
 /* A new NPC of model, at the origin with its model type's size, health and motions.
+   File 2 also sets bytes 0x551 (11) and lookBone (21).
    match: the shared flag is tested as 0 for the class pair, and read as u8.
-   File 1 only. */
+   Both games. */
 Npc *construct_auxiliary_actor_from_owned_template_and_standard_callbacks(u16 model) {
     Npc *n;
     NpcModelInfo *info;
@@ -202,8 +207,12 @@ Npc *construct_auxiliary_actor_from_owned_template_and_standard_callbacks(u16 mo
     n->npcModel = model;
     n->unk4[0] = info->shared == 0 ? 3 : 5;
     n->type = 1;
+#ifdef VERSION_F2
+    n->update = func_00640410;   /* File 2 steps its NPCs with its own routine */
+#else
     n->update = Player_Step;
-    n->draw = (void *)D_00341EB0;
+#endif
+    n->draw = (void *)VER(D_00341EB0, func_00341EB0);   /* the in-game draw routine; File 2 names it by its File 1 address */
     n->model = (ObjModel *)D_003F3090[n->kind];
     n->form = 0;
     n->held = 0xFF;
@@ -256,7 +265,13 @@ Npc *construct_auxiliary_actor_from_owned_template_and_standard_callbacks(u16 mo
         n->unkF4[1] = 0;
     }
     n->room = gOptions.room;
+#ifdef VERSION_F2
+    ((u8 *)n)[0xFF5] = 0;   /* File 2 clears the byte at 0xFF5, not unkFD7 (0xFF3): its layout here is not mapped yet */
+    n->unk551 = 11;
+    n->lookBone = 21;
+#else
     n->unkFD7 = 0;
+#endif
     n->critChance = 0;
     n->virus = 0;
     n->virusHold1 = 0;

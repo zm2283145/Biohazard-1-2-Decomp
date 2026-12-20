@@ -97,7 +97,7 @@ typedef struct AuxRecord {
 } AuxRecord;
 
 extern AuxRecord gNpcModelTable[];
-extern s32 D_00724130[];
+extern s32 D_006E2480[];
 extern s32 D_00729430;
 extern f32 **D_00729450;
 extern u8 D_003F3090[];
@@ -433,7 +433,7 @@ AuxActor *construct_auxiliary_actor_with_alternate_behavior_and_optional_child_s
     a->unk1BC[3] = a->unk1AC[3];
     a->unkCC8 = *D_00729450;
     a->unkAB0 = *(s32 *)0x249E38;
-    a->unk1D8 = D_00724130[rec->unk4];
+    a->unk1D8 = D_006E2480[rec->unk4];
     a->unk1DC = a->unkAEC;
     a->unkBBC |= 2;
     a->unk514 = D_0048D990;

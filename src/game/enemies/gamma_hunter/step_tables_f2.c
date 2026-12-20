@@ -28,9 +28,9 @@ EnemyStep jtbl_006D6280[8] = {
     GammaHunter_BehindAttackStep,
     func_0057FC50,
     func_00580000,
-    func_00580360,
+    GammaHunter_GrabAttackStep,
     func_00580490,
-    func_00580710,
+    GammaHunter_GrabAttackOtherStep,
     func_00580840,
     GammaHunter_SwipeStep,
 };

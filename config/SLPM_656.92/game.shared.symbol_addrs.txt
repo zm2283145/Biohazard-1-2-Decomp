@@ -5550,3 +5550,7 @@ D_0023B3B1 = 0x0024A349;
 Task_LiftRoomModelWithSound = 0x006E5310; // type:func
 D_0023B330 = 0x0024A3A8;
 apply_pending_route_edge_values = 0x0065FE20; // type:func
+construct_auxiliary_actor_from_owned_template_and_standard_callbacks = 0x006626F0; // type:func
+D_006E2480 = 0x00724130;
+GammaHunter_GrabAttackStep = 0x00580360; // type:func
+GammaHunter_GrabAttackOtherStep = 0x00580710; // type:func

@@ -6647,9 +6647,9 @@ game,GammaHunter_Attack,0x57fb30,32,shared,src/game/enemies/gamma_hunter/gamma_h
 game,GammaHunter_BehindAttackStep,0x57fb50,256,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,func_0057FC50,0x57fc50,944,original,,False,False,True
 game,func_00580000,0x580000,856,original,,False,False,True
-game,func_00580360,0x580360,292,original,,False,False,True
+game,GammaHunter_GrabAttackStep,0x580360,292,shared,src/game/enemies/gamma_hunter/grab_attack_steps.c,False,False,True
 game,func_00580490,0x580490,632,original,,False,False,True
-game,func_00580710,0x580710,292,original,,False,False,True
+game,GammaHunter_GrabAttackOtherStep,0x580710,292,shared,src/game/enemies/gamma_hunter/grab_attack_steps.c,False,False,True
 game,func_00580840,0x580840,632,original,,False,False,True
 game,GammaHunter_SwipeStep,0x580ac0,160,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_Hurt,0x580b60,88,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
@@ -8911,7 +8911,7 @@ game,Npc_FindByModel,0x662190,64,shared,src/game/player/player_8.c,False,False,T
 game,func_00651340,0x6621d0,856,shared,src/game/player/player_8.c,False,False,True
 game,func_00651660,0x662530,200,version,src/game/player/player_36_f2.c,True,False,True
 game,draw_visible_auxiliary_actor_callbacks,0x662600,232,shared,src/game/player/player_15.c,False,False,True
-game,func_006626F0,0x6626f0,780,original,,False,False,True
+game,construct_auxiliary_actor_from_owned_template_and_standard_callbacks,0x6626f0,780,shared,src/game/player/player_8.c,False,False,True
 game,construct_auxiliary_actor_with_alternate_behavior_and_optional_child_slot,0x662a00,704,draft,src/game/player/player_39_f2.c,False,True,True
 game,clear_sixty_four_auxiliary_actor_persistent_descriptors,0x662cc0,20,shared,src/game/player/player_14.c,False,False,True
 game,func_00651E10,0x662ce0,88,shared,src/game/player/player_14.c,False,False,True

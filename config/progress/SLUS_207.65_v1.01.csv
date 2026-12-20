@@ -680,9 +680,9 @@ address,size,name,source
 0x5ab4e0,256,GammaHunter_BehindAttackStep,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ab5e0,944,,
 0x5ab990,848,GammaHunter_StepSwallowPull,src/game/enemies/gamma_hunter/actions_f1.c
-0x5abce0,276,GammaHunter_GrabAttackStep,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c
+0x5abce0,276,GammaHunter_GrabAttackStep,src/game/enemies/gamma_hunter/grab_attack_steps.c
 0x5abe00,624,GammaHunter_GrabSwallowFront,src/game/enemies/gamma_hunter/actions_f1.c
-0x5ac070,276,GammaHunter_GrabAttackOtherStep,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c
+0x5ac070,276,GammaHunter_GrabAttackOtherStep,src/game/enemies/gamma_hunter/grab_attack_steps.c
 0x5ac190,624,GammaHunter_GrabSwallowJump,src/game/enemies/gamma_hunter/actions_f1.c
 0x5ac400,160,GammaHunter_SwipeStep,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ac4a0,80,,
