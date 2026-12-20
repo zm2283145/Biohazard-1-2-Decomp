@@ -182,11 +182,19 @@ function row. The table is read up to its first zero word on either disc, at mos
 words, and only words that point into the Japanese image count as entries. An entry inside
 that function must point to the same place in its regional copy, and an entry at another
 placed function to that function's regional copy. An entry into data counts when it moved
-as far as the table did. At least two entries must check out, and no code entry may
-disagree.
+as far as the table did, or as far as the nearest label below it that two callers confirm.
+At least two entries must check out, and no code entry may disagree. Japan keeps some
+gameplay tables in the main executable's data. Such a table is read from there.
 
-A file's private copy of a constant that Japan pools elsewhere is confirmed when its one
-regional address holds the same non-zero word as the Japanese original.
+Japan also pools some gameplay constants in the main executable, where a regional object
+keeps its own copy in the overlay. Such a lone constant is confirmed when its regional
+address holds the same non-zero word as the Japanese original.
+
+Lone data in the gameplay overlay can also be confirmed by the words around it. Every word
+that points into its own image is masked on both discs, so pointer tables compare equal
+although their targets moved. A window of 2, 4 or 8 words on each side of the label, with
+at least four different words and three that are neither masked nor zero, must occur once
+in the overlay's data on each disc, around the referenced regional address.
 
 The GCC libraries call static helpers through a section symbol such as `.text.helper`.
 The verifier reads that as a call to the helper in the same object. The caller then

@@ -645,7 +645,7 @@ def data_brackets(game, jp_images, us_images, uses, symbols, span=0x100):
             yield name, target
 
 
-def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols):
+def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols, elsewhere=None):
     """Confirm a lone pointer table (a jump table, step functions or records) by its entries.
 
     The one placed function that uses the table must be a Japanese function row. The
@@ -654,9 +654,27 @@ def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols):
     its data starts). An entry inside the user's body must point to the same place in
     its placed body, an entry at another placed function to that function's regional
     copy. An entry into data counts when it points to the same place shifted as far as
-    the table itself. At least two entries must check out, and no code entry may
-    disagree. Only addresses come from this.
+    the table itself, or as far as the nearest label below it that two callers confirm.
+    At least two entries must check out, and no code entry may disagree. A table that
+    Japan keeps in another image, elsewhere = (address, bytes), is read from there.
+    Only addresses come from this.
     """
+    def source_of(name):
+        if name in symbols:
+            return symbols[name]
+        if game == "f1" and (m := re.fullmatch(r"(?:jtbl|D)_([0-9A-F]{6,8})", name)):
+            return int(m.group(1), 16)
+        return None
+
+    anchors = sorted((s, next(iter(seen))) for name, seen in uses.items()
+                     if len(seen) == 1 and len(next(iter(seen.values()))) >= 2
+                     and (s := source_of(name)) is not None and jdata <= s < jload + len(jp))
+    keys = [a for a, _ in anchors]
+
+    def anchor_delta(entry):
+        k = bisect_right(keys, entry)
+        return anchors[k - 1][1] - anchors[k - 1][0] if k else None
+
     by_start, placed = {}, {}
     for name, seen in uses.items():
         if name in rows and len(seen) == 1:
@@ -672,18 +690,19 @@ def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols):
             continue
         caller, = refs
         row = by_start.get(caller)
-        source = symbols.get(name)
-        if source is None and game == "f1" and (m := re.fullmatch(r"(?:jtbl|D)_([0-9A-F]{6,8})", name)):
-            source = int(m.group(1), 16)
+        source = source_of(name)
         if row is None or source is None:
             continue
-        j, u = source - jload, target - load
+        table, tbase = jp, jload
+        if elsewhere is not None and not jload <= source < jload + len(jp):
+            tbase, table = elsewhere
+        j, u = source - tbase, target - load
         if j < 0 or u < 0 or j % 4 or u % 4:
             continue
         lo, hi = row["address"], row["address"] + row["size"]
         checked, i = 0, 0
-        while j + 4 * i + 4 <= len(jp) and u + 4 * i + 4 <= len(overlay) and i < 256:
-            entry, = struct.unpack_from("<I", jp, j + 4 * i)
+        while j + 4 * i + 4 <= len(table) and u + 4 * i + 4 <= len(overlay) and i < 256:
+            entry, = struct.unpack_from("<I", table, j + 4 * i)
             regional, = struct.unpack_from("<I", overlay, u + 4 * i)
             if entry == 0 or regional == 0:
                 break
@@ -694,7 +713,7 @@ def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols):
                 expected = entry - lo + caller
             elif entry >= jdata:
                 # Data can move apart, so only a data entry that agrees counts.
-                checked += regional == entry + target - source
+                checked += regional - entry in (target - source, anchor_delta(entry))
                 i += 1
                 continue
             else:
@@ -707,6 +726,61 @@ def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols):
             i += 1
         if checked >= 2:
             yield name, target
+
+
+def pointer_windows(game, jp_image, us_image, uses, symbols):
+    """Locate a lone reference into initialized data by the words around it.
+
+    Each image is (address, bytes, data start) for one module. Every word that points
+    into its own image becomes one marker on each disc, so tables of pointers compare
+    equal although their targets moved. A window of 2, 4 or 8 words on each side of the
+    label, with at least four different words and three that are not markers or zero,
+    must occur exactly once in the module's data on each disc, on the regional disc
+    around the referenced address. Only addresses come from this.
+    """
+    marker = struct.pack("<I", 0xFFFFFFFE)
+
+    def normalized(image):
+        base, raw, start = image
+        out = bytearray(raw[start - base:len(raw) & ~3])
+        for i in range(0, len(out), 4):
+            if base <= int.from_bytes(out[i:i + 4], "little") < base + len(raw):
+                out[i:i + 4] = marker
+        return bytes(out)
+
+    def source(name):
+        if name in symbols:
+            return symbols[name]
+        if game == "f1" and (m := re.fullmatch(r"D_([0-9A-F]{6,8})", name)):
+            return int(m.group(1), 16)
+        return None
+
+    jdata, udata = normalized(jp_image), normalized(us_image)
+    jstart, ustart = jp_image[2], us_image[2]
+    for name, seen in uses.items():
+        if len(seen) != 1:
+            continue
+        (target, refs), = seen.items()
+        s = source(name)
+        if len(refs) != 1 or s is None or (s - jstart) % 4 or (target - ustart) % 4:
+            continue
+        j, u = s - jstart, target - ustart
+        if not 0 <= j < len(jdata) or not 0 <= u < len(udata):
+            continue
+        for k in (8, 16, 32):
+            if j < k or u < k:
+                break
+            window = jdata[j - k:j + k]
+            values = [window[i:i + 4] for i in range(0, len(window), 4)]
+            if len(values) * 4 != 2 * k:
+                break
+            if len(set(values)) < 4 or sum(v not in (marker, bytes(4)) for v in values) < 3:
+                continue
+            if jdata.count(window) == 1:
+                if udata.count(window) == 1 and udata.find(window) == u - k:
+                    yield name, target
+                break
+
 
 def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100):
     """Locate a lone reference into the main executable's uninitialized data by its neighbours.
@@ -882,13 +956,17 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None)
         yield from bss_brackets(game, jp_images["main"], us_main, uses, symbols)
         yield from data_brackets(game, jp_images, us_images, uses, symbols)
 
-    yield from switch_tables(game, uses, functions, jp, jload, jload + 64 + jsize, overlay, load, symbols)
+    jp_main = loaded_sections(elf)["main"]
+    yield from switch_tables(game, uses, functions, jp, jload, jload + 64 + jsize, overlay, load, symbols,
+                             (jp_main[0], jp_main[1] + jp_main[2]))
+    yield from pointer_windows(game, (jload, jp, jload + 64 + jsize), (load, overlay, load + 64 + size), uses, symbols)
 
-    # A per-file copy of a constant that Japan pools in main (private_constants) holds
-    # the same value as the Japanese original. Only words that are not zero count.
+    # A per-file copy of a constant that Japan pools in main (private_constants, or a
+    # regional object that keeps it in the overlay) holds the same value as the Japanese
+    # original. Only words that are not zero count.
     for name, seen in uses.items():
         base_name, sep, _ = name.partition("__")
-        if not sep or len(seen) != 1:
+        if len(seen) != 1:
             continue
         (target, _), = seen.items()
         if re.fullmatch(r"D_[0-9A-F]{6,8}", base_name):
