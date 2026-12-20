@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,661 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,660 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1947,12 +1947,11 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `func_00182D68` | `main` 00182D68 | 75 | [draft](../../libraries/sony/libmc2/libmc2_own_f2.c#L754) | Finds a cluster of the card in port whose FAT entry has the top bit clear, from where the last search ended and then once from the start; its number, 0x8101001C in \*err when there is none |
 | `strlen` | `main` 0010AE00 | 78 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strlen |
 | `MPS_DecodeChunk` | `main` 001560C0 | 82 | [draft](../../libraries/cri/mpeg_video/mps_scan.c#L293) | Decodes a chunk of a system stream: its headers in turn, remembering the last system header of its kind |
-| `MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate` | `main` 0015B5D0 | 85 | [mpvhdr_scan.c](../../libraries/cri/mpeg_video/mpvhdr_scan.c) | Its name says: MPV publish M2V metadata bitrate VBV and GOP fields |
+| `mpv_GetLowerInf` | `main` 0015B5D0 | 85 | [draft](../../libraries/cri/mpeg_video/mpvhdr_scan.c#L337) | Copies the lower decoder's picture attributes, bit rate, VBV buffer size (in 2048-byte units) and delay and the GOP's closed and broken-link flags into the handle |
 | `close_file_all` | `main` 0013C250 | 89 | [draft](../../libraries/cri/files/htci.c#L839) | Closes the cached files and empties the list; 0 when there is no list |
 | `func_00187460` | `main` 00187460 | 93 | [draft](../../libraries/sony/libmc2/libmc2_own_f2.c#L713) | Lists the first (up to 16) clusters of the card, from the second on, that hold anything but erased words (0xFFFFFFFF) in their first 0x800 bytes' worth of pages: reads each one into D\_0027C840 and ... |
 | `htCiLoadFcache` | `main` 0013C4F8 | 98 | [draft](../../libraries/cri/files/htci.c#L884) | Reads the file list flist and fills the file cache in fcbuf (dvCiLoadFcache's shape); the bytes used |
 | `func_00100338` | `main` 00100358 | 103 | [cdvd000.c](../../libraries/sony/libcdvd/cdvd000.c) | Calls WaitSema, ExitDeleteThread, scePrintf |
-| `derive_M2V_two_software_double_aspect_values_from_code_and_dimensions_candidate` | `main` 00150B90 | 104 | [m2vhdec_scan.c](../../libraries/cri/mpeg_video/m2vhdec_scan.c) | Its name says: derive M2V two software double aspect values from code and dimensions |
 | `strncat` | `main` 0010AF38 | 107 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strncat |
 | `strncmp` | `main` 0010B0E8 | 110 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strncmp |
 | `sfxzmv_MakeZ16TblFromOrgZ32` | `main` 0017DBC0 | 116 | [sfxz.c](../../libraries/cri/sofdec/sfxz.c) | Its name says: sfxzmv MakeZ16TblFromOrgZ32 |

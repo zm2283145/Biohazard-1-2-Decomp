@@ -7269,7 +7269,7 @@ main	00150858	41	m2vhdec_SetPicAtr	C
 main	00150900	111	m2vhdec_ParseSj	C	150DF8 151538 151630 151980 154938 154E68 1404A0 15AAA8
 main	00150AC0	2	resetQuantiserMatrix	C	
 main	00150AC8	50	calcHvSize	C	
-main	00150B90	104	derive_M2V_two_software_double_aspect_values_from_code_and_dimensions_candidate	left	111F90 111998 111CE0 111A58
+main	00150B90	104	derive_M2V_two_software_double_aspect_values_from_code_and_dimensions_candidate	C	111F90 111998 111CE0 111A58
 main	00150D30	20	calcNumberOfFrameCentreOffsets	C	
 main	00150D80	27	calcPictureCodingExt	C	
 main	00150DF0	2	calcDarSar	C	
@@ -7410,7 +7410,7 @@ main	0015B4C8	5	MPVM2V_Finish	C	14FF58
 main	0015B4E0	5	MPVM2V_Create	C	14FF80
 main	0015B4F8	6	MPVM2V_Destroy	C	14FFB0
 main	0015B510	48	MPVM2V_DecodePicAtr	C	14FEF0 1500C8 1500F0 150140 150118 15B5D0
-main	0015B5D0	85	MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate	left	150168 150190 1501B8 1501E0
+main	0015B5D0	85	mpv_GetLowerInf	left	150168 150190 1501B8 1501E0
 main	0015B728	5	mpv_MulDiv	C	15B740
 main	0015B740	27	UTY_MulDiv	C	10F7C0
 main	0015B7B0	44	UTY_MulDivRound	C	111F90 111A58 111CE0 111998 121BE8 112048

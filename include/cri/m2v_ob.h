@@ -132,7 +132,9 @@ typedef struct Mpeg2Ext {
     int vertical_size;  /* +712 */
     int mb_width;  /* +716 */
     int mb_height;  /* +720 */
-    char pad724[20];  /* +724: Outbreak's */
+    char pad724[4];  /* +724: Outbreak's */
+    double dar;  /* +728: the display aspect ratio (Outbreak's) */
+    double sar;  /* +736: the sample aspect ratio (Outbreak's) */
     double unk744;  /* +744: val_picrate[frame_rate_code], set by the sequence extension */
     double unk752;  /* +752: that rate times (frame_rate_extension_n + 1) / (frame_rate_extension_d + 1) */
     int bit_rate;  /* +760 */

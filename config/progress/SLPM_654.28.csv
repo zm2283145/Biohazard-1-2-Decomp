@@ -2025,7 +2025,7 @@ main,m2vhdec_SetPicAtr,0x1508d8,164,shared,libraries/cri/mpeg_video/m2vhdec_scan
 main,m2vhdec_ParseSj,0x150980,444,shared,libraries/cri/mpeg_video/m2vhdec_scan.c,False,False,True
 main,resetQuantiserMatrix,0x150b40,8,shared,libraries/cri/mpeg_video/m2vhdec_scan.c,False,False,True
 main,calcHvSize,0x150b48,200,shared,libraries/cri/mpeg_video/m2vhdec_scan.c,False,False,True
-main,derive_M2V_two_software_double_aspect_values_from_code_and_dimensions_candidate,0x150c10,416,original,,False,False,True
+main,derive_M2V_two_software_double_aspect_values_from_code_and_dimensions_candidate,0x150c10,416,shared,libraries/cri/mpeg_video/m2vhdec_scan.c,False,False,True
 main,calcNumberOfFrameCentreOffsets,0x150db0,80,shared,libraries/cri/mpeg_video/m2vhdec.c,False,False,True
 main,calcPictureCodingExt,0x150e00,108,shared,libraries/cri/mpeg_video/m2vhdec_scan.c,False,False,True
 main,calcDarSar,0x150e70,8,shared,libraries/cri/mpeg_video/m2vhdec.c,False,False,True
@@ -2166,7 +2166,7 @@ main,MPVM2V_Finish,0x15b548,20,shared,libraries/cri/mpeg_video/func_00BD9840.c,F
 main,MPVM2V_Create,0x15b560,20,shared,libraries/cri/mpeg_video/func_00BD9840_1.c,False,False,True
 main,MPVM2V_Destroy,0x15b578,24,shared,libraries/cri/mpeg_video/func_00BD9840_1.c,False,False,True
 main,MPVM2V_DecodePicAtr,0x15b590,192,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
-main,MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate,0x15b650,340,original,,False,False,True
+main,mpv_GetLowerInf,0x15b650,340,draft,libraries/cri/mpeg_video/mpvhdr_scan.c,False,True,True
 main,mpv_MulDiv,0x15b7a8,20,shared,libraries/cri/mpeg_video/mpv.c,False,False,True
 main,UTY_MulDiv,0x15b7c0,108,version,libraries/cri/system/UTY_MulDiv_f1.c,False,False,True
 main,UTY_MulDivRound,0x15b830,176,version,libraries/cri/system/UTY_MulDivRound_f1.c,False,False,True

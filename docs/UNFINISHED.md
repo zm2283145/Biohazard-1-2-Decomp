@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,396 functions are unfinished: 735 in File 1 and 1,661 in File 2.** 551 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,394 functions are unfinished: 734 in File 1 and 1,660 in File 2.** 553 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -60,7 +60,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Online: lobby, web pages | [44](unfinished/file1.md#online-lobby-web-pages) | [52](unfinished/file2.md#online-lobby-web-pages) | 26 | 556 | 78% |
 | Offline mode | [2](unfinished/file1.md#offline-mode) | [2](unfinished/file2.md#offline-mode) | 2 | 57 | 30% |
 
-Another 166 are in library code by Sony, CRI and others, at the end of each game's page: [File 1](unfinished/file1.md), [File 2](unfinished/file2.md). They matter less. Nobody needs them
+Another 164 are in library code by Sony, CRI and others, at the end of each game's page: [File 1](unfinished/file1.md), [File 2](unfinished/file2.md). They matter less. Nobody needs them
 to understand the game.
 
 A shared function that both games build counts once under *Finished C*.

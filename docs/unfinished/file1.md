@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-735 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+734 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -997,11 +997,10 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `strcat` | `main` 0010A8F8 | 75 | [strcasecmp.c](../../libraries/open_source/newlib/strcasecmp.c) | As in the other game: Puts src behind the text in dst |
 | `strlen` | `main` 0010AE98 | 78 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strlen |
 | `MPS_DecodeChunk` | `main` 00156140 | 82 | [draft](../../libraries/cri/mpeg_video/mps_scan.c#L293) | Decodes a chunk of a system stream: its headers in turn, remembering the last system header of its kind |
-| `MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate` | `main` 0015B650 | 85 | [mpvhdr_scan.c](../../libraries/cri/mpeg_video/mpvhdr_scan.c) | Its name says: MPV publish M2V metadata bitrate VBV and GOP fields |
+| `mpv_GetLowerInf` | `main` 0015B650 | 85 | [draft](../../libraries/cri/mpeg_video/mpvhdr_scan.c#L337) | Copies the lower decoder's picture attributes, bit rate, VBV buffer size (in 2048-byte units) and delay and the GOP's closed and broken-link flags into the handle |
 | `close_file_all` | `main` 0013C2D0 | 89 | [draft](../../libraries/cri/files/htci.c#L839) | Closes the cached files and empties the list; 0 when there is no list |
 | `htCiLoadFcache` | `main` 0013C578 | 98 | [draft](../../libraries/cri/files/htci.c#L884) | Reads the file list flist and fills the file cache in fcbuf (dvCiLoadFcache's shape); the bytes used |
 | `func_00100338` | `main` 00100338 | 103 | [cdvd000.c](../../libraries/sony/libcdvd/cdvd000.c) | Calls WaitSema, ExitDeleteThread, scePrintf |
-| `derive_M2V_two_software_double_aspect_values_from_code_and_dimensions_candidate` | `main` 00150C10 | 104 | [m2vhdec_scan.c](../../libraries/cri/mpeg_video/m2vhdec_scan.c) | Its name says: derive M2V two software double aspect values from code and dimensions |
 | `strncat` | `main` 0010AFD0 | 107 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strncat |
 | `strncmp` | `main` 0010B180 | 110 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strncmp |
 | `sfxzmv_MakeZ16TblFromOrgZ32` | `main` 0017DC40 | 116 | [sfxz.c](../../libraries/cri/sofdec/sfxz.c) | Its name says: sfxzmv MakeZ16TblFromOrgZ32 |

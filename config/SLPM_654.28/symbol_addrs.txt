@@ -10902,8 +10902,8 @@ derive_M2V_two_software_double_aspect_values_from_code_and_dimensions_candidate 
 MPV_copy_handle_error_record_20_bytes_candidate = 0x00158BF8; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 MPV_copy_public_video_metadata_84_bytes_candidate = 0x00158F28; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate = 0x0015B650; // type:func
+// src: DW4 src/cri/mpv.c mpv_GetLowerInf, called the same way after M2V_DecodePicAtr
+mpv_GetLowerInf = 0x0015B650; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 movie_return_only_entry_160AD8_candidate = 0x00160818; // type:func
 // src: COMMUNITY unverified community label (confirmed)

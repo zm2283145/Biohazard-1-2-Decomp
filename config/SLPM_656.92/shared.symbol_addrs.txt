@@ -1702,7 +1702,8 @@ MPVM2V_Finish = 0x0015B4C8; // type:func
 MPVM2V_Create = 0x0015B4E0; // type:func
 MPVM2V_Destroy = 0x0015B4F8; // type:func
 MPVM2V_DecodePicAtr = 0x0015B510; // type:func
-MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate = 0x0015B5D0; // type:func
+// src: DW4 src/cri/mpv.c mpv_GetLowerInf, called the same way after M2V_DecodePicAtr
+mpv_GetLowerInf = 0x0015B5D0; // type:func
 UTY_MulDiv = 0x0015B740; // type:func
 UTY_MulDivRound = 0x0015B7B0; // type:func
 mwsfcre_CalcWorkStmBuf = 0x0015B860; // type:func

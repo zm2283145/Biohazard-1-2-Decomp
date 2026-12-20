@@ -193,6 +193,7 @@ void m2vhdec_ParseSj(M2vObj *ctx, SfdSj *sj) {
 void derive_M2V_two_software_double_aspect_values_from_code_and_dimensions_candidate(Mpeg2Ext *h);
 extern const int tbl_block_count[4];
 extern const double val_picrate[];
+extern const double val_dar[];
 
 /* Reads the sequence end code: counts it and clears the extension state. Returns the address after the code. */
 // src: DW4 src/cri/m2vhdec.c parseSec
@@ -620,4 +621,27 @@ char *parseEsc(M2vObj *ctx, char *buf) {
     h->ext_state = 0;
     h->expected_ext_id = 0;
     return buf + ((cnt + (p - buf) * 8 - 57) / 8);
+}
+
+/* Works out the display aspect ratio (from val_dar by aspect_ratio_information, or the picture's own shape when
+   that is 1, square samples) and the sample aspect ratio (1 for square samples; else the display ratio times the
+   display size's width over its height, or the picture size's when no display size was sent). DW4's build has
+   no such step: its calcDarSar is empty.
+   Both games. */
+void derive_M2V_two_software_double_aspect_values_from_code_and_dimensions_candidate(Mpeg2Ext *h) {
+    double dar;
+
+    if (h->aspect_ratio_information == 1) {
+        h->dar = (double)(unsigned int)h->horizontal_size / (double)(unsigned int)h->vertical_size;
+        h->sar = 1.0;
+    } else {
+        dar = val_dar[h->aspect_ratio_information];
+        h->dar = dar;
+        if (h->display_horizontal_size != 0 && h->display_vertical_size != 0) {
+            h->sar = dar * (double)(unsigned int)h->display_horizontal_size /
+                     (double)(unsigned int)h->display_vertical_size;
+        } else {
+            h->sar = h->dar * (double)(unsigned int)h->horizontal_size / (double)(unsigned int)h->vertical_size;
+        }
+    }
 }

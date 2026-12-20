@@ -304,7 +304,7 @@ int mpvhdec_DecUdscSj(MpvHn *mpv, SfdSj *sj, int type) {
     return ret;
 }
 
-void MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate(MpvHn *hn);
+void mpv_GetLowerInf(MpvHn *hn);
 
 /* Hands the handle's four user-data sinks and the picture user buffer to the lower decoder, decodes one picture
    attribute record and publishes the lower decoder's picture data; -1 without a lower decoder. The retail code
@@ -322,8 +322,33 @@ int MPVM2V_DecodePicAtr(MpvHn *hn, SfdSj *sj) {
         mpvhook_SetPicUsrBuf(hn->lower, hn->picusr.buf, hn->picusr.size);
         mpvhook_DecodePicAtr(hn->lower, sj);
         mpvhook_GetPicUsr(hn->lower, 0, &hn->picusr.len);
-        MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate(hn);
+        mpv_GetLowerInf(hn);
         return 0;
     }
     return -1;
 }
+
+#ifdef NON_MATCHING /* 16 of 85 instructions differ, in load order only: the original copies picInf as 21 words
+                       (lw/sw, three more saved registers); a struct copy here uses ldl/ldr, and field-by-field
+                       copies with every order of the five stores get no closer than 16 */
+/* Copies the lower decoder's picture attributes, bit rate, VBV buffer size (in 2048-byte units) and delay and the
+   GOP's closed and broken-link flags into the handle. */
+// src: DW4 src/cri/mpv.c mpv_GetLowerInf
+void mpv_GetLowerInf(MpvHn *hn) {
+    M2vPicAtr inf;
+    int bitRate;
+    int vbvSize, vbvDelay, reserved;
+    int closedGop, brokenLink;
+
+    M2V_GetPicAtr(hn->lower, &inf);
+    M2V_GetBitRate(hn->lower, &bitRate);
+    M2V_GetVbvBufSiz(hn->lower, &vbvSize, &vbvDelay, &reserved);
+    M2V_GetLinkFlg(hn->lower, &closedGop, &brokenLink);
+    hn->picInf = inf;
+    hn->bitRate = bitRate;
+    hn->vbvBufferSize = vbvSize / 2048;
+    hn->vbvDelay = vbvDelay;
+    hn->closedGop = closedGop;
+    hn->brokenLink = brokenLink;
+}
+#endif
