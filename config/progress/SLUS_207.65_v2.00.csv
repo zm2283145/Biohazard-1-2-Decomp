@@ -4332,7 +4332,7 @@ address,size,name,source
 0x6f5750,928,,
 0x6f5af0,880,,
 0x6f5e60,32,,
-0x6f5e80,1108,Thanatos_WalkToDoorStep,src/game/enemies/thanatos/thanatos_f1.c
+0x6f5e80,1108,Thanatos_WalkToDoorStep,src/game/enemies/thanatos/thanatos_walk_to_door.c
 0x6f62e0,592,,
 0x6f6530,192,func_006C31B0,src/game/enemies/thanatos/thanatos_7_f1.c
 0x6f65f0,544,,

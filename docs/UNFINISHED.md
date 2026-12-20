@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,355 functions are unfinished: 728 in File 1 and 1,627 in File 2.** 550 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,353 functions are unfinished: 728 in File 1 and 1,625 in File 2.** 550 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -23,7 +23,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: partner ai | [8](unfinished/file1.md#game-partner-ai) | [16](unfinished/file2.md#game-partner-ai) | 22 | 289 | 43% |
 | Game: player | [104](unfinished/file1.md#game-player) | [460](unfinished/file2.md#game-player) | 66 | 1,358 | 16% |
 | Game: rooms | [19](unfinished/file1.md#game-rooms) | [50](unfinished/file2.md#game-rooms) | 30 | 274 | 18% |
-| Game: scripts | [14](unfinished/file1.md#game-scripts) | [80](unfinished/file2.md#game-scripts) | 12 | 490 | 24% |
+| Game: scripts | [14](unfinished/file1.md#game-scripts) | [78](unfinished/file2.md#game-scripts) | 12 | 490 | 24% |
 | Game: sound | 0 | [15](unfinished/file2.md#game-sound) | 0 | 40 | 8% |
 | Game: talk | [2](unfinished/file1.md#game-talk) | [12](unfinished/file2.md#game-talk) | 5 | 147 | 28% |
 | Game: weapons | 0 | [3](unfinished/file2.md#game-weapons) | 0 | 21 | 5% |

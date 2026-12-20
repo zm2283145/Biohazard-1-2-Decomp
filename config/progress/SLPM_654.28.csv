@@ -10096,7 +10096,7 @@ game,func_006C23B0,0x6c23b0,92,version,src/game/enemies/thanatos/thanatos_6_f1.c
 game,func_006C2410,0x6c2410,920,original,,False,False,True
 game,func_006C27B0,0x6c27b0,868,original,,False,False,True
 game,Thanatos_GoToNextRoom,0x6c2b20,28,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
-game,Thanatos_WalkToDoorStep,0x6c2b40,1052,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
+game,Thanatos_WalkToDoorStep,0x6c2b40,1052,shared,src/game/enemies/thanatos/thanatos_walk_to_door.c,False,False,True
 game,Thanatos_OpenAndCrossDoor,0x6c2f60,588,version,src/game/enemies/thanatos/thanatos_get_room_floor_band_f1.c,False,False,True
 game,func_006C31B0,0x6c31b0,192,version,src/game/enemies/thanatos/thanatos_7_f1.c,False,False,True
 game,func_006C3270,0x6c3270,516,original,,False,False,True

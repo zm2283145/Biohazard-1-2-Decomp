@@ -1121,9 +1121,14 @@ void func_005E8600(void) {
     D_0070E6D0[0] = -1;
 }
 
+#ifdef VERSION_F2
+s32 f2_func_00688010(Thing *t);
+#endif
+
 /* While its enemy set is flagged to wither, an enemy that is standing (action 1, or action 2 at step 7) loses 5
-   health a frame; when that would kill it, and this machine runs it, it goes down.
-   File 1 only. */
+   health a frame; when that would kill it, and this machine runs it, it goes down. Kinds 6 and 9 go down in step 6
+   and 8 in File 1, 7 and 9 in File 2.
+   Both games. */
 void Enemy_Wither(Thing *t) {
     s32 die = 0;
     u8 m;
@@ -1154,17 +1159,27 @@ void Enemy_Wither(Thing *t) {
     }
     if (die) {
         if (t->unk4 == 6) {
+#ifdef VERSION_F2
+            t->act[1] = 7;
+            t->posture = 2;
+            m = 8;
+#else
             t->act[1] = 6;
             m = 8;
             t->posture = 2;
+#endif
         } else if (t->unk4 == 9) {
             m = 9;
-            t->act[1] = 8;
+            t->act[1] = VER(8, 9);
             t->posture = 1;
         } else {
             t->act[1] = 2;
             t->posture = 1;
+#ifdef VERSION_F2
+            if (f2_func_00688010(t)) {   /* File 2's own version */
+#else
             if (Enemy_HasNoHealthAndSetFlagged(t)) {
+#endif
                 m = 0xB;
             } else {
                 m = 2;

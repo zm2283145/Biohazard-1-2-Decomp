@@ -2,6 +2,7 @@
 #define THANATOS_H
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "object.h"
 #include "vu0.h"
@@ -13,6 +14,12 @@ typedef struct {
     s32 padACC;
     u8 link;            /* 0xAD0: door link id */
 } ThanatosDoorLinkView;
+
+/* The next point of its route (goalPos). */
+typedef struct {
+    u8 pad0[VER(0xC44, 0xC60)];
+    Vec3 goal;              /* 0xC44 / 0xC60 */
+} ThanatosGoalView;
 
 extern void *D_0023BFF0;
 extern u8 D_0023B2A8[8];

@@ -9581,7 +9581,7 @@ game,Zombie_HasFinishedActionFourMotion,0x687e90,376,shared,src/game/enemies/zom
 game,f2_func_00688010,0x688010,68,version,src/game/enemies/zombie/zombie_11_f2.c,False,False,True
 game,reset_actor_four_target_selection_bytes_to_ff_candidate_00688060,0x688060,24,version,src/game/enemies/zombie/zombie_11_f2.c,False,False,True
 game,Zombie_IsNotInHitOrDownStep,0x688080,192,version,src/game/enemies/zombie/zombie_11_f2.c,True,False,True
-game,func_00688140,0x688140,424,original,,False,False,True
+game,Enemy_Wither,0x688140,424,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,select_actor_action_one_variant_from_session_mode_zero_candidate,0x6882f0,52,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,update_saved_target_band,0x688330,192,shared,src/game/not_sorted_yet/not_sorted_yet_22.c,False,False,True
 game,func_006883F0,0x6883f0,24,version,src/game/enemies/zombie/zombie_11_f2.c,False,False,True
@@ -10409,7 +10409,7 @@ game,func_006D2760,0x6d2760,120,version,src/game/scripts/scripts_11_f2.c,False,F
 game,func_006D27E0,0x6d27e0,932,original,,False,False,True
 game,func_006D2B90,0x6d2b90,880,original,,False,False,True
 game,func_006D2F00,0x6d2f00,28,version,src/game/scripts/scripts_f2.c,False,False,True
-game,func_006D2F20,0x6d2f20,1036,original,,False,False,True
+game,Thanatos_WalkToDoorStep,0x6d2f20,1036,shared,src/game/enemies/thanatos/thanatos_walk_to_door.c,False,False,True
 game,func_006D3330,0x6d3330,616,original,,False,False,True
 game,func_006D35A0,0x6d35a0,192,version,src/game/scripts/scripts_12_f2.c,False,False,True
 game,func_006C3270,0x6d3660,516,original,,False,False,True

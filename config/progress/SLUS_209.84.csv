@@ -3654,7 +3654,7 @@ address,size,name,source
 0x6d9f90,68,f2_func_00688010,src/game/enemies/zombie/zombie_11_f2.c
 0x6d9fe0,24,reset_actor_four_target_selection_bytes_to_ff_candidate_00688060,src/game/enemies/zombie/zombie_11_f2.c
 0x6da000,192,Zombie_IsNotInHitOrDownStep,src/game/enemies/zombie/zombie_11_f2.c
-0x6da0c0,432,,
+0x6da0c0,424,Enemy_Wither,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x6da270,52,select_actor_action_one_variant_from_session_mode_zero_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x6da2b0,192,,
 0x6da370,32,,

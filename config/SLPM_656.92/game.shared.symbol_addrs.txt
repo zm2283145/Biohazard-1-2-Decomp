@@ -5536,3 +5536,6 @@ RegisLicker_Update = 0x00583B20; // type:func
 Effect_UpdateTumblingFragment = 0x00628C60; // type:func
 D_006D6490 = 0x007185C0;
 D_006D64E0 = 0x00718610;
+Thanatos_WalkToDoorStep = 0x006D2F20; // type:func
+D_00707EA6 = 0x0074CC26;
+Enemy_Wither = 0x00688140; // type:func
