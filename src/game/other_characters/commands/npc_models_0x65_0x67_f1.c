@@ -48,9 +48,9 @@ void Npc67_FinishRoomScript(Npc *n);
 
 /* The members of an NPC the room scripts read (File 1 offsets). */
 typedef struct {
-    u8 pad[0xBA0];
+    u8 pad[CHR(0xBA0)];
     s32 bits;        /* 0xBA0: bit 19 keeps the NPC from changing motion */
-    u8 padBA4[0xFB7 - 0xBA4];
+    u8 padBA4[CHR(0xFB7) - CHR(0xBA4)];
     u8 mode;         /* 0xFB7 */
     s8 sub;          /* 0xFB8 */
     u8 padFB9[0xFCC - 0xFB9];

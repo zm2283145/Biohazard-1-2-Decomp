@@ -5,6 +5,7 @@
    (decomp.me/scratch/27Fn0). */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "scene.h"
 #include "thing.h"
@@ -141,7 +142,7 @@ typedef struct {
     u8 pad2C[4];
     f32 mtx[16];        /* 0x030 */
     s32 **model[1];     /* 0x070 */
-    u8 pad74[0x1150 - 0x74];
+    u8 pad74[CHR(0x1150) - CHR(0x74)];
     u8 track[0x2C];     /* 0x1150 */
     u32 motion;         /* 0x117C */
     u8 pad1180[0x118C - 0x1180];

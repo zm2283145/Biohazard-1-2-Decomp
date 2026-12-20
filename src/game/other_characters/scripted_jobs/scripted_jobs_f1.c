@@ -25,7 +25,7 @@ typedef struct {
     Vec3 v[3];
 } Pos3;
 typedef struct {
-    u8 pad[0xFB7];
+    u8 pad[CHR(0xFB7)];
     u8 held;
     s8 heldB;
 } HeldView;
@@ -34,9 +34,9 @@ void Npc_WalkTo(Thing *t, f32 *pos);
 
 /* The fields of an actor that runs a scripted motion. */
 typedef struct {
-    u8 pad0[0xBA0];
+    u8 pad0[CHR(0xBA0)];
     s32 bits; /* 0xBA0: 0x80000 holds the actor's mode */
-    u8 padBA4[0xFB7 - 0xBA4];
+    u8 padBA4[CHR(0xFB7) - CHR(0xBA4)];
     u8 mode; /* 0xFB7 */
     s8 step; /* 0xFB8: the mode's own step */
     u8 padFB9[0xFCC - 0xFB9];

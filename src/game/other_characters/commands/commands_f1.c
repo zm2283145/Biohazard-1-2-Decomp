@@ -50,9 +50,9 @@ void approach_scenario29_fixed_position(Thing *t);
 void rotate_then_relocate_actor(Thing *t);
 
 typedef struct {
-    u8 pad0[0xBA0];
+    u8 pad0[CHR(0xBA0)];
     u32 flags;
-    u8 padBA4[0xFB7 - 0xBA4];
+    u8 padBA4[CHR(0xFB7) - CHR(0xBA4)];
     u8 held;
     s8 heldB;
     u8 padFB9[0xFCC - 0xFB9];

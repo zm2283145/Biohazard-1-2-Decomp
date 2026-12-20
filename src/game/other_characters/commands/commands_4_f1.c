@@ -10,7 +10,7 @@ f32 Char_GetDistance(void *o, f32 *pos);
 void advance_room_route_script_phase_and_clear_local_subphase_state_candidate(void *o);
 
 typedef struct {
-    u8 pad[0xFB7];
+    u8 pad[CHR(0xFB7)];
     u8 mode;
     s8 sub;
     u8 padFB9[0x1124 - 0xFB9];

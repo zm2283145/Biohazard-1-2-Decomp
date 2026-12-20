@@ -2,6 +2,7 @@
 /* FILE 1 ONLY | game > player > player_35_f1.c */
 /* GAME.BIN: the auxiliary actor (a partner's helper) constructor. Its own unit: it matches only with these flags. */
 #include "common.h"
+#include "ver.h"
 
 typedef struct { f32 x, y, z, w; } Vec4;
 extern u16 gOptionsScenario[];        /* the scenario */
@@ -54,7 +55,7 @@ typedef struct {
     s32 unkAB0;             /* 0xAB0 */
     u8 padAB4[0xAEC - 0xAB4];
     u8 unkAEC[4];           /* 0xAEC */
-    u8 padAF0[0xB98 - 0xAF0];
+    u8 padAF0[CHR(0xB98) - CHR(0xAF0)];
     s8 character;           /* 0xB98 */
     u8 unkB99;              /* 0xB99 */
     u8 unkB9A;              /* 0xB9A */
@@ -62,7 +63,7 @@ typedef struct {
     u32 flagsBA4;           /* 0xBA4 */
     u8 padBA8[0xBB4 - 0xBA8];
     s16 variant;            /* 0xBB4 */
-    u8 padBB6[0xCB8 - 0xBB6];
+    u8 padBB6[CHR(0xCB8) - CHR(0xBB6)];
     void * unkCB8;          /* 0xCB8 */
     u8 padCBC[0xFB4 - 0xCBC];
     u8 child;               /* 0xFB4 */

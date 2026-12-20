@@ -60,7 +60,7 @@ typedef struct {
     s16 unk520;                 /* 0x520 */
     u8 pad522[0x54F - 0x522];
     u8 unk54F;                  /* 0x54F */
-    u8 pad550[0xCA8 - 0x550];
+    u8 pad550[CHR(0xCA8) - CHR(0x550)];
     u16 unkCA8;                 /* 0xCA8: the weapon in hand */
 } MotionActor;
 void Enemy_PlaySoundAtFrame(s32 frame, MotionActor *t, s32 sound, s32 range, f32 speed);
@@ -103,7 +103,7 @@ typedef struct {
 } Actor78F;
 
 typedef struct {
-    u8 pad[0x1124];
+    u8 pad[CHR(0x1124)];
     Vec3 goal;
 } GoalView;
 

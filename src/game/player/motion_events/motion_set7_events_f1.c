@@ -2,6 +2,7 @@
 /* The sounds and effects of motion set 7 (case 7 of dispatch_actor_ce_effect). */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "gamedecl.h"
 #include "item.h"
@@ -18,9 +19,9 @@ typedef struct {
     u8 unkA;                    /* 0xA */
     u8 padB[0x1E4 - 0xB];
     ThingLayer layers[4];       /* 0x1E4 */
-    u8 pad264[0xBCD - 0x264];
+    u8 pad264[CHR(0xBCD) - CHR(0x264)];
     u8 unkBCD;                  /* 0xBCD */
-    u8 padBCE[0xCE2 - 0xBCE];
+    u8 padBCE[CHR(0xCE2) - CHR(0xBCE)];
     u8 unkCE2;                  /* 0xCE2 */
     u8 padCE3[0xF78 - 0xCE3];
     s32 unkF78;                 /* 0xF78 */

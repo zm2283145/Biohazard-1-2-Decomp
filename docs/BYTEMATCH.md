@@ -204,7 +204,9 @@ placements and keeps every earlier one.
 
 Many gameplay files view an enemy through their own padding. Where a pad runs across 0xB1C,
 its ends are written `VER(o, o)`, so the PAL enemy variant (`PAL_ENEMY_VER`) moves them as
-it moves the shared enemy fields. Every other build reads the same numbers as before.
+it moves the shared enemy fields. Every other build reads the same numbers as before. The
+File 1 player and partner files do the same for characters with `CHR(o)` (`include/ver.h`),
+which follows the PAL character layout: 0x18 more after 0xB1C, 0x10 from 0xBE8.
 
 The disc checks run up to four passes. A label confirmed in one pass counts like a label
 with two callers in the next, so it can bracket or anchor a neighbour.

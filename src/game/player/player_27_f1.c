@@ -21,7 +21,7 @@ typedef struct {
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 extern f32 kTwoPi;
 typedef struct {
-    u8 pad[0xB3C];
+    u8 pad[CHR(0xB3C)];
     s32 flags;
 } FlagView;
 s32 is_session_submode_1_or_2(void);

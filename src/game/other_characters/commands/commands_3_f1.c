@@ -10,9 +10,9 @@ void Npc_WalkTo(void *n, f32 *to);
 f32 Char_GetDistance(void *o, f32 *pos);
 
 typedef struct {
-    u8 pad[0xBA0];
+    u8 pad[CHR(0xBA0)];
     u32 flags;
-    u8 padBA4[0xFB7 - 0xBA4];
+    u8 padBA4[CHR(0xFB7) - CHR(0xBA4)];
     u8 mode;
     s8 sub;
     u8 padFB9[0xFD0 - 0xFB9];

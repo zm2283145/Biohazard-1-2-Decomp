@@ -3,6 +3,7 @@
    motion an actor plays as the motion's listed frames pass. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "gamedecl.h"
 
@@ -22,7 +23,7 @@ typedef struct {
     s16 unk520;                 /* 0x520 */
     u8 pad522[0x54F - 0x522];
     u8 unk54F;                  /* 0x54F */
-    u8 pad550[0xCA8 - 0x550];
+    u8 pad550[CHR(0xCA8) - CHR(0x550)];
     u16 unkCA8;                 /* 0xCA8: the weapon in hand */
 } MotionActor;
 

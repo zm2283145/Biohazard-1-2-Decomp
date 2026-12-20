@@ -7,7 +7,7 @@
 
 /* The members of an actor that object.h does not name yet. */
 typedef struct {
-    u8 pad0[0xCB0];
+    u8 pad0[CHR(0xCB0)];
     u8 unkCB0;
 } ObjectView;
 extern u32 D_0023BE14;

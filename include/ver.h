@@ -13,4 +13,12 @@
 #define VER(f1, f2) (f1)
 #endif
 
+/* A File 1 offset into a character (Character, Npc) as the build has it. SLES_515.89 (VERSION_F1_PAL) uses File 2's
+   layout there: 0x18 more after 0xB1C, and 8 fewer again from 0xBE8 (person_fields.h, PAL_CHARACTER). */
+#if defined(VERSION_F1_PAL)
+#define CHR(o) ((o) <= 0xB1C ? (o) : (o) < 0xBE8 ? (o) + 0x18 : (o) + 0x10)
+#else
+#define CHR(o) (o)
+#endif
+
 #endif

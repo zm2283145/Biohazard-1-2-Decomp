@@ -81,7 +81,7 @@ typedef struct {
 typedef struct {
     u8 pad0[0xAA8];
     f32 unkAA8;
-    u8 padAAC[0xB99 - 0xAAC];
+    u8 padAAC[CHR(0xB99) - CHR(0xAAC)];
     u8 unkB99;
     u8 unkB9A;
     u8 padB9B[0xBBE - 0xB9B];
@@ -100,7 +100,7 @@ f32 plFCVFcurveInterpolateHermite(f32 t, f32 p0, f32 t0, f32 m0, f32 p1, f32 t1,
 
 /* The alignment target of an actor, which object.h does not name yet. */
 typedef struct {
-    u8 pad0[0xC34];
+    u8 pad0[CHR(0xC34)];
     f32 target[3];
     u8 padC40[0xC4C - 0xC40];
     s16 targetYaw;
@@ -183,17 +183,17 @@ void Effect_ResetScaleAndColour(Obj250L *e, s16 model);
 /* One member of each player's 0x10E0-byte record, as an array over the players. */
 typedef struct {
     u16 v;
-    u8 pad[0x10DE];
+    u8 pad[CHR(0x10DE)];
 } SlotHalf;
 
 typedef struct {
     u8 v;
-    u8 pad[0x10DF];
+    u8 pad[CHR(0x10DF)];
 } SlotByte;
 
 typedef struct {
     s32 v;
-    u8 pad[0x10DC];
+    u8 pad[CHR(0x10DC)];
 } SlotValue;
 
 extern SlotHalf D_00476FB2[];

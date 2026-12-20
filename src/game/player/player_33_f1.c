@@ -6,7 +6,7 @@
 #include "thing.h"
 
 typedef struct {
-    u8 pad[0xFB7];
+    u8 pad[CHR(0xFB7)];
     u8 mode;
     s8 sub;
     u8 padFB9[0xFCC - 0xFB9];

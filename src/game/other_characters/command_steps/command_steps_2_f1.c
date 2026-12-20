@@ -20,11 +20,11 @@ void Npc_StepRoom8DemoExit(Npc *n);
 void Npc_StepRoom11Patrol(Npc *n);
 
 typedef struct {
-    u8 pad[0xBA0];
+    u8 pad[CHR(0xBA0)];
     s32 bits;        /* 0xBA0 */
     u8 padBA4[0xBB4 - 0xBA4];
     u16 unkBB4;
-    u8 padBB6[0xFB7 - 0xBB6];
+    u8 padBB6[CHR(0xFB7) - CHR(0xBB6)];
     u8 mode;
     s8 sub;
     u8 padFB9[0xFCC - 0xFB9];

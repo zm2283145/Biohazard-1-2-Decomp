@@ -18,7 +18,7 @@ s32 tick_actor_related_record_retry_sequence_candidate(Npc *n, u8 *c);
 s32 publish_zero_actor_transition_payload_candidate(u8 id);
 s32 pack_actor_transition_selector_message_and_update_local_record_mirror_candidate(Npc *n, s32 a);
 typedef struct {
-    u8 pad[0xFB7];
+    u8 pad[CHR(0xFB7)];
     u8 held;
     s8 heldB;
     u8 pad2[0xFD2 - 0xFB9];
@@ -37,9 +37,9 @@ typedef struct {
     f32 pos[3];             /* 0x038 */
     u8 pad44[0x92 - 0x44];
     s16 yaw;                /* 0x092 */
-    u8 pad94[0xBA0 - 0x94];
+    u8 pad94[CHR(0xBA0) - CHR(0x94)];
     s32 flags;              /* 0xBA0: bit 19 keeps it from changing motion */
-    u8 padBA4[0xFB7 - 0xBA4];
+    u8 padBA4[CHR(0xFB7) - CHR(0xBA4)];
     u8 motion;              /* 0xFB7 */
     u8 unkFB8;              /* 0xFB8 */
     u8 padFB9[0xFCC - 0xFB9];

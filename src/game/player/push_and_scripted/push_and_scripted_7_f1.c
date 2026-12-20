@@ -26,7 +26,7 @@ extern u8 D_006DC320[];
 extern f32 D_00239DDC;
 
 typedef struct {
-    u8 pad00[0xFCF];
+    u8 pad00[CHR(0xFCF)];
     s8 unkFCF;
 } PartnerView;
 

@@ -3,6 +3,7 @@
    is under NON_MATCHING with the line on what differs; the original assembly still builds. */
 
 #include "common.h"
+#include "ver.h"
 #include "savedtarget.h"
 #include "object.h"
 #include "gamedecl.h"
@@ -17,9 +18,9 @@ typedef struct {
     f32 pos[3];             /* 0x038 */
     u8 pad44[0x92 - 0x44];
     s16 yaw;                /* 0x092 */
-    u8 pad94[0xBA0 - 0x94];
+    u8 pad94[CHR(0xBA0) - CHR(0x94)];
     s32 flags;              /* 0xBA0: bit 19 keeps it from changing motion */
-    u8 padBA4[0xFB7 - 0xBA4];
+    u8 padBA4[CHR(0xFB7) - CHR(0xBA4)];
     u8 motion;              /* 0xFB7 */
     u8 unkFB8;              /* 0xFB8 */
     u8 padFB9[0xFCC - 0xFB9];
