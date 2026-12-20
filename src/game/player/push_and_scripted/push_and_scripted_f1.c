@@ -150,3 +150,74 @@ s32 arbitrate_shared_object(DrawObjFull *o) {
     }
     return 0;
 }
+
+/* Joins a push of a shared room object: an actor without an object stands again in motion 0x2050, one whose flags
+   word (0xF80) lacks bit 0 goes to step 0xB1. When another player already pushes the same object it follows that
+   player's step 0xB2 or goes to 0xB1; otherwise the side it stands on picks step 0xB2 (and it holds the object),
+   0xB0 or 0xB1. Returns 1 when it started an action.
+   File 1 only. */
+s32 Char_JoinSharedObjectPush(DrawObjFull *o) {
+    u8 i;
+    u8 id = ((ObjectView *)o)->unkCB0;
+
+    if (id == 0) {
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+        return 1;
+    }
+    if (!(FIELD(o, u32, 0xF80) & 1)) {
+        StartObjectAction(o, 0xB1);
+        return 1;
+    }
+    for (i = 0; i < D_0023BE14; i++) {
+        if (o->kind != i) {
+            if ((gPlayers[i].status & 0x04000000) && id == ((ObjectView *)&gPlayers[i])->unkCB0) {
+                {
+                    /* match: the other actor's step byte as an array of its own, so it is re-read after the store */
+                    u8 (*steps)[0x10E0] = (u8 (*)[0x10E0])((u8 *)gPlayers + 9);
+
+                    switch (steps[i][0]) {
+                    case 0xB2:
+                        o->act[0] = 1;
+                        o->act[1] = steps[i][0];
+                        o->act[2] = 0;
+                        o->act[3] = 0;
+                        Char_SaveStart(o);
+                        return 1;
+                    }
+                }
+                if (gPlayers[i].motionKind != 8) {
+                    StartObjectAction(o, 0xB1);
+                    return 1;
+                }
+                return 0;
+            }
+        }
+    }
+    switch (classify_actor_room_grid_object_direction_interaction_candidate(id, o)) {
+    case 0:
+        o->status |= 0x04000000;
+        StartObjectAction(o, 0xB2);
+        return 1;
+    case 1:
+        StartObjectAction(o, 0xB0);
+        return 1;
+    case 2:
+        StartObjectAction(o, 0xB1);
+        return 1;
+    case 3:
+        StartObjectAction(o, 0xB1);
+        return 1;
+    case 4:
+        StartObjectAction(o, 0xB1);
+        return 1;
+    }
+    return 0;
+}

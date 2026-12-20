@@ -82,7 +82,7 @@ void Dog_Update(Thing *t) {
     } else {
         memset(dog->vel, 0, sizeof(dog->vel));
     }
-    func_005D9380(t);
+    Dog_PitchToSlope(t);
     enqueue_work_pointer_with_tags2_7(t);
     Enemy_RunKnockbacks(t, D_006DA968, dog->slots);
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);

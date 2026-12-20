@@ -533,6 +533,92 @@ void Job_FollowRoomCounterWithTwoTasks(CounterJob *job) {
         break;
     }
 }
+
+void animate_y_translation_child_and_set_selector_scenario_flag_candidate(void *t);
+void *Effect_Spawn(void *m, void *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
+void Effect_SetTint(void *p, f32 r, f32 g, f32 b);
+void Effect_UpdateSimple(void *e);
+extern f32 D_00239D64;
+extern f32 D_00239CF0;
+extern f32 D_00239D7C;
+extern u8 D_006D5F00[];
+extern u8 D_006D5F0C[];
+
+/* Starts a child that lowers a room model. With scenario flag 0x10000000 (counter slot 0xB) or 0x40000000 (slot
+   0xC) set, it wakes the child as kind 0x7D or 0x7F one time in 16, and moves on either way; then on flag 0x20000000
+   or 0x80000000 spawns a tinted effect 0x61 at one of two spots; when the child is done it sets its event flag and
+   ends.
+   File 1 only. */
+void Job_DropRoomModelByChance(CounterJob *job) {
+    CounterData *d = &job->d;
+    CounterChild *child;
+    void *e;
+    s16 r;
+
+    switch (job->step) {
+    case 0:
+        job->step++;
+        d->children = 0;
+        d->started = 0;
+        d->last = gRoomCounters[d->row][d->col];
+        if ((child = create_callback_task(job, animate_y_translation_child_and_set_selector_scenario_flag_candidate)) != NULL) {
+            child->resource = resolve_resource_byte_id_table32(d->firstResource);
+            d->child[0] = child;
+            d->children++;
+        }
+        break;
+    case 1:
+        if (((Job *)job)->args[4] == 0xB) {
+            if (*(u32 *)0x48AD9C & 0x10000000) {
+                r = random_number(1) % 16;
+                if (r == 1) {
+                    job->step++;
+                    child = d->child[0];
+                    child->wake = 1;
+                    child->kind = 0x7D;
+                } else {
+                    job->step++;
+                }
+                break;
+            }
+        }
+        if (((Job *)job)->args[4] == 0xC) {
+            if (*(u32 *)0x48AD9C & 0x40000000) {
+                r = random_number(1) % 16;
+                if (r == 1) {
+                    job->step++;
+                    child = d->child[0];
+                    child->wake = 1;
+                    child->kind = 0x7F;
+                } else {
+                    job->step++;
+                }
+            }
+        }
+        break;
+    case 2:
+        if (*(u32 *)0x48AD9C & 0x20000000) {
+            job->step++;
+            e = Effect_Spawn(NULL, D_006D5F00, 2, 0x61, 0, 0x1A1D3, Effect_UpdateSimple);
+            if (e != NULL) {
+                Effect_SetTint(e, D_00239D64, D_00239CF0, D_00239D7C);
+            }
+        } else if (*(u32 *)0x48AD9C & 0x80000000) {
+            job->step++;
+            e = Effect_Spawn(NULL, D_006D5F0C, 2, 0x61, 0, 0x1A1D3, Effect_UpdateSimple);
+            if (e != NULL) {
+                Effect_SetTint(e, D_00239D64, D_00239CF0, D_00239D7C);
+            }
+        }
+        break;
+    case 3:
+        if (job->busy == 0) {
+            EvFlag_PutAsOurs(d->flag, 1);
+            Job_Clear(job);
+        }
+        break;
+    }
+}
 #endif
 #ifdef NON_MATCHING /* draft, same behaviour: the flag blocks and compare chain match with -O3,p, which pads case
    labels the original does not pad; the unpadded 3.0.1b103 gets the labels but copies `forward` another way */

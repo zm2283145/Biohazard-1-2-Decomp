@@ -195,7 +195,7 @@ Shot_StepDropBelowFloor = 0x00553CE0; // type:func
 spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work = 0x00553EA0; // type:func
 func_00554740 = 0x00554470; // type:func
 func_00554810 = 0x00554540; // type:func
-func_005549B0 = 0x005546E0; // type:func
+Effect_UpdateModelWork = 0x005546E0; // type:func
 // src: BEHAVIOUR calls Effect_UpdateOnJoint and moves to step 3 when it returns nonzero
 JointEffect_UpdateParts = 0x005549F0; // type:func
 release_room_gated_effect_resources = 0x00554A20; // type:func guess
@@ -1154,7 +1154,7 @@ Dog_TakeHit = 0x005DE850; // type:func guess
 Dog_ChangeMotion = 0x005DECC0; // type:func
 // src: BEHAVIOUR starts the motion of a dog that has just been set up
 Dog_StartSetupMotion = 0x005DEDF0; // type:func
-func_005D9380 = 0x005DEF10; // type:func
+Dog_PitchToSlope = 0x005DEF10; // type:func
 // src: BEHAVIOUR puts its upper body straight
 Dog_StraightenUpperBody = 0x005DF230; // type:func
 select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate = 0x005DF250; // type:func

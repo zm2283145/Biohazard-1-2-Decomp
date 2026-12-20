@@ -545,6 +545,72 @@ s32 Hit_ComputeDamage(ContactActor *attacker, ContactActor *victim,
     return result;
 }
 
+extern s16 D_007074B0[];
+
+/* As Hit_ComputeDamage, for the attackers whose table is the flat D_007074B0 (by hit code and distance band, no
+   per-kind table). A record from 200 on gives its own power unscaled.
+   File 1 only. */
+s32 Hit_ComputeDamageFromFlatTable(ContactActor *attacker, ContactActor *victim,
+                                                                ContactRecord *rec, u8 *reactionOut, f32 scale) {
+    f32 dist;
+    f32 value;
+    s16 band;
+    s16 percent;
+    s16 damage;
+    s32 result;
+    s16 *entry;
+    u8 code = rec->code;
+
+    if (code >= 200) {
+        *reactionOut = rec->reaction;
+        return rec->power;
+    }
+    if (code > 0x7F) {
+        *reactionOut = 0;
+        return 0;
+    }
+    dist = flvecCalcDistance(attacker->pos, victim->pos);
+    if (dist < 200.0f) {
+        band = 0;
+    } else if (dist < 600.0f) {
+        band = 1;
+    } else {
+        band = 2;
+    }
+    entry = &D_007074B0[(band + rec->code * 3) * 2];
+    percent = entry[0];
+    *reactionOut = entry[1];
+    {
+        s16 basePercent = D_00700090[rec->code];
+
+        damage = basePercent * percent / 100;
+    }
+    if (victim->type == 0 && victim->character == 1) {
+        u8 c = rec->code;
+        switch (c) {
+        case 0x22:
+        case 0x23:
+        case 0x26:
+        case 0x27:
+        case 0x29:
+        case 0x2A:
+        case 0x35:
+        case 0x36:
+        case 0x37:
+            damage = 1.5f * damage;
+            break;
+        }
+    }
+    value = (f32)damage * victim->damageScale;
+    value *= scale;
+    value = value < (f32)-0x7FFF ? (f32)-0x7FFF : (value > (f32)0x7FFF ? (f32)0x7FFF : value);
+    result = (s16)value;
+    if (!(scale <= 1.0f) && *reactionOut < 2) {
+        (*reactionOut)++;
+    }
+    return result;
+}
+
 /* A thrown pose effect (a pose work record) as its flight task sees it. */
 typedef struct {
     u8 pad0[5];

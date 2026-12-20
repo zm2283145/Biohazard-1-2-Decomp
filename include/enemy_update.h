@@ -52,7 +52,7 @@ u8 *encode_float_xyz(f32 *v, u8 *p, s8 bit, s8 *end);
 /* from (no definition in the source: not decompiled yet) */
 void choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate(Thing *t);
 s32 Dog_TakeHit(Thing *t);
-void func_005D9380(Thing *t);
+void Dog_PitchToSlope(Thing *t);
 void GMutant_WalkAlongRoute(Thing *t);
 void GMutant_ChaseAlongRoute(Thing *t);
 void func_006EC7E0(Thing *t, EnemySet *set);

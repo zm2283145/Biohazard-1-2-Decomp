@@ -16,7 +16,7 @@ u32 D_007173F0[4] = {
 };
 
 u32 D_006D5680[4] = {
-    (u32)init_model_bound_effect, (u32)func_005549B0,
+    (u32)init_model_bound_effect, (u32)Effect_UpdateModelWork,
     (u32)JointEffect_UpdateParts,
     (u32)release_room_gated_effect_resources,
 };

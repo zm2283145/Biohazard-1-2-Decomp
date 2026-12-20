@@ -235,7 +235,7 @@ game	00554600	79	create_three_model_works	C	620B70 554740 5A8160
 game	00554740	49	func_00554740	C	621600 560400 620C50
 game	00554810	17	func_00554810	C	554D20
 game	00554860	83	init_model_bound_effect	C	
-game	005549B0	194	func_005549B0	left	620B70 554740 554DB0 554CF0 5A8160 622960
+game	005549B0	194	Effect_UpdateModelWork	C	620B70 554740 554DB0 554CF0 5A8160 622960
 game	00554CC0	12	JointEffect_UpdateParts	C	554DB0
 game	00554CF0	11	release_room_gated_effect_resources	C	621540 620530
 game	00554D20	33	JointEffect_FadeOutWhenOwnerGone	C	
@@ -539,7 +539,7 @@ game	005707A0	2	motion_event_callback_5a0b80_no_op	C
 game	005707B0	2	motion_event_callback_5a0b90_no_op	C	
 game	005707C0	33	dispatch_scenario_task_by_session_owner	C	
 game	00570850	67	consume_position_trigger_task_after_fifty_entity_scan_candidate	C	5AC010 5403E0 588E30
-game	00570960	196	func_00570960	left	543800 551690 5405F0 5403E0 588E30
+game	00570960	196	Task_MoveFourRoomPartsWithGridBit	C	543800 551690 5405F0 5403E0 588E30
 game	00570C70	217	Task_ShakeRoomPartByCounter	C	543800 551690 588E30 5A79E0 5403E0
 game	00570FE0	132	Task_TurnRoomPartByCounter	C	543800 551690 5403E0 588E30
 game	005711F0	181	Job_WatchRoomCounterWithBurstsA	left	5403E0 5ADE70 588E30
@@ -574,7 +574,7 @@ game	00572ED0	145	Job_FollowRoomCounterWithTwoTasks	C	543800 551690 5403E0 588E3
 game	00573120	745	Job_RunLightPuzzleB	C	5A7AF0 5A7AB0 551690 5A79E0 574C00 574ED0 574F30 574C10 5405F0 5403E0 588E30
 game	00573CD0	66	periodically_signal_callback605100_child	C	543800 551690 588E30
 game	00573DE0	86	consume_session_flag_with_one_in_sixteen_audio_response_candidate	C	5405F0 588E30
-game	00573F40	179	func_00573F40	left	543800 551690 620DB0 621770 5403E0 588E30
+game	00573F40	179	Job_DropRoomModelByChance	C	543800 551690 620DB0 621770 5403E0 588E30
 game	00574210	498	Job_RunDialLock	C	589C90 551690 5A79E0 574C40 574ED0 574F30 574C10 5405F0 5403E0 588E30
 game	005749E0	49	sequence_audio35_36_after_flag2000_with_twenty_tick_gap_candidate	C	588E30
 game	00574AB0	36	Job_FadeRoomModelsByEvent	C	5AF5A0 588E30
@@ -638,7 +638,7 @@ game	005780F0	24	Enemy_HasTouchedCharacter	C	631920
 game	00578150	64	configure_all_animation_tracks_from_category_motion_descriptor_candidate	C	55B6D0
 game	00578250	44	Enemy_StartMotionOnTrack	C	55B6D0
 game	00578300	172	Hit_ComputeDamage	C	
-game	005785B0	154	compute_flat_table_distance_scaled_contact_value_candidate	left	
+game	005785B0	154	Hit_ComputeDamageFromFlatTable	C	
 game	00578820	11	read_category_resource_float_at_bba_index	C	
 game	00578850	47	clear_entity_control_and_assign_category_reset_code_candidate	C	
 game	00578910	99	EnemySet_ApplyToEnemy	C	578850
@@ -1244,7 +1244,7 @@ game	005AD5B0	181	spawn_actor_effect_c6_with_random_mode_count_candidate	left	62
 game	005AD890	106	tick_signed_byte_counter_and_emit_actor_node_effect69_candidate	C	620DB0
 game	005ADA40	54	spawn_scaled_effect_by_table	C	620DB0
 game	005ADB20	29	spawn_effect41_at_actor_node_xz_and_actor_height_candidate	C	620DB0
-game	005ADBA0	178	func_005ADBA0	left	620DA0 621770 620DB0 620B70 621600
+game	005ADBA0	178	Effect_SpawnBurst72To75	C	620DA0 621770 620DB0 620B70 621600
 game	005ADE70	241	spawn_table_counted_directional_type19_effect_burst_candidate	left	620B70 621600 620DA0
 game	005AE240	18	Effect_Spawn62AtPoint	C	620DB0
 game	005AE290	32	spawn_yaw_effect5c_then_selector5_directional_burst_candidate	C	620DA0 5ADE70
@@ -1698,7 +1698,7 @@ game	005D4430	98	Dog_Update	C	579A40 60EB00 5D8920 5D8780 576690 5D8BD0 5D9380 6
 game	005D45C0	121	Dog_Setup	C	5D98C0 5D8780 5D8E20
 game	005D47B0	45	Dog_RunMoveAction	C	604750 604000 5AD890
 game	005D4870	73	Dog_MoveStep0	C	5D8D50 55C4E0 55C030 5D7CB0 604000 5D7D60 5D98E0
-game	005D49A0	180	func_005D49A0	left	5D8D50 55C4E0 55C030 5D7CB0 604000 5D7D60 5D8FF0 5D98E0
+game	005D49A0	180	Dog_MoveStep1	C	5D8D50 55C4E0 55C030 5D7CB0 604000 5D7D60 5D8FF0 5D98E0
 game	005D4C70	34	Dog_MoveStep2	C	5D8D50 55C030 5D8650
 game	005D4D00	34	Dog_MoveStep3	C	5D8D50 55C4E0 55C030 5D8060
 game	005D4D90	89	Dog_ChaseStep	C	5D8D50 55C4E0 5D8060 579740 6034E0 55C030 5D98E0
@@ -1754,12 +1754,12 @@ game	005D8E20	27	Dog_StartSetupMotion	C	578150 55C4E0
 game	005D8E90	85	Dog_IsPathBlocked	C	549860
 game	005D8FF0	103	Dog_CountWallTurnFrames	C	5494C0
 game	005D9190	123	Dog_StartWallTurn	C	5494C0 5D8D50 55C4E0
-game	005D9380	192	func_005D9380	left	5E5B40
+game	005D9380	192	Dog_PitchToSlope	C	5E5B40
 game	005D9680	70	Dog_ClassifyFloorAhead	C	5E5B40
 game	005D97A0	70	Dog_IsDropAheadTowardTarget	C	5796E0 5E5B40
 game	005D98C0	7	Dog_StraightenUpperBody	C	
 game	005D98E0	358	select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate	left	5D9E80 5D98C0
-game	005D9E80	183	func_005D9E80	left	
+game	005D9E80	183	Dog_StepHeadTrack	C	
 game	005DA160	48	Dog_StartJumpTimer	C	
 game	005DA220	27	Dog_StartTurnToTargetSide	C	5D8D50 55C4E0
 game	005DA290	19	Dog_StartTurnToTarget	C	5D8D50
@@ -2101,7 +2101,7 @@ game	005F73F0	223	route_shared_room_object_flag_owner_and_phase3_direction_candi
 game	005F7770	2	func_005F7770	C	
 game	005F7780	2	func_005F7780	C	
 game	005F7790	86	arbitrate_shared_object	C	635920 5A4490 55C4E0
-game	005F78F0	180	func_005F78F0	left	635920 5A4490 55C4E0 67E360
+game	005F78F0	180	Char_JoinSharedObjectPush	C	635920 5A4490 55C4E0 67E360
 game	005F7BC0	53	roll_gauge_boost_or_reset	C	61D9A0 540080
 game	005F7CA0	15	actor_category_zero_transition_predicate_candidate_005F7CA0	C	61D9A0
 game	005F7CE0	15	actor_category_zero_transition_predicate_candidate_005F7CE0	C	61D9A0
@@ -4549,7 +4549,7 @@ game	006D3B60	155	func_006D3B60	left	6D4380 6D2B30 55C520 6D36F0
 game	006D3DD0	106	Scr_PickRangeAction	C	6D4380
 game	006D3F80	45	func_006D3F80	C	6035C0
 game	006D4040	10	func_006D4040	C	579740
-game	006D4070	174	func_006D4070	left	60EF30 603260 605D80 6352F0 6057B0 60F0C0 6D4410 5777B0 6352B0 5403E0 6D4330
+game	006D4070	174	Thanatos_TakeHitB	C	60EF30 603260 605D80 6352F0 6057B0 60F0C0 6D4410 5777B0 6352B0 5403E0 6D4330
 game	006D4330	19	func_006D4330	C	
 game	006D4380	36	func_006D4380	C	60EF30
 game	006D4410	28	func_006D4410	C	

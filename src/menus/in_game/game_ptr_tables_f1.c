@@ -40,7 +40,7 @@ u32 D_006D50F0[84] = {
 };
 
 u32 D_006D5680[4] = {
-    (u32)init_model_bound_effect, (u32)func_005549B0,
+    (u32)init_model_bound_effect, (u32)Effect_UpdateModelWork,
     (u32)JointEffect_UpdateParts,
     (u32)release_room_gated_effect_resources,
 };
@@ -51,8 +51,8 @@ u32 D_006D5C30[4] = {
 };
 
 u32 D_006D5CD0[24] = {
-    (u32)consume_position_trigger_task_after_fifty_entity_scan_candidate, (u32)func_00570960,
-    (u32)func_00570960, (u32)Task_ShakeRoomPartByCounter, (u32)Task_TurnRoomPartByCounter,
+    (u32)consume_position_trigger_task_after_fifty_entity_scan_candidate, (u32)Task_MoveFourRoomPartsWithGridBit,
+    (u32)Task_MoveFourRoomPartsWithGridBit, (u32)Task_ShakeRoomPartByCounter, (u32)Task_TurnRoomPartByCounter,
     (u32)Job_WatchRoomCounterWithBurstsA, (u32)InteractionJob_Run,
     (u32)refresh_session_flag, (u32)Job_SpawnPoseShot,
     (u32)Job_SpawnListedEffects,
@@ -64,7 +64,7 @@ u32 D_006D5CD0[24] = {
     (u32)Job_FollowRoomCounterWithTwoTasks,
     (u32)Job_RunLightPuzzleB,
     (u32)periodically_signal_callback605100_child,
-    (u32)consume_session_flag_with_one_in_sixteen_audio_response_candidate, (u32)func_00573F40,
+    (u32)consume_session_flag_with_one_in_sixteen_audio_response_candidate, (u32)Job_DropRoomModelByChance,
     (u32)Job_RunDialLock,
     (u32)sequence_audio35_36_after_flag2000_with_twenty_tick_gap_candidate, (u32)Job_FadeRoomModelsByEvent,
 };
@@ -436,7 +436,7 @@ u32 D_006DDB30[264] = {
     (u32)route_room_object_request_count_and_direction_states_candidate,
     (u32)route_shared_room_object_flag_owner_and_phase3_direction_candidate, (u32)func_005F7770,
     (u32)func_005F7780, (u32)arbitrate_shared_object, (u32)Char_StepAlwaysZero,
-    (u32)func_005F78F0, (u32)route_reciprocal_related_actor_control_states98_througha1_b5_dd_candidate,
+    (u32)Char_JoinSharedObjectPush, (u32)route_reciprocal_related_actor_control_states98_througha1_b5_dd_candidate,
     (u32)roll_gauge_boost_or_reset, (u32)actor_category_zero_transition_predicate_candidate_005F7CA0,
     (u32)actor_category_zero_transition_predicate_candidate_005F7D20, (u32)func_00558920,
     (u32)interrupt_metric_state_to_bc, (u32)enter_primary_one_state_bc, (u32)func_00558A40,
@@ -1026,10 +1026,6 @@ u32 D_007097E0[12] = {
 
 u32 D_00709980[8] = {
     0x00565E18U, 0x00565F48U, 0x00565FA0U, 0x00565F8CU, 0x00565FB0U, 0x00565FF4U, 0x00565F68U, 0x00000000U,
-};
-
-u32 D_007099C0[8] = {
-    0x005709BCU, 0x00570A84U, 0x00570B08U, 0x00570BA4U, 0x00570BE0U, 0x00570C14U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_00709A90[12] = {

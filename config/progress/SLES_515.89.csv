@@ -1666,7 +1666,7 @@ address,size,name,source
 0x5be2e0,496,,
 0x5be4d0,192,,
 0x5be590,292,Dog_MoveStep0,src/game/enemies/dog/dog_action_dispatchers.c
-0x5be6c0,736,,
+0x5be6c0,724,Dog_MoveStep1,src/game/enemies/dog/dog_f1.c
 0x5be9a0,136,Dog_MoveStep2,src/game/enemies/dog/dog.c
 0x5bea30,136,Dog_MoveStep3,src/game/enemies/dog/dog.c
 0x5beac0,356,Dog_ChaseStep,src/game/enemies/dog/dog_f1.c

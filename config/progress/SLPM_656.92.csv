@@ -6189,7 +6189,7 @@ game,create_three_model_works,0x554330,316,shared,src/game/not_sorted_yet/not_so
 game,func_00554740,0x554470,196,shared,src/game/not_sorted_yet/not_sorted_yet_17.c,False,False,True
 game,func_00554810,0x554540,68,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,init_model_bound_effect,0x554590,332,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
-game,func_005549B0,0x5546e0,776,original,,False,False,True
+game,Effect_UpdateModelWork,0x5546e0,776,original,,False,False,True
 game,JointEffect_UpdateParts,0x5549f0,48,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,release_room_gated_effect_resources,0x554a20,44,shared,src/game/not_sorted_yet/not_sorted_yet_16.c,False,False,True
 game,JointEffect_FadeOutWhenOwnerGone,0x554a50,132,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
@@ -7679,7 +7679,7 @@ game,Dog_MoveByMotionStep,0x5deaf0,464,original,,False,False,True
 game,Dog_ChangeMotion,0x5decc0,300,version,src/game/enemies/dog/dog_change_motion_f2.c,True,False,True
 game,Dog_StartSetupMotion,0x5dedf0,108,version,src/game/enemies/dog/dog_update_f2.c,True,False,True
 game,Dog_IsPathBlockedF2,0x5dee60,176,version,src/game/enemies/dog/dog_f2.c,False,False,True
-game,func_005D9380,0x5def10,792,original,,False,False,True
+game,Dog_PitchToSlope,0x5def10,792,original,,False,False,True
 game,Dog_StraightenUpperBody,0x5df230,28,shared,src/game/enemies/dog/dog_motion_and_actions.c,False,False,True
 game,select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate,0x5df250,1432,original,,False,False,True
 game,func_005D9E80,0x5df7f0,732,original,,False,False,True

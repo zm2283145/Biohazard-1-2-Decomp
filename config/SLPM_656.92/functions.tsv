@@ -227,7 +227,7 @@ game	00554330	79	create_three_model_works	C	626F40 554470 5A9690
 game	00554470	49	func_00554740	C	6279E0 564530 627020
 game	00554540	17	func_00554810	C	554A50
 game	00554590	83	init_model_bound_effect	C	
-game	005546E0	194	func_005549B0	left	626F40 554470 554AE0 554A20 5A9690 628A00
+game	005546E0	194	Effect_UpdateModelWork	left	626F40 554470 554AE0 554A20 5A9690 628A00
 game	005549F0	12	JointEffect_UpdateParts	C	554AE0
 game	00554A20	11	release_room_gated_effect_resources	C	627920 626970
 game	00554A50	33	JointEffect_FadeOutWhenOwnerGone	C	
@@ -1717,7 +1717,7 @@ game	005DEAF0	116	Dog_MoveByMotionStep	left
 game	005DECC0	75	Dog_ChangeMotion	C	55EFF0 57CC60 55EB00
 game	005DEDF0	27	Dog_StartSetupMotion	C	57CC60 55EFB0
 game	005DEE60	44	Dog_IsPathBlockedF2	C	549A00
-game	005DEF10	198	func_005D9380	left	5F2B60
+game	005DEF10	198	Dog_PitchToSlope	left	5F2B60
 game	005DF230	7	Dog_StraightenUpperBody	C	
 game	005DF250	358	select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate	left	5DF7F0 5DF230
 game	005DF7F0	183	func_005D9E80	left	

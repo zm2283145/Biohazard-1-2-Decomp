@@ -1686,6 +1686,8 @@ motion_event_callback_5a0b90_no_op = 0x005707B0; // type:func
 dispatch_scenario_task_by_session_owner = 0x005707C0; // type:func guess
 // src: COMMUNITY unverified community label (probable)
 consume_position_trigger_task_after_fifty_entity_scan_candidate = 0x00570850; // type:func
+// src: BEHAVIOUR moves four room parts, holding a player flag and a grid bit along the way
+Task_MoveFourRoomPartsWithGridBit = 0x00570960; // type:func
 // src: BEHAVIOUR follows one counter of the room table with one child that moves a room model; sets an event flag 34 frames after the counter is gone
 Task_ShakeRoomPartByCounter = 0x00570C70; // type:func
 // src: BEHAVIOUR follows a counter that two event flags can clear, starts a child that turns a room model, tells it each change with a sound, sets an event flag when the child has finished
@@ -1738,6 +1740,8 @@ CameraJob_Finish = 0x00572BF0; // type:func
 Job_RandomizeEightFlags = 0x00572CB0; // type:func
 // src: BEHAVIOUR starts two child tasks, wakes them when the counter changes, sets its event flag when they are done
 Job_FollowRoomCounterWithTwoTasks = 0x00572ED0; // type:func
+// src: BEHAVIOUR job that by chance wakes a child lowering a room model, then spawns an effect on a scenario flag
+Job_DropRoomModelByChance = 0x00573F40; // type:func
 // src: BEHAVIOUR the 4x4 light puzzle with other start patterns, toggle masks and event flags
 Job_RunLightPuzzleB = 0x00573120; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -1853,8 +1857,8 @@ configure_all_animation_tracks_from_category_motion_descriptor_candidate = 0x005
 Enemy_StartMotionOnTrack = 0x00578250; // type:func
 // src: BEHAVIOUR damage from the hit record's power, the distance band between attacker and victim and a table percent; reaction class 0 to 2
 Hit_ComputeDamage = 0x00578300; // type:func
-// src: COMMUNITY unverified community label (probable)
-compute_flat_table_distance_scaled_contact_value_candidate = 0x005785B0; // type:func
+// src: BEHAVIOUR a hit's damage and reaction class from the flat table D_007074B0, as Hit_ComputeDamage
+Hit_ComputeDamageFromFlatTable = 0x005785B0; // type:func
 // src: COMMUNITY unverified community label (probable)
 read_category_resource_float_at_bba_index = 0x00578820; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -2697,6 +2701,8 @@ tick_signed_byte_counter_and_emit_actor_node_effect69_candidate = 0x005AD890; //
 // src: COMMUNITY unverified community label (probable)
 // src: COMMUNITY unverified community label (probable)
 spawn_effect41_at_actor_node_xz_and_actor_height_candidate = 0x005ADB20; // type:func
+// src: BEHAVIOUR bursts effects 0x72 to 0x75 from a bone of an enemy
+Effect_SpawnBurst72To75 = 0x005ADBA0; // type:func
 // src: COMMUNITY unverified community label (probable)
 spawn_table_counted_directional_type19_effect_burst_candidate = 0x005ADE70; // type:func
 // src: BEHAVIOUR Effect_Spawn kind 0xC id 0x62 then sets flag 0x80 in the effect
@@ -3237,6 +3243,8 @@ animate_y_translation_child_and_set_selector_scenario_flag_candidate = 0x005D41D
 Dog_RunMoveAction = 0x005D47B0; // type:func
 // src: BEHAVIOUR step 0 of action 1: idles until the wait ends or a target comes (the community label was tick_actor_6055e0_secondary_zero_wait_and_alternate_motion_candidate)
 Dog_MoveStep0 = 0x005D4870; // type:func
+// src: BEHAVIOUR action 1 step 1 of the dog: walks, turning away from walls, until the wait ends
+Dog_MoveStep1 = 0x005D49A0; // type:func
 // src: BEHAVIOUR step 2 of action 1: plays motion 0x12 and goes on (the community label was tick_actor_6055e0_secondary_two_motion18)
 Dog_MoveStep2 = 0x005D4C70; // type:func
 // src: BEHAVIOUR step 3 of action 1: plays motion 4, then chooses the next action (the community label was tick_actor_6055e0_secondary_three)
@@ -3325,6 +3333,8 @@ Dog_IsPathBlocked = 0x005D8E90; // type:func
 Dog_StraightenUpperBody = 0x005D98C0; // type:func
 // src: COMMUNITY unverified community label (high)
 select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate = 0x005D98E0; // type:func
+// src: BEHAVIOUR steps the dog's head track and turns its neck and head bones
+Dog_StepHeadTrack = 0x005D9E80; // type:func
 // src: BEHAVIOUR starts to turn round to its target (the community label was copy_cached_bearing_step_and_select_twelve_unit_motion_transition_candidate)
 Dog_StartTurnToTarget = 0x005DA290; // type:func
 // src: COMMUNITY unverified community label (high)
@@ -7279,6 +7289,8 @@ Effect_UpdateScatteredFragment = 0x0055F6F0; // type:func
 // src: BEHAVIOUR turns with a side-step motion until the target is ahead or time is up
 GammaHunter_SideStepTurnStep = 0x0057A8C0; // type:func
 init_model_bound_effect = 0x00554860; // type:func guess
+// src: BEHAVIOUR steps a model work: puts out helpers, then fades and rescales the model
+Effect_UpdateModelWork = 0x005549B0; // type:func
 remove_bank_item = 0x005C5C00; // type:func guess
 seed_actor_variant = 0x005DD610; // type:func guess
 // src: BEHAVIOUR step 11 of the move table: glides to the pose another machine sent
@@ -7337,6 +7349,8 @@ Dog_MoveByMotionStep = 0x005D8BD0; // type:func
 Dog_CountWallTurnFrames = 0x005D8FF0; // type:func
 // src: BEHAVIOUR looks 150 ahead for a wall and starts a turn away
 Dog_StartWallTurn = 0x005D9190; // type:func
+// src: BEHAVIOUR pitches the dog to the floor slope ahead
+Dog_PitchToSlope = 0x005D9380; // type:func
 // src: BEHAVIOUR looks at the floor 60 ahead
 Dog_ClassifyFloorAhead = 0x005D9680; // type:func
 // src: BEHAVIOUR whether the floor off toward the target is more than 20 lower
@@ -7395,6 +7409,8 @@ Licker_BuildMatrixAndMove = 0x005F10B0; // type:func guess
 Licker_RestoreStepMotion = 0x005F2DC0; // type:func guess
 dispatch_actor_61c3e0_secondary_motion_sound_crossings_candidate = 0x005F3950; // type:func guess
 arbitrate_shared_object = 0x005F7790; // type:func guess
+// src: BEHAVIOUR joins the push of a shared room object, following another pusher or picking its step by side
+Char_JoinSharedObjectPush = 0x005F78F0; // type:func
 route_actor_by_stick = 0x005F7D70; // type:func guess
 request_sound_crossings_for_fourteen_primary_clip_ids_candidate = 0x00601A10; // type:func guess
 // src: BEHAVIOUR sends gNetMsg to the other players when the enemy is ours to run (enemy_message_send_f1.c)
@@ -8628,6 +8644,8 @@ Npc_DispatchCommandStep = 0x00652910; // type:func
 Eff_PlaySoundCrossHeight = 0x006C7490; // type:func
 // src: BEHAVIOUR picks near or far action triple from D_007093F0 and random wait
 Scr_PickRangeAction = 0x006D3DD0; // type:func
+// src: BEHAVIOUR takes a hit on Thanatos and picks its reaction
+Thanatos_TakeHitB = 0x006D4070; // type:func
 // src: BEHAVIOUR checks whether actor reached matching type-6 lift floor zone
 Zone_CheckLiftFloor = 0x00550F10; // type:func
 // src: BEHAVIOUR steps keyframed vertical camera offset while override mode 5 is active

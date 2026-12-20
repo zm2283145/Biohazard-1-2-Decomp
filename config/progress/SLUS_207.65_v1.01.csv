@@ -632,7 +632,7 @@ address,size,name,source
 0x5a85c0,256,configure_all_animation_tracks_from_category_motion_descriptor_candidate,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x5a86c0,176,Enemy_StartMotionOnTrack,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x5a8770,688,,
-0x5a8a20,624,,
+0x5a8a20,616,Hit_ComputeDamageFromFlatTable,src/game/not_sorted_yet/not_sorted_yet_f1.c
 0x5a8c90,44,read_category_resource_float_at_bba_index,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x5a8cc0,188,clear_entity_control_and_assign_category_reset_code_candidate,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x5a8d80,396,EnemySet_ApplyToEnemy,src/game/not_sorted_yet/not_sorted_yet_f1.c
@@ -1689,7 +1689,7 @@ address,size,name,source
 0x605710,496,,
 0x605900,192,,
 0x6059c0,292,Dog_MoveStep0,src/game/enemies/dog/dog_action_dispatchers.c
-0x605af0,736,,
+0x605af0,724,Dog_MoveStep1,src/game/enemies/dog/dog_f1.c
 0x605dd0,136,Dog_MoveStep2,src/game/enemies/dog/dog.c
 0x605e60,136,Dog_MoveStep3,src/game/enemies/dog/dog.c
 0x605ef0,356,Dog_ChaseStep,src/game/enemies/dog/dog_f1.c
@@ -2090,7 +2090,7 @@ address,size,name,source
 0x628cc0,8,func_005F7770,src/game/player/push_and_scripted/push_and_scripted.c
 0x628cd0,8,func_005F7780,src/game/player/push_and_scripted/push_and_scripted.c
 0x628ce0,348,arbitrate_shared_object,src/game/player/push_and_scripted/push_and_scripted_f1.c
-0x628e40,736,,
+0x628e40,724,Char_JoinSharedObjectPush,src/game/player/push_and_scripted/push_and_scripted_f1.c
 0x629120,212,roll_gauge_boost_or_reset,src/game/player/push_and_scripted/push_and_scripted.c
 0x629200,60,actor_category_zero_transition_predicate_candidate_005F7CA0,src/game/player/push_and_scripted/push_and_scripted.c
 0x629240,60,actor_category_zero_transition_predicate_candidate_005F7CE0,src/game/player/push_and_scripted/push_and_scripted.c
@@ -4516,7 +4516,7 @@ address,size,name,source
 0x706840,96,,
 0x7068a0,352,func_006D3370,src/game/scripts/scripts_6.c
 0x706a00,60,func_006D34D0,src/game/scripts/scripts_11_f1.c
-0x706a40,496,,
+0x706a40,484,func_006D3510,src/game/scripts/scripts_11_f1.c
 0x706c30,288,,
 0x706d50,124,func_006D3800,src/game/scripts/scripts_11_f1.c
 0x706dd0,252,func_006D3880,src/game/scripts/scripts_6.c
@@ -4526,7 +4526,7 @@ address,size,name,source
 0x707360,460,Scr_PickRangeAction,src/game/scripts/scr_pick_range_action.c
 0x707530,208,,
 0x707600,40,func_006D4040,src/game/scripts/scripts_7.c
-0x707630,736,,
+0x707630,724,Thanatos_TakeHitB,src/game/scripts/scripts_7.c
 0x707910,80,func_006D4330,src/game/scripts/scripts_2.c
 0x707960,152,func_006D4380,src/game/scripts/scripts_7.c
 0x707a00,112,func_006D4410,src/game/scripts/scripts_2.c

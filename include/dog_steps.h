@@ -30,7 +30,7 @@ void Dog_RunHiddenAction(Thing *t);
 
 /* Movement. */
 void Dog_MoveStep0(Thing *t);
-void func_005D49A0(Thing *t);
+void Dog_MoveStep1(Thing *t);
 void Dog_MoveStep2(Thing *t);
 void Dog_ChaseStep(Thing *t);
 void tick_actor_6055e0_secondary_five_approach_obstacle_and_reversal_candidate(Thing *t);

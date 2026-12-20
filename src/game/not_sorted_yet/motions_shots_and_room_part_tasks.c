@@ -886,6 +886,86 @@ void Task_MoveFourRoomParts(HandshakeTask *task) {
     }
 }
 
+extern ChildModes D_0023A810;
+extern u32 D_003938E8[];
+
+/* Task_MoveFourRoomParts with the modes D_0023A810, which also holds a player flag while it runs, and sets its room
+   grid's bit (D_003938E8, bit col + 28) between the first and the second acknowledgement. At the end it clears the
+   player flag and, for a task of kind 2, its event flag.
+   File 1 only. */
+void Task_MoveFourRoomPartsWithGridBit(HandshakeTask *task) {
+    ChildModes modes = D_0023A810;
+    s16 i;
+    s16 delay;
+    HandshakeChild *child;
+    HandshakeData *d = &task->data;
+
+    switch (task->step) {
+    case 0:
+        task->step++;
+        d->started = 0;
+        d->acked = 0;
+        delay = gOptionsHalfRate[0] ? 0x78 : 0xF0;
+        for (i = 0; i < 4; i++) {
+            if ((child = create_callback_task(
+                     task, animate_z_translation_child_through_three_parent_acknowledgements_candidate)) != NULL) {
+                child->unk6 = resolve_resource_byte_id_table32((u8)(d->base + i));
+                child->unk4 = modes.mode[i];
+                child->unk12 = delay;
+                d->kids[i] = child;
+                d->started++;
+            }
+        }
+        PlayerFlag_Put(FIELD(d, s32, 4), 1, FIELD(task, u8, 0x100));
+        request_bank2_sound_remapped(NULL, 0x19);
+        break;
+    case 1:
+        if (d->acked == d->started) {
+            task->step++;
+            D_003938E8[0] |= 0x1000 << (FIELD(d, s32, 0xC) + 0x10);
+            for (i = 0; i < 4; i++) {
+                if (d->kids[i] == NULL) {
+                    d->acked++;
+                }
+            }
+        }
+        break;
+    case 2:
+        if (d->acked == d->started * 2) {
+            task->step++;
+            D_003938E8[0] &= ~(0x1000 << (FIELD(d, s32, 0xC) + 0x10));
+            request_bank2_sound_remapped(NULL, 0x1A);
+            for (i = 0; i < 4; i++) {
+                if (d->kids[i] == NULL) {
+                    d->acked++;
+                }
+            }
+        }
+        break;
+    case 3:
+        if (d->acked >= d->started * 3) {
+            task->step++;
+            task->timer = gOptionsHalfRate[0] ? 0x258 : 0x4B0;
+        }
+        break;
+    case 4:
+        if (task->timer == 0) {
+            task->step++;
+            d->flag = 0x78;
+            EvFlag_PutAsOurs(d->flag, 1);
+        }
+        task->timer--;
+        break;
+    case 5:
+        PlayerFlag_Put(FIELD(d, s32, 4), 0, FIELD(task, u8, 0x100));
+        if (FIELD(task, u8, 2) == 2) {
+            EvFlag_PutAsOurs(d->flag, 0);
+        }
+        Job_Clear(task);
+        break;
+    }
+}
+
 /* Runs the four-digit code lock: asks first, lets the player enter the digits, then compares them with one of four
    codes chosen by room flags. The right code sets an event flag; a wrong one or the player being busy ends the
    task.

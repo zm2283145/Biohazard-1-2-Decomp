@@ -325,7 +325,7 @@ void func_00550EC0();
 void Enemy_StepOrDieByHealth();
 void Enemy_TickWaitAsRoomOwner();
 void Enemy_RaiseEventFlagWhenTimeUp();
-void func_005549B0();
+void Effect_UpdateModelWork();
 void func_00554C20();
 s32 func_005582B0();
 s32 func_00558300();

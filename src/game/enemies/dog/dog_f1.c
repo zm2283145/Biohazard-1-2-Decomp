@@ -454,3 +454,196 @@ s32 Dog_StartWallTurn(Thing *t, s16 *turnStep) {
     }
     return 0;
 }
+
+s32 Thing_PickTarget(Thing *t, s32 range);
+
+/* Action 1, step 1: walks with motion 5 (half the wait and then the rest, each lengthened by the motion's unk8 when
+   it was not already playing). It idles once the wait is over at frame 70, chases a target in range, turns away from a
+   wall ahead (step 3), and halfway through the wait turns 180 frames left or right (step 4).
+   File 1 only. */
+/* match: the motion length is added as a short. */
+void Dog_MoveStep1(Thing *t) {
+    s16 turn;
+
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        Dog_ChangeMotion(t, 5, 0.0f);
+        activate_actor_animation_track_banks(t);
+        if (t->motion != 5) {
+            t->timer2 = t->timer1 / 2;
+            t->timer1 += (s16)t->motionTracks[0].unk8;
+            t->timer2 += (s16)t->motionTracks[0].unk8;
+        } else {
+            t->timer2 = t->timer1 / 2;
+        }
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);
+        if (--t->timer1 < 0 && t->motionTracks[0].frame == 70.0f) {
+            Dog_PickIdleStep(t);
+        } else if (Thing_PickTarget(t, 0xFA)) {
+            Dog_StartMoveStep3(t);
+        } else {
+            t->timer3 = Dog_CountWallTurnFrames(t, &turn);
+            if (t->timer3 > 0) {
+                t->act[2] = 3;
+                t->unk9A = turn;
+            } else if (t->timer1 == t->timer2) {
+                t->act[2] = 4;
+            t->timer3 = 180 / gFrameStep;
+            if (t->timer2 & 1) {
+                t->unk9A = gFrameStep * 80;
+            } else {
+                t->unk9A = gFrameStep * -80;
+            }
+            }
+        }
+        break;
+    case 3:
+    case 4:
+        if (--t->timer3 < 0) {
+            t->act[2] = 1;
+        } else {
+            t->rot[1] += t->unk9A;
+        }
+        tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);
+        break;
+    }
+    if (t->act[2] == 3 || t->act[2] == 4) {
+        if (t->unk9A > 0) {
+            select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 2);
+        } else if (t->unk9A < 0) {
+            select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 3);
+        } else {
+            select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 0);
+        }
+    } else {
+        select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate(t, 0);
+    }
+}
+
+/* The head-track members of the dog. */
+typedef struct {
+    u8 pad0[0xD02];
+    s16 trackTimer;     /* 0xD02 */
+    s16 stepX;          /* 0xD04 */
+    s16 stepY;          /* 0xD06 */
+    s16 curX;           /* 0xD08 */
+    s16 curY;           /* 0xD0A */
+} DogTrackView;
+
+extern f32 kTwoPi;
+#define CONV(x) (u16)(s16)(s32)(0.5f + 65536.0f * (x) / 6.2831855f)
+void flCalcTransSISub(FlBone *b, f32 *parent, f32 sx, f32 sy, f32 sz);
+
+/* Clamps the head-track angles to about 34 degrees, steps the current angles toward them over the remaining
+   frames, then turns neck bone 16 by half of them and head bone 17 by all of them on top of their posed rotations.
+   File 1 only. */
+/* match: 2 pi as a literal here, not kTwoPi, for the original's float registers. */
+void Dog_StepHeadTrack(Thing *t, s16 *angles) {
+    DogTrackView *v = (DogTrackView *)t;
+    FlBone **bones;
+
+    if (angles[1] >= 0x1800) {
+        angles[1] = 0x17FF;
+    }
+    if (angles[1] < -0x17FF) {
+        angles[1] = -0x17FF;
+    }
+    if (angles[0] >= 0x1800) {
+        angles[0] = 0x17FF;
+    }
+    if (angles[0] < -0x17FF) {
+        angles[0] = -0x17FF;
+    }
+    if (v->trackTimer == 0) {
+        v->trackTimer = 1;
+    }
+    v->stepX = (angles[0] - v->curX) / v->trackTimer;
+    v->stepY = (angles[1] - v->curY) / v->trackTimer;
+    v->trackTimer--;
+    v->curX += v->stepX;
+    v->curY += v->stepY;
+    angles[0] = v->curX;
+    angles[1] = v->curY;
+    angles[0] = 0;
+    bones = (FlBone **)((Slot1468 *)t->model)->blockTable;
+    func_00340310(angles[0] / 2 + CONV(bones[16]->cur[1][0]), angles[1] / 2 + CONV(bones[16]->cur[1][1]),
+                  CONV(bones[16]->cur[1][2]), (Mat44 *)bones[16]->local);
+    flCalcTransSISub(bones[16], (f32 *)bones[5], bones[5]->cur[0][0], bones[5]->cur[0][1], bones[5]->cur[0][2]);
+    func_00340310(angles[0] + CONV(bones[17]->cur[1][0]), angles[1] + CONV(bones[17]->cur[1][1]),
+                  CONV(bones[17]->cur[1][2]), (Mat44 *)bones[17]->local);
+    flCalcTransSISub(bones[17], (f32 *)bones[16], bones[16]->cur[0][0], bones[16]->cur[0][1], bones[16]->cur[0][2]);
+}
+#undef CONV
+
+extern Vec3 D_006DA9B0;
+extern f32 kTinyX;
+f32 Coll_GetFloorHeight(f32 *pos, u8 *kind, s32 mask);
+
+/* Pitches rot[0] to the floor's slope 60 units ahead while the dog moves. On a floor of kind 1 (here or ahead)
+   it always measures the slope; otherwise only for a height difference over 5 and under 99, and it levels out
+   for any other.
+   File 1 only. */
+void Dog_PitchToSlope(Thing *t) {
+    Vec3 base;
+    Vec3 pt;
+    Vec3 flat;
+    Vec3 ahead;
+    Vec3 ofs = D_006DA9B0;
+    u8 kind;
+    u8 kindAhead;
+    f32 here;
+    f32 diff;
+    f32 horiz;
+    f32 hyp;
+    f32 angle;
+
+    if (t->noFloor == 1 && t->act[0] != 2) {
+        return;
+    }
+    if (flvecCalcLength(t->vel) <= 0.0f) {
+        return;
+    }
+    here = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
+    flvecRotY(&ofs.x, kTwoPi * (s32)(u16)t->rot[1] / 65536.0f);
+    func_003404F0(&ahead.x, &ofs.x, t->pos);
+    ahead.y = Coll_GetFloorHeight(&ahead.x, &kindAhead, 0xFF);
+    if (kind == 0xFF || kindAhead == 0xFF) {
+        return;
+    }
+    if (ahead.y > here) {
+        diff = ahead.y - here;
+    } else {
+        diff = here - ahead.y;
+    }
+    if (kind == 1 || kindAhead == 1) {
+        pt.y = ahead.y;
+        pt.x = ahead.x;
+        pt.z = ahead.z;
+        base.x = t->pos[0];
+        base.y = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
+        base.z = t->pos[2];
+    } else if (diff > 5.0f && diff < 99.0f) {
+        pt = ahead;
+        base = *(Vec3 *)t->pos;
+    } else {
+        t->rot[0] = 0;
+        return;
+    }
+    flat.x = pt.x;
+    flat.y = base.y;
+    flat.z = pt.z;
+    horiz = flvecCalcDistance(&base.x, &flat.x);
+    hyp = flvecCalcDistance(&base.x, &pt.x);
+    if (hyp == 0.0f) {
+        hyp = kTinyX;
+    }
+    angle = flArcCos(horiz / hyp);
+    if (base.y <= pt.y) {
+        t->rot[0] = -(s16)(u16)(s16)(s32)(0.5f + 65536.0f * angle / kTwoPi);
+    } else {
+        t->rot[0] = (s16)(s32)(0.5f + 65536.0f * angle / kTwoPi);
+    }
+}

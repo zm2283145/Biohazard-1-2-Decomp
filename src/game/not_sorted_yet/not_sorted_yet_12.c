@@ -548,3 +548,87 @@ void init_model_bound_effect(Obj250L *e) {
     e->draw = Effect_DrawQueuedPart;
     e->owner = parent;
 }
+
+#ifdef VERSION_F1
+s32 Effect_UpdateOnJoint(Obj250L *e);
+void release_room_gated_effect_resources(Obj250L *e);
+void Effect_AdjustPartFade(Obj250L *e, f32 delta);
+
+/* Steps one of the three model works create_three_model_works makes. The main one (kind 0, then 4) puts out a
+   helper 0x6E every 15 frames while it follows its joint; kinds 1 to 3 just follow it. Once it is fading (act[1]),
+   after its wait the main one goes to kind 4 and moves the model's scale one step toward its target each frame,
+   and every fading work loses opacity until it hides.
+   File 1 only. */
+void Effect_UpdateModelWork(Obj250L *e) {
+    Obj250L *p;
+    DrawObjFull *owner = e->target;
+
+    switch (e->unk4) {
+    case 4:
+    case 0:
+        if (--e->timer0 == 0) {
+            e->timer0 = 0xF;
+            if ((p = Effect_AllocForId(0x6E)) != NULL) {
+                func_00554740(p, 1, e->unk5, owner);
+                if (e->unk32[0] != 0) {
+                    p->unk32[0] = 1;
+                    p->act[1] = 1;
+                    p->timer3 = -1;
+                    *(f32 *)&p->unk_C0 = *(f32 *)&e->unk_C0;
+                    p->unk214 -= p->unkF0 * (f32)(u32)e->act[3];
+                }
+            }
+        }
+        Effect_UpdateOnJoint(e);
+        break;
+    case 1:
+        if (Effect_UpdateOnJoint(e)) {
+            e->act[0] = 3;
+        }
+        break;
+    case 2:
+        Effect_UpdateOnJoint(e);
+        break;
+    case 3:
+        if (Effect_UpdateOnJoint(e)) {
+            e->act[0] = 3;
+        }
+        break;
+    default:
+        release_room_gated_effect_resources(e);
+        break;
+    }
+    if (e->act[1] != 0) {
+        if (e->timer3 < 0) {
+            switch (e->unk4) {
+            case 0:
+                if (e->act[2] == 0) {
+                    e->act[2] = 1;
+                } else {
+                    e->unk4 = 4;
+                }
+                break;
+            case 4:
+                e->act[3]++;
+                /* match: the base colour is read again for each argument, as the original does. */
+                set_three_model_instance_scale_fields(owner, *(volatile f32 *)&D_00239D14 + ((BurstStep *)e)->step[0] * (f32)(u32)e->act[3],
+                                                      *(volatile f32 *)&D_00239D18 + ((BurstStep *)e)->step[1] * (f32)(u32)e->act[3],
+                                                      *(volatile f32 *)&D_00239D18 + ((BurstStep *)e)->step[2] * (f32)(u32)e->act[3]);
+            case 1:
+            case 2:
+                e->unk214 -= e->unkF0;
+                if (e->unk214 < 0.0f) {
+                    e->unk214 = 0.0f;
+                    e->visible = 0;
+                    e->act[0] = 3;
+                }
+                Effect_AdjustPartFade(e, -*(f32 *)&e->unk_C0);
+                *(f32 *)&e->unk_C0 += e->unkF0;
+                break;
+            }
+        } else {
+            e->timer3--;
+        }
+    }
+}
+#endif

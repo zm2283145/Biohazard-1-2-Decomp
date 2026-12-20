@@ -15,7 +15,7 @@ EnemyStep D_006DA8A0[6] = {
 /* Movement. */
 EnemyStep D_006DA8C0[16] = {
     Dog_MoveStep0,
-    func_005D49A0,
+    Dog_MoveStep1,
     Dog_MoveStep2,
     Dog_MoveStep3,
     Dog_ChaseStep,
