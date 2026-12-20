@@ -790,8 +790,9 @@ def quantity_handler(jp, us):
     return True
 
 
-def corroborate(placements, evidence=None):
-    """Every external address needs a second caller, a known body or independent retail evidence."""
+def corroborate(placements, evidence=None, confirmed_out=None):
+    """Every external address needs a second caller, a known body or independent retail evidence.
+    confirmed_out, a dict, receives every confirmed name and address."""
     uses = defaultdict(lambda: defaultdict(set))
     for start, f, symbols in placements:
         uses[f.name][start].add(start)
@@ -807,6 +808,8 @@ def corroborate(placements, evidence=None):
             uses[name][a].add("retail")
     confirmed = {name: a for name, seen in uses.items() for a, sources in seen.items()
                  if len(seen) == 1 and len(sources) >= 2}
+    if confirmed_out is not None:
+        confirmed_out.update(confirmed)
     for start, f, symbols in placements:
         tables = [address for name, address in symbols.items() if own_rodata(f, name)]
         if len(tables) != (1 if f.table else 0):

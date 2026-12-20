@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build
 import bytematch
+import folders
 import mwo_sections
 from outbreak_regions import VERSIONS, loaded_sections
 from outbreak_report import CREDIT
@@ -87,7 +88,8 @@ def validated_rows(version, evidence, inputs, donors, retail=None):
                 raise ValueError(f"{version}: invalid regional match fields")
             symbol, start, length = match["name"], match["address"], match["size"]
             row = approved.get(symbol)
-            if (not row or symbol in seen or match["source"] != row["source"] or length != row["size"]
+            # A regional rebuild without small-data addressing can be longer than the Japanese code.
+            if (not row or symbol in seen or match["source"] != row["source"]
                     or type(start) is not int or type(length) is not int or start % 4 or length % 4
                     or not end <= start < start + length <= base + size):
                 raise ValueError(f"{version}: invalid {name} function {symbol}")
@@ -156,83 +158,150 @@ def compiled_functions(elf, module, rows, base, text, data=b""):
         files[obj].append(row)
 
     for obj, members in files.items():
-        sh_names = [nm for nm, _ in mwo_sections.sections(obj)]
-        sh_info = build.shared_rodata(obj)
-        shared_owner = sh_info[0] if sh_info else None
-        listing = build.run([build.CROSS + "readelf", "-Wrs", obj])
-        local = {line.split()[-1] for line in listing.splitlines() if re.search(r"FUNC\s+LOCAL", line)}
-        at_shndx = {}
-        rels = defaultdict(list)
-        section = ""
-        for line in listing.splitlines():
-            if line.startswith("Relocation section "):
-                section = line.split("'")[1].removeprefix(".rel")
-            elif (section.startswith(".text.") or section.startswith(".rodata.")) and re.match(r"^[0-9a-fA-F]{8} ", line):
-                offset, _, kind, _, *names = line.split()
-                rels[section].append((int(offset, 16), kind, names[0] if len(names) == 1 else ""))
-            else:
-                parts = line.split()
-                if len(parts) >= 8 and parts[0].endswith(":") and parts[7].startswith("@"):
-                    at_shndx[parts[7]] = parts[6]
-        for row in members:
-            name = row["name"]
-            section = ".text." + name
-            ro_section = ".rodata." + name
-            refs = rels[section]
-            ro_subs = [nm for nm in sh_names if nm == ro_section or nm.startswith(ro_section + ".")]
-            has_single_ro = len(ro_subs) == 1 and ro_subs[0] == ro_section and shared_owner in (None, name)
-            ro_idx = str(sh_names.index(ro_section)) if has_single_ro else None
-            peer_ro = (".rodata." + shared_owner) if shared_owner and shared_owner != name else None
-
-            table = b""
-            ro_rels = ()
-            ro_syms = ()
-            allowed = True
-            need_ro = False
-            fn_local = set(local)
-            for _, _, symbol in refs:
-                if re.fullmatch(r"[a-zA-Z_]\w*", symbol):
-                    continue
-                if has_single_ro and (symbol == ro_section or (symbol.startswith("@") and at_shndx.get(symbol) == ro_idx)):
-                    need_ro = True
-                    continue
-                if peer_ro and symbol == peer_ro and any(m[0] == shared_owner and m[2] == obj for m in mapped_ro):
-                    fn_local.add(shared_owner)
-                    continue
-                allowed = False
-                break
-            if not allowed:
-                continue
-            if need_ro or has_single_ro:
-                if not data or not has_single_ro:
-                    continue
-                table = mwo_sections.section_bytes(obj, ro_section)
-                if (name, len(table), obj) not in mapped_ro:
-                    continue
-                ro_rels = tuple(rels[ro_section])
-                if any(k != "R_MIPS_32" or s not in (name, section) for _, k, s in ro_rels):
-                    continue
-                ro_syms = tuple(mwo_sections.defined_objects(obj, ro_section))
-            code = mwo_sections.section_bytes(obj, section)
+        for row, f in object_functions(obj, members, elf, mapped_ro, data):
             start = row["address"] - base
-            if len(code) != row["size"] or not 0 <= start <= len(text) - len(code):
-                raise ValueError(f"{elf}.{module}: wrong JP size for {name}")
-            f = Function(name, row["source"], obj, code, refs, table, fn_local, ro_rels, ro_syms,
-                         game=elf, jp_address=row["address"])
-            jp_refs = references(f, text[start:start + len(code)])
+            if len(f.code) != row["size"] or not 0 <= start <= len(text) - len(f.code):
+                raise ValueError(f"{elf}.{module}: wrong JP size for {row['name']}")
+            jp_refs = references(f, text[start:start + len(f.code)])
             if jp_refs is not None and rodata_matches(f, row["address"], jp_refs, data, base + len(text)):
                 yield f
 
 
+def object_functions(obj, members, elf, mapped_ro=None, data=b""):
+    """(row, Function) for each member whose relocations the regional link supports.
+    mapped_ro, from the Japanese link map, also requires each literal section to be linked
+    there. Without it (a regional build) a shared literal section is not supported."""
+    from us_gameplay import Function
+
+    sh_names = [nm for nm, _ in mwo_sections.sections(obj)]
+    sh_info = build.shared_rodata(obj)
+    shared_owner = sh_info[0] if sh_info else None
+    listing = build.run([build.CROSS + "readelf", "-Wrs", obj])
+    local = {line.split()[-1] for line in listing.splitlines() if re.search(r"FUNC\s+LOCAL", line)}
+    at_shndx = {}
+    rels = defaultdict(list)
+    section = ""
+    for line in listing.splitlines():
+        if line.startswith("Relocation section "):
+            section = line.split("'")[1].removeprefix(".rel")
+        elif (section.startswith(".text.") or section.startswith(".rodata.")) and re.match(r"^[0-9a-fA-F]{8} ", line):
+            offset, _, kind, _, *names = line.split()
+            rels[section].append((int(offset, 16), kind, names[0] if len(names) == 1 else ""))
+        else:
+            parts = line.split()
+            if len(parts) >= 8 and parts[0].endswith(":") and parts[7].startswith("@"):
+                at_shndx[parts[7]] = parts[6]
+    for row in members:
+        name = row["name"]
+        section = ".text." + name
+        ro_section = ".rodata." + name
+        if section not in sh_names:
+            continue
+        refs = rels[section]
+        ro_subs = [nm for nm in sh_names if nm == ro_section or nm.startswith(ro_section + ".")]
+        has_single_ro = len(ro_subs) == 1 and ro_subs[0] == ro_section and shared_owner in (None, name)
+        ro_idx = str(sh_names.index(ro_section)) if has_single_ro else None
+        peer_ro = (".rodata." + shared_owner) if shared_owner and shared_owner != name else None
+
+        table = b""
+        ro_rels = ()
+        ro_syms = ()
+        allowed = True
+        need_ro = False
+        fn_local = set(local)
+        for _, _, symbol in refs:
+            if re.fullmatch(r"[a-zA-Z_]\w*", symbol):
+                continue
+            if has_single_ro and (symbol == ro_section or (symbol.startswith("@") and at_shndx.get(symbol) == ro_idx)):
+                need_ro = True
+                continue
+            if (peer_ro and symbol == peer_ro and mapped_ro is not None
+                    and any(m[0] == shared_owner and m[2] == obj for m in mapped_ro)):
+                fn_local.add(shared_owner)
+                continue
+            allowed = False
+            break
+        if not allowed:
+            continue
+        if need_ro or has_single_ro:
+            if not data or not has_single_ro:
+                continue
+            table = mwo_sections.section_bytes(obj, ro_section)
+            if mapped_ro is not None and (name, len(table), obj) not in mapped_ro:
+                continue
+            ro_rels = tuple(rels[ro_section])
+            if any(k != "R_MIPS_32" or s not in (name, section) for _, k, s in ro_rels):
+                continue
+            ro_syms = tuple(mwo_sections.defined_objects(obj, ro_section))
+        code = mwo_sections.section_bytes(obj, section)
+        yield row, Function(name, row["source"], obj, code, refs, table, fn_local, ro_rels, ro_syms,
+                            game=elf, jp_address=row["address"])
+
+
+def regional_functions(game, elf, module, rows):
+    """Rebuild each Metrowerks source of a module without small-data addressing.
+
+    The US and PAL builds load small globals with absolute addresses where Japan uses GP,
+    as the regional gameplay overlays do. The C stays unchanged. A function of such an object
+    earns credit only through the same placement and link checks as a Japanese object.
+    """
+    import os
+    from us_gameplay import regional_flags
+
+    files = defaultdict(list)
+    for row in rows:
+        if eligible(row):
+            files[row["source"]].append(row)
+    compilers = ROOT / "tools/compilers"
+    output = OUT / elf / module
+    output.mkdir(parents=True, exist_ok=True)
+    for source, members in sorted(files.items()):
+        cc, flags = build.compiler_for(ROOT / source, game)
+        if not cc.startswith("mwcps2") or "-sdatathreshold" in flags:
+            continue
+        flags += " -sdatathreshold 0" + regional_flags(source)
+        obj = output / (source.replace("/", "_") + ".o")
+        raw = obj.with_suffix(".raw.o")
+        result = build.run_mwcc(compilers, cc, compilers / cc / "mwccps2.exe", flags, [f"-DVERSION_{game.upper()}"],
+                                raw, source, dict(os.environ, MWCIncludes="."))
+        if result.returncode:
+            raise SystemExit(source + "\n" + result.stdout + result.stderr)
+        mwo_sections.rename(raw, obj)
+        mwo_sections.rename_to_symbols(obj)
+        raw.unlink()
+        # Like build.compile_sources, a version-specific definition takes precedence.
+        names = {row["name"] for row in members}
+        unused = [s[6:] for s, _ in mwo_sections.sections(obj) if s.startswith(".text.") and s[6:] not in names]
+        if unused and folders.owner(source) == folders.BOTH:
+            build.run([build.CROSS + "objcopy", *(f"--weaken-symbol={n}" for n in unused), obj])
+        yield source, obj, members
+
+
+def choose_layouts(japanese, regional, base, text, data):
+    """Use one object per source. Take the regional object for a source only when it adds
+    placements and keeps every placement, size and reference of the Japanese one."""
+    from us_gameplay import pal_layouts
+
+    rebuilt = {f.source for f in regional}
+    mixed = [f for f in japanese if f.source not in rebuilt] + regional
+    chosen = pal_layouts(list(placements(japanese, base, text, data)), list(placements(mixed, base, text, data)))
+    return [f for f in japanese if f.source not in chosen] + [f for f in regional if f.source in chosen]
+
+
 def entry_points(base, text):
-    """Direct call targets, and the first word after each return and its padding."""
+    """Direct call and tail-call targets, and the first word after each return or tail call
+    and its padding. Only direct calls (calls) may not land inside a placed body."""
     starts = {base}
     calls = set()
     words = [w for w, in struct.iter_unpack("<I", text)]
     for i, w in enumerate(words):
         if w >> 26 == 3:
             calls.add((w & 0x3ffffff) * 4)
-        elif w == 0x03e00008:
+        elif w == 0x03e00008 or w >> 26 == 2:
+            if w >> 26 == 2:
+                target = (w & 0x3ffffff) * 4
+                if base <= target < base + len(text):
+                    starts.add(target)
             j = i + 2
             while j < min(i + 5, len(words)) and words[j] == 0:
                 j += 1
@@ -295,9 +364,20 @@ def placements(functions, base, text, data=b""):
     yield from by_neighbours(functions, placed, text, base, starts, fits, game, step=4)
 
 
-def disc_evidence(game, module, jp, retail, donors, uses):
-    """Confirm lone references from content unique on both discs (us_gameplay.fingerprints)."""
+def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
+    """Confirm lone references from content unique on both discs (us_gameplay.fingerprints).
+    Addresses that the main executable's own relink confirmed also confirm an overlay's
+    references into main."""
     from us_gameplay import fingerprints
+
+    if main_confirmed:
+        main_base, main_text, main_data = retail["main"]
+        for name, seen in list(uses.items()):
+            if len(seen) == 1:
+                (address, _), = seen.items()
+                if (main_confirmed.get(name) == address
+                        and main_base <= address < main_base + len(main_text) + len(main_data)):
+                    yield name, address
 
     names = (module, "main") if module != "main" else ("main",)
     if any(n not in jp or n not in retail for n in names):
@@ -323,12 +403,12 @@ def exclude_overlapping_tables(selected):
     return [entry for entry in selected if entry[1].name not in conflicts]
 
 
-def relink(directory, functions, base, text, data=b"", evidence=None):
+def relink(directory, functions, base, text, data=b"", evidence=None, confirmed=None):
     """Require corroborated relocation targets and an exact GNU ld link for text and live rodata."""
     from us_gameplay import corroborate, link
 
     placed = list(placements(functions, base, text, data))
-    selected = exclude_overlapping_tables(list(corroborate(placed, evidence)))
+    selected = exclude_overlapping_tables(list(corroborate(placed, evidence, confirmed)))
     while selected:
         included = {f.name for _, f, _, _ in selected}
         ro_included = {".rodata." + f.name for _, f, _, t in selected if t is not None}
@@ -371,19 +451,28 @@ def main(versions):
         jp = loaded_sections(elf)
         functions = {name: list(compiled_functions(elf, name, rows, *jp[name]))
                      for name, rows in donors.items() if name != "game"}
+        regional = {name: [f for _, obj, members in regional_functions(game, elf, name, rows)
+                           for _, f in object_functions(obj, members, elf, None, jp[name][2])]
+                    for name, rows in donors.items() if name != "game"}
         for version in targets:
             spec = VERSIONS[version]
             retail = loaded_sections(version)
             directory = OUT / version
             (directory / "objects.json").unlink(missing_ok=True)
             modules = {}
-            for name, (base, text, data) in retail.items():
+            # Relink main first. Its confirmed addresses support the overlays' calls into it.
+            main_confirmed = {}
+            for name, (base, text, data) in sorted(retail.items(), key=lambda item: item[0] != "main"):
                 if name not in functions:
                     continue
-                evidence = partial(disc_evidence, game, name, jp, retail, donors)
-                group = relink(directory / name, functions[name], base, text, data, evidence)
+                evidence = partial(disc_evidence, game, name, jp, retail, donors,
+                                   main_confirmed=main_confirmed if name != "main" else None)
+                candidates = choose_layouts(functions[name], regional[name], base, text, data)
+                group = relink(directory / name, candidates, base, text, data, evidence,
+                               main_confirmed if name == "main" else None)
                 if group:
                     modules[name] = group
+            modules = {name: modules[name] for name in retail if name in modules}
             doc = dict(version=version, inputs=inputs, tools=object_tools(), retail=spec["files"], modules=modules)
             rows, _ = validated_rows(version, doc, inputs, donors, retail)
             total = sum(len(group) for group in rows.values())

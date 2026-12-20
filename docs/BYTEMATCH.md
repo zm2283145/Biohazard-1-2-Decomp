@@ -139,7 +139,15 @@ and fills are skipped. A function needs its whole shape, ignoring jump and addre
 be unique in its module on both discs, or a unique head of at least 32 bytes at an entry
 point. These checks give an address only and earn no credit.
 `region_objects.py` applies both rules to the main executable and the other overlays,
-comparing each module with its Japanese counterpart and the main executable.
+comparing each module with its Japanese counterpart and the main executable. It relinks
+main first, and an address confirmed there also confirms an overlay's call into main.
+
+The US and PAL builds load small globals with absolute addresses where Japan uses GP, as
+their gameplay overlays do. `region_objects.py` therefore also rebuilds each Metrowerks
+source with `-sdatathreshold 0`, without changing the C. It takes the rebuilt object for a
+source only when that adds placements and keeps every placement, size and reference of the
+Japanese object. Such a function can be longer than its Japanese twin. It earns credit only
+through the same placement, reference and link checks.
 
 For a field with only one caller, the verifier checks selected offsets in the enemy, options,
 game state and scene flag records. The record base and a second member must each have one

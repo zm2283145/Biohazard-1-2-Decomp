@@ -1,7 +1,7 @@
 {
   "inputs": "aba3d6e4d5b0a20ca089f4e62b5797a4c9e2be351f33aec81abd296b3c1772f6",
   "tools": {
-    "us_gameplay.py": "8cdbdf09330d3bceecf3d904ce28f1cc629c041e66f801d0454596610b2a6a32",
+    "us_gameplay.py": "4cac6b5deaa8826732d09c0450f300df6a9d5d2d6a048cf726ca9c165b54981c",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -10,8 +10,8 @@
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
     "audit": "58dee23fdbcc5b5d46a91683d23586c3eb62247e070a971c69be763b56daaca8",
-    "objects": "d52b375189cee45524e3a04b27f2c3246ca5d70b201e0d337b13053b3dcb0b75",
-    "report": "cd641d2cd90f47f62cabf2b0eff088ab00b6c9ba7016651e0aac739ab5f21fba",
+    "objects": "be8bb80c9d7b8630b5ce4964d1c2af03ca8d0df4013bcad4d3c62b6115c2987f",
+    "report": "91beb45b4734d9a0dbdd8208031ad8f6ef72ad1d052cd90d4f7b284b0411b03b",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -550,8 +550,8 @@
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
     "audit": "cd70459866bf18a25b27b6663eaa54cacc2f54c2839acb7b10d4d560d833bbef",
-    "objects": "78dd58bc8aae911e95bf6213395609e160705cee42e759dcc485183c81d93248",
-    "report": "f72ed20543132ca64a1a57909ddaac75ffb5798faa026aae68202f920585dcb9",
+    "objects": "5b6e4b80be5662d9340b0cedac4c8875b9a7ea86d2443c1744ac719bef0b4a57",
+    "report": "337e95216939424afc3770e1032723dba14e4349e3f95269e39e4a38ac88168a",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1090,8 +1090,8 @@
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
     "audit": "ff8b8c60f700ff9fff6095e14d639e7fd3915519576da38d460f08d3f9f3a5e1",
-    "objects": "8dc960d3d1ef8af2f1ba1ea04d8ff1ab4630431883c9e544ddab6634c8be4752",
-    "report": "7255741b7fcac919d30ec0c8dd2053f2b02a0f903e9e0c828ef7ff2794bb5b58",
+    "objects": "bcdfacb0a90052d29a98f32faaf85fd4b2b6e32f9520676060df2ca1826a52ae",
+    "report": "6df9dfe8ff110aacdc9d7be9311fe39bfb189fc75b3917e6afaf4756063b905f",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

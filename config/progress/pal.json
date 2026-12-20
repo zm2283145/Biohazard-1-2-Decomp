@@ -1,7 +1,7 @@
 {
   "inputs": "aba3d6e4d5b0a20ca089f4e62b5797a4c9e2be351f33aec81abd296b3c1772f6",
   "tools": {
-    "us_gameplay.py": "8cdbdf09330d3bceecf3d904ce28f1cc629c041e66f801d0454596610b2a6a32",
+    "us_gameplay.py": "4cac6b5deaa8826732d09c0450f300df6a9d5d2d6a048cf726ca9c165b54981c",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -10,8 +10,8 @@
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "e2909e8efc17ee6f4c519891133f2de6f7a979ed2d018c0538dce71e7a19f526",
-    "objects": "a3c68cf479c98c790d6425a944fd59d88bb04d72c1c917e166e892c699329d1c",
-    "report": "e46fa98bd16147d06c8a4539b9b0e4ced6da8b7e5d2a50832f270c8514029df3",
+    "objects": "a2be5a7c587b10b28296cc898b8bf4b869319539cedf00a479cb9bacfa7fa41f",
+    "report": "94ea53834ea0ce54e69f0e23f61b1d70f76eb37803ffbd0669f36127183eb07b",
     "tables": [
       {
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
@@ -130,8 +130,8 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "f842dacbc93d5e183d17ea5b037b17aba9bcf7535538f825692f3d2acfbc54e7",
-    "objects": "b9291a4bc6e2620d4eec902f09b0c6bcea59849ec8a148c65cec70b9dd5603f5",
-    "report": "e2acdc543a66ef760967e4bfdac469e5163aa67541497f7da68e1573e62e918d",
+    "objects": "387a326991439cc625eaf1789574f594d49e6b4132d1a0dc9bc716cbfaffcfb7",
+    "report": "116a3e111550567b2c8267d8489b5ec7eb70c1125ba177d83ad8b3e431e45a2b",
     "tables": [
       {
         "name": "func_007100D0",
