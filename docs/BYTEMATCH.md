@@ -174,6 +174,12 @@ between them. A lone reference into initialized data passes the same test when, 
 addition, every byte from the lower label to the end of the upper one is the same on both
 discs. Like the other checks, these give an address only.
 
+A lone jump table or table of step functions is confirmed by its targets. The one placed
+function that uses it must be a Japanese function row, and the table must run to its first
+zero word with the same length on both discs. Each Japanese entry inside that function must
+point to the same place in its regional copy, and each entry at another placed function to
+that function's regional copy. At least two entries must check out and none may disagree.
+
 The GCC libraries call static helpers through a section symbol such as `.text.helper`.
 The verifier reads that as a call to the helper in the same object. The caller then
 counts only if the helper is placed and linked from that same object.

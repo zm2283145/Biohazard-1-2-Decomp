@@ -645,6 +645,61 @@ def data_brackets(game, jp_images, us_images, uses, symbols, span=0x100):
             yield name, target
 
 
+def switch_tables(game, uses, rows, jp, jload, overlay, load, symbols):
+    """Confirm a lone code table (a jump table or a table of step functions) by its targets.
+
+    The one placed function that uses the table must be a Japanese function row. The
+    table runs to its first zero word on both discs, with the same length. A Japanese
+    entry inside the user's body must point to the same place in its placed body; an
+    entry at another placed function must point to that function's regional copy. At
+    least two entries must check out and none may disagree. Only addresses come from this.
+    """
+    by_start, placed = {}, {}
+    for name, seen in uses.items():
+        if name in rows and len(seen) == 1:
+            (start, refs), = seen.items()
+            if start in refs:
+                by_start[start] = rows[name]
+                placed[rows[name]["address"]] = start
+    for name, seen in uses.items():
+        if not name.startswith(("jtbl_", "D_")) or len(seen) != 1:
+            continue
+        (target, refs), = seen.items()
+        if len(refs) != 1:
+            continue
+        caller, = refs
+        row = by_start.get(caller)
+        source = symbols.get(name)
+        if source is None and game == "f1" and (m := re.fullmatch(r"(?:jtbl|D)_([0-9A-F]{6,8})", name)):
+            source = int(m.group(1), 16)
+        if row is None or source is None:
+            continue
+        j, u = source - jload, target - load
+        if j < 0 or u < 0 or j % 4 or u % 4:
+            continue
+        lo, hi = row["address"], row["address"] + row["size"]
+        checked, i = 0, 0
+        while True:
+            if j + 4 * i + 4 > len(jp) or u + 4 * i + 4 > len(overlay) or i > 256:
+                checked = 0
+                break
+            entry, = struct.unpack_from("<I", jp, j + 4 * i)
+            regional, = struct.unpack_from("<I", overlay, u + 4 * i)
+            if entry == 0 or regional == 0:
+                if entry != regional:
+                    checked = 0
+                break
+            expected = entry - lo + caller if lo <= entry < hi else placed.get(entry)
+            if expected is not None:
+                if regional != expected:
+                    checked = 0
+                    break
+                checked += 1
+            i += 1
+        if checked >= 2:
+            yield name, target
+
+
 def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100):
     """Locate a lone reference into the main executable's uninitialized data by its neighbours.
 
@@ -813,6 +868,8 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None):
         yield from fingerprints(game, jp_images, us_images, uses, symbols, every, starts)
         yield from bss_brackets(game, jp_images["main"], us_main, uses, symbols)
         yield from data_brackets(game, jp_images, us_images, uses, symbols)
+
+    yield from switch_tables(game, uses, functions, jp, jload, overlay, load, symbols)
 
     if game == "f1":
         yield from leechman_offsets(jp, jload, jsize, unique)
