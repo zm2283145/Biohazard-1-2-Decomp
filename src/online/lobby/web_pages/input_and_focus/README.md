@@ -36,9 +36,7 @@ Drafts that do not match the game yet: `FocusPiece`, `Page_DrawFocus`.
 
 Drafts that do not match the game yet: `Page_PointAt`.
 
-### [list_cursor_and_entries_f1.c](list_cursor_and_entries_f1.c)
-
-**File 1 only.**
+### [list_cursor_and_entries.c](list_cursor_and_entries.c)
 
 | Function | What it does |
 |---|---|

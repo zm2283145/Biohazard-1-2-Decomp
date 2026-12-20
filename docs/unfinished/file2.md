@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,668 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,665 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -493,7 +493,6 @@ Code whose place nobody has worked out yet.
 | `CodeInput_EditDigits` | `game` 006DFD40 | 109 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1383) | Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to a limit, wrapping), left and right move the cursor, confirm moves on and cancel goes back to a step; ... |
 | `func_006FA6E0` | `game` 006FA6E0 | 109 | [not_sorted_yet.c](../../src/game/not_sorted_yet/not_sorted_yet.c) | Called by func\_006FA250, func\_006FCCF0. Calls display\_indexed\_task\_message\_without\_extra\_parameter\_candidate, display\_at\_most\_two\_resource\_pointer\_lines\_at\_coordinates\_candidate, func\_006FA8A0 |
 | `func_0057E750` | `game` 0057E750 | 110 | [not_sorted_yet_31_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_31_f2.c) | Calls Enemy\_MeasureTargetDistance, Thing\_GetTargetAngle, Enemy\_DecayKnockDown |
-| `Item_FollowBoneBasis` | `game` 005A9900 | 111 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | As in the other game: Aligns an attached item's matrix and position to a normalized bone basis and scaled offset on character o |
 | `func_00555740` | `game` 00555740 | 112 | [item_use_and_interaction_jobs.c](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c) | Called by func\_00554C20. Calls Char\_CheckZonesAndIdle, Char\_SaveStart, apply\_ordered\_action\_two\_control\_resource\_target\_and\_repeat\_timing\_policy |
 | `func_005A7CF0` | `game` 005A7CF0 | 113 | [not_sorted_yet_31_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_31_f2.c) | Called by func\_00651A50. Calls Char\_GetMotionRef, func\_005A5000 |
 | `tick_signed_byte_counter_and_emit_actor_node_effect69_candidate` | `game` 005B0370 | 113 | [not_sorted_yet_2.c](../../src/game/not_sorted_yet/not_sorted_yet_2.c) | As in the other game: Counts down a signed byte timer on enemy o and spawns blood-drip effect 0x69 on one of its bones when negative |
@@ -547,7 +546,7 @@ Code whose place nobody has worked out yet.
 | `spawn_table_selected_actor_effect_and_position_notification_candidate` | `game` 005AFA00 | 167 | [char_lerp_breath_nodes.c](../../src/game/not_sorted_yet/char_lerp_breath_nodes.c) | Its name says: spawn table selected actor effect and position notification |
 | `func_00545060` | `game` 00545060 | 168 | [item_use_and_interaction_jobs.c](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c) | Calls Effect\_ReleaseParts, Effect\_Free, Effect\_SamplePartPose |
 | `Shot_FlyStraightThenReplace` | `game` 00553A30 | 170 | [not_sorted_yet_12.c](../../src/game/not_sorted_yet/not_sorted_yet_12.c) | Its name says: Shot FlyStraightThenReplace |
-| `func_005A8590` | `game` 005A9AC0 | 170 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls ItemObj\_New, Effect\_LinkRandomPairToActor, ItemObj\_Free |
+| `func_005A8590` | `game` 005A9AC0 | 170 | [item_follow_bone_basis.c](../../src/game/not_sorted_yet/item_follow_bone_basis.c) | Calls ItemObj\_New, Effect\_LinkRandomPairToActor, ItemObj\_Free |
 | `func_005B36D0` | `game` 005B36D0 | 170 | [not_sorted_yet_30_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c) | Called by func\_0070A2C0, func\_0070CD70. Calls Effect\_Spawn |
 | `func_0059E750` | `game` 0059E750 | 175 | [not_sorted_yet_37_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_37_f2.c) | Called by func\_0059CC00. Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
 | `func_0070B660` | `game` 0070B660 | 175 | [not_sorted_yet_35_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_35_f2.c) | Calls EvFlag\_PutAsOurs, func\_0070EBA0, func\_0070FAC0 |
@@ -1841,8 +1840,6 @@ The small web browser that shows the lobby's pages.
 | `add_dropdown_option_text` | `netwk` 00585370 | 65 | [adding_page_items.c](../../src/online/lobby/web_pages/drawing/adding_page_items.c) | As in the other game: Skips the white space at the start of an option's text and cuts it off at the end, remembers the longest text of the list and, when this is the drawing pass outside a frame, ... |
 | `func_0056B5B0` | `netwk` 0056C660 | 79 | [pointer_and_keys_f2.c](../../src/online/lobby/web_pages/input_and_focus/pointer_and_keys_f2.c) | Called by func\_0056A2F0 |
 | `Browser_ColorSlot` | `netwk` 005633F0 | 80 | [draft](../../src/online/lobby/web_pages/drawing/text_colours.c#L28) | The browser's text colour as a palette slot: finds the one already made for color (0 means 1) and flag, else makes one in a free slot (2 to 15); 1 if none is free |
-| `List_MoveCursor` | `netwk` 0056DC40 | 81 | [opening_and_running.c](../../src/online/lobby/web_pages/dialogs/opening_and_running.c) | As in the other game: Moves the dialog's chosen line (BrowserSub.dlgCursor) up or down from the pad, the stick or the arrow keys, keeps it in 1..arg0 and calls play\_cursor\_sound when it changed |
-| `parse_list_entry_fields` | `netwk` 0057E2F0 | 92 | [parser.c](../../src/online/lobby/web_pages/reading_html/parser.c) | As in the other game: Reads a list entry's name and text from a comma-separated record, and sets the entry's state from the digit after them |
 | `Page_DrawTextLine` | `netwk` 00575450 | 108 | [draft](../../src/online/lobby/web_pages/drawing/one_line_of_text.c#L28) | Draws one line of text at (x, y) in half the brightness of the colour (0xAARRGGBB; the alpha is replaced), at the given size |
 | `finish_cell_tag` | `netwk` 00582EA0 | 109 | [table_tags.c](../../src/online/lobby/web_pages/html_tags/table_tags.c) | Its name says: finish cell tag |
 | `DlgMenu_Draw` | `netwk` 00573950 | 116 | [draft](../../src/online/lobby/web_pages/drawing/page_objects_and_small_menu.c#L69) | The menu window's draw task: its frame, its three lines and a box around the chosen one |
@@ -1872,7 +1869,7 @@ The small web browser that shows the lobby's pages.
 | `func_0057C4C0` | `netwk` 0057C4C0 | 258 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls drawDialogMenu, PageTex\_Get, Prim\_DrawSprite |
 | `func_0057CBC0` | `netwk` 0057CBC0 | 273 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls drawDialogMenu, PageTex\_Get, Prim\_DrawSprite |
 | `func_0057C010` | `netwk` 0057C010 | 299 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls drawDialogMenu, Draw\_RectClipped, BsStrtblGet |
-| `Html_Csv` | `netwk` 0057E460 | 331 | [parser.c](../../src/online/lobby/web_pages/reading_html/parser.c) | Its name says: Html Csv |
+| `Html_Csv` | `netwk` 0057E460 | 331 | [list_cursor_and_entries.c](../../src/online/lobby/web_pages/input_and_focus/list_cursor_and_entries.c) | Its name says: Html Csv |
 | `Page_TileImage` | `netwk` 0057D620 | 337 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: Page TileImage |
 | `DlgInput_Draw` | `netwk` 00573DD0 | 352 | [bars_menu_and_pointer.c](../../src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c) | Its name says: DlgInput Draw |
 | `func_0056ED60` | `netwk` 0056FE00 | 379 | [request_queue.c](../../src/online/lobby/web_pages/loading_and_cache/request_queue.c) | Called by wait\_for\_post\_answer, wait\_for\_last\_post\_answer, wait\_for\_answer\_then\_show\_error. Calls strncmp, bs\_route\_commit, ImgCache\_MakeTexture |

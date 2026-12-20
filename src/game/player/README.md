@@ -113,6 +113,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `actor_auxiliary_tick_unless_ui_or_state15` | tick_room29_type3717_inventory_quantities_and_transform_at_zero_candidate for o, unless it's ours and the map's request is on, or in motion 0x15 |
 | `Player_UpdateDyingInfection` | Infected for good (0xBA4 & 0x1000): no virus gauge, and once dying (0xBA0 & 0x18) it turns after 3 (6 at 60 fps) minutes |
 | `test_actor_category_two_substate_forty_one_candidate` | Whether o (character 2) is in motion 0x41 |
+| `Char_GuardBlockFrontHit` | Mark (character 1) guarding, in motion kind 0x41 or motion 0x1049, blocks a hit from in front unless it is of strength 2: the hit comes along the line from the ... |
 | `Char_StartUseItem` | o starts to use item (motion 0x17, action 1/0x2F) unless it's gone or o can't now |
 | `Char_StartPickUp` | o starts to pick up item (motion 9, action 1/0x16) at the height it lies (or 2: carried by someone); 1 if it can't |
 | `tick_actor_persistent_response_gauge_auxiliary_and_terminal_flags_candidate` | (Offline) a player not in our scenario: kept still |

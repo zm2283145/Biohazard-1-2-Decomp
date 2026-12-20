@@ -71,7 +71,7 @@ extern Vec3 D_006D5508;
 void Effect_DrawQueuedPart(Obj250L *e);
 extern ThreeOffsetVecs D_006D7D70;
 extern Vec3 D_006D7918;
-extern f32 D_00239CA0;
+extern f32 gSinCosPi;              /* pi */
 extern Vec3 D_006D7C60[];
 extern s16 D_006D7CF0[];
 

@@ -1577,7 +1577,7 @@ address,size,name,source
 0x63de20,480,,
 0x63e000,56,set_three_model_instance_scale_fields,src/game/not_sorted_yet/not_sorted_yet.c
 0x63e040,192,Task_KeepItemInHand,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x63e100,368,,
+0x63e100,364,resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
 0x63e270,448,,
 0x63e430,688,,
 0x63e6e0,400,,

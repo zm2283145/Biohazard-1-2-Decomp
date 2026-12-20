@@ -1,6 +1,5 @@
-/* FILE 1 ONLY | online > lobby > web pages > input and focus > list_cursor_and_entries_f1.c */
-/* NETWK.BIN: the cursor of a list of choices, and the entries of the list. File 1's own; those that both games share
-   are in src/.
+/* BOTH GAMES | online > lobby > web pages > input and focus > list_cursor_and_entries.c */
+/* NETWK.BIN: the cursor of a list of choices, and the entries of the list.
 
    From Monster Hunter's decomp (mh1-xbox, MIT licence: Copyright (c) 2026 itsbigcforme67 and the mh1-xbox
    contributors; LICENSES/borrowed-mh1.txt): src/lobby/f/lb_z68.c. */
@@ -31,7 +30,7 @@ extern u8 gParserCharClass[];
 
 /* Moves the dialog's chosen line (BrowserSub.dlgCursor) up or down from the pad, the stick or the arrow keys, keeps
    it in 1..arg0 and calls play_cursor_sound when it changed.
-   File 1 only. */
+   Both games. */
 void List_MoveCursor(u8 arg0) {
     u32 pad;
     int key;
@@ -46,7 +45,11 @@ void List_MoveCursor(u8 arg0) {
     old = *cur;
 
     if ((pad & BROWSER_PAD_LEFT) || (pad & BROWSER_PAD_UP)
+#ifdef VERSION_F2 /* File 2 tests the byte before the direction (0x4F8A8) */
+        || ((flag = base->pointerStop) && base->stickDir >= 8 && base->stickDir <= 15)
+#else
         || ((flag = base->stickTilt) && base->stickDir >= 8 && base->stickDir <= 15)
+#endif
         || (key = lpSKey->usbKey) == USB_KEY_LEFT || key == USB_KEY_UP) {
         (*cur)--;
     } else if ((pad & BROWSER_PAD_RIGHT) || (pad & BROWSER_PAD_DOWN)
@@ -67,7 +70,7 @@ void List_MoveCursor(u8 arg0) {
 
 /* Reads a list entry's name and text from a comma-separated record, and sets the entry's state from the digit after
    them.
-   File 1 only. */
+   Both games. */
 void parse_list_entry_fields(u8 n, u8 *src) {
     int i;
     ListName *e;

@@ -1118,7 +1118,7 @@ address,size,name,source
 0x5f3e50,480,,
 0x5f4030,56,set_three_model_instance_scale_fields,src/game/not_sorted_yet/not_sorted_yet.c
 0x5f4070,192,Task_KeepItemInHand,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x5f4130,368,,
+0x5f4130,364,resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
 0x5f42a0,448,,
 0x5f4460,688,,
 0x5f4710,400,,

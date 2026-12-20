@@ -33,9 +33,6 @@ void blend_actor_primary_and_secondary_channel_nodes_candidate(DrawObjFull *o, u
 Obj250L *Effect_Spawn(void *m, f32 *ofs, s32 a, s32 id, s32 variant, s32 flags, void *update);
 
 void Char_ApplyMotionRef(DrawObjFull *o, void *ref, f32 a, f32 b);
-void flmatGetTrans(void *trans, const void *lpmat);
-void flmatRotXYZ33(void *lpmat, f32 x, f32 y, f32 z);
-void flmatMul33(void *lpdst, const void *lpsrc1, const void *lpsrc2);
 
 /* Applies motion ref1 on the primary channel, unpacks ref2 across the secondary channels, and blends both by w.
    File 1 only. */
@@ -58,42 +55,6 @@ void Char_BlendTwoMotions(DrawObjFull *o, void *ref1, void *ref2, f32 w) {
         o->unk218 = w;
         blend_actor_primary_and_secondary_channel_nodes_candidate(o, 1, w, inv);
         blend_actor_primary_and_secondary_channel_nodes_candidate(o, 0, w, inv);
-    }
-}
-
-/* Aligns an attached item's matrix and position to a normalized bone basis and scaled offset on character o.
-   File 1 only. */
-void Item_FollowBoneBasis(DrawObjFull *o, void *fx, s32 bone) {
-    f32 world[3];
-    Vec3 off = D_006D7918;
-    Vec3 rot = {0};
-    Mat44 m;
-    ItemObj *obj;
-
-    obj = (ItemObj *)((Obj250L *)fx)->owner;
-    if (obj != NULL) {
-        Mat44 **jp = &((Mat44 **)((Slot1468 *)o->model)->blockTable)[bone];
-        *(Mat44 *)obj->mat = **jp;
-        flmatGetTrans(obj->pos, *jp);
-        flvecNormalize(&obj->mat[0]);
-        flvecNormalize(&obj->mat[4]);
-        flvecNormalize(&obj->mat[8]);
-        off.x *= o->scale[0];
-        off.y *= o->scale[1];
-        off.z *= o->scale[2];
-        if (bone == 0xF) {
-            off.x *= -1.0f;
-        }
-        if (((Obj250L *)fx)->unk4 != 0) {
-            rot.y = D_00239CA0;
-        }
-        flvecApplyMat33(world, &off.x, obj->mat);
-        ((Vec3 *)obj->pos)->x += ((Vec3 *)world)->x;
-        ((Vec3 *)obj->pos)->y += ((Vec3 *)world)->y;
-        ((Vec3 *)obj->pos)->z += ((Vec3 *)world)->z;
-        flmatInit((f32 *)&m);
-        flmatRotXYZ33(&m, rot.x, rot.y, rot.z);
-        flmatMul33(obj->mat, &m, obj->mat);
     }
 }
 

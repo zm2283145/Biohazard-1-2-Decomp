@@ -15,7 +15,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Char_BlendTwoMotions` | Applies motion ref1 on the primary channel, unpacks ref2 across the secondary channels, and blends both by w |
-| `Item_FollowBoneBasis` | Aligns an attached item's matrix and position to a normalized bone basis and scaled offset on character o |
 | `tick_signed_byte_counter_and_emit_actor_node_effect69_candidate` | Counts down a signed byte timer on enemy o and spawns blood-drip effect 0x69 on one of its bones when negative |
 
 ### [char_lerp_breath_nodes.c](char_lerp_breath_nodes.c)
@@ -199,6 +198,12 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | Function | What it does |
 |---|---|
 | `Enemy_HideAndZeroHealth` | Hides the actor and its shadow, clears four of its bytes and takes its health |
+
+### [item_follow_bone_basis.c](item_follow_bone_basis.c)
+
+| Function | What it does |
+|---|---|
+| `Item_FollowBoneBasis` | Aligns an attached item's matrix and position to a normalized bone basis and scaled offset on character o |
 
 ### [item_use_and_interaction_jobs.c](item_use_and_interaction_jobs.c)
 

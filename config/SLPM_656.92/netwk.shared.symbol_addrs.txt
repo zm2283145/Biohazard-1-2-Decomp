@@ -4625,6 +4625,7 @@ D_0064A810 = 0x00636DA0;
 D_008B90A3 = 0x0086BD53;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 D_0068BA70 = 0x0086B160;
+D_0068BB70 = 0x0086B260;
 D_008B90A4 = 0x0086BD54;
 // File 2 addresses of symbols shared C names, read from File 2's code (online branch)
 D_0023C1E8 = 0x0024B4A0;

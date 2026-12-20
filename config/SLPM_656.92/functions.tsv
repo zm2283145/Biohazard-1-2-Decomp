@@ -1120,7 +1120,7 @@ game	005A94C0	116	Task_StepColorFade	C	545800
 game	005A9690	14	set_three_model_instance_scale_fields	C	
 game	005A96D0	48	Task_KeepItemInHand	C	5A9790 564B20 545800
 game	005A9790	91	resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate	C	588B20 588BF0 564FA0 5A9900
-game	005A9900	111	Item_FollowBoneBasis	left	
+game	005A9900	111	Item_FollowBoneBasis	C	
 game	005A9AC0	170	func_005A8590	left	564FA0 5B3B70 564B20 545800
 game	005A9D70	98	Eff_StepBonePeriodicD0	C	5AFCA0 545800
 game	005A9F00	109	start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate	C	588650 543080 585E20 545800
@@ -11509,7 +11509,7 @@ netwk	0056DAF0	11	ScrollXY	C
 netwk	0056DB20	32	move_page_by_pad	C	
 netwk	0056DBA0	11	Browser_LeaveWithResult	C	
 netwk	0056DBD0	25	Dialog_Close	C	58D3A0 58D390
-netwk	0056DC40	81	List_MoveCursor	left	58D380
+netwk	0056DC40	81	List_MoveCursor	C	58D380
 netwk	0056DD90	182	Portal_ShowErrorPage	left	10AE00 10AB20 575CB0 10AC68 56E220 10A4D8 56DA90 56D840
 netwk	0056E070	47	return_to_start_address	C	56DA90 10AB20 56D770 56D880 56D840
 netwk	0056E130	39	retry_page_load	C	56D500 56D9A0
@@ -11722,7 +11722,7 @@ netwk	0057D620	337	Page_TileImage	left	575370
 netwk	0057DB70	73	Html_ReadQuotedText	C	
 netwk	0057DCA0	75	lookup_keyword	C	10B0E8
 netwk	0057DDD0	326	Html_GameStyle	C	107C70 57DB70 583F50 10B4B0 10AE00 10B0E8 107AB8
-netwk	0057E2F0	92	parse_list_entry_fields	left	
+netwk	0057E2F0	92	parse_list_entry_fields	C	
 netwk	0057E460	331	Html_Csv	left	571990 57DB70 5719F0 107C70 10B0E8 57E2F0
 netwk	0057E990	198	Html_ParseTag	C	10B0E8 10B4B0 10AE00
 netwk	0057ECB0	359	Html_Comment	C	10B0E8 10B4B0 57DDD0 57DCA0 10B2A0 571F30 57E460

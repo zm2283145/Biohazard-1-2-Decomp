@@ -245,7 +245,7 @@ Code whose place nobody has worked out yet.
 | `choose_forward_xz_rectangle_exit_side_and_inset_target_candidate` | `game` 0054D5A0 | 159 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Its name says: choose forward xz rectangle exit side and inset target |
 | `func_005B3700` | `game` 005B3700 | 159 | [variant_e_motion_chain_f1.c](../../src/game/not_sorted_yet/variant_e_motion_chain_f1.c) | Calls Crow\_SetMotion, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
 | `Job_WatchRoomCounterWithBurstsB` | `game` 005714D0 | 162 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_29_f1.c#L421) | The same job as Job\_WatchRoomCounterWithBurstsA with another set of effects, sounds and event flags (0x105 at 80, 0x104 at 0) |
-| `func_005A8590` | `game` 005A8590 | 167 | [char_blend_two_motions_f1.c](../../src/game/not_sorted_yet/char_blend_two_motions_f1.c) | Calls ItemObj\_New, ItemObj\_Free, Task\_Free |
+| `func_005A8590` | `game` 005A8590 | 167 | [item_follow_bone_basis.c](../../src/game/not_sorted_yet/item_follow_bone_basis.c) | Calls ItemObj\_New, ItemObj\_Free, Task\_Free |
 | `spawn_table_selected_actor_effect_and_position_notification_candidate` | `game` 005AD030 | 167 | [char_lerp_breath_nodes.c](../../src/game/not_sorted_yet/char_lerp_breath_nodes.c) | Its name says: spawn table selected actor effect and position notification |
 | `Shot_FlyStraightThenReplace` | `game` 00553FD0 | 170 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_f1.c#L590) | Flies a thrown pose effect forward 50 units a frame; when its time runs out or it hits, it is replaced by the effect a table names (a white flash for 0x6B) or is released |
 | `tick_channel_one_transition_message_and_flag_cleanup_sequence_candidate` | `game` 00587940 | 177 | [job_step_room18visit_gate.c](../../src/game/not_sorted_yet/job_step_room18visit_gate.c) | Its name says: tick channel one transition message and flag cleanup sequence |
@@ -933,7 +933,7 @@ The small web browser that shows the lobby's pages.
 | `BrowserDlg_DrawYesNo` | `netwk` 0057B340 | 264 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: BrowserDlg DrawYesNo |
 | `func_0057BA60` | `netwk` 0057BA60 | 279 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Called by DlgBox\_Draw. Calls drawDialogMenu, PageTex\_Get, Prim\_DrawSprite |
 | `BrowserDlg_DrawMsgBox` | `netwk` 0057AE80 | 303 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: BrowserDlg DrawMsgBox |
-| `Html_Csv` | `netwk` 0057CF70 | 331 | [list_cursor_and_entries_f1.c](../../src/online/lobby/web_pages/input_and_focus/list_cursor_and_entries_f1.c) | Its name says: Html Csv |
+| `Html_Csv` | `netwk` 0057CF70 | 331 | [list_cursor_and_entries.c](../../src/online/lobby/web_pages/input_and_focus/list_cursor_and_entries.c) | Its name says: Html Csv |
 | `Page_TileImage` | `netwk` 0057C130 | 337 | [shapes.c](../../src/online/lobby/web_pages/drawing/shapes.c) | Its name says: Page TileImage |
 | `DlgInput_Draw` | `netwk` 00572D30 | 352 | [bars_menu_and_pointer.c](../../src/online/lobby/web_pages/drawing/bars_menu_and_pointer.c) | Its name says: DlgInput Draw |
 | `func_0056ED60` | `netwk` 0056ED60 | 379 | [request_queue.c](../../src/online/lobby/web_pages/loading_and_cache/request_queue.c) | Called by wait\_for\_post\_answer, wait\_for\_last\_post\_answer, wait\_for\_answer\_then\_show\_error. Calls strncmp, bs\_route\_commit, ImgCache\_MakeTexture |

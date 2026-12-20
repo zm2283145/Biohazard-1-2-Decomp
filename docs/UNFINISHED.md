@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,405 functions are unfinished: 737 in File 1 and 1,668 in File 2.** 550 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,402 functions are unfinished: 737 in File 1 and 1,665 in File 2.** 550 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -18,7 +18,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: enemies | [107](unfinished/file1.md#game-enemies) | [262](unfinished/file2.md#game-enemies) | 41 | 2,146 | 36% |
 | Game: game flow | [19](unfinished/file1.md#game-game-flow) | [37](unfinished/file2.md#game-game-flow) | 16 | 201 | 26% |
 | Game: items | [14](unfinished/file1.md#game-items) | [25](unfinished/file2.md#game-items) | 7 | 237 | 32% |
-| Game: not sorted yet | [110](unfinished/file1.md#game-not-sorted-yet) | [233](unfinished/file2.md#game-not-sorted-yet) | 45 | 833 | 25% |
+| Game: not sorted yet | [110](unfinished/file1.md#game-not-sorted-yet) | [232](unfinished/file2.md#game-not-sorted-yet) | 45 | 833 | 25% |
 | Game: other characters | [1](unfinished/file1.md#game-other-characters) | [18](unfinished/file2.md#game-other-characters) | 4 | 230 | 23% |
 | Game: partner ai | [8](unfinished/file1.md#game-partner-ai) | [16](unfinished/file2.md#game-partner-ai) | 22 | 289 | 43% |
 | Game: player | [104](unfinished/file1.md#game-player) | [462](unfinished/file2.md#game-player) | 66 | 1,358 | 16% |
@@ -57,7 +57,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Online: lobby, network settings | [16](unfinished/file1.md#online-lobby-network-settings) | [13](unfinished/file2.md#online-lobby-network-settings) | 6 | 212 | 46% |
 | Online: lobby, rooms and floors | [20](unfinished/file1.md#online-lobby-rooms-and-floors) | [17](unfinished/file2.md#online-lobby-rooms-and-floors) | 13 | 292 | 16% |
 | Online: lobby, talking to the server | [8](unfinished/file1.md#online-lobby-talking-to-the-server) | [5](unfinished/file2.md#online-lobby-talking-to-the-server) | 6 | 494 | 69% |
-| Online: lobby, web pages | [44](unfinished/file1.md#online-lobby-web-pages) | [54](unfinished/file2.md#online-lobby-web-pages) | 26 | 556 | 78% |
+| Online: lobby, web pages | [44](unfinished/file1.md#online-lobby-web-pages) | [52](unfinished/file2.md#online-lobby-web-pages) | 26 | 556 | 78% |
 | Offline mode | [2](unfinished/file1.md#offline-mode) | [2](unfinished/file2.md#offline-mode) | 2 | 57 | 30% |
 
 Another 170 are in library code by Sony, CRI and others, at the end of each game's page: [File 1](unfinished/file1.md), [File 2](unfinished/file2.md). They matter less. Nobody needs them

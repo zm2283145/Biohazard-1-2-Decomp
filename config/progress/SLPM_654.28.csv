@@ -6916,7 +6916,7 @@ game,Task_StepColorFade,0x5a7f90,464,shared,src/game/not_sorted_yet/not_sorted_y
 game,set_three_model_instance_scale_fields,0x5a8160,56,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,Task_KeepItemInHand,0x5a81a0,192,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,resolve_owner_resource_visual_content_delay_then_create_and_follow_joint_f_candidate,0x5a8260,364,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
-game,Item_FollowBoneBasis,0x5a83d0,444,version,src/game/not_sorted_yet/char_blend_two_motions_f1.c,False,False,True
+game,Item_FollowBoneBasis,0x5a83d0,444,shared,src/game/not_sorted_yet/item_follow_bone_basis.c,False,False,True
 game,func_005A8590,0x5a8590,668,original,,False,False,True
 game,Eff_StepBonePeriodicD0,0x5a8830,392,shared,src/game/not_sorted_yet/not_sorted_yet_5.c,False,False,True
 game,start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanup_models_candidate,0x5a89c0,324,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True
@@ -11118,7 +11118,7 @@ netwk,ScrollXY,0x56ca20,44,shared,src/online/lobby/web_pages/input_and_focus/scr
 netwk,move_page_by_pad,0x56ca50,128,shared,src/online/lobby/web_pages/input_and_focus/scrolling_and_pointer.c,False,False,True
 netwk,Browser_LeaveWithResult,0x56cad0,44,shared,src/online/lobby/web_pages/browser_steps/leaving.c,False,False,True
 netwk,Dialog_Close,0x56cb00,100,shared,src/online/lobby/web_pages/dialogs/opening_and_running.c,False,False,True
-netwk,List_MoveCursor,0x56cb70,324,version,src/online/lobby/web_pages/input_and_focus/list_cursor_and_entries_f1.c,False,False,True
+netwk,List_MoveCursor,0x56cb70,324,shared,src/online/lobby/web_pages/input_and_focus/list_cursor_and_entries.c,False,False,True
 netwk,Portal_ShowErrorPage,0x56ccc0,776,shared,src/online/lobby/web_pages/dialogs/signin_error.c,False,False,True
 netwk,return_to_start_address,0x56cfd0,188,shared,src/online/lobby/web_pages/loading_and_cache/asking_for_a_page.c,False,False,True
 netwk,retry_page_load,0x56d090,156,shared,src/online/lobby/web_pages/loading_and_cache/asking_for_a_page.c,False,False,True
@@ -11329,7 +11329,7 @@ netwk,Page_TileImage,0x57c130,1348,original,,False,False,True
 netwk,Html_ReadQuotedText,0x57c680,292,shared,src/online/lobby/web_pages/reading_html/parser.c,False,False,True
 netwk,lookup_keyword,0x57c7b0,300,shared,src/online/lobby/web_pages/reading_html/parser.c,False,False,True
 netwk,Html_GameStyle,0x57c8e0,1304,shared,src/online/lobby/web_pages/reading_html/parser.c,False,False,True
-netwk,parse_list_entry_fields,0x57ce00,368,version,src/online/lobby/web_pages/input_and_focus/list_cursor_and_entries_f1.c,False,False,True
+netwk,parse_list_entry_fields,0x57ce00,368,shared,src/online/lobby/web_pages/input_and_focus/list_cursor_and_entries.c,False,False,True
 netwk,Html_Csv,0x57cf70,1324,original,,False,False,True
 netwk,Html_ParseTag,0x57d4a0,792,shared,src/online/lobby/web_pages/reading_html/parser.c,False,False,True
 netwk,Html_Comment,0x57d7c0,1436,shared,src/online/lobby/web_pages/reading_html/parser.c,False,False,True
