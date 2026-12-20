@@ -871,6 +871,19 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None):
 
     yield from switch_tables(game, uses, functions, jp, jload, overlay, load, symbols)
 
+    # A per-file copy of a constant that Japan pools in main (private_constants) holds
+    # the same value as the Japanese original. Only words that are not zero count.
+    for name, seen in uses.items():
+        base_name, sep, _ = name.partition("__")
+        if not sep or len(seen) != 1 or not re.fullmatch(r"D_[0-9A-F]{6,8}", base_name):
+            continue
+        (target, _), = seen.items()
+        value = literal(base_name, 4)
+        u = target - load
+        if len(value) == 4 and value != bytes(4) and 64 + size <= u <= len(overlay) - 4 \
+                and overlay[u:u + 4] == value:
+            yield name, target
+
     if game == "f1":
         yield from leechman_offsets(jp, jload, jsize, unique)
     yield from drop_constants(literal, unique)

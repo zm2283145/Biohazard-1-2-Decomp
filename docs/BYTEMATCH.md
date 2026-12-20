@@ -180,6 +180,9 @@ zero word with the same length on both discs. Each Japanese entry inside that fu
 point to the same place in its regional copy, and each entry at another placed function to
 that function's regional copy. At least two entries must check out and none may disagree.
 
+A file's private copy of a constant that Japan pools elsewhere is confirmed when its one
+regional address holds the same non-zero word as the Japanese original.
+
 The GCC libraries call static helpers through a section symbol such as `.text.helper`.
 The verifier reads that as a call to the helper in the same object. The caller then
 counts only if the helper is placed and linked from that same object.
