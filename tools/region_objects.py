@@ -409,7 +409,7 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
     jbase, jtext, jdata = jp[module]
     ubase, utext, udata = retail[module]
     module_rows = {r["name"]: r for r in donors.get(module, ())}
-    yield from switch_tables(game, uses, module_rows, jtext + jdata, jbase, utext + udata, ubase, symbols)
+    yield from switch_tables(game, uses, module_rows, jtext + jdata, jbase, jbase + len(jtext), utext + udata, ubase, symbols)
 
 
 def exclude_overlapping_tables(selected):

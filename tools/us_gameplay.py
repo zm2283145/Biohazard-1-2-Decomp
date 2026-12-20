@@ -645,14 +645,17 @@ def data_brackets(game, jp_images, us_images, uses, symbols, span=0x100):
             yield name, target
 
 
-def switch_tables(game, uses, rows, jp, jload, overlay, load, symbols):
-    """Confirm a lone code table (a jump table or a table of step functions) by its targets.
+def switch_tables(game, uses, rows, jp, jload, jdata, overlay, load, symbols):
+    """Confirm a lone pointer table (a jump table, step functions or records) by its entries.
 
     The one placed function that uses the table must be a Japanese function row. The
-    table runs to its first zero word on both discs, with the same length. A Japanese
-    entry inside the user's body must point to the same place in its placed body; an
-    entry at another placed function must point to that function's regional copy. At
-    least two entries must check out and none may disagree. Only addresses come from this.
+    table runs to its first zero word on either disc, and at most 256
+    words; only words that point into the Japanese image are entries (jdata is where
+    its data starts). An entry inside the user's body must point to the same place in
+    its placed body, an entry at another placed function to that function's regional
+    copy. An entry into data counts when it points to the same place shifted as far as
+    the table itself. At least two entries must check out, and no code entry may
+    disagree. Only addresses come from this.
     """
     by_start, placed = {}, {}
     for name, seen in uses.items():
@@ -679,17 +682,23 @@ def switch_tables(game, uses, rows, jp, jload, overlay, load, symbols):
             continue
         lo, hi = row["address"], row["address"] + row["size"]
         checked, i = 0, 0
-        while True:
-            if j + 4 * i + 4 > len(jp) or u + 4 * i + 4 > len(overlay) or i > 256:
-                checked = 0
-                break
+        while j + 4 * i + 4 <= len(jp) and u + 4 * i + 4 <= len(overlay) and i < 256:
             entry, = struct.unpack_from("<I", jp, j + 4 * i)
             regional, = struct.unpack_from("<I", overlay, u + 4 * i)
             if entry == 0 or regional == 0:
-                if entry != regional:
-                    checked = 0
                 break
-            expected = entry - lo + caller if lo <= entry < hi else placed.get(entry)
+            if not jload <= entry < jload + len(jp):
+                i += 1
+                continue
+            if lo <= entry < hi:
+                expected = entry - lo + caller
+            elif entry >= jdata:
+                # Data can move apart, so only a data entry that agrees counts.
+                checked += regional == entry + target - source
+                i += 1
+                continue
+            else:
+                expected = placed.get(entry)
             if expected is not None:
                 if regional != expected:
                     checked = 0
@@ -698,7 +707,6 @@ def switch_tables(game, uses, rows, jp, jload, overlay, load, symbols):
             i += 1
         if checked >= 2:
             yield name, target
-
 
 def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100):
     """Locate a lone reference into the main executable's uninitialized data by its neighbours.
@@ -869,7 +877,7 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None):
         yield from bss_brackets(game, jp_images["main"], us_main, uses, symbols)
         yield from data_brackets(game, jp_images, us_images, uses, symbols)
 
-    yield from switch_tables(game, uses, functions, jp, jload, overlay, load, symbols)
+    yield from switch_tables(game, uses, functions, jp, jload, jload + 64 + jsize, overlay, load, symbols)
 
     # A per-file copy of a constant that Japan pools in main (private_constants) holds
     # the same value as the Japanese original. Only words that are not zero count.
