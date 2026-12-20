@@ -146,23 +146,26 @@ void set_item_icon_drawing(s32 v) {
     gMapScreen[0] = v;
 }
 
+#ifdef VERSION_F2
 /* Sets the palette the item message's packet uses.
-   Both games. */
+   File 2 here; File 1 builds this and the next two as static functions beside their caller, in
+   files_and_map_17_f1.c. */
 void set_item_icon_palette(s32 v) {
     D_00720B04[0] = v;
 }
 
 /* Sets the colour the item message's packet uses.
-   Both games. */
+   File 2 here (see above). */
 void set_item_icon_color(s32 v) {
     D_00720B08[0] = v;
 }
 
 /* The pixel row y of an item icon's picture.
-   Both games. */
+   File 2 here (see above). */
 u8 *get_item_icon_row(IconTex *tex, s32 y) {
     return tex->pixels + tex->stride * y;
 }
+#endif
 
 /* Looks up the floor that shows the NPC's room at its height. The original drops the answer, so this does nothing.
    Both games. */

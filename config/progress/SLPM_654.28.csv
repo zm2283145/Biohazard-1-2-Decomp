@@ -9832,11 +9832,11 @@ game,initialize_map_texture_three_palettes,0x6a69f0,876,draft,src/menus/inventor
 game,center_map_view_on_player,0x6a6d60,508,shared,src/menus/inventory_map_and_files/files_and_map_6.c,False,False,True
 game,project_player_to_map_view,0x6a6f60,280,version,src/menus/inventory_map_and_files/files_and_map_12_f1.c,False,False,True
 game,project_integer_world_xz,0x6a7080,240,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
-game,flAdjustScreen,0x6a7170,20,shared,src/game/not_sorted_yet/not_sorted_yet_26.c,False,False,True
-game,set_item_icon_palette,0x6a7190,12,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
-game,set_item_icon_color,0x6a71a0,12,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
-game,get_item_icon_row,0x6a71b0,20,shared,src/menus/inventory_map_and_files/files_and_map_2.c,False,False,True
-game,append_consecutive_item_icon_uploads,0x6a71d0,256,draft,src/menus/inventory_map_and_files/files_and_map_17_f1.c,False,True,True
+game,flAdjustScreen,0x6a7170,20,version,src/menus/inventory_map_and_files/files_and_map_17_f1.c,False,False,True
+game,set_item_icon_palette,0x6a7190,12,version,src/menus/inventory_map_and_files/files_and_map_17_f1.c,False,False,True
+game,set_item_icon_color,0x6a71a0,12,version,src/menus/inventory_map_and_files/files_and_map_17_f1.c,False,False,True
+game,get_item_icon_row,0x6a71b0,20,version,src/menus/inventory_map_and_files/files_and_map_17_f1.c,False,False,True
+game,append_consecutive_item_icon_uploads,0x6a71d0,256,version,src/menus/inventory_map_and_files/files_and_map_17_f1.c,False,False,True
 game,get_file_icon_row,0x6a72d0,20,shared,src/menus/inventory_map_and_files/files_and_map_7.c,False,False,True
 game,append_file_icon_sprite,0x6a72f0,112,shared,src/menus/inventory_map_and_files/files_and_map_7.c,False,False,True
 game,func_006A7360,0x6a7360,2168,original,,False,False,True

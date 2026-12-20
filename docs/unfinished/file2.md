@@ -1547,7 +1547,7 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `func_006B4FE0` | `game` 006B4FE0 | 47 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Nothing known yet |
 | `func_006BCF00` | `game` 006BCF00 | 49 | [item_screen_actions_f2.c](../../src/menus/inventory_map_and_files/item_screen_actions_f2.c) | Called by Speech\_Update, show\_item\_notice\_lines |
 | `func_006BB320` | `game` 006BB320 | 56 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Called by func\_006ABD70 |
-| `append_consecutive_item_icon_uploads` | `game` 006B68F0 | 64 | [files_and_map_2.c](../../src/menus/inventory_map_and_files/files_and_map_2.c) | Its name says: append consecutive item icon uploads |
+| `append_consecutive_item_icon_uploads` | `game` 006B68F0 | 64 | [files_and_map_2.c](../../src/menus/inventory_map_and_files/files_and_map_2.c) | As in the other game: Adds the packets for a run of item icons to the item message, one after the other |
 | `func_006BD110` | `game` 006BD110 | 64 | [files_and_map_3.c](../../src/menus/inventory_map_and_files/files_and_map_3.c) | Called by rebuild\_menu\_player\_list. Calls Player\_GetHealthLevel, Player\_GetVirusLevel |
 | `func_006C66A0` | `game` 006C66A0 | 65 | [file_screen_pages_f2.c](../../src/menus/inventory_map_and_files/file_screen_pages_f2.c) | Called by func\_006AE420. Calls decode\_message\_text\_range |
 | `draw_screen_tab_strip` | `game` 006B9A00 | 66 | [draft](../../src/menus/inventory_map_and_files/item_screen_f2.c#L177) | Draws the strip of three tab pieces across the top of the item message window, then the piece of the current tab (D\_00723F9E) with its background scrolling |

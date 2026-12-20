@@ -4114,7 +4114,7 @@ game	006A7170	5	flAdjustScreen	C
 game	006A7190	3	set_item_icon_palette	C	
 game	006A71A0	3	set_item_icon_color	C	
 game	006A71B0	5	get_item_icon_row	C	
-game	006A71D0	64	append_consecutive_item_icon_uploads	left	6A7190 6A7170 6A71A0 6A71B0 6A8FA0
+game	006A71D0	64	append_consecutive_item_icon_uploads	C	6A7190 6A7170 6A71A0 6A71B0 6A8FA0
 game	006A72D0	5	get_file_icon_row	C	
 game	006A72F0	28	append_file_icon_sprite	C	6A72D0 6A92A0
 game	006A7360	542	func_006A7360	left	540A10 6A71A0 6AB470 6A7190 6A7170 6A9620

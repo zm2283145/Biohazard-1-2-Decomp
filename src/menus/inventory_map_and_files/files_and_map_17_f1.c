@@ -8,8 +8,6 @@
 #include "common.h"
 #include "ver.h"
 
-#ifdef NON_MATCHING /* all five functions compile to the original's words; waits for File 1 to stop building the four helpers
-                       elsewhere (the callers in asm need one definition) */
 extern s32 gSysDispAdjX;
 extern s32 gSysDispAdjY;
 extern s32 D_00720AB8[];
@@ -38,8 +36,9 @@ extern ItemMsg gMapScreen;
 void *append_item_icon_sprite();
 
 /* flAdjustScreen: Capcom's low-level library, adjust screen.
-   Sets the screen position adjustment.
+   Sets the screen position adjustment. File 2 builds it from game/not_sorted_yet/not_sorted_yet_26.c.
    File 1 only. */
+// src: MH2 0x00186D10
 static void flAdjustScreen(s32 x, s32 y) {
     gSysDispAdjX = x;
     gSysDispAdjY = y;
@@ -96,4 +95,3 @@ void append_consecutive_item_icon_uploads(s32 first, s32 palette, s32 count, s32
         }
     }
 }
-#endif

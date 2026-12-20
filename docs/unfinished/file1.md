@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-726 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+725 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -661,7 +661,6 @@ The inventory screen, the item box, the map, the file reader and item messages.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `append_consecutive_item_icon_uploads` | `game` 006A71D0 | 64 | [draft](../../src/menus/inventory_map_and_files/files_and_map_17_f1.c#L73) | Adds the packets for a run of item icons to the item message, one after the other |
 | `find_floor_of_room` | `game` 006A8860 | 66 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L615) | The floor of room at height y: the first whose parts include the room, among those of its group y is below the next one of; -1 if none |
 | `draw_screen_tab_strip` | `game` 006AA100 | 66 | [draft](../../src/menus/inventory_map_and_files/files_and_map_9_f1.c#L171) | Draws the item message window's three column backgrounds, then the chosen column's highlight, and updates the background's scrolling picture |
 | `store_position_record` | `game` 006B9A20 | 76 | [draft](../../src/menus/inventory_map_and_files/files_and_map_13_f1.c#L374) | Puts a position record into the table of 64 position records: a type 5 record is stored as type 4, a used slot with the same id is replaced, and when the table is full the oldest record is dropped to ... |
