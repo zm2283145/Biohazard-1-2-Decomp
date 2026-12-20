@@ -13,7 +13,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [alpha_hunter/](alpha_hunter) | Alpha hunter, MA-124 (type 22) | 112 |
 | [caterpillar/](caterpillar) | Giant caterpillar (type 10) | 71 |
 | [cocoon/](cocoon) | Moth cocoon holding a victim (type 38) | 9 |
-| [common/](common) | What enemies share: distances, picking a target, getting up again | 49 |
+| [common/](common) | What enemies share: distances, picking a target, getting up again | 50 |
 | [common_update/](common_update) | Turning, timers and which machine runs an enemy online | 112 |
 | [crow/](crow) | Crow (type 5) | 41 |
 | [crowd/](crowd) | Flat zombies that fill out crowds (type 17) | 3 |

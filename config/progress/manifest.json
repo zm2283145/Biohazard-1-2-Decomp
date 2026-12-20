@@ -1,5 +1,5 @@
 {
-  "inputs": "035e7890b63ecac4d98781386f314a8814e20cfad0f8af2c31e55024a1995ea0",
+  "inputs": "fcfb506cc9a72779d7b6eff5902e28978a08e6c7de1f4f164a3db69521850fdb",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "1739932afe8ea31436d04d29de5e1612611e43e6ffeaa044c9698f36622bfd1f",
-    "audit": "75af25f48742d8621a701e325da564a47ec3be54642196b469e50f53136169e7",
+    "report": "e12f72fc91434c6b2152edbee9021ada6e6a481917e784c7079dd8b5a963507b",
+    "audit": "b4c14a8cb8269bfe15495a2d66ec379b7a45fe77812b00fca04259b5a2da1f9a",
     "tables": {
       "main": [
         {
@@ -36010,6 +36010,24 @@
           "size": 24
         },
         {
+          "source": "src/game/enemies/common/action_dispatch_f1.c",
+          "section": ".data",
+          "address": 7167824,
+          "size": 120
+        },
+        {
+          "source": "src/game/enemies/common/action_dispatch_f1.c",
+          "section": ".data",
+          "address": 7167944,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common/action_dispatch_f1.c",
+          "section": ".data",
+          "address": 7167968,
+          "size": 16
+        },
+        {
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
           "section": ".data",
           "address": 7167984,
@@ -39202,6 +39220,42 @@
           "size": 32
         },
         {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7230000,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7230256,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7230336,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7230792,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7230824,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7231160,
+          "size": 12
+        },
+        {
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
           "section": ".data",
           "address": 7231472,
@@ -41146,6 +41200,30 @@
           "size": 84
         },
         {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7304672,
+          "size": 256
+        },
+        {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7304928,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7304960,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7305024,
+          "size": 256
+        },
+        {
           "source": "src/game/enemies/targeting/random_waits.c",
           "section": ".data",
           "address": 7305280,
@@ -41174,6 +41252,12 @@
           "section": ".data",
           "address": 7305568,
           "size": 128
+        },
+        {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7305696,
+          "size": 256
         },
         {
           "source": "src/game/weapons/damage_tables_f1.c",
@@ -77659,7 +77743,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "2bf276764364889eb333901052c2e59b42562c52c2e2b6c1614fdeeb21da2414",
+    "report": "f6a70838823d7b2ff9352a3005c1dd2708e6eefed66dcd8bda6944a93eb037fe",
     "audit": "2f8d387fdd1266fff39257e01c6a97854bc489815afe685c98949bd14b43aa8a",
     "tables": {
       "main": [
@@ -126102,10 +126186,46 @@
           "size": 48
         },
         {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7497840,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7498096,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7498176,
+          "size": 64
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7498368,
           "size": 16
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7498568,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7498600,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/chase_and_grab_data.c",
+          "section": ".data",
+          "address": 7498952,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -128088,6 +128208,30 @@
           "size": 84
         },
         {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7566672,
+          "size": 256
+        },
+        {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7566928,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7566960,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7567024,
+          "size": 256
+        },
+        {
           "source": "src/game/enemies/targeting/random_waits.c",
           "section": ".data",
           "address": 7567280,
@@ -128116,6 +128260,12 @@
           "section": ".data",
           "address": 7567568,
           "size": 128
+        },
+        {
+          "source": "src/game/enemies/targeting/timer_choices.c",
+          "section": ".data",
+          "address": 7567696,
+          "size": 256
         },
         {
           "source": "src/game/weapons/damage_tables_f2.c",

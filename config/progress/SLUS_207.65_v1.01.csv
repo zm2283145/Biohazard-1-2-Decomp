@@ -592,7 +592,7 @@ address,size,name,source
 0x5a5930,100,enable_sliding_contact_flag,src/game/not_sorted_yet/not_sorted_yet.c
 0x5a59a0,252,slide_door_to_stop,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5a5aa0,100,begin_positive_x_return_after_pause,src/game/not_sorted_yet/not_sorted_yet.c
-0x5a5b10,112,,
+0x5a5b10,104,advance_positive_x_return_and_snap,src/game/not_sorted_yet/not_sorted_yet.c
 0x5a5b80,200,integrate_slider_velocity,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x5a5c50,132,apply_x_displacement_to_bound_pose_and_linked_entity_candidate,src/game/not_sorted_yet/not_sorted_yet_16.c
 0x5a5ce0,80,SlidingModel_FinishCycle,src/game/not_sorted_yet/effects_pools_and_room_camera.c

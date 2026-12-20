@@ -6312,8 +6312,8 @@ game,initialize_confirmation_selection_and_register_draw_callback_candidate,0x57
 game,tick_confirmation_input_and_route_parent_task_phase_candidate,0x574f30,256,shared,src/game/not_sorted_yet/not_sorted_yet_15.c,False,False,True
 game,draw_choice_cursor,0x575030,124,shared,src/game/not_sorted_yet/not_sorted_yet_16.c,False,False,True
 game,emit_grid_sized_rectangle_from_signed_coordinates_candidate,0x5750b0,128,shared,src/game/not_sorted_yet/not_sorted_yet_15.c,False,False,True
-game,dispatch_sliding_model_controller_and_two_stage_initialization_candidate,0x575130,72,version,src/game/enemies/common/action_dispatch_f1.c,False,False,True
-game,func_00575180,0x575180,412,original,,False,False,True
+game,SlidingModel_Run,0x575130,72,version,src/game/enemies/common/action_dispatch_f1.c,False,False,True
+game,SlidingModel_Init,0x575180,412,version,src/game/enemies/common/action_dispatch_f1.c,False,False,True
 game,start_sliding,0x575320,192,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,SlidingModel_Update,0x5753e0,88,shared,src/game/not_sorted_yet/effects_pools_and_room_camera.c,False,False,True
 game,initialize_sliding_wait_phase,0x575440,32,shared,src/game/not_sorted_yet/not_sorted_yet_2.c,False,False,True

@@ -1764,8 +1764,10 @@ initialize_confirmation_selection_and_register_draw_callback_candidate = 0x00574
 tick_confirmation_input_and_route_parent_task_phase_candidate = 0x00574F30; // type:func
 // src: COMMUNITY unverified community label (probable)
 emit_grid_sized_rectangle_from_signed_coordinates_candidate = 0x005750B0; // type:func
-// src: COMMUNITY unverified community label (probable)
-dispatch_sliding_model_controller_and_two_stage_initialization_candidate = 0x00575130; // type:func
+// src: BEHAVIOUR stores the previous position and calls gSlidingModelActions by action
+SlidingModel_Run = 0x00575130; // type:func
+// src: BEHAVIOUR first action sets the sliding model at home then binds the room part and the object with id 0x1A
+SlidingModel_Init = 0x00575180; // type:func
 // src: BEHAVIOUR runs the handler for act[1] then pushes contacts out of the sliding model's rectangle
 SlidingModel_Update = 0x005753E0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -6865,7 +6867,6 @@ Crow_LieStep = 0x005B39C0; // type:func
 Crow_CircleStep = 0x005B3A80; // type:func
 // src: BEHAVIOUR jtbl_006D6F80[0]: swings with motion 12 or 13 by targetAngle and sets timer0 when done
 Leechman_SwipeTarget = 0x0059D0A0; // type:func guess
-func_00575180 = 0x00575180; // type:func
 // src: BEHAVIOUR function: The regis licker dies, falling to the floor, and sets a story flag in one room. (C name func_005802C0; table 23A84C[1]; src/file1_only/game/enemies/regis_licker/regis_licker.c:116; File 2: C
 // src: BEHAVIOUR plays motions 0x12, 0x13 and 0x10 (it falls to the floor) and goes to action 4 step 1; File 2's DieStep plays 0x14 then 0x11
 RegisLicker_FallToFloorStep = 0x005802C0; // type:func
@@ -8641,3 +8642,9 @@ gEnemyRouteTurnSpeeds = 0x006F7960;
 gZoneInteractionJob = 0x006D67AC;
 // src: BEHAVIOUR Scr_StartTimer and Scr_StopTimer select a timer by player and script slot
 gScriptTimers = 0x0048BE24;
+// src: BEHAVIOUR five collision spheres set as hitShape by SlidingModel_Init
+gSlidingModelShape = 0x006D5F50;
+// src: BEHAVIOUR start position and the position restored when the sliding model returns
+gSlidingModelHome = 0x006D5FC8;
+// src: BEHAVIOUR sliding model actions indexed by act[0] in SlidingModel_Run
+gSlidingModelActions = 0x006D5FE0;

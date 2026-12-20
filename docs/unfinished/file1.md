@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-749 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+748 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -59,7 +59,6 @@ One folder or file per enemy, and what they share.
 | `GMutant_StartNextPatternStep` | `game` 00659930 | 71 | [draft](../../src/game/enemies/g_mutant/g_mutant_pattern_choice.c#L57) | Starts action 1 at the next step of its pattern, with a random wait and the next route point in the direction it faces |
 | `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate` | `game` 00603260 | 77 | [draft](../../src/game/enemies/targeting/targeting_3.c#L54) | One of kind's eight waits at random, by the difficulty (D\_006F7740, in seconds), scaled by the percentage the weapon that hit t has in D\_006F79E0, in game frames (at least 1) |
 | `func_006C0BE0` | `game` 006C0BE0 | 89 | [draft](../../src/game/enemies/thanatos/thanatos_6_f1.c#L144) | Compares where it stands with the door it is heading for, by Thanatos\_GetRoomFloorBand's number for a place in the room |
-| `func_00575180` | `game` 00575180 | 103 | [action_dispatch_f1.c](../../src/game/enemies/common/action_dispatch_f1.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose |
 | `Crowd_Update` | `game` 00662EB0 | 105 | [draft](../../src/game/enemies/crowd/crowd_update_f1.c#L31) | Runs the crowd enemy for a frame: the first time it takes a figure for each place in its row of the table and starts each at a random point of its sway; after that it only sways them |
 | `func_006897A0` | `game` 006897A0 | 117 | [draft](../../src/game/enemies/placement/placement.c#L493) | Runs every enemy of the room for one frame: its step function, its move and its hit, in list order |
 | `func_00663560` | `game` 00663560 | 125 | [low_detail_zombie.c](../../src/game/enemies/low_detail_zombie.c) | Called by apply\_model\_style\_override\_and\_advance\_interaction\_records\_candidate |

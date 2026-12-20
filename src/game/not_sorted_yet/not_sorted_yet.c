@@ -60,7 +60,7 @@ extern DrawObjFull gPlayers[];
 extern void (*D_006D52D0[])(DrawObjFull *o);
 extern void (*D_006D5300[])(DrawObjFull *o);
 extern u8 D_006D54C0[];
-extern u8 D_006D5FC8[];
+extern Vec3 gSlidingModelHome;
 extern void (*D_006D65A0[])(DrawObjFull *o);
 extern void (*D_006D6600[])(DrawObjFull *o);
 extern s32 D_006D67C4[];
@@ -1334,7 +1334,7 @@ void advance_positive_x_return_and_snap(DrawObjFull *o) {
     if (!(o->pos[0] < FIELD(o, f32, 0x508))) {
         o->act[0] = 3;
         o->act[1] = 0;
-        *(Vec3 *)o->pos = *(Vec3 *)D_006D5FC8;
+        *(Vec3 *)o->pos = gSlidingModelHome;
     }
 }
 

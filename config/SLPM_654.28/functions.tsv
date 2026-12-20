@@ -590,8 +590,8 @@ game	00574ED0	22	initialize_confirmation_selection_and_register_draw_callback_ca
 game	00574F30	64	tick_confirmation_input_and_route_parent_task_phase_candidate	C	58A880
 game	00575030	31	draw_choice_cursor	C	5750B0
 game	005750B0	32	emit_grid_sized_rectangle_from_signed_coordinates_candidate	C	
-game	00575130	18	dispatch_sliding_model_controller_and_two_stage_initialization_candidate	C	
-game	00575180	103	func_00575180	left	5A79E0
+game	00575130	18	SlidingModel_Run	C	
+game	00575180	103	SlidingModel_Init	C	5A79E0
 game	00575320	48	start_sliding	C	5A9960
 game	005753E0	22	SlidingModel_Update	C	575980
 game	00575440	8	initialize_sliding_wait_phase	C	
