@@ -4327,7 +4327,7 @@ address,size,name,source
 0x6f1700,80,,
 0x6f1750,336,,
 0x6f18a0,672,,
-0x6f1b40,816,,
+0x6f1b40,816,Thanatos_TurnHeadToTarget,src/game/enemies/thanatos/thanatos_turn_head.c
 0x6f1e70,168,count_frames_in_same_cell,src/game/enemies/thanatos/thanatos.c
 0x6f1f20,156,Thanatos_StepRampValue,src/game/enemies/thanatos/thanatos.c
 0x6f1fc0,32,Thanatos_SetUp,src/game/enemies/thanatos/thanatos_f1.c

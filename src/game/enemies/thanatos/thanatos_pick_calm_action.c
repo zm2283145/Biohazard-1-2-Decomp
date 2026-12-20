@@ -108,6 +108,11 @@ void func_006C31B0(Thing *t, s8 a, void *b) {
     update_actor_record_position_from_resolved_interaction_descriptor_candidate(t, b, 0x23, random_number(1) & 7);
 }
 
+#endif
+
+/* The float the slide keeps the root motion's z in: at 0xD60 in File 1, 0xD7C in File 2. */
+#define SLIDE_SAVED_Z(t) (*(f32 *)VER(&(t)->unkD60, &(t)->f2_unkD7C))
+
 extern u8 D_0023BFE0;
 extern f32 D_0023BFEC;
 extern f32 D_0023BFE8;
@@ -118,7 +123,7 @@ void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
    the distance to the spot in `frames` frames (frames / gFrameStep ticks) and a turn per tick that reaches heading
    `yaw` the short way round, and faces the spot; step 1 counts down, then puts the actor at goalPos facing `yaw`.
    Returns 1 when done, 0 while moving.
-   File 1 only. */
+   Both games. */
 s32 Thanatos_SlideToSpot(Thing *t, Vec3 *to, u16 yaw, u16 frames) {
     Vec3 p = *to;
     s16 ang[4];
@@ -138,7 +143,7 @@ s32 Thanatos_SlideToSpot(Thing *t, Vec3 *to, u16 yaw, u16 frames) {
         t->rootMove[1] = 0.0f;
         n = frames / gFrameStep;
         t->rootMove[2] = D_0023BFE4 / (f32)n;
-        *(f32 *)&t->unkD60 = t->rootMove[2];
+        SLIDE_SAVED_Z(t) = t->rootMove[2];
         t->timer0 = n;
         y = yaw;
         cur = (u16)t->rot[1];
@@ -170,7 +175,7 @@ s32 Thanatos_SlideToSpot(Thing *t, Vec3 *to, u16 yaw, u16 frames) {
             t->rot[1] = yaw;
             return 1;
         }
-        t->rootMove[2] = *(f32 *)&t->unkD60;
+        t->rootMove[2] = SLIDE_SAVED_Z(t);
         t->rot[1] += t->spin[1];
         break;
     default:
@@ -179,6 +184,7 @@ s32 Thanatos_SlideToSpot(Thing *t, Vec3 *to, u16 yaw, u16 frames) {
     return 0;
 }
 
+#ifdef VERSION_F1
 /* Two-step timer tick (act[2] 0 and 1): sets a countdown, then calls func_006C4410 and Enemy_ForgetTargets when it
    ends;
    runs the actor's animation and sets player flag 0x50 every frame.

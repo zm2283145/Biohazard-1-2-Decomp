@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,228 functions are unfinished: 671 in File 1 and 1,557 in File 2.** 547 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,222 functions are unfinished: 671 in File 1 and 1,551 in File 2.** 547 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -13,17 +13,17 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Subject | Left in File 1 | Left in File 2 | With C to start from | Finished C | Readable |
 |---|---|---|---|---|---|
 | Game: camera | [2](unfinished/file1.md#game-camera) | [1](unfinished/file2.md#game-camera) | 3 | 13 | 38% |
-| Game: combat | [6](unfinished/file1.md#game-combat) | [10](unfinished/file2.md#game-combat) | 8 | 21 | 48% |
+| Game: combat | [6](unfinished/file1.md#game-combat) | [9](unfinished/file2.md#game-combat) | 8 | 21 | 48% |
 | Game: effects | [6](unfinished/file1.md#game-effects) | [16](unfinished/file2.md#game-effects) | 4 | 107 | 25% |
-| Game: enemies | [94](unfinished/file1.md#game-enemies) | [245](unfinished/file2.md#game-enemies) | 38 | 2,169 | 36% |
+| Game: enemies | [94](unfinished/file1.md#game-enemies) | [244](unfinished/file2.md#game-enemies) | 38 | 2,169 | 36% |
 | Game: game flow | [19](unfinished/file1.md#game-game-flow) | [34](unfinished/file2.md#game-game-flow) | 16 | 202 | 26% |
 | Game: items | [14](unfinished/file1.md#game-items) | [25](unfinished/file2.md#game-items) | 7 | 237 | 32% |
-| Game: not sorted yet | [86](unfinished/file1.md#game-not-sorted-yet) | [206](unfinished/file2.md#game-not-sorted-yet) | 46 | 852 | 24% |
+| Game: not sorted yet | [86](unfinished/file1.md#game-not-sorted-yet) | [204](unfinished/file2.md#game-not-sorted-yet) | 46 | 852 | 24% |
 | Game: other characters | [1](unfinished/file1.md#game-other-characters) | [17](unfinished/file2.md#game-other-characters) | 4 | 230 | 23% |
 | Game: partner ai | [8](unfinished/file1.md#game-partner-ai) | [16](unfinished/file2.md#game-partner-ai) | 22 | 289 | 43% |
-| Game: player | [98](unfinished/file1.md#game-player) | [440](unfinished/file2.md#game-player) | 65 | 1,367 | 16% |
+| Game: player | [98](unfinished/file1.md#game-player) | [439](unfinished/file2.md#game-player) | 65 | 1,367 | 16% |
 | Game: rooms | [19](unfinished/file1.md#game-rooms) | [50](unfinished/file2.md#game-rooms) | 30 | 274 | 18% |
-| Game: scripts | [11](unfinished/file1.md#game-scripts) | [67](unfinished/file2.md#game-scripts) | 11 | 493 | 24% |
+| Game: scripts | [11](unfinished/file1.md#game-scripts) | [66](unfinished/file2.md#game-scripts) | 11 | 493 | 24% |
 | Game: sound | 0 | [15](unfinished/file2.md#game-sound) | 0 | 40 | 8% |
 | Game: talk | [2](unfinished/file1.md#game-talk) | [11](unfinished/file2.md#game-talk) | 4 | 147 | 28% |
 | Game: weapons | 0 | [3](unfinished/file2.md#game-weapons) | 0 | 21 | 5% |

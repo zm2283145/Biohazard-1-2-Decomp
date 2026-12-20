@@ -6983,7 +6983,7 @@ game,func_0059D250,0x59d250,568,original,,False,False,True
 game,func_0059D490,0x59d490,3824,original,,False,False,True
 game,Char_KillAndDropItems,0x59e380,168,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
 game,Char_StartStanding,0x59e430,116,version,src/game/not_sorted_yet/not_sorted_yet_37_f2.c,False,False,True
-game,func_0059E4B0,0x59e4b0,668,original,,False,False,True
+game,Char_StepGetUp,0x59e4b0,668,shared,src/game/player/hurt/hurt.c,False,False,True
 game,func_0059E750,0x59e750,700,original,,False,False,True
 game,tick_secondary_three_motion_30C,0x59ea10,376,shared,src/game/player/hurt/hurt_2.c,False,False,True
 game,func_0059EB90,0x59eb90,1832,original,,False,False,True
@@ -8176,7 +8176,7 @@ game,func_0060CA90,0x60ca90,592,original,,False,False,True
 game,hold_visual1e_secondary_descriptor,0x60cce0,548,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,actor_action_two_state14_event_followup,0x60cf10,660,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,actor_action_two_state15_descriptor_hold,0x60d1b0,588,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
-game,func_0060D400,0x60d400,984,original,,False,False,True
+game,Char_StepTilt,0x60d400,984,shared,src/game/player/push_and_scripted/push_and_scripted_3.c,False,False,True
 game,func_0060D7E0,0x60d7e0,488,version,src/game/player/push_and_scripted/push_and_scripted_10_f2.c,False,False,True
 game,actor_action_two_state18_frame16,0x60d9d0,480,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,actor_action_two_state19_short,0x60dbb0,456,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
@@ -8692,7 +8692,7 @@ game,actor_action_one_state39_anchor,0x644d50,332,shared,src/game/player/player_
 game,actor_action_one_states21_22_motion,0x644ea0,564,version,src/game/player/player_47_f2.c,True,False,True
 game,actor_action_one_state24_request_wait_and_motion_candidate,0x6450e0,716,original,,False,False,True
 game,actor_action_one_state25_completion,0x6453b0,304,shared,src/game/player/player_5.c,False,False,True
-game,func_006454E0,0x6454e0,892,original,,False,False,True
+game,Char_StepDoorMotion,0x6454e0,892,shared,src/game/player/player_2.c,False,False,True
 game,func_0063F060,0x645860,1388,original,,False,False,True
 game,func_00645DD0,0x645dd0,620,version,src/game/player/player_34_f2.c,False,False,True
 game,func_00646040,0x646040,1084,original,,False,False,True
@@ -9766,7 +9766,7 @@ game,func_00696610,0x696610,3052,original,,False,False,True
 game,func_00697200,0x697200,488,original,,False,False,True
 game,func_006897A0,0x6973f0,488,draft,src/game/enemies/placement/placement.c,False,True,True
 game,Enemy_MarkBeatenSets,0x6975e0,184,version,src/game/enemies/placement/placement_frame_f2.c,False,False,True
-game,func_006976A0,0x6976a0,1128,original,,False,False,True
+game,Enemy_SetUpFromSet,0x6976a0,1128,shared,src/game/enemies/placement/placement.c,False,False,True
 game,Enemy_FindRouteIndex,0x697b10,88,shared,src/game/enemies/placement/placement_enemy_list.c,False,False,True
 game,Enemy_GetBitMask,0x697b70,36,version,src/game/enemies/placement/placement_frame_f2.c,False,False,True
 game,MotionEvents_00697BA0,0x697ba0,2572,version,src/game/player/player_32_f2.c,False,False,True
@@ -10374,7 +10374,7 @@ game,clear_push_walls,0x6ce410,20,shared,src/game/combat/hit_shapes/push_walls.c
 game,run_push_wall,0x6ce430,68,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True
 game,push_players_behind_wall,0x6ce480,304,draft,src/game/combat/hit_shapes/push_walls.c,False,True,True
 game,func_006CE5B0,0x6ce5b0,700,original,,False,False,True
-game,func_006BE9F0,0x6ce870,800,original,,False,False,True
+game,Thanatos_TurnHeadToTarget,0x6ce870,800,shared,src/game/enemies/thanatos/thanatos_turn_head.c,False,False,True
 game,count_frames_in_same_cell,0x6ceb90,168,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_StepRampValue,0x6cec40,156,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,func_006CECE0,0x6cece0,28,version,src/game/scripts/scripts_f2.c,False,False,True
@@ -10412,7 +10412,7 @@ game,func_006D2F00,0x6d2f00,28,version,src/game/scripts/scripts_f2.c,False,False
 game,Thanatos_WalkToDoorStep,0x6d2f20,1036,shared,src/game/enemies/thanatos/thanatos_walk_to_door.c,False,False,True
 game,func_006D3330,0x6d3330,616,original,,False,False,True
 game,func_006D35A0,0x6d35a0,192,version,src/game/scripts/scripts_12_f2.c,False,False,True
-game,func_006C3270,0x6d3660,516,original,,False,False,True
+game,Thanatos_SlideToSpot,0x6d3660,516,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,func_006D3870,0x6d3870,60,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006D38B0,0x6d38b0,724,original,,False,False,True
 game,Thanatos_PlaceAtRoomEntry,0x6d3b90,460,version,src/game/scripts/scripts_12_f2.c,False,False,True

@@ -982,7 +982,7 @@ void actor_action_one_state1f_secondary_noop(void) {
 
 /* Walks to the door spot, then plays the door's motion from the table and starts the door at the motion's event
    frame.
-   File 1 only. */
+   Both games; File 2 starts no door model program for actions 0x26 and 0x27. */
 void Char_StepDoorMotion(DrawObjFull *o) {
     o->moveFlags |= 0xD;
     o->unk31[1] = 0xFF;
@@ -1038,7 +1038,9 @@ void Char_StepDoorMotion(DrawObjFull *o) {
         case 0x27:
             if (animation_event_crosses_frame_candidate_00543460(o, 0, D_006E78F0[o->doorAction].frame[CHAR_KIND(o)],
                                                                  o->motionSpeed)) {
-                func_00683D40(o, o->doorModel);
+#ifndef VERSION_F2
+                func_00683D40(o, o->doorModel);   /* File 2 does not start this door model */
+#endif
                 o->act[2] = 4;
             }
             break;

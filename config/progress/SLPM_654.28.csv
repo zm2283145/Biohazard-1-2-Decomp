@@ -10063,7 +10063,7 @@ game,clear_push_walls,0x6be5a0,20,shared,src/game/combat/hit_shapes/push_walls.c
 game,run_push_wall,0x6be5c0,68,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True
 game,push_players_behind_wall,0x6be610,324,draft,src/game/combat/hit_shapes/push_walls.c,False,True,True
 game,Thanatos_Update,0x6be760,652,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
-game,Thanatos_TurnHeadToTarget,0x6be9f0,800,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
+game,Thanatos_TurnHeadToTarget,0x6be9f0,800,shared,src/game/enemies/thanatos/thanatos_turn_head.c,False,False,True
 game,count_frames_in_same_cell,0x6bed10,168,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_StepRampValue,0x6bedc0,156,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_SetUp,0x6bee60,28,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True

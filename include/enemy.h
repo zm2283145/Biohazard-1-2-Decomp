@@ -285,7 +285,7 @@ typedef struct Enemy {
     f32 unkBD0;                      /* 0xBD0 / 0xBE8: a second range (its set's unk4B), passed beside it */
     f32 targetDist;                  /* 0xBD4 / 0xBEC */
 #ifdef VERSION_F2
-    u8 f2_unkBF0[0x4];
+    f32 f2_unkBF0;                   /* 0xBF0 (File 2 only): Enemy_SetUpFromSet starts it at 1.0 */
 #endif
     s16 targetAngle;                 /* 0xBD8 / 0xBF4: its target's direction from its heading */
     s16 turnSpeed;                   /* 0xBDA / 0xBF6 */

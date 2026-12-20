@@ -502,7 +502,7 @@ s32 func_00604B40();
 s32 func_00604B80();
 s32 func_00604CA0();
 void actor_action_two_state14_event_followup();
-void func_0060D400();
+void Char_StepTilt();
 void func_0060D7E0();
 void func_0060E340();
 void Char_RunActionOneChecks();

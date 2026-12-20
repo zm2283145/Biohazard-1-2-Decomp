@@ -83,7 +83,7 @@ void actor_action_one_state1e_motion_three(DrawObjFull *o);
 void actor_action_one_states21_22_motion(DrawObjFull *o);
 void actor_action_one_state24_request_wait_and_motion_candidate(DrawObjFull *o);
 void actor_action_one_state25_completion(DrawObjFull *o);
-void func_006454E0(DrawObjFull *o);
+void Char_StepDoorMotion(DrawObjFull *o);
 void func_0063F060(DrawObjFull *o);
 void func_00645DD0(ActorF2 *a);
 void func_00646710(DrawObjFull *o);

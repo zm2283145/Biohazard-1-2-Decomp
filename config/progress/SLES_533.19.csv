@@ -1484,7 +1484,7 @@ address,size,name,source
 0x631d10,3840,,
 0x632c10,168,Char_KillAndDropItems,src/game/not_sorted_yet/not_sorted_yet_28_f2.c
 0x632cc0,116,Char_StartStanding,src/game/not_sorted_yet/not_sorted_yet_37_f2.c
-0x632d40,672,,
+0x632d40,668,Char_StepGetUp,src/game/player/hurt/hurt.c
 0x632fe0,720,,
 0x6332b0,376,tick_secondary_three_motion_30C,src/game/player/hurt/hurt_2.c
 0x633430,1840,,
@@ -2728,7 +2728,7 @@ address,size,name,source
 0x6a8250,548,hold_visual1e_secondary_descriptor,src/game/player/push_and_scripted/push_and_scripted.c
 0x6a8480,660,actor_action_two_state14_event_followup,src/game/player/push_and_scripted/push_and_scripted.c
 0x6a8720,588,actor_action_two_state15_descriptor_hold,src/game/player/push_and_scripted/push_and_scripted.c
-0x6a8970,992,,
+0x6a8970,984,Char_StepTilt,src/game/player/push_and_scripted/push_and_scripted_3.c
 0x6a8d50,496,,
 0x6a8f40,480,actor_action_two_state18_frame16,src/game/player/push_and_scripted/push_and_scripted.c
 0x6a9120,456,actor_action_two_state19_short,src/game/player/push_and_scripted/push_and_scripted.c
@@ -3243,7 +3243,7 @@ address,size,name,source
 0x6e09e0,564,actor_action_one_states21_22_motion,src/game/player/player_47_f2.c
 0x6e0c20,720,,
 0x6e0ef0,304,actor_action_one_state25_completion,src/game/player/player_5.c
-0x6e1020,896,,
+0x6e1020,892,Char_StepDoorMotion,src/game/player/player_2.c
 0x6e13a0,1408,,
 0x6e1920,620,func_00645DD0,src/game/player/player_34_f2.c
 0x6e1b90,1088,,
@@ -4311,7 +4311,7 @@ address,size,name,source
 0x733110,496,,
 0x733300,528,,
 0x733510,192,,
-0x7335d0,1136,,
+0x7335d0,1128,Enemy_SetUpFromSet,src/game/enemies/placement/placement.c
 0x733a40,88,Enemy_FindRouteIndex,src/game/enemies/placement/placement_enemy_list.c
 0x733aa0,36,Enemy_GetBitMask,src/game/enemies/placement/placement_frame_f2.c
 0x733ad0,2572,MotionEvents_00697BA0,src/game/player/player_32_f2.c
@@ -4911,7 +4911,7 @@ address,size,name,source
 0x76b480,80,,
 0x76b4d0,320,,
 0x76b610,720,,
-0x76b8e0,816,,
+0x76b8e0,816,Thanatos_TurnHeadToTarget,src/game/enemies/thanatos/thanatos_turn_head.c
 0x76bc10,168,count_frames_in_same_cell,src/game/enemies/thanatos/thanatos.c
 0x76bcc0,156,Thanatos_StepRampValue,src/game/enemies/thanatos/thanatos.c
 0x76bd60,1008,,
@@ -4943,9 +4943,10 @@ address,size,name,source
 0x76fa00,128,,
 0x76fa80,944,,
 0x76fe30,880,,
-0x7701a0,1136,,
+0x7701a0,32,,
+0x7701c0,1092,Thanatos_WalkToDoorStep,src/game/enemies/thanatos/thanatos_walk_to_door.c
 0x770610,624,,
-0x770880,192,,
+0x770880,192,func_006D35A0,src/game/scripts/scripts_12_f2.c
 0x770940,544,,
 0x770b60,800,,
 0x770e80,460,Thanatos_PlaceAtRoomEntry,src/game/scripts/scripts_12_f2.c

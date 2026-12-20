@@ -49,8 +49,8 @@ extern f32 gEnemySightRanges[];
 extern s16 gEnemyTurnSpeeds[][8];
 extern s16 gEnemyRouteTurnSpeeds[][8];
 extern u8 D_006F7AE0[];
-extern u8 gNpcPool[][0x1170]; /* the enemies */
-extern u8 gPlayers[][0x10E0]; /* the players */
+extern u8 gNpcPool[][VER(0x1170, 0x1180)]; /* the enemies */
+extern u8 gPlayers[][VER(0x10E0, 0x1100)]; /* the players */
 extern s8 gFrameStep;
 extern u8 D_0023BF84[4];
 extern u8 D_0023BD80;
@@ -407,7 +407,7 @@ void Enemy_LoadTargetPriorities(Thing *t) {
 
 /* Sets an enemy up from its enemy set: health, place and direction, size, target and the numbers that say how it
    behaves.
-   File 1 only. */
+   Both games; File 2 also starts a few more fields. */
 void Enemy_SetUpFromSet(Thing *t, EnemySet *e) {
     s16 i;
 
@@ -447,6 +447,10 @@ void Enemy_SetUpFromSet(Thing *t, EnemySet *e) {
     }
     t->unkBA6 = 0;
     t->knockDown = 0;
+#ifdef VERSION_F2
+    *(s16 *)((u8 *)t + 0xC52) = 0;   /* File 2 also clears the half-word at 0xC52 */
+    t->f2_unkBF0 = 1.0f;
+#endif
     t->weight = get_actor_weight(t);
     t->scale[0] = t->scale[1] = t->scale[2] = gThingKinds[t->kind].defs[t->def].scale;
     if (e->scale[0] != 0) {
@@ -473,8 +477,13 @@ void Enemy_SetUpFromSet(Thing *t, EnemySet *e) {
     t->unkC8A = e->unk49;
     t->turnSpeed = gEnemyTurnSpeeds[e->turnRow][random_number(0) & 7];
     t->turnSpeed2 = gEnemyRouteTurnSpeeds[e->turnRow][random_number(0) & 7];
+#ifdef VERSION_F2
+    t->f2_unkC28[0x14] = 1;   /* File 2 sets the byte at 0xC3C here instead of clearing unkC21 */
+    t->unkC20 = 1;
+#else
     t->unkC20 = 1;
     t->unkC21 = 0;
+#endif
     t->unkC22 = 0;
     t->unkC23 = 0;
     t->unkC24 = D_006F7AE0[t->kind];

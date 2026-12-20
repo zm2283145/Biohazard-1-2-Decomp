@@ -28,10 +28,12 @@ s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, u8 layer, f
 void spawn_effect41_at_actor_node_xz_and_actor_height_candidate(DrawObjFull *o);
 
 /* Tilts the character to the ground over the length of a motion, holds the pose, then tilts it back up.
-   File 1 only. */
+   Both games; File 2 moved one status bit and sets unk31[1] only in steps 0 to 2. */
 void Char_StepTilt(DrawObjFull *o) {
     o->flags &= ~0x100;
-    o->unk31[1] = 0xFF;
+#ifndef VERSION_F2
+    o->unk31[1] = 0xFF;   /* File 2 sets it in steps 0 to 2 instead */
+#endif
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
@@ -41,12 +43,18 @@ void Char_StepTilt(DrawObjFull *o) {
         o->unkD10[0] = 1;
         Char_SaveStart(o);
         o->act[2]++;
+#ifdef VERSION_F2
+        o->unk31[1] = 0xFF;
+#endif
         o->unk4E4[0] = 0;
         o->unk4E4[1] = 0;
         o->unk4E4[2] = 0;
         o->aimPitch = 0;
     case 1:
         o->act[2]++;
+#ifdef VERSION_F2
+        o->unk31[1] = 0xFF;
+#endif
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, D_006DC480, 0.0f, 10.0f);
         o->unk548 |= 1;
@@ -54,6 +62,11 @@ void Char_StepTilt(DrawObjFull *o) {
         o->tiltStep = 1.0f / (gOptions.halfRate ? 16.0f : 32.0f);
         break;
     case 2:
+#ifdef VERSION_F2
+        if (o->unk1E4 < 30.0f) {
+            o->unk31[1] = 0xFF;
+        }
+#endif
         if (animation_event_crosses_frame_candidate_00543460(o, 0, 32.0f, 1.0f)) {
             spawn_effect41_at_actor_node_xz_and_actor_height_candidate(o);
         }
@@ -68,18 +81,18 @@ void Char_StepTilt(DrawObjFull *o) {
         break;
     case 3:
         o->act[2]++;
-        o->status |= 0x20000000;
+        o->status |= VER(0x20000000, 0x800);
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, D_006DC488, 0.0f, 10.0f);
         activate_actor_animation_track_banks(o);
         break;
     case 4:
-        o->status |= 0x20000000;
+        o->status |= VER(0x20000000, 0x800);
         tick_actor_animation_tracks_candidate(o, 1.0f);
         break;
     case 0xFF:
         o->act[2] = 5;
-        o->status |= 0x20000000;
+        o->status |= VER(0x20000000, 0x800);
         or_primary_animation_track_flags_82(o);
         Char_StartMotionRef(o, D_006DC490, 0.0f, 10.0f);
         o->unk548 |= 1;
@@ -87,14 +100,14 @@ void Char_StepTilt(DrawObjFull *o) {
         o->tiltStep = -1.0f * (1.0f / (gOptions.halfRate ? 20.0f : 40.0f));
         break;
     case 5:
-        o->status |= 0x20000000;
+        o->status |= VER(0x20000000, 0x800);
         o->unk31[1] = 0;
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
             o->act[2]++;
         }
         break;
     case 6:
-        o->status |= 0x20000000;
+        o->status |= VER(0x20000000, 0x800);
         o->unk31[1] = 0;
         o->motionKind = 0;
         o->unk548 &= ~1;

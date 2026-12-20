@@ -1,5 +1,5 @@
 {
-  "inputs": "314bf4ad9f5a0492f37a243ca90dabd47617166abfdaf013d7da1c91c66ead70",
+  "inputs": "03b7454b22921c9dd1f90601361837c8f094e6e205f6fb3c70770063114549b7",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "427798d6d878291b7f3f8fe229e2ff941d754e0fbc406c10b697f10bb22cae08",
-    "audit": "b04bbbb3b7de392e14284ffa7fe1d5442645501128166bd56236adb6d6c88fa5",
+    "report": "fed60504bc49ce99a7165f70162062914a1e71ac17132d81709fe3f6f3ea3560",
+    "audit": "4e01a360b747da910640081f63b1d31af68909bfb6d862df2f5a17606f6bff0c",
     "tables": {
       "main": [
         {
@@ -81717,8 +81717,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "f0431a8f1eb3e18cc5db17f6f9230f3437616f6f6a3c65a34dc487d2524f0ece",
-    "audit": "77eb98083431380d7c9418b98260cd93404998b08df05255bccc4df6c5f7374a",
+    "report": "92fe202aa8a1ef00a2ced3e0e18018a3a42605c678fd99c4caef01d7105ea421",
+    "audit": "a047e5bc7764db507ab22a15b6b3486e82b1613f20025f983f184462207a3f33",
     "tables": {
       "main": [
         {
@@ -130657,9 +130657,15 @@
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
+          "section": ".sdata",
           "address": 7462864,
-          "size": 16
+          "size": 8
+        },
+        {
+          "source": "src/menus/in_game/game_table_data_f2.c",
+          "section": ".sdata",
+          "address": 7462872,
+          "size": 8
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",

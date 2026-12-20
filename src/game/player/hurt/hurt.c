@@ -127,7 +127,7 @@ void restore_action_one_base_motion_after_actor_status_helper_three_candidate(Dr
 }
 
 /* Plays the get-up motion after a fall, cut short when in danger, and returns to the idle state.
-   File 1 only. */
+   Both games; File 2 moved one status bit and can skip the blend. */
 void Char_StepGetUp(DrawObjFull *o) {
     f32 d;
 
@@ -136,7 +136,7 @@ void Char_StepGetUp(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
     }
-    o->status |= 0x2000000;
+    o->status |= VER(0x2000000, 0x8000);   /* File 2 moved this bit */
     switch (o->act[2]) {
     case 0:
         o->motionKind = 0x1F;
@@ -147,7 +147,8 @@ void Char_StepGetUp(DrawObjFull *o) {
     case 1:
         o->act[2]++;
         or_primary_animation_track_flags_82(o);
-        Char_StartMotion(o, o->act[1] == 0x11 ? 0x103F : 0x1041, 0.0f, 10.0f);
+        /* File 2 starts the motion without a blend when act[3] is set. */
+        Char_StartMotion(o, o->act[1] == 0x11 ? 0x103F : 0x1041, 0.0f, VER(10.0f, o->act[3] != 0 ? 0.0f : 10.0f));
         o->unk548 |= 1;
         o->tilt = 1.0f;
         if (gOptionsHalfRate[0] != 0) {
