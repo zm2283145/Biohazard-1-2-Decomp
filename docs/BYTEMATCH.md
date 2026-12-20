@@ -157,6 +157,14 @@ source only when that adds placements and keeps every placement, size and refere
 Japanese object. Such a function can be longer than its Japanese twin. It earns credit only
 through the same placement, reference and link checks.
 
+The GCC libraries call static helpers through a section symbol such as `.text.helper`.
+The verifier reads that as a call to the helper in the same object. The caller then
+counts only if the helper is placed and linked from that same object.
+
+For US File 1 the rebuild also defines `VERSION_F1_US`. The US network front-end record
+has 8 more bytes after offset 0x457 and 0x50 more before 0xF0A (`include/netwk_front.h`).
+Only the regional rebuild uses this define, so the Japanese objects do not change.
+
 For a field with only one caller, the verifier checks selected offsets in the enemy, options,
 game state and scene flag records. The record base and a second member must each have one
 address supported by at least two other callers. Their spacing and the field offset must

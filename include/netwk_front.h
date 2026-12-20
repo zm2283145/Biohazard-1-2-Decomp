@@ -5,6 +5,14 @@
  * 0x53C, 8 more before 0x546, 0xC more before 0x8D0 and 0x1E more after 0x97B. */
 #include "netwk_ver.h"
 
+/* US File 1 (VERSION_F1_US, regional builds only) has 8 bytes more between 0x45C and 0x498 and 0x50 more
+ * between 0x982 and 0xFA6 (measured from the US disc's code). */
+#ifdef VERSION_F1_US
+#define NETFRONT_US(n) (n)
+#else
+#define NETFRONT_US(n) 0
+#endif
+
 typedef struct NetFrontWork {
     s8 unk0;                        /* 0x0: the screen; 6 ignores late request results */
     u8 unk1;
@@ -65,7 +73,7 @@ typedef struct NetFrontWork {
     u16 unk452;                     /* 0x452 */
     u16 unk454;                     /* 0x454 */
     u8 unk456;                      /* 0x456 */
-    u8 unk457[0x498 - 0x457];
+    u8 unk457[0x498 - 0x457 + NETFRONT_US(8)];
     s8 unk498;                      /* 0x498: three bytes of cnLBS_Get_MatchInfomation's answer */
     s8 unk499;                      /* 0x499 */
     s8 unk49A;                      /* 0x49A */
@@ -115,7 +123,7 @@ typedef struct NetFrontWork {
     u8 unk97F[0x981 - 0x97F];
     u8 unk981;                      /* 0x981: a message is waiting */
     s8 unk982;                      /* 0x982: frames it shows, counted up to 0 */
-    u8 unk983[0xF0A - 0x983];
+    u8 unk983[0xF0A - 0x983 + NETFRONT_US(0x50)];
     char unkF0A[0xF26 - 0xF0A];     /* 0xF0A */
     char unkF26[0xFA7 - 0xF26];     /* 0xF26 */
     u8 unkFA7;                      /* 0xFA7 */

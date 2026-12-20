@@ -197,7 +197,10 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
         ro_section = ".rodata." + name
         if section not in sh_names:
             continue
-        refs = rels[section]
+        # GCC refers to a static function of the same file through its section symbol. Name the
+        # function instead; like any static helper it must then be linked from this object too.
+        statics = {s[6:] for _, _, s in rels[section] if s.startswith(".text.") and s in sh_names}
+        refs = [(o, k, s[6:] if s[6:] in statics and s.startswith(".text.") else s) for o, k, s in rels[section]]
         ro_subs = [nm for nm in sh_names if nm == ro_section or nm.startswith(ro_section + ".")]
         has_single_ro = len(ro_subs) == 1 and ro_subs[0] == ro_section and shared_owner in (None, name)
         ro_idx = str(sh_names.index(ro_section)) if has_single_ro else None
@@ -208,7 +211,7 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
         ro_syms = ()
         allowed = True
         need_ro = False
-        fn_local = set(local)
+        fn_local = set(local) | (statics - {name})
         for _, _, symbol in refs:
             if re.fullmatch(r"[a-zA-Z_]\w*", symbol):
                 continue
@@ -238,12 +241,16 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
                             game=elf, jp_address=row["address"])
 
 
-def regional_functions(game, elf, module, rows):
+REGION_DEFINES = {("f1", "US"): " -DVERSION_F1_US"}
+
+
+def regional_functions(game, elf, module, rows, region):
     """Rebuild each Metrowerks source of a module without small-data addressing.
 
     The US and PAL builds load small globals with absolute addresses where Japan uses GP,
-    as the regional gameplay overlays do. The C stays unchanged. A function of such an object
-    earns credit only through the same placement and link checks as a Japanese object.
+    as the regional gameplay overlays do. REGION_DEFINES selects a region's own record
+    layouts. A function of such an object earns credit only through the same placement and
+    link checks as a Japanese object.
     """
     import os
     from us_gameplay import regional_flags
@@ -253,13 +260,13 @@ def regional_functions(game, elf, module, rows):
         if eligible(row):
             files[row["source"]].append(row)
     compilers = ROOT / "tools/compilers"
-    output = OUT / elf / module
+    output = OUT / elf / region / module
     output.mkdir(parents=True, exist_ok=True)
     for source, members in sorted(files.items()):
         cc, flags = build.compiler_for(ROOT / source, game)
         if not cc.startswith("mwcps2") or "-sdatathreshold" in flags:
             continue
-        flags += " -sdatathreshold 0" + regional_flags(source)
+        flags += " -sdatathreshold 0" + regional_flags(source) + REGION_DEFINES.get((game, region), "")
         obj = output / (source.replace("/", "_") + ".o")
         raw = obj.with_suffix(".raw.o")
         result = build.run_mwcc(compilers, cc, compilers / cc / "mwccps2.exe", flags, [f"-DVERSION_{game.upper()}"],
@@ -460,9 +467,11 @@ def main(versions):
         jp = loaded_sections(elf)
         functions = {name: list(compiled_functions(elf, name, rows, *jp[name]))
                      for name, rows in donors.items() if name != "game"}
-        regional = {name: [f for _, obj, members in regional_functions(game, elf, name, rows)
-                           for _, f in object_functions(obj, members, elf, None, jp[name][2])]
-                    for name, rows in donors.items() if name != "game"}
+        regional = {}
+        for region in sorted({VERSIONS[v]["region"] for v in targets}):
+            regional[region] = {name: [f for _, obj, members in regional_functions(game, elf, name, rows, region)
+                                       for _, f in object_functions(obj, members, elf, None, jp[name][2])]
+                                for name, rows in donors.items() if name != "game"}
         for version in targets:
             spec = VERSIONS[version]
             retail = loaded_sections(version)
@@ -476,7 +485,7 @@ def main(versions):
                     continue
                 evidence = partial(disc_evidence, game, name, jp, retail, donors,
                                    main_confirmed=main_confirmed if name != "main" else None)
-                candidates = choose_layouts(functions[name], regional[name], base, text, data)
+                candidates = choose_layouts(functions[name], regional[spec["region"]][name], base, text, data)
                 group = relink(directory / name, candidates, base, text, data, evidence,
                                main_confirmed if name == "main" else None)
                 if group:
