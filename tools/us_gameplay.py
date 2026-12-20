@@ -961,8 +961,10 @@ def neighbour_placements(functions, placed, text, base, starts, fits, game, step
 
     The candidate must be the only entry point between the regional copies of its
     nearest placed Japanese neighbours where the body fits, and lie at the same
-    distance as in Japan from one of them. Every bit outside relocations must agree,
-    and fits(f, start, refs) must accept the entry point and any switch table.
+    distance as in Japan from one of them. When several entry points fit, the gap must
+    be exactly as long as in Japan and every Japanese candidate in it must fit at its
+    own Japanese distance. Every bit outside relocations must agree, and
+    fits(f, start, refs) must accept the entry point and any switch table.
     """
     keys = shape(text)
     index = defaultdict(list)
@@ -972,6 +974,8 @@ def neighbour_placements(functions, placed, text, base, starts, fits, game, step
     have = {f.name for _, f, _ in placed}
     anchors = sorted((f.jp_address, start, start + len(f.code)) for start, f, _ in placed if f.game == game)
     japanese = [a for a, _, _ in anchors]
+    by_address = sorted((f for f in functions if f.game == game), key=lambda f: f.jp_address)
+    addresses = [f.jp_address for f in by_address]
     for f in functions:
         n = len(f.code)
         if f.name in have or f.game != game or n < 8:
@@ -992,11 +996,21 @@ def neighbour_placements(functions, placed, text, base, starts, fits, game, step
             refs = references(f, text[offset:offset + n])
             if refs is not None and fits(f, start, refs):
                 places.append((start, refs))
-        if len(places) != 1:
+        if len(places) == 1:
+            start, refs = places[0]
+            if start - prev_us == f.jp_address - prev_jp or next_us - start == next_jp - f.jp_address:
+                yield start, f, refs
             continue
-        start, refs = places[0]
-        if start - prev_us == f.jp_address - prev_jp or next_us - start == next_jp - f.jp_address:
-            yield start, f, refs
+        # Several look-alikes (such as system call wrappers): the gap between the
+        # neighbours must be exactly as long as in Japan, and every candidate the
+        # Japanese gap holds must fit at its own Japanese distance from them.
+        expected = prev_us + f.jp_address - prev_jp
+        if next_us - prev_us != next_jp - prev_jp or expected not in dict(places):
+            continue
+        if all(references(g, text[prev_us + g.jp_address - prev_jp - base:
+                                  prev_us + g.jp_address - prev_jp - base + len(g.code)]) is not None
+               for g in by_address[bisect_right(addresses, prev_jp):bisect_right(addresses, next_jp - 1)]):
+            yield expected, f, dict(places)[expected]
 
 
 def by_neighbours(functions, found, text, base, starts, fits, game, step=16):

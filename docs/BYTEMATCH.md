@@ -157,6 +157,11 @@ source only when that adds placements and keeps every placement, size and refere
 Japanese object. Such a function can be longer than its Japanese twin. It earns credit only
 through the same placement, reference and link checks.
 
+Neighbour placement normally needs exactly one fitting entry point between the two nearest
+placed neighbours. Library wrappers often look alike, so several fit. Such a body is then
+placed at its Japanese distance only when the gap is exactly as long as in Japan and every
+Japanese candidate in the gap fits at its own Japanese distance.
+
 A short body, such as a system call stub, is too small for the shape checks. Its exact
 bytes locate it instead when they are unique in the code of both discs, contain at least
 six different byte values and sit at the referenced address. The system call number makes
