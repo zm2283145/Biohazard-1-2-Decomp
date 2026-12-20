@@ -2166,7 +2166,7 @@ main,MPVM2V_Finish,0x15b548,20,shared,libraries/cri/mpeg_video/func_00BD9840.c,F
 main,MPVM2V_Create,0x15b560,20,shared,libraries/cri/mpeg_video/func_00BD9840_1.c,False,False,True
 main,MPVM2V_Destroy,0x15b578,24,shared,libraries/cri/mpeg_video/func_00BD9840_1.c,False,False,True
 main,MPVM2V_DecodePicAtr,0x15b590,192,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
-main,MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate,0x15b650,340,original,,False,False,True
+main,mpv_GetLowerInf,0x15b650,340,draft,libraries/cri/mpeg_video/mpvhdr_scan.c,False,True,True
 main,mpv_MulDiv,0x15b7a8,20,shared,libraries/cri/mpeg_video/mpv.c,False,False,True
 main,UTY_MulDiv,0x15b7c0,108,version,libraries/cri/system/UTY_MulDiv_f1.c,False,False,True
 main,UTY_MulDivRound,0x15b830,176,version,libraries/cri/system/UTY_MulDivRound_f1.c,False,False,True
@@ -3240,7 +3240,7 @@ main,sftst_ModifyHist,0x1780b8,92,shared,libraries/cri/sofdec/sfdtst.c,False,Fal
 main,sftst_CalcMovAve,0x178118,76,shared,libraries/cri/sofdec/sfdtst.c,False,False,True
 main,SFDEB_InitTst,0x178168,20,shared,libraries/cri/sofdec/sfdtst.c,False,False,True
 main,sftst_DebInit,0x178180,348,shared,libraries/cri/sofdec/sfdtst.c,False,False,True
-main,sftst_DebWrite,0x1782e0,584,original,,False,False,True
+main,sftst_DebWrite,0x1782e0,584,shared,libraries/cri/sofdec/sfdtst.c,False,False,True
 main,SFD_SetSystemUsrSj,0x178528,292,shared,libraries/cri/sofdec/sfdainf_scan.c,False,False,True
 main,SFD_SetUsrSj,0x178650,272,shared,libraries/cri/sofdec/sfdainf_scan.c,False,False,True
 main,SFUO_Init,0x178760,8,shared,libraries/cri/not_identified/obj_001905C0.gcc.c,False,False,True

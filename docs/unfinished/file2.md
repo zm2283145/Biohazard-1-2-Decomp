@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,654 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,653 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1953,7 +1953,6 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `strncmp` | `main` 0010B0E8 | 110 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strncmp |
 | `sfxzmv_MakeZ16TblFromOrgZ32` | `main` 0017DBC0 | 116 | [sfxz.c](../../libraries/cri/sofdec/sfxz.c) | Its name says: sfxzmv MakeZ16TblFromOrgZ32 |
 | `func_0017D988` | `main` 0017D908 | 134 | [sfxz.c](../../libraries/cri/sofdec/sfxz.c) | Nothing known yet |
-| `sftst_DebWrite` | `main` 00178260 | 146 | [sfdtst.c](../../libraries/cri/sofdec/sfdtst.c) | Its name says: sftst DebWrite |
 | `func_001840A8` | `main` 001840A8 | 157 | [draft](../../libraries/sony/not_identified/func_002B8260_f2.c#L23) | Called by func\_00184320. Calls strcmp, strlen, func\_00182B88 |
 | `serialize_PS2RNA_group_control_deltas_into_DTX_command_block_candidate` | `main` 0013DCC0 | 174 | [ps2_rna.c](../../libraries/cri/adx/ps2_rna.c) | Its name says: serialize PS2RNA group control deltas into DTX command block |
 | `Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candidate` | `main` 0016EBD8 | 198 | [sfmpv_scan9.c](../../libraries/cri/sofdec/sfmpv_scan9.c) | Its name says: Sofdec reserve or reuse picture record and prepare reference request |

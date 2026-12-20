@@ -1,5 +1,5 @@
 {
-  "inputs": "2b34e8daa3bf32602164aff15b4860859b6a526e48e2ea9bd56c0845c17316f7",
+  "inputs": "95484ebf3815254af4e6442a2456c2265b132d1864bb51247486475b3d7707f0",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "2d2df1b798195e4e09acecff7f09b803ddd1ba0916e4b5ab9dea810897078a34",
-    "audit": "b9abdf8b2da4a741f6233891e30ac2d1b42f3df357838912614cf7b821edfbc0",
+    "report": "3e18df9e272aa4539c6b0797686c902a0bbde21495d0398bb82ecbd6d4d419c0",
+    "audit": "569736170c0b0d0575262e29ab517e19ca8f819a0ccec79bbdfff102cd6c207a",
     "tables": {
       "main": [
         {
@@ -7636,16 +7636,9 @@
           "size": 274
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
-          "section": ".data",
+          "name": "sftst_DebWrite",
           "address": 2238712,
-          "size": 120
-        },
-        {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
-          "section": ".data",
-          "address": 2238832,
-          "size": 8
+          "size": 128
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
@@ -81715,8 +81708,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "664c50a420d31ed7efc5f022b2fae002b9ca795a394dfc1394652bf22ef5479e",
-    "audit": "91fc30656fa0f61397eb1ab1fe2f6ce8c970c04e737f07b66c331bcd0d3bc276",
+    "report": "94464d3e06a44e0b1197b1e7766f14e94724161c3b63175482b91b8d02e9ebd4",
+    "audit": "b49c8d198ed55556421ee7978a5b3662242d0865ff3869395921d29e1ed982a0",
     "tables": {
       "main": [
         {
@@ -90029,16 +90022,9 @@
           "size": 274
         },
         {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
+          "name": "sftst_DebWrite",
           "address": 2266360,
-          "size": 120
-        },
-        {
-          "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
-          "section": ".data",
-          "address": 2266480,
-          "size": 8
+          "size": 128
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",

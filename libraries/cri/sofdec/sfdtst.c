@@ -4,6 +4,7 @@
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfdtst.c. */
 #include "cri/string_2.h"
 #include "cri/sfd_ob.h" /* Outbreak's layout */
+#include "cri/stdio_2.h"
 
 /* The CSV column header the debug output begins with. */
 typedef struct SftstColumns {
@@ -21,6 +22,7 @@ SftstColumns D_002227E0 = {
     " \n\n"
 };
 extern SfdTst *sftst_last;
+extern int sfadxt_stat;
 
 void sftst_ResetHist(SfdTst *tst);
 int sftst_CalcMovAve(SfdTst *tst);
@@ -295,4 +297,41 @@ void SFTST_Calc(SfdTst *tst, SfdRatio *mt, SfdRatio *hlp, SfdRatio *out) {
     }
     sftst_last = tst;
     sftst_DebWrite(tst);
+}
+
+/* Appends one line of the clock's state to the debug text, wrapping back to the first line after the header when
+   less than 1 KB is left. Outbreak's rounds the help time to milliseconds in double where DW4's uses UTY_MulDiv,
+   and prints the handle with %08X. */
+// src: DW4 src/cri/sfdtst.c sftst_DebWrite
+void sftst_DebWrite(SfdTst *tst) {
+    char buf[256];
+    int len;
+    int sec;
+    int ms;
+    double d;
+    char *fmt;
+
+    if (sftst_debout_buf == 0) {
+        return;
+    }
+    /* match: the format is taken into a variable before the arithmetic. */
+    fmt = "%08X, %d, %d, %08X%08X, %d, %d, %d, %d,   %d, %d,   %d, %d, %d, %d,   %d, %d,   %d, %d, %d, %d, %d,   "
+          "%d, %d,   %d \n";
+    sec = tst->help_time / tst->help_unit;
+    d = (double)tst->help_time / (double)tst->help_unit * 1000.0 + 0.5;
+    ms = (int)d;
+    if ((double)ms > d) {
+        ms--;
+    }
+    len = sprintf(buf, fmt, tst, sec, ms, (int)(tst->help_time >> 32), (int)tst->help_time,
+                  (int)(tst->help_time & 0x7FFFFFFF), (int)tst->mt_max, (int)tst->master_time, (int)tst->out_time,
+                  (int)(tst->master_time - tst->out_time), (int)(tst->mt_max - tst->out_time), tst->diff_l_max,
+                  tst->diff_l_min, tst->diff_a_max, tst->diff_a_min, tst->pastat, tst->adjmode, tst->resethist,
+                  tst->excesserr, tst->adj_limit, tst->adj_front, tst->adj_rear, tst->movave_1st, tst->movave_2nd,
+                  sfadxt_stat);
+    strcpy(sftst_debout_write, buf);
+    sftst_debout_write += len;
+    if (sftst_debout_write >= sftst_debout_buf + sftst_debout_siz - 1024) {
+        sftst_debout_write = sftst_debout_round;
+    }
 }

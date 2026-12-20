@@ -270,8 +270,6 @@ extern char D_00222068[];
 extern char D_002221C8[];
 extern unsigned int D_00222280[];
 extern unsigned int D_00222598[];
-extern char D_002228F8[];
-extern unsigned int D_00222970[];
 extern unsigned int D_00222978[];
 extern unsigned int D_002229B0[];
 extern char D_00222A68[];
@@ -2441,13 +2439,6 @@ unsigned int sftim_tc2time[18] = {
     (unsigned int)sftim_Tc2TimeN, (unsigned int)sftim_Tc2Time59N,
     (unsigned int)convert_movie_timecode_with_60_base_minute_correction_candidate,
     (unsigned int)sftim_Tc2TimeN, (unsigned int)sftim_Tc2TimeN,
-};
-
-char D_002228F8[120] = "%08X, %d, %d, %08X%08X, %d, %d, %d, %d,   %d, %d,   %d, %d, %d, %d,   %d, %d, "
-    "  %d, %d, %d, %d, %d,   %d, %d,   %d \n";
-
-unsigned int D_00222970[2] = {
-    0x00000000U, 0x408F4000U,
 };
 
 unsigned int D_00222978[14] = {

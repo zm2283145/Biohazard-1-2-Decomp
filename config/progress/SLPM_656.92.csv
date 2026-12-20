@@ -3246,7 +3246,7 @@ main,sftst_ModifyHist,0x178038,92,shared,libraries/cri/sofdec/sfdtst.c,False,Fal
 main,sftst_CalcMovAve,0x178098,76,shared,libraries/cri/sofdec/sfdtst.c,False,False,True
 main,func_001780E8,0x1780e8,20,version,libraries/cri/sofdec/sfdtst_f2.c,False,False,True
 main,sftst_DebInit,0x178100,348,shared,libraries/cri/sofdec/sfdtst.c,False,False,True
-main,sftst_DebWrite,0x178260,584,original,,False,False,True
+main,sftst_DebWrite,0x178260,584,shared,libraries/cri/sofdec/sfdtst.c,False,False,True
 main,SFD_SetSystemUsrSj,0x1784a8,292,shared,libraries/cri/sofdec/sfdainf_scan.c,False,False,True
 main,SFD_SetUsrSj,0x1785d0,272,shared,libraries/cri/sofdec/sfdainf_scan.c,False,False,True
 main,func_001786E0,0x1786e0,8,version,libraries/cri/not_identified/func_0045A998_15_f2.c,False,False,True
