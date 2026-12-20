@@ -1,7 +1,7 @@
 {
-  "inputs": "443a04a8057c59849ec1254440dd9f3b0fc96da9cddb548a06d562a61afdf118",
+  "inputs": "84e44bd9c518568be94d66a5977901411555002b41f6371017782b39c4117f09",
   "tools": {
-    "us_gameplay.py": "b95614e5b81170923ea60069e87dd9a23d42f78dd6560554197488aa570d2973",
+    "us_gameplay.py": "d2cbf0cccfb2a1592da5b2ba65c92f5d9b8de78fcc21957f615b88ebbfa4622e",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "867c567ed89b7c4572d953a5908c412ad6c3464b8fb7055cd54390068f6f77b9",
-    "objects": "aa7c8b106b224f012cf5f3b25e95c744ca947283b6fb17fd94146f18248ef794",
-    "report": "155fc90b509ab9d0daa539951e188c83c0fdb7c31cac5634608a54de2cada611",
+    "audit": "72c82a076fe4726b2dcc3f4034e58a5d855b6219f3f5222b8c25777977c78ebf",
+    "objects": "15abec09c9bbe60ef9cf6266b21eefb389f0920b38f03899a90c3df6891dd5c0",
+    "report": "481070bbbe79943a30648734ec80be097f6e8848f58d888df01b706371902f4a",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -229,6 +229,11 @@
         "size": 32
       },
       {
+        "name": "AlphaHunter_AppearAfterDelay",
+        "address": 7297360,
+        "size": 24
+      },
+      {
         "name": "Licker_PickIdleStep",
         "address": 7297536,
         "size": 24
@@ -374,6 +379,21 @@
         "size": 24
       },
       {
+        "name": "GiantBee_ChangeSurfaceStep",
+        "address": 7302240,
+        "size": 28
+      },
+      {
+        "name": "GiantBee_SinkToFloor",
+        "address": 7302272,
+        "size": 24
+      },
+      {
+        "name": "GiantBee_DieInAir",
+        "address": 7302304,
+        "size": 24
+      },
+      {
         "name": "GiantSpider_SetStepTimers",
         "address": 7302448,
         "size": 24
@@ -382,6 +402,11 @@
         "name": "GiantSpider_CheckSavedPose",
         "address": 7302480,
         "size": 24
+      },
+      {
+        "name": "Thanatos_OpenAndCrossDoor",
+        "address": 7308320,
+        "size": 28
       },
       {
         "name": "Thanatos_StepDoorBreakthrough",
@@ -400,7 +425,7 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "768aea8e9fb97a1c917bb706e70d78af51e539f1a52736150accf523d64c96a1",
-    "objects": "5e2afe808d7dfe3136df991c9d10d2a4aed2d04129c8c382415f4577234cdc16",
+    "objects": "cd69d114d747e5761e8b4c5efd86ad6665c321c8c5ed09be9d33ee2a1dbacadb",
     "report": "68e74ffa10b236aab37573fb9514b199125a6b886df7ddf44f810f82f19c86b3",
     "tables": [
       {

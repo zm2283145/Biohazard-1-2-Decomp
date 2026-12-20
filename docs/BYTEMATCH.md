@@ -187,7 +187,8 @@ This check can verify a relocation in code. It earns no data credit.
 File 1 PAL uses a later layout for some actors. For example, the zone check reads the
 enemy scene flag at offset 0xBC1 instead of 0xBA9. With `VERSION_F1_PAL`, `include/enemy.h`
 moves every File 1 enemy field after 0xB1C by 0x18 and pads the record to 0xDB0, the
-stride of the PAL enemy pool. For shared gameplay files the verifier
+stride of the PAL enemy pool. The old-name view of the same record
+(`include/old_names/thing.h`) moves the same way. For shared gameplay files the verifier
 also tests the same functions compiled with File #2’s layout. It uses one object per file
 and keeps the later layout only when it adds a placement and preserves every previous
 placement, size and reference in that file. Every credited function must already match
