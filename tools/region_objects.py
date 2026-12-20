@@ -241,7 +241,8 @@ def object_functions(obj, members, elf, mapped_ro=None, data=b""):
                             game=elf, jp_address=row["address"])
 
 
-REGION_DEFINES = {("f1", "US"): " -DVERSION_F1_US", ("f1", "PAL"): " -DVERSION_F1_PAL"}
+REGION_DEFINES = {("f1", "US"): " -DVERSION_F1_US", ("f1", "PAL"): " -DVERSION_F1_PAL",
+                  ("f2", "US"): " -DNETFRONT_REGIONAL", ("f2", "PAL"): " -DNETFRONT_REGIONAL"}
 
 
 def regional_functions(game, elf, module, rows, region):
@@ -375,7 +376,7 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
     """Confirm lone references from content unique on both discs (us_gameplay.fingerprints).
     Addresses that the main executable's own relink confirmed also confirm an overlay's
     references into main."""
-    from us_gameplay import fingerprints
+    from us_gameplay import bss_brackets, fingerprints
 
     if main_confirmed:
         main_base, main_text, main_data = retail["main"]
@@ -403,6 +404,7 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
     starts, _ = entry_points(retail[module][0], retail[module][1])
     yield from fingerprints(game, {n: jp[n] for n in names}, {n: retail[n] for n in names},
                             uses, symbols, rows, starts)
+    yield from bss_brackets(game, jp["main"], retail["main"], uses, symbols)
 
 
 def exclude_overlapping_tables(selected):

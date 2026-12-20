@@ -5,9 +5,9 @@
  * 0x53C, 8 more before 0x546, 0xC more before 0x8D0 and 0x1E more after 0x97B. */
 #include "netwk_ver.h"
 
-/* US File 1 (VERSION_F1_US, regional builds only) has 8 bytes more between 0x45C and 0x498 and 0x50 more
- * between 0x982 and 0xFA6 (measured from the US disc's code). */
-#ifdef VERSION_F1_US
+/* The regional builds (VERSION_F1_US, or NETFRONT_REGIONAL for File 2 US and PAL) have 8 bytes more between
+ * 0x45C and 0x498, and 0x50 (File 1) or 0x70 (File 2) more between 0x982 and 0xFA6 (measured from the discs' code). */
+#if defined(VERSION_F1_US) || defined(NETFRONT_REGIONAL)
 #define NETFRONT_US(n) (n)
 #else
 #define NETFRONT_US(n) 0
@@ -123,7 +123,7 @@ typedef struct NetFrontWork {
     u8 unk97F[0x981 - 0x97F];
     u8 unk981;                      /* 0x981: a message is waiting */
     s8 unk982;                      /* 0x982: frames it shows, counted up to 0 */
-    u8 unk983[0xF0A - 0x983 + NETFRONT_US(0x50)];
+    u8 unk983[0xF0A - 0x983 + NETFRONT_US(BY_GAME(0x50, 0x70))];
     char unkF0A[0xF26 - 0xF0A];     /* 0xF0A */
     char unkF26[0xFA7 - 0xF26];     /* 0xF26 */
     u8 unkFA7;                      /* 0xFA7 */

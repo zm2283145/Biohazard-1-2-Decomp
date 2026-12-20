@@ -1,7 +1,7 @@
 {
-  "inputs": "7c24afd6ab91b8d776448a39c63ca57de693ff825b95608b5543ed0416f5275e",
+  "inputs": "70b27f5057e0b154725b8bb91621783e8b70cceda8815f42f5d770bef63c84e5",
   "tools": {
-    "us_gameplay.py": "223bdcd942deb64a26978d2ae38f7738cee97d1d5944bf3e8060a82f136aea07",
+    "us_gameplay.py": "b95614e5b81170923ea60069e87dd9a23d42f78dd6560554197488aa570d2973",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "a225d1b33559c08f53105a0bcf94f71282ea243a1ee74c42236b667047baf819",
-    "objects": "5cdf24a19e51c2f16cb812dcc78daf6f1fb26a27cf4a0f235032da373821d38a",
-    "report": "d2b9dd198dfdebfc2d78ce923a17e6e527d29e1286e4428c12cb7afff2a55725",
+    "audit": "6512e93692c1fee4ac0154cfe6f11fdd6195b27cdd22bb62a74cffecb324cba3",
+    "objects": "fce4ec45709974da51bf0aaa601c6f3656c9cceb8fc797df2d8e7c8d2a004118",
+    "report": "b473ca816a65a9337b6ad79a4150e4cb87243f86c288cddd6444dedbe75d3681",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -57,6 +57,11 @@
         "name": "tick_four_decimal_digit_code_menu",
         "address": 7292720,
         "size": 28
+      },
+      {
+        "name": "Job_OfferClaimedChoice",
+        "address": 7292752,
+        "size": 32
       },
       {
         "name": "Job_OfferItem135Use",
@@ -112,6 +117,11 @@
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
         "address": 7294928,
         "size": 48
+      },
+      {
+        "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
+        "address": 7295008,
+        "size": 36
       },
       {
         "name": "condition_compare_enabled_other_actor_count_in_local_actor_room_candidate",
@@ -187,6 +197,11 @@
         "name": "TalkCond_CharacterNear",
         "address": 7295888,
         "size": 24
+      },
+      {
+        "name": "GamePhase_ChangeRoom",
+        "address": 7296080,
+        "size": 32
       },
       {
         "name": "Dog_LieDownAndTwitch",
@@ -379,9 +394,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "c8970557d6414df2ec01913aa5658c0fe5fedeeb44c93fd33d00d3a43c16a3c5",
-    "objects": "51100473d04a7f9e8cc41957d7a946e1c695bbd60f6f787a7ea4f493202f8af0",
-    "report": "66ac66586a895946e88c2c70a370213d20e7b275c1b9efd944a7216f4934247a",
+    "audit": "768aea8e9fb97a1c917bb706e70d78af51e539f1a52736150accf523d64c96a1",
+    "objects": "e95cd8e1837d29bb5f41c0cff589d018925a95e28091affd9490a2a7f2e5cd1f",
+    "report": "68e74ffa10b236aab37573fb9514b199125a6b886df7ddf44f810f82f19c86b3",
     "tables": [
       {
         "name": "func_007100D0",
@@ -467,6 +482,11 @@
         "name": "TentacleTip_CheckSavedPose",
         "address": 8136864,
         "size": 28
+      },
+      {
+        "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
+        "address": 8137040,
+        "size": 36
       },
       {
         "name": "func_005CB440",
@@ -722,6 +742,16 @@
         "name": "GiantSpider_CheckSavedPose",
         "address": 8143936,
         "size": 24
+      },
+      {
+        "name": "Npc67_Update",
+        "address": 8144064,
+        "size": 32
+      },
+      {
+        "name": "Npc65_Update",
+        "address": 8144544,
+        "size": 32
       }
     ]
   }

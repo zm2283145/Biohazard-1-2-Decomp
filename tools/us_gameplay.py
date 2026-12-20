@@ -516,6 +516,20 @@ def fingerprints(game, jp_images, us_images, uses, symbols, rows, starts=None):
                 return False
         return False
 
+    def exact_stub(module, j, n, u):
+        """A short body, such as a system call stub that its number makes unique, must be
+        byte-for-byte unique in the code of both modules, at u on the regional disc."""
+        jcode = images["jp", module][1][:len(shapes["jp", module][1])]
+        ucode = images["us", module][1][:len(shapes["us", module][1])]
+        for w in (12, 16, 20, 24):
+            if w > n:
+                return False
+            sig = jcode[j:j + w]
+            if len(sig) < w or len(set(sig)) < 6 or jcode.count(sig) != 1:
+                continue
+            return ucode.find(sig) == u and ucode.count(sig) == 1
+        return False
+
     def located(address, side):
         return next((m for m in jp_images if images[side, m][0] <= address
                      < images[side, m][0] + len(images[side, m][1])), None)
@@ -539,7 +553,8 @@ def fingerprints(game, jp_images, us_images, uses, symbols, rows, starts=None):
             if n >= 24 and len(sig) == n and unique_at(sig, jshape, ushape, u):
                 yield name, target
                 continue
-            if (starts is None or module == "main" or target in starts) and unique_head(module, j, n, u):
+            if (starts is None or module == "main" or target in starts) and (
+                    unique_head(module, j, n, u) or exact_stub(module, j, n, u)):
                 yield name, target
             continue
         source = symbols.get(name)
@@ -558,7 +573,8 @@ def fingerprints(game, jp_images, us_images, uses, symbols, rows, starts=None):
             j, u = source - jbase, target - ubase
             if (jmod == umod and j % 4 == 0 and u % 4 == 0 and 0 <= u < len(ushape)
                     and (starts is None or umod == "main" or target in starts)
-                    and unique_head(jmod, j, len(jshape) - j, u)):
+                    and (unique_head(jmod, j, len(jshape) - j, u)
+                         or exact_stub(jmod, j, len(jshape) - j, u))):
                 yield name, target
             continue
         ja, jb = images["jp", jmod]
@@ -576,6 +592,49 @@ def fingerprints(game, jp_images, us_images, uses, symbols, rows, starts=None):
                 if pos == t:
                     yield name, target
                 break
+
+
+def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100):
+    """Locate a lone reference into the main executable's uninitialized data by its neighbours.
+
+    jp_main and us_main are (text address, text, data). The label must lie between two
+    labels that at least two callers each confirm, at most span bytes apart in Japan, and
+    all three must have moved by the same distance. Equal distances leave no room for a
+    variable added or removed between the two confirmed labels. Only addresses come from
+    this.
+    """
+    def source(name):
+        if name in symbols:
+            return symbols[name]
+        if game == "f1" and (m := re.fullmatch(r"D_([0-9A-F]{6,8})", name)):
+            return int(m.group(1), 16)
+        return None
+
+    def bss(address, image):
+        base, text, data = image
+        return base + len(text) + len(data) <= address < 0x2000000
+
+    anchors, lone = [], []
+    for name, seen in uses.items():
+        if len(seen) != 1:
+            continue
+        (target, refs), = seen.items()
+        s = source(name)
+        if s is None or not bss(s, jp_main) or not bss(target, us_main):
+            continue
+        if len(refs) >= 2:
+            anchors.append((s, target))
+        else:
+            lone.append((name, s, target))
+    anchors.sort()
+    for name, s, target in lone:
+        delta = target - s
+        i = bisect_right(anchors, (s, float("inf")))
+        below = [p for p in anchors[:i] if p[0] < s][-1:]
+        above = [p for p in anchors[i:] if p[0] > s][:1]
+        if (below and above and above[0][0] - below[0][0] <= span
+                and below[0][1] - below[0][0] == delta == above[0][1] - above[0][0]):
+            yield name, target
 
 
 def retail_evidence(game, overlay, load, size, uses, us_main=None):
@@ -701,6 +760,7 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None):
         jp_images = {"game": (jload + 64, jp_text, jp[64 + jsize:]), "main": loaded_sections(elf)["main"]}
         us_images = {"game": (load + 64, us_text, overlay[64 + size:]), "main": us_main}
         yield from fingerprints(game, jp_images, us_images, uses, symbols, every, starts)
+        yield from bss_brackets(game, jp_images["main"], us_main, uses, symbols)
 
     if game == "f1":
         yield from leechman_offsets(jp, jload, jsize, unique)

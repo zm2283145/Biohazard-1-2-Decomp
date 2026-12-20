@@ -1,7 +1,7 @@
 {
-  "inputs": "7c24afd6ab91b8d776448a39c63ca57de693ff825b95608b5543ed0416f5275e",
+  "inputs": "70b27f5057e0b154725b8bb91621783e8b70cceda8815f42f5d770bef63c84e5",
   "tools": {
-    "us_gameplay.py": "223bdcd942deb64a26978d2ae38f7738cee97d1d5944bf3e8060a82f136aea07",
+    "us_gameplay.py": "b95614e5b81170923ea60069e87dd9a23d42f78dd6560554197488aa570d2973",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "32ecac23e6c2f3071c3dfd4056904484aafbe695186fb25b240f5ba3396536d8",
-    "objects": "8852dbba1cb03edde4860961f626714470ed069c72a09169a826bcd1274f6121",
-    "report": "a958552657242e76cfd6a03c260e35eee5c9a728d226a795a05084a36d27de1b",
+    "audit": "27deebb8bc886a8d9660deb6c5cdfad668d5422e328b694c3bb626f7d98bd7e7",
+    "objects": "9a5fa247e078c26e66ea5a9a5b13e54e3d8c9dd56fb3052b7b75527e2f46fb05",
+    "report": "d6d9383e3d22ad07b1d84da0e32193a67c3548a839c4bda171cb4ec8efdf333c",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -77,6 +77,11 @@
         "name": "tick_four_decimal_digit_code_menu",
         "address": 7594672,
         "size": 28
+      },
+      {
+        "name": "Job_OfferClaimedChoice",
+        "address": 7594704,
+        "size": 32
       },
       {
         "name": "Job_OfferItem135Use",
@@ -152,6 +157,11 @@
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
         "address": 7596832,
         "size": 48
+      },
+      {
+        "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
+        "address": 7596912,
+        "size": 36
       },
       {
         "name": "condition_compare_actor_unsigned_d14",
@@ -297,6 +307,11 @@
         "name": "admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate",
         "address": 7600256,
         "size": 32
+      },
+      {
+        "name": "AlphaHunter_AppearAfterDelay",
+        "address": 7600320,
+        "size": 24
       },
       {
         "name": "Licker_PickIdleStep",
@@ -499,9 +514,19 @@
         "size": 92
       },
       {
+        "name": "dispatch_actor_eight_command_states_and_run_common_post_steps_candidate",
+        "address": 7604912,
+        "size": 32
+      },
+      {
         "name": "tick_actor_sixteen_phase_fixed_position_command_script_candidate",
         "address": 7604944,
         "size": 64
+      },
+      {
+        "name": "dispatch_actor_6bda50_eight_command_states_and_common_post_steps_candidate",
+        "address": 7605008,
+        "size": 32
       },
       {
         "name": "QueenLeech_StepJointSwing",
@@ -544,9 +569,19 @@
         "size": 24
       },
       {
+        "name": "Npc67_Update",
+        "address": 7605696,
+        "size": 32
+      },
+      {
         "name": "append_sprite_blend_state",
         "address": 7611792,
         "size": 24
+      },
+      {
+        "name": "Npc65_Update",
+        "address": 7613280,
+        "size": 32
       },
       {
         "name": "Thanatos_OpenAndCrossDoor",
@@ -569,9 +604,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "981ea1c9bedae86a1f1ab825d2f06de22a44bea7c8381098e68524fbd50f5b41",
-    "objects": "db2e71d7e9aa278746c054ed54f12ce534ba372ca3d6baee4556b64398f7cf7a",
-    "report": "0e13a4d414c7d3e060dbebb4f4dca0349d18aed63957e29149c4c6f81bc10a38",
+    "audit": "aa48669882d3fb643c1c191ac896edd267bbe609c9e79070c8fa0f5e856a705a",
+    "objects": "f775ec34582d9af3d6f97e9af3319ebaaf6bcbcf2b3d96e7088c07ada80f1765",
+    "report": "2ab8974f35fcf3292c77bd323b1016cfe53951958fe9524c6313a52d7b37bfff",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -637,6 +672,11 @@
         "name": "tick_four_decimal_digit_code_menu",
         "address": 7595440,
         "size": 28
+      },
+      {
+        "name": "Job_OfferClaimedChoice",
+        "address": 7595472,
+        "size": 32
       },
       {
         "name": "Job_OfferItem135Use",
@@ -712,6 +752,11 @@
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
         "address": 7597600,
         "size": 48
+      },
+      {
+        "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
+        "address": 7597680,
+        "size": 36
       },
       {
         "name": "condition_compare_actor_unsigned_d14",
@@ -857,6 +902,11 @@
         "name": "admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate",
         "address": 7601024,
         "size": 32
+      },
+      {
+        "name": "AlphaHunter_AppearAfterDelay",
+        "address": 7601088,
+        "size": 24
       },
       {
         "name": "Licker_PickIdleStep",
@@ -1059,9 +1109,19 @@
         "size": 92
       },
       {
+        "name": "dispatch_actor_eight_command_states_and_run_common_post_steps_candidate",
+        "address": 7605680,
+        "size": 32
+      },
+      {
         "name": "tick_actor_sixteen_phase_fixed_position_command_script_candidate",
         "address": 7605712,
         "size": 64
+      },
+      {
+        "name": "dispatch_actor_6bda50_eight_command_states_and_common_post_steps_candidate",
+        "address": 7605776,
+        "size": 32
       },
       {
         "name": "QueenLeech_StepJointSwing",
@@ -1104,9 +1164,19 @@
         "size": 24
       },
       {
+        "name": "Npc67_Update",
+        "address": 7606464,
+        "size": 32
+      },
+      {
         "name": "append_sprite_blend_state",
         "address": 7612560,
         "size": 24
+      },
+      {
+        "name": "Npc65_Update",
+        "address": 7614048,
+        "size": 32
       },
       {
         "name": "Thanatos_OpenAndCrossDoor",
@@ -1129,9 +1199,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "c8653b738cf785d395d7a366d149a25ac69572ae7cad31956a8bc9ddae073cdf",
-    "objects": "8c4e834df73db355fddcb54798f9c8c60fb52ab1fcae3b6711da58d6cca0e7f5",
-    "report": "fd74b9fe1f80d55909c4837ead0d1cf58dc1cf39f90d02bb8450b045857d99b0",
+    "audit": "7176090a7e7a115c71b9be4df22b086c51174e8b1933426dd78751eca29ef59f",
+    "objects": "f7b7c46e4483d6ca68beb2629a0ff2a78c38677f840fc83c838783e05ebbab72",
+    "report": "f3ffddd4e0e59b123591c48b072082479c961277d517a2ca56cd72b59b53e6dc",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1227,6 +1297,11 @@
         "name": "TentacleTip_CheckSavedPose",
         "address": 7999440,
         "size": 28
+      },
+      {
+        "name": "move_inventory_slot_action_or_binary_target_cursor_from_prioritized_direction_input_candidate",
+        "address": 7999856,
+        "size": 36
       },
       {
         "name": "func_005CB440",
@@ -1499,9 +1574,19 @@
         "size": 24
       },
       {
+        "name": "Npc67_Update",
+        "address": 8008640,
+        "size": 32
+      },
+      {
         "name": "append_sprite_blend_state",
         "address": 8013152,
         "size": 24
+      },
+      {
+        "name": "Npc65_Update",
+        "address": 8013984,
+        "size": 32
       },
       {
         "name": "func_007100D0",

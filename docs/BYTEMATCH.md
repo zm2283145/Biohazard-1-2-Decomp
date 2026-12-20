@@ -157,13 +157,25 @@ source only when that adds placements and keeps every placement, size and refere
 Japanese object. Such a function can be longer than its Japanese twin. It earns credit only
 through the same placement, reference and link checks.
 
+A short body, such as a system call stub, is too small for the shape checks. Its exact
+bytes locate it instead when they are unique in the code of both discs, contain at least
+six different byte values and sit at the referenced address. The system call number makes
+each stub unique.
+
+A lone reference into the main executable's uninitialized data is confirmed when the
+nearest confirmed labels on both sides, at most 0x100 bytes apart in Japan, moved by the
+same distance as it did. Equal distances leave no room for a variable added or removed
+between them. Like the other checks, this gives an address only.
+
 The GCC libraries call static helpers through a section symbol such as `.text.helper`.
 The verifier reads that as a call to the helper in the same object. The caller then
 counts only if the helper is placed and linked from that same object.
 
 For US File 1 the rebuild also defines `VERSION_F1_US`. The US network front-end record
 has 8 more bytes after offset 0x457 and 0x50 more before 0xF0A (`include/netwk_front.h`).
-PAL File 1 rebuilds define `VERSION_F1_PAL` the same way. Only the regional rebuild uses
+The File 2 US and PAL front-end records have the same 8 extra bytes and 0x70 more before
+0xF0A. Their rebuilds define `NETFRONT_REGIONAL`. PAL File 1 rebuilds define
+`VERSION_F1_PAL` the same way. Only the regional rebuild uses
 these defines, so the Japanese objects do not change.
 
 For a field with only one caller, the verifier checks selected offsets in the enemy, options,
