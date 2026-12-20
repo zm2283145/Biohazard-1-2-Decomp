@@ -1,5 +1,5 @@
 {
-  "inputs": "03b7454b22921c9dd1f90601361837c8f094e6e205f6fb3c70770063114549b7",
+  "inputs": "6d44a7e05d36f6110537672e865628010cf01e67fb262f2c8a9549e00f515594",
   "tools": {
     "us_gameplay.py": "17a3e28133f0f871ce7ab18184a58a8a13e1d944105cc31a6b240946dc07088f",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "e028c65a509147d2b2436aefb9c8a1348ed76bdaf5fa92af47f8413ffc1fbbc5",
-    "objects": "33fef3a6f0bb8f2225b3de0cc55c1df442611be6f8f599fe8c0cf290f5cb0022",
-    "report": "3cbc0c4a7ba43f20db124bd250f842167dcee504bd4fe9f44451325d5bb80257",
+    "audit": "948bf224292a64e2062014ed4c0d94f41852e698c8f5030f3a56733a91e8c559",
+    "objects": "de4c89aae4f088e16efcb0736db2ce7afa4ade4b4b2eb469087190105119155c",
+    "report": "c58b46343ca75c65a864b4f34bbf6a3415bd8d05e33565360bef74c78ba9a7b2",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -669,9 +669,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "82770c509e73dd6403f9f942a25c80b5c0bef4684006d316b7a68a56e0fd8a66",
-    "objects": "dcc30f7ff8639275a79ba8cd6f7dbac10e5e3b8221fc8ce74088b05e51759eb3",
-    "report": "d3ffaa957282fa52adbe38d38a68e8bc25480460911297b30cfaa47fd788a032",
+    "audit": "2148fe95b7891f340c823deb803b2dd7a0f7cbdfa8a0a1ee9d5725e7d3f690aa",
+    "objects": "fc06d23300afcfc8a726a671432e89d2138e32c1454587af66da968a74560383",
+    "report": "c13630ba2c3f0d00c5f4e045796326de39c86bf23c4c61c8ef00805da510257e",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -1329,9 +1329,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "ef3371b0aa897554c1c61b67f1b844f0d80dfe34799b9959a926c8d26051cc4a",
-    "objects": "c8741cdf44642322223f4c51410d33494c040c0209441f82293023691a849b29",
-    "report": "5d14bad73c36633e3752ce5463c6b494480d5330d51f8e329fe984d149ff46e9",
+    "audit": "e9bbd635f832f8856cb5e4a27fe570c0a785514e21d7027d026a8e5bc13e034f",
+    "objects": "18217d8f0a3cbf7ac00022d41091114939de4b068df0ce25015764033a55e3d8",
+    "report": "97e66304c8536d0d16fbdbc169a335ad7275fad15179f0fe34dcc6cf37b622c6",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

@@ -112,7 +112,7 @@ address,size,name,source
 0x533b60,48,Effect_StartWithNoMotion,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x533b90,832,,
 0x533ed0,44,Effect_FreePartsAndSlotA,src/game/not_sorted_yet/not_sorted_yet_27_f1.c
-0x533f00,276,func_00547E10,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
+0x533f00,276,func_00547E10,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x534020,32,func_00547F30,src/game/not_sorted_yet/not_sorted_yet.c
 0x534040,456,Eff_StepSpinShrinkFade,src/game/not_sorted_yet/char_lerp_breath_nodes.c
 0x534210,352,Effect_UpdateSpinParticle,src/game/not_sorted_yet/not_sorted_yet_27_f1.c
@@ -172,7 +172,7 @@ address,size,name,source
 0x53b1c0,344,Char_PlayShortMotionThenStand,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x53b320,388,Char_WalkToDoorSpotThenPlayMotion,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x53b4b0,1280,,
-0x53b9b0,264,request_actor_bone_offset_child_resource64_with_callback580230_candidate,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
+0x53b9b0,264,request_actor_bone_offset_child_resource64_with_callback580230_candidate,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x53bac0,392,Eff_SpawnBoneFollow65,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c
 0x53bc50,288,Eff_StepBoneFollow65Children,src/game/not_sorted_yet/eff_spawn_bone_follow65_f1.c
 0x53bd70,1248,,
@@ -207,15 +207,15 @@ address,size,name,source
 0x53e260,84,Shot_DrawAll,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x53e2c0,308,create_shot,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x53e400,832,,
-0x53e740,404,Shot_Create,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
-0x53e8e0,376,Shot_CreateSilent,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
+0x53e740,404,Shot_Create,src/game/not_sorted_yet/not_sorted_yet_31.c
+0x53e8e0,376,Shot_CreateSilent,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x53ea60,312,create_pose_shot,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x53eba0,608,Shot_Update,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c
 0x53ee00,12,clear_pose_work_active_and_render_flags_then_return_pool_record,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x53ee10,52,Shot_ShowOnFirstFrame,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x53ee50,248,replace_resource_pose_descriptor_after_initial_visible_phase_or_end_contact_effect,src/game/not_sorted_yet/not_sorted_yet.c
-0x53ef50,256,Effect_FollowHeldItemMuzzle,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
-0x53f050,428,advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
+0x53ef50,256,Effect_FollowHeldItemMuzzle,src/game/not_sorted_yet/not_sorted_yet_31.c
+0x53f050,428,advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x53f200,464,,
 0x53f3d0,124,add_rotated_local_velocity_to_pose_work_xyz,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x53f450,276,tick_falling_pose_work,src/game/not_sorted_yet/not_sorted_yet_12.c
@@ -229,7 +229,7 @@ address,size,name,source
 0x540270,688,,
 0x540520,436,Shot_StepDropBelowFloor,src/game/not_sorted_yet/shot_step_drop_below_floor.c
 0x5406e0,160,spawn_effect55_and_scene_position_response_then_count_down_hidden_pose_work,src/game/not_sorted_yet/not_sorted_yet_17.c
-0x540780,280,Effect_WalkOnFloorWithFollower,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
+0x540780,280,Effect_WalkOnFloorWithFollower,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x5408a0,336,,
 0x5409f0,196,func_00554740,src/game/not_sorted_yet/not_sorted_yet_17.c
 0x540ac0,68,func_00554810,src/game/not_sorted_yet/effects_pools_and_room_camera.c
@@ -238,7 +238,7 @@ address,size,name,source
 0x540f80,48,JointEffect_UpdateParts,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x540fb0,44,release_room_gated_effect_resources,src/game/not_sorted_yet/not_sorted_yet_16.c
 0x540fe0,132,JointEffect_FadeOutWhenOwnerGone,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x541070,296,Effect_UpdateOnJoint,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
+0x541070,296,Effect_UpdateOnJoint,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x5411a0,8,actor_action_two_default_zero_stub,src/game/not_sorted_yet/not_sorted_yet.c
 0x5411b0,560,,
 0x5413e0,232,Char_ItemStepReady,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
@@ -253,7 +253,7 @@ address,size,name,source
 0x541ef0,140,enter_resource_state_one_on_low_control_bits_else_run_policy_but_return_zero,src/game/not_sorted_yet/not_sorted_yet.c
 0x541f80,144,,
 0x542010,60,Char_ItemStep12ZoneCheck,src/game/not_sorted_yet/effects_pools_and_room_camera.c
-0x542050,368,Char_PickFollowUpOrInterrupt,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
+0x542050,368,Char_PickFollowUpOrInterrupt,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x5421c0,124,allow_second_broad_action_interrupt_only_when_ce2_bit80_and_control_mask_b3f,src/game/not_sorted_yet/not_sorted_yet.c
 0x542240,240,select_actor_inventory_slot_by_type_and_positive_quantity_candidate,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x542330,296,select_actor_inventory_slot_compatible_with_resource_candidate,src/game/not_sorted_yet/not_sorted_yet_13.c

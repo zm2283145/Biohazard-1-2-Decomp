@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,551 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,547 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -130,7 +130,7 @@ One folder or file per enemy, and what they share.
 | `func_005DC3B0` | `game` 005DC3B0 | 109 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls Dog\_ChangeMotion, tick\_actor\_animation\_tracks\_candidate, S16\_ClampAbs |
 | `choose_actor_6055e0_next_action_with_policy_cached_target_and_turn_interposition_candidate` | `game` 005DE340 | 109 | [dog_update_f2.c](../../src/game/enemies/dog/dog_update_f2.c) | Its name says: choose actor 6055e0 next action with policy cached target and turn interposition |
 | `func_005DB170` | `game` 005DB170 | 110 | [dog_idle_steps_f2.c](../../src/game/enemies/dog/dog_idle_steps_f2.c) | Calls Dog\_ChangeMotion, activate\_actor\_animation\_track\_banks, Enemy\_UpdateRouteGoal |
-| `func_0066B020` | `game` 0066B020 | 111 | [g_mutant_hit_effect_f2.c](../../src/game/enemies/g_mutant/g_mutant_hit_effect_f2.c) | Called by func\_00666FE0. Calls GMutant\_SetMotion, f2\_func\_00552030 |
+| `func_0066B020` | `game` 0066B020 | 111 | [g_mutant_hit_effect_f2.c](../../src/game/enemies/g_mutant/g_mutant_hit_effect_f2.c) | Called by func\_00666FE0. Calls Shot\_CreateSilent, GMutant\_SetMotion |
 | `func_00581630` | `game` 00581630 | 112 | [gamma_hunter_get_up_f2.c](../../src/game/enemies/gamma_hunter/gamma_hunter_get_up_f2.c) | Calls GammaHunter\_PlayMotion, Enemy\_ForgetTargets, tick\_actor\_animation\_tracks\_candidate |
 | `func_00682BC0` | `game` 00682BC0 | 113 | [zombie_11_f2.c](../../src/game/enemies/zombie/zombie_11_f2.c) | Calls Thing\_RotateVector, classify\_interaction\_status\_from\_room\_masks\_and\_scene\_slot\_state\_candidate, Enemy\_EnterState |
 | `func_0062B160` | `game` 0062B160 | 114 | [scissortail.c](../../src/game/enemies/scissortail/scissortail.c) | Calls conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, Effect\_StartPairAtPoint, select\_category\_motion\_with\_previous\_state\_blend\_and\_special\_initial\_frame\_policy |
@@ -435,7 +435,6 @@ Code whose place nobody has worked out yet.
 | `func_0054DF80` | `game` 0054DF80 | 91 | [not_sorted_yet_35_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_35_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, start\_actor\_ce8\_highbyte\_increase |
 | `Effect_InitSpinningParticle` | `game` 00563450 | 91 | [not_sorted_yet.c](../../src/game/not_sorted_yet/not_sorted_yet.c) | As in the other game: Sets up a spinning particle: random spin speeds, a delay of 5, and a random drift direction and push |
 | `func_005A33A0` | `game` 005A33A0 | 92 | [not_sorted_yet_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_f2.c) | Called by func\_0059D250. Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
-| `f2_func_00552030` | `game` 00552030 | 93 | [motions_shots_and_room_part_tasks.c](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c) | Called by func\_0066B020. Calls Shot\_Alloc |
 | `func_0070B4E0` | `game` 0070B4E0 | 93 | [not_sorted_yet_35_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_35_f2.c) | Calls Thing\_UpdateTargetRelation, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, build\_rotated\_actor\_displacement\_candidate\_0062CA30 |
 | `func_006F1DD0` | `game` 006F1DD0 | 95 | [not_sorted_yet_30_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_30_f2.c) | Called by func\_006F0950. Calls Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate, Enemy\_ApplyHitDamage |
 | `func_005AFE00` | `game` 005AFE00 | 98 | [not_sorted_yet_2.c](../../src/game/not_sorted_yet/not_sorted_yet_2.c) | Called by Zone\_RunPeriodicEffect. Calls Effect\_Spawn, Effect\_SetTint |
@@ -671,7 +670,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_00702220` | `game` 00702220 | 56 | [player_22_f2.c](../../src/game/player/player_22_f2.c) | Called by func\_006FE8B0, func\_006FF070 |
 | `func_007086A0` | `game` 007086A0 | 56 | [player_22_f2.c](../../src/game/player/player_22_f2.c) | Called by func\_007046E0, func\_00704EA0, func\_00705F50 |
 | `func_00709C60` | `game` 00709C60 | 56 | [player_28_f2.c](../../src/game/player/player_28_f2.c) | Called by func\_00709660, func\_00709800, func\_00709870. Calls activate\_actor\_animation\_track\_banks, func\_00709D40, func\_0055E640 |
-| `func_0055FB50` | `game` 0055FB50 | 59 | [player_3.c](../../src/game/player/player_3.c) | Called by Char\_StepShotEnd, func\_0064D5C0, func\_00650B80. Calls evaluate\_float\_time\_pairs\_linear\_and\_mark\_end\_candidate |
 | `advance_actor_motion_with_temporary_node_track_ids_candidate` | `game` 005A4090 | 59 | [player_13.c](../../src/game/player/player_13.c) | Its name says: advance actor motion with temporary node track ids |
 | `func_00661080` | `game` 00661080 | 59 | [player_43_f2.c](../../src/game/player/player_43_f2.c) | Called by func\_0065DE20 |
 | `func_006FB9F0` | `game` 006FB9F0 | 59 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Calls Job\_Clear |
@@ -722,7 +720,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `interpolate_position_smooth` | `game` 00639B90 | 87 | [draft](../../src/game/player/player_32_f2.c#L491) | Moves from `from` toward `to` along the straight line by the fraction x / y of the distance, eased by a Hermite curve |
 | `func_006402B0` | `game` 006402B0 | 87 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Called by Room\_FinishLoading. Calls construct\_context\_attached\_type15\_effect\_with\_random\_counter\_candidate, func\_00640100 |
 | `func_006F50A0` | `game` 006F50A0 | 87 | [player_28_f2.c](../../src/game/player/player_28_f2.c) | Called by func\_006F4D40, func\_006F5500. Calls tick\_actor\_animation\_tracks\_candidate, Enemy\_HasTouchedCharacter, Enemy\_EnterActionStep |
-| `f2_func_0055D6D0` | `game` 0055D6D0 | 88 | [player_2.c](../../src/game/player/player_2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
 | `func_0055F9D0` | `game` 0055F9D0 | 88 | [player_3.c](../../src/game/player/player_3.c) | Called by lookup\_actor\_motion\_variant\_through\_current\_descriptor\_adapter\_candidate, lookup\_actor\_current\_descriptor\_motion\_variant\_entry\_candidate |
 | `func_005620F0` | `game` 005620F0 | 88 | [player_28_f2.c](../../src/game/player/player_28_f2.c) | Calls Enemy\_ForgetTargets, tick\_actor\_animation\_tracks\_candidate, select\_all\_track\_motion\_from\_actor\_bank51c\_adapter\_candidate\_0055E740 |
 | `func_00639CF0` | `game` 00639CF0 | 88 | [draft](../../src/game/player/player_32_f2.c#L517) | The same movement with another Hermite curve (start slope 0, end slope 3) |
@@ -779,7 +776,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0070E9D0` | `game` 0070E9D0 | 113 | [player_30_f2.c](../../src/game/player/player_30_f2.c) | Called by func\_0070B660. Calls func\_0070E4B0 |
 | `func_00555AE0` | `game` 00555AE0 | 114 | [player_f2.c](../../src/game/player/player_f2.c) | Called by func\_00554C20. Calls Char\_CheckZonesAndIdle, Char\_SaveStart, apply\_ordered\_action\_two\_control\_resource\_target\_and\_repeat\_timing\_policy |
 | `func_00555CB0` | `game` 00555CB0 | 114 | [player_f2.c](../../src/game/player/player_f2.c) | Called by func\_00554C20. Calls Char\_CheckZonesAndIdle, Char\_SaveStart, apply\_ordered\_action\_two\_control\_resource\_target\_and\_repeat\_timing\_policy |
-| `func_006210D0` | `game` 006210D0 | 114 | [step_check_chains.c](../../src/game/player/movement/step_check_chains.c) | Calls Char\_CheckObstacle, check\_action\_button\_for\_local\_player, Char\_CheckZonesAndIdle |
 | `f2_func_006600E0` | `game` 006600E0 | 114 | [player_4.c](../../src/game/player/player_4.c) | Called by func\_006B2B60. Calls func\_00543A60 |
 | `func_006FCCF0` | `game` 006FCCF0 | 114 | [player_41_f2.c](../../src/game/player/player_41_f2.c) | Calls Actor\_QueueReaction, compare\_four\_task\_digit\_bytes\_code, EvFlag\_PutAsOurs |
 | `func_005699A0` | `game` 005699A0 | 115 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Calls activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate, Thing\_PickTarget |

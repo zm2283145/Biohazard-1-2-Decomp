@@ -941,7 +941,7 @@ Drafts that do not match the game yet: `Job_WatchRoomCounterWithBurstsA`, `Job_W
 
 Drafts that do not match the game yet: `CollisionProxy_LoadRoomRecords`.
 
-### [not_sorted_yet_31_f1.c](not_sorted_yet_31_f1.c)
+### [not_sorted_yet_31.c](not_sorted_yet_31.c)
 
 **File 1 only.**
 

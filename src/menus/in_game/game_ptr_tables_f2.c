@@ -264,7 +264,7 @@ u32 D_0071ED30[296] = {
     (u32)func_00620110, (u32)func_00620110, (u32)func_00620110,
     (u32)Char_ChooseActionSteps0F1034,
     (u32)Char_ChooseActionSteps0F1034, (u32)route_actor_by_stick, (u32)func_006A3F90,
-    (u32)func_00620160, (u32)func_00620160, (u32)func_006210D0, (u32)func_006212A0, (u32)func_00620110,
+    (u32)func_00620160, (u32)func_00620160, (u32)Char_ChooseActionStopping, (u32)func_006212A0, (u32)func_00620110,
     (u32)func_00620110, (u32)func_00620110, (u32)Char_CheckStep1AConfirm,
     (u32)func_00620110, (u32)func_00620110, (u32)Char_CheckStep1DConfirm,
     (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)check_player_zones_and_idle, (u32)check_player_zones_and_idle,

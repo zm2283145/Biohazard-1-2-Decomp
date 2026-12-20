@@ -274,8 +274,17 @@ s32 Char_CheckStep2CInterrupt(DrawObjFull *o) {
 /* Step table entry 0x32 (the stop after a run that Char_CheckStep0CEnd ends): obstacles, the action button, zones
    and idle, two empty checks, aiming, the quick turn, an empty check, run, walk, back away and turning. Returns 1
    once one starts.
-   File 1 only. */
+   Both games; File 2 first needs motion 0x200B and a move of 6 and skips the two empty checks. */
 s32 Char_ChooseActionStopping(DrawObjFull *o) {
+#ifdef VERSION_F2
+    /* File 2 checks only while motion 0x200B plays and once it has moved 6 or more. */
+    if (o->motion != 0x200B) {
+        return 0;
+    }
+    if (o->unk1E4 < 6.0f) {
+        return 0;
+    }
+#endif
     if (o->type == 0 && Char_CheckObstacle(o)) {
         return 1;
     }
@@ -285,12 +294,14 @@ s32 Char_ChooseActionStopping(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
     }
+#ifndef VERSION_F2
     if (o->type == 0 && Char_CheckNothingAfterZonesA(o)) {
         return 1;
     }
     if (o->type == 0 && Char_CheckNothingAfterZonesB(o)) {
         return 1;
     }
+#endif
     if (o->type == 0 && Char_CheckAim(o)) {
         return 1;
     }

@@ -898,7 +898,7 @@ void lookup_actor_current_descriptor_motion_variant_entry_candidate(DrawObjFull 
 
 /* Sets the owner's matrix from six curves at a time (translation x y z, then rotation x y z); returns 1 once a curve
    has run out of keys.
-   File 1 only. */
+   Both games; File 2 returns 1 when there is no owner. */
 u8 evaluate_curve_matrix(CurveMatrixOwner *owner, CurveRef *curves, f32 time) {
     f32 v[6];
     s32 i;
@@ -907,6 +907,11 @@ u8 evaluate_curve_matrix(CurveMatrixOwner *owner, CurveRef *curves, f32 time) {
     s32 end;
 
     end = 0;
+#ifdef VERSION_F2
+    if (owner == NULL) {   /* File 2 also checks for no owner */
+        return 1;
+    }
+#endif
     flmatInit(owner->matrix);
     frame = time;
     for (i = 0; i < 6; i++) {

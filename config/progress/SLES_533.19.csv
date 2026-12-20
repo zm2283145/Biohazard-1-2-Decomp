@@ -655,7 +655,7 @@ address,size,name,source
 0x5e5b50,308,create_shot,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x5e5c90,832,,
 0x5e5fd0,416,,
-0x5e6170,384,,
+0x5e6170,376,Shot_CreateSilent,src/game/not_sorted_yet/not_sorted_yet_31.c
 0x5e62f0,8,f2_func_005521B0,src/game/not_sorted_yet/not_sorted_yet_f2.c
 0x5e6300,352,,
 0x5e6460,720,,
@@ -785,9 +785,9 @@ address,size,name,source
 0x5f1450,472,delay_action3d_motion,src/game/player/player_2.c
 0x5f1630,256,,
 0x5f1730,388,play_ba0_flagged_action30,src/game/player/player_2.c
-0x5f18c0,352,,
+0x5f18c0,352,play_ba0_ba4_flagged_action30,src/game/player/player_6.c
 0x5f1a20,256,,
-0x5f1b20,352,play_ba0_ba4_flagged_action30,src/game/player/player_6.c
+0x5f1b20,352,play_ba0_ba4_flagged_action30_c5,src/game/player/player_6.c
 0x5f1c80,768,,
 0x5f1f80,400,,
 0x5f2110,344,play_paired_related_actor_motion,src/game/player/player_3.c
@@ -818,7 +818,7 @@ address,size,name,source
 0x5f3b80,352,,
 0x5f3ce0,12,lookup_actor_motion_variant_through_current_descriptor_adapter_candidate,src/game/player/player_2.c
 0x5f3cf0,12,lookup_actor_current_descriptor_motion_variant_entry_candidate,src/game/player/player_3.c
-0x5f3d00,240,,
+0x5f3d00,236,evaluate_curve_matrix,src/game/player/player_3.c
 0x5f3df0,160,,
 0x5f3e90,64,Effect_WaitThenFall,src/game/effects/effects_f2.c
 0x5f3ed0,268,Effect_UpdateFalling,src/game/effects/effect_falling_and_delayed_spawn_f2.c
@@ -2883,7 +2883,7 @@ address,size,name,source
 0x6bc450,420,Char_ChooseActionTurningRunning,src/game/player/movement/action_checks.c
 0x6bc600,312,Char_ChooseActionBackingAway_f2,src/game/player/movement/step_check_chains_f2.c
 0x6bc740,348,Char_ChooseActionTurningBackingAway,src/game/player/movement/step_check_chains.c
-0x6bc8a0,464,,
+0x6bc8a0,456,Char_ChooseActionStopping,src/game/player/movement/step_check_chains.c
 0x6bca70,60,Char_CheckZonesInStep16,src/game/player/movement/step_check_chains_f2.c
 0x6bcab0,164,Char_CheckStep1AConfirm,src/game/player/movement/step_check_chains.c
 0x6bcb60,96,Char_CheckStep1DConfirm,src/game/player/movement/step_check_chains.c

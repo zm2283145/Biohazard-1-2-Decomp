@@ -511,7 +511,7 @@ s32 check_player_zones_and_idle();
 s32 func_00620160();
 void func_00620210();
 s32 func_00620E30();
-void func_006210D0();
+void Char_ChooseActionStopping();
 s32 func_006212A0();
 s32 func_006213F0();
 s32 func_00621630();

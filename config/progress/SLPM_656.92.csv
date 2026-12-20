@@ -6158,7 +6158,7 @@ game,Shot_DrawAll,0x5519e0,80,shared,src/game/not_sorted_yet/collision_and_npc_m
 game,create_shot,0x551a30,304,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
 game,Shot_Fire,0x551b60,824,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
 game,Shot_Create,0x551ea0,400,original,,False,False,True
-game,f2_func_00552030,0x552030,372,original,,False,False,True
+game,Shot_CreateSilent,0x552030,372,shared,src/game/not_sorted_yet/not_sorted_yet_31.c,False,False,True
 game,f2_func_005521B0,0x5521b0,8,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,func_005521C0,0x5521c0,348,original,,False,False,True
 game,Shot_Update,0x552320,720,shared,src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c,False,False,True
@@ -6288,9 +6288,9 @@ game,func_0055CD70,0x55cd70,1256,original,,False,False,True
 game,delay_action3d_motion,0x55d260,468,shared,src/game/player/player_2.c,False,False,True
 game,func_0055D440,0x55d440,256,version,src/game/player/player_26_f2.c,False,False,True
 game,play_ba0_flagged_action30,0x55d540,388,shared,src/game/player/player_2.c,False,False,True
-game,f2_func_0055D6D0,0x55d6d0,352,original,,False,False,True
+game,play_ba0_ba4_flagged_action30,0x55d6d0,352,shared,src/game/player/player_6.c,False,False,True
 game,func_0055D830,0x55d830,256,version,src/game/player/player_26_f2.c,False,False,True
-game,play_ba0_ba4_flagged_action30,0x55d930,352,shared,src/game/player/player_6.c,False,False,True
+game,play_ba0_ba4_flagged_action30_c5,0x55d930,352,shared,src/game/player/player_6.c,False,False,True
 game,func_0055DA90,0x55da90,756,original,,False,False,True
 game,func_0055DD90,0x55dd90,400,original,,False,False,True
 game,play_paired_related_actor_motion,0x55df20,344,shared,src/game/player/player_3.c,False,False,True
@@ -6321,7 +6321,7 @@ game,advance_and_evaluate_actor_animation_channel_in_bank_candidate,0x55f8f0,212
 game,func_0055F9D0,0x55f9d0,352,original,,False,False,True
 game,lookup_actor_motion_variant_through_current_descriptor_adapter_candidate,0x55fb30,12,shared,src/game/player/player_2.c,False,False,True
 game,lookup_actor_current_descriptor_motion_variant_entry_candidate,0x55fb40,12,shared,src/game/player/player_3.c,False,False,True
-game,func_0055FB50,0x55fb50,236,original,,False,False,True
+game,evaluate_curve_matrix,0x55fb50,236,shared,src/game/player/player_3.c,False,False,True
 game,func_0055FC40,0x55fc40,156,original,,False,False,True
 game,Effect_WaitThenFall,0x55fce0,64,version,src/game/effects/effects_f2.c,False,False,True
 game,Effect_UpdateFalling,0x55fd20,268,version,src/game/effects/effect_falling_and_delayed_spawn_f2.c,False,False,True
@@ -8331,7 +8331,7 @@ game,Char_ChooseActionRunning,0x620ad0,420,shared,src/game/player/movement/actio
 game,Char_ChooseActionTurningRunning,0x620c80,420,shared,src/game/player/movement/action_checks.c,False,False,True
 game,Char_ChooseActionBackingAway_f2,0x620e30,312,version,src/game/player/movement/step_check_chains_f2.c,False,False,True
 game,Char_ChooseActionTurningBackingAway,0x620f70,348,shared,src/game/player/movement/step_check_chains.c,False,False,True
-game,func_006210D0,0x6210d0,456,original,,False,False,True
+game,Char_ChooseActionStopping,0x6210d0,456,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,Char_CheckZonesInStep16,0x6212a0,60,version,src/game/player/movement/step_check_chains_f2.c,True,False,True
 game,Char_CheckStep1AConfirm,0x6212e0,164,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,Char_CheckStep1DConfirm,0x621390,96,shared,src/game/player/movement/step_check_chains.c,False,False,True

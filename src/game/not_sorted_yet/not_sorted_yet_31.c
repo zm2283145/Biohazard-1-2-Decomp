@@ -1,7 +1,8 @@
-/* FILE 1 ONLY | game > not sorted yet > not_sorted_yet_31_f1.c */
+/* BOTH GAMES | game > not sorted yet > not_sorted_yet_31.c */
 /* GAME.BIN (File 1): per-frame effect tasks. */
 
 #include "common.h"
+#include "ver.h"
 #include "gamedecl.h"
 #include "effect.h"
 #include "thing.h"
@@ -43,6 +44,7 @@ void request_spatial_actor_sound_bank12(s32 owner, s32 sound, s32 a);
 void flmatInit();
 void flvecRotY(void *lpvec, f32 y);
 
+#ifdef VERSION_F1
 /* Per-frame task of a falling pose effect: the first step starts the fall (speed -2, the floor height under it);
    the second moves it forward by 1.5 times its facing and drops it by the fall speed, and when it reaches the floor
    it lands, marks itself done, frees its pose and plays its owner's landing sound.
@@ -86,6 +88,7 @@ void advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contac
         break;
     }
 }
+#endif
 
 Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
 
@@ -97,6 +100,7 @@ void request_actor_bank_twelve_sound_at_explicit_position_when_actor_tags_presen
 extern Vec3 D_006D54F8;
 void update_camera_adjusted_effect(Obj250L *e);
 
+#ifdef VERSION_F1
 /* Starts effect 100 on the effect's target at a fixed offset turned by the target's yaw and carried by one of its
    bones (bone 14, or bone 21 when the target's variant is not 1).
    File 1 only. */
@@ -151,6 +155,7 @@ void func_00547E10(Obj250L *e, f32 *pos) {
         }
     }
 }
+#endif
 
 /* A pose effect that copies the position and matrix of a linked item thing each frame. */
 typedef struct LinkedPose {
@@ -187,6 +192,7 @@ typedef struct {
 
 extern LinkedItemRef D_3967EC[];
 
+#ifdef VERSION_F1
 /* Per-frame task: copies the held item's muzzle position and matrix each frame until the item is gone or its
    owner's flag 1 is set, then marks the effect done and clears that flag.
    File 1 only. */
@@ -211,9 +217,11 @@ void Effect_FollowHeldItemMuzzle(LinkedPose *e) {
         break;
     }
 }
+#endif
 
 s32 Eff_SampleChildTrack(Obj250L *e, void *part, s32 id, s32 flags);
 
+#ifdef VERSION_F1
 /* Refreshes the matrix an effect follows from a bone of its target, samples each of its parts into the part flags,
    then steps its two render counters by 2. Returns -1 when the effect is hidden, 1 when the countdown wraps and 0
    otherwise.
@@ -248,11 +256,13 @@ s32 Effect_UpdateOnJoint(Obj250L *e) {
     }
     return 0;
 }
+#endif
 
 extern u16 gOptionsRoom[];
 s32 Char_CheckZonesAndIdle(DrawObjFull *o);
 s32 apply_ordered_action_two_control_resource_target_and_repeat_timing_policy(DrawObjFull *o);
 
+#ifdef VERSION_F1
 /* Tells whether the character's action may move on: in step 2 or 5 a press of control 0x20 picks the next step (3
    or 6 inside the motion's frame window, 10 or 11 outside it); otherwise it may break off when it is idle in a
    zone, or when a control in mask 0x440 is pressed and its policy allows it.
@@ -295,6 +305,7 @@ s32 Char_PickFollowUpOrInterrupt(DrawObjFull *o) {
     }
     return 0;
 }
+#endif
 
 /* A 4x4 matrix as 16 words. */
 typedef struct AnchorMtx {
@@ -352,6 +363,7 @@ extern Vec3 D_006D5490;
 extern f32 kTwoPi;      /* 2 pi */
 void flmatScale33(void *lpmat, f32 scale);
 
+#ifdef VERSION_F1
 /* Copies the source character's matrix into the owner's two matrix slots, scaling the first by a factor that
    follows the owner's motion frame (motions 0x15E and 0x15F), then moves the second by the source's push turned to
    its facing.
@@ -420,6 +432,7 @@ void Task_CopyMatricesScaledByFrame(AnchorJob *job) {
         break;
     }
 }
+#endif
 
 #include "shot.h"
 
@@ -429,13 +442,17 @@ typedef struct {
 
 Shot *Shot_Alloc(s32 last);
 void Shot_Update(Shot *s);
-extern s8 D_006D56A0[][5];
-extern s8 D_006D56A1[][5];
+extern s8 D_006D56A0[][VER(5, 4)];   /* File 2 rows are 4 bytes */
+extern s8 D_006D56A1[][VER(5, 4)];
 extern s8 D_006D56A2[][5];
 extern u16 gOptionsRoom[];
 extern s16 gFreeShotCount;
+#ifdef VERSION_F2
+#define D_00341EB0 func_00341EB0   /* the in-game draw routine; File 2 names it by its File 1 address */
+#endif
 extern u8 D_00341EB0[];
 
+#ifdef VERSION_F1
 /* Creates a shot for a character in the current room: it flies from the given matrix, position and angles for 180
    frames. `item` picks the shot's kind and sound; `weapon` is stored in it. Does nothing when the character is in
    another room or no shot is free.
@@ -466,6 +483,7 @@ void Shot_Create(DrawObjFull *owner, f32 *matrix, f32 *pos, s16 *rot, s32 item, 
         attach_contact_descriptor_from_three_banks_to_owner_packet((DrawObjFull *)s, D_006D56A2[(u8)item][0], 1);
     }
 }
+#endif
 
 typedef struct WalkPose {
     u8 pad00;
@@ -485,6 +503,7 @@ typedef struct WalkPose {
 extern Vec3 D_006D5638;
 extern Vec3 D_006D5648;
 Obj250L *construct_secondary_follow_work_with_parent_variant_and_shared_render_callback(void *target, s32 b);
+#ifdef VERSION_F1
 /* Per-frame task: the first step makes the follower effect (or frees itself when none can be made) and sets its
    timer; then every frame it moves by a fixed offset, drops to the floor, places the follower and counts down.
    File 1 only. */
@@ -517,19 +536,22 @@ void Effect_WalkOnFloorWithFollower(WalkPose *e) {
         break;
     }
 }
+#endif
 
 /* The same as Shot_Create but it plays no sound for the new shot.
-   File 1 only. */
+   Both games. */
 void Shot_CreateSilent(DrawObjFull *owner, f32 *matrix, f32 *pos, s16 *rot, s32 item, s32 weapon) {
     Shot *s;
 
-    if (owner->room == gOptionsRoom[0]) {
+    if (owner->room == gOptionsRoom[0] && VER(1, (u8)item < 11)) {   /* File 2 also checks the item */
         if ((s = Shot_Alloc(1)) != NULL) {
             s->active = 1;
             s->type = 9;
             s->item = item;
             s->kind = D_006D56A0[(u8)item][0];
-            s->kind += 6;
+#ifndef VERSION_F2
+            s->kind += 6;   /* File 2 keeps the table's kind */
+#endif
             s->weapon = weapon;
             s->unk30 = D_006D56A1[(u8)item][0];
             s->update = Shot_Update;

@@ -253,7 +253,7 @@ void play_ba0_ba4_flagged_action30(DrawObjFull *o) {
         break;
     case 3:
         o->act[0] = 1;
-        o->act[1] = VER(0xC8, 0xC5);
+        o->act[1] = 0xC8;
         o->act[2] = 0;
         o->act[3] = 0;
         Char_SaveStart(o);
@@ -293,10 +293,10 @@ void hold_action30_descriptor7092d8(DrawObjFull *o) {
 }
 
 /* As play_ba0_ba4_flagged_action30, with the motion D_006D59B0 and substate 0xC5.
-   File 1 only. */
+   Both games. */
 void play_ba0_ba4_flagged_action30_c5(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
-    o->status |= 0x800000;
+    o->status |= VER(0x800000, 0x2000);   /* File 2 moved this bit */
     o->flags |= 0x40;
     o->flags |= 0x1000000;
     o->unk31[1] = 0xFF;
