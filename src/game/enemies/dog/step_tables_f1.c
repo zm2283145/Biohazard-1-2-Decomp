@@ -57,7 +57,7 @@ EnemyStep jtbl_006DA950[6] = {
     Dog_WaitForSignalStep,
     Dog_WakeUpStep,
     Dog_WaitOutDelayStep,
-    tick_actor_primary_five_secondary_three_scaled_spawn_fall_and_resume_candidate,
+    Dog_DropInStep,
     Dog_AmbushRestStep,
     Dog_HiddenReturnStep,
 };

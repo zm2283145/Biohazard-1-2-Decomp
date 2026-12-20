@@ -12,6 +12,7 @@
 #include "ver.h"
 #include "gamedecl.h"
 #include "vu0.h"
+#include "camera.h"
 
 extern ItemSlot gRoomItems[];
 
@@ -393,6 +394,52 @@ void tick_follow_effect(Obj250L *e) {
     }
 }
 
+/* Tick of an effect that faces the camera: its offset is turned by a basis built from the camera's view direction and
+   up vector and placed at the camera, and its parts' scalar tracks are evaluated until its lifetime (counted down by
+   two) runs out. A twin of tick_follow_effect.
+   File 1 only. */
+void Effect_TickFacingCamera(Obj250L *e) {
+    Mat44 m;
+    Vec3 dir;
+    PartTable *pt;
+    s32 i;
+
+    flmatInit(&m);
+    if (e->act[0] == 0) {
+        e->act[0] = 1;
+        e->visible = 1;
+        e->mtxCopy = m;
+        e->mtx = NULL;
+        e->pos = *(Vec3 *)e->ofs;
+    }
+    dir.x = -(gCamera.target.x - gCamera.pos.x);
+    dir.y = -(gCamera.target.y - gCamera.pos.y);
+    dir.z = -(gCamera.target.z - gCamera.pos.z);
+    Mat_MakeBasisZAxisZY(&m, &dir, &gCamera.up);
+    flvecApplyMat33(e->ofs, (f32 *)&e->pos, (f32 *)&m);
+    e->mtxCopy = m;
+    e->mtx = &e->mtxCopy;
+    e->ofs[0] += gCamera.pos.x;
+    e->ofs[1] += gCamera.pos.y;
+    e->ofs[2] += gCamera.pos.z;
+    pt = (PartTable *)e->partIds;
+    if (e->timer1 < 0) {
+        if (!(e->unk23C & 4)) {
+            Effect_ReleaseParts(e);
+            Effect_Free(e);
+        }
+    } else {
+        for (i = 0; i < e->nparts; i++) {
+            s32 id = pt->ids[i];   /* match: as in tick_follow_effect */
+
+            e->unkF4[i] = evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment(
+                e, pt->parts[i], id, 0);
+        }
+        e->timer1 -= 2;
+        e->timer2 += 2;
+    }
+}
+
 /* Takes one thing out of the room's thing list, queues it in D_00386BA0 (up to 10) and clears its 0x1170 bytes,
    keeping its kind. Returns 0 when the queue is full.
    File 1 only. */
@@ -621,4 +668,78 @@ void steer_motion_two(Npc *n) {
    File 1 only. */
 s32 return_zero_o2_terminal_adapter(void) {
     return 0;
+}
+
+extern u8 D_0023B3E8[8];
+s32 Char_TakeMotionChange(DrawObjFull *o);
+void Char_StartMotion(DrawObjFull *o, s32 id, f32 start, f32 blend);
+s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
+void or_primary_animation_track_flags_82(DrawObjFull *o);
+void Char_StartMotionRef(DrawObjFull *o, f32 start, f32 blend, void *ref);
+void set_resource_instance_high_flag(u8 a, s32 b);
+s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
+
+/* The last entry of the player's scripted action table: walks to the door spot (standPos, standHeading), plays motion
+   D_0023B3E8 with the top flag of the item in hand's object set, then clears the flag and stands (motion 0x2050,
+   action 1). A motion change from outside also sends it back to standing.
+   File 1 only. */
+void Char_UseHandItemAtDoorSpot(DrawObjFull *o) {
+    o->moveFlags |= 0x1F;
+    o->unk31[1] = 0xFF;
+    if (Char_TakeMotionChange(o)) {
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+        activate_actor_animation_track_banks(o);
+    }
+    switch (o->act[2]) {
+    case 0:
+        o->motionKind = 0x43;
+        o->unkD10[0] = 1;
+        Char_SaveStart(o);
+        o->unk4E4[0] = 0;
+        o->unk4E4[1] = 0;
+        o->unk4E4[2] = 0;
+        FIELD(o, f32, 0xC34) = o->standPos[0];
+        FIELD(o, f32, 0xC3C) = o->standPos[2];
+        FIELD(o, f32, 0xC38) = o->pos[1];
+        FIELD(o, s16, 0xC4C) = o->standHeading;
+        Char_StepToDoorSpot(o, 0);
+        break;
+    default:
+        if (Char_StepToDoorSpot(o, 0)) {
+            o->act[2] = 1;
+        }
+        break;
+    case 1:
+        o->act[2]++;
+        o->motionKind = 0x43;
+        o->motionSpeed = 1.0f;
+        or_primary_animation_track_flags_82(o);
+        Char_StartMotionRef(o, 0.0f, 20.0f, D_0023B3E8);
+        set_resource_instance_high_flag(o->handItem, 0);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(o, o->motionSpeed) > 0) {
+            o->act[2]++;
+        }
+        break;
+    case 3:
+        set_resource_instance_high_flag(o->handItem, 1);
+        o->motionKind = 0;
+        o->unk548 &= ~1;
+        o->act[0] = 1;
+        o->act[1] = 0;
+        o->act[2] = 1;
+        o->act[3] = 0;
+        Char_SaveStart(o);
+        Char_StartMotion(o, 0x2050, 0.0f, 20.0f);
+        activate_actor_animation_track_banks(o);
+        break;
+    }
 }

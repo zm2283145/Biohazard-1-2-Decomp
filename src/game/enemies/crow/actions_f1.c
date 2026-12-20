@@ -150,3 +150,75 @@ void Crow_PeckGrabbedPlayer(Thing *t) {
         break;
     }
 }
+
+/* Where the drop ends (0xD14). */
+typedef struct {
+    u8 pad0[0xD14];
+    f32 dropY;
+} CrowDropView;
+
+/* Step 7 of the hurt action: plays motion 0x13, and from its frame 16 falls (speed 8 down, gravity D_00239E48) to the
+   floor straight below, or 2000 below its ground when nothing is there (timer1 says which). It lands with motions 0x14
+   and 0x17 and goes to action 4.
+   File 1 only. */
+void Crow_DropToFloorAfterHit(Thing *t) {
+    CrowWork *cw = (CrowWork *)t;
+    CrowDropView *dv = (CrowDropView *)t;
+    f32 to[3];
+    f32 y;
+
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        Crow_SetMotion(t, 0x13, 0.0f);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        if (!(t->motionTracks[0].frame < 16.0f)) {
+            t->act[2]++;
+            SetVector((Vec3 *)&cw->speedX, 0.0f, D_00239E48, 0.0f);
+            SetVector((Vec3 *)t->accel, 0.0f, -8.0f, 0.0f);
+            to[1] = -2000.0f;
+            to[0] = 0.0f;
+            to[2] = 0.0f;
+            func_003404F0(to, to, t->pos);
+            if (Coll_IsLineBlocked(t->pos, to, 0xFF, 0x81) == 1) {
+                dv->dropY = cw->groundY;
+                t->timer1 = 1;
+            } else {
+                dv->dropY = cw->groundY - 2000.0f;
+                t->timer1 = 0;
+            }
+        }
+        break;
+    case 2:
+        func_003404F0(t->pos, t->pos, t->accel);
+        func_003404F0(t->accel, t->accel, &cw->speedX);
+        if (!(dv->dropY + 17.0f < t->pos[1])) {
+            t->act[2]++;
+            Crow_SetMotion(t, 0x14, 0.0f);
+        }
+        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
+        break;
+    case 3:
+        func_003404F0(t->pos, t->pos, t->accel);
+        func_003404F0(t->accel, t->accel, &cw->speedX);
+        y = dv->dropY;
+        if (y > t->pos[1]) {
+            t->pos[1] = y;
+        }
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->act[2]++;
+            t->noFloor = 0;
+            t->pos[1] = y;
+            Crow_SetMotion(t, 0x17, 0.0f);
+        }
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            Crow_StartAction(t, 4, 0);
+        }
+        break;
+    }
+}

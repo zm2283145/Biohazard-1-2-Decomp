@@ -448,3 +448,60 @@ void func_006D1360(Thing *t) {
         break;
     }
 }
+
+extern s16 D_0023C034;
+extern void *D_00707D74[];
+extern void *D_0023B31C[];
+extern Vec4f **D_006F4D2C[];
+u8 Enemy_FindFirstPlayerInPlay(Thing *t);
+void func_00340310(s32 x, s32 y, s32 z, Mat44 *m);
+void *memset(void *p, s32 c, u32 n);
+
+/* Sets up an enemy of the kind func_006D3980 finishes: targets the first player in play (D_0023C028), builds its
+   matrix, shows it, starts motion 0, sets its full hp and the hp it staggers at (1000 less), clears its motion
+   layers' byte 0x1B, its timers and prevAct, and gives it its collision mask, shadow, hit shape and start pose.
+   Its name stays a number: the File 1 pointer tables hold 0x006D0150 as a pair of screen coordinates.
+   File 1 only. */
+void func_006D0150(Thing *t) {
+    t->target = D_0023C028 = (Thing *)&gPlayers[Enemy_FindFirstPlayerInPlay(t)];
+    t->targetIndex = D_0023C028->kind;
+    t->unkD45 = 0;
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
+    t->visible = 1;
+    t->castsShadow = 0;
+    t->enemyFlags |= 0x201;
+    func_006D36F0(t, 0, 0, 0.0f, 0.0f);
+    t->moveScale = 1.0f;
+    t->unkC80 = 0;
+    t->motion = -1;
+    t->knockDown = 0;
+    t->unk_D56 = 0;
+    t->unkD66[1] = 0;
+    t->unk_D4A = 1;
+    t->unk_D50 = 0;
+    t->nextNode = 0;
+    t->node = 0;
+    t->maxHp = t->hp;
+    t->staggerHp = t->hp - 1000;
+    for (D_0023C034 = 0; D_0023C034 < t->anims->per; D_0023C034++) {
+        t->layers[D_0023C034].unk10[0xB] = 0;
+    }
+    t->unkD30[1] = 8;
+    t->unkD41[2] = 12;
+    t->shadowDef = D_00707D74[0];
+    t->hitShape = D_0023B31C[0];
+    t->unkC70 = *D_006F4D2C[0][1];
+    t->unk1AC = t->unkC70;
+    t->unk1BC = t->unk1AC;
+    t->collMask = 0x20FFFF;
+    t->collMask2 = 0;
+    t->unk551 = 0x10;
+    t->lookBone = 0x16;
+    t->unkC84 = 1;
+    t->unkD48 = 0;
+    FIELD(t, u8, 0xCE8) = 0;
+    FIELD(t, u8, 0xCFC) = 0;
+    memset(t->prevAct, 0, 4);
+    memset(&t->timer0, 0, 8);
+    func_006D3980(t);
+}

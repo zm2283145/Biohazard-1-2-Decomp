@@ -1808,11 +1808,11 @@ address,size,name,source
 0x5ca600,304,,
 0x5ca730,288,,
 0x5ca850,388,AlphaHunter_RecoverFromHit,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
-0x5ca9e0,672,,
+0x5ca9e0,672,AlphaHunter_HopFromHit,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x5cac80,264,AlphaHunter_FallAfterHit,src/game/enemies/alpha_hunter/alpha_hunter.c
 0x5cad90,208,AlphaHunter_KnockedDown,src/game/enemies/alpha_hunter/alpha_hunter_steps.c
 0x5cae60,272,,
-0x5caf70,656,,
+0x5caf70,656,AlphaHunter_HopFromHitThenKnockDown,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x5cb200,196,AlphaHunter_RecoilThenRecoverOrDie,src/game/enemies/alpha_hunter/alpha_hunter_steps.c
 0x5cb2d0,8,AlphaHunter_ResumeChase,src/game/enemies/alpha_hunter/alpha_hunter_move_action.c
 0x5cb2e0,32,,
@@ -2779,7 +2779,7 @@ address,size,name,source
 0x639a90,384,tick_follow_effect,src/game/player/player_f1.c
 0x639c10,768,,
 0x639f10,76,tick_delayed_effect_spawner,src/game/player/player_7.c
-0x639f60,528,,
+0x639f60,528,Effect_TickFacingCamera,src/game/player/player_f1.c
 0x63a170,176,,
 0x63a220,288,,
 0x63a340,336,,

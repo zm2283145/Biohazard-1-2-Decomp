@@ -52,10 +52,10 @@ void AlphaHunter_TurnAroundStep5(Thing *t);
 /* After a hit. */
 void AlphaHunter_Flinch(Thing *t);
 void AlphaHunter_RecoverFromHit(Thing *t);
-void tick_actor_60f710_primary_three_secondary_three_ballistic_recoil_candidate(Thing *t);
+void AlphaHunter_HopFromHit(Thing *t);
 void AlphaHunter_KnockedDown(Thing *t);
 void AlphaHunter_FallAfterStrongHit(Thing *t);
-void tick_actor_60f710_primary_three_secondary_seven_ballistic_terminal_recoil_candidate(Thing *t);
+void AlphaHunter_HopFromHitThenKnockDown(Thing *t);
 void AlphaHunter_ResumeChase(void *t);
 
 /* Down. */
@@ -109,7 +109,7 @@ void AlphaHunter_TurnAroundStep5(ActorD *a);
 /* After a hit. */
 void AlphaHunter_FlinchF2(ActorD *a);
 void func_005EC680(ActorD *a);
-void tick_actor_60f710_primary_three_secondary_three_ballistic_recoil_candidate(ActorD *a);
+void AlphaHunter_HopFromHit(ActorD *a);
 void AlphaHunter_KnockedDownF2(ActorD *a);
 void func_005ECEB0(ActorD *a);
 void func_005ED090(ActorD *a);

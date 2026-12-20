@@ -474,3 +474,240 @@ void tick_actor_6f18a0_primary_four(Thing *t) {
         break;
     }
 }
+
+typedef struct {
+    s16 v[4];
+} ThanatosRot4;
+
+extern u8 D_0023BFE0;
+extern void (*D_00707AB0[])(Thing *t);
+s16 count_frames_in_same_cell(Thing *t);
+f32 Thing_GetPlayerDistance(Thing *t, s8 p);
+void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
+s32 Thanatos_TakeHit(Thing *t);
+void Enemy_DecayKnockDown(Thing *t);
+void Thanatos_CountTargetApartFrames(Thing *t, u8 slot);
+void send_once_actor_event_from_four_scenario_tables_candidate(Thing *t, s32 a);
+void func_006C4B00(Thing *t);
+void Actor_MoveByMotionStep(Thing *t);
+void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
+void *memset(void *p, s32 c, u32 n);
+void request_spatial_actor_sound_bank12(Thing *t, s32 se, s32 unused);
+void Thanatos_TurnHeadToTarget(Thing *t, u8 mode);
+void enqueue_work_pointer_with_tags2_7(Thing *t);
+void forward_actor_6f18a0_one(Thing *t);
+s32 Enemy_IsSetInOtherRoom(Thing *t);
+void Thanatos_Hide(Thing *t);
+void func_006CFD10(Thing *t);
+
+/* The Thanatos's update, once a frame. A Thanatos with a def entry runs func_006CFD10 instead. Otherwise it saves
+   where it was, clears the frame's flags and motion move, measures how far its target is, watches for the players
+   (not in actions 3, 4 and 10), answers a pending hit (not in actions 0 and 4) and runs the function of its action
+   (D_00707AB0). Then it moves by its motion (by its motion's step when D_0023BFE0 is set), roars every 30 frames
+   (not in action 10), and hides when its set's room is not ours.
+   File 1 only. */
+/* match: the action tests are switches, with the cases in the original's compare order. */
+void Thanatos_Update(Thing *t) {
+    if (t->def != 0) {
+        func_006CFD10(t);
+        return;
+    }
+    D_0023BFF4 = t->target;
+    count_frames_in_same_cell(t);
+    *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
+    *(ThanatosRot4 *)t->prevRot = *(ThanatosRot4 *)t->rot;
+    t->moveFlags = 0x10;
+    t->tellOthers = 0;
+    t->enemyFlags &= ~0x201;
+    t->noHitTimer = 0;
+    t->noFloor = 0;
+    t->unkC82 = 0;
+    D_0023BFE0 = 0;
+    t->rootMove[0] = t->rootMove[1] = t->rootMove[2] = 0.0f;
+    if ((D_0023BFF4 = t->target) != NULL) {
+        t->targetDist = Thing_GetPlayerDistance(t, ((Thing *)D_0023BFF4)->kind);
+    }
+    switch (t->act[0]) {
+    case 10:
+    case 4:
+    case 3:
+        break;
+    default:
+        Enemy_UpdatePlayerInterest(t, t->sightRange, t->sightAngle, t->unkBD0, 0);
+        break;
+    }
+    switch (t->act[0]) {
+    case 4:
+    case 0:
+        break;
+    default:
+        if (t->hitPending != 0) {
+            Thanatos_TakeHit(t);
+        }
+        break;
+    }
+    switch (t->act[0]) {
+    case 3:
+        break;
+    default:
+        Enemy_DecayKnockDown(t);
+        break;
+    }
+    Thanatos_CountTargetApartFrames(t, t->targetIndex);
+    if (t->act[0] != 0) {
+        send_once_actor_event_from_four_scenario_tables_candidate(t, 0);
+    }
+    Enemy_DecayKnockDown(t);
+    D_00707AB0[t->act[0]](t);
+    func_006C4B00(t);
+    if (t->unkC82 == 0) {
+        if (D_0023BFE0 != 0) {
+            Actor_MoveByMotionStep(t);
+        } else {
+            build_rotated_actor_displacement_candidate_0062CA30(t);
+        }
+    } else {
+        memset(t->vel, 0, 12);
+    }
+    if (t->act[0] != 10) {
+        if (--t->unk_D4A <= 0) {
+            t->unk_D4A = 30;
+            request_spatial_actor_sound_bank12(t, 6, 0);
+        }
+    }
+    Thanatos_TurnHeadToTarget(t, 0);
+    enqueue_work_pointer_with_tags2_7(t);
+    forward_actor_6f18a0_one(t);
+    if (t->act[0] != 0 && t->act[0] != 10 && Enemy_IsSetInOtherRoom(t)) {
+        Thanatos_Hide(t);
+    }
+}
+
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s16 motion;
+} ThanatosMotionRow;
+
+/* The block table of a model slot (Slot1468.blockTable): a bone's world matrix per entry. */
+typedef struct {
+    u8 pad0[0x820];
+    f32 *block[0x80];
+} ThanatosModelView;
+
+/* Its head's turn (0xCD8: pitch, yaw, roll). */
+typedef struct {
+    u8 pad0[0xCD8];
+    s16 head[3];
+} ThanatosHeadView;
+
+extern s16 D_0023C000;
+extern u16 D_00707B48[];
+extern u16 D_00707B58[];
+extern ThanatosMotionRow D_00707E90[];
+extern ThanatosMotionRow D_00709500[];
+void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
+void apply_three_signed_angles_to_selected_model_node_matrix40(Thing *t, s32 bone, s16 *ang);
+
+/* Turns the Thanatos's head (bone 0x12) toward its target's head, 0x200 a frame on each axis. It looks ahead when it has
+   no target, wants it less than 250, is in action 0 or 3, or plays one of the motions of the list mode picks
+   (D_00707B48 with D_00707E90, else D_00707B58 with D_00709500). The heading is limited to 0x2800 each side (straight
+   ahead past 0x4000) and the pitch to 0x1800 up and 0x1400 down. The two bones swap heights before the angles are
+   taken.
+   File 1 only. */
+void Thanatos_TurnHeadToTarget(Thing *t, u8 mode) {
+    s16 ang[3];
+    ThanatosHeadView *h = (ThanatosHeadView *)t;
+    s32 id;
+    s16 m;
+    f32 *ours;
+    f32 *theirs;
+    f32 y;
+
+    D_0023BFF4 = t->target;
+    if (D_0023BFF4 == NULL) {
+        ang[2] = 0;
+        ang[1] = 0;
+        ang[0] = 0;
+    } else if (t->interest[0][t->targetIndex] < 0xFA) {
+        ang[2] = 0;
+        ang[1] = 0;
+        ang[0] = 0;
+    } else if (t->act[0] == 0 || t->act[0] == 3) {
+        ang[2] = 0;
+        ang[1] = 0;
+        ang[0] = 0;
+    } else {
+        for (D_0023C000 = 0;; D_0023C000++) {
+            if (mode == 0) {
+                if ((id = D_00707B48[D_0023C000]) == 0xFFFF) {
+                    break;
+                }
+                m = D_00707E90[id].motion;
+            } else {
+                if ((id = D_00707B58[D_0023C000]) == 0xFFFF) {
+                    break;
+                }
+                m = D_00709500[id].motion;
+            }
+            if (m == t->motionTracks[0].motion) {
+                ang[2] = 0;
+                ang[1] = 0;
+                ang[0] = 0;
+                goto turn;
+            }
+        }
+        ours = ((ThanatosModelView *)t->model)->block[22];
+        theirs = ((ThanatosModelView *)((Thing *)D_0023BFF4)->model)->block[11];
+        y = ours[13];
+        ours[13] = theirs[13];
+        theirs[13] = y;
+        Geom_PitchAndHeadingTo(ang, &ours[12], &theirs[12]);
+        ang[1] -= t->rot[1];
+        if ((u16)ang[1] < 0x8000) {
+            if ((u16)ang[1] > 0x4000) {
+                ang[1] = 0;
+            } else if ((u16)ang[1] > 0x2800) {
+                ang[1] = 0x2800;
+            }
+        } else if ((u16)ang[1] < 0xC000) {
+            ang[1] = 0;
+        } else if ((u16)ang[1] < 0xD800) {
+            ang[1] = -0x2800;
+        }
+        if ((u16)ang[0] < 0x8000) {
+            if ((u16)ang[0] > 0x1800) {
+                ang[0] = 0x1800;
+            }
+        } else if ((u16)ang[0] < 0xEC00) {
+            ang[0] = -0x1400;
+        }
+    }
+turn:
+    if (h->head[1] < ang[1]) {
+        h->head[1] += 0x200;
+        if (h->head[1] >= ang[1]) {
+            h->head[1] = ang[1];
+        }
+    }
+    if (h->head[1] > ang[1]) {
+        h->head[1] -= 0x200;
+        if (h->head[1] <= ang[1]) {
+            h->head[1] = ang[1];
+        }
+    }
+    if (h->head[0] < ang[0]) {
+        h->head[0] += 0x200;
+        if (h->head[0] >= ang[0]) {
+            h->head[0] = ang[0];
+        }
+    }
+    if (h->head[0] > ang[0]) {
+        h->head[0] -= 0x200;
+        if (h->head[0] <= ang[0]) {
+            h->head[0] = ang[0];
+        }
+    }
+    h->head[2] = 0;
+    apply_three_signed_angles_to_selected_model_node_matrix40(t, 0x12, h->head);
+}

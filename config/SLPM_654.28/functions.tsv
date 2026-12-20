@@ -1300,7 +1300,7 @@ game	005B3090	80	Crow_HurtAndTakeOffStep	C	5B4600 55C030 55C4E0 5B4140
 game	005B31D0	100	Crow_RecoilAndFlyOff	C	5B4600 55C030 55C4E0 5B4140
 game	005B3360	160	Crow_DiveAndLand	C	5B4600 55C4E0 55C030 5B47E0 5B4140
 game	005B35E0	72	tick_variant_e_stand_sequence	C	5B4600 55C030 5B4140
-game	005B3700	159	func_005B3700	left	5B4600 55C4E0 55C030 5B47E0 54D4F0 5B4140
+game	005B3700	159	Crow_DropToFloorAfterHit	C	5B4600 55C4E0 55C030 5B47E0 54D4F0 5B4140
 game	005B3980	15	Crow_Down	C	
 game	005B39C0	40	Crow_LieStep	C	5B4600 55C4E0 55C030
 game	005B3A60	8	Crow_Waiting	C	
@@ -1735,7 +1735,7 @@ game	005D7290	20	Dog_RunHiddenAction	C
 game	005D72E0	58	Dog_WaitForSignalStep	C	576690 5D8650
 game	005D73D0	67	Dog_WakeUpStep	C	5D8D50 55C4E0 576690 5D8060 55C030
 game	005D74E0	88	Dog_WaitOutDelayStep	C	576690 5D8650
-game	005D7640	162	tick_actor_primary_five_secondary_three_scaled_spawn_fall_and_resume_candidate	left	5D8D50 5403E0 55C030 5DA160 5D8650 576690
+game	005D7640	162	Dog_DropInStep	C	5D8D50 5403E0 55C030 5DA160 5D8650 576690
 game	005D78D0	141	Dog_AmbushRestStep	C	5D8D50 55C4E0 55C030 576690 5D8650
 game	005D7B10	104	Dog_HiddenReturnStep	C	577BC0 602EA0 5D8650 576690
 game	005D7CB0	42	Dog_PickIdleStep	C	5D8780
@@ -1842,11 +1842,11 @@ game	005E0770	18	AlphaHunter_RunHurtAction	C
 game	005E07C0	53	AlphaHunter_Flinch	C	5E3ED0 55C030 604000 5E39E0 5E3900
 game	005E08A0	71	AlphaHunter_StaggerFromHit	C	5E42B0 5E3ED0 55C030 604000 5E39E0 5E3900
 game	005E09C0	97	AlphaHunter_RecoverFromHit	C	5E3ED0 55C030 5E41A0
-game	005E0B50	166	tick_actor_60f710_primary_three_secondary_three_ballistic_recoil_candidate	left	603990 5E3ED0 55C030 5E5B40 604000 5E39E0 5E3900
+game	005E0B50	166	AlphaHunter_HopFromHit	C	603990 5E3ED0 55C030 5E5B40 604000 5E39E0 5E3900
 game	005E0DF0	66	AlphaHunter_FallAfterHit	C	5E3ED0 55C030 5E41A0
 game	005E0F00	52	AlphaHunter_KnockedDown	C	5E3ED0 55C030 5E41A0
 game	005E0FD0	68	AlphaHunter_FallAfterStrongHit	C	5E3ED0 55C030 5E41A0
-game	005E10E0	162	tick_actor_60f710_primary_three_secondary_seven_ballistic_terminal_recoil_candidate	left	603990 5E3ED0 55C030 5E5B40 5E41A0
+game	005E10E0	162	AlphaHunter_HopFromHitThenKnockDown	C	603990 5E3ED0 55C030 5E5B40 5E41A0
 game	005E1370	49	AlphaHunter_RecoilThenRecoverOrDie	C	5E3ED0 55C4E0 55C030 5E41A0 5E3980
 game	005E1440	2	AlphaHunter_ResumeChase	C	5E3980
 game	005E1450	8	AlphaHunter_RunDownAction	C	
@@ -2828,7 +2828,7 @@ game	006508F0	28	allocate_render_work	C	650890 620280 6216E0
 game	00650960	96	tick_follow_effect	C	621540 620530 650AE0
 game	00650AE0	191	evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment	left	560080 5607B0 560680 6214C0
 game	00650DE0	19	tick_delayed_effect_spawner	C	650200
-game	00650E30	132	tick_camera_oriented_effect_basis_and_child_lifetime	left	621540 620530 650AE0
+game	00650E30	132	Effect_TickFacingCamera	C	621540 620530 650AE0
 game	00651040	39	func_00651040	C	
 game	006510E0	62	Npc_Alloc	C	
 game	006511E0	72	func_006511E0	C	
@@ -4340,8 +4340,8 @@ game	006BE560	13	clear_push_wall	C
 game	006BE5A0	5	clear_push_walls	C	
 game	006BE5C0	17	run_push_wall	C	6BE610
 game	006BE610	81	push_players_behind_wall	left	
-game	006BE760	163	func_006BE760	left	6CFD10 6BED10 579440 604750 6C4BA0 60EB00 6C4DB0 576A70 6C4B00 60DD80 62CA30 6BE9F0 6031B0 6C42C0 60E010 6BF240
-game	006BE9F0	200	func_006BE9F0	left	55C480
+game	006BE760	163	Thanatos_Update	C	6CFD10 6BED10 579440 604750 6C4BA0 60EB00 6C4DB0 576A70 6C4B00 60DD80 62CA30 6BE9F0 6031B0 6C42C0 60E010 6BF240
+game	006BE9F0	200	Thanatos_TurnHeadToTarget	C	55C480
 game	006BED10	42	count_frames_in_same_cell	C	
 game	006BEDC0	39	Thanatos_StepRampValue	C	
 game	006BEE60	7	Thanatos_SetUp	C	
@@ -4516,7 +4516,7 @@ game	006CFB10	56	script_op_give_slot_partner_item	C	5626B0
 game	006CFBF0	69	script_op_give_partner_item	C	5626B0
 game	006CFD10	197	func_006CFD10	left	579440 604750 6D4070 60EB00 5AF710 60DD80 62CA30 6BE9F0 6BEDC0 6031B0 6D4480 6D0030 6D34D0
 game	006D0030	70	Thing_StepCameraSequence	C	58EC30
-game	006D0150	132	func_006D0150	left	60DFA0 6D36F0 6D3980
+game	006D0150	132	func_006D0150	C	60DFA0 6D36F0 6D3980
 game	006D0360	18	func_006D0360	C	576A70
 game	006D03B0	289	func_006D03B0	left	604000 6D3B60 6D2B30 55C520 6D36F0 55C030 602480 6D3980 6055F0 6D0840 605690
 game	006D0840	141	func_006D0840	left	60EF30 604690
@@ -4557,7 +4557,7 @@ game	006D4480	112	Scr_StepNodeAnglePair	C	55C480
 game	006D4640	271	dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate	C	578E40 579240
 game	006D4A80	18	enter_actor_action_one_substate_e1	C	635920 64C620
 game	006D4AD0	2	return_zero_o2_terminal_adapter	C	
-game	006D4AE0	126	advance_actor_alignment_then_resource_flag_motion_action_candidate	left	635970 635920 5A4490 55C4E0 63C1B0 55C520 5A4880 585300 55C030
+game	006D4AE0	126	Char_UseHandItemAtDoorSpot	C	635970 635920 5A4490 55C4E0 63C1B0 55C520 5A4880 585300 55C030
 main	00100000	2	func_00100000	left	
 main	00100008	132	_start	assembly	11D648 1145E0 1A87F0 104FA0
 main	00100218	2	Newlib_SysExit_Thunk	C	11DA48

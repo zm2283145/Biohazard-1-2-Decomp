@@ -230,7 +230,7 @@ u32 D_006DED10[228] = {
     (u32)actor_motion02fe_phase_sequence, (u32)actor_align_target_then_motion02ff_and_return_base_candidate,
     (u32)Char_PlayShortMotionThenStand, (u32)Char_WalkToDoorSpotThenPlayMotion, (u32)Char_StepReleasePair,
     (u32)play_descriptor2e3_turn_half_circle, (u32)func_0054F340, (u32)delay_resource_release,
-    (u32)advance_actor_alignment_then_resource_flag_motion_action_candidate, 0x00000000U, 0x00000000U,
+    (u32)Char_UseHandItemAtDoorSpot, 0x00000000U, 0x00000000U,
 };
 
 u32 D_00708230[24] = {

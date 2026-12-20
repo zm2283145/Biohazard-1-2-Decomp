@@ -60,7 +60,7 @@ EnemyStep D_006D7110[30] = {
     /* Scissortail */           update_aligned_actor,
     /* Low detail zombie */     LowZombie_UpdateCrowd,
     /* Cocoon */                (EnemyStep)dispatch_five_linked_actor_visibility_sequence_states,
-    /* Thanatos */              func_006BE760,
+    /* Thanatos */              Thanatos_Update,
     /* Sliding model */         SlidingModel_Run,
     /* Tentacle tip */          TentacleTip_Update,
     /* Rusted rods */           RustedRods_Update,

@@ -3288,8 +3288,8 @@ Dog_FadeAwayStep = 0x005D7160; // type:func
 Dog_RunHiddenAction = 0x005D7290; // type:func
 // src: BEHAVIOUR step 1 of action 5: plays motion 8 then releases the dog (the community label was tick_actor_primary_five_secondary_one_timed_motion8_then_resume_actions_candidate)
 Dog_WakeUpStep = 0x005D73D0; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_actor_primary_five_secondary_three_scaled_spawn_fall_and_resume_candidate = 0x005D7640; // type:func
+// src: BEHAVIOUR action 5 step 3 of the dog: appears, sets its size, falls to the floor and starts moving
+Dog_DropInStep = 0x005D7640; // type:func
 // src: COMMUNITY unverified community label (high)
 // src: COMMUNITY unverified community label (high)
 // src: BEHAVIOUR starts action 1: idle 7 times in 10, else roam (the community label was choose_actor_6055e0_primary_one_idle_or_roam_by_rng_candidate)
@@ -3427,16 +3427,16 @@ AlphaHunter_RunHurtAction = 0x005E0770; // type:func
 // src: BEHAVIOUR step 1 of the hurt table: staggers back or forward and checks for a wall (the community label was tick_recoil)
 AlphaHunter_StaggerFromHit = 0x005E08A0; // type:func
 // src: COMMUNITY unverified community label (high)
-// src: COMMUNITY unverified community label (high)
-tick_actor_60f710_primary_three_secondary_three_ballistic_recoil_candidate = 0x005E0B50; // type:func
+// src: BEHAVIOUR step 3 of the hurt table: hops away from whoever hit it, lands, then picks its next action
+AlphaHunter_HopFromHit = 0x005E0B50; // type:func
 // src: BEHAVIOUR step 4 of the hurt table: plays motion 0xC or 0xD, then goes to the down action (the community label was tick_actor_60f710_primary_three_secondary_four_exact_completion_recovery_candidate)
 AlphaHunter_FallAfterHit = 0x005E0DF0; // type:func
 // src: BEHAVIOUR step 5 of the hurt table: motion 0x1D, then the down action (the community label was tick_actor_60f710_primary_three_variant)
 AlphaHunter_KnockedDown = 0x005E0F00; // type:func
 // src: BEHAVIOUR step 6 of the hurt table: plays motion 0x1E or 0x1D, then goes to the down action (the community label was tick_actor_60f710_primary_three_secondary_six_motion1e_or1d_terminal_variant_candidate)
 AlphaHunter_FallAfterStrongHit = 0x005E0FD0; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_actor_60f710_primary_three_secondary_seven_ballistic_terminal_recoil_candidate = 0x005E10E0; // type:func
+// src: BEHAVIOUR step 7 of the hurt table: the same hop as step 3, then step 5 of the hurt table
+AlphaHunter_HopFromHitThenKnockDown = 0x005E10E0; // type:func
 // src: BEHAVIOUR step 8 of the hurt table: plays motion 0xA or 0xB, then dies or resumes the chase (the community label was tick_actor_60f710_primary_three)
 AlphaHunter_RecoilThenRecoverOrDie = 0x005E1370; // type:func
 // src: BEHAVIOUR step 9 of the hurt table goes straight to the chase (the community label was tail_actor_60f710_primary_three_secondary_nine_to_secondary_three_transition)
@@ -4716,8 +4716,8 @@ tick_follow_effect = 0x00650960; // type:func guess
 evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment = 0x00650AE0; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_delayed_effect_spawner = 0x00650DE0; // type:func guess
-// src: COMMUNITY unverified community label (high)
-tick_camera_oriented_effect_basis_and_child_lifetime = 0x00650E30; // type:func
+// src: BEHAVIOUR an effect tick that turns and places its offset from the camera, then evaluates its parts
+Effect_TickFacingCamera = 0x00650E30; // type:func
 // src: COMMUNITY unverified community label (high)
 draw_visible_auxiliary_actor_callbacks = 0x00651720; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6630,6 +6630,10 @@ clear_push_walls = 0x006BE5A0; // type:func guess
 run_push_wall = 0x006BE5C0; // type:func
 // src: COMMUNITY unverified community label (probable)
 push_players_behind_wall = 0x006BE610; // type:func
+// src: BEHAVIOUR the Thanatos's update once a frame, from the enemy update table
+Thanatos_Update = 0x006BE760; // type:func
+// src: BEHAVIOUR turns the Thanatos's head toward its target, from Thanatos_Update
+Thanatos_TurnHeadToTarget = 0x006BE9F0; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_actor_6f18a0_alternate_directional = 0x006C3D80; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -6779,8 +6783,8 @@ dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate = 0x006D4
 enter_actor_action_one_substate_e1 = 0x006D4A80; // type:func guess
 // src: COMMUNITY unverified community label (confirmed/static)
 return_zero_o2_terminal_adapter = 0x006D4AD0; // type:func
-// src: COMMUNITY unverified community label (high)
-advance_actor_alignment_then_resource_flag_motion_action_candidate = 0x006D4AE0; // type:func
+// src: BEHAVIOUR walks to the door spot, plays a motion with the hand item's flag raised, then stands
+Char_UseHandItemAtDoorSpot = 0x006D4AE0; // type:func
 // called here, defined in single
 reset_single_actor_ai_session_state_candidate = 0x008220A0; // type:func
 // called here, defined in single
@@ -7257,6 +7261,8 @@ tick_rising_pose_work = 0x00553EF0; // type:func guess
 step_toward_point = 0x0054AA40; // type:func guess
 tick_falling_pose_work = 0x005531F0; // type:func guess
 tick_variant_e_stand_sequence = 0x005B35E0; // type:func guess
+// src: BEHAVIOUR step 7 of the crow's hurt table: falls to the floor below, lands, then action 4
+Crow_DropToFloorAfterHit = 0x005B3700; // type:func
 spawn_linked_effects_72_73_74 = 0x005AE7A0; // type:func guess
 // src: BEHAVIOUR action 1 step 12: moves to the nearest room point, plays motion 6, then action 5 step 0; Leechman_ShouldLeaveRoom starts step 11
 Leechman_LeaveRoomStep = 0x0059C850; // type:func
@@ -7607,7 +7613,7 @@ SeveredArms_UnusedStepRead = 0x006BBBB0; // type:func
 Thanatos_StepRampValue = 0x006BEDC0; // type:func
 // src: BEHAVIOUR function: The Thanatos's setting-up action: runs the current step. (C name func_006BEE60; table 707AB0[0]; src/file1_only/game/enemies/thanatos/thanatos.c:88)
 Thanatos_SetUp = 0x006BEE60; // type:func
-// src: BEHAVIOUR function: Starts the Thanatos's hidden action, with no shadow and out of play. (C name func_006BF240; called by func_006BE760, func_006BEE80; src/both_games/game/enemies/thanatos/thanatos_2.c:30)
+// src: BEHAVIOUR function: Starts the Thanatos's hidden action, with no shadow and out of play. (C name func_006BF240; called by Thanatos_Update, func_006BEE80; src/both_games/game/enemies/thanatos/thanatos_2.c:30)
 Thanatos_Hide = 0x006BF240; // type:func
 // src: BEHAVIOUR function: The Thanatos's hidden action: keeps it invisible and out of play. (C name func_006BF790; table 707AB0[10]; src/file1_only/game/enemies/thanatos/thanatos.c:93)
 Thanatos_Hidden = 0x006BF790; // type:func
@@ -7925,7 +7931,7 @@ Thanatos_PickCalmAction = 0x006C44D0; // type:func
 Thanatos_PickSpottedAction = 0x006C4640; // type:func
 // src: BEHAVIOUR function: Picks at random one of the Thanatos's attacks, or a short wait, for a target in reach. (C name func_006C4730; called by func_006C15C0, func_006C2B40; src/file1_only/game/enemies/thanatos/tha
 Thanatos_PickAttack = 0x006C4730; // type:func
-// src: BEHAVIOUR function: In two rooms, counts how long the Thanatos and its target have been in different parts of the room. (C name func_006C4DB0; called by func_006BE760; src/file1_only/game/enemies/thanatos/thana
+// src: BEHAVIOUR function: In two rooms, counts how long the Thanatos and its target have been in different parts of the room. (C name func_006C4DB0; called by Thanatos_Update; src/file1_only/game/enemies/thanatos/thana
 Thanatos_CountTargetApartFrames = 0x006C4DB0; // type:func
 // src: BEHAVIOUR function: Unidentified enemy type 60's first action: runs the current step. (C name func_006CC9C0; table 708460[1]; src/both_games/game/enemies/type_60/type_60.c:94)
 Enemy60_Move = 0x006CC9C0; // type:func

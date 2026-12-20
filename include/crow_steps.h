@@ -33,7 +33,7 @@ void func_005B1900(Thing *t);
 void Crow_TakeOffAfterHitStep(Thing *t);
 void Crow_HurtAndTakeOffStep(Thing *t);
 void tick_variant_e_stand_sequence(DrawObjFull *o);
-void func_005B3700(Thing *t);
+void Crow_DropToFloorAfterHit(Thing *t);
 
 /* Waiting. */
 void Crow_CircleStep(Thing *t);

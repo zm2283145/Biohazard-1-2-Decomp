@@ -1712,7 +1712,7 @@ address,size,name,source
 0x6076e0,196,Dog_ThrowBackStep,src/game/enemies/dog/dog.c
 0x6077b0,128,Dog_RecoilStep,src/game/enemies/dog/dog.c
 0x607830,164,Dog_FallDownStep,src/game/enemies/dog/dog.c
-0x6078e0,592,,
+0x6078e0,580,Dog_StepBallisticRecoil,src/game/enemies/dog/actions_f1.c
 0x607b30,368,Dog_TumbleOffLedgeStep,src/game/enemies/dog/dog_f1.c
 0x607ca0,80,,
 0x607cf0,152,Dog_PlayFallMotion,src/game/enemies/dog/dog_action_dispatchers.c
@@ -1725,7 +1725,7 @@ address,size,name,source
 0x608460,232,Dog_WaitForSignalStep,src/game/enemies/dog/dog_action_dispatchers.c
 0x608550,272,Dog_WakeUpStep,src/game/enemies/dog/dog_action_dispatchers.c
 0x608660,356,Dog_WaitOutDelayStep,src/game/enemies/dog/dog_wait_and_glide.c
-0x6087d0,656,,
+0x6087d0,648,Dog_DropInStep,src/game/enemies/dog/actions_f1.c
 0x608a60,564,Dog_AmbushRestStep,src/game/enemies/dog/dog_f1.c
 0x608ca0,416,Dog_HiddenReturnStep,src/game/enemies/dog/dog_f1.c
 0x608e40,168,Dog_PickIdleStep,src/game/enemies/dog/dog.c
@@ -1832,11 +1832,11 @@ address,size,name,source
 0x611a80,212,AlphaHunter_Flinch,src/game/enemies/alpha_hunter/alpha_hunter.c
 0x611b60,284,AlphaHunter_StaggerFromHit,src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c
 0x611c80,388,AlphaHunter_RecoverFromHit,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
-0x611e10,672,,
+0x611e10,672,AlphaHunter_HopFromHit,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x6120b0,264,AlphaHunter_FallAfterHit,src/game/enemies/alpha_hunter/alpha_hunter.c
 0x6121c0,208,AlphaHunter_KnockedDown,src/game/enemies/alpha_hunter/alpha_hunter_steps.c
 0x612290,272,AlphaHunter_FallAfterStrongHit,src/game/enemies/alpha_hunter/alpha_hunter.c
-0x6123a0,656,,
+0x6123a0,656,AlphaHunter_HopFromHitThenKnockDown,src/game/enemies/alpha_hunter/alpha_hunter_f1.c
 0x612630,196,AlphaHunter_RecoilThenRecoverOrDie,src/game/enemies/alpha_hunter/alpha_hunter_steps.c
 0x612700,8,AlphaHunter_ResumeChase,src/game/enemies/alpha_hunter/alpha_hunter_move_action.c
 0x612710,32,,
@@ -2814,7 +2814,7 @@ address,size,name,source
 0x682520,384,tick_follow_effect,src/game/player/player_f1.c
 0x6826a0,768,,
 0x6829a0,76,tick_delayed_effect_spawner,src/game/player/player_7.c
-0x6829f0,528,,
+0x6829f0,528,Effect_TickFacingCamera,src/game/player/player_f1.c
 0x682c00,172,func_00651040,src/game/player/player_14.c
 0x682cb0,288,Npc_Alloc,src/game/player/player_8.c
 0x682dd0,324,func_006511E0,src/game/player/player_f1.c
@@ -4352,7 +4352,7 @@ address,size,name,source
 0x6f5c40,1108,Thanatos_WalkToDoorStep,src/game/enemies/thanatos/thanatos_walk_to_door.c
 0x6f60a0,592,Thanatos_OpenAndCrossDoor,src/game/enemies/thanatos/thanatos_get_room_floor_band.c
 0x6f62f0,192,func_006C31B0,src/game/enemies/thanatos/thanatos_pick_calm_action.c
-0x6f63b0,544,,
+0x6f63b0,536,Thanatos_SlideToSpot,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6f65d0,64,,
 0x6f6610,696,Thanatos_StepDoorBreakthrough,src/game/enemies/thanatos/door_f1.c
 0x6f68d0,460,Thanatos_PlaceAtRoomEntry,src/game/enemies/thanatos/thanatos_f1.c
@@ -4490,7 +4490,7 @@ address,size,name,source
 0x702fa0,280,script_op_give_partner_item,src/game/scripts/scripts_17_f1.c
 0x7030c0,816,,
 0x7033f0,292,Thing_StepCameraSequence,src/game/scripts/camera_step_sequence.c
-0x703520,560,,
+0x703520,552,func_006D0150,src/game/scripts/scripts_12_f1.c
 0x703750,80,,
 0x7037a0,1200,,
 0x703c50,576,,
@@ -4517,7 +4517,7 @@ address,size,name,source
 0x706c30,288,,
 0x706d50,124,func_006D3800,src/game/scripts/scripts_11_f1.c
 0x706dd0,252,func_006D3880,src/game/scripts/scripts_6.c
-0x706ed0,256,,
+0x706ed0,244,func_006D3980,src/game/scripts/scripts_7.c
 0x706fd0,256,,
 0x7070d0,656,,
 0x707360,460,Scr_PickRangeAction,src/game/scripts/scr_pick_range_action.c
@@ -4530,5 +4530,5 @@ address,size,name,source
 0x707a70,480,,
 0x707c50,1084,dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate,src/game/scripts/scripts_2.c
 0x708090,72,enter_actor_action_one_substate_e1,src/game/player/player_27_f1.c
-0x7080e0,16,,
-0x7080f0,528,,
+0x7080e0,8,return_zero_o2_terminal_adapter,src/game/player/player_f1.c
+0x7080f0,508,Char_UseHandItemAtDoorSpot,src/game/player/player_f1.c

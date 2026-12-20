@@ -7846,7 +7846,7 @@ game,AlphaHunter_RunHurtActionF2,0x5ec430,76,version,src/game/enemies/alpha_hunt
 game,AlphaHunter_FlinchF2,0x5ec480,212,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,AlphaHunter_StaggerFromHit,0x5ec560,284,shared,src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c,False,False,True
 game,func_005EC680,0x5ec680,796,original,,False,False,True
-game,tick_actor_60f710_primary_three_secondary_three_ballistic_recoil_candidate,0x5ec9a0,664,original,,False,False,True
+game,AlphaHunter_HopFromHit,0x5ec9a0,664,original,,False,False,True
 game,AlphaHunter_FallAfterHit,0x5ecc40,264,shared,src/game/enemies/alpha_hunter/alpha_hunter.c,False,False,True
 game,AlphaHunter_KnockedDownF2,0x5ecd50,348,version,src/game/enemies/alpha_hunter/alpha_hunter_f2.c,False,False,True
 game,func_005ECEB0,0x5eceb0,480,original,,False,False,True

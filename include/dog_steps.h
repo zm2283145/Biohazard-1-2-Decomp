@@ -59,7 +59,7 @@ void Dog_FadeAwayStep(Thing *t);
 
 /* Hidden. */
 void Dog_WaitForSignalStep(Thing *t);
-void tick_actor_primary_five_secondary_three_scaled_spawn_fall_and_resume_candidate(Thing *t);
+void Dog_DropInStep(Thing *t);
 void Dog_AmbushRestStep(Thing *t);
 void Dog_HiddenReturnStep(Thing *t);
 #else

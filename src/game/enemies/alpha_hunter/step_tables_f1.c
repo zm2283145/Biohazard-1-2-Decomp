@@ -49,11 +49,11 @@ EnemyStep jtbl_006DAEB0[10] = {
     AlphaHunter_Flinch,
     AlphaHunter_StaggerFromHit,
     AlphaHunter_RecoverFromHit,
-    tick_actor_60f710_primary_three_secondary_three_ballistic_recoil_candidate,
+    AlphaHunter_HopFromHit,
     AlphaHunter_FallAfterHit,
     AlphaHunter_KnockedDown,
     AlphaHunter_FallAfterStrongHit,
-    tick_actor_60f710_primary_three_secondary_seven_ballistic_terminal_recoil_candidate,
+    AlphaHunter_HopFromHitThenKnockDown,
     AlphaHunter_RecoilThenRecoverOrDie,
     (EnemyStep)AlphaHunter_ResumeChase,
 };

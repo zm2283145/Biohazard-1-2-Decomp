@@ -343,3 +343,85 @@ s32 Dog_TakeHit(Thing *t) {
     t->act[3] = 0;
     return 1;
 }
+
+typedef struct {
+    f32 v[4];
+} DogScaleRow;
+
+extern u32 gEventFlags[];
+extern u8 D_0071A05A[];
+extern DogScaleRow D_006DA9A0;
+void EvFlag_PutAsOurs(s32 id, s32 on);
+void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s32 a);
+
+/* Action 5, step 3: the dog appears (motion 0x14 from frame 18), raises event flag params[5] if it is clear and takes
+   its size from D_006DA9A0 by params[6]. Then, with motion 0x15, it falls to the floor in at least 14 frames (a jump
+   timer when there is a floor below, else the frame step as its pull), and goes to action 1, step 5 and tells the
+   other machines.
+   File 1 only. */
+/* match: the flag word is read into a local first, and the floor height and the motion speed before the fall. */
+void Dog_DropInStep(Thing *t) {
+    DogRecoilView *dog = (DogRecoilView *)t;
+    f32 dy;
+    f32 floorY;
+    u32 w;
+    f32 rate;
+
+    t->moveFlags |= 0xD;
+    t->noFloor = 1;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        t->visible = 1;
+        Dog_ChangeMotion(t, 0x14, 18.0f);
+        w = gEventFlags[t->params[5] >> 5];
+        if (!(w & (1 << (t->params[5] & 0x1F)))) {
+            EvFlag_PutAsOurs(t->params[5], 1);
+        }
+        {
+            DogScaleRow sizes = D_006DA9A0;
+
+            t->unkC40 = sizes.v[t->params[6] & 3] / 400.0f;
+        }
+        dog->recoilVel[1] = 0.0f;
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f) > 0) {
+            t->act[2]++;
+        }
+        break;
+    case 2:
+        t->act[2]++;
+        Dog_ChangeMotion(t, 0x15, 0.0f);
+        if (t->floorKind != 0xFF) {
+            dy = t->pos[1] - t->floorY;
+            if (dy == 0.0f) {
+                dy = D_00239E14;
+            }
+            Dog_StartJumpTimer(t, dy, 0.0f);
+        } else {
+            t->accel[1] = (u32)gFrameStep;
+            t->timer1 = 14;
+        }
+        if (t->timer1 < 14) {
+            t->timer1 = 14;
+        }
+        break;
+    case 3:
+        floorY = t->floorY;
+        rate = 14.0f / (f32)t->timer1;
+        dog->recoilVel[1] -= t->accel[1];
+        t->pos[1] += dog->recoilVel[1];
+        if (tick_actor_animation_tracks_candidate((DrawObjFull *)t, rate) > 0) {
+            t->pos[1] = floorY;
+            Dog_StartAction(t, 1, 5);
+            t->unkC2B = 0;
+            D_0071A05A[t->set * 0x60] = 0;
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x32);
+        }
+        if (t->pos[1] < floorY) {
+            t->pos[1] = floorY;
+        }
+        break;
+    }
+}

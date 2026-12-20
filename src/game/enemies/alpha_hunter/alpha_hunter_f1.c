@@ -411,6 +411,131 @@ void AlphaHunter_RecoverFromHit(Thing *t) {
     }
 }
 
+extern f32 D_00239E18;
+void flvecRotY(void *lpvec, f32 angle);
+s32 flip_cached_target_bearing_half_turn_and_return_signed16_candidate(Thing *t, Thing *target);
+
+/* Step 3 of the hurt action: turns to face whoever hit it (partner), or away from them when the hit landed behind
+   (hitWhere), and hops away from them at 5 units a frame, backward or forward, with an upward speed of 12 (motion
+   0x1A or 0x1B). It
+   lands on the floor with motion 5 and then picks a target and its next action, or idles.
+   File 1 only. */
+void AlphaHunter_HopFromHit(Thing *t) {
+    Thing *target = t->partner;
+    s16 yaw;
+    s32 motion;
+    f32 floorY;
+    u8 kind;
+
+    switch (t->act[2]) {
+    case 0:
+        t->unkC70 = *D_006F4CD8[0]->pose;
+        t->unk1AC = t->unkC70;
+        t->unk1BC = t->unk1AC;
+        t->act[2]++;
+        yaw = flip_cached_target_bearing_half_turn_and_return_signed16_candidate(t, target);
+        if (t->hitWhere != 0) {
+            t->rot[1] = yaw ^ 0x8000;
+            t->unkD4 = 5.0f;
+            motion = 0x1B;
+        } else {
+            t->rot[1] = yaw;
+            t->unkD4 = -5.0f;
+            motion = 0x1A;
+        }
+        t->unkD0 = 0.0f;
+        t->unkCC = 0.0f;
+        flvecRotY(&t->unkCC, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+        t->unkD0 = 12.0f;
+        *(s16 *)t->unk10 = 0;
+        AlphaHunter_ChangeMotion(t, motion);
+        break;
+    case 1:
+        t->unkC70 = *D_006F4CD8[0]->pose;
+        t->unk1AC = t->unkC70;
+        t->unk1BC = t->unk1AC;
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        func_003404F0(t->pos, t->pos, &t->unkCC);
+        t->unkD0 += D_00239E3C;
+        floorY = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
+        if (!(floorY < t->pos[1])) {
+            t->act[2]++;
+            t->noFloor = 0;
+            t->pos[1] = floorY;
+            *(s16 *)t->unk10 = 1;
+            AlphaHunter_ChangeMotion(t, 5);
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            if (Thing_PickTarget(t, 0xFA) != 0) {
+                AlphaHunter_ChooseNextAction(t);
+            } else {
+                AlphaHunter_StartIdleOrRoam(t);
+            }
+        }
+        break;
+    }
+}
+
+/* Step 7 of the hurt action: the same hop, kept from being hit again (enemyFlags bit 0), ending in step 5 of the
+   hurt action (AlphaHunter_KnockedDown).
+   File 1 only. */
+void AlphaHunter_HopFromHitThenKnockDown(Thing *t) {
+    Thing *target = t->partner;
+    s16 yaw;
+    s32 motion;
+    f32 floorY;
+    u8 kind;
+
+    t->enemyFlags |= 1;
+    switch (t->act[2]) {
+    case 0:
+        t->unkC70 = *D_006F4CD8[0]->pose;
+        t->unk1AC = t->unkC70;
+        t->unk1BC = t->unk1AC;
+        t->act[2]++;
+        yaw = flip_cached_target_bearing_half_turn_and_return_signed16_candidate(t, target);
+        if (t->hitWhere != 0) {
+            t->rot[1] = yaw ^ 0x8000;
+            t->unkD4 = 5.0f;
+            motion = 0x1B;
+        } else {
+            t->rot[1] = yaw;
+            t->unkD4 = -5.0f;
+            motion = 0x1A;
+        }
+        t->unkD0 = 0.0f;
+        t->unkCC = 0.0f;
+        flvecRotY(&t->unkCC, D_00239E18 * (s32)(u16)t->rot[1] / 65536.0f);
+        t->unkD0 = 12.0f;
+        *(s16 *)t->unk10 = 0;
+        AlphaHunter_ChangeMotion(t, motion);
+        break;
+    case 1:
+        t->unkC70 = *D_006F4CD8[0]->pose;
+        t->unk1AC = t->unkC70;
+        t->unk1BC = t->unk1AC;
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        func_003404F0(t->pos, t->pos, &t->unkCC);
+        t->unkD0 += D_00239E3C;
+        floorY = Coll_GetFloorHeight(t->pos, &kind, 0xFF);
+        if (!(floorY < t->pos[1])) {
+            t->act[2]++;
+            t->noFloor = 0;
+            t->pos[1] = floorY;
+            *(s16 *)t->unk10 = 1;
+            AlphaHunter_ChangeMotion(t, 5);
+        }
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            AlphaHunter_ChangeAction(t, 3, 5);
+        }
+        break;
+    }
+}
+
 /* Action 4, step 4. Dead: lies still, fades out and is hidden. Once its set's timer is off and there is a place for
    it to come back, it goes there with full health and starts action 10.
    File 1 only. */

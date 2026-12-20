@@ -39,7 +39,7 @@ EnemyStep jtbl_006D8000[8] = {
     Crow_DiveAndLand,
     Crow_DiveAndLand,
     (EnemyStep)tick_variant_e_stand_sequence,
-    func_005B3700,
+    Crow_DropToFloorAfterHit,
 };
 
 /* Waiting. */

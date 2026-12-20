@@ -7022,7 +7022,7 @@ game,Crow_HurtAndTakeOffStep,0x5b3090,320,shared,src/game/enemies/crow/crow.c,Fa
 game,Crow_RecoilAndFlyOff,0x5b31d0,400,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
 game,Crow_DiveAndLand,0x5b3360,640,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
 game,tick_variant_e_stand_sequence,0x5b35e0,288,version,src/game/not_sorted_yet/variant_e_motion_chain_f1.c,False,False,True
-game,func_005B3700,0x5b3700,636,original,,False,False,True
+game,Crow_DropToFloorAfterHit,0x5b3700,636,version,src/game/enemies/crow/actions_f1.c,False,False,True
 game,Crow_Down,0x5b3980,60,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_LieStep,0x5b39c0,160,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_Waiting,0x5b3a60,32,shared,src/game/enemies/crow/crow.c,False,False,True
@@ -7457,7 +7457,7 @@ game,Dog_RunHiddenAction,0x5d7290,80,shared,src/game/enemies/dog/dog_action_disp
 game,Dog_WaitForSignalStep,0x5d72e0,232,shared,src/game/enemies/dog/dog_action_dispatchers.c,False,False,True
 game,Dog_WakeUpStep,0x5d73d0,268,shared,src/game/enemies/dog/dog_action_dispatchers.c,False,False,True
 game,Dog_WaitOutDelayStep,0x5d74e0,352,shared,src/game/enemies/dog/dog_wait_and_glide.c,False,False,True
-game,tick_actor_primary_five_secondary_three_scaled_spawn_fall_and_resume_candidate,0x5d7640,648,original,,False,False,True
+game,Dog_DropInStep,0x5d7640,648,version,src/game/enemies/dog/actions_f1.c,False,False,True
 game,Dog_AmbushRestStep,0x5d78d0,564,version,src/game/enemies/dog/dog_f1.c,False,False,True
 game,Dog_HiddenReturnStep,0x5d7b10,416,version,src/game/enemies/dog/dog_f1.c,False,False,True
 game,Dog_PickIdleStep,0x5d7cb0,168,shared,src/game/enemies/dog/dog.c,False,False,True
@@ -7564,11 +7564,11 @@ game,AlphaHunter_RunHurtAction,0x5e0770,72,shared,src/game/enemies/alpha_hunter/
 game,AlphaHunter_Flinch,0x5e07c0,212,shared,src/game/enemies/alpha_hunter/alpha_hunter.c,False,False,True
 game,AlphaHunter_StaggerFromHit,0x5e08a0,284,shared,src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c,False,False,True
 game,AlphaHunter_RecoverFromHit,0x5e09c0,388,version,src/game/enemies/alpha_hunter/alpha_hunter_f1.c,False,False,True
-game,tick_actor_60f710_primary_three_secondary_three_ballistic_recoil_candidate,0x5e0b50,664,original,,False,False,True
+game,AlphaHunter_HopFromHit,0x5e0b50,664,version,src/game/enemies/alpha_hunter/alpha_hunter_f1.c,False,False,True
 game,AlphaHunter_FallAfterHit,0x5e0df0,264,shared,src/game/enemies/alpha_hunter/alpha_hunter.c,False,False,True
 game,AlphaHunter_KnockedDown,0x5e0f00,208,shared,src/game/enemies/alpha_hunter/alpha_hunter_steps.c,False,False,True
 game,AlphaHunter_FallAfterStrongHit,0x5e0fd0,272,shared,src/game/enemies/alpha_hunter/alpha_hunter.c,False,False,True
-game,tick_actor_60f710_primary_three_secondary_seven_ballistic_terminal_recoil_candidate,0x5e10e0,648,original,,False,False,True
+game,AlphaHunter_HopFromHitThenKnockDown,0x5e10e0,648,version,src/game/enemies/alpha_hunter/alpha_hunter_f1.c,False,False,True
 game,AlphaHunter_RecoilThenRecoverOrDie,0x5e1370,196,shared,src/game/enemies/alpha_hunter/alpha_hunter_steps.c,False,False,True
 game,AlphaHunter_ResumeChase,0x5e1440,8,shared,src/game/enemies/alpha_hunter/alpha_hunter_move_action.c,False,False,True
 game,AlphaHunter_RunDownAction,0x5e1450,32,shared,src/game/enemies/alpha_hunter/alpha_hunter.c,False,False,True
@@ -8550,7 +8550,7 @@ game,allocate_render_work,0x6508f0,112,version,src/game/player/player_25_f1.c,Fa
 game,tick_follow_effect,0x650960,384,version,src/game/player/player_f1.c,False,False,True
 game,evaluate_render_effect_child_transform_scalar_tracks_and_camera_adjustment,0x650ae0,764,original,,False,False,True
 game,tick_delayed_effect_spawner,0x650de0,76,shared,src/game/player/player_7.c,False,False,True
-game,tick_camera_oriented_effect_basis_and_child_lifetime,0x650e30,528,original,,False,False,True
+game,Effect_TickFacingCamera,0x650e30,528,version,src/game/player/player_f1.c,False,False,True
 game,func_00651040,0x651040,156,shared,src/game/player/player_14.c,False,False,True
 game,Npc_Alloc,0x6510e0,248,shared,src/game/player/player_8.c,False,False,True
 game,func_006511E0,0x6511e0,288,version,src/game/player/player_f1.c,False,False,True
@@ -10062,8 +10062,8 @@ game,clear_push_wall,0x6be560,52,shared,src/game/combat/hit_shapes/push_walls.c,
 game,clear_push_walls,0x6be5a0,20,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True
 game,run_push_wall,0x6be5c0,68,shared,src/game/combat/hit_shapes/push_walls.c,False,False,True
 game,push_players_behind_wall,0x6be610,324,draft,src/game/combat/hit_shapes/push_walls.c,False,True,True
-game,func_006BE760,0x6be760,652,original,,False,False,True
-game,func_006BE9F0,0x6be9f0,800,original,,False,False,True
+game,Thanatos_Update,0x6be760,652,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
+game,Thanatos_TurnHeadToTarget,0x6be9f0,800,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,count_frames_in_same_cell,0x6bed10,168,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_StepRampValue,0x6bedc0,156,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_SetUp,0x6bee60,28,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
@@ -10238,7 +10238,7 @@ game,script_op_give_slot_partner_item,0x6cfb10,224,version,src/game/scripts/scri
 game,script_op_give_partner_item,0x6cfbf0,276,version,src/game/scripts/scripts_17_f1.c,False,False,True
 game,func_006CFD10,0x6cfd10,788,original,,False,False,True
 game,Thing_StepCameraSequence,0x6d0030,280,shared,src/game/scripts/camera_step_sequence.c,False,False,True
-game,func_006D0150,0x6d0150,528,original,,False,False,True
+game,func_006D0150,0x6d0150,528,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,func_006D0360,0x6d0360,72,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006D03B0,0x6d03b0,1156,original,,False,False,True
 game,func_006D0840,0x6d0840,564,original,,False,False,True
@@ -10279,7 +10279,7 @@ game,Scr_StepNodeAnglePair,0x6d4480,448,shared,src/game/scripts/scr_step_node_an
 game,dispatch_actor_703300_motion_frame_audio_and_event_crossings_candidate,0x6d4640,1084,shared,src/game/scripts/scripts_2.c,False,False,True
 game,enter_actor_action_one_substate_e1,0x6d4a80,72,version,src/game/player/player_27_f1.c,False,False,True
 game,return_zero_o2_terminal_adapter,0x6d4ad0,8,version,src/game/player/player_f1.c,False,False,True
-game,advance_actor_alignment_then_resource_flag_motion_action_candidate,0x6d4ae0,504,original,,False,False,True
+game,Char_UseHandItemAtDoorSpot,0x6d4ae0,504,version,src/game/player/player_f1.c,False,False,True
 netwk,func_00540040,0x540040,4,original,,False,False,True
 netwk,func_00540080,0x540080,44,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,enter_lobby_screen_mode_4,0x5400b0,24,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True

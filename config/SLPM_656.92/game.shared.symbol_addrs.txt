@@ -1220,7 +1220,7 @@ AlphaHunter_PlayMotion6ThenChoose = 0x005EB6C0; // type:func guess
 AlphaHunter_WaitAndWatch = 0x005EB760; // type:func
 // src: BEHAVIOUR step 1 of the hurt table: staggers back or forward and checks for a wall
 AlphaHunter_StaggerFromHit = 0x005EC560; // type:func
-tick_actor_60f710_primary_three_secondary_three_ballistic_recoil_candidate = 0x005EC9A0; // type:func
+AlphaHunter_HopFromHit = 0x005EC9A0; // type:func
 // src: BEHAVIOUR step 4 of the hurt table: plays motion 0xC or 0xD, then goes to the down action
 AlphaHunter_FallAfterHit = 0x005ECC40; // type:func
 // src: BEHAVIOUR step 8 of the hurt table: plays motion 0xA or 0xB, then dies or resumes the chase

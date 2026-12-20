@@ -74,7 +74,7 @@ extern u8 Char_PlayShortMotionThenStand[];
 extern u8 actor_motion02fe_phase_sequence[];
 extern u8 actor_phase_sequence_motion02fc[];
 extern u8 actor_phase_sequence_motion02fd[];
-extern u8 advance_actor_alignment_then_resource_flag_motion_action_candidate[];
+extern u8 Char_UseHandItemAtDoorSpot[];
 extern u8 align_action30_offset_goal_wait_with_timeout_then_play_two_stage_exit_motion[];
 extern u8 align_actor_then_play_descriptor2d3[];
 extern u8 align_actor_to_saved_goal[];

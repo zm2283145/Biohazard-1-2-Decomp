@@ -28,7 +28,7 @@ void func_00655B10(Thing *t);
 void tick_enemy_updated_by_action(Thing *t);
 void update_aligned_actor(Thing *t);
 void dispatch_five_linked_actor_visibility_sequence_states(DrawObjFull *o);
-void func_006BE760(Thing *t);
+void Thanatos_Update(Thing *t);
 void SlidingModel_Run(Thing *t);
 void TentacleTip_Update(Thing *t);
 void RustedRods_Update(Thing *t);
