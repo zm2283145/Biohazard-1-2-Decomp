@@ -296,12 +296,12 @@ s32 Scr_StartTimer(u32 *args) {
     s32 c = args[1];
     u8 a = args[2];
 
-    if (D_0048BE24[gGame.playerNo].on[i] != 0) {
+    if (gScriptTimers[gGame.playerNo].on[i] != 0) {
         return 0;
     }
-    D_0048BE24[gGame.playerNo].on[i] = 1;
-    D_0048BE24[gGame.playerNo].arg[i] = a;
-    D_0048BE24[gGame.playerNo].count[i] = c;
+    gScriptTimers[gGame.playerNo].on[i] = 1;
+    gScriptTimers[gGame.playerNo].arg[i] = a;
+    gScriptTimers[gGame.playerNo].count[i] = c;
     return 0;
 }
 
@@ -309,7 +309,7 @@ s32 Scr_StartTimer(u32 *args) {
    Op 0x06: stops our timer args[0]
    File 1 only. */
 s32 Scr_StopTimer(u32 *args) {
-    D_0048BE24[gGame.playerNo].on[args[0]] = 0;
+    gScriptTimers[gGame.playerNo].on[args[0]] = 0;
     return 0;
 }
 

@@ -4862,8 +4862,8 @@ script_op_create_actor_callback_task = 0x0065DFF0; // type:func guess
 script_op_create_resource_callback_task_6b7000 = 0x0065E060; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 script_op_create_linked_task_type_five = 0x0065E110; // type:func
-// src: COMMUNITY unverified community label (probable)
-script_op_room_event_flag_trigger_candidate = 0x0065E1B0; // type:func
+// src: BEHAVIOUR room script starts the player model turn on counter expiry or an early flag
+Scr_TriggerRoomModelTurn = 0x0065E1B0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 script_op_set_global_mask_bit_4b9d0c = 0x0065E3B0; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
@@ -8621,3 +8621,23 @@ Caterpillar_Init = 0x005A1D10; // type:func guess
 Scissortail_ProbeNearestWall = 0x0062ABA0; // type:func guess
 // src: BEHAVIOUR body: 8 KiB block n of the work memory; handle given to flSetSkinTransMatrixList
 Model_GetSkinWorkArea = 0x00344AB0; // type:func
+// src: BEHAVIOUR target bones and offsets used when a tentacle tip attaches to a player
+gTentacleAttachNodes = 0x006D8040;
+// src: BEHAVIOUR second bone of each limb pair used by the last four tentacle attachment nodes
+gTentaclePairBones = 0x006D8180;
+// src: BEHAVIOUR type 30's ten slots on the target, each a bone and an offset
+gType30AttachSlots = 0x006DAC10;
+// src: BEHAVIOUR half angles of vision indexed by the enemy set's sightAngleRow
+gEnemySightAngles = 0x006F6E40;
+// src: BEHAVIOUR angles indexed by the enemy set's byte at 0x4D
+gEnemySecondaryAngles = 0x006F6E60;
+// src: BEHAVIOUR distances indexed by the enemy set's sightRangeRow
+gEnemySightRanges = 0x006F6E80;
+// src: BEHAVIOUR rows of turn speeds picked for the enemy's turnSpeed
+gEnemyTurnSpeeds = 0x006F78E0;
+// src: BEHAVIOUR rows of turn speeds picked for turnSpeed2, used when following a route or fleeing
+gEnemyRouteTurnSpeeds = 0x006F7960;
+// src: BEHAVIOUR callback installed by a kind 4 zone and checked by both room model commands
+gZoneInteractionJob = 0x006D67AC;
+// src: BEHAVIOUR Scr_StartTimer and Scr_StopTimer select a timer by player and script slot
+gScriptTimers = 0x0048BE24;

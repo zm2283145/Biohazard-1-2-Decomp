@@ -13,6 +13,7 @@
  * test_and_apply_related_actor_interaction_admission_candidate and read_category_resource_float_at_bba_index. */
 
 #include "common.h"
+#include "enemy_motion.h"
 #include "ver.h"
 #include "thing.h"
 #include "game.h"
@@ -51,7 +52,6 @@ typedef struct {
 } AxisVec;
 
 extern u8 gFrameStep;           /* frames per game frame (1, or 2 at 30 fps) */
-extern ThingMotion *gEnemyMotionTables[];       /* by enemy type */
 extern u8 *D_006D61E0[4];       /* per mode: per room, the message */
 extern AxisVec D_006D61F0;      /* (an axis) */
 extern AxisVec D_006D6200;      /* (another axis) */
@@ -289,7 +289,7 @@ s32 Enemy_HasTouchedCharacter(Thing *t) {
    File 1 only. */
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start, f32 blend) {
     s32 i;
-    ThingMotion *m = &gEnemyMotionTables[t->kind][motion];
+    ThingMotion *m = &((ThingMotion *)gEnemyMotionTables[t->kind])[motion];
     MotionSet *ms = t->motions[m->set];
     s32 frames[2];
     s32 f;
@@ -311,7 +311,7 @@ void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Th
 /* Starts a motion on one motion track of an enemy, from the motion table of its type.
    File 1 only. */
 void Enemy_StartMotionOnTrack(Thing *t, s16 motion, s8 layer, f32 start, f32 blend) {
-    ThingMotion *m = &gEnemyMotionTables[t->kind][motion];
+    ThingMotion *m = &((ThingMotion *)gEnemyMotionTables[t->kind])[motion];
     MotionSet *ms = t->motions[m->set];
     s32 f;
 

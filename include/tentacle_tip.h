@@ -16,7 +16,7 @@ typedef struct {
     u8 pad0[VER(0xD00, 0xD18)];
     f32 fallVel[3];     /* 0xD00: horizontal and vertical velocity during a drop or fall */
     u8 attachPlayer;    /* 0xD0C: 1-based player index (0: none) */
-    u8 attachNode;      /* 0xD0D: row of D_006D8040 */
+    u8 attachNode;      /* 0xD0D: row of gTentacleAttachNodes */
 } TentacleTipActor;
 
 typedef struct {
@@ -36,8 +36,8 @@ typedef struct {
 extern f32 kTwoPi;
 extern void *D_0023ABF8[];
 extern Thing *gEnemyList;
-extern TentacleAttachNode D_006D8040[];
-extern TentaclePairBones D_006D8180;
+extern TentacleAttachNode gTentacleAttachNodes[];
+extern TentaclePairBones gTentaclePairBones;
 extern void *D_0023ABFC[];
 extern ThingVec4 *D_0023AC00[];
 extern u8 gFrameStep;

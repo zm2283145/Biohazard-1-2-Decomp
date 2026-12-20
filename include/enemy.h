@@ -136,17 +136,17 @@ typedef struct {
     u8 unk47;           /* 0x47: Enemy.unk5 */
     u8 unk48;
     u8 unk49;
-    union { u8 sightRangeRow; u8 unk4A; };  /* 0x4A: rows of D_006F6E80 (distances) */
+    union { u8 sightRangeRow; u8 unk4A; };  /* 0x4A: rows of gEnemySightRanges (distances) */
     u8 unk4B;           /* 0x4B: (the same) Enemy.unkBD0 */
-    union { u8 sightAngleRow; u8 unk4C; };  /* 0x4C: row of D_006F6E40 (angles) */
-    u8 unk4D;           /* 0x4D: row of D_006F6E60 (angles): Enemy.unkC90 */
+    union { u8 sightAngleRow; u8 unk4C; };  /* 0x4C: row of gEnemySightAngles (angles) */
+    u8 unk4D;           /* 0x4D: row of gEnemySecondaryAngles (angles): Enemy.unkC90 */
     u8 unk4E;
     u8 unk4F;
     union { u8 waitRow; u8 unk50; };  /* 0x50: Enemy.waitRow */
     u8 unk51;
     u8 unk52;
     union { u8 speedRow; u8 unk53; };  /* 0x53: Enemy.speedRow */
-    union { u8 turnRow; u8 unk54; };  /* 0x54: row of D_006F78E0 and D_006F7960 (Enemy.turnSpeed, turnSpeed2) */
+    union { u8 turnRow; u8 unk54; };  /* 0x54: row of gEnemyTurnSpeeds and gEnemyRouteTurnSpeeds */
     u8 unk55;
     u8 unk56;
     u8 scale[3];        /* 0x57: % (0: the type's) */
@@ -271,7 +271,7 @@ typedef struct Enemy {
     s16 unk_BC0;                     /* 0xBC0 / 0xBD8 */
     s16 unkBC2;                      /* 0xBC2 / 0xBDA */
     u8 unkBC4[8];
-    f32 sightRange;                  /* 0xBCC / 0xBE4: from its set's unk4A (D_006F6E80) */
+    f32 sightRange;                  /* 0xBCC / 0xBE4: from its set's unk4A (gEnemySightRanges) */
     f32 unkBD0;                      /* 0xBD0 / 0xBE8: a second range (its set's unk4B), passed beside it */
     f32 targetDist;                  /* 0xBD4 / 0xBEC */
 #ifdef VERSION_F2
@@ -354,7 +354,7 @@ typedef struct Enemy {
     u8 unkC89;                       /* 0xC89 / 0xCA5 */
     u8 unkC8A;                       /* 0xC8A / 0xCA6 */
     u8 unkC8B;                       /* 0xC8B / 0xCA7 */
-    s32 sightAngle;                  /* 0xC8C / 0xCA8: half the angle it sees (its set's unk4C, D_006F6E40) */
+    s32 sightAngle;                  /* 0xC8C / 0xCA8: half the angle it sees (its set's unk4C, gEnemySightAngles) */
     s32 unkC90;                      /* 0xC90 / 0xCAC: a second angle (its set's unk4D) */
     /* 0xC94 / 0xCB0: 0x800 it has a target, 0x400 it makes no sound, 0x200 partners ignore it, 0x40 measures
        distance directly */

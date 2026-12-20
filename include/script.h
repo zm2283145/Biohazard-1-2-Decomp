@@ -34,7 +34,7 @@ typedef struct {
     s16 count[4];
 } ScriptTimers;
 
-extern ScriptTimers D_0048BE24[4];
+extern ScriptTimers gScriptTimers[4];
 
 #define SCRIPT_LEN(insn) (1 << (((insn) & 0xFF000000) >> 24))
 

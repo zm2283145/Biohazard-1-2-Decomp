@@ -597,7 +597,7 @@ s32 script_op_resource_two_halfword_adapter();
 s32 script_op_restart_type_five_byte_parameter_candidate();
 s32 script_op_restart_type_five_three();
 s32 script_op_restart_type_five_with_byte6e();
-void script_op_room_event_flag_trigger_candidate();
+s32 Scr_TriggerRoomModelTurn(u32 *args);
 s32 script_op_route_global();
 s32 script_op_route_second_context();
 s32 script_op_scenario1c_reassign_type1b_room_candidate();

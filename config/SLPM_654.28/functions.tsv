@@ -3027,7 +3027,7 @@ game	0065DFD0	5	script_op_store_global_word_49f784	C
 game	0065DFF0	25	script_op_create_actor_callback_task	C	543800 551690 5A79E0
 game	0065E060	42	script_op_create_resource_callback_task_6b7000	C	543800 5A79E0
 game	0065E110	37	script_op_create_linked_task_type_five	C	5438C0 543600
-game	0065E1B0	125	script_op_room_event_flag_trigger_candidate	left	5405F0 540270 5403E0
+game	0065E1B0	125	Scr_TriggerRoomModelTurn	C	5405F0 540270 5403E0
 game	0065E3B0	10	script_op_set_global_mask_bit_4b9d0c	C	
 game	0065E3E0	11	script_op_clear_global_mask_bit_4b9d0c	C	
 game	0065E410	5	script_op_set_global_mask_all	C	

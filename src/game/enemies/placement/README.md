@@ -96,4 +96,6 @@ Drafts that do not match the game yet: `load_scenario_emd_records_and_expand_sel
 | `apply_eight_text_bank_auxiliary_bit_commands_except_selector_two_candidate` | Goes through row n of the table the room's messages start with: eight script flags, each switched on (bit 15 set), off, or left (0xFFFF) |
 | `set_or_clear_auxiliary_spk_bit` | Switches script flag n on or off |
 
+### [sight_and_turning.c](sight_and_turning.c)
+
 Made by `tools/signs.py`.

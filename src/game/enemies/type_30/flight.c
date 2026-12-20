@@ -340,7 +340,6 @@ typedef struct {
 } Attachment;
 
 #ifdef VERSION_F2
-#define D_006DAC10 D_0071CA50
 s32 test_actor_and_related_flag176_bit_zero_candidate(Enemy *t);
 #endif
 
@@ -349,7 +348,20 @@ typedef struct {
     FlBone *bones[0x200 / sizeof(FlBone *)];
 } BoneView;
 
-extern Attachment D_006DAC10[];
+/* Bone and local offset of each slot on the target. */
+Attachment gType30AttachSlots[10] = {
+    { 11, { -15.0f,   0.0f,  30.0f } },
+    { 11, {  15.0f,   0.0f,  30.0f } },
+    { 10, {   0.0f,   0.0f,  35.0f } },
+    { 11, { -15.0f,   0.0f, -30.0f } },
+    { 11, {  15.0f,   0.0f, -30.0f } },
+    { 10, {   0.0f,   0.0f, -35.0f } },
+    {  7, {   0.0f,   0.0f, -30.0f } },
+    {  4, {   0.0f,   0.0f, -30.0f } },
+    {  8, {   0.0f,   0.0f, -30.0f } },
+    {  5, {   0.0f,   0.0f, -30.0f } },
+};
+
 extern Enemy *gEnemyList;
 f32 flvecCalcDistance(const f32 *a, const f32 *b);
 
@@ -399,7 +411,7 @@ s32 select_nearest_free_target_model_attachment_slot_candidate(Enemy *t) {
     }
     for (i = first; i <= last; i++) {
         if (!(used & (1 << i))) {
-            Attachment *slot = &D_006DAC10[i];
+            Attachment *slot = &gType30AttachSlots[i];
             Vec3 pos = slot->offset;
             f32 distance;
 
@@ -463,7 +475,7 @@ void func_005DDFB0(Enemy *t) {
     PartnerBones partners = D_006DAE00;
 
     if (target && v->targetKindPlusOne > 0) {
-        slot = &D_006DAC10[v->slot];
+        slot = &gType30AttachSlots[v->slot];
 #ifdef VERSION_F2
         t->rot[0] = 0;
 #endif

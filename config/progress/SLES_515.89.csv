@@ -1495,7 +1495,7 @@ address,size,name,source
 0x5b0890,784,,
 0x5b0ba0,1328,,
 0x5b10d0,196,func_005C41A0,src/game/items/item_actions/item_actions_3.c
-0x5b11a0,16,,
+0x5b11a0,12,clear_gameplay_ui_owner_gate_and_close_candidate,src/game/items/item_actions/item_actions_3.c
 0x5b11b0,400,,
 0x5b1340,816,,
 0x5b1670,464,,
@@ -2955,7 +2955,7 @@ address,size,name,source
 0x647490,112,,
 0x647500,168,script_op_create_resource_callback_task_6b7000,src/game/scripts/scripts_12_f1.c
 0x6475b0,148,script_op_create_linked_task_type_five,src/game/scripts/scripts_2.c
-0x647650,512,,
+0x647650,500,Scr_TriggerRoomModelTurn,src/game/scripts/room_model_turn.c
 0x647850,40,script_op_set_global_mask_bit_4b9d0c,src/game/scripts/scripts_2.c
 0x647880,44,script_op_clear_global_mask_bit_4b9d0c,src/game/scripts/scripts_2.c
 0x6478b0,32,,
@@ -4141,7 +4141,7 @@ address,size,name,source
 0x6a25f0,176,,
 0x6a26a0,176,,
 0x6a2750,176,,
-0x6a2800,528,,
+0x6a2800,524,script_op_start_actor_callback,src/game/scripts/room_model_turn.c
 0x6a2a10,144,,
 0x6a2aa0,176,,
 0x6a2b50,372,func_006CDA90,src/game/scripts/scripts_3.c

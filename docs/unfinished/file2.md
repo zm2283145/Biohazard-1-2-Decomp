@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,706 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,705 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -95,7 +95,7 @@ One folder or file per enemy, and what they share.
 | `Enemy45_AttackFirst` | `game` 005E6050 | 74 | [draft](../../src/game/enemies/zombie/zombie_f2.c#L373) | Action 2, step 1: attacks in motion 5, turning to its target between frames 6 and 16; then starts action 1, step 7 |
 | `Enemy45_AttackSecond` | `game` 005E6320 | 74 | [draft](../../src/game/enemies/zombie/zombie_f2.c#L411) | Action 2, step 4: attacks in motion 8, turning to its target between frames 6 and 16; then starts action 1, step 2 |
 | `func_00684220` | `game` 00684220 | 76 | [zombie_13_f2.c](../../src/game/enemies/zombie/zombie_13_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, Enemy\_EnterState |
-| `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate` | `game` 00611330 | 77 | [draft](../../src/game/enemies/targeting/targeting_3.c#L69) | One of kind's eight waits at random, by the difficulty (D\_006F7740, in seconds), scaled by the percentage the weapon that hit t has in D\_006F79E0, in game frames (at least 1) |
+| `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate` | `game` 00611330 | 77 | [draft](../../src/game/enemies/targeting/targeting_3.c#L54) | One of kind's eight waits at random, by the difficulty (D\_006F7740, in seconds), scaled by the percentage the weapon that hit t has in D\_006F79E0, in game frames (at least 1) |
 | `func_00688440` | `game` 00688440 | 77 | [zombie_18_f2.c](../../src/game/enemies/zombie/zombie_18_f2.c) | Called by func\_00674C50, func\_006829C0. Calls func\_00688580 |
 | `func_006EC930` | `game` 006EC930 | 77 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, EnemySet\_FindThing |
 | `func_006EE0E0` | `game` 006EE0E0 | 77 | [enemy_place_messages_f2.c](../../src/game/enemies/common_update/enemy_place_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_RunKindHandler4, Enemy\_RunKindHandler0 |
@@ -228,7 +228,7 @@ One folder or file per enemy, and what they share.
 | `func_005EE6E0` | `game` 005EE6E0 | 176 | [alpha_hunter_event_flag_wait_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_event_flag_wait_f2.c) | Calls AlphaHunter\_SetMotion, tick\_actor\_animation\_tracks\_candidate, EvFlag\_PutAsOurs |
 | `Enemy_UpdateChaseGoal` | `game` 006154C0 | 177 | [the other game's C](../../src/game/enemies/common_update/enemy_damage_and_route_goal.c#L114) | Keeps the enemy on its way to its target |
 | `func_0069E4E0` | `game` 0069E4E0 | 177 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Called by func\_006985B0. Calls Caterpillar\_IsRoomOwner, Enemy\_FindAttacker, Enemy\_ApplyHitDamage |
-| `TentacleTip_PickAttachNode` | `game` 005BCF40 | 178 | [tentacle_tip_3.c](../../src/game/enemies/tentacle_tip/tentacle_tip_3.c) | As in the other game: Picks the nearest unoccupied D\_006D8040 attachment node on t->target and claims it |
+| `TentacleTip_PickAttachNode` | `game` 005BCF40 | 178 | [tentacle_tip_3.c](../../src/game/enemies/tentacle_tip/tentacle_tip_3.c) | As in the other game: Picks the nearest unoccupied gTentacleAttachNodes attachment node on t->target and claims it |
 | `Zombie_WaitForEventThenLeave` | `game` 006807E0 | 179 | [draft](../../src/game/enemies/zombie/zombie.c#L884) | An enemy waiting for event flag 0xBB1 (in its own time, 0xBB2 tenths of a second): it idles (motion 0x58 from a random frame) until the flag is set, then starts motion 0x25 or 0x10 (or, in step 2, ... |
 | `func_0069F110` | `game` 0069F110 | 179 | [caterpillar_wait_and_hurt_f2.c](../../src/game/enemies/caterpillar/caterpillar_wait_and_hurt_f2.c) | Called by func\_006985B0. Calls Caterpillar\_CanGoForPlayer, apply\_three\_signed\_angles\_to\_selected\_model\_node\_matrix40 |
 | `func_005FC130` | `game` 005FC130 | 180 | [licker_hidden_and_react_f2.c](../../src/game/enemies/licker/licker_hidden_and_react_f2.c) | Called by Licker\_PickResponseAction. Calls Thing\_IsPlayerHidden, test\_actor\_and\_related\_flag176\_bit\_zero\_candidate |
@@ -276,7 +276,7 @@ One folder or file per enemy, and what they share.
 | `func_0057AA10` | `game` 0057F520 | 230 | [gamma_hunter_resume_and_turn.c](../../src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c) | Calls GammaHunter\_PlayMotion, tick\_actor\_animation\_tracks\_candidate, activate\_actor\_animation\_track\_banks |
 | `func_00668670` | `game` 00668670 | 231 | [g_mutant_hurt_and_glide_f2.c](../../src/game/enemies/g_mutant/g_mutant_hurt_and_glide_f2.c) | Calls sample\_difficulty\_selector\_timer\_scale\_by\_actor\_parameter\_and\_global\_factor\_candidate, Enemy\_FindAttacker, GMutant\_RunHitEffect |
 | `func_005DC570` | `game` 005DC570 | 233 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls choose\_actor\_6055e0\_next\_action\_with\_policy\_cached\_target\_and\_turn\_interposition\_candidate, Dog\_ChangeMotion, activate\_actor\_animation\_track\_banks |
-| `TentacleTip_FollowAttachNode` | `game` 005BD210 | 234 | [tentacle_tip_3.c](../../src/game/enemies/tentacle_tip/tentacle_tip_3.c) | As in the other game: Positions and orients the tentacle tip at its claimed D\_006D8040 bone or limb bone pair |
+| `TentacleTip_FollowAttachNode` | `game` 005BD210 | 234 | [tentacle_tip_3.c](../../src/game/enemies/tentacle_tip/tentacle_tip_3.c) | As in the other game: Positions and orients the tentacle tip at its claimed gTentacleAttachNodes bone or limb bone pair |
 | `func_00687210` | `game` 00687210 | 234 | [zombie.c](../../src/game/enemies/zombie/zombie.c) | Called by func\_0067C5D0, func\_0067C710, func\_0067C850. Calls Zombie\_HasAltBody, Char\_FindFloor |
 | `func_0057FC50` | `game` 0057FC50 | 236 | [gamma_hunter.c](../../src/game/enemies/gamma_hunter/gamma_hunter.c) | Calls shorten\_segment\_endpoint\_across\_grid\_lists\_and\_global\_list\_copy\_contact\_type\_candidate, Coll\_GetFloorHeight, GammaHunter\_StartAction |
 | `func_0062E6E0` | `game` 0062E6E0 | 236 | [scissortail_4.c](../../src/game/enemies/scissortail/scissortail_4.c) | Called by func\_00629A80. Calls Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate, Enemy\_ApplyHitDamage |
@@ -1288,7 +1288,6 @@ The scripts that run a room's events.
 | `func_006D6AF0` | `game` 006D6AF0 | 111 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Calls Effect\_Spawn54AtOffset, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, Enemy60\_StartAction |
 | `Thanatos_TurnAndWatchTarget` | `game` 006D1440 | 118 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | As in the other game: Opens or enters the target door in motions 0x17, 0x12, and 3 while sliding toward saved |
 | `func_006D3D60` | `game` 006D3D60 | 120 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, EvFlag\_PutAsOurs, Enemy\_ForgetTargets |
-| `func_0066F780` | `game` 0066F780 | 121 | [scripts_2.c](../../src/game/scripts/scripts_2.c) | Calls PlayerFlag\_Put, Player\_StartYawModelTask, EvFlag\_PutAsOurs |
 | `func_006E4500` | `game` 006E4500 | 123 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate, Actor\_QueueReaction, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate |
 | `func_006C3270` | `game` 006D3660 | 129 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Called by func\_006D01E0, func\_006D3330 |
 | `func_006DE5B0` | `game` 006DE5B0 | 131 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006D9E50. Calls sample\_difficulty\_selector\_timer\_scale\_by\_actor\_parameter\_and\_global\_factor\_candidate, Enemy\_FindAttacker, clear\_class\_zero\_actor\_d2c\_word\_candidate |

@@ -2,6 +2,7 @@
 /* Player. */
 
 #include "common.h"
+#include "script.h"
 #include "ver.h"
 #include "object.h"
 #include "item.h"
@@ -51,7 +52,6 @@ u8 Char_IsFloorKind1Ahead(DrawObjFull *o, f32 *out);
 void Char_StartWalkMotion(DrawObjFull *o, u8 n);
 void Char_StepWalkLayer(DrawObjFull *o);
 s16 Char_GetTurnSpeed(DrawObjFull *o);
-extern u8 D_0048BE24[0x40];
 extern u8 gClaimHolders[0x10];
 extern u8 gClaimTimes[0x10];
 extern u8 gClaimCounts[0x10];
@@ -487,7 +487,7 @@ void initialize_claim_owner_arrays(void) {
 /* Clears the four session members' pending command slots.
    File 1 only. */
 void clear_four_pending_command_slots(void) {
-    memset(D_0048BE24, 0, sizeof(D_0048BE24));
+    memset(gScriptTimers, 0, sizeof(gScriptTimers));
 }
 #ifdef NON_MATCHING /* not matching: File 1: 510 instructions differ (original: 711), File 2: 539 instructions differ (original: 716) */
 

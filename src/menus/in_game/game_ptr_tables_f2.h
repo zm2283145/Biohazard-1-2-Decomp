@@ -663,7 +663,7 @@ s32 func_0066EF40();
 s32 func_0066EF90();
 s32 func_0066F2A0();
 void func_0066F2C0();
-void func_0066F780();
+s32 Scr_TriggerRoomModelTurn(u32 *args);
 s32 func_0066FA80();
 s32 func_0066FAA0();
 s32 func_0066FC30();

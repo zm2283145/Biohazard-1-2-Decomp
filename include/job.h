@@ -13,7 +13,14 @@ typedef struct Job {
     s8 step;            /* 0x04 */
     u8 unk5;
     s8 count;           /* 0x06 */
-    u8 unk7[5];
+    union {
+        u8 unk7[5];
+        struct {
+            u8 pad7;
+            s8 hasClaim; /* 0x08: release the claimed slot when the interaction ends */
+            u8 pad9[3];
+        } interaction;
+    };
     s16 unkC;                        /* 0xC / 0xC */
     u8 unkE[14];
     void (*fn)(struct Job *j); /* 0x1C */

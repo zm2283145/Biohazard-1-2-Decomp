@@ -43,11 +43,11 @@ extern EnemyMotions D_0048FDB0[];
 
 extern u8 D_006FB4E0[][8][5]; /* by unkBA4 and the set's unk42: the four numbers for unkBB6 */
 extern u8 D_006FB508[][5]; /* its rows for unkBA4 1 */
-extern s32 D_006F6E40[];
-extern s32 D_006F6E60[];
-extern f32 D_006F6E80[];
-extern s16 D_006F78E0[][8];
-extern s16 D_006F7960[][8];
+extern s32 gEnemySightAngles[];
+extern s32 gEnemySecondaryAngles[];
+extern f32 gEnemySightRanges[];
+extern s16 gEnemyTurnSpeeds[][8];
+extern s16 gEnemyRouteTurnSpeeds[][8];
 extern u8 D_006F7AE0[];
 extern u8 gNpcPool[][0x1170]; /* the enemies */
 extern u8 gPlayers[][0x10E0]; /* the players */
@@ -465,14 +465,14 @@ void Enemy_SetUpFromSet(Thing *t, EnemySet *e) {
     t->waitRow = e->waitRow;
     t->unkC87 = e->unk51;
     t->unkC88 = e->unk52;
-    t->sightAngle = D_006F6E40[e->sightAngleRow];
-    t->unkC90 = D_006F6E60[e->unk4D];
-    t->sightRange = D_006F6E80[e->sightRangeRow];
-    t->unkBD0 = D_006F6E80[e->unk4B];
+    t->sightAngle = gEnemySightAngles[e->sightAngleRow];
+    t->unkC90 = gEnemySecondaryAngles[e->unk4D];
+    t->sightRange = gEnemySightRanges[e->sightRangeRow];
+    t->unkBD0 = gEnemySightRanges[e->unk4B];
     t->unkC89 = e->unk48;
     t->unkC8A = e->unk49;
-    t->turnSpeed = D_006F78E0[e->turnRow][random_number(0) & 7];
-    t->turnSpeed2 = D_006F7960[e->turnRow][random_number(0) & 7];
+    t->turnSpeed = gEnemyTurnSpeeds[e->turnRow][random_number(0) & 7];
+    t->turnSpeed2 = gEnemyRouteTurnSpeeds[e->turnRow][random_number(0) & 7];
     t->unkC20 = 1;
     t->unkC21 = 0;
     t->unkC22 = 0;

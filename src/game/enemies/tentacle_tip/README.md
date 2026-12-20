@@ -21,8 +21,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `TentacleTip_DropFromCeiling` | Plays ceiling-entry motion 6 until frame 50, drops to the floor if still above it, finishes motion 6, and enters action 1, step 0 |
 | `TentacleTip_DropAndEnterRoom` | Restores full health, drops into the room in motion 0xF, lands in motion 0x10, clears its set's respawn byte, and enters a random idle step of action 1 |
 | `TentacleTip_LeapToItem` | Turns toward its resource goal in motion 5, leaps in motion 6, and re-enters action 1, step 7 |
-| `TentacleTip_PickAttachNode` | Picks the nearest unoccupied D_006D8040 attachment node on t->target and claims it |
-| `TentacleTip_FollowAttachNode` | Positions and orients the tentacle tip at its claimed D_006D8040 bone or limb bone pair |
+| `TentacleTip_PickAttachNode` | Picks the nearest unoccupied gTentacleAttachNodes attachment node on t->target and claims it |
+| `TentacleTip_FollowAttachNode` | Positions and orients the tentacle tip at its claimed gTentacleAttachNodes bone or limb bone pair |
+
+### [attach_nodes.c](attach_nodes.c)
 
 ### [init_f1.c](init_f1.c)
 

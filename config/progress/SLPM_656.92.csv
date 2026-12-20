@@ -9115,7 +9115,7 @@ game,script_op_create_callback_task_5d8850,0x66f5c0,68,shared,src/game/scripts/s
 game,script_op_store_global_word_49f784,0x66f610,20,shared,src/game/scripts/scripts_2.c,False,False,True
 game,script_op_create_resource_callback_task_6b7000,0x66f630,168,version,src/game/scripts/scripts_f2.c,False,False,True
 game,script_op_create_linked_task_type_five,0x66f6e0,148,shared,src/game/scripts/scripts_2.c,False,False,True
-game,func_0066F780,0x66f780,484,original,,False,False,True
+game,Scr_TriggerRoomModelTurn,0x66f780,484,shared,src/game/scripts/room_model_turn.c,False,False,True
 game,script_op_set_global_mask_bit_4b9d0c,0x66f970,40,shared,src/game/scripts/scripts_2.c,False,False,True
 game,script_op_clear_global_mask_bit_4b9d0c,0x66f9a0,44,shared,src/game/scripts/scripts_2.c,False,False,True
 game,script_op_set_global_mask_all,0x66f9d0,20,shared,src/game/scripts/scripts.c,False,False,True
@@ -10484,7 +10484,7 @@ game,set_first_script_flag_in_selected,0x6d7580,164,shared,src/game/scripts/scri
 game,set_second_script_flag_in_selected,0x6d7630,164,shared,src/game/scripts/scripts_3.c,False,False,True
 game,clear_first_script_flag_in_selected,0x6d76e0,172,shared,src/game/scripts/scripts_3.c,False,False,True
 game,clear_second_script_flag_in_selected,0x6d7790,172,shared,src/game/scripts/scripts_3.c,False,False,True
-game,script_op_start_actor_callback,0x6d7840,500,version,src/game/scripts/scripts_14_f2.c,False,False,True
+game,script_op_start_actor_callback,0x6d7840,500,shared,src/game/scripts/room_model_turn.c,False,False,True
 game,script_op_route_global,0x6d7a40,136,shared,src/game/scripts/scripts_3.c,False,False,True
 game,script_op_route_second_context,0x6d7ad0,176,shared,src/game/scripts/scripts_3.c,False,False,True
 game,func_006CDA90,0x6d7b80,356,shared,src/game/scripts/scripts_3.c,False,False,True

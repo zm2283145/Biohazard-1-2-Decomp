@@ -576,7 +576,7 @@ u32 D_006E3870[432] = {
     (u32)Scr_Nop, (u32)Scr_Nop, (u32)script_op_create_callback_task_5d8850,
     (u32)script_op_store_global_word_49f784, (u32)script_op_create_actor_callback_task,
     (u32)script_op_create_resource_callback_task_6b7000, (u32)script_op_create_linked_task_type_five,
-    (u32)script_op_room_event_flag_trigger_candidate, (u32)Scr_Nop, (u32)Scr_Nop, (u32)Scr_Nop,
+    (u32)Scr_TriggerRoomModelTurn, (u32)Scr_Nop, (u32)Scr_Nop, (u32)Scr_Nop,
     (u32)Scr_Nop, (u32)Scr_Nop, (u32)Scr_Nop, (u32)Scr_Nop, (u32)Scr_Nop, (u32)Scr_Nop, (u32)Scr_Nop,
     (u32)script_op_set_global_mask_bit_4b9d0c, (u32)script_op_clear_global_mask_bit_4b9d0c,
     (u32)script_op_set_global_mask_all, (u32)script_op_clear_global_mask_all,

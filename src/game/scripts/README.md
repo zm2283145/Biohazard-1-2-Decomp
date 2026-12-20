@@ -14,6 +14,15 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Scr_SetFlagWhenEnemiesInZone` | Op 0x167 raises the event or scene flag for enemies with scene flag args[3] |
 
+### [room_model_turn.c](room_model_turn.c)
+
+| Function | What it does |
+|---|---|
+| `RoomCounter` | File 1 has 24 counters per room and File 2 has 32 |
+| `RoomEventSet` | Whether the room event has already fired |
+| `Scr_TriggerRoomModelTurn` | Signal the job and start the turn when the counter runs out with the flag clear |
+| `script_op_start_actor_callback` | Op 0x95: once room counter args[2] is used up and flag args[4] is not set, ends the player's job in slot args[3] (when it is the mode 6 callback), starts the ... |
+
 ### [scr_if_player_count_in_room_f1.c](scr_if_player_count_in_room_f1.c)
 
 **File 1 only.**
@@ -530,7 +539,6 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 
 | Function | What it does |
 |---|---|
-| `FlagSet` | Whether bit n of a flag array is set |
 | `script_op_restart_type_five_byte_parameter_candidate` | Script op: restarts every type 5 zone with the given id and sets its on flag and three parameters |
 | `script_op_selected_actor_transition_candidate` | Script command: unless the selected player is out of the game, sets two flags and publishes its terminal state |
 | `script_op_set_all_actor_byte54d` | Script command: stores a byte in every player actor's field at 0x54D |
@@ -543,7 +551,6 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `script_op_update_matching_scene_record_transform` | Script op: rewrites the position and one word of the first scene record that matches the given two bytes |
 | `script_op_set_resource_quantity_with_cap_candidate` | Script op: sets the owned item's count, capped at its maximum; an item that cannot be kept at zero is taken from its holder instead |
 | `script_op_set_session_flag_from_actor_resource_test` | Script op: sets or clears a bit of the session flag words according to Char_FindItemSlot on the local player |
-| `script_op_start_actor_callback` | Op 0x95: once room counter args[2] is used up and flag args[4] is not set, ends the player's job in slot args[3] (when it is the mode 6 callback), starts the ... |
 | `func_006D1360` | Motion step (act[2] 0xFF, 0 to 3): starts motion 5 or 0x19/0x1A by the current frame and act[1], waits for the animation and the view check, then hands over to ... |
 
 ### [scripts_12_f2.c](scripts_12_f2.c)
@@ -596,7 +603,6 @@ Drafts that do not match the game yet: `script_op_scenario1c_reassign_type1b_roo
 
 | Function | What it does |
 |---|---|
-| `FlagSet` | Whether bit n of a flag array is set |
 | `f2_func_0066C3E0` | Script command: moves the script's counter to its next entry and loads its program position |
 | `f2_func_0066CC60` | Script command: takes an item from its holder |
 | `Scr_MessageF2` | Op 0x62 (File 2): a message (args[0..4]); a stock one when our character is in no state to (status 0x30) |
@@ -605,7 +611,6 @@ Drafts that do not match the game yet: `script_op_scenario1c_reassign_type1b_roo
 | `func_006704A0` | Script command: sets flag 0x20 on the active room object with the given id; returns 0 |
 | `func_00670530` | Script command: sets flag 0x40 on the active room object with the given id; returns 0 |
 | `script_op_random_filtered_type_five` | Script op: when the local player is the one in charge, arms the kind 5 zone args[0] with the position that args[1..4] holds for the current difficulty (File 1 ... |
-| `script_op_start_actor_callback` | Op 0x95: once room counter args[2] is used up and flag args[4] is not set, ends the player's job in slot args[3] (when it is the mode 6 callback), starts the ... |
 | `script_op_warp_partner_to_room` | Script op 0x1A2: moves a player character to a room and place, restarts its state and binds the route to it (or refreshes its room transition) |
 | `script_op_set_partner_action` | Script op 0x1A3: sets a player character's scripted action and heading, restarts its state and, for another room's character, plays the reaction when the ... |
 | `script_op_give_slot_partner_item` | Script op: gives the item args->item to the computer-controlled partner in player slot args->player |

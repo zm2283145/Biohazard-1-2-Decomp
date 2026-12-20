@@ -35,7 +35,6 @@ typedef struct {
 extern u32 D_007251E0[];
 void kill_player_actor(s32 a);
 extern u32 D_0048AC10[];
-extern DrawObjFull gPlayers[];
 extern u16 gOptionsRoom[];
 extern s8 D_0023BE14;
 void Char_SaveStart(DrawObjFull *o);
@@ -52,27 +51,7 @@ void func_7EA9E0(DrawObjFull *o, u16 a);
 void func_7DA650(DrawObjFull *o, u16 a);
 void func_7E9040(DrawObjFull *obj, u8 item, s16 count);
 
-extern u16 D_004776E0[0x80][0x20];
-extern u32 gEventFlags[];
-void Job_Clear(Job *j);
-void EvFlag_PutAsOurs(s32 id, u8 arg);
-void PlayerFlag_Put(s32 id, s32 on, u8 player);
-
-/* 2 words off: the delay slot of the compare against the callback stays empty in the original. */
-/* Whether bit n of a flag array is set.
-   File 2 only. */
-static inline s32 FlagSet(u32 *a, u32 n) {
-    u32 *w = &a[n >> 5];
-
-    return *w & (1 << (n & 0x1F));
-}
-
-void Actor_QueueReaction(DrawObjFull *o, s32 code);
-extern void (*D_0071880C[])(Job *j);
-void Player_StartYawModelTask(DrawObjFull *o, u8 a, u8 b);
-void claim_timed_slot(s32 a, s32 b, s32 c, u8 player);
-
-extern u8 *D_003065F4[]; /* the room's script data */
+extern DrawObjFull gPlayers[];
 
 typedef struct {
     s8 active;
@@ -286,49 +265,6 @@ s32 script_op_random_filtered_type_five(u32 *args) {
         } else {
             z = z->next;
         }
-    }
-    return 0;
-}
-
-/* script_op_start_actor_callback: room script command, start actor callback.
-   Op 0x95: once room counter args[2] is used up and flag args[4] is not set, ends the player's job in slot args[3]
-   (when it is the mode 6 callback), starts the actor bound callback task args[0] (mode 6 when args[1] is set) and
-   sets the flag.
-   File 2 only. */
-s32 script_op_start_actor_callback(u32 *args) {
-    s32 table = args[0];
-    s32 sel = args[1];
-    s32 col = args[2];
-    s32 slot = args[3];
-    u32 flag = args[4];
-    s32 free = 0;
-    Job *j;
-    u8 *rec;
-    s32 id;
-
-    if ((s16)D_004776E0[*(u16 *)0x3137BC][col] <= 0) {
-        free = 1;
-    }
-    if (free != 0 && !FlagSet(gEventFlags, flag)) {
-        j = &gJobs[gGame.playerNo][slot];
-        if (j->active != 0 && j->fn == D_0071880C[0] && j->step == 6) {
-            clear_gameplay_ui_owner_gate_and_close_candidate();
-            Actor_QueueReaction(&gPlayers[gGame.playerNo], 0x1C);
-            rec = (u8 *)j->args[1];
-            if (*(s32 *)(rec + 0x58) == 2) {
-                PlayerFlag_Put(*(s32 *)(rec + 0x5C), 0, gGame.playerNo);
-            }
-            if ((s8)j->unk7[1] != 0) {
-                claim_timed_slot(j->args[0], 0, 0, gGame.playerNo);
-            }
-            Job_Clear(j);
-        }
-        id = (*(u8 **)(D_003065F4[0] + 0x8004))[table];
-        if (sel != 0) {
-            sel = 6;
-        }
-        Player_StartYawModelTask(&gPlayers[gGame.playerNo], id, sel);
-        EvFlag_PutAsOurs(flag, 1);
     }
     return 0;
 }

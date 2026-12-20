@@ -2,6 +2,7 @@
 /* Player. */
 
 #include "common.h"
+#include "enemy_motion.h"
 #include "object.h"
 #include "model.h"
 #include "effect.h"
@@ -37,7 +38,6 @@ typedef struct {
     s16 frame0;         /* 0x0A */
 } MotEntry;
 
-extern MotEntry *gEnemyMotionTables[];
 s32 configure_actor_animation_track_candidate(Thing *t, void *ms, s32 frame, u16 layer);
 
 extern Vec3 D_00718728;

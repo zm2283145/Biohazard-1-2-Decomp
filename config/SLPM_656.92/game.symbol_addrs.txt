@@ -766,3 +766,23 @@ Scr_EndIfF2 = 0x006709C0; // type:func
 D_0023AE18 = 0x00249DD8; // Four motion IDs read by f2_func_00680E20.
 D_0023AFF8 = 0x00249FF8; // Initial colours used by func_006A0F40.
 D_0023BF94 = 0x0024B210; // Motion layer and joint index in func_006A0F40 and func_006A0C10.
+// src: BEHAVIOUR target bones and offsets used when a tentacle tip attaches to a player
+gTentacleAttachNodes = 0x0071A220;
+// src: BEHAVIOUR second bone of each limb pair used by the last four tentacle attachment nodes
+gTentaclePairBones = 0x0071A320;
+// src: BEHAVIOUR type 30's ten slots on the target, each a bone and an offset
+gType30AttachSlots = 0x0071CA50;
+// src: BEHAVIOUR half angles of vision indexed by the enemy set's sightAngleRow
+gEnemySightAngles = 0x00737410;
+// src: BEHAVIOUR angles indexed by the enemy set's byte at 0x4D
+gEnemySecondaryAngles = 0x00737430;
+// src: BEHAVIOUR distances indexed by the enemy set's sightRangeRow
+gEnemySightRanges = 0x00737450;
+// src: BEHAVIOUR rows of turn speeds picked for the enemy's turnSpeed
+gEnemyTurnSpeeds = 0x00737850;
+// src: BEHAVIOUR rows of turn speeds picked for turnSpeed2, used when following a route or fleeing
+gEnemyRouteTurnSpeeds = 0x007378D0;
+// src: BEHAVIOUR room script starts the player model turn on counter expiry or an early flag
+Scr_TriggerRoomModelTurn = 0x0066F780; // type:func
+// src: BEHAVIOUR callback installed by a kind 4 zone and checked by both room model commands
+gZoneInteractionJob = 0x0071880C;

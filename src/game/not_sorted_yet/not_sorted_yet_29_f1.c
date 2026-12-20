@@ -5,6 +5,7 @@
 #include "object.h"
 #include "game.h"
 #include "job.h"
+#include "zone_interaction.h"
 #include "item.h"
 #include "message.h"
 #include "gamedecl.h"
@@ -89,21 +90,6 @@ typedef struct {
     u8 unkB99;              /* 0xB99 */
 } ProxyActor;
 
-typedef struct {
-    u8 pad0[0x34 - 0x0];
-    void * actor;           /* 0x34 */
-    u8 pad38[0x44 - 0x38];
-    s32 matrix;             /* 0x44 */
-    s32 yaw;                /* 0x48 */
-    s32 kind;               /* 0x4C */
-    s32 mode1;              /* 0x50 */
-    s32 id1;                /* 0x54 */
-    s32 mode2;              /* 0x58 */
-    s32 id2;                /* 0x5C */
-    u8 pad60[0x78 - 0x60];
-    s32 pose;               /* 0x78 */
-} ProxyCmd;
-
 extern Vec3 D_006D7810[];
 extern Vec3 D_006D7840;
 extern Vec3 D_006D7860;
@@ -112,7 +98,6 @@ extern Vec3 D_006D78B0;
 extern Vec3 D_006D78C0;
 extern Vec3 D_006D7600[];
 extern Vec3 D_006D6D90;
-extern void (*D_006D67AC[])(Job *j);
 extern void (*D_006D67B0[])(Job *j);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 void install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(u8 slot, u8 kind, void (*fn)(Job *j), u8 player);
@@ -595,7 +580,7 @@ void Zone_StartInteractionForCharacter(ProxyCmd *c) {
     case 4:
         slot = c->id1;
         memset(&gJobs[who][slot], 0, 0x110);
-        install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(slot, 3, D_006D67AC[0], a->player);
+        install_callback_record_in_mode_selected_bank_without_clearing_payload_candidate(slot, 3, gZoneInteractionJob[0], a->player);
         gJobs[who][slot].args[0] = c->mode1;
         gJobs[who][slot].args[1] = (s32)c;
         return;

@@ -47,7 +47,6 @@ extern ByteSlot4 D_003967B3[];
 extern Flags3C D_00395744[];
 extern Pair D_0048BF00[];
 extern u32 D_0048ACD0[];
-extern DrawObjFull gPlayers[];
 extern s32 D_0023BE14;
 extern EnemySet gEnemySets[];
 extern u8 D_0048C01E[];
@@ -65,25 +64,8 @@ extern u8 D_00389696[];
 void publish_terminal_state(DrawObjFull *p);
 void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);
 void tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate(void *task);
-extern u16 gRoomCounters[0x80][0x18];
-extern u32 gEventFlags[];
-extern u8 *D_003065F4[];   /* the room data loaded for the current stage */
-void Job_Clear(Job *j);
-void EvFlag_PutAsOurs(s32 id, u8 arg);
-void PlayerFlag_Put(s32 id, s32 on, u8 player);
+extern DrawObjFull gPlayers[];
 
-/* Whether bit n of a flag array is set.
-   File 1 only. */
-static inline s32 FlagSet(u32 *a, u32 n) {
-    u32 *w = &a[n >> 5];
-
-    return *w & (1 << (n & 0x1F));
-}
-
-void Actor_QueueReaction(DrawObjFull *o, s32 code);
-extern void (*D_006D67AC[])(Job *j);
-void Player_StartYawModelTask(DrawObjFull *o, u8 a, u8 b);
-void claim_timed_slot(s32 a, s32 b, s32 c, u8 player);
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 extern s16 D_0070951C[];
 extern Thing *D_0023C028;
@@ -418,49 +400,6 @@ s32 script_op_set_session_flag_from_actor_resource_test(u32 *args) {
         ((u32 *)&D_0048AC10)[n >> 5] |= 1 << (n & 0x1F);
     } else {
         ((u32 *)&D_0048AC10)[n >> 5] &= ~(1 << (n & 0x1F));
-    }
-    return 0;
-}
-
-/* script_op_start_actor_callback: room script command, start actor callback.
-   Op 0x95: once room counter args[2] is used up and flag args[4] is not set, ends the player's job in slot args[3]
-   (when it is the mode 6 callback), starts the actor bound callback task args[0] (mode 6 when args[1] is set) and
-   sets the flag.
-   File 1 only. */
-s32 script_op_start_actor_callback(u32 *args) {
-    s32 table = args[0];
-    s32 sel = args[1];
-    s32 col = args[2];
-    s32 slot = args[3];
-    u32 flag = args[4];
-    s32 free = 0;
-    Job *j;
-    u8 *rec;
-    s32 id;
-
-    if ((s16)gRoomCounters[*(u16 *)0x3065AC][col] <= 0) {
-        free = 1;
-    }
-    if (free != 0 && !FlagSet(gEventFlags, flag)) {
-        j = &gJobs[gGame.playerNo][slot];
-        if (j->active != 0 && j->fn == D_006D67AC[0] && j->step == 6) {
-            clear_gameplay_ui_owner_gate_and_close_candidate();
-            Actor_QueueReaction(&gPlayers[gGame.playerNo], 0x1C);
-            rec = (u8 *)j->args[1];
-            if (*(s32 *)(rec + 0x58) == 2) {
-                PlayerFlag_Put(*(s32 *)(rec + 0x5C), 0, gGame.playerNo);
-            }
-            if ((s8)j->unk7[1] != 0) {
-                claim_timed_slot(j->args[0], 0, 0, gGame.playerNo);
-            }
-            Job_Clear(j);
-        }
-        id = (*(u8 **)(D_003065F4[0] + 0x8004))[table];
-        if (sel != 0) {
-            sel = 6;
-        }
-        Player_StartYawModelTask(&gPlayers[gGame.playerNo], id, sel);
-        EvFlag_PutAsOurs(flag, 1);
     }
     return 0;
 }

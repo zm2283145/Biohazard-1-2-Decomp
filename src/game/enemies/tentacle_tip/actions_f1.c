@@ -379,7 +379,7 @@ void TentacleTip_LeapToItem(Thing *t) {
     }
 }
 
-/* Picks the nearest unoccupied D_006D8040 attachment node on t->target and claims it.
+/* Picks the nearest unoccupied gTentacleAttachNodes attachment node on t->target and claims it.
    File 1 only. */
 // src: BEHAVIOUR (attachment node selection)
 s8 TentacleTip_PickAttachNode(Thing *t) {
@@ -424,7 +424,7 @@ s8 TentacleTip_PickAttachNode(Thing *t) {
     }
     for (i = first; i <= last; i++) {
         if (!(taken & (1 << i))) {
-            TentacleAttachNode *node = &D_006D8040[i];
+            TentacleAttachNode *node = &gTentacleAttachNodes[i];
 
             worldPos = node->offset;
             flvecRotY(&worldPos.x, kTwoPi * (s32)(u16)target->rot[1] / 65536.0f);
@@ -444,14 +444,14 @@ s8 TentacleTip_PickAttachNode(Thing *t) {
     return found;
 }
 
-/* Positions and orients the tentacle tip at its claimed D_006D8040 bone or limb bone pair.
+/* Positions and orients the tentacle tip at its claimed gTentacleAttachNodes bone or limb bone pair.
    File 1 only. */
 // src: BEHAVIOUR (cling bone tracking)
 s8 TentacleTip_FollowAttachNode(Thing *t) {
     TentacleTipActor *tt = (TentacleTipActor *)t;
     TentacleAttachNode *node;
     Thing *target = t->target;
-    TentaclePairBones pairBones = D_006D8180;
+    TentaclePairBones pairBones = gTentaclePairBones;
     Vec3 rotOfs;
     Vec3 axis;
     Vec3 mid;
@@ -461,7 +461,7 @@ s8 TentacleTip_FollowAttachNode(Thing *t) {
     if (tt->attachPlayer <= 0) {
         return 0;
     }
-    node = &D_006D8040[tt->attachNode];
+    node = &gTentacleAttachNodes[tt->attachNode];
     if (tt->attachNode < 6) {
         Vec3_Scale(&rotOfs.x, &node->offset.x, target->scale[2]);
         flvecRotY(&rotOfs.x, kTwoPi * (s32)(u16)target->rot[1] / 65536.0f);

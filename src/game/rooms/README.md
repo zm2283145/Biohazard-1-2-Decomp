@@ -64,6 +64,8 @@ Drafts that do not match the game yet: `set_door_slot_pose_from_first_key`.
 | `run_enemy_action_handler` | Runs the handler for an enemy's action and passes its event on; an enemy that has been hit goes to action 2 first when this machine owns the room |
 | `tick_enemy_wait_step` | Counts down an enemy's wait step |
 
+### [enemy_route_timers.c](enemy_route_timers.c)
+
 ### [enemy_set_routes_f1.c](enemy_set_routes_f1.c)
 
 **File 1 only.**

@@ -1,5 +1,5 @@
 {
-  "inputs": "b7f027efb2cd8cfd34cc42d8fca29a136ab30c176a217b53cd918bdf923ac078",
+  "inputs": "035e7890b63ecac4d98781386f314a8814e20cfad0f8af2c31e55024a1995ea0",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "b2885694305f2e3c631ed0cad465b31c0cc241479e64324b93c8891c1daaf0a1",
-    "audit": "e782e746afde310dc21d56501d8794377dca0e8158f0d1806c9412b8578b8fec",
+    "report": "1739932afe8ea31436d04d29de5e1612611e43e6ffeaa044c9698f36622bfd1f",
+    "audit": "75af25f48742d8621a701e325da564a47ec3be54642196b469e50f53136169e7",
     "tables": {
       "main": [
         {
@@ -36082,6 +36082,12 @@
           "size": 16
         },
         {
+          "source": "src/game/enemy_motion_tables_f1.c",
+          "section": ".data",
+          "address": 7169072,
+          "size": 96
+        },
+        {
           "source": "src/menus/in_game/game_const_tables_f1.c",
           "section": ".data",
           "address": 7169344,
@@ -36742,6 +36748,18 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/tentacle_tip/attach_nodes.c",
+          "section": ".data",
+          "address": 7176256,
+          "size": 160
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/attach_nodes.c",
+          "section": ".data",
+          "address": 7176576,
+          "size": 16
+        },
+        {
           "source": "src/menus/in_game/game_const_tables_f1.c",
           "section": ".data",
           "address": 7176592,
@@ -37328,6 +37346,12 @@
           "section": ".data",
           "address": 7186912,
           "size": 560
+        },
+        {
+          "source": "src/game/enemies/type_30/flight.c",
+          "section": ".data",
+          "address": 7187472,
+          "size": 160
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -41074,6 +41098,12 @@
           "size": 9200
         },
         {
+          "source": "src/game/enemy_motion_tables_f1.c",
+          "section": ".data",
+          "address": 7293808,
+          "size": 244
+        },
+        {
           "source": "src/menus/in_game/game_extra_tables_f1.c",
           "section": ".rodata",
           "address": 7294100,
@@ -41098,6 +41128,24 @@
           "size": 3968
         },
         {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7302720,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7302752,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7302784,
+          "size": 84
+        },
+        {
           "source": "src/game/enemies/targeting/random_waits.c",
           "section": ".data",
           "address": 7305280,
@@ -41114,6 +41162,18 @@
           "section": ".data",
           "address": 7305424,
           "size": 16
+        },
+        {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7305440,
+          "size": 128
+        },
+        {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7305568,
+          "size": 128
         },
         {
           "source": "src/game/weapons/damage_tables_f1.c",
@@ -41204,6 +41264,12 @@
           "section": ".data",
           "address": 7321952,
           "size": 272
+        },
+        {
+          "source": "src/game/enemy_motion_tables_f1.c",
+          "section": ".data",
+          "address": 7322224,
+          "size": 60
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -41324,6 +41390,12 @@
           "section": ".data",
           "address": 7324496,
           "size": 300
+        },
+        {
+          "source": "src/game/enemy_motion_tables_f1.c",
+          "section": ".data",
+          "address": 7325136,
+          "size": 96
         },
         {
           "source": "src/game/scenario_sebank_tables_f1.c",
@@ -41456,6 +41528,30 @@
           "section": ".data",
           "address": 7329136,
           "size": 176
+        },
+        {
+          "source": "src/game/rooms/enemy_route_timers.c",
+          "section": ".data",
+          "address": 7329312,
+          "size": 128
+        },
+        {
+          "source": "src/game/rooms/enemy_route_timers.c",
+          "section": ".data",
+          "address": 7329440,
+          "size": 128
+        },
+        {
+          "source": "src/game/rooms/scenario_room_tasks_f1.c",
+          "section": ".data",
+          "address": 7329608,
+          "size": 12
+        },
+        {
+          "source": "src/game/rooms/scenario_room_tasks_f1.c",
+          "section": ".data",
+          "address": 7329624,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -42134,6 +42230,12 @@
           "section": ".data",
           "address": 7372416,
           "size": 16
+        },
+        {
+          "source": "src/game/enemy_motion_tables_f1.c",
+          "section": ".data",
+          "address": 7372432,
+          "size": 156
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -77557,8 +77659,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "04b56bffba16baef04bdf8896469480b29c8c03f40b4285655df206d3e64b8e0",
-    "audit": "a5edad03d0ce6980068f50dd2ccc60de7d0de41bddc2de50a6423c0758d5f438",
+    "report": "2bf276764364889eb333901052c2e59b42562c52c2e2b6c1614fdeeb21da2414",
+    "audit": "2f8d387fdd1266fff39257e01c6a97854bc489815afe685c98949bd14b43aa8a",
     "tables": {
       "main": [
         {
@@ -123276,6 +123378,12 @@
           "size": 16
         },
         {
+          "source": "src/game/enemy_motion_tables_f2.c",
+          "section": ".data",
+          "address": 7446688,
+          "size": 108
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7446800,
@@ -123303,6 +123411,18 @@
           "source": "src/menus/in_game/hud_param_tables_f2.c",
           "section": ".data",
           "address": 7447056,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/attach_nodes.c",
+          "section": ".data",
+          "address": 7447072,
+          "size": 160
+        },
+        {
+          "source": "src/game/enemies/tentacle_tip/attach_nodes.c",
+          "section": ".data",
+          "address": 7447328,
           "size": 16
         },
         {
@@ -123748,6 +123868,12 @@
           "section": ".data",
           "address": 7456752,
           "size": 608
+        },
+        {
+          "source": "src/game/enemies/type_30/flight.c",
+          "section": ".data",
+          "address": 7457360,
+          "size": 160
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -124522,6 +124648,12 @@
           "section": ".data",
           "address": 7472608,
           "size": 400
+        },
+        {
+          "source": "src/game/enemy_motion_tables_f2.c",
+          "section": ".data",
+          "address": 7473008,
+          "size": 204
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -127914,6 +128046,12 @@
           "size": 6304
         },
         {
+          "source": "src/game/enemy_motion_tables_f2.c",
+          "section": ".data",
+          "address": 7556896,
+          "size": 264
+        },
+        {
           "source": "src/game/enemies/common/animation_speeds.c",
           "section": ".data",
           "address": 7557520,
@@ -127932,6 +128070,24 @@
           "size": 4224
         },
         {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7566352,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7566384,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7566416,
+          "size": 84
+        },
+        {
           "source": "src/game/enemies/targeting/random_waits.c",
           "section": ".data",
           "address": 7567280,
@@ -127948,6 +128104,18 @@
           "section": ".data",
           "address": 7567424,
           "size": 16
+        },
+        {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7567440,
+          "size": 128
+        },
+        {
+          "source": "src/game/enemies/placement/sight_and_turning.c",
+          "section": ".data",
+          "address": 7567568,
+          "size": 128
         },
         {
           "source": "src/game/weapons/damage_tables_f2.c",
@@ -128016,10 +128184,22 @@
           "size": 32
         },
         {
+          "source": "src/game/enemy_motion_tables_f2.c",
+          "section": ".data",
+          "address": 7587104,
+          "size": 168
+        },
+        {
           "source": "src/menus/in_game/hud_param_tables_f2.c",
           "section": ".data",
           "address": 7588416,
           "size": 272
+        },
+        {
+          "source": "src/game/enemy_motion_tables_f2.c",
+          "section": ".data",
+          "address": 7588688,
+          "size": 60
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -128278,6 +128458,18 @@
           "section": ".data",
           "address": 7595472,
           "size": 176
+        },
+        {
+          "source": "src/game/rooms/enemy_route_timers.c",
+          "section": ".data",
+          "address": 7595648,
+          "size": 128
+        },
+        {
+          "source": "src/game/rooms/enemy_route_timers.c",
+          "section": ".data",
+          "address": 7595776,
+          "size": 128
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -129040,6 +129232,12 @@
           "section": ".data",
           "address": 7654400,
           "size": 16
+        },
+        {
+          "source": "src/game/enemy_motion_tables_f2.c",
+          "section": ".data",
+          "address": 7654416,
+          "size": 156
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",

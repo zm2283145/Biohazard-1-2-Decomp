@@ -2,6 +2,7 @@
 /* Player. */
 
 #include "common.h"
+#include "enemy_motion.h"
 #include "thing.h"
 #include "object.h"
 #include "game.h"
@@ -78,7 +79,6 @@ typedef struct {
     s16 frame1;         /* 0x06 */
 } MotEntry8;
 
-extern MotEntry12 *gEnemyMotionTables[];
 void configure_actor_animation_track_candidate(Thing *t, MotBank *ms, s32 frame, u16 layer, f32 start, f32 blend);
 void Enemy_UpdatePlayerInterest(Thing *t, f32 c, s32 a, f32 d, s32 b);
 s32 Thing_PickTarget(Thing *t, s32 a);

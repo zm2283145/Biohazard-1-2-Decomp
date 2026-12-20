@@ -8,7 +8,7 @@ address,size,name,source
 0x58d120,20,TimedText_ShowMode0WithPriority,src/game/game_flow/flags_and_messages/timed_text_shortcuts.c
 0x58d140,288,,
 0x58d260,80,,
-0x58d2b0,128,,
+0x58d2b0,120,Player_StartYawModelTask,src/game/game_flow/flags_and_messages/model_pose_tasks.c
 0x58d330,128,,
 0x58d3b0,60,EvFlag_Set,src/game/game_flow/flags_and_messages/event_flags.c
 0x58d3f0,64,EvFlag_Clear,src/game/game_flow/flags_and_messages/event_flags.c
@@ -2214,7 +2214,7 @@ address,size,name,source
 0x6565f0,656,,
 0x656880,272,,
 0x656990,576,,
-0x656bd0,400,,
+0x656bd0,388,play_descriptor_2d6_with_task,src/game/player/push_and_scripted/push_and_scripted_f2.c
 0x656d60,352,,
 0x656ec0,640,,
 0x657140,688,,
@@ -3191,7 +3191,7 @@ address,size,name,source
 0x6c12e0,32,,
 0x6c1300,168,script_op_create_resource_callback_task_6b7000,src/game/scripts/scripts_f2.c
 0x6c13b0,148,script_op_create_linked_task_type_five,src/game/scripts/scripts_2.c
-0x6c1450,496,,
+0x6c1450,484,Scr_TriggerRoomModelTurn,src/game/scripts/room_model_turn.c
 0x6c1640,40,script_op_set_global_mask_bit_4b9d0c,src/game/scripts/scripts_2.c
 0x6c1670,44,script_op_clear_global_mask_bit_4b9d0c,src/game/scripts/scripts_2.c
 0x6c16a0,32,,
@@ -4524,7 +4524,7 @@ address,size,name,source
 0x72a890,176,,
 0x72a940,176,,
 0x72a9f0,176,,
-0x72aaa0,512,,
+0x72aaa0,500,script_op_start_actor_callback,src/game/scripts/room_model_turn.c
 0x72aca0,144,,
 0x72ad30,176,,
 0x72ade0,372,func_006CDA90,src/game/scripts/scripts_3.c

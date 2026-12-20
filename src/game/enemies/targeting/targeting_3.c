@@ -2,31 +2,16 @@
 /* Angles, distances and choosing who to attack: noticing a player, random waits and starting a motion. */
 
 #include "common.h"
+#include "enemy_motion.h"
 #include "thing.h"
 #include "gamedecl.h"
-
-/* A motion of an enemy type: its set (in motions) and the frames its layers start on. */
-typedef struct {
-    s8 set;
-    u8 unk1[7];
-    s16 frame1;         /* 0x8: other layers */
-    s16 frame0;         /* 0xA: layer 0 */
-} ThingMotion;          /* 0xC */
 
 typedef struct {
     u8 unk0;
     u8 nlayers;         /* 0x1 */
 } MotionSet;
 
-/* A motion of an enemy type in its short form. */
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 frame;          /* 0x4 */
-} ThingMotion6;         /* 0x6 */
-
 extern u8 gFrameStep;           /* frames per game frame (1, or 2 at 30 fps) */
-extern ThingMotion *gEnemyMotionTables[];       /* by enemy type */
 extern s8 D_0023BF84[4];        /* per player, times t got close */
 extern s16 D_006F78D0[8];       /* frame counts to pick from */
 extern s16 D_006F7840[][8];
