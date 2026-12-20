@@ -592,6 +592,59 @@ def fingerprints(game, jp_images, us_images, uses, symbols, rows, starts=None):
                 break
 
 
+def data_brackets(game, jp_images, us_images, uses, symbols, span=0x100):
+    """Locate a lone reference into initialized data between two confirmed labels.
+
+    Each image is (text address, text, data) for one module. The nearest confirmed
+    labels on both sides, at most span bytes apart in Japan, must have moved by the same
+    distance as the lone label, and every byte from the lower label to the end of the
+    upper one must be the same on both discs. Only addresses come from this.
+    """
+    def source(name):
+        if name in symbols:
+            return symbols[name]
+        if game == "f1" and (m := re.fullmatch(r"D_([0-9A-F]{6,8})", name)):
+            return int(m.group(1), 16)
+        return None
+
+    def region(images, address):
+        for module, (base, text, data) in images.items():
+            start = base + len(text)
+            if start <= address < start + len(data):
+                return module, start, data
+        return None
+
+    anchors, lone = defaultdict(list), []
+    for name, seen in uses.items():
+        if len(seen) != 1:
+            continue
+        (target, refs), = seen.items()
+        s = source(name)
+        if s is None or (j := region(jp_images, s)) is None or (u := region(us_images, target)) is None:
+            continue
+        if j[0] != u[0]:
+            continue
+        if len(refs) >= 2:
+            anchors[j[0]].append((s, target))
+        else:
+            lone.append((name, s, target, j, u))
+    for points in anchors.values():
+        points.sort()
+    for name, s, target, (module, jstart, jdata), (_, ustart, udata) in lone:
+        points = anchors[module]
+        i = bisect_right(points, (s, float("inf")))
+        below = [p for p in points[:i] if p[0] < s][-1:]
+        above = [p for p in points[i:] if p[0] > s][:1]
+        delta = target - s
+        if not (below and above and above[0][0] - below[0][0] <= span
+                and below[0][1] - below[0][0] == delta == above[0][1] - above[0][0]):
+            continue
+        lo, hi = below[0][0], above[0][0] + 4
+        a, b = lo - jstart, lo + delta - ustart
+        if a >= 0 and b >= 0 and jdata[a:a + hi - lo] == udata[b:b + hi - lo] and a + hi - lo <= len(jdata):
+            yield name, target
+
+
 def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100):
     """Locate a lone reference into the main executable's uninitialized data by its neighbours.
 
@@ -759,6 +812,7 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None):
         us_images = {"game": (load + 64, us_text, overlay[64 + size:]), "main": us_main}
         yield from fingerprints(game, jp_images, us_images, uses, symbols, every, starts)
         yield from bss_brackets(game, jp_images["main"], us_main, uses, symbols)
+        yield from data_brackets(game, jp_images, us_images, uses, symbols)
 
     if game == "f1":
         yield from leechman_offsets(jp, jload, jsize, unique)

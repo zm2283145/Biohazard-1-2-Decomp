@@ -376,7 +376,7 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
     """Confirm lone references from content unique on both discs (us_gameplay.fingerprints).
     Addresses that the main executable's own relink confirmed also confirm an overlay's
     references into main."""
-    from us_gameplay import bss_brackets, fingerprints
+    from us_gameplay import bss_brackets, data_brackets, fingerprints
 
     if main_confirmed:
         main_base, main_text, main_data = retail["main"]
@@ -405,6 +405,7 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
     yield from fingerprints(game, {n: jp[n] for n in names}, {n: retail[n] for n in names},
                             uses, symbols, rows, starts)
     yield from bss_brackets(game, jp["main"], retail["main"], uses, symbols)
+    yield from data_brackets(game, {n: jp[n] for n in names}, {n: retail[n] for n in names}, uses, symbols)
 
 
 def exclude_overlapping_tables(selected):

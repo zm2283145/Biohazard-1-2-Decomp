@@ -170,7 +170,9 @@ each stub unique.
 A lone reference into the main executable's uninitialized data is confirmed when the
 nearest confirmed labels on both sides, at most 0x100 bytes apart in Japan, moved by the
 same distance as it did. Equal distances leave no room for a variable added or removed
-between them. Like the other checks, this gives an address only.
+between them. A lone reference into initialized data passes the same test when, in
+addition, every byte from the lower label to the end of the upper one is the same on both
+discs. Like the other checks, these give an address only.
 
 The GCC libraries call static helpers through a section symbol such as `.text.helper`.
 The verifier reads that as a call to the helper in the same object. The caller then

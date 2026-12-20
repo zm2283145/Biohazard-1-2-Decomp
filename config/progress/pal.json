@@ -1,7 +1,7 @@
 {
-  "inputs": "d51e198c56798ad1c9ac5b419da27587c482d5fec4aee785d8191ef123417c93",
+  "inputs": "5e1475ea5bd4352ce91e0e64b659b030e3e6b538b43fe62df2ca5c39ac8e5afd",
   "tools": {
-    "us_gameplay.py": "d2cbf0cccfb2a1592da5b2ba65c92f5d9b8de78fcc21957f615b88ebbfa4622e",
+    "us_gameplay.py": "c2014647887d6d8b647b025ac4cf64553909d086be48c546f846e4e04525e497",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "97da3994fecb5260aeb3786879face00bcd4f1bca23c8ec158f2bb1ff7538a1c",
-    "objects": "11ad9bdcb694df4c56125d9cd7d016f57302b8c9faa56927a679151301cd7477",
-    "report": "0778cde5b004354b88192ca2fa0765b813c27f302637d3c87e0e89b1973bf993",
+    "audit": "6b591dd8f814973dbd14316d6052016ee6e96fb4ad2f97af66af98b7429fd192",
+    "objects": "c9897a5423ac1fd2404fdde54fd86633b1ec4f61c7a18977131ae329680ca1f8",
+    "report": "a67c06a304e7aef1c3e1a93e998a5fb0ff4584d1dd2f5bf426a89470eedb9cd8",
     "tables": [
       {
         "name": "Job_SlideTwoDoorSlots",
@@ -32,6 +32,11 @@
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
         "address": 7291376,
         "size": 32
+      },
+      {
+        "name": "actor_action_five_primary_dispatch",
+        "address": 7291712,
+        "size": 88
       },
       {
         "name": "dispatch_actor_ce_effect",
@@ -117,6 +122,11 @@
         "name": "func_005B7E40",
         "address": 7294560,
         "size": 36
+      },
+      {
+        "name": "Msg_ApplyActorCommand",
+        "address": 7294784,
+        "size": 28
       },
       {
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
@@ -424,9 +434,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "ed88944718dc1dc7dd736dd8954ced025799eeb46b3b3333ec92753164d4094c",
-    "objects": "3d41883c2d5a540c09434a7b961b1743c57a1e79eb5d95e9c3a515791ce174ce",
-    "report": "6494f33d8110c04eba5fcecd10c572dc9a2547f1e1af1862a85f540d91298593",
+    "audit": "12422822305eb4cd482b2eeca8f78d9b0ff835f2e0b8590d16ca0a278828c787",
+    "objects": "05fa26317ae101fad269d8a44a491a6226483d5d738fd70057a23b58d22abd76",
+    "report": "8c2d82a53de39b829491525f66e387fe93746f61fc44ee16ea63aebc3642b285",
     "tables": [
       {
         "name": "func_007100D0",
@@ -749,9 +759,29 @@
         "size": 28
       },
       {
+        "name": "func_006A07D0",
+        "address": 8143536,
+        "size": 32
+      },
+      {
         "name": "QueenLeech_StepJointSwing",
         "address": 8143568,
         "size": 24
+      },
+      {
+        "name": "func_006A44C0",
+        "address": 8143616,
+        "size": 32
+      },
+      {
+        "name": "func_006A4A10",
+        "address": 8143648,
+        "size": 32
+      },
+      {
+        "name": "func_006A54C0",
+        "address": 8143680,
+        "size": 32
       },
       {
         "name": "GiantBee_ChangeSurfaceStep",
