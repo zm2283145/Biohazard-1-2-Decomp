@@ -433,7 +433,7 @@ address,size,name,source
 0x5af040,272,ItemObj_Alloc,src/game/items/items.c
 0x5af150,280,ItemObj_Free,src/game/items/items.c
 0x5af270,128,,
-0x5af2f0,496,,
+0x5af2f0,492,f2_func_00564CA0,src/game/items/room_items/room_items_3.c
 0x5af4e0,272,,
 0x5af5f0,336,,
 0x5af740,304,,
@@ -1546,7 +1546,7 @@ address,size,name,source
 0x6193d0,336,,
 0x619520,108,GamePhase_EnterRoom,src/game/game_flow/room_change/game_task.c
 0x619590,368,,
-0x619700,64,,
+0x619700,60,GamePhase_LeavePlay,src/game/game_flow/room_change/game_phase_playing.c
 0x619740,96,,
 0x6197a0,208,,
 0x619870,116,Map_IsBlocked,src/game/game_flow/room_change/game_phase_playing.c
@@ -1741,7 +1741,7 @@ address,size,name,source
 0x62c910,288,,
 0x62ca30,800,,
 0x62cd50,160,func_00705370,src/game/player/player_28_f2.c
-0x62cdf0,288,,
+0x62cdf0,284,func_00705410,src/game/player/player_28_f2.c
 0x62cf10,220,func_00705530,src/game/player/player_32_f2.c
 0x62cff0,208,,
 0x62d0c0,1040,,
@@ -2034,7 +2034,7 @@ address,size,name,source
 0x6493b0,976,,
 0x649780,256,,
 0x649880,316,Licker_IdleStep,src/game/enemies/licker/licker_dispatch_and_idle_steps.c
-0x6499c0,416,,
+0x6499c0,408,Licker_WalkRouteStep,src/game/enemies/licker/licker_walk_route.c
 0x649b60,556,Licker_LookAroundStep,src/game/enemies/licker/licker_look_around.c
 0x649d90,324,tick_spin_in_place,src/game/enemies/licker/licker_turn_and_hidden_steps.c
 0x649ee0,312,Licker_TurnToFaceTargetStep,src/game/enemies/licker/licker_dispatch_and_idle_steps.c
@@ -2052,7 +2052,7 @@ address,size,name,source
 0x64b230,80,,
 0x64b280,272,Licker_MeleeAttackStep,src/game/enemies/licker/licker_steps_f2.c
 0x64b390,448,,
-0x64b550,512,,
+0x64b550,508,Licker_PounceStep,src/game/enemies/licker/licker_pounce.c
 0x64b750,848,,
 0x64baa0,144,,
 0x64bb30,132,Licker_Flinch,src/game/enemies/licker/licker_steps_f2.c
@@ -2262,7 +2262,7 @@ address,size,name,source
 0x65d920,512,,
 0x65db20,592,,
 0x65dd70,548,hold_visual1e_secondary_descriptor,src/game/player/push_and_scripted/push_and_scripted.c
-0x65dfa0,672,,
+0x65dfa0,660,actor_action_two_state14_event_followup,src/game/player/push_and_scripted/push_and_scripted.c
 0x65e240,588,actor_action_two_state15_descriptor_hold,src/game/player/push_and_scripted/push_and_scripted.c
 0x65e490,992,,
 0x65e870,496,,
@@ -3383,7 +3383,7 @@ address,size,name,source
 0x6c9490,32,,
 0x6c94b0,304,Zombie_ChaseDirectStart,src/game/enemies/zombie/zombie_13_f2.c
 0x6c95e0,308,Zombie_ChaseDirectLoop,src/game/enemies/zombie/zombie_placed_grab.c
-0x6c9720,528,,
+0x6c9720,516,Zombie_ChaseInHomeCircle,src/game/enemies/zombie/zombie_chase_in_home_circle.c
 0x6c9930,32,,
 0x6c9950,184,Zombie_ReturnHomeStart,src/game/enemies/zombie/zombie_steps.c
 0x6c9a10,136,func_00677C70,src/game/player/player_34_f2.c
@@ -4407,7 +4407,7 @@ address,size,name,source
 0x71e030,32,,
 0x71e050,36,SeveredArms_AppearPhase,src/game/enemies/severed_arms/severed_arms.c
 0x71e080,140,SeveredArms_SettlePhase,src/game/enemies/severed_arms/severed_arms.c
-0x71e110,272,,
+0x71e110,260,tick_actor_6edec0_link_response,src/game/enemies/severed_arms/severed_arms.c
 0x71e220,160,,
 0x71e2c0,60,begin_actor_6edec0_interaction_wait,src/game/enemies/severed_arms/severed_arms.c
 0x71e300,188,SeveredArms_WaitForHoldStep,src/game/enemies/severed_arms/severed_arms_f2.c

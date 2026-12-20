@@ -7222,7 +7222,7 @@ game,Crow_LandWhenOnFloor,0x5b8f80,72,version,src/game/not_sorted_yet/not_sorted
 game,func_005B8FD0,0x5b8fd0,224,original,,False,False,True
 game,func_005B90B0,0x5b90b0,564,original,,False,False,True
 game,f2_func_005B92F0,0x5b92f0,260,original,,False,False,True
-game,func_005B9400,0x5b9400,564,original,,False,False,True
+game,Crow_WaitReleaseTakeOff,0x5b9400,564,shared,src/game/enemies/crow/perch_and_landing.c,False,False,True
 game,Crow_HideStepF2,0x5b9640,84,version,src/game/not_sorted_yet/not_sorted_yet_35_f2.c,False,False,True
 game,func_005B96A0,0x5b96a0,248,original,,False,False,True
 game,Crow_ChooseNextMoveStep,0x5b97a0,356,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,True,False,True
@@ -7335,7 +7335,7 @@ game,func_005C0A40,0x5c0a40,724,original,,False,False,True
 game,Msg_LoadResources,0x5c0d20,608,shared,src/game/game_flow/messages/message_load.c,False,False,True
 game,Msg_ReleaseForNext,0x5c0f80,312,shared,src/game/game_flow/messages/message_data.c,False,False,True
 game,func_005C10C0,0x5c10c0,1032,original,,False,False,True
-game,func_005C14D0,0x5c14d0,396,original,,False,False,True
+game,MsgPlay_End,0x5c14d0,396,shared,src/game/game_flow/game_setup/event_message_scene_end.c,False,False,True
 game,Msg_LoadEventFile,0x5c1660,288,shared,src/game/game_flow/messages/message_data.c,False,False,True
 game,Msg_LoadShown,0x5c1780,972,skipped,src/game/game_flow/game_setup/event_messages.c,True,False,True
 game,MsgFile_Append,0x5c1b50,568,shared,src/game/game_flow/game_setup/event_messages.c,False,False,True
@@ -7945,7 +7945,7 @@ game,func_005F8070,0x5f8070,972,original,,False,False,True
 game,func_005F8440,0x5f8440,972,original,,False,False,True
 game,Licker_RunMovingAction,0x5f8810,248,version,src/game/enemies/licker/licker_move_and_heading_f2.c,True,False,True
 game,Licker_IdleStep,0x5f8910,316,shared,src/game/enemies/licker/licker_dispatch_and_idle_steps.c,False,False,True
-game,func_005F8A50,0x5f8a50,408,original,,False,False,True
+game,Licker_WalkRouteStep,0x5f8a50,408,shared,src/game/enemies/licker/licker_walk_route.c,False,False,True
 game,Licker_LookAroundStep,0x5f8bf0,556,shared,src/game/enemies/licker/licker_look_around.c,False,False,True
 game,tick_spin_in_place,0x5f8e20,320,shared,src/game/enemies/licker/licker_turn_and_hidden_steps.c,False,False,True
 game,Licker_TurnToFaceTargetStep,0x5f8f60,308,shared,src/game/enemies/licker/licker_dispatch_and_idle_steps.c,False,False,True
@@ -7963,7 +7963,7 @@ game,Licker_GlideToSavedPointStep,0x5fa0e0,424,version,src/game/enemies/licker/l
 game,Licker_RunAttackAction,0x5fa290,80,version,src/game/enemies/licker/licker_steps_f2.c,True,False,True
 game,Licker_MeleeAttackStep,0x5fa2e0,272,version,src/game/enemies/licker/licker_steps_f2.c,True,False,True
 game,Licker_ReachForTargetStep,0x5fa3f0,444,shared,src/game/enemies/licker/licker_reach_for_target.c,False,False,True
-game,func_005FA5B0,0x5fa5b0,508,original,,False,False,True
+game,Licker_PounceStep,0x5fa5b0,508,shared,src/game/enemies/licker/licker_pounce.c,False,False,True
 game,func_005FA7B0,0x5fa7b0,844,original,,False,False,True
 game,Licker_RunHurtAction,0x5fab00,136,version,src/game/enemies/licker/licker_steps_f2.c,True,False,True
 game,Licker_Flinch,0x5fab90,132,version,src/game/enemies/licker/licker_steps_f2.c,True,False,True
@@ -8174,7 +8174,7 @@ game,func_0060C370,0x60c370,1300,original,,False,False,True
 game,func_0060C890,0x60c890,512,original,,False,False,True
 game,func_0060CA90,0x60ca90,592,original,,False,False,True
 game,hold_visual1e_secondary_descriptor,0x60cce0,548,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
-game,func_0060CF10,0x60cf10,660,original,,False,False,True
+game,actor_action_two_state14_event_followup,0x60cf10,660,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,actor_action_two_state15_descriptor_hold,0x60d1b0,588,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_0060D400,0x60d400,984,original,,False,False,True
 game,func_0060D7E0,0x60d7e0,488,version,src/game/player/push_and_scripted/push_and_scripted_10_f2.c,False,False,True
@@ -9299,7 +9299,7 @@ game,func_006776A0,0x6776a0,72,version,src/game/enemies/zombie/zombie_11_f2.c,Fa
 game,Zombie_ChaseNearHome,0x6776f0,32,version,src/game/enemies/zombie/zombie_f2.c,False,False,True
 game,Zombie_ChaseDirectStart,0x677710,304,version,src/game/enemies/zombie/zombie_13_f2.c,False,False,True
 game,Zombie_ChaseDirectLoop,0x677840,308,shared,src/game/enemies/zombie/zombie_placed_grab.c,False,False,True
-game,func_00677980,0x677980,516,original,,False,False,True
+game,Zombie_ChaseInHomeCircle,0x677980,516,shared,src/game/enemies/zombie/zombie_chase_in_home_circle.c,False,False,True
 game,Zombie_ReturnHome,0x677b90,28,shared,src/game/enemies/zombie/zombie.c,False,False,True
 game,Zombie_ReturnHomeStart,0x677bb0,184,shared,src/game/enemies/zombie/zombie_steps.c,False,False,True
 game,func_00677C70,0x677c70,136,version,src/game/player/player_34_f2.c,False,False,True
@@ -9945,7 +9945,7 @@ game,GiantBee_ChangeSurfaceStep,0x6a6ac0,636,version,src/game/enemies/giant_bee/
 game,GiantBee_TurnInPlaceStep,0x6a6d40,192,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,GiantBee_WaitUnhittableStep,0x6a6e00,272,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,GiantBee_StandStep,0x6a6f10,164,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
-game,func_006A6FC0,0x6a6fc0,800,original,,False,False,True
+game,GiantBee_WanderInAir,0x6a6fc0,800,shared,src/game/enemies/giant_bee/wander_in_air.c,False,False,True
 game,GiantBee_DescendAndWatchStep,0x6a72e0,288,version,src/game/enemies/giant_bee/giant_bee_f2.c,False,False,True
 game,GiantBee_FlyToPointHeightStep,0x6a7400,376,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
 game,GiantBee_HoverNearPointStep,0x6a7580,392,shared,src/game/enemies/giant_bee/giant_bee.c,False,False,True
@@ -10322,7 +10322,7 @@ game,func_006CA7A0,0x6ca7a0,712,original,,False,False,True
 game,dispatch_actor_6edec0_motion_timed_sounds_and_collision_events_candidate,0x6caa70,352,version,src/game/sound/sound_7_f2.c,False,False,True
 game,SeveredArms_Update,0x6cabd0,360,shared,src/game/enemies/severed_arms/severed_arms_3.c,False,False,True
 game,SeveredArms_Init,0x6cad40,464,shared,src/game/enemies/severed_arms/severed_arms_3.c,False,False,True
-game,func_006CAF10,0x6caf10,92,original,,False,False,True
+game,tick_actor_6edec0_primary_one_tracking,0x6caf10,92,shared,src/game/enemies/severed_arms/severed_arms.c,False,False,True
 game,tick_actor_6edec0_primary_one_secondary,0x6caf70,52,shared,src/game/enemies/severed_arms/severed_arms.c,False,False,True
 game,SeveredArms_StartIdlePhase,0x6cafb0,100,shared,src/game/enemies/severed_arms/severed_arms.c,False,False,True
 game,tick_actor_6edec0_idle_timer_sound,0x6cb020,184,shared,src/game/enemies/severed_arms/severed_arms.c,False,False,True
@@ -10333,7 +10333,7 @@ game,dispatch_actor_6edec0_primary_two_only,0x6cb1b0,60,shared,src/game/enemies/
 game,SeveredArms_ReachOutStep,0x6cb1f0,32,shared,src/game/enemies/severed_arms/severed_arms.c,False,False,True
 game,SeveredArms_AppearPhase,0x6cb210,36,shared,src/game/enemies/severed_arms/severed_arms.c,False,False,True
 game,SeveredArms_SettlePhase,0x6cb240,140,shared,src/game/enemies/severed_arms/severed_arms.c,False,False,True
-game,func_006CB2D0,0x6cb2d0,260,original,,False,False,True
+game,tick_actor_6edec0_link_response,0x6cb2d0,260,shared,src/game/enemies/severed_arms/severed_arms.c,False,False,True
 game,SeveredArms_HoldStep,0x6cb3e0,148,version,src/game/enemies/severed_arms/severed_arms_f2.c,False,False,True
 game,begin_actor_6edec0_interaction_wait,0x6cb480,56,shared,src/game/enemies/severed_arms/severed_arms.c,False,False,True
 game,SeveredArms_WaitForHoldStep,0x6cb4c0,188,version,src/game/enemies/severed_arms/severed_arms_f2.c,False,False,True
@@ -10428,7 +10428,7 @@ game,func_006D46B0,0x6d46b0,312,original,,False,False,True
 game,func_006D47F0,0x6d47f0,124,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006C4300,0x6d4870,264,version,src/game/scripts/scripts_22_f2.c,True,False,True
 game,func_006C4410,0x6d4980,192,version,src/game/scripts/scripts_f2.c,True,False,True
-game,func_006D4A40,0x6d4a40,216,original,,False,False,True
+game,Thanatos_PickCalmAction,0x6d4a40,216,shared,src/game/enemies/thanatos/thanatos_pick_calm_action.c,False,False,True
 game,func_006D4B20,0x6d4b20,144,version,src/game/scripts/scripts_18_f2.c,False,False,True
 game,func_006D4BB0,0x6d4bb0,8,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_006D4BC0,0x6d4bc0,240,original,,False,False,True
@@ -11010,7 +11010,7 @@ game,func_00704F40,0x704f40,280,version,src/game/player/player_9_f2.c,False,Fals
 game,func_00705060,0x705060,32,version,src/game/player/player_32_f2.c,False,False,True
 game,func_00705080,0x705080,752,original,,False,False,True
 game,func_00705370,0x705370,160,version,src/game/player/player_28_f2.c,False,False,True
-game,func_00705410,0x705410,284,original,,False,False,True
+game,func_00705410,0x705410,284,version,src/game/player/player_28_f2.c,False,False,True
 game,func_00705530,0x705530,216,version,src/game/player/player_32_f2.c,False,False,True
 game,func_00705610,0x705610,192,version,src/game/player/player_36_f2.c,False,False,True
 game,func_007056D0,0x7056d0,976,original,,False,False,True

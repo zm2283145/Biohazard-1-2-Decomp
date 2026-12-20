@@ -32,7 +32,7 @@ void finish_actor_6edec0_interaction(Thing *t);
 #else
 
 /* Actions. */
-void func_006CAF10(Thing *t);
+void tick_actor_6edec0_primary_one_tracking(Thing *t);
 
 /* Holding a victim. */
 void SeveredArms_WaitForHoldStep(ActorF2 *a);
@@ -45,7 +45,7 @@ void SeveredArms_SettlePhase(Thing *t);
 #ifdef VERSION_F1
 void tick_actor_6edec0_link_response(Thing *t);
 #else
-void func_006CB2D0(Thing *t);
+void tick_actor_6edec0_link_response(Thing *t);
 #endif
 
 #endif

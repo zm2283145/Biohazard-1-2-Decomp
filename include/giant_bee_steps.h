@@ -50,7 +50,7 @@ void GiantBee_AppearOnWallStep(Thing *t);
 void func_006A5C40(Thing *t);
 
 /* Moving. */
-void func_006A6FC0(Thing *t);
+void GiantBee_WanderInAir(Thing *t);
 
 /* After a hit. */
 void func_006A9040(Thing *t);

@@ -5,7 +5,7 @@
 /* Actions. */
 EnemyStep D_006FFED0[6] = {
     SeveredArms_Init,
-    func_006CAF10,
+    tick_actor_6edec0_primary_one_tracking,
     dispatch_actor_6edec0_primary_two_only,
     SeveredArms_Hurt,
     func_006BBAA0,
@@ -26,5 +26,5 @@ SeveredArmStep D_00740DD0[6] = {
 EnemyStep jtbl_006FFFB8[3] = {
     SeveredArms_AppearPhase,
     SeveredArms_SettlePhase,
-    func_006CB2D0,
+    tick_actor_6edec0_link_response,
 };

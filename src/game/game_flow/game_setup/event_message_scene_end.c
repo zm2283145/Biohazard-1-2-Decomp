@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > game flow > game setup > event_message_scene_f1.c */
+/* BOTH GAMES | game > game flow > game setup > event_message_scene_end.c */
 /* File 1's staging of a message's characters, the players' acknowledgement of a message and the end of a played
    message. */
 
@@ -26,6 +26,9 @@ extern u8 D_0048AE90[];
 extern u8 D_0048AE91[];
 extern u32 D_0023BE14;          /* how many players */
 void func_005BC7D0(void);
+#ifdef VERSION_F2
+void func_005C10C0(void);   /* File 2's version of func_005BC7D0 */
+#endif
 void Letterbox_Start(s32 a, s32 b);
 extern u8 D_0035FFFF[];
 extern u8 D_00360000[];
@@ -74,8 +77,8 @@ void *memcpy(void *d, const void *s, u32 n);
 void CharModel_ClearSlot(s32 slot, DrawObjFull *obj);
 
 /* Ends a played message: releases the models of its characters, gives the room and our player back to the scenario
-   and clears the staging, the text queue and the vibration.
-   File 1 only. */
+   and clears the staging, the text queue and the vibration. When our player has no saved room, File 2 also
+   copies the room it takes to gOptionsScenario[4]. */
 void MsgPlay_End(void) {
     s32 i;
     u32 n;
@@ -83,7 +86,7 @@ void MsgPlay_End(void) {
     D_0048BF88[0] = 0;
     D_0048C02A[0] = 0;
     gMsgPlayerAcks[0] = 0;
-    func_005BC7D0();
+    VER(func_005BC7D0, func_005C10C0)();
     Letterbox_Start(1, 1);
     for (i = 0; i < 16; i++) {
         if (gMsgWork.sets[i].type == 0 && gMsgWork.sets[i].loaded != 0) {
@@ -98,6 +101,9 @@ void MsgPlay_End(void) {
         gOptionsScenario[1] = gMsgWork.room[1];
     } else {
         gOptionsScenario[1] = D_0048AE91[gGamePlayerNo[0] * 3];
+#ifdef VERSION_F2
+        gOptionsScenario[4] = gOptionsScenario[1];
+#endif
     }
     for (n = 0; n < D_0023BE14; n++) {
         gPlayers[n].flags |= 0x80;
@@ -114,6 +120,7 @@ void MsgPlay_End(void) {
 /* 20 of 42 words differ, registers and address order only: the original keeps the entry pointer in $t2 and reuses
    the slot offset for the output base */
 
+#ifdef VERSION_F1
 /* Copies up to 15 (value, extra) entries of a character's list into the message set of the same slot and counts
    them.
    File 1 only. */
@@ -139,6 +146,7 @@ void MsgSet_LoadMoves(s32 slot) {
     }
 }
 #endif
+#endif
 
 #ifdef NON_MATCHING   /* 9 words differ (registers in the item-owner branch) */
 
@@ -148,6 +156,7 @@ void MsgSet_LoadMoves(s32 slot) {
    File 1 only. */
 #pragma push
 #pragma opt_loop_invariants off
+#ifdef VERSION_F1
 void configure_scene_actor(DrawObjFull *o, SceneActorSlot *slot, s8 owner) {
     SceneActorView *v = (SceneActorView *)o;
     s32 i;
@@ -193,9 +202,11 @@ placed:
         D_003600C0[index] = 0xFF;
     }
 }
+#endif
 #pragma pop
 #endif
 
+#ifdef VERSION_F1
 /* Marks a player's acknowledgement of the message that is up: our own player sets bit 0, any other the first free
    bit, but only when the record is the one being shown; offline it only raises bit 0.
    File 1 only. */
@@ -219,3 +230,4 @@ void Msg_MarkPlayerAcknowledged(u8 slot, u16 *ack) {
         }
     }
 }
+#endif

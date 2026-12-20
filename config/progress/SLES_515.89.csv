@@ -4042,7 +4042,7 @@ address,size,name,source
 0x695b80,80,,
 0x695bd0,1008,,
 0x695fc0,288,Thanatos_IsInStrikeFrames,src/game/enemies/thanatos/thanatos.c
-0x6960e0,220,Thanatos_SetTurnToPoint,src/game/enemies/thanatos/thanatos_7_f1.c
+0x6960e0,220,Thanatos_SetTurnToPoint,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6961c0,496,,
 0x6963b0,144,,
 0x696440,1360,,
@@ -4059,7 +4059,7 @@ address,size,name,source
 0x698410,768,,
 0x698710,460,Thanatos_PlaceAtRoomEntry,src/game/enemies/thanatos/thanatos_f1.c
 0x6988e0,496,,
-0x698ad0,176,Thanatos_PauseAfterEntryStep,src/game/enemies/thanatos/thanatos_7_f1.c
+0x698ad0,176,Thanatos_PauseAfterEntryStep,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x698b80,448,,
 0x698d40,352,,
 0x698ea0,288,,

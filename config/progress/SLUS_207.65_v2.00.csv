@@ -1297,7 +1297,7 @@ address,size,name,source
 0x5e4410,160,Crow_LieStep,src/game/enemies/crow/crow.c
 0x5e44b0,32,,
 0x5e44d0,228,Crow_CircleStep,src/game/enemies/crow/crow.c
-0x5e45c0,564,Crow_WaitReleaseTakeOff,src/game/enemies/crow/actions_f1.c
+0x5e45c0,564,Crow_WaitReleaseTakeOff,src/game/enemies/crow/perch_and_landing.c
 0x5e4800,84,Crow_HideStep,src/game/enemies/crow/crow.c
 0x5e4860,356,Crow_ChooseNextMoveStep,src/game/enemies/crow/crow_motion_and_next_step.c
 0x5e49d0,180,Crow_TakeOffOrChooseNextStep,src/game/enemies/crow/crow_motion_and_next_step.c
@@ -1424,7 +1424,7 @@ address,size,name,source
 0x5ecf90,624,,
 0x5ed200,320,,
 0x5ed340,1072,,
-0x5ed770,392,MsgPlay_End,src/game/game_flow/game_setup/event_message_scene_f1.c
+0x5ed770,392,MsgPlay_End,src/game/game_flow/game_setup/event_message_scene_end.c
 0x5ed900,320,,
 0x5eda40,1040,,
 0x5ede50,568,MsgFile_Append,src/game/game_flow/game_setup/event_messages.c
@@ -1922,7 +1922,7 @@ address,size,name,source
 0x61c7d0,896,,
 0x61cb50,240,,
 0x61cc40,316,Licker_IdleStep,src/game/enemies/licker/licker_dispatch_and_idle_steps.c
-0x61cd80,404,Licker_WalkRouteStep,src/game/enemies/licker/licker_steps_f1.c
+0x61cd80,404,Licker_WalkRouteStep,src/game/enemies/licker/licker_walk_route.c
 0x61cf20,556,Licker_LookAroundStep,src/game/enemies/licker/licker_look_around.c
 0x61d150,324,tick_spin_in_place,src/game/enemies/licker/licker_turn_and_hidden_steps.c
 0x61d2a0,312,Licker_TurnToFaceTargetStep,src/game/enemies/licker/licker_dispatch_and_idle_steps.c
@@ -1946,7 +1946,7 @@ address,size,name,source
 0x61f080,80,,
 0x61f0d0,272,Licker_MeleeAttackStep,src/game/enemies/licker/licker_dispatch_and_idle_steps.c
 0x61f1e0,444,Licker_ReachForTargetStep,src/game/enemies/licker/licker_reach_for_target.c
-0x61f3a0,492,Licker_PounceStep,src/game/enemies/licker/licker_steps_f1.c
+0x61f3a0,492,Licker_PounceStep,src/game/enemies/licker/licker_pounce.c
 0x61f590,816,,
 0x61f8c0,112,,
 0x61f930,132,Licker_Flinch,src/game/enemies/licker/licker_dispatch_and_idle_steps.c
@@ -3223,7 +3223,7 @@ address,size,name,source
 0x69a650,32,,
 0x69a670,308,Zombie_ChaseDirectStart,src/game/enemies/zombie/zombie_f1.c
 0x69a7b0,308,Zombie_ChaseDirectLoop,src/game/enemies/zombie/zombie_placed_grab.c
-0x69a8f0,508,Zombie_ChaseInHomeCircle,src/game/enemies/zombie/actions_f1.c
+0x69a8f0,508,Zombie_ChaseInHomeCircle,src/game/enemies/zombie/zombie_chase_in_home_circle.c
 0x69aaf0,32,,
 0x69ab10,184,Zombie_ReturnHomeStart,src/game/enemies/zombie/zombie_steps.c
 0x69abd0,184,Zombie_ReturnHomeLoop,src/game/enemies/zombie/zombie_patrol_and_hit_f1.c
@@ -3884,7 +3884,7 @@ address,size,name,source
 0x6c87d0,484,GiantBee_FallFromWallStep,src/game/enemies/giant_bee/giant_bee_f1.c
 0x6c89c0,452,GiantBee_FallFromCeilingStep,src/game/enemies/giant_bee/giant_bee_f1.c
 0x6c8b90,428,GiantBee_DieOnFloorStep,src/game/enemies/giant_bee/giant_bee_f1.c
-0x6c8d40,660,GiantBee_DieInAir,src/game/enemies/giant_bee/actions_f1.c
+0x6c8d40,660,GiantBee_DieInAir,src/game/enemies/giant_bee/wander_in_air.c
 0x6c8fe0,64,,
 0x6c9020,344,GiantBee_FadeAwayStep,src/game/enemies/giant_bee/giant_bee.c
 0x6c9180,128,GiantBee_GetUpStep,src/game/enemies/giant_bee/giant_bee_f1.c
@@ -4276,7 +4276,7 @@ address,size,name,source
 0x6ee500,32,,
 0x6ee520,36,SeveredArms_AppearPhase,src/game/enemies/severed_arms/severed_arms.c
 0x6ee550,140,SeveredArms_SettlePhase,src/game/enemies/severed_arms/severed_arms.c
-0x6ee5e0,252,tick_actor_6edec0_link_response,src/game/enemies/severed_arms/severed_arms_f1.c
+0x6ee5e0,252,tick_actor_6edec0_link_response,src/game/enemies/severed_arms/severed_arms.c
 0x6ee6e0,120,tick_actor_6edec0_link_interaction,src/game/enemies/severed_arms/severed_arms_f1.c
 0x6ee760,60,begin_actor_6edec0_interaction_wait,src/game/enemies/severed_arms/severed_arms.c
 0x6ee7a0,172,wait_actor_6edec0_link_state_b0,src/game/enemies/severed_arms/severed_arms_f1.c
@@ -4337,12 +4337,12 @@ address,size,name,source
 0x6f3f80,80,,
 0x6f3fd0,1008,,
 0x6f43c0,288,Thanatos_IsInStrikeFrames,src/game/enemies/thanatos/thanatos.c
-0x6f44e0,220,Thanatos_SetTurnToPoint,src/game/enemies/thanatos/thanatos_7_f1.c
+0x6f44e0,220,Thanatos_SetTurnToPoint,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6f45c0,492,Thanatos_TurnAndWatchTarget,src/game/enemies/thanatos/thanatos_turn_and_watch.c
 0x6f47b0,144,,
 0x6f4840,1360,,
 0x6f4d90,1920,,
-0x6f5510,248,func_006C21E0,src/game/enemies/thanatos/thanatos_7_f1.c
+0x6f5510,248,func_006C21E0,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6f5610,200,filter_kind_by_distance,src/game/enemies/thanatos/thanatos_f1.c
 0x6f56e0,112,,
 0x6f5750,928,,
@@ -4350,13 +4350,13 @@ address,size,name,source
 0x6f5e60,32,,
 0x6f5e80,1108,Thanatos_WalkToDoorStep,src/game/enemies/thanatos/thanatos_walk_to_door.c
 0x6f62e0,592,Thanatos_OpenAndCrossDoor,src/game/enemies/thanatos/thanatos_get_room_floor_band_f1.c
-0x6f6530,192,func_006C31B0,src/game/enemies/thanatos/thanatos_7_f1.c
+0x6f6530,192,func_006C31B0,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6f65f0,544,,
 0x6f6810,64,,
 0x6f6850,696,Thanatos_StepDoorBreakthrough,src/game/enemies/thanatos/door_f1.c
 0x6f6b10,460,Thanatos_PlaceAtRoomEntry,src/game/enemies/thanatos/thanatos_f1.c
 0x6f6ce0,484,func_006C3940,src/game/enemies/thanatos/thanatos_f1.c
-0x6f6ed0,176,Thanatos_PauseAfterEntryStep,src/game/enemies/thanatos/thanatos_7_f1.c
+0x6f6ed0,176,Thanatos_PauseAfterEntryStep,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6f6f80,448,,
 0x6f7140,352,,
 0x6f72a0,276,tick_actor_6f18a0_primary_three_fixed,src/game/enemies/thanatos/thanatos_3.c
@@ -4365,10 +4365,10 @@ address,size,name,source
 0x6f7680,60,forward_actor_6f18a0_one,src/game/enemies/thanatos/thanatos_f1.c
 0x6f76c0,288,,
 0x6f77e0,192,,
-0x6f78a0,244,Thanatos_PickCalmAction,src/game/enemies/thanatos/thanatos_7_f1.c
+0x6f78a0,244,Thanatos_PickCalmAction,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6f79a0,152,Thanatos_WaitIfNotRoomOwner,src/game/enemies/thanatos/thanatos_f1.c
-0x6f7a40,272,Thanatos_PickSpottedAction,src/game/enemies/thanatos/thanatos_7_f1.c
-0x6f7b50,320,Thanatos_PickAttack,src/game/enemies/thanatos/thanatos_7_f1.c
+0x6f7a40,272,Thanatos_PickSpottedAction,src/game/enemies/thanatos/thanatos_pick_calm_action.c
+0x6f7b50,320,Thanatos_PickAttack,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6f7c90,428,Thanatos_GetRoomFloorBand,src/game/enemies/thanatos/thanatos_get_room_floor_band_f1.c
 0x6f7e40,196,Thanatos_FindPlayerBehind,src/game/enemies/thanatos/thanatos_6_f1.c
 0x6f7f10,60,Thanatos_IsPathToTargetBlocked,src/game/enemies/thanatos/thanatos_8_f1.c

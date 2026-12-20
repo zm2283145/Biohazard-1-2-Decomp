@@ -16,7 +16,7 @@ void Zombie_ChaseSetOff(ActorF2 *a);
 void Zombie_ChaseLoop(ActorF2 *a);
 void Zombie_ChaseDirectStart(ActorF2 *a);
 void Zombie_ChaseDirectLoop(Thing *t);
-void func_00677980(Thing *t);
+void Zombie_ChaseInHomeCircle(Thing *t);
 void Zombie_SlowRouteWalkStart(Thing *t);
 void Zombie_WalkRouteGoalUntilWait(Thing *t);
 void Zombie_SlowRouteWalkLoop(Thing *t);

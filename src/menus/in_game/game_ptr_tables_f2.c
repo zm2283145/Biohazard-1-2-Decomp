@@ -165,7 +165,7 @@ u32 D_0071A1E0[8] = {
 };
 
 u32 D_0071A200[4] = {
-    0x005B9310U, 0x005B9310U, (u32)func_005B9400, (u32)Crow_HideStepF2,
+    0x005B9310U, 0x005B9310U, (u32)Crow_WaitReleaseTakeOff, (u32)Crow_HideStepF2,
 };
 
 u32 D_0071A340[4] = {
@@ -353,10 +353,10 @@ u32 D_0071FFB0[20] = {
 
 u32 f2_D_00720000[36] = {
     (u32)func_006516C0, (u32)func_00652080, 0x006408A0U, 0x006408A0U, 0x006408A0U, 0x006408A0U, 0x006408A0U,
-    0x006408A0U, 0x006408A0U, 0x006408A0U, (u32)func_0060CF10,
+    0x006408A0U, 0x006408A0U, 0x006408A0U, (u32)actor_action_two_state14_event_followup,
     (u32)actor_action_two_state15_descriptor_hold, (u32)func_0060D400, (u32)func_0060D7E0,
     (u32)actor_action_two_state18_frame16, (u32)actor_action_two_state19_short, (u32)f2_func_0060DD80,
-    (u32)actor_action_two_state1b, 0x006408A0U, 0x006408A0U, (u32)func_0060CF10,
+    (u32)actor_action_two_state1b, 0x006408A0U, 0x006408A0U, (u32)actor_action_two_state14_event_followup,
     (u32)actor_action_two_state15_descriptor_hold, (u32)func_0060D400, (u32)func_0060D7E0,
     (u32)actor_action_two_state18_frame16, (u32)actor_action_two_state19_short, (u32)func_0060E340,
     (u32)actor_action_two_state1b, 0x006408A0U, 0x006408A0U, (u32)func_00651A50, 0x006408A0U, 0x006408A0U,

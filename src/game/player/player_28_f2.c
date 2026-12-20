@@ -1327,6 +1327,35 @@ void func_00705370(Thing *t) {
     }
 }
 
+/* Tests whether the first motion layer is inside the strike window of one of four motions, like
+   Thanatos_IsInStrikeFrames with this actor's own motions and frames.
+   File 2 only. */
+s32 func_00705410(Thing *t) {
+    switch ((u16)t->layers[0].motion) {
+    case 0x82:
+        if (t->layers[0].frame >= 0.0f && t->layers[0].frame <= 28.0f) {
+            return 1;
+        }
+        break;
+    case 0xC8:
+        if (t->layers[0].frame >= 26.0f && t->layers[0].frame <= 40.0f) {
+            return 1;
+        }
+        break;
+    case 0xC9:
+        if (t->layers[0].frame >= 120.0f && t->layers[0].frame <= 148.0f) {
+            return 1;
+        }
+        break;
+    case 0xCA:
+        if (t->layers[0].frame >= 134.0f && t->layers[0].frame <= 150.0f) {
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
 /* Reacts to a hit with the motion D_24A5C8 gives for its direction (0xB37), turning it half round first when motion
    D_0071A0D4 was playing, then runs func_00708430 when it ends.
    File 2 only. */

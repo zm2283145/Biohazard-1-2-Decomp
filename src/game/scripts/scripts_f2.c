@@ -116,7 +116,7 @@ typedef struct {
 } Vec4F;
 extern f32 **D_007350EC[];
 extern s32 D_0074CAF0[];
-void func_006D4A40(ActorF2 *a);
+void Thanatos_PickCalmAction(ActorF2 *a);
 s32 func_006D4B20(ActorF2 *a);
 
 typedef struct {
@@ -1153,7 +1153,7 @@ void func_006C4410(ActorF2 *a) {
     a->unkD81 = 0;
     a->unkD84 = 0;
     a->unkC4C = 0;
-    func_006D4A40(a);
+    Thanatos_PickCalmAction(a);
     a->shadowDef = D_0074CAF0[0];
     a->hitShape = *(s32 *)0x24A320;
     *(Vec4F *)a->unkC8C = *(Vec4F *)D_007350EC[0][0];

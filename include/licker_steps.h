@@ -94,7 +94,7 @@ void Licker_RunDownAction(ActorD *a);
 void Licker_RunHiddenAction(ActorD *a);
 
 /* Movement. */
-void func_005F8A50(Thing *t);
+void Licker_WalkRouteStep(Thing *t);
 void Licker_ChaseWalkStep(Thing *t);
 void Licker_ChaseRunStep(Thing *t);
 void Licker_SideStepTurnStep(ActorD *a);
@@ -103,7 +103,7 @@ void Licker_GlideToSavedPointStep(ActorD *a);
 
 /* Attacks. */
 void Licker_MeleeAttackStep(ActorD *a);
-void func_005FA5B0(ActorD *a);
+void Licker_PounceStep(ActorD *a);
 void func_005FA7B0(ActorD *a);
 
 /* After a hit. */

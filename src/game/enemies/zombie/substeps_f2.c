@@ -23,7 +23,7 @@ ZombieStep jtbl_007268B0[3] = {
 ZombieStep jtbl_00726A00[3] = {
     (ZombieStep)Zombie_ChaseDirectStart,
     Zombie_ChaseDirectLoop,
-    func_00677980,
+    Zombie_ChaseInHomeCircle,
 };
 
 /* Zombie_SlowRouteWalk */

@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > enemies > thanatos > thanatos_7_f1.c */
+/* BOTH GAMES | game > enemies > thanatos > thanatos_pick_calm_action.c */
 /* Thanatos Tyrant (type 43). */
 
 #include "common.h"
@@ -33,9 +33,14 @@ extern u8 D_00707C20[][4];
 extern u8 D_00707C23[];
 
 s32 Thanatos_WaitIfNotRoomOwner(Thing *t);
+#ifdef VERSION_F2
+u8 func_006D4B20(Thing *t);
+void func_006D4F90(Thing *t);
+#endif
 s8 Thanatos_FindPlayerBehind(Thing *t);
 s16 draw_signed_byte_row_value_divide_clock(u8 row);
 
+#ifdef VERSION_F1
 /* Sets the turn rate (0x9A) and the frame count (0xC) needed to face point p.
    File 1 only. */
 void Thanatos_SetTurnToPoint(Thing *t, Vec3 *p, s16 rate) {
@@ -123,15 +128,21 @@ void Thanatos_PauseAfterEntryStep(Thing *t) {
     tick_actor_animation_tracks_candidate(t, 1.0f);
     PlayerFlag_Put(0x50, 1, 0);
 }
+#endif
 
 /* Picks a new four-step action for the actor from the table row the dice choose and arms its wait, unless the actor's
-   state check refuses.
-   File 1 only. */
+   state check refuses. File 2 uses its own check and its own look behind. */
 void Thanatos_PickCalmAction(Thing *t) {
     s32 i;
 
+#ifdef VERSION_F2
+    /* File 2 asks its own check, which answers the other way round, and looks behind with its own routine */
+    if (func_006D4B20(t) != 0) {
+        func_006D4F90(t);
+#else
     if (Thanatos_WaitIfNotRoomOwner(t) == 0) {
         Thanatos_FindPlayerBehind(t);
+#endif
         D_0023BFF8 = random_number(1) & 0xF;
         /* match: the index is copied in the condition; using the counter itself loads it again */
         for (gSharedLoopCounter = 0; (i = gSharedLoopCounter) < 4; gSharedLoopCounter++) {
@@ -143,6 +154,7 @@ void Thanatos_PickCalmAction(Thing *t) {
     }
 }
 
+#ifdef VERSION_F1
 /* As Thanatos_PickCalmAction for a three-step row: also copies the row's fourth byte into the actor and clears the
    last step.
    File 1 only. */
@@ -184,3 +196,4 @@ void Thanatos_PickAttack(Thing *t) {
         }
     }
 }
+#endif

@@ -18,42 +18,6 @@ void activate_actor_animation_track_banks(Thing *t);
 void SeveredArms_SetMotion(Thing *t, s32 motion);
 s16 Enemy_RandomWaitFrames(void);
 
-/* Action 1: keeps track of its target and runs the function of its current step.
-   File 1 only. */
-void tick_actor_6edec0_primary_one_tracking(Thing *t) {
-    if (t->scripted != 1) {
-        Enemy_UpdatePlayerInterest(t, t->sightRange, t->sightAngle, t->unkBD0, t->unkD55);
-    }
-    Thing_PickTarget(t, 0xFA0);
-    D_0023B240[t->act[1]](t);
-}
-
-/* Plays its motion until it touches someone, whom it then grabs (action 2, step 1). When its target stays 500 or more
-   away for 300 frames it gives up (action 3).
-   File 1 only. */
-void tick_actor_6edec0_link_response(Thing *t) {
-    tick_actor_animation_tracks_candidate(t, 1.0f);
-    if (t->grabAnswer == 1) {
-        if (Thing_TakeCandidateTarget(t) != 0) {
-            if (t->hitWhere == 0) {
-                t->hasGoal = 0;
-            } else {
-                t->hasGoal = 1;
-            }
-            func_006BBB60(t, 2, 1);
-        }
-    } else if (!(t->targetDist < 500.0f)) {
-        if (t->timer1 != 0) {
-            if (--t->timer1 <= 0) {
-                t->parts[33] |= 1;
-                func_006BBB60(t, 3, 0);
-            }
-        } else {
-            t->timer1 = 300 / gFrameStep;
-        }
-    }
-}
-
 /* Action 2, the grab: runs the function of its current sub-step, and gives up (action 3) when its target leaves motion
    0xB0, being held, during sub-steps 2 to 4.
    File 1 only. */

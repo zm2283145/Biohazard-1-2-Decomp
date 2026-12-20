@@ -1885,8 +1885,7 @@ void hold_visual1e_secondary_descriptor(DrawObjFull *o) {
 }
 
 /* Plays the blow D_006DC428 and, when it hit something (0x116), the follow-up D_006DC430, then stands. Counts our
-   player's blows in D_00389660.
-   File 1 only. */
+   player's blows in D_00389660. File 2 also sets the track flags again when the follow-up ends. */
 void actor_action_two_state14_event_followup(DrawObjFull *o) {
     if (Char_TakeMotionChange(o)) {
         o->motionKind = 0;
@@ -1943,6 +1942,9 @@ void actor_action_two_state14_event_followup(DrawObjFull *o) {
         break;
     case 4:
         if (tick_actor_animation_tracks_candidate(o, 1.0f) == 1) {
+#ifdef VERSION_F2
+            or_primary_animation_track_flags_82(o);
+#endif
             o->motionKind = 0;
             o->unk548 &= ~1;
             o->act[0] = 1;

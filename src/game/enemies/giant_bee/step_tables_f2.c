@@ -30,7 +30,7 @@ EnemyStep D_0073CC00[17] = {
     GiantBee_TurnInPlaceStep,
     GiantBee_WaitUnhittableStep,
     GiantBee_StandStep,
-    func_006A6FC0,
+    GiantBee_WanderInAir,
     GiantBee_DescendAndWatchStep,
     GiantBee_FlyToPointHeightStep,
     GiantBee_HoverNearPointStep,

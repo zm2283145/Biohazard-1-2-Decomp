@@ -60,7 +60,7 @@ One folder or file per enemy, and what they share.
 | `func_006897A0` | `game` 006897A0 | 117 | [draft](../../src/game/enemies/placement/placement.c#L493) | Runs every enemy of the room for one frame: its step function, its move and its hit, in list order |
 | `func_00663560` | `game` 00663560 | 125 | [low_detail_zombie.c](../../src/game/enemies/low_detail_zombie.c) | Called by apply\_model\_style\_override\_and\_advance\_interaction\_records\_candidate |
 | `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CD380 | 128 | [zombie.c](../../src/game/enemies/zombie/zombie.c) | Its name says: find nearest route point index for neighbor filters |
-| `func_006C3270` | `game` 006C3270 | 129 | [thanatos_7_f1.c](../../src/game/enemies/thanatos/thanatos_7_f1.c) | Called by Thanatos\_OpenAndCrossDoor, func\_006C0220 |
+| `func_006C3270` | `game` 006C3270 | 129 | [thanatos_pick_calm_action.c](../../src/game/enemies/thanatos/thanatos_pick_calm_action.c) | Called by Thanatos\_OpenAndCrossDoor, func\_006C0220 |
 | `func_006C4EE0` | `game` 006C4EE0 | 161 | [thanatos_5_f1.c](../../src/game/enemies/thanatos/thanatos_5_f1.c) | Called by Thanatos\_WanderStep, Thanatos\_WaitStep, func\_006C15C0. Calls Enemy\_IsRunByThisMachine, Thanatos\_GetRoomFloorBand, flGetHierarchySI |
 | `tick_actor_primary_five_secondary_three_scaled_spawn_fall_and_resume_candidate` | `game` 005D7640 | 162 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Its name says: tick actor primary five secondary three scaled spawn fall and resume |
 | `tick_actor_60f710_primary_three_secondary_seven_ballistic_terminal_recoil_candidate` | `game` 005E10E0 | 162 | [alpha_hunter.c](../../src/game/enemies/alpha_hunter/alpha_hunter.c) | Its name says: tick actor 60f710 primary three secondary seven ballistic terminal recoil |
@@ -72,7 +72,7 @@ One folder or file per enemy, and what they share.
 | `func_005D49A0` | `game` 005D49A0 | 180 | [dog_action_dispatchers.c](../../src/game/enemies/dog/dog_action_dispatchers.c) | Calls Dog\_ChangeMotion, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
 | `func_005D9E80` | `game` 005D9E80 | 183 | [dog_motion_and_actions.c](../../src/game/enemies/dog/dog_motion_and_actions.c) | Called by select\_target\_or\_fixed\_upper\_body\_turn\_and\_interpolation\_count\_candidate |
 | `Char_FindAimTarget` | `game` 0062D3B0 | 188 | [draft](../../src/game/enemies/scissortail/scissortail_10_f1.c#L18) | per character: how far off its heading an enemy can be Aims at the nearest enemy o can see within range, ahead of it and at about its height, and returns it (0: none) |
-| `Licker_KnockedOffSurfaceStep` | `game` 005EE5B0 | 191 | [draft](../../src/game/enemies/licker/licker_steps_f1.c#L335) | Action 3, step 3 |
+| `Licker_KnockedOffSurfaceStep` | `game` 005EE5B0 | 191 | [draft](../../src/game/enemies/licker/licker_steps_f1.c#L247) | Action 3, step 3 |
 | `func_005D9380` | `game` 005D9380 | 192 | [dog_f1.c](../../src/game/enemies/dog/dog_f1.c) | Called by Dog\_Update. Calls Coll\_GetFloorHeight |
 | `func_0062A8A0` | `game` 0062A8A0 | 192 | [scissortail_4.c](../../src/game/enemies/scissortail/scissortail_4.c) | Called by Scissortail\_WalkRoute, chase\_target\_using\_motion8\_route\_goal, chase\_target\_using\_motion9\_route\_goal. Calls ... |
 | `delay_hidden_interaction_restore_then_replay_directional_walk_until_duration_expiry` | `game` 00671430 | 192 | [zombie_hidden_waits_f1.c](../../src/game/enemies/zombie/zombie_hidden_waits_f1.c) | Its name says: delay hidden interaction restore then replay directional walk until duration expiry |
@@ -164,9 +164,9 @@ Starting a game, changing rooms, event flags, record points, the results.
 |---|---|---|---|---|
 | `func_00540040` | `game` 00540040 | 2 | a new file | Nothing known yet |
 | `CharModel_ClearSlot` | `game` 005BB710 | 42 | [draft](../../src/game/game_flow/game_setup/model_loading.c#L207) | Releases the model and the motion set held in a character slot and marks the slot empty |
-| `MsgSet_LoadMoves` | `game` 005BFE90 | 42 | [draft](../../src/game/game_flow/game_setup/event_message_scene_f1.c#L120) | Copies up to 15 (value, extra) entries of a character's list into the message set of the same slot and counts them |
+| `MsgSet_LoadMoves` | `game` 005BFE90 | 42 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L128) | 20 of 42 words differ, registers and address order only: the original keeps the entry pointer in $t2 and reuses the slot offset for the output base Copies up to 15 (value, extra) entries of a ... |
 | `Msg_RunSetMoves` | `game` 005BDEA0 | 84 | [draft](../../src/game/game_flow/messages/message_frame.c#L97) | Each frame of a message: runs the moves of the sets that are due now |
-| `configure_scene_actor` | `game` 005C0720 | 102 | [draft](../../src/game/game_flow/game_setup/event_message_scene_f1.c#L151) | Its name says: configure scene actor |
+| `configure_scene_actor` | `game` 005C0720 | 102 | [draft](../../src/game/game_flow/game_setup/event_message_scene_end.c#L161) | Its name says: configure scene actor |
 | `Msg_AttachThing` | `game` 005417C0 | 129 | [draft](../../src/game/game_flow/messages/message_attach_f1.c#L26) | Puts a thing on node n of what it attaches to (a set's or another thing's model; category 10 keeps its node matrices in another list) |
 | `GamePhase_Playing` | `game` 005CDB90 | 171 | [draft](../../src/game/game_flow/room_change/game_phase_playing_f1.c#L31) | Phase 2: plays the game, or the map while it is open: runs the frame, counts the play time, and leaves for the message (4), the room change (3), the end of the scenario (12) or the exit (15) when ... |
 | `Msg_BeginNext` | `game` 005BC140 | 185 | [draft](../../src/game/game_flow/messages/message_play.c#L255) | Takes the next queued message: collects the players it is for (those in the room of its item's owner, or all), loads it and starts the fade |

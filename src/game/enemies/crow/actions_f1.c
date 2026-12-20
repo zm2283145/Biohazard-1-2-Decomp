@@ -9,58 +9,6 @@ static inline u32 CrowFlagBit(u32 word, u32 mask) {
     return word & mask;
 }
 
-/* Keeps the crow hidden until its enemy set is released and its start delay runs out, then sets its event flag, starts
-   motion 7 from frame 20, picks a route node, and enters action 1, step 8.
-   File 1 only. */
-void Crow_WaitReleaseTakeOff(Thing *t) {
-    u8 flag;
-
-    t->moveFlags = 5;
-    t->noFloor = 1;
-    t->noHitTimer = 0xFF;
-    t->enemyFlags |= 0x201;
-    t->enemyFlags |= 8;
-    switch (t->act[2]) {
-    case 0:
-        t->act[2]++;
-        t->visible = 0;
-        Crow_SetMotion(t, 0, 0.0f);
-        break;
-    case 1:
-        t->unkC82 = 1;
-        if (gEnemySets[t->set].released != 0) {
-            t->act[2]++;
-            t->timer1 = (s16)gEnemySets[t->set].startDelay * 60 / gFrameStep;
-            t->visible = 1;
-        }
-        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 0.0f);
-        break;
-    case 2:
-        t->unkC82 = 1;
-        if (--t->timer1 <= 0) {
-            t->act[2]++;
-            t->visible = 1;
-            t->timer1 = 10;
-            flag = t->params[5];
-            if (!CrowFlagBit(gEventFlags[flag >> 5], 1 << (flag & 0x1F))) {
-                EvFlag_PutAsOurs(flag, 1);
-            }
-            Crow_SetMotion(t, 7, 20.0f);
-            activate_actor_animation_track_banks((DrawObjFull *)t);
-            t->unkC2B = 0;
-            Nav_GetNodePos(t->goalPos, (u8)flGetHierarchySI(t->pos, -1));
-            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x1E);
-        }
-        break;
-    case 3:
-        tick_actor_animation_tracks_candidate((DrawObjFull *)t, 1.0f);
-        if (--t->timer1 <= 0) {
-            Crow_StartAction(t, 1, 8);
-        }
-        break;
-    }
-}
-
 /* Applies incoming hit damage, spawns feathers, and routes the crow to hurt, knockdown, or death.
    File 1 only. */
 // src: BEHAVIOUR (damage intake and reaction routing)

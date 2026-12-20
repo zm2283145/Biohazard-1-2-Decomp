@@ -118,46 +118,6 @@ static inline s32 BitSet(u32 word, s32 bit) {
     return word & (1 << bit);
 }
 
-/* Action 1, step 1. Walks along the route points (motion 6), steering clear of edges and walls, until its wait is
-   over or it sees a target.
-   File 1 only. */
-void Licker_WalkRouteStep(Thing *t) {
-    s32 frames;
-
-    switch (t->act[2]) {
-    case 0:
-        t->act[2]++;
-        request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 6, 0.0f);
-        activate_actor_animation_track_banks(t);
-        if (t->prevAct[0] != 1 || t->prevAct[1] != 1) {
-            Enemy_UpdateRouteGoal(t, 0, t->unkB9D);
-        } else {
-            Enemy_UpdateRouteGoal(t, 1, t->unkB9D);
-        }
-        break;
-    case 1:
-        frames = t->timer1 - 1;
-        t->timer1 = frames;
-        if ((s16)frames < 0) {
-            Licker_PickIdleStep(t);
-        } else {
-            if (Thing_PickTarget(t, 250) != 0) {
-                Licker_ReactToTarget(t);
-            }
-            if (steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate(t) == 0) {
-                Enemy_UpdateRouteGoal(t, 1, t->unkB9D);
-                t->rot[1] += S16_ClampAbs(func_346C50(t->pos, (f32 *)t->unkC44) - t->rot[1], t->turnSpeed);
-            }
-        }
-        tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);
-        break;
-    case 10:
-    case 11:
-        Licker_LeaveRestingPoseStep(t);
-        break;
-    }
-}
-
 /* Action 1, step 19. Rests in its crouch (motion 4, or 5 on the ceiling) while the event flag it was given is up;
    when its wait is over it goes to step 20 one time in 2.
    File 1 only. */
@@ -208,54 +168,6 @@ void Licker_RestWhileFlagStep(Thing *t) {
 #pragma push
 #pragma optimization_level 4
 #pragma optimize_for_size on
-
-/* Action 2, step 2. Pounces on its target with motion 0x1C, stretched or shortened to reach the target's height.
-   When it gets hold of a player or partner it goes to step 3, otherwise it crouches (action 1, step 13).
-   File 1 only. */
-void Licker_PounceStep(Thing *t) {
-    Licker *licker = (Licker *)t;
-    DrawObjFull *target = t->target;
-    f32 factor;
-    f32 height;
-    Mat44 *bone;
-
-    if (target == NULL) {
-        return;
-    }
-    switch (t->act[2]) {
-    case 0:
-        t->act[2]++;
-        request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0x1C, 0.0f);
-        activate_actor_animation_track_banks(t);
-        t->unkC40 = (50.0f + (t->pos[1] - 69.0f - ((ModelBones *)target->model)->unk870->m[3][1])) / 95.0f;
-        licker->unk115 &= 0xFE;
-        attach_contact_descriptor_from_three_banks_to_owner_packet(t, 7, 1);
-        break;
-    case 1:
-        if (tick_actor_animation_tracks_candidate(t, gEnemySpeedsColumn2[t->speedRow][0]) > 0) {
-            licker->unk115 |= 1;
-            transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 1, 0xD);
-            t->act[2] = 2;
-        } else if (t->grabAnswer == 1 && Thing_TakeCandidateTarget(t) != 0) {
-            transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 2, 3);
-        }
-        if (t->unkC40 != 1.0f) {
-            bone = ((ModelBones *)t->model)->unk890;
-            height = t->layers[0].frame;
-            if (height <= 36.0f) {
-                factor = 1.0f + (t->unkC40 - 1.0f) / 36.0f * height;
-            } else {
-                factor = t->unkC40 - (t->unkC40 - 1.0f) / 36.0f * (height - 36.0f);
-            }
-            flmatScaleFactor33(bone + 1, 1.0f, 1.0f, factor);
-        }
-        break;
-    case 12:
-    case 13:
-        Licker_LeaveRestingPoseStep(t);
-        break;
-    }
-}
 
 /* Action 2, step 3. Holds its target: plays motion 0x1D four times at most, stretched to the height between the
    two, until the target is free. Then it lets go with motion 0x1E and rests, or falls (action 3, step 4) when it

@@ -15,7 +15,7 @@ EnemyStep D_0071D860[6] = {
 /* Movement. */
 EnemyStep D_0071D880[16] = {
     Licker_IdleStep,
-    func_005F8A50,
+    Licker_WalkRouteStep,
     (EnemyStep)Licker_LookAroundStep,
     tick_spin_in_place,
     Licker_TurnToFaceTargetStep,
@@ -36,7 +36,7 @@ EnemyStep D_0071D880[16] = {
 ActorDStep jtbl_0071D8C0[4] = {
     Licker_MeleeAttackStep,
     (ActorDStep)Licker_ReachForTargetStep,
-    func_005FA5B0,
+    Licker_PounceStep,
     func_005FA7B0,
 };
 
