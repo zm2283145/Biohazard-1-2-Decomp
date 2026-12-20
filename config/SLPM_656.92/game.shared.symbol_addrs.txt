@@ -1693,6 +1693,8 @@ Player_UpdateDyingInfection = 0x0063C7B0; // type:func
 classify_substate_eighty_bcd_modes_into_one_two_three_candidate = 0x0063C880; // type:func
 test_actor_inactive_flagged_or_selected_action_one_response_states_candidate = 0x0063C8E0; // type:func
 test_actor_category_two_substate_forty_one_candidate = 0x0063C9E0; // type:func
+// src: BEHAVIOUR File 1's guard check, reworked: it also blocks unk13D 0xC and steep hits, and weakens strength-2 hits
+Char_GuardBlockFrontHit = 0x0063CA10; // type:func
 classify_selected_actor_stat_percent = 0x0063CC60; // type:func
 actor_gauge_threshold_adapter_for_zero_fifty_eighty_ninety_percent_candidate = 0x0063CCE0; // type:func
 execute_admitted_aux_actor_cross_room_action_then_reset_flags_and_state_candidate = 0x0063CF00; // type:func

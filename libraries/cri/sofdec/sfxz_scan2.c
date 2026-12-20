@@ -4,6 +4,7 @@
    From Digimon World 4's decomp (crashbashash/DW4_Decomp, used with the author's permission): src/cri/sfxz.c. */
 #include "cri/sfx_ob.h" /* Outbreak's layout */
 #include "cri/stdio_2.h"
+#include "cri/sj.h"
 
 void sfxzmv_GetZfrmInf(SfxZHn *zhn, char *tag, char *endtag, char **data, int *size);
 
@@ -41,3 +42,26 @@ void SFXZ_GetZfrmRange(SfxZHn *zhn, int frame, int *first, int *second) {
     *first = y;
     *second = z;
 }
+
+#ifdef NON_MATCHING /* 27 of 32 instructions differ with ee-gcc 2.96 (no other ee-gcc here is closer): the game's
+                       copy was built by a later tool chain, which puts the first store in the branch-likely's delay
+                       slot and pads the failure path with a nop; DW4 notes the same */
+/* The entry between tag and endtag in the depth frames' tag group, or none and size 0 when there is no group. */
+// src: DW4 src/cri/sfxz.c sfxzmv_GetZfrmInf (given there as C in a comment)
+void sfxzmv_GetZfrmInf(SfxZHn *zhn, char *tag, char *endtag, char **data, int *size) {
+    SfxChunk *vfrm = &zhn->vfrm;
+    SfdSjChunk in;
+    SfdSjChunk out;
+
+    if (vfrm->valid != 1 || vfrm->data == 0) {
+        *data = 0;
+        *size = 0;
+        return;
+    }
+    in.data = vfrm->data;
+    in.len = vfrm->size;
+    SJ_SearchTag(&in, tag, endtag, &out);
+    *data = out.data;
+    *size = out.len;
+}
+#endif

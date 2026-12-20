@@ -35,6 +35,34 @@ int mwsffrm_DecideFrmType(MwsfdPly *ply, SfdFrameInfo *frm) {
     return ret;
 }
 
+#ifdef NON_MATCHING /* 8 of 17 instructions differ: the same seven loads and stores, scheduled in another order (the game's
+                       copy keeps chromaPosV and repeatFirstField in a2 and a3 until the end); probably the later tool
+                       chain of sfxzmv_GetZfrmInf */
+/* Keeps the picture attributes of the frame handed out (its structure, chroma format, field order and chroma
+   positions) for SFX. */
+// src: DW4 src/cri/mwsffrm.c mwply_SetPicInf, the same copy from DW4's own frame layout
+void mwsffrm_SaveFrmDetail(MwsfdPly *ply, SfdFrameInfo *frm) {
+    MwsfdPicInf *pic = &ply->pic;
+    int progressive = frm->progressive_frame;
+    int chromaPosH = frm->rsv[0];
+    int tff, chromaPosV, pstruct, rff, cformat;
+
+    pic->progressiveFrame = progressive;
+    pic->chromaPosH = chromaPosH;
+    tff = frm->top_field_first;
+    chromaPosV = frm->rsv[1];
+    pic->topFieldFirst = tff;
+    pstruct = frm->picture_structure;
+    rff = frm->repeat_first_field;
+    cformat = frm->chroma_format;
+    pic->pictureStructure = pstruct;
+    pic->chromaFormat = cformat;
+    pic->repeatFirstField = rff;
+    pic->chromaPosV = chromaPosV;
+    pic->rsv = 0;
+}
+#endif
+
 /* Gives the user data of the current frame. */
 // src: DW4 src/cri/mwsffrm.c MWSFD_GetPicUsrDat
 void MWSFD_GetPicUsrDat(MwsfdPly *ply, char **ud, int *udsize) {

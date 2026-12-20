@@ -368,7 +368,8 @@ void remove_item_object_for_actor(DrawObjFull *o, s32 a, u8 b);
 void Player_PutAwayHandItem(DrawObjFull *o);
 void clear_actor_ba0_bit_80000(DrawObjFull *o);
 void clear_nonnull_class_zero_actor_d28_word(DrawObjFull *o);
-void func_00636F90(DrawObjFull *o);
+void Char_GuardBlockFrontHit(DrawObjFull *o);
+void *Char_Get(u8 type, u8 n);
 s32 override_hit_reaction(DrawObjFull *o);
 f32 Char_GetFloorDistance(DrawObjFull *o, f32 *to);
 void Char_RunKindStep(DrawObjFull *o);
@@ -2180,6 +2181,46 @@ s32 test_actor_category_two_substate_forty_one_candidate(DrawObjFull *o) {
     return o->motionKind == 0x41;
 }
 
+/* NOT USED BY FILE 2: its own is not finished yet. */
+/* Mark (character 1) guarding, in motion kind 0x41 or motion 0x1049, blocks a hit from in front unless it is of
+   strength 2: the hit comes along the line from the hitter to Mark (along the hitter's heading turned by unk14C when
+   either is set, or along hitDir with no hitter), and when that line meets Mark's forward vector head on, the hit is
+   marked as blocked (hitFlags 1) and its damage dropped.
+   File 1 only. */
+void Char_GuardBlockFrontHit(DrawObjFull *o) {
+    Vec3 dir = gGuardAheadDir;
+    DrawObjFull *hitter;
+
+    if (o->type == 0 && o->character == 1 && (o->motionKind == 0x41 || o->motion == 0x1049) &&
+        o->hitStrength != 2) {
+        /* match: a switch, not an if; it puts the call after the partner case. */
+        switch (o->hitterType) {
+        case 9:
+            hitter = o->partner;
+            break;
+        default:
+            hitter = Char_Get(o->hitterType, o->hitterIndex);
+            break;
+        }
+        if (hitter == NULL) {
+            dir = *(Vec3 *)o->hitDir;
+        } else if (hitter->unk92 == 0 && o->unk14C == 0) {
+            dir.x = o->pos[0] - hitter->pos[0];
+            dir.y = o->pos[1] - hitter->pos[1];
+            dir.z = o->pos[2] - hitter->pos[2];
+            flvecNormalize(&dir);
+        } else {
+            flvecRotY(&dir, D_00239D30 * (s32)(u16)(hitter->unk92 + ((s16)o->unk14C << 8)) / 65536.0f);
+        }
+        if (flvecInnerProduct(o->forward, &dir) < 0.0f) {
+            o->hitFlags |= 1;
+            if (o->damage > 0) {
+                o->damage = 0;
+            }
+        }
+    }
+}
+
 /* o starts to use item (motion 0x17, action 1/0x2F) unless it's gone or o can't now.
    Both games. */
 s32 Char_StartUseItem(DrawObjFull *o, u8 item) {
@@ -3716,7 +3757,7 @@ void Char_TakePendingHit(DrawObjFull *o) {
     if (is_locally_controlled_actor(o) == 1) {
         show_virus_meter();
     }
-    func_00636F90(o);
+    Char_GuardBlockFrontHit(o);
     if (is_locally_controlled_actor(o) == 1 && !(h->f143 & 1)) {
         D_00389694[0] = 1;
     }

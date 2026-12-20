@@ -38,3 +38,13 @@ void mwsffrm_SetPicUsrInf(MwsfdPly *ply, SfdFrameInfo *frm, MwsfdFrm *out) {
     out->usrdat = data;
     out->usrdatlen = size;
 }
+
+/* The frame number at `time` (in `tunit` per second) for `fps`, the frame rate times 1000, worked out in 64 bits. */
+// src: DW4 src/cri/mwsffrm.c mwply_MulDivMs, which does the same through UTY_MulDiv
+int mwsffrm_CalcFrmCnt(int time, int fps, int tunit) {
+    long t = time;
+    long f = fps;
+    long u = tunit;
+
+    return t * f / (u * 1000);
+}

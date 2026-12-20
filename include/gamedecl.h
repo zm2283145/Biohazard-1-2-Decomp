@@ -12,6 +12,7 @@ extern f32 D_00239CA8;   /* 0.001 */
 extern f32 D_00239CD0;   /* 0.1 */
 extern f32 D_00239D30;   /* 2 pi */
 extern f32 kTwoPi;   /* 2 pi */
+extern Vec3 gGuardAheadDir;   /* (0, 0, 1): straight ahead, turned to the hitter's heading by Char_GuardBlockFrontHit */
 extern f32 D_00239E88;   /* how close to the axis counts as on it */
 extern u8 D_0023A8F0[];   /* per door type: its first message */
 #ifdef D_0023AE88_IS_ARRAY

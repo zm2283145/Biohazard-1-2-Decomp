@@ -2218,11 +2218,11 @@ main,mwsffrm_CheckAinf,0x15d718,80,shared,libraries/cri/sofdec/mwsffrm_scan3.c,F
 main,mwsffrm_CheckColAdjByFrm,0x15d768,124,shared,libraries/cri/sofdec/mwsffrm_scan3.c,False,False,True
 main,mwl_convFrmInfFromSFD,0x15d7e8,384,shared,libraries/cri/sofdec/mwsffrm_scan3.c,False,False,True
 main,mwsffrm_SetPicUsrInf,0x15d968,152,shared,libraries/cri/sofdec/mwsffrm_scan.c,False,False,True
-main,mwsffrm_CalcFrmCnt,0x15da00,76,original,,False,False,True
+main,mwsffrm_CalcFrmCnt,0x15da00,76,shared,libraries/cri/sofdec/mwsffrm_scan.c,False,False,True
 main,mwl_convBufFmtFromSFD,0x15da50,60,shared,libraries/cri/sofdec/mwsffrm.c,False,False,True
 main,mwl_convPtypeFromSFD,0x15da90,104,shared,libraries/cri/sofdec/mwsffrm.c,False,False,True
 main,mwsffrm_DecideFrmType,0x15daf8,168,shared,libraries/cri/sofdec/mwsffrm_scan2.c,False,False,True
-main,mwsffrm_SaveFrmDetail,0x15dba0,68,original,,False,False,True
+main,mwsffrm_SaveFrmDetail,0x15dba0,68,draft,libraries/cri/sofdec/mwsffrm_scan2.c,False,True,True
 main,mwsffrm_CheckColAdj,0x15dbe8,160,shared,libraries/cri/sofdec/mwsffrm_scan3.c,False,False,True
 main,mwsffrm_SfhColAdj,0x15dc88,176,shared,libraries/cri/sofdec/mwsffrm_scan3.c,False,False,True
 main,MWSFD_IsUseColAdj,0x15dd38,40,shared,libraries/cri/sofdec/mwsffrm_scan2.c,False,False,True
@@ -3478,7 +3478,7 @@ main,SFXZ_SetTagInf,0x17d568,40,shared,libraries/cri/sofdec/sfxz.c,False,False,T
 main,sfxzmv_SetTagGrp,0x17d590,232,shared,libraries/cri/sofdec/sfxz.c,False,False,True
 main,SFXZ_GetTagInf,0x17d678,48,shared,libraries/cri/sofdec/sfxz.c,False,False,True
 main,SFXZ_GetZfrmRange,0x17d6a8,264,shared,libraries/cri/sofdec/sfxz_scan2.c,False,False,True
-main,sfxzmv_GetZfrmInf,0x17d7b0,128,original,,False,False,True
+main,sfxzmv_GetZfrmInf,0x17d7b0,128,draft,libraries/cri/sofdec/sfxz_scan2.c,False,True,True
 main,sfxzmv_MakeOrgZTbl,0x17d830,20,shared,libraries/cri/sofdec/sfxz.c,False,False,True
 main,sfxzmv_MakeOrgZ32TblByDirect,0x17d848,316,shared,libraries/cri/sofdec/sfxz.c,False,False,True
 main,func_0017D988,0x17d988,536,original,,False,False,True
@@ -8357,7 +8357,7 @@ game,Player_UpdateDyingInfection,0x636d50,200,shared,src/game/player/player.c,Fa
 game,classify_substate_eighty_bcd_modes_into_one_two_three_candidate,0x636e20,96,shared,src/game/player/player_2.c,False,False,True
 game,test_actor_inactive_flagged_or_selected_action_one_response_states_candidate,0x636e80,224,shared,src/game/player/player_10.c,False,False,True
 game,test_actor_category_two_substate_forty_one_candidate,0x636f60,44,shared,src/game/player/player.c,False,False,True
-game,Char_GuardBlockFrontHit,0x636f90,436,original,,False,False,True
+game,Char_GuardBlockFrontHit,0x636f90,436,shared,src/game/player/player.c,False,False,True
 game,classify_selected_actor_stat_percent,0x637150,116,shared,src/game/player/player_6.c,False,False,True
 game,actor_gauge_threshold_adapter_for_zero_fifty_eighty_ninety_percent_candidate,0x6371d0,104,shared,src/game/player/player_2.c,False,False,True
 game,start_action_one_for_request,0x637240,424,shared,src/game/player/player_3.c,False,False,True

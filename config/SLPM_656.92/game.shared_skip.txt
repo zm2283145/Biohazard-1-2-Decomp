@@ -16,6 +16,7 @@ Char_IsFloorKind1Ahead  # try.py: 80 of 92 instructions differ (81 here)
 Char_StartMotion  # try.py: 3 of 255 instructions differ
 Char_StepWalk  # try.py: 126 of 204 instructions differ (209 here)
 Char_TakePendingHit  # try.py: 466 of 493 instructions differ (381 here)
+Char_GuardBlockFrontHit  # try.py: 144 of 109 instructions differ (146 here): File 2 reworked the guard
 Char_TakeStepMove  # try.py: 3 of 75 instructions differ
 Char_TouchZones  # try.py: 114 of 119 instructions differ (112 here)
 Char_TurnToward  # try.py: 3 of 124 instructions differ

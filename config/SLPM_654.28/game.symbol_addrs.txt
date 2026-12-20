@@ -413,6 +413,10 @@ Char_GetCritFactor = 0x00636990; // type:func
 Char_KnockDown = 0x00636AD0; // type:func
 // src: BEHAVIOUR infected for good: turns some minutes after it starts dying (descriptive name)
 Player_UpdateDyingInfection = 0x00636D50; // type:func
+// src: BEHAVIOUR Mark (character 1) in his guard motion (0x41 / motion 0x1049) cancels the damage of a hit from in front
+Char_GuardBlockFrontHit = 0x00636F90; // type:func
+// src: BEHAVIOUR (0, 0, 1): Char_GuardBlockFrontHit's direction before it turns it to the hitter's heading
+gGuardAheadDir = 0x006DEC78;
 // src: BEHAVIOUR starts taking an item in hand to use it (action 1/0x2F) (descriptive name)
 Char_StartUseItem = 0x00637510; // type:func
 // src: BEHAVIOUR starts picking up an item at its height (action 1/0x16) (descriptive name)

@@ -964,8 +964,8 @@ D_006DE6F0 = 0x0071F748;
 D_006DE700 = 0x0071F758;
 D_006DE720 = 0x0071F778;
 
-// Character direction vector before the frame and heading checks for motion 0x1049.
-D_006DEC78 = 0x0071FB28;
+// src: BEHAVIOUR (0, 0, 1): the guard check's direction before it is turned to the hitter's heading (motion 0x1049)
+gGuardAheadDir = 0x0071FB28;
 
 // Room lists for search_room_route. The final signed byte is -1.
 D_0071AD00 = 0x0071AD00; // type:s8 size:0x11

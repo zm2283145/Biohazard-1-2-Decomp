@@ -2635,7 +2635,7 @@ game	00636D50	50	Player_UpdateDyingInfection	C	5C5A90 635920
 game	00636E20	24	classify_substate_eighty_bcd_modes_into_one_two_three_candidate	C	
 game	00636E80	56	test_actor_inactive_flagged_or_selected_action_one_response_states_candidate	C	
 game	00636F60	11	test_actor_category_two_substate_forty_one_candidate	C	
-game	00636F90	109	func_00636F90	left	631920
+game	00636F90	109	Char_GuardBlockFrontHit	C	631920
 game	00637150	29	classify_selected_actor_stat_percent	C	636540
 game	006371D0	26	actor_gauge_threshold_adapter_for_zero_fifty_eighty_ninety_percent_candidate	C	6366C0
 game	00637240	106	start_action_one_for_request	C	5E5B40 635920
@@ -6777,7 +6777,7 @@ main	0015D718	20	mwsffrm_CheckAinf	C	1617C0
 main	0015D768	31	mwsffrm_CheckColAdjByFrm	C	15DEA0 161DE8 1612D0
 main	0015D7E8	96	mwl_convFrmInfFromSFD	C	15DA50 15DA90 176B68 163490 15DA00 15D968
 main	0015D968	38	mwsffrm_SetPicUsrInf	C	15E670
-main	0015DA00	19	mwsffrm_CalcFrmCnt	left	10F7E0 10F858
+main	0015DA00	19	mwsffrm_CalcFrmCnt	C	10F7E0 10F858
 main	0015DA50	15	mwl_convBufFmtFromSFD	C	
 main	0015DA90	26	mwl_convPtypeFromSFD	C	163490
 main	0015DAF8	42	mwsffrm_DecideFrmType	C	163490 15E670 161E00
