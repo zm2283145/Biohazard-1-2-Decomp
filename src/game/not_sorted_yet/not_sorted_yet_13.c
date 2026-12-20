@@ -256,6 +256,52 @@ void tick_selected_player_request8_message(Job *j) {
     }
 }
 
+#ifdef NON_MATCHING /* 1 word: the original loads the 1 of case 2 with daddiu, not addiu; the variable's type, a goto into case 3, a copy from another variable and moving the line do not change it */
+/* Job: a yes/no prompt (message args[4]); yes plays sound 0x75 and puts player flag args[0] on, no puts it off;
+   20 frames later (at once for no) our player stops waiting and the job ends.
+   File 1 only. */
+extern Vec3 D_006D6680;
+
+void tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate(Job *j) {
+    Vec3 at = D_006D6680;
+    s32 on = 0;
+
+    if (test_selected_player_BA0_mask20000()) {
+        j->step = 3;
+        FIELD(j, s16, 0x1A) = 0;
+    } else {
+        gGame.unkB9 = 3;
+    }
+    switch (j->step) {
+    case 0:
+        j->step++;
+        Actor_QueueReaction(OUR_ACTOR, 7);
+        OUR_ACTOR->reactionPending = 2;
+        initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[4], 1);
+        FIELD(j, s16, 0x1A) = 0;
+        break;
+    case 1:
+        tick_confirmation_input_and_route_parent_task_phase_candidate(j, 2, 3);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[4], 1);
+        break;
+    case 2:
+        request_bank2_sound_remapped(&at.x, 0x75);
+        FIELD(j, s16, 0x1A) = 20;
+        on = 1;
+    case 3:
+        j->step = 4;
+        PlayerFlag_Put(j->args[0], on, j->player);
+    case 4:
+        if (--FIELD(j, s16, 0x1A) < 0) {
+            Actor_QueueReaction(OUR_ACTOR, 0);
+            Job_Clear(j);
+        }
+        break;
+    }
+}
+#endif
+
 /* Job: a yes/no prompt (message args[4], with notification args[3] unless it is 0xFF); yes shows text args[2].
    File 1 only. */
 void tick_message_with_optional_notification(Job *j) {
@@ -291,6 +337,159 @@ void tick_message_with_optional_notification(Job *j) {
     }
 }
 
+s32 test_inventory_resource_ID_low_byte(void *o, s32 id);
+void destroy_first_matching_inventory_content(DrawObjFull *o, s32 content);
+
+void clear_matching_notification_and_reset_selected_player_request_candidate(s32 id);
+extern u32 D_48AC10[], D_48ACD0[]; /* player flag blocks 0 and 3 */
+
+/* Job: claims timed slot 1 and, when the claim is ours, raises notification 7 and asks message args[4]. Yes sets
+   event flag args[1] and player flag args[3], then 40 frames later event flag args[0]; the job then waits until
+   event flag args[0] is clear again. On the way out it releases the claim and clears flag args[2] in player flag
+   blocks 0 and 3. A cancel (set_callback_cancel_phase) during the first steps ends it at once; later it only sets
+   unk5, which skips clearing notification 7 after the 40 frames.
+   File 1 only. */
+void Job_OfferClaimedChoice(Job *j) {
+    u8 step = j->step;
+
+    if (set_callback_cancel_phase(j, 6, 0)) {
+        switch (step) {
+        case 0:
+            j->step = 7;
+        case 1:
+        case 2:
+            clear_matching_notification_and_reset_selected_player_request_candidate(7);
+            break;
+        default:
+            j->step = step;
+            j->unk5 = 1;
+            break;
+        }
+    }
+    switch (j->step) {
+    case 0:
+        request_or_release_timed_claim_slot_using_local_session_owner(1, 1, 300);
+        j->step = 1;
+        break;
+    case 1:
+        switch (classify_timed_claim_slot_against_local(1)) {
+        case 0:
+            j->step = 2;
+            publish_selected_notification_ID_duration_and_active_record_candidate(7, 0xFFFF);
+            initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1);
+            display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[4], 1);
+            break;
+        case 1:
+            Actor_QueueReaction(OUR_ACTOR, 0);
+            j->step = 6;
+            break;
+        case 2:
+            break;
+        }
+        break;
+    case 2:
+        if (tick_confirmation_input_and_route_parent_task_phase_candidate(j, 3, 6) == 6) {
+            clear_matching_notification_and_reset_selected_player_request_candidate(7);
+        }
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[4], 1);
+        break;
+    case 3:
+        EvFlag_PutAsOurs(j->args[1], 1);
+        PlayerFlag_Put(j->args[3], 1, j->player);
+        j->step = 4;
+        j->unkC = 40;
+        break;
+    case 4:
+        if (--j->unkC < 0) {
+            j->step = 5;
+            EvFlag_PutAsOurs(j->args[0], 1);
+            if ((s8)j->unk5 == 0) {
+                clear_matching_notification_and_reset_selected_player_request_candidate(7);
+            }
+        }
+        break;
+    case 5:
+        if (FlagTest(gEventFlags, j->args[0])) {
+            break;
+        }
+    case 6:
+        request_or_release_timed_claim_slot_using_local_session_owner(1, 0, 0);
+    case 7:
+        D_48AC10[(u32)j->args[2] >> 5] &= ~(1 << (j->args[2] & 0x1F));
+        D_48ACD0[(u32)j->args[2] >> 5] &= ~(1 << (j->args[2] & 0x1F));
+        Job_Clear(j);
+        break;
+    }
+}
+
+/* Job: shows text args[1] and, when our player carries item 0x135, claims timed slot 2 and counts 60 frames down
+   (twice as fast while the claim is pending). Another player's claim, or event flag args[0] already set, ends it;
+   otherwise it then asks message args[1] + 1, and yes shows text args[1] + 2, sets event flag args[0] and uses up
+   the item. Then the claim is released and the job ends.
+   File 1 only. */
+void Job_OfferItem135Use(Job *j) {
+    DrawObjFull *p = OUR_ACTOR;
+
+    if (test_selected_player_BA0_mask20000()) {
+        j->step = 5;
+    } else {
+        gGame.unkB9 = 3;
+    }
+    switch (j->step) {
+    case 0:
+        TimedText_ShowMode0(j->args[1], 0x3C);
+        if (test_inventory_resource_ID_low_byte(p, 0x135) == 1) {
+            j->step = 1;
+            j->unkC = 60;
+            j->unk3 = 6;
+            Actor_QueueReaction(p, 5);
+            p->reactionPending = 2;
+            request_or_release_timed_claim_slot_using_local_session_owner(2, 1, 300);
+        } else {
+            j->step = 7;
+            break;
+        }
+    case 1:
+        switch (classify_timed_claim_slot_against_local(2)) {
+        case 0:
+            if (FlagTest(gEventFlags, j->args[0])) {
+                j->step = 5;
+            } else {
+                j->step = 2;
+            }
+            break;
+        case 1:
+            j->step = 5;
+            break;
+        case 2:
+            j->unkC--;
+            break;
+        }
+    case 2:
+        if (--j->unkC < 0) {
+            initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1);
+            display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[1] + 1, 1);
+            j->step = 3;
+        }
+        break;
+    case 3:
+        tick_confirmation_input_and_route_parent_task_phase_candidate(j, 4, 5);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[1] + 1, 1);
+        break;
+    case 4:
+        TimedText_ShowMode0(j->args[1] + 2, 0x3C);
+        EvFlag_PutAsOurs(j->args[0], 1);
+        destroy_first_matching_inventory_content(p, 0x135);
+    case 5:
+        Actor_QueueReaction(p, 0);
+    case 6:
+        request_or_release_timed_claim_slot_using_local_session_owner(2, 0, 0);
+    case 7:
+        Job_Clear(j);
+        break;
+    }
+}
+
 /* Job: a yes/no prompt (message args[1]); yes sets event flag args[0] and shows text args[2].
    File 1 only. */
 void tick_message64_then_flag60(Job *j) {
@@ -319,6 +518,44 @@ void tick_message64_then_flag60(Job *j) {
         Job_Clear(j);
         break;
     }
+}
+
+extern s32 gScriptCounters[];
+extern u8 D_0023A868[8];
+extern s8 D_0023A870[8];
+extern u8 D_006D6690[16][4];
+extern u32 D_0048ACD8[], D_0048AD18[], D_0048AD58[];
+s32 is_session_offline(void);
+
+/* Job: rolls this game's random choices. gScriptCounters[2] gets one of eight values (D_0023A868) and [1] and [0] are
+   set to 1 and 0; player flags are set for one of eight flags after args[0], one of 0x1C to 0x1E, one of 0x3D to 0x3F
+   and 0x45 plus this player's entry of a random order of four (D_006D6690); offline, event flags 0x70 to 0x72 are
+   set or cleared at random. Bit 24 is set in one player flag word (D_0048ACD8), and offline in two more.
+   File 1 only. */
+void Job_RollRandomScenarioChoices(Job *j) {
+    s32 n;
+    s32 m;
+
+    n = random_number(0) & 7;
+    gScriptCounters[2] = D_0023A868[n];
+    gScriptCounters[1] = 1;
+    gScriptCounters[0] = 0;
+    n = j->args[0] + D_0023A870[(n + (random_number(0) >> 3)) & 7];
+    PlayerFlag_Put(n, 1, j->player);
+    m = (n + (random_number(0) >> 6)) % 3;
+    PlayerFlag_Put(m + 0x1C, 1, j->player);
+    PlayerFlag_Put((m ^ random_number(0)) % 3 + 0x3D, 1, j->player);
+    n = random_number(0);
+    PlayerFlag_Put(D_006D6690[(n + random_number(2)) & 0xF][gGame.playerNo] + 0x45, 1, j->player);
+    D_0048ACD8[0] |= 0x1000000;
+    if (is_session_offline() == 1) {
+        EvFlag_PutAsOurs(0x70, random_number(1) & 1);
+        EvFlag_PutAsOurs(0x71, random_number(1) & 1);
+        EvFlag_PutAsOurs(0x72, random_number(1) & 1);
+        D_0048AD18[0] |= 0x1000000;
+        D_0048AD58[0] |= 0x1000000;
+    }
+    Job_Clear(j);
 }
 
 /* Job: asks for timed claim args[0] and waits for the answer; when it is ours, sets player flag args[1].

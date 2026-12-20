@@ -108,6 +108,77 @@ void func_006C31B0(Thing *t, s8 a, void *b) {
     update_actor_record_position_from_resolved_interaction_descriptor_candidate(t, b, 0x23, random_number(1) & 7);
 }
 
+extern u8 D_0023BFE0;
+extern f32 D_0023BFEC;
+extern f32 D_0023BFE8;
+extern f32 D_0023BFE4;
+void Geom_PitchAndHeadingTo(s16 *ang, const f32 *from, const f32 *to);
+
+/* One step (act[3]) of moving onto a spot over a number of frames: step 0 sets the forward speed so the walk covers
+   the distance to the spot in `frames` frames (frames / gFrameStep ticks) and a turn per tick that reaches heading
+   `yaw` the short way round, and faces the spot; step 1 counts down, then puts the actor at goalPos facing `yaw`.
+   Returns 1 when done, 0 while moving.
+   File 1 only. */
+s32 Thanatos_SlideToSpot(Thing *t, Vec3 *to, u16 yaw, u16 frames) {
+    Vec3 p = *to;
+    s16 ang[4];
+    u32 y;
+    u32 cur;
+    u32 d;
+    s32 n;
+
+    switch (t->act[3]) {
+    case 0:
+        D_0023BFE0 = 1;
+        t->act[3]++;
+        D_0023BFEC = t->pos[0] - p.x;
+        D_0023BFE8 = t->pos[2] - p.z;
+        D_0023BFE4 = Math_SafeSqrt(D_0023BFEC * D_0023BFEC + D_0023BFE8 * D_0023BFE8);
+        t->rootMove[0] = 0.0f;
+        t->rootMove[1] = 0.0f;
+        n = frames / gFrameStep;
+        t->rootMove[2] = D_0023BFE4 / (f32)n;
+        *(f32 *)&t->unkD60 = t->rootMove[2];
+        t->timer0 = n;
+        y = yaw;
+        cur = (u16)t->rot[1];
+        if (cur < y) {
+            d = y - cur;
+        } else {
+            d = cur - y;
+        }
+        if (d > 0x8000) {
+            d = 0x10000 - d;
+        }
+        if (y < cur) {
+            y += 0x10000;
+        }
+        y -= cur;
+        if (y > 0x8000) {
+            t->spin[1] = -(d / n);
+        } else {
+            t->spin[1] = d / n;
+        }
+        Geom_PitchAndHeadingTo(ang, t->pos, &p.x);
+        t->unk96 = ang[1];
+        break;
+    case 1:
+        D_0023BFE0 = 1;
+        if (--t->timer0 <= 0) {
+            t->act[3]++;
+            *(Vec3 *)t->pos = t->goalPosVec;
+            t->rot[1] = yaw;
+            return 1;
+        }
+        t->rootMove[2] = *(f32 *)&t->unkD60;
+        t->rot[1] += t->spin[1];
+        break;
+    default:
+        return 1;
+    }
+    return 0;
+}
+
 /* Two-step timer tick (act[2] 0 and 1): sets a countdown, then calls func_006C4410 and Enemy_ForgetTargets when it
    ends;
    runs the actor's animation and sets player flag 0x50 every frame.

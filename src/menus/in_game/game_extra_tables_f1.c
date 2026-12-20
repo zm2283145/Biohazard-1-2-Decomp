@@ -4,7 +4,7 @@
 #include "src/menus/in_game/game_extra_tables_f1.h"
 
 u32 D_006D52D0[12] = {
-    (u32)initialize_work_owner_flags_from_random_masks_and_mutable_policy_table_candidate, (u32)Job_Clear,
+    (u32)Job_RollRoomPairFlags, (u32)Job_Clear,
     (u32)tick_work_four_digit_flag_selected_code_confirmation_candidate,
     (u32)Job_AskThreeChoicesThenReply,
     (u32)tick_work_confirmation_wait_for_actor_readiness_then_publish_owner_and_bank_flags_candidate,
@@ -47,13 +47,13 @@ u32 D_006D65A0[24] = {
     (u32)Job_StandPlayerThenSetFlag,
     (u32)tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate,
     (u32)tick_message_with_optional_notification,
-    (u32)seed_visit_threshold_random_flag_choices_and_player_permutation_candidate,
+    (u32)Job_RollRandomScenarioChoices,
     (u32)Job_StepRoom18VisitGate, (u32)Job_Clear,
-    (u32)tick_channel_one_transition_message_and_flag_cleanup_sequence_candidate,
+    (u32)Job_OfferClaimedChoice,
     (u32)tick_message64_then_flag60, (u32)tick_record_selected_transition_channel,
     (u32)Job_SpawnEffectsOnPlayer,
-    (u32)spawn_actor_linked_effects_at_transformed_offset_with_per_actor_timers_candidate,
-    (u32)Job_RunKind1ZoneForLocalPlayer, (u32)tick_item135_admission_channel_two_prompt_and_delayed_consumption_candidate,
+    (u32)Job_SpawnEffectOnRoomPlayers,
+    (u32)Job_RunKind1ZoneForLocalPlayer, (u32)Job_OfferItem135Use,
     (u32)tick_four_alphanumeric_code_menu,
     (u32)tick_two_counter_driven_child_models_and_complete_flag_pair_candidate,
     (u32)Job_SetPlayerFlagAfterRandomDelay,
@@ -245,7 +245,7 @@ u32 D_00708230[24] = {
     (u32)tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,
     (u32)tick_actor_category_thirteen_binary_model_selection_sequence_candidate,
     (u32)Job_SpawnShotEffectAndLight, (u32)func_006CBB10,
-    (u32)func_006CBF00, (u32)func_006CC240, (u32)Job_SpawnEffectListThenSound, (u32)spawn_job_effects,
+    (u32)func_006CBF00, (u32)Job_WatchRoomCounterAlarm, (u32)Job_SpawnEffectListThenSound, (u32)spawn_job_effects,
     (u32)Job_PlaySoundWhenFlagSet, (u32)Job_Clear, 0x00000000U, 0x00000000U,
 };
 
@@ -254,7 +254,7 @@ u32 D_00708290[24] = {
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
-    (u32)tick_alternate_actor_category_twenty_one_return_route_candidate, 0x00000000U, 0x00000000U,
+    (u32)Job_WalkPlayerOutOfRoom, 0x00000000U, 0x00000000U,
 };
 
 u32 D_0070D868[3] = {

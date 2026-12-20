@@ -598,6 +598,78 @@ void Char_RunHandlerForType(Thing *t) {
     D_00708230[t->type](t);
 }
 
+/* The job's view used by Job_WatchRoomCounterAlarm: args[0] the event flag it raises, args[3] and args[4] the room counter it
+   watches, the counter's last value at 0x1A. */
+typedef struct {
+    u8 pad0[4];
+    s8 step;
+    u8 pad5[0x1A - 5];
+    s16 last;
+} CounterJob;
+
+typedef struct {
+    s32 flag;
+    s32 seen;
+    s32 pad8;
+    s32 row;
+    s32 col;
+    u8 pad14[0x29 - 0x14];
+    u8 done;
+} CounterArgs;
+
+extern s16 gRoomCounters[0x80][0x18];
+extern u32 gEventFlags[];
+void EvFlag_PutAsOurs(s32 id, s32 on);
+void Job_Clear(Job *j);
+
+/* Job: watches room counter gRoomCounters[row][col]. Each change plays sound 0xCB; when it first drops to 0xA0 or
+   below it raises event flag 0xA0, at 0x50 or below 0xA1, and at 0 flag 0xA2 (each with sound 0xCC), after which
+   the job ends.
+   File 1 only. */
+void Job_WatchRoomCounterAlarm(CounterJob *j) {
+    CounterArgs *a = (CounterArgs *)((u8 *)j + 0x60);
+    s16 v;
+
+    switch (j->step) {
+    case 0:
+        j->step++;
+        a->done = 0;
+        a->seen = gRoomCounters[a->row][a->col];
+        j->last = gRoomCounters[a->row][a->col];
+        break;
+    case 1:
+        v = gRoomCounters[a->row][a->col];
+        if (j->last != v) {
+            request_bank2_sound_remapped(NULL, 0xCB);
+        }
+        if (v <= 0) {
+            j->step++;
+            a->flag = 0xA2;
+            EvFlag_PutAsOurs(a->flag, 1);
+            request_bank2_sound_remapped(NULL, 0xCC);
+            break;
+        }
+        if (v <= 0x50) {
+            if (!(gEventFlags[0xA1 >> 5] & (1 << (0xA1 & 0x1F)))) {
+                a->flag = 0xA1;
+                EvFlag_PutAsOurs(a->flag, 1);
+                request_bank2_sound_remapped(NULL, 0xCC);
+            }
+        } else if (v <= 0xA0) {
+            if (!(gEventFlags[0xA0 >> 5] & (1 << (0xA0 & 0x1F)))) {
+                a->flag = 0xA0;
+                EvFlag_PutAsOurs(a->flag, 1);
+                request_bank2_sound_remapped(NULL, 0xCC);
+            }
+        }
+        j->last = gRoomCounters[a->row][a->col];
+        break;
+    case 2:
+        Job_Clear((Job *)j);
+        break;
+    }
+}
+
 /* Spawns an effect at a table spot for each of the job's five numbers that is set (1 based), plays sound 165 and
    ends the job.
    File 1 only. */

@@ -1001,3 +1001,78 @@ void Job_PlaySoundWhenFlagSet(Job *j) {
         break;
     }
 }
+
+/* A room's entry in D_007082F0: the room and the interaction proxy (kind 1) to walk out by. */
+typedef struct {
+    u16 room;
+    u8 proxy;
+    u8 pad3;
+    u16 pad4;
+} ReturnRoute;
+
+typedef struct {
+    f32 v[3];
+} RouteSpot;
+
+/* The part of an interaction proxy this job reads: its zone first, then where to stand. */
+typedef struct {
+    u8 zone[0x5C];
+    RouteSpot standPos;     /* 0x5C */
+    s32 standHeading;       /* 0x68 */
+    u8 pad6C[4];
+    u32 walkOn;             /* 0x70 */
+} RouteProxy;
+
+extern ReturnRoute D_007082F0[7];
+extern u16 D_003065AC[];
+s32 Zone_Contains(void *z, f32 *p);
+void func_829640(f32 *out, DrawObjFull *o); /* copy_actor_destination_xyz, in SINGLE.BIN */
+void set_actor_xyz_and_clear_delta(DrawObjFull *o, f32 *pos);
+
+/* Job: walks our player out of this room. Step 0 looks the room up in D_007082F0 and has the player walk to its
+   interaction proxy (stand spot, heading and walk-on from the proxy; reaction 0x1D). Step 1 waits until the player
+   is inside the proxy's zone, then puts the player at their destination node (reaction 0x27) and ends. A busy
+   player (status 0x20000) ends it at once; each frame sets flag 0x4000000.
+   File 1 only. */
+void Job_WalkPlayerOutOfRoom(Job *j) {
+    DrawObjFull *p = &gPlayers[gGame.playerNo];
+    RouteProxy *e;
+    s32 i;
+    f32 dest[3];
+
+    if (p->status & 0x20000) {
+        j->step = 2;
+    }
+    p->flags |= 0x4000000;
+    switch (j->step) {
+    case 0:
+        for (i = 0; i < 7; i++) {
+            if (D_003065AC[0] == D_007082F0[i].room) {
+                break;
+            }
+        }
+        j->step = 1;
+        j->unkC = i;
+        e = (RouteProxy *)find_linked_interaction_proxy_kind_one_by_id_candidate(D_007082F0[j->unkC].proxy);
+        p->unkAEA = 0x3C;
+        p->standHeading = e->standHeading;
+        *(RouteSpot *)p->standPos = e->standPos;
+        p->walkOn = e->walkOn;
+        p->unkAEA = 0;
+        Actor_QueueReaction(p, 0x1D);
+        break;
+    case 1:
+        e = (RouteProxy *)find_linked_interaction_proxy_kind_one_by_id_candidate(D_007082F0[j->unkC].proxy);
+        if (!Zone_Contains(e, p->pos)) {
+            break;
+        }
+        func_829640(dest, p);
+        Actor_QueueReaction(p, 0x27);
+        set_actor_xyz_and_clear_delta(p, dest);
+        j->step = 2;
+        /* fall through */
+    case 2:
+        Job_Clear(j);
+        break;
+    }
+}

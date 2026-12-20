@@ -1,5 +1,5 @@
 {
-  "inputs": "6f9f043855aa993d6a72885c15287b6b4b79404d9928cbde2f376bd22f1705de",
+  "inputs": "7c24afd6ab91b8d776448a39c63ca57de693ff825b95608b5543ed0416f5275e",
   "tools": {
     "us_gameplay.py": "223bdcd942deb64a26978d2ae38f7738cee97d1d5944bf3e8060a82f136aea07",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "b524ac5b433ccf92a91fdd15d63bb07d089e3c99f44bbf8507acc208c2c7ebda",
-    "objects": "0aaaac1a4aefd31ed7da0ddad2f125b8ed83a97b9211f7409ff61b834c819ff1",
-    "report": "70a96cf539fea636645aaab01be0667e4bb8737d3451515296757aff672883e4",
+    "audit": "a225d1b33559c08f53105a0bcf94f71282ea243a1ee74c42236b667047baf819",
+    "objects": "5cdf24a19e51c2f16cb812dcc78daf6f1fb26a27cf4a0f235032da373821d38a",
+    "report": "d2b9dd198dfdebfc2d78ce923a17e6e527d29e1286e4428c12cb7afff2a55725",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -57,6 +57,11 @@
         "name": "tick_four_decimal_digit_code_menu",
         "address": 7292720,
         "size": 28
+      },
+      {
+        "name": "Job_OfferItem135Use",
+        "address": 7292784,
+        "size": 32
       },
       {
         "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
@@ -375,7 +380,7 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "c8970557d6414df2ec01913aa5658c0fe5fedeeb44c93fd33d00d3a43c16a3c5",
-    "objects": "a758532117df66c38f233373870e08456d668dd567aa96a7dcfeec9f1074596f",
+    "objects": "51100473d04a7f9e8cc41957d7a946e1c695bbd60f6f787a7ea4f493202f8af0",
     "report": "66ac66586a895946e88c2c70a370213d20e7b275c1b9efd944a7216f4934247a",
     "tables": [
       {

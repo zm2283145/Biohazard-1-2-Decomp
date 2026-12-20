@@ -1426,6 +1426,57 @@ void Job_SpawnEffectsOnPlayer(Job *j) {
     Job_Clear(j);
 }
 
+#ifdef NON_MATCHING /* 21 words off: only the saved registers differ (the original keeps the loop index in s5, the job in s1 and the matrix, then the effect, in s4) */
+/* For each player in this room (unk1E2 the room's id) not flagged 0x160, counts its timer in the job (unkC, one
+   s16 a player) down; past 0 it spawns effect 0x1F at (0, -10, 20) turned by the player's model matrix and
+   following the player, and sets the timer again to half the effect's unk240 plus 0 to 15 frames.
+   File 1 only. */
+u16 random_number(s32 n);
+
+void Job_SpawnEffectOnRoomPlayers(Job *j) {
+    Vec3 at;
+    f32 *py = &at.y;
+    f32 *pz = &at.z;
+    s32 i;
+    DrawObjFull *p;
+    f32 *m;
+    Obj250L *e;
+    s16 *t;
+
+    for (i = 0; i < 4; i++) {
+        p = &gPlayers[i];
+        if (FIELD(p, u16, 0x1E2) != *(u16 *)VER(0x3065AC, 0x3137BC)) {
+            continue;
+        }
+        if (FIELD(p, u32, 0xBA0) & 0x160) {
+            continue;
+        }
+        t = &(&j->unkC)[i];
+        if (--*t >= 0) {
+            continue;
+        }
+        m = FIELD(FIELD(p, u8 *, 0x34), f32 *, 0x874);
+        at.x = 0.0f;
+        *py = -10.0f;
+        *pz = 20.0f;
+        flvecApplyMat33_2(&at, m);
+        at.x += m[12];
+        *py += m[13];
+        *pz += m[14];
+        if ((e = Effect_SpawnStandard(0, &at, 0, 0x1F, 0, 0x1A193)) != NULL) {
+            e->visible = 0;
+            e->target = p;
+            e->kind = 0x16;
+            e->unk4 = 0;
+            *t = e->unk240 / 2 + (random_number(1) & 0xF);
+        }
+    }
+}
+
+/* Waits for one of eight random times and then sets a player flag; a time of 0 ends the job without the flag.
+   File 1 only. */
+#endif
+
 /* Waits for one of eight random times and then sets a player flag; a time of 0 ends the job without the flag.
    File 1 only. */
 void Job_SetPlayerFlagAfterRandomDelay(Job *j) {

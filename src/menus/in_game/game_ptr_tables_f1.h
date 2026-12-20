@@ -789,8 +789,6 @@ extern u32 D_00709A90[];
 extern u32 D_00709AC0[];
 extern u32 D_00709BA0[];
 extern u32 D_00709BE0[];
-extern u32 D_00709C20[];
-extern u32 D_00709C40[];
 extern u32 D_00709C60[];
 extern u32 D_00709C90[];
 extern u32 D_00709D20[];

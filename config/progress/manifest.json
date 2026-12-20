@@ -1,5 +1,5 @@
 {
-  "inputs": "6f9f043855aa993d6a72885c15287b6b4b79404d9928cbde2f376bd22f1705de",
+  "inputs": "7c24afd6ab91b8d776448a39c63ca57de693ff825b95608b5543ed0416f5275e",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "f266f9b20beeb845d84f7d8478ea7d2ef36222b0d3372fd234b73baf2b32435c",
-    "audit": "cf214bf68b6fb0bbc4f308d8c3d4ed22b5962c7904f8a5346f155f55bf5f8d70",
+    "report": "b66bac8690c8b4f12862985de689a52a3d13864fe5eeb662702c4decd93f6a47",
+    "audit": "3c1299532ac8f0e49c8edc6ff439162e2c201f43ec8fd687f97ca047ce2f4699",
     "tables": {
       "main": [
         {
@@ -46138,14 +46138,12 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Job_OfferClaimedChoice",
           "address": 7380000,
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Job_OfferItem135Use",
           "address": 7380032,
           "size": 32
         },

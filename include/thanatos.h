@@ -50,7 +50,7 @@ s32 classify_interaction_status_from_room_masks_and_scene_slot_state_candidate(s
 void clear_active_byte_zero_for_both_actor_animation_track_banks();
 /* match: empty parameter list preserves C89 u8 zero-extension while agreeing with thanatos_7_f1.c. */
 void func_006C31B0();
-s32 func_006C3270(Thing *t, Vec3 *dst, s32 targetYaw, s32 dur);
+s32 Thanatos_SlideToSpot(Thing *t, Vec3 *dst, s32 targetYaw, s32 dur);
 s32 unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(u8 id, u8 *a, u8 *b, u8 *c);
 
 void Thanatos_TurnAndWatchTarget(Thing *t);

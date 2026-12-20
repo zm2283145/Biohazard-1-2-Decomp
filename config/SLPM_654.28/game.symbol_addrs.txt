@@ -1067,8 +1067,8 @@ Plane_IsPointInFront = 0x00543F00; // type:func
 SoundSource_BoxContainsPoint = 0x00543F60; // type:func
 // src: COMMUNITY unverified community label (high)
 dispatch_work_class_callback_through = 0x005446E0; // type:func guess
-// src: COMMUNITY unverified community label (high)
-initialize_work_owner_flags_from_random_masks_and_mutable_policy_table_candidate = 0x00544770; // type:func
+// src: BEHAVIOUR a job step that rolls random player flags and seeds the room pair flags, then ends
+Job_RollRoomPairFlags = 0x00544770; // type:func
 // src: BEHAVIOUR asks with a draw callback, then Char_Recover(3,3) and a second message; a draft
 Job_AskThenRecoverPlayer = 0x00544A80; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -2155,22 +2155,22 @@ tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate =
 tick_message_with_optional_notification = 0x005875C0; // type:func guess
 // src: BEHAVIOUR tracks room 0x18 visit count and claims slot 0 to set flags
 Job_StepRoom18VisitGate = 0x00587770; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-tick_channel_one_transition_message_and_flag_cleanup_sequence_candidate = 0x00587940; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-tick_item135_admission_channel_two_prompt_and_delayed_consumption_candidate = 0x00587C10; // type:func
+// src: BEHAVIOUR a job step: a yes/no prompt under timed claim 1 that sets event and player flags from its args
+Job_OfferClaimedChoice = 0x00587940; // type:func
+// src: BEHAVIOUR a job step: a yes/no prompt to use item 0x135 under timed claim 2, setting event flag args[0]
+Job_OfferItem135Use = 0x00587C10; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_message64_then_flag60 = 0x00587E50; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-seed_visit_threshold_random_flag_choices_and_player_permutation_candidate = 0x00587FC0; // type:func
+// src: BEHAVIOUR a job step that rolls gScriptCounters[2] and random player and event flags, then ends
+Job_RollRandomScenarioChoices = 0x00587FC0; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_record_selected_transition_channel = 0x005881C0; // type:func guess
 // src: BEHAVIOUR identity matrix, a fixed position, spawns a contact effect group on the selected player, ends the job
 Job_SpawnEffectsOnPlayer = 0x00588310; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 set_flag28_only_for_scenario23 = 0x005883A0; // type:func guess
-// src: COMMUNITY unverified community label (confirmed)
-spawn_actor_linked_effects_at_transformed_offset_with_per_actor_timers_candidate = 0x005883E0; // type:func
+// src: BEHAVIOUR a job step: counts per-player timers down and spawns effect 0x1F on each player in the room
+Job_SpawnEffectOnRoomPlayers = 0x005883E0; // type:func
 // src: BEHAVIOUR picks one of eight delays; 0 ends the job without the flag; else counts down and sets the player flag
 Job_SetPlayerFlagAfterRandomDelay = 0x00588570; // type:func
 // src: COMMUNITY unverified community label (confirmed)
@@ -6701,8 +6701,8 @@ tick_actor_category_thirteen_binary_model_selection_sequence_candidate = 0x006CB
 Job_SpawnShotEffectAndLight = 0x006CBA20; // type:func
 // src: BEHAVIOUR waits for bit 0x8000 of event flag word 0, plays sound 0x38 once, ends
 Job_PlaySoundWhenFlagSet = 0x006CC560; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_alternate_actor_category_twenty_one_return_route_candidate = 0x006CC5D0; // type:func
+// src: BEHAVIOUR a job step that walks our player to the room's exit proxy and then to their destination
+Job_WalkPlayerOutOfRoom = 0x006CC5D0; // type:func
 // src: COMMUNITY unverified community label (high)
 tick_actor_6ffca0_saved_pose_primary = 0x006CC7C0; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -7905,6 +7905,8 @@ Thanatos_IsInStrikeFrames = 0x006C1150; // type:func
 Thanatos_Chase = 0x006C1530; // type:func
 // src: BEHAVIOUR function: The Thanatos's action of heading for the next room: runs the current step. (C name func_006C2B20; table 707AB0[8]; src/file1_only/game/enemies/thanatos/thanatos.c:252)
 Thanatos_GoToNextRoom = 0x006C2B20; // type:func
+// src: BEHAVIOUR moves a Thanatos onto a spot over set frames, turning to a heading; returns 1 when done
+Thanatos_SlideToSpot = 0x006C3270; // type:func
 // src: BEHAVIOUR function: The Thanatos's action of coming into a room: keeps it out of play and runs the current step. (C name func_006C3480; table 707AB0[9]; src/file1_only/game/enemies/thanatos/thanatos.c:344)
 Thanatos_ComeIntoRoom = 0x006C3480; // type:func
 // src: BEHAVIOUR function: Puts the Thanatos at the fixed place and heading where it comes into certain rooms. (C name func_006C3770; called by func_006C34C0; src/file1_only/game/enemies/thanatos/thanatos.c:353)
@@ -8375,6 +8377,8 @@ CodeEntry_WriteCellsWithLetters = 0x00586E40; // type:func guess
 Job_RunKind1ZoneForLocalPlayer = 0x00588680; // type:func guess
 // src: BEHAVIOUR is_session_offline() == 1 and a part set: the offline table, else the normal one
 Char_RunHandlerForType = 0x006C7740; // type:func guess
+// src: BEHAVIOUR a job step that raises event flags 0xA0 to 0xA2 as a room counter runs down, with sounds
+Job_WatchRoomCounterAlarm = 0x006CC240; // type:func
 // src: BEHAVIOUR for each of five numbers spawns an effect at a table spot, plays sound 0xA5, ends
 Job_SpawnEffectListThenSound = 0x006CC440; // type:func guess
 // src: BEHAVIOUR draws the sprite table D_006FF560 and sets the render mode; draw_menu_page calls it for page 5

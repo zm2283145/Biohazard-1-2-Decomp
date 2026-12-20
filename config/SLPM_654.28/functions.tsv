@@ -86,7 +86,7 @@ game	00543F00	22	Plane_IsPointInFront	C
 game	00543F60	412	SoundSource_BoxContainsPoint	left	543F00
 game	005445D0	65	func_005445D0	C	543F60
 game	005446E0	33	dispatch_work_class_callback_through	C	
-game	00544770	122	initialize_work_owner_flags_from_random_masks_and_mutable_policy_table_candidate	left	5405F0 588E30
+game	00544770	122	Job_RollRoomPairFlags	C	5405F0 588E30
 game	00544960	72	Job_SpawnShotAndEffectsFromTables	C	552800 5AE470 588E30
 game	00544A80	77	Job_AskThenRecoverPlayer	C	589B70 5400E0 574ED0 574C10 540CC0 574F30 62EBF0 588E30
 game	00544BC0	291	tick_work_four_digit_flag_selected_code_confirmation_candidate	left	58EBC0 58EB70 5400E0 574ED0 586E40 574C10 574F30 574C00 574D30 586C80 5403E0 540CC0 588E30
@@ -857,14 +857,14 @@ game	005872A0	81	Job_StandPlayerThenSetFlag	C	540CC0 5403E0 588E30
 game	005873F0	113	tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate	left	589C20 540CC0 574ED0 574C10 574F30 5405F0 588E30
 game	005875C0	105	tick_message_with_optional_notification	C	589B70 58EB70 540CC0 574ED0 574C10 574F30 5400E0 588E30
 game	00587770	115	Job_StepRoom18VisitGate	C	634640 588E30 64E600 64EC30 5403E0 5405F0
-game	00587940	177	tick_channel_one_transition_message_and_flag_cleanup_sequence_candidate	left	589B70 588A00 64E600 64EC30 58EB70 574ED0 574C10 540CC0 574F30 5403E0 5405F0 588E30
-game	00587C10	144	tick_item135_admission_channel_two_prompt_and_delayed_consumption_candidate	left	589C20 5400E0 5889D0 540CC0 64E600 64EC30 574ED0 574C10 574F30 5403E0 5842A0 588E30
+game	00587940	177	Job_OfferClaimedChoice	C	589B70 588A00 64E600 64EC30 58EB70 574ED0 574C10 540CC0 574F30 5403E0 5405F0 588E30
+game	00587C10	144	Job_OfferItem135Use	C	589C20 5400E0 5889D0 540CC0 64E600 64EC30 574ED0 574C10 574F30 5403E0 5842A0 588E30
 game	00587E50	89	tick_message64_then_flag60	C	589C20 540CC0 574ED0 574C10 574F30 5403E0 5400E0 588E30
-game	00587FC0	126	seed_visit_threshold_random_flag_choices_and_player_permutation_candidate	left	5405F0 5403E0 588E30
+game	00587FC0	126	Job_RollRandomScenarioChoices	C	5405F0 5403E0 588E30
 game	005881C0	83	tick_record_selected_transition_channel	C	589C20 540CC0 64E600 64EC30 5405F0 588E30
 game	00588310	34	Job_SpawnEffectsOnPlayer	C	5ACD50 588E30
 game	005883A0	16	set_flag28_only_for_scenario23	C	5403E0
-game	005883E0	100	spawn_actor_linked_effects_at_transformed_offset_with_per_actor_timers_candidate	left	620DA0
+game	005883E0	100	Job_SpawnEffectOnRoomPlayers	left	620DA0
 game	00588570	44	Job_SetPlayerFlagAfterRandomDelay	C	588E30 5405F0
 game	00588620	21	consume_inventory_content34C2	C	5842A0 588E30
 game	00588680	35	Job_RunKind1ZoneForLocalPlayer	C	551950 5910F0 588E30
@@ -4377,7 +4377,7 @@ game	006C2B20	7	Thanatos_GoToNextRoom	C
 game	006C2B40	263	Thanatos_WalkToDoorStep	C	60E5B0 6C4410 551550 602CF0 6055F0 6C4300 55C4B0 55C030 6035C0 6C4730 6C0950 605690
 game	006C2F60	147	Thanatos_OpenAndCrossDoor	C	551C20 6C4300 683590 55C030 5405F0 5519C0 6C4410 6C31B0 6C3270
 game	006C31B0	48	func_006C31B0	C	6A1ED0 6A1FE0 5CD370 576820
-game	006C3270	129	func_006C3270	left	
+game	006C3270	129	Thanatos_SlideToSpot	C	
 game	006C3480	15	Thanatos_ComeIntoRoom	C	
 game	006C34C0	172	Thanatos_StepDoorBreakthrough	C	5405F0 551590 551C20 6C4300 683590 6C3770 55C030 6C4410 6050D0
 game	006C3770	115	Thanatos_PlaceAtRoomEntry	C	551590
@@ -4445,11 +4445,11 @@ game	006CB420	381	tick_actor_category_thirteen_binary_model_selection_sequence_c
 game	006CBA20	59	Job_SpawnShotEffectAndLight	C	552800 620DA0 6804C0 588E30
 game	006CBB10	251	func_006CBB10	left	58EB70 540CC0 543800 551690 58EBC0 5405F0 5400E0 588E30 589C90
 game	006CBF00	208	func_006CBF00	left	5C6330 5C63D0 5405F0 5403E0 588E30
-game	006CC240	126	func_006CC240	left	5403E0 588E30
+game	006CC240	126	Job_WatchRoomCounterAlarm	C	5403E0 588E30
 game	006CC440	35	Job_SpawnEffectListThenSound	C	5AE290 588E30
 game	006CC4D0	36	spawn_job_effects	C	5AE310 588E30
 game	006CC560	26	Job_PlaySoundWhenFlagSet	C	588E30
-game	006CC5D0	122	tick_alternate_actor_category_twenty_one_return_route_candidate	left	551950 540CC0 5AC010 637BD0 588E30
+game	006CC5D0	122	Job_WalkPlayerOutOfRoom	C	551950 540CC0 5AC010 637BD0 588E30
 game	006CC7C0	51	tick_actor_6ffca0_saved_pose_primary	C	579A40 576690
 game	006CC890	75	init_admitted_actor_state	C	6CCC80
 game	006CC9C0	7	Enemy60_Move	C	

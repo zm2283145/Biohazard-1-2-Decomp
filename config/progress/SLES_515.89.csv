@@ -84,7 +84,7 @@ address,size,name,source
 0x530010,1648,,
 0x530680,260,func_005445D0,src/game/not_sorted_yet/task_pool_room_sound_and_camera_control.c
 0x530790,144,,
-0x530820,496,,
+0x530820,488,Job_RollRoomPairFlags,src/game/player/recovery_prompt_f1.c
 0x530a10,304,Job_SpawnShotAndEffectsFromTables,src/game/not_sorted_yet/not_sorted_yet_27_f1.c
 0x530b40,308,Job_AskThenRecoverPlayer,src/game/player/recovery_prompt_f1.c
 0x530c80,1168,,
@@ -851,9 +851,9 @@ address,size,name,source
 0x573aa0,420,tick_message_with_optional_notification,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x573c50,460,Job_StepRoom18VisitGate,src/game/not_sorted_yet/job_step_room18visit_gate.c
 0x573e20,720,,
-0x5740f0,576,,
+0x5740f0,576,Job_OfferItem135Use,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x574330,356,tick_message64_then_flag60,src/game/not_sorted_yet/not_sorted_yet_13.c
-0x5744a0,512,,
+0x5744a0,512,Job_RollRandomScenarioChoices,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5746a0,332,tick_record_selected_transition_channel,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5747f0,136,Job_SpawnEffectsOnPlayer,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x574880,64,set_flag28_only_for_scenario23,src/game/not_sorted_yet/not_sorted_yet.c
@@ -4181,7 +4181,7 @@ address,size,name,source
 0x6a0a80,236,Job_SpawnShotEffectAndLight,src/game/not_sorted_yet/not_sorted_yet_38_f1.c
 0x6a0b70,1024,,
 0x6a0f70,832,,
-0x6a12b0,512,,
+0x6a12b0,504,Job_WatchRoomCounterAlarm,src/game/not_sorted_yet/not_sorted_yet_32_f1.c
 0x6a14b0,144,,
 0x6a1540,152,spawn_job_effects,src/game/not_sorted_yet/not_sorted_yet_22.c
 0x6a15e0,104,Job_PlaySoundWhenFlagSet,src/game/not_sorted_yet/not_sorted_yet_29_f1.c

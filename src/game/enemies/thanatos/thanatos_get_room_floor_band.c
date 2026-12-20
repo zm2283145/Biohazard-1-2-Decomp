@@ -211,6 +211,6 @@ void Thanatos_OpenAndCrossDoor(Thing *t) {
         }
         break;
     }
-    func_006C3270(t, &v->saved, v->savedYaw, 0x28);
+    Thanatos_SlideToSpot(t, &v->saved, v->savedYaw, 0x28);
 }
 #endif
