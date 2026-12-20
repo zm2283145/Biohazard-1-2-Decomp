@@ -163,7 +163,8 @@ counts only if the helper is placed and linked from that same object.
 
 For US File 1 the rebuild also defines `VERSION_F1_US`. The US network front-end record
 has 8 more bytes after offset 0x457 and 0x50 more before 0xF0A (`include/netwk_front.h`).
-Only the regional rebuild uses this define, so the Japanese objects do not change.
+PAL File 1 rebuilds define `VERSION_F1_PAL` the same way. Only the regional rebuild uses
+these defines, so the Japanese objects do not change.
 
 For a field with only one caller, the verifier checks selected offsets in the enemy, options,
 game state and scene flag records. The record base and a second member must each have one
@@ -180,9 +181,10 @@ Japanese File 1 and pass the final PAL link.
 
 File 1 PAL also has a distinct player array. The room count script advances 0x10F0 bytes
 per character. Relative to Japan, the character ID and status move by 0x18 and the item in
-hand by 0x10. The verifier tries this layout on File 1 gameplay files that refer to the
-array. Both views of the player structure have compile-time offset checks. The same
-whole-file placement rules apply, and the NPC layout stays unchanged.
+hand by 0x10. The verifier tries this layout (`VERSION_F1_PAL`) on every File 1 gameplay
+file, and `region_objects.py` uses it in the PAL rebuild of the other modules, such as the
+computer partner's code in SINGLE.BIN. Both views of the player structure have
+compile-time offset checks. The same whole-file placement rules apply, and the NPC layout stays unchanged.
 
 Both tools accept individual release IDs. Without arguments, `us_gameplay.py` builds the
 three US versions and `region_objects.py` checks all five regional versions.

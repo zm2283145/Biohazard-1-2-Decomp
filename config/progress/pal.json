@@ -1,7 +1,7 @@
 {
   "inputs": "28ff1b08dac25a4841256048b64d840b386dc0de62f2677b896e4aeabcb3f347",
   "tools": {
-    "us_gameplay.py": "d0979f9adda5bf62fed2b62ee3da98a80059b4509195dfa859655e4e31fb08ee",
+    "us_gameplay.py": "d8785f0da7ea984a54bcb1b40eb083e2f798cc7208ea4a594811243b2f1132d9",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,14 +9,34 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "3956ebdeb7a3630d274575b4775b62eb267cc95bfaf27c43da03c7a08ebe9a00",
-    "objects": "681c8c0ae3f7375e4a615b154f80f22562bae94f92d4ddff0788bf8c651bd58c",
-    "report": "69b1facc62b3ee1cbd427481f67a0ef5ad0579af3672b43ce70aba06fc663e10",
+    "audit": "edc676cf745d0a8d7fb65de11d0f7bf3596dd2407504f141512d692cc53bf543",
+    "objects": "29421d173e976d02c0c881ef1c495c118438a09965299827db8ac4dfc378c451",
+    "report": "12aa77621f5e2ffad53c21627b1ea3ed0b9c6a0fb5129d84633644bedd603435",
     "tables": [
+      {
+        "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
+        "address": 7291056,
+        "size": 24
+      },
+      {
+        "name": "enter_character_specific_secondary_action_fourteen_to_twentyseven",
+        "address": 7291280,
+        "size": 32
+      },
       {
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
         "address": 7291376,
         "size": 32
+      },
+      {
+        "name": "dispatch_actor_ce_effect",
+        "address": 7291904,
+        "size": 44
+      },
+      {
+        "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
+        "address": 7291984,
+        "size": 24
       },
       {
         "name": "RegisLicker_TripleSlash",
@@ -34,6 +54,16 @@
         "size": 24
       },
       {
+        "name": "tick_four_decimal_digit_code_menu",
+        "address": 7292720,
+        "size": 28
+      },
+      {
+        "name": "tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate",
+        "address": 7293088,
+        "size": 24
+      },
+      {
         "name": "RoomCam_SetUp",
         "address": 7293280,
         "size": 40
@@ -46,6 +76,21 @@
       {
         "name": "Leechman_GrabMotion19",
         "address": 7293760,
+        "size": 24
+      },
+      {
+        "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
+        "address": 7294928,
+        "size": 48
+      },
+      {
+        "name": "condition_compare_enabled_other_actor_count_in_local_actor_room_candidate",
+        "address": 7295184,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_active_other_actor",
+        "address": 7295216,
         "size": 24
       },
       {
@@ -69,8 +114,33 @@
         "size": 24
       },
       {
+        "name": "TalkCond_PartnerHealth",
+        "address": 7295376,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d28",
+        "address": 7295536,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_actor_unsigned_d2c",
+        "address": 7295568,
+        "size": 24
+      },
+      {
         "name": "condition_compare_global_byte_four_b_ae",
         "address": 7295600,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_any_other_enabled_same_room_actor_distance_against_eight_hundred_candidate",
+        "address": 7295664,
+        "size": 24
+      },
+      {
+        "name": "condition_compare_any_other_enabled_same_room_actor_distance_against_two_hundred_candidate",
+        "address": 7295696,
         "size": 24
       },
       {
@@ -79,9 +149,74 @@
         "size": 24
       },
       {
+        "name": "condition_compare_actor_signed_dcc_word",
+        "address": 7295856,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_CharacterNear",
+        "address": 7295888,
+        "size": 24
+      },
+      {
         "name": "Enemy30_SetStepTimers",
         "address": 7297264,
         "size": 32
+      },
+      {
+        "name": "route_related_actor_release",
+        "address": 7297888,
+        "size": 36
+      },
+      {
+        "name": "align_state64_play_two_descriptors_turn",
+        "address": 7298128,
+        "size": 28
+      },
+      {
+        "name": "play_visual36_descriptors125_126",
+        "address": 7298160,
+        "size": 24
+      },
+      {
+        "name": "actor_action_two_state17_frame40",
+        "address": 7298192,
+        "size": 24
+      },
+      {
+        "name": "Char_Recover",
+        "address": 7299280,
+        "size": 40
+      },
+      {
+        "name": "request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate",
+        "address": 7299456,
+        "size": 24
+      },
+      {
+        "name": "Char_StartWalkMotion",
+        "address": 7299648,
+        "size": 24
+      },
+      {
+        "name": "Char_StepWalk",
+        "address": 7299680,
+        "size": 24
+      },
+      {
+        "name": "Char_StepRun",
+        "address": 7299712,
+        "size": 24
+      },
+      {
+        "name": "actor_action_one_state5a_halfturn",
+        "address": 7299952,
+        "size": 24
+      },
+      {
+        "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
+        "address": 7300320,
+        "size": 28
       },
       {
         "name": "Scr_IfItemCount",
@@ -130,7 +265,7 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "cfb3c1a25d287c3b7674063b1ba09b3d377d8da1ea6a118f6e335416b77179af",
-    "objects": "c5fc3111cd6ce4e06c24da1939bd4ab9958c03394aaed7558b8182620705b9e0",
+    "objects": "771757042ad343e9e972112962077e5996869d5900ef67bebfb7c1317dd8d860",
     "report": "4f9b7d1b0c9b93801cc5574b867da5ce6bd04c0d8fa28c351c2368461e286731",
     "tables": [
       {

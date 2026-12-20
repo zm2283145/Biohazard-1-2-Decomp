@@ -31,8 +31,6 @@ from region_progress import REGIONS, game_starts, gameplay_tools, inventory
 
 OUT = ROOT / "build/us"
 US = REGIONS["US"]
-PAL_GAMEPLAY = ("src/game/enemies/", "src/game/scripts/", "src/game/rooms/", "src/game/items/",
-                "src/game/scenarios/")
 
 
 def verified_source(row):
@@ -113,11 +111,6 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=()):
     for source, names in sorted(files.items()):
         if pal_sources and source not in pal_sources:
             continue
-        if pal_actors:
-            if not source.startswith(PAL_GAMEPLAY):
-                continue
-            if source != "src/game/enemies/leechman/leechman_6_f1.c" and "gPlayers" not in (ROOT / source).read_text():
-                continue
         cc, flags = build.compiler_for(ROOT / source, game)
         # The regional overlays use absolute loads for small globals that the JP
         # compiler addresses through GP, including the enemy route motion IDs.
@@ -990,7 +983,7 @@ def file1_pal(functions, later, actors, overlay, base, size):
     # SLES_515.89 uses the later layout in parts of GAME.BIN (e.g. Enemy.sceneFlag at 0xBC1).
     # Try only the very same C functions already verified in File 1. Never mix objects within
     # a file. Recheck all placements together before corroborating relocations and linking.
-    eligible = {(f.source, f.name) for f in functions if f.source.startswith(PAL_GAMEPLAY)}
+    eligible = {(f.source, f.name) for f in functions}
     for variants in (later, actors):
         shared = [f for f in variants if (f.source, f.name) in eligible]
         chosen = pal_layouts(find_placements(functions, overlay, base, size),
