@@ -203,9 +203,10 @@ player's fields and move with them: the PAL NPC pool advances by 0x1180 and keep
 at 0xFC4.
 
 Some File 1 code reaches enemy fields through `VER(f1, f2)` offsets instead of the record.
-For PAL File 1 the verifier also builds each such file with `PAL_ENEMY_VER`, which moves
-every `VER` value between 0xB1C and 0xD90 by 0x18. A file keeps this third build only
-under the same whole-file rule.
+Enemy types often do this in their own header. For PAL File 1 the verifier therefore also
+builds every gameplay file with `PAL_ENEMY_VER`, which moves every `VER` value between
+0xB1C and 0xD90 by 0x18. A file keeps this third build only under the same whole-file
+rule, and a file that does not compile this way keeps its other builds.
 
 Both tools accept individual release IDs. Without arguments, `us_gameplay.py` builds the
 three US versions and `region_objects.py` checks all five regional versions.

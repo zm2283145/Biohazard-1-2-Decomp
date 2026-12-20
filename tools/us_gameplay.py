@@ -113,8 +113,6 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
     for source, names in sorted(files.items()):
         if pal_sources and source not in pal_sources:
             continue
-        if pal_enemy_ver and "VER(" not in (ROOT / source).read_text():
-            continue
         cc, flags = build.compiler_for(ROOT / source, game)
         # The regional overlays use absolute loads for small globals that the JP
         # compiler addresses through GP, including the enemy route motion IDs.
