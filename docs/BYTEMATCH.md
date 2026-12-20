@@ -127,6 +127,18 @@ an exact body with no relocations that occurs only once. Repeated bodies or bodi
 relocations need two distinct callers for this check. Conflicting names, overlapping ranges
 and unsupported relocations stay uncredited.
 
+A repeated or short body can also be placed by the order of the Japanese overlay. Its two
+nearest Japanese neighbours must already be placed, and the body must fit at exactly one
+entry point between their regional copies. That entry point must lie at the same distance
+from one of the neighbours as in Japan. Two functions claiming one address are both dropped.
+
+A reference with only one caller can also be confirmed from the discs' own bytes. For a data
+label, a run of 8 to 64 Japanese bytes at or just before the label must occur once in that
+Japanese image and once in the regional one, at exactly the referenced address. Zero runs
+and fills are skipped. A main executable function needs its whole shape, ignoring jump and
+address bits, to be unique on both discs. A gameplay callee needs a unique head of at least
+32 bytes at an entry point. These checks give an address only and earn no credit.
+
 For a field with only one caller, the verifier checks selected offsets in the enemy, options,
 game state and scene flag records. The record base and a second member must each have one
 address supported by at least two other callers. Their spacing and the field offset must

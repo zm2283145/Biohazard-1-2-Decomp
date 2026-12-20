@@ -1,7 +1,7 @@
 {
   "inputs": "3a8635f7f08348d812939122679458a01fd9dfc9e546030357817698312d30ac",
   "tools": {
-    "us_gameplay.py": "a2b65a3ea4aca45bedc2913b0a49d88bb4977f7c550371fbdaf6dc0a415a2515",
+    "us_gameplay.py": "7881af36a201891d17ec5d5412149d8fa4a48ab26ce90cd8a1c7da450bc9eec4",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "0800b15115f11e6d3230d8b179de48ccbd81eb96f7ad936f9372c8e11c80d671",
-    "objects": "c988996ee5fd13755cc5cde4bac7a614970a25b33998e053051de41d3e11c690",
-    "report": "2ba8c292e43959e9b0a076402bdfa71b05f81d6e751d7b325b3aba4d7c10bb33",
+    "audit": "40bbcb5b1c8fa403cb366d3b909edcad56f39f9be37f8c51da47eb069db9a528",
+    "objects": "7bf9fccdac52a1e77e37fcdd436d099af253b1ea1ebccc39856f628eb4978a7e",
+    "report": "fc858e51b2d416236f853cf8e784ed7dd85c8a114eeb781cf74bb7c2818eac38",
     "tables": [
       {
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
@@ -79,6 +79,11 @@
         "size": 24
       },
       {
+        "name": "Enemy30_SetStepTimers",
+        "address": 7297264,
+        "size": 32
+      },
+      {
         "name": "Scr_IfItemCount",
         "address": 7300480,
         "size": 24
@@ -109,6 +114,11 @@
         "size": 24
       },
       {
+        "name": "GiantSpider_SetStepTimers",
+        "address": 7302448,
+        "size": 24
+      },
+      {
         "name": "append_sprite_blend_state",
         "address": 7308928,
         "size": 24
@@ -119,9 +129,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "cbece89e2d4389be321f74091e80a897a48480d1c3b0db7d019951a5933d0bec",
-    "objects": "05ab1ff54c2d353d7de9e5245aaefd53a8ae1b02ccecf22b3dc7ba1471f67f4f",
-    "report": "fdb5be8ba77d0381a72fa4561011a435848afe29879b9f9e9c5d83348296cd3f",
+    "audit": "856154f9658bbad185c2ce174e844d552863f60134e81a673aa71479d43d29e5",
+    "objects": "a1f35e8804dc34d88cf45b0886be7eca1477b399181450d6cfbb66d5362d3e5a",
+    "report": "ccbf002e64356c878bca8f5f464691cd96472d1004224d0952c9870e126d908f",
     "tables": [
       {
         "name": "func_007100D0",
@@ -154,14 +164,29 @@
         "size": 24
       },
       {
+        "name": "GammaHunter_CheckSavedPose",
+        "address": 8134496,
+        "size": 28
+      },
+      {
         "name": "RegisLicker_TripleSlash",
         "address": 8134560,
         "size": 24
       },
       {
+        "name": "Item_Combine",
+        "address": 8134640,
+        "size": 104
+      },
+      {
         "name": "func_0058A200",
         "address": 8134848,
         "size": 32
+      },
+      {
+        "name": "Enemy16_CheckSavedPose",
+        "address": 8134992,
+        "size": 28
       },
       {
         "name": "Npc_StepWay",
@@ -186,6 +211,11 @@
       {
         "name": "func_005B7E40",
         "address": 8136832,
+        "size": 28
+      },
+      {
+        "name": "TentacleTip_CheckSavedPose",
+        "address": 8136864,
         "size": 28
       },
       {
@@ -299,6 +329,16 @@
         "size": 72
       },
       {
+        "name": "Dog_CheckSavedPose",
+        "address": 8138736,
+        "size": 32
+      },
+      {
+        "name": "Type30_LeapAtTarget",
+        "address": 8138912,
+        "size": 24
+      },
+      {
         "name": "Enemy30_SetStepTimers",
         "address": 8138944,
         "size": 32
@@ -357,6 +397,11 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 8142400,
         "size": 28
+      },
+      {
+        "name": "Npc_DispatchCommandStep",
+        "address": 8142592,
+        "size": 32
       },
       {
         "name": "Scr_IfDifficulty",

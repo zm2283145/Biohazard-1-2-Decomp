@@ -1,7 +1,7 @@
 {
   "inputs": "3a8635f7f08348d812939122679458a01fd9dfc9e546030357817698312d30ac",
   "tools": {
-    "us_gameplay.py": "a2b65a3ea4aca45bedc2913b0a49d88bb4977f7c550371fbdaf6dc0a415a2515",
+    "us_gameplay.py": "7881af36a201891d17ec5d5412149d8fa4a48ab26ce90cd8a1c7da450bc9eec4",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "13746549788155214cb8206c245d4457f3af8492ce44711fb40fa6cfb61b6e4a",
-    "objects": "68bd3bd45470eec1d5502ad8f310cb15837249dcc4d48dbb9f480cc672f7a842",
-    "report": "caa8694186a2a0be6901541e16a508c1daaf78e56021785ba435bbbb34b90c09",
+    "audit": "3d396cc7823aeb58f674f3e7d1bead0cc1368d7f168d128f8624410d607e8273",
+    "objects": "ba439aa6c45559a321870c68b0867f082b714196d9832b4fdaf7faebda522960",
+    "report": "84148f9938edcf7dc658f9385081dfc1fa64882834c8adc820b75235d2a8faf2",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -47,6 +47,11 @@
         "name": "Job_RunDialLock",
         "address": 7594176,
         "size": 40
+      },
+      {
+        "name": "GammaHunter_CheckSavedPose",
+        "address": 7594336,
+        "size": 32
       },
       {
         "name": "RegisLicker_TripleSlash",
@@ -104,6 +109,11 @@
         "size": 24
       },
       {
+        "name": "Leechman_SetStepTimers",
+        "address": 7595696,
+        "size": 32
+      },
+      {
         "name": "admit_cached_steering_target_inside_five_hundred_and_update_distance_band",
         "address": 7595728,
         "size": 56
@@ -127,6 +137,11 @@
         "name": "TentacleTip_CheckSavedPose",
         "address": 7596512,
         "size": 36
+      },
+      {
+        "name": "Msg_ApplyActorCommand",
+        "address": 7596688,
+        "size": 28
       },
       {
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
@@ -244,6 +259,11 @@
         "size": 24
       },
       {
+        "name": "GamePhase_ChangeRoom",
+        "address": 7597984,
+        "size": 32
+      },
+      {
         "name": "Dog_LieDownAndTwitch",
         "address": 7600000,
         "size": 24
@@ -259,8 +279,18 @@
         "size": 60
       },
       {
+        "name": "Type30_LeapAtTarget",
+        "address": 7600192,
+        "size": 24
+      },
+      {
         "name": "Enemy30_SetStepTimers",
         "address": 7600224,
+        "size": 32
+      },
+      {
+        "name": "admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate",
+        "address": 7600256,
         "size": 32
       },
       {
@@ -299,6 +329,11 @@
         "size": 24
       },
       {
+        "name": "actor_action_two_state17_frame40",
+        "address": 7601152,
+        "size": 24
+      },
+      {
         "name": "Scissortail_SetStepTimers",
         "address": 7602016,
         "size": 76
@@ -312,6 +347,16 @@
         "name": "Char_Recover",
         "address": 7602240,
         "size": 40
+      },
+      {
+        "name": "request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate",
+        "address": 7602416,
+        "size": 24
+      },
+      {
+        "name": "Char_StartWalkMotion",
+        "address": 7602608,
+        "size": 24
       },
       {
         "name": "actor_action_one_states21_22_motion",
@@ -332,6 +377,16 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7603344,
         "size": 28
+      },
+      {
+        "name": "Npc_DispatchCommandStep",
+        "address": 7603488,
+        "size": 32
+      },
+      {
+        "name": "apply_auxiliary_actor_descriptor",
+        "address": 7603552,
+        "size": 36
       },
       {
         "name": "Scr_IfItemCount",
@@ -361,6 +416,11 @@
       {
         "name": "Zombie_ReadScriptCommand",
         "address": 7603824,
+        "size": 32
+      },
+      {
+        "name": "Zombie_RunScriptOp",
+        "address": 7603856,
         "size": 32
       },
       {
@@ -419,6 +479,11 @@
         "size": 92
       },
       {
+        "name": "tick_actor_sixteen_phase_fixed_position_command_script_candidate",
+        "address": 7604944,
+        "size": 64
+      },
+      {
         "name": "QueenLeech_StepJointSwing",
         "address": 7605136,
         "size": 24
@@ -449,6 +514,11 @@
         "size": 28
       },
       {
+        "name": "GiantSpider_SetStepTimers",
+        "address": 7605568,
+        "size": 24
+      },
+      {
         "name": "GiantSpider_CheckSavedPose",
         "address": 7605600,
         "size": 24
@@ -457,6 +527,11 @@
         "name": "append_sprite_blend_state",
         "address": 7611792,
         "size": 24
+      },
+      {
+        "name": "Thanatos_OpenAndCrossDoor",
+        "address": 7613360,
+        "size": 28
       },
       {
         "name": "Thanatos_StepDoorBreakthrough",
@@ -474,9 +549,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "a54409fd4631cdd7a7bfc9a9576a45b01610aced36cb090c1b1548f077c634dd",
-    "objects": "73c463420d2a63088ae02b771e3880951be80b22cf255be5e32c93dba98a8e02",
-    "report": "8320dc2ac06440eea87e567494037908e1cb8ae0f74032bffbd71b887ab3ed9b",
+    "audit": "18837dd9922dc9bb539cce960f68ee19e185b474a64a77bdc7f4f1b5e738a94c",
+    "objects": "ff4b14720bdb16333a1dd4f3da6f131aff10b686e37ea60e0997019f1bb062f4",
+    "report": "d869ce7768edd0ad29e4eb50f930c40047a5d02d8040a22a649ab1d99340faec",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -512,6 +587,11 @@
         "name": "Job_RunDialLock",
         "address": 7594944,
         "size": 40
+      },
+      {
+        "name": "GammaHunter_CheckSavedPose",
+        "address": 7595104,
+        "size": 32
       },
       {
         "name": "RegisLicker_TripleSlash",
@@ -569,6 +649,11 @@
         "size": 24
       },
       {
+        "name": "Leechman_SetStepTimers",
+        "address": 7596464,
+        "size": 32
+      },
+      {
         "name": "admit_cached_steering_target_inside_five_hundred_and_update_distance_band",
         "address": 7596496,
         "size": 56
@@ -592,6 +677,11 @@
         "name": "TentacleTip_CheckSavedPose",
         "address": 7597280,
         "size": 36
+      },
+      {
+        "name": "Msg_ApplyActorCommand",
+        "address": 7597456,
+        "size": 28
       },
       {
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
@@ -709,6 +799,11 @@
         "size": 24
       },
       {
+        "name": "GamePhase_ChangeRoom",
+        "address": 7598752,
+        "size": 32
+      },
+      {
         "name": "Dog_LieDownAndTwitch",
         "address": 7600768,
         "size": 24
@@ -724,8 +819,18 @@
         "size": 60
       },
       {
+        "name": "Type30_LeapAtTarget",
+        "address": 7600960,
+        "size": 24
+      },
+      {
         "name": "Enemy30_SetStepTimers",
         "address": 7600992,
+        "size": 32
+      },
+      {
+        "name": "admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate",
+        "address": 7601024,
         "size": 32
       },
       {
@@ -764,6 +869,11 @@
         "size": 24
       },
       {
+        "name": "actor_action_two_state17_frame40",
+        "address": 7601920,
+        "size": 24
+      },
+      {
         "name": "Scissortail_SetStepTimers",
         "address": 7602784,
         "size": 76
@@ -777,6 +887,16 @@
         "name": "Char_Recover",
         "address": 7603008,
         "size": 40
+      },
+      {
+        "name": "request_authority_actor_controller_vibration_pattern_from_selector_or_resource_candidate",
+        "address": 7603184,
+        "size": 24
+      },
+      {
+        "name": "Char_StartWalkMotion",
+        "address": 7603376,
+        "size": 24
       },
       {
         "name": "actor_action_one_states21_22_motion",
@@ -797,6 +917,16 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 7604112,
         "size": 28
+      },
+      {
+        "name": "Npc_DispatchCommandStep",
+        "address": 7604256,
+        "size": 32
+      },
+      {
+        "name": "apply_auxiliary_actor_descriptor",
+        "address": 7604320,
+        "size": 36
       },
       {
         "name": "Scr_IfItemCount",
@@ -826,6 +956,11 @@
       {
         "name": "Zombie_ReadScriptCommand",
         "address": 7604592,
+        "size": 32
+      },
+      {
+        "name": "Zombie_RunScriptOp",
+        "address": 7604624,
         "size": 32
       },
       {
@@ -884,6 +1019,11 @@
         "size": 92
       },
       {
+        "name": "tick_actor_sixteen_phase_fixed_position_command_script_candidate",
+        "address": 7605712,
+        "size": 64
+      },
+      {
         "name": "QueenLeech_StepJointSwing",
         "address": 7605904,
         "size": 24
@@ -914,6 +1054,11 @@
         "size": 28
       },
       {
+        "name": "GiantSpider_SetStepTimers",
+        "address": 7606336,
+        "size": 24
+      },
+      {
         "name": "GiantSpider_CheckSavedPose",
         "address": 7606368,
         "size": 24
@@ -922,6 +1067,11 @@
         "name": "append_sprite_blend_state",
         "address": 7612560,
         "size": 24
+      },
+      {
+        "name": "Thanatos_OpenAndCrossDoor",
+        "address": 7614128,
+        "size": 28
       },
       {
         "name": "Thanatos_StepDoorBreakthrough",
@@ -939,9 +1089,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "8fef418768c1fa23dc572b843a97d92020eee95565c466013659db1aeb58175b",
-    "objects": "6b88e0a3284a6a60241fa36206217dd05fcbbc5c1880ed865468109e95625a1a",
-    "report": "f5f75c77423c3162e3758712ac49f75a8acfa1428d3db7ac74363e57b71a0410",
+    "audit": "239f1056d7810f96a54a23334175aa9a7f38ed206899350e700172a47bbb5798",
+    "objects": "64168e399a08dac432598e08799229e7baa07adcc172974d8896359e11e6f7ee",
+    "report": "a0eabea38b080489e7ebe87efa9c6dfef9a3f2f17d759685c53b47c8bdd6bc31",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -969,6 +1119,11 @@
         "size": 24
       },
       {
+        "name": "GammaHunter_CheckSavedPose",
+        "address": 7997008,
+        "size": 28
+      },
+      {
         "name": "RegisLicker_TripleSlash",
         "address": 7997072,
         "size": 24
@@ -987,6 +1142,11 @@
         "name": "func_0058A200",
         "address": 7997360,
         "size": 32
+      },
+      {
+        "name": "Enemy16_CheckSavedPose",
+        "address": 7997504,
+        "size": 28
       },
       {
         "name": "Npc_StepWay",
@@ -1021,6 +1181,11 @@
       {
         "name": "func_005B7E40",
         "address": 7999408,
+        "size": 28
+      },
+      {
+        "name": "TentacleTip_CheckSavedPose",
+        "address": 7999440,
         "size": 28
       },
       {
@@ -1134,6 +1299,16 @@
         "size": 72
       },
       {
+        "name": "Dog_CheckSavedPose",
+        "address": 8002000,
+        "size": 32
+      },
+      {
+        "name": "Type30_LeapAtTarget",
+        "address": 8002176,
+        "size": 24
+      },
+      {
         "name": "Enemy30_SetStepTimers",
         "address": 8002208,
         "size": 32
@@ -1174,6 +1349,11 @@
         "size": 40
       },
       {
+        "name": "Char_StartWalkMotion",
+        "address": 8005520,
+        "size": 24
+      },
+      {
         "name": "actor_action_one_states21_22_motion",
         "address": 8005648,
         "size": 24
@@ -1192,6 +1372,11 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 8006688,
         "size": 28
+      },
+      {
+        "name": "Npc_DispatchCommandStep",
+        "address": 8006880,
+        "size": 32
       },
       {
         "name": "Scr_IfItemCount",

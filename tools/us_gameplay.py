@@ -87,6 +87,8 @@ class Function:
     local: set
     table_relocations: tuple = ()
     ro_symbols: tuple = ()
+    game: str = ""
+    jp_address: int = 0
 
 
 def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=()):
@@ -100,6 +102,7 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=()):
         raise ValueError(f"{elf}: JP progress digest changed")
     rows = bytematch.staged_rows(path, game)["game"]
     files = defaultdict(set)
+    japanese = {row["name"]: row["address"] for row in rows}
     for row in rows:
         if verified_source(row):
             files[row["source"]].add(row["name"])
@@ -157,7 +160,8 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=()):
             data = mwo_sections.section_bytes(obj, table) if table in sections else b""
             if data and sorted(rels[table]) != [(i, "R_MIPS_32", name) for i in range(0, len(data), 4)]:
                 continue
-            yield Function(name, source, obj, code, rels[text], data, local)
+            yield Function(name, source, obj, code, rels[text], data, local,
+                           game=game, jp_address=japanese[name])
 
 
 def shape(code):
@@ -480,7 +484,93 @@ def field_addresses(game, uses, symbols):
                 yield name, target
 
 
-def retail_evidence(game, overlay, load, size, uses):
+def elf_image(raw):
+    """The loaded bytes of a PS2 executable's first program segment and its address."""
+    phoff, = struct.unpack_from("<I", raw, 28)
+    offset, vram, _, length = struct.unpack_from("<4I", raw, phoff + 4)
+    return raw[offset:offset + length], vram
+
+
+def fingerprints(game, jp, jp_main, overlay, load, size, us_main, uses, symbols, rows):
+    """Locate lone references by content that occurs exactly once on both discs.
+
+    A data label is confirmed when the Japanese bytes at its address, or just before it,
+    form a pattern that is unique in the Japanese image and unique in the regional one at
+    exactly the referenced address. A main-executable function needs its whole shape to be
+    unique on both discs; a gameplay callee needs a unique head of at least 32 bytes at an
+    entry point. Only addresses come from this. No function earns credit by it.
+    """
+    jload, jsize = struct.unpack_from("<II", jp, 8)
+    jp_text, us_text = jp[64:64 + jsize], overlay[64:64 + size]
+    jp_shape, us_shape = address_shape(jp_text), address_shape(us_text)
+    starts = game_starts(load + 64, us_text)
+    jm, jvram = elf_image(jp_main)
+    um, uvram = elf_image(us_main)
+    jm_shape, um_shape = address_shape(jm[:len(jm) & ~3]), address_shape(um[:len(um) & ~3])
+    jp_blobs = [(jp[64 + jsize:], jload + 64 + jsize), (jm, jvram)]
+    us_blobs = [(overlay[64 + size:], load + 64 + size), (um, uvram)]
+
+    def blob(address, blobs):
+        return next(((b, a) for b, a in blobs if a <= address < a + len(b)), (None, None))
+
+    def unique_head(sig, j, u, jshape, ushape):
+        return jshape.count(sig) == 1 and ushape.find(sig) == u and ushape.count(sig) == 1
+
+    for name, seen in list(uses.items()):
+        if len(seen) != 1:
+            continue
+        (target, refs), = seen.items()
+        if len(refs) >= 2:
+            continue
+        row = rows.get(name)
+        if row is not None and row["module"] == "game":
+            j, u, n = row["address"] - jload - 64, target - load - 64, row["size"]
+            if 0 <= u < size and target in starts:
+                for w in (32, 48, 64, 96, 128):
+                    sig = jp_shape[j:j + min(w, n)]
+                    if len(sig) < 32 or len(set(sig)) < 8:
+                        break
+                    if jp_shape.count(sig) == 1:
+                        if unique_head(sig, j, u, jp_shape, us_shape):
+                            yield name, target
+                        break
+                    if w >= n:
+                        break
+            continue
+        if row is not None and row["module"] == "main":
+            j, u, n = row["address"] - jvram, target - uvram, row["size"]
+            sig = jm_shape[j:j + n]
+            if (n >= 24 and len(sig) == n and j % 4 == 0 and 0 <= u and u % 4 == 0
+                    and unique_head(sig, j, u, jm_shape, um_shape)):
+                yield name, target
+            continue
+        if row is not None:
+            continue
+        source = symbols.get(name)
+        if source is None and game == "f1" and (m := re.fullmatch(r"D_([0-9A-F]{6,8})", name)):
+            source = int(m.group(1), 16)
+        if source is None:
+            continue
+        jb, ja = blob(source, jp_blobs)
+        ub, ua = blob(target, us_blobs)
+        if jb is None or ub is None:
+            continue
+        for back, w in ((back, w) for back in (0, 4, 8, 16) for w in (8, 12, 16, 24, 32, 48, 64)):
+            s, t = source - ja - back, target - ua - back
+            if s < 0 or t < 0 or s + w > len(jb):
+                continue
+            pattern = jb[s:s + w]
+            # Zero runs, fills and single repeated floats are not distinctive.
+            if len(set(pattern)) < 4 or jb.count(pattern) != 1:
+                continue
+            pos = ub.find(pattern)
+            if pos >= 0 and ub.rfind(pattern) == pos:
+                if pos == t:
+                    yield name, target
+                break
+
+
+def retail_evidence(game, overlay, load, size, uses, us_main=None):
     """Find independent addresses for unlinked calls and tables. No donor bytes enter the link."""
     spec = build.VERSIONS[game]
     elf = spec["elf"]
@@ -596,6 +686,11 @@ def retail_evidence(game, overlay, load, size, uses):
             # Only callback tables require word alignment. A static record can start with an s16.
             if addr in seen and (len(pattern) == 64 or addr % 4 == 0):
                 yield name, addr
+
+    if us_main is not None:
+        staged = bytematch.staged_rows(ROOT / "config/progress" / (elf + ".csv"), game)
+        every = {r["name"]: r for module in ("main", "game") for r in staged[module]}
+        yield from fingerprints(game, jp, main, overlay, load, size, us_main, uses, symbols, every)
 
     if game == "f1":
         yield from leechman_offsets(jp, jload, jsize, unique)
@@ -790,11 +885,71 @@ def link(directory, overlay, load, size, selected, header=64):
             raise ValueError(f"missing linked section: {section}")
 
 
-def find_placements(functions, overlay, base, size):
+def neighbour_placements(functions, placed, overlay, base, size, game):
+    """Place repeated or short bodies by the order of the Japanese overlay.
+
+    The candidate must be the only entry point between the regional copies of its
+    nearest placed Japanese neighbours where the body fits, and lie at the same
+    distance as in Japan from one of them. Every bit outside relocations must agree.
+    """
+    text = overlay[64:64 + size]
+    keys = shape(text)
+    index = defaultdict(list)
+    for i in range(0, len(keys) - 31, 16):
+        index[keys[i:i + 32]].append(i)
+    pointers = {word for word, in struct.iter_unpack("<I", overlay[64 + size:])}
+    starts = sorted(game_starts(base, text))
+    pointers.update(starts)
+    have = {f.name for _, f, _ in placed}
+    anchors = sorted((f.jp_address, start, start + len(f.code)) for start, f, _ in placed if f.game == game)
+    japanese = [a for a, _, _ in anchors]
+    for f in functions:
+        n = len(f.code)
+        if f.name in have or f.game != game or n < 8:
+            continue
+        i = bisect_right(japanese, f.jp_address)
+        if i == 0 or i >= len(anchors) or japanese[i - 1] == f.jp_address:
+            continue
+        (prev_jp, prev_us, prev_end), (next_jp, next_us, _) = anchors[i - 1], anchors[i]
+        if n < 32:
+            offsets = [s - base for s in starts[bisect_right(starts, prev_end - 1):bisect_right(starts, next_us - 1)]]
+        else:
+            offsets = index.get(shape(f.code[:32]), [])
+        places = []
+        for offset in offsets:
+            start = base + offset
+            if not prev_end <= start or start + n > next_us or start not in pointers:
+                continue
+            refs = references(f, text[offset:offset + n])
+            if refs is not None and table_matches(f, start, refs, overlay, base, size):
+                places.append((start, refs))
+        if len(places) != 1:
+            continue
+        start, refs = places[0]
+        if start - prev_us == f.jp_address - prev_jp or next_us - start == next_jp - f.jp_address:
+            yield start, f, refs
+
+
+def find_placements(functions, overlay, base, size, game=None):
     text = overlay[64:64 + size]
     found = list(locate(functions, overlay, base, size))
     extra = called_placements(functions, found, base, text, game_starts(base, text), 16)
-    return sorted(found + list(extra), key=lambda p: p[0])
+    found = sorted(found + list(extra), key=lambda p: p[0])
+    while game:
+        more = list(neighbour_placements(functions, found, overlay, base, size, game))
+        claims = defaultdict(int)
+        for start, _, _ in more:
+            claims[start] += 1
+        more = [p for p in more if claims[p[0]] == 1]
+        if not more:
+            break
+        found = sorted(found + more, key=lambda p: p[0])
+        end = 0
+        for start, f, _ in found:
+            if start < end:
+                raise ValueError(f"overlapping placement of {f.name} at {start:#x}")
+            end = start + len(f.code)
+    return found
 
 
 def pal_layouts(early, late):
@@ -838,8 +993,12 @@ def verify(version, functions, inputs, later=(), actors=()):
     base = load + 64
     if version == "SLES_515.89":
         functions = file1_pal(functions, later, actors, overlay, base, size)
-    placements = find_placements(functions, overlay, base, size)
-    evidence = partial(retail_evidence, spec["game"], overlay, load, size)
+    placements = find_placements(functions, overlay, base, size, spec["game"])
+    main_path, = (p for p in spec["files"] if "/" not in p)
+    us_main = (ROOT / "orig" / version / main_path).read_bytes()
+    if hashlib.sha1(us_main).hexdigest() != spec["files"][main_path]:
+        raise ValueError(f"{version}: wrong main executable")
+    evidence = partial(retail_evidence, spec["game"], overlay, load, size, us_main=us_main)
     selected = list(corroborate(placements, evidence))
     # A static helper cannot resolve to a linker-script symbol. If a helper
     # remains in retail, retain the callers that require its original object too.
