@@ -1564,7 +1564,7 @@ address,size,name,source
 0x61a590,112,OnlineStart_SendPlayerInfo,src/game/game_flow/room_change/game_phases.c
 0x61a600,112,,
 0x61a670,688,,
-0x61a920,96,,
+0x61a920,92,ErrorPicture_Load,src/game/game_flow/room_change/screen_pictures.c
 0x61a980,40,ErrorPicture_Release,src/game/game_flow/room_change/results_f2.c
 0x61a9b0,176,,
 0x61aa60,1712,,

@@ -1,7 +1,7 @@
 {
   "inputs": "3a8635f7f08348d812939122679458a01fd9dfc9e546030357817698312d30ac",
   "tools": {
-    "us_gameplay.py": "7881af36a201891d17ec5d5412149d8fa4a48ab26ce90cd8a1c7da450bc9eec4",
+    "us_gameplay.py": "8cdbdf09330d3bceecf3d904ce28f1cc629c041e66f801d0454596610b2a6a32",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "3d396cc7823aeb58f674f3e7d1bead0cc1368d7f168d128f8624410d607e8273",
-    "objects": "ba439aa6c45559a321870c68b0867f082b714196d9832b4fdaf7faebda522960",
-    "report": "84148f9938edcf7dc658f9385081dfc1fa64882834c8adc820b75235d2a8faf2",
+    "audit": "58dee23fdbcc5b5d46a91683d23586c3eb62247e070a971c69be763b56daaca8",
+    "objects": "f4d020ec8310b9a6c600622213dda5757d25a9833f5e178ff329b5b8a004bad6",
+    "report": "cd641d2cd90f47f62cabf2b0eff088ab00b6c9ba7016651e0aac739ab5f21fba",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -549,9 +549,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "18837dd9922dc9bb539cce960f68ee19e185b474a64a77bdc7f4f1b5e738a94c",
-    "objects": "ff4b14720bdb16333a1dd4f3da6f131aff10b686e37ea60e0997019f1bb062f4",
-    "report": "d869ce7768edd0ad29e4eb50f930c40047a5d02d8040a22a649ab1d99340faec",
+    "audit": "cd70459866bf18a25b27b6663eaa54cacc2f54c2839acb7b10d4d560d833bbef",
+    "objects": "3d4f2b5543c98498410e90f6e1158e98ef9946a4ff8d4577a1008e3eacc1f143",
+    "report": "f72ed20543132ca64a1a57909ddaac75ffb5798faa026aae68202f920585dcb9",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1089,9 +1089,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "239f1056d7810f96a54a23334175aa9a7f38ed206899350e700172a47bbb5798",
-    "objects": "64168e399a08dac432598e08799229e7baa07adcc172974d8896359e11e6f7ee",
-    "report": "a0eabea38b080489e7ebe87efa9c6dfef9a3f2f17d759685c53b47c8bdd6bc31",
+    "audit": "ff8b8c60f700ff9fff6095e14d639e7fd3915519576da38d460f08d3f9f3a5e1",
+    "objects": "d88f87b88f732bffc0459194657edeb5e18a66a0113330b7591db7b1ce48f15a",
+    "report": "7255741b7fcac919d30ec0c8dd2053f2b02a0f903e9e0c828ef7ff2794bb5b58",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

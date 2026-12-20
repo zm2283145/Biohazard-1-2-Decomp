@@ -12,6 +12,7 @@ import struct
 import sys
 from bisect import bisect_right
 from collections import defaultdict
+from functools import partial
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -216,16 +217,15 @@ def compiled_functions(elf, module, rows, base, text, data=b""):
             start = row["address"] - base
             if len(code) != row["size"] or not 0 <= start <= len(text) - len(code):
                 raise ValueError(f"{elf}.{module}: wrong JP size for {name}")
-            f = Function(name, row["source"], obj, code, refs, table, fn_local, ro_rels, ro_syms)
+            f = Function(name, row["source"], obj, code, refs, table, fn_local, ro_rels, ro_syms,
+                         game=elf, jp_address=row["address"])
             jp_refs = references(f, text[start:start + len(code)])
             if jp_refs is not None and rodata_matches(f, row["address"], jp_refs, data, base + len(text)):
                 yield f
 
 
-def placements(functions, base, text, data=b""):
-    """GCC and MWCC use different alignments. Require a direct call or a return boundary."""
-    from us_gameplay import called_placements, references, shape
-
+def entry_points(base, text):
+    """Direct call targets, and the first word after each return and its padding."""
     starts = {base}
     calls = set()
     words = [w for w, in struct.iter_unpack("<I", text)]
@@ -239,7 +239,14 @@ def placements(functions, base, text, data=b""):
             if j < len(words):
                 starts.add(base + j * 4)
     starts.update(calls)
-    calls = sorted(calls)
+    return starts, sorted(calls)
+
+
+def placements(functions, base, text, data=b""):
+    """GCC and MWCC use different alignments. Require a direct call or a return boundary."""
+    from us_gameplay import by_neighbours, called_placements, references, shape
+
+    starts, calls = entry_points(base, text)
     keys = shape(text)
     index = {shape(f.code[:32]): [] for f in functions if len(f.code) >= 32}
     for i in range(0, len(text) - 31, 4):
@@ -275,7 +282,31 @@ def placements(functions, base, text, data=b""):
             placed.append((address, *items[0]))
         end = max(end, last)
     extra = called_placements(functions, placed, base, text, calls, 4)
-    yield from sorted(placed + list(extra), key=lambda p: p[0])
+    placed = sorted(placed + list(extra), key=lambda p: p[0])
+
+    def fits(f, address, symbols):
+        # No direct call may land inside the body.
+        k = bisect_right(calls, address)
+        return (address in starts and (k == len(calls) or calls[k] >= address + len(f.code))
+                and rodata_matches(f, address, symbols, data, data_base))
+
+    games = {f.game for f in functions}
+    game = games.pop() if len(games) == 1 else None
+    yield from by_neighbours(functions, placed, text, base, starts, fits, game, step=4)
+
+
+def disc_evidence(game, module, jp, retail, donors, uses):
+    """Confirm lone references from content unique on both discs (us_gameplay.fingerprints)."""
+    from us_gameplay import fingerprints
+
+    names = (module, "main") if module != "main" else ("main",)
+    if any(n not in jp or n not in retail for n in names):
+        return
+    rows = {r["name"]: r for n in names for r in donors.get(n, ())}
+    symbols = build.symbol_lists(f"{game}.{module}")
+    starts, _ = entry_points(retail[module][0], retail[module][1])
+    yield from fingerprints(game, {n: jp[n] for n in names}, {n: retail[n] for n in names},
+                            uses, symbols, rows, starts)
 
 
 def exclude_overlapping_tables(selected):
@@ -292,11 +323,12 @@ def exclude_overlapping_tables(selected):
     return [entry for entry in selected if entry[1].name not in conflicts]
 
 
-def relink(directory, functions, base, text, data=b""):
+def relink(directory, functions, base, text, data=b"", evidence=None):
     """Require corroborated relocation targets and an exact GNU ld link for text and live rodata."""
     from us_gameplay import corroborate, link
 
-    selected = exclude_overlapping_tables(list(corroborate(list(placements(functions, base, text, data)))))
+    placed = list(placements(functions, base, text, data))
+    selected = exclude_overlapping_tables(list(corroborate(placed, evidence)))
     while selected:
         included = {f.name for _, f, _, _ in selected}
         ro_included = {".rodata." + f.name for _, f, _, t in selected if t is not None}
@@ -348,7 +380,8 @@ def main(versions):
             for name, (base, text, data) in retail.items():
                 if name not in functions:
                     continue
-                group = relink(directory / name, functions[name], base, text, data)
+                evidence = partial(disc_evidence, game, name, jp, retail, donors)
+                group = relink(directory / name, functions[name], base, text, data, evidence)
                 if group:
                     modules[name] = group
             doc = dict(version=version, inputs=inputs, tools=object_tools(), retail=spec["files"], modules=modules)

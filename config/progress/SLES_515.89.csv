@@ -212,7 +212,7 @@ address,size,name,source
 0x53ee10,52,Shot_ShowOnFirstFrame,src/game/not_sorted_yet/effects_pools_and_room_camera.c
 0x53ee50,248,replace_resource_pose_descriptor_after_initial_visible_phase_or_end_contact_effect,src/game/not_sorted_yet/not_sorted_yet.c
 0x53ef50,256,,
-0x53f050,432,,
+0x53f050,428,advance_forward_falling_pose_effect_and_request_owner_sound_on_floor_contact,src/game/not_sorted_yet/not_sorted_yet_31_f1.c
 0x53f200,464,,
 0x53f3d0,124,add_rotated_local_velocity_to_pose_work_xyz,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x53f450,288,,
@@ -346,7 +346,7 @@ address,size,name,source
 0x5487a0,48,clear_active_byte_zero_for_both_actor_animation_track_banks,src/game/player/player_3.c
 0x5487d0,52,activate_actor_animation_track_banks,src/game/player/player_3.c
 0x548810,20,or_primary_animation_track_flags_82,src/game/player/player_3.c
-0x548830,144,,
+0x548830,140,initialize_scalar_frame_record_bind,src/game/player/player_3.c
 0x5488c0,196,tick_track_frame,src/game/player/player_2.c
 0x548990,784,,
 0x548ca0,384,,

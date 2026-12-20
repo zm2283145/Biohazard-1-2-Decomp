@@ -1811,7 +1811,7 @@ address,size,name,source
 0x654060,268,Npcs_ReleaseModels,src/game/game_flow/game_setup/model_release.c
 0x654170,80,Room_ReleaseModelsForChange,src/game/game_flow/game_setup/model_loading.c
 0x6541c0,184,func_005BB110,src/game/game_flow/game_setup/model_release.c
-0x654280,128,,
+0x654280,128,Room_ReleaseEnemyModels,src/game/game_flow/game_setup/model_loading.c
 0x654300,128,,
 0x654380,336,,
 0x6544d0,96,,
@@ -1841,7 +1841,7 @@ address,size,name,source
 0x6567f0,464,,
 0x6569c0,1072,,
 0x656df0,480,,
-0x656fd0,96,,
+0x656fd0,84,Msg_StartCuePlayback,src/game/game_flow/game_setup/event_messages.c
 0x657030,128,,
 0x6570b0,8,func_005C25E0,src/game/game_flow/game_setup/event_messages_f2.c
 0x6570c0,432,,

@@ -135,9 +135,11 @@ from one of the neighbours as in Japan. Two functions claiming one address are b
 A reference with only one caller can also be confirmed from the discs' own bytes. For a data
 label, a run of 8 to 64 Japanese bytes at or just before the label must occur once in that
 Japanese image and once in the regional one, at exactly the referenced address. Zero runs
-and fills are skipped. A main executable function needs its whole shape, ignoring jump and
-address bits, to be unique on both discs. A gameplay callee needs a unique head of at least
-32 bytes at an entry point. These checks give an address only and earn no credit.
+and fills are skipped. A function needs its whole shape, ignoring jump and address bits, to
+be unique in its module on both discs, or a unique head of at least 32 bytes at an entry
+point. These checks give an address only and earn no credit.
+`region_objects.py` applies both rules to the main executable and the other overlays,
+comparing each module with its Japanese counterpart and the main executable.
 
 For a field with only one caller, the verifier checks selected offsets in the enemy, options,
 game state and scene flag records. The record base and a second member must each have one

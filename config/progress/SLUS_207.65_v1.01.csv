@@ -1393,7 +1393,7 @@ address,size,name,source
 0x5eb2e0,64,,
 0x5eb320,464,,
 0x5eb4f0,432,,
-0x5eb6a0,176,,
+0x5eb6a0,168,Room_ReloadResources,src/game/game_flow/game_setup/game_setup.c
 0x5eb750,304,,
 0x5eb880,384,,
 0x5eba00,152,Player_RunPendingInteraction,src/game/game_flow/game_setup/model_loading.c
@@ -1644,7 +1644,7 @@ address,size,name,source
 0x5ff680,112,OnlineStart_SendPlayerInfo,src/game/game_flow/room_change/game_phases.c
 0x5ff6f0,112,,
 0x5ff760,688,,
-0x5ffa10,96,,
+0x5ffa10,92,ErrorPicture_Load,src/game/game_flow/room_change/screen_pictures.c
 0x5ffa70,40,ErrorPicture_Release,src/game/game_flow/room_change/results_f1.c
 0x5ffaa0,168,ErrorPicture_Draw,src/game/game_flow/room_change/screen_pictures.c
 0x5ffb50,1440,,
