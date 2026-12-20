@@ -132,7 +132,7 @@ One folder or file per enemy, and what they share.
 | `func_00612EF0` | `game` 00612EF0 | 354 | [common_update.c](../../src/game/enemies/common_update/common_update.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, classify\_actor\_state\_tuple\_for\_snapshot\_policy\_candidate |
 | `select_target_or_fixed_upper_body_turn_and_interpolation_count_candidate` | `game` 005D98E0 | 358 | [dog_motion_and_actions.c](../../src/game/enemies/dog/dog_motion_and_actions.c) | Its name says: select target or fixed upper body turn and interpolation count |
 | `func_005B2020` | `game` 005B2020 | 366 | [crow.c](../../src/game/enemies/crow/crow.c) | Calls Crow\_SetMotion, activate\_actor\_animation\_track\_banks, S16\_ClampAbs |
-| `construct_actor_contact_visual_effect_transform_and_select_emitter_candidate` | `game` 006039D0 | 368 | [targeting.c](../../src/game/enemies/targeting/targeting.c) | Its name says: construct actor contact visual effect transform and select emitter |
+| `Enemy_ShowHitEffect` | `game` 006039D0 | 368 | [targeting.c](../../src/game/enemies/targeting/targeting.c) | As in the other game: Face back along the hit direction in the horizontal plane |
 | `load_scenario_emd_records_and_expand_selected_spawn_group_candidate` | `game` 00688640 | 369 | [draft](../../src/game/enemies/placement/placement_enemy_list.c#L128) | Loads the scenario's list of enemies from the disc (e%03d.emd, or sgl\_e%03d.emd offline) and copies the enemies of this difficulty and game variant into the table of enemy sets, noting where each ... |
 | `update_paired_response_wait62_active63_and_release4_sequence_candidate` | `game` 00610AC0 | 377 | [common_update.c](../../src/game/enemies/common_update/common_update.c) | Its name says: update paired response wait62 active63 and release4 sequence |
 | `func_006C0220` | `game` 006C0220 | 391 | [thanatos_6_f1.c](../../src/game/enemies/thanatos/thanatos_6_f1.c) | Calls Coll\_IsBlockedOnGrid0, Nav\_NextPoint, Thing\_IsInView |
@@ -308,7 +308,7 @@ Code whose place nobody has worked out yet.
 | `actor_action_three_secondary_dispatch` | `game` 005961F0 | 281 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Its name says: actor action three secondary dispatch |
 | `select_actor_resource_pose_motion_and_secondary_channel_pair_candidate` | `game` 005A69B0 | 286 | [collision_and_npc_movement.c](../../src/game/not_sorted_yet/collision_and_npc_movement.c) | Its name says: select actor resource pose motion and secondary channel pair |
 | `query_owner_bound_angular_contact_volume_with_scene_length_clipping_candidate` | `game` 005AB3C0 | 286 | [not_sorted_yet_13.c](../../src/game/not_sorted_yet/not_sorted_yet_13.c) | Its name says: query owner bound angular contact volume with scene length clipping |
-| `Char_ApplyMotionRef` | `game` 005A4890 | 289 | [draft](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c#L1412) | Starts motion reference m on a character: sets its move per frame and the motions of its tracks |
+| `Char_ApplyMotionRef` | `game` 005A4890 | 289 | [draft](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c#L1408) | Starts motion reference m on a character: sets its move per frame and the motions of its tracks |
 | `func_005539F0` | `game` 005539F0 | 290 | [not_sorted_yet_17.c](../../src/game/not_sorted_yet/not_sorted_yet_17.c) | Called by Shot\_Update. Calls Coll\_GetFloorHeight, create\_shot, construct\_actor\_surface\_tagged\_orange |
 | `tick_work_four_digit_flag_selected_code_confirmation_candidate` | `game` 00544BC0 | 291 | [not_sorted_yet_27_f1.c](../../src/game/not_sorted_yet/not_sorted_yet_27_f1.c) | Its name says: tick work four digit flag selected code confirmation |
 | `Zone_StartReactionOnTouch` | `game` 00594320 | 294 | [trigger_zones.c](../../src/game/not_sorted_yet/trigger_zones.c) | Its name says: Zone StartReactionOnTouch |
@@ -664,9 +664,9 @@ The Collection menu, its list screens and unlock flags.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L5351) | Its name says: build purchased movie groups |
-| `step_brightness_screen` | `demo` 0054A100 | 322 | [draft](../../src/menus/collection/collection_f1.c#L1857) | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80 |
-| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5644) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
+| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L5369) | Its name says: build purchased movie groups |
+| `step_brightness_screen` | `demo` 0054A100 | 322 | [draft](../../src/menus/collection/collection_f1.c#L1858) | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80 |
+| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5662) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
 
 ## Menus: inventory map and files
 
@@ -713,12 +713,12 @@ The title screen, the menus before a game, the demos.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00540040` | `demo` 00540040 | 2 | a new file | Nothing known yet |
-| `start_character_wheel_turn` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L3985) | Starts a turn of the character wheel (sub 0: to the right) |
+| `start_character_wheel_turn` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L3977) | Starts a turn of the character wheel (sub 0: to the right) |
 | `func_00552840` | `demo` 00552840 | 205 | [title.c](../../src/menus/title_screen/title.c) | Called by func\_00551F80. Calls set\_active\_font\_draw\_order, set\_font\_square\_size, set\_active\_font\_palette\_index |
-| `draw_partner_step` | `demo` 00546D40 | 340 | [draft](../../src/menus/title_screen/title.c#L4791) | Its name says: draw partner step |
-| `draw_difficulty_step` | `demo` 00547CF0 | 382 | [draft](../../src/menus/title_screen/title.c#L4877) | Draws the difficulty screen |
-| `draw_character_step` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L4053) | Draws the character screen (or the item list, sel 6) |
-| `run_partner_step` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4255) | The select screen's partner step (state 10): chooses whether the player gets partners (gBootInfo[5] is 0 or 2), goes on to the difficulty step on confirm and back to the character step on cancel |
+| `draw_partner_step` | `demo` 00546D40 | 340 | [draft](../../src/menus/title_screen/title.c#L4783) | Its name says: draw partner step |
+| `draw_difficulty_step` | `demo` 00547CF0 | 382 | [draft](../../src/menus/title_screen/title.c#L4869) | Draws the difficulty screen |
+| `draw_character_step` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L4045) | Draws the character screen (or the item list, sel 6) |
+| `run_partner_step` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4247) | The select screen's partner step (state 10): chooses whether the player gets partners (gBootInfo[5] is 0 or 2), goes on to the difficulty step on confirm and back to the character step on cancel |
 | `run_select_state_machine` | `demo` 00543050 | 636 | [draft](../../src/menus/title_screen/title.c#L2010) | The select screen: first the save data question, then the screens of the select itself |
 
 ## Online: connection

@@ -7941,9 +7941,9 @@ game,return_cached_target_bearing_relative_to_source_yaw_minus4000_candidate,0x6
 game,return_geometric_target_bearing_relative,0x603900,60,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,return_cached_target_bearing_relative,0x603940,80,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,flip_cached_target_bearing_half_turn_and_return_signed16_candidate,0x603990,52,shared,src/game/enemies/targeting/targeting.c,False,False,True
-game,construct_actor_contact_visual_effect_transform_and_select_emitter_candidate,0x6039d0,1472,original,,False,False,True
+game,Enemy_ShowHitEffect,0x6039d0,1472,original,,False,False,True
 game,emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate,0x603f90,92,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
-game,func_00603FF0,0x603ff0,8,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
+game,Enemy_NoHitEffect,0x603ff0,8,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,Thing_PickTarget,0x604000,536,shared,src/game/enemies/targeting/targeting.c,False,False,True
 game,Enemy_PickBestPlayer,0x604220,760,version,src/game/enemies/targeting/player_choice_f1.c,False,False,True
 game,Enemy_PickNpcTarget,0x604520,368,version,src/game/enemies/targeting/targeting_f1.c,False,False,True

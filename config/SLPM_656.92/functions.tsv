@@ -2272,9 +2272,9 @@ game	00611D70	32	rotate_xyz_by_three_packed_signed16_angles_candidate	C
 game	00611DF0	17	return_cached_target_bearing_relative_to_source_yaw_minus4000_candidate	C	57E0D0
 game	00611E40	15	return_geometric_target_bearing_relative	C	
 game	00611E80	13	flip_cached_target_bearing_half_turn_and_return_signed16_candidate	C	57E0D0
-game	00611EC0	133	func_00611EC0	left	5AECD0
+game	00611EC0	133	Enemy_ShowHitEffect	C	5AECD0
 game	006120E0	23	emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate	C	5AECD0
-game	00612140	2	func_00612140	C	
+game	00612140	2	Enemy_NoHitEffect	C	
 game	00612150	175	Thing_PickTarget	left	612410 612700 612870 57E050 57DEA0 57E3B0 57E260
 game	00612410	185	func_00612410	left	6128C0 57DEA0
 game	00612700	92	update_nearest_npc_choice	C	639F10 57E260

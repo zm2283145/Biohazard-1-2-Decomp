@@ -46,6 +46,14 @@ Built into GAME.BIN, SINGLE.BIN, SUBMAIN.BIN. A file whose name ends in `_f1` or
 
 ### [motion_tables.c](motion_tables.c)
 
+### [paired_motions_f1.c](paired_motions_f1.c)
+
+**File 1 only.**
+
+### [paired_motions_f2.c](paired_motions_f2.c)
+
+**File 2 only.**
+
 ### [player_task_tables_f2.c](player_task_tables_f2.c)
 
 **File 2 only.**

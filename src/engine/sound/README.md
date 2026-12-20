@@ -4,7 +4,7 @@
 
 **This folder:** Sound effects and music.
 
-Built into the main executable. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
+Built into the main executable, SUBMAIN.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or File 2 only; the others are for both games.
 
 ## Files here
 
@@ -22,6 +22,14 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | Function | What it does |
 |---|---|
 | `SdrDelayThread` | Sleeps for time horizontal lines: sets an alarm that wakes the thread |
+
+### [enemy_sound_files_f1.c](enemy_sound_files_f1.c)
+
+**File 1 only.**
+
+### [enemy_sound_files_f2.c](enemy_sound_files_f2.c)
+
+**File 2 only.**
 
 ### [enemysnd.c](enemysnd.c)
 

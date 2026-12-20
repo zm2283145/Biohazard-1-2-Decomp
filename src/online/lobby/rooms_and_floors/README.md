@@ -50,6 +50,10 @@ Drafts that do not match the game yet: `AvatarScene_LoadFog`, `AvatarScene_LoadL
 
 Drafts that do not match the game yet: `CharChoice_Build`.
 
+### [character_layout_f1.c](character_layout_f1.c)
+
+**File 1 only.**
+
 ### [character_portrait_f1.c](character_portrait_f1.c)
 
 **File 1 only.**

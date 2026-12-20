@@ -8,6 +8,14 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 
 ## Files here
 
+### [item_list_bars_f1.c](item_list_bars_f1.c)
+
+**File 1 only.**
+
+### [item_list_bars_f2.c](item_list_bars_f2.c)
+
+**File 2 only.**
+
 ### [offline_screens_f2.c](offline_screens_f2.c)
 
 **File 2 only.**
@@ -37,6 +45,8 @@ Built into SINGLE.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or
 | `draw_single_item_list_page_f2` | Draws the results screen: as File 1's draw_single_item_list_page, with the share's line by language, boxes under the facts for chapters 6-11 and the chapter's ... |
 | `run_results_screen_f2` | Runs one frame of the results screen after a game (File 2's run_results_screen; the render callback ResultsScreen_Draw draws it) |
 | `draw_single_stats_page_f2` | Draws the stats page (File 2's draw_single_stats_page): as File 1's, with the pictures one at a time, the headings and values by chapter, and the chapter's two ... |
+
+### [results_sprites.c](results_sprites.c)
 
 ### [sgltext.c](sgltext.c)
 

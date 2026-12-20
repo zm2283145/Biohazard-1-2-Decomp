@@ -103,11 +103,6 @@ s8 gate_related_actor_admission_by_room_owner_authority_candidate(Thing *t, void
     return func_00611900(t, p, a, b, c);
 }
 
-/* Empty function.
-   File 2 only. */
-void func_00612140(void) {
-}
-
 /* Looks through the ten NPCs for the nearest one that a knows well enough (0xC14 above limit) and keeps it as the best
    target (its number in D_24B148, its distance in D_24B130). A nearer one only replaces the first found when a has flag
    0x40 or the height between them is under 170.

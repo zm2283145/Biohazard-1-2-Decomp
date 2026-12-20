@@ -13,6 +13,7 @@
  * code lock Task_RunCodeEntry (with CodeEntry_RedrawLine) and the special item's text update_item_text_task. */
 
 #include "common.h"
+#include "motion_ref.h"
 #include "game.h"
 #include "object.h"
 #include "options.h"
@@ -37,11 +38,6 @@ s32 find_fixed_interaction_pose(u8 id, DrawObjFull *o, f32 *pos, s32 *angle);
 void clear_push_walls(void);
 #endif
 void clear_push_walls(void);
-
-/* A motion reference: which set and entry, and two more numbers. */
-typedef struct {
-    s16 v[4];
-} MotRef;
 
 /* (0x44 bytes each, by DrawObjFull.unkCA8) */
 typedef struct {

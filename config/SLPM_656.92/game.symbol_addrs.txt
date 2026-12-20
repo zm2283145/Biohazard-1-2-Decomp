@@ -786,3 +786,7 @@ gEnemyRouteTurnSpeeds = 0x007378D0;
 Scr_TriggerRoomModelTurn = 0x0066F780; // type:func
 // src: BEHAVIOUR callback installed by a kind 4 zone and checked by both room model commands
 gZoneInteractionJob = 0x0071880C;
+// src: BEHAVIOUR gHitEffects handler that orients the effect opposite hitDir and draws it at the hit point
+Enemy_ShowHitEffect = 0x00611EC0; // type:func
+// src: BEHAVIOUR empty handler at index zero in gHitEffects
+Enemy_NoHitEffect = 0x00612140; // type:func

@@ -3908,8 +3908,8 @@ return_geometric_target_bearing_relative = 0x00603900; // type:func guess
 return_cached_target_bearing_relative = 0x00603940; // type:func guess
 // src: COMMUNITY unverified community label (high)
 flip_cached_target_bearing_half_turn_and_return_signed16_candidate = 0x00603990; // type:func
-// src: COMMUNITY unverified community label (high)
-construct_actor_contact_visual_effect_transform_and_select_emitter_candidate = 0x006039D0; // type:func
+// src: BEHAVIOUR gHitEffects handler that chooses a model part and places the effect at an offset from it
+Enemy_ShowHitEffect = 0x006039D0; // type:func
 // src: COMMUNITY unverified community label (high)
 emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate = 0x00603F90; // type:func
 // src: BEHAVIOUR a draft: lowers one interest score by a step that shrinks as the divisor grows (targeting_f1.c) (the community label was decay_group_slot_score_by_divisor_selected_step_candidate)
@@ -8648,3 +8648,13 @@ gSlidingModelShape = 0x006D5F50;
 gSlidingModelHome = 0x006D5FC8;
 // src: BEHAVIOUR sliding model actions indexed by act[0] in SlidingModel_Run
 gSlidingModelActions = 0x006D5FE0;
+// src: BEHAVIOUR empty handler at index zero in gHitEffects
+Enemy_NoHitEffect = 0x00603FF0; // type:func
+// src: BEHAVIOUR Enemy_ShowHitEffect reads a part number and signed offset for enemy type, hit motion and a random choice
+gEnemyHitPoints = 0x006F6F20;
+// src: BEHAVIOUR Enemy_ShowHitEffect reads a part number and signed offset for G mutant (0x1D)
+gGMutantHitPoints = 0x006F7550;
+// src: BEHAVIOUR Enemy_ShowHitEffect reads a part number and signed offset for Thanatos (0x2B) with a nonzero def
+gThanatosHitPoints = 0x006F7580;
+// src: BEHAVIOUR Enemy_ShowHitEffect reads a part number and signed offset for Queen leech (0x13)
+gQueenLeechHitPoints = 0x006F75B0;

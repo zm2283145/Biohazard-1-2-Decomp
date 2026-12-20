@@ -8234,9 +8234,9 @@ game,rotate_xyz_by_three_packed_signed16_angles_candidate,0x611d70,128,shared,sr
 game,return_cached_target_bearing_relative_to_source_yaw_minus4000_candidate,0x611df0,68,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,return_geometric_target_bearing_relative,0x611e40,60,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,flip_cached_target_bearing_half_turn_and_return_signed16_candidate,0x611e80,52,shared,src/game/enemies/targeting/targeting.c,False,False,True
-game,func_00611EC0,0x611ec0,532,original,,False,False,True
+game,Enemy_ShowHitEffect,0x611ec0,532,version,src/game/enemies/targeting/hit_effect_f2.c,False,False,True
 game,emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate,0x6120e0,92,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
-game,func_00612140,0x612140,8,version,src/game/enemies/targeting/targeting_f2.c,False,False,True
+game,Enemy_NoHitEffect,0x612140,8,shared,src/game/enemies/targeting/targeting_2.c,False,False,True
 game,Thing_PickTarget,0x612150,700,skipped,src/game/enemies/targeting/targeting.c,True,False,True
 game,func_00612410,0x612410,740,original,,False,False,True
 game,update_nearest_npc_choice,0x612700,368,version,src/game/enemies/targeting/targeting_f2.c,False,False,True

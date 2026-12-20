@@ -91,6 +91,7 @@ Built into the main executable, NETDNAS.BIN, the disc check installer (File 2). 
 | [reallocr.c](reallocr.c) | Both games | `_realloc_r` |
 | [refill.c](refill.c) | Both games |  |
 | [s_atan.c](s_atan.c) | Both games | `atan` |
+| [sf_atan_tables.c](sf_atan_tables.c) | Both games |  |
 | [sf_scalbn.c](sf_scalbn.c) | Both games |  |
 | [sprintf.c](sprintf.c) | Both games | `_sprintf_r`, `sprintf` |
 | [sscanf_0_eofread.c](sscanf_0_eofread.c) | Both games | `eofread` |

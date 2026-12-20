@@ -2320,8 +2320,8 @@ address,size,name,source
 0x662f90,68,return_cached_target_bearing_relative_to_source_yaw_minus4000_candidate,src/game/enemies/targeting/targeting_2.c
 0x662fe0,60,return_geometric_target_bearing_relative,src/game/enemies/targeting/targeting_2.c
 0x663020,52,flip_cached_target_bearing_half_turn_and_return_signed16_candidate,src/game/enemies/targeting/targeting.c
-0x663060,544,,
-0x663280,96,,
+0x663060,532,Enemy_ShowHitEffect,src/game/enemies/targeting/hit_effect_f2.c
+0x663280,92,emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate,src/game/enemies/targeting/targeting_2.c
 0x6632e0,16,,
 0x6632f0,784,,
 0x663600,784,,

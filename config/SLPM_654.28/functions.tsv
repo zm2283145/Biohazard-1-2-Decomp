@@ -2219,9 +2219,9 @@ game	006038B0	17	return_cached_target_bearing_relative_to_source_yaw_minus4000_c
 game	00603900	15	return_geometric_target_bearing_relative	C	
 game	00603940	20	return_cached_target_bearing_relative	C	5796E0
 game	00603990	13	flip_cached_target_bearing_half_turn_and_return_signed16_candidate	C	5796E0
-game	006039D0	368	construct_actor_contact_visual_effect_transform_and_select_emitter_candidate	left	6037B0 542590 5AC3D0
+game	006039D0	368	Enemy_ShowHitEffect	left	6037B0 542590 5AC3D0
 game	00603F90	23	emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate	C	5AC3D0
-game	00603FF0	2	func_00603FF0	C	
+game	00603FF0	2	Enemy_NoHitEffect	C	
 game	00604000	134	Thing_PickTarget	C	604220 604520 579660 5794A0 5799C0 579870
 game	00604220	190	Enemy_PickBestPlayer	C	604690 5794A0
 game	00604520	92	Enemy_PickNpcTarget	C	634640 579870

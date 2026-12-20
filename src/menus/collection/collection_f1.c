@@ -1815,7 +1815,6 @@ void func_0054C240(void);
 void Brightness_DrawTint(void);
 void step_brightness_screen(DemoTask *w, u16 pressed, u16 held);
 
-#ifdef NON_MATCHING   /* 7 words: below 0x80 the marker's x is loaded after the multiply, not before it */
 MenuText D_00559D70[20] = {
     { 3, 0, 0, 0, 32, 144, 56 },
     { 4, 0, 0, 144, 32, 48, 56 },
@@ -1838,6 +1837,8 @@ MenuText D_00559D70[20] = {
     { 37, 0, 0, 112, 418, 16, 16 },
     { 53, 0, 0, 272, 418, 40, 16 },
 };       /* the brightness screen's boxes */
+
+#ifdef NON_MATCHING   /* 7 words: below 0x80 the marker's x is loaded after the multiply, not before it */
 extern MenuPos D_00559E60[];        /* each line's place */
 extern char *D_0055B160[];          /* the lines */
 extern f32 D_00239CC4;              /* how far the marker moves per step */
@@ -2162,8 +2163,21 @@ MenuText D_0055A0E0[6] = {
     { 4, 0, 1, 448, 32, 48, 56 },
     { 3, 0, 0, 496, 32, 144, 56 },
 };       /* the save data screen's boxes, then its three line boxes, */
-extern MenuText D_0055A128[];
-extern MenuText D_0055A14C[], D_0055A158[], D_0055A164[];   /* the auto save mark, on or off, and the frame */
+MenuText D_0055A128[3] __attribute__((aligned(4))) = {
+    { 0, 1, 0, 240, 136, 160, 32 },
+    { 0, 1, 0, 240, 200, 160, 32 },
+    { 0, 1, 0, 200, 264, 240, 32 },
+};
+/* The auto save mark, on or off, and the frame. */
+MenuText D_0055A14C[1] __attribute__((aligned(4))) = {
+    { 20, 0, 0, 360, 272, 16, 16 },
+};
+MenuText D_0055A158[1] __attribute__((aligned(4))) = {
+    { 21, 0, 0, 424, 272, 16, 16 },
+};
+MenuText D_0055A164[1] __attribute__((aligned(4))) = {
+    { 37, 0, 0, 272, 418, 16, 16 },
+};
 MenuText D_0055A170[16] = {
     { 2, 0, 0, 0, 32, 640, 384 },
     { 3, 0, 0, 0, 32, 144, 56 },
@@ -4346,7 +4360,11 @@ void close_collection_purchase_modal(MenuState *m) {
     }
 }
 
-extern MenuText D_0055D3E8[];
+MenuText D_0055D3E8[3] __attribute__((aligned(4))) = {
+    { 73, 0, 0, 160, 424, 32, 16 },
+    { 70, 0, 0, 336, 424, 16, 16 },
+    { 71, 0, 0, 416, 424, 16, 16 },
+};
 
 /* The help line: three texts and three button pictures.
    File 1 only. */

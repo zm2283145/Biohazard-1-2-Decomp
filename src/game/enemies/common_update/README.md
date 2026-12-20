@@ -196,4 +196,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Enemy_SwitchTargetToAttacker` | With a chance of the given number in 32, an enemy that this machine runs turns on whoever hit it: if that is a player or NPC in its room, in the game and not ... |
 
+### [knockdown_f1.c](knockdown_f1.c)
+
+**File 1 only.**
+
+### [knockdown_f2.c](knockdown_f2.c)
+
+**File 2 only.**
+
 Made by `tools/signs.py`.

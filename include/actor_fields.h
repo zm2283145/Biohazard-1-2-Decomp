@@ -52,7 +52,7 @@
     u8 touch2Index;                  /* 0x11A */
     u8 unk11B;                       /* 0x11B: cleared each frame with touched */
     void *partner;                   /* 0x11C: who it holds, or who did the last thing to it */
-    u8 unk120[0xC];
+    f32 hitPos[3];                   /* 0x120: where the hit effect appears in File 2 */
     f32 hitDir[3];                   /* 0x12C: the direction of the hit */
     s32 damage;                      /* 0x138: this frame's damage */
     s8 hitStop;                      /* 0x13C: frames both stand still after the hit (the name is a guess) */

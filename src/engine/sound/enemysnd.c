@@ -6,6 +6,7 @@
    are not known to be include/enemy_types.h's (where 0 is the Licker); the case numbers stay as plain numbers. */
 #include "common.h"
 #include "options.h"
+#include "enemy_sound_files.h"
 
 void *memset(void *p, s32 c, u32 n);
 s32 sprintf(char *dst, const char *fmt, ...);
@@ -27,7 +28,6 @@ extern char gSoundDirectory[];   /* "data\\rom\\sound\\ps2\\snd\\" */
 extern char gEnemyTsbFileFmt[];   /* "%senemy.tsb" */
 extern char gDirAndNameFmt[];   /* "%s%s" */
 extern char *gEnemySoundFilesHigh[];  /* by type (from 0x3A) */
-extern char *gEnemySoundFiles[];  /* by type */
 extern char *gEnemyType3SoundFiles[];  /* type 3: one of two */
 extern char *gRatSoundFiles[];  /* type 4 */
 extern char *gDogSoundFiles[];  /* type 2 */
@@ -90,7 +90,7 @@ s32 load_enemy_sounds_step(u8 *types) {
         } else if (type == 4) {
             sprintf(name, gDirAndNameFmt, gSoundDirectory, gRatSoundFiles[random_number(1) & 1]);
         } else {
-            sprintf(name, gDirAndNameFmt, gSoundDirectory, gEnemySoundFiles[type]);
+            sprintf(name, gDirAndNameFmt, gSoundDirectory, gEnemySoundFiles[type].name);
         }
         buf = (u8 *)gOptions.workMemory + 0x4000;
         if (gfx_decode_image_dispatch(name, buf, 1, 0) <= 0) {

@@ -126,9 +126,9 @@ void emit_type_one_visual_effect_from_world_position_and_euler_halves_candidate(
     dispatch_actor_contact_effect_type_to_bounded_emission_helpers_candidate(0, &m, pos, 1);
 }
 
-/* Empty function.
-   File 1 only. */
-void func_00603FF0(void) {
+/* No effect for hit kind zero.
+   Both games. */
+void Enemy_NoHitEffect(Thing *t, u8 enemyType) {
 }
 
 /* Whether enemy a can pick player idx: 1 when they are in the same room and the player is in the game, without status 8

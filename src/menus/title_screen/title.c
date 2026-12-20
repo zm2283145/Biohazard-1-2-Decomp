@@ -3103,16 +3103,12 @@ typedef struct {
 void flPS2_Mem_move16_16A(u128 *src, u128 *dst, s32 n);
 s32 flPS2psAddQueue(u32 *pkt);
 u32 convert_color_to_half_intensity(u32 c, s32 alphaOnly);
-#ifdef VERSION_F2
-extern u32 D_00559640[20];
-#else
 u32 D_00559640[20] = {
     0x70000004, 0x00000000, 0x00000000, 0x00000000, 0x00008001,
     0x64000000, 0x00535310, 0x00000000, 0x00000156, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
-#endif    /* textured sprite packet */
+};    /* textured sprite packet */
 
 /* A textured rectangle at depth z (0 is the far plane, negative wraps to the near end), as main's
    Sprite2D_DrawTexRectScreen with its depth passed in.
@@ -3158,9 +3154,6 @@ s32 Sprite2D_DrawRectScreen(Rect2D *r);
 s32 Sprite2D_DrawTexTriScreen(Tri2D *t);
 
 s32 Sprite2D_DrawRectGame(Rect2D *r);
-#ifdef VERSION_F2
-extern u32 D_0055B210[56];
-#else
 u32 D_0055B210[56] = {
     0xFF5A5A5A, 0xFF5A5A00, 0xFF005A5A, 0xFF005A00, 0xFF5A005A, 0xFF5A0000, 0xFF00005A,
     0xFF3C3C3C, 0xFF3C3C00, 0xFF003C3C, 0xFF003C00, 0xFF3C003C, 0xFF3C0000, 0xFF00003C,
@@ -3170,8 +3163,7 @@ u32 D_0055B210[56] = {
     0xFF070707, 0xFF070700, 0xFF000707, 0xFF000700, 0xFF070007, 0xFF070000, 0xFF000007,
     0xFF040404, 0xFF040400, 0xFF000404, 0xFF000400, 0xFF040004, 0xFF040000, 0xFF000004,
     0xFF010101, 0xFF010100, 0xFF000101, 0xFF000100, 0xFF010001, 0xFF010000, 0xFF000001,
-};
-#endif        /* 8 rows of 7 colours */
+};        /* 8 rows of 7 colours */
 
 /* Draws a 7 by 8 grid of the colours D_0055B210 and a red line across it at y 0xC0-0xC1.
    Both games. */
