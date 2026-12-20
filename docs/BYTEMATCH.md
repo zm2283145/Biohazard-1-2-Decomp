@@ -196,6 +196,9 @@ although their targets moved. A window of 2, 4 or 8 words on each side of the la
 at least four different words and three that are neither masked nor zero, must occur once
 in the overlay's data on each disc, around the referenced regional address.
 
+The disc checks run up to four passes. A label confirmed in one pass counts like a label
+with two callers in the next, so it can bracket or anchor a neighbour.
+
 MW writes each address as a high half and a low half relocated side by side. GCC follows
 the MIPS ABI instead: several high halves can share the next low half, and a later low half
 can reuse the high half before it. The verifier reads both forms. Every high half must be

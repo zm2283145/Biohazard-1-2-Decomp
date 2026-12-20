@@ -1105,8 +1105,13 @@ def corroborate(placements, evidence=None, confirmed_out=None):
             if not own_rodata(f, name) or name.startswith(".rodata."):
                 uses[name][address].add(start)
     if evidence is not None:
-        for name, a in list(evidence(uses)):
-            uses[name][a].add("retail")
+        # A label the discs confirm can anchor the next pass, as a second caller would.
+        for _ in range(4):
+            found = [(name, a) for name, a in list(evidence(uses)) if "retail" not in uses[name][a]]
+            if not found:
+                break
+            for name, a in found:
+                uses[name][a].add("retail")
     confirmed = {name: a for name, seen in uses.items() for a, sources in seen.items()
                  if len(seen) == 1 and len(sources) >= 2}
     if confirmed_out is not None:
