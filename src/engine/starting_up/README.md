@@ -104,6 +104,24 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `run_boot_sequence` | The boot sequence: controllers, memory card, hard disk, then the logos, then the title (DEMO.BIN) |
 | `run_boot_step` | Runs the boot sequence for the task |
 
+### [empty_script.c](empty_script.c)
+
+### [enemy_choices_f1.c](enemy_choices_f1.c)
+
+**File 1 only.**
+
+### [enemy_choices_f2.c](enemy_choices_f2.c)
+
+**File 2 only.**
+
+### [enemy_shape_lists_f1.c](enemy_shape_lists_f1.c)
+
+**File 1 only.**
+
+### [enemy_shape_lists_f2.c](enemy_shape_lists_f2.c)
+
+**File 2 only.**
+
 ### [engine_const_tables_f1.c](engine_const_tables_f1.c)
 
 **File 1 only.**
@@ -127,6 +145,10 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 ### [engine_table_data_f2.c](engine_table_data_f2.c)
 
 **File 2 only.**
+
+### [face_links_f1.c](face_links_f1.c)
+
+**File 1 only.**
 
 ### [frame.c](frame.c)
 
@@ -158,6 +180,8 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | `draw_debug_text_at_cursor` | printf at (x, y) in the 8x12 font, white |
 
 Drafts that do not match the game yet: `flPS2DrawPreparation`.
+
+### [g_mutant_motions.c](g_mutant_motions.c)
 
 ### [gamedata.c](gamedata.c)
 

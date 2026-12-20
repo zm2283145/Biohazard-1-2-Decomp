@@ -851,3 +851,9 @@ set_text_no_shadow = 0x001B5030; // type:func
 
 // Fallback room list used by GAME when the scenario has no door graph.
 gDefaultRoomGraph = 0x00249848;
+
+// Enemy_PickIdleMotion and Zombie_PickFlinchMotion each copy two motion
+// IDs and a final 0xFFFF halfword. The end marker is not a pointer.
+D_00249DF0 = 0x00249DF0; // type:u16 size:0x6
+D_00249E00 = 0x00249E00; // type:u16 size:0x6
+D_00249E08 = 0x00249E08; // type:u16 size:0x6

@@ -11,6 +11,7 @@
 #include "game.h"
 #include "object.h"
 #include "model.h"
+#include "face_bones.h"
 #include "vu0.h"
 #include "thing.h"
 #include "relation.h"
@@ -23,13 +24,6 @@
 
 /* An angle in radians as the game's (0x10000 a turn), rounded. */
 #define ANG(r) ((s16)(0.5f + 65536.0f * (r) / kTwoPi) & 0xFFFF)
-
-/* A bone link: bone's link kind (0 0xC8, 1 0xD0, 2 0xCC) to parent (0xFF none). */
-typedef struct {
-    u8 bone;
-    u8 kind;
-    u8 parent;
-} BoneLink;
 
 /* An eye (or a pair of them) of a face: a chain of bones turned to look at a point ahead. */
 typedef struct {

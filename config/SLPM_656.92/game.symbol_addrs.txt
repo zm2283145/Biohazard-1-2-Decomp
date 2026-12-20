@@ -979,3 +979,23 @@ D_006DE720 = 0x0071F778;
 
 // Character direction vector before the frame and heading checks for motion 0x1049.
 D_006DEC78 = 0x0071FB28;
+
+// Room lists for search_room_route. The final signed byte is -1.
+D_0071AD00 = 0x0071AD00; // type:s8 size:0x11
+D_0071AD18 = 0x0071AD18; // type:s8 size:0xE
+D_0071AD28 = 0x0071AD28; // type:s8 size:0xB
+D_0071AD38 = 0x0071AD38; // type:s8 size:0xB
+D_0071AD48 = 0x0071AD48; // type:s8 size:0xE
+D_0071AD58 = 0x0071AD58; // type:s8 size:0xB
+D_0071AD68 = 0x0071AD68; // type:s8 size:0xE
+D_0071AD78 = 0x0071AD78; // type:s8 size:0xB
+D_0071AD88 = 0x0071AD88; // type:s8 size:0xB
+D_0071AE40 = 0x0071AE40; // type:s8 size:0x11
+D_0071AE90 = 0x0071AE90; // type:s8 size:0xB
+D_0071AEA0 = 0x0071AEA0; // type:s8 size:0xB
+D_0071AEF0 = 0x0071AEF0; // type:s8 size:0xE
+D_0071AF00 = 0x0071AF00; // type:s8 size:0xB
+D_0071AF10 = 0x0071AF10; // type:s8 size:0x11
+D_0071AF28 = 0x0071AF28; // type:s8 size:0xB
+D_0071AF40 = 0x0071AF40; // type:s8 size:0x11
+D_0071AF58 = 0x0071AF58; // type:s8 size:0xB

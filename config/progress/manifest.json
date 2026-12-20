@@ -1,5 +1,5 @@
 {
-  "inputs": "794c16b5a573e0b4fbfc8e9370bad916159c3cca28ceb84182dc00f2da042a5b",
+  "inputs": "8582d123123e333218345d6e700503aba3a21a1c8d97b5c9bd97d18f44240123",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,7 +12,7 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "580a3f86b17fece665d7d0fc1232abe02fbdc58594697a85dd91edda105a8db1",
+    "report": "0e4ed7bd5583a2ad051aa3e9373af2b54ac8925bc1daf583192f28085b84df4d",
     "audit": "2eeca1b747ffc512b53fa940b24bb4a396bc33ea8ed2c753c20ef7c2cdd5545d",
     "tables": {
       "main": [
@@ -25751,6 +25751,372 @@
           "section": ".data",
           "address": 2335816,
           "size": 1796
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337612,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337616,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337624,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337628,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337632,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337640,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337644,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337648,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337696,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337704,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337712,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337720,
+          "size": 7
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337728,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337732,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337736,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337744,
+          "size": 7
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337752,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337756,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337760,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337768,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337776,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337784,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337788,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337792,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337824,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337828,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337832,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337848,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337852,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337856,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337860,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337896,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337900,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337904,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337912,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337920,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337928,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337944,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337948,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337952,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337956,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337960,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337964,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337984,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/face_links_f1.c",
+          "section": ".sdata",
+          "address": 2337988,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2337992,
+          "size": 2
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2337996,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2338000,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f1.c",
+          "section": ".sdata",
+          "address": 2338004,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
+          "address": 2338008,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
+          "address": 2338016,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
+          "address": 2338024,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
+          "address": 2338032,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2338040,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2338048,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2338056,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
+          "address": 2338064,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/empty_script.c",
+          "section": ".sdata",
+          "address": 2338072,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2338080,
+          "size": 3
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2338084,
+          "size": 2
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f1.c",
+          "section": ".sdata",
+          "address": 2338088,
+          "size": 8
         },
         {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f1.c",
@@ -80575,7 +80941,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "267a11bdcd9a11435561aa73a1b87ef12e02ac8de9f6a4e8b191f6c6e9eeecf4",
+    "report": "7b2906b1b8c6b343f569727f8387828ebaecb0a8a58d90541df6ed510176dd6a",
     "audit": "f8752b164f158c21748661e4017754904ca69fbee118ee311c8a242e313bbc3c",
     "tables": {
       "main": [
@@ -119547,6 +119913,78 @@
           "size": 5
         },
         {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2398944,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2398948,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2398952,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2398968,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2398972,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2398976,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2398980,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2398984,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2398992,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2399060,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2399064,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_shape_lists_f2.c",
+          "section": ".sdata",
+          "address": 2399072,
+          "size": 8
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
           "section": ".data",
           "address": 2399120,
@@ -119589,10 +120027,88 @@
           "size": 128
         },
         {
-          "source": "src/engine/starting_up/engine_table_data_f2.c",
-          "section": ".data",
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
           "address": 2399504,
-          "size": 16
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
+          "address": 2399512,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
+          "address": 2399520,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
+          "address": 2399528,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399536,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399544,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399552,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/g_mutant_motions.c",
+          "section": ".sdata",
+          "address": 2399560,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/empty_script.c",
+          "section": ".sdata",
+          "address": 2399568,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399576,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399728,
+          "size": 6
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399736,
+          "size": 4
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399744,
+          "size": 6
+        },
+        {
+          "source": "src/engine/starting_up/enemy_choices_f2.c",
+          "section": ".sdata",
+          "address": 2399752,
+          "size": 6
         },
         {
           "source": "src/engine/starting_up/engine_table_data_f2.c",
@@ -127848,76 +128364,136 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7449856,
-          "size": 160
+          "size": 17
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7449880,
+          "size": 14
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7449896,
+          "size": 11
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7449912,
+          "size": 11
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7449928,
+          "size": 14
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7449944,
+          "size": 11
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7449960,
+          "size": 14
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7449976,
+          "size": 11
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7449992,
+          "size": 11
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450016,
-          "size": 160
+          "size": 156
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450176,
-          "size": 32
+          "size": 17
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450208,
           "size": 48
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450256,
-          "size": 16
+          "size": 11
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450272,
-          "size": 16
+          "size": 11
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450288,
-          "size": 64
+          "size": 60
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450352,
-          "size": 16
+          "size": 14
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450368,
-          "size": 16
+          "size": 11
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450384,
-          "size": 48
+          "size": 17
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7450408,
+          "size": 11
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450432,
-          "size": 48
+          "size": 17
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7450456,
+          "size": 11
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
           "section": ".data",
           "address": 7450480,
-          "size": 120
+          "size": 116
         },
         {
           "source": "src/game/rooms/scenario_routes_f2.c",

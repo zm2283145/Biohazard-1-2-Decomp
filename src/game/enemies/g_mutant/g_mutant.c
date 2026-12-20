@@ -29,6 +29,7 @@
 #include "savedtarget.h"
 #include "zonerec.h"
 #include "enemy_update.h"
+#include "g_mutant_health.h"
 #include "g_mutant.h"
 
 extern Thing gEnemyPool[50];
@@ -65,14 +66,6 @@ extern f32 D_0023BF20;
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
 extern void (*jtbl_006E0520[])(Thing *t);
-
-typedef struct {
-    s8 hit;
-    u8 id;
-} HpStep;
-extern HpStep D_0023AD10[4];
-extern u8 D_0023ACD8[8];
-extern u8 D_0023ACE0[8];
 
 extern s16 D_006DF5F0[];
 extern s16 D_006DF5F6[];
