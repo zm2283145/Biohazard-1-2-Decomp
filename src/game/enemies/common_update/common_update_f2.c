@@ -80,7 +80,7 @@ typedef struct {
 extern s32 D_0023A7F4[];
 extern u8 gEnemySetTimer[];             /* per enemy set: a counter */
 extern u8 D_0071A004[];             /* (the message being written) */
-ActorF2 *EnemySet_FindThing(EnemySet *set);   /* the set's actor, if it is in the room */
+ActorF2 *Enemy_FindActiveOfSet(EnemySet *set);   /* the set's actor, if it is in the room */
 
 /* The short message record at gNetMsg: its four action bytes at 4 and two halfwords at 8. */
 typedef struct {
@@ -324,7 +324,7 @@ ActorF2 *Enemy_ApplyHealthMsg8(EnemySet *set, s16 *msg) {
     ActorF2 *a;
 
     set->hp = *msg;
-    a = EnemySet_FindThing(set);
+    a = Enemy_FindActiveOfSet(set);
     if (a == NULL) {
         return NULL;
     }
@@ -389,7 +389,7 @@ void Enemy_WriteAllFieldsMsg(ActorF2 *a, EnemySet *set) {
 /* Message 20, apply: moves a set's enemy to the x position in the message and puts it in action 2, step 3.
    File 2 only. */
 void Enemy_ApplyPlaceXMsg20(EnemySet *set, s16 *msg) {
-    ActorF2 *a = EnemySet_FindThing(set);
+    ActorF2 *a = Enemy_FindActiveOfSet(set);
 
     if (a != NULL) {
         a->pos[0] = *msg;
@@ -419,7 +419,7 @@ void Enemy_WriteMoveStepMsg28(ActorF2 *a, EnemySet *set) {
    Returns it or NULL.
    File 2 only. */
 ActorF2 *Enemy_ApplyMoveStepMsg28(EnemySet *set, StepMsg *msg) {
-    ActorF2 *a = EnemySet_FindThing(set);
+    ActorF2 *a = Enemy_FindActiveOfSet(set);
 
     if (a == NULL) {
         return NULL;
@@ -437,7 +437,7 @@ ActorF2 *Enemy_ApplyMoveStepMsg28(EnemySet *set, StepMsg *msg) {
    Returns it or NULL.
    File 2 only. */
 ActorF2 *Enemy_ApplyHurtStartMsg29(EnemySet *set, PlaceMsg *msg) {
-    ActorF2 *a = EnemySet_FindThing(set);
+    ActorF2 *a = Enemy_FindActiveOfSet(set);
 
     if (a == NULL) {
         return NULL;
@@ -561,7 +561,7 @@ ActorF2 *Enemy_ApplyDeathMsg54(EnemySet *set) {
     ActorF2 *a;
 
     set->hp = -1;
-    a = EnemySet_FindThing(set);
+    a = Enemy_FindActiveOfSet(set);
     if (a == NULL) {
         return NULL;
     }
@@ -584,7 +584,7 @@ void Enemy_WriteRouteBytesMsg56(ActorF2 *a) {
 /* Message 56, apply: gives a set's enemy the two route bytes of the message. Returns it or NULL.
    File 2 only. */
 ActorF2 *Enemy_ApplyRouteBytesMsg56(EnemySet *set, u8 *msg) {
-    ActorF2 *a = EnemySet_FindThing(set);
+    ActorF2 *a = Enemy_FindActiveOfSet(set);
 
     if (a == NULL) {
         return NULL;
@@ -614,7 +614,7 @@ ActorF2 *Enemy_ApplyHitBytesMsg63(EnemySet *set, StateMsg *msg) {
     ActorF2 *a;
 
     set->hp = msg->setHp;
-    a = EnemySet_FindThing(set);
+    a = Enemy_FindActiveOfSet(set);
     if (a == NULL) {
         return NULL;
     }
@@ -651,7 +651,7 @@ ActorF2 *Enemy_ApplyDeadMsg66(EnemySet *set, u8 *msg) {
 
     set->hp = -1;
     set->dead = 1;
-    a = EnemySet_FindThing(set);
+    a = Enemy_FindActiveOfSet(set);
     if (a == NULL) {
         return NULL;
     }
@@ -672,7 +672,7 @@ ActorF2 *Enemy_ApplyHitBytesSameAsMsg63(EnemySet *set, StateMsg *msg) {
     ActorF2 *a;
 
     set->hp = msg->hp;
-    a = EnemySet_FindThing(set);
+    a = Enemy_FindActiveOfSet(set);
     if (a == NULL) {
         return NULL;
     }
@@ -696,7 +696,7 @@ ActorF2 *Enemy_ApplyDeadStartToSet(EnemySet *set, u8 *msg) {
 
     set->hp = -1;
     set->dead = 1;
-    a = EnemySet_FindThing(set);
+    a = Enemy_FindActiveOfSet(set);
     if (a == NULL) {
         return NULL;
     }

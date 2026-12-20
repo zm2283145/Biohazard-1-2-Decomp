@@ -14,7 +14,7 @@ typedef struct {
 
 extern u8 D_0071A004[];     /* the message being written */
 
-ActorF2 *EnemySet_FindThing(EnemySet *set);  /* the set's enemy, if it is in the room */
+ActorF2 *Enemy_FindActiveOfSet(EnemySet *set);  /* the set's enemy, if it is in the room */
 
 /* Message 72, write: puts the enemy's action, step and health in the message; its set keeps the health too.
    File 2 only. */
@@ -35,7 +35,7 @@ ActorF2 *Enemy_ApplyStepHealthMsg72(EnemySet *set, ActMsg *msg) {
     ActorF2 *a;
     s16 hp;
 
-    a = EnemySet_FindThing(set);
+    a = Enemy_FindActiveOfSet(set);
     if (a == NULL) {
         return NULL;
     }

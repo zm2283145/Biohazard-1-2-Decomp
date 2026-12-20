@@ -620,7 +620,7 @@ address,size,name,source
 0x5c64a0,320,EnemySet_SetPoseResetAndTell,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5c65e0,288,write_record_pose,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5c6700,264,write_record_position_flags,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x5c6810,320,,
+0x5c6810,312,EnemySet_MoveToRoomAndTell,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x5c6950,128,,
 0x5c69d0,192,Knockback_StartRandomPair,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x5c6a90,864,,
@@ -1312,8 +1312,8 @@ address,size,name,source
 0x6075f0,320,,
 0x607730,88,select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30,src/game/not_sorted_yet/not_sorted_yet_37_f2.c
 0x607790,96,reset_variant_f_base_motion_with_action4_special_case_candidate,src/game/not_sorted_yet/not_sorted_yet_30_f2.c
-0x6077f0,80,,
-0x607840,336,,
+0x6077f0,76,refresh_variant_f_contact_and_priority_target_returning_boolean_candidate,src/game/not_sorted_yet/not_sorted_yet_30_f2.c
+0x607840,328,TentacleTip_PickNearestPlayer,src/game/enemies/tentacle_tip/shared_actions.c
 0x607990,176,,
 0x607a40,720,,
 0x607d10,960,,
@@ -5056,7 +5056,7 @@ address,size,name,source
 0x75c550,200,Enemy_ApplyDeadStartMsg89,src/online/game_session/keeping_players_in_step/enemy_messages_f2.c
 0x75c620,152,Enemy_WriteGoalStepMsg90,src/online/game_session/keeping_players_in_step/enemy_messages_f2.c
 0x75c6c0,112,,
-0x75c730,256,,
+0x75c730,252,Enemy_FindActiveOfSet,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x75c830,144,Enemy_SetTargetByIdF2,src/online/game_session/keeping_players_in_step/enemy_messages_f2.c
 0x75c8c0,292,append_low_order_integer_bits,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x75c9f0,268,read_low_order_integer_bits,src/online/game_session/keeping_players_in_step/enemy_messages.c

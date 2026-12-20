@@ -252,6 +252,9 @@ s32 is_session_submode_1_or_2(void);
 void func_001AF000(s32 kind, u8 *buf, s32 a, s32 size);
 u8 *encode_float_xyz(f32 *v, u8 *p, s8 bit, s8 *end);
 void EnemySet_ApplyToEnemy(void *entity, EnemySet *rec);
+#ifdef VERSION_F2
+void func_0057D4E0(void *entity, EnemySet *rec);
+#endif
 
 extern u8 gEnemyPool[][VER(0xD90, 0xDB0)];
 extern u8 D_0071A005[];
@@ -1327,7 +1330,7 @@ void write_record_position_flags(EnemySet *rec, f32 *pos, u8 a, u8 b) {
 
 /* In an online game, stores a position, room and flag in an enemy set that this machine runs, tells the other
    players (event 0x33) and brings the live enemy up to date when it has one.
-   File 1 only. */
+   Both games. */
 void EnemySet_MoveToRoomAndTell(EnemySet *rec, s32 room, f32 *pos, s32 value) {
     s8 end;
 
@@ -1347,7 +1350,12 @@ void EnemySet_MoveToRoomAndTell(EnemySet *rec, s32 room, f32 *pos, s32 value) {
         rec->unk23[1] = value;
         rec->unk39 = 0;
         if (rec->obj != 0xFF) {
+#ifdef VERSION_F2
+            /* File 2 has its own version of EnemySet_ApplyToEnemy. */
+            func_0057D4E0(gEnemyPool[rec->obj], rec);
+#else
             EnemySet_ApplyToEnemy(gEnemyPool[rec->obj], rec);
+#endif
         }
     }
 }

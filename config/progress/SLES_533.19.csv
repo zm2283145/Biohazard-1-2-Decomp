@@ -441,7 +441,7 @@ address,size,name,source
 0x5d61f0,200,Enemy_ApplyDeadStartMsg89,src/online/game_session/keeping_players_in_step/enemy_messages_f2.c
 0x5d62c0,152,Enemy_WriteGoalStepMsg90,src/online/game_session/keeping_players_in_step/enemy_messages_f2.c
 0x5d6360,112,,
-0x5d63d0,256,,
+0x5d63d0,252,Enemy_FindActiveOfSet,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x5d64d0,144,Enemy_SetTargetByIdF2,src/online/game_session/keeping_players_in_step/enemy_messages_f2.c
 0x5d6560,292,append_low_order_integer_bits,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x5d6690,268,read_low_order_integer_bits,src/online/game_session/keeping_players_in_step/enemy_messages.c
@@ -1079,7 +1079,7 @@ address,size,name,source
 0x6103d0,320,EnemySet_SetPoseResetAndTell,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x610510,288,write_record_pose,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x610630,264,write_record_position_flags,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
-0x610740,320,,
+0x610740,312,EnemySet_MoveToRoomAndTell,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x610880,128,,
 0x610900,192,Knockback_StartRandomPair,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
 0x6109c0,864,,
@@ -1771,8 +1771,8 @@ address,size,name,source
 0x6514c0,320,,
 0x651600,88,select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30,src/game/not_sorted_yet/not_sorted_yet_37_f2.c
 0x651660,96,reset_variant_f_base_motion_with_action4_special_case_candidate,src/game/not_sorted_yet/not_sorted_yet_30_f2.c
-0x6516c0,80,,
-0x651710,336,,
+0x6516c0,76,refresh_variant_f_contact_and_priority_target_returning_boolean_candidate,src/game/not_sorted_yet/not_sorted_yet_30_f2.c
+0x651710,328,TentacleTip_PickNearestPlayer,src/game/enemies/tentacle_tip/shared_actions.c
 0x651860,176,,
 0x651910,720,,
 0x651be0,960,,
@@ -2003,7 +2003,7 @@ address,size,name,source
 0x663710,240,,
 0x663800,16,,
 0x663810,336,,
-0x663960,112,,
+0x663960,108,GamePhase_EnterRoom,src/game/game_flow/room_change/game_task.c
 0x6639d0,368,,
 0x663b40,64,,
 0x663b80,96,,

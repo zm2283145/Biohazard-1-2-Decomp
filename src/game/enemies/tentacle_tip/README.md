@@ -43,6 +43,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `TentacleTip_LeapAtTarget` | Plays windup motion 5, launches in motion 6, claims an attachment node on contact, and lands |
 | `TentacleTip_ClingAndBite` | Clings to the target node across 6 sub-steps, dealing periodic bite hits until released |
 | `TentacleTip_RecoilAndDie` | Launches away from t->partner in motion 0xC, falls to the floor, and finishes dying in motion 0xD |
+| `TentacleTip_PickNearestPlayer` | Makes the nearest visible player in its room with status 2 its target and returns 1, or 0 when there is none |
 
 ### [step_tables_f1.c](step_tables_f1.c)
 
@@ -75,7 +76,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `TentacleTip_WaitForItem` | Stays in motion 0, visible, until its enemy set may start (byte 0x2E) |
 | `TentacleTip_HeadForItem` | Heads its route at the pickup of act[3] and stays in motion 0 (sound 9 at frame 14) until another pickup, or none, is the nearest one |
 | `TentacleTip_Update` | The tentacle tip's frame: keeps its old position and angles, looks at its target, answers a hit, runs the function of its current action, moves it and tells ... |
-| `TentacleTip_PickNearestPlayer` | Makes the nearest visible player in its room with status 2 its target and returns 1, or 0 when there is none |
 | `TentacleTip_Respawn` | Hides it with full health and, after a wait, puts it at its respawn point (number 0xBB5), or 400 above the floor when the room has none, and starts action 5, ... |
 | `TentacleTip_FadeOut` | Fades it out over a second, getting flatter as it goes, then starts action 5, step 8 |
 | `TentacleTip_HandleHit` | Answers a hit: takes the damage it was dealt and, when that kills the tip, marks its enemy set as dead, starts the step of action 4 that suits how it was hit ... |

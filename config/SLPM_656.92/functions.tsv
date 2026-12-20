@@ -620,7 +620,7 @@ game	0057BCF0	33	send_type49_record_event_with_ff_payload_candidate	C
 game	0057BD80	80	EnemySet_SetPoseResetAndTell	C	6F01D0
 game	0057BEC0	72	write_record_pose	C	6F01D0
 game	0057BFE0	66	write_record_position_flags	C	6F01D0
-game	0057C0F0	78	f2_func_0057C0F0	left	6F01D0 57D4E0
+game	0057C0F0	78	EnemySet_MoveToRoomAndTell	C	6F01D0 57D4E0
 game	0057C230	30	lookup_halfword_from_one_two_matching	C	
 game	0057C2B0	47	Knockback_StartRandomPair	C	
 game	0057C370	212	Enemy_RunKnockbacks	left	55EF20
@@ -1314,7 +1314,7 @@ game	005BCAF0	79	func_005BCAF0	left
 game	005BCC30	22	select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30	C	57CC60 55EB00
 game	005BCC90	24	reset_variant_f_base_motion_with_action4_special_case_candidate	C	57CC60 55EFB0
 game	005BCCF0	19	refresh_variant_f_contact_and_priority_target_returning_boolean_candidate	C	612150 5BCD40
-game	005BCD40	81	func_005BCD40	left	639F10
+game	005BCD40	81	TentacleTip_PickNearestPlayer	C	639F10
 game	005BCE90	41	initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0	C	
 game	005BCF40	178	TentacleTip_PickAttachNode	left	57E660 63C8E0
 game	005BD210	234	TentacleTip_FollowAttachNode	left	57DF80
@@ -1555,7 +1555,7 @@ game	005CF190	86	Game_UpdateFrame	C	6609F0 66BD40 5CF2F0 6B3800 63EAF0 6621D0 69
 game	005CF2F0	3	Msg_IsUp	C	
 game	005CF300	3	Game_IsScenarioEnding	C	
 game	005CF310	47	PlayTime_Count	C	
-game	005CF3D0	128	GamePhase_ChangeRoom	left	692C70 5BF400 6BB550 5A88F0 5BF1D0 5BF280 5CFA60 6BB2D0
+game	005CF3D0	128	GamePhase_ChangeRoom	C	692C70 5BF400 6BB550 5A88F0 5BF1D0 5BF280 5CFA60 6BB2D0
 game	005CF5D0	26	Room_Reload	C	5A88F0 5BF1D0 5BF280
 game	005CF640	264	func_005CF640	left	5CF190 5C0A40 5C2350 5C0880 6973F0 652D20 5C0920 5C0980 5A8D00 544250 5458D0 626B00 545AF0 5C14D0 5CFA60 6609F0 5BFDB0 5BF400 5D42B0 5CF5D0 63EAF0 585CA0 68B8E0 6607E0
 game	005CFA60	11	GamePhase_Enter	C	
@@ -4145,7 +4145,7 @@ game	006B4800	70	Npc67_WalkToSpot	left	6F9670 639AF0 6B4740
 game	006B4920	17	Npc67_FinishRoomScript	C	5433F0 6B4740 6B4970
 game	006B4970	20	Npc67_SaveToRecord	C	
 game	006B49C0	37	prepare_message_demo_stream_f2	C	6B4B10
-game	006B4A60	43	func_006B4A60	left	6B4B10
+game	006B4A60	43	select_demo_streams_for_messages	C	6B4B10
 game	006B4B10	42	find_demo_stream_name	C	
 game	006B4BC0	56	func_006B4BC0	left	
 game	006B4CA0	41	Enemy_RunActionAndRestorePos	C	611280
@@ -4781,7 +4781,7 @@ game	006EFC10	2	Enemy_WriteDeadStartMsg89	C	6EF170
 game	006EFC20	50	Enemy_ApplyDeadStartMsg89	C	6EFE00
 game	006EFCF0	38	Enemy_WriteGoalStepMsg90	C	6F01D0
 game	006EFD90	25	Enemy_ApplyGoalStepMsg90	C	6F0260
-game	006EFE00	63	EnemySet_FindThing	left	
+game	006EFE00	63	Enemy_FindActiveOfSet	C	
 game	006EFF00	36	Enemy_SetTargetByIdF2	C	
 game	006EFF90	73	append_low_order_integer_bits	C	
 game	006F00C0	67	read_low_order_integer_bits	C	

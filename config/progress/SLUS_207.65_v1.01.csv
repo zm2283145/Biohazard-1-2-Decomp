@@ -1358,7 +1358,7 @@ address,size,name,source
 0x5e8e60,88,select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390,src/game/enemies/tentacle_tip/tentacle_tip_3.c
 0x5e8ec0,96,reset_variant_f_base_motion_with_action4_special_case_candidate,src/game/enemies/tentacle_tip/tentacle_tip_3.c
 0x5e8f20,76,refresh_variant_f_contact_and_priority_target_returning_boolean_candidate,src/game/enemies/tentacle_tip/tentacle_tip_3.c
-0x5e8f70,336,TentacleTip_PickNearestPlayer,src/game/enemies/tentacle_tip/tentacle_tip_f1.c
+0x5e8f70,336,TentacleTip_PickNearestPlayer,src/game/enemies/tentacle_tip/shared_actions.c
 0x5e90c0,176,,
 0x5e9170,672,,
 0x5e9410,704,,

@@ -67,6 +67,7 @@ Drafts that do not match the game yet: `GamePhase_Playing`.
 | `OnlineStart_SendRandomSeed` | When the session is up, tells the other players the game's random seed (message 0) |
 | `GamePhase_WaitForOnlinePlayers` | Phase 7: starts an online game: waits for the other players, telling them about ours every 32 frames, sends the random seed and goes on to phase 14; after 3600 ... |
 | `GamePhase_WaitForExitRequest` | Phase 6: when D_0048BF89 is set, sets D_0048BF8B, calls the session's end call and leaves for phase 12 |
+| `GamePhase_ChangeRoom` | Phase 3, a door to the next room: fades out and stops the sound (steps 0 to 2), takes the next scenario and room, reloads the room (3, 4), then fades in and ... |
 
 ### [game_phases_f1.c](game_phases_f1.c)
 
@@ -74,7 +75,6 @@ Drafts that do not match the game yet: `GamePhase_Playing`.
 
 | Function | What it does |
 |---|---|
-| `GamePhase_ChangeRoom` | Phase 3, a door to the next room: fades out and stops the sound (steps 0 to 2), takes the next scenario and room, reloads the room (3, 4), then fades in and ... |
 | `GamePhase_ReturnToRoom` | Phase 8: puts the players back in the room: reloads the scene, fades in and goes to phase 2 |
 | `Game_LoadItemMessagesAndMap` | Loads the item message lists and the map file into the message buffer one after the other, each starting at a multiple of 64 bytes |
 | `GamePhase_LeaveGame` | Phase 15: clears the screen after the scenario; online it loads the item messages and the map and goes to the network screens, offline it releases the shell's ... |
@@ -88,8 +88,6 @@ Drafts that do not match the game yet: `GamePhase_Playing`.
 | `Game_LoadMapAfterSpeech` | Passes the next multiple of 64 bytes after the speech data's block to the map loader |
 | `GamePhase_LeaveGame` | Phase 15: clears the screen after the scenario and goes to the network screens (online) or to the front end |
 | `ScenarioIntro_StartMusic` | Starts the opening music, on stream channel 0, of End of the Road, Wild Things, Underbelly, Desperate Times and Flashback, from a file named by the scenario ... |
-
-Drafts that do not match the game yet: `GamePhase_ChangeRoom`.
 
 ### [game_task.c](game_task.c)
 

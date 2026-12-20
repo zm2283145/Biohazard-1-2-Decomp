@@ -38,7 +38,7 @@ extern s16 D_0071A00E[];
 extern u8 D_0071A00F[];
 extern u8 D_00760610[];
 extern u8 D_00760611[];
-ActorF2 *EnemySet_FindThing(NetRecord *rec);
+ActorF2 *Enemy_FindActiveOfSet(NetRecord *rec);
 extern u8 gNetMsg[];
 extern u8 D_00760612[];
 extern u8 D_00760613[];
@@ -81,7 +81,7 @@ ActorF2 *Enemy_ApplyPlaceBytesMsg18(NetRecord *rec, PosMsg2 *msg) {
     rec->posX = msg->pos[0];
     rec->posY = msg->pos[1];
     rec->posZ = msg->pos[2];
-    a = EnemySet_FindThing(rec);
+    a = Enemy_FindActiveOfSet(rec);
     if (a == NULL) {
         return NULL;
     }
@@ -201,7 +201,7 @@ ActorF2 *Enemy_ApplyTimerStepMsg74(NetRecord *rec, PosMsg *msg) {
     rec->posY = msg->pos[1];
     rec->posZ = msg->pos[2];
     rec->heading = msg->unk8;
-    a = EnemySet_FindThing(rec);
+    a = Enemy_FindActiveOfSet(rec);
     if (a == NULL) {
         return NULL;
     }
@@ -265,7 +265,7 @@ ActorF2 *Enemy_ApplyFollowMsg88(NetRecord *rec, u8 *src) {
     ActorF2 *a;
     u8 who;
 
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     rec->unk45 = src[1];

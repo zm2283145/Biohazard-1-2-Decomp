@@ -186,7 +186,7 @@ extern s8 D_006D8030[][3];
 void Crow_ChooseNextMoveStep(Thing *t);
 void Crow_StartStepTimersF2(Thing *t);
 s32 Thing_PickTarget(Thing *t, s32 a);
-u8 func_005BCD40(Thing *t);
+u8 TentacleTip_PickNearestPlayer(Thing *t);
 
 void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
 void Crow_ChooseNextMoveStep(Thing *t);
@@ -762,7 +762,7 @@ void reset_variant_f_base_motion_with_action4_special_case_candidate(Thing *t) {
    File 2 only. */
 u8 refresh_variant_f_contact_and_priority_target_returning_boolean_candidate(Thing *t) {
     u8 a = Thing_PickTarget(t, 0xFA);
-    u8 b = func_005BCD40(t);
+    u8 b = TentacleTip_PickNearestPlayer(t);
 
     return a || b;
 }

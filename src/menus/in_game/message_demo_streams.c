@@ -4,6 +4,7 @@
    the key and ask find_demo_stream_name, the table lookup both games use. */
 
 #include "common.h"
+#include "ver.h"
 #include "options.h"
 #include "game.h"
 #include "object.h"
@@ -77,9 +78,9 @@ char *find_demo_stream_name(char *key) {
     return NULL;
 }
 
-/* Selects the demo stream of every message in the game's message list on channel 1, then restarts the channel and
-   pauses it so all the streams are ready to start together. File 1 only.
-   File 1 only. */
+/* Selects the demo stream of every message in the game's message list on one stream channel (1 in File 1, 0 in
+   File 2), then restarts the channel and pauses it so all the streams are ready to start together.
+   Both games. */
 void select_demo_streams_for_messages(void) {
     char buf2[0x80];
     char buf1[0x80];
@@ -91,9 +92,9 @@ void select_demo_streams_for_messages(void) {
         name = find_demo_stream_name(buf1);
         if (name != NULL) {
             sprintf(buf2, D_0070D878, D_0070D888, name);
-            select_stream_backend_afs_entry_by_name(1, buf2);
+            select_stream_backend_afs_entry_by_name(VER(1, 0), buf2);
         }
     }
-    restart_stream_backend(1);
-    pause_ADXT_channel(1);
+    restart_stream_backend(VER(1, 0));
+    pause_ADXT_channel(VER(1, 0));
 }

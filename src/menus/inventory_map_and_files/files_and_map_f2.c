@@ -26,9 +26,9 @@
 extern u8 D_00361810[];
 extern u8 D_00361811[];
 extern u8 D_00361812[];
-extern u8 D_00754FA8[];
-extern u8 D_00754FB8[];
-extern u8 D_00754FC8[];
+extern u8 D_0070D868[];
+extern u8 D_0070D878[];
+extern u8 D_0070D888[];
 
 s32 sprintf(u8 *buf, u8 *fmt, ...);
 void *memset(void *dst, s32 c, u32 n);
@@ -108,10 +108,10 @@ void prepare_message_demo_stream_f2(void) {
     u8 name[0x80];
     s32 id;
 
-    sprintf(name, D_00754FA8, D_00361810[0], D_00361811[0], D_00361812[0]);
+    sprintf(name, D_0070D868, D_00361810[0], D_00361811[0], D_00361812[0]);
     if ((id = find_demo_stream_name(name)) != 0) {
         memset(path, 0, 0x80);
-        sprintf(path, D_00754FB8, D_00754FC8, id);
+        sprintf(path, D_0070D878, D_0070D888, id);
         prepare_stream_channel_afs_start(0, 0, (s32)path, 0);
     }
 }

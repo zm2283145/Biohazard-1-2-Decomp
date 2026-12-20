@@ -16,7 +16,7 @@ s32 get_first_room_owner(u16 room);
 
 /* Finds the enemy of a set for a message about it: marks and returns it when it is in the loaded room and past action
    0; in another room it only takes the position the set gives. NULL when there is none.
-   File 1 only. */
+   Both games. */
 Thing *Enemy_FindActiveOfSet(EnemySet *set) {
     Thing *found;
     s8 i;

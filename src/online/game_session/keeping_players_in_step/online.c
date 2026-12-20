@@ -143,7 +143,7 @@ extern u16 D_0038968A[];        /* (file notes) players helped up */
    danger or dying. This player must be a player character, not hurt or busy and not in motion kind 0x16. Offline, a
    partner does not pick player 0 unless player 0 is dying. When this player is played here and the other is dying, it
    counts that in the file notes and, for a player character, logs event 9 with its character. Returns the player, or 0.
-   File 1 only. */
+   Both games. */
 s32 select_nearby_eligible_related_actor_and_record_request_candidate(DrawObjFull *o) {
     DrawObjFull *p;
 

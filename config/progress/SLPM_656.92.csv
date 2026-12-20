@@ -6582,7 +6582,7 @@ game,send_type49_record_event_with_ff_payload_candidate,0x57bcf0,132,shared,src/
 game,EnemySet_SetPoseResetAndTell,0x57bd80,320,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,write_record_pose,0x57bec0,288,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,write_record_position_flags,0x57bfe0,264,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
-game,f2_func_0057C0F0,0x57c0f0,312,original,,False,False,True
+game,EnemySet_MoveToRoomAndTell,0x57c0f0,312,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,lookup_halfword_from_one_two_matching,0x57c230,120,shared,src/game/not_sorted_yet/not_sorted_yet_15.c,False,False,True
 game,Knockback_StartRandomPair,0x57c2b0,188,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
 game,Enemy_RunKnockbacks,0x57c370,848,draft,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,True,True
@@ -7276,7 +7276,7 @@ game,func_005BCAF0,0x5bcaf0,316,original,,False,False,True
 game,select_variant_f_motion_or_tick_when_already_selected_candidate_005BCC30,0x5bcc30,88,version,src/game/not_sorted_yet/not_sorted_yet_37_f2.c,False,False,True
 game,reset_variant_f_base_motion_with_action4_special_case_candidate,0x5bcc90,96,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,True,False,True
 game,refresh_variant_f_contact_and_priority_target_returning_boolean_candidate,0x5bccf0,76,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,True,False,True
-game,func_005BCD40,0x5bcd40,324,original,,False,False,True
+game,TentacleTip_PickNearestPlayer,0x5bcd40,324,shared,src/game/enemies/tentacle_tip/shared_actions.c,False,False,True
 game,initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0,0x5bce90,164,shared,src/game/enemies/tentacle_tip/tentacle_tip_3.c,False,False,True
 game,TentacleTip_PickAttachNode,0x5bcf40,712,original,,False,False,True
 game,TentacleTip_FollowAttachNode,0x5bd210,936,original,,False,False,True
@@ -7517,7 +7517,7 @@ game,Game_UpdateFrame,0x5cf190,344,shared,src/game/game_flow/room_change/game_ph
 game,Msg_IsUp,0x5cf2f0,12,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
 game,Game_IsScenarioEnding,0x5cf300,12,version,src/game/game_flow/room_change/game_phase_playing_f2.c,False,False,True
 game,PlayTime_Count,0x5cf310,188,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
-game,GamePhase_ChangeRoom,0x5cf3d0,512,draft,src/game/game_flow/room_change/game_phases_f2.c,False,True,True
+game,GamePhase_ChangeRoom,0x5cf3d0,512,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
 game,Room_Reload,0x5cf5d0,104,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
 game,func_005CF640,0x5cf640,1056,original,,False,False,True
 game,GamePhase_Enter,0x5cfa60,44,shared,src/game/game_flow/room_change/game_task.c,False,False,True
@@ -10107,7 +10107,7 @@ game,Npc67_WalkToSpot,0x6b4800,280,draft,src/game/other_characters/commands/npc_
 game,Npc67_FinishRoomScript,0x6b4920,68,shared,src/game/other_characters/commands/npc_models_0x65_0x67.c,False,False,True
 game,Npc67_SaveToRecord,0x6b4970,80,shared,src/game/other_characters/commands/npc_models_0x65_0x67.c,False,False,True
 game,prepare_message_demo_stream_f2,0x6b49c0,148,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
-game,func_006B4A60,0x6b4a60,172,original,,False,False,True
+game,select_demo_streams_for_messages,0x6b4a60,172,shared,src/menus/in_game/message_demo_streams.c,False,False,True
 game,find_demo_stream_name,0x6b4b10,168,shared,src/menus/in_game/message_demo_streams.c,False,False,True
 game,func_006B4BC0,0x6b4bc0,224,original,,False,False,True
 game,Enemy_RunActionAndRestorePos,0x6b4ca0,164,version,src/menus/inventory_map_and_files/files_and_map_f2.c,False,False,True
@@ -10743,7 +10743,7 @@ game,Enemy_WriteDeadStartMsg89,0x6efc10,8,version,src/game/enemies/common_update
 game,Enemy_ApplyDeadStartMsg89,0x6efc20,200,version,src/online/game_session/keeping_players_in_step/enemy_messages_f2.c,False,False,True
 game,Enemy_WriteGoalStepMsg90,0x6efcf0,152,version,src/online/game_session/keeping_players_in_step/enemy_messages_f2.c,False,False,True
 game,Enemy_ApplyGoalStepMsg90,0x6efd90,100,version,src/game/enemies/common_update/common_update_f2.c,False,False,True
-game,EnemySet_FindThing,0x6efe00,252,original,,False,False,True
+game,Enemy_FindActiveOfSet,0x6efe00,252,shared,src/online/game_session/keeping_players_in_step/enemy_messages.c,False,False,True
 game,Enemy_SetTargetByIdF2,0x6eff00,144,version,src/online/game_session/keeping_players_in_step/enemy_messages_f2.c,False,False,True
 game,append_low_order_integer_bits,0x6eff90,292,shared,src/online/game_session/keeping_players_in_step/enemy_messages.c,False,False,True
 game,read_low_order_integer_bits,0x6f00c0,268,shared,src/online/game_session/keeping_players_in_step/enemy_messages.c,False,False,True

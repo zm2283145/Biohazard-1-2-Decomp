@@ -135,7 +135,7 @@ extern u8 D_00760617[];
 extern u8 D_00760615[];
 extern DrawObjFull gPlayers[];
 u8 *append_low_order_integer_bits(s32 value, u8 *p, s8 bit, s32 width, s8 *outBit);
-ActorF2 *EnemySet_FindThing(NetRecord *rec);
+ActorF2 *Enemy_FindActiveOfSet(NetRecord *rec);
 void func_0057D4E0(ActorF2 *a, NetRecord *rec);
 void Nav_GetNodePos(f32 *out, s32 node);
 void func_006F04C0(ActorF2 *a, u8 *out);
@@ -245,7 +245,7 @@ ActorF2 *Enemy_ApplyTargetMsg24(NetRecord *rec, MsgIn *src) {
     u16 i;
     u16 j;
 
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     for (i = 0; i < 4; i++) {
@@ -291,7 +291,7 @@ ActorF2 *Enemy_ApplyInterestMsg25(NetRecord *rec, ShortMsgIn *src) {
     u8 *next;
     s8 end;
 
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     for (i = 0; i < 4; i++) {
@@ -350,7 +350,7 @@ ActorF2 *Enemy_ApplyHealthActionMsg33(NetRecord *rec, ActorMsg *msg) {
     rec->heading = msg->unk8;
     rec->unk1C = msg->unkA;
     rec->unk45 = msg->unkC;
-    a = EnemySet_FindThing(rec);
+    a = Enemy_FindActiveOfSet(rec);
     if (a == NULL) {
         return NULL;
     }
@@ -376,7 +376,7 @@ ActorF2 *Enemy_ApplyActionPlaceMsg34(NetRecord *rec, u8 *src) {
 
     end = 0;
     decode_int_xyz(pos, src + 6, 0, &end);
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     for (i = 0; i < 4; i++) {
@@ -412,7 +412,7 @@ ActorF2 *Enemy_ApplyPlaceExtraMsg35(NetRecord *rec, u8 *src) {
     rec->unk3E = *(s16 *)(src + 2);
     rec->unk40 = src[0xB];
     rec->unk39 = 0;
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     a->pos[0] = pos[0];
@@ -468,7 +468,7 @@ ActorF2 *Enemy_ApplyPlaceRoomMsg51(NetRecord *rec, u8 *src) {
     rec->unk22 = src[0];
     rec->unk24 = src[1];
     rec->unk39 = 0;
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     a->pos[0] = pos[0];
@@ -495,7 +495,7 @@ ActorF2 *Enemy_ApplyPlaceValueMsg58(NetRecord *rec, u8 *src) {
     rec->unk24 = src[1];
     rec->unk3E = *(s16 *)(src + 2);
     rec->unk39 = 0;
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     a->pos[0] = pos[0];
@@ -559,7 +559,7 @@ ActorF2 *Enemy_ApplyPlaceActionMsg60(NetRecord *rec, MsgPos *src) {
     rec->posY = src->y;
     rec->posZ = src->z;
     rec->heading = src->yaw;
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     a->pos[0] = src->x;
@@ -614,7 +614,7 @@ ActorF2 *Enemy_ApplyHurtMsg62(NetRecord *rec, MsgAct3 *src) {
     rec->heading = src->yaw;
     rec->unk1C = src->hp;
     rec->unk45 = src->flag;
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     a->contactFlags |= 1;
@@ -688,7 +688,7 @@ ActorF2 *Enemy_ApplyRouteStepMsg65(NetRecord *rec, MsgPos *src) {
     rec->posY = src->y;
     rec->posZ = src->z;
     rec->heading = src->yaw;
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     a->pos[0] = src->x;
@@ -775,7 +775,7 @@ void Enemy_WriteDeadStartBytes(ActorF2 *a, NetRecord *rec) {
 ActorF2 *Enemy_ApplyTargetActionMsg87(NetRecord *rec, MsgBound *src) {
     ActorF2 *a;
 
-    if ((a = EnemySet_FindThing(rec)) == NULL) {
+    if ((a = Enemy_FindActiveOfSet(rec)) == NULL) {
         return NULL;
     }
     rec->posX = src->x;
@@ -811,7 +811,7 @@ void Enemy_WriteFollowMsg88(Thing *t, u8 *w) {
    the step and hit bytes of the message. Returns it or NULL.
    File 2 only. */
 ActorF2 *Enemy_ApplyDeadStartMsg89(NetRecord *rec, u8 *src) {
-    ActorF2 *a = EnemySet_FindThing(rec);
+    ActorF2 *a = Enemy_FindActiveOfSet(rec);
 
     if (a == NULL) {
         return NULL;

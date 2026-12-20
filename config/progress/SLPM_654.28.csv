@@ -7090,7 +7090,7 @@ game,TentacleTip_ApplyRootMotion,0x5b81d0,448,version,src/game/enemies/tentacle_
 game,select_variant_f_motion_or_tick_when_already_selected_candidate_005B8390,0x5b8390,88,shared,src/game/enemies/tentacle_tip/tentacle_tip_3.c,False,False,True
 game,reset_variant_f_base_motion_with_action4_special_case_candidate,0x5b83f0,96,shared,src/game/enemies/tentacle_tip/tentacle_tip_3.c,False,False,True
 game,refresh_variant_f_contact_and_priority_target_returning_boolean_candidate,0x5b8450,76,shared,src/game/enemies/tentacle_tip/tentacle_tip_3.c,False,False,True
-game,TentacleTip_PickNearestPlayer,0x5b84a0,332,version,src/game/enemies/tentacle_tip/tentacle_tip_f1.c,False,False,True
+game,TentacleTip_PickNearestPlayer,0x5b84a0,332,shared,src/game/enemies/tentacle_tip/shared_actions.c,False,False,True
 game,initialize_variant_f_vertical_flight_count_from_height_candidate_005B85F0,0x5b85f0,164,shared,src/game/enemies/tentacle_tip/tentacle_tip_3.c,False,False,True
 game,TentacleTip_PickAttachNode,0x5b86a0,664,version,src/game/enemies/tentacle_tip/actions_f1.c,False,False,True
 game,TentacleTip_FollowAttachNode,0x5b8940,688,version,src/game/enemies/tentacle_tip/actions_f1.c,False,False,True
@@ -7366,7 +7366,7 @@ game,Game_UpdateFrame,0x5cde40,344,shared,src/game/game_flow/room_change/game_ph
 game,Msg_IsUp,0x5cdfa0,12,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
 game,Game_IsScenarioEnding,0x5cdfb0,12,version,src/game/game_flow/room_change/game_phase_playing_f1.c,False,False,True
 game,PlayTime_Count,0x5cdfc0,188,shared,src/game/game_flow/room_change/game_phase_playing.c,False,False,True
-game,GamePhase_ChangeRoom,0x5ce080,512,version,src/game/game_flow/room_change/game_phases_f1.c,False,False,True
+game,GamePhase_ChangeRoom,0x5ce080,512,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
 game,Room_Reload,0x5ce280,104,shared,src/game/game_flow/room_change/game_phases.c,False,False,True
 game,GamePhase_PlayMessage,0x5ce2f0,1048,version,src/game/game_flow/room_change/game_phase_play_message_f1.c,False,False,True
 game,GamePhase_Enter,0x5ce710,44,shared,src/game/game_flow/room_change/game_task.c,False,False,True

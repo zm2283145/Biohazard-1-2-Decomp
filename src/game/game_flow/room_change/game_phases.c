@@ -202,3 +202,88 @@ void GamePhase_WaitForExitRequest(void) {
         GamePhase_Enter(GAME_PHASE_SCENARIO_END);
     }
 }
+
+void func_006ABD70(u8 room, u8 b, s32 c, s32 d);
+
+#ifdef VERSION_F2
+/* File 2 has its own fade check and its own versions of the two sound helpers this phase calls. */
+s32 func_1BB080(void);
+void end_room_sounds_and_clear_twin(void);
+void request_bank0_event_sound(s32 on);
+#define LevelFade_IsDone func_1BB080
+#define end_room_sounds_and_clear end_room_sounds_and_clear_twin
+#define play_health_state_sound request_bank0_event_sound
+#endif
+
+/* Phase 3, a door to the next room: fades out and stops the sound (steps 0 to 2), takes the next scenario and room,
+   reloads the room (3, 4), then fades in and goes back to phase 2 (step 7).
+   Both games. */
+void GamePhase_ChangeRoom(void) {
+    GameState *game = &gGame;
+
+    switch (gGame.step) {
+    case 0:
+        clear_message_queue();
+        zero_scene_auxiliary_sixteen_record_pool();
+        LevelFade_ToColour(0x20, 0xFF000000);
+        game->step++;
+        configure_stream_channel_level_ramp(0, 0, 10);
+        /* File 2 ramps channel 0 a second time where File 1 ramps channel 1. */
+        configure_stream_channel_level_ramp(VER(1, 0), 0, 10);
+    case 1:
+        switch (LevelFade_IsDone()) {
+        case 0:
+            break;
+        default:
+            set_background_colour(0);
+            game->step++;
+            gOptions.unk10[2] = 1;
+        }
+        break;
+    case 2:
+        pause_ADXT_channel(0);
+        pause_ADXT_channel(VER(1, 0));
+        flSndAllStop();
+        end_room_sounds_and_clear();
+        play_health_state_sound(0);
+        Room_ClearForLeaving();
+        gOptions.scenario = gOptions.unk20;
+        gOptions.room = gOptions.nextRoom;
+        gOptions.roomVariant = gRoomVariant[gOptions.nextRoom];
+        game->step++;
+        break;
+    case 3:
+        func_006ABD70(gOptions.room, 0, 0, 1);
+        reset_model_slot_bindings_styles_and_sixteen_interaction_records_candidate();
+        Room_ReloadResources();
+        game->step++;
+        break;
+    case 4:
+        Room_FinishLoading();
+        Camera_SetDefaults();
+        flCompact();
+        game->step++;
+        gOptions.unk10[2] = 0;
+        break;
+    case 5:
+        game->step++;
+    case 6:
+        game->step++;
+        break;
+    case 7:
+        play_health_state_sound(1);
+        LevelFade_FromColour(0x78, 0xFF000000);
+        GamePhase_Enter(GAME_PHASE_PLAYING);
+        gOptions.unk18 = 0;
+        AdxDelete__Fv();
+        clear_text_window();
+        select_font6_reset_text_workspace();
+        break;
+    }
+}
+
+#ifdef VERSION_F2
+#undef LevelFade_IsDone
+#undef end_room_sounds_and_clear
+#undef play_health_state_sound
+#endif

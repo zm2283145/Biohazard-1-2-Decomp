@@ -416,7 +416,7 @@ Npc_SendRouteArrivePacket = 0x0057BB60; // type:func
 send_type49_record_event_with_ff_payload_candidate = 0x0057BCF0; // type:func
 write_record_pose = 0x0057BEC0; // type:func guess
 write_record_position_flags = 0x0057BFE0; // type:func guess
-f2_func_0057C0F0 = 0x0057C0F0; // type:func
+EnemySet_MoveToRoomAndTell = 0x0057C0F0; // type:func
 lookup_halfword_from_one_two_matching = 0x0057C230; // type:func guess
 // src: BEHAVIOUR picks one of four byte pairs at random for the two slots and arms them to start in 2 frames
 Knockback_StartRandomPair = 0x0057C2B0; // type:func
@@ -4617,7 +4617,7 @@ Char_StepAimAtTarget = 0x0064FEE0; // type:func guess
 // src: BEHAVIOUR body: pitch and heading from one actor's bone to another's; the File 2 copy also tests that both are active
 get_angles_between_bones = 0x0034A0E0; // type:func
 // src: BEHAVIOUR asm: finds the pool enemy whose set number matches the record
-EnemySet_FindThing = 0x006EFE00; // type:func
+Enemy_FindActiveOfSet = 0x006EFE00; // type:func
 // src: BEHAVIOUR body: plays the actor's sound when the animation crosses a frame; 'footstep' could not be confirmed
 Actor_SoundAtFrame = 0x0056AB70; // type:func
 // src: BEHAVIOUR body: starts a motion with a blend chosen by old and new motion
@@ -5516,3 +5516,8 @@ SetVector = 0x005BA1A0; // type:func
 D_00360010 = 0x00361820;
 Spider_TraceNearestWall = 0x006B0C20; // type:func
 Scissortail_ProbeNearestWall = 0x0062FD50; // type:func
+TentacleTip_PickNearestPlayer = 0x005BCD40; // type:func
+select_demo_streams_for_messages = 0x006B4A60; // type:func
+D_0070D868 = 0x00754FA8;
+D_0070D878 = 0x00754FB8;
+D_0070D888 = 0x00754FC8;

@@ -24,7 +24,7 @@ extern u8 gEnemySetTimer[];             /* per enemy set: a counter */
 extern u8 gNetMsg[];             /* the message being written; its data starts at 4 */
 extern s16 D_0071A004[];
 extern u8 D_0071A008[];
-ActorF2 *EnemySet_FindThing(EnemySet *set);   /* the set's actor, if it is in the room */
+ActorF2 *Enemy_FindActiveOfSet(EnemySet *set);   /* the set's actor, if it is in the room */
 
 /* Message 8, write: puts the enemy's health in the message; the set keeps it too.
    File 2 only. */
@@ -56,7 +56,7 @@ void Enemy_WriteActionTimersMsg55(ActorF2 *a, EnemySet *set) {
 /* Message 55, apply: gives a set's enemy the action numbers, timers and target of the message. Returns it or NULL.
    File 2 only. */
 ActorF2 *Enemy_ApplyActionTimersMsg55(EnemySet *set, ActionMsg *msg) {
-    ActorF2 *a = EnemySet_FindThing(set);
+    ActorF2 *a = Enemy_FindActiveOfSet(set);
     u16 i;
 
     if (a == NULL) {

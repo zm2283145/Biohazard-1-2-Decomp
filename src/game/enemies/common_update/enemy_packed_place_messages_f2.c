@@ -13,7 +13,7 @@ extern u8 D_0071A004[];
 extern s16 D_0071A008[];
 extern u8 D_00760610[];
 u8 *decode_int_xyz(s32 *out, u8 *src, s32 mode, u8 *flag);
-u8 *EnemySet_FindThing(u8 *a);
+u8 *Enemy_FindActiveOfSet(u8 *a);
 
 /* Message 34, write: puts the enemy's four action numbers, heading and packed position in the message.
    File 2 only. */
@@ -36,7 +36,7 @@ u8 *Enemy_ApplyNumberByteMsg50(u8 *a, u8 *b) {
     u8 *r;
 
     a[0x2A] = b[1];
-    r = EnemySet_FindThing(a);
+    r = Enemy_FindActiveOfSet(a);
     if (r == NULL) {
         return NULL;
     }
