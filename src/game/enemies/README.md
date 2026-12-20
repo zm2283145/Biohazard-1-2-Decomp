@@ -22,7 +22,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [gamma_hunter/](gamma_hunter) | Gamma hunter (type 23) | 47 |
 | [giant_bee/](giant_bee) | Giant bee (type 6) | 106 |
 | [giant_moth/](giant_moth) | Giant moth (type 9) | 35 |
-| [giant_spider/](giant_spider) | Giant spider (type 7) | 76 |
+| [giant_spider/](giant_spider) | Giant spider (type 7) | 77 |
 | [leechman/](leechman) | Leechman (type 27) | 63 |
 | [licker/](licker) | Licker (type 0) | 117 |
 | [neptune_shark/](neptune_shark) | Mutant shark Neptune (type 26) | 21 |
@@ -66,6 +66,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_HideByType` | Hides the enemy and sets one of its unnamed state bytes by its kind (unknowns.tsv) |
 | `Enemy_RunStepWhileTargetInMotionB0` | Runs the handler of the enemy's current step while its target stays in state 0xB0; when the target leaves that state during steps 2 to 5, gives up and goes on ... |
 | `Enemy_IsInListedTypes` | Tells whether byte 2 of an enemy set (the enemy type) is one of the eleven kinds listed |
+
+### [knockback_pairs.c](knockback_pairs.c)
+
+### [knockback_pairs_f1.c](knockback_pairs_f1.c)
+
+**File 1 only.**
+
+### [knockback_pairs_f2.c](knockback_pairs_f2.c)
+
+**File 2 only.**
 
 ### [low_detail_zombie.c](low_detail_zombie.c)
 

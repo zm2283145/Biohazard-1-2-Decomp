@@ -787,7 +787,6 @@ Drafts that do not match the game yet: `is_motion_resource_node_layout_compatibl
 | `func_00652820` | Finds the active entry of the first list (gNpcList) whose character byte is who |
 | `route_auxiliary_descriptor_room_and_parameter_type_eight_message` | Sends the descriptor's position and id with two parameter bytes as message 9 (type 8), then publishes the actor transition for the record carrying the same id |
 | `dispatch_class64_script_phases` | In room 0x64, runs the handler for the NPC's script phase (0x1150): phases 0 to 13 repeat a wait, a walk and a random motion for points 0 to 4, and 14, 20 and ... |
-| `test_actor_6d_cached_target_class_one_within_500_candidate` | Refreshes the cached offset to the target (0xCB0) and its turn (0xCC0) and returns 1 when the target is within 500 units; only for a target of class 1 and kind ... |
 | `enter_actor_action_one_substate_e1` | Puts the actor in action 1, substate 0xE1, saves its start state and publishes the change |
 
 ### [player_28_f2.c](player_28_f2.c)

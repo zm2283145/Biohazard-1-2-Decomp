@@ -2,6 +2,7 @@
 /* Enemy type 30, not identified. */
 
 #include "common.h"
+#include "enemy_knock.h"
 #include "thing.h"
 #include "gamedecl.h"
 
@@ -11,7 +12,6 @@ typedef struct {
 } Rot4;
 
 extern void (*D_006DACB0[])(Thing *t);
-extern u8 D_006DAD40[];
 
 void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing *t, s8 n);

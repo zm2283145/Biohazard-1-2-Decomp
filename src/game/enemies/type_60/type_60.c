@@ -22,8 +22,20 @@ typedef struct {
     u8 startStep; /* 0xC2B */
 } StartView;
 
+/* A hit sphere has its bone offset, radius and bone number (not_sorted_yet_18.c).
+   The initial sphere has zero radius. A radius of -1 ends the list. */
+typedef struct {
+    f32 off[3];
+    f32 radius;
+    s32 bone;
+} ActorHitSphere;
+
+ActorHitSphere D_006FB560[2] = {
+    { { 0.0f, 0.0f, 0.0f },  0.0f, 0 },
+    { { 0.0f, 0.0f, 0.0f }, -1.0f, 0 },
+};
+
 extern u16 gOptionsRoom[];
-extern u8 D_006FB560[];
 extern EnemySet gEnemySets[];
 void func_00340310(s32 x, s32 y, s32 z, f32 *m);
 void Enemy60_SetStepTimers(Thing *t);

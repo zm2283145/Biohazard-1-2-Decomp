@@ -3,6 +3,7 @@
    uses. */
 
 #include "common.h"
+#include "enemy_knock.h"
 #include "ver.h"
 #include "thing.h"
 #include "options.h"
@@ -30,7 +31,6 @@ typedef struct {
 } Dog;
 
 extern void (*D_006DA8A0[])(Thing *t); /* its actions */
-extern u8 D_006DA968[];
 
 void Dog_StartStepTimers(Thing *t);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 mask);

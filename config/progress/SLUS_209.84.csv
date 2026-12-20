@@ -4120,7 +4120,7 @@ address,size,name,source
 0x703bd0,384,,
 0x703d50,184,GiantSpider_SetFallTimer,src/game/enemies/giant_spider/giant_spider_f2.c
 0x703e10,112,,
-0x703e80,208,,
+0x703e80,196,GiantSpider_CheckSavedPose,src/game/enemies/giant_spider/saved_pose.c
 0x703f50,32,,
 0x703f70,1680,dispatch_actor_6d_motion_primary_track_sound_crossings_candidate,src/game/sound/sound_f2.c
 0x704600,176,,

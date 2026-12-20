@@ -2,6 +2,7 @@
 /* Zombie (type 1). */
 
 #include "common.h"
+#include "crowd_place.h"
 #include "actor_f2.h"
 #include "enemy.h"
 #include "gamedecl.h"
@@ -95,12 +96,7 @@ s32 unpack_linked_interaction_proxy_endpoint_bank_and_id_candidate(u8 id, u8 *ba
 void Zombie_MoveThroughDoor();
 s32 Thing_GetTargetAngle(ActorF2 *t, ActorF2 *target);
 
-typedef struct {
-    Vec3 pos; /* 0x00 */
-    f32 pad; /* 0x0C */
-} SpawnSpot;
 extern f32 D_24918C;
-extern SpawnSpot D_00725C00[];
 void Enemy_ForgetTargets();
 f32 read_category_resource_float_at_bba_index(ActorF2 *a);
 
@@ -771,7 +767,7 @@ void func_0067C710(ActorF2 *a) {
    File 2 only. */
 void Zombie_RespawnAtRandomSpot(ActorF2 *a) {
     f32 base;
-    SpawnSpot *spot;
+    CrowdPlace *spot;
 
     gEnemySets[a->unkBB0].dead &= 0xF7;
     a->enemyFlags |= 0x201;
@@ -798,8 +794,8 @@ void Zombie_RespawnAtRandomSpot(ActorF2 *a) {
             a->unkBC = base;
             a->unkB8 = base;
             a->unkB4 = base;
-            spot = &D_00725C00[random_number(1) & 3];
-            *(Vec3 *)a->pos = spot->pos;
+            spot = D_00725C00[0] + (random_number(1) & 3);
+            *(Vec3 *)a->pos = *(Vec3 *)spot->pos;
             a->timer0 = 2;
         }
         tick_actor_animation_tracks_candidate(a, 0.0f);

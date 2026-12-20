@@ -124,6 +124,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GiantSpider_DieOtherSideStep` | Action 4, step 5: dies: plays motion 0x12, then stays in motion 0x14 |
 | `GiantSpider_ApplyMotionMovement` | Moves the spider by its motion's movement this frame, turned and scaled as the spider is, and tilted with the wall or ceiling it holds on to |
 
+### [saved_pose.c](saved_pose.c)
+
+| Function | What it does |
+|---|---|
+| `GiantSpider_CheckSavedPose` | On the floor, save the distance vector and turn for slides in action 1 |
+
 ### [spider_take_hit.c](spider_take_hit.c)
 
 | Function | What it does |

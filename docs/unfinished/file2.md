@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,704 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,703 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -74,7 +74,6 @@ One folder or file per enemy, and what they share.
 | `Enemy_GetViewSide` | `game` 00613D80 | 41 | [draft](../../src/game/enemies/targeting/targeting_f2.c#L239) | Where the direction from `from` to `to` lies in a's view, range wide: 0xFFFF for an all-round view (0x10000), 0x8002 or 0x8001 in view on one side of its heading or the other, 2 or 1 out of view on ... |
 | `Crow_CheckSavedPose` | `game` 005BA550 | 42 | [the other game's C](../../src/game/enemies/common/saved_pose_checks.c#L31) | Crow, table slot 5: whether the saved pose is less than 500 units away and the saved step is 8, 9, 12 or 13 |
 | `f2_func_0067C1A0` | `game` 0067C1A0 | 48 | [zombie_11_f2.c](../../src/game/enemies/zombie/zombie_11_f2.c) | Calls Zombie\_SetMotionBlend |
-| `func_006B17E0` | `game` 006B17E0 | 49 | [giant_spider_f2.c](../../src/game/enemies/giant_spider/giant_spider_f2.c) | Nothing known yet |
 | `func_0069F6D0` | `game` 0069F6D0 | 50 | [caterpillar_saved_pose_f2.c](../../src/game/enemies/caterpillar/caterpillar_saved_pose_f2.c) | Called by func\_006985B0. Calls Effect\_SpawnAtFloorBelow |
 | `func_00684070` | `game` 00684070 | 53 | [zombie_14_f2.c](../../src/game/enemies/zombie/zombie_14_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, Zombie\_SetMotionBlend, classify\_interaction\_status\_from\_room\_masks\_and\_scene\_slot\_state\_candidate |
 | `Zombie_ChooseStateByHomeDistance` | `game` 00684E60 | 53 | [zombie_20_f2.c](../../src/game/enemies/zombie/zombie_20_f2.c) | Its name says: Zombie ChooseStateByHomeDistance |
@@ -98,10 +97,10 @@ One folder or file per enemy, and what they share.
 | `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate` | `game` 00611330 | 77 | [draft](../../src/game/enemies/targeting/targeting_3.c#L54) | One of kind's eight waits at random, by the difficulty (D\_006F7740, in seconds), scaled by the percentage the weapon that hit t has in D\_006F79E0, in game frames (at least 1) |
 | `func_00688440` | `game` 00688440 | 77 | [zombie_18_f2.c](../../src/game/enemies/zombie/zombie_18_f2.c) | Called by func\_00674C50, func\_006829C0. Calls func\_00688580 |
 | `func_006EC930` | `game` 006EC930 | 77 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, EnemySet\_FindThing |
-| `func_006EE0E0` | `game` 006EE0E0 | 77 | [enemy_place_messages_f2.c](../../src/game/enemies/common_update/enemy_place_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_RunKindHandler4, Enemy\_RunKindHandler0 |
+| `func_006EE0E0` | `game` 006EE0E0 | 77 | [enemy_place_messages_f2.c](../../src/game/enemies/common_update/enemy_place_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_CanSlideToSavedPose, Enemy\_StartSlideToSavedPose |
 | `func_006AA0B0` | `game` 006AA0B0 | 78 | [giant_bee_f2.c](../../src/game/enemies/giant_bee/giant_bee_f2.c) | Calls Thing\_PickTarget, GiantBee\_StartAction, select\_interaction\_response\_code\_from\_actor\_policy\_and\_contact\_candidate |
 | `func_006EB9E0` | `game` 006EB9E0 | 79 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate. Calls encode\_float\_xyz, append\_low\_order\_integer\_bits |
-| `func_006EF3F0` | `game` 006EF3F0 | 80 | [enemy_place_messages_f2.c](../../src/game/enemies/common_update/enemy_place_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_RunKindHandler4, Enemy\_RunKindHandler0 |
+| `func_006EF3F0` | `game` 006EF3F0 | 80 | [enemy_place_messages_f2.c](../../src/game/enemies/common_update/enemy_place_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_CanSlideToSavedPose, Enemy\_StartSlideToSavedPose |
 | `f2_func_005813A0` | `game` 005813A0 | 82 | [shared_actions.c](../../src/game/enemies/gamma_hunter/shared_actions.c) | Calls GammaHunter\_PlayMotion, activate\_actor\_animation\_track\_banks, Enemy\_ForgetTargets |
 | `Enemy_FindNextRouteDoorPose` | `game` 00615790 | 82 | [enemy_route_goal_f2.c](../../src/game/enemies/common_update/enemy_route_goal_f2.c) | As in the other game: When the enemy's route of rooms leads out of the room it is in, gives the door it takes, and the frame and place to go through it from, and returns 1; 0 otherwise |
 | `func_006EB720` | `game` 006EB720 | 82 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate. Calls encode\_float\_xyz, append\_low\_order\_integer\_bits |
@@ -130,7 +129,7 @@ One folder or file per enemy, and what they share.
 | `Licker_ChooseNextAction` | `game` 005FC750 | 96 | [the other game's C](../../src/game/enemies/licker/licker_choose_and_start.c#L32) | Picks the next action toward its target when a step has finished, unless scenario 2 wants it elsewhere |
 | `func_0062E560` | `game` 0062E560 | 96 | [scissortail_4.c](../../src/game/enemies/scissortail/scissortail_4.c) | Called by reroll\_actor\_step, select\_actor\_target\_response\_then\_adjust\_approach\_turn\_and\_restore\_phase, Scissortail\_SetAction. Calls Enemy\_RandomWaitFrames, ... |
 | `func_00685690` | `game` 00685690 | 96 | [zombie_placed_grab.c](../../src/game/enemies/zombie/zombie_placed_grab.c) | Calls Zombie\_CanAttackTarget, Thing\_Notices, Enemy\_EnterState |
-| `func_006EEEC0` | `game` 006EEEC0 | 96 | [enemy_place_messages_f2.c](../../src/game/enemies/common_update/enemy_place_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Nav\_GetNodePos, Enemy\_RunKindHandler4 |
+| `func_006EEEC0` | `game` 006EEEC0 | 96 | [enemy_place_messages_f2.c](../../src/game/enemies/common_update/enemy_place_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Nav\_GetNodePos, Enemy\_CanSlideToSavedPose |
 | `func_005FC9A0` | `game` 005FC9A0 | 97 | [licker_revive_and_surfaces_f2.c](../../src/game/enemies/licker/licker_revive_and_surfaces_f2.c) | Called by Licker\_SetStepTimersF2 |
 | `func_006EE700` | `game` 006EE700 | 99 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_UnpackInterestRows |
 | `func_005859F0` | `game` 005859F0 | 100 | [regis_licker_turn_and_motion.c](../../src/game/enemies/regis_licker/regis_licker_turn_and_motion.c) | Called by func\_00583B20. Calls Enemy\_UpdatePlayerInterest, Thing\_PickTarget, test\_and\_apply\_related\_actor\_interaction\_admission\_candidate |
@@ -252,7 +251,7 @@ One folder or file per enemy, and what they share.
 | `func_00604870` | `game` 00612AE0 | 198 | [targeting_3.c](../../src/game/enemies/targeting/targeting_3.c) | Called by Enemy\_UpdatePlayerInterest. Calls func\_00612FE0, func\_00612E00, func\_00613180 |
 | `func_005EC680` | `game` 005EC680 | 199 | [alpha_hunter_door_and_stagger.c](../../src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c) | Calls AlphaHunter\_ChangeMotionF2, tick\_actor\_animation\_tracks\_candidate, AlphaHunter\_ChangeAction |
 | `func_0062FA30` | `game` 0062FA30 | 199 | [licker_steps_f2.c](../../src/game/enemies/licker/licker_steps_f2.c) | Called by func\_0062A500, func\_0062AAB0, func\_0062AC70. Calls shorten\_segment\_endpoint\_across\_grid\_lists\_and\_global\_list\_copy\_contact\_type\_candidate, heading\_to\_target\_aligned, S16\_ClampAbs |
-| `func_006F04C0` | `game` 006F04C0 | 199 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by Enemy\_WriteRouteMsg59, Enemy\_WritePlaceActionMsg60, Enemy\_WriteTargetActionMsg87 |
+| `func_006F04C0` | `game` 006F04C0 | 199 | [common_update.c](../../src/game/enemies/common_update/common_update.c) | Called by Enemy\_WriteRouteMsg59, Enemy\_WritePlaceActionMsg60, Enemy\_WriteTargetActionMsg87 |
 | `func_0069E9E0` | `game` 0069E9E0 | 200 | [caterpillar_f2.c](../../src/game/enemies/caterpillar/caterpillar_f2.c) | Called by Caterpillar\_WaitThenAppear, Caterpillar\_WaitThenRaise, Caterpillar\_WaitBeforeNextMove. Calls Caterpillar\_IsRoomOwner, Caterpillar\_SetGoalToNearestNode, Caterpillar\_TryCloseAttack |
 | `func_006A6FC0` | `game` 006A6FC0 | 200 | [giant_bee.c](../../src/game/enemies/giant_bee/giant_bee.c) | Calls GiantBee\_PlayMotion, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
 | `func_005DD0B0` | `game` 005DD0B0 | 204 | [dog_f2.c](../../src/game/enemies/dog/dog_f2.c) | Calls Dog\_ChangeMotion, Enemy\_ForgetTargets, Dog\_StartAction |
@@ -1714,15 +1713,15 @@ Telling the other players of an online game what happens here, and acting on wha
 | `func_006ED460` | `game` 006ED460 | 66 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, EnemySet\_FindThing, read\_low\_order\_integer\_bits |
 | `func_006EAA80` | `game` 006EAA80 | 80 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing |
 | `func_006EA910` | `game` 006EA910 | 90 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate |
-| `func_006EAE40` | `game` 006EAE40 | 93 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_RunKindHandler4, Enemy\_RunKindHandler0 |
-| `func_006EA790` | `game` 006EA790 | 95 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Nav\_GetNodePos, Enemy\_RunKindHandler4 |
-| `func_006EEC40` | `game` 006EEC40 | 95 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_RunKindHandler4, Enemy\_RunKindHandler0 |
+| `func_006EAE40` | `game` 006EAE40 | 93 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_CanSlideToSavedPose, Enemy\_StartSlideToSavedPose |
+| `func_006EA790` | `game` 006EA790 | 95 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Nav\_GetNodePos, Enemy\_CanSlideToSavedPose |
+| `func_006EEC40` | `game` 006EEC40 | 95 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_CanSlideToSavedPose, Enemy\_StartSlideToSavedPose |
 | `func_006E9EE0` | `game` 006E9EE0 | 110 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate. Calls encode\_float\_xyz, append\_low\_order\_integer\_bits, Enemy\_PackInterest |
 | `func_006E9AD0` | `game` 006E9AD0 | 117 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate. Calls encode\_float\_xyz, append\_low\_order\_integer\_bits, Enemy\_PackInterest |
 | `select_nearby_eligible_related_actor_and_record_request_candidate` | `game` 00625420 | 126 | [online.c](../../src/online/game_session/keeping_players_in_step/online.c) | Its name says: select nearby eligible related actor and record request |
 | `func_006EA0A0` | `game` 006EA0A0 | 133 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, EnemySet\_FindThing |
 | `func_006E9CB0` | `game` 006E9CB0 | 140 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, EnemySet\_FindThing |
-| `func_006EDC10` | `game` 006EDC10 | 140 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_UnpackInterestRows, Enemy\_RunKindHandler4 |
+| `func_006EDC10` | `game` 006EDC10 | 140 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_UnpackInterestRows, Enemy\_CanSlideToSavedPose |
 
 ## Online: lobby
 

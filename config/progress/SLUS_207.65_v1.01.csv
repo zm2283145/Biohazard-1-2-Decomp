@@ -3989,7 +3989,7 @@ address,size,name,source
 0x6d3a90,384,,
 0x6d3c10,184,GiantSpider_SetFallTimer,src/game/enemies/giant_spider/giant_spider_f1.c
 0x6d3cd0,112,,
-0x6d3d40,180,test_actor_6d_cached_target_class_one_within_500_candidate,src/game/player/player_27_f1.c
+0x6d3d40,180,GiantSpider_CheckSavedPose,src/game/enemies/giant_spider/saved_pose.c
 0x6d3e00,32,,
 0x6d3e20,1680,dispatch_actor_6d_motion_primary_track_sound_crossings_candidate,src/game/sound/sound.c
 0x6d44b0,144,,

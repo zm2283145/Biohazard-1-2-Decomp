@@ -1,9 +1,9 @@
 /* BOTH GAMES | game > enemies > common > saved_pose_checks.c */
 /* How an enemy catches up with its saved pose. Each enemy type has a "check" (Crow_CheckSavedPose and its like, run
-   through the per-type table D_006DC7E0 in File 1, jtbl_0074E600 in File 2) that decides whether the pose saved in the
+   through the per-type table gEnemyPoseChecks) that decides whether the pose saved in the
    enemy (SavedTargetThing: a position, a heading and the action and step it was saved in) is close enough to move to.
    It also keeps the way there, the turn needed and, for some types, whether the place is more than 200 units away.
-   A second per-type table (D_006DC970) holds the "enter" function that starts the step used to move there.
+   A second per-type table (gEnemySlideStarts) holds the "enter" function that starts the step used to move there.
    The saved pose is probably the one another player sent (the dog's code moves an enemy to it over 20 ticks and then
    restores its action; src/game/enemies/dog/dog_4.c), but nothing here reads the network, so that is a guess.
    Only the types that have a function here are listed; the table slot of each is in its comment. */
@@ -263,13 +263,13 @@ s32 GammaHunter_CheckSavedPose(SavedTargetThing *t) {
     return r;
 }
 
-/* Gamma hunter, table slot 23 of D_006DC970: enters action 1, step 8.
+/* Gamma hunter, table slot 23 of gEnemySlideStarts: enters action 1, step 8.
    File 1 only. */
 void GammaHunter_EnterStep8(DrawObjFull *o) {
     ENTER_ACTION_ONE(o, 8);
 }
 
-/* Crow, table slot 5 of D_006DC970: enters action 1, step 0xD.
+/* Crow, table slot 5 of gEnemySlideStarts: enters action 1, step 0xD.
    File 1 only. */
 void Crow_EnterStepD(DrawObjFull *o) {
     ENTER_ACTION_ONE(o, 0xD);
@@ -310,7 +310,7 @@ s32 TentacleTip_CheckSavedPose(SavedTargetThing *t) {
     return r;
 }
 
-/* Tentacle tip, table slot 55 of D_006DC970: enters action 1, step 9.
+/* Tentacle tip, table slot 55 of gEnemySlideStarts: enters action 1, step 9.
    File 1 only. */
 void TentacleTip_EnterStep9(DrawObjFull *o) {
     ENTER_ACTION_ONE(o, 9);

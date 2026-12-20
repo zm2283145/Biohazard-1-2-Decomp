@@ -15,6 +15,7 @@
  *   action 8  Caterpillar_Hide, hidden */
 
 #include "common.h"
+#include "caterpillar_moves_f2.h"
 #include "thing.h"
 #include "game.h"
 #include "object.h"
@@ -64,15 +65,11 @@ extern u8 gPlayers[];
 extern s16 D_24B200;
 extern u8 D_24B1F8;
 extern s16 D_249FC8[4];
-extern u8 D_0073C790[];
 f32 Thing_MeasurePlayerDistance(ActorF2 *t, s8 p);
 s32 Caterpillar_WaitIfNotRoomOwner();
 s32 func_00611900(ActorF2 *a, ActorF2 *p, s32 mask, s32 id, f32 range);
 s32 Caterpillar_IsRoomOwner();
 s32 Thing_IsInView(ActorF2 *a, f32 *pos, s32 range);
-extern u8 D_0073C8D0[][4];
-extern u8 D_0073C893[];
-extern u8 D_0073C890[][4];
 extern s16 D_0073C524[];
 extern u8 D_0073C928[];
 void activate_actor_animation_track_banks(ActorF2 *a);
@@ -722,15 +719,15 @@ s32 Caterpillar_TryCloseAttack(ActorF2 *a) {
    (four action bytes, of which the third becomes 0xFF) with a random timer over gFrameStep.
    File 2 only. */
 void Caterpillar_ChoosePatternMove(ActorF2 *a, s32 pattern) {
-    u8 *row;
+    u8 (*row)[4];
     s32 i;
 
     if (Caterpillar_WaitIfNotRoomOwner(a) == 0) {
         D_24B1F8 = random_number(1) & 0xF;
         D_24B200 = 0;
-        row = D_0073C790 + ((u8)pattern << 6);
+        row = D_0073C790[(u8)pattern];
         while ((i = D_24B200) < 4) {
-            a->act[i] = (row + D_24B1F8 * 4)[i];
+            a->act[i] = row[D_24B1F8][i];
             D_24B200++;
         }
         a->act[2] = 0xFF;

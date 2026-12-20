@@ -3,13 +3,14 @@
  * messages from other machines, and the per-type handler tables.
  *
  * Taking a new target when hit, adding to the knock-down counter and counting it down, and the unpacking of the
- * interest rows are the first functions. The four per-type handler tables are run by Enemy_RunKindHandler1 to 4;
- * what each phase is, is not known. */
+ * interest rows are the first functions. Each enemy type has a check and a start function for sliding to a
+ * saved pose. File 1 also dispatches door actions, hit reactions and action flags by enemy type. */
 
 #include "common.h"
 #include "ver.h"
 #include "object.h"
 #include "thing.h"
+#include "enemy_kind_handlers.h"
 #include "options.h"
 #include "game.h"
 #include "enemy.h"
@@ -38,13 +39,6 @@ extern u8 gEnemySetTimer[];
 extern u8 D_006F75E0[4][8][8];
 extern u8 D_006F76E0[][8];
 
-extern void (*D_006DCE20[])(Thing *t);
-#ifdef VERSION_F2
-extern void (*jtbl_0074E600[])(Thing *t);
-#endif
-extern void (*D_006DC970[])(Thing *t);
-extern void (*D_006DCB00[])(Thing *t);
-extern void (*D_006DCC90[])(Thing *t);
 extern void (*D_006DD850[])(DrawObjFull *o);
 
 void func_00340310(s16 rx, s16 ry, s16 rz, Mat44 *m);
@@ -326,64 +320,61 @@ s32 Enemy_CanActOnMessageClass(EnemySet *set, Thing *t, u8 cls) {
     return 1;
 }
 
-/* Does nothing and returns 0; it sits beside the four per-type handler dispatchers, probably as an entry of their
-   tables.
-   File 1 only. */
-s32 Enemy_ZeroHandlerA(void) {
-    return 0;
-}
-
-/* Does nothing; it sits beside the four per-type handler dispatchers, probably as an entry of their tables.
-   File 1 only. */
-void Enemy_EmptyHandlerA(void) {
-}
-
-/* Runs the handler that the first per-type table holds for the enemy's type. Which phase of the enemy's update it is
-   is not known.
-   File 1 only. */
-void Enemy_RunKindHandler1(Thing *t) {
-    D_006DC970[t->kind](t);
-}
-
-/* Does nothing; probably an entry of the second per-type handler table.
-   File 1 only. */
-void Enemy_EmptyHandlerB(void) {
-}
-
-/* Runs the handler that the second per-type table holds for the enemy's type. Which phase of the enemy's update it is
-   is not known.
-   File 1 only. */
-void Enemy_RunKindHandler2(Thing *t) {
-    D_006DCB00[t->kind](t);
-}
-
-/* Does nothing and returns 0; probably an entry of the third per-type handler table.
-   File 1 only. */
-s32 Enemy_ZeroHandlerB(void) {
-    return 0;
-}
-
-/* Runs the handler that the third per-type table holds for the enemy's type. Which phase of the enemy's update it is
-   is not known.
-   File 1 only. */
-void Enemy_RunKindHandler3(Thing *t) {
-    D_006DCC90[t->kind](t);
-}
-
-/* Does nothing; probably an entry of the fourth per-type handler table.
-   File 1 only. */
-void Enemy_EmptyHandlerC(void) {
-}
-
-/* Runs the handler that the fourth per-type table holds for the enemy's type (File 2 has a table of its own). Which
-   phase of the enemy's update it is is not known.
+/* Checks whether this enemy can slide to the pose the other machine sent.
    Both games. */
-void Enemy_RunKindHandler4(Thing *t) {
-#ifdef VERSION_F2
-    jtbl_0074E600[t->kind](t);
-#else
-    D_006DCE20[t->kind](t);
-#endif
+s32 Enemy_CanSlideToSavedPose(Thing *t) {
+    return gEnemyPoseChecks[t->kind](t);
+}
+
+/* Starts the slide selected for this enemy type.
+   Both games. */
+void Enemy_StartSlideToSavedPose(Thing *t) {
+    gEnemySlideStarts[t->kind](t);
+}
+
+/* Reject a saved pose for types that do not slide.
+   File 1 only. */
+s32 Enemy_ZeroHandlerA(Thing *t) {
+    return 0;
+}
+
+/* Do nothing for types without a slide.
+   File 1 only. */
+void Enemy_EmptyHandlerA(Thing *t) {
+}
+
+/* Do nothing for types without a door action.
+   File 1 only. */
+void Enemy_EmptyHandlerB(Thing *t) {
+}
+
+/* Starts the door action for a zombie. Other types do nothing.
+   File 1 only. */
+void Enemy_RunDoorAction(Thing *t) {
+    gEnemyDoorActions[t->kind](t);
+}
+
+/* Return zero for types without a hit reaction here.
+   File 1 only. */
+s32 Enemy_ZeroHandlerB(Thing *t) {
+    return 0;
+}
+
+/* Runs the hit reaction for a zombie. Other types return zero.
+   File 1 only. */
+s32 Enemy_DispatchHitReaction(Thing *t) {
+    return gEnemyHitReactions[t->kind](t);
+}
+
+/* Ignore the action flag for types other than zombies.
+   File 1 only. */
+void Enemy_EmptyHandlerC(Thing *t, s32 flag) {
+}
+
+/* Passes the received flag to the zombie action. Other types ignore it.
+   File 1 only. */
+void Enemy_RunFlagAction(Thing *t, s32 flag) {
+    gEnemyFlagActions[t->kind](t, flag);
 }
 
 /* Tells whether the enemy's interest in its target, a player, has reached 4000 (enemy type 1) or 250 (the others).

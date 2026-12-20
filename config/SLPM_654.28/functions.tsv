@@ -2281,14 +2281,14 @@ game	0060EF90	74	Enemy_CanActOnMessageClass	C
 game	0060F0C0	64	Enemy_ApplyHitDamage	C	60EF30 6352B0 60EA80
 game	0060F1C0	2	Enemy_ZeroHandlerA	C	
 game	0060F1D0	2	Enemy_EmptyHandlerA	C	
-game	0060F1E0	8	Enemy_RunKindHandler0	C	
-game	0060F200	8	Enemy_RunKindHandler1	C	
+game	0060F1E0	8	Enemy_CanSlideToSavedPose	C	
+game	0060F200	8	Enemy_StartSlideToSavedPose	C	
 game	0060F220	2	Enemy_EmptyHandlerB	C	
-game	0060F230	8	Enemy_RunKindHandler2	C	
+game	0060F230	8	Enemy_RunDoorAction	C	
 game	0060F250	2	Enemy_ZeroHandlerB	C	
-game	0060F260	8	Enemy_RunKindHandler3	C	
+game	0060F260	8	Enemy_DispatchHitReaction	C	
 game	0060F280	2	Enemy_EmptyHandlerC	C	
-game	0060F290	8	Enemy_RunKindHandler4	C	
+game	0060F290	8	Enemy_RunFlagAction	C	
 game	0060F2B0	2	Enemy_UnusedFrameHookOne	C	
 game	0060F2C0	2	Enemy_UnusedFrameHookTwo	C	
 game	0060F2D0	28	Enemy_IsInterestedInPlayerTarget	C	
@@ -4026,7 +4026,7 @@ game	006A13A0	29	GiantSpider_PlayWalkOrStandMotion	C	6A11E0 55C4E0
 game	006A1420	94	GiantSpider_GetYawToPoint	C	577D80
 game	006A15A0	45	GiantSpider_SetFallTimer	C	
 game	006A1660	27	GiantSpider_AlignAndMove	C	577E00 69FC90
-game	006A16D0	45	test_actor_6d_cached_target_class_one_within_500_candidate	C	
+game	006A16D0	45	GiantSpider_CheckSavedPose	C	
 game	006A1790	7	GiantSpider_StartAction1Step8	C	
 game	006A17B0	420	dispatch_actor_6d_motion_primary_track_sound_crossings_candidate	C	578DB0
 game	006A1E40	35	run_hellfire_enemy_set_operation	C	5A0720 5A07C0

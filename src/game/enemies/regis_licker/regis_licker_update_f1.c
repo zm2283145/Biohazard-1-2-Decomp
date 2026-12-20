@@ -2,6 +2,7 @@
 /* Regis Licker (type 20), File 1: its frame update (RegisLicker_Update) and its two ways of dying in action 4. */
 
 #include "common.h"
+#include "enemy_knock.h"
 #include "gamedecl.h"
 #include "thing.h"
 
@@ -12,7 +13,6 @@ typedef struct {
 
 extern u32 gEventFlags[];        /* the event flags */
 extern void (*D_006D6490[])(Thing *t);
-extern u8 D_006D64E0[];
 
 void conditionally_encode_actor_action_and_flush_changed_record_candidate(void *t, s8 n);
 s32 is_session_submode_1_or_2();

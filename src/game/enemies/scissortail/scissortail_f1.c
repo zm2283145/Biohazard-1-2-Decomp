@@ -4,6 +4,7 @@
  * t->unkBA3 says how it is aligned: 0 upright on the floor, 1 or 2 to the normal of the surface it clings to. */
 
 #include "common.h"
+#include "enemy_knock.h"
 #include "object.h"
 #include "enemy.h"
 #include "game.h"
@@ -39,7 +40,6 @@ typedef struct {
 } ProbeView;
 
 extern void (*D_006DE5C0[])(Thing *t);  /* its actions */
-extern u8 D_006DE6A8[];
 extern f32 D_00239E34;
 extern ActionWeaponRow gWeapons[];
 extern u8 D_00389695[];

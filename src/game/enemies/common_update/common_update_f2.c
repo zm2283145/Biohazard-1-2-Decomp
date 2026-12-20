@@ -112,7 +112,6 @@ typedef struct {
     s16 row[6][10]; /* 0xC00 */
 } ActorRows;
 u8 *read_low_order_integer_bits(s32 *value, u8 *p, s8 bit, s32 width, s8 *outBit);
-extern void (*jtbl_0074E790[])(Thing *t);
 
 /* File 2's copy of Enemy_FollowPendingTarget.
    File 2 only. */
@@ -790,20 +789,13 @@ u8 *Enemy_UnpackInterest(ActorF2 *a, u8 *p, s8 bit, s8 *end, u16 group, u16 coun
     return p;
 }
 
-/* Does nothing and returns 0; probably an entry of a per-type handler table.
+/* Reject a saved pose for types that do not slide.
    File 2 only. */
-s32 Enemy_ZeroHandlerC(void) {
+s32 Enemy_ZeroHandlerC(Thing *t) {
     return 0;
 }
 
-/* Does nothing; probably an entry of a per-type handler table.
+/* Do nothing for types without a slide.
    File 2 only. */
-void Enemy_EmptyHandlerD(void) {
-}
-
-/* Runs the handler that a per-type table holds for the enemy's type (File 2 has a table of its own). Which phase of
-   the enemy's update it is is not known.
-   File 2 only. */
-void Enemy_RunKindHandler0(Thing *t) {
-    jtbl_0074E790[t->kind](t);
+void Enemy_EmptyHandlerD(Thing *t) {
 }

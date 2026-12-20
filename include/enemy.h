@@ -383,7 +383,7 @@ typedef struct Enemy {
     s16 unkCC6;                      /* 0xCC6 / 0xCDE */
     s16 unkCC8;                      /* 0xCC8 / 0xCE0 */
     u8 unkCCA[1];
-    u8 unkCCB;                       /* 0xCCB / 0xCE3 */
+    u8 slideBlock;                   /* 0xCCB / 0xCE3: nonzero blocks a slide for the giant spider and scissortail */
     u8 color[4];                     /* 0xCCC / 0xCE4: r, g, b, opacity */
     s8 unk_CD0;                      /* 0xCD0 / 0xCE8 */
     u8 unkCD1[6];

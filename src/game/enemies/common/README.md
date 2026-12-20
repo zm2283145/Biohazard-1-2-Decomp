@@ -114,10 +114,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy32_CheckSavedPose` | Enemy type 32 (not named yet), table slot 32: like GammaHunter_CheckSavedPose, but for steps 0 to 7, 9, 11 to 14 and 17, and it does not note whether the place ... |
 | `Dog_CheckSavedPose` | The dog (ENEMY_DOG, table slot 2; slot 65 uses it too): like GammaHunter_CheckSavedPose, for steps 0 to 7 |
 | `Enemy30_CheckSavedPose` | Enemy type 30 (src/game/enemies/type_30), table slot 30: the same check as Dog_CheckSavedPose |
-| `GammaHunter_EnterStep8` | Gamma hunter, table slot 23 of D_006DC970: enters action 1, step 8 |
-| `Crow_EnterStepD` | Crow, table slot 5 of D_006DC970: enters action 1, step 0xD |
+| `GammaHunter_EnterStep8` | Gamma hunter, table slot 23 of gEnemySlideStarts: enters action 1, step 8 |
+| `Crow_EnterStepD` | Crow, table slot 5 of gEnemySlideStarts: enters action 1, step 0xD |
 | `TentacleTip_CheckSavedPose` | Tentacle tip (ENEMY_TENTACLE_TIP), table slot 55: like GammaHunter_CheckSavedPose, for steps 0 to 8 |
-| `TentacleTip_EnterStep9` | Tentacle tip, table slot 55 of D_006DC970: enters action 1, step 9 |
+| `TentacleTip_EnterStep9` | Tentacle tip, table slot 55 of gEnemySlideStarts: enters action 1, step 9 |
 
 ### [set_route_start.c](set_route_start.c)
 

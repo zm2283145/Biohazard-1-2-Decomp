@@ -3,6 +3,7 @@
  * idle, walking, emerging and leaving-the-room steps. The steps of all actions are listed in leechman_steps_f1.c. */
 
 #include "common.h"
+#include "enemy_knock.h"
 #include "thing.h"
 #include "enemy.h"
 #include "game.h"
@@ -47,7 +48,6 @@ extern s8 D_0023BE14; /* how many players are in the game */
 extern u8 gFrameStep; /* frames per game frame */
 extern DrawObjFull gPlayers[]; /* the players */
 extern void (*D_006D6F20[])(Thing *t); /* its actions */
-extern u8 D_006D6FC8[];
 extern Vec3 D_006D7030;
 extern f32 D_006E6D10[];
 extern SpeedRow gEnemySpeeds[];

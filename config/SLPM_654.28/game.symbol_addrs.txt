@@ -3992,22 +3992,22 @@ Enemy_IsRunByThisMachine = 0x0060EF30; // type:func
 Enemy_CanActOnMessageClass = 0x0060EF90; // type:func guess
 // src: BEHAVIOUR subtracts the hit's damage from health and returns death or knock-down (call sites: neptune_shark_5_f1.c,queen_leech.c) (review-17)
 Enemy_ApplyHitDamage = 0x0060F0C0; // type:func
-// src: COMMUNITY unverified community label (high)
-Enemy_RunKindHandler0 = 0x0060F1E0; // type:func guess
-// src: COMMUNITY unverified community label (high)
-Enemy_RunKindHandler1 = 0x0060F200; // type:func guess
+// src: BEHAVIOUR calls gEnemyPoseChecks indexed by enemy type
+Enemy_CanSlideToSavedPose = 0x0060F1E0; // type:func
+// src: BEHAVIOUR calls gEnemySlideStarts indexed by enemy type
+Enemy_StartSlideToSavedPose = 0x0060F200; // type:func
 // src: BEHAVIOUR function: An empty entry in the per-type table of saved-state room handlers. (C name func_0060F220; table 6DCB00[0] 6DCB00[2] 6DCB00[3] 6DCB00[4]; src/both_games/game/enemies/common_update/common_upda
 Enemy_EmptyHandlerB = 0x0060F220; // type:func guess
-// src: COMMUNITY unverified community label (high)
-Enemy_RunKindHandler2 = 0x0060F230; // type:func guess
+// src: BEHAVIOUR calls gEnemyDoorActions indexed by enemy type
+Enemy_RunDoorAction = 0x0060F230; // type:func
 // src: BEHAVIOUR function: An empty entry in the per-type table of saved-state replies, which answers no. (C name func_0060F250; table 6DCC90[0] 6DCC90[2] 6DCC90[3] 6DCC90[4]; src/both_games/game/enemies/common_update
 Enemy_ZeroHandlerB = 0x0060F250; // type:func guess
-// src: COMMUNITY unverified community label (high)
-Enemy_RunKindHandler3 = 0x0060F260; // type:func guess
+// src: BEHAVIOUR calls gEnemyHitReactions indexed by enemy type
+Enemy_DispatchHitReaction = 0x0060F260; // type:func
 // src: BEHAVIOUR function: An empty entry in the last per-type table of saved-state handlers. (C name func_0060F280; table 6DCE20[0] 6DCE20[2] 6DCE20[3] 6DCE20[4]; src/both_games/game/enemies/common_update/common_upda
 Enemy_EmptyHandlerC = 0x0060F280; // type:func guess
-// src: COMMUNITY unverified community label (high)
-Enemy_RunKindHandler4 = 0x0060F290; // type:func guess
+// src: BEHAVIOUR calls gEnemyFlagActions indexed by enemy type
+Enemy_RunFlagAction = 0x0060F290; // type:func
 // src: BEHAVIOUR the current player target scores against its class threshold (call sites: fighting_plans.c) (review-17)
 Enemy_IsInterestedInPlayerTarget = 0x0060F2D0; // type:func
 // src: BEHAVIOUR action 5 of a character: sets flags and runs the step from the table (the community label was actor_action_five_secondary_dispatch)
@@ -6227,8 +6227,8 @@ GiantSpider_GetYawToPoint = 0x006A1420; // type:func
 GiantSpider_SetFallTimer = 0x006A15A0; // type:func
 // src: BEHAVIOUR calls GiantSpider_ApplyMovement; in action 1 step 7 copies the position into its matrix
 GiantSpider_AlignAndMove = 0x006A1660; // type:func guess
-// src: COMMUNITY unverified community label (high)
-test_actor_6d_cached_target_class_one_within_500_candidate = 0x006A16D0; // type:func
+// src: BEHAVIOUR checks a giant spider saved pose for action 1, steps 0 through 5
+GiantSpider_CheckSavedPose = 0x006A16D0; // type:func
 // src: BEHAVIOUR act = 1, 8, 0, 0
 GiantSpider_StartAction1Step8 = 0x006A1790; // type:func guess
 // src: COMMUNITY unverified community label (high)
@@ -8658,3 +8658,13 @@ gGMutantHitPoints = 0x006F7550;
 gThanatosHitPoints = 0x006F7580;
 // src: BEHAVIOUR Enemy_ShowHitEffect reads a part number and signed offset for Queen leech (0x13)
 gQueenLeechHitPoints = 0x006F75B0;
+// src: BEHAVIOUR per-type table that checks whether an enemy can move to a saved pose
+gEnemyPoseChecks = 0x006DC7E0;
+// src: BEHAVIOUR per-type table that starts the move to a saved pose
+gEnemySlideStarts = 0x006DC970;
+// src: BEHAVIOUR per-type table that starts the zombie door action
+gEnemyDoorActions = 0x006DCB00;
+// src: BEHAVIOUR per-type table that reacts to a zombie hit
+gEnemyHitReactions = 0x006DCC90;
+// src: BEHAVIOUR per-type table that tests the received flag before starting zombie action 3
+gEnemyFlagActions = 0x006DCE20;

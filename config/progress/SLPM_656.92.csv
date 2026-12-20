@@ -10066,7 +10066,7 @@ game,GiantSpider_PlayWalkOrStandMotion,0x6b14b0,116,shared,src/game/enemies/gian
 game,GiantSpider_GetYawToPoint,0x6b1530,376,shared,src/game/enemies/giant_spider/giant_spider.c,False,False,True
 game,GiantSpider_SetFallTimer,0x6b16b0,180,version,src/game/enemies/giant_spider/giant_spider_f2.c,False,False,True
 game,GiantSpider_ApplyTiltAndMove,0x6b1770,108,version,src/game/enemies/giant_spider/giant_spider_f2.c,False,False,True
-game,func_006B17E0,0x6b17e0,196,original,,False,False,True
+game,GiantSpider_CheckSavedPose,0x6b17e0,196,shared,src/game/enemies/giant_spider/saved_pose.c,False,False,True
 game,GiantSpider_EnterStep8,0x6b18b0,28,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
 game,dispatch_actor_6d_motion_primary_track_sound_crossings_candidate,0x6b18d0,1680,version,src/game/sound/sound_f2.c,False,False,True
 game,lookup_record_route_sequence_for_type_bank_and_selector_candidate,0x6b1f60,172,shared,src/game/rooms/rooms_4.c,False,False,True
@@ -10762,8 +10762,8 @@ game,Enemy_PackInterest,0x6f0310,160,version,src/game/enemies/common_update/comm
 game,Enemy_UnpackInterest,0x6f03b0,172,version,src/game/enemies/common_update/common_update_f2.c,False,False,True
 game,Enemy_ZeroHandlerC,0x6f0460,8,version,src/game/enemies/common_update/common_update_f2.c,False,False,True
 game,Enemy_EmptyHandlerD,0x6f0470,8,version,src/game/enemies/common_update/common_update_f2.c,False,False,True
-game,Enemy_RunKindHandler4,0x6f0480,32,shared,src/game/enemies/common_update/common_update.c,False,False,True
-game,Enemy_RunKindHandler0,0x6f04a0,32,version,src/game/enemies/common_update/common_update_f2.c,True,False,True
+game,Enemy_CanSlideToSavedPose,0x6f0480,32,shared,src/game/enemies/common_update/common_update.c,False,False,True
+game,Enemy_StartSlideToSavedPose,0x6f04a0,32,shared,src/game/enemies/common_update/common_update.c,False,False,True
 game,func_006F04C0,0x6f04c0,796,original,,False,False,True
 game,Enemy_UnpackInterestRows,0x6f07e0,188,shared,src/game/enemies/common_update/common_update.c,False,False,True
 game,func_006F08A0,0x6f08a0,172,version,src/game/sound/sound_6_f2.c,False,False,True

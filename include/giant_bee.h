@@ -2,6 +2,7 @@
 #define GIANT_BEE_H
 
 #include "common.h"
+#include "enemy_knock.h"
 #include "ver.h"
 #include "thing.h"
 #include "enemy.h"
@@ -50,7 +51,6 @@ extern u8 D_0023BFA0[8];
 extern u16 gOptionsScenario[];
 extern f32 D_0047092C[];
 extern BeePoseSource *D_006F4C98[];
-extern u8 D_006FC1D8[];
 extern f32 D_006FC1EC[];
 extern Vec3 D_006FC1F8;
 extern f32 D_006FC200[];

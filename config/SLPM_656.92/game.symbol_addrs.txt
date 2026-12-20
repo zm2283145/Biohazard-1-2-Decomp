@@ -790,3 +790,9 @@ gZoneInteractionJob = 0x0071880C;
 Enemy_ShowHitEffect = 0x00611EC0; // type:func
 // src: BEHAVIOUR empty handler at index zero in gHitEffects
 Enemy_NoHitEffect = 0x00612140; // type:func
+// src: BEHAVIOUR checks a giant spider saved pose for action 1, steps 0 through 5
+GiantSpider_CheckSavedPose = 0x006B17E0; // type:func
+// src: BEHAVIOUR per-type table that checks whether an enemy can move to a saved pose
+gEnemyPoseChecks = 0x0074E600;
+// src: BEHAVIOUR per-type table that starts the move to a saved pose
+gEnemySlideStarts = 0x0074E790;

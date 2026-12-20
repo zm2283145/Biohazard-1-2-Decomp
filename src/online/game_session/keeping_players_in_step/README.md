@@ -39,7 +39,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_IsRunByThisMachine` | Tells whether this machine runs the enemy: always when playing offline, online only when it owns the enemy's room |
 | `encode_float_xyz` | Writes the three coordinates of a position as 18-bit integers into the bit stream |
 | `decode_int_xyz` | Reads three signed 18-bit integers from the bit stream; the pair of encode_float_xyz |
-| `Enemy_RunKindHandler0` | Runs the handler that a per-type table holds for the enemy's type (File 2 has a table of its own) |
 | `test_actor_c94_bit8_clear` | Tells whether flag 8 of the enemy's flags is clear; what the flag means is not known |
 
 ### [enemy_messages_f2.c](enemy_messages_f2.c)

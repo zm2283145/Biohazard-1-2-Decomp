@@ -6,18 +6,12 @@
    file. The data tables the actions read are in gamedecl.h. */
 
 #include "common.h"
+#include "crowd_place.h"
 #include "ver.h"
 #include "thing.h"
 #include "object.h"
 #include "capcom/objhead.h"
 #include "reloc_record.h"
-
-/* Where a figure stands and how it sways (the crowd), and where a hidden enemy comes back: four places in a row. */
-typedef struct {
-    f32 pos[3];             /* 0x00 */
-    s16 amplitude;          /* 0x0C */
-    u16 period;             /* 0x0E: in frames (0: it stands still) */
-} CrowdPlace;
 
 /* Giant bee (type 0x6C) and giant spider (0x6D): what they keep past the fields Enemy names, from 0xD00
    (File 2: 0xD18). They cling to floors, walls and ceilings: refVec is the normal of the surface they hold on to
@@ -128,7 +122,6 @@ typedef struct {
 } WallProbes;
 
 /* Data */
-extern CrowdPlace D_006E3F30[][4];
 extern u8 gFrameStep;               /* frames per game frame (1, or 2 at 30 fps) */
 extern f32 gEnemySpeeds[][3];         /* per speed row (Enemy.speedRow): its three speeds */
 extern EnemySet gEnemySets[];       /* the scenario's enemy sets */

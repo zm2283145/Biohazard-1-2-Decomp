@@ -1,5 +1,5 @@
 {
-  "inputs": "f97b5d07513afc5dcf288486ccdae8cee65410f21ca3951b04fc02953dafd5c1",
+  "inputs": "17fa448df17a4ceccadba500b026c983f140f12787a91fd5a0beabed26f26407",
   "tools": {
     "us_gameplay.py": "596c02a4412abc91dd0d75a8fb85e069c03daf7d21223f28473a5cd26fe386bb",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,7 +10,7 @@
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "0966be465a2d090316ea986b8c7949d1933899d15dedfad3677c396919f2de25",
-    "objects": "fa40459b42ee31c62228652e2870a4240aee37037589554e0d8c8049c5264dcc",
+    "objects": "054a90b0cc541d767f45c0ea7b865e3960b93a453928aef53bc64cea8df00945",
     "report": "c0885dd30f567e26f28216e8c5fd69870da14a4ef6291cf1318eaec21b8ad0ae",
     "tables": [
       {
@@ -119,9 +119,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "7e431963eb060b0b37674113d16a7868b7369f78fbd229a0d1bcbd95bf9f78a2",
-    "objects": "53b2dc1f12158d6c2685957575f7dc51337d56200b4908289dd662b33050122d",
-    "report": "67d80efbb7a75db5db1085accc71f4f6afa0f3a7ede591d84302a70ade0e6d1b",
+    "audit": "d097d1bf4b2fcd62c28b02447f26330278498a79697e334de5b16c96647ba390",
+    "objects": "88dd8862d8af296a47360965d4b12282498210637c2e19e7dde477876ee34372",
+    "report": "bcbc5f8f009a458679f70b3e580510eb3d0cb16639db6406f262ec96446b4e3c",
     "tables": [
       {
         "name": "func_007100D0",
@@ -401,6 +401,11 @@
       {
         "name": "GiantSpider_SetStepTimers",
         "address": 8143904,
+        "size": 24
+      },
+      {
+        "name": "GiantSpider_CheckSavedPose",
+        "address": 8143936,
         "size": 24
       }
     ]

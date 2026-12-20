@@ -3,6 +3,7 @@
    (Dog_RunMoveActionF2) and the hurt steps File 2 has of its own. */
 
 #include "common.h"
+#include "enemy_knock.h"
 #include "thing.h"
 #include "game.h"
 #include "gamedecl.h"
@@ -24,7 +25,6 @@ typedef struct {
 
 extern void (*D_006DA8A0[])(Thing *t); /* its actions */
 extern void (*D_0071C590[])(Thing *t); /* the steps of action 1 */
-extern u8 D_006DA968[];
 
 void activate_actor_animation_track_banks(Thing *t);
 void Dog_StartStepTimers(Thing *t);

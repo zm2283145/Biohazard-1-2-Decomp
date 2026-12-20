@@ -98,4 +98,12 @@ Drafts that do not match the game yet: `load_scenario_emd_records_and_expand_sel
 
 ### [sight_and_turning.c](sight_and_turning.c)
 
+### [update_slots_f1.c](update_slots_f1.c)
+
+**File 1 only.**
+
+### [update_slots_f2.c](update_slots_f2.c)
+
+**File 2 only.**
+
 Made by `tools/signs.py`.

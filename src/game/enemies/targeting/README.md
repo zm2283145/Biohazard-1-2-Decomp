@@ -8,6 +8,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [distance_score.c](distance_score.c)
+
 ### [hit_effect_f2.c](hit_effect_f2.c)
 
 **File 2 only.**
@@ -32,6 +34,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_ScoreTargetInView` | Updates t's interest in target from proximity, sight cone and close range, or decays it when unseen |
 
 ### [random_waits.c](random_waits.c)
+
+### [target_priorities_f1.c](target_priorities_f1.c)
+
+**File 1 only.**
+
+### [target_priorities_f2.c](target_priorities_f2.c)
+
+**File 2 only.**
 
 ### [targeting.c](targeting.c)
 

@@ -25,15 +25,16 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_DecayKnockDown` | Counts the knock-down counter down to 0, one point every other frame |
 | `Enemy_UnpackInterestRows` | Rebuilds the enemy's interest in each player and NPC from the four packed words of a message: the table row in the top 3 bits, the value in the middle and the ... |
 | `Enemy_CanActOnMessageClass` | Says whether an enemy may act on a message of the given class |
-| `Enemy_ZeroHandlerA` | Does nothing and returns 0; it sits beside the four per-type handler dispatchers, probably as an entry of their tables |
-| `Enemy_EmptyHandlerA` | Does nothing; it sits beside the four per-type handler dispatchers, probably as an entry of their tables |
-| `Enemy_RunKindHandler1` | Runs the handler that the first per-type table holds for the enemy's type |
-| `Enemy_EmptyHandlerB` | Does nothing; probably an entry of the second per-type handler table |
-| `Enemy_RunKindHandler2` | Runs the handler that the second per-type table holds for the enemy's type |
-| `Enemy_ZeroHandlerB` | Does nothing and returns 0; probably an entry of the third per-type handler table |
-| `Enemy_RunKindHandler3` | Runs the handler that the third per-type table holds for the enemy's type |
-| `Enemy_EmptyHandlerC` | Does nothing; probably an entry of the fourth per-type handler table |
-| `Enemy_RunKindHandler4` | Runs the handler that the fourth per-type table holds for the enemy's type (File 2 has a table of its own) |
+| `Enemy_CanSlideToSavedPose` | Checks whether this enemy can slide to the pose the other machine sent |
+| `Enemy_StartSlideToSavedPose` | Starts the slide selected for this enemy type |
+| `Enemy_ZeroHandlerA` | Reject a saved pose for types that do not slide |
+| `Enemy_EmptyHandlerA` | Do nothing for types without a slide |
+| `Enemy_EmptyHandlerB` | Do nothing for types without a door action |
+| `Enemy_RunDoorAction` | Starts the door action for a zombie |
+| `Enemy_ZeroHandlerB` | Return zero for types without a hit reaction here |
+| `Enemy_DispatchHitReaction` | Runs the hit reaction for a zombie |
+| `Enemy_EmptyHandlerC` | Ignore the action flag for types other than zombies |
+| `Enemy_RunFlagAction` | Passes the received flag to the zombie action |
 | `Enemy_IsInterestedInPlayerTarget` | Tells whether the enemy's interest in its target, a player, has reached 4000 (enemy type 1) or 250 (the others) |
 | `Actor_RunActionFive` | Action 5 of a character or NPC: sets its status flags, on the first frame lets go of the direction it kept since the camera cut when this machine plays it, and ... |
 
@@ -87,9 +88,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_ApplyGoalStepMsg90` | Message 90, apply: gives a set the packed position of the message and its hidden step; byte for byte the same as Enemy_ApplyGoalMsg30 |
 | `Enemy_PackInterest` | Packs rows of the enemy's interest table, a given number of 13-bit values, into the bit stream and returns where the stream ends |
 | `Enemy_UnpackInterest` | Reads a given number of 13-bit values from the bit stream into one row of the enemy's interest table and returns where the stream ends |
-| `Enemy_ZeroHandlerC` | Does nothing and returns 0; probably an entry of a per-type handler table |
-| `Enemy_EmptyHandlerD` | Does nothing; probably an entry of a per-type handler table |
-| `Enemy_RunKindHandler0` | Runs the handler that a per-type table holds for the enemy's type (File 2 has a table of its own) |
+| `Enemy_ZeroHandlerC` | Reject a saved pose for types that do not slide |
+| `Enemy_EmptyHandlerD` | Do nothing for types without a slide |
 
 ### [common_update_3.c](common_update_3.c)
 
@@ -129,6 +129,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Enemy_MoveAllOntoFloor` | Moves every enemy, by what carries it or into the walls, then puts it on its floor |
 | `choose_random_predicate_admitted_u16_from_ffff_terminated_list_candidate` | Picks at random one of the ids in a list (ended by 0xFFFF) out of the first 16 that a motion lookup accepts for the enemy; 0 when it accepts none |
 | `Enemy_TickEverySecond` | Counts frames for an enemy that this machine runs and returns 1 once a second, 0 otherwise |
+
+### [enemy_handlers_f1.c](enemy_handlers_f1.c)
+
+**File 1 only.**
+
+### [enemy_handlers_f2.c](enemy_handlers_f2.c)
+
+**File 2 only.**
 
 ### [enemy_hit_damage_f2.c](enemy_hit_damage_f2.c)
 

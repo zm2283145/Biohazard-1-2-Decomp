@@ -17,6 +17,7 @@
  *   jtbl_006E4C60   the steps of action 10 */
 
 #include "common.h"
+#include "enemy_knock.h"
 #include "ver.h"
 #include "thing.h"
 #include "options.h"
@@ -38,7 +39,6 @@ typedef struct {
 } ThingSpeed;
 
 extern void (*D_006E49E0[])(Thing *t);
-extern u8 D_006E4C78[];
 extern EnemySet gEnemySets[];
 extern s8 *D_0023AD30[2];
 extern f32 D_00239E7C;          /* -9.8 */

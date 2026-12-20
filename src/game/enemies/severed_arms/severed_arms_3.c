@@ -61,7 +61,7 @@ void SeveredArms_Update(Thing *t) {
         build_rotated_actor_displacement_candidate_0062CA30((DrawObjFull *)t);
     }
     enqueue_work_pointer_with_tags2_7(t);
-    Enemy_RunKnockbacks(t, (KnockDef *)D_006FFEE8, (Knock *)t->unkD1C);
+    Enemy_RunKnockbacks(t, D_006FFEE8, (Knock *)t->unkD1C);
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
 }
 

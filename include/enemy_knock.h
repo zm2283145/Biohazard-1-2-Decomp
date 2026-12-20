@@ -4,7 +4,7 @@
 #include "common.h"
 
 /* A knockback: a push (vx, vz) dying away by (dx, dz) each frame. */
-typedef struct {
+typedef struct Knock {
     s16 vx;             /* 0x00 */
     s16 vz;             /* 0x02 */
     u8 unk4[4];
@@ -23,5 +23,16 @@ typedef struct {
     s16 z;
     s16 frames;
 } KnockDef;
+
+/* Two slots, one per push in Enemy_RunKnockbacks. */
+extern KnockDef D_006DA968[2];      /* dog */
+extern KnockDef D_006FFEE8[2];      /* severed arms */
+extern KnockDef D_006D64E0[2];      /* Regis Licker */
+extern KnockDef D_006D6FC8[2];      /* Leechman */
+extern KnockDef D_006DAD40[2];      /* type 30, File 1 */
+extern KnockDef D_0071CB80[2];      /* type 30, File 2 */
+extern KnockDef D_006DE6A8[2];      /* Scissortail */
+extern KnockDef D_006E4C78[2];      /* zombie */
+extern KnockDef D_006FC1D8[2];      /* giant bee */
 
 #endif

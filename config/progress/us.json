@@ -1,5 +1,5 @@
 {
-  "inputs": "f97b5d07513afc5dcf288486ccdae8cee65410f21ca3951b04fc02953dafd5c1",
+  "inputs": "17fa448df17a4ceccadba500b026c983f140f12787a91fd5a0beabed26f26407",
   "tools": {
     "us_gameplay.py": "596c02a4412abc91dd0d75a8fb85e069c03daf7d21223f28473a5cd26fe386bb",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "581ffea274e1dc401c05342baa09a4b7fe618b91d7f73fb29f1fc49ad6a03770",
-    "objects": "5834347af16ea1d530d586db31fafabb7ebb057030e193c2e9c438b22efaa8c8",
-    "report": "59dcb45086d2e01936737414e3b3cb4695df75791d0f34e17b7aa6a49f0dfedf",
+    "audit": "00151d7cfe9b8131b3277368b58ee50a68b10abf25315d77adcdd6c32c0e01bb",
+    "objects": "1d8a743ecd312f5a8c44db36d197434d0900c06ec6cc67d65ba427754e677f45",
+    "report": "90a79e20b1f3fb59c02db30919e5d00ede302b62ec0c0dca4c49aaa625139c24",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -449,7 +449,7 @@
         "size": 28
       },
       {
-        "name": "test_actor_6d_cached_target_class_one_within_500_candidate",
+        "name": "GiantSpider_CheckSavedPose",
         "address": 7605600,
         "size": 24
       },
@@ -474,9 +474,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "b2a7065ab5bf01bc08a4c5999c4bdc982494a7c405e335e297dfcb685e7f00a0",
-    "objects": "d88470f1d0cbf56d7922f1980c53afdf614684501daa3ce1b33729293a89191c",
-    "report": "45e14ef8a843e82e243a2483c85a81db12ad75ce3b3abda4e82e97de544ff20e",
+    "audit": "f4a019a8c87808f4889cf5c0a58ba74ef8d65c9557c163ea1fa5a321b19e05a8",
+    "objects": "b73d0e6d9ccc8550486d7a5e7e6eab67454f5c724ebb139323aa0da89d76be8d",
+    "report": "c9dc5ab7ac8f0e6b536e60d801de68aabc39f5d7d31fe7b8f4d9498fbda84676",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -914,7 +914,7 @@
         "size": 28
       },
       {
-        "name": "test_actor_6d_cached_target_class_one_within_500_candidate",
+        "name": "GiantSpider_CheckSavedPose",
         "address": 7606368,
         "size": 24
       },
@@ -939,9 +939,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "9d3a27ff9f9a1a6e259c245c9c2ee772337ca3c6915a3aba51a118770a0714be",
-    "objects": "43aae08c2fdea701e71e032e96887d08658ce5d48c91ef7f5c3ced1e9343fd15",
-    "report": "ff65833eb3c6f75c4badb1a02982fa1fdfe0977c300dfccfdf8ca7357fd39d70",
+    "audit": "56c33fb2195740dbf575c355eeb62e203af04c33e86801ff8e3bc6440e07a29f",
+    "objects": "0a097fbf3ddb571df158eddd4c66e99f90d36d0e2969f787e6bfa234f9038a05",
+    "report": "12f89b857b08c6d5e0391b44c6697891132fba9ca7d854d736810740a0c659b0",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1246,6 +1246,11 @@
       {
         "name": "GiantSpider_SetStepTimers",
         "address": 8008480,
+        "size": 24
+      },
+      {
+        "name": "GiantSpider_CheckSavedPose",
+        "address": 8008512,
         "size": 24
       },
       {

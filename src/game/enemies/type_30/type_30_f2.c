@@ -2,6 +2,7 @@
 /* Enemy type 30, not identified. */
 
 #include "common.h"
+#include "enemy_knock.h"
 #include "ver.h"
 #include "actord.h"
 #include "enemy.h"
@@ -26,7 +27,6 @@ static inline s32 FlagTest(u32 *flags, s32 n) {
 
 extern EnemySet gEnemySets[];
 extern u32 gEventFlags[];
-extern u8 D_0071CB80[];
 extern u8 gFrameStep;
 extern void (*D_0071CAF0[])(ActorD *a);
 s16 S16_ClampAbs(s16 v, s16 limit);

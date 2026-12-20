@@ -9,8 +9,9 @@
 #include "scene.h"
 #include "vu0.h"
 
-typedef struct {
+typedef union {
     u128 q;
+    f32 color[4];
 } LowZombieQuad;
 
 typedef struct {
@@ -59,6 +60,22 @@ extern LowZombieRec D_00386BD0[32];
 extern CrowdPart D_003873D0[32];
 extern Material gMaterials[];
 extern LowZombiePlace D_006E3FF0[][12];
+/* Keyframe tracks in game_table_data_f1.c and game_table_data_f2.c.
+   Each pair of words gives one value and its frame. */
+#ifdef VERSION_F2
+extern u32 D_00725CC0[], D_00725D50[], D_00725DD0[];
+extern u32 D_00725E50[], D_00725ED0[], D_00725F50[];
+extern u32 D_00725FD0[], D_00726060[], D_007260E0[];
+extern u32 D_00726160[], D_007261F0[], D_00726270[];
+extern u32 D_007262F0[], D_00726380[], D_00726400[];
+#else
+extern u32 D_006E4170[], D_006E4200[], D_006E4280[];
+extern u32 D_006E4300[], D_006E4380[], D_006E4400[];
+extern u32 D_006E4480[], D_006E4510[], D_006E4590[];
+extern u32 D_006E4610[], D_006E46A0[], D_006E4720[];
+extern u32 D_006E47A0[], D_006E4830[], D_006E48B0[];
+#endif
+
 extern NodeCurves D_006E4930[6];
 extern LowZombieQuad D_006E49C0;
 extern Vec3 D_006E49D0;

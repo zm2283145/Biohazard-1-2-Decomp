@@ -4104,7 +4104,7 @@ game	006B14B0	29	GiantSpider_PlayWalkOrStandMotion	C	6B12F0 55EFB0
 game	006B1530	94	GiantSpider_GetYawToPoint	C	57C7A0
 game	006B16B0	45	GiantSpider_SetFallTimer	C	
 game	006B1770	27	GiantSpider_ApplyTiltAndMove	C	57C820 6AFE70
-game	006B17E0	49	func_006B17E0	left	
+game	006B17E0	49	GiantSpider_CheckSavedPose	C	
 game	006B18B0	7	GiantSpider_EnterStep8	C	
 game	006B18D0	420	dispatch_actor_6d_motion_primary_track_sound_crossings_candidate	C	57D7B0
 game	006B1F60	43	lookup_record_route_sequence_for_type_bank_and_selector_candidate	C	57C230
@@ -4800,8 +4800,8 @@ game	006F0310	40	Enemy_PackInterest	C	6EFF90
 game	006F03B0	43	Enemy_UnpackInterest	C	6F00C0
 game	006F0460	2	Enemy_ZeroHandlerC	C	
 game	006F0470	2	Enemy_EmptyHandlerD	C	
-game	006F0480	8	Enemy_RunKindHandler4	C	
-game	006F04A0	8	Enemy_RunKindHandler0	C	
+game	006F0480	8	Enemy_CanSlideToSavedPose	C	
+game	006F04A0	8	Enemy_StartSlideToSavedPose	C	
 game	006F04C0	199	func_006F04C0	left	
 game	006F07E0	47	Enemy_UnpackInterestRows	C	
 game	006F08A0	43	func_006F08A0	C	57D7B0

@@ -4174,7 +4174,8 @@ finish_pose_request_clear_two_session_flags_and_recycle_candidate = 0x00714310; 
 condition_match_fixed_actor_excluded_status_to_operation_byte_candidate = 0x005CB8D0; // type:func
 play_reaction_motion20_until_completion_then_select_health_dependent_recovery = 0x0062C7B0; // type:func
 tick_actor_60bd20_primary_four_secondary = 0x005E33B0; // type:func guess
-Enemy_RunKindHandler4 = 0x006F0480; // type:func guess
+// src: BEHAVIOUR calls gEnemyPoseChecks indexed by enemy type
+Enemy_CanSlideToSavedPose = 0x006F0480; // type:func
 // src: BEHAVIOUR turns the motion's step vector by the actor's angles, scales it and adds it to the position
 Actor_MoveByMotionStep = 0x00614F60; // type:func
 increment_actor_counter_d2c_unless_disabled = 0x0063AAB0; // type:func
@@ -4194,7 +4195,8 @@ script_op_1a4_set_active_single_actor = 0x006D9590; // type:func guess
 script_op_1aa_condition_single_actor = 0x006D98F0; // type:func guess
 script_op_1ab_deactivate_selected_single = 0x006D99C0; // type:func guess
 func_006CCD20 = 0x006D6E30; // type:func
-Enemy_RunKindHandler0 = 0x006F04A0; // type:func guess
+// src: BEHAVIOUR calls gEnemySlideStarts indexed by enemy type
+Enemy_StartSlideToSavedPose = 0x006F04A0; // type:func
 ItemObj_Alloc = 0x00564A30; // type:func
 Item_TakeFromHolder = 0x00566AF0; // type:func
 ItemPlace_SetGlint = 0x00566B90; // type:func

@@ -1,0 +1,124 @@
+#ifndef ZOMBIE_SUBSTEPS_F2_H
+#define ZOMBIE_SUBSTEPS_F2_H
+
+/* File 2's zombie handlers called through the per-action and per-kind tables. */
+#include "zombie_substeps.h"
+#include "actor_steps_f2.h"
+
+typedef void (*ZombieActorStep)(ActorF2 *a);
+
+/* Movement and route following. */
+void Zombie_MoveKind7(Thing *t);
+void func_00675A60(Thing *t);
+void Zombie_PatrolStart(ActorF2 *a);
+void Zombie_PatrolSetOff(ActorF2 *a);
+void Zombie_PatrolLoop(ActorF2 *a);
+void Zombie_PatrolFinish(ActorF2 *a);
+void Zombie_ChaseAroundTurn(ActorF2 *a);
+void Zombie_ChaseAroundWalk(ActorF2 *a);
+void Zombie_ChaseAroundSlowDown(ActorF2 *a);
+void func_006775C0(ActorF2 *a);
+void func_006776A0(Thing *t);
+void Zombie_GoToTargetWalkAndTurn(ActorF2 *a);
+void Zombie_GoToTargetPlayTurn(ActorF2 *a);
+void Zombie_GoToTargetProbeAhead(ActorF2 *a);
+
+/* Grabs and turning attacks. */
+void Enemy_RunStepWhileTargetInMotionB0(Thing *t);
+void Zombie_SecondGrab(Thing *t);
+void Zombie_ThirdGrab(Thing *t);
+void Zombie_NoLungeStep(void);
+void func_0067B130(Thing *t);
+void Zombie_PlacedGrab(ActorF2 *a);
+void f2_func_0067C1A0(ActorF2 *a);
+void Zombie_StartGrabPull(ActorF2 *a);
+void Zombie_FirstGrabConnect(ActorF2 *a);
+void Zombie_FirstGrabPullIn(ActorF2 *a);
+void func_00679730(ActorF2 *a);
+void func_00679920(Thing *t);
+void Zombie_GrabHold(ActorF2 *a);
+void func_00679B60(ActorF2 *a);
+void func_00679C40(Thing *t);
+void Zombie_SecondGrabStart(ActorF2 *a);
+void Zombie_SecondGrabConnect(ActorF2 *a);
+void Zombie_SecondGrabPullIn(ActorF2 *a);
+void Zombie_SecondGrabHold(ActorF2 *a);
+void func_0067A200(Thing *t);
+void func_0067A270(ActorF2 *a);
+void Zombie_SecondGrabRelease(ActorF2 *a);
+void func_0067A520(Thing *t);
+void Zombie_ThirdGrabStart(ActorF2 *a);
+void Zombie_ThirdGrabConnect(ActorF2 *a);
+void func_0067A8F0(Thing *t);
+void Zombie_ThirdGrabRelease(Thing *t);
+void Zombie_TurnGrabHalfTurn(Thing *t);
+void Zombie_TurnGrabSettle(Thing *t);
+void Zombie_TurnGrabReach(ActorF2 *a);
+void Zombie_TurnGrabFinish(ActorF2 *a);
+void Zombie_PlacedGrabStart(ActorF2 *a);
+void Zombie_PlacedGrabWait(ActorF2 *a);
+void func_0067BB30(ActorF2 *a);
+void func_0067BBD0(ActorF2 *a);
+void Zombie_TurnAttackHalfTurn(Thing *t);
+void Zombie_TurnAttackSettle(Thing *t);
+void Zombie_TurnAttackEnd(Thing *t);
+
+/* Taking damage, getting up and waiting. */
+void func_0067C5D0(ActorF2 *a);
+void func_0067C710(ActorF2 *a);
+void func_0067C850(Thing *t);
+void Zombie_ThrownOff(ActorF2 *a);
+void func_0067CD10(Thing *t);
+void func_0067D020(Thing *t);
+void func_0067D4E0(Thing *t);
+void f2_func_0067D8B0(Thing *t);
+void Zombie_RespawnAtRandomSpot(ActorF2 *a);
+void Zombie_RunWaitStepA(Thing *t);
+void Zombie_RunWaitStepB(Thing *t);
+void func_0067E430(Thing *t);
+void Zombie_LieDownA(Thing *t);
+void Zombie_LieDownB(Thing *t);
+
+/* Opening doors, crossing and coming back into the room. */
+void Zombie_ComeInByDoor(Thing *t);
+void Zombie_ReturnToRoomStart(ActorF2 *a);
+void func_00684680(ActorF2 *a);
+void func_006847D0(ActorF2 *a);
+void Zombie_ReturnWalking(ActorF2 *a);
+void Zombie_ReturnSlowWalk(ActorF2 *a);
+void func_00682BC0(Thing *t);
+void Zombie_OpenDoorWalkStart(ActorF2 *a);
+void Zombie_LeaveByDoor(ActorF2 *t);
+void Zombie_DoorWaitStart(Thing *t);
+void func_00682F30(Thing *t);
+void f2_func_00682FC0(Thing *t);
+void func_00683030(Thing *t);
+void func_006830A0(Thing *t);
+void func_00683140(ActorF2 *a);
+void Zombie_DoorRecheck(ActorF2 *a);
+void Zombie_OpenDoorWait(ActorF2 *a);
+void Zombie_OpenDoorLeave(ActorF2 *a);
+void func_00683880(Thing *t);
+void Zombie_DoorWalkStart(ActorF2 *a);
+void Zombie_DoorStandStart(Thing *t);
+void Zombie_EntryDoorCheck(Thing *t);
+void func_00683DB0(Thing *t);
+void func_00683E10(Thing *t);
+void func_00683E60(Thing *t);
+void func_00684070(Thing *t);
+void func_00684150(ActorF2 *a);
+void func_00684220(Thing *t);
+
+/* Choosing the next action by zombie kind. */
+void Zombie_ChooseIdleOrPatrol(ActorF2 *a);
+void Zombie_ChooseFollowRoute(ActorF2 *a);
+void Zombie_ChooseIdleOrWalk(Thing *t);
+void func_00684F40(ActorF2 *a);
+void Zombie_ChooseIdleStep(ActorF2 *a);
+void func_006852F0(Thing *t);
+void Zombie_ChooseChase(Thing *t);
+void func_00685690(Thing *t);
+void Zombie_ChooseReachStep(ActorF2 *a);
+void Zombie_ChooseReactStep(ActorF2 *a);
+
+#endif
