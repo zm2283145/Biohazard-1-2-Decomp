@@ -1980,8 +1980,8 @@ main,CFT_Ycc420mbToArgb8888mb,0x14f370,28,shared,libraries/cri/sofdec/cft.c,Fals
 main,CFT_Ycc420mbToArgb8888mbUserTable,0x14f390,244,original,,False,False,True
 main,CFT_Ycc420mbToArgb8888,0x14f488,28,shared,libraries/cri/sofdec/cft.c,False,False,True
 main,CFT_Ycc420mbToArgb8888UserTable,0x14f4a8,284,original,,False,False,True
-main,cft_MakeYccTbl,0x14f5c8,716,original,,False,False,True
-main,CFT_MakeArgb8888Alp3Tbl,0x14f898,684,original,,False,False,True
+main,cft_MakeYccTbl,0x14f5c8,716,shared,libraries/cri/sofdec/cft.c,False,False,True
+main,CFT_MakeArgb8888Alp3Tbl,0x14f898,684,shared,libraries/cri/sofdec/cft.c,False,False,True
 main,CFT_MakeYcc422ColAdjTbl,0x14fb48,8,shared,libraries/cri/sofdec/cft.c,False,False,True
 main,CFT_MakeArgb8888ColAdjTbl,0x14fb50,180,shared,libraries/cri/sofdec/cft.c,False,False,True
 main,CFT_Ycc420plnToYcc422pix2UserTable,0x14fc08,8,shared,libraries/cri/sofdec/adx_rnaa_3.c,False,False,True
@@ -8385,7 +8385,7 @@ game,Char_CheckResumeWalk,0x625200,68,shared,src/game/player/movement/action_che
 game,Char_CheckResumeRun,0x625250,68,shared,src/game/player/movement/action_checks.c,False,False,True
 game,Char_ResumeBackAway,0x6252a0,68,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,start_substate_a1_and_publish_related_actor_request_candidate,0x6252f0,304,shared,src/online/game_session/keeping_players_in_step/online.c,False,False,True
-game,select_nearby_eligible_related_actor_and_record_request_candidate,0x625420,504,original,,False,False,True
+game,select_nearby_eligible_related_actor_and_record_request_candidate,0x625420,504,draft,src/online/game_session/keeping_players_in_step/online.c,False,True,True
 game,func_00625620,0x625620,2484,version,src/game/sound/sound_f2.c,False,False,True
 game,func_00625FE0,0x625fe0,1312,version,src/game/sound/sound_f2.c,False,False,True
 game,Effect_ResetPool,0x626500,304,shared,src/game/effects/pool/pool_reset_free_and_queue.c,False,False,True

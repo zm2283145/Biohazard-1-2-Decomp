@@ -413,7 +413,8 @@ CftGifPacket cftcoladjtbl = {{
     0xEB5C2849, 0x0000FFD3, 0xEB0228F8, 0x0000FFD2, 0xEAD6294F, 0x0000FFD2, 0xEAA929A6, 0x0000FFD1,
     0xEA7C29FE, 0x0000FFD1, 0xEA4F2A55, 0x0000FFD1, 0xEA222AAD, 0x0000FFD0, 0xE9C92B5B, 0x0000FFCF,
 }};
-const char cft_ver_str[] = "\nCRI CFT/PS2EE Ver.1.33 Build:Jul 29 2003 15:13:52\n";
+/* match: one array; the toolchain note follows the version text's end with no padding between. */
+const char cft_ver_str[] = "\nCRI CFT/PS2EE Ver.1.33 Build:Jul 29 2003 15:13:52\n\0Append: GCC2096 SCE2800\n";
 extern char *volatile cft_version_ptr;
 int *CFT_GetVersionStr(void);
 
@@ -645,4 +646,119 @@ void CFT_Ycc420mbToArgb8888mb(void *dst, void *src) {
 /* Macroblocks to an ARGB8888 line image, with the library's own colour table. */
 void CFT_Ycc420mbToArgb8888(void *dst, void *src) {
     CFT_Ycc420mbToArgb8888UserTable(dst, src, cftyuvtbl);
+}
+
+/* Fills the colour table: 256 rows each of Y, of Cb and of Cr (BT.601, 16 to 235 range) and, in Y's fourth
+   value, an alpha that ramps by luminance between lo and hi (down from the maximum when mode is 1, else up).
+   This build works in double, where DW4's works in float, and its mode 1 ramp is hi - (255 - i), not hi - i.
+   Both games. */
+void cft_MakeYccTbl(int mode, int lo, int hi, CftEntry *t) {
+    int max;
+    int i;
+    int j;
+    short y;
+    double c;
+    double scale;
+    int range;
+    CftEntry *tb;
+    CftEntry *tr;
+
+    max = CFT_GetMaxAlpha();
+    tb = t + 256;
+    tr = t + 512;
+    for (i = 0; i < 256; i++) {
+        y = (int)((double)(i - 16) * 74.496 + 0.5);
+        t[i].v[2] = y;
+        t[i].v[1] = y;
+        t[i].v[0] = y;
+        c = (double)(i - 128);
+        tb[i].v[2] = (int)(c * 129.088 + 0.5);
+        tb[i].v[1] = (int)(c * -25.088 + 0.5);
+        tb[i].v[0] = 0;
+        tb[i].v[3] = 0;
+        tr[i].v[2] = 0;
+        tr[i].v[1] = (int)(c * -52.032 + 0.5);
+        tr[i].v[0] = (int)(c * 102.144 + 0.5);
+        tr[i].v[3] = 0;
+    }
+    range = hi - lo;
+    scale = (double)max / (double)range;
+    if (mode == 1) {
+        for (i = 0, j = 255; i < 256; i++, j--) {
+            if (i < lo) {
+                t[i].v[3] = max << 6;
+            } else if (hi < i) {
+                t[i].v[3] = 0;
+            } else {
+                t[i].v[3] = (int)((double)(hi - j) * scale) << 6;
+            }
+        }
+    } else {
+        for (i = 0; i < 256; i++) {
+            if (i < lo) {
+                t[i].v[3] = 0;
+            } else if (hi < i) {
+                t[i].v[3] = max << 6;
+            } else {
+                t[i].v[3] = (int)((double)(i - lo) * scale) << 6;
+            }
+        }
+    }
+}
+
+/* Fills the colour table for three-level alpha: Cb and Cr as cft_MakeYccTbl does, and luminance in four bands:
+   0 to 15 transparent black; 16 to 127 a ramp up at half the maximum alpha; 128 to 143 white at full alpha;
+   144 to 255 a ramp back down at full alpha. DW4's cft_MakeAlpha3Tbl is a later, reworked form.
+   Both games. */
+void CFT_MakeArgb8888Alp3Tbl(CftEntry *t) {
+    int max;
+    int i;
+    int k;
+    short y;
+    double c;
+    CftEntry *tb;
+    CftEntry *tr;
+
+    max = CFT_GetMaxAlpha();
+    tb = t + 256;
+    tr = t + 512;
+    for (i = 0; i < 256; i++) {
+        c = (double)(i - 128);
+        tb[i].v[2] = (int)(c * 129.088 + 0.5);
+        tb[i].v[1] = (int)(c * -25.088 + 0.5);
+        tb[i].v[0] = 0;
+        tb[i].v[3] = 0;
+        tr[i].v[2] = 0;
+        tr[i].v[1] = (int)(c * -52.032 + 0.5);
+        tr[i].v[0] = (int)(c * 102.144 + 0.5);
+        tr[i].v[3] = 0;
+    }
+    for (i = 0; i < 16; i++) {
+        t[i].v[2] = 0;
+        t[i].v[1] = 0;
+        t[i].v[0] = 0;
+        t[i].v[3] = 0;
+    }
+    for (i = 16; i < 128; i++) {
+        y = (int)((double)((i - 16) * 256 / 112 - 16) * 74.496 + 0.5);
+        t[i].v[3] = max << 5;
+        t[i].v[2] = y;
+        t[i].v[1] = y;
+        t[i].v[0] = y;
+    }
+    for (i = 128; i < 144; i++) {
+        y = (int)((double)(255 - 16) * 74.496 + 0.5);
+        t[i].v[2] = y;
+        t[i].v[1] = y;
+        t[i].v[0] = y;
+        t[i].v[3] = max << 6;
+    }
+    for (i = 144; i < 256; i++) {
+        k = 255 - (i - 144) * 256 / 112;
+        y = (int)((double)(k - 16) * 74.496 + 0.5);
+        t[i].v[3] = max << 6;
+        t[i].v[2] = y;
+        t[i].v[1] = y;
+        t[i].v[0] = y;
+    }
 }

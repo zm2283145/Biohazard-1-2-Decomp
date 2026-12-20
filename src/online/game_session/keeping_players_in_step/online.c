@@ -129,3 +129,63 @@ void start_substate_a1_and_publish_related_actor_request_candidate(DrawObjFull *
         break;
     }
 }
+
+#ifdef NON_MATCHING /* 88 of 105 instructions differ: the original sets v0 to 0 in the delay slot of the type,
+                       motion kind and unkBD0 tests (b52 and b38 put it in the branch's), which shifts
+                       everything after; every other early-return layout tried is further off */
+s32 pick_related_actor(DrawObjFull *o, s32 mode, f32 bound);
+s32 is_session_offline(void);
+s32 is_locally_controlled_actor(DrawObjFull *o);
+void Log_EventRecordWithValues(u16 id, u16 a, u16 b);
+extern s8 D_0048BF88[];
+extern u16 D_0038968A[];        /* (file notes) players helped up */
+/* Picks a player within 100 units that this player can help: one standing, walking or in motion kind 3 that is in
+   danger or dying. This player must be a player character, not hurt or busy and not in motion kind 0x16. Offline, a
+   partner does not pick player 0 unless player 0 is dying. When this player is played here and the other is dying, it
+   counts that in the file notes and, for a player character, logs event 9 with its character. Returns the player, or 0.
+   File 1 only. */
+s32 select_nearby_eligible_related_actor_and_record_request_candidate(DrawObjFull *o) {
+    DrawObjFull *p;
+
+    if (D_0048BF88[0] != 0) {
+        return 0;
+    }
+    if (o->type != 0) {
+        return 0;
+    }
+    if (o->motionKind == 0x16) {
+        return 0;
+    }
+    if (o->status & 0x1E8) {
+        return 0;
+    }
+    p = (DrawObjFull *)pick_related_actor(o, 4, 100.0f);
+    if (p == NULL) {
+        return 0;
+    }
+    if (p->unkBD0 != 0) {
+        return 0;
+    }
+    if (is_session_offline() == 1 && o->isNpc != 0 && p->kind == 0 && !(p->status & 8)) {
+        return 0;
+    }
+    switch (p->motionKind) {
+    case 3:
+    case 1:
+    case 0:
+        break;
+    default:
+        return 0;
+    }
+    if (p->condition == 2 || (p->status & 8)) {
+        if (is_locally_controlled_actor(o) == 1 && (p->status & 8)) {
+            D_0038968A[0]++;
+            if (p->type == 0) {
+                Log_EventRecordWithValues(9, p->character, 0);
+            }
+        }
+        return (s32)p;
+    }
+    return 0;
+}
+#endif

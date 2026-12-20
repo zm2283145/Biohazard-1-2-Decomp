@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,665 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,663 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1683,7 +1683,7 @@ Telling the other players of an online game what happens here, and acting on wha
 | `func_006EEC40` | `game` 006EEC40 | 95 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_CanSlideToSavedPose, Enemy\_StartSlideToSavedPose |
 | `func_006E9EE0` | `game` 006E9EE0 | 110 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate. Calls encode\_float\_xyz, append\_low\_order\_integer\_bits, Enemy\_PackInterest |
 | `func_006E9AD0` | `game` 006E9AD0 | 117 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate. Calls encode\_float\_xyz, append\_low\_order\_integer\_bits, Enemy\_PackInterest |
-| `select_nearby_eligible_related_actor_and_record_request_candidate` | `game` 00625420 | 126 | [online.c](../../src/online/game_session/keeping_players_in_step/online.c) | Its name says: select nearby eligible related actor and record request |
+| `select_nearby_eligible_related_actor_and_record_request_candidate` | `game` 00625420 | 126 | [draft](../../src/online/game_session/keeping_players_in_step/online.c#L147) | (file notes) players helped up Picks a player within 100 units that this player can help: one standing, walking or in motion kind 3 that is in danger or dying |
 | `func_006EA0A0` | `game` 006EA0A0 | 133 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, EnemySet\_FindThing |
 | `func_006E9CB0` | `game` 006E9CB0 | 140 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, EnemySet\_FindThing |
 | `func_006EDC10` | `game` 006EDC10 | 140 | [enemy_messages_f2.c](../../src/online/game_session/keeping_players_in_step/enemy_messages_f2.c) | Called by func\_006E84A0. Calls EnemySet\_FindThing, Enemy\_UnpackInterestRows, Enemy\_CanSlideToSavedPose |
@@ -1961,10 +1961,8 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `func_0017D988` | `main` 0017D908 | 134 | [sfxz.c](../../libraries/cri/sofdec/sfxz.c) | Nothing known yet |
 | `sftst_DebWrite` | `main` 00178260 | 146 | [sfdtst.c](../../libraries/cri/sofdec/sfdtst.c) | Its name says: sftst DebWrite |
 | `func_001840A8` | `main` 001840A8 | 157 | [draft](../../libraries/sony/not_identified/func_002B8260_f2.c#L23) | Called by func\_00184320. Calls strcmp, strlen, func\_00182B88 |
-| `CFT_MakeArgb8888Alp3Tbl` | `main` 0014F898 | 171 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: CFT MakeArgb8888Alp3Tbl |
 | `serialize_PS2RNA_group_control_deltas_into_DTX_command_block_candidate` | `main` 0013DCC0 | 174 | [ps2_rna.c](../../libraries/cri/adx/ps2_rna.c) | Its name says: serialize PS2RNA group control deltas into DTX command block |
 | `mpvhdec_DecGscSj` | `main` 00159C70 | 176 | [mpvhdr_scan.c](../../libraries/cri/mpeg_video/mpvhdr_scan.c) | Its name says: mpvhdec DecGscSj |
-| `cft_MakeYccTbl` | `main` 0014F5C8 | 179 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: cft MakeYccTbl |
 | `Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candidate` | `main` 0016EBD8 | 198 | [sfmpv_scan9.c](../../libraries/cri/sofdec/sfmpv_scan9.c) | Its name says: Sofdec reserve or reuse picture record and prepare reference request |
 | `service_CRI_file_stream_read_completion_and_reserve_next_sector_chunk_candidate` | `main` 001304C0 | 222 | [adx_stmc_f2.c](../../libraries/cri/adx/adx_stmc_f2.c) | Its name says: service CRI file stream read completion and reserve next sector chunk |
 | `func_001831D8` | `main` 001831D8 | 230 | [func_002B7308_f2.c](../../libraries/sony/not_identified/func_002B7308_f2.c) | Called by func\_00181B18, func\_00183570. Calls strncmp, strcmp, func\_00188530 |
