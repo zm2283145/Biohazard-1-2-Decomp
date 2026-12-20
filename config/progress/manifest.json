@@ -1,5 +1,5 @@
 {
-  "inputs": "5ecaeb08ab2d0bf31d2ea36010f07eb1f273bb7f36481ab7f9193621826e9c8c",
+  "inputs": "98ca983491cabe080308a161db0a27776dd2bfc4414fe78e0383dd88764480d6",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "ca1672deb7c93633c0d5c49778d9ae513ddbbd91cb7115c026e221c63c1a56a7",
-    "audit": "7903b1829df288624a7044ea64f7073b36b17983b1a1fd14a646994e591bcc29",
+    "report": "792363e20f1c68f0318b43efa58571bfe58a2a22d4ef6e8690a0011df071c228",
+    "audit": "1abde946d05a4a92a2fb9e534f4cba8bbc5c0bd90fa8c28c8a751cf87f333bef",
     "tables": {
       "main": [
         {
@@ -81715,8 +81715,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "f9fe4a14253fc85782f37cebb8d293b9a56fdfd4b3f0761ee2618f26ac6dba76",
-    "audit": "55ea7018bd811822239ebe3e7e99d14053fddfbf6c1ce3b26bd0f1a0f712bc85",
+    "report": "d86261673423045379783b0e285f5e6b2bd6d3f6c616a7b47596632ac0afffe0",
+    "audit": "82ff999bf451f0ed7bb92c42af09e07ff167e3d90d466842eebcc5ab248832fd",
     "tables": {
       "main": [
         {
@@ -138653,10 +138653,9 @@
           "size": 28
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "RegisLicker_TripleSlash",
           "address": 7673472,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -139852,10 +139851,9 @@
           "size": 24
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Scr_IfDifficulty",
           "address": 7682304,
-          "size": 32
+          "size": 24
         },
         {
           "name": "script_op_condition_counter_four_unsigned_compare",

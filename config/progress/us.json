@@ -1,5 +1,5 @@
 {
-  "inputs": "5ecaeb08ab2d0bf31d2ea36010f07eb1f273bb7f36481ab7f9193621826e9c8c",
+  "inputs": "98ca983491cabe080308a161db0a27776dd2bfc4414fe78e0383dd88764480d6",
   "tools": {
     "us_gameplay.py": "a2b65a3ea4aca45bedc2913b0a49d88bb4977f7c550371fbdaf6dc0a415a2515",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "f6cd0e9231ed31cdb6bec5e87f95f493d4ab014638189e9c94561819a50125a6",
-    "objects": "db381eb2ac9002303cc600be26bdffb5b9f555bcb7765daa09e51db74deac30c",
-    "report": "4dd54f08f627c77eaa44b4f38adea309e474a70fd301c66f9d17e131e245026b",
+    "audit": "fa49299257fe4be67db86d45ee2e86c90a2df69f7e9e015510ec03ed7b847669",
+    "objects": "6559516dac0a7f3d43107d774ab24618784f9516481d3b25a4a1b033cb8e9514",
+    "report": "eb57de33ec91877b98dabcfd5071a4fbecc33b638201e2dd3385f5759a1db1a2",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -474,9 +474,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "5f092d9e6911c7ded1adb787dce481ebc2bd0c6455648c731d5b99e45bfdeeef",
-    "objects": "bf6be984e6909406b57326a673a11a15a4906e11f61d8f0f4cd1440546108378",
-    "report": "d7d382608539286cb73ec0598c46491c6484788dac3d2fd2c21a07cea26cdc57",
+    "audit": "f1f355b0ff20c650e5e18e48c9cde4a260d74c686d708c17c4bab94f0f6fa60d",
+    "objects": "d2c8fd3263e910b96516d18a370dbfbffda374856249899c92db6cec9f6e8be0",
+    "report": "206013745c9195ab50807f46b7cf68ef2b722ada1dd63d19f4dfbdfe737a6dcd",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -939,9 +939,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "7da1aba1ad768bddb0474169f8037452fb7278c7ed51ec1c84d58ef5f44577ab",
-    "objects": "36e7e22630721986dc97aa46382c146de276e877d0a5ae348d2349ce5f485c65",
-    "report": "9d816ffd2f56f748ead1a61721317cac1d83b2eb0c95364ec556179518137c7e",
+    "audit": "424998d57f3610a4dd0dcac61020d0ca4b0c3e7d96359d4839996e51269393d7",
+    "objects": "9fee4f3248570ea128c98219d99e9b8806d1e7b10c0c84fd4bfc550784e16151",
+    "report": "fa1a5bde2a3db28d628a4d8ce18c2d8f6c5de305210b1ee74a1c9feb2875dd35",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -966,6 +966,11 @@
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
         "address": 7996880,
+        "size": 24
+      },
+      {
+        "name": "RegisLicker_TripleSlash",
+        "address": 7997072,
         "size": 24
       },
       {
@@ -1181,6 +1186,11 @@
       {
         "name": "Scr_IfItemCount",
         "address": 8006992,
+        "size": 24
+      },
+      {
+        "name": "Scr_IfDifficulty",
+        "address": 8007024,
         "size": 24
       },
       {

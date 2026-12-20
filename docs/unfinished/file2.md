@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,663 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,661 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -163,7 +163,6 @@ One folder or file per enemy, and what they share.
 | `func_0062E370` | `game` 0062E370 | 121 | [scissortail_4.c](../../src/game/enemies/scissortail/scissortail_4.c) | Called by func\_0062E560 |
 | `func_00697200` | `game` 00697200 | 122 | [placement_frame_f2.c](../../src/game/enemies/placement/placement_frame_f2.c) | Called by func\_00696610 |
 | `func_006897A0` | `game` 006973F0 | 122 | [draft](../../src/game/enemies/placement/placement.c#L493) | Runs every enemy of the room for one frame: its step function, its move and its hit, in list order |
-| `RegisLicker_TripleSlash` | `game` 00584A40 | 123 | [regis_licker.c](../../src/game/enemies/regis_licker/regis_licker.c) | As in the other game: Action 2, step 3: chains motions 8, 9 and 10 with paired hit descriptors (0x58/0x84, then 0x59/0x85) |
 | `func_005E6450` | `game` 005E6450 | 123 | [zombie_11_f2.c](../../src/game/enemies/zombie/zombie_11_f2.c) | Calls Enemy\_TurnYawLimited, tick\_actor\_animation\_tracks\_candidate, Enemy45\_SetStep |
 | `func_005E7090` | `game` 005E7090 | 123 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls activate\_actor\_animation\_track\_banks, move\_actor\_by\_rotated\_offset, tick\_actor\_animation\_tracks\_candidate |
 | `func_005DB3C0` | `game` 005DB3C0 | 124 | [dog.c](../../src/game/enemies/dog/dog.c) | Calls Dog\_ChangeMotion, activate\_actor\_animation\_track\_banks, Enemy\_UpdateChaseGoal |
@@ -1236,7 +1235,6 @@ The scripts that run a room's events.
 | `func_0066B860` | `game` 0066B860 | 69 | [draft](../../src/game/scripts/scripts_f2.c#L197) | Copies the stage tables into D\_0048AC10: the list ended by 0xFF at +0x20, then three groups (two header halfwords and a list ended by 0xFF each) and three lists ended by 0xFFFF; finally fills the ... |
 | `func_006D4CB0` | `game` 006D4CB0 | 71 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006D16C0, func\_006D2F20. Calls draw\_signed\_byte\_row\_value\_divide\_clock, func\_006D4B20 |
 | `func_006DA190` | `game` 006DA190 | 71 | [scripts_14_f2.c](../../src/game/scripts/scripts_14_f2.c) | Called by func\_006D9E50. Calls func\_00595390 |
-| `Scr_IfDifficulty` | `game` 00671210 | 74 | [the other game's C](../../src/game/scripts/scripts.c#L1199) | Op 0xEE: if gGame.unkBA compares with (byte) args[0] by (byte) args[1]: ==, !=, >=, &lt;=, >, &lt; |
 | `func_0066D180` | `game` 0066D180 | 77 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Calls select\_actor\_attached\_resource\_candidate |
 | `func_006D91C0` | `game` 006D91C0 | 77 | [scripts_3.c](../../src/game/scripts/scripts_3.c) | Nothing known yet |
 | `func_006D46B0` | `game` 006D46B0 | 78 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Calls Enemy\_RunHitReaction, Player\_CountHit, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks |

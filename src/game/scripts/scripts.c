@@ -1192,10 +1192,9 @@ s32 Scr_IfFlagAB(u32 *args) {
     return 0;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Scr_IfDifficulty: room script command if difficulty.
    Op 0xEE: if gGame.unkBA compares with (byte) args[0] by (byte) args[1]: ==, !=, >=, <=, >, <
-   File 1 only. */
+   Both games. */
 s32 Scr_IfDifficulty(u32 *args) {
     u8 v = *(u8 *)&args[0];
     u8 op = *(u8 *)&args[1];

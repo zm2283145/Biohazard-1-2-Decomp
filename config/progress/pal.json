@@ -1,5 +1,5 @@
 {
-  "inputs": "5ecaeb08ab2d0bf31d2ea36010f07eb1f273bb7f36481ab7f9193621826e9c8c",
+  "inputs": "98ca983491cabe080308a161db0a27776dd2bfc4414fe78e0383dd88764480d6",
   "tools": {
     "us_gameplay.py": "a2b65a3ea4aca45bedc2913b0a49d88bb4977f7c550371fbdaf6dc0a415a2515",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "275195f2952c564f6afc5961d3dfbc5b7d9b4bebed6cdf7fb1d3aa9e91b242bf",
-    "objects": "615cc02f5db9533857d35b36525d7f02d71d11f16f2ec5bb42fd130f049e531b",
-    "report": "1bb243e605904ee540a1d4829259d21ec7ddff06af170851ec2735c600120e23",
+    "audit": "4a39e6de8957329f8d9f6ac570295277aad227ec1dc5f9861ba85b2e9fcc88fb",
+    "objects": "f96fd8658b218078d897f42ad5942e340b9772cab291f064dfca8d1733f31829",
+    "report": "35802e3f9ffe78fc286ff9021b13eb2e5c41d6ea23b83d732fa85389132455ed",
     "tables": [
       {
         "name": "dispatch_eight_follow_work_variants_to_parent_grid_or_timed_scalar_handlers",
@@ -119,9 +119,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "c5516cc8fa4374a493278e162f7a0f9ad1635022837a8d51a457e7a1e3908a70",
-    "objects": "eea55f5b0a8fdcb5830113b94f44fcc7b83994471b2c03b73f48fefb36ce6b57",
-    "report": "1221e2c41565dd05cfa7a254a9f8e7fe0874bac3f38f48839e87f05d81942244",
+    "audit": "044d2eded98e920b27fbe5f16474b4da9d085fda4b9e1e630699d47b341428b1",
+    "objects": "2b5531fb44c94b153046d240b67ff6090177fcd9453dbafbb8f4b652cf8c6944",
+    "report": "1b9f3af717add7f4dbaa32234c1de6722bb4e691d005ef36dbf6122cf517247b",
     "tables": [
       {
         "name": "func_007100D0",
@@ -151,6 +151,11 @@
       {
         "name": "dispatch_actor_6b4420_control_on_frame_crossing_candidate",
         "address": 8134368,
+        "size": 24
+      },
+      {
+        "name": "RegisLicker_TripleSlash",
+        "address": 8134560,
         "size": 24
       },
       {
@@ -342,6 +347,11 @@
         "name": "clear_actor_action_latches_and_send_compact_sequenced_event_candidate",
         "address": 8142400,
         "size": 28
+      },
+      {
+        "name": "Scr_IfDifficulty",
+        "address": 8142736,
+        "size": 24
       },
       {
         "name": "Zombie_WaitForRelease",

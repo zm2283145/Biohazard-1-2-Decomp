@@ -729,7 +729,7 @@ address,size,name,source
 0x5ce960,384,,
 0x5ceae0,1040,,
 0x5ceef0,768,,
-0x5cf1f0,496,,
+0x5cf1f0,492,RegisLicker_TripleSlash,src/game/enemies/regis_licker/regis_licker_actions.c
 0x5cf3e0,80,,
 0x5cf430,132,RegisLicker_Flinch,src/game/enemies/regis_licker/regis_licker.c
 0x5cf4c0,128,RegisLicker_FlinchSecondStep,src/game/enemies/regis_licker/regis_licker_flinch_f2.c
@@ -3238,7 +3238,7 @@ address,size,name,source
 0x6c2c20,184,func_00670F30,src/game/scripts/scripts_11_f2.c
 0x6c2ce0,268,Scr_IfFlagAB,src/game/scripts/scripts.c
 0x6c2df0,268,script_op_condition_alternate_flag_transition_pair,src/game/scripts/scripts_f2.c
-0x6c2f00,304,,
+0x6c2f00,296,Scr_IfDifficulty,src/game/scripts/scripts.c
 0x6c3030,208,script_op_condition_byte_index_flag_bank,src/game/scripts/scripts_5.c
 0x6c3100,32,,
 0x6c3120,32,,

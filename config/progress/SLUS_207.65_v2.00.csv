@@ -724,7 +724,7 @@ address,size,name,source
 0x5afb70,384,,
 0x5afcf0,1024,,
 0x5b00f0,748,RegisLicker_PullHeldVictim,src/game/enemies/regis_licker/regis_licker_pull_held_victim_f1.c
-0x5b03e0,492,RegisLicker_TripleSlash,src/game/enemies/regis_licker/regis_licker_pull_held_victim_f1.c
+0x5b03e0,492,RegisLicker_TripleSlash,src/game/enemies/regis_licker/regis_licker_actions.c
 0x5b05d0,80,,
 0x5b0620,132,RegisLicker_Flinch,src/game/enemies/regis_licker/regis_licker.c
 0x5b06b0,128,related_actor_motion_e,src/game/enemies/regis_licker/regis_licker_3_f1.c

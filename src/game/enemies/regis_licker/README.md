@@ -61,6 +61,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `RegisLicker_SetStepTimers` | Sets what a step starts with: a wait of one second (60 frames) when it goes from attacking back to idling, and a random variant (0 to 2) for the reaction step |
 | `RegisLicker_AfterHitStep` | Goes on after a hit: with no health left it starts dying (action 4, step 0), otherwise it picks what to do next |
 | `RegisLicker_StartFirstMotion` | Starts the motion of a Regis Licker that has just been set up: lying dead (motion 0x11) in action 4, else motion 0 |
+| `RegisLicker_TripleSlash` | Action 2, step 3: chains motions 8, 9 and 10 with paired hit descriptors (0x58/0x84, then 0x59/0x85) |
 
 ### [regis_licker_actions_f2.c](regis_licker_actions_f2.c)
 
@@ -102,7 +103,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `RegisLicker_TongueSnare` | Action 2, step 1: shoots its tongue toward the target's bone with motion 5, rotates the head bone toward the goal and switches to step 2 if the target is snared |
 | `RegisLicker_PullHeldVictim` | Action 2, step 2: holds the snared victim in motion 6 while scaling its tongue, then finishes the pull in motion 7 |
-| `RegisLicker_TripleSlash` | Action 2, step 3: chains motions 8, 9 and 10 with paired hit descriptors (0x58/0x84, then 0x59/0x85) |
 
 ### [regis_licker_turn_and_motion.c](regis_licker_turn_and_motion.c)
 

@@ -6692,7 +6692,7 @@ game,RegisLicker_RunAttackAction,0x5841c0,32,shared,src/game/enemies/regis_licke
 game,RegisLicker_PitchedAttackStep,0x5841e0,348,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,func_00584340,0x584340,1020,original,,False,False,True
 game,f2_func_00584740,0x584740,756,original,,False,False,True
-game,RegisLicker_TripleSlash,0x584a40,492,original,,False,False,True
+game,RegisLicker_TripleSlash,0x584a40,492,shared,src/game/enemies/regis_licker/regis_licker_actions.c,False,False,True
 game,RegisLicker_RunHurtAction,0x584c30,72,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_Flinch,0x584c80,132,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_FlinchSecondStep,0x584d10,128,version,src/game/enemies/regis_licker/regis_licker_flinch_f2.c,False,False,True
@@ -9152,7 +9152,7 @@ game,Scr_IfKindInGame,0x670e60,204,version,src/game/scripts/scripts_12_f2.c,True
 game,func_00670F30,0x670f30,180,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,Scr_IfFlagAB,0x670ff0,268,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_condition_alternate_flag_transition_pair,0x671100,268,version,src/game/scripts/scripts_f2.c,False,False,True
-game,Scr_IfDifficulty,0x671210,296,skipped,src/game/scripts/scripts.c,True,False,True
+game,Scr_IfDifficulty,0x671210,296,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_condition_byte_index_flag_bank,0x671340,208,shared,src/game/scripts/scripts_5.c,False,False,True
 game,func_00671410,0x671410,32,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,f2_func_00671430,0x671430,32,version,src/game/scripts/scripts_f2.c,False,False,True

@@ -6454,7 +6454,7 @@ game,RegisLicker_RunAttackAction,0x57f660,32,shared,src/game/enemies/regis_licke
 game,RegisLicker_PitchedAttackStep,0x57f680,348,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_TongueSnare,0x57f7e0,1004,version,src/game/enemies/regis_licker/regis_licker_pull_held_victim_f1.c,False,False,True
 game,RegisLicker_PullHeldVictim,0x57fbd0,748,version,src/game/enemies/regis_licker/regis_licker_pull_held_victim_f1.c,False,False,True
-game,RegisLicker_TripleSlash,0x57fec0,492,version,src/game/enemies/regis_licker/regis_licker_pull_held_victim_f1.c,False,False,True
+game,RegisLicker_TripleSlash,0x57fec0,492,shared,src/game/enemies/regis_licker/regis_licker_actions.c,False,False,True
 game,RegisLicker_RunHurtAction,0x5800b0,72,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_Flinch,0x580100,132,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,related_actor_motion_e,0x580190,128,version,src/game/enemies/regis_licker/regis_licker_3_f1.c,False,False,True
