@@ -3,6 +3,13 @@
 
 #include "actor.h"
 
+/* Four line ends around an enemy, one on each side along x and z, for the wall probes. The u128 view copies them
+   16 bytes at a time. */
+typedef union {
+    f32 p[4][3];
+    u128 q[3];
+} CardinalPts;
+
 /* The models, textures and motions loaded for the room's enemies (and NPCs): 16 model slots,
    16 texture slots and 4 motion buffers, shared by every object of a kind and counted. A slot's
    flags say what holds it: 1 the room, 2 (flag 0x40000000), 4 the scenario (0x80000000). Group
@@ -222,6 +229,7 @@ typedef struct Enemy {
     union {
         struct {
 #include "actor_fields.h"
+
 #ifdef VERSION_F2
     u8 unk_B1C[2];
     s8 f2_unkB1E;                    /* 0xB1E */

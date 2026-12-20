@@ -11,6 +11,7 @@
 #include "uiscreen.h"
 #include "sce.h"
 #include "game.h"
+#include "message.h"
 
 extern u8 D_003065D5[16];
 extern s32 D_00306620[16];
@@ -91,13 +92,6 @@ extern FilesBackground *gFilesBackground;
 
 /* Keeps a spark inside the box x 522..580, y 334..392 and flips its velocity on the side it hit. */
 void bounce_spark_in_box(s32 i);
-
-/* A text window of the message screen: the speaker line and the text line. */
-typedef struct {
-    u8 pad0[0x28];
-    char speaker[0x40]; /* 0x28 */
-    char text[0x80];    /* 0x68 */
-} TextWindow;
 
 extern u8 gEventFlagOwners[];
 extern s32 D_00360010[];
@@ -397,30 +391,6 @@ void set_window_text_en(TextWindow *window, char *id) {
         }
     }
     strcpy(window->speaker, text);
-}
-
-/* Like set_window_text_en for the Japanese text: the text after the marker line gets a bar in front of it.
-   File 1 only. */
-void set_window_text_jp(TextWindow *window, char *id) {
-    char text[0x80];
-    char line[0x80];
-    char *eol;
-    char *rest;
-
-    String_CopyInverted(id, text);
-    if (gEventFlagOwners[D_00360010[0]] == gGamePlayerNo[0] + 1) {
-        strcpy(line, text);
-        eol = strchr(line, 0xA);
-        if (eol != NULL) {
-            *eol = 0;
-            if (strcmp(line, D_0070DBB8) == 0) {
-                rest = strchr(text, 0xA) + 1;
-                sprintf(window->text, D_0070DBC8, rest);
-                return;
-            }
-        }
-    }
-    strcpy(window->text, text);
 }
 
 /* Starts the stat notification for the local player or extends its time to 300 frames.

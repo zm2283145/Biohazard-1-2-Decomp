@@ -2732,7 +2732,7 @@ reload_map_if_loaded = 0x006BB0C0; // type:func
 load_item_message_files = 0x006BB0F0; // type:func
 // src: BEHAVIOUR zeroes the text window state D_007209B0, clears the two pointers and calls the window-ended hook
 clear_text_window = 0x006BB2D0; // type:func
-func_006ABCB0 = 0x006BB400; // type:func
+set_window_text_jp = 0x006BB400; // type:func
 func_006ABD70 = 0x006BB550; // type:func
 draw_message_subtitle = 0x006BB7E0; // type:func guess
 // src: BEHAVIOUR clears the menu state D_00720BE0 and points D_0023BFBC and gMapDefinition at their areas; callers are game setup and message data
@@ -5513,3 +5513,6 @@ Crow_DropAndTakeOff = 0x005B7020; // type:func
 Crow_RecoilAndFlyOff = 0x005B8710; // type:func
 Crow_DescendAndLand = 0x005B6D10; // type:func
 SetVector = 0x005BA1A0; // type:func
+D_00360010 = 0x00361820;
+Spider_TraceNearestWall = 0x006B0C20; // type:func
+Scissortail_ProbeNearestWall = 0x0062FD50; // type:func

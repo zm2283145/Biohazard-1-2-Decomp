@@ -3,6 +3,13 @@
 
 #include "common.h"
 
+/* A text window of the message screen: the speaker line and the text line. */
+typedef struct {
+    u8 pad0[0x28];
+    char speaker[0x40]; /* 0x28 */
+    char text[0x80];    /* 0x68 */
+} TextWindow;
+
 /* The in-game message queue: scripts and the game queue messages (Msg_Queue), the game task
    shows them (Msg_ShowNext). 16 entries, read at gMsgQueueReadPos, written at gMsgQueueWritePos. */
 typedef struct {

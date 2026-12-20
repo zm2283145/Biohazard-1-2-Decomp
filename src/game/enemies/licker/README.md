@@ -160,12 +160,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_HideInFlaggedRooms` | Hides the licker in scenarios 0x15 to 0x17 while the event flag with the number of the room we see is set |
 | `Licker_GetFacingAngle` | Returns which way it faces: its yaw, or on the ceiling a fixed direction turned by its yaw and its tilt |
 
-### [licker_probe_surfaces_f1.c](licker_probe_surfaces_f1.c)
-
-**File 1 only.**
-
-Drafts that do not match the game yet: `Licker_ProbeSurfaces`.
-
 ### [licker_reach_for_target.c](licker_reach_for_target.c)
 
 | Function | What it does |
@@ -182,8 +176,6 @@ Drafts that do not match the game yet: `Licker_ProbeSurfaces`.
 | `Licker_ReviveOtherSideStep` | Action 4, step 5 |
 | `transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005FC950` | Starts an action at a step: remembers the old action, clears act[2] and act[3], sets the step's timers and tells the others |
 | `Licker_ApplyTiltAndMove` | Builds its tilt from the surface it holds on to and moves it for this frame |
-
-Drafts that do not match the game yet: `Licker_ProbeSurfaces`.
 
 ### [licker_start_and_recoil_f2.c](licker_start_and_recoil_f2.c)
 
@@ -254,6 +246,12 @@ Drafts that do not match the game yet: `Licker_KnockedOffSurfaceStep`.
 | `tick_spin_in_place` | Action 1, step 3 |
 | `Licker_FadeOutStep` | Action 4, step 8 |
 | `Licker_HiddenSignalStep` | Action 5, step 4 |
+
+### [probe_surfaces.c](probe_surfaces.c)
+
+| Function | What it does |
+|---|---|
+| `Licker_ProbeSurfaces` | Looks for a wall to hold on to: casts four lines out from the licker, one on each side along x and z, keeps the nearest wall hit, writes its normal and point ... |
 
 ### [reactions.c](reactions.c)
 

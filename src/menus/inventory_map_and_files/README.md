@@ -70,7 +70,6 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `func_006AB010` | Clears a 0x800-byte record and fills it with a snapshot of the three inventory menu data blocks, the first capped at 0x5C0 bytes |
 | `func_006AB0C0` | Copies three blocks of inventory menu data from a record into their work areas |
 | `set_window_text_en` | Puts the message text into the speaker line |
-| `set_window_text_jp` | Like set_window_text_en for the Japanese text: the text after the marker line gets a bar in front of it |
 | `show_virus_meter` | Starts the stat notification for the local player or extends its time to 300 frames |
 | `run_item_confirm_screen_a` | Handles the item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0 on cancel and 1 otherwise |
 | `run_item_confirm_screen_b` | Handles the second item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0 on cancel and 1 otherwise |
@@ -174,6 +173,7 @@ Drafts that do not match the game yet: `mark_room_seen`.
 | `set_item_message` | Keeps v (scaled down by gOptions.unkC) and 0x80 bytes of text from src, ending it with 0 |
 | `find_room_message_block` | The record of D_0023BFC4's four whose first byte is id; NULL when none (or no records) |
 | `decode_message_text_range` | String_CopyInverted with a and the text src[from..to) as a string |
+| `set_window_text_jp` | Like set_window_text_en for the Japanese text: the text after the marker line gets a bar in front of it |
 | `deactivate_first_position_record` | Clears bit 0x80 of the first of gPositionRecords's 0x40 entries that has it with id in its byte 1 |
 
 ### [files_and_map_5.c](files_and_map_5.c)

@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-729 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+728 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -62,7 +62,6 @@ One folder or file per enemy, and what they share.
 | `func_00663560` | `game` 00663560 | 125 | [low_detail_zombie.c](../../src/game/enemies/low_detail_zombie.c) | Called by apply\_model\_style\_override\_and\_advance\_interaction\_records\_candidate |
 | `find_nearest_route_point_index_for_neighbor_filters_candidate` | `game` 005CD380 | 128 | [zombie.c](../../src/game/enemies/zombie/zombie.c) | Its name says: find nearest route point index for neighbor filters |
 | `func_006C3270` | `game` 006C3270 | 129 | [thanatos_7_f1.c](../../src/game/enemies/thanatos/thanatos_7_f1.c) | Called by Thanatos\_OpenAndCrossDoor, func\_006C0220 |
-| `Licker_ProbeSurfaces` | `game` 005F2050 | 157 | [draft](../../src/game/enemies/licker/licker_probe_surfaces_f1.c#L36) | Looks for a surface to hold on to: casts four short lines out from the licker (up, down and to both sides, by the table), keeps the nearest wall, floor or ceiling hit, and returns how far it must ... |
 | `func_006C4EE0` | `game` 006C4EE0 | 161 | [thanatos_5_f1.c](../../src/game/enemies/thanatos/thanatos_5_f1.c) | Called by Thanatos\_WanderStep, Thanatos\_WaitStep, func\_006C15C0. Calls Enemy\_IsRunByThisMachine, Thanatos\_GetRoomFloorBand, flGetHierarchySI |
 | `tick_actor_primary_five_secondary_three_scaled_spawn_fall_and_resume_candidate` | `game` 005D7640 | 162 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Its name says: tick actor primary five secondary three scaled spawn fall and resume |
 | `tick_actor_60f710_primary_three_secondary_seven_ballistic_terminal_recoil_candidate` | `game` 005E10E0 | 162 | [alpha_hunter.c](../../src/game/enemies/alpha_hunter/alpha_hunter.c) | Its name says: tick actor 60f710 primary three secondary seven ballistic terminal recoil |
@@ -672,7 +671,7 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `load_files_screen_data` | `game` 006A5A30 | 92 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L216) | Loads the files screen's background (once, into VRAM) and the room's file texts after it, past the map in the map buffer: where they are, or 0 |
 | `func_006AAE20` | `game` 006AAE20 | 103 | [files_and_map_f1.c](../../src/menus/inventory_map_and_files/files_and_map_f1.c) | Called by queue\_menu\_background. Calls append\_background\_sprite, func\_006AAB60 |
 | `func_006AE0F0` | `game` 006AE0F0 | 159 | [files_and_map_23_f1.c](../../src/menus/inventory_map_and_files/files_and_map_23_f1.c) | Called by func\_006B1D00. Calls fill\_item\_cell\_text |
-| `func_006ABD70` | `game` 006ABD70 | 165 | [files_and_map_f1.c](../../src/menus/inventory_map_and_files/files_and_map_f1.c) | Called by Msg\_ShowNext, GamePhase\_ChangeRoom. Calls load\_loading\_message, set\_window\_text\_en, set\_window\_text\_jp |
+| `func_006ABD70` | `game` 006ABD70 | 165 | [files_and_map_4.c](../../src/menus/inventory_map_and_files/files_and_map_4.c) | Called by Msg\_ShowNext, GamePhase\_ChangeRoom. Calls load\_loading\_message, set\_window\_text\_en, set\_window\_text\_jp |
 | `func_006AAB60` | `game` 006AAB60 | 175 | [files_and_map_f1.c](../../src/menus/inventory_map_and_files/files_and_map_f1.c) | Called by func\_006AAE20. Calls bounce\_spark\_in\_box |
 | `gameplay_ui_update_dispatch` | `game` 006AC510 | 175 | [draft](../../src/menus/inventory_map_and_files/files_and_map.c#L872) | Once a frame: the in-game menu (opened with its buttons when it is closed) |
 | `append_background_sprite` | `game` 006A9E20 | 176 | [draft](../../src/menus/inventory_map_and_files/files_and_map_15_f1.c#L274) | Appends one sprite of the files background to its draw packet: the alpha mode, the texture upload and the textured quad, scaled to the screen width |

@@ -13,10 +13,9 @@ s16 GiantSpider_GetYawToPoint(Enemy *t, f32 *target);
 s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
-#ifdef VERSION_F1
 /* Traces four horizontal axes around the spider for the nearest climbable wall (bits 0 and 20 of kind), writes the
    wall normal and hit point when requested, and returns the heading turn to it.
-   File 1 only. */
+   Both games. */
 s16 Spider_TraceNearestWall(Enemy *t, Vec3 *outNormal, Vec3 *outHit) {
     s32 kind;
     Vec3 normal;
@@ -58,4 +57,3 @@ s16 Spider_TraceNearestWall(Enemy *t, Vec3 *outNormal, Vec3 *outHit) {
     }
     return delta;
 }
-#endif

@@ -1999,7 +1999,7 @@ game	005F10B0	80	Licker_BuildMatrixAndMove	C
 game	005F11F0	234	probe_actor_61c3e0_forward_surface_transition_and_reposition_candidate	left	5494C0 5F10B0
 game	005F15A0	506	probe_actor_61c3e0_surface_basis_boundaries_and_three_segment_continuation_candidate	left	5F10B0 5494C0 6050D0 5F22D0 5F06E0 577E00 577D80
 game	005F1D90	176	steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate	left	5494C0 5F3570 6034E0
-game	005F2050	157	Licker_ProbeSurfaces	left	5494C0
+game	005F2050	157	Licker_ProbeSurfaces	C	5494C0
 game	005F22D0	67	Licker_SnapToSurface	C	5494C0
 game	005F23E0	153	Licker_PitchToSlope	C	5E5B40
 game	005F2650	64	start_room23_mask_action	C	5F06E0

@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,647 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,643 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -192,16 +192,13 @@ One folder or file per enemy, and what they share.
 | `func_005EA0E0` | `game` 005EA0E0 | 152 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls Thing\_UpdateTargetRelation, Enemy\_DecayKnockDown, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate |
 | `func_005EDBF0` | `game` 005EDBF0 | 152 | [alpha_hunter_f2.c](../../src/game/enemies/alpha_hunter/alpha_hunter_f2.c) | Calls Enemy\_ForgetTargets, AlphaHunter\_ChangeMotionF2, AlphaHunter\_ChangeMotionNoBlendF2 |
 | `func_005E9800` | `game` 005E9800 | 156 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Called by Enemy45\_StandAndWatch, Enemy45\_WalkAfterTarget, Enemy45\_HurryAfterTarget. Calls Enemy\_IsRunByThisMachine, Thing\_Notices, Enemy45\_SetStep |
-| `Licker_ProbeSurfaces` | `game` 005FE370 | 157 | [draft](../../src/game/enemies/licker/licker_revive_and_surfaces_f2.c#L103) | Looks for a surface to hold on to: casts four short lines out from the licker (by the table), keeps the nearest wall, floor or ceiling hit, and returns how far it must turn to face it |
 | `func_005FE700` | `game` 005FE700 | 157 | [licker_move_and_heading_f2.c](../../src/game/enemies/licker/licker_move_and_heading_f2.c) | Called by func\_005F8070. Calls Coll\_GetFloorHeight |
-| `func_0062FD50` | `game` 0062FD50 | 157 | [licker_steps_f2.c](../../src/game/enemies/licker/licker_steps_f2.c) | Called by func\_00629DC0. Calls shorten\_segment\_endpoint\_across\_grid\_lists\_and\_global\_list\_copy\_contact\_type\_candidate |
-| `func_006B0C20` | `game` 006B0C20 | 157 | [giant_spider.c](../../src/game/enemies/giant_spider/giant_spider.c) | Called by func\_006ACEC0. Calls shorten\_segment\_endpoint\_across\_grid\_lists\_and\_global\_list\_copy\_contact\_type\_candidate |
 | `func_00580490` | `game` 00580490 | 158 | [gamma_hunter.c](../../src/game/enemies/gamma_hunter/gamma_hunter.c) | Calls GammaHunter\_PlayMotion, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
 | `func_00580840` | `game` 00580840 | 158 | [gamma_hunter.c](../../src/game/enemies/gamma_hunter/gamma_hunter.c) | Calls GammaHunter\_PlayMotion, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
 | `func_005DE0C0` | `game` 005DE0C0 | 159 | [dog_update_f2.c](../../src/game/enemies/dog/dog_update_f2.c) | Called by choose\_actor\_6055e0\_next\_action\_with\_policy\_cached\_target\_and\_turn\_interposition\_candidate. Calls Enemy\_GetRawPlayerAngle, test\_and\_apply\_related\_actor\_interaction\_admission\_candidate, ... |
 | `func_005DDB90` | `game` 005DDB90 | 162 | [dog_wait_and_glide.c](../../src/game/enemies/dog/dog_wait_and_glide.c) | Calls Dog\_ChangeMotion, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, tick\_actor\_animation\_tracks\_candidate |
 | `func_005E9D30` | `game` 005E9D30 | 162 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Called by aim\_actor\_turn\_at\_target |
-| `func_0062FFD0` | `game` 0062FFD0 | 163 | [licker_steps_f2.c](../../src/game/enemies/licker/licker_steps_f2.c) | Called by func\_00629A80. Calls Coll\_GetFloorHeight |
+| `func_0062FFD0` | `game` 0062FFD0 | 163 | [wall_probe.c](../../src/game/enemies/scissortail/wall_probe.c) | Called by func\_00629A80. Calls Coll\_GetFloorHeight |
 | `func_005E57A0` | `game` 005E57A0 | 164 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls Thing\_PickTarget, Enemy\_FindNextRouteDoorPose, Enemy45\_SetStep |
 | `Dog_TakeHit` | `game` 005DE850 | 166 | [dog_f2.c](../../src/game/enemies/dog/dog_f2.c) | As in the other game: Applies incoming hit damage, sound, and enemy-set death state to the dog and selects its recoil, knockdown, or knockback slot response |
 | `tick_actor_60f710_primary_three_secondary_three_ballistic_recoil_candidate` | `game` 005EC9A0 | 166 | [alpha_hunter_door_and_stagger.c](../../src/game/enemies/alpha_hunter/alpha_hunter_door_and_stagger.c) | Its name says: tick actor 60f710 primary three secondary three ballistic recoil |
@@ -1082,7 +1079,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_005D5920` | `game` 005D5920 | 295 | [player_37_f2.c](../../src/game/player/player_37_f2.c) | Calls Actor\_ChangeMotionSlow, activate\_actor\_animation\_track\_banks, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate |
 | `func_0060ABC0` | `game` 0060ABC0 | 297 | [push_and_scripted.c](../../src/game/player/push_and_scripted/push_and_scripted.c) | Calls Char\_TakeMotionChange, or\_primary\_animation\_track\_flags\_82, Char\_StartMotionRef |
 | `func_00706A10` | `game` 00706A10 | 297 | [player_9_f2.c](../../src/game/player/player_9_f2.c) | Calls classify\_interaction\_status\_from\_room\_masks\_and\_scene\_slot\_state\_candidate, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks, ... |
-| `func_00629DC0` | `game` 00629DC0 | 298 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Calls build\_up\_alignment\_quaternion\_for\_one\_or\_two\_modes\_candidate, Coll\_GetFloorHeight, func\_0062FD50 |
+| `func_00629DC0` | `game` 00629DC0 | 298 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Calls Scissortail\_ProbeNearestWall, build\_up\_alignment\_quaternion\_for\_one\_or\_two\_modes\_candidate, Coll\_GetFloorHeight |
 | `func_0062BDD0` | `game` 0062BDD0 | 298 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Calls select\_category\_motion\_with\_previous\_state\_blend\_and\_special\_initial\_frame\_policy, activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate |
 | `Char_UpdateBleedPoison` | `game` 00633C30 | 298 | [the other game's C](../../src/game/player/player.c#L1656) | Bleeding (0xBA0 & 1: 1 damage every 20 frames) and poison (& 2: 5 every 60, for a random 40-150 seconds, then it wears off), while above 1 health; 0x18 cleared while alive |
 | `func_006E84A0` | `game` 006E84A0 | 300 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Calls Enemy\_ApplyKillCreditMsg4, Enemy\_ApplyHealthMsg8, Enemy\_ApplySetTimerMsg9 |
@@ -1310,7 +1307,7 @@ Sound effects.
 | `func_0060FB40` | `game` 0060FB40 | 166 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls initialize\_animation\_channel, blend\_actor\_primary\_and\_secondary\_channel\_nodes\_candidate, activate\_actor\_animation\_track\_banks |
 | `func_006F0D60` | `game` 006F0D60 | 173 | [sound_6_f2.c](../../src/game/sound/sound_6_f2.c) | Calls activate\_actor\_animation\_track\_banks, tick\_actor\_animation\_tracks\_candidate, func\_006F1F50 |
 | `func_006F2D10` | `game` 006F2D10 | 193 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls Char\_FindFloor, Coll\_GetFloorHeight, activate\_actor\_animation\_track\_banks |
-| `func_006ACEC0` | `game` 006ACEC0 | 201 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls build\_up\_alignment\_quaternion\_for\_one\_or\_two\_modes\_candidate, Coll\_GetFloorHeight, GiantSpider\_SetStepTimers |
+| `func_006ACEC0` | `game` 006ACEC0 | 201 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls Spider\_TraceNearestWall, build\_up\_alignment\_quaternion\_for\_one\_or\_two\_modes\_candidate, Coll\_GetFloorHeight |
 | `func_006ACB10` | `game` 006ACB10 | 236 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Calls Enemy\_MeasureTargetDistance, GiantSpider\_GetYawToPoint, Enemy\_DecayKnockDown |
 | `func_006F1500` | `game` 006F1500 | 237 | [sound_6_f2.c](../../src/game/sound/sound_6_f2.c) | Calls flGetHierarchySI, Nav\_NeighbourToward, activate\_actor\_animation\_track\_banks |
 | `func_00715040` | `game` 00715040 | 292 | [sound_f2.c](../../src/game/sound/sound_f2.c) | Called by func\_00714B80. Calls Char\_FindItemSlot, func\_006AC490 |
@@ -1568,7 +1565,6 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `func_006B4A60` | `game` 006B4A60 | 43 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Called by func\_005C1F60. Calls find\_demo\_stream\_name |
 | `func_006BAC20` | `game` 006BAC20 | 43 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Nothing known yet |
 | `func_006B4FE0` | `game` 006B4FE0 | 47 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Nothing known yet |
-| `func_006ABCB0` | `game` 006BB400 | 48 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Called by func\_006ABD70 |
 | `show_virus_meter` | `game` 006BC0C0 | 49 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | As in the other game: Starts the stat notification for the local player or extends its time to 300 frames |
 | `func_006BCF00` | `game` 006BCF00 | 49 | [item_screen_actions_f2.c](../../src/menus/inventory_map_and_files/item_screen_actions_f2.c) | Called by Speech\_Update, show\_item\_notice\_lines |
 | `func_006BB320` | `game` 006BB320 | 56 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Called by func\_006ABD70 |
@@ -1591,7 +1587,7 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `setup_file_image_packet_buffers` | `game` 006B5740 | 135 | [draft](../../src/menus/inventory_map_and_files/map_screen_loading_f2.c#L427) | The same for the file screen's picture: its sizes, the halved palette alpha and the two packet lists; returns the first free address after the buffer, aligned to 64 bytes |
 | `func_006CA2D0` | `game` 006CA2D0 | 148 | [item_screen_f2.c](../../src/menus/inventory_map_and_files/item_screen_f2.c) | Called by gameplay\_ui\_update\_dispatch. Calls hide\_virus\_meter, register\_menu\_draw, EnemySet\_StepCounter |
 | `func_006BDB50` | `game` 006BDB50 | 157 | [item_notices_f2.c](../../src/menus/inventory_map_and_files/item_notices_f2.c) | Called by func\_006B1D00. Calls fill\_item\_cell\_text |
-| `func_006ABD70` | `game` 006BB550 | 163 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Called by Msg\_ShowNext, GamePhase\_ChangeRoom. Calls select\_loading\_message\_pack, func\_006BB320, func\_006ABCB0 |
+| `func_006ABD70` | `game` 006BB550 | 163 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Called by Msg\_ShowNext, GamePhase\_ChangeRoom. Calls select\_loading\_message\_pack, set\_window\_text\_jp, func\_006BB320 |
 | `func_006BA450` | `game` 006BA450 | 173 | [item_screen_actions_f2.c](../../src/menus/inventory_map_and_files/item_screen_actions_f2.c) | Called by func\_006AAE20. Calls bounce\_spark\_in\_box |
 | `append_background_sprite` | `game` 006B9720 | 176 | [files_and_map_2.c](../../src/menus/inventory_map_and_files/files_and_map_2.c) | Its name says: append background sprite |
 | `func_006B5E40` | `game` 006B5E40 | 177 | [map_screen_loading_f2.c](../../src/menus/inventory_map_and_files/map_screen_loading_f2.c) | Called by load\_screen\_data\_packs, start\_screen\_data\_load, reload\_map\_if\_loaded. Calls Map\_IsLevelShown, find\_floor\_of\_room, copy\_up\_to\_sixteen\_map\_view\_identifier |

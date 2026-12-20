@@ -10,15 +10,15 @@ Vec3 D_006DBCB0[3] = {
 
 Vec3 D_006DBCD8 __attribute__((aligned(8))) = { 0.0f, 0.0f, -38.0f };
 
-/* Licker_ProbeSurfaces checks the X axis in both directions and then the Z axis. */
-WallProbes D_006DBCF0 = { {
+/* The far and near ends of Licker_ProbeSurfaces's four lines. */
+CardinalPts D_006DBCF0 = { {
     { 1000.0f, 0.0f, 0.0f },
     { -1000.0f, 0.0f, 0.0f },
     { 0.0f, 0.0f, 1000.0f },
     { 0.0f, 0.0f, -1000.0f },
 } };
 
-WallProbes D_006DBD20 = { {
+CardinalPts D_006DBD20 = { {
     { -100.0f, 0.0f, 0.0f },
     { 100.0f, 0.0f, 0.0f },
     { 0.0f, 0.0f, -100.0f },

@@ -25,8 +25,6 @@ void request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F
 s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
 
-extern f32 D_0071D960[12];
-extern f32 D_0071D990[12];
 void build_up_alignment_quaternion_for_one_or_two_modes_candidate(f32 *q, f32 *v, s8 mode);
 void Licker_ChooseNextAction(Thing *t);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
@@ -95,66 +93,6 @@ void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F
     Licker_SetStepTimersF2(t);
     t->tellOthers = 7;
 }
-
-/* Looks for a surface to hold on to: casts four short lines out from the licker (by the table), keeps the nearest
-   wall, floor or ceiling hit, and returns how far it must turn to face it.
-   File 2 only. */
-#ifdef NON_MATCHING /* 147 instructions, not 157: the original clears an unused vector and copies tables by 16 bytes */
-s32 Licker_ProbeSurfaces(Thing *t, f32 *outNormal, f32 *outPoint) {
-    f32 starts[4][3];
-    f32 ends[4][3];
-    f32 hits[4][3];
-    f32 normal[3];
-    f32 bestNormal[3];
-    f32 best = 10000.0f;
-    s32 kind;
-    s8 i;
-    s8 bestIndex = -1;
-
-    for (i = 0; i < 12; i++) {
-        ((f32 *)starts)[i] = D_0071D960[i];
-        ((f32 *)ends)[i] = D_0071D990[i];
-    }
-    for (i = 0; i < 4; i++) {
-        f32 distance;
-
-        func_003404F0(starts[i], starts[i], t->pos);
-        func_003404F0(ends[i], ends[i], t->pos);
-        if (shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
-                ends[i], starts[i], hits[i], normal, -1, 0, &kind) == 0) {
-            continue;
-        }
-        if ((kind & 1) && (kind & 0x100000)) {
-            distance = flvecCalcDistance(t->pos, hits[i]);
-            if (distance < best) {
-                best = distance;
-                bestIndex = i;
-                bestNormal[0] = normal[0];
-                bestNormal[1] = normal[1];
-                bestNormal[2] = normal[2];
-            }
-        }
-    }
-    if (bestIndex < 0) {
-        return 0;
-    }
-    {
-        s16 yaw = func_00346C50(t->pos, hits[bestIndex]) - t->rot[1];
-
-        if (outNormal != NULL) {
-            outNormal[0] = bestNormal[0];
-            outNormal[1] = bestNormal[1];
-            outNormal[2] = bestNormal[2];
-        }
-        if (outPoint != NULL) {
-            outPoint[0] = hits[bestIndex][0];
-            outPoint[1] = hits[bestIndex][1];
-            outPoint[2] = hits[bestIndex][2];
-        }
-        return yaw;
-    }
-}
-#endif
 
 /* Builds its tilt from the surface it holds on to and moves it for this frame. While it changes surface (action 1, step
    12) its matrix takes its new place first.

@@ -7721,7 +7721,7 @@ game,Licker_BuildMatrixAndMove,0x5f10b0,320,version,src/game/enemies/licker/lick
 game,probe_actor_61c3e0_forward_surface_transition_and_reposition_candidate,0x5f11f0,936,original,,False,False,True
 game,probe_actor_61c3e0_surface_basis_boundaries_and_three_segment_continuation_candidate,0x5f15a0,2024,original,,False,False,True
 game,steer_actor_61c3e0_away_from_surface_boundaries_or_segments_candidate,0x5f1d90,704,original,,False,False,True
-game,Licker_ProbeSurfaces,0x5f2050,628,draft,src/game/enemies/licker/licker_probe_surfaces_f1.c,False,True,True
+game,Licker_ProbeSurfaces,0x5f2050,628,shared,src/game/enemies/licker/probe_surfaces.c,False,False,True
 game,Licker_SnapToSurface,0x5f22d0,268,shared,src/game/enemies/licker/licker.c,False,False,True
 game,Licker_PitchToSlope,0x5f23e0,612,version,src/game/enemies/licker/actions_f1.c,False,False,True
 game,start_room23_mask_action,0x5f2650,256,version,src/game/enemies/licker/licker_6_f1.c,False,False,True
@@ -8231,7 +8231,7 @@ game,Scissortail_BuildMatrixAndMove,0x629b30,244,shared,src/game/enemies/scissor
 game,func_00629C30,0x629c30,832,original,,False,False,True
 game,func_00629F70,0x629f70,2352,original,,False,False,True
 game,func_0062A8A0,0x62a8a0,768,original,,False,False,True
-game,Scissortail_ProbeNearestWall,0x62aba0,628,version,src/game/enemies/scissortail/actions_f1.c,False,False,True
+game,Scissortail_ProbeNearestWall,0x62aba0,628,shared,src/game/enemies/scissortail/wall_probe.c,False,False,True
 game,Scissortail_PitchToSlope,0x62ae20,620,version,src/game/enemies/scissortail/actions_f1.c,False,False,True
 game,hide_c37_actor_and_periodically_request_state_e_under_room_owner_gate_candidate,0x62b090,228,version,src/game/enemies/scissortail/scissortail_5_f1.c,False,False,True
 game,Scissortail_ClingToWall,0x62b180,508,version,src/game/enemies/scissortail/actions_f1.c,False,False,True
@@ -9887,7 +9887,7 @@ game,copy_special_item_description,0x6aba20,76,version,src/menus/inventory_map_a
 game,load_loading_message,0x6aba70,296,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,clear_text_window,0x6abba0,68,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,set_window_text_en,0x6abbf0,184,version,src/menus/inventory_map_and_files/files_and_map_f1.c,False,False,True
-game,set_window_text_jp,0x6abcb0,192,version,src/menus/inventory_map_and_files/files_and_map_f1.c,False,False,True
+game,set_window_text_jp,0x6abcb0,192,shared,src/menus/inventory_map_and_files/files_and_map_4.c,False,False,True
 game,func_006ABD70,0x6abd70,660,original,,False,False,True
 game,draw_message_subtitle,0x6ac010,536,shared,src/menus/inventory_map_and_files/files_and_map_3.c,False,False,True
 game,copy_controller_to_menu_input,0x6ac230,200,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True

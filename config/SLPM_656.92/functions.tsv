@@ -2042,7 +2042,7 @@ game	005FD3D0	61	Licker_BuildMatrixAndMove	C
 game	005FD4D0	238	func_005FD4D0	left	549660 5FD3D0
 game	005FD890	510	func_005FD890	left	5FD3D0 549660 613780 5FE5F0 5FC950 57C820 57C7A0
 game	005FE090	181	func_005FE090	left	549660 5FF800 6115B0
-game	005FE370	157	Licker_ProbeSurfaces	left	549660
+game	005FE370	157	Licker_ProbeSurfaces	C	549660
 game	005FE5F0	67	Licker_SnapToSurface	C	549660
 game	005FE700	157	func_005FE700	left	5F2B60
 game	005FE980	45	Licker_StartFall	C	
@@ -2528,7 +2528,7 @@ game	0062ECA0	61	func_0062ECA0	C
 game	0062EDA0	215	func_0062EDA0	left	549660 630370 62ECA0
 game	0062F100	588	func_0062F100	left	62ECA0 630370 549660 613780 630870 62E320 57C820 6304E0 57C7A0
 game	0062FA30	199	func_0062FA30	left	549660 630D70 6115B0
-game	0062FD50	157	func_0062FD50	left	549660
+game	0062FD50	157	Scissortail_ProbeNearestWall	C	549660
 game	0062FFD0	163	func_0062FFD0	left	5F2B60
 game	00630260	67	func_00630260	C	612150 62E320
 game	00630370	91	probe_sideways_and_turn	C	549660 62E320
@@ -4087,7 +4087,7 @@ game	006AFE70	63	GiantSpider_ApplyMovement	C
 game	006AFF70	160	GiantSpider_TurnOntoWall	C	549660 6B1530 6AFE70
 game	006B01F0	467	GiantSpider_FollowSurfaceEdge	C	6AFE70 549660 6B1530 613780 6B0EA0 6AF640 57C820 57C7A0
 game	006B0940	182	GiantSpider_SteerOffSurface	C	549660 6B1530 6115B0
-game	006B0C20	157	func_006B0C20	left	549660
+game	006B0C20	157	Spider_TraceNearestWall	C	549660
 game	006B0EA0	55	GiantSpider_SnapToWall	C	549660
 game	006B0F80	217	func_006B0F80	left	5F2B60
 game	006B12F0	76	GiantSpider_PlayMotion	C	57CC60 55EB00
@@ -4231,7 +4231,7 @@ game	006BB1B0	17	copy_file_description_text	C
 game	006BB200	51	select_loading_message_pack	C	6BA8C0
 game	006BB2D0	17	clear_text_window	C	6B53A0
 game	006BB320	56	func_006BB320	left	
-game	006BB400	48	func_006ABCB0	left	
+game	006BB400	48	set_window_text_jp	C	
 game	006BB4C0	36	copy_map_room_name	C	
 game	006BB550	163	func_006ABD70	left	6BB200 6BB320 6BB400
 game	006BB7E0	134	draw_message_subtitle	C	6B53A0
