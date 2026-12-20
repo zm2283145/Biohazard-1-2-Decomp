@@ -19,7 +19,7 @@ void Licker_TurnToFaceTargetStep(Thing *t);
 void Licker_IdleThenChooseStep(Thing *t);
 void Licker_CrouchWaitStep(DrawObjFull *o);
 void Licker_JumpDownStep(DrawObjFull *o);
-void func_005ECC20(Thing *t);
+void Licker_ChangeSurfaceStep(Thing *t);
 void Licker_WalkOntoCeilingStep(Thing *t);
 
 /* Attacks. */
@@ -55,7 +55,7 @@ void Licker_SideStepOppositeStep(Thing *t);
 void Licker_TurnAwayStep(Thing *t);
 void Licker_BackAwayStep(Thing *t);
 void Licker_SideStepTurnRepeatStep(Thing *t);
-void func_005ED270(Thing *t);
+void Licker_WalkToGoalStep(Thing *t);
 void Licker_RestWhileFlagStep(Thing *t);
 void Licker_ReachForGoalStep(DrawObjFull *o);
 void tick_actor_61c3e0_primary_one_secondary_twenty_one_twenty_step_snapshot_restore_candidate(Thing *t);

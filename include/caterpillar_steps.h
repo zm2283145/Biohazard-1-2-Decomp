@@ -14,7 +14,7 @@
 /* Actions. */
 void Caterpillar_RunMoveAction(Thing *t);
 void Caterpillar_SpitShot(Thing *t);
-void func_005A2DF0(Thing *t);
+void Caterpillar_DieAndShrink(Thing *t);
 void Caterpillar_RunCrawlAction(Thing *t);
 void Caterpillar_GlideToSentPose(Thing *t);
 

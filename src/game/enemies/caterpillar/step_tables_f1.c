@@ -8,7 +8,7 @@ EnemyStep D_006D7470[8] = {
     Caterpillar_RunMoveAction,
     Caterpillar_SpitShot,
     Caterpillar_FlinchBack,
-    func_005A2DF0,
+    Caterpillar_DieAndShrink,
     Caterpillar_RunCrawlAction,
     Caterpillar_WaitAndDropIn,
     Caterpillar_GlideToSentPose,

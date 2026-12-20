@@ -5780,7 +5780,7 @@ game,Effect_FreePartsAndSlotB,0x5429e0,44,version,src/game/not_sorted_yet/not_so
 game,Effect_RunOwnerParticleBursts,0x542a10,392,version,src/game/not_sorted_yet/not_sorted_yet_27_f1.c,False,False,True
 game,Effect_SpawnRandomColourParticle,0x542ba0,340,version,src/game/not_sorted_yet/not_sorted_yet_27_f1.c,False,False,True
 game,func_00542D00,0x542d00,32,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
-game,func_00542D20,0x542d20,892,original,,False,False,True
+game,Effect_StartColourParticle,0x542d20,892,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
 game,integrate_local_effect_motion,0x5430a0,304,shared,src/game/not_sorted_yet/not_sorted_yet_12.c,False,False,True
 game,tick_effect_fade_after_delay,0x5431d0,112,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,update_effect_subrecords_candidate,0x543240,188,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
@@ -6849,7 +6849,7 @@ game,Caterpillar_RunCrawlAction,0x5a28e0,28,shared,src/game/enemies/caterpillar/
 game,Caterpillar_CrawlToTarget,0x5a2900,344,shared,src/game/enemies/caterpillar/caterpillar.c,False,False,True
 game,Caterpillar_WaitAndDropIn,0x5a2a60,424,shared,src/game/enemies/caterpillar/caterpillar_flinch_back.c,False,False,True
 game,Caterpillar_FlinchBack,0x5a2c10,472,shared,src/game/enemies/caterpillar/caterpillar_flinch_back.c,False,False,True
-game,func_005A2DF0,0x5a2df0,872,original,,False,False,True
+game,Caterpillar_DieAndShrink,0x5a2df0,872,shared,src/game/enemies/caterpillar/caterpillar_flinch_back.c,False,False,True
 game,Caterpillar_SetMotion,0x5a3160,160,version,src/game/enemies/caterpillar/caterpillar_3_f1.c,False,False,True
 game,Caterpillar_ChooseNext,0x5a3200,164,version,src/game/enemies/caterpillar/caterpillar_4_f1.c,False,False,True
 game,Caterpillar_ChooseMoveStep,0x5a32b0,220,shared,src/game/enemies/caterpillar/caterpillar.c,False,False,True
@@ -7386,7 +7386,7 @@ game,func_005CFB00,0x5cfb00,2148,original,,False,False,True
 game,ResultScreen_DrawFrame,0x5d0370,312,version,src/game/game_flow/room_change/results_f1.c,False,False,True
 game,func_005D04B0,0x5d04b0,2144,original,,False,False,True
 game,func_005D0D10,0x5d0d10,2212,original,,False,False,True
-game,func_005D15C0,0x5d15c0,888,original,,False,False,True
+game,ResultScreen_DrawStatsPage,0x5d15c0,888,version,src/game/game_flow/room_change/results_f1.c,False,False,True
 game,ResultScreen_DrawEventList,0x5d1940,480,version,src/game/game_flow/room_change/results_f1.c,False,False,True
 game,ScreenSprites_Draw,0x5d1b20,560,shared,src/game/game_flow/room_change/screen_pictures.c,False,False,True
 game,RoomChange_DrawSprites,0x5d1d50,536,shared,src/game/game_flow/room_change/room_change.c,False,False,True
@@ -7669,10 +7669,10 @@ game,Licker_BackAwayStep,0x5ec6a0,228,shared,src/game/enemies/licker/licker.c,Fa
 game,Licker_SideStepTurnRepeatStep,0x5ec790,276,shared,src/game/enemies/licker/licker_turn_and_hidden_steps.c,False,False,True
 game,Licker_CrouchWaitStep,0x5ec8b0,372,shared,src/game/enemies/licker/licker_crouch_wait.c,False,False,True
 game,Licker_JumpDownStep,0x5eca30,492,shared,src/game/enemies/licker/licker_jump_down.c,False,False,True
-game,func_005ECC20,0x5ecc20,892,original,,False,False,True
+game,Licker_ChangeSurfaceStep,0x5ecc20,892,version,src/game/enemies/licker/licker_steps_f1.c,False,False,True
 game,Licker_TurnToSurface,0x5ecfa0,512,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,Licker_WalkOntoCeilingStep,0x5ed1a0,196,shared,src/game/enemies/licker/licker.c,False,False,True
-game,func_005ED270,0x5ed270,884,original,,False,False,True
+game,Licker_WalkToGoalStep,0x5ed270,884,version,src/game/enemies/licker/licker_steps_f1.c,False,False,True
 game,Licker_RestWhileFlagStep,0x5ed5f0,428,version,src/game/enemies/licker/licker_steps_f1.c,False,False,True
 game,Licker_ReachForGoalStep,0x5ed7a0,520,version,src/game/enemies/licker/licker_goal_and_heading_f1.c,False,False,True
 game,tick_actor_61c3e0_primary_one_secondary_twenty_one_twenty_step_snapshot_restore_candidate,0x5ed9b0,424,version,src/game/enemies/licker/licker_6_f1.c,False,False,True
@@ -9676,7 +9676,7 @@ game,Neptune_Move,0x69a620,32,version,src/game/enemies/neptune_shark/neptune_sha
 game,Neptune_WaitForPlayerStep,0x69a640,160,shared,src/game/enemies/neptune_shark/neptune_shark.c,False,False,True
 game,Neptune_PickStartPosition,0x69a6e0,208,draft,src/game/enemies/neptune_shark/neptune_shark_hit_f1.c,False,True,True
 game,Neptune_FindPlayerInTriggerBox,0x69a7b0,272,version,src/game/enemies/neptune_shark/neptune_shark_trigger_box_f1.c,False,False,True
-game,func_0069A8C0,0x69a8c0,808,original,,False,False,True
+game,Neptune_SwimRoute,0x69a8c0,808,version,src/game/enemies/neptune_shark/neptune_shark_f1.c,False,False,True
 game,Neptune_TargetPlayerInAction21,0x69abf0,156,version,src/game/enemies/neptune_shark/neptune_shark_pick_target_f1.c,False,False,True
 game,Neptune_Attack,0x69ac90,52,version,src/game/enemies/neptune_shark/neptune_shark_actions_f1.c,False,False,True
 game,Neptune_LeapStep,0x69acd0,888,version,src/game/enemies/neptune_shark/neptune_shark_actions_f1.c,False,False,True
@@ -10094,7 +10094,7 @@ game,func_006C21E0,0x6c21e0,248,shared,src/game/enemies/thanatos/thanatos_pick_c
 game,filter_kind_by_distance,0x6c22e0,200,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,func_006C23B0,0x6c23b0,92,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
 game,func_006C2410,0x6c2410,920,original,,False,False,True
-game,func_006C27B0,0x6c27b0,868,original,,False,False,True
+game,Thanatos_JumpInRoomStep,0x6c27b0,868,version,src/game/enemies/thanatos/thanatos_6_f1.c,False,False,True
 game,Thanatos_GoToNextRoom,0x6c2b20,28,version,src/game/enemies/thanatos/thanatos_f1.c,False,False,True
 game,Thanatos_WalkToDoorStep,0x6c2b40,1052,shared,src/game/enemies/thanatos/thanatos_walk_to_door.c,False,False,True
 game,Thanatos_OpenAndCrossDoor,0x6c2f60,588,shared,src/game/enemies/thanatos/thanatos_get_room_floor_band.c,False,False,True
@@ -10146,7 +10146,7 @@ game,Task_TurnRoomModelWithOwner,0x6c7330,344,version,src/game/not_sorted_yet/no
 game,Eff_PlaySoundCrossHeight,0x6c7490,404,version,src/game/sound/eff_play_sound_cross_height_f1.c,False,False,True
 game,Task_PlaySoundAtFollowedPart,0x6c7630,268,version,src/game/not_sorted_yet/not_sorted_yet_40_f1.c,False,False,True
 game,Char_RunHandlerForType,0x6c7740,132,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
-game,func_006C77D0,0x6c77d0,860,original,,False,False,True
+game,Job_SlideModelSlotPair,0x6c77d0,860,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,func_006C7B30,0x6c7b30,1968,original,,False,False,True
 game,Job_ClearViaTableEntry,0x6c82e0,8,version,src/game/not_sorted_yet/not_sorted_yet_36_f1.c,False,False,True
 game,Job_BlinkModelPairs,0x6c82f0,624,version,src/game/not_sorted_yet/not_sorted_yet_36_f1.c,False,False,True
@@ -10166,7 +10166,7 @@ game,tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candid
 game,tick_actor_category_thirteen_binary_model_selection_sequence_candidate,0x6cb420,1524,original,,False,False,True
 game,Job_SpawnShotEffectAndLight,0x6cba20,236,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
 game,func_006CBB10,0x6cbb10,1004,original,,False,False,True
-game,func_006CBF00,0x6cbf00,832,original,,False,False,True
+game,Job_PutFlagsByItemCountAndPair,0x6cbf00,832,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,Job_WatchRoomCounterAlarm,0x6cc240,504,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,Job_SpawnEffectListThenSound,0x6cc440,140,version,src/game/not_sorted_yet/not_sorted_yet_32_f1.c,False,False,True
 game,spawn_job_effects,0x6cc4d0,144,shared,src/game/not_sorted_yet/not_sorted_yet_22.c,False,False,True
@@ -10249,7 +10249,7 @@ game,func_006D1150,0x6d1150,108,version,src/game/scripts/scripts_f1.c,False,Fals
 game,func_006D11C0,0x6d11c0,296,version,src/game/scripts/scripts_11_f1.c,False,False,True
 game,func_006D12F0,0x6d12f0,112,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006D1360,0x6d1360,464,version,src/game/scripts/scripts_12_f1.c,False,False,True
-game,func_006D1530,0x6d1530,840,original,,False,False,True
+game,Scr_MotionStepSpawningFloorEffects,0x6d1530,840,version,src/game/scripts/scripts_12_f1.c,False,False,True
 game,func_006D1880,0x6d1880,1856,original,,False,False,True
 game,func_006D1FC0,0x6d1fc0,292,shared,src/game/scripts/scripts_6.c,False,False,True
 game,func_006D20F0,0x6d20f0,104,version,src/game/scripts/scripts_f1.c,False,False,True

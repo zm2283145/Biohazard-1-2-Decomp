@@ -57,6 +57,7 @@ address,size,name,source
 0x572a20,392,Effect_RunOwnerParticleBursts,src/game/not_sorted_yet/not_sorted_yet_27_f1.c
 0x572bb0,344,Effect_SpawnRandomColourParticle,src/game/not_sorted_yet/not_sorted_yet_27_f1.c
 0x572d10,32,func_00542D00,src/game/not_sorted_yet/not_sorted_yet.c
+0x572d30,900,Effect_StartColourParticle,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x5730c0,304,integrate_local_effect_motion,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x5731f0,112,tick_effect_fade_after_delay,src/game/not_sorted_yet/not_sorted_yet.c
 0x573260,188,update_effect_subrecords_candidate,src/game/not_sorted_yet/not_sorted_yet.c
@@ -1124,7 +1125,7 @@ address,size,name,source
 0x5d30a0,384,,
 0x5d3220,424,Caterpillar_WaitAndDropIn,src/game/enemies/caterpillar/caterpillar_flinch_back.c
 0x5d33d0,484,Caterpillar_FlinchBack,src/game/enemies/caterpillar/caterpillar_flinch_back.c
-0x5d35c0,896,,
+0x5d35c0,896,Caterpillar_DieAndShrink,src/game/enemies/caterpillar/caterpillar_flinch_back.c
 0x5d3940,176,Caterpillar_SetMotion,src/game/enemies/caterpillar/caterpillar_3_f1.c
 0x5d39f0,164,Caterpillar_ChooseNext,src/game/enemies/caterpillar/caterpillar_4_f1.c
 0x5d3aa0,240,,
@@ -1940,7 +1941,7 @@ address,size,name,source
 0x61dc80,276,Licker_SideStepTurnRepeatStep,src/game/enemies/licker/licker_turn_and_hidden_steps.c
 0x61dda0,372,Licker_CrouchWaitStep,src/game/enemies/licker/licker_crouch_wait.c
 0x61df20,500,Licker_JumpDownStep,src/game/enemies/licker/licker_jump_down.c
-0x61e120,896,,
+0x61e120,892,Licker_ChangeSurfaceStep,src/game/enemies/licker/licker_steps_f1.c
 0x61e4a0,520,Licker_TurnToSurface,src/game/enemies/licker/reactions.c
 0x61e6b0,196,Licker_WalkOntoCeilingStep,src/game/enemies/licker/licker.c
 0x61e780,896,,
@@ -3942,7 +3943,7 @@ address,size,name,source
 0x6ccc10,160,Neptune_WaitForPlayerStep,src/game/enemies/neptune_shark/neptune_shark.c
 0x6cccb0,224,,
 0x6ccd90,276,Neptune_FindPlayerInTriggerBox,src/game/enemies/neptune_shark/neptune_shark_trigger_box_f1.c
-0x6cceb0,832,,
+0x6cceb0,820,Neptune_SwimRoute,src/game/enemies/neptune_shark/neptune_shark_f1.c
 0x6cd1f0,160,Neptune_TargetPlayerInAction21,src/game/enemies/neptune_shark/neptune_shark_pick_target_f1.c
 0x6cd290,52,Neptune_Attack,src/game/enemies/neptune_shark/neptune_shark_actions_f1.c
 0x6cd2d0,892,Neptune_LeapStep,src/game/enemies/neptune_shark/neptune_shark_actions_f1.c
@@ -4356,7 +4357,7 @@ address,size,name,source
 0x6f5610,200,filter_kind_by_distance,src/game/enemies/thanatos/thanatos_f1.c
 0x6f56e0,112,,
 0x6f5750,928,,
-0x6f5af0,880,,
+0x6f5af0,868,Thanatos_JumpInRoomStep,src/game/enemies/thanatos/thanatos_6_f1.c
 0x6f5e60,32,Thanatos_GoToNextRoom,src/game/enemies/thanatos/thanatos_f1.c
 0x6f5e80,1108,Thanatos_WalkToDoorStep,src/game/enemies/thanatos/thanatos_walk_to_door.c
 0x6f62e0,592,Thanatos_OpenAndCrossDoor,src/game/enemies/thanatos/thanatos_get_room_floor_band.c
@@ -4510,7 +4511,7 @@ address,size,name,source
 0x704840,304,,
 0x704970,112,func_006D12F0,src/game/scripts/scripts_2.c
 0x7049e0,468,func_006D1360,src/game/scripts/scripts_12_f1.c
-0x704bc0,848,,
+0x704bc0,840,Scr_MotionStepSpawningFloorEffects,src/game/scripts/scripts_12_f1.c
 0x704f10,1904,,
 0x705680,304,,
 0x7057b0,128,,

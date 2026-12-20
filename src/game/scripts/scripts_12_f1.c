@@ -449,6 +449,90 @@ void func_006D1360(Thing *t) {
     }
 }
 
+extern s16 D_0070958E[];
+extern void *D_00707D74[];
+extern u32 D_00709280[];
+s32 disabled_feature_query_zero(s32 flag);
+void flmatInit(Mat44 *m);
+void *Effect_SpawnWithCounter(s32 id, Mat44 *m, f32 *ofs, s32 counter);
+
+/* Motion step (act[2] 0xFF, 0 to 3): starts motion 5 or 0x17 by the motion now playing, and at frame 110 of 0x17
+   puts effect 0x81 on the floor under two bones of its model; then hands over to func_006D3980 unless feature 0x27
+   is off. Alongside (act[3]), motion D_0070958E swaps its shadow from frame 104 to frame 284.
+   File 1 only. */
+void Scr_MotionStepSpawningFloorEffects(Thing *t) {
+    Mat44 m;
+    f32 *bone;
+
+    switch (t->act[2]) {
+    case 0xFF:
+        if (D_0070951C[0] != (u16)t->layers[0].motion) {
+            t->act[2] = 2;
+            func_006D36F0(t, 0x17, 0, 0.0f, 10.0f);
+        } else {
+            t->act[2] = 1;
+            func_006D36F0(t, 5, 0, 0.0f, 5.0f);
+            t->parts[33] |= 1;
+        }
+        t->tellOthers = 0x3C;
+        break;
+    case 0:
+        if (D_0070951C[0] != (u16)t->layers[0].motion) {
+            t->act[2] = 2;
+            func_006D36F0(t, 0x17, 0, 0.0f, 10.0f);
+        } else {
+            t->act[2] = 1;
+            func_006D36F0(t, 5, 0, 0.0f, 5.0f);
+            t->parts[33] |= 1;
+        }
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[2]++;
+            func_006D36F0(t, 0x17, 0, 0.0f, 10.0f);
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (!(t->layers[0].frame < 110.0f)) {
+            t->act[2]++;
+            t->unkD6D[0] = 1;
+            flmatInit(&m);
+            bone = FIELD(t->model, f32 *, 0x8C4);
+            bone[13] = t->floorY;
+            Effect_SpawnWithCounter(0x81, &m, &bone[12], 0);
+            bone = FIELD(t->model, f32 *, 0x8D0);
+            bone[13] = t->floorY;
+            Effect_SpawnWithCounter(0x81, &m, &bone[12], 0);
+        }
+        break;
+    case 3:
+        if (!disabled_feature_query_zero(0x27) && tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            func_006D3980(t);
+            return;
+        }
+        break;
+    }
+    switch (t->act[3]) {
+    case 0:
+        if (D_0070958E[0] == (u16)t->layers[0].motion && !(t->layers[0].frame < 104.0f)) {
+            t->act[3] = 1;
+            t->shadowDef = D_00707D74[1];
+            t->unkC80 = 1;
+            t->unkC81 = 1;
+            t->unkC70.v[2] = (f32)(u32)((u16 *)D_00709280)[0];
+            t->unkC68 = (f32)(u32)((u16 *)D_00709280)[1];
+        }
+        break;
+    case 1:
+        if (D_0070958E[0] == (u16)t->layers[0].motion && !(t->layers[0].frame < 284.0f)) {
+            t->act[3]++;
+            t->shadowDef = D_00707D74[0];
+        }
+        break;
+    }
+}
+
 extern s16 D_0023C034;
 extern void *D_00707D74[];
 extern void *D_0023B31C[];

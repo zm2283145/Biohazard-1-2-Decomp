@@ -6717,6 +6717,8 @@ tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate =
 tick_actor_category_thirteen_binary_model_selection_sequence_candidate = 0x006CB420; // type:func
 // src: BEHAVIOUR a pose shot, effect 0x8E and a blue light at one of two preset positions, sound 0xC6, then ends
 Job_SpawnShotEffectAndLight = 0x006CBA20; // type:func
+// src: BEHAVIOUR job raising player flags from an item count and which character pair is here
+Job_PutFlagsByItemCountAndPair = 0x006CBF00; // type:func
 // src: BEHAVIOUR waits for bit 0x8000 of event flag word 0, plays sound 0x38 once, ends
 Job_PlaySoundWhenFlagSet = 0x006CC560; // type:func
 // src: BEHAVIOUR a job step that walks our player to the room's exit proxy and then to their destination
@@ -6867,7 +6869,6 @@ Moth_HurtOnWall = 0x005CAC10; // type:func guess
 // src: BEHAVIOUR function: The scissortail plays a flinching motion and then picks what to do by its health. (C name func_00626CF0; table 6DE640[0]; src/both_games/game/enemies/scissortail/scissortail_2.c:163)
 Scissortail_Flinch = 0x00626CF0; // type:func
 func_00627B10 = 0x00627B10; // type:func
-func_00542D20 = 0x00542D20; // type:func
 // src: BEHAVIOUR spins, shrinks, decelerates, and fades a particle until its opacity expires
 Eff_StepSpinShrinkFade = 0x00547F50; // type:func
 func_005488D0 = 0x005488D0; // type:func
@@ -7214,6 +7215,8 @@ Task_PlaySoundAtFollowedPart = 0x006C7630; // type:func
 Task_TurnRoomModelWithOwner = 0x006C7330; // type:func
 // src: BEHAVIOUR not_sorted_yet_8.c subtracts it from the door's lock in the lock-pick action; the item ids are ITEM_LOCKPICK_I to _P
 Lockpick_RollProgress = 0x00540F40; // type:func guess
+// src: BEHAVIOUR coloured particle step 0: placed near its bone with a random rise and spin
+Effect_StartColourParticle = 0x00542D20; // type:func
 integrate_local_effect_motion = 0x005430A0; // type:func guess
 find_fixed_interaction_pose = 0x00551450; // type:func guess
 create_pose_shot = 0x00552800; // type:func guess
@@ -7471,6 +7474,8 @@ flinch_when_wounded = 0x00628FA0; // type:func guess
 Licker_RestWhileFlagStep = 0x005ED5F0; // type:func guess
 // src: BEHAVIOUR Action 1, step 14 (File 2: step 11). Jumps down to the floor: motion 0x12, then 0x13 stretched to the length of the fall, lands in motion 0x14 and picks the next action.
 Licker_JumpDownStep = 0x005ECA30; // type:func
+// src: BEHAVIOUR licker action 1 step 15: moves to another surface
+Licker_ChangeSurfaceStep = 0x005ECC20; // type:func
 accumulate_aligned_root_translation = 0x00629920; // type:func guess
 // src: BEHAVIOUR Action 5, step 2. Drops in from the ceiling, its motion stretched to the length of the fall, lands and goes to action 1.
 Licker_DropInStep = 0x005EF880; // type:func
@@ -7933,6 +7938,8 @@ Thanatos_IsInStrikeFrames = 0x006C1150; // type:func
 Thanatos_Chase = 0x006C1530; // type:func
 // src: BEHAVIOUR function: The Thanatos's action of heading for the next room: runs the current step. (C name func_006C2B20; table 707AB0[8]; src/file1_only/game/enemies/thanatos/thanatos.c:252)
 Thanatos_GoToNextRoom = 0x006C2B20; // type:func
+// src: BEHAVIOUR Thanatos jump step in rooms 0x50 and 0x56; no caller
+Thanatos_JumpInRoomStep = 0x006C27B0; // type:func
 // src: BEHAVIOUR moves a Thanatos onto a spot over set frames, turning to a heading; returns 1 when done
 Thanatos_SlideToSpot = 0x006C3270; // type:func
 // src: BEHAVIOUR function: The Thanatos's action of coming into a room: keeps it out of play and runs the current step. (C name func_006C3480; table 707AB0[9]; src/file1_only/game/enemies/thanatos/thanatos.c:344)
@@ -8057,8 +8064,12 @@ Zombie_SendEventOnce = 0x00664570; // type:func
 Zombie_WaitLyingThenRise = 0x00670410; // type:func
 // src: BEHAVIOUR File 2 twin
 Licker_WalkOntoCeilingStep = 0x005ED1A0; // type:func
+// src: BEHAVIOUR licker action 1 step 18: walks its route to a goal point
+Licker_WalkToGoalStep = 0x005ED270; // type:func
 // src: BEHAVIOUR loops the four players for position inside the box
 Neptune_FindPlayerInTriggerBox = 0x0069A7B0; // type:func
+// src: BEHAVIOUR Neptune swims its route between nodes until it has a target
+Neptune_SwimRoute = 0x0069A8C0; // type:func
 // src: BEHAVIOUR first player whose action-code test is true becomes target
 Neptune_TargetPlayerInAction21 = 0x0069ABF0; // type:func guess
 // src: BEHAVIOUR copies the player's position then runs table D_0023B0A0 by act[1]
@@ -8173,6 +8184,8 @@ ResultScreen_DrawCursor = 0x005D2050; // type:func
 ResultScreen_DrawPictureCursor = 0x005D20E0; // type:func
 // src: BEHAVIOUR draws the results screen's background, border, sprites, mark and two text lines
 ResultScreen_DrawFrame = 0x005D0370; // type:func
+// src: BEHAVIOUR results screen stats page: headings, values and special items found
+ResultScreen_DrawStatsPage = 0x005D15C0; // type:func
 // src: BEHAVIOUR decodes (inverts) one 0x40-byte line of one page of the event text
 ResultScreen_DecodeLine = 0x005D1F70; // type:func
 // src: BEHAVIOUR sets up gResultWork, loads the pictures and the three text files
@@ -8405,6 +8418,8 @@ CodeEntry_WriteCellsWithLetters = 0x00586E40; // type:func guess
 Job_RunKind1ZoneForLocalPlayer = 0x00588680; // type:func guess
 // src: BEHAVIOUR is_session_offline() == 1 and a part set: the offline table, else the normal one
 Char_RunHandlerForType = 0x006C7740; // type:func guess
+// src: BEHAVIOUR job sliding two model slots in three moves while a player flag is raised
+Job_SlideModelSlotPair = 0x006C77D0; // type:func
 // src: BEHAVIOUR a job step that raises event flags 0xA0 to 0xA2 as a room counter runs down, with sounds
 Job_WatchRoomCounterAlarm = 0x006CC240; // type:func
 // src: BEHAVIOUR for each of five numbers spawns an effect at a table spot, plays sound 0xA5, ends
@@ -8543,6 +8558,8 @@ Caterpillar_WaitCrawlAndRest = 0x005A2490; // type:func
 Caterpillar_WaitAndDropIn = 0x005A2A60; // type:func
 // src: BEHAVIOUR D_006D7470[3] caterpillar action 3 hit flinch and slide
 Caterpillar_FlinchBack = 0x005A2C10; // type:func
+// src: BEHAVIOUR caterpillar action 4: dies, slides back and shrinks away
+Caterpillar_DieAndShrink = 0x005A2DF0; // type:func
 // src: BEHAVIOUR caterpillar hit damage and death side handler
 Caterpillar_TakeHit = 0x005A3550; // type:func
 // src: BEHAVIOUR callback task turning a bound room model slot around Y along D_0023AAF0 keyframes
@@ -8646,6 +8663,8 @@ Eff_PlaySoundCrossHeight = 0x006C7490; // type:func
 Scr_PickRangeAction = 0x006D3DD0; // type:func
 // src: BEHAVIOUR takes a hit on Thanatos and picks its reaction
 Thanatos_TakeHitB = 0x006D4070; // type:func
+// src: BEHAVIOUR scripted enemy motion step that puts floor effects under two bones
+Scr_MotionStepSpawningFloorEffects = 0x006D1530; // type:func
 // src: BEHAVIOUR checks whether actor reached matching type-6 lift floor zone
 Zone_CheckLiftFloor = 0x00550F10; // type:func
 // src: BEHAVIOUR steps keyframed vertical camera offset while override mode 5 is active

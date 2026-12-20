@@ -27,6 +27,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Neptune_Init` | Sets up Neptune's target, collision spheres, shadow, water height (-1280) and turn speeds, or its floating corpse pose when already dead |
 | `Neptune_LungeAndBite` | Action 2, steps 1 and 2: dives with motion 6, surfaces 400 units from its target to lunge with motion 7, and either bites the grabbed victim (motion 8) or ... |
 | `Neptune_SwimAndSpotTarget` | Action 5, step 1: swims toward its goal, turning around when the goal is behind it, and switches to attack when it spots the target within 500 units |
+| `Neptune_SwimRoute` | Action 1, steps 1 to 3: swims from route node to route node, turning around when the next node is out of view, and starts its attack once it has a target |
 
 ### [neptune_shark_2_f1.c](neptune_shark_2_f1.c)
 

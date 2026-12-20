@@ -7956,7 +7956,7 @@ game,Licker_IdleThenChooseStep,0x5f9500,244,shared,src/game/enemies/licker/licke
 game,Licker_SideStepTurnRepeatStep,0x5f9600,276,version,src/game/enemies/licker/licker_steps_f2.c,True,False,True
 game,Licker_CrouchWaitStep,0x5f9720,372,shared,src/game/enemies/licker/licker_crouch_wait.c,False,False,True
 game,Licker_JumpDownStep,0x5f98a0,492,shared,src/game/enemies/licker/licker_jump_down.c,False,False,True
-game,func_005ECC20,0x5f9a90,892,original,,False,False,True
+game,Licker_ChangeSurfaceStep,0x5f9a90,892,original,,False,False,True
 game,Licker_TurnToSurface,0x5f9e10,512,shared,src/game/enemies/licker/reactions.c,False,False,True
 game,Licker_WalkOntoCeilingStep,0x5fa010,196,version,src/game/enemies/licker/licker_start_and_recoil_f2.c,True,False,True
 game,Licker_GlideToSavedPointStep,0x5fa0e0,424,version,src/game/enemies/licker/licker_steps_f2.c,False,False,True

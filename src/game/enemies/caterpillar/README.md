@@ -126,6 +126,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Caterpillar_WaitAndDropIn` | Action 6: hangs hidden until its set triggers, waits out timer0, drops to the floor and plays landing motion 15 |
 | `Caterpillar_FlinchBack` | Action 3: flinches with motion 6 and slides backward along its hit direction for 6 game frames, then resumes idle |
+| `Caterpillar_DieAndShrink` | Action 4: plays its death row's fall motion, slides back along the hit, plays the dead motion, then shrinks to nothing and hides |
 | `Caterpillar_TakeHit` | Applies incoming hit damage when owned locally, records the hit quarter-turn side and enters action 4 |
 | `Caterpillar_WaitCrawlAndRest` | Action 1, step 3: idles for a random timer, crawls along its route until close to the target, then rests again |
 

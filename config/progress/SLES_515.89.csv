@@ -57,6 +57,7 @@ address,size,name,source
 0x52ea20,400,,
 0x52ebb0,344,Effect_SpawnRandomColourParticle,src/game/not_sorted_yet/not_sorted_yet_27_f1.c
 0x52ed10,32,func_00542D00,src/game/not_sorted_yet/not_sorted_yet.c
+0x52ed30,900,Effect_StartColourParticle,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x52f0c0,304,integrate_local_effect_motion,src/game/not_sorted_yet/not_sorted_yet_12.c
 0x52f1f0,112,tick_effect_fade_after_delay,src/game/not_sorted_yet/not_sorted_yet.c
 0x52f260,188,update_effect_subrecords_candidate,src/game/not_sorted_yet/not_sorted_yet.c
@@ -3886,11 +3887,11 @@ address,size,name,source
 0x683450,2136,func_006999A0,src/game/sound/sound.c
 0x683cb0,464,,
 0x683e80,608,,
-0x6840e0,32,,
+0x6840e0,32,Neptune_Move,src/game/enemies/neptune_shark/neptune_shark_actions_f1.c
 0x684100,160,Neptune_WaitForPlayerStep,src/game/enemies/neptune_shark/neptune_shark.c
 0x6841a0,224,,
 0x684280,276,Neptune_FindPlayerInTriggerBox,src/game/enemies/neptune_shark/neptune_shark_trigger_box_f1.c
-0x6843a0,832,,
+0x6843a0,820,Neptune_SwimRoute,src/game/enemies/neptune_shark/neptune_shark_f1.c
 0x6846e0,160,Neptune_TargetPlayerInAction21,src/game/enemies/neptune_shark/neptune_shark_pick_target_f1.c
 0x684780,960,,
 0x684b40,928,,
@@ -4142,7 +4143,7 @@ address,size,name,source
 0x699200,124,adjust_actor_6f18a0_yaw_during_motion_65_frame_window_candidate,src/game/enemies/thanatos/thanatos_f1.c
 0x699280,60,forward_actor_6f18a0_one,src/game/enemies/thanatos/thanatos_f1.c
 0x6992c0,288,,
-0x6993e0,192,,
+0x6993e0,188,func_006C4410,src/game/enemies/thanatos/thanatos_2.c
 0x6994a0,244,Thanatos_PickCalmAction,src/game/enemies/thanatos/thanatos_pick_calm_action.c
 0x6995a0,152,Thanatos_WaitIfNotRoomOwner,src/game/enemies/thanatos/thanatos_f1.c
 0x699640,272,Thanatos_PickSpottedAction,src/game/enemies/thanatos/thanatos_pick_calm_action.c
@@ -4278,7 +4279,7 @@ address,size,name,source
 0x6a63d0,304,,
 0x6a6500,112,func_006D12F0,src/game/scripts/scripts_2.c
 0x6a6570,468,func_006D1360,src/game/scripts/scripts_12_f1.c
-0x6a6750,848,,
+0x6a6750,840,Scr_MotionStepSpawningFloorEffects,src/game/scripts/scripts_12_f1.c
 0x6a6aa0,1904,,
 0x6a7210,304,,
 0x6a7340,128,,

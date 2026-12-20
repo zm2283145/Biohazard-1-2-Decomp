@@ -25,9 +25,9 @@ EnemyStep D_006FC4A0[6] = {
 /* Movement. */
 EnemyStep jtbl_006FC4C0[4] = {
     Neptune_WaitForPlayerStep,
-    func_0069A8C0,
-    func_0069A8C0,
-    func_0069A8C0,
+    Neptune_SwimRoute,
+    Neptune_SwimRoute,
+    Neptune_SwimRoute,
 };
 
 /* Attacking. */

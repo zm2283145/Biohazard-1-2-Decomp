@@ -234,7 +234,7 @@ u32 D_006DED10[228] = {
 };
 
 u32 D_00708230[24] = {
-    (u32)func_006C77D0, (u32)func_006C7B30, (u32)Job_ClearViaTableEntry,
+    (u32)Job_SlideModelSlotPair, (u32)func_006C7B30, (u32)Job_ClearViaTableEntry,
     (u32)Job_BlinkModelPairs,
     (u32)Job_RunLightPuzzle,
     (u32)Job_MoveRoomLift,
@@ -245,12 +245,12 @@ u32 D_00708230[24] = {
     (u32)tick_actor_category_twelve_two_stage_twelve_position_rotation_puzzle_candidate,
     (u32)tick_actor_category_thirteen_binary_model_selection_sequence_candidate,
     (u32)Job_SpawnShotEffectAndLight, (u32)func_006CBB10,
-    (u32)func_006CBF00, (u32)Job_WatchRoomCounterAlarm, (u32)Job_SpawnEffectListThenSound, (u32)spawn_job_effects,
+    (u32)Job_PutFlagsByItemCountAndPair, (u32)Job_WatchRoomCounterAlarm, (u32)Job_SpawnEffectListThenSound, (u32)spawn_job_effects,
     (u32)Job_PlaySoundWhenFlagSet, (u32)Job_Clear, 0x00000000U, 0x00000000U,
 };
 
 u32 D_00708290[24] = {
-    (u32)func_006C77D0, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
+    (u32)Job_SlideModelSlotPair, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,

@@ -1,5 +1,5 @@
 {
-  "inputs": "c9fb2a3811299cb99be4cd6068fc67a5b3ad571e904e2259ff87e9f86d017dcf",
+  "inputs": "314bf4ad9f5a0492f37a243ca90dabd47617166abfdaf013d7da1c91c66ead70",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "ade08981caf4385ef7121fe1a9c33e585a063308c67c7cbd494cce0f0687b43a",
-    "audit": "06ffe58f05b3f1245d7b8fb1c795eb1adcd7293301ef999e79dcd38e82e82275",
+    "report": "427798d6d878291b7f3f8fe229e2ff941d754e0fbc406c10b697f10bb22cae08",
+    "audit": "b04bbbb3b7de392e14284ffa7fe1d5442645501128166bd56236adb6d6c88fa5",
     "tables": {
       "main": [
         {
@@ -46716,8 +46716,7 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "ResultScreen_DrawStatsPage",
           "address": 7383968,
           "size": 48
         },
@@ -46910,10 +46909,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Licker_ChangeSurfaceStep",
           "address": 7385280,
-          "size": 32
+          "size": 28
         },
         {
           "name": "Licker_PickIdleStep",
@@ -50669,10 +50667,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
+          "name": "Job_SlideModelSlotPair",
           "address": 7397536,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_const_tables_f1.c",
@@ -50719,6 +50716,11 @@
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
           "section": ".data",
           "address": 7397888,
+          "size": 32
+        },
+        {
+          "name": "Job_PutFlagsByItemCountAndPair",
+          "address": 7397920,
           "size": 32
         }
       ],
@@ -81715,8 +81717,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "36e25111af4c09214a104cbf79e59ae6753b43b50fc868c4b3bf158f6ab6be82",
-    "audit": "d216f36b7dc19afaebb3a6e530f940aa231f4befeafd704ead726cb5c5aab114",
+    "report": "f0431a8f1eb3e18cc5db17f6f9230f3437616f6f6a3c65a34dc487d2524f0ece",
+    "audit": "77eb98083431380d7c9418b98260cd93404998b08df05255bccc4df6c5f7374a",
     "tables": {
       "main": [
         {

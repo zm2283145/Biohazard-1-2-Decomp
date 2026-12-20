@@ -233,3 +233,74 @@ void Neptune_SwimAndSpotTarget(Thing *t) {
                                     t, (SeePos *)t->goalPos, t->turnSpeed, 0x6AA4, 1);
     }
 }
+
+extern s16 D_0023B0A8[4];
+s8 Nav_NeighbourToward(f32 *out, const f32 *pos, s8 from, s32 limit, s8 group, s16 ang);
+
+/* Action 1, steps 1 to 3: swims from route node to route node. It starts its attack once it has a target, turns
+   around when its next node is out of view, and picks the next node when it comes within 150 units.
+   File 1 only. */
+void Neptune_SwimRoute(Thing *t) {
+    f32 dist;
+    f32 dx;
+    f32 dz;
+
+    if (Neptune_TargetPlayerInAction21(t)) {
+        t->act[0] = 5;
+        t->act[1] = 0;
+        t->act[2] = 0xFF;
+        t->act[3] = 0;
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        return;
+    }
+    switch (t->act[2]) {
+    case 0xFF:
+        t->nextNode = Nav_NeighbourToward(t->goalPos, t->pos, t->node, 0, t->routeGroup, t->rot[1]);
+        t->timer1 = D_0023B0A8[random_number(1) & 3];
+        t->timer1 = t->timer1 / gFrameStep;
+        t->tellOthers = 0x3B;
+        /* fall through */
+    case 0:
+        t->act[2] = 1;
+        if (D_006FC5D4[0] != t->motionTracks[0].motion) {
+            set_actor_6ce_descriptor_after_track_count_scan_candidate(0.0f, t, 0, 10, 0);
+        }
+        break;
+    case 1:
+        dx = t->goalPos[0] - t->pos[0];
+        dz = t->goalPos[2] - t->pos[2];
+        dist = Math_SafeSqrt(dx * dx + dz * dz);
+        if (t->unkCE4 == 0 && Thing_IsInView(t, t->goalPos, 0x6388) == 0) {
+            t->act[2] = 3;
+            t->unkCE4 = 240 / gFrameStep;
+            set_actor_6ce_descriptor_after_track_count_scan_candidate(0.0f, t, (D_0048BF78[0] & 1) + 2, 10, 0);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+            break;
+        }
+        if (dist <= 150.0f) {
+            t->nextNode = Nav_NeighbourToward(t->goalPos, t->pos, t->node, 0, t->routeGroup, t->rot[1]);
+        }
+        if (t->targetHidden != 0) {
+            t->rot[1] = t->rot[1] + periodically_recompute_target_heading_and_return_limited_turn_step_candidate(
+                                        t, (SeePos *)t->goalPos, 0x2D8, 0x3FFC, 0);
+        } else {
+            t->rot[1] = t->rot[1] + (s16)periodically_recompute_target_heading_and_return_limited_turn_step_candidate(
+                                        t, (SeePos *)t->goalPos, 0x16C, 0x3FFC, 1);
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+    case 2:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            Neptune_ResetForNextAttack(t);
+        }
+        return;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[2] = 1;
+            t->timer0 = 6 / gFrameStep;
+            t->rot[1] ^= 0x8000;
+            set_actor_6ce_descriptor_after_track_count_scan_candidate(0.0f, t, 0, 0, 0);
+        }
+        break;
+    }
+}

@@ -128,6 +128,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Licker_JumpDownStep` | Action 1, step 14 (File 2: step 11) |
+| `Licker_ChangeSurfaceStep` | Action 1, step 15: plays a transition motion and goes back to its step on another surface |
 
 ### [licker_look_around.c](licker_look_around.c)
 
@@ -196,6 +197,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Licker_WalkRouteStep` | Action 1, step 1 |
+| `Licker_WalkToGoalStep` | Action 1, step 18: walks its route to a goal point, faces it and rests there |
 | `Licker_RestWhileFlagStep` | Action 1, step 19 |
 | `Licker_PounceStep` | Action 2, step 2 |
 | `Licker_HoldTargetStep` | Action 2, step 3 |

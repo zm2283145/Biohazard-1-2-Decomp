@@ -1297,7 +1297,7 @@ tick_spin_in_place = 0x005F8E20; // type:func guess
 Licker_TurnToFaceTargetStep = 0x005F8F60; // type:func
 // src: BEHAVIOUR Action 1, step 8. Plays its idle motion once (the ceiling one on the ceiling), then picks the next action.
 Licker_IdleThenChooseStep = 0x005F9500; // type:func
-func_005ECC20 = 0x005F9A90; // type:func
+Licker_ChangeSurfaceStep = 0x005F9A90; // type:func
 Licker_TurnToSurface = 0x005F9E10; // type:func guess
 // src: BEHAVIOUR Action 1, step 14. Walks on (motion 7) until it has reached the ceiling, then idles.
 Licker_WalkOntoCeilingStep = 0x005FA010; // type:func

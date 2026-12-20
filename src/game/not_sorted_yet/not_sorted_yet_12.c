@@ -415,6 +415,70 @@ s32 find_fixed_interaction_pose(s32 id, DrawObjFull *o, f32 *pos, s32 *angle) {
     return 1;
 }
 
+typedef struct {
+    u8 pad0[0x820];
+    Mat44 *bones[1];    /* 0x820 */
+} BoneModel;
+
+extern f32 D_00239D20;
+extern f32 D_00239D24;
+void integrate_local_effect_motion(Obj250L *e);
+
+/* Step 0 of the coloured particle (Effect_SpawnRandomColourParticle): shortens its life by a random even amount,
+   puts it within 15 units of its bone on the character (kind 3: within 7 of its offset), gives it a random turn and
+   spin, a rise that grows with its kind and a slow drift, then moves it once (step 1 does so from then on).
+   File 1 only. */
+void Effect_StartColourParticle(Obj250L *e) {
+    LocalMotionView *v = (LocalMotionView *)e;
+    Mat44 *m;
+    s16 r;
+
+    e->act[0] = 1;
+    e->visible = 1;
+    r = random_number(1) & 0xE;
+    if (r >= e->unk240) {
+        r = 0;
+    }
+    e->timer1 -= r;
+    e->timer2 = r;
+    if (e->unk5 != 3) {
+        m = ((BoneModel *)((DrawObjFull *)e->target)->model)->bones[e->unk32[0]];
+        e->pos.x = m->m[3][0] + ((random_number(1) & 0x1F) - 0xF);
+        e->pos.y = m->m[3][1] + ((random_number(1) & 0x1F) - 0xF);
+        e->pos.z = m->m[3][2] + ((random_number(1) & 0x1F) - 0xF);
+    } else {
+        e->pos.x = e->ofs[0] + ((random_number(1) & 0xF) - 7);
+        e->pos.y = e->ofs[1] + ((random_number(1) & 0xF) - 7);
+        e->pos.z = e->ofs[2] + ((random_number(1) & 0xF) - 7);
+    }
+    v->angle = random_number(1);
+    v->accel[0] = 0.0f;
+    v->accel[1] = D_00239D20;
+    v->accel[2] = 0.0f;
+    v->angleZ = random_number(1);
+    v->vel[0] = 0.0f;
+    switch (e->unk5) {
+    case 0:
+        v->vel[1] = random_number(1) & 3;
+        v->vel[2] = (random_number(1) & 3) / 10.0f;
+        break;
+    case 1:
+        v->vel[1] = 1.0f + (random_number(1) & 3);
+        v->vel[2] = (random_number(1) & 0xF) / 10.0f;
+        break;
+    case 2:
+        v->vel[1] = 3.0f + (random_number(1) & 7);
+        v->vel[2] = (random_number(1) & 0x1F) / 10.0f;
+        break;
+    case 3:
+        v->vel[1] = 3.0f + (random_number(1) & 3);
+        v->vel[2] = (random_number(1) & 0x1F) / 10.0f;
+        break;
+    }
+    e->unkF0 = D_00239D24;
+    integrate_local_effect_motion(e);
+}
+
 /* Moves an effect's local offset by its speed (which accelerates), places the effect at its position plus the offset
    turned by its own angle, and when it falls to the floor level puts it on it, turns it a quarter turn left or right
    at random and starts its 15-frame end.

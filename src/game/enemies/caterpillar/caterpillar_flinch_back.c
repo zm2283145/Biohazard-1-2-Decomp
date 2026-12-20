@@ -124,6 +124,101 @@ void Caterpillar_FlinchBack(Thing *t) {
     }
 }
 
+typedef struct {
+    s16 hp;
+    u8 pad2[0x60 - 2];
+} CatSetHealth;
+extern CatSetHealth D_0071A04C[];
+extern f32 D_00239E48;
+extern f32 D_00239E4C;
+void activate_actor_animation_track_banks(DrawObjFull *o);
+void spawn_yaw_effects_72_73_74(Thing *t);
+
+/* Action 4: dies. It plays the fall motion of its death row, slides back along the hit for a few frames, plays the
+   dead motion, then shrinks to nothing and hides (step 0x63). Step 6 would bring it back at full size.
+   File 1 only. */
+void Caterpillar_DieAndShrink(Thing *t) {
+    CatView *v = (CatView *)t;
+
+    t->enemyFlags |= 0x201;
+    t->noHitTimer = 0xFF;
+    D_0023BE60 = t->attacker;
+    switch (t->act[2]) {
+    default:
+        return;
+    case 0:
+        Enemy_RunHitReaction(t, t->kind);
+        Player_CountHit(D_0023BE60);
+        /* fall through */
+    case 0xFF:
+        if (t->act[2] == 0xFF) {
+            t->tellOthers = 0x42;
+        }
+        t->act[2] = 1;
+        t->timer2 = 2 / gFrameStep;
+        t->hp = -1;
+        D_0071A04C[t->set].hp = -1;
+        v->slip[0] = 0.0f;
+        v->slip[1] = 0.0f;
+        v->slip[2] = 6.0f;
+        t->accel[0] = 0.0f;
+        t->accel[1] = 0.0f;
+        t->accel[2] = D_00239E48;
+        Caterpillar_SetMotion(t, D_006D7540[v->deathRow].fallMotion, 0, 0.0f, 10.0f);
+        activate_actor_animation_track_banks((DrawObjFull *)t);
+        spawn_yaw_effects_72_73_74(t);
+        break;
+    case 1:
+        if (--t->timer2 <= 0) {
+            t->act[2]++;
+            t->timer2 = 2 / gFrameStep;
+        }
+        return;
+    case 2:
+        if (--t->timer2 <= 0) {
+            t->act[2]++;
+        } else {
+            Caterpillar_ApplyLocalDisplacement((DrawObjFull *)t);
+            v->slip[2] += t->accel[2];
+        }
+        break;
+    case 3:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f)) {
+            t->act[2]++;
+            t->timer2 = 20 / gFrameStep;
+            Caterpillar_SetMotion(t, D_006D7540[v->deathRow].deadMotion, 0, 0.0f, 5.0f);
+        }
+        break;
+    case 4:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (--t->timer2 <= 0) {
+            t->act[2]++;
+        }
+        break;
+    case 5:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        t->scale[1] -= D_00239E4C;
+        if (t->scale[1] <= 0.0f) {
+            t->act[2] = 0x63;
+            t->visible = 0;
+            t->noHitTimer = 0xFF;
+            t->hitShape = D_0023A840[1];
+        }
+        break;
+    case 6:
+        if (--t->timer2 <= 0) {
+            t->visible = 1;
+            t->noHitTimer = 0;
+            t->scale[1] = 1.0f;
+            Caterpillar_ChooseNext(t);
+        }
+        break;
+    case 0x63:
+        t->moveFlags = 0xF;
+        break;
+    }
+}
+
 /* Applies incoming hit damage when owned locally, records the hit quarter-turn side and enters action 4.
    File 1 only. */
 s32 Caterpillar_TakeHit(Thing *t) {

@@ -26,7 +26,7 @@ EnemyStep D_0071D880[16] = {
     (EnemyStep)Licker_SideStepTurnRepeatStep,
     (EnemyStep)Licker_CrouchWaitStep,
     (EnemyStep)Licker_JumpDownStep,
-    func_005ECC20,
+    Licker_ChangeSurfaceStep,
     Licker_TurnToSurface,
     Licker_WalkOntoCeilingStep,
     (EnemyStep)Licker_GlideToSavedPointStep,

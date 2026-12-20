@@ -199,6 +199,110 @@ void func_006C23B0(Thing *t) {
     PlayerFlag_Put(0x50, 1, 0);
 }
 
+/* Its jump: how far it moves each frame (0xD58). */
+typedef struct {
+    u8 pad0[0xD58];
+    f32 jump[3];        /* 0xD58 */
+} ThanatosJumpView;
+#define JUMP(t) (((ThanatosJumpView *)(t))->jump)
+/* match: the moves read the jump through a raw offset from 0xD54, the step before it. */
+#define JUMP_RAW(t) ((f32 *)((u8 *)(t) + 0xD54))
+
+extern s16 D_00707EE8[];
+void func_00340310(s32 rx, s32 ry, s32 rz, Mat44 *m);
+void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
+void *Effect_SpawnWithCounter(s32 id, void *m, f32 *ofs, s32 counter);
+
+/* A jump step (act[2] 0xFF, 0 to 5): starts motion 0xE, and in room 0x50 or 0x56 leaps forward (15 or 8 units a
+   frame, 24 or 20 up, slowed by 4 or 3 a frame) until it lands on its floor, plays motion 0xF and puts effect 0x81
+   on its matrix, then hands over to func_006C4410 when the motion says so. Nothing in the game points at it.
+   File 1 only. */
+void Thanatos_JumpInRoomStep(Thing *t) {
+    Mat44 m;
+    Vec3 out;
+    Vec3 in;
+
+    switch (t->act[2]) {
+    case 0xFF:
+        t->tellOthers = 0x40;
+        /* fall through */
+    case 0:
+        t->act[2] = 1;
+        if (D_00707EE8[0] != (u16)t->layers[0].motion) {
+            func_006C4300(t, 0xE, 0, 0.0f, 20.0f);
+        }
+        in.x = 0.0f;
+        in.y = 0.0f;
+        switch (t->room) {
+        case 0x50:
+            in.z = 15.0f;
+            func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
+            flvecApplyMat33(&out, &in, &m);
+            *(Vec3 *)JUMP(t) = out;
+            JUMP(t)[1] = 24.0f;
+            t->accel[0] = -0.0f;
+            t->accel[1] = -4.0f;
+            t->accel[2] = -0.0f;
+            break;
+        case 0x56:
+            in.z = 8.0f;
+            func_00340310(t->rot[0], t->rot[1], t->rot[2], &m);
+            flvecApplyMat33(&out, &in, &m);
+            *(Vec3 *)JUMP(t) = out;
+            JUMP(t)[1] = 20.0f;
+            t->accel[0] = -0.0f;
+            t->accel[1] = -3.0f;
+            t->accel[2] = -0.0f;
+            break;
+        }
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if (!(t->layers[0].frame < 36.0f)) {
+            t->act[2]++;
+        }
+        break;
+    case 2:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->pos[1] += JUMP_RAW(t)[2];
+        JUMP(t)[1] += t->accel[1];
+        t->pos[0] += JUMP_RAW(t)[1];
+        JUMP(t)[0] += t->accel[0];
+        t->pos[2] += JUMP_RAW(t)[3];
+        JUMP(t)[2] += t->accel[2];
+        if (JUMP(t)[1] < 0.0f) {
+            t->act[2]++;
+        }
+        break;
+    case 3:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        t->noFloor = 1;
+        t->moveFlags = 1;
+        t->pos[1] += JUMP_RAW(t)[2];
+        JUMP(t)[1] += t->accel[1];
+        t->pos[2] += JUMP_RAW(t)[3];
+        if (t->pos[1] < t->floorY) {
+            t->act[2]++;
+            t->pos[1] = t->floorY;
+            func_006C4300(t, 0xF, 0, 0.0f, 10.0f);
+            clear_active_byte_zero_for_both_actor_animation_track_banks(t);
+        }
+        break;
+    case 4:
+        t->act[2]++;
+        Effect_SpawnWithCounter(0x81, t->mtx, NULL, 0);
+        /* fall through */
+    case 5:
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        if ((s8)t->layers[0].unk4[9] & 0x40) {
+            func_006C4410(t);
+        }
+        break;
+    }
+}
+
 /* Which of the four players it would notice within 500 behind it (turned half round for the test), or -1.
    File 1 only. */
 s8 Thanatos_FindPlayerBehind(Thing *t) {

@@ -618,6 +618,7 @@ Drafts that do not match the game yet: `solve_two_link_model_constraint`, `const
 | `create_three_model_works` | Creates three effects on an actor (resources 0x70, 0x6E and 0x6F) |
 | `tick_upward_falling_pose_work` | The second falling pose work: like the first but thrown more upward (4 and 8), and it tells its owner at the start |
 | `find_fixed_interaction_pose` | Looks up the last kind 1 zone with the given id |
+| `Effect_StartColourParticle` | Step 0 of the coloured particle: places it near its bone on the character and gives it a random rise and spin |
 | `integrate_local_effect_motion` | Moves an effect's local offset by its speed (which accelerates), places the effect at its position plus the offset turned by its own angle, and when it falls ... |
 | `create_pose_shot` | Creates a shot of weapon `item` for an owner at a position, with the matrix it flies by and no end of life: its kind, one byte at 0x30 and the contact ... |
 | `create_shot` | Creates a shot of the given kind and weapon item for an owner, with the optional position and matrix to start from and a life in frames, and attaches its ... |

@@ -13,7 +13,7 @@ void Neptune_RunChaseAction(Thing *t);
 
 /* Movement. */
 void Neptune_WaitForPlayerStep(Thing *t);
-void func_0069A8C0(Thing *t);
+void Neptune_SwimRoute(Thing *t);
 
 /* Attacking and hurt. */
 #ifdef VERSION_F1

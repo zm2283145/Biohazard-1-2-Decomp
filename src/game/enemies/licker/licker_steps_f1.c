@@ -31,7 +31,7 @@ typedef struct {
     f32 tilt[4];             /* 0xD18: the quaternion that turns it to that surface */
     u8 padD28[0xD2C - 0xD28];
     f32 floorY;              /* 0xD2C: the height of the floor below it */
-    u8 padD30[0xD32 - 0xD30];
+    s16 unkD30;              /* 0xD30: the motion it had when it started to change surface */
     s8 unkD32;               /* 0xD32: 0 from frame 18 of its hold on its target until it lets go */
 } Licker;
 
@@ -116,6 +116,193 @@ void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F
    File 1 only. */
 static inline s32 BitSet(u32 word, s32 bit) {
     return word & (1 << bit);
+}
+
+extern u8 D_006DBCB0[];
+extern Vec3 D_006DB674[];
+/* match: the original reads each goal's depth through its own symbol, D_006DB674[i].z. */
+extern f32 D_006DB67C[][3];
+s8 Nav_NextPoint(f32 *out, f32 *to, f32 *from);
+f32 Math_SafeSqrt(f32 x);
+
+void Licker_SnapToSurface(Thing *t);
+void Licker_RestoreStepMotion(Thing *t, s8 kind);
+
+/* Action 1, step 15 (File 2: step 12). Moves to another surface: plays the transition motion (14 or 15 after motion
+   10 or 11, else 8; 16, 17 or 9 from step 1), then goes back to the step it came from, held to the new surface (step 4
+   snaps to it; step 5 swaps floor and wall; step 6 swaps wall and ceiling). It cannot be hit meanwhile.
+   File 1 only. */
+void Licker_ChangeSurfaceStep(Thing *t) {
+    t->noFloor = 1;
+    t->moveFlags |= 5;
+    t->noHitTimer = 0xFF;
+    switch (t->act[2]) {
+    case 0:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        if (t->motion == 10) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0xE, 0.0f);
+        } else if (t->motion == 11) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0xF, 0.0f);
+        } else {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 8, 0.0f);
+        }
+        break;
+    case 1:
+        t->act[2] = 4;
+        t->unkC82 = 1;
+        if (t->motion == 10) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0x10, 0.0f);
+        } else if (t->motion == 11) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0x11, 0.0f);
+        } else {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 9, 0.0f);
+        }
+        break;
+    case 2:
+        t->act[2] = 5;
+        t->unkC82 = 1;
+        ((Licker *)t)->unkD30 = t->motion;
+        if (t->motion == 10) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0xE, 0.0f);
+        } else if (t->motion == 11) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0xF, 0.0f);
+        } else {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 8, 0.0f);
+        }
+        break;
+    case 3:
+        t->act[2] = 6;
+        t->unkC82 = 1;
+        if (t->motion == 10) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0xE, 0.0f);
+        } else if (t->motion == 11) {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 0xF, 0.0f);
+        } else {
+            request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 8, 0.0f);
+        }
+        break;
+    case 4:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->unkC82 = 1;
+            t->prevAct[0] = t->act[0];
+            t->prevAct[1] = t->act[1];
+            t->act[1] = t->act[3];
+            t->act[2] = 1;
+            t->act[3] = 0;
+            Licker_RestoreStepMotion(t, t->act[1]);
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(((Licker *)t)->tilt, ((Licker *)t)->normal,
+                                                                          (s8)t->posture);
+            Licker_SnapToSurface(t);
+            t->tellOthers = 7;
+        }
+        break;
+    case 5:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->unkC82 = 1;
+            t->prevAct[0] = t->act[0];
+            t->prevAct[1] = t->act[1];
+            t->act[1] = t->act[3];
+            t->act[2] = 1;
+            t->act[3] = 0;
+            if (t->posture == 1) {
+                t->posture = 0;
+            } else {
+                t->posture = 1;
+            }
+            Licker_RestoreStepMotion(t, t->act[1]);
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(((Licker *)t)->tilt, ((Licker *)t)->normal,
+                                                                          (s8)t->posture);
+            t->tellOthers = 7;
+        }
+        break;
+    case 6:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            t->unkC82 = 1;
+            t->prevAct[0] = t->act[0];
+            t->prevAct[1] = t->act[1];
+            t->act[1] = t->act[3];
+            t->act[2] = 1;
+            t->act[3] = 0;
+            if (t->posture == 1) {
+                t->posture = 2;
+            } else {
+                t->posture = 1;
+            }
+            Licker_RestoreStepMotion(t, t->act[1]);
+            build_up_alignment_quaternion_for_one_or_two_modes_candidate(((Licker *)t)->tilt, ((Licker *)t)->normal,
+                                                                          (s8)t->posture);
+            t->tellOthers = 7;
+        }
+        break;
+    }
+    t->mtx[12] = t->pos[0];
+    t->mtx[13] = t->pos[1];
+    t->mtx[14] = t->pos[2];
+}
+
+/* Action 1, step 18. Walks its route (motion 7) toward the goal point numbered by act[3], turning toward each node
+   and keeping to the goal point itself once the route runs out. Within 200 units (300 after 120 frames) it turns to
+   face the goal and, once facing it, rests there (step 19). It picks an idle step when that event flag is down.
+   File 1 only. */
+void Licker_WalkToGoalStep(Thing *t) {
+    f32 dist;
+    f32 dx;
+    f32 dz;
+    s16 d;
+
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        request_actor_61c3e0_motion_with_transition_blend_or_advance_candidate_005F2810(t, 7, 0.0f);
+        activate_actor_animation_track_banks(t);
+        t->pickup = t->act[3];
+        t->node = 0xFF;
+        t->nextNode = Nav_NextPoint(t->goalPos, (f32 *)(D_006DBCB0 + (t->pickup - 0x85) * 12), t->pos);
+        if (t->nextNode != 0xFF) {
+            conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x38);
+        }
+        t->timer1 = 0;
+        break;
+    case 1:
+        tick_actor_animation_tracks_candidate(t, gEnemySpeeds[t->speedRow].speed);
+        dx = D_006DB674[t->pickup].x - t->pos[0];
+        dz = D_006DB67C[t->pickup][0] - t->pos[2];
+        dist = Math_SafeSqrt(dx * dx + dz * dz);
+        if (dist < 200.0f || (dist < 300.0f && t->timer1 > 0x78)) {
+            d = (s16)func_00346C50(t->pos, (f32 *)(D_006DBCB0 + (t->pickup - 0x85) * 12)) - t->rot[1];
+            if (d < 0x800 && d > -0x800) {
+                transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F06E0(t, 1, 0x13);
+                t->act[3] = t->pickup;
+            } else {
+                t->rot[1] += S16_ClampAbs(d, t->turnSpeed2);
+            }
+            break;
+        }
+        if (t->nextNode != 0xFF && t->node != t->nextNode) {
+            dx = t->goalPos[0] - t->pos[0];
+            dz = t->goalPos[2] - t->pos[2];
+            if (Math_SafeSqrt(dx * dx + dz * dz) < 50.0f) {
+                t->node = t->nextNode;
+                t->nextNode = Nav_NextPoint(t->goalPos, (f32 *)(D_006DBCB0 + (t->pickup - 0x85) * 12), t->pos);
+                if (t->nextNode != 0xFF) {
+                    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 0x38);
+                }
+            }
+        } else {
+            *(Vec3 *)t->goalPos = D_006DB674[t->pickup];
+            t->timer1++;
+        }
+        t->rot[1] += S16_ClampAbs((s16)func_00346C50(t->pos, t->goalPos) - t->rot[1], t->turnSpeed2);
+        if (!BitSet(gEventFlags[t->pickup >> 5], t->pickup & 0x1F)) {
+            Licker_PickIdleStep(t);
+        }
+        break;
+    case 10:
+    case 11:
+        Licker_LeaveRestingPoseStep(t);
+        break;
+    }
 }
 
 /* Action 1, step 19. Rests in its crouch (motion 4, or 5 on the ceiling) while the event flag it was given is up;
