@@ -22,16 +22,6 @@ s8 Item_Combine(u8 a, u8 b);
 s16 Item_GetCombineKind(u8 a, u8 b);
 void remove_actor_inventory_reference_and_detach_selected_instances_candidate(DrawObjFull *o, s32 id);
 
-typedef struct {
-    u8 pad0[0xA];
-    u8 step;            /* 0xA */
-    u8 pad0B[0xB43 - 0xB];
-    s8 mode;            /* 0xB43 */
-    f32 blend;          /* 0xB44 */
-    u8 padB48[0xB7C - 0xB48];
-    s16 pendingTrack;   /* 0xB7C */
-} ScriptedView;
-
 extern u8 D_0048CD00[];
 extern u8 D_0048D990[];
 
@@ -175,37 +165,6 @@ s32 combine_items(DrawObjFull *o, u8 first, u8 second) {
     o->unkCAA[1] = second;
     o->act[3] = pending;
     return 0;
-}
-
-/* Starts a scripted actor's motion on its first step and advances it afterwards, applying a pending second track
-   motion.
-   File 1 only. */
-void initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion(DrawObjFull *o) {
-    s32 pending;
-    ScriptedView *v = (ScriptedView *)o;
-
-    o->moveFlags |= 0x17;
-    switch (v->step) {
-    case 0:
-        v->step++;
-        o->motionKind = 0x14;
-        o->motionSpeed = 1.0f;
-        o->motions[0] = o->unkB40 == 1 ? D_0048D990 : D_004B9AF0;
-        o->unk4E4[0] = 0;
-        o->unk4E4[1] = 0;
-        o->unk4E4[2] = 0;
-        configure_actor_motion_with_node_layout_admission_candidate(v->blend * select_scripted_blend_duration_factor_one_or_two_from_b40(o), o, v->mode);
-        activate_actor_animation_track_banks(o);
-        break;
-    case 1:
-        advance_actor_motion_with_temporary_node_track_ids_candidate(select_scripted_animation_tick_factor_one_or_half_from_b40(o), o);
-        break;
-    }
-    pending = v->pendingTrack;
-    if (pending != 0 && o->form != 1) {
-        configure_actor_animation_track_candidate(o, D_0048CD00, (s16)pending, 2, 0.0f, 0.0f);
-        v->pendingTrack = 0;
-    }
 }
 
 /* (empty)

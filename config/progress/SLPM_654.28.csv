@@ -2166,7 +2166,7 @@ main,MPVM2V_Finish,0x15b548,20,shared,libraries/cri/mpeg_video/func_00BD9840.c,F
 main,MPVM2V_Create,0x15b560,20,shared,libraries/cri/mpeg_video/func_00BD9840_1.c,False,False,True
 main,MPVM2V_Destroy,0x15b578,24,shared,libraries/cri/mpeg_video/func_00BD9840_1.c,False,False,True
 main,MPVM2V_DecodePicAtr,0x15b590,192,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
-main,mpv_GetLowerInf,0x15b650,340,draft,libraries/cri/mpeg_video/mpvhdr_scan.c,False,True,True
+main,MPV_publish_M2V_metadata_bitrate_VBV_and_GOP_fields_candidate,0x15b650,340,original,,False,False,True
 main,mpv_MulDiv,0x15b7a8,20,shared,libraries/cri/mpeg_video/mpv.c,False,False,True
 main,UTY_MulDiv,0x15b7c0,108,version,libraries/cri/system/UTY_MulDiv_f1.c,False,False,True
 main,UTY_MulDivRound,0x15b830,176,version,libraries/cri/system/UTY_MulDivRound_f1.c,False,False,True
@@ -8484,7 +8484,7 @@ game,service_scripted_motion_callback_only_for_secondary23,0x64a290,44,shared,sr
 game,actor_action_six_secondary_initialize_and_tick,0x64a2c0,244,shared,src/game/player/player_3.c,False,False,True
 game,select_scripted_animation_tick_factor_one_or_half_from_b40,0x64a3c0,40,shared,src/game/player/player_2.c,False,False,True
 game,select_scripted_blend_duration_factor_one_or_two_from_b40,0x64a3f0,40,shared,src/game/player/player_2.c,False,False,True
-game,initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion,0x64a420,268,version,src/game/player/player_f1.c,False,False,True
+game,initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion,0x64a420,268,shared,src/game/player/scripted_actor_motion.c,False,False,True
 game,func_0064A530,0x64a530,304,version,src/game/player/player_27_f1.c,False,False,True
 game,func_0064A660,0x64a660,8,version,src/game/player/player_f1.c,False,False,True
 game,func_0064A670,0x64a670,108,shared,src/game/player/player_3.c,False,False,True
@@ -10086,7 +10086,7 @@ game,Thanatos_Attack,0x6c0d50,68,version,src/game/enemies/thanatos/thanatos_8_f1
 game,func_006C0DA0,0x6c0da0,944,original,,False,False,True
 game,Thanatos_IsInStrikeFrames,0x6c1150,288,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
 game,Thanatos_SetTurnToPoint,0x6c1270,216,version,src/game/enemies/thanatos/thanatos_7_f1.c,False,False,True
-game,Thanatos_TurnAndWatchTarget,0x6c1350,472,version,src/game/enemies/thanatos/thanatos_get_room_floor_band_f1.c,False,False,True
+game,Thanatos_TurnAndWatchTarget,0x6c1350,472,shared,src/game/enemies/thanatos/thanatos_turn_and_watch.c,False,False,True
 game,Thanatos_Chase,0x6c1530,132,version,src/game/enemies/thanatos/thanatos_5_f1.c,False,False,True
 game,func_006C15C0,0x6c15c0,1280,original,,False,False,True
 game,func_006C1AC0,0x6c1ac0,1824,original,,False,False,True

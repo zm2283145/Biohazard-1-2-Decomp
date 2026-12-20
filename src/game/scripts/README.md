@@ -513,7 +513,7 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `func_006D08F0` | Whether the actor's points at 0xD2C and 0xC60 are the same |
 | `func_006D0950` | Whether the actor's points at 0xABC and 0xC60 are the same |
 | `func_006D0E20` | Runs the handler for the enemy's current substate, then sets player flag 0x50 outside scenes 0x15 to 0x17 |
-| `f2_func_006D1360` | Works out the turn step and the number of frames the actor needs to face a target point |
+| `Thanatos_SetTurnToPoint` | Works out the turn step and the number of frames the actor needs to face a target point |
 | `func_006C21E0` | The frames of motion 0xC8 that start something: returns 0x2A, 0x18, 0x1A or 0x28 on them and 0 on the others; 1 during another motion, 0 while the target is ... |
 | `filter_kind_by_distance` | Returns the requested kind while the target is within that kind's range, else 0; while its score (0xC00) is below 250 the range does not matter |
 | `func_006D2760` | Runs the handler for the enemy's current substate with its target in D_24B264 (func_006C4410 without one), then sets player flag 0x50 outside scenes 0x15 to ... |

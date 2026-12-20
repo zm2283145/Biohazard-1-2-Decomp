@@ -8753,7 +8753,7 @@ game,service_scripted_motion_callback_only_for_secondary23,0x6528d0,44,shared,sr
 game,actor_action_six_secondary_initialize_and_tick,0x652900,244,shared,src/game/player/player_3.c,False,False,True
 game,select_scripted_animation_tick_factor_one_or_half_from_b40,0x652a00,40,shared,src/game/player/player_2.c,False,False,True
 game,select_scripted_blend_duration_factor_one_or_two_from_b40,0x652a30,40,shared,src/game/player/player_2.c,False,False,True
-game,initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion,0x652a60,268,original,,False,False,True
+game,initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion,0x652a60,268,shared,src/game/player/scripted_actor_motion.c,False,False,True
 game,func_0064A530,0x652b70,304,version,src/game/player/player_26_f2.c,False,False,True
 game,func_00652CA0,0x652ca0,8,version,src/game/player/player_f2.c,False,False,True
 game,func_0064A670,0x652cb0,108,shared,src/game/player/player_3.c,False,False,True
@@ -10396,8 +10396,8 @@ game,func_006D0CA0,0x6d0ca0,372,original,,False,False,True
 game,func_006D0E20,0x6d0e20,96,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006D0E80,0x6d0e80,952,original,,False,False,True
 game,Thanatos_IsInStrikeFrames,0x6d1240,288,shared,src/game/enemies/thanatos/thanatos.c,False,False,True
-game,f2_func_006D1360,0x6d1360,216,version,src/game/scripts/scripts_11_f2.c,False,False,True
-game,Thanatos_TurnAndWatchTarget,0x6d1440,472,original,,False,False,True
+game,Thanatos_SetTurnToPoint,0x6d1360,216,version,src/game/scripts/scripts_11_f2.c,False,False,True
+game,Thanatos_TurnAndWatchTarget,0x6d1440,472,shared,src/game/enemies/thanatos/thanatos_turn_and_watch.c,False,False,True
 game,tick_actor_follow_target,0x6d1620,160,version,src/game/scripts/scripts_21_f2.c,False,False,True
 game,func_006D16C0,0x6d16c0,1480,original,,False,False,True
 game,func_006D1C90,0x6d1c90,1988,original,,False,False,True

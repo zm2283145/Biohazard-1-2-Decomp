@@ -53,4 +53,34 @@ s8 Thanatos_GetRoomFloorBand(u16 scenario, f32 *pos);
 s32 Thanatos_TakeHit(Thing *t);
 void Thanatos_StepDoorBreakthrough(Thing *t);
 
+/* Thanatos as its hit and watch steps see it. */
+typedef struct {
+    u8 pad0[0x10];
+    s16 hitStop;        /* 0x10: hit-stop frame countdown */
+    u8 pad12[0x11C - 0x12];
+    void *hitBy;        /* 0x11C: object that struck Thanatos */
+    u8 pad120[0x140 - 0x120];
+    u8 hitStage;        /* 0x140: accumulated hit response class */
+    u8 hitRow;          /* 0x141: hit callback table index */
+    u8 pad142[0x1E2 - 0x142];
+    u16 roomId;         /* 0x1E2: current room identifier */
+    f32 targetDist;     /* 0x1E4: distance to D_0023BFF4 */
+    u8 pad1E8[0xB1F - 0x1E8];
+    u8 hitSector;       /* 0xB1F: 45-degree hit sector around Thanatos */
+    u8 padB20[0xC24 - 0xB20];
+    u8 targetSlot;      /* 0xC24: cached target slot index */
+    u8 padC25[0xC2A - 0xC25];
+    u8 diffParam;       /* 0xC2A: difficulty timer scale selector */
+#ifdef VERSION_F2
+    u8 padC2B[0xC54 - 0xC2B];
+    u8 waitTimer;       /* 0xC54: recovery delay countdown */
+    u8 padC55[0xC94 - 0xC55];
+#else
+    u8 padC2B[0xC36 - 0xC2B];
+    u8 waitTimer;       /* 0xC36: recovery delay countdown */
+    u8 padC37[0xC94 - 0xC37];
+#endif
+    u32 flagsC94;       /* 0xC94: Thanatos behavior flags */
+} ThanatosHitView;
+
 #endif

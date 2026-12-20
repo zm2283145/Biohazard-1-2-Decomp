@@ -3294,7 +3294,7 @@ address,size,name,source
 0x6ed2b0,1584,,
 0x6ed8e0,1664,,
 0x6edf60,464,Char_StepScriptedOffset,src/game/player/char_step_scripted_offset.c
-0x6ee130,48,,
+0x6ee130,44,service_scripted_motion_callback_only_for_secondary23,src/game/player/player_2.c
 0x6ee160,244,actor_action_six_secondary_initialize_and_tick,src/game/player/player_3.c
 0x6ee260,40,select_scripted_animation_tick_factor_one_or_half_from_b40,src/game/player/player_2.c
 0x6ee290,40,select_scripted_blend_duration_factor_one_or_two_from_b40,src/game/player/player_2.c

@@ -137,7 +137,6 @@ Drafts that do not match the game yet: `func_006C0BE0`.
 
 | Function | What it does |
 |---|---|
-| `Thanatos_TurnAndWatchTarget` |  |
 | `Thanatos_GetRoomFloorBand` |  |
 | `Thanatos_TakeHit` |  |
 | `Thanatos_OpenAndCrossDoor` |  |
@@ -147,5 +146,11 @@ Drafts that do not match the game yet: `func_006C0BE0`.
 | Function | What it does |
 |---|---|
 | `Thanatos_StaggerAndHold` |  |
+
+### [thanatos_turn_and_watch.c](thanatos_turn_and_watch.c)
+
+| Function | What it does |
+|---|---|
+| `Thanatos_TurnAndWatchTarget` | Plays motion 0x14 and watches the target: once it is far enough away and out of view, turns toward it until it is in view again |
 
 Made by `tools/signs.py`.

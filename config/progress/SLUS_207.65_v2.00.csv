@@ -2743,7 +2743,7 @@ address,size,name,source
 0x67be90,244,actor_action_six_secondary_initialize_and_tick,src/game/player/player_3.c
 0x67bf90,40,select_scripted_animation_tick_factor_one_or_half_from_b40,src/game/player/player_2.c
 0x67bfc0,40,select_scripted_blend_duration_factor_one_or_two_from_b40,src/game/player/player_2.c
-0x67bff0,268,initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion,src/game/player/player_f1.c
+0x67bff0,268,initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion,src/game/player/scripted_actor_motion.c
 0x67c100,320,,
 0x67c240,16,,
 0x67c250,116,func_0064A670,src/game/player/player_3.c

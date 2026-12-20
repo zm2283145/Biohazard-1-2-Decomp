@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,656 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,654 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -740,7 +740,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_006FF6E0` | `game` 006FF6E0 | 66 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Calls gate\_related\_actor\_admission\_by\_room\_owner\_authority\_candidate, tick\_actor\_animation\_tracks\_candidate, func\_00701FE0 |
 | `func_0056A450` | `game` 0056A450 | 67 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Called by func\_00569650. Calls Enemy\_FindAttacker, Net\_ReportHit, Knockback\_StartRandomPair |
 | `func_0057B240` | `game` 0057B240 | 67 | [player_45_f2.c](../../src/game/player/player_45_f2.c) | Called by test\_and\_apply\_related\_actor\_interaction\_admission\_candidate. Calls Enemy\_GetPlayerAngleOrOverride, Enemy\_GetAngleToPlayerOrOverride |
-| `initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion` | `game` 00652A60 | 67 | [player_2.c](../../src/game/player/player_2.c) | As in the other game: Starts a scripted actor's motion on its first step and advances it afterwards, applying a pending second track motion |
 | `func_00708780` | `game` 00708780 | 67 | [player_22_f2.c](../../src/game/player/player_22_f2.c) | Called by func\_007046E0, func\_00704EA0, func\_00705610. Calls draw\_signed\_byte\_row\_value\_divide\_clock, func\_00708350 |
 | `f2_func_00556610` | `game` 00556610 | 68 | [player_f2.c](../../src/game/player/player_f2.c) | Called by func\_00554C20. Calls Char\_CheckZonesAndIdle, serialize\_actor\_state\_message\_candidate, apply\_ordered\_action\_two\_control\_resource\_target\_and\_repeat\_timing\_policy |
 | `func_006FEF60` | `game` 006FEF60 | 68 | [player_42_f2.c](../../src/game/player/player_42_f2.c) | Called by func\_006FE8B0, func\_006FF070. Calls gate\_related\_actor\_admission\_by\_room\_owner\_authority\_candidate, func\_00701F00 |
@@ -1248,7 +1247,6 @@ The scripts that run a room's events.
 | `func_0066F2C0` | `game` 0066F2C0 | 108 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Nothing known yet |
 | `func_006D4DD0` | `game` 006D4DD0 | 110 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006CF660, func\_006D0CA0, func\_006D5370 |
 | `func_006D6AF0` | `game` 006D6AF0 | 111 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Calls Effect\_Spawn54AtOffset, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, Enemy60\_StartAction |
-| `Thanatos_TurnAndWatchTarget` | `game` 006D1440 | 118 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | As in the other game: Opens or enters the target door in motions 0x17, 0x12, and 3 while sliding toward saved |
 | `func_006D3D60` | `game` 006D3D60 | 120 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, EvFlag\_PutAsOurs, Enemy\_ForgetTargets |
 | `func_006E4500` | `game` 006E4500 | 123 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate, Actor\_QueueReaction, display\_indexed\_task\_message\_without\_extra\_parameter\_candidate |
 | `func_006C3270` | `game` 006D3660 | 129 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Called by func\_006D01E0, func\_006D3330 |
@@ -1281,7 +1279,7 @@ The scripts that run a room's events.
 | `place_actor_from_last_matching_category_one_scene_record_candidate` | `game` 006D6250 | 227 | [draft](../../src/game/scripts/scripts_23_f2.c#L76) | REWRITE \| 85 words off (185 vs 227) \| confidence high \| next: the original writes the similar cases (0, 7, 2 to 5) out instead of sharing the tail |
 | `func_006D27E0` | `game` 006D27E0 | 233 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks, Effect\_SpawnWithCounter |
 | `func_006CED00` | `game` 006CED00 | 236 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Calls Enemy\_PickListedPlayer, Thanatos\_Hide, func\_006C4300 |
-| `func_006D0E80` | `game` 006D0E80 | 238 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Calls clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks, Thing\_IsInView, tick\_actor\_animation\_tracks\_candidate |
+| `func_006D0E80` | `game` 006D0E80 | 238 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Calls clear\_active\_byte\_zero\_for\_both\_actor\_animation\_track\_banks, Thing\_IsInView, Thanatos\_SetTurnToPoint |
 | `func_006E14B0` | `game` 006E14B0 | 242 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls publish\_selected\_notification\_ID\_duration\_and\_active\_record\_candidate, Actor\_QueueReaction, create\_callback\_task |
 | `func_006CFE00` | `game` 006CFE00 | 248 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Calls Thing\_PickTarget, Nav\_NeighbourToward, tick\_actor\_animation\_tracks\_candidate |
 | `func_006E4B50` | `game` 006E4B50 | 253 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls EvFlag\_PutAsOurs, Job\_Clear, func\_005B2C80 |

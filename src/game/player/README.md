@@ -170,7 +170,6 @@ Drafts that do not match the game yet: `Char_UpdateHeadLook`, `Face_UpdateEyes`,
 | Function | What it does |
 |---|---|
 | `combine_items` | Combines two held items: a recipe that applies at once is done on the spot, anything else starts the combine action on the actor |
-| `initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion` | Starts a scripted actor's motion on its first step and advances it afterwards, applying a pending second track motion |
 | `func_0064A660` | (empty) |
 | `func_0064A6E0` | Calls advance_face_motion_weights_and_apply_node_matrices_candidate |
 | `request_sound_crossings_for_primary_clip67d440_family_candidate` | Plays the sounds of the primary motions of the 67d440 actor family as their listed frames pass |
@@ -1343,5 +1342,11 @@ Drafts that do not match the game yet: `func_00661020`.
 | Function | What it does |
 |---|---|
 | `Job_AskThenRecoverPlayer` | args[1] is the question |
+
+### [scripted_actor_motion.c](scripted_actor_motion.c)
+
+| Function | What it does |
+|---|---|
+| `initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion` | Starts a scripted actor's motion on its first step and advances it afterwards, applying a pending second track motion |
 
 Made by `tools/signs.py`.

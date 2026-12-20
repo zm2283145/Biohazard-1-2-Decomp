@@ -2791,7 +2791,7 @@ game	006528D0	11	service_scripted_motion_callback_only_for_secondary23	C	652A60
 game	00652900	61	actor_action_six_secondary_initialize_and_tick	C	652700 6528D0
 game	00652A00	10	select_scripted_animation_tick_factor_one_or_half_from_b40	C	
 game	00652A30	10	select_scripted_blend_duration_factor_one_or_two_from_b40	C	
-game	00652A60	67	initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion	left	652A30 5A3D70 55EFB0 652A00 5A4090 55E190
+game	00652A60	67	initialize_or_advance_scripted_actor_motion_and_apply_pending_track_two_motion	C	652A30 5A3D70 55EFB0 652A00 5A4090 55E190
 game	00652B70	76	func_0064A530	C	635270
 game	00652CA0	2	func_00652CA0	C	
 game	00652CB0	27	func_0064A670	C	
@@ -4434,8 +4434,8 @@ game	006D0CA0	93	func_006D0CA0	left	6D4BB0 615790 6D4DD0
 game	006D0E20	24	func_006D0E20	C	543620
 game	006D0E80	238	func_006D0E80	left	6D4870 55EF80 613CF0 6D1360 55EB00 6D4980 6D1240
 game	006D1240	72	Thanatos_IsInStrikeFrames	C	
-game	006D1360	54	f2_func_006D1360	C	
-game	006D1440	118	Thanatos_TurnAndWatchTarget	left	6D4870 55EB00 6D4980 613CF0 6D1360 6D1240
+game	006D1360	54	Thanatos_SetTurnToPoint	C	
+game	006D1440	118	Thanatos_TurnAndWatchTarget	C	6D4870 55EB00 6D4980 613CF0 6D1360 6D1240
 game	006D1620	40	tick_actor_follow_target	C	6D4980 543620
 game	006D16C0	370	func_006D16C0	left	613CF0 6D4870 55EF80 6D4BB0 6D2590 55EFF0 55EB00 6D4980 611690 6D4CB0 6D54B0 6D2500 6D5050 610C30 6D2460 55EFB0 613E30
 game	006D1C90	497	func_006D1C90	left	613CF0 6D4870 55EF80 55EFF0 55EB00 611690 6D54B0 6D2690 6D4980 6D2500 6D5050 610C30 6D2460 55EFB0 613E30

@@ -16,29 +16,6 @@ void func_006C4300(Thing *t, s32 motion, u8 set, f32 start, f32 blend);
 void func_006C4410(Thing *t);
 void PlayerFlag_Put(s32 id, s32 on, u8 player);
 
-typedef struct {
-    u8 pad0[0x10];
-    s16 hitStop;        /* 0x10: hit-stop frame countdown */
-    u8 pad12[0x11C - 0x12];
-    void *hitBy;        /* 0x11C: object that struck Thanatos */
-    u8 pad120[0x140 - 0x120];
-    u8 hitStage;        /* 0x140: accumulated hit response class */
-    u8 hitRow;          /* 0x141: hit callback table index */
-    u8 pad142[0x1E2 - 0x142];
-    u16 roomId;         /* 0x1E2: current room identifier */
-    f32 targetDist;     /* 0x1E4: distance to D_0023BFF4 */
-    u8 pad1E8[0xB1F - 0x1E8];
-    u8 hitSector;       /* 0xB1F: 45-degree hit sector around Thanatos */
-    u8 padB20[0xC24 - 0xB20];
-    u8 targetSlot;      /* 0xC24: cached target slot index */
-    u8 padC25[0xC2A - 0xC25];
-    u8 diffParam;       /* 0xC2A: difficulty timer scale selector */
-    u8 padC2B[0xC36 - 0xC2B];
-    u8 waitTimer;       /* 0xC36: recovery delay countdown */
-    u8 padC37[0xC94 - 0xC37];
-    u32 flagsC94;       /* 0xC94: Thanatos behavior flags */
-} ThanatosHitView;
-
 /* Plays motion 0x14 and turns toward D_0023BFF4 until the target enters the view cone. */
 // src: BEHAVIOUR (action 6 turn and watch target)
 
@@ -55,48 +32,6 @@ typedef struct {
 
 /* Opens or enters the target door in motions 0x17, 0x12, and 3 while sliding toward saved. */
 // src: BEHAVIOUR (action 8 door open and cross)
-
-/* File 1 only. */
-void Thanatos_TurnAndWatchTarget(Thing *t) {
-    ThanatosHitView *v = (ThanatosHitView *)t;
-
-    switch (t->act[2]) {
-    case 0xFF:
-        t->act[2] = 1;
-        func_006C4300(t, 0x14, 0, 0.0f, 10.0f);
-        v->waitTimer = 0x3C;
-        break;
-    case 0:
-        t->act[2] = 1;
-        func_006C4300(t, 0x14, 0, 0.0f, 10.0f);
-        break;
-    case 1:
-        if (tick_actor_animation_tracks_candidate(t, 1.0f) != 0) {
-            func_006C4410(t);
-            return;
-        }
-        break;
-    }
-    switch (t->act[3]) {
-    case 0:
-        if (!(v->targetDist < (f32)D_0023B2A8[t->act[1]])) {
-            if (Thing_IsInView(t, D_0023BFF4->pos, 0x1554) == 0) {
-                t->act[3] = 1;
-                Thanatos_SetTurnToPoint(t, (Vec3 *)D_0023BFF4->pos, D_0023B2B8[t->act[1]]);
-            } else {
-                t->act[3] = 99;
-            }
-        }
-        break;
-    case 1:
-        if (Thing_IsInView(t, D_0023BFF4->pos, D_0023B2B0[t->act[1]]) != 0) {
-            t->act[3]++;
-        } else if (Thanatos_IsInStrikeFrames(t) != 0) {
-            t->rot[1] += t->unk9A;
-        }
-        break;
-    }
-}
 
 /* File 1 only. */
 s8 Thanatos_GetRoomFloorBand(u16 scenario, f32 *pos) {

@@ -2923,7 +2923,7 @@ Thanatos_Hide = 0x006CF0B0; // type:func
 Thanatos_Hidden = 0x006CF620; // type:func
 // src: BEHAVIOUR function: Tells whether one of the Thanatos's four striking motions is in the frames where it can hit. (C name func_006C1150; called by func_006C0DA0, func_006C1350; src/both_games/game/enemies/thanat
 Thanatos_IsInStrikeFrames = 0x006D1240; // type:func
-f2_func_006D1360 = 0x006D1360; // type:func
+Thanatos_SetTurnToPoint = 0x006D1360; // type:func
 Thanatos_TurnAndWatchTarget = 0x006D1440; // type:func guess
 func_006C21E0 = 0x006D2590; // type:func
 filter_kind_by_distance = 0x006D2690; // type:func guess
@@ -4351,6 +4351,7 @@ D_0048AEA9 = 0x00490109;
 D_0048C026 = 0x00491366;
 D_00239DC8 = 0x00249248;
 D_0023BF44 = 0x0024B1A0;
+D_0023BFF4 = 0x0024B264;
 D_003B2290 = 0x003B6500;
 D_003937A0 = 0x00394E90;
 // src: BEHAVIOUR action_checks.c: [0] on ordinary floors, [1] on kind 3; Char_CheckWalk, CheckRun, CheckBackAway, CheckTurn pick act[1] from .s[n]

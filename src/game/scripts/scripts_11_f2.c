@@ -657,7 +657,7 @@ void func_006D0E20(Thing *t) {
 
 /* Works out the turn step and the number of frames the actor needs to face a target point.
    File 2 only. */
-void f2_func_006D1360(Thing *t, Vec3 *target, s16 frames) {
+void Thanatos_SetTurnToPoint(Thing *t, Vec3 *target, s16 frames) {
     Vec3 v;
     u32 diff;
     u32 cur;
