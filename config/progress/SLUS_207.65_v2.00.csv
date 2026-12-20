@@ -86,7 +86,7 @@ address,size,name,source
 0x574790,144,,
 0x574820,496,,
 0x574a10,304,,
-0x574b40,320,,
+0x574b40,308,Job_AskThenRecoverPlayer,src/game/player/recovery_prompt_f1.c
 0x574c80,1168,,
 0x575110,1072,,
 0x575540,656,,

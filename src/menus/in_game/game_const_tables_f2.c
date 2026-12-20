@@ -190,6 +190,8 @@ char D_00751510[16] = "%s/item%03d.dat";
 
 char D_00751520[16] = "item%03d.dat";
 
+char D_00751898[] = "%d";
+
 char D_007518A0[32] = "<p1><c7>%s<c2>%s<c7>%s";
 
 char D_0070A270[64] = "data\\rom\\tex\\demo\\r%03d\\obj%02d_%02d_%c_%02d.tex";
@@ -199,6 +201,8 @@ char D_0070A2B0[48] = "data\\rom\\model\\demo\\r%03d\\obj%02d_%02d_%c_%02d";
 char D_00752450[32] = "demo\\Staffroll.adx";
 
 char D_007525C0[24] = "%s %c  %02d:%02d:%02d";
+
+char D_007525D8[] = "%d";
 
 char D_00752640[16] = "%s    %3d\201\223";
 
@@ -246,13 +250,11 @@ char D_00753730[48] = "%08x : Res09 : nboStartMove    PLID %02d %s\n";
 
 char D_00753760[16] = "BOX MASTER";
 
+char D_0070BBD0[] = "NUMBER %d";
+
 char D_0070BBE0[32] = "POS = %f, %f, %f";
 
 char D_0070BEE0[40] = "data/rom/motion/weapon/wp%02d.wmd";
-
-char D_00753C70[48] = "data/rom/scene/em_set/sgl_e%03d.emd";
-
-char D_00753CA0[32] = "data/rom/scene/em_set/e%03d.emd";
 
 char D_007550A0[16] = "\n%s%s%s";
 

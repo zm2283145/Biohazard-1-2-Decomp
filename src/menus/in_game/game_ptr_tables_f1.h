@@ -768,7 +768,6 @@ extern u32 D_006FD420[];
 extern u32 D_006FD530[];
 extern u32 D_006FD560[];
 extern u32 D_006FD570[];
-extern u32 D_006FE470[];
 extern u32 D_006FF060[];
 extern u32 D_006FF4D0[];
 extern u32 D_006FF530[];

@@ -373,6 +373,10 @@ Drafts that do not match the game yet: `record_pool_reserve`, `func_001B1E70`.
 | `copy_saved_settings` | Copies the settings the save keeps into gSavedOptions |
 | `restart_stream_backend` | Restarts stream n's playlist from its files, seamless, at its target volume |
 
+### [room_links_f2.c](room_links_f2.c)
+
+**File 2 only.**
+
 ### [roomdata.c](roomdata.c)
 
 | Function | What it does |

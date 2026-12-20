@@ -88,7 +88,7 @@ game	005445D0	65	func_005445D0	C	543F60
 game	005446E0	33	dispatch_work_class_callback_through	C	
 game	00544770	122	initialize_work_owner_flags_from_random_masks_and_mutable_policy_table_candidate	left	5405F0 588E30
 game	00544960	72	Job_SpawnShotAndEffectsFromTables	C	552800 5AE470 588E30
-game	00544A80	77	Job_AskThenRecoverPlayer	left	589B70 5400E0 574ED0 574C10 540CC0 574F30 62EBF0 588E30
+game	00544A80	77	Job_AskThenRecoverPlayer	C	589B70 5400E0 574ED0 574C10 540CC0 574F30 62EBF0 588E30
 game	00544BC0	291	tick_work_four_digit_flag_selected_code_confirmation_candidate	left	58EBC0 58EB70 5400E0 574ED0 586E40 574C10 574F30 574C00 574D30 586C80 5403E0 540CC0 588E30
 game	00545050	266	Job_AskThreeChoicesThenReply	left	589C20 540CC0 58EB70 545710 574C00 5403E0 5400E0 588E30
 game	00545480	161	tick_work_confirmation_wait_for_actor_readiness_then_publish_owner_and_bank_flags_candidate	left	589C20 540CC0 574ED0 574C10 574F30 634640 5403E0 5405F0 588E30

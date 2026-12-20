@@ -4,6 +4,7 @@
 #define GAME_EXTRA_TABLES_F1_H
 
 #include "common.h"
+#include "job.h"
 
 extern u8 Char_AlignAction30ToGoal[];
 extern u8 Char_StepDoor[];
@@ -268,7 +269,7 @@ extern u8 tick_work_confirm_swap_numeric_sequence_signal_flag_and_delayed_messag
 extern u8 tick_work_confirmation_publish_primary_bank_and_session_flags_with_distinct_cleanup_paths_candidate[];
 extern u8 tick_work_confirmation_wait_for_actor_readiness_then_publish_owner_and_bank_flags_candidate[];
 extern u8 tick_work_four_digit_flag_selected_code_confirmation_candidate[];
-extern u8 Job_AskThenRecoverPlayer[];
+void Job_AskThenRecoverPlayer(Job *j);
 extern u8 Job_AskThreeChoicesThenReply[];
 extern u8 validate_room_object[];
 extern u8 validate_room_object_play_descriptor21c[];

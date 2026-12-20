@@ -1,7 +1,7 @@
 #ifndef PROMPT_WAIT_STEP_H
 #define PROMPT_WAIT_STEP_H
 
-/* Shared types, data declarations, and prototypes for Job_StepPromptWait in not_sorted_yet_11.c. */
+/* Message and confirmation jobs. */
 
 #include "common.h"
 #include "job.h"
@@ -29,6 +29,9 @@ void initialize_confirmation_selection_and_register_draw_callback_candidate(Side
 void display_indexed_task_message_and_two_confirmation_strings_candidate(s32 msg, u16 color);
 void display_indexed_task_message_without_extra_parameter_candidate();
 s8 tick_confirmation_input_and_route_parent_task_phase_candidate(SideJob *j, s8 yes, s8 no);
+s32 set_callback_cancel_phase(u8 *j, u8 v, s32 mode);
+void TimedText_ShowMode0(s32 msg, s32 duration);
+void Job_Clear(Job *j);
 void Job_StepPromptWait(Job *j);
 
 #endif

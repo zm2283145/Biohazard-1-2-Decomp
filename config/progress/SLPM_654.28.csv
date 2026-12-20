@@ -5810,7 +5810,7 @@ game,func_005445D0,0x5445d0,260,shared,src/game/not_sorted_yet/task_pool_room_so
 game,dispatch_work_class_callback_through,0x5446e0,132,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
 game,initialize_work_owner_flags_from_random_masks_and_mutable_policy_table_candidate,0x544770,488,original,,False,False,True
 game,Job_SpawnShotAndEffectsFromTables,0x544960,288,version,src/game/not_sorted_yet/not_sorted_yet_27_f1.c,False,False,True
-game,Job_AskThenRecoverPlayer,0x544a80,308,draft,src/game/not_sorted_yet/not_sorted_yet_27_f1.c,False,True,True
+game,Job_AskThenRecoverPlayer,0x544a80,308,version,src/game/player/recovery_prompt_f1.c,False,False,True
 game,tick_work_four_digit_flag_selected_code_confirmation_candidate,0x544bc0,1164,original,,False,False,True
 game,Job_AskThreeChoicesThenReply,0x545050,1064,draft,src/game/not_sorted_yet/not_sorted_yet_27_f1.c,False,True,True
 game,tick_work_confirmation_wait_for_actor_readiness_then_publish_owner_and_bank_flags_candidate,0x545480,644,original,,False,False,True

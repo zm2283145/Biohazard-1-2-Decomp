@@ -46,3 +46,7 @@ ActorDStep jtbl_0071F6D0[6] = {
     (ActorDStep)Scissortail_KnockbackAndFall,
     (ActorDStep)Scissortail_StepBackAndFall,
 };
+
+/* These steps scale their forward offsets before rotating them by the heading. */
+Vec3 D_0071F728 = { 0.0f, 0.0f, 60.0f };
+Vec3 D_0071F738 = { 0.0f, 0.0f, -14.0f };

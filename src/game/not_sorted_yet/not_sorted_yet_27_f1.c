@@ -188,65 +188,8 @@ void Job_SpawnShotAndEffectsFromTables(s32 *j) {
 }
 
 extern u8 gGamePlayerNo[];
-/* A confirmation task: the step, and the messages for its two exits. */
-typedef struct {
-    u8 unk0[4];
-    s8 step;            /* 0x04 */
-    u8 unk5[0x64 - 5];
-    s32 msg;            /* 0x64 */
-    u16 msgNo;          /* 0x68 */
-    u16 unk6A;
-    u16 msgYes;         /* 0x6C */
-} ConfirmJob;
-
 extern DrawObjFull gPlayers[];
-void set_callback_cancel_phase(void *j, s32 a, s32 b);
-void Char_Recover(void *o, s32 a, s32 b);
-void Job_Clear(void *j);
 void Actor_QueueReaction(void *o, u8 code);
-void initialize_confirmation_selection_and_register_draw_callback_candidate(void *j, s8 side, s32 b);
-s8 tick_confirmation_input_and_route_parent_task_phase_candidate(void *j, s8 yes, s8 no);
-void display_indexed_task_message_and_two_confirmation_strings_candidate(s32 msg, u16 color);
-void TimedText_ShowMode0(s32 a, s32 d);
-
-/* Runs a yes/no confirmation task for the lead player, ending it when the player's status flag clears.
-   File 1 only. */
-void Job_AskThenRecoverPlayer(ConfirmJob *j);
-/* A job that asks the player to confirm: when the character's status lacks bit 2 it shows its first message and
-   ends; otherwise it asks, and on the answer that continues it restores the character (Char_Recover) and shows the
-   other message. A draft: 2 instructions extra.
-   File 1 only. */
-#ifdef NON_MATCHING   /* 2 words extra: the switch compares go out with nops in the branch delay slots, where the original fills them with the constants 2 and 3 shared with the call arguments */
-void Job_AskThenRecoverPlayer(ConfirmJob *j) {
-    DrawObjFull *o = &gPlayers[gGame.playerNo];
-
-    set_callback_cancel_phase(j, 3, 0);
-    if (!(o->status & 2)) {
-        TimedText_ShowMode0(j->msgYes, 0x3C);
-        j->step = 3;
-    }
-    switch (j->step) {
-    case 0:
-        initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1, 3);
-        display_indexed_task_message_and_two_confirmation_strings_candidate(j->msg, 1);
-        Actor_QueueReaction(o, 5);
-        o->reactionPending = 2;
-        j->step++;
-        return;
-    case 1:
-        tick_confirmation_input_and_route_parent_task_phase_candidate(j, 2, 3);
-        display_indexed_task_message_and_two_confirmation_strings_candidate(j->msg, 1);
-        return;
-    case 2:
-        Char_Recover(o, 3, 3);
-        TimedText_ShowMode0(j->msgNo, 0x3C);
-    case 3:
-        Job_Clear(j);
-        Actor_QueueReaction(o, 0);
-        return;
-    }
-}
-#endif
 
 extern u8 *D_006D4F00[];
 extern s8 D_0023A790[8];

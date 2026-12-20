@@ -1335,4 +1335,12 @@ Drafts that do not match the game yet: `func_00661020`.
 | `Actor_EnterStepB6` | Puts the character into step 0xB6 of action 1, saves where it starts and sends its state (message kind 1); it is not in the table, func_0061FFC0 calls it ... |
 | `Action1_RunStep12` | File 1 only |
 
+### [recovery_prompt_f1.c](recovery_prompt_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `Job_AskThenRecoverPlayer` | args[1] is the question |
+
 Made by `tools/signs.py`.

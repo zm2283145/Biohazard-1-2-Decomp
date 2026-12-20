@@ -9,6 +9,10 @@
 #include "ver.h"
 #include "item.h"
 
+/* Names inside the room archive, selected by the message language. */
+char D_0070DB08[] = "itmsg%03d.dat";
+char D_0070DB18[] = "itmsg%03de.dat";
+
 typedef struct {
     s32 size;
     void *map;
@@ -53,8 +57,6 @@ extern u8 D_0070DAB8[];
 extern u8 D_0070DAC8[];
 extern u8 D_0070DAE0[];
 extern u8 D_0070DAF0[];
-extern u8 D_0070DB08[];
-extern u8 D_0070DB18[];
 extern u8 D_0070DB30[];
 extern u8 D_0070DB58[];
 extern u8 *D_00306610[];
@@ -182,9 +184,9 @@ void load_item_message_files(s32 which) {
                 }
             } else {
                 if (D_003065CD[0] == 0) {
-                    sprintf(name, (char *)D_0070DB08, gOptionsScenario[0]);
+                    sprintf(name, D_0070DB08, gOptionsScenario[0]);
                 } else {
-                    sprintf(name, (char *)D_0070DB18, gOptionsScenario[0]);
+                    sprintf(name, D_0070DB18, gOptionsScenario[0]);
                 }
                 n = read_room_file(name, buf);
                 if (n != 0) {
@@ -229,9 +231,9 @@ void load_item_message_files(s32 which) {
             }
         } else {
             if (D_003065CD[0] == 0) {
-                sprintf(name, (char *)D_0070DB08, gOptionsScenario[0]);
+                sprintf(name, D_0070DB08, gOptionsScenario[0]);
             } else {
-                sprintf(name, (char *)D_0070DB18, gOptionsScenario[0]);
+                sprintf(name, D_0070DB18, gOptionsScenario[0]);
             }
             n = read_room_file(name, buf);
             if (n != 0) {

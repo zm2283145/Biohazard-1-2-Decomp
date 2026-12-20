@@ -10,3 +10,6 @@ Vec3 D_006DEC28 __attribute__((aligned(8))) = { 0.0f, 0.0f, -40.0f };
 Vec3 D_006DEC38 __attribute__((aligned(8))) = { 0.0f, 0.0f, 40.0f };
 Vec3 D_006DEC48 __attribute__((aligned(8))) = { 0.0f, 0.0f, 40.0f };
 Vec3 D_006DEC58 __attribute__((aligned(8))) = { 0.0f, 1.0f, 0.0f };
+
+/* Initial facing for the character heading test. */
+Vec3 D_006DEC78 __attribute__((aligned(8))) = { 0.0f, 0.0f, 1.0f };

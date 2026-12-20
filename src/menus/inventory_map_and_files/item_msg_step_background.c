@@ -11,6 +11,20 @@
 #include "item.h"
 #include "item_msg_bg.h"
 
+/* The four layers cover the whole screen. set_files_background_draw_list
+   fills in the second layer's UV slots when the background is loaded. */
+FileBgSprite D_006FF860[4] = {
+    { 0, 0, 640, 512, 0, 0, 512, 512, 0xFFFFFF00, 0x80FFFFFF, 0, 6, 0, 0, 1, 0, 1, 0, NULL },
+    { 0, 0, 640, 512, 0, 0, 256, 256, 0xFFFFFF00, 0x20FFFFFF, 1, 0, 0, 0, 1, 1, 2, 1, NULL },
+    { 0, 0, 640, 512, 0, 0, 512, 512, 0xFFFFFF00, 0x80FFFFFF, 0, 4, 0, 0, 1, 0, 1, 0, NULL },
+    { 0, 0, 640, 512, 0, 0, 512, 512, 0xFFFFFF00, 0x10FFFFFF, 0, 5, 0, 0, 1, 0, 3, 0, NULL },
+};
+
+/* Drawn last when there is a packet to submit. */
+FileBgSprite D_006FFB40 = {
+    0, 0, 640, 512, 0, 0, 16, 16, 0xFFFFFF00, 0x80FFFFFF, 0, 12, 0, 0, 0, 0, 3, 0, NULL,
+};
+
 extern s32 gMapScreen[];
 
 extern s32 D_00281DB4[];    /* 0 when the display draws half the lines */
@@ -42,7 +56,7 @@ extern u8 D_00723F9E[];
 void queue_menu_background(s32 onlySpark) {
     ItemMsgBgDraw *bg = (ItemMsgBgDraw *)gFilesBackground;
     s32 i;
-    u8 (*spr)[36];
+    FileBgSprite *spr;
     u64 *uv;
     s32 v0;
     s32 v1;
@@ -65,7 +79,7 @@ void queue_menu_background(s32 onlySpark) {
                     bg->scroll += 0x800;
                 }
                 for (i = 0, spr = D_006FF860; i < 4; i++, spr++) {
-                    append_background_sprite((FileBgSprite *)spr);
+                    append_background_sprite(spr);
                 }
                 uv = bg->uv[bg->side];
                 if (uv != NULL) {
@@ -93,7 +107,7 @@ void queue_menu_background(s32 onlySpark) {
                 }
             }
             if (bg->count != 0) {
-                append_background_sprite((FileBgSprite *)D_006FFB40);
+                append_background_sprite(&D_006FFB40);
                 p = bg->cur;
                 p[0] = 0xF0000000;
                 p[1] = 0;

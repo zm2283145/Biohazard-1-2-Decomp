@@ -848,3 +848,6 @@ get_screen_adjust_text = 0x001C1C40; // type:func
 set_new_game_flags = 0x001B0300; // type:func
 // src: BEHAVIOUR include/drawlist.h: DrawList.unkA4 is the no-shadow switch; the function stores its argume
 set_text_no_shadow = 0x001B5030; // type:func
+
+// Fallback room list used by GAME when the scenario has no door graph.
+gDefaultRoomGraph = 0x00249848;

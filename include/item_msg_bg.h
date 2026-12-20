@@ -6,7 +6,29 @@
 #include "common.h"
 
 typedef struct DmaQueue DmaQueue;
-typedef struct FileBgSprite FileBgSprite;
+
+/* A sprite of the background: its screen box, its picture box and how it is blended. */
+typedef struct FileBgSprite {
+    s16 x;              /* 0x00 */
+    s16 y;              /* 0x02 */
+    s16 w;              /* 0x04 */
+    s16 h;              /* 0x06 */
+    s16 u;              /* 0x08 */
+    s16 v;              /* 0x0A */
+    u16 tw;             /* 0x0C */
+    u16 th;             /* 0x0E */
+    s32 color;          /* 0x10 */
+    s32 depth;          /* 0x14 */
+    s8 part;            /* 0x18 */
+    s8 clut;            /* 0x19 */
+    u8 flipU;           /* 0x1A */
+    u8 unk1B;
+    u8 unk1C;
+    u8 flush;           /* 0x1D */
+    u8 blend;           /* 0x1E */
+    u8 mode;            /* 0x1F */
+    void **uvSlots;     /* 0x20 */
+} FileBgSprite;
 
 typedef struct {
     u8 pad0[0x20];
@@ -23,8 +45,8 @@ typedef struct {
 } ItemMsgBgDraw;
 
 extern u8 D_003065D5[];
-extern u8 D_006FF860[4][36];
-extern u8 D_006FFB40[36];
+extern FileBgSprite D_006FF860[4];
+extern FileBgSprite D_006FFB40;
 extern u8 gOpenMenuPage[];
 extern u32 flPs2VIF1Control[];
 

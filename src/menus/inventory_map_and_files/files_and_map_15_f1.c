@@ -9,6 +9,7 @@
 #include "model.h"
 #include "uiscreen.h"
 #include "vu0.h"
+#include "item_msg_bg.h"
 
 #ifdef NON_MATCHING /* append_background_sprite: 1 word (the two operands of the add that forms the texture base are
                        swapped). To link it
@@ -31,28 +32,6 @@ typedef struct {
     s32 frame;          /* 0x84 */
     FileBgPrev prev;    /* 0x88 */
 } FileBgDraw;
-
-/* A sprite of the background: its screen box, its picture box and how it is blended. */
-typedef struct {
-    s16 x;              /* 0x00 */
-    s16 y;              /* 0x02 */
-    s16 w;              /* 0x04 */
-    s16 h;              /* 0x06 */
-    s16 u;              /* 0x08 */
-    s16 v;              /* 0x0A */
-    u16 tw;             /* 0x0C */
-    u16 th;             /* 0x0E */
-    s32 color;          /* 0x10 */
-    s32 depth;          /* 0x14 */
-    s8 part;            /* 0x18 */
-    s8 clut;            /* 0x19 */
-    u8 flipU;           /* 0x1A */
-    u8 pad1B[2];
-    u8 flush;           /* 0x1D */
-    u8 blend;           /* 0x1E */
-    u8 mode;            /* 0x1F */
-    void **uvSlots;     /* 0x20 */
-} FileBgSprite;
 
 typedef struct {
     s32 ofs;

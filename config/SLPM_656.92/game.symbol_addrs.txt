@@ -967,3 +967,15 @@ D_006D96A0 = 0x0071B7B0;
 
 // The entries shared by scenarios without their own door graph point here.
 gDefaultRoomGraph = 0x00249848;
+
+// Scenario enemy lists. The offline branch formats sgl_e%03d.emd, the other e%03d.emd.
+D_0070BFB0 = 0x00753C70;
+D_0070BFE0 = 0x00753CA0;
+
+// Scissortail motion offsets, same steps on either side of the knockback offset.
+D_006DE6F0 = 0x0071F748;
+D_006DE700 = 0x0071F758;
+D_006DE720 = 0x0071F778;
+
+// Character direction vector before the frame and heading checks for motion 0x1049.
+D_006DEC78 = 0x0071FB28;

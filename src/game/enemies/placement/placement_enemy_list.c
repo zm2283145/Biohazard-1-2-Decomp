@@ -5,6 +5,10 @@
 #include "options.h"
 #include "gamedecl.h"
 
+/* Offline and online placements for the selected scenario. */
+char D_0070BFB0[] = "data/rom/scene/em_set/sgl_e%03d.emd";
+char D_0070BFE0[] = "data/rom/scene/em_set/e%03d.emd";
+
 /* An enemy in the list file (em_set/e%03d.emd). */
 typedef struct {
     u8 unk0[2];
@@ -107,8 +111,6 @@ extern s8 D_00720030[0x80];         /* each room's number of slots */
 extern s16 D_006F5EC0[][4][8];      /* hit points by type, difficulty and index */
 extern s16 D_006F4F40[][4][8];
 extern u8 D_0023AFD0[];
-extern char D_0070BFB0[];           /* "data/rom/scene/em_set/sgl_e%03d.emd" */
-extern char D_0070BFE0[];           /* "data/rom/scene/em_set/e%03d.emd" */
 extern s8 D_0048C01E[];
 
 s32 sprintf(char *buf, const char *fmt, ...);

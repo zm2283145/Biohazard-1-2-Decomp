@@ -781,7 +781,7 @@ Drafts that do not match the game yet: `select_admitted_response_motion_avoiding
 | `Effect_SpawnThreeAtSpot` | Makes three effects at a spot: ids 60 and 61 at the spot turned by a yaw, and id 62 on the floor under a turned offset (it fades out); plays a sound when one ... |
 | `Effect_RunOwnerParticleBursts` | Runs an effect's bursts of particles on its owner: one every 15 to 30 frames, and six or ten every frame, as the owner's flags ask; ends the effect when the ... |
 
-Drafts that do not match the game yet: `Job_AskThenRecoverPlayer`, `Job_AskThreeChoicesThenReply`.
+Drafts that do not match the game yet: `Job_AskThreeChoicesThenReply`.
 
 ### [not_sorted_yet_28_f2.c](not_sorted_yet_28_f2.c)
 

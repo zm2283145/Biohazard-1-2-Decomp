@@ -3,6 +3,11 @@
 
 #include "common.h"
 
+/* Char_FindAimTarget allows up to half a turn for each character. */
+u16 D_006E7810[8] = {
+    0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000, 0x8000,
+};
+
 /* Each weapon selects a hold style. The first eight columns cover raising,
    aiming at three heights, lowering and firing at three heights. The next
    two are turns. The last six include follow-up shots and item use. */

@@ -11,7 +11,9 @@
 s32 is_locally_controlled_actor(DrawObjFull *o);
 s16 Char_GetHeldWeaponKind(void *o);
 extern u8 D_006E5948[];
-extern u8 D_006DEC68[];
+
+/* Selector 5 takes the vibration pattern from the held weapon's category. */
+u8 D_006DEC68[] = { 6, 6, 6, 7, 6, 7, 8, 6, 8 };
 
 /* Authority actor's controller vibration: selector 3 by a value of the actor's (0xC8 and 0x2BC thresholds), 4 and 6
    to 8 fixed patterns, 5 from the held weapon's table.

@@ -1,5 +1,5 @@
 {
-  "inputs": "a95f9376c562d5a073e4a87ab8564f6d6590ae22d4fbbdbb328e9335713ef599",
+  "inputs": "794c16b5a573e0b4fbfc8e9370bad916159c3cca28ceb84182dc00f2da042a5b",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "59b09a0511db1eb441eed5828a24654c03cd0e0b4b9b8862d97ad8eed9725a1c",
-    "audit": "850092fb0517c1b6ee26b064ef1bd0a71f8add818ecbd84251a22a130fc2877d",
+    "report": "580a3f86b17fece665d7d0fc1232abe02fbdc58594697a85dd91edda105a8db1",
+    "audit": "2eeca1b747ffc512b53fa940b24bb4a396bc33ea8ed2c753c20ef7c2cdd5545d",
     "tables": {
       "main": [
         {
@@ -39214,25 +39214,25 @@
           "size": 48
         },
         {
-          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "source": "src/game/enemies/scissortail/probes.c",
           "section": ".data",
           "address": 7202544,
           "size": 12
         },
         {
-          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "source": "src/game/enemies/scissortail/probes.c",
           "section": ".data",
           "address": 7202560,
           "size": 12
         },
         {
-          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "source": "src/game/enemies/scissortail/probes.c",
           "section": ".data",
           "address": 7202576,
           "size": 12
         },
         {
-          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "source": "src/game/enemies/scissortail/probes.c",
           "section": ".data",
           "address": 7202592,
           "size": 12
@@ -39379,6 +39379,18 @@
           "source": "src/game/player/ground_vectors.c",
           "section": ".data",
           "address": 7203928,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/player_31_f1.c",
+          "section": ".data",
+          "address": 7203944,
+          "size": 9
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7203960,
           "size": 12
         },
         {
@@ -41606,6 +41618,12 @@
           "section": ".data",
           "address": 7239664,
           "size": 32
+        },
+        {
+          "source": "src/game/weapons/weapon_motion_tables_f1.c",
+          "section": ".data",
+          "address": 7239696,
+          "size": 16
         },
         {
           "source": "src/game/player/player_param_tables_f1.c",
@@ -44224,22 +44242,52 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/type_58/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7332816,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/type_58/hit_shapes_f1.c",
           "section": ".data",
           "address": 7332880,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/type_58/hit_shapes_f1.c",
           "section": ".data",
           "address": 7332928,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
+          "source": "src/game/enemies/type_58/hit_shapes_f1.c",
           "section": ".data",
           "address": 7332976,
           "size": 40
+        },
+        {
+          "source": "src/game/enemies/type_58/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7333016,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_58/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7333032,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_58/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7333048,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_58/hit_shapes_f1.c",
+          "section": ".data",
+          "address": 7333064,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -44506,10 +44554,10 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f1.c",
+          "source": "src/menus/inventory_map_and_files/item_msg_step_background.c",
           "section": ".data",
           "address": 7338080,
-          "size": 68
+          "size": 144
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -44536,10 +44584,10 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f1.c",
+          "source": "src/menus/inventory_map_and_files/item_msg_step_background.c",
           "section": ".data",
           "address": 7338816,
-          "size": 48
+          "size": 36
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -46639,6 +46687,18 @@
           "section": ".data",
           "address": 7388976,
           "size": 128
+        },
+        {
+          "source": "src/game/enemies/placement/placement_enemy_list.c",
+          "section": ".data",
+          "address": 7389104,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/placement/placement_enemy_list.c",
+          "section": ".data",
+          "address": 7389152,
+          "size": 32
         },
         {
           "name": "dispatch_actor_eight_command_states_and_run_common_post_steps_candidate",
@@ -49663,6 +49723,18 @@
           "section": ".data",
           "address": 7396080,
           "size": 24
+        },
+        {
+          "source": "src/menus/inventory_map_and_files/files_and_map_13_f1.c",
+          "section": ".data",
+          "address": 7396104,
+          "size": 14
+        },
+        {
+          "source": "src/menus/inventory_map_and_files/files_and_map_13_f1.c",
+          "section": ".data",
+          "address": 7396120,
+          "size": 15
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
@@ -80503,7 +80575,7 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "73e2a8ecc36d53f2f8ed683b8f5846d42b574c98a0a0d47215b904bea36757f4",
+    "report": "267a11bdcd9a11435561aa73a1b87ef12e02ac8de9f6a4e8b191f6c6e9eeecf4",
     "audit": "f8752b164f158c21748661e4017754904ca69fbee118ee311c8a242e313bbc3c",
     "tables": {
       "main": [
@@ -119013,6 +119085,468 @@
           "size": 64
         },
         {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398272,
+          "size": 2
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398280,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398288,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398296,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398304,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398312,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398320,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398328,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398336,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398344,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398352,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398360,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398368,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398376,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398384,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398392,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398400,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398408,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398416,
+          "size": 2
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398420,
+          "size": 2
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398424,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398432,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398440,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398448,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398456,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398464,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398472,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398480,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398488,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398496,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398504,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398512,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398520,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398528,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398536,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398544,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398552,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398560,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398568,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398576,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398584,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398592,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398600,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398608,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398616,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398624,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398632,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398640,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398648,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398656,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398664,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398672,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398680,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398688,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398696,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398704,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398712,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398720,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398728,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398736,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398744,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398752,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398760,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398768,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398776,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398784,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398792,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398800,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398808,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398816,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398824,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398832,
+          "size": 8
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398840,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398848,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398856,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398864,
+          "size": 5
+        },
+        {
+          "source": "src/engine/starting_up/room_links_f2.c",
+          "section": ".sdata",
+          "address": 2398872,
+          "size": 5
+        },
+        {
           "source": "libraries/cri/sofdec/cri_sdk_tables_f2.c",
           "section": ".data",
           "address": 2399120,
@@ -128814,19 +129348,37 @@
           "size": 56
         },
         {
-          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "source": "src/game/enemies/scissortail/step_tables_f2.c",
+          "section": ".data",
+          "address": 7468840,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/step_tables_f2.c",
+          "section": ".data",
+          "address": 7468856,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
           "section": ".data",
           "address": 7468872,
           "size": 12
         },
         {
-          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "source": "src/game/enemies/scissortail/probes.c",
           "section": ".data",
           "address": 7468888,
           "size": 12
         },
         {
-          "source": "src/menus/in_game/game_extra_tables_f2.c",
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7468904,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
           "section": ".data",
           "address": 7468920,
           "size": 12
@@ -128943,6 +129495,12 @@
           "source": "src/game/player/ground_vectors.c",
           "section": ".data",
           "address": 7469848,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7469864,
           "size": 12
         },
         {
@@ -130788,6 +131346,18 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7497672,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7497688,
+          "size": 13
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7497712,
@@ -131010,6 +131580,12 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498752,
+          "size": 24
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f2.c",
           "section": ".data",
           "address": 7498784,
@@ -131031,6 +131607,12 @@
           "source": "src/game/enemies/zombie/step_offsets.c",
           "section": ".data",
           "address": 7498856,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498872,
           "size": 12
         },
         {
@@ -134268,10 +134850,10 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f2.c",
+          "source": "src/menus/inventory_map_and_files/item_msg_step_background.c",
           "section": ".data",
           "address": 7603824,
-          "size": 68
+          "size": 144
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -134298,10 +134880,10 @@
           "size": 48
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f2.c",
+          "source": "src/menus/inventory_map_and_files/item_msg_step_background.c",
           "section": ".data",
           "address": 7604560,
-          "size": 48
+          "size": 36
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -136448,6 +137030,12 @@
         },
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
+          "section": ".sdata",
+          "address": 7674008,
+          "size": 3
+        },
+        {
+          "source": "src/menus/in_game/game_const_tables_f2.c",
           "section": ".data",
           "address": 7674016,
           "size": 32
@@ -136901,6 +137489,12 @@
           "section": ".data",
           "address": 7677376,
           "size": 24
+        },
+        {
+          "source": "src/menus/in_game/game_const_tables_f2.c",
+          "section": ".sdata",
+          "address": 7677400,
+          "size": 3
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -137572,6 +138166,12 @@
         {
           "source": "src/menus/in_game/game_const_tables_f2.c",
           "section": ".data",
+          "address": 7682408,
+          "size": 10
+        },
+        {
+          "source": "src/menus/in_game/game_const_tables_f2.c",
+          "section": ".data",
           "address": 7682432,
           "size": 32
         },
@@ -137641,6 +138241,12 @@
           "size": 24
         },
         {
+          "source": "src/game/rooms/objects/objects_11_f2.c",
+          "section": ".data",
+          "address": 7682920,
+          "size": 10
+        },
+        {
           "source": "src/menus/in_game/game_const_tables_f2.c",
           "section": ".data",
           "address": 7682944,
@@ -137665,13 +138271,13 @@
           "size": 128
         },
         {
-          "source": "src/menus/in_game/game_const_tables_f2.c",
+          "source": "src/game/enemies/placement/placement_enemy_list.c",
           "section": ".data",
           "address": 7683184,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_const_tables_f2.c",
+          "source": "src/game/enemies/placement/placement_enemy_list.c",
           "section": ".data",
           "address": 7683232,
           "size": 32

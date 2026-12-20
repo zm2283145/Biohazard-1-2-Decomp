@@ -68,7 +68,7 @@ typedef struct {
 
 extern char D_00753B38[];
 extern char D_00753B50[];
-extern char D_00753B68[];
+char D_00753B68[] = "r%03d.sto";
 void func_00688840(void);
 RoomObjView *func_00688890(u8 room, u8 unk2);
 
