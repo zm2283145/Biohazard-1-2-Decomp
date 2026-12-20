@@ -235,10 +235,12 @@ typedef struct Enemy {
     s8 f2_unkB1E;                    /* 0xB1E */
     u8 f2_unkB1F;                    /* 0xB1F */
     u8 unk_B20[21];
+#elif defined(VERSION_F1_PAL)
+    u8 unk_B1C[1 + 0x18];            /* SLES_515.89 moves the File 1 fields after 0xB1C by 0x18 */
 #else
     u8 unk_B1C[1];
 #endif
-    u8 foundIndex;                   /* 0xB1D / 0xB35: a target it was offered this frame: number */
+    u8 foundIndex;                  /* 0xB1D / 0xB35: a target it was offered this frame: number */
     u8 grabAnswer;                   /* 0xB1E / 0xB36: (holding a player) how the player's struggle goes */
     u8 hitWhere;                     /* 0xB1F / 0xB37: 8: where the hit landed (the name is a guess) */
     u8 unkB20[0x4];
@@ -512,7 +514,11 @@ typedef struct Enemy {
     u8 unkD7C;
 #endif
     u8 unkD7D;                       /* 0xD7D / 0xD95: it stands in water (floor kind 0x81) */
+#ifdef VERSION_F1_PAL
+    u8 unkD7E[0x12 + 0x8];           /* SLES_515.89 steps through gEnemyPool by 0xDB0 */
+#else
     u8 unkD7E[VER(0x12, 0x1A)];
+#endif
         };
         /* <old names>: the old struct, until no file uses its names (old_names/thing.h) */
         struct {
@@ -527,7 +533,12 @@ typedef struct Enemy {
 /* </old names> */
 
 SIZE_CHECK(EnemySet, 0x60);
+#ifdef VERSION_F1_PAL
+SIZE_CHECK(Enemy, 0xDB0);
+OFFSET_CHECK(Enemy, sceneFlag, 0xBC1);
+#else
 SIZE_CHECK(Enemy, VER(0xD90, 0xDB0));
+#endif
 
 typedef struct {
     u8 pad0[VER(0xC32, 0xC50)];

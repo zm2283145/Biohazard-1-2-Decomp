@@ -173,7 +173,9 @@ agree with the Japanese layout for that game, including File #2’s larger optio
 This check can verify a relocation in code. It earns no data credit.
 
 File 1 PAL uses a later layout for some actors. For example, the zone check reads the
-enemy scene flag at offset 0xBC1 instead of 0xBA9. For shared gameplay files the verifier
+enemy scene flag at offset 0xBC1 instead of 0xBA9. With `VERSION_F1_PAL`, `include/enemy.h`
+moves every File 1 enemy field after 0xB1C by 0x18 and pads the record to 0xDB0, the
+stride of the PAL enemy pool. For shared gameplay files the verifier
 also tests the same functions compiled with File #2’s layout. It uses one object per file
 and keeps the later layout only when it adds a placement and preserves every previous
 placement, size and reference in that file. Every credited function must already match
@@ -184,7 +186,14 @@ per character. Relative to Japan, the character ID and status move by 0x18 and t
 hand by 0x10. The verifier tries this layout (`VERSION_F1_PAL`) on every File 1 gameplay
 file, and `region_objects.py` uses it in the PAL rebuild of the other modules, such as the
 computer partner's code in SINGLE.BIN. Both views of the player structure have
-compile-time offset checks. The same whole-file placement rules apply, and the NPC layout stays unchanged.
+compile-time offset checks. The same whole-file placement rules apply. The NPCs share the
+player's fields and move with them: the PAL NPC pool advances by 0x1180 and keeps `held`
+at 0xFC4.
+
+Some File 1 code reaches enemy fields through `VER(f1, f2)` offsets instead of the record.
+For PAL File 1 the verifier also builds each such file with `PAL_ENEMY_VER`, which moves
+every `VER` value between 0xB1C and 0xD90 by 0x18. A file keeps this third build only
+under the same whole-file rule.
 
 Both tools accept individual release IDs. Without arguments, `us_gameplay.py` builds the
 three US versions and `region_objects.py` checks all five regional versions.

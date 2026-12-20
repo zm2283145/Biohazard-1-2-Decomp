@@ -89,7 +89,7 @@ class Function:
     jp_address: int = 0
 
 
-def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=()):
+def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_enemy_ver=False):
     if pal_sources and game != "f2":
         raise ValueError("the PAL source overrides are specific to File 2")
     if pal_actors and game != "f1":
@@ -107,9 +107,13 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=()):
 
     compilers = ROOT / "tools/compilers"
     output = ROOT / "build/pal" / game if pal_actors or pal_sources else OUT / game
+    if pal_enemy_ver:
+        output = output.with_name(game + "_ver")
     output.mkdir(parents=True, exist_ok=True)
     for source, names in sorted(files.items()):
         if pal_sources and source not in pal_sources:
+            continue
+        if pal_enemy_ver and "VER(" not in (ROOT / source).read_text():
             continue
         cc, flags = build.compiler_for(ROOT / source, game)
         # The regional overlays use absolute loads for small globals that the JP
@@ -118,7 +122,7 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=()):
             flags += " -sdatathreshold 0"
         flags += regional_flags(source)
         if pal_actors:
-            flags += " -DVERSION_F1_PAL"
+            flags += " -DVERSION_F1_PAL" + (" -DPAL_ENEMY_VER" if pal_enemy_ver else "")
         elif pal_sources:
             flags += " -DVERSION_F2_PAL"
         exe = compilers / cc / "mwccps2.exe"
@@ -126,6 +130,8 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=()):
         raw = obj.with_suffix(".raw.o")
         result = build.run_mwcc(compilers, cc, exe, flags, [f"-DVERSION_{game.upper()}"],
                                 raw, source, dict(os.environ, MWCIncludes="."))
+        if result.returncode and pal_enemy_ver:
+            continue  # VER() of something that is not a number: no such variant
         if result.returncode:
             raise SystemExit(source + "\n" + result.stdout + result.stderr)
         mwo_sections.rename(raw, obj)
@@ -979,12 +985,12 @@ def pal_layouts(early, late):
     return added - conflicts
 
 
-def file1_pal(functions, later, actors, overlay, base, size):
+def file1_pal(functions, later, actors, overlay, base, size, enemy_ver=()):
     # SLES_515.89 uses the later layout in parts of GAME.BIN (e.g. Enemy.sceneFlag at 0xBC1).
     # Try only the very same C functions already verified in File 1. Never mix objects within
     # a file. Recheck all placements together before corroborating relocations and linking.
     eligible = {(f.source, f.name) for f in functions}
-    for variants in (later, actors):
+    for variants in (later, actors, enemy_ver):
         shared = [f for f in variants if (f.source, f.name) in eligible]
         chosen = pal_layouts(find_placements(functions, overlay, base, size),
                              find_placements(shared, overlay, base, size))
@@ -1046,7 +1052,7 @@ def private_constants(placements, game, data_start, data_end, directory):
     return result
 
 
-def verify(version, functions, inputs, later=(), actors=()):
+def verify(version, functions, inputs, later=(), actors=(), enemy_ver=()):
     spec = VERSIONS[version]
     directory = ROOT / "build" / spec["region"].lower() / version
     directory.mkdir(parents=True, exist_ok=True)
@@ -1061,7 +1067,7 @@ def verify(version, functions, inputs, later=(), actors=()):
         raise ValueError(f"{version}: unsupported gameplay overlay")
     base = load + 64
     if version == "SLES_515.89":
-        functions = file1_pal(functions, later, actors, overlay, base, size)
+        functions = file1_pal(functions, later, actors, overlay, base, size, enemy_ver)
     placements = find_placements(functions, overlay, base, size, spec["game"])
     placements = private_constants(placements, spec["game"], base + size, base + size + data, directory)
     us_main = loaded_sections(version)["main"]
@@ -1121,7 +1127,8 @@ def main():
         functions = compiled[VERSIONS[version]["game"]]
         if version == "SLES_515.89":
             actors = list(compile_gameplay("f1", manifest, pal_actors=True))
-            verify(version, functions, inputs, compiled["f2"], actors)
+            enemy_ver = list(compile_gameplay("f1", manifest, pal_actors=True, pal_enemy_ver=True))
+            verify(version, functions, inputs, compiled["f2"], actors, enemy_ver)
         elif version == "SLES_533.19":
             verify(version, file2_pal(functions, manifest), inputs)
         else:

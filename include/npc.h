@@ -11,7 +11,11 @@ typedef struct Npc {
     union {
         struct {
 #include "actor_fields.h"
+#ifdef VERSION_F1_PAL
+#define PAL_CHARACTER
+#endif
 #include "person_fields.h"
+#undef PAL_CHARACTER
     u8 unk_DA2[6];
     u8 unkDA8;                       /* 0xDA8 / 0xDAC */
     u8 unkDA9[VER(0xAF, 0xBB)];
@@ -99,6 +103,12 @@ typedef struct Npc {
 #undef ACTOR
 #undef ACTOR_MODEL
 
+#ifdef VERSION_F1_PAL
+/* SLES_515.89 steps through the NPC pool by 0x1180 and reads held at 0xFC4. */
+SIZE_CHECK(Npc, 0x1180);
+OFFSET_CHECK(Npc, held, 0xFC4);
+#else
 SIZE_CHECK(Npc, VER(0x1170, 0x1180));
+#endif
 
 #endif

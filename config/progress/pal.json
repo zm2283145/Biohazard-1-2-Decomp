@@ -1,7 +1,7 @@
 {
-  "inputs": "b231c588fad1b939c739047dd629a5f5a2267cdabb2d4c06ba3440293bdc5d29",
+  "inputs": "c673066cd2984f529c6a602d1cc2dd61e0a0d3ad76a5474cc2bdac38a4f06e0e",
   "tools": {
-    "us_gameplay.py": "d8785f0da7ea984a54bcb1b40eb083e2f798cc7208ea4a594811243b2f1132d9",
+    "us_gameplay.py": "223bdcd942deb64a26978d2ae38f7738cee97d1d5944bf3e8060a82f136aea07",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5423168,
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
-    "audit": "50d9a240bb7c2a3d97367ca881a943241c1800040ee1a11cac8f36cccb00f971",
-    "objects": "3d15fc26ccc5bb37e54f479f31637f6ff638642f1d05ed0606b207023838d8f8",
-    "report": "e8ff19c313d3a4b14306f135268ee320d27cf36288d125ead5dba0f86f3e2b2c",
+    "audit": "396e2fd29772fc5f593c050cbb05c462cc147ab62cd7386c1efcea02ddf62119",
+    "objects": "34cb76c16b6c8652627b3d7041f6b466e2478cd51bba53c44c361e1355f12cd3",
+    "report": "dd223281a282989be9c53e0702c2700ce256590467b104177416e10b72233dfa",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -64,6 +64,11 @@
         "size": 24
       },
       {
+        "name": "tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate",
+        "address": 7293120,
+        "size": 36
+      },
+      {
         "name": "RoomCam_SetUp",
         "address": 7293280,
         "size": 40
@@ -77,6 +82,26 @@
         "name": "Leechman_GrabMotion19",
         "address": 7293760,
         "size": 24
+      },
+      {
+        "name": "Leechman_SetStepTimers",
+        "address": 7293792,
+        "size": 32
+      },
+      {
+        "name": "Char_NoteMotionSource",
+        "address": 7293968,
+        "size": 60
+      },
+      {
+        "name": "Char_GetMotionSet",
+        "address": 7294032,
+        "size": 60
+      },
+      {
+        "name": "func_005B7E40",
+        "address": 7294560,
+        "size": 36
       },
       {
         "name": "test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate",
@@ -159,9 +184,39 @@
         "size": 24
       },
       {
+        "name": "Dog_LieDownAndTwitch",
+        "address": 7297040,
+        "size": 24
+      },
+      {
+        "name": "Dog_StartStepTimers",
+        "address": 7297072,
+        "size": 52
+      },
+      {
+        "name": "Type30_LeapAtTarget",
+        "address": 7297232,
+        "size": 24
+      },
+      {
         "name": "Enemy30_SetStepTimers",
         "address": 7297264,
         "size": 32
+      },
+      {
+        "name": "Licker_PickIdleStep",
+        "address": 7297536,
+        "size": 24
+      },
+      {
+        "name": "Licker_SetStepTimers",
+        "address": 7297568,
+        "size": 80
+      },
+      {
+        "name": "Npc_FindWantedTarget",
+        "address": 7297792,
+        "size": 44
       },
       {
         "name": "route_related_actor_release",
@@ -182,6 +237,11 @@
         "name": "actor_action_two_state17_frame40",
         "address": 7298192,
         "size": 24
+      },
+      {
+        "name": "Scissortail_SetStepTimers",
+        "address": 7299056,
+        "size": 76
       },
       {
         "name": "Char_Recover",
@@ -219,6 +279,16 @@
         "size": 28
       },
       {
+        "name": "pack_actor_transition_selector_message_and_update_local_record_mirror_candidate",
+        "address": 7300400,
+        "size": 32
+      },
+      {
+        "name": "apply_auxiliary_actor_descriptor",
+        "address": 7300432,
+        "size": 36
+      },
+      {
         "name": "Scr_IfItemCount",
         "address": 7300480,
         "size": 24
@@ -239,6 +309,36 @@
         "size": 32
       },
       {
+        "name": "Zombie_LieDowned",
+        "address": 7300768,
+        "size": 28
+      },
+      {
+        "name": "Zombie_LieThenGetUp",
+        "address": 7300800,
+        "size": 28
+      },
+      {
+        "name": "Zombie_WaitForRelease",
+        "address": 7300832,
+        "size": 28
+      },
+      {
+        "name": "Zombie_SetFlagAndLeave",
+        "address": 7300864,
+        "size": 28
+      },
+      {
+        "name": "Zombie_RunMotionChain",
+        "address": 7300928,
+        "size": 28
+      },
+      {
+        "name": "Zombie_DropToFloor",
+        "address": 7300960,
+        "size": 32
+      },
+      {
         "name": "Zombie_ProbeBlockedZoneAhead",
         "address": 7301056,
         "size": 32
@@ -254,6 +354,16 @@
         "size": 24
       },
       {
+        "name": "GiantSpider_CheckSavedPose",
+        "address": 7302480,
+        "size": 24
+      },
+      {
+        "name": "Thanatos_StepDoorBreakthrough",
+        "address": 7308352,
+        "size": 28
+      },
+      {
         "name": "append_sprite_blend_state",
         "address": 7308928,
         "size": 24
@@ -265,7 +375,7 @@
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
     "audit": "6a22105dd8dd67e02ed4c0d8dac61dae62c3713bbe3f8ca40ccc305b63e886c6",
-    "objects": "e918c25fe718f9fe1a4ee7d20b6cab4958615ba43028017d53ac8bacaf3ac5c2",
+    "objects": "8a667befe05ad234e88009a483b197965255398933fc6ef0b78d6b844f1f5340",
     "report": "d7eeab0ddaa9e5906b79b2a42ee485ab8162aa594681fceee67b46f2c9c4f295",
     "tables": [
       {
