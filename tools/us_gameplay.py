@@ -751,7 +751,7 @@ def bss_brackets(game, jp_main, us_main, uses, symbols, span=0x100):
             yield name, target
 
 
-def retail_evidence(game, overlay, load, size, uses, us_main=None):
+def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None):
     """Find independent addresses for unlinked calls and tables. No donor bytes enter the link."""
     spec = build.VERSIONS[game]
     elf = spec["elf"]
@@ -870,9 +870,14 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None):
 
     if us_main is not None:
         staged = bytematch.staged_rows(ROOT / "config/progress" / (elf + ".csv"), game)
-        every = {r["name"]: r for module in ("main", "game") for r in staged[module]}
-        jp_images = {"game": (jload + 64, jp_text, jp[64 + jsize:]), "main": loaded_sections(elf)["main"]}
+        jp_loaded = loaded_sections(elf)
+        jp_images = {"game": (jload + 64, jp_text, jp[64 + jsize:]), "main": jp_loaded["main"]}
         us_images = {"game": (load + 64, us_text, overlay[64 + size:]), "main": us_main}
+        # Gameplay also calls into the overlays loaded beside it (submain, single).
+        for module, image in (us_more or {}).items():
+            if module in jp_loaded and module in staged:
+                jp_images[module], us_images[module] = jp_loaded[module], image
+        every = {r["name"]: r for module in jp_images for r in staged[module]}
         yield from fingerprints(game, jp_images, us_images, uses, symbols, every, starts)
         yield from bss_brackets(game, jp_images["main"], us_main, uses, symbols)
         yield from data_brackets(game, jp_images, us_images, uses, symbols)
@@ -1275,7 +1280,9 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=()):
     placements = find_placements(functions, overlay, base, size, spec["game"])
     placements = private_constants(placements, spec["game"], base + size, base + size + data, directory)
     us_main = loaded_sections(version)["main"]
-    evidence = partial(retail_evidence, spec["game"], overlay, load, size, us_main=us_main)
+    loaded = loaded_sections(version)
+    us_more = {m: loaded[m] for m in ("submain", "single") if m in loaded}
+    evidence = partial(retail_evidence, spec["game"], overlay, load, size, us_main=us_main, us_more=us_more)
     selected = list(corroborate(placements, evidence))
     # A static helper cannot resolve to a linker-script symbol. If a helper
     # remains in retail, retain the callers that require its original object too.

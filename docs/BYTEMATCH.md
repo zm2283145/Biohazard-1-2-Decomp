@@ -138,6 +138,8 @@ Japanese image and once in the regional one, at exactly the referenced address. 
 and fills are skipped. A function needs its whole shape, ignoring jump and address bits, to
 be unique in its module on both discs, or a unique head of at least 32 bytes at an entry
 point. Code with no function row, such as undecompiled library code, uses the head check.
+For the gameplay overlay, the images checked are the overlay, the main executable and the
+two overlays loaded beside it, `submain` and `single`.
 Borrowed library code (`*.lib.txt`) is looked up under its `lib__` names. These checks give
 an address only and earn no credit.
 
