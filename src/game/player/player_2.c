@@ -61,6 +61,9 @@ s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
 void Char_StartMotion(DrawObjFull *o, s16 id, f32 start, f32 blend);
 void or_primary_animation_track_flags_82(DrawObjFull *o);
 void InteractionJob_FinishForPlayer(DrawObjFull *o);
+#ifdef VERSION_F2
+void func_00590380(DrawObjFull *o); /* File 2's InteractionJob_FinishForPlayer */
+#endif
 void func_00558440(DrawObjFull *o);
 void func_00590380(DrawObjFull *o);
 /* The character index, as a row number. */
@@ -677,10 +680,10 @@ void delay_action3d_motion(DrawObjFull *o) {
 }
 
 /* Plays motion D_006D5988 without a shadow, completes the event job's request and stands.
-   File 1 only. */
+   Both games. */
 void play_ba0_flagged_action30(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
-    o->status |= 0x800000;
+    o->status |= VER(0x800000, 0x2000);   /* File 2 moved this bit */
     o->flags |= 0x40;
     o->unk31[1] = 0xFF;
     o->castsShadow = 0;
@@ -707,7 +710,7 @@ void play_ba0_flagged_action30(DrawObjFull *o) {
         }
         break;
     case 3:
-        InteractionJob_FinishForPlayer(o);
+        VER(InteractionJob_FinishForPlayer, func_00590380)(o);
         o->motionKind = 0;
         o->unk548 &= ~1;
         o->act[0] = 1;

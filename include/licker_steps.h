@@ -103,7 +103,7 @@ void Licker_GlideToSavedPointStep(ActorD *a);
 
 /* Attacks. */
 void Licker_MeleeAttackStep(ActorD *a);
-void Licker_PounceStep(ActorD *a);
+void Licker_PounceStep(Thing *t);
 void func_005FA7B0(ActorD *a);
 
 /* After a hit. */

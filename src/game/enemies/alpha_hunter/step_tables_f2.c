@@ -70,7 +70,7 @@ ActorDStep jtbl_0071CF50[5] = {
 ActorDStep jtbl_0071CF70[7] = {
     AlphaHunter_HideF2,
     AlphaHunter_HideF2,
-    AlphaHunter_AppearAfterDelay,
+    (ActorDStep)AlphaHunter_AppearAfterDelay,
     (ActorDStep)AlphaHunter_WaitForEventFlag,
     func_005EE380,
     func_005EE6E0,

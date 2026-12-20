@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,266 functions are unfinished: 691 in File 1 and 1,575 in File 2.** 547 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,259 functions are unfinished: 691 in File 1 and 1,568 in File 2.** 547 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -21,7 +21,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Game: not sorted yet | [94](unfinished/file1.md#game-not-sorted-yet) | [210](unfinished/file2.md#game-not-sorted-yet) | 46 | 844 | 25% |
 | Game: other characters | [1](unfinished/file1.md#game-other-characters) | [17](unfinished/file2.md#game-other-characters) | 4 | 230 | 23% |
 | Game: partner ai | [8](unfinished/file1.md#game-partner-ai) | [16](unfinished/file2.md#game-partner-ai) | 22 | 289 | 43% |
-| Game: player | [99](unfinished/file1.md#game-player) | [454](unfinished/file2.md#game-player) | 65 | 1,366 | 16% |
+| Game: player | [99](unfinished/file1.md#game-player) | [447](unfinished/file2.md#game-player) | 65 | 1,366 | 16% |
 | Game: rooms | [19](unfinished/file1.md#game-rooms) | [50](unfinished/file2.md#game-rooms) | 30 | 274 | 18% |
 | Game: scripts | [13](unfinished/file1.md#game-scripts) | [67](unfinished/file2.md#game-scripts) | 11 | 491 | 24% |
 | Game: sound | 0 | [15](unfinished/file2.md#game-sound) | 0 | 40 | 8% |

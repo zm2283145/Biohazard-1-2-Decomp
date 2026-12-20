@@ -464,7 +464,7 @@ address,size,name,source
 0x5d6f10,20,TimedText_ShowMode0WithPriority,src/game/game_flow/flags_and_messages/timed_text_shortcuts.c
 0x5d6f30,288,,
 0x5d7050,80,,
-0x5d70a0,128,,
+0x5d70a0,120,Player_StartYawModelTask,src/game/game_flow/flags_and_messages/model_pose_tasks.c
 0x5d7120,128,,
 0x5d71a0,60,EvFlag_Set,src/game/game_flow/flags_and_messages/event_flags.c
 0x5d71e0,64,EvFlag_Clear,src/game/game_flow/flags_and_messages/event_flags.c
@@ -782,7 +782,7 @@ address,size,name,source
 0x5f0f60,1264,,
 0x5f1450,480,,
 0x5f1630,256,,
-0x5f1730,400,,
+0x5f1730,388,play_ba0_flagged_action30,src/game/player/player_2.c
 0x5f18c0,352,,
 0x5f1a20,256,,
 0x5f1b20,352,,
@@ -2676,13 +2676,13 @@ address,size,name,source
 0x6a06f0,112,end_actor_phase4_when_f80_bit10_released_candidate,src/game/player/push_and_scripted/push_and_scripted.c
 0x6a0760,60,func_00605220,src/game/player/push_and_scripted/push_and_scripted_9_f2.c
 0x6a07a0,212,func_00605260,src/game/player/push_and_scripted/push_and_scripted_9_f2.c
-0x6a0880,592,,
+0x6a0880,588,align_actor_then_play_descriptor2d3,src/game/player/push_and_scripted/push_and_scripted.c
 0x6a0ad0,656,,
 0x6a0d60,272,,
-0x6a0e70,576,,
-0x6a10b0,400,,
-0x6a1240,352,,
-0x6a13a0,640,,
+0x6a0e70,572,play_resource_release_descriptors2d7_26e,src/game/player/push_and_scripted/push_and_scripted.c
+0x6a10b0,388,play_descriptor_2d6_with_task,src/game/player/push_and_scripted/push_and_scripted_f2.c
+0x6a1240,352,snap_saved_target_and_loop_descriptor2d4,src/game/player/push_and_scripted/push_and_scripted.c
+0x6a13a0,640,delay_resource_release,src/game/player/push_and_scripted/push_and_scripted.c
 0x6a1620,688,,
 0x6a18d0,232,func_00606390,src/game/player/push_and_scripted/push_and_scripted_9_f2.c
 0x6a19c0,392,steer_by_state_75_76,src/game/player/push_and_scripted/push_and_scripted_f2.c
@@ -2692,7 +2692,7 @@ address,size,name,source
 0x6a1f30,352,play_descriptor_2e1_then_return,src/game/player/push_and_scripted/push_and_scripted_f2.c
 0x6a2090,340,play_descriptor2e3_turn_half_circle,src/game/player/push_and_scripted/push_and_scripted_f2.c
 0x6a21f0,400,,
-0x6a2380,528,,
+0x6a2380,528,play_descriptors39c_39e_clear_mask2,src/game/player/push_and_scripted/push_and_scripted.c
 0x6a2590,240,,
 0x6a2680,464,,
 0x6a2850,816,,
@@ -2709,7 +2709,7 @@ address,size,name,source
 0x6a4a80,900,Char_StepReleasePair,src/game/player/push_and_scripted/push_and_scripted.c
 0x6a4e10,1648,,
 0x6a5480,784,,
-0x6a5790,496,,
+0x6a5790,496,validate_room_object,src/game/player/push_and_scripted/push_and_scripted.c
 0x6a5980,560,,
 0x6a5bb0,784,,
 0x6a5ec0,608,,

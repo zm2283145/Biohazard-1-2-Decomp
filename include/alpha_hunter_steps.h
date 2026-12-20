@@ -124,7 +124,7 @@ void func_005EDBF0(ActorD *a);
 
 /* Hidden. */
 void AlphaHunter_HideF2(ActorD *a);
-void AlphaHunter_AppearAfterDelay(ActorD *a);
+void AlphaHunter_AppearAfterDelay(Thing *t);
 void AlphaHunter_WaitForEventFlag(ActorM *a);
 void func_005EE380(ActorD *a);
 void func_005EE6E0(ActorD *a);

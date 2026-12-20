@@ -36,7 +36,7 @@ EnemyStep D_0071D880[16] = {
 ActorDStep jtbl_0071D8C0[4] = {
     Licker_MeleeAttackStep,
     (ActorDStep)Licker_ReachForTargetStep,
-    Licker_PounceStep,
+    (ActorDStep)Licker_PounceStep,
     func_005FA7B0,
 };
 

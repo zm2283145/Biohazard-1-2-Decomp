@@ -6287,7 +6287,7 @@ game,Char_AlignAction30ToGoal,0x55ca30,820,version,src/game/player/player_39_f2.
 game,func_0055CD70,0x55cd70,1256,original,,False,False,True
 game,delay_action3d_motion,0x55d260,468,shared,src/game/player/player_2.c,False,False,True
 game,func_0055D440,0x55d440,256,version,src/game/player/player_26_f2.c,False,False,True
-game,func_0055D540,0x55d540,388,original,,False,False,True
+game,play_ba0_flagged_action30,0x55d540,388,shared,src/game/player/player_2.c,False,False,True
 game,f2_func_0055D6D0,0x55d6d0,352,original,,False,False,True
 game,func_0055D830,0x55d830,256,version,src/game/player/player_26_f2.c,False,False,True
 game,func_0055D930,0x55d930,352,original,,False,False,True
@@ -8126,13 +8126,13 @@ game,func_00605170,0x605170,60,version,src/game/player/push_and_scripted/push_an
 game,end_actor_phase4_when_f80_bit10_released_candidate,0x6051b0,112,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_00605220,0x605220,60,version,src/game/player/push_and_scripted/push_and_scripted_9_f2.c,False,False,True
 game,func_00605260,0x605260,212,version,src/game/player/push_and_scripted/push_and_scripted_9_f2.c,False,False,True
-game,func_00605340,0x605340,588,original,,False,False,True
+game,align_actor_then_play_descriptor2d3,0x605340,588,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_00605590,0x605590,644,original,,False,False,True
 game,func_00605820,0x605820,268,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,False,False,True
-game,func_00605930,0x605930,572,original,,False,False,True
+game,play_resource_release_descriptors2d7_26e,0x605930,572,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,play_descriptor_2d6_with_task,0x605b70,388,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,True,False,True
-game,func_00605D00,0x605d00,352,original,,False,False,True
-game,func_00605E60,0x605e60,640,original,,False,False,True
+game,snap_saved_target_and_loop_descriptor2d4,0x605d00,352,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
+game,delay_resource_release,0x605e60,640,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_006060E0,0x6060e0,688,original,,False,False,True
 game,func_00606390,0x606390,232,version,src/game/player/push_and_scripted/push_and_scripted_9_f2.c,False,False,True
 game,steer_by_state_75_76,0x606480,392,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,False,False,True
@@ -8142,7 +8142,7 @@ game,play_descriptor_2dd_then_state_74,0x6068d0,280,version,src/game/player/push
 game,play_descriptor_2e1_then_return,0x6069f0,352,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,True,False,True
 game,play_descriptor2e3_turn_half_circle,0x606b50,340,version,src/game/player/push_and_scripted/push_and_scripted_f2.c,True,False,True
 game,func_00606CB0,0x606cb0,400,original,,False,False,True
-game,func_00606E40,0x606e40,528,original,,False,False,True
+game,play_descriptors39c_39e_clear_mask2,0x606e40,528,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_00607050,0x607050,228,version,src/game/player/push_and_scripted/push_and_scripted_11_f2.c,False,False,True
 game,func_00607140,0x607140,460,original,,False,False,True
 game,func_00607310,0x607310,812,original,,False,False,True
@@ -8159,7 +8159,7 @@ game,func_00608D70,0x608d70,1956,original,,False,False,True
 game,Char_StepReleasePair,0x609520,900,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_006098B0,0x6098b0,1644,original,,False,False,True
 game,func_00609F20,0x609f20,780,original,,False,False,True
-game,func_0060A230,0x60a230,496,original,,False,False,True
+game,validate_room_object,0x60a230,496,shared,src/game/player/push_and_scripted/push_and_scripted.c,False,False,True
 game,func_0060A420,0x60a420,560,original,,False,False,True
 game,func_0060A650,0x60a650,776,original,,False,False,True
 game,func_0060A960,0x60a960,608,original,,False,False,True

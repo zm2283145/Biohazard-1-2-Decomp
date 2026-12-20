@@ -326,7 +326,7 @@ address,size,name,source
 0x5a72d0,1264,,
 0x5a77c0,480,,
 0x5a79a0,256,,
-0x5a7aa0,400,,
+0x5a7aa0,388,play_ba0_flagged_action30,src/game/player/player_2.c
 0x5a7c30,352,,
 0x5a7d90,256,,
 0x5a7e90,352,,
@@ -2214,13 +2214,13 @@ address,size,name,source
 0x656210,112,end_actor_phase4_when_f80_bit10_released_candidate,src/game/player/push_and_scripted/push_and_scripted.c
 0x656280,60,func_00605220,src/game/player/push_and_scripted/push_and_scripted_9_f2.c
 0x6562c0,212,func_00605260,src/game/player/push_and_scripted/push_and_scripted_9_f2.c
-0x6563a0,592,,
+0x6563a0,588,align_actor_then_play_descriptor2d3,src/game/player/push_and_scripted/push_and_scripted.c
 0x6565f0,656,,
 0x656880,272,,
-0x656990,576,,
+0x656990,572,play_resource_release_descriptors2d7_26e,src/game/player/push_and_scripted/push_and_scripted.c
 0x656bd0,388,play_descriptor_2d6_with_task,src/game/player/push_and_scripted/push_and_scripted_f2.c
-0x656d60,352,,
-0x656ec0,640,,
+0x656d60,352,snap_saved_target_and_loop_descriptor2d4,src/game/player/push_and_scripted/push_and_scripted.c
+0x656ec0,640,delay_resource_release,src/game/player/push_and_scripted/push_and_scripted.c
 0x657140,688,,
 0x6573f0,232,func_00606390,src/game/player/push_and_scripted/push_and_scripted_9_f2.c
 0x6574e0,392,steer_by_state_75_76,src/game/player/push_and_scripted/push_and_scripted_f2.c
@@ -2230,7 +2230,7 @@ address,size,name,source
 0x657a50,352,play_descriptor_2e1_then_return,src/game/player/push_and_scripted/push_and_scripted_f2.c
 0x657bb0,340,play_descriptor2e3_turn_half_circle,src/game/player/push_and_scripted/push_and_scripted_f2.c
 0x657d10,400,,
-0x657ea0,528,,
+0x657ea0,528,play_descriptors39c_39e_clear_mask2,src/game/player/push_and_scripted/push_and_scripted.c
 0x6580b0,240,,
 0x6581a0,464,,
 0x658370,816,,
@@ -2247,7 +2247,7 @@ address,size,name,source
 0x65a5a0,900,Char_StepReleasePair,src/game/player/push_and_scripted/push_and_scripted.c
 0x65a930,1648,,
 0x65afa0,784,,
-0x65b2b0,496,,
+0x65b2b0,496,validate_room_object,src/game/player/push_and_scripted/push_and_scripted.c
 0x65b4a0,560,,
 0x65b6d0,784,,
 0x65b9e0,608,,

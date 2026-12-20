@@ -1,5 +1,5 @@
 {
-  "inputs": "5e1475ea5bd4352ce91e0e64b659b030e3e6b538b43fe62df2ca5c39ac8e5afd",
+  "inputs": "1add09dafdac4e480998b244fb6c0cbf2061d9e9f0e367eac283b72ed7cf50e4",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -81716,8 +81716,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "30bded8f4e21207e9014feaf226918cbd0d7e754ec57bd401468eeb6e2fc4a4b",
-    "audit": "2d59b1cb5dfdac982be597371effc5ab29cbfdb408b5dc8015d6722ec6e6a6c7",
+    "report": "a4b9116b8b35bf88357175bc027e3600b9ff53cef0debd28b077af739cbbca63",
+    "audit": "ab8bad5ad29391e7c408a7df72e1ca4c1e4deeba6e5201a8925156cae419d011",
     "tables": {
       "main": [
         {
@@ -127974,9 +127974,15 @@
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
+          "section": ".sdata",
           "address": 7436672,
-          "size": 16
+          "size": 8
+        },
+        {
+          "source": "src/menus/in_game/game_table_data_f2.c",
+          "section": ".sdata",
+          "address": 7436680,
+          "size": 8
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -130470,9 +130476,15 @@
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
+          "section": ".sdata",
           "address": 7462016,
-          "size": 16
+          "size": 8
+        },
+        {
+          "source": "src/menus/in_game/game_table_data_f2.c",
+          "section": ".sdata",
+          "address": 7462024,
+          "size": 8
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
