@@ -492,7 +492,7 @@ u32 D_006E3870[432] = {
     (u32)func_0066C200, (u32)func_0066C200, (u32)func_0066C200, (u32)func_0066C200, (u32)func_0066C200,
     (u32)func_0066C200, (u32)script_op_set_record32_flag1, (u32)script_op_clear_record32_flag1,
     (u32)script_op_object_create_default_adapter, (u32)script_op_object_release_and_notify,
-    (u32)script_op_object_action_adapter_6844c0, (u32)func_0066F2A0, (u32)func_0066F2C0,
+    (u32)script_op_object_action_adapter_6844c0, (u32)func_0066F2A0, (u32)Scr_RemapAbsentChars,
     (u32)script_op_insert_object_halfword_pair, (u32)script_op_remove_object_pairs_all_rows,
     (u32)script_op_remove_object_pairs_row, (u32)Scr_PlaceNpc, (u32)script_op_object_position_adapter,
     (u32)script_op_object_flags_40000000, (u32)script_op_object_flags_40000008,
@@ -799,7 +799,7 @@ u32 D_00708490[864] = {
     (u32)script_op_set_record32_flag1, 0x00010101U, (u32)script_op_clear_record32_flag1, 0x00010101U,
     (u32)script_op_object_create_default_adapter, 0x00010101U, (u32)script_op_object_release_and_notify,
     0x00010101U, (u32)script_op_object_action_adapter_6844c0, 0x00010101U, (u32)func_0066F2A0, 0x00010101U,
-    (u32)func_0066F2C0, 0x00010101U, (u32)script_op_insert_object_halfword_pair, 0x00010101U,
+    (u32)Scr_RemapAbsentChars, 0x00010101U, (u32)script_op_insert_object_halfword_pair, 0x00010101U,
     (u32)script_op_remove_object_pairs_all_rows, 0x00010101U, (u32)script_op_remove_object_pairs_row,
     0x00010101U, (u32)Scr_PlaceNpc, 0x00010101U, (u32)script_op_object_position_adapter, 0x00010101U,
     (u32)script_op_object_flags_40000000, 0x00010101U, (u32)script_op_object_flags_40000008, 0x00010101U,
@@ -1409,14 +1409,6 @@ u32 D_00751FA0[12] = {
 
 u32 D_00751FD0[8] = {
     0x005C7F8CU, 0x005C7FD8U, 0x005C7FF4U, 0x005C806CU, 0x005C80ECU, 0x005C81BCU, 0x00000000U, 0x00000000U,
-};
-
-u32 D_00752100[8] = {
-    0x005CBE90U, 0x005CBEB0U, 0x005CBED0U, 0x005CBEF0U, 0x005CBF10U, 0x005CBF30U, 0x00000000U, 0x00000000U,
-};
-
-u32 D_00752120[8] = {
-    0x005CC064U, 0x005CC078U, 0x005CC08CU, 0x005CC0A0U, 0x005CC0B4U, 0x005CC0C8U, 0x00000000U, 0x00000000U,
 };
 
 u32 D_007521C0[8] = {

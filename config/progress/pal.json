@@ -1,5 +1,5 @@
 {
-  "inputs": "d5d11746ae436d5b730d96f409e51e1e825ac38515450b283505de6af861eeeb",
+  "inputs": "6c7d96e73a68c4cf2002d00be009add97b2765007de85c47805d533fe6287fc5",
   "tools": {
     "us_gameplay.py": "a2b65a3ea4aca45bedc2913b0a49d88bb4977f7c550371fbdaf6dc0a415a2515",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -10,7 +10,7 @@
     "overlay_sha256": "d7c152924db054d536a8cc99eb14b840d7684ce81551873d3129954a0f14fe7d",
     "retail": "64e079f19372374d0c8ee2a5d8883683848e07c5",
     "audit": "2d092f27667d3775a1313d379d4b84f94494225a5a8d2e15535a9bd92007057f",
-    "objects": "3d959f83ac2d1ec5f39c73ad3440c379889830480f9af53d922d7d17cf1ae0b1",
+    "objects": "3aaa012b07e475556e5bd06f2e24f264d42fb214eaa0b0d18f38796fd326cf22",
     "report": "115ee98b6e04238d68af8827ca0057333bbf78a16b0b45dde482a2216777c456",
     "tables": [
       {
@@ -119,9 +119,9 @@
     "address": 5948224,
     "overlay_sha256": "14441b4259ba482d7362b3cf22cbdffaa93e374979c2ae2ac43616e0a0d2bbb6",
     "retail": "7d5b01f10108582d22d2ff74540f38bb7f3c7315",
-    "audit": "954998e995fce43e446a6ec9055621986be5d8a5498d93ad4f43158f6a46f43e",
-    "objects": "b0877a56df92414f0544829aa8a1fe865edf6a719f491af04791e52f011caf4a",
-    "report": "c83ce16668a465e58c1b4dd1b634bd81c69aa211e278a934d3c41d35935fe5bf",
+    "audit": "dc258542a44c8888702dcb9853d2a19018c673551ca617f9182342658b61ecb3",
+    "objects": "e159d856f51eddc0ba3fe77d295f0424766d9958bf2cd465612ed35c6b9cf6cc",
+    "report": "afe3f678266657134410d6f6c145dcdc70be48c1493ca4368a24c06bd9ca4a8e",
     "tables": [
       {
         "name": "func_007100D0",
@@ -211,6 +211,16 @@
       {
         "name": "TalkCond_Random",
         "address": 8137280,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin800",
+        "address": 8137312,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin",
+        "address": 8137344,
         "size": 24
       },
       {

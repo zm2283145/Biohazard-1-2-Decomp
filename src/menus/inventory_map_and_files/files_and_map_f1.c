@@ -393,28 +393,6 @@ void set_window_text_en(TextWindow *window, char *id) {
     strcpy(window->speaker, text);
 }
 
-/* Starts the stat notification for the local player or extends its time to 300 frames.
-   File 1 only. */
-void show_virus_meter(void) {
-    GameState *g = &gGame;
-
-    if (*(u8 *)0x3065A2 == 0 && g->unkBD == 0 && gOpenMenuPage[0] == 0) {
-        load_item_message_files(0);
-        if (g->unkB0 != 0) {
-            g->unkB2 = 0x12C;
-        } else {
-            g->unkB0 = 1;
-            g->unkB1 = 1;
-            g->unkB2 = 0x12C;
-            if (!(gPlayers[g->playerNo].status & 8)) {
-                play_bank_sound_default(9, 0);
-            }
-        }
-        reset_files_background_tint();
-        register_unique_render_callback_up(&Inventory_DrawVirusPercent);
-    }
-}
-
 /* Handles the item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0 on
    cancel and 1 otherwise.
    File 1 only. */

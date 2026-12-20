@@ -4137,7 +4137,7 @@ address,size,name,source
 0x6dee20,84,func_006AC490,src/menus/inventory_map_and_files/files_and_map.c
 0x6dee80,32,,
 0x6deea0,704,,
-0x6df160,208,,
+0x6df160,204,show_virus_meter,src/menus/inventory_map_and_files/virus_meter.c
 0x6df230,48,hide_virus_meter,src/menus/inventory_map_and_files/files_and_map.c
 0x6df260,752,update_virus_meter,src/menus/inventory_map_and_files/files_and_map.c
 0x6df550,432,,

@@ -1489,8 +1489,8 @@ address,size,name,source
 0x616670,220,TalkCond_Random,src/game/talk/conditions/conditions_2.c
 0x616750,68,condition_test_selected_bit_in_scene_bank_four_b_nine_c_zero_zero_candidate,src/game/talk/conditions/conditions.c
 0x6167a0,72,TalkCond_InRoom,src/game/talk/conditions/conditions_2.c
-0x6167f0,432,,
-0x6169a0,416,,
+0x6167f0,420,TalkCond_ThingWithin800,src/game/talk/conditions/conditions_2.c
+0x6169a0,404,TalkCond_ThingWithin,src/game/talk/conditions/conditions_2.c
 0x616b40,276,check_health_percent_condition,src/game/talk/conditions/conditions_5_f2.c
 0x616c60,372,check_target_health_condition,src/game/talk/conditions/conditions_5_f2.c
 0x616de0,368,,
@@ -2373,7 +2373,7 @@ address,size,name,source
 0x666a60,336,,
 0x666bb0,160,,
 0x666c50,56,Enemy_DecayKnockDown,src/game/enemies/common_update/common_update.c
-0x666c90,32,,
+0x666c90,28,test_actor_c94_bit8_clear,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x666cb0,84,Enemy_IsRunByThisMachine,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x666d10,372,Enemy_ApplyHitDamage,src/game/enemies/common_update/enemy_hit_damage_f2.c
 0x666e90,112,Enemy_IsInterestedInPlayerTarget,src/game/enemies/common_update/common_update.c
@@ -3188,7 +3188,7 @@ address,size,name,source
 0x6c0ea0,84,script_op_object_flags_40000008,src/game/scripts/scripts.c
 0x6c0f00,96,script_op_object_flags_select_high_bit,src/game/scripts/scripts.c
 0x6c0f60,32,,
-0x6c0f80,448,,
+0x6c0f80,436,Scr_RemapAbsentChars,src/game/scripts/scr_pick_range_action.c
 0x6c1140,116,script_op_insert_object_halfword_pair,src/game/scripts/scripts.c
 0x6c11c0,100,script_op_remove_object_pairs_all_rows,src/game/scripts/scripts_2.c
 0x6c1230,84,script_op_remove_object_pairs_row,src/game/scripts/scripts_2.c
@@ -4270,7 +4270,7 @@ address,size,name,source
 0x70e480,144,,
 0x70e510,32,,
 0x70e530,768,,
-0x70e830,208,,
+0x70e830,196,show_virus_meter,src/menus/inventory_map_and_files/virus_meter.c
 0x70e900,48,hide_virus_meter,src/menus/inventory_map_and_files/files_and_map.c
 0x70e930,744,update_virus_meter,src/menus/inventory_map_and_files/files_and_map.c
 0x70ec20,432,,

@@ -7452,8 +7452,8 @@ game,func_005CBBB0,0x5cbbb0,172,version,src/game/talk/conditions/conditions_f2.c
 game,TalkCond_Random,0x5cbc60,220,shared,src/game/talk/conditions/conditions_2.c,False,False,True
 game,condition_test_selected_bit_in_scene_bank_four_b_nine_c_zero_zero_candidate,0x5cbd40,68,shared,src/game/talk/conditions/conditions.c,False,False,True
 game,TalkCond_InRoom,0x5cbd90,72,shared,src/game/talk/conditions/conditions_2.c,False,False,True
-game,func_005CBDE0,0x5cbde0,416,original,,False,False,True
-game,func_005CBF80,0x5cbf80,400,original,,False,False,True
+game,TalkCond_ThingWithin800,0x5cbde0,416,shared,src/game/talk/conditions/conditions_2.c,False,False,True
+game,TalkCond_ThingWithin,0x5cbf80,400,shared,src/game/talk/conditions/conditions_2.c,False,False,True
 game,check_health_percent_condition,0x5cc110,276,version,src/game/talk/conditions/conditions_5_f2.c,False,False,True
 game,check_target_health_condition,0x5cc230,372,version,src/game/talk/conditions/conditions_5_f2.c,False,False,True
 game,TalkCond_State,0x5cc3b0,360,shared,src/game/talk/conditions/conditions_2.c,False,False,True
@@ -9102,7 +9102,7 @@ game,script_op_object_flags_40000000,0x66f180,88,shared,src/game/scripts/scripts
 game,script_op_object_flags_40000008,0x66f1e0,84,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_object_flags_select_high_bit,0x66f240,96,shared,src/game/scripts/scripts.c,False,False,True
 game,func_0066F2A0,0x66f2a0,32,version,src/game/scripts/scripts_11_f2.c,False,False,True
-game,func_0066F2C0,0x66f2c0,432,original,,False,False,True
+game,Scr_RemapAbsentChars,0x66f2c0,432,shared,src/game/scripts/scr_pick_range_action.c,False,False,True
 game,script_op_insert_object_halfword_pair,0x66f470,116,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_remove_object_pairs_all_rows,0x66f4f0,100,shared,src/game/scripts/scripts_2.c,False,False,True
 game,script_op_remove_object_pairs_row,0x66f560,84,shared,src/game/scripts/scripts_2.c,False,False,True
@@ -10206,7 +10206,7 @@ game,func_006BBCB0,0x6bbcb0,88,version,src/menus/inventory_map_and_files/files_a
 game,get_open_file_page,0x6bbd10,132,version,src/menus/inventory_map_and_files/obtained_item_notice_f2.c,False,False,True
 game,Menu_IsOptionsPageOpen,0x6bbda0,20,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,gameplay_ui_update_dispatch,0x6bbdc0,768,draft,src/menus/inventory_map_and_files/files_and_map.c,False,True,True
-game,show_virus_meter,0x6bc0c0,196,original,,False,False,True
+game,show_virus_meter,0x6bc0c0,196,shared,src/menus/inventory_map_and_files/virus_meter.c,False,False,True
 game,hide_virus_meter,0x6bc190,48,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,update_virus_meter,0x6bc1c0,744,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,get_item_name_text,0x6bc4b0,420,version,src/menus/inventory_map_and_files/item_screen_f2.c,False,False,True

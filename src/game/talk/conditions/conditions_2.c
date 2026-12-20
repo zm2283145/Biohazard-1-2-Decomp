@@ -3,6 +3,7 @@
    character's state: one message kind per call, not the same kind twice in a row. */
 
 #include "common.h"
+#include "enemy.h"
 #include "ver.h"
 #include "options.h"
 #include "game.h"
@@ -490,9 +491,16 @@ s32 TalkCond_CharacterNear(TalkCond *c, DrawObjFull *p) {
     return f != 0;
 }
 
+#ifdef VERSION_F2
+/* File 2 tests bit 0 of the thing's enemy flags (0xCB0) where File 1 tests bit 0 of unk548. */
+#define THING_SKIPPED(q) (((Enemy *)(q))->enemyFlags & 1)
+#else
+#define THING_SKIPPED(q) ((q)->unk548 & 1)
+#endif
+
 /* Kind 0x11: whether a (shown, test_actor_c94_bit8_clear) thing is within (op c->not) 800 of p across the
    floor, as val says.
-   File 1 only. */
+   Both games. */
 s32 TalkCond_ThingWithin800(TalkCond *c, DrawObjFull *p) {
     DrawObjFull *q = gEnemyList;
     s32 f;
@@ -501,7 +509,7 @@ s32 TalkCond_ThingWithin800(TalkCond *c, DrawObjFull *p) {
     f32 dz;
 
     for (f = 0; q != NULL; q = q->next) {
-        if (q->active && q->visible && !(q->unk548 & 1) && test_actor_c94_bit8_clear(q)) {
+        if (q->active && q->visible && !THING_SKIPPED(q) && test_actor_c94_bit8_clear(q)) {
             dx = q->pos[0] - p->pos[0];
             dz = q->pos[2] - p->pos[2];
             d = Math_SafeSqrt(dx * dx + dz * dz);
@@ -544,7 +552,7 @@ s32 TalkCond_ThingWithin800(TalkCond *c, DrawObjFull *p) {
 
 /* Kind 0x12: whether a (shown, test_actor_c94_bit8_clear) thing is within (op c->not) arg of p across the
    floor, as val says.
-   File 1 only. */
+   Both games. */
 s32 TalkCond_ThingWithin(TalkCond *c, DrawObjFull *p) {
     DrawObjFull *q = gEnemyList;
     f32 r = c->arg;
@@ -554,7 +562,7 @@ s32 TalkCond_ThingWithin(TalkCond *c, DrawObjFull *p) {
     f32 dz;
 
     for (f = 0; q != NULL; q = q->next) {
-        if (q->active && q->visible && !(q->unk548 & 1) && test_actor_c94_bit8_clear(q)) {
+        if (q->active && q->visible && !THING_SKIPPED(q) && test_actor_c94_bit8_clear(q)) {
             dx = q->pos[0] - p->pos[0];
             dz = q->pos[2] - p->pos[2];
             d = Math_SafeSqrt(dx * dx + dz * dz);

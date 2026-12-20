@@ -1,5 +1,5 @@
 {
-  "inputs": "d5d11746ae436d5b730d96f409e51e1e825ac38515450b283505de6af861eeeb",
+  "inputs": "6c7d96e73a68c4cf2002d00be009add97b2765007de85c47805d533fe6287fc5",
   "tools": {
     "us_gameplay.py": "a2b65a3ea4aca45bedc2913b0a49d88bb4977f7c550371fbdaf6dc0a415a2515",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "d8fbb86c5526172069afc03fb22a3940529578777a0a5e00f9ad19307608f478",
-    "objects": "87cf4ca2cc2fc263866e47bef4d96fa6e1e20e0997111b89a64df4f3fb016386",
-    "report": "5e77fdf5b4fb121b22768c45d10e21871f39164b1b5bdb65dac414d2faf27bc5",
+    "audit": "39647877afc6cf180b0428928cc4e4dcfa6b37ce8258c1dc4bcf964b34dc8b4b",
+    "objects": "5c7c3f2c18e8e613a11ede9373bce8a4d2844667d85c761db7a993c66145d378",
+    "report": "381bf6e4a1d01867cdfb3325898de723801f57c7d1367fb416b215a9b512bf88",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -474,9 +474,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "19b48a5f8dd999d9570bc296353f52fad0eb947f103292d040acc3c677db62af",
-    "objects": "fc32995fbef970b729fafd1846ab3b19334631a860fbad46c7bdd8f099e2c7e1",
-    "report": "715fb1b56bb74abc8bccda8168ed67aaa12acce35893756d948abfa425e6200d",
+    "audit": "13b4e861bb28153bede41b40626b3b311157543b450a4c8a19621830fd01c517",
+    "objects": "7d39a18f841e953cb591d20e705f6d5d574d262d873ac21e0d5aac46478f4a02",
+    "report": "1cc578c8f428370ef061911001cb9bb0ae5c9870854843bc7c69b8e5bd24af13",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -939,9 +939,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "ad77f8e787ac74e15fe888d917d258c43284dfeb32d028e9ce8b99a8ee870f8e",
-    "objects": "e0c52767bb5c4da4725de5210162a802a9522a444128be072303bba090dcf038",
-    "report": "2717b7724a7f7f9c79563426d62663184f5d4304660ef2f7acfc57b13913eec3",
+    "audit": "49a56f241e641f9755f1cf201efa653ccbf84519d71bbaef60ee71d2f2f90038",
+    "objects": "83c53cf751e64ba5e3c984d5c20cf5696138f96bf89292a4ef27fd2ce438afdf",
+    "report": "46eec214b745fc7f666e849c8afca4e2a9bc90f327499ee101599e5c7fa796bf",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -1046,6 +1046,16 @@
       {
         "name": "TalkCond_Random",
         "address": 8000096,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin800",
+        "address": 8000128,
+        "size": 24
+      },
+      {
+        "name": "TalkCond_ThingWithin",
+        "address": 8000160,
         "size": 24
       },
       {

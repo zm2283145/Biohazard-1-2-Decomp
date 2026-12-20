@@ -42,8 +42,15 @@ s32 Scr_PickRangeAction(Enemy *e) {
     return 1;
 }
 
-/* Records absent playable character indices in gScript.unkD8 and remaps placeholder NPC and spawn models.
-   File 1 only. */
+#ifdef VERSION_F2
+/* File 2 keeps the list of absent characters 16 bytes further into the script state. */
+#define ABSENT_CHARS (gScript.unkD8 + 0x10)
+#else
+#define ABSENT_CHARS gScript.unkD8
+#endif
+
+/* Records absent playable character indices in ABSENT_CHARS and remaps placeholder NPC and spawn models.
+   Both games. */
 s32 Scr_RemapAbsentChars(void) {
     s32 j;
     s32 i;
@@ -59,26 +66,28 @@ s32 Scr_RemapAbsentChars(void) {
             }
         }
         if (present == 0) {
-            gScript.unkD8[out] = i;
+            ABSENT_CHARS[out] = i;
             out++;
         }
     }
     for (i = 0; i < 64; i++) {
         if (D_003614F0[i].active != 0 && D_003614F0[i].model >= 200) {
-            D_003614F0[i].model = gScript.unkD8[D_003614F0[i].model - 200] + 200;
+            D_003614F0[i].model = ABSENT_CHARS[D_003614F0[i].model - 200] + 200;
         }
     }
     for (j = 0; j < 128; j++) {
         for (i = 0; i < 4; i++) {
             if (D_0048A010[j][i].model >= 200 && D_0048A010[j][i].model != 0xFFFF) {
-                D_0048A010[j][i].model = gScript.unkD8[D_0048A010[j][i].model - 200] + 200;
+                D_0048A010[j][i].model = ABSENT_CHARS[D_0048A010[j][i].model - 200] + 200;
             }
         }
     }
     for (i = 0; i < 256; i++) {
         if (gEnemySets[i].type == 1 && gEnemySets[i].variant >= 60 && gEnemySets[i].variant < 70) {
-            gEnemySets[i].variant = gScript.unkD8[gEnemySets[i].variant - 60] + 70;
+            gEnemySets[i].variant = ABSENT_CHARS[gEnemySets[i].variant - 60] + 70;
         }
     }
     return 0;
 }
+
+#undef ABSENT_CHARS

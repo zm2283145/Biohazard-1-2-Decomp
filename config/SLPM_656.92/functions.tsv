@@ -1490,8 +1490,8 @@ game	005CBBB0	43	func_005CBBB0	C
 game	005CBC60	55	TalkCond_Random	C	
 game	005CBD40	17	condition_test_selected_bit_in_scene_bank_four_b_nine_c_zero_zero_candidate	C	
 game	005CBD90	18	TalkCond_InRoom	C	
-game	005CBDE0	104	func_005CBDE0	left	6159C0
-game	005CBF80	100	func_005CBF80	left	6159C0
+game	005CBDE0	104	TalkCond_ThingWithin800	C	6159C0
+game	005CBF80	100	TalkCond_ThingWithin	C	6159C0
 game	005CC110	69	check_health_percent_condition	C	
 game	005CC230	93	check_target_health_condition	C	662190
 game	005CC3B0	90	TalkCond_State	C	
@@ -3140,7 +3140,7 @@ game	0066F180	22	script_op_object_flags_40000000	C	663750
 game	0066F1E0	21	script_op_object_flags_40000008	C	663750
 game	0066F240	24	script_op_object_flags_select_high_bit	C	663750
 game	0066F2A0	8	func_0066F2A0	C	
-game	0066F2C0	108	func_0066F2C0	left	
+game	0066F2C0	108	Scr_RemapAbsentChars	C	
 game	0066F470	29	script_op_insert_object_halfword_pair	C	
 game	0066F4F0	25	script_op_remove_object_pairs_all_rows	C	
 game	0066F560	21	script_op_remove_object_pairs_row	C	
@@ -4244,7 +4244,7 @@ game	006BBCB0	22	func_006BBCB0	C	6BBC50
 game	006BBD10	33	get_open_file_page	C	6BBC50
 game	006BBDA0	5	Menu_IsOptionsPageOpen	C	
 game	006BBDC0	192	gameplay_ui_update_dispatch	left	6BE350 6BBA00 6BC1C0 5C58F0 6BDE70 6B6A80 5C5F40 6BBB80 6BA190 6BEA90 6C30C0 6C2D90 6C33A0 6C9870 6CA2D0
-game	006BC0C0	49	show_virus_meter	left	6BB0F0 6BA270
+game	006BC0C0	49	show_virus_meter	C	6BB0F0 6BA270
 game	006BC190	12	hide_virus_meter	C	
 game	006BC1C0	186	update_virus_meter	C	63BD60 6BC190 6BC0C0 6BA190
 game	006BC4B0	105	get_item_name_text	C	6C93B0

@@ -9897,7 +9897,7 @@ game,cycle_ui_subpage,0x6ac3c0,196,version,src/menus/inventory_map_and_files/fil
 game,func_006AC490,0x6ac490,84,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,Menu_IsOptionsPageOpen,0x6ac4f0,20,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,gameplay_ui_update_dispatch,0x6ac510,700,draft,src/menus/inventory_map_and_files/files_and_map.c,False,True,True
-game,show_virus_meter,0x6ac7d0,204,version,src/menus/inventory_map_and_files/files_and_map_f1.c,False,False,True
+game,show_virus_meter,0x6ac7d0,204,shared,src/menus/inventory_map_and_files/virus_meter.c,False,False,True
 game,hide_virus_meter,0x6ac8a0,48,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,update_virus_meter,0x6ac8d0,752,shared,src/menus/inventory_map_and_files/files_and_map.c,False,False,True
 game,get_item_name_text,0x6acbc0,420,version,src/menus/inventory_map_and_files/files_and_map_23_f1.c,False,False,True

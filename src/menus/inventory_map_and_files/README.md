@@ -70,7 +70,6 @@ Drafts that do not match the game yet: `load_files_screen_data`, `init_files_bac
 | `func_006AB010` | Clears a 0x800-byte record and fills it with a snapshot of the three inventory menu data blocks, the first capped at 0x5C0 bytes |
 | `func_006AB0C0` | Copies three blocks of inventory menu data from a record into their work areas |
 | `set_window_text_en` | Puts the message text into the speaker line |
-| `show_virus_meter` | Starts the stat notification for the local player or extends its time to 300 frames |
 | `run_item_confirm_screen_a` | Handles the item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0 on cancel and 1 otherwise |
 | `run_item_confirm_screen_b` | Handles the second item confirmation screen: confirm applies the item and closes it, cancel closes it; returns 0 on cancel and 1 otherwise |
 | `run_room_item_take_request` | Steps of the item pickup choice that goes through the server: step 0 records the item and sends the request, then waits up to 600 or 1200 frames; step 1 waits ... |
@@ -436,5 +435,11 @@ Drafts that do not match the game yet: `setup_file_image_packet_buffers`.
 | Function | What it does |
 |---|---|
 | `draw_menu_page` | Draws the current item-window page once its four resources are loaded |
+
+### [virus_meter.c](virus_meter.c)
+
+| Function | What it does |
+|---|---|
+| `show_virus_meter` | Starts the stat notification for the local player or extends its time to 300 frames |
 
 Made by `tools/signs.py`.

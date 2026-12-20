@@ -36,7 +36,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Scr_PickRangeAction` | Picks a near or far (>120) action triple from D_007093F0 and sets a random wait from D_0023B3D0 |
-| `Scr_RemapAbsentChars` | Records absent playable character indices in gScript.unkD8 and remaps placeholder NPC and spawn models |
+| `Scr_RemapAbsentChars` | Records absent playable character indices in ABSENT_CHARS and remaps placeholder NPC and spawn models |
 
 ### [scr_step_node_angle_pair.c](scr_step_node_angle_pair.c)
 

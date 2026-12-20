@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,634 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,630 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1228,7 +1228,6 @@ The scripts that run a room's events.
 | `func_006DB550` | `game` 006DB550 | 101 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, func\_006D36F0, func\_006D3980 |
 | `func_00673FC0` | `game` 00673FC0 | 104 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Calls ItemSlot\_NewOwned, Char\_AddExtraItem |
 | `func_006E1080` | `game` 006E1080 | 106 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls resolve\_resource\_byte\_id\_table32, create\_callback\_task, install\_callback\_record\_in\_mode\_selected\_bank\_without\_clearing\_payload\_candidate |
-| `func_0066F2C0` | `game` 0066F2C0 | 108 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Nothing known yet |
 | `func_006D4DD0` | `game` 006D4DD0 | 110 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006CF660, func\_006D0CA0, func\_006D5370 |
 | `func_006D6AF0` | `game` 006D6AF0 | 111 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Calls Effect\_Spawn54AtOffset, attach\_contact\_descriptor\_from\_three\_banks\_to\_owner\_packet, Enemy60\_StartAction |
 | `func_006D3D60` | `game` 006D3D60 | 120 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, EvFlag\_PutAsOurs, Enemy\_ForgetTargets |
@@ -1315,9 +1314,7 @@ Spoken lines and when they are said.
 | `pack_actor_health_d14_and_ba0_status_with_thresholds_three_hundred_seven_hundred_candidate` | `game` 005CD290 | 47 | [draft](../../src/game/talk/conditions/conditions_4_f2.c#L169) | Packs the actor's health class (the 0xD18 counter in thresholds of 300 and 700, then its health percentage in thresholds of 2, 20 and 50) and its two status bits into one value |
 | `func_006932F0` | `game` 006932F0 | 58 | [speech_f2.c](../../src/game/talk/speech/speech_f2.c) | Called by Talk\_Update. Calls get\_open\_file\_page, func\_006BBCB0 |
 | `func_00694970` | `game` 00694970 | 99 | [speech_2.c](../../src/game/talk/speech/speech_2.c) | Called by func\_006937A0, func\_00694270, func\_00694530. Calls read\_selected\_active\_spk\_metadata, func\_005CAB40, func\_00692990 |
-| `func_005CBF80` | `game` 005CBF80 | 100 | [conditions_2.c](../../src/game/talk/conditions/conditions_2.c) | Called by func\_005CAB40. Calls test\_actor\_c94\_bit8\_clear |
 | `f2_func_005CC520` | `game` 005CC520 | 102 | [conditions_2.c](../../src/game/talk/conditions/conditions_2.c) | Called by func\_005CAB40. Calls Npc\_FindByModel |
-| `func_005CBDE0` | `game` 005CBDE0 | 104 | [conditions_2.c](../../src/game/talk/conditions/conditions_2.c) | Called by func\_005CAB40. Calls test\_actor\_c94\_bit8\_clear |
 | `func_00693D40` | `game` 00693D40 | 107 | [speech_2_f2.c](../../src/game/talk/speech/speech_2_f2.c) | Called by func\_006937A0, func\_00694270. Calls read\_selected\_active\_spk\_metadata, increment\_selected\_spk\_history\_counter, func\_00692990 |
 | `func_00694530` | `game` 00694530 | 110 | [speech.c](../../src/game/talk/speech/speech.c) | Called by func\_006937A0. Calls read\_selected\_active\_spk\_metadata, func\_00692990, func\_00694970 |
 | `func_00694270` | `game` 00694270 | 173 | [speech.c](../../src/game/talk/speech/speech.c) | Called by Talk\_AnswerLast. Calls func\_00692990, func\_00694970, func\_00693D40 |
@@ -1556,7 +1553,6 @@ The inventory screen, the item box, the map, the file reader and item messages.
 | `f2_func_006B5440` | `game` 006B5440 | 36 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Called by load\_screen\_data\_packs, start\_screen\_data\_load. Calls setup\_image\_packet\_buffers, setup\_file\_image\_packet\_buffers |
 | `func_006BAC20` | `game` 006BAC20 | 43 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Nothing known yet |
 | `func_006B4FE0` | `game` 006B4FE0 | 47 | [files_and_map_f2.c](../../src/menus/inventory_map_and_files/files_and_map_f2.c) | Nothing known yet |
-| `show_virus_meter` | `game` 006BC0C0 | 49 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | As in the other game: Starts the stat notification for the local player or extends its time to 300 frames |
 | `func_006BCF00` | `game` 006BCF00 | 49 | [item_screen_actions_f2.c](../../src/menus/inventory_map_and_files/item_screen_actions_f2.c) | Called by Speech\_Update, show\_item\_notice\_lines |
 | `func_006BB320` | `game` 006BB320 | 56 | [files_and_map.c](../../src/menus/inventory_map_and_files/files_and_map.c) | Called by func\_006ABD70 |
 | `append_consecutive_item_icon_uploads` | `game` 006B68F0 | 64 | [files_and_map_2.c](../../src/menus/inventory_map_and_files/files_and_map_2.c) | Its name says: append consecutive item icon uploads |

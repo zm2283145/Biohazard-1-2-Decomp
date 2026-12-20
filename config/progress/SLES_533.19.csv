@@ -1948,8 +1948,8 @@ address,size,name,source
 0x6607c0,220,TalkCond_Random,src/game/talk/conditions/conditions_2.c
 0x6608a0,68,condition_test_selected_bit_in_scene_bank_four_b_nine_c_zero_zero_candidate,src/game/talk/conditions/conditions.c
 0x6608f0,72,TalkCond_InRoom,src/game/talk/conditions/conditions_2.c
-0x660940,432,,
-0x660af0,416,,
+0x660940,420,TalkCond_ThingWithin800,src/game/talk/conditions/conditions_2.c
+0x660af0,404,TalkCond_ThingWithin,src/game/talk/conditions/conditions_2.c
 0x660c90,276,check_health_percent_condition,src/game/talk/conditions/conditions_5_f2.c
 0x660db0,372,check_target_health_condition,src/game/talk/conditions/conditions_5_f2.c
 0x660f30,368,,
@@ -2833,7 +2833,7 @@ address,size,name,source
 0x6b0f40,336,,
 0x6b1090,160,,
 0x6b1130,56,Enemy_DecayKnockDown,src/game/enemies/common_update/common_update.c
-0x6b1170,32,,
+0x6b1170,28,test_actor_c94_bit8_clear,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x6b1190,84,Enemy_IsRunByThisMachine,src/online/game_session/keeping_players_in_step/enemy_messages.c
 0x6b11f0,372,Enemy_ApplyHitDamage,src/game/enemies/common_update/enemy_hit_damage_f2.c
 0x6b1370,112,Enemy_IsInterestedInPlayerTarget,src/game/enemies/common_update/common_update.c
@@ -3648,7 +3648,7 @@ address,size,name,source
 0x70afe0,84,script_op_object_flags_40000008,src/game/scripts/scripts.c
 0x70b040,96,script_op_object_flags_select_high_bit,src/game/scripts/scripts.c
 0x70b0a0,32,,
-0x70b0c0,448,,
+0x70b0c0,436,Scr_RemapAbsentChars,src/game/scripts/scr_pick_range_action.c
 0x70b280,128,,
 0x70b300,100,script_op_remove_object_pairs_all_rows,src/game/scripts/scripts_2.c
 0x70b370,84,script_op_remove_object_pairs_row,src/game/scripts/scripts_2.c
@@ -4724,11 +4724,11 @@ address,size,name,source
 0x7580e0,80,,
 0x758130,208,,
 0x758200,84,func_006AC490,src/menus/inventory_map_and_files/files_and_map.c
-0x758260,96,,
+0x758260,96,func_006BBCB0,src/menus/inventory_map_and_files/files_and_map_f2.c
 0x7582c0,144,,
 0x758350,32,,
 0x758370,768,,
-0x758670,208,,
+0x758670,196,show_virus_meter,src/menus/inventory_map_and_files/virus_meter.c
 0x758740,48,hide_virus_meter,src/menus/inventory_map_and_files/files_and_map.c
 0x758770,752,,
 0x758a60,432,,

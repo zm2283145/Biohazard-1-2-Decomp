@@ -5526,3 +5526,6 @@ script_op_select_actor_resource_by_id_candidate = 0x0066D180; // type:func
 D_006DC270 = 0x0071DDB0;
 GammaHunter_WalkRoute = 0x0057ED80; // type:func
 Scissortail_WalkRoute = 0x0062A500; // type:func
+Scr_RemapAbsentChars = 0x0066F2C0; // type:func
+TalkCond_ThingWithin800 = 0x005CBDE0; // type:func
+TalkCond_ThingWithin = 0x005CBF80; // type:func
