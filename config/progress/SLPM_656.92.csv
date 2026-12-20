@@ -2131,9 +2131,9 @@ main,MPV_DecodePicAtrSj,0x1591e0,496,shared,libraries/cri/mpeg_video/mpvhdr_scan
 main,mpvhdec_GetCurDelim,0x1593d0,108,shared,libraries/cri/mpeg_video/mpvhdr.c,False,False,True
 main,MPV_DecodePicAtr,0x159440,160,shared,libraries/cri/mpeg_video/mpvhdr.c,False,False,True
 main,mpvhdec_GetCodec,0x1594e0,164,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
-main,mpvhdec_DecShcSj,0x159588,1764,original,,False,False,True
-main,mpvhdec_DecGscSj,0x159c70,704,original,,False,False,True
-main,mpvhdec_DecPscSj,0x159f30,1516,original,,False,False,True
+main,mpvhdec_DecShcSj,0x159588,1764,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
+main,mpvhdec_DecGscSj,0x159c70,704,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
+main,mpvhdec_DecPscSj,0x159f30,1516,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
 main,mpvhdec_DecEscSj,0x15a520,236,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
 main,mpvhdec_DecUdscSj,0x15a610,284,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True
 main,mpvhdec_AnalyUd,0x15a730,456,shared,libraries/cri/mpeg_video/mpvhdr_scan.c,False,False,True

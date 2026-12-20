@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,659 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,656 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -1946,7 +1946,7 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `func_00182D68` | `main` 00182D68 | 75 | [draft](../../libraries/sony/libmc2/libmc2_own_f2.c#L754) | Finds a cluster of the card in port whose FAT entry has the top bit clear, from where the last search ended and then once from the start; its number, 0x8101001C in \*err when there is none |
 | `strlen` | `main` 0010AE00 | 78 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strlen |
 | `MPS_DecodeChunk` | `main` 001560C0 | 82 | [draft](../../libraries/cri/mpeg_video/mps_scan.c#L293) | Decodes a chunk of a system stream: its headers in turn, remembering the last system header of its kind |
-| `mpv_GetLowerInf` | `main` 0015B5D0 | 85 | [draft](../../libraries/cri/mpeg_video/mpvhdr_scan.c#L337) | Copies the lower decoder's picture attributes, bit rate, VBV buffer size (in 2048-byte units) and delay and the GOP's closed and broken-link flags into the handle |
+| `mpv_GetLowerInf` | `main` 0015B5D0 | 85 | [draft](../../libraries/cri/mpeg_video/mpvhdr_scan.c#L354) | Copies the lower decoder's picture attributes, bit rate, VBV buffer size (in 2048-byte units) and delay and the GOP's closed and broken-link flags into the handle |
 | `close_file_all` | `main` 0013C250 | 89 | [draft](../../libraries/cri/files/htci.c#L839) | Closes the cached files and empties the list; 0 when there is no list |
 | `func_00187460` | `main` 00187460 | 93 | [draft](../../libraries/sony/libmc2/libmc2_own_f2.c#L713) | Lists the first (up to 16) clusters of the card, from the second on, that hold anything but erased words (0xFFFFFFFF) in their first 0x800 bytes' worth of pages: reads each one into D\_0027C840 and ... |
 | `htCiLoadFcache` | `main` 0013C4F8 | 98 | [draft](../../libraries/cri/files/htci.c#L884) | Reads the file list flist and fills the file cache in fcbuf (dvCiLoadFcache's shape); the bytes used |
@@ -1958,7 +1958,6 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `sftst_DebWrite` | `main` 00178260 | 146 | [sfdtst.c](../../libraries/cri/sofdec/sfdtst.c) | Its name says: sftst DebWrite |
 | `func_001840A8` | `main` 001840A8 | 157 | [draft](../../libraries/sony/not_identified/func_002B8260_f2.c#L23) | Called by func\_00184320. Calls strcmp, strlen, func\_00182B88 |
 | `serialize_PS2RNA_group_control_deltas_into_DTX_command_block_candidate` | `main` 0013DCC0 | 174 | [ps2_rna.c](../../libraries/cri/adx/ps2_rna.c) | Its name says: serialize PS2RNA group control deltas into DTX command block |
-| `mpvhdec_DecGscSj` | `main` 00159C70 | 176 | [mpvhdr_scan.c](../../libraries/cri/mpeg_video/mpvhdr_scan.c) | Its name says: mpvhdec DecGscSj |
 | `Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candidate` | `main` 0016EBD8 | 198 | [sfmpv_scan9.c](../../libraries/cri/sofdec/sfmpv_scan9.c) | Its name says: Sofdec reserve or reuse picture record and prepare reference request |
 | `service_CRI_file_stream_read_completion_and_reserve_next_sector_chunk_candidate` | `main` 001304C0 | 222 | [adx_stmc_f2.c](../../libraries/cri/adx/adx_stmc_f2.c) | Its name says: service CRI file stream read completion and reserve next sector chunk |
 | `func_001831D8` | `main` 001831D8 | 230 | [func_002B7308_f2.c](../../libraries/sony/not_identified/func_002B7308_f2.c) | Called by func\_00181B18, func\_00183570. Calls strncmp, strcmp, func\_00188530 |
@@ -1967,8 +1966,6 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `func_00186208` | `main` 00186208 | 327 | [func_002BA110_f2.c](../../libraries/sony/libmc2/func_002BA110_f2.c) | Called by func\_00181B18, func\_00185EB0. Calls strcmp, strcpy, strrchr |
 | `func_00185138` | `main` 00185138 | 355 | [libmc2_own_f2.c](../../libraries/sony/libmc2/libmc2_own_f2.c) | Called by func\_00181B18. Calls memset, strrchr, func\_00183FA0 |
 | `func_001858D0` | `main` 001858D0 | 375 | [func_002B96D0_f2.c](../../libraries/sony/libmc2/func_002B96D0_f2.c) | Called by func\_00181B18. Calls memcpy, func\_00183FA0, func\_00184048 |
-| `mpvhdec_DecPscSj` | `main` 00159F30 | 379 | [mpvhdr_scan.c](../../libraries/cri/mpeg_video/mpvhdr_scan.c) | Its name says: mpvhdec DecPscSj |
-| `mpvhdec_DecShcSj` | `main` 00159588 | 441 | [mpvhdr_scan.c](../../libraries/cri/mpeg_video/mpvhdr_scan.c) | Its name says: mpvhdec DecShcSj |
 | `func_00183570` | `main` 00183570 | 587 | [func_002B7308_f2.c](../../libraries/sony/not_identified/func_002B7308_f2.c) | Called by func\_00181B18. Calls strncmp, memset, strcat |
 | `cftraw_CnvMbRAW8toPlaneARGB` | `main` 0014CC78 | 2,494 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: cftraw CnvMbRAW8toPlaneARGB |
 | `cftraw_CnvMbRAW8toARGB` | `main` 0014A510 | 2,521 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: cftraw CnvMbRAW8toARGB |

@@ -13,6 +13,23 @@
 #include "cri/mpv_ob.h" /* Outbreak's layout */
 #include "cri/string_2.h"
 #include "cri/stdlib_2.h"
+#include "cri/mpvbits.h"
+
+/* Opens the reader on src like BITS_INIT, then brings the bit position under 32. */
+#define BITS_INIT_HDR(src, cur, nxt, pos, rp) \
+    { \
+        (rp) = (char *)((int)(src) & ~3); \
+        (pos) = ((char *)(src) - (rp)) << 3; \
+        BITS_LOAD(cur, rp); \
+        BITS_LOAD(nxt, rp); \
+        if ((pos) >= 32) { \
+            (pos) -= 32; \
+            (cur) = (nxt) << (pos); \
+            BITS_LOAD(nxt, rp); \
+        } else { \
+            (cur) <<= (pos); \
+        } \
+    }
 
 extern char mpv_tag_idcprec[]; /* "IDCPREC" */
 extern char mpv_tag_stccode[]; /* "STCCODE" */
@@ -352,3 +369,156 @@ void mpv_GetLowerInf(MpvHn *hn) {
     hn->brokenLink = brokenLink;
 }
 #endif
+
+/* Reads a group of pictures header: counts it, takes the time code into the picture attributes and the
+   closed GOP and broken link flags into the handle, and gives the rest of the chunk back. */
+// src: DW4 src/cri/mpvhdr.c mpvhdec_DecGscSj
+int mpvhdec_DecGscSj(MpvHn *mpv, SfdSj *sj) {
+    M2vPicAtr *inf = &mpv->picInf;
+    SfdSjChunk *ck = &mpv->chunk;
+    SfdSjChunk rest;
+    unsigned int cur, nxt;
+    unsigned int val;
+    int bit;
+    char *rp;
+    char *end;
+
+    mpv->usrDatLevel = MPV_UDLVL_GOP;
+    inf->gsc_count++;
+    sj->vtbl->getChunk(sj, 1, 0x7FFFFFFF, ck);
+    BITS_INIT_HDR(ck->data, cur, nxt, bit, rp);
+    BITS_GET32(val, cur, nxt, bit, rp);
+    BITS_GET(val, 25, cur, nxt, bit, rp);
+    inf->time_code_pictures = val & 0x3F;
+    val >>= 6;
+    inf->time_code_seconds = val & 0x3F;
+    val >>= 7;
+    inf->time_code_minutes = val & 0x3F;
+    val >>= 6;
+    inf->time_code_hours = val & 0x1F;
+    inf->drop_frame_flag = val >> 5;
+    BITS_GET1(mpv->closedGop, cur, nxt, bit, rp);
+    BITS_GET1(mpv->brokenLink, cur, nxt, bit, rp);
+    mpv->bitOfs = bit & 7;
+    end = rp + ((bit - (bit & 7) + 7) >> 3) - 8;
+    SJ_SplitChunk(ck, end - mpv->chunk.data, ck, &rest);
+    sj->vtbl->putChunk(sj, 0, ck);
+    sj->vtbl->ungetChunk(sj, 1, &rest);
+    return 0;
+}
+
+/* Reads a sequence header: counts it, takes the picture size and frame rate into the picture attributes and the
+   aspect ratio, bit rate, VBV buffer size and constrained parameters flag into the handle, skips any quantiser
+   matrices, works out the size in macroblocks and gives the rest of the chunk back. */
+// src: DW4 src/cri/mpvhdr.c mpv_DecSeqHdr
+int mpv_DecSeqHdr(MpvHn *mpv, SfdSj *sj) {
+    M2vPicAtr *inf = &mpv->picInf;
+    SfdSjChunk *ck = &mpv->chunk;
+    SfdSjChunk rest;
+    unsigned int cur, nxt;
+    unsigned int val;
+    int bit;
+    char *rp;
+    char *end;
+    int i;
+
+    mpv->usrDatLevel = MPV_UDLVL_SEQ;
+    inf->shc_count++;
+    sj->vtbl->getChunk(sj, 1, 0x7FFFFFFF, ck);
+    BITS_INIT_HDR(ck->data, cur, nxt, bit, rp);
+    BITS_GET32(val, cur, nxt, bit, rp);
+    BITS_GET(inf->horizontal_size, 12, cur, nxt, bit, rp);
+    BITS_GET(inf->vertical_size, 12, cur, nxt, bit, rp);
+    BITS_GET(mpv->pelAspectRatio, 4, cur, nxt, bit, rp);
+    BITS_GET(val, 4, cur, nxt, bit, rp);
+    inf->frame_rate_code = val;
+    BITS_GET(mpv->bitRate, 18, cur, nxt, bit, rp);
+    BITS_SKIP(1, cur, nxt, bit, rp);
+    BITS_GET(mpv->vbvBufferSize, 10, cur, nxt, bit, rp);
+    BITS_GET1(mpv->constrainedParams, cur, nxt, bit, rp);
+    BITS_GET1(val, cur, nxt, bit, rp);
+    if (val != 0) {
+        for (i = 63; i >= 0; i--) {
+            BITS_GET(val, 8, cur, nxt, bit, rp);
+        }
+    }
+    BITS_GET1(val, cur, nxt, bit, rp);
+    if (val != 0) {
+        for (i = 63; i >= 0; i--) {
+            BITS_GET(val, 8, cur, nxt, bit, rp);
+        }
+    }
+    inf->mb_width = (inf->horizontal_size + 15) >> 4;
+    inf->mb_height = (inf->vertical_size + 15) >> 4;
+    mpv->lastMbAddr = inf->mb_height * inf->mb_width - 1;
+    mpv->bitOfs = bit & 7;
+    end = rp + ((bit - (bit & 7) + 7) >> 3) - 8;
+    SJ_SplitChunk(ck, end - mpv->chunk.data, ck, &rest);
+    sj->vtbl->putChunk(sj, 0, ck);
+    sj->vtbl->ungetChunk(sj, 1, &rest);
+    return 0;
+}
+
+/* Reads a picture header: the temporal reference and coding type into the picture attributes, the VBV delay
+   and, for P and B pictures, the forward and backward motion vector ranges into the handle. It skips any extra
+   information and returns -3 if that runs past the chunk, else gives the rest of the chunk back. */
+// src: DW4 src/cri/mpvhdr.c mpv_DecPicHdr
+int mpv_DecPicHdr(MpvHn *mpv, SfdSj *sj) {
+    M2vPicAtr *inf = &mpv->picInf;
+    SfdSjChunk *ck = &mpv->chunk;
+    SfdSjChunk rest;
+    unsigned int cur, nxt;
+    unsigned int val;
+    int bit;
+    char *rp;
+    int type;
+    int rSize;
+    MpvMotionRange *range;
+    char *q;
+    char *end;
+
+    mpv->usrDatLevel = MPV_UDLVL_PIC;
+    sj->vtbl->getChunk(sj, 1, 0x7FFFFFFF, ck);
+    BITS_INIT_HDR(ck->data, cur, nxt, bit, rp);
+    BITS_GET32(val, cur, nxt, bit, rp);
+    BITS_GET(inf->temporal_reference, 10, cur, nxt, bit, rp);
+    BITS_GET(val, 3, cur, nxt, bit, rp);
+    inf->picture_coding_type = val;
+    BITS_GET(mpv->vbvDelay, 16, cur, nxt, bit, rp);
+    type = inf->picture_coding_type;
+    if (type == 2 || type == 3) {
+        range = &mpv->fwd;
+        BITS_GET1(range->fullPel, cur, nxt, bit, rp);
+        BITS_GET(rSize, 3, cur, nxt, bit, rp);
+        range->rSize = --rSize;
+        range->shift = 27 - rSize;
+        range->f = 1 << rSize;
+    }
+    if (type == 3) {
+        range = &mpv->bwd;
+        BITS_GET1(range->fullPel, cur, nxt, bit, rp);
+        BITS_GET(rSize, 3, cur, nxt, bit, rp);
+        range->rSize = --rSize;
+        range->shift = 27 - rSize;
+        range->f = 1 << rSize;
+    }
+    mpv->mcFunc[0] = mpv->mcFunc[2];
+    for (;;) {
+        val = cur >> 31;
+        if (val == 0) {
+            BITS_SKIP(1, cur, nxt, bit, rp);
+            break;
+        }
+        BITS_SKIP(9, cur, nxt, bit, rp);
+        q = rp + ((bit + 7) >> 3) - 8;
+        if (mpv->chunk.len <= q - mpv->chunk.data) {
+            return -3;
+        }
+    }
+    mpv->bitOfs = bit & 7;
+    end = rp + ((bit - (bit & 7) + 7) >> 3) - 8;
+    SJ_SplitChunk(ck, end - mpv->chunk.data, ck, &rest);
+    sj->vtbl->putChunk(sj, 0, ck);
+    sj->vtbl->ungetChunk(sj, 1, &rest);
+    return 0;
+}

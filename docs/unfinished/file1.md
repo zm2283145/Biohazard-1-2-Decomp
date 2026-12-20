@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-734 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+731 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -997,7 +997,7 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `strcat` | `main` 0010A8F8 | 75 | [strcasecmp.c](../../libraries/open_source/newlib/strcasecmp.c) | As in the other game: Puts src behind the text in dst |
 | `strlen` | `main` 0010AE98 | 78 | [strcspn.c](../../libraries/open_source/newlib/strcspn.c) | Its name says: strlen |
 | `MPS_DecodeChunk` | `main` 00156140 | 82 | [draft](../../libraries/cri/mpeg_video/mps_scan.c#L293) | Decodes a chunk of a system stream: its headers in turn, remembering the last system header of its kind |
-| `mpv_GetLowerInf` | `main` 0015B650 | 85 | [draft](../../libraries/cri/mpeg_video/mpvhdr_scan.c#L337) | Copies the lower decoder's picture attributes, bit rate, VBV buffer size (in 2048-byte units) and delay and the GOP's closed and broken-link flags into the handle |
+| `mpv_GetLowerInf` | `main` 0015B650 | 85 | [draft](../../libraries/cri/mpeg_video/mpvhdr_scan.c#L354) | Copies the lower decoder's picture attributes, bit rate, VBV buffer size (in 2048-byte units) and delay and the GOP's closed and broken-link flags into the handle |
 | `close_file_all` | `main` 0013C2D0 | 89 | [draft](../../libraries/cri/files/htci.c#L839) | Closes the cached files and empties the list; 0 when there is no list |
 | `htCiLoadFcache` | `main` 0013C578 | 98 | [draft](../../libraries/cri/files/htci.c#L884) | Reads the file list flist and fills the file cache in fcbuf (dvCiLoadFcache's shape); the bytes used |
 | `func_00100338` | `main` 00100338 | 103 | [cdvd000.c](../../libraries/sony/libcdvd/cdvd000.c) | Calls WaitSema, ExitDeleteThread, scePrintf |
@@ -1007,11 +1007,8 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `func_0017D988` | `main` 0017D988 | 134 | [sfxz.c](../../libraries/cri/sofdec/sfxz.c) | Nothing known yet |
 | `sftst_DebWrite` | `main` 001782E0 | 146 | [sfdtst.c](../../libraries/cri/sofdec/sfdtst.c) | Its name says: sftst DebWrite |
 | `serialize_PS2RNA_group_control_deltas_into_DTX_command_block_candidate` | `main` 0013DD40 | 174 | [ps2_rna.c](../../libraries/cri/adx/ps2_rna.c) | Its name says: serialize PS2RNA group control deltas into DTX command block |
-| `mpvhdec_DecGscSj` | `main` 00159CF0 | 176 | [mpvhdr_scan.c](../../libraries/cri/mpeg_video/mpvhdr_scan.c) | Its name says: mpvhdec DecGscSj |
 | `Sofdec_reserve_or_reuse_picture_record_and_prepare_reference_request_candidate` | `main` 0016EC58 | 198 | [sfmpv_scan9.c](../../libraries/cri/sofdec/sfmpv_scan9.c) | Its name says: Sofdec reserve or reuse picture record and prepare reference request |
 | `service_CRI_file_stream_read_completion_and_reserve_next_sector_chunk_candidate` | `main` 00130540 | 222 | [adxstm.c](../../libraries/cri/adx/adxstm.c) | Its name says: service CRI file stream read completion and reserve next sector chunk |
-| `mpvhdec_DecPscSj` | `main` 00159FB0 | 379 | [mpvhdr_scan.c](../../libraries/cri/mpeg_video/mpvhdr_scan.c) | Its name says: mpvhdec DecPscSj |
-| `mpvhdec_DecShcSj` | `main` 00159608 | 441 | [mpvhdr_scan.c](../../libraries/cri/mpeg_video/mpvhdr_scan.c) | Its name says: mpvhdec DecShcSj |
 | `cftraw_CnvMbRAW8toPlaneARGB` | `main` 0014CCF8 | 2,494 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: cftraw CnvMbRAW8toPlaneARGB |
 | `cftraw_CnvMbRAW8toARGB` | `main` 0014A590 | 2,521 | [cft.c](../../libraries/cri/sofdec/cft.c) | Its name says: cftraw CnvMbRAW8toARGB |
 

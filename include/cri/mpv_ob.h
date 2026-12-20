@@ -74,15 +74,15 @@ typedef struct MpvHn {
     int closedGop;            /* 648 */
     int brokenLink;           /* 652 */
     int vbvDelay;             /* 656 */
-    char pad660[20];
-    void (*mcFunc[4])(struct MpvHn *mpv); /* 680 */
-    char pad696[8];
-    MpvMotionRange fwd;       /* 704 */
-    char pad720[20];
-    MpvMotionRange bwd;       /* 740 */
-    char pad756[32];
-    int lastMbAddr;           /* 788 */
-    char pad792[40];
+    char pad660[24];
+    void (*mcFunc[4])(struct MpvHn *mpv); /* 684: mpvhdec_DecPscSj copies [2] to [0] */
+    char pad700[8];
+    MpvMotionRange fwd;       /* 708 */
+    char pad724[20];
+    MpvMotionRange bwd;       /* 744 */
+    char pad760[24];
+    int lastMbAddr;           /* 784: macroblocks in a picture, less one (mpvhdec_DecShcSj) */
+    char pad788[44];
     int skipReq;              /* 832 */
     int skipCnt;              /* 836 */
     SfdSjChunk chunk;         /* 840: the chunk being decoded */
