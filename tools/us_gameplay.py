@@ -89,7 +89,7 @@ class Function:
     jp_address: int = 0
 
 
-def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_enemy_ver=False):
+def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_enemy_ver=False, us_layout=False):
     if pal_sources and game != "f2":
         raise ValueError("the PAL source overrides are specific to File 2")
     if pal_actors and game != "f1":
@@ -109,6 +109,8 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
     output = ROOT / "build/pal" / game if pal_actors or pal_sources else OUT / game
     if pal_enemy_ver:
         output = output.with_name(game + "_ver")
+    if us_layout:
+        output = output.with_name(game + "_us")
     output.mkdir(parents=True, exist_ok=True)
     for source, names in sorted(files.items()):
         if pal_sources and source not in pal_sources:
@@ -123,12 +125,14 @@ def compile_gameplay(game, manifest, *, pal_actors=False, pal_sources=(), pal_en
             flags += " -DVERSION_F1_PAL" + (" -DPAL_ENEMY_VER" if pal_enemy_ver else "")
         elif pal_sources:
             flags += " -DVERSION_F2_PAL"
+        elif us_layout:
+            flags += " -DVERSION_F1_US"
         exe = compilers / cc / "mwccps2.exe"
         obj = output / (source.replace("/", "_") + ".o")
         raw = obj.with_suffix(".raw.o")
         result = build.run_mwcc(compilers, cc, exe, flags, [f"-DVERSION_{game.upper()}"],
                                 raw, source, dict(os.environ, MWCIncludes="."))
-        if result.returncode and pal_enemy_ver:
+        if result.returncode and (pal_enemy_ver or us_layout):
             continue  # VER() of something that is not a number: no such variant
         if result.returncode:
             raise SystemExit(source + "\n" + result.stdout + result.stderr)
@@ -1360,7 +1364,7 @@ def private_constants(placements, game, data_start, data_end, directory):
     return result
 
 
-def verify(version, functions, inputs, later=(), actors=(), enemy_ver=()):
+def verify(version, functions, inputs, later=(), actors=(), enemy_ver=(), us_layout=()):
     spec = VERSIONS[version]
     directory = ROOT / "build" / spec["region"].lower() / version
     directory.mkdir(parents=True, exist_ok=True)
@@ -1376,6 +1380,8 @@ def verify(version, functions, inputs, later=(), actors=(), enemy_ver=()):
     base = load + 64
     if version == "SLES_515.89":
         functions = file1_pal(functions, later, actors, overlay, base, size, enemy_ver)
+    elif us_layout:
+        functions = file1_pal(functions, (), us_layout, overlay, base, size)
     placements = find_placements(functions, overlay, base, size, spec["game"])
     placements = private_constants(placements, spec["game"], base + size, base + size + data, directory)
     us_main = loaded_sections(version)["main"]
@@ -1441,6 +1447,10 @@ def main():
             verify(version, functions, inputs, compiled["f2"], actors, enemy_ver)
         elif version == "SLES_533.19":
             verify(version, file2_pal(functions, manifest), inputs)
+        elif VERSIONS[version]["game"] == "f1":
+            if "f1_us" not in compiled:
+                compiled["f1_us"] = list(compile_gameplay("f1", manifest, us_layout=True))
+            verify(version, functions, inputs, us_layout=compiled["f1_us"])
         else:
             verify(version, functions, inputs)
 

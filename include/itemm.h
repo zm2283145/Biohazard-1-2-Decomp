@@ -2,6 +2,7 @@
 #define ITEMM_H
 
 #include "common.h"
+#include "menu_ver.h"
 
 /* The item screen's work block (File 2 layout), for the behaviour drafts in m_drafts*.c: members named by offset where the role is not shown by the code. */
 typedef struct ItemMenuState {
@@ -12,7 +13,7 @@ typedef struct ItemMenuState {
     u8 pad006[0x12 - 0x6];
     u8 slot; /* 0x012: the highlighted slot */
     u8 pad013[0x20 - 0x13];
-    u8 slotArea[0x3038 - 0x20]; /* 0x20: PanelSlot records */
+    u8 slotArea[MENU_US(0x3038) - 0x20]; /* 0x20: PanelSlot records */
     u8 unk3038; /* 0x3038: the screen's step */
     u8 pad3039;
     u8 unk303A; /* 0x303A */
@@ -50,7 +51,7 @@ typedef struct ItemMenuInput {
     u8 step; /* 0x0000 */
     u8 pad0001;
     u8 level; /* 0x0002: how many screens are stacked above the item screen */
-    u8 pad0003[0x32C0 - 0x3];
+    u8 pad0003[MENU_US(0x32C0) - 0x3];
     u16 pressed; /* 0x32C0 */
     u8 pad32C2[0x32C4 - 0x32C2];
     u16 repeated; /* 0x32C4 */

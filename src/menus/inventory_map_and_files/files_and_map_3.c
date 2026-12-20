@@ -3,6 +3,7 @@
    screen and the position records. File 2 draws the options screen from here too. */
 
 #include "common.h"
+#include "menu_ver.h"
 #include "ver.h"
 #include "sce.h"
 #include "options.h"
@@ -101,7 +102,7 @@ typedef struct {
     u8 pad4D;
     s8 unk4E;
     s8 unk4F;
-    u8 pad50[0x94 - 0x50];
+    u8 pad50[0x94 - 0x50 + INVCELL_US];
     u8 *mark;           /* 0x94: bit 0 of its third byte marks the cell */
 } StorageCell;
 
@@ -116,7 +117,7 @@ typedef struct {
 } StorageOwner;
 
 typedef struct {
-    u8 pad0[0x304C];
+    u8 pad0[MENU_US(0x304C)];
     u16 cursor[4];      /* 0x304C: the selected item per player */
 } StoragePanel;
 

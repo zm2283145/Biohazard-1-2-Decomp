@@ -73,7 +73,7 @@ s32 move_bounded_byte_cursor(UiScreen *s, u8 *cur, s32 limit);
 /* One slot of a player's item list. A slot with bit 7 of `present` set is two columns wide. */
 typedef struct {
     u8 present;
-    u8 pad1[0x98 - 1];
+    u8 pad1[0x98 - 1 + INVCELL_US];
 } CursorSlot;
 
 /* One player's part of the menu state: the item list starts 0x20 into it (stride 0x720 per player). */
@@ -82,7 +82,7 @@ typedef struct {
     CursorSlot slot[12];
 } PlayerItems;
 
-#define PLAYER_ITEMS(ui, player) ((PlayerItems *)((u8 *)(ui) + (player) * 0x720))
+#define PLAYER_ITEMS(ui, player) ((PlayerItems *)((u8 *)(ui) + (player) * (0x720 + 12 * INVCELL_US)))
 
 #define WIDE_SLOT 0x80
 

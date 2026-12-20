@@ -20,6 +20,7 @@
    folder. */
 
 #include "common.h"
+#include "menu_ver.h"
 #include "options.h"
 #include "game.h"
 #include "object.h"
@@ -58,7 +59,7 @@ typedef struct {
 typedef struct {
     u8 unk0[4];
     u8 open;            /* 0x04: 0 closed, 1 the menu, 2 ..., 4, 5 */
-    u8 unk5[0x32C0 - 5];
+    u8 unk5[MENU_US(0x32C0) - 5];
     u16 pad;            /* 0x32C0: buttons pressed */
     u16 held;           /* 0x32C2: (swapped as the button setting says) */
     u16 repeat;         /* 0x32C4 */
@@ -836,7 +837,7 @@ void reset_ui_state_for_previous_subpage(void) {
         m[2] = 0;
         m[1] = 0;
         m[0] = 0;
-        m[0x33B4] = 0;
+        m[MENU_US(0x33B4)] = 0;
         break;
     }
 }

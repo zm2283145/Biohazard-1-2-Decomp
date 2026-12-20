@@ -4,6 +4,7 @@
    Several of these have a File 2 twin in the *_f2.c files of this folder. */
 
 #include "common.h"
+#include "menu_ver.h"
 #include "ver.h"
 #include "gamedecl.h"
 #include "files_background.h"
@@ -80,7 +81,7 @@ s32 sprintf(char *buf, const char *fmt, ...);
 /* D_00720BE0 as the inventory sees it (pools.c and mapdata.c have the other views): two small tables, then the
    transient message and the frames left to show it. */
 typedef struct {
-    u8 pad0[0x3048];
+    u8 pad0[MENU_US(0x3048)];
     u8 a[12];
     s16 b[6];
     u8 pad3060[0x3300 - 0x3060];

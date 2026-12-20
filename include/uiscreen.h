@@ -3,6 +3,8 @@
 
 #include "common.h"
 
+#include "menu_ver.h"
+
 /* One cell of an item list on the inventory screen (stride 0x98): a player's pocket or a room storage slot. */
 typedef struct InvCell {
     u8 present;         /* 0x00: 0 for an empty cell */
@@ -11,7 +13,7 @@ typedef struct InvCell {
     s16 count;          /* 0x04: the quantity */
     u8 pad6[0x48 - 6];
     s32 flags;          /* 0x48: item_shows_count reads them */
-    u8 pad4C[0x98 - 0x4C];
+    u8 pad4C[0x98 - 0x4C + INVCELL_US];
 } InvCell;
 
 /* The in-game menu's state, reached through D_0023BFBC (the game's own code addresses it through $gp). Only the members

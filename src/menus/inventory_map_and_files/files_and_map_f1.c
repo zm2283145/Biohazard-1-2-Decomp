@@ -656,7 +656,7 @@ void draw_item_screen_item_model(void) {
 
     if (ui->unk0[0] == 0) {
         if (D_0047731F[gGamePlayerNo[0]].v == 9) {
-            sel = (u8 *)ui + 0x1CA0;
+            sel = (u8 *)ui + 0x1CA0 + 48 * INVCELL_US;
         } else {
             sel = D_00720B84[0];
         }

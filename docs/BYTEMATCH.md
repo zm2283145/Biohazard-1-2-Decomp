@@ -196,6 +196,11 @@ although their targets moved. A window of 2, 4 or 8 words on each side of the la
 at least four different words and three that are neither masked nor zero, must occur once
 in the overlay's data on each disc, around the referenced regional address.
 
+The US builds of File 1 have 0x20 more bytes in each item cell of the in-game menu
+(`include/menu_ver.h`), so the menu state past its 81 cells is 0xA20 bytes further on. The
+gameplay C is also compiled with `-DVERSION_F1_US` for those two discs. As for PAL, a whole
+source file takes that build only when it adds placements and keeps every earlier one.
+
 The disc checks run up to four passes. A label confirmed in one pass counts like a label
 with two callers in the next, so it can bracket or anchor a neighbour.
 
