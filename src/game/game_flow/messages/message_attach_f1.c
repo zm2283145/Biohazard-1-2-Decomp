@@ -14,6 +14,7 @@ extern f32 kTwoPi;
                        other way round (the game keeps 65536 in f2 and kTwoPi in f3) and multiply in the
                        other order. Only MW 3.0.3 gives the game's length and hazard nops; 3.0b38 and b52
                        come out 2 words short */
+/* File 1 only. */
 static inline f32 Msg_AngleToRadians(f32 a) {
     return a * kTwoPi / 65536.0f;
 }

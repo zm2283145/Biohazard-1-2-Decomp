@@ -128,8 +128,8 @@ typedef struct {
 } SwitchZoneRef;
 
 typedef struct {
-    u8 unk0[0x4700];
-    s16 sw[0x18];           /* 0x4700: per switch, how far it is worked */
+    u8 unk0[VER(0x4700, 0x4F00)];
+    s16 sw[VER(0x18, 0x20)];   /* 0x4700 / 0x4F00: per switch, how far it is worked */
 } RoomSwitches;
 
 /* Which net player (+ 1, 0xFF: none) has the room a mark's thing is in: a player's (type 0),
@@ -732,7 +732,14 @@ void decrement_remote_claim_timers(void) {
     }
 }
 
-/* File 1 only. */
+#ifdef VERSION_F2
+/* File 2's own room counter decrease (it is longer than File 1's). */
+void func_00543A60(u8 room, u8 slot, s32 amount);
+#define RoomCounter_Decrease func_00543A60
+#endif
+
+/* File 2 has 32 switches (at 0x4F00) and sends only the entries it fills.
+   Both games. */
 void apply_pending_route_edge_values(void) {
     s32 i;
     u32 b;
@@ -742,7 +749,7 @@ void apply_pending_route_edge_values(void) {
     SwitchMsg m;
 
     n = &m.n;
-    for (i = 0, *n = 0; i < 24; i++) {
+    for (i = 0, *n = 0; i < VER(24, 32); i++) {
         f = D_00470090.sw[i];
         if (f < 1.0f) {
             continue;
@@ -781,12 +788,19 @@ void apply_pending_route_edge_values(void) {
     }
     if (*n != 0) {
         m.type = 4;
+#ifdef VERSION_F2
+        m.len = *n * 4 + 8;   /* only the entries used */
+#else
         m.len = 0x30;
+#endif
         if (is_session_submode_1_or_2() == 1) {
             func_001AF000(5, (NetMsg *)&m, 0, 2);
         }
     }
 }
+#ifdef VERSION_F2
+#undef RoomCounter_Decrease
+#endif
 
 /* Tells the others enemy i's unk2E (v).
    Both games. */

@@ -290,7 +290,14 @@ Drafts that do not match the game yet: `append_sprite_blend_state`, `append_spri
 
 **File 1 only.**
 
-Drafts that do not match the game yet: `flAdjustScreen`, `set_item_icon_palette`, `set_item_icon_color`, `get_item_icon_row`, `Value`, `append_consecutive_item_icon_uploads`.
+| Function | What it does |
+|---|---|
+| `flAdjustScreen` | Sets the screen position adjustment |
+| `set_item_icon_palette` | Sets the palette choice for item message packets |
+| `set_item_icon_color` | Sets the colour word for item message packets |
+| `get_item_icon_row` | Returns the address of row y of a texture's pixels |
+| `Value` |  |
+| `append_consecutive_item_icon_uploads` | Adds the packets for a run of item icons to the item message, one after the other |
 
 ### [files_and_map_19_f1.c](files_and_map_19_f1.c)
 

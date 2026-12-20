@@ -986,5 +986,5 @@ D_0071AF10 = 0x0071AF10; // type:s8 size:0x11
 D_0071AF28 = 0x0071AF28; // type:s8 size:0xB
 D_0071AF40 = 0x0071AF40; // type:s8 size:0x11
 D_0071AF58 = 0x0071AF58; // type:s8 size:0xB
-Char_StepShoved2 = 0x005A19E0; // type:func
-Char_StepShoved3 = 0x005A2130; // type:func
+Char_StepShoved2 = 0x005A19E0; // type:func guess
+Char_StepShoved3 = 0x005A2130; // type:func guess

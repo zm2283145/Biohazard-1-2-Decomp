@@ -41,7 +41,7 @@ extern void (*D_0074DAA0[])(ActorF2 *);
 void func_006D3980(ActorF2 *t);
 
 s32 resolve_resource_byte_id_table32(u8 id);
-void func_006E5310(void);
+void Task_LiftRoomModelWithSound(void);
 void Job_Clear(Job *t);
 extern u8 gRoomCamerasCurrent[];     /* the camera in use */
 extern u16 D_003AEF56[];
@@ -145,7 +145,7 @@ void func_006DC4F0(ActorF2 *t) {
     D_0074DAA0[t->act[1]](t);
 }
 
-/* Job: starts the callback task func_006E5310, resets camera args[2] when it is the one in use, and ends.
+/* Job: starts the callback task Task_LiftRoomModelWithSound, resets camera args[2] when it is the one in use, and ends.
    File 2 only. */
 void func_006E5030(Job *j) {
     u8 *task;
@@ -154,7 +154,7 @@ void func_006E5030(Job *j) {
 
     switch (j->step) {
     case 0:
-        if ((task = create_callback_task(j, func_006E5310)) != NULL) {
+        if ((task = create_callback_task(j, Task_LiftRoomModelWithSound)) != NULL) {
             task[6] = resolve_resource_byte_id_table32(3);
         }
         n = j->args[2];

@@ -403,7 +403,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `service_disconnected_timed_claim_owners` | Releases the timed claims of players who have left the session |
 | `cancel_four_pending_commands` | Cancels the four pending commands of each player slot and tells the others, unless the session is idle |
 | `decrement_remote_claim_timers` | Counts down the timers of claims held by other players and releases a claim when its timer runs out |
-| `apply_pending_route_edge_values` |  |
+| `apply_pending_route_edge_values` | File 2 has 32 switches (at 0x4F00) and sends only the entries it fills |
 | `route_six_byte_type_six_two_argument` | Tells the others enemy i's unk2E (v) |
 | `route_eight_byte_type_seven_three` | Tells the others three bytes (a, b, c) as message 7 |
 | `apply_type_D_resource_notification_only` | For a message about our player (its byte 3): show_item_notice_lines with its word at 4 and bytes 2 and 6 |

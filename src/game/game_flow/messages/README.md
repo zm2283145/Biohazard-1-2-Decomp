@@ -29,6 +29,12 @@ Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFr
 
 Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFreeCharacter`, `Msg_ReserveCharacters`.
 
+### [message_attach_f1.c](message_attach_f1.c)
+
+**File 1 only.**
+
+Drafts that do not match the game yet: `Msg_AngleToRadians`, `Msg_AttachThing`.
+
 ### [message_characters.c](message_characters.c)
 
 | Function | What it does |

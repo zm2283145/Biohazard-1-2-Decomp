@@ -2958,7 +2958,7 @@ address,size,name,source
 0x6b14c0,228,classify_timed_claim_slot_with_explicit_owner_fallback,src/game/player/player_6.c
 0x6b15b0,136,decrement_remote_claim_timers,src/game/player/player_4.c
 0x6b1640,100,func_0065FDB0,src/game/player/player_32_f2.c
-0x6b16b0,704,,
+0x6b16b0,692,apply_pending_route_edge_values,src/game/player/player_4.c
 0x6b1970,464,,
 0x6b1b40,96,route_six_byte_type_six_two_argument,src/game/player/player_4.c
 0x6b1ba0,116,route_eight_byte_type_seven_three,src/game/player/player_4.c
@@ -4582,7 +4582,7 @@ address,size,name,source
 0x72cf80,220,script_op_give_slot_partner_item,src/game/scripts/scripts_14_f2.c
 0x72d060,272,script_op_give_partner_item,src/game/scripts/scripts_14_f2.c
 0x72d170,848,,
-0x72d4c0,304,,
+0x72d4c0,296,Thing_StepCameraSequence,src/game/scripts/camera_step_sequence.c
 0x72d5f0,736,,
 0x72d8d0,140,func_006DA580,src/game/scripts/scripts_12_f2.c
 0x72d960,80,,
@@ -4654,7 +4654,7 @@ address,size,name,source
 0x737be0,1120,,
 0x738040,1024,,
 0x738440,224,,
-0x738520,176,,
+0x738520,164,func_006E5030,src/game/scripts/scripts_18_f2.c
 0x7385d0,144,,
 0x738660,400,,
 0x7387f0,432,,

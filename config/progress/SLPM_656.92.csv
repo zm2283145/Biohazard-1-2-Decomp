@@ -8871,7 +8871,7 @@ game,classify_timed_claim_slot_against_local,0x65fb50,220,shared,src/game/player
 game,classify_timed_claim_slot_with_explicit_owner_fallback,0x65fc30,228,shared,src/game/player/player_6.c,False,False,True
 game,decrement_remote_claim_timers,0x65fd20,136,shared,src/game/player/player_4.c,False,False,True
 game,func_0065FDB0,0x65fdb0,100,version,src/game/player/player_32_f2.c,False,False,True
-game,func_0065FE20,0x65fe20,692,original,,False,False,True
+game,apply_pending_route_edge_values,0x65fe20,692,shared,src/game/player/player_4.c,False,False,True
 game,f2_func_006600E0,0x6600e0,456,original,,False,False,True
 game,route_six_byte_type_six_two_argument,0x6602b0,96,shared,src/game/player/player_4.c,False,False,True
 game,route_eight_byte_type_seven_three,0x660310,116,shared,src/game/player/player_4.c,False,False,True
@@ -10516,7 +10516,7 @@ game,func_006D9C00,0x6d9c00,96,version,src/game/scripts/scripts_11_f2.c,False,Fa
 game,script_op_give_slot_partner_item,0x6d9c60,216,version,src/game/scripts/scripts_14_f2.c,False,False,True
 game,script_op_give_partner_item,0x6d9d40,268,version,src/game/scripts/scripts_14_f2.c,False,False,True
 game,func_006D9E50,0x6d9e50,820,original,,False,False,True
-game,func_006DA190,0x6da190,284,original,,False,False,True
+game,Thing_StepCameraSequence,0x6da190,284,shared,src/game/scripts/camera_step_sequence.c,False,False,True
 game,func_006DA2B0,0x6da2b0,28,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_006DA2D0,0x6da2d0,676,original,,False,False,True
 game,func_006DA580,0x6da580,140,version,src/game/scripts/scripts_12_f2.c,False,False,True
@@ -10591,7 +10591,7 @@ game,func_006E4B50,0x6e4b50,1012,original,,False,False,True
 game,func_006E4F50,0x6e4f50,216,original,,False,False,True
 game,func_006E5030,0x6e5030,164,version,src/game/scripts/scripts_18_f2.c,False,False,True
 game,func_006E50E0,0x6e50e0,556,version,src/game/scripts/scripts_16_f2.c,False,False,True
-game,func_006E5310,0x6e5310,568,original,,False,False,True
+game,Task_LiftRoomModelWithSound,0x6e5310,568,shared,src/game/not_sorted_yet/room_model_lift.c,False,False,True
 game,func_006E5550,0x6e5550,556,version,src/game/scripts/scripts_16_f2.c,False,False,True
 game,func_006E5780,0x6e5780,616,original,,False,False,True
 game,func_006E59F0,0x6e59f0,584,original,,False,False,True

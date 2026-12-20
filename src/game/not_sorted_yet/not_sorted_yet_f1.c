@@ -1326,55 +1326,6 @@ void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 
 extern MoveKey *D_0023B330;         /* the fixed lift keys */
 
-#pragma push
-#pragma opt_loop_invariants off
-/* Lifts a bound room model along a fixed curve of key frames, sounds 170 at the start, ends the task at the last
-   key and releases the model.
-   File 1 only. */
-/* match: the original reads the step limit again on every pass, so loop-invariant motion is off. */
-void Task_LiftRoomModelWithSound(SlotTask *t) {
-    u8 *base = D_00470090;
-    MoveKey *key;
-    f32 y;
-    s8 i;
-
-    switch (t->step) {
-    case 0:
-        t->step++;
-        t->time = 0;
-        t->key = 0;
-        *(Pose16 *)t->pose = *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20);
-        bind_model_slot_to_external_pose_and_copy_current_pose(t->slot, t->pose);
-        request_bank2_sound_remapped(NULL, 0xAA);
-        break;
-    case 1:
-        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
-            key = &D_0023B330[t->key];
-            y = (key[1].offset - key[0].offset) * (f32)(t->time - key[0].frame) / (f32)(key[1].frame - key[0].frame);
-            y += key[0].offset;
-            t->time++;
-            if (key[1].frame <= t->time) {
-                key++;
-                t->key++;
-            }
-            if (key[1].frame < 0) {
-                t->step++;
-            }
-            t->pose[12] = ((f32 *)(base + (t->slot << 6)))[0xB50 / 4];
-            t->pose[13] = Raised(((f32 *)(base + (t->slot << 6)))[0xB54 / 4], y);
-            t->pose[14] = ((f32 *)(base + (t->slot << 6)))[0xB58 / 4];
-            t->pose[15] = ((f32 *)(base + (t->slot << 6)))[0xB5C / 4];
-        }
-        break;
-    case 2:
-        unbind_model_slot_and_clear_external_pose_pointer(t->slot);
-        *(Pose16 *)((u8 *)((t->slot << 6) + (s32)base) + 0xB20) = *(Pose16 *)t->pose;
-        Task_Free(t);
-        break;
-    }
-}
-#pragma pop
-
 extern MoveKey *D_0023B334;        /* the radian yaw keys */
 void EvFlag_PutAsOurs(s32 id, s32 on);
 

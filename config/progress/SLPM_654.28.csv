@@ -10138,7 +10138,7 @@ game,Actor_PlaceFromRoomData,0x6c6170,208,shared,src/game/not_sorted_yet/item_us
 game,Task_SlideModelSlotKeyframes,0x6c6240,776,version,src/game/not_sorted_yet/not_sorted_yet_38_f1.c,False,False,True
 game,Task_TurnRoomModelAboutY,0x6c6550,664,version,src/game/not_sorted_yet/not_sorted_yet_f1.c,False,False,True
 game,Task_LiftRoomModelByCurve,0x6c67f0,560,version,src/game/not_sorted_yet/not_sorted_yet_f1.c,False,False,True
-game,Task_LiftRoomModelWithSound,0x6c6a20,556,version,src/game/not_sorted_yet/not_sorted_yet_f1.c,False,False,True
+game,Task_LiftRoomModelWithSound,0x6c6a20,556,shared,src/game/not_sorted_yet/room_model_lift.c,False,False,True
 game,Task_TurnRoomModelByCurve,0x6c6c50,636,version,src/game/not_sorted_yet/not_sorted_yet_f1.c,False,False,True
 game,Task_SlideRoomModelAlongX,0x6c6ed0,548,version,src/game/not_sorted_yet/not_sorted_yet_29_f1.c,False,False,True
 game,func_006C7100,0x6c7100,560,original,,False,False,True
@@ -10237,7 +10237,7 @@ game,script_op_1ad_mark_active_first_three,0x6cfaa0,104,version,src/game/scripts
 game,script_op_give_slot_partner_item,0x6cfb10,224,version,src/game/scripts/scripts_17_f1.c,False,False,True
 game,script_op_give_partner_item,0x6cfbf0,276,version,src/game/scripts/scripts_17_f1.c,False,False,True
 game,func_006CFD10,0x6cfd10,788,original,,False,False,True
-game,func_006D0030,0x6d0030,280,version,src/game/scripts/scripts_11_f1.c,False,False,True
+game,Thing_StepCameraSequence,0x6d0030,280,shared,src/game/scripts/camera_step_sequence.c,False,False,True
 game,func_006D0150,0x6d0150,528,original,,False,False,True
 game,func_006D0360,0x6d0360,72,shared,src/game/scripts/scripts_2.c,False,False,True
 game,func_006D03B0,0x6d03b0,1156,original,,False,False,True

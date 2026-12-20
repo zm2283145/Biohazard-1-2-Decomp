@@ -1208,6 +1208,8 @@ Drafts that do not match the game yet: `record_hit_on_target`, `Hit_SweepSphereO
 |---|---|
 | `func_005B5380` | Starts motion 0, counts down the tentacle tip's wait and then chooses its next action or turn toward its target |
 
+### [room_model_lift.c](room_model_lift.c)
+
 ### [shot_step_drop_below_floor.c](shot_step_drop_below_floor.c)
 
 | Function | What it does |

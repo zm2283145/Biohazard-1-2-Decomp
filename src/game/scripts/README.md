@@ -8,6 +8,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [camera_step_sequence.c](camera_step_sequence.c)
+
+| Function | What it does |
+|---|---|
+| `Thing_StepCameraSequence` | Camera step sequence (mode 1 to 3 at +0xD6D, countdown at +0xD6E): when the countdown ends it queues the next camera task from the D_0023B3B0 table and ... |
+
 ### [enemy_zone.c](enemy_zone.c)
 
 | Function | What it does |
@@ -463,7 +469,6 @@ Drafts that do not match the game yet: `func_006CCEE0`.
 | `script_op_disarm_type33_records` | Script command: disarms every type 0x33 slot and kills every type 0x33 actor that belongs to the given owner id; returns 0 |
 | `script_op_arm_type35_records` | Script command: arms every type 0x35 slot and actor that belongs to the given owner id with a health and two values; returns 0 |
 | `script_op_1ad_mark_active_first_three` | Script command: sets a flag on one of the first three player actors when it is active |
-| `func_006D0030` | Camera step sequence (mode 1 to 3 at +0xD6D, countdown at +0xD6E): when the countdown ends it queues the next camera task from the D_0023B3B0 table and ... |
 | `func_006D0C00` | Plays motion 0xA, waits two frames (scaled by the frame rate) after it ends, then turns the actor half a turn and puts it in action 5 |
 | `func_006D11C0` | Plays the actor's current motion, then waits out its timer and the end of the animation before handing over |
 | `func_006D2B30` | The same as func_006C21E0, but with the whole low byte of the frame |
@@ -666,7 +671,7 @@ Drafts that do not match the game yet: `script_op_scenario1c_reassign_type1b_roo
 | `func_006D5890` | The same steps as func_00679230 with motions 4 and 3; the halfword at 0xBD2 chooses between two motion routines |
 | `func_006D9760` | When the player record named by the first value is in use and its byte 0xBB4 is set, clears its fields at 0x10C4 and 0x10C8 and runs two reset calls |
 | `func_006DC4F0` | Runs the handler for the enemy's current substate with its target in D_24B298 and the target's position in unkC60; func_006D3980 without a target |
-| `func_006E5030` | Job: starts the callback task func_006E5310, resets camera args[2] when it is the one in use, and ends |
+| `func_006E5030` | Job: starts the callback task Task_LiftRoomModelWithSound, resets camera args[2] when it is the one in use, and ends |
 
 ### [scripts_19_f1.c](scripts_19_f1.c)
 

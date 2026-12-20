@@ -4488,7 +4488,7 @@ address,size,name,source
 0x7030f0,228,script_op_give_slot_partner_item,src/game/scripts/scripts_17_f1.c
 0x7031e0,280,script_op_give_partner_item,src/game/scripts/scripts_17_f1.c
 0x703300,816,,
-0x703630,292,func_006D0030,src/game/scripts/scripts_11_f1.c
+0x703630,292,Thing_StepCameraSequence,src/game/scripts/camera_step_sequence.c
 0x703760,560,,
 0x703990,80,,
 0x7039e0,1200,,

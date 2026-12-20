@@ -12,7 +12,8 @@ extern s32 gSysDispAdjY;
 #ifdef VERSION_F2
 /* Moves the picture by (x, y).
    File 2 here; File 1 builds the same function as a static helper beside its caller, in
-   menus/inventory_map_and_files/files_and_map_17_f1.c. */
+   menus/inventory_map_and_files/files_and_map_17_f1.c.
+   File 2 only. */
 // src: MH2 0x00186D10
 // src: MH1 0x00179DB0
 void Display_SetOffset(s32 x, s32 y) {

@@ -365,7 +365,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `send_local_player_actor_full_or_auxiliary_state_event_candidate` | `game` 0064CF50 | 124 | [player_3.c](../../src/game/player/player_3.c) | Its name says: send local player actor full or auxiliary state event |
 | `Char_DoZoneAction` | `game` 0061D7A0 | 126 | [draft](../../src/game/player/movement/action_checks.c#L416) | Does the action of a door or zone the character asked for (doorPending, doorAction): starts the step that D\_006DD9B0 gives for it (while a status flag is set only some actions are allowed) |
 | `advance_actor_alignment_then_resource_flag_motion_action_candidate` | `game` 006D4AE0 | 126 | [player_f1.c](../../src/game/player/player_f1.c) | Its name says: advance actor alignment then resource flag motion action |
-| `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 0064F8C0 | 129 | [draft](../../src/game/player/player_4.c#L926) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
+| `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 0064F8C0 | 129 | [draft](../../src/game/player/player_4.c#L940) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
 | `align_states8e_8f` | `game` 005FAD10 | 130 | [draft](../../src/game/player/push_and_scripted/push_and_scripted_3.c#L263) | Walks to the door spot, then plays the motion for the alignment and starts the next state |
 | `tick_camera_oriented_effect_basis_and_child_lifetime` | `game` 00650E30 | 132 | [player_7.c](../../src/game/player/player_7.c) | Its name says: tick camera oriented effect basis and child lifetime |
 | `compose_related_actor_pair_node0d_pose_correction_from_timer_candidate` | `game` 006012C0 | 153 | [push_and_scripted.c](../../src/game/player/push_and_scripted/push_and_scripted.c) | Its name says: compose related actor pair node0d pose correction from timer |
@@ -485,7 +485,7 @@ The scripts that run a room's events.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `func_006D0150` | `game` 006D0150 | 132 | [scripts_11_f1.c](../../src/game/scripts/scripts_11_f1.c) | Calls Enemy\_FindFirstPlayerInPlay, func\_006D36F0, func\_006D3980 |
+| `func_006D0150` | `game` 006D0150 | 132 | [camera_step_sequence.c](../../src/game/scripts/camera_step_sequence.c) | Calls Enemy\_FindFirstPlayerInPlay, func\_006D36F0, func\_006D3980 |
 | `func_006D0840` | `game` 006D0840 | 141 | [scripts_2.c](../../src/game/scripts/scripts_2.c) | Called by func\_006D03B0, func\_006D11C0, func\_006D2160. Calls Enemy\_IsRunByThisMachine, func\_00604690 |
 | `func_006D3B60` | `game` 006D3B60 | 155 | [scripts_f1.c](../../src/game/scripts/scripts_f1.c) | Called by func\_006D03B0, func\_006D1150. Calls or\_primary\_animation\_track\_flags\_82, func\_006D4380, func\_006D2B30 |
 | `func_006D4070` | `game` 006D4070 | 174 | [scripts_7.c](../../src/game/scripts/scripts_7.c) | Called by func\_006CFD10. Calls Enemy\_IsRunByThisMachine, sample\_difficulty\_selector\_timer\_scale\_by\_actor\_parameter\_and\_global\_factor\_candidate, Enemy\_FindAttacker |
