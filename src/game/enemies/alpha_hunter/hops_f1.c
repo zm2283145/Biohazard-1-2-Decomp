@@ -3,6 +3,158 @@
 
 #include "alpha_hunter_actions.h"
 
+extern void (*D_006DAE20[])(Thing *t);  /* its actions */
+extern u8 D_006DAE10[];
+s32 func_005E31F0(Thing *t);
+void AlphaHunter_SetStepTimers(Thing *t);
+void AlphaHunter_CountDownCooldowns(Thing *t); /* match: the original passes the hunter, which it does not read */
+void Enemy_DecayKnockDown(Thing *t);
+void enqueue_work_pointer_with_tags2_7(Thing *t);
+void Enemy_RunKnockbacks();
+void Thing_UpdateTargetRelation(Thing *t, void *target);
+void Zone_Trigger(f32 r, f32 *pos, Thing *o, s32 mask);
+void build_rotated_actor_displacement_candidate_0062CA30(Thing *o);
+void send_once_actor_event_from_four_scenario_tables_candidate(Thing *t, s32 n);
+
+typedef struct {
+    s16 v[4];
+} HunterRot4;
+
+/* Runs the alpha hunter for one frame: points D_0023BEC0 at its work block, remembers where it was, answers a hit,
+   sets its collision sphere, runs its action (D_006DAE20), lets zones see it, moves it by its motion and tells the
+   other players what changed. An active hunter whose enemy set is not in our room hides (action 5, step 1).
+   File 1 only. */
+void AlphaHunter_Update(Thing *t) {
+    D_0023BEC0 = (HunterWork *)((u8 *)t + 0xCD8);
+    *(Vec3 *)t->prevPos = *(Vec3 *)t->pos;
+    *(HunterRot4 *)t->prevRot = *(HunterRot4 *)t->rot;
+    t->moveFlags = 0;
+    t->unkC82 = 0;
+    t->noHitTimer = 0;
+    t->tellOthers = 0;
+    Thing_UpdateTargetRelation(t, t->target);
+    Enemy_DecayKnockDown(t);
+    if (t->hitPending != 0 && func_005E31F0(t) != 0) {
+        AlphaHunter_SetStepTimers(t);
+        conditionally_encode_actor_action_and_flush_changed_record_candidate(t, 2);
+    }
+    t->unkC29 = t->posture;
+    t->unkC70 = *D_006F4CD8[0]->pose0;
+    t->unk1AC = t->unkC70;
+    t->unk1BC = t->unk1AC;
+    if (t->hp <= 0) {
+        t->enemyFlags |= 0x201;
+    } else {
+        t->enemyFlags &= ~0x201;
+    }
+    AlphaHunter_CountDownCooldowns(t);
+    D_006DAE20[t->act[0]](t);
+    if (t->visible == 1) {
+        Zone_Trigger(50.0f, t->pos, t, 1);
+    }
+    if (t->unkC82 == 0) {
+        build_rotated_actor_displacement_candidate_0062CA30(t);
+    }
+    enqueue_work_pointer_with_tags2_7(t);
+    Enemy_RunKnockbacks(t, D_006DAE10, D_0023BEC0);
+    conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
+    send_once_actor_event_from_four_scenario_tables_candidate(t, 0);
+    if (t->act[0] != 0 && (t->act[0] != 5 || t->act[1] != 1) && gOptions.room != gEnemySets[t->set].room) {
+        t->act[0] = 5;
+        t->act[1] = 1;
+        t->act[2] = 0;
+        t->act[3] = 0;
+    }
+}
+
+extern void *D_0023AB1C[];               /* its shadow */
+extern void *D_0023AB20[];               /* where it can be hit */
+extern u8 D_23BEB0[8];                  /* the down motion by side */
+extern u8 D_23BEB8[8];                  /* the hidden motion by entrance */
+extern u8 gEnemySetsDead[];
+extern u8 D_0071A052[];               /* the room byte of gEnemySets[0] (rows of 0x60) */
+void *memset(void *p, s32 c, u32 n);
+
+/* Action 0 of the alpha hunter: sets it up when it appears (shadow, hit shape, collision sphere, aim cleared). Then
+   it hides when its enemy set's room is not ours, lies down when the set says it is dead or down, hides behind its
+   entrance (unkC2B) when it has one, and otherwise starts moving with fresh step timers and tells the others.
+   File 1 only. */
+/* match: the room test reads the enemy set rows as bytes, as gEnemySetsDead does. */
+void AlphaHunter_Init(Thing *t) {
+    func_00340310(t->rot[0], t->rot[1], t->rot[2], (Mat44 *)t->mtx);
+    t->visible = 1;
+    t->moveScale = 1.0f;
+    t->unkC80 = 0;
+    t->motion = -1;
+    t->knockDown = 0;
+    t->noFloor = 0;
+    t->enemyFlags |= 0x201;
+    t->node = 0xFF;
+    t->nextNode = 0xFF;
+    t->shadowDef = D_0023AB1C[0];
+    t->hitShape = D_0023AB20[0];
+    t->unkC70 = *D_006F4CD8[0]->pose0;
+    t->unk1AC = t->unkC70;
+    t->unk1BC = t->unk1AC;
+    t->collMask = 0x20FFFF;
+    t->collMask2 = 0;
+    t->lookBone = 0x18;
+    t->unk551 = 0xD;
+    AlphaHunter_ClearAim(t);
+    D_0023BEC0->pad0[0x10] = 0;
+    D_0023BEC0->pad0[0x24] = 0;
+    memset(t->prevAct, 0, 4);
+    memset(t->unkC, 0, 8);
+    if (gOptions.room != D_0071A052[t->set * 0x60]) {
+        t->act[0] = 5;
+        t->act[1] = 1;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        t->visible = 0;
+        t->partShown[1] = 0;
+        t->unk_CA0 = -1;
+        t->unk_CA1 = 0xFF;
+        return;
+    }
+    if (gEnemySetsDead[t->set * 0x60] & 3) {
+        AlphaHunter_ChangeMotion(t, D_23BEB0[t->unkB9E]);
+        t->act[0] = 4;
+        t->act[1] = t->unkB9E;
+        t->act[2] = 3;
+        t->act[3] = 0;
+        t->hp = 0;
+        t->partShown[1] = 0;
+        t->unk_CA0 = -1;
+        t->unk_CA1 = 0xFF;
+        return;
+    }
+    if (t->unkC2B != 0) {
+        AlphaHunter_ChangeMotion(t, D_23BEB8[t->unkC2B & 0xFF]);
+        t->act[0] = 5;
+        t->act[1] = t->unkC2B;
+        t->act[2] = 0;
+        t->act[3] = 0;
+        t->visible = 0;
+        if (t->unkC2B != 2) {
+            t->partShown[1] = 0;
+            t->unk_CA0 = -1;
+            t->unk_CA1 = 0xFF;
+        }
+        return;
+    }
+    AlphaHunter_ChangeMotion(t, 0);
+    t->posture = 0;
+    t->act[0] = 1;
+    t->act[1] = 0;
+    t->act[2] = 0;
+    t->act[3] = 0;
+    t->partShown[1] = 0;
+    t->unk_CA0 = -1;
+    t->unk_CA1 = 0xFF;
+    AlphaHunter_SetStepTimers(t);
+    t->tellOthers = 1;
+}
+
 /* Hops backward (action 1, step 7) at frame 18 with speed 20 opposite its facing direction and 32 upward, falls to the
    floor, plays landing motion 5, and chooses its next target action.
    File 1 only. */

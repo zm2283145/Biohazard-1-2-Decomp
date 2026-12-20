@@ -839,6 +839,62 @@ void Task_SlideRoomModelAlongX(CurveTask *task) {
 }
 #pragma pop
 
+extern CurveKey *D_0023B33C;
+
+#pragma push
+#pragma opt_loop_invariants off
+/* A task that slides one room model along its y axis by a fixed curve (D_0023B33C, as many steps a frame as the
+   half-rate option asks for), with sound 0xB2 when it starts, then gives its pose back.
+   File 1 only. */
+/* match: as in Task_SlideRoomModelAlongX, the step limit is read again on every pass. */
+void Task_SlideRoomModelAlongY(CurveTask *task) {
+    PoseTab *poses = &D_470090;
+    CurveKey *k;
+    s8 i;
+    f32 y;
+
+    switch (task->state) {
+    case 0:
+        task->state++;
+        task->frame = 0;
+        task->key = 0;
+        task->unk4 = 3;
+        request_bank2_sound_remapped(NULL, 0xB2);
+        task->pose = poses->pose[task->slot];
+        bind_model_slot_to_external_pose_and_copy_current_pose(task->slot, &task->pose);
+        break;
+    case 1:
+        for (i = 0; i < gOptionsHalfRate[0] + 1; i++) {
+            k = &D_0023B33C[task->key];
+            y = (k[1].value - k[0].value) * (f32)(task->frame - k[0].frame) / (f32)(k[1].frame - k[0].frame);
+            y += k[0].value;
+            task->frame++;
+            if (k[1].frame <= task->frame) {
+                k++;
+                task->key++;
+            }
+            if (k[1].frame < 0) {
+                task->state++;
+            }
+            task->pose.m[12] = PoseAt(poses, task->slot)->m[12];
+            {
+                f32 *m = PoseAt(poses, task->slot)->m;
+
+                task->pose.m[13] = m[13] + y;
+            }
+            task->pose.m[14] = PoseAt(poses, task->slot)->m[14];
+            task->pose.m[15] = PoseAt(poses, task->slot)->m[15];
+        }
+        break;
+    case 2:
+        unbind_model_slot_and_clear_external_pose_pointer(task->slot);
+        poses->pose[task->slot] = task->pose;
+        Task_Free(task);
+        break;
+    }
+}
+#pragma pop
+
 /* Runs the lift of a puzzle room while a player is in room 62: it raises or lowers the room's models, and when its
    time is up sets its event flag and ends. A draft: the same instructions, other registers.
    File 1 only. */

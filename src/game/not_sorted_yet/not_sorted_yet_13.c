@@ -219,6 +219,248 @@ u8 select_actor_inventory_slot_compatible_with_resource_candidate(DrawObjFull *o
     return i;
 }
 
+/* A room model curve task (tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate runs it). */
+typedef struct {
+    s8 active;
+    u8 pad1[3];
+    s8 state;
+    u8 pad5;
+    u8 slot;            /* 0x06: the model slot it moves */
+    u8 pad7[9];
+    s16 frame;          /* 0x10 */
+    u8 pad12[0x24 - 0x12];
+    u8 *curve;          /* 0x24 */
+    void *owner;        /* 0x28 */
+    u8 pad2C[4];
+    f32 pose[16];       /* 0x30 */
+} ModelCurveTask;
+
+extern s16 D_473160[];             /* two countdowns the room script runs */
+extern u32 D_48AC10[];
+extern u8 *D_003065F4[];
+void *create_callback_task(void *arg, void *fn);
+void bind_model_slot_to_external_pose_and_copy_current_pose(s32 slot, void *pose);
+void unbind_model_slot_and_clear_external_pose_pointer(s32 slot);
+void tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate(void *task);
+
+/* Job: follows two countdowns (D_473160[0] and [1]), each with a flag (args[0], args[1], in player flag block 6), a
+   room model (args[2], args[3]) and a curve task (args[5], args[6]). Each time a countdown goes lower the model's
+   curve 2 starts again; at 0 the task is stopped and the flag is raised as an event flag. The job ends once both
+   flags are set.
+   File 1 only. */
+void Job_PlayModelCurvesOnCountdowns(Job *j) {
+    s32 *a = j->args;
+    s32 done = 0;
+    s16 *cnt = D_473160;
+    s32 i;
+    s32 *p;
+    ModelCurveTask *task;
+    ModelCurveTask **slot;
+    s16 *last;
+    u8 *w;
+
+    if (j->step == 0) {
+        j->step = 1;
+        ((s16 *)&j->unkC)[0] = cnt[0];
+        ((s16 *)&j->unkC)[1] = cnt[1];
+        a[5] = 0;
+        a[6] = 0;
+    }
+    for (i = 0; i < 2; i++, cnt++) {
+        p = &a[i];
+        if (!((D_48AC10 + 0x60)[(u32)p[0] >> 5] & (1 << (p[0] & 0x1F)))) {
+        if (*cnt <= 0) {
+            task = (ModelCurveTask *)p[5];
+            if (task != NULL && task->active == 1 && task->owner == j) {
+                unbind_model_slot_and_clear_external_pose_pointer(task->slot);
+                Task_Free(task);
+            }
+            EvFlag_PutAsOurs(p[0], 1);
+            continue;
+        }
+        last = (s16 *)((u8 *)j + i * 2 + 0xC);
+        if (*cnt < *last) {
+            slot = (ModelCurveTask **)&p[5];
+            task = *slot;
+            if (task != NULL && task->active == 1 && task->owner == j) {
+                unbind_model_slot_and_clear_external_pose_pointer(task->slot);
+                Task_Free(task);
+            }
+            *slot = NULL;
+            if ((task = create_callback_task(j, tick_ten_channel_scene_curve_matrix_task_and_release_bound_slot_candidate)) != NULL) {
+                w = D_003065F4[0] + 0x8000;
+                task->slot = (*(u8 **)(w + 4))[p[2]];
+                bind_model_slot_to_external_pose_and_copy_current_pose(task->slot, task->pose);
+                task->state = 0;
+                task->curve = (u8 *)((*(s32 **)(w + 0x10))[2] + (s32)w);
+                task->frame = 0;
+                *slot = task;
+            }
+            *last = *cnt;
+        }
+        } else {
+            done++;
+        }
+    }
+    if (done == 2) {
+        Job_Clear(j);
+    }
+}
+
+extern u32 D_48AC10[], D_48ACD0[];
+
+/* Job: a yes/no prompt (message args[0]). Yes raises event flag args[1] when event flag 0x207 is set and it is still
+   clear, sets flag args[2] in player flag block 3 and flag args[3] in block 0, and shows text args[0] + 1. A busy
+   player (or gGame.unkBD) ends it at once.
+   File 1 only. */
+void Job_AskThenSetThreeFlags(Job *j) {
+    if (test_selected_player_BA0_mask20000()) {
+        j->step = 3;
+    } else if (gGame.unkBD) {
+        j->step = 4;
+    } else {
+        gGame.unkB9 = 3;
+    }
+    switch (j->step) {
+    case 0:
+        j->step++;
+        Actor_QueueReaction(OUR_ACTOR, 5);
+        OUR_ACTOR->reactionPending = 2;
+        initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[0], 1);
+        break;
+    case 1:
+        tick_confirmation_input_and_route_parent_task_phase_candidate(j, 2, 3);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[0], 1);
+        break;
+    case 2:
+        if (FlagTest(gEventFlags, 0x207) && !FlagTest(gEventFlags, j->args[1])) {
+            EvFlag_PutAsOurs(j->args[1], 1);
+        }
+        D_48ACD0[(u32)j->args[2] >> 5] |= 1 << (j->args[2] & 0x1F);
+        D_48AC10[(u32)j->args[3] >> 5] |= 1 << (j->args[3] & 0x1F);
+        TimedText_ShowMode0(j->args[0] + 1, 0x3C);
+    case 3:
+        Actor_QueueReaction(OUR_ACTOR, 0);
+    case 4:
+        Job_Clear(j);
+        break;
+    }
+}
+
+/* Job: shows notice args[3] and a yes/no prompt (message args[1]). Yes clears notice args[3] when it belongs to the
+   current camera, shows notice args[4], raises event flag args[0] and, 40 frames later, shows text args[1] + 1. At the
+   end any notice of the current camera that is args[3] or args[4] is cleared. A busy player ends it at once.
+   File 1 only. */
+void Job_AskThenSwapNotices(Job *j) {
+    u32 cur;
+
+    if (test_selected_player_BA0_mask20000()) {
+        j->step = 4;
+    } else {
+        gGame.unkB9 = 3;
+    }
+    switch (j->step) {
+    case 0:
+        j->step++;
+        Actor_QueueReaction(OUR_ACTOR, 5);
+        OUR_ACTOR->reactionPending = 2;
+        publish_selected_notification_ID_duration_and_active_record_candidate((u8)j->args[3], 0xFFFF);
+        initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[1], 1);
+        break;
+    case 1:
+        tick_confirmation_input_and_route_parent_task_phase_candidate(j, 2, 4);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[1], 1);
+        break;
+    case 2:
+        j->step = 3;
+        j->unkC = 40;
+        cur = gRoomCamerasCurrent[0];
+        if (cur == j->args[3]) {
+            D_003AEF56[0] = 0;
+            D_003AEF84[cur].used = 0;
+        }
+        publish_selected_notification_ID_duration_and_active_record_candidate((u8)j->args[4], 0xFFFF);
+        EvFlag_PutAsOurs(j->args[0], 1);
+        break;
+    case 3:
+        if (--j->unkC > 0) {
+            break;
+        }
+        TimedText_ShowMode0(j->args[1] + 1, 0x3C);
+    case 4:
+        if (gRoomCamerasCurrent[0] == j->args[3] || gRoomCamerasCurrent[0] == j->args[4]) {
+            D_003AEF56[0] = 0;
+            /* match: the camera is read again after the store above */
+            D_003AEF84[((volatile u8 *)gRoomCamerasCurrent)[0]].used = 0;
+        }
+        Actor_QueueReaction(OUR_ACTOR, 0);
+        Job_Clear(j);
+        break;
+    }
+}
+
+extern u32 D_0023BE14;          /* how many players the game has */
+extern u32 D_48ACD0[];
+s32 Char_IsOutOfGame(DrawObjFull *p, s32 a);
+
+/* Job: a yes/no prompt (message args[2]). On yes it checks that every player still in the game is in room 0x21; if
+   not it asks again with message args[3]. Once they are, it raises event flag args[0], player flag args[1] and flag
+   args[2] in player flag block 3. A busy player ends it at once.
+   File 1 only. */
+void Job_AskAllInRoomThenSetFlags(Job *j) {
+    u32 i;
+    s8 all;
+    DrawObjFull *p;
+
+    if (test_selected_player_BA0_mask20000()) {
+        j->step = 4;
+    } else {
+        gGame.unkB9 = 3;
+    }
+    switch (j->step) {
+    case 0:
+        j->step++;
+        Actor_QueueReaction(OUR_ACTOR, 5);
+        OUR_ACTOR->reactionPending = 2;
+        initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[2], 1);
+        break;
+    case 1:
+        if ((s8)tick_confirmation_input_and_route_parent_task_phase_candidate(j, 2, 4) == 2) {
+            all = 1;
+            for (i = 0; i < D_0023BE14; i++) {
+                p = &gPlayers[i];
+                if (!(u8)Char_IsOutOfGame(p, 0) && p->room != 0x21) {
+                    all = 0;
+                }
+            }
+            if (all) {
+                j->step = 3;
+            } else {
+                initialize_confirmation_selection_and_register_draw_callback_candidate(j, 1);
+                display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[3], 1);
+            }
+        } else {
+            display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[2], 1);
+        }
+        break;
+    case 2:
+        tick_confirmation_input_and_route_parent_task_phase_candidate(j, 3, 4);
+        display_indexed_task_message_and_two_confirmation_strings_candidate(j->args[3], 1);
+        break;
+    case 3:
+        EvFlag_PutAsOurs(j->args[0], 1);
+        PlayerFlag_Put(j->args[1], 1, j->player);
+        D_48ACD0[(u32)j->args[2] >> 5] |= 1 << (j->args[2] & 0x1F);
+    case 4:
+        Actor_QueueReaction(OUR_ACTOR, 0);
+        Job_Clear(j);
+        break;
+    }
+}
+
 /* Job: a yes/no prompt (message args[4], the next one for character 6); yes sets event flag args[1] and plays sound
    0x66 at our player.
    File 1 only. */

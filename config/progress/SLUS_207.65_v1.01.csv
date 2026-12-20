@@ -46,7 +46,7 @@ address,size,name,source
 0x5719d0,1024,,
 0x571dd0,228,tick_surface_mark,src/game/not_sorted_yet/item_use_and_interaction_jobs.c
 0x571ec0,368,Effect_CreateOwnedByMode,src/game/not_sorted_yet/not_sorted_yet_27_f1.c
-0x572030,608,,
+0x572030,604,Effect_RunOwnedBurst,src/game/not_sorted_yet/not_sorted_yet_27_f1.c
 0x572290,272,,
 0x5723a0,512,,
 0x5725a0,232,spawn_effect_b9_burst,src/game/not_sorted_yet/not_sorted_yet_12.c
@@ -89,13 +89,13 @@ address,size,name,source
 0x574b40,308,Job_AskThenRecoverPlayer,src/game/player/recovery_prompt_f1.c
 0x574c80,1168,,
 0x575110,1072,,
-0x575540,656,,
+0x575540,648,Job_AskAllInRoomThenSetFlags,src/game/not_sorted_yet/not_sorted_yet_13.c
 0x5757d0,184,patch_selected_color_markup,src/game/not_sorted_yet/not_sorted_yet.c
 0x575890,128,,
 0x575910,496,,
-0x575b00,592,,
-0x575d50,560,,
-0x575f80,864,,
+0x575b00,588,Job_AskThenSwapNotices,src/game/not_sorted_yet/not_sorted_yet_13.c
+0x575d50,556,Job_AskThenSetThreeFlags,src/game/not_sorted_yet/not_sorted_yet_13.c
+0x575f80,860,Job_SlideTwoDoorSlots,src/game/not_sorted_yet/not_sorted_yet_27_f1.c
 0x5762e0,1920,,
 0x576a60,496,,
 0x576c50,704,,
@@ -4401,7 +4401,7 @@ address,size,name,source
 0x6faa40,864,,
 0x6fada0,1984,,
 0x6fb560,8,Job_ClearViaTableEntry,src/game/not_sorted_yet/not_sorted_yet_36_f1.c
-0x6fb570,624,,
+0x6fb570,624,Job_BlinkModelPairs,src/game/not_sorted_yet/not_sorted_yet_36_f1.c
 0x6fb7e0,2900,Job_RunLightPuzzle,src/game/not_sorted_yet/not_sorted_yet_36_f1.c
 0x6fc340,784,,
 0x6fc650,192,,

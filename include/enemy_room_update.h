@@ -21,7 +21,7 @@ void Caterpillar_Update(Thing *t);
 void Crowd_Update(Thing *t);
 void QueenLeech_Update(Thing *t);
 void RegisLicker_Update(Thing *t);
-void func_005DE430(Thing *t);
+void AlphaHunter_Update(Thing *t);
 void Neptune_Update(Thing *t);
 void Leechman_Update(Thing *t);
 void func_00655B10(Thing *t);

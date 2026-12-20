@@ -7,12 +7,12 @@ u32 D_006D52D0[12] = {
     (u32)Job_RollRoomPairFlags, (u32)Job_Clear,
     (u32)tick_work_four_digit_flag_selected_code_confirmation_candidate,
     (u32)Job_AskThreeChoicesThenReply,
-    (u32)tick_work_confirmation_wait_for_actor_readiness_then_publish_owner_and_bank_flags_candidate,
+    (u32)Job_AskAllInRoomThenSetFlags,
     (u32)Job_SlideTwoDoorSlots,
     (u32)func_00546210, (u32)Job_SpawnShotAndEffectsFromTables,
     (u32)Job_AskThenRecoverPlayer,
-    (u32)tick_work_confirm_swap_numeric_sequence_signal_flag_and_delayed_message_candidate,
-    (u32)tick_work_confirmation_publish_primary_bank_and_session_flags_with_distinct_cleanup_paths_candidate,
+    (u32)Job_AskThenSwapNotices,
+    (u32)Job_AskThenSetThreeFlags,
     (u32)Job_Clear,
 };
 
@@ -55,7 +55,7 @@ u32 D_006D65A0[24] = {
     (u32)Job_SpawnEffectOnRoomPlayers,
     (u32)Job_RunKind1ZoneForLocalPlayer, (u32)Job_OfferItem135Use,
     (u32)tick_four_alphanumeric_code_menu,
-    (u32)tick_two_counter_driven_child_models_and_complete_flag_pair_candidate,
+    (u32)Job_PlayModelCurvesOnCountdowns,
     (u32)Job_SetPlayerFlagAfterRandomDelay,
     (u32)consume_inventory_content34C2,
     (u32)Job_GiveEventToPlayer,
@@ -235,7 +235,7 @@ u32 D_006DED10[228] = {
 
 u32 D_00708230[24] = {
     (u32)func_006C77D0, (u32)func_006C7B30, (u32)Job_ClearViaTableEntry,
-    (u32)tick_actor_category_three_paired_model_slot_visibility_blink_candidate,
+    (u32)Job_BlinkModelPairs,
     (u32)Job_RunLightPuzzle,
     (u32)Job_MoveRoomLift,
     (u32)Zone_StartKind1ForPlayer, (u32)Job_SpawnEffectTripleList,

@@ -22,7 +22,7 @@ void AlphaHunter_RecoilThenRecoverOrDie(Thing *t);
 #ifdef VERSION_F1
 
 /* Actions. */
-void func_005DE680(Thing *t);
+void AlphaHunter_Init(Thing *t);
 void AlphaHunter_RunMoveAction(Thing *t);
 void AlphaHunter_RunTurnAction(Thing *t);
 void AlphaHunter_RunHurtAction(Thing *t);

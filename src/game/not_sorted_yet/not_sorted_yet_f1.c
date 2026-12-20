@@ -1049,53 +1049,6 @@ void *create_callback_task(void *arg, void *fn);
 void EvFlag_PutAsOurs(s32 id, s32 on);
 void request_bank1_sound_no_owner(f32 *pos, s32 sound);
 void tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate(void *t);
-/* The first time a player enters one of the listed room pairs, raises the pair's event flag and starts a task that
-   moves a room model along a curve, with a sound; returns the kind it started (2 when the pair was already done, 0
-   when it is not listed).
-   @bug: when no task can be made the sound call still reads the task's pose through a NULL pointer.
-   A draft: the table-scan loop is laid out differently (2 instructions more).
-   File 1 only. */
-#ifdef NON_MATCHING /* 123 words here against 121: logic and constants match, the table-scan loop does not. The original enters the loop with a jump to its test and keeps the index in a saved register (s2) with the kind in s3; here the compiler drops the first test and puts the index in a temporary, which shifts every register after it. */
-s8 Room_StartPairCurveOnce(s8 room, s8 other) {
-    CurveSpawn *task;
-    u32 i;
-    s8 model = -1;
-    s32 bit;
-    s8 kind;
-    RoomPair *p = D_006D5240;
-
-    for (i = 0; i < 34; i++, p++) {
-        if (p->room == room && p->other == other) {
-            model = p->model;
-            kind = (((u32 *)&D_0048AC10)[((s32)i + 0x60) >> 5] & (1 << (((s32)i + 0x60) & 0x1F))) != 0;
-            break;
-        }
-    }
-    if (model == -1) {
-        return kind;
-    }
-    bit = 1 << (((s32)i + 0x60) & 0x1F);
-    if ((gGlobalFlags[((s32)i + 0x60) >> 5] & bit) || room != gOptionsScenario[1]) {
-        return 2;
-    }
-    EvFlag_PutAsOurs((s32)i + 0x60, 1);
-    gGlobalFlags[((s32)i + 0x60) / 32] |= bit;
-    if (kind >= 2) {
-        kind = 0;
-    }
-    task = create_callback_task(0, tick_delayed_ten_channel_matrix_curve_task_and_conditional_commit_candidate);
-    if (task != NULL) {
-        task->slot = D_003065F4[0]->slotByModel[model];
-        task->channelSet = 0;
-        bind_model_slot_to_external_pose_and_copy_current_pose(task->slot, task->pose);
-        task->channels = D_0023A7A0[kind];
-        task->delay = 0;
-    }
-    request_bank1_sound_no_owner(&task->pose[12], kind + 0x29);
-    return kind;
-}
-#endif
-
 /* A 4x4 matrix copied as one block. */
 typedef struct {
     f32 m[16];

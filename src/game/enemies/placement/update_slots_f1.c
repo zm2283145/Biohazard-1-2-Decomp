@@ -51,7 +51,7 @@ EnemyStep D_006D7110[30] = {
     /* Crowd */                 Crowd_Update,
     /* Queen leech */           QueenLeech_Update,
     /* Regis licker */          RegisLicker_Update,
-    /* Alpha hunter */          func_005DE430,
+    /* Alpha hunter */          AlphaHunter_Update,
     /* Gamma hunter */          GammaHunter_Update,
     /* Neptune */               Neptune_Update,
     /* Leechman */              Leechman_Update,

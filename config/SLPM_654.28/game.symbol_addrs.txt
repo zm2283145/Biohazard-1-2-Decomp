@@ -1018,8 +1018,8 @@ Msg_AttachThing = 0x005417C0; // type:func guess
 create_traced_surface_mark_with_forward_and_downward_fallback_candidate = 0x005419D0; // type:func
 // src: BEHAVIOUR effect id and variant from a table by mode and selector; owner set
 Effect_CreateOwnedByMode = 0x00541EC0; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_actor_owned_effect_channel_parent_state_latch_and_five_tick_mirror_spawn_candidate = 0x00542030; // type:func
+// src: BEHAVIOUR an owned effect's update: follows the weapon muzzle and spawns a follower every 5 frames
+Effect_RunOwnedBurst = 0x00542030; // type:func
 // src: COMMUNITY unverified community label (high)
 apply_joint_effect_piece_program_rgb_transform_and_optional_camera_offset_candidate = 0x005427C0; // type:func
 // src: BEHAVIOUR the same two calls as three other copies; it tests no room
@@ -1075,16 +1075,16 @@ Job_AskThenRecoverPlayer = 0x00544A80; // type:func guess
 tick_work_four_digit_flag_selected_code_confirmation_candidate = 0x00544BC0; // type:func
 // src: BEHAVIOUR cursor 0 to 2, three flags decide reply 1 to 3, reply 3 plays a sound; step 3 frees the room camera and the player
 Job_AskThreeChoicesThenReply = 0x00545050; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_work_confirmation_wait_for_actor_readiness_then_publish_owner_and_bank_flags_candidate = 0x00545480; // type:func
+// src: BEHAVIOUR a job step: a yes/no prompt that waits until every player is in room 0x21, then sets three flags
+Job_AskAllInRoomThenSetFlags = 0x00545480; // type:func
 // src: COMMUNITY unverified community label (high)
 patch_selected_color_markup = 0x00545710; // type:func guess
 // src: BEHAVIOUR the first time the pair of rooms is entered raises its event flag and starts a model-slot curve task and a sound; no text
 Room_StartPairCurveOnce = 0x00545840; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_work_confirm_swap_numeric_sequence_signal_flag_and_delayed_message_candidate = 0x00545A30; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_work_confirmation_publish_primary_bank_and_session_flags_with_distinct_cleanup_paths_candidate = 0x00545C80; // type:func
+// src: BEHAVIOUR a job step: a yes/no prompt whose yes swaps one camera notice for another and raises an event flag
+Job_AskThenSwapNotices = 0x00545A30; // type:func
+// src: BEHAVIOUR a job step: a yes/no prompt whose yes sets an event flag and two player flags from its args
+Job_AskThenSetThreeFlags = 0x00545C80; // type:func
 // src: BEHAVIOUR starts two child tasks that slide a room model in two moves; render mask bit between; timer; cancel flag
 Job_SlideTwoDoorSlots = 0x00545EB0; // type:func
 // src: BEHAVIOUR six rooms in a table; takes a spot from the room's kind-1 zone; reaction 29 then 39
@@ -2143,8 +2143,8 @@ tick_four_alphanumeric_code_menu = 0x005868A0; // type:func guess
 compare_four_task_digit_bytes_code = 0x00586C20; // type:func guess
 // src: BEHAVIOUR up and down change the digit under the cursor and wrap, left and right move it, confirm moves on, cancel goes back
 CodeInput_EditDigits = 0x00586C80; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-tick_two_counter_driven_child_models_and_complete_flag_pair_candidate = 0x00586F00; // type:func
+// src: BEHAVIOUR a job step that replays two room model curves as two countdowns run down, then sets their flags
+Job_PlayModelCurvesOnCountdowns = 0x00586F00; // type:func
 // src: COMMUNITY unverified community label (confirmed)
 tick_selected_player_request8_message = 0x00587120; // type:func guess
 // src: BEHAVIOUR stands our player at a table point with reaction 0x16, waits 30 or 60 frames, sets the event flag
@@ -3391,6 +3391,8 @@ GMutant_MoveWaitingOne = 0x005DE2C0; // type:func
 admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate = 0x005DE350; // type:func
 // src: BEHAVIOUR ENTER_ACTION_ONE with step 8; no save
 Char_StartStep8 = 0x005DE410; // type:func guess
+// src: BEHAVIOUR the alpha hunter's update for a frame (slot 22 of the enemy update table)
+AlphaHunter_Update = 0x005DE430; // type:func
 // src: BEHAVIOUR index 1 of the action table: updates its interest in players, runs the steps of D_006DAE50 (the community label was dispatch_actor_60f710_primary_one_cached_target_and_thirteen_states_candidate)
 AlphaHunter_RunMoveAction = 0x005DE950; // type:func
 // src: BEHAVIOUR step 0 of the move table: sets a wait and starts an idle motion (the community label was initialize_actor_60f710_idle_motion)
@@ -6665,10 +6667,12 @@ Task_LiftRoomModelWithSound = 0x006C6A20; // type:func
 Task_TurnRoomModelByCurve = 0x006C6C50; // type:func
 // src: BEHAVIOUR moves one room model along x by a fixed table of key frames, steps by half-rate setting
 Task_SlideRoomModelAlongX = 0x006C6ED0; // type:func
+// src: BEHAVIOUR moves one room model along y by a fixed table of key frames, with sound 0xB2 at the start
+Task_SlideRoomModelAlongY = 0x006C7100; // type:func
 // src: BEHAVIOUR only calls Job_Clear with its argument
 Job_ClearViaTableEntry = 0x006C82E0; // type:func
-// src: COMMUNITY unverified community label (high)
-tick_actor_category_three_paired_model_slot_visibility_blink_candidate = 0x006C82F0; // type:func
+// src: BEHAVIOUR a job step that keeps pairs of room models flagged (likely hidden) until a flag is set, then blinks one of each pair
+Job_BlinkModelPairs = 0x006C82F0; // type:func
 // src: BEHAVIOUR pad presses move a cursor and flip a pattern of lights; all lit sets event flag 0x5E
 Job_RunLightPuzzle = 0x006C8560; // type:func
 // src: BEHAVIOUR while a player is in room 0x3E raises or lowers the room models; sets its event flag when the time is up
@@ -7699,7 +7703,9 @@ Enemy30_ComeBack = 0x005DD110; // type:func
 Enemy30_SetStepTimers = 0x005DD730; // type:func
 // src: BEHAVIOUR index 10 of the action table runs the steps of jtbl_23AB48; step 0 is AlphaHunter_ResetStep
 AlphaHunter_RunResetAction = 0x005E3090; // type:func
-// src: BEHAVIOUR function: Stops the alpha hunter's aiming and sets all its aiming angles to zero. (C name func_005E3A90; called by func_005DE680, tick_approach_by_distance; src/both_games/game/enemies/alpha_hunter/al
+// src: BEHAVIOUR action 0 of the alpha hunter: sets it up and picks hidden, down or moving
+AlphaHunter_Init = 0x005DE680; // type:func
+// src: BEHAVIOUR function: Stops the alpha hunter's aiming and sets all its aiming angles to zero. (C name func_005E3A90; called by AlphaHunter_Init, tick_approach_by_distance; src/both_games/game/enemies/alpha_hunter/al
 AlphaHunter_ClearAim = 0x005E3A90; // type:func
 // src: BEHAVIOUR function: Turns part of the alpha hunter's body toward a near target ahead of it, or back to straight. (C name func_005E3AF0; called by tick_standing_aim, tick_approach_by_distance; src/both_games/gam
 AlphaHunter_AimBodyAtTarget = 0x005E3AF0; // type:func

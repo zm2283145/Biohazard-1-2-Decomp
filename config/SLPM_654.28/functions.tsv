@@ -46,7 +46,7 @@ game	005417C0	129	Msg_AttachThing	left
 game	005419D0	255	create_traced_surface_mark_with_forward_and_downward_fallback_candidate	left	5AC220 54D420 5E5BC0 5E5B40 620B70
 game	00541DD0	57	tick_surface_mark	C	620530
 game	00541EC0	92	Effect_CreateOwnedByMode	C	620B70 621600 560400 620C50
-game	00542030	151	tick_actor_owned_effect_channel_parent_state_latch_and_five_tick_mirror_spawn_candidate	left	542290 541EC0 620ED0 621540 620530
+game	00542030	151	Effect_RunOwnedBurst	C	542290 541EC0 620ED0 621540 620530
 game	00542290	63	Effect_PlaceAtWeaponMuzzle	C	
 game	00542390	128	func_00542390	left	620B70 621600 560400 620C50
 game	00542590	58	spawn_effect_b9_burst	C	620DB0
@@ -91,12 +91,12 @@ game	00544960	72	Job_SpawnShotAndEffectsFromTables	C	552800 5AE470 588E30
 game	00544A80	77	Job_AskThenRecoverPlayer	C	589B70 5400E0 574ED0 574C10 540CC0 574F30 62EBF0 588E30
 game	00544BC0	291	tick_work_four_digit_flag_selected_code_confirmation_candidate	left	58EBC0 58EB70 5400E0 574ED0 586E40 574C10 574F30 574C00 574D30 586C80 5403E0 540CC0 588E30
 game	00545050	266	Job_AskThreeChoicesThenReply	left	589C20 540CC0 58EB70 545710 574C00 5403E0 5400E0 588E30
-game	00545480	161	tick_work_confirmation_wait_for_actor_readiness_then_publish_owner_and_bank_flags_candidate	left	589C20 540CC0 574ED0 574C10 574F30 634640 5403E0 5405F0 588E30
+game	00545480	161	Job_AskAllInRoomThenSetFlags	C	589C20 540CC0 574ED0 574C10 574F30 634640 5403E0 5405F0 588E30
 game	00545710	46	patch_selected_color_markup	C	
 game	005457D0	28	func_005457D0	C	5403E0
-game	00545840	121	Room_StartPairCurveOnce	left	5403E0 543800 5A79E0
-game	00545A30	147	tick_work_confirm_swap_numeric_sequence_signal_flag_and_delayed_message_candidate	left	589C20 540CC0 58EB70 574ED0 574C10 574F30 5403E0 5400E0 588E30
-game	00545C80	139	tick_work_confirmation_publish_primary_bank_and_session_flags_with_distinct_cleanup_paths_candidate	left	589C20 540CC0 574ED0 574C10 574F30 5403E0 5400E0 588E30
+game	00545840	121	Room_StartPairCurveOnce	C	5403E0 543800 5A79E0
+game	00545A30	147	Job_AskThenSwapNotices	C	589C20 540CC0 58EB70 574ED0 574C10 574F30 5403E0 5400E0 588E30
+game	00545C80	139	Job_AskThenSetThreeFlags	C	589C20 540CC0 574ED0 574C10 574F30 5403E0 5400E0 588E30
 game	00545EB0	215	Job_SlideTwoDoorSlots	C	543800 551690 5405F0 5AC1F0 5AC1C0 588E30
 game	00546210	476	func_00546210	left	6AE930 551950 637BD0 540CC0 58EB70 5A7AF0 5A7AB0 574D30 5405F0 5910F0 6383C0 540370 588E30
 game	00546980	122	Job_ReturnPlayerFromZone	C	551950 540CC0 5AC010 637BD0 588E30
@@ -851,7 +851,7 @@ game	005868A0	223	tick_four_alphanumeric_code_menu	C	589C20 540CC0 58EB70 574ED0
 game	00586C20	21	compare_four_task_digit_bytes_code	C	
 game	00586C80	109	CodeInput_EditDigits	left	586E40 574C00 574D30
 game	00586E40	46	CodeEntry_WriteCellsWithLetters	C	
-game	00586F00	133	tick_two_counter_driven_child_models_and_complete_flag_pair_candidate	left	5A7A60 5436F0 5403E0 543800 5A79E0 588E30
+game	00586F00	133	Job_PlayModelCurvesOnCountdowns	C	5A7A60 5436F0 5403E0 543800 5A79E0 588E30
 game	00587120	93	tick_selected_player_request8_message	C	589C20 540CC0 574ED0 574C10 574F30 5403E0 588E30
 game	005872A0	81	Job_StandPlayerThenSetFlag	C	540CC0 5403E0 588E30
 game	005873F0	113	tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate	left	589C20 540CC0 574ED0 574C10 574F30 5405F0 588E30
@@ -1814,8 +1814,8 @@ game	005DE250	25	GMutant_IsOneWaiting	C
 game	005DE2C0	34	GMutant_MoveWaitingOne	C	
 game	005DE350	48	admit_actor_60bd20_received_command_by_state_distance_and_yaw_candidate	C	
 game	005DE410	7	Char_StartStep8	C	
-game	005DE430	147	func_005DE430	left	579A40 60EB00 5E31F0 5E4000 576690 5E47A0 5ABBE0 62CA30 6031B0 577870 576A70
-game	005DE680	180	func_005DE680	left	5E3A90 5E3ED0 5E4000
+game	005DE430	147	AlphaHunter_Update	C	579A40 60EB00 5E31F0 5E4000 576690 5E47A0 5ABBE0 62CA30 6031B0 577870 576A70
+game	005DE680	180	AlphaHunter_Init	C	5E3A90 5E3ED0 5E4000
 game	005DE950	21	AlphaHunter_RunMoveAction	C	604750
 game	005DE9B0	37	AlphaHunter_Idle	C	603480 5E3ED0 55C4E0 5DEA50 5AD890
 game	005DEA50	66	AlphaHunter_IdleWatchForTarget	C	55C030 5E3900 604000 6033A0 5E3980
@@ -4419,7 +4419,7 @@ game	006C67F0	140	Task_LiftRoomModelByCurve	C	5A79E0 5A7A60 5436F0
 game	006C6A20	139	Task_LiftRoomModelWithSound	C	5A79E0 5A7A60 5436F0
 game	006C6C50	159	Task_TurnRoomModelByCurve	C	5403E0 5A79E0 5A7A60 5436F0
 game	006C6ED0	137	Task_SlideRoomModelAlongX	C	5A79E0 5A7A60 5436F0
-game	006C7100	140	func_006C7100	left	5A79E0 5A7A60 5436F0
+game	006C7100	140	Task_SlideRoomModelAlongY	C	5A79E0 5A7A60 5436F0
 game	006C7330	86	Task_TurnRoomModelWithOwner	C	5A79E0 5A7A60 5436F0
 game	006C7490	101	Eff_PlaySoundCrossHeight	C	5436F0
 game	006C7630	67	Task_PlaySoundAtFollowedPart	C	5436F0
@@ -4427,7 +4427,7 @@ game	006C7740	33	Char_RunHandlerForType	C
 game	006C77D0	215	func_006C77D0	left	543800 551690 5405F0 5AC1F0 5AC1C0 588E30
 game	006C7B30	492	func_006C7B30	left	588E30 6AE930 551950 637BD0 540CC0 58EB70 5A7AF0 5A7AB0 574D30 5405F0 5910F0 6383C0 540370
 game	006C82E0	2	Job_ClearViaTableEntry	C	588E30
-game	006C82F0	156	tick_actor_category_three_paired_model_slot_visibility_blink_candidate	left	551690
+game	006C82F0	156	Job_BlinkModelPairs	C	551690
 game	006C8560	725	Job_RunLightPuzzle	C	5A7AF0 5A7AB0 551690 5A79E0 574C00 574ED0 574F30 574C10 5405F0 5403E0 588E30
 game	006C90C0	193	Job_MoveRoomLift	left	634640 5403E0 588E30
 game	006C93D0	45	Zone_StartKind1ForPlayer	C	6AE930 551950 5405F0 5910F0
