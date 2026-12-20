@@ -42,7 +42,7 @@ Smoke, sparks, blood and other effects.
 | `func_005B9E50` | `game` 005B9E50 | 254 | [effects_5.c](../../src/game/effects/effects_5.c) | Calls Effect\_Free, Coll\_GetFloorHeight, Effect\_Spawn |
 | `func_005B99B0` | `game` 005B99B0 | 294 | [draft](../../src/game/effects/effects.c#L196) | The splashes a character makes: for each of its bones in the table of splash bones (the effect's kind picks the set), one splash where the bone is in the water's band and one where it crosses the ... |
 | `func_00623570` | `game` 00623570 | 296 | [effects.c](../../src/game/effects/effects.c) | Calls RoomLight\_SetCurrent, Effect\_Free |
-| `update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate` | `game` 00622F00 | 390 | [effect_sampled_updates_f1.c](../../src/game/effects/effect_sampled_updates_f1.c) | Its name says: update resource bound render work parent identity child sampling and fade lifecycle |
+| `update_resource_bound_render_work_parent_identity_child_sampling_and_fade_lifecycle_candidate` | `game` 00622F00 | 390 | [effect_sampled_updates.c](../../src/game/effects/effect_sampled_updates.c) | Its name says: update resource bound render work parent identity child sampling and fade lifecycle |
 
 ## Game: enemies
 

@@ -3,7 +3,7 @@
 #include "regis_licker_steps.h"
 
 /* Actions. */
-EnemyStep D_007185C0[5] = {
+EnemyStep D_006D6490[5] = {
     func_00583CA0,
     RegisLicker_RunIdleAction,
     RegisLicker_RunAttackAction,

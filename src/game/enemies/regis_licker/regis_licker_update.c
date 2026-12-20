@@ -1,7 +1,9 @@
-/* FILE 1 ONLY | game > enemies > regis licker > regis_licker_update_f1.c */
-/* Regis Licker (type 20), File 1: its frame update (RegisLicker_Update) and its two ways of dying in action 4. */
+/* BOTH GAMES | game > enemies > regis licker > regis_licker_update.c */
+/* Regis Licker (type 20): its frame update (RegisLicker_Update, both games) and, in File 1, its two ways of dying in
+   action 4. */
 
 #include "common.h"
+#include "ver.h"
 #include "enemy_knock.h"
 #include "gamedecl.h"
 #include "thing.h"
@@ -25,11 +27,15 @@ s16 Thing_GetTargetAngle(Thing *t, void *target);
 u8 RegisLicker_TakeHit(Thing *t);
 void RegisLicker_SetStepTimers(Thing *t);
 s32 RegisLicker_TryCloseSnare(Thing *t);
+#ifdef VERSION_F2
+s32 func_005859F0(Thing *t);
+#endif
 void build_rotated_actor_displacement_candidate_0062CA30(Thing *t);
 void enqueue_work_pointer_with_tags2_7(Thing *t);
 void Enemy_RunKnockbacks();
 void RegisLicker_SetAction(Thing *t, s32 act, s32 step);
 
+#ifdef VERSION_F1
 /* match: the AND through a helper loads the table word and the bit in the original's order.
    File 1 only. */
 static inline u32 MaskedBits(u32 set, u32 mask) {
@@ -67,10 +73,12 @@ void RegisLicker_CollapseStep(Thing *t) {
         break;
     }
 }
+#endif
 
 /* Runs the Regis Licker for one frame: keeps its old angles, looks at its target, answers a hit, runs the function
-   of its current action, moves it and tells the others what it did.
-   File 1 only. */
+   of its current action, moves it and tells the others what it did. File 2 also clears flag 0x2000 at the start and
+   has no session check at the end.
+   Both games. */
 void RegisLicker_Update(Thing *t) {
     s32 r;
     void *target;
@@ -80,7 +88,7 @@ void RegisLicker_Update(Thing *t) {
     t->noFloor = 1;
     t->noHitTimer = 0;
     t->tellOthers = 0;
-    t->enemyFlags &= ~0x100;
+    t->enemyFlags &= ~VER(0x100, 0x2100);
     target = t->target;
     if (target != 0) {
         t->targetDist = Enemy_MeasureTargetDistance(t, target);
@@ -101,7 +109,12 @@ void RegisLicker_Update(Thing *t) {
         t->enemyFlags &= ~0x301;
     }
     t->unkC29 = t->posture;
+#ifdef VERSION_F2
+    /* File 2's Regis Licker has its own close-snare check. */
+    if (func_005859F0(t) == 0) {
+#else
     if (RegisLicker_TryCloseSnare(t) == 0) {
+#endif
         D_006D6490[t->act[0]](t);
     }
     if (t->unkC82 == 0) {
@@ -110,11 +123,14 @@ void RegisLicker_Update(Thing *t) {
     enqueue_work_pointer_with_tags2_7(t);
     Enemy_RunKnockbacks(t, D_006D64E0, t->unkCD8);
     conditionally_encode_actor_action_and_flush_changed_record_candidate(t, t->tellOthers);
+#ifndef VERSION_F2
     if (is_session_submode_1_or_2() == 1) {   /* match: the compare stays with nothing left to skip */
         return;
     }
+#endif
 }
 
+#ifdef VERSION_F1
 /* Action 4, step 0 (File 1). Falls: plays motions 0x12, 0x13 and 0x10 in turn (the last one on the floor), then
    starts action 4, step 1. In room 0x23 of scenario 2 it first sets event flag 0x12E.
    File 1 only. */
@@ -153,3 +169,4 @@ void RegisLicker_FallToFloorStep(Thing *t) {
         break;
     }
 }
+#endif

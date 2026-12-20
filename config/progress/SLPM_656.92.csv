@@ -6682,7 +6682,7 @@ game,GammaHunter_AlignToFloor,0x583460,1044,original,,False,False,True
 game,GammaHunter_CheckWaterEdge,0x583880,404,original,,False,False,True
 game,GammaHunter_CheckSavedPose,0x583a20,216,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,GammaHunter_EnterStep7,0x583b00,28,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
-game,func_00583B20,0x583b20,376,original,,False,False,True
+game,RegisLicker_Update,0x583b20,376,shared,src/game/enemies/regis_licker/regis_licker_update.c,False,False,True
 game,func_00583CA0,0x583ca0,668,original,,False,False,True
 game,RegisLicker_RunIdleAction,0x583f40,32,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
 game,RegisLicker_IdleStep,0x583f60,200,shared,src/game/enemies/regis_licker/regis_licker.c,False,False,True
@@ -6996,7 +6996,7 @@ game,Char_StepSideDrop,0x59f8e0,740,shared,src/game/player/hurt/hurt.c,False,Fal
 game,func_0059FBD0,0x59fbd0,668,original,,False,False,True
 game,Char_DieFromAttackB,0x59fe70,568,version,src/game/not_sorted_yet/not_sorted_yet_42_f2.c,False,False,True
 game,func_005A00B0,0x5a00b0,404,original,,False,False,True
-game,func_005A0250,0x5a0250,640,original,,False,False,True
+game,Char_StepShoved,0x5a0250,640,shared,src/game/player/hurt/hurt.c,False,False,True
 game,func_005A04D0,0x5a04d0,588,original,,False,False,True
 game,Char_DieFromAttackC,0x5a0720,568,version,src/game/not_sorted_yet/not_sorted_yet_42_f2.c,False,False,True
 game,func_005A0960,0x5a0960,2124,original,,False,False,True
@@ -8430,7 +8430,7 @@ game,Effect_UpdateSimple,0x628720,276,version,src/game/effects/effect_random_yaw
 game,func_00628840,0x628840,440,original,,False,False,True
 game,Effect_AdjustPartFade,0x628a00,204,version,src/game/effects/effects_f2.c,False,False,True
 game,Effect_UpdateWithSound,0x628ad0,400,version,src/game/effects/effect_update_with_sound_f2.c,False,False,True
-game,func_00628C60,0x628c60,428,original,,False,False,True
+game,Effect_UpdateTumblingFragment,0x628c60,428,shared,src/game/effects/effect_sampled_updates.c,False,False,True
 game,Effect_WaitThenStart,0x628e10,68,shared,src/game/effects/effect_room_lights_and_followers.c,False,False,True
 game,Effect_SpawnUnderOwnerPeriodically,0x628e60,332,version,src/game/player/player_37_f2.c,False,False,True
 game,func_00628FB0,0x628fb0,1784,original,,False,False,True

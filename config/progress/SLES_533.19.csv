@@ -1179,7 +1179,7 @@ address,size,name,source
 0x617f50,416,,
 0x6180f0,224,,
 0x6181d0,32,,
-0x6181f0,384,,
+0x6181f0,376,RegisLicker_Update,src/game/enemies/regis_licker/regis_licker_update.c
 0x618370,672,,
 0x618610,32,,
 0x618630,200,RegisLicker_IdleStep,src/game/enemies/regis_licker/regis_licker.c
@@ -2976,7 +2976,7 @@ address,size,name,source
 0x6c4040,448,,
 0x6c4200,204,Effect_AdjustPartFade,src/game/effects/effects_f2.c
 0x6c42d0,400,Effect_UpdateWithSound,src/game/effects/effect_update_with_sound_f2.c
-0x6c4460,432,,
+0x6c4460,428,Effect_UpdateTumblingFragment,src/game/effects/effect_sampled_updates.c
 0x6c4610,68,Effect_WaitThenStart,src/game/effects/effect_room_lights_and_followers.c
 0x6c4660,336,,
 0x6c47b0,1792,,

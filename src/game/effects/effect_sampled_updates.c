@@ -1,4 +1,4 @@
-/* FILE 1 ONLY | game > effects > effect_sampled_updates_f1.c */
+/* BOTH GAMES | game > effects > effect_sampled_updates.c */
 /* Effects that wait out a delay and then sample their parts every frame, the spinning effect, and the one that drops
    effects on the floor under a character. */
 
@@ -70,6 +70,7 @@ s32 admit_owner_periodic_effect_for_flagged_motion_states_except_substate34(Draw
 Obj250L *Effect_Spawn(Mat44 *m, f32 *ofs, s32 mask, s16 id, s32 variant, s32 flags, void *update);
 void request_class0_actor_sound(DrawObjFull *o, s32 a);
 
+#ifdef VERSION_F1
 /* A delayed effect that samples the transform of each of its child parts every frame: waits out its delay, then runs
    until its timer ends, when it restarts, holds or releases itself by its completion mode.
    File 1 only. */
@@ -305,10 +306,11 @@ void Effect_UpdateThenFadeOut(Obj250L *e) {
         break;
     }
 }
+#endif
 
 /* A delayed effect that starts spinning in a random direction once its delay is over and moves under its acceleration,
    until it has faded out or run for too long.
-   File 1 only. */
+   Both games. */
 void Effect_UpdateTumblingFragment(Obj250L *e) {
     SpinView *v = (SpinView *)e;
     f32 m[16];
@@ -342,12 +344,15 @@ void Effect_UpdateTumblingFragment(Obj250L *e) {
     if (--e->timer3 < 0) {
         v->fade -= e->unkF0;
         if (v->fade < 0.0f || e->timer3 < -1000) {
+#ifndef VERSION_F2
             Effect_ReleaseParts(e);
+#endif
             Effect_Free(e);
         }
     }
 }
 
+#ifdef VERSION_F1
 /* While its owner has status bit 2 set, drops a short-lived effect on the floor under the owner every 30 to 37
    frames and plays a sound, if the owner is in the current room and its action allows it; releases itself when the
    owner or the status is gone.
@@ -382,3 +387,4 @@ void Effect_SpawnUnderOwnerPeriodically(Obj250L *e) {
         Effect_Free(e);
     }
 }
+#endif

@@ -352,15 +352,21 @@ void Char_StepSideDrop(DrawObjFull *o) {
     }
 }
 
-/* Turns to face the actor in contact, plays the shove reaction for its side, then knocks the character down.
-   File 1 only. */
+#ifdef VERSION_F2
+void func_0063C500(DrawObjFull *o, s32 a);
+#endif
+
+/* Turns to face the actor in contact, plays the shove reaction for its side, then knocks the character down. File 2
+   also sets move flag 0x10, and knocks it down with its own routine (func_0063C500, with 1). File 2 has three
+   copies of this step; this is the first (0x005A0250).
+   Both games. */
 void Char_StepShoved(DrawObjFull *o) {
     s16 side;
     s16 yaw;
     u8 *t;
     s16 idx;
 
-    o->moveFlags |= 8;
+    o->moveFlags |= VER(8, 0x18);
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;
@@ -413,7 +419,11 @@ void Char_StepShoved(DrawObjFull *o) {
             o->unk92 -= 0x4000;
             flmatRotY33((f32 *)(*(u8 **)((u8 *)o->model + 0x824) + 0x40), D_00239CDC);
         }
+#ifdef VERSION_F2
+        func_0063C500(o, 1);
+#else
         Char_KnockDown(o);
+#endif
         break;
     }
 }

@@ -71,7 +71,7 @@ EnemyStep D_00719220[47] = {
     /* Type 16 */               func_0058B640,
     /* Type 18 */               func_006541C0,
     /* Queen leech */           QueenLeech_Update,
-    /* Regis licker */          func_00583B20,
+    /* Regis licker */          RegisLicker_Update,
     /* Alpha hunter */          func_005EA0E0,
     /* Gamma hunter */          func_0057E750,
     /* G mutant */              func_00666FE0,

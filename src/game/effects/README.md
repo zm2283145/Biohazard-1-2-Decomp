@@ -123,9 +123,7 @@ Drafts that do not match the game yet: `Effect_SampleTrackPose`.
 |---|---|
 | `Effect_UpdateStandard` | A delayed effect that samples the transform of each of its parts every frame: waits out its delay, then runs until its timer ends, when it restarts, holds or ... |
 
-### [effect_sampled_updates_f1.c](effect_sampled_updates_f1.c)
-
-**File 1 only.**
+### [effect_sampled_updates.c](effect_sampled_updates.c)
 
 | Function | What it does |
 |---|---|

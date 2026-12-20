@@ -111,9 +111,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `RegisLicker_TurnToFaceTargetStep` | Action 1, step 1 |
 | `RegisLicker_TickBlendedMotion` | Plays one frame of the Regis Licker's motion with two layers: both advance, layer 0 is mixed in by its blend position, and the model's root movement is used up |
 
-### [regis_licker_update_f1.c](regis_licker_update_f1.c)
-
-**File 1 only.**
+### [regis_licker_update.c](regis_licker_update.c)
 
 | Function | What it does |
 |---|---|
