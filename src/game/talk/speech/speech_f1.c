@@ -47,7 +47,7 @@ typedef struct {
 
 /* The scene's block at D_00470090: each model slot's pose matrix from 0xB20. */
 typedef struct {
-    u8 pad0[0xB20];
+    u8 pad0[VER(0xB20, 0xB20)];
     Mat44 pose[8];
 } SlotPoses;
 

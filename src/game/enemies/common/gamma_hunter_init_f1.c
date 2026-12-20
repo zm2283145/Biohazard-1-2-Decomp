@@ -26,7 +26,7 @@ typedef struct {
 } HunterRot4;
 
 typedef struct {
-    u8 pad0[0xCD8];
+    u8 pad0[VER(0xCD8, 0xCD8)];
     union {
         Knock hitSlots[2]; /* 0xCD8 */
         struct {

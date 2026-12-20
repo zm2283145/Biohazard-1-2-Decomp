@@ -11,7 +11,7 @@
 
 /* G-Mutant's own fields, which thing.h does not have yet. */
 typedef struct {
-    u8 thing[0xCCA];
+    u8 thing[VER(0xCCA, 0xCCA)];
     u8 far;                  /* 0xCCA: the stored place is far away */
     u8 padCCB[0xD23 - 0xCCB];
     u8 pattern;              /* 0xD23 */

@@ -3,6 +3,7 @@
  * idle, walking, emerging and leaving-the-room steps. The steps of all actions are listed in leechman_steps_f1.c. */
 
 #include "common.h"
+#include "ver.h"
 #include "enemy_knock.h"
 #include "thing.h"
 #include "enemy.h"
@@ -18,7 +19,7 @@ typedef struct {
 
 /* The leechman's own fields, which thing.h does not have yet. */
 typedef struct {
-    u8 thing[0xCD8];
+    u8 thing[VER(0xCD8, 0xCD8)];
     u8 slots[0x10];          /* 0xCD8 */
     s8 unkCE8;               /* 0xCE8 */
     u8 padCE9[0xCFC - 0xCE9];

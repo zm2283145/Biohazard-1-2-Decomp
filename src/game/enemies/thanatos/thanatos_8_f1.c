@@ -2,6 +2,7 @@
 /* Thanatos Tyrant (type 43). */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "object.h"
 #include "options.h"
@@ -10,7 +11,7 @@
 s32 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 
 typedef struct {
-    u8 pad0[0xD50];
+    u8 pad0[VER(0xD50, 0xD50)];
     s16 timer; /* 0xD50 */
 } V6C0A30;
 

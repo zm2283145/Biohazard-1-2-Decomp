@@ -5,6 +5,7 @@
  * actions are listed in giant_spider.c. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "enemy.h"
 #include "game.h"
@@ -24,7 +25,7 @@ typedef struct {
     f32 push[3];             /* 0xE4: the same, in the room's directions */
     u8 padF0[0x16C - 0xF0];
     u8 unk16C;               /* 0x16C */
-    u8 pad16D[0xD00 - 0x16D];
+    u8 pad16D[VER(0xD00, 0xD00) - VER(0x16D, 0x16D)];
     f32 normal[3];           /* 0xD00: the wall's normal */
     u8 padD0C[0xD18 - 0xD0C];
     f32 tilt[4];             /* 0xD18: the quaternion that turns it to the surface it holds on to */

@@ -3,6 +3,7 @@
    free one (Crowd_TakeFigure). */
 
 #include "common.h"
+#include "ver.h"
 #include "enemy_ai.h"
 
 /* One flat figure of the crowd. */
@@ -17,7 +18,7 @@ typedef struct {
 
 /* The enemy that owns a run of figures. */
 typedef struct {
-    u8 pad0[0xCD8];
+    u8 pad0[VER(0xCD8, 0xCD8)];
     s8 firstPart;           /* 0xCD8 */
     s8 partCount;           /* 0xCD9 */
 } CrowdOwner;

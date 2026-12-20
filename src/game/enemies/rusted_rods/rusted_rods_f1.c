@@ -2,12 +2,13 @@
 /* Cluster of rusted steel rods (type 56). */
 
 #include "common.h"
+#include "ver.h"
 
 /* The rods as this function sees them. */
 typedef struct {
     u8 pad0[0x38];
     f32 pos[3];         /* 0x38 */
-    u8 pad44[0xCE4 - 0x44];
+    u8 pad44[VER(0xCE4, 0xCE4) - VER(0x44, 0x44)];
     s16 timer;          /* 0xCE4 */
     u8 padCE6[2];
     u8 step;            /* 0xCE8 */

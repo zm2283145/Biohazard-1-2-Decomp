@@ -4,6 +4,7 @@
    which way it faces. */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "enemy.h"
 #include "game.h"
@@ -18,7 +19,7 @@
    quaternion that
    overlaps pushB there. */
 typedef struct {
-    u8 pad0[0xBA3];
+    u8 pad0[VER(0xBA3, 0xBA3)];
     u8 posture;
     u8 padBA4[0xD18 - 0xBA4];
     f32 alignQuat[4];
@@ -56,7 +57,7 @@ void transition_actor_61c3e0_state_save_previous_and_reseed_timer_candidate_005F
 typedef struct {
     u8 pad0[0x92];
     s16 yaw;                /* 0x092 */
-    u8 pad94[0xBA3 - 0x94];
+    u8 pad94[VER(0xBA3, 0xBA3) - VER(0x94, 0x94)];
     u8 posture;           /* 0xBA3: its alignment mode (as in e_mid_f1k.c) */
     u8 padBA4[0xD18 - 0xBA4];
     f32 quat[4];            /* 0xD18 */

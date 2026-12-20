@@ -3,6 +3,7 @@
 /* Zombie (type 1), File 1 only: two timed entrances (Zombie_HideThenWalkAndGetUp and Zombie_StandThenRaiseFlag) of a
    zombie that waits hidden for its enemy set or for an event flag. */
 #include "thing.h"
+#include "ver.h"
 #include "gamedecl.h"
 
 extern u8 gFrameStep;          /* frames per game frame */
@@ -23,7 +24,7 @@ void Enemy_SaveStateAndEndAction(Thing *t);
 
 /* The entrance's own byte: its wait in seconds or its event flag. */
 typedef struct {
-    u8 pad0[0xBB1];
+    u8 pad0[VER(0xBB1, 0xBB1)];
     u8 value; /* 0xBB1 */
 } EntranceThing;
 

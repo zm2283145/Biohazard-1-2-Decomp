@@ -27,7 +27,7 @@ typedef struct {
     s8 unk551;               /* 0x551 */
     u8 unk552;               /* 0x552 */
     s8 unk553;               /* 0x553 */
-    u8 pad554[0xBA3 - 0x554];
+    u8 pad554[VER(0xBA3, 0xBA3) - VER(0x554, 0x554)];
     u8 alignMode;            /* 0xBA3 */
     u8 padBA4;
     s8 unkBA5;               /* 0xBA5 */

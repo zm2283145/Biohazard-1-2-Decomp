@@ -85,7 +85,7 @@ typedef struct {
 
 /* (part of D_00470090) */
 typedef struct {
-    u8 unk0[0xB20];
+    u8 unk0[VER(0xB20, 0xB20)];
     f32 mats[0x80][16];         /* 0xB20: per model (Aot p.w[3]) its matrix */
     u8 unk2B20[0x2E80 - 0x2B20];
     u8 flags[0x4730 - 0x2E80];  /* 0x2E80 */

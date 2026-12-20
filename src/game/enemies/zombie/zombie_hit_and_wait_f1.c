@@ -4,6 +4,7 @@
    still builds, and each draft has one line on what differs. */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "clearbytes.h"
 #include "game.h"
@@ -37,7 +38,7 @@ typedef struct HitThing {
     u8 unk143;              /* 0x143: bit 4 raises the alarm */
     u8 pad144[0x544 - 0x144];
     s16 hp;                 /* 0x544 */
-    u8 pad546[0xB1E - 0x546];
+    u8 pad546[VER(0xB1E, 0xB1E) - VER(0x546, 0x546)];
     u8 unkB1E;              /* 0xB1E: 1 hit by the held object, 6 hit */
     u8 behind;              /* 0xB1F: the held object is behind it */
     u8 padB20[0xB24 - 0xB20];
@@ -282,7 +283,7 @@ typedef struct {
     s16 unk9A;              /* 0x09A */
     u8 pad9C[0x544 - 0x9C];
     s16 hp;                 /* 0x544 */
-    u8 pad546[0xB9B - 0x546];
+    u8 pad546[VER(0xB9B, 0xB9B) - VER(0x546, 0x546)];
     u8 unkB9B;              /* 0xB9B */
     u8 padB9C[0xC2A - 0xB9C];
     u8 unkC2A;              /* 0xC2A */

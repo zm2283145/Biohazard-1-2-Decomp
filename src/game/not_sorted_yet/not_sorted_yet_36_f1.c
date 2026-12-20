@@ -2,6 +2,7 @@
 /* Not sorted yet. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "gamedecl.h"
 #include "object.h"
@@ -62,7 +63,7 @@ typedef struct {
 
 extern PlayerStatus D_00477970[];
 typedef struct {
-    u8 unk0[0xB20];
+    u8 unk0[VER(0xB20, 0xB20)];
     Mtx64 pose[0x80];   /* 0xB20: per model slot */
 } RoomWork;
 extern RoomWork D_00470090;

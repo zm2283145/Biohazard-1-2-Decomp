@@ -19,7 +19,7 @@
 typedef struct {
     u8 thing[0xC0];
     Vec3 vel;                /* 0xC0: how far it moved this frame */
-    u8 padCC[0xB99 - 0xCC];
+    u8 padCC[VER(0xB99, 0xB99) - VER(0xCC, 0xCC)];
     u8 unkB99;               /* 0xB99: part of the key of the place it comes back at */
     u8 padB9A[0xCE8 - 0xB9A];
     s8 unkCE8;               /* 0xCE8 */
@@ -525,7 +525,7 @@ void Dog_MoveStep1(Thing *t) {
 
 /* The head-track members of the dog. */
 typedef struct {
-    u8 pad0[0xD02];
+    u8 pad0[VER(0xD02, 0xD02)];
     s16 trackTimer;     /* 0xD02 */
     s16 stepX;          /* 0xD04 */
     s16 stepY;          /* 0xD06 */

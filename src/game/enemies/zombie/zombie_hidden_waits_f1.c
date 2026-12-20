@@ -37,7 +37,7 @@ void Enemy_EndAction(Thing *t);
 typedef struct {
     u8 pad0[0xC];
     s16 wait;
-    u8 padE[0xC44 - 0xE];
+    u8 padE[VER(0xC44, 0xC44) - VER(0xE, 0xE)];
     f32 goal[3];
 } ChaseView;
 extern u8 gEnemySetTimer[];

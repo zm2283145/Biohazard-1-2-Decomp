@@ -27,7 +27,7 @@ typedef struct {
 
 /* A thing as the moth uses it: its own fields start at 0xCD8. */
 typedef struct {
-    u8 thing[0xCD8];
+    u8 thing[VER(0xCD8, 0xCD8)];
     u8 slots[0x10];    /* 0xCD8 */
     s8 unkCE8;         /* 0xCE8 */
     u8 padCE9[0xCFC - 0xCE9];

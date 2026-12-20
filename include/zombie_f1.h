@@ -2,6 +2,7 @@
 #define ZOMBIE_F1_H
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "enemy.h"
 #include "object.h"
@@ -13,7 +14,7 @@
 typedef struct WaitThing WaitThing;
 
 typedef struct {
-    u8 pad0[3452];
+    u8 pad0[VER(3452, 3452)];
     u8 slopeStep;       /* 0xD7C: current slope idle variant (0 flat, 1 uphill, 2 downhill) */
 } ZombieInclineView;
 
@@ -24,12 +25,12 @@ typedef struct {
 } ZombieShortVec;
 
 typedef struct {
-    u8 pad0[0xBA0];
+    u8 pad0[VER(0xBA0, 0xBA0)];
     u32 targetFlags;
 } ZombieTargetFlagsView;
 
 typedef struct {
-    u8 pad0[0xD58];
+    u8 pad0[VER(0xD58, 0xD58)];
     u8 scriptReset;     /* 0xD58 */
     u8 padD59[0xD7C - 0xD59];
     u8 slopeStep;       /* 0xD7C */

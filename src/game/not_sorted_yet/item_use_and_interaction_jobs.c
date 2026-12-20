@@ -59,7 +59,7 @@ typedef struct ActorSlideRoot {
 typedef struct {
     u8 pad0[0x115];
     u8 unk115;
-    u8 pad116[0xC40 - 0x116];
+    u8 pad116[VER(0xC40, 0xC40) - VER(0x116, 0x116)];
     ActorSlideRoot *unkC40;
 } SlideView;
 
@@ -82,7 +82,7 @@ typedef struct {
 typedef struct PhaseView {
     u8 pad0[0x28];
     struct PhaseView *unk28;
-    u8 pad2C[0xD24 - 0x2C];
+    u8 pad2C[VER(0xD24, 0xD24) - VER(0x2C, 0x2C)];
     f32 unkD24;
     f32 unkD28;
 } PhaseView;

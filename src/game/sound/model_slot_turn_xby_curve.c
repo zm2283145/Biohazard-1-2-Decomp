@@ -19,7 +19,7 @@
 #include "room_model_task.h"
 
 typedef struct {
-    u8 unk0[0xB20];
+    u8 unk0[VER(0xB20, 0xB20)];
     Mat44 pose[1];
 } PoseTab;
 

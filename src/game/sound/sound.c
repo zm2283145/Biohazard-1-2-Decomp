@@ -59,7 +59,7 @@ void animate_z_rotation_child_using_split_curve_and_time_tables_candidate(TurnTa
 void bind_model_slot_to_external_pose_and_copy_current_pose(u8 k, Mat44 *m);
 
 typedef struct {
-    u8 unk0[0xB20];
+    u8 unk0[VER(0xB20, 0xB20)];
     Mat44 pose[1];
 } PoseTab;
 

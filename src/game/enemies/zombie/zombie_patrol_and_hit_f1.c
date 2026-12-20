@@ -65,7 +65,7 @@ f32 func_003400C0(s16 a);
 f32 func_00340100(s16 a);
 
 typedef struct {
-    u8 pad0[0xC44];
+    u8 pad0[VER(0xC44, 0xC44)];
     f32 goal[3];
 } GoalView;
 
@@ -73,7 +73,7 @@ typedef struct {
 typedef struct {
     u8 pad0[0x38];
     Vec3 pos;
-    u8 pad1[0xC44 - 0x44];
+    u8 pad1[VER(0xC44, 0xC44) - VER(0x44, 0x44)];
     Vec3 next;
     u8 pad2[0xC9B - 0xC50];
     s8 node;
@@ -85,7 +85,7 @@ s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *
 s8 Nav_NextPoint(Vec3 *out, Vec3 *a, Vec3 *b);
 
 typedef struct {
-    u8 pad0[0xC44];
+    u8 pad0[VER(0xC44, 0xC44)];
     Vec3 goal;
     u8 padC50[0xD6C - 0xC50];
     Vec3 home;
@@ -104,14 +104,14 @@ void Enemy_SetEventCode(Thing *t, s32 a);
 
 /* The part of an actor that selects its rectangle: a list number (negative for none) and the index in that list. */
 typedef struct {
-    u8 pad0[0xBA7];
+    u8 pad0[VER(0xBA7, 0xBA7)];
     u8 rectIndex; /* 0xBA7 */
     u8 padBA8[0xD79 - 0xBA8];
     s8 rectList;  /* 0xD79 */
 } ActorRectRef;
 
 typedef struct {
-    u8 pad[0xB98];
+    u8 pad[VER(0xB98, 0xB98)];
     u8 route;
 } RouteView;
 extern u8 gEnemySets[];

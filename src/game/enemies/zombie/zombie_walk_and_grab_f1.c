@@ -6,6 +6,7 @@
    of zombie.c. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "object.h"
 #include "savedtarget.h"
@@ -30,7 +31,7 @@ typedef struct {
 } Row60S;
 
 typedef struct {
-    u8 pad0[0xD5C];
+    u8 pad0[VER(0xD5C, 0xD5C)];
     s16 *cursor;
     s16 op;
     s16 arg0;
@@ -40,7 +41,7 @@ typedef struct {
 } StreamView;
 
 typedef struct {
-    u8 pad0[0xC44];
+    u8 pad0[VER(0xC44, 0xC44)];
     Vec3 nav;
 } NavView;
 

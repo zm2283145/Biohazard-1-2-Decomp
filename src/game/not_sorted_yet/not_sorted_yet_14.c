@@ -44,7 +44,7 @@ typedef struct {
     f32 speedLimit;
     u8 padF4[0x508 - 0xF4];
     f32 anchorX;
-    u8 pad50C[0xC37 - 0x50C];
+    u8 pad50C[VER(0xC37, 0xC37) - VER(0x50C, 0x50C)];
     u8 shake;
     u8 padC38[0xC40 - 0xC38];
     SliderPanel *panel;

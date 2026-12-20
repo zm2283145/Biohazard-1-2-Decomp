@@ -3,6 +3,7 @@
    (QueenLeech_CanGlideToSavedPlace). */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "vu0.h"
 
@@ -13,7 +14,7 @@ s32 QueenLeech_HasSavedPlace(Thing *t);
 typedef struct {
     u8 pad0[0x92];
     s16 yaw;
-    u8 pad1[0xCA4 - 0x94];
+    u8 pad1[VER(0xCA4, 0xCA4) - VER(0x94, 0x94)];
     Vec3 target;
     Vec3 delta;
     u8 pad2[0xCBE - 0xCBC];

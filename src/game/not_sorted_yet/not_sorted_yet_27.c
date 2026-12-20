@@ -774,10 +774,10 @@ typedef struct {
     f32 retScale;       /* 0xACC */
     u8 padAD0[0xAEA - 0xAD0];
     s16 unkAEA;         /* 0xAEA */
-    u8 padAEC[0xBA0 - 0xAEC];
+    u8 padAEC[VER(0xBA0, 0xBA0) - VER(0xAEC, 0xAEC)];
     s32 flagsBA0;       /* 0xBA0 */
     s32 flagsBA4;       /* 0xBA4 */
-    u8 padBA8[0x10E0 - 0xBA8];
+    u8 padBA8[VER(0x10E0, 0x10E0) - VER(0xBA8, 0xBA8)];
 } ProxyChar;
 
 typedef struct {
@@ -889,7 +889,7 @@ void Effect_SpawnThreeAtSpot(Vec3 *pos, s32 yaw, s32 arg) {
 typedef struct {
     u8 pad0[0x1E2];
     u16 room;           /* 0x1E2 */
-    u8 pad1E4[0xC37 - 0x1E4];
+    u8 pad1E4[VER(0xC37, 0xC37) - VER(0x1E4, 0x1E4)];
     u8 burstFlags;      /* 0xC37 */
     u8 padC38[0xD33 - 0xC38];
     s8 flagD33;         /* 0xD33 */

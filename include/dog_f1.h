@@ -15,12 +15,12 @@ typedef struct {
 } DogModelBones;
 
 typedef struct {
-    u8 pad0[0xBA0];
+    u8 pad0[VER(0xBA0, 0xBA0)];
     u32 targetFlags;
 } DogTargetFlags;
 
 typedef struct {
-    u8 pad0[0xCD8];
+    u8 pad0[VER(0xCD8, 0xCD8)];
     u8 knockBuf[0x34];
     f32 recoilVel[3];   /* 0xD0C */
 } DogRecoilView;

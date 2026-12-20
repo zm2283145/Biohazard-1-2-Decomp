@@ -32,7 +32,7 @@ s32 dispatch_interaction_update_mode_zero_through_five_adapter_candidate(s32 mod
 typedef struct {
     u8 pad0[0x38];
     Vec3 pos;
-    u8 pad1[0xBAF - 0x44];
+    u8 pad1[VER(0xBAF, 0xBAF) - VER(0x44, 0x44)];
     u8 point;
     u8 pad1b[0xC44 - 0xBB0];
     Vec3 next;
@@ -53,7 +53,7 @@ extern u16 D_006E5280[];
 void Enemy_UpdateRouteGoal(Thing *t, s32 restart, s8 group);
 
 typedef struct {
-    u8 pad[0xD62];
+    u8 pad[VER(0xD62, 0xD62)];
     s16 motion;
 } MotionView;
 s16 func_00346C50(const f32 *a, const f32 *b);

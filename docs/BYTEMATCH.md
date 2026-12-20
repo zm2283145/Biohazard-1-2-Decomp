@@ -202,6 +202,10 @@ PAL layout build includes it. The gameplay C is also compiled with `-DVERSION_F1
 the two US discs. As for PAL, a whole source file takes that build only when it adds
 placements and keeps every earlier one.
 
+Many gameplay files view an enemy through their own padding. Where a pad runs across 0xB1C,
+its ends are written `VER(o, o)`, so the PAL enemy variant (`PAL_ENEMY_VER`) moves them as
+it moves the shared enemy fields. Every other build reads the same numbers as before.
+
 The disc checks run up to four passes. A label confirmed in one pass counts like a label
 with two callers in the next, so it can bracket or anchor a neighbour.
 

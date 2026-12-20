@@ -2,6 +2,7 @@
 /* Scissortail (type 36). */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 
 extern u8 gFrameStep;           /* frames per game frame */
@@ -9,7 +10,7 @@ extern f32 gEnemySpeeds[][3];     /* [0] the speed of its motions */
 
 /* The surface it clings to. */
 typedef struct {
-    u8 pad0[0xD00];
+    u8 pad0[VER(0xD00, 0xD00)];
     f32 surfaceNormal[3];   /* 0xD00 */
     f32 surfacePoint[3];    /* 0xD0C */
     f32 alignment[4];       /* 0xD18: the quaternion that turns it to the surface */

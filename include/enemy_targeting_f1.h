@@ -2,12 +2,13 @@
 #define PLAYER_CHOICE_F1_H
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "enemy.h"
 #include "object.h"
 
 typedef struct {
-    u8 pad0[0xD10];
+    u8 pad0[VER(0xD10, 0xD10)];
     u8 bonusRow;        /* 0xD10 */
 } TargetBonusView;
 

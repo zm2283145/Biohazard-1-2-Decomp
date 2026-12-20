@@ -4,6 +4,7 @@
  * t->unkBA3 says how it is aligned: 0 upright on the floor, 1 or 2 to the normal of the surface it clings to. */
 
 #include "common.h"
+#include "ver.h"
 #include "enemy_knock.h"
 #include "object.h"
 #include "enemy.h"
@@ -34,7 +35,7 @@ typedef struct {
 
 /* The scissortail's own two bytes: the probe point it has reached, and whether it has one. */
 typedef struct {
-    u8 pad0[0xD2E];
+    u8 pad0[VER(0xD2E, 0xD2E)];
     u8 unkD2E;
     u8 unkD2F;
 } ProbeView;

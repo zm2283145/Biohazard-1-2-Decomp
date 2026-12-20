@@ -9,7 +9,7 @@
 
 /* The bee's own fields, which thing.h does not have yet. */
 typedef struct {
-    u8 thing[0xD00];
+    u8 thing[VER(0xD00, 0xD00)];
     f32 normal[3];           /* 0xD00: the wall's normal */
     u8 padD0C[0xD18 - 0xD0C];
     f32 tilt[4];             /* 0xD18: the quaternion that turns it to the surface it holds on to */

@@ -6,6 +6,7 @@
    the top of zombie.c. */
 
 #include "common.h"
+#include "ver.h"
 #include "zombie_script_f1.h"
 #include "thing.h"
 #include "gamedecl.h"
@@ -18,7 +19,7 @@ typedef struct {
 
 /* The parts of a zombie that its chase changes. */
 typedef struct {
-    u8 pad0[0xC40];
+    u8 pad0[VER(0xC40, 0xC40)];
     f32 rate;           /* 0xC40: how fast its motion plays */
     f32 next[3];        /* 0xC44: the next point of its route */
     u8 pad1[0xD62 - 0xC50];

@@ -3,6 +3,7 @@
    original assembly still builds. */
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "clearbytes.h"
 #include "game.h"
@@ -37,7 +38,7 @@ typedef struct HitThing {
     u8 unk143;              /* 0x143: bit 4 raises the alarm */
     u8 pad144[0x544 - 0x144];
     s16 hp;                 /* 0x544 */
-    u8 pad546[0xB1E - 0x546];
+    u8 pad546[VER(0xB1E, 0xB1E) - VER(0x546, 0x546)];
     u8 unkB1E;              /* 0xB1E: 1 hit by the held object, 6 hit */
     u8 behind;              /* 0xB1F: the held object is behind it */
     u8 padB20[0xB24 - 0xB20];
@@ -269,7 +270,7 @@ typedef struct {
     s16 repeat;             /* 0x010: frames until the next repeat */
     u8 pad12[0x24 - 0x12];
     s32 target;             /* 0x024: the aim's target */
-    u8 pad28[0xB98 - 0x28];
+    u8 pad28[VER(0xB98, 0xB98) - VER(0x28, 0x28)];
     u8 character;           /* 0xB98 */
     u8 padB99[2];
     u8 condition;           /* 0xB9B */
@@ -283,7 +284,7 @@ typedef struct {
     u16 weapon;             /* 0xCA8: the held weapon's kind */
     u8 padCAA[0xCDC - 0xCAA];
     u8 aimSlot;             /* 0xCDC: 0xFF none */
-    u8 padCDD[0xF78 - 0xCDD];
+    u8 padCDD[VER(0xF78, 0xF78) - VER(0xCDD, 0xCDD)];
     Ctrl ctrl;              /* 0xF78 */
 } ReadyActor;
 
@@ -455,7 +456,7 @@ typedef struct {
     u8 kind;                /* 0x003 */
     u8 pad4[0x38 - 4];
     f32 pos[3];             /* 0x038 */
-    u8 pad44[0xB98 - 0x44];
+    u8 pad44[VER(0xB98, 0xB98) - VER(0x44, 0x44)];
     u8 character;           /* 0xB98 */
     u8 padB99[0xBC4 - 0xB99];
     f32 damageScale;        /* 0xBC4 */
@@ -735,9 +736,9 @@ typedef struct {
     s8 unkAD1;                  /* 0xAD1 */
     u8 padAD2[0xAEA - 0xAD2];
     s16 unkAEA;                 /* 0xAEA */
-    u8 padAEC[0xB99 - 0xAEC];
+    u8 padAEC[VER(0xB99, 0xB99) - VER(0xAEC, 0xAEC)];
     u8 unkB99;                  /* 0xB99 */
-    u8 padB9A[0x102D - 0xB9A];
+    u8 padB9A[VER(0x102D, 0x102D) - VER(0xB9A, 0xB9A)];
     s8 unk102D;                 /* 0x102D */
     u8 pad102E[0x115C - 0x102E];
     s8 unk115C;                 /* 0x115C */

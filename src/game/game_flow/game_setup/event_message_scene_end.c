@@ -66,7 +66,7 @@ typedef struct {
 
 /* The members of a scene actor that object.h does not name yet. */
 typedef struct {
-    u8 pad0[0xB38];
+    u8 pad0[VER(0xB38, 0xB38)];
     s8 unkB38;
     u8 padB39[0xB3C - 0xB39];
     u8 work[0x50];

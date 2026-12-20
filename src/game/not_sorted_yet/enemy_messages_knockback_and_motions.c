@@ -30,7 +30,7 @@ typedef struct {
     u8 kind;            /* 0x003: the player number */
     u8 unk4[0x54F - 0x4];
     u8 motion;          /* 0x54F */
-    u8 unk550[0xBA0 - 0x550];
+    u8 unk550[VER(0xBA0, 0xBA0) - VER(0x550, 0x550)];
     s32 status;         /* 0xBA0 */
 } Victim;
 

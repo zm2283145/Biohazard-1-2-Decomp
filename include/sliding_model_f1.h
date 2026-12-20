@@ -2,6 +2,7 @@
 #define SLIDING_MODEL_F1_H
 
 #include "common.h"
+#include "ver.h"
 #include "object.h"
 #include "thing.h"
 
@@ -46,7 +47,7 @@ typedef struct {
     Vec3 home;         /* 0x508 */
     u8 pad514[0x524 - 0x514];
     s8 layerCount;
-    u8 pad525[0xC36 - 0x525];
+    u8 pad525[VER(0xC36, 0xC36) - VER(0x525, 0x525)];
     u8 event;
     u8 step;
     u8 padC38[8];

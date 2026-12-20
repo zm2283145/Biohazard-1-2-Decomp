@@ -11,7 +11,7 @@
 #include "gamedecl.h"
 
 typedef struct {
-    u8 pad0[0xCE4];
+    u8 pad0[VER(0xCE4, 0xCE4)];
     s16 cool0;
     s16 cool1;
 } CoolView;
@@ -40,7 +40,7 @@ void set_actor_6ce_descriptor_after_track_count_scan_candidate(f32 f, Thing *t, 
 void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 void Neptune_ResetForNextAttack(Thing *t);
 typedef struct {
-    u8 pad0[0xCE4];
+    u8 pad0[VER(0xCE4, 0xCE4)];
     s16 wait;
 } TimerView;
 extern void (*D_0023B0A0[2])(Thing *);

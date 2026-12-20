@@ -86,7 +86,7 @@ typedef struct {
     s8 unkABB;              /* 0xABB */
     Vec3 target;            /* 0xABC */
     s32 unkAC8;             /* 0xAC8 */
-    u8 padACC[0xB99 - 0xACC];
+    u8 padACC[VER(0xB99, 0xB99) - VER(0xACC, 0xACC)];
     u8 unkB99;              /* 0xB99 */
 } ProxyActor;
 
@@ -290,7 +290,7 @@ typedef struct {
 
 /* The model slots' external poses (D_470090). */
 typedef struct {
-    u8 pad0[0xB20];
+    u8 pad0[VER(0xB20, 0xB20)];
     PoseMat pose[1];
 } PoseTab;
 

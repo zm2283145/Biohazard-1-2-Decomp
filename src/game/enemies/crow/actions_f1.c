@@ -2,6 +2,7 @@
 /* Perching, landing, recoil, and delayed release actions for the File 1 crow (type 5). */
 
 #include "crow_actions.h"
+#include "ver.h"
 
 /* match: testing the event flag through an inline helper keeps the word load and bit mask in the original order.
    File 1 only. */
@@ -153,7 +154,7 @@ void Crow_PeckGrabbedPlayer(Thing *t) {
 
 /* Where the drop ends (0xD14). */
 typedef struct {
-    u8 pad0[0xD14];
+    u8 pad0[VER(0xD14, 0xD14)];
     f32 dropY;
 } CrowDropView;
 

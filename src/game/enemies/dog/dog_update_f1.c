@@ -26,7 +26,7 @@ typedef struct {
 typedef struct {
     u8 thing[0xC0];
     f32 vel[3];              /* 0xC0: how far it moved this frame */
-    u8 padCC[0xCD8 - 0xCC];
+    u8 padCC[VER(0xCD8, 0xCD8) - VER(0xCC, 0xCC)];
     u8 slots[0x10];          /* 0xCD8 */
 } Dog;
 

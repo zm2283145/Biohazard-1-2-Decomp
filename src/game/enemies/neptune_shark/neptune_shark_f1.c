@@ -20,7 +20,7 @@ void clear_active_byte_zero_for_both_actor_animation_track_banks(Thing *t);
 extern Vec4f **D_006F4CE8[];
 
 typedef struct {
-    u8 pad0[0xCE8];
+    u8 pad0[VER(0xCE8, 0xCE8)];
     s8 grabbed;
 } NeptuneGrabView;
 

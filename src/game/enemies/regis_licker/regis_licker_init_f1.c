@@ -2,6 +2,7 @@
 /* Regis Licker (type 20), File 1: setting it up when it appears (RegisLicker_Init, a draft). */
 
 #include "common.h"
+#include "ver.h"
 #include "gamedecl.h"
 
 #ifdef NON_MATCHING   /* 167 instructions against 169, 69 differ, most of them in registers */
@@ -46,7 +47,7 @@ typedef struct {
     s8 unk551;              /* 0x551 */
     s8 lookBone;            /* 0x552 */
     s8 castsShadow;         /* 0x553 */
-    u8 pad554[0xB98 - 0x554];
+    u8 pad554[VER(0xB98, 0xB98) - VER(0x554, 0x554)];
     u8 set;                 /* 0xB98: its gEnemySets entry */
     u8 padB99[0xBE8 - 0xB99];
     u8 unkBE8[4];           /* 0xBE8 */

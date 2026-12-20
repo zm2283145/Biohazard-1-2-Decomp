@@ -3,6 +3,7 @@
    bobbing. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 
 /* A vector that is copied as a whole, float by float. */
@@ -15,7 +16,7 @@ typedef struct {
     u8 thing[0xD8];
     f32 move[3];             /* 0xD8: how far to move it this frame, as it is turned */
     f32 push[3];             /* 0xE4: the same, in the room's directions */
-    u8 padF0[0xD18 - 0xF0];
+    u8 padF0[VER(0xD18, 0xD18) - VER(0xF0, 0xF0)];
     f32 tilt[4];             /* 0xD18: the quaternion that turns it to the surface it holds on to */
     f32 floorY;              /* 0xD28: the height of the floor below it */
     u8 padD2C[0xD3C - 0xD2C];

@@ -47,21 +47,21 @@ u16 random_number(s32 n);
 extern u8 gFrameStep;
 
 typedef struct {
-    u8 pad[0xC44];
+    u8 pad[VER(0xC44, 0xC44)];
     f32 x;
     f32 y;
     f32 z;
 } DestView;
 
 typedef struct {
-    u8 pad[0xD6C];
+    u8 pad[VER(0xD6C, 0xD6C)];
     f32 x;
     f32 y;
     f32 z;
 } RegionView;
 
 typedef struct {
-    u8 pad[0xD48];
+    u8 pad[VER(0xD48, 0xD48)];
     f32 x;
     f32 y;
     f32 z;
@@ -123,7 +123,7 @@ typedef struct {
     u8 unkAB9;
     u8 padABA[0xAC8 - 0xABA];
     s32 heading;
-    u8 padACC[0xB98 - 0xACC];
+    u8 padACC[VER(0xB98, 0xB98) - VER(0xACC, 0xACC)];
     u8 slot;
     u8 padB99[0xC82 - 0xB99];
     s8 unkC82;

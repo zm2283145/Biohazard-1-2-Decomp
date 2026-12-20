@@ -20,7 +20,7 @@ typedef struct {
     u8 act;             /* 0x008 */
     u8 unk9[0x38 - 0x9];
     f32 pos[3];         /* 0x038 */
-    u8 unk44[0xBA0 - 0x44];
+    u8 unk44[VER(0xBA0, 0xBA0) - VER(0x44, 0x44)];
     s32 status;         /* 0xBA0 */
 } Target;
 

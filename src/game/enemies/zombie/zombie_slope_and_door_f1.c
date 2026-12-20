@@ -22,7 +22,7 @@ typedef struct {
     f32 x;
     f32 y;
     f32 z;
-    u8 pad44[0xBDA - 0x44];
+    u8 pad44[VER(0xBDA, 0xBDA) - VER(0x44, 0x44)];
     s16 turnStep;
     u8 padBDC[0xC44 - 0xBDC];
     f32 goal[3];
@@ -46,7 +46,7 @@ typedef struct {
     u8 step;
     u8 padB[0x38 - 0xB];
     V3 pos;
-    u8 pad44[0xC37 - 0x44];
+    u8 pad44[VER(0xC37, 0xC37) - VER(0x44, 0x44)];
     u8 flag;
     u8 padC38[0xC44 - 0xC38];
     V3 route;

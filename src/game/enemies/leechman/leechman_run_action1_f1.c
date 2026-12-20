@@ -6,6 +6,7 @@
  * D_006FC040 has for it. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "enemy.h"
 #include "game.h"
@@ -16,7 +17,7 @@
 
 /* The leechman's own fields, which thing.h does not have yet. */
 typedef struct {
-    u8 thing[0xCD8];
+    u8 thing[VER(0xCD8, 0xCD8)];
     u8 slots[0x10];          /* 0xCD8 */
     s8 unkCE8;               /* 0xCE8 */
     u8 padCE9[0xCFC - 0xCE9];

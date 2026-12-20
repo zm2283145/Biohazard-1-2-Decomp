@@ -104,7 +104,7 @@ extern u8 D_0023B3B0[8];
 extern u8 D_0023B3B1[8];
 void queue_camera_mode_five_task_parameters_and_clear_phase_candidate(f32 a, s32 b, s32 c, s8 d);
 typedef struct {
-    u8 pad0[0xD6D];
+    u8 pad0[VER(0xD6D, 0xD6D)];
     u8 mode;
     s8 timer;
 } CamView;

@@ -29,13 +29,13 @@ extern Thing *D_0023BF28;
 extern void (*D_006E0570[])(Thing *t);
 s32 Thing_IsPlayerHidden(Thing *t, s8 kind);
 typedef struct {
-    u8 pad0[0xD2B];
+    u8 pad0[VER(0xD2B, 0xD2B)];
     u8 seen;
 } SeenView;
 u8 Nav_NextPoint(f32 *out, f32 *to, f32 *from);
 
 typedef struct {
-    u8 pad[0xCCA];
+    u8 pad[VER(0xCCA, 0xCCA)];
     s8 unkCCA;
 } ProbeView;
 void Vec3_Sub(f32 *out, const f32 *a, const f32 *b);

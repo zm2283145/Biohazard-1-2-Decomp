@@ -2,12 +2,13 @@
 #define ZOMBIE_SCRIPT_F1_H
 
 #include "common.h"
+#include "ver.h"
 
 /* Kind 1 reads a command and up to four operands from the cursor. */
 typedef struct {
     u8 pad0[0xAD0];
     u8 link;            /* 0xAD0 */
-    u8 padAD1[0xD48 - 0xAD1];
+    u8 padAD1[VER(0xD48, 0xD48) - VER(0xAD1, 0xAD1)];
     Vec3 spotPos;       /* 0xD48 */
     u8 padD54[0xD5C - 0xD54];
     s16 *cursor;        /* 0xD5C */

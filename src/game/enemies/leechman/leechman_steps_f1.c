@@ -60,7 +60,7 @@ extern f32 *D_006FC040[];
 typedef struct PhaseView {
     u8 pad0[0x28];
     struct PhaseView *unk28;
-    u8 pad2C[0xD24 - 0x2C];
+    u8 pad2C[VER(0xD24, 0xD24) - VER(0x2C, 0x2C)];
     f32 unkD24;
     f32 unkD28;
 } PhaseView;

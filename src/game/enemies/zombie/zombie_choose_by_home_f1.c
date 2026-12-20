@@ -3,6 +3,7 @@
    the zombie is from home. It is a NON_MATCHING draft. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "gamedecl.h"
 #ifdef NON_MATCHING
@@ -21,7 +22,7 @@ void Zombie_SetWait(WaitThing *t);
 void Enemy_SetEventCode(Thing *t, s32 a);
 
 typedef struct {
-    u8 pad0[0xBA0];
+    u8 pad0[VER(0xBA0, 0xBA0)];
     u8 unkBA0; /* 0xBA0 */
     u8 padBA1[6];
     u8 home;   /* 0xBA7 */

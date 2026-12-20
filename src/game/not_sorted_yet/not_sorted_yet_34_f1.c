@@ -2,6 +2,7 @@
 /* GAME.BIN (File 1): motion crossing dispatchers. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "gamedecl.h"
 #include "item.h"
@@ -16,11 +17,11 @@ typedef struct {
     u8 unkA;                    /* 0xA */
     u8 padB[0x1E4 - 0xB];
     ThingLayer layers[4];       /* 0x1E4 */
-    u8 pad264[0xBCD - 0x264];
+    u8 pad264[VER(0xBCD, 0xBCD) - VER(0x264, 0x264)];
     u8 unkBCD;                  /* 0xBCD */
     u8 padBCE[0xCE2 - 0xBCE];
     u8 unkCE2;                  /* 0xCE2 */
-    u8 padCE3[0xF78 - 0xCE3];
+    u8 padCE3[VER(0xF78, 0xF78) - VER(0xCE3, 0xCE3)];
     s32 unkF78;                 /* 0xF78 */
     u8 padF7C[0xF80 - 0xF7C];
     s32 unkF80;                 /* 0xF80 */
@@ -338,7 +339,7 @@ typedef struct {
     f32 unkACC;                 /* 0xACC */
     s8 unkAD0;                  /* 0xAD0 */
     s8 unkAD1;                  /* 0xAD1 */
-    u8 padAD2[0xC82 - 0xAD2];
+    u8 padAD2[VER(0xC82, 0xC82) - VER(0xAD2, 0xAD2)];
     u8 unkC82;                  /* 0xC82: the item slot in hand */
 } ContactActor;
 

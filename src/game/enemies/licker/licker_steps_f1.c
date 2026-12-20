@@ -5,6 +5,7 @@
    Which function runs each step is listed in licker.c. */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "enemy.h"
 #include "game.h"
@@ -24,7 +25,7 @@ typedef struct {
     u8 unk115;               /* 0x115 (flags) */
     u8 pad116[0x1E8 - 0x116];
     f32 unk1E8;              /* 0x1E8: the length of its motion */
-    u8 pad1EC[0xB99 - 0x1EC];
+    u8 pad1EC[VER(0xB99, 0xB99) - VER(0x1EC, 0x1EC)];
     u8 unkB99;               /* 0xB99: part of the key of the place it comes back at */
     u8 padB9A[0xD00 - 0xB9A];
     f32 normal[3];           /* 0xD00: the normal of the surface it holds on to */

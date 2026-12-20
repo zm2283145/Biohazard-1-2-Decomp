@@ -93,7 +93,7 @@ typedef struct {
     u16 motion;         /* 0x1F2 */
     u8 unk1F4[0x4EC - 0x1F4];
     f32 move;           /* 0x4EC */
-    u8 unk4F0[0xCE4 - 0x4F0];
+    u8 unk4F0[VER(0xCE4, 0xCE4) - VER(0x4F0, 0x4F0)];
     f32 start;          /* 0xCE4 */
 } StepView;
 

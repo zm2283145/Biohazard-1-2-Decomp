@@ -10,6 +10,7 @@
  * Thanatos_ComeIntoRoom (coming into a room) and Thanatos_Hidden (hidden). */
 
 #include "common.h"
+#include "ver.h"
 #include "thing.h"
 #include "object.h"
 #include "gamedecl.h"
@@ -18,7 +19,7 @@
 
 /* The next point of its route. */
 typedef struct {
-    u8 pad0[0xC44];
+    u8 pad0[VER(0xC44, 0xC44)];
     Vec3 goal;              /* 0xC44 */
 } GoalView;
 

@@ -345,7 +345,7 @@ typedef struct AnchorOwner {
     f32 frame;              /* 0x1E4 */
     u8 pad1E8[0x1F2 - 0x1E8];
     u16 state;              /* 0x1F2 */
-    u8 pad1F4[0xD32 - 0x1F4];
+    u8 pad1F4[VER(0xD32, 0xD32) - VER(0x1F4, 0x1F4)];
     s8 done;                /* 0xD32 */
 } AnchorOwner;
 

@@ -18,7 +18,7 @@ s32 Char_IsOutOfGame(DrawObjFull *o, s32 a);
 /* The scene data (D_0048AC10) as the room reassignment reads it: which rooms hold which enemy sets, and the sets' event
    bits. */
 typedef struct {
-    u8 pad0[0xBA0];
+    u8 pad0[VER(0xBA0, 0xBA0)];
     u16 firstSet[0x80];     /* 0xBA0: per room, how many enemies of the first set type it has */
     u16 secondSet[0x80];    /* 0xCA0: and of the second */
     u16 setType[2];         /* 0xDA0: the two set types in use */

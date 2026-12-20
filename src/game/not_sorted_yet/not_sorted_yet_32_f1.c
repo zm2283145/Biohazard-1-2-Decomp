@@ -130,7 +130,7 @@ typedef struct {
 } AnchorMat;
 
 typedef struct {
-    u8 pad0[0xB20];
+    u8 pad0[VER(0xB20, 0xB20)];
     AnchorMat pose[1];
 } AnchorPoses;
 
