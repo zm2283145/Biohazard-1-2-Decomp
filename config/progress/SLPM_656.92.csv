@@ -9035,7 +9035,7 @@ game,func_0066CE20,0x66ce20,284,version,src/game/scripts/scripts_f2.c,False,Fals
 game,func_0066CF40,0x66cf40,332,version,src/game/scripts/scripts_f2.c,False,False,True
 game,func_0066D090,0x66d090,232,version,src/game/scripts/scripts_f2.c,False,False,True
 game,script_op_select_actor_resource_by_id_candidate,0x66d180,308,shared,src/game/scripts/script_op_select_resource.c,False,False,True
-game,func_0066D2C0,0x66d2c0,340,original,,False,False,True
+game,script_op_select_actor_type_resource_candidate,0x66d2c0,340,shared,src/game/scripts/script_op_select_resource.c,False,False,True
 game,func_0066D420,0x66d420,196,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_0066D4F0,0x66d4f0,152,version,src/game/scripts/scripts_16_f2.c,False,False,True
 game,func_0066D590,0x66d590,152,version,src/game/scripts/scripts_16_f2.c,False,False,True
@@ -10505,7 +10505,7 @@ game,script_op_warp_partner_to_room,0x6d9300,340,version,src/game/scripts/script
 game,script_op_set_partner_action,0x6d9460,292,version,src/game/scripts/scripts_14_f2.c,False,False,True
 game,script_op_1a4_set_active_single_actor,0x6d9590,116,shared,src/game/scripts/scripts_3.c,False,False,True
 game,func_006D9610,0x6d9610,104,version,src/game/scripts/scripts_12_f2.c,False,False,True
-game,func_006D9680,0x6d9680,220,original,,False,False,True
+game,script_op_1a6_set_single_actor,0x6d9680,220,shared,src/game/scripts/scripts_3.c,False,False,True
 game,func_006D9760,0x6d9760,132,version,src/game/scripts/scripts_18_f2.c,False,False,True
 game,func_006D97F0,0x6d97f0,124,version,src/game/scripts/scripts_11_f2.c,False,False,True
 game,func_006D9870,0x6d9870,128,version,src/game/scripts/scripts_12_f2.c,False,False,True
@@ -10875,7 +10875,7 @@ game,func_006F92F0,0x6f92f0,208,version,src/game/other_characters/scripted_jobs/
 game,func_006F93C0,0x6f93c0,84,version,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c,False,False,True
 game,func_006F9420,0x6f9420,588,original,,False,False,True
 game,Npc_WalkTo,0x6f9670,272,version,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c,True,False,True
-game,func_006F9780,0x6f9780,312,original,,False,False,True
+game,Npc_GetFollowedPlayer,0x6f9780,312,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True
 game,func_006F98C0,0x6f98c0,128,version,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c,False,False,True
 game,func_006F9940,0x6f9940,20,version,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c,False,False,True
 game,Npc_StopFollowing,0x6f9960,84,shared,src/game/other_characters/scripted_jobs/scripted_jobs.c,False,False,True

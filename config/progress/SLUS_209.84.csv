@@ -3121,7 +3121,7 @@ address,size,name,source
 0x6beb50,336,func_0066CF40,src/game/scripts/scripts_f2.c
 0x6beca0,232,func_0066D090,src/game/scripts/scripts_f2.c
 0x6bed90,308,script_op_select_actor_resource_by_id_candidate,src/game/scripts/script_op_select_resource.c
-0x6beed0,352,,
+0x6beed0,344,script_op_select_actor_type_resource_candidate,src/game/scripts/script_op_select_resource.c
 0x6bf030,196,func_0066D420,src/game/scripts/scripts_11_f2.c
 0x6bf100,156,func_0066D4F0,src/game/scripts/scripts_16_f2.c
 0x6bf1a0,156,func_0066D590,src/game/scripts/scripts_16_f2.c
@@ -5134,7 +5134,7 @@ address,size,name,source
 0x75faa0,84,func_006F93C0,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c
 0x75fb00,592,,
 0x75fd50,272,Npc_WalkTo,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c
-0x75fe60,320,,
+0x75fe60,312,Npc_GetFollowedPlayer,src/game/other_characters/scripted_jobs/scripted_jobs.c
 0x75ffa0,128,func_006F98C0,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c
 0x760020,32,,
 0x760040,84,Npc_StopFollowing,src/game/other_characters/scripted_jobs/scripted_jobs.c

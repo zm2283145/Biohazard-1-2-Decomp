@@ -21,7 +21,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `advance_actor_phase_1150_and_clear_fd0_fd2_fd3` | Starts NPC n's next step: unkFD0 cleared, the step count up |
 | `Npc_IsNearSpot` | Whether the NPC is within 170 of spot i |
 | `refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate` | Whether it has a player to follow: online only for its owner (test_registry_entity_owned_by_current_local_actor), it looks (Npc_FindWantedTarget) every 8 ... |
-| `Npc_GetFollowedPlayer` | The player it follows (0x1020, 1-based; 0 none): while held (0xBA0 & 0x80000) the one holding it (0xC66), else it lets go of one that's down (0xBA0 & 0x1E0) ... |
+| `Npc_GetFollowedPlayer` |  |
 | `clear_script_roster_selector_on_room_mismatch_and_return_one_candidate` | Lets go of its player once they're in different rooms; always 1 |
 | `test_unsigned_target_byte_54f_against_unreachable_mask_and_return_one` | Always 1 (a byte tested against 0x20000000) |
 | `Npc_StopFollowing` | Stops following (telling the others if it's ours) and isn't held any more |

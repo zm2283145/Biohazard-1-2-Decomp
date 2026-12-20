@@ -2938,7 +2938,7 @@ address,size,name,source
 0x68da50,336,Scr_GiveKindExtraItem,src/game/scripts/scripts.c
 0x68dba0,208,Scr_GiveEnemyExtraItem,src/game/scripts/scripts.c
 0x68dc70,316,script_op_select_actor_resource_by_id_candidate,src/game/scripts/script_op_select_resource.c
-0x68ddb0,344,script_op_select_actor_type_resource_candidate,src/game/scripts/scripts_f1.c
+0x68ddb0,344,script_op_select_actor_type_resource_candidate,src/game/scripts/script_op_select_resource.c
 0x68df10,180,script_op_select_object_resource_candidate,src/game/scripts/scripts_8_f1.c
 0x68dfd0,156,script_op_set_matching_resource_triplet,src/game/scripts/scripts_f1.c
 0x68e070,156,script_op_set_matching_resource_two,src/game/scripts/scripts_f1.c

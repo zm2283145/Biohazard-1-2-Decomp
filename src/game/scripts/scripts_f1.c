@@ -99,47 +99,6 @@ extern u8 D_007092B0[][4];
 s32 func_006D4380(Thing *t);
 void func_006D3F80(Thing *t);
 
-/* script_op_select_actor_type_resource_candidate: room script command, select actor type resource.
-   Script command: for the player of character args[0], selects the attached resource of the first slot whose record id
-   equals args[2]; ids 400 to 420 are looked up in the extra item list, the others in the four-slot list. Returns 0.
-   File 1 only. */
-s32 script_op_select_actor_type_resource_candidate(s8 *args) {
-    s8 who = args[0];
-    s16 id = *(s16 *)(args + 4);
-    s32 n;
-    DrawObjFull *obj;
-    u8 slot;
-    s32 i;
-
-    if (who < 0 || id < 0) {
-        return 0;
-    }
-    obj = gPlayers;
-    for (n = 0; n < D_0023BE14; n++, obj++) {
-        if (obj->active == 0 || obj->character != who) {
-            continue;
-        }
-        if (id >= 400 && id < 421) {
-            for (i = 0; i < 32; i++) {
-                slot = obj->extraItems[i];
-                if (slot != 0 && id == gRoomItems[slot].id) {
-                    select_actor_attached_resource_candidate(obj, slot);
-                    return 0;
-                }
-            }
-        } else {
-            for (i = 0; i < 4; i++) {
-                slot = obj->items[i];
-                if (slot != 0 && id == gRoomItems[slot].id) {
-                    select_actor_attached_resource_candidate(obj, slot);
-                    break;
-                }
-            }
-        }
-    }
-    return 0;
-}
-
 /* script_op_set_matching_resource_triplet: room script command, set matching resource triplet.
    Script command: finds the live kind 0x80 node with the given key and sets its mode to 1 with three values;
    returns 0.

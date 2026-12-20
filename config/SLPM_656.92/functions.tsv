@@ -3073,7 +3073,7 @@ game	0066CE20	71	func_0066CE20	C	5668E0
 game	0066CF40	83	func_0066CF40	C	5668E0
 game	0066D090	58	func_0066D090	C	5668E0
 game	0066D180	77	script_op_select_actor_resource_by_id_candidate	C	63AB30
-game	0066D2C0	85	func_0066D2C0	left	63AB30
+game	0066D2C0	85	script_op_select_actor_type_resource_candidate	C	63AB30
 game	0066D420	49	func_0066D420	C	
 game	0066D4F0	38	func_0066D4F0	C	
 game	0066D590	38	func_0066D590	C	
@@ -4543,7 +4543,7 @@ game	006D9300	85	script_op_warp_partner_to_room	C	63B140
 game	006D9460	73	script_op_set_partner_action	C	63B140 61FF40
 game	006D9590	29	script_op_1a4_set_active_single_actor	C	
 game	006D9610	26	func_006D9610	C	
-game	006D9680	55	func_006D9680	left	
+game	006D9680	55	script_op_1a6_set_single_actor	C	
 game	006D9760	33	func_006D9760	C	
 game	006D97F0	31	func_006D97F0	C	
 game	006D9870	32	func_006D9870	C	5CA1F0
@@ -4913,7 +4913,7 @@ game	006F92F0	52	func_006F92F0	C
 game	006F93C0	21	func_006F93C0	C	639AF0 6F8730 663D10
 game	006F9420	147	func_006F9420	left	549A00 610390 610320 610380 639AF0
 game	006F9670	68	Npc_WalkTo	C	549A00 610B10 639AF0
-game	006F9780	78	func_006F9780	left	6F9CE0
+game	006F9780	78	Npc_GetFollowedPlayer	C	6F9CE0
 game	006F98C0	32	func_006F98C0	C	
 game	006F9940	5	func_006F9940	C	
 game	006F9960	21	Npc_StopFollowing	C	660C70 663D10

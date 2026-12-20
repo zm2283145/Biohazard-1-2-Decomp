@@ -8679,7 +8679,7 @@ game,Scr_GiveCharExtraItem,0x65ba30,300,shared,src/game/scripts/scripts.c,False,
 game,Scr_GiveKindExtraItem,0x65bb60,332,shared,src/game/scripts/scripts.c,False,False,True
 game,Scr_GiveEnemyExtraItem,0x65bcb0,208,shared,src/game/scripts/scripts.c,False,False,True
 game,script_op_select_actor_resource_by_id_candidate,0x65bd80,316,shared,src/game/scripts/script_op_select_resource.c,False,False,True
-game,script_op_select_actor_type_resource_candidate,0x65bec0,340,version,src/game/scripts/scripts_f1.c,False,False,True
+game,script_op_select_actor_type_resource_candidate,0x65bec0,340,shared,src/game/scripts/script_op_select_resource.c,False,False,True
 game,script_op_select_object_resource_candidate,0x65c020,180,version,src/game/scripts/scripts_8_f1.c,False,False,True
 game,script_op_set_matching_resource_triplet,0x65c0e0,152,version,src/game/scripts/scripts_f1.c,False,False,True
 game,script_op_set_matching_resource_two,0x65c180,152,version,src/game/scripts/scripts_f1.c,False,False,True

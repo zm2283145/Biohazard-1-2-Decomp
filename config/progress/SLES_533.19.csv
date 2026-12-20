@@ -3581,7 +3581,7 @@ address,size,name,source
 0x708c30,352,,
 0x708d90,240,,
 0x708e80,308,script_op_select_actor_resource_by_id_candidate,src/game/scripts/script_op_select_resource.c
-0x708fc0,352,,
+0x708fc0,344,script_op_select_actor_type_resource_candidate,src/game/scripts/script_op_select_resource.c
 0x709120,208,,
 0x7091f0,176,,
 0x7092a0,176,,
@@ -5136,7 +5136,7 @@ address,size,name,source
 0x77f220,84,func_006F93C0,src/game/other_characters/scripted_jobs/scripted_jobs_f2.c
 0x77f280,592,,
 0x77f4d0,272,Npc_WalkTo,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c
-0x77f5e0,320,,
+0x77f5e0,312,Npc_GetFollowedPlayer,src/game/other_characters/scripted_jobs/scripted_jobs.c
 0x77f720,128,func_006F98C0,src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c
 0x77f7a0,32,,
 0x77f7c0,84,Npc_StopFollowing,src/game/other_characters/scripted_jobs/scripted_jobs.c

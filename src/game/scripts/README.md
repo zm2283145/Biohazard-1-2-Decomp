@@ -55,6 +55,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `script_op_select_actor_resource_by_id_candidate` | Script op: selects the attached resource of player args[0] when the item id args[1] is in one of that player's item slots; ids 400 to 420 (400 to 417 in File ... |
+| `script_op_select_actor_type_resource_candidate` | Script command: for the player of character args[0], selects the attached resource of the first slot whose record id equals args[2]; ids 400 to 420 (400 to 417 ... |
 
 ### [scripts.c](scripts.c)
 
@@ -164,7 +165,6 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
-| `script_op_select_actor_type_resource_candidate` | Script command: for the player of character args[0], selects the attached resource of the first slot whose record id equals args[2]; ids 400 to 420 are looked ... |
 | `script_op_set_matching_resource_triplet` | Script command: finds the live kind 0x80 node with the given key and sets its mode to 1 with three values; returns 0 |
 | `script_op_set_matching_resource_two` | Script command: finds the live kind 0x80 node with the given key and sets its mode to 2 with three values; returns 0 |
 | `script_op_flag_value_adapter` | Script command: sets a flag in the bounded byte bank |
@@ -342,7 +342,7 @@ Drafts that do not match the game yet: `func_0066B860`, `func_0066E770`, `func_0
 | `script_op_1a1_set_single_actor_weight` | Op 0x1A1 online: the partner AI mode args[2] for player args[1] (args[0] 0), or for the partners playing character args[1] |
 | `script_op_1a4_set_active_single_actor` | Op 0x1A4 online: The partner script ops (offline): on player args[0] when it is a partner |
 | `script_op_1a5_set_eight_active_single` | Op 0x1A5 online: Every partner: unk1034 = (args[0] == 1) |
-| `script_op_1a6_set_single_actor` | Op 0x1A6 online |
+| `script_op_1a6_set_single_actor` |  |
 | `script_op_1a7_clear_single_actor` | Op 0x1A7 online |
 | `script_op_1a8_set_eight_active_single` | Op 0x1A8 online: Every partner: unk10A8 = args[0] (0-2) |
 | `script_op_1a9_deactivate_single_actor` | Op 0x1A9 online: Partner args[0] leaves |

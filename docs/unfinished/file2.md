@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,625 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,622 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -634,9 +634,8 @@ Characters the computer plays.
 | `Npc67_WalkToSpot` | `game` 006B4800 | 70 | [draft](../../src/game/other_characters/commands/npc_model_0x67_walk_f2.c#L41) | Draft (59 against 70 instructions): the original copies the target vector with an 8-byte move and a word; a local array copied to the actor first would do the same |
 | `func_00713080` | `game` 00713080 | 70 | [other_characters_5_f2.c](../../src/game/other_characters/other_characters_5_f2.c) | Called by func\_00712FF0. Calls func\_007133F0, func\_007134E0, func\_007135B0 |
 | `func_006FA100` | `game` 006FA100 | 73 | [scripted_jobs_3_f2.c](../../src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c) | Calls Effect\_Free |
-| `func_006F9780` | `game` 006F9780 | 78 | [scripted_jobs_3_f2.c](../../src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c) | Called by func\_006F87C0. Calls refresh\_script\_target\_from\_625230\_with\_eight\_tick\_change\_cooldown\_candidate |
 | `func_006A0AB0` | `game` 006A0AB0 | 87 | [draft](../../src/game/other_characters/other_characters_2_f2.c#L87) | Step 0 enters state 9 and, when its remembered actor is near (under 300) and that actor's row flag 1 is clear, copies that actor's position and enters state 0xC with step 1; step 1 sends the ... |
-| `func_006F87C0` | `game` 006F87C0 | 137 | [scripted_jobs_f2.c](../../src/game/other_characters/scripted_jobs/scripted_jobs_f2.c) | Called by func\_006F8410. Calls Char\_GetDistance, Npc\_StopFollowing, func\_006F9780 |
+| `func_006F87C0` | `game` 006F87C0 | 137 | [scripted_jobs_f2.c](../../src/game/other_characters/scripted_jobs/scripted_jobs_f2.c) | Called by func\_006F8410. Calls Npc\_GetFollowedPlayer, Char\_GetDistance, Npc\_StopFollowing |
 | `func_006F9420` | `game` 006F9420 | 147 | [scripted_jobs_f2.c](../../src/game/other_characters/scripted_jobs/scripted_jobs_f2.c) | Called by func\_006F87C0. Calls Coll\_IsBlockedOnGrid0, init\_bone\_tree\_mode1, Nav\_GetNodePos |
 | `func_006CA7A0` | `game` 006CA7A0 | 178 | [npc_models_0x65_0x67_f2.c](../../src/game/other_characters/commands/npc_models_0x65_0x67_f2.c) | Called by Npc65\_RunScenarioScript. Calls Npc\_WalkTo, Char\_GetDistance |
 | `func_006F9E30` | `game` 006F9E30 | 178 | [scripted_jobs_3_f2.c](../../src/game/other_characters/scripted_jobs/scripted_jobs_3_f2.c) | Calls Effect\_Free, Effect\_Spawn |
@@ -1207,7 +1206,6 @@ The scripts that run a room's events.
 | `func_00671450` | `game` 00671450 | 44 | [draft](../../src/game/scripts/scripts_f2.c#L717) | Script op: copies one halfword into the table at D\_004776E0, taken from the table at D\_007253B0 for values below 100 or from the scenario block otherwise; always returns 0 |
 | `func_006D4A40` | `game` 006D4A40 | 54 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006C4410. Calls func\_006D4B20, func\_006D4F90 |
 | `func_006E4F50` | `game` 006E4F50 | 54 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls PlayerFlag\_Put, Job\_Clear |
-| `func_006D9680` | `game` 006D9680 | 55 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Nothing known yet |
 | `func_006E4390` | `game` 006E4390 | 59 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls spawn\_yaw\_effect5c\_then\_selector5\_directional\_burst\_candidate, Effect\_StartTurnedDelayed, Job\_Clear |
 | `func_006D4BC0` | `game` 006D4BC0 | 60 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006CF660, func\_006D09B0. Calls func\_006D4B20 |
 | `func_006E4290` | `game` 006E4290 | 63 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls Effect\_SpawnWithCounter, Job\_Clear, func\_005B1210 |
@@ -1220,7 +1218,6 @@ The scripts that run a room's events.
 | `func_006D5370` | `game` 006D5370 | 79 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Called by func\_006CE5B0. Calls func\_006D4DD0 |
 | `func_0066B720` | `game` 0066B720 | 80 | [scripts_f2.c](../../src/game/scripts/scripts_f2.c) | Calls Room\_FillCellsByDifficulty, func\_0066B860 |
 | `func_006D36F0` | `game` 006DDBE0 | 80 | [the other game's C](../../src/game/scripts/scripts_10.c#L24) | func\_006C4300 for another kind: func\_006D3800, the banks from D\_007092A0[set], then func\_006D3880 and activate\_actor\_animation\_track\_banks |
-| `func_0066D2C0` | `game` 0066D2C0 | 85 | [script_op_select_resource.c](../../src/game/scripts/script_op_select_resource.c) | Calls select\_actor\_attached\_resource\_candidate |
 | `func_006D0CA0` | `game` 006D0CA0 | 93 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Called by func\_006D0A70. Calls Enemy\_FindNextRouteDoorPose, func\_006D4BB0, func\_006D4DD0 |
 | `func_006DB550` | `game` 006DB550 | 101 | [scripts_12_f2.c](../../src/game/scripts/scripts_12_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, func\_006D36F0, func\_006D3980 |
 | `func_00673FC0` | `game` 00673FC0 | 104 | [scripts_11_f2.c](../../src/game/scripts/scripts_11_f2.c) | Calls ItemSlot\_NewOwned, Char\_AddExtraItem |

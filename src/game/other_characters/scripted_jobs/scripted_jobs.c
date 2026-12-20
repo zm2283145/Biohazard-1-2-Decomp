@@ -61,8 +61,11 @@ typedef struct {
 
 /* Unless held (0xBA0 & 0x80000): its mode 0xFB7 becomes m (restarting its actions if it changes),
    and it's shown. */
-#define NPC_MODE(n, m)                      \
-    if (!((n)->status & 0x80000)) {         \
+#define NPC_MODE(n, m) NPC_MODE_HELD(n, m, 0x80000)
+
+/* The same with the held bit given. */
+#define NPC_MODE_HELD(n, m, held)           \
+    if (!((n)->status & (held))) {          \
         if ((n)->way != (m)) {           \
             (n)->act[0] = 0;                \
             (n)->act[1] = 0;                \
@@ -180,32 +183,42 @@ s32 refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate(
 
 /* The player it follows (0x1020, 1-based; 0 none): while held (0xBA0 & 0x80000) the one holding
    it (0xC66), else it lets go of one that's down (0xBA0 & 0x1E0) unless refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate says.
-   File 1 only. */
+   File 2 keeps it at 0x1022 and its held bit is 0x8000000. */
+#ifdef VERSION_F2
+#define FOLLOW_HELD 0x8000000
+#define FOLLOWED unk1022
+#else
+#define FOLLOW_HELD 0x80000
+#define FOLLOWED unk1020
+#endif
+/* Both games. */
 u8 Npc_GetFollowedPlayer(Npc *n) {
     u8 i;
 
-    if (n->status & 0x80000) {
+    if (n->status & FOLLOW_HELD) {
         s32 v = (u16)n->unkC66 + 1;
 
-        if (n->unk1020 == v) {
-            return n->unk1020;
+        if (n->FOLLOWED == v) {
+            return n->FOLLOWED;
         }
-        n->unk1020 = v;
+        n->FOLLOWED = v;
     } else {
-        i = n->unk1020 & 0xFF;
-        if (n->unk1020 == 0) {
+        i = n->FOLLOWED & 0xFF;
+        if (n->FOLLOWED == 0) {
             if (!refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate(n)) {
-                NPC_WAKE(n);
-                n->unk1020 = 0;
+                NPC_MODE_HELD(n, 0, FOLLOW_HELD);
+                n->FOLLOWED = 0;
             }
         } else if ((gPlayers[i - 1].status & 0x1E0)
                 && !refresh_script_target_from_625230_with_eight_tick_change_cooldown_candidate(n)) {
-            NPC_WAKE(n);
-            n->unk1020 = 0;
+            NPC_MODE_HELD(n, 0, FOLLOW_HELD);
+            n->FOLLOWED = 0;
         }
     }
-    return n->unk1020;
+    return n->FOLLOWED;
 }
+#undef FOLLOW_HELD
+#undef FOLLOWED
 
 /* Lets go of its player once they're in different rooms; always 1.
    File 1 only. */

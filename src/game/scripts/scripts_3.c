@@ -473,8 +473,16 @@ s32 script_op_1a5_set_eight_active_single(u32 *args) {
     return 0;
 }
 
-/* Op 0x1A6 online.
-   File 1 only. */
+/* Op 0x1A6 online: for a partner in play, stores args[1] and a goal kind picked from args[2], then restarts its
+   goal and action. File 2 keeps the two one word further on. */
+#ifdef VERSION_F2
+#define SINGLE_ACTOR_KIND unk10A0
+#define SINGLE_ACTOR_ARG f2_unk_10C8
+#else
+#define SINGLE_ACTOR_KIND unk109C
+#define SINGLE_ACTOR_ARG unk10A0
+#endif
+/* Both games. */
 s32 script_op_1a6_set_single_actor(u32 *args) {
     s32 a = args[1];
     s32 k = args[2];
@@ -483,28 +491,30 @@ s32 script_op_1a6_set_single_actor(u32 *args) {
     if (p->active == 0 || p->isNpc == 0) {
         return 0;
     }
-    p->unk10A0 = a;
+    p->SINGLE_ACTOR_ARG = a;
     switch (k) {
     default:
-        p->unk109C = -1;
+        p->SINGLE_ACTOR_KIND = -1;
         break;
     case 0:
-        p->unk109C = 4;
+        p->SINGLE_ACTOR_KIND = 4;
         break;
     case 1:
-        p->unk109C = 2;
+        p->SINGLE_ACTOR_KIND = 2;
         break;
     case 2:
-        p->unk109C = 0;
+        p->SINGLE_ACTOR_KIND = 0;
         break;
     case 3:
-        p->unk109C = 1;
+        p->SINGLE_ACTOR_KIND = 1;
         break;
     }
     set_single_actor_goal_and_clear_nested_state_candidate(p, 0);
     set_single_actor_action_and_clear_substates(p, 0);
     return 0;
 }
+#undef SINGLE_ACTOR_KIND
+#undef SINGLE_ACTOR_ARG
 
 /* Op 0x1A7 online.
    File 1 only. */
