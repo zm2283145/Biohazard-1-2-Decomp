@@ -277,9 +277,9 @@ u32 D_0071ED30[296] = {
     (u32)func_00604CA0, (u32)func_00620110, (u32)Char_CheckStepEndButton,
     (u32)Char_CheckStepEndButton, (u32)Char_CheckStepEndButton, (u32)func_00620110,
     (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110,
-    (u32)func_00620160, (u32)func_00620110, (u32)func_00620110, (u32)func_006217B0, (u32)func_006219E0,
-    (u32)func_006219E0, (u32)f2_func_00621BA0, (u32)func_00621D50, (u32)func_00621D50, (u32)func_00621F30,
-    (u32)func_006220F0, (u32)func_006220F0, (u32)func_006222E0, (u32)func_00622430, (u32)func_00622430,
+    (u32)func_00620160, (u32)func_00620110, (u32)func_00620110, (u32)func_006217B0, (u32)Char_ChooseActionReadyTurningOnSpot,
+    (u32)Char_ChooseActionReadyTurningOnSpot, (u32)Char_ChooseActionReadyWalking, (u32)Char_ChooseActionReadyTurningWalking, (u32)Char_ChooseActionReadyTurningWalking, (u32)Char_ChooseActionReadyRunning,
+    (u32)Char_ChooseActionReadyTurningRunning, (u32)Char_ChooseActionReadyTurningRunning, (u32)func_006222E0, (u32)func_00622430, (u32)func_00622430,
     (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00622570,
     (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110, (u32)func_00620110,
     (u32)func_00604B00, (u32)func_00604B80, (u32)func_00620160, (u32)func_00620110, (u32)func_00620110,
@@ -1277,9 +1277,7 @@ u32 D_007512C0[56] = {
     0x0055501CU, 0x0055502CU, 0x0055503CU, 0x0055504CU, 0x0055505CU, 0x0055506CU, 0x0055507CU, 0x00000000U,
 };
 
-u32 D_007513C0[8] = {
-    0x005587B4U, 0x005587E4U, 0x00558840U, 0x0055893CU, 0x00558960U, 0x005589ACU, 0x005589D0U, 0x00000000U,
-};
+/* D_007513C0 is the jump table of Char_StepSideRoll, built from C. */
 
 u32 D_007513E0[12] = {
     0x0055A4F8U, 0x0055A674U, 0x0055A80CU, 0x0055A878U, 0x0055A8E4U, 0x0055A918U, 0x0055A980U, 0x0055AA0CU,

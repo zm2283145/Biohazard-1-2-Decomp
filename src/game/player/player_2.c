@@ -73,6 +73,9 @@ s32 Char_StepToDoorSpot(DrawObjFull *o, u8 how);
 s32 animation_event_crosses_frame_candidate_00543460(DrawObjFull *o, s32 layer, f32 frame, f32 speed);
 
 u8 classify_rotated_side_offset_forward_probe_surface_bits_candidate(DrawObjFull *o, s16 angle);
+#ifdef VERSION_F2
+u8 func_00559050(DrawObjFull *o, s16 angle); /* File 2's side probe, with a fifth answer */
+#endif
 void consume_motion_x_distance_budget_and_set_phase_when_nonpositive(Thing *t, s32 step);
 extern f32 D_0023BE50;
 extern f32 D_0023BE54;
@@ -234,7 +237,7 @@ void initialize_numeric_action27_contact(DrawObjFull *o) {
 
 /* Rolls to one side (substate 0xD0 or 0xD1); by what the probe finds there it rolls on, stops after one of two
    distances and enters that follow-up substate, or stays in place.
-   File 1 only. */
+   Both games; File 2's side probe can also answer 4, handled like 0. */
 void Char_StepSideRoll(DrawObjFull *o) {
     u8 side;
 
@@ -263,10 +266,13 @@ void Char_StepSideRoll(DrawObjFull *o) {
         activate_actor_animation_track_banks(o);
         break;
     case 2:
-        side =
-            classify_rotated_side_offset_forward_probe_surface_bits_candidate(o, o->act[1] == 0xD0 ? 0xC000 : 0x4000);
+        side = VER(classify_rotated_side_offset_forward_probe_surface_bits_candidate, func_00559050)(
+            o, o->act[1] == 0xD0 ? 0xC000 : 0x4000);
         switch (side) {
         case 0:
+#ifdef VERSION_F2
+        case 4:   /* File 2 has a fifth answer, handled like 0 */
+#endif
             tick_actor_animation_tracks_candidate(o, 1.0f);
             break;
         case 1:
@@ -323,12 +329,12 @@ void Char_StepSideRoll(DrawObjFull *o) {
 }
 
 /* Plays the motion of step 0xD2 or 0xD3, turns a quarter turn to that step's side and goes back to step 0xCD.
-   File 1 only. */
+   Both games. */
 void play_d2_d3_recovery_motion(DrawObjFull *o) {
     s32 angle;
 
     o->moveFlags |= 0x1F;
-    o->status |= 0x800000;
+    o->status |= VER(0x800000, 0x2000);   /* File 2 moved this bit */
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[0] = 1;

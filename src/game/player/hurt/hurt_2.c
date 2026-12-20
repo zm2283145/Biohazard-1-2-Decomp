@@ -74,10 +74,10 @@ void enter_zero_health_stop_then_tick_animation_with_root_delta_cleared_candidat
 }
 
 /* Cries out, plays motion D_006D5818 and goes on to step 0x81.
-   File 1 only. */
+   Both games. */
 void tick_secondary_three_motion_30C(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
-    o->status |= 0x800000;
+    o->status |= VER(0x800000, 0x2000);   /* File 2 moved this bit */
     o->flags |= 0x40;
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
@@ -112,6 +112,9 @@ void tick_secondary_three_motion_30C(DrawObjFull *o) {
         o->act[2] = 0;
         o->act[3] = 0;
         Char_SaveStart(o);
+#ifdef VERSION_F2
+        serialize_actor_state_message_candidate(o, 1);   /* File 2 also sends its new state */
+#endif
         break;
     }
 }

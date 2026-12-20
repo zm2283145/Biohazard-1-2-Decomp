@@ -3988,7 +3988,7 @@ s16 Char_GetTurnSpeed(DrawObjFull *o) {
 #endif
 
 /* Kind 1/2 of action 1: turning on the spot (act[1] 1 one way, else the other).
-   File 1 only. */
+   Both games; File 2 tests other status bits. */
 void Char_StepTurn(DrawObjFull *o) {
     s16 m;
 
@@ -4020,12 +4020,12 @@ void Char_StepTurn(DrawObjFull *o) {
         if (o->status & 8) {
             o->motionSpeed = 1.0f;
         }
-        if (o->status & 0x80) {
+        if (o->status & VER(0x80, 0x20)) {
             o->motionSpeed = D_00239DFC;
         }
     case 1:
         o->act[2]++;
-        if (!(o->status & 0x2000)) {
+        if (!(o->status & VER(0x2000, 0x800000))) {
             or_primary_animation_track_flags_82(o);
             switch (o->motion) {
             case 0x2003:

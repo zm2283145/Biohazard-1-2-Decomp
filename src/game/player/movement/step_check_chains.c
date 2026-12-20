@@ -347,7 +347,7 @@ s32 Char_CheckStepEndButton(DrawObjFull *o) {
    stance it is is not settled, called 'ready' here as a weak guess). In order: an empty check, obstacles, the
    action button, zones and idle, an aim button (0x440) pressed starts step 0x59, run, walk, back away, a turn
    button pressed, and with both turn buttons let go step 0x4A. Returns 1 once one starts.
-   File 1 only. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
 s32 Char_ChooseActionReadyTurningOnSpot(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckNothingAfterCondition(o)) {
         return 1;
@@ -361,7 +361,7 @@ s32 Char_ChooseActionReadyTurningOnSpot(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
     }
-    if (o->ctrl.pressed & CTRL_AIM_ANY) {
+    if (VER(1, !(o->status & 0x28)) && (o->ctrl.pressed & CTRL_AIM_ANY)) {
         Char_StartAction(o, 1, 0x59);
         return 1;
     }
@@ -387,7 +387,7 @@ s32 Char_ChooseActionReadyTurningOnSpot(DrawObjFull *o) {
 /* Step table entry 0x4D (walking in set 1): an empty check, obstacles, the action button, zones and idle, an aim
    button (0x440) pressed starts step 0x59, run, back away, turning; with forward let go it starts a turn (if the
    status flag is set) or step 0x4A. Returns 1 once one starts.
-   File 1 only. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
 s32 Char_ChooseActionReadyWalking(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckNothingAfterCondition(o)) {
         return 1;
@@ -401,7 +401,7 @@ s32 Char_ChooseActionReadyWalking(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
     }
-    if (o->ctrl.pressed & CTRL_AIM_ANY) {
+    if (VER(1, !(o->status & 0x28)) && (o->ctrl.pressed & CTRL_AIM_ANY)) {
         Char_StartAction(o, 1, 0x59);
         return 1;
     }
@@ -426,7 +426,7 @@ s32 Char_ChooseActionReadyWalking(DrawObjFull *o) {
 
 /* Step table entries 0x4E and 0x4F (turning while walking in set 1): the checks of step 0x4D with forward let go
    before turning, then step 0x4D again at sub-step 1 while forward is held. Returns 1 once one starts.
-   File 1 only. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
 s32 Char_ChooseActionReadyTurningWalking(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckNothingAfterCondition(o)) {
         return 1;
@@ -440,7 +440,7 @@ s32 Char_ChooseActionReadyTurningWalking(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
     }
-    if (o->ctrl.pressed & CTRL_AIM_ANY) {
+    if (VER(1, !(o->status & 0x28)) && (o->ctrl.pressed & CTRL_AIM_ANY)) {
         Char_StartAction(o, 1, 0x59);
         return 1;
     }
@@ -470,7 +470,7 @@ s32 Char_ChooseActionReadyTurningWalking(DrawObjFull *o) {
 /* Step table entry 0x50 (running in set 1): an empty check, obstacles, the action button, zones and idle, an aim
    button (0x440) pressed starts step 0x59, back away, turning; with forward let go a turn or step 0x4A, with run
    let go step 0x4D. Returns 1 once one starts.
-   File 1 only. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
 s32 Char_ChooseActionReadyRunning(DrawObjFull *o) {
     u32 f;
 
@@ -486,7 +486,7 @@ s32 Char_ChooseActionReadyRunning(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
     }
-    if (o->ctrl.pressed & CTRL_AIM_ANY) {
+    if (VER(1, !(o->status & 0x28)) && (o->ctrl.pressed & CTRL_AIM_ANY)) {
         Char_StartAction(o, 1, 0x59);
         return 1;
     }
@@ -512,7 +512,7 @@ s32 Char_ChooseActionReadyRunning(DrawObjFull *o) {
 
 /* Step table entries 0x51 and 0x52 (turning while running in set 1): the checks of step 0x50 with the turn after
    them, then step 0x50 again at sub-step 1 while forward is held. Returns 1 once one starts.
-   File 1 only. */
+   Both games; File 2 skips the aim button while status bit 3 or 5 is set. */
 s32 Char_ChooseActionReadyTurningRunning(DrawObjFull *o) {
     u32 f;
 
@@ -528,7 +528,7 @@ s32 Char_ChooseActionReadyTurningRunning(DrawObjFull *o) {
     if (o->type == 0 && Char_CheckZonesAndIdle(o)) {
         return 1;
     }
-    if (o->ctrl.pressed & CTRL_AIM_ANY) {
+    if (VER(1, !(o->status & 0x28)) && (o->ctrl.pressed & CTRL_AIM_ANY)) {
         Char_StartAction(o, 1, 0x59);
         return 1;
     }

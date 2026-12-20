@@ -342,10 +342,10 @@ void align_actor_to_saved_goal(DrawObjFull *o) {
 
 /* Plays two motions one after the other (a pair each for steps 0xD4 and 0xD5), then holds still until told to stand
    up.
-   File 1 only. */
+   Both games. */
 void play_d4_d5_two_stage_motion(DrawObjFull *o) {
     o->moveFlags |= 0x1F;
-    o->status |= 0x800000;
+    o->status |= VER(0x800000, 0x2000);   /* File 2 moved this bit */
     o->unk31[1] = 0xFF;
     if (Char_TakeMotionChange(o)) {
         o->act[2] = 0;

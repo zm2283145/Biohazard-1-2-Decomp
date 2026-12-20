@@ -276,8 +276,8 @@ address,size,name,source
 0x5a2930,672,,
 0x5a2bd0,96,consume_motion_x_distance_budget_and_set_phase_when_nonpositive,src/game/player/player_13.c
 0x5a2c30,752,,
-0x5a2f20,448,,
-0x5a30e0,608,,
+0x5a2f20,436,play_d2_d3_recovery_motion,src/game/player/player_2.c
+0x5a30e0,600,play_d4_d5_two_stage_motion,src/game/player/player_3.c
 0x5a3340,512,,
 0x5a3540,512,,
 0x5a3740,528,,
@@ -331,7 +331,7 @@ address,size,name,source
 0x5a7aa0,388,play_ba0_flagged_action30,src/game/player/player_2.c
 0x5a7c30,352,,
 0x5a7d90,256,,
-0x5a7e90,352,,
+0x5a7e90,352,play_ba0_ba4_flagged_action30,src/game/player/player_6.c
 0x5a7ff0,768,,
 0x5a82f0,400,,
 0x5a8480,344,play_paired_related_actor_motion,src/game/player/player_3.c
@@ -1025,7 +1025,7 @@ address,size,name,source
 0x5e8cf0,116,Char_StartStanding,src/game/not_sorted_yet/not_sorted_yet_37_f2.c
 0x5e8d70,672,,
 0x5e9010,720,,
-0x5e92e0,384,,
+0x5e92e0,376,tick_secondary_three_motion_30C,src/game/player/hurt/hurt_2.c
 0x5e9460,1840,,
 0x5e9b90,352,,
 0x5e9cf0,608,,
@@ -2432,11 +2432,11 @@ address,size,name,source
 0x672920,308,Char_WaitForServerAnswer,src/game/player/movement/step_check_chains_f2.c
 0x672a60,56,Char_CheckStepEndButton,src/game/player/movement/step_check_chains.c
 0x672aa0,560,,
-0x672cd0,448,,
-0x672e90,432,,
-0x673040,480,,
-0x673220,448,,
-0x6733e0,496,,
+0x672cd0,436,Char_ChooseActionReadyTurningOnSpot,src/game/player/movement/step_check_chains.c
+0x672e90,424,Char_ChooseActionReadyWalking,src/game/player/movement/step_check_chains.c
+0x673040,476,Char_ChooseActionReadyTurningWalking,src/game/player/movement/step_check_chains.c
+0x673220,440,Char_ChooseActionReadyRunning,src/game/player/movement/step_check_chains.c
+0x6733e0,488,Char_ChooseActionReadyTurningRunning,src/game/player/movement/step_check_chains.c
 0x6735d0,324,Char_ChooseActionReadyBackingAway_f2,src/game/player/movement/step_check_chains_f2.c
 0x673720,308,Char_ChooseActionReadyTurnBackAway_f2,src/game/player/movement/step_check_chains_f2.c
 0x673860,496,,
@@ -2757,7 +2757,7 @@ address,size,name,source
 0x691f20,8,func_00640860,src/game/player/player_f2.c
 0x691f30,48,Char_RunKindStep,src/game/player/player.c
 0x691f60,396,Char_StepStand,src/game/player/player_11.c
-0x6920f0,672,,
+0x6920f0,664,Char_StepTurn,src/game/player/player.c
 0x692390,656,Char_StartWalkMotion,src/game/player/player.c
 0x692620,284,Char_StepWalkLayer,src/game/player/player.c
 0x692740,816,,

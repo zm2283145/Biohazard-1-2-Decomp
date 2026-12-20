@@ -1,5 +1,5 @@
 {
-  "inputs": "20d122a6fbcb7a8de7964c5892f151e2e84fe0fb8cbc5db46b89c0e3f8529119",
+  "inputs": "c9fb2a3811299cb99be4cd6068fc67a5b3ad571e904e2259ff87e9f86d017dcf",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -81715,8 +81715,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "4355b94697f311f316e90792213a2535338a9ab9fb4c66aa4bad5190e5fbfbd3",
-    "audit": "172fdbb885f0195ad4cf0af16cbc74b30534f733a0170c0868badf9093d12038",
+    "report": "36e25111af4c09214a104cbf79e59ae6753b43b50fc868c4b3bf158f6ab6be82",
+    "audit": "d216f36b7dc19afaebb3a6e530f940aa231f4befeafd704ead726cb5c5aab114",
     "tables": {
       "main": [
         {
@@ -138566,10 +138566,9 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
+          "name": "Char_StepSideRoll",
           "address": 7672768,
-          "size": 32
+          "size": 28
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",

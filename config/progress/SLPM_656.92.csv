@@ -6234,9 +6234,9 @@ game,func_00558300,0x558300,68,version,src/game/player/player_f2.c,False,False,T
 game,initialize_numeric_action27_contact,0x558350,232,shared,src/game/player/player_2.c,False,False,True
 game,f2_func_00558440,0x558440,668,original,,False,False,True
 game,consume_motion_x_distance_budget_and_set_phase_when_nonpositive,0x5586e0,96,shared,src/game/player/player_13.c,False,False,True
-game,func_00558740,0x558740,744,original,,False,False,True
-game,func_00558A30,0x558a30,436,original,,False,False,True
-game,f2_func_00558BF0,0x558bf0,600,original,,False,False,True
+game,Char_StepSideRoll,0x558740,744,shared,src/game/player/player_2.c,False,False,True
+game,play_d2_d3_recovery_motion,0x558a30,436,shared,src/game/player/player_2.c,False,False,True
+game,play_d4_d5_two_stage_motion,0x558bf0,600,shared,src/game/player/player_3.c,False,False,True
 game,f2_func_00558E50,0x558e50,500,original,,False,False,True
 game,func_00559050,0x559050,492,original,,False,False,True
 game,func_00558440,0x559240,504,original,,False,False,True
@@ -6290,7 +6290,7 @@ game,func_0055D440,0x55d440,256,version,src/game/player/player_26_f2.c,False,Fal
 game,play_ba0_flagged_action30,0x55d540,388,shared,src/game/player/player_2.c,False,False,True
 game,f2_func_0055D6D0,0x55d6d0,352,original,,False,False,True
 game,func_0055D830,0x55d830,256,version,src/game/player/player_26_f2.c,False,False,True
-game,func_0055D930,0x55d930,352,original,,False,False,True
+game,play_ba0_ba4_flagged_action30,0x55d930,352,shared,src/game/player/player_6.c,False,False,True
 game,func_0055DA90,0x55da90,756,original,,False,False,True
 game,func_0055DD90,0x55dd90,400,original,,False,False,True
 game,play_paired_related_actor_motion,0x55df20,344,shared,src/game/player/player_3.c,False,False,True
@@ -6985,7 +6985,7 @@ game,Char_KillAndDropItems,0x59e380,168,version,src/game/not_sorted_yet/not_sort
 game,Char_StartStanding,0x59e430,116,version,src/game/not_sorted_yet/not_sorted_yet_37_f2.c,False,False,True
 game,func_0059E4B0,0x59e4b0,668,original,,False,False,True
 game,func_0059E750,0x59e750,700,original,,False,False,True
-game,func_0059EA10,0x59ea10,376,original,,False,False,True
+game,tick_secondary_three_motion_30C,0x59ea10,376,shared,src/game/player/hurt/hurt_2.c,False,False,True
 game,func_0059EB90,0x59eb90,1832,original,,False,False,True
 game,func_0059F2C0,0x59f2c0,344,original,,False,False,True
 game,func_0059F420,0x59f420,596,original,,False,False,True
@@ -8342,11 +8342,11 @@ game,Char_ChooseActionSteps0F1034,0x6215a0,140,shared,src/game/player/movement/s
 game,Char_WaitForServerAnswer,0x621630,308,version,src/game/player/movement/step_check_chains_f2.c,False,False,True
 game,Char_CheckStepEndButton,0x621770,56,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,func_006217B0,0x6217b0,556,original,,False,False,True
-game,func_006219E0,0x6219e0,436,original,,False,False,True
-game,f2_func_00621BA0,0x621ba0,424,original,,False,False,True
-game,func_00621D50,0x621d50,476,original,,False,False,True
-game,func_00621F30,0x621f30,440,original,,False,False,True
-game,func_006220F0,0x6220f0,488,original,,False,False,True
+game,Char_ChooseActionReadyTurningOnSpot,0x6219e0,436,shared,src/game/player/movement/step_check_chains.c,False,False,True
+game,Char_ChooseActionReadyWalking,0x621ba0,424,shared,src/game/player/movement/step_check_chains.c,False,False,True
+game,Char_ChooseActionReadyTurningWalking,0x621d50,476,shared,src/game/player/movement/step_check_chains.c,False,False,True
+game,Char_ChooseActionReadyRunning,0x621f30,440,shared,src/game/player/movement/step_check_chains.c,False,False,True
+game,Char_ChooseActionReadyTurningRunning,0x6220f0,488,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,Char_ChooseActionReadyBackingAway_f2,0x6222e0,324,version,src/game/player/movement/step_check_chains_f2.c,False,False,True
 game,Char_ChooseActionReadyTurnBackAway_f2,0x622430,308,version,src/game/player/movement/step_check_chains_f2.c,False,False,True
 game,func_00622570,0x622570,484,original,,False,False,True
@@ -8668,7 +8668,7 @@ game,Char_ActAppear,0x6407f0,104,shared,src/game/player/player.c,False,False,Tru
 game,func_00640860,0x640860,8,version,src/game/player/player_f2.c,False,False,True
 game,Char_RunKindStep,0x640870,48,shared,src/game/player/player.c,False,False,True
 game,Char_StepStand,0x6408a0,396,shared,src/game/player/player_11.c,False,False,True
-game,func_00640A30,0x640a30,664,original,,False,False,True
+game,Char_StepTurn,0x640a30,664,shared,src/game/player/player.c,False,False,True
 game,Char_StartWalkMotion,0x640cd0,656,shared,src/game/player/player.c,False,False,True
 game,Char_StepWalkLayer,0x640f60,284,shared,src/game/player/player.c,False,False,True
 game,Char_StepWalk,0x641080,816,skipped,src/game/player/player.c,True,False,True
