@@ -233,10 +233,6 @@ u32 D_006DED10[228] = {
     (u32)advance_actor_alignment_then_resource_flag_motion_action_candidate, 0x00000000U, 0x00000000U,
 };
 
-u32 D_00707B48[3] = {
-    0x00110001U, 0x00070012U, 0x0000FFFFU,
-};
-
 u32 D_00708230[24] = {
     (u32)func_006C77D0, (u32)func_006C7B30, (u32)Job_ClearViaTableEntry,
     (u32)tick_actor_category_three_paired_model_slot_visibility_blink_candidate,
@@ -260,8 +256,6 @@ u32 D_00708290[24] = {
     (u32)Job_Clear, (u32)Job_Clear, (u32)Job_Clear,
     (u32)tick_alternate_actor_category_twenty_one_return_route_candidate, 0x00000000U, 0x00000000U,
 };
-
-const u32 D_0070951C = 0x000000D3U;
 
 u32 D_0070D868[3] = {
     0x64323025U, 0x3230255FU, 0x64255F64U,

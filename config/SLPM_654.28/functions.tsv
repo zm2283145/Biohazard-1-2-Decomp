@@ -404,7 +404,7 @@ game	0055F890	72	Effect_InitSpark	C
 game	0055F9B0	80	Effect_UpdateDriftingFragment	C	54D420
 game	0055FAF0	11	Effect_ReleaseCopyB	C	621540 620530
 game	0055FB20	13	Effect_ShowFromMask	C	
-game	0055FB60	35	RoomData_CopyThreeTables	left	
+game	0055FB60	35	RoomData_CopyThreeTables	C	
 game	0055FBF0	291	Effect_StepKeyedChannel	C	5607B0
 game	00560080	223	Effect_SampleTrackPose	left	5607B0
 game	00560400	11	Effect_FindDefinition	C	
@@ -547,7 +547,7 @@ game	005714D0	162	Job_WatchRoomCounterWithBurstsB	left	5403E0 5ADE70 5AE240 588E
 game	00571760	33	InteractionJob_Run	C	
 game	005717F0	11	InteractionJob_Start	C	540CC0
 game	00571820	53	func_00571820	C	64E7A0 64ED10 540120
-game	00571900	43	func_00571900	left	540CC0
+game	00571900	43	InteractionJob_QueueMarker	C	540CC0
 game	005719B0	64	func_005719B0	C	540CC0 571BF0 540120 5405F0 588E30 64E600
 game	00571AB0	34	InteractionJob_WaitForClaim	C	64EC30 5405F0 588E30 64E600
 game	00571B40	43	InteractionJob_ResumeOrCancel	C	5405F0 64E600 588E30

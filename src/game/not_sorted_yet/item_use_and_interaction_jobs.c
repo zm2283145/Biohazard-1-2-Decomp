@@ -240,30 +240,13 @@ extern s16 D_0023BD98;
 extern PoolRecB *D_0023BD9C;
 extern PoolRecB *D_0023BDA0;
 extern PoolRecB *D_00386750[];
-extern Vec3 D_006D5DE8;
+extern Vec3 gPoseShotPosition;
 extern Vec3 D_006D66D0;
 void create_pose_shot(s32 a, f32 *m, Vec3 *pos, s32 b);
 void clear_pose_work_active_and_render_flags_then_return_pool_record(void *w);
 s32 classify_timed_claim_slot_against_local(s32 slot);
 void spawn_contact_style_effect_group_with_special_resources_and_mutable_position_candidate(DrawObjFull *o, f32 *m,
     Vec3 *pos, s32 a);
-
-typedef struct {
-    s32 n0;
-    s32 n1;
-    s32 n2;
-    u8 data[1];         /* 0x0C */
-} RoomBlk;
-
-typedef struct {
-    u8 unk0[8];
-    u8 *t0;             /* 0x08 */
-    u8 *t1;             /* 0x0C */
-    u8 *t2;             /* 0x10 */
-} RoomBlkRef;
-
-void memcpy(void *dst, const void *src, s32 n);
-void RoomData_CopyThreeTables(RoomBlk *src, RoomBlkRef *out, u8 *dst);
 
 s32 is_session_submode_1_or_2(void);
 void func_001AF000(s32 kind, u8 *buf, s32 a, s32 size);
@@ -953,20 +936,6 @@ void select_actor_resource_action_exit_by_locality_and_flag2_candidate(DrawObjFu
     }
 }
 
-/* Copies a block's three tables to a new place and points the result at the copies.
-   Both games. */
-#ifdef NON_MATCHING   /* a reload of out->t0 */
-void RoomData_CopyThreeTables(RoomBlk *src, RoomBlkRef *out, u8 *dst) {
-    s32 n0 = src->n0;
-    s32 n1 = src->n1;
-
-    memcpy(dst, src->data, n0 * 8 + n1 * 8 + src->n2 * 4);
-    out->t0 = dst;
-    out->t1 = out->t0 + n0 * 8;
-    out->t2 = out->t1 + n1 * 8;
-}
-#endif
-
 /* Runs the step of a character's interaction job; ends the wait when the character has the end flag, and records
    whether the character is a real player or a partner.
    File 1 only. */
@@ -1085,7 +1054,7 @@ void InteractionJob_FinishForPlayer(DrawObjFull *o) {
    File 1 only. */
 void Job_SpawnPoseShot(Job *j) {
     f32 m[16];
-    Vec3 pos = D_006D5DE8;
+    Vec3 pos = gPoseShotPosition;
 
     switch (j->step) {    /* match: a one-case switch gives the original's branch over the return */
     case 0:

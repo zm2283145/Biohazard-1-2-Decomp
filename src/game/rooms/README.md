@@ -131,6 +131,10 @@ Drafts that do not match the game yet: `set_door_slot_pose_from_first_key`.
 
 **File 2 only.**
 
+### [room_variant_schedule_f2.c](room_variant_schedule_f2.c)
+
+**File 2 only.**
+
 ### [rooms.c](rooms.c)
 
 | Function | What it does |
@@ -263,6 +267,10 @@ Drafts that do not match the game yet: `tick_scene_slot_matrix_curve_and_schedul
 | `advance_enemy_set_route` | Sets an enemy set up for its next walk along its route, toward room `to`: steps the route cursor, picks the route points to walk to (the first, then a jittered ... |
 | `start_room_scenario_sound` | Task: in rooms 0x19, 0x1D, 0x1F and 0x20 hands that room's table to func_005AAE20, then frees its own task |
 
+### [scenario_routes_f2.c](scenario_routes_f2.c)
+
+**File 2 only.**
+
 ### [script_job_hooks_f2.c](script_job_hooks_f2.c)
 
 **File 2 only.**
@@ -272,6 +280,12 @@ Drafts that do not match the game yet: `tick_scene_slot_matrix_curve_and_schedul
 | `draw_choice_cursor` | Draws the cursor rectangle of a two-way choice (yes or no) once, on the left or the right choice; its width comes from a table indexed by the byte ... |
 | `func_0057D6F0` | Sets `released` (a waiting enemy may start) of the first enemy set whose scene flag is `id` and whose group number is `variant` to `value` |
 | `hold_flag_job_while_character_flagged` | Job: while the character has flag 0x40 set in `flags`, the global byte D_0048BF50 is 0 and (for a partner) the character is in the room the game goes to next, ... |
+
+### [table_copy.c](table_copy.c)
+
+| Function | What it does |
+|---|---|
+| `RoomData_CopyThreeTables` | Copies the room block as one piece, then points at the three tables in the copy |
 
 ### [variant_yaw_tables_f1.c](variant_yaw_tables_f1.c)
 

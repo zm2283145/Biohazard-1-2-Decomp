@@ -6,26 +6,15 @@
    the top of zombie.c. */
 
 #include "common.h"
+#include "zombie_script_f1.h"
 #include "thing.h"
 #include "gamedecl.h"
 #include "object.h"
-
-/* The delay a zombie waits before its next step. */
-typedef struct {
-    u8 pad0[0xD5C];
-    s32 delay; /* 0xD5C */
-} StepPlanView;
 
 typedef struct {
     f32 speed;
     u8 unk4[8];
 } ThingSpeed;
-
-typedef struct {
-    u8 unk0[6];
-    s16 unk6;
-    s16 unk8;
-} Rec0A;
 
 /* The parts of a zombie that its chase changes. */
 typedef struct {
@@ -42,9 +31,6 @@ extern void (*jtbl_006E51E8[])(Thing *);
 extern void (*jtbl_006E5600[])(Thing *);
 extern void (*jtbl_006E5620[])(Thing *);
 extern void (*D_0023AD60[2])(Thing *);
-extern u8 *D_0023AD58[2];
-extern s32 D_006E5160[];
-extern s32 D_006E5180[];
 extern u8 gFrameStep;
 extern EnemySet gEnemySets[];
 extern ThingSpeed gEnemySpeeds[];
@@ -61,7 +47,6 @@ extern void (*jtbl_006E55E0[])(Thing *t);
 extern void (*jtbl_006E4B20[])(Thing *t);
 extern void (*jtbl_006E56D0[])(Thing *t);
 extern void (*jtbl_006E4C60[])(Thing *t);
-extern Rec0A *D_0023AD68[2];
 extern f32 gEnemySpeedsColumn1[];
 extern s8 D_006E5230[];
 extern f32 D_00239E78;
@@ -142,7 +127,7 @@ void Zombie_MoveScripted(Thing *t) {
    online), skips as many of the script's commands as its enemy set says and runs the next one.
    File 1 only. */
 void Zombie_StartScript(Thing *t) {
-    StepPlanView *v = (StepPlanView *)t;
+    ZombieStreamView *v = (ZombieStreamView *)t;
     u8 pattern;
     u8 count;
     s8 i;
@@ -150,9 +135,9 @@ void Zombie_StartScript(Thing *t) {
     t->unkD58++;
     pattern = D_0023AD58[t->params[3]][t->scenario];
     if (is_session_offline() == 1) {
-        v->delay = D_006E5180[pattern];
+        v->cursor = D_006E5180[pattern];
     } else {
-        v->delay = D_006E5160[pattern];
+        v->cursor = D_006E5160[pattern];
     }
     count = gEnemySets[t->set].unk39;
     for (i = 0; i < count; i++) {
@@ -527,7 +512,7 @@ void Zombie_ActAtMark(Thing *t) {
    walking; without a stage it picks what to do next.
    File 1 only. */
 void Zombie_ActAtMarkStart(Thing *t) {
-    Rec0A *r;
+    ZombieMark *r;
     s8 slot;
 
     t->act[2]++;
@@ -537,8 +522,8 @@ void Zombie_ActAtMarkStart(Thing *t) {
         return;
     }
     r = D_0023AD68[slot];
-    *(s16 *)t->unk10 = r[t->params[3]].unk6;
-    t->timer1 = r[t->params[3]].unk8;
+    *(s16 *)t->unk10 = r[t->params[3]].heading;
+    t->timer1 = r[t->params[3]].wait;
     Zombie_SetMotionBlend(t, 5, 0);
     activate_actor_animation_track_banks(t);
 }

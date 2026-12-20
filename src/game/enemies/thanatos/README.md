@@ -8,6 +8,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [action_data.c](action_data.c)
+
 ### [door_f1.c](door_f1.c)
 
 **File 1 only.**
@@ -15,6 +17,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `Thanatos_StepDoorBreakthrough` | Places Thanatos at its room-entry door or spawn spot, waits out the door interaction timer, plays breakthrough motion 0x12, and resets its room entry state ... |
+
+### [hit_shapes.c](hit_shapes.c)
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

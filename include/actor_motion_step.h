@@ -95,6 +95,11 @@ extern u8 D_006D5A60[];
 extern u8 D_006D5A80[];
 extern s16 *D_0023A908[2];
 extern s32 D_00470924[];
+#ifndef VERSION_F2
+extern u16 D_0023B340[];
+extern u16 D_0023B348[];
+extern u16 D_0023B350[];
+#endif
 extern u16 *D_00708208[];
 extern f32 D_007081F8[];
 

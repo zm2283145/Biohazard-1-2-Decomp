@@ -22,3 +22,19 @@ GMutantJoint D_006E06A0[22] = {
 s8 D_006E06D0[22] = {
     1, 13, 9, 2, 10, 8, 6, 12, 3, 7, 4, 11, 9, 5, 19, 15, 14, 18, 1, 8, 1, 13,
 };
+
+/* The low two random bits select a row. The first 0xFF ends the pattern. */
+u8 D_006E0710[4][6] = {
+    { 2, 5, 3, 0, 0xFF, 0xFF },
+    { 2, 5, 3, 0, 0xFF, 0xFF },
+    { 2, 5, 3, 0, 0xFF, 0xFF },
+    { 2, 5, 3, 0, 0xFF, 0xFF },
+};
+
+/* The separate patterns for following the player. */
+u8 D_006E0730[4][6] = {
+    { 0, 2, 0, 2, 1, 0xFF },
+    { 0, 2, 0, 2, 1, 0xFF },
+    { 0, 2, 0, 2, 1, 0xFF },
+    { 0, 2, 0, 2, 1, 0xFF },
+};

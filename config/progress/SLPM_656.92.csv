@@ -6383,7 +6383,7 @@ game,Effect_UpdateDriftingFragment,0x5638f0,320,version,src/game/effects/effects
 game,Effect_Release,0x563a30,44,version,src/game/effects/effect_release_and_spawn_jobs_f2.c,False,False,True
 game,func_00563A60,0x563a60,488,original,,False,False,True
 game,Effect_ShowFromMask,0x563c50,52,shared,src/game/effects/effects.c,False,False,True
-game,RoomData_CopyThreeTables,0x563c90,140,draft,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,True,True
+game,RoomData_CopyThreeTables,0x563c90,140,shared,src/game/rooms/table_copy.c,False,False,True
 game,Effect_StepKeyedChannel,0x563d20,1164,shared,src/game/effects/effect_room_lights_and_followers.c,False,False,True
 game,Effect_SampleTrackPose,0x5641b0,892,draft,src/game/effects/effect_part_track_readers_f2.c,False,True,True
 game,Effect_FindDefinition,0x564530,44,shared,src/game/effects/effects.c,False,False,True
@@ -9651,7 +9651,7 @@ game,func_0068BDF0,0x68bdf0,104,version,src/game/rooms/objects/objects_11_f2.c,F
 game,publish_room_grid_object_center,0x68be60,28,shared,src/game/rooms/objects/objects_4.c,False,False,True
 game,world_position_to_grid_cell,0x68be80,236,version,src/game/rooms/objects/objects_8_f2.c,False,False,True
 game,func_0068BF70,0x68bf70,628,original,,False,False,True
-game,RoomObj_IsAtPushSide,0x68c1f0,552,skipped,src/game/rooms/objects/objects.c,True,False,True
+game,RoomObj_IsAtPushSide,0x68c1f0,552,shared,src/game/rooms/objects/objects.c,False,False,True
 game,func_0068C420,0x68c420,52,version,src/game/rooms/objects/objects_2_f2.c,False,False,True
 game,func_0068C460,0x68c460,132,version,src/game/rooms/objects/objects_2_f2.c,False,False,True
 game,func_0068C4F0,0x68c4f0,188,version,src/game/rooms/objects/objects_2_f2.c,False,False,True

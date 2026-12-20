@@ -916,3 +916,54 @@ Grid_CanPushFromCell = 0x0068ACB0; // type:func
 Grid_FindOccupant = 0x0068B020; // type:func
 // Grid_CanPushFromCell tests the cell bit in one of three words per row.
 gRoomGridMask = 0x003976A0;
+
+// Thanatos. The local movement and the values that follow the turn.
+D_00707B70 = 0x0074C8F0;
+D_00707B74 = 0x0074C8F4;
+D_00707B78 = 0x0074C8F8;
+D_00707B7C = 0x0074C8FC;
+
+// The five layer banks per variation and the two 16-row action choices.
+D_00707B88 = 0x0074C908;
+D_00707BA0 = 0x0074C920;
+D_00707BE0 = 0x0074C960;
+
+// Thanatos. The first four entries are the capsule definitions reached
+// through the four pointers at 0x74CAF0. MAIN selects either hit list
+// through 0x24A320 and 0x24A324.
+D_00707C70 = 0x0074C9F0;
+D_00707CB0 = 0x0074CA30;
+D_00707CF0 = 0x0074CA70;
+D_00707D30 = 0x0074CAB0;
+D_00707D70 = 0x0074CAF0;
+D_00707D80 = 0x0074CB00;
+D_00707DD0 = 0x0074CB50;
+
+// Thanatos's third action choice and the headings for nodes 18 through 25.
+// The halfword lookup at 0x6D5654 indexes from 0x74C9BC by node number.
+D_00707C20 = 0x0074C9A0;
+D_00707C60 = 0x0074C9E0;
+
+// Task_StepCamHeightCurve reads the key list through MAIN at 0x24980C.
+D_006D7AF0 = 0x00719A00;
+
+// Regis Licker, base axis used when pulling a held victim.
+D_006D64F0 = 0x00718620;
+
+// Paired actor positioning. Each step uses a local XYZ offset.
+// File 2 inserts two more offsets before the rotated joint offsets.
+D_006DD8A8 = 0x0071EA80;
+D_006DD8B8 = 0x0071EA90;
+D_006DD8C8 = 0x0071EAC0;
+D_006DD8D8 = 0x0071EAD0;
+D_006DD8E8 = 0x0071EAE0;
+D_006DD8F8 = 0x0071EAF0;
+D_006DD910 = 0x0071EB10;
+
+// Results scene. Both games draw the same three lists of 22, 2 and 10 sprites.
+D_006D9580 = 0x0071B690;
+D_006D9688 = 0x0071B798;
+D_006D96A0 = 0x0071B7B0;
+
+// The entries shared by scenarios without their own door graph point here.
+gDefaultRoomGraph = 0x00249848;

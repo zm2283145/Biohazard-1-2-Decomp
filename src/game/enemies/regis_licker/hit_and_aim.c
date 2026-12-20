@@ -3,6 +3,10 @@
 
 #include "regis_licker.h"
 
+/* Base axis for pulling a victim and offset for aiming the tongue. */
+RegisVec3 D_006D64F0 = { { 0.0f, -1.0f, 0.0f } };
+RegisVec3 D_006D6500 = { { 0.0f, -50.0f, 50.0f } };
+
 /* match: passes a zero third argument in $a2 to request_spatial_actor_sound_bank12 */
 void request_spatial_actor_sound_bank12(Thing *t, s32 se, s32 unused);
 

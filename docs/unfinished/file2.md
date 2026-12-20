@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,692 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,690 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -415,7 +415,6 @@ Code whose place nobody has worked out yet.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `func_00543040` | `game` 00543040 | 2 | a new file | Nothing known yet |
-| `RoomData_CopyThreeTables` | `game` 00563C90 | 35 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L959) | Copies a block's three tables to a new place and points the result at the copies |
 | `func_00553F40` | `game` 00553F40 | 39 | [not_sorted_yet_17.c](../../src/game/not_sorted_yet/not_sorted_yet_17.c) | Called by Shot\_Update. Calls Effect\_LinkTurnedToActor, clear\_pose\_work\_active\_and\_render\_flags\_then\_return\_pool\_record |
 | `func_00712C60` | `game` 00712C60 | 41 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls Job\_Clear, func\_005521C0 |
 | `copy_matching_model_component_parameters_into_instance_component_bank_candidate` | `game` 005A4270 | 43 | [motions_shots_and_room_part_tasks.c](../../src/game/not_sorted_yet/motions_shots_and_room_part_tasks.c) | As in the other game: Copies the parameters of the model part with the given id into the matching slot of the instance's part bank |
@@ -498,7 +497,7 @@ Code whose place nobody has worked out yet.
 | `func_0070A9D0` | `game` 0070A9D0 | 104 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls select\_all\_track\_motion\_from\_actor\_bank51c\_adapter\_candidate\_0055E740, read\_category\_resource\_float\_at\_bba\_index |
 | `func_00714C40` | `game` 00714C40 | 104 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | Calls Job\_Clear, EvFlag\_PutAsOurs, func\_006333B0 |
 | `func_0054CF20` | `game` 0054CF20 | 109 | [not_sorted_yet_13.c](../../src/game/not_sorted_yet/not_sorted_yet_13.c) | Calls Task\_Free |
-| `CodeInput_EditDigits` | `game` 006DFD40 | 109 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1414) | Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to a limit, wrapping), left and right move the cursor, confirm moves on and cancel goes back to a step; ... |
+| `CodeInput_EditDigits` | `game` 006DFD40 | 109 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1383) | Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to a limit, wrapping), left and right move the cursor, confirm moves on and cancel goes back to a step; ... |
 | `func_006FA6E0` | `game` 006FA6E0 | 109 | [not_sorted_yet.c](../../src/game/not_sorted_yet/not_sorted_yet.c) | Called by func\_006FA250, func\_006FCCF0. Calls display\_indexed\_task\_message\_without\_extra\_parameter\_candidate, display\_at\_most\_two\_resource\_pointer\_lines\_at\_coordinates\_candidate, func\_006FA8A0 |
 | `func_0057E750` | `game` 0057E750 | 110 | [not_sorted_yet_31_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_31_f2.c) | Calls Enemy\_MeasureTargetDistance, Thing\_GetTargetAngle, Enemy\_DecayKnockDown |
 | `Item_FollowBoneBasis` | `game` 005A9900 | 111 | [not_sorted_yet_28_f2.c](../../src/game/not_sorted_yet/not_sorted_yet_28_f2.c) | As in the other game: Aligns an attached item's matrix and position to a normalized bone basis and scaled offset on character o |
@@ -1206,7 +1205,6 @@ Rooms: collision, objects, lighting, door slot motion, enemy sets walking betwee
 | `func_00713770` | `game` 00713770 | 127 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls bind\_model\_slot\_to\_external\_pose\_and\_copy\_current\_pose, func\_00713970 |
 | `commit_admitted_scene_program_terminal_first_segment_matrix_candidate` | `game` 00691910 | 131 | [draft](../../src/game/rooms/rooms_3.c#L522) | Starts switch n (when the room has it) as its zone says |
 | `classify_segment_plane_crossing` | `game` 005F25F0 | 133 | [draft](../../src/game/rooms/collision/collision.c#L552) | Where sweep s crosses the plane through p with normal n (out): 1 when it starts behind it and ends in front, 2 the other way round; 0 when it doesn't cross (or stays on it) |
-| `RoomObj_IsAtPushSide` | `game` 0068C1F0 | 138 | [the other game's C](../../src/game/rooms/objects/objects.c#L476) | Whether o, at the point it reaches (0x1AC through its matrix), is at a side of slot item's thing it faces from (by its heading, the slot's sides) and not on a cell of the slot |
 | `func_0055AD20` | `game` 0055AD20 | 141 | [scenario_room_tasks_f2.c](../../src/game/rooms/scenario_room_tasks_f2.c) | Calls EvFlag\_PutAsOurs, Job\_Clear, func\_005B2C80 |
 | `sample_route_point_with_random_xz_jitter_and_endpoint_result_candidate` | `game` 005CE240 | 143 | [rooms_5.c](../../src/game/rooms/rooms_5.c) | Its name says: sample route point with random xz jitter and endpoint result |
 | `f2_func_0068A170` | `game` 0068A170 | 144 | [objects_f2.c](../../src/game/rooms/objects/objects_f2.c) | Called by func\_00689F20. Calls publish\_room\_grid\_object\_center, func\_0068C420 |

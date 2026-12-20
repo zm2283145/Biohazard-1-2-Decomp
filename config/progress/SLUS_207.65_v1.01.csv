@@ -398,7 +398,7 @@ address,size,name,source
 0x58fd10,320,Effect_UpdateDriftingFragment,src/game/effects/effect_drifting_fragment_and_fade_f1.c
 0x58fe50,48,,
 0x58fe80,64,,
-0x58fec0,144,,
+0x58fec0,140,RoomData_CopyThreeTables,src/game/rooms/table_copy.c
 0x58ff50,1168,,
 0x5903e0,896,,
 0x590760,48,,

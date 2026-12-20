@@ -5,6 +5,7 @@
    others) and the door waits. */
 
 #include "common.h"
+#include "zombie_zone_f1.h"
 #include "ver.h"
 #include "thing.h"
 #include "gamedecl.h"
@@ -101,14 +102,6 @@ void sample_two_actor_joint_surface_heights_and_approach_incline_angles_candidat
 void Zombie_SetWait();
 void Enemy_SetEventCode(Thing *t, s32 a);
 
-/* A rectangle on the room's xz plane (inclusive on all four sides). */
-typedef struct {
-    s16 x0;
-    s16 z0;
-    s16 x1;
-    s16 z1;
-} XzRect;
-
 /* The part of an actor that selects its rectangle: a list number (negative for none) and the index in that list. */
 typedef struct {
     u8 pad0[0xBA7];
@@ -116,8 +109,6 @@ typedef struct {
     u8 padBA8[0xD79 - 0xBA8];
     s8 rectList;  /* 0xD79 */
 } ActorRectRef;
-
-extern XzRect *D_006E5040[];
 
 typedef struct {
     u8 pad[0xB98];

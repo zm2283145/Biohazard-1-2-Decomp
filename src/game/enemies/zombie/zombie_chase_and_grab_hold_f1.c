@@ -5,6 +5,7 @@
    Zombie_ChooseActionKind5). */
 
 #include "common.h"
+#include "zombie_script_f1.h"
 #include "ver.h"
 #include "thing.h"
 #include "object.h"
@@ -144,16 +145,7 @@ typedef struct {
     u8 pad[0x5F];
 } Row60B;
 
-/* One point of an actor's route: where it is. */
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 pad[2];
-} StepRow;
-
 extern Row60B D_0071A069[];
-extern StepRow *D_0023AD68[2];
 s32 Thing_Notices(f32 range, Thing *t, Thing *target, s32 flags, u8 kind);
 void Enemy_ClearAndSendEvent(Thing *t, s32 a);
 void Enemy_ResetColour(Thing *t);
@@ -977,7 +969,7 @@ void Zombie_AppearTimedOrSkip(Thing *t) {
    File 1 only. */
 void Zombie_ChooseMarkStep(Thing *t) {
     Thing *target = t->target;
-    StepRow *row;
+    ZombieMark *row;
     f32 dx;
     f32 dz;
     f32 dist;
@@ -990,7 +982,7 @@ void Zombie_ChooseMarkStep(Thing *t) {
         Zombie_ChooseActionByTargetHeight(t) == 0) {
         if (t->unkD5B != 0) {
             /* match: the row address is table + index * 10 with the table first; &D[a][b] adds them the other way. */
-            row = (StepRow *)((s32)D_0023AD68[t->unkD58] + t->params[3] * 10);
+            row = (ZombieMark *)((s32)D_0023AD68[t->unkD58] + t->params[3] * 10);
             dx = row->x - t->pos[0];
             dz = row->z - t->pos[2];
             if (Math_SafeSqrt(dx * dx + dz * dz) <= 50.0f) {

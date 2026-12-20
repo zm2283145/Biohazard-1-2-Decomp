@@ -8683,3 +8683,11 @@ gPushForward = 0x006D6DA0;
 gRoomNavNodes = 0x00394F20;
 // The fallback pointer list shared by unassigned enemy types.
 gDefaultEnemyDraw = 0x0023AFC0;
+
+// src: BEHAVIOUR third interaction job step sets the standing pose and queues one of two reactions
+InteractionJob_QueueMarker = 0x00571900; // type:func
+// Job argument 10 selects the first position, heading and reaction.
+gInteractionPositions = 0x006D5DD0;
+gInteractionHeadings = 0x0023A814;
+gInteractionReactions = 0x0023A818;
+gPoseShotPosition = 0x006D5DE8;

@@ -13,7 +13,9 @@ typedef struct {
     f32 m[16];
 } ThingMat;
 
-extern f32 D_006F4D80[];        /* (a point in the thing's space) */
+/* The shot origin in the enemy's local coordinates. */
+f32 D_006F4D80[3] = { 0.0f, 100.0f, 90.0f };
+
 extern s8 D_0023A828[8];        /* x offsets the hit marks take in turn */
 void request_651350_clip_sounds(Thing *t, f32 speed);
 void request_auxiliary_actor_animation_sound_schedule_by_primary_motion(Thing *t, f32 speed);

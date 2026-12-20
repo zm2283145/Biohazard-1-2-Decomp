@@ -469,10 +469,9 @@ s32 RoomObj_GetCell(s32 *cell, const f32 *p) {
     return 1;
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Whether o, at the point it reaches (0x1AC through its matrix), is at a side of slot item's
    thing it faces from (by its heading, the slot's sides) and not on a cell of the slot.
-   File 1 only. */
+   Both games. */
 s32 RoomObj_IsAtPushSide(Character *o, u8 item) {
     s32 c[2];
     Vec3 p;
@@ -487,12 +486,18 @@ s32 RoomObj_IsAtPushSide(Character *o, u8 item) {
     if (s == NULL || s->used == 0) {
         return 0;
     }
-    flvecApplyMat33(&p.x, o->unk1AC, (f32 *)((u8 *)o + 0x50));
+    flvecApplyMat33(&p.x, o->sphere, o->mtx);
     func_003404F0(&p.x, &p.x, o->pos);
+#ifdef VERSION_F2
+    if (world_position_to_grid_cell(c, &p.x) && item == (s8)Grid_FindOccupant((s8)c[0], (s8)c[1])) {
+        return 0;
+    }
+#else
     if (RoomObj_GetCell(c, &p.x) && item == (s8)RoomObj_AtCell((s8)c[0], (s8)c[1])) {
         return 0;
     }
-    switch ((1 << ((((u16)o->unk92 + 0x2000) / 0x4000) & 3)) & s->sides & 0xFF) {
+#endif
+    switch ((1 << ((((u16)o->rot[1] + 0x2000) / 0x4000) & 3)) & s->sides & 0xFF) {
     case 2:
     case 8:
         lo = (s32)gRoomGrid.pos[2] + s->y * 50;

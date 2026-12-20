@@ -4,6 +4,7 @@
 #define GAME_PTR_TABLES_F2_H
 
 #include "common.h"
+#include "room_variant_schedule_f2.h"
 
 void Char_StepAim();
 void Char_StepAimAtTarget();
@@ -166,10 +167,6 @@ extern u8 D_0073E5A8[];
 extern u8 D_0073E5B8[];
 extern u8 D_0073F230[];
 extern u8 D_0073F260[];
-extern u8 D_0074C9F0[];
-extern u8 D_0074CA30[];
-extern u8 D_0074CA70[];
-extern u8 D_0074CAB0[];
 extern u8 D_0074CBD0[];
 extern u8 D_0074CBE0[];
 extern u8 D_0074CBF0[];
@@ -203,7 +200,6 @@ extern u8 D_0074F318[];
 extern u8 D_0074F348[];
 extern u8 D_0074F360[];
 extern u8 D_0074F380[];
-extern u8 D_0074F520[];
 extern u8 D_0074F5B0[];
 extern u8 D_0074F5D0[];
 extern u8 D_0074F5F0[];
@@ -225,7 +221,6 @@ extern u8 D_0074F9F0[];
 extern u8 D_0074FA10[];
 extern u8 D_0074FA30[];
 extern u8 D_0074FA70[];
-extern u8 D_0074FC60[];
 extern u8 D_0074FE20[];
 extern u8 D_0074FE50[];
 extern u8 D_0074FE80[];
@@ -1133,7 +1128,6 @@ extern u32 D_0071ADA0[];
 extern u32 D_0071AE60[];
 extern u32 D_0071AEB0[];
 extern u32 D_0071AF70[];
-extern u32 D_0071B690[];
 extern u32 D_0071C3E0[];
 extern u32 D_0071C400[];
 extern u32 D_0071C450[];
@@ -1188,7 +1182,6 @@ extern u32 D_0073F1B0[];
 extern u32 D_0073F1D0[];
 extern u32 D_0073F290[];
 extern u32 D_00740980[];
-extern u32 D_0074CAF0[];
 extern u32 D_0074CC00[];
 extern u32 D_0074DA60[];
 extern u32 D_0074DA90[];
@@ -1220,9 +1213,6 @@ extern u32 D_0074F970[];
 extern u32 D_0074F9B0[];
 extern u32 D_0074FA50[];
 extern u32 D_0074FA90[];
-extern u32 D_0074FB20[];
-extern u32 D_0074FB60[];
-extern u32 D_0074FB80[];
 extern u32 D_0074FCF0[];
 extern u32 D_0074FD00[];
 extern u32 D_0074FD10[];

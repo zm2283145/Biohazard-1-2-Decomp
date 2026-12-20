@@ -157,6 +157,8 @@ Drafts that do not match the game yet: `GamePhase_ChangeRoom`.
 | `ErrorPicture_Release` | Releases the error picture (resource 0x4000) |
 | `SaveNotice_ReleasePicture` | Releases the save picture (resource 0x2600) |
 
+### [results_sprites.c](results_sprites.c)
+
 ### [room_change.c](room_change.c)
 
 | Function | What it does |

@@ -4,6 +4,7 @@
    out of a door and returning to the room. */
 
 #include "common.h"
+#include "zombie_script_f1.h"
 #include "thing.h"
 #include "ver.h"
 #include "vu0.h"
@@ -29,13 +30,6 @@ void activate_actor_animation_track_banks(Thing *t);
 s32 dispatch_interaction_update_mode_zero_through_five_adapter_candidate(s32 mode, s32 a, Thing *t);
 
 typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-    u8 pad[4];
-} Rec0A;
-
-typedef struct {
     u8 pad0[0x38];
     Vec3 pos;
     u8 pad1[0xBAF - 0x44];
@@ -49,8 +43,6 @@ typedef struct {
     u8 pad3[0xD6C - 0xD59];
     Vec3 goal;
 } TableDestView;
-
-extern Rec0A *D_0023AD68[2];
 
 s32 Coll_IsBlockedOnGrid0(const f32 *from, const f32 *to, s32 mask, s32 a, s32 *hit);
 s8 Nav_NextPoint(Vec3 *out, Vec3 *a, Vec3 *b);
@@ -141,7 +133,7 @@ void Zombie_ApproachObstacleStart(Thing *t) {
    File 1 only. */
 void Zombie_WalkToMarkStart(Thing *t) {
     TableDestView *v = (TableDestView *)t;
-    Rec0A *r;
+    ZombieMark *r;
     s32 hit;
     Vec3 a;
     Vec3 b;

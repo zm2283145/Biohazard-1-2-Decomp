@@ -421,7 +421,7 @@ address,size,name,source
 0x5ae030,48,,
 0x5ae060,496,,
 0x5ae250,64,,
-0x5ae290,144,,
+0x5ae290,140,RoomData_CopyThreeTables,src/game/rooms/table_copy.c
 0x5ae320,1168,,
 0x5ae7b0,896,,
 0x5aeb30,48,,
@@ -3714,7 +3714,7 @@ address,size,name,source
 0x6dde70,32,,
 0x6dde90,240,,
 0x6ddf80,640,,
-0x6de200,560,,
+0x6de200,552,RoomObj_IsAtPushSide,src/game/rooms/objects/objects.c
 0x6de430,52,func_0068C420,src/game/rooms/objects/objects_2_f2.c
 0x6de470,132,func_0068C460,src/game/rooms/objects/objects_2_f2.c
 0x6de500,192,,

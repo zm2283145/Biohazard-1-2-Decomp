@@ -6,33 +6,6 @@
 #include "gamedecl.h"
 #include "object.h"
 
-/* Where an actor's pending-interaction marker sits, one position per kind. */
-typedef struct {
-    Vec3 pos[2];
-} InteractionMarkers;
-
-/* The member of an actor that says whether its marker was published, and the kind that picks the marker. */
-typedef struct {
-    u8 pad0[0x5];
-    s8 published;               /* 0x5 */
-    u8 pad6[0x60 - 0x6];
-    s32 kind;                   /* 0x60 */
-} MarkerOwner;
-
-/* The actor that receives the marker. */
-typedef struct {
-    u8 pad0[0xABC];
-    Vec3 markerPos;         /* 0xABC */
-    s32 markerValue;            /* 0xAC8 */
-} MarkerTarget;
-
-extern InteractionMarkers D_006D5DD0;
-extern f32 D_0023A814;
-extern f32 D_0023A818;
-void Actor_QueueReaction(void *o, u8 code, void *markers, s64 extra);
-
-/* Once per actor, copies the marker for its kind into the target and publishes its interaction code. */
-void Char_QueueMarkerReaction(MarkerOwner *t, MarkerTarget *target);
 void Job_Clear(void *j);
 void play_bank_sound_default(s32 id, s32 bank);
 void EvFlag_PutAsOurs(s32 id, s32 on);
@@ -96,30 +69,6 @@ extern RoomWork D_00470090;
 extern u32 gEventFlags[];
 extern u32 gMenuPad[];
 extern u32 D_0048C020[];
-
-#ifdef NON_MATCHING   /* the same 43 instructions in a different order: the original keeps the 8 bytes it copied from D_006D5DD0 in a3 and passes them straight on as the fourth argument, then sets up the two gp-loaded words through pointers; mine reloads them from the stack copy */
-
-/* Once, queues a reaction on the target with a marker position and value that depend on the job's kind (kind 10
-   uses the second entry, others the first).
-   File 1 only. */
-void Char_QueueMarkerReaction(MarkerOwner *t, MarkerTarget *target) {
-    InteractionMarkers m;
-    s16 value[2];
-    u8 code[2][2];
-    s32 k;
-
-    m = D_006D5DD0;
-    *(f32 *)value = D_0023A814;
-    *(f32 *)code = D_0023A818;
-    if (t->published == 0) {
-        t->published = 1;
-        k = (t->kind != 0xA);
-        target->markerPos = m.pos[k];
-        target->markerValue = value[k];
-        Actor_QueueReaction(target, code[k][0], value, *(s64 *)&m.pos[1].y);
-    }
-}
-#endif
 
 /* Puts the character in action 1, step 37 and clears its next step.
    File 1 only. */

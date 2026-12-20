@@ -8,6 +8,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [room_camera_data.c](room_camera_data.c)
+
 ### [room_cameras.c](room_cameras.c)
 
 | Function | What it does |

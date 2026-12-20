@@ -63,6 +63,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ### [ground_vectors.c](ground_vectors.c)
 
+### [interaction_marker_f1.c](interaction_marker_f1.c)
+
+**File 1 only.**
+
+| Function | What it does |
+|---|---|
+| `InteractionJob_QueueMarker` | Sets where the character stands and which way to face, then queues the reaction once |
+
 ### [npc_dispatch_command_step.c](npc_dispatch_command_step.c)
 
 | Function | What it does |

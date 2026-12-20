@@ -63,6 +63,10 @@ Drafts that do not match the game yet: `Moth_StayOutsideWalls`.
 | `Moth_DieInAir` | Action 3, step 6 |
 | `Moth_TakeHit` | Answers a hit, starts the hurt or death step (or knockback slots), and raises event flag 0x4F on death |
 
+### [pit_f1.c](pit_f1.c)
+
+**File 1 only.**
+
 ### [step_tables_f1.c](step_tables_f1.c)
 
 **File 1 only.**

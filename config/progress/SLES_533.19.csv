@@ -4174,7 +4174,7 @@ address,size,name,source
 0x728040,32,,
 0x728060,240,,
 0x728150,640,,
-0x7283d0,560,,
+0x7283d0,552,RoomObj_IsAtPushSide,src/game/rooms/objects/objects.c
 0x728600,52,func_0068C420,src/game/rooms/objects/objects_2_f2.c
 0x728640,132,func_0068C460,src/game/rooms/objects/objects_2_f2.c
 0x7286d0,192,,

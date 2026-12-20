@@ -6126,7 +6126,7 @@ game,Effect_InitSpark,0x55f890,288,version,src/game/effects/effect_spark_start_f
 game,Effect_UpdateDriftingFragment,0x55f9b0,320,version,src/game/effects/effect_drifting_fragment_and_fade_f1.c,False,False,True
 game,Effect_ReleaseCopyB,0x55faf0,44,version,src/game/effects/effects_f1.c,False,False,True
 game,Effect_ShowFromMask,0x55fb20,52,shared,src/game/effects/effects.c,False,False,True
-game,RoomData_CopyThreeTables,0x55fb60,140,draft,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,True,True
+game,RoomData_CopyThreeTables,0x55fb60,140,shared,src/game/rooms/table_copy.c,False,False,True
 game,Effect_StepKeyedChannel,0x55fbf0,1164,shared,src/game/effects/effect_room_lights_and_followers.c,False,False,True
 game,Effect_SampleTrackPose,0x560080,892,draft,src/game/effects/effect_part_track_readers_f1.c,False,True,True
 game,Effect_FindDefinition,0x560400,44,shared,src/game/effects/effects.c,False,False,True
@@ -6269,7 +6269,7 @@ game,Job_WatchRoomCounterWithBurstsB,0x5714d0,648,draft,src/game/not_sorted_yet/
 game,InteractionJob_Run,0x571760,132,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,InteractionJob_Start,0x5717f0,44,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,func_00571820,0x571820,212,shared,src/game/not_sorted_yet/not_sorted_yet.c,False,False,True
-game,func_00571900,0x571900,172,original,,False,False,True
+game,InteractionJob_QueueMarker,0x571900,172,version,src/game/player/interaction_marker_f1.c,False,False,True
 game,func_005719B0,0x5719b0,256,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,InteractionJob_WaitForClaim,0x571ab0,136,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True
 game,InteractionJob_ResumeOrCancel,0x571b40,172,shared,src/game/not_sorted_yet/item_use_and_interaction_jobs.c,False,False,True

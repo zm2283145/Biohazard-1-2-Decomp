@@ -421,7 +421,7 @@ game	005638F0	80	Effect_UpdateDriftingFragment	C	54BAB0
 game	00563A30	11	Effect_Release	C	627920 626970
 game	00563A60	122	func_00563A60	left	626F40 6279E0 626970
 game	00563C50	13	Effect_ShowFromMask	C	
-game	00563C90	35	RoomData_CopyThreeTables	left	
+game	00563C90	35	RoomData_CopyThreeTables	C	
 game	00563D20	291	Effect_StepKeyedChannel	C	5648E0
 game	005641B0	223	Effect_SampleTrackPose	left	5648E0
 game	00564530	11	Effect_FindDefinition	C	
@@ -3689,7 +3689,7 @@ game	0068BDF0	26	func_0068BDF0	C
 game	0068BE60	7	publish_room_grid_object_center	C	688950
 game	0068BE80	59	world_position_to_grid_cell	C	
 game	0068BF70	157	func_0068BF70	left	6889F0
-game	0068C1F0	138	RoomObj_IsAtPushSide	left	68BE80 68B020
+game	0068C1F0	138	RoomObj_IsAtPushSide	C	68BE80 68B020
 game	0068C420	13	func_0068C420	C	
 game	0068C460	33	func_0068C460	C	688950 68A3B0
 game	0068C4F0	47	func_0068C4F0	C	

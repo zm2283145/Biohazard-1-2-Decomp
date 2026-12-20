@@ -66,6 +66,10 @@ void emit_random_sound_below_height(Obj250L *e) {
     }
 }
 
+/* Each group has a trigger height and a list of target IDs in MAIN. */
+f32 D_007081F8[3] = { -300.0f, -290.0f, -300.0f };
+u16 *D_00708208[3] = { D_0023B340, D_0023B348, D_0023B350 };
+
 /* Tracks a target from D_0023BDDC and plays sound 0x2E or 0x2F when its y crosses down past D_007081F8[group].
    File 1 only. */
 void Eff_PlaySoundCrossHeight(Obj250L *fxIn) {

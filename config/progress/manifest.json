@@ -1,5 +1,5 @@
 {
-  "inputs": "79efd57a686e536b9a42edac9f2894aaee69cd889a440bfea5a866bca4ff14d1",
+  "inputs": "a95f9376c562d5a073e4a87ab8564f6d6590ae22d4fbbdbb328e9335713ef599",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "c69d1c675e13488891ac534e431f4ee75a2e4bb517d0a492e6271936adcd17ad",
-    "audit": "9115cfcf0b51cfd3033d11262525f0b213c922f8931a6f98c571285586be6f68",
+    "report": "59b09a0511db1eb441eed5828a24654c03cd0e0b4b9b8862d97ad8eed9725a1c",
+    "audit": "850092fb0517c1b6ee26b064ef1bd0a71f8add818ecbd84251a22a130fc2877d",
     "tables": {
       "main": [
         {
@@ -36250,10 +36250,16 @@
           "size": 32
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/player/interaction_marker_f1.c",
           "section": ".data",
           "address": 7167440,
-          "size": 48
+          "size": 24
+        },
+        {
+          "source": "src/game/player/interaction_marker_f1.c",
+          "section": ".data",
+          "address": 7167464,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/hud_param_tables_f1.c",
@@ -36559,6 +36565,18 @@
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7169248,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/regis_licker/hit_and_aim.c",
+          "section": ".data",
+          "address": 7169264,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/regis_licker/hit_and_aim.c",
+          "section": ".data",
+          "address": 7169280,
           "size": 12
         },
         {
@@ -37264,6 +37282,24 @@
           "size": 12
         },
         {
+          "source": "src/game/camera/room_camera_data.c",
+          "section": ".data",
+          "address": 7174860,
+          "size": 12
+        },
+        {
+          "source": "src/game/camera/room_camera_data.c",
+          "section": ".data",
+          "address": 7174872,
+          "size": 12
+        },
+        {
+          "source": "src/game/camera/room_camera_data.c",
+          "section": ".data",
+          "address": 7174896,
+          "size": 40
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f1.c",
           "section": ".data",
           "address": 7174960,
@@ -37666,10 +37702,16 @@
           "size": 20
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f1.c",
+          "source": "src/game/enemies/giant_moth/pit_f1.c",
+          "section": ".data",
+          "address": 7179168,
+          "size": 96
+        },
+        {
+          "source": "src/game/enemies/giant_moth/pit_f1.c",
           "section": ".data",
           "address": 7179264,
-          "size": 32
+          "size": 24
         },
         {
           "source": "src/game/enemies/giant_moth/step_tables_f1.c",
@@ -37682,6 +37724,12 @@
           "section": ".data",
           "address": 7179328,
           "size": 32
+        },
+        {
+          "source": "src/game/enemies/giant_moth/pit_f1.c",
+          "section": ".data",
+          "address": 7179360,
+          "size": 144
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -37774,16 +37822,22 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f1.c",
+          "source": "src/game/game_flow/room_change/results_sprites.c",
           "section": ".data",
           "address": 7181696,
-          "size": 288
+          "size": 264
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f1.c",
+          "source": "src/game/game_flow/room_change/results_sprites.c",
+          "section": ".data",
+          "address": 7181960,
+          "size": 24
+        },
+        {
+          "source": "src/game/game_flow/room_change/results_sprites.c",
           "section": ".data",
           "address": 7181984,
-          "size": 128
+          "size": 120
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -39004,6 +39058,48 @@
           "size": 88
         },
         {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7198888,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7198904,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7198920,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7198936,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7198952,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7198968,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7198992,
+          "size": 24
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f1.c",
           "section": ".data",
           "address": 7199024,
@@ -39656,6 +39752,18 @@
           "section": ".data",
           "address": 7210704,
           "size": 22
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
+          "section": ".data",
+          "address": 7210768,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
+          "section": ".data",
+          "address": 7210800,
+          "size": 24
         },
         {
           "source": "src/game/snd_def_tables_f1.c",
@@ -40618,160 +40726,220 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7228560,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7228576,
+          "size": 17
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7228608,
+          "size": 34
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f1.c",
           "section": ".data",
           "address": 7228656,
           "size": 44
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228704,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228736,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228768,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228800,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228832,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228864,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228896,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228928,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228960,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7228992,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
+          "section": ".data",
+          "address": 7229024,
+          "size": 40
+        },
+        {
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7229072,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_const_tables_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7229120,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7229168,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_const_tables_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7229216,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7229264,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7229312,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_const_tables_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7229360,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7229408,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
           "section": ".data",
           "address": 7229456,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_zones_f1.c",
+          "section": ".data",
+          "address": 7229504,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
           "section": ".data",
           "address": 7229552,
-          "size": 32
+          "size": 30
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
           "section": ".data",
           "address": 7229584,
-          "size": 48
+          "size": 44
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
           "section": ".data",
           "address": 7229632,
-          "size": 48
+          "size": 44
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
           "section": ".data",
           "address": 7229680,
-          "size": 48
+          "size": 40
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
           "section": ".data",
           "address": 7229728,
-          "size": 32
+          "size": 20
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
           "section": ".data",
           "address": 7229760,
-          "size": 32
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
+          "section": ".data",
+          "address": 7229792,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
+          "section": ".data",
+          "address": 7229824,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
+          "section": ".data",
+          "address": 7229856,
+          "size": 15
+        },
+        {
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
+          "section": ".data",
+          "address": 7229872,
+          "size": 20
+        },
+        {
+          "source": "src/game/enemies/zombie/script_patterns_f1.c",
+          "section": ".data",
+          "address": 7229904,
+          "size": 20
         },
         {
           "source": "src/game/enemies/zombie/substeps_f1.c",
@@ -40808,6 +40976,12 @@
           "section": ".data",
           "address": 7230064,
           "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230080,
+          "size": 128
         },
         {
           "source": "src/game/enemies/zombie/substeps_f1.c",
@@ -42946,22 +43120,10 @@
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/weapons/weapon_motion_tables_f1.c",
           "section": ".data",
           "address": 7280560,
-          "size": 16
-        },
-        {
-          "source": "src/menus/in_game/game_ptr_tables_f1.c",
-          "section": ".data",
-          "address": 7280576,
-          "size": 184
-        },
-        {
-          "source": "src/menus/in_game/game_const_tables_f1.c",
-          "section": ".data",
-          "address": 7280760,
-          "size": 12
+          "size": 416
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -43034,6 +43196,12 @@
           "section": ".data",
           "address": 7294080,
           "size": 244
+        },
+        {
+          "source": "src/game/enemies/common/motion_events.c",
+          "section": ".data",
+          "address": 7294336,
+          "size": 12
         },
         {
           "source": "src/game/enemies/common/animation_speeds.c",
@@ -44686,34 +44854,112 @@
           "size": 12
         },
         {
-          "source": "src/menus/in_game/game_extra_tables_f1.c",
+          "source": "src/game/enemies/thanatos/action_data.c",
           "section": ".data",
           "address": 7371592,
-          "size": 12
+          "size": 10
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7371608,
+          "size": 14
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".sdata",
+          "address": 7371632,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".sdata",
+          "address": 7371636,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".sdata",
+          "address": 7371640,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".sdata",
+          "address": 7371644,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7371656,
+          "size": 15
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7371680,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7371744,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7371808,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7371872,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
           "section": ".data",
           "address": 7371888,
-          "size": 64
+          "size": 56
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
           "section": ".data",
           "address": 7371952,
-          "size": 64
+          "size": 56
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
           "section": ".data",
           "address": 7372016,
-          "size": 64
+          "size": 56
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
           "section": ".data",
           "address": 7372080,
-          "size": 64
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
+          "section": ".data",
+          "address": 7372144,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
+          "section": ".data",
+          "address": 7372160,
+          "size": 80
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
+          "section": ".data",
+          "address": 7372240,
+          "size": 120
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -44798,6 +45044,18 @@
           "section": ".data",
           "address": 7373232,
           "size": 72
+        },
+        {
+          "source": "src/game/sound/eff_play_sound_cross_height_f1.c",
+          "section": ".data",
+          "address": 7373304,
+          "size": 12
+        },
+        {
+          "source": "src/game/sound/eff_play_sound_cross_height_f1.c",
+          "section": ".data",
+          "address": 7373320,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -44938,16 +45196,10 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_extra_tables_f1.c",
-          "section": ".rodata",
-          "address": 7378204,
-          "size": 4
-        },
-        {
-          "source": "src/menus/in_game/hud_param_tables_f1.c",
+          "source": "src/game/enemies/thanatos/action_data.c",
           "section": ".data",
-          "address": 7378240,
-          "size": 42
+          "address": 7378176,
+          "size": 174
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
@@ -80251,8 +80503,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "3084ceeebfb80c569d34778d18dd4e5a59bc574cd3084eb5b8aa9f104d36cb91",
-    "audit": "ecc27f9b8c4e43eda0a444c7613ab0d9e3c44892c69b9427fdda49c3d9903649",
+    "report": "73e2a8ecc36d53f2f8ed683b8f5846d42b574c98a0a0d47215b904bea36757f4",
+    "audit": "f8752b164f158c21748661e4017754904ca69fbee118ee311c8a242e313bbc3c",
     "tables": {
       "main": [
         {
@@ -125976,6 +126228,18 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/regis_licker/hit_and_aim.c",
+          "section": ".data",
+          "address": 7439904,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/regis_licker/hit_and_aim.c",
+          "section": ".data",
+          "address": 7439920,
+          "size": 12
+        },
+        {
           "source": "src/menus/in_game/game_const_tables_f2.c",
           "section": ".data",
           "address": 7439984,
@@ -126600,6 +126864,24 @@
           "size": 12
         },
         {
+          "source": "src/game/camera/room_camera_data.c",
+          "section": ".data",
+          "address": 7444956,
+          "size": 12
+        },
+        {
+          "source": "src/game/camera/room_camera_data.c",
+          "section": ".data",
+          "address": 7444968,
+          "size": 12
+        },
+        {
+          "source": "src/game/camera/room_camera_data.c",
+          "section": ".data",
+          "address": 7444992,
+          "size": 40
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7445056,
@@ -127104,6 +127386,18 @@
           "size": 120
         },
         {
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7450600,
+          "size": 12
+        },
+        {
+          "source": "src/game/rooms/scenario_routes_f2.c",
+          "section": ".data",
+          "address": 7450624,
+          "size": 168
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7450800,
@@ -127128,10 +127422,22 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
+          "source": "src/game/game_flow/room_change/results_sprites.c",
           "section": ".data",
           "address": 7452304,
-          "size": 288
+          "size": 264
+        },
+        {
+          "source": "src/game/game_flow/room_change/results_sprites.c",
+          "section": ".data",
+          "address": 7452568,
+          "size": 24
+        },
+        {
+          "source": "src/game/game_flow/room_change/results_sprites.c",
+          "section": ".data",
+          "address": 7452592,
+          "size": 120
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -127545,6 +127851,42 @@
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7458096,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/zombie/type_45_door_data_f2.c",
+          "section": ".data",
+          "address": 7458112,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/type_45_door_data_f2.c",
+          "section": ".data",
+          "address": 7458128,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/type_45_door_data_f2.c",
+          "section": ".data",
+          "address": 7458144,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/type_45_door_data_f2.c",
+          "section": ".data",
+          "address": 7458160,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/type_45_door_data_f2.c",
+          "section": ".data",
+          "address": 7458176,
+          "size": 54
+        },
+        {
+          "source": "src/game/enemies/zombie/type_45_door_data_f2.c",
+          "section": ".data",
+          "address": 7458256,
           "size": 16
         },
         {
@@ -128322,6 +128664,66 @@
           "size": 92
         },
         {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7465600,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7465616,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets_f2.c",
+          "section": ".data",
+          "address": 7465632,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets_f2.c",
+          "section": ".data",
+          "address": 7465648,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7465664,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7465680,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7465696,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7465712,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets_f2.c",
+          "section": ".data",
+          "address": 7465728,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/common_update/paired_offsets.c",
+          "section": ".data",
+          "address": 7465744,
+          "size": 24
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7465776,
@@ -129070,6 +129472,18 @@
           "section": ".data",
           "address": 7476256,
           "size": 22
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
+          "section": ".data",
+          "address": 7476320,
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
+          "section": ".data",
+          "address": 7476352,
+          "size": 24
         },
         {
           "source": "src/game/snd_def_tables_f2.c",
@@ -130410,6 +130824,12 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7497920,
+          "size": 128
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f2.c",
           "section": ".data",
           "address": 7498048,
@@ -130638,10 +131058,22 @@
           "size": 32
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7499024,
+          "size": 32
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f2.c",
           "section": ".data",
           "address": 7499056,
           "size": 52
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7499136,
+          "size": 32
         },
         {
           "source": "src/game/enemies/zombie/substeps_f2.c",
@@ -132630,6 +133062,12 @@
           "size": 264
         },
         {
+          "source": "src/game/enemies/common/motion_events.c",
+          "section": ".data",
+          "address": 7557456,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/common/animation_speeds.c",
           "section": ".data",
           "address": 7557520,
@@ -134208,52 +134646,112 @@
           "size": 12
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7653576,
+          "size": 10
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7653592,
+          "size": 14
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".sdata",
+          "address": 7653616,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".sdata",
+          "address": 7653620,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".sdata",
+          "address": 7653624,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".sdata",
+          "address": 7653628,
+          "size": 4
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7653640,
+          "size": 15
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
           "section": ".data",
           "address": 7653664,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/thanatos/action_data.c",
           "section": ".data",
           "address": 7653728,
           "size": 64
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/thanatos/action_data.c",
           "section": ".data",
           "address": 7653792,
+          "size": 64
+        },
+        {
+          "source": "src/game/enemies/thanatos/action_data.c",
+          "section": ".data",
+          "address": 7653856,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
+          "section": ".data",
+          "address": 7653872,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
+          "section": ".data",
+          "address": 7653936,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
+          "section": ".data",
+          "address": 7654000,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
+          "section": ".data",
+          "address": 7654064,
+          "size": 56
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
+          "section": ".data",
+          "address": 7654128,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
+          "section": ".data",
+          "address": 7654144,
           "size": 80
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/thanatos/hit_shapes.c",
           "section": ".data",
-          "address": 7653872,
-          "size": 64
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7653936,
-          "size": 64
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7654000,
-          "size": 64
-        },
-        {
-          "source": "src/menus/in_game/game_table_data_f2.c",
-          "section": ".data",
-          "address": 7654064,
-          "size": 64
-        },
-        {
-          "source": "src/menus/in_game/game_ptr_tables_f2.c",
-          "section": ".data",
-          "address": 7654128,
-          "size": 224
+          "address": 7654224,
+          "size": 120
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -134370,16 +134868,10 @@
           "size": 16
         },
         {
-          "source": "src/menus/in_game/game_table_data_f2.c",
+          "source": "src/game/enemies/thanatos/action_data.c",
           "section": ".data",
           "address": 7658848,
-          "size": 64
-        },
-        {
-          "source": "src/menus/in_game/hud_param_tables_f2.c",
-          "section": ".data",
-          "address": 7658912,
-          "size": 42
+          "size": 174
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -134814,6 +135306,12 @@
           "size": 48
         },
         {
+          "source": "src/game/rooms/room_variant_schedule_f2.c",
+          "section": ".data",
+          "address": 7664928,
+          "size": 132
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7665072,
@@ -135052,6 +135550,30 @@
           "section": ".data",
           "address": 7666656,
           "size": 32
+        },
+        {
+          "source": "src/game/rooms/room_variant_schedule_f2.c",
+          "section": ".data",
+          "address": 7666688,
+          "size": 24
+        },
+        {
+          "source": "src/game/rooms/room_variant_schedule_f2.c",
+          "section": ".data",
+          "address": 7666720,
+          "size": 24
+        },
+        {
+          "source": "src/game/rooms/room_variant_schedule_f2.c",
+          "section": ".data",
+          "address": 7666752,
+          "size": 24
+        },
+        {
+          "source": "src/game/rooms/room_variant_schedule_f2.c",
+          "section": ".data",
+          "address": 7666784,
+          "size": 132
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",

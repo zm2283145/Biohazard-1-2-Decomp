@@ -262,7 +262,7 @@ Drafts that do not match the game yet: `Enemy_RunKnockbacks`.
 | `test_actor_substate_blocks_resource_action_with_auxiliary_mode_exception_candidate` | Tells whether a character is too busy to use an item: not in action 1, or in one of ten steps; a partner in an offline game is free in steps 0 to 11 |
 | `Actor_PlaceFromRoomData` | When the room matches, places the actor from the room data of the given kind, then stores the room id and refreshes the actor's room |
 
-Drafts that do not match the game yet: `Map_AddTileSprite`, `RoomData_CopyThreeTables`, `CodeInput_EditDigits`.
+Drafts that do not match the game yet: `Map_AddTileSprite`, `CodeInput_EditDigits`.
 
 ### [job_step_pair_vertical_curve.c](job_step_pair_vertical_curve.c)
 
@@ -1062,8 +1062,6 @@ Drafts that do not match the game yet: `Zone_OnDoorTouched`.
 | `Char_StartAction1Step37` | Puts the character in action 1, step 37 and clears its next step |
 | `Job_ClearViaTableEntry` | Ends the job: a table entry that only calls Job_Clear |
 | `Job_RunLightPuzzle` | Runs the 4 by 4 light puzzle: pad presses move a cursor over the grid and flip a pattern of lights around it; when all 16 are lit it sets an event flag |
-
-Drafts that do not match the game yet: `Char_QueueMarkerReaction`.
 
 ### [not_sorted_yet_37_f2.c](not_sorted_yet_37_f2.c)
 

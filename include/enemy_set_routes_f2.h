@@ -17,6 +17,16 @@ s8 search_room_route(s8 from, s8 to, s8 *tbl, s32 depth, s32 *steps);
 s32 initialize_record_route_work_phase_from_flags_candidate(void *set, void *work);
 s32 func_006B2460(void *set, void *work);
 
+/* Room graph pointers and the two scenario 40 node lists in MAIN. */
+extern s8 *gDefaultRoomGraph[];
+extern s8 D_00249A90[];
+extern s8 D_00249A98[];
+extern u32 D_0071ADA0[];
+extern u32 D_0071AE60[];
+extern u32 D_0071AEB0[];
+extern u32 D_0071AF70[];
+extern s8 *D_006D8EB0[];
+
 extern u8 gNetMsg[];
 extern u8 gEnemyPool[][0xDB0];      /* the room's enemies, 0xDB0 bytes each */
 extern s8 D_0070E650[];     /* the rooms the route search has passed, so that none is entered twice (128 of them) */

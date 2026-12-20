@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-743 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+741 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -212,15 +212,13 @@ Code whose place nobody has worked out yet.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `RoomData_CopyThreeTables` | `game` 0055FB60 | 35 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L959) | Copies a block's three tables to a new place and points the result at the copies |
-| `func_00571900` | `game` 00571900 | 43 | [not_sorted_yet.c](../../src/game/not_sorted_yet/not_sorted_yet.c) | Calls Actor\_QueueReaction |
 | `Job_AskThenRecoverPlayer` | `game` 00544A80 | 77 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_27_f1.c#L220) | A job that asks the player to confirm: when the character's status lacks bit 2 it shows its first message and ends; otherwise it asks, and on the answer that continues it restores the character ... |
 | `Npc_WayStand` | `game` 0058C380 | 78 | [draft](../../src/game/not_sorted_yet/collision_and_npc_movement.c#L1162) | Way 0 (standing about): after two frames, a character not busy with something (actions 3-5, 7) goes back to standing |
 | `select_admitted_response_motion_avoiding_previous_candidate_from_direction_and_impact_class` | `game` 005A6840 | 89 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_13.c#L479) | Its name says: select admitted response motion avoiding previous candidate from direction and impact class |
 | `spawn_actor_linked_effects_at_transformed_offset_with_per_actor_timers_candidate` | `game` 005883E0 | 100 | [not_sorted_yet.c](../../src/game/not_sorted_yet/not_sorted_yet.c) | Its name says: spawn actor linked effects at transformed offset with per actor timers |
 | `CodeEntry_EditDigitsAndRedrawLine` | `game` 005729D0 | 104 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_f1.c#L1269) | The same as CodeEntry\_EditDigitsWithRedraw, redrawing with CodeEntry\_RedrawLine |
 | `CodeEntry_EditDigitsAndWriteGlyphs` | `game` 006C98C0 | 104 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_f1.c#L1295) | The same as CodeEntry\_EditDigitsWithRedraw, redrawing with CodeEntry\_WriteGlyphs |
-| `CodeInput_EditDigits` | `game` 00586C80 | 109 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1414) | Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to a limit, wrapping), left and right move the cursor, confirm moves on and cancel goes back to a step; ... |
+| `CodeInput_EditDigits` | `game` 00586C80 | 109 | [draft](../../src/game/not_sorted_yet/item_use_and_interaction_jobs.c#L1383) | Lets the player edit a four-digit code: up and down change the digit under the cursor (0 up to a limit, wrapping), left and right move the cursor, confirm moves on and cancel goes back to a step; ... |
 | `tick_message_audio75_and_flag60_set_clear_with_twenty_count_followup_candidate` | `game` 005873F0 | 113 | [not_sorted_yet_43_f1.c](../../src/game/not_sorted_yet/not_sorted_yet_43_f1.c) | Its name says: tick message audio75 and flag60 set clear with twenty count followup |
 | `update_actor_record_position_from_resolved_interaction_descriptor_candidate` | `game` 00576820 | 115 | [not_sorted_yet_f1.c](../../src/game/not_sorted_yet/not_sorted_yet_f1.c) | Its name says: update actor record position from resolved interaction descriptor |
 | `Room_StartPairCurveOnce` | `game` 00545840 | 121 | [draft](../../src/game/not_sorted_yet/not_sorted_yet_f1.c#L1059) | The first time a player enters one of the listed room pairs, raises the pair's event flag and starts a task that moves a room model along a curve, with a sound; returns the kind it started (2 when ... |

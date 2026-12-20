@@ -41,7 +41,6 @@ RoomObj_AddCollision  # try.py: 384 of 387 instructions differ (342 here)
 RoomObj_BuildBlockedGrid  # try.py: 111 of 33 instructions differ (119 here)
 RoomObj_FindById  # try.py: 2 of 22 instructions differ
 RoomObj_GetPos  # try.py: 93 of 57 instructions differ (95 here)
-RoomObj_IsAtPushSide  # try.py: 130 of 138 instructions differ (140 here)
 RoomObj_LoadGrid  # try.py: 2 of 82 instructions differ
 RoomObj_MakeThing  # try.py: 53 of 61 instructions differ (57 here)
 Scr_IfDifficulty  # bytes: links, but differs

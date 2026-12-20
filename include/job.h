@@ -11,7 +11,10 @@ typedef struct Job {
     u8 kind;            /* 0x02 */
     u8 unk3;
     s8 step;            /* 0x04 */
-    u8 unk5;
+    union {
+        u8 unk5;
+        s8 markerSet;   /* 0x05: the interaction has already queued a reaction */
+    };
     s8 count;           /* 0x06 */
     union {
         u8 unk7[5];

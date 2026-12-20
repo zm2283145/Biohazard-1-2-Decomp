@@ -8,6 +8,7 @@
 #include "character.h"
 #include "vu0.h"
 #include "zombie_home.h"
+#include "zombie_script_f1.h"
 
 typedef struct WaitThing WaitThing;
 
@@ -26,26 +27,6 @@ typedef struct {
     u8 pad0[0xBA0];
     u32 targetFlags;
 } ZombieTargetFlagsView;
-
-typedef struct {
-    u8 pad0[0xAD0];
-    u8 link;            /* 0xAD0 */
-    u8 padAD1[0xD48 - 0xAD1];
-    Vec3 spotPos;       /* 0xD48 */
-    u8 padD54[0xD5C - 0xD54];
-    s16 *cursor;        /* 0xD5C */
-    s16 op;             /* 0xD60 */
-    s16 arg0;           /* 0xD62 */
-    s16 arg1;           /* 0xD64 */
-    s16 arg2;           /* 0xD66 */
-    s16 arg3;           /* 0xD68 */
-    s16 cmdTarget;      /* 0xD6A */
-    Vec3 cmdGoal;       /* 0xD6C */
-    u8 flagLatched;     /* 0xD78 */
-    u8 cmdSub;          /* 0xD79 */
-    u8 cmdLatch;        /* 0xD7A */
-    u8 scriptSeq;       /* 0xD7B */
-} ZombieStreamView;
 
 typedef struct {
     u8 pad0[0xD58];
