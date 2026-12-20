@@ -386,6 +386,58 @@ s32 start_cell_tag(u8 **cur, u8 *text) {
     return 0;
 }
 
+void start_cell_layout(HtmlCell *cell, HtmlCell *row);
+s32 continue_rowspan_cells(void);
+void set_TH_TD_position(HtmlCell *cell, HtmlCell *row);
+void position_cell_pen(HtmlCell *cell, HtmlCell *row);
+void set_cell_valign_offset(HtmlCell *cell);
+
+/* <TD ...>/<TH ...>'s ">": lays the new cell out in its row (pushing its BACKGROUND image on the drawing pass), continues
+   the ROWSPAN cells from above, then sizes and places it. A ROWSPAN cell's text height covers the cells below that
+   continue it. -1 outside a row.
+   Both games. */
+s32 finish_cell_tag(u8 **cur, u8 *text) {
+    HtmlCell *cell;
+    HtmlCell *row;
+    HtmlCell *c;
+    u16 k;
+
+    cell = &gHtml->cells[gHtml->curCell];
+    row = cell->parent;
+    if (row == NULL) {
+        return -1;
+    }
+    gHtml->paragraph = 1;
+    start_cell_layout(cell, row);
+    if (gHtml->measure == 0) {
+        pushTableImage(gHtml->tdAttr.background);
+    }
+    if (continue_rowspan_cells() < 0) {
+        return -1;
+    }
+    cell = &gHtml->cells[gHtml->curCell];
+    row = cell->parent;
+    if (row == NULL) {
+        return -1;
+    }
+    cell->innerH = 0;
+    Layout_CellSize(cell, row);
+    set_TH_TD_position(cell, row);
+    position_cell_pen(cell, row);
+    if (cell->rowSpan != 0) {
+        c = cell;
+        cell->spanH = cell->parent->h - cell->padding * 2;
+        while ((k = c->spanNext) != 0) {
+            c = &gHtml->cells[k];
+            cell->spanH += cell->spacing + cell->padding * 2;
+            cell->spanH += c->parent->h - cell->padding * 2;
+        }
+        set_cell_valign_offset(cell);
+    }
+    set_align_data(cell);
+    return 0;
+}
+
 /* <TD NOWRAP>, <TH NOWRAP>, read on the measuring pass
    Both games. */
 // src: MH1 0x00601420

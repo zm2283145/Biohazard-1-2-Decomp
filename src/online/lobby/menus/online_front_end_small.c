@@ -6045,6 +6045,69 @@ s32 resolve_current_selection_entry(s8 i) {
     return (s8)e->list[sel];
 }
 
+/* A session record in the profile blob (0x48 bytes): the ids that may follow, and the ids for the last step. */
+typedef struct {
+    u8 unk0[0x23];
+    s8 n;           /* 0x23 */
+    s8 ids[16];     /* 0x24 1-based */
+    s8 nlast;       /* 0x34 */
+    s8 last[19];    /* 0x35 1-based */
+} VariantRec;
+extern u8 D_00306645[];
+extern u8 D_002F88B6[];
+s32 get_selected_room_field(s32 field);
+u16 random_number(s32 n);
+
+/* Picks the next session variant into D_002F88B6 for the selected slot list: with nothing chosen, D_00306645 * 16;
+   at the list's last step, a random one of the chosen record's last ids; else a random id of the record not chosen
+   before (any of its ids when all were).
+   File 1 only. */
+#ifdef NON_MATCHING   /* right length, 21 of 104 words differ: the chosen index sits in v1 and the slot list in a0, the original has a2/v1. Declaration orders, types and access forms searched */
+void choose_session_variant_avoiding_previous_choices_candidate(s32 blob) {
+    s32 k;
+    SlotList *e;
+    s32 sel;
+    VariantRec *rec;
+    s32 n;
+    s8 *ids;
+    s32 i;
+    s32 j;
+    s8 r;
+    s8 left[16];
+
+    k = get_selected_room_field(0);
+    sel = ((SlotWork *)gSystemSave)->slots[k].sel;
+    e = &((SlotWork *)gSystemSave)->slots[k];
+    if (sel == 0) {
+        r = D_00306645[0] << 4;
+    } else {
+        rec = &((VariantRec *)blob)[e->list[sel]];
+        if (e->unk0[1] - 1 <= sel) {
+            r = rec->last[random_number(1) % rec->nlast] - 1;
+        } else {
+            ids = rec->ids;
+            n = 0;
+            for (i = 0; i < rec->n; i++) {
+                for (j = 0; j < sel; j++) {
+                    if (e->list[1 + j] == ids[i] - 1) {
+                        break;
+                    }
+                }
+                if (j == sel) {
+                    left[n++] = ids[i] - 1;
+                }
+            }
+            if (n != 0) {
+                r = left[random_number(1) % n];
+            } else {
+                r = ids[random_number(1) % rec->n];
+            }
+        }
+    }
+    D_002F88B6[0] = r;
+}
+#endif
+
 /* Returns a signed byte of selection entry i in the system save.
    File 1 only. */
 s8 read_first_selection_entry_signed_byte(s8 i) {
