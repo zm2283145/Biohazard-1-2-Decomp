@@ -10437,7 +10437,7 @@ netwk,draw_overlay_pool_and_avatars,0x548140,328,shared,src/online/lobby/menus/o
 netwk,draw_overlay_rectangles,0x548290,888,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,draw_black_overlay_chain,0x548610,216,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,submit_visible_lobby_avatars,0x5486f0,224,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
-netwk,prepare_avatar_bone_matrices_and_submit_visible_submeshes,0x5487d0,456,original,,False,False,True
+netwk,prepare_avatar_bone_matrices_and_submit_visible_submeshes,0x5487d0,456,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,load_lobby_dictionary_into_workspace,0x5489a0,76,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,select_lobby_song,0x5489f0,40,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True
 netwk,load_lobby_scene_files,0x548a20,184,shared,src/online/lobby/menus/online_front_end_small.c,False,False,True

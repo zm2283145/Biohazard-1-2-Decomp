@@ -1,6 +1,6 @@
 # What is left to do
 
-**2,344 functions are unfinished: 725 in File 1 and 1,619 in File 2.** 548 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
+**2,343 functions are unfinished: 724 in File 1 and 1,619 in File 2.** 548 of them have C to start from: a draft, or the other game's version. A function both games use counts once for each.
 
 **The game's own code is open to everyone.** Pick anything below, open an issue that names it so that nobody does it
 twice, and follow [Decompiling a function](DECOMPILING.md).
@@ -53,7 +53,7 @@ twice, and follow [Decompiling a function](DECOMPILING.md).
 | Online: lobby, chat | [2](unfinished/file1.md#online-lobby-chat) | [4](unfinished/file2.md#online-lobby-chat) | 2 | 19 | 37% |
 | Online: lobby, friends and mail | [3](unfinished/file1.md#online-lobby-friends-and-mail) | [3](unfinished/file2.md#online-lobby-friends-and-mail) | 2 | 154 | 19% |
 | Online: lobby, keyboard | [6](unfinished/file1.md#online-lobby-keyboard) | [6](unfinished/file2.md#online-lobby-keyboard) | 6 | 107 | 94% |
-| Online: lobby, menus | [35](unfinished/file1.md#online-lobby-menus) | [27](unfinished/file2.md#online-lobby-menus) | 11 | 404 | 25% |
+| Online: lobby, menus | [34](unfinished/file1.md#online-lobby-menus) | [27](unfinished/file2.md#online-lobby-menus) | 11 | 405 | 25% |
 | Online: lobby, network settings | [16](unfinished/file1.md#online-lobby-network-settings) | [13](unfinished/file2.md#online-lobby-network-settings) | 6 | 212 | 46% |
 | Online: lobby, rooms and floors | [20](unfinished/file1.md#online-lobby-rooms-and-floors) | [17](unfinished/file2.md#online-lobby-rooms-and-floors) | 13 | 292 | 16% |
 | Online: lobby, talking to the server | [8](unfinished/file1.md#online-lobby-talking-to-the-server) | [5](unfinished/file2.md#online-lobby-talking-to-the-server) | 6 | 494 | 69% |
@@ -65,7 +65,7 @@ to understand the game.
 
 A shared function that both games build counts once under *Finished C*.
 
-Over the whole game: 4,374 of the games' own 11,690 finished functions are readable (37.4%).
+Over the whole game: 4,374 of the games' own 11,691 finished functions are readable (37.4%).
 
 To search this list on your own computer, without a disc: `python3 -I tools/todo.py enemies`.
 

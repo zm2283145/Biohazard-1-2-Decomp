@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-725 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+724 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -167,7 +167,7 @@ Starting a game, changing rooms, event flags, record points, the results.
 | `MsgSet_LoadMoves` | `game` 005BFE90 | 42 | [draft](../../src/game/game_flow/game_setup/event_message_scene_f1.c#L120) | Copies up to 15 (value, extra) entries of a character's list into the message set of the same slot and counts them |
 | `Msg_RunSetMoves` | `game` 005BDEA0 | 84 | [draft](../../src/game/game_flow/messages/message_frame.c#L97) | Each frame of a message: runs the moves of the sets that are due now |
 | `configure_scene_actor` | `game` 005C0720 | 102 | [draft](../../src/game/game_flow/game_setup/event_message_scene_f1.c#L151) | Its name says: configure scene actor |
-| `Msg_AttachThing` | `game` 005417C0 | 129 | [draft](../../src/game/game_flow/messages/message_attach_f1.c#L26) | Puts a thing on node n of what it attaches to (a set's or another thing's model; category 10 keeps its node matrices in another list) |
+| `Msg_AttachThing` | `game` 005417C0 | 129 | [draft](../../src/game/game_flow/messages/message_attach_f1.c#L25) | Puts a thing on node n of what it attaches to (a set's or another thing's model; category 10 keeps its node matrices in another list) |
 | `GamePhase_Playing` | `game` 005CDB90 | 171 | [draft](../../src/game/game_flow/room_change/game_phase_playing_f1.c#L31) | Phase 2: plays the game, or the map while it is open: runs the frame, counts the play time, and leaves for the message (4), the room change (3), the end of the scenario (12) or the exit (15) when ... |
 | `Msg_BeginNext` | `game` 005BC140 | 185 | [draft](../../src/game/game_flow/messages/message_play.c#L255) | Takes the next queued message: collects the players it is for (those in the room of its item's owner, or all), loads it and starts the fade |
 | `func_005C08C0` | `game` 005C08C0 | 205 | [message_load.c](../../src/game/game_flow/messages/message_load.c) | Called by Msg\_LoadEventFile |
@@ -799,7 +799,6 @@ The lobby's menus and options.
 | `lookup_grouped_obfuscated_item_label_or_scenario_item_literal` | `netwk` 00599D00 | 77 | [draft](../../src/online/lobby/menus/item_label.c#L30) | The label of item id: a fixed text from 10000 up, else the name found in the label file; 0 when the file is not loaded or has no such item |
 | `func_005BCE30` | `netwk` 005BCE30 | 82 | [draft](../../src/online/lobby/menus/mail_wait_f1.c#L34) | 11 words differ: the countdown and the two flag tests use $v0 where the original uses $v1; the rest is the same |
 | `choose_session_variant_avoiding_previous_choices_candidate` | `netwk` 00552C80 | 104 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: choose session variant avoiding previous choices |
-| `prepare_avatar_bone_matrices_and_submit_visible_submeshes` | `netwk` 005487D0 | 114 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: prepare avatar bone matrices and submit visible submeshes |
 | `emit_scaled_browser_solid_rectangle_packet_with_caller_depth` | `netwk` 00599040 | 126 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Its name says: emit scaled browser solid rectangle packet with caller depth |
 | `func_0054E540` | `netwk` 0054E540 | 131 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls cnLBS\_Get\_LoginWarningMessage, cnetGet\_Login\_DecideUserID, cnetGet\_Login\_DecideUserHandle |
 | `run_auxiliary_resource_transition_and_restore_render_callback` | `netwk` 0054B250 | 138 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: run auxiliary resource transition and restore render callback |
@@ -811,7 +810,7 @@ The lobby's menus and options.
 | `func_005D22C0` | `netwk` 005D22C0 | 171 | [draft](../../src/online/lobby/menus/end_of_netwk_short.c#L208) | Called by func\_005D2210. Calls fade\_screen\_out, configure\_stream\_channel\_level\_ramp, start\_request\_timeout |
 | `draw_menu_page_lines` | `netwk` 005969D0 | 177 | [draft](../../src/online/lobby/menus/menu_page_lines.c#L30) | Draws a page's lines |
 | `func_0054DF50` | `netwk` 0054DF50 | 180 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Calls cnLBS\_Get\_RoomLeaveUser, memcpy, lookup\_id\_to\_byte |
-| `split_text_into_segments` | `netwk` 0054F690 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6552) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
+| `split_text_into_segments` | `netwk` 0054F690 | 186 | [draft](../../src/online/lobby/menus/online_front_end_small.c#L6595) | Splits the text at the cursor into at most 30 segments of start pointer and byte length; returns the next free segment |
 | `dispatch_avatar_animation_frame_events_and_thresholds` | `netwk` 005452C0 | 192 | [online_front_end_small.c](../../src/online/lobby/menus/online_front_end_small.c) | Its name says: dispatch avatar animation frame events and thresholds |
 | `Prim_Tri` | `netwk` 00599240 | 194 | [countdown_and_sprites.c](../../src/online/lobby/menus/countdown_and_sprites.c) | Its name says: Prim Tri |
 | `func_005D46E0` | `netwk` 005D46E0 | 203 | [end_of_netwk_short.c](../../src/online/lobby/menus/end_of_netwk_short.c) | Called by func\_005D40A0. Calls set\_active\_font\_draw\_order, set\_active\_font\_palette\_index, set\_font\_square\_size |

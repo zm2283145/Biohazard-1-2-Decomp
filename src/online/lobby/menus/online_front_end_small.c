@@ -3726,7 +3726,7 @@ void invoke_overlay_callbacks(void) {
 }
 
 void func_00549CE0(u8 *, u32);
-void prepare_avatar_bone_matrices_and_submit_visible_submeshes(s8 *, s8 *);
+void prepare_avatar_bone_matrices_and_submit_visible_submeshes(void *obj, u8 *shown);
 extern s8 D_0062E67A[];
 
 typedef struct {
@@ -4033,8 +4033,51 @@ void submit_visible_lobby_avatars(void) {
 
         if (o[0] != 0 && o[1] != 0 && D_0062E67A[0] == 0) {
             func_00549CE0((u8 *)o + 0x38, D_003065F4[0] + 0x15370);
-            prepare_avatar_bone_matrices_and_submit_visible_submeshes(o, o + 0xF4);
+            prepare_avatar_bone_matrices_and_submit_visible_submeshes(o, (u8 *)o + 0xF4);
         }
+    }
+}
+
+extern u8 gMaterials[][0x4C];
+void flSetSkinTransMatrixList(s32 h, u32 a);
+void flSetSkinTrans(u32 b);
+void flSetMatrixList(u8 *list, s32 h);
+s32 flExecuteClay(u32 n, s32 unused);
+
+/* Draws a lobby avatar's model with its skin matrices (kept in the lobby work area at +0x12A40): each part that has a
+   packet group and is shown, with its materials. The same steps as the game's model drawing (func_003435F0 in
+   ingame.c) without its sorted and glowing parts.
+   File 1 only. */
+void prepare_avatar_bone_matrices_and_submit_visible_submeshes(void *obj, u8 *shown) {
+    DrawObjFull *o = obj;
+    Mat44 m;
+    s32 i;
+    Slot1468 *model;
+    s32 j;
+    ModelPart *part;
+
+    model = (Slot1468 *)o->model;
+    flmatMakeTrans(&m, 0.0f, 0.0f, 0.0f);
+    flmatSetXYZ33(&m, 0.0f, 0.0f, 0.0f);
+    flSetRenderState(0x19, (u32)&m);
+    flSetRenderState(0x5E, 0x32);
+    if (model->unk818 != NULL) {
+        flSetSkinTransMatrixList(D_003065F4[0] + 0x12A40, *model->blocks);
+    } else {
+        flSetSkinTrans(*model->blocks);
+    }
+    for (i = 0; i < model->nparts; i++) {
+        part = &((ModelPart *)model->buf)[i];
+        if (part->group == -1 || part->group == 0 || shown[i] == 0) {
+            continue;
+        }
+        for (j = 0; j < ((ModelPart *)model->buf)[i].nmats; j++) {
+            flSetRenderState((u8)(j + 0x3A), (u32)gMaterials[model->ids[((ModelPart *)model->buf)[i].mats[j]]]);
+        }
+        if (model->unk818 != NULL) {
+            flSetMatrixList(model->unk818 + i * 0x42, D_003065F4[0] + 0x12A40);
+        }
+        flExecuteClay(((ModelPart *)model->buf)[i].group, 0);
     }
 }
 

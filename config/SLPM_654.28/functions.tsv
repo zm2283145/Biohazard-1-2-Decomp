@@ -10075,7 +10075,7 @@ netwk	00548140	82	draw_overlay_pool_and_avatars	C	1AE290 1AE9C0 548290 5486F0 1A
 netwk	00548290	222	draw_overlay_rectangles	C	1AE9C0 1D04D0 19CD60 193BA0 598DC0 599040
 netwk	00548610	54	draw_black_overlay_chain	C	1AE9C0 599040
 netwk	005486F0	56	submit_visible_lobby_avatars	C	1AE9C0 548B90 549CE0 5487D0
-netwk	005487D0	114	prepare_avatar_bone_matrices_and_submit_visible_submeshes	left	18F8E0 18FCA0 1AE9C0 1922B0 192210 192350 18BC50
+netwk	005487D0	114	prepare_avatar_bone_matrices_and_submit_visible_submeshes	C	18F8E0 18FCA0 1AE9C0 1922B0 192210 192350 18BC50
 netwk	005489A0	19	load_lobby_dictionary_into_workspace	C	10A570 1CFBB0
 netwk	005489F0	10	select_lobby_song	C	1D7D70
 netwk	00548A20	46	load_lobby_scene_files	C	1D7C10 10A570 54A860 5498B0 549A30
