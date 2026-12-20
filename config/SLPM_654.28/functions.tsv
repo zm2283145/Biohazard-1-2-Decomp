@@ -2341,7 +2341,7 @@ game	0061AE30	36	turn_actor_yaw_to_stick_heading	C
 game	0061AEC0	38	Char_CheckStep2CInterrupt	C	635920 639D30
 game	0061AF60	117	Char_ChooseActionStopping	C	61D1F0 61DE60 61D9A0 61E3E0 61E3F0 61CE50 61CF40 61C580 61C4F0 61C490 61C590 61C650
 game	0061B140	35	Char_ChooseActionSteps0F1034	C	61DE60 61D9A0 61E460
-game	0061B1D0	82	Char_WaitForServerAnswer	left	64C620 635920 5A4490 55C4E0
+game	0061B1D0	82	Char_WaitForServerAnswer	C	64C620 635920 5A4490 55C4E0
 game	0061B320	14	Char_CheckStepEndButton	C	64C620
 game	0061B360	134	Char_PrioritizeControls	C	61DEF0 61D1E0 61D1F0 61DE60 61D9A0 635920 61C4F0 61C490 61C590 61C650
 game	0061B580	105	Char_ChooseActionReadyTurningOnSpot	C	61D1E0 61D1F0 61DE60 61D9A0 635920 61C4F0 61C490 61C590 61CCF0
@@ -4327,7 +4327,7 @@ game	006BC9D0	49	get_actor_weight	C
 game	006BCAA0	136	get_shape_point	C	
 game	006BCCC0	140	build_hit_shape	C	6BCAA0
 game	006BCEF0	47	test_sphere_overlap	C	
-game	006BCFB0	142	test_capsule_sphere_overlap	left	
+game	006BCFB0	142	test_capsule_sphere_overlap	C	
 game	006BD1F0	692	test_capsule_capsule_overlap	left	6BDD20 6BDCC0
 game	006BDCC0	21	scale_push_to_depth	C	
 game	006BDD20	51	find_closest_point_on_segment	C	

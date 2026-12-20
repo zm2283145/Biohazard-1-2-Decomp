@@ -4001,7 +4001,7 @@ address,size,name,source
 0x6917c0,544,get_shape_point,src/game/combat/hit_shapes/hit_shape_building.c
 0x6919e0,560,build_hit_shape,src/game/combat/hit_shapes/hit_shape_building.c
 0x691c10,192,test_sphere_overlap,src/game/combat/hit_shapes/overlap_tests.c
-0x691cd0,576,,
+0x691cd0,568,test_capsule_sphere_overlap,src/game/combat/hit_shapes/overlap_tests.c
 0x691f10,2800,,
 0x692a00,88,scale_push_to_depth,src/game/combat/hit_shapes/overlap_tests.c
 0x692a60,204,find_closest_point_on_segment,src/game/combat/hit_shapes/overlap_tests.c

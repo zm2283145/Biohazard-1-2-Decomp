@@ -82,7 +82,7 @@ s32 test_sphere_overlap(const f32 *centerA, const f32 *centerB, f32 radiusA, f32
 s32 test_capsule_sphere_overlap(HitShape *capsule, const f32 *center, f32 *push, f32 radius);
 #else
 u8 test_sphere_overlap(f32 radiusA, f32 radiusB, f32 *centerA, f32 *centerB, f32 *push);
-u8 test_capsule_sphere_overlap(f32 radius, HitShape *capsule, f32 *center, f32 *push);
+u8 test_capsule_sphere_overlap(f32 radius, HitShape *capsule, const f32 *center, f32 *push);
 #endif
 u8 test_capsule_capsule_overlap(HitShape *a, HitShape *b, f32 *push);
 void scale_push_to_depth(f32 reach, f32 distance, f32 *direction, f32 *push);

@@ -1,5 +1,5 @@
 /* FILE 1 ONLY | game > player > movement > step_check_chains_f1.c */
-/* How a player character decides what to do next, File 1 only: the wait for the server's answer (step 0x36, a draft)
+/* How a player character decides what to do next, File 1 only: the wait for the server's answer (step 0x36)
    and the release of back while backing away. File 2's versions are in step_check_chains_f2.c; the other chains
    are in step_check_chains.c and action_checks.c. */
 
@@ -17,11 +17,9 @@
 
 /* Step table entry 0x36: takes the server's answer (serverAnswer, for request requestId). Yes moves the sub-step
    on, no or a timeout (timer0 counting down) returns to step 0 with motion 0x2050. Returns 1 when the action
-   changed. Draft: 3 words differ (80 against 82): the original keeps the final return 0 as its own block after return 1
-   (an extra jump and a nop in the branch delay slot); the compile fills the delay slot and drops the block, so it is
-   2 words shorter.
+   changed.
+   match: the sub-step test is a switch with one shared return 0 after it, as in File 2's version.
    File 1 only. */
-#ifdef NON_MATCHING
 s32 Char_WaitForServerAnswer(DrawObjFull *o) {
     s16 left;
 
@@ -40,28 +38,28 @@ s32 Char_WaitForServerAnswer(DrawObjFull *o) {
     if (o->serverAnswerTo != o->requestId) {
         o->act[3] = 0;
     }
-    if (o->act[2] != 3 && o->act[2] != 2) {
-        return 0;
+    switch (o->act[2]) {
+    case 2:
+    case 3:
+        if (o->act[3] == 1) {
+            o->act[2] = 4;
+            serialize_actor_state_message_candidate(o, 1);
+            return 1;
+        }
+        left = o->timer0 - 1;
+        o->timer0 = left;
+        if (left == 0 || o->act[3] == 2) {
+            o->motionKind = 0;
+            o->unk548 &= ~1;
+            Char_StartActionSub(o, 1, 0, 1);
+            Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
+            activate_actor_animation_track_banks(o);
+            return 1;
+        }
+        break;
     }
-    if (o->act[3] == 1) {
-        o->act[2] = 4;
-        serialize_actor_state_message_candidate(o, 1);
-        return 1;
-    }
-    left = o->timer0 - 1;
-    o->timer0 = left;
-    if (left == 0 || o->act[3] == 2) {
-        o->motionKind = 0;
-        o->unk548 &= ~1;
-        Char_StartActionSub(o, 1, 0, 1);
-        Char_StartMotion(o, 0x2050, 0.0f, 10.0f);
-        activate_actor_animation_track_banks(o);
-        return 1;
-    } else {
-        return 0;
-    }
+    return 0;
 }
-#endif
 
 /* Back is let go while backing away: turns left (8) or right (4) with the entry of the floor's step set when a
    turn button is held, otherwise ends the move (sub-step 1 set to 0xFF). Returns 1 when it acted, 0 while back is

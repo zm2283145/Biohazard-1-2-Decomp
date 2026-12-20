@@ -63,15 +63,17 @@ u8 test_sphere_overlap(f32 radiusA, f32 radiusB, f32 *centerA, f32 *centerB, f32
 }
 #endif
 
-#ifdef VERSION_F2
 /* Tests a capsule against a sphere (given by its radius and centre); when they overlap, writes in `push` the move that
    takes the capsule out of the sphere: sideways along the capsule's perpendicular, or away from the nearer end.
-   Returns 1
-   on overlap.
+   Returns 1 on overlap. File 1's takes the radius first and returns a byte.
    match: the axis is copied as one struct, and the sum of the radii is negated in place when the push goes the other
    way.
-   File 2 only. */
+   Both games. */
+#ifdef VERSION_F2
 s32 test_capsule_sphere_overlap(HitShape *capsule, const f32 *center, f32 *push, f32 radius) {
+#else
+u8 test_capsule_sphere_overlap(f32 radius, HitShape *capsule, const f32 *center, f32 *push) {
+#endif
     f32 axis[3];
     f32 toCenter[3];
     f32 side[3];
@@ -123,73 +125,6 @@ s32 test_capsule_sphere_overlap(HitShape *capsule, const f32 *center, f32 *push,
     Vec3_Scale(push, normal, reach - distance);
     return 1;
 }
-#else
-/* Tests a capsule against a sphere (given by its radius and centre); when they overlap, writes in `push` the move that
-   takes the capsule out of the sphere: sideways along the capsule's perpendicular, or away from the nearer end.
-   Returns 1
-   on overlap.
-   Draft: 47 words differ; the original keeps the reach and the offset in saved float registers. File 2's version of
-   this
-   function matches.
-   File 1 only. */
-#ifdef NON_MATCHING
-u8 test_capsule_sphere_overlap(f32 radius, HitShape *capsule, f32 *center, f32 *push) {
-    f32 axis[3];
-    f32 toStart[3];
-    f32 side[3];
-    f32 sideDir[3];
-    f32 foot[3];
-    f32 reach;
-    f32 offset;
-    f32 len;
-
-    axis[0] = capsule->axis[0];
-    axis[1] = capsule->axis[1];
-    axis[2] = capsule->axis[2];
-    Vec3_Sub(toStart, capsule->start, center);
-    flvecOuterProduct(side, axis, toStart);
-    flvecOuterProduct(sideDir, axis, side);
-    flvecNormalize(sideDir);
-    reach = capsule->radius + radius;
-    offset = flvecInnerProduct(sideDir, toStart);
-    if (flAbs(offset) > reach) {
-        return 0;
-    }
-    Vec3_Scale(side, sideDir, offset);
-    func_003404F0(foot, center, side);
-    Vec3_Sub(toStart, foot, capsule->start);
-    if (flvecInnerProduct(toStart, axis) < 0.0f) {
-        Vec3_Sub(toStart, capsule->start, center);
-        len = flvecCalcLength(toStart);
-        if (len > reach) {
-            return 0;
-        }
-        flvecNormalize(toStart);
-        Vec3_Scale(push, toStart, reach - len);
-        return 1;
-    }
-    Vec3_Sub(toStart, foot, capsule->end);
-    axis[0] = -axis[0];
-    axis[1] = -axis[1];
-    axis[2] = -axis[2];
-    if (flvecInnerProduct(toStart, axis) < 0.0f) {
-        Vec3_Sub(toStart, capsule->end, center);
-        len = flvecCalcLength(toStart);
-        if (len > reach) {
-            return 0;
-        }
-        flvecNormalize(toStart);
-        Vec3_Scale(push, toStart, reach - len);
-        return 1;
-    }
-    if (offset < 0.0f) {
-        reach = -reach;
-    }
-    Vec3_Scale(push, sideDir, reach - offset);
-    return 1;
-}
-#endif
-#endif
 
 /* Tests capsule A against capsule B (their radii added): returns 1 when they overlap, and writes in `push` the move
    that takes B out of A, as the draft below computes it. It looks at where the two axes come closest: for parallel

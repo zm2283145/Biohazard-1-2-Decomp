@@ -8063,7 +8063,7 @@ game,turn_actor_yaw_to_stick_heading,0x61ae30,144,shared,src/game/player/movemen
 game,Char_CheckStep2CInterrupt,0x61aec0,152,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,Char_ChooseActionStopping,0x61af60,468,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,Char_ChooseActionSteps0F1034,0x61b140,140,shared,src/game/player/movement/step_check_chains.c,False,False,True
-game,Char_WaitForServerAnswer,0x61b1d0,328,draft,src/game/player/movement/step_check_chains_f1.c,False,True,True
+game,Char_WaitForServerAnswer,0x61b1d0,328,version,src/game/player/movement/step_check_chains_f1.c,False,False,True
 game,Char_CheckStepEndButton,0x61b320,56,shared,src/game/player/movement/step_check_chains.c,False,False,True
 game,Char_PrioritizeControls,0x61b360,536,shared,src/game/player/movement/movement_2.c,False,False,True
 game,Char_ChooseActionReadyTurningOnSpot,0x61b580,420,shared,src/game/player/movement/step_check_chains.c,False,False,True
@@ -10049,7 +10049,7 @@ game,get_actor_weight,0x6bc9d0,196,shared,src/game/combat/hit_shapes/actor_pushi
 game,get_shape_point,0x6bcaa0,544,shared,src/game/combat/hit_shapes/hit_shape_building.c,False,False,True
 game,build_hit_shape,0x6bccc0,560,shared,src/game/combat/hit_shapes/hit_shape_building.c,False,False,True
 game,test_sphere_overlap,0x6bcef0,188,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
-game,test_capsule_sphere_overlap,0x6bcfb0,568,draft,src/game/combat/hit_shapes/overlap_tests.c,False,True,True
+game,test_capsule_sphere_overlap,0x6bcfb0,568,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
 game,test_capsule_capsule_overlap,0x6bd1f0,2768,draft,src/game/combat/hit_shapes/overlap_tests.c,False,True,True
 game,scale_push_to_depth,0x6bdcc0,84,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True
 game,find_closest_point_on_segment,0x6bdd20,204,shared,src/game/combat/hit_shapes/overlap_tests.c,False,False,True

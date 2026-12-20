@@ -2322,7 +2322,7 @@ address,size,name,source
 0x64c5d0,152,Char_CheckStep2CInterrupt,src/game/player/movement/step_check_chains.c
 0x64c670,468,Char_ChooseActionStopping,src/game/player/movement/step_check_chains.c
 0x64c850,140,Char_ChooseActionSteps0F1034,src/game/player/movement/step_check_chains.c
-0x64c8e0,336,,
+0x64c8e0,328,Char_WaitForServerAnswer,src/game/player/movement/step_check_chains_f1.c
 0x64ca30,56,Char_CheckStepEndButton,src/game/player/movement/step_check_chains.c
 0x64ca70,536,Char_PrioritizeControls,src/game/player/movement/movement_2.c
 0x64cc90,420,Char_ChooseActionReadyTurningOnSpot,src/game/player/movement/step_check_chains.c
@@ -4287,7 +4287,7 @@ address,size,name,source
 0x6ef980,544,get_shape_point,src/game/combat/hit_shapes/hit_shape_building.c
 0x6efba0,560,build_hit_shape,src/game/combat/hit_shapes/hit_shape_building.c
 0x6efdd0,192,,
-0x6efe90,576,,
+0x6efe90,568,test_capsule_sphere_overlap,src/game/combat/hit_shapes/overlap_tests.c
 0x6f00d0,2800,,
 0x6f0bc0,96,,
 0x6f0c20,204,find_closest_point_on_segment,src/game/combat/hit_shapes/overlap_tests.c

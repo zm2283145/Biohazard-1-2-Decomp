@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-728 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+726 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -22,13 +22,12 @@ Hit shapes and damage.
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
 | `push_players_behind_wall` | `game` 006BE610 | 81 | [draft](../../src/game/combat/hit_shapes/push_walls.c#L80) | Holds the players back from the wall at actor wall->obj: a player with y below -870 is moved to 200 units before the actor's z when it has got past that point |
-| `test_capsule_sphere_overlap` | `game` 006BCFB0 | 142 | [draft](../../src/game/combat/hit_shapes/overlap_tests.c#L136) | Tests a capsule against a sphere (given by its radius and centre); when they overlap, writes in `push` the move that takes the capsule out of the sphere: sideways along the capsule's perpendicular, ... |
 | `func_006BE760` | `game` 006BE760 | 163 | [push_walls.c](../../src/game/combat/hit_shapes/push_walls.c) | Calls count\_frames\_in\_same\_cell, Thing\_GetPlayerDistance, Enemy\_UpdatePlayerInterest |
 | `find_segment_sphere_boundary_point_with_additional_admission_margin_candidate` | `game` 00549BB0 | 186 | [hit_shapes_2.c](../../src/game/combat/hit_shapes/hit_shapes_2.c) | Its name says: find segment sphere boundary point with additional admission margin |
 | `func_006BE9F0` | `game` 006BE9F0 | 200 | [push_walls.c](../../src/game/combat/hit_shapes/push_walls.c) | Called by func\_006BE760, func\_006CFD10. Calls apply\_three\_signed\_angles\_to\_selected\_model\_node\_matrix40 |
 | `resolve_directed_angular_volume_contact_point_candidate` | `game` 006BDEA0 | 274 | [overlap_tests.c](../../src/game/combat/hit_shapes/overlap_tests.c) | Its name says: resolve directed angular volume contact point |
 | `resolve_body_overlap` | `game` 006BC150 | 297 | [draft](../../src/game/combat/hit_shapes/actor_pushing.c#L87) | Finds the registered actor of the kinds in `mask` that actor o (registered as entry i, with hit shape `shape`) overlaps most, and pushes the pair apart (push\_actor\_pair\_apart) when o is a character, ... |
-| `test_capsule_capsule_overlap` | `game` 006BD1F0 | 692 | [draft](../../src/game/combat/hit_shapes/overlap_tests.c#L201) | Tests capsule A against capsule B (their radii added): returns 1 when they overlap, and writes in `push` the move that takes B out of A, as the draft below computes it |
+| `test_capsule_capsule_overlap` | `game` 006BD1F0 | 692 | [draft](../../src/game/combat/hit_shapes/overlap_tests.c#L136) | Tests capsule A against capsule B (their radii added): returns 1 when they overlap, and writes in `push` the move that takes B out of A, as the draft below computes it |
 | `func_00549EA0` | `game` 00549EA0 | 744 | [hit_shapes_2.c](../../src/game/combat/hit_shapes/hit_shapes_2.c) | Called by query\_owner\_bound\_segment\_against\_scene\_and\_actor\_regions\_with\_contact\_effects\_candidate, query\_owner\_bound\_segment\_with\_actor\_region\_margin\_and\_scene\_effects\_candidate. Calls ... |
 
 ## Game: effects
@@ -353,7 +352,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate` | `game` 00637740 | 52 | [draft](../../src/game/player/player_11.c#L138) | Its name says: admit resource disassociation action and clear matching current equipment |
 | `advance_actor_motion_with_temporary_node_track_ids_candidate` | `game` 005A1AD0 | 59 | [draft](../../src/game/player/player_25_f1.c#L263) | Its name says: advance actor motion with temporary node track ids |
 | `is_motion_resource_node_layout_compatible_candidate` | `game` 005A1550 | 74 | [draft](../../src/game/player/player_25_f1.c#L229) | Its name says: is motion resource node layout compatible |
-| `Char_WaitForServerAnswer` | `game` 0061B1D0 | 82 | [draft](../../src/game/player/movement/step_check_chains_f1.c#L25) | Step table entry 0x36: takes the server's answer (serverAnswer, for request requestId) |
 | `lookup_first_nonzero_actor_motion_variant_descriptor_entry_candidate` | `game` 0055CEF0 | 87 | [draft](../../src/game/player/player_29_f1.c#L33) | Returns the first nonzero entry of an actor's motion variant list, or the entry read last |
 | `interpolate_position_smooth` | `game` 00634420 | 87 | [draft](../../src/game/player/player_25_f1.c#L374) | Moves a point from one position toward another along a smooth curve: elapsed over total time picks the fraction along the line between them |
 | `choose_phase_three_or_four_from_scripted_probability_or_frame120_to130_input_window` | `game` 00558A60 | 94 | [draft](../../src/game/player/player_2.c#L481) | Its name says: choose phase three or four from scripted probability or frame120 to130 input window |
