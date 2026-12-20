@@ -88,8 +88,8 @@ void GammaHunter_ChaseTarget(Thing *t) {
     }
 }
 
-/* Plays the gamma hunter's knockdown motion for land or water and hit side, calls func_0057E760 past frame 30, and
-   enters the matching down or dead step of action 4 when the motion finishes.
+/* Chooses the knockdown motion by hit side and whether the hunter is in water. Past frame 30 it aligns
+   the hunter to the floor. When the motion ends, it enters the down or dead step of action 4.
    Both games. */
 void GammaHunter_FinishFall(Thing *t) {
     switch (t->act[2]) {
@@ -129,7 +129,7 @@ void GammaHunter_FinishFall(Thing *t) {
                 }
             }
         } else if (t->motionTracks[0].frame > 30.0f) {
-            func_0057E760(t, 1);
+            GammaHunter_AlignToFloor(t, 1);
         }
         break;
     }

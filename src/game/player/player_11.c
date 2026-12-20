@@ -13,6 +13,9 @@
 #include "options.h"
 #include "model.h"
 #include "relation.h"
+#ifdef VERSION_F2
+#include "char_action_steps.h"
+#endif
 
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s8 tick_actor_animation_tracks_candidate(DrawObjFull *o, f32 speed);
@@ -157,7 +160,7 @@ s32 admit_resource_disassociation_action_and_clear_matching_current_equipment_ca
 #endif
 
 /* Idles in the standing pose: starts the stand motion, then plays it out and its follow-up.
-   File 1 only. */
+   Both games. */
 void Char_StepStand(DrawObjFull *o) {
     o->flags |= 0x100;
     o->unk548 &= ~1;
@@ -165,6 +168,9 @@ void Char_StepStand(DrawObjFull *o) {
         o->act[2] = 0;
     }
     if (Char_CheckConditionChange(o)) {
+#ifdef VERSION_F2
+        Char_PlayConditionMotion((ActorF2 *)o);
+#endif
         return;
     }
     switch (o->act[2]) {
@@ -173,7 +179,7 @@ void Char_StepStand(DrawObjFull *o) {
     case 0:
         o->act[2]++;
         o->motionKind = 0;
-        o->unkD10[0] = 0;
+        o->unk_D10 = 0;
         Char_ClearStart(o);
         o->vel[0] = 0;
         o->vel[1] = 0;
@@ -185,7 +191,7 @@ void Char_StepStand(DrawObjFull *o) {
     case 1:
         o->act[2] = 0xA;
         o->motionKind = 0;
-        o->unkD10[0] = 0;
+        o->unk_D10 = 0;
         Char_ClearStart(o);
         o->motionSpeed = 1.0f;
     case 0xA:
@@ -256,12 +262,12 @@ void actor_action_one_states_09_0a_0b(DrawObjFull *o) {
             break;
         }
         o->motionKind = 2;
-        o->unkD10[0] = 1;
+        o->unk_D10 = 1;
         break;
     case 1:
         o->act[2]++;
         o->motionKind = 2;
-        o->unkD10[0] = 1;
+        o->unk_D10 = 1;
         switch (o->act[1]) {
         case 9:
         case 0xA:
@@ -323,7 +329,7 @@ void Char_StepDoorAlign(DrawObjFull *o) {
     switch (o->act[2]) {
     case 0:
         o->motionKind = 0x1A;
-        o->unkD10[0] = 1;
+        o->unk_D10 = 1;
         Char_SaveStart(o);
         o->motionSpeed = 1.0f;
         o->moveStart[0] = o->standPos[0];

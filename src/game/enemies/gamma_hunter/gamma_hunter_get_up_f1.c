@@ -24,7 +24,7 @@ void GammaHunter_ChooseAction(Thing *t);
 void activate_actor_animation_track_banks(Thing *t);
 void refresh_actor_control_and_snapshot_current_substate_candidate(Thing *t);
 void Enemy_ForgetTargets(Thing *t);
-void func_0057E760(Thing *t, s32 a);
+void GammaHunter_AlignToFloor(Thing *t, s32 a);
 
 /* Action 4, step 1: gets up with its first get-up motion, first turning round when it was lying in the motion 0x2C,
    refilling its health if it had none; when the motion ends it chooses its next action.
@@ -54,7 +54,7 @@ void GammaHunter_GetUpTurnedStep(Thing *t) {
         }
         break;
     }
-    func_0057E760(t, r);
+    GammaHunter_AlignToFloor(t, r);
 }
 
 /* Action 4, step 2: collapses with one motion, health set to 0, then goes to action 4, step 0 to lie there.
@@ -78,7 +78,7 @@ void GammaHunter_CollapseStep(Thing *t) {
         }
         break;
     }
-    func_0057E760(t, 0);
+    GammaHunter_AlignToFloor(t, 0);
 }
 
 /* Action 4, step 3: lies in a second lying motion until its wait is over (or, with no wait, until its enemy set's
@@ -124,7 +124,7 @@ void GammaHunter_LieDownAgainStep(Thing *t) {
         activate_actor_animation_track_banks(t);
         break;
     }
-    func_0057E760(t, 0);
+    GammaHunter_AlignToFloor(t, 0);
 }
 
 /* Action 4, step 4: gets up with its second get-up motion, refilling its health if it had none; when the motion
@@ -152,7 +152,7 @@ void GammaHunter_GetUpStep(Thing *t) {
         }
         break;
     }
-    func_0057E760(t, r);
+    GammaHunter_AlignToFloor(t, r);
 }
 
 /* Action 4, step 6: lies in a third lying motion until its wait is over (or its enemy set's timer is off), then

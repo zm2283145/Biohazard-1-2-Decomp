@@ -747,7 +747,7 @@ void func_0064C4F0(ActorF2 *a) {
    while flag 8 is set), starts it and waits for the animation; the motion 0x2050 or the end of the animation restarts
    the action at step 1.
    File 2 only. */
-void func_0064CA50(ActorF2 *a) {
+void Char_PlayConditionMotion(ActorF2 *a) {
     u8 row;
     u16 motion;
 

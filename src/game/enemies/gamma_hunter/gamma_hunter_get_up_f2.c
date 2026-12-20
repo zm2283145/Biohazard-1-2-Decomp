@@ -42,7 +42,7 @@ void GammaHunter_GetUpStep(Thing *t) {
         }
         break;
     }
-    func_0057E760(t, next);
+    GammaHunter_AlignToFloor(t, next);
 }
 
 /* Gets up as in the previous step, but first turns round when it was lying in the motion 0x2C, and uses the other
@@ -74,5 +74,5 @@ void GammaHunter_GetUpTurnedStep(Thing *t) {
         }
         break;
     }
-    func_0057E760(t, next);
+    GammaHunter_AlignToFloor(t, next);
 }

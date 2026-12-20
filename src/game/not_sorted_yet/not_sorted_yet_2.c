@@ -216,7 +216,7 @@ void MotEvent_Footstep(s32 frame, DrawObjFull *o, s32 se, f32 speed);
 void MotEvent_Sound(s32 frame, DrawObjFull *o, s32 n, s32 base, f32 speed);
 void create_class_two_actor_callback(s32 frame, DrawObjFull *o, f32 speed);
 s32 Char_DoZoneAction(DrawObjFull *o, u8 b);
-void dispatch_actor_secondary_action_immediately_candidate(DrawObjFull *o);
+void Char_RunSecondaryAction(DrawObjFull *o);
 
 void select_resource_use_action_from_quantity_class_template_and_character_flags(DrawObjFull *o);
 
@@ -1093,7 +1093,7 @@ void tick_FB7_eight_action_one_48_or_49_with_command_halfword_candidate(DrawObjF
             Char_SaveStart(o);
         }
     case 2:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         break;
     case 3:
         o->unkFCC = 0;
@@ -1122,7 +1122,7 @@ void tick_FB7_nine_enter_action_two_and_acknowledge_dispatch_phase_candidate(Dra
         }
         break;
     case 2:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
     case 3:
         o->unkFCC = 0;
         break;
@@ -1150,20 +1150,20 @@ void tick_FB7_ten_action_two_refresh_then_wait_for_substate_one_candidate(DrawOb
         }
         break;
     case 2:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (o->act[1] == 1) {
             select_resource_use_action_from_quantity_class_template_and_character_flags(o);
             o->wayStep++;
         }
         break;
     case 3:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (o->act[1] == 1) {
             o->wayStep++;
         }
         break;
     case 4:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
     case 5:
         o->unkFCC = 0;
         break;
@@ -1189,13 +1189,13 @@ void tick_FB7_eleven_action_two_substate_seven_until_return_to_action_one_candid
         }
         break;
     case 2:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (o->act[0] == 1) {
             o->wayStep++;
         }
         break;
     case 3:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
     case 4:
         o->unkFCC = 0;
         break;
@@ -1244,7 +1244,7 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
             o->unk92 = func_00346C50(o->pos, target->pos);
         }
 #endif
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (o->act[1] == 1) {
             select_resource_use_action_from_quantity_class_template_and_character_flags(o);
             o->wayStep++;
@@ -1254,7 +1254,7 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
 #ifdef VERSION_F2
         Char_LeanToAim(o);
 #endif
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (o->act[1] == 1) {
             o->wayStep++;
         }
@@ -1265,7 +1265,7 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
         }
         break;
     case 4:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (--((Npc *)o)->unk113C != 0) {
             select_resource_use_action_from_quantity_class_template_and_character_flags(o);
             o->wayStep = 3;
@@ -1283,18 +1283,18 @@ void tick_FB7_twelve_or_fourteen_repeated_target_action_two_sequence_candidate(D
         }
         break;
     case 5:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (o->act[0] == 1) {
             o->wayStep++;
         }
         break;
     case 6:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
     case 7:
         o->unkFCC = 0;
         break;
     case 8:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (o->act[1] != 0x3F) {
             o->wayStep = 0;
         }

@@ -717,7 +717,7 @@ game	0057DE60	149	GammaHunter_PlayMotion	C	55C520 578150 55C030
 game	0057E0C0	72	GammaHunter_RestartMotion	C	578150 55C4E0
 game	0057E1E0	126	GammaHunter_UpdateWaterFloor	C	5E5B40
 game	0057E3E0	224	select_actor_surface_variant_transition_from_target_geometry_candidate	left	57D650 549860
-game	0057E760	255	func_0057E760	left	5E5B40
+game	0057E760	255	GammaHunter_AlignToFloor	left	5E5B40
 game	0057EB60	123	GammaHunter_CheckWaterEdge	C	5E5B40 57D650
 game	0057ED50	48	GammaHunter_CheckSavedPose	C	
 game	0057EE10	7	GammaHunter_EnterStep8	C	
@@ -2669,7 +2669,7 @@ game	00639800	102	Players_RoomStart	C	639650 556BD0 5AEDB0
 game	006399A0	206	Player_Step	C	634B40 634A10 635310 635360 5C41A0 62E950 62EE10 62F130 6359D0 636CF0 636D50 6196E0 6307E0 61E020 61D9A0 635920 64C620 6337C0 633530 5A61C0 5A6630
 game	00639CE0	17	service_actor_resource_and_pose_helpers_without_action_dispatch_candidate	C	634A10 61E020 58C0C0 5A61C0
 game	00639D30	8	Char_RunAction	C	
-game	00639D50	8	dispatch_actor_secondary_action_immediately_candidate	C	
+game	00639D50	8	Char_RunSecondaryAction	C	
 game	00639D70	26	Char_ActAppear	C	5E91A0 639DF0
 game	00639DE0	2	actor_dispatch_noop	C	
 game	00639DF0	12	Char_RunKindStep	C	

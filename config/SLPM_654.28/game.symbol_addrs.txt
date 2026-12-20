@@ -4450,8 +4450,8 @@ reset_active_actor_progression_and_temporary_modifiers_from_runtime_category_tab
 reset_actor_progression_modifiers_for_configured_actor_count_candidate = 0x00639180; // type:func
 // src: COMMUNITY unverified community label (high)
 service_actor_resource_and_pose_helpers_without_action_dispatch_candidate = 0x00639CE0; // type:func
-// src: COMMUNITY unverified community label (confirmed)
-dispatch_actor_secondary_action_immediately_candidate = 0x00639D50; // type:func
+// src: BEHAVIOUR runs the second action table (jtbl_006DECD0) by act[0], with Char_ActAppear as the first handler
+Char_RunSecondaryAction = 0x00639D50; // type:func
 // src: COMMUNITY unverified community label (confirmed/static)
 actor_dispatch_noop = 0x00639DE0; // type:func
 // src: COMMUNITY unverified community label (probable)
@@ -8668,3 +8668,5 @@ gEnemyDoorActions = 0x006DCB00;
 gEnemyHitReactions = 0x006DCC90;
 // src: BEHAVIOUR per-type table that tests the received flag before starting zombie action 3
 gEnemyFlagActions = 0x006DCE20;
+// src: BEHAVIOUR sets pitch from two floor heights while hurt or down and clears pitch in water
+GammaHunter_AlignToFloor = 0x0057E760; // type:func

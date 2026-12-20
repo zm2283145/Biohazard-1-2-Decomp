@@ -6652,11 +6652,13 @@ game,func_00580490,0x580490,632,original,,False,False,True
 game,func_00580710,0x580710,292,original,,False,False,True
 game,func_00580840,0x580840,632,original,,False,False,True
 game,GammaHunter_SwipeStep,0x580ac0,160,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
-game,func_00580B60,0x580b60,272,original,,False,False,True
+game,GammaHunter_Hurt,0x580b60,88,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
+game,GammaHunter_Flinch,0x580bc0,176,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_FlinchBySide,0x580c70,224,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_FinishFall,0x580d50,440,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,primary_three_state3_ballistic_response_away_from_bound_entity_candidate,0x580f10,1160,original,,False,False,True
-game,f2_func_005813A0,0x5813a0,328,original,,False,False,True
+game,GammaHunter_Down,0x5813a0,48,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
+game,GammaHunter_LieDownStep,0x5813d0,280,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_GetUpTurnedStep,0x5814f0,312,version,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f2.c,False,False,True
 game,func_00581630,0x581630,448,original,,False,False,True
 game,func_005817F0,0x5817f0,240,original,,False,False,True
@@ -6676,7 +6678,7 @@ game,GammaHunter_PlayMotion,0x582bf0,596,shared,src/game/enemies/gamma_hunter/ga
 game,GammaHunter_RestartMotion,0x582e50,288,shared,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c,False,False,True
 game,func_00582F70,0x582f70,476,original,,False,False,True
 game,func_00583150,0x583150,772,original,,False,False,True
-game,func_0057E760,0x583460,1044,original,,False,False,True
+game,GammaHunter_AlignToFloor,0x583460,1044,original,,False,False,True
 game,GammaHunter_CheckWaterEdge,0x583880,404,original,,False,False,True
 game,GammaHunter_CheckSavedPose,0x583a20,216,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,GammaHunter_EnterStep7,0x583b00,28,version,src/game/not_sorted_yet/not_sorted_yet_30_f2.c,False,False,True
@@ -8661,9 +8663,11 @@ game,func_006402B0,0x6402b0,348,original,,False,False,True
 game,func_00640410,0x640410,844,original,,False,False,True
 game,service_actor_resource_and_pose_helpers_without_action_dispatch_candidate,0x640760,68,shared,src/game/player/player.c,False,False,True
 game,Char_RunAction,0x6407b0,32,shared,src/game/player/player.c,False,False,True
-game,dispatch_actor_secondary_action_immediately_candidate,0x6407d0,136,skipped,src/game/player/player.c,True,False,True
+game,Char_RunSecondaryAction,0x6407d0,32,shared,src/game/player/player.c,False,False,True
+game,Char_ActAppear,0x6407f0,104,shared,src/game/player/player.c,False,False,True
 game,func_00640860,0x640860,8,version,src/game/player/player_f2.c,False,False,True
-game,Char_RunKindStep,0x640870,444,skipped,src/game/player/player.c,True,False,True
+game,Char_RunKindStep,0x640870,48,shared,src/game/player/player.c,False,False,True
+game,Char_StepStand,0x6408a0,396,shared,src/game/player/player_11.c,False,False,True
 game,func_00640A30,0x640a30,664,original,,False,False,True
 game,Char_StartWalkMotion,0x640cd0,656,shared,src/game/player/player.c,False,False,True
 game,Char_StepWalkLayer,0x640f60,284,shared,src/game/player/player.c,False,False,True
@@ -8722,7 +8726,7 @@ game,func_0064C340,0x64c340,420,version,src/game/player/player_34_f2.c,False,Fal
 game,func_0064C4F0,0x64c4f0,620,version,src/game/player/player_34_f2.c,False,False,True
 game,actor_action_one_state59_motion101a,0x64c760,352,shared,src/game/player/player_5.c,False,False,True
 game,actor_action_one_state5a_halfturn,0x64c8c0,392,shared,src/game/player/player_5.c,False,False,True
-game,func_0064CA50,0x64ca50,508,version,src/game/player/player_34_f2.c,False,False,True
+game,Char_PlayConditionMotion,0x64ca50,508,version,src/game/player/player_34_f2.c,False,False,True
 game,func_0064CC50,0x64cc50,1360,original,,False,False,True
 game,actor_action_one_state3a_contact_bounded_root_compensation_candidate,0x64d1a0,1044,original,,False,False,True
 game,func_0064D5C0,0x64d5c0,1404,original,,False,False,True

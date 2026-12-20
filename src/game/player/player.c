@@ -369,7 +369,7 @@ DrawObjFull *Char_GetLinked(DrawObjFull *o);
 u16 Char_GetNetId(DrawObjFull *o);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s32 Char_DropHeldItems(DrawObjFull *o, s32 a);
-void dispatch_actor_secondary_action_immediately_candidate(DrawObjFull *o);
+void Char_RunSecondaryAction(DrawObjFull *o);
 void remove_item_object_for_actor(DrawObjFull *o, s32 a, u8 b);
 void Player_PutAwayHandItem(DrawObjFull *o);
 void clear_actor_ba0_bit_80000(DrawObjFull *o);
@@ -3781,15 +3781,14 @@ void Char_TakePendingHit(DrawObjFull *o) {
     }
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
 /* Runs the action's after-step (jtbl_006DECD0 by act[0]).
-   File 1 only. */
-void dispatch_actor_secondary_action_immediately_candidate(DrawObjFull *o) {
+   Both games. */
+void Char_RunSecondaryAction(DrawObjFull *o) {
     jtbl_006DECD0[o->act[0]](o);
 }
 
 /* Action 0: the character appears (then the action's kind runs at once).
-   File 1 only. */
+   Both games. */
 void Char_ActAppear(DrawObjFull *o) {
     o->act[0]++;
     o->visible = 1;
@@ -3802,11 +3801,10 @@ void Char_ActAppear(DrawObjFull *o) {
     Char_RunKindStep(o);
 }
 
-/* NOT USED BY FILE 2: its own is not finished yet. */
-/* Runs the handler of the action's step (act[1], jtbl_006DED10), with status 0x200 cleared.
-   File 1 only. */
+/* Clears the status bit before calling the handler for this step of the action.
+   Both games. */
 void Char_RunKindStep(DrawObjFull *o) {
-    o->status &= ~0x200;
+    o->status &= ~VER(0x200, 0x400);
     jtbl_006DED10[o->act[1]](o);
 }
 /* How fast the character turns this frame (0x10000 a turn): by its action, condition and

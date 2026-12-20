@@ -43,7 +43,7 @@ extern s32 D_0071A350[];
 void Effect_UpdateSimple(Obj250L *e);
 Obj250L *Effect_Spawn();
 void Effect_SetDefaultTint(Obj250L *p);
-void dispatch_actor_secondary_action_immediately_candidate(DrawObjFull *o);
+void Char_RunSecondaryAction(DrawObjFull *o);
 void Player_StepHeldStill(DrawObjFull *o);
 void Npc_StepWay(DrawObjFull *o);
 void Char_TakePendingHit(DrawObjFull *o);
@@ -531,7 +531,7 @@ void update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidat
     }
     Char_TakePendingHit(o);
     if (o->act[0] >= 3) {
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (o->act[0] < 3) {
             o->wayStep = 0;
             o->unkFB9[0] = 0;
@@ -541,7 +541,7 @@ void update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidat
         return;
     } else {
         if (o->status & 0x8000000) {
-            dispatch_actor_secondary_action_immediately_candidate(o);
+            Char_RunSecondaryAction(o);
         } else {
             Npc_StepWay(o);
         }

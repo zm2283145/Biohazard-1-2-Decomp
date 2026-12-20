@@ -19,6 +19,14 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [action_tables_f1.c](action_tables_f1.c)
+
+**File 1 only.**
+
+### [action_tables_f2.c](action_tables_f2.c)
+
+**File 2 only.**
+
 ### [char_align_action30to_goal.c](char_align_action30to_goal.c)
 
 | Function | What it does |
@@ -126,9 +134,9 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Player_Step` | A player's frame: the position and angles before the move kept, controls and the action's step (for those we run), then the after-step, breathing and 0xBA0 & ... |
 | `service_actor_resource_and_pose_helpers_without_action_dispatch_candidate` | The reduced per-frame step: the floor, a pending event, death and the action, breathing |
 | `Char_TakePendingHit` | NOT USED BY FILE 2: its own is in game/player/player_46_f2.c |
-| `dispatch_actor_secondary_action_immediately_candidate` | Runs the action's after-step (jtbl_006DECD0 by act[0]) |
+| `Char_RunSecondaryAction` | Runs the action's after-step (jtbl_006DECD0 by act[0]) |
 | `Char_ActAppear` | Action 0: the character appears (then the action's kind runs at once) |
-| `Char_RunKindStep` | Runs the handler of the action's step (act[1], jtbl_006DED10), with status 0x200 cleared |
+| `Char_RunKindStep` | Clears the status bit before calling the handler for this step of the action |
 | `Char_StepTurn` | Kind 1/2 of action 1: turning on the spot (act[1] 1 one way, else the other) |
 | `Char_GetDistance` | How far pos is from o |
 | `Char_GetFloorDistance` | How far pos is from o across the floor (the height left out) |
@@ -1032,7 +1040,7 @@ Drafts that do not match the game yet: `func_0062E1D0`, `interpolate_position_sm
 | `func_0064C1B0` | Action handler of a player going to a door: step 0 keeps the spot at 0xABC and the heading at 0xAC8 and starts walking there, and steps go on until the player ... |
 | `func_0064C340` | Action handler for leaving a door: on a motion change it restarts the action 1 step 0x4A; otherwise step 0 remembers the door spot from the actor's members and ... |
 | `func_0064C4F0` | Action handler for a door jump: step 0 remembers the door spot and steps toward it; later steps start motion 0x1018, wait for it, fall until the actor reaches ... |
-| `func_0064CA50` | Action handler: picks the motion from the table D_00728F40 by the byte at 0xBB3 and the actor's condition (column 3 while flag 8 is set), starts it and waits ... |
+| `Char_PlayConditionMotion` | Action handler: picks the motion from the table D_00728F40 by the byte at 0xBB3 and the actor's condition (column 3 while flag 8 is set), starts it and waits ... |
 | `func_00651290` | Action handler: step 0 enters state 0x80 and clears the speed vector, step 1 starts the motion reference D_0071E018; step 2 jumps to step 3 (motion 0x307B) ... |
 | `func_006537A0` | Start of an actor that belongs to an enemy of kind 0x40: builds its matrix, hides it, sets its defaults and takes the first active enemy of that kind as its ... |
 | `func_00653E70` | Moves the actor by its speed at 0x4E4, turned by its rotation, with only the height kept and scaled by 0xC58, times the factor at 0xF0 |

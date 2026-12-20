@@ -31,6 +31,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GammaHunter_Attack` | Action 2: runs the attack step the gamma hunter is in |
 | `GammaHunter_BehindAttackStep` | While it has a target, turns to the target's back and attacks with one motion, reaching as far as the target is tall (at most 2.5 times); then goes back to ... |
 | `GammaHunter_SwipeStep` | Action 2, step 7: swipes at the target with one attack motion and its hit sound, then goes back to action 1, step 3 |
+| `GammaHunter_Hurt` | Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte (meaning not known) and runs the hurt step it is in |
+| `GammaHunter_Flinch` | Action 3, step 0: flinches with one of two motions (a different pair in water), then chooses its next action |
+| `GammaHunter_Down` | Action 4, being down: runs the step the downed gamma hunter is in |
+| `GammaHunter_LieDownStep` | Action 4, step 0: lies on the ground until its wait ends and then gets up (action 4, step 1) |
 | `GammaHunter_FlinchBySide` | Action 3, step 1: flinches with one of four motions, chosen by whether it is in water and by the side the hit came from, then chooses its next action |
 | `GammaHunter_RollVariant` | Picks at random which of its two motion variants a step will use (in action 1 steps 0, 2, 6 and 7, and action 3 step 0) |
 
@@ -110,14 +114,12 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | Function | What it does |
 |---|---|
 | `GammaHunter_Move` | Action 1, moving about: updates how interested the gamma hunter is in each player, then runs the step it is in |
-| `GammaHunter_Hurt` | Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte (meaning not known) and runs the hurt step it is in |
-| `GammaHunter_Flinch` | Action 3, step 0: flinches with one of two motions (a different pair in water), then chooses its next action |
-| `GammaHunter_Down` | Action 4, being down: runs the step the downed gamma hunter is in |
-| `GammaHunter_LieDownStep` | Action 4, step 0: lies on the ground until its wait ends or, when it fell without one, until its enemy set is told to start again; then gets up (action 4, step ... |
 | `GammaHunter_DieStep` | Action 4, step 5: dies: sets its health to 0, plays the fall, then lies still (action 4, step 3) |
 | `GammaHunter_DieInWaterStep` | Action 4, step 8: dies as in step 5 but with the other fall motion (the one used in water), then lies still (action 4, step 6) |
 | `GammaHunter_GrabAttackStep` | Action 2, step 3: reaches for its target with one attack motion and its sound; when the motion ends it goes back to idling, and when the target answers the ... |
 | `GammaHunter_GrabAttackOtherStep` | Action 2, step 5: the same grab as step 3 with another motion and sound; when the target answers it takes the target and goes to action 2, step 6 |
+
+### [motion_data.c](motion_data.c)
 
 ### [shared_actions.c](shared_actions.c)
 
@@ -125,7 +127,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `GammaHunter_IdleCycle` | Cycles between the gamma hunter's base idle motion and the alternate motion pair in D_006D62F0 until its loop count runs out or it picks a target |
 | `GammaHunter_ChaseTarget` | Pursues the gamma hunter's target along route nodes in motion 6 (or 5 in water) until its timer expires, it closes within 120 units, or its water flag changes |
-| `GammaHunter_FinishFall` | Plays the gamma hunter's knockdown motion for land or water and hit side, calls func_0057E760 past frame 30, and enters the matching down or dead step of ... |
+| `GammaHunter_FinishFall` | Chooses the knockdown motion by hit side and whether the hunter is in water |
 | `GammaHunter_GlideToSavedSpot` | Glides the gamma hunter over 20 frames to slideEnd/slideHeading while matching land or water motion |
 
 ### [step_tables_f1.c](step_tables_f1.c)

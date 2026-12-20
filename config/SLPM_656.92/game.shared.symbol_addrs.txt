@@ -493,7 +493,6 @@ GammaHunter_FlinchBySide = 0x00580C70; // type:func
 // src: BEHAVIOUR finishes knockdown motion and picks down action by health and water
 GammaHunter_FinishFall = 0x00580D50; // type:func
 primary_three_state3_ballistic_response_away_from_bound_entity_candidate = 0x00580F10; // type:func
-f2_func_005813A0 = 0x005813A0; // type:func
 f2_func_00581A00 = 0x00581A00; // type:func
 // src: BEHAVIOUR goes to action 1, step 0 or 1 by chance
 GammaHunter_StartMoving = 0x00581F40; // type:func
@@ -507,7 +506,8 @@ GammaHunter_RollVariant = 0x00582360; // type:func
 GammaHunter_SetStepTimers = 0x00582430; // type:func
 // src: BEHAVIOUR starts a motion with a blend time chosen by action and previous motion
 GammaHunter_PlayMotion = 0x00582BF0; // type:func
-func_0057E760 = 0x00583460; // type:func
+// src: BEHAVIOUR sets pitch from two floor heights while hurt or down and clears pitch in water
+GammaHunter_AlignToFloor = 0x00583460; // type:func
 // src: BEHAVIOUR switches route walk to water-crossing step when floor ahead changes
 GammaHunter_CheckWaterEdge = 0x00583880; // type:func
 // src: BEHAVIOUR Action 1 (idle): runs the step in act[1]: 0 idle, 1 turn to face the target, 2 wait unhittable.
@@ -1709,7 +1709,8 @@ clear_all_eight_primary_actor_slots_8700_bytes_candidate = 0x0063F400; // type:f
 initialize_or_restore_actor_slot_models = 0x0063F420; // type:func guess
 service_actor_resource_and_pose_helpers_without_action_dispatch_candidate = 0x00640760; // type:func
 Char_RunAction = 0x006407B0; // type:func
-dispatch_actor_secondary_action_immediately_candidate = 0x006407D0; // type:func
+// src: BEHAVIOUR runs the second action table (jtbl_006DECD0) by act[0], with Char_ActAppear as the first handler
+Char_RunSecondaryAction = 0x006407D0; // type:func
 Char_RunKindStep = 0x00640870; // type:func
 Char_StartWalkMotion = 0x00640CD0; // type:func
 Char_StepWalkLayer = 0x00640F60; // type:func

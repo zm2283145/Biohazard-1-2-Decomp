@@ -219,7 +219,7 @@ void Char_TakePendingHit(DrawObjFull *o);
 s32 Char_CheckZonesAndIdle(DrawObjFull *o);
 void activate_actor_animation_track_banks(DrawObjFull *o);
 s32 Char_DropHeldItems(DrawObjFull *o, s32 a);
-void dispatch_actor_secondary_action_immediately_candidate(DrawObjFull *o);
+void Char_RunSecondaryAction(DrawObjFull *o);
 void Npc_StepWay(DrawObjFull *o);
 void Npc_WayStand(DrawObjFull *o);
 void Npc_WayWalkTo(DrawObjFull *o);
@@ -1079,7 +1079,7 @@ void update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidat
     Char_TakePendingHit(o);
     if (o->act[0] >= 3) {
         o->status |= 0x100000;
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         if (o->act[0] < 3) {
             o->wayStep = 0;
             o->unkFB9[0] = 0;
@@ -1090,7 +1090,7 @@ void update_command_actor_terminal_flags_then_secondary_or_FB7_dispatch_candidat
     } else {
         o->status &= ~0x100000;
         if (o->status & 0x80000) {
-            dispatch_actor_secondary_action_immediately_candidate(o);
+            Char_RunSecondaryAction(o);
         } else {
             Npc_StepWay(o);
         }
@@ -1190,7 +1190,7 @@ void Npc_WayStand(DrawObjFull *o) {
         }
         break;
     case 2:
-        dispatch_actor_secondary_action_immediately_candidate(o);
+        Char_RunSecondaryAction(o);
         break;
     case 3:
         o->unkFCC = 0;

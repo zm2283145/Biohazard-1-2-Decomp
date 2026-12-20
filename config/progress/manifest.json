@@ -1,5 +1,5 @@
 {
-  "inputs": "e7c0809dc41f4fc5f49f299cb52ac967e91bda545eb1a1c0281b0873244f31fa",
+  "inputs": "b32a8ae1115346e0ac174e66e1440ec5fb7417043072e68940e2c1a91165bbac",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "d66f0c37f4a0eb604f6083f5d1624846a22d8d794a92beb48b7affdb75e6f53b",
-    "audit": "9b485f23103d1ec421de32db690b68593a30bd7ab3cba005734ab0e1e5e3f1ce",
+    "report": "5d69550e1c0565523a939196e2bfcc3c764874df57a0bc1ca63f45282c599b9e",
+    "audit": "ac7aaae68c60ec381d0cbaf73f83b3674a51514ec02eff607fa5b127cc3ee8b0",
     "tables": {
       "main": [
         {
@@ -36430,6 +36430,72 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168752,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168768,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168784,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168800,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168816,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168832,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168848,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168864,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168912,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168928,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7168944,
+          "size": 12
+        },
+        {
           "source": "src/game/enemy_motion_tables_f1.c",
           "section": ".data",
           "address": 7169072,
@@ -38632,6 +38698,12 @@
           "size": 32
         },
         {
+          "source": "src/game/player/action_tables_f1.c",
+          "section": ".data",
+          "address": 7198800,
+          "size": 88
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f1.c",
           "section": ".data",
           "address": 7199024,
@@ -38740,6 +38812,84 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "section": ".data",
+          "address": 7202496,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "section": ".data",
+          "address": 7202544,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "section": ".data",
+          "address": 7202560,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "section": ".data",
+          "address": 7202576,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "section": ".data",
+          "address": 7202592,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7202608,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7202656,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7202704,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "section": ".data",
+          "address": 7202720,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7202736,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7202752,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes_f1.c",
+          "section": ".data",
+          "address": 7202768,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7202784,
+          "size": 12
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f1.c",
           "section": ".data",
           "address": 7202800,
@@ -38810,6 +38960,12 @@
           "section": ".data",
           "address": 7203984,
           "size": 64
+        },
+        {
+          "source": "src/game/player/action_tables_f1.c",
+          "section": ".data",
+          "address": 7204048,
+          "size": 56
         },
         {
           "source": "src/menus/in_game/game_extra_tables_f1.c",
@@ -39100,10 +39256,52 @@
           "size": 12
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f1.c",
+          "source": "src/game/enemies/g_mutant/knockbacks.c",
+          "section": ".data",
+          "address": 7210368,
+          "size": 204
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data_f1.c",
+          "section": ".data",
+          "address": 7210576,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
           "section": ".data",
           "address": 7210608,
-          "size": 16
+          "size": 14
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data_f1.c",
+          "section": ".sdata",
+          "address": 7210624,
+          "size": 8
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data_f1.c",
+          "section": ".sdata",
+          "address": 7210632,
+          "size": 8
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data_f1.c",
+          "section": ".data",
+          "address": 7210640,
+          "size": 15
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
+          "section": ".data",
+          "address": 7210656,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
+          "section": ".data",
+          "address": 7210704,
+          "size": 22
         },
         {
           "source": "src/game/snd_def_tables_f1.c",
@@ -79309,8 +79507,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "fab60993604ca65312b846e64371872280c31502ff3bc7c2ee6e27c68d343390",
-    "audit": "93ed16d9f2dc24c396d37563715be4e57735f7b20a65841ca32c5f98da700306",
+    "report": "d58634a57d6de66644474ffea13d2dbe7c67a78875a0f91efb2353472366d3ad",
+    "audit": "aa65ad618b5852215972fc5beac7bc92fae956e60d1b366ee0294987f708be74",
     "tables": {
       "main": [
         {
@@ -124902,9 +125100,87 @@
           "size": 32
         },
         {
+          "source": "src/game/enemies/gamma_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7439520,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/step_tables_f2.c",
+          "section": ".data",
+          "address": 7439536,
+          "size": 36
+        },
+        {
           "source": "src/game/enemies/knockback_pairs_f2.c",
           "section": ".data",
           "address": 7439576,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439600,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439616,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439632,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439648,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439664,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439680,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439696,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439712,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439760,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439776,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/gamma_hunter/motion_data.c",
+          "section": ".data",
+          "address": 7439792,
           "size": 12
         },
         {
@@ -127062,6 +127338,12 @@
           "size": 32
         },
         {
+          "source": "src/game/player/action_tables_f2.c",
+          "section": ".data",
+          "address": 7465504,
+          "size": 92
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7465776,
@@ -127170,6 +127452,42 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7468944,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7468992,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7469040,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7469056,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7469072,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/scissortail/probes.c",
+          "section": ".data",
+          "address": 7469088,
+          "size": 12
+        },
+        {
           "source": "src/menus/in_game/game_table_data_f2.c",
           "section": ".data",
           "address": 7469312,
@@ -127210,6 +127528,18 @@
           "section": ".data",
           "address": 7469888,
           "size": 64
+        },
+        {
+          "source": "src/game/player/action_tables_f2.c",
+          "section": ".data",
+          "address": 7469952,
+          "size": 56
+        },
+        {
+          "source": "src/game/player/action_tables_f2.c",
+          "section": ".data",
+          "address": 7470016,
+          "size": 904
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -127662,10 +127992,40 @@
           "size": 12
         },
         {
-          "source": "src/menus/in_game/hud_param_tables_f2.c",
+          "source": "src/game/enemies/g_mutant/knockbacks.c",
+          "section": ".data",
+          "address": 7475936,
+          "size": 204
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data_f2.c",
+          "section": ".data",
+          "address": 7476144,
+          "size": 28
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
           "section": ".data",
           "address": 7476176,
-          "size": 16
+          "size": 14
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data_f2.c",
+          "section": ".data",
+          "address": 7476192,
+          "size": 15
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
+          "section": ".data",
+          "address": 7476208,
+          "size": 44
+        },
+        {
+          "source": "src/game/enemies/g_mutant/motion_data.c",
+          "section": ".data",
+          "address": 7476256,
+          "size": 22
         },
         {
           "source": "src/game/snd_def_tables_f2.c",

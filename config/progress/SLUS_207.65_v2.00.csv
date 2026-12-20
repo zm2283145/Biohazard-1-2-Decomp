@@ -685,12 +685,12 @@ address,size,name,source
 0x5ac1c0,624,,
 0x5ac430,160,GammaHunter_SwipeStep,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ac4d0,80,,
-0x5ac520,176,GammaHunter_Flinch,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c
+0x5ac520,176,GammaHunter_Flinch,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ac5d0,224,GammaHunter_FlinchBySide,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5ac6b0,440,GammaHunter_FinishFall,src/game/enemies/gamma_hunter/shared_actions.c
 0x5ac870,1168,,
 0x5acd00,32,,
-0x5acd20,412,GammaHunter_LieDownStep,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c
+0x5acd20,412,GammaHunter_LieDownStep,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x5acec0,300,GammaHunter_GetUpTurnedStep,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f1.c
 0x5acff0,220,GammaHunter_CollapseStep,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f1.c
 0x5ad0d0,376,GammaHunter_LieDownAgainStep,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f1.c
@@ -2650,7 +2650,7 @@ address,size,name,source
 0x66b500,848,,
 0x66b850,68,service_actor_resource_and_pose_helpers_without_action_dispatch_candidate,src/game/player/player.c
 0x66b8a0,32,Char_RunAction,src/game/player/player.c
-0x66b8c0,32,dispatch_actor_secondary_action_immediately_candidate,src/game/player/player.c
+0x66b8c0,32,Char_RunSecondaryAction,src/game/player/player.c
 0x66b8e0,104,Char_ActAppear,src/game/player/player.c
 0x66b950,16,,
 0x66b960,48,,

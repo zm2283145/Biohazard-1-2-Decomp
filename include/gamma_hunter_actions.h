@@ -10,8 +10,8 @@
 #include "enemy_knock.h"
 
 typedef union GammaMotionPair {
-    u128 q;
     s32 m[2][2];
+    u128 q;
 } GammaMotionPair;
 
 typedef struct {
@@ -40,7 +40,7 @@ void GammaHunter_ChooseAction(Thing *t);
 f32 Coll_GetFloorHeight(const f32 *p, u8 *kind, s32 want);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s16 func_00346C50(const f32 *from, const f32 *to);
-void func_0057E760(Thing *t, s32 a);
+void GammaHunter_AlignToFloor(Thing *t, s32 a);
 void Enemy_UpdateChaseGoal(Thing *t, s32 restart);
 void Enemy_UpdateRouteGoal(Thing *t, s32 restart, s8 group);
 void GammaHunter_StartMoving(Thing *t);

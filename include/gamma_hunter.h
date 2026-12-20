@@ -8,9 +8,10 @@
 #include "thing.h"
 #include "object.h"
 
+extern u8 gEnemySetTimer[];
 extern void (*D_006D6250[])(Thing *t);
 void attach_contact_descriptor_from_three_banks_to_owner_packet(Thing *t, s32 a, s32 b);
-void func_0057E760(Thing *t, s32 a);
+void GammaHunter_AlignToFloor(Thing *t, s32 a);
 extern void (*jtbl_006D62A0[])(Thing *t);
 extern void (*jtbl_006D62B0[])(Thing *t);
 void refresh_actor_control_and_snapshot_current_substate_candidate(Thing *t);

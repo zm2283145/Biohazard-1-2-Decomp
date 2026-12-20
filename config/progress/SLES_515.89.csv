@@ -684,7 +684,7 @@ address,size,name,source
 0x568150,624,,
 0x5683c0,160,,
 0x568460,80,,
-0x5684b0,176,GammaHunter_Flinch,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c
+0x5684b0,176,GammaHunter_Flinch,src/game/enemies/gamma_hunter/gamma_hunter.c
 0x568560,224,,
 0x568640,448,,
 0x568800,1168,,

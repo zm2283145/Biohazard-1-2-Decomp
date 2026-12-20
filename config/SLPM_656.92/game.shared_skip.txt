@@ -13,7 +13,6 @@ Char_CheckZonesInStep16  # File 2 builds its own copy, in step_check_chains_f2.c
 Char_Get  # try.py: 1 of 44 instructions differ
 Char_GetItemPlace  # try.py: 28 of 30 instructions differ (26 here)
 Char_IsFloorKind1Ahead  # try.py: 80 of 92 instructions differ (81 here)
-Char_RunKindStep  # try.py: 100 of 111 instructions differ (12 here)
 Char_StartMotion  # try.py: 3 of 255 instructions differ
 Char_StepWalk  # try.py: 126 of 204 instructions differ (209 here)
 Char_TakePendingHit  # try.py: 466 of 493 instructions differ (381 here)
@@ -80,7 +79,6 @@ Char_HandleJointRequest  # try.py: 193 of 250 instructions differ (240 here)
 Enemy_CopyPoseAndAdvanceStep  # link: multiple definition of `Enemy_CopyPoseAndAdvanceStep'; build/SLPM_656.92/game/c/src_SLPM_656.92_game_
 Effect_Spawn  # try.py: 49 of 75 instructions differ (69 here)
 destroy_first_matching_inventory_content  # try.py: 65 of 24 instructions differ (68 here)
-dispatch_actor_secondary_action_immediately_candidate  # try.py: 26 of 34 instructions differ (8 here)
 Enemy_RunKindHandler0  # link: undefined reference to `D_006DC7E0'
 dispatch_ce_nine_motion_indexed_surface  # try.py: 153 of 189 instructions differ (176 here)
 dispatch_ce_three_motion_indexed_surface  # try.py: 378 of 420 instructions differ (290 here)

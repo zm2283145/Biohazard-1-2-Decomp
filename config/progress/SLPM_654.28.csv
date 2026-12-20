@@ -6413,13 +6413,13 @@ game,GammaHunter_GrabSwallowFront,0x57b950,620,version,src/game/enemies/gamma_hu
 game,GammaHunter_GrabAttackOtherStep,0x57bbc0,276,version,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c,False,False,True
 game,GammaHunter_GrabSwallowJump,0x57bce0,620,version,src/game/enemies/gamma_hunter/actions_f1.c,False,False,True
 game,GammaHunter_SwipeStep,0x57bf50,160,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
-game,GammaHunter_Hurt,0x57bff0,72,version,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c,False,False,True
-game,GammaHunter_Flinch,0x57c040,176,version,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c,False,False,True
+game,GammaHunter_Hurt,0x57bff0,72,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
+game,GammaHunter_Flinch,0x57c040,176,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_FlinchBySide,0x57c0f0,224,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_FinishFall,0x57c1d0,440,shared,src/game/enemies/gamma_hunter/shared_actions.c,False,False,True
 game,primary_three_state3_ballistic_response_away_from_bound_entity_candidate,0x57c390,1160,original,,False,False,True
-game,GammaHunter_Down,0x57c820,32,version,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c,False,False,True
-game,GammaHunter_LieDownStep,0x57c840,412,version,src/game/enemies/gamma_hunter/gamma_hunter_steps_f1.c,False,False,True
+game,GammaHunter_Down,0x57c820,32,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
+game,GammaHunter_LieDownStep,0x57c840,412,shared,src/game/enemies/gamma_hunter/gamma_hunter.c,False,False,True
 game,GammaHunter_GetUpTurnedStep,0x57c9e0,300,version,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f1.c,False,False,True
 game,GammaHunter_CollapseStep,0x57cb10,220,version,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f1.c,False,False,True
 game,GammaHunter_LieDownAgainStep,0x57cbf0,376,version,src/game/enemies/gamma_hunter/gamma_hunter_get_up_f1.c,False,False,True
@@ -6439,7 +6439,7 @@ game,GammaHunter_PlayMotion,0x57de60,596,shared,src/game/enemies/gamma_hunter/ga
 game,GammaHunter_RestartMotion,0x57e0c0,288,shared,src/game/enemies/gamma_hunter/gamma_hunter_resume_and_turn.c,False,False,True
 game,GammaHunter_UpdateWaterFloor,0x57e1e0,504,version,src/game/enemies/gamma_hunter/actions_f1.c,False,False,True
 game,select_actor_surface_variant_transition_from_target_geometry_candidate,0x57e3e0,896,original,,False,False,True
-game,func_0057E760,0x57e760,1020,original,,False,False,True
+game,GammaHunter_AlignToFloor,0x57e760,1020,original,,False,False,True
 game,GammaHunter_CheckWaterEdge,0x57eb60,492,version,src/game/enemies/gamma_hunter/actions_f1.c,False,False,True
 game,GammaHunter_CheckSavedPose,0x57ed50,192,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
 game,GammaHunter_EnterStep8,0x57ee10,28,shared,src/game/enemies/common/saved_pose_checks.c,False,False,True
@@ -8391,7 +8391,7 @@ game,Players_RoomStart,0x639800,408,shared,src/game/player/player_12.c,False,Fal
 game,Player_Step,0x6399a0,824,shared,src/game/player/player.c,False,False,True
 game,service_actor_resource_and_pose_helpers_without_action_dispatch_candidate,0x639ce0,68,shared,src/game/player/player.c,False,False,True
 game,Char_RunAction,0x639d30,32,shared,src/game/player/player.c,False,False,True
-game,dispatch_actor_secondary_action_immediately_candidate,0x639d50,32,shared,src/game/player/player.c,False,False,True
+game,Char_RunSecondaryAction,0x639d50,32,shared,src/game/player/player.c,False,False,True
 game,Char_ActAppear,0x639d70,104,shared,src/game/player/player.c,False,False,True
 game,actor_dispatch_noop,0x639de0,8,shared,src/game/player/player_2.c,False,False,True
 game,Char_RunKindStep,0x639df0,48,shared,src/game/player/player.c,False,False,True

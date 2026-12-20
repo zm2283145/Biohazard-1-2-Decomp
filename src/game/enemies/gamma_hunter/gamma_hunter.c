@@ -11,8 +11,8 @@
  *   Action 3 (GammaHunter_Hurt): 0 Flinch, 1 FlinchBySide; 2 and 3 are not decompiled.
  *   Action 4 (GammaHunter_Down): 0 LieDownStep, 1 GetUpTurnedStep, 2 CollapseStep, 3 LieDownAgainStep, 4 GetUpStep,
  *     5 DieStep, 6 LieDownLastStep, 7 GetUpLastStep, 8 DieInWaterStep.
- * Where each step is written: the steps of action 4 in gamma_hunter_get_up_f1.c and gamma_hunter_get_up_f2.c, the
- * actions in gamma_hunter_steps_f1.c and gamma_hunter_move_f2.c. */
+ * Actions 3 and 4 and their first steps are here. File 2 checks HP before dispatching either action;
+ * File 1 checks it in the individual steps. */
 
 #include "common.h"
 #include "ver.h"
@@ -112,6 +112,101 @@ void GammaHunter_SwipeStep(Thing *t) {
         }
         break;
     }
+}
+
+/* Action 3, being hurt: sets bit 0x10 of its enemy set's dead byte (meaning not known) and runs the hurt step it is
+   in.
+   Both games. */
+void GammaHunter_Hurt(Thing *t) {
+#ifdef VERSION_F2
+    if (t->hp <= 0) {
+        t->noHitTimer = 0xFF;
+    }
+#endif
+    gEnemySetsDead[t->set * 0x60] |= 0x10;
+    jtbl_006D62A0[t->act[1]](t);
+}
+
+/* Action 3, step 0: flinches with one of two motions (a different pair in water), then chooses its next action.
+   Both games. */
+void GammaHunter_Flinch(Thing *t) {
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        if (t->inWater != 0) {
+            GammaHunter_PlayMotion(t, (t->act[3] & 1) + 0x1F, 0.0f);
+        } else {
+            GammaHunter_PlayMotion(t, (t->act[3] & 1) + 0x1D, 0.0f);
+        }
+        break;
+    case 1:
+        if (tick_actor_animation_tracks_candidate(t, 1.0f) > 0) {
+            GammaHunter_ChooseAction(t);
+        }
+        break;
+    }
+}
+
+/* Action 4, being down: runs the step the downed gamma hunter is in.
+   Both games. */
+void GammaHunter_Down(Thing *t) {
+#ifdef VERSION_F2
+    if (t->hp <= 0) {
+        t->noHitTimer = 0xFF;
+    }
+#endif
+    jtbl_006D62B0[t->act[1]](t);
+}
+
+/* Action 4, step 0: lies on the ground until its wait ends and then gets up (action 4, step 1).
+   In File 1 a negative starting timer makes it wait for the enemy set to restart instead.
+   Both games. */
+void GammaHunter_LieDownStep(Thing *t) {
+    t->enemyFlags |= 0x201;
+    t->moveFlags |= 4;
+#ifdef VERSION_F1
+    if (t->hp <= 0) {
+        t->noHitTimer = 0xFF;
+    }
+#endif
+    switch (t->act[2]) {
+    case 0:
+        t->act[2]++;
+        if (t->motion == 0x25 || t->motion == 0x2A) {
+            t->rot[1] += -0x8000;
+        }
+        GammaHunter_PlayMotion(t, 0x2C, 0.0f);
+        activate_actor_animation_track_banks(t);
+        Enemy_ForgetTargets(t);
+#ifdef VERSION_F1
+        if (t->timer1 < 0) {
+            refresh_actor_control_and_snapshot_current_substate_candidate(t);
+            t->act[2] = 2;
+            t->hp = 0;
+        }
+#endif
+        break;
+    case 1:
+        if (--t->timer1 < 0) {
+            GammaHunter_StartAction(t, 4, 1);
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+#ifdef VERSION_F1
+    case 2:
+        if (gEnemySetTimer[t->set] == 0xFF) {
+            GammaHunter_StartAction(t, 4, 1);
+        }
+        tick_actor_animation_tracks_candidate(t, 1.0f);
+        break;
+#endif
+    case 5:
+        t->act[2] = VER(2, 1);
+        GammaHunter_PlayMotion(t, 0x2C, 0.0f);
+        activate_actor_animation_track_banks(t);
+        break;
+    }
+    GammaHunter_AlignToFloor(t, 0);
 }
 
 /* Action 3, step 1: flinches with one of four motions, chosen by whether it is in water and by the side the hit

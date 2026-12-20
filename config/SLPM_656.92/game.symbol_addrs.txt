@@ -801,3 +801,42 @@ Crow_GlideToSentPose = 0x005B7750; // type:func
 
 // src: BEHAVIOUR takes the motion bank and two frame indices from gEnemyMotionTables and starts every layer
 Enemy_StartMotionLayers = 0x0057CB50; // type:func
+// The jump through each action table ends its dispatcher. The first handler follows it.
+// src: BEHAVIOUR jtbl_006D62A0[0] tests the water flag and selects a hit motion from the low bit of act[3].
+GammaHunter_Flinch = 0x00580BC0; // type:func
+// src: BEHAVIOUR jtbl_006D62B0[0] sets the downed flags and runs the lie-down motion.
+GammaHunter_LieDownStep = 0x005813D0; // type:func
+// src: BEHAVIOUR jtbl_006DECD0[0] makes the character visible, advances act[0] and calls Char_RunKindStep.
+Char_ActAppear = 0x006407F0; // type:func
+// src: BEHAVIOUR jtbl_006DED10[0] sets the standing flags and checks for motion and condition changes.
+Char_StepStand = 0x006408A0; // type:func
+
+// The shared character dispatchers index these tables with act[0] and act[1].
+jtbl_006DECD0 = 0x0071FB80;
+jtbl_006DED10 = 0x0071FBC0;
+
+// The gamma hunter's attack offsets in the same order as its action 2 handlers.
+D_006D6310 = 0x00718510;
+D_006D6320 = 0x00718520;
+D_006D6330 = 0x00718530;
+D_006D6340 = 0x00718540;
+// The root-motion scales and the water checks after them.
+D_006D6360 = 0x00718560;
+D_006D6390 = 0x00718590;
+D_006D63A0 = 0x007185A0;
+D_006D63B0 = 0x007185B0;
+
+// Scissortail's two lists of cardinal probe endpoints and the pitch check.
+D_006DE730 = 0x0071F790;
+D_006DE760 = 0x0071F7C0;
+D_006DE790 = 0x0071F7F0;
+
+// src: BEHAVIOUR selects a motion from D_00728F40 by condition and returns to standing for motion 0x2050
+Char_PlayConditionMotion = 0x0064CA50; // type:func
+
+// src: BEHAVIOUR actions 3 and 4 set noHitTimer on death before dispatching the hurt and down steps
+GammaHunter_Hurt = 0x00580B60; // type:func
+// src: BEHAVIOUR the down action runs the step in act[1] from the nine handlers starting with GammaHunter_LieDownStep
+GammaHunter_Down = 0x005813A0; // type:func
+jtbl_006D62A0 = 0x007184A0;
+jtbl_006D62B0 = 0x007184B0;
