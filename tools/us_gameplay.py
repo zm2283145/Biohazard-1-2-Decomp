@@ -888,10 +888,15 @@ def retail_evidence(game, overlay, load, size, uses, us_main=None, us_more=None)
     # the same value as the Japanese original. Only words that are not zero count.
     for name, seen in uses.items():
         base_name, sep, _ = name.partition("__")
-        if not sep or len(seen) != 1 or not re.fullmatch(r"D_[0-9A-F]{6,8}", base_name):
+        if not sep or len(seen) != 1:
             continue
         (target, _), = seen.items()
-        value = literal(base_name, 4)
+        if re.fullmatch(r"D_[0-9A-F]{6,8}", base_name):
+            value = literal(base_name, 4)
+        elif (addr := symbols.get(base_name)) is not None and vram <= addr <= vram + length - 4:
+            value = main[offset + addr - vram:offset + addr - vram + 4]
+        else:
+            continue
         u = target - load
         if len(value) == 4 and value != bytes(4) and 64 + size <= u <= len(overlay) - 4 \
                 and overlay[u:u + 4] == value:
