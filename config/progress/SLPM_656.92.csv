@@ -8886,8 +8886,8 @@ game,service_room_entity_owner_changes_and_flush_queued_payloads,0x6607e0,516,dr
 game,reset_room_entity_payload_and_owner_change_queue_counts,0x6609f0,20,shared,src/game/player/player_2.c,False,False,True
 game,find_entity_registry_index_matching_kind,0x660a10,128,shared,src/game/player/player_4.c,False,False,True
 game,enqueue_four_byte_entity_payload_for_matching_registry_owner,0x660a90,144,shared,src/game/player/player_4.c,False,False,True
-game,func_0064FC00,0x660b20,168,shared,src/game/player/player_4.c,False,False,True
-game,parse_type_zero_single,0x660bd0,152,draft,src/game/player/player_4.c,False,True,True
+game,RoomMark_ApplyUpdate,0x660b20,168,shared,src/game/player/player_4.c,False,False,True
+game,RoomMark_ReadMessage,0x660bd0,152,shared,src/game/player/player_4.c,False,False,True
 game,test_registry_entity_owned_by_current_local_actor,0x660c70,120,shared,src/game/player/player_4.c,False,False,True
 game,invalidate_registry_owner,0x660cf0,80,shared,src/game/player/player_4.c,False,False,True
 game,publish_changed_local_actor_action,0x660d40,308,shared,src/game/player/player_4.c,False,False,True

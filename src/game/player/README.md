@@ -61,6 +61,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 |---|---|
 | `Eff_StepParentDelayedUvGrid` | Caches a follow effect's parent position and steps its 2x4 UV grid every two frames after a 22-frame delay |
 
+### [ground_vectors.c](ground_vectors.c)
+
 ### [npc_dispatch_command_step.c](npc_dispatch_command_step.c)
 
 | Function | What it does |
@@ -402,7 +404,8 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `derive_entity_registry_owner` | Returns the owner of a room entity (its room's first owner plus 1), 0xFF when it has none, or 0 for unknown types |
 | `find_entity_registry_index_matching_kind` | The mark (type, id) of a player (-1: none), or -1 |
 | `enqueue_four_byte_entity_payload_for_matching_registry_owner` | Queues a 5-byte message about that mark: its index and b[0..3] |
-| `func_0064FC00` | One mark's state from a message: kind 0 the four state bytes, kind 1 (unless is_session_up) unk3 |
+| `RoomMark_ApplyUpdate` | One mark's state from a message: kind 0 the four state bytes, kind 1 (unless is_session_up) unk3 |
+| `RoomMark_ReadMessage` | A mark-state message: kind 0 carries one mark, otherwise pairs of (id, byte) fill the rest |
 | `test_registry_entity_owned_by_current_local_actor` | Whether (type, id) is marked by us (unk3: the player + 1) |
 | `invalidate_registry_owner` | Player's marks lose their owner (0xFF) when it leaves |
 | `publish_changed_local_actor_action` | Once a frame: tells (serialize_actor_state_message_candidate) when our character's effects change |
@@ -412,7 +415,7 @@ Drafts that do not match the game yet: `choose_phase_three_or_four_from_scripted
 | `pack_actor_transition_selector_message_and_update_local_record_mirror_candidate` | Sends an NPC's state (kinds 0-7) to the other players, keeping its D_3614F0 record up to date |
 | `apply_auxiliary_actor_descriptor` | Receives an NPC's state message (pack_actor_transition_selector_message_and_update_local_record_mirror_candidate's kinds) into its D_3614F0 record and the NPC |
 
-Drafts that do not match the game yet: `service_room_entity_owner_changes_and_flush_queued_payloads`, `parse_type_zero_single`.
+Drafts that do not match the game yet: `service_room_entity_owner_changes_and_flush_queued_payloads`.
 
 ### [player_5.c](player_5.c)
 

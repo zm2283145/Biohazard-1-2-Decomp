@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,697 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,696 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -713,7 +713,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_007017F0` | `game` 007017F0 | 29 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by func\_00700430, func\_00700D00. Calls Thing\_IsInView |
 | `func_007079F0` | `game` 007079F0 | 29 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Called by func\_007062D0, func\_00706EC0. Calls Thing\_IsInView |
 | `func_00705B40` | `game` 00705B40 | 35 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by func\_007056D0. Calls Char\_IsOutOfGame |
-| `parse_type_zero_single` | `game` 00660BD0 | 38 | [draft](../../src/game/player/player_4.c#L1043) | A mark-state message: kind 0 carries one mark, otherwise pairs of (id, byte) fill the rest |
 | `func_006FFC20` | `game` 006FFC20 | 38 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Called by func\_006FF7F0. Calls Char\_IsOutOfGame |
 | `func_00705AA0` | `game` 00705AA0 | 38 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by func\_007056D0, func\_00705BD0. Calls Char\_IsOutOfGame |
 | `func_0055FC40` | `game` 0055FC40 | 39 | [player_3.c](../../src/game/player/player_3.c) | Nothing known yet |
@@ -837,7 +836,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0060ED50` | `game` 0060ED50 | 105 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
 | `func_006E8950` | `game` 006E8950 | 105 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate. Calls encode\_float\_xyz, append\_low\_order\_integer\_bits, Enemy\_PackInterest |
 | `f2_func_00621BA0` | `game` 00621BA0 | 106 | [step_check_chains.c](../../src/game/player/movement/step_check_chains.c) | Calls Char\_CheckNothingAfterCondition, Char\_CheckObstacle, check\_action\_button\_for\_local\_player |
-| `request_or_release_timed_claim_slot_using_local_session_owner` | `game` 0065F600 | 106 | [the other game's C](../../src/game/player/player_4.c#L591) | Takes or releases a timed claim slot for this player and, in an online session, sends the change to the others |
+| `request_or_release_timed_claim_slot_using_local_session_owner` | `game` 0065F600 | 106 | [the other game's C](../../src/game/player/player_4.c#L590) | Takes or releases a timed claim slot for this player and, in an online session, sends the change to the others |
 | `func_00711040` | `game` 00711040 | 106 | [player_39_f2.c](../../src/game/player/player_39_f2.c) | Calls Actor\_QueueReaction, request\_or\_release\_timed\_claim\_slot\_using\_local\_session\_owner, classify\_timed\_claim\_slot\_against\_local |
 | `func_0065A100` | `game` 0065A100 | 107 | [player_26_f2.c](../../src/game/player/player_26_f2.c) | Called by func\_00656530. Calls test\_actor\_and\_related\_flag176\_bit\_zero\_candidate, test\_actor\_inactive\_flagged\_or\_selected\_action\_one\_response\_states\_candidate |
 | `func_0070BB10` | `game` 0070BB10 | 108 | [player_28_f2.c](../../src/game/player/player_28_f2.c) | Calls Enemy\_UpdateRouteGoal, Thing\_PickTarget, S16\_ClampAbs |
@@ -902,7 +901,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_006E8B00` | `game` 006E8B00 | 128 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, read\_low\_order\_integer\_bits, EnemySet\_FindThing |
 | `func_006E90D0` | `game` 006E90D0 | 128 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by construct\_actor\_state\_message\_by\_opcode\_and\_update\_snapshot\_candidate. Calls encode\_float\_xyz, append\_low\_order\_integer\_bits, EnemySet\_ClearFollowFlag |
 | `func_00607FA0` | `game` 00607FA0 | 129 | [push_and_scripted.c](../../src/game/player/push_and_scripted/push_and_scripted.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, Char\_StartMotion |
-| `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 006607E0 | 129 | [draft](../../src/game/player/player_4.c#L920) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
+| `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 006607E0 | 129 | [draft](../../src/game/player/player_4.c#L919) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
 | `func_00556BE0` | `game` 00556BE0 | 131 | [player_f2.c](../../src/game/player/player_f2.c) | Called by func\_00554C20. Calls Char\_CheckZonesAndIdle, apply\_ordered\_action\_two\_control\_resource\_target\_and\_repeat\_timing\_policy |
 | `func_0055BCC0` | `game` 0055BCC0 | 131 | [player_f2.c](../../src/game/player/player_f2.c) | Calls Char\_SaveStart, reduce\_actor\_cdd\_low\_seven\_bit\_metric\_preserving\_high\_bit\_candidate |
 | `func_00659C90` | `game` 00659C90 | 131 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Called by func\_006541C0 |
@@ -1137,7 +1136,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0064D5C0` | `game` 0064D5C0 | 351 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Calls Char\_GetHeldWeaponKind, Char\_TakeMotionChange, Char\_SaveStart |
 | `Coll_SphereCapsule` | `game` 005F7070 | 353 | [draft](../../src/game/player/player.c#L1216) | Whether a sphere at p of radius r touches capsule c; if so out is where p is pushed out to (c's radius from its axis, or from the end it is past) |
 | `func_0060B880` | `game` 0060B880 | 353 | [push_and_scripted_f2.c](../../src/game/player/push_and_scripted/push_and_scripted_f2.c) | Calls Char\_TakeMotionChange, Char\_SaveStart, or\_primary\_animation\_track\_flags\_82 |
-| `pack_actor_transition_selector_message_and_update_local_record_mirror_candidate` | `game` 00663D10 | 356 | [the other game's C](../../src/game/player/player_4.c#L1182) | Sends an NPC's state (kinds 0-7) to the other players, keeping its D\_3614F0 record up to date |
+| `pack_actor_transition_selector_message_and_update_local_record_mirror_candidate` | `game` 00663D10 | 356 | [the other game's C](../../src/game/player/player_4.c#L1180) | Sends an NPC's state (kinds 0-7) to the other players, keeping its D\_3614F0 record up to date |
 | `func_006F45C0` | `game` 006F45C0 | 364 | [player_21_f2.c](../../src/game/player/player_21_f2.c) | Calls activate\_actor\_animation\_track\_banks, flGetHierarchySI, Nav\_NeighbourToward |
 | `func_005D4860` | `game` 005D4860 | 372 | [action_step_starts.c](../../src/game/player/commands/action_step_starts.c) | Calls EvFlag\_PutAsOurs, conditionally\_encode\_actor\_action\_and\_flush\_changed\_record\_candidate, func\_005D98B0 |
 | `func_00702C10` | `game` 00702C10 | 373 | [player_36_f2.c](../../src/game/player/player_36_f2.c) | Called by func\_00701BF0. Calls Char\_FindFloor, Thing\_RotateVector |

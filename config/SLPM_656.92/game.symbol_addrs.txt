@@ -840,3 +840,15 @@ GammaHunter_Hurt = 0x00580B60; // type:func
 GammaHunter_Down = 0x005813A0; // type:func
 jtbl_006D62A0 = 0x007184A0;
 jtbl_006D62B0 = 0x007184B0;
+
+// The dog's two attack offsets and the four waits selected by the low two bits.
+D_006DA978 = 0x0071C638;
+D_006DA988 = 0x0071C648;
+D_006DA9A0 = 0x0071C660;
+
+// The giant spider's four wall probes and its two floor samples.
+// File 2 uses the same wall probes but samples closer to the spider.
+D_006FD190 = 0x0073E100;
+D_006FD1C0 = 0x0073E130;
+D_006FD1F0 = 0x0073E160;
+D_006FD200 = 0x0073E170;

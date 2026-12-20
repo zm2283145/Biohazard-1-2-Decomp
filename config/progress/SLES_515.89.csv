@@ -2742,8 +2742,8 @@ address,size,name,source
 0x638d00,32,,
 0x638d20,128,find_entity_registry_index_matching_kind,src/game/player/player_4.c
 0x638da0,144,enqueue_four_byte_entity_payload_for_matching_registry_owner,src/game/player/player_4.c
-0x638e30,168,func_0064FC00,src/game/player/player_4.c
-0x638ee0,160,,
+0x638e30,168,RoomMark_ApplyUpdate,src/game/player/player_4.c
+0x638ee0,152,RoomMark_ReadMessage,src/game/player/player_4.c
 0x638f80,120,test_registry_entity_owned_by_current_local_actor,src/game/player/player_4.c
 0x639000,80,invalidate_registry_owner,src/game/player/player_4.c
 0x639050,320,,

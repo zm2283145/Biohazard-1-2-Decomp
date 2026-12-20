@@ -2810,8 +2810,8 @@ game	0064F8C0	129	service_room_entity_owner_changes_and_flush_queued_payloads	le
 game	0064FAD0	5	reset_room_entity_payload_and_owner_change_queue_counts	C	
 game	0064FAF0	32	find_entity_registry_index_matching_kind	C	
 game	0064FB70	36	enqueue_four_byte_entity_payload_for_matching_registry_owner	C	64FAF0
-game	0064FC00	42	func_0064FC00	C	
-game	0064FCB0	38	parse_type_zero_single	left	64FC00
+game	0064FC00	42	RoomMark_ApplyUpdate	C	
+game	0064FCB0	38	RoomMark_ReadMessage	C	64FC00
 game	0064FD50	30	test_registry_entity_owned_by_current_local_actor	C	
 game	0064FDD0	20	invalidate_registry_owner	C	
 game	0064FE20	79	publish_changed_local_actor_action	C	64C620

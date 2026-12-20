@@ -269,7 +269,6 @@ s32 dispatch_optional_pair_handler_candidate_0058A9E0(EnemySetRoom *e, Mark *m, 
 s32 dispatch_scene_record_operation(EnemySetRoom *e, Mark *m, u8 a, s32 b);
 void route_auxiliary_descriptor_room_and_parameter_type_eight_message(ThingRec *t, u8 a, u8 b);
 void route_auxiliary_descriptor_position(ThingRec *t);
-void parse_type_zero_single(s32 unused, u8 *msg);
 void func_1AF000(s32 type, void *msg, s32 a, s32 b);
 void Char_StartPush(Npc *n, Vec3 *to, s32 a);
 void show_item_notice_lines(u16 a, u8 b, u8 c);
@@ -1023,7 +1022,7 @@ void enqueue_four_byte_entity_payload_for_matching_registry_owner(s32 type, s32 
 
 /* One mark's state from a message: kind 0 the four state bytes, kind 1 (unless is_session_up) unk3.
    Both games. */
-void func_0064FC00(u8 id, u8 *data, u8 a, u8 kind) {
+void RoomMark_ApplyUpdate(u8 id, u8 *data, u8 sender, u8 kind) {
     s32 r = is_session_up();
     Mark *m = (Mark *)((u8 *)&((Mark *)D_0070F8B0)[id & 0x3F] + 0x148);
 
@@ -1039,23 +1038,22 @@ void func_0064FC00(u8 id, u8 *data, u8 a, u8 kind) {
 
 /* A mark-state message: kind 0 carries one mark, otherwise pairs of (id, byte) fill the rest.
    Both games. */
-#ifdef NON_MATCHING   /* p = msg + 4 computed from s3, not a1 */
-void parse_type_zero_single(s32 unused, u8 *msg) {
-    u8 *p = msg + 4;
+void RoomMark_ReadMessage(u8 channel, void *data, s32 unused) {
+    u8 *msg = (u8 *)data;
+    u8 *entry = (u8 *)data + 4;
     s32 i;
     s32 n;
 
     if (msg[0] == 0) {
-        func_0064FC00(p[0], p + 1, msg[2], msg[0]);
+        RoomMark_ApplyUpdate(entry[0], entry + 1, msg[2], msg[0]);
         return;
     }
     n = (u32)(msg[1] - 4) >> 1;
     for (i = 0; i < n; i++) {
-        func_0064FC00(p[0], p + 1, msg[2], msg[0]);
-        p += 2;
+        RoomMark_ApplyUpdate(entry[0], entry + 1, msg[2], msg[0]);
+        entry += 2;
     }
 }
-#endif
 
 /* Whether (type, id) is marked by us (unk3: the player + 1).
    Both games. */

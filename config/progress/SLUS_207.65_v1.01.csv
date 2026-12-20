@@ -2791,8 +2791,8 @@ address,size,name,source
 0x681690,32,,
 0x6816b0,128,find_entity_registry_index_matching_kind,src/game/player/player_4.c
 0x681730,144,enqueue_four_byte_entity_payload_for_matching_registry_owner,src/game/player/player_4.c
-0x6817c0,168,func_0064FC00,src/game/player/player_4.c
-0x681870,160,,
+0x6817c0,168,RoomMark_ApplyUpdate,src/game/player/player_4.c
+0x681870,152,RoomMark_ReadMessage,src/game/player/player_4.c
 0x681910,120,test_registry_entity_owned_by_current_local_actor,src/game/player/player_4.c
 0x681990,80,invalidate_registry_owner,src/game/player/player_4.c
 0x6819e0,320,,

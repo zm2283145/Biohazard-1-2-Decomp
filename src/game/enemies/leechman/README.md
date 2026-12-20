@@ -8,6 +8,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 ## Files here
 
+### [action_offsets_f1.c](action_offsets_f1.c)
+
+**File 1 only.**
+
 ### [leechman.c](leechman.c)
 
 | Function | What it does |
@@ -138,6 +142,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Leechman_GetSpawnPoint` | Copies one of the room's points where a leechman can come out; returns 1, or 0 when the room has no such point |
 | `Leechman_TrackFlaggedPlayers` | Notes, one bit per player, which active players are in the state the leechman reacts to, and which one entered it last |
 | `Leechman_UpdatePulses` | Counts two repeating timers down and publishes each as a fraction of its period |
+
+### [room_points_f1.c](room_points_f1.c)
+
+**File 1 only.**
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

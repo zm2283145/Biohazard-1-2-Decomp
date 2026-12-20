@@ -1789,8 +1789,10 @@ service_room_entity_owner_changes_and_flush_queued_payloads = 0x006607E0; // typ
 reset_room_entity_payload_and_owner_change_queue_counts = 0x006609F0; // type:func
 find_entity_registry_index_matching_kind = 0x00660A10; // type:func guess
 enqueue_four_byte_entity_payload_for_matching_registry_owner = 0x00660A90; // type:func
-func_0064FC00 = 0x00660B20; // type:func
-parse_type_zero_single = 0x00660BD0; // type:func guess
+// src: BEHAVIOUR applies four state bytes or one owner byte to the mark indexed by the low six bits
+RoomMark_ApplyUpdate = 0x00660B20; // type:func
+// src: BEHAVIOUR reads one mark for kind zero, otherwise pairs of mark indices and state bytes
+RoomMark_ReadMessage = 0x00660BD0; // type:func
 test_registry_entity_owned_by_current_local_actor = 0x00660C70; // type:func
 invalidate_registry_owner = 0x00660CF0; // type:func guess
 publish_changed_local_actor_action = 0x00660D40; // type:func guess

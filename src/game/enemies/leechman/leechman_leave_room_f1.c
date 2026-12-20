@@ -50,7 +50,7 @@ s32 Leechman_IsRoomClosed(u8 a, u16 room);
 typedef struct {
     s16 v[8];
 } Delays8;
-extern Delays8 D_006D7020;
+Delays8 D_006D7020 = { { 1, 1, 1, 1, 1, 1, 2, 2 } };
 s16 sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate(Thing *t, u8 p);
 void Leechman_RollTurnSide(Thing *t);
 

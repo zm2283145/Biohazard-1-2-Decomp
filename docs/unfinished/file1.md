@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-747 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+746 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -360,7 +360,6 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `parse_type_zero_single` | `game` 0064FCB0 | 38 | [draft](../../src/game/player/player_4.c#L1043) | A mark-state message: kind 0 carries one mark, otherwise pairs of (id, byte) fill the rest |
 | `admit_resource_disassociation_action_and_clear_matching_current_equipment_candidate` | `game` 00637740 | 52 | [draft](../../src/game/player/player_11.c#L138) | Its name says: admit resource disassociation action and clear matching current equipment |
 | `advance_actor_motion_with_temporary_node_track_ids_candidate` | `game` 005A1AD0 | 59 | [draft](../../src/game/player/player_25_f1.c#L263) | Its name says: advance actor motion with temporary node track ids |
 | `is_motion_resource_node_layout_compatible_candidate` | `game` 005A1550 | 74 | [draft](../../src/game/player/player_25_f1.c#L229) | Its name says: is motion resource node layout compatible |
@@ -379,7 +378,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `Char_DoZoneAction` | `game` 0061D7A0 | 126 | [draft](../../src/game/player/movement/action_checks.c#L416) | Does the action of a door or zone the character asked for (doorPending, doorAction): starts the step that D\_006DD9B0 gives for it (while a status flag is set only some actions are allowed) |
 | `advance_actor_alignment_then_resource_flag_motion_action_candidate` | `game` 006D4AE0 | 126 | [player_f1.c](../../src/game/player/player_f1.c) | Its name says: advance actor alignment then resource flag motion action |
 | `Msg_AttachThing` | `game` 005417C0 | 129 | [player_29_f1.c](../../src/game/player/player_29_f1.c) | Its name says: Msg AttachThing |
-| `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 0064F8C0 | 129 | [draft](../../src/game/player/player_4.c#L920) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
+| `service_room_entity_owner_changes_and_flush_queued_payloads` | `game` 0064F8C0 | 129 | [draft](../../src/game/player/player_4.c#L919) | Once a frame: sends the marks' changes (and the queued 5-byte messages) to the others |
 | `align_states8e_8f` | `game` 005FAD10 | 130 | [draft](../../src/game/player/push_and_scripted/push_and_scripted_3.c#L263) | Walks to the door spot, then plays the motion for the alignment and starts the next state |
 | `tick_camera_oriented_effect_basis_and_child_lifetime` | `game` 00650E30 | 132 | [player_7.c](../../src/game/player/player_7.c) | Its name says: tick camera oriented effect basis and child lifetime |
 | `compose_related_actor_pair_node0d_pose_correction_from_timer_candidate` | `game` 006012C0 | 153 | [push_and_scripted.c](../../src/game/player/push_and_scripted/push_and_scripted.c) | Its name says: compose related actor pair node0d pose correction from timer |

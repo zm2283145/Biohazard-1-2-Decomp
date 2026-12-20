@@ -4674,8 +4674,10 @@ reset_room_entity_payload_and_owner_change_queue_counts = 0x0064FAD0; // type:fu
 find_entity_registry_index_matching_kind = 0x0064FAF0; // type:func guess
 // src: COMMUNITY unverified community label (high)
 enqueue_four_byte_entity_payload_for_matching_registry_owner = 0x0064FB70; // type:func
-// src: COMMUNITY unverified community label (high)
-parse_type_zero_single = 0x0064FCB0; // type:func guess
+// src: BEHAVIOUR applies four state bytes or one owner byte to the mark indexed by the low six bits
+RoomMark_ApplyUpdate = 0x0064FC00; // type:func
+// src: BEHAVIOUR reads one mark for kind zero, otherwise pairs of mark indices and state bytes
+RoomMark_ReadMessage = 0x0064FCB0; // type:func
 // src: COMMUNITY unverified community label (high)
 test_registry_entity_owned_by_current_local_actor = 0x0064FD50; // type:func
 // src: COMMUNITY unverified community label (high)

@@ -1187,7 +1187,7 @@ void Net_RecvFlagMsg(u8 *m, s32 from);
 void ignore_channel6_roster_message(u8 a, u8 *p);
 void set_actor_room_object_reply_code(u8 a, u8 b, u8 c);
 void func_00821B10(s32 player, s32 room, s32 gone);
-void parse_type_zero_single(u8 n, u8 *m, s32 a);
+void RoomMark_ReadMessage(u8 channel, void *data, s32 unused);
 void decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate(s32 n, u8 *m, s32 a);
 void apply_auxiliary_actor_descriptor(u8 *m, s32 a);
 
@@ -1302,7 +1302,7 @@ void dispatch_single_gameplay_message(s32 n, u8 *m) {
         break;
     case 8:
         if ((u8)from & 0x80) {
-            parse_type_zero_single(n, m, 0);
+            RoomMark_ReadMessage(n, m, 0);
         } else if (gGame.unkA6 == 0) {
             decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate(n, m, 0);
         }

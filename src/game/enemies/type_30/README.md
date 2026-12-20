@@ -29,6 +29,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Type30_LeapAtTarget` | Action 2, step 0: leaps toward its target, attaches in mid-air when a target bone slot opens, or lands into action 1 step 4 |
 | `Type30_FallFromTarget` | Action 3, step 2: falls backward from the held partner to the floor with motion 13, then enters action 4 at step 0 or step 3 by health |
 
+### [flight_offsets.c](flight_offsets.c)
+
 ### [step_tables_f1.c](step_tables_f1.c)
 
 **File 1 only.**

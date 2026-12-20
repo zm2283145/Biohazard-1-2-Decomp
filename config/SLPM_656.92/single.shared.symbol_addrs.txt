@@ -517,7 +517,8 @@ acquire_char6_extra_item = 0x007E5020; // type:func guess
 D_0083B0C0 = 0x007F2540;
 decode_inbound_actor_snapshot_events_and_apply_resolved_entity_updates_candidate = 0x006E84A0; // type:func
 set_actor_room_object_reply_code = 0x0065F590; // type:func guess
-parse_type_zero_single = 0x00660BD0; // type:func guess
+// src: BEHAVIOUR reads one mark for kind zero, otherwise pairs of mark indices and state bytes
+RoomMark_ReadMessage = 0x00660BD0; // type:func
 apply_auxiliary_actor_descriptor = 0x006643E0; // type:func guess
 func_00821950 = 0x007D3980; // type:func
 // src: BEHAVIOUR its body is empty; its only caller is channel 6, kind 1, in state 7

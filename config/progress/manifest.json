@@ -1,5 +1,5 @@
 {
-  "inputs": "b32a8ae1115346e0ac174e66e1440ec5fb7417043072e68940e2c1a91165bbac",
+  "inputs": "c034ed82c424f7b1ecc7796d3e0375535af512e62eb1baa0021009d4418897f9",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "5d69550e1c0565523a939196e2bfcc3c764874df57a0bc1ca63f45282c599b9e",
-    "audit": "ac7aaae68c60ec381d0cbaf73f83b3674a51514ec02eff607fa5b127cc3ee8b0",
+    "report": "b998e6548df3c40b4b8f14be52594ac8b4651ec2899716fc55fe3b4a7294150d",
+    "audit": "db2b0f6431a021789981041f5db90a89e8295017a6e6b3ab8640630e7810b2c6",
     "tables": {
       "main": [
         {
@@ -36394,6 +36394,18 @@
           "size": 16
         },
         {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7168528,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7168544,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/gamma_hunter/step_tables_f1.c",
           "section": ".data",
           "address": 7168560,
@@ -36895,6 +36907,42 @@
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7172040,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/action_offsets_f1.c",
+          "section": ".data",
+          "address": 7172056,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/action_offsets_f1.c",
+          "section": ".data",
+          "address": 7172072,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/action_offsets_f1.c",
+          "section": ".data",
+          "address": 7172088,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/action_offsets_f1.c",
+          "section": ".data",
+          "address": 7172104,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/leechman_leave_room_f1.c",
+          "section": ".data",
+          "address": 7172128,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/leechman/action_offsets_f1.c",
+          "section": ".data",
+          "address": 7172144,
           "size": 12
         },
         {
@@ -37954,6 +38002,30 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/dog/action_offsets.c",
+          "section": ".data",
+          "address": 7186808,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/dog/action_offsets.c",
+          "section": ".data",
+          "address": 7186824,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/dog/action_offsets.c",
+          "section": ".data",
+          "address": 7186848,
+          "size": 16
+        },
+        {
+          "source": "src/game/enemies/dog/action_offsets.c",
+          "section": ".data",
+          "address": 7186864,
+          "size": 12
+        },
+        {
           "source": "src/game/enemy_motion_tables_f1.c",
           "section": ".data",
           "address": 7186896,
@@ -38005,6 +38077,72 @@
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7187776,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187792,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187808,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187824,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187840,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187856,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187872,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187888,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187904,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187920,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187936,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7187952,
           "size": 12
         },
         {
@@ -38209,6 +38347,66 @@
           "source": "src/game/enemies/knockback_pairs_f1.c",
           "section": ".data",
           "address": 7191704,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f1.c",
+          "section": ".data",
+          "address": 7191728,
+          "size": 36
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f1.c",
+          "section": ".data",
+          "address": 7191768,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f1.c",
+          "section": ".data",
+          "address": 7191792,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f1.c",
+          "section": ".data",
+          "address": 7191840,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f1.c",
+          "section": ".data",
+          "address": 7191888,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/goal_vectors.c",
+          "section": ".data",
+          "address": 7191904,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/goal_vectors.c",
+          "section": ".data",
+          "address": 7191920,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f1.c",
+          "section": ".data",
+          "address": 7191936,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f1.c",
+          "section": ".data",
+          "address": 7191952,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/goal_vectors.c",
+          "section": ".data",
+          "address": 7191968,
           "size": 12
         },
         {
@@ -38954,6 +39152,30 @@
           "section": ".data",
           "address": 7203856,
           "size": 24
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7203880,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7203896,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7203912,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7203928,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f1.c",
@@ -40528,10 +40750,40 @@
           "size": 20
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230504,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f1.c",
           "section": ".data",
           "address": 7230528,
           "size": 32
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230560,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230576,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230592,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230608,
+          "size": 12
         },
         {
           "source": "src/game/enemies/zombie/substeps_f1.c",
@@ -40540,10 +40792,34 @@
           "size": 32
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230656,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230672,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230688,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f1.c",
           "section": ".data",
           "address": 7230704,
           "size": 24
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230728,
+          "size": 12
         },
         {
           "source": "src/game/enemies/zombie/substeps_f1.c",
@@ -40582,6 +40858,12 @@
           "size": 24
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7230872,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f1.c",
           "section": ".data",
           "address": 7230896,
@@ -40612,6 +40894,24 @@
           "size": 24
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7231056,
+          "size": 32
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets.c",
+          "section": ".data",
+          "address": 7231088,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets.c",
+          "section": ".data",
+          "address": 7231104,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f1.c",
           "section": ".data",
           "address": 7231120,
@@ -40628,6 +40928,12 @@
           "section": ".data",
           "address": 7231184,
           "size": 16
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f1.c",
+          "section": ".data",
+          "address": 7231200,
+          "size": 32
         },
         {
           "source": "src/game/enemies/zombie/substeps_f1.c",
@@ -41294,6 +41600,18 @@
           "section": ".data",
           "address": 7258016,
           "size": 296
+        },
+        {
+          "source": "src/game/rooms/lights/directions.c",
+          "section": ".data",
+          "address": 7258312,
+          "size": 12
+        },
+        {
+          "source": "src/game/rooms/lights/directions.c",
+          "section": ".data",
+          "address": 7258328,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_table_data_f1.c",
@@ -42871,67 +43189,145 @@
           "source": "src/game/enemy_motion_tables_f1.c",
           "section": ".data",
           "address": 7322656,
-          "size": 480
+          "size": 456
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323112,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323136,
-          "size": 96
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323160,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323176,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323192,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323208,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323232,
-          "size": 64
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323272,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323296,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323328,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323360,
-          "size": 48
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323384,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323408,
-          "size": 64
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323448,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323472,
-          "size": 32
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323504,
-          "size": 48
+          "size": 24
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323528,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323552,
-          "size": 48
+          "size": 36
         },
         {
-          "source": "src/menus/in_game/game_table_data_f1.c",
+          "source": "src/game/enemies/leechman/room_points_f1.c",
           "section": ".data",
           "address": 7323600,
-          "size": 64
+          "size": 24
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323624,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323640,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323664,
+          "size": 33
+        },
+        {
+          "source": "src/game/enemies/leechman/room_points_f1.c",
+          "section": ".data",
+          "address": 7323712,
+          "size": 132
         },
         {
           "source": "src/menus/in_game/game_const_tables_f1.c",
@@ -42992,6 +43388,24 @@
           "section": ".data",
           "address": 7324176,
           "size": 44
+        },
+        {
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
+          "section": ".data",
+          "address": 7324224,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
+          "section": ".data",
+          "address": 7324240,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
+          "section": ".data",
+          "address": 7324288,
+          "size": 12
         },
         {
           "source": "src/game/enemies/giant_bee/surface_vectors.c",
@@ -43171,6 +43585,36 @@
           "source": "src/game/enemies/giant_spider/surface_vectors.c",
           "section": ".data",
           "address": 7328104,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7328120,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7328144,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7328192,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7328240,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7328256,
           "size": 12
         },
         {
@@ -79507,8 +79951,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "d58634a57d6de66644474ffea13d2dbe7c67a78875a0f91efb2353472366d3ad",
-    "audit": "aa65ad618b5852215972fc5beac7bc92fae956e60d1b366ee0294987f708be74",
+    "report": "738919df52960c30d94047f6352e39babba97a0a944c0759474bb1b3623c21ab",
+    "audit": "16f63eeed1eb20dfbaad36e864c2c94370906022a43c81213f7b575d2cc6d419",
     "tables": {
       "main": [
         {
@@ -125082,6 +125526,18 @@
           "size": 16
         },
         {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7439104,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7439120,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/gamma_hunter/step_tables_f2.c",
           "section": ".data",
           "address": 7439424,
@@ -126570,6 +127026,24 @@
           "size": 12
         },
         {
+          "source": "src/game/enemies/dog/action_offsets.c",
+          "section": ".data",
+          "address": 7456312,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/dog/action_offsets.c",
+          "section": ".data",
+          "address": 7456328,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/dog/action_offsets.c",
+          "section": ".data",
+          "address": 7456352,
+          "size": 16
+        },
+        {
           "source": "src/game/enemy_motion_tables_f2.c",
           "section": ".data",
           "address": 7456560,
@@ -126621,6 +127095,72 @@
           "source": "src/game/enemies/knockback_pairs_f2.c",
           "section": ".data",
           "address": 7457664,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457680,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457696,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457712,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457728,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457744,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457760,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457776,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457792,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457808,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457824,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/type_30/flight_offsets.c",
+          "section": ".data",
+          "address": 7457840,
           "size": 12
         },
         {
@@ -126879,6 +127419,60 @@
           "source": "src/game/enemies/knockback_pairs_f2.c",
           "section": ".data",
           "address": 7461176,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f2.c",
+          "section": ".data",
+          "address": 7461192,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f2.c",
+          "section": ".data",
+          "address": 7461216,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f2.c",
+          "section": ".data",
+          "address": 7461264,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f2.c",
+          "section": ".data",
+          "address": 7461312,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/goal_vectors.c",
+          "section": ".data",
+          "address": 7461328,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/goal_vectors.c",
+          "section": ".data",
+          "address": 7461344,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f2.c",
+          "section": ".data",
+          "address": 7461360,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/surface_vectors_f2.c",
+          "section": ".data",
+          "address": 7461376,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/licker/goal_vectors.c",
+          "section": ".data",
+          "address": 7461392,
           "size": 12
         },
         {
@@ -127522,6 +128116,30 @@
           "section": ".data",
           "address": 7469776,
           "size": 24
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7469800,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7469816,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7469832,
+          "size": 12
+        },
+        {
+          "source": "src/game/player/ground_vectors.c",
+          "section": ".data",
+          "address": 7469848,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_ptr_tables_f2.c",
@@ -129432,6 +130050,12 @@
           "size": 20
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498312,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f2.c",
           "section": ".data",
           "address": 7498336,
@@ -129444,16 +130068,46 @@
           "size": 16
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498384,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498400,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f2.c",
           "section": ".data",
           "address": 7498416,
           "size": 32
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498448,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498464,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f2.c",
           "section": ".data",
           "address": 7498480,
           "size": 24
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498504,
+          "size": 12
         },
         {
           "source": "src/game/enemies/zombie/substeps_f2.c",
@@ -129492,6 +130146,12 @@
           "size": 24
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498648,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f2.c",
           "section": ".data",
           "address": 7498672,
@@ -129516,6 +130176,18 @@
           "size": 24
         },
         {
+          "source": "src/game/enemies/zombie/step_offsets.c",
+          "section": ".data",
+          "address": 7498840,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets.c",
+          "section": ".data",
+          "address": 7498856,
+          "size": 12
+        },
+        {
           "source": "src/game/enemies/zombie/substeps_f2.c",
           "section": ".data",
           "address": 7498896,
@@ -129532,6 +130204,12 @@
           "section": ".data",
           "address": 7498976,
           "size": 16
+        },
+        {
+          "source": "src/game/enemies/zombie/step_offsets_f2.c",
+          "section": ".data",
+          "address": 7498992,
+          "size": 32
         },
         {
           "source": "src/game/enemies/zombie/substeps_f2.c",
@@ -130252,6 +130930,18 @@
           "section": ".data",
           "address": 7526400,
           "size": 344
+        },
+        {
+          "source": "src/game/rooms/lights/directions.c",
+          "section": ".data",
+          "address": 7526744,
+          "size": 12
+        },
+        {
+          "source": "src/game/rooms/lights/directions.c",
+          "section": ".data",
+          "address": 7526760,
+          "size": 12
         },
         {
           "source": "src/menus/in_game/game_table_data_f2.c",
@@ -131846,6 +132536,24 @@
         {
           "source": "src/game/enemies/giant_bee/surface_vectors.c",
           "section": ".data",
+          "address": 7589136,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
+          "section": ".data",
+          "address": 7589152,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
+          "section": ".data",
+          "address": 7589200,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_bee/surface_vectors.c",
+          "section": ".data",
           "address": 7589216,
           "size": 12
         },
@@ -132003,6 +132711,36 @@
           "source": "src/game/enemies/giant_spider/surface_vectors.c",
           "section": ".data",
           "address": 7594200,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7594216,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7594240,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7594288,
+          "size": 48
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7594336,
+          "size": 12
+        },
+        {
+          "source": "src/game/enemies/giant_spider/surface_vectors.c",
+          "section": ".data",
+          "address": 7594352,
           "size": 12
         },
         {

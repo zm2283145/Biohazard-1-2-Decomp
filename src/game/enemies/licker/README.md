@@ -17,6 +17,8 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `Licker_PitchToSlope` | Pitches rot[0] to match the floor slope ahead while walking on the ground |
 | `Licker_ChooseCloseAttack` | Selects the licker's attack or reposition step from its posture (floor, wall, ceiling), bearing, and vertical gap |
 
+### [goal_vectors.c](goal_vectors.c)
+
 ### [licker.c](licker.c)
 
 | Function | What it does |
@@ -267,6 +269,14 @@ Drafts that do not match the game yet: `Licker_KnockedOffSurfaceStep`.
 **File 1 only.**
 
 ### [step_tables_f2.c](step_tables_f2.c)
+
+**File 2 only.**
+
+### [surface_vectors_f1.c](surface_vectors_f1.c)
+
+**File 1 only.**
+
+### [surface_vectors_f2.c](surface_vectors_f2.c)
 
 **File 2 only.**
 
