@@ -101,7 +101,7 @@ typedef struct {
 
 /* The sub-page numbers of the item screen: current and previous. */
 typedef struct {
-    u8 pad[MENU_US(0x33BE)];
+    u8 pad[MENU_AT(0x33BE)];
     u8 cur;
     u8 prev;
     s8 unk33C0;
@@ -136,7 +136,7 @@ extern u8 *D_0023BFB4;
 
 /* The menu state's members that the text-bank loader fills (see UiScreen). */
 typedef struct {
-    u8 pad0[MENU_US(0x3038)];
+    u8 pad0[MENU_AT(0x3038)];
     u8 unk3038;
     u8 pad3039[0x3078 - 0x3039];
     s16 unk3078;
@@ -528,7 +528,7 @@ void draw_item_icon_entry(s32 unused, s32 x, s32 y, u8 *e, s32 unused2, s32 mode
     s32 n;
 
     if (e[0] != 0) {
-        d = FIELD(e, u8 *, 0x94 + INVCELL_US);
+        d = FIELD(e, u8 *, 0x94 + INVCELL_EXTRA);
         if (d != NULL) {
             id = d[1];
             if (id != 0xFF) {
@@ -799,7 +799,7 @@ void open_found_file(s32 n) {
         flags = p[1];
         from = p[2];
         ((UiTail *)D_0023BFBC)->unk3100 = (u8 *)(p + 3);
-        decode_message_text_range((u8 *)D_0023BFBC + MENU_US(0x3080), base, from, p[3]);
+        decode_message_text_range((u8 *)D_0023BFBC + MENU_AT(0x3080), base, from, p[3]);
         ((UiTail *)D_0023BFBC)->unk307E = flags & 0xFFFF;
         ((UiTail *)D_0023BFBC)->unk3108 = (flags & 0xFFFF0000) >> 16;
         ((UiTail *)D_0023BFBC)->unk3104 = base + len;
@@ -833,7 +833,7 @@ s32 open_file_by_number(s32 n) {
     flags = p[1];
     from = p[2];
     ((UiTail *)D_0023BFBC)->unk3100 = (u8 *)(p + 3);
-    decode_message_text_range((u8 *)D_0023BFBC + MENU_US(0x3080), base, from, p[3]);
+    decode_message_text_range((u8 *)D_0023BFBC + MENU_AT(0x3080), base, from, p[3]);
     ((UiTail *)D_0023BFBC)->unk307E = flags & 0xFFFF;
     ((UiTail *)D_0023BFBC)->unk3108 = (flags & 0xFFFF0000) >> 16;
     ((UiTail *)D_0023BFBC)->unk3104 = base + len;

@@ -8,7 +8,7 @@
 /* The menu page state at D_00720BE0: the step number, the button words and the page turn request. */
 typedef struct {
     u8 step;            /* 0x000 */
-    u8 pad1[MENU_US(0x32C0) - 1];
+    u8 pad1[MENU_AT(0x32C0) - 1];
     u16 pressed;        /* 0x32C0: buttons pressed this frame */
     u16 held;           /* 0x32C2 */
     u16 repeat;         /* 0x32C4: buttons pressed or auto-repeating */
@@ -18,7 +18,7 @@ typedef struct {
 
 /* The list the page scrolls through, reached through D_0023BFBC. */
 typedef struct {
-    u8 pad0[MENU_US(0x3074)];
+    u8 pad0[MENU_AT(0x3074)];
     s8 unk3074;
     s8 unk3075;
     u8 row;             /* 0x3076: the selected row of the visible window (0 to 5) */

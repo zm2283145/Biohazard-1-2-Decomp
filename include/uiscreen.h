@@ -13,7 +13,7 @@ typedef struct InvCell {
     s16 count;          /* 0x04: the quantity */
     u8 pad6[0x48 - 6];
     s32 flags;          /* 0x48: item_shows_count reads them */
-    u8 pad4C[0x98 - 0x4C + INVCELL_US];
+    u8 pad4C[0x98 - 0x4C + INVCELL_EXTRA];
 } InvCell;
 
 /* The in-game menu's state, reached through D_0023BFBC (the game's own code addresses it through $gp). Only the members

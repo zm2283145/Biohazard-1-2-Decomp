@@ -81,7 +81,7 @@ s32 sprintf(char *buf, const char *fmt, ...);
 /* D_00720BE0 as the inventory sees it (pools.c and mapdata.c have the other views): two small tables, then the
    transient message and the frames left to show it. */
 typedef struct {
-    u8 pad0[MENU_US(0x3048)];
+    u8 pad0[MENU_AT(0x3048)];
     u8 a[12];
     s16 b[6];
     u8 pad3060[0x3300 - 0x3060];

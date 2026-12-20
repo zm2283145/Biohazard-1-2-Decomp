@@ -48,7 +48,7 @@ extern u8 gPlayers[0x8800];
 #else
 extern u8 gPlayers[0x8700];
 #endif
-extern u8 D_00720BE0[MENU_US(0x3444)];
+extern u8 D_00720BE0[MENU_AT(0x3444)];
 extern u8 D_00720BF0[];
 extern u8 D_00723D28[];
 extern u8 D_00720890[];
@@ -121,7 +121,7 @@ void draw_ui_sprites(Sprite2 *s, s32 n, u32 color) {
 loop: {
     if (s->kind == 0) {
         d = &D_006FE570[s->id];
-        tex = ((u32 *)D_00720BE0)[d->tex + MENU_US(0x32D4) / 4];
+        tex = ((u32 *)D_00720BE0)[d->tex + MENU_AT(0x32D4) / 4];
         qp = &q;
         if (tex != 0) {
             set_blend_mode(4, 5);
