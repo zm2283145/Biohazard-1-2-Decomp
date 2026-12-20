@@ -56,4 +56,9 @@ void func_006A6FC0(Thing *t);
 void func_006A9040(Thing *t);
 #endif
 
+/* Down. */
+void GiantBee_FadeAwayStep(Thing *t);
+void GiantBee_GetUpStep(Thing *t);
+void GiantBee_Respawn(Thing *t);
+
 #endif

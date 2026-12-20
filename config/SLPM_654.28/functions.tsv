@@ -1316,7 +1316,7 @@ game	005B41C0	56	Crow_StartStepTimers	C	603480 5B4190
 game	005B42A0	162	Crow_TakeHit	C	605D80 603990 6352F0 60F0C0 5AD5B0 635610 5B45C0 5B4530 5777B0 577CA0
 game	005B4530	36	Crow_StartHurt	C	
 game	005B45C0	13	Crow_StartStrongHurt	C	
-game	005B4600	56	Crow_SetMotion	left	578150
+game	005B4600	56	Crow_SetMotion	C	578150
 game	005B46E0	64	Crow_ShowModelParts	C	
 game	005B47E0	4	SetVector	C	
 game	005B47F0	61	Crow_MoveByMotionStep	C	

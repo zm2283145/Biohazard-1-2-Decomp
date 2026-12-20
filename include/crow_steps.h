@@ -65,4 +65,11 @@ void func_005B7020(Thing *t);
 void func_005B71A0(Thing *t);
 #endif
 
+/* Attacking. */
+#ifdef VERSION_F2
+void Crow_AttackStep0(Thing *t);
+void Crow_AttackStep1(Thing *t);
+void func_005B8180(Thing *t);
+#endif
+
 #endif

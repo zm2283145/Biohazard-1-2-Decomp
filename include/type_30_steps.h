@@ -3,6 +3,7 @@
 
 /* The type 30 actions and the steps they dispatch. */
 #include "enemy_step.h"
+#include "enemy_type30.h"
 #ifdef VERSION_F2
 #include "actor_f2.h"
 #include "actor_d_step.h"
@@ -57,5 +58,11 @@ void func_005E1D20(ActorF2 *o);
 void Enemy30_FallWithEffectsStep(Thing *t);
 void Enemy30_FallOtherWayStep(Thing *t);
 #endif
+
+/* Attacking and action 3. */
+void tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate(Enemy *t);
+void tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate(Enemy *t);
+void tick_actor_60bd20_primary_three(Thing *t);
+void tick_actor_60bd20_primary_three_recoil(Thing *t);
 
 #endif

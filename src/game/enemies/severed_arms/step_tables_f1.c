@@ -21,3 +21,10 @@ EnemyStep D_006FFFD0[6] = {
     finish_actor_6edec0_interaction,
     finish_actor_6edec0_interaction,
 };
+
+/* Reaching out. */
+EnemyStep jtbl_006FFFB8[3] = {
+    SeveredArms_AppearPhase,
+    SeveredArms_SettlePhase,
+    tick_actor_6edec0_link_response,
+};

@@ -1306,7 +1306,7 @@ address,size,name,source
 0x5e4cd0,672,,
 0x5e4f70,144,Crow_StartHurt,src/game/enemies/crow/crow.c
 0x5e5000,52,Crow_StartStrongHurt,src/game/enemies/crow/crow.c
-0x5e5040,240,,
+0x5e5040,228,Crow_SetMotion,src/game/enemies/crow/crow_motion_and_next_step.c
 0x5e5130,256,Crow_ShowModelParts,src/game/enemies/crow/crow.c
 0x5e5230,16,SetVector,src/game/enemies/crow/crow_idle_steps_and_helpers.c
 0x5e5240,244,Crow_MoveByMotionStep,src/game/enemies/crow/crow.c

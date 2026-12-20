@@ -41,3 +41,10 @@ EnemyStep jtbl_006FD130[6] = {
     GiantSpider_GetUpOtherSideStep,
     GiantSpider_DieOtherSideStep,
 };
+
+/* Hurt. */
+EnemyStep jtbl_006FD120[3] = {
+    GiantSpider_Flinch,
+    GiantSpider_JumpOffSurfaceStep,
+    GiantSpider_Drop,
+};

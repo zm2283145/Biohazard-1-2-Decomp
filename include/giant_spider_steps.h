@@ -45,4 +45,9 @@ void initialize_actor_6cf0c0_alignment_material_and_status_candidate(Thing *t);
 void func_006ACEC0(Thing *t);
 #endif
 
+/* Hurt. */
+void GiantSpider_Flinch(Thing *t);
+void GiantSpider_JumpOffSurfaceStep(Thing *t);
+void GiantSpider_Drop(Thing *t);
+
 #endif

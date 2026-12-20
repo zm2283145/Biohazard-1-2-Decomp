@@ -1300,7 +1300,7 @@ address,size,name,source
 0x5a0d80,672,,
 0x5a1020,144,,
 0x5a10b0,64,,
-0x5a10f0,240,,
+0x5a10f0,228,Crow_SetMotion,src/game/enemies/crow/crow_motion_and_next_step.c
 0x5a11e0,256,Crow_ShowModelParts,src/game/enemies/crow/crow.c
 0x5a12e0,16,,
 0x5a12f0,244,Crow_MoveByMotionStep,src/game/enemies/crow/crow.c

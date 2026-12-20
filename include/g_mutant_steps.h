@@ -42,4 +42,8 @@ void func_00668670(Thing *t);
 void GMutant_DieBySide(Thing *t);
 #endif
 
+/* Attacking and following the target. */
+void GMutant_AttackStrike(Thing *t);
+void GMutant_FollowStep2(Thing *t);
+
 #endif

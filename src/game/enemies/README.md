@@ -15,7 +15,7 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | [cocoon/](cocoon) | Moth cocoon holding a victim (type 38) | 9 |
 | [common/](common) | What enemies share: distances, picking a target, getting up again | 50 |
 | [common_update/](common_update) | Turning, timers and which machine runs an enemy online | 112 |
-| [crow/](crow) | Crow (type 5) | 41 |
+| [crow/](crow) | Crow (type 5) | 42 |
 | [crowd/](crowd) | Flat zombies that fill out crowds (type 17) | 3 |
 | [dog/](dog) | Cerberus, the zombie dog (type 2) | 86 |
 | [g_mutant/](g_mutant) | G-Mutant (type 29) | 66 |

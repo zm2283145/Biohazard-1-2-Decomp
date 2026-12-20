@@ -23,7 +23,7 @@ s16 S16_ClampAbs(s16 v, s16 lim);
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
                                                                               f32 blend);
 #ifdef VERSION_F2
-void func_0057CB50(Thing *t, s16 motion, f32 start, f32 blend);
+void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
 #endif
 
 /* Starts a motion, blending into it over 10 frames (no blend in action 0, and none in action 1 after some motions
@@ -46,7 +46,7 @@ void GiantBee_PlayMotion(Thing *t, s32 motion, f32 start) {
             }
         }
 #ifdef VERSION_F2
-        func_0057CB50(t, motion, start, blend);
+        Enemy_StartMotionLayers(t, motion, start, blend);
 #else
         configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, motion, start, blend);
 #endif

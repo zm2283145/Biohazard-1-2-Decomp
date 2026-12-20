@@ -11,43 +11,31 @@
 extern u8 gFrameStep;           /* frames per game frame (1, or 2 at 30 fps) */
 extern s8 D_006D8030[][3];      /* four rounds of three resting steps */
 
-/* Starts motion from frame start, unless it is the current one, with a blend of -5 (action 1, step 11) or 5 (the rest
-   of action 1) per game frame, none otherwise. */
-#ifdef NON_MATCHING   /* 7 words: the original also loads 5 for a last act[0] test that does nothing */
-#pragma opt_propagation off
-/* Mot_ActionBlend: motion action blend.
-   The blend for the action t is in: -5 or 5 per game frame for action 1, else blend.
-   Both games. */
-static inline f32 Mot_ActionBlend(Thing *t, f32 blend) {
-    if (t->act[0] == 0) {
-        return blend;
-    }
-    if (t->act[0] == 1) {
-        if (t->act[1] == 11) {
-            f32 k = -5.0f;
-            blend = k * (f32)(u32)gFrameStep;
-        } else {
-            f32 k = 5.0f;
-            blend = k * (f32)(u32)gFrameStep;
-        }
-    } else if (t->act[0] == 5) {
-    }
-    return blend;
-}
-
-/* Starts a motion from the given frame, unless it is playing already, with the blend that the crow's action gives.
+/* Changes motion only when the crow is playing a different one. Action 1 blends for five frames per game
+   frame, with the sign reversed in step 11. Actions 0 and 5 start without a blend.
    Both games. */
 void Crow_SetMotion(Thing *t, s32 motion, f32 start) {
     f32 blend = 0.0f;
-    s16 cur = t->motion;
 
-    if (cur != motion) {
-        configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, motion, start, Mot_ActionBlend(t,
-            blend));
+    if (t->motion != motion) {
+        if (t->act[0] == 0) {
+            blend = 0.0f;
+        } else if (t->act[0] == 1) {
+            if (t->act[1] == 11) {
+                blend = -5.0f * gFrameStep;
+            } else {
+                blend = 5.0f * gFrameStep;
+            }
+        } else if (t->act[0] == 5) {
+            blend = 0.0f;
+        }
+#ifdef VERSION_F2
+        Enemy_StartMotionLayers(t, motion, start, blend);
+#else
+        configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, motion, start, blend);
+#endif
     }
 }
-#pragma opt_propagation reset
-#endif
 
 /* NOT USED BY FILE 2: its own is in game/not_sorted_yet/not_sorted_yet_30_f2.c. */
 /* Goes on to another step of action 1 and tells the other players: from steps 0 to 6 one or two on, at random, in the

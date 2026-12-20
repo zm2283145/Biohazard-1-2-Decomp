@@ -72,7 +72,7 @@ void conditionally_encode_actor_action_and_flush_changed_record_candidate(Thing 
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 a, f32 b);
 
 #ifdef VERSION_F2
-void func_0057CB50(Thing *t, s16 motion, f32 a, f32 b);
+void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 a, f32 b);
 #endif
 
 extern Vec3 D_006FC280;
@@ -829,7 +829,7 @@ void GiantBee_StartHover(Thing *t) {
 void GiantBee_PlayMotionNoBlend(Thing *t, s32 motion, f32 start) {
     if (t->motion != motion) {
 #ifdef VERSION_F2
-        func_0057CB50(t, motion, start, 0.0f);
+        Enemy_StartMotionLayers(t, motion, start, 0.0f);
 #else
         configure_all_animation_tracks_from_category_motion_descriptor_candidate(t, motion, start, 0.0f);
 #endif

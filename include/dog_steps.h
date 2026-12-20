@@ -101,4 +101,10 @@ void func_005DDB90(ActorD *a);
 void Dog_HiddenReturnStepF2(ActorD *a);
 #endif
 
+/* Attacking. */
+#ifdef VERSION_F1
+void func_005D5C20(Thing *t);
+void Dog_LungeAndGrabStep(Thing *t);
+#endif
+
 #endif

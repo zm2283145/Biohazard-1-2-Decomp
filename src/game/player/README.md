@@ -804,7 +804,7 @@ Drafts that do not match the game yet: `is_motion_resource_node_layout_compatibl
 | `func_00579FA0` | Sets the actor's byte 0x32 to 0xFF and flags 0x201, runs the handler for its current substate and then func_0057A790 |
 | `func_0057A140` | Starts motion 0x12D and clears the actor's counters, then returns it to action 1 when the animation ends |
 | `func_0057A730` | Starts motion 0x12C from frame 110 in action 4, or motion 0x64 otherwise, on all tracks |
-| `func_0057CB50` | Starts motion id of the thing's kind on each layer of its bank, each at its start frame (layers past two use the first) |
+| `Enemy_StartMotionLayers` | Starts motion id of the thing's kind on each layer of its bank, each at its start frame (layers past two use the first) |
 | `func_0057CC60` | Starts motion id of the thing's kind on each layer of its bank that is not marked (byte 0x1FF of the layer), each at its start frame; a marked layer is only ... |
 | `func_0058B9D0` | Tracks the actor's target, picks a new one in the chase substates and runs the handler for its current substate |
 | `func_0058BA50` | Starts motion 0, then moves the actor on when the animation ends or reacts to a target, with a sound for some actors |

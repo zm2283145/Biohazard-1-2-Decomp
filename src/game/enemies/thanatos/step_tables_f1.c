@@ -43,3 +43,17 @@ EnemyStep jtbl_00707B20[6] = {
     Thanatos_StaggerAndHold,
     Thanatos_Flinch,
 };
+
+/* Waiting. */
+EnemyStep D_00707AF8[3] = {
+    Thanatos_WaitStep,
+    Thanatos_WaitStep,
+    Thanatos_WaitStep,
+};
+
+/* Entering the room. */
+EnemyStep jtbl_00707B38[3] = {
+    Thanatos_StepDoorBreakthrough,
+    func_006C3940,
+    Thanatos_PauseAfterEntryStep,
+};

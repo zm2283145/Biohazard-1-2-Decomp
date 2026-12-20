@@ -60,6 +60,10 @@ Drafts that do not match the game yet: `ReserveListedCharacter`, `ReserveFirstFr
 
 Drafts that do not match the game yet: `Msg_RunSetMoves`, `Msg_RunThingMoves`.
 
+### [message_frame_steps_f2.c](message_frame_steps_f2.c)
+
+**File 2 only.**
+
 ### [message_load.c](message_load.c)
 
 | Function | What it does |

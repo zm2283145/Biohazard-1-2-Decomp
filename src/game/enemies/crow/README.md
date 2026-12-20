@@ -67,11 +67,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 
 | Function | What it does |
 |---|---|
+| `Crow_SetMotion` | Changes motion only when the crow is playing a different one |
 | `Crow_ChooseNextMoveStep` | Goes on to another step of action 1 and tells the other players: from steps 0 to 6 one or two on, at random, in the round of three that the crow's variant ... |
 | `Crow_TakeOffOrChooseNextStep` | With a target, takes off (action 1, step 7), or goes on to the next move step when its interest in the target is under 250 and its timer is clear |
 | `Crow_StartAction` | Starts an action at a step, keeps the old pair and tells the other players |
-
-Drafts that do not match the game yet: `Mot_ActionBlend`, `Crow_SetMotion`.
 
 ### [step_tables_f1.c](step_tables_f1.c)
 

@@ -292,7 +292,7 @@ void func_0057A730(Thing *t) {
 /* Starts motion id of the thing's kind on each layer of its bank, each at its start frame (layers past two use the
    first).
    File 2 only. */
-void func_0057CB50(Thing *t, s16 id, f32 start, f32 blend) {
+void Enemy_StartMotionLayers(Thing *t, s16 id, f32 start, f32 blend) {
     MotEntry12 *table = gEnemyMotionTables[t->kind];
     MotEntry12 *entry;
     s32 frames[2];

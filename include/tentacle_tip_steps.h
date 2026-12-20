@@ -19,6 +19,8 @@ void tick_variant_f_turn(Thing *t);
 void tick_variant_f_turn_2(Thing *t);
 void tick_variant_f_turn_3(Thing *t);
 
+void variant_f_hide_and_suppress_motion_terminal_action_candidate(Thing *t);
+
 #ifdef VERSION_F1
 
 /* Actions. */
@@ -39,7 +41,6 @@ void variant_f_hide(Thing *o);
 void TentacleTip_WaitForItem(Thing *t);
 void variant_f_hidden_wait(Thing *t);
 void TentacleTip_Respawn(Thing *t);
-void variant_f_hide_and_suppress_motion_terminal_action_candidate(Thing *t);
 #else
 
 /* Actions. */
@@ -53,6 +54,12 @@ void TentacleTip_GlideToSentPose(DrawObjFull *o);
 void TentacleTip_DieMotionA(DrawObjFull *o);
 void TentacleTip_DieMotionB(DrawObjFull *o);
 void func_005BBE30(Thing *t);
+#endif
+
+/* Hidden. */
+#ifdef VERSION_F2
+void func_005BC090(Thing *t);
+void func_005BC1F0(Thing *t);
 #endif
 
 #endif

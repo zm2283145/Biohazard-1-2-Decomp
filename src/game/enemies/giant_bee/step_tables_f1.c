@@ -61,3 +61,10 @@ EnemyStep D_006FC1C0[5] = {
     GiantBee_AppearOnWallNowStep,
     GiantBee_AppearOnWallStep,
 };
+
+/* Down. */
+EnemyStep jtbl_006FC1B0[3] = {
+    GiantBee_FadeAwayStep,
+    GiantBee_GetUpStep,
+    GiantBee_Respawn,
+};

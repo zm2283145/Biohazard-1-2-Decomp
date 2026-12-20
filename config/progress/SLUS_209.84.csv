@@ -630,7 +630,7 @@ address,size,name,source
 0x5c7030,128,,
 0x5c70b0,368,,
 0x5c7220,96,Enemy_HasTouchedCharacter,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c
-0x5c7280,260,func_0057CB50,src/game/player/player_28_f2.c
+0x5c7280,260,Enemy_StartMotionLayers,src/game/player/player_28_f2.c
 0x5c7390,280,func_0057CC60,src/game/player/player_28_f2.c
 0x5c74b0,180,func_0057CD80,src/game/player/player_26_f2.c
 0x5c7570,576,,

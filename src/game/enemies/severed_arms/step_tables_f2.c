@@ -21,3 +21,10 @@ SeveredArmStep D_00740DD0[6] = {
     (SeveredArmStep)SeveredArms_LetGoStep,
     (SeveredArmStep)SeveredArms_LetGoStep,
 };
+
+/* Reaching out. */
+EnemyStep jtbl_006FFFB8[3] = {
+    SeveredArms_AppearPhase,
+    SeveredArms_SettlePhase,
+    func_006CB2D0,
+};

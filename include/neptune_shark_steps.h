@@ -15,4 +15,10 @@ void Neptune_RunChaseAction(Thing *t);
 void Neptune_WaitForPlayerStep(Thing *t);
 void func_0069A8C0(Thing *t);
 
+/* Attacking and hurt. */
+#ifdef VERSION_F1
+void Neptune_LeapStep(Thing *t);
+void Neptune_Flinch(Thing *t);
+#endif
+
 #endif

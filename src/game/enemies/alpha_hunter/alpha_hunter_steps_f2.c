@@ -71,7 +71,7 @@ void compose_actor_model_node_basis_from_signed16_angle_triple_candidate(ActorD 
 s32 Enemy_IsRunByThisMachine(Thing *t);
 void func_005F0DD0(Thing *t);
 
-void func_0057CB50(Thing *t, s16 motion, f32 start, f32 blend);
+void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
 void func_003404F0(f32 *out, const f32 *a, const f32 *b);
 s32 shorten_segment_endpoint_across_grid_lists_and_global_list_copy_contact_type_candidate(
     const f32 *from, const f32 *to, f32 *hit, f32 *normal, s32 mask, s32 b, s32 *kind);
@@ -322,7 +322,7 @@ void AlphaHunter_ChangeMotionF2(Thing *t, s32 motion) {
         } else if (t->act[0] == 1) {
             blend = 5.0f * (f32)(u32)gFrameStep;
         }
-        func_0057CB50(t, motion, 0.0f, blend);
+        Enemy_StartMotionLayers(t, motion, 0.0f, blend);
     } else {
         tick_actor_animation_tracks_candidate(t, 1.0f);
     }

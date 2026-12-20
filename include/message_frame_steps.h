@@ -1,0 +1,19 @@
+#ifndef MESSAGE_FRAME_STEPS_H
+#define MESSAGE_FRAME_STEPS_H
+
+/* Per-frame message playback callbacks. */
+
+void Msg_RunSectionMoves(void);
+void Msg_RunSetMoves(void);
+void func_005C2DA0(void);
+void Msg_RunEffects(void);
+void func_005C3440(void);
+void Msg_RunLightChanges(void);
+void MsgPlay_RunDueActions(void);
+void MsgPlay_StartDueVibrations(void);
+void Msg_RunCameraCuts(void);
+void Msg_RunRoomLights(void);
+void func_005C25E0(void);
+void Msg_CheckSkipRequest(void);
+
+#endif

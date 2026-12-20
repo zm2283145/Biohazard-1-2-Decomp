@@ -32,4 +32,17 @@ void RegisLicker_TripleSlash(Thing *t);
 void f2_func_00584740(Thing *t);
 #endif
 
+/* Idle and hurt. */
+void RegisLicker_IdleStep(Thing *t);
+void RegisLicker_TurnToFaceTargetStep(Thing *t);
+void RegisLicker_WaitInvulnerableStep(Thing *t);
+void RegisLicker_Flinch(Thing *t);
+#ifdef VERSION_F1
+void related_actor_motion_e(DrawObjFull *o);
+void related_actor_motion_f(DrawObjFull *o);
+#else
+void RegisLicker_FlinchSecondStep(DrawObjFull *o);
+void RegisLicker_FlinchThirdStep(DrawObjFull *o);
+#endif
+
 #endif

@@ -1,6 +1,6 @@
 # File 2: functions that are left
 
-1,702 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+1,701 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -77,7 +77,6 @@ One folder or file per enemy, and what they share.
 | `func_0069F6D0` | `game` 0069F6D0 | 50 | [caterpillar_saved_pose_f2.c](../../src/game/enemies/caterpillar/caterpillar_saved_pose_f2.c) | Called by func\_006985B0. Calls Effect\_SpawnAtFloorBelow |
 | `func_00684070` | `game` 00684070 | 53 | [zombie_14_f2.c](../../src/game/enemies/zombie/zombie_14_f2.c) | Calls tick\_actor\_animation\_tracks\_candidate, Zombie\_SetMotionBlend, classify\_interaction\_status\_from\_room\_masks\_and\_scene\_slot\_state\_candidate |
 | `Zombie_ChooseStateByHomeDistance` | `game` 00684E60 | 53 | [zombie_20_f2.c](../../src/game/enemies/zombie/zombie_20_f2.c) | Its name says: Zombie ChooseStateByHomeDistance |
-| `Crow_SetMotion` | `game` 005B9FC0 | 56 | [draft](../../src/game/enemies/crow/crow_motion_and_next_step.c#L40) | Starts a motion from the given frame, unless it is playing already, with the blend that the crow's action gives |
 | `GMutant_ChaseAlongRoute` | `game` 006692E0 | 56 | [g_mutant_f2.c](../../src/game/enemies/g_mutant/g_mutant_f2.c) | As in the other game: Follows its target along route waypoints, pivoting in place with motion 4 or 5 when the waypoint lies outside its forward cone and switching to action 2 when in attack range |
 | `func_00675A60` | `game` 00675A60 | 59 | [zombie.c](../../src/game/enemies/zombie/zombie.c) | Calls Enemy\_SaveStateAndEndAction, Enemy\_UpdateRouteGoal, Enemy\_TurnTowardPoint |
 | `func_005817F0` | `game` 005817F0 | 60 | [gamma_hunter_get_up_f2.c](../../src/game/enemies/gamma_hunter/gamma_hunter_get_up_f2.c) | Calls GammaHunter\_PlayMotion, activate\_actor\_animation\_track\_banks, Enemy\_ForgetTargets |
@@ -121,7 +120,7 @@ One folder or file per enemy, and what they share.
 | `f2_func_005E7280` | `game` 005E7280 | 91 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Calls Enemy\_ForgetTargets, lookup\_record\_relocation\_descriptor\_by\_two\_keys\_and\_slot\_candidate, Enemy45\_SetStep |
 | `func_006ED1C0` | `game` 006ED1C0 | 91 | [common_update_f2.c](../../src/game/enemies/common_update/common_update_f2.c) | Called by func\_006E84A0. Calls decode\_int\_xyz, EnemySet\_FindThing, read\_low\_order\_integer\_bits |
 | `func_00584E10` | `game` 00584E10 | 92 | [regis_licker_flinch_f2.c](../../src/game/enemies/regis_licker/regis_licker_flinch_f2.c) | Calls RegisLicker\_StartMotion, tick\_actor\_animation\_tracks\_candidate, RegisLicker\_SetAction |
-| `func_005E94F0` | `game` 005E94F0 | 92 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Called by Enemy45\_Idle, Enemy45\_StandAndWatch, Enemy45\_WalkAfterTarget. Calls tick\_actor\_animation\_tracks\_candidate, func\_0057CD80, func\_0057CB50 |
+| `func_005E94F0` | `game` 005E94F0 | 92 | [zombie_f2.c](../../src/game/enemies/zombie/zombie_f2.c) | Called by Enemy45\_Idle, Enemy45\_StandAndWatch, Enemy45\_WalkAfterTarget. Calls Enemy\_StartMotionLayers, tick\_actor\_animation\_tracks\_candidate, func\_0057CD80 |
 | `f2_func_006693C0` | `game` 006693C0 | 92 | [g_mutant_f2.c](../../src/game/enemies/g_mutant/g_mutant_f2.c) | Calls Thing\_IsInView, GMutant\_SetMotion |
 | `Zombie_SetMotionFromFrame` | `game` 00686A90 | 92 | [the other game's C](../../src/game/enemies/zombie/zombie_state.c#L518) | Starts a motion at a chosen frame, or lets it run on if it is already playing |
 | `RegisLicker_ChooseNextAction` | `game` 005850C0 | 95 | [regis_licker_flinch_f2.c](../../src/game/enemies/regis_licker/regis_licker_flinch_f2.c) | As in the other game: Chooses the Regis Licker's next action from its damage threshold counter, target height, facing angle and range |
@@ -738,7 +737,7 @@ The players' characters: moving, getting hurt, struggling free, pushing things.
 | `func_0058CFA0` | `game` 0058CFA0 | 56 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Calls Char\_StartMotionIfNew, tick\_actor\_animation\_tracks\_candidate, func\_0058D2D0 |
 | `func_0065CA90` | `game` 0065CA90 | 56 | [player_34_f2.c](../../src/game/player/player_34_f2.c) | Called by func\_0065BE00, func\_0065C450. Calls animation\_event\_crosses\_frame\_candidate\_00543460, Effect\_StartScaledAndTinted |
 | `func_006F4E50` | `game` 006F4E50 | 56 | [player_28_f2.c](../../src/game/player/player_28_f2.c) | Called by func\_006F4D40, func\_006F5500. Calls S16\_ClampAbs, tick\_actor\_animation\_tracks\_candidate, activate\_actor\_animation\_track\_banks |
-| `func_006F7500` | `game` 006F7500 | 56 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Called by func\_006F2D10, func\_006F3080, func\_006F3200. Calls func\_0057CB50 |
+| `func_006F7500` | `game` 006F7500 | 56 | [player_32_f2.c](../../src/game/player/player_32_f2.c) | Called by func\_006F2D10, func\_006F3080, func\_006F3200. Calls Enemy\_StartMotionLayers |
 | `func_00702220` | `game` 00702220 | 56 | [player_22_f2.c](../../src/game/player/player_22_f2.c) | Called by func\_006FE8B0, func\_006FF070 |
 | `func_007086A0` | `game` 007086A0 | 56 | [player_22_f2.c](../../src/game/player/player_22_f2.c) | Called by func\_007046E0, func\_00704EA0, func\_00705F50 |
 | `func_00709C60` | `game` 00709C60 | 56 | [player_28_f2.c](../../src/game/player/player_28_f2.c) | Called by func\_00709660, func\_00709800, func\_00709870. Calls activate\_actor\_animation\_track\_banks, func\_00709D40, func\_0055E640 |

@@ -211,6 +211,14 @@ Drafts that do not match the game yet: `tick_scene_slot_matrix_curve_and_schedul
 |---|---|
 | `reset_runtime_route_point_records_and_count_candidate` | Clears the 32 route point records, marks each one's link as unset and resets the count |
 
+### [scenario_callbacks_f1.c](scenario_callbacks_f1.c)
+
+**File 1 only.**
+
+### [scenario_callbacks_f2.c](scenario_callbacks_f2.c)
+
+**File 2 only.**
+
 ### [scenario_room_tasks_f1.c](scenario_room_tasks_f1.c)
 
 **File 1 only.**

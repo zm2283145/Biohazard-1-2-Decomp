@@ -630,7 +630,7 @@ game	0057C820	54	build_up_alignment_quaternion_for_one_or_two_modes_candidate	C	
 game	0057C900	32	Enemy_ApplyTiltAndMoveByType	C	5FFA60 6ABD90 6B1770 630E60
 game	0057C980	90	Char_BounceHeadingOffWall	left	
 game	0057CAF0	24	Enemy_HasTouchedCharacter	C	6372C0
-game	0057CB50	65	func_0057CB50	C	55E190
+game	0057CB50	65	Enemy_StartMotionLayers	C	55E190
 game	0057CC60	70	func_0057CC60	C	55E190
 game	0057CD80	45	func_0057CD80	C	55E190
 game	0057CE40	142	func_0057CE40	C	
@@ -1270,7 +1270,7 @@ game	005B9B90	56	Crow_StartStepTimersF2	C	611550 5B9B60
 game	005B9C70	157	func_005B9C70	left	614680 611E80 63AA90 615A40 5AFF90 63ADB0 5B9F80 5B9EF0 57C2B0 57C6C0
 game	005B9EF0	36	Crow_StartHurt	C	
 game	005B9F80	13	Char_StartAction3ByFlag	C	
-game	005B9FC0	56	Crow_SetMotion	left	57CB50
+game	005B9FC0	56	Crow_SetMotion	C	57CB50
 game	005BA0A0	64	Crow_ShowModelPartsF2	C	
 game	005BA1A0	4	func_005BA1A0	C	
 game	005BA1B0	61	Crow_MoveByMotionStepF2	C	

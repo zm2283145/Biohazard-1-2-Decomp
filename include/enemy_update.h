@@ -40,6 +40,7 @@ void refresh_actor_control_and_snapshot_current_substate_candidate(Thing *t);
 void Char_SaveStart(DrawObjFull *o);
 
 /* from player_28_f2.c */
+void Enemy_StartMotionLayers(Thing *t, s16 id, f32 start, f32 blend);
 void func_0057CC60(Thing *t, s16 id, f32 start, f32 blend);
 
 /* from collision.c */

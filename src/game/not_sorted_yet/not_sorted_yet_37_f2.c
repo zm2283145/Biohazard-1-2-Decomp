@@ -83,7 +83,7 @@ void func_0057CC60(Thing *t, s16 motion, f32 start, f32 blend);
 void func_006F1F50(Thing *t, s32 a);
 
 extern u8 gFrameStep;
-void func_0057CB50(Thing *t, s16 motion, f32 start, f32 blend);
+void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
 extern void (*D_00750340[])(ActorF2 *);
 void func_0070AB80(ActorF2 *a);
 
@@ -267,7 +267,7 @@ void func_006F1F50(Thing *t, s32 motion) {
         if (t->act[0] == 0) {
             blend = 0.0f;
         }
-        func_0057CB50(t, motion, 0.0f, blend);
+        Enemy_StartMotionLayers(t, motion, 0.0f, blend);
         return;
     }
     tick_actor_animation_tracks_candidate(t, 1.0f);

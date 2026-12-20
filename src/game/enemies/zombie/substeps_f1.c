@@ -5,6 +5,48 @@
 
 /* Movement and route following. */
 
+/* Zombie_Idle */
+ZombieStep jtbl_006E51E8[3] = {
+    Zombie_IdleStart,
+    Zombie_IdleLoop,
+    Zombie_WaitThenReact,
+};
+
+/* Zombie_WalkSlopePlus */
+ZombieStep jtbl_006E5210[3] = {
+    Zombie_WalkSlopePlusStart,
+    Zombie_WalkSlopePlusLoop,
+    Zombie_WalkSlopePlusRecheck,
+};
+
+/* Zombie_WalkSlopeMinus */
+ZombieStep jtbl_006E5220[3] = {
+    Zombie_WalkSlopeMinusStart,
+    Zombie_WalkSlopeMinusLoop,
+    Zombie_WalkSlopeMinusRecheck,
+};
+
+/* Zombie_Chase */
+ZombieStep jtbl_006E5270[3] = {
+    Zombie_ChaseStart,
+    Zombie_ChaseEntryLoop,
+    Zombie_ChaseLoopTimeout,
+};
+
+/* Zombie_ChaseDirect */
+ZombieStep jtbl_006E53C0[3] = {
+    Zombie_ChaseDirectStart,
+    Zombie_ChaseDirectLoop,
+    Zombie_ChaseInHomeCircle,
+};
+
+/* Zombie_SlowRouteWalk */
+ZombieStep jtbl_006E53F8[3] = {
+    Zombie_SlowRouteWalkStart,
+    Zombie_WalkRouteGoalUntilWait,
+    Zombie_SlowRouteWalkLoop,
+};
+
 /* Zombie_Move */
 ZombieStep D_006E4CF0[11] = {
     Zombie_MoveKind0,
@@ -74,6 +116,13 @@ ZombieStep jtbl_006E5410[5] = {
 };
 
 /* Grabs and turning attacks. */
+
+/* Zombie_TurnGrab */
+ZombieStep jtbl_006E5518[3] = {
+    Zombie_TurnGrabStart,
+    Zombie_TurnGrabTurn,
+    Zombie_TurnGrabEnd,
+};
 
 /* Zombie_RunGrab */
 ZombieStep D_006E4AB0[13] = {
@@ -164,6 +213,41 @@ ZombieStep jtbl_006E55E0[5] = {
 };
 
 /* Taking damage, getting up and waiting. */
+
+/* Zombie_HoldPose */
+ZombieStep jtbl_006E5310[3] = {
+    Zombie_HoldPoseStart,
+    Zombie_HoldPoseLoop,
+    Zombie_HoldPoseRecheck,
+};
+
+/* Zombie_LieStill */
+ZombieStep jtbl_006E5320[3] = {
+    Zombie_LieStillStart,
+    Zombie_LieStillThenGetUp,
+    Zombie_LieStillRecheck,
+};
+
+/* Zombie_LieWait */
+ZombieStep jtbl_006E53E8[3] = {
+    Zombie_LieWaitStart,
+    Zombie_LieWaitLoop,
+    Zombie_LieWaitRecheck,
+};
+
+/* Zombie_HopToSetPlace */
+ZombieStep jtbl_006E5558[3] = {
+    Zombie_HopToSetPlaceStart,
+    Zombie_HopToSetPlaceLoop,
+    Zombie_HoldSetOffset,
+};
+
+/* Zombie_Drop */
+ZombieStep jtbl_006E55C8[3] = {
+    Zombie_DropStart,
+    Zombie_FallToFloor,
+    Zombie_LandThenGetUp,
+};
 
 /* Zombie_MarkSetAndRunStep */
 ZombieStep jtbl_006E4AF0[9] = {

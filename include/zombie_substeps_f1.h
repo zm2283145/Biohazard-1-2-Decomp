@@ -9,6 +9,23 @@
 typedef void (*ZombieGrabStep)(Thing *t, DrawObjFull *p);
 
 /* Movement and route following. */
+void Zombie_IdleStart(Thing *t);
+void Zombie_IdleLoop(Thing *t);
+void Zombie_WaitThenReact(Thing *t);
+void Zombie_WalkSlopePlusStart(Thing *t);
+void Zombie_WalkSlopePlusLoop(Thing *t);
+void Zombie_WalkSlopePlusRecheck(Thing *t);
+void Zombie_WalkSlopeMinusStart(Thing *t);
+void Zombie_WalkSlopeMinusLoop(Thing *t);
+void Zombie_WalkSlopeMinusRecheck(Thing *t);
+void Zombie_ChaseStart(Thing *t);
+void Zombie_ChaseEntryLoop(Thing *t);
+void Zombie_ChaseLoopTimeout(Thing *t);
+void Zombie_ChaseDirectStart(Thing *t);
+void Zombie_ChaseDirectLoop(Thing *t);
+void Zombie_SlowRouteWalkStart(Thing *t);
+void Zombie_WalkRouteGoalUntilWait(Thing *t);
+void Zombie_SlowRouteWalkLoop(Thing *t);
 void Zombie_MoveKind0(Thing *t);
 void Zombie_MoveScripted(Thing *t);
 void Zombie_MoveKind2(Thing *t);
@@ -39,6 +56,9 @@ void Zombie_GoToTargetNodeLoop(Thing *t);
 void Zombie_GoToTargetNodeProbe(Thing *t);
 
 /* Grabs and turning attacks. */
+void Zombie_TurnGrabStart(Thing *t);
+void Zombie_TurnGrabTurn(Thing *t);
+void Zombie_TurnGrabEnd(Thing *t);
 void Zombie_GrabA(Thing *t);
 void Zombie_GrabB(Thing *t);
 void Zombie_GrabC(Thing *t);
@@ -84,6 +104,20 @@ void Zombie_TurnSwipeFace(Thing *t);
 void Zombie_SwipeFinish(Thing *t);
 
 /* Taking damage, getting up and waiting. */
+void Zombie_HoldPoseStart(Thing *t);
+void Zombie_HoldPoseLoop(Thing *t);
+void Zombie_HoldPoseRecheck(Thing *t);
+void Zombie_LieStillStart(Thing *t);
+void Zombie_LieStillThenGetUp(Thing *t);
+void Zombie_LieStillRecheck(Thing *t);
+void Zombie_LieWaitStart(Thing *t);
+void Zombie_LieWaitLoop(Thing *t);
+void Zombie_LieWaitRecheck(Thing *t);
+void Zombie_HopToSetPlaceStart(Thing *t);
+void Zombie_HopToSetPlaceLoop(Thing *t);
+void Zombie_DropStart(Thing *t);
+void Zombie_FallToFloor(Thing *t);
+void Zombie_LandThenGetUp(Thing *t);
 void Zombie_RecoverFromHit(Thing *t);
 void Zombie_ReactByHitSide(Thing *t);
 void Zombie_PlayHitMotion(Thing *t);

@@ -5,6 +5,34 @@
 
 /* Movement and route following. */
 
+/* Zombie_Idle */
+ZombieStep jtbl_00726850[3] = {
+    func_006757F0,
+    Zombie_IdleLoop,
+    Zombie_WaitThenReact,
+};
+
+/* Zombie_Chase */
+ZombieStep jtbl_007268B0[3] = {
+    (ZombieStep)Zombie_ChaseStart,
+    (ZombieStep)Zombie_ChaseSetOff,
+    (ZombieStep)Zombie_ChaseLoop,
+};
+
+/* Zombie_ChaseNearHome */
+ZombieStep jtbl_00726A00[3] = {
+    (ZombieStep)Zombie_ChaseDirectStart,
+    Zombie_ChaseDirectLoop,
+    func_00677980,
+};
+
+/* Zombie_SlowRouteWalk */
+ZombieStep jtbl_006E53F8[3] = {
+    Zombie_SlowRouteWalkStart,
+    Zombie_WalkRouteGoalUntilWait,
+    Zombie_SlowRouteWalkLoop,
+};
+
 /* Zombie_Move */
 ZombieActorStep D_00726820[11] = {
     (ZombieActorStep)Zombie_RunMoveStep,
@@ -64,6 +92,13 @@ ZombieStep jtbl_006E5410[5] = {
 };
 
 /* Grabs and turning attacks. */
+
+/* Zombie_TurnGrab */
+ZombieStep jtbl_006E5518[3] = {
+    Zombie_TurnGrabStart,
+    Zombie_TurnGrabTurn,
+    Zombie_TurnGrabEnd,
+};
 
 /* Zombie_RunGrab */
 ZombieActorStep D_00726600[13] = {
@@ -145,6 +180,41 @@ ZombieStep jtbl_00726BB0[5] = {
 };
 
 /* Taking damage, getting up and waiting. */
+
+/* Zombie_HoldPose */
+ZombieStep jtbl_006E5310[3] = {
+    Zombie_HoldPoseStart,
+    Zombie_HoldPoseLoop,
+    Zombie_HoldPoseRecheck,
+};
+
+/* Zombie_LieStill */
+ZombieStep jtbl_006E5320[3] = {
+    Zombie_LieStillStart,
+    Zombie_LieStillThenGetUp,
+    Zombie_LieStillRecheck,
+};
+
+/* Zombie_LieWait */
+ZombieStep jtbl_006E53E8[3] = {
+    Zombie_LieWaitStart,
+    Zombie_LieWaitLoop,
+    Zombie_LieWaitRecheck,
+};
+
+/* func_0067B130 */
+ZombieStep jtbl_00726B58[3] = {
+    Zombie_HopToSetPlaceStart,
+    Zombie_HopToSetPlaceLoop,
+    func_0067B430,
+};
+
+/* Zombie_Drop */
+ZombieStep jtbl_006E55C8[3] = {
+    Zombie_DropStart,
+    Zombie_FallToFloor,
+    Zombie_LandThenGetUp,
+};
 
 /* Zombie_MarkSetAndRunStep */
 ZombieStep jtbl_006E4AF0[10] = {

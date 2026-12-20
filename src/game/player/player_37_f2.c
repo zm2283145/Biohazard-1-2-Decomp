@@ -88,7 +88,7 @@ extern u8 gFrameStep;
 void Enemy_ClearAndSendEvent(Thing *t, s32 a);
 void Enemy_EnterState(Thing *t, s32 act,
     s32 step);
-void func_0057CB50(Thing *t, s16 motion, f32 start, f32 blend);
+void Enemy_StartMotionLayers(Thing *t, s16 motion, f32 start, f32 blend);
 s32 Thing_PickTarget(Thing *t, s32 range);
 void func_006F7500(Thing *t, s32 motion, f32 start);
 void func_006F6E50(Thing *t);
@@ -571,7 +571,7 @@ void func_006F21E0(Thing *t, s32 motion) {
         if (t->act[0] == 0) {
             blend = 0.0f;
         }
-        func_0057CB50(t, motion, 0.0f, blend);
+        Enemy_StartMotionLayers(t, motion, 0.0f, blend);
         return;
     }
     tick_actor_animation_tracks_candidate(t, 1.0f);

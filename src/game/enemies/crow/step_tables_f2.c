@@ -34,3 +34,10 @@ EnemyStep D_0071A190[14] = {
     func_005B71A0,
     Crow_GlideToSentPose,
 };
+
+/* Attacking. */
+EnemyStep D_0071A1C8[3] = {
+    Crow_AttackStep0,
+    Crow_AttackStep1,
+    func_005B8180,
+};

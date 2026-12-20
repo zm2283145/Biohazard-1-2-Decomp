@@ -8,6 +8,18 @@
 typedef void (*ZombieActorStep)(ActorF2 *a);
 
 /* Movement and route following. */
+void func_006757F0(Thing *t);
+void Zombie_IdleLoop(Thing *t);
+void Zombie_WaitThenReact(Thing *t);
+void Zombie_ChaseStart(ActorF2 *a);
+void Zombie_ChaseSetOff(ActorF2 *a);
+void Zombie_ChaseLoop(ActorF2 *a);
+void Zombie_ChaseDirectStart(ActorF2 *a);
+void Zombie_ChaseDirectLoop(Thing *t);
+void func_00677980(Thing *t);
+void Zombie_SlowRouteWalkStart(Thing *t);
+void Zombie_WalkRouteGoalUntilWait(Thing *t);
+void Zombie_SlowRouteWalkLoop(Thing *t);
 void Zombie_MoveKind7(Thing *t);
 void func_00675A60(Thing *t);
 void Zombie_PatrolStart(ActorF2 *a);
@@ -24,6 +36,9 @@ void Zombie_GoToTargetPlayTurn(ActorF2 *a);
 void Zombie_GoToTargetProbeAhead(ActorF2 *a);
 
 /* Grabs and turning attacks. */
+void Zombie_TurnGrabStart(Thing *t);
+void Zombie_TurnGrabTurn(Thing *t);
+void Zombie_TurnGrabEnd(Thing *t);
 void Enemy_RunStepWhileTargetInMotionB0(Thing *t);
 void Zombie_SecondGrab(Thing *t);
 void Zombie_ThirdGrab(Thing *t);
@@ -64,6 +79,21 @@ void Zombie_TurnAttackSettle(Thing *t);
 void Zombie_TurnAttackEnd(Thing *t);
 
 /* Taking damage, getting up and waiting. */
+void Zombie_HoldPoseStart(Thing *t);
+void Zombie_HoldPoseLoop(Thing *t);
+void Zombie_HoldPoseRecheck(Thing *t);
+void Zombie_LieStillStart(Thing *t);
+void Zombie_LieStillThenGetUp(Thing *t);
+void Zombie_LieStillRecheck(Thing *t);
+void Zombie_LieWaitStart(Thing *t);
+void Zombie_LieWaitLoop(Thing *t);
+void Zombie_LieWaitRecheck(Thing *t);
+void Zombie_HopToSetPlaceStart(Thing *t);
+void Zombie_HopToSetPlaceLoop(Thing *t);
+void func_0067B430(Thing *t);
+void Zombie_DropStart(Thing *t);
+void Zombie_FallToFloor(Thing *t);
+void Zombie_LandThenGetUp(Thing *t);
 void func_0067C5D0(ActorF2 *a);
 void func_0067C710(ActorF2 *a);
 void func_0067C850(Thing *t);

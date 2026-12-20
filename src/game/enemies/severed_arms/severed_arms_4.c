@@ -9,7 +9,7 @@ extern u8 gFrameStep;
 s8 tick_actor_animation_tracks_candidate(Thing *t, f32 speed);
 /* File 2 has this function at 0x57CB50. */
 #ifdef VERSION_F2
-#define configure_all_animation_tracks_from_category_motion_descriptor_candidate func_0057CB50
+#define configure_all_animation_tracks_from_category_motion_descriptor_candidate Enemy_StartMotionLayers
 #endif
 void configure_all_animation_tracks_from_category_motion_descriptor_candidate(Thing *t, s16 motion, f32 start,
                                                                               f32 blend);

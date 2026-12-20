@@ -1,8 +1,8 @@
 // cc: mwcps2-3.0b52-030722 -O3 -str readonly
 /* FILE 2 ONLY | game > not sorted yet > not_sorted_yet_41_f2.c */
 /* File 2 code that has no folder of its own yet: the motion events of motion set 9, a script condition that tests a
- * character, the room's interaction records, the task that plays an item's use voice, and the crow's and tentacle
- * tip's motion and timer helpers. */
+ * character, the room's interaction records, the task that plays an item's use voice, and the tentacle tip's
+ * step timers. */
 
 #include "common.h"
 #include "object.h"
@@ -21,7 +21,6 @@ void func_00663560(void);
 void start_door_slot_program_from_zone(u8 i);
 void func_005A8A90(void);
 s32 is_locally_controlled_actor(DrawObjFull *o);
-void func_0057CB50(Thing *t, s16 id, f32 start, f32 blend);
 extern u8 gFrameStep;
 
 /* The condition record of a script check: which test to run, and its two arguments. */
@@ -219,29 +218,6 @@ void start_owned_resource_action_nine_and_request_remote_actor_voice_then_cleanu
         break;
     }
 }
-#ifdef NON_MATCHING
-
-/* Starts a motion from the given frame, unless it is playing already, with the blend that the crow's action gives:
-   none in action 0, 5 frames in action 1 (-5 in step 0xB).
-   File 2 only. */
-/* match: the original sets a dead register to 5 on the path for any action but 0 and 1 (52 words against 56 here); no source form tried kept it. */
-void Crow_SetMotion(Thing *t, s32 id, f32 start) {
-    f32 blend = 0.0f;
-
-    if (t->motion != id) {
-        if (t->act[0] != 0) {
-            if (t->act[0] == 1) {
-                if (t->act[1] == 0xB) {
-                    blend = -5.0f * (u32)gFrameStep;
-                } else {
-                    blend = 5.0f * (u32)gFrameStep;
-                }
-            }
-        }
-        func_0057CB50(t, id, start, blend);
-    }
-}
-#endif
 
 /* Starts the timers of the tentacle tip's step: a random time scaled by the frame rate that depends on the step.
    File 2 only. */

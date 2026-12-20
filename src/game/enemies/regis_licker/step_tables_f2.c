@@ -18,3 +18,17 @@ EnemyStep jtbl_006D64C0[4] = {
     f2_func_00584740,
     RegisLicker_TripleSlash,
 };
+
+/* Idle. */
+EnemyStep jtbl_006D64A8[3] = {
+    RegisLicker_IdleStep,
+    RegisLicker_TurnToFaceTargetStep,
+    RegisLicker_WaitInvulnerableStep,
+};
+
+/* Hurt. */
+EnemyStep jtbl_006D64D0[3] = {
+    RegisLicker_Flinch,
+    (EnemyStep)RegisLicker_FlinchSecondStep,
+    (EnemyStep)RegisLicker_FlinchThirdStep,
+};

@@ -61,3 +61,10 @@ EnemyStep jtbl_006DA950[6] = {
     Dog_AmbushRestStep,
     Dog_HiddenReturnStep,
 };
+
+/* Attacking. */
+EnemyStep jtbl_006DA900[3] = {
+    func_005D5C20,
+    Dog_LungeAndGrabStep,
+    Dog_BiteHeldTarget,
+};

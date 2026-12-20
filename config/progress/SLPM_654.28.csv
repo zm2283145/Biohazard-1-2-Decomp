@@ -7038,7 +7038,7 @@ game,Crow_StartStepTimers,0x5b41c0,224,shared,src/game/enemies/crow/crow.c,False
 game,Crow_TakeHit,0x5b42a0,648,version,src/game/enemies/crow/actions_f1.c,False,False,True
 game,Crow_StartHurt,0x5b4530,144,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Crow_StartStrongHurt,0x5b45c0,52,shared,src/game/enemies/crow/crow.c,False,False,True
-game,Crow_SetMotion,0x5b4600,224,draft,src/game/enemies/crow/crow_motion_and_next_step.c,False,True,True
+game,Crow_SetMotion,0x5b4600,224,shared,src/game/enemies/crow/crow_motion_and_next_step.c,False,False,True
 game,Crow_ShowModelParts,0x5b46e0,256,shared,src/game/enemies/crow/crow.c,False,False,True
 game,SetVector,0x5b47e0,16,shared,src/game/enemies/crow/crow_idle_steps_and_helpers.c,False,False,True
 game,Crow_MoveByMotionStep,0x5b47f0,244,shared,src/game/enemies/crow/crow.c,False,False,True

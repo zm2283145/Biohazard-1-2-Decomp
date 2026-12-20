@@ -29,3 +29,17 @@ EnemyStep jtbl_006FC4C0[4] = {
     func_0069A8C0,
     func_0069A8C0,
 };
+
+/* Attacking. */
+EnemyStep jtbl_006FC4D0[3] = {
+    Neptune_LeapStep,
+    Neptune_LungeAndBite,
+    Neptune_LungeAndBite,
+};
+
+/* Hurt. */
+EnemyStep jtbl_006FC4E0[3] = {
+    Neptune_Flinch,
+    Neptune_Flinch,
+    Neptune_Flinch,
+};

@@ -12,7 +12,7 @@ s32 Task_Free(void *p);
 extern DrawObjFull *D_0023BDDC;
 
 /* A task that watches a room thing: its state, the thing it follows and the table entry that picked it. */
-typedef struct {
+typedef struct ThingTask {
     u8 pad0[4];
     u8 kind;           /* 0x04: index in D_0023B358 */
     u8 pad5[3];

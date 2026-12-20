@@ -31,3 +31,10 @@ EnemyStep D_006D8130[4] = {
     TentacleTip_RecoilAndDie,
     func_005BBE30,
 };
+
+/* Hidden. */
+EnemyStep D_006D8150[3] = {
+    func_005BC090,
+    func_005BC1F0,
+    variant_f_hide_and_suppress_motion_terminal_action_candidate,
+};

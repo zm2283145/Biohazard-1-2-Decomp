@@ -36,3 +36,17 @@ EnemyStep D_006DAD20[8] = {
     tick_actor_60bd20_primary_effect,
     tick_fade_timer,
 };
+
+/* Attacking. */
+EnemyStep D_006DACF8[3] = {
+    Type30_LeapAtTarget,
+    tick_actor_60bd20_primary_two_secondary_one_latched_contact_and_release_candidate,
+    tick_actor_60bd20_primary_two_secondary_two_ballistic_contact_retry_candidate,
+};
+
+/* Action 3. */
+EnemyStep D_006DAD08[3] = {
+    tick_actor_60bd20_primary_three,
+    tick_actor_60bd20_primary_three_recoil,
+    Type30_FallFromTarget,
+};

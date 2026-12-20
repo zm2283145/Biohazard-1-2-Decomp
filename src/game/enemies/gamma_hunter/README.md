@@ -61,6 +61,10 @@ Built into GAME.BIN. A file whose name ends in `_f1` or `_f2` is for File 1 or F
 | `GammaHunter_PlayMotion` | Starts a motion, blending into it for a time that depends on the action and on the motion before it; a motion that is already playing plays on |
 | `GammaHunter_StartMoving` | Starts action 1: at step 0 (a pause), or, when it was already in step 0, at step 1 (walking) with a chance of 7 in 10 in water and 9 in 10 on land |
 
+### [gamma_hunter_down_steps_f1.c](gamma_hunter_down_steps_f1.c)
+
+**File 1 only.**
+
 ### [gamma_hunter_get_up_f1.c](gamma_hunter_get_up_f1.c)
 
 **File 1 only.**

@@ -1,6 +1,6 @@
 # File 1: functions that are left
 
-748 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
+747 functions, shortest first in each subject. [How to take one](../DECOMPILING.md). [Both games' subjects](../UNFINISHED.md).
 
 **Goes in** is the file that has the function before it in the game. A *draft* is C that does not give the
 game's bytes yet.
@@ -55,7 +55,6 @@ One folder or file per enemy, and what they share.
 | `choose_unit_turn_step_inside_signed_limit_or_limit_step_outside_candidate` | `game` 00603530 | 36 | [draft](../../src/game/enemies/targeting/targeting_2.c#L55) | How far to turn from one angle towards another this time: limit, or a single unit once less than limit is left; 0 when they are equal |
 | `Neptune_PickStartPosition` | `game` 0069A6E0 | 52 | [draft](../../src/game/enemies/neptune_shark/neptune_shark_hit_f1.c#L40) | Puts the shark at its start: level with the player in z, or at a random point along the pool two times in three, facing across the pool |
 | `Zombie_ChooseStateByHomeDistance` | `game` 00676E30 | 53 | [draft](../../src/game/enemies/zombie/zombie_choose_by_home_f1.c#L38) | Picks its next step by how far it is from home: idling when it is within its circle, going back home when it is outside it |
-| `Crow_SetMotion` | `game` 005B4600 | 56 | [draft](../../src/game/enemies/crow/crow_motion_and_next_step.c#L40) | Starts a motion from the given frame, unless it is playing already, with the blend that the crow's action gives |
 | `GMutant_StartNextPatternStep` | `game` 00659930 | 71 | [draft](../../src/game/enemies/g_mutant/g_mutant_pattern_choice.c#L57) | Starts action 1 at the next step of its pattern, with a random wait and the next route point in the direction it faces |
 | `sample_difficulty_selector_timer_scale_by_actor_parameter_and_global_factor_candidate` | `game` 00603260 | 77 | [draft](../../src/game/enemies/targeting/targeting_3.c#L54) | One of kind's eight waits at random, by the difficulty (D\_006F7740, in seconds), scaled by the percentage the weapon that hit t has in D\_006F79E0, in game frames (at least 1) |
 | `func_006C0BE0` | `game` 006C0BE0 | 89 | [draft](../../src/game/enemies/thanatos/thanatos_6_f1.c#L144) | Compares where it stands with the door it is heading for, by Thanatos\_GetRoomFloorBand's number for a place in the room |

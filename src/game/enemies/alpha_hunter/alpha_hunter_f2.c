@@ -50,7 +50,7 @@ void conditionally_encode_actor_action_and_flush_changed_record_candidate(ActorD
 extern u8 gFrameStep;
 void AlphaHunter_SendHiddenState(ActorD *a, s32 flag);
 
-void func_0057CB50(ActorD *a, s16 motion, f32 start, f32 blend);
+void Enemy_StartMotionLayers(ActorD *a, s16 motion, f32 start, f32 blend);
 
 /* Roaming step handler: step 0 starts motion 1 and picks a route goal. Step 1 keeps the goal fresh and turns toward the
    route point, picks the next idle or roam action when its timer runs out, and arms a reaction delay once it
@@ -649,7 +649,7 @@ void AlphaHunter_SetMotion(ActorD *a, s32 motion, f32 start) {
         if (a->act[0] == 5 && a->act[1] == 5 && motion == 4) {
             blend = 0.0f;
         }
-        func_0057CB50(a, motion, start, blend);
+        Enemy_StartMotionLayers(a, motion, start, blend);
         return;
     }
     tick_actor_animation_tracks_candidate(a, 1.0f);

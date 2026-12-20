@@ -63,4 +63,16 @@ void func_006D01E0(Thing *t);
 void func_006D0E80(Thing *t);
 #endif
 
+/* Waiting and entering the room. */
+#ifdef VERSION_F1
+void Thanatos_WaitStep(Thing *t);
+void func_006C3940(Thing *t);
+void Thanatos_PauseAfterEntryStep(Thing *t);
+#else
+void func_006D0A70(Thing *t);
+void func_006D38B0(Thing *t);
+void func_006D3D60(Thing *t);
+void func_006D3F40(Thing *t);
+#endif
+
 #endif

@@ -6592,7 +6592,7 @@ game,build_up_alignment_quaternion_for_one_or_two_modes_candidate,0x57c820,216,s
 game,Enemy_ApplyTiltAndMoveByType,0x57c900,128,version,src/game/enemies/enemies_f2.c,False,False,True
 game,Char_BounceHeadingOffWall,0x57c980,360,original,,False,False,True
 game,Enemy_HasTouchedCharacter,0x57caf0,96,shared,src/game/not_sorted_yet/enemy_messages_knockback_and_motions.c,False,False,True
-game,func_0057CB50,0x57cb50,260,version,src/game/player/player_28_f2.c,False,False,True
+game,Enemy_StartMotionLayers,0x57cb50,260,version,src/game/player/player_28_f2.c,False,False,True
 game,func_0057CC60,0x57cc60,280,version,src/game/player/player_28_f2.c,False,False,True
 game,func_0057CD80,0x57cd80,180,version,src/game/player/player_26_f2.c,False,False,True
 game,func_0057CE40,0x57ce40,568,version,src/game/items/items_f2.c,False,False,True
@@ -7232,7 +7232,7 @@ game,Crow_StartStepTimersF2,0x5b9b90,224,version,src/game/not_sorted_yet/not_sor
 game,func_005B9C70,0x5b9c70,628,original,,False,False,True
 game,Crow_StartHurt,0x5b9ef0,144,shared,src/game/enemies/crow/crow.c,False,False,True
 game,Char_StartAction3ByFlag,0x5b9f80,52,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
-game,Crow_SetMotion,0x5b9fc0,224,draft,src/game/not_sorted_yet/not_sorted_yet_41_f2.c,False,True,True
+game,Crow_SetMotion,0x5b9fc0,224,shared,src/game/enemies/crow/crow_motion_and_next_step.c,False,False,True
 game,Crow_ShowModelPartsF2,0x5ba0a0,256,version,src/game/not_sorted_yet/not_sorted_yet_28_f2.c,False,False,True
 game,func_005BA1A0,0x5ba1a0,16,version,src/game/not_sorted_yet/not_sorted_yet_f2.c,False,False,True
 game,Crow_MoveByMotionStepF2,0x5ba1b0,244,version,src/game/not_sorted_yet/not_sorted_yet_35_f2.c,False,False,True

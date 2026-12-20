@@ -798,3 +798,6 @@ gEnemyPoseChecks = 0x0074E600;
 gEnemySlideStarts = 0x0074E790;
 // src: BEHAVIOUR crow move step 13, the same twenty-frame glide to the received pose as File 1
 Crow_GlideToSentPose = 0x005B7750; // type:func
+
+// src: BEHAVIOUR takes the motion bank and two frame indices from gEnemyMotionTables and starts every layer
+Enemy_StartMotionLayers = 0x0057CB50; // type:func
