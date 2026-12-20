@@ -728,7 +728,6 @@ int inflate_trees_bits(uIntf *c, uIntf *bb, inflate_huft **tb, inflate_huft *hp,
     return r;
 }
 
-#ifdef NON_MATCHING   /* one instruction more: the second huft_build call sets its arguments in another order */
 /* The length and distance tables of RFC 1951 (zlib's cplens, cplext, cpdist, cpdext). */
 uInt D_005FAE10[31] = {
     3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15,
@@ -755,6 +754,8 @@ char D_005FB0A0[] = "incomplete literal/length tree";
 char D_005FB0C0[] = "oversubscribed distance tree";
 char D_005FB0E0[] = "incomplete distance tree";
 char D_005FB100[] = "empty distance tree with lengths";
+
+#ifdef NON_MATCHING   /* one instruction more: the second huft_build call sets its arguments in another order */
 // src: MH2 0x00756DA0 (zlib inftrees.c)
 /* inflate_trees_dynamic: the literal/length and distance trees of a
  * dynamic block. */

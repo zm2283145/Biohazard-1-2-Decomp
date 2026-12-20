@@ -1,6 +1,6 @@
 // cc: ee-gcc2.96 -O2 -G0
 /* FILE 2 ONLY | libraries > cri > adx > adx_bsc_f2.c */
-/* CRI ADX: single values read from the handles of the decoder, the file streams, the output and a memory joint.
+/* CRI ADX: single values read from the handles of the decoder, the file streams and the output.
    From fzero-gx-decomp (CC0): src/dol/adx/adx_bsc.c. */
 #define ADXB_GetBlkSmpl func_00124BA8
 #define ADXB_GetSfreq func_00124B30
@@ -15,11 +15,6 @@ typedef struct Ps2Rna {
     char pad0[0x28];
     int sfreq;      /* 0x28 */
 } Ps2Rna;
-
-typedef struct SjMem {
-    char pad0[0x18];
-    int bsize;      /* 0x18 */
-} SjMem;
 
 /* The stream joint a file stream reads into. */
 // src: FZERO src/dol/adx/adx_bsc.c fn_80045414
@@ -43,13 +38,6 @@ int ADXSJD_GetDecDtLen(AdxSjdObj *sjd) {
 // src: FZERO src/dol/adx/adx_bsc.c fn_800454FC
 int func_0013EDA0(Ps2Rna *rna) {
     return rna->sfreq;
-}
-
-/* The size of the joint's memory. */
-/* likely: SJMEM_GetBufSize (high; File 1's function of that name is the same code) */
-// src: FZERO src/dol/adx/adx_bsc.c fn_8004550C
-int func_0013F490(SjMem *sj) {
-    return sj->bsize;
 }
 
 /* How many samples of one channel a block holds. */

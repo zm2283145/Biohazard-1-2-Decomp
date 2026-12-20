@@ -41,6 +41,8 @@ Built into GAME.BIN, NETAQ.BIN. A file whose name ends in `_f1` or `_f2` is for 
 | `set_shop_slot_state_by_code` | Writes the state of every used shop slot found by code (by player id when code is 0) |
 | `get_shop_slot_state_by_code` | The state of the used shop slot found by code (by player id when code is 0), or 0 |
 
+### [aq_labels.c](aq_labels.c)
+
 ### [aq_leaf.c](aq_leaf.c)
 
 | Function | What it does |

@@ -1134,7 +1134,9 @@ MenuText D_00559950[6] = {
     { 4, 0, 1, 448, 32, 48, 56 },
     { 3, 0, 0, 496, 32, 144, 56 },
 };
-extern MenuText D_00559998[];
+MenuText D_00559998[] = {
+    { 0, 1, 0, 496, 32, 144, 56 },
+};
 s16 D_005599B0[6][4] = {
     { 192, 136, 256, 32 },
     { 208, 176, 224, 32 },
@@ -2027,7 +2029,8 @@ MenuText D_00559E80[22] = {
     { 37, 0, 0, 112, 418, 16, 16 },
     { 53, 0, 0, 272, 418, 40, 16 },
 };       /* the screen position screen's boxes */
-extern MenuPos D_00559F88[];        /* each line's place */
+/* Locations of the three screen adjustment labels. */
+MenuPos D_00559F88[] = { { 242, 50 }, { 130, 414 }, { 320, 414 } };
 extern char *D_0055B178[];          /* the lines */
 extern char D_00560ED8[], D_00560EE0[], D_00560EE8[];   /* the sideways offset: zero, positive, negative */
 extern char D_00560EF0[], D_00560EF8[], D_00560F00[];   /* the same, up and down */
@@ -5469,7 +5472,8 @@ void build_purchased_sound_collection_rows(MenuState *m) {
     }
 }
 
-extern MenuText D_0055DC88;         /* a cell's picture */
+MenuText D_0055D40C __attribute__((aligned(4))) = { 66, 0, 0, 336, 308, 228, 68 };
+MenuText D_0055DC88 = { 0, 0, 0, 24, 136, 56, 40 };         /* a cell's picture */
 MenuFont D_0055D420[179] = {
     { 0, 0, 192, 56, 40 },
     { 0, 56, 192, 56, 40 },
@@ -5771,9 +5775,7 @@ void draw_collection_sixteen_entry_grid_with_lock_and_price_state(MenuState *m) 
 }
 #endif
 
-extern u8 D_0055FBA0[][2];      /* the list tabs' two pictures */
-extern u8 D_0055FBAA[][2];      /* per list: the lit ones */
-extern u8 D_0055FBAB[][2];
+extern u8 D_0055FBA0[2][5][2];     /* dim and lit tabs */
 
 /* The list tabs: all five dim, then the picked list's two pictures lit.
    File 1 only. */
@@ -5781,10 +5783,9 @@ void draw_collection_category_tabs(MenuState *m) {
     s8 i;
 
     for (i = 4; i >= 0; i--) {
-        draw_collection_layout_sprites(&gCollectionLayout[D_0055FBA0[i][0]], gCollectionFonts, 1, 0xFF808080);
-        draw_collection_layout_sprites(&gCollectionLayout[D_0055FBA0[i][1]], gCollectionFonts, 1, 0xFF808080);
+        draw_collection_layout_sprites(&gCollectionLayout[D_0055FBA0[0][i][0]], gCollectionFonts, 1, 0xFF808080);
+        draw_collection_layout_sprites(&gCollectionLayout[D_0055FBA0[0][i][1]], gCollectionFonts, 1, 0xFF808080);
     }
-    draw_collection_layout_sprites(&gCollectionLayout[D_0055FBAA[m->unk4][0]], gCollectionFonts, 1, -1);
-    draw_collection_layout_sprites(&gCollectionLayout[D_0055FBAB[m->unk4][0]], gCollectionFonts, 1, -1);
+    draw_collection_layout_sprites(&gCollectionLayout[D_0055FBA0[1][m->unk4][0]], gCollectionFonts, 1, -1);
+    draw_collection_layout_sprites(&gCollectionLayout[D_0055FBA0[1][m->unk4][1]], gCollectionFonts, 1, -1);
 }
-

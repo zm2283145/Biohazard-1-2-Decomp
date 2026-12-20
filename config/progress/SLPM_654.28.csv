@@ -1691,7 +1691,7 @@ main,PS2RNA_SetTotalNumSmpl,0x13eec0,28,shared,libraries/cri/adx/mpvapi_1.c,Fals
 main,PS2RNA_SetStmHdInfo,0x13eee0,36,shared,libraries/sony/netgui/copy_in_main/func_00108338_2.c,False,False,True
 main,PS2RNA_GetSjUni,0x13ef08,20,shared,libraries/cri/adx/ps2_rna_scan.c,False,False,True
 main,PS2RNA_GetSjRmt,0x13ef20,20,shared,libraries/cri/adx/ps2_rna_scan.c,False,False,True
-main,RNACRS_Init,0x13ef38,12,version,libraries/cri/not_identified/obj_0015E5E0.gcc_0_func_0015E788_f1.c,False,False,True
+main,RNACRS_Init,0x13ef38,12,shared,libraries/cri/adx/rna_crs_init.c,False,False,True
 main,SJCRS_Finish,0x13ef48,12,shared,libraries/cri/stream_joint/sjcrs.c,False,False,True
 main,SJCRS_BeginSvr,0x13ef58,24,shared,libraries/cri/stream_joint/sjcrs.c,False,False,True
 main,SJCRS_EndSvr,0x13ef70,24,shared,libraries/cri/stream_joint/sjcrs.c,False,False,True
@@ -1704,7 +1704,7 @@ main,SJMEM_Init,0x13f000,76,shared,libraries/cri/stream_joint/sj_mem_0_SJMEM_Ini
 main,SJMEM_Finish,0x13f050,76,shared,libraries/cri/stream_joint/sj_mem_0_SJMEM_Finish.c,False,False,True
 main,SJMEM_Create,0x13f0a0,200,shared,libraries/cri/stream_joint/sj_mem_0_SJMEM_Create.c,False,False,True
 main,SJMEM_Destroy,0x13f168,52,shared,libraries/cri/stream_joint/sj_mem_0_SJMEM_Destroy.c,False,False,True
-main,SJMEM_GetUuid,0x13f1a0,8,version,libraries/cri/stream_joint/sj_mem_0_SJMEM_GetUuid_f1.c,False,False,True
+main,SJMEM_GetUuid,0x13f1a0,8,shared,libraries/cri/stream_joint/sj_mem_access.c,False,False,True
 main,SJMEM_EntryErrFunc,0x13f1a8,12,version,libraries/cri/stream_joint/sj_mem_0_SJMEM_EntryErrFunc_f1.c,False,False,True
 main,SJMEM_Reset,0x13f1b8,16,shared,libraries/cri/stream_joint/sj_mem_0_SJMEM_Reset.c,False,False,True
 main,SJMEM_GetNumData,0x13f1c8,72,shared,libraries/cri/stream_joint/sj_mem_0_SJMEM_GetNumData.c,False,False,True
@@ -1712,8 +1712,8 @@ main,SJMEM_GetChunk,0x13f210,188,shared,libraries/cri/stream_joint/sj_mem_0_SJME
 main,SJMEM_PutChunk,0x13f2d0,152,shared,libraries/cri/stream_joint/sj_mem_0_SJMEM_PutChunk.c,False,False,True
 main,SJMEM_UngetChunk,0x13f368,248,shared,libraries/cri/stream_joint/sj_mem_0_SJMEM_UngetChunk.c,False,False,True
 main,SJMEM_IsGetChunk,0x13f460,164,shared,libraries/cri/stream_joint/sj_mem_0_SJMEM_IsGetChunk.c,False,False,True
-main,SJMEM_GetBufPtr,0x13f508,8,version,libraries/cri/stream_joint/sj_mem_0_SJMEM_GetBufPtr_f1.c,False,False,True
-main,SJMEM_GetBufSize,0x13f510,8,version,libraries/cri/stream_joint/sj_mem_0_SJMEM_GetBufSize_f1.c,False,False,True
+main,SJMEM_GetBufPtr,0x13f508,8,shared,libraries/cri/stream_joint/sj_mem_access.c,False,False,True
+main,SJMEM_GetBufSize,0x13f510,8,shared,libraries/cri/stream_joint/sj_mem_access.c,False,False,True
 main,SJRBF_Error,0x13f518,28,shared,libraries/cri/stream_joint/sj_mem_1.c,False,False,True
 main,SJRBF_Init,0x13f538,96,shared,libraries/cri/stream_joint/sj_rbf.c,False,False,True
 main,SJRBF_Finish,0x13f598,76,shared,libraries/cri/stream_joint/sj_rbf.c,False,False,True
@@ -1769,7 +1769,7 @@ main,SJRMT_Finish,0x140c18,60,shared,libraries/cri/stream_joint/sjrmt.c,False,Fa
 main,sjx_rcvcbf,0x140c58,156,shared,libraries/cri/stream_joint/sjx_0_sjx_rcvcbf.c,False,False,True
 main,sjx_sndcbf,0x140cf8,272,shared,libraries/cri/stream_joint/sjx_0_sjx_sndcbf.c,False,False,True
 main,sjx_rcvcbf_iop,0x140e08,144,shared,libraries/cri/stream_joint/sjx_0_sjx_rcvcbf.c,False,False,True
-main,sjx_sndcbf_iop,0x140e98,272,version,libraries/cri/stream_joint/sjx_1_f1.c,False,False,True
+main,sjx_sndcbf_iop,0x140e98,272,shared,libraries/cri/stream_joint/sjx_send_iop.c,False,False,True
 main,SJX_ExecServer,0x140fa8,20,shared,libraries/cri/stream_joint/sjx_0_SJX_ExecServer.c,False,False,True
 main,SJX_Init,0x140fc0,408,shared,libraries/cri/stream_joint/sjx_0_SJX_Init.c,False,False,True
 main,SJX_Finish,0x141158,120,shared,libraries/cri/stream_joint/sjx_0_SJX_Finish.c,False,False,True

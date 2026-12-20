@@ -828,7 +828,9 @@ typedef struct {
 extern s16 D_0056B010[][2];     /* the four prompts' places */
 extern u8 D_0056B020[];
 extern u8 D_0056B068[];
-extern u8 D_0056B074[];
+Item12 D_0056B074[] __attribute__((aligned(4))) = {
+    { { 20, 0, 236, 144, 16, 16 } },
+};
 extern u8 D_0056B080[];
 extern u8 D_0056B08C[];
 extern u32 D_002496B4;
@@ -1326,7 +1328,8 @@ LitBox D_0056A9F0[22] = {
     { 37, 0, 0, 112, 418, 16, 16 },
     { 53, 0, 0, 272, 418, 40, 16 },
 };
-extern s16 D_0056AAF8[][2];     /* the title lines' places */
+/* Positions of the three title lines. */
+s16 D_0056AAF8[][2] = { { 242, 50 }, { 130, 414 }, { 320, 414 } };
 extern char D_0056C608[], D_0056C610[], D_0056C618[], D_0056C620[], D_0056C628[], D_0056C630[];
 char **get_screen_adjust_text(void);
 char *strcpy(char *dst, const char *src);
@@ -2028,7 +2031,7 @@ void draw_file_source_prompt(void) {
     func_0054BFF0((Item12 *)D_0056B020, 6, -1);
     func_0054BFF0((Item12 *)D_0056B068, 1, D_002496B4);
     if (gFilesFromHddOption[0] == 0) {
-        func_0054BFF0((Item12 *)D_0056B074, 1, -1);
+        func_0054BFF0(D_0056B074, 1, -1);
     } else {
         func_0054BFF0((Item12 *)D_0056B080, 1, -1);
     }

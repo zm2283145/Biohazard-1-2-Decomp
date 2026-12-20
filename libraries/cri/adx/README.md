@@ -34,8 +34,8 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [adx_bahx_f2.c](adx_bahx_f2.c) | File 2 only | `ADXB_ExecOneAhx` |
 | [adx_bahx_2.c](adx_bahx_2.c) | Both games | `ADXB_ExecOneAhx` |
 | [adx_bsc.c](adx_bsc.c) | Both games | `ADXB_GetNumChan` |
-| [adx_bsc_f2.c](adx_bsc_f2.c) | File 2 only | `ADXSTM_GetSj`, `ADXSJD_GetDecPos`, `ADXSJD_GetDecDtLen`, `func_0013EDA0`, `func_0013F490` and 2 more |
-| [adx_bsc_1_f2.c](adx_bsc_1_f2.c) | File 2 only | `func_0012FA70`, `func_0013F488` |
+| [adx_bsc_f2.c](adx_bsc_f2.c) | File 2 only | `ADXSTM_GetSj`, `ADXSJD_GetDecPos`, `ADXSJD_GetDecDtLen`, `func_0013EDA0`, `ADXB_GetBlkSmpl` and 1 more |
+| [adx_bsc_1_f2.c](adx_bsc_1_f2.c) | File 2 only | `func_0012FA70` |
 | [adx_bsc_2.c](adx_bsc_2.c) | Both games | `ADXB_GetOutBps`, `ADXB_GetAinfLen`, `ADXB_GetDefOutVol`, `ADXB_GetDefPan`, `adxb_get_key` and 4 more |
 | [adx_bsc_3_f2.c](adx_bsc_3_f2.c) | File 2 only | `func_0013EDA8` |
 | [adx_bsc_4_f2.c](adx_bsc_4_f2.c) | File 2 only | `func_0012FA80` |
@@ -414,6 +414,7 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [ps2rna_scan.c](ps2rna_scan.c) | Both games | `PS2RNA_Flush` |
 | [ps2rna_tables_f1.c](ps2rna_tables_f1.c) | File 1 only |  |
 | [ps2rna_tables_f2.c](ps2rna_tables_f2.c) | File 2 only |  |
+| [rna_crs_init.c](rna_crs_init.c) | Both games | `func_0015E788` |
 | [stubDecode_f2.c](stubDecode_f2.c) | File 2 only | `stubDecode`, `NetISetBufferSize` |
 
 Made by `tools/signs.py`.

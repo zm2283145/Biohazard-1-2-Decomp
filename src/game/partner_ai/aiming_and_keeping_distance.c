@@ -5,12 +5,9 @@
 #include "partner_ai.h"
 #include "vu0.h"
 
-extern PartnerStep jtbl_00839CA0[];
 s32 dispatch_reason2_behavior(DrawObjFull *obj, s32 k);
 s32 dispatch_reason3_behavior(DrawObjFull *obj, s32 k);
 s32 wait_within_waypoint_radius(DrawObjFull *obj);
-extern s32 (*jtbl_00839CC0[])(DrawObjFull *obj, s32 k);
-extern s32 (*jtbl_00839CF0[])(DrawObjFull *obj, s32 k);
 
 /* Runs step k of the table at 0x839CA0
    Both games. */
@@ -572,3 +569,41 @@ s32 single_actor_special_reason_or_slot_flag(DrawObjFull *obj) {
     }
     return 0;
 }
+
+/* Control primitives and the two groups of movement behaviours. */
+PartnerStep jtbl_00839CA0[] = {
+    (PartnerStep)control_primitive0_stub,
+    (PartnerStep)hold_control_400_until_state_change,
+    (PartnerStep)run_control_400_trigger_repeat,
+    (PartnerStep)wait_single_actor_dynamic_state_zero,
+    (PartnerStep)sequence_control_prepare_repeat,
+    (PartnerStep)approach_target_until_near,
+    (PartnerStep)sequence_approach_and_control,
+    (PartnerStep)sequence_timed_control_repeat,
+};
+
+PartnerStep jtbl_00839CC0[] = {
+    (PartnerStep)single_reason_two_behavior_pending_stub,
+    (PartnerStep)reason2_behavior1_arrival_thunk,
+    (PartnerStep)wait_within_waypoint_radius,
+    (PartnerStep)single_reason_two_behavior_pending_stub,
+    (PartnerStep)single_reason_two_behavior_pending_stub,
+    (PartnerStep)single_reason_two_behavior_pending_stub,
+    (PartnerStep)single_reason_two_behavior_pending_stub,
+    (PartnerStep)single_reason_two_behavior_pending_stub,
+    (PartnerStep)single_reason_two_behavior_pending_stub,
+    (PartnerStep)single_reason_two_behavior_pending_stub,
+};
+
+PartnerStep jtbl_00839CF0[] = {
+    (PartnerStep)reason3_behavior_stub,
+    (PartnerStep)move_single_actor_away_from_target,
+    (PartnerStep)reason3_behavior2_complete,
+    (PartnerStep)reason3_behavior3_complete,
+    (PartnerStep)reason3_behavior4_complete,
+    (PartnerStep)reason3_behavior_stub,
+    (PartnerStep)reason3_behavior_stub,
+    (PartnerStep)reason3_behavior_stub,
+    (PartnerStep)reason3_behavior_stub,
+    (PartnerStep)reason3_behavior_stub,
+};

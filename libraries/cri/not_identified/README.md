@@ -64,7 +64,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [func_0045A998_27_f2.c](func_0045A998_27_f2.c) | File 2 only | `sceNetGlueThreadInit` |
 | [func_00100B60.c](func_00100B60.c) | Both games | `__initialize_cpp_rts` |
 | [func_00140A40_f2.c](func_00140A40_f2.c) | File 2 only | `SJRMT_PutChunk` |
-| [func_00140E18_f2.c](func_00140E18_f2.c) | File 2 only | `sjx_sndcbf` |
 | [func_00171D40.c](func_00171D40.c) | Both games | `sfmpvp_ConsumePsc` |
 | [func_001409F0_f2.c](func_001409F0_f2.c) | File 2 only | `SJRMT_UngetChunk` |
 | [func_00140950_f2.c](func_00140950_f2.c) | File 2 only | `SJRMT_Reset` |
@@ -74,8 +73,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [get_fp_from_fname_f2.c](get_fp_from_fname_f2.c) | File 2 only | `get_fp_from_fname` |
 | [glue_f2.c](glue_f2.c) | File 2 only | `close`, `sfuo_IsTerm` |
 | [glue_1_f2.c](glue_1_f2.c) | File 2 only | `func_001149D0`, `sfuo_IsPrepEnd` |
-| [libkernl_f2.c](libkernl_f2.c) | File 2 only | `sceResetttyinit` |
-| [libkernl_1_f2.c](libkernl_1_f2.c) | File 2 only | `sceResetttyinit` |
 | [libkernl_5_f2.c](libkernl_5_f2.c) | File 2 only | `Exit` |
 | [obj_0013ED80.gcc.c](obj_0013ED80.gcc.c) | Both games | `get_PS2RNA_configured_sampling_frequency_candidate`, `func_0013ED88`, `get_PS2RNA_configured_volume_attenuation_candidate` |
 | [obj_0013ED80.gcc_1.c](obj_0013ED80.gcc_1.c) | Both games | `get_PS2RNA_configured_sampling_frequency_candidate` |
@@ -96,7 +93,6 @@ Built into the main executable. A file whose name ends in `_f1` or `_f2` is for 
 | [obj_0015ACA0.gcc_o1_3_f2.c](obj_0015ACA0.gcc_o1_3_f2.c) | File 2 only | `func_00187390` |
 | [obj_0015ACA0.gcc_o1_4_f2.c](obj_0015ACA0.gcc_o1_4_f2.c) | File 2 only | `func_001873B0` |
 | [obj_0015E5E0.gcc_0_func_0015E7C0.c](obj_0015E5E0.gcc_0_func_0015E7C0.c) | Both games | `func_0015E7C0` |
-| [obj_0015E5E0.gcc_0_func_0015E788_f1.c](obj_0015E5E0.gcc_0_func_0015E788_f1.c) | File 1 only | `func_0015E788` |
 | [obj_0017A5E0.gcc.c](obj_0017A5E0.gcc.c) | Both games | `func_0017A5E0`, `func_0017A630`, `func_0017A638` |
 | [obj_0017C860.gcc_f1.c](obj_0017C860.gcc_f1.c) | File 1 only | `func_0017C8A8` |
 | [obj_0017DFF0.gcc.c](obj_0017DFF0.gcc.c) | Both games | `func_0017E070` |

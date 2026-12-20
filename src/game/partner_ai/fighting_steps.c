@@ -8,8 +8,6 @@
 
 s32 single_policy_optional_gate_always_false(DrawObjFull *obj, s32 k);
 s32 dispatch_alt_task_with_status(DrawObjFull *obj, s32 k);
-extern PartnerStep jtbl_00839C10[];
-extern PartnerStep jtbl_00839C70[];
 s32 Char_IsInFrontOf(DrawObjFull *t, DrawObjFull *obj, s32 mode);
 
 #ifdef VERSION_F2   /* File 2 keeps a thing's def 0x18 higher (thing.h gives File 1's layout) */
@@ -1298,3 +1296,46 @@ s32 alt_task_resume_waypoint_c(DrawObjFull *obj) {
     }
     return 0;
 }
+
+/* The dispatcher passes the step number as well as the partner. */
+PartnerStep jtbl_00839C10[] = {
+    (PartnerStep)single_task_step_immediate_complete,
+    (PartnerStep)task_step_action4_1_or_5_units,
+    (PartnerStep)task_step_action4_random_units,
+    (PartnerStep)task_step_action4_3_or_15_units,
+    (PartnerStep)single_task_step_immediate_complete,
+    (PartnerStep)single_task_step_immediate_complete,
+    (PartnerStep)task_step_action4_target_units,
+    (PartnerStep)single_task_step_immediate_complete,
+    (PartnerStep)single_task_step_route_request_mode_two,
+    (PartnerStep)single_task_step_route_mode_zero_thunk,
+    (PartnerStep)single_task_step_route_mode_one_thunk,
+    (PartnerStep)Partner_FightStepKind2,
+    (PartnerStep)single_task_step_request_823040_and_wait,
+    (PartnerStep)task_step_reference_target_action6,
+    (PartnerStep)task_step_action4_1_or_5_units_alt,
+    (PartnerStep)task_step_active_target_action6,
+    (PartnerStep)task_step_route_request_mode3,
+    (PartnerStep)task_step_route_mode5_thunk_a,
+    (PartnerStep)task_step_route_mode5_thunk_b,
+    (PartnerStep)single_task_step_route_mode_six_thunk,
+    (PartnerStep)task_step_active_random_action6,
+    (PartnerStep)task_step_active_target_action5,
+    (PartnerStep)task_step_action7_random_repeat,
+#ifdef VERSION_F2
+    (PartnerStep)run_partner_go_to_place_step,
+#endif
+};
+
+PartnerStep jtbl_00839C70[] = {
+    (PartnerStep)single_alternate_task_immediate_complete,
+    (PartnerStep)alt_task_resume_waypoint_a,
+    (PartnerStep)alt_task_resume_waypoint_b,
+    (PartnerStep)alt_task_resume_waypoint_c,
+    (PartnerStep)single_alternate_task_immediate_complete,
+    (PartnerStep)single_alternate_task_immediate_complete,
+    (PartnerStep)single_alternate_task_immediate_complete,
+    (PartnerStep)single_alternate_task_immediate_complete,
+    (PartnerStep)single_alternate_task_immediate_complete,
+    (PartnerStep)single_alternate_task_immediate_complete,
+};

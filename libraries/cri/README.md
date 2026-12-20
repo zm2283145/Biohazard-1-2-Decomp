@@ -10,12 +10,12 @@ Built into the main executable, NETHTTP.BIN. A file whose name ends in `_f1` or 
 
 | Folder | What it is | Functions in C |
 |---|---|---|
-| [adx/](adx) | CRI ADX: music and sound streams | 809 |
+| [adx/](adx) | CRI ADX: music and sound streams | 808 |
 | [files/](files) | CRI's file system, and its disc and host file reading | 169 |
 | [mpeg_video/](mpeg_video) | CRI's MPEG video decoder | 172 |
-| [not_identified/](not_identified) | CRI code whose part of CRI's libraries nobody has worked out | 222 |
+| [not_identified/](not_identified) | CRI code whose part of CRI's libraries nobody has worked out | 218 |
 | [sofdec/](sofdec) | CRI Sofdec: the movie player | 1,437 |
-| [stream_joint/](stream_joint) | CRI's stream joints: the buffers that pass data between its parts | 93 |
+| [stream_joint/](stream_joint) | CRI's stream joints: the buffers that pass data between its parts | 90 |
 | [system/](system) | CRI's shared helpers | 145 |
 
 Made by `tools/signs.py`.

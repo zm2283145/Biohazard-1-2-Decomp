@@ -74,6 +74,18 @@ typedef struct {
 
 extern PartnerPlan D_00839500[];
 typedef s32 (*PartnerStep)(DrawObjFull *obj, s32 k);
+
+extern PartnerStep jtbl_00839C10[];
+extern PartnerStep jtbl_00839C70[];
+extern PartnerStep jtbl_00839CA0[];
+extern PartnerStep jtbl_00839CC0[];
+extern PartnerStep jtbl_00839CF0[];
+
+s32 run_control_400_trigger_repeat(DrawObjFull *obj);
+#ifdef VERSION_F2
+s32 run_partner_go_to_place_step(DrawObjFull *obj);
+#endif
+
 extern u8 gRoomVariant[];
 
 typedef struct {

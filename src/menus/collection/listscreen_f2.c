@@ -55,9 +55,7 @@ extern u8 D_00565F18[];
 extern char *D_00568488[];      /* the yes/no prompt's three lines */
 extern char *D_00568494[];
 extern char *D_005684B8[];
-extern u8 D_00568870[][2];
-extern u8 D_0056887A[][2];
-extern u8 D_0056887B[][2];
+extern u8 D_00568870[2][5][2];     /* dim and lit tabs */
 extern char D_0056BF10[];
 s32 measure_text_width(char *s);
 void register_unique_render_callback_up(void (*fn)(void));
@@ -1235,11 +1233,11 @@ void Shop_DrawTabs(ShopWork *w) {
     s8 i;
 
     for (i = 4; i >= 0; i--) {
-        func_0054BDB0(&gCollectionLayout[D_00568870[i][0]], gCollectionFonts, 1, 0xFF808080);
-        func_0054BDB0(&gCollectionLayout[D_00568870[i][1]], gCollectionFonts, 1, 0xFF808080);
+        func_0054BDB0(&gCollectionLayout[D_00568870[0][i][0]], gCollectionFonts, 1, 0xFF808080);
+        func_0054BDB0(&gCollectionLayout[D_00568870[0][i][1]], gCollectionFonts, 1, 0xFF808080);
     }
-    func_0054BDB0(&gCollectionLayout[D_0056887A[w->unk10][0]], gCollectionFonts, 1, -1);
-    func_0054BDB0(&gCollectionLayout[D_0056887B[w->unk10][0]], gCollectionFonts, 1, -1);
+    func_0054BDB0(&gCollectionLayout[D_00568870[1][w->unk10][0]], gCollectionFonts, 1, -1);
+    func_0054BDB0(&gCollectionLayout[D_00568870[1][w->unk10][1]], gCollectionFonts, 1, -1);
 }
 
 /* The buying window: the yes/no question over the picked entry, its two lines and the cost (state 2),
@@ -2103,4 +2101,3 @@ void Shop_DrawPictures(ShopWork *w) {
     }
 }
 #pragma pop
-

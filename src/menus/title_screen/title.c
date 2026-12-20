@@ -4030,8 +4030,7 @@ void start_character_wheel_turn(TitleWork *w, SelectWork *s) {
 #endif
 
 
-extern s16 D_00559520[5];       /* the costume arrows' places */
-extern s16 D_0055952A[5];
+extern s16 D_00559520[2][5];    /* the costume arrows' places */
 extern s16 D_005583F0[5][3];    /* the profile lines: x, y, font size */
 extern char *D_00558330[];      /* profile text, five lines per character */
 extern char *D_00558318[];      /* costume names */
@@ -4101,7 +4100,7 @@ void draw_character_step(TitleWork *w, SelectWork *s) {
             break;
         }
     }
-    pos = many == 0 ? D_00559520 : D_0055952A;
+    pos = many == 0 ? D_00559520[0] : D_00559520[1];
     e = &s->elems[153];
     for (i = 0; i < 5; i++, e++, pos++) {
         if (*pos == 0) {

@@ -341,7 +341,7 @@ The partners the computer plays offline: choosing a goal, walking, fighting, usi
 | `classify_item_capacity_or_combine` | `single` 00833530 | 130 | [draft](../../src/game/partner_ai/picking_up_items.c#L41) | Its name says: classify item capacity or combine |
 | `collect_matching_region_objects` | `single` 00829D50 | 147 | [draft](../../src/game/partner_ai/places_and_zones.c#L531) | The zones (on, and not unk3D) at pos (kind 0x85: at the partner; 0x80/0x81 within r) whose top is near pos's height, into out by priority (unk32); how many |
 | `estimate_actor_travel_units` | `single` 0082A420 | 155 | [draft](../../src/game/partner_ai/places_and_zones.c#L396) | How many frames motion takes the partner from `from` to `to`, by its speed for the motion's row (rows 0-6 also by unkB9B); half as many while gOptionsHalfRate |
-| `send_partner_near_enemy` | `single` 008327C0 | 156 | [draft](../../src/game/partner_ai/aiming_and_keeping_distance.c#L68) | The partner heads for a place by the watched enemy: kinds 0-2 and 4-6 by its danger distance 0-2, toward it or (4-6) away; kind 3 by the player's position, in the player's room |
+| `send_partner_near_enemy` | `single` 008327C0 | 156 | [draft](../../src/game/partner_ai/aiming_and_keeping_distance.c#L65) | The partner heads for a place by the watched enemy: kinds 0-2 and 4-6 by its danger distance 0-2, toward it or (4-6) away; kind 3 by the player's position, in the player's room |
 | `choose_weighted_admitted_room_node` | `single` 008264F0 | 181 | [draft](../../src/game/partner_ai/places_and_zones.c#L152) | A place of room `room` to go to (not `not`; with check 1 only ones find\_single\_cross\_room\_link\_by\_triplet allows) that the partner can reach, picked at random by the places' weights; -1 none |
 | `combine_char_specific_items` | `single` 00834A20 | 269 | [draft](../../src/game/partner_ai/using_items.c#L207) | The partner combines items its character knows how to: character 3's 0x195 (with D\_0083A248's, some only hurt or ...), character 4's 0x19A and pairs Item\_GetCombineKind rates, character 7's 0x12C ... |
 
@@ -655,9 +655,9 @@ The Collection menu, its list screens and unlock flags.
 
 | Function | Address | Instructions | Goes in | What it seems to do |
 |---|---|---|---|---|
-| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L5369) | Its name says: build purchased movie groups |
-| `step_brightness_screen` | `demo` 0054A100 | 322 | [draft](../../src/menus/collection/collection_f1.c#L1858) | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80 |
-| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5662) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
+| `build_purchased_movie_groups` | `demo` 00555390 | 193 | [draft](../../src/menus/collection/collection_f1.c#L5372) | Its name says: build purchased movie groups |
+| `step_brightness_screen` | `demo` 0054A100 | 322 | [draft](../../src/menus/collection/collection_f1.c#L1860) | The brightness screen: left and right (4, 8) set the brightness (two a step below 0x80 and from it, one above), shown as it goes; Circle (0x10) keeps it, 0x4000 resets it to 0x80 |
+| `draw_collection_sixteen_entry_grid_with_lock_and_price_state` | `demo` 00555B30 | 473 | [draft](../../src/menus/collection/collection_f1.c#L5666) | The pictures list's page: sixteen cells (two rows of eight) from entry unk10, each with its picture (a lock until it is open), its number and its price, under the list's tabs, scroll bar and blinking ... |
 
 ## Menus: inventory map and files
 
@@ -706,10 +706,10 @@ The title screen, the menus before a game, the demos.
 | `func_00540040` | `demo` 00540040 | 2 | a new file | Nothing known yet |
 | `start_character_wheel_turn` | `demo` 00545350 | 119 | [draft](../../src/menus/title_screen/title.c#L3977) | Starts a turn of the character wheel (sub 0: to the right) |
 | `func_00552840` | `demo` 00552840 | 205 | [title.c](../../src/menus/title_screen/title.c) | Called by func\_00551F80. Calls set\_active\_font\_draw\_order, set\_font\_square\_size, set\_active\_font\_palette\_index |
-| `draw_partner_step` | `demo` 00546D40 | 340 | [draft](../../src/menus/title_screen/title.c#L4783) | Its name says: draw partner step |
-| `draw_difficulty_step` | `demo` 00547CF0 | 382 | [draft](../../src/menus/title_screen/title.c#L4869) | Draws the difficulty screen |
-| `draw_character_step` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L4045) | Draws the character screen (or the item list, sel 6) |
-| `run_partner_step` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4247) | The select screen's partner step (state 10): chooses whether the player gets partners (gBootInfo[5] is 0 or 2), goes on to the difficulty step on confirm and back to the character step on cancel |
+| `draw_partner_step` | `demo` 00546D40 | 340 | [draft](../../src/menus/title_screen/title.c#L4782) | Its name says: draw partner step |
+| `draw_difficulty_step` | `demo` 00547CF0 | 382 | [draft](../../src/menus/title_screen/title.c#L4868) | Draws the difficulty screen |
+| `draw_character_step` | `demo` 00546500 | 528 | [draft](../../src/menus/title_screen/title.c#L4044) | Draws the character screen (or the item list, sel 6) |
+| `run_partner_step` | `demo` 00547340 | 619 | [draft](../../src/menus/title_screen/title.c#L4246) | The select screen's partner step (state 10): chooses whether the player gets partners (gBootInfo[5] is 0 or 2), goes on to the difficulty step on confirm and back to the character step on cancel |
 | `run_select_state_machine` | `demo` 00543050 | 636 | [draft](../../src/menus/title_screen/title.c#L2010) | The select screen: first the save data question, then the screens of the select itself |
 
 ## Online: connection
@@ -1031,7 +1031,7 @@ Playing offline: the game's messages without a network. The partners' AI is in g
 | `func_005A4990` | `netwk` 005A4990 | 109 | [draft](../../libraries/access/ask_kana_kanji/ime_word.c#L32) | Call 0x1E adds and 0x1F deletes the word in a: a[0] the mode, a[1] the reading in Shift-JIS, a[2] the word, a[3] the part of speech, a[-1] the call number |
 | `func_0059BD30` | `netwk` 0059BD30 | 124 | [draft](../../libraries/access/ask_kana_kanji/synonym.c#L54) | Fills result with the synonyms of the first len bytes of key: 1 when there are some, 0 when there are none, 2 on a read error and -3 with no dictionary |
 | `setu_end` | `netwk` 0059B9C0 | 131 | [draft](../../libraries/access/ask_kana_kanji/imef.c#L635) | MH1's setu\_end: a character code (a0) is tested against lists of codes, with the kind byte flag deciding the answer |
-| `inflate_trees_dynamic` | `netwk` 005C4090 | 133 | [draft](../../libraries/open_source/zlib/inflate.c#L761) | inflate\_trees\_dynamic: the literal/length and distance trees of a dynamic block |
+| `inflate_trees_dynamic` | `netwk` 005C4090 | 133 | [draft](../../libraries/open_source/zlib/inflate.c#L762) | inflate\_trees\_dynamic: the literal/length and distance trees of a dynamic block |
 | `func_0059A980` | `netwk` 0059A980 | 182 | [draft](../../libraries/access/ask_kana_kanji/kana_reset.c#L90) | Clears the engine's state, work buffers and dictionary tables before it is set up |
 | `huft_build` | `netwk` 005C3A50 | 329 | [inflate.c](../../libraries/open_source/zlib/inflate.c) | Its name says: huft build |
 | `func_0059FDA0` | `netwk` 0059FDA0 | 332 | [ime_nm.c](../../libraries/access/ask_kana_kanji/ime_nm.c) | Called by henkan. Calls is\_num, is\_alpha, is\_alphanum |

@@ -157,7 +157,9 @@ MenuFont gCollectionFonts[74] = {
 extern MenuText2 D_005658CE[];
 extern char *D_00568480[];
 extern Sprite2D D_00568AB0;
-extern Sprite2D D_00568AC4;
+Sprite2D D_00568AC4 __attribute__((aligned(4))) = {
+    16, 408, 140, 24, 0xFFFFFFFF, 0, 56, 128, 80,
+};
 MenuFont D_0056A160[72] = {
     { 0, 0, 0, 512, 384 },
     { 0, 336, 384, 176, 128 },

@@ -1,5 +1,5 @@
 {
-  "inputs": "a29e5130ae760919ad41210693abc9ad5b8ccc564c5d2bac016d23dad0e26308",
+  "inputs": "c66fb00b257e1b141615bb3f4312a5ed6e39c76f95695d4d2c581148b095f9c1",
   "SLPM_654.28": {
     "retail": {
       "SLPM_654.28": "0211217647e5ad47aec97073feb8b8f9265d361b",
@@ -12,8 +12,8 @@
       "PROG/SINGLE.BIN": "4a0241e265090175b2fa6eaa4d0790b395e416d9",
       "PROG/NETAQ.BIN": "cbc2a0840d0be659553baa88d8dbe710058dd22b"
     },
-    "report": "a0a3df328035e4aac872d3b11ab60c41a438c1d3e84e264c1794967e556b79ec",
-    "audit": "f9e31e74274f8a6af044488198a81b80b3d7d894926ee65871b2c8a5d20f08ba",
+    "report": "6d2c1763d31c17d7c78e3765f833c172defc04ac3415d6ff8a02839c2825fc43",
+    "audit": "b886db2528c96f40cba4672c7d8b38e48e4a60f4f793206d2e8fe6fb0b45be0a",
     "tables": {
       "main": [
         {
@@ -30343,7 +30343,7 @@
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
           "section": ".data",
           "address": 5608736,
-          "size": 10
+          "size": 20
         },
         {
           "source": "src/menus/title_screen/title.c",
@@ -30398,6 +30398,12 @@
           "section": ".data",
           "address": 5609808,
           "size": 72
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5609880,
+          "size": 12
         },
         {
           "source": "src/menus/collection/collection_f1.c",
@@ -30458,6 +30464,12 @@
           "section": ".data",
           "address": 5611136,
           "size": 264
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5611400,
+          "size": 12
         },
         {
           "source": "src/menus/collection/collection_f1.c",
@@ -30894,8 +30906,20 @@
         {
           "source": "src/menus/collection/collection_f1.c",
           "section": ".data",
+          "address": 5624844,
+          "size": 12
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
           "address": 5624864,
           "size": 2148
+        },
+        {
+          "source": "src/menus/collection/collection_f1.c",
+          "section": ".data",
+          "address": 5627016,
+          "size": 12
         },
         {
           "source": "src/menus/collection/collection_f1.c",
@@ -32461,7 +32485,7 @@
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
           "section": ".data",
           "address": 5634976,
-          "size": 10
+          "size": 20
         },
         {
           "source": "src/menus/collection/demo_table_data_f1.c",
@@ -33204,6 +33228,12 @@
         {
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
           "section": ".data",
+          "address": 5637368,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
           "address": 5637392,
           "size": 32
         },
@@ -33218,6 +33248,12 @@
           "section": ".data",
           "address": 5637456,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
+          "address": 5637480,
+          "size": 15
         },
         {
           "source": "src/menus/title_screen/demo_param_tables_f1.c",
@@ -33302,6 +33338,36 @@
           "size": 28
         },
         {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5638000,
+          "size": 8
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
+          "address": 5638008,
+          "size": 11
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
+          "address": 5638024,
+          "size": 9
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
+          "address": 5638040,
+          "size": 9
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5638056,
+          "size": 7
+        },
+        {
           "source": "src/menus/collection/demo_table_data_f1.c",
           "section": ".data",
           "address": 5638064,
@@ -33339,9 +33405,21 @@
         },
         {
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5638184,
+          "size": 3
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
           "section": ".data",
           "address": 5638192,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5638216,
+          "size": 3
         },
         {
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
@@ -33441,6 +33519,12 @@
         {
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
           "section": ".data",
+          "address": 5638600,
+          "size": 14
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
           "address": 5638624,
           "size": 32
         },
@@ -33457,6 +33541,18 @@
           "size": 24
         },
         {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
+          "address": 5638712,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5638728,
+          "size": 7
+        },
+        {
           "source": "src/menus/collection/demo_table_data_f1.c",
           "section": ".data",
           "address": 5638736,
@@ -33469,10 +33565,22 @@
           "size": 24
         },
         {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
+          "address": 5638792,
+          "size": 11
+        },
+        {
           "source": "src/menus/title_screen/demo_param_tables_f1.c",
           "section": ".data",
           "address": 5638816,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5638840,
+          "size": 5
         },
         {
           "source": "src/menus/collection/collection_f1.c",
@@ -33605,6 +33713,24 @@
           "section": ".data",
           "address": 5639200,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
+          "address": 5639224,
+          "size": 9
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
+          "address": 5639240,
+          "size": 10
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
+          "address": 5639256,
+          "size": 9
         },
         {
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
@@ -33742,6 +33868,12 @@
           "size": 24
         },
         {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5639816,
+          "size": 4
+        },
+        {
           "source": "src/menus/collection/demo_table_data_f1.c",
           "section": ".data",
           "address": 5639824,
@@ -33757,6 +33889,12 @@
           "name": "step_sound_settings_screen",
           "address": 5639872,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5639896,
+          "size": 5
         },
         {
           "source": "src/menus/collection/demo_table_data_f1.c",
@@ -33785,6 +33923,12 @@
           "name": "step_save_data_screen",
           "address": 5640000,
           "size": 40
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5640040,
+          "size": 2
         },
         {
           "source": "src/menus/title_screen/demo_param_tables_f1.c",
@@ -33859,10 +34003,22 @@
           "size": 21
         },
         {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5640472,
+          "size": 8
+        },
+        {
           "source": "src/menus/collection/collection_f1.c",
           "section": ".data",
           "address": 5640480,
           "size": 19
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5640504,
+          "size": 6
         },
         {
           "source": "src/menus/collection/collection_f1.c",
@@ -33983,6 +34139,12 @@
           "section": ".data",
           "address": 5641184,
           "size": 33
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5641224,
+          "size": 6
         },
         {
           "source": "src/menus/collection/collection_f1.c",
@@ -35835,6 +35997,12 @@
         {
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
           "section": ".data",
+          "address": 5650456,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
           "address": 5650480,
           "size": 32
         },
@@ -36151,6 +36319,12 @@
           "size": 40
         },
         {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5651736,
+          "size": 5
+        },
+        {
           "source": "src/menus/collection/demo_table_data_f1.c",
           "section": ".data",
           "address": 5651744,
@@ -36165,8 +36339,20 @@
         {
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
           "section": ".data",
+          "address": 5651800,
+          "size": 10
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".data",
           "address": 5651824,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5651848,
+          "size": 7
         },
         {
           "source": "src/menus/title_screen/demo_const_tables_f1.c",
@@ -36185,6 +36371,12 @@
           "section": ".data",
           "address": 5651888,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f1.c",
+          "section": ".sdata",
+          "address": 5651912,
+          "size": 8
         },
         {
           "source": "src/menus/collection/demo_table_data_f1.c",
@@ -70202,6 +70394,30 @@
         {
           "source": "libraries/open_source/zlib/inflate.c",
           "section": ".data",
+          "address": 6270480,
+          "size": 124
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270608,
+          "size": 124
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270736,
+          "size": 120
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6270864,
+          "size": 120
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
           "address": 6270992,
           "size": 40
         },
@@ -70210,6 +70426,36 @@
           "section": ".data",
           "address": 6271040,
           "size": 36
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6271088,
+          "size": 35
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6271136,
+          "size": 31
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6271168,
+          "size": 29
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6271200,
+          "size": 25
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6271232,
+          "size": 33
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f1.c",
@@ -80156,6 +80402,36 @@
           "size": 112
         },
         {
+          "source": "src/game/partner_ai/fighting_steps.c",
+          "section": ".data",
+          "address": 8625168,
+          "size": 92
+        },
+        {
+          "source": "src/game/partner_ai/fighting_steps.c",
+          "section": ".data",
+          "address": 8625264,
+          "size": 40
+        },
+        {
+          "source": "src/game/partner_ai/aiming_and_keeping_distance.c",
+          "section": ".data",
+          "address": 8625312,
+          "size": 32
+        },
+        {
+          "source": "src/game/partner_ai/aiming_and_keeping_distance.c",
+          "section": ".data",
+          "address": 8625344,
+          "size": 40
+        },
+        {
+          "source": "src/game/partner_ai/aiming_and_keeping_distance.c",
+          "section": ".data",
+          "address": 8625392,
+          "size": 40
+        },
+        {
           "source": "src/game/partner_ai/partner_zone_tables_f1.c",
           "section": ".data",
           "address": 8625440,
@@ -80384,6 +80660,12 @@
           "size": 12
         },
         {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".sdata",
+          "address": 8630456,
+          "size": 4
+        },
+        {
           "source": "src/game/partner_ai/partner_zone_tables_f1.c",
           "section": ".data",
           "address": 8630464,
@@ -80398,6 +80680,12 @@
           "name": "dispatch_single_gameplay_message",
           "address": 8630512,
           "size": 40
+        },
+        {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".sdata",
+          "address": 8630552,
+          "size": 6
         },
         {
           "name": "dispatch_single_control_channel",
@@ -80415,6 +80703,12 @@
           "section": ".data",
           "address": 8630640,
           "size": 24
+        },
+        {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".sdata",
+          "address": 8630664,
+          "size": 6
         },
         {
           "source": "src/offline_mode/single.c",
@@ -80531,6 +80825,12 @@
           "size": 24
         },
         {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".data",
+          "address": 8631784,
+          "size": 12
+        },
+        {
           "source": "src/menus/results/sgltext.c",
           "section": ".data",
           "address": 8631808,
@@ -80573,10 +80873,22 @@
           "size": 11
         },
         {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".sdata",
+          "address": 8632056,
+          "size": 2
+        },
+        {
           "source": "src/menus/results/results_f1.c",
           "section": ".data",
           "address": 8632064,
           "size": 10
+        },
+        {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".sdata",
+          "address": 8632080,
+          "size": 3
         },
         {
           "source": "src/menus/results/results_f1.c",
@@ -80693,6 +81005,12 @@
           "size": 24
         },
         {
+          "source": "src/online/game_session/aq_labels.c",
+          "section": ".sdata",
+          "address": 8538040,
+          "size": 6
+        },
+        {
           "source": "src/online/game_session/aq_msg.c",
           "section": ".data",
           "address": 8538048,
@@ -80732,6 +81050,12 @@
           "section": ".data",
           "address": 8538216,
           "size": 12
+        },
+        {
+          "source": "src/online/game_session/aq_labels.c",
+          "section": ".sdata",
+          "address": 8538232,
+          "size": 8
         },
         {
           "source": "src/online/game_session/aq_msg.c",
@@ -81097,8 +81421,8 @@
       "BIN/8.DAT": "feeccb716a1757f0ccf42e8ee80360cd1b9d9bcf",
       "BIN/9.DAT": "c17d2f1f5b7a7eb7cf50da02af9c076aa85c09ea"
     },
-    "report": "67ef0eec8d665f9199e745cb98e10dc33176b0065d8874595ebcafd73df373fc",
-    "audit": "f29a43e9bd64f9f66b9c8fc4a5aa7b99a795c59902e0620801f45a52617d3468",
+    "report": "27458253d7616afd52fde46252f68d84cd1b95d120d215fb9b717be51ec4b1a3",
+    "audit": "91800050dc229a537402f7977fee55fbce7909cfddbce7aea5fa37a02e5830d2",
     "tables": {
       "main": [
         {
@@ -125774,7 +126098,7 @@
           "source": "src/menus/title_screen/demo_const_tables_f2.c",
           "section": ".data",
           "address": 5671024,
-          "size": 10
+          "size": 20
         },
         {
           "source": "src/menus/collection/demo_table_data_f2.c",
@@ -125831,6 +126155,12 @@
           "size": 20
         },
         {
+          "source": "src/menus/title_screen/own1_f2.c",
+          "section": ".data",
+          "address": 5671620,
+          "size": 20
+        },
+        {
           "source": "src/menus/collection/collection_subtitles_f2.c",
           "section": ".data",
           "address": 5671648,
@@ -125859,6 +126189,12 @@
           "section": ".data",
           "address": 5672048,
           "size": 260
+        },
+        {
+          "source": "src/menus/title_screen/title_tables_f2.c",
+          "section": ".data",
+          "address": 5672308,
+          "size": 60
         },
         {
           "source": "src/menus/title_screen/title_tables_f2.c",
@@ -126041,6 +126377,12 @@
           "size": 264
         },
         {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5679864,
+          "size": 12
+        },
+        {
           "source": "src/menus/title_screen/demo_param_tables_f2.c",
           "section": ".data",
           "address": 5679888,
@@ -126110,6 +126452,12 @@
           "source": "src/menus/title_screen/demo_const_tables_f2.c",
           "section": ".data",
           "address": 5681256,
+          "size": 12
+        },
+        {
+          "source": "src/menus/collection/lists_f2.c",
+          "section": ".data",
+          "address": 5681268,
           "size": 12
         },
         {
@@ -126280,6 +126628,12 @@
         },
         {
           "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".sdata",
+          "address": 5683832,
+          "size": 7
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
           "section": ".data",
           "address": 5683840,
           "size": 16
@@ -126295,6 +126649,12 @@
           "section": ".data",
           "address": 5683872,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".sdata",
+          "address": 5683896,
+          "size": 4
         },
         {
           "source": "src/menus/collection/demo_table_data_f2.c",
@@ -126349,6 +126709,24 @@
           "section": ".data",
           "address": 5684112,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".data",
+          "address": 5684136,
+          "size": 15
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".data",
+          "address": 5684152,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".sdata",
+          "address": 5684168,
+          "size": 5
         },
         {
           "source": "src/menus/collection/demo_table_data_f2.c",
@@ -126525,6 +126903,12 @@
           "size": 24
         },
         {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".sdata",
+          "address": 5685208,
+          "size": 4
+        },
+        {
           "name": "Shop_LeaveStep",
           "address": 5685216,
           "size": 28
@@ -126606,6 +126990,36 @@
           "section": ".data",
           "address": 5685680,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".data",
+          "address": 5685704,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".data",
+          "address": 5685720,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".data",
+          "address": 5685736,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".data",
+          "address": 5685752,
+          "size": 13
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".data",
+          "address": 5685768,
+          "size": 13
         },
         {
           "source": "src/menus/title_screen/demo_const_tables_f2.c",
@@ -126727,6 +127141,12 @@
           "size": 24
         },
         {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".sdata",
+          "address": 5686584,
+          "size": 5
+        },
+        {
           "name": "step_options_menu",
           "address": 5686592,
           "size": 32
@@ -126745,6 +127165,12 @@
           "name": "step_brightness_screen",
           "address": 5686688,
           "size": 24
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".sdata",
+          "address": 5686712,
+          "size": 4
         },
         {
           "source": "src/menus/collection/demo_table_data_f2.c",
@@ -126879,6 +127305,12 @@
           "section": ".data",
           "address": 5687488,
           "size": 16
+        },
+        {
+          "source": "src/menus/title_screen/demo_const_tables_f2.c",
+          "section": ".sdata",
+          "address": 5687504,
+          "size": 8
         },
         {
           "source": "src/menus/collection/lists_f2.c",
@@ -161880,6 +162312,30 @@
         {
           "source": "libraries/open_source/zlib/inflate.c",
           "section": ".data",
+          "address": 6264688,
+          "size": 124
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264816,
+          "size": 124
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6264944,
+          "size": 120
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6265072,
+          "size": 120
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
           "address": 6265200,
           "size": 40
         },
@@ -161888,6 +162344,36 @@
           "section": ".data",
           "address": 6265248,
           "size": 36
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6265296,
+          "size": 35
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6265344,
+          "size": 31
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6265376,
+          "size": 29
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6265408,
+          "size": 25
+        },
+        {
+          "source": "libraries/open_source/zlib/inflate.c",
+          "section": ".data",
+          "address": 6265440,
+          "size": 33
         },
         {
           "source": "src/online/lobby/menus/lobby_table_data_f2.c",
@@ -172701,6 +173187,36 @@
           "size": 112
         },
         {
+          "source": "src/game/partner_ai/fighting_steps.c",
+          "section": ".data",
+          "address": 8321328,
+          "size": 96
+        },
+        {
+          "source": "src/game/partner_ai/fighting_steps.c",
+          "section": ".data",
+          "address": 8321424,
+          "size": 40
+        },
+        {
+          "source": "src/game/partner_ai/aiming_and_keeping_distance.c",
+          "section": ".data",
+          "address": 8321472,
+          "size": 32
+        },
+        {
+          "source": "src/game/partner_ai/aiming_and_keeping_distance.c",
+          "section": ".data",
+          "address": 8321504,
+          "size": 40
+        },
+        {
+          "source": "src/game/partner_ai/aiming_and_keeping_distance.c",
+          "section": ".data",
+          "address": 8321552,
+          "size": 40
+        },
+        {
           "source": "src/game/partner_ai/partner_zone_tables_f2.c",
           "section": ".data",
           "address": 8321600,
@@ -172965,6 +173481,12 @@
           "size": 12
         },
         {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".sdata",
+          "address": 8332600,
+          "size": 4
+        },
+        {
           "source": "src/game/partner_ai/partner_zone_tables_f2.c",
           "section": ".data",
           "address": 8332608,
@@ -172979,6 +173501,12 @@
           "name": "dispatch_single_gameplay_message",
           "address": 8332656,
           "size": 40
+        },
+        {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".sdata",
+          "address": 8332696,
+          "size": 6
         },
         {
           "name": "dispatch_single_control_channel",
@@ -172996,6 +173524,12 @@
           "section": ".data",
           "address": 8332784,
           "size": 24
+        },
+        {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".sdata",
+          "address": 8332808,
+          "size": 6
         },
         {
           "source": "src/offline_mode/single.c",
@@ -173039,6 +173573,12 @@
           "size": 24
         },
         {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".sdata",
+          "address": 8333064,
+          "size": 4
+        },
+        {
           "source": "src/game/partner_ai/partner_zone_tables_f2.c",
           "section": ".data",
           "address": 8333072,
@@ -173066,6 +173606,18 @@
           "name": "draw_single_stats_page_f2",
           "address": 8333152,
           "size": 36
+        },
+        {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".data",
+          "address": 8333192,
+          "size": 12
+        },
+        {
+          "source": "src/offline_mode/single_messages.c",
+          "section": ".data",
+          "address": 8333208,
+          "size": 12
         },
         {
           "name": "admit_single_room_node_edge",
@@ -173269,6 +173821,12 @@
           "size": 24
         },
         {
+          "source": "src/online/game_session/aq_labels.c",
+          "section": ".sdata",
+          "address": 8220984,
+          "size": 6
+        },
+        {
           "source": "src/online/game_session/aq_msg.c",
           "section": ".data",
           "address": 8220992,
@@ -173308,6 +173866,12 @@
           "section": ".data",
           "address": 8221160,
           "size": 12
+        },
+        {
+          "source": "src/online/game_session/aq_labels.c",
+          "section": ".sdata",
+          "address": 8221176,
+          "size": 8
         },
         {
           "source": "src/online/game_session/aq_msg.c",

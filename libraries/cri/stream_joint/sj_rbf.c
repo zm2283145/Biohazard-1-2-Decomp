@@ -58,14 +58,8 @@ void SJRBF_EntryErrFunc(SJRBF sjrbf, void (*func)(void* obj, Sint32 ecode), void
 
 #ifdef VERSION_F2
 #define SJRBF_BUILD_STR D_002262A8
-UUID* func_0013F698(SJRBF sjrbf);
-void func_0013F6A0(SJRBF sjrbf, void (*func)(void* obj, Sint32 ecode), void* obj);
-#define SJRBF_VTBL_GET_UUID func_0013F698
-#define SJRBF_VTBL_ERR_FUNC func_0013F6A0
 #else
 #define SJRBF_BUILD_STR D_0021F6A8
-#define SJRBF_VTBL_GET_UUID SJRBF_GetUuid
-#define SJRBF_VTBL_ERR_FUNC SJRBF_EntryErrFunc
 #endif
 extern Char8 SJRBF_BUILD_STR[];
 
@@ -76,14 +70,14 @@ SJ_IF sjrbf_vtbl = {
     NULL,
     NULL,
     (void *)SJRBF_Destroy,
-    (void *)SJRBF_VTBL_GET_UUID,
+    (void *)SJRBF_GetUuid,
     (void *)SJRBF_Reset,
     (void *)SJRBF_GetChunk,
     (void *)SJRBF_UngetChunk,
     (void *)SJRBF_PutChunk,
     (void *)SJRBF_GetNumData,
     (void *)SJRBF_IsGetChunk,
-    (void *)SJRBF_VTBL_ERR_FUNC
+    (void *)SJRBF_EntryErrFunc
 };
 
 Sint32 sjrbf_init_cnt = 0;

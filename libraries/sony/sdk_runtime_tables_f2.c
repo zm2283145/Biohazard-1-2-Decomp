@@ -305,7 +305,7 @@ extern unsigned char f2_D_00222D08[];
 extern unsigned char f2_func_00100000[];
 extern unsigned char func_0011D640[];
 extern unsigned char func_0011DA60[];
-extern unsigned char func_0013F120[];
+extern unsigned char SJMEM_GetUuid[];
 extern unsigned int gEmptyText[];
 extern unsigned int g_Timer[];
 extern unsigned char htCiClose[];
@@ -1395,7 +1395,7 @@ unsigned int rna_crs_lvl[2] = { 0 };
 unsigned int sjcrs_word[2] = { 0 };
 
 unsigned int sjmem_vtbl[12] = {
-    0x00000000U, 0x00000000U, 0x00000000U, (unsigned int)SJMEM_Destroy, (unsigned int)func_0013F120,
+    0x00000000U, 0x00000000U, 0x00000000U, (unsigned int)SJMEM_Destroy, (unsigned int)SJMEM_GetUuid,
     (unsigned int)SJMEM_Reset, (unsigned int)SJMEM_GetChunk, (unsigned int)SJMEM_UngetChunk,
     (unsigned int)SJMEM_PutChunk, (unsigned int)SJMEM_GetNumData, (unsigned int)SJMEM_IsGetChunk,
     (unsigned int)SJMEM_EntryErrFunc,
