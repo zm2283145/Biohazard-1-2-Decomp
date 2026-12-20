@@ -14,7 +14,7 @@ import struct
 import sys
 from bisect import bisect_right
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import partial
 from pathlib import Path
 
@@ -504,6 +504,19 @@ def fingerprints(game, jp_images, us_images, uses, symbols, rows, starts=None):
     def unique_at(sig, jshape, ushape, u):
         return jshape.count(sig) == 1 and ushape.find(sig) == u and ushape.count(sig) == 1
 
+    def unique_head(module, j, n, u):
+        """The shortest unique head of 32 to 128 bytes must sit at u on the regional disc."""
+        jshape, ushape = shapes["jp", module][1], shapes["us", module][1]
+        for w in (32, 48, 64, 96, 128):
+            sig = jshape[j:j + min(w, n)]
+            if len(sig) < 32 or len(set(sig)) < 8:
+                return False
+            if jshape.count(sig) == 1:
+                return unique_at(sig, jshape, ushape, u)
+            if w >= n:
+                return False
+        return False
+
     def located(address, side):
         return next((m for m in jp_images if images[side, m][0] <= address
                      < images[side, m][0] + len(images[side, m][1])), None)
@@ -527,27 +540,27 @@ def fingerprints(game, jp_images, us_images, uses, symbols, rows, starts=None):
             if n >= 24 and len(sig) == n and unique_at(sig, jshape, ushape, u):
                 yield name, target
                 continue
-            if starts is not None and module != "main" and target not in starts:
-                continue
-            for w in (32, 48, 64, 96, 128):
-                sig = jshape[j:j + min(w, n)]
-                if len(sig) < 32 or len(set(sig)) < 8:
-                    break
-                if jshape.count(sig) == 1:
-                    if unique_at(sig, jshape, ushape, u):
-                        yield name, target
-                    break
-                if w >= n:
-                    break
+            if (starts is None or module == "main" or target in starts) and unique_head(module, j, n, u):
+                yield name, target
             continue
         source = symbols.get(name)
-        if source is None and game == "f1" and (m := re.fullmatch(r"D_([0-9A-F]{6,8})", name)):
+        if source is None and game == "f1" and (m := re.fullmatch(r"(?:D|func)_([0-9A-F]{6,8})", name)):
             source = int(m.group(1), 16)
         if source is None:
             continue
         # A main executable constant can move into the regional overlay.
         jmod, umod = located(source, "jp"), located(target, "us")
         if jmod is None or umod is None:
+            continue
+        # Code without a function row (undecompiled library code) is compared by shape.
+        jbase, jshape = shapes["jp", jmod]
+        if jbase <= source < jbase + len(jshape):
+            ubase, ushape = shapes["us", umod]
+            j, u = source - jbase, target - ubase
+            if (jmod == umod and j % 4 == 0 and u % 4 == 0 and 0 <= u < len(ushape)
+                    and (starts is None or umod == "main" or target in starts)
+                    and unique_head(jmod, j, len(jshape) - j, u)):
+                yield name, target
             continue
         ja, jb = images["jp", jmod]
         ua, ub = images["us", umod]
@@ -987,6 +1000,59 @@ def file1_pal(functions, later, actors, overlay, base, size):
     return functions
 
 
+def private_constants(placements, game, data_start, data_end, directory):
+    """Give each source file its own copy of a constant that Japan pools in the main executable.
+
+    Like the -DkTwoPi=... cases in regional_flags: when placed code refers to one Japanese main
+    executable label at several addresses, all inside the regional overlay's data, each source
+    file's references become a symbol of their own (a renamed copy of its object). Each copy
+    then needs its own corroboration like any other symbol.
+    """
+    symbols = build.symbol_lists(game + ".game")
+    main_base, main_text, main_data = loaded_sections(build.VERSIONS[game]["elf"])["main"]
+    main_end = main_base + len(main_text) + len(main_data)
+    addresses = defaultdict(set)
+    for _, f, refs in placements:
+        for name, address in refs.items():
+            if not own_rodata(f, name):
+                addresses[name].add(address)
+
+    def japanese(name):
+        if name in symbols:
+            return symbols[name]
+        m = re.fullmatch(r"D_([0-9A-F]{6,8})", name)
+        return int(m.group(1), 16) if m and game == "f1" else None
+
+    pooled = {name for name, seen in addresses.items()
+              if len(seen) > 1 and all(data_start <= a < data_end for a in seen)
+              and (j := japanese(name)) is not None and main_base <= j < main_end}
+    if not pooled:
+        return placements
+    # Rename in every placed function of an affected object, so that one object serves the file.
+    used = defaultdict(set)
+    for _, f, refs in placements:
+        used[f.obj] |= pooled & refs.keys()
+    copies = {}
+    for obj, names in used.items():
+        if names:
+            tag = re.sub(r"\W", "_", obj.name)
+            copy = directory / "private" / obj.name
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            copy.write_bytes(obj.read_bytes())
+            new = {name: f"{name}__{tag}" for name in sorted(names)}
+            build.run([build.CROSS + "objcopy", *(f"--redefine-sym={a}={b}" for a, b in new.items()), copy])
+            copies[obj] = copy, new
+    result = []
+    for start, f, refs in placements:
+        if f.obj not in copies:
+            result.append((start, f, refs))
+            continue
+        copy, new = copies[f.obj]
+        g = replace(f, obj=copy, relocations=[(o, k, new.get(s, s)) for o, k, s in f.relocations])
+        result.append((start, g, {new.get(n, n): a for n, a in refs.items()}))
+    return result
+
+
 def verify(version, functions, inputs, later=(), actors=()):
     spec = VERSIONS[version]
     directory = ROOT / "build" / spec["region"].lower() / version
@@ -1004,6 +1070,7 @@ def verify(version, functions, inputs, later=(), actors=()):
     if version == "SLES_515.89":
         functions = file1_pal(functions, later, actors, overlay, base, size)
     placements = find_placements(functions, overlay, base, size, spec["game"])
+    placements = private_constants(placements, spec["game"], base + size, base + size + data, directory)
     us_main = loaded_sections(version)["main"]
     evidence = partial(retail_evidence, spec["game"], overlay, load, size, us_main=us_main)
     selected = list(corroborate(placements, evidence))

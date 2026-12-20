@@ -1,7 +1,7 @@
 {
-  "inputs": "aa6701fa170483d720b8c6dbc8be86efb8ff4899c7bd7d6f7b5679b48dc0a09f",
+  "inputs": "fe2aa43aee6222a1e3f18a042f82344a5e8321ff36bd36af5d16afdbcc4ea0e5",
   "tools": {
-    "us_gameplay.py": "4cac6b5deaa8826732d09c0450f300df6a9d5d2d6a048cf726ca9c165b54981c",
+    "us_gameplay.py": "d0979f9adda5bf62fed2b62ee3da98a80059b4509195dfa859655e4e31fb08ee",
     "outbreak_regions.py": "c3e580ac7107fdd64a4145e9ea3902b368c6999db55f77da40121fdaf814c41c",
     "region_progress.py": "096490d570dece190a95a6efd0cde98bda8d69335235e92a827710db05962d2a"
   },
@@ -9,9 +9,9 @@
     "address": 5701696,
     "overlay_sha256": "ba83b18f2009a658aba132a22b38a64b6bb06191158a0910eec38a4e33a39efd",
     "retail": "8d9255a57924abf68afca77110a306d3a3274845",
-    "audit": "343e41d277b8f8deb32f48784eee64c438f4858292f89efc9bee07a6d723a128",
-    "objects": "5e81f0c91c8e004563abe15a1b776f1f4a95969c0bb213844241844b2410967a",
-    "report": "7a314bc3e3d84c877ba7b74b1217d7a1dc274416300a6c2b9faacd3bf0df29bd",
+    "audit": "bd2791e276400f7496df3b116da2532636921b3398ee5df0b34f9dc66a86a2c4",
+    "objects": "2c6e0f446187c5db0e4ceb6313121f429bb3fdd9bf8d5770ed9c3be1328ece33",
+    "report": "30967154daf1da3bcdee7f792a99c31bc6e5b983f410f1b34c39dd3777929352",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -359,6 +359,16 @@
         "size": 24
       },
       {
+        "name": "Char_StepWalk",
+        "address": 7602640,
+        "size": 24
+      },
+      {
+        "name": "Char_StepRun",
+        "address": 7602672,
+        "size": 24
+      },
+      {
         "name": "actor_action_one_states21_22_motion",
         "address": 7602736,
         "size": 24
@@ -381,6 +391,11 @@
       {
         "name": "Npc_DispatchCommandStep",
         "address": 7603488,
+        "size": 32
+      },
+      {
+        "name": "pack_actor_transition_selector_message_and_update_local_record_mirror_candidate",
+        "address": 7603520,
         "size": 32
       },
       {
@@ -549,9 +564,9 @@
     "address": 5701696,
     "overlay_sha256": "45360a971e88878312576abaebd1a7b8346f7e94cc032adde9172343f14e6226",
     "retail": "e5529d71ba75e7f7c33fb5a3f888739cea117203",
-    "audit": "6d2d1ae182b5bab713b239a33cfe6d2e956bbda0cf0ef0d3fb2d594a26ad2f0c",
-    "objects": "e7d83a87e47a0cbb2a8de344e473c81b1a6503c2f38ec6b0128f56c1b695ecf6",
-    "report": "5b04d35eb7f297010ec940737452ef83270204af5991b3e66b08960358b48f68",
+    "audit": "271180f16fbdee3a1fd27d4542d4a0b2785137f573c09c7c4b687a8d78d494ed",
+    "objects": "28f7e0c4834e2a77943c09f0d238aaf051205e1af47747e95c548ab6afbc45d6",
+    "report": "fd17a2bf0029fac8f68368174ea4919268d607728ca521dc98669305bae56a7a",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",
@@ -899,6 +914,16 @@
         "size": 24
       },
       {
+        "name": "Char_StepWalk",
+        "address": 7603408,
+        "size": 24
+      },
+      {
+        "name": "Char_StepRun",
+        "address": 7603440,
+        "size": 24
+      },
+      {
         "name": "actor_action_one_states21_22_motion",
         "address": 7603504,
         "size": 24
@@ -921,6 +946,11 @@
       {
         "name": "Npc_DispatchCommandStep",
         "address": 7604256,
+        "size": 32
+      },
+      {
+        "name": "pack_actor_transition_selector_message_and_update_local_record_mirror_candidate",
+        "address": 7604288,
         "size": 32
       },
       {
@@ -1089,9 +1119,9 @@
     "address": 5820480,
     "overlay_sha256": "e4a0b06b3b7b1812364d8e9708749faa7e0cf07484c2d32118cf464b558d0cca",
     "retail": "6dcc279332a97fa14184036c036a0f1051c38085",
-    "audit": "7fb0ebdece6087ee51353f37fa910159e5ea5d8fec6dd6d0868b31a19fa448f0",
-    "objects": "0e5df5d682c3b22be8f912c0e93e9a684c9003a431cd78a069b8344616aeb8d9",
-    "report": "cf3e92be97549115412889a30f1d32ed61b93dc451585c7d08819ba8a2e6a327",
+    "audit": "3ace2114748a789904cf6a971ad8ab241d37e613fa495ae3e12927a7a553cd4d",
+    "objects": "fc4a528d9072454905fbf27fcf2cecccf54374f89c7a5b12ac4ceaadbbdd4cd7",
+    "report": "f60c7705232bca4ff7b4c7d2ce2fb0b59382ffe21c3ef7bfc58878b377606aff",
     "tables": [
       {
         "name": "dispatch_interaction_update_mode_zero_through_five_adapter_candidate",

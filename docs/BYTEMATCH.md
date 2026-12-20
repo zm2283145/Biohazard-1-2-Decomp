@@ -137,7 +137,15 @@ label, a run of 8 to 64 Japanese bytes at or just before the label must occur on
 Japanese image and once in the regional one, at exactly the referenced address. Zero runs
 and fills are skipped. A function needs its whole shape, ignoring jump and address bits, to
 be unique in its module on both discs, or a unique head of at least 32 bytes at an entry
-point. These checks give an address only and earn no credit.
+point. Code with no function row, such as undecompiled library code, uses the head check.
+Borrowed library code (`*.lib.txt`) is looked up under its `lib__` names. These checks give
+an address only and earn no credit.
+
+Japan pools some float constants, such as 2π, in the main executable. The regional discs
+keep copies beside the gameplay code instead. When placed code refers to one such label at
+several addresses, all in the overlay's data, the verifier gives each source file its own
+copy of the symbol (in a renamed copy of its object). Each copy then needs its own
+corroboration.
 `region_objects.py` applies both rules to the main executable and the other overlays,
 comparing each module with its Japanese counterpart and the main executable. It relinks
 main first, and an address confirmed there also confirms an overlay's call into main.

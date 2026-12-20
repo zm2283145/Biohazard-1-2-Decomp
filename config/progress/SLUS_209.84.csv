@@ -2551,7 +2551,7 @@ address,size,name,source
 0x67dbb0,124,play_reaction_motion20_until_completion_then_select_health_dependent_recovery,src/game/player/player_32_f2.c
 0x67dc30,128,play_reaction_then_enter_action_4,src/game/player/player_36_f2.c
 0x67dcb0,624,,
-0x67df20,480,,
+0x67df20,472,Scissortail_KnockbackAndFall,src/game/enemies/scissortail/reactions.c
 0x67e100,560,,
 0x67e330,96,,
 0x67e390,288,run_reaction_motion_steps,src/game/player/player_36_f2.c
@@ -4432,10 +4432,10 @@ address,size,name,source
 0x71f6a0,208,,
 0x71f770,544,get_shape_point,src/game/combat/hit_shapes/hit_shape_building.c
 0x71f990,560,,
-0x71fbc0,192,,
+0x71fbc0,192,test_sphere_overlap,src/game/combat/hit_shapes/overlap_tests.c
 0x71fc80,568,test_capsule_sphere_overlap,src/game/combat/hit_shapes/overlap_tests.c
 0x71fec0,2800,,
-0x7209b0,96,,
+0x7209b0,88,scale_push_to_depth,src/game/combat/hit_shapes/overlap_tests.c
 0x720a10,204,find_closest_point_on_segment,src/game/combat/hit_shapes/overlap_tests.c
 0x720ae0,168,get_push_past_sphere,src/game/combat/hit_shapes/overlap_tests.c
 0x720b90,1104,,

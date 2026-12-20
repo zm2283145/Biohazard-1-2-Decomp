@@ -384,6 +384,15 @@ def disc_evidence(game, module, jp, retail, donors, uses, main_confirmed=None):
         return
     rows = {r["name"]: r for n in names for r in donors.get(n, ())}
     symbols = build.symbol_lists(f"{game}.{module}")
+    # Library code borrowed from another overlay refers to symbols under a prefix (build.Library).
+    lib = ROOT / "config" / bytematch.VERSIONS[game]["elf"] / f"{module}.lib.txt"
+    if module in build.LIBRARY_SHARING and lib.exists():
+        for line in lib.read_text().splitlines():
+            fields = line.split()
+            if len(fields) == 3 and fields[0] == "=":
+                symbols.setdefault(build.Library.PREFIX + fields[1], int(fields[2], 16))
+            elif len(fields) == 3 and fields[0].startswith("0x"):
+                symbols.setdefault(build.Library.PREFIX + fields[1], int(fields[0], 16))
     starts, _ = entry_points(retail[module][0], retail[module][1])
     yield from fingerprints(game, {n: jp[n] for n in names}, {n: retail[n] for n in names},
                             uses, symbols, rows, starts)

@@ -1237,7 +1237,7 @@ address,size,name,source
 0x59ad40,352,Eff_SpawnTurned5cPairs,src/game/not_sorted_yet/eff_spawn_turned5c_pairs_f1.c
 0x59aea0,368,,
 0x59b010,188,construct_type1a_effect_copying_parent_matrix_candidate,src/game/not_sorted_yet/not_sorted_yet_2.c
-0x59b0d0,256,,
+0x59b0d0,256,spawn_yaw_effects_72_73_74,src/game/not_sorted_yet/not_sorted_yet_14.c
 0x59b1d0,336,,
 0x59b320,156,func_005AE8E0,src/game/not_sorted_yet/collision_and_npc_movement.c
 0x59b3c0,264,Eff_SpawnAtItemSlotOffset,src/game/not_sorted_yet/char_lerp_breath_nodes.c
